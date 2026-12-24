@@ -1,0 +1,68 @@
+# Churches and manors
+
+[Research index](../README.md)
+
+For dated photographs go to [St. Sophia’s and the Rákóczi estate](../village/images.md#rakoczi-estate-and-st-sophia). Compare the altar and organ views from 1905 (R02–03) with the interior damage in 1918 (R07). The [hilltop castle](../castle/README.md) and the village manors are distinct sites.
+
+## Historic drawings and views
+
+Éva Gyulai reproduces drawings and a historical photograph. Figure and print references help locate them if a PDF viewer loses the page number.
+
+| ID | Type | Date | Source | Credit and notes |
+| --- | --- | --- | --- | --- |
+| LM-003 | pdf | Early 1700s | [Rákóczi estate and yards, Gyulai figs. 36a–b](https://www.epa.hu/05100/05193/00009/pdf/EPA05193_tortenelem_es_muzeologia_2020-2021_1-2_055-140.pdf#page=66) | epa.hu · PDF p. 66 · MNL OL E 190 48. d. 16. t. No. 7. See printed pp. 120–121. |
+| LM-004 | pdf | 1875 | [Estate church and plan, Gyulai fig. 29](https://www.epa.hu/05100/05193/00009/pdf/EPA05193_tortenelem_es_muzeologia_2020-2021_1-2_055-140.pdf#page=53) | epa.hu · PDF p. 53 · V. Myskovszky, K 8391, printed p. 107. |
+| LM-005 | pdf | 1889 | [Károly Divald, Gyulai fig. 2](https://www.epa.hu/05100/05193/00009/pdf/EPA05193_tortenelem_es_muzeologia_2020-2021_1-2_055-140.pdf#page=3) | epa.hu · PDF p. 3 · Reproduced from plate I, printed p. 57. |
+| LM-006 | catalogue | 1889 | [Bártfa-Fürdői Emlékkönyv](https://sclib.svkk.sk/his01/Record/000000898) | sclib.svkk.sk |
+| LM-007 | pdf | 1866 | [Parish church, K 8395, fig. 31](https://www.epa.hu/05100/05193/00009/pdf/EPA05193_tortenelem_es_muzeologia_2020-2021_1-2_055-140.pdf#page=58) | epa.hu · PDF p. 58 |
+| LM-008 | pdf | 1889 | [Altar, K 8381, fig. 17](https://www.epa.hu/05100/05193/00009/pdf/EPA05193_tortenelem_es_muzeologia_2020-2021_1-2_055-140.pdf#page=28) | epa.hu · PDF p. 28 |
+| LM-009 | pdf | 1890 | [Chapel, fig. 23a](https://www.epa.hu/05100/05193/00009/pdf/EPA05193_tortenelem_es_muzeologia_2020-2021_1-2_055-140.pdf#page=36) | epa.hu · PDF p. 36 |
+| LM-010 | pdf | — | [Long section, K 8283 as printed, fig. 23b](https://www.epa.hu/05100/05193/00009/pdf/EPA05193_tortenelem_es_muzeologia_2020-2021_1-2_055-140.pdf#page=37) | epa.hu · PDF p. 37 |
+
+## Manors and exhibitions
+
+For the Šerédy exhibition photographs see [S23–S33](../village/images.md#seredy-manor).
+
+| ID | Type | Date | Source | Credit and notes |
+| --- | --- | --- | --- | --- |
+| LM-076 | article | — | [Šerédy manor](https://kamna.sk/vylet/presovsky-kraj/bardejov/kastiel-serediovcov/) | kamna.sk |
+| LM-117 | article | 2024 | [Makovica estate exhibition](https://www.zborov.sk/zivot-v-obci/aktuality-2/v-seredyho-kastieli-bola-otvorena-expozicia-dejiny-makovickeho-panstva-660sk.html) · [Exhibition photographs](https://www.zborov.sk/zivot-a-dianie/aktuality-2/v-seredyho-kastieli-bola-otvorena-expozicia-dejiny-makovickeho-panstva-660sk.html) | zborov.sk · Obec Zborov · photographs by Rastislav Juraši. |
+| LM-139 | article | 2023 | [TASR, 26 August 2023](https://www.teraz.sk/import/kastiel-v-zborove-bude-sluzit-ako-m/737013-clanok.html) | teraz.sk |
+| LM-140 | article | 2023 | [Dromedár, 27 August 2023, Maroš Černý/TASR](https://dromedar.zoznam.sk/cl/1002005/2582811/V-Zborove-zrekonstruovali-Seredyho-kastiel--bude-sluzit-ako-muzeum-a-na-rozne-podujatia) | dromedar.zoznam.sk |
+| LM-141 | article | — | [Šerédy manor · municipal guide](https://www.zborov.sk/o-zborove/pamiatky-a-pamatihodnosti/seredyho-kastiel/) | zborov.sk · Seasonal information can change. |
+| LM-175 | article | — | [Ahoj TV · Šerédy manor restoration and approval](https://www.ahoj.tv/clanky/clanok/10191/seredyho-kastiel-v-zborove-zrekonstruovali-a-skolaudovali/) | ahoj.tv |
+| LM-118 | article | — | [Szirmay manor](https://www.zborov.sk/o-zborove/pamiatky-a-pamatihodnosti/sirmajovsky-kastiel/) | zborov.sk |
+
+## St. Sophia · Kostol sv. Žofie
+
+| ID | Type | Date | Source | Credit and notes |
+| --- | --- | --- | --- | --- |
+| LM-075 | article | — | [St. Sophia’s · Kostol sv. Žofie](https://www.oma.sk/w50952090?s=poi) | oma.sk |
+| LM-149 | article | — | [Rákóczi manor and St. Sophia’s · municipal guide](https://www.zborov.sk/o-zborove/pamiatky-a-pamatihodnosti/rakociho-kastiel-a-kostol-sv-zofie/) | zborov.sk · Seasonal information can change. |
+| LM-142 | image | — | [St. Sophia’s memorial surround, 54](https://www.zborov.sk/evt_image.php?img=8952&width=540&height=540&box=2&v=1779294358) | zborov.sk |
+| LM-143 | article | — | [Municipal event gallery, Spoločenstvo EKC Zborov and EKC.SK](https://www.zborov.sk/zivot-v-obci/aktuality-2/extremna-krizova-cesta-785sk.html) | zborov.sk |
+| LM-144 | image | — | [St. Sophia’s reverse view](https://www.zborov.sk/evt_image.php?img=8742&v=1775647427) | zborov.sk |
+| LM-145 | article | 2023 | [AHOJ.TV, MH, 4 July 2023](https://www.ahoj.tv/clanky/clanok/9965/) | ahoj.tv |
+| LM-146 | article | 2022 | [TASR, 19 February 2022](https://www.teraz.sk/regiony/zborov-zrekonstruovany-kostol-sv-zo/613246-clanok.html) | teraz.sk |
+| LM-147 | article | 2022 | [Maroš Černý/TASR via Dromedár, 2 March 2022](https://dromedar.zoznam.sk/cl/1002005/2266049/V-Zborove-zrekonstruovali-kostol-sv--Zofie--Bude-sluzit-na-kulturne-ucely-i-sobase) | dromedar.zoznam.sk |
+| LM-148 | article | 2024 | [Štandard, Zuzana Bérešová, P. Glos, A. Liška, 30 March 2024](https://standard.sk/613326/vojnou-znicena-narodna-kulturna-pamiatka-v-zborove-presla-kompletnou-obnovou-nasli-aj-vyznamne-nalezy) | standard.sk |
+
+## St. Margaret · Kostol sv. Margity
+
+| ID | Type | Date | Source | Credit and notes |
+| --- | --- | --- | --- | --- |
+| LM-150 | article | — | [Obec Zborov, parish history](https://www.zborov.sk/o-zborove/dejiny-obce/o-minulosti-farnosti/) | zborov.sk |
+| LM-151 | catalogue | 2011-08-05 | [Jozef Kotulič · parish church interiors](https://commons.wikimedia.org/wiki/Category:Saint_Margaret_of_Antioch_church_(Zborov,_Bardejov_district),_interior) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | commons.wikimedia.org · Seven photographs. Check individual file pages for credit and licence. |
+| LM-153 | image | 2011-08-05 | [Nave and main altar · 49](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia49.JPG) | commons.wikimedia.org |
+| LM-154 | image | 2011-08-05 | [Brass chandelier · 48](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia48.JPG) | commons.wikimedia.org |
+| LM-155 | image | 2011-08-05 | [Vestibule · 47](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia47.JPG) | commons.wikimedia.org |
+
+## St. Anne · Kaplnka sv. Anny
+
+| ID | Type | Date | Source | Credit and notes |
+| --- | --- | --- | --- | --- |
+| LM-156 | article | 2012-08 | [Viliam Mazanec · St. Anne’s Chapel](https://www.pamiatkynaslovensku.sk/zborov-kaplnka-sv-anny) | pamiatkynaslovensku.sk |
+| LM-157 | image | 2012-08 | [Altar · 6](https://www.pamiatkynaslovensku.sk/zborov-kaplnka-sv-anny-6-foto-viliam-mazanec-8-2012) | pamiatkynaslovensku.sk |
+| LM-158 | image | 2012-08 | [Street elevation · 3](https://www.pamiatkynaslovensku.sk/zborov-kaplnka-sv-anny-3-foto-viliam-mazanec-8-2012) | pamiatkynaslovensku.sk |
+| LM-159 | image | 2012-08 | [Rear · 9](https://www.pamiatkynaslovensku.sk/zborov-kaplnka-sv-anny-9-foto-viliam-mazanec-8-2012) | pamiatkynaslovensku.sk |
+| LM-160 | pdf | 2024 | [Mariana Čentéšová, Kniha, 2024, fig. 3](https://casopiskniha.snk.sk/fileadmin/user_upload/I_2024/6.pdf#page=5) | casopiskniha.snk.sk · PDF p. 5 |

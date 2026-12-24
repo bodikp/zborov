@@ -1,0 +1,60 @@
+# Zborov research
+
+Public sources for Zborov in the Bardejov district of Slovakia. Each record keeps the original links, their context and a stable ID. Photographs, scans, videos and other source files stay with their publishers.
+
+## Browse by subject
+
+| Subject | Where to start |
+| --- | --- |
+| [Home interiors](interiors/README.md) | A 1916 account from Podhradie, a Christmas memory, [measured house plans](interiors/README.md#measured-plans) and photographs of stoves and furniture |
+| [Archives](archives/README.md) | [1950 house forms](archives/README.md#housing-records), census collections, photographic archives and local publications |
+| [Village history](village/README.md) | [Photographs and postcards](village/images.md), wartime damage, streets, local trades and monuments |
+| [Churches and manors](landmarks/README.md) | Estate plans, chapel details, historic and restored interiors, exhibitions |
+| [Makovica Castle](castle/README.md) | [Plans and photographs](castle/images.md), [videos](castle/README.md#videos), inventories, letters, archaeology and comparative objects |
+| [Maps and terrain](maps/README.md) | Military surveys, the 1955 map, historical aerials, orthophotos and LiDAR |
+| [Streets](streets/README.md) | Dated street panoramas and OpenStreetMap features |
+| [Reconstruction methods](methods/README.md) | Photogrammetry, scene geometry, materials, lighting and navigation |
+
+## Investigating a house around 1955
+
+1. Locate the parcel on the [1955 map](maps/README.md#historical-maps). Check the flight year of the [aerial photograph](maps/README.md#historical-aerials) at that location. The [two Zborov photographs dated 1955](village/images.md#1944-to-1960) show the manor and castle exteriors.
+2. Check the historical house number and see what the [1950 census](archives/README.md#housing-records) might establish about the building. A room count can help rule out a plan.
+3. Compare the [Dlhá Lúka and Stebník plans](interiors/README.md#measured-plans) for the position of the kitchen, stove and entrance. Use [regional photographs](interiors/README.md#furniture-and-heating) for furniture placement. Label the features that remain uncertain.
+
+## Search and export
+
+Browse the tables directly on GitHub, or run these commands from the repository root with Node.js 22 or newer. The script works offline and has no package dependencies.
+
+```sh
+node research/find.mjs 1955
+node research/find.mjs --theme interiors "Nizny Tvarozec"
+node research/find.mjs --type plan stebnik
+node research/find.mjs --type video
+node research/find.mjs MK-A020
+node research/find.mjs --check
+node research/find.mjs --json
+```
+
+Search ignores case and accents. All terms must match. Use quotes for a phrase. The theme is the directory name and the type is the primary use of the source. For instance a floor plan in a PDF is a `plan`. Search for the full URL to find a known link. Try historical spellings such as Zboró, Makovicza and Bártfa.
+
+`--json` can accompany any search. With no filters it writes the complete index to standard output. Each object contains `id`, `theme`, `section`, `type`, `date`, `links` (label and URL), `notes` and `file`. Preserve the ID when joining against a model or an external index. Multiple photographs on the same PDF page or gallery can legitimately share a URL.
+
+`--check` validates row structure, unique IDs and link syntax. It does not contact publishers. Some older links may expire, require a browser or redirect. Where a link fails, use the source page, archive reference or printed page to locate the item.
+
+## Add a source
+
+Use the existing subject directory or add a new one with a `README.md` and link it above. Every Markdown file one level below this index is searched. Under a second-level heading, use the five columns below. The example uses a reserved example domain.
+
+```md
+## House plans
+
+| ID | Type | Date | Source | Credit and notes |
+| --- | --- | --- | --- | --- |
+| EX-01 | plan | 1922 building | [House plan](https://example.org/plan) · [Figure 2](https://example.org/survey.pdf#page=4) | Museum, survey year and figure number. Describe any later alterations. |
+```
+
+- Keep one item per row. Choose a unique ID and leave existing IDs unchanged. Add alternate links to that row, separated by ` · `. Avoid vertical bars in cells.
+- Link to the publisher and, when useful, a direct image, precise PDF page, map position or video timestamp. Preserve the original URL and add a working alternative when available.
+- Distinguish construction, capture, publication and recollection dates. Use `Undated` when the date is unknown. Record credit, location, relevant detail and any uncertainty. Mark museum displays and comparisons from other villages.
+- Use public links and short original notes only. Keep personal records and family connections private. Check reuse terms with the publisher before using any material.
+- Run `node research/find.mjs --check` and try a search for the new ID.
