@@ -1,5 +1,7 @@
 # Zborov
 
+[Build both sites and review the module boundaries](docs/architecture.md)
+
 [Open the public Asset Lab](https://zborov-asset-lab.bodikp.chatgpt.site/) to inspect procedural 3D assets, compare them with photographs and explore outdoor scenes. Assets and Scenes share one browser application, camera system and performance panel.
 
 ## Village and castle · Obec a hrad

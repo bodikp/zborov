@@ -1,5 +1,7 @@
 # One scene for the Lab, village and castle
 
+[Current build, site and runtime boundaries](architecture.md)
+
 Use Node 24 and the root lockfile. The WebGL viewer and Blender jobs use the same Three.js scene generators, coordinates and camera parameters. The public world is a geometry study. Its simplified materials and tree crowns make it possible to inspect the model without the separate photographic archive.
 
 ## Try it

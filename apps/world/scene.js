@@ -1,3 +1,4 @@
+import {surveyScene} from '../../packages/renderer/lighting.js';
 import * as T from 'three';
 import {shot} from '../../packages/renderer/shot.js';
 import {makeHeight, landMesh, H} from '../../packages/world/land.js';
@@ -9,11 +10,9 @@ import {at,grid} from '../../packages/world/atlas.js';
 import {roadField} from '../../packages/world/roads.js';
 import {buildTree} from '../../assets/vegetation/growth.js';
 import {createMaterials} from '../../assets/vegetation/materials.js';
-export const presets=[
- ['Zborov · 2026',0,212,2140,2026],['Námestie · 2026',54,89,260,2026],
- ['Hlavná · 2026',149,154,94,2026],['Makovica · 2026',0,0,205,2026],
- ['Makovica · 1680',0,0,196,1680],['Zborov · 1955',34,94,685,1955],
-];
+import {landmarks,presets} from '../../assets/scenes/landmarks.js';
+import {homestead} from '../../assets/scenes/homestead.js';
+export {presets};
 export function createScene(arrays){
  globalThis.assets={};
  for(const [i,key] of ['ground','valley'].entries()){
@@ -22,10 +21,7 @@ export function createScene(arrays){
    globalThis.assets[key+'.bin']=','+btoa(b);
  }
  makeHeight(arrays[2]);
- const scene=new T.Scene(),light=new T.DirectionalLight(0xffefd4,2.6);
- light.position.set(320,540,200);scene.background=new T.Color(0xc2d8dc);
- scene.fog=new T.FogExp2(0xc2d8dc,.000235);
- scene.add(light,new T.HemisphereLight(0xf5f6f0,0xbeb49a,1.77));
+ const scene=surveyScene();
  const stone=new T.MeshStandardMaterial({side:T.DoubleSide,color:0xb4a389});
  makeCastle(scene,stone,stone);castle({});
  const field=roadField(),ground=new T.MeshStandardMaterial({color:0x94a96a,side:T.DoubleSide});
@@ -60,8 +56,12 @@ export function createScene(arrays){
   }
   crown.count=count;
  }});
+ let demo;
  return {scene,hill,field,select(i,aspect){
-   let [name,u,v,w,year]=presets[i],isCastle=i===3||i===4;
+   let [name,u,v,w,year]=presets[i],isCastle=landmarks[i].kind==='castle';
+   const visible=landmarks[i].kind==='demo';
+   if(visible&&!demo){demo=homestead(at,H);scene.add(demo)}
+   if(demo)demo.visible=visible;
    town.select(isCastle?1680:year);choose(year);
    const [x,z]=isCastle?[0,0]:at(u,v),y=isCastle?5:H(x,z)+3;
    const d=w*Math.max(1,1/aspect);

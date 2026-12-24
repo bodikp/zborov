@@ -1,7 +1,9 @@
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {applyView, displayProfile} from '../../packages/renderer/shot.js';
+import {createRenderer} from '../../packages/renderer/runtime.js';
+import {applyView} from '../../packages/renderer/shot.js';
 import {presets,createScene} from './scene.js';
+import {landmarks,lookup} from '../../assets/scenes/landmarks.js';
 import {plan} from './map.js';
 
 const el=id=>document.getElementById(id);
@@ -13,7 +15,7 @@ async function read(file){
 async function world(context){
  const arrays=await Promise.all(['ground','valley','relief'].map(async k=>(await read(k+'.bin')).arrayBuffer()));
  const {scene,select}=createScene(arrays);
- const R=displayProfile(new T.WebGLRenderer({canvas:el('scene'),context,antialias:true}),T,.97);
+ const R=createRenderer(T,'survey',{canvas:el('scene'),context});
  const camera=new T.PerspectiveCamera(46,1,.22,18000),controls=new OrbitControls(camera,R.domElement);
  controls.maxPolarAngle=1.49;controls.minDistance=3;controls.maxDistance=4700;
  function draw(){if(!R.domElement.hidden)R.render(scene,camera)}
@@ -28,14 +30,19 @@ async function world(context){
    controls.target.fromArray(view.target);
    applyView(camera,view,innerWidth,innerHeight);
    controls.update();resize();
-   el('status').textContent=(year===2026?'Geometry study':'Historical reconstruction')+' · Drag to orbit · Pinch to zoom';
+   el('status').textContent=landmarks[i].kind==='demo'?'Lab example · Fictional placement · Visual only':(year===2026?'Geometry study':'Historical reconstruction')+' · Drag to orbit · Pinch to zoom';
   }};
 }
 async function start(){
  const data=await (await read('audit.json')).json();
  const map=plan(el('plan'),data,el('status')),toggle=el('switch'),flags=el('flags');
  let view,flat=true,index=0,flag=false;
- const buttons=[...document.querySelectorAll('[data-preset]')];
+ const buttons=landmarks.map(({label,id},i)=>{
+   const b=document.createElement('button');
+   b.textContent=label;b.dataset.preset=id;el('views').append(b);
+   b.onclick=()=>{if(i>2){flat=false;flag=false}show(i);history.replaceState(null,'','#'+id)};
+   return b;
+ });
  function show(i){
   if(flat&&i>2)i=0;
   index=i;
@@ -47,7 +54,7 @@ async function start(){
   const [title,x,z,w]=presets[i];el('name').textContent=title;
   if(flat)map.focus(x,z,w,flag);else view.show(i);
  }
- buttons.forEach((b,i)=>b.onclick=()=>{if(i>2){flat=false;flag=false}show(i)});
+
  toggle.onclick=()=>{flag=false;flat=!flat;show(index)};
  flags.onclick=()=>{flat=true;flag=!flag;show(index)};
  for(const [id,f]of [['less',1/1.5],['more',1.5]])el(id).onclick=()=>(flat?map:view).zoom(f);
@@ -55,7 +62,9 @@ async function start(){
  show(0);
  const context=el('scene').getContext('webgl2',{antialias:true});
  if(!context){el('name').textContent='2026 plan · WebGL 2 unavailable';return}
- try{view=await world(context);toggle.hidden=false;flat=false;show(1)}
+ try{view=await world(context);toggle.hidden=false;flat=false;
+ const route=()=>{const n=lookup(location.hash.slice(1));flat=false;show(n<0?1:n);buttons[index].scrollIntoView({inline:'nearest',block:'nearest'})};
+ window.addEventListener('hashchange',route);route()}
  catch(error){console.error(error);flat=true;view=null;toggle.hidden=true;show(0);el('name').textContent='Zborov · Plan view'}
 }
 start().catch(e=>{el('status').textContent='Could not load the geometry. Reload to try again.';console.error(e)});

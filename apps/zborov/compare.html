@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zborov · Photograph and rendering study</title>
+<meta name="theme-color" content="#101c1b">
+<style>
+@font-face{font-family:Display;src:url(media/display.woff);font-display:swap}
+@font-face{font-family:Sans;src:url(media/sans.ttf);font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#101c1b;color:#fff9e8;font:1rem/1.45 Sans,system-ui;--line:#40504d;--gold:#ebcf93;--quiet:#b5c4be}main,header,footer{max-width:1920px;margin:auto;padding-inline:clamp(18px,3.3vw,69px)}header,.bar,.row,.tools,.label,footer,nav,.switch{display:flex;align-items:center;gap:12px;justify-content:space-between}header{padding-block:17px;border-bottom:1px solid var(--line)}.logo{font:2.1rem/1 Display,serif;letter-spacing:-.035em;display:flex;align-items:center;gap:15px}.logo span,.caps{font:normal .79rem/1.35 Sans,sans-serif;color:var(--gold);text-transform:uppercase;letter-spacing:.16em}.logo span{border-left:1px solid var(--line);padding:5px 0 5px 15px}.bar{margin-top:clamp(24px,4vw,65px)}.tools{margin:24px 0 15px;flex-wrap:wrap}a{color:var(--gold);text-underline-offset:4px}nav{gap:8px}button,select,.link{font:inherit;border:1px solid #64716b;border-radius:2rem;background:#162624;color:inherit;line-height:1.15;padding:11px 18px;cursor:pointer;min-height:44px;text-decoration:none;touch-action:manipulation}.link:hover,button:hover,select:hover{background:#263b37}.solid,button[aria-pressed=true],.solid:hover{background:#fff6dc;color:#10251e;border-color:#fff6dc}.switch{padding:3px;border:1px solid #576964;border-radius:40px;gap:1px}.switch button{font-size:.93rem;min-height:36px;padding:8px 16px;border:0}h1{font:normal clamp(2.4rem,4.1vw,5.2rem)/1.08 Display,serif;letter-spacing:-.035em;margin:7px 0 0}.space{margin-right:auto}.pick{position:relative;max-width:100%}.pick:after{content:'';position:absolute;right:17px;top:16px;width:7px;height:7px;border:solid var(--gold);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}select{appearance:none;width:min(35vw,365px);padding-right:42px;text-overflow:ellipsis}.row{gap:6px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.solo{display:block;max-width:1180px;margin:auto}.label{height:47px;gap:8px}h2{font-size:1.08rem;font-weight:500;margin:0}.label small,.label button,.label a,#counter{font-size:.875rem;color:var(--quiet)}.label button{min-height:38px;border:none;padding:4px 0;background:none;color:var(--gold)}.media{overflow:hidden;aspect-ratio:1363/936;background:#223531;position:relative;border-radius:7px}img,iframe{display:block;width:100%;height:100%;border:0;object-fit:cover}img{cursor:zoom-in}.media img{position:absolute;inset:0}.media .empty{padding:14%;display:grid;place-content:center;height:100%;font-size:1.05rem}.notes{display:flex;align-items:start;gap:16px;justify-content:space-between;margin:23px 0 32px}.notes p{margin:0;max-width:75ch}.sub{font-size:.91rem;color:var(--quiet);margin-top:6px!important}.notes a{white-space:nowrap}.strip{display:flex;gap:9px;overflow-x:auto;padding:16px 0 15px;scrollbar-width:thin;scrollbar-color:#516864 transparent}.strip button{border-radius:7px;min-width:146px;padding:4px;border:1px solid transparent;color:var(--quiet);background:#182a27;text-align:left;font-size:.85rem}.strip img{height:79px;border-radius:4px;cursor:pointer}.strip span{display:block;margin:5px 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.strip [aria-current=true]{border-color:var(--gold);color:#ffe7af}.stripTitle{border-top:1px solid var(--line);padding-top:21px}footer{margin-block:24px;color:var(--quiet);font-size:.89rem;align-items:start;gap:20px}footer p{max-width:76ch;margin:0}dialog{border:0;background:#101c1b;color:inherit;margin:auto;border-radius:12px;width:min(94vw,1280px);padding:12px 19px 18px}dialog::backdrop{background:#000c}dialog img{max-height:76dvh;object-fit:contain;cursor:zoom-out}#split{--pos:50%}#split input{width:100%;margin:13px 0;accent-color:var(--gold);cursor:ew-resize}#topImg{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}#cut{height:100%;position:absolute;left:var(--pos);width:2px;background:white;box-shadow:0 0 10px #0007;pointer-events:none}#split .media{cursor:ew-resize;touch-action:pan-y}#split img{pointer-events:none}#cut:after{content:'Ⅱ';color:#111;position:absolute;top:calc(50% - 19px);left:-18px;background:#fff;border-radius:50%;text-align:center;width:38px;line-height:38px}[hidden]{display:none!important}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:960px){.grid{grid-template-columns:1fr 1fr}.grid:not(.two) #ref{grid-column:1/-1}#ref .media{max-height:43dvh;margin:auto;width:100%;aspect-ratio:16/9}#ref img{object-fit:cover}.row{flex:1}.pick,select{width:100%}.notes{flex-wrap:wrap}.logo span{display:none}}
+@media(max-width:660px){header{padding-block:10px}header a{font-size:.92rem}.bar{align-items:start;gap:6px}.bar nav{margin-top:5px}.bar button{padding:10px 13px}.bar h1{font-size:2.13rem}.tools{display:grid;grid-template-columns:1fr;gap:9px;margin:16px 0 5px}.row{display:grid;grid-template-columns:minmax(0,1fr) auto}.pick{min-width:0}.switch button{flex:1;padding-inline:8px}.grid,.grid.two{grid-template-columns:1fr;gap:7px}.grid:not(.two) #ref{grid-column:auto}#ref .media{max-height:none;aspect-ratio:1363/936}.label{height:40px}.notes{margin-top:16px}footer{display:block}footer a{display:block;margin-top:10px}#compare h2{font-size:1rem}}
+.grid.photo .media,#compare .grid.photo #ref .media{aspect-ratio:var(--ratio);max-height:none}.grid.photo img{object-fit:contain}@media(max-width:660px){.grid:not(.two){grid-template-columns:1fr 1fr;column-gap:9px}.grid:not(.two) #ref{grid-column:1/-1}.grid:not(.two) .label button{font-size:.8rem}.grid:not(.two) .label{height:38px}}
+.media .streetPath{position:absolute;pointer-events:none;inset:0;z-index:2;width:100%;height:100%}.grid:not(.tracing) .streetPath{display:none}#trace{margin:0 0 4px;background:transparent;color:var(--gold);border-color:#64716b;padding:8px 16px;min-height:39px}#trace[aria-pressed=true]{background:#faeac7;color:#0e211d}.sectionLinks{display:flex;flex-wrap:wrap;gap:10px 21px;align-items:center;margin:15px 0 0}.sectionLinks a{color:var(--quiet);font-size:.94rem;text-decoration:none;padding-block:5px}.sectionLinks a:hover,.sectionLinks a[aria-current=true]{color:var(--gold);text-decoration:underline;text-underline-offset:5px}.sectionLinks a[aria-current=true]{text-decoration-thickness:1px}.bar{margin-top:clamp(15px,2.4vw,38px)}@media(max-width:660px){.sectionLinks{flex-wrap:nowrap;white-space:nowrap;overflow:auto;scrollbar-width:none;margin-top:7px}.sectionLinks a{font-size:.86rem;padding-block:8px}.tools{margin-top:11px}.bar{margin-top:8px}.grid>section{min-width:0}.label{max-width:100%}.label button{white-space:nowrap}.grid:not(.two) .label button{font-size:.875rem}.grid:not(.two) .label h2{font-size:.95rem}.grid:not(.two) .label{gap:4px}.notes{gap:12px}.media img{max-width:100%}}</style><style>.galleryNav{display:flex;gap:9px;align-items:center}.bar h1{overflow-wrap:anywhere}.bar>div{min-width:0}.bar nav{flex-shrink:0}.label>*{min-width:0}
+@media(max-width:760px){.galleryNav .link{padding:9px 12px}.switch{max-width:100%}.switch button{font-size:.86rem;line-height:1.12;padding-inline:7px}header .logo span{display:none}}
+@media(max-width:480px){.bar{flex-wrap:wrap}.bar nav{flex-shrink:1}.bar h1{font-size:1.97rem}.label{height:auto;min-height:46px}.notes .link{white-space:normal}}
+@media(max-width:348px){.switch button{padding-inline:4px;font-size:.79rem}}
+#planTools{display:flex;flex-direction:row;gap:9px;align-items:center;flex-wrap:wrap;margin:9px 0}
+#planTools:has(> [hidden]:first-child + [hidden]){margin:0}
+#planTools button,#planTools a{display:inline-flex;align-items:center;margin:0;gap:8px;font-size:.94rem;min-height:43px;padding:9px 14px}
+#planLink{border:1px solid var(--gold);color:var(--gold)}
+#planLink:hover{color:#fff9e8}
+#legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-left:4px;color:#e3e7dd;font-size:.92rem}
+#legend span{display:flex;align-items:center;gap:6px}
+#legend span:before{content:'';display:inline-block;width:18px;border-top:3px solid var(--swatch)}
+#panels.wipe{max-width:min(850px,76vh);margin:auto}
+#cut{z-index:4}
+#slide img{cursor:ew-resize}
+@media(max-width:680px){#planTools{gap:7px}#planTools button,#planTools a{font-size:.86rem;padding:8px 10px}#legend{margin:6px 0 0;font-size:.85rem;gap:5px 14px}#slide{touch-action:pan-y}#split .label small{font-size:.76rem}#split .label{gap:4px}}
+</style></head>
+<body>
+<header><div class="logo">Zborov <span>Slovakia · 2026</span></div><div class="galleryNav"><a class="link" href="./#2026/atlas">Street atlas</a>%%MENU_BUTTON%%</div></header>
+<main id="compare" hidden>
+<div class="sectionLinks" id="groups"><a href="#2">Duklianska</a><a href="#35">Šarišská</a><a href="#53">Centre</a><a href="#81">Landmarks</a><a href="#86">Interiors</a><a href="#93">Photos</a><a href="#96">21 street plans</a><a href="#117">Site plans</a></div>
+<div class="bar"><div><div class="caps" id="area"></div><h1 id="title"></h1></div><nav><button id="prev" aria-label="Previous view">Prev</button><button id="next" aria-label="Next view">Next</button></nav></div>
+<div class="tools"><div class="row"><div class="pick"><select id="menu" aria-label="Select a camera"></select></div><span id="counter"></span></div><div class="switch" aria-label="Layout"><button id="all">Side by side</button><button id="swipe">Split view</button><button id="match">Renders</button></div></div>
+<div id="planTools"><a class="link" id="planLink" hidden>View from above</a><button aria-pressed="true" id="trace" hidden>Street line</button><button id="mapSwipe" aria-pressed="false" hidden>Aerial vs 3D</button><div id="legend" hidden><span style="--swatch:#ffbf55">Road edge</span><span style="--swatch:#ff8196">Fence</span><span style="--swatch:#64e6f7">Roof</span><span style="--swatch:#eaf0ce">Paving</span></div></div><div class="grid" id="panels">
+<section id="ref"><div class="label"><h2 id="reference">Street View</h2><small id="date"></small><a id="maps" target="_blank" rel="noopener">Open source</a></div><div class="media" id="reel"></div></section>
+<section id="first"><div class="label"><h2>Cycles</h2><button data-zoom="sun">Enlarge</button></div><div class="media"><img alt="Path-traced Cycles render" id="sun"></div></section>
+<section id="last"><div class="label"><h2>Three.js</h2><button data-zoom="raster">Enlarge</button></div><div class="media"><img alt="Three.js WebGL render" id="raster"></div></section>
+<section id="split" hidden><div class="label"><h2 id="slideLeft">Cycles</h2><small>Drag to compare</small><h2>Three.js</h2></div><div class="media" id="slide"><img alt="Three.js" id="bottomImg"><img alt="Cycles" id="topImg"><div id="cut"></div></div><input aria-label="Reveal Cycles over Three.js" type="range" id="slider" min="0" max="100" value="50"></section>
+</div>
+<div class="notes"><div><p id="details"></p><p class="sub" id="evidence"></p></div><a class="link solid" id="enter">Explore in 3D</a></div>
+<div class="stripTitle caps">More viewpoints</div><div class="strip" id="strip"></div>
+</main>
+<p id="waiting" style="padding:30px">Opening the camera register…</p>
+<footer><p>The 2026 model uses 2025 aerial imagery, mapped outlines and street observations. Both renders share a camera. The north-up plans align all 21 streets with the aerial survey. Google may change the panorama, zoom or crop. The Three.js image uses the village meshes and shaders with a fixed WebGL lighting setup. Live detail varies by device.</p><a href="./#2026/village-3">Village overview</a></footer>
+<dialog id="zoom"><div class="label"><h2 id="zoomLabel"></h2><button id="close">Close</button></div><img id="large" alt="Enlarged comparison"></dialog>
+<script>
+const $=s=>document.getElementById(s)
+let items=[],current=0,layout='all',tracing=true,aerialData=''
+$('trace').onclick=()=>{
+ tracing=!tracing;$('legend').hidden=!tracing||!items[current].kinds;$('trace').setAttribute('aria-pressed',String(tracing));$('panels').classList.toggle('tracing',tracing)
+}
+let mosaic
+function aerial(q){
+ const [x,z,span]=q.bounds
+ $('maps').href='media/atlas25.jpg'
+ $('reference').textContent='Ortho'
+ $('evidence').textContent=q.kinds?'The outlines come from the 3D model. The 2025 aerial has one pixel per 50 cm. Trees and shadows obscure parts of the fences.':'Scale matched to the survey. The street line follows OpenStreetMap. Building outlines and trees are approximate.'
+ const img=new Image();img.alt='Slovak aerial survey, '+q.n
+ img.onclick=()=>enlarge(img,'2025 ortho')
+ $('reel').append(img)
+ $('mapSwipe').disabled=true
+ if(!mosaic){mosaic=new Image();mosaic.src='media/atlas25.jpg'}
+ mosaic.decode().then(()=>{
+  if(items[current]!==q)return
+  const c=document.createElement('canvas');c.width=c.height=Math.min(span*2,1550)
+  const g=c.getContext('2d')
+  g.imageSmoothingQuality='high';g.drawImage(mosaic,(x+1000)*2,(z+900)*2,span*2,span*2,0,0,c.width,c.height)
+  aerialData=img.src=c.toDataURL('image/png')
+  $('mapSwipe').disabled=false
+  if(layout==='mapSwipe'){$('topImg').src=aerialData;$('topImg').hidden=false}
+ }).catch(()=>{
+  if(items[current]!==q)return
+  img.alt='Use Open source for the 2025 survey.'
+  if(layout==='mapSwipe')setLayout('all')
+ })
+ const ns='http://www.w3.org/2000/svg'
+ for(const el of document.querySelectorAll('.grid .media')){
+  const svg=document.createElementNS(ns,'svg')
+  svg.setAttribute('viewBox','0 0 1000 1000');svg.setAttribute('class','streetPath');svg.setAttribute('aria-hidden','true')
+  for(const [j,line] of q.lines.entries())for(const [color,w]of q.kinds?[['#101918c9',6],[{road:'#ffbf55',roof:'#64e6f7',fence:'#ff8196',paving:'#eaf0ce'}[q.kinds[j]],3.35]]:[['#141f22ac',10],['#ffbd52',5]]){
+
+   const p=document.createElementNS(ns,'polyline')
+   p.setAttribute('points',line.map(([u,v])=>[(u-x)*1000/span,(v-z)*1000/span].join(',')).join(' '))
+   p.setAttribute('stroke-width',w);p.setAttribute('stroke',color);p.setAttribute('fill','none');p.setAttribute('stroke-linecap','round')
+   svg.append(p)
+  }
+  el.append(svg)
+ }
+}
+const id=()=>{const n=Number(location.hash.slice(1)||2);return Number.isInteger(n)&&n>=0&&n<items.length?n:2}
+const frame=(k,i)=>'media/'+k+'/'+i+'.webp'
+function setLayout(mode){
+ const data=items[current]
+ if(mode==='mapSwipe'&&!data.kinds)mode='all'
+ layout=mode
+ const wipe=mode==='mapSwipe',ref=!!(data.link||data.photo||data.bounds),show=ref&&mode!=='match'&&!wipe,split=mode==='swipe'||wipe
+ $('slideLeft').textContent=wipe?'2025 ortho':'Cycles'
+ $('topImg').alt=wipe?'2025 ortho':'Cycles'
+ $('slider').setAttribute('aria-label',wipe?'Reveal the aerial over the model':'Reveal Cycles over Three.js')
+ $('topImg').hidden=wipe&&!aerialData
+ $('topImg').src=wipe?(aerialData||frame('raster',current)):frame('sun',current)
+ $('mapSwipe').setAttribute('aria-pressed',String(wipe))
+ $('ref').hidden=!show;$('first').hidden=$('last').hidden=split;$('split').hidden=!split
+ $('panels').className='grid'+(!show&&split?' solo':!show||split?' two':'')
+ $('panels').classList.toggle('wipe',wipe)
+ $('panels').classList.toggle('photo',!!(data.photo||data.bounds));$('panels').classList.toggle('tracing',tracing);$('panels').style.setProperty('--ratio',data.bounds?'1':({93:'1280/850',94:'1280/904',95:'768/1024'})[current]||'1363/936')
+ for(const m of ['all','match','swipe'])$(m).setAttribute('aria-pressed',String(m===mode))
+ $('all').disabled=!ref
+ if(!ref&&mode==='all'){$('match').setAttribute('aria-pressed','true');$('all').setAttribute('aria-pressed','false')}
+}
+function pick(i){location.hash=String((i+items.length)%items.length)}
+function show(){
+ const i=current=id(),q=items[i]
+ $('area').textContent=q.group+'  /  2026';$('title').textContent=q.n;document.title=q.n+' · Zborov'
+ $('counter').textContent=(i+1)+' / '+items.length;$('menu').value=i
+ $('date').textContent=q.date||'';$('reference').textContent=q.photo?'Photograph':'Street View'
+ $('details').textContent=q.detail;$('evidence').textContent=q.points?q.points+' alignment points · '+(q.photo?'Municipal archive':'Street panorama')+' · 2026 model':q.link?'Approximate camera · Some details inferred':'Inferred reconstruction · No matched photograph'
+ $('enter').href='./#2026/village-'+q.stop
+ $('reel').replaceChildren();$('maps').href=q.link||('media/'+q.photo)
+ for(const e of document.querySelectorAll('.streetPath'))e.remove()
+ for(let link of $('groups').children){
+  const selected=q.group===items[Number(link.hash.slice(1))].group
+  link.setAttribute('aria-current',String(selected))
+  if(selected&&$('groups').scrollWidth>$('groups').clientWidth)$('groups').scrollLeft=link.offsetLeft-$('groups').offsetLeft-8
+ }
+ aerialData=''
+ $('trace').hidden=!q.bounds
+ $('mapSwipe').hidden=!q.kinds
+ $('legend').hidden=!q.kinds||!tracing
+ $('trace').textContent=q.kinds?'Model outlines':'Street line'
+ $('planLink').hidden=!q.kinds&&!q.planIndex
+ $('planLink').textContent=q.kinds?'Street View':'View from above'
+ $('planLink').href='#'+(q.planIndex??q.photoIndex??i)
+ if(q.bounds)aerial(q)
+ else if(q.photo){
+  const img=new Image();img.src='media/'+q.photo;img.alt=q.detail;img.onclick=()=>enlarge(img,'Photograph');$('reel').append(img)
+ }else if(q.src){
+  const embed=document.createElement('iframe');embed.title=q.n+' · Google Street View';embed.allowFullscreen=true;embed.loading='lazy';embed.referrerPolicy='strict-origin-when-cross-origin';embed.src=q.src+'&hl='+document.documentElement.lang;$('reel').append(embed)
+ }else if(q.link){
+  const a=document.createElement('a');a.href=q.link;a.target='_blank';a.rel='noopener';a.className='empty';a.textContent='Open this panorama in Google Maps';$('reel').append(a)
+ }
+ $('sun').src=$('topImg').src=frame('sun',i);$('raster').src=$('bottomImg').src=frame('raster',i)
+ for(const el of $('strip').children)el.setAttribute('aria-current',String(+el.dataset.index===i))
+ let e=$('strip').children[i];$('strip').scrollLeft=e.offsetLeft-$('strip').offsetLeft-$('strip').clientWidth/2+e.offsetWidth/2
+ setLayout(layout)
+}
+function enlarge(img,n){$('large').src=img.src;$('zoomLabel').textContent=n+' · '+items[current].n;$('zoom').showModal()}
+for(const b of document.querySelectorAll('[data-zoom]')){const el=$(b.dataset.zoom);b.onclick=el.onclick=()=>enlarge(el,el===$('sun')?'Cycles':'Three.js')}
+$('large').onclick=$('close').onclick=()=>$('zoom').close()
+$('slider').oninput=()=>$('split').style.setProperty('--pos',$('slider').value+'%')
+function move(e){let r=$('slide').getBoundingClientRect();$('slider').value=(e.clientX-r.x)/r.width*100;$('slider').oninput()}
+$('slide').onpointerdown=e=>{$('slide').setPointerCapture(e.pointerId);move(e)}
+$('slide').onpointermove=e=>{if($('slide').hasPointerCapture(e.pointerId))move(e)}
+for(let mode of ['all','match','swipe','mapSwipe'])$(mode).onclick=()=>setLayout(mode)
+$('prev').onclick=()=>pick(current-1);$('next').onclick=()=>pick(current+1)
+$('menu').onchange=e=>pick(+e.target.value)
+addEventListener('hashchange',show)
+document.addEventListener('languagechange',()=>{
+ if(!items?.length||current===undefined)return
+ const iframe=$('reel').querySelector('iframe')
+ if(iframe&&items[current]?.src)iframe.src=items[current].src+'&hl='+document.documentElement.lang
+})
+addEventListener('keydown',e=>{if($('worldMenu').open||e.target.matches('select,input')||$('zoom').open)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight')pick(current+(e.key==='ArrowLeft'?-1:1))})
+fetch('media/compare.json').then(r=>r.json()).then(a=>{
+ items=a;let group
+ for(let [i,d] of items.entries()){
+  if(group?.label!==d.group){group=document.createElement('optgroup');group.label=d.group;$('menu').append(group)}
+  group.append(new Option((i+1)+' · '+d.n+' · '+(d.date||d.group),i))
+  let btn=document.createElement('button'),img=new Image(),span=document.createElement('span')
+  btn.dataset.index=i;btn.onclick=()=>pick(i);img.alt='';img.loading='lazy';img.src=frame('small',i);span.textContent=(i+1)+' · '+d.n;btn.append(img,span);$('strip').append(btn)
+ }
+ $('waiting').hidden=true;$('compare').hidden=false;show()
+}).catch(e=>{$('waiting').textContent='The camera register did not load. Refresh to try again.'})
+</script></body></html>

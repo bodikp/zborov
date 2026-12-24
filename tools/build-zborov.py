@@ -1,0 +1,82 @@
+"""Assemble Makovica from repository source. Never load code from a media pack."""
+import base64, hashlib, json, os, shutil, subprocess, sys, tempfile
+from pathlib import Path
+root=Path(__file__).resolve().parents[1]
+app=root/'apps/zborov'
+os.chdir(root)
+subprocess.run(['node','tools/check-public.mjs'],check=True)
+out=root/'exports/site-zborov'
+archive=Path(os.environ['ZBOROV_ARCHIVE']).resolve() if os.getenv('ZBOROV_ARCHIVE') else None
+TEXTURES=['carpentryOak.webp', 'carpentryShake.webp', 'carpentryShakeN.webp', 'carpentryTile.webp', 'carpentryTileN.webp', 'cliff.webp', 'cliffn.webp', 'cobblestone_floor_01_diff.webp', 'cobblestone_floor_01_nor_gl.webp', 'grass.webp', 'leaves.webp', 'meadow.webp', 'normal.webp', 'oak.png', 'path.webp', 'plaster.webp', 'plastern.webp', 'sky.webp', 'stones.webp', 'tree0.webp', 'tree1.webp', 'tree2.webp', 'tree3.webp', 'wood_table_001_diff.webp', 'wood_table_001_nor_gl.webp']
+def copy(a,b):
+    if a.is_symlink() or not a.is_file(): raise ValueError(a.name)
+    shutil.copyfile(a,b)
+def digest(data):return hashlib.sha256(data).hexdigest()[:12]
+with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
+    stage=Path(tmp)
+    src=stage/'world'
+    shutil.copytree(root/'packages/world',src)
+    shutil.copytree(root/'packages/renderer',stage/'renderer')
+    shutil.copytree(root/'assets',stage/'assets')
+    os.chdir(src)
+    for name in ['app.js','input.js','history.js','ui.html']:copy(app/name,src/name)
+    shutil.copytree(app/'language',src/'language')
+    assets={}
+    for name in ['ground','relief','valley']:
+        raw=subprocess.check_output(['node','--input-type=module','-e',f"import {{elevation}} from './terrain.mjs';process.stdout.write(elevation('{name}'))"])
+        assets[name+'.bin']='data:application/octet-stream;base64,'+base64.b64encode(raw).decode()
+    dest=stage/'output'
+    dest.mkdir()
+    stops=[]
+    if archive:
+        # The archive supplies data only. Both support pages are built locally.
+        copy(app/'atlas.html',dest/'atlas.html')
+        media=archive/'dist/media'
+        (dest/'media').mkdir()
+        copy(app/'atlas.js',dest/'media/atlas.js')
+        copy(src/'geo/samples.js',dest/'media/samples.js')
+        for p in media.rglob('*'):
+            if p.is_dir() or p.suffix=='.js':continue
+            target=dest/'media'/p.relative_to(media)
+            target.parent.mkdir(parents=True,exist_ok=True)
+            if p.suffix not in ('.webp','.jpg','.jpeg','.png','.lut','.ttf','.woff','.json','.svg','.avif'):raise ValueError(p.name)
+            copy(p,target)
+            if p.parent!=media:continue
+            assets[p.name]='media/'+p.name+('?v='+digest(p.read_bytes()) if p.suffix=='.lut' else '')
+        stops=[r['stop'] for r in json.loads((media/'compare.json').read_text())]
+        data=archive/'src'
+        for k in ['cloud.bin','landcover.bin','surface.bin']:
+            assets[k]='data:application/octet-stream;base64,'+base64.b64encode((data/'data'/k).read_bytes()).decode()
+        for k in ['route','plates','approaches','street','sarisViews','district','faces','geo/cemetery']:
+            copy(data/(k+'.json'),src/(k+'.json'))
+        for k in ['streetUI','streetAtlas','villageStops']:copy(app/(k+'.js'),src/(k+'.js'))
+        copy(app/'furniture.js',src/'geo/gardens.js')
+        Path('cameraData.js').write_text("import fortPhotos from './route.json';import villagePhotos from './plates.json';export {fortPhotos,villagePhotos}")
+        for p in data.glob('LICENSE*'):copy(p,src/p.name)
+        copy(data/'language/credits.json',src/'language/credits.json')
+    else:
+        for k in ['cloud','surface','landcover']:assets[k+'.bin']=','
+        for k in TEXTURES:assets[k]=None
+        Path('faces.json').write_text('[]')
+        Path('language/credits.json').write_text('{}')
+        copy(root/'packages/world/SOURCES.md',src/'LICENSE-sources')
+        copy(root/'node_modules/three/LICENSE',src/'LICENSE-three')
+        with open('villageStops.js','a') as f:f.write('\nexport const atlasStart=Infinity,memorialStart=Infinity;')
+        copy(app/'no-media.js',src/'streetUI.js')
+        Path('streetAtlas.js').write_text("export {openAtlas} from './streetUI.js'")
+    sys.path.insert(0,str(src))
+    from language.build_locale import localized
+    if archive:(dest/'compare.html').write_text(localized((app/'compare.html').read_text()))
+    page=localized(Path('ui.html').read_text().replace('%%STOPS%%',json.dumps(stops)).replace('%%STILLS%%',Path('language/stills.js').read_text() if archive else ''),model=True)
+    if not archive:
+        page=page.replace('</head>','<style>#compare,#studyLandmark,#zImage,#menuGallery,#menuAtlas,#openAtlas,#sarArea,#doorArea,#streetAlbum,#studioOpen,#faceList,a[href*="atlas.html"],a[href*="compare.html"],a[href^="media/"]{display:none!important}</style></head>')
+        page=page.replace('src:url(media/display.woff)','src:local(Georgia)').replace('src:url(media/sans.ttf)','src:local(Arial)')
+    js=subprocess.check_output([root/'node_modules/.bin/esbuild','app.js','--bundle','--minify','--format=iife','--target=es2020','--legal-comments=none'])
+    bundle=b'const assets='+json.dumps(assets).encode()+b';\n'+js
+    (dest/'model.js').write_bytes(bundle)
+    (dest/'index.html').write_text(page.replace('src="model.js"',f'src="model.js?v={digest(bundle)}"'))
+    (dest/'revision.json').write_text(json.dumps(dict(revision=os.getenv('REVISION','local'),archive=bool(archive),model=digest(bundle))))
+    os.chdir(root)
+    if out.exists():shutil.rmtree(out)
+    shutil.copytree(dest,out)
+    print('Built',out,'with archive' if archive else 'media-free')

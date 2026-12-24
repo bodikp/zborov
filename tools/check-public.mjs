@@ -42,7 +42,7 @@ export function checkEntry(name,text){
 }
 export function checkPublic(){
  const seen=new Set();
- for(const dir of ['packages/world','packages/renderer','apps/world']){
+ for(const dir of ['packages/world','packages/renderer','apps/world','apps/zborov']){
    for(const name of files(dir)){
     checkEntry(name,readFileSync(file(name),'utf8'));seen.add(name);
    }

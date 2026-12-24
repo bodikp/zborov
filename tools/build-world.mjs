@@ -10,6 +10,7 @@ await mkdir('dist/vendor',{recursive:true});
 for(const name of ['three.core.min.js','three.module.min.js'])
   await cp('node_modules/three/build/'+name,'dist/vendor/'+name);
 await cp('node_modules/three/examples/jsm/controls/OrbitControls.js','dist/vendor/OrbitControls.js');
+await cp('node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js','dist/vendor/RoundedBoxGeometry.js');
 await cp('node_modules/three/LICENSE','dist/vendor/LICENSE-three');
 await cp('apps/world/index.html',out+'index.html');
 await cp('packages/world/SOURCES.md',out+'sources.txt');

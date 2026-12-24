@@ -22,7 +22,9 @@
     "check:privacy": "node tools/check-public.mjs",
     "prepare:world": "node tools/prepare-world.mjs",
     "render:world": "blender -b --factory-startup --python-exit-code 1 -P tools/world-cycles.py",
-    "sync:world": "node tools/sync-world.mjs"
+    "sync:world": "node tools/sync-world.mjs",
+    "build:zborov": "python3 tools/build-zborov.py",
+    "build:all": "npm run build && npm run build:zborov"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.1",

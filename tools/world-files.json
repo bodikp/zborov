@@ -153,7 +153,33 @@
     "packages/world/water.json",
     "packages/world/waypoints.js",
     "packages/world/winter.js",
-    "packages/world/works.js"
+    "packages/world/works.js",
+    "packages/renderer/runtime.js",
+    "apps/zborov/app.js",
+    "apps/zborov/furniture.js",
+    "apps/zborov/history.js",
+    "apps/zborov/language/build_locale.py",
+    "apps/zborov/language/format.js",
+    "apps/zborov/language/menu.css",
+    "apps/zborov/language/menu.html",
+    "apps/zborov/language/runtime.js",
+    "apps/zborov/language/sk.json",
+    "apps/zborov/language/stills.js",
+    "apps/zborov/no-media.js",
+    "apps/zborov/streetAtlas.js",
+    "apps/zborov/streetUI.js",
+    "apps/zborov/ui.html",
+    "apps/zborov/villageStops.js",
+    "apps/zborov/atlas.js",
+    "apps/zborov/atlas.html",
+    "apps/zborov/compare.html",
+    "packages/renderer/diagnostics.js",
+    "packages/renderer/display.js",
+    "packages/renderer/lighting.js",
+    "packages/renderer/materials.js",
+    "packages/renderer/resolve.js",
+    "packages/renderer/navigation.js",
+    "apps/zborov/input.js"
   ],
   "reviewed": {
     "packages/world/channel.json": "f169ae48489e8c38e1c7e0dd7c08afecec9887f12f4c727b0ec20e03f796aa63",
@@ -174,6 +200,7 @@
     "packages/world/roof25.json": "35557f9f41c1e7253956504652b909bf068da817729d6ff53633888876e3f8db",
     "packages/world/saris.json": "cd657508cf8b5851bef64cc4fada8e0c57e105884f47fac72694bebe67dff47e",
     "packages/world/tree25.json": "7819d9ae75bfb10b267e4306d3218b9f0f937a24eb7fbd03c4d00be19ec49f30",
-    "packages/world/water.json": "337f683140bbabcd8461a3c39b6411873c101586348f7cf3750acb0cdc43bfd2"
+    "packages/world/water.json": "337f683140bbabcd8461a3c39b6411873c101586348f7cf3750acb0cdc43bfd2",
+    "apps/zborov/language/sk.json": "374aa55ee60a983f617248522c149f6c5ce534753df2ef2ae117a2f5ad2fafd7"
   }
 }

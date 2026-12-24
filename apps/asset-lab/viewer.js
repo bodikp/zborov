@@ -1,4 +1,5 @@
-import {displayProfile,softwareGPU} from './renderer/shot.js';
+import {createRenderer,studioLights} from './renderer/runtime.js';
+import {softwareGPU} from './renderer/shot.js';
 import * as T from 'three';
 import { species, sizes, variants, trees, specimen } from './assets/vegetation/catalog.js';
 import { grasses, covers, buildPatch } from './assets/ground/index.js';
@@ -25,11 +26,7 @@ const app = $('app'),
 const v = (...args) => new T.Vector3(...args);
 const scene = new T.Scene(),
   camera = new T.PerspectiveCamera(32, 1, 0.01, 100);
-const sky = new T.HemisphereLight(0xe6efff, 0xd6c5a2, 1.57),
-  sun = new T.DirectionalLight(0xfff0d5, 3.1),
-  rim = new T.DirectionalLight(0xfff1cb, 1.05);
-rim.position.set(2, 3, -4);
-sun.castShadow = true;
+const {sky,sun,rim}=studioLights(T);
 const floor = new T.Mesh(
   new T.PlaneGeometry(240, 240),
   new T.ShadowMaterial({ color: 0x2e381d, opacity: 0.24, transparent: true, depthWrite: false }),
@@ -84,8 +81,9 @@ const context =
     powerPreference: 'high-performance',
   }) || canvas.getContext('webgl2', { alpha: true, antialias: false });
 const renderer = context
-  ? new T.WebGLRenderer({ canvas, context, alpha: true, antialias: true })
+  ? createRenderer(T,'lab',{canvas,context})
   : softwareRenderer(canvas, sun, state);
+if (renderer?.cpu) Object.assign(renderer.shadowMap,{enabled:true,type:T.PCFShadowMap,autoUpdate:false});
 const software = softwareGPU(context);
 const lens = context && macroLens(renderer);
 const meter = stats(scene, renderer);
@@ -1109,10 +1107,7 @@ if (renderer) {
     $('perf').title = 'Performance · CPU preview';
   }
   renderer.info.autoReset = false;
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = T.PCFShadowMap;
-  renderer.shadowMap.autoUpdate = false;
-  displayProfile(renderer,T);
+
   const resolution = software ? 512 : Math.min(renderer.capabilities.maxTextureSize, 1536);
   sun.shadow.mapSize.set(resolution, resolution);
   new ResizeObserver(() => resize()).observe(canvas);

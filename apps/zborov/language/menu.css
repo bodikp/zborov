@@ -1,0 +1,23 @@
+#worldToggle,#worldMenu button,#worldMenu a{font:500 15px/1.35 Sans,system-ui,sans-serif;color:#fbf6e8;text-decoration:none;cursor:pointer;letter-spacing:normal;min-height:0;text-shadow:none;box-sizing:border-box;touch-action:manipulation;pointer-events:auto}
+#worldToggle,#worldMenu #menuClose{border:1px solid #aeb5a882;display:grid;place-items:center;border-radius:50%;width:45px;height:45px;padding:0;background:#0f1e1bde;flex:none;backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
+#worldMenu #menuClose{height:38px;width:38px;border-color:#c1ccbd5e}
+#worldMenu svg,#worldToggle svg{height:21px;width:21px;flex:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none;pointer-events:none}
+#worldToggle:hover,#worldMenu #menuClose:hover,#worldMenu .menuLinks :is(button,a):hover{background:#32433e}
+#worldToggle[aria-expanded=true]{background:#f7edce;color:#172722}
+#worldMenu{position:fixed;inset:0;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));margin:0 0 auto auto;color:#fff6df;background:#10231ffa;border-radius:23px;border:1px solid #b7c4b95c;box-shadow:0 15px 70px #07191277;padding:20px 22px 19px;max-height:calc(100dvh - max(30px,env(safe-area-inset-top) + env(safe-area-inset-bottom) + 8px));width:min(350px,100vw - 28px);max-width:none;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;font-family:Sans,system-ui,sans-serif}
+#worldMenu::backdrop{background:#05131176}
+#worldMenu:not([open]){display:none}
+#worldMenu .menuHead{display:flex;justify-content:space-between;align-items:center;gap:15px}
+#worldMenu h3{margin:0;font:500 36px/1.14 Display,Georgia,serif;letter-spacing:-.03em}
+#worldMenu .menuEyebrow{color:#e6cb91;text-transform:uppercase;font:550 11px/1.35 Sans,system-ui;letter-spacing:.19em;margin:22px 0 9px}
+#localeChoices{display:flex;border-radius:40px;border:1px solid #9bada267;padding:3px;gap:4px;background:#081612}
+#localeChoices button{background:none;flex:1;border:0;padding:10px 4px;display:flex;align-items:center;justify-content:center;border-radius:25px;height:auto}
+#localeChoices button[aria-pressed=true]{background:#fff4d8;color:#132720}
+#worldMenu .menuLinks :is(button,a){position:static;justify-content:flex-start;display:flex;align-items:center;gap:12px;width:100%;height:auto;padding:12px 8px 12px 4px;border:0;margin:0;background:none;border-radius:8px;text-align:left;white-space:normal;backdrop-filter:none;box-shadow:none}
+#worldMenu .menuLinks :is(button,a)::after{content:'';width:7px;height:7px;border:solid #c2cfc4;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin:0 2px 0 auto;flex:none}
+#worldMenu .menuLinks svg{width:19px;height:19px;color:#e3dcca}
+#worldMenu :focus-visible,#worldToggle:focus-visible{outline:2px solid #dfc794;outline-offset:2px}
+body:has(#worldMenu[open]){overflow:hidden}
+@media(max-width:720px){#worldToggle{width:40px;height:40px}}
+@media(max-width:380px){#worldToggle{width:37px;height:37px}#worldMenu{padding:16px}}
+@media(max-height:540px){#worldMenu{padding-top:12px;padding-bottom:12px}#worldMenu .menuEyebrow{margin-top:12px}}

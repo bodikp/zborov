@@ -1,0 +1,25 @@
+// Pages are keyed to the printed editions in the research register.
+const g="https://www.epa.hu/05100/05193/00009/pdf/EPA05193_tortenelem_es_muzeologia_2020-2021_1-2_055-140.pdf#page="
+const host='https://hradzborov.sk/index.php?Itemid=68&catid=1%3Ahistoria-hradu&option=com_content&view=article&id='
+const gate=host+'107%3Ahradne-brany-',room=host+'68%3Ainventare-hradu-makovica-z-r-1634-a-z-r-1641'
+export const inventoryURL='https://real-eod.mtak.hu/1854/2/2_MHHS_Irok_Scriptores_24.pdf#page='
+export const letter='https://real-j.mtak.hu/13640/1/Szazadok_1873.pdf#page=221'
+export const thaly='https://real-eod.mtak.hu/1192/1/msodikrkcz00thal.pdf#page=34'
+export const history={
+ home:['19 February 1680','A meal on the hill','Ilona Zrínyi wrote that Imre Thököly came up for lunch on Monday and left soon after. Historian Kálmán Thaly dates the visit to 19 February. The precise dining room, weather, menu and household activity are imagined.','Letter of 21 February',letter],
+ bridge:['Excavated remains','Lower Gate','A pit about 2.8 by 1.5 m and 2.9 m deep, paving and postholes survive. The model tests a pivoting deck over the pit. The oak supports, handrails and chain angles are interpretations.','Prešov excavation account','https://www.pamiatky.sk/aktuality/detail/aktuality-kpu-presov'],
+ guard:['Material evidence','A sentry at the gate','A guardroom lay to the left of the passage. Excavators found clay pipes. The smoking equipment, benches and person on duty suggest a possible shift.','Štefan Hanuščin · Hradné brány',gate],
+ passage:['Surviving feature','The Old Gate','Part of the portal and a wall with stone seats survived. The second storey, fittings and the route from this gate to the rising bridge are reconstructed.','Štefan Hanuščin · Hradné brány',gate],
+ cellar:['Recorded in 1634','Under the lower ward','A vaulted cellar had room for seventy barrels. The exposed casks illustrate storage. The 1680 stock level and exact bay are unknown.','Castle inventories · 1634 and 1641',room],
+ bakery:['Recorded in 1634','Bread for the household','A bakehouse is recorded in the lower ward. The oven, bread, workbench and supplies illustrate the space needed to operate it.','Castle inventories · 1634 and 1641',room],
+ kitchen:['Recorded by 1641','By the hearth','A damaged kitchen had been repaired by 1641. The cooking fire, crockery and preparation table suggest one arrangement in a service range. Its position remains open.','Castle inventories · 1634 and 1641',room],
+ vinegar:['Comparison · April 1684','Beside the Middle Gate','A later clerk describes fourteen barrels on a brick floor. They are shown as a dated comparison. The store was empty in the earlier 1641 list.','Room and gate account',gate],
+ hall:['Palace record · 1671','Five windows for daylight','The upper castle had a middle-level hall with five glazed windows. The February letter places the meal on this hill. The table, food and choice of this particular hall are illustrative.','Gyulai · p. 98, note 169',g+44],
+ watch:['Recorded use','Above the wards','The castle association describes wooden stairs inside Nebojsa. The five returning flights and the entry stair here are one way to fit the surviving shell. The night watchman had a tiled stove and two copper drums. The clock and bell occupied the top of the tower. The storey height, clock dial and furnishings are proposed.','Štefan Hanuščin · Hradné brány',gate],
+ chamber:['Palace record · 1671','Glass in the corner room','The clerk lists three windows with hexagonal panes, a stone chimney, a wall cupboard, 37 Venetian drinking vessels and 18 glass covers. Their forms and placement here are estimates.','Gyulai · p. 98, note 169',g+44],
+ treasury:['Inventory · 21 March 1680','Inside the treasury','A rack by the town window and four silver heraldic pieces in a blind recess on the pond side help test a possible location. The clerk supplies no floor plan. A timber gallery above the surviving wall and the stair down to the store are proposed connections. This view represents a separate day, 31 days after the lunch.','Kálmán Thaly, ed. · pp. 683–686',inventoryURL+699],
+ middle:['Written account','Rising bridge','The approach led over a sloping wooden bridge to a drawbridge on a stone pier. The bridge length and gradient are estimates.','Gate account',gate],
+ upper:['Hypothetical geometry','Upper Gate','A timber stair rose through a covered gallery to another drawbridge. Very little of the upper entrance survives. The stair pitch, landing and tower profile are a possible solution.','Gate account',gate],
+ bastion:['Earlier accounts','Covering the defences','The 1671 account mentions shingles laid in 1669. Roof heights, colours, dormers and flags are visual hypotheses. The standing traces constrain the footprint.','Bastion history',host+'106%3Ahradne-basty']
+}
+export const byView=['home','bridge','guard','cellar','bastion','treasury','watch','hall','bastion','bastion','home','passage','middle','upper','upper','hall','hall','home','kitchen']

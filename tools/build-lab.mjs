@@ -1,12 +1,14 @@
 import { cp, mkdir, rm, writeFile, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
-const revision = process.argv[2];
+const revision = process.argv[2] || process.env.REVISION;
 if (revision && !/^[a-f0-9]{40}$/.test(revision)) throw new Error('Expected a full Git commit SHA');
 await rm('dist', { force: true, recursive: true });
 await mkdir('dist/vendor', { recursive: true });
 const copy = (src, target) => cp(src, 'dist/' + target, { recursive: true });
 await copy('apps/asset-lab', '');
+await copy('packages/renderer/diagnostics.js','renderer/diagnostics.js');
+await copy('packages/renderer/runtime.js','renderer/runtime.js');
 await copy('packages/renderer/shot.js','renderer/shot.js');
 await copy('assets', 'assets');
 // Workers do not inherit the document import map. Use the identical local

@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Zborov · Village and Makovica</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14211f">
+<meta name="description" content="Explore the three wards of Zborov Castle in 1680, 1955 and 2026, with photographic comparisons and Slovak laser survey data.">
+<link rel="preload" href="media/display.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:Display;src:url(media/display.woff)}@font-face{font-family:Sans;src:url(media/sans.ttf)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#101916;color:#fcfaf2;font:15px Sans,system-ui,sans-serif;overflow:hidden}
+:root{--linen:#fff7df;--amber:#efd298;--deep:#12211f;--muted:#d2dbd5;--edge:rgba(255,255,255,.29);--side:clamp(18px,3vw,54px);--bottom:max(23px,env(safe-area-inset-bottom));--top:max(23px,env(safe-area-inset-top));--glass:rgba(15,28,26,.72)}
+body{position:fixed;inset:0;height:100dvh;isolation:isolate}button,select,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;padding:0 16px;height:43px;white-space:nowrap;background:none;border-radius:30px;font-weight:540;transition:background .16s,color .16s;line-height:1.1;font-size:14px}button:hover{background:#fffae829}button:active{transform:scale(.97)}:focus-visible{outline:2px solid #efb769;outline-offset:3px}[hidden]{display:none!important}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6;flex-shrink:0}
+#viewport,#stage,#veil,#splash{position:absolute;inset:0}#stage{background:#101916}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#veil{background:linear-gradient(180deg,#071610a8,transparent 24%,transparent 64%,#060f0e30 73%,#081311db);pointer-events:none}
+header,footer{position:absolute;left:var(--side);right:var(--side);display:flex;align-items:center;justify-content:space-between;pointer-events:none}header{top:var(--top);align-items:flex-start}header>*,footer>*{pointer-events:auto}
+h1,h2,h3{font-family:Display,Georgia,serif;font-weight:500;margin:0;letter-spacing:-.036em;line-height:1.05}h1{font-size:clamp(42px,4.2vw,72px);margin:-4px 0 7px}h2{font-size:clamp(34px,3.1vw,57px)}h3{font-size:32px}.small{font-size:10px;letter-spacing:.19em;text-transform:uppercase;font-weight:570;color:var(--amber);line-height:1.6}.brand,.caption{text-shadow:0 1px 12px #0007}.brand .small{color:#fff8e8;display:flex;align-items:center;gap:9px}.brand .small:before{content:'';width:24px;height:1px;background:var(--amber)}
+.glass,.solo,.pill{border:1px solid var(--edge);background:var(--glass);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);box-shadow:0 3px 25px #04110c13}
+nav,.group,.row{display:flex;align-items:center;gap:10px}.pill{display:flex;align-items:center;border-radius:40px;padding:4px;gap:2px}.pill button{height:36px;padding:0 16px}.solo{border-radius:30px;height:46px}.round{height:46px;width:46px;padding:0}.selected,button.selected:hover,.bright,.bright:hover{background:var(--linen);color:#0e201b}.round svg{width:21px;height:21px}
+#rail{position:absolute;right:var(--side);top:49%;transform:translateY(-50%);display:grid;gap:8px}
+footer{bottom:var(--bottom);align-items:end}.caption{display:flex;align-items:center;gap:17px}.caption .small{margin-bottom:4px}.arrow{display:flex;gap:6px}.arrow button{width:40px;height:40px;border:1px solid #ffffff70;padding:0;background:#10241e52}.arrow button:hover{background:var(--glass)}.arrow svg{width:18px}
+#place{display:flex;text-align:left;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;padding:0;height:auto;background:none;text-shadow:inherit}
+#place h2{display:flex;align-items:center;gap:13px}#place svg{width:17px;color:var(--amber)}
+.hint{color:#ffffffd6;text-shadow:0 1px 6px #0007;position:absolute;bottom:calc(var(--bottom) + 11px);left:50%;transform:translateX(-50%);font-size:12px;pointer-events:none;white-space:nowrap}
+#panel{position:absolute;z-index:7;top:calc(var(--top) + 62px);right:var(--side);width:min(372px,100vw - 2 * var(--side));padding:22px;border-radius:21px;overflow:auto;max-height:calc(100dvh - var(--top) - var(--bottom) - 62px);background:rgba(16,30,26,.963);scrollbar-width:thin}
+#panel h3{margin-bottom:18px;padding-right:29px}#panel p{font-size:14px;line-height:1.55;color:var(--muted)}#dismiss{position:absolute;right:10px;top:10px}#panel .small{margin-top:18px;margin-bottom:6px}.setting{width:100%;justify-content:flex-start;padding:0 5px;gap:12px;border-radius:8px}.setting svg{color:var(--amber)}.setting:after{content:'';margin-left:auto;width:28px;height:16px;border-radius:13px;background:radial-gradient(circle at 8px 8px,#fff 5px,transparent 5.8px),#fff2}.setting[aria-pressed=true]:after{background:radial-gradient(circle at 20px 8px,#102c23 5px,transparent 5.8px),var(--amber)}
+#light{justify-content:space-between;background:#ffffff0d}#light button{font-size:13px;padding:0 12px}#tourlist button{justify-content:flex-start;gap:14px;border-radius:7px;width:100%;padding-left:10px;height:38px}#tourlist span{font-variant-numeric:tabular-nums;opacity:.64;font-size:12px}#tourlist img{width:100%;border-radius:8px;margin-top:15px}
+a{color:var(--amber)}details{font-size:12px;color:#d2ddd6}summary{cursor:pointer;color:var(--amber);padding:8px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.55 Sans}
+#stick{position:absolute;bottom:calc(var(--bottom) + 94px);left:var(--side);width:106px;height:106px;border-radius:60px;touch-action:none;cursor:move}#stick span{display:block;margin:31px;width:42px;height:42px;border-radius:30px;background:var(--linen)}
+#pair{position:absolute;inset:0;pointer-events:none}#photo,#marks{position:absolute;inset:0;width:100%;height:100%}#marks{stroke:none;overflow:visible}#photo{clip-path:inset(0 50% 0 0)}#slider{position:absolute;top:0;height:100%;left:50%;width:42px;margin-left:-21px;display:grid;place-items:center;cursor:ew-resize;pointer-events:auto;touch-action:none;background:linear-gradient(to right,transparent 20px,#fff8db 20px,#fff8db 22px,transparent 22px)}#slider svg{width:39px;height:39px;stroke:var(--deep);background:#fffbe9;border-radius:50%;padding:7px;box-shadow:0 1px 8px #0003}
+#lab{position:absolute;bottom:var(--bottom);width:min(1130px,94%);left:50%;transform:translateX(-50%);display:flex;justify-content:space-between;align-items:center;gap:15px}#lab .small{letter-spacing:.12em}#photoInfo{font-size:12px;color:#dee6df;margin-top:5px}#choose{letter-spacing:-.02em;background:var(--deep);font:500 28px Display;border:0;max-width:95%;padding:0;display:block}option,optgroup{font:15px Sans}
+#stats{font-size:13px;color:#d5dfd6;line-height:1.6;max-width:238px}#stats b{display:block;font-size:14px;color:var(--amber);font-weight:500}#lab .pill button{padding:0 11px;font-size:13px}.photoMode #veil,.photoMode #rail,.photoMode footer,.photoMode .hint,.photoMode .brand .small,.photoMode #explore,.photoMode #stick{display:none}.photoMode h1{font-size:36px;margin-top:0}.photoMode #stage{inset:auto}
+#splash{z-index:10;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(#04130dcc,transparent 42%,#06140cdb),url(media/pol89.jpg) center/cover;padding:var(--top) var(--side) var(--bottom)}#splash p{margin:5px 0;font-size:13px;color:#f5f2e9}
+#splash.offline{background:#0b1917;gap:12px;overflow:auto;align-items:center;text-align:center}#splash.offline h1{font-size:clamp(28px,5vw,48px)}#splash.offline .row{justify-content:center;gap:4px 10px;max-width:920px}#splash.offline .row a{margin:0;font-size:15px;line-height:1.38;padding:6px 5px;color:#ffefcc}#splash.offline p{font-size:clamp(20px,3vw,31px);font-family:serif}#splash.offline #loading{color:#bbc6bf;font-size:14px}#staticView{flex:1;min-height:23vh;width:100%;margin:0!important;display:flex!important;align-items:center;justify-content:center;position:relative}#staticView img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#splash h1{font-size:clamp(48px,7vw,97px)}#splash a{display:inline-block;margin:8px 13px 0 0;font-size:13px}#splash .row{flex-wrap:wrap}#splash .small{color:#fff2d9}#loading{font-size:18px}#busy{position:absolute;top:47%;left:50%;transform:translate(-50%,-50%);padding:14px 21px;border-radius:40px;pointer-events:none}
+@media(max-width:1090px){.hint{display:none}#lab{flex-wrap:wrap;gap:8px}#lab .row{gap:8px}#stats{max-width:290px;text-align:right}#lab .controls{width:100%;justify-content:center}}
+@media(max-width:720px),(max-height:550px){
+:root{--side:15px;--top:max(15px,env(safe-area-inset-top));--bottom:max(17px,env(safe-area-inset-bottom))}
+nav,.group{gap:5px}h1{font-size:39px;line-height:1.13;margin-bottom:1px}h2{font-size:34px}.small{font-size:9px;letter-spacing:.16em}.brand .small{font-size:8px;letter-spacing:.14em;gap:6px}.brand .small:before{width:15px}
+.pill button{height:33px;padding:0 13px;font-size:13px}.pill{padding:3px}#era button{padding:0 10px}.round,#info,#layers,#exitCompare{width:39px;height:39px;padding:0}#info svg,#layers svg{width:19px}#layers span,#exitCompare span{display:none}#rail{gap:5px}
+.caption{gap:11px;width:100%;justify-content:space-between;flex-direction:row-reverse}footer{flex-direction:column;gap:19px;align-items:center}#tools{width:100%;justify-content:space-between}.arrow button{width:41px;height:41px}#compare,#cross{font-size:13px;height:41px;padding:0 14px}
+#lab{font-size:11px;gap:11px}#lab .row{gap:6px}#lab .arrow button{width:36px;height:36px}#lab .controls{justify-content:space-between}#lab .pill button{font-size:12px;padding:0 10px;height:32px}#points{font-size:12px;height:40px;padding:0 11px}#points svg{width:16px}#photoInfo{font-size:10px}#stats{font-size:11px;text-align:left;max-width:100%}#stats b{display:inline;font-size:11px;margin-right:5px}#lab .id{flex-grow:1;max-width:calc(100vw - 124px)}#choose{font-size:25px}#stick{bottom:calc(var(--bottom) + 138px)}
+.photoMode h1{font-size:30px;margin-top:3px}#panel{top:calc(var(--top) + 56px)}
+}
+@media(max-height:550px){footer{flex-direction:row;justify-content:space-between}#tools,.caption{width:auto}h2{font-size:26px}#lab{flex-wrap:nowrap;gap:10px}#lab .controls{width:auto}#stats,#points,#photoInfo{display:none}#choose{font-size:20px}#lab .id{max-width:35vw}#lab .row{gap:4px}#stick{bottom:80px;width:88px;height:88px}#stick span{margin:22px}#rail{gap:1px}#rail .round{width:35px;height:35px}#rail button:nth-child(3){display:none}}
+@media(max-width:376px){h1{font-size:32px}#era button{padding:0 8px}#cross,#compare{padding:0 10px}#layers,#info{width:35px;height:35px}.brand .small{letter-spacing:.1em}#lab .pill button{padding:0 7px}}
+#both{display:inline-flex}#photo{object-fit:fill}.paired #viewport{left:50%}.paired #pair{width:50%}.paired.tall #viewport{left:0;top:50%}.paired.tall #pair{width:100%;height:50%}
+@media(max-width:1250px){#lab{flex-wrap:wrap;gap:8px}#lab .controls{width:100%;justify-content:center}}
+@media(max-width:720px){#lab .controls{justify-content:space-between}#lab .pill button{padding:0 8px}#points{padding:0 9px}}@media(max-width:400px){#points svg{display:none}#lab .pill button{padding:0 7px}}
+@media(max-width:350px){#lab .pill button{font-size:11px;padding:0 6px}#points{font-size:11px;padding:0 6px}}
+@media(max-height:550px){#lab{flex-wrap:nowrap}#lab .controls{width:auto}}
+
+#era button{font-variant-numeric:tabular-nums}
+#options button{height:41px}
+#options button:nth-child(20){border-top:1px solid #e8d0ad66;margin-top:12px}
+#leg{margin-top:8px;text-shadow:0 1px 5px #131412;font-size:14px;color:#fff5da}
+#leg span{display:inline-block;margin:0 6px}
+#leg:hover{color:white}
+#infoBox h3,#tourlist h3{margin-bottom:12px}
+#panel .guide{padding:9px 16px;border-radius:36px;background:#fff5de;color:#172522;font-weight:500;min-height:39px;justify-content:center}
+#sources a{font-size:14px;display:block;margin:10px 0}
+#inventory button{display:flex;width:100%;text-align:left;justify-content:flex-start;gap:10px;height:auto;font-size:14px;padding:10px 3px;white-space:normal;border-top:1px solid #fff2}
+#inventory button span{font-size:12px;letter-spacing:.06em;color:#ebd4a9}
+#inventory button:hover{background:#ffffff12}
+#inventory{max-height:44dvh;overflow:auto}
+#keyline{margin-top:15px;display:flex;gap:9px;flex-wrap:wrap}
+#keyline button{font-size:14px;height:37px;border-radius:24px;border:1px solid #fff4;padding:0 12px}
+#panel p{font-size:15px}
+#panel details{font-size:15px}
+#panel .small{font-size:12px}
+#visitbtn{display:flex;gap:5px;align-items:center;margin:0 0 13px;padding:4px 0;border:0;border-bottom:1px solid #ecd29980;color:#f7deb3;font-size:15px;letter-spacing:.02em;height:auto}
+#visitbtn:hover{color:#fff}
+#section{font-size:14px}
+#quickRooms{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #fff3}
+#quickRooms button{font-size:14px;white-space:normal;text-align:left;line-height:1.1;padding:4px 6px;height:42px;background:#ffffff0b}
+#quickRooms button:hover{background:#ffffff25}
+#tools{gap:9px}#panel #goWalk{margin-bottom:10px}
+#panel #notes{font-size:15px}
+@media(max-width:1180px){.hint{display:none}}
+@media(max-width:720px){#tools{gap:5px}#leg{font-size:13px;margin-top:5px}#era button{padding:0 8px}#visitbtn{margin:0 0 10px}#viewname{font-size:clamp(23px,6.65vw,32px)}.caption{gap:6px}header .brand h1{font-size:34px}.arrow{gap:4px}#compare{padding:0 11px}footer{gap:10px}#place h2{gap:6px}}
+@media(max-width:464px){header{flex-wrap:wrap}#layers,#info{position:absolute;top:54px;right:0}#layers{right:44px}#panel{top:calc(var(--top) + 99px);max-height:calc(100dvh - var(--top) - 122px);padding:18px}#era button{font-size:14px;padding:0 11px}.photoMode #era button{padding:0 6px}.photoMode .brand h1{font-size:22px}#rail{top:46%}.brand .small{font-size:9px}#hint{display:none}#exitCompare{width:34px;height:34px}}
+@media(max-width:368px){#era button{padding:0 7px}header .brand h1{font-size:29px}.arrow button{width:34px;height:34px}#viewname{font-size:23px}#tools .pill button{padding:0 9px}#cross,#compare{padding:0 9px}}
+@media(max-height:510px){#visitbtn{margin:0 0 6px}#leg{display:none}#viewname{font-size:24px}.arrow button{width:34px;height:34px}#number{font-size:10px}}
+#fieldPlan{stroke:none;width:100%;height:min(32dvh,315px);border-radius:12px;background:#0b1e1c;display:block;touch-action:manipulation}
+#fieldPlan .pin{cursor:pointer}#fieldPlan .pin:hover circle,#fieldPlan .pin:focus circle{stroke:white;stroke-width:1.6}
+#cutControls{font-size:14px;color:#d1c7ac}
+#panel #guideLabel{margin:9px 0 15px;font-size:11px;line-height:1.6}
+#panel #legend{margin:0;font-size:13px}
+@media(max-width:480px){#viewname{font-size:clamp(21px,7.3vw,31px)}}
+#faceList{display:block;width:100%;height:44px;background:#142621;border:1px solid #ffffff33;color:#fff8de;padding:0 8px;border-radius:10px;font:14px Sans}#visuals{display:flex;gap:7px;margin-top:9px}#visuals button{border-radius:8px;height:auto;display:block;flex:1;min-width:0;padding:0;color:#e7d2ad;font-size:13px}#visuals img{display:block;width:100%;object-fit:cover;height:68px;border-radius:7px;margin-bottom:6px}
+#benchRun{background:#091710e8;z-index:9;position:absolute;top:var(--top);left:50%;transform:translateX(-50%);border-radius:26px;font-size:14px;white-space:nowrap;padding:11px 20px}
+.measuring header,.measuring footer,.measuring #rail,.measuring #hint,.measuring #review{display:none}
+#trialText{margin:5px 0;font-variant-numeric:tabular-nums}
+#resolution{width:100%;margin-bottom:9px}
+#resolution button{flex:1;padding:0 6px;font-size:14px}
+#panel #motionNote{margin:0 0 10px;font-size:13px;line-height:1.4;color:var(--muted)}
+#lightModes{width:100%}#lightModes button{flex:1}
+#lightNotes summary{cursor:pointer;color:var(--amber);font-size:14px;padding:11px 0}
+#lightNotes{border-bottom:1px solid #fff2}
+#lightReadout{display:block;font-size:12px;line-height:1.45;color:#d2dfd8;margin:9px 0 4px}
+#reviewStart{color:#ffe4af;font-size:14px;width:100%;margin-top:9px;height:37px;border-radius:12px;background:#ffda9518}
+#review{position:absolute;display:flex;gap:6px;align-items:center;top:calc(var(--top) + 78px);left:var(--side);z-index:4}
+#review button{padding:0 12px}#review .round{width:40px;height:40px;padding:0}
+#review .count{font-variant-numeric:tabular-nums;color:var(--amber);font-size:13px;padding:0 6px}
+#grade {position:relative}
+@media(max-width:720px){#review{gap:4px;top:calc(var(--top) + 57px)}#review button{padding:0 9px}#review .round{width:33px;height:33px}#review .count{font-size:12px;padding:0 3px}}
+@media(max-width:464px){#review{top:calc(var(--top) + 103px);gap:5px}#review .pill button{padding:0 8px}#review .pill .round{padding:0;width:30px}}
+@media(max-width:345px){#review{gap:3px}#review .pill button{font-size:12px;padding:0 6px}}
+#era button,#review button{transition:none}
+.photoMode #review{display:none}
+/* Long presses on the thumb controls must not start iOS text selection. */
+#stage,header,footer,#rail,.motion,.motion *,#stick,#stick *,#notice,#hint,button{
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none
+}
+#stick,.motion,.motion button{touch-action:none}
+#panel p,#panel details,#panel article{-webkit-user-select:text;user-select:text}
+/* One control layout for both locomotion modes */
+body{--padbase:calc(var(--bottom) + 114px);--padsize:96px}
+#stick{bottom:var(--padbase);width:var(--padsize);height:var(--padsize);display:grid;place-items:center}
+#stick span{margin:0;width:40%;height:40%}
+#run{position:absolute;left:var(--side);bottom:calc(var(--padbase) + var(--padsize) + 9px);width:var(--padsize);height:39px;padding:0 8px;font-size:14px}
+#run svg{width:18px}
+#heightButtons{position:absolute;bottom:var(--padbase);right:var(--side);display:grid;gap:6px}
+#heightButtons button{touch-action:none;width:46px;height:46px}
+#heightButtons button:active{background:var(--linen);color:#122222}
+#rail{top:39%}
+#notice{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--top) + 96px);display:grid;justify-items:center;text-align:center;font-size:14px;padding:12px 16px;max-width:calc(100% - 2 * var(--side));width:max-content;border-radius:18px;z-index:5}
+#notice button{height:32px;border-radius:24px;background:var(--linen);color:#15221f;margin-top:9px;font-size:14px;padding:0 16px}
+.photoMode #heightButtons,.photoMode #layers,.photoMode #info,.photoMode .motion,.measuring .motion,.measuring #stick,.photoMode #notice{display:none}
+@media(max-width:720px){body{--padbase:calc(var(--bottom) + 150px)}#rail{top:35%}}
+@media(max-width:464px){#notice{top:calc(var(--top) + 102px)}}
+@media(max-height:625px){body{--padsize:80px;--padbase:calc(var(--bottom) + 130px)}#rail{top:31%}#heightButtons button{width:40px;height:40px}}
+@media(max-height:510px){body{--padbase:calc(var(--bottom) + 80px);--padsize:72px}#rail{display:flex;right:var(--side);top:calc(var(--top) + 76px)}#heightButtons{display:flex}#run{height:33px}}
+@media(max-width:372px){#run{font-size:13px}#tools .pill button{padding:0 8px}#cross,#compare{font-size:12px}#tools{gap:3px}}
+#district{pointer-events:auto;display:flex;gap:9px;margin:11px 0 0;padding:8px 14px;border-radius:24px;font-size:14px;font-weight:500;align-items:center}
+#district svg{width:18px;height:18px}
+.photoMode #district,.measuring #district {display:none}
+#aimSpot{position:absolute;pointer-events:none;width:20px;height:20px;transform:translate(-50%,-50%);border:2px solid #fff5cc;border-radius:50%;box-shadow:0 0 1px 2px #13231db3,0 0 0 7px #fff5cc44}
+#aimSpot:after{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff5cc}
+#townPlan{display:block;width:100%;height:auto;aspect-ratio:1170/1275;stroke:none;margin:10px 0;border-radius:13px}
+#townOptions [hidden]{display:none!important}
+#townOptions button{width:100%;display:flex;text-align:left;padding:11px 7px;gap:14px;font-size:16px;border-bottom:1px solid var(--edge);justify-content:flex-start}
+#townOptions button span{font-size:14px;color:var(--amber)}
+#townOptions button.active{color:var(--amber)}
+#townlist a,#townstory a{color:var(--amber);text-decoration:underline}
+#townstory h4{margin:22px 0 4px}
+#townstory p{line-height:1.5}
+#townstory button,#townlist .guide{margin:8px 0}
+#townstory img{width:100%;border-radius:8px;max-height:240px;object-fit:contain}
+@media(max-width:500px){#district{margin-top:9px;font-size:13px;padding:7px 12px}#townTitle{margin-bottom:10px}}
+@media(max-height:550px){#district{position:absolute;top:0;left:181px}}
+
+#streetStudy {position:fixed;inset:0;width:min(1060px,96vw);max-width:96vw;max-height:95dvh;margin:auto;overflow:auto;border:1px solid #f7edce4a;color:#fff7e9;background:#101d1b;border-radius:22px;padding:clamp(14px,2.6vw,30px);box-shadow:0 18px 80px #0006}
+#streetStudy::backdrop{background:#08130fbb}
+#streetStudy [hidden]{display:none!important}
+#streetStudy h3{font-size:clamp(30px,4vw,42px);margin:4px 46px 15px 0}
+#streetStudy .small{font-size:12px}
+#streetStudy button,#streetStudy a,#studyFile,#streetStudy select{background:#20322e;padding:10px 15px;border:1px solid #ffffff33;border-radius:22px;font-size:15px;min-height:42px;color:inherit;text-decoration:none}
+#streetStudy select {appearance:none;-webkit-appearance:none;font-size:16px;width:100%;padding:9px 34px 9px 13px;min-width:0;text-overflow:ellipsis}
+#streetPick,#roofPick{position:relative}
+#streetPick:after,#roofPick:after{content:"";position:absolute;pointer-events:none;top:38%;right:16px;width:7px;height:7px;border:solid currentcolor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+#streetStudy #studyBack{position:absolute;right:14px;top:15px;border-radius:50%;padding:8px;width:42px}
+#streetStudy button[aria-pressed="true"],#streetStudy #usePose{color:#11221c;background:#fff7dd}
+#streetStudy button:disabled{opacity:.45}
+#studyFile {cursor:pointer}
+#streetStudy .lineup{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+#streetStudy #roadStudyGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(275px,31%);gap:22px}
+#airBox{--aspect:1.456;position:relative;max-width:calc(59dvh * var(--aspect));background:#0b1511;margin:auto;overflow:hidden;border-radius:11px}
+#airBox>*{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#airPhoto{position:absolute;max-width:none;object-fit:fill}
+#airBox #airDivide{width:2px;background:#fff9d5;box-shadow:0 0 6px #140b02}
+#studyMarks{color:white;filter:drop-shadow(0 1px 3px #000)}
+#splitCompare{display:flex;gap:13px;align-items:center;font-size:14px;margin:10px 0}
+#studySlide{flex:1;min-width:80px;accent-color:#f3d996;height:26px}
+#streetStudy p,#streetStudy label{font-size:16px;line-height:1.47;margin:10px 0}
+#streetStudy #markLegend,#streetStudy #credits25,#streetStudy #streetStudyNote{font-size:14px;color:#d0d3c5}
+#streetStudy #credits25 a{background:none;padding:0;border:none;text-decoration:underline;font-size:inherit}
+#streetStudy input[type=checkbox]{width:17px;height:17px;vertical-align:middle;accent-color:#f1dca3}
+#streetStudy .lineup label{margin:0}
+#townlist .dukButton{margin-right:7px}
+@media(max-width:760px){#streetStudy #roadStudyGrid{display:block}#streetStudy{padding:14px}#airBox{max-width:100%}#streetStudy .lineup{margin:8px 0}#streetStudy #studyBack{top:18px}}
+#doorArea{margin:16px 0 8px;border-block:1px solid var(--edge);padding:18px 0 6px}
+#doorList{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+#panel #doorList button{margin:0;padding:10px 13px;font-size:15px}
+#collection{position:fixed;inset:0;width:min(1230px,96vw);max-width:96vw;max-height:94dvh;padding:0 20px 22px;border:1px solid #ffffff33;border-radius:18px;background:#0e1c19;color:#fffbe9;margin:auto;overflow:auto}
+#collection::backdrop{background:#051210c9}
+#collection .topBar{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;z-index:2;background:#0e1c19;padding:13px 0}
+#collection h3{font-size:clamp(22px,4vw,34px);margin:0}
+#collection button{padding:9px 14px;background:#fcf4db;color:#12241d;border-radius:22px}
+#collectionGrid{display:grid;gap:16px 12px;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr))}
+#collectionGrid canvas{display:block;width:100%;height:auto;position:static;background:#1b2926;aspect-ratio:1363/936;border-radius:10px}
+#collectionGrid canvas{touch-action:pan-y;cursor:pointer}
+#collectionGrid a{color:#dac498;font-size:14px}
+#collectionGrid>div{min-width:0}#collectionGrid canvas{margin:0 0 5px}#collectionGrid button{display:block;height:auto;white-space:normal;overflow-wrap:anywhere;text-align:left;width:100%;border-radius:0;background:none;color:#fff;padding:0 0 4px;font-size:16px;line-height:1.6}
+#collectionGrid button:hover{color:#ffd583}
+#albumTabs{display:flex;gap:4px;flex-wrap:wrap;padding-bottom:12px;background:#0e1c19}
+#albumTabs button{font-size:14px;padding:6px 11px;min-height:36px;height:auto;border:1px solid #fff4}
+#albumTabs button[aria-pressed=false]{background:transparent;color:inherit}
+#collection .topBar{display:block;padding-bottom:0}
+#collection .albumTitle{display:flex;gap:7px;flex-wrap:wrap}#collection .albumTitle h3{flex:1 1 130px}#collection .albumTitle{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+@media(max-width:450px){#collection{padding-inline:12px}#albumTabs button{font-size:13px;padding:5px 8px}}
+
+
+.photoMode #worldToggle{display:none}
+:lang(sk) #panel .setting,:lang(sk) #panel .guide,:lang(sk) #panel #quickRooms button,:lang(sk) #options button,:lang(sk) #townOptions button{min-height:41px;height:auto;white-space:normal;padding-block:9px;line-height:1.3}
+#place{white-space:normal;overflow-wrap:anywhere;max-width:min(47vw,710px)}
+#place h2{line-height:1.09}#place svg{flex:none}
+#place #leg{line-height:1.31;max-width:44em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#place #number{line-height:1.3}#lab button{min-width:0}
+@media(max-width:1090px){#place{max-width:calc(100vw - 145px)}}
+@media(max-width:720px){:lang(sk) #lab .pill button{font-size:12px;padding-inline:7px}
+#place{max-width:calc(100vw - 127px)}#place h2{gap:6px}
+#place #leg{font-size:12px}#place #number{font-size:9px;letter-spacing:.12em}
+#panel{top:calc(var(--top) + 53px);max-height:calc(100dvh - var(--top) - var(--bottom) - 54px)}
+#lab .controls{flex-wrap:wrap;gap:5px}#lab .controls .pill{max-width:100%;flex-wrap:wrap}#lab #points{margin-inline-start:auto}
+#tools .solo{min-width:0;white-space:normal;line-height:1.12}
+#tools .pill{flex-shrink:0}}
+@media(max-width:395px){#era button{padding:0 7px;font-size:12px}header .brand h1{font-size:29px}.brand .small{letter-spacing:.07em;font-size:7.5px}
+:lang(sk) #lab .pill button{font-size:11px;padding-inline:5px}#lab #points{padding-inline:5px;font-size:11px}
+#tools .solo{padding:0 9px}#tools .pill button{padding:0 9px}}
+@media(max-width:342px){#era button{padding:0 5px;font-size:11px}.brand .small:before{display:none}#tools .pill button{padding:0 6px}}
+@media(max-height:550px){#place #leg{display:none}#place{max-width:min(40vw,400px)}#lab .controls{width:auto}}
+</style></head>
+<body>
+<button id="benchRun" hidden>Stop device test</button><div id="stage"><div id="viewport"></div>
+<div id="pair" hidden><img id="photo" alt=""><svg id="marks" hidden></svg><div id="slider" tabindex="0" role="slider" aria-label="Photo width" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6m6-12 6 6-6 6"/></svg></div></div></div>
+<div id="veil"></div>
+<header><div class="brand"><h1>Makovica</h1><div class="small">Zborov &nbsp; / &nbsp; Slovakia</div></div>
+<nav><div id="era" class="pill"><button class="selected" id="winter">1680</button><button id="past">1955</button><button id="now">2026</button></div>
+%%MENU_BUTTON%%
+
+<button class="solo" id="exitCompare" data-icon="close" aria-label="Close photographs" hidden><span>Close</span></button>
+</nav></header>
+<div id="review" hidden>
+<div class="pill"><button id="reviewA">Before</button><button id="reviewB">After</button></div>
+<div class="pill"><button id="previousStudy" class="round" aria-label="Previous comparison" data-icon="prev"></button><span id="reviewCount" class="count"></span><button id="nextStudy" class="round" aria-label="Next comparison" data-icon="next"></button></div>
+<button id="endReview" class="solo round" aria-label="End comparison" data-icon="close"></button>
+</div>
+<div id="rail"><button class="solo round" id="home" data-icon="home" aria-label="Reset to castle hill"></button><button class="solo round" id="locations" data-icon="map" aria-label="All viewpoints"></button><button class="solo round" id="lightstep" data-icon="sun" aria-label="Change sunlight"></button></div>
+<footer><div class="caption">
+<div class="arrow"><button id="prev" aria-label="Previous view" data-icon="prev"></button><button id="next" aria-label="Next view" data-icon="next"></button></div>
+<div><button id="visitbtn">Explore the evidence</button><button id="place"><div id="number" class="small"></div><h2><span id="viewname"></span><span data-icon="down"></span></h2><div id="leg">Monday, 19 February</div></button></div>
+</div>
+<div id="tools" class="group"><button class="solo" id="compare" data-icon="split">Match photos</button>
+<button id="cross" class="solo" hidden>Cross bridge</button><div class="pill"><button id="fly" class="selected" data-icon="fly">Fly</button><button id="walk" data-icon="walk">Walk</button></div></div></footer>
+<button class="solo motion" id="run" aria-pressed="false" data-icon="fastMotion">Fast</button>
+<div class="motion" id="heightButtons"><button class="solo round" id="rise" aria-label="Fly up" data-icon="rise"></button><button class="solo round" id="sink" aria-label="Fly down" data-icon="sink"></button></div>
+<div id="aimSpot" hidden></div><div id="notice" hidden role="status" class="glass"><span></span><button id="atGate" hidden>Start at gate</button></div>
+<div id="stick" class="glass" hidden><span></span></div>
+<div id="hint" class="hint">WASD to fly · Double-click to travel · E / Q for height · Shift for speed</div>
+<div id="lab" hidden>
+<div class="arrow"><button id="back" data-icon="prev" aria-label="Previous photograph"></button><button id="forward" data-icon="next" aria-label="Next photograph"></button></div>
+<div class="id"><div class="small" id="photoCount"></div><select aria-label="Reference photograph" id="choose"></select><div id="photoInfo"></div></div>
+<div id="stats"></div>
+<div class="row controls"><div class="pill"><button id="original">Photo</button><button id="wipe" class="selected">Wipe</button><button id="blend">Blend</button><button id="both">Pair</button><button id="model">Model</button></div><button class="solo" id="points" data-icon="cross">Marks</button></div>
+</div>
+<aside id="panel" hidden class="glass"><button class="round" id="dismiss" data-icon="close" aria-label="Close panel"></button>
+<section id="infoBox" hidden><div id="context"></div><div id="sources"></div><div id="keyline"></div><div id="inventory"></div></section>
+<section id="settings" hidden><h3>Scene layers</h3>
+<div class="small">Swipe direction</div>
+<div class="pill"><button id="grabView">Drag scene</button><button id="turnView">Turn view</button></div>
+<p>Double-tap a path or building to approach it. Touch again to stop. Spread two fingers to move closer, pinch to back away. Slide two fingers together to pan.</p>
+<div class="small">Daylight</div><div class="pill" id="light"><button>Morning</button><button class="selected">Afternoon</button><button>Soft light</button></div>
+<div class="small">Rendering</div>
+<div id="lightModes" class="pill"><button id="plain">Original</button><button class="selected" id="grade">Enhanced</button></div>
+<div class="small">Resolution</div>
+<div id="resolution" class="pill" role="group" aria-label="Resolution">
+<button id="lightDisplay">Light</button><button id="balancedDisplay" class="selected">Balanced</button><button id="crispDisplay">Crisp</button>
+</div>
+<p id="motionNote">The same resolution applies while walking and standing still.</p>
+<button id="reviewStart">Compare 12 views</button>
+<details id="lightNotes"><summary>Light and finish controls</summary>
+<p>Toggle each contribution in Enhanced. Press B for a comparison from the same camera.</p>
+<div id="lightOptions"></div>
+<output id="lightReadout"></output>
+<button class="guide" id="bench">Test a 60-second walk</button>
+<p id="trialText">Runs the 1680 path, kitchen and hall at walking resolution on this device. Includes two camera cuts.</p>
+<p>Sections, lifted roofs and construction studies use inspection light. Trees, clothing, fittings and wear are illustrative. The sky and reflected sunlight were calculated for each date with the bridges down.</p>
+</details>
+<div class="small">Inspect the structure</div>
+<button class="setting" id="evidence" aria-pressed="false">Colour by construction</button>
+<p id="legend" hidden><b style="color:#6ceacc">Shared core</b> · <b style="color:#f6ab58">Proposed 1680</b> · <b style="color:#b7ccff">Modern repairs</b><br>Colours describe the model. Even the shared core includes estimates.</p>
+<button class="setting" id="slice" aria-pressed="false">Horizontal section</button>
+<label id="cutControls" hidden>Cut at <output id="outLevel">475</output> m Bpv, approximately<input id="cutline" style="width:100%;accent-color:#e4bc8f;height:35px" type="range" min="-27" max="34" step=".25" value="0"></label>
+<div id="periodOpts"><div class="small">Explore 1680</div>
+<button id="paths" class="setting" aria-pressed="false">X-ray · Walk routes and floors</button>
+<p id="pathKey" hidden>Fly to inspect the gold main path, teal branches and ten room floors. This overlay hides while you walk.</p>
+<button id="snow" class="setting" aria-pressed="false">Patchy snow · illustrative</button>
+<button id="roofs" class="setting" aria-pressed="false">Lift roofs and ceilings</button>
+<button id="people" class="setting" aria-pressed="true">Household and travellers</button>
+<button id="shell" class="setting" aria-pressed="false">Architecture only</button>
+<button id="drawbridge" class="setting" aria-pressed="false">Raise drawbridges</button>
+</div><div class="small">Landscape</div><button class="setting" id="trees" aria-pressed="true" data-icon="leaf">Woodland</button>
+<div class="small">Survey overlays</div>
+<button class="setting" id="laser" aria-pressed="false" data-icon="cloud" style="color:#ffce8d">Laser surface · 2022</button>
+<button class="setting" id="sfm" aria-pressed="false" data-icon="cloud" style="color:#91e4d9">Photo points · 2018–23</button>
+<p>Gold points sample the 1 m Slovak surface grid above the terrain. They can include trees and temporary structures. Teal points come from matching features across photographs. Both layers show through walls.</p></section>
+<section id="townlist" hidden><h3 id="townTitle">Explore Zborov</h3><button id="openAtlas" class="guide">Street atlas · 21 streets</button>
+<button class="guide dukButton" id="goDuk">Duklianska 27</button><button class="guide" id="dukWalk">Walk Duklianska</button>
+<p>Follow the road uphill from the Kamenec, past No. 27, the cemetery and the paired houses to the last field in 2026. Select 2026 to compare the houses with Street View and the aerial survey.</p>
+<button class="guide" id="studioOpen">Street View · Cycles · Three.js</button>
+<button class="guide" id="streetAlbum">Browse the model gallery</button>
+<div id="sarArea"><button class="guide dukButton" id="goSar">Šarišská 249/9</button><button class="guide" id="sarTrip">Walk Šarišská</button>
+<p>Follow the river north. At No. 249 choose Compare to see three angles and the aerial survey.</p></div>
+<div id="doorArea"><div class="small">Inside the landmarks</div><div id="doorList"></div>
+<p>Explore rooms reconstructed from photographs. Choose Walk to move through the doors and up the manor stairs.</p></div>
+<button class="guide" id="riverWalk">Start river walk</button>
+<p>From the manor past St Sophia’s to the footbridge. Drag to take over or tap Run to speed up.</p>
+<svg id="townPlan"  viewBox="-325 -800 1170 1275" aria-label="Village plan with your location in turquoise"></svg>
+<div class="small" id="townLegend"></div><p>Gold traces Duklianska. In 2026, blue traces Šarišská. Teal traces the river walk. Tap a landmark to visit it. The turquoise marker shows your position and direction.</p>
+<div id="townOptions"></div><button class="guide" id="goFort">Visit Makovica</button>
+<p>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ÚGKK SR · TU Zvolen</p></section>
+<section id="townstory" hidden><h3>Reading the village</h3>
+<button class="guide" id="seeDuk">Study Duklianska</button>
+<p>All 30 mapped addresses on Duklianska have individual models. The upper section uses an estimated slope beyond the survey cutout. The August 2025 aerial informs roof colour estimates elsewhere. The two streets have 53 views from 47 panoramas. The 2024 views of Šarišská include the garden front, stair and north wall of 249/9. Numbers 263/23 and 273/33 are provisional. Dots are observations, rings are projected points. The 2012 panorama shows a red roof on No. 27, while a dark roof appears in 2025 and 2026. The earlier aerial does not establish a house at this position in 1955.</p>
+<img id="zImage" alt="Reference photograph"><p id="zSource"></p><button class="guide" id="studyLandmark">Compare this view</button>
+<h4>What we can place</h4>
+<p>St Sophia’s, Šerédy manor, St Margaret’s and St Anne’s Chapel are anchored to modern mapped footprints and the 2022 Slovak laser survey. The clock, dormers, weathering and hidden façades are interpretations. In 2026 you can explore four buildings. The stair layout, furniture, artwork and concealed shapes are interpretations.</p>
+<h4>Inside the landmarks</h4>
+<p>The <a href="https://www.zborov.sk/o-zborove/pamiatky-a-pamatihodnosti/seredyho-kastiel/historia-seredyho-kastiela-806sk.html" target="_blank" rel="noopener">manor</a> and <a href="https://www.zborov.sk/o-zborove/pamiatky-a-pamatihodnosti/rakociho-kastiel-a-kostol-sv-zofie/historia-rakociho-kastiela-a-kostola-sv-zofie-807sk.html" target="_blank" rel="noopener">St Sophia’s</a> follow municipal galleries. St Margaret’s uses <a href="https://commons.wikimedia.org/wiki/Category:Saint_Margaret_of_Antioch_church_(Zborov,_Bardejov_district),_interior" target="_blank" rel="noopener">Jozef Kotulič’s 2011 photos</a>. Its divided sanctuary is simplified. The chapel altar follows <a href="https://www.pamiatkynaslovensku.sk/zborov-kaplnka-sv-anny" target="_blank" rel="noopener">Viliam Mazanec’s 2012 photos</a>.</p>
+<p>In landmark comparisons the surrounding buildings and trees are temporarily hidden to compare silhouettes. Filled dots are the photograph observations. Rings mark their 3D projections. Turquoise points were left out of each camera fit.</p>
+<h4>Two village dates</h4><p>Circa 1955 uses hand-marked roof centres and roads from historical aerial views. The exact flight year is unresolved. House sizes, gardens, timber bridges and field colours are estimates. The Rákóczi manor ruins visible in earlier views are omitted because their clearance date is uncertain.</p>
+<p>Beyond Duklianska and Šarišská, the 2026 model uses simplified footprints. Aerial samples inform roof colours. Tree clusters, yard boundaries and heights are estimates. Both dates share the surveyed terrain and a modelled Kamenec channel. The 1680 reconstruction covers the castle only.</p>
+<h4>Maps and photographs</h4>
+<p>Ortofotomozaika SR © GKÚ Bratislava, NLC · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. <a href="https://www.gku.sk/gku/produkty-sluzby/na-stiahnutie/zbgis.html#ortofoto" target="_blank" rel="noopener">2025 imagery</a> cropped for comparison and sampled for roads, roofs and vegetation. Google Street View panoramas open in Google Maps.</p>
+<p>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL. Terrain and surface heights © ÚGKK SR, DMR 5.0 and DMP 1.0 · CC BY 4.0, resampled and graded. <a href="https://gis.tuzvo.sk/?page_id=1226" target="_blank" rel="noopener">TU Zvolen</a> · Historical orthophoto © GEODIS SLOVAKIA, s.r.o. Historical aerial photographs © Topografický ústav Banská Bystrica.</p>
+<p>H. Fialová, Archív PÚ SR, 1955 · <a target="_blank" rel="noopener" href="https://www.pamiatky.sk/fileadmin/documents/ARCHIV/Monument-1-2014.pdf#page=12">Monument revue</a>. <a href="media/valley-map.json" download>Mapped features</a> · Other village photographs from <a target="_blank" rel="noopener" href="https://www.zborov.sk/o-zborove/pamiatky-a-pamatihodnosti/">Obec Zborov</a>. Private study.</p></section>
+<section id="tourlist"  hidden><h3>Explore Makovica</h3><svg id="fieldPlan" viewBox="-99 -65 167 183" aria-label="Model plan. Select a numbered viewpoint."></svg><div class="small" id="guideLabel"></div><button id="startGate" class="guide">Start walking at the gate</button><button id="backtrack" class="guide" hidden>Retrace a few steps</button><button id="getBack" hidden class="guide">Return to the walking route</button><div id="firstRoom"><button class="guide" id="goWalk">Walk the four gates</button><button hidden id="walkgate" class="guide">Walk to the entrance</button><p>Gold follows the four gates. Teal leads to all ten interiors. In Walk, select a room to go there on foot. Drag to pause and look around.</p><div class="small" id="quickTitle">Room viewpoints</div><div id="quickRooms"></div></div><div class="small">Camera viewpoints · changes view</div><div id="options"></div><img src="media/plan.jpg" alt="2013 plan after Bóna, with the gate circled on the right"><p>Plan after Bóna, 2013 · Várak.hu</p></section>
+<section id="about" hidden><h3>Inside Makovica</h3>
+<p>Explore Zborov Castle in the Ondava foothills in northeastern Slovakia. The modern study combines the 2013 plan, a 2022 Slovak laser survey and photographs through 2026.</p>
+<div class="small">Walking and navigation</div><p>Drag to turn. Move with the thumbstick or WASD. In 1680, choose a room on the map to walk there, then select the entrance for a continuous walk back. Viewpoints are separate camera cuts. The modern crossing has a modelled sill. In 1955, walking begins inside the lower gate. The bakehouse footbridge, vinegar store lining and landings are interpretations.</p><p>Collision queries use <a href="https://github.com/gkjohnson/three-mesh-bvh">three-mesh-bvh</a>. The build checks use <a href="https://recastnav.com/">Recast and Detour</a> and <a href="https://rapier.rs/">Rapier</a>.</p><div class="small">Three dates, one hill</div><p>Switch years to compare the conserved castle with the earlier 1955 interpretation fitted to this same terrain. Both contain estimates. The terrain includes present-day grading. Older views of the keep, timberwork, broken crowns, colours and vegetation remain approximate.</p>
+<div class="small">Two stair reconstructions</div><p>The <a href="https://hradzborov.sk/index.php?Itemid=68&amp;catid=1:historia-hradu&amp;id=107:hradne-brany-&amp;option=com_content&amp;view=article">Zborov castle association</a> describes wooden stairs to the night watch. The five flights inside Nebojsa are our interpretation. The west gallery and treasury stair are hypothetical. Timber access at <a href="https://topolcianskyhrad.sk/portfolio-items/stredny-palac/">Topoľčany</a> and <a href="https://medievalheritage.eu/en/main-page/heritage/slovakia/slanec-castle/">Slanec</a> informs the design.</p><div class="small">19 February 1680</div><p>Follow the route through the gates to lunch. Use Pause to stop at any point. The first date imagines an occupied winter fortress. Stone foundations guide the layout. Roof profiles, interiors, the route and posed figures are interpretations. The treasury shows the 21 March inventory and the vinegar store illustrates 1684. These two comparisons have their own dates.</p><p>Open the study note for each viewpoint to explore the sources. Select the map to enter a room. In Layers, lift the roofs or raise the bridges.</p><div class="small">How to explore</div><p>Move with the stick or WASD. Drag to turn. Fly forward to follow your gaze. Hold the arrows or E and Q to rise and descend. Walk follows the floor. Tap Run or hold Shift for speed. Drag with two fingers or the right mouse button to pan. Use the map for a specific viewpoint or to start at the gate.</p>
+<div class="small">Photo matching</div><p>Slide the divider between a source photo on the left and the model on the right. Marks connect a white observed point to its estimated position. Gold indicates a fitting point, teal a check point. Errors are scaled to a width of 1,600 pixels. Checks were withheld from the individual camera fit but several informed geometry revisions.</p>
+<p>Each image has its own date. Scaffolding, foliage and older phases can differ. Sparse camera estimates have no independent score. These comparisons test selected features, with no guarantee about unseen surfaces.</p>
+<div class="small">Which walls can we see?</div><p>Of 108 wall faces, 83 appear in at least three views, 12 in one or two and 13 in none. Select a face to compare the largest predicted views in 2026. Sides A and B follow the direction of each wall in the model.</p>
+<select id="faceList" aria-label="Inspect wall face"></select><div id="visuals"></div>
+<p>At least 110 pixels of a face must project into a frame 800 pixels wide. We test walls and terrain in depth. Vegetation, repeated camera angles and period changes can reduce the actual coverage.</p>
+<div class="small">Sources</div>
+<p>Terrain and surface derived from DMR 5.0 and DMP 1.0 © ÚGKK SR, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Photographs by <a href="https://varak.hu/latnivalo/index/2184-Zboro-Makovica/">Magyar Várarchívum Alapítvány</a>, <a href="https://www.sylver.o12.pl/2025/10/07/beskid-niski-2025/">Sylver Photography</a>, witek1964 and Bartosz Nadolski. Historical reconstruction.</p>
+<details><summary>Image credits and software licenses</summary><pre>%%CREDITS%%</pre></details></section>
+</aside><div id="busy" hidden class="glass" role="status"></div>
+<div id="splash"><div><h1>Zborov</h1><div class="small">Šariš / Slovakia</div></div><div><div id="loading" role="status">Preparing the 3D scene…</div><p>Reference photograph · Sylver Photography, 2025</p>
+<div id="static" hidden><div class="row"><a href="compare.html#2">Village comparisons</a><a href="media/pol77.jpg">Bridge</a><a href="media/pol82.jpg">Court</a><a href="media/pol79.jpg">Southern wall</a><a href="media/com02.jpg">Keep</a><a href="media/plan.jpg">Plan</a><a id="retryLite" href="?lite=1">Try basic lighting</a><a href="./">Retry 3D</a></div></div>
+<noscript>Na zobrazenie 3D modelu povoľte v prehliadači JavaScript. <a href="media/pol77.jpg">Pozrieť si most</a></noscript></div></div>
+<script>window.failScene=function(msg){document.getElementById('splash').hidden=false;document.getElementById('loading').textContent=msg;document.getElementById('static').hidden=false;window.showStill?.()};window.tardy=setTimeout(()=>failScene('Still loading. Explore the reference photos while 3D starts.'),14000)
+window.frameStops=%%STOPS%%
+%%STILLS%%</script>
+<script defer src="model.js" onerror="failScene('The 3D viewer did not load. Try these photographs.')"></script>
+<dialog id="streetStudy" aria-labelledby="streetHeading">
+<button id="studyBack" data-icon="close" aria-label="Close comparison"></button>
+<div class="small" id="streetDate"></div><h3 id="streetHeading">Duklianska</h3>
+<div id="roadStudyGrid"><div><div id="airBox"><canvas id="studyImage"></canvas><div id="districtCrop"><img id="airPhoto" alt=""></div><div id="airDivide"></div><svg id="studyMarks" viewBox="0 0 1363 936"></svg></div>
+<label id="splitCompare">Model<input id="studySlide" type="range" min="0" max="100" value="50" aria-label="Photo coverage">Photo</label>
+<p id="credits25">Ortofotomozaika SR © GKÚ Bratislava, NLC · Cropped and registered · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+<p id="markLegend"></p></div>
+<div><div class="lineup"><button id="fromRoad">Street</button><button id="fromAir">Aerial</button></div>
+<div id="streetPick"><select id="streetSelector" aria-label="Camera"></select></div><div id="roofPick"><select id="houseSelector" aria-label="Roof"></select></div>
+<p id="streetDesc"></p>
+<div class="lineup"><a id="streetRef" target="_blank" rel="noopener">Open Street View</a><button id="usePose">Visit in 3D</button></div>
+<p id="streetStudyNote"></p>
+<label id="measure"><input type="checkbox" id="studyCheck" checked> Show alignment points</label>
+<div class="lineup"><label id="studyFile" for="fileReference">Compare local photo<input hidden type="file" id="fileReference" accept="image/*"></label><a id="oldPhoto" target="_blank" rel="noopener" href="https://mapy.tuzvo.sk/HOFM/?pcx=-255489&amp;pcy=-1167736&amp;psc=1250&amp;player=orto1950cb">Historical aerial</a></div></div></div>
+</dialog>
+<dialog id="collection" aria-label="Duklianska, Šarišská and the landmarks"><div class="topBar"><div class="albumTitle"><h3>Streets and landmarks</h3><button id="studioAlbum">Compare</button><button id="closeAlbum">Close</button></div><div id="albumTabs" role="group" aria-label="Gallery section"><button>Duklianska</button><button>Šarišská</button><button>Interiors</button><button>Village</button></div></div>
+<p style="margin:0 0 18px">Choose a view to explore in 3D. Street View links open the original panoramas.</p>
+<div id="collectionGrid"></div></dialog><style>
+#atlasBox{margin:auto;background:#132522;color:#fcf5e1;border:1px solid #fff4;border-radius:22px;width:min(94vw,550px);padding:18px;max-height:94dvh;overflow:auto}
+#atlasBox::backdrop{background:#061510ac}
+#atlasBox header,#atlasBox footer{display:flex;align-items:center;justify-content:space-between;gap:9px;position:static;pointer-events:auto}
+#atlasBox select,#atlasBox button{font:inherit;background:#fdf6de;color:#172721;border:0;border-radius:24px;padding:9px 14px;max-width:68%}
+#atlasBox small{display:block;font-size:12px;margin:9px 0;color:#dad6c6}
+#atlasMap{display:block;width:min(100%,53dvh);height:auto;margin:12px auto;border-radius:12px;position:static;pointer-events:auto}
+#atlasRange{min-width:0;flex:1;accent-color:#f3ba62}
+</style><dialog id="atlasBox" aria-label="Zborov street atlas"><header><select id="roadMenu" aria-label="Street"></select><button id="foldAtlas">Close</button></header><canvas id="atlasMap" width="1050" height="1050"></canvas><footer>Aerial<input type="range" id="atlasRange" min="0" max="100" value="67" aria-label="Map opacity">Model</footer><small id="roadInfo"></small><button id="enterRoad">Visit this street</button><small>North up · 2025 © GKÚ Bratislava, NLC · CC BY 4.0<br>Fitted footprints © OpenStreetMap contributors</small></dialog></body></html>

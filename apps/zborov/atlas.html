@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="sk"><head><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta charset="utf-8"><title>Zborov · Kontrola geometrie</title>
+<style>
+@font-face{font-family:Sans;src:url('media/sans.ttf')}@font-face{font-family:Display;src:url('media/display.woff')}
+:root{--cream:#fff8d9;--base:#102320;--line:#97a69a56;--accent:#e9cc92;--panel:#102320f7;--dust:#cfdbd3;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;overflow:hidden;background:var(--base);color:white;font:16px/1.35 Sans,system-ui,sans-serif;height:100%}
+body{display:grid;grid-template-rows:auto 1fr;height:100dvh}header{display:flex;align-items:center;justify-content:space-between;padding:14px 23px;border-bottom:1px solid var(--line);gap:12px}
+header>div{display:flex;align-items:center;gap:14px}a,button,input,select{font:inherit;color:inherit;accent-color:var(--cream)}button,select,input{border:1px solid var(--line);background:#233531;border-radius:9px;padding:10px 13px;min-height:42px}a{text-decoration:none}button,select,label,summary{cursor:pointer}button:hover,select:hover,header a:hover{background:#425952}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--accent)}
+header b{font:400 38px/1 Display,Georgia,serif}header strong,#counter,.caps{letter-spacing:.125em;text-transform:uppercase;color:var(--accent);font-size:12px}
+header a,header button{padding:10px;border-radius:9px}header a{font-size:15px}header button{font-size:14px;padding:6px 11px}
+main{min-height:0;display:grid;grid-template-columns:365px minmax(0,1fr)}aside{display:flex;flex-direction:column;gap:16px;overflow:auto;padding:20px 21px 15px;border-right:1px solid var(--line)}
+#viewport{position:relative;min-height:0;background:#293b31;overflow:hidden}canvas{touch-action:none;display:block;width:100%;height:100%;cursor:grab}canvas:active{cursor:grabbing}
+.tools{position:absolute;right:16px;top:16px;display:grid;gap:8px}.tools button{background:var(--panel);width:44px;height:44px;border-radius:50%;font-size:24px;display:grid;place-items:center;padding:0;box-shadow:0 2px 9px #00160d33}
+.tools svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.75;fill:none}
+#key{position:absolute;bottom:58px;left:9px;padding:7px 10px;background:var(--panel);border-radius:7px;font-size:13px;pointer-events:none}#key[hidden]{display:none}
+#links button{font-size:14px;min-height:32px;padding:5px 8px}#links{align-items:center}
+#mapScale{position:absolute;bottom:14px;left:14px;border-bottom:3px solid white;box-shadow:0 2px #0005;background:#13241edf;text-align:center;font-size:13px;padding:2px 0}
+#north{position:absolute;right:20px;bottom:43px;background:var(--panel);font-weight:600;border-radius:40px;text-align:center;font-size:13px;padding:9px 10px;pointer-events:none}
+#north:before{content:'';display:block;width:14px;margin:0 auto 3px;border-bottom:18px solid var(--cream);border-left:7px solid transparent;border-right:7px solid transparent;box-sizing:border-box}
+#credit{position:absolute;bottom:0;right:0;padding:5px 9px;font-size:12px;background:#10221edb;color:#f2f2e9;border-top-left-radius:8px}#credit a:hover{text-decoration:underline}
+[hidden]{display:none!important}#renderers{display:flex;gap:6px;margin-top:14px}#renderers button{flex:1;font-size:14px;padding:7px}#renderers button[aria-pressed=true]{background:#f5e9ce;color:#142620}#preview{display:block;margin-top:7px}#still{display:block;width:100%;border-radius:10px;aspect-ratio:1.456;object-fit:cover}
+#mode{display:flex;gap:2px;background:#071915;border-radius:11px;padding:3px}
+#mode button{padding:9px 3px;flex:1;font-size:14px;border:0;background:transparent;color:#d7e1db}
+#mode button[aria-pressed=true]{background:var(--cream);color:var(--base)}
+#find{background:#1a302b;width:100%;min-width:0}#find::placeholder{color:#b8c9c0}
+#hints{position:relative}#list{position:absolute;top:100%;left:0;width:100%;border-radius:9px;z-index:4;background:#172f28;overflow-y:auto;max-height:min(280px,35vh);box-shadow:0 10px 30px #0005}#list button{display:block;width:100%;border:0;border-radius:0;text-align:left;font-size:15px}
+#list button+button{border-top:1px solid var(--line)}#list:empty{display:none}
+#list div{padding:10px}
+fieldset{border:0;margin:0;padding:0;min-width:0}#formgrid{display:grid;gap:12px}#options{display:flex;align-items:center;gap:10px;justify-content:space-between}
+select{min-width:0;max-width:100%;flex:1;font-size:15px}
+input[type=checkbox]{min-height:16px;width:17px;height:17px;margin:0}label{display:flex;align-items:center;gap:7px;font-size:14px}
+#walk{display:flex;align-items:center;gap:7px}#counter{flex:1;letter-spacing:.06em}
+#walk button{font:24px/1 Georgia;min-height:39px;padding:5px 14px}
+#selection{border-top:1px solid var(--line);padding-top:16px}
+h1{font:400 37px/1.04 Display,Georgia,serif;color:#fffced;margin:6px 0 10px;overflow-wrap:anywhere}
+#tag{font-size:14px;color:#dfcc9f}
+#signal{display:inline-flex;gap:8px;align-items:center;font-size:15px}
+#signal:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--level)}
+#stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+#stats b{font-weight:500;font-size:22px;display:block;color:var(--cream)}
+#stats small{display:block;color:var(--dust);font-size:14px}
+#trend{font-size:14px;color:#ffe0b5}#blurb,#crosscheck,details p{color:var(--dust);font-size:15px;line-height:1.5;margin:8px 0}
+#links{display:flex;flex-wrap:wrap;gap:14px}#links a,details a{color:var(--cream);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+#legend{position:absolute;left:16px;top:16px;padding:12px 14px;display:flex;gap:15px;align-items:center;flex-wrap:wrap;min-width:0;max-width:calc(100% - 91px);background:var(--panel);border-radius:12px}
+#legend label{font-size:14px}#legend input{appearance:none;cursor:pointer;border:1px solid var(--c);background:transparent;border-radius:4px;min-height:14px;width:14px;height:14px;padding:0}#legend input:checked{background:var(--c);box-shadow:inset 0 0 0 2px #14241e}
+details{border-top:1px solid var(--line);padding-top:13px;font-size:15px}
+#attention{position:absolute;left:50%;top:65%;transform:translate(-50%,-50%);padding:12px 16px;background:var(--panel);border-radius:10px}
+#places{display:flex;gap:8px;flex-wrap:wrap}#places button{font-size:14px;min-height:34px;padding:6px 10px}
+@media(max-width:770px){main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) min(41dvh,390px)}#viewport{grid-row:1}aside{padding:12px 14px max(20px,env(safe-area-inset-bottom));gap:10px;border-right:none;border-top:1px solid var(--line)}
+header{padding:9px 11px;gap:4px}header b{font-size:30px}header strong{font-size:11px;letter-spacing:.03em}header>div{gap:6px}header a{font-size:14px;padding:10px 5px}header button{min-height:35px}#mGallery{display:none}
+#key{font-size:11px;bottom:53px;padding:4px 7px}#legend{top:9px;left:9px;gap:7px 12px;padding:9px 10px;max-width:calc(100% - 76px)}#legend label{font-size:13px}
+.tools{right:10px;top:9px;gap:6px}.tools button{width:39px;height:39px}
+#north{right:12px;bottom:36px}#credit{font-size:10px;padding:3px 6px}#mapScale{bottom:24px;left:9px}
+#selection{padding-top:9px}h1{font-size:29px;margin:3px 0 6px}#stats{margin:7px 0;padding:8px 0}
+#stats b{font-size:19px}#options select{font-size:15px;padding:6px}
+#walk{position:absolute;right:0;top:8px}#walk button{padding:2px 12px;min-height:35px}#counter{font-size:11px}
+#selection{position:relative}#tag{font-size:12px;max-width:50%;line-height:28px}#signal{font-size:14px}
+#formgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}#hints{position:static}#list{top:calc(100% + 4px);max-height:20vh}#formgrid{position:relative}#options{gap:5px}#options label{font-size:13px}#options select{display:none}
+#mode button{min-height:36px;padding:5px 2px;font-size:13px}#find{padding:7px;font-size:16px}
+}
+@media(max-height:550px) and (orientation:landscape){main{grid-template-columns:310px minmax(0,1fr);grid-template-rows:1fr}#viewport{grid-row:auto}aside{padding:10px}header{padding:4px 14px}#north{display:none}}
+</style>
+</head><body>
+<header><div><b>Zborov</b><strong id="date">2026</strong></div><div><a href="./#2026/village-3" id="world">3D obec</a><a id="mGallery" href="compare.html#96">Porovnania</a><button id="language">EN</button></div></header>
+<main>
+<aside>
+<div id="mode"><button id="homes"></button><button id="streets"></button><button id="spans"></button><button id="yards"></button></div>
+<div id="formgrid">
+<div id="hints"><input type="search" id="find" autocomplete="off"><div id="list"></div></div>
+<div id="options"><select id="pick"></select><label><input id="uncertain" type="checkbox"><span id="review"></span></label></div></div>
+<section id="selection">
+<div id="walk"><span id="counter"></span><button id="prev">‹</button><button id="next">›</button></div>
+<div id="tag"></div>
+<h1 id="name"></h1>
+<div id="signal"></div><div id="stats"></div>
+<div id="trend" hidden></div><p id="blurb"></p><p id="crosscheck" hidden></p><a id="download" download="Zborov-2026.csv"></a>
+<div id="links"></div><div id="renderers" hidden><button id="pathtrace" aria-pressed="true">Cycles</button><button id="realtime" aria-pressed="false">Three.js</button></div><a id="preview" hidden><img id="still" alt=""></a>
+</section>
+<div id="places"></div>
+<details><summary id="how"></summary><p id="note"></p><p id="sources"></p><p id="keyText"></p><p id="previousText"></p></details>
+</aside>
+<div id="viewport">
+<canvas id="map" tabindex="0"></canvas>
+<fieldset id="legend"></fieldset>
+<div class="tools">
+<button id="plus">+</button><button id="minus">−</button>
+<button id="home"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/><circle cx="12" cy="12" r="3"/></svg></button>
+<button id="whole"><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3V5zm7-3v17m6-14v17"/></svg></button>
+</div>
+<div id="key" hidden></div><div id="mapScale"></div><div id="north">S</div>
+<div id="credit"><a href="https://www.gku.sk/gku/produkty-sluzby/na-stiahnutie/zbgis.html#ortofoto" target="_blank" rel="noopener">Ortofotomozaika SR 2025 © GKÚ, NLC</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>
+<div id="attention">Načítava sa mapa…</div>
+</div></main>
+<script type="module" src="media/atlas.js"></script>
+</body></html>

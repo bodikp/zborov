@@ -1,4 +1,6 @@
-import {displayProfile, softwareGPU, applyView} from '../renderer/shot.js'
+import {frameStats} from '../renderer/diagnostics.js'
+import {createRenderer} from '../renderer/runtime.js'
+import { softwareGPU, applyView} from '../renderer/shot.js'
 import {travel} from './travel.js'
 import * as T from 'three'
 
@@ -29,11 +31,10 @@ export const views=[...tours.map((p,i)=>({name:p[0],pos:new V(...p[1]),target:ne
  let target=pos.clone().addScaledVector(dir,pos.length())
  return {pos,target,roll:r.roll,dir,fov:2*Math.atan(Math.tan(r.horizontalFov*rad/2)*r.height/r.width)/rad}
 })]
-export async function init(){
+export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>false}={}){
  let root=document.querySelector('#viewport'),scene=new T.Scene(),camera=new T.PerspectiveCamera(45,1,.048,17000)
  const small=Math.min(innerWidth,innerHeight)<620
- const R=new T.WebGLRenderer({antialias:false,alpha:false,powerPreference:'high-performance',preserveDrawingBuffer:false})
- displayProfile(R,T,1.03)
+ const R=createRenderer(T,'immersive')
  root.append(R.domElement);const el=R.domElement
  // Preserve the full resolution on hardware, use a lighter profile on a software GPU.
  const lite=new URLSearchParams(location.search).get('lite')==='1'
@@ -51,24 +52,13 @@ export async function init(){
  if(software)Object.assign(settings,{post:false,cascade:false,contact:false,reflections:false,woodland:false,detail:false})
  const pipeline=resolve(R,scene,camera,small||software,software,settings)
  const ctx=await world(R,scene,assets,small||software,null,settings)
+ let overlay
  settings.supported=pipeline.supported
  const solid=buildWorld(ctx.land),body=player(solid),rig=cameraRig(solid,camera,body)
  let accumulated=0,lift=0,fast=false
  const fingers=new Map()
  let lastTap=null,candidate=null
- const drift=travel(camera,el,solid,rig,body,()=>walking,document.getElementById('aimSpot'),msg=>window.dispatchEvent(new CustomEvent('travelmsg',{detail:msg})))
- const grab=document.getElementById('grabView'),turn=document.getElementById('turnView')
- let dragScene=true
- try{dragScene=localStorage.getItem('zborov.touch')!=='turn'}catch{}
- function chooseDrag(on){
-   dragScene=on
-   for(let [b,active]of [[grab,on],[turn,!on]]){
-    b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active))
-   }
- }
- chooseDrag(dragScene)
- grab.onclick=turn.onclick=e=>{chooseDrag(e.currentTarget===grab);try{localStorage.setItem('zborov.touch',dragScene?'grab':'turn')}catch{}}
-
+ const drift=travel(camera,el,solid,rig,body,()=>walking,aimSpot,msg=>window.dispatchEvent(new CustomEvent('travelmsg',{detail:msg})))
  const boost=()=>fast||buttons.ShiftLeft||buttons.ShiftRight
  const rest=()=>{
   drift.stop();lastTap=candidate=null;buttons={};drag=null;lift=0;joy={x:0,y:0};fingers.clear();accumulated=0
@@ -135,11 +125,7 @@ export async function init(){
    if(software&&k==='contact')settings.post=v
    refresh()
  }
- function stats(){
-   const times=metrics.frames.slice().sort((a,b)=>a-b)
-   const median=times[Math.floor(times.length/2)],tail=times[Math.floor(times.length*.95)]
-   return {buffer:[el.width,el.height],software,frames:times.length,median,tail,memory:{...R.info.memory},samples:pipeline.samples,issue:metrics.shaderIssue}
- }
+ function stats(){return frameStats(R,metrics,pipeline.samples)}
  // Inspection only. Use the very same 3D route points that steer the player.
  let diagram
  function buildDiagram(){
@@ -175,6 +161,7 @@ export async function init(){
 
  function refresh(){ctx.year(mode,{...options,trees:vegetation});ctx.forest.visible=vegetation;ctx.laser.visible=laser;ctx.cloud.visible=sparse;ctx.setLight(lighting);R.shadowMap.needsUpdate=true;request()}
  function era(n){
+  if(overlay)overlay.visible=false
   mode=n;following=false;move=null;rest()
   refresh();solid.setup(mode,options.bare,options.cut,options.people)
   return reconcile()
@@ -497,7 +484,7 @@ export async function init(){
     candidate=lastTap=null
   }
   if(dx||dy)markFlight()
-  const factor=dragScene&&e.pointerType==='touch'?-1:1
+  const factor=dragScene()&&e.pointerType==='touch'?-1:1
   if(now.span>3&&drag.span>3)drift.dolly(now.x,now.y,now.span/drag.span)
   if(!now.pan)rig.turn(dx*factor,dy*factor)
   else if(!walking)rig.pan(dx,dy,el.clientHeight)
@@ -547,10 +534,20 @@ export async function init(){
     R.render(scene,cam)
     out.getContext('2d').drawImage(el,0,h-Y,W,Y,0,0,out.width,out.height)
   }finally{
-    R.setRenderTarget(target);R.setViewport(old);if(!document.getElementById('collection').open)request()
+    R.setRenderTarget(target);R.setViewport(old);if(!collectionOpen())request()
   }
  }
- return {studyFrame,beginRiver,village,R,draw,stats,walkRoom,stopInput:rest,toPath,travelTo,backtrack,get canBacktrack(){return body.canRestore},settings,quality,benchmark,stopTest:()=>finish(true),era,get manualStops(){return manualStops},stopCount:stations.length,bridge,direct,lookAtItem,setOption,dates:ctx.dates,cloud:on=>{sparse=on;refresh()},survey:on=>{laser=on;refresh()},foliage:n=>{vegetation=n;refresh()},look:aimView,walk,resize,setLight:n=>{lighting=n;refresh()},cross:on=>{
+ function inspectLayer(on){
+   if(on&&layer&&!overlay){overlay=layer(riverGrid,H);scene.add(overlay)}
+   if(!overlay||(!on&&!overlay.visible))return
+   overlay.visible=on&&mode===2026
+   R.shadowMap.needsUpdate=true
+   if(overlay.visible){
+     const {x,y,z}=overlay.position
+     direct([x+13,y+11,z+21],[x,y+2,z],48)
+   }else request()
+ }
+ return {inspectLayer,studyFrame,beginRiver,village,R,draw,stats,walkRoom,stopInput:rest,toPath,travelTo,backtrack,get canBacktrack(){return body.canRestore},settings,quality,benchmark,stopTest:()=>finish(true),era,get manualStops(){return manualStops},stopCount:stations.length,bridge,direct,lookAtItem,setOption,dates:ctx.dates,cloud:on=>{sparse=on;refresh()},survey:on=>{laser=on;refresh()},foliage:n=>{vegetation=n;refresh()},look:aimView,walk,resize,setLight:n=>{lighting=n;refresh()},cross:on=>{
     river=null
     if(on&&mode===1680)return travelTo('hall')
     if(on&&mode===2026){const [u,v]=local(camera.position.x,camera.position.z);if(!walking||Math.abs(u)>1.12||v< -10.8||v>17.6)return false}
