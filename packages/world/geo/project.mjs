@@ -1,0 +1,39 @@
+import {scene} from '../setup.mjs'
+import {settlement,estates} from '../valley.js'
+import {bridges} from '../ford.js'
+import {site} from './gardens.js'
+import {at,grid,angle,k} from '../atlas.js'
+import {H} from '../land.js'
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+const out=process.argv[2],poses={}, round=a=>a.map(q=>+q.toFixed(4))
+const town=settlement(scene,{recordFace(id,m,...v){
+ const ring=v.map(([x,y,z])=>round(grid(x,z)))
+ const height=v.map(p=>p[1])
+ assert(height.every(Number.isFinite)&&ring.flat().every(Number.isFinite))
+ const area=Math.abs(ring.reduce((a,[x,z],i)=>a+x*ring[(i+1)%4][1]-z*ring[(i+1)%4][0],0))*.5
+ const record=poses[id]??={lo:Infinity,hi:-Infinity,faces:[]}
+ record.lo=Math.min(record.lo,...height)
+ record.hi=Math.max(record.hi,...height)
+ if(area>.001)record.faces.push([m,+Math.min(...height).toFixed(3),+Math.max(...height).toFixed(3),ring])
+}},{paint(){},clear(){}})
+town.select(2026)
+let e=estates[2026]
+assert.equal(e.reduced,0)
+assert.equal(e.accepted.length,new Set(e.accepted.map(r=>r.id)).size)
+assert.equal(e.accepted.length,1714)
+const decks=bridges.filter(o=>o.year===2026).map(b=>[b.id,b.len,b.w,b.y,b.rise])
+assert.equal(decks.length,13)
+const plots=e.fences.filter(o=>o.plot!==undefined)
+assert.equal(plots.length,site.plots.length)
+for(const [i,o] of plots.entries()){
+ const [x,z]=grid(o.x,o.z),ref=site.plots[i]
+ assert.equal(i,o.plot)
+ assert([x,z,o.w*Math.sqrt(k),o.d*Math.sqrt(k),o.a-angle].every((v,j)=>Math.abs(v-ref[j])<.00001))
+}
+console.log(plots.length,'stone groups with matching ground contacts')
+const posts=[]
+for(let q of e.fences)if(q.plot===undefined&&q.d<.5&&q.w>.52)posts.push([-1,1].map(i=>round(grid(q.x+i*Math.cos(q.a)*q.w*.5,q.z-i*Math.sin(q.a)*q.w*.5))))
+const walking=e.solids.filter(o=>o.ring).map(o=>o.ring.map(([x,z])=>round(grid(x,z))))
+fs.writeFileSync(out+'/emitted.json',JSON.stringify({poses,decks,posts,walking,roads:e.layout.r}))
+console.log(Object.keys(poses).length,'emitted IDs',posts.length,'fence and rail runs',walking.length,'prisms')

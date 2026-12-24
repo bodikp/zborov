@@ -7,6 +7,7 @@ await rm('dist', { force: true, recursive: true });
 await mkdir('dist/vendor', { recursive: true });
 const copy = (src, target) => cp(src, 'dist/' + target, { recursive: true });
 await copy('apps/asset-lab', '');
+await copy('packages/renderer/shot.js','renderer/shot.js');
 await copy('assets', 'assets');
 // Workers do not inherit the document import map. Use the identical local
 // Three.js module URL on both sides of the worker boundary.
@@ -38,6 +39,7 @@ await (await import('./library-previews.mjs')).previews();
 await (await import('./household-previews.mjs')).previews();
 await (await import("./pack-plates.mjs")).pack();
 
+await import('./build-world.mjs');
 if (revision) {
   const html = await readFile('dist/index.html', 'utf8');
   const meta = '<meta name="revision" content="' + revision + '" />';

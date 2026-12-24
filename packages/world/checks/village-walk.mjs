@@ -1,0 +1,103 @@
+import {roomPoint,places} from '../insideVillage.js'
+import {station,curbHeight} from '../roads.js'
+import {passage} from '../villageWalk.js'
+import {scene,hill} from '../setup.mjs'
+import {castle} from '../fortress.js'
+import {settlement,estates} from '../valley.js'
+import {buildWorld} from '../collision.js'
+import {player,support} from '../walker.js'
+import {bridges,villageStep} from '../ford.js'
+import {at,grid} from '../atlas.js'
+import {H} from '../land.js'
+import {visit,destinations} from '../villageStops.js'
+import * as T from 'three'
+castle({});scene.updateMatrixWorld(true)
+const town=settlement(scene,{},{clear(){},paint(){}}),world=buildWorld(hill),body=player(world)
+let failures=0,steps=0,full=0
+function fail(...msg){failures++;console.error(...msg)}
+for(let n of [1955,2026]){
+ town.select(n);world.setup(n)
+ const {accepted,reduced,roads}=estates[n]
+ console.log(n,accepted.length,reduced,roads.length)
+ for(let b of bridges.filter(o=>o.year===n))for(let sign of [-1,1]){
+    const length=b.len+1.8,dx=b.cos*sign,dz=-b.sin*sign,x=b.x-dx*length/2,z=b.z-dz*length/2
+    if(!body.place(x,H(x,z),z,0))fail(n,'bridge start',x,z)
+    const turns=Math.ceil(length/.07)
+    for(let i=1;i<=turns;i++){
+     body.move(dx*length/turns,dz*length/turns)
+     steps++
+     if(Math.hypot(body.pos.x-x-dx*i*length/turns,body.pos.z-z-dz*i*length/turns)>.015){fail(n,'span',grid(b.x,b.z),sign,i,grid(body.pos.x,body.pos.z));break}
+     if(i===turns)full++
+    }
+ }
+ for(const [i,t] of destinations.entries()){
+    let [pt]=visit(i,.5,n),p=new T.Vector3(...pt),[x,y,z]=pt
+    if(world.inside(p)||world.touches(p,p,.21))fail(n,'blocked view',t[0],world.touches(p,p,.21))
+    if(t[1][2]<3&&!body.place(x,support(x,z,y,n),z,0))fail(n,'start',t[0],grid(x,z),world.contact(x,support(x,z,y,n),z,.42))
+ }
+ for (const duk of (n===2026?[false,true,"sar"]:[false,true])) {const course=passage(n,duk)
+ for(let sign of [1,-1]){
+   const {length,sample}=course, [x,z]=sample(sign===1?0:length)
+   if(!body.place(x,support(x,z,0,n),z,0))fail(n,'route start')
+   for(let d=0;d<length+.11;d+=.11){
+     let [a,b]=sample(sign===1?d:length-d)
+     body.move(a-body.pos.x,b-body.pos.z)
+     if(Math.hypot(body.pos.x-a,body.pos.z-b)>.028){
+      fail(n,'walk',sign,d,grid(a,b),world.contact(a,H(a,b),b,.43)?.name)
+      break
+     }
+   }
+ }
+ console.log('walk length',course.length)}
+ if(n===2026){
+   let cnt=0
+   for(const sign of [-1,1])for(const side of [3.99,4.34,4.72]){
+    const first=sign===1?8:677
+    const [x,z]=at(...station(first,side))
+    if(!body.place(x,support(x,z,0,n),z,0))fail(n,'sidewalk start')
+    for(let i=0;i<=6690;i++){
+      const s=first+sign*i*.1,[u,v]=at(...station(s,side))
+      body.move(u-body.pos.x,v-body.pos.z)
+      const drift=Math.hypot(body.pos.x-u,body.pos.z-v)
+      if(drift>.02||support(u,v,0,n)-H(u,v)<.032){
+       fail(n,'sidewalk',s,side,drift,support(u,v,0,n)-H(u,v));break
+      }
+      cnt++
+    }
+   }
+   console.log('sidewalk steps',cnt)
+ }
+ if(n===2026){
+  for(const [k,path]of [
+    [[0,13.7],[0,5],[1.27,3.4],[1.27,-6.29],[-1.27,-6.29],[-1.27,1.8],[-4,1.8],[-4,0],[-10,0]],
+    [[0,15],[0,0],[0,-10]],
+    [[0,7],[0,-5],[0,-18],[0,-22]],
+    [[0,5],[0,0],[0,-.6]]
+   ].entries()){
+   const [u,v]=at(...roomPoint(k,...path[0]))
+   if(!body.place(u,support(u,v,0,n),v,0)){fail(k,'outside blocked',grid(u,v),world.contact(u,support(u,v,0,n),v));continue}
+   const round=path.concat(path.slice(0,-1).reverse())
+   let count=0
+   route:for(let j=1;j<round.length;j++){
+    const [x,z]=round[j-1],[a,b]=round[j],m=Math.ceil(Math.hypot(a-x,b-z)/.075)
+    for(let i=1;i<=m;i++){
+     const p=x+(a-x)*i/m,q=z+(b-z)*i/m,[X,Z]=at(...roomPoint(k,p,q)),y=body.pos.y
+     body.move(X-body.pos.x,Z-body.pos.z)
+     const drift=Math.hypot(body.pos.x-X,body.pos.z-Z)
+     if(drift>.017||Math.abs(body.pos.y-y)>.28){fail(k,'passage',p,q,'drift',drift,'y',y,'target',support(X,Z,y,n),'contact',world.contact(X,support(X,Z,y,n),Z,.43));break route}
+     count++
+    }
+    if(j===path.length-1)console.log('Interior',k,'floor',body.pos.y-places[k][2])
+   }
+   console.log(k,count,'samples')
+  }
+ }
+ let blocks=[],samples=0
+ for(let p of roads)for(let i=0;i<=p.w;i+=.5){
+   let [x,z]=at(p.x+(i-p.w/2)*Math.cos(p.a),p.z-(i-p.w/2)*Math.sin(p.a))
+   samples++;let h=support(x,z,0,n),o=world.contact(x,h,z)
+   if(o)blocks.push([o.name,grid(x,z).map(Math.round),roads.indexOf(p)])
+ }
+ console.log('road samples',samples,'conflicts',blocks.length);if(blocks.length)fail(n,Array.from(new Map(blocks.map(q=>[q[0]+'-'+q[2],q])).values()).slice(0,40))
+}
+console.log({failures,steps,full});if(failures)process.exitCode=1

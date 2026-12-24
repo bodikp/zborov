@@ -1,3 +1,5 @@
+import {shot as cameraShot} from '../packages/renderer/shot.js';
+import {meshStreams} from '../packages/renderer/mesh.mjs';
 // Send the exact indexed meshes, UVs, deterministic recipe and lens to Cycles.
 // No village data, reference photographs, imported furnishings or private assets.
 import * as T from 'three';
@@ -53,14 +55,13 @@ async function prepare(name,recipe,shot='studio'){
     pos.copy(target).add(axis);camera.lookAt(target);
     pos.copy(target).addScaledVector(axis,fitDistance(bounds,camera,4/3,1.09));
   }
-  const meta={name,recipe,shot,table:id==='H1'?[a.house.placements['01'][0],a.house.floor,a.house.placements['01'][1]]:undefined,eye:pos.toArray(),target:target.toArray(),fov:camera.fov,
+  const meta={name,recipe,shot,table:id==='H1'?[a.house.placements['01'][0],a.house.floor,a.house.placements['01'][1]]:undefined,...cameraShot({eye:pos.toArray(),target:target.toArray(),fov:camera.fov,aspect:camera.aspect}),
     extent:size.toArray(),base:bounds.min.y,house:!!a.house};
   const buffers=[], groups=[], meshList=[];
   visual.traverse(o=>{if(o.isMesh)meshList.push(o)});
   for(const {geometry:g,material:m} of meshList){
     const {position,normal,uv}=g.attributes;
-    const arrays=[position.array,normal.array,uv.array,Uint32Array.from(g.index.array)];
-    for(const a of arrays)buffers.push(Buffer.from(a.buffer,a.byteOffset,a.byteLength));
+    buffers.push(...meshStreams(g,'indexed'));
     groups.push({material:m.name,tile:await tile(m),color:m.color.toArray(),
       emission:m.emissive.toArray(),rough:m.roughness,metal:m.metalness,
       count:position.count,indices:g.index.count});

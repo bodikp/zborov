@@ -7,6 +7,8 @@ from pathlib import Path
 from math import radians, tan, sqrt
 import numpy as np
 import sys, json, os, time
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'packages'/'renderer'))
+from cycles_common import setup,world,use_view,read_mesh,surface_inputs
 
 base = Path(os.environ.get("CYCLES_DIR", "exports/cycles")).resolve()
 dest = base / "plates"
@@ -60,9 +62,6 @@ def denoise(s, name):
     for k in ("color","normal","albedo","output"):
         Path(prefix+"-"+k+".raw").unlink()
 
-def world(p):
-    return Vector((p[0],-p[2],p[1]))
-
 def put(name, data, position=None, target=None):
     obj = bpy.data.objects.new(name,data)
     bpy.context.scene.collection.objects.link(obj)
@@ -73,16 +72,14 @@ def put(name, data, position=None, target=None):
     return obj
 
 def surface(g, room):
+    def color(c):return (*c,1.)
     name = g["material"]
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     tree = mat.node_tree
     nodes, link = tree.nodes, tree.links.new
     bsdf = nodes.get('Principled BSDF')
-    def color(c):return (*c,1)
-    bsdf.inputs['Base Color'].default_value = color(g["color"])
-    bsdf.inputs['Metallic'].default_value = g["metal"]
-    bsdf.inputs['Roughness'].default_value = g["rough"]
+    surface_inputs(bsdf,g['rough'],g['metal'],g['color'],g.get('emission'))
     if name == "glass":
         # Clear panes transmit daylight and stay transparent to shadow rays.
         trans = nodes.new("ShaderNodeBsdfTransparent")
@@ -92,9 +89,6 @@ def surface(g, room):
         link(trans.outputs[0],mix.inputs[1])
         link(bsdf.outputs[0],mix.inputs[2])
         link(mix.outputs[0],nodes.get("Material Output").inputs[0])
-    if any(g.get("emission",[])):
-        bsdf.inputs["Emission Color"].default_value=color(g["emission"])
-        bsdf.inputs["Emission Strength"].default_value=2
     tile = g.get("tile")
     if tile:
         tex = nodes.new('ShaderNodeTexImage')
@@ -140,13 +134,7 @@ def geometry(doc, room):
     with (base/(doc["name"]+".bin")).open("rb") as file:
         for g in doc["groups"]:
             n,count=g["count"],g["indices"]
-            def coords():
-                a=np.fromfile(file,dtype="<f4",count=n*3).reshape(-1,3)
-                return np.stack([a[:,0],-a[:,2],a[:,1]],axis=1)
-            v=coords()
-            normals=coords()
-            uv=np.fromfile(file,dtype="<f4",count=n*2).reshape(-1,2)
-            idx=np.fromfile(file,dtype="<i4",count=count)
+            v,normals,uv,idx=read_mesh(file,n,'indexed',count)
             m=bpy.data.meshes.new(g["material"])
             m.from_pydata(v.tolist(), [], idx.reshape(-1,3).tolist())
             m.update()
@@ -164,7 +152,7 @@ def render(name):
     room=doc["shot"] in ("room","hearth")
     bpy.ops.wm.read_factory_settings(use_empty=True)
     s=bpy.context.scene
-    s.render.engine='CYCLES'
+    setup(s,.32 if not room else 1)
     s.cycles.samples=samples
     s.cycles.seed=107
     s.cycles.max_bounces=6
@@ -180,9 +168,6 @@ def render(name):
     s.render.image_settings.file_format="JPEG"
     s.render.image_settings.quality=94
     s.render.filepath=str(dest/(name+".jpg"))
-    s.view_settings.view_transform="AgX"
-    s.view_settings.look='AgX - Medium High Contrast'
-    s.view_settings.exposure=.32 if not room else 1
     s.world=bpy.data.worlds.new("Skylight")
     s.world.color=(.63,.74,.93) if house else (.42,.46,.52)
     if use_external:output_guides(s,name)
@@ -192,7 +177,7 @@ def render(name):
     s.camera=cam
     cam.data.clip_start=.001
     cam.data.clip_end=500
-    cam.data.lens=cam.data.sensor_width*(height/width)*.5/tan(radians(doc["fov"]*.5))
+    use_view(cam,doc,width/height)
     radius=Vector(doc["extent"]).length*.5
     def lamp(name, p, t, energy, size, col, kind='AREA'):
         data=bpy.data.lights.new(name,kind)

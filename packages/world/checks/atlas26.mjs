@@ -1,0 +1,115 @@
+// Offline release test. Re-export the actual faces, including architectural
+// roofs, the walking prisms, deck levels and road widths. A fresh export must
+// match the one independently scanned against the full-resolution TIFFs.
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import {createHash} from 'node:crypto'
+import {execFileSync} from 'node:child_process'
+import assert from 'node:assert/strict'
+import {stations} from '../geo/samples.js'
+const load=p=>JSON.parse(fs.readFileSync(p,'utf8'))
+const sha=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex')
+const offline=process.argv.includes('--offline')
+const dir=offline?'geo/release/':'../dist/media/',a=load(dir+'audit.json'),base=load('geo/source.json')
+const modern=offline?(await import('../rooftops.js')).modern:load(dir+'valley-map.json').modern
+const rescan=load(dir+'review.json')
+assert.equal(rescan.audit,sha(dir+'audit.json'))
+assert.equal(Object.keys(rescan.features).length,1975)
+const temp=fs.mkdtempSync(path.join(os.tmpdir(),'atlas26-'))
+try{
+ execFileSync(process.execPath,['geo/project.mjs',temp],{stdio:'inherit'})
+ for(const [k,h] of Object.entries(a.files)){
+  const file=k==='emitted.json'?path.join(temp,k):'geo/'+k
+  assert.equal(sha(file),h,'Outdated or altered geometry. Re-run the image checks for '+k)
+ }
+ const live=load(path.join(temp,'emitted.json'))
+ assert.deepEqual(live.roads,modern.r)
+ const addresses=new Set(modern.b.map(r=>r[0]))
+ for(const [id,f]of Object.entries(a.buildings)){
+  assert(live.poses[id])
+  assert(addresses.has(id)||f.why==='landmark',id)
+  if(!offline)assert.deepEqual(f.src,base.lots[id][0],id)
+  if(f.group)assert(live.poses[f.group])
+ }
+ assert.equal(1714,addresses.size)
+}finally{fs.rmSync(temp,{recursive:true,force:true})}
+assert.deepEqual(Object.keys(a.buildings).sort(),Object.keys(base.lots).sort())
+assert.equal(a.originalNetwork.length,224)
+assert.equal(new Set(a.originalNetwork.map(r=>r.k)).size,221)
+const covered=new Set(a.roads.flatMap(r=>r.origin))
+let checks=0
+for(let [i,f] of a.originalNetwork.entries()){
+ if(offline)assert.equal(f.k,base.roads[i][0])
+ else assert.deepEqual([f.k,f.t,f.n,f.deck,f.p],base.roads[i])
+ assert(f.paths.length&&f.paths.every(j=>a.roads[j].origin.includes(f.k))&&covered.has(f.k))
+ assert(f.peak<=2.51&&f.tests>=2)
+ if(f.gap>.5)assert(a.roads.some(r=>!r.v[0]&&r.gaps?.includes(f.k)),f.k)
+ checks+=f.tests
+}
+assert(checks>=55764)
+assert.equal(a.bridges.length,13)
+assert.deepEqual(a.bridges.flatMap(r=>r.ways).sort(),base.roads.filter(q=>q[3]).map(q=>q[0]).sort())
+assert(a.bridges.every(r=>r.ways.length&&r.l>=2&&r.w>=1.2))
+assert.equal(a.roads.reduce((s,r)=>s+r.W.length,0),8497)
+for(let r of a.roads){
+ assert.equal(r.W.length+1,r.p.length)
+ assert(r.W.every(x=>x>0))
+}
+for(let k of ['overlaps','edges','field','contacts'])assert.deepEqual(a.exceptions[k],[],k)
+assert.deepEqual(a.exceptions.sourceGaps,[])
+assert(a.originalNetwork.every(o=>o.gap===0))
+if(!offline){
+assert.deepEqual(a.sites,load('geo/cemetery.json'))
+assert.deepEqual([0,1,2].map(i=>a.sites.plots.filter(o=>o[5]===i).length),[682,173,28])
+}else{assert(!a.sites && !a.posts)}
+if(offline)a.previous=load('geo/previous.json')
+else assert.deepEqual(a.previous,load('geo/previous.json'))
+assert.equal(Object.keys(a.previous).length,1610)
+for(const [k,[old,p]] of Object.entries(a.previous)){
+ assert(p.length>2)
+ const b=a.buildings[k]
+ if(old-b.v[2]>.150001)assert.equal(b.v[0],0,'Unflagged regression at '+k)
+}
+const floors=load('geo/evidence.json')
+function verify(category,items,expected,cap){
+ assert.equal(items.length,expected)
+ let n=0,review=0,hits=0
+ for(const [key,f]of items){
+  const [tier,count,frac]=f.v
+  assert([0,1,2].includes(tier)&&count>0&&frac>=0&&frac<=1,key)
+  const auditId=category+(category==='r'?key.split('-')[0]:key)
+  const [second,dim,green,reason]=rescan.features[auditId]
+  assert([second,dim,green].every(x=>Number.isInteger(x)&&x>=0&&x<=count)&&second+dim<=count,auditId)
+  assert(['joined','clearance','footprint','loss','green','weak','vary','offset','mixed','stable'].includes(reason))
+  if(!tier)assert(!['mixed','stable'].includes(reason))
+  const floor=floors[category][key]
+  assert(floor&&tier>=floor[0]&&frac>=floor[1]-.025,category+' evidence decreased at '+key)
+  assert.equal(atob(f.signal).length,Math.ceil(count/4),key)
+  let good=0
+  n+=stations(f,(x,z,code)=>{
+   assert(Number.isFinite(x)&&Number.isFinite(z)&&code>=0&&code<=2,key)
+   if(code===2)good++
+  })
+  assert(Math.abs(good/count-frac)<=.000501,key)
+  if(!tier)review++
+  hits+=good
+ }
+ assert(review<=cap)
+ console.log(category,expected,'features,',hits,'of',n,'matching edge samples,',review,'needing review')
+ return n
+}
+const samples=verify('b',Object.entries(a.buildings),1718,299)+verify('r',a.roads.map((r,i)=>[i+'-'+r.k,r]),244,83)+verify('c',a.bridges.map(r=>[r.k,r]),13,1)
+assert(samples>=188329)
+if(!offline){
+for(let x=0;x<13;x++)for(let y=0;y<15;y++){
+ const file=dir+'survey/'+x+'-'+y+'.webp',buf=fs.readFileSync(file)
+ assert.equal(buf.subarray(8,12).toString(),'WEBP')
+ assert.equal(buf.readUInt32LE(4)+8,buf.length)
+ assert.equal(sha(file),floors.tiles[x+'-'+y],file)
+}
+for(const file of ['samples.js','atlas.js'])assert.equal(sha(dir+file),sha('geo/'+file))
+assert.equal(sha('../dist/atlas.html'),sha('geo/atlas.html'))
+assert(fs.readFileSync('../dist/index.html','utf8').includes('atlas.html'))
+}
+console.log('Confirmed two sets of',samples,'profiles,',checks,'map probes',offline?'(offline data)':'and 195 tiles.')

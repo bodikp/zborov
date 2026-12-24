@@ -1,0 +1,106 @@
+import * as T from 'three'
+// E to W. Small lateral shifts come from the two paint edges on BARDEJOV 2-3.
+// The centreline, paint, sidewalk and side lots use the same stations.
+export const road=[[892,-287],[792.39,-235.5],[712.17,-194.16],[511.6,-89.9],[496.7,-82.3],[448.9,-59.0],[448,-58.5],[434,-51.9],[424,-47.2],[415,-42.35],[407.6,-37.9],[400.4,-32.7],[393.1,-26.55],[383.7,-17.55],[369.25,-3.55],[354.85,10.3],[333.4,31.2],[312,52.1],[290.45,73.05],[276.1,87],[261.8,100.94],[246.85,114.18],[238.3,121.1],[231,125.8],[222.1,131.15],[212.95,135.45],[203.4,138.7],[184.2,144.2],[169.8,148.3]]
+export const guide=road.slice().reverse()
+const sums=[0]
+for(let i=1;i<guide.length;i++)sums.push(sums.at(-1)+Math.hypot(...guide[i].map((x,j)=>x-guide[i-1][j])))
+const arcEnd=sums.at(-1)
+export function station(s,lateral=0){
+ let i=1
+ while(i<guide.length-1&&s>sums[i])i++
+ let [x,z]=guide[i-1],dx=guide[i][0]-x,dz=guide[i][1]-z,r=sums[i]-sums[i-1],w=(s-sums[i-1])/r
+ return [x+dx*w-lateral*dz/r,z+dz*w+lateral*dx/r]
+}
+// An interpolated distance to a road edge keeps the paint crisp at eye level.
+// Channels store union clearance, lateral displacement, dash phase and surface.
+// Widen by a subpixel in the fragment shader to preserve continuous white lines.
+const nowDuk=(year,pts)=>year===2026&&pts[0][0]===892&&pts[0][1]===-287
+export function roadField(){
+ const w=3000,h=3456,bytes=new Uint8Array(w*h*4)
+ const tex=new T.DataTexture(bytes,w,h)
+ tex.minFilter=tex.magFilter=T.LinearFilter
+ function clear(){bytes.fill(0);tex.needsUpdate=true}
+ function build(layout,year){
+  clear()
+  for(let [width,pts,widths]of layout.r){
+   let duk=pts===road||nowDuk(year,pts),main=width>=6.6,now=year===2026
+   let arc=0,kind=!now?width>=4?83:47:width<3?48:main?255:165
+   for(let i=1;i<pts.length;i++){
+    let [x,z]=pts[i-1],[X,Z]=pts[i],dx=X-x,dz=Z-z,len=Math.hypot(dx,dz)
+    if(len<.001)continue
+    let r=(widths?.[i-1]??width)*.5,pad=r+2.1
+    for(let j=Math.max(0,Math.floor((Math.min(z,Z)+900-pad)*1.5));j<Math.min(h,(Math.max(z,Z)+900+pad)*1.5);j++){
+     let v=(j+.5)/1.5-900-z
+     for(let a=Math.max(0,Math.floor((Math.min(x,X)+1000-pad)*1.5));a<Math.min(w,(Math.max(x,X)+1000+pad)*1.5);a++){
+      let u=(a+.5)/1.5-1000-x,t=(u*dx+v*dz)/len,lat=(v*dx-u*dz)/len,clamped=Math.max(0,Math.min(t,len))
+      let d=r-Math.sqrt(lat*lat+(clamped-t)**2),k=(j*w+a)*4,red=Math.round((d+2)*38)
+      if(red<=bytes[k])continue
+      bytes[k]=Math.min(255,red)
+      bytes[k+1]=Math.round(128+Math.max(-124,Math.min(124,lat*19)))
+      let s=arc+clamped,double=duk&&s>arcEnd-389&&s<arcEnd-218
+      bytes[k+2]=Math.round(131+120*Math.cos(s*.785398))
+      bytes[k+3]=double?255:kind===255?228:kind
+     }
+    }
+    arc+=len
+   }
+  }
+  tex.needsUpdate=true
+ }
+ return {tex,build,clear}
+}
+export const streetShader=`
+ vec4 roadData=texture2D(roadField,tc);
+ float edgeM=roadData.r*6.7105263-2.;
+ float lat=(roadData.g*255.-128.)/19.;
+ float aa=clamp(fwidth(edgeM)*.68,.024,.72);
+ float trackWidth=clamp(fwidth(lat)*.62,.022,1.4);
+ float paved=smoothstep(.45,.6,roadData.a);
+ float highway=smoothstep(.75,.89,roadData.a);
+ float spread=1.-smoothstep(.11,.78,trackWidth);
+ float mainLine=1.-smoothstep(.045-trackWidth,.085+trackWidth,abs(lat));
+ float dash=smoothstep(.34,.51,roadData.b);
+ float auxiliary=smoothstep(.91,.98,roadData.a);
+ float secondLine=1.-smoothstep(.033-trackWidth,.079+trackWidth,abs(lat-.215));
+ float margin=(1.-smoothstep(.038-aa,.087+aa,abs(edgeM-.205)));
+ float driveZone=smoothstep(442.,448.,coord.x)*(1.-smoothstep(492.,498.,coord.x))*smoothstep(2.,3.,-lat);
+ margin*=mix(1.,dash,driveZone);
+ float paint=max(margin,max(mainLine*max(dash,auxiliary),secondLine*auxiliary*dash))*highway*spread;
+ float trackNoise=layer(xz*3.2);
+ float grain=(wobble(xz*36.)-.5)*(1.-smoothstep(.02,.15,fwidth(xz.x)+fwidth(xz.y)));
+ float abrasion=1.-smoothstep(.06,.46,abs(abs(lat)-1.05));
+ float seam=1.-smoothstep(.01,.045+trackWidth,abs(lat+.15+.13*(thing-.5)));
+ float repair=1.-smoothstep(.024,.06+trackWidth,abs(abs(lat)-2.78+.1*thing));
+ float cut=abs(lat+.09+.21*(layer(xz*.6)-.5)+.11*(layer(xz*2.6)-.5));
+ float seal=(1.-smoothstep(.021,.055+trackWidth,cut))*(1.-smoothstep(.055,.19,trackWidth))*.31;
+ float gritDetail=(texture2D(grit,xz*.36).r-.35)*.17;
+ float wear=1.-smoothstep(.08,.57,abs(abs(lat)-2.49));
+ float tire=.82-seal+.78*grain+.024*wear+gritDetail+.18*thing+.12*scuff+.14*trackNoise+.32*grain-.051*abrasion-.11*seam-.08*repair;
+ float tarChip=texture2D(grit,xz*.85).g-.36;
+ float longCrack=abs(lat+.5+.14*(layer(xz*.81)-.4)+.05*trackNoise);
+ float crack=(1.-smoothstep(.006,.031+trackWidth*.5,longCrack))*(1.-smoothstep(.025,.12,trackWidth))*smoothstep(.28,.54,thing);
+ vec3 tar=vec3(.141,.147,.153)*(tire+.19*tarChip-.28*crack)+.012*(c-.3);
+ tar=mix(tar,vec3(.59,.60,.562)*(.79+.26*trackNoise+.24*grain),paint*(.65+.21*scuff+.19*grain+.12*trackNoise));
+ float track=1.-smoothstep(.055,.28,abs(abs(lat)-.79+.135*(thing-.5)));
+ vec3 dustRoad=mix(c*vec3(1.17,1.12,1.05),vec3(.25,.194,.131),.35)*(.78+.24*thing+.25*trackNoise+.15*grain+.14*track);
+ vec3 verge=mix(garden,mix(dustRoad*.77,c*.65,paved),smoothstep(-1.04,-.12,edgeM+.44*(scuff-.52))*.79);
+ float lane=smoothstep(-aa-.4*(1.-paved),aa+.13*(1.-paved),edgeM+(.48-.46*paved)*(trackNoise-.5));
+ vec3 town=mix(verge,mix(dustRoad,tar,paved),lane)*(1.-.65*zmap.g*(1.-lane));
+`
+
+
+export function curbHeight(s){
+ return [84,139,156,179,215,271,302,352,403,482,509,531,543,564,576,598,609,631,643,665].some(c=>Math.abs(s-c)<1.7)?.046:.117
+}
+export function pavingHeight(x,z){
+ if(x<166||x>782||z< -232||z>159)return
+ for(let i=1;i<guide.length;i++){
+   let [u,v]=guide[i-1],[a,b]=guide[i],l=sums[i]-sums[i-1],dx=(a-u)/l,dz=(b-v)/l
+   let along=(x-u)*dx+(z-v)*dz,lat=(z-v)*dx-(x-u)*dz
+   if(along<-.48||along>l+.48||lat<3.54||lat>5.17)continue
+   let s=sums[i-1]+along,j=Math.floor(s)
+   if(s<7||s>678)continue
+   return curbHeight(j)+(s-j)*(curbHeight(j+1)-curbHeight(j))
+ }
+}

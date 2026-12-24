@@ -1,0 +1,159 @@
+// Metric, north-registered geometry. Only the 2026 layer uses these rings.
+import * as T from 'three'
+import {at,grid} from '../atlas.js'
+import {H} from '../land.js'
+import {frontage,dress} from '../frontage.js'
+import data from './buildings.json' with {type:'json'}
+import boxes from './boxes.json' with {type:'json'}
+import roads from './roads.json' with {type:'json'}
+import spans from './bridges.json' with {type:'json'}
+export {data,spans}
+const {hypot,cos,sin,min,max,abs}=Math
+export function solved(layout){
+ let ids=new Set(layout.b.map(q=>q[0]))
+ for(const row of layout.b)if(boxes[row[0]])row.splice(1,6,...boxes[row[0]])
+ for(const [id,values]of Object.entries(boxes))if(!ids.has(id))layout.b.push([id,...values])
+ layout.r=roads.map(([w,q,v])=>[w,q,v])
+}
+export function spatial(items=[]){
+ const cells=new Map(),key=(u,v)=>u+v*8192
+ function walk(p,cb){
+  const r=hypot(p.w,p.d)*.5+.6
+  for(let i=Math.floor((p.x-r)/20);i<=Math.floor((p.x+r)/20);i++)
+   for(let j=Math.floor((p.z-r)/20);j<=Math.floor((p.z+r)/20);j++)if(cb(key(i,j)))return true
+  return false
+ }
+ const add=q=>walk(q,k=>{if(!cells.has(k))cells.set(k,[]);cells.get(k).push(q)})
+ for(let p of items)add(p)
+ return {add,hit:(p,f)=>walk(p,k=>cells.get(k)?.some(o=>f(p,o)))}
+}
+// Clip each ear to the lower envelope of the roof planes. The planar patches
+// have the same eaves as the fitted ring, including re-entrant corners.
+function clip(ring,g){
+ const out=[]
+ for(let i=0;i<ring.length;i++){
+  let p=ring[i],q=ring[(i+1)%ring.length],a=g(p),b=g(q)
+  if(a>=-1e-7)out.push(p)
+  if((a< -1e-7)!==(b< -1e-7)){
+   let t=a/(a-b)
+   out.push([p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])])
+  }
+ }
+ return out
+}
+function roof(P,pts,e,rise,hip,roofMat,tone,wall,cross){
+ let uv=pts.map(([x,z])=>cross?[z,x]:[x,z])
+ let W=max(...uv.map(q=>abs(q[0]))),D=max(...uv.map(q=>abs(q[1])))
+ const X=([x,z])=>cross?z:x,Z=([x,z])=>cross?x:z
+ let planes=rise<.25?[()=>e+rise]:[q=>e+rise*(1-Z(q)/D),q=>e+rise*(1+Z(q)/D)]
+ if(hip<.95&&rise>.25)for(let s of [-1,1])planes.push(q=>e+rise*(1+s*X(q)/W)/(1-hip))
+ const height=q=>min(...planes.map(f=>f(q)))
+ const up=(q,y)=>[q[0],y,q[1]]
+ const ears=T.ShapeUtils.triangulateShape(pts.map(q=>new T.Vector2(...q)),[])
+
+ for(let i=0;i<planes.length;i++){
+  const h=planes[i],cuts=planes.filter(t=>t!==h).map(t=>q=>t(q)-h(q))
+  for(let tri of ears){
+   let sub=tri.map(j=>pts[j])
+   for(let g of cuts)sub=clip(sub,g)
+   for(let k=2;k<sub.length;k++){
+    let a=sub[0],b=sub[k],c=sub[k-1]
+    if(abs((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]))<1e-5)continue
+    const A=up(a,h(a)),B=up(b,h(b)),C=up(c,h(c))
+    P.face(roofMat,tone,A,B,C,C,.95)
+   }
+  }
+  for(let k=0;k<pts.length;k++){
+   let a=pts[k],b=pts[(k+1)%pts.length]
+   let lo=0,hi=1
+   for(let cut of cuts){
+    let u=cut(a),v=cut(b)
+    if(u<0&&v<0){lo=1;break}
+    if(u<0)lo=max(lo,u/(u-v))
+    if(v<0)hi=min(hi,u/(u-v))
+   }
+   if(hi-lo<1e-4)continue
+   let interp=t=>a.map((q,j)=>q+(b[j]-q)*t)
+   a=interp(lo);b=pts[(k+1)%pts.length].map((q,j)=>pts[k][j]+(q-pts[k][j])*hi)
+   if(hypot(b[0]-a[0],b[1]-a[1])<.005)continue
+   const A=up(a,h(a)-.13),B=up(b,h(b)-.13)
+   P.face('oak',0x604635,A,B,up(b,h(b)),up(a,h(a)))
+   if(max(h(a),h(b))>e+.005)P.face('wall',wall,up(a,e-.14),up(b,e-.14),B,A,.86)
+  }
+ }
+ for(let j=0;j<ears.length;j++){
+  const [a,b,c]=ears[j].map(k=>up(pts[k],e-.142))
+  P.face('plain',0x544639,a,b,c,c)
+ }
+ return height
+}
+export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear){
+ const {id,x,z,a,w,d}=p, [ring,eaves,shared]=data[id]
+ const local=([u,v])=>[(u-x)*cos(a)-(v-z)*sin(a),(u-x)*sin(a)+(v-z)*cos(a)]
+ const points=ring.map(local), edge=eaves.map(local)
+ const y=H(...at(x,z)),terrain=ring.map(q=>H(...at(...q))-y)
+ const base=min(0,...terrain)-.65
+ const F=!barn&&frontage(id,x,z,a,w,d)
+ const hip=F?.s?.[3]??(seed<.34?.32:.99)
+ const cross=F&&hip===1&&abs(sin(F.t))<.5
+ const level=roof(P,edge,e,rise,hip,mat,tone,face,cross)
+ let fav=-1,best=-1
+ const axes=points.map(([u,v],i)=>{
+  const [X,Z]=points[(i+1)%points.length],l=hypot(X-u,Z-v),t=Math.atan2(v-Z,X-u),mx=(u+X)/2,mz=(v+Z)/2
+  if(F&&!shared.includes(i)&&l>2.26){
+   const value=cos(t-F.t)>.67?l*cos(t-F.t)+.15*(mx*sin(F.t)+mz*cos(F.t)):-1
+   if(value>best){fav=i;best=value}
+  }
+  return {l,t,mx,mz}
+ })
+ // The closed collision prism uses the very same wall ring as the visible model.
+ P.prism(points,base,e)
+ for(let [i,{l,t,mx,mz}] of axes.entries()){
+  const A=points[i],B=points[(i+1)%points.length],v=(q,h)=>[q[0],h,q[1]]
+  if(l<.0001)continue
+  P.face(wood?'oak':'wall',face,v(A,base),v(B,base),v(B,e-.122),v(A,e-.122),.59)
+  if(shared.includes(i)||l<.48)continue
+  const {B:box,Q}=fine.turned(mx,mz,t)
+  if(detail||F)box('stone',0x92867a,0,(base+.43)/2,.007,l,.43-base,.032)
+  if(i===fav){
+   let off=mx*sin(t)+mz*cos(t),len=l
+   // Position ornament on the wall plane, including offset wings.
+   let shifted={...F,l:len,g:off*2,t}
+   const proxy={turned:(u,r,T)=>fine.turned(mx,mz,T)}
+   dress(proxy,shifted,id,e,rise,seed,v=>{
+    const X=x+mx*cos(a)+mz*sin(a),Z=z-mx*sin(a)+mz*cos(a)
+    return clear({x:X+sin(a+t)*v,z:Z+cos(a+t)*v,w:l,d:.4,a:a+t})
+   })
+   continue
+  }
+  if(l<1.8)continue
+  let num=min(9,max(1,Math.floor(l/2.86))),floors=barn?1:min(3,max(1,Math.floor(e/2.7)))
+  for(let j=0;j<num;j++)for(let k=0;k<floors;k++){
+   let u=l*((j+.5)/num-.5),door=k===0&&j===Math.floor(num/2)&&i===axes.findIndex(o=>o.l===max(...axes.map(a=>a.l)))
+   if(barn&&!door)continue
+   const h=door?min(2.25,e-.32):min(1.42,e/floors*.5),ww=min(l/num*.68,door?(barn?2.35:1.18):1.22),yy=door?h/2:min(e-.45-h/2,1.68+k*e/floors)
+   const pane=(m,c,x0,y0,v,W,H)=>Q(m,c,[x0-W/2,y0-H/2,v],[x0+W/2,y0-H/2,v],[x0+W/2,y0+H/2,v],[x0-W/2,y0+H/2,v])
+   if(detail||F){
+    pane('plain',wood?0xe2daba:0xf4e9ce,u,yy,.056,ww+.19,h+.18)
+    if(!door){pane('plain',0xe2d8c2,u,yy,.098,.06,h);pane('plain',0xe2d8c2,u,yy+.23,.1,ww,.065);box('wall',0xddd5bf,u,yy-h/2-.1,.11,ww+.24,.095,.22)}
+   }
+   pane(door?'oak':'glass',door?0x6e4934:0x334453,u,yy,.078,ww,h)
+  }
+ }
+ if(!barn&&w>3&&d>2.5&&rise>.22){
+  let u=-w*.19,r=0
+  if(!inside(points,u,r)){let q=points[0];u=.81*q[0];r=.81*q[1]}
+  if(inside(points,u,r)){
+   let h=level([u,r]);P.block('wall',0xa8856d,u,h+.18,r,.53,1.79,.67)
+   P.block('stone',0x786352,u,h+1.07,r,.68,.15,.8)
+  }
+ }
+}
+function inside(a,x,z){
+ let flag=false
+ for(let i=0,j=a.length-1;i<a.length;j=i++){
+  let [u,v]=a[i],[s,t]=a[j]
+  if((v>z)!==(t>z)&&x<(s-u)*(z-v)/(t-v)+u)flag=!flag
+ }
+ return flag
+}

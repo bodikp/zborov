@@ -1,3 +1,4 @@
+import {displayProfile,softwareGPU} from './renderer/shot.js';
 import * as T from 'three';
 import { species, sizes, variants, trees, specimen } from './assets/vegetation/catalog.js';
 import { grasses, covers, buildPatch } from './assets/ground/index.js';
@@ -85,11 +86,7 @@ const context =
 const renderer = context
   ? new T.WebGLRenderer({ canvas, context, alpha: true, antialias: true })
   : softwareRenderer(canvas, sun, state);
-const ext = context?.getExtension('WEBGL_debug_renderer_info');
-const software =
-  !context ||
-  (!!ext &&
-    /swiftshader|llvmpipe|software/i.test(context.getParameter(ext.UNMASKED_RENDERER_WEBGL)));
+const software = softwareGPU(context);
 const lens = context && macroLens(renderer);
 const meter = stats(scene, renderer);
 const inspector = specimenLoader();
@@ -1114,8 +1111,7 @@ if (renderer) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFShadowMap;
   renderer.shadowMap.autoUpdate = false;
-  renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.04;
+  displayProfile(renderer,T);
   const resolution = software ? 512 : Math.min(renderer.capabilities.maxTextureSize, 1536);
   sun.shadow.mapSize.set(resolution, resolution);
   new ResizeObserver(() => resize()).observe(canvas);

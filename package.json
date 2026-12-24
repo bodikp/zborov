@@ -14,7 +14,13 @@
     "render:cycles": "blender -b --factory-startup --python-exit-code 1 -P tools/household-cycles.py --",
     "pack:cycles": "node tools/pack-plates.mjs",
     "check:plates": "node tools/check-plates.mjs",
-    "cycles": "npm run prepare:cycles && npm run render:cycles"
+    "cycles": "npm run prepare:cycles && npm run render:cycles",
+    "check:world": "cd packages/world && node checks/atlas26.mjs --offline && node checks/roads26.mjs && node checks/village-walk.mjs && node checks/valley-run.mjs",
+    "build:world": "node tools/build-world.mjs",
+    "check:privacy": "node tools/check-public.mjs",
+    "prepare:world": "node tools/prepare-world.mjs",
+    "render:world": "blender -b --factory-startup --python-exit-code 1 -P tools/world-cycles.py",
+    "sync:world": "node tools/sync-world.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.1",
@@ -22,7 +28,11 @@
     "three": "0.180.0"
   },
   "devDependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
     "@napi-rs/canvas": "1.2.1",
-    "gltf-validator": "2.0.0-dev.3.10"
+    "esbuild": "0.28.2",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "recast-navigation": "0.44.0",
+    "three-mesh-bvh": "0.9.5"
   }
 }

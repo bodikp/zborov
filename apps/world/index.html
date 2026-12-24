@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9ecdf">
+<title>Zborov · Village and castle</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#17382d;background:#e8ecdf;font:15px/1.4 system-ui,sans-serif}canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,footer{position:absolute;z-index:1;display:flex;align-items:center;justify-content:space-between;pointer-events:none;gap:10px;left:clamp(12px,3vw,42px);right:clamp(12px,3vw,42px)}
+header{top:max(18px,env(safe-area-inset-top));flex-wrap:wrap}footer{bottom:max(15px,env(safe-area-inset-bottom));align-items:end;flex-wrap:wrap}
+a,button,nav{pointer-events:auto;color:inherit}nav,section,.card{border-radius:12px;background:#fcfdf7f5;box-shadow:0 3px 14px #122d2420;padding:5px;display:flex;gap:2px;align-items:center;max-width:100%}
+button{font:600 14px system-ui;cursor:pointer;background:none;padding:12px 15px;border:0;border-radius:8px;white-space:nowrap}button:hover{background:#dde6d6}button[aria-pressed=true]{background:#234938;color:white}
+section{padding:10px 19px;gap:16px}strong{font:600 25px Georgia;letter-spacing:-1px}a{font-size:13px;text-underline-offset:3px}.card{padding:12px 18px;display:block;max-width:min(425px,100%)}#status{font-size:14px;margin-top:3px}#name{font:24px Georgia}
+[hidden]{display:none}nav{overflow:auto}.zoom button{font-size:21px;padding:9px 17px}
+@media(max-width:660px){section{padding:6px 12px}nav{order:2}button{padding:10px;font-size:13px}footer{gap:7px}.card{padding:9px 11px}#name{font-size:20px}.zoom{order:-1}#status{font-size:12px}}
+</style>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js","three/addons/controls/OrbitControls.js":"../vendor/OrbitControls.js"}}</script>
+<canvas id="plan" aria-label="Zborov survey map"></canvas>
+<canvas id="scene" aria-label="Zborov 3D model" hidden></canvas>
+<header>
+<section><strong>Zborov</strong><a href="../index.html">Asset Lab</a></section>
+<nav id="views" aria-label="Locations">
+<button data-preset="0">Village</button><button data-preset="1">Square</button><button data-preset="2">Bridge</button><button data-preset="3" hidden>Castle</button><button data-preset="4" hidden>1680</button><button data-preset="5" hidden>1955</button>
+</nav>
+<nav><button id="switch" hidden>Plan</button><button id="flags">Review</button></nav>
+</header>
+<footer>
+<div class="card"><div id="name">Zborov · 2026</div><div id="status" role="status">Loading village geometry…</div>
+<a href="sources.txt">© OpenStreetMap contributors · GKÚ, NLC · ÚGKK SR · Sources</a></div>
+<nav class="zoom" aria-label="Zoom"><button id="less" aria-label="Zoom out">−</button><button id="more" aria-label="Zoom in">+</button></nav>
+</footer>
+<script type="module" src="./viewer.js"></script>
+</html>

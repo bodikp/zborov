@@ -1,3 +1,4 @@
+import {displayProfile,applyView} from './renderer/shot.js';
 // Compare the Lab against an offline Cycles exposure. The inspection scene
 // is isolated so looking at a reference cannot overwrite a work in progress.
 import * as T from 'three';
@@ -17,9 +18,7 @@ function compareCanvas(d,canvas) {
   const model=assembly(id,bank.get(id),bank.get,bank.populated(id));
   const mesh=display(model), scene=new T.Scene();
   const camera=new T.PerspectiveCamera(d.fov,d.width/d.height,.001,500);
-  camera.position.fromArray(d.eye);
-  camera.lookAt(v(...d.target));
-  camera.updateMatrixWorld();
+  applyView(camera,d,d.width,d.height);
   const sun=new T.DirectionalLight(0xfff1dc,2.62);
   const rim=new T.DirectionalLight(0xfff1cb,1.18);
   rim.position.set(2,3,-4);
@@ -45,8 +44,7 @@ function compareCanvas(d,canvas) {
   try{
     renderer.setSize(d.width,d.height);
     renderer.shadowMap.enabled=true;
-    renderer.toneMapping=T.ACESFilmicToneMapping;
-    renderer.toneMappingExposure=1.04;
+    displayProfile(renderer,T);
     renderer.render(scene,camera);
     canvas.width=d.width;
     canvas.height=d.height;

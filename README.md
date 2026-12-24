@@ -2,6 +2,14 @@
 
 [Open the public Asset Lab](https://zborov-asset-lab.bodikp.chatgpt.site/) to inspect procedural 3D assets, compare them with photographs and explore outdoor scenes. Assets and Scenes share one browser application, camera system and performance panel.
 
+## Village and castle · Obec a hrad
+
+The [Zborov world](packages/world) and [Asset Lab](apps/asset-lab) share the [renderer](packages/renderer). Run `npm ci`, `npm run build` and `npm run serve`. Follow the Zborov link to the 2026 village, 1955 reconstruction and Makovica Castle. Use **Review** to inspect aerial agreement on the plan.
+
+[Rendering guide, verification and next steps](docs/rendering.md) · [Geometry and terrain sources](packages/world/SOURCES.md)
+
+Model obce obsahuje 1 718 budov, 244 úsekov ciest a 13 mostov či lávok. Na leteckých snímkach z roku 2025 zostáva neistá poloha 383 objektov. Na mape ich zvýrazní tlačidlo **Review**.
+
 ## Domestic studies · Domy a predmety
 
 [Frička in Cycles](https://zborov-asset-lab.bodikp.chatgpt.site/#houses/H1/cycles-room) · [Three table forms](https://zborov-asset-lab.bodikp.chatgpt.site/#objects/01/variants) · [G1–G4 and rendering instructions / G1–G4 a vizualizácie](docs/household.md)
