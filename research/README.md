@@ -6,7 +6,7 @@ Public sources for Zborov in the Bardejov district of Slovakia. Each record keep
 
 | Subject | Where to start |
 | --- | --- |
-| [Home interiors](interiors/README.md) | A 1916 account from Podhradie, a Christmas memory, [measured house plans](interiors/README.md#measured-plans) and photographs of stoves and furniture |
+| [Home interiors](interiors/README.md) | [1900–1960 by year and village](interiors/1900-1960.md), [measured plans](interiors/README.md#measured-plans), [Bardejovské Kúpele room photos](interiors/skanzen.md) and [Svidník tours](interiors/tours.md) |
 | [Archives](archives/README.md) | [1950 house forms](archives/README.md#housing-records), census collections, photographic archives and local publications |
 | [Village history](village/README.md) | [Photographs and postcards](village/images.md), wartime damage, streets, local trades and monuments |
 | [Churches and manors](landmarks/README.md) | Estate plans, chapel details, historic and restored interiors, exhibitions |
@@ -20,6 +20,7 @@ Public sources for Zborov in the Bardejov district of Slovakia. Each record keep
 1. Locate the parcel on the [1955 map](maps/README.md#historical-maps). Check the flight year of the [aerial photograph](maps/README.md#historical-aerials) at that location. The [two Zborov photographs dated 1955](village/images.md#1944-to-1960) show the manor and castle exteriors.
 2. Check the historical house number and see what the [1950 census](archives/README.md#housing-records) might establish about the building. A room count can help rule out a plan.
 3. Compare the [Dlhá Lúka and Stebník plans](interiors/README.md#measured-plans) for the position of the kitchen, stove and entrance. Use [regional photographs](interiors/README.md#furniture-and-heating) for furniture placement. Label the features that remain uncertain.
+4. Check [local lighting dates](interiors/1900-1960.md#lighting-and-construction) and [period photographs](interiors/1900-1960.md#dated-photographs). For room details compare the [Frička stove and cradle](interiors/skanzen.md#frička) with the [Malcov table and beds](interiors/skanzen.md#malcov).
 
 ## Search and export
 
@@ -29,6 +30,9 @@ Browse the tables directly on GitHub, or run these commands from the repository 
 node research/find.mjs 1955
 node research/find.mjs --theme interiors "Nizny Tvarozec"
 node research/find.mjs --type plan stebnik
+node research/find.mjs --theme interiors fricka stove
+node research/find.mjs --theme interiors 1957
+node research/find.mjs SAV-365
 node research/find.mjs --type video
 node research/find.mjs MK-A020
 node research/find.mjs --check

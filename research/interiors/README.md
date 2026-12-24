@@ -1,6 +1,10 @@
-# Inside homes around 1955
+# Inside homes around Bardejov, 1900–1960
 
-[Research index](../README.md)
+[Research index](../README.md) · [Timeline and period sources](1900-1960.md) · [Museum rooms](skanzen.md) · [House exteriors](house-views.md) · [Other tours](tours.md)
+
+For **Zborov**, start with [the 1915–1917 Podhradie reports](1900-1960.md#zborov-and-podhradie). For **1955**, check [which villages had electricity](1900-1960.md#lighting-and-construction), compare the [1950s photographs](1900-1960.md#dated-photographs) and look up [Hanušin’s 1957 furniture survey](1900-1960.md#fieldwork-and-archive-references).
+
+For **photographs of furnished rooms**, begin with [six views of Frička](skanzen.md#frička), [three of Malcov](skanzen.md#malcov), and [Snakov and the Kurov teacher’s flat](tours.md#svidník). These photographs show museum displays. The building dates, photo dates and dates of the arrangements differ.
 
 A useful first question is **where did people cook?** In one documented house a small hall led to a separate kitchen. In another, the stove stood inside the main living room. Both were built around 1922 near Zborov. The floor plans below show why their windows, doors and furniture need different arrangements.
 
