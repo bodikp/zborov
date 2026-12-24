@@ -1,0 +1,20 @@
+{
+  "name": "zborov",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build-lab.mjs",
+    "test": "node --test",
+    "serve": "node tools/serve.mjs",
+    "assets": "node tools/export-trees.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/newsreader": "5.3.1",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "gltf-validator": "2.0.0-dev.3.10"
+  }
+}

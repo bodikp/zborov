@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5f6f3" />
+    <title>Zborov · Asset lab</title>
+    <link href="./style.css" rel="stylesheet" />
+    <link rel="icon" href="./mark.svg" />
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three.module.min.js" } }
+    </script>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img alt="" src="./mark.svg" />Zborov</div>
+      <span class="lab">Asset Lab</span>
+      <div class="actions">
+        <button
+          type="button"
+          id="orbit"
+          aria-pressed="false"
+          title="Auto rotate"
+          aria-label="Auto rotate"
+        >
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M7 6C3.5 7 1.6 9.2 1.6 11.6c0 3.6 4.5 6.6 10.4 6.6s10.4-3 10.4-6.6c0-2.4-2-4.5-5.3-5.6M6 14l2 3.9-4 2"
+            />
+            <path d="M12 3.3v9.4" />
+          </svg>
+          <span>Rotate</span>
+        </button>
+        <button type="button" id="download" disabled>
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2.8v12M7.5 10.5l4.5 4.8 4.5-4.8M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" />
+          </svg>
+          <span>Export GLB</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section id="stage" aria-label="3D tree viewer">
+        <canvas
+          id="scene"
+          aria-label="Drag to orbit. Pinch or scroll to zoom. Tap foliage to inspect."
+          tabindex="0"
+        ></canvas>
+        <div id="wait" role="status"><span></span> Growing tree…</div>
+        <div id="fallback" hidden>
+          <img id="still" alt="" />
+          <p>WebGL 2 unavailable. Showing a silhouette. GLB export is available.</p>
+        </div>
+        <aside aria-live="polite">
+          <div class="eyebrow">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M5 18C1.3 9.3 9.6 5.6 20.6 3.1c.2 11.4-3.8 19.5-13.2 16.3M2.8 21.7 15 9.4"
+              /></svg
+            >Tree collection
+          </div>
+          <h1 id="name" lang="sk">Dub letný</h1>
+          <div class="latin" id="latin">Quercus robur</div>
+          <dl>
+            <div>
+              <dt>Height</dt>
+              <dd id="height">–</dd>
+            </div>
+            <div>
+              <dt id="unit">Leaves</dt>
+              <dd id="count">–</dd>
+            </div>
+            <div>
+              <dt>Triangles</dt>
+              <dd id="faces">–</dd>
+            </div>
+          </dl>
+          <button id="reference" type="button" aria-expanded="false" aria-controls="comparison">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <circle cx="9" cy="9.6" r="1.8" />
+              <path d="m3 18 5-4 3 2 5-5 5 5" />
+            </svg>
+            <span>Compare with photo</span>
+          </button>
+        </aside>
+        <section id="comparison" aria-label="Photo reference" hidden>
+          <div class="photo-title">
+            <strong id="photoName" lang="sk"></strong>
+            <button type="button" id="close" aria-label="Close comparison">
+              <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
+            </button>
+          </div>
+          <img id="photo" alt="" />
+          <div class="photo-note">
+            <p id="caption"></p>
+            <div class="credit">
+              <a id="credit" target="_blank" rel="noopener noreferrer"></a> ·
+              <a id="license" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+            <a id="more" target="_blank" rel="noopener noreferrer">More photos</a>
+          </div>
+        </section>
+        <div id="tools">
+          <button id="plus" type="button" aria-label="Zoom in" title="Zoom in">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></svg>
+          </button>
+          <button id="minus" type="button" aria-label="Zoom out" title="Zoom out">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+          </button>
+          <button id="reset" type="button" aria-label="Reset view" title="Reset view">
+            <svg viewBox="0 0 24 24"><path d="M3 9V4m0 5h5M3 9a9 9 0 1 1 .8 8.2" /></svg>
+          </button>
+        </div>
+        <p class="hint">
+          <span class="desktop"
+            >Drag to orbit &nbsp;·&nbsp; Scroll to zoom &nbsp;·&nbsp; Click foliage to inspect</span
+          ><span class="touch"
+            >Drag to orbit &nbsp;·&nbsp; Pinch to zoom &nbsp;·&nbsp; Tap foliage</span
+          >
+        </p>
+        <div id="toast" hidden role="status"></div>
+      </section>
+      <footer>
+        <div class="group">
+          <h2>Species</h2>
+          <div role="group" aria-label="Tree species" id="species">
+            <button data-kind="oak" aria-pressed="true">
+              <img src="./oak.png" alt="" /><span>Pedunculate oak</span>
+            </button>
+            <button data-kind="birch" aria-pressed="false">
+              <img src="./birch.png" alt="" /><span>Silver birch</span>
+            </button>
+            <button data-kind="spruce" aria-pressed="false">
+              <img src="./spruce.png" alt="" /><span>Norway spruce</span>
+            </button>
+          </div>
+        </div>
+        <div class="group">
+          <h2>Size</h2>
+          <div role="group" aria-label="Tree size" class="switch" id="sizes">
+            <button data-size="small" title="Small" aria-label="Small">S</button>
+            <button data-size="medium" title="Medium" aria-pressed="true" aria-label="Medium">M</button>
+            <button data-size="large" title="Large" aria-label="Large">L</button>
+          </div>
+        </div>
+        <div class="group">
+          <h2>View</h2>
+          <div role="group" aria-label="Camera view" class="switch" id="views">
+            <button data-view="tree" aria-pressed="true">Tree</button>
+            <button data-view="branch">Branch</button>
+            <button data-view="leaf" id="macro">Leaf</button>
+          </div>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="./viewer.js"></script>
+  </body>
+</html>
