@@ -4,6 +4,8 @@
 
 For dated photographs go to [St. Sophia’s and the Rákóczi estate](../village/images.md#rakoczi-estate-and-st-sophia). Compare the altar and organ views from 1905 (R02–03) with the interior damage in 1918 (R07). The [hilltop castle](../castle/README.md) and the village manors are distinct sites.
 
+See [Rákociho kaštieľ beside St Sophia’s](rakoczi-manor.md) for the 1906–1960 photo sequence, the different dates for clearance and the [1955 reconstruction notes](rakoczi-manor.md#what-to-show-in-1955).
+
 ## Historic drawings and views
 
 Éva Gyulai reproduces drawings and a historical photograph. Figure and print references help locate them if a PDF viewer loses the page number.

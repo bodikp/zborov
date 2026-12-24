@@ -9,11 +9,11 @@ Public sources for Zborov in the Bardejov district of Slovakia. Each record keep
 | [Home interiors](interiors/README.md) | [1900–1960 by year and village](interiors/1900-1960.md), [measured plans](interiors/README.md#measured-plans), [Bardejovské Kúpele room photos](interiors/skanzen.md) and [Svidník tours](interiors/tours.md) |
 | [Archives](archives/README.md) | [1950 house forms](archives/README.md#housing-records), census collections, photographic archives and local publications |
 | [Village history](village/README.md) | [Photographs and postcards](village/images.md), wartime damage, streets, local trades and monuments |
-| [Churches and manors](landmarks/README.md) | Estate plans, chapel details, historic and restored interiors, exhibitions |
+| [Churches and manors](landmarks/README.md) | [Rákóczi manor in photographs and the 1955 question](landmarks/rakoczi-manor.md), estate plans, chapel details and exhibitions |
 | [Makovica Castle](castle/README.md) | [Plans and photographs](castle/images.md), [videos](castle/README.md#videos), inventories, letters, archaeology and comparative objects |
 | [Maps and terrain](maps/README.md) | Military surveys, the 1955 map, historical aerials, orthophotos and LiDAR |
 | [Streets](streets/README.md) | Dated street panoramas and OpenStreetMap features |
-| [Reconstruction methods](methods/README.md) | Photogrammetry, scene geometry, materials, lighting and navigation |
+| [Reconstruction methods](methods/README.md) | [Proposed dates and Asset Lab comparison](methods/periods.md), photogrammetry, scene geometry, lighting and navigation |
 
 ## Investigating a house around 1955
 
@@ -30,6 +30,7 @@ Browse the tables directly on GitHub, or run these commands from the repository 
 node research/find.mjs 1955
 node research/find.mjs --theme interiors "Nizny Tvarozec"
 node research/find.mjs --type plan stebnik
+node research/find.mjs rakoczi 1955
 node research/find.mjs --theme interiors fricka stove
 node research/find.mjs --theme interiors 1957
 node research/find.mjs SAV-365

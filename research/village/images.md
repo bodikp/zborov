@@ -8,12 +8,14 @@ Where both links are available the subject opens the source page and **Image** o
 
 ## 1944 to 1960
 
+For the 1912 Fortepan photograph and how R13 and R14 constrain the 1955 view, see [Rákóczi manor and St Sophia’s](../landmarks/rakoczi-manor.md).
+
 | ID | Type | Date | Source | Credit and notes |
 | --- | --- | --- | --- | --- |
-| R13 | image | 1944 | [Rákóczi manor, houses and narrow crossing](https://www.zborov.sk/o-zborove/pamiatky-a-pamatihodnosti/rakociho-kastiel-a-kostol-sv-zofie/historia-rakociho-kastiela-a-kostola-sv-zofie-807sk.html) · [Image](https://www.zborov.sk/evt_image.php?img=8906&v=1779294172) | Obec Zborov |
+| R13 | image | 1944 · printed caption | [Rákóczi manor, houses and narrow crossing](https://www.zborov.sk/o-zborove/pamiatky-a-pamatihodnosti/rakociho-kastiel-a-kostol-sv-zofie/historia-rakociho-kastiela-a-kostola-sv-zofie-807sk.html) · [Image](https://www.zborov.sk/evt_image.php?img=8906&v=1779294172) | Obec Zborov. The caption names the Rákociho kúria. At left, a roofless wall retains two rows of window openings. Its height in 1955 is uncertain. |
 | A80 | image | 1955 | [Šerédy manor and trees](https://www.pamiatky.sk/fileadmin/documents/ARCHIV/Monument-1-2014.pdf#page=12) | H. Fialová · Archív PÚ SR · Monument revue 1/2014, PDF p. 12 |
 | A82 | image | 1955 | [Makovica castle ruins](https://www.pamiatky.sk/fileadmin/documents/ARCHIV/Monument-1-2014.pdf#page=12) | H. Fialová · Archív PÚ SR · Monument revue 1/2014, PDF p. 12 |
-| R14 | image | 1960 | [Construction in front of St. Sophia’s](https://www.zborov.sk/o-zborove/pamiatky-a-pamatihodnosti/rakociho-kastiel-a-kostol-sv-zofie/historia-rakociho-kastiela-a-kostola-sv-zofie-807sk.html) · [Image](https://www.zborov.sk/evt_image.php?img=8908&v=1779294174) | Obec Zborov |
+| R14 | image | 1960 · printed caption | [Construction in front of St. Sophia’s](https://www.zborov.sk/o-zborove/pamiatky-a-pamatihodnosti/rakociho-kastiel-a-kostol-sv-zofie/historia-rakociho-kastiela-a-kostola-sv-zofie-807sk.html) · [Image](https://www.zborov.sk/evt_image.php?img=8908&v=1779294174) | Obec Zborov. The caption identifies construction of the nákupné stredisko. The church is visible behind it. This angle cannot date the final clearance of the Rákóczi cellars. |
 
 ## Streets and postcards
 

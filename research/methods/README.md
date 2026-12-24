@@ -1,6 +1,6 @@
 # Reconstruction methods
 
-[Research index](../README.md)
+[Research index](../README.md) · [Proposed reconstruction dates and first Asset Lab comparison](periods.md)
 
 Tools and examples for interpreting photographs and building 3D scenes. Keep the evidence for a specific building with its geographic topic. These references describe techniques, example projects and possible material sources. Review the relevant rights and licence before using any external work.
 
