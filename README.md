@@ -1,8 +1,10 @@
 # Zborov
 
+[Explore Zborov](https://zborov.bodikp.chatgpt.site/) · [1955 village](https://zborov.bodikp.chatgpt.site/#1955/village-3) · [Asset Lab](https://zborov-lab.bodikp.chatgpt.site/)
+
 [Build both sites and review the module boundaries](docs/architecture.md)
 
-[Open the public Asset Lab](https://zborov-asset-lab.bodikp.chatgpt.site/) to inspect procedural 3D assets, compare them with photographs and explore outdoor scenes. Assets and Scenes share one browser application, camera system and performance panel.
+[Open the public Asset Lab](https://zborov-lab.bodikp.chatgpt.site/) to inspect procedural 3D assets, compare them with photographs and explore outdoor scenes. Assets and Scenes share one browser application, camera system and performance panel.
 
 ## Village and castle · Obec a hrad
 
@@ -14,7 +16,7 @@ Model obce obsahuje 1 718 budov, 244 úsekov ciest a 13 mostov či lávok. Na le
 
 ## Domestic studies · Domy a predmety
 
-[Six houses](https://zborov-asset-lab.bodikp.chatgpt.site/#houses/H4/exterior) · [Stebník walk](https://zborov-asset-lab.bodikp.chatgpt.site/#houses/H6/walk) · [Frička in Cycles](https://zborov-asset-lab.bodikp.chatgpt.site/#houses/H1/cycles-room) · [Three table forms](https://zborov-asset-lab.bodikp.chatgpt.site/#objects/01/variants) · [G1–G4 and rendering instructions / G1–G4 a vizualizácie](docs/household.md)
+[Six houses](https://zborov-lab.bodikp.chatgpt.site/#houses/H4/exterior) · [Stebník walk](https://zborov-lab.bodikp.chatgpt.site/#houses/H6/walk) · [Frička in Cycles](https://zborov-lab.bodikp.chatgpt.site/#houses/H1/cycles-room) · [Three table forms](https://zborov-lab.bodikp.chatgpt.site/#objects/01/variants) · [G1–G4 and rendering instructions / G1–G4 a vizualizácie](docs/household.md)
 
 Six editable houses and twenty objects share the same catalogue, cameras and geometry with the offline Blender renderer. Open **Evidence** for the records and unresolved details. All 18 house presets have Cycles daylight in the moving Three.js view. Tap **Cycles · Baked light** to compare with live lighting. **Cycles** opens the fixed views, including furnished rooms.
 
@@ -46,7 +48,7 @@ Open [the lab](http://127.0.0.1:4173/), [a cherry](http://127.0.0.1:4173/#cherry
 
 ## Compare devices
 
-[Open the benchmark](https://zborov-asset-lab.bodikp.chatgpt.site/#benchmark) and tap **Run benchmark**, or press **Benchmark** in the lab header for an immediate run. Leave the tab visible and keep the device in one orientation. The test usually takes 35–60 seconds. A hidden tab, a resize or Stop ends the run and preserves any complete passes.
+[Open the benchmark](https://zborov-lab.bodikp.chatgpt.site/#benchmark) and tap **Run benchmark**, or press **Benchmark** in the lab header for an immediate run. Leave the tab visible and keep the device in one orientation. The test usually takes 35–60 seconds. A hidden tab, a resize or Stop ends the run and preserves any complete passes.
 
 The first six passes use 1280 × 720 on WebGL 2. They cover the medium oak, a cherry leaf, a meadow in wind, an orchard, a forest and the 50,000-tree valley. The last pass repeats the valley motion in the full viewer with the current aspect ratio and normal pixel budget. The CPU preview uses 640 × 360 for its first six passes and is labeled separately. It cannot be compared directly with WebGL 2.
 
@@ -56,7 +58,7 @@ Benchmark 2 keeps the same camera routes, timing, resolutions and detail thresho
 
 The overlay refreshes about four times per second. FPS covers the latest half second. Max is the longest interval in the current pass. Draw calls, triangles, tree representations and blades come from the latest frame. The switch counts accumulate for the pass.
 
-[Compare LOD in the orchard](https://zborov-asset-lab.bodikp.chatgpt.site/#lod) to isolate visible changes with the same movement and wind off. A is automatic. B holds tree detail fixed. C locks the choice of front or side image. D freezes the grass layout. These are diagnostic controls. See the [vegetation experiments](docs/vegetation-lod.md) for measurements, limitations and next steps.
+[Compare LOD in the orchard](https://zborov-lab.bodikp.chatgpt.site/#lod) to isolate visible changes with the same movement and wind off. A is automatic. B holds tree detail fixed. C locks the choice of front or side image. D freezes the grass layout. These are diagnostic controls. See the [vegetation experiments](docs/vegetation-lod.md) for measurements, limitations and next steps.
 
 Use **Copy results**, or expand **View report** to select the text manually. The app never uploads benchmark results. Note the exact device model, browser and power mode when comparing runs. For consistent comparisons, keep orientation and power settings the same.
 
@@ -95,21 +97,21 @@ The [36 reference images and their credits](apps/asset-lab/photos/CREDITS.md) co
 
 ## Scale studies
 
-Start with the [kitchen garden](https://zborov-asset-lab.bodikp.chatgpt.site/#scenes/garden/walk) or [walk through the orchard](https://zborov-asset-lab.bodikp.chatgpt.site/#scenes/orchard/walk). These two scenes use individual 3D leaves on WebGL 2. The garden follows a worn path past vegetable beds. The larger plot follows a sloping cart track through irregular groups of apple, pear and cherry trees. Vegetation responds to mowing, shade, damp hollows and foot traffic.
+Start with the [kitchen garden](https://zborov-lab.bodikp.chatgpt.site/#scenes/garden/walk) or [walk through the orchard](https://zborov-lab.bodikp.chatgpt.site/#scenes/orchard/walk). These two scenes use individual 3D leaves on WebGL 2. The garden follows a worn path past vegetable beds. The larger plot follows a sloping cart track through irregular groups of apple, pear and cherry trees. Vegetation responds to mowing, shade, damp hollows and foot traffic.
 
-Use **Environment → Tree rendering** to switch between Classic, Cluster and Reference. Cluster and Reference share their geometry buffers, so you can toggle between them without moving the camera. The [three-pass walk](https://zborov-asset-lab.bodikp.chatgpt.site/#canopy) compares them on the same route with a copyable report. Full detail can be very slow. See [how the experiment works](docs/vegetation-lod.md).
+Use **Environment → Tree rendering** to switch between Classic, Cluster and Reference. Cluster and Reference share their geometry buffers, so you can toggle between them without moving the camera. The [three-pass walk](https://zborov-lab.bodikp.chatgpt.site/#canopy) compares them on the same route with a copyable report. Full detail can be very slow. See [how the experiment works](docs/vegetation-lod.md).
 
 These layouts are synthetic tests. The landmarks and houses are schematic scale cues. Their dimensions, positions and tree populations are not historical or geographic survey results.
 
 | Scene | Footprint | Trees at 100% |
 | --- | --- | ---: |
-| [Village garden](https://zborov-asset-lab.bodikp.chatgpt.site/#scenes/garden/orbit) | 20 × 20 m | 5 |
-| [Mixed grove](https://zborov-asset-lab.bodikp.chatgpt.site/#scenes/grove/orbit) | 48 × 48 m | 30 |
-| [Orchard](https://zborov-asset-lab.bodikp.chatgpt.site/#scenes/orchard/orbit) | 80 × 80 m | 50 |
-| [Village street](https://zborov-asset-lab.bodikp.chatgpt.site/#scenes/street/walk) | 250 × 60 m | 100 |
-| [Kamenec](https://zborov-asset-lab.bodikp.chatgpt.site/#scenes/river/orbit) | 400 × 150 m | 500 |
-| [Castle forest](https://zborov-asset-lab.bodikp.chatgpt.site/#scenes/forest/orbit) | 500 × 500 m | 5,000 |
-| [Zborov valley](https://zborov-asset-lab.bodikp.chatgpt.site/#scenes/valley/orbit) | 2 × 2 km | 50,000 |
+| [Village garden](https://zborov-lab.bodikp.chatgpt.site/#scenes/garden/orbit) | 20 × 20 m | 5 |
+| [Mixed grove](https://zborov-lab.bodikp.chatgpt.site/#scenes/grove/orbit) | 48 × 48 m | 30 |
+| [Orchard](https://zborov-lab.bodikp.chatgpt.site/#scenes/orchard/orbit) | 80 × 80 m | 50 |
+| [Village street](https://zborov-lab.bodikp.chatgpt.site/#scenes/street/walk) | 250 × 60 m | 100 |
+| [Kamenec](https://zborov-lab.bodikp.chatgpt.site/#scenes/river/orbit) | 400 × 150 m | 500 |
+| [Castle forest](https://zborov-lab.bodikp.chatgpt.site/#scenes/forest/orbit) | 500 × 500 m | 5,000 |
+| [Zborov valley](https://zborov-lab.bodikp.chatgpt.site/#scenes/valley/orbit) | 2 × 2 km | 50,000 |
 
 The other five scenes, Classic and the original benchmarks use the atlas renderer. The build projects 36 medium growth forms into a shared texture atlas. Far trees use a front, side or top cutout scaled for age. Closer trees use four depth slices, up to 128 trees. A 32 m grid culls groups before testing individual crowns. The nearest tree can promote to real branch geometry after a short dwell. Proximity to individual blades or shoots switches those instances from cutouts to 3D geometry. Crossing these thresholds can cause visible transitions. Outside the two new plots, grass streams around the camera in 2 m tiles with three detail ranges. Adjust density, sky conditions, sun and wind from Environment.
 

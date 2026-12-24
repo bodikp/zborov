@@ -1,6 +1,6 @@
 # Domy a zariadenie domácností · Houses and household objects
 
-[Frička](https://zborov-asset-lab.bodikp.chatgpt.site/#houses/H1/cycles-room) · [Richvald](https://zborov-asset-lab.bodikp.chatgpt.site/#houses/H2/variants) · [Podhradie](https://zborov-asset-lab.bodikp.chatgpt.site/#houses/H3/plan) · [Dlhá Lúka](https://zborov-asset-lab.bodikp.chatgpt.site/#houses/H4/exterior) · [Mokroluh](https://zborov-asset-lab.bodikp.chatgpt.site/#houses/H5/variants) · [Stebník](https://zborov-asset-lab.bodikp.chatgpt.site/#houses/H6/walk) · [Stoly / Tables](https://zborov-asset-lab.bodikp.chatgpt.site/#objects/01/variants)
+[Frička](https://zborov-lab.bodikp.chatgpt.site/#houses/H1/cycles-room) · [Richvald](https://zborov-lab.bodikp.chatgpt.site/#houses/H2/variants) · [Podhradie](https://zborov-lab.bodikp.chatgpt.site/#houses/H3/plan) · [Dlhá Lúka](https://zborov-lab.bodikp.chatgpt.site/#houses/H4/exterior) · [Mokroluh](https://zborov-lab.bodikp.chatgpt.site/#houses/H5/variants) · [Stebník](https://zborov-lab.bodikp.chatgpt.site/#houses/H6/walk) · [Stoly / Tables](https://zborov-lab.bodikp.chatgpt.site/#objects/01/variants)
 
 ## Slovenčina
 

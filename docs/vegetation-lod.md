@@ -2,7 +2,7 @@
 
 ## One tree from the far gate to the leaf
 
-Use the [orchard walk](https://zborov-asset-lab.bodikp.chatgpt.site/#canopy) for three six-second passes. The path, planting, ground cover, weather, camera and resolution stay fixed. Wind is off. Watch the low apple branch near the bend, gaps in the crowns against the sky and the grass at the wheel ruts. Use **Copy results** for timings, whole-tree swaps, block changes and the fraction of full leaf triangles submitted.
+Use the [orchard walk](https://zborov-lab.bodikp.chatgpt.site/#canopy) for three six-second passes. The path, planting, ground cover, weather, camera and resolution stay fixed. Wind is off. Watch the low apple branch near the bend, gaps in the crowns against the sky and the grass at the wheel ruts. Use **Copy results** for timings, whole-tree swaps, block changes and the fraction of full leaf triangles submitted.
 
 | Pass | Tree rendering |
 | --- | --- |
@@ -10,7 +10,7 @@ Use the [orchard walk](https://zborov-asset-lab.bodikp.chatgpt.site/#canopy) for
 | B · Cluster | Every planted leaf keeps its original attachment, orientation and colour. Blade vertices move continuously as detail changes. |
 | C · Reference | The same visible blocks with the original high-resolution blade geometry at every distance |
 
-The [garden](https://zborov-asset-lab.bodikp.chatgpt.site/#scenes/garden/walk) and [orchard](https://zborov-asset-lab.bodikp.chatgpt.site/#scenes/orchard/walk) also support free movement. Turn off wind to compare the same pose manually. A 2D canvas fallback uses reduced fixed foliage when WebGL 2 is unavailable. The three-pass comparison requires WebGL 2.
+The [garden](https://zborov-lab.bodikp.chatgpt.site/#scenes/garden/walk) and [orchard](https://zborov-lab.bodikp.chatgpt.site/#scenes/orchard/walk) also support free movement. Turn off wind to compare the same pose manually. A 2D canvas fallback uses reduced fixed foliage when WebGL 2 is unavailable. The three-pass comparison requires WebGL 2.
 
 ### What the renderer changes
 
@@ -30,7 +30,7 @@ After `npm ci` and `npm run build`, run `node tools/audit-canopy.mjs`. It tests 
 
 This experiment applies some of the ideas behind Nanite to foliage. Geometry is resident. There is no virtualized mesh streaming, occlusion hierarchy or GPU-driven indirect drawing. Larger landscapes retain the atlas renderer. The next scale test should compare fixed, fully modelled near trees with streamed branch groups, keeping placement and coverage constant. The two older tests below still use their original regular layout to preserve comparability.
 
-Use the [device benchmark](https://zborov-asset-lab.bodikp.chatgpt.site/#benchmark) to find stalls and the [orchard comparison](https://zborov-asset-lab.bodikp.chatgpt.site/#lod) to find visible changes. A stable frame rate can still show an entire crown changing shape in a single frame.
+Use the [device benchmark](https://zborov-lab.bodikp.chatgpt.site/#benchmark) to find stalls and the [orchard comparison](https://zborov-lab.bodikp.chatgpt.site/#lod) to find visible changes. A stable frame rate can still show an entire crown changing shape in a single frame.
 
 ## Replay one change at a time
 
