@@ -140,7 +140,7 @@ export function benchmark(driver) {
     for (const row of rows) {
       const tr = document.createElement('tr');
       for (const value of [
-        row.label,
+        row.label + (row.missedMesh ? ' *' : ''),
         row.fps.toFixed(1),
         ...(replay
           ? [fmt(row.levels), fmt(row.views), fmt(row.grassBands)]
@@ -159,9 +159,9 @@ export function benchmark(driver) {
           ? 'Each lock changes only one setting. Some switches happen behind other trees.'
           : 'Max shows the longest frame, including isolated pauses.'
       : '';
-    if (replay && rows.some((r) => r.label !== replays[1].label && !r.meshFrames))
+    if (rows.some((r) => r.missedMesh))
       $('suiteNote').textContent +=
-        ' · A pass missed the full tree. See mesh frames in the report.';
+        ' · * The full tree never appeared. Compare FPS only with runs that showed the same detail.';
     $('suiteReport').value = report(device, rows, status, replay);
     if (rows.some((r) => r.frames < 20))
       $('suiteNote').textContent +=
@@ -259,7 +259,7 @@ export function benchmark(driver) {
           metrics = path.render(now, u);
         } while (true);
         const row = {
-          ...summarize(samples),
+          ...summarize(samples, task),
           label: task.label,
           load,
           reused: task.device || task.reuse,
@@ -304,7 +304,6 @@ export function benchmark(driver) {
     const report = $('suiteReport');
     if (await copyReport(report, $('suiteDetails'), navigator.clipboard)) {
       $('copySuite').textContent = 'Copied ✓';
-      $('suiteNote').textContent = 'Paste the report into this chat.';
     } else {
       $('suiteNote').textContent = 'The report is selected. Use Copy to put it on the clipboard.';
     }

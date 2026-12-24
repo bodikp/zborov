@@ -166,7 +166,8 @@ export function treeStream({ upload, workerFactory, make } = {}) {
       if (!worker && !failed && !lastId) return null;
       return {
         mode: failed ? 'idle fallback' : 'worker',
-        form: lastId ?? request?.id ?? packet?.id,
+        form: lastId,
+        pending: request?.id ?? packet?.id ?? (uploads ? staged?.tree.info.id : undefined),
         buildMs,
         installMs,
         uploadMs,

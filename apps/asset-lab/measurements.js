@@ -4,8 +4,22 @@ export const cases = [
   { label: 'Oak canopy', id: 'oak', category: 'trees', view: 'tree', arc: 1.86 },
   { label: 'Cherry leaf', id: 'cherry', category: 'trees', view: 'leaf', arc: 0.39 },
   { label: 'Meadow in wind', id: 'meadow', category: 'ground', view: 'patch', arc: 1.62 },
-  { label: 'Orchard · 50 trees', id: 'orchard', category: 'scenes', view: 'orbit', arc: 0.43 },
-  { label: 'Forest · 5,000 trees', id: 'forest', category: 'scenes', view: 'orbit', arc: 0.31 },
+  {
+    label: 'Orchard · 50 trees',
+    id: 'orchard',
+    category: 'scenes',
+    view: 'orbit',
+    arc: 0.43,
+    expectMesh: true,
+  },
+  {
+    label: 'Forest · 5,000 trees',
+    id: 'forest',
+    category: 'scenes',
+    view: 'orbit',
+    arc: 0.31,
+    expectMesh: true,
+  },
   { label: 'Valley · 50,000 trees', id: 'valley', category: 'scenes', view: 'orbit', arc: 0.88 },
   {
     label: 'Valley · device size',
@@ -24,7 +38,13 @@ export const replays = [
   ['B · Tree levels fixed', 'levels'],
   ['C · Crown views fixed', 'views'],
   ['D · Grass fixed', 'grass'],
-].map(([label, lock], i) => ({ ...cases[3], label, lock, reuse: i > 0 }));
+].map(([label, lock], i) => ({
+  ...cases[3],
+  label,
+  lock,
+  expectMesh: lock !== 'levels',
+  reuse: i > 0,
+}));
 
 // Only used at HUD refresh and pass end. Include the whole interval of a
 // hitch even if it lasted longer than the half-second rolling FPS window.
@@ -73,7 +93,7 @@ export function percentile(values, fraction) {
   if (!values.length) return null;
   return values.slice().sort((a, b) => a - b)[Math.max(0, Math.ceil(fraction * values.length) - 1)];
 }
-export function summarize(samples) {
+export function summarize(samples, task = {}) {
   if (!samples.length) throw Error('No complete frames');
   const intervals = samples.map((s) => s.interval);
   const elapsed = intervals.reduce((a, b) => a + b, 0);
@@ -85,8 +105,14 @@ export function summarize(samples) {
   const peak = (key) => samples.reduce((m, s) => Math.max(m, s[key] ?? 0), 0);
   const slowest = samples.reduce((a, b) => (a.interval >= b.interval ? a : b));
   const stream = samples.findLast((s) => s.stream)?.stream;
+  const startOf = (frame) =>
+    elapsed - samples.slice(samples.indexOf(frame)).reduce((n, s) => n + s.interval, 0);
+  const firstMesh = samples.find((s) => s.mesh);
   return {
     ...liveSummary(samples),
+    missedMesh: !!task.expectMesh && !firstMesh,
+    firstMeshMs: firstMesh ? startOf(firstMesh) : null,
+    worstAt: startOf(slowest),
     worstUpdate: slowest.update,
     worstDraw: slowest.submit,
     maxCPU: peak('cpu'),
@@ -130,13 +156,16 @@ export function report(device, rows, status, replay = false) {
         sampleMs +
         ' ms measured per pass.',
     'Times in ms. CPU = update + render submission, not GPU execution. Counts are peaks. Memory estimates exclude render targets and driver overhead.',
-    'Switches are totals for trees in consecutive frusta. Large means estimated height ≥10% of the view. Grass counts cover the streamed area. Events may be occluded.',
+    'Switches count trees inside the camera view on consecutive frames. Large means estimated height ≥10% of the view. Grass counts cover the streamed area. Events may be occluded.',
     ...rows.map((r) =>
       [
         r.label + ' ' + r.width + 'x' + r.height,
         f(r.fps) + ' FPS',
         r.frames + ' frames in ' + Math.round(r.elapsed),
-        'frame p50/p95/p99/max ' + [r.p50, r.p95, r.p99, r.worst].map(f).join('/'),
+        'frame p50/p95/p99/max ' +
+          [r.p50, r.p95, r.p99, r.worst].map(f).join('/') +
+          ' at ' +
+          Math.round(r.worstAt),
         '>50ms ' + r.slow,
         'CPU p50 update/draw ' + f(r.update) + '/' + f(r.submit) + ' p95 total ' + f(r.cpu95),
         'worst-frame CPU update/draw ' +
@@ -156,14 +185,19 @@ export function report(device, rows, status, replay = false) {
             [r.mesh, r.slices, r.far].join('/') +
             ')'
           : '',
+        r.missedMesh ? 'MISSED 3D TREE' : '',
         r.stream
           ? [
               'tree ' + r.stream.mode,
-              'prepared ' + (r.stream.form ?? 'none'),
+              r.stream.pending
+                ? 'pending ' + r.stream.pending
+                : 'prepared ' + (r.stream.form ?? 'none'),
               'build/install/max map upload ' +
                 [r.stream.buildMs, r.stream.installMs, r.stream.uploadMs].map(f).join('/'),
               'promoted ' + (r.promoted.join(',') || 'none'),
-              'mesh frames ' + r.meshFrames,
+              'mesh frames ' +
+                r.meshFrames +
+                (r.firstMeshMs == null ? '' : ' from ' + Math.round(r.firstMeshMs)),
               'waiting ' + r.waiting,
             ].join(' · ')
           : '',

@@ -88,6 +88,31 @@ test('the seven passes compare the same valley route at two resolutions', () => 
   assert.equal(cases.filter((c) => c.device).length, 1);
   assert.equal(b.device, true);
 });
+test('slow preparation is flagged without penalizing the deliberately locked control', () => {
+  const stream = { mode: 'worker', pending: 'pear-large-c', buildMs: 0, installMs: 0, uploadMs: 0 };
+  const frames = [{ interval: 20, update: 1, submit: 1, cpu: 2, stream, waiting: true }];
+  assert.equal(summarize(frames, replays[1]).missedMesh, false);
+  assert.equal(summarize(frames, cases[5]).missedMesh, false);
+  for (const task of [cases[3], cases[4], replays[0], replays[2], replays[3]]) {
+    const incomplete = summarize(frames, task);
+    assert.equal(incomplete.missedMesh, true);
+    const msg = report(
+      'test',
+      [{ ...incomplete, label: task.label, width: 1280, height: 720, load: 80, memory: 80 }],
+      'complete',
+    );
+    assert.match(msg, /MISSED 3D TREE/);
+    assert.match(msg, /pending pear-large-c/);
+    assert.doesNotMatch(msg, /prepared pear-large-c/);
+    const ready = summarize(
+      [...frames, { ...frames[0], interval: 80, mesh: 1, waiting: false }],
+      task,
+    );
+    assert.equal(ready.missedMesh, false);
+    assert.equal(ready.firstMeshMs, 20);
+    assert.equal(ready.worstAt, 20);
+  }
+});
 test('frame rate is count divided by total time, with nearest-rank percentiles and peaks', () => {
   const samples = Array.from({ length: 20 }, (_, i) => ({
     interval: i === 19 ? 120 : 20,
