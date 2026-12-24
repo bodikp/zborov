@@ -85,6 +85,10 @@ The [36 reference images and their credits](apps/asset-lab/photos/CREDITS.md) co
 
 ## Scale studies
 
+Start with the [kitchen garden](https://zborov-asset-lab.bodikp.chatgpt.site/#scenes/garden/walk) or [walk through the orchard](https://zborov-asset-lab.bodikp.chatgpt.site/#scenes/orchard/walk). These two scenes use individual 3D leaves on WebGL 2. The garden follows a worn path past vegetable beds. The larger plot follows a sloping cart track through irregular groups of apple, pear and cherry trees. Vegetation responds to mowing, shade, damp hollows and foot traffic.
+
+Use **Environment → Tree rendering** to switch between Classic, Cluster and Reference. Cluster and Reference share their geometry buffers, so you can toggle between them without moving the camera. The [three-pass walk](https://zborov-asset-lab.bodikp.chatgpt.site/#canopy) compares them on the same route with a copyable report. Full detail can be very slow. See [how the experiment works](docs/vegetation-lod.md).
+
 These layouts are synthetic tests. The landmarks and houses are schematic scale cues. Their dimensions, positions and tree populations are not historical or geographic survey results.
 
 | Scene | Footprint | Trees at 100% |
@@ -97,7 +101,7 @@ These layouts are synthetic tests. The landmarks and houses are schematic scale 
 | [Castle forest](https://zborov-asset-lab.bodikp.chatgpt.site/#scenes/forest/orbit) | 500 × 500 m | 5,000 |
 | [Zborov valley](https://zborov-asset-lab.bodikp.chatgpt.site/#scenes/valley/orbit) | 2 × 2 km | 50,000 |
 
-The build projects the 36 medium growth forms into a shared texture atlas. Far trees use a front, side or top cutout scaled for age. Closer trees use four depth slices, up to 128 trees. A 32 m grid culls groups before testing individual crowns. The nearest tree can promote to real branch geometry after a short dwell. Proximity to individual blades or shoots switches those instances from cutouts to 3D geometry. Crossing these thresholds can cause visible transitions. Grass streams around the camera in 2 m tiles with three detail ranges. Adjust density, sky conditions, sun and wind from Environment.
+The other five scenes, Classic and the original benchmarks use the atlas renderer. The build projects 36 medium growth forms into a shared texture atlas. Far trees use a front, side or top cutout scaled for age. Closer trees use four depth slices, up to 128 trees. A 32 m grid culls groups before testing individual crowns. The nearest tree can promote to real branch geometry after a short dwell. Proximity to individual blades or shoots switches those instances from cutouts to 3D geometry. Crossing these thresholds can cause visible transitions. Outside the two new plots, grass streams around the camera in 2 m tiles with three detail ranges. Adjust density, sky conditions, sun and wind from Environment.
 
 When a crown approaches the detail threshold, the lab starts one module worker per active landscape. It generates the nearest likely specimen and surface maps using the same generators as the asset inspector. The worker transfers typed arrays with the original bounds. The viewer stages at most one tree in addition to the active specimen and uploads one material map per frame. Until it is ready the crown stays in the existing scene batch. The viewer drops stale jobs and releases prepared resources when leaving a landscape. On browsers that block workers or worker canvases, the lab waits for a stationary camera before generating a requested tree on the main thread.
 

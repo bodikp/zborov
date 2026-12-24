@@ -3,12 +3,14 @@ import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { readFile, writeFile } from 'node:fs/promises';
 import { grasses, covers, buildPatch } from '../assets/ground/index.js';
 import { scenes } from '../assets/scenes/landscapes.js';
+import { orchardWalk } from '../assets/scenes/plots.js';
 
 // Render small library icons with the same geometry and camera projection
 // as the interactive app. Use the assembled static modules to exercise imports.
 export async function previews() {
   const { softwareRenderer } = await import('../dist/software.js');
   const { makeWorld } = await import('../dist/world.js');
+  const { makeOrchard, supportsCanopy } = await import('../dist/orchard.js');
   const previous = globalThis.document;
   globalThis.document = {
     createElement(type) {
@@ -61,9 +63,20 @@ export async function previews() {
     camera.aspect = 216 / 168;
     camera.fov = 53;
     for (const def of scenes) {
-      const world = await makeWorld(def, scene, sun, true, textures);
+      const world = supportsCanopy(def.id)
+        ? await makeOrchard(def, scene, sun, {
+            canvas,
+            cpu: true,
+            loadTexture: async (path) => new T.Texture(await loadImage('dist/' + path)),
+          })
+        : await makeWorld(def, scene, sun, true, textures);
       scene.add(world.root);
-      const [x, y, z, tx, ty, tz] = def.start;
+      const [x, y, z, tx, ty, tz] =
+        def.id === 'orchard'
+          ? orchardWalk(world.layout, 0)
+          : def.id === 'garden'
+            ? [0.68, 1.65, 9.48, 1.64, 0.74, 2]
+            : def.start;
       camera.position.set(x, y, z);
       camera.lookAt(tx, ty, tz);
       camera.updateProjectionMatrix();

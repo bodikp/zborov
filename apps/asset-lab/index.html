@@ -180,6 +180,12 @@
               <div id="forms" class="segments"></div>
             </div>
             <div id="worldSettings" hidden>
+              <div id="canopyOptions" hidden>
+                <div class="label">Tree rendering</div>
+                <div id="canopyMode" class="segments" aria-label="Tree rendering"></div>
+                <div id="canopyNote" aria-live="polite"></div>
+                <button id="compareWalk" class="primary" hidden>Compare orchard walk</button>
+              </div>
               <div class="label">Weather</div>
               <div id="weather" class="segments"></div>
               <label
@@ -299,6 +305,7 @@
           ></textarea>
         </details>
         <button id="otherSuite">Compare LOD in the orchard →</button>
+        <button id="walkSuite">Test 3D leaves on the orchard walk →</button>
       </dialog>
       <dialog id="exposure" aria-label="Cycles and Lab comparison"></dialog>
     </div>

@@ -33,6 +33,7 @@ for (const family of ['dm-sans', 'newsreader']) {
   await copy(folder + 'LICENSE', 'vendor/LICENSE-' + family);
 }
 await (await import('./thumbnails.mjs')).thumbnails();
+await (await import('./orchard-maps.mjs')).orchardMaps();
 await (await import('./library-previews.mjs')).previews();
 await (await import('./household-previews.mjs')).previews();
 await (await import("./pack-plates.mjs")).pack();

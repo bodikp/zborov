@@ -2,6 +2,7 @@ import { $, compact, fmt } from './ui.js';
 import {
   cases,
   replays,
+  canopyWalks,
   replayMs,
   liveSummary,
   warmupMs,
@@ -46,7 +47,9 @@ function paintStats(samples) {
   $('liveDraw').textContent = compact(s.triangles) + ' tris · ' + s.calls + ' calls';
   const detail = [];
   if (s.visible != null) {
-    detail.push(fmt(s.mesh) + ' mesh', fmt(s.slices) + ' slices', fmt(s.far) + ' far');
+    if (s.canopy)
+      detail.push(fmt(s.mesh) + ' trees', compact(s.canopy.leaves) + ' leaves', s.canopy.backend);
+    else detail.push(fmt(s.mesh) + ' mesh', fmt(s.slices) + ' slices', fmt(s.far) + ' far');
     $('liveSwitches').textContent =
       'Switches · ' +
       fmt(stats.levels) +
@@ -55,6 +58,13 @@ function paintStats(samples) {
       ' view · ' +
       fmt(stats.grassBands) +
       ' grass';
+    if (s.canopy)
+      $('liveSwitches').textContent =
+        'Leaf triangles · ' +
+        ((100 * s.canopy.leafTris) / Math.max(1, s.canopy.referenceTris)).toFixed(1) +
+        '% of full · ' +
+        fmt(s.canopy.changed) +
+        ' blocks changed this frame';
   } else if (s.blades == null) detail.push(fmt(s.detail) + ' detailed leaves / shoots');
   if (s.blades != null) detail.push(fmt(s.blades) + ' blades');
   if (s.waiting) detail.push('loading mesh');
@@ -72,17 +82,21 @@ export function benchmark(driver) {
     phase = null,
     replay = false,
     openedByLink = false;
-  const tasks = () => (replay ? replays : cases);
+  let walk = false;
+  const tasks = () => (walk ? canopyWalks : replay ? replays : cases);
   function mode(compare) {
     replay = compare;
-    $('suiteKind').textContent = 'Zborov · ' + (replay ? 'Orchard LOD' : 'Device benchmark');
+    walk = compare === 'canopy';
+    $('walkSuite').hidden = walk || !!driver.cpu;
+    $('suiteKind').textContent =
+      'Zborov · ' + (walk ? 'Orchard walk' : replay ? 'Orchard LOD' : 'Device benchmark');
     $('otherSuite').textContent = replay
       ? 'Compare device performance →'
       : 'Compare LOD in the orchard →';
     $('passHeading').textContent = replay ? 'Pass' : 'Scene';
-    $('p95Heading').textContent = replay ? 'Level' : 'p95 ms';
-    $('maxHeading').textContent = replay ? 'View' : 'Max ms';
-    $('grassHeading').hidden = !replay;
+    $('p95Heading').textContent = walk ? 'p95 ms' : replay ? 'Level' : 'p95 ms';
+    $('maxHeading').textContent = walk ? 'Tree swaps' : replay ? 'View' : 'Max ms';
+    $('grassHeading').hidden = !replay || walk;
   }
   const close = () => {
     if (dialog.open) dialog.close();
@@ -101,6 +115,14 @@ export function benchmark(driver) {
       ? 'Watch the same orchard path four times with wind off. A runs normally. B holds tree detail fixed, C holds the crown views fixed and D holds the grass fixed. Look for the pass where the distracting change disappears.'
       : 'One run tests two trees, a meadow and three landscapes. The valley runs again at this screen’s size. Keep the tab visible for about 40 seconds. Results stay on this device until you share them.';
     $('repeatSuite').textContent = replay ? 'Run LOD comparison' : 'Run benchmark';
+    $('repeatSuite').disabled = walk && !!driver.cpu;
+    if (walk) {
+      $('suiteTitle').textContent = 'Walk beneath the trees';
+      $('suiteIntro').textContent = driver.cpu
+        ? 'The 3D leaf comparison needs WebGL 2. Open the garden or orchard for a reduced CPU preview.'
+        : 'Watch the same path through 50 fruit trees with wind off. Classic uses crown images. Cluster keeps every leaf and varies its shape detail. Reference draws full blades at all distances and may run slowly.';
+      $('repeatSuite').textContent = 'Run all three passes';
+    }
     $('suiteDetails').hidden =
       $('suiteTable').hidden =
       $('copySuite').hidden =
@@ -142,9 +164,11 @@ export function benchmark(driver) {
       for (const value of [
         row.label + (row.missedMesh ? ' *' : ''),
         row.fps.toFixed(1),
-        ...(replay
-          ? [fmt(row.levels), fmt(row.views), fmt(row.grassBands)]
-          : [row.p95.toFixed(1), row.worst.toFixed(1)]),
+        ...(walk
+          ? [row.p95.toFixed(1), fmt(row.levels + row.views)]
+          : replay
+            ? [fmt(row.levels), fmt(row.views), fmt(row.grassBands)]
+            : [row.p95.toFixed(1), row.worst.toFixed(1)]),
       ]) {
         const td = document.createElement('td');
         td.textContent = value;
@@ -163,6 +187,15 @@ export function benchmark(driver) {
       $('suiteNote').textContent +=
         ' · * The full tree never appeared. Compare FPS only with runs that showed the same detail.';
     $('suiteReport').value = report(device, rows, status, replay);
+    if (walk && rows.length === tasks().length) {
+      $('suiteTitle').textContent = 'Orchard walk complete';
+      $('suiteIntro').textContent =
+        'Look for changes in silhouette as you pass the apple tree. Tree swaps count changes of whole-tree detail or crown image. The report also counts smaller changes inside the canopy.';
+      $('suiteNote').textContent =
+        'Cluster submitted ' +
+        (100 * rows[1].canopy.ratio).toFixed(1) +
+        '% of full leaf triangles at the same camera positions.';
+    }
     if (rows.some((r) => r.frames < 20))
       $('suiteNote').textContent +=
         ' · Some passes had fewer than 20 frames. Treat their percentiles as approximate.';
@@ -293,6 +326,10 @@ export function benchmark(driver) {
   $('otherSuite').onclick = () => {
     history.replaceState(null, '', replay ? '#benchmark' : '#lod');
     ready(!replay);
+  };
+  $('walkSuite').onclick = () => {
+    history.replaceState(null, '', '#canopy');
+    ready('canopy');
   };
   $('repeatSuite').onclick = run;
   $('closeSuite').onclick = close;

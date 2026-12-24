@@ -1151,7 +1151,21 @@ input {
 #liveSwitches {
   color: var(--green);
 }
-#otherSuite {
+#canopyNote {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--dim);
+  margin-top: 8px;
+}
+#compareWalk {
+  min-height: 33px;
+  margin-top: 9px;
+}
+#canopyMode button {
+  padding: 0 3px;
+}
+#otherSuite,
+#walkSuite {
   margin-top: 12px;
   border-top: 1px solid var(--line);
   border-radius: 0;

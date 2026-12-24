@@ -218,7 +218,7 @@ function landmarks(root, { definition: { id }, elevation, route }) {
   root.add(o);
 }
 
-function atmosphere(root, scene, sun) {
+export function atmosphere(root, scene, sun) {
   const fog = new T.FogExp2(0xdee3d6, 0.0024);
   scene.fog = fog;
   const uniforms = {

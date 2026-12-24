@@ -7,6 +7,8 @@ import { navigation } from './controls.js';
 import { treeModel } from './detail.js';
 import { specimenLoader } from './tree-stream.js';
 import { makeWorld } from './world.js';
+import { makeOrchard, supportsCanopy } from './orchard.js';
+import { orchardWalk } from './assets/scenes/plots.js';
 import { inspection } from './inspect.js';
 import { macroLens } from './macro.js';
 import { showPhoto } from './photos.js';
@@ -69,6 +71,7 @@ const state = {
   moisture: 0.5,
   weather: 'sun',
   quality: 'auto',
+  mode: 'cluster',
   debug: false,
   light: 1,
   wide: false,
@@ -110,7 +113,8 @@ let comparing = false,
   baseAngle = 0,
   baseRadius = 0;
 let lastAsset = ['trees', 'oak'],
-  lastScene = 'garden',
+  lastScene = 'orchard',
+  growing,
   dirty = true;
 
 const nav = navigation(camera, invalidate, pick),
@@ -164,6 +168,7 @@ const registry = [
 const category = (id) => registry.find((cat) => cat.id === id);
 const isWorld = () => section?.id === 'scenes',
   isTree = () => section?.id === 'trees';
+const plot = () => isWorld() && supportsCanopy(entry.id) && (!suite.running || !!suite.phase?.mode);
 const isCraft = () => collections.includes(section);
 const specimenNow = () => specimen(entry.id, size, variant);
 const toKey = (s) =>
@@ -208,7 +213,8 @@ function renderList() {
       item.en +
       (isWorld() ? ' · ' + fmt(item.count) : '') +
       '</small></span>';
-    b.onclick = () => select(section.id, item.id, isWorld() ? 'orbit' : view);
+    b.onclick = () =>
+      select(section.id, item.id, isWorld() ? (supportsCanopy(item.id) ? 'walk' : 'orbit') : view);
     list.append(b);
   }
   if (!visible.length) list.textContent = 'No matching ' + section.label.toLowerCase() + '.';
@@ -222,6 +228,54 @@ function renderList() {
         ' ' +
         (section.id === 'grasses' ? 'species' : 'ground covers') +
         ' · adjustable density';
+}
+function plotSettings() {
+  $('canopyOptions').hidden = !plot();
+  const physical = plot() && state.mode !== 'classic';
+  $('quality').hidden = isCraft() || !!renderer?.cpu || physical;
+  $('lod').hidden = !(isWorld() || isTree()) || (physical && !!renderer?.cpu);
+  $('legend').hidden = !state.debug;
+  $('legend').textContent = physical
+    ? 'Blue · coarse, gold · intermediate, teal · full blade'
+    : isWorld()
+      ? 'Teal and gold · near mesh, blue · slices, violet · distant crowns'
+      : 'Teal · 3D foliage, gold · simplified foliage';
+  if (!plot()) return;
+  const choices = [
+    ['classic', 'Classic'],
+    ['cluster', renderer?.cpu ? '3D preview' : 'Cluster'],
+  ];
+  if (!renderer?.cpu) choices.push(['reference', 'Reference']);
+  segments('canopyMode', choices, state.mode, changeCanopy);
+  $('canopyNote').textContent =
+    state.mode === 'classic'
+      ? 'Original tree levels and crown images.'
+      : renderer?.cpu
+        ? 'Reduced, fixed foliage. Full rendering requires WebGL 2.'
+        : state.mode === 'reference'
+          ? 'Full leaf geometry at every distance. This can be slow.'
+          : 'Every leaf stays attached. Shape detail changes smoothly with distance.';
+  $('compareWalk').hidden = entry.id !== 'orchard' || !!renderer?.cpu;
+}
+function changeCanopy(mode) {
+  if (mode === state.mode || suite.running) return;
+  const reload = mode === 'classic' || state.mode === 'classic' || loading || !world;
+  state.mode = mode;
+  meter.stop();
+  if (reload) {
+    const pose = loading
+      ? null
+      : {
+          eye: camera.position.clone(),
+          target: orbit.target.clone(),
+          rotation: camera.quaternion.clone(),
+        };
+    select('scenes', entry.id, view, true, pose);
+  } else {
+    plotSettings();
+    updateLink();
+    invalidate();
+  }
 }
 function updateUI(switching) {
   const env = isWorld(),
@@ -248,7 +302,6 @@ function updateUI(switching) {
   $('plantSettings').hidden = env;
   $('worldSettings').hidden = !env;
   $('download').hidden = env;
-  $('lod').hidden = !(env || tree);
   $('reference').hidden = $('photoToggle').hidden = !tree;
   $('overview').hidden = !env;
   $('settingTitle').textContent = isCraft() ? 'Study' : env ? 'Environment' : tree ? 'Specimen' : 'Vegetation';
@@ -287,10 +340,7 @@ function updateUI(switching) {
       invalidate();
     },
   );
-  $('quality').hidden = isCraft() || !!renderer?.cpu;
-  $('legend').textContent = env
-    ? 'Teal and gold · near mesh, blue · slices, violet · distant crowns'
-    : 'Teal · 3D foliage, gold · simplified foliage';
+  plotSettings();
   press('sizes', size);
   press('forms', variants[variant]);
   $('facts').replaceChildren();
@@ -321,7 +371,15 @@ function hideMetrics() {
 function updateLink() {
   if (suite.running || suite.linked) return;
   const id = isTree() ? specimenNow().id : section.id + '/' + entry.id;
-  history.replaceState(null, '', '#' + id + '/' + view + (comparing ? '/compare' : ''));
+  history.replaceState(
+    null,
+    '',
+    '#' +
+      id +
+      '/' +
+      view +
+      (comparing ? '/compare' : plot() && state.mode !== 'cluster' ? '/' + state.mode : ''),
+  );
   if (comparing) showPhoto(specimenNow(), view);
 }
 function compare(show) {
@@ -345,6 +403,12 @@ function facts() {
     pairs('facts', [
       ['Area', extent(entry)],
       ['Trees', fmt(entry.count * state.density)],
+      ...(world.source && !renderer.cpu && state.density === 1
+        ? [
+            ['Leaves', fmt(world.source.leaves)],
+            ['Tree triangles · full', compact(world.source.triangles)],
+          ]
+        : []),
     ]);
   else if (patch)
     pairs('facts', [
@@ -352,7 +416,9 @@ function facts() {
       ['Blades', fmt(patch.count)],
     ]);
 }
-async function select(type, id, next, keep = false) {
+async function select(type, id, next, keep = false, pose = null) {
+  growing?.abort();
+  growing = new AbortController();
   loading = true;
   canvas.setAttribute('aria-busy', 'true');
   inspector.cancel(type === 'trees' ? id : null);
@@ -393,9 +459,23 @@ async function select(type, id, next, keep = false) {
     model = patch = world = craft = null;
     scene.fog = null;
     if (isWorld()) {
-      const nextWorld = await makeWorld(entry, scene, sun, renderer?.cpu, undefined, {
-        upload: renderer?.initTexture?.bind(renderer),
-      });
+      const streaming = { upload: renderer?.initTexture?.bind(renderer) };
+      const nextWorld = plot()
+        ? await makeOrchard(entry, scene, sun, {
+            cpu: renderer?.cpu,
+            signal: growing.signal,
+            canvas,
+            notify: invalidate,
+            classic: state.mode === 'classic',
+            streaming,
+            progress: (message) => {
+              if (pending === token) {
+                $('waitText').textContent = message;
+                if (suite.running) $('testStep').textContent = message;
+              }
+            },
+          })
+        : await makeWorld(entry, scene, sun, renderer?.cpu, undefined, streaming);
       if (pending !== token) {
         nextWorld.dispose();
         return;
@@ -437,6 +517,12 @@ async function select(type, id, next, keep = false) {
     }
     resize(false);
     setView(view);
+    if (pose && world) {
+      camera.position.copy(pose.eye);
+      camera.quaternion.copy(pose.rotation);
+      orbit.target.copy(pose.target);
+      nav.set(view, world.layout);
+    }
   } catch (e) {
     if (pending !== token) return;
     console.error(e);
@@ -449,6 +535,27 @@ async function select(type, id, next, keep = false) {
 function lighting() {
   if (!renderer) return;
   floor.visible = contact.visible = !world;
+  const detailed = world?.layout.plot;
+  const h = model?.tree.bounds.max.y ?? (detailed ? 38 : world ? 22 : 1.5);
+  const r = detailed
+    ? entry.id === 'orchard'
+      ? 55
+      : 17
+    : world
+      ? 24
+      : model
+        ? model.tree.bounds.getSize(v()).length() * 0.59
+        : 1.52;
+  const resolution = software
+    ? 512
+    : Math.min(renderer.capabilities.maxTextureSize, detailed ? 4096 : 1536);
+  if (sun.shadow.mapSize.x !== resolution) {
+    sun.shadow.map?.dispose();
+    sun.shadow.map = null;
+    sun.shadow.mapSize.set(resolution, resolution);
+  }
+  sky.color.set(detailed ? 0xc6ddff : 0xe6efff);
+  sky.groundColor.set(detailed ? 0xb49a73 : 0xd6c5a2);
   if (craft) {
     floor.visible = !craft.walking;
     contact.visible = false;
@@ -471,21 +578,25 @@ function lighting() {
     invalidate();
     return;
   }
-  const h = model?.tree.bounds.max.y ?? (world ? 22 : 1.5);
-  const r = world ? 24 : model ? model.tree.bounds.getSize(v()).length() * 0.59 : 1.52;
   const aim = sun.target.position;
   if (world) {
     const a = ((state.hour - 6) * Math.PI) / 14;
     const strength = state.weather === 'sun' ? 1 : state.weather === 'cloud' ? 0.23 : 0.13;
     aim.set(entry.start[0], world.layout.elevation(entry.start[0], entry.start[2]), entry.start[2]);
+    if (detailed) aim.set(0, 3, 0);
     sun.position
       .set(Math.cos(a), Math.max(0.11, Math.sin(a)), 0.47)
-      .multiplyScalar(48)
+      .multiplyScalar(detailed ? 97 : 48)
       .add(aim);
     sun.color.set(0xffb064).lerp(new T.Color(0xfff3d6), Math.sin(a));
     sun.intensity = (1 + 2 * Math.sin(a)) * strength;
     rim.intensity = 0.25 * strength;
     sky.intensity = 1.56 + 0.51 * (1 - strength);
+    if (detailed) {
+      sun.intensity *= 1.38;
+      rim.intensity = 0.21 * strength;
+      sky.intensity = 1.42 + 0.73 * (1 - strength);
+    }
     state.light = 0.49 + 0.17 * Math.sin(a) + 0.53 * strength * Math.sin(a);
   } else {
     aim.set(0, h * 0.44, 0);
@@ -506,7 +617,7 @@ function lighting() {
   });
   sun.shadow.camera.updateProjectionMatrix();
   sun.shadow.normalBias = h * 0.00064;
-  sun.shadow.bias = -0.00014;
+  sun.shadow.bias = detailed ? -0.000042 : -0.00014;
   renderer.shadowMap.needsUpdate = true;
   invalidate();
 }
@@ -547,7 +658,11 @@ function resize(reframe = true) {
   camera.aspect = w / h;
   const immersive = app.classList.contains('immersive');
   const left =
-    !narrow.matches && !immersive && !comparing && (!collapsed || !$('metrics').hidden) && !world;
+    !narrow.matches &&
+    !immersive &&
+    !comparing &&
+    (!collapsed || !$('metrics').hidden) &&
+    (!world || world.layout.plot);
   const horizontal = left && !isCraft() ? Math.min(124, w * 0.14) : 0;
   const vertical =
     world || immersive || isCraft()
@@ -622,6 +737,15 @@ function frameCamera() {
       const xx = world.layout.route(zz) + offset;
       camera.position.set(xx, world.layout.elevation(xx, zz) + 1.65, zz);
       orbit.target.set(world.layout.route(zz - 8) + offset, camera.position.y - 0.3, zz - 8);
+      if (world.layout.plot) {
+        const p =
+          entry.id === 'orchard' ? orchardWalk(world.layout, 0) : [0.68, 1.65, 9.48, 1.64, 0.74, 2];
+        // Keep the near crates inside the narrower phone and tablet framing.
+        if (!suite.running && entry.id === 'orchard' && camera.aspect < 1.5)
+          p[3] += Math.min(1.84, (1.5 - camera.aspect) * 2.15);
+        camera.position.fromArray(p);
+        orbit.target.fromArray(p, 3);
+      }
     }
     camera.lookAt(orbit.target);
     nav.set(view, world.layout);
@@ -767,6 +891,7 @@ function render(time, measured = false, freezeGrass = false) {
       calls: renderer.info.render.calls,
       triangles: renderer.info.render.triangles,
       visible: counts?.visible,
+      canopy: counts?.canopy,
       mesh: counts?.high,
       stream: counts?.stream,
       waiting: counts?.waiting,
@@ -819,7 +944,7 @@ async function download() {
 
 $('search').oninput = renderList;
 $('scenes').onclick = () => {
-  if (!isWorld()) select('scenes', lastScene, 'orbit');
+  if (!isWorld()) select('scenes', lastScene, supportsCanopy(lastScene) ? 'walk' : 'orbit');
   else if (narrow.matches) $('browse').click();
 };
 $('assets').onclick = () => {
@@ -872,6 +997,8 @@ for (const input of document.querySelectorAll('input[type=range]')) {
     set();
     if (key === 'hour') lighting();
     if (key === 'density') facts();
+    if (world?.layout.plot && (key === 'density' || key === 'grass'))
+      renderer.shadowMap.needsUpdate = true;
     invalidate();
   };
   input.onchange = () => {
@@ -888,11 +1015,16 @@ $('bench').onclick = () => {
   const d = camera.position.clone().sub(orbit.target);
   baseAngle = Math.atan2(d.x, d.z);
   baseRadius = Math.hypot(d.x, d.z);
-  meter.run((model ? model.tree.info.id : entry.id) + ' · ' + (patch ? 'patch' : state.quality));
+  meter.run(
+    (model ? model.tree.info.id : entry.id) +
+      ' · ' +
+      (patch ? 'patch' : plot() ? state.mode : state.quality),
+  );
   invalidate();
 };
 $('debug').onchange = () => {
   state.debug = $('debug').checked;
+  $('legend').hidden = !state.debug;
   invalidate();
 };
 $('perf').onclick = () => {
@@ -1019,6 +1151,7 @@ const suite = benchmark({
       state: { ...state },
     };
     ++token;
+    growing?.abort();
     inspector.cancel();
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
@@ -1042,12 +1175,13 @@ const suite = benchmark({
     return original;
   },
   async prepare(task) {
-    if (task.lock) state.wind = 0;
+    if (task.lock || task.mode) state.wind = 0;
+    if (task.mode) state.mode = task.mode;
     if (task.device || task.reuse) {
       resize(false);
       frameCamera();
     } else await select(task.category, task.id, task.view);
-    world?.trees.startPass(task.lock);
+    world?.trees.startPass?.(task.lock);
     const target = orbit.target.clone(),
       offset = camera.position.clone().sub(target);
     const up = v(0, 1, 0);
@@ -1056,6 +1190,12 @@ const suite = benchmark({
       height: canvas.height,
       preparing: () => world?.trees.pending,
       render(t, u) {
+        if (task.mode) {
+          const [x, y, z, tx, ty, tz] = orchardWalk(world.layout, u);
+          camera.position.set(x, y, z);
+          camera.lookAt(tx, ty, tz);
+          return render(t, true);
+        }
         // The diagnostic holds at the closest approach for the final 1.2 s.
         const position = task.lock ? 0.94 * Math.min(1, u / 0.8) : u;
         camera.position
@@ -1085,10 +1225,15 @@ const suite = benchmark({
     }
   },
 });
+$('compareWalk').onclick = () => suite.ready('canopy');
 function route() {
   const [id, a, b, ...recipe] = location.hash.slice(1).split('/');
   deepLink(id, recipe.join('/'));
-  if (id === 'benchmark' || id === 'lod') suite.ready(id === 'lod');
+  const mode = recipe[0];
+  if (id === 'benchmark' || id === 'lod' || id === 'canopy')
+    suite.ready(id === 'canopy' ? 'canopy' : id === 'lod');
+  if (id === 'scenes' && supportsCanopy(a))
+    state.mode = mode === 'classic' || (mode === 'reference' && !renderer?.cpu) ? mode : 'cluster';
   const spec = trees.find((t) => t.id === id);
   if (spec) {
     size = spec.size;

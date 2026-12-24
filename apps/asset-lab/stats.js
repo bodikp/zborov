@@ -16,11 +16,12 @@ export function estimate(scene) {
     Object.values(obj.geometry.attributes).forEach(count);
     count(obj.instanceMatrix);
     count(obj.instanceColor);
-    for (const t of Object.values(obj.material))
+    for (const t of [...Object.values(obj.material), obj.material.userData.poses])
       if (t?.isTexture && !seen.has(t)) {
         seen.add(t);
         bytes +=
-          (t.image?.width || 0) * (t.image?.height || 0) * 4 * (t.generateMipmaps ? 4 / 3 : 1);
+          (t.image?.data?.byteLength ?? (t.image?.width || 0) * (t.image?.height || 0) * 4) *
+          (t.generateMipmaps ? 4 / 3 : 1);
       }
   });
   return Math.ceil(bytes / 1048576);
@@ -88,7 +89,17 @@ export function stats(scene, renderer) {
       ['Buffers + maps', '~' + estimate(scene) + ' MiB'],
       ['First frame', Math.round(load) + ' ms'],
     ];
-    if (counts)
+    if (counts?.canopy) {
+      const c = counts.canopy;
+      rows.push(
+        ['3D trees', fmt(counts.high) + ' / ' + fmt(counts.total)],
+        ['Leaves in view', fmt(c.leaves)],
+        ['64-leaf blocks', fmt(c.blocks)],
+        ['Block selection', c.backend],
+        ['Leaf triangles', compact(c.leafTris)],
+        ['At full detail', compact(c.referenceTris)],
+      );
+    } else if (counts)
       rows.push(
         ['Visible / planted', fmt(counts.visible) + ' / ' + fmt(counts.total)],
         ['Mesh · slices · far', [counts.high, counts.layers, counts.far].map(fmt).join(' · ')],

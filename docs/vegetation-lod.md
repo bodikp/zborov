@@ -1,5 +1,35 @@
 # Vegetation in motion
 
+## One tree from the far gate to the leaf
+
+Use the [orchard walk](https://zborov-asset-lab.bodikp.chatgpt.site/#canopy) for three six-second passes. The path, planting, ground cover, weather, camera and resolution stay fixed. Wind is off. Watch the low apple branch near the bend, gaps in the crowns against the sky and the grass at the wheel ruts. Use **Copy results** for timings, whole-tree swaps, block changes and the fraction of full leaf triangles submitted.
+
+| Pass | Tree rendering |
+| --- | --- |
+| A · Classic | Original nearest mesh, sliced crowns and distant atlas images |
+| B · Cluster | Every planted leaf keeps its original attachment, orientation and colour. Blade vertices move continuously as detail changes. |
+| C · Reference | The same visible blocks with the original high-resolution blade geometry at every distance |
+
+The [garden](https://zborov-asset-lab.bodikp.chatgpt.site/#scenes/garden/walk) and [orchard](https://zborov-asset-lab.bodikp.chatgpt.site/#scenes/orchard/walk) also support free movement. Turn off wind to compare the same pose manually. A 2D canvas fallback uses reduced fixed foliage when WebGL 2 is unavailable. The three-pass comparison requires WebGL 2.
+
+### What the renderer changes
+
+- Each distinct tree form grows once in a worker. Instances reuse its wood, fruit, material maps and an RGBA32F texture containing the original leaf transforms. Only the active site stays resident.
+- Spatial sorting groups nearby attachments into blocks of 64. A second level groups 16 blocks for view culling. The current camera always controls visibility. WebGPU computes the conservative blade detail where available. If a result is late by over 40 cm of camera travel or the projection scale changes, JavaScript computes the same choices immediately. Three.js draws through WebGL 2.
+- Each blade moves from 14 to 30 triangles between 5 and 11 projected pixels and towards the original mesh between 24 and 45 pixels. Each transition interpolates position, normal and UV. When a block changes topology, collapsed triangles have zero area and the remaining endpoints agree. The simplified shapes preserve the original frontal area. Individual tree models, textures and attachment points never switch in B and C.
+- Grass, shrubs, dirt, garden vegetables and the backdrop keep their geometry in all three passes. Distant woodland is separate scenery excluded from the count of individually modelled trees. B and C share a cached, simplified rest-pose shadow. Sun and planting changes refresh it. Flutter does not animate the shadow. Reference measures the cost of full visible leaf geometry with those same shadows.
+
+### Geometry audit
+
+After `npm ci` and `npm run build`, run `node tools/audit-canopy.mjs`. It tests 181 camera positions per site at 1280 × 720, compares every visible block ID against Reference and checks the overview count. Submitted triangles include the zero-sized padding in the last block of each form. The percentages compare leaf geometry only. Device frame times depend on lighting, other geometry, pixel cost, memory bandwidth and GPU scheduling.
+
+| Plot | Planted trees | Individual leaves | Tree triangles at full detail | Leaf blocks | Cluster share of full leaf triangles |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Garden | 5 | 156,099 | 18,259,088 | 2,441 | 28.5% |
+| Orchard | 50 | 1,468,955 | 169,938,372 | 22,980 | 13.5% |
+
+This experiment applies some of the ideas behind Nanite to foliage. Geometry is resident. There is no virtualized mesh streaming, occlusion hierarchy or GPU-driven indirect drawing. Larger landscapes retain the atlas renderer. The next scale test should compare fixed, fully modelled near trees with streamed branch groups, keeping placement and coverage constant. The two older tests below still use their original regular layout to preserve comparability.
+
 Use the [device benchmark](https://zborov-asset-lab.bodikp.chatgpt.site/#benchmark) to find stalls and the [orchard comparison](https://zborov-asset-lab.bodikp.chatgpt.site/#lod) to find visible changes. A stable frame rate can still show an entire crown changing shape in a single frame.
 
 ## Replay one change at a time

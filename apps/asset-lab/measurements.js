@@ -33,6 +33,14 @@ export const cases = [
 export const warmupMs = 850,
   sampleMs = 3600;
 export const replayMs = 6000;
+export const canopyWalks = ['classic', 'cluster', 'reference'].map((mode, i) => ({
+  ...cases[3],
+  view: 'walk',
+  mode,
+  label: ['A · Classic', 'B · Cluster', 'C · Reference'][i],
+  reuse: i === 2,
+  expectMesh: i !== 0,
+}));
 export const replays = [
   ['A · Automatic', 'auto'],
   ['B · Tree levels fixed', 'levels'],
@@ -138,23 +146,40 @@ export function summarize(samples, task = {}) {
     slices: peak('slices'),
     far: peak('far'),
     detail: peak('detail'),
+    canopy: samples.some((s) => s.canopy)
+      ? {
+          leaves: Math.max(...samples.map((s) => s.canopy?.leaves ?? 0)),
+          blocks: Math.max(...samples.map((s) => s.canopy?.blocks ?? 0)),
+          changed: samples.reduce((n, s) => n + (s.canopy?.changed ?? 0), 0),
+          backend: [...new Set(samples.map((s) => s.canopy?.backend).filter(Boolean))].join('/'),
+          ratio:
+            samples.reduce((n, s) => n + (s.canopy?.leafTris ?? 0), 0) /
+            Math.max(
+              1,
+              samples.reduce((n, s) => n + (s.canopy?.referenceTris ?? 0), 0),
+            ),
+        }
+      : null,
   };
 }
 export function report(device, rows, status, replay = false) {
   const f = (n) => n.toFixed(1);
+  const walk = replay === 'canopy';
   return [
     'Zborov Asset Lab v2 · ' +
-      (replay ? 'orchard LOD comparison 1' : 'benchmark 2') +
+      (walk ? 'orchard walk 1' : replay ? 'orchard LOD comparison 1' : 'benchmark 2') +
       ' · ' +
       status,
     device,
-    replay
-      ? 'Orchard, 50 trees, grass 100%, no wind, clear 15:30. Same 4.8 s orbit + 1.2 s hold. Each lock is independent.'
-      : 'Auto LOD, trees/grass 100%, wind 27%, clear 15:30. ' +
-        warmupMs +
-        ' ms warm-up + ' +
-        sampleMs +
-        ' ms measured per pass.',
+    walk
+      ? '50 trees, fixed grass, no wind, clear 15:30. Same 6 s path. Leaf triangle percentage uses full blades for the same visible blocks at each sampled pose.'
+      : replay
+        ? 'Orchard, 50 trees, grass 100%, no wind, clear 15:30. Same 4.8 s orbit + 1.2 s hold. Each lock is independent.'
+        : 'Auto LOD, trees/grass 100%, wind 27%, clear 15:30. ' +
+          warmupMs +
+          ' ms warm-up + ' +
+          sampleMs +
+          ' ms measured per pass.',
     'Times in ms. CPU = update + render submission, not GPU execution. Counts are peaks. Memory estimates exclude render targets and driver overhead.',
     'Switches count trees inside the camera view on consecutive frames. Large means estimated height ≥10% of the view. Grass counts cover the streamed area. Events may be occluded.',
     ...rows.map((r) =>
@@ -177,6 +202,18 @@ export function report(device, rows, status, replay = false) {
         'first ' + (r.reused ? 'reused' : Math.round(r.load)),
         r.calls + ' calls',
         r.triangles + ' tris',
+        r.canopy
+          ? r.canopy.leaves +
+            ' leaves · ' +
+            r.canopy.blocks +
+            ' blocks · ' +
+            r.canopy.backend +
+            ' · ' +
+            r.canopy.changed +
+            ' block detail changes · ' +
+            f(100 * r.canopy.ratio) +
+            '% of full leaf triangles'
+          : '',
         '~' + r.memory + ' MiB',
         r.visible
           ? 'visible ' +
