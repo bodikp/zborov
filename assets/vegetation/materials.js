@@ -12,6 +12,9 @@ import { margin, outline, random } from './geometry.js';
 import { species } from './catalog.js';
 
 function canvas(w, h) {
+  if (typeof document === 'undefined') {
+    return new OffscreenCanvas(w, h).getContext('2d', { willReadFrequently: true });
+  }
   const c = document.createElement('canvas');
   c.width = w;
   c.height = h;
@@ -366,9 +369,14 @@ function texture(canvas, wrap = false) {
   const { width: w, height: h } = canvas;
   const src = canvas.getContext('2d').getImageData(0, 0, w, h).data;
   const data = new Uint8Array(src.length);
-  for (let y = 0; y < h; y++) data.set(src.subarray(4 * w * y, 4 * w * (y + 1)), 4 * w * (h - y - 1));
+  for (let y = 0; y < h; y++)
+    data.set(src.subarray(4 * w * y, 4 * w * (y + 1)), 4 * w * (h - y - 1));
   canvas.width = canvas.height = 1;
-  const t = new DataTexture(data, w, h);
+  return restoreMap({ data, width: w, height: h }, wrap);
+}
+
+function restoreMap({ data, width, height }, wrap = false) {
+  const t = new DataTexture(data, width, height);
   t.magFilter = LinearFilter;
   t.minFilter = LinearMipmapLinearFilter;
   t.generateMipmaps = true;
@@ -396,6 +404,19 @@ export function createMaterials(kind) {
     23,
   );
   const wood = texture(woodCtx.canvas, true);
+  return assembleMaterials(kind, bark, wood, leaf);
+}
+
+export function restoreMaterials(kind, maps) {
+  return assembleMaterials(
+    kind,
+    restoreMap(maps.bark, true),
+    restoreMap(maps.wood, true),
+    maps.foliage ? restoreMap(maps.foliage) : null,
+  );
+}
+
+function assembleMaterials(kind, bark, wood, leaf) {
   const standard = (options) => new MeshStandardMaterial({ vertexColors: true, ...options });
   const foliage = standard({
     map: leaf,

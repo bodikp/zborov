@@ -281,9 +281,9 @@ function atmosphere(root, scene, sun) {
   };
 }
 
-export async function makeWorld(def, scene, sun, cpu = false, textures) {
+export async function makeWorld(def, scene, sun, cpu = false, textures, streaming) {
   const layout = landscape(def),
-    trees = await forest(layout, textures);
+    trees = await forest(layout, textures, streaming);
   const field = createField({ sample: layout.sample }),
     root = new T.Group();
   surface(root, layout, cpu);
@@ -295,9 +295,9 @@ export async function makeWorld(def, scene, sun, cpu = false, textures) {
     root,
     trees,
     field,
-    update(camera, time, state) {
+    update(camera, time, state, freezeGrass = false) {
       sky(camera, state);
-      field.update(camera, time, state.wind, state.grass);
+      field.update(camera, time, state.wind, state.grass, freezeGrass);
       return trees.update(camera, time, state);
     },
     dispose() {

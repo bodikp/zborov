@@ -1,6 +1,9 @@
-import { $ } from './ui.js';
+import { $, compact, fmt } from './ui.js';
 import {
   cases,
+  replays,
+  replayMs,
+  liveSummary,
   warmupMs,
   sampleMs,
   summarize,
@@ -33,6 +36,33 @@ function platform() {
   return os + (version ? ' ' + version : '') + ' · ' + name;
 }
 const next = () => new Promise((r) => requestAnimationFrame(r));
+function paintStats(samples) {
+  const s = samples.at(-1);
+  if (!s) return;
+  const stats = liveSummary(samples);
+  $('liveFps').textContent = stats.recentFPS.toFixed(1) + ' FPS';
+  $('liveMax').textContent = 'Max ' + Math.round(stats.worst) + ' ms';
+  $('liveMax').classList.toggle('slow', stats.worst > 50);
+  $('liveDraw').textContent = compact(s.triangles) + ' tris · ' + s.calls + ' calls';
+  const detail = [];
+  if (s.visible != null) {
+    detail.push(fmt(s.mesh) + ' mesh', fmt(s.slices) + ' slices', fmt(s.far) + ' far');
+    $('liveSwitches').textContent =
+      'Switches · ' +
+      fmt(stats.levels) +
+      ' level · ' +
+      fmt(stats.views) +
+      ' view · ' +
+      fmt(stats.grassBands) +
+      ' grass';
+  } else if (s.blades == null) detail.push(fmt(s.detail) + ' detailed leaves / shoots');
+  if (s.blades != null) detail.push(fmt(s.blades) + ' blades');
+  if (s.waiting) detail.push('loading mesh');
+  $('liveDetail').textContent = detail.join(' · ');
+  $('liveSwitches').hidden = s.visible == null;
+  $('liveStats').hidden = false;
+}
+
 export function benchmark(driver) {
   const app = $('app'),
     dialog = $('suiteDialog'),
@@ -40,7 +70,20 @@ export function benchmark(driver) {
   let running = false,
     stopped = '',
     phase = null,
+    replay = false,
     openedByLink = false;
+  const tasks = () => (replay ? replays : cases);
+  function mode(compare) {
+    replay = compare;
+    $('suiteKind').textContent = 'Zborov · ' + (replay ? 'Orchard LOD' : 'Device benchmark');
+    $('otherSuite').textContent = replay
+      ? 'Compare device performance →'
+      : 'Compare LOD in the orchard →';
+    $('passHeading').textContent = replay ? 'Pass' : 'Scene';
+    $('p95Heading').textContent = replay ? 'Level' : 'p95 ms';
+    $('maxHeading').textContent = replay ? 'View' : 'Max ms';
+    $('grassHeading').hidden = !replay;
+  }
   const close = () => {
     if (dialog.open) dialog.close();
     if (openedByLink) {
@@ -49,12 +92,15 @@ export function benchmark(driver) {
     }
     $('suite').focus({ preventScroll: true });
   };
-  function ready() {
+  function ready(compare = false) {
+    if (running) return;
+    mode(compare);
     openedByLink = true;
-    $('suiteTitle').textContent = 'Compare your devices';
-    $('suiteIntro').textContent =
-      'One run tests two trees, a meadow and three landscapes. The valley runs again at this screen’s size. Keep the tab visible for about 40 seconds. Results stay on this device until you share them.';
-    $('repeatSuite').textContent = 'Run benchmark';
+    $('suiteTitle').textContent = replay ? 'What makes the trees jump?' : 'Compare your devices';
+    $('suiteIntro').textContent = replay
+      ? 'Watch the same orchard path four times with wind off. A runs normally. B holds tree detail fixed, C holds the crown views fixed and D holds the grass fixed. Look for the pass where the distracting change disappears.'
+      : 'One run tests two trees, a meadow and three landscapes. The valley runs again at this screen’s size. Keep the tab visible for about 40 seconds. Results stay on this device until you share them.';
+    $('repeatSuite').textContent = replay ? 'Run LOD comparison' : 'Run benchmark';
     $('suiteDetails').hidden =
       $('suiteTable').hidden =
       $('copySuite').hidden =
@@ -62,6 +108,7 @@ export function benchmark(driver) {
         true;
     $('suiteNote').textContent = '';
     if (!dialog.open) dialog.showModal();
+    $('repeatSuite').focus({ preventScroll: true });
   }
   function stop(reason) {
     if (running && !stopped) stopped = reason;
@@ -73,20 +120,32 @@ export function benchmark(driver) {
   }
   function paintProgress(i, percent, caption) {
     $('testStep').textContent = caption;
-    $('testBar').value = (i + percent) / cases.length;
+    $('testBar').value = (i + percent) / tasks().length;
   }
   function complete(device, rows, status) {
     $('suiteTitle').textContent =
-      rows.length === cases.length ? 'Benchmark complete' : 'Benchmark stopped';
+      rows.length === tasks().length
+        ? replay
+          ? 'LOD comparison complete'
+          : 'Benchmark complete'
+        : 'Benchmark stopped';
     $('suiteIntro').textContent =
-      rows.length === cases.length
-        ? 'Copy this report into the chat. It includes the device class, browser, frame times, resolution and scene counts.'
+      rows.length === tasks().length
+        ? replay
+          ? 'Which pass looked smoothest? The table counts tree detail changes, crown view changes and grass tiles switching detail bands. Copy the report and include the pass letter in your message.'
+          : 'Copy this report into the chat. It includes the device class, browser, frame times, resolution and scene counts.'
         : 'The run ended early. ' + status + '.';
     $('suiteTable').hidden = $('copySuite').hidden = $('suiteReport').hidden = !rows.length;
     $('suiteRows').replaceChildren();
     for (const row of rows) {
       const tr = document.createElement('tr');
-      for (const value of [row.label, row.fps.toFixed(1), row.p95.toFixed(1)]) {
+      for (const value of [
+        row.label,
+        row.fps.toFixed(1),
+        ...(replay
+          ? [fmt(row.levels), fmt(row.views), fmt(row.grassBands)]
+          : [row.p95.toFixed(1), row.worst.toFixed(1)]),
+      ]) {
         const td = document.createElement('td');
         td.textContent = value;
         tr.append(td);
@@ -96,9 +155,14 @@ export function benchmark(driver) {
     $('suiteNote').textContent = rows.length
       ? driver.cpu
         ? 'CPU preview · WebGL 2 unavailable'
-        : 'Higher FPS and lower p95 frame times are better.'
+        : replay
+          ? 'Each lock changes only one setting. Some switches happen behind other trees.'
+          : 'Max shows the longest frame, including isolated pauses.'
       : '';
-    $('suiteReport').value = report(device, rows, status);
+    if (replay && rows.some((r) => r.label !== replays[1].label && !r.meshFrames))
+      $('suiteNote').textContent +=
+        ' · A pass missed the full tree. See mesh frames in the report.';
+    $('suiteReport').value = report(device, rows, status, replay);
     if (rows.some((r) => r.frames < 20))
       $('suiteNote').textContent +=
         ' · Some passes had fewer than 20 frames. Treat their percentiles as approximate.';
@@ -116,6 +180,8 @@ export function benchmark(driver) {
     stopped = '';
     phase = null;
     const rows = [];
+    const passes = tasks();
+    const duration = replay ? replayMs : sampleMs;
     const original = driver.capture();
     const dims = [app.clientWidth, app.clientHeight];
     const width = driver.cpu ? 640 : 1280,
@@ -132,6 +198,7 @@ export function benchmark(driver) {
     app.classList.add('testing');
     document.querySelector('main').inert = true;
     overlay.hidden = false;
+    $('liveStats').hidden = true;
     $('testLabel').textContent = 'Checking display timing';
     paintProgress(0, 0, 'Preparing');
     $('stopSuite').focus({ preventScroll: true });
@@ -147,10 +214,11 @@ export function benchmark(driver) {
         last = now;
       } while (last - start < 650 || idle.length < 2);
       description.push('idle rAF ' + (1000 / percentile(idle, 0.5)).toFixed(1) + ' Hz');
-      for (const [index, task] of cases.entries()) {
+      for (const [index, task] of passes.entries()) {
         check();
         phase = { ...task, width, height };
-        $('testLabel').textContent = index + 1 + ' / ' + cases.length + '   ' + task.label;
+        $('testLabel').textContent = index + 1 + ' / ' + passes.length + '   ' + task.label;
+        $('liveStats').hidden = true;
         paintProgress(index, 0, 'Loading');
         await next();
         const t0 = performance.now();
@@ -161,11 +229,14 @@ export function benchmark(driver) {
         const load = performance.now() - t0;
         paintProgress(index, 0.06, 'Warming up');
         let now = warm;
-        while (now - warm < warmupMs) {
+        // Only the visual comparison waits for prefetch. Device runs keep
+        // exactly the same timing and camera path as the original benchmark.
+        while (now - warm < warmupMs || (replay && path.preparing() && now - warm < 9000)) {
           now = await next();
           check();
           path.render(now, 0);
         }
+        paintProgress(index, 0.2, replay ? 'Orchard · wind off' : 'Measuring');
         const samples = [];
         start = await next();
         last = start;
@@ -178,9 +249,10 @@ export function benchmark(driver) {
             throw new Error('Window size changed');
           if (now > last) samples.push({ ...metrics, interval: now - last });
           last = now;
-          const u = Math.min(1, (now - start) / sampleMs);
-          if (now - stamp > 250) {
-            paintProgress(index, 0.2 + 0.8 * u, 'Measuring');
+          const u = Math.min(1, (now - start) / duration);
+          if (now - stamp >= 250 || u === 1) {
+            paintProgress(index, 0.2 + 0.8 * u, replay ? 'Orchard · wind off' : 'Measuring');
+            paintStats(samples);
             stamp = now;
           }
           if (u === 1) break;
@@ -190,12 +262,15 @@ export function benchmark(driver) {
           ...summarize(samples),
           label: task.label,
           load,
-          reused: task.device,
+          reused: task.device || task.reuse,
           width: path.width,
           height: path.height,
           memory: driver.memory(),
         };
         rows.push(row);
+        // Show a late hitch before the next scene replaces the overlay.
+        await next();
+        check();
       }
     } catch (e) {
       status = e.message || 'Interrupted';
@@ -210,7 +285,16 @@ export function benchmark(driver) {
     }
   }
   $('stopSuite').onclick = () => stop('Cancelled');
-  $('suite').onclick = $('repeatSuite').onclick = run;
+  $('suite').onclick = () => {
+    if (running) return;
+    mode(false);
+    return run();
+  };
+  $('otherSuite').onclick = () => {
+    history.replaceState(null, '', replay ? '#benchmark' : '#lod');
+    ready(!replay);
+  };
+  $('repeatSuite').onclick = run;
   $('closeSuite').onclick = close;
   dialog.addEventListener('cancel', (e) => {
     e.preventDefault();

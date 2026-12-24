@@ -1,6 +1,82 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { cases, summarize, report, copyReport } from '../apps/asset-lab/measurements.js';
+import {
+  cases,
+  replays,
+  liveSummary,
+  summarize,
+  report,
+  copyReport,
+} from '../apps/asset-lab/measurements.js';
+import { transitionTracker } from '../apps/asset-lab/transitions.js';
+
+test('rolling FPS recovers but live max and totals retain an isolated switch', () => {
+  const hitch = {
+    interval: 1089,
+    changes: { levels: 1, views: 2, large: 1 },
+    blades: 300,
+    grassUpdate: true,
+    grassBands: 7,
+  };
+  const samples = [hitch];
+  assert.ok(liveSummary(samples).recentFPS < 1);
+  samples.push(...Array.from({ length: 26 }, () => ({ interval: 20, blades: 280 })));
+  assert.deepEqual(liveSummary(samples), {
+    recentFPS: 50,
+    worst: 1089,
+    levels: 1,
+    views: 2,
+    large: 1,
+    peakLarge: 1,
+    grassUpdates: 1,
+    grassBands: 7,
+    peakBladeDelta: 20,
+  });
+});
+test('switches exclude culling, prefer a tier change to a simultaneous view change and count size', () => {
+  const t = transitionTracker(3);
+  t.begin();
+  t.tree(2, 0, 1, 0.13);
+  t.tree(1, 0, 0, 0.1);
+  t.tree(0, 0, 0, 0.5);
+  assert.deepEqual(t.result(), { levels: 0, views: 0, large: 0 });
+  t.begin();
+  t.tree(1, 1, 1, 0.1);
+  t.tree(2, 0, 0, 0.04);
+  assert.deepEqual(t.result(), { levels: 1, views: 1, large: 1 });
+  t.begin();
+  t.tree(0, 2, 1, 0.6);
+  t.tree(2, 0, 0, 0.04);
+  assert.deepEqual(t.result(), { levels: 0, views: 0, large: 0 });
+});
+test('orchard runs share the same camera and independent controls', () => {
+  assert.deepEqual(
+    replays.map((s) => s.lock),
+    ['auto', 'levels', 'views', 'grass'],
+  );
+  assert.ok(replays.every((s) => s.id === 'orchard' && s.arc === cases[3].arc));
+  const row = summarize([
+    {
+      interval: 17,
+      update: 1,
+      submit: 1,
+      cpu: 2,
+      blades: 45,
+      visible: 2,
+      changes: { levels: 0, views: 1, large: 1 },
+    },
+  ]);
+  const text = report(
+    'iPad',
+    [{ ...row, label: replays[1].label, width: 1280, height: 720, reused: true, memory: 80 }],
+    'complete',
+    true,
+  );
+  assert.match(text, /orchard LOD comparison/);
+  assert.match(text, /level\/view 0\/1/);
+  assert.match(text, /grass updates\/band switches 0\/0/);
+  assert.doesNotMatch(text, /27%|undefined|NaN/);
+});
 
 test('the seven passes compare the same valley route at two resolutions', () => {
   assert.equal(cases.length, 7);
@@ -82,4 +158,32 @@ test('clipboard rejection or absence selects the same complete report', async ()
     assert.equal(details.open, true);
     assert.deepEqual(events, ['focus', 'select', [0, textarea.value.length]]);
   }
+});
+
+test('one hitch survives an otherwise flat p95, along with the swap and waiting time', () => {
+  const stream = { mode: 'worker', form: 'pear-large-c', buildMs: 650, installMs: 3, uploadMs: 1 };
+  const frames = Array.from({ length: 206 }, (_, i) => ({
+    interval: i === 200 ? 1089 : 17,
+    update: i === 200 ? 1043 : 1,
+    submit: 1,
+    cpu: i === 200 ? 1044 : 2,
+    mesh: i >= 200 ? 1 : 0,
+    promoted: i === 200 ? stream.form : null,
+    waiting: i === 199,
+    stream,
+  }));
+  const summary = summarize(frames);
+  assert.equal(summary.p95, 17);
+  assert.equal(summary.worst, 1089);
+  assert.equal(summary.slow, 1);
+  assert.equal(summary.worstUpdate, 1043);
+  assert.equal(summary.waiting, 1);
+  assert.equal(summary.meshFrames, 6);
+  const text = report(
+    'iPad',
+    [{ ...summary, label: 'Orchard', width: 1280, height: 720, load: 100, memory: 124 }],
+    'complete',
+  );
+  assert.match(text, /promoted pear-large-c/);
+  assert.match(text, /worst-frame CPU update\/draw 1043.0\/1.0/);
 });

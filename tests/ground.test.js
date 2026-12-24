@@ -63,6 +63,24 @@ test('a mixed patch exports as a valid GLB without custom shader support', async
   p.dispose();
 });
 
+test('grass lock keeps the same populated clumps and counts no repeated changes', () => {
+  const f = createField({ sample: () => ({ height: 0, cover: 'meadow' }) });
+  const camera = new PerspectiveCamera();
+  camera.position.set(0, 1.6, 0);
+  f.update(camera);
+  const before = { ...f.stats };
+  camera.position.x += 1;
+  f.update(camera, 1, 0, 1, true);
+  assert.deepEqual(f.stats, before);
+  f.update(camera);
+  assert.equal(f.stats.rebuilt, true);
+  assert.ok(f.stats.bandChanges > 0);
+  f.update(camera);
+  assert.equal(f.stats.rebuilt, false);
+  assert.equal(f.stats.bandChanges, 0);
+  f.dispose();
+});
+
 test('field reuses terrain samples, respects bare paths, follows slopes and stays bounded', () => {
   let queries = 0;
   const sample = (x, z) => {

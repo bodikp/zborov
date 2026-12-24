@@ -34,6 +34,12 @@ The first six passes use 1280 × 720 on WebGL 2. They cover the medium oak, a ch
 
 Each pass warms up for at least 850 ms and measures at least 3.6 s of frame intervals. The report includes the app revision when built with a Git SHA, browser and device class, idle animation callback rate, canvas resolution, FPS, frame counts and percentiles, update and rendering submission time, slow frames, peak work and memory estimates. Submission time measures CPU work including any driver stalls. It does not measure GPU execution directly. The device-size pass reuses the loaded valley. Browser scheduling, display refresh limits, power saving and thermal throttling can affect results.
 
+Benchmark 2 keeps the same camera routes, timing, resolutions and detail thresholds as benchmark 1. The table now shows the longest frame too. An isolated hitch can be invisible at p95 or p99. In the report, check the CPU update and submission times for that frame. For scene transitions, compare the promoted form, number of frames with a mesh, and frames waiting. A fast pass with zero mesh frames may have ended before tree preparation completed. Build time on a worker can overlap rendering. Install time and the longest texture upload call are CPU timings.
+
+The overlay refreshes about four times per second. FPS covers the latest half second. Max is the longest interval in the current pass. Draw calls, triangles, tree representations and blades come from the latest frame. The switch counts accumulate for the pass.
+
+[Compare LOD in the orchard](https://zborov-asset-lab.bodikp.chatgpt.site/#lod) to isolate visible changes with the same movement and wind off. A is automatic. B holds tree detail fixed. C locks the choice of front or side image. D freezes the grass layout. These are diagnostic controls. See the [vegetation experiments](docs/vegetation-lod.md) for measurements, limitations and next steps.
+
 Use **Copy results**, or expand **View report** to select the text manually. The app never uploads benchmark results. Note the exact device model, browser and power mode when comparing runs. For consistent comparisons, keep orientation and power settings the same.
 
 ## Vegetation catalog
@@ -84,6 +90,10 @@ These layouts are synthetic tests. The landmarks and houses are schematic scale 
 | [Zborov valley](https://zborov-asset-lab.bodikp.chatgpt.site/#scenes/valley/orbit) | 2 × 2 km | 50,000 |
 
 The build projects the 36 medium growth forms into a shared texture atlas. Far trees use a front, side or top cutout scaled for age. Closer trees use four depth slices, up to 128 trees. A 32 m grid culls groups before testing individual crowns. The nearest tree can promote to real branch geometry after a short dwell. Proximity to individual blades or shoots switches those instances from cutouts to 3D geometry. Crossing these thresholds can cause visible transitions. Grass streams around the camera in 2 m tiles with three detail ranges. Adjust density, sky conditions, sun and wind from Environment.
+
+When a crown approaches the detail threshold, the lab starts one module worker per active landscape. It generates the nearest likely specimen and surface maps using the same generators as the asset inspector. The worker transfers typed arrays with the original bounds. The viewer stages at most one tree in addition to the active specimen and uploads one material map per frame. Until it is ready the crown stays in the existing scene batch. The viewer drops stale jobs and releases prepared resources when leaving a landscape. On browsers that block workers or worker canvases, the lab waits for a stationary camera before generating a requested tree on the main thread.
+
+The inspector hides the old canvas during selection and reveals the new asset on its first rendered frame. Changing trees cancels an unfinished worker. Changing size or form within the species reuses the texture buffers and generates fresh geometry. If the worker is unavailable, the inspector builds the tree locally on the main thread.
 
 WebGL **Full detail** forces the original specimen, which can reach roughly 21 million triangles. **Full nearest** limits this override to one tree in a scene. The CPU preview uses a software depth buffer if WebGL 2 is unavailable. It keeps the interactive camera, simplified foliage, photo comparisons and exports, with reduced lighting, initially still wind and a smaller landscape resolution. It is unsuitable for measuring GPU performance.
 

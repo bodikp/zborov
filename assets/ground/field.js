@@ -89,7 +89,7 @@ export function createField({ sample, seed = 23 }) {
   const matrix = new T.Matrix4(),
     scale = new T.Vector3();
   root.name = 'Ground cover';
-  const stats = { blades: 0, clumps: 0, tiles: 0, triangles: 0 };
+  const stats = { blades: 0, clumps: 0, tiles: 0, triangles: 0, rebuilt: false, bandChanges: 0 };
   const pools = new Map();
   function batch(lod, species, flower) {
     const key = species + grasses.length * (flower ? layers.length : lod);
@@ -115,13 +115,17 @@ export function createField({ sample, seed = 23 }) {
   }
 
   let lastX, lastZ, lastY, lastDensity;
-  function update(camera, seconds = 0, strength = 0, density = 1) {
+  function update(camera, seconds = 0, strength = 0, density = 1, freeze = false) {
     wind.update(seconds, strength);
+    stats.rebuilt = false;
+    stats.bandChanges = 0;
+    if (freeze && lastDensity !== undefined) return;
     const cx = Math.round(camera.position.x),
       cz = Math.round(camera.position.z);
     const cy = Math.round(camera.position.y);
     density = clamp(density, 2);
     if (cx === lastX && cz === lastZ && cy === lastY && density === lastDensity) return;
+    stats.rebuilt = stats.clumps > 0;
     lastX = cx;
     lastZ = cz;
     lastY = cy;
@@ -178,7 +182,11 @@ export function createField({ sample, seed = 23 }) {
             stats.blades += layer.blades;
             stats.triangles += cost;
           }
-          if (stats.clumps > before) stats.tiles++;
+          if (stats.clumps > before) {
+            stats.tiles++;
+            if (tile.lod != null && tile.lod !== lod) stats.bandChanges++;
+            tile.lod = lod;
+          } else tile.lod = null;
         }
     }
     for (const key of tiles.keys()) if (!active.has(key)) tiles.delete(key);

@@ -93,6 +93,8 @@ export function stats(scene, renderer) {
         ['Visible / planted', fmt(counts.visible) + ' / ' + fmt(counts.total)],
         ['Mesh · slices · far', [counts.high, counts.layers, counts.far].map(fmt).join(' · ')],
       );
+    if (counts?.stream)
+      rows.push(['Tree preparation', counts.stream.mode + (counts.waiting ? ' · waiting' : '')]);
     if (loadInfo) rows.push(loadInfo);
     if (blades != null) rows.push(['Grass blades', fmt(blades)]);
     pairs('counters', rows);

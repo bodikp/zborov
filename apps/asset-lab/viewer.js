@@ -4,6 +4,7 @@ import { grasses, covers, buildPatch } from './assets/ground/index.js';
 import { scenes } from './assets/scenes/landscapes.js';
 import { navigation } from './controls.js';
 import { treeModel } from './detail.js';
+import { specimenLoader } from './tree-stream.js';
 import { makeWorld } from './world.js';
 import { inspection } from './inspect.js';
 import { macroLens } from './macro.js';
@@ -87,6 +88,7 @@ const software =
     /swiftshader|llvmpipe|software/i.test(context.getParameter(ext.UNMASKED_RENDERER_WEBGL)));
 const lens = context && macroLens(renderer);
 const meter = stats(scene, renderer);
+const inspector = specimenLoader();
 let frame = 0,
   last = 0,
   token = 0,
@@ -344,6 +346,8 @@ function facts() {
 }
 async function select(type, id, next, keep = false) {
   loading = true;
+  canvas.setAttribute('aria-busy', 'true');
+  inspector.cancel(type === 'trees' ? id : null);
   const pending = ++token,
     switching = section?.id !== type;
   section = category(type);
@@ -366,12 +370,8 @@ async function select(type, id, next, keep = false) {
   $('waitText').textContent = isWorld()
     ? 'Planting ' + fmt(entry.count) + ' trees…'
     : isTree()
-      ? 'Growing tree…'
+      ? 'Growing ' + size + ' tree…'
       : 'Preparing patch…';
-  $('still').src = isTree()
-    ? './' + (variant ? specimen(entry.id, 'medium', variant).id : entry.id) + '.png'
-    : './mark.svg';
-  $('poster').hidden = !isTree();
   updateUI(switching);
   updateLink();
   await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
@@ -384,7 +384,9 @@ async function select(type, id, next, keep = false) {
     model = patch = world = null;
     scene.fog = null;
     if (isWorld()) {
-      const nextWorld = await makeWorld(entry, scene, sun, renderer?.cpu);
+      const nextWorld = await makeWorld(entry, scene, sun, renderer?.cpu, undefined, {
+        upload: renderer?.initTexture?.bind(renderer),
+      });
       if (pending !== token) {
         nextWorld.dispose();
         return;
@@ -392,7 +394,10 @@ async function select(type, id, next, keep = false) {
       world = nextWorld;
       scene.add(world.root);
     } else if (isTree()) {
-      model = treeModel(specimenNow());
+      const info = specimenNow();
+      const packet = await inspector.prepare(info);
+      if (pending !== token) return;
+      model = treeModel(info, packet);
       scene.add(model.visual);
     } else {
       patch = buildPatch(entry.id, {
@@ -413,10 +418,10 @@ async function select(type, id, next, keep = false) {
     resize(false);
     setView(view);
   } catch (e) {
+    if (pending !== token) return;
     console.error(e);
     loading = false;
     $('waitText').textContent = 'Could not load this view. ' + e.message;
-    $('poster').hidden = true;
     if (suite.running) throw e;
   }
 }
@@ -644,7 +649,7 @@ function invalidate() {
   if (!suite.running && !frame && renderer && !loading && !document.hidden)
     frame = requestAnimationFrame(render);
 }
-function render(time, measured = false) {
+function render(time, measured = false, freezeGrass = false) {
   const began = performance.now();
   if (loading || !(model || patch || world)) {
     frame = 0;
@@ -670,7 +675,7 @@ function render(time, measured = false) {
   let counts, loadInfo;
   if (world) {
     state.wide = camera.position.y > 74;
-    counts = world.update(camera, seconds, state);
+    counts = world.update(camera, seconds, state, freezeGrass);
   } else {
     if (scene.fog) {
       scene.fog.near = distance + 0.14;
@@ -692,6 +697,14 @@ function render(time, measured = false) {
     lens.draw(scene, camera, distance);
     scene.background = null;
   } else renderer.render(scene, camera);
+  // Only make the canvas visible once it contains the requested asset.
+  // This also covers the first frame of each measured pass.
+  if (first) {
+    canvas.setAttribute('aria-busy', 'false');
+    $('wait').hidden = true;
+    if (!measured) meter.resets(performance.now() - first);
+    first = 0;
+  }
   if (measured) {
     const end = performance.now();
     return {
@@ -702,17 +715,17 @@ function render(time, measured = false) {
       triangles: renderer.info.render.triangles,
       visible: counts?.visible,
       mesh: counts?.high,
+      stream: counts?.stream,
+      waiting: counts?.waiting,
+      promoted: counts?.promoted,
+      changes: counts?.changes,
+      grassUpdate: world?.field.stats.rebuilt,
+      grassBands: world?.field.stats.bandChanges,
       slices: counts?.layers,
       far: counts?.far,
       blades: world?.field.stats.blades ?? patch?.count,
       detail: model?.high ?? counts?.detail,
     };
-  }
-  if (first) {
-    $('wait').hidden = true;
-    $('poster').hidden = true;
-    meter.resets(performance.now() - first);
-    first = 0;
   }
   meter.tick(time, { counts, blades: world?.field.stats.blades ?? patch?.count, loadInfo });
   frame = 0;
@@ -953,6 +966,7 @@ const suite = benchmark({
       state: { ...state },
     };
     ++token;
+    inspector.cancel();
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
     meter.stop();
@@ -975,23 +989,28 @@ const suite = benchmark({
     return original;
   },
   async prepare(task) {
-    if (task.device) {
+    if (task.lock) state.wind = 0;
+    if (task.device || task.reuse) {
       resize(false);
       frameCamera();
     } else await select(task.category, task.id, task.view);
+    world?.trees.startPass(task.lock);
     const target = orbit.target.clone(),
       offset = camera.position.clone().sub(target);
     const up = v(0, 1, 0);
     return {
       width: canvas.width,
       height: canvas.height,
+      preparing: () => world?.trees.pending,
       render(t, u) {
+        // The diagnostic holds at the closest approach for the final 1.2 s.
+        const position = task.lock ? 0.94 * Math.min(1, u / 0.8) : u;
         camera.position
           .copy(offset)
-          .applyAxisAngle(up, task.arc * (u - 0.5))
+          .applyAxisAngle(up, task.arc * (position - 0.5))
           .add(target);
         camera.lookAt(target);
-        return render(t, true);
+        return render(t, true, task.lock === 'grass' && u > 0);
       },
     };
   },
@@ -1015,7 +1034,7 @@ const suite = benchmark({
 });
 function route() {
   const [id, a, b] = location.hash.slice(1).split('/');
-  if (id === 'benchmark') suite.ready();
+  if (id === 'benchmark' || id === 'lod') suite.ready(id === 'lod');
   const spec = trees.find((t) => t.id === id);
   if (spec) {
     size = spec.size;

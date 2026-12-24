@@ -1,6 +1,8 @@
+import { treeModel } from './detail.js';
 import * as T from 'three';
 import { sizes, species, specimen } from './assets/vegetation/catalog.js';
-import { treeModel } from './detail.js';
+import { treeStream } from './tree-stream.js';
+import { transitionTracker } from './transitions.js';
 
 let atlasPromise;
 function atlas() {
@@ -18,7 +20,8 @@ function atlas() {
 // Frustum pruning is first per 32 m cell, then per crown. A single instance
 // batch holds all species. A crown costs one quad at distance or four distinct
 // depth slices nearer the eye. The closest tree can load its real skeleton.
-export async function forest(layout, textures) {
+export async function forest(layout, textures, streaming) {
+  const stream = treeStream({ make: treeModel, ...streaming });
   const [meta, map] = textures ?? (await atlas());
   map.colorSpace = T.SRGBColorSpace;
   const root = new T.Group(),
@@ -97,6 +100,7 @@ export async function forest(layout, textures) {
     pending,
     arrived = 0;
   let counters = {};
+  let tracker, fixedLevels, fixedViews;
   const tint = [new T.Color(0xffb229), new T.Color(0x46ccff), new T.Color(0xd076ff)];
   for (const cell of layout.cells) {
     cell.sphere = new T.Sphere(
@@ -106,9 +110,11 @@ export async function forest(layout, textures) {
     for (const t of cell.trees) {
       const { tile, w, h } = meta.forms[specimen(t.kind, 'medium', t.variant).id];
       t.tile = tile;
+      t.spec = specimen(t.kind, sizes[t.form], t.variant);
       const forms = species[t.kind].forms;
       t.w = (t.scale * w * forms[t.form].radius) / forms[1].radius;
       t.h = (t.height * h) / forms[1].height;
+      t.promoteAt = Math.max(4.8, t.w * 1.12);
       t.radius = Math.hypot(t.w, t.h) * 0.53;
       t.slopeX = (layout.elevation(t.x + 1, t.z) - layout.elevation(t.x - 1, t.z)) / 2;
       t.slopeZ = (layout.elevation(t.x, t.z + 1) - layout.elevation(t.x, t.z - 1)) / 2;
@@ -135,13 +141,20 @@ export async function forest(layout, textures) {
     }
     projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     const key = projection.elements.join() + ' ' + [density, quality, debug].join();
-    if (key === cacheKey && !pending) return counters;
+    const stationary = key === cacheKey;
+    if (stationary && !pending && !stream.busy) {
+      if (counters.promoted || counters.changes)
+        counters = { ...counters, promoted: null, waiting: false, changes: null };
+      return counters;
+    }
     cacheKey = key;
     frustum.setFromProjectionMatrix(projection);
     candidates.length = 0;
     const total = Math.round(layout.entries.length * density);
     let closest,
-      near = Infinity;
+      near = Infinity,
+      prefetch,
+      bestRatio = 1.5;
     for (const cell of layout.cells) {
       if (!frustum.intersectsSphere(cell.sphere)) continue;
       for (const t of cell.trees) {
@@ -155,31 +168,46 @@ export async function forest(layout, textures) {
           closest = t;
           near = d;
         }
+        if (d < 36 && d < bestRatio * t.promoteAt) {
+          bestRatio = d / t.promoteAt;
+          prefetch = t;
+        }
         candidates.push(t);
       }
     }
-    // Hold a promotion for a short dwell so fast flight never queues a series
-    // of expensive tree builds. Retain the current tree within a wider radius.
+    // Start the closest approach to a detail threshold in the background.
+    // Only the original nearest-tree distance and dwell authorize a swap.
     const wanted =
-      closest && (quality === 'full' || near < Math.max(4.8, closest.w * 1.12)) ? closest : null;
-    if (wanted && active !== wanted) {
-      if (wanted !== pending) {
-        pending = wanted;
-        arrived = time;
-      }
-      if (time - arrived > 0.22 || quality === 'full') {
-        model?.dispose();
-        active = wanted;
+      !fixedLevels && closest && (quality === 'full' || near < closest.promoteAt) ? closest : null;
+    if (wanted !== pending && wanted !== active) {
+      pending = wanted;
+      arrived = time;
+    }
+    if (!wanted || wanted === active) pending = null;
+    const ready = !!pending && (time - arrived > 0.22 || quality === 'full');
+    const target = wanted ?? prefetch;
+    const same = target && model?.tree.info.id === target.spec.id;
+    stream.prepare(same ? null : target?.spec, time, ready, stationary);
+    let swapped = false;
+    if (ready) {
+      const next = same ? model : stream.take(pending.spec);
+      if (next) {
+        if (model !== next) {
+          model?.dispose();
+          model = next;
+          root.add(model.visual);
+        }
+        active = pending;
         pending = null;
-        model = treeModel(specimen(active.kind, sizes[active.form], active.variant));
         model.visual.position.set(active.x, active.y, active.z);
         model.visual.scale.setScalar(active.scale);
         model.visual.rotation.y = active.turn;
-        root.add(model.visual);
+        swapped = true;
       }
-    } else pending = null;
+    }
     if (model) {
       model.visual.visible =
+        !!active &&
         active.rank < total &&
         (wanted === active || active.distance < Math.max(5, active.w * 1.26)) &&
         candidates.includes(active);
@@ -187,6 +215,8 @@ export async function forest(layout, textures) {
     }
     mesh.count = 0;
     ground.count = 0;
+    tracker?.begin();
+    const projected = camera.projectionMatrix.elements[5] * 0.5;
     let layers = 0,
       far = 0,
       high = 0;
@@ -198,6 +228,7 @@ export async function forest(layout, textures) {
         ground.setMatrixAt(ground.count++, matrix);
       }
       if (t === active && model.visual.visible) {
+        tracker?.tree(t.rank, 2, 0, (projected * h) / distance);
         high++;
         continue;
       }
@@ -205,10 +236,15 @@ export async function forest(layout, textures) {
         dz = camera.position.z - z,
         dy = camera.position.y - y - 0.5 * h;
       const a = Math.atan2(dx, dz);
-      const rot = Math.round((a - turn) / (Math.PI * 0.5)),
-        side = Math.abs(rot) % 2;
-      const above = dy > 0 && dy > distance * 0.72;
-      const sliced = !above && distance < Math.max(20, h * 4) && layers < 128;
+      const rot = Math.round((a - turn) / (Math.PI * 0.5));
+      let view = dy > 0 && dy > distance * 0.72 ? 2 : Math.abs(rot) % 2;
+      // Diagnostic locks are only used on the 50-tree orchard replay.
+      if (fixedViews) view = fixedViews[t.rank] ??= view;
+      const above = view === 2,
+        side = view % 2;
+      let sliced = !above && distance < Math.max(20, h * 4) && layers < 128;
+      if (fixedLevels) sliced = fixedLevels[t.rank] ??= sliced;
+      tracker?.tree(t.rank, sliced ? 1 : 0, view, (projected * h) / distance);
       color.setScalar(t.shade);
       if (debug) color.copy(tint[sliced ? 1 : 2]).multiplyScalar(3.6);
       if (sliced) {
@@ -258,6 +294,10 @@ export async function forest(layout, textures) {
       layers,
       far,
       detail: high ? model.high : 0,
+      stream: stream.diagnostic,
+      waiting: ready && !swapped,
+      promoted: swapped ? active.spec.id : null,
+      changes: tracker?.result(),
     };
     return counters;
   }
@@ -266,10 +306,19 @@ export async function forest(layout, textures) {
   return {
     root,
     update,
+    startPass(lock) {
+      cacheKey = '';
+      active = pending = null;
+      if (model) model.visual.visible = false;
+      tracker = transitionTracker(layout.entries.length);
+      fixedLevels = lock === 'levels' ? [] : null;
+      fixedViews = lock === 'views' ? [] : null;
+    },
     get pending() {
-      return !!pending;
+      return !!pending || stream.busy;
     },
     dispose() {
+      stream.dispose();
       model?.dispose();
       root.removeFromParent();
       geometry.dispose();

@@ -10,7 +10,7 @@ import { random } from '../assets/vegetation/geometry.js';
 const N = 192,
   cols = 20,
   span = 11;
-function project({ root, info, leaves }, width, height, view) {
+export function project({ root, info, leaves }, width, height, view) {
   const rng = random(info.seed);
   const top = view === 2;
   const n = top ? 1 : 4;

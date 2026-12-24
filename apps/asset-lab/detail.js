@@ -2,6 +2,7 @@ import * as T from 'three';
 import { buildTree, disposeTree } from './assets/vegetation/growth.js';
 import { createMaterials } from './assets/vegetation/materials.js';
 import { outline } from './assets/vegetation/geometry.js';
+import { unpackTree } from './assets/vegetation/transfer.js';
 import { closeFoliage } from './frustum.js';
 
 // Keep the source untouched for GLB and picking. The light view shares
@@ -44,9 +45,10 @@ function cutout(info) {
   return mat;
 }
 
-export function treeModel(info) {
-  const materials = createMaterials(info.kind);
-  const tree = buildTree(info.kind, info.size, materials, info.variant);
+export function treeModel(info, packet) {
+  const prepared = packet ? unpackTree(info, packet) : null;
+  const materials = prepared?.materials ?? createMaterials(info.kind);
+  const tree = prepared?.tree ?? buildTree(info.kind, info.size, materials, info.variant);
   const { leaves, root } = tree,
     visual = new T.Group();
   const card = new T.PlaneGeometry(info.conifer ? 0.47 : 0.72, 1).translate(0, 0.5, 0.025);
@@ -62,7 +64,8 @@ export function treeModel(info) {
         '#include <project_vertex>\n if(distance(eye,instanceMatrix[3].xyz)<range) gl_Position=vec4(2.,2.,2.,1.);',
       );
   };
-  const proxy = new T.InstancedMesh(card, mat, leaves.count);
+  const proxy = new T.InstancedMesh(card, mat, 0);
+  proxy.count = leaves.count;
   proxy.userData.clipRadius = range;
   proxy.castShadow = proxy.receiveShadow = true;
   proxy.instanceColor = leaves.instanceColor;
@@ -108,6 +111,7 @@ export function treeModel(info) {
     tree,
     visual,
     proxy,
+    maps: [materials.bark.map, materials.wood.map, materials.foliage.map, mat.map].filter(Boolean),
     update,
     get high() {
       return high;

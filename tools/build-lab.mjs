@@ -8,6 +8,16 @@ await mkdir('dist/vendor', { recursive: true });
 const copy = (src, target) => cp(src, 'dist/' + target, { recursive: true });
 await copy('apps/asset-lab', '');
 await copy('assets', 'assets');
+// Workers do not inherit the document import map. Use the identical local
+// Three.js module URL on both sides of the worker boundary.
+for (const module of ['growth', 'geometry', 'materials', 'transfer']) {
+  const path = 'dist/assets/vegetation/' + module + '.js';
+  const source = await readFile(path, 'utf8');
+  await writeFile(
+    path,
+    source.replaceAll("from 'three'", "from '../../vendor/three.module.min.js'"),
+  );
+}
 const three = 'node_modules/three/';
 for (const file of ['three.core.min.js', 'three.module.min.js'])
   await copy(three + 'build/' + file, 'vendor/' + file);

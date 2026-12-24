@@ -80,10 +80,10 @@
           <div id="viewport">
             <canvas
               id="scene"
+              aria-busy="true"
               tabindex="0"
               aria-label="Interactive 3D view. Drag to orbit and pinch or scroll to zoom."
             ></canvas>
-            <div id="poster"><img id="still" src="oak.png" alt="" /></div>
             <div class="title">
               <div id="eyebrow">Tree · 01 / 12</div>
               <h1 id="name" lang="sk">Dub letný</h1>
@@ -245,17 +245,25 @@
       <section id="testOverlay" hidden>
         <div class="testHead">
           <div>
-            <div class="overline">Device benchmark</div>
+            <div class="overline" id="testStep"></div>
             <b id="testLabel" aria-live="polite"></b>
           </div>
           <button id="stopSuite">Stop</button>
         </div>
         <progress id="testBar" max="1" value="0" aria-label="Benchmark progress"></progress>
-        <div id="testStep"></div>
+        <div id="liveStats" hidden>
+          <div class="liveSummary">
+            <b id="liveFps"></b>
+            <span id="liveMax"></span>
+            <span id="liveDraw"></span>
+          </div>
+          <div id="liveDetail"></div>
+          <div id="liveSwitches" hidden></div>
+        </div>
       </section>
       <dialog id="suiteDialog" aria-labelledby="suiteTitle">
         <div class="row">
-          <div class="overline">Zborov · Device benchmark</div>
+          <div id="suiteKind" class="overline">Zborov · Device benchmark</div>
           <button data-icon="close" id="closeSuite" aria-label="Close benchmark"></button>
         </div>
         <h2 id="suiteTitle">Compare your devices</h2>
@@ -263,9 +271,11 @@
         <table id="suiteTable" hidden>
           <thead>
             <tr>
-              <th>Scene</th>
+              <th id="passHeading">Scene</th>
               <th>FPS</th>
-              <th>p95 ms</th>
+              <th id="p95Heading">p95 ms</th>
+              <th id="maxHeading">Max ms</th>
+              <th id="grassHeading" hidden>Grass</th>
             </tr>
           </thead>
           <tbody id="suiteRows"></tbody>
@@ -284,6 +294,7 @@
             spellcheck="false"
           ></textarea>
         </details>
+        <button id="otherSuite">Compare LOD in the orchard →</button>
       </dialog>
     </div>
     <script type="module" src="./viewer.js"></script>
