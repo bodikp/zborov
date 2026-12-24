@@ -2,6 +2,7 @@ import * as T from 'three';
 import { species, sizes, variants, trees, specimen } from './assets/vegetation/catalog.js';
 import { grasses, covers, buildPatch } from './assets/ground/index.js';
 import { scenes } from './assets/scenes/landscapes.js';
+import { collections, workshop, deepLink } from './workshop.js';
 import { navigation } from './controls.js';
 import { treeModel } from './detail.js';
 import { specimenLoader } from './tree-stream.js';
@@ -96,6 +97,7 @@ let frame = 0,
   first = 0,
   model,
   patch,
+  craft,
   world,
   focus,
   view = 'tree',
@@ -146,6 +148,7 @@ const registry = [
       ['detail', 'Detail', 'search'],
     ],
   },
+  ...collections,
   {
     id: 'scenes',
     label: 'Scenes',
@@ -161,6 +164,7 @@ const registry = [
 const category = (id) => registry.find((cat) => cat.id === id);
 const isWorld = () => section?.id === 'scenes',
   isTree = () => section?.id === 'trees';
+const isCraft = () => collections.includes(section);
 const specimenNow = () => specimen(entry.id, size, variant);
 const toKey = (s) =>
   s
@@ -184,7 +188,7 @@ function renderList() {
     list = $('list');
   list.replaceChildren();
   const visible = section.entries.filter((e) =>
-    toKey([e.sk, e.en, e.latin, e.id].join(' ')).includes(q),
+    toKey([e.sk, e.en, e.latin, e.id, ...(e.sources || []), ...(e.when || [])].join(' ')).includes(q),
   );
   for (const item of visible) {
     const b = document.createElement('button');
@@ -208,7 +212,9 @@ function renderList() {
     list.append(b);
   }
   if (!visible.length) list.textContent = 'No matching ' + section.label.toLowerCase() + '.';
-  $('inventory').textContent = isWorld()
+  $('inventory').textContent = isCraft()
+    ? section.entries.length + ' ' + section.label.toLowerCase() + ' · 3 forms each'
+    : isWorld()
     ? '7 scenes · 5 to 50,000 trees'
     : isTree()
       ? trees.length + ' trees · 3 sizes · 3 forms'
@@ -220,7 +226,8 @@ function renderList() {
 function updateUI(switching) {
   const env = isWorld(),
     tree = isTree();
-  $('download').title = tree ? 'Export full tree as GLB' : 'Export patch as GLB';
+  stage.classList.toggle('craft', isCraft());
+  $('download').title = isCraft() ? 'Export selected model as GLB' : tree ? 'Export full tree as GLB' : 'Export patch as GLB';
   stage.classList.toggle('world', env);
   $('assets').setAttribute('aria-pressed', String(!env));
   $('scenes').setAttribute('aria-pressed', String(env));
@@ -236,14 +243,15 @@ function updateUI(switching) {
   if (!narrow.matches)
     $('list').querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest' });
   $('treeSettings').hidden = !tree;
-  $('groundSettings').hidden = tree;
+  $('craftSettings').hidden = !isCraft();
+  $('groundSettings').hidden = tree || isCraft();
   $('plantSettings').hidden = env;
   $('worldSettings').hidden = !env;
   $('download').hidden = env;
   $('lod').hidden = !(env || tree);
   $('reference').hidden = $('photoToggle').hidden = !tree;
   $('overview').hidden = !env;
-  $('settingTitle').textContent = env ? 'Environment' : tree ? 'Specimen' : 'Vegetation';
+  $('settingTitle').textContent = isCraft() ? 'Study' : env ? 'Environment' : tree ? 'Specimen' : 'Vegetation';
   $('eyebrow').textContent =
     section.type +
     '   /   ' +
@@ -279,7 +287,7 @@ function updateUI(switching) {
       invalidate();
     },
   );
-  $('quality').hidden = !!renderer?.cpu;
+  $('quality').hidden = isCraft() || !!renderer?.cpu;
   $('legend').textContent = env
     ? 'Teal and gold · near mesh, blue · slices, violet · distant crowns'
     : 'Teal · 3D foliage, gold · simplified foliage';
@@ -367,7 +375,7 @@ async function select(type, id, next, keep = false) {
   first = performance.now();
   $('download').disabled = true;
   $('wait').hidden = false;
-  $('waitText').textContent = isWorld()
+  $('waitText').textContent = isCraft() ? 'Building ' + entry.sk + '…' : isWorld()
     ? 'Planting ' + fmt(entry.count) + ' trees…'
     : isTree()
       ? 'Growing ' + size + ' tree…'
@@ -381,7 +389,8 @@ async function select(type, id, next, keep = false) {
     patch?.dispose();
     world?.dispose();
     lens?.release();
-    model = patch = world = null;
+    craft?.dispose();
+    model = patch = world = craft = null;
     scene.fog = null;
     if (isWorld()) {
       const nextWorld = await makeWorld(entry, scene, sun, renderer?.cpu, undefined, {
@@ -399,6 +408,17 @@ async function select(type, id, next, keep = false) {
       if (pending !== token) return;
       model = treeModel(info, packet);
       scene.add(model.visual);
+    } else if (isCraft()) {
+      craft = workshop({
+        entry, scene, camera, nav, renderer, sun, state, select, setView,
+        closePanel: panelsOff,
+        change(center) {
+          meter.stop();
+          lighting();
+          if (center) frameCamera();
+          invalidate();
+        },
+      });
     } else {
       patch = buildPatch(entry.id, {
         density: state.grass,
@@ -429,6 +449,28 @@ async function select(type, id, next, keep = false) {
 function lighting() {
   if (!renderer) return;
   floor.visible = contact.visible = !world;
+  if (craft) {
+    floor.visible = !craft.walking;
+    contact.visible = false;
+    const r = craft.radius * .64;
+    const aim = sun.target.position;
+    if (craft.bounds) craft.bounds.getCenter(aim);
+    sun.position.set(-1.4, 2.7, 1.9).multiplyScalar(r).add(aim);
+    sun.color.set(0xfff1dc);
+    sun.intensity = 2.62;
+    sky.intensity = craft.walking ? 2.36 : 1.7;
+    state.light = 1;
+    rim.intensity = 1.18;
+    Object.assign(sun.shadow.camera, {
+      left: -r, right: r, top: r, bottom: -r, near: .001, far: r * 7,
+    });
+    sun.shadow.camera.updateProjectionMatrix();
+    sun.shadow.normalBias = r * .001;
+    sun.shadow.bias = -.00011;
+    renderer.shadowMap.needsUpdate = true;
+    invalidate();
+    return;
+  }
   const h = model?.tree.bounds.max.y ?? (world ? 22 : 1.5);
   const r = world ? 24 : model ? model.tree.bounds.getSize(v()).length() * 0.59 : 1.52;
   const aim = sun.target.position;
@@ -506,9 +548,9 @@ function resize(reframe = true) {
   const immersive = app.classList.contains('immersive');
   const left =
     !narrow.matches && !immersive && !comparing && (!collapsed || !$('metrics').hidden) && !world;
-  const horizontal = left ? Math.min(124, w * 0.14) : 0;
+  const horizontal = left && !isCraft() ? Math.min(124, w * 0.14) : 0;
   const vertical =
-    world || immersive
+    world || immersive || isCraft()
       ? 0
       : narrow.matches
         ? comparing
@@ -519,7 +561,7 @@ function resize(reframe = true) {
           : 0;
   camera.setViewOffset(w, h, horizontal, -vertical, w, h);
   camera.updateProjectionMatrix();
-  if (reframe && !loading && (model || patch) && !meter.active && dirty) frameCamera();
+  if (reframe && !loading && (model || patch || (craft && !craft.walking)) && !meter.active && dirty) frameCamera();
   invalidate();
 }
 function setView(next, custom) {
@@ -530,7 +572,7 @@ function setView(next, custom) {
   if (!model || next !== 'leaf') lens?.release();
   press('modes', next);
   stage.classList.toggle('detail', !world && !['tree', 'patch'].includes(view));
-  if (!world)
+  if (!world && !isCraft())
     scene.fog = ['branch', 'bark', 'leaf', 'detail'].includes(view)
       ? new T.Fog(0xf2f4ef, 1, 6)
       : null;
@@ -542,12 +584,21 @@ function setView(next, custom) {
   if (custom) focus = custom;
   updateLink();
   if (loading || !renderer) return;
+  if (craft) {
+    craft.setup(view);
+    lighting();
+  }
   resize(false);
   frameCamera();
   if (renderer) renderer.shadowMap.needsUpdate = true;
 }
 function frameCamera() {
   if (loading || !renderer) return;
+  if (craft) {
+    craft.frame();
+    invalidate();
+    return;
+  }
   const hasSide =
     !suite.running &&
     !narrow.matches &&
@@ -630,7 +681,7 @@ function overview() {
   invalidate();
 }
 function pick(e) {
-  if (!model || loading) return;
+  if ((!model && !craft) || loading) return;
   const rect = canvas.getBoundingClientRect(),
     point = new T.Vector2(
       ((e.clientX - rect.left) * 2) / rect.width - 1,
@@ -638,6 +689,7 @@ function pick(e) {
     );
   const ray = new T.Raycaster();
   ray.setFromCamera(point, camera);
+  if (craft) return craft.pick(ray);
   const hit = ray.intersectObject(model.tree.leaves, false)[0];
   if (!hit) return;
   const chosen = inspection(model.tree, hit.instanceId);
@@ -651,7 +703,7 @@ function invalidate() {
 }
 function render(time, measured = false, freezeGrass = false) {
   const began = performance.now();
-  if (loading || !(model || patch || world)) {
+  if (loading || !(model || patch || craft || world)) {
     frame = 0;
     return;
   }
@@ -665,10 +717,10 @@ function render(time, measured = false, freezeGrass = false) {
     camera.lookAt(orbit.target);
   }
   const distance = orbit.getDistance();
-  camera.near = world
+  camera.near = craft ? (craft.walking ? .025 : Math.max(.0004, distance * .002)) : world
     ? Math.max(0.055, (camera.position.y - 25) * 0.002)
     : Math.max(0.0017, distance * 0.007);
-  camera.far = world ? 6500 : distance + (model ? model.tree.bounds.max.y * 4 : 8);
+  camera.far = craft ? (distance + 4 * craft.radius) : world ? 6500 : distance + (model ? model.tree.bounds.max.y * 4 : 8);
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld();
   const seconds = time * 0.001;
@@ -688,11 +740,12 @@ function render(time, measured = false, freezeGrass = false) {
         entry.conifer ? '3D shoots' : '3D leaves',
         fmt(detail) + ' / ' + fmt(model.tree.leaves.count),
       ];
-    } else patch.update(seconds, state.wind);
+    } else patch?.update(seconds, state.wind);
   }
   const submitted = performance.now();
   renderer.info.reset();
-  if (view === 'leaf' && !software) {
+  if (craft) craft.draw();
+  else if (view === 'leaf' && !software) {
     scene.background = new T.Color(0xf1f4ee);
     lens.draw(scene, camera, distance);
     scene.background = null;
@@ -738,9 +791,9 @@ function render(time, measured = false, freezeGrass = false) {
     invalidate();
 }
 async function download() {
-  if (loading || (!model && !patch)) return;
-  const file = (model ? model.tree.info.id : entry.id) + '.glb';
-  const ref = model?.tree.root ?? patch.root,
+  if (loading || (!model && !patch && !craft)) return;
+  const file = (craft ? craft.filename : model ? model.tree.info.id : entry.id) + '.glb';
+  const ref = craft?.root ?? model?.tree.root ?? patch.root,
     seq = token;
   $('download').disabled = true;
   toast('Packing ' + file + '…');
@@ -1033,7 +1086,8 @@ const suite = benchmark({
   },
 });
 function route() {
-  const [id, a, b] = location.hash.slice(1).split('/');
+  const [id, a, b, ...recipe] = location.hash.slice(1).split('/');
+  deepLink(id, recipe.join('/'));
   if (id === 'benchmark' || id === 'lod') suite.ready(id === 'lod');
   const spec = trees.find((t) => t.id === id);
   if (spec) {
@@ -1041,6 +1095,10 @@ function route() {
     variant = spec.variant;
     comparing = b === 'compare';
     select('trees', spec.kind, a);
+  } else if (category(id) && b?.startsWith('cycles-')) {
+    select(id, a).then(() => {
+      if (entry.id === a && craft?.root) craft.showPlate(b.slice(7));
+    });
   } else if (category(id)) select(id, a, b);
   else select('trees', 'oak', 'tree');
 }

@@ -43,6 +43,7 @@ export function softwareRenderer(canvas, sun, state) {
   const localEye = new T.Vector3(),
     tint = new T.Color();
   const draw = { calls: 0, triangles: 0 };
+  let glass = 0;
   let ca, cb, cc, fogDensity, near, far, frameTime, shadow, sceneMode, clipNear;
   const api = {
     cpu: true,
@@ -86,6 +87,7 @@ export function softwareRenderer(canvas, sun, state) {
       rgba.fill(0);
       shadow.fill(0);
       scene.updateMatrixWorld();
+      const panes = [];
       scene.traverseVisible((o) => {
         if (
           !o.isMesh ||
@@ -94,8 +96,15 @@ export function softwareRenderer(canvas, sun, state) {
           o.userData.overlay
         )
           return;
-        drawObject(o, camera);
+        if (o.material.name === 'glass' && o.material.transparent) panes.push(o);
+        else drawObject(o, camera);
       });
+      // Draw thin glass after the opaque surfaces it reveals.
+      for (const pane of panes) {
+        glass = pane.material.opacity;
+        drawObject(pane, camera);
+      }
+      glass = 0;
       context.clearRect(0, 0, width, height);
       if (sceneMode) horizon(camera);
       else {
@@ -346,6 +355,14 @@ export function softwareRenderer(canvas, sun, state) {
           cr *= tex.data[to];
           cg *= tex.data[to + 1];
           cbv *= tex.data[to + 2];
+        }
+        if (glass) {
+          const back = (1 - glass) * rgba[at + 3] / 255, a = glass + back;
+          rgba[at] = (glass * cr + back * rgba[at]) / a;
+          rgba[at + 1] = (glass * cg + back * rgba[at + 1]) / a;
+          rgba[at + 2] = (glass * cbv + back * rgba[at + 2]) / a;
+          rgba[at + 3] = 255 * a;
+          continue;
         }
         depth[offset] = z;
         rgba[at] = cr * (1 - f) + ca * f;

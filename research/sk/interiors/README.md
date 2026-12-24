@@ -2,7 +2,7 @@
 
 [English](../../interiors/README.md) · **Slovenčina**
 
-[Prehľad výskumu](../README.md) · [Časová os a dobové pramene](1900-1960.md) · [Izby v skanzene](skanzen.md) · [Exteriéry domov](house-views.md) · [Ďalšie prehliadky](tours.md)
+[Prehľad výskumu](../README.md) · [Časová os a dobové pramene](1900-1960.md) · [Izby v skanzene](skanzen.md) · [Exteriéry domov](house-views.md) · [Ďalšie prehliadky](tours.md) · [Štúdie domov a predmetov](household.md)
 
 Pri **Zborove** začnite [správami o Podhradí z rokov 1915–1917](1900-1960.md#zborov-a-podhradie). Pre **rok 1955** overte, [v ktorých obciach už bola elektrina](1900-1960.md#osvetlenie-a-výstavba), porovnajte [fotografie z 50. rokov](1900-1960.md#datované-fotografie) a pozrite si [odkaz na Hanušinov výskum nábytku z roku 1957](1900-1960.md#terénny-výskum-a-archívne-odkazy).
 

@@ -21,7 +21,7 @@ for (const module of ['growth', 'geometry', 'materials', 'transfer']) {
 const three = 'node_modules/three/';
 for (const file of ['three.core.min.js', 'three.module.min.js'])
   await copy(three + 'build/' + file, 'vendor/' + file);
-for (const file of ['exporters/GLTFExporter.js', 'controls/OrbitControls.js'])
+for (const file of ['exporters/GLTFExporter.js', 'controls/OrbitControls.js', 'geometries/RoundedBoxGeometry.js'])
   await copy(three + 'examples/jsm/' + file, 'vendor/' + file);
 await copy(three + 'LICENSE', 'vendor/LICENSE-three');
 for (const family of ['dm-sans', 'newsreader']) {
@@ -34,6 +34,8 @@ for (const family of ['dm-sans', 'newsreader']) {
 }
 await (await import('./thumbnails.mjs')).thumbnails();
 await (await import('./library-previews.mjs')).previews();
+await (await import('./household-previews.mjs')).previews();
+await (await import("./pack-plates.mjs")).pack();
 
 if (revision) {
   const html = await readFile('dist/index.html', 'utf8');

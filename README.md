@@ -2,6 +2,14 @@
 
 [Open the public Asset Lab](https://zborov-asset-lab.bodikp.chatgpt.site/) to inspect procedural 3D assets, compare them with photographs and explore outdoor scenes. Assets and Scenes share one browser application, camera system and performance panel.
 
+## Domestic studies · Domy a predmety
+
+[Frička in Cycles](https://zborov-asset-lab.bodikp.chatgpt.site/#houses/H1/cycles-room) · [Three table forms](https://zborov-asset-lab.bodikp.chatgpt.site/#objects/01/variants) · [G1–G4 and rendering instructions / G1–G4 a vizualizácie](docs/household.md)
+
+Three editable houses and twenty objects share the same catalogue, cameras and geometry with the offline Blender renderer. Open **Evidence** for the records and unresolved details. Use **Cycles** to compare a fixed render with the Lab.
+
+Tri domy a dvadsať predmetov majú meniteľné rozmery. V nastaveniach prepnite na **SK**. Karta **Pramene** obsahuje odkazy a otvorené otázky. Tlačidlom **Cycles** porovnáte záber s modelom.
+
 ## Research
 
 [Prehľad prameňov v slovenčine](research/sk/README.md) obsahuje dobové fotografie, pôdorysy, mapy, videá a technické podklady. Začnite [bývaním okolo roku 1955](research/sk/interiors/README.md) alebo [hradom Makovica](research/sk/castle/README.md).
@@ -133,7 +141,7 @@ The tests cover catalog IDs, determinism, triangle winding, numeric validity, fo
 GitHub is the source of truth for the app in `apps/asset-lab/` and the models in `assets/`. Use the existing Zborov Asset Lab Site for public hosting. A GitHub push and a Site deployment are separate operations.
 
 1. Check out the desired commit on `main`. Install from the lockfile with `npm ci` and run `npm test`.
-2. Run `npm run build -- <full-git-commit-sha>` to include the GitHub revision in `dist/revision.json`.
+2. Prepare the [Cycles gallery](docs/household.md#reproduction--reprodukcia) with `npm run cycles` or reuse the matching local cache. Run `npm run build -- <full-git-commit-sha>` to include the GitHub revision in `dist/revision.json`. Run `npm run check:plates` before deploying to preserve the gallery.
 3. In ChatGPT, deploy that build's `dist/` directory to the existing static Site. Keep its hosting manifest and credentials outside this repository.
 4. Check the deployment result and compare the revision file with the intended Git commit. To revert a deployment, repeat the build using a previous commit.
 

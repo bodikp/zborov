@@ -1,0 +1,145 @@
+// Compare the Lab against an offline Cycles exposure. The inspection scene
+// is isolated so looking at a reference cannot overwrite a work in progress.
+import * as T from 'three';
+import { assembly, disposeAsset } from './assets/household/catalog.js';
+import { display } from './assets/household/display.js';
+import { library } from './assets/household/recipes.js';
+import { softwareRenderer } from './software.js';
+import { $,toast } from './ui.js';
+
+let catalogue;
+export const plates=()=>catalogue??=fetch('./cycles/index.json').then(r=>r.ok?r.json():[]).catch(()=>[]);
+const v=(...xyz)=>new T.Vector3(...xyz);
+
+function compareCanvas(d,canvas) {
+  const bank=library();
+  const id=bank.restore(d.recipe);
+  const model=assembly(id,bank.get(id),bank.get,bank.populated(id));
+  const mesh=display(model), scene=new T.Scene();
+  const camera=new T.PerspectiveCamera(d.fov,d.width/d.height,.001,500);
+  camera.position.fromArray(d.eye);
+  camera.lookAt(v(...d.target));
+  camera.updateMatrixWorld();
+  const sun=new T.DirectionalLight(0xfff1dc,2.62);
+  const rim=new T.DirectionalLight(0xfff1cb,1.18);
+  rim.position.set(2,3,-4);
+  const radius=v(...d.extent).length()*.64;
+  const center=new T.Box3().setFromObject(mesh).getCenter(v());
+  sun.position.set(-1.4,2.7,1.9).multiplyScalar(radius).add(center);
+  sun.target.position.copy(center);
+  sun.castShadow=true;
+  Object.assign(sun.shadow.camera,{left:-radius,right:radius,top:radius,bottom:-radius,near:.001,far:7*radius});
+  sun.shadow.camera.updateProjectionMatrix();
+  sun.shadow.normalBias=radius*.001;
+  sun.shadow.bias=-.00011;
+  sun.shadow.mapSize.set(1024,1024);
+  const floor=new T.Mesh(new T.PlaneGeometry(240,240),new T.ShadowMaterial({opacity:.23}));
+  floor.rotation.x=-Math.PI/2;
+  floor.position.y=d.base-.0005;
+  floor.receiveShadow=true;
+  scene.add(mesh,sun,sun.target,rim,new T.HemisphereLight(0xe6efff,0xd6c5a2,d.shot==='studio'?1.7:2.36),floor);
+  const buffer=document.createElement('canvas');
+  const context=buffer.getContext('webgl2',{alpha:true,antialias:true});
+  const renderer=context?new T.WebGLRenderer({canvas:buffer,context,antialias:true,alpha:true})
+    :softwareRenderer(buffer,sun,{light:1,wind:0});
+  try{
+    renderer.setSize(d.width,d.height);
+    renderer.shadowMap.enabled=true;
+    renderer.toneMapping=T.ACESFilmicToneMapping;
+    renderer.toneMappingExposure=1.04;
+    renderer.render(scene,camera);
+    canvas.width=d.width;
+    canvas.height=d.height;
+    canvas.getContext('2d').drawImage(buffer,0,0);
+  }finally{
+    floor.geometry.dispose();floor.material.dispose();sun.shadow.dispose();
+    disposeAsset(mesh);disposeAsset(model.root);
+    renderer.dispose?.();
+    renderer.forceContextLoss?.();
+  }
+}
+
+export function renderShelf(entry, current, openModel, language) {
+  const id=entry.id, btn=$('plates'), dialog=$('exposure');
+  const t=(en,sk)=>language()?sk:en;
+  let active=true, request=0;
+  const available=plates().then(all=>all.filter(p=>p.recipe.id===id));
+  available.then(rows=>{if(active)btn.hidden=!rows.length});
+  function close(){
+    if(!dialog.open)return;
+    dialog.close();
+    dialog.replaceChildren();
+  }
+  async function open(name) {
+    const lang=language(), label=entry[lang?'sk':'en'];
+    const rows=await available;
+    if(!active)return;
+    if(!rows.length){toast('No Cycles renders for this build');return}
+    const selected=rows.find(d=>d.name===name)||rows.find(d=>d.recipe.config.variant===current())||rows[0];
+    const restore=location.hash;
+    dialog.innerHTML=`<div class="plateHeader"><div><div class="overline">Blender · Cycles</div>
+      <h2></h2></div><button type="button" id="closePlate" aria-label="Close">×</button></div>
+      <div class="plateBar" id="platesNav"></div>
+      <div class="plateFrame">
+        <canvas id="labFrame"></canvas><img id="offlineFrame" alt="">
+        <div class="separator"></div>
+      </div>
+      <div class="plateBar plateMix"><button id="leftPlate">Lab</button>
+        <input type="range" id="curtain" min="0" max="100" value="100" aria-label="Cycles reveal">
+        <button id="rightPlate">Cycles</button>
+      </div>
+      <div class="plateFoot"><span id="plateText"></span>
+        <a id="fullPlate" target="_blank" rel="noopener"></a><button id="inspectPlate"></button></div>`;
+    dialog.querySelector('h2').textContent=label;
+    $('closePlate').onclick=close;
+    dialog.onclose=()=>{
+      request++;
+      if(active&&location.hash.includes('/cycles-'))history.replaceState(null,'',restore);
+    };
+    dialog.onclick=e=>{if(e.target===dialog&&e.clientY<dialog.getBoundingClientRect().top)close()};
+    const frame=dialog.querySelector('.plateFrame');
+    const slide=$('curtain'), image=$('offlineFrame');
+    const draw=()=>{
+      frame.style.setProperty('--split',slide.value+'%');
+      frame.classList.toggle('split',slide.valueAsNumber>0&&slide.valueAsNumber<100);
+    };
+    slide.oninput=draw;
+    $('leftPlate').onclick=()=>{slide.value=0;draw()};
+    $('rightPlate').onclick=()=>{slide.value=100;draw()};
+    $('fullPlate').textContent=t('Full size ↗','Plná veľkosť ↗');
+    $('inspectPlate').textContent=t('Load preset in 3D','Načítať variant v 3D');
+    function choose(d){
+      const seq=++request;
+      const path='./cycles/'+d.name+'.jpg';
+      history.replaceState(null,'',restore.split('/').slice(0,2).join('/')+'/cycles-'+d.name);
+      image.alt=label+' · '+d.name;
+      image.src=path;
+      $('fullPlate').href=path;
+      $('inspectPlate').onclick=()=>{close();openModel(d.recipe)};
+      const name=d.shot==='studio'?entry.variants[lang][d.recipe.config.variant]:
+        t('Frička · Table, bench and oven','Frička · Stôl, lavica a pec');
+      $('plateText').textContent=name+' · '+d.width+' × '+d.height+' · '+d.samples+
+        t(' samples',' vzoriek')+(d.denoise?' · OIDN':'')+t(' · Saved preset',' · Uložený variant');
+      for(const b of $('platesNav').children)b.setAttribute('aria-pressed',String(b.dataset.name===d.name));
+      slide.value=100;draw();
+      const canvas=$('labFrame');
+      canvas.width=1;
+      requestAnimationFrame(()=>{
+        if(seq!==request||!active||!dialog.open)return;
+        compareCanvas(d,canvas);
+      });
+    }
+    for(const row of rows){
+      const b=document.createElement('button');
+      b.textContent=row.shot==='room'?t('Room','Chyža'):row.shot==='hearth'?t('Oven','Pec'):row.name.at(-1);
+      b.dataset.name=row.name;
+      b.onclick=()=>choose(row);
+      $('platesNav').append(b);
+    }
+    dialog.showModal();
+    dialog.scrollTop=0;
+    choose(selected);
+  }
+  btn.onclick=()=>open();
+  return {open,dispose(){active=false;request++;btn.hidden=true;btn.onclick=null;close()}};
+}

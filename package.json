@@ -6,7 +6,15 @@
     "build": "node tools/build-lab.mjs",
     "test": "node --test",
     "serve": "node tools/serve.mjs",
-    "assets": "node tools/export-trees.mjs"
+    "assets": "node tools/export-trees.mjs",
+    "check:household": "node tools/check-household.mjs",
+    "review:household": "node tools/household-previews.mjs",
+    "check:glb": "node tools/verify-household-glb.mjs",
+    "prepare:cycles": "node tools/prepare-cycles.mjs",
+    "render:cycles": "blender -b --factory-startup --python-exit-code 1 -P tools/household-cycles.py --",
+    "pack:cycles": "node tools/pack-plates.mjs",
+    "check:plates": "node tools/check-plates.mjs",
+    "cycles": "npm run prepare:cycles && npm run render:cycles"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.1",

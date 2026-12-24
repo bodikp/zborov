@@ -1,0 +1,355 @@
+import * as T from 'three';
+import { $, pairs, segments, toast } from './ui.js';
+import { studies, study, defaults, assembly, disposeAsset, walkLayout } from './assets/household/catalog.js';
+import { sources } from './assets/household/evidence.js';
+import { display, fitDistance } from './assets/household/display.js';
+import { library } from './assets/household/recipes.js';
+import { renderShelf } from './cycles.js';
+import { softwareRenderer } from './software.js';
+
+const comparison = ['variants','Compare'];
+export const collections = [
+  {id:'houses',label:'Houses',type:'House',entries:studies.slice(0,3),
+    views:[['exterior','Exterior'],['plan','Plan'],['walk','Walk'],comparison]},
+  {id:'objects',label:'Objects',type:'Object',entries:studies.slice(3),
+    views:[['model','Model'],['detail','Detail'],comparison]},
+];
+const saved=library(()=>localStorage), first=id=>id.startsWith('H')?'houses':'objects';
+const abc='ABC', vec=(...v)=>new T.Vector3(...v);
+let lang=0, panel='shape', origin=null;
+const t=(en,sk)=>lang?sk:en;
+
+export function deepLink(id,token) {
+  if(!token || !collections.some(c=>c.id===id))return;
+  try {
+    const data=JSON.parse(atob(token));
+    if(first(data.id)!==id)throw new Error('Wrong collection');
+    saved.restore(data);
+  }catch(e){toast('Invalid study · '+e.message)}
+}
+
+export function workshop({entry,scene,camera,nav,renderer,sun,state,select,change,setView,closePanel}) {
+  const {id}=entry, house=id[0]==='H', orbit=nav.orbit;
+  const settings=$('craftSettings'), strip=$('triptych');
+  const cpu=renderer?.cpu;
+  let view, poses=[], primary, bounds, mode, edit=0, fallback, disposed=false;
+  const config=()=>saved.get(id);
+  const shelf=renderShelf(entry,()=>config().variant,doc=>{
+    saved.restore(doc);
+    panel='shape';
+    select(first(id),id,doc.items?'walk':undefined);
+  },()=>lang);
+  const hasItems=()=>saved.populated(id);
+  const recipe=()=>saved.recipe(id,view==='variants');
+  const clean=q=>{disposeAsset(q.visual);disposeAsset(q.root)};
+  function make(p){
+    const a=assembly(id,p,saved.get,hasItems()&&view!=='variants');
+    const visual=display(a,view==='plan');
+    return {...a,visual,bounds:new T.Box3().setFromObject(visual,true)};
+  }
+  function build(rebuildAll=true) {
+    const p=config(), compare=view==='variants';
+    const next=compare?[0,1,2]:[p.variant];
+    const results=next.map(i=>!rebuildAll&&compare&&i!==p.variant?poses[i]:make(saved.get(id,i)));
+    for(const pose of poses)if(!results.includes(pose))clean(pose);
+    poses=results;
+    primary=poses[compare?p.variant:0];
+    bounds=poses.reduce((b,q)=>b.union(q.bounds),new T.Box3());
+    for(const q of poses){
+      q.visual.visible=q===primary;
+      if(!q.visual.parent)scene.add(q.visual);
+    }
+    const size=primary.bounds.getSize(vec());
+    const unit=house?'m':'cm', round=n=>house?n.toFixed(2):+(100*n).toFixed(1);
+    pairs('facts',[[t('Width','Šírka'),round(size.x)+' '+unit],[t('Depth','Hĺbka'),round(size.z)+' '+unit],
+      [t('Height','Výška'),round(size.y)+' '+unit]]);
+    if(view==='walk'){
+      const layout=walkLayout(primary);
+      if(!layout.clear(camera.position.x,camera.position.z))walk();
+      else nav.set('walk',layout);
+    }
+    strip.hidden=!compare;
+    strip.replaceChildren();
+    if(compare)for(let i=0;i<3;i++){
+      const b=document.createElement('button');
+      b.title=entry.variants[lang][i];
+      b.setAttribute('aria-pressed',String(i===p.variant));
+      b.textContent=abc[i]+' · '+round(poses[i].bounds.getSize(vec()).x)+' '+unit;
+      b.onclick=()=>choose(i);
+      strip.append(b);
+    }
+  }
+  function choose(v, reset=false){
+    const p=reset?defaults(id,v):saved.get(id,v);
+    saved.set(id,p);
+    refresh(true);
+  }
+  function refresh(center=false,rebuildUI=true){
+    if(edit)cancelAnimationFrame(edit);
+    edit=0;
+    if(disposed)return;
+    try{
+      build(center);
+      if(rebuildUI)controls();
+      change(center);
+    }catch(e){toast(e.message);console.error(e)}
+  }
+  function mutate(k,n){
+    try {
+      saved.set(id,{...config(),[k]:n});
+      if(!edit)edit=requestAnimationFrame(()=>refresh(false,false));
+    }catch(e){toast(e.message)}
+  }
+  function inspect(item){
+    origin={id,view};
+    if(id==='H3')saved.set(item,saved.get(item,2));
+    panel='shape';
+    select('objects',item,'model');
+  }
+  function goBack(parent,how) {
+    origin=null;
+    saved.populate(parent,true);
+    select('houses',parent,how);
+  }
+  function pick(ray) {
+    if(!primary?.items.length)return;
+    for(const {object} of ray.intersectObject(primary.visual,true)){
+      if(object.material.transparent)continue;
+      if(object.parent.userData.item)inspect(object.parent.userData.item);
+      return;
+    }
+  }
+  function control(parent,name,cb,cls=''){
+    const b=document.createElement('button');
+    b.type='button';b.textContent=name;b.className=cls;b.onclick=cb;
+    parent.append(b);return b;
+  }
+  function part(parent,tag,content,cls=''){
+    const node=document.createElement(tag);
+    node.className=cls;node.textContent=content;parent.append(node);
+    return node;
+  }
+  function controls() {
+    const p=config(), i=p.variant;
+    const pos=settings.parentElement.scrollTop;
+    settings.replaceChildren();
+    $('settingTitle').textContent=id+' · '+t('Study','Štúdia');
+    const head=part(settings,'div','','studyTabs');
+    part(head,'div','','segments').id='studyMode';
+    segments('studyMode',[['shape',t('Design','Tvar')],['notes',t('Evidence','Pramene')]],panel,k=>{
+      panel=k;controls();settings.parentElement.scrollTop=0;
+    });
+    control(head,lang?'EN':'SK',()=>{lang=1-lang;controls();refresh(false,false)},'lang');
+    part(settings,'p',entry.when[lang],'studyDate');
+    if(panel==='notes'){
+      part(settings,'p',entry.notes[lang]);
+      part(settings,'strong',t('Comparison and gaps','Porovnanie a otvorené otázky'));
+      part(settings,'p',entry.review[lang]);
+      part(settings,'strong',t('Source links','Odkazy'));
+      for(const key of entry.sources) {
+        const s=sources[key], link=part(settings,'a',s.label[lang]+' ↗','studyLink');
+        link.href=s.url;link.target='_blank';link.rel='noreferrer noopener';
+        part(link,'small',(s.ref.includes('-')?s.ref+' · ':'')+s.when[lang]);
+      }
+      part(settings,'strong',t('What to verify','Čo overiť'));
+      part(settings,'p',entry.check[lang]);
+      part(settings,'strong',t('Proposed ranges','Navrhnuté rozpätia'));
+      part(settings,'p',t('The form draws on the records above. Every setting below is proposed. Local measurements are missing.',
+        'Tvar vychádza z uvedených prameňov. Všetky nastavenia sú návrhy. Miestne merania chýbajú.'));
+      for(const d of Object.values(entry.params))
+        part(settings,'div',d[lang]+' · '+d[3]+'–'+d[4]+' '+d[2],'studyRange');
+    }else{
+      part(settings,'div','','segments').id='studyForm';
+      segments('studyForm',[...abc].map((k,j)=>[String(j),k]),String(i),j=>choose(+j));
+      part(settings,'p',entry.variants[lang][i],'studyName');
+      if(house&&id!=='H2'&&view!=='variants'){
+        const include=id==='H1'?t('Table, bench & oven','Stôl, lavica a pec'):t('Oven & range','Pec a sporák');
+        const row=part(settings,'div','','segments');row.id='population';
+        segments('population',[['0',t('Empty','Prázdny')],['1',include]],String(+hasItems()),k=>{
+          saved.populate(id,k==='1');
+          if(k==='1'&&view==='exterior'){closePanel();setView('plan')}
+          else refresh(true);
+        });
+        if(hasItems()){
+          const links=part(settings,'div','','studyActions');
+          for(const q of primary.items) {
+            const what=study(q.userData.asset);
+            control(links,what.id+' ↗',()=>inspect(what.id)).title=what.en+' · '+what.sk;
+          }
+          part(settings,'p',t('Tap an item to edit it.','Ťuknutím upravíte predmet.'),'hint');
+        }
+      }
+      if(view==='walk'){
+        const row=part(settings,'div','','studyActions');
+        for(const [key,en,sk] of [['entry','Yard','Dvor'],['inside','Hall','Vstup'],['room','Room','Izba']])
+          control(row,t(en,sk),()=>{walk(key);closePanel()});
+      }
+      if(!house){
+        const back=origin&&((origin.id==='H1'?['01','02','09']:['09','10']).includes(id))?origin:null;
+        const parent=back?.id??(['01','02','09'].includes(id)?'H1':id==='10'?'H3':null);
+        if(parent){
+          const heating=parent==='H3';
+          control(settings,(back?'← ':'')+t(heating?'Podhradie · uses C':'View in Frička',
+            heating?'Podhradie · používa C':'Zobraziť vo Fričke'),
+            ()=>goBack(parent,back?.view||'plan'),'returnStudy');
+        }
+      }
+      for(const [k,d] of Object.entries(entry.params)){
+        if(d[9]&&!d[9].includes(abc[i]))continue;
+        const label=part(settings,'label',d[lang]), value=part(label,'output','');
+        const slider=part(label,'input','');
+        slider.type='range';slider.min=d[3];slider.max=d[4];slider.step=d[5];slider.value=p[k];
+        slider.setAttribute('aria-label',d[lang]);
+        const show=()=>{
+          value.value=slider.value+(d[2]?' '+d[2]:'');
+          slider.setAttribute('aria-valuetext',value.value);
+        };
+        show();slider.oninput=()=>{show();mutate(k,slider.valueAsNumber)};
+      }
+      const row=part(settings,'div','','studySeed');
+      const field=part(row,'label',t('Seed','Seed'));
+      const seed=part(field,'input','');
+      Object.assign(seed,{type:'number',min:'0',max:'4294967295',step:'1',value:p.seed});
+      seed.onchange=()=>{
+        if(seed.value&&seed.checkValidity())mutate('seed',seed.valueAsNumber);
+        else{seed.value=config().seed;toast(t('Use a whole number from 0 to 4294967295','Zadajte celé číslo od 0 do 4294967295'))}
+      };
+      control(row,t('Reset ','Obnoviť ')+abc[i],()=>choose(i,true));
+      const actions=part(settings,'div','','studyActions');
+      control(actions,t('Save','Uložiť'),saveFile);
+      control(actions,t('Load','Načítať'),openFile);
+      control(actions,t('Link','Odkaz'),link);
+      part(settings,'p',t('Proposed dimensions · autosaved here','Navrhnuté rozmery · lokálne uložené'),'hint');
+    }
+    settings.parentElement.scrollTop=pos;
+  }
+  function saveFile(){
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(recipe(),null,2)+'\n'],{type:'application/json'}));
+    a.download='zborov-'+id+'-'+abc[config().variant]+'.json';
+    document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  }
+  function openFile(){
+    const file=document.createElement('input');
+    file.type='file';file.accept='.json,application/json';
+    file.onchange=async()=>{
+      if(!file.files.length)return;
+      try{
+        const doc=JSON.parse(await file.files[0].text());
+        const nid=saved.restore(doc);
+        select(first(nid),nid,doc.alternates?'variants':doc.items?'plan':undefined);
+      }catch(e){toast(e.message)}
+    };
+    file.click();
+  }
+  async function link(){
+    const url=location.href.split('#')[0]+'#'+first(id)+'/'+id+'/'+view+'/'+btoa(JSON.stringify(recipe()));
+    try{await navigator.clipboard.writeText(url);toast(t('Study link copied','Odkaz je skopírovaný'))}
+    catch{prompt(t('Copy study link','Skopírujte odkaz'),url)}
+  }
+
+  function walk(place='room'){
+    const h=primary.house, [x,z]=h[place];
+    const to=place==='entry'?h.inside:place==='inside'?h.room:
+      id==='H1'?h.placements['01'].slice(0,2):id==='H3'?h.placements['09'].slice(0,2):[x, z-2];
+    camera.position.set(x,h.floor+1.57,z);
+    orbit.target.set(to[0],h.floor+(place==='room'?.88:1.33),to[1]);
+    camera.lookAt(orbit.target);
+    nav.set('walk',walkLayout(primary));
+    camera.updateProjectionMatrix();
+  }
+  function frame(){
+    camera.fov=view==='walk'?72:view==='plan'?8:29;
+    camera.clearViewOffset();
+    if(view==='walk'){walk();return}
+    nav.set('orbit');
+    const compare=view==='variants';
+    const stack=compare&&camera.aspect<.87;
+    strip.classList.toggle('stack',stack);
+    const a=compare?(stack?camera.aspect*3:camera.aspect/3):camera.aspect;
+    const p=config();
+    const dir=vec(...(view==='plan'?[0,1,.0001]:id==='H2'?[p.side&&!compare?.89:-.89,.68,1]:
+      house?[-.64,.44,1]:view==='detail'?[-.3,.18,1]:[.59,.4,1])).normalize();
+    const target=bounds.getCenter(vec());
+    orbit.target.copy(target);
+    orbit.zoomToCursor=!compare;
+    const scale=bounds.getSize(vec()).length();
+    orbit.maxDistance=Math.max(scale*70,100);
+    camera.position.copy(target).add(dir);
+    camera.lookAt(target);
+    const distance=fitDistance(bounds,camera,a,stack?1.46:compare?1.12:1.27);
+    camera.position.copy(target).addScaledVector(dir,view==='detail'?distance*.57:distance);
+    orbit.update();
+    camera.updateProjectionMatrix();
+  }
+  function setup(next){
+    view=next;
+    const kind=view==='plan'?'plan':view==='variants'?'variants':'single';
+    if(kind!==mode){build();mode=kind}
+    controls();
+    $('instructions').textContent=view==='walk'?t('Drag to look · Walk with WASD or joystick','Ťahaním sa rozhliadnite · Pohyb pomocou WASD alebo páčky'):
+      view==='variants'?t('Same scale · Drag to turn all three','Rovnaká mierka · Ťahaním otočíte všetky tri'):
+      t('Drag to orbit · Pinch or scroll to zoom','Ťahaním otáčajte · Priblížte dvoma prstami alebo kolieskom');
+  }
+  function draw(){
+    if(view!=='variants'){renderer.render(scene,camera);return}
+    const stack=camera.aspect<.87;
+    strip.classList.toggle('stack',stack);
+    const canvas=renderer.domElement, W=cpu?canvas.width:canvas.clientWidth, H=cpu?canvas.height:canvas.clientHeight;
+    const sw=stack?W:Math.floor(W/3), sh=stack?Math.floor(H/3):H;
+    const cam=camera.clone();
+    cam.clearViewOffset();
+    cam.aspect=sw/sh;
+    cam.updateProjectionMatrix();
+    const ctx=cpu&&canvas.getContext('2d');
+    if(cpu){
+      fallback??=softwareRenderer(document.createElement('canvas'),sun,state);
+      fallback.setSize(sw,sh);
+      ctx.clearRect(0,0,W,H);
+    }else{
+      renderer.clear();
+      renderer.setScissorTest(true);
+    }
+    try{
+      for(let i=0;i<3;i++){
+        const x=stack?0:i*sw,y=stack?i*sh:0;
+        poses.forEach((q,j)=>q.visual.visible=i===j);
+        if(cpu){
+          fallback.info.reset();
+          fallback.render(scene,cam);
+          ctx.drawImage(fallback.domElement,x,y);
+          for(const f of ['calls','triangles'])renderer.info.render[f]+=fallback.info.render[f];
+        }else{
+          renderer.setViewport(x,H-sh-y,sw,sh);
+          renderer.setScissor(x,H-sh-y,sw,sh);
+          renderer.shadowMap.needsUpdate=true;
+          renderer.render(scene,cam);
+        }
+      }
+    }finally{
+      for(const q of poses)q.visual.visible=q===primary;
+      if(!cpu){
+        renderer.setScissorTest(false);
+        renderer.setViewport(0,0,W,H);
+        renderer.shadowMap.needsUpdate=true;
+      }
+    }
+  }
+  function dispose(){
+    disposed=true;
+    shelf.dispose();
+    if(edit)cancelAnimationFrame(edit);
+    orbit.zoomToCursor=true;
+    poses.forEach(clean);
+    settings.replaceChildren();
+    strip.hidden=true;strip.replaceChildren();
+  }
+  return {setup,frame,draw,pick,dispose,showPlate:shelf.open,
+    get root(){return primary?.root},
+    get bounds(){return bounds},
+    get radius(){return bounds?.getSize(vec()).length()||1},
+    get walking(){return view==='walk'},
+    get filename(){return 'zborov-'+id+'-'+abc[config().variant]}
+  };
+}

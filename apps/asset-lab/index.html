@@ -7,8 +7,9 @@
     <title>Zborov · Asset Lab</title>
     <link rel="icon" href="./mark.svg" />
     <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./workshop.css" />
     <script type="importmap">
-      { "imports": { "three": "./vendor/three.module.min.js" } }
+      { "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/" } }
     </script>
   </head>
   <body>
@@ -98,6 +99,7 @@
               >
                 <span>Browse</span>
               </button>
+              <button id="plates" class="floating" hidden data-icon="photo" title="Compare Cycles with the 3D model">Cycles</button>
               <button
                 class="compact floating"
                 id="tune"
@@ -138,6 +140,7 @@
                 aria-expanded="false"
               ></button>
             </div>
+            <div id="triptych" hidden></div>
             <div id="modes" class="segments floating" aria-label="View"></div>
             <div id="instructions"></div>
             <div id="wait" role="status"><i></i><span id="waitText">Growing tree…</span></div>
@@ -169,6 +172,7 @@
               <b id="settingTitle">Specimen</b
               ><button id="hideSettings" data-icon="close" aria-label="Hide settings"></button>
             </div>
+            <div id="craftSettings" hidden></div>
             <div id="treeSettings">
               <div class="label">Size</div>
               <div id="sizes" class="segments"></div>
@@ -296,6 +300,7 @@
         </details>
         <button id="otherSuite">Compare LOD in the orchard →</button>
       </dialog>
+      <dialog id="exposure" aria-label="Cycles and Lab comparison"></dialog>
     </div>
     <script type="module" src="./viewer.js"></script>
   </body>

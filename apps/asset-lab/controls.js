@@ -40,7 +40,7 @@ export function navigation(camera, redraw, pick) {
     if (!orbit.enabled) {
       const euler = new T.Euler().setFromQuaternion(camera.quaternion, 'YXZ');
       yaw = euler.y;
-      pitch = mode === 'walk' ? -0.055 : euler.x;
+      pitch = mode === 'walk' && !layout?.step ? -0.055 : euler.x;
       camera.rotation.order = 'YXZ';
     }
     redraw();
@@ -74,6 +74,10 @@ export function navigation(camera, redraw, pick) {
     else delta.applyAxisAngle(up, yaw);
     delta.y += dy;
     const p = camera.position;
+    if (layout?.step) {
+      layout.step(p, delta, dt * speed * .54);
+      return dx !== 0 || dz !== 0;
+    }
     p.addScaledVector(delta, dt * speed);
     p.x = T.MathUtils.clamp(p.x, -layout.definition.width / 2, layout.definition.width / 2);
     p.z = T.MathUtils.clamp(p.z, -layout.definition.length / 2, layout.definition.length / 2);
@@ -100,7 +104,7 @@ export function navigation(camera, redraw, pick) {
   canvas.addEventListener('pointerup', (e) => {
     if (
       pointer &&
-      orbit.enabled &&
+      (orbit.enabled || layout?.step) &&
       e.button === 0 &&
       Math.hypot(e.clientX - pointer.downX, e.clientY - pointer.downY) < 4
     )
