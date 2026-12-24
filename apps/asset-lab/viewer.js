@@ -554,12 +554,13 @@ function lighting() {
   sky.color.set(detailed ? 0xc6ddff : 0xe6efff);
   sky.groundColor.set(detailed ? 0xb49a73 : 0xd6c5a2);
   if (craft) {
-    floor.visible = !craft.walking;
+    floor.visible = !craft.walking && !craft.grounded;
     contact.visible = false;
     const r = craft.radius * .64;
     const aim = sun.target.position;
     if (craft.bounds) craft.bounds.getCenter(aim);
-    sun.position.set(-1.4, 2.7, 1.9).multiplyScalar(r).add(aim);
+    if (craft.house) sun.position.set(-1, 1, .8).multiplyScalar(r * 2).add(aim);
+    else sun.position.set(-1.4, 2.7, 1.9).multiplyScalar(r).add(aim);
     sun.color.set(0xfff1dc);
     sun.intensity = 2.62;
     sky.intensity = craft.walking ? 2.36 : 1.7;
@@ -841,7 +842,7 @@ function render(time, measured = false, freezeGrass = false) {
   camera.near = craft ? (craft.walking ? .025 : Math.max(.0004, distance * .002)) : world
     ? Math.max(0.055, (camera.position.y - 25) * 0.002)
     : Math.max(0.0017, distance * 0.007);
-  camera.far = craft ? (distance + 4 * craft.radius) : world ? 6500 : distance + (model ? model.tree.bounds.max.y * 4 : 8);
+  camera.far = craft ? (distance + (craft.grounded ? 95 : 4 * craft.radius)) : world ? 6500 : distance + (model ? model.tree.bounds.max.y * 4 : 8);
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld();
   const seconds = time * 0.001;

@@ -50,6 +50,26 @@ Tehlu na kameni, verandu, drevenú maštaľ a prepojenie kúrenia dokladajú spr
 
 [YR-08](https://epa.oszk.hu/04700/04772/02779/pdf/EPA04772_zemplen_1916_047.pdf#page=1) · [IN-01](https://forumszemle.eu/2017/01/24/gomorfalva-szeretetfalva-vasutasfalva-amerikafalva-es-tarsaik-adalekok-az-1914-es-orosz-betorest-koveto-harcok-soran-lerombolt-karpati-falvak-ujjaepitesere-meghirdetett-orszagos-akciohoz-2/) · [YR-10](https://epa.oszk.hu/04600/04620/00036/pdf/EPA04620_debreceni_szemle_2016_04_420-428.pdf#page=8) · [YR-10 · II](https://nagyhaboru.hu/blog/2016/12/07/zboro-debrecenfalva_megszuletesenek_tortenete/) · [YR-07](https://www.epa.oszk.hu/05500/05537/00029/pdf/EPA05537_debreceni_kozlony_1915_036.pdf#page=5)
 
+Trojica H4 až H6 vychádza zo záznamov IN-07 až IN-09. Pôvodné výkresy neboli pri modelovaní priamo dostupné. Rozmery a umiestnenie prvkov treba podľa nich ešte overiť. Dvor, závesy, džbán a prestieranie sú ilustračné doplnky.
+
+### [H4 · Dlhá Lúka · Vchod z dvora](https://zborov-asset-lab.bodikp.chatgpt.site/#houses/H4/variants)
+
+Do malého prikľeta sa vchádza z dvora. Dom má samostatnú kuchyňu a dve izby s doskovými podlahami a omietnutými stropmi. Neskorší vstup z ulice sme vynechali. Sporák patrí ku komínovej priečke v kuchyni. Rozmery izieb, poloha komory, farebnosť stolárskych prvkov, škridla aj strieška sú návrhy.
+
+[IN-07 · Pôdorys domu v Dlhej Lúke · 219](https://www.muzeumbardejov.sk/evt_file.php?file=1506#page=219) · [IN-07 · Kuchyňa · 220](https://www.muzeumbardejov.sk/evt_file.php?file=1506#page=220) · [IN-07 · Komora · 221](https://www.muzeumbardejov.sk/evt_file.php?file=1506#page=221)
+
+### [H5 · Mokroluh · Pitvor s hlinenou podlahou](https://zborov-asset-lab.bodikp.chatgpt.site/#houses/H5/variants)
+
+V pitvore bola hlinená podlaha, v izbe dosky. Za dverami stál kachľový sporák, v samostatnej miestnosti železný sporák. Vodu nosili zo studne. Elektrinu zaviedli v roku 1956. Polohy oboch spotrebičov aj ich katalógové modely sú približné. Na záberoch zvonka treba overiť rozmery izieb, úpravu zrubu, podlomený štít, plechovú krytinu a prístrešok na drevo.
+
+[IN-08 · Pôdorys domu v Mokroluhu, s. 223](https://www.muzeumbardejov.sk/evt_file.php?file=1506#page=223) · [IN-08 · Dvere · 224](https://www.muzeumbardejov.sk/evt_file.php?file=1506#page=224) · [IN-08 · Trám a komín · 225](https://www.muzeumbardejov.sk/evt_file.php?file=1506#page=225) · [IN-08 · Voda a elektrina · 226](https://www.muzeumbardejov.sk/evt_file.php?file=1506#page=226)
+
+### [H6 · Stebník · Chyža a výmenok](https://zborov-asset-lab.bodikp.chatgpt.site/#houses/H6/variants)
+
+Vo veľkej chyži kúrili v omietnutej peci, v menšom výmenku v kachľovej. Po roku 1945 nahradila širokú doskovú bránu tehlová stena s dverami a oknom. Za drevenou maštaľou pribudla kamenná. Porovnajte pôdorys a fotografie na obrázkoch 8 až 11. Poradie miestností, rozmery, strecha, polohy komínov, farby a nábytok sú návrhy. Obe úpravy možno skúšať samostatne. Ich presné dátumy nepoznáme.
+
+[IN-09 · Pôdorys domu v Stebníku, obr. 8](https://www.muzeumbardejov.sk/evt_file.php?file=1506#page=228) · [YR-16 · Brána do siene a maštaľ](https://www.muzeumbardejov.sk/evt_file.php?file=1506#page=227)
+
 ### [01 · Stôl](https://zborov-asset-lab.bodikp.chatgpt.site/#objects/01/variants)
 
 Poloha pri okne je doložená. Dosky aj truhlová základňa sú možné riešenia. Spodok v expozícii nevidno. Zmerať výšku lubu.

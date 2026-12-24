@@ -1,7 +1,11 @@
 import { defaults, validate } from './catalog.js';
 
 const key='zborov.studies.1.';
-const subjects={H1:['01','02','09'],H3:['09','10']};
+export const subjects={
+  H1:['01','02','09'], H2:['01','02'], H3:['09','10'],
+  H4:['01','03','05','10'], H5:['01','03','05','09','10'], H6:['01','02','03']
+};
+for(const parts of Object.values(subjects))if(parts.includes('01'))parts.push('15','16');
 const letters='ABC';
 
 // Persist each form independently. Shared links have exactly the active
@@ -31,6 +35,7 @@ export function library(storage) {
     if(active)write(id,p.variant);
   }
   const populated=id=>!!subjects[id] && read(id+'-inside')===true;
+  const visited=id=>typeof read(id+'-inside')==='boolean';
   const populate=(id,yes)=>write(id+'-inside',!!yes);
   function recipe(id,all=false){
     const result={version:1,id,config:get(id)};
@@ -45,7 +50,8 @@ export function library(storage) {
     if(!Array.isArray(alternates)||alternates.length>2)throw new RangeError('Invalid alternatives');
     for(const p of alternates)validate(id,p);
     if(items){
-      if(!Array.isArray(items)||!subjects[id]||items.map(e=>e.id).join()!==subjects[id].join())
+      const legacy=id==='H1' && Array.isArray(items) && items.map(e=>e.id).join()==='01,02,09';
+      if(!Array.isArray(items)||!subjects[id]||(!legacy&&items.map(e=>e.id).join()!==subjects[id].join()))
         throw new RangeError('Unexpected item list in '+id);
       for(const e of items){
         validate(e.id,e.config);
@@ -59,5 +65,5 @@ export function library(storage) {
     for(const e of items||[])set(e.id,e.config,id!=='H3');
     return id;
   }
-  return {get,set,populated,populate,recipe,restore};
+  return {get,set,visited,populated,populate,recipe,restore};
 }

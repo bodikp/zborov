@@ -50,6 +50,26 @@ Brick over stone, porch, timber stable and the heating link have documentary sup
 
 [YR-08](https://epa.oszk.hu/04700/04772/02779/pdf/EPA04772_zemplen_1916_047.pdf#page=1) · [IN-01](https://forumszemle.eu/2017/01/24/gomorfalva-szeretetfalva-vasutasfalva-amerikafalva-es-tarsaik-adalekok-az-1914-es-orosz-betorest-koveto-harcok-soran-lerombolt-karpati-falvak-ujjaepitesere-meghirdetett-orszagos-akciohoz-2/) · [YR-10](https://epa.oszk.hu/04600/04620/00036/pdf/EPA04620_debreceni_szemle_2016_04_420-428.pdf#page=8) · [YR-10 · II](https://nagyhaboru.hu/blog/2016/12/07/zboro-debrecenfalva_megszuletesenek_tortenete/) · [YR-07](https://www.epa.oszk.hu/05500/05537/00029/pdf/EPA05537_debreceni_kozlony_1915_036.pdf#page=5)
 
+H4 through H6 use the summaries in IN-07 through IN-09. The original drawings were inaccessible during this modelling pass. Check dimensions and placements against those sheets before claiming a match. Yard planting, curtains, the jug and table settings are illustrative.
+
+### [H4 · Dlhá Lúka · Courtyard entrance](https://zborov-asset-lab.bodikp.chatgpt.site/#houses/H4/variants)
+
+The small entrance hall opens from the yard. There is a separate kitchen and a pair of plank-floored rooms with plaster ceilings. The later street entrance is omitted. The kitchen range belongs beside the chimney partition. Room dimensions, pantry position, painted joinery, tile roof and the canopy are proposals.
+
+[IN-07 · Dlhá Lúka plan · 219](https://www.muzeumbardejov.sk/evt_file.php?file=1506#page=219) · [IN-07 · Kitchen · 220](https://www.muzeumbardejov.sk/evt_file.php?file=1506#page=220) · [IN-07 · Pantry · 221](https://www.muzeumbardejov.sk/evt_file.php?file=1506#page=221)
+
+### [H5 · Mokroluh · Earthen hall](https://zborov-asset-lab.bodikp.chatgpt.site/#houses/H5/variants)
+
+Earth in the hall, boards in the room. A tiled cooking stove stood behind the door and a separate room had an iron range. Water came from a well. Electricity arrived in 1956. The two appliance positions are study placements using catalogue proxies. Check room dimensions, log finish, the clipped gable, sheet roofing and wood store against exterior views.
+
+[IN-08 · Mokroluh plan, p. 223](https://www.muzeumbardejov.sk/evt_file.php?file=1506#page=223) · [IN-08 · Doors · 224](https://www.muzeumbardejov.sk/evt_file.php?file=1506#page=224) · [IN-08 · Beam and chimney · 225](https://www.muzeumbardejov.sk/evt_file.php?file=1506#page=225) · [IN-08 · Water and electricity · 226](https://www.muzeumbardejov.sk/evt_file.php?file=1506#page=226)
+
+### [H6 · Stebník · Two heated rooms](https://zborov-asset-lab.bodikp.chatgpt.site/#houses/H6/variants)
+
+A plastered stove heated the large chyža and a tiled one heated the smaller výmenok. After 1945 brickwork with a door and window replaced broad plank gates. A stone stable followed the timber one. Compare the plan and photographs in figures 8–11. The room order, dimensions, roof, chimney positions, colours and furniture are proposals. The two alterations can be tested independently. Their exact dates are uncertain.
+
+[IN-09 · Stebník plan, fig. 8](https://www.muzeumbardejov.sk/evt_file.php?file=1506#page=228) · [YR-16 · Hall gates and stable](https://www.muzeumbardejov.sk/evt_file.php?file=1506#page=227)
+
 ### [01 · Table](https://zborov-asset-lab.bodikp.chatgpt.site/#objects/01/variants)
 
 The window corner is well supported. The top boards and storage base are plausible alternatives. The underside is hidden in the display. Measure apron height.

@@ -1,5 +1,8 @@
 // Source dates describe observations or publication. All presets are design studies.
+import {regionalEvidence, regionalSources} from './regional.js';
+import {stebnikEvidence, stebnikSources} from './stebnik.js';
 export const sources = {
+  ...regionalSources, ...stebnikSources,
   "BG-01": {
     "ref": "BG-01",
     "label": [
@@ -736,6 +739,7 @@ export const evidence = [
       "YR-07"
     ]
   },
+  ...regionalEvidence, ...stebnikEvidence,
   {
     "id": "01",
     "review": [

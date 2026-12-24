@@ -14,6 +14,8 @@ base = Path(os.environ.get("CYCLES_DIR", "exports/cycles")).resolve()
 dest = base / "plates"
 dest.mkdir(parents=True, exist_ok=True)
 queue = sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
+light_only="--light" in queue or os.getenv("LIGHT_ONLY")=="1"
+queue=[k for k in queue if k!="--light"]
 if not queue:
     queue = json.loads((base / "queue.json").read_text())
 width = int(os.environ.get("WIDTH", "960"))
@@ -22,7 +24,7 @@ samples = int(os.environ.get("SAMPLES", "24"))
 external = os.environ.get("OIDN_LIBRARY")
 builtin = bool(getattr(_cycles, "with_openimagedenoise", False))
 use_external = not builtin and bool(external)
-if not (builtin or use_external):
+if not (builtin or use_external or light_only):
     print("Using raw Cycles. For denoising use a Blender build with Open Image Denoise or set OIDN_LIBRARY.")
 def output_guides(s, name):
     s.view_layers[0].cycles.denoising_store_passes = True
@@ -145,11 +147,91 @@ def geometry(doc, room):
             put(g["material"],m)
         assert not file.read(1)
 
+def sunlight(doc,s):
+    """Indirect and direct diffuse light, uncoupled from the receiver albedo.
+
+    Rays see all original batches. Only the unwrapped receiving faces are
+    duplicated, invisible to illumination rays so that surfaces never double.
+    """
+    name=doc['name']
+    info=doc['daylight']
+    width,height=info['width'],info['height']
+    if not (width and height and info['coverage']>.75):
+        raise ValueError("Incomplete daylight charts: "+name)
+    p=np.fromfile(base/(name+'.receivers'),dtype='<f4').reshape(-1,5)
+    m=bpy.data.meshes.new("Receiver")
+    xyz=np.stack([p[:,0],-p[:,2],p[:,1]],axis=1)
+    # Lift each sample 0.8 mm off the matching source triangle. That avoids
+    # coincident self-shadowing without peeking through thin boards.
+    tri=xyz.reshape(-1,3,3)
+    ns=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0])
+    ns/=(np.linalg.norm(ns,axis=1)[:,None]+1e-20)
+    tri[:]+=.0008*ns[:,None,:]
+    m.from_pydata(xyz.tolist(),[],np.arange(len(p)).reshape(-1,3).tolist())
+    m.update()
+    m.uv_layers.new().data.foreach_set("uv",np.ascontiguousarray(p[:,3:]).ravel())
+    obj=put("Daylight",m)
+    for kind in ("diffuse","glossy","transmission","volume_scatter","shadow"):
+        setattr(obj,"visible_"+kind,False)
+    mat=bpy.data.materials.new("Receiver")
+    mat.use_nodes=True
+    tree=mat.node_tree
+    bsdf=tree.nodes.new("ShaderNodeBsdfDiffuse")
+    bsdf.inputs[0].default_value=(1,1,1,1)
+    tree.links.new(bsdf.outputs[0],tree.nodes.get("Material Output").inputs[0])
+    tex=tree.nodes.new("ShaderNodeTexImage")
+    im=bpy.data.images.new("Radiance",width,height,float_buffer=True)
+    im.colorspace_settings.name="Non-Color"
+    tex.image=im
+    tree.nodes.active=tex
+    m.materials.append(mat)
+    bpy.ops.object.select_all(action='DESELECT')
+    obj.select_set(True)
+    bpy.context.view_layer.objects.active=obj
+    s.cycles.samples=int(os.getenv("BAKE_SAMPLES","12"))
+    s.cycles.use_denoising=False
+    s.cycles.use_adaptive_sampling=False
+    s.render.bake.target='IMAGE_TEXTURES'
+    bpy.ops.object.bake(type='DIFFUSE',pass_filter={'DIRECT','INDIRECT'},margin=1,
+                        margin_type='EXTEND',use_clear=True)
+    raw=np.empty((height,width,4),np.float32)
+    im.pixels.foreach_get(raw.ravel())
+    rgb=raw[:,:,:3]
+    if not np.isfinite(rgb).all() or (rgb>.04).mean()<.02:
+        raise RuntimeError("Invalid bake "+name)
+    print("Light",name,info,"percentiles",np.percentile(rgb,[25,50,75,95,99]),flush=True)
+    # Store sqrt(linear / 4) losslessly. In-memory order starts with V=0.
+    import zlib,struct
+    def chunk(kind,data):
+        return struct.pack(">I",len(data))+kind+data+struct.pack(">I",zlib.crc32(kind+data))
+    # A one-pixel edge-aware filter stays inside the extended chart borders.
+    # Keep hard edges between window light and the surrounding wall.
+    for axis in (0,1):
+        weighted=2*rgb
+        total=2
+        for delta in (-1,1):
+            near=np.roll(rgb,delta,axis=axis)
+            weight=1/(1+np.square((near-rgb)/(.08+.45*rgb)))
+            weighted+=near*weight
+            total=total+weight
+        rgb=weighted/total
+    rows=np.round(np.sqrt(np.clip(rgb,0,4))*127.5).astype('uint8')
+    header=struct.pack(">IIBBBBB",width,height,8,2,0,0,0)
+    body=b"".join(bytes([0])+r.tobytes() for r in rows)
+    out=base/'light'
+    out.mkdir(exist_ok=True)
+    (out/(name+'.png')).write_bytes(bytes.fromhex("89504e470d0a1a0a")+chunk(b'IHDR',header)+
+        chunk(b'IDAT',zlib.compress(body,5))+chunk(b'IEND',b''))
+    (out/(name+'.json')).write_text(json.dumps(dict(**info,name=name,recipe=doc["recipe"],
+        samples=s.cycles.samples,engine="BLENDER_CYCLES",version=bpy.app.version_string)))
+
 def render(name):
     start=time.time()
     doc=json.loads((base/(name+'.json')).read_text())
     house=doc["house"]
     room=doc["shot"] in ("room","hearth")
+    if light_only and (not house or room or not doc.get("daylight")):
+        return
     bpy.ops.wm.read_factory_settings(use_empty=True)
     s=bpy.context.scene
     setup(s,.32 if not room else 1)
@@ -170,7 +252,7 @@ def render(name):
     s.render.filepath=str(dest/(name+".jpg"))
     s.world=bpy.data.worlds.new("Skylight")
     s.world.color=(.63,.74,.93) if house else (.42,.46,.52)
-    if use_external:output_guides(s,name)
+    if use_external and not light_only:output_guides(s,name)
     geometry(doc,room)
     target=world(doc["target"])
     cam=put("Matched view",bpy.data.cameras.new("Lab lens"),world(doc["eye"]),target)
@@ -206,6 +288,12 @@ def render(name):
                 ("Bounce",(2.4,-.8,1.6),64,2.6,cool),
                 ("Rim",(.35,2,1.74),143,1.44,(1,.845,.7))]:
             lamp(key,target+Vector(xyz)*radius,target,strength*radius**2,size*radius,col)
+    if light_only:
+        origin=world(doc["roomCenter"])
+        lamp("Ambient bounce",origin+Vector((0,0,2.06)),origin,58,2.3,(1,.94,.85))
+        sunlight(doc,s)
+        print("Baked",name,round(time.time()-start,1),"seconds",flush=True)
+        return
     bpy.ops.render.render(write_still=not use_external)
     if use_external:denoise(s,name)
     for k in ("groups","table"):

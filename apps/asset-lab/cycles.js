@@ -115,7 +115,7 @@ export function renderShelf(entry, current, openModel, language) {
       $('fullPlate').href=path;
       $('inspectPlate').onclick=()=>{close();openModel(d.recipe)};
       const name=d.shot==='studio'?entry.variants[lang][d.recipe.config.variant]:
-        t('Frička · Table, bench and oven','Frička · Stôl, lavica a pec');
+        label.split(' · ')[0]+' · '+(d.shot==='hearth'?t('Oven','Pec'):t('Furnished room','Zariadená izba'));
       $('plateText').textContent=name+' · '+d.width+' × '+d.height+' · '+d.samples+
         t(' samples',' vzoriek')+(d.denoise?' · OIDN':'')+t(' · Saved preset',' · Uložený variant');
       for(const b of $('platesNav').children)b.setAttribute('aria-pressed',String(b.dataset.name===d.name));

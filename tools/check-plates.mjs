@@ -8,7 +8,7 @@ import { assembly, disposeAsset, studies, walkLayout } from '../assets/household
 import { library } from '../assets/household/recipes.js';
 
 const index=JSON.parse(await readFile('dist/cycles/index.json','utf8'));
-const queue=studies.flatMap(a=>Array.from('ABC',v=>a.id+v)).concat('room','hearth');
+const queue=studies.flatMap(a=>Array.from('ABC',v=>a.id+v)).concat('room','hearth',studies.filter(a=>a.id.startsWith('H')&&a.id!=='H1').map(a=>a.id+'-room'));
 assert.deepEqual(index.map(d=>d.name).sort(),queue.slice().sort());
 const unique=new Set(), sheet=createCanvas(6*218,Math.ceil(queue.length/6)*187);
 const ctx=sheet.getContext('2d');

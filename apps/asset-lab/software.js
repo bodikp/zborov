@@ -161,8 +161,10 @@ export function softwareRenderer(canvas, sun, state) {
       coords = uv?.array,
       index = geo.index?.array;
     const tex = texture(mat.map);
+    const lighting = mat.lightMap && attrs.uv1 ? texture(mat.lightMap) : null;
+    const stride = lighting ? 10 : 8;
     const size = position.count;
-    if (scratch.length < size * 8) scratch = new Float32Array(size * 8);
+    if (scratch.length < size * stride) scratch = new Float32Array(size * stride);
     const a = scratch;
     const instanced = obj.isInstancedMesh,
       num = instanced ? obj.count : 1;
@@ -210,7 +212,7 @@ export function softwareRenderer(canvas, sun, state) {
       draw.triangles += total / 3;
       for (let i = 0; i < size; i++) {
         const j = i * 3,
-          k = i * 8;
+          k = i * stride;
         let x = p[j],
           y = p[j + 1],
           z = p[j + 2];
@@ -224,7 +226,12 @@ export function softwareRenderer(canvas, sun, state) {
         a[k + 1] = py;
         a[k + 2] = d < clipNear ? d - 1 : q;
         const cos = n ? (n[j] * sunX + n[j + 1] * sunY + n[j + 2] * sunZ) * norm : 1;
-        const light = luminous
+        const bake = lighting && attrs.uv1.array[2*i]>=0;
+        if(lighting) {
+          a[k+8]=attrs.uv1.array[2*i];
+          a[k+9]=attrs.uv1.array[2*i+1];
+        }
+        const light = luminous || bake
           ? 1
           : intensity *
             (0.46 + illuminance * (mat.side === T.DoubleSide ? Math.abs(cos) : Math.max(0, cos)));
@@ -250,20 +257,20 @@ export function softwareRenderer(canvas, sun, state) {
         }
       }
       for (let i = 0; i < total; i += 3) {
-        const h = (index ? index[i] : i) * 8,
-          j = (index ? index[i + 1] : i + 1) * 8,
-          k = (index ? index[i + 2] : i + 2) * 8;
+        const h = (index ? index[i] : i) * stride,
+          j = (index ? index[i + 1] : i + 1) * stride,
+          k = (index ? index[i + 2] : i + 2) * stride;
         if (a[h + 2] < 0 || a[j + 2] < 0 || a[k + 2] < 0) {
-          if (a[h + 2] > 0 || a[j + 2] > 0 || a[k + 2] > 0) clip(a, h, j, k, tex, occlusion);
-        } else triangle(a, h, j, k, tex, occlusion);
+          if (a[h + 2] > 0 || a[j + 2] > 0 || a[k + 2] > 0) clip(a, h, j, k, tex, occlusion, lighting, stride);
+        } else triangle(a, h, j, k, tex, occlusion, lighting, stride);
       }
     }
   }
 
   // Clip crossing triangles before the perspective divide. This matters at
   // walking height where an entire road tile can straddle the eye plane.
-  const polygon = new Float32Array(32);
-  function clip(a, h, j, k, tex, shade) {
+  const polygon = new Float32Array(40);
+  function clip(a, h, j, k, tex, shade, lighting, stride) {
     let out = 0;
     for (let edge = 0; edge < 3; edge++) {
       const x = edge === 0 ? h : edge === 1 ? j : k,
@@ -271,7 +278,7 @@ export function softwareRenderer(canvas, sun, state) {
       const ax = a[x + 2],
         by = a[y + 2];
       if (ax > 0) {
-        for (let i = 0; i < 8; i++) polygon[out++] = a[x + i];
+        for (let i = 0; i < stride; i++) polygon[out++] = a[x + i];
       }
       if (ax > 0 === by > 0) continue;
       const d1 = ax > 0 ? 1 / ax : ax + 1,
@@ -284,13 +291,14 @@ export function softwareRenderer(canvas, sun, state) {
         polygon[out++] = half + (px + (py - px) * t) / clipNear;
       }
       polygon[out++] = 1 / clipNear;
-      for (let i = 3; i < 8; i++) polygon[out++] = a[x + i] + (a[y + i] - a[x + i]) * t;
+      for (let i = 3; i < stride; i++) polygon[out++] = a[x + i] + (a[y + i] - a[x + i]) * t;
     }
-    triangle(polygon, 0, 8, 16, tex, shade);
-    if (out === 32) triangle(polygon, 0, 16, 24, tex, shade);
+    triangle(polygon, 0, stride, 2*stride, tex, shade, lighting);
+    if (out === 4*stride) triangle(polygon, 0, 2*stride, 3*stride, tex, shade, lighting);
   }
 
-  function triangle(a, h, j, k, tex, shade) {
+  function triangle(a, h, j, k, tex, shade, lighting) {
+    const bake=lighting && a[h+8]>=0 && a[j+8]>=0 && a[k+8]>=0;
     const za = a[h + 2],
       zb = a[j + 2],
       zc = a[k + 2];
@@ -356,6 +364,19 @@ export function softwareRenderer(canvas, sun, state) {
           cg *= tex.data[to + 1];
           cbv *= tex.data[to + 2];
         }
+        if (bake) {
+          // The DOM image cache is Y-flipped for base maps. Cycles stored
+          // its first row at V=0, so address the light map in reverse.
+          const u=(a[h+8]*za*b0+a[j+8]*zb*b1+a[k+8]*zc*b2)/z;
+          const v=(a[h+9]*za*b0+a[j+9]*zb*b1+a[k+9]*zc*b2)/z;
+          const ww=lighting.width, hh=lighting.height;
+          const px=u*ww-.5, py=(1-v)*hh-.5;
+          const ix=px|0, iy=py|0, dx=px-ix, dy=py-iy;
+          const pos=4*(ix+ww*iy), data=lighting.data;
+          cr*=factor(data,pos,ww,dx,dy);
+          cg*=factor(data,pos+1,ww,dx,dy);
+          cbv*=factor(data,pos+2,ww,dx,dy);
+        }
         if (glass) {
           const back = (1 - glass) * rgba[at + 3] / 255, a = glass + back;
           rgba[at] = (glass * cr + back * rgba[at]) / a;
@@ -365,12 +386,20 @@ export function softwareRenderer(canvas, sun, state) {
           continue;
         }
         depth[offset] = z;
-        rgba[at] = cr * (1 - f) + ca * f;
-        rgba[at + 1] = cg * (1 - f) + cb * f;
-        rgba[at + 2] = cbv * (1 - f) + cc * f;
+        // Interpolate the depth of the farmyard out to the horizon so
+        // that long triangles do not resolve into distinct bands of mist.
+        const fade=!sceneMode && far<Infinity?Math.max(0,Math.min(1,(1/z-near)/(far-near))):f;
+        rgba[at] = cr * (1 - fade) + ca * fade;
+        rgba[at + 1] = cg * (1 - fade) + cb * fade;
+        rgba[at + 2] = cbv * (1 - fade) + cc * fade;
         rgba[at + 3] = 255;
       }
     }
+  }
+  function factor(data,i,w,x,y) {
+    const j=i+4*w;
+    const t=((data[i]*(1-x)+data[i+4]*x)*(1-y)+(data[j]*(1-x)+data[j+4]*x)*y)/255;
+    return Math.sqrt(.118+4.32*t*t);
   }
   const white = new T.Color(0xffffff);
   return api;

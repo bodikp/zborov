@@ -6,9 +6,10 @@ import * as T from 'three';
 import {createCanvas} from '@napi-rs/canvas';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
-import {assembly,defaults,disposeAsset,studies} from '../assets/household/catalog.js';
+import {assembly,defaults,disposeAsset,studies,walkLayout} from '../assets/household/catalog.js';
 import {display,fitDistance} from '../assets/household/display.js';
-import {library} from '../assets/household/recipes.js';
+import {daylightLayout} from '../assets/household/daylight.js';
+import {library,subjects} from '../assets/household/recipes.js';
 import {enableTextures} from '../assets/household/surfaces.js';
 
 enableTextures();
@@ -41,10 +42,20 @@ async function prepare(name,recipe,shot='studio'){
   const camera=new T.PerspectiveCamera(shot==='room'?48:shot==='hearth'?47:26,4/3,.001,400);
   const pos=camera.position;
   if(shot==='room'||shot==='hearth'){
-    const h=a.house, [x,z]=h.placements['01'], [u,w]=h.placements['09'];
+    const h=a.house, [x,z]=h.placements['01']||h.placements['09'], [u,w]=h.placements['09']||[];
     if(shot==='room'){
-      pos.set(x+2.62,h.floor+1.49,z-2.19);
-      target.set(x-.08,h.floor+1.02,z+.42);
+      if(id==='H6'){
+        pos.set(h.room[0],h.floor+1.47,h.room[1]-.28);
+        target.set(x-.04,h.floor+.98,z+.24);
+        camera.fov=54;
+      }else if(['H1','H2'].includes(id)){
+        pos.set(x+2.62,h.floor+1.49,z-2.19);
+        target.set(x-.08,h.floor+1.02,z+.42);
+      }else{
+        pos.set(h.room[0]+(id==='H3'?.68:.6),h.floor+1.52,h.room[1]-.45);
+        target.set(x+(id==='H5'?.85:.06),h.floor+.98,z+(id==='H3'?.2:.32));
+        camera.fov=id==='H5'?59:48;
+      }
     }else{
       pos.set(u-1.72,h.floor+1.46,w+3.03);
       target.set(u-.08,h.floor+1,w+.15);
@@ -55,8 +66,16 @@ async function prepare(name,recipe,shot='studio'){
     pos.copy(target).add(axis);camera.lookAt(target);
     pos.copy(target).addScaledVector(axis,fitDistance(bounds,camera,4/3,1.09));
   }
-  const meta={name,recipe,shot,table:id==='H1'?[a.house.placements['01'][0],a.house.floor,a.house.placements['01'][1]]:undefined,...cameraShot({eye:pos.toArray(),target:target.toArray(),fov:camera.fov,aspect:camera.aspect}),
+  if(shot!=='studio'&&!walkLayout(a).clear(pos.x,pos.z))throw Error('Blocked camera '+name);
+  const anchor=a.house?.placements['01']||a.house?.placements['09'];
+  const meta={name,recipe,shot,table:anchor?[anchor[0],a.house.floor,anchor[1]]:undefined,...cameraShot({eye:pos.toArray(),target:target.toArray(),fov:camera.fov,aspect:camera.aspect}),
     extent:size.toArray(),base:bounds.min.y,house:!!a.house};
+  if(a.house && shot==='studio'){
+    const map=daylightLayout(visual,true);
+    meta.daylight=map.meta;
+    meta.roomCenter=[a.house.room[0],a.house.floor,a.house.room[1]];
+    await writeFile(join(out,name+'.receivers'),map.receivers);
+  }
   const buffers=[], groups=[], meshList=[];
   visual.traverse(o=>{if(o.isMesh)meshList.push(o)});
   for(const {geometry:g,material:m} of meshList){
@@ -80,9 +99,10 @@ for(const {id} of studies)for(const v of [0,1,2]){
   const name=id+forms[v];
   if(!args.length||args.includes(id)||args.includes(name))
     await prepare(name,{version:1,id,config:defaults(id,v)});
-  if(id==='H1'&&v===1)for(const shot of ['room','hearth']){
-    if(!args.length||args.includes(shot))await prepare(shot,{version:1,id,config:defaults(id,1),
-      items:['01','02','09'].map(key=>({id:key,config:defaults(key,1)}))},shot);
+  if(subjects[id]&&v===1)for(const shot of id==='H1'?['room','hearth']:['room']){
+    const key=id==='H1'?shot:id+'-room';
+    if(!args.length||args.includes(key))await prepare(key,{version:1,id,config:defaults(id,1),
+      items:subjects[id].map(item=>({id:item,config:defaults(item,id==='H3'?2:1)}))},shot);
   }
 }
 if(!jobs.length)throw Error('Choose a study number, a form such as 01B, room, hearth, or a saved JSON recipe');

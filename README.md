@@ -12,11 +12,11 @@ Model obce obsahuje 1 718 budov, 244 úsekov ciest a 13 mostov či lávok. Na le
 
 ## Domestic studies · Domy a predmety
 
-[Frička in Cycles](https://zborov-asset-lab.bodikp.chatgpt.site/#houses/H1/cycles-room) · [Three table forms](https://zborov-asset-lab.bodikp.chatgpt.site/#objects/01/variants) · [G1–G4 and rendering instructions / G1–G4 a vizualizácie](docs/household.md)
+[Six houses](https://zborov-asset-lab.bodikp.chatgpt.site/#houses/H4/exterior) · [Stebník walk](https://zborov-asset-lab.bodikp.chatgpt.site/#houses/H6/walk) · [Frička in Cycles](https://zborov-asset-lab.bodikp.chatgpt.site/#houses/H1/cycles-room) · [Three table forms](https://zborov-asset-lab.bodikp.chatgpt.site/#objects/01/variants) · [G1–G4 and rendering instructions / G1–G4 a vizualizácie](docs/household.md)
 
-Three editable houses and twenty objects share the same catalogue, cameras and geometry with the offline Blender renderer. Open **Evidence** for the records and unresolved details. Use **Cycles** to compare a fixed render with the Lab.
+Six editable houses and twenty objects share the same catalogue, cameras and geometry with the offline Blender renderer. Open **Evidence** for the records and unresolved details. All 18 house presets have Cycles daylight in the moving Three.js view. Tap **Cycles · Baked light** to compare with live lighting. **Cycles** opens the fixed views, including furnished rooms.
 
-Tri domy a dvadsať predmetov majú meniteľné rozmery. V nastaveniach prepnite na **SK**. Karta **Pramene** obsahuje odkazy a otvorené otázky. Tlačidlom **Cycles** porovnáte záber s modelom.
+Šesť domov a dvadsať predmetov majú meniteľné rozmery. V nastaveniach prepnite na **SK**. Karta **Pramene** obsahuje odkazy a otvorené otázky. Všetkých 18 variantov domov používa pri otáčaní aj prechádzke osvetlenie z Cycles. Ťuknutím na označenie svetla ho môžete vypnúť. Tlačidlo **Cycles** otvorí samostatné zábery aj so zariadenými izbami.
 
 ## Research
 
@@ -153,7 +153,7 @@ The tests cover catalog IDs, determinism, triangle winding, numeric validity, fo
 GitHub is the source of truth for the app in `apps/asset-lab/` and the models in `assets/`. Use the existing Zborov Asset Lab Site for public hosting. A GitHub push and a Site deployment are separate operations.
 
 1. Check out the desired commit on `main`. Install from the lockfile with `npm ci` and run `npm test`.
-2. Prepare the [Cycles gallery](docs/household.md#reproduction--reprodukcia) with `npm run cycles` or reuse the matching local cache. Run `npm run build -- <full-git-commit-sha>` to include the GitHub revision in `dist/revision.json`. Run `npm run check:plates` before deploying to preserve the gallery.
+2. Prepare the [Cycles gallery](docs/household.md#reproduction--reprodukcia) with `npm run cycles` or reuse the matching local cache. Run `npm run build -- <full-git-commit-sha>` to include the GitHub revision in `dist/revision.json`. Run `npm run check:plates` and `npm run check:daylight` before deploying to preserve the gallery and the baked lighting.
 3. In ChatGPT, deploy that build's `dist/` directory to the existing static Site. Keep its hosting manifest and credentials outside this repository.
 4. Check the deployment result and compare the revision file with the intended Git commit. To revert a deployment, repeat the build using a previous commit.
 

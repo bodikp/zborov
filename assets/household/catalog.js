@@ -1,12 +1,14 @@
 // One serializable generator and three editable starting points per catalogue entry.
 import * as T from 'three';
+import * as regional from './regional.js';
+import * as stebnik from './stebnik.js';
 import * as homes from './homes.js';
 import * as furniture from './furniture.js';
 import * as objects from './objects.js';
 import { kit } from './kit.js';
 import { evidence } from './evidence.js';
 
-const modules = [homes, furniture, objects];
+const modules = [homes, regional, stebnik, furniture, objects];
 const owners = new Map(modules.flatMap(m => Object.keys(m.specs).map(id => [id, m])));
 export const studies = evidence.map(e => ({...e, params: owners.get(e.id).specs[e.id]}));
 export const study = id => {
@@ -61,6 +63,33 @@ export function assembly(id, config, resolve, populated = false) {
       items.push(item);
       const b = new T.Box3().setFromObject(item,true).expandByScalar(.22);
       blockers.push([b.min.x,b.min.z,b.max.x,b.max.z]);
+    }
+    // Tableware uses the finished surface as its support, even after edits.
+    // Each piece remains a separate picking target and catalogue recipe.
+    const table=items.find(o=>o.userData.asset==='01');
+    if(table){
+      const p=table.userData.config;
+      const top=new T.Box3().setFromObject(table,true).max.y;
+      for(const [part,u,v,yaw] of [['15',-.24,-.09,.22],['16',.23,.09,-.47]]){
+        const piece=createAsset(part,resolve(part));
+        // The standalone painted form has a hanging wire. Lay it on
+        // its foot for table service, keeping its rim decoration editable.
+        if(part==='15' && piece.userData.config.variant===1){
+          const dish=piece.getObjectByName('plate');
+          dish.position.set(0,0,0);
+          dish.rotation.set(0,0,0);
+          for(const wire of dish.children.slice())if(wire.name.startsWith('wire mount')) {
+            dish.remove(wire);wire.geometry.dispose();
+          }
+        }
+        piece.rotation.y=yaw;
+        const bottom=new T.Box3().setFromObject(piece,true).min.y;
+        piece.position.set(table.position.x+u*p.length,top-bottom+.0002,table.position.z+v*p.depth);
+        piece.userData.support='01';
+        root.add(piece);
+        piece.updateMatrixWorld(true);
+        items.push(piece);
+      }
     }
   }
   return {root, house, items, blockers};

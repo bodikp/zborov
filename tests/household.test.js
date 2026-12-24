@@ -21,8 +21,8 @@ function fingerprint(o, kind) {
   return hash.digest('hex');
 }
 test('Every entry carries linked evidence, dates and explicit bilingual controls',()=>{
-  assert.equal(studies.length,23);
-  assert.equal(new Set(studies.map(a=>a.id)).size,23);
+  assert.equal(studies.length,26);
+  assert.equal(new Set(studies.map(a=>a.id)).size,26);
   for(const a of studies){
     assert(a.en&&a.sk&&a.sources.length>1);
     for(const key of a.sources) {
@@ -37,7 +37,7 @@ test('Every entry carries linked evidence, dates and explicit bilingual controls
       assert(en&&sk&&typeof unit==='string'&&max>min&&step>0);
   }
 });
-test('69 JSON round trips preserve dimensions, construction, part IDs, grain and compiled mesh bounds',()=>{
+test('78 JSON round trips preserve dimensions, construction, part IDs, grain and compiled mesh bounds',()=>{
   for(const {id} of studies){
     const shapes=new Set();
     for(let v=0;v<3;v++){

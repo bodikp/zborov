@@ -44,6 +44,39 @@ const mid = (a,b) => (a+b)*.5
 const signs = [-1,1]
 function box(k,g,n,m,x,y,z,w,h,d) { return k.box(n,m,[x,y,z],[w,h,d],undefined,g) }
 
+// Suggested dressing for the window recess, independent of the hinged leaf.
+// A gathered linen edge fans out at the bottom. Yarn stripes share the folds
+// of the fabric rather than intersecting them as a second, flat surface.
+function curtains(k,g,w,h,wide) {
+  const rodY=h+.097, rodZ=-.197
+  const end=w/2+.18
+  k.rod('curtain rail','walnut',[-end,rodY,rodZ],[end,rodY,rodZ],.015,g,10)
+  const drape=polygons(k,g)
+  for(const s of signs){
+    const anchor=s*(end-.09)
+    k.rod('rail bracket','iron',[anchor,rodY,-.1],[anchor,rodY,rodZ],.009,g,7)
+    k.cyl('rail finial','oak',[s*end,rodY,rodZ],.023,.027,.041,[0,0,PI/2],g,10)
+    const drop=rodY-.07-k.rand()*.019
+    const phase=k.rand(), waves=wide?5:4
+    function fold(u,v) {
+      const swell=Math.exp(-((v-.38)**2)*18)
+      const t=2*PI*(waves*u+phase+.21*Math.sin(PI*v)*u)
+      const x=s*(w/2+.118+.012*Math.sin(PI*v)-u*(w*.292+.045-.11*swell))
+      const y=rodY-drop*(1-v)+.015*(1-v)*Math.sin(t*.39)+.008*u*u
+      const z=rodZ-(.029+.004*Math.sin(v*7))*Math.cos(t)-.052*(1-v)**2
+      return [x,y,z]
+    }
+    const bands=[0,.028,.038,.059,.093,.114,.125,.21,.32,.415,.54,.67,.79,.91,.964,1]
+    for(let i=0;i<waves*6;i++)for(let j=1;j<bands.length;j++){
+      const l=i/(waves*6),r=(i+1)/(waves*6),a=bands[j-1],b=bands[j]
+      const mat=j===2||j===4||j===6?'redcloth':j===1||j===15?'stripe':'linen'
+      drape.face(mat,fold(l,a),fold(r,a),fold(r,b),fold(l,b),
+        [[l,a*3],[r,a*3],[r,b*3],[l,b*3]])
+    }
+  }
+  drape.finish('gathered linen')
+}
+
 // The local +Z face always looks outwards. Reveal depths remain physical even
 // as the room is resized. Glazing is set inside a real gap between wall pieces.
 function glazing(k,g,w,h,style,tint,flowers) {
@@ -64,6 +97,11 @@ function glazing(k,g,w,h,style,tint,flowers) {
   box(k,g,'drip cap',wide?'trim':'walnut',0,h+.145,.136,w+.38,.045,.16)
   box(k,g,'windowsill','oak',0,-.012,.039,w+.32,.066,.355)
   box(k,g,'sill apron',frame,0,-.096,.126,w+.175,.10,.048)
+  box(k,g,'inner window head',wood,0,h+.029,-.127,w+.167,.081,.057)
+  box(k,g,'sill nose','oak',0,-.022,-.16,w+.275,.052,.064)
+  box(k,g,'sash plate','iron',.004,h*.52,-.029,.04,.126,.01)
+  k.rod('casement lever','brass',[0,h*.53,-.033],[.006,h*.462,-.075],.009,g,8)
+  curtains(k,g,w,h,wide)
   if (wide) {
     for(const side of signs) {
       const x=side*(half*1.5+.135)
@@ -113,9 +151,11 @@ function door(k,g,w,h,gate,tint,leaf) {
       box(k,wing,'door batten','oak',-s*a/2,y,-.042,a-.05,.105,.034)
       box(k,wing,'strap hinge','iron',-s*a*.27,y,.034,a*.54,.052,.018)
       k.cyl('hinge pin','iron',[0,y,.042],.018,.018,.139,undefined,wing,8)
+      for(const t of [.08,.26,.48])k.cyl('forged rivet','steel',[-s*a*t,y,.046],.012,.014,.011,[PI/2,0,0],wing,7)
     }
     k.beam('diagonal door brace','oak',[-s*.077,.27,-.042],[-s*(a-.077),h-.27,-.042],.085,.034,wing)
     k.rod('pull stud','iron',[-s*(a-.135),1.032,.022],[-s*(a-.135),1.032,.059],.014,wing,8)
+    k.box('escutcheon','iron',[-s*(a-.135),1.017,.028],[.071,.071,.014],[0,0,PI/4],wing)
     k.torus('ring pull','iron',[-s*(a-.135),.98,.05],.052,.011,undefined,wing)
   }
 }
@@ -168,7 +208,7 @@ function walls(k,house,top,tint,roof) {
         if(nz)rect(at-side,fixed-approach,at+side,fixed+approach,0)
         else rect(fixed-approach,at-side,fixed+approach,at+side,0)
       }
-      const caps=o.children.filter(part=>/^(lintel|window head|drip cap|glazing bar|glass|casement post)/.test(part.name)||
+      const caps=o.children.filter(part=>/^(lintel|window head|drip cap|glazing bar|glass|casement post|inner window head|curtain|rail bracket|rail finial|gathered linen|sash plate|casement lever)/.test(part.name)||
         (part.name.startsWith('sash rail') && part.position.y>h/2))
       if(caps.length) {
         const parent=k.group('upper '+kind,[center,y,0],undefined,heads)
@@ -193,9 +233,25 @@ function walls(k,house,top,tint,roof) {
         const x=mid(left,right),w=right-left
         if(timber) {
           const coated=j<=wash
-          const mat=coated?'lime':k.rand()>.89?'wood':k.rand()>.72?'walnut':'beam'
+          const mat=coated?'lime':j===1?'walnut':k.rand()>.92?'wood':k.rand()>.72?'walnut':'beam'
           box(k,piece,'hewn course',mat,x,y-.0055,0,w,ht-.011,.209)
           box(k,piece,'chinking',coated?'plaster':'#745f4b',x,hi-.0055,0,w,.011,.175)
+          if(!coated) {
+            // Tapered weather checks on exposed log faces. They stay within
+            // their own course and stop at the sawn edges of the openings.
+            const {face,finish}=polygons(k,piece)
+            const checks=Math.floor(w*.73+k.rand())
+            for(let j=0;j<checks;j++) {
+              const run=Math.min(w*.52,.18+k.rand()*.79)
+              const start=left+(w-run)*k.rand(), yy=y+(k.rand()-.5)*.12
+              const drift=.018*(k.rand()-.5),dy=.002+.006*k.rand()
+              face('#423224',[start,yy,.1054],[start+.39*run,yy-dy,.1054],
+                [start+run,yy+drift,.1054],[start+.28*run,yy+.002,.1054])
+            }
+            // Keep one AABB per cut length so checks on opposite sides of
+            // a jamb can never bridge the aperture during collision tests.
+            finish('timber checks')
+          }
         } else if (plank) {
           const count=Math.ceil(w/.192)
           for(let n=0;n<count;n++) {
@@ -214,7 +270,10 @@ function walls(k,house,top,tint,roof) {
     if(timber && wash<12) {
       // Dovetailed exposed log ends project in alternating courses.
       for(const s of signs) for(let i=1;i<12;i+=2) {
-        box(k,i*row>=1.285?heads:g,'projecting corner notch',i<wash?'plaster':'endgrain',s*(len/2-.067),row*(i+.5),.168,.175,row-.014,.128)
+        const stock=.105+.044*k.rand()
+        const notch=i*row>=1.285?heads:g
+        box(k,notch,'projecting corner notch',i<wash?'plaster':'oak',s*(len/2-.067),row*(i+.5),.1+stock/2,.175,row-.014,stock)
+        if(i>=wash)box(k,notch,'notch end grain',k.rand()>.54?'endgrain':'wood',s*(len/2-.067),row*(i+.5),.10+stock,.165,row-.026,.012)
       }
     }
   }
@@ -251,13 +310,15 @@ const raise=(p,h)=>[p[0],p[1]+h,p[2]]
 const mix=(a,b,t)=>[a[0]*(1-t)+b[0]*t,a[1]*(1-t)+b[1]*t,a[2]*(1-t)+b[2]*t]
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])
 
-function roofer(k,g,cover) {
+export function roofer(k,g,cover) {
   const reeds=cover==='thatch', tiled=cover==='terracotta'
   const thickness=reeds?.29:.128
   const {face,finish}=polygons(k,g)
-  const choices = reeds ? ['thatch','thatch','thatch','#ad915d','#a38652'] :
-    tiled ? ['terracotta','terracotta','#ac5237','#ba664a','#a94f37'] :
-      ['shingle','shingle','#695542','#775f49','#806b57','#635347']
+  const choices = reeds ? ['thatch','thatch','thatch','#a58a5b','#9f8455'] :
+    tiled ? ['terracotta','terracotta','#9a4e34','#ac5c3c','#96462f'] :
+      ['shingle','shingle','#625343','#715e4f','#776456','#62554b']
+  const weathered=reeds?['#917650','#9a7a51','#866f49']:tiled?['#874631','#834331','#9a4e34']:
+    ['#564c41','#574c3d','#605746']
   function plane(a,b,c,d) {
     const wa=distance(a,b), wb=distance(c,d)
     const cross=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2])
@@ -276,12 +337,12 @@ function roofer(k,g,cover) {
     face(reeds?'thatch':'beam',sub,end,b,a)
     if(reeds) {
       // The ends of tightly packed sheaves form the thick, uneven eave.
-      const tufts=Math.ceil(wa/.076)
+      const tufts=Math.ceil(wa/.044)
       const dx=-(b[2]-a[2])/wa,dz=(b[0]-a[0])/wa
       for(let i=0;i<tufts;i++) {
-        const len=.016+.043*k.rand()
+        const len=.016+.062*k.rand()
         const p=mix(a,b,i/tufts),q=mix(a,b,(i+1)/tufts)
-        const tip=t=>[t[0]+dx*len,t[1]-thickness-.009-.039*k.rand(),t[2]+dz*len]
+        const tip=t=>[t[0]+dx*len,t[1]-thickness-.009-.063*k.rand(),t[2]+dz*len]
         const vp=tip(p),vq=tip(q)
         const mat=choices[Math.floor(k.rand()*choices.length)]
         face(mat,p,q,vq,vp,[[0,0],[0,.07],[.4,.07],[.4,0]])
@@ -293,29 +354,46 @@ function roofer(k,g,cover) {
       face('walnut',end,high,c,b)
     if(Math.abs((b[0]-a[0])*(d[0]-a[0])+(b[2]-a[2])*(d[2]-a[2]))<1e-5)
       face('walnut',far,sub,a,d)
+    const phase=k.rand()*PI*2
     for(let j=0;j<n;j++) {
       const [l,r]=row(j/n), [u,v]=row((j+1)/n)
       const count=Math.max(1,Math.round(Math.max(distance(l,r),distance(u,v))/width))
       const tip=!wb&&j===n-1
+      // Break the bond between courses. Keep the first and last pieces
+      // clipped to the hip and the valley, even on the mirrored return.
+      let edge=0
       for(let i=0;i<count;i++) {
-        const left=i/count,right=(i+.988)/count
+        const left=edge
+        edge=i===count-1?1:(i+1-(j%2?.46:0)+(k.rand()-.5)*(tiled?.035:.24))/count
+        const right=edge-.012/count
         const base=raise(mix(l,r,left),0), tail=raise(mix(l,r,right),0)
-        const h=(reeds?.036:tiled?.025:.02)+k.rand()*(reeds?.039:.009)
-        const p=raise(base,h), q=raise(tail,h)
+        const h=(reeds?.036:tiled?.025:.02)+k.rand()*(reeds?.058:.013)
+        const p=raise(base,h), q=raise(tail,h+(k.rand()-.5)*(reeds?.049:.008))
         const y=tip?.012:h*.16
         const r1=raise(mix(u,v,right),y),l1=tip?null:raise(mix(u,v,left),y)
-        const mat=choices[Math.floor(k.rand()*choices.length)]
+        // Correlate darkening across adjacent pieces in drainage streaks.
+        const run=left*wa, wet=.15+.11*Math.sin(1.9*run+phase)+.082*Math.cos(run*7+j*.21)
+        const tones=k.rand()<wet+(j===0?.17:0)?weathered:choices
+        const mat=tones[Math.floor(k.rand()*tones.length)]
         const origin=k.rand(), span=reeds?.72:tiled?1.35:1.4
         const du=pitchLength/n/span, dv=width/span
         face(mat,p,q,r1,l1,[[origin,0],[origin,dv],[origin+du,dv],[origin+du,0]])
         face(reeds?'thatch':tiled?'brick':'walnut',base,tail,q,p)
         // Narrow, half-rounded overlap on pantiles; vertical tied reeds on thatch.
         if(tiled||reeds) {
-          const fraction=tiled?.16:.45
+          const fraction=tiled?.18:.45
           const first=raise(mix(p,q,fraction),tiled?.027:.012)
           const last=tip?r1:raise(mix(l1,r1,fraction),tiled?.027:.011)
           const foot=mix(p,q,fraction*2), top=tip?r1:mix(l1,r1,fraction*2)
-          face(mat,p,first,last,tip?null:l1)
+          if(tiled){
+            // Rounded roll above the adjoining tile. A closed lower end
+            // gives each tile its own broken highlight at the gutter edge.
+            const lip=raise(mix(p,q,fraction*.46),.021)
+            const back=tip?r1:raise(mix(l1,r1,fraction*.46),.021)
+            face(mat,p,lip,back,tip?null:l1)
+            face(mat,lip,first,last,tip?null:back)
+            face('brick',p,lip,first,foot)
+          } else face(mat,p,first,last,tip?null:l1)
           face(mat,first,foot,top,tip?null:last)
         }
       }
@@ -330,6 +408,18 @@ function roofer(k,g,cover) {
   function ridge(a,b) {
     const radius=reeds?.136:tiled?.103:.078
     k.rod('ridge capping',reeds?'straw':tiled?'terracotta':'beam',raise(a,.032),raise(b,.032),radius,g,10)
+    if(tiled) {
+      const count=Math.ceil(distance(a,b)/.39)
+      for(let i=0;i<count;i++) {
+        const p=mix(a,b,i/count),q=mix(a,b,(i+.99)/count)
+        const mat=choices[Math.floor(k.rand()*choices.length)]
+        const arch=(pt,j,r)=>[pt[0],pt[1]+.027+r*Math.sin(j*PI/8),pt[2]+r*Math.cos(j*PI/8)]
+        for(let j=0;j<8;j++){
+          face(mat,arch(p,j,.128),arch(q,j,.111),arch(q,j+1,.111),arch(p,j+1,.128))
+          face('brick',arch(p,j,.128),arch(p,j,.098),arch(p,j+1,.098),arch(p,j+1,.128))
+        }
+      }
+    }
     if(reeds) {
       const count=Math.ceil(distance(a,b)/.79)
       for(let i=1;i<count;i++) {
@@ -424,20 +514,39 @@ function roof(k,g,opts) {
 function foundation(k,a,b,z0,z1,omitBack=false) {
   const g=k.group('stone footing')
   const l=Math.min(a,b),r=Math.max(a,b),cx=mid(a,b),cz=mid(z0,z1)
-  box(k,g,'base course','stone',cx,.119,cz,r-l+.23,.238,z1-z0+.23)
+  box(k,g,'base course','#685f51',cx,.119,cz,r-l+.23,.238,z1-z0+.23)
+  const masonry=polygons(k,g)
   function ashlar(horizontal,side,start,end) {
-    const n=Math.ceil((end-start)/.64)
-    const stride=(end-start)/n
-    for(let i=0;i<n;i++) {
-      const u=start+(i+.5)*stride
+    const outward=Math.sign(side-(horizontal?cz:cx))
+    const pos=(x,y,o)=>horizontal?[x,y,side+outward*o]:[side+outward*o,y,x]
+    const rock=(a,b,lo,hi)=>{
       const shade=['#796e61','#908576','#a69a88','stone','stone','stone'][Math.floor(k.rand()*6)]
-      const w=stride-.013,h=.205+k.rand()*.046
-      box(k,g,'fieldstone',shade,horizontal?u:side,h/2,horizontal?side:u,horizontal?w:.069,h,horizontal?.069:w)
+      const cut=()=>.012+k.rand()*.037, depth=.034+.031*k.rand()
+      const edge=[[a+cut(),lo],[b-cut(),lo],[b,lo+cut()],[b,hi-cut()],
+        [b-cut(),hi],[a+cut(),hi],[a,hi-cut()],[a,lo+cut()]]
+      const face=edge.map(([x,y])=>pos(x,y,depth+.012*k.rand()))
+      const core=edge.map(([x,y])=>pos(x,y,-.009))
+      const center=pos(mid(a,b),mid(lo,hi),depth+.022)
+      for(let j=0;j<8;j++){
+        const i=(j+1)%8
+        masonry.face(shade,face[j],face[i],center)
+        masonry.face(shade,face[i],face[j],core[j],core[i])
+      }
+    }
+    for(let a=start;a<end;){
+      let b=a+.27+.46*k.rand()
+      if(b>end-.28)b=end
+      if(k.rand()>.62){
+        rock(a,b-.009,.002,.109)
+        rock(a,b-.009,.118,.232)
+      }else rock(a,b-.009,.002,.218+.021*k.rand())
+      a=b
     }
   }
   if(!omitBack) ashlar(true,z0-.112,l,r)
   ashlar(true,z1+.112,l,r)
   for(const s of [l-.112,r+.112])ashlar(false,s,z0,z1)
+  masonry.finish('fieldstone')
 }
 function floor(k,a,b,z0,z1,type) {
   const g=k.group('floor · '+type)
@@ -455,6 +564,44 @@ function step(k,x,z,w) {
   box(k,g,'lower tread','stone',x,.078,z+.43,w+.44,.156,.37)
   box(k,g,'upper tread','stone',x,.147,z+.2,w+.29,.294,.305)
 }
+
+// These fittings are reconstruction options. Leave the heating socket,
+// walking envelope and editable furnishings independent of their geometry.
+function pegs(k,x,z,tint) {
+  const g=k.group('wall pegs',[x,Y+1.75,z])
+  box(k,g,'peg rail','oak',0,0,0,1.33,.109,.042)
+  box(k,g,'narrow shelf','pine',0,.071,.066,1.39,.047,.197)
+  box(k,g,'shelf lip',tint,0,.1,.159,1.41,.048,.016)
+  for(const s of signs) {
+    k.beam('shelf bracket','oak',[s*.61,-.124,-.012],[s*.61,.052,.124],.037,.042,g)
+    k.cyl('rail screw','iron',[s*.556,0,.025],.01,.011,.011,[PI/2,0,0],g,7)
+  }
+  for(let i=-2;i<=2;i++) {
+    k.rod('coat peg','walnut',[i*.213,-.012,.013],[i*.213,.018,.126],.013,g,8)
+    k.cyl('peg stop','oak',[i*.213,.018,.121],.021,.018,.023,[PI/2,0,0],g,10)
+  }
+}
+
+// Layered billet ends in the shelter of the eaves. Offset courses by half
+// a diameter so the stack rests on the two neighbouring logs below.
+function woodStore(k,x,z,long) {
+  const g=k.group('drying stack',[x,0,z])
+  const n=long?12:9, pitch=.144, rows=long?7:5
+  for(const s of signs) {
+    box(k,g,'stack runner','beam',0,.057,s*.17,pitch*n+.16,.114,.082)
+    box(k,g,'stack stay','walnut',s*(n*pitch*.5+.019),.057*rows,.17,.065,.114*rows,.075)
+  }
+  for(let j=0;j<rows;j++) for(let i=0;i<n-j;i++){
+    if(j===rows-1 && i>1 && k.rand()<.32)continue
+    const u=(i-(n-j-1)/2)*pitch
+    const h=.184+j*.121, r=.067+k.rand()*.008
+    const length=.48+k.rand()*.108
+    const rot=[PI/2,k.rand()*PI,0]
+    k.cyl('billet bark',k.rand()>.45?'beam':'walnut',[u,h,length*.5-.242],r,r+.004,length,rot,g,8)
+    k.cyl('split face',k.rand()>.53?'endgrain':'pine',[u,h,length-.242],r-.011,r-.009,.006,rot,g,8)
+  }
+}
+
 function stack(k,roof,x,z,top,cap,brick) {
   const g=k.group('flue and chimney',[x,0,z],undefined,roof)
   const base=Y+top-.25
@@ -542,6 +689,8 @@ function logFarm(p,k,house,g,isL) {
   const row=top/12, base=row*Math.round(.846/row)
   const head=base+row*Math.round(.94/row)
   const winX=start+sign*1.61
+  woodStore(k,mid(winX,split),front+.377,isL)
+  pegs(k,winX,back+.138,tint)
   function skin(x0,x1,z0,z1,lo,hi){
     if(hi-lo<.001) return
     box(k,lo>=1.285?g:layer,'limewash','lime',mid(x0,x1),Y+mid(lo,hi),mid(z0,z1),
@@ -571,7 +720,7 @@ function logFarm(p,k,house,g,isL) {
     wall('front',front,elbow,end+thin,[[bayX,1.32,'door']])
     step(k,bayX,front,1.32)
     const tableX=start+1.65, tableZ=front-2.12
-    const benchZ=front-.46
+    const benchZ=front-.55 // Keep the tallest back in front of the curtain folds.
     const ovenX=split-1.12, ovenZ=back+.742
     house.placements={'01':[tableX,tableZ,0],'02':[tableX,benchZ,PI],'09':[ovenX,ovenZ,0]}
     k.assert(tableX-1.03>left && benchZ+.25<fore && tableZ-.45>rear,'Dining group outside room')
@@ -584,6 +733,12 @@ function logFarm(p,k,house,g,isL) {
     k.cyl('flared smoke hood','plaster',[0,2.13,-.13],.276,.53,.33,[0,PI/4,0],flue,4)
     box(k,flue,'wattle smoke throat','plaster',0,mid(2.295,top+.28),-.13,.39,top+.28-2.295,.39)
   } else {
+    // Mirror the corner around the centre of the courtyard, leaving the
+    // drawer, seat and approach to the living room facing the same way.
+    const tableX=start+sign*1.65,tableZ=front-2.12,benchZ=front-.55
+    house.placements={'01':[tableX,tableZ,0],'02':[tableX,benchZ,PI]}
+    k.assert((tableX-left)*sign>1.03 && (right-tableX)*sign>1.03 &&
+      benchZ+.25<fore && benchZ-.64>tableZ+.76 && tableZ-.45>rear,'Dining group clearance')
     const tail=front+arm
     const working=arm*.47
     foundation(k,elbow,end,front,tail,true)
@@ -601,6 +756,12 @@ function logFarm(p,k,house,g,isL) {
         k.beam('knee brace','oak',[x,Y+top-.86,q],[x-s*.61,Y+top-.2,q],.11,.14,main)
       }
       box(k,main,'barn tie','oak',bayX,Y+top-.205,q,depth-.17,.14,.16)
+    }
+    // Bracket the open cart entrance, above both swept clearances.
+    for(const s of signs){
+      const x=bayX+s*(p.gate/2+.101)
+      k.beam('cart bay brace','beam',[x,Y+2.01,tail+.124],[x+s*.58,Y+2.67,tail+.124],.094,.106,main)
+      box(k,main,'cart jamb foot','stone',x,Y+.13,tail+.112,.186,.26,.187)
     }
     const a=front+thin,b=tail-thin
     wall(ownFace,elbow,a,b,[[front+arm*.30,1.94,'gate']],'shed')
@@ -641,6 +802,7 @@ function veranda(k,g,X,z,depth,top,tint) {
   box(k,g,'porch ledger','beam',mid(x0,x1),y+lift-.18,z+.17,max-min+.22,.118,.126)
   box(k,g,'porch header',tint,mid(x0,x1),header-.099,outer-.104,max-min+.20,.181,.19)
   box(k,g,'painted fascia','cream',mid(x0,x1),header+.027,outer+.202,max-min+.37,.18,.033)
+  box(k,g,'fascia edge',tint,mid(x0,x1),header-.038,outer+.22,max-min+.39,.034,.022)
   const count=Math.ceil((max-min)/.68)
   for(let i=0;i<=count;i++) {
     const x=min+(max-min)*i/count
@@ -651,6 +813,8 @@ function veranda(k,g,X,z,depth,top,tint) {
     box(k,posts,'veranda post',tint,x,mid(Y,header-.19),postZ,.144,header-.19-Y,.144)
     box(k,posts,'post shoe','stone',x,Y+.12,postZ,.216,.24,.219)
     for(const j of [.31,1.04,header-Y-.34]) box(k,posts,'carved post ring','cream',x,Y+j,postZ,.178,.067,.178)
+    box(k,posts,'porch capital','whitewood',x,header-.234,postZ,.216,.108,.204)
+    for(const s of signs)box(k,posts,'panel moulding','cream',x+s*.053,mid(Y+1.07,header-.369),postZ+.076,.012,header-1.445-Y,.014)
     const inside=i===1||i===2
     for(const s of signs) if(x+s*.76>=min&&x+s*.76<=max) {
       k.beam('veranda brace',tint,[x+s*.055,header-.81,postZ],[x+s*.66,header-.165,postZ],.092,.099,posts)
@@ -662,6 +826,7 @@ function veranda(k,g,X,z,depth,top,tint) {
       const inward=Math.sign(other-x)
       const balusters=Math.round(span/.195)
       for(const jy of [.142,.814]) box(k,posts,'veranda rail',tint,mid(x,other),Y+jy,postZ,span,.086,.112)
+      k.box('rail cap','oak',[mid(x,other),Y+.873,postZ],[span,.047,.149],undefined,posts,.012)
       for(let j=0;j<balusters;j++){
         const bx=x+inward*(.075+span*(j+.5)/balusters)
         box(k,posts,'picket','whitewood',bx,Y+.478,postZ,.104,.587,.029)
@@ -694,6 +859,13 @@ function masonry(p,k,house,g) {
   floor(k,partition,pantry,back,front,p.variant===2?'terracotta':'pine')
   floor(k,pantry,farm,back,front,'pine')
   floor(k,farm,end,back,front,'dirt')
+  pegs(k,mid(start,partition)+side*1.257,back+.121,tint)
+  if(p.variant===2){
+    const tiles=k.group('quarry tile joints',[entrance,Y+.0004,0])
+    const n=Math.round(p.kitchen/.245),m=Math.round(depth/.245)
+    for(let j=1;j<n;j++)box(k,tiles,'floor bed joint','#907761',(j/n-.5)*p.kitchen,0,0,.007,.001,depth)
+    for(let j=1;j<m;j++)box(k,tiles,'floor cross joint','#907761',0,.0002,(j/m-.5)*depth,p.kitchen,.001,.007)
+  }
   for(const [a,b] of [[start,partition],[partition,pantry],[pantry,farm],[farm,end]]) rect(a,back,b,front)
   wall(outer,start,back+halfWall,front-halfWall,[[-1.13,.89,'window'],[1.13,.89,'window']],'brick')
   wall('front',front,start-side*halfWall,farm,[
@@ -713,6 +885,11 @@ function masonry(p,k,house,g) {
       box(k,k.root,'stucco pilaster','plaster',at,Y+top/2,s*(front+.117),.18,top,.059)
       box(k,k.root,'pilaster plinth','stone',at,Y+.112,s*(front+.142),.23,.224,.084)
     }
+  }
+  for(const [a,b] of [[start,partition],[partition,pantry],[pantry,farm]]) {
+    box(k,k.root,'kitchen skirting','oak',mid(a,b),Y+.062,back+.119,Math.abs(b-a)-.209,.124,.031)
+    box(k,g,'ceiling fillet','whitewood',mid(a,b),Y+top-.039,back+.141,Math.abs(b-a)-.209,.078,.092)
+    box(k,g,'ceiling fillet','whitewood',mid(a,b),Y+top-.039,front-.141,Math.abs(b-a)-.209,.078,.092)
   }
   veranda(k,g,[start,partition,pantry,farm],front,p.porch,top,tint)
   step(k,x,front,1.41)

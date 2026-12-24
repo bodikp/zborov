@@ -132,3 +132,23 @@
   #inspectPlate { margin-left:0 }
   .craft .title { display:none }
 }
+
+#lightStatus {
+  pointer-events: auto; margin-top: 9px; min-height: 29px; padding: 4px 11px;
+  font-size: 11.5px; font-weight: 640; background: #fcfcf4f0; color: #375342;
+  border: 1px solid #304d3633; border-radius: 18px; letter-spacing: .1px;
+}
+#lightStatus[aria-pressed=true] { background: #244e3f; color:#fff }
+#lightStatus[aria-pressed=true]::before {
+  content:''; display:inline-block; width:8px; height:8px; border-radius:50%;
+  background:#f3d585; margin-right:7px;
+}
+#lightStatus:disabled { opacity:.9; cursor:default }
+#lightNote { font-size:12px; line-height:1.42 }
+.craft.free .title { background:#fffef1e8; border-radius:12px }
+
+#stage.farmyard { background:linear-gradient(#c1d5dc,#dde4df 8%,#dde4df) }
+.farmyard .title { background: #fffef2ea; border:1px solid #fff9; border-radius:12px }
+.farmyard #instructions { color:white; text-shadow:0 1px 4px #233022,0 0 7px #15190c }
+#yardMode { margin:8px 0 }
+.studyActions { flex-wrap:wrap }

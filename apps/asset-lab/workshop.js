@@ -2,21 +2,24 @@ import * as T from 'three';
 import { $, pairs, segments, toast } from './ui.js';
 import { studies, study, defaults, assembly, disposeAsset, walkLayout } from './assets/household/catalog.js';
 import { sources } from './assets/household/evidence.js';
+import { contacts } from './assets/household/contacts.js';
+import { yard } from './assets/household/yard.js';
 import { display, fitDistance } from './assets/household/display.js';
-import { library } from './assets/household/recipes.js';
+import { presetKey,requestDaylight } from './assets/household/lighting.js';
+import { library, subjects } from './assets/household/recipes.js';
 import { renderShelf } from './cycles.js';
 import { softwareRenderer } from './software.js';
 
 const comparison = ['variants','Compare'];
 export const collections = [
-  {id:'houses',label:'Houses',type:'House',entries:studies.slice(0,3),
+  {id:'houses',label:'Houses',type:'House',entries:studies.filter(a=>subjects[a.id]),
     views:[['exterior','Exterior'],['plan','Plan'],['walk','Walk'],comparison]},
-  {id:'objects',label:'Objects',type:'Object',entries:studies.slice(3),
+  {id:'objects',label:'Objects',type:'Object',entries:studies.filter(a=>!subjects[a.id]),
     views:[['model','Model'],['detail','Detail'],comparison]},
 ];
 const saved=library(()=>localStorage), first=id=>id.startsWith('H')?'houses':'objects';
 const abc='ABC', vec=(...v)=>new T.Vector3(...v);
-let lang=0, panel='shape', origin=null;
+let surroundings=true, baked=true, lang=0, panel='shape', origin=null;
 const t=(en,sk)=>lang?sk:en;
 
 export function deepLink(id,token) {
@@ -41,13 +44,70 @@ export function workshop({entry,scene,camera,nav,renderer,sun,state,select,chang
   },()=>lang);
   const hasItems=()=>saved.populated(id);
   const recipe=()=>saved.recipe(id,view==='variants');
-  const clean=q=>{disposeAsset(q.visual);disposeAsset(q.root)};
+  const indicator=$('lightStatus');
+  function status(){
+    if(!house || disposed || !poses.length)return;
+    const all=poses.map(q=>q.light),ready=all.filter(s=>s==='baked').length;
+    const pending=all.includes('loading');
+    const active=ready>0 && !pending;
+    indicator.hidden=false;
+    indicator.disabled=view==='plan'||all.every(s=>s==='edited');
+    indicator.setAttribute('aria-pressed',String(active));
+    indicator.title=t('Switch between baked Cycles daylight and live lighting','Prepnúť medzi svetlom z Cycles a živým osvetlením');
+    indicator.textContent=view==='plan'?t('Plan · Live light','Pôdorys · Živé svetlo'):
+      pending?t('Loading Cycles light…','Načítava sa svetlo…'):
+      active?'Cycles · '+t('Baked light','Vypočítané svetlo')+(ready!==all.length?' '+ready+'/'+all.length:''):
+      all.includes('edited')?t('Edited · Live light','Upravené · Živé svetlo'):t('Live light','Živé svetlo');
+    const note=$('lightNote');
+    if(note)note.textContent=view==='plan'?t('Roof removed. Return to Exterior or Walk for the daylight bake.',
+      'Strecha je odkrytá. Svetlo z Cycles vidno zvonka alebo pri prechádzke.'):
+      all.includes('edited')?t('Edited forms use live lighting. Reset the edited preset to restore its Cycles light.',
+      'Upravené tvary používajú živé svetlo. Obnovte variant pre svetlo z Cycles.'):
+      all.some(k=>k==='missing'||k==='stale')?t('No matching light map loaded. Live lighting is active.',
+        'Mapa svetla nie je dostupná. Zapnuté je živé osvetlenie.'):
+      t('Cycles lights the preset shell. Furniture and small details respond to live light. Tap the light label to compare.',
+        'Svetlo domu je vypočítané v Cycles. Nábytok a drobné detaily sa osvetľujú naživo. Ťuknutím na označenie porovnáte svetlo.');
+  }
+  function light(q,p){
+    const key=presetKey(id,p);
+    q.light=!key?'edited':!baked||view==='plan'?'live':'loading';
+    if(q.light==='loading')q.cancel=requestDaylight(q.visual,key,state=>{
+      q.light=state;
+      if(disposed||!poses.includes(q))return;
+      status();
+      change(false);
+    });
+  }
+  if(house)indicator.onclick=()=>{
+    baked=!baked;
+    poses.forEach(q=>{
+      q.cancel?.();
+      q.cancel=null;
+      light(q,q.root.userData.config);
+    });
+    status();
+    change(false);
+  };
+  const outside=()=>house && surroundings && (view==='exterior'||view==='walk');
+  const clean=q=>{
+    q.cancel?.();
+    q.yard?.traverse(o=>{if(o.isMesh){o.material.map?.dispose();o.material.dispose()}});
+    disposeAsset(q.visual);disposeAsset(q.root);
+  };
   function make(p){
     const a=assembly(id,p,saved.get,hasItems()&&view!=='variants');
     const visual=display(a,view==='plan');
-    return {...a,visual,bounds:new T.Box3().setFromObject(visual,true)};
+    const pose={...a,visual,bounds:new T.Box3().setFromObject(visual,true)};
+    if(a.items.length)visual.add(contacts(a.items));
+    if(outside()){
+      pose.yard=yard(id,a.house,pose.bounds,cpu);
+      visual.add(pose.yard);
+    }
+    if(house)light(pose,p);
+    return pose;
   }
   function build(rebuildAll=true) {
+    $('stage').classList.toggle('farmyard',outside());
     const p=config(), compare=view==='variants';
     const next=compare?[0,1,2]:[p.variant];
     const results=next.map(i=>!rebuildAll&&compare&&i!==p.variant?poses[i]:make(saved.get(id,i)));
@@ -68,6 +128,7 @@ export function workshop({entry,scene,camera,nav,renderer,sun,state,select,chang
       if(!layout.clear(camera.position.x,camera.position.z))walk();
       else nav.set('walk',layout);
     }
+    status();
     strip.hidden=!compare;
     strip.replaceChildren();
     if(compare)for(let i=0;i<3;i++){
@@ -162,8 +223,19 @@ export function workshop({entry,scene,camera,nav,renderer,sun,state,select,chang
       part(settings,'div','','segments').id='studyForm';
       segments('studyForm',[...abc].map((k,j)=>[String(j),k]),String(i),j=>choose(+j));
       part(settings,'p',entry.variants[lang][i],'studyName');
-      if(house&&id!=='H2'&&view!=='variants'){
-        const include=id==='H1'?t('Table, bench & oven','Stôl, lavica a pec'):t('Oven & range','Pec a sporák');
+      if(house){
+        part(settings,'p','','hint').id='lightNote';
+        status();
+      }
+      if(house && (view==='exterior'||view==='walk')){
+        const row=part(settings,'div','','segments');
+        row.id='yardMode';
+        segments(row.id,[['1',t('Farmyard','Dvor')],['0',t('Studio','Štúdio')]],String(+surroundings),k=>{
+          surroundings=k==='1';refresh(false);
+        });
+      }
+      if(subjects[id]&&view!=='variants'){
+        const include=t('Furnished','Zariadený');
         const row=part(settings,'div','','segments');row.id='population';
         segments('population',[['0',t('Empty','Prázdny')],['1',include]],String(+hasItems()),k=>{
           saved.populate(id,k==='1');
@@ -185,12 +257,12 @@ export function workshop({entry,scene,camera,nav,renderer,sun,state,select,chang
           control(row,t(en,sk),()=>{walk(key);closePanel()});
       }
       if(!house){
-        const back=origin&&((origin.id==='H1'?['01','02','09']:['09','10']).includes(id))?origin:null;
+        const back=origin&&subjects[origin.id]?.includes(id)?origin:null;
         const parent=back?.id??(['01','02','09'].includes(id)?'H1':id==='10'?'H3':null);
         if(parent){
           const heating=parent==='H3';
-          control(settings,(back?'← ':'')+t(heating?'Podhradie · uses C':'View in Frička',
-            heating?'Podhradie · používa C':'Zobraziť vo Fričke'),
+          const village=study(parent)[lang?'sk':'en'].split(' · ')[0];
+          control(settings,(back?'← ':'')+village+(heating?t(' · uses C',' · používa C'):''),
             ()=>goBack(parent,back?.view||'plan'),'returnStudy');
         }
       }
@@ -252,7 +324,7 @@ export function workshop({entry,scene,camera,nav,renderer,sun,state,select,chang
   function walk(place='room'){
     const h=primary.house, [x,z]=h[place];
     const to=place==='entry'?h.inside:place==='inside'?h.room:
-      id==='H1'?h.placements['01'].slice(0,2):id==='H3'?h.placements['09'].slice(0,2):[x, z-2];
+      (h.placements['01']||h.placements['09']||[x,z-2]).slice(0,2);
     camera.position.set(x,h.floor+1.57,z);
     orbit.target.set(to[0],h.floor+(place==='room'?.88:1.33),to[1]);
     camera.lookAt(orbit.target);
@@ -286,14 +358,25 @@ export function workshop({entry,scene,camera,nav,renderer,sun,state,select,chang
   function setup(next){
     view=next;
     const kind=view==='plan'?'plan':view==='variants'?'variants':'single';
-    if(kind!==mode){build();mode=kind}
+    const firstWalk=view==='walk'&&subjects[id]&&!saved.visited(id);
+    if(firstWalk)saved.populate(id,true);
+    if(kind!==mode||firstWalk){build();mode=kind}
+    status();
     controls();
     $('instructions').textContent=view==='walk'?t('Drag to look · Walk with WASD or joystick','Ťahaním sa rozhliadnite · Pohyb pomocou WASD alebo páčky'):
       view==='variants'?t('Same scale · Drag to turn all three','Rovnaká mierka · Ťahaním otočíte všetky tri'):
       t('Drag to orbit · Pinch or scroll to zoom','Ťahaním otáčajte · Priblížte dvoma prstami alebo kolieskom');
   }
   function draw(){
-    if(view!=='variants'){renderer.render(scene,camera);return}
+    if(view!=='variants'){
+      if(outside()){
+        // Fade just the distant field beyond the house into a pale sky.
+        const distance=camera.position.distanceTo(bounds.getCenter(vec()));
+        scene.fog=new T.Fog(0xdde4df,distance+5,distance+32);
+      }
+      try{renderer.render(scene,camera)}finally{scene.fog=null}
+      return;
+    }
     const stack=camera.aspect<.87;
     strip.classList.toggle('stack',stack);
     const canvas=renderer.domElement, W=cpu?canvas.width:canvas.clientWidth, H=cpu?canvas.height:canvas.clientHeight;
@@ -339,6 +422,9 @@ export function workshop({entry,scene,camera,nav,renderer,sun,state,select,chang
   function dispose(){
     disposed=true;
     shelf.dispose();
+    $('stage').classList.remove('farmyard');
+    indicator.hidden=true;
+    indicator.onclick=null;
     if(edit)cancelAnimationFrame(edit);
     orbit.zoomToCursor=true;
     poses.forEach(clean);
@@ -350,6 +436,8 @@ export function workshop({entry,scene,camera,nav,renderer,sun,state,select,chang
     get bounds(){return bounds},
     get radius(){return bounds?.getSize(vec()).length()||1},
     get walking(){return view==='walk'},
+    get grounded(){return outside()},
+    get house(){return house},
     get filename(){return 'zborov-'+id+'-'+abc[config().variant]}
   };
 }

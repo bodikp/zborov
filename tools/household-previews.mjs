@@ -35,14 +35,14 @@ function draw(type,id,variant,w,h,plan){
  renderer.render(scene,camera);
  return canvas;
 }
-export async function previews(target='dist',review=false,modules=['homes','furniture','objects']){
+export async function previews(target='dist',review=false,modules=['homes','regional','stebnik','furniture','objects']){
  enableTextures();
  await mkdir(target,{recursive:true});
  const cell=review?370:148, height=review?260:132;
  for(const file of modules){
    const type=await import('../assets/household/'+file+'.js');
    const ids=Object.keys(type.specs).sort();
-   const cols=file==='homes'?4:3;
+   const cols=ids[0]?.startsWith('H')?4:3;
    const sheet=createCanvas(cell*cols,(height+26)*ids.length),ctx=sheet.getContext('2d');
    ctx.fillStyle='#f5f5ef';ctx.fillRect(0,0,sheet.width,sheet.height);
    for(const [i,id] of ids.entries()){

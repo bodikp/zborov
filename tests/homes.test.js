@@ -81,7 +81,8 @@ test('H1 can grow the stable without stretching windows, logs or room furniture'
     }
     const boxes=items.map(bounds)
     for(let i=0;i<items.length;i++) {
-      close(boxes[i].min.y,house.floor)
+      const surface=items[i].userData.support==='01'?boxes[items.findIndex(o=>o.userData.asset==='01')].max.y+.0002:house.floor;
+      close(boxes[i].min.y,surface)
       for(const other of boxes.slice(i+1))assert(!boxes[i].intersectsBox(other))
     }
     const openings=meshes(root,o=>o.material.name==='glass')
