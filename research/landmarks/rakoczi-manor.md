@@ -1,5 +1,7 @@
 # Rákociho kaštieľ beside St Sophia’s
 
+**English** · [Slovenčina](../sk/landmarks/rakoczi-manor.md)
+
 [Research](../README.md) · [Churches and manors](README.md) · [Photograph catalogue](../village/images.md) · [Proposed reconstruction dates](../methods/periods.md)
 
 **What could someone have seen around 1950?** The manor was already a ruin. Its walls were still prominent in a photograph captioned 1944. The village dates clearance to the 1950s, while Petr Švanda places removal of the last walls and partly collapsed cellars in the early 1960s. Both accounts allow a childhood memory of the ruins. Neither fixes the height of the walls in 1955.
@@ -45,6 +47,9 @@ In the early 1940s the village council sought permission to dismantle the manor 
 
 Begin without showing the photographs. Ask the witness to describe a route and what stood along it. Then show R13 and R14 separately. Keep childhood observations distinct from stories heard later.
 
-- *Keď ste ako deti prechádzali cez Kamenec pri kostole svätej Žofie, čo ste videli na druhom brehu?*
-- *Čomu ste vtedy hovorili kaštieľ alebo kúria? Vedeli by ste to ukázať na fotke?*
-- *Ako vysoko siahali múry, ak tam ešte nejaké boli? Čo si pamätáte z obdobia pred stavbou nákupného strediska?*
+- When you crossed the Kamenec by St. Sophia’s Church as children, what could you see on the other bank?  
+  *Keď ste ako deti prechádzali cez Kamenec pri kostole svätej Žofie, čo ste videli na druhom brehu?*
+- What did you call the kaštieľ or kúria back then? Could you point it out in a photo?  
+  *Čomu ste vtedy hovorili kaštieľ alebo kúria? Vedeli by ste to ukázať na fotke?*
+- How high were the walls, if any were still standing? What do you remember from before the shopping centre was built?  
+  *Ako vysoko siahali múry, ak tam ešte nejaké boli? Čo si pamätáte z obdobia pred stavbou nákupného strediska?*

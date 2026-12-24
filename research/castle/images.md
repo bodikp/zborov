@@ -1,5 +1,7 @@
 # Makovica plans and images
 
+**English** · [Slovenčina](../sk/castle/images.md)
+
 [Research index](../README.md)
 
 [Castle sources](README.md) · [Parent gallery](README.md#plans-and-views) · [Field visits](README.md#field-photographs) · [Videos](README.md#videos)

@@ -1,5 +1,7 @@
 # Makovica · Zborovský hrad
 
+**English** · [Slovenčina](../sk/castle/README.md)
+
 [Research index](../README.md)
 
 [Plans and photographs](images.md) · [Field photographs](#field-photographs) · [Videos](#videos) · [Village landmarks](../landmarks/README.md)

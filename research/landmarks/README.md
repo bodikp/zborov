@@ -1,5 +1,7 @@
 # Churches and manors
 
+**English** · [Slovenčina](../sk/landmarks/README.md)
+
 [Research index](../README.md)
 
 For dated photographs go to [St. Sophia’s and the Rákóczi estate](../village/images.md#rakoczi-estate-and-st-sophia). Compare the altar and organ views from 1905 (R02–03) with the interior damage in 1918 (R07). The [hilltop castle](../castle/README.md) and the village manors are distinct sites.

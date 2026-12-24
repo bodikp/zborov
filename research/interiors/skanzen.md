@@ -1,5 +1,7 @@
 # A walk through the skanzen
 
+**English** · [Slovenčina](../sk/interiors/skanzen.md)
+
 [Home interiors](README.md) · [Evidence from 1900 to 1960](1900-1960.md) · [House exteriors](house-views.md) · [Svidník and other tours](tours.md)
 
 The **Múzeum ľudovej architektúry** in Bardejovské Kúpele brings houses from several villages together. Pick one house at a time. The dates in the photo tables are the dates of the photographs. The museum opened in 1965 and the furniture reflects later exhibition choices.

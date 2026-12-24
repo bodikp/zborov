@@ -4,7 +4,9 @@
 
 ## Research
 
-[Browse the source index](research/README.md) for historical images, house plans, maps, videos and technical references. Start with [homes around 1955](research/interiors/README.md) or [Makovica Castle](research/castle/README.md).
+[Prehľad prameňov v slovenčine](research/sk/README.md) obsahuje dobové fotografie, pôdorysy, mapy, videá a technické podklady. Začnite [bývaním okolo roku 1955](research/sk/interiors/README.md) alebo [hradom Makovica](research/sk/castle/README.md).
+
+[Browse the source index in English](research/README.md) for historical images, house plans, maps, videos and technical references. Start with [homes around 1955](research/interiors/README.md) or [Makovica Castle](research/castle/README.md).
 
 ## Run the lab
 

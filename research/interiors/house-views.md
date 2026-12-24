@@ -1,5 +1,7 @@
 # Exteriors at Bardejovské Kúpele
 
+**English** · [Slovenčina](../sk/interiors/house-views.md)
+
 [Photo guide and building dates](skanzen.md) · [Other tours](tours.md) · [Home interiors](README.md)
 
 Use these photographs to match the positions of windows and doors to the [interior photographs](skanzen.md#frička). The buildings now sit in a museum park. Use period maps or photographs for the original plot, fences, orientation and neighbours.

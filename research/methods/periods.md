@@ -1,5 +1,7 @@
 # Proposed dates for Zborov
 
+**English** · [Slovenčina](../sk/methods/periods.md)
+
 [Research index](../README.md) · [Reconstruction methods](README.md) · [Village evidence by year](../interiors/1900-1960.md)
 
 Use **1910 and 1955** for the first village comparison. Reserve **April 1684** for the inhabited castle and its surroundings. Use **2026** for the modern comparison. These are proposed views. The evidence retains its own dates, including the years between them.

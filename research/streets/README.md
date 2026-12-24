@@ -1,5 +1,7 @@
 # Street views and building footprints
 
+**English** · [Slovenčina](../sk/streets/README.md)
+
 [Research index](../README.md)
 
 [Historical maps](../maps/README.md) · [Panoramas](#panoramas) · [Map features](#map-features)

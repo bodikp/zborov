@@ -1,5 +1,7 @@
 # Village history
 
+**English** · [Slovenčina](../sk/village/README.md)
+
 [Research index](../README.md)
 
 [Browse the image register](images.md) for streets, manors, wartime damage and the changes between 1944 and 1960. The [landmarks](../landmarks/README.md) have a separate register of drawings and interior details. For domestic rooms, start with [homes around 1955](../interiors/README.md).

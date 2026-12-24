@@ -1,5 +1,7 @@
 # Zborov photographs and postcards
 
+**English** · [Slovenčina](../sk/village/images.md)
+
 [Research index](../README.md)
 
 [Village history](README.md) · [Church and manor sources](../landmarks/README.md) · [Homes](../interiors/README.md)

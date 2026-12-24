@@ -1,5 +1,7 @@
 # More photographs and video tours
 
+**English** · [Slovenčina](../sk/interiors/tours.md)
+
 [Home interiors](README.md) · [Bardejovské Kúpele rooms](skanzen.md) · [Dated evidence](1900-1960.md)
 
 ## Svidník

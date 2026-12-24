@@ -1,5 +1,7 @@
 # Archives and finding aids
 
+**English** · [Slovenčina](../sk/archives/README.md)
+
 [Research index](../README.md)
 
 Start with the village name, district and a period house number. Check changes in numbering before matching a historical document to a modern street. Keep personal identifiers, family relationships and requests outside this public index.

@@ -1,5 +1,7 @@
 # Maps, aerial photographs and terrain
 
+**English** · [Slovenčina](../sk/maps/README.md)
+
 [Research index](../README.md)
 
 [Street views and footprints](../streets/README.md) · [Village photographs](../village/images.md) · [Castle aerials](../castle/images.md#aerial-photographs)

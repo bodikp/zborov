@@ -1,5 +1,7 @@
 # Inside homes around Bardejov, 1900–1960
 
+**English** · [Slovenčina](../sk/interiors/README.md)
+
 [Research index](../README.md) · [Timeline and period sources](1900-1960.md) · [Museum rooms](skanzen.md) · [House exteriors](house-views.md) · [Other tours](tours.md)
 
 For **Zborov**, start with [the 1915–1917 Podhradie reports](1900-1960.md#zborov-and-podhradie). For **1955**, check [which villages had electricity](1900-1960.md#lighting-and-construction), compare the [1950s photographs](1900-1960.md#dated-photographs) and look up [Hanušin’s 1957 furniture survey](1900-1960.md#fieldwork-and-archive-references).
