@@ -79,6 +79,20 @@ export class Surface {
   }
 }
 
+// Dimensions relative to petiole-to-tip length. Positive skew shifts the
+// widest part toward the tip. The cordate lime and long willow use separate
+// power curves, and alder ends in a much blunter, nearly flat edge.
+const profiles = {
+  beech: { base: 0.14, width: 0.272, power: 0.77, skew: -0.12, teeth: 9, tooth: 0.007 },
+  lime: { base: 0.24, width: 0.263, power: 0.48, skew: -1.12, teeth: 21, tooth: 0.014 },
+  hornbeam: { base: 0.13, width: 0.228, power: 0.65, skew: -0.62, teeth: 26, tooth: 0.016 },
+  alder: { base: 0.21, width: 0.295, power: 0.44, skew: 0.65, teeth: 17, tooth: 0.014 },
+  willow: { base: 0.1, width: 0.083, power: 0.77, skew: -0.27, teeth: 18, tooth: 0.003 },
+  apple: { base: 0.22, width: 0.234, power: 0.64, skew: -0.39, teeth: 19, tooth: 0.011 },
+  cherry: { base: 0.19, width: 0.211, power: 0.83, skew: -0.26, teeth: 23, tooth: 0.013 },
+  pear: { base: 0.29, width: 0.258, power: 0.57, skew: -0.33, teeth: 16, tooth: 0.006 },
+};
+
 // Each half is a strip between the arched midrib and a lobed or toothed margin.
 // The same coordinates drive both the physical edge and the vein pattern.
 export function margin(kind, side) {
@@ -122,7 +136,7 @@ export function margin(kind, side) {
       const offset = side * Math.sin(Math.PI * y);
       edge.push([y + 0.016 * offset, x * (1 + offset * 0.056 * Math.cos(13 * y))]);
     }
-  } else {
+  } else if (kind === 'birch') {
     edge.push([0.195, 0.01], [0.22, 0.095], [0.263, 0.197]);
     const width = (t) =>
       t < 0.399 ? 0.197 + (t - 0.263) * 0.87 : 0.318 * Math.pow((1 - t) / 0.601, 1.39);
@@ -131,6 +145,20 @@ export function margin(kind, side) {
       const tooth =
         (0.008 + 0.009 * (i % 2) + 0.004 * Math.sin(7 * i + side)) * Math.min(1, (1 - t) * 6);
       edge.push([t, width(t) - tooth * 0.42], [t + 0.031, width(t + 0.018) + tooth]);
+    }
+    edge.push([1, 0]);
+  } else {
+    const { base, width, power, skew, teeth, tooth } = profiles[kind];
+    edge.push([base, 0.008]);
+    // Teeth remain explicit in the silhouette, even when seen edge on.
+    for (let j = 1; j < 2 * teeth; j++) {
+      const f = (j + 0.16 * side) / (teeth * 2);
+      const wave = Math.sin(f * Math.PI);
+      const taper = kind === 'lime' ? 1 - 0.78 * f ** 4 : kind === 'alder' ? 1 + 0.33 * f ** 7 : 1;
+      const toothHeight = j % 2 ? tooth * (kind === 'hornbeam' && j % 4 === 1 ? 0.4 : 1) : 0;
+      const asymmetry = 1 + side * (0.023 * Math.cos(8 * f) + (kind === 'lime' ? 0.045 : 0));
+      const half = width * wave ** power * (1 + skew * (f - 0.5)) * taper;
+      edge.push([base + (1 - base) * f, half * asymmetry + toothHeight]);
     }
     edge.push([1, 0]);
   }
@@ -161,18 +189,29 @@ export function leafGeometry(kind) {
   const s = new Surface();
   const color = new Color(0xffffff);
   function vertex(t, x) {
-    const bump = 0.12 * Math.abs(x) + 0.038 * Math.sin(t * 34 + 0.7) * x + 0.29 * x * (t - 0.5);
+    const fold = kind === 'hornbeam' ? 0.071 * Math.sin((t - 0.13) * Math.PI * 30) * Math.abs(x) : 0;
+    const curl = kind === 'willow' ? 0.129 : kind === 'cherry' ? 0.095 : 0.061;
+    const bump = fold + 0.12 * Math.abs(x) + 0.038 * Math.sin(t * 34 + 0.7) * x + 0.29 * x * (t - 0.5);
     const p = v(
       x + 0.021 * Math.sin(t * Math.PI),
       t,
-      bump + 0.078 * Math.sin(Math.PI * t) - 0.061 * t * t,
+      bump + 0.078 * Math.sin(Math.PI * t) - curl * t * t,
     );
     return s.vertex(p, 0.5 + x / 0.72, t, color);
   }
   const centers =
     kind === 'oak'
       ? [0, 0.095, 0.195, 0.32, 0.392, 0.47, 0.538, 0.585, 0.61, 0.74, 0.87, 0.93, 1]
-      : [0, 0.095, 0.2, 0.32, 0.47, 0.61, 0.74, 0.87, 0.942, 1];
+      : kind === 'birch'
+        ? [0, 0.095, 0.2, 0.32, 0.47, 0.61, 0.74, 0.87, 0.942, 1]
+        : [
+            0,
+            0.095,
+            ...[0, 0.03, 0.06, 0.1, 0.15, 0.21, 0.29, 0.38, 0.47, 0.57, 0.68, 0.79, 0.88, 0.95].map(
+              (t) => profiles[kind].base + (1 - profiles[kind].base) * t,
+            ),
+            1,
+          ];
   const middle = centers.map((t) => vertex(t, 0));
   for (const side of [-1, 1]) {
     const edge = outline(kind, side);
@@ -196,7 +235,7 @@ export function leafGeometry(kind) {
 export const needlesPerShoot = 88;
 // One spruce instance is a short, tapering woody shoot plus individually
 // modelled four-sided needles. Grouping avoids a transform per needle.
-export function shootGeometry() {
+export function shootGeometry(kind = 'spruce') {
   const s = new Surface(),
     rng = random(874);
   const stem = (t) => v(0.042 * Math.sin(t * 3.4), t, 0.092 * t * t);
@@ -205,6 +244,65 @@ export function shootGeometry() {
   s.tube([stem(0.985), stem(1.006), stem(1.034)], 0.012, 0.0006, 6, new Color('#904925'), 0.1);
   for (let i = 0; i < needlesPerShoot; i++) {
     const t = (i + 0.35) / needlesPerShoot;
+    if (kind === 'fir') {
+      // Flat, blunt needles in two opposing ranks. The lighter underside
+      // catches the sky through gaps in the horizontal tiers.
+      const sign = i % 2 ? 1 : -1;
+      const dir = v(sign, rng(0.15, 0.52) + 0.24 * t, rng(-0.14, 0.24)).normalize();
+      const lateral = v(-dir.y, dir.x, 0).normalize();
+      const start = stem(t);
+      const len = rng(0.166, 0.245) * (1 - 0.26 * t ** 6);
+      const green = new Color(0x30563f).multiplyScalar(rng(0.69, 1.32) + 0.32 * t);
+      const silver = new Color(0x82947f).multiplyScalar(rng(0.72, 1.05));
+      const point = (u, across, z, color) => {
+        const p = start
+          .clone()
+          .addScaledVector(dir, len * u)
+          .addScaledVector(lateral, across);
+        p.z += 0.024 * u * u + z;
+        return s.vertex(p, 0.5 + across * 50, u, color);
+      };
+      const a = point(0, 0, 0, green);
+      const b = point(0.36, -0.008, 0, green);
+      const c = point(0.36, 0.008, 0, green);
+      const d = point(0.97, -0.007, 0, green);
+      const e = point(0.97, 0.007, 0, green);
+      const f = point(1, 0, 0, green);
+      const g = point(0.47, 0, -0.004, silver);
+      s.indices.push(
+        a,
+        b,
+        c,
+        b,
+        d,
+        c,
+        d,
+        e,
+        c,
+        d,
+        f,
+        e,
+        b,
+        a,
+        g,
+        a,
+        c,
+        g,
+        c,
+        e,
+        g,
+        e,
+        f,
+        g,
+        f,
+        d,
+        g,
+        d,
+        b,
+        g,
+      );
+      continue;
+    }
     const angle = i * turn + rng(-0.15, 0.15);
     const lateral = v(Math.sin(angle), 0, Math.cos(angle));
     const start = stem(t);
@@ -244,4 +342,111 @@ export function shootGeometry() {
     }
   }
   return s.finish();
+}
+
+// A single indexed surface per crop. Blossom ends and stems share the same
+// vertex-coloured material as the fruit. The longitudinal profiles include a
+// slight indentation around the stalk of each apple and cherry.
+const crops = {
+  apple: {
+    radius: 0.04,
+    length: 0.071,
+    stem: 0.026,
+    colors: [0xb52e15, 0xe4b149],
+    profile: [
+      [0, 0.13],
+      [0.25, 0.04],
+      [0.53, 0],
+      [0.83, 0.08],
+      [1, 0.3],
+      [0.96, 0.59],
+      [0.78, 0.86],
+      [0.47, 1],
+      [0, 0.92],
+    ],
+  },
+  cherry: {
+    radius: 0.012,
+    length: 0.023,
+    stem: 0.047,
+    colors: [0x770d20, 0xee3416],
+    profile: [
+      [0, 0.1],
+      [0.38, 0],
+      [0.8, 0.13],
+      [1, 0.4],
+      [0.89, 0.71],
+      [0.57, 0.92],
+      [0, 1],
+    ],
+  },
+  pear: {
+    radius: 0.036,
+    length: 0.109,
+    stem: 0.03,
+    colors: [0x92a435, 0xe6bd4d],
+    profile: [
+      [0, 0],
+      [0.27, 0.03],
+      [0.39, 0.18],
+      [0.51, 0.35],
+      [0.82, 0.52],
+      [1, 0.69],
+      [0.92, 0.87],
+      [0.53, 0.98],
+      [0, 1],
+    ],
+  },
+};
+
+export function fruitCluster(surface, kind, attachment, rng) {
+  const { radius, length, stem, colors, profile } = crops[kind];
+  const count = kind === 'cherry' ? 2 : 1;
+  const rotation = rng(0, Math.PI * 2);
+  const sides = count === 2 ? 8 : 14;
+  for (let i = 0; i < count; i++) {
+    const angle = rotation + Math.PI * i;
+    const scale = rng(0.77, 1.15);
+    const top = attachment
+      .clone()
+      .add(radial(angle, radius * (count === 2 ? 1.24 : 0.28), -stem * scale));
+    const stemEnd = top.clone().addScaledVector(up, -0.16 * length * scale);
+    surface.tube(
+      [attachment, attachment.clone().lerp(stemEnd, 0.5).add(radial(angle, 0.003)), stemEnd],
+      count === 2 ? 0.0007 : 0.0015,
+      0.0009,
+      4,
+      new Color(0x676126),
+    );
+    const blush = rng(0, 6.28);
+    const ripe = rng(0.04, 0.66);
+    const warm = new Color(colors[1]);
+    const skin = new Color(colors[0]);
+    let previous;
+    for (const [r, h] of profile) {
+      const ring = [];
+      for (let j = 0; j < (r === 0 ? 1 : sides); j++) {
+        const phi = (Math.PI * 2 * j) / sides;
+        const point = top
+          .clone()
+          .add(radial(phi, r * radius * scale * (1 + 0.018 * Math.cos(5 * phi)), -length * h * scale));
+        point.add(radial(angle, radius * h * 0.11));
+        const pigment = skin.clone().lerp(warm, ripe * (0.54 + 0.43 * Math.cos(phi - blush)));
+        pigment.multiplyScalar(rng(0.89, 1.06) * (0.88 + Math.sin(h * Math.PI) * 0.22 - 0.17 * h));
+        ring.push(surface.vertex(point, j / sides, h, pigment));
+      }
+      if (previous) {
+        for (let j = 0; j < sides; j++) {
+          const next = (j + 1) % sides;
+          const a = previous[j] ?? previous[0],
+            b = previous[next] ?? previous[0];
+          const c = ring[j] ?? ring[0],
+            d = ring[next] ?? ring[0];
+          if (a !== b) surface.indices.push(a, b, c);
+          if (c !== d) surface.indices.push(c, b, d);
+        }
+      }
+      previous = ring;
+    }
+  }
 }

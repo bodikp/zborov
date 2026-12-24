@@ -8,9 +8,9 @@ import { inspection } from '../apps/asset-lab/inspect.js';
 import { closeFoliage } from '../apps/asset-lab/frustum.js';
 
 test('catalogue IDs resolve and unknown sizes are rejected', () => {
-  assert.equal(trees.length, 9);
-  assert.equal(new Set(trees.map((t) => t.id)).size, 9);
-  for (const s of trees) assert.equal(specimen(s.kind, s.size), s);
+  assert.equal(trees.length, 108);
+  assert.equal(new Set(trees.map((t) => t.id)).size, 108);
+  for (const s of trees) assert.equal(specimen(s.kind, s.size, s.variant), s);
   assert.throws(() => specimen('oak', 'tiny'), RangeError);
 });
 
@@ -42,7 +42,7 @@ for (const kind of Object.keys(species)) {
       height = data.height;
       count = data.count;
       assert.ok(height > info.height * 0.89 && height < info.height * 1.25);
-      assert.equal(count, leaves.count * (kind === 'spruce' ? needlesPerShoot : 1));
+      assert.equal(count, leaves.count * (info.conifer ? needlesPerShoot : 1));
       assert.ok(leaves.instanceMatrix.array.every(Number.isFinite));
       assert.ok(leaves.instanceColor.array.every(Number.isFinite));
       for (const { geometry: g } of root.children) {

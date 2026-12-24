@@ -1,0 +1,111 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { Matrix4, PerspectiveCamera } from 'three';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+import validator from 'gltf-validator';
+import { buildPatch, createField, grasses, covers } from '../assets/ground/index.js';
+
+test('six grasses and seven ground mixes have bounded, finite, inspectable geometry', () => {
+  assert.equal(grasses.length, 6);
+  assert.deepEqual(
+    covers.map((c) => c.id),
+    ['lawn', 'yard', 'rough', 'meadow', 'verge', 'bank', 'forest'],
+  );
+  assert.equal(new Set([...grasses, ...covers].map((s) => s.id)).size, 13);
+  for (const s of [...grasses, ...covers]) {
+    const p = buildPatch(s.id, { density: 0.1 });
+    assert.ok(s.sk && s.en);
+    assert.ok(p.count > 0 && p.height > 0.04 && p.height < 1.6, s.id);
+    assert.ok(p.bounds.min.y > -0.1 && p.bounds.containsPoint(p.focus));
+    assert.equal(p.root.children.length, 2);
+    for (const { geometry: g } of p.root.children) {
+      assert.ok(g.index.array.every((i) => i < g.attributes.position.count));
+      for (const a of Object.values(g.attributes)) assert.ok(a.array.every(Number.isFinite));
+    }
+    p.dispose();
+  }
+  assert.throws(() => buildPatch('unknown'), RangeError);
+});
+
+test('repeatable seeds, wet and dry colours, cutting height and density', () => {
+  const patch = (opts = {}) => buildPatch('timothy', { seed: 13, density: 0.08, ...opts });
+  const a = patch(),
+    b = patch(),
+    dry = patch({ moisture: 0 }),
+    short = patch({ cut: 0.25 }),
+    bare = patch({ density: 0 });
+  const attr = (p, key) => p.root.children[1].geometry.attributes[key].array;
+  assert.deepEqual(attr(a, 'position'), attr(b, 'position'));
+  assert.notDeepEqual(attr(a, 'color'), attr(dry, 'color'));
+  assert.ok(short.height < a.height * 0.5);
+  assert.equal(bare.count, 0);
+  assert.equal(bare.root.children.length, 1);
+  for (const p of [a, b, dry, short, bare]) p.dispose();
+});
+
+test('a mixed patch exports as a valid GLB without custom shader support', async (t) => {
+  const previous = globalThis.FileReader;
+  globalThis.FileReader = class {
+    async readAsArrayBuffer(data) {
+      this.result = await data.arrayBuffer();
+      this.onloadend();
+    }
+  };
+  t.after(() => {
+    if (previous) globalThis.FileReader = previous;
+    else delete globalThis.FileReader;
+  });
+  const p = buildPatch('meadow', { density: 0.08 });
+  const binary = await new GLTFExporter().parseAsync(p.root, { binary: true });
+  const { issues } = await validator.validateBytes(new Uint8Array(binary));
+  assert.equal(issues.numErrors, 0);
+  assert.equal(issues.numWarnings, 0);
+  p.dispose();
+});
+
+test('field reuses terrain samples, respects bare paths, follows slopes and stays bounded', () => {
+  let queries = 0;
+  const sample = (x, z) => {
+    queries++;
+    return {
+      height: x * 0.13 + z * 0.07,
+      cover: Math.abs(x) < 0.6 ? null : covers[Math.abs(Math.floor(x)) % covers.length].id,
+    };
+  };
+  const f = createField({ sample });
+  const c = new PerspectiveCamera();
+  c.position.set(0, 1.6, 0);
+  f.update(c, 0, 0, 2);
+  const first = queries;
+  assert.ok(first > 0 && f.stats.triangles > 0 && f.stats.triangles < 100000);
+  assert.ok(f.stats.tiles > 0 && f.stats.blades > f.stats.clumps);
+  assert.ok(f.root.children.length < 35);
+  const m = new Matrix4();
+  let count = 0,
+    triangles = 0;
+  for (const mesh of f.root.children) {
+    count += mesh.count;
+    triangles += (mesh.count * mesh.geometry.index.count) / 3;
+    assert.ok(mesh.count <= mesh.instanceMatrix.count);
+    for (let i = 0; i < mesh.count; i++) {
+      mesh.getMatrixAt(i, m);
+      const [x, y, z] = m.elements.slice(12, 15);
+      assert.ok(Math.abs(x) >= 0.6 && Math.abs(y - x * 0.13 - z * 0.07) < 0.00001);
+    }
+  }
+  assert.equal(count, f.stats.clumps);
+  assert.equal(triangles, f.stats.triangles);
+  c.position.x += 0.1;
+  f.update(c, 1, 0.74, 2);
+  assert.equal(queries, first);
+  c.position.x += 1;
+  f.update(c, 2, 1, 2);
+  assert.ok(queries > first && queries < first * 1.3);
+  f.update(c, 3, 1, 0);
+  assert.equal(f.stats.clumps, 0);
+  assert.ok(f.root.children.every((mesh) => !mesh.visible));
+  c.position.y = 50;
+  f.update(c, 4, 1, 1);
+  assert.equal(f.stats.tiles, 0);
+  f.dispose();
+});

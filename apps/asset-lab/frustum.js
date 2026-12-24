@@ -23,11 +23,20 @@ export function closeFoliage(source) {
     pv = new Matrix4(),
     transform = new Matrix4(),
     sphere = new Sphere();
-  function update(camera) {
+  function update(camera, radius = Infinity, position = camera.position) {
     pv.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     frustum.setFromProjectionMatrix(pv);
     let kept = 0;
     for (let i = 0; i < source.count; i++) {
+      const j = i * 16;
+      if (
+        radius < Infinity &&
+        (matrices[j + 12] - position.x) ** 2 +
+          (matrices[j + 13] - position.y) ** 2 +
+          (matrices[j + 14] - position.z) ** 2 >
+          radius * radius
+      )
+        continue;
       transform.fromArray(matrices, i * 16);
       sphere.copy(source.geometry.boundingSphere).applyMatrix4(transform);
       if (!frustum.intersectsSphere(sphere)) continue;

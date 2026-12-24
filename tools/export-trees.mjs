@@ -30,7 +30,7 @@ for (const spec of trees) {
     kind = spec.kind;
     materials = createMaterials(kind);
   }
-  const tree = buildTree(kind, spec.size, materials);
+  const tree = buildTree(kind, spec.size, materials, spec.variant);
   const bytes = new Uint8Array(await exporter.parseAsync(tree.root, { binary: true }));
   const gltf = JSON.parse(
     Buffer.from(bytes.buffer, 20, new DataView(bytes.buffer).getUint32(12, true)),

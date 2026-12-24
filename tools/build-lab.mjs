@@ -1,4 +1,4 @@
-import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, rm, writeFile, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 const revision = process.argv[2];
@@ -7,7 +7,7 @@ await rm('dist', { force: true, recursive: true });
 await mkdir('dist/vendor', { recursive: true });
 const copy = (src, target) => cp(src, 'dist/' + target, { recursive: true });
 await copy('apps/asset-lab', '');
-await copy('assets/vegetation', 'assets/vegetation');
+await copy('assets', 'assets');
 const three = 'node_modules/three/';
 for (const file of ['three.core.min.js', 'three.module.min.js'])
   await copy(three + 'build/' + file, 'vendor/' + file);
@@ -23,8 +23,12 @@ for (const family of ['dm-sans', 'newsreader']) {
   await copy(folder + 'LICENSE', 'vendor/LICENSE-' + family);
 }
 await (await import('./thumbnails.mjs')).thumbnails();
+await (await import('./library-previews.mjs')).previews();
 
 if (revision) {
+  const html = await readFile('dist/index.html', 'utf8');
+  const meta = '<meta name="revision" content="' + revision + '" />';
+  await writeFile('dist/index.html', html.replace('</head>', meta + '\n  </head>'));
   const source = 'https://github.com/bodikp/zborov/commit/' + revision;
   await writeFile('dist/revision.json', JSON.stringify({ revision, source }, null, 2) + '\n');
 }

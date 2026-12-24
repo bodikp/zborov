@@ -2,159 +2,290 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#f5f6f3" />
-    <title>Zborov · Asset lab</title>
-    <link href="./style.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f9f9f5" />
+    <title>Zborov · Asset Lab</title>
     <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./style.css" />
     <script type="importmap">
       { "imports": { "three": "./vendor/three.module.min.js" } }
     </script>
   </head>
   <body>
-    <header>
-      <div class="brand"><img alt="" src="./mark.svg" />Zborov</div>
-      <span class="lab">Asset Lab</span>
-      <div class="actions">
-        <button
-          type="button"
-          id="orbit"
-          aria-pressed="false"
-          title="Auto rotate"
-          aria-label="Auto rotate"
-        >
-          <svg viewBox="0 0 24 24">
-            <path
-              d="M7 6C3.5 7 1.6 9.2 1.6 11.6c0 3.6 4.5 6.6 10.4 6.6s10.4-3 10.4-6.6c0-2.4-2-4.5-5.3-5.6M6 14l2 3.9-4 2"
-            />
-            <path d="M12 3.3v9.4" />
-          </svg>
-          <span>Rotate</span>
-        </button>
-        <button type="button" id="download" disabled>
-          <svg viewBox="0 0 24 24">
-            <path d="M12 2.8v12M7.5 10.5l4.5 4.8 4.5-4.8M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" />
-          </svg>
-          <span>Export GLB</span>
-        </button>
-      </div>
-    </header>
-
-    <main>
-      <section id="stage" aria-label="3D tree viewer">
-        <canvas
-          id="scene"
-          aria-label="Drag to orbit. Pinch or scroll to zoom. Tap foliage to inspect."
-          tabindex="0"
-        ></canvas>
-        <div id="wait" role="status"><span></span> Growing tree…</div>
-        <div id="fallback" hidden>
-          <img id="still" alt="" />
-          <p>WebGL 2 unavailable. Showing a silhouette. GLB export is available.</p>
+    <div id="app">
+      <header>
+        <div class="brand">
+          <img src="./mark.svg" width="33" height="33" alt="" /><strong>Zborov</strong
+          ><span>Asset Lab</span>
         </div>
-        <aside aria-live="polite">
-          <div class="eyebrow">
-            <svg viewBox="0 0 24 24">
-              <path
-                d="M5 18C1.3 9.3 9.6 5.6 20.6 3.1c.2 11.4-3.8 19.5-13.2 16.3M2.8 21.7 15 9.4"
-              /></svg
-            >Tree collection
-          </div>
-          <h1 id="name" lang="sk">Dub letný</h1>
-          <div class="latin" id="latin">Quercus robur</div>
-          <dl>
-            <div>
-              <dt>Height</dt>
-              <dd id="height">–</dd>
-            </div>
-            <div>
-              <dt id="unit">Leaves</dt>
-              <dd id="count">–</dd>
-            </div>
-            <div>
-              <dt>Triangles</dt>
-              <dd id="faces">–</dd>
-            </div>
-          </dl>
-          <button id="reference" type="button" aria-expanded="false" aria-controls="comparison">
-            <svg viewBox="0 0 24 24">
-              <rect x="3" y="4" width="18" height="16" rx="2" />
-              <circle cx="9" cy="9.6" r="1.8" />
-              <path d="m3 18 5-4 3 2 5-5 5 5" />
-            </svg>
-            <span>Compare with photo</span>
-          </button>
-        </aside>
-        <section id="comparison" aria-label="Photo reference" hidden>
-          <div class="photo-title">
-            <strong id="photoName" lang="sk"></strong>
-            <button type="button" id="close" aria-label="Close comparison">
-              <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
-            </button>
-          </div>
-          <img id="photo" alt="" />
-          <div class="photo-note">
-            <p id="caption"></p>
-            <div class="credit">
-              <a id="credit" target="_blank" rel="noopener noreferrer"></a> ·
-              <a id="license" target="_blank" rel="noopener noreferrer"></a>
-            </div>
-            <a id="more" target="_blank" rel="noopener noreferrer">More photos</a>
-          </div>
-        </section>
-        <div id="tools">
-          <button id="plus" type="button" aria-label="Zoom in" title="Zoom in">
-            <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></svg>
-          </button>
-          <button id="minus" type="button" aria-label="Zoom out" title="Zoom out">
-            <svg viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
-          </button>
-          <button id="reset" type="button" aria-label="Reset view" title="Reset view">
-            <svg viewBox="0 0 24 24"><path d="M3 9V4m0 5h5M3 9a9 9 0 1 1 .8 8.2" /></svg>
-          </button>
-        </div>
-        <p class="hint">
-          <span class="desktop"
-            >Drag to orbit &nbsp;·&nbsp; Scroll to zoom &nbsp;·&nbsp; Click foliage to inspect</span
-          ><span class="touch"
-            >Drag to orbit &nbsp;·&nbsp; Pinch to zoom &nbsp;·&nbsp; Tap foliage</span
+        <nav aria-label="Workspace">
+          <button id="assets" aria-pressed="true" data-icon="cube">Assets</button
+          ><button id="scenes" data-icon="land">Scenes</button>
+          <button id="suite" data-icon="pulse" title="Run device benchmark">Benchmark</button>
+        </nav>
+        <div class="actions">
+          <button
+            id="download"
+            title="Export full tree as GLB"
+            aria-label="Export GLB"
+            data-icon="download"
+            disabled
           >
-        </p>
-        <div id="toast" hidden role="status"></div>
+            <span>Export GLB</span>
+          </button>
+          <button
+            id="perf"
+            title="Performance"
+            aria-label="Performance"
+            data-icon="sliders"
+            aria-expanded="false"
+          >
+            <span>Live stats</span>
+          </button>
+          <button
+            id="full"
+            aria-label="Enter fullscreen"
+            title="Enter fullscreen (F)"
+            data-icon="full"
+          ></button>
+        </div>
+      </header>
+      <main>
+        <button id="scrim" hidden aria-label="Close panels"></button>
+        <aside id="library">
+          <div class="libHead">
+            <div class="row">
+              <b id="libTitle">Asset library</b
+              ><button
+                class="compact"
+                id="dismiss"
+                aria-label="Close library"
+                data-icon="close"
+              ></button>
+            </div>
+            <label class="search" data-icon="search"
+              ><input
+                type="search"
+                id="search"
+                placeholder="Find an asset"
+                autocomplete="off"
+                aria-label="Search library"
+            /></label>
+            <div id="categories" class="segments"></div>
+          </div>
+          <div id="list"></div>
+          <div id="inventory"></div>
+        </aside>
+        <section id="stage" aria-label="3D viewer">
+          <div id="viewport">
+            <canvas
+              id="scene"
+              tabindex="0"
+              aria-label="Interactive 3D view. Drag to orbit and pinch or scroll to zoom."
+            ></canvas>
+            <div id="poster"><img id="still" src="oak.png" alt="" /></div>
+            <div class="title">
+              <div id="eyebrow">Tree · 01 / 12</div>
+              <h1 id="name" lang="sk">Dub letný</h1>
+              <div id="subtitle"></div>
+            </div>
+            <div class="overlayButtons">
+              <button
+                id="browse"
+                class="compact floating"
+                data-icon="list"
+                aria-label="Browse library"
+              >
+                <span>Browse</span>
+              </button>
+              <button
+                class="compact floating"
+                id="tune"
+                data-icon="sliders"
+                aria-label="Settings"
+              ></button>
+              <button
+                id="leave"
+                class="floating"
+                data-icon="exit"
+                title="Exit fullscreen (F)"
+                aria-label="Exit fullscreen"
+              >
+                <span>Exit fullscreen</span>
+              </button>
+            </div>
+            <div class="toolbar floating" id="toolbar">
+              <button id="plus" title="Zoom in" aria-label="Zoom in" data-icon="plus"></button>
+              <button id="minus" title="Zoom out" aria-label="Zoom out" data-icon="minus"></button>
+              <button
+                id="reset"
+                title="Reset view"
+                aria-label="Reset view"
+                data-icon="reset"
+              ></button>
+              <button
+                id="rotate"
+                title="Auto rotate"
+                aria-label="Auto rotate"
+                aria-pressed="false"
+                data-icon="rotate"
+              ></button>
+              <button
+                id="reference"
+                title="Compare with photo"
+                aria-label="Compare with photo"
+                data-icon="photo"
+                aria-expanded="false"
+              ></button>
+            </div>
+            <div id="modes" class="segments floating" aria-label="View"></div>
+            <div id="instructions"></div>
+            <div id="wait" role="status"><i></i><span id="waitText">Growing tree…</span></div>
+            <div id="toast" hidden role="status"></div>
+            <div id="joystick" hidden aria-label="Drag to move"><i></i></div>
+            <div id="altitude" hidden>
+              <button data-icon="up" aria-label="Fly up"></button
+              ><button data-icon="down" aria-label="Fly down"></button>
+            </div>
+          </div>
+          <section id="comparison" hidden>
+            <div class="row">
+              <span class="overline">Photo reference</span
+              ><button id="closePhoto" data-icon="close" aria-label="Close comparison"></button>
+            </div>
+            <img id="photo" alt="" />
+            <div>
+              <strong id="photoName" lang="sk"></strong>
+              <p id="caption"></p>
+              <small
+                ><a id="credit" target="_blank" rel="noopener"></a> ·
+                <a id="license" target="_blank" rel="noopener"></a> ·
+                <a id="more" target="_blank" rel="noopener">Gallery ↗</a></small
+              >
+            </div>
+          </section>
+          <section class="card" id="settings">
+            <div class="row">
+              <b id="settingTitle">Specimen</b
+              ><button id="hideSettings" data-icon="close" aria-label="Hide settings"></button>
+            </div>
+            <div id="treeSettings">
+              <div class="label">Size</div>
+              <div id="sizes" class="segments"></div>
+              <div class="label">Growth form</div>
+              <div id="forms" class="segments"></div>
+            </div>
+            <div id="worldSettings" hidden>
+              <div class="label">Weather</div>
+              <div id="weather" class="segments"></div>
+              <label
+                >Time of day<output for="hour"></output
+                ><input id="hour" type="range" min="6" max="19" step=".5" value="15.5"
+              /></label>
+              <label
+                >Tree density<output for="density"></output
+                ><input id="density" type="range" min="0" max="100" value="100"
+              /></label>
+            </div>
+            <div id="groundSettings" hidden>
+              <label
+                >Grass density<output for="grass"></output
+                ><input id="grass" type="range" min="0" max="200" step="5" value="100"
+              /></label>
+              <label
+                >Wind<output for="wind"></output
+                ><input id="wind" type="range" min="0" max="100" value="27"
+              /></label>
+              <div id="plantSettings">
+                <label
+                  >Soil moisture<output for="moisture"></output
+                  ><input id="moisture" type="range" min="0" max="100" value="50"
+                /></label>
+                <label
+                  >Cut height<output for="cut"></output
+                  ><input id="cut" type="range" min="20" max="150" step="5" value="100"
+                /></label>
+              </div>
+            </div>
+            <div id="facts"></div>
+            <button id="photoToggle" data-icon="photo">Compare with photo</button>
+            <button id="overview" data-icon="map" hidden>View from above</button>
+          </section>
+          <button
+            id="openSettings"
+            hidden
+            data-icon="sliders"
+            class="floating"
+            aria-label="Show settings"
+          ></button>
+          <section id="metrics" class="card" hidden>
+            <div class="row">
+              <b>Performance</b
+              ><button id="closeMetrics" aria-label="Close performance" data-icon="close"></button>
+            </div>
+            <div class="numbers">
+              <div><strong id="fps">—</strong> FPS</div>
+              <div id="p95">Sampling…</div>
+            </div>
+            <div id="counters"></div>
+            <div id="lod">
+              <div class="label">Detail level</div>
+              <div id="quality" class="segments"></div>
+              <label class="check"
+                ><input type="checkbox" id="debug" /> Color by detail level</label
+              >
+              <div id="legend" hidden></div>
+            </div>
+            <button id="bench" class="primary" data-icon="pulse">Run 10 s benchmark</button>
+            <div id="result" hidden></div>
+            <small id="resolution"></small>
+          </section>
+        </section>
+      </main>
+      <section id="testOverlay" hidden>
+        <div class="testHead">
+          <div>
+            <div class="overline">Device benchmark</div>
+            <b id="testLabel" aria-live="polite"></b>
+          </div>
+          <button id="stopSuite">Stop</button>
+        </div>
+        <progress id="testBar" max="1" value="0" aria-label="Benchmark progress"></progress>
+        <div id="testStep"></div>
       </section>
-      <footer>
-        <div class="group">
-          <h2>Species</h2>
-          <div role="group" aria-label="Tree species" id="species">
-            <button data-kind="oak" aria-pressed="true">
-              <img src="./oak.png" alt="" /><span>Pedunculate oak</span>
-            </button>
-            <button data-kind="birch" aria-pressed="false">
-              <img src="./birch.png" alt="" /><span>Silver birch</span>
-            </button>
-            <button data-kind="spruce" aria-pressed="false">
-              <img src="./spruce.png" alt="" /><span>Norway spruce</span>
-            </button>
-          </div>
+      <dialog id="suiteDialog" aria-labelledby="suiteTitle">
+        <div class="row">
+          <div class="overline">Zborov · Device benchmark</div>
+          <button data-icon="close" id="closeSuite" aria-label="Close benchmark"></button>
         </div>
-        <div class="group">
-          <h2>Size</h2>
-          <div role="group" aria-label="Tree size" class="switch" id="sizes">
-            <button data-size="small" title="Small" aria-label="Small">S</button>
-            <button data-size="medium" title="Medium" aria-pressed="true" aria-label="Medium">M</button>
-            <button data-size="large" title="Large" aria-label="Large">L</button>
-          </div>
+        <h2 id="suiteTitle">Compare your devices</h2>
+        <p id="suiteIntro"></p>
+        <table id="suiteTable" hidden>
+          <thead>
+            <tr>
+              <th>Scene</th>
+              <th>FPS</th>
+              <th>p95 ms</th>
+            </tr>
+          </thead>
+          <tbody id="suiteRows"></tbody>
+        </table>
+        <div class="suiteActions">
+          <button class="primary" id="copySuite">Copy results</button>
+          <button id="repeatSuite">Run benchmark</button>
         </div>
-        <div class="group">
-          <h2>View</h2>
-          <div role="group" aria-label="Camera view" class="switch" id="views">
-            <button data-view="tree" aria-pressed="true">Tree</button>
-            <button data-view="branch">Branch</button>
-            <button data-view="leaf" id="macro">Leaf</button>
-          </div>
-        </div>
-      </footer>
-    </main>
+        <p id="suiteNote" role="status"></p>
+        <details id="suiteDetails" hidden>
+          <summary>View report</summary>
+          <textarea
+            id="suiteReport"
+            aria-label="Benchmark report"
+            readonly
+            spellcheck="false"
+          ></textarea>
+        </details>
+      </dialog>
+    </div>
     <script type="module" src="./viewer.js"></script>
   </body>
 </html>

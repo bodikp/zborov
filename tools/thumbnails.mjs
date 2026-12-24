@@ -1,69 +1,185 @@
 import { writeFile } from 'node:fs/promises';
-import { createCanvas } from '@napi-rs/canvas';
+import { createCanvas, ImageData } from '@napi-rs/canvas';
 import { buildTree, disposeTree } from '../assets/vegetation/growth.js';
 import { trees } from '../assets/vegetation/catalog.js';
 import { random } from '../assets/vegetation/geometry.js';
 
-// Orthographic ink studies of the actual forms for the lab's selector.
-// Draw the wood first and stipple the blade positions from back to front.
-export async function thumbnails() {
-  for (const { kind, size: form, id } of trees) {
-    const { root, bounds, leaves } = buildTree(kind, form, {});
-    const rng = random(45),
-      spruce = kind === 'spruce',
-      birch = kind === 'birch';
-    const size = 256,
-      output = createCanvas(size, size),
-      ctx = output.getContext('2d');
-    const k = (size - 9) / Math.max(bounds.max.y, bounds.max.x - bounds.min.x);
-    const ox = size / 2 - (k * (bounds.min.x + bounds.max.x)) / 2;
-    for (const mesh of root.children.slice(0, 2)) {
-      const p = mesh.geometry.attributes.position.array,
-        index = mesh.geometry.index.array;
-      ctx.fillStyle = mesh === root.children[0] && birch ? '#ada593' : '#695443';
-      for (let i = 0; i < index.length; i += 3) {
-        if (i % 2400 === 0) ctx.beginPath();
-        const a0 = index[i] * 3,
-          a1 = index[i + 1] * 3,
-          a2 = index[i + 2] * 3;
-        if ((p[a1] - p[a0]) * (p[a2 + 1] - p[a0 + 1]) > (p[a2] - p[a0]) * (p[a1 + 1] - p[a0 + 1]))
-          for (let j = 0; j < 3; j++) {
-            const a = index[i + j] * 3;
-            ctx[j ? 'lineTo' : 'moveTo'](ox + p[a] * k, size - 5 - p[a + 1] * k);
-          }
-        ctx.closePath();
-        if (i % 2400 === 2397 || i === index.length - 3) ctx.fill();
+// Each medium form contributes a front, side and overhead silhouette plus four
+// depth slices per side. The near field can move between the layers in 3D.
+// Coordinates in every tile are in metres relative to the root, never cropped.
+const N = 192,
+  cols = 20,
+  span = 11;
+function project({ root, info, leaves }, width, height, view) {
+  const rng = random(info.seed);
+  const top = view === 2;
+  const n = top ? 1 : 4;
+  const planes = Array.from({ length: n }, () => new Uint8ClampedArray(N * N * 4));
+  const x = [0, 2, 0][view],
+    y = top ? 2 : 1,
+    z = [2, 0, 1][view];
+  const sx = N / width,
+    sy = top ? sx : -N / height;
+  const ox = N / 2,
+    oy = top ? N / 2 : N;
+  const col = info.color;
+  const rgb = [col >> 16, (col >> 8) & 255, col & 255];
+  const layer = (depth) =>
+    planes[
+      top
+        ? 0
+        : depth < -0.23 * width
+          ? 0
+          : depth < -0.088 * width
+            ? 1
+            : depth < 0.125 * width
+              ? 2
+              : 3
+    ];
+  // Splat wood triangles as tapered lines at this resolution. Keep even
+  // subpixel twigs to avoid separating small sprays from the branch.
+  for (const mesh of root.children) {
+    if (mesh === leaves) continue;
+    const { position, color } = mesh.geometry.attributes;
+    const p = position.array,
+      idx = mesh.geometry.index.array;
+    const trunk = mesh === root.children[0],
+      fruit = mesh !== root.children[1] && !trunk;
+    const base = fruit
+      ? info.kind === 'pear'
+        ? [203, 187, 45]
+        : [181, 44, 17]
+      : info.kind === 'birch' && trunk
+        ? [206, 198, 173]
+        : [85, 65, 44];
+    for (let i = 0; i < idx.length; i += 3) {
+      const a = idx[i] * 3,
+        b = idx[i + 1] * 3,
+        c = idx[i + 2] * 3;
+      const ax = ox + p[a + x] * sx,
+        ay = oy + p[a + y] * sy;
+      const bx = ox + p[b + x] * sx,
+        by = oy + p[b + y] * sy;
+      const cx = ox + p[c + x] * sx,
+        cy = oy + p[c + y] * sy;
+      const l = layer((p[a + z] + p[b + z] + p[c + z]) / 3);
+      const d =
+        Math.ceil(
+          Math.max(Math.abs(bx - ax), Math.abs(by - ay), Math.abs(cx - ax), Math.abs(cy - ay)),
+        ) || 1;
+      const f = (color ? Math.min(1.22, 0.54 + 0.65 * color.array[a + 1]) : 0.9) * rng(0.85, 1.2);
+      for (let j = 0; j <= d; j++) {
+        const t = j / d,
+          u = ax + (bx - ax) * t,
+          v = ay + (by - ay) * t;
+        const steps = Math.ceil(Math.max(Math.abs(cx - u), Math.abs(cy - v))) || 1;
+        for (let k = 0; k <= steps; k++) {
+          const px = Math.floor(u + ((cx - u) * k) / steps),
+            py = Math.floor(v + ((cy - v) * k) / steps);
+          if (py < 0 || py >= N || px < 0 || px >= N) continue;
+          const h = (py * N + px) * 4;
+          l[h] = base[0] * f;
+          l[h + 1] = base[1] * f;
+          l[h + 2] = base[2] * f;
+          l[h + 3] = trunk || fruit ? 255 : 165;
+        }
+        if (!trunk && !fruit) break;
       }
     }
-    const m = leaves.instanceMatrix.array,
-      colors = leaves.instanceColor.array;
-    const ids = Array.from({ length: leaves.count }, (_, i) => i);
-    ids.sort((a, b) => m[16 * a + 14] - m[16 * b + 14]);
-    const [r, g, b] = birch ? [119, 143, 43] : spruce ? [52, 94, 67] : [80, 114, 37];
-    for (const i of ids) {
-      const j = 16 * i;
-      const sun = Math.max(
-        0.38,
-        Math.sqrt(colors[3 * i + 1]) * rng(0.69, 1.35) +
-          (0.19 * m[j + 13]) / bounds.max.y -
-          (0.21 * m[j + 12]) / bounds.max.x,
-      );
-      ctx.fillStyle = 'rgb(' + [r * sun, g * sun, b * sun].map(Math.floor).join(',') + ')';
-      const x = ox + m[j + 12] * k,
-        y = size - 5 - m[j + 13] * k;
-      ctx.beginPath();
-      ctx.ellipse(
-        x + m[j + 4] * k * 0.55,
-        y - m[j + 5] * k * 0.55,
-        spruce ? 3.7 : birch ? 1.75 : 2.45,
-        spruce ? 1.45 : birch ? 1.13 : 1.43,
-        -Math.atan2(m[j + 5], m[j + 4]),
-        0,
-        Math.PI * 2,
-      );
-      ctx.fill();
-    }
-    await writeFile('dist/' + (form === 'medium' ? kind : id) + '.png', output.toBuffer('image/png'));
-    disposeTree({ root });
   }
+  const m = leaves.instanceMatrix.array,
+    colors = leaves.instanceColor.array;
+  const ids = Array.from({ length: leaves.count }, (_, i) => i * 16);
+  ids.sort((a, b) => m[a + 12 + z] - m[b + 12 + z]);
+  for (const i of ids) {
+    const X = m[i + 12 + x],
+      Y = m[i + 12 + y],
+      D = m[i + 12 + z],
+      l = layer(D);
+    const dx = m[i + 4 + x] * sx,
+      dy = m[i + 4 + y] * sy;
+    const u = ox + X * sx,
+      v = oy + Y * sy;
+    const f = Math.max(
+      0.33,
+      Math.sqrt(colors[(i * 3) / 16 + 1]) * rng(0.78, 1.29) +
+        (0.185 * m[i + 13]) / height -
+        (0.5 * X) / width +
+        0.035 * D,
+    );
+    const len = Math.hypot(dx, dy),
+      r = info.conifer ? 0.93 : Math.max(0.57, len * 0.24);
+    const steps = Math.max(1, Math.ceil(len));
+    for (let k = 0; k <= steps; k++) {
+      const t = k / steps,
+        xx = u + t * dx,
+        yy = v + t * dy,
+        rad = r * (0.65 + 0.58 * Math.sin(t * Math.PI));
+      for (let py = Math.floor(yy - rad); py <= yy + rad; py++)
+        for (let px = Math.floor(xx - rad); px <= xx + rad; px++) {
+          if (px < 2 || py < 2 || px >= N - 2 || py >= N - 1) continue;
+          const d = (px + 0.5 - xx) ** 2 + (py + 0.5 - yy) ** 2;
+          if (d > rad * rad + 0.15) continue;
+          const h = 4 * (py * N + px),
+            light = f * (1.09 - (0.17 * d) / (rad * rad));
+          l[h] = rgb[0] * light;
+          l[h + 1] = rgb[1] * light;
+          l[h + 2] = rgb[2] * light;
+          l[h + 3] = 255;
+        }
+    }
+  }
+  const full = new Uint8ClampedArray(planes[0]);
+  for (const l of planes.slice(1))
+    for (let i = 0; i < full.length; i += 4) {
+      if (!l[i + 3]) continue;
+      full[i] = l[i];
+      full[i + 1] = l[i + 1];
+      full[i + 2] = l[i + 2];
+      full[i + 3] = l[i + 3];
+    }
+  return [full, ...planes];
+}
+
+export async function thumbnails() {
+  const medium = trees.filter((t) => t.size === 'medium');
+  const rows = Math.ceil((medium.length * span) / cols);
+  const atlas = createCanvas(N * cols, N * rows),
+    ctx = atlas.getContext('2d');
+  const meta = { cols, rows, forms: {} };
+  for (const [index, spec] of medium.entries()) {
+    const tree = buildTree(spec.kind, spec.size, {}, spec.variant);
+    const { max, min } = tree.bounds;
+    const w = 2.04 * Math.max(max.x, -min.x, max.z, -min.z),
+      h = max.y * 1.025;
+    const tile = index * span;
+    meta.forms[spec.id] = { w, h, tile };
+    const front = project(tree, w, h, 0);
+    const pieces = [...front, ...project(tree, w, h, 1), project(tree, w, h, 2)[0]];
+    pieces.forEach((px, i) => {
+      const t = tile + i;
+      ctx.putImageData(new ImageData(px, N, N), (t % cols) * N, Math.floor(t / cols) * N);
+    });
+    const icon = createCanvas(N, N),
+      g = icon.getContext('2d');
+    const k = (N - 4) / Math.max(w, h);
+    g.drawImage(
+      atlas,
+      (tile % cols) * N,
+      Math.floor(tile / cols) * N,
+      N,
+      N,
+      (N - w * k) / 2,
+      N - h * k - 2,
+      w * k,
+      h * k,
+    );
+    await writeFile(
+      'dist/' + (spec.variant ? spec.id : spec.kind) + '.png',
+      icon.toBuffer('image/png'),
+    );
+    disposeTree(tree);
+  }
+  await writeFile('dist/atlas.json', JSON.stringify(meta));
+  await writeFile('dist/atlas.webp', atlas.toBuffer('image/webp', 90));
 }

@@ -1,447 +1,1029 @@
-import * as THREE from 'three';
-import { OrbitControls } from './vendor/controls/OrbitControls.js';
-import { buildTree, disposeTree } from './assets/vegetation/growth.js';
-import { createMaterials } from './assets/vegetation/materials.js';
-import { trees } from './assets/vegetation/catalog.js';
+import * as T from 'three';
+import { species, sizes, variants, trees, specimen } from './assets/vegetation/catalog.js';
+import { grasses, covers, buildPatch } from './assets/ground/index.js';
+import { scenes } from './assets/scenes/landscapes.js';
+import { navigation } from './controls.js';
+import { treeModel } from './detail.js';
+import { makeWorld } from './world.js';
 import { inspection } from './inspect.js';
-import { closeFoliage } from './frustum.js';
 import { macroLens } from './macro.js';
 import { showPhoto } from './photos.js';
+import { softwareRenderer } from './software.js';
+import { stats, estimate } from './stats.js';
+import { benchmark } from './benchmark.js';
+import { $, pairs, press, segments, fmt, compact, toast, fullscreen } from './ui.js';
 
-const $ = (id) => document.getElementById(id);
-const canvas = $('scene'),
-  stage = $('stage');
-const v = (...values) => new THREE.Vector3(...values);
-const number = new Intl.NumberFormat('en-US');
-const waitForPaint = () =>
-  new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-const refs = {
-  oak: {
-    small: 'https://catalog.boomkwekerij-debruyn.com/en/plantenboek/quercus-robur/',
-    tree: 'https://www.rootsplants.co.uk/products/english-oak-tree-quercus-robur',
-    leaf: 'https://wovenwood.co.uk/products/5ft-english-oak-tree-quercus-robur-9l-pot-2-years-old',
-  },
-  birch: {
-    small: 'https://www.vdberk.sk/stromy/betula-pendula/',
-    tree: 'https://www.sadko-plant.ru/catalog/index.html/nid/6880',
-    leaf: 'https://www.flora-cs.com/foto/cz/143528/',
-  },
-  spruce: {
-    small: 'https://dvorik.ua/ru/product/el-obyknovennaya-picea-abies-25-30-p9',
-    tree: 'https://www.baumprojekt.de/artikel/baum-des-jahres-2017.html',
-    leaf: 'https://treesplanet.blogspot.com/2016/05/picea-abies-norway-spruce.html',
-  },
+const app = $('app'),
+  stage = $('stage'),
+  canvas = $('scene'),
+  narrow = matchMedia('(max-width:980px),(max-height:590px)');
+const v = (...args) => new T.Vector3(...args);
+const scene = new T.Scene(),
+  camera = new T.PerspectiveCamera(32, 1, 0.01, 100);
+const sky = new T.HemisphereLight(0xe6efff, 0xd6c5a2, 1.57),
+  sun = new T.DirectionalLight(0xfff0d5, 3.1),
+  rim = new T.DirectionalLight(0xfff1cb, 1.05);
+rim.position.set(2, 3, -4);
+sun.castShadow = true;
+const floor = new T.Mesh(
+  new T.PlaneGeometry(240, 240),
+  new T.ShadowMaterial({ color: 0x2e381d, opacity: 0.24, transparent: true, depthWrite: false }),
+);
+floor.userData.overlay = true;
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+const shadeCanvas = document.createElement('canvas');
+shadeCanvas.width = shadeCanvas.height = 128;
+const g = shadeCanvas.getContext('2d'),
+  gradient = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+for (const [r, a] of [
+  [0, 0.8],
+  [0.16, 0.48],
+  [0.31, 0.22],
+  [0.7, 0.06],
+  [1, 0],
+])
+  gradient.addColorStop(r, 'rgba(43,43,22,' + a + ')');
+g.fillStyle = gradient;
+g.fillRect(0, 0, 128, 128);
+const contact = new T.Mesh(
+  new T.PlaneGeometry(),
+  new T.MeshBasicMaterial({
+    map: new T.CanvasTexture(shadeCanvas),
+    transparent: true,
+    depthWrite: false,
+  }),
+);
+contact.userData.overlay = true;
+contact.rotation.x = -Math.PI / 2;
+contact.position.y = 0.003;
+scene.add(sky, sun, sun.target, rim, floor, contact);
+const state = {
+  hour: 15.5,
+  density: 1,
+  grass: 1,
+  wind: 0.27,
+  cut: 1,
+  moisture: 0.5,
+  weather: 'sun',
+  quality: 'auto',
+  debug: false,
+  light: 1,
+  wide: false,
 };
-let pendingKind, pendingSize;
-let tree,
-  materials,
-  currentView = 'tree',
-  rotating = false,
-  transition = null,
-  requestId = 0,
-  frame = 0,
-  last = 0;
-let slowFrame = false;
-let renderer, controls, ground, contact, sun, focus, toastTimer, visible, lens;
-const scene = new THREE.Scene(),
-  camera = new THREE.PerspectiveCamera(31, 1, 0.02, 200);
-const bg = new THREE.Color(0xf2f5f0);
-const fog = new THREE.Fog(bg, 0.4, 3.8);
-const init = trees.find((t) => t.id === location.hash.slice(1).split('/')[0]) ?? trees[1];
-const startComparing = location.hash.split('/')[2] === 'compare';
-const initialView = ['branch', 'leaf'].includes(location.hash.split('/')[1])
-  ? location.hash.split('/')[1]
-  : 'tree';
-function toast(message) {
-  $('toast').textContent = message;
-  $('toast').hidden = false;
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => ($('toast').hidden = true), 3900);
-}
-function setup() {
-  const context = canvas.getContext('webgl2', {
+const context =
+  canvas.getContext('webgl2', {
     alpha: true,
     antialias: true,
     powerPreference: 'high-performance',
-  });
-  if (!context) {
-    canvas.hidden = true;
-    $('fallback').hidden = false;
-    $('tools').hidden = $('orbit').hidden = document.querySelector('.hint').hidden = true;
-    document.querySelectorAll('[data-view]').forEach((b) => (b.disabled = true));
-    return;
+  }) || canvas.getContext('webgl2', { alpha: true, antialias: false });
+const renderer = context
+  ? new T.WebGLRenderer({ canvas, context, alpha: true, antialias: true })
+  : softwareRenderer(canvas, sun, state);
+const ext = context?.getExtension('WEBGL_debug_renderer_info');
+const software =
+  !context ||
+  (!!ext &&
+    /swiftshader|llvmpipe|software/i.test(context.getParameter(ext.UNMASKED_RENDERER_WEBGL)));
+const lens = context && macroLens(renderer);
+const meter = stats(scene, renderer);
+let frame = 0,
+  last = 0,
+  token = 0,
+  loading = false,
+  first = 0,
+  model,
+  patch,
+  world,
+  focus,
+  view = 'tree',
+  section,
+  entry;
+let comparing = false,
+  collapsed = false,
+  size = 'medium',
+  variant = 0,
+  baseAngle = 0,
+  baseRadius = 0;
+let lastAsset = ['trees', 'oak'],
+  lastScene = 'garden',
+  dirty = true;
+
+const nav = navigation(camera, invalidate, pick),
+  orbit = nav.orbit;
+const registry = [
+  {
+    id: 'trees',
+    label: 'Trees',
+    type: 'Tree',
+    entries: Object.entries(species).map(([id, t]) => ({ id, ...t })),
+    views: [
+      ['tree', 'Tree', 'tree'],
+      ['branch', 'Branch', 'branch'],
+      ['leaf', 'Leaf', 'leaf'],
+      ['bark', 'Bark', 'bark'],
+    ],
+  },
+  {
+    id: 'grasses',
+    label: 'Grasses',
+    type: 'Grass',
+    entries: grasses,
+    views: [
+      ['patch', 'Plant', 'blade'],
+      ['detail', 'Detail', 'search'],
+    ],
+  },
+  {
+    id: 'ground',
+    label: 'Ground',
+    type: 'Ground cover',
+    entries: covers,
+    views: [
+      ['patch', 'Patch', 'blade'],
+      ['detail', 'Detail', 'search'],
+    ],
+  },
+  {
+    id: 'scenes',
+    label: 'Scenes',
+    type: 'Scene',
+    entries: scenes,
+    views: [
+      ['orbit', 'Orbit', 'rotate'],
+      ['walk', 'Walk'],
+      ['fly', 'Fly'],
+    ],
+  },
+];
+const category = (id) => registry.find((cat) => cat.id === id);
+const isWorld = () => section?.id === 'scenes',
+  isTree = () => section?.id === 'trees';
+const specimenNow = () => specimen(entry.id, size, variant);
+const toKey = (s) =>
+  s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+const label = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const specific = (name, keys, cb) =>
+  segments(
+    name,
+    keys.map((k) => [k, label(k)]),
+    name === 'sizes' ? size : variants[variant],
+    cb,
+  );
+const extent = (s) =>
+  s.width === 2000
+    ? '2 × 2 km'
+    : Math.max(s.width, s.length) + ' × ' + Math.min(s.width, s.length) + ' m';
+function renderList() {
+  const q = toKey($('search').value.trim()),
+    list = $('list');
+  list.replaceChildren();
+  const visible = section.entries.filter((e) =>
+    toKey([e.sk, e.en, e.latin, e.id].join(' ')).includes(q),
+  );
+  for (const item of visible) {
+    const b = document.createElement('button');
+    b.setAttribute('aria-pressed', String(item === entry));
+    const thumb =
+      '<img class="' +
+      (isWorld() ? 'landscape' : 'specimen') +
+      '" src="./' +
+      (isTree() ? '' : section.id + '-') +
+      item.id +
+      '.png" alt="">';
+    b.innerHTML =
+      thumb +
+      '<span><b lang="sk">' +
+      item.sk +
+      '</b><small>' +
+      item.en +
+      (isWorld() ? ' · ' + fmt(item.count) : '') +
+      '</small></span>';
+    b.onclick = () => select(section.id, item.id, isWorld() ? 'orbit' : view);
+    list.append(b);
   }
-  renderer = new THREE.WebGLRenderer({ canvas, context, antialias: true, alpha: true });
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFShadowMap;
-  renderer.shadowMap.autoUpdate = false;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.03;
-  lens = macroLens(renderer);
-  controls = new OrbitControls(camera, canvas);
-  controls.minDistance = 0.028;
-  controls.maxPolarAngle = Math.PI * 0.95;
-  controls.enableDamping = false;
-  controls.zoomToCursor = true;
-  controls.autoRotateSpeed = 0.79;
-  controls.addEventListener('change', invalidate);
-  controls.addEventListener('start', () => {
-    transition = null;
-    setRotation(false);
-  });
-  scene.add(new THREE.HemisphereLight(0xe6efff, 0xccbfa4, 1.37));
-  sun = new THREE.DirectionalLight(0xffefd0, 3.14);
-  sun.castShadow = true;
-  const resolution = Math.min(renderer.capabilities.maxTextureSize, 2048);
-  sun.shadow.mapSize.set(resolution, resolution);
-  sun.shadow.bias = -0.00013;
-  sun.shadow.radius = 1.6;
-  scene.add(sun, sun.target);
-  const rim = new THREE.DirectionalLight(0xfffccf, 1.13);
-  rim.position.set(2, 3, -4);
-  scene.add(rim);
-  ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(200, 200),
-    new THREE.ShadowMaterial({ color: 0x263524, opacity: 0.21, transparent: true, depthWrite: false }),
+  if (!visible.length) list.textContent = 'No matching ' + section.label.toLowerCase() + '.';
+  $('inventory').textContent = isWorld()
+    ? '7 scenes · 5 to 50,000 trees'
+    : isTree()
+      ? trees.length + ' trees · 3 sizes · 3 forms'
+      : section.entries.length +
+        ' ' +
+        (section.id === 'grasses' ? 'species' : 'ground covers') +
+        ' · adjustable density';
+}
+function updateUI(switching) {
+  const env = isWorld(),
+    tree = isTree();
+  $('download').title = tree ? 'Export full tree as GLB' : 'Export patch as GLB';
+  stage.classList.toggle('world', env);
+  $('assets').setAttribute('aria-pressed', String(!env));
+  $('scenes').setAttribute('aria-pressed', String(env));
+  $('libTitle').textContent = env ? 'Scene library' : 'Asset library';
+  $('search').placeholder = env ? 'Find a scene' : 'Find an asset';
+  $('categories').hidden = env;
+  press('categories', section.id);
+  if (switching) {
+    $('search').value = '';
+    $('list').scrollTop = 0;
+  }
+  renderList();
+  if (!narrow.matches)
+    $('list').querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest' });
+  $('treeSettings').hidden = !tree;
+  $('groundSettings').hidden = tree;
+  $('plantSettings').hidden = env;
+  $('worldSettings').hidden = !env;
+  $('download').hidden = env;
+  $('lod').hidden = !(env || tree);
+  $('reference').hidden = $('photoToggle').hidden = !tree;
+  $('overview').hidden = !env;
+  $('settingTitle').textContent = env ? 'Environment' : tree ? 'Specimen' : 'Vegetation';
+  $('eyebrow').textContent =
+    section.type +
+    '   /   ' +
+    String(section.entries.indexOf(entry) + 1).padStart(2, '0') +
+    ' of ' +
+    section.entries.length;
+  $('name').textContent = entry.sk;
+  $('subtitle').innerHTML =
+    entry.en +
+    (entry.latin ? ' &nbsp;·&nbsp; <i>' + entry.latin + '</i>' : env ? ' · ' + extent(entry) : '');
+  document.title = entry.sk + ' · Zborov Asset Lab';
+  segments(
+    'modes',
+    section.views.map(([key, text, symbol]) => [
+      key,
+      key === 'leaf' && entry.conifer ? 'Needles' : text,
+      symbol,
+    ]),
+    view,
+    setView,
   );
-  ground.rotation.x = -Math.PI / 2;
-  ground.receiveShadow = true;
-  scene.add(ground);
-  const occlusion = document.createElement('canvas');
-  occlusion.width = occlusion.height = 256;
-  const ctx = occlusion.getContext('2d'),
-    gradient = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
-  for (const [r, a] of [
-    [0, 0.73],
-    [0.17, 0.47],
-    [0.39, 0.18],
-    [0.71, 0.06],
-    [1, 0],
-  ])
-    gradient.addColorStop(r, 'rgba(38,39,21,' + a + ')');
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, 256, 256);
-  contact = new THREE.Mesh(
-    new THREE.PlaneGeometry(1, 1),
-    new THREE.MeshBasicMaterial({
-      map: new THREE.CanvasTexture(occlusion),
-      transparent: true,
-      depthWrite: false,
-    }),
+  segments(
+    'quality',
+    [
+      ['auto', 'Auto'],
+      ['full', env ? 'Full nearest' : 'Full detail'],
+    ],
+    state.quality,
+    (k) => {
+      state.quality = k;
+      press('quality', k);
+      if (renderer) renderer.shadowMap.needsUpdate = true;
+      invalidate();
+    },
   );
-  contact.rotation.x = -Math.PI / 2;
-  contact.position.y = 0.002;
-  scene.add(contact);
-  new ResizeObserver(resize).observe(canvas);
-  canvas.addEventListener('webglcontextrestored', () => {
-    renderer.shadowMap.needsUpdate = true;
-    invalidate();
-  });
+  $('quality').hidden = !!renderer?.cpu;
+  $('legend').textContent = env
+    ? 'Teal and gold · near mesh, blue · slices, violet · distant crowns'
+    : 'Teal · 3D foliage, gold · simplified foliage';
+  press('sizes', size);
+  press('forms', variants[variant]);
+  $('facts').replaceChildren();
+  syncPanels();
+}
+function syncPanels() {
+  app.classList.toggle('collapsed', collapsed);
+  $('settings').hidden = collapsed || !$('metrics').hidden || comparing;
+  $('openSettings').hidden = !collapsed || !$('metrics').hidden || comparing || narrow.matches;
+  $('perf').setAttribute('aria-expanded', String(!$('metrics').hidden));
+  $('reference').setAttribute('aria-expanded', String(comparing));
+  stage.classList.toggle('comparing', comparing);
+  $('comparison').hidden = !comparing;
+  $('scrim').hidden = !(
+    app.classList.contains('libraryOpen') || app.classList.contains('settingsOpen')
+  );
   resize();
 }
-
-function resize() {
-  const { clientWidth: w, clientHeight: h } = canvas;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2, Math.sqrt(3500000 / (w * h))));
-  renderer.setSize(w, h, false);
-  camera.aspect = w / h;
-  camera.updateProjectionMatrix();
-  if (tree) preset(currentView, false);
+function panelsOff() {
+  app.classList.remove('libraryOpen', 'settingsOpen');
+  if (narrow.matches) hideMetrics();
+  syncPanels();
 }
-function lightTree() {
-  const h = tree.bounds.max.y,
-    r = tree.bounds.getSize(v()).length() * 0.54;
-  sun.target.position.set(0, h * 0.44, 0);
-  sun.position.set(-1.35, 2.44, 1.32).multiplyScalar(h).add(sun.target.position);
-  Object.assign(sun.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 0.01, far: h * 6 });
+function hideMetrics() {
+  meter.stop();
+  $('metrics').hidden = true;
+}
+function updateLink() {
+  if (suite.running || suite.linked) return;
+  const id = isTree() ? specimenNow().id : section.id + '/' + entry.id;
+  history.replaceState(null, '', '#' + id + '/' + view + (comparing ? '/compare' : ''));
+  if (comparing) showPhoto(specimenNow(), view);
+}
+function compare(show) {
+  if (!isTree()) return;
+  comparing = show;
+  hideMetrics();
+  panelsOff();
+  updateLink();
+}
+function facts() {
+  if (model) {
+    const { count, height, triangles, fruitCount } = model.tree.root.userData;
+    const rows = [
+      ['Height', height.toFixed(2) + ' m'],
+      [entry.conifer ? 'Needles' : 'Leaves', fmt(count)],
+      ['Full triangles', compact(triangles)],
+    ];
+    if (fruitCount) rows.splice(2, 0, ['Fruit', fmt(fruitCount)]);
+    pairs('facts', rows);
+  } else if (world)
+    pairs('facts', [
+      ['Area', extent(entry)],
+      ['Trees', fmt(entry.count * state.density)],
+    ]);
+  else if (patch)
+    pairs('facts', [
+      ['Height', patch.height.toFixed(2) + ' m'],
+      ['Blades', fmt(patch.count)],
+    ]);
+}
+async function select(type, id, next, keep = false) {
+  loading = true;
+  const pending = ++token,
+    switching = section?.id !== type;
+  section = category(type);
+  entry = section.entries.find((x) => x.id === id) ?? section.entries[0];
+  view = section.views.some(([k]) => k === next) ? next : section.views[0][0];
+  if (!isTree()) comparing = false;
+  if (isWorld()) lastScene = entry.id;
+  else lastAsset = [type, entry.id];
+  if (switching) {
+    state.quality = 'auto';
+    collapsed = false;
+  }
+  if (!keep) panelsOff();
+  meter.stop();
+  nav.spin();
+  focus = null;
+  first = performance.now();
+  $('download').disabled = true;
+  $('wait').hidden = false;
+  $('waitText').textContent = isWorld()
+    ? 'Planting ' + fmt(entry.count) + ' trees…'
+    : isTree()
+      ? 'Growing tree…'
+      : 'Preparing patch…';
+  $('still').src = isTree()
+    ? './' + (variant ? specimen(entry.id, 'medium', variant).id : entry.id) + '.png'
+    : './mark.svg';
+  $('poster').hidden = !isTree();
+  updateUI(switching);
+  updateLink();
+  await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  if (pending !== token) return;
+  try {
+    model?.dispose();
+    patch?.dispose();
+    world?.dispose();
+    lens?.release();
+    model = patch = world = null;
+    scene.fog = null;
+    if (isWorld()) {
+      const nextWorld = await makeWorld(entry, scene, sun, renderer?.cpu);
+      if (pending !== token) {
+        nextWorld.dispose();
+        return;
+      }
+      world = nextWorld;
+      scene.add(world.root);
+    } else if (isTree()) {
+      model = treeModel(specimenNow());
+      scene.add(model.visual);
+    } else {
+      patch = buildPatch(entry.id, {
+        density: state.grass,
+        cut: state.cut,
+        moisture: state.moisture,
+      });
+      scene.add(patch.root);
+    }
+    loading = false;
+    $('download').disabled = isWorld();
+    facts();
+    lighting();
+    if (!renderer) {
+      $('waitText').textContent = 'WebGL 2 is unavailable. Try a GPU-enabled browser.';
+      return;
+    }
+    resize(false);
+    setView(view);
+  } catch (e) {
+    console.error(e);
+    loading = false;
+    $('waitText').textContent = 'Could not load this view. ' + e.message;
+    $('poster').hidden = true;
+    if (suite.running) throw e;
+  }
+}
+
+function lighting() {
+  if (!renderer) return;
+  floor.visible = contact.visible = !world;
+  const h = model?.tree.bounds.max.y ?? (world ? 22 : 1.5);
+  const r = world ? 24 : model ? model.tree.bounds.getSize(v()).length() * 0.59 : 1.52;
+  const aim = sun.target.position;
+  if (world) {
+    const a = ((state.hour - 6) * Math.PI) / 14;
+    const strength = state.weather === 'sun' ? 1 : state.weather === 'cloud' ? 0.23 : 0.13;
+    aim.set(entry.start[0], world.layout.elevation(entry.start[0], entry.start[2]), entry.start[2]);
+    sun.position
+      .set(Math.cos(a), Math.max(0.11, Math.sin(a)), 0.47)
+      .multiplyScalar(48)
+      .add(aim);
+    sun.color.set(0xffb064).lerp(new T.Color(0xfff3d6), Math.sin(a));
+    sun.intensity = (1 + 2 * Math.sin(a)) * strength;
+    rim.intensity = 0.25 * strength;
+    sky.intensity = 1.56 + 0.51 * (1 - strength);
+    state.light = 0.49 + 0.17 * Math.sin(a) + 0.53 * strength * Math.sin(a);
+  } else {
+    aim.set(0, h * 0.44, 0);
+    sun.position.set(-1.35, 2.44, 1.32).multiplyScalar(h).add(aim);
+    sun.color.set(0xffefd0);
+    sun.intensity = 3.05;
+    rim.intensity = 1.13;
+    sky.intensity = 1.55;
+    contact.scale.setScalar(model ? model.tree.info.trunk * 16 + h * 0.085 : 2.26);
+  }
+  Object.assign(sun.shadow.camera, {
+    left: -r,
+    right: r,
+    top: r,
+    bottom: -r,
+    near: 0.008,
+    far: h * 6,
+  });
   sun.shadow.camera.updateProjectionMatrix();
-  sun.shadow.normalBias = h * 0.00059;
+  sun.shadow.normalBias = h * 0.00064;
+  sun.shadow.bias = -0.00014;
   renderer.shadowMap.needsUpdate = true;
-  contact.scale.setScalar(tree.info.trunk * 17 + h * 0.075);
-  controls.maxDistance = h * 7;
+  invalidate();
+}
+
+function resize(reframe = true) {
+  if (!renderer) return;
+  if (suite.running) {
+    const pass = suite.phase;
+    if (!pass || loading) return;
+    const w = pass.device ? app.clientWidth : pass.width;
+    const h = pass.device ? app.clientHeight : pass.height;
+    const limit = renderer.cpu ? 405000 : software ? 540000 : 1800000;
+    const ratio = pass.device
+      ? Math.min(software ? 1 : 2, devicePixelRatio, Math.sqrt(limit / (w * h)))
+      : 1;
+    renderer.setPixelRatio(ratio);
+    renderer.setSize(w, h, false);
+    camera.clearViewOffset();
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    return;
+  }
+  const w = canvas.clientWidth,
+    h = canvas.clientHeight;
+  if (!w || !h) return;
+  const budget = renderer.cpu
+    ? world
+      ? 405000
+      : 980000
+    : software
+      ? 540000
+      : world
+        ? 1800000
+        : 2700000;
+  renderer.setPixelRatio(Math.min(software ? 1 : 2, devicePixelRatio, Math.sqrt(budget / (w * h))));
+  renderer.setSize(w, h, false);
+  camera.clearViewOffset();
+  camera.aspect = w / h;
+  const immersive = app.classList.contains('immersive');
+  const left =
+    !narrow.matches && !immersive && !comparing && (!collapsed || !$('metrics').hidden) && !world;
+  const horizontal = left ? Math.min(124, w * 0.14) : 0;
+  const vertical =
+    world || immersive
+      ? 0
+      : narrow.matches
+        ? comparing
+          ? -16
+          : 7
+        : view === 'tree' || view === 'patch'
+          ? 18
+          : 0;
+  camera.setViewOffset(w, h, horizontal, -vertical, w, h);
+  camera.updateProjectionMatrix();
+  if (reframe && !loading && (model || patch) && !meter.active && dirty) frameCamera();
+  invalidate();
+}
+function setView(next, custom) {
+  view = next;
+  dirty = true;
+  meter.stop();
+  nav.spin();
+  if (!model || next !== 'leaf') lens?.release();
+  press('modes', next);
+  stage.classList.toggle('detail', !world && !['tree', 'patch'].includes(view));
+  if (!world)
+    scene.fog = ['branch', 'bark', 'leaf', 'detail'].includes(view)
+      ? new T.Fog(0xf2f4ef, 1, 6)
+      : null;
+  $('instructions').textContent =
+    world && next !== 'orbit'
+      ? 'Drag to look · WASD to move · Shift to speed up' +
+        (next === 'fly' ? ' · Q / E for height' : '')
+      : 'Drag to orbit · Scroll to zoom · Right-drag to pan';
+  if (custom) focus = custom;
+  updateLink();
+  if (loading || !renderer) return;
+  resize(false);
+  frameCamera();
+  if (renderer) renderer.shadowMap.needsUpdate = true;
+}
+function frameCamera() {
+  if (loading || !renderer) return;
+  const hasSide =
+    !suite.running &&
+    !narrow.matches &&
+    !comparing &&
+    !app.classList.contains('immersive') &&
+    (!collapsed || !$('metrics').hidden);
+  camera.fov = world ? (view === 'orbit' ? 51 : 64) : 32;
+  const fy = 0.5 / Math.tan(T.MathUtils.degToRad(camera.fov * 0.5));
+  const portrait = camera.aspect < 0.9;
+  const cx = hasSide ? 0.66 : 0.84,
+    cy = portrait ? 0.57 : comparing ? 0.64 : 0.72;
+  if (world) {
+    nav.set(view, world.layout);
+    const [x, y, z, tx, ty, tz] = entry.start;
+    camera.position.set(x, y, z);
+    orbit.target.set(tx, ty, tz);
+    orbit.maxDistance = entry.length * 2 + 85;
+    if (view === 'walk') {
+      const zz = Math.min(z, entry.length * 0.3);
+      const offset = entry.id === 'river' ? 7.5 : 0;
+      const xx = world.layout.route(zz) + offset;
+      camera.position.set(xx, world.layout.elevation(xx, zz) + 1.65, zz);
+      orbit.target.set(world.layout.route(zz - 8) + offset, camera.position.y - 0.3, zz - 8);
+    }
+    camera.lookAt(orbit.target);
+    nav.set(view, world.layout);
+    if (view === 'orbit') orbit.update();
+  } else if (model || patch) {
+    nav.set('orbit');
+    const bounds = model ? model.tree.bounds : patch.bounds;
+    const dim = bounds.getSize(v()),
+      h = bounds.max.y;
+    let look = bounds.getCenter(v()),
+      dir = v(0.18, model ? 0.12 : 0.54, 1).normalize();
+    const width = Math.max(dim.x, dim.z * 0.95);
+    let distance =
+      fy *
+      Math.max((model ? dim.y : dim.y + 0.55 * width) / cy, width / (camera.aspect * cx)) *
+      1.045;
+    orbit.maxDistance = Math.max(12, h * 10, distance * 1.8);
+    if (model && view === 'tree') look.y = h * 0.49;
+    if (model && view === 'bark') {
+      const trunk = model.tree.root.children[0];
+      const y = Math.min(h * 0.14, 1.26);
+      const ray = new T.Raycaster(v(0, y, h), v(0, 0, -1));
+      const hit = ray.intersectObject(trunk, false)[0];
+      look = hit?.point ?? v(0, y, model.tree.info.trunk);
+      dir = v(0.12, 0.08, 1).normalize();
+      distance =
+        (fy * Math.min(0.71, model.tree.info.trunk * 2.8)) / Math.min(0.75, camera.aspect * cx);
+    } else if (model && view !== 'tree') {
+      focus ??= inspection(model.tree);
+      look = focus.center;
+      dir = focus.direction;
+      const span =
+        view === 'branch'
+          ? Math.max(0.67, focus.length * 8.7)
+          : focus.length * (entry.conifer ? 1.27 : 1.34);
+      distance = (fy * span) / Math.min(portrait ? 0.66 : 0.78, camera.aspect * cx);
+    } else if (patch && view === 'detail') {
+      look = patch.focus;
+      dir = v(0.26, 0.1, 1).normalize();
+      distance = (fy * Math.max(0.148, patch.height * 0.4)) / Math.min(0.8, camera.aspect * cx);
+    }
+    orbit.target.copy(look);
+    camera.position.copy(look).addScaledVector(dir, distance);
+    orbit.update();
+  }
+  camera.updateProjectionMatrix();
+  invalidate();
+}
+function overview() {
+  if (!world) return;
+  setView('orbit');
+  orbit.target.set(0, world.layout.elevation(0, 0), 0);
+  const t = Math.max(entry.width / camera.aspect, entry.length) * 1.22;
+  camera.position.set(0.04 * t, t, 0.18 * t);
+  orbit.update();
+  dirty = false;
+  invalidate();
+}
+function pick(e) {
+  if (!model || loading) return;
+  const rect = canvas.getBoundingClientRect(),
+    point = new T.Vector2(
+      ((e.clientX - rect.left) * 2) / rect.width - 1,
+      1 - (2 * (e.clientY - rect.top)) / rect.height,
+    );
+  const ray = new T.Raycaster();
+  ray.setFromCamera(point, camera);
+  const hit = ray.intersectObject(model.tree.leaves, false)[0];
+  if (!hit) return;
+  const chosen = inspection(model.tree, hit.instanceId);
+  if (chosen.direction.dot(ray.ray.direction) > 0) chosen.direction.negate();
+  chosen.direction.lerp(ray.ray.direction.negate(), 0.31).normalize();
+  setView('leaf', chosen);
 }
 function invalidate() {
-  if (!frame && tree) frame = requestAnimationFrame(render);
+  if (!suite.running && !frame && renderer && !loading && !document.hidden)
+    frame = requestAnimationFrame(render);
 }
-function render(time) {
-  if (transition) {
-    const { start, from, to, at, look } = transition;
-    const u = slowFrame ? 1 : THREE.MathUtils.clamp((time - start) / 560, 0, 1);
-    const t = 1 - (1 - u) ** 4;
-    camera.position.lerpVectors(from, to, t);
-    controls.target.lerpVectors(at, look, t);
-    if (u === 1) transition = null;
+function render(time, measured = false) {
+  const began = performance.now();
+  if (loading || !(model || patch || world)) {
+    frame = 0;
+    return;
   }
-  if (transition && time - last > 100 && time - transition.start > 100) slowFrame = true;
-  controls.update(Math.min(0.06, (time - last) / 1000));
+  const dt = Math.min(0.066, Math.max(0, (time - last) * 0.001));
   last = time;
-  const distance = controls.getDistance();
-  camera.near = Math.max(0.002, distance * 0.008);
-  camera.far = distance + tree.bounds.max.y * 4;
+  const moving = !measured && nav.move(dt);
+  if (meter.active) {
+    const a = baseAngle + Math.PI * 2 * Math.min(1, meter.elapsed / 10);
+    camera.position.x = orbit.target.x + baseRadius * Math.sin(a);
+    camera.position.z = orbit.target.z + baseRadius * Math.cos(a);
+    camera.lookAt(orbit.target);
+  }
+  const distance = orbit.getDistance();
+  camera.near = world
+    ? Math.max(0.055, (camera.position.y - 25) * 0.002)
+    : Math.max(0.0017, distance * 0.007);
+  camera.far = world ? 6500 : distance + (model ? model.tree.bounds.max.y * 4 : 8);
   camera.updateProjectionMatrix();
-  if (currentView !== 'tree') {
-    fog.near = distance + 0.14;
-    fog.far = fog.near + (currentView === 'leaf' ? 2.25 : 6.3);
+  camera.updateMatrixWorld();
+  const seconds = time * 0.001;
+  let counts, loadInfo;
+  if (world) {
+    state.wide = camera.position.y > 74;
+    counts = world.update(camera, seconds, state);
+  } else {
+    if (scene.fog) {
+      scene.fog.near = distance + 0.14;
+      scene.fog.far = scene.fog.near + (view === 'leaf' ? 2.35 : 5.6);
+    }
+    if (model) {
+      const branchDepth = view === 'branch' && distance < 4 ? distance + 0.32 : 0;
+      const detail = model.update(camera, state.quality, state.debug, branchDepth);
+      loadInfo = [
+        entry.conifer ? '3D shoots' : '3D leaves',
+        fmt(detail) + ' / ' + fmt(model.tree.leaves.count),
+      ];
+    } else patch.update(seconds, state.wind);
   }
-  const first = renderer.shadowMap.needsUpdate;
-  const close = distance < tree.info.height && !renderer.shadowMap.needsUpdate;
-  if (close) {
-    camera.updateMatrixWorld();
-    visible.update(camera);
-    visible.mesh.visible = true;
-    tree.leaves.visible = false;
-  }
-  if (currentView === 'leaf' && !transition) {
-    scene.background = bg;
+  const submitted = performance.now();
+  renderer.info.reset();
+  if (view === 'leaf' && !software) {
+    scene.background = new T.Color(0xf1f4ee);
     lens.draw(scene, camera, distance);
     scene.background = null;
   } else renderer.render(scene, camera);
-  tree.leaves.visible = true;
-  visible.mesh.visible = false;
-  frame = 0;
-  if (first) {
-    // Skip the camera flight when even a single full-detail frame is slow.
-    const id = requestId;
-    requestAnimationFrame((now) => {
-      if (requestId === id) {
-        slowFrame = now - time > 100;
-        $('wait').hidden = true;
-      }
-    });
-  }
-  if (transition || rotating) invalidate();
-}
-function setRotation(on) {
-  rotating = on;
-  controls.autoRotate = on;
-  $('orbit').setAttribute('aria-pressed', String(on));
-  invalidate();
-}
-function pressed(field, value) {
-  document
-    .querySelectorAll('[data-' + field + ']')
-    .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[field] === value)));
-}
-function preset(view, smooth = true, custom = null) {
-  if (!tree) return;
-  if (view !== 'leaf' && currentView === 'leaf') lens?.release();
-  const { info, bounds } = tree;
-  currentView = renderer ? view : 'tree';
-  pressed('view', currentView);
-  stage.classList.toggle('closeup', currentView !== 'tree');
-  const source = refs[info.kind];
-  if (!$('comparison').hidden)
-    showPhoto(
-      info,
-      currentView,
-      currentView === 'tree' ? (info.size === 'small' ? source.small : source.tree) : source.leaf,
-    );
-  $('reference').title = 'View ' + info.en.toLowerCase() + ' reference photograph';
-  history.replaceState(
-    null,
-    '',
-    '#' + info.id + '/' + currentView + ($('comparison').hidden ? '' : '/compare'),
-  );
-  if (!renderer) return;
-  setRotation(false);
-
-  const w = canvas.clientWidth,
-    h = canvas.clientHeight;
-  const portrait = matchMedia('(max-width:760px), (max-aspect-ratio:4/5)').matches;
-  const fy = 0.5 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-  let to, look;
-  camera.clearViewOffset();
-  scene.fog = view === 'tree' ? null : fog;
-  if (view === 'tree') {
-    const extent = bounds.getSize(v());
-    look = bounds.getCenter(v());
-    look.y = bounds.max.y * 0.5;
-    const compare = !$('comparison').hidden;
-    const y = portrait && !compare ? Math.min(0.35, 120 / h) : 0.06;
-    const gap = portrait ? 0.105 : 0.115;
-    const ww = compare ? 0.82 : portrait ? 0.84 : w <= 1040 ? 0.6 : 0.656;
-    const centerX = compare ? 0.48 : portrait ? 0.5 : w <= 1040 ? 0.6 : 0.567;
-    camera.setViewOffset(w, h, w * (0.5 - centerX), h * (gap - y) * 0.5, w, h);
-    const width = Math.max(extent.x, extent.z * 0.94);
-    const d = fy * Math.max(extent.y / (1 - y - gap), width / (ww * camera.aspect));
-    to = v(0.187, 0.105, 1)
-      .normalize()
-      .multiplyScalar(d * 1.026)
-      .add(look);
-  } else {
-    const { center, direction, length } = custom ?? focus;
-    look = center;
-    const span =
-      view === 'branch'
-        ? info.kind === 'birch'
-          ? 0.84
-          : 1.23
-        : length * (info.kind === 'spruce' ? 1.22 : 1.39);
-    const d = (fy * span) / Math.min(portrait ? 0.73 : 0.87, camera.aspect * (portrait ? 0.8 : 0.68));
-    to = direction.clone().multiplyScalar(d).add(look);
-    camera.setViewOffset(w, h, portrait ? 0 : -w * 0.038, portrait ? -h * 0.05 : 0, w, h);
-  }
-  if (smooth && !slowFrame && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
-    transition = {
-      from: camera.position.clone(),
-      at: controls.target.clone(),
-      to,
-      look,
-      start: performance.now(),
+  if (measured) {
+    const end = performance.now();
+    return {
+      update: submitted - began,
+      submit: end - submitted,
+      cpu: end - began,
+      calls: renderer.info.render.calls,
+      triangles: renderer.info.render.triangles,
+      visible: counts?.visible,
+      mesh: counts?.high,
+      slices: counts?.layers,
+      far: counts?.far,
+      blades: world?.field.stats.blades ?? patch?.count,
+      detail: model?.high ?? counts?.detail,
     };
-  } else {
-    transition = null;
-    camera.position.copy(to);
-    controls.target.copy(look);
-    controls.update();
   }
-  invalidate();
-}
-async function select(kind, size, view) {
-  const id = ++requestId;
-  pendingKind = kind;
-  pendingSize = size;
-  $('wait').hidden = false;
-  $('download').disabled = true;
-  pressed('kind', kind);
-  pressed('size', size);
-  await waitForPaint();
-  if (id !== requestId) return;
-  try {
-    if (tree) {
-      if (visible) {
-        visible.mesh.removeFromParent();
-        visible.mesh.dispose();
-      }
-      disposeTree(tree);
-      if (tree.info.kind !== kind) {
-        for (const m of Object.values(materials)) {
-          m.map?.dispose();
-          m.dispose();
-        }
-        materials = null;
-      }
-    }
-    materials ??= createMaterials(kind);
-    tree = buildTree(kind, size, materials);
-    focus = inspection(tree);
-    const { sk, latin, count, triangles, height } = tree.root.userData;
-    $('name').textContent = sk;
-    $('latin').textContent = latin;
-    $('height').textContent = height.toFixed(2) + ' m';
-    $('count').textContent = number.format(count);
-    $('unit').textContent = kind === 'spruce' ? 'Needles' : 'Leaves';
-    $('faces').textContent =
-      triangles > 1e6 ? (triangles / 1e6).toFixed(2) + ' M' : Math.round(triangles / 1000) + ' K';
-    $('faces').title = number.format(triangles);
-    $('macro').textContent = kind === 'spruce' ? 'Needles' : 'Leaf';
-    if (renderer) {
-      visible = closeFoliage(tree.leaves);
-      scene.add(tree.root, visible.mesh);
-      lightTree();
-    } else {
-      $('still').src = './' + (size === 'medium' ? kind : tree.info.id) + '.png';
-      $('still').alt = sk + ' · ' + size + ' silhouette';
-    }
-    preset(view, false);
-    $('download').disabled = false;
-  } catch (error) {
-    console.error(error);
-    toast('Unable to build this tree. Reload to try again.');
+  if (first) {
     $('wait').hidden = true;
-  } finally {
-    if (!renderer) $('wait').hidden = true;
+    $('poster').hidden = true;
+    meter.resets(performance.now() - first);
+    first = 0;
   }
+  meter.tick(time, { counts, blades: world?.field.stats.blades ?? patch?.count, loadInfo });
+  frame = 0;
+  if (
+    moving ||
+    !$('metrics').hidden ||
+    world?.trees.pending ||
+    ((world || patch) && state.wind > 0)
+  )
+    invalidate();
 }
-function zoom(scale) {
-  if (!renderer || !tree) return;
-  transition = null;
-  const d = controls.getDistance();
-  const length = THREE.MathUtils.clamp(d * scale, controls.minDistance, controls.maxDistance);
-  camera.position.sub(controls.target).setLength(length).add(controls.target);
-  controls.update();
-  invalidate();
-}
-async function exportGLB() {
-  const specimen = tree;
+async function download() {
+  if (loading || (!model && !patch)) return;
+  const file = (model ? model.tree.info.id : entry.id) + '.glb';
+  const ref = model?.tree.root ?? patch.root,
+    seq = token;
   $('download').disabled = true;
-  toast('Packing ' + specimen.info.id + '.glb…');
+  toast('Packing ' + file + '…');
   try {
     const { GLTFExporter } = await import('./vendor/exporters/GLTFExporter.js');
-    const data = await new GLTFExporter().parseAsync(specimen.root, { binary: true });
-    const url = URL.createObjectURL(new Blob([data], { type: 'model/gltf-binary' }));
+    const data = await new GLTFExporter().parseAsync(ref, { binary: true, onlyVisible: false });
     const a = document.createElement('a');
+    const url = URL.createObjectURL(new Blob([data], { type: 'model/gltf-binary' }));
     a.href = url;
-    a.download = specimen.info.id + '.glb';
+    a.download = file;
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
-    toast(a.download + ' · ' + (data.byteLength / 1e6).toFixed(1) + ' MB');
-  } catch (error) {
-    console.error(error);
-    toast('GLB export failed. Try a smaller size.');
+    toast(file + ' · ' + (data.byteLength / 1e6).toFixed(1) + ' MB');
+  } catch (e) {
+    console.error(e);
+    toast('GLB export failed. Try a smaller specimen.');
   } finally {
-    $('download').disabled = false;
+    if (seq === token) $('download').disabled = false;
   }
 }
-function compare(enabled) {
-  $('comparison').hidden = !enabled;
-  $('reference').setAttribute('aria-expanded', String(enabled));
-  stage.classList.toggle('comparing', enabled);
-  $('close').tabIndex = enabled ? 0 : -1;
-  $(enabled ? 'close' : 'reference').focus({ preventScroll: true });
-  if (tree) preset(currentView, false);
+
+$('search').oninput = renderList;
+$('scenes').onclick = () => {
+  if (!isWorld()) select('scenes', lastScene, 'orbit');
+  else if (narrow.matches) $('browse').click();
+};
+$('assets').onclick = () => {
+  if (isWorld()) select(...lastAsset);
+  else if (narrow.matches) $('browse').click();
+};
+segments(
+  'categories',
+  registry.filter((s) => s.id !== 'scenes').map((s) => [s.id, s.label]),
+  'trees',
+  (type) => {
+    if (section.id !== type) select(type, category(type).entries[0].id, null, true);
+  },
+);
+specific('sizes', sizes, (k) => {
+  size = k;
+  select('trees', entry.id, view, true);
+});
+specific('forms', variants, (k) => {
+  variant = variants.indexOf(k);
+  select('trees', entry.id, view, true);
+});
+segments(
+  'weather',
+  [
+    ['sun', 'Sun'],
+    ['cloud', 'Cloud'],
+    ['mist', 'Mist'],
+  ],
+  state.weather,
+  (k) => {
+    state.weather = k;
+    press('weather', k);
+    lighting();
+  },
+);
+if (renderer?.cpu) $('wind').value = '0';
+for (const input of document.querySelectorAll('input[type=range]')) {
+  const key = input.id,
+    output = input.parentNode.querySelector('output');
+  const set = () => {
+    state[key] = input.valueAsNumber / (key === 'hour' ? 1 : 100);
+    output.value =
+      key === 'hour'
+        ? Math.floor(state[key]) + ':' + (state[key] % 1 ? '30' : '00')
+        : input.value + '%';
+  };
+  set();
+  input.oninput = () => {
+    set();
+    if (key === 'hour') lighting();
+    if (key === 'density') facts();
+    invalidate();
+  };
+  input.onchange = () => {
+    if (patch && key !== 'wind') select(section.id, entry.id, view, true);
+  };
 }
-$('reference').onclick = () => compare(true);
-$('close').onclick = () => compare(false);
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !$('comparison').hidden) compare(false);
-});
-setup();
-let pointer;
-canvas.addEventListener('pointerdown', (event) => {
-  pointer = event.isPrimary ? [event.clientX, event.clientY] : null;
-});
-canvas.addEventListener('pointerup', (event) => {
-  if (
-    !tree ||
-    !pointer ||
-    Math.hypot(event.clientX - pointer[0], event.clientY - pointer[1]) > 4 ||
-    event.button !== 0
-  )
+$('bench').onclick = () => {
+  if (loading || !renderer) return;
+  if (meter.active) {
+    meter.stop();
     return;
-  pointer = null;
-  const rect = canvas.getBoundingClientRect();
-  const ndc = new THREE.Vector2(
-    ((event.clientX - rect.left) / rect.width) * 2 - 1,
-    1 - ((event.clientY - rect.top) / rect.height) * 2,
-  );
-  const ray = new THREE.Raycaster();
-  ray.setFromCamera(ndc, camera);
-  const hit = ray.intersectObject(tree.leaves, false)[0];
-  if (!hit) return;
-  const chosen = inspection(tree, hit.instanceId);
-  if (chosen.direction.dot(ray.ray.direction) > 0) chosen.direction.negate();
-  chosen.direction.lerp(ray.ray.direction.negate(), 0.31).normalize();
-  preset('leaf', true, chosen);
+  }
+  setView(section.views[0][0]);
+  const d = camera.position.clone().sub(orbit.target);
+  baseAngle = Math.atan2(d.x, d.z);
+  baseRadius = Math.hypot(d.x, d.z);
+  meter.run((model ? model.tree.info.id : entry.id) + ' · ' + (patch ? 'patch' : state.quality));
+  invalidate();
+};
+$('debug').onchange = () => {
+  state.debug = $('debug').checked;
+  invalidate();
+};
+$('perf').onclick = () => {
+  if (!$('metrics').hidden) {
+    hideMetrics();
+    panelsOff();
+    return;
+  }
+  if (comparing) compare(false);
+  panelsOff();
+  $('metrics').hidden = false;
+  if (narrow.matches) app.classList.add('settingsOpen');
+  syncPanels();
+  invalidate();
+};
+$('closeMetrics').onclick = () => {
+  hideMetrics();
+  panelsOff();
+};
+$('hideSettings').onclick = () => {
+  if (!narrow.matches) collapsed = true;
+  panelsOff();
+};
+$('openSettings').onclick = () => {
+  collapsed = false;
+  syncPanels();
+};
+$('browse').onclick = () => {
+  panelsOff();
+  app.classList.add('libraryOpen');
+  syncPanels();
+};
+$('tune').onclick = () => {
+  hideMetrics();
+  collapsed = false;
+  app.classList.add('settingsOpen');
+  syncPanels();
+};
+$('dismiss').onclick = $('scrim').onclick = panelsOff;
+$('download').onclick = download;
+$('reference').onclick = () => compare(!comparing);
+$('photoToggle').onclick = () => compare(true);
+$('closePhoto').onclick = () => compare(false);
+$('overview').onclick = overview;
+$('reset').onclick = () => {
+  focus = null;
+  setView(section.views[0][0]);
+};
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || app.classList.contains('immersive')) return;
+  if (comparing) compare(false);
+  else {
+    hideMetrics();
+    panelsOff();
+  }
 });
-$('orbit').onclick = () => setRotation(!rotating);
-$('reset').onclick = () => preset('tree');
-$('plus').onclick = () => zoom(0.72);
-$('minus').onclick = () => zoom(1 / 0.72);
-$('download').onclick = exportGLB;
-document
-  .querySelectorAll('[data-kind]')
-  .forEach((b) => (b.onclick = () => select(b.dataset.kind, pendingSize ?? init.size, currentView)));
-document
-  .querySelectorAll('[data-size]')
-  .forEach((b) => (b.onclick = () => select(pendingKind ?? init.kind, b.dataset.size, currentView)));
-document.querySelectorAll('[data-view]').forEach((b) => (b.onclick = () => preset(b.dataset.view)));
-canvas.addEventListener('keydown', (e) => {
-  if (['+', '='].includes(e.key)) zoom(0.8);
-  if (e.key === '-') zoom(1.25);
-  if (e.key === 'Home') preset('tree');
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) invalidate();
+  else meter.stop();
 });
-if (startComparing) compare(true);
-select(init.kind, init.size, initialView);
+fullscreen(() => {
+  panelsOff();
+  resize();
+});
+narrow.addEventListener('change', () => {
+  collapsed = false;
+  app.classList.remove('libraryOpen');
+  app.classList.toggle('settingsOpen', narrow.matches && !$('metrics').hidden);
+  syncPanels();
+});
+orbit.addEventListener('start', () => {
+  dirty = false;
+  meter.stop();
+});
+canvas.addEventListener(
+  'wheel',
+  () => {
+    dirty = false;
+  },
+  { passive: true },
+);
+if (renderer) {
+  if (renderer.cpu) {
+    $('perf').title = 'Performance · CPU preview';
+  }
+  renderer.info.autoReset = false;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false;
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.04;
+  const resolution = software ? 512 : Math.min(renderer.capabilities.maxTextureSize, 1536);
+  sun.shadow.mapSize.set(resolution, resolution);
+  new ResizeObserver(() => resize()).observe(canvas);
+  canvas.addEventListener('webglcontextrestored', () => {
+    renderer.shadowMap.needsUpdate = true;
+    invalidate();
+  });
+}
+const suite = benchmark({
+  cpu: renderer?.cpu,
+  supported: () => !!renderer,
+  lost: () => context?.isContextLost() ?? false,
+  mode: () =>
+    renderer?.cpu
+      ? 'CPU preview'
+      : 'WebGL 2' +
+        (software ? ' software' : '') +
+        ' · AA ' +
+        (context?.getContextAttributes()?.antialias ? 'on' : 'off'),
+  link: updateLink,
+  memory: () => estimate(scene),
+  capture() {
+    const original = {
+      section: section.id,
+      entry: entry.id,
+      view,
+      comparing,
+      size,
+      variant,
+      lastAsset,
+      lastScene,
+      collapsed,
+      state: { ...state },
+    };
+    ++token;
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    meter.stop();
+    hideMetrics();
+    nav.spin();
+    comparing = false;
+    size = 'medium';
+    variant = 0;
+    Object.assign(state, {
+      hour: 15.5,
+      density: 1,
+      grass: 1,
+      wind: 0.27,
+      cut: 1,
+      moisture: 0.5,
+      weather: 'sun',
+      quality: 'auto',
+      debug: false,
+    });
+    return original;
+  },
+  async prepare(task) {
+    if (task.device) {
+      resize(false);
+      frameCamera();
+    } else await select(task.category, task.id, task.view);
+    const target = orbit.target.clone(),
+      offset = camera.position.clone().sub(target);
+    const up = v(0, 1, 0);
+    return {
+      width: canvas.width,
+      height: canvas.height,
+      render(t, u) {
+        camera.position
+          .copy(offset)
+          .applyAxisAngle(up, task.arc * (u - 0.5))
+          .add(target);
+        camera.lookAt(target);
+        return render(t, true);
+      },
+    };
+  },
+  async restore(o) {
+    size = o.size;
+    variant = o.variant;
+    comparing = o.comparing;
+    Object.assign(state, o.state);
+    await select(o.section, o.entry, o.view);
+    if (!suite.running) {
+      lastAsset = o.lastAsset;
+      lastScene = o.lastScene;
+      collapsed = o.collapsed;
+      Object.assign(state, o.state);
+      press('quality', state.quality);
+      press('weather', state.weather);
+      syncPanels();
+      invalidate();
+    }
+  },
+});
+function route() {
+  const [id, a, b] = location.hash.slice(1).split('/');
+  if (id === 'benchmark') suite.ready();
+  const spec = trees.find((t) => t.id === id);
+  if (spec) {
+    size = spec.size;
+    variant = spec.variant;
+    comparing = b === 'compare';
+    select('trees', spec.kind, a);
+  } else if (category(id)) select(id, a, b);
+  else select('trees', 'oak', 'tree');
+}
+window.addEventListener('hashchange', route);
+route();

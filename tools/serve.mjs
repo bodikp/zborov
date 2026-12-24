@@ -9,6 +9,9 @@ const mime = {
   '.woff2': 'font/woff2',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.jpg': 'image/jpeg',
+  '.json': 'application/json',
 };
 const server = createServer(async (req, res) => {
   try {

@@ -1,8 +1,6 @@
 # Zborov
 
-A project for building and exploring interactive 3D environments in the browser. The Zborov village viewer is the first application.
-
-The Asset Lab is the first runnable part of this repository. It lets you inspect nine summer trees and compare them with photographs. The tree generator is independent of the lab UI and its lighting.
+[Open the public Asset Lab](https://zborov-asset-lab.bodikp.chatgpt.site/) to inspect procedural 3D assets, compare them with photographs and explore outdoor scenes. Assets and Scenes share one browser application, camera system and performance panel.
 
 ## Research
 
@@ -10,7 +8,7 @@ The Asset Lab is the first runnable part of this repository. It lets you inspect
 
 ## Run the lab
 
-Use Node.js 22 or newer and npm. A WebGL 2 browser is needed for the interactive view.
+Use Node.js 22 or newer and npm. WebGL 2 is recommended.
 
 ```sh
 npm ci
@@ -18,25 +16,44 @@ npm run build
 npm run serve
 ```
 
-Open [the lab](http://127.0.0.1:4173/) or go straight to the [oak leaf comparison](http://127.0.0.1:4173/#oak-medium/leaf/compare). The build writes a static site to `dist/` and includes Three.js, fonts, license files and the reference pictures locally. Only the external reference links need internet access after the build.
+Open [the lab](http://127.0.0.1:4173/), [a cherry](http://127.0.0.1:4173/#cherry-medium-b/tree), [an oak leaf comparison](http://127.0.0.1:4173/#oak-medium/leaf/compare) or [the orchard](http://127.0.0.1:4173/#scenes/orchard/orbit). The static build includes Three.js, fonts, license files, the generated texture atlas and the reference photographs. External source links require internet access.
 
-- Pick a species and S, M or L. Each size grows from a separate seed, trunk taper and branch layout. The leaf size distribution stays within the same range.
-- Drag to orbit. Use a wheel or pinch to zoom. Right-drag or drag with two fingers to pan.
-- Choose Tree, Branch or Leaf (Needles on spruce). Click or tap foliage to move the camera to the selected instance. Reset returns to the whole tree.
-- Select **Compare with photo** to keep the live tree beside a photograph. On a narrow screen, use the picture icon. Switching view also switches the reference. Each example illustrates the species, without matching the exact age, season or location of an individual model.
-- **Export GLB** saves one complete specimen at any zoom level. The resulting file contains meshes, materials, instance transforms and colors. The inspection light rig, lens blur and reference photographs stay in the lab.
+- **Assets** filters by Slovak, English, scientific or internal name. Search works without diacritics. Each tree has three sizes and three independently seeded growth forms. Rotate by dragging, zoom with the wheel or pinch, and pan with a right-drag or two fingers. Tap a leaf to inspect that instance. Use the bark, branch and foliage views to compare against photographs.
+- **Export GLB** saves the full source specimen, including the per-instance foliage transforms and colors even when the viewer simplifies it. Grass exports are static snapshots. Reference photos, wind shaders, light rigs and the macro lens stay in the browser.
+- **Scenes** opens the scale studies. Select Orbit, Walk or Fly. Drag to look in Walk and Fly, use WASD or the arrow keys to move, Shift for speed and Q / E for altitude. Touch controls provide a movement pad and flight buttons. Walking follows the terrain without object collision detection.
+- **Fullscreen** uses the top-right control or F. Press F, Esc or the on-screen exit button to leave. Browsers that deny native fullscreen can still expand the viewer within the tab.
+- **Performance** reports recent frame rate and p95 frame interval, submitted triangles and draw calls, estimated buffer and map memory, selection-to-first-frame time and tree detail distribution. Use the repeatable ten-second orbit to compare settings on the same device at the same resolution. Estimates exclude render targets, shaders and driver allocations. The load timer excludes downloading the app shell and GPU synchronization.
 
-## Pack contents
+## Compare devices
 
-Heights are approximate above-ground bounds in metres. Counts in the last column are individual leaves or needles for the large specimen.
+[Open the benchmark](https://zborov-asset-lab.bodikp.chatgpt.site/#benchmark) and tap **Run benchmark**, or press **Benchmark** in the lab header for an immediate run. Leave the tab visible and keep the device in one orientation. The test usually takes 35–60 seconds. A hidden tab, a resize or Stop ends the run and preserves any complete passes.
 
-| Slovak name | English name | Scientific name | S | M | L | L foliage |
+The first six passes use 1280 × 720 on WebGL 2. They cover the medium oak, a cherry leaf, a meadow in wind, an orchard, a forest and the 50,000-tree valley. The last pass repeats the valley motion in the full viewer with the current aspect ratio and normal pixel budget. The CPU preview uses 640 × 360 for its first six passes and is labeled separately. It cannot be compared directly with WebGL 2.
+
+Each pass warms up for at least 850 ms and measures at least 3.6 s of frame intervals. The report includes the app revision when built with a Git SHA, browser and device class, idle animation callback rate, canvas resolution, FPS, frame counts and percentiles, update and rendering submission time, slow frames, peak work and memory estimates. Submission time measures CPU work including any driver stalls. It does not measure GPU execution directly. The device-size pass reuses the loaded valley. Browser scheduling, display refresh limits, power saving and thermal throttling can affect results.
+
+Use **Copy results**, or expand **View report** to select the text manually. The app never uploads benchmark results. Note the exact device model, browser and power mode when comparing runs. For consistent comparisons, keep orientation and power settings the same.
+
+## Vegetation catalog
+
+108 modeled trees = 12 species × small, medium and large × natural, upright and irregular. The original specimen URLs select the natural form. The table reports measured natural-form heights in metres and individual leaf or needle counts for the large tree.
+
+| Slovak | English | Scientific | S | M | L | L foliage |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
 | Dub letný | Pedunculate oak | *Quercus robur* | 3.13 | 6.51 | 10.99 | 76,064 |
 | Breza previsnutá | Silver birch | *Betula pendula* | 3.22 | 7.40 | 12.77 | 64,934 |
 | Smrek obyčajný | Norway spruce | *Picea abies* | 2.46 | 5.46 | 9.55 | 2,251,128 |
+| Buk lesný | European beech | *Fagus sylvatica* | 3.19 | 7.00 | 12.64 | 86,574 |
+| Jedľa biela | Silver fir | *Abies alba* | 2.57 | 6.08 | 10.96 | 1,925,616 |
+| Lipa malolistá | Small-leaved lime | *Tilia cordata* | 2.86 | 6.19 | 10.84 | 74,627 |
+| Hrab obyčajný | European hornbeam | *Carpinus betulus* | 2.55 | 6.47 | 9.79 | 61,169 |
+| Jelša lepkavá | Black alder | *Alnus glutinosa* | 3.23 | 7.14 | 12.45 | 66,776 |
+| Vŕba krehká | Crack willow | *Salix × fragilis* | 2.80 | 6.10 | 10.31 | 70,437 |
+| Jabloň domáca | Domestic apple | *Malus domestica* | 2.06 | 3.57 | 5.76 | 35,622 |
+| Čerešňa vtáčia | Sweet cherry | *Prunus avium* | 2.65 | 5.25 | 8.71 | 47,166 |
+| Hruška obyčajná | European pear | *Pyrus communis* | 2.47 | 5.04 | 8.55 | 47,708 |
 
-[Zborov's development programme, p. 11](https://www.zborov.sk/dokumenty/uradna-tabula/PRO_Zborov_MA_V1.pdf#page=11) reports beech as the most prevalent broadleaf and also lists birch, oak and spruce. [Lesník, April 2021, p. 25](https://www.lesy.sk/files/lesy/media/casopis-lesnik/casopisy-pdf/2021/lesnik-2021-04-web.pdf#page=25) records 32 pedunculate oaks planted during restoration of the castle avenue. Silver birch and Norway spruce are regional species choices. The municipal text gives the general names only. The three species were selected for visual contrast. Local abundance varies.
+[Zborov's development programme, p. 11](https://www.zborov.sk/dokumenty/uradna-tabula/PRO_Zborov_MA_V1.pdf#page=11) reports beech as the most prevalent broadleaf and also lists birch, oak and spruce. [Lesník, April 2021, p. 25](https://www.lesy.sk/files/lesy/media/casopis-lesnik/casopisy-pdf/2021/lesnik-2021-04-web.pdf#page=25) records 32 pedunculate oaks planted during restoration of the castle avenue. Silver birch and Norway spruce are regional species choices. The municipal text gives the general names only. The first three species were selected for visual contrast. The broader catalog adds woodland, riparian, avenue and cultivated fruit trees as plausible subjects for scenes. Local abundance varies.
 
 ### Photo study
 
@@ -46,39 +63,66 @@ Heights are approximate above-ground bounds in metres. Counts in the last column
 | Birch | Opened gaps around the pale trunk and lengthened the fine hanging sprays. Dark horizontal marks break up the bark. Leaves have a longer stalk and a double-toothed margin. | [Young form](https://www.vdberk.sk/stromy/betula-pendula/) · [Crown](https://www.sadko-plant.ru/catalog/index.html/nid/6880) · [Leaf](https://www.flora-cs.com/foto/cz/143528/) |
 | Spruce | Spaced the major whorls farther apart, lowered their side shoots and turned up the tips. Increased needle density within each spray and added a terminal bud. | [Young form](https://dvorik.ua/ru/product/el-obyknovennaya-picea-abies-25-30-p9) · [Crown](https://www.baumprojekt.de/artikel/baum-des-jahres-2017.html) · [Needles](https://treesplanet.blogspot.com/2016/05/picea-abies-norway-spruce.html) |
 
-See [photo credits and licenses](apps/asset-lab/photos/CREDITS.md) for the six reference images in the lab. Bark, blades, branches and needles are generated independently. The assets are original procedural approximations. Leaf meshes and shoot geometry repeat within each species, and there can be intersections between neighboring leaves.
+The [36 reference images and their credits](apps/asset-lab/photos/CREDITS.md) cover crown, bark and foliage. They illustrate botanical features across different ages, seasons and locations. The meshes and materials are procedurally generated. Leaves and needle sprays repeat within each crown and can intersect neighboring geometry.
 
-## Using the trees
+[Grass and ground recipes](assets/ground/catalog.js) combine meadow bluegrass, red fescue, cocksfoot, tall oatgrass, Timothy and reed canary grass into a mown lawn, village yard, overgrown garden, wildflower meadow, roadside verge, stream bank and forest floor. Density, cut height and moisture affect patches. Ground cover includes small flowers, litter or moss depending on the habitat.
+
+## Scale studies
+
+These layouts are synthetic tests. The landmarks and houses are schematic scale cues. Their dimensions, positions and tree populations are not historical or geographic survey results.
+
+| Scene | Footprint | Trees at 100% |
+| --- | --- | ---: |
+| [Village garden](https://zborov-asset-lab.bodikp.chatgpt.site/#scenes/garden/orbit) | 20 × 20 m | 5 |
+| [Mixed grove](https://zborov-asset-lab.bodikp.chatgpt.site/#scenes/grove/orbit) | 48 × 48 m | 30 |
+| [Orchard](https://zborov-asset-lab.bodikp.chatgpt.site/#scenes/orchard/orbit) | 80 × 80 m | 50 |
+| [Village street](https://zborov-asset-lab.bodikp.chatgpt.site/#scenes/street/walk) | 250 × 60 m | 100 |
+| [Kamenec](https://zborov-asset-lab.bodikp.chatgpt.site/#scenes/river/orbit) | 400 × 150 m | 500 |
+| [Castle forest](https://zborov-asset-lab.bodikp.chatgpt.site/#scenes/forest/orbit) | 500 × 500 m | 5,000 |
+| [Zborov valley](https://zborov-asset-lab.bodikp.chatgpt.site/#scenes/valley/orbit) | 2 × 2 km | 50,000 |
+
+The build projects the 36 medium growth forms into a shared texture atlas. Far trees use a front, side or top cutout scaled for age. Closer trees use four depth slices, up to 128 trees. A 32 m grid culls groups before testing individual crowns. The nearest tree can promote to real branch geometry after a short dwell. Proximity to individual blades or shoots switches those instances from cutouts to 3D geometry. Crossing these thresholds can cause visible transitions. Grass streams around the camera in 2 m tiles with three detail ranges. Adjust density, sky conditions, sun and wind from Environment.
+
+WebGL **Full detail** forces the original specimen, which can reach roughly 21 million triangles. **Full nearest** limits this override to one tree in a scene. The CPU preview uses a software depth buffer if WebGL 2 is unavailable. It keeps the interactive camera, simplified foliage, photo comparisons and exports, with reduced lighting, initially still wind and a smaller landscape resolution. It is unsuitable for measuring GPU performance.
+
+## Reusing assets
 
 ```js
 import { buildTree, disposeTree } from './assets/vegetation/growth.js';
 import { createMaterials } from './assets/vegetation/materials.js';
+import { buildPatch } from './assets/ground/index.js';
 
-const materials = createMaterials('birch');
-const tree = buildTree('birch', 'medium', materials);
-scene.add(tree.root);
-// On removal, disposeTree(tree) releases the meshes and their instance buffers.
-// The owner can share materials across trees and dispose them when done.
+const materials = createMaterials('cherry');
+const tree = buildTree('cherry', 'medium', materials, 1);
+const meadow = buildPatch('meadow', { density: 0.8 });
+scene.add(tree.root, meadow.root);
+// In the frame loop
+meadow.update(seconds, 0.3);
+// When the assets are removed
+meadow.dispose();
+disposeTree(tree);
+for (const m of Object.values(materials)) {
+  m.map?.dispose();
+  m.dispose();
+}
 ```
 
-Coordinates are Y-up in metres. The trunk starts at the origin. Shallow roots extend slightly below the ground. `assets/vegetation/catalog.js` defines the forms. `growth.js` produces the hierarchy and estimates exposure to the sky. `geometry.js` constructs tubes and foliage. `materials.js` paints bark grain, lenticels and leaf venation on a canvas. The browser and Node exporter use the same algorithms. Small texture differences between canvas implementations are possible.
+Coordinates are Y-up in metres. Roots start at the origin. Tree generators, ground recipes and seeded placements live in separate modules under [assets](assets/). The lab owns rendering, input, comparison, telemetry and export. Add future asset families to the shared catalog in [viewer.js](apps/asset-lab/viewer.js) and provide their construction, camera presets and cleanup there. Scene recipes live in [landscapes.js](assets/scenes/landscapes.js).
 
 ```sh
 npm test
 npm run assets
 ```
 
-The tests cover determinism, triangle winding, numeric validity, the catalogue, instance selection and camera culling. The second command generates the nine GLBs under `exports/`, checks their instance counts and runs the Khronos glTF validator. Generated files are excluded from Git. Use a glTF 2.0 loader that supports [EXT_mesh_gpu_instancing](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Vendor/EXT_mesh_gpu_instancing). Three.js GLTFLoader also recognizes the per-instance color attribute. Viewers without support for instance colors can lose some canopy shading.
-
-The full-resolution tree uses three scene meshes. Each broadleaf blade is an instance. A spruce shoot groups 88 individual needles. The large spruce has about 19.93 million triangles after instancing. The lab draws on demand, caches shadow maps and culls foliage outside the close-up camera frustum. It always uses full detail for visible leaves and needles. These are inspection assets for one tree at a time. Populate a village only after deriving lower-detail meshes or impostors and measuring their cost on the target devices.
+The tests cover catalog IDs, determinism, triangle winding, numeric validity, foliage selection, terrain placement, ground streaming, scene budgets and photo coverage. The second command generates 108 GLBs under `exports/` (about 1.4 GB), checks foliage instance counts and runs the Khronos glTF validator. Generated files are excluded from Git. Use a glTF 2.0 loader with [EXT_mesh_gpu_instancing](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Vendor/EXT_mesh_gpu_instancing) and per-instance color support.
 
 ## Deploying the Asset Lab through ChatGPT
 
-GitHub is the source of truth for the app in `apps/asset-lab/` and the models in `assets/vegetation/`. Use the existing Zborov Asset Lab Site for private hosting. A GitHub push and a Site deployment are separate operations.
+GitHub is the source of truth for the app in `apps/asset-lab/` and the models in `assets/`. Use the existing Zborov Asset Lab Site for public hosting. A GitHub push and a Site deployment are separate operations.
 
 1. Check out the desired commit on `main`. Install from the lockfile with `npm ci` and run `npm test`.
 2. Run `npm run build -- <full-git-commit-sha>` to include the GitHub revision in `dist/revision.json`.
-3. In ChatGPT, deploy that build's `dist/` directory to the existing static Site. Keep its hosting manifest and credentials outside this repository. Keep the village viewer separate.
+3. In ChatGPT, deploy that build's `dist/` directory to the existing static Site. Keep its hosting manifest and credentials outside this repository.
 4. Check the deployment result and compare the revision file with the intended Git commit. To revert a deployment, repeat the build using a previous commit.
 
 No server process, GitHub Action or hosted database is required. The lab creates the trees locally and can export them without uploading a user's scene.
