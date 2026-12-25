@@ -1,3 +1,4 @@
+import {streetLayer} from './streetLayer.js'
 import {forecourts} from './precincts.js'
 import {illuminate,finishPanels} from './studio/light.js'
 import {sectors} from './sector.js'
@@ -130,7 +131,10 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
     }
     let base=Math.min(...corners,floor)-floor-.46
     if(now&&sarisById.has(id)){sarHouse(building,sarisById.get(id),base,maps.study?.variant(id),fine);continue}
-    if(now&&byId.has(id)){renderHouse(building,byId.get(id),base);continue}
+    if(now&&byId.has(id)){
+      const q=byId.get(id)
+      building.zone(q[0]);renderHouse(building,q,base);building.zone(0);continue
+    }
     const booth=now&&id==="1574826700"
     if(booth){
       // The small roof on the parcel boundary is distinct from house 8.
@@ -264,13 +268,15 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
   // Use the rendered roof surfaces for flight, including the unusual spires.
   for(let g of [local,...layer])for(let child of g.children)
     if(/ · (ceramic|tile|slate|metal)$/.test(child.name)||child.name.startsWith('Crossings'))roofs.push(child)
+  let street
   if(now&&typeof window!=='undefined'&&!maps.surveyOnly){
    const meshes=[local,...layer].flatMap(g=>g.children.filter(o=>o.isMesh))
    finishPanels(meshes,maps);illuminate(meshes,refresh)
    for(let o of meshes)sectors(o,false,235)
+   if(!maps.study)street=streetLayer(local,meshes,gardens,treeData,refresh)
   }
   registry.set(year,{solids,fences,roofs})
-  return {parent,local,gardens,layer,layout,accepted,groves}
+  return {parent,local,gardens,layer,layout,accepted,groves,street}
  }
  let current=0,cached={}
  function select(year){
@@ -286,7 +292,7 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
   item.gardens.visible=!plate&&trees;item.local.visible=!plate
   for(const [i,o]of item.layer.entries())o.visible=!plate||i===(plate[0]==='M'?2:plate[0]==='R'?1:0)
  }
- return {select,show}
+ return {select,show,get street(){return cached[current]?.street}}
 }
 export function groundPaint(){
  const roads=roadField()

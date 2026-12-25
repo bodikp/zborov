@@ -10,6 +10,7 @@ import {cameraRig,walkSpeed,runSpeed} from './camera.js'
 import {player,eye} from './walker.js'
 import {pixelRatio,profiles} from './display.js'
 import {resolve} from './resolve.js'
+import {backend} from './streetGPU.js'
 import {world} from "./render.js"
 import {gate,local} from './geography.js'
 import {roomViews,changeBridge,places,raised} from './fortress.js'
@@ -53,6 +54,7 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
  if(software)Object.assign(settings,{post:false,cascade:false,contact:false,reflections:false,woodland:false,detail:false})
  const pipeline=resolve(R,scene,camera,small||software,software,settings)
  const ctx=await world(R,scene,assets,small||software,null,settings)
+ const gpu=backend(R,ctx,request)
  let overlay
  settings.supported=pipeline.supported
  const solid=buildWorld(ctx.land),body=player(solid),rig=cameraRig(solid,camera,body)
@@ -222,7 +224,7 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
   adapting=exposure!==goal;settings.moving=moving||adapting
   R.toneMappingExposure=exposure
   R.info.reset()
-  refining=lite||software?basicDraw():pipeline.draw(resume)
+  refining=gpu(camera)?false:lite||software?basicDraw():pipeline.draw(resume)
   window.dispatchEvent(new CustomEvent('lightframe',{detail:stats()}))
  }
  function request(){dirty=true;if(!raf)raf=requestAnimationFrame(loop)}
@@ -534,7 +536,7 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
    result.textContent=JSON.stringify({profile,software,frames})
    document.body.append(result)
  }
- return {inspectLayer,studyFrame,beginRiver,village,R,draw,stats,walkRoom,stopInput:rest,toPath,travelTo,backtrack,get canBacktrack(){return body.canRestore},settings,quality,benchmark,stopTest:()=>finish(true),era,get manualStops(){return manualStops},stopCount:stations.length,bridge,direct,lookAtItem,setOption,dates:ctx.dates,cloud:on=>{sparse=on;refresh()},survey:on=>{laser=on;refresh()},foliage:n=>{vegetation=n;refresh()},look:aimView,walk,resize,setLight:n=>{lighting=n;refresh()},cross:on=>{
+ return {get street(){return ctx.street},inspectLayer,studyFrame,beginRiver,village,R,draw,stats,walkRoom,stopInput:rest,toPath,travelTo,backtrack,get canBacktrack(){return body.canRestore},settings,quality,benchmark,stopTest:()=>finish(true),era,get manualStops(){return manualStops},stopCount:stations.length,bridge,direct,lookAtItem,setOption,dates:ctx.dates,cloud:on=>{sparse=on;refresh()},survey:on=>{laser=on;refresh()},foliage:n=>{vegetation=n;refresh()},look:aimView,walk,resize,setLight:n=>{lighting=n;refresh()},cross:on=>{
     river=null
     if(on&&mode===1680)return travelTo('hall')
     if(on&&mode===2026){const [u,v]=local(camera.position.x,camera.position.z);if(!walking||Math.abs(u)>1.12||v< -10.8||v>17.6)return false}

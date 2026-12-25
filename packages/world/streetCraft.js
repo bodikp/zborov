@@ -10,6 +10,7 @@ const {ceil,max,sin,cos,hypot,atan2,PI}=Math
 function surface(u,v,y=0){let [x,z]=at(u,v);return [x,H(x,z)+y,z]}
 export function detailStreet(maps,group,fences,tree){
  const P=painter(maps,group,fences,'Duklianska'),B=P.block
+ P.zone(100)
  const grey=0xb4afa4,iron=0x443c36,green=0x476453
  function strip(a,b,w,m='paving',c=grey,h=.033){
   let dx=b[0]-a[0],dz=b[1]-a[1],len=hypot(dx,dz),nx=-dz/len,nz=dx/len
@@ -115,10 +116,12 @@ export function detailStreet(maps,group,fences,tree){
     for(let t=0;t<12;t++)P.quad('plain',0x413b37,cable(t/12,0),cable((t+1)/12,0),cable((t+1)/12,.023),cable(t/12,.023))
    }
  }
+ P.zone(0)
  // Cemetery along road 77. Stone surfaces use the 15 cm aerial grid.
  const belt=[[388.49,121.05],[396.24,107.79],[407.67,90.66],[411.91,78.4],[410.39,61.27],[416.99,39.66],[434.75,-8.98],[444.34,-20.22],[447.45,-30.23],[449.96,-50.22],[451.11,-50.3],[455.13,-52.72],[487,-67.8]]
  for(let i=1;i<belt.length;i++)if(i!==11)fence(belt[i-1],belt[i],'wire',1.21)
  burialGrounds(P,fence,tree)
+ P.zone(100)
  // Direction boards at the bend.
  for(let s of [291,310]){
   P.frame(...station(s,-5.48),-.83)
@@ -127,6 +130,7 @@ export function detailStreet(maps,group,fences,tree){
   for(let j of [-1,1])P.face('plain',0xb9291e,[-.26,1.37+j*.24,.027],[.042,1.37+j*.24,.027],[.27,1.37,.027],[-.01,1.37,.027])
  }
  verge(P,strip,fence,tree,surface)
+ P.zone(0)
  sarGardens(P,strip,fence,tree)
  plantPlots(P,tree,surface)
  P.finish()

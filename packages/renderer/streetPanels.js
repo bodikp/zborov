@@ -1,0 +1,128 @@
+// Reuse G8's four pinned corners in the actual visitor coordinate system.
+// Keep only the parent in memory. Generate child rings from the parent when
+// their projected error warrants them, without fetching a second model.
+import * as T from 'three'
+import {panel,partition,clusters,PageCache,topology} from './g8-clusters.js'
+const {min,max,abs}=Math
+const V=T.Vector3
+const span={sheet:1.52,ceramic:2.4,stone:1.8,wall:3.6,oak:1.65,pavers:1.2}
+const gain={wall:3.35,stone:1.62,oak:1.65,ceramic:2.68,metal:2.05,wood:1.25,slate:1.52}
+const rings=topology(2)
+const bytes=2*panel*4
+function profile(key,w,h){
+ const glass=key==='glass',roof=key==='ceramic'||key==='sheet'
+ const depth=min(w*.14,h*.14,glass?.004:roof?.023:key==='wall'?.004:.005)
+ const inset=min(w*.19,h*.19,glass?.044:roof?.055:.027)
+ return {inset,depth:glass?-depth:depth,error:Math.hypot(inset*1.45,depth)}
+}
+function child(data,i,key,out,start){
+ const length=(a,b)=>Math.hypot(data[a]-data[b],data[a+1]-data[b+1],data[a+2]-data[b+2])
+ const {inset,depth}=profile(key,length(i,i+8),length(i,i+24))
+ const n=new V().fromArray(data,i+8).sub(new V().fromArray(data,i))
+   .cross(new V().fromArray(data,i+24).sub(new V().fromArray(data,i))).normalize()
+ if(n.y<-.55)n.negate()
+ for(let k=0;k<2;k++)for(let j=0;j<4;j++){
+   const a=i+j*8,b=i+(j^1)*8,c=i+(3-j)*8,o=start+k*panel+j*8
+   const f=inset*(k?1:.53),u=min(.22,f/max(.0001,length(a,b))),v=min(.22,f/max(.0001,length(a,c)))
+   const z=depth*(k?1:key==='glass'?.26:.79)
+   for(let m=0;m<8;m++){
+     const t=data[a+m]
+     out[o+m]=m>=5?t*(k?1:1.035):t+(data[b+m]-t)*u+(data[c+m]-t)*v+(m<3?n.getComponent(m)*z:0)
+   }
+ }
+}
+export function panelSource(records){
+ const patches=[]
+ for(const {geometry,key:type,quads} of records){
+   const {position,color}=geometry.attributes
+   for(const i of quads){
+     const p=[0,1,2,3].map(j=>new V().fromBufferAttribute(position,i+j))
+     const w=p[0].distanceTo(p[1]),h=p[0].distanceTo(p[3]),top=p[2].distanceTo(p[3])
+     const normal=p[1].clone().sub(p[0]).cross(p[3].clone().sub(p[0])).normalize()
+     const key=type==='metal'&&w*h>1&&abs(normal.y)>.4||type==='slate'?'sheet':
+       type==='gridStone'?'stone':type==='paving'?'pavers':type
+     const size=span[key]||1
+     const data=new Float32Array(panel)
+     for(let j=0;j<4;j++){
+       const {x,y,z}=p[j],rgb=[...color.array.subarray(3*(i+j),3*(i+j+1))]
+       const uv=key==='glass'?[[0,0],[1,0],[1,1],[0,1]][j]:key==='pavers'?[(x+z)*.5893,(x-z)*.5893]:
+         [[0,0],[w/size,0],[(w+top)*.5/size,h/size],[(w-top)*.5/size,h/size]][j]
+       data.set([x,y,z,...uv,...rgb.map(v=>key==='glass'?v*2.7+.044:v/(gain[type]||1))],j*8)
+     }
+     patches.push({key,data,center:p[0].clone().lerp(p[2],.5).toArray(),error:profile(key,w,h).error})
+   }
+ }
+ const {base,pages}=partition(patches,192)
+ for(const p of pages)delete p.detail
+ function page(id){
+   const p=pages[id],out=new Float32Array(p.length*panel*2)
+   for(const n of p.nodes)if(n.keys)n.keys.forEach((key,j)=>child(base,(n.first+j)*panel,key,out,(n.first+j-p.first)*panel*2))
+   return out
+ }
+ return {base,pages,page,count:patches.length}
+}
+
+// Limit includes pinned and pending pages. Nearby pages win, a missed request
+// retains its parent, and one visible root is never dependent on its neighbour.
+export function panelDraw(source,materials,notify,limit=6*1024*1024){
+ const {base,pages,page}=source
+ const cut=clusters(base,pages,materials)
+ const cache=new PageCache(async i=>page(i),0,6,notify)
+ const update=cache.update.bind(cache)
+ let reserved=0
+ cache.update=(wanted,now)=>{
+   const keep=new Set(cache.pending.keys())
+   reserved=[...keep].reduce((a,i)=>a+pages[i].length*bytes,0)
+   for(const id of [...wanted,...Array.from(cache.items.keys()).reverse()]){
+     const size=pages[id].length*bytes
+     if(!keep.has(id)&&reserved+size<=limit){reserved+=size;keep.add(id)}
+   }
+   update([...keep],now)
+ }
+ const allocation=cut.root.children.reduce((a,m)=>a+m.geometry.attributes.position.data.array.byteLength+m.geometry.index.array.byteLength,base.byteLength)
+ let last='',report
+ function draw(camera,opts){
+   const key=[...camera.matrixWorld.elements,...camera.projectionMatrix.elements,opts.pixels,opts.debug,opts.full,opts.shadowRadius,opts.focal].join(',')
+   if(key===last&&!report.morphing&&!report.pending&&report.items===cache.items.size)return {...report,uploaded:0}
+   last=key
+   const stats=cut.update(camera,{...opts,cache:opts.full?null:cache,now:performance.now(),all:false})
+   const uploaded=cut.root.children.reduce((a,m)=>a+(m.visible?m.geometry.attributes.position.data.updateRanges[0].count*4+m.geometry.drawRange.count*4:0),0)
+   report={...stats,uploaded,allocated:allocation,reserved,items:cache.items.size,pending:cache.pending.size,pages:pages.length}
+   if(stats.morphing)queueMicrotask(notify)
+   return report
+ }
+ // The full reference uses the same splits, including the final inner ring.
+ // Produce only visible pages for this cut without pinning a second detail cache.
+ for(let i=0;i<pages.length;i++)Object.defineProperty(pages[i],'detail',{configurable:true,get(){return full?page(i):null}})
+ let full=false
+ return {root:cut.root,update(camera,opts){full=opts.full;return draw(camera,opts)},cache}
+}
+
+// Stable indexed geometry for Three's WebGPU drawing pipeline. Changing
+// BufferAttribute versions every frame would invalidate its meshlet DAG.
+export function fullMeshes(source,materials){
+ const root=new T.Group(),{base,pages,page}=source
+ const groups=new Map()
+ for(let i=0;i<pages.length;i++){
+   const p=pages[i],detail=page(i)
+   for(const n of p.nodes)if(n.keys)n.keys.forEach((key,j)=>{
+     const id=n.first+j,off=(id-p.first)*2*panel
+     let b=groups.get(key)
+     if(!b)groups.set(key,b={data:[],indices:[]})
+     const index=b.data.length/8
+     for(const v of rings)b.indices.push(index+v)
+     b.data.push(...base.subarray(id*panel,(id+1)*panel),...detail.subarray(off,off+2*panel))
+   })
+ }
+ for(const [key,{data,indices}] of groups){
+   const g=new T.BufferGeometry()
+   for(const [name,n,offset] of [['position',3,0],['uv',2,3],['color',3,5]]){
+     const a=new Float32Array(data.length/8*n)
+     for(let i=0;i<data.length/8;i++)for(let j=0;j<n;j++)a[i*n+j]=data[i*8+offset+j]
+     g.setAttribute(name,new T.BufferAttribute(a,n))
+   }
+   g.setIndex(indices);g.computeVertexNormals()
+   const mesh=new T.Mesh(g,materials[key]);mesh.name=key;root.add(mesh)
+ }
+ return root
+}

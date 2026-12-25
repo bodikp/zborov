@@ -1,7 +1,8 @@
 import {mixComparison} from '../renderer/comparison.js';
 import {motionPad} from '../renderer/navigation.js'
 import {touchPreference} from './input.js'
-import {homestead} from '../assets/scenes/homestead.js'
+import {arrival} from './streetTour.js'
+import {homestead} from '../../assets/scenes/homestead.js'
 import {openStudy,walkIndex,interiorStart,openCollection,sarStart,sarWalk} from './streetUI.js'
 import faces from './faces.json'
 import {drawPlan} from './plan.js'
@@ -528,6 +529,14 @@ async function linkTo(){
  if(lab)compare(false)
  if(date!==year){year=date;await E.era(date)}
  E.inspectLayer(false)
+ if(date===2026&&place==='duklianska'){
+   arrive(3)
+   const params=new URLSearchParams(location.search)
+   Object.assign(E.street.options,{enabled:params.get('street')!=='off',scope:params.has('pilot')?'pilot':'street',mode:['gpu','meshlets','full'].includes(params.get('draw'))?params.get('draw'):'clusters'})
+   await arrival(E,+params.get('sv')||27)
+   history.replaceState(null,'',location.pathname+location.search+'#2026/duklianska')
+   return
+ }
  if(date===2026&&place==='lab-yard'){
    arrive(3);E.inspectLayer(true);toast('Lab yard · Fictional placement')
    history.replaceState(null,'',location.pathname+location.search+'#2026/lab-yard')

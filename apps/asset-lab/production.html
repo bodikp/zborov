@@ -29,6 +29,33 @@
     <p id="context"></p>
     <div class="chain"><a id="geometry" class="labLink">Geometry</a><a id="comparisonLink" class="labLink" hidden>Cycles comparison</a></div>
     <fieldset disabled id="controls">
+      <div id="streetControls" hidden>
+        <div class="segments"><button id="before">Original</button><button id="after" aria-pressed="true">Upgraded</button></div>
+        <select id="scope" aria-label="Extent"><option value="pilot">Pilot · 26–30</option><option value="street">Whole street · 30 houses</option></select>
+        <select id="streetView" aria-label="Camera"></select>
+        <div class="chain"><a class="labLink" id="panorama" target="_blank" rel="noopener">Source panorama ↗</a><a class="labLink" href="g8.html">G8 study</a></div>
+        <div class="label">Sidewalk · <span id="metres"></span></div>
+        <input type="range" id="station" aria-label="Street station" step=".2" value="268" min="183" max="303">
+        <div class="segments"><button id="left" aria-pressed="true">Left</button><button id="right">Right</button></div>
+        <select id="drawing" aria-label="Geometry">
+          <option value="clusters">WebGL · Adaptive clusters</option>
+          <option value="full">WebGL · Full detail</option>
+          <option value="gpu">WebGPU · Standard</option>
+          <option value="meshlets">WebGPU · Native meshlets</option>
+        </select>
+        <div class="label">Error · <span id="pixels">1.0 px</span></div>
+        <input id="error" aria-label="Error in pixels" type="range" min=".25" max="5" value="1" step=".25">
+        <div id="channels">
+          <label><input type="checkbox" checked id="materials"> Finishes</label>
+          <label><input type="checkbox" checked id="planting"> Planting</label>
+          <label><input type="checkbox" checked id="lighting"> Close light</label>
+          <label><input type="checkbox" id="debug"> Detail colours</label>
+        </div>
+        <p id="gpuNote" hidden>WebGPU study · Same building geometry, simplified landscape and tree crowns. Meshlet counts include padding.</p>
+        <p id="streetStats" aria-live="polite"></p>
+        <div class="chain"><button id="measure">Benchmark walk</button></div>
+        <p id="streetReport" role="status"></p>
+      </div>
       <div id="movement">
         <div class="label">Movement</div>
         <div class="segments"><button id="fly" aria-pressed="true">Fly</button><button id="walk">Walk</button></div>

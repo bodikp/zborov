@@ -1,3 +1,4 @@
+import {tarVariation} from './streetFinish.js'
 import * as T from 'three'
 // E to W. Small lateral shifts come from the two paint edges on BARDEJOV 2-3.
 // The centreline, paint, sidewalk and side lots use the same stations.
@@ -81,6 +82,7 @@ export const streetShader=`
  float longCrack=abs(lat+.5+.14*(layer(xz*.81)-.4)+.05*trackNoise);
  float crack=(1.-smoothstep(.006,.031+trackWidth*.5,longCrack))*(1.-smoothstep(.025,.12,trackWidth))*smoothstep(.28,.54,thing);
  vec3 tar=vec3(.141,.147,.153)*(tire+.19*tarChip-.28*crack)+.012*(c-.3);
+ ${tarVariation}
  tar=mix(tar,vec3(.59,.60,.562)*(.79+.26*trackNoise+.24*grain),paint*(.65+.21*scuff+.19*grain+.12*trackNoise));
  float track=1.-smoothstep(.055,.28,abs(abs(lat)-.79+.135*(thing-.5)));
  vec3 dustRoad=mix(c*vec3(1.17,1.12,1.05),vec3(.25,.194,.131),.35)*(.78+.24*thing+.25*trackNoise+.15*grain+.14*track);

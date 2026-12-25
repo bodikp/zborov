@@ -186,22 +186,23 @@ export function lighting(R,scene,maps,sun,assets,small,settings){
    // Only translation can move the footprint. A turn in place leaves
    // the same texels, occluders and blend weights on the gate and bridge.
    const focus=camera.position
-   const local=active&&settings.cascade&&focus.y<33&&Math.abs(focus.x)<108&&Math.abs(focus.z)<125
+   const street=current===2026?(settings.streetRange||0):0
+   const local=active&&settings.cascade&&(street>0||focus.y<33&&Math.abs(focus.x)<108&&Math.abs(focus.z)<125)
    // Re-use both maps between changes. Camera movement never forces a
    // new far shadow render unless lights, room culling or architecture change.
    if(R.shadowMap.needsUpdate){sun.shadow.needsUpdate=true;dirty=true}
    sun.shadow.autoUpdate=false
    if(dirty||local&&(!lastNear||lastFocus.distanceToSquared(focus)>7.84)){
-     if(local)lastFocus.copy(shadowCenter(focus,sun.position,s.camera.right-s.camera.left,s.mapSize.x))
+     if(local)lastFocus.copy(shadowCenter(focus,sun.position.clone().sub(sun.target.position),s.camera.right-s.camera.left,s.mapSize.x))
      const center=local?lastFocus:close.target.position.set(0,0,0)
      close.target.position.copy(center)
-     close.position.copy(sun.position).normalize().multiplyScalar(127).add(center)
+     close.position.copy(sun.position).sub(sun.target.position).normalize().multiplyScalar(127).add(center)
      s.needsUpdate=local||!s.map
      if(local)R.shadowMap.needsUpdate=true
      dirty=false
    }
    lastNear=local
-   const range=Math.min(33-focus.y,108-Math.abs(focus.x),125-Math.abs(focus.z))
+   const range=Math.max(street,Math.min(33-focus.y,108-Math.abs(focus.x),125-Math.abs(focus.z)))
    u.nearWeight.value=local?T.MathUtils.smoothstep(range,0,5):0
    u.hasField.value=valid&&cache.has(current)?1:0
    u.volume.value=cache.get(current)||blank

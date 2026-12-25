@@ -26,6 +26,7 @@ const links = [
     [id,subjects[id]?.camera].join(' '),year,subjects[id]?.camera,
   ]),
   ['scenes','Street Atlas','Survey & façade studies','g7.html#map','street',streets,'G7 atlas ulíc',2026],
+  ['scenes','Duklianska · 2026','30 houses · Walk both sides','production.html#duklianska','street',streets,'G13 meshlets WebGPU clusters',2026],
   ['scenes','Duklianska 26–30','Sidewalk & Cycles views','g8.html','street',streets,'G8 26 28 30',2026],
   ['scenes','SNP walk','Fictional street · 20 plots','g7.html#walk/0','yard',streets,'G6 G7'],
 ].map(([category,title,detail,href,symbol,group,aliases,year,camera]) =>
@@ -119,6 +120,7 @@ const tests=[
   ['Device','Zborov production','60-second castle route · Choose Run in Live stats','production.html?test=1#castle-1680','1680 visitor'],
   ['Vegetation','Orchard detail','Compare level of detail along four identical walks','lod'],
   ['Vegetation','Canopy walk','Compare Classic, Cluster and Reference','canopy'],
+  ['Streets','Duklianska · G13','30 houses · Compare WebGL and WebGPU','production.html?test=1#duklianska','G13'],
   ['Streets','Duklianska 26–30','Open the scene and choose Benchmark walk','g8.html','G8'],
   ...[['fricka','Frička house','H1A'],['sophia','St Sophia','Žofia'],['duklianska','Duklianska 28','G8'],['homestead','Lab yard','Integration']].map(([id,title,alias])=>
     ['Render comparisons',title,'Second camera · Live 3D and Cycles','validation.html#'+id,alias]),

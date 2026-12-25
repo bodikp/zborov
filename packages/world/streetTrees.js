@@ -1,0 +1,184 @@
+import * as T from 'three'
+import {packCrown} from '../../assets/vegetation/crown.js'
+import {canopy} from '../../assets/vegetation/canopy.js'
+import {specimen} from '../../assets/vegetation/catalog.js'
+import {blockSize,selectLevel} from '../../assets/vegetation/leaf-clusters.js'
+import {grid,at} from './atlas.js'
+import {hash,H} from './land.js'
+import {nearest} from './streetRoute.js'
+import {station} from './roads.js'
+
+// Species are interpretations. Root coordinates and heights come directly
+// from the collision-filtered 2026 register, including the two lines at 027.
+export function planting(roots,scope){
+ const list=[]
+ roots.forEach((trees,layer)=>trees.forEach(([x,,z,h],i)=>{
+   const [u,v]=grid(x,z),{s,d,side}=nearest(u,v)
+   if(d>67||scope==='pilot'&&(s<132||s>365))return
+   const seed=hash(Math.round(100*u),Math.round(100*v))
+   const hedge=side<0&&d<9&&s>264&&s<284
+   const kind=h>5.7?'birch':hedge&&h<2.3?'apple':['pear','apple','cherry'][Math.floor(seed*3)]
+   const width=hedge?.68+.18*seed:.78+.27*seed
+   list.push({x,y:H(x,z)-.045,z,h,kind,seed,turn:seed*6.283,width,layer,i,hedge,s,d})
+ }))
+ return list
+}
+
+// Three views are shared by each species. Each distant root is removed
+// from this batch only while its own 3D branch and leaf hierarchy is drawn.
+function silhouettes(trees,load,root){
+ const batches=[]
+ for(const kind of new Set(trees.map(t=>t.kind))){
+   const list=trees.filter(t=>t.kind===kind),m=new T.MeshLambertMaterial({
+     map:load(kind+'-crown'),alphaTest:.32,side:T.DoubleSide
+   })
+   m.onBeforeCompile=s=>{
+     s.vertexShader=s.vertexShader.replace('#include <defaultnormal_vertex>','#include <defaultnormal_vertex>\ntransformedNormal=mat3(viewMatrix)*vec3(0.,1.,0.);')
+     s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal*=faceDirection;')
+   }
+   const mesh=new T.InstancedMesh(new T.PlaneGeometry(1,1),m,list.length*3)
+   mesh.name=kind;mesh.frustumCulled=false;mesh.castShadow=true;root.add(mesh)
+   const p=new T.Object3D()
+   batches.push(()=>{
+     let i=0
+     for(const t of list){
+       if(t.active)continue
+       p.position.set(t.x,t.y+.51*t.h,t.z)
+       p.scale.set(t.width*t.h*1.08,t.h*1.08,1)
+       for(let k=0;k<3;k++){
+         p.rotation.y=t.turn+k*Math.PI/3;p.updateMatrix()
+         mesh.setMatrixAt(i,p.matrix);mesh.setColorAt(i++,new T.Color(1,.99,.84).multiplyScalar(.74+.35*t.seed))
+       }
+     }
+     mesh.count=i;mesh.instanceMatrix.needsUpdate=true
+     if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true
+   })
+ }
+ return ()=>batches.forEach(fn=>fn())
+}
+function template(kind,load,uniforms){
+ const info=specimen(kind,'small'),{packet:p}=packCrown(info)
+ const solids=[]
+ let crown
+ for(const part of p.parts){
+   if(part.material==='foliage'){
+     crown=canopy(kind,p.blocks,part,load(kind+'-blade'),uniforms)
+     continue
+   }
+   if(part.material==='fruit')continue
+   const g=new T.BufferGeometry()
+   for(const [key,a] of Object.entries(part.attributes))g.setAttribute(key,new T.BufferAttribute(a.array,a.size,a.normalized))
+   g.setIndex(new T.BufferAttribute(part.index,1))
+   const mesh=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.91,
+     map:part.material==='bark'?load(kind+'-bark'):null,color:part.material==='bark'?0xffffff:0xd6c5a3}))
+   mesh.castShadow=mesh.receiveShadow=true;mesh.name=part.material;solids.push(mesh)
+ }
+ return t=>{
+   const g=t.group=new T.Group()
+   g.name=kind;g.position.set(t.x,t.y,t.z);g.rotation.y=t.turn
+   const scale=t.h/p.bounds[4]
+   g.scale.set(scale*t.width,scale,scale*t.width);g.updateMatrix()
+   for(const o of solids)g.add(o.clone())
+   t.layers=crown(g)
+   for(const o of g.children)o.material.userData.village=true
+   t.blocks=p.blocks
+   t.scale=scale
+ }
+}
+function verge(scope){
+ const vertices=[],colors=[],ids=[]
+ const start=scope==='pilot'?168:7,end=scope==='pilot'?320:678
+ // The negative shoulder is opposite the raised sidewalk. Leave clear
+ // gaps at entrances. Keep both bends of each blade in the same mesh.
+ for(let i=start*22;i<end*22;i++){
+   const s=i/22
+   if(hash(i,3)<.35||hash(Math.floor(s/4),122)<.28)continue
+   const [u,v]=station(s,-4.18-hash(i,10)*1.4),[x,z]=at(u,v)
+   const y=H(x,z)-.032
+   for(let j=0;j<6;j++){
+     const a=6.28*hash(i,j+11),h=.086+.135*hash(j,i),r=.014+.09*hash(i+j,8)
+     const dx=Math.sin(a),dz=Math.cos(a),first=vertices.length/3
+     for(const k of [0,.55,1])for(const sign of [-1,1]){
+       const t=sign*(.012-.011*k),l=r+h*k*k*.61
+       vertices.push(x+dx*l+dz*t,y+h*k,z+dz*l-dx*t)
+       const light=(.48+.6*k)*(.72+.44*hash(j,i))
+       colors.push(.139*light,.185*light,.033*light)
+     }
+     for(const p of [first,first+2])ids.push(p,p+1,p+2,p+1,p+3,p+2)
+   }
+ }
+ const g=new T.BufferGeometry()
+ g.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
+ g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.setIndex(ids);g.computeVertexNormals()
+ const m=new T.Mesh(g,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}))
+ m.receiveShadow=true
+ return m
+}
+
+export function streetTrees(gardens,roots,scope,refresh){
+ const list=planting(roots,scope),originals=gardens.children.filter(o=>o.isInstancedMesh).slice(0,3)
+ const root=new T.Group();gardens.add(root);root.visible=false
+ const loader=new T.TextureLoader(),maps={},forms={},uniforms={}
+ for(const k of ['focal','reference','showDetail','clock','windPower'])uniforms[k]={value:0}
+ function load(name){
+   if(!maps[name]){
+     const t=loader.load('street/'+name+'.webp',refresh)
+     t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;maps[name]=t
+   }
+   return maps[name]
+ }
+ const batch=silhouettes(list,load,root)
+ root.add(verge(scope))
+ const orig=originals.map(o=>o.instanceMatrix.array.slice())
+ const frustum=new T.Frustum(),matrix=new T.Matrix4(),sphere=new T.Sphere()
+ let first=true
+ function toggle(on){
+   if(root.visible===on)return
+   root.visible=on
+   for(const t of list){
+     const i=t.i*48,arr=originals[t.layer].instanceMatrix.array
+     if(on)arr.fill(0,i,i+48)
+     else arr.set(orig[t.layer].subarray(i,i+48),i)
+   }
+   for(const o of originals)o.instanceMatrix.needsUpdate=true
+ }
+ function draw(camera,focal,opts,software){
+   const full=opts.mode==='full'
+   uniforms.focal.value=focal/2;uniforms.reference.value=+full;uniforms.showDetail.value=+opts.debug
+   frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
+   let changed=first,trees=0,leaves=0,leafTriangles=0
+   first=false
+   for(const t of list){
+     const d=Math.hypot(camera.position.x-t.x,camera.position.y-t.y-t.h*.48,camera.position.z-t.z)
+     const limit=(software?13:19)+t.h*.72
+     const active=d<limit+(t.active?1.4:0)
+     if(active!==t.active){
+       changed=true;t.active=active
+       if(active&&!t.group){(forms[t.kind]??=template(t.kind,load,uniforms))(t);root.add(t.group)}
+       if(t.group)t.group.visible=active
+     }
+     if(!active)continue
+     trees++
+     const {spheres,length}=t.blocks
+     for(const l of t.layers)l.used=0
+     for(let j=0;j<spheres.length;j+=4){
+       sphere.center.fromArray(spheres,j).applyMatrix4(t.group.matrix)
+       sphere.radius=spheres[j+3]*t.scale*1.06
+       if(!frustum.intersectsSphere(sphere))continue
+       const tier=full?2:selectLevel(camera.position.distanceTo(sphere.center),sphere.radius,length*t.scale,focal/2)
+       const l=t.layers[tier]
+       l.ids.array[l.used++]=(j/4)*blockSize
+       leaves+=Math.min(blockSize,t.blocks.count-j/4*blockSize)
+       leafTriangles+=l.tris*blockSize
+     }
+     for(const l of t.layers){
+       l.mesh.geometry.instanceCount=l.used*blockSize
+       l.mesh.visible=l.mesh.castShadow||!!l.used
+       if(l.used)l.ids.needsUpdate=true
+     }
+   }
+   if(changed)batch()
+   return {trees,leaves,leafTriangles,roots:list.length}
+ }
+ return {toggle,draw,root,list}
+}

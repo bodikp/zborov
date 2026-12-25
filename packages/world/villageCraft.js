@@ -30,7 +30,7 @@ export function painter(maps,group,bodies,tag){
    bodies.push({x:X,z:Z,y:Y-h/2,y2:Y+h/2,w:w*scale,d:d*scale,a:rot+a})
    return bodies[bodies.length-1]
  }
- let feature
+ let feature,zone=0
  function trace(id){feature=id}
  function quad(m,c,A,B,D,E,shade=1){
   let b=g.get(m)
@@ -42,6 +42,7 @@ export function painter(maps,group,bodies,tag){
   let h=r.fromArray(E).distanceTo(p)/freq
   if(!w||!h)return
   if(feature&&maps.recordFace)maps.recordFace(feature,m,A,B,D,E)
+  if(zone)(b.zones??=[]).push(i,zone)
   let W=q.fromArray(D).distanceTo(r)/freq
   b.P.push(...A,...B,...D,...E);b.U.push(0,0,w,0,(w+W)*.5,h,(w-W)*.5,h)
   const s=typeof shade==='number'?[shade,shade,1,1]:shade
@@ -157,7 +158,7 @@ export function painter(maps,group,bodies,tag){
     }
    }
    if(key==='lumen'){mat.emissive.setRGB(.68,.53,.31);mat.emissiveIntensity=.92}
-   const o=new T.Mesh(geo,mat);o.name=tag+' · '+key;o.receiveShadow=o.castShadow=true;group.add(o)
+   const o=new T.Mesh(geo,mat);if(b.zones)o.userData.street=Uint32Array.from(b.zones);o.name=tag+' · '+key;o.receiveShadow=o.castShadow=true;group.add(o)
   }
   g.clear()
  }
@@ -165,5 +166,5 @@ export function painter(maps,group,bodies,tag){
   const ring=points.map(([u,v])=>{const [x,,z]=xyz(u,0,v);return [x,z]})
   bodies.push({ring,y:y0+y,y2:y0+y2})
  }
- return {frame,world,xyz,rect,quad,face,block,roof,turned,round,finish,prism,trace}
+ return {frame,world,xyz,rect,quad,face,block,roof,turned,round,finish,prism,trace,zone:n=>zone=n}
 }

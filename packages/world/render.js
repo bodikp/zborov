@@ -18,6 +18,7 @@ import * as T from 'three'
 import {H,noise,sm,fb,rand,crest,clamp,outside,ao,landMesh,makeHeight} from './land.js'
 import {rubble,sprigs,makeCastle} from './ruin.js'
 const {sin,cos,PI}=Math, V=T.Vector3
+import {groundVariation,sampling} from './streetFinish.js'
 export async function world(R,scene,assets,small,shared,settings){
  const {maps,late}=await textureSet(assets,small,shared)
  let redraw=()=>{}
@@ -254,6 +255,21 @@ export async function world(R,scene,assets,small,shared,settings){
  function interior(camera,n,plate){
    const p=camera.position
    town.show(plate,treeSetting)
+   if(town.street)town.street.update(camera,settings,illumination.upgrade,R,!!plate)
+   const active=town.street?.stats.active,opts=town.street?.options
+   settings.streetRange=town.street?.stats.lightRange||0
+   if(active&&!maps.streetPack){
+     const loader=new T.TextureLoader()
+     maps.streetPack=loader.load('street/grain.png',tex=>{
+       tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=4
+       ground.userData.aggregate.value=tex;maps.streetReady=true;redraw()
+     })
+     if(!assets['sky.webp'])maps.streetSky=loader.load('street/sky.jpg',tex=>{
+       tex.colorSpace=T.SRGBColorSpace;tex.wrapS=T.RepeatWrapping;redraw()
+     })
+   }
+   sky.material.uniforms.sky.value=active&&opts.lighting&&maps.streetSky?.image?maps.streetSky:maps.sky
+   ground.userData.streetFinish.value.set(active&&opts.materials&&maps.streetReady?1:0,opts?.scope==='pilot'?1:0)
    sky.position.copy(p)
    const radius=Math.hypot(p.x,p.z)
    scene.fog.density=.00098-.00059*sm(210,1080,radius)
@@ -320,7 +336,7 @@ export async function world(R,scene,assets,small,shared,settings){
   R.shadowMap.needsUpdate=true
  }
  year(1680,{})
- return {refine,setLight:n=>{setLight(n);illumination.preset(n,activeYear)},forest,land,maps,laser,cloud,overgrowth,year,dates,interior,sun}
+ return {road:mask.road,get street(){return town.street},refine,setLight:n=>{setLight(n);illumination.preset(n,activeYear)},forest,land,maps,laser,cloud,overgrowth,year,dates,interior,sun}
 }
 
 export function villageGround(maps,mask){
@@ -372,6 +388,7 @@ export function villageGround(maps,mask){
  float meadowGrain=clamp(dot(garden,vec3(.29,.57,.14))*4.5,.21,1.89);
  vec3 cultivated=meadow*vec3(.96,.91,1.06)*(.36+.58*meadowGrain)*(.73+.45*thing);
  garden=mix(garden,cultivated,currentSurvey*(.48+.48*smoothstep(28.,150.,length(cameraPosition-vWorldP))));
+ ${groundVariation}
  ${streetShader}
  farCol=mix(farCol,town,villageMix);
  diffuseColor.rgb=mix(closeup*(.63+.69*thing),farCol,vColor.b)*vColor.r;
@@ -381,6 +398,15 @@ export function villageGround(maps,mask){
  normal=normalize(mix(normal,normalize(mat3(viewMatrix)*vRawN),smoothstep(.22,.35,maskRoad.r)*(.67+.3*maskRoad.a)));
  `)
  terrain.userData.currentSurvey={value:1}
+ terrain.userData.streetFinish={value:new T.Vector2()}
+ terrain.userData.aggregate={value:maps.path}
+ const base=terrain.onBeforeCompile
+ terrain.onBeforeCompile=s=>{
+   base(s)
+   s.uniforms.streetFinish=terrain.userData.streetFinish
+   s.uniforms.aggregate=terrain.userData.aggregate
+   s.fragmentShader=s.fragmentShader.replace('void main() {',sampling+'\nvoid main() {')
+ }
  return terrain
 }
 

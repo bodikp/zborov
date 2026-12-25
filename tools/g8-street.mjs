@@ -22,10 +22,10 @@ const center=p=>p.reduce((a,v)=>a.add(v),V()).multiplyScalar(.25);
 const leads=[23,25,26,27,28,29,30];
 // EPSG:4326 to EPSG:8353 at SV-026, with the local meridian convergence.
 // Over the 105 m baseline all six distinct origins agree with PROJ to 2 cm.
-export function views(ground=world){
+export function views(ground=world,ids=leads){
   const lines=readFileSync('research/streets/README.md','utf8').split('\n');
-  return leads.map(id=>{
-    const line=lines.find(l=>l.startsWith('| SV-0'+id+' |'));
+  return ids.map(id=>{
+    const line=lines.find(l=>l.startsWith('| SV-'+String(id).padStart(3,'0')+' |'));
     const url=line.match(/\]\(([^)]+)\)/)[1],q=new URL(url).searchParams;
     const [lat,lon]=q.get('viewpoint').split(',').map(Number);
     const north=(lat-49.3685857)*111221,east=(lon-21.3125559)*72625;
@@ -34,7 +34,7 @@ export function views(ground=world){
     const heading=+q.get('heading'),pitch=+q.get('pitch'),horizontal=+q.get('fov');
     const yaw=heading*Math.PI/180+g;
     const eye=ground(x,z,2.55),target=eye.clone().add(V(sin(yaw),Math.tan(pitch*Math.PI/180),-cos(yaw)));
-    return {id,house:+line.match(/Duklianska (\d+)/)[1],url,heading,pitch,horizontal,
+    return {id,house:+line.match(/Duklianska (\d+)/)?.[1]||0,url,heading,pitch,horizontal,
       eye:eye.toArray(),target:target.toArray(),fov:360/Math.PI*Math.atan(Math.tan(horizontal*Math.PI/360)/1.6)};
   });
 }
@@ -84,7 +84,7 @@ function joinery(p){
     const q=p.turned(...args);return {...q,B:trim(q.B)};
   }};
 }
-function source(){
+export function source(){
   const dir=process.cwd();
   try{
     process.chdir('packages/world');

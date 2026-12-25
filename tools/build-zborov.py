@@ -15,9 +15,9 @@ def copy(a,b):
 def digest(data):return hashlib.sha256(data).hexdigest()[:12]
 with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
     stage=Path(tmp)
-    src=stage/'world'
+    src=stage/'packages/world'
     shutil.copytree(root/'packages/world',src)
-    shutil.copytree(root/'packages/renderer',stage/'renderer')
+    shutil.copytree(root/'packages/renderer',stage/'packages/renderer')
     shutil.copytree(root/'assets',stage/'assets')
     os.chdir(src)
     for name in ['app.js','input.js','history.js','ui.html']:copy(app/name,src/name)
@@ -65,6 +65,7 @@ with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
         with open('villageStops.js','a') as f:f.write('\nexport const atlasStart=Infinity,memorialStart=Infinity;')
         copy(app/'no-media.js',src/'streetUI.js')
         Path('streetAtlas.js').write_text("export {openAtlas} from './streetUI.js'")
+    subprocess.run(['node',root/'tools/build-street.mjs',root/'dist/street' if lab else dest/'street'],cwd=root,check=True)
     # Lab and visitor compile the same engine. No archive, media, visitor
     # HTML or external build-time source may enter the public Lab target.
     if lab:
