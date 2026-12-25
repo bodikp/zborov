@@ -51,3 +51,45 @@ for(const v of views){
 }
 aim(panorama(views.find(v=>v.id===27)))
 console.log('Street',ctx.street.data.source.count,ctx.street.stats,ctx.street.data.trees.list.filter(t=>t.hedge&&t.active).length)
+// Physical walking support and collision along the actual camera line, both
+// directions. The 566 village checks also exercise three parallel offsets.
+import {buildWorld} from '../packages/world/collision.js'
+import {player} from '../packages/world/walker.js'
+import {fullMeshes} from '../packages/renderer/streetPanels.js'
+import {createMeshlets,ready} from 'three/addons/utils/MeshletGeometryUtils.js'
+const solid=buildWorld(ctx.land)
+solid.setup(2026)
+let walked=0,drift=0
+for(const dir of [1,-1]){
+ const visitor=player(solid)
+ for(let j=0;j<=6710;j++){
+   const station=dir>0?7+j*.1:678-j*.1
+   const [x,y,z]=walkPose(station).eye
+   if(!j)assert(visitor.place(x,y-1.62,z,0))
+   else visitor.move(x-visitor.pos.x,z-visitor.pos.z)
+   const error=Math.hypot(visitor.pos.x-x,visitor.pos.z-z)
+   drift=Math.max(drift,error)
+   assert(error<.021,'Blocked at '+station+' by '+error)
+   if(j)walked++
+ }
+}
+console.log('Walk',walked,'steps, worst drift',drift)
+await ready
+const {source,materials,trees}=ctx.street.data
+assert(trees.list.filter(t=>t.hedge&&t.active).length>=6)
+const full=fullMeshes(source,materials.pbr)
+let chunks=0,triangles=0
+for(const {geometry:g} of full.children){
+ const m=createMeshlets(g,null,{hierarchy:true})
+ assert(m.chunkArray.every(Number.isFinite))
+ assert(m.indexArray.every(x=>x<m.vertexArray.length/m.stride/4))
+ triangles+=g.index.count/3;chunks+=m.chunkCount
+}
+assert.equal(triangles,source.count*18)
+console.log('r'+T.REVISION,triangles,'reference triangles,',chunks,'DAG chunks')
+const initial=ctx.street
+for(const epoch of [1955,1680,2026]){
+ ctx.year(epoch,{})
+ if(epoch===2026)assert.equal(ctx.street,initial)
+ else assert.equal(ctx.street,undefined)
+}

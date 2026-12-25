@@ -30,8 +30,7 @@ for (const module of ['growth', 'geometry', 'materials', 'transfer']) {
   );
 }
 const three = 'node_modules/three/';
-for (const file of ['three.core.min.js', 'three.module.min.js'])
-  await copy(three + 'build/' + file, 'vendor/' + file);
+await import('./three-vendor.mjs');
 for (const file of ['exporters/GLTFExporter.js', 'controls/OrbitControls.js', 'geometries/RoundedBoxGeometry.js', 'libs/fflate.module.js'])
   await copy(three + 'examples/jsm/' + file, 'vendor/' + file);
 await copy(three + 'LICENSE', 'vendor/LICENSE-three');

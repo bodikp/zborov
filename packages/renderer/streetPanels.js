@@ -85,17 +85,14 @@ export function panelDraw(source,materials,notify,limit=6*1024*1024){
    const key=[...camera.matrixWorld.elements,...camera.projectionMatrix.elements,opts.pixels,opts.debug,opts.full,opts.shadowRadius,opts.focal].join(',')
    if(key===last&&!report.morphing&&!report.pending&&report.items===cache.items.size)return {...report,uploaded:0}
    last=key
-   const stats=cut.update(camera,{...opts,cache:opts.full?null:cache,now:performance.now(),all:false})
+   const stats=cut.update(camera,{...opts,cache:opts.full?null:cache,referencePage:opts.full?page:null,now:performance.now(),all:false})
    const uploaded=cut.root.children.reduce((a,m)=>a+(m.visible?m.geometry.attributes.position.data.updateRanges[0].count*4+m.geometry.drawRange.count*4:0),0)
    report={...stats,uploaded,allocated:allocation,reserved,items:cache.items.size,pending:cache.pending.size,pages:pages.length}
    if(stats.morphing)queueMicrotask(notify)
    return report
  }
- // The full reference uses the same splits, including the final inner ring.
- // Produce only visible pages for this cut without pinning a second detail cache.
- for(let i=0;i<pages.length;i++)Object.defineProperty(pages[i],'detail',{configurable:true,get(){return full?page(i):null}})
- let full=false
- return {root:cut.root,update(camera,opts){full=opts.full;return draw(camera,opts)},cache}
+ // A full draw generates only the visible pages, without pinning them.
+ return {root:cut.root,update:draw,cache}
 }
 
 // Stable indexed geometry for Three's WebGPU drawing pipeline. Changing
@@ -103,26 +100,32 @@ export function panelDraw(source,materials,notify,limit=6*1024*1024){
 export function fullMeshes(source,materials){
  const root=new T.Group(),{base,pages,page}=source
  const groups=new Map()
- for(let i=0;i<pages.length;i++){
-   const p=pages[i],detail=page(i)
-   for(const n of p.nodes)if(n.keys)n.keys.forEach((key,j)=>{
-     const id=n.first+j,off=(id-p.first)*2*panel
-     let b=groups.get(key)
-     if(!b)groups.set(key,b={data:[],indices:[]})
-     const index=b.data.length/8
-     for(const v of rings)b.indices.push(index+v)
-     b.data.push(...base.subarray(id*panel,(id+1)*panel),...detail.subarray(off,off+2*panel))
-   })
+ const fields=[['position',3,0],['uv',2,3],['color',3,5]]
+ for(const p of pages)for(const n of p.nodes)for(const k of n.keys||[]){
+   if(!groups.has(k))groups.set(k,{count:0,used:0})
+   groups.get(k).count++
  }
- for(const [key,{data,indices}] of groups){
-   const g=new T.BufferGeometry()
-   for(const [name,n,offset] of [['position',3,0],['uv',2,3],['color',3,5]]){
-     const a=new Float32Array(data.length/8*n)
-     for(let i=0;i<data.length/8;i++)for(let j=0;j<n;j++)a[i*n+j]=data[i*8+offset+j]
-     g.setAttribute(name,new T.BufferAttribute(a,n))
-   }
-   g.setIndex(indices);g.computeVertexNormals()
+ for(const [key,b] of groups){
+   const g=b.geometry=new T.BufferGeometry()
+   for(const [name,n] of fields)g.setAttribute(name,new T.BufferAttribute(new Float32Array(12*b.count*n),n))
+   g.setIndex(new T.BufferAttribute(new Uint32Array(54*b.count),1))
    const mesh=new T.Mesh(g,materials[key]);mesh.name=key;root.add(mesh)
  }
+ for(let i=0;i<pages.length;i++){
+   const p=pages[i],detail=page(i)
+   for(const node of p.nodes)if(node.keys)node.keys.forEach((key,j)=>{
+     const id=node.first+j,off=(id-p.first)*2*panel
+     const b=groups.get(key),g=b.geometry,k=b.used++
+     for(let v=0;v<54;v++)g.index.array[k*54+v]=12*k+rings[v]
+     for(const [name,n,offset] of fields){
+       const a=g.attributes[name].array
+       for(let v=0;v<12;v++){
+         const src=v<4?base:detail,start=(v<4?id*panel:off-panel)+8*v+offset
+         for(let q=0;q<n;q++)a[(12*k+v)*n+q]=src[start+q]
+       }
+     }
+   })
+ }
+ for(const {geometry} of root.children)geometry.computeVertexNormals()
  return root
 }

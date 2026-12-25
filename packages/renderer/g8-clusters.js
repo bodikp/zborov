@@ -129,7 +129,7 @@ export function clusters(base,pages,materials){
     if(debug)for(let i=first;i<b.verts;i++)d.set(palette[level],i*stride+5);
     for(const v of faces[level])b.index.array[b.indices++]=first+v;
   }
-  function update(camera,{focal,pixels=1,full=false,debug=false,cache,now=0,all=false,coarse=false,inspect,shadowRadius=0}){
+  function update(camera,{focal,pixels=1,full=false,debug=false,cache,now=0,all=false,coarse=false,inspect,shadowRadius=0,referencePage}){
     frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
     const visible=[],wanted=[],tiers=[0,0,0];
     let clusters=0,total=0,triangles=0,missing=0,morphing=false;
@@ -143,7 +143,7 @@ export function clusters(base,pages,materials){
     wanted.sort((i,j)=>pages[i].box.distanceToPoint(camera.position)-pages[j].box.distanceToPoint(camera.position));
     cache?.update(wanted,now);
     for(const i of visible){
-      const p=pages[i],item=cache?.items.get(i),detail=item?.data??p.detail;
+      const p=pages[i],item=cache?.items.get(i),detail=item?.data??p.detail??referencePage?.(i);
       const ready=coarse||!detail?0:item?clamp((now-(item.start??now))/220):1;
       if(ready<1&&wanted.includes(i)){
         missing++;

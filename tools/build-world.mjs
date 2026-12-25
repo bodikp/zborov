@@ -7,8 +7,7 @@ process.chdir(root);
 const out='dist/world/';
 await mkdir(out,{recursive:true});
 await mkdir('dist/vendor',{recursive:true});
-for(const name of ['three.core.min.js','three.module.min.js'])
-  await cp('node_modules/three/build/'+name,'dist/vendor/'+name);
+await import('./three-vendor.mjs');
 await cp('node_modules/three/examples/jsm/controls/OrbitControls.js','dist/vendor/OrbitControls.js');
 await cp('node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js','dist/vendor/RoundedBoxGeometry.js');
 await cp('node_modules/three/LICENSE','dist/vendor/LICENSE-three');

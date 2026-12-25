@@ -77,8 +77,12 @@ export function backend(R,ctx,refresh){
  }
  return function draw(camera){
    const street=ctx.street
-   if(!street?.stats.active||!native(street.options.mode)){reset();return false}
+   if(!street?.stats.active||!native(street.options.mode)){if(street)street.gpu=null;reset();return false}
    if(active&&active.data!==street.data)reset()
+   if(!active&&(!ctx.maps.streetReady||!street.data.materials.ready)){
+     street.gpu={preparing:true}
+     return false
+   }
    if(!active){
      const next=document.createElement('canvas')
      next.hidden=true;next.setAttribute('aria-hidden','true')

@@ -24,6 +24,7 @@
     "build:g8": "node tools/build-g8.mjs",
     "render:g8": "node tools/build-g8.mjs --export && blender -b --factory-startup --python-exit-code 1 -P tools/g8-cycles.py && npm run build:g8",
     "check:g8": "node --test tests/g8.test.js && node tools/audit-g8.mjs && node tools/audit-g8-canvas.mjs",
+    "check:street": "node tools/audit-street.mjs",
     "build:g7": "node tools/build-g7.mjs",
     "build:world": "node tools/build-world.mjs",
     "build:photo-lab": "node tools/build-photo-lab.mjs",

@@ -164,6 +164,8 @@ export function sections(c,data){
   if(houseNumber)for(const v of streetViews.filter(v=>String(v.house)===houseNumber))
     photo(station(v),'Duklianska '+v.house+' · Estimated street camera',streetLink(v.id));
   if(id==='duklianska'){
+    if(!production)model('Duklianska · G13','Production · 30 houses & WebGPU','production.html?sv='+(c.station||27)+'#duklianska');
+    test('G13 · WebGL / WebGPU','30 houses · Walk both sides','production.html?test=1#duklianska');
     if(page!=='g8')model('Duklianska 26–30','Street cameras · Full detail & clusters',streetLink(28,'full'));
     if(!local)model(t('Sidewalk study','Štúdia chodníka'),t('Local model · Unregistered','Miestny model · Bez registrácie'),'#scenes/duklianska/orbit');
     for(const v of streetViews)photo(station(v)+' · Duklianska '+v.house,t('Estimated camera · Street View','Odhad polohy · Street View'),

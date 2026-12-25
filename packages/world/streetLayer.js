@@ -50,12 +50,13 @@ export function selectFaces(meshes,accept){
 const mapped=new Set(['wall','sheet','ceramic','glass','stone','metal','oak','wood','pavers'])
 function materialSet(keys,upgrade,refresh){
  const loader=new T.TextureLoader(),textures=new Map(),pbr={},plain={}
- let bytes=0
+ let bytes=0,pending=0
  function load(file,color){
    if(!textures.has(file)){
+     pending++
      const tex=loader.load('street/'+file+'.webp',t=>{
-       bytes+=Math.ceil(t.image.width*t.image.height*4*4/3);refresh()
-     })
+       pending--;bytes+=Math.ceil(t.image.width*t.image.height*4*4/3);refresh()
+     },undefined,()=>{pending--;refresh()})
      tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=4
      if(color)tex.colorSpace=T.SRGBColorSpace
      textures.set(file,tex)
@@ -74,7 +75,7 @@ function materialSet(keys,upgrade,refresh){
    }
    upgrade({material:m});upgrade({material:n})
  }
- return {pbr,plain,get bytes(){return bytes}}
+ return {pbr,plain,get ready(){return !pending},get bytes(){return bytes}}
 }
 
 export function streetLayer(local,meshes,gardens,roots,refresh){
@@ -110,13 +111,18 @@ export function streetLayer(local,meshes,gardens,roots,refresh){
    if(plant)data.trees??=streetTrees(gardens,roots,options.scope,refresh)
    data?.trees?.toggle(plant)
    if(!on)return
+   // Avoid paying for a WebGL cut during a native WebGPU timing pass.
+   if(api.gpu?.info&&(options.mode==='meshlets'||options.mode==='gpu')){
+     stats.uploaded=0;return
+   }
    camera.updateMatrixWorld()
    const {cut,materials,faces}=data
-   for(const o of cut.root.children)o.material=(options.materials?materials.pbr:materials.plain)[o.name]
+   for(const o of cut.root.children)o.material=(options.materials&&materials.ready?materials.pbr:materials.plain)[o.name]
    const focal=(settings.pixelsHigh||720)*camera.projectionMatrix.elements[5]/2
    const foliage=plant?data.trees.draw(camera,focal,options,settings.software):{trees:0,leafTriangles:0,leaves:0}
    Object.assign(stats,foliage,cut.update(camera,{focal,pixels:options.pixels,debug:options.debug,shadowRadius:settings.cascade?19:0,full:options.mode==='full'}),
      {houses:faces.numbers.size,textures:materials.bytes})
  }
- return {options,stats,update,meshes,get data(){return data}}
+ const api={options,stats,update,meshes,get data(){return data}}
+ return api
 }

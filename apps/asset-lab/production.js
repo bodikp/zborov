@@ -1,6 +1,6 @@
 // Bundled from the visitor engine's staging tree, with repository data only.
 import {getViews,aimStreet,benchmark} from './streetTour.js';
-import {walkPose,panorama,nearest,extent,pilot} from './streetRoute.js';
+import {walkPose,reviewPose,panorama,nearest,extent,pilot} from './streetRoute.js';
 import {at} from './atlas.js';
 import {H} from './land.js';
 import {connectCamera,readCamera} from '../../assets/scenes/lab-camera.js';
@@ -58,7 +58,7 @@ function route(){
   $('context').textContent=kind==='demo'?'Fictional furnished yard · Integration study':title+' · '+year;
   connectCamera($('geometry'),'./world/?scene#'+id,id,pose);
   window.updateStudy?.({page:'production',id,title:current.label+' · '+year,year,pose,from:'production',active:'render',settings:()=>{toggle(true);$('light').focus()}});
-  $('comparisonLink').hidden=!['sophia','homestead'].includes(id);
+  $('comparisonLink').hidden=!['sophia','homestead','duklianska'].includes(id);
   connectCamera($('comparisonLink'),'validation.html?production&resume=production#'+id,id,pose);
   if(!engine)return;
   if(running)engine.stopTest();
@@ -70,8 +70,9 @@ function route(){
   }else engine.village(cameras[id]);
   distance=20;
   engine.inspectLayer(kind==='demo');
-  if(id==='duklianska')startStreet(engine).catch(e=>notice(e.message,true));
+  const setup=id==='duklianska'?startStreet(engine).catch(e=>notice(e.message,true)):null;
   try{$('restore').disabled=!localStorage.getItem(storage())}catch{$('restore').disabled=true}
+  return setup;
 }
 let side=-1,trial=0,testing=false;
 function stopStreet(){
@@ -82,6 +83,7 @@ async function startStreet(E){
   if(current.id!=='duklianska')return;
   const params=new URLSearchParams(location.search),options=E.street.options;
   const focus=$('streetView'),step=$('station'),scope=$('scope');
+  if(['full','gpu','meshlets','clusters'].includes(params.get('draw')))$('drawing').value=params.get('draw');
   scope.value=params.has('pilot')?'pilot':'street';
   const update=()=>{
     stopStreet();
@@ -128,6 +130,9 @@ async function startStreet(E){
   scope.onchange=()=>fill(+focus.value);
   $('measure').onclick=async()=>{
     if(testing)return stopStreet();
+    if(E.street.gpu?.preparing||E.street.options.mode==='meshlets'&&!E.street.gpu?.info?.clusters){
+      notice('Wait for the WebGPU counters before timing the walk.');return;
+    }
     const key=++trial;
     const status=t=>$('streetReport').textContent=t;
     testing=true;walking(false);$('measure').textContent='Stop walk';
@@ -136,6 +141,9 @@ async function startStreet(E){
     stopStreet();
     const warm=results.slice(1);
     status('First pass p95 '+results[0].p95.toFixed(1)+' ms · warm '+warm.map(s=>s.p95.toFixed(1)).join(' / ')+' ms · worst '+Math.max(...warm.map(s=>s.max)).toFixed(1)+' ms · '+warm.reduce((n,s)=>s.over50+n,0)+' over 50 ms · '+E.R.domElement.width+' × '+E.R.domElement.height);
+    const peak=key=>Math.max(...warm.map(v=>v[key]));
+    $('streetReport').textContent+=' · up to '+peak('calls')+' draws · '+peak('triangles').toLocaleString()+' triangles'+
+      (peak('peak')?' · '+(peak('peak')/1048576).toFixed(1)+' MiB panels & maps · '+(peak('uploads')/1048576).toFixed(1)+' MiB panel uploads':'');
     $('streetReport').dataset.results=JSON.stringify(results);
   };
   options.enabled=params.get('street')!=='off';
@@ -144,6 +152,7 @@ async function startStreet(E){
 window.addEventListener('lightframe',()=>{
   if(current?.id!=='duklianska'||!engine?.street)return;
   const {stats:s,options,gpu,error}=engine.street;
+  if(error&&testing){stopStreet();$('streetReport').textContent='Benchmark stopped when the renderer changed.'}
   if(error){
     $('drawing').value='clusters';$('gpuNote').hidden=true;
     $('streetStats').textContent=error;return;
@@ -205,14 +214,14 @@ async function start(){
       (s.frames?'median '+s.median.toFixed(1)+' ms · p95 '+s.tail.toFixed(1)+' ms':'idle');
   },750);
   window.addEventListener('travelmsg',e=>notice(e.detail));
-  route();
+  await route();
   const saved=history.state?.lab;
   const transfer=saved?.id===current.id?saved.pose:readCamera(location.search,current.id);
   if(transfer)restore(transfer);
-  else if(new URLSearchParams(location.search).get('camera')==='review'&&['sophia','homestead'].includes(current.id)){
+  else if(new URLSearchParams(location.search).get('camera')==='review'&&['sophia','homestead','duklianska'].includes(current.id)){
     const id=current.id;
     const {view}=await fetch('validation/'+id+'.json').then(r=>r.json());
-    if(id===current.id)E.direct(view.eye,view.target,view.fov);
+    if(id===current.id)aimStreet(E,id==='duklianska'?reviewPose(view):view);
   }
   notice(E.settings.software?'Software GPU · Reduced effects':'');
 }
@@ -221,12 +230,12 @@ async function start(){
 const fixed=window.parent!==window&&new URLSearchParams(location.search).has('fixed');
 async function reference(){
   const id=location.hash.slice(1);
-  if(!['sophia','homestead'].includes(id))throw Error('Unknown comparison');
+  if(!['sophia','homestead','duklianska'].includes(id))throw Error('Unknown comparison');
   document.body.classList.add('lockedReview');
   const {view}=await fetch('validation/'+id+'.json').then(r=>r.json());
   const E=await init({layer:homestead,aimSpot:$('aimSpot')});
   E.era(2026);E.village(cameras[id]);E.inspectLayer(id==='homestead');
-  E.direct(view.eye,view.target,view.fov);
+  aimStreet(E,id==='duklianska'?reviewPose(view):view);
   window.addEventListener('lightframe',()=>{
     parent.postMessage({comparison:id,profile:E.settings.profile},location.origin);
   },{once:true});

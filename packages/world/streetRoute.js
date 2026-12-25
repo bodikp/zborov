@@ -34,6 +34,12 @@ export function panorama({x,z,heading,pitch,horizontal}){
  return {eye:[u,y,v],target:[u+Math.sin(yaw),y+Math.tan(pitch*Math.PI/180),v-Math.cos(yaw)],
   fov:360/Math.PI*Math.atan(Math.tan(horizontal*Math.PI/360)/1.6)}
 }
+// Convert the offline comparison shot with the survey scale on its
+// horizontal axes, just as the originals were unscaled during export.
+export function reviewPose(view){
+ const camera=([x,y,z])=>{const [u,v]=at(x+350,z);return [u,y-150,v]}
+ return {eye:camera(view.eye),target:camera(view.target),fov:view.fov}
+}
 export function walkPose(s,side=-1){
  const [x,z]=station(s,4.27),[u,v]=at(x,z),y=H(u,v)+(pavingHeight(x,z)??0)+1.62
  const [a,b]=at(...station(s-4)),[c,d]=at(...station(s+4))

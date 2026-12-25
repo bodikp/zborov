@@ -28,17 +28,21 @@ export async function benchmark(E,side,status,cancel){
    for(let i=0;i<=n*2;i++){
      if(cancel())return
      status((pass?'Warm '+pass+' / 3':'First pass')+' · '+Math.round(50*i/n)+'%')
-     const next=new Promise(resolve=>window.addEventListener('lightframe',()=>requestAnimationFrame(resolve),{once:true}))
+     const next=new Promise(resolve=>window.addEventListener('lightframe',()=>resolve(performance.now()),{once:true}))
      aimStreet(E,walkPose(a+(b-a)*(1-Math.abs(1-i/n)),side))
      const t=await next
      if(last)intervals.push(t-last)
      last=t
      if(cancel())return
-     const s=E.street.stats
-     uploads+=s.uploaded||0;peak=Math.max(peak,s.allocated+s.textures+s.reserved||0)
-     calls=Math.max(calls,E.R.info.render.calls);triangles=Math.max(triangles,E.R.info.render.triangles)
+     const {stats:s,gpu}=E.street
+     if(s.active&&!gpu){
+       uploads+=s.uploaded||0;peak=Math.max(peak,s.allocated+s.textures+s.reserved||0)
+     }
+     const render=gpu?.render||E.R.info.render
+     calls=Math.max(calls,render.drawCalls??render.calls)
+     triangles=Math.max(triangles,render.triangles+(opts.mode==='meshlets'?(gpu?.info?.triangles||0):0))
    }
-   reports.push({...summarize(intervals),calls,triangles,uploads,peak})
+   reports.push({...summarize(intervals),mode:opts.enabled?opts.mode:'original',scope:opts.scope,calls,triangles,uploads,peak})
  }
  return reports
 }
