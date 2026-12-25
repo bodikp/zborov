@@ -1,3 +1,4 @@
+import {referenceRows,searchRows,studyIndex,tests} from './studies.js';
 import {landmarks} from './assets/scenes/landmarks.js';
 import {subjects, matches} from './locations.js';
 import {$, icon, fmt} from './ui.js';
@@ -14,78 +15,103 @@ const sceneGroup = item => item.study ? farms : item.street ? streets : 'Landsca
 const links = [
   ['materials','Photo Lab · Materials','References · M1–M5','materials.html','photo','References'],
   ['houses','Photo Lab · Furnished rooms','12 interior comparisons','rooms.html','photo','References'],
-  ['landmarks','Photo Lab','Landmark records · Camera editor','landmarks.html','photo','References','R38 S21 manor St Sophia cameras fitted estimated unplaced'],
+  ['landmarks','Photo Lab','Landmark records · Camera editor','landmarks.html','photo','References','cameras editor'],
   ['landmarks','Makovica Castle','Zborovský hrad · ruins','world/?asset#castle','forest','Landmarks','castle 2026',2026],
   ['landmarks','Makovica Castle · 1680','Historical reconstruction','world/?asset#castle-1680','forest','Landmarks','castle',1680],
-  ['scenes','Zborov production','Visitor engine · Walk & fly','production.html#village','land',village,'production live 3D baseline'],
   ...landmarks.map(({id,label,title,year,kind})=>[
     'scenes', subjects[id]?.name || ({village:'Village overview','village-1955':'Village · 1955',
       castle:'Castle · 2026','castle-1680':'Castle · 1680'}[id] || label),
     kind==='demo' ? 'Fictional placement' : title+' · '+year, 'world/?scene#'+id,
     kind==='castle'?'forest':kind==='demo'?'yard':'map', kind==='castle'?'Castle':kind==='demo'?'Integration tests':village,
-    [id,subjects[id]?.camera].join(' '),year,subjects[id]?.camera,
+    [id,'geometry production walk fly',kind==='demo'?'lab yard':''].join(' '),year,subjects[id]?.camera,id,
   ]),
   ['scenes','Street Atlas','Survey & façade studies','g7.html#map','street',streets,'G7 atlas ulíc',2026],
-  ['scenes','Duklianska 26–30','Sidewalk & Cycles views','g8.html','street',streets,'G8 26 28 30',2026],
-  ['scenes','SNP walk','Fictional street · 20 plots','g7.html#walk/0','yard',streets,'G6 G7'],
-].map(([category,title,detail,href,symbol,group,aliases,year,camera]) =>
-  ({category,title,detail,href,symbol,group,aliases,year,camera}));
+  ['scenes','Duklianska · 26–30','Seven cameras · Live 3D & Cycles','g8.html','street',streets,'G8',2026],
+  ['scenes','SNP · Fictional walk','20 plots · Gate to kitchen','g7.html#walk/0','yard',streets,'G6 G7'],
+].map(([category,title,detail,href,symbol,group,aliases,year,camera,locationId]) =>
+  ({category,title,detail,href,symbol,group,aliases,year,locationId,photos:!!camera||group==='References'||href==='g8.html',
+    key:href==='g7.html#map'?'G7':href==='g8.html'?'G8':undefined}));
 
 function heading(parent, text) {
   const h=document.createElement('h3');
   h.textContent=text;
   parent.append(h);
 }
-export function library(registry, choose) {
-  const rows = [...links, ...registry.flatMap(cat => cat.entries.map(item => ({
-    category:cat.id, item, title:item.sk, detail:item.en +
-      (cat.id==='scenes' && !item.street && !item.study ? ' · '+fmt(item.count) : ''),
+export function library(registry, choose, openTest) {
+  const rows = [...registry.flatMap(cat => cat.entries.map(item => ({
+    category:cat.id, item, key:item.id,
+    title:({duklianska:'Duklianska · Sidewalk',snp:'SNP · Grass verges'}[item.id]||item.sk),
+    detail:item.street?'Local study · '+item.en:item.en+
+      (cat.id==='scenes' && !item.study ? ' · '+fmt(item.count) : ''),
     group:cat.id==='scenes'?sceneGroup(item):cat.label,
-    aliases:[cat.label,item.id,item.latin,item.building,...(item.sources||[]),...(item.when||[])].join(' '),
-    year:item.year, camera:item.camera, phase:item.phase,
-    photos:['trees','materials'].includes(cat.id)||item.study||!!item.camera||
-      (cat.id==='houses' && /^H[1-6]$/.test(item.id)),
-  })))];
+    aliases:[cat.label,item.sk,item.latin,item.building,...(item.sources||[]),...(item.when||[]),
+      ...(item.variants?.flat()||[])].join(' '),
+    year:item.year, phase:item.study?5:item.phase,
+    photos:['trees','materials','houses'].includes(cat.id)||item.study||!!item.camera||item.street||item.sources?.some(s=>s.startsWith('BK-')),
+  }))), ...links];
   const filter=$('catalogFilter'), search=$('search'), list=$('list');
-  function reset(scene) {
-    const values=scene?[village,streets,farms,'Landscapes','Castle','Integration tests']:['References'];
-    filter.replaceChildren(new Option(scene?'All scenes':'All in category',''));
-    for(const key of values)filter.add(new Option(key,key));
-    filter.add(new Option('Registered cameras','cameras'));
-    filter.add(new Option('With photo references','photos'));
-    if(!scene)filter.add(new Option('Baked lighting','baked'));
-    if(!scene) for(const [i,name] of ['Paths & verges','M1 · Walls & foundations','M2 · Timber','M3 · Roofs','M4 · Working ground'].entries())
-      filter.add(new Option(name,'phase-'+i));
-    if(scene)filter.add(new Option('M5 · Assemblies','phase-5'));
-    if(scene) for(const year of [2026,1955,1950,1910,1680])filter.add(new Option(String(year),String(year)));
+  let section,entry,limit=60,previous='',loaded=false,failed=false;
+  studyIndex().then(data=>{
+    for(const row of rows)row.baked=data.baked.includes(row.item?.id);
+    rows.push(...referenceRows(data,registry));
+    loaded=true;
+    if(section)draw(section,entry);
+  }).catch(error=>{
+    console.warn('Study index unavailable',error);
+    failed=true;
+    if(section)draw(section,entry);
+  });
+  search.onkeydown=e=>{
+    if(e.key!=='Enter'||e.isComposing||e.repeat)return;
+    // A test dialog focuses Run. Consume Enter before opening it so the
+    // same keystroke cannot also start a measurement.
+    e.preventDefault();
+    list.querySelector('button[data-id]')?.click();
+  };
+  function reset(id) {
+    const scene=id==='scenes';
+    const add=(text,value=text)=>filter.add(new Option(text,value));
+    filter.replaceChildren();
+    add(scene?'All scenes':'All in category','');
+    if(scene)for(const name of [village,streets,farms,'Landscapes','Castle','Integration tests'])add(name);
+    if(id==='landmarks'){
+      add('Positioned cameras','cameras');
+      add('Unplaced records','unplaced');
+    }
+    if(['materials','trees','houses','objects','landmarks','scenes'].includes(id))add('With photo references','photos');
+    if(['objects','houses','scenes'].includes(id))add('Cycles comparisons','cycles');
+    if(id==='houses'||id==='landmarks')add('Baked lighting','baked');
+    if(id==='materials')for(const [i,name] of ['Paths & verges','M1 · Walls & foundations','M2 · Timber','M3 · Roofs','M4 · Working ground'].entries())
+      add(name,'phase-'+i);
+    if(scene)add('M5 · Assemblies','phase-5');
+    if(scene||id==='landmarks')for(const year of (scene?[2026,1955,1950,1910,1680]:[2026,1680]))add(String(year));
+    filter.hidden=filter.length<2;
     search.value='';
     list.scrollTop=0;
   }
-  function draw(section,entry) {
+  function draw(current,selected) {
+    section=current;entry=selected;
     const scene=section.id==='scenes', q=search.value.trim(), group=filter.value;
-    const groups=new Map();
-    let count=0;
-    for(const row of rows) {
-      if (!q && (row.category==='scenes')!==scene)continue;
-      if (!scene && !q && !group && row.category!==section.id)continue;
-      if (group && !(group===row.group || group===String(row.year) ||
-        (group==='cameras' && row.camera) || (group==='baked' && row.category==='houses' && /^H[1-6]$/.test(row.item?.id)) ||
-        (group==='phase-'+row.phase && row.category==='materials') || (group==='phase-5' && row.item?.study) ||
-        (group==='photos' && (row.photos || row.camera || row.group==='References'))))continue;
-      if (q && !matches([row.title,row.detail,row.aliases,row.group,row.year,row.camera,
-        row.item?.study?'M5':row.phase && 'M'+row.phase,(row.camera||row.photos||row.group==='References') && 'Photo Lab'].filter(Boolean).join(' '),q))continue;
-      if (!groups.has(row.group))groups.set(row.group,[]);
+    search.placeholder=group?'Search '+section.label.toLowerCase():'Search all collections';
+    const request=[section.id,q,group].join('/');
+    if(previous!==request){previous=request;limit=60}
+    const results=searchRows(rows,section,q,group);
+    const count=results.length,groups=new Map();
+    for(const row of results.slice(0,limit)){
+      if(!groups.has(row.group))groups.set(row.group,[]);
       groups.get(row.group).push(row);
-      count++;
     }
     list.replaceChildren();
-    // Prefer the active category when a name exists both in a scene and on an asset.
-    const sorted = [...groups].sort(([a],[b])=>Number(b===section.label)-Number(a===section.label));
-    for(const [name,items] of sorted) {
+    for(const [name,items] of groups) {
       if (scene || q || group || groups.size>1)heading(list,name);
+      if(!q&&name===streets)items.sort((a,b)=>a.title.localeCompare(b.title,'sk'));
       for(const row of items) {
         const b=document.createElement('button');
-        b.dataset.id=row.item?.id || row.href;
+        const production=row.locationId&&/production/i.test(q);
+        let href=row.href;
+        if(production)href='production.html#'+row.locationId;
+        if(row.cycles&&row.comparison&&(group==='cycles'||/cycles/i.test(q)))href=row.comparison;
+        b.dataset.id=row.item?.id || href;
         b.setAttribute('aria-pressed', String(row.item === entry));
         if (row.symbol) b.innerHTML='<span class="studyIcon">'+icon(row.symbol)+'</span>';
         else {
@@ -97,34 +123,39 @@ export function library(registry, choose) {
         }
         const span=document.createElement('span'), title=document.createElement('b'), detail=document.createElement('small');
         title.textContent=row.title;
-        detail.textContent=row.detail;
+        detail.textContent=production?'Production · '+row.year+' · Walk & fly':row.detail;
         span.append(title,detail); b.append(span);
-        b.onclick=()=>row.href ? location.assign('./'+row.href) : choose(row.category,row.item.id);
+        b.onclick=()=>{
+          if(row.test==='local')return showStats();
+          if(row.test&&href.startsWith('#'))return openTest(row.test);
+          if(href){
+            if(href.startsWith('#'))location.hash=href;
+            else location.assign('./'+href);
+          }else choose(row.category,row.item.id);
+        };
         list.append(b);
       }
     }
+    if(count>limit){
+      const next=document.createElement('button');
+      next.textContent='Show more · '+(count-limit)+' remaining';
+      next.onclick=()=>{limit+=60;draw(section,entry)};
+      list.append(next);
+    }
     if (!count) {
       const p=document.createElement('p');
-      p.className='empty'; p.textContent='No matches. Try another name or clear the filter.';
+      p.className='empty'; p.textContent=(!loaded&&!failed)?'Searching…':'No matches. Try another name or clear the filter.';
       list.append(p);
     }
-    $('inventory').textContent=count+(count===1?' entry':' entries')+(q?' · Search results':'');
+    $('inventory').textContent=count+(count===1?' entry':' entries')+(q?' · '+(group?section.label:'All collections'):'')+(failed?' · Limited index':'');
   }
   return {reset,draw};
 }
 
-const tests=[
-  ['Device','Device baseline','Seven passes across trees, grass and landscapes','benchmark'],
-  ['Device','Current view','10-second test in Live stats','local'],
-  ['Device','Zborov production','60-second castle route · Choose Run in Live stats','production.html?test=1#castle-1680','1680 visitor'],
-  ['Vegetation','Orchard detail','Compare level of detail along four identical walks','lod'],
-  ['Vegetation','Canopy walk','Compare Classic, Cluster and Reference','canopy'],
-  ['Streets','Duklianska 26–30','Open the scene and choose Benchmark walk','g8.html','G8'],
-  ...[['fricka','Frička house','H1A'],['sophia','St Sophia','Žofia'],['duklianska','Duklianska 28','G8'],['homestead','Lab yard','Integration']].map(([id,title,alias])=>
-    ['Render comparisons',title,'Second camera · Live 3D and Cycles','validation.html#'+id,alias]),
-  ['Render comparisons','Street Atlas','Five fixed Cycles pairs','g7.html#plates','G7'],
-  ['Render comparisons','Duklianska 26–30','Compare live clusters and a fixed Cycles view','g8.html#view=28&mode=split','G8'],
-];
+export function showStats(){
+  if ($('metrics').hidden)$('perf').click();
+  $('bench').focus();
+}
 export function benchmarkPicker(ready,restoreLink) {
   const dialog=$('testPicker'), field=$('testSearch'), choices=$('testChoices');
   function draw(){
@@ -140,8 +171,7 @@ export function benchmarkPicker(ready,restoreLink) {
         if(key.includes('.html'))return location.assign('./'+key);
         if(key==='local'){
           restoreLink();
-          if ($('metrics').hidden)$('perf').click();
-          $('bench').focus(); return;
+          return showStats();
         }
         history.replaceState(null,'','#'+key);
         ready(key==='canopy'?'canopy':key==='lod');

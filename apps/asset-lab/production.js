@@ -1,11 +1,14 @@
 // Bundled from the visitor engine's staging tree, with repository data only.
+import {at} from './atlas.js';
+import {H} from './land.js';
+import {connectCamera,readCamera} from '../assets/scenes/lab-camera.js';
 import {init} from './engine.js';
 import {homestead} from '../assets/scenes/homestead.js';
 import {landmarks} from '../assets/scenes/landmarks.js';
 import {dragPreference,motionPad} from '../renderer/navigation.js';
 
 const $=id=>document.getElementById(id);
-const cameras={manor:0,sophia:1,footbridge:2,square:3,village:3,'village-1955':3,
+const cameras={manor:0,sophia:1,footbridge:2,village:3,'village-1955':3,
   bridge:4,margaret:5,chapel:6,valley:7,homestead:3};
 const place=$('place'),panel=$('panel'),message=$('notice');
 const press=(button,on)=>button.setAttribute('aria-pressed',String(on));
@@ -28,19 +31,38 @@ function walking(on){
   press($('walk'),active);press($('fly'),!active);$('altitude').hidden=active;
 }
 const storage=()=>'lab.camera.'+current.id;
+let distance=20;
+function pose(){
+  if(!engine)return;
+  const c=engine.camera,target=c.getWorldDirection(c.position.clone()).multiplyScalar(distance).add(c.position);
+  return {eye:c.position.toArray(),target:target.toArray(),fov:c.fov,
+    light:$('light').selectedIndex,profile:engine.settings.profile};
+}
+function restore(v){
+  distance=Math.hypot(...v.eye.map((n,i)=>v.target[i]-n));
+  walking(false);
+  engine.direct(v.eye,v.target,v.fov);
+  if(v.light!=null){$('light').selectedIndex=v.light;$('light').onchange()}
+  if(v.profile){$('quality').value=v.profile;$('quality').onchange()}
+}
 function route(){
   current=landmarks.find(p=>p.id===location.hash.slice(1))||landmarks[0];
   const {id,title,year,kind}=current;
   place.value=id;
   $('context').textContent=kind==='demo'?'Fictional furnished yard · Integration study':title+' · '+year;
-  $('geometry').href='./world/?scene#'+id;
+  connectCamera($('geometry'),'./world/?scene#'+id,id,pose);
+  window.updateStudy?.({page:'production',id,title:current.label+' · '+year,year,pose,from:'production',active:'render',settings:()=>{toggle(true);$('light').focus()}});
   $('comparisonLink').hidden=!['sophia','homestead'].includes(id);
-  $('comparisonLink').href='validation.html#'+id;
+  connectCamera($('comparisonLink'),'validation.html?production&resume=production#'+id,id,pose);
   if(!engine)return;
   if(running)engine.stopTest();
   engine.era(year);walking(false);
   if(kind==='castle')engine.look(0,true);
-  else engine.village(cameras[id]);
+  else if(id==='square'){
+    const [x,z]=at(current.u,current.v),y=H(x,z);
+    engine.direct([x+42,y+37,z+55],[x,y+3,z],48);
+  }else engine.village(cameras[id]);
+  distance=20;
   engine.inspectLayer(kind==='demo');
   try{$('restore').disabled=!localStorage.getItem(storage())}catch{$('restore').disabled=true}
 }
@@ -48,6 +70,9 @@ async function start(){
   route();
   place.onchange=()=>location.hash=place.value;
   window.addEventListener('hashchange',route);
+  window.addEventListener('pagehide',()=>{
+    if(engine)history.replaceState({lab:{id:current.id,pose:pose()}},'');
+  });
   $('stats').open=new URLSearchParams(location.search).has('test');
   const E=engine=await init({layer:homestead,dragScene:dragPreference($('grab'),$('turn')),aimSpot:$('aimSpot')});
   $('controls').disabled=$('joystick').hidden=false;
@@ -63,19 +88,14 @@ async function start(){
   motionPad($('joystick'),$('rise'),$('sink'),E);
   $('reset').onclick=route;
   $('save').onclick=()=>{
-    const c=E.camera,target=c.getWorldDirection(c.position.clone()).add(c.position);
     try{
-      localStorage.setItem(storage(),JSON.stringify({eye:c.position.toArray(),target:target.toArray(),fov:c.fov,
-        light:$('light').selectedIndex,profile:E.settings.profile}));
+      localStorage.setItem(storage(),JSON.stringify(pose()));
       $('restore').disabled=false;notice('Saved for this scene on this device.');
     }catch{notice('Local storage is unavailable.')}
   };
   $('restore').onclick=()=>{
     try{
-      const v=JSON.parse(localStorage.getItem(storage()));
-      walking(false);E.direct(v.eye,v.target,v.fov);
-      $('light').selectedIndex=v.light;$('light').onchange();
-      $('quality').value=v.profile;$('quality').onchange();
+      restore(JSON.parse(localStorage.getItem(storage())));
     }catch{notice('Save a view for this scene first.')}
   };
   $('runTest').onclick=()=>{
@@ -96,7 +116,10 @@ async function start(){
   },750);
   window.addEventListener('travelmsg',e=>notice(e.detail));
   route();
-  if(new URLSearchParams(location.search).get('camera')==='review'&&['sophia','homestead'].includes(current.id)){
+  const saved=history.state?.lab;
+  const transfer=saved?.id===current.id?saved.pose:readCamera(location.search,current.id);
+  if(transfer)restore(transfer);
+  else if(new URLSearchParams(location.search).get('camera')==='review'&&['sophia','homestead'].includes(current.id)){
     const id=current.id;
     const {view}=await fetch('validation/'+id+'.json').then(r=>r.json());
     if(id===current.id)E.direct(view.eye,view.target,view.fov);

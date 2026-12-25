@@ -52,6 +52,7 @@ await (await import("./pack-plates.mjs")).pack();
 await import('./build-world.mjs');
 await import('./build-g7.mjs');
 await (await import('./build-g8.mjs')).buildG8();
+await import('./build-study-index.mjs');
 if (revision) {
   const html = await readFile('dist/index.html', 'utf8');
   const meta = '<meta name="revision" content="' + revision + '" />';

@@ -95,6 +95,9 @@ function render(){
   });
   evidence(e);
  }
+ window.updateStudy({page:'g7',id:walking?'snp':e.id,sk,mode,jump,atlas:walking?null:e,
+  title:walking?'SNP · '+(plot+1):label(e),note:el('note').textContent,
+  url:e.fit&&photoURLs[e.fit.style],active:mode==='plates'?'render':'model'});
  if(mode==='plates'){
   const pair=plate(e);
   const reveal=v=>{el('wipe').value=v;el('stage').style.setProperty('--wipe',v+'%')};

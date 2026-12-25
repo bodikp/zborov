@@ -13,6 +13,7 @@ await cp('node_modules/three/examples/jsm/controls/OrbitControls.js','dist/vendo
 await cp('node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js','dist/vendor/RoundedBoxGeometry.js');
 await cp('node_modules/three/LICENSE','dist/vendor/LICENSE-three');
 await cp('apps/world/index.html',out+'index.html');
+await cp('assets/scenes/lab-camera.js','dist/assets/scenes/lab-camera.js');
 await cp('packages/world/SOURCES.md',out+'sources.txt');
 await cp('packages/world/geo/release/audit.json',out+'audit.json');
 await cp('packages/world/geo/release/review.json',out+'review.json');
@@ -49,7 +50,7 @@ await build({entryPoints:['apps/asset-lab/review-world.js'],bundle:true,format:'
   minify:true,external:['three'],outfile:'dist/review-world.js',target:'es2021'});
 await build({entryPoints:['apps/asset-lab/landmark-asset.js'],bundle:true,format:'esm',
   minify:true,external:['three'],outfile:'dist/landmark-asset.js',target:'es2021'});
-for (const file of ['ui.js','style.css','lab.css','mark.svg','study-nav.js','study-nav.css']) await cp('apps/asset-lab/'+file,'dist/'+file);
+for (const file of ['ui.js','style.css','lab.css','mark.svg','study-nav.js','study-nav.css','study.js','study.css','study-menu.js','studies.js','locations.js','room-data.js']) await cp('apps/asset-lab/'+file,'dist/'+file);
 const geo=async file=>JSON.parse(await readFile('packages/world/geo/'+file+'.json','utf8'));
 const {lots}=await geo('source');
 const addresses={

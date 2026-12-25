@@ -4,7 +4,7 @@ Use the same viewpoint to compare a photograph with the 2026 model. Start with [
 
 ## Open the viewer
 
-With Node.js 22 or newer, run `npm ci`, `npm run build` and `npm run serve`. Select **Photo Lab** in the Asset Lab header or open the links above. WebGL 2 shows the full surface treatment. A software preview uses simpler shading when WebGL is unavailable. The village viewer links directly to the study for the selected building.
+With Node.js 22 or newer, run `npm ci`, `npm run build` and `npm run serve`. Open a landmark and choose **Photo Lab** in its study bar. You can also search for a camera ID from Assets or Scenes. WebGL 2 shows the full surface treatment. A software preview uses simpler shading when WebGL is unavailable. The village viewer links directly to the study for the selected building.
 
 For a portable copy, run `npm run build:photo-lab`. Open `exports/photo-lab.html` in a WebGL browser. The model, plan, source register, cameras, sky and daylight maps are embedded. The accompanying `exports/zborov-cameras.json` contains all placed cameras and their control points. Both builds request the selected reference from the credited site. Use **Load local photo** for offline review.
 

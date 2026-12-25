@@ -42,6 +42,7 @@ article p{font-size:14px}
 <main></main>
 <script type="module">
 import records from './material-photos.js';
+window.updateStudy({page:'materials',title:'Material studies',active:'photos'});
 function el(parent,tag,text,attrs={}){
   const node=document.createElement(tag);
   node.textContent=text;

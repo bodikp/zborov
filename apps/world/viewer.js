@@ -1,3 +1,4 @@
+import {connectCamera,readCamera} from '../../assets/scenes/lab-camera.js';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {createRenderer} from '../../packages/renderer/runtime.js';
@@ -20,7 +21,9 @@ async function world(context){
   const {scene,select}=createScene(arrays);
   const canvas=el('scene'),R=createRenderer(T,'survey',{canvas,context});
   const camera=new T.PerspectiveCamera(46,1,.22,18000),controls=new OrbitControls(camera,canvas);
-  controls.maxPolarAngle=1.49;controls.minDistance=3;controls.maxDistance=4700;
+  // Ground-level visitor cameras may look up, with a close orbit target.
+  controls.minDistance=.01;
+  let light,profile;
   function draw(){if(!canvas.hidden)R.render(scene,camera)}
   function resize(){
     const {clientWidth:w,clientHeight:h}=canvas;
@@ -30,12 +33,14 @@ async function world(context){
   }
   controls.addEventListener('change',draw);
   return {resize,zoom(k){camera.position.sub(controls.target).divideScalar(k).add(controls.target);controls.update()},
-    pose:()=>({eye:camera.position.toArray(),target:controls.target.toArray()}),
+    pose:()=>({eye:camera.position.toArray(),target:controls.target.toArray(),fov:camera.fov,light,profile}),
     show(i,feature,pose){
       const {clientWidth:w,clientHeight:h}=canvas,view=select(i,w/h,feature,specimen);
-      applyView(camera,view,w,h);
+      ({light,profile}=pose||{});
+      applyView(camera,pose||view,w,h);
       controls.target.fromArray(pose?.target||view.target);
-      if(pose)camera.position.fromArray(pose.eye);
+      controls.maxDistance=Math.max(4700,camera.position.distanceTo(controls.target));
+      controls.minDistance=Math.min(3,camera.position.distanceTo(controls.target));
       controls.update();resize();
     }};
 }
@@ -54,6 +59,10 @@ async function start(){
   let mode='plan',preset=landmarks[0],selected,station,view,pending,failed=!context,serial=0;
   const key=()=>preset?.id || selected.type.toLowerCase()+'-'+selected.id;
   const active3D=()=>mode==='3d';
+  // Switching to the plan leaves the last free camera untouched. Only reuse
+  // it if the user returns to the same place and period.
+  let orbitKey;
+  const currentPose=()=>orbitKey===key()?view?.pose():null;
   const name=p=>subjects[p.id]?.name || ({'castle-1680':'Castle · 1680','village-1955':'Village · 1955'}[p.id]||p.label);
   const cameraFor=(id,site)=>cameras.find(c=>c.id===id&&c.site===site);
   const address=f=>f.address||f.type+' '+f.id;
@@ -141,7 +150,7 @@ async function start(){
     el('evidence').textContent=note.join(' · ');
     document.title=el('place').textContent+' · '+year+' · Zborov Lab';
     el('production').hidden=!preset;
-    if(preset)el('production').href='../production.html#'+id;
+    if(preset)connectCamera(el('production'),'../production.html#'+id,id,currentPose);
     const isolated=specimen&&preset?.kind==='castle'&&active3D();
     el('assets').toggleAttribute('aria-current',isolated);
     if(isolated)el('assets').setAttribute('aria-current','page');
@@ -159,7 +168,8 @@ async function start(){
     }else if(selected?.type==='Building' && coverage.has(selected.id)){
       link.textContent='Street Atlas';link.href='../g7.html#map/'+selected.id;
     }else if(selected?.type==='Building' && /^Duklianska (2[6-9]|30)$/.test(selected.address)){
-      link.textContent='Sidewalk study';link.href='../g8.html#view='+selected.address.split(' ')[1]+'&mode=cluster';
+      const house=Number(selected.address.split(' ')[1]);
+      link.textContent='Street cameras';link.href='../g8.html#view='+(house===26?23:house)+'&mode=cluster';
     }else if(!selected&&year===2026&&preset.kind==='village'){
       link.textContent='Street Atlas';link.href='../g7.html#map';
     }else link.hidden=true;
@@ -169,6 +179,9 @@ async function start(){
       select.value=station.id;
       el('photos').href='../'+photoLink(id,from,station.id);
     }
+    window.updateStudy?.({page:'world',id,title:el('place').textContent,from,mode,year,
+      feature:selected,station:station?.id,isolated,failed,note:note.join(' · '),
+      pose:currentPose,active:active3D()?'model':'evidence'});
     highlight();
   }
   function focus(){
@@ -223,6 +236,7 @@ async function start(){
       if(token!==serial)return;
       el('mapProgress').hidden=true;
       view.show(preset?lookup(preset.id):0,preset?null:selected,restore?.pose);
+      orbitKey=key();
     }catch(error){
       failed=true;
       console.error(error);
@@ -232,7 +246,7 @@ async function start(){
 
   select.onchange=()=>choose(preset,mode,select.value,active3D()?{pose:view?.pose()}:null);
   el('flat').onclick=()=>show('plan',active3D()?null:{extent:map.extent()});
-  el('switch').onclick=()=>show('3d');
+  el('switch').onclick=()=>show('3d',active3D()?null:{pose:currentPose()});
   el('flags').onclick=()=>show(mode==='review'?'plan':'review',active3D()?null:{extent:map.extent()});
   for(const [id,f]of [['less',1/1.5],['more',1.5]])el(id).onclick=()=>(active3D()?view:map)?.zoom(f);
   el('recenter').onclick=()=>show(mode);
@@ -251,11 +265,18 @@ async function start(){
     const next=explicit?first:planLink?'plan':'3d';
     query.value=saved?.query||'';
     if(explicit && features.has(id)){
-      preset=null;selected=features.get(id);station=null;
-      show(next,saved);
+      const feature=features.get(id);
+      const site=feature.type==='Building'&&byBuilding.get(feature.id);
+      if(site)choose(landmarks[lookup(site)],next,camera,saved);
+      else{
+        preset=null;selected=feature;station=null;
+        show(next,saved);
+      }
     }else{
       const i=lookup(explicit?id:first);
-      choose(landmarks[i<0?0:i],next,camera,saved);
+      const p=landmarks[i<0?0:i];
+      const pose=next==='3d'&&i>=0?readCamera(location.search,p.id):null;
+      choose(p,next,camera,saved||(pose?{pose}:null));
     }
     renderList();
     list.scrollTop=saved?.scroll||0;

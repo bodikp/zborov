@@ -1,0 +1,71 @@
+#studyBar,#studyDialog {
+  font:500 14px/1.4 DM,"DM Sans",system-ui,sans-serif;
+  color:#223f32; background:#f8faf6; box-sizing:border-box; text-align:left;
+}
+#studyBar {
+  flex:none; display:flex; align-items:center; padding:0 20px; gap:4px;
+  border-bottom:1px solid #dbe4d9; min-width:0; width:100%;
+}
+#studyBar>span {
+  overflow:hidden; white-space:nowrap; text-overflow:ellipsis; margin-right:12px;
+  width:calc(var(--rail,240px) - 26px); font-size:13px; font-weight:650;
+}
+#studyBar button,#studyDialog button {
+  position:static; font:inherit; margin:0; min-width:0; min-height:0; height:auto; width:auto;
+  box-shadow:none; border:0; cursor:pointer; color:inherit; background:transparent; letter-spacing:0;
+}
+#studyBar button {
+  display:flex; justify-content:center; flex:none; gap:3px; align-items:center;
+  white-space:nowrap; padding:0 12px; height:32px; margin:4px 0; border-radius:6px;
+  font-size:13px; font-weight:560; color:#415d4d;
+}
+#studyBar button[aria-current] { background:#e3ecdf; color:#214f35 }
+#studyBar button:is(:hover,[aria-expanded=true]) { background:#d5e5d4; color:#163f26 }
+#studyBar button::after {
+  content:""; width:5px; height:5px; border:solid currentColor; border-width:0 1.4px 1.4px 0;
+  transform:rotate(45deg); margin:-3px 0 0 5px; opacity:.75;
+}
+#app.immersive #studyBar,#app.testing #studyBar,.lockedReview #studyBar,
+#studyDialog [hidden] { display:none }
+#studyDialog {
+  width:min(500px,94vw); max-height:86vh; max-height:86dvh; border:1px solid #dde5da;
+  border-radius:16px; padding:18px; box-shadow:0 12px 70px #172d2533; margin:auto; overflow:hidden;
+}
+#studyDialog[open] { display:flex; flex-direction:column; gap:14px }
+#studyDialog::backdrop { background:#10251f70 }
+#studyDialog :is(.studyTop,.studyFilters) { display:flex; align-items:center; justify-content:space-between; gap:10px; flex:none }
+#studyDialog h2 { font:540 26px/1.16 News,Newsreader,Georgia,serif; color:#193e2d; margin:3px 0 0; padding:0; letter-spacing:-.02em }
+#studyDialog small { display:block; font:450 13px/1.45 DM,system-ui,sans-serif; color:#516458; margin:3px 0 0; overflow-wrap:anywhere }
+#studyDialog .studyTop button { font:400 24px/1 system-ui; border-radius:50%; padding:6px; width:36px; height:36px; background:#e5ede1; flex:none }
+#studyDialog :is(input,select) { height:40px; font:inherit; min-width:0; margin:0; padding:7px; color:inherit; background:white; border-radius:7px; border:1px solid #c9d5c9 }
+#studyDialog input { flex:1; width:100% }
+#studyDialog .studyItems { overflow:auto; overscroll-behavior:contain; display:grid; gap:6px; padding:3px; margin:-3px }
+#studyDialog .studyItems>* {
+  display:block; text-align:left; padding:11px 14px; border:1px solid #dae3d7;
+  text-decoration:none; color:#224d35; background:white; border-radius:9px; width:100%; box-sizing:border-box;
+}
+#studyDialog .studyItems>div { background:transparent; border:0; color:#3d5244 }
+#studyDialog .studyItems>:is(a,button)::before { content:"›"; float:right; padding-left:7px; font-size:18px; line-height:1 }
+#studyDialog .studyItems>[target]::before { content:"↗"; font:14px 'DejaVu Sans',sans-serif }
+#studyDialog .studyItems>[aria-current] { border-color:#5a885c; background:#edf4e9 }
+#studyDialog .studyItems>:is(a,button):hover { background:#e4eee0 }
+#studyDialog .studyItems b { font:650 14px/1.3 DM,system-ui,sans-serif }
+@media(max-width:960px){
+  #studyBar { padding:0 9px; gap:1px }
+  #studyBar button { padding:0 8px }
+  #studyBar>span { flex:1; margin-right:5px }
+}
+@media(max-width:760px){
+  #studyBar { justify-content:space-evenly; padding:0 4px }
+  #studyBar>span,#studyBar button span { display:none }
+  #studyBar button { padding:0 3px; font-size:12px; margin:2px 0 }
+  #studyBar button::after { display:none }
+}
+@media(max-width:420px){
+  #studyDialog { padding:13px }
+  #studyDialog .studyFilters { gap:5px }
+  #studyDialog :is(input,select) { font-size:13px }
+}
+@media(max-width:360px){
+  #studyBar button { font-size:11px; padding:0 2px }
+}

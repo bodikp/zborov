@@ -1,5 +1,7 @@
 import {eyeHeight} from './renderer/navigation.js';
-import {library, monuments, benchmarkPicker} from './catalogue.js';
+import './study.js';
+import {sources} from './assets/household/evidence.js';
+import {library, monuments, benchmarkPicker, showStats} from './catalogue.js';
 import {photoLink, rememberVisit} from './locations.js';
 import comparisons from './material-photos.js';
 import { farmStudies, farmViews, bays, bayView } from './assets/scenes/farm-plots.js';
@@ -198,7 +200,11 @@ const catalogue = library(registry, (type,id) => {
     $('search').value = query;
     renderList();
   }
-});
+},openTest);
+function openTest(key){
+  history.replaceState(null,'','#'+key);
+  suite.ready(key==='canopy'?'canopy':key==='lod');
+}
 function renderList() {
   catalogue.draw(section,entry);
 }
@@ -272,10 +278,9 @@ function updateUI(switching) {
   $('assets').setAttribute('aria-pressed', String(!env));
   $('scenes').setAttribute('aria-pressed', String(env));
   $('libTitle').textContent = env ? 'Scene library' : 'Asset library';
-  $('search').placeholder = 'Search assets & scenes';
   $('categories').hidden = env;
   press('categories', section.id);
-  if (switching) catalogue.reset(env);
+  if (switching) catalogue.reset(section.id);
   renderList();
   if (!narrow.matches && !env)
     $('list').querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest' });
@@ -383,8 +388,38 @@ function hideMetrics() {
   meter.stop();
   $('metrics').hidden = true;
 }
+function updateStudy(){
+  function settings(){
+    if(comparing)compare(false);
+    hideMetrics();
+    panelsOff();
+    $(narrow.matches?'tune':'openSettings').click();
+  }
+  window.updateStudy({
+    page:'library',id:entry.id,category:section.id,title:entry.street?entry.sk+' · '+entry.en:entry.en,entry,year:entry.year,
+    study:entry.study,view,views:section.views,comparing,active:comparing?'photos':'model',
+    landscape:isWorld()&&!entry.study&&!entry.street,canopy:!renderer?.cpu,
+    summary:()=>[...$('facts').querySelectorAll('.pair')].map(p=>p.firstElementChild.textContent+' '+p.lastElementChild.textContent).join(' · ')||entry.sk,
+    live:renderer?.cpu?'Live 3D · Software':'Live 3D · WebGL 2',
+    sources:(entry.sources||[]).map(key=>sources[key]).filter(Boolean),
+    notes:()=>{settings();document.querySelector('#studyMode [data-value="notes"]')?.click()},
+    settings,stats:showStats,plate:name=>craft?.showPlate?.(name),
+    landmark:()=>section===monuments&&!loading?craft:null,
+    benchmark:openTest,
+    view3D:key=>{
+      if(comparing)compare(false);
+      if(key!==view)setView(key);
+      panelsOff();
+    },
+    showPhoto:key=>{
+      if(!comparing)compare(true);
+      if(key!==view)setView(key);
+    },
+  });
+}
 function updateLink() {
   if (suite.running || suite.linked || $('testPicker').open) return;
+  updateStudy();
   const id = isTree() ? specimenNow().id : section.id + '/' + entry.id;
   history.replaceState(
     null,
@@ -401,11 +436,27 @@ function updateLink() {
     else showPhoto(entry, view, null, comparisons[entry.id]);
   }
 }
+let returnView;
 function compare(show) {
   if (!hasPhoto()) return;
+  if(show&&!comparing&&!loading){
+    returnView={entry,view,eye:camera.position.clone(),target:orbit.target.clone(),rotation:camera.quaternion.clone(),fov:camera.fov};
+  }
   comparing = show;
   hideMetrics();
   panelsOff();
+  if(!show&&returnView?.entry===entry&&!loading){
+    if(returnView.view!==view)setView(returnView.view);
+    camera.position.copy(returnView.eye);
+    camera.quaternion.copy(returnView.rotation);
+    camera.fov=returnView.fov;
+    orbit.target.copy(returnView.target);
+    if(orbit.enabled)orbit.update();
+    else if(world)nav.set(view,world.layout);
+    dirty=false;
+    resize(false);
+  }
+  if(!show)returnView=null;
   updateLink();
 }
 function facts() {
@@ -440,6 +491,7 @@ function facts() {
 }
 async function select(type, id, next, keep = false, pose = null) {
   growing?.abort();
+  returnView=null;
   growing = new AbortController();
   loading = true;
   canvas.setAttribute('aria-busy', 'true');
@@ -1025,7 +1077,7 @@ segments(
   'trees',
   (type) => {
     if (section.id !== type) select(type, category(type).entries[0].id, null, true);
-    else {catalogue.reset(false); renderList()}
+    else {catalogue.reset(section.id); renderList()}
   },
 );
 specific('sizes', sizes, (k) => {
@@ -1331,7 +1383,7 @@ const pickBenchmark = benchmarkPicker(suite.ready, updateLink);
 rememberVisit(() => ({
   hash:location.hash, query:$('search').value, filter:$('catalogFilter').value,
   scroll:$('list').scrollTop, collapsed,
-  eye:camera.position.toArray(), target:orbit.target.toArray(), rotation:camera.quaternion.toArray(),
+  eye:camera.position.toArray(), target:orbit.target.toArray(), rotation:camera.quaternion.toArray(), fov:camera.fov,
 }));
 async function route() {
   const saved = history.state?.lab;
@@ -1364,11 +1416,12 @@ async function route() {
     comparing = b === 'compare';
     await select('trees', spec.kind, a);
   } else if (category(id) && b?.startsWith('cycles-')) {
-    select(id, a).then(() => {
-      if (entry.id === a && craft?.root) craft.showPlate?.(b.slice(7));
-    });
-  } else if (category(id)) await select(id, a, b);
-  else await select('trees', 'oak', 'tree');
+    await select(id, a);
+    if (entry.id === a && craft?.root) craft.showPlate?.(b.slice(7));
+  } else if (category(id)) {
+    if(id!=='materials'&&id!=='scenes')comparing=false;
+    await select(id, a, b);
+  } else await select('trees', 'oak', 'tree');
   if (saved?.hash===location.hash && !loading) {
     collapsed=saved.collapsed;
     syncPanels();
@@ -1378,6 +1431,7 @@ async function route() {
     $('list').scrollTop=saved.scroll;
     dirty=false;
     camera.position.fromArray(saved.eye);
+    camera.fov=saved.fov||camera.fov;camera.updateProjectionMatrix();
     camera.quaternion.fromArray(saved.rotation);
     orbit.target.fromArray(saved.target);
     if (orbit.enabled) orbit.update();

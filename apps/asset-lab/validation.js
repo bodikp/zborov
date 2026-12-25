@@ -1,3 +1,4 @@
+import {cameraLink,readCamera} from './assets/scenes/lab-camera.js';
 import {$} from './ui.js';
 import {mixComparison} from './renderer/comparison.js';
 
@@ -15,6 +16,13 @@ $('place').onchange=e=>location.href='validation.html#'+e.target.value;
 // Release the previous scene, including its render context and worker pool.
 window.onhashchange=()=>location.reload();
 $('open').href=href;
+window.updateStudy({page:'validation',id,title:$('place').selectedOptions[0].textContent,active:'render'});
+const resume=new URLSearchParams(location.search).get('resume');
+const previous=readCamera(location.search,id);
+if(previous&&['world','production'].includes(resume)){
+  $('open').textContent='Resume '+(resume==='production'?'Production':'Geometry');
+  $('open').href=cameraLink(resume==='production'?'production.html#'+id:href,id,previous);
+}
 $('description').textContent=note;
 $('cache').textContent=bake||'Live lighting during navigation. This scene has no published daylight bake.';
 $('data').href=base+'.json';
@@ -84,8 +92,12 @@ async function draw(d){
     $('production').href='production.html?camera=review#'+id;
     const visitor=new URLSearchParams(location.search).has('production');
     $('profiles').hidden=false;
-    $('surveyBase').href='validation.html#'+id;
-    $('visitorBase').href='validation.html?production#'+id;
+    for(const name of ['surveyBase','visitorBase']){
+      const url=new URL(location.href);
+      if(name==='visitorBase')url.searchParams.set('production','');
+      else url.searchParams.delete('production');
+      $(name).href=url.href;
+    }
     $(visitor?'visitorBase':'surveyBase').setAttribute('aria-current','page');
     if(visitor){
       $('notice').textContent='Building the village…';
