@@ -27,12 +27,58 @@ function panel(brush,x,z,a=0){
  return {patch,strip,arc,Q}
 }
 
-export function landmarkFinish(maps,parent,index,[u,v,h,a],solids){
+export function landmarkFinish(maps,parent,index,[u,v,h,a],solids,study=false){
  const relief=new Group()
  const church=index===1
  const P=painter(maps,relief,solids,church?'St Sophia trim':'Šerédy trim')
  P.frame(u,v,a,h)
  P.trace(church?'50952090':'50952056')
+ // S21–22. A narrow plaster return sits in front of the glass. Keep the
+ // studio's original batches intact when its existing UV charts are in use.
+ function casement(x,y,z,w,height,yaw,arch){
+  if(church||arch)return false
+  if(z===12.4)return true // the restored door and lower side opening are below
+  const {B}=P.turned(x,z,yaw),wood=0x48241f,border=0x998874
+  const tall=height>1.5,bar=tall?.089:.058
+  B('glass',0x17212b,0,y,.037,w,height,.039)
+  for(const sign of [-1,1]){
+   B('oak',wood,sign*(w-bar)/2,y,.073,bar,height,.082)
+   B('oak',wood,0,y+sign*(height-bar)/2,.072,w,bar,.082)
+   B('wall',border,sign*(w+.139)/2,y+.022,.075,.139,height+.052,.172)
+   B('wall',border,sign*(w+.227)/2,y+height/2-.139,.064,.094,.28,.143)
+  }
+  B('wall',border,0,y+height/2+.082,.086,w+.456,.165,.198)
+  B('metal',0x736d63,0,y-height/2-.025,.091,w+.205,.052,.3)
+  B('oak',wood,0,y,.079,bar,height,.094)
+  if(tall)B('oak',wood,0,y+height*.196,.082,w,.127,.095)
+  return true
+ }
+ function frieze(){
+  // A continuous, shallow scalloped band beneath the eaves, and the
+  // returned ends of the two rainwater pipes over the entrance.
+  for(const [x,z,y,a,length,count] of [[-9,0,9.36,-half,18,32],[-6.5,12.4,12.3,0,5,9],[-9,10.47,12.3,-half,3.86,7],
+    [0,-9,9.36,PI,18,32],[9,0,9.36,half,18,32]]){
+   const {Q}=P.turned(x,z,a)
+   const pitch=length/count
+   for(let j=0;j<count;j++){
+    const at=k=>{
+     const t=k*PI/8
+     return [(j+.5-.5*count)*pitch-Math.cos(t)*pitch*.5,y-.75+Math.sin(t)*.46,.017]
+    }
+    for(let k=0;k<8;k++){
+     const p=at(k),q=at(k+1)
+     Q('wall',0xab9d8c,p,q,[q[0],y,.017],[p[0],y,.017])
+    }
+   }
+  }
+  for(const s of [-1,1]){
+   const z=5.23+s*1.51
+   P.round('metal',0x7c8080,-10.88,z,.17,.057,.057,3.54,10)
+   for(const y of [.56,2.92,3.66])P.round('metal',0x646865,-10.88,z,y,.07,.07,.065,10)
+   P.block('metal',lead,-10.87,3.78,z+s*.114,.1,.105,.33)
+   P.round('metal',0x74716d,-10.87,z+s*.253,3.76,.065,.107,.362,10)
+  }
+ }
  function window(x,y,z,w,height,yaw,arch,ped,grille){
   if(!church&&x===-6.3&&z===12.4)return // restored as the side door below
   const {patch,strip}=panel(P,x,z,yaw)
@@ -66,13 +112,13 @@ export function landmarkFinish(maps,parent,index,[u,v,h,a],solids){
   }
  }
  function apply(){
-  if(church)sophia(P)
+  if(church)sophia(P,study)
   else manor(P)
   P.finish()
   for(const mesh of [...parent.children,...relief.children])if(mesh.isMesh)surface(mesh,[u,v,h,a],church)
   parent.add(relief)
  }
- return {window,apply}
+ return {window,apply,casement,frieze}
 }
 
 function manor(P){
@@ -154,7 +200,7 @@ function manor(P){
  }
 }
 
-function sophia(P){
+function sophia(P,study){
  for(const s of [-1,1]){
   const flank=panel(P,s*7.9,0,s*half)
   flank.patch(0xb5ad95,2.88*s,.4,21.04,.55,.022)
@@ -263,6 +309,7 @@ function sophia(P){
  portal.patch(0xa6a19c,0,3.28,2.19,.17,.061,'marble')
  portal.patch(0x4d4947,0,3.13,2.01,.084,.066)
  portal.patch(0xa8a19a,0,.27,1.46,.095,.068,'marble')
+ if(study)return // The isolated shell has complete upholstered chairs.
  // Upholstery and rounded brass crest, visible from both ends of the aisle.
  for(const s of [-1,1])for(let row=0;row<10;row++){
   const z=4.95-row*1.18
@@ -353,7 +400,7 @@ function surface(mesh,[u,v,h,a],church){
    finishAt.xz=mat2(${ca},${sa},${-sa},${ca})*finishAt.xz;
    finishUV=uv;`)
   const pattern={
-   marble:!church?`
+   marble:!church&&mat.map?'diffuseColor.rgb*=.96+.08*grain;':!church?`
     // Irregular stone flags in the entrance hall. Distances to the nearest
     // two cell centres determine joint width, smoothed in screen space.
     vec2 stone=finishAt.xz*3.65;
@@ -393,6 +440,7 @@ function surface(mesh,[u,v,h,a],church){
     float eave=smoothstep(${church?'10.54,11.31':'8.8,9.44'},finishAt.y)*(1.-step(${church?'11.32':'9.45'},finishAt.y));
     diffuseColor.rgb*=1.-.19*base-.15*eave+.053*grain;`,
    tile:`
+    #ifndef USE_MAP
     vec2 st=vec2(finishUV.x*15.,finishAt.y*4.8);
     vec2 fw=max(fwidth(st),vec2(.012));
     st.x+=.5*mod(floor(st.y),2.);
@@ -400,6 +448,15 @@ function surface(mesh,[u,v,h,a],church){
     float cell=fract(sin(dot(floor(st),vec2(31.32,7.81)))*7693.);
     float detail=1.-smoothstep(.2,.85,length(fw));
     diffuseColor.rgb*=vec3(.87,.9,.98)*(.95-.32*gap.y-.14*gap.x+(.11*(cell-.5)+.045*cos(st.x*6.283))*detail+.045*grain);
+    #else
+    // Roll the lower edge of each 150 mm course. Integrating the shadow
+    // over its projected width keeps it stable at oblique angles.
+    float rows=finishUV.y*8.;
+    float footprint=max(fwidth(rows),.001);
+    float ridge=(1.-smoothstep(.014,.063+footprint*.52,abs(fract(rows+.5)-.5)))
+      *(1.-smoothstep(.25,.81,footprint));
+    diffuseColor.rgb*=.94-.41*ridge+.04*grain;
+    #endif
     ${church?`
     // Three roof lights on the long pitch in R38.
     if(finishAt.x<0. && abs(finishAt.z+.65)<.34 && finishAt.y>12.4 && finishAt.y<20.45){
@@ -408,10 +465,12 @@ function surface(mesh,[u,v,h,a],church){
       if(edge<.31)diffuseColor.rgb=edge<.21?vec3(.21,.27,.28):vec3(.063,.047,.038);
       if(edge<.29&&y<-.13)diffuseColor.rgb=vec3(.49,.51,.52);
     }`:''}`,
-   metal:`
+   metal:mat.map?`
+    float patina=sin(2.8*finishAt.x+sin(5.*finishAt.z))+cos(3.7*finishAt.y+finishAt.z);
+    diffuseColor.rgb*=1.+.085*patina+.06*grain;`:`
     float line=abs(fract(finishUV.x*6.)-.5);
     diffuseColor.rgb*=.93+.11*grain-.25*(1.-smoothstep(.005,.05+fwidth(line),line));`,
-   oak:'diffuseColor.rgb*=.86+.12*grain+.063*sin(finishUV.x*346.+grain);',
+   oak:mat.map?'diffuseColor.rgb*=.95+.08*grain;':'diffuseColor.rgb*=.86+.12*grain+.063*sin(finishUV.x*346.+grain);',
    stone:'diffuseColor.rgb*=.93+.24*grain;'
   }[key]
   shader.fragmentShader=decl+shader.fragmentShader.replace('#include <color_fragment>',`

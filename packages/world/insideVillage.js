@@ -70,7 +70,31 @@ export function roomGlow(p,lamp,fill){
   break
  }
 }
-export function shell(P,i){
+// The isolated Lab can spend more geometry on the rounded upholstered backs.
+// Retain the original collision rows and vertex layout for the village bake.
+function seat(P,x,z,brass){
+ const {B,Q}=P.turned(x,z,0)
+ const cloth=0x73161b
+ B('plain',cloth,0,.548,0,.44,.094,.45)
+ const rim=(j,inset)=>{
+  const t=j*PI/10
+  return [-(.225-inset)*cos(t),1.034+(.116-inset)*sin(t),.248]
+ }
+ for(let j=0;j<10;j++){
+  const a=rim(j,.014),b=rim(j+1,.014)
+  Q('plain',cloth,[a[0],.67,.206],[b[0],.67,.206],b,a)
+  Q('metal',brass,a,b,rim(j+1,0),rim(j,0))
+ }
+ for(const s of [-1,1]){
+  B('metal',brass,s*.218,.79,.224,.017,.502,.044)
+  for(const t of [-1,1]){
+   const u=s*.185,v=t*.166
+   Q('metal',brass,[u-.012,.53,v],[u+.012,.53,v],[u+.012,.105,v+t*.071],[u-.012,.105,v+t*.071])
+   Q('metal',brass,[u,.53,v-.012],[u,.53,v+.012],[u,.105,v+t*.071+.012],[u,.105,v+t*.071-.012])
+  }
+ }
+}
+export function shell(P,i,study=false){
  const [u,v,h,a]=frames[i]
  P.frame(u,v,a,h)
  const {block:B,face:F,round:D,turned:rot}=P
@@ -83,6 +107,7 @@ export function shell(P,i){
  function gate(z,w,H,d=.38,col=oak){
   for(let s of [-1,1]){
    solid(s*(w/2+.072),z,.144,d,-.04,H,col,'oak')
+   if(study&&i===0)continue // open leaves folded behind the vestibule
    B('oak',col,s*(w/2-.05),H*.48,z-.53,w*.47,H*.96,.069,s*half,true)
    for(let y of [.79,H*.64])B('metal',brass,s*(w/2-.098),y,z-.53,.065,.072,.87)
   }
@@ -227,6 +252,7 @@ export function shell(P,i){
    P.rect(s*2.01,.53,z,2.43,.9,.53)
    for(let k=0;k<5;k++){
     let x=s*(.98+k*.518)
+    if(study){seat(P,x,z,brass);continue}
     B('plain',0x872222,x,.58,z,.454,.115,.46)
     B('plain',brass,x,.883,z+.203,.479,.618,.063)
     B('plain',0x79171c,x,.887,z+.221,.44,.563,.065)
@@ -303,10 +329,10 @@ export function shell(P,i){
    F('marble',0xcabda3,v(a),v(a+PI/4),[0,.16,0],[0,.16,0])
   }
   altar(-2.42,4.31,2.92,true)
- }else manor(P,{solid,gate,arch,lustre,lightWindow,frame,crosswall})
+ }else manor(P,{solid,gate,arch,lustre,lightWindow,frame,crosswall},study)
  P.frame(places[i][0],places[i][1],places[i][3],places[i][2])
 }
-function manor(P,{solid,gate,arch,lustre,lightWindow,frame,crosswall}){
+function manor(P,{solid,gate,arch,lustre,lightWindow,frame,crosswall},study){
  const {block:B,face:F,round:D}=P
  const white=0xf1dcc6,mid=0x805739,dark=0x3b3029
  for(let x of [-13.96,3.5])solid(x,0,.54,18,-.9,9.45,white)
@@ -317,7 +343,7 @@ function manor(P,{solid,gate,arch,lustre,lightWindow,frame,crosswall}){
  for(let s of [-1,1])solid(s*1.36,9.91,.59,1.99,-.4,4.11,white)
  crosswall(0,10.67,3.36,.35,3.36,4.19,1.92,white)
  gate(10.83,1.91,3.18, .36,0x65251d)
- B('metal',0x544538,0,3.72,11.26,2.34,.131,1.29)
+ if(!study)B('metal',0x544538,0,3.72,11.26,2.34,.131,1.29)
  B('marble',0xc0ad8f,-5.23,.184,0,17.82,.35,17.8)
  B('stone',0xb2a591,0,.184,9.87,2.34,.35,2.18)
  solid(-3.68,0,.46,17,.03,4.66)
@@ -343,15 +369,28 @@ function manor(P,{solid,gate,arch,lustre,lightWindow,frame,crosswall}){
    let z=-1-(k+.5)*4.42/14
    for(let s of [-1,1]){
     let h=.36+2.25*(s===1?(k+1)/14:2-k/14)
-    B('wood',0x966541,s*1.24,h-.11,z,2.39,.22,.325)
-    B('oak',0x5c3f25,s*1.24,h-.027,z+.099*s,2.43,.076,.178)
-    for(let x of [s*.12,s*2.38]){
+    const span=study?1.64:2.39,center=study?.87:1.24
+    B('wood',0x966541,s*center,h-.11,z,span,.22,.325)
+    B('oak',0x5c3f25,s*center,h-.027,z+.099*s,span+.04,.076,.178)
+    for(let x of [s*.12,s*(span-.01)]){
      B('wall',0xe1d5b7,x,h+.464,z,.063,.927,.076)
      B('oak',mid,x,h+.94,z,.106,.104,.336)
     }
    }
  }
  B('wood',mid,0,2.5,-6.32,4.92,.22,1.82)
+ if(study){
+  // S23 shows a door visible immediately to the right of the first flight.
+  // Its depth is an estimate, independent of the walkable interior.
+  B('wall',white,2.47,2.44,-1.36,1.64,4.3,.26)
+  B('oak',dark,2.47,1.57,-1.18,1.27,2.45,.14)
+  B('oak',mid,2.47,1.56,-1.098,1.06,2.34,.065)
+  for(let k=0;k<4;k++){
+   B('oak',dark,2.47,.69+k*.57,-1.05,.9,.45,.041)
+   B('wood',mid,2.47,.69+k*.57,-1.02,.84,.38,.047)
+  }
+  B('metal',0xd0ad69,2.88,1.48,-.94,.15,.041,.087)
+ }
  for(let s of [-1,1])P.rect(2.49*s,3.13,-4.1,.126,5.93,6.24)
  for(let [x,z,w,d]of [[0,-3.13,.135,4.35],[1.23,-1,2.39,.083],[0,-7.2,4.97,.11]]){
   const y=x>0?5.32:z<-7?4.24:3

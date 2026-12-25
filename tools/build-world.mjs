@@ -35,7 +35,7 @@ await build({entryPoints:['apps/asset-lab/landmark-lab.js'],bundle:true,format:'
   outfile:'dist/landmark-lab.js',target:'es2021'});
 await cp('apps/asset-lab/landmarks.html','dist/landmarks.html');
 await cp('apps/asset-lab/landmarks.css','dist/landmarks.css');
-for(const file of ['landmark-view.js','landmark-camera.js'])await rm('dist/'+file,{force:true});
+for(const file of ['landmark-view.js','landmark-camera.js','landmark-grounds.js','landmark-materials.js'])await rm('dist/'+file,{force:true});
 console.log(views.length,'landmark sources,',views.filter(v=>v.pose).length,'camera placements');
 // The map needs only the public station coordinates and fit status. Loading the
 // model, editor or third-party photographs is always a separate user action.

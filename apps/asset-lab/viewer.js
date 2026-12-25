@@ -518,7 +518,7 @@ async function select(type, id, next, keep = false, pose = null) {
     } else if (section === monuments) {
       const {landmarkAsset} = await import('./landmark-asset.js');
       if (pending !== token) return;
-      craft = landmarkAsset({entry,scene,camera,nav,renderer});
+      craft = landmarkAsset({entry,scene,camera,nav,renderer,notify:invalidate});
     } else if (isCraft()) {
       craft = workshop({
         entry, scene, camera, nav, renderer, sun, state, select, setView,
