@@ -8,7 +8,8 @@ from mathutils import Vector
 root=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(root/'packages/renderer'))
 from cycles_common import read_mesh, setup, use_view, surface_inputs
-folder=root/'exports/world'
+study='--g7' in sys.argv
+folder=root/('exports/g7' if study else 'exports/world')
 job=json.loads((folder/'world.json').read_text())
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene=bpy.context.scene
@@ -37,9 +38,28 @@ sun.data.angle=.046
 sun.data.color=(1,.89,.73)
 sun.rotation_euler=Vector((-320,200,-540)).to_track_quat('-Z','Y').to_euler()
 change=np.array([[1,0,0,0],[0,0,-1,0],[0,1,0,0],[0,0,0,1]],dtype='f')
+if study:
+    # Low afternoon sun and a single, directional sky for reflected light.
+    scene.world.use_nodes=True
+    skygraph=scene.world.node_tree
+    sky=skygraph.nodes.new('ShaderNodeTexSky')
+    sky.sky_type='NISHITA'
+    sky.sun_disc=False
+    sky.sun_elevation=.71
+    sky.sun_rotation=2.4
+    sky.air_density=1.17
+    sky.dust_density=2.1
+    bg=skygraph.nodes.get('Background')
+    bg.inputs['Strength'].default_value=.22
+    skygraph.links.new(sky.outputs[0],bg.inputs['Color'])
+    sun.data.energy=3.65
+    sun.data.angle=.091
+    sun.rotation_euler=Vector((.7,.61,-.81) if job['id'].startswith('51103544') else (-.83,-.52,-.9)).to_track_quat('-Z','Y').to_euler()
+
 cache={}
 def material(g):
-    key=(g['rough'],g['metal'],g['hill'])
+    kind=g.get('name','').split(' · ')[-1] if study else ''
+    key=(g['rough'],g['metal'],g['hill'],kind)
     if key in cache:return cache[key]
     mat=bpy.data.materials.new('Survey')
     mat.use_nodes=True
@@ -67,6 +87,57 @@ def material(g):
         connect(result,mix.inputs[1])
         mix.inputs[2].default_value=(.32,.30,.28,1)
         result=mix.outputs[0]
+    if study and job['detail']:
+        co=node('ShaderNodeTexCoord').outputs['Object']
+        def weather(t,scale,low,high):
+            noise=node('ShaderNodeTexNoise')
+            connect(co,noise.inputs['Vector'])
+            noise.inputs['Scale'].default_value=scale
+            noise.inputs['Detail'].default_value=4.
+            r=node('ShaderNodeMapRange')
+            connect(noise.outputs['Fac'],r.inputs['Value'])
+            r.inputs['From Min'].default_value=.23
+            r.inputs['From Max'].default_value=.77
+            r.inputs['To Min'].default_value=low
+            r.inputs['To Max'].default_value=high
+            mix=node('ShaderNodeMixRGB')
+            mix.blend_type='MULTIPLY'
+            mix.inputs[0].default_value=1.
+            connect(t,mix.inputs[1])
+            connect(r.outputs[0],mix.inputs[2])
+            return mix.outputs[0],noise.outputs['Fac']
+        if kind=='glass':
+            bs.inputs['Coat Weight'].default_value=.82
+            bs.inputs['Coat Roughness'].default_value=.055
+        elif kind not in ('Canopy','Blades','Paint'):
+            ground=kind in ('Pavement','Meadow','Plinth and paving')
+            result,fac=weather(result,.75 if ground else 1.2,.57 if ground else .76,1.24)
+            if kind=='Meadow':result,fac=weather(result,9,.48,1.42)
+            if kind=='wall' and job['id'].startswith('51103544'):
+                result,fac=weather(result,3,.74,1.17)
+                result,fac=weather(result,16,.82,1.21)
+            result,fac=weather(result,63 if ground else 112,.46 if ground else .73,1.31)
+            bump=node('ShaderNodeBump')
+            bump.inputs['Distance'].default_value=.008 if ground else .002
+            bump.inputs['Strength'].default_value=.54
+            connect(fac,bump.inputs['Height'])
+            if kind in ('ceramic','tile','slate','metal'):
+                wave=node('ShaderNodeTexWave')
+                wave.bands_direction='Z'
+                wave.inputs['Scale'].default_value=2.7
+                connect(co,wave.inputs[0])
+                rows=node('ShaderNodeBump')
+                rows.inputs['Strength'].default_value=.64
+                rows.inputs['Distance'].default_value=.036
+                connect(wave.outputs[0],rows.inputs['Height'])
+                connect(rows.outputs[0],bump.inputs['Normal'])
+                tiles=node('ShaderNodeMixRGB')
+                tiles.blend_type='MULTIPLY'
+                tiles.inputs[0].default_value=.35
+                connect(result,tiles.inputs[1])
+                connect(wave.outputs[0],tiles.inputs[2])
+                result=tiles.outputs[0]
+            connect(bump.outputs[0],bs.inputs['Normal'])
     connect(result,bs.inputs['Base Color'])
     cache[key]=mat
     return mat
@@ -100,5 +171,12 @@ with (folder/'world.bin').open('rb') as f:
     assert not f.read(1)
 scene.render.image_settings.file_format='PNG'
 scene.render.filepath=str(folder/('view-'+str(job['id'])+'.png'))
+import _cycles
+from cycles_common import output_guides,denoise
+builtin=study and getattr(_cycles,'with_openimagedenoise',False)
+external=study and not builtin and os.getenv('OIDN_LIBRARY')
+if builtin:scene.cycles.use_denoising=True
+if external:output_guides(scene,'guides',folder)
 bpy.ops.render.render(write_still=True)
+if external:denoise(scene,'guides',folder)
 

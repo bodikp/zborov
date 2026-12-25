@@ -103,6 +103,7 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
   const collides=p=>index.hit(p,overlaps)
   let reduced=0
   for(let [id,x,z,W,L,a,ht]of layout.b){
+    if(now&&maps.study&&!maps.study.include(x,z))continue
     let w=W,d=L,seed=hash(~~x,~~z),detail=hypot(x-40,z)<(now?220:323)
     let p={x,z,w,d,a}
     if(!now&&collides(p)){
@@ -128,7 +129,7 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
       let [xx,,zz]=building.xyz(side*w*.5,0,end*d*.5);corners.push(H(xx,zz))
     }
     let base=Math.min(...corners,floor)-floor-.46
-    if(now&&sarisById.has(id)){sarHouse(building,sarisById.get(id),base);continue}
+    if(now&&sarisById.has(id)){sarHouse(building,sarisById.get(id),base,maps.study?.variant(id),fine);continue}
     if(now&&byId.has(id)){renderHouse(building,byId.get(id),base);continue}
     const booth=now&&id==="1574826700"
     if(booth){
@@ -154,7 +155,8 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
       const sample=samples[id]?.[0]
       tone=F?.s?.[1]??roofTones[sample]??tone
       if(ht<3.1){e=2.3;rise=min(.68,d*.27)}
-      fitted(building,fine,{...p,id},e,rise,face,tone,sample==='red'?'ceramic':sample?'metal':tile?'tile':'slate',barn,wood,detail,seed,r=>!collides(r))
+      const variant=maps.study?.variant(id)
+      fitted(building,fine,{...p,id},e,rise,variant?.wall??face,tone,sample==='red'?'ceramic':sample?'metal':tile?'tile':'slate',barn,wood,detail,seed,r=>!collides(r),variant)
       continue
     }
     b(wood?'oak':'wall',face,0,(e+base)*.5,0,w,e-base,d,0,true,.59)
@@ -211,6 +213,7 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
   building.finish();fine.finish()
   const treeData=[[],[],[]]
   function tree(x,z,h,i){
+   if(now&&maps.study&&!maps.study.include(x,z))return
    if(now&&x>447&&x<583&&z> -50&&z<65&&z> -44-(x-510)*.38&&z<51-(x-453)*.26)return
    if(now&&x>207&&collides({x,z,w:1.74,d:1.74,a:0}))return
    const [u,v]=at(x,z)

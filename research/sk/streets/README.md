@@ -1,5 +1,7 @@
 # Zábery ulíc a obrysy budov
 
+[G7 · Fotografie ulíc Zborova a modely](../../../docs/g7-photos.md) · [Kontrola osadenia](../../../docs/g7.md)
+
 [English](../../streets/README.md) · **Slovenčina**
 
 [Prehľad výskumu](../README.md)

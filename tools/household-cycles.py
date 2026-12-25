@@ -8,7 +8,7 @@ from math import radians, tan, sqrt
 import numpy as np
 import sys, json, os, time
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'packages'/'renderer'))
-from cycles_common import setup,world,use_view,read_mesh,surface_inputs
+from cycles_common import setup,world,use_view,read_mesh,surface_inputs,output_guides,denoise
 
 base = Path(os.environ.get("CYCLES_DIR", "exports/cycles")).resolve()
 dest = base / "plates"
@@ -26,44 +26,6 @@ builtin = bool(getattr(_cycles, "with_openimagedenoise", False))
 use_external = not builtin and bool(external)
 if not (builtin or use_external or light_only):
     print("Using raw Cycles. For denoising use a Blender build with Open Image Denoise or set OIDN_LIBRARY.")
-def output_guides(s, name):
-    s.view_layers[0].cycles.denoising_store_passes = True
-    s.use_nodes = True
-    tree = s.node_tree
-    tree.nodes.clear()
-    src = tree.nodes.new("CompositorNodeRLayers")
-    for k, sock in [("albedo","Denoising Albedo"), ("normal","Denoising Normal"), ("color","Image")]:
-        out = tree.nodes.new("CompositorNodeOutputFile")
-        out.base_path = str(base)
-        out.file_slots[0].path = name+"-"+k
-        out.format.file_format = 'OPEN_EXR'
-        out.format.color_depth = '32'
-        out.format.color_mode = 'RGB'
-        tree.links.new(src.outputs[sock], out.inputs[0])
-
-def denoise(s, name):
-    import subprocess
-    prefix = str(base / name)
-    for k in ("color","normal","albedo"):
-        path = base / (name+"-"+k+"0001.exr")
-        im = bpy.data.images.load(str(path), check_existing=False)
-        im.colorspace_settings.name = "Non-Color"
-        raw = np.empty((width*height,4),dtype=np.float32)
-        im.pixels.foreach_get(raw.ravel())
-        bpy.data.images.remove(im)
-        raw.tofile(prefix+"-"+k+".raw")
-        path.unlink()
-    # Isolate Intel's CPU runtime from Blender's version of TBB.
-    subprocess.run([os.environ.get("PYTHON","python3"), "-I", str(Path(__file__).with_name("cycles-oidn.py")),
-                    prefix, str(width), str(height)],check=True)
-    raw = np.fromfile(prefix+"-output.raw",dtype=np.float32)
-    im = bpy.data.images.new(name, width, height, float_buffer=True)
-    im.pixels.foreach_set(raw)
-    im.save_render(s.render.filepath,scene=s)
-    bpy.data.images.remove(im)
-    for k in ("color","normal","albedo","output"):
-        Path(prefix+"-"+k+".raw").unlink()
-
 def put(name, data, position=None, target=None):
     obj = bpy.data.objects.new(name,data)
     bpy.context.scene.collection.objects.link(obj)
@@ -311,7 +273,7 @@ def render(name):
     s.render.filepath=str(dest/(name+".jpg"))
     s.world=bpy.data.worlds.new("Skylight")
     s.world.color=(.63,.74,.93) if house else (.42,.46,.52)
-    if use_external and not light_only:output_guides(s,name)
+    if use_external and not light_only:output_guides(s,name,base)
     geometry(doc,room)
     if room:outlook()
     target=world(doc["target"])
@@ -365,7 +327,7 @@ def render(name):
         print("Baked",name,round(time.time()-start,1),"seconds",flush=True)
         return
     bpy.ops.render.render(write_still=not use_external)
-    if use_external:denoise(s,name)
+    if use_external:denoise(s,name,base)
     for k in ("groups","table"):
         doc.pop(k,None)
     doc.update(width=width,height=height,samples=samples,denoise=bool(use_external or builtin))

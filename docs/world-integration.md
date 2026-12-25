@@ -1,5 +1,7 @@
 # From a street to a furnished house · Z ulice do zariadeného domu
 
+[G6 and G7 results · Výsledky G6 a G7](g7.md)
+
 **Proposal · Návrh**  |  [G5 rooms / Izby](https://zborov-lab.bodikp.chatgpt.site/rooms.html)  ·  [Street studies / Ulice](street-materials.md)  ·  [Rendering](rendering.md)  ·  [Applications](architecture.md)
 
 ## English

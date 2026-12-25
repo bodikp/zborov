@@ -116,14 +116,14 @@ function cottage249(P,base){
   if(i%2)B('plain',i%3?0xe7b04c:0xaa4132,x,.17+h,6.36,.07,.06,.078)
  }
 }
-export function sarHouse(P,q,base){
+export function sarHouse(P,q,base,variant,trimLayer=P){
  const [n,,x,z,w,d,a,e,h,col,tone]=q,B=P.block
  P.frame(x,z,a)
  if(n===9)return cottage249(P,base)
- const y=d/2,c=walls[col],r=tones[tone],flat=h<.5,end=d>=w||[7,20,22,24,30,31,32].includes(n),hip=[5,13,15,18,23,25,33,35,37].includes(n)
- const pl=[10,13,22,26,30,31,32,34].includes(n)?1.42:flat?.95:.53
+ const y=d/2,c=variant?.wall??walls[col],r=tones[tone],flat=h<.5,end=d>=w||[7,20,22,24,30,31,32].includes(n),hip=[5,13,15,18,23,25,33,35,37].includes(n)
+ const pl=variant?.band??([10,13,22,26,30,31,32,34].includes(n)?1.42:flat?.95:.53)
  B('wall',c,0,(e+base)/2,0,w,e-base,d,0,true,.73)
- B([10,16,22,34].includes(n)?'stone':'wall',n===13||n===32?0x954e37:0x98795c,0,(pl+base)/2,0,w+.06,pl-base,d+.06)
+ B([10,16,22,34].includes(n)?'stone':'wall',variant?.plinth??(n===13||n===32?0x954e37:0x98795c),0,(pl+base)/2,0,w+.06,pl-base,d+.06)
  if(flat)B('metal',r,0,e+.063,0,w+.18,.135,d+.18)
  else{
   const tile=['brown','red'].includes(tone)
@@ -145,7 +145,12 @@ export function sarHouse(P,q,base){
    P.roof('metal',r,0,7.52,y-.61,4.15,3.92,.89,.01,3.91)
    windowAt(B,0,6.29,y+1.03,1.48,1.54)
  }
- for(let i=0;i<count;i++){
+ if(variant){
+  variant.tiles(P,{w,d,e,h})
+  trimLayer.frame(x,z,a)
+  variant.dress(trimLayer.turned(0,y,0),{e,l:w,base,terrain:[P.xyz(-w/2,0,y),P.xyz(w/2,0,y)].map(([x,,z])=>variant.offset(x,z))})
+ }
+ else for(let i=0;i<count;i++){
   const u=(i-(count-1)/2)*min(3.28,w/count),Z=n===13&&i===1?y+1.03:y
   if(i===0&&[6,11,22,34].includes(n)){
    B('plain',n===11?0xe3dccd:0x573e35,u,1.215,Z+.065,2.84,2.48,.16)

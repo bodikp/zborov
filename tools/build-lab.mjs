@@ -43,6 +43,7 @@ await (await import('./household-previews.mjs')).previews();
 await (await import("./pack-plates.mjs")).pack();
 
 await import('./build-world.mjs');
+await import('./build-g7.mjs');
 if (revision) {
   const html = await readFile('dist/index.html', 'utf8');
   const meta = '<meta name="revision" content="' + revision + '" />';

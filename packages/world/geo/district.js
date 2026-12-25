@@ -87,7 +87,7 @@ function roof(P,pts,e,rise,hip,roofMat,tone,wall,cross){
  }
  return height
 }
-export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear){
+export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear,variant){
  const {id,x,z,a,w,d}=p, [ring,eaves,shared]=data[id]
  const local=([u,v])=>[(u-x)*cos(a)-(v-z)*sin(a),(u-x)*sin(a)+(v-z)*cos(a)]
  const points=ring.map(local), edge=eaves.map(local)
@@ -114,6 +114,10 @@ export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear
   P.face(wood?'oak':'wall',face,v(A,base),v(B,base),v(B,e-.122),v(A,e-.122),.59)
   if(shared.includes(i)||l<.48)continue
   const {B:box,Q}=fine.turned(mx,mz,t)
+  if(variant?.edge===i){
+   variant.dress(fine.turned(mx,mz,t),{e,l,base,terrain:[terrain[i],terrain[(i+1)%terrain.length]]})
+   continue
+  }
   if(detail||F)box('stone',0x92867a,0,(base+.43)/2,.007,l,.43-base,.032)
   if(i===fav){
    let off=mx*sin(t)+mz*cos(t),len=l

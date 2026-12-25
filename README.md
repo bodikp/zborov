@@ -2,6 +2,8 @@
 
 [Explore Zborov](https://zborov.bodikp.chatgpt.site/) · [1955 village](https://zborov.bodikp.chatgpt.site/#1955/village-3) · [Asset Lab](https://zborov-lab.bodikp.chatgpt.site/)
 
+[G7 · Street atlas / Atlas ulíc](https://zborov-lab.bodikp.chatgpt.site/g7.html) · [Coverage and reproduction / Pokrytie a reprodukcia](docs/g7.md) · [Photo sources / Fotografie](docs/g7-photos.md)
+
 [Build both sites and review the module boundaries](docs/architecture.md)
 
 [Open the public Asset Lab](https://zborov-lab.bodikp.chatgpt.site/) to inspect procedural 3D assets, compare them with photographs and explore outdoor scenes. Assets and Scenes share one browser application, camera system and performance panel.
@@ -159,7 +161,7 @@ The tests cover catalog IDs, determinism, triangle winding, numeric validity, fo
 GitHub is the source of truth for the app in `apps/asset-lab/` and the models in `assets/`. Use the existing Zborov Asset Lab Site for public hosting. A GitHub push and a Site deployment are separate operations.
 
 1. Check out the desired commit on `main`. Install from the lockfile with `npm ci` and run `npm test`.
-2. Prepare the [Cycles gallery](docs/household.md#reproduction--reprodukcia) with `npm run cycles` or reuse the matching local cache. Run `npm run build -- <full-git-commit-sha>` to include the GitHub revision in `dist/revision.json`. Run `npm run check:plates` and `npm run check:daylight` before deploying to preserve the gallery and the baked lighting.
+2. Prepare the [Cycles gallery](docs/household.md#reproduction--reprodukcia) with `npm run cycles` or reuse the matching local cache. Prepare the five G7 pairs with `npm run render:g7` or reuse the matching cache. Run `npm run build -- <full-git-commit-sha>` to include the GitHub revision in `dist/revision.json`. Run `npm run check:plates` and `npm run check:daylight` before deploying to preserve the gallery and the baked lighting.
 3. In ChatGPT, deploy that build's `dist/` directory to the existing static Site. Keep its hosting manifest and credentials outside this repository.
 4. Check the deployment result and compare the revision file with the intended Git commit. To revert a deployment, repeat the build using a previous commit.
 

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Street atlas · Zborov</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="g7.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
+</head>
+<body>
+<header><a class="brand" href="./"><img src="mark.svg" alt="" width="30" height="30">Zborov <span>Asset Lab</span></a>
+<div><a href="world/" data-sk="Celá obec">Village</a><a href="rooms.html" data-sk="Izby">Rooms</a><button id="lang">SK</button></div></header>
+<main>
+<div class="title">
+<div><small id="slug">G7 &nbsp; / &nbsp; ZBOROV &nbsp; + &nbsp; 2026</small><h1 id="title">Street atlas</h1></div>
+<nav id="nav"><button data-mode="plates">Cycles</button><button data-mode="map" data-sk="Mapa">Map</button><button data-mode="model" data-sk="Model">3D view</button><button data-mode="walk" data-sk="Prechádzka">Walk</button></nav>
+</div>
+<div class="grid">
+<article>
+<div id="stage">
+<div id="compare" hidden>
+<img id="before" alt="Survey model"><img id="after" alt="Proposed details">
+<div class="split"></div>
+<input id="wipe" type="range" min="0" max="100" value="18" aria-label="Reveal survey model">
+</div>
+<canvas id="plan" hidden aria-label="Survey coverage" tabindex="0"></canvas>
+<canvas id="gl" hidden tabindex="0" aria-label="Street scene"></canvas>
+<div id="move" hidden><button data-go="1" aria-label="Forward">↑</button><button data-go="-1" aria-label="Back">↓</button></div>
+<p id="busy" role="status">Loading…</p>
+</div>
+<div class="caption"><span id="hint"></span><div id="tools"></div></div>
+<div id="strip"></div>
+</article>
+<aside>
+<div class="label"><small id="section"></small><div id="switch"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div></div>
+<select aria-label="Location" id="pick"></select>
+<h2 id="subhead"></h2>
+<p id="note"></p>
+<dl id="facts"></dl>
+<div id="actions"></div>
+<p id="results" aria-live="polite"></p>
+</aside>
+</div>
+<footer><span id="coverage"></span><a href="./world/sources.txt">© OpenStreetMap contributors · GKÚ, NLC · ÚGKK SR</a></footer>
+</main>
+<script type="module" src="./g7.js"></script>
+</body>
+</html>

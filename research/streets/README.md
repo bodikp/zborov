@@ -1,5 +1,7 @@
 # Street views and building footprints
 
+[G7 · Zborov street photographs and model coverage](../../docs/g7-photos.md) · [Placement review](../../docs/g7.md)
+
 **English** · [Slovenčina](../sk/streets/README.md)
 
 [Research index](../README.md)

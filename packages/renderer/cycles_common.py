@@ -54,3 +54,44 @@ def surface_inputs(bs, rough, metal=0, color=None, emission=None):
         bs.inputs['Emission Color'].default_value=(*emission,1.)
         bs.inputs['Emission Strength'].default_value=2
 
+
+import os, bpy
+from pathlib import Path
+def output_guides(s, name, base):
+    s.view_layers[0].cycles.denoising_store_passes = True
+    s.use_nodes = True
+    tree = s.node_tree
+    tree.nodes.clear()
+    src = tree.nodes.new("CompositorNodeRLayers")
+    for k, sock in [("albedo","Denoising Albedo"), ("normal","Denoising Normal"), ("color","Image")]:
+        out = tree.nodes.new("CompositorNodeOutputFile")
+        out.base_path = str(base)
+        out.file_slots[0].path = name+"-"+k
+        out.format.file_format = 'OPEN_EXR'
+        out.format.color_depth = '32'
+        out.format.color_mode = 'RGB'
+        tree.links.new(src.outputs[sock], out.inputs[0])
+
+def denoise(s, name, base):
+    width, height = s.render.resolution_x, s.render.resolution_y
+    import subprocess
+    prefix = str(base / name)
+    for k in ("color","normal","albedo"):
+        path = base / (name+"-"+k+"0001.exr")
+        im = bpy.data.images.load(str(path), check_existing=False)
+        im.colorspace_settings.name = "Non-Color"
+        raw = np.empty((width*height,4),dtype=np.float32)
+        im.pixels.foreach_get(raw.ravel())
+        bpy.data.images.remove(im)
+        raw.tofile(prefix+"-"+k+".raw")
+        path.unlink()
+    # Isolate Intel's CPU runtime from Blender's version of TBB.
+    subprocess.run([os.environ.get("PYTHON","python3"), "-I", str(Path(__file__).resolve().parents[2]/"tools"/"cycles-oidn.py"),
+                    prefix, str(width), str(height)],check=True)
+    raw = np.fromfile(prefix+"-output.raw",dtype=np.float32)
+    im = bpy.data.images.new(name, width, height, float_buffer=True)
+    im.pixels.foreach_set(raw)
+    im.save_render(s.render.filepath,scene=s)
+    bpy.data.images.remove(im)
+    for k in ("color","normal","albedo","output"):
+        Path(prefix+"-"+k+".raw").unlink()
