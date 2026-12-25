@@ -5,10 +5,11 @@ import { createHash } from 'node:crypto';
 import { strict as assert } from 'node:assert';
 import * as T from 'three';
 import { assembly, disposeAsset, studies, walkLayout } from '../assets/household/catalog.js';
+import {roomName,fromRecipe} from '../assets/household/households.js';
 import { library } from '../assets/household/recipes.js';
 
 const index=JSON.parse(await readFile('dist/cycles/index.json','utf8'));
-const queue=studies.flatMap(a=>Array.from('ABC',v=>a.id+v)).concat('room','hearth',studies.filter(a=>a.id.startsWith('H')&&a.id!=='H1').map(a=>a.id+'-room'));
+const queue=studies.flatMap(a=>Array.from('ABC',v=>a.id+v)).concat(studies.filter(a=>a.id.startsWith('H')).flatMap(a=>[roomName(a.id,0),roomName(a.id,1)]));
 assert.deepEqual(index.map(d=>d.name).sort(),queue.slice().sort());
 const unique=new Set(), sheet=createCanvas(6*218,Math.ceil(queue.length/6)*187);
 const ctx=sheet.getContext('2d');
@@ -28,7 +29,7 @@ for(const [i,name] of queue.entries()){
   for(let j=0;j<rgb.length;j+=4){max=Math.max(max,rgb[j]);min=Math.min(min,rgb[j])}
   assert(max-min>45,name+' blank frame');
   const bank=library(),id=bank.restore(d.recipe);
-  const a=assembly(id,bank.get(id),bank.get,bank.populated(id));
+  const a=d.recipe.version===2?fromRecipe(d.recipe):assembly(id,bank.get(id),bank.get,bank.populated(id));
   const camera=new T.PerspectiveCamera(d.fov,d.width/d.height,.001,500);
   camera.position.fromArray(d.eye);
   camera.lookAt(new T.Vector3(...d.target));

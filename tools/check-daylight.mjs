@@ -17,23 +17,25 @@ const direct=process.env.FROM_EXPORTS, db='dist/cycles/', folder='exports/cycles
 const json=async p=>JSON.parse(await readFile(p,'utf8'));
 const maps=direct?null:await json(db+'light.json');
 const lens=direct?null:await json(db+'index.json');
+import {roomName,roomStudy} from '../assets/household/households.js';
 const ids=Object.keys(subjects);
-if(maps)assert.equal(maps.length,ids.length*3);
+if(maps)assert.equal(maps.length,ids.length*5);
 const seen=new Set();
-const w=360,h=270,sheet=createCanvas(w*3,h*ids.length),ctx=sheet.getContext('2d');
+const w=360,h=270,sheet=createCanvas(w*5,h*ids.length),ctx=sheet.getContext('2d');
 ctx.fillStyle='#faf8f0';
 ctx.fillRect(0,0,sheet.width,sheet.height);
 globalThis.document={createElement:()=>createCanvas(1,1)};
 enableTextures();
-for(const [row,id] of ids.entries())for(let v=0;v<3;v++){
-  const key=id+'ABC'[v], model=assembly(id,defaults(id,v),defaults,true);
+for(const [row,id] of ids.entries())for(let v=0;v<5;v++){
+  const key=v<3?id+'ABC'[v]:roomName(id,v-3);
+  const model=v<3?assembly(id,defaults(id,v),defaults,true):roomStudy(id,v-3);
   const visual=display(model), layout=daylightLayout(visual);
   const map=direct?await json(folder+'light/'+key+'.json'):maps.find(m=>m.name===key);
   const d=direct?await json(folder+key+'.json'):lens.find(m=>m.name===key);
   assert.equal(map.signature,layout.meta.signature,key+' is stale');
   assert.equal(map.engine,'BLENDER_CYCLES');
   assert.equal(map.signature,d.daylight.signature);
-  assert.deepEqual(map.recipe,{version:1,id,config:defaults(id,v)});
+  assert.deepEqual(map.recipe,model.recipe??{version:1,id,config:defaults(id,v)});
   assert(layout.meta.coverage>.94 && map.samples>0,key+' incomplete coverage');
   const bytes=await readFile(direct?folder+'light/'+key+'.png':db+key+'-'+map.signature+'.png');
   seen.add(createHash('sha256').update(bytes).digest('hex'));
@@ -70,7 +72,7 @@ for(const [row,id] of ids.entries())for(let v=0;v<3;v++){
   release();
   disposeAsset(visual);disposeAsset(model.root);
 }
-assert.equal(seen.size,ids.length*3);
+assert.equal(seen.size,ids.length*5);
 await mkdir('exports/review',{recursive:true});
 await writeFile('exports/review/daylight.jpg',sheet.toBuffer('image/jpeg',90));
 console.log(seen.size,'distinct Cycles light maps verified');

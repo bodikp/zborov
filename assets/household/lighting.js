@@ -52,13 +52,22 @@ export function applyDaylight(layout,texture) {
 
 // Revalidate on every change. A slow request can never write into a newer
 // model, including when the same A/B/C tab is rebuilt while an image loads.
-export function requestDaylight(visual,key,onStatus) {
+export function requestDaylight(visual,key,onStatus,recipe) {
   let cancelled=false,release;
   async function load(){
     catalogue??=fetch('./cycles/light.json').then(r=>r.ok?r.json():[]);
     const map=(await catalogue).find(m=>m.name===key);
     if(cancelled)return;
     if(!map){onStatus('missing');return}
+    if(map.recipe?.version===2){
+      const equal=(a,b)=>a&&b&&Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>a[k]===b[k]);
+      const r=map.recipe;
+      if(!recipe||r.id!==recipe.id||r.style!==recipe.style||!equal(r.config,recipe.config)||
+          r.items.length!==recipe.items.length||!r.items.every(({key,id,config},i)=>{
+            const item=recipe.items[i];
+            return key===item.key&&id===item.id&&equal(config,item.config);
+          })){onStatus('stale');return}
+    }
     const layout=daylightLayout(visual);
     if(layout.meta.signature!==map.signature){onStatus('stale');return}
     const img=new Image();

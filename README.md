@@ -22,6 +22,8 @@ Six editable houses and twenty objects share the same catalogue, cameras and geo
 
 Šesť domov a dvadsať predmetov majú meniteľné rozmery. V nastaveniach prepnite na **SK**. Karta **Pramene** obsahuje odkazy a otvorené otázky. Všetkých 18 variantov domov používa pri otáčaní aj prechádzke osvetlenie z Cycles. Ťuknutím na označenie svetla ho môžete vypnúť. Tlačidlo **Cycles** otvorí samostatné zábery aj so zariadenými izbami.
 
+[Compare 12 rooms with museum photographs](https://zborov-lab.bodikp.chatgpt.site/rooms.html) · [Porovnať 12 izieb s fotografiami zo skanzenu](https://zborov-lab.bodikp.chatgpt.site/rooms.html?sk) · [World integration proposal / Návrh začlenenia do obce](docs/world-integration.md)
+
 ## Research
 
 [Prehľad prameňov v slovenčine](research/sk/README.md) obsahuje dobové fotografie, pôdorysy, mapy, videá a technické podklady. Začnite [bývaním okolo roku 1955](research/sk/interiors/README.md) alebo [hradom Makovica](research/sk/castle/README.md).

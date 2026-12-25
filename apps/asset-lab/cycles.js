@@ -13,10 +13,12 @@ let catalogue;
 export const plates=()=>catalogue??=fetch('./cycles/index.json').then(r=>r.ok?r.json():[]).catch(()=>[]);
 const v=(...xyz)=>new T.Vector3(...xyz);
 
+import {fromRecipe} from './assets/household/households.js';
 function compareCanvas(d,canvas) {
   const bank=library();
-  const id=bank.restore(d.recipe);
-  const model=assembly(id,bank.get(id),bank.get,bank.populated(id));
+  const {id}=d.recipe;
+  if(d.recipe.version===1)bank.restore(d.recipe);
+  const model=d.recipe.version===2?fromRecipe(d.recipe):assembly(id,bank.get(id),bank.get,bank.populated(id));
   const mesh=display(model), scene=new T.Scene();
   const camera=new T.PerspectiveCamera(d.fov,d.width/d.height,.001,500);
   applyView(camera,d,d.width,d.height);
@@ -86,7 +88,7 @@ export function renderShelf(entry, current, openModel, language) {
         <button id="rightPlate">Cycles</button>
       </div>
       <div class="plateFoot"><span id="plateText"></span>
-        <a id="fullPlate" target="_blank" rel="noopener"></a><button id="inspectPlate"></button></div>`;
+        <a id="museumPlate" target="_blank" rel="noopener"></a><a id="fullPlate" target="_blank" rel="noopener"></a><button id="inspectPlate"></button></div>`;
     dialog.querySelector('h2').textContent=label;
     $('closePlate').onclick=close;
     dialog.onclose=()=>{
@@ -112,9 +114,13 @@ export function renderShelf(entry, current, openModel, language) {
       image.alt=label+' · '+d.name;
       image.src=path;
       $('fullPlate').href=path;
+      const photo=$('museumPlate');
+      photo.hidden=d.shot==='studio';
+      photo.textContent=t('Museum photo ↗','Fotografia ↗');
+      photo.href='./rooms.html'+(lang?'?sk':'')+'#'+d.name;
       $('inspectPlate').onclick=()=>{close();openModel(d.recipe)};
       const name=d.shot==='studio'?entry.variants[lang][d.recipe.config.variant]:
-        label.split(' · ')[0]+' · '+(d.shot==='hearth'?t('Oven','Pec'):t('Furnished room','Zariadená izba'));
+        label.split(' · ')[0]+' · '+(d.recipe.style?t('Household II','Domácnosť II'):t('Household I','Domácnosť I'));
       $('plateText').textContent=name+' · '+d.width+' × '+d.height+' · '+d.samples+
         t(' samples',' vzoriek')+(d.denoise?' · OIDN':'')+t(' · Saved preset',' · Uložený variant');
       for(const b of $('platesNav').children)b.setAttribute('aria-pressed',String(b.dataset.name===d.name));
@@ -128,7 +134,7 @@ export function renderShelf(entry, current, openModel, language) {
     }
     for(const row of rows){
       const b=document.createElement('button');
-      b.textContent=row.shot==='room'?t('Room','Chyža'):row.shot==='hearth'?t('Oven','Pec'):row.name.at(-1);
+      b.textContent=row.shot==='studio'?row.name.at(-1):t('Home ','Domov ')+(row.recipe.style?'II':'I');
       b.dataset.name=row.name;
       b.onclick=()=>choose(row);
       $('platesNav').append(b);

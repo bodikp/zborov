@@ -88,8 +88,18 @@ def surface(g, room):
         trans.inputs[0].default_value = (.975,.99,.983,1)
         mix = nodes.new("ShaderNodeMixShader")
         mix.inputs[0].default_value = .03 if room else .17
+        if room and g.get("pane"):
+            # Preserve the view outside and let daylight dominate exposure.
+            glow=nodes.new("ShaderNodeEmission")
+            glow.inputs[0].default_value=(.87,.947,1,1)
+            glow.inputs[1].default_value=35
+            path=nodes.new("ShaderNodeLightPath")
+            sky=nodes.new("ShaderNodeMixShader")
+            link(path.outputs["Is Camera Ray"],sky.inputs[0])
+            link(bsdf.outputs[0],sky.inputs[1])
+            link(glow.outputs[0],sky.inputs[2])
         link(trans.outputs[0],mix.inputs[1])
-        link(bsdf.outputs[0],mix.inputs[2])
+        link(sky.outputs[0] if room and g.get("pane") else bsdf.outputs[0],mix.inputs[2])
         link(mix.outputs[0],nodes.get("Material Output").inputs[0])
     tile = g.get("tile")
     if tile:
@@ -108,11 +118,33 @@ def surface(g, room):
         noise=nodes.new("ShaderNodeTexNoise")
         link(coord.outputs["Object"],noise.inputs["Vector"])
         noise.inputs["Scale"].default_value=25 if name=="ground" else 115
-        noise.inputs["Detail"].default_value=3
+        noise.inputs["Detail"].default_value=4
+        if tile:
+            # Porous early wood, pitted metal and crazed gloss have distinct
+            # specular responses. Small-scale finish follows the texture UV.
+            rough=nodes.new("ShaderNodeMapRange")
+            span=.14 if tile in ("metal.png","boards.png") else .085
+            rough.inputs[1].default_value=.36
+            rough.inputs[2].default_value=.97
+            rough.inputs[3].default_value=min(.99,g['rough']+span)
+            rough.inputs[4].default_value=max(.1,g['rough']-span*.6)
+            link(tex.outputs[0],rough.inputs[0])
+            link(rough.outputs[0],bsdf.inputs['Roughness'])
+            if tile in ('boards.png','grain.png','reed.png'):
+                weather=nodes.new("ShaderNodeTexNoise")
+                weather.inputs['Scale'].default_value=2.3
+                weather.inputs['Detail'].default_value=6
+                link(coord.outputs['Object'],weather.inputs[0])
+                wash=nodes.new("ShaderNodeMixRGB")
+                wash.blend_type='MULTIPLY'
+                wash.inputs[0].default_value=.46
+                link(mult.outputs[0],wash.inputs[1])
+                link(weather.outputs[0],wash.inputs[2])
+                link(wash.outputs[0],bsdf.inputs['Base Color'])
         bump=nodes.new("ShaderNodeBump")
         bump.inputs['Strength'].default_value=.44
         bump.inputs['Distance'].default_value=.012 if name=="ground" else (
-            .00016 if tile=='glazed.png' else .0011 if tile=='boards.png' else .002)
+            .00016 if tile=='glazed.png' else .0026 if tile=='boards.png' else .0007 if tile=='cloth.png' else .003)
         field=noise.outputs['Fac']
         if tile:
             both=nodes.new("ShaderNodeMath")
@@ -128,7 +160,7 @@ def surface(g, room):
             link(mix.outputs[0],bsdf.inputs["Base Color"])
         link(field,bump.inputs["Height"])
         link(bump.outputs[0],bsdf.inputs["Normal"])
-        if tile=="cloth.png":
+        if tile in ("cloth.png","homespun.png"):
             bsdf.inputs["Sheen Weight"].default_value=.22
     return mat
 
@@ -225,12 +257,39 @@ def sunlight(doc,s):
     (out/(name+'.json')).write_text(json.dumps(dict(**info,name=name,recipe=doc["recipe"],
         samples=s.cycles.samples,engine="BLENDER_CYCLES",version=bpy.app.version_string)))
 
+def outlook():
+    # Distant geometry for a sense of depth through the glazing. This is a
+    # lighting study, independent of the georeferenced village.
+    from math import sin, cos, tau
+    from random import Random
+    rand=Random(107)
+    for i in range(4):
+        verts,faces=[],[]
+        n=400
+        for j in range(n):
+            a=j*tau/n
+            r=22+i*17+2*sin(a*6)
+            h=1.6+i*3.4+(1+i)*(.64*sin(4*a+i)+.28*sin(13*a)+.17*sin(41*a))
+            verts.extend([(r*cos(a),r*sin(a),z) for z in [-2,h+rand.uniform(-.43,.43)]])
+            k=2*j
+            faces.append((k,k+1,(k+3)%(2*n),(k+2)%(2*n)))
+        mesh=bpy.data.meshes.new("Slope")
+        mesh.from_pydata(verts,[],faces)
+        m=bpy.data.materials.new("Haze")
+        m.diffuse_color=(.11+i*.07,.19+.06*i,.052+i*.1,1.)
+        mesh.materials.append(m)
+        put("Tree line",mesh)
+    bpy.ops.mesh.primitive_plane_add(size=230,location=(0,0,-.04))
+    turf=bpy.data.materials.new("Meadow")
+    turf.diffuse_color=(.265,.31,.087,1)
+    bpy.context.object.data.materials.append(turf)
+
 def render(name):
     start=time.time()
     doc=json.loads((base/(name+'.json')).read_text())
     house=doc["house"]
     room=doc["shot"] in ("room","hearth")
-    if light_only and (not house or room or not doc.get("daylight")):
+    if light_only and (not house or not doc.get("daylight")):
         return
     bpy.ops.wm.read_factory_settings(use_empty=True)
     s=bpy.context.scene
@@ -254,6 +313,7 @@ def render(name):
     s.world.color=(.63,.74,.93) if house else (.42,.46,.52)
     if use_external and not light_only:output_guides(s,name)
     geometry(doc,room)
+    if room:outlook()
     target=world(doc["target"])
     cam=put("Matched view",bpy.data.cameras.new("Lab lens"),world(doc["eye"]),target)
     s.camera=cam
@@ -279,18 +339,28 @@ def render(name):
         if room:
             # A broad bounce card inside the shell supplements light through
             # the real window openings. No changes to the furnishings.
-            table=world(doc["table"])
-            lamp('Window bounce',table+Vector((-.88,-.8,2.18)),table+Vector((.6,.2,.5)),92,1.7,(1,.934,.85))
-            lamp('Ceiling bounce',cam.location+Vector((0,0,.46)),target,30,1.4,warm)
+            centre=target.lerp(cam.location,.34)
+            top=doc["roomCenter"][1]+2.28
+            lamp('Window bounce',Vector((centre.x-.54,centre.y-.53,top)),target,17,2.28,(1,.95,.87))
+            lamp('Ceiling bounce',cam.location+Vector((0,0,.56)),target,8,1.5,warm)
+            # Diffuse sky incident through the window aperture. Place each
+            # light just inside its glass, behind the interior frame.
+            for x,y,z,axis,area in doc.get("windows",[]):
+                p=world((x,y,z))
+                inward=Vector()
+                inward[axis]=1 if centre[axis]>p[axis] else -1
+                lamp("Sky aperture",p+.04*inward,p+inward,area*92,
+                     .77*sqrt(area),(.93,.953,1))
     else:
         for key,xyz,strength,size,col in [
                 ("North window",(-1.8,-2.15,2.95),178,2.25,(1,.92,.796)),
                 ("Bounce",(2.4,-.8,1.6),64,2.6,cool),
                 ("Rim",(.35,2,1.74),143,1.44,(1,.845,.7))]:
             lamp(key,target+Vector(xyz)*radius,target,strength*radius**2,size*radius,col)
-    if light_only:
+    if light_only and not room:
         origin=world(doc["roomCenter"])
         lamp("Ambient bounce",origin+Vector((0,0,2.06)),origin,58,2.3,(1,.94,.85))
+    if light_only:
         sunlight(doc,s)
         print("Baked",name,round(time.time()-start,1),"seconds",flush=True)
         return

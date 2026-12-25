@@ -385,7 +385,7 @@ function cloth(p,k) {
     const mid=(x0+x1)/2;
     const border=A-Math.abs(mid)<hem||j===0||j===side.length-2;
     const band=stripes.find(([a,b])=>mid>a&&mid<b);
-    const mat=border?(v?'redcloth':'lace'):band?band[2]:(v===2?'stripe':'linen');
+    const mat=border?(v?'redcloth':'lace'):band?band[2]:(v===2?'homespun':'linen');
     surface(k,'woven band',mat,Math.max(1,Math.ceil((x1-x0)*60)),Math.max(1,Math.ceil((z1-z0)*68)),
       (u,t)=>drape(x0+(x1-x0)*u,z0+(z1-z0)*t));
   }
@@ -685,7 +685,18 @@ function rack(p,k){
         // A removable plate-size gauge. Full ceramic vessels are catalogue 15.
         const R=diameter/2;
         k.lathe('plate gauge',row?'linen':'ceramic',[u,y+R,0],[[.0001,-.016],[.55*R,-.016],[.95*R,-.004],[R,0],[R,.003],[.95*R,.003],[.55*R,-.009],[.0001,-.009]],undefined,32).rotation.x=PI/2;
-        k.torus('painted rim','cobalt',[u,y+R,.003],R-.006,.002);
+        const ink=['cobalt','red','green','walnut'][(i+row)%4];
+        k.torus('painted rim',ink,[u,y+R,.003],R-.006,.002);
+        k.torus('painted well',ink,[u,y+R,-.007],R*.53,.0018);
+        // Low relief brushstrokes on the face. Alternate the petals and
+        // colours to break up the repetition across long shelves.
+        const petals=5+(i+row)%3;
+        for(let j=0;j<petals;j++){
+          const a=j*2*PI/petals+i*.37;
+          k.ball('petal',ink,[u+.29*R*Math.cos(a),y+R+.29*R*Math.sin(a),-.008],
+            [.155*R,.062*R,.0015],undefined,8).rotation.z=a+.28;
+        }
+        k.ball('medallion','gold',[u,y+R,-.008],[.115*R,.115*R,.002],undefined,10);
       }
     });
     k.assert(width/count>=diameter+.014 && diameter+.02<clear,'Plate slot too small');

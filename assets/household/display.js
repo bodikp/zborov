@@ -52,6 +52,7 @@ export function display({root,items},plan=false){
   for(const item of items){
     const pickable=new T.Group();
     pickable.userData.item=item.userData.asset;
+    pickable.userData.instance=item.userData.instance;
     batch([item],pickable);
     result.add(pickable);
   }

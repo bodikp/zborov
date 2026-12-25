@@ -17,7 +17,9 @@ export const collections = [
   {id:'objects',label:'Objects',type:'Object',entries:studies.filter(a=>!subjects[a.id]),
     views:[['model','Model'],['detail','Detail'],comparison]},
 ];
-const saved=library(()=>localStorage), first=id=>id.startsWith('H')?'houses':'objects';
+import {furnish,roomName} from './assets/household/households.js';
+import {hero} from './assets/household/staging.js';
+const shared=library(()=>localStorage), first=id=>id.startsWith('H')?'houses':'objects';
 const abc='ABC', vec=(...v)=>new T.Vector3(...v);
 let surroundings=true, baked=true, lang=0, panel='shape', origin=null;
 const t=(en,sk)=>lang?sk:en;
@@ -27,12 +29,14 @@ export function deepLink(id,token) {
   try {
     const data=JSON.parse(atob(token));
     if(first(data.id)!==id)throw new Error('Wrong collection');
-    saved.restore(data);
+    shared.restore(data);
   }catch(e){toast('Invalid study · '+e.message)}
 }
 
 export function workshop({entry,scene,camera,nav,renderer,sun,state,select,change,setView,closePanel}) {
   const {id}=entry, house=id[0]==='H', orbit=nav.orbit;
+  if(origin && (house||origin.part!==id)) origin=null;
+  const saved=origin?.bank??shared;
   const settings=$('craftSettings'), strip=$('triptych');
   const cpu=renderer?.cpu;
   let view, poses=[], primary, bounds, mode, edit=0, fallback, disposed=false;
@@ -43,7 +47,7 @@ export function workshop({entry,scene,camera,nav,renderer,sun,state,select,chang
     select(first(id),id,doc.items?'walk':undefined);
   },()=>lang);
   const hasItems=()=>saved.populated(id);
-  const recipe=()=>saved.recipe(id,view==='variants');
+  const recipe=()=>primary?.recipe??saved.recipe(id,view==='variants');
   const indicator=$('lightStatus');
   function status(){
     if(!house || disposed || !poses.length)return;
@@ -69,14 +73,19 @@ export function workshop({entry,scene,camera,nav,renderer,sun,state,select,chang
         'Svetlo domu je vypočítané v Cycles. Nábytok a drobné detaily sa osvetľujú naživo. Ťuknutím na označenie porovnáte svetlo.');
   }
   function light(q,p){
-    const key=presetKey(id,p);
+    let key=presetKey(id,p);
+    if(q.recipe){
+      const {style}=q.recipe;
+      if(p.variant===hero(id,style).variant&&!Object.keys(saved.edits(id)).length&&key)
+        key=roomName(id,style);
+    }
     q.light=!key?'edited':!baked||view==='plan'?'live':'loading';
     if(q.light==='loading')q.cancel=requestDaylight(q.visual,key,state=>{
       q.light=state;
       if(disposed||!poses.includes(q))return;
       status();
       change(false);
-    });
+    },q.recipe);
   }
   if(house)indicator.onclick=()=>{
     baked=!baked;
@@ -95,7 +104,9 @@ export function workshop({entry,scene,camera,nav,renderer,sun,state,select,chang
     disposeAsset(q.visual);disposeAsset(q.root);
   };
   function make(p){
-    const a=assembly(id,p,saved.get,hasItems()&&view!=='variants');
+    const populated=hasItems()&&view!=='variants';
+    const a=populated&&saved.style(id)!==null
+      ?furnish(id,p,saved.style(id),saved.edits(id)):assembly(id,p,saved.get,populated);
     const visual=display(a,view==='plan');
     const pose={...a,visual,bounds:new T.Box3().setFromObject(visual,true)};
     if(a.items.length)visual.add(contacts(a.items));
@@ -161,22 +172,31 @@ export function workshop({entry,scene,camera,nav,renderer,sun,state,select,chang
       if(!edit)edit=requestAnimationFrame(()=>refresh(false,false));
     }catch(e){toast(e.message)}
   }
-  function inspect(item){
-    origin={id,view};
-    if(id==='H3')saved.set(item,saved.get(item,2));
+  function inspect(part,key){
+    origin={id,view,part,key};
+    if(key){
+      const bank=library(), item=primary.byKey.get(key);
+      bank.set(part,item.userData.config);
+      origin.bank=bank;
+    }else if(id==='H3')saved.set(part,saved.get(part,2));
     panel='shape';
-    select('objects',item,'model');
+    select('objects',part,'model');
   }
-  function goBack(parent,how) {
+  function goBack(parent,how,apply=true) {
+    if(apply&&origin?.key){
+      try{shared.revise(parent,{key:origin.key,id,config:config()})}
+      catch(e){toast(e.message);return}
+    }
     origin=null;
-    saved.populate(parent,true);
+    if(shared.style(parent)===null&&!shared.populated(parent)) shared.chooseHousehold(parent,0);
+    else shared.populate(parent,true);
     select('houses',parent,how);
   }
   function pick(ray) {
     if(!primary?.items.length)return;
     for(const {object} of ray.intersectObject(primary.visual,true)){
       if(object.material.transparent)continue;
-      if(object.parent.userData.item)inspect(object.parent.userData.item);
+      if(object.parent.userData.item)inspect(object.parent.userData.item,object.parent.userData.instance);
       return;
     }
   }
@@ -235,20 +255,33 @@ export function workshop({entry,scene,camera,nav,renderer,sun,state,select,chang
         });
       }
       if(subjects[id]&&view!=='variants'){
-        const include=t('Furnished','Zariadený');
         const row=part(settings,'div','','segments');row.id='population';
-        segments('population',[['0',t('Empty','Prázdny')],['1',include]],String(+hasItems()),k=>{
-          saved.populate(id,k==='1');
-          if(k==='1'&&view==='exterior'){closePanel();setView('plan')}
+        const choice=!hasItems()?'empty':String(saved.style(id));
+        segments('population',[['empty',t('Empty','Prázdny')],['0',t('Home I','Domov I')],['1',t('Home II','Domov II')]],choice,k=>{
+          saved.chooseHousehold(id,k==='empty'?null:Number(k));
+          if(k!=='empty'&&view==='exterior'){closePanel();setView('plan')}
           else refresh(true);
         });
+        const gallery=part(settings,'a',t('Compare with museum photos ↗','Porovnať s fotografiami zo skanzenu ↗'),'studyLink');
+        gallery.href='./rooms.html'+(lang?'?sk':'')+'#'+roomName(id,saved.style(id)??0);
+        gallery.target='_blank';gallery.rel='noopener';
         if(hasItems()){
-          const links=part(settings,'div','','studyActions');
-          for(const q of primary.items) {
-            const what=study(q.userData.asset);
-            control(links,what.id+' ↗',()=>inspect(what.id)).title=what.en+' · '+what.sk;
+          if(primary.design){
+            part(settings,'strong',primary.design.title[lang]);
+            part(settings,'p',primary.design.note[lang],'hint');
           }
-          part(settings,'p',t('Tap an item to edit it.','Ťuknutím upravíte predmet.'),'hint');
+          const list=part(settings,'details','');
+          part(list,'summary',primary.items.length+t(' items · tap to edit',' predmetov · upraviť'));
+          const links=part(list,'div','','studyActions');
+          const count={};
+          for(const q of primary.items) {
+            const what=study(q.userData.asset), key=q.userData.instance;
+            const n=count[what.id]=(count[what.id]??0)+1;
+            const label=what.id+' · '+t(what.en,what.sk).split(' · ')[0]+(n>1?' '+n:'');
+            control(links,label+' ↗',()=>inspect(what.id,key)).title=key||label;
+          }
+          if(primary.design&&Object.keys(saved.edits(id)).length)
+            control(list,t('Reset furnishings','Obnoviť zariadenie'),()=>{saved.revise(id);refresh(true)});
         }
       }
       if(view==='walk'){
@@ -257,13 +290,15 @@ export function workshop({entry,scene,camera,nav,renderer,sun,state,select,chang
           control(row,t(en,sk),()=>{walk(key);closePanel()});
       }
       if(!house){
-        const back=origin&&subjects[origin.id]?.includes(id)?origin:null;
+        const back=origin?.part===id?origin:null;
         const parent=back?.id??(['01','02','09'].includes(id)?'H1':id==='10'?'H3':null);
         if(parent){
-          const heating=parent==='H3';
+          const heating=parent==='H3'&&!back?.key;
           const village=study(parent)[lang?'sk':'en'].split(' · ')[0];
-          control(settings,(back?'← ':'')+village+(heating?t(' · uses C',' · používa C'):''),
+          if(back?.key)part(settings,'p',t('This copy only. Tablecloth and bedding sizes follow their supports.','Iba tento kus. Rozmery obrusu a posteľnej bielizne určuje podklad.'),'hint');
+          control(settings,(back?.key?t('Apply to ','Použiť v '):back?'← ':'')+village+(heating?t(' · uses C',' · používa C'):''),
             ()=>goBack(parent,back?.view||'plan'),'returnStudy');
+          if(back?.key)control(settings,t('Cancel','Zrušiť'),()=>goBack(parent,back.view,false),'returnStudy');
         }
       }
       for(const [k,d] of Object.entries(entry.params)){
@@ -309,7 +344,7 @@ export function workshop({entry,scene,camera,nav,renderer,sun,state,select,chang
       if(!file.files.length)return;
       try{
         const doc=JSON.parse(await file.files[0].text());
-        const nid=saved.restore(doc);
+        const nid=shared.restore(doc);origin=null;
         select(first(nid),nid,doc.alternates?'variants':doc.items?'plan':undefined);
       }catch(e){toast(e.message)}
     };
@@ -322,6 +357,12 @@ export function workshop({entry,scene,camera,nav,renderer,sun,state,select,chang
   }
 
   function walk(place='room'){
+    const design=primary.design;
+    if(design&&place==='room'&&walkLayout(primary).clear(design.eye[0],design.eye[2])){
+      camera.position.fromArray(design.eye);orbit.target.fromArray(design.target);
+      camera.lookAt(orbit.target);nav.set('walk',walkLayout(primary));camera.updateProjectionMatrix();
+      return;
+    }
     const h=primary.house, [x,z]=h[place];
     const to=place==='entry'?h.inside:place==='inside'?h.room:
       (h.placements['01']||h.placements['09']||[x,z-2]).slice(0,2);
@@ -358,8 +399,8 @@ export function workshop({entry,scene,camera,nav,renderer,sun,state,select,chang
   function setup(next){
     view=next;
     const kind=view==='plan'?'plan':view==='variants'?'variants':'single';
-    const firstWalk=view==='walk'&&subjects[id]&&!saved.visited(id);
-    if(firstWalk)saved.populate(id,true);
+    const firstWalk=(view==='walk'||view==='plan')&&subjects[id]&&!saved.visited(id);
+    if(firstWalk)saved.chooseHousehold(id,0);
     if(kind!==mode||firstWalk){build();mode=kind}
     status();
     controls();

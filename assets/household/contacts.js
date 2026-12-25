@@ -27,6 +27,8 @@ export function contacts(items){
     idx.push(k,k+1,k+2,k,k+2,k+3);
   }
   for(const item of items){
+    const {wall,ceiling}=item.userData.attachment??{};
+    if(wall!==undefined||ceiling!==undefined||['04','06'].includes(item.userData.asset))continue;
     const b=new T.Box3().setFromObject(item,true),c=b.getCenter(new T.Vector3());
     const d=b.getSize(new T.Vector3()), surface=b.min.y+.001;
     const onTable=!!item.userData.support;

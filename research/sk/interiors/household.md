@@ -2,6 +2,10 @@
 
 [English](../../interiors/household.md) · [Interiéry](README.md) · [Asset Lab](https://zborov-lab.bodikp.chatgpt.site/#houses/H1/exterior)
 
+[Porovnanie dvanástich domácností](https://zborov-lab.bodikp.chatgpt.site/rooms.html?sk) · [Postup začlenenia do obce](../../../docs/world-integration.md#slovenčina)
+
+Zábery [BK-020 až BK-023](skanzen.md#frička) zachytávajú zariadenie domu z Fričky v skanzene. Pohľady do domu z Malcova BK-039 až BK-041 pomáhajú porovnať okná, postele a pec. Fotografie z júla 2010 dokladajú expozíciu. Usporiadanie domácností v Richvalde, Podhradí, Dlhej Lúke, Mokroluhu a Stebníku je návrhom. Do archívu ukladáme odkazy.
+
 ## Tvar a použitie
 
 Dátumy sa týkajú dokladov o tvare alebo použití. Prehľad CTĽK sa vzťahuje na Slovensko. Neurčuje vek zariadenia konkrétnej domácnosti. Pri jednotlivých modeloch uvádzame miestnu platnosť a chýbajúce rozmery.

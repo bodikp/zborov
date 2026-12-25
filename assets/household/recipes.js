@@ -1,4 +1,5 @@
-import { defaults, validate } from './catalog.js';
+import {fromRecipe,furnish} from './households.js';
+import { defaults, validate, disposeAsset } from './catalog.js';
 
 const key='zborov.studies.1.';
 export const subjects={
@@ -37,13 +38,49 @@ export function library(storage) {
   const populated=id=>!!subjects[id] && read(id+'-inside')===true;
   const visited=id=>typeof read(id+'-inside')==='boolean';
   const populate=(id,yes)=>write(id+'-inside',!!yes);
+  const style=id=>read(id+'-household')??null;
+  const slot=(id,v=current(id),s=style(id))=>id+letters[v]+'-household-'+s;
+  const edits=id=>read(slot(id))??{};
+  function chooseHousehold(id,s){
+    if(!subjects[id]||![0,1,null].includes(s))throw Error('Unknown household');
+    write(id+'-household',s);
+    populate(id,s!==null);
+  }
+  function revise(id,item){
+    if(!item)return write(slot(id),{});
+    const next={...edits(id),[item.key]:item};
+    // Perform validation before committing a change in the browser.
+    const a=furnish(id,get(id),style(id),next);
+    disposeAsset(a.root);
+    write(slot(id),next);
+  }
   function recipe(id,all=false){
+    if(populated(id)&&style(id)!==null&&!all){
+      const a=furnish(id,get(id),style(id),edits(id));
+      disposeAsset(a.root);
+      return a.recipe;
+    }
     const result={version:1,id,config:get(id)};
     if(all)result.alternates=[0,1,2].filter(v=>v!==current(id)).map(v=>get(id,v));
-    if(populated(id))result.items=subjects[id].map(item=>({id:item,config:get(item,id==='H3'?2:undefined)}));
+    if(populated(id)&&style(id)===null)result.items=subjects[id].map(item=>({id:item,config:get(item,id==='H3'?2:undefined)}));
     return result;
   }
   function restore(doc){
+    if(doc?.version===2){
+      if(!subjects[doc.id]||!Array.isArray(doc.items)||!doc.items.length||doc.items.length>256)
+        throw Error('Invalid household');
+      const a=fromRecipe(doc), diff={};
+      try{
+        for(const {key,id,config} of a.recipe.items){
+          const u=a.byKey.get(key).userData;
+          if(Object.keys(config).some(k=>config[k]!==u.preset[k]))diff[key]={key,id,config};
+        }
+      }finally{disposeAsset(a.root)}
+      set(doc.id,doc.config);
+      chooseHousehold(doc.id,doc.style);
+      write(slot(doc.id),diff);
+      return doc.id;
+    }
     if(doc?.version!==1 || typeof doc.id!=='string') throw new Error('Expected a version 1 study');
     const {id,config,items,alternates=[]}=doc;
     validate(id,config);
@@ -61,9 +98,10 @@ export function library(storage) {
     // Do not apply a partial edit when any member of the package was invalid.
     for(const p of alternates)set(id,p,false);
     set(id,config);
+    if(subjects[id])write(id+'-household',null);
     populate(id,!!items);
     for(const e of items||[])set(e.id,e.config,id!=='H3');
     return id;
   }
-  return {get,set,visited,populated,populate,recipe,restore};
+  return {get,set,style,edits,revise,chooseHousehold,visited,populated,populate,recipe,restore};
 }
