@@ -1,5 +1,5 @@
 import {build} from 'esbuild';
-import {cp, mkdir, writeFile} from 'node:fs/promises';
+import {cp, mkdir, writeFile, rm} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {elevation} from '../packages/world/terrain.mjs';
 const root=fileURLToPath(new URL('..',import.meta.url));
@@ -27,3 +27,13 @@ for(const file of Object.keys(job.metafile.inputs)){
     throw Error('Unexpected resource '+file);
 }
 console.log('World bundle',Object.keys(job.metafile.inputs).length,'modules');
+
+const {registerLandmarks,neighbourhood}=await import('./landmark-register.mjs');
+const views=registerLandmarks();
+await build({entryPoints:['apps/asset-lab/landmark-lab.js'],bundle:true,format:'esm',
+  define:{LANDMARK_PLAN:JSON.stringify(neighbourhood()),LANDMARK_RECORDS:JSON.stringify(views)},minify:true,external:['three'],
+  outfile:'dist/landmark-lab.js',target:'es2021'});
+await cp('apps/asset-lab/landmarks.html','dist/landmarks.html');
+await cp('apps/asset-lab/landmarks.css','dist/landmarks.css');
+for(const file of ['landmark-view.js','landmark-camera.js'])await rm('dist/'+file,{force:true});
+console.log(views.length,'landmark sources,',views.filter(v=>v.pose).length,'camera placements');

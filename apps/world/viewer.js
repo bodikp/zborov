@@ -52,6 +52,7 @@ async function start(){
    b.hidden=!view&&j>2;b.setAttribute('aria-pressed',String(i===j));
   }
   const [title,x,z,w]=presets[i];el('name').textContent=title;
+  el('photos').href='../landmarks.html#'+(landmarks[i].id==='manor'?'S21':'R38');
   if(flat)map.focus(x,z,w,flag);else view.show(i);
  }
 

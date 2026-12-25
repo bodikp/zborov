@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo Lab · Zborov 2026</title>
+<link rel="stylesheet" href="./landmarks.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<header><a class="wordmark" href="./index.html">Zborov</a><span>Photo Lab</span>
+<a id="world" href="./world/index.html#sophia">Village</a>
+<button id="export">Export cameras</button><label class="button">Import<input type="file" id="import" accept=".json" hidden></label></header>
+<main>
+<section class="work">
+<div class="title"><div><small id="siteName"></small><h1 id="name">Loading studies…</h1></div><span id="state"></span></div>
+<div class="toolbar">
+  <div class="mode" aria-label="Comparison mode" role="group">
+    <button data-mode="pair">Side by side</button><button data-mode="wipe">Wipe</button><button data-mode="fade">Overlay</button><button data-mode="only">Render</button>
+  </div>
+  <label id="mixControl" hidden>Photo <input type="range" id="mix" value="50" aria-label="Photo share"></label>
+  <label><input type="checkbox" id="closed"> Closed doors</label>
+  <label><input type="checkbox" id="marks"> Points</label>
+</div>
+<div id="stage" class="pair">
+ <div id="fit">
+  <figure id="reference">
+    <img id="photo" alt="Selected reference" referrerpolicy="no-referrer">
+    <div id="missing" role="status"></div>
+    <svg id="observed"></svg><figcaption id="caption">Reference</figcaption>
+  </figure>
+  <figure id="model">
+    <canvas id="view" aria-label="2026 model, drag to aim and scroll to zoom"></canvas>
+    <svg id="projected"></svg><figcaption id="sceneLabel">2026 · Model</figcaption>
+  </figure>
+  <div id="divider" hidden></div>
+ </div>
+</div>
+<div class="readout"><span id="metric"></span><button id="addPoint">Add point</button><button id="undoPoint">Undo point</button><button id="solve">Fit camera</button></div>
+<p id="help" role="status"></p>
+<div class="sources"><a id="source" target="_blank" rel="noopener noreferrer">Original source</a><span id="credit"></span>
+<label class="button">Load local photo<input hidden type="file" id="file" accept="image/*"></label><button id="revert" hidden>Use source</button></div>
+<p id="note"></p>
+</section>
+<aside>
+<div class="row"><h2>View register</h2><span id="count"></span></div>
+<div class="filters"><select id="site" aria-label="Landmark"><option value="">Both landmarks</option><option value="sophia">St Sophia</option><option value="manor">Šerédy manor</option></select>
+<select id="filter" aria-label="View type"><option value="">All views</option><option>Fitted</option><option>Estimated</option><option>Unplaced</option><option>Saved</option><option>Interior</option><option>Exterior</option></select></div>
+<div class="row"><button id="prev" aria-label="Previous photo">←</button><select id="list" aria-label="Photo"></select><button id="next" aria-label="Next photo">→</button></div>
+<div id="shortcuts"></div>
+<div class="row"><h2>Camera</h2><span id="bearing"></span></div>
+<svg id="plan" viewBox="0 0 300 176" role="img" aria-label="North-up plan and field of view"></svg>
+<div id="coords"></div><a class="attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+<div class="mode" aria-label="Plan tool" role="group"><button id="move" aria-pressed="true">Place</button><button id="aim" aria-pressed="false">Aim</button><button id="browse" aria-pressed="false">Browse cameras</button></div>
+<p id="mapHelp" hidden></p>
+<div id="fields"></div>
+<div class="row"><button id="reset" title="Clear edits and saved placement for this view">Reset view</button><button id="save">Save in browser</button></div>
+<button id="share">Copy camera link</button>
+<input type="text" id="shareText" readonly aria-label="Camera link" hidden>
+<p id="local">Edits are local. Export the cameras to share your placements.</p>
+<details><summary>How to match a view</summary>
+<p>Choose Browse cameras to open a view from the map. To change a view, click Place and click the plan, then select Aim and click your target. Drag on the model to turn. Scroll to change the vertical field of view. Height is relative to the site datum. Shift moves the horizon by a fraction of the image height.</p>
+<p>Select Add point, then click the same fixed corner on the model and photograph. Use at least six well-spaced corners at different depths. Fit camera adjusts the current estimate. Inspect the residuals in Overlay before saving.</p>
+<p>Orange circles mark observations. Green crosses show the projected 3D points. A small error at marked points does not prove that the rest of the building matches. The plan shows the footprint and nearby roads. Closed doors adds a study of the door panels over the walkable entrances.</p>
+<p>Photographs load from the credited sites. Local images stay in this tab. Match the original crop and aspect ratio to reuse the supplied points. Save in browser stores camera settings and points only.</p>
+</details>
+</aside>
+</main>
+<script type="module" src="./landmark-lab.js"></script>
+</body>
+</html>

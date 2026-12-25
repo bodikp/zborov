@@ -1,0 +1,68 @@
+# Zborov Photo Lab
+
+Use the same viewpoint to compare a photograph with the 2026 model. Start with [St Sophia from the road](http://127.0.0.1:4173/landmarks.html#R38), [the central aisle](http://127.0.0.1:4173/landmarks.html#R50) or [the manor entrance](http://127.0.0.1:4173/landmarks.html#S21).
+
+## Open the viewer
+
+With Node.js 22 or newer, run `npm ci`, `npm run build` and `npm run serve`. Select **Photo Lab** in the Asset Lab header or open the links above. The 3D view requires WebGL 2. The village viewer links directly to the study for the selected building.
+
+For a portable copy, run `npm run build:photo-lab`. Open `exports/photo-lab.html` in a WebGL browser. The model, plan, source register and cameras are embedded. The accompanying `exports/zborov-cameras.json` contains all placed cameras and their control points. Both builds request the selected reference from the credited site. Use **Load local photo** for offline review.
+
+## Coverage
+
+The [catalogue](landmarks-2026.md) contains 114 entries across the landmarks. This viewer covers the 103 associated with these two sites. They include alternate crops, construction photos, postcards, artwork and views of the former Rákóczi estate.
+
+| Site | Records | Fitted | Estimated | Unplaced | Matched points |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| St Sophia and estate context | 69 | 21 | 26 | 22 | 303 |
+| Šerédy manor | 34 | 9 | 10 | 15 | 160 |
+| Total | 103 | 30 | 36 | 37 | 463 |
+
+- **Fitted** means the camera has measured correspondences between features in the photograph and points in the model. R46–R59 cover the restored hall.
+- **Estimated** places the camera from the visible façades, room layout and framing. Check the bearing and lens before tracing details.
+- **Unplaced** keeps the catalogue record and a starting overview. An exhibit close-up, lost building or construction detail can lack enough surviving features for a reliable location. These records have no registered pin or exported camera until someone places them.
+
+These are reconstructed viewpoints in the village survey grid. The historical photographers’ exact positions and lens settings remain unknown. A long lens from further away can give nearly the same image as a shorter lens from closer to a wall.
+
+There are 96 direct image links. K13, K19, K22 and K25 use embedded images on postcard pages. A39, A80 and A88 point to pages in *Monument revue* 1/2014. The archive PDF was unavailable during review. Use **Original source** and **Load local photo** for these seven records or if a host blocks a request. Keep the caption and borders when reusing an existing fit. A different aspect ratio clears the active points. Check crops with the same proportions manually. No third-party photograph is distributed with the viewer.
+
+## Match a photograph
+
+1. Choose the landmark and a view in **View register**. **Browse cameras** shows the other placed views of that landmark in the current selection, keeping interiors and exteriors separate. Pick a marker to open it. Solid markers have control points. The orange dot is the active camera and the wedge shows its horizontal field of view.
+2. Compare **Side by side**, drag the divider in **Wipe**, or adjust the photo opacity in **Overlay**. Toggle **Closed doors** for a reference showing the entrances shut. The village keeps its walkable entrances open.
+3. Choose **Place** and click the north-up plan to move. Select **Aim** and click a target. Drag the rendering to turn and scroll to change the lens. Height is relative to the site datum. Use shift to move the horizon without tipping vertical edges. Adjust roll for a tilted photograph.
+4. Use **Points** to see orange observation circles and green projected crosses. Choose **Add point**, click an identifiable corner on the model, then click the same feature on the photo. Repeat for at least six widely spaced features. Include different depths and heights. Avoid movable chairs, tree branches and temporary scaffolding. **Undo point** removes the last pair.
+5. Choose **Fit camera**. This is a local adjustment from the current estimate. Check that the station makes sense on the plan and that corners you did not use also align. If they drift, check the crop, initial pose, landmark dimensions and point selection. Use **Reset view** to discard that view's edits and browser save.
+
+## How close is the fit?
+
+The readout averages the straight-line distance between each measured pixel and its projection and divides by image width. For example, 1% on a 1,000-pixel-wide image is an average displacement of 10 pixels. This measures the selected points used for fitting. It cannot establish a whole-image match or survey accuracy.
+
+| View | Features to inspect | Mean error by width |
+| --- | --- | ---: |
+| R38 | Tower eaves, left wall and roofline | 0.93% |
+| S21 | Tower, projecting entrance and gallery | 1.24% |
+| S22 | Rear windows, chimney and roof breaks | 1.47% |
+| R50 | Piers, seating and sanctuary windows | 1.69% |
+| R36 | Rear corner and tower above the scaffolding | 2.35% |
+| S23 | Door reveal, vestibule pier and stair | 2.69% |
+| R54 | Memorial surround and adjacent pier | 4.48% |
+| R52 | Sanctuary elevation | 4.90% |
+| R59 | Gallery looking down at stage and seating | 5.37% |
+
+R59 has the largest mean discrepancy, particularly at the seats and pier mouldings. In R54 the pier sits too close to the memorial in projection. The study isolates the shared building geometry on a simple ground plane. Lighting, plaster, roof tiles and the exhibition layout are interpretations. Trees, adjacent buildings, people, scaffolding and lost structures are absent. Use the village link to inspect the wider setting.
+
+## Keep and transfer edits
+
+- Changes stay in the tab until **Save in browser**. Storage is local to the browser and origin. **Export cameras** includes the current drafts, saved placements and untouched registered cameras. Keep an exported copy before switching devices.
+- **Import** accepts version 1 camera JSON. Changed placements become editable drafts. Save the ones to keep. Local photo files stay in the current tab and are excluded from exports and links.
+- **Copy camera link** on a served page encodes the source ID, pose and door state. The recipient needs access to the same build. Send camera JSON separately for custom control points. The standalone file uses export and import for sharing.
+
+## Maintain the register
+
+[landmark-register.mjs](../tools/landmark-register.mjs) joins the St Sophia and Šerédy tables in the catalogue to [landmark-views.json](../assets/scenes/landmark-views.json) by ID. Keep one row per record. Use a null pose for unplaced records. To promote an edited placement, copy its pose, aspect, width and points into the matching entry. Omit points for estimates. Keep the source date and credit in the catalogue.
+
+- Pose order is `[x, height, z, yaw, pitch, verticalFov, shift, roll]`. Horizontal position uses the building's local survey frame. Zero yaw looks toward negative Z and positive yaw turns toward positive X. Positive pitch looks up. Angles are degrees and shift is a fraction of image height.
+- Each control point is `[x, y, z, photoX, photoY]`. Image coordinates start at the top left at the registered width, with height equal to width divided by aspect. Use the full image bounds.
+- Exported `grid` gives EPSG 8353 easting, northing, relative height and clockwise bearing from grid north. The [world transform](../packages/world/SOURCES.md) uses `u = E + 255840` and `v = −1167770 − N`. The `camera` field contains a `zborov/1` shot for the [shared renderer](../packages/renderer/shot.js).
+- The [camera mathematics](../apps/asset-lab/landmark-camera.js) and [WebGL view](../apps/asset-lab/landmark-view.js) are tested against one another. Run `node --test tests/landmarks.test.js` after editing the register. Use `npm run check:world` after changing architecture.

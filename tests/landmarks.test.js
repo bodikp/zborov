@@ -1,0 +1,94 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {PerspectiveCamera,Vector3} from 'three';
+import {registerLandmarks,neighbourhood} from '../tools/landmark-register.mjs';
+import {place,cameraRecord} from '../apps/asset-lab/landmark-view.js';
+import {bearing,clamp,gridPoint,localPoint,project,refine,residuals} from '../apps/asset-lab/landmark-camera.js';
+import {at,grid} from '../packages/world/atlas.js';
+import {frames} from '../packages/world/heritage.js';
+
+const records=registerLandmarks();
+const mean=r=>residuals(r).reduce((sum,d)=>sum+Math.hypot(...d),0)/r.points.length/r.width;
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-6,a+' vs '+b);
+
+test('the register covers both catalogues, including items without a defensible position',()=>{
+  assert.equal(new Set(records.map(r=>r.id)).size,records.length);
+  assert.equal(records.filter(r=>r.site==='sophia').length,69);
+  assert.equal(records.filter(r=>r.site==='manor').length,34);
+  assert.equal(records.filter(r=>r.photo).length,96);
+  assert.ok(records.filter(r=>r.points).length>=30);
+  for(const r of records){
+    assert.ok(r.title && r.date && r.credit && r.aspect>0,r.id);
+    assert.equal(new URL(r.source).protocol,'https:');
+    if(!r.pose){assert.equal(r.points,undefined);continue}
+    assert.equal(r.pose.length,8);
+    r.pose.forEach((n,i)=>assert.equal(clamp(n,i),n,r.id));
+    if(r.points){
+      assert.ok(r.points.length>=6 && r.width>0,r.id);
+      for(const [x,y,z,u,v] of r.points){
+        assert.ok([x,y,z,u,v].every(Number.isFinite));
+        assert.ok(u>=0 && v>=0 && u<=r.width && v<=r.width/r.aspect,r.id);
+      }
+    }
+  }
+  const {buildings,roads}=neighbourhood();
+  assert.ok(buildings.length && roads.length);
+});
+
+test('map stations, bearings and registered pixels agree with the shared Three.js camera',()=>{
+  const camera=new PerspectiveCamera(40,1,.055,450);
+  for(const {site,pose,width,aspect,points=[]} of records.filter(r=>r.pose)){
+    const i=Number(site==='sophia');
+    const shot=place(camera,i,pose,aspect);
+    assert.equal(shot.pipeline,'zborov/1');
+    const [u,v]=grid(shot.eye[0],shot.eye[2]);
+    const [x,z]=localPoint(i,u,v);
+    near(x,pose[0]);near(z,pose[2]);
+    near(shot.eye[1],frames[i][2]+pose[1]);
+    const [a,b]=grid(shot.target[0],shot.target[2]);
+    near((Math.atan2(a-u,v-b)*180/Math.PI+360)%360,bearing(i,pose[3]));
+    for(const p of points){
+      const [X,Z]=at(...gridPoint(i,p[0],p[2]));
+      const ndc=new Vector3(X,frames[i][2]+p[1],Z).project(camera);
+      const [left,top]=project(pose,p,width,aspect);
+      near(left,(1+ndc.x)*width/2);
+      near(top,(1-ndc.y)*width/2/aspect);
+    }
+  }
+});
+
+test('landmark corners stay aligned, and local fitting improves a displaced camera',()=>{
+  for(const [id,max] of Object.entries({R38:.011,R36:.026,S21:.016,S22:.018,R50:.019})){
+    const r=records.find(r=>r.id===id);
+    assert.ok(mean(r)<max,id);
+    const shifted=structuredClone(r);
+    shifted.pose[3]+=4;
+    const pose=refine(shifted);
+    assert.ok(pose && mean({...r,pose})<mean(shifted),id);
+    assert.equal(refine({...r,points:r.points.slice(0,5)}),null);
+    const reverse=r.pose.slice();reverse[3]+=180;
+    assert.equal(refine({...r,pose:reverse}),null);
+  }
+});
+
+test('camera downloads preserve angle, survey coordinates, door state and measurements',()=>{
+  const cameras=records.filter(r=>r.pose);
+  assert.ok(cameras.length>=66);
+  for(const r of cameras){
+    const {id,pose,aspect,points=[],width=1000}=r;
+    const row={id,pose,aspect,width,points};
+    const view=cameraRecord(r,row,points.length?'Fitted':'Estimated');
+    const {grid:station,camera}=view;
+    const [u,v]=grid(camera.eye[0],camera.eye[2]);
+    assert.equal(station.epsg,8353);
+    assert.ok(Math.abs(station.east-(u-255840))<.00001);
+    assert.ok(Math.abs(station.north-(-1167770-v))<.00001);
+    assert.ok(Math.abs(station.bearing-bearing(Number(r.site==='sophia'),pose[3]))<.00001);
+    assert.equal(station.heightAboveSite,pose[1]);
+    assert.deepEqual([camera.fov,camera.shift,camera.roll],pose.slice(5));
+    assert.deepEqual(view.points,points);
+    assert.equal(cameraRecord(r,{...row,closed:!view.closed},'User').closed,!view.closed);
+    if(points.length)assert.ok(mean(r)<.055,id);
+  }
+  for(let n=46;n<=59;n++)assert.ok(cameras.find(r=>r.id==='R'+n).points.length>=6);
+});

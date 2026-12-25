@@ -1,0 +1,38 @@
+// Publish references and camera measurements only. The photo pixels never enter dist.
+import {readFileSync} from 'node:fs';
+const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
+export function registerLandmarks(){
+  const views=JSON.parse(read('assets/scenes/landmark-views.json'));
+  const records=[];
+  let site;
+  for(const line of read('docs/landmarks-2026.md').split('\n')){
+    if(line.startsWith('## ')){
+      site=line.startsWith('## St Sophia')?'sophia':line.startsWith('## Šerédy')?'manor':null;
+    }
+    if(!site||!line.includes('| image |'))continue;
+    const [,id,,date,source,credit]=line.split('|').map(s=>s.trim());
+    const links=Array.from(source.matchAll(/\]\((https:\/\/[^)]+)\)/g),m=>m[1]);
+    if(!views[id]||!links.length)throw Error('Missing view or source for '+id);
+    const photo=links.find(url=>url.startsWith('https://www.zborov.sk/evt_image.php?')||
+        url.startsWith('https://www.staremapy.sk/images/'))??null;
+    records.push({id,site,date,credit,source:links[0],photo,...views[id]});
+    delete views[id];
+  }
+  if(Object.keys(views).length)throw Error('Unlinked cameras '+Object.keys(views));
+  return records;
+}
+
+// Only nearby survey vectors, in the same north-up grid as the camera.
+export function neighbourhood(){
+  const audit=JSON.parse(read('packages/world/geo/release/audit.json'));
+  const nearby=([u,v])=>Math.abs(u)<220&&v>-145&&v<295;
+  const round=([u,v])=>[+u.toFixed(2),+v.toFixed(2)];
+  const buildings=Object.entries(audit.buildings)
+    .filter(([id,b])=>!['50952056','50952090'].includes(id)&&b.p.some(nearby))
+    .map(([,b])=>b.p.map(round));
+  const roads=audit.roads.flatMap(r=>r.W.flatMap((width,i)=>{
+    const a=r.p[i],b=r.p[i+1];
+    return nearby(a)||nearby(b)?[[round(a),round(b),+width.toFixed(2)]]:[];
+  }));
+  return {buildings,roads};
+}

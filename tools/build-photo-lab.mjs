@@ -1,0 +1,33 @@
+// Standalone review copy. Only the selected source photograph needs a network.
+import {build} from 'esbuild';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import {neighbourhood,registerLandmarks} from './landmark-register.mjs';
+import {cameraRecord} from '../apps/asset-lab/landmark-view.js';
+
+process.chdir(fileURLToPath(new URL('..',import.meta.url)));
+const records=registerLandmarks();
+const lab='https://zborov-lab.bodikp.chatgpt.site/';
+const app=await build({
+  entryPoints:['apps/asset-lab/landmark-lab.js'],bundle:true,minify:true,
+  format:'iife',write:false,target:'es2021',
+  define:{LANDMARK_PLAN:JSON.stringify(neighbourhood()),LANDMARK_RECORDS:JSON.stringify(records)}
+});
+const read=path=>readFile(path,'utf8');
+const css=(await read('apps/asset-lab/landmarks.css')).replace(/^@font-face.*$/gm,'');
+const js=app.outputFiles[0].text.replaceAll('./world/index.html#',lab+'world/index.html#')
+  .replaceAll('</script>', '<\\/script>');
+const license=await read('node_modules/three/LICENSE');
+const html=(await read('apps/asset-lab/landmarks.html'))
+  .replace(/<script type="importmap">.*<\/script>/,'')
+  .replace(/<link rel="stylesheet".*>/,()=>'<style>'+css+'</style>')
+  .replace('href="./index.html"','href="'+lab+'"')
+  .replace(/<script type="module".*<\/script>/,()=>'<script>/*\n'+license+'*/\n'+js+'</script>');
+const views=records.filter(r=>r.pose).map(r=>{
+  const {id,pose,aspect,width=1000,points=[]}=r;
+  return cameraRecord(r,{id,pose,aspect,width,points},r.points?'Fitted':'Estimated');
+});
+await mkdir('exports',{recursive:true});
+await writeFile('exports/photo-lab.html',html);
+await writeFile('exports/zborov-cameras.json',JSON.stringify({version:1,views},null,2)+'\n');
+console.log('Photo Lab in exports/photo-lab.html and',views.length,'views in exports/zborov-cameras.json');

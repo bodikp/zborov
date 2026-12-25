@@ -75,6 +75,7 @@
     "packages/world/joinery.js",
     "packages/world/journey.js",
     "packages/world/land.js",
+    "packages/world/landmarkFinish.js",
     "packages/world/life.js",
     "packages/world/lifeFine.js",
     "packages/world/lightzones.js",

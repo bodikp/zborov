@@ -1,13 +1,15 @@
+import {landmarkFinish} from './landmarkFinish.js'
 import {parish,edgePoint} from './precincts.js'
 import {shell,places} from './insideVillage.js'
 import {painter,tint} from './villageCraft.js'
 const {PI,sin,cos}=Math,half=PI/2
 export const frames=[[27,162,-148.22,-1.365],[1.15,.85,-147.17,1.65],[84.8,-330,-146.07,-1.35]]
 export function landmarks(maps,groups,solids,modern){
- let brush,B,R,Q,D,rot
+ let brush,B,R,Q,D,rot,finish
  function start(i){
   brush=painter(maps,groups[i],solids,['Šerédy manor','St Sophia','St Margaret'][i])
   brush.trace(["50952056","50952090","51103422"][i])
+  finish=modern&&i<2?landmarkFinish(maps,groups[i],i,frames[i],solids):null
   ;({block:B,roof:R,face:Q,round:D,turned:rot}=brush)
   const [x,z,h,a]=frames[i];brush.frame(x,z,a,h);if(modern)shell(brush,i)
  }
@@ -15,6 +17,7 @@ export function landmarks(maps,groups,solids,modern){
  function bay(x,y,z,w,h,a=0,arch=false,ped=false,door=false,grille=false){
    const {B,Q}=rot(x,z,a), foot=y-h/2, rad=arch?w/2:0, top=y+h/2-rad
    const stone=modern?0xe0ca99:0xcabc9e, inset=door?0x4d3021:grille?0x1e2929:window
+   if(finish&&!door)finish.window(x,y,z,w,h,a,arch,ped,grille)
    const rect=(m,c,u,t,v,W,H,d)=>B(m,c,u,t,v,W,H,d)
    if(modern&&!door){B("metal",lead,0,foot-.085,.16,w+.47,.058,.39);for(let s of [-1,1]){B("wall",lime,s*(w/2+.145),(foot+top)/2,.166,.043,top-foot,.066);B("wall",lime,s*(w/2+.088),top-.043,.14,.24,.12,.22)}if(arch)B("wall",lime,0,top+rad+.096,.17,.18,.28,.134)}
    rect(door?'oak':'glass',inset,0,(foot+top)/2,.031,w,top-foot,.055)
@@ -93,7 +96,7 @@ export function landmarks(maps,groups,solids,modern){
   R('metal',modern?0x9a492c:0x4a4948,x,y+.7,z,side?2.4:w+.5,side?w+.5:2.4,.54,side?2:.04,side?.04:2)
  }
  start(0)
- const stone=modern?0xf2dcc4:0xe9e0ce,roof=modern?0xf4b399:0x77756a,roofing=modern?'tile':'metal',e=modern?9.45:9.05,peak=modern?19.7:20.25
+ const stone=modern?0xe8e3d8:0xe9e0ce,roof=modern?0xa85432:0x77756a,roofing=modern?'tile':'metal',e=modern?9.45:9.05,peak=modern?19.7:20.25
  if(!modern)B('wall',stone,0,(e-.9)/2,0,18,e+.9,18,0,true,.58)
  B('wall',stone,-1.02,(e-.92)/2,10.66,6.24,e+.92,3.48,0,true,.64)
  const ht=modern?12.3:11.85
@@ -171,6 +174,7 @@ export function landmarks(maps,groups,solids,modern){
  for(let x of [-5.5,0,5.5])for(let y of [2.35,6.93])bay(x,y,-9,x===0?3:1.45,1.97,PI)
  for(let x of [4.42,7.32])for(let y of [2.46,6.92])bay(x,y,9,1.13,2.04)
  brush.finish()
+ finish?.apply()
  start(1)
  const facade=modern?0xfaf8ef:0xd4cbbb
  if(!modern)B('wall',facade,0,5.3,-2.88,15.8,12.04,21.04,0,true,.55)
@@ -180,15 +184,15 @@ export function landmarks(maps,groups,solids,modern){
  for(let j of [-1,1]){
    Q('metal',lead,[3.05*j,17.7,12.79],[3.05*j,17.7,7.11],[0,22.54,7.11],[0,22.54,12.79])
  }
- for(let y of [6.6,11.26,19.47])B('wall',band,0,y,12.76,6.1,.102,.15)
- R(modern?'tile':'slate',modern?0xfe8f78:0x686561,0,11.32,-2.8,16.76,22.76,9.38,.015,14.5,3.2)
+ for(let y of [6.6,11.26,19.47])B('wall',modern?0x807b68:band,0,y,12.76,6.1,.102,.15)
+ R(modern?'tile':'slate',modern?0xb72d1e:0x686561,0,11.32,-2.8,16.76,22.76,9.38,.015,14.5,3.2)
  for(let y of (modern?[11.21]:[6.6,11.21]))cornice(0,-2.88,y,15.8,21.04)
  for(let j of [-1,1]){
   let x=j*6.25
   B(modern?'wall':'worn',facade,x,modern?10.9:10.54,10.7,6.4,modern?23.5:23.48,6.4,0,true,.61)
-  for(let y of [6.6,11.32,20.08])cornice(x,10.7,y,6.4,6.4,modern?0xaf9d78:0x948468)
+  for(let y of [6.6,11.32,20.08])cornice(x,10.7,y,6.4,6.4,modern?0x746e59:0x948468)
   if(modern){
-   R('metal',lead,x,22.65,10.7,7.6,7.6,5.55)
+   R('metal',0x34534e,x,22.65,10.7,7.6,7.6,5.55)
    spire(x,10.7,28.2,1.45)
   }else{
    for(let i=0;i<18;i++){
@@ -225,7 +229,7 @@ export function landmarks(maps,groups,solids,modern){
   for(let i of [-1,1]){
    for(let j of [-1,1])B('wall',0xf6f0dc,6.25*i+j*2.94,10.11,13.975,.39,20.01,.19)
    for(let j=0;j<7;j++)B('wall',band,i*6.25-2.73+.91*j,22.21,13.984,.24,.65,.22)
-   for(let y of [6.61,11.24])B('wall',band,7.96*i,y,-2.88,.27,.19,21.47)
+   for(let y of [6.61,11.24])B('wall',0x807b68,7.96*i,y,-2.88,.27,.19,21.47)
   }
   B('plain',iron,-6.15,3.71,14.006,.128,3.05,.117)
   B('plain',iron,-6.15,4.42,14.006,1.21,.138,.117)
@@ -237,6 +241,9 @@ export function landmarks(maps,groups,solids,modern){
   B('stone',0x8e673b,4.3,2.76,18.4,1.25,5.67,1.27,0,true);D('stone',0xbd9567,4.3,18.4,5.57,.87,.32,.42,8)
  }
  brush.finish()
+ finish?.apply()
+ // The paired photo study requests only the two central landmarks.
+ if(!groups[2])return
  start(2)
  // The ironwork and brick piers define the road boundary. Leave a clear
  // opening on the mapped footpath, with each run stepped into the grade.

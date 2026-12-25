@@ -12,6 +12,8 @@
 
 ## Village and castle · Obec a hrad
 
+[2026 landmark image index and modelling notes](docs/landmarks-2026.md) · [Photo Lab guide and camera register](docs/photo-lab.md)
+
 The [Zborov world](packages/world) and [Asset Lab](apps/asset-lab) share the [renderer](packages/renderer). Run `npm ci`, `npm run build` and `npm run serve`. Follow the Zborov link to the 2026 village, 1955 reconstruction and Makovica Castle. Use **Review** to inspect aerial agreement on the plan.
 
 [Rendering guide, verification and next steps](docs/rendering.md) · [Geometry and terrain sources](packages/world/SOURCES.md)
@@ -46,6 +48,7 @@ npm run serve
 
 Open [the lab](http://127.0.0.1:4173/), [a cherry](http://127.0.0.1:4173/#cherry-medium-b/tree), [an oak leaf comparison](http://127.0.0.1:4173/#oak-medium/leaf/compare) or [the orchard](http://127.0.0.1:4173/#scenes/orchard/orbit). The static build includes Three.js, fonts, license files, the generated texture atlas and the reference photographs. External source links require internet access.
 
+- **[Photo Lab](http://127.0.0.1:4173/landmarks.html#R38)** compares St Sophia and Šerédy manor with photographs. Pick a camera on the plan, drag the wipe across the image or fit another angle using matching corners. These photographs load from the credited sites or a local file. Run `npm run build:photo-lab` for a standalone viewer and camera data.
 - **Assets** filters by Slovak, English, scientific or internal name. Search works without diacritics. Each tree has three sizes and three independently seeded growth forms. Rotate by dragging, zoom with the wheel or pinch, and pan with a right-drag or two fingers. Tap a leaf to inspect that instance. Use the bark, branch and foliage views to compare against photographs.
 - **Export GLB** saves the full source specimen, including the per-instance foliage transforms and colors even when the viewer simplifies it. Grass exports are static snapshots. Reference photos, wind shaders, light rigs and the macro lens stay in the browser.
 - **Scenes** opens the scale studies. Select Orbit, Walk or Fly. Drag to look in Walk and Fly, use WASD or the arrow keys to move, Shift for speed and Q / E for altitude. Touch controls provide a movement pad and flight buttons. Walking follows the terrain without object collision detection.
