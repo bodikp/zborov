@@ -318,11 +318,6 @@ export function benchmark(driver) {
     }
   }
   $('stopSuite').onclick = () => stop('Cancelled');
-  $('suite').onclick = () => {
-    if (running) return;
-    mode(false);
-    return run();
-  };
   $('otherSuite').onclick = () => {
     history.replaceState(null, '', replay ? '#benchmark' : '#lod');
     ready(!replay);

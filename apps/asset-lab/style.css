@@ -1292,9 +1292,6 @@ input {
   }
 }
 @media (max-width: 520px) {
-  .brand strong {
-    display: none;
-  }
   header {
     gap: 2px;
   }
@@ -1310,9 +1307,6 @@ input {
   }
 }
 @media (max-width: 350px) {
-  .brand {
-    display: none;
-  }
   nav button {
     padding: 0 5px;
   }
@@ -1334,7 +1328,3 @@ input {
     font-size: 10px;
   }
 }
-
-.brand .g8Link {color: var(--ink); font-weight: 700; font-size: 14px; padding: 7px 4px; text-underline-offset: 3px}
-@media(max-width: 520px) { .brand .g8Link { padding: 7px 2px } .brand img{display:none} }
-@media(max-width: 350px) { header .brand{display:flex;width:auto} }

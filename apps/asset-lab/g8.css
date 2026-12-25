@@ -139,3 +139,9 @@ footer{padding:16px 0 32px;color:var(--dim);font-size:.8rem;flex-wrap:wrap}
  .caption{gap:6px}
  #busy{bottom:5%;padding:6px 8px;font-size:.82rem}
 }
+
+@media(max-width:550px) {
+  header { flex-wrap:wrap; gap:8px }
+  header > div { width:100%; gap:8px; flex-wrap:wrap }
+  header .brand span { display:inline }
+}

@@ -2,70 +2,252 @@ import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {createRenderer} from '../../packages/renderer/runtime.js';
 import {applyView} from '../../packages/renderer/shot.js';
-import {presets,createScene} from './scene.js';
+import {createScene} from './scene.js';
 import {landmarks,lookup} from '../../assets/scenes/landmarks.js';
-import {plan} from './map.js';
+import {matches,subjects,photoLink,rememberVisit} from '../asset-lab/locations.js';
+import {agreement,colors,survey,plan} from './map.js';
 
 const el=id=>document.getElementById(id);
 async function read(file){
- const r=await fetch(file);
- if(!r.ok)throw Error(file);
- return r;
+  const r=await fetch(file);
+  if(!r.ok)throw Error(file);
+  return r;
 }
+const json=async file=>(await read(file+'.json')).json();
 async function world(context){
- const arrays=await Promise.all(['ground','valley','relief'].map(async k=>(await read(k+'.bin')).arrayBuffer()));
- const {scene,select}=createScene(arrays);
- const R=createRenderer(T,'survey',{canvas:el('scene'),context});
- const camera=new T.PerspectiveCamera(46,1,.22,18000),controls=new OrbitControls(camera,R.domElement);
- controls.maxPolarAngle=1.49;controls.minDistance=3;controls.maxDistance=4700;
- function draw(){if(!R.domElement.hidden)R.render(scene,camera)}
- function resize(){
-   R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.setSize(innerWidth,innerHeight,false);
-   camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();draw();
- }
- controls.addEventListener('change',draw);
- return {resize,zoom(k){camera.position.sub(controls.target).divideScalar(k).add(controls.target);controls.update()},
-  show(i){
-   const year=presets[i][4],view=select(i,innerWidth/innerHeight);
-   controls.target.fromArray(view.target);
-   applyView(camera,view,innerWidth,innerHeight);
-   controls.update();resize();
-   el('status').textContent=landmarks[i].kind==='demo'?'Lab example · Fictional placement · Visual only':(year===2026?'Geometry study':'Historical reconstruction')+' · Drag to orbit · Pinch to zoom';
-  }};
-}
-async function start(){
- const data=await (await read('audit.json')).json();
- const map=plan(el('plan'),data,el('status')),toggle=el('switch'),flags=el('flags');
- let view,flat=true,index=0,flag=false;
- const buttons=landmarks.map(({label,id},i)=>{
-   const b=document.createElement('button');
-   b.textContent=label;b.dataset.preset=id;el('views').append(b);
-   b.onclick=()=>{if(i>2){flat=false;flag=false}show(i);history.replaceState(null,'','#'+id)};
-   return b;
- });
- function show(i){
-  if(flat&&i>2)i=0;
-  index=i;
-  el('plan').hidden=!flat;el('scene').hidden=flat;
-  toggle.textContent=flat?'3D':'Plan';flags.setAttribute('aria-pressed',String(flag));
-  for(const [j,b] of buttons.entries()){
-   b.hidden=!view&&j>2;b.setAttribute('aria-pressed',String(i===j));
+  const arrays=await Promise.all(['ground','valley','relief'].map(async k=>(await read(k+'.bin')).arrayBuffer()));
+  const {scene,select}=createScene(arrays);
+  const canvas=el('scene'),R=createRenderer(T,'survey',{canvas,context});
+  const camera=new T.PerspectiveCamera(46,1,.22,18000),controls=new OrbitControls(camera,canvas);
+  controls.maxPolarAngle=1.49;controls.minDistance=3;controls.maxDistance=4700;
+  function draw(){if(!canvas.hidden)R.render(scene,camera)}
+  function resize(){
+    const {clientWidth:w,clientHeight:h}=canvas;
+    if(!w||!h)return;
+    R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.setSize(w,h,false);
+    camera.aspect=w/h;camera.updateProjectionMatrix();draw();
   }
-  const [title,x,z,w]=presets[i];el('name').textContent=title;
-  el('photos').href='../landmarks.html#'+(landmarks[i].id==='manor'?'S21':'R38');
-  if(flat)map.focus(x,z,w,flag);else view.show(i);
- }
+  controls.addEventListener('change',draw);
+  return {resize,zoom(k){camera.position.sub(controls.target).divideScalar(k).add(controls.target);controls.update()},
+    pose:()=>({eye:camera.position.toArray(),target:controls.target.toArray()}),
+    show(i,feature,pose){
+      const {clientWidth:w,clientHeight:h}=canvas,view=select(i,w/h,feature);
+      applyView(camera,view,w,h);
+      controls.target.fromArray(pose?.target||view.target);
+      if(pose)camera.position.fromArray(pose.eye);
+      controls.update();resize();
+    }};
+}
 
- toggle.onclick=()=>{flag=false;flat=!flat;show(index)};
- flags.onclick=()=>{flat=true;flag=!flag;show(index)};
- for(const [id,f]of [['less',1/1.5],['more',1.5]])el(id).onclick=()=>(flat?map:view).zoom(f);
- window.onresize=()=>flat?map.draw():view.resize();
- show(0);
- const context=el('scene').getContext('webgl2',{antialias:true});
- if(!context){el('name').textContent='2026 plan · WebGL 2 unavailable';return}
- try{view=await world(context);toggle.hidden=false;flat=false;
- const route=()=>{const n=lookup(location.hash.slice(1));flat=false;show(n<0?1:n);buttons[index].scrollIntoView({inline:'nearest',block:'nearest'})};
- window.addEventListener('hashchange',route);route()}
- catch(error){console.error(error);flat=true;view=null;toggle.hidden=true;show(0);el('name').textContent='Zborov · Plan view'}
+async function start(){
+  const [data,addresses,cameras,atlas]=await Promise.all([
+    json('audit'),json('addresses'),json('cameras'),json('g7').catch(()=>null),
+  ]);
+  const index=survey(data,addresses), query=el('query'), list=el('views'), select=el('stations');
+  const features=new Map(index.features.map(f=>[f.type.toLowerCase()+'-'+f.id,f]));
+  const byBuilding=new Map(Object.entries(subjects).map(([id,s])=>[s.building,id]));
+  const coverage=new Set(atlas?.entries.map(r=>r.id));
+  const map=plan(el('plan'),data,null,f=>chooseFeature(f,false),index);
+  const sceneTab=new URLSearchParams(location.search).has('scene');
+  const context=el('scene').getContext('webgl2',{antialias:true});
+  let mode='plan',preset=landmarks[0],selected,station,view,pending,failed=!context,serial=0;
+  const key=()=>preset?.id || selected.type.toLowerCase()+'-'+selected.id;
+  const active3D=()=>mode==='3d';
+  const name=p=>subjects[p.id]?.name || ({'castle-1680':'Castle · 1680','village-1955':'Village · 1955'}[p.id]||p.label);
+  const cameraFor=(id,site)=>cameras.find(c=>c.id===id&&c.site===site);
+  const address=f=>f.address||f.type+' '+f.id;
+
+  for(const i of [2,1,0]){
+    const label=document.createElement('span');
+    label.style.setProperty('--tone',colors[i]);
+    label.textContent=index.counts[i]+' '+agreement[i].toLowerCase();
+    el('legend').append(label);
+  }
+  function drawer(open){
+    el('survey').classList.toggle('open',open);
+    el('places').setAttribute('aria-expanded',String(open));
+    if(open)query.focus();
+  }
+  el('places').onclick=()=>drawer(true);
+  el('closePlaces').onclick=()=>drawer(false);
+  document.addEventListener('keydown',event=>{if(event.key==='Escape')drawer(false)});
+  function renderList(){
+    const q=query.value.trim();
+    list.replaceChildren();
+    let group;
+    function row(category,title,detail,id,action){
+      if(category!==group){
+        const h=document.createElement('h3');h.textContent=group=category;list.append(h);
+      }
+      const b=document.createElement('button'),caption=document.createElement('small');
+      b.dataset.preset=id;b.textContent=title;caption.textContent=detail;b.append(caption);
+      b.onclick=()=>{drawer(false);action()};
+      list.append(b);
+    }
+    for(const group of ['Landmarks','Village','Other periods & studies']){
+      for(const p of landmarks){
+        const subject=subjects[p.id];
+        const type=subject?'Landmarks':p.year!==2026||p.kind==='demo'?'Other periods & studies':'Village';
+        if(type!==group||!matches([name(p),p.title,p.id,p.year,subject?.building].join(' '),q))continue;
+        const only3d=p.year!==2026||p.kind!=='village';
+        row(type,name(p),p.kind==='demo'?'Fictional · 3D':p.title+(only3d?' · 3D':''),p.id,
+          ()=>choose(p,only3d?'3d':mode));
+      }
+    }
+    if(q){
+      for(const c of cameras)if(matches(c.id+' '+c.kind,q))
+        row('Photo Lab',c.id+' · '+subjects[c.site].name,c.kind,c.id,()=>choose(landmarks[lookup(c.site)],'plan',c.id));
+      for(const [id,f] of features)if(matches([f.address,f.type,f.id,coverage.has(f.id)?'G7 Street Atlas':''].join(' '),q))
+        row('Survey',address(f),f.address?f.type+' · '+f.id:agreement[f.record.v[0]],id,()=>chooseFeature(f,true));
+    }
+    if(!list.children.length)list.textContent='No matching locations or features.';
+    highlight();
+  }
+  function highlight(){
+    for(const b of list.querySelectorAll('button'))
+      b.setAttribute('aria-pressed',String(b.dataset.preset===key() || b.dataset.preset===station?.id));
+  }
+  query.oninput=renderList;
+  query.onkeydown=e=>{if(e.key==='Enter')list.querySelector('button')?.click()};
+
+  function choose(p,next,cameraId,restore){
+    preset=p;
+    const subject=subjects[p.id];
+    selected=subject?features.get('building-'+subject.building):null;
+    station=cameraFor(cameraId||subject?.camera,p.id);
+    show(next,restore);
+  }
+  function chooseFeature(f,recenter){
+    const site=f.type==='Building' && byBuilding.get(f.id);
+    preset=site?landmarks[lookup(site)]:null;
+    selected=f;
+    station=site?cameraFor(subjects[site].camera,site):null;
+    show(active3D()?'3d':mode,recenter?null:{extent:map.extent()});
+  }
+  function describe(){
+    const id=preset?.id, year=preset?.year||2026, site=subjects[id];
+    const subject=site?.camera, from=sceneTab?'scenes':'map';
+    el('context').textContent=(selected?selected.type+' '+selected.id:'Zborov')+' · '+year;
+    el('place').textContent=preset?name(preset):address(selected);
+    const note=[];
+    if(selected){
+      if(preset && selected.address)note.push(selected.address);
+      if(!preset&&!selected.address)note.push('No recorded address');
+      note.push(agreement[selected.record.v[0]]+' · 2025 aerial edge agreement');
+    }else if(preset.kind==='demo')note.push('Fictional placement · Integration study');
+    else if(year!==2026)note.push(preset.title+' · Historical reconstruction');
+    else note.push(preset.title+' · Geometry study');
+    el('evidence').textContent=note.join(' · ');
+    document.title=el('place').textContent+' · '+year+' · Zborov Lab';
+    const link=el('study');
+    link.hidden=false;
+    if(subject){
+      link.textContent='Isolated asset';link.href='../#landmarks/'+id+'/orbit';
+    }else if(selected?.type==='Building' && coverage.has(selected.id)){
+      link.textContent='Street Atlas';link.href='../g7.html#map/'+selected.id;
+    }else if(selected?.type==='Building' && /^Duklianska (2[6-9]|30)$/.test(selected.address)){
+      link.textContent='Sidewalk study';link.href='../g8.html#view='+selected.address.split(' ')[1]+'&mode=cluster';
+    }else if(!selected&&year===2026&&preset.kind==='village'){
+      link.textContent='Street Atlas';link.href='../g7.html#map';
+    }else link.hidden=true;
+    select.hidden=el('photos').hidden=!station;
+    if(station){
+      select.replaceChildren(...cameras.filter(c=>c.site===id).map(c=>new Option(c.id+' · '+c.kind,c.id)));
+      select.value=station.id;
+      el('photos').href='../'+photoLink(id,from,station.id);
+    }
+    highlight();
+  }
+  function focus(){
+    const review=mode==='review';
+    if(station){
+      const [u,v]=station.point;
+      const dx=u-selected.x,dy=v-selected.y;
+      map.focus(selected.x+dx/2,selected.y+dy/2,Math.max(75,Math.abs(dx)+65,Math.abs(dy)+65),review);
+    }else{
+      const {x,y,span}=selected||{x:preset.u,y:preset.v,span:preset.span};
+      map.focus(x,y,span,review);
+    }
+  }
+  async function show(next,restore){
+    const token=++serial;
+    const needs3D=preset && (preset.kind!=='village'||preset.year!==2026);
+    const fallback=failed && next==='3d';
+    const requested=preset;
+    if(fallback)next='plan';
+    if(next!=='3d'&&needs3D){
+      // Historic and fictional presets do not have a 2026 evidence layer.
+      preset=landmarks[0];selected=station=null;
+    }
+    mode=next;
+    el('scene').hidden=!active3D();el('plan').hidden=active3D();
+    for(const [id,value] of [['flat','plan'],['switch','3d'],['flags','review']])
+      el(id).setAttribute('aria-pressed',String(value===mode));
+    el('switch').disabled=failed;
+    el('unavailable').hidden=!failed;
+    el('unavailable').textContent=fallback&&needs3D
+      ? name(requested)+' needs WebGL 2. Showing the 2026 village plan.'
+      : '3D requires WebGL 2';
+    el('legend').hidden=mode!=='review';
+    el('mapHint').textContent=active3D()?'Drag to orbit · Pinch to zoom':'North up · Select a feature';
+    el('mapProgress').hidden=true;
+    describe();
+    const hash='#'+mode+'/'+key()+(station?'/'+station.id:'');
+    history.replaceState(null,'',fallback && needs3D?'#3d/'+requested.id:hash);
+    if(!active3D()){
+      el('status').textContent=mode==='review'?'2026 geometry · 2025 aerial edges':index.summary;
+      map.mark(selected,station);
+      if(restore?.extent)map.restore(restore.extent,mode==='review');else focus();
+      return;
+    }
+    el('status').textContent='3D · '+(preset?.title||address(selected))+' · '+(preset?.year||2026);
+    try{
+      if(!view){
+        el('mapProgress').textContent='Building village…';el('mapProgress').hidden=false;
+        pending??=world(context);
+        view=await pending;
+      }
+      if(token!==serial)return;
+      el('mapProgress').hidden=true;
+      view.show(preset?lookup(preset.id):0,preset?null:selected,restore?.pose);
+    }catch(error){
+      failed=true;
+      console.error(error);
+      if(token===serial)show('3d');
+    }
+  }
+
+  select.onchange=()=>choose(preset,mode,select.value,active3D()?{pose:view?.pose()}:null);
+  el('flat').onclick=()=>show('plan',active3D()?null:{extent:map.extent()});
+  el('switch').onclick=()=>show('3d');
+  el('flags').onclick=()=>show(mode==='review'?'plan':'review',active3D()?null:{extent:map.extent()});
+  for(const [id,f]of [['less',1/1.5],['more',1.5]])el(id).onclick=()=>(active3D()?view:map)?.zoom(f);
+  el('recenter').onclick=()=>show(mode);
+  new ResizeObserver(()=>active3D()?view?.resize():map.draw()).observe(el('surface'));
+  if(sceneTab){
+    el('scenes').setAttribute('aria-current','page');
+    el('map').removeAttribute('aria-current');
+    el('railTitle').textContent='Village scenes';
+  }
+  rememberVisit(()=>({query:query.value,scroll:list.scrollTop,extent:map.extent(),pose:active3D()?view?.pose():null}));
+  function route(){
+    const saved=history.state?.lab;
+    const [first,id,camera]=location.hash.slice(1).split('/');
+    const explicit=['plan','review','3d'].includes(first);
+    const planLink=!first||new URLSearchParams(location.search).has('plan');
+    const next=explicit?first:planLink?'plan':'3d';
+    query.value=saved?.query||'';
+    if(explicit && features.has(id)){
+      preset=null;selected=features.get(id);station=null;
+      show(next,saved);
+    }else{
+      const i=lookup(explicit?id:first);
+      choose(landmarks[i<0?0:i],next,camera,saved);
+    }
+    renderList();
+    list.scrollTop=saved?.scroll||0;
+  }
+  window.addEventListener('hashchange',route);
+  route();
 }
 start().catch(e=>{el('status').textContent='Could not load the geometry. Reload to try again.';console.error(e)});

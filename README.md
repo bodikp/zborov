@@ -8,15 +8,28 @@
 
 [Build both sites and review the module boundaries](docs/architecture.md)
 
-[Open the public Asset Lab](https://zborov-lab.bodikp.chatgpt.site/) to inspect procedural 3D assets, compare them with photographs and explore outdoor scenes. Assets and Scenes share one browser application, camera system and performance panel.
+[Open the public Asset Lab](https://zborov-lab.bodikp.chatgpt.site/) to inspect procedural 3D assets, compare them with photographs and explore outdoor scenes. Use the four tabs to find the following studies.
+
+| Tab | What to open |
+| --- | --- |
+| Assets | [Landmarks](https://zborov-lab.bodikp.chatgpt.site/#landmarks/sophia/orbit), houses, objects, vegetation, ground and materials. Search by English or Slovak name. Use the filters for camera registrations, photo references and baked lighting. |
+| Scenes | [Village locations](https://zborov-lab.bodikp.chatgpt.site/world/?scene#sophia), castle, streets, construction bays, farmsteads, landscapes and integration tests. Search for Street Atlas (G7), Duklianska 26–30 (G8) or SNP walk. |
+| Map | [North-up plan](https://zborov-lab.bodikp.chatgpt.site/world/), 3D and [Review](https://zborov-lab.bodikp.chatgpt.site/world/#review/sophia/R38). Search by location, survey feature ID, street address or registered camera. The plan and review work without WebGL 2. |
+| Benchmarks | [Choose a test](https://zborov-lab.bodikp.chatgpt.site/#benchmarks). Device baseline, orchard detail and canopy walk have dedicated plans. The current-view test uses Live stats. The street entries lead to their original tools. |
+
+Open St Sophia or Šerédy manor in Assets, Scenes or Map and choose **Photo Lab**. The inspected model is isolated in Assets and surrounded by the village in Scenes. The links share one camera register. **Back** returns to the previous selection, filters and viewpoint. A camera on the plan shows the registered station. The dashed line connects it to the subject. The on-screen register includes photographs that still need placement.
 
 ## Village and castle · Obec a hrad
 
 [2026 landmark image index and modelling notes](docs/landmarks-2026.md) · [Photo Lab guide and camera register](docs/photo-lab.md)
 
-The [Zborov world](packages/world) and [Asset Lab](apps/asset-lab) share the [renderer](packages/renderer). Run `npm ci`, `npm run build` and `npm run serve`. Follow the Zborov link to the 2026 village, 1955 reconstruction and Makovica Castle. Use **Review** to inspect aerial agreement on the plan.
+The [Zborov world](packages/world) and [Asset Lab](apps/asset-lab) share the [renderer](packages/renderer). Run `npm ci`, `npm run build` and `npm run serve`. Open **Map** for the 2026 plan. In **Scenes**, choose the 1955 village reconstruction or Makovica Castle in 1680 or 2026. The 1910 and 1950 farmsteads are illustrative compositions. **Open Zborov** goes to the separate visitor site.
 
 [Rendering guide, verification and next steps](docs/rendering.md) · [Geometry and terrain sources](packages/world/SOURCES.md)
+
+**Review** shows edge agreement between surveyed 2026 features and the 2025 aerial imagery. The legend is calculated from the audit. An edge score applies only to a footprint or road section. It cannot establish building use, historical appearance or accuracy of a camera fit. Select a feature to see its source ID and available links. The same road way can appear as several sections. Suffixes such as `-2` distinguish these in the Lab.
+
+Legacy `/world/#sophia`, `/world/#castle-1680` and numeric presets still open 3D when supported. New links can also record the view and selection, for example `/world/#plan/building-51103392` or `/world/#review/sophia/R38`. Keep the URL fragments on shared copies.
 
 Model obce obsahuje 1 718 budov, 244 úsekov ciest a 13 mostov či lávok. Na leteckých snímkach z roku 2025 zostáva neistá poloha 383 objektov. Na mape ich zvýrazní tlačidlo **Review**.
 
@@ -63,7 +76,7 @@ Open [the lab](http://127.0.0.1:4173/), [a cherry](http://127.0.0.1:4173/#cherry
 
 ## Compare devices
 
-[Open the benchmark](https://zborov-lab.bodikp.chatgpt.site/#benchmark) and tap **Run benchmark**, or press **Benchmark** in the lab header for an immediate run. Leave the tab visible and keep the device in one orientation. The test usually takes 35–60 seconds. A hidden tab, a resize or Stop ends the run and preserves any complete passes.
+[Open the benchmark](https://zborov-lab.bodikp.chatgpt.site/#benchmark) or choose **Benchmarks → Device baseline** in the Lab header. Tap **Run benchmark** to start. Leave the tab visible and keep the device in one orientation. The test usually takes 35–60 seconds. A hidden tab, a resize or Stop ends the run and preserves any complete passes.
 
 The first six passes use 1280 × 720 on WebGL 2. They cover the medium oak, a cherry leaf, a meadow in wind, an orchard, a forest and the 50,000-tree valley. The last pass repeats the valley motion in the full viewer with the current aspect ratio and normal pixel budget. The CPU preview uses 640 × 360 for its first six passes and is labeled separately. It cannot be compared directly with WebGL 2.
 

@@ -76,3 +76,7 @@ summary{cursor:pointer;color:var(--ink);padding:5px 0}
 @media(max-width:540px){.toolbar>label:last-child{margin-left:0}header span{display:none}}
 
 #shareText{width:100%;font-size:12px;padding:6px;margin:5px 0;border:1px solid var(--rule)}
+
+header { flex-wrap:wrap }
+#back { font-weight:600; color:#24583e }
+@media(max-width:650px) { header { gap:8px 12px } #back { order:2 } }

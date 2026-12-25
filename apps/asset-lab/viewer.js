@@ -1,3 +1,5 @@
+import {library, monuments, benchmarkPicker} from './catalogue.js';
+import {photoLink, rememberVisit} from './locations.js';
 import comparisons from './material-photos.js';
 import { farmStudies, farmViews, bays, bayView } from './assets/scenes/farm-plots.js';
 import {createRenderer,studioLights} from './renderer/runtime.js';
@@ -154,6 +156,7 @@ const registry = [
   },
   ...collections,
   materials,
+  monuments,
   {
     id: 'scenes',
     label: 'Scenes',
@@ -172,13 +175,8 @@ const isWorld = () => section?.id === 'scenes',
 const plot = () => isWorld() && supportsCanopy(entry.id) && (!suite.running || !!suite.phase?.mode);
 const isMaterial = () => section === materials;
 const hasPhoto = () => isTree() || isMaterial() || entry.study;
-const isCraft = () => collections.includes(section);
+const isCraft = () => collections.includes(section) || section === monuments;
 const specimenNow = () => specimen(entry.id, size, variant);
-const toKey = (s) =>
-  s
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
 const label = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const specific = (name, keys, cb) =>
   segments(
@@ -191,46 +189,17 @@ const extent = (s) =>
   s.width === 2000
     ? '2 × 2 km'
     : Math.max(s.width, s.length) + ' × ' + Math.min(s.width, s.length) + ' m';
-function renderList() {
-  const q = toKey($('search').value.trim()),
-    list = $('list');
-  list.replaceChildren();
-  const visible = section.entries.filter((e) =>
-    toKey([e.sk, e.en, e.latin, e.id, ...(e.sources || []), ...(e.when || [])].join(' ')).includes(q),
-  );
-  for (const item of visible) {
-    const b = document.createElement('button');
-    b.setAttribute('aria-pressed', String(item === entry));
-    const thumb =
-      '<img class="' +
-      (isWorld() ? 'landscape' : 'specimen') +
-      '" src="./' +
-      (isTree() ? '' : section.id + '-') +
-      item.id +
-      '.png" alt="">';
-    b.innerHTML =
-      thumb +
-      '<span><b lang="sk">' +
-      item.sk +
-      '</b><small>' +
-      item.en +
-      (isWorld() && !item.street ? ' · ' + fmt(item.count) : '') +
-      '</small></span>';
-    b.onclick = () =>
-      select(section.id, item.id, isWorld() ? (supportsCanopy(item.id) ? 'walk' : 'orbit') : view);
-    list.append(b);
+const catalogue = library(registry, (type,id) => {
+  const next = type === 'scenes' ? (supportsCanopy(id) ? 'walk' : 'orbit') : section.id === type ? view : null;
+  const query = $('search').value;
+  select(type, id, next);
+  if (query) {
+    $('search').value = query;
+    renderList();
   }
-  if (!visible.length) list.textContent = 'No matching ' + section.label.toLowerCase() + '.';
-  $('inventory').textContent = isMaterial() ? section.entries.length + ' materials · metric scale' : isCraft()
-    ? section.entries.length + ' ' + section.label.toLowerCase() + ' · 3 forms each'
-    : isWorld()
-    ? section.entries.length + ' scenes · 5 to 50,000 trees'
-    : isTree()
-      ? trees.length + ' trees · 3 sizes · 3 forms'
-      : section.entries.length +
-        ' ' +
-        (section.id === 'grasses' ? 'species' : 'ground covers') +
-        ' · adjustable density';
+});
+function renderList() {
+  catalogue.draw(section,entry);
 }
 function plotSettings() {
   $('canopyOptions').hidden = !plot();
@@ -284,6 +253,14 @@ function updateUI(switching) {
   const env = isWorld(),
     tree = isTree();
   stage.classList.toggle('craft', isCraft());
+  const landmark = section === monuments;
+  stage.classList.toggle('landmark', landmark);
+  $('landmarkPhotos').hidden = $('landmarkSettings').hidden = !landmark;
+  if (landmark) {
+    $('landmarkPhotos').href = './' + photoLink(entry.id,'assets');
+    $('assetMap').href = './world/?plan#'+entry.id;
+    $('assetScene').href = './world/?scene#'+entry.id;
+  }
   stage.classList.toggle('materials', isMaterial());
   const action = isMaterial() ? 'Export maps' : 'Export GLB';
   $('download').setAttribute('aria-label', action);
@@ -293,18 +270,15 @@ function updateUI(switching) {
   $('assets').setAttribute('aria-pressed', String(!env));
   $('scenes').setAttribute('aria-pressed', String(env));
   $('libTitle').textContent = env ? 'Scene library' : 'Asset library';
-  $('search').placeholder = env ? 'Find a scene' : 'Find an asset';
+  $('search').placeholder = 'Search assets & scenes';
   $('categories').hidden = env;
   press('categories', section.id);
-  if (switching) {
-    $('search').value = '';
-    $('list').scrollTop = 0;
-  }
+  if (switching) catalogue.reset(env);
   renderList();
-  if (!narrow.matches)
+  if (!narrow.matches && !env)
     $('list').querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest' });
   $('treeSettings').hidden = !tree;
-  $('craftSettings').hidden = !isCraft();
+  $('craftSettings').hidden = !isCraft() || landmark;
   $('groundSettings').hidden = tree || isCraft() || isMaterial();
   $('materialSettings').hidden = !isMaterial();
   if (isMaterial()) materialControls(entry, view, () => {
@@ -343,7 +317,7 @@ function updateUI(switching) {
   $('download').hidden = env;
   $('reference').hidden = $('photoToggle').hidden = !hasPhoto();
   $('overview').hidden = !env;
-  $('settingTitle').textContent = isMaterial() ? 'Material' : isCraft() ? 'Study' : env ? 'Environment' : tree ? 'Specimen' : 'Vegetation';
+  $('settingTitle').textContent = landmark ? 'Landmark' : isMaterial() ? 'Material' : isCraft() ? 'Study' : env ? 'Environment' : tree ? 'Specimen' : 'Vegetation';
   $('eyebrow').textContent =
     section.type +
     '   /   ' +
@@ -408,7 +382,7 @@ function hideMetrics() {
   $('metrics').hidden = true;
 }
 function updateLink() {
-  if (suite.running || suite.linked) return;
+  if (suite.running || suite.linked || $('testPicker').open) return;
   const id = isTree() ? specimenNow().id : section.id + '/' + entry.id;
   history.replaceState(
     null,
@@ -433,7 +407,9 @@ function compare(show) {
   updateLink();
 }
 function facts() {
-  if (model) {
+  if (section === monuments && craft) {
+    pairs('facts', [['Building',entry.building],['Photo Lab',entry.camera],['Renderer',renderer.cpu?'Software':'WebGL 2']]);
+  } else if (model) {
     const { count, height, triangles, fruitCount } = model.tree.root.userData;
     const rows = [
       ['Height', height.toFixed(2) + ' m'],
@@ -537,6 +513,10 @@ async function select(type, id, next, keep = false, pose = null) {
       if (pending !== token) { nextPatch.dispose(); return }
       patch = nextPatch;
       scene.add(patch.root);
+    } else if (section === monuments) {
+      const {landmarkAsset} = await import('./landmark-asset.js');
+      if (pending !== token) return;
+      craft = landmarkAsset({entry,scene,camera,nav,renderer});
     } else if (isCraft()) {
       craft = workshop({
         entry, scene, camera, nav, renderer, sun, state, select, setView,
@@ -723,7 +703,7 @@ function resize(reframe = true) {
     !comparing &&
     (!collapsed || !$('metrics').hidden) &&
     (!world || world.layout.plot || entry.study);
-  const horizontal = left && !isCraft() && !isMaterial() ? Math.min(124, w * 0.14) : 0;
+  const horizontal = left && !stage.classList.contains('free') && !isCraft() && !isMaterial() ? Math.min(124, w * 0.14) : 0;
   const vertical =
     world || immersive || isCraft() || isMaterial()
       ? 0
@@ -783,7 +763,7 @@ function frameCamera() {
     !narrow.matches &&
     !comparing &&
     !app.classList.contains('immersive') &&
-    (!collapsed || !$('metrics').hidden);
+    (!collapsed || !$('metrics').hidden) && !stage.classList.contains('free');
   camera.fov = world ? (entry.street ? (camera.aspect < .85 ? 76 : 60) : view === 'orbit' ? 51 : 64) : 32;
   const fy = 0.5 / Math.tan(T.MathUtils.degToRad(camera.fov * 0.5));
   const portrait = camera.aspect < 0.9;
@@ -1028,14 +1008,14 @@ async function download() {
   }
 }
 
-$('search').oninput = renderList;
+$('catalogFilter').onchange = $('search').oninput = () => {renderList(); $('list').scrollTop = 0};
 $('scenes').onclick = () => {
   if (!isWorld()) select('scenes', lastScene, supportsCanopy(lastScene) ? 'walk' : 'orbit');
-  else if (narrow.matches) $('browse').click();
+  if (narrow.matches) $('browse').click();
 };
 $('assets').onclick = () => {
   if (isWorld()) select(...lastAsset);
-  else if (narrow.matches) $('browse').click();
+  if (narrow.matches) $('browse').click();
 };
 segments(
   'categories',
@@ -1043,6 +1023,7 @@ segments(
   'trees',
   (type) => {
     if (section.id !== type) select(type, category(type).entries[0].id, null, true);
+    else {catalogue.reset(false); renderList()}
   },
 );
 specific('sizes', sizes, (k) => {
@@ -1196,7 +1177,7 @@ $('reset').onclick = () => {
   setView(isMaterial() ? view : section.views[0][0]);
 };
 document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape' || app.classList.contains('immersive')) return;
+  if (e.key !== 'Escape' || app.classList.contains('immersive') || document.querySelector('dialog[open]')) return;
   if (comparing) compare(false);
   else {
     hideMetrics();
@@ -1344,7 +1325,24 @@ const suite = benchmark({
   },
 });
 $('compareWalk').onclick = () => suite.ready('canopy');
-function route() {
+const pickBenchmark = benchmarkPicker(suite.ready, updateLink);
+rememberVisit(() => ({
+  hash:location.hash, query:$('search').value, filter:$('catalogFilter').value,
+  scroll:$('list').scrollTop, collapsed,
+  eye:camera.position.toArray(), target:orbit.target.toArray(), rotation:camera.quaternion.toArray(),
+}));
+async function route() {
+  const saved = history.state?.lab;
+  if (location.hash === '#benchmarks') {
+    if (!section) select('trees','oak','tree');
+    pickBenchmark();
+    return;
+  }
+  if (location.hash === '#scenes') {
+    select('scenes',lastScene,'walk');
+    if(narrow.matches)$('browse').click();
+    return;
+  }
   const [id, a, b, ...recipe] = location.hash.slice(1).split('/');
   if (id === 'materials' || id === 'scenes') {
     comparing = recipe.at(-1) === 'compare';
@@ -1362,13 +1360,28 @@ function route() {
     size = spec.size;
     variant = spec.variant;
     comparing = b === 'compare';
-    select('trees', spec.kind, a);
+    await select('trees', spec.kind, a);
   } else if (category(id) && b?.startsWith('cycles-')) {
     select(id, a).then(() => {
-      if (entry.id === a && craft?.root) craft.showPlate(b.slice(7));
+      if (entry.id === a && craft?.root) craft.showPlate?.(b.slice(7));
     });
-  } else if (category(id)) select(id, a, b);
-  else select('trees', 'oak', 'tree');
+  } else if (category(id)) await select(id, a, b);
+  else await select('trees', 'oak', 'tree');
+  if (saved?.hash===location.hash && !loading) {
+    collapsed=saved.collapsed;
+    syncPanels();
+    $('search').value=saved.query;
+    $('catalogFilter').value=saved.filter;
+    renderList();
+    $('list').scrollTop=saved.scroll;
+    dirty=false;
+    camera.position.fromArray(saved.eye);
+    camera.quaternion.fromArray(saved.rotation);
+    orbit.target.fromArray(saved.target);
+    if (orbit.enabled) orbit.update();
+    else if (world) nav.set(view,world.layout);
+    invalidate();
+  }
 }
 window.addEventListener('hashchange', route);
 route();

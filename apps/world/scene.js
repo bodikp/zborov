@@ -57,8 +57,9 @@ export function createScene(arrays){
   crown.count=count;
  }});
  let demo;
- return {scene,hill,field,select(i,aspect){
+ return {scene,hill,field,select(i,aspect,focus){
    let [name,u,v,w,year]=presets[i],isCastle=landmarks[i].kind==='castle';
+   if(focus && !isCastle && year===2026)({x:u,y:v,span:w}=focus);
    const visible=landmarks[i].kind==='demo';
    if(visible&&!demo){demo=homestead(at,H);scene.add(demo)}
    if(demo)demo.visible=visible;

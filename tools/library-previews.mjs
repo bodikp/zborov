@@ -1,3 +1,5 @@
+import { landmarkAsset } from '../apps/asset-lab/landmark-asset.js';
+import { subjects } from '../apps/asset-lab/locations.js';
 import { farmStudies } from '../assets/scenes/farm-plots.js';
 import * as T from 'three';
 import { createCanvas, loadImage } from '@napi-rs/canvas';
@@ -90,6 +92,17 @@ export async function previews() {
       world.dispose();
     }
     textures[1].dispose();
+    const nav={set(){},orbit:{target:new T.Vector3(),update(){}}};
+    renderer.setSize(170,170);
+    camera.aspect=1;
+    scene.background=scene.fog=null;
+    for (const [id,record] of Object.entries(subjects)) {
+      if (!record.camera) continue;
+      const asset=landmarkAsset({entry:{id},scene,camera,renderer,nav});
+      asset.frame();
+      await render('landmarks-'+id);
+      asset.dispose();
+    }
   } finally {
     if (previous) globalThis.document = previous;
     else delete globalThis.document;

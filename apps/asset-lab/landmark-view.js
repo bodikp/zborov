@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {softwareRenderer} from './software.js';
 import {closedDoors} from '../../packages/world/landmarkFinish.js';
 import {landmarks,frames} from '../../packages/world/heritage.js';
 import {at,angle,k} from '../../packages/world/atlas.js';
@@ -35,9 +36,7 @@ export function cameraRecord(source,row,kind){
 }
 
 export function study(canvas){
-  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,preserveDrawingBuffer:true});
-  renderer.shadowMap.enabled=true;
-  renderer.shadowMap.type=T.PCFShadowMap;
+  const context=canvas.getContext('webgl2',{antialias:true,alpha:false,preserveDrawingBuffer:true});
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(40,1,.055,450);
   const groups=[new T.Group(),new T.Group()];
   landmarks({},groups,[],true);
@@ -94,7 +93,15 @@ export function study(canvas){
   };
   scene.add(ground);
   scene.background=new T.Color(0xe7eff1);
-  const finish=contactPass(renderer);
+  const renderer=context ? new T.WebGLRenderer({canvas,context}) : softwareRenderer(canvas,sun,{wind:0});
+  if(context){
+    renderer.shadowMap.enabled=true;
+    renderer.shadowMap.type=T.PCFShadowMap;
+  }else{
+    canvas.style.background='#e7eff1';
+    ground.visible=false;
+  }
+  const finish=context ? contactPass(renderer) : () => renderer.render(scene,camera);
   const draw=(index,pose,aspect,inside,width=900,closed=!inside)=>{
     const [u,v,h,a]=frames[index], [X,Z]=at(u,v);
     panels.forEach((g,i)=>g.visible=closed&&i===index);
@@ -115,6 +122,7 @@ export function study(canvas){
     finish(scene,camera,width,Math.round(width/aspect),inside);
   };
 
+  draw.cpu=!!renderer.cpu;
   draw.pick=(index,x,y)=>{
     const ray=new T.Raycaster();
     ray.setFromCamera({x:2*x-1,y:1-2*y},camera);

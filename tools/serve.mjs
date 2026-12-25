@@ -16,7 +16,12 @@ const mime = {
 const server = createServer(async (req, res) => {
   try {
     const path = new URL(req.url, 'http://localhost').pathname;
-    const file = resolve(root, '.' + (path === '/' ? '/index.html' : decodeURIComponent(path)));
+    if (path === '/world') {
+      res.writeHead(308, {Location:'/world/' + new URL(req.url,'http://localhost').search});
+      res.end();
+      return;
+    }
+    const file = resolve(root, '.' + decodeURIComponent(path) + (path.endsWith('/') ? 'index.html' : ''));
     if (!file.startsWith(root)) throw new Error('outside dist');
     const data = await readFile(file);
     res.writeHead(200, { 'Content-Type': mime[extname(file)] || 'application/octet-stream' });

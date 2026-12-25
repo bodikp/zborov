@@ -76,9 +76,8 @@ function openView(id){
   $('shareText').hidden=true;
   $('name').textContent=item.title;
   $('closed').checked=current.closed??defaultClosed(item);
-  $('sceneLabel').textContent=item.pose||saved[id]||drafts.has(id)?'2026 · Model':'2026 · Overview';
   $('siteName').textContent=sites[item.site]+'  /  '+item.id+'  /  '+(item.interior?'Interior':'Exterior');
-  $('world').href='./world/index.html#'+item.site;
+  $('world').href='./world/index.html#plan/'+item.site+(item.pose?'/'+item.id:'');
   $('source').href=item.source;
   $('credit').textContent=item.date+' · '+item.credit;
   $('caption').textContent='Reference · '+item.id;
@@ -277,6 +276,7 @@ function update(fields){
   if(fields)inputs.forEach((input,i)=>input.value=+current.pose[i].toFixed(4));
   const state=drafts.has(item.id)?'Edited':saved[item.id]?'Saved':status(item);
   $('sceneLabel').textContent=state==='Unplaced'?'2026 · Overview':'2026 · Model';
+  if(render?.cpu)$('sceneLabel').textContent+=' · Software preview';
   $('state').textContent=state;$('state').className=state==='Unplaced'?'warn':'';
   drawPlan();marks();layout();
 }
@@ -413,6 +413,7 @@ function readLink(){
 }
 $('share').onclick=async()=>{
   const url=new URL(location.href);
+  url.search='';
   url.hash=item.id+'/'+current.pose.map(x=>+x.toFixed(5)).join(',')+'/'+($('closed').checked?'closed':'open');
   const box=$('shareText');
   box.value=url.href;
@@ -423,6 +424,20 @@ $('share').onclick=async()=>{
   }catch{message('Copy the selected camera link. Local images and points stay private.')}
 };
 $('share').hidden=location.protocol==='file:';
+const params=new URLSearchParams(location.search);
+const subject=params.get('subject'), from=params.get('from');
+if(['sophia','manor'].includes(subject)) {
+  $('site').value=subject;
+  const back=$('back');
+  if(['assets','scenes','map'].includes(from)){
+    const label={assets:'Assets',scenes:'Scenes',map:'Map'}[from];
+    back.textContent='← Back to '+label;
+    back.hidden=false;
+    back.href=from==='assets'?'./#landmarks/'+subject+'/orbit':'./world/?'+(from==='scenes'?'scene':'plan')+'#'+subject;
+    if(document.referrer && new URL(document.referrer).origin===location.origin && history.length>1)
+      back.onclick=e=>{if(!e.metaKey&&!e.ctrlKey){e.preventDefault();history.back()}};
+  }
+}
 list();setMode('pair');readLink();
 window.addEventListener('hashchange',readLink);
 window.addEventListener('resize',layout);

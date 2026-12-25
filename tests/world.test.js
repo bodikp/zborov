@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createCanvas} from '@napi-rs/canvas';
 import {readFileSync} from 'node:fs';
-import {plan} from '../apps/world/map.js';
+import {plan,survey,hitTest} from '../apps/world/map.js';
 import {build} from 'esbuild';
 import {resolve,dirname} from 'node:path';
 
@@ -31,4 +31,40 @@ test('plan, detail and evidence modes paint the measured village geometry',()=>{
  for(const rec of [...Object.values(a.buildings),...a.roads,...a.bridges])counts[rec.v[0]]++;
  for(const count of counts)assert(status.textContent.includes(String(count)));
  assert(raw().filter((v,i)=>i%4===3&&v>20).length>first);
+});
+
+test('review colours count the actual records and every section has a unique route',()=>{
+ const data=JSON.parse(readFileSync('packages/world/geo/release/audit.json'));
+ const {features,counts}=survey(data);
+ assert.deepEqual(counts,[383,679,913]);
+ assert.equal(features.length,1975);
+ assert.equal(new Set(features.map(f=>f.type+'-'+f.id)).size,features.length);
+ const small={buildings:{},roads:data.roads.slice(0,1),bridges:[]};
+ assert.equal(survey(small).counts.reduce((a,b)=>a+b),1);
+});
+
+test('the survey picks buildings, bridges over roads, and road sections but leaves empty ground alone',()=>{
+ const data=JSON.parse(readFileSync('packages/world/geo/release/audit.json'));
+ const {features}=survey(data);
+ assert.equal(hitTest(features,1,1,0).id,'50952090');
+ assert.equal(hitTest(features,27,162,0).id,'50952056');
+ assert.equal(hitTest(features,1e6,1e6,0),undefined);
+ const bridge=features.find(f=>f.type==='Bridge');
+ assert.equal(hitTest(features,bridge.x,bridge.y,0).type,'Bridge');
+ const road=features.find(f=>f.type==='Road');
+ assert.equal(hitTest([road],...road.record.p[0],0),road);
+});
+
+test('Review, redraw and restoration preserve the north-up pan and zoom',()=>{
+ const canvas=createCanvas(600,500);
+ globalThis.innerWidth=600;globalThis.innerHeight=500;globalThis.devicePixelRatio=1;
+ const map=plan(canvas,JSON.parse(readFileSync('packages/world/geo/release/audit.json')),{});
+ map.focus(25,30,150,false);
+ map.zoom(1.7,50,-60);
+ const extent=map.extent();
+ map.focus(-15,73,25,true);
+ map.restore(extent,true);
+ assert.deepEqual(map.extent(),extent);
+ map.draw();
+ assert.deepEqual(map.extent(),extent);
 });

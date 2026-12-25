@@ -1,5 +1,5 @@
 import {build} from 'esbuild';
-import {cp, mkdir, writeFile, rm} from 'node:fs/promises';
+import {cp, mkdir, writeFile, readFile, rm} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {elevation} from '../packages/world/terrain.mjs';
 const root=fileURLToPath(new URL('..',import.meta.url));
@@ -37,3 +37,22 @@ await cp('apps/asset-lab/landmarks.html','dist/landmarks.html');
 await cp('apps/asset-lab/landmarks.css','dist/landmarks.css');
 for(const file of ['landmark-view.js','landmark-camera.js'])await rm('dist/'+file,{force:true});
 console.log(views.length,'landmark sources,',views.filter(v=>v.pose).length,'camera placements');
+// The map needs only the public station coordinates and fit status. Loading the
+// model, editor or third-party photographs is always a separate user action.
+const {gridPoint}=await import('../apps/asset-lab/landmark-camera.js');
+const stations=views.filter(v=>v.pose).map(({id,site,points,pose})=>({
+  id,site,kind:points?'Fitted':'Estimated',
+  point:gridPoint(Number(site==='sophia'),pose[0],pose[2]).map(n=>+n.toFixed(4)),
+}));
+await writeFile(out+'cameras.json',JSON.stringify(stations));
+await build({entryPoints:['apps/asset-lab/landmark-asset.js'],bundle:true,format:'esm',
+  minify:true,external:['three'],outfile:'dist/landmark-asset.js',target:'es2021'});
+for (const file of ['ui.js','style.css','lab.css','mark.svg']) await cp('apps/asset-lab/'+file,'dist/'+file);
+const geo=async file=>JSON.parse(await readFile('packages/world/geo/'+file+'.json','utf8'));
+const {lots}=await geo('source');
+const addresses={
+  buildings:Object.fromEntries(Object.entries(lots).map(([id,[,street,number]])=>
+    [id, street ? [street,number].filter(Boolean).join(' ') : number ? 'No. '+number : '']).filter(([,label])=>label)),
+  roads:(await geo('roads')).map(row=>row[5]||''),
+};
+await writeFile(out+'addresses.json',JSON.stringify(addresses));

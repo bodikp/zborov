@@ -1,33 +1,75 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#e9ecdf">
-<title>Zborov · Village and castle</title>
-<style>
-#views{flex:1 1 280px;min-width:0;overflow-x:auto} @media(max-width:660px){#views{flex-basis:100%}}
-*{box-sizing:border-box}body{margin:0;color:#17382d;background:#e8ecdf;font:15px/1.4 system-ui,sans-serif}canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
-header,footer{position:absolute;z-index:1;display:flex;align-items:center;justify-content:space-between;pointer-events:none;gap:10px;left:clamp(12px,3vw,42px);right:clamp(12px,3vw,42px)}
-header{top:max(18px,env(safe-area-inset-top));flex-wrap:wrap}footer{bottom:max(15px,env(safe-area-inset-bottom));align-items:end;flex-wrap:wrap}
-a,button,nav{pointer-events:auto;color:inherit}nav,section,.card{border-radius:12px;background:#fcfdf7f5;box-shadow:0 3px 14px #122d2420;padding:5px;display:flex;gap:2px;align-items:center;max-width:100%}
-button{font:600 14px system-ui;cursor:pointer;background:none;padding:12px 15px;border:0;border-radius:8px;white-space:nowrap}button:hover{background:#dde6d6}button[aria-pressed=true]{background:#234938;color:white}
-section{padding:10px 19px;gap:16px}strong{font:600 25px Georgia;letter-spacing:-1px}a{font-size:13px;text-underline-offset:3px}.card{padding:12px 18px;display:block;max-width:min(425px,100%)}#status{font-size:14px;margin-top:3px}#name{font:24px Georgia}
-[hidden]{display:none}nav{overflow:auto}.zoom button{font-size:21px;padding:9px 17px}
-@media(max-width:660px){section{padding:6px 12px}nav{order:2}button{padding:10px;font-size:13px}footer{gap:7px}.card{padding:9px 11px}#name{font-size:20px}.zoom{order:-1}#status{font-size:12px}}
-</style>
+<meta name="theme-color" content="#f9f9f5">
+<title>Map · Zborov Lab</title>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../lab.css">
 <script type="importmap">{"imports":{"three":"../vendor/three.module.min.js","three/addons/geometries/RoundedBoxGeometry.js":"../vendor/RoundedBoxGeometry.js","three/addons/controls/OrbitControls.js":"../vendor/OrbitControls.js"}}</script>
-<canvas id="plan" aria-label="Zborov survey map"></canvas>
-<canvas id="scene" aria-label="Zborov 3D model" hidden></canvas>
-<header>
-<section><strong>Zborov</strong><a href="../index.html">Asset Lab</a><a id="photos" href="../landmarks.html">Photo Lab</a><a href="../g7.html#map">G7</a></section>
-<nav id="views" aria-label="Locations">
-</nav>
-<nav><button id="switch" hidden>Plan</button><button id="flags">Review</button></nav>
+</head>
+<body>
+<div id="app">
+<header class="labHeader">
+  <a class="brand" href="../index.html"><img src="../mark.svg" width="33" height="33" alt=""><strong>Zborov Lab</strong></a>
+  <nav aria-label="Workspace">
+    <a href="../index.html" data-icon="cube">Assets</a>
+    <a href="../#scenes" id="scenes" data-icon="land">Scenes</a>
+    <a href="./" id="map" data-icon="map" aria-current="page">Map</a>
+    <a href="../#benchmarks" data-icon="pulse">Benchmarks</a>
+  </nav>
+  <div class="actions"><a class="visitor">Open Zborov</a></div>
 </header>
-<footer>
-<div class="card"><div id="name">Zborov · 2026</div><div id="status" role="status">Loading village geometry…</div>
-<a href="sources.txt">© OpenStreetMap contributors · GKÚ, NLC · ÚGKK SR · Sources</a></div>
-<nav class="zoom" aria-label="Zoom"><button id="less" aria-label="Zoom out">−</button><button id="more" aria-label="Zoom in">+</button></nav>
-</footer>
+<main id="survey">
+  <aside class="mapRail" id="locations">
+    <div class="row"><b id="railTitle">Find a place</b><button id="closePlaces" data-icon="close" aria-label="Close places"></button></div>
+    <label class="search" data-icon="search"><input id="query" type="search" placeholder="Address, place, ID or camera" aria-label="Search places and features" autocomplete="off"></label>
+    <div id="views"></div>
+    <a class="mapSource" href="sources.txt">© OpenStreetMap contributors · GKÚ, NLC · ÚGKK SR · Sources</a>
+  </aside>
+  <section id="geography" aria-label="Village survey">
+    <div id="mapBar">
+      <button id="places" data-icon="search" aria-controls="locations" aria-expanded="false">Find</button>
+      <div class="segments" role="group" aria-label="Map view">
+        <button id="flat" aria-pressed="true">Plan</button>
+        <button id="switch">3D</button>
+        <button id="flags">Review</button>
+      </div>
+      <span id="mapHint">North up · Select a feature</span>
+    </div>
+    <div id="surface">
+      <canvas id="plan" aria-label="Zborov survey map. Drag to pan and pinch to zoom."></canvas>
+      <canvas id="scene" aria-label="Zborov 3D model" hidden></canvas>
+      <div id="zoom" class="floating" role="group" aria-label="Zoom">
+        <button id="more" data-icon="plus" aria-label="Zoom in"></button>
+        <button id="less" data-icon="minus" aria-label="Zoom out"></button>
+        <button id="recenter" data-icon="reset" aria-label="Reset view"></button>
+      </div>
+      <div id="mapProgress" hidden role="status"></div>
+    </div>
+    <div id="legend" hidden aria-label="2025 aerial edge agreement"></div>
+    <div id="placeCard">
+      <div class="placeInfo">
+        <div id="context" class="overline">Village survey · 2026</div>
+        <h1 id="place">Zborov</h1>
+        <p id="evidence"></p>
+      </div>
+      <div id="placeLinks">
+        <a id="study" class="labLink" hidden></a>
+        <select id="stations" hidden aria-label="Photo Lab camera"></select>
+        <a id="photos" class="labLink primary" hidden>Photo Lab</a>
+      </div>
+    </div>
+    <div id="mapFooter"><div><span id="status" role="status">Loading village geometry…</span>
+      <span id="unavailable" hidden></span></div>
+      <a href="sources.txt">Sources</a>
+    </div>
+  </section>
+</main>
+</div>
+<script type="module" src="../ui.js"></script>
 <script type="module" src="./viewer.js"></script>
+</body>
 </html>

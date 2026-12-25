@@ -1,0 +1,44 @@
+// The specimen and Photo Lab use the same surveyed meshes, down to the doors.
+import * as T from 'three';
+import {landmarks,frames} from '../../packages/world/heritage.js';
+import {closedDoors} from '../../packages/world/landmarkFinish.js';
+import {fitDistance} from '../../assets/household/display.js';
+
+export function landmarkAsset({entry,scene,camera,nav,renderer}) {
+  const groups=[new T.Group(),new T.Group()], index=Number(entry.id==='sophia');
+  landmarks({},groups,[],true);
+  const root=groups[index];
+  root.add(closedDoors(frames[index],index===1));
+  const bounds=new T.Box3().setFromObject(root), center=bounds.getCenter(new T.Vector3());
+  root.position.set(-center.x,-bounds.min.y,-center.z);
+  bounds.translate(root.position);
+  scene.add(root);
+  const radius=bounds.getSize(new T.Vector3()).length();
+  function frame(){
+    nav.set('orbit');
+    camera.fov=30;
+    camera.clearViewOffset();
+    const {orbit}=nav;
+    bounds.getCenter(orbit.target);
+    orbit.maxDistance=radius*20;
+    const direction=new T.Vector3(.8,.35,1).normalize();
+    camera.position.copy(orbit.target).add(direction);
+    camera.lookAt(orbit.target);
+    const distance=fitDistance(bounds,camera,camera.aspect,1.32);
+    camera.position.copy(orbit.target).addScaledVector(direction,distance);
+    camera.updateProjectionMatrix();
+    orbit.update();
+  }
+  function dispose(){
+    root.removeFromParent();
+    const resources=new Set();
+    for(const group of groups)group.traverse(o=>{
+      if(!o.isMesh)return;
+      resources.add(o.geometry);
+      for(const m of [o.material].flat())resources.add(m);
+    });
+    resources.forEach(resource=>resource.dispose());
+  }
+  return {root,bounds,radius,filename:'zborov-'+entry.id,frame,dispose,
+    setup(){},pick(){},draw(){renderer.render(scene,camera)}};
+}
