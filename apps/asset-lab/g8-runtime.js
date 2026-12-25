@@ -10,7 +10,7 @@ async function binary(name){
   if(!r.ok)throw Error(name+' · '+r.status);
   return r.arrayBuffer();
 }
-async function materialSet(meta,occlusion){
+async function materialSet(meta,occlusion,cpu){
   const mats={},loader=new T.TextureLoader();
   async function texture(file,color=false){
     const t=await loader.loadAsync('./g8/'+file);
@@ -23,7 +23,20 @@ async function materialSet(meta,occlusion){
       vertexColors:true,side:T.DoubleSide,flatShading:true,roughness:s.mapped?1:.81,
       metalness:s.metalness||0,envMapIntensity:key==='glass'?1.1:.38
     });
-    if(s.mapped){
+    if(s.mapped&&cpu){
+      // The canvas rasterizer reads a single texel. Prefilter high-frequency
+      // gravel and grass to keep them from sparkling on the walk.
+      const map=m.map=await texture(key+'-rgb.webp',true);
+      const n={grass:64,lawn:64,road:80,grit:64,paint:64,concrete:96,pavers:128,wall:256}[key];
+      if(n){
+        const tile=document.createElement('canvas');
+        tile.width=tile.height=n;
+        const ctx=tile.getContext('2d');
+        ctx.imageSmoothingQuality='high';
+        ctx.drawImage(map.image,0,0,n,n);
+        map.image=tile;
+      }
+    }else if(s.mapped){
       [m.map,m.normalMap,m.roughnessMap]=await Promise.all([
         texture(key+'-rgb.webp',true),texture(key+'-normal.webp'),texture(key+'-ormh.webp')]);
       m.aoMap=m.roughnessMap;
@@ -72,13 +85,16 @@ export function surroundings(data,groups,materials){
 }
 
 export async function createStreet(canvas,spec,progress,notify){
-  const renderer=createRenderer(T,'lab',{canvas,powerPreference:'high-performance'});
-  const slow=softwareGPU(renderer.getContext());
-  renderer.setSize(slow?640:1152,slow?400:720,false);
+  const context=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'high-performance'})
+    ||canvas.getContext('webgl2',{alpha:true,antialias:false});
+  const slow=softwareGPU(context);
   const scene=new T.Scene();
   const camera=new T.PerspectiveCamera(50,1.6,.08,2300);
   scene.fog=new T.FogExp2(0xc3d2dc,.00235);
   const sun=new T.DirectionalLight(0xfff3dd,4.9);
+  const renderer=context?createRenderer(T,'lab',{canvas,context})
+    :(await import('./g8-software.js')).canvasStreet(canvas,sun);
+  renderer.setSize(slow?640:1152,slow?400:720,false);
   sun.position.set(85,102,41);
   sun.target.position.set(4,2,5);
   sun.castShadow=true;
@@ -99,7 +115,7 @@ export async function createStreet(canvas,spec,progress,notify){
   const data=new Float32Array(buffer.buffer,buffer.byteOffset,spec.offset);
   const tex=new T.DataTexture(buffer.subarray(spec.offset*4),768,768,T.RGBAFormat);
   tex.magFilter=tex.minFilter=T.LinearFilter;tex.needsUpdate=true;
-  const materials=await materialSet(spec.meta,tex);
+  const materials=await materialSet(spec.meta,tex,renderer.cpu);
   const cut=clusters(data.subarray(0,spec.length),spec.pages,materials);
   const cache=new PageCache(async i=>{
     const page=spec.pages[i],a=new Float32Array(await binary(page.name));
@@ -113,21 +129,25 @@ export async function createStreet(canvas,spec,progress,notify){
   applyView(camera,spec.views[0],16,10);
   cut.update(camera,{all:true,coarse:true,focal:600});
   trees.update(camera,0,{mode:'cluster',density:1,wind:0});
-  const shadowPass=new T.WebGLRenderTarget(2,2);
-  renderer.shadowMap.needsUpdate=true;
-  renderer.setRenderTarget(shadowPass);
-  renderer.render(scene,camera);
-  renderer.setRenderTarget(null);shadowPass.dispose();
+  if(renderer.cpu)renderer.prepare(scene);
+  else{
+    const shadowPass=new T.WebGLRenderTarget(2,2);
+    renderer.shadowMap.needsUpdate=true;
+    renderer.setRenderTarget(shadowPass);
+    renderer.render(scene,camera);
+    renderer.setRenderTarget(null);shadowPass.dispose();
+  }
   function draw(view,{pixels,full,debug,width,height=Math.round(width/1.6)},now){
     if(canvas.width!==width||canvas.height!==height)renderer.setSize(width,height,false);
     applyView(camera,view,width,height);
     const focal=height*.5*camera.projectionMatrix.elements[5];
     const mesh=cut.update(camera,{focal,pixels,debug,full,cache,now});
     const {canopy}=trees.update(camera,0,{mode:full?'reference':'cluster',debug,density:1,wind:0,leafError:pixels});
+    if(renderer.cpu)renderer.select(camera,focal/pixels,full,debug);
     renderer.render(scene,camera);
     const sent=mesh.triangles+canopy.leafTris,reference=mesh.total+canopy.referenceTris;
     return {mesh,canopy,sent,reference,resident:cache.items.size,failed:cache.failed.size,
       bytes:cache.bytes,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles};
   }
-  return {draw,slow,cache,dispose(){trees.dispose();renderer.dispose()}};
+  return {draw,slow,cache,cpu:!!renderer.cpu,dispose(){trees.dispose();renderer.dispose?.()}};
 }

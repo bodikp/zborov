@@ -93,6 +93,8 @@ function sync(){
   value('about',walking?tr('Move along the opposite sidewalk. Drag to look around or zoom in to inspect the details.','Prejdite sa po protiľahlom chodníku. Potiahnutím sa rozhliadnite alebo si priblížte detaily.'):tr(...labels[v.id]));
   value('hint',split?tr('Drag the divider to compare.','Potiahnite deliacu čiaru.'):still?tr('Offline render · estimated camera height 2.55 m','Render · odhadovaná výška kamery 2,55 m'):tr('Drag to look · Pinch or scroll to zoom · W / S to walk','Potiahnite pre rozhľad · Priblížte dvoma prstami · W / S pre chôdzu'));
   value('label',still?'Cycles':mode==='full'?tr('Full detail','Plný detail'):tr('Clusters','Klastre'));
+  if(live?.cpu&&!still)$('label').textContent+=' · CPU';
+  $('software').hidden=!live?.cpu||still;
   value('walk',playing?tr('Pause','Pauza'):tr('Walk','Prechádzka'));
   value('meters',Math.round(+$('station').value)+' m');
   value('px',pixels().toFixed(2)+' px');
@@ -223,7 +225,7 @@ $('test').onclick=async()=>{
   stopWalk();running=true;stop=false;
   const old=mode,oldLimit=live.cache.limit;live.cache.limit=spec.pages.length;mode='cluster';sync();progress('');
   $('save').hidden=true;
-  const results={signature:spec.signature,pixels:pixels(),resolution:[1280,720],
+  const results={signature:spec.signature,pixels:pixels(),resolution:[1280,720],renderer:live.cpu?'canvas':'webgl2',
     startup:{firstDrawMs,firstSettledMs},passes:[]};
   const options={pixels:pixels(),debug:false,width:1280,height:720};
   try{
@@ -246,7 +248,7 @@ $('test').onclick=async()=>{
     for(let run=0;run<3&&!stop;run++)for(const full of [false,true]){
       if(stop)break;
       const label=full?tr('Full detail','Plný detail'):tr('Clusters','Klastre');
-      value('label',label+' · '+(run+1)+' / 3');
+      value('label',label+(live.cpu?' · CPU':'')+' · '+(run+1)+' / 3');
       const times=[],triangles=[],blocks=[],calls=[],activeBytes=[];
       let tick=await frame();
       for(let i=0;i<120&&!stop;i++){

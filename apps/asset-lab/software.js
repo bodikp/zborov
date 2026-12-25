@@ -89,6 +89,10 @@ export function softwareRenderer(canvas, sun, state) {
       scene.updateMatrixWorld();
       const panes = [];
       scene.traverseVisible((o) => {
+        if (o.isMesh && state.prepareMesh) {
+          o = state.prepareMesh(o, camera);
+          if (!o) return;
+        }
         if (
           !o.isMesh ||
           o.material.isShaderMaterial ||
@@ -105,6 +109,7 @@ export function softwareRenderer(canvas, sun, state) {
         drawObject(pane, camera);
       }
       glass = 0;
+      state.shadeFrame?.(camera, width, height, depth, rgba);
       context.clearRect(0, 0, width, height);
       if (sceneMode) horizon(camera);
       else {
