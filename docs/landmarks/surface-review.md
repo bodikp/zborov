@@ -1,0 +1,49 @@
+# Surfaces for the 2026 landmarks
+
+[St Sophia comparisons](sophia/versions/2026.md#review) · [Šerédy manor comparisons](manor/versions/2026.md#review) · [Material catalogue](../../assets/materials/catalog.js)
+
+**Build two reusable finishes first.** St Sophia needs warm interior paving and veined grey architectural trim. Adapt the existing plaster, clay tile, standing seam and flagstone recipes for both buildings. The manor’s largest exterior differences come from its roof profile, dormers, wall returns and window depth.
+
+This is a visual review of [07682ce](https://github.com/bodikp/zborov/commit/07682ce), with a separate local material experiment. The production model, cameras, material library and lightmaps are unchanged. The target year describes the model. The [church](sophia/evidence.md) and [manor](manor/evidence.md) inventories give dates, credits and limits for individual sources.
+
+## Why the same finish looks wrong in several places
+
+- In [insideVillage.js](../../packages/world/insideVillage.js), the church groups the hall and platform tops, gallery slab, pier bases and bands under `marble`. The [study material binding](../../apps/asset-lab/landmark-materials.js) assigns that group `joinery`, which uses the `planed` board maps. The [finish shader](../../packages/world/landmarkFinish.js) also draws 4∶1 parquet on the two lower horizontal surfaces and procedural veins on other faces. The wood relief remains underneath both.
+- The same binder gives standing seam to the entire `metal` group, including small fittings. A cap, gutter and door handle need different detail scales. The [metric UV code](../../assets/materials/architecture.js) restarts at each quad. Check the alignment of courses, seams and grain at every return.
+- Separate surfaces by component when generating the mesh. Give the floor, step edge, veined mouldings, gallery soffit and painted walls explicit assignments. Use the shared [colour, normal, occlusion and roughness maps](../../assets/materials/mesh.js). Track any change in quad ordering against the [daylight charts](../../assets/lighting/panels.js).
+
+## Two finishes to author
+
+| Finish and evidence | Proposed recipe | Acceptance check |
+| --- | --- | --- |
+| Warm interior pavers · R47, R53, R50 | Reuse the [herringbone layout](../../assets/materials/tile.js) with adjustable unit size. Start with a short 2∶1 block. Vary fired colour and matte sheen slightly per unit. Give the thin joints a shallow recess, softened edges and small changes in width. Keep the pale step nosing separate. | Count units across the threshold and along the stage in both directions. Verify the laying direction on each side of the step. At aisle distance, joints should fade without forming stripes. R43 documents the gallery only. The fired-clay appearance, exact size and bond at the stage are provisional. |
+| Veined grey trim · R48, R49, R53, R44 | Give the base, rolled lower band, stepped capital and jamb their own profiles. Carry directional blue-grey clouds and occasional fine veins around returns. Use a smooth normal with slight sheen variation. Avoid board seams and deep cracks. | R44 shows the moulded profiles during works. Use the finished R48 and R53 for the pattern and R49 to check the opposite aisle. The images establish the appearance. Natural stone, imitation marbling and the degree of polish remain unresolved. |
+
+## What can be reused
+
+| Surface | Existing recipe and change | Check in the photographs |
+| --- | --- | --- |
+| Restored plaster | Reduce contrast, normal strength and local occlusion in `limewash` and `skim` for the study. Keep gentle broad variation. Limit runoff and wear to exposed sills, drips and the foot of the wall. | R38 and S21 should read as mostly clean walls. R48 and R50 need curved plaster shading and reflections from the warm floor. Preserve the subtle wall marks in R53 as a separate research question. |
+| Clay roof | Retain `beaver` as a starting point. Match course count, align the texture to the eaves, filter overlaps at distance and vary roughness by tile. Model the visible lip, hip caps, flashing and gutter. | Follow the highlight down the S22 roof, past the dormer to the eaves. Recheck S21 at a grazing angle. Use R38 for the red field only. Tile type and exact pitch are unverified. |
+| Metalwork | Reserve `seam` for sheet metal. Add broad blue-green variation to the church caps and make their edges catch the sky. Use a smooth metal response on fittings. | Compare both R38 caps against the pale walls. Only use R36 for the visible profile. Avoid matching the sky colour of a single exposure. |
+| Manor floor | Give `flagstone` a quieter interior variant with thinner, pale joints, irregular faces and restrained relief. Split off the dressed threshold. | S23 shows a much shallower step in projection. Check the stone count and joint width at the pier. Place LM-117-7866 before fixing stair depth. |
+| Windows and movable objects | Recess split frames into thick, splayed openings and separate glass from the daylight source. Keep timber grain along the rails. Test a soft cloth response and smooth warm metal on the chairs after correcting contact. | R48–R51 show lit reveals around small panes and contact beneath red seats. S21 shows shallow trim, dark panes and restrained bars. Keep chairs and lights out of the masonry fit. |
+
+## What the material experiment changed
+
+Rendered eight views in a separate copy with the same registered poses, door states, geometry, exposure and Cycles daylight as the baseline. Inspected the source, baseline and trial by eye. No reference pixels were used in the shaders. The trial changed several material settings together, so it tests the overall direction. It does not measure an individual parameter or establish a physical material.
+
+| Views | Result and remaining problem |
+| --- | --- |
+| R47, R53 | Removing the board maps, shortening the blocks and breaking up the uniform joints made the floor closer in R47. The R53 grid still reads too strongly and the platform lacks its broad pale edge. The side doorway remains a dark plane. |
+| R48, R50 | Quieter plaster and broken grey veining separate the pier feet from the walls. The square profiles, flat side ceilings and bright windows still dominate. The chairs still lack convincing contact. |
+| R38 | The lighter wall texture and variation across the caps help. The cap edges, blocks underneath and the nave roof junction still stand out. |
+| S21, S22 | Stronger joint contrast caused stripes. Filtering the projected tile rows helped at distance. The dormer, compressed upper tier, tower base and abrupt change of shade remain visible. |
+| S23 · Partial | Paler joints reduce the black outlines. The floor is still too regular, the threshold looks high and the room lacks the photographed wall lighting. Check only the visible floor and masonry. |
+
+## Next modelling pass
+
+1. Check the conflicting point projections in the two period files. Preserve the current baseline cameras. Record any corrected point separately with a reason and compare both projections.
+2. Build a single complete church bay, including the intersecting vault, window recess and pier profiles. Inspect it from R46, R48 and R56 before repeating it. Check the sanctuary returns from R53, R54 and R57. At the manor, solve the upper roof and return dormer in S21 and S22, using only the clear roof edges in S18–S20.
+3. Apply the two new finishes and the adapted recipes. Check scale under neutral light and at an oblique view. Obtain a measured close-up across several pavers, a pier corner in raking light, and both the manor roof return and threshold before claiming exact dimensions.
+4. Regenerate the Cycles daylight maps after geometry changes. Verify the chart signature, then check diffuse bounce, contact at the floor and window brightness with the registered cameras. Keep directional highlights live and event lighting separate. Check both the isolated study and affected village versions before release.

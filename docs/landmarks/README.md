@@ -9,6 +9,8 @@ Start here before changing either building. Each **inventory** lists the availab
 
 The 1955 village and 2026 models share [construction code](../../packages/world/heritage.js). The [camera register](../../assets/scenes/landmark-views.json) describes the isolated 2026 models. An earlier photograph fitted to one of those buildings still needs a new check against the historical state. See [the period choices](../../research/methods/periods.md) and [the camera guide](../photo-lab.md).
 
+See the [2026 surface review](surface-review.md) for the material trials and the per-camera findings under [St Sophia](sophia/versions/2026.md#review) and [Šerédy manor](manor/versions/2026.md#review).
+
 ## Before editing a model
 
 1. Identify the building, state, component and affected views. For shared code, list every affected period. Search both the inventory and [research register](../../research/README.md) for contrary evidence, earlier construction and independent angles. For example, run `node research/find.mjs LM-117-7866` to retrieve the source, publication context and credit.
