@@ -106,6 +106,16 @@ export function createLive(canvas){
   camera.position.fromArray(back?item.route.at(-1):item.start);
   camera.lookAt(V(back?item.route.at(-2):item.look));
  }
+ function inside(){
+  if(!walkMode||measuring)return;
+  auto=null;
+  const pos=Object.values(item.destinations)[0]??item.route.at(-1);
+  const index=item.route.findIndex(p=>V(p).distanceTo(V(pos))<.001);
+  // Look into the room along the final leg, away from the doorway.
+  const target=V(pos).multiplyScalar(2).sub(V(item.route[index-1]??item.entry));
+  target.y=pos[1]-.21*Math.hypot(target.x-pos[0],target.z-pos[2]);
+  camera.position.fromArray(pos);camera.lookAt(target);
+ }
  function tour(back){
   if(!walkMode||measuring)return;
   reset(back);
@@ -197,5 +207,5 @@ export function createLive(canvas){
   if(id!==session)return;
   camera.copy(save);measuring=false;resize();prior=performance.now();raf=requestAnimationFrame(tick);return results;
  }
- return {lots:studyLots,walk,stop,show,view,reset,tour,benchmark};
+ return {lots:studyLots,walk,stop,show,view,reset,inside,tour,benchmark};
 }

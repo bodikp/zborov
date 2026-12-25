@@ -35,7 +35,7 @@ function button(parent,name,fn,cls=''){
  const b=document.createElement('button');b.textContent=name;b.className=cls;b.onclick=fn;el(parent).append(b);return b;
 }
 function link(name,url){
- const a=document.createElement('a');a.textContent=name+' ↗';a.href=url;a.target='_blank';a.rel='noopener noreferrer';el('actions').append(a);
+ const a=document.createElement('a');a.textContent=name;a.href=url;a.target='_blank';a.rel='noopener noreferrer';el('actions').append(a);
 }
 function facts(rows){
  for(const [k,v] of rows){
@@ -125,7 +125,7 @@ function render(){
    '60 overených · '+held+' ponechaných. Západná lávka čaká na kontrolu. Vyberte bod na mape.'));
   draw();
  }else{
-  text('hint',walking?tr('Drag to look · Hold arrows to move · WASD','Potiahnutím sa rozhliadnete · Pohyb šípkami alebo WASD'):tr('Drag to orbit · Pinch to zoom','Ťahaním otáčajte · Dvoma prstami priblížte'));
+  text('hint',walking?tr('Drag to look · Hold Forward or Back · WASD','Potiahnutím sa rozhliadnete · Podržte Vpred alebo Vzad · WASD'):tr('Drag to orbit · Pinch to zoom','Ťahaním otáčajte · Dvoma prstami priblížte'));
   busy(tr('Building the scene…','Pripravujem scénu…'));
   requestAnimationFrame(()=>requestAnimationFrame(async()=>{
    try{
@@ -139,6 +139,7 @@ function render(){
      const data=live.walk(plot);
      facts([[tr('House','Dom'),data.id],[tr('Household','Domácnosť'),data.style?'II':'I'],[tr('Eye height','Výška očí'),'1.65 m']]);
      button('tools',tr('Enter','Vstúpiť'),()=>live.tour(false),'primary');
+     button('tools',tr('Inside','Vnútri'),()=>live.inside());
      button('tools',tr('Return','Späť'),()=>live.tour(true));
      button('tools',tr('Reset','Odznova'),()=>live.reset());
      button('actions',tr('Time 3 walks','Zmerať 3 trasy'),async ev=>{
