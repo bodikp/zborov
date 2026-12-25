@@ -1,5 +1,5 @@
 import { $, segments, pairs, fmt } from './ui.js';
-import { finishes, span } from './assets/materials/catalog.js';
+import { finishes, getFinish, span } from './assets/materials/catalog.js';
 import { buildSurface } from './assets/materials/mesh.js';
 
 export const materials = {
@@ -131,6 +131,8 @@ export async function materialPatch(f, view, signal, cpu) {
 export function surfaceFrame(patch, view, camera, orbit) {
   const top = view === 'top', detail = view === 'detail';
   const {id} = patch.tile;
+  const phase = getFinish(id).phase;
+  const upright = phase === 1 || phase === 2;
   const y = channel === 'lit' && patch.count ? Math.min(.18, patch.height * .26) : 0;
   orbit.maxDistance = 15;
   orbit.maxPolarAngle = 1.52;
@@ -138,7 +140,8 @@ export function surfaceFrame(patch, view, camera, orbit) {
   const d = detail ? (id === 'kerb' ? .28 : .51)
     : top ? Math.max(3.23, 2.56/camera.aspect)
     : Math.max(3.26, 3.45/camera.aspect);
-  camera.position.set(...(top ? [0,1,.0001] : detail ? [.28,.52,1] : [.38,.97,1]))
+  // Face wall and timber samples almost square-on for comparison with façades.
+  camera.position.set(...(top ? [0,1,.0001] : upright ? [.008,1,.19] : detail ? [.28,.52,1] : [.38,.97,1]))
     .setLength(d).add(orbit.target);
   orbit.update();
 }

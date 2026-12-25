@@ -40,7 +40,7 @@ export function navigation(camera, redraw, pick) {
     if (!orbit.enabled) {
       const euler = new T.Euler().setFromQuaternion(camera.quaternion, 'YXZ');
       yaw = euler.y;
-      pitch = mode === 'walk' && !layout?.step && !layout?.plot ? -0.055 : euler.x;
+      pitch = mode === 'walk' && !layout?.step && !layout?.plot && !layout?.definition?.study ? -0.055 : euler.x;
       camera.rotation.order = 'YXZ';
     }
     redraw();

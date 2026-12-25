@@ -1,3 +1,5 @@
+import comparisons from './material-photos.js';
+import { farmStudies, farmViews, bays, bayView } from './assets/scenes/farm-plots.js';
 import {createRenderer,studioLights} from './renderer/runtime.js';
 import {softwareGPU} from './renderer/shot.js';
 import * as T from 'three';
@@ -156,7 +158,7 @@ const registry = [
     id: 'scenes',
     label: 'Scenes',
     type: 'Scene',
-    entries: [...streetStudies, ...scenes],
+    entries: [...farmStudies, ...streetStudies, ...scenes],
     views: [
       ['orbit', 'Orbit', 'rotate'],
       ['walk', 'Walk'],
@@ -169,6 +171,7 @@ const isWorld = () => section?.id === 'scenes',
   isTree = () => section?.id === 'trees';
 const plot = () => isWorld() && supportsCanopy(entry.id) && (!suite.running || !!suite.phase?.mode);
 const isMaterial = () => section === materials;
+const hasPhoto = () => isTree() || isMaterial() || entry.study;
 const isCraft = () => collections.includes(section);
 const specimenNow = () => specimen(entry.id, size, variant);
 const toKey = (s) =>
@@ -314,6 +317,21 @@ function updateUI(switching) {
   });
   $('plantSettings').hidden = env;
   $('worldSettings').hidden = !env;
+  $('builtDetail').hidden = !isMaterial() || !entry.phase;
+  $('studyOptions').hidden = !entry.study;
+  if (entry.study) {
+    $('bayChoice').value = '';
+    $('farmOptions').hidden = !entry.year;
+    $('bayOptions').hidden = !!entry.year;
+    if (entry.year) {
+      segments('farmYear', [['1910','1910'],['1950','1950']], String(entry.year), year => {
+        if (loading || +year === entry.year) return;
+        const pose = {eye:camera.position.clone(), target:orbit.target.clone(), rotation:camera.quaternion.clone()};
+        select('scenes', 'farm-'+year, view, true, pose);
+      });
+      segments('farmPose', Object.keys(farmViews).map(k=>[k,k]), '', key => inspectStreet(farmViews[key]));
+    }
+  }
   $('streetNote').hidden = !entry.street;
   if (entry.street) {
     $('streetPhoto').href = entry.reference;
@@ -323,7 +341,7 @@ function updateUI(switching) {
     $('contactLight').checked = true;
   }
   $('download').hidden = env;
-  $('reference').hidden = $('photoToggle').hidden = !tree;
+  $('reference').hidden = $('photoToggle').hidden = !hasPhoto();
   $('overview').hidden = !env;
   $('settingTitle').textContent = isMaterial() ? 'Material' : isCraft() ? 'Study' : env ? 'Environment' : tree ? 'Specimen' : 'Vegetation';
   $('eyebrow').textContent =
@@ -399,12 +417,16 @@ function updateLink() {
       id +
       '/' +
       view +
-      (isMaterial() ? recipe(entry, view) : comparing ? '/compare' : plot() && state.mode !== 'cluster' ? '/' + state.mode : ''),
+      (isMaterial() ? recipe(entry, view) : '') +
+      (comparing ? '/compare' : plot() && state.mode !== 'cluster' ? '/' + state.mode : ''),
   );
-  if (comparing) showPhoto(specimenNow(), view);
+  if (comparing) {
+    if (isTree()) showPhoto(specimenNow(), view);
+    else showPhoto(entry, view, null, comparisons[entry.id]);
+  }
 }
 function compare(show) {
-  if (!isTree()) return;
+  if (!hasPhoto()) return;
   comparing = show;
   hideMetrics();
   panelsOff();
@@ -449,7 +471,7 @@ async function select(type, id, next, keep = false, pose = null) {
   section = category(type);
   entry = section.entries.find((x) => x.id === id) ?? section.entries[0];
   view = section.views.some(([k]) => k === next) ? next : section.views[0][0];
-  if (!isTree()) comparing = false;
+  if (!hasPhoto()) comparing = false;
   if (isWorld()) lastScene = entry.id;
   else lastAsset = [type, entry.id];
   if (switching) {
@@ -463,7 +485,7 @@ async function select(type, id, next, keep = false, pose = null) {
   first = performance.now();
   $('download').disabled = true;
   $('wait').hidden = false;
-  $('waitText').textContent = entry.street ? 'Laying out ' + entry.sk + '…' : isMaterial() ? 'Preparing ' + entry.en.toLowerCase() + '…' : isCraft() ? 'Building ' + entry.sk + '…' : isWorld()
+  $('waitText').textContent = entry.study ? 'Assembling '+entry.sk+'…' : entry.street ? 'Laying out ' + entry.sk + '…' : isMaterial() ? 'Preparing ' + entry.en.toLowerCase() + '…' : isCraft() ? 'Building ' + entry.sk + '…' : isWorld()
     ? 'Planting ' + fmt(entry.count) + ' trees…'
     : isTree()
       ? 'Growing ' + size + ' tree…'
@@ -497,7 +519,7 @@ async function select(type, id, next, keep = false, pose = null) {
               }
             },
           })
-        : await makeWorld(entry, scene, sun, renderer?.cpu || (entry.street && software), undefined, streaming);
+        : await makeWorld(entry, scene, sun, renderer?.cpu || ((entry.street || entry.study) && software), undefined, streaming);
       if (pending !== token) {
         nextWorld.dispose();
         return;
@@ -582,7 +604,7 @@ function lighting() {
         : patch?.tile ? 1 : 1.52;
   const resolution = software
     ? 512
-    : Math.min(renderer.capabilities.maxTextureSize, detailed ? 4096 : entry.street ? 2048 : 1536);
+    : Math.min(renderer.capabilities.maxTextureSize, detailed ? 4096 : entry.street || entry.study ? 2048 : 1536);
   if (sun.shadow.mapSize.x !== resolution) {
     sun.shadow.map?.dispose();
     sun.shadow.map = null;
@@ -618,7 +640,7 @@ function lighting() {
     const a = ((state.hour - 6) * Math.PI) / 14;
     const strength = state.weather === 'sun' ? 1 : state.weather === 'cloud' ? 0.23 : 0.13;
     aim.set(entry.start[0], world.layout.elevation(entry.start[0], entry.start[2]), entry.start[2]);
-    if (detailed || entry.street) aim.set(0, 3, 0);
+    if (detailed || entry.street || entry.study) aim.set(0, 3, 0);
     sun.position
       .set(Math.cos(a), Math.max(0.11, Math.sin(a)), 0.47)
       .multiplyScalar(detailed ? 97 : 48)
@@ -627,7 +649,7 @@ function lighting() {
     sun.intensity = (1 + 2 * Math.sin(a)) * strength;
     rim.intensity = 0.25 * strength;
     sky.intensity = 1.56 + 0.51 * (1 - strength);
-    if (detailed) {
+    if (detailed || entry.study) {
       sun.intensity *= 1.38;
       rim.intensity = 0.21 * strength;
       sky.intensity = 1.42 + 0.73 * (1 - strength);
@@ -686,7 +708,7 @@ function resize(reframe = true) {
       ? 405000
       : 980000
     : software
-      ? entry?.street ? 360000 : 540000
+      ? entry?.street || entry?.study ? 360000 : 540000
       : world
         ? 1800000
         : 2700000;
@@ -700,7 +722,7 @@ function resize(reframe = true) {
     !immersive &&
     !comparing &&
     (!collapsed || !$('metrics').hidden) &&
-    (!world || world.layout.plot);
+    (!world || world.layout.plot || entry.study);
   const horizontal = left && !isCraft() && !isMaterial() ? Math.min(124, w * 0.14) : 0;
   const vertical =
     world || immersive || isCraft() || isMaterial()
@@ -784,6 +806,11 @@ function frameCamera() {
         const x = world.layout.route(z) + u;
         camera.position.set(x, world.layout.elevation(x,z)+1.65,z);
         orbit.target.set(world.layout.route(tz)+tx, camera.position.y-1.14, tz);
+      }
+      if (entry.study) {
+        const pose = entry.year ? farmViews.Gate : [0,1.65,4,0,1.5,0];
+        camera.position.fromArray(pose);
+        orbit.target.fromArray(pose,3);
       }
       if (world.layout.plot) {
         const p =
@@ -964,7 +991,7 @@ function render(time, measured = false, freezeGrass = false) {
     !$('metrics').hidden ||
     world?.trees.pending ||
     ((world || (patch && (!patch.tile || (patch.count && $('materialMap').value === 'lit'))))
-      && state.wind > 0 && !(software && (entry.street || patch?.tile)))
+      && state.wind > 0 && !(software && (entry.street || entry.study || patch?.tile)))
   )
     invalidate();
 }
@@ -1129,8 +1156,23 @@ $('reference').onclick = () => compare(!comparing);
 $('photoToggle').onclick = () => compare(true);
 $('closePhoto').onclick = () => compare(false);
 $('overview').onclick = overview;
+const bayChoice = $('bayChoice');
+bayChoice.add(new Option('All eight bays',''));
+bays.forEach((bay,i) => {
+  const roof = materials.entries.find(f=>f.id===bay[3]);
+  bayChoice.add(new Option((i+1)+' · '+roof.en,String(i)));
+});
+bayChoice.onchange = () => inspectStreet(bayChoice.value === '' ? entry.start : bayView(+bayChoice.value));
+$('builtDetail').onclick = async () => {
+  const i = bays.findIndex(bay=>bay.includes(entry.id));
+  comparing = false;
+  await select('scenes','bays','orbit');
+  if (entry.id !== 'bays') return;
+  bayChoice.value = String(i);
+  inspectStreet(bayView(i));
+};
 function inspectStreet(pose) {
-  if (loading || !world || !entry.street || suite.running) return;
+  if (loading || !world || !(entry.street || entry.study) || suite.running) return;
   setView('orbit');
   camera.position.fromArray(pose);
   orbit.target.fromArray(pose,3);
@@ -1304,6 +1346,10 @@ const suite = benchmark({
 $('compareWalk').onclick = () => suite.ready('canopy');
 function route() {
   const [id, a, b, ...recipe] = location.hash.slice(1).split('/');
+  if (id === 'materials' || id === 'scenes') {
+    comparing = recipe.at(-1) === 'compare';
+    if (comparing) recipe.pop();
+  }
   if (id === 'materials') readRecipe(materials.entries.find(f => f.id === a), recipe);
   deepLink(id, recipe.join('/'));
   const mode = recipe[0];

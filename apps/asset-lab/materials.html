@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Material studies · Zborov Asset Lab</title>
+<link rel="icon" href="./mark.svg">
+<style>
+@font-face{font-family:News;src:url(./vendor/newsreader-latin-wght-normal.woff2)}
+@font-face{font-family:Sans;src:url(./vendor/dm-sans-latin-wght-normal.woff2)}
+*{box-sizing:border-box}
+body{color:#1d392f;background:#f7f7f0;font:15px/1.48 Sans,system-ui,sans-serif;margin:0 auto;padding:24px 4vw 60px;max-width:1480px}
+header{display:flex;gap:12px;align-items:center;font-weight:650}
+header a{text-decoration:none}header a:first-of-type{margin-right:auto}
+h1,h2,h3{font-family:News,Georgia,serif;font-weight:530;margin:0;line-height:1.08}
+h1{font-size:clamp(38px,5.4vw,72px);margin-top:38px;letter-spacing:-.035em}
+h2{font-size:32px;margin:40px 0 18px}
+h3{font-size:24px}
+p{max-width:72ch}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+a{color:#245f4b;text-underline-offset:3px}
+nav a,.action{background:white;padding:8px 13px;border-radius:20px;text-decoration:none;font-size:14px;border:1px solid #ced9cf}
+a:hover{color:#9b4a22}
+nav a:hover,.action:hover{background:#ecf2e8}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(348px,100%),1fr));gap:17px}
+article{display:flex;flex-direction:column;padding:15px 16px;border:1px solid #dce2d8;background:white;border-radius:13px;scroll-margin:10vh}
+article:target{outline:3px solid #547962}
+small{font-size:12px;display:block;color:#57665c;margin-top:auto}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:5px;color:#526357;text-decoration:none;margin:14px 0 0}
+.pair img{width:100%;height:clamp(156px,14vw,222px);object-fit:cover;border-radius:5px;background:#e6e7dd;display:block}
+.pair span{font-size:12px}
+
+article p{font-size:14px}
+.action{margin-top:14px;align-self:flex-start;background:#25503e;color:white;border:0}
+.action:hover{color:#1d392f}
+</style>
+<header id="top"><img src="./mark.svg" alt="" width="31"><a href="./#materials/limewash/sample">Zborov · Asset Lab</a><a href="./#scenes/bays/orbit">Bays</a><a href="./#scenes/farm-1910/orbit">1910</a><a href="./#scenes/farm-1950/orbit">1950</a></header>
+<h1>Material studies</h1>
+<p>Compare 59 procedural surfaces and three assemblies with photographs. Open a pair for the full frame and a movable model. The dates below belong to the sources. Both farmsteads are hypothetical.</p>
+<nav aria-label="Jump to a study"></nav>
+<main></main>
+<script type="module">
+import records from './material-photos.js';
+function el(parent,tag,text,attrs={}){
+  const node=document.createElement(tag);
+  node.textContent=text;
+  Object.assign(node,attrs);
+  parent.append(node);
+  return node;
+}
+const groups=['Paths and verges','M1 · Walls and foundations','M2 · Timber','M3 · Roofs','M4 · Working ground','M5 · Assemblies','Farm equipment and buildings'];
+const main=document.querySelector('main');
+for(const [i,title] of groups.entries()){
+  el(document.querySelector('nav'),'a',title,{href:'#group-'+i});
+  el(main,'h2',title,{id:'group-'+i});
+  const section=el(main,'section','');
+  for(const [id,r] of Object.entries(records)){
+    if((r.file?r.phase:6)!==i)continue;
+    const article=el(section,'article','',{id});
+    el(article,'h3',r.name);
+    const scene=i===5;
+    const href='./#'+(scene?'scenes/'+id+'/orbit':'materials/'+id+'/sample')+'/compare';
+    if(r.file){
+      const pair=el(article,'a','',{className:'pair',href});
+      el(pair,'img','',{src:(scene?'scenes-':'materials-')+id+'.png',alt:r.name+' model',loading:'lazy'});
+      el(pair,'img','',{src:r.file,alt:r.name+' reference',loading:'lazy'});
+      el(pair,'span',r.sk,{lang:'sk'});
+      el(pair,'span',r.date);
+    }
+    el(article,'p',r.caption);
+    const details=el(article,'small',r.code+' · '+(r.file?'':r.date+' · '));
+    el(details,'a',r.credit,{href:r.source});
+    details.append(' · ');
+    el(details,'a',r.license,{href:r.terms});
+    if(r.file)el(article,'a','Compare in 3D →',{className:'action',href});
+  }
+  el(main,'p','').append(Object.assign(document.createElement('a'),{href:'#top',textContent:'Back to top'}));
+}
+document.getElementById(location.hash.slice(1))?.scrollIntoView();
+</script>
+</html>

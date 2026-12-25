@@ -271,8 +271,21 @@ const licensePaths = {
   'CC0 1.0': 'publicdomain/zero/1.0/',
 };
 
-export function showPhoto(info, view, more) {
+export function showPhoto(info, view, more, ref) {
   const $ = (id) => document.getElementById(id);
+  $('more').textContent = ref ? 'All studies' : 'Gallery ↗';
+  if (ref) {
+    $('photo').src = './'+ref.file;
+    $('photo').alt = info.en+' · '+ref.caption;
+    $('photoName').textContent = info.sk;
+    $('caption').textContent = ref.caption;
+    $('credit').textContent = ref.credit;
+    $('credit').href = ref.source;
+    $('license').textContent = ref.license;
+    $('license').href = ref.terms;
+    $('more').href = './materials.html#'+info.id;
+    return;
+  }
   const key = view === 'tree' || view === 'bark' ? view : 'leaf';
   const [file, credit, license, caption, ext = 'jpg'] = photos[info.kind][key];
   const commons = 'https://commons.wikimedia.org/wiki/';

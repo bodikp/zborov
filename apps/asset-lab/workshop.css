@@ -188,3 +188,6 @@
 #streetPose button {padding:0 5px}
 #streetLite {display:block;margin:.65rem 0}
 #streetLight[hidden],#streetLite[hidden] {display:none}
+#studyOptions p { font-size:12px; line-height:1.45; color:var(--dim); margin:10px 0 }
+#bayChoice { width:100%; margin-top:6px }
+.studyIndex { display:block; font-size:13px; margin:12px 0; color:var(--green) }

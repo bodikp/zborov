@@ -15,6 +15,7 @@ Public sources for Zborov in the Bardejov district of Slovakia. Each record keep
 | [Makovica Castle](castle/README.md) | [Plans and photographs](castle/images.md), [videos](castle/README.md#videos), inventories, letters, archaeology and comparative objects |
 | [Maps and terrain](maps/README.md) | Military surveys, the 1955 map, historical aerials, orthophotos and LiDAR |
 | [Streets](streets/README.md) | Dated street panoramas and OpenStreetMap features |
+| [Lab materials](materials/README.md) | [59 finishes and farmstead references](materials/README.md), [period choices and review](materials/study.md) |
 | [Reconstruction methods](methods/README.md) | [Proposed dates and Asset Lab comparison](methods/periods.md), photogrammetry, scene geometry, lighting and navigation |
 
 ## Investigating a house around 1955

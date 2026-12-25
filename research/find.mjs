@@ -11,6 +11,7 @@ const types = {
   material: 'materiál', video: 'video', licence: 'licencia',
 }
 const themes = {
+  materials: 'materiály',
   archives: 'archívy', castle: 'hrad', interiors: 'interiéry', landmarks: 'pamiatky',
   maps: 'mapy', methods: 'metódy', streets: 'ulice', village: 'obec',
 }

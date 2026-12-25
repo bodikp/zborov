@@ -15,6 +15,7 @@ Verejne dostupné pramene k dejinám Zborova v okrese Bardejov. Pri každom záz
 | [Hrad Makovica](castle/README.md) | [Plány a fotografie](castle/images.md), [videá](castle/README.md#videá), inventáre, listy, archeológia a predmety na porovnanie |
 | [Mapy a terén](maps/README.md) | Vojenské mapovania, mapa z roku 1955, historické letecké snímky, ortofotomapy a LiDAR |
 | [Ulice](streets/README.md) | Datované panorámy ulíc a objekty na mape OpenStreetMap |
+| [Materiály v aplikácii](materials/README.md) | [59 povrchov a predlohy gazdovstva](materials/README.md), [obdobia a kontrola](materials/study.md) |
 | [Metódy rekonštrukcie](methods/README.md) | [Návrh období a porovnanie v aplikácii Asset Lab](methods/periods.md), fotogrametria, geometria scény, osvetlenie a pohyb v scéne |
 
 ## Ako zistiť podobu domu okolo roku 1955

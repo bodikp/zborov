@@ -1,31 +1,10 @@
 import {getFinish,span,hard} from './catalog.js';
 import {random} from '../ground/catalog.js';
 
-const {min,max,floor,abs,sqrt,imul,round}=Math;
-const saturate=t=>max(0,min(1,t));
-const mix=(a,b,t)=>a+(b-a)*t;
-const mod=(a,k)=>((a%k)+k)%k;
-const ease=x=>x*x*(3-2*x);
-const step=(a,b,x)=>ease(saturate((x-a)/(b-a)));
-function hash(x,y,s){
-  let k=imul(x,1597334677)^imul(y,3812015801)^imul(s,71432981);
-  k=imul(k^(k>>>15),2246822519);
-  return ((k^(k>>>13))>>>0)/4294967296;
-}
-// All fields wrap at the same millimetre boundary, including particles and normals.
-function noise(n,m,rng){
-  const f=new Float32Array(n*n),p=new Float32Array((m+1)*(m+1));
-  for(let y=0;y<=m;y++)for(let x=0;x<=m;x++)
-    p[y*(m+1)+x]=y===m?p[x]:x===m?p[y*(m+1)]:rng()-.5;
-  for(let j=0;j<n;j++){
-    const y=j*m/n,t=ease(y-floor(y)),k=floor(y)*(m+1);
-    for(let i=0;i<n;i++){
-      const x=i*m/n,u=ease(x-floor(x)),z=k+floor(x);
-      f[j*n+i]=mix(mix(p[z],p[z+1],u),mix(p[z+m+1],p[z+m+2],u),t);
-    }
-  }
-  return f;
-}
+import {mix,mod,step,hash,noise} from './fields.js';
+import {construction,straw} from './construction.js';
+
+const {min,max,floor,abs,sqrt,round}=Math;
 function base(n){
   return {n,rgb:new Uint8ClampedArray(n*n*4),height:new Float32Array(n*n),
     rough:new Uint8ClampedArray(n*n),cover:new Uint8ClampedArray(n*n)};
@@ -92,6 +71,18 @@ function layer(f,n,seed,wear){
   const t=base(n),{rgb,height,rough,cover}=t,{kind,color,id}=f,rng=random(seed);
   const A=noise(n,4,rng),B=noise(n,12,rng),C=noise(n,38,rng),D=noise(n,126,rng),E=noise(n,311,rng);
   const r=color>>16,g=(color>>8)&255,b=color&255;
+  if(f.phase){
+    construction(f,t,seed,wear,A,B,C,D,E);
+    if(kind==='farm'){
+      scatter(t,rng,8,5800,.25,id==='trampled'?89:140,49,.5);
+      if(id==='macadam'){
+        scatter(t,rng,15,18000,.33,153,68,.23);
+        scatter(t,rng,45,850,.27,143,65,.17);
+      }
+      if(id==='litter')straw(t,rng);
+    }
+    return t;
+  }
   const block=kind==='block'||kind==='stone',road=kind==='road',loose=kind==='loose',turf=kind==='turf';
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){
     const x=(i+.5)*span/n,y=(j+.5)*span/n,p=j*n+i,z=p*4;

@@ -1,5 +1,7 @@
 # Reference photography
 
+For Lab surface and farmstead thumbnails see the [English source register](../../../research/materials/README.md) or [Slovak register](../../../research/sk/materials/README.md). Each ML identifier corresponds to the lowercase file stem in `materials/` after dropping the prefix. The MF records are external links.
+
 The Asset Lab displays these Wikimedia Commons photographs as reduced previews. Some previews have also been re-encoded. The images retain their individual licenses and are separate from the generated models and their textures.
 
 Each tree, foliage and bark photograph illustrates a feature of the species. They can show different individuals, ages and seasons. The crack willow photographs use the name *Salix fragilis* on Commons. They serve as visual references for the willow group without establishing the hybrid identity of each specimen.
