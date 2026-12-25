@@ -45,6 +45,12 @@ export function landmarkAsset({entry,scene,camera,nav,renderer,notify}) {
     });
     resources.forEach(resource=>resource.dispose());
   }
+  let baked=true;
   return {root,bounds,radius,filename:'zborov-'+entry.id,frame,dispose,
+    get baked(){return !renderer?.cpu&&materials?.pages.has(index)?baked:null},
+    toggleLight(){
+      baked=materials.lighting(index,!baked);
+      notify();
+    },
     setup(){},pick(){},draw(){renderer.render(scene,camera)}};
 }

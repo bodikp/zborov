@@ -18,6 +18,12 @@ for the immersive site. Check the revision.json in each root.
 
 - apps/asset-lab owns catalogue and experiment UI. The Lab copies browser modules
   next to its HTML. Its renderer modules are copied from packages/renderer only.
+  The full build generates study-index.json from the public registers, map and
+  packaged renders. studies.js reads the deployed G7 manifest separately so a
+  release with restored pairs has the right comparison links. Page controllers
+  supply study actions to study.js. Only Geometry and Production share a free
+  camera through assets/scenes/lab-camera.js. Local models and registered
+  photographs keep their own coordinate systems.
 - apps/world owns the Lab's survey viewer. The same scene factory feeds
   tools/prepare-world.mjs. Keep the plan, survey shading and orbit controls.
 - apps/zborov owns the immersive interface, touch preferences, language resources,

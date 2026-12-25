@@ -104,6 +104,8 @@ function sync(){
   $('test').disabled=failed||!live;
   $('lang').disabled=running;
   history.replaceState(null,'','#view='+v.id+'&mode='+mode);
+  window.updateStudy({page:'g8',id:'duklianska',title:walking?'Duklianska 26–30':'Duklianska '+v.house+' · SV-0'+v.id,
+    sk,station:v.id,mode,choose:id=>select(spec.views.find(view=>view.id===id)),active:still||split?'render':'model'});
   if(still)progress('');
   else if(!live&&!loading)start3D();
   else if(!live)progress(tr('Preparing live view…','Príprava 3D…'));

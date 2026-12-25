@@ -1,8 +1,10 @@
 // Keep the experiment's own toolbar and bilingual switch below the workspace.
+import './study.js';
 import {icon,visitorURL} from './ui.js';
 const header=document.querySelector('header.studyNav');
 const from=new URLSearchParams(location.search).get('from');
 if(document.querySelector('.photoBar')&&['map','scenes'].includes(from))header.dataset.section=from;
+if(from==='production')header.dataset.section='scenes';
 const toggle=document.getElementById('lang');
 const links=document.createElement('div');
 links.setAttribute('role','navigation');

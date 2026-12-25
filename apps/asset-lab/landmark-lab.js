@@ -67,6 +67,8 @@ function filterList(){
 function openView(id){
   if(!byId.has(id))id='R38';
   item=byId.get(id);
+  window.updateStudy?.({page:'landmarks',id:item.site,title:sites[item.site]+' · '+id,station:id,
+    choose:openView,from,active:'photos'});
   if(![...$('list').options].some(o=>o.value===id)){
     $('site').value='';$('filter').value='';list();
   }
@@ -440,11 +442,11 @@ const subject=params.get('subject'), from=params.get('from');
 if(['sophia','manor'].includes(subject)) {
   $('site').value=subject;
   const back=$('back');
-  if(['assets','scenes','map'].includes(from)){
-    const label={assets:'Assets',scenes:'Scenes',map:'Map'}[from];
+  if(['assets','scenes','map','production'].includes(from)){
+    const label={assets:'Assets',scenes:'Scenes',map:'Map',production:'Production'}[from];
     back.textContent='← Back to '+label;
     back.hidden=false;
-    back.href=from==='assets'?'./#landmarks/'+subject+'/orbit':'./world/?'+(from==='scenes'?'scene':'plan')+'#'+subject;
+    back.href=from==='production'?'./production.html#'+subject:from==='assets'?'./#landmarks/'+subject+'/orbit':'./world/?'+(from==='scenes'?'scene':'plan')+'#'+subject;
     if(document.referrer && new URL(document.referrer).origin===location.origin && history.length>1)
       back.onclick=e=>{if(!e.metaKey&&!e.ctrlKey){e.preventDefault();history.back()}};
   }
