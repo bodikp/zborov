@@ -1,20 +1,8 @@
-# Finishing a Zborov task
+# Working on Zborov
 
-Several agents share `main`. Unless the user requests a different workflow,
-finish each change by updating the existing [public Asset Lab](https://zborov-lab.bodikp.chatgpt.site/).
+Several agents share `main`. Unless the user asks for a different workflow, finish each task that changes the repo as follows.
 
-1. Fetch `origin` and merge the latest `origin/main` with the task's work.
-   Preserve other agents' changes and leave unrelated local edits alone.
-2. Test the integrated change, commit it and push to `main`. If the branch
-   advanced, fetch, merge and retest before retrying. Never force-push.
-3. Build and redeploy the Lab from the pushed commit. Follow the
-   [release steps](README.md#deploying-the-asset-lab-through-chatgpt) and
-   [media checks](docs/architecture.md#full-release-inputs). Keep the Cycles
-   gallery, baked light maps and G7 and G8 comparisons intact.
-4. Check the remote branch and current Site version again before publishing.
-   If another agent shipped changes, integrate them before redeploying.
-   Verify the live [revision](https://zborov-lab.bodikp.chatgpt.site/revision.json)
-   and the changed views, then share a direct Lab link and the commit.
-
-Keep hosting credentials and settings outside this repository. The separate
-immersive village Site has its own release process and audience.
+1. Fetch `origin/main` and merge the latest work into `main`. Preserve other agents’ changes when resolving conflicts.
+2. Review the diff, run the relevant checks and commit only the files for your task. Push to `origin/main`. If the branch advances, fetch and merge again, then retest and retry the push. Never force-push shared work.
+3. Redeploy the existing [Zborov Lab](https://zborov-lab.bodikp.chatgpt.site/) from the latest pushed revision. Follow the [Lab deployment guide](README.md#deploying-the-asset-lab-through-chatgpt) and [release media checklist](docs/architecture.md#full-release-inputs). Preserve the gallery, daylight maps and G7 and G8 comparisons. Keep the Site checkout and hosting configuration separate from this repository.
+4. Recheck GitHub and the current Site version before publishing. Check the [live revision](https://zborov-lab.bodikp.chatgpt.site/revision.json) against GitHub and share a link to the affected Lab view. If another agent has already published a newer revision containing your work, keep that deployment.
