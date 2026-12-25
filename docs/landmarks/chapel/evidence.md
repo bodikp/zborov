@@ -1,6 +1,6 @@
 # St Anne’s Chapel · Kaplnka sv. Anny
 
-[2026 choices and checks](versions/2026.md) · [Evidence workflow](../README.md)
+[2026 choices and checks](versions/2026.md) · [1955 study](versions/1955.md) · [Evidence workflow](../README.md)
 
 The freestanding octagon in St Margaret’s churchyard has a street door, two high side windows and a low framed slab on the opposite wall. These features distinguish it from the parish church’s attached chapels. The neighbouring tower sometimes overlaps the small lantern. Read the roofline separately in each view.
 

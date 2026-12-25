@@ -137,13 +137,13 @@ export function study(canvas,redraw){
     grassSeed.value.set(Math.cos(a+angle),Math.sin(a+angle),index);
     ground.position.set(X,h-.02,Z);
     sun.target.position.set(X,h+10,Z);
-    sun.position.set(index===2?31:-26,40,index===2?29:16).applyAxisAngle(new T.Vector3(0,1,0),a+angle).add(sun.target.position);
+    sun.position.set(index===2?22:index===3?25:-26,40,index===2?42:16).applyAxisAngle(new T.Vector3(0,1,0),a+angle).add(sun.target.position);
     setting.show(index,index<2&&withGrounds&&!inside&&!!context);
     scene.background=inside?daylight:materials.sky||daylight;
     scene.backgroundIntensity=1.1;
     const baked=materials.lighting(index,useBake);
     materials.room.value=inside?1:0;
-    sun.intensity=inside?0:baked?(index===2?2.88:.66):1.28;
+    sun.intensity=inside?0:baked?[.66,.66,4.38,1.32][index]:1.28;
     sun.castShadow=!inside;
     lights.forEach((set,i)=>set.forEach(light=>light.visible=inside&&i===index&&!baked));
     lamp.intensity=inside&&!baked?2.6:0;

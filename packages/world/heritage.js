@@ -1,3 +1,4 @@
+import {at} from './atlas.js'
 import {parishFinish} from './parishFinish.js'
 import {landmarkFinish,pigment} from './landmarkFinish.js'
 import {parish,edgePoint} from './precincts.js'
@@ -9,18 +10,44 @@ export const landmarkIds=['manor','sophia','margaret','chapel']
 export const frames=places.map(p=>p.slice())
 frames[3][3]-=half
 export function landmarks(maps,groups,solids,modern,isolated=false){
+ // One material history per building. Strengths are visual estimates,
+ // separate from pigment and independent of temporary wetness.
+ const profiles=modern?[
+  {grain:.76,roll:.006,splash:.22,runoff:.13}, // S21–22
+  {grain:.65,roll:.006,splash:.15,runoff:.09}, // R38, restored
+  {grain:1.12,roll:.009,splash:.52,runoff:.29}, // M02–03
+  {grain:.85,roll:.007,splash:.32,runoff:.18}, // M01, LM-ANNE-38
+ ]:[
+  {grain:1.23,roll:.009,splash:.52,runoff:.27}, // S01, approximate
+  {grain:1.32,roll:.011,splash:.46,runoff:.24}, // R12–14, broken tower caps
+  {grain:1,roll:.008,splash:.27,runoff:.12},
+  {grain:1,roll:.008,splash:.27,runoff:.12},
+ ]
+ const coats=frames.map(([u,v,h],i)=>{
+  const [x,z]=at(u,v)
+  return {id:landmarkIds[i],origin:[x,h,z],sills:[],...profiles[i]}
+ })
  let brush,B,R,Q,D,rot,finish,study
  function start(i){
   brush=painter(maps,groups[i],solids,['Šerédy manor','St Sophia','St Margaret'][i])
   brush.trace(["50952056","50952090","51103422"][i])
-  finish=modern&&i<2?landmarkFinish(maps,groups[i],i,frames[i],solids,isolated):null
+  brush.coat(coats[i])
+  finish=modern&&i<2?landmarkFinish(maps,groups[i],i,frames[i],solids,isolated,coats[i]):null
   ;({block:B,roof:R,face:Q,round:D,turned:rot}=brush)
   study=isolated&&modern&&i<2
-  const [x,z,h,a]=frames[i];brush.frame(x,z,a,h);if(modern)shell(brush,i,study)
+  const [x,z,h,a]=frames[i]
+  brush.frame(x,z,a,h)
+  if(modern&&i===2){
+   // M03 shows local darkening at the tower/nave return. No attribution
+   // to a particular leak or species, and no transfer to the 1955 coat.
+   coats[i].marks=[{source:'M03',point:brush.xyz(-4.25,2.45,-3.85),radius:2.2,height:4.1,amount:.94}]
+  }
+  if(modern)shell(brush,i,study)
  }
  const lime=modern?0xf8f0de:0xe1d4b6, band=modern?0xd7c59c:0xcfbc95, dark=0x352c24,iron=0x232e32,lead=0x4e6667,window=0x243237
  function bay(x,y,z,w,h,a=0,arch=false,ped=false,door=false,grille=false){
    const {B,Q}=rot(x,z,a), foot=y-h/2, rad=arch?w/2:0, top=y+h/2-rad
+   if(!door&&(!study||arch||z!==12.4))brush.sill(x,foot-.14,z,w+.42,a)
    if(study&&!door&&finish.casement(x,y,z,w,h,a,arch))return
    const stone=modern?0xe0ca99:0xcabc9e, inset=door?0x4d3021:grille?0x1e2929:window
    if(finish&&!door)finish.window(x,y,z,w,h,a,arch,ped,grille)
@@ -103,10 +130,10 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
  }
  start(0)
  const stone=modern?0xe8e3d8:0xe9e0ce,roof=modern?0xa85432:0x77756a,roofing=modern?'tile':'metal',e=modern?9.45:9.05,peak=modern?19.7:20.25
- if(!modern)B('wall',stone,0,(e-.9)/2,0,18,e+.9,18,0,true,.58)
- B('wall',stone,-1.02,(e-.92)/2,10.66,6.24,e+.92,3.48,0,true,.64)
+ if(!modern)B('wall',stone,0,(e-.9)/2,0,18,e+.9,18,0,true,.58,[0,1,2,3])
+ B('wall',stone,-1.02,(e-.92)/2,10.66,6.24,e+.92,3.48,0,true,.64,[0,1])
  const ht=modern?12.3:11.85
- B('wall',stone,-6.5,(ht-.9)/2,10.47,5,ht+.9,3.86,0,true,.61)
+ B('wall',stone,-6.5,(ht-.9)/2,10.47,5,ht+.9,3.86,0,true,.61,[0,3])
  if(!modern)for(let [x,z,w,d]of [[0,0,18,18],[-1.04,10.66,6.25,3.48],[-6.5,10.47,5,3.86]])cornice(x,z,4.85,w,d,0xe5ddc5)
  cornice(0,0,e-.18,18,18,stone)
  const shoulder=study?5.75:3.86
@@ -189,8 +216,8 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
  finish?.apply()
  start(1)
  const facade=modern?0xfaf8ef:0xd4cbbb
- if(!modern)B('wall',facade,0,5.3,-2.88,15.8,12.04,21.04,0,true,.55)
- if(!modern)B('wall',facade,0,5.3,9.91,6.11,12.04,5.58,0,true,.57)
+ if(!modern)B('wall',facade,0,5.3,-2.88,15.8,12.04,21.04,0,true,.55,[0,1,2,3])
+ if(!modern)B('wall',facade,0,5.3,9.91,6.11,12.04,5.58,0,true,.57,[0,1,2,3])
  B('wall',facade,0,14.53,9.9,6.11,6.48,5.59,0,true)
  for(const z of [7.18,12.7])Q('wall',facade,[-3.05,17.7,z],[3.05,17.7,z],[0,22.5,z],[0,22.5,z])
  for(let j of [-1,1]){
@@ -201,7 +228,7 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
  for(let y of (modern?[11.21]:[6.6,11.21]))cornice(0,-2.88,y,15.8,21.04)
  for(let j of [-1,1]){
   let x=j*6.25
-  B(modern?'wall':'worn',facade,x,modern?10.9:10.54,10.7,6.4,modern?23.5:23.48,6.4,0,true,.61)
+  B(modern?'wall':'worn',facade,x,modern?10.9:10.54,10.7,6.4,modern?23.5:23.48,6.4,0,true,.61,[0,1,2,3])
   for(let y of [6.6,11.32,20.08])cornice(x,10.7,y,6.4,6.4,modern?0x746e59:0x948468)
   if(modern){
    if(study){
@@ -307,7 +334,7 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
   })
  }
  const cream=0xeee6d0,copper=modern?0x647274:0x647778
- if(!modern)B('wall',cream,0,12.4,0,8.5,27.2,8.5,0,true,.65)
+ if(!modern)B('wall',cream,0,12.4,0,8.5,27.2,8.5,0,true,.65,[0,1,2,3])
  if(modern)for(const sign of [-1,1])brush.rect(4.54*sign,6.29,4.54,1.34,13.48,2.71,sign*PI/4)
  previous(()=>{
   if(modern){
@@ -342,13 +369,13 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
   R('metal',copper,0,26.07,0,8.44,8.44,3.4,4.14,4.14)
   D('metal',0xc0cbcf,0,0,28,3.24,.09,11.5,8,PI/8);spire(0,0,39.5,1.44)
  })
- if(!modern)B('wall',cream,0,4.54,-13.73,13.1,10.23,19.5,0,true,.64)
+ if(!modern)B('wall',cream,0,4.54,-13.73,13.1,10.23,19.5,0,true,.64,[0,1,2,3])
  R('metal',copper,0,9.72,-13.73,14.14,20.55,4,.03,16)
- if(!modern)B('wall',cream,.1,4.5,-25,10.14,10.05,8.53,0,true)
+ if(!modern)B('wall',cream,.1,4.5,-25,10.14,10.05,8.53,0,true,.82,[0,1,2,3])
  R('metal',lead,0,9.4,-25,11,9.6,3,.15,4)
  for(let j of [-1,1])for(let z of [-6.21,-11.37,-16.53,-21.69]){
    bay(j*6.55,5.5,z,1.33,5,j*half,true,false,false,true)
-   B('wall',cream,j*6.82,3.22,z-2.22,1.12,7.26,1.01,0,true)
+   B('wall',cream,j*6.82,3.22,z-2.22,1.12,7.26,1.01,0,true,.82,[0,2,j>0?1:3])
  }
  previous(()=>{
   D('metal',lead,0,-17.5,13.15,1,1,2.88,8);D('metal',lead,0,-17.5,16,1.46,.045,4.82,8);spire(0,-17.5,20.79)
@@ -362,8 +389,9 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
   ;({block:B,roof:R,face:Q,round:D,turned:rot}=brush)
  }
  brush.trace("51103425")
+ brush.coat(coats[3])
  brush.frame(75.61,-315.94,modern?.21:-.18,-146.58);if(modern)shell(brush,3)
- if(!modern)D('wall',0xf1cf93,0,0,-.69,3.79,3.79,5.99,8,PI/8)
+ if(!modern)D('facade',0xf1cf93,0,0,-.69,3.79,3.79,5.99,8,PI/8)
  if(!modern)brush.rect(0,2.23,0,6.97,6.23,6.97)
  previous(()=>{
   if(!modern)D('metal',copper,0,0,5.3,4.22,1.02,2.04,8,PI/8)
@@ -390,7 +418,7 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
  if(modern){
   const chapel=groups[isolated?3:2]
   for(const g of new Set([groups[2],chapel]))g.children.forEach(pigment)
-  parishFinish(maps,groups[2],2,frames[2],solids)
-  parishFinish(maps,chapel,3,frames[3],solids)
+  parishFinish(maps,groups[2],2,frames[2],solids,coats[2])
+  parishFinish(maps,chapel,3,frames[3],solids,coats[3])
  }
 }

@@ -17,6 +17,7 @@ import {at,grid,angle} from './atlas.js'
 import {H,hash,noise} from './land.js'
 import {old,modern} from './rooftops.js'
 import {landmarks} from './heritage.js'
+import {pigment} from './landmarkFinish.js'
 import {painter,tint} from './villageCraft.js'
 import {span,bridges,villageStep} from './ford.js'
 import channel from './channel.json' with {type:'json'}
@@ -272,6 +273,15 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
   for(const detail of layer[2].children)if(detail.isGroup)for(const child of detail.children)
     if(child.name.endsWith(' · metal'))roofs.push(child)
   let street
+  if(!now&&typeof window!=='undefined'&&!maps.surveyOnly){
+   // Historical shells have their own paint and roofs, with live light.
+   const finishes=finishLibrary()
+   layer.forEach((group,i)=>group.traverse(mesh=>{
+    if(!mesh.isMesh||!(mesh.geometry.userData.plaster||mesh.name.endsWith(' · metal')))return
+    pigment(mesh)
+    applyLandmarkFinish(finishes,mesh,i,year)
+   }))
+  }
   if(now&&typeof window!=='undefined'&&!maps.surveyOnly){
    const meshes=[local,...layer].flatMap(g=>g.children.filter(o=>o.isMesh))
    const finishes=finishLibrary(),details=[]

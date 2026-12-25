@@ -1,6 +1,42 @@
-# Surfaces for the 2026 landmarks
+# Shared architectural finishes
 
 [St Sophia comparisons](sophia/versions/2026.md#review) · [Šerédy manor comparisons](manor/versions/2026.md#review) · [Material catalogue](../../assets/materials/catalog.js)
+
+## Four buildings, two periods
+
+The review began on `e1c9fe5`. The [catalogue](../../assets/materials/catalog.js) contains 59 finishes at 1.2 m per tile, including seven lime, plaster and mortar choices. The [tile generator](../../assets/materials/tile.js) already supports seed, wear, wetness and blending. The [map adapter](../../assets/materials/mesh.js) shares packed occlusion and roughness. The limitation was in eight fixed architectural recipes and how the renderer assigned them to individual panels. No additional source photographs or base textures were needed.
+
+| Surface | Reuse | When to change it |
+| --- | --- | --- |
+| Lime and smooth plaster | `limewash` and `skim` with the existing colour, normal and packed maps | Adjust grain, roll radius and exposure per building. Reserve the other plaster variants for confirmed roughness or damage. |
+| Roof | `clay` and `standing` | Set contrast and roughness for the covering. Limit glare on dull sheet. Keep the historical nave roof at St Sophia separate. |
+| Cut stone and paving | `ashlar`, `flags` and the existing role-based floor shader | Resolve joint spacing and contact before raising contrast. Fade fine aggregate at distance. |
+| Wood and ground | `joinery` and `turf` | Check board direction, planting and period evidence independently. |
+
+## Use on another building
+
+1. Build the wall from independent quads using [the painter](../../packages/world/villageCraft.js). Set the frame first. Give each building and period its own coat. Share that object between the shell and any separate trim painter so their marks and coordinate origin agree.
+2. Record only outward, rain-exposed faces. The block side order is +Z, +X, −Z, −X in the rotated block frame. A single `facade` face also opts in. Leave rooms, sheltered returns and unverified faces dry. Model a change in local grade with a separate coat origin. The present system uses a level datum per range.
+3. Register an actual sill at its lower edge in the wall plane. The renderer matches ends within 45 mm of a face and fades runoff over 1.25 m. For a visible persistent deposit use a small mark with a source ID, a point from `p.xyz`, horizontal radius, vertical radius and amount. Never transfer marks automatically across periods.
+4. Normalize the painter’s texture gain with `pigment(mesh)` once, then call `library.apply(mesh, 'skim', options)` on the wall. Share one [finish library](../../assets/materials/architecture.js) across the scene. Install daylight after the finish and dispose the library with the scene. Existing landmarks use `applyLandmarkFinish` for the same path in the Lab and visitor builds.
+
+```js
+// Illustrative 6 m wall with a sheltered rear. Y is the height above grade.
+const coat = {origin:p.xyz(0,0,0), grain:.8, roll:.007, splash:.24, runoff:.12, sills:[]}
+p.coat(coat)
+p.block('wall',0xeee6d0,0,1.8,0,6,3.6,.4,0,true,1,[0])
+// Only add this when the model includes the corresponding physical sill.
+p.sill(0,2.3,.2,2)
+```
+
+Tile options are `seed`, `wear`, `wet`, `contrast` and `roughnessFloor`. Each distinct combination allocates maps. The roughness floor applies to the packed map before the material multiplier. Adjust `bump`, `gain`, `ao`, `roughness` and `metalness` without duplicating textures. Keep variants bounded for large scenes. Test the actual target GPU before expanding to the whole village. The four additional vertex attributes cost 64 bytes per plaster vertex. The sill and mark arrays consume shader uniforms, so split unusually large facade batches before exceeding device limits.
+
+## Visual and geometry checks
+
+- A fixed 960 × 576 WebGL render of a 6 × 3.6 m test wall compared one quad with twelve under identical lights. Previously 19.3% of pixels exceeded two levels of mean absolute RGB difference out of 255. With the continuous finish none exceeded the threshold. This isolates subdivision, with constant vertex pigment and no lightmap. [Regression tests](../../tests/mineral.test.js) check UVs, corners, wetness, exposure, ranges and reserved charts.
+- [Mineral shading](../../assets/materials/mineral.js) pairs fully coincident convex turns within one range. It leaves unmatched or ambiguous edges alone. A shader roll affects highlights only. Give silhouette edges and large projecting sills physical geometry. Independently baked panels can still show a faint line.
+- Inspected all 20 **Compare** photographs plus the visible regions of M01 and S23 beside the renders, checking saved pose, aspect, door state and Cycles availability. The fit error refers to control points. It does not measure the quality of a material.
+- See [St Sophia](sophia/versions/2026.md#review), [Šerédy manor](manor/versions/2026.md#review), [St Margaret](margaret/versions/2026.md#review) and [St Anne](chapel/versions/2026.md#review). The two parish light pages were rebaked. Both projected roof boundaries retained the same aerial sample counts. The historical models use live lighting and have no period-specific photo fit.
 
 ## Original assessment
 

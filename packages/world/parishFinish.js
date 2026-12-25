@@ -66,6 +66,7 @@ function lancet(P,a,y,large){
   [w-.057,4.375,0xb9ac91],[w,4.383,stone],[w+.18,4.392,stone],[w+.18,4.231,lime]],.31)
  const {B,Q}=f
  B('metal',lead,0,base,4.334,2*w+.086,.045,.221)
+ P.sill(4.25*sin(a),base-.19,4.25*cos(a),2*w+.36,a)
  B('wall',stone,0,base-.104,4.287,2*w+.36,.17,.182)
  // Inclined sheet blades narrow inside the pointed head.
  const pitch=large?.156:.127
@@ -275,6 +276,7 @@ function fanlight(P,a,y,r){
   [r+.123,3.633,0xe4bb83],[r+.156,3.666,ochre],[r+.179,3.644,ochre],[r+.184,3.471,ochre]])
  for(const t of [-quarter,0,quarter])segment(f,0x4d3a32,0,y,r*sin(t),y+r*cos(t),3.558,.037)
  Q('wall',ochre,[-.089,y+r-.03,3.684],[.089,y+r-.03,3.684],[.142,y+r+.223,3.686],[-.142,y+r+.223,3.686])
+ P.sill(3.5*sin(a),y-.144,3.5*cos(a),2*r+.367,a)
  B('wall',ochre,0,y-.067,3.552,2*r+.367,.154,.19)
  B('wall',0xc69c67,0,y-.013,3.584,2*r+.426,.056,.243)
 }
@@ -353,11 +355,12 @@ function chapel(P){
  finial(P,9.934,1.224)
 }
 
-export function parishFinish(maps,parent,index,[u,v,h,a],solids){
+export function parishFinish(maps,parent,index,[u,v,h,a],solids,coat){
  const detail=new Group(),isChapel=index===3
  const P=painter(maps,detail,solids,isChapel?'St Anne trim':'St Margaret trim')
  P.trace(isChapel?'51103425':'51103422')
  P.frame(u,v,a,h)
+ P.coat(coat)
  if(isChapel)chapel(P)
  else tower(P)
  P.finish()

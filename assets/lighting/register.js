@@ -11,12 +11,12 @@ export default {
     "charts": 7665
   },
   "margaret": {
-    "signature": "295087d8",
+    "signature": "6210def4",
     "resolution": 1280,
     "charts": 7042
   },
   "chapel": {
-    "signature": "b0b36e68",
+    "signature": "2382e324",
     "resolution": 1280,
     "charts": 1713
   }

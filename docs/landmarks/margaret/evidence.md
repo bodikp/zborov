@@ -1,6 +1,6 @@
 # St Margaret · evidence
 
-[Workflow](../README.md) · [2026](versions/2026.md)
+[Workflow](../README.md) · [2026](versions/2026.md) · [1955 study](versions/1955.md)
 
 **Kostol sv. Margity Antiochijskej** · `margaret` · [site frame 2](../../../packages/world/heritage.js). The single pale tower belongs to the parish church. Its southern Rákóczi oratory is part of the church. The octagonal [St Anne’s chapel](../chapel/evidence.md) stands separately inside the same boundary. [St Sophia](../sophia/evidence.md) has twin towers on another parcel.
 

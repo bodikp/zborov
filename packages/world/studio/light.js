@@ -58,6 +58,7 @@ export function illuminate(meshes,done){
 export function finishPanels(meshes,maps){
  for(let m of meshes){
   const type=m.name.split(' · ').pop(),mat=m.material
+  if(mat.userData.continuousMineral)continue
   const normal={wall:'plastern',metal:'plastern',ceramic:'carpentryTileN',tile:'carpentryTileN',stone:'normal'}[type]
   if(normal&&maps[normal]&&!mat.normalMap){
    mat.normalMap=maps[normal]

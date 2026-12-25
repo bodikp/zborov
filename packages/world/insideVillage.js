@@ -99,10 +99,15 @@ export function shell(P,i,study=false){
  P.frame(u,v,a,h)
  const {block:B,face:F,round:D,turned:rot}=P
  const white=0xfdf7e9,gold=0xc18b38,brass=0xd0ad69,ink=0x292324,oak=0x754128,iron=0x484644,warm=0xf4d29a
- function solid(x,z,w,d,lo,hi,c=white,m='wall'){B(m,c,x,(lo+hi)/2,z,w,hi-lo,d,0,true,i>=2?.96:.68)}
- function crosswall(x,z,w,d,y,Y,opening,col=white){
-  for(let s of [-1,1])solid(x+s*(w+opening)/4,z,(w-opening)/2,d,-.8,y,col)
-  solid(x,z,w,d,y,Y,col)
+ // Only the outward side faces rain. The reverse often belongs to a hall.
+ function solid(x,z,w,d,lo,hi,c=white,m='wall',sides=[]){
+  const shade=i<2?.68:m==='wall'?1:.96
+  B(m,c,x,(lo+hi)/2,z,w,hi-lo,d,0,true,shade,sides)
+ }
+ function exterior(side,x,z,w,d,lo,hi,c){solid(x,z,w,d,lo,hi,c,'wall',[side])}
+ function crosswall(x,z,w,d,y,Y,opening,col=white,sides=[]){
+  for(let s of [-1,1])solid(x+s*(w+opening)/4,z,(w-opening)/2,d,-.8,y,col,'wall',sides)
+  solid(x,z,w,d,y,Y,col,'wall',sides)
  }
  function gate(z,w,H,d=.38,col=oak){
   for(let s of [-1,1]){
@@ -213,8 +218,8 @@ export function shell(P,i,study=false){
  }
  if(i===1){
   for(let s of [-1,1]){
-   solid(7.56*s,-2.88,.68,21.04,-.72,11.32)
-   solid(2.81*s,9.91,.49,5.58,-.72,11.32)
+   exterior(s>0?1:3,7.56*s,-2.88,.68,21.04,-.72,11.32)
+   exterior(s>0?1:3,2.81*s,9.91,.49,5.58,-.72,11.32)
    solid(s*5.25,7.36,5.28,.56,-.72,11.32)
    for(let j=0;j<4;j++){
     let z=5.85-j*4.83
@@ -239,7 +244,7 @@ export function shell(P,i,study=false){
    solid(6.22*s,-10.6,2.33,4.38,.08,8.6)
    frame(5*s,1.71,-10.76,1.9,3.21,-s*half,0x908780,s===1?0xd5c5ac:0x372414)
   }
-  solid(0,-13.16,15.8,.48,-.75,11.32);crosswall(0,12.4,6.11,.59,3.26,11.32,2.03)
+  exterior(2,0,-13.16,15.8,.48,-.75,11.32);crosswall(0,12.4,6.11,.59,3.26,11.32,2.03,white,[0])
   gate(12.69,2.02,3.05)
   B('pavers',0xcd9669,0,.014,-2.9,15.6,.18,21.1)
   B('pavers',0xca9368,0,.014,10.09,5.88,.18,5.44)
@@ -262,9 +267,9 @@ export function shell(P,i,study=false){
  }else if(i===2){
   // Tower passage, nave and the two oblique sides of the sanctuary.
   for(let s of [-1,1]){
-   solid(3.74*s,0,1.02,8.5,-.96,10.845)
-   solid(6.22*s,-13.73,.66,19.5,-.6,9.72)
-   solid(4.84*s,-25,.65,8.55,-.5,9.41)
+   solid(3.74*s,0,1.02,8.5,-.96,10.82,white,'wall',[0,s>0?1:3])
+   exterior(s>0?1:3,6.22*s,-13.73,.66,19.5,-.6,9.72)
+   exterior(s>0?1:3,4.84*s,-25,.65,8.55,-.5,9.41)
    solid(5.4*s,-23.13,2.12,.71,-.3,9.5)
    for(let z of [-6.21,-11.37,-16.53,-21.69]){
     lightWindow(s*5.86,z,5.45,1.46,4.83,-s*half)
@@ -284,13 +289,13 @@ export function shell(P,i,study=false){
    lightWindow(2.86*s,-28.84,5,1.09,4.86,0)
    B('wall',white,3.43*s,4.44,-27.26,4.11,9.3,.41,-s*.777,true)
   }
-  B('wall',white,0,18.413,0,8.501,15.18,8.501,0,true,.97)
+  B('wall',white,0,(10.82+26.003)/2,0,8.5,26.003-10.82,8.5,0,true,1,[0,1,2,3])
   B('stone',0xb5a282,0,-.128,4.55,2.68,.21,.52)
-  crosswall(0,3.94,8.5,.62,3.58,10.82,2.07);gate(3.91,2.06,3.52)
+  crosswall(0,3.94,8.5,.62,3.58,10.82,2.07,white,[0]);gate(3.91,2.06,3.52)
   arch(0,3.97,2.51,2.07,1.08,4.09,.66,white,0xceb997)
   crosswall(0,-4.14,13.1,.58,5.77,9.74,6.33)
   arch(0,-4.1,3.82,6.29,1.97,6.03,.63)
-  solid(0,-28.96,9.98,.61,-.5,9.42)
+  exterior(2,0,-28.96,9.98,.61,-.5,9.42)
   B('marble',0xbc885f,0,.02,-12.3,12.07,.2,22.11)
   B('marble',0xbb9475,0,.02,.2,7.63,.2,8.21)
   B('marble',0xd9b07f,0,.2,-21.25,10.07,.16,.71)
@@ -307,13 +312,12 @@ export function shell(P,i,study=false){
  }else if(i===3){
   for(let j=0;j<8;j++){
    let t=j*PI/4,s=sin(t),c=cos(t)
-   const {B}=rot(3.27*s,3.27*c,t)
    if(j===0){
-    crosswall(0,3.27,2.91,.46,2.694,5.33,1.24,0xf1e6c9)
+    crosswall(0,3.27,2.91,.46,2.694,5.33,1.24,0xf1e6c9,[0])
     arch(0,3.28,2.07,1.24,.62,3.067,.47,0xf1e6c9,white)
     gate(3.23,1.23,2.68)
    }else{
-    B('wall',0xf1e6c9,0,2.32,0,2.94,6.05,.46,0,false,.94)
+    P.block('wall',0xf1e6c9,3.27*s,2.32,3.27*c,2.94,6.05,.46,t,false,1,[0])
     P.rect(3.27*s,2.32,3.27*c,2.94,6.05,.46,t)
    }
    if(j%2===0&&j!==0&&j!==4)lightWindow(3.03*s,3.03*c,3.23,1.02,1.26,t+PI)
@@ -329,19 +333,19 @@ export function shell(P,i,study=false){
    F('marble',0xcabda3,v(a),v(a+PI/4),[0,.16,0],[0,.16,0])
   }
   altar(-2.42,4.31,2.92,true)
- }else manor(P,{solid,gate,arch,lustre,lightWindow,frame,crosswall},study)
+ }else manor(P,{solid,exterior,gate,arch,lustre,lightWindow,frame,crosswall},study)
  P.frame(places[i][0],places[i][1],places[i][3],places[i][2])
 }
-function manor(P,{solid,gate,arch,lustre,lightWindow,frame,crosswall},study){
+function manor(P,{solid,exterior,gate,arch,lustre,lightWindow,frame,crosswall},study){
  const {block:B,face:F,round:D}=P
  const white=0xf1dcc6,mid=0x805739,dark=0x3b3029
- for(let x of [-13.96,3.5])solid(x,0,.54,18,-.9,9.45,white)
- solid(-5.23,-8.73,18,.54,-.9,9.45,white)
- solid(-7.57,8.72,13.27,.56,-.9,9.45,white)
- solid(2.31,8.72,2.93,.56,-.9,9.45,white)
- solid(0,8.72,2.02,.56,3.86,9.45,white)
- for(let s of [-1,1])solid(s*1.36,9.91,.59,1.99,-.4,4.11,white)
- crosswall(0,10.67,3.36,.35,3.36,4.19,1.92,white)
+ for(let x of [-13.96,3.5])exterior(x>0?1:3,x,0,.54,18,-.9,9.45,white)
+ exterior(2,-5.23,-8.73,18,.54,-.9,9.45,white)
+ exterior(0,-7.57,8.72,13.27,.56,-.9,9.45,white)
+ exterior(0,2.31,8.72,2.93,.56,-.9,9.45,white)
+ exterior(0,0,8.72,2.02,.56,3.86,9.45,white)
+ for(let s of [-1,1])exterior(s>0?1:3,s*1.36,9.91,.59,1.99,-.4,4.11,white)
+ crosswall(0,10.67,3.36,.35,3.36,4.19,1.92,white,[0])
  gate(10.83,1.91,3.18, .36,0x65251d)
  if(!study)B('metal',0x544538,0,3.72,11.26,2.34,.131,1.29)
  B('marble',0xc0ad8f,-5.23,.184,0,17.82,.35,17.8)

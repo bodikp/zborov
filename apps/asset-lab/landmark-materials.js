@@ -25,10 +25,13 @@ function bindLight(mesh,texture,room,index){
         vec3 encoded=texture2D(lightMap,vLightMapUv).rgb;
         vec3 daylight=4.*encoded*encoded;
         // Keep directional highlights live. Light transport is diffuse only.
-        vec3 outdoor=vec3(.065)+daylight*${['.638','.915','.66','.89'][index]};
-        vec3 hall=vec3(.181,.147,.122)+daylight*vec3(1.04,.97,.94);
+        // Hard sunlight in M02–03 leaves the return in cool skylight.
+        // Keep this ratio in lighting so a turn or a different sky can change it.
+        vec3 outdoor=vec3(.052)+daylight*${['.54','.97','vec3(.126,.153,.191)','.68'][index]};
+        vec3 hall=${index===1?'vec3(.148,.115,.081)+daylight*vec3(1.12,.97,.79)':
+          'vec3(.181,.147,.122)+daylight*vec3(1.04,.97,.94)'};
         reflectedLight.indirectDiffuse=material.diffuseColor*mix(outdoor,hall,inHall);
-        reflectedLight.directDiffuse*=${index===2?'.56':'.27'};
+        reflectedLight.directDiffuse*=${index===2?'.86':index===3?'.46':'.27'};
       }`);
   };
   mat.needsUpdate=true;
@@ -76,6 +79,7 @@ export function finishes(cpu=false,redraw=()=>{}){
         m.metalness=.14;
         m.envMapIntensity=.75;
       }else if(key==='metal')m.envMapIntensity=.54;
+      else if(key==='tile')m.envMapIntensity=.23;
       if(['glass','metal','tile'].includes(key))reflective.push(m);
       if(key==='lumen'){
         m.emissive.setRGB(.84,.86,.95);

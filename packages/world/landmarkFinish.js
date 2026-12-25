@@ -27,11 +27,12 @@ export function panel(brush,x,z,a=0){
  return {patch,strip,arc,Q}
 }
 
-export function landmarkFinish(maps,parent,index,[u,v,h,a],solids,study=false){
+export function landmarkFinish(maps,parent,index,[u,v,h,a],solids,study=false,coat){
  const relief=new Group()
  const church=index===1
  const P=painter(maps,relief,solids,church?'St Sophia trim':'Šerédy trim')
  P.frame(u,v,a,h)
+ P.coat(coat)
  P.trace(church?'50952090':'50952056')
  // S21–22. A narrow plaster return sits in front of the glass. Keep the
  // studio's original batches intact when its existing UV charts are in use.
@@ -386,9 +387,9 @@ function memorial({patch,arc,strip}){
 // This also gives the offline light baker the untextured pigment.
 export function pigment(mesh){
  const key=mesh.name.split(' · ').pop(),mat=mesh.material
- const gain={wall:3.35,metal:2.05,stone:1.62,oak:1.65,wood:1.25,tile:1.33}[key]??1
+ const gain={wall:3.35,worn:2.96,metal:2.05,stone:1.62,oak:1.65,wood:1.25,tile:1.33}[key]??1
  mat.color.setScalar(1/gain)
- if(mat.map&&['wall','metal'].includes(key)){
+ if(mat.map&&['wall','worn','metal'].includes(key)){
   mat.onBeforeCompile=()=>{}
   mat.customProgramCacheKey=()=>'architectural-'+key
  }
@@ -397,7 +398,7 @@ function surface(mesh,[u,v,h,a],church){
  pigment(mesh)
  const key=mesh.name.split(' · ').pop(),mat=mesh.material
  const roles=!!mesh.geometry.attributes.surfaceRole
- if(!['wall','tile','metal','oak','stone','marble'].includes(key))return
+ if(!['tile','metal','oak','stone','marble'].includes(key))return
  const [X,Z]=at(u,v),ca=cos(a+angle)*Math.sqrt(k),sa=sin(a+angle)*Math.sqrt(k)
  const decl=(roles?'varying float role; ':'')+'varying vec3 finishAt; varying vec2 finishUV;\n'
  mat.customProgramCacheKey=()=>'landmark-26-'+key+'-'+h+'-'+roles
@@ -445,7 +446,7 @@ function surface(mesh,[u,v,h,a],church){
     if(${roles?'role==1.':'false'}){
      vec2 p=mat2(.707107,-.707107,.707107,.707107)*finishAt.xz*6.65;
      float body=finishCloud(p*.72),fleck=finishCloud(p*4.);
-     float grit=finishCloud(p*12.);
+     float grit=finishCloud(p*12.)*(1.-smoothstep(.012,.085,length(fwidth(p))));
      p+=.014*vec2(fleck,body)+.006*grit;
      float q=mod(floor(p.x)-floor(p.y),4.);
      vec2 local=fract(p)+vec2(q==1.?1.:0.,q==2.?1.:0.);
@@ -458,8 +459,8 @@ function surface(mesh,[u,v,h,a],church){
      float joint=(1.-smoothstep(.0,gap+fw,edge))*(2.*gap)/(2.*gap+fw);
      float bevel=(1.-smoothstep(.006,.043+fw,edge))*max(.0,.5+fleck);
      float level=1.-smoothstep(.17,.97,fw);
-     diffuseColor.rgb*=vec3(1.19,1.13,1.08)*(1.+(.19*h-.94*joint-.18*bevel+.095*grain+
-      .175*body+.088*fleck+.064*grit)*level);
+     diffuseColor.rgb*=vec3(1.16,1.10,1.02)*(1.+(.16*h-.85*joint-.15*bevel+.037*grain+
+      .15*body+.064*fleck+.051*grit)*level);
     }else if(${roles?'role==2.':'false'}){
      diffuseColor.rgb*=vec3(1.5,1.54,1.56)*(.92+.08*cos((finishAt.z-1.02)*1.3));
     }else{
@@ -473,10 +474,6 @@ function surface(mesh,[u,v,h,a],church){
      float hair=1.-smoothstep(.0,.036+fwidth(vein),abs(vein-.04+.081*fine));
      diffuseColor.rgb*=vec3(1.18,1.46,1.95)*(1.06+1.16*vein+.41*fine+.26*hair+.26*drift+.27*chip+.17*grain);
     }`,
-   wall:`
-    float base=1.-smoothstep(.25,1.52,finishAt.y+.1*grain);
-    float eave=smoothstep(${church?'10.54,11.31':'8.8,9.44'},finishAt.y)*(1.-step(${church?'11.32':'9.45'},finishAt.y));
-    diffuseColor.rgb*=1.-.08*base-.08*eave+.017*grain;`,
    tile:`
     #ifndef USE_MAP
     vec2 st=vec2(finishUV.x*15.,finishAt.y*4.8);

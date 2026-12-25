@@ -1,3 +1,11 @@
+// The street approach to the parish church is behind the 1955 tree canopy.
+// Keep the same stop number and look along the opposite return in that era.
+export function villageView(stops,i,year){
+ // Leave headroom for the restored tower finials in landscape views.
+ if(i===1&&year===2026)return [stops[i][0],stops[i][1],[1,1,14.8],48]
+ if(i===5&&year===1955)return [stops[i][0],[53,-341,3.2],[85,-330,15.8],61]
+ return stops[i]
+}
 export const villageOrigins=[
  ['Šerédy manor',[-7,141,2.05],[26,162,7.7],44,0,'Kaštieľ Šerédiovcov'],
  ['St Sophia’s',[43,34,2.2],[1,1,10],43,4,'Kostol sv. Žofie'],

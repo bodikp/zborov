@@ -10,7 +10,11 @@ import {landmarks} from '../../assets/scenes/landmarks.js';
 import {dragPreference,motionPad} from '../renderer/navigation.js';
 
 const $=id=>document.getElementById(id);
-const scenes=[...landmarks,{id:'duklianska',title:'G13 · Duklianska',label:'Duklianska · G13',year:2026}];
+// These exterior studies use the village's historical shells. Keep them out
+// of the 2026 camera register and its isolated daylight pages.
+const studies=landmarks.filter(p=>['manor','sophia','margaret','chapel'].includes(p.id))
+  .map(p=>({...p,id:p.id+'-1955',source:p.id,year:1955,label:p.label+' · Study',title:p.title+' · Approximate exterior'}));
+const scenes=[...landmarks,...studies,{id:'duklianska',title:'G13 · Duklianska',label:'Duklianska · G13',year:2026}];
 const cameras={duklianska:3,manor:0,sophia:1,footbridge:2,village:3,'village-1955':3,
   bridge:4,margaret:5,chapel:6,valley:7,homestead:3};
 const place=$('place'),panel=$('panel'),message=$('notice');
@@ -56,8 +60,9 @@ function route(){
   $('geometry').hidden=id==='duklianska';
   stopStreet();
   $('context').textContent=kind==='demo'?'Fictional furnished yard · Integration study':title+' · '+year;
-  connectCamera($('geometry'),'./world/?scene#'+id,id,pose);
-  window.updateStudy?.({page:'production',id,title:current.label+' · '+year,year,pose,from:'production',active:'render',settings:()=>{toggle(true);$('light').focus()}});
+  const sceneId=current.source?'village-1955':id;
+  connectCamera($('geometry'),'./world/?scene#'+sceneId,sceneId,pose);
+  window.updateStudy?.({page:'production',id:sceneId,title:current.label+' · '+year,year,pose,from:'production',active:'render',settings:()=>{toggle(true);$('light').focus()}});
   $('comparisonLink').hidden=!['sophia','homestead','duklianska'].includes(id);
   connectCamera($('comparisonLink'),'validation.html?production&resume=production#'+id,id,pose);
   if(!engine)return;
@@ -67,7 +72,7 @@ function route(){
   else if(id==='square'){
     const [x,z]=at(current.u,current.v),y=H(x,z);
     engine.direct([x+42,y+37,z+55],[x,y+3,z],48);
-  }else engine.village(cameras[id]);
+  }else engine.village(cameras[current.source??id]);
   distance=20;
   engine.inspectLayer(kind==='demo');
   const setup=id==='duklianska'?startStreet(engine).catch(e=>notice(e.message,true)):null;

@@ -30,7 +30,7 @@ export function painter(maps,group,bodies,tag){
    bodies.push({x:X,z:Z,y:Y-h/2,y2:Y+h/2,w:w*scale,d:d*scale,a:rot+a})
    return bodies[bodies.length-1]
  }
- let feature,zone=0,archived=false
+ let feature,coat,zone=0,archived=false
  // Omitted ornament has no triangles, shadows, survey faces or collisions.
  // Keep only its receiver slots in the old village daylight table.
  function reserve(draw){
@@ -39,7 +39,15 @@ export function painter(maps,group,bodies,tag){
   archived=false
  }
  function trace(id){feature=id}
- function quad(m,c,A,B,D,E,shade=1){
+ // A coat can span more than one painter, or change within a single batch.
+ // Keep survey indices stable. Only explicitly exposed faces receive rain.
+ function sill(x,y,z,w,a=0){
+  if(!coat||archived)return
+  const end=t=>xyz(x+cos(a)*t,y,z-sin(a)*t)
+  coat.sills.push([end(-w/2),end(w/2)])
+ }
+ function quad(m,c,A,B,D,E,shade=1,exposed=false){
+  if(m==='facade'){m='wall';exposed=true}
   const finish=m==='pavers'?1:m==='gallery'?2:0
   if(finish)m='marble'
   let b=g.get(m)
@@ -51,6 +59,11 @@ export function painter(maps,group,bodies,tag){
   let h=r.fromArray(E).distanceTo(p)/freq
   if(!w||!h)return
   if(!archived&&feature&&maps.recordFace)maps.recordFace(feature,m,A,B,D,E)
+  if(coat&&(m==='wall'||m==='worn')){
+   const ranges=b.coats??=[]
+   if(ranges.at(-1)?.coat!==coat)ranges.push({start:i,coat})
+   if(exposed&&!archived)(b.exterior??=[]).push(i)
+  }
   if(finish)(b.surfaces??=[]).push([i,finish])
   if(zone)(b.zones??=[]).push(i,zone)
   let W=q.fromArray(D).distanceTo(r)/freq
@@ -62,11 +75,12 @@ export function painter(maps,group,bodies,tag){
   if(W>1e-5)b.I.push(i,i+2,i+3)
  }
  const face=(m,c,a,b,d,e,v)=>quad(m,c,xyz(...a),xyz(...b),xyz(...d),xyz(...e),v)
- function block(m,c,x,y,z,w,h,d,a=0,solid=false,shade=.82){
+ // Outside side indices in the rotated block frame are +Z, +X, -Z, -X.
+ function block(m,c,x,y,z,w,h,d,a=0,solid=false,shade=.82,exterior=[]){
    const u=cos(a)*w*.5,v=sin(a)*w*.5,f=sin(a)*d*.5,l=cos(a)*d*.5
    let o=[[x-u+f,z+v+l],[x+u+f,z-v+l],[x+u-f,z-v-l],[x-u-f,z+v-l]]
    let A=o.map(([x,z])=>xyz(x,y-h/2,z)),B=o.map(([x,z])=>xyz(x,y+h/2,z))
-   for(let j=0;j<4;j++){let i=(j+1)%4;quad(m,c,A[j],A[i],B[i],B[j],shade)}
+   for(let j=0;j<4;j++){let i=(j+1)%4;quad(m,c,A[j],A[i],B[i],B[j],shade,exterior.includes(j))}
    quad(m,c,B[0],B[1],B[2],B[3]);quad(m,tint(c,.62),A[3],A[2],A[1],A[0])
    rect(x,y,z,w,h,d,a,solid)
  }
@@ -102,6 +116,7 @@ export function painter(maps,group,bodies,tag){
     for(const [i,value] of b.surfaces)roles.fill(value,i,i+4)
     geo.setAttribute('surfaceRole',new T.BufferAttribute(roles,1))
    }
+   if(b.coats)geo.userData.plaster={ranges:b.coats,exterior:b.exterior??[]}
    geo.setIndex(b.I);geo.computeVertexNormals();geo.computeBoundingSphere()
    const mat=mats[key]??=new T.MeshStandardMaterial({map:maps[spec[key][0]]||null,vertexColors:true,roughness:key==='glass'?.27:key==='metal'?.63:.98,side:T.DoubleSide})
    mat.userData.village=true
@@ -182,5 +197,5 @@ export function painter(maps,group,bodies,tag){
   const ring=points.map(([u,v])=>{const [x,,z]=xyz(u,0,v);return [x,z]})
   bodies.push({ring,y:y0+y,y2:y0+y2})
  }
- return {reserve,frame,world,xyz,rect,quad,face,block,roof,turned,round,finish,prism,trace,zone:n=>zone=n}
+ return {coat:value=>coat=value,sill,reserve,frame,world,xyz,rect,quad,face,block,roof,turned,round,finish,prism,trace,zone:n=>zone=n}
 }

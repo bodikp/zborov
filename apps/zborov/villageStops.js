@@ -1,4 +1,4 @@
-import {villageOrigins} from './waypoints.js'
+import {villageOrigins,villageView} from './waypoints.js'
 import {streets} from './streetAtlas.js'
 import {surveyNames,surveyCam,surveyStart} from './streetUI.js'
 import {saris,lane} from './sariska.js'
@@ -46,7 +46,7 @@ export function visit(i,aspect,n){
    }
    return pose
  }
- let [,p,q,f]=destinations[i]
+ let [,p,q,f]=villageView(destinations,i,n)
  if(i===24&&n===1955){const r=streetLine(n);p=[...r[0],1.7];q=[...r[1],2.1]}
  function pt([a,b,h]){
   let [x,z]=at(a,b)

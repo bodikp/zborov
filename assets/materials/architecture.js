@@ -1,3 +1,4 @@
+import {mineralWall} from './mineral.js';
 // Metric finishes for colour-tinted architectural meshes. The base pigment is
 // supplied by the building. Only the measured-scale variation belongs to the
 // tile. Preserve the library's joint depth, occlusion, normals and roughness.
@@ -17,17 +18,31 @@ export const architecture={
   turf:     {id:'lawn',wear:.52,contrast:.85,bump:.76},
 };
 
-export function finishMaps(name,n=256){
-  const {id,wear,contrast}=architecture[name];
-  const tile=makeTile(id,{n,wear,seed:117});
+// Tile inputs change shared texture data. Bump, tint gain, AO and roughness
+// are per-material controls and must never fragment the texture cache.
+const limits={wear:1,wet:1,contrast:3,metalness:1,roughnessFloor:1,seed:0xffffffff,bump:3,gain:3,ao:1,roughness:1};
+function parameters(name,options){
+  if(!Object.hasOwn(architecture,name))throw RangeError('Unknown finish '+name);
+  for(const [k,v] of Object.entries(options)){
+    if(!Object.hasOwn(limits,k)||!Number.isFinite(v)||v<0||v>limits[k]||(k==='seed'&&!Number.isInteger(v)))
+      throw RangeError('Invalid finish parameter '+k);
+  }
+  return {seed:117,wet:0,roughnessFloor:0,metalness:name==='standing'?.36:0,gain:1.19,ao:name==='flags'?.07:.54,
+    roughness:{clay:.52,standing:.85,joinery:.76,flags:.74}[name]??1,...architecture[name],...options};
+}
+
+export function finishMaps(name,n=256,options={}){
+  const {id,wear,contrast,seed,wet,roughnessFloor}=parameters(name,options);
+  const tile=makeTile(id,{n,wear,seed,wet});
   const {rgb}=tile;
   let total=0;
   for(let i=0;i<rgb.length;i+=4)total+=rgb[i]+2*rgb[i+1]+rgb[i+2];
   const mean=total/(4*n*n);
   for(let i=0;i<rgb.length;i+=4){
+    tile.ormh[i+1]=Math.max(tile.ormh[i+1],255*roughnessFloor);
     const value=(rgb[i]+2*rgb[i+1]+rgb[i+2])*.25;
     const grout=name==='flags'?Math.max(0,Math.min(1,(100-tile.ormh[i+2])/18)):0;
-    const tint=(name==='flags'?222:231)+contrast*(value-mean)*(1-grout)+32*grout;
+    const tint=(1-.23*wet)*((name==='flags'?222:231)+contrast*(value-mean)*(1-grout)+32*grout);
     rgb[i]=rgb[i+1]=rgb[i+2]=tint;
   }
   return surfaceMaps(tile);
@@ -53,19 +68,22 @@ export function metricUV(geometry){
 
 export function finishLibrary(cpu=false){
   const cache=new Map();
-  function get(name){
-    if(!cache.has(name))cache.set(name,finishMaps(name,cpu?128:name==='clay'?512:256));
-    return cache.get(name);
+  function get(name,options={}){
+    const {wear,contrast,seed,wet,roughnessFloor}=parameters(name,options);
+    const key=[name,wear,contrast,seed,wet,roughnessFloor].join('/');
+    if(!cache.has(key))cache.set(key,finishMaps(name,cpu?128:name==='clay'?512:256,options));
+    return cache.get(key);
   }
-  function apply(mesh,name){
-    const m=mesh.material;
-    Object.assign(m,get(name));
-    metricUV(mesh.geometry);
-    m.normalScale.setScalar(architecture[name].bump);
-    m.color.multiplyScalar(1.19);
-    m.aoMapIntensity=name==='flags'?.07:.54;
-    m.roughness={clay:.52,standing:.85,joinery:.76,flags:.74}[name]??1;
-    if(name==='standing')m.metalness=.36;
+  function apply(mesh,name,options={}){
+    const m=mesh.material,{bump,gain,ao,roughness,metalness}=parameters(name,options);
+    Object.assign(m,get(name,options));
+    if(name==='limewash'||name==='skim')mineralWall(mesh);
+    else metricUV(mesh.geometry);
+    m.normalScale.setScalar(bump);
+    m.color.multiplyScalar(gain);
+    m.aoMapIntensity=ao;
+    m.roughness=roughness;
+    m.metalness=metalness;
     m.needsUpdate=true;
   }
   function dispose(){
@@ -75,55 +93,32 @@ export function finishLibrary(cpu=false){
   return {get,apply,dispose};
 }
 
-// A second, non-repeating scale for pale mineral renders. Low-frequency
-// variation crosses mesh joints. Fine aggregate fades with the pixel size.
-// World position is measured before the turntable translation.
-function limeVariation(m){
-  const prior=m.onBeforeCompile,key=m.customProgramCacheKey();
-  m.customProgramCacheKey=()=>key+'-mineral-1';
-  m.onBeforeCompile=function(s,r){
-    prior.call(this,s,r);
-    s.vertexShader='varying vec3 mineralAt;\n'+s.vertexShader.replace('#include <begin_vertex>',
-      '#include <begin_vertex>\nmineralAt=position;');
-    s.fragmentShader=`
-      varying vec3 mineralAt;
-      float limeHash(vec2 p){
-        vec3 h=fract(p.xyx*vec3(.1031,.1030,.0973));
-        h+=dot(h,h.yzx+33.33);
-        return fract((h.x+h.y)*h.z);
-      }
-      float pigment(vec2 p){
-        vec2 i=floor(p),f=fract(p);
-        f=f*f*(3.-2.*f);
-        return mix(mix(limeHash(i),limeHash(i+vec2(1.,0.)),f.x),
-                   mix(limeHash(i+vec2(0.,1.)),limeHash(i+1.),f.x),f.y)-.5;
-      }
-    `+s.fragmentShader.replace('#include <color_fragment>',`
-      #include <color_fragment>
-      vec2 limeST=vec2(mineralAt.x-.75*mineralAt.z,mineralAt.y);
-      float pass= pigment(limeST*1.35)+.58*pigment(limeST*3.73);
-      float streaks=pigment(limeST*vec2(9.6,.66));
-      float grit=pigment(limeST*31.)*(1.-smoothstep(.014,.052,length(fwidth(limeST))));
-      diffuseColor.rgb*=1.+.119*pass+.039*streaks+.06*grit;
-      diffuseColor.rgb*=vec3(1.,1.+.015*pass,1.+.052*pass);
-    `);
-  };
-}
-
 // The visitor scene, turntable and camera comparison use a single pigment and
 // roughness calibration. The building supplies its colours and local relief.
-export function applyLandmarkFinish(library,mesh,i){
+export function applyLandmarkFinish(library,mesh,i,year=2026){
   const key=mesh.name.split(' · ').pop(),m=mesh.material,church=i===1;
-  const recipe={wall:church?'limewash':'skim',tile:'clay',metal:'standing',
-    stone:'ashlar',wood:'joinery',oak:'joinery',marble:i===0?'flags':null}[key];
-  if(recipe)library.apply(mesh,recipe);
-  if(key==='wall'){
-    m.aoMapIntensity=.12;
-    if(i>=2)limeVariation(m);
+  if(key==='wall'||key==='worn'){
+    const recipe=church?'limewash':'skim';
+    const options=year===1955
+      ?{wear:key==='worn'?.62:.32,contrast:.36,bump:.32,ao:.2,seed:55}
+      :{contrast:church?.18:.26,bump:church?.16:.23,ao:.12};
+    library.apply(mesh,recipe,options);
+    if(i===0&&year===2026)m.color.multiply(new Color(.94,.98,1.06));
+    if(church&&year===2026)m.color.multiply(new Color(.985,1.025,1.113));
+    return recipe;
   }
+  if(year===1955&&key==='metal'){
+    library.apply(mesh,'standing',{seed:55,wear:.43,metalness:.23,roughness:.94,roughnessFloor:.63});
+    return 'standing';
+  }
+  if(year!==2026)return;
+  const recipe={tile:'clay',metal:'standing',
+    stone:'ashlar',wood:'joinery',oak:'joinery',marble:i===0?'flags':null}[key];
+  const options=key==='tile'?{roughness:.81}:
+    key==='metal'&&i>=2?{roughness:.98,roughnessFloor:.66,metalness:.24,wear:.36}:{};
+  if(recipe)library.apply(mesh,recipe,options);
   if(key==='marble'&&i===0)m.color.multiply(new Color(.80,.93,1.16));
   if(key==='marble'&&church)m.roughness=.66;
-  if(key==='wall'&&church)m.color.multiply(new Color(.985,1.025,1.113));
-  if(key==='tile')m.color.multiply(church?new Color(1.14,.88,.82):new Color(.93,.85,.86));
+  if(key==='tile')m.color.multiply(church?new Color(1.14,.70,.61):new Color(.85,.78,.68));
   return recipe;
 }
