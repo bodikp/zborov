@@ -1,0 +1,56 @@
+{
+  "id": "duklianska",
+  "kind": "street",
+  "key": 28,
+  "recipe": {
+    "signature": "028ced7adfdd917653e4789febef1ab9e2855d2752ecac531a45821aa00959e9"
+  },
+  "original": {
+    "pipeline": "zborov/1",
+    "eye": [
+      4.869176702700315,
+      4.755374740842444,
+      8.642232894626295
+    ],
+    "target": [
+      4.36360625531252,
+      4.8428634043683685,
+      7.779447566327241
+    ],
+    "fov": 64.01076641616699,
+    "roll": 0,
+    "shift": 0,
+    "aspect": 1.6,
+    "span": 0,
+    "yaw": 0
+  },
+  "view": {
+    "pipeline": "zborov/1",
+    "eye": [
+      7.2,
+      4.26,
+      10.1
+    ],
+    "target": [
+      -4.1,
+      6.1,
+      -7.5
+    ],
+    "fov": 55,
+    "roll": 0,
+    "shift": 0,
+    "aspect": 1.6,
+    "span": 0,
+    "yaw": 0
+  },
+  "signature": "209b87655f07322d3767aa80486d782519e18c301643f4e34fa959ab85f3f0fd",
+  "width": 960,
+  "height": 600,
+  "samples": 24,
+  "engine": "CYCLES",
+  "blender": "4.3.2",
+  "meshes": 35,
+  "objects": 95,
+  "lights": 1,
+  "jpeg": "1f52bef70be302d0f8427afa375fd52d64d2428ebf89c830887024830afe3584"
+}

@@ -1,3 +1,4 @@
+import {mixComparison} from '../../packages/renderer/comparison.js';
 import {study,cameraRecord,defaultClosed} from './landmark-view.js';
 import {limits,clamp,gridPoint,localPoint,bearing,project,residuals,refine} from './landmark-camera.js';
 
@@ -122,9 +123,7 @@ $('revert').onclick=()=>{
 };
 function adjustMix(){
   const n=+$('mix').value;
-  $('reference').style.clipPath=mode==='wipe'?'inset(0 '+(100-n)+'% 0 0)':'none';
-  $('reference').style.opacity=mode==='fade'?n/100:1;
-  $('divider').hidden=mode!=='wipe';$('divider').style.left=n+'%';
+  mixComparison($('reference'),$('divider'),mode,n);
 }
 function layout(){
   if(!current)return;

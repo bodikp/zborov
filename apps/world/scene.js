@@ -24,6 +24,7 @@ export function createScene(arrays){
  const scene=surveyScene();
  const stone=new T.MeshStandardMaterial({side:T.DoubleSide,color:0xb4a389});
  makeCastle(scene,stone,stone);castle({});
+ const fortress=new Set(scene.children),hidden=new Set();
  const field=roadField(),ground=new T.MeshStandardMaterial({color:0x94a96a,side:T.DoubleSide});
  const hill=landMesh(T,ground),uv=hill.geometry.attributes.uv,xyz=hill.geometry.attributes.position;
  for(let i=0;i<uv.count;i++){
@@ -57,13 +58,20 @@ export function createScene(arrays){
   crown.count=count;
  }});
  let demo;
- return {scene,hill,field,select(i,aspect,focus){
+ return {scene,hill,field,select(i,aspect,focus,isolated=false){
    let [name,u,v,w,year]=presets[i],isCastle=landmarks[i].kind==='castle';
    if(focus && !isCastle && year===2026)({x:u,y:v,span:w}=focus);
+   for(const item of hidden)item.visible=true;
+   hidden.clear();
    const visible=landmarks[i].kind==='demo';
    if(visible&&!demo){demo=homestead(at,H);scene.add(demo)}
    if(demo)demo.visible=visible;
    town.select(isCastle?1680:year);choose(year);
+   // Suppress only context that was visible. A subsequent period change
+   // must still leave the right town and demo layers selected.
+   if(isCastle&&isolated)for(const item of scene.children){
+     if(!fortress.has(item)&&item.visible){hidden.add(item);item.visible=false}
+   }
    const [x,z]=isCastle?[0,0]:at(u,v),y=isCastle?5:H(x,z)+3;
    const d=w*Math.max(1,1/aspect);
    return shot({eye:[x+d*.32,y+d*.85,z+d*.72],target:[x,y,z],fov:46,aspect});

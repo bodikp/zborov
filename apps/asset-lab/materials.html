@@ -2,15 +2,14 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Material studies · Zborov Asset Lab</title>
+<title>Material studies · Zborov Lab</title>
 <link rel="icon" href="./mark.svg">
 <style>
 @font-face{font-family:News;src:url(./vendor/newsreader-latin-wght-normal.woff2)}
 @font-face{font-family:Sans;src:url(./vendor/dm-sans-latin-wght-normal.woff2)}
 *{box-sizing:border-box}
-body{color:#1d392f;background:#f7f7f0;font:15px/1.48 Sans,system-ui,sans-serif;margin:0 auto;padding:24px 4vw 60px;max-width:1480px}
-header{display:flex;gap:12px;align-items:center;font-weight:650}
-header a{text-decoration:none}header a:first-of-type{margin-right:auto}
+body{color:#1d392f;background:#f7f7f0;font:15px/1.48 Sans,system-ui,sans-serif;margin:0 auto;padding:0 0 60px}
+body>h1,body>p,body>main,body>nav{margin-inline:4vw}
 h1,h2,h3{font-family:News,Georgia,serif;font-weight:530;margin:0;line-height:1.08}
 h1{font-size:clamp(38px,5.4vw,72px);margin-top:38px;letter-spacing:-.035em}
 h2{font-size:32px;margin:40px 0 18px}
@@ -33,9 +32,12 @@ article p{font-size:14px}
 .action{margin-top:14px;align-self:flex-start;background:#25503e;color:white;border:0}
 .action:hover{color:#1d392f}
 </style>
-<header id="top"><img src="./mark.svg" alt="" width="31"><a href="./#materials/limewash/sample">Zborov · Asset Lab</a><a href="./#scenes/bays/orbit">Bays</a><a href="./#scenes/farm-1910/orbit">1910</a><a href="./#scenes/farm-1950/orbit">1950</a></header>
-<h1>Material studies</h1>
-<p>Compare 59 procedural surfaces and three assemblies with photographs. Open a pair for the full frame and a movable model. The dates below belong to the sources. Both farmsteads are hypothetical.</p>
+<link rel="stylesheet" href="./study-nav.css">
+<script type="module" src="./study-nav.js"></script>
+<header id="top" class="studyNav" data-section="assets"><a href="./" class="brand"><img src="mark.svg" width="32" height="32" alt="">Zborov Lab</a></header>
+<div class="studyTools"><a href="./#materials/limewash/sample">Materials</a><a href="./#scenes/bays/orbit">Bays</a><a href="./#scenes/farm-1910/orbit">1910</a><a href="./#scenes/farm-1950/orbit">1950</a></div>
+<h1>Photo Lab · Materials</h1>
+<p>Compare 59 procedural surfaces and three assemblies with photographs. Open a pair for the full frame and a movable model. These are general references without camera registration. Dates belong to the sources. Both farmsteads are hypothetical.</p>
 <nav aria-label="Jump to a study"></nav>
 <main></main>
 <script type="module">

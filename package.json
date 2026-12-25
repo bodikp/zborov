@@ -29,6 +29,8 @@
     "build:photo-lab": "node tools/build-photo-lab.mjs",
     "check:privacy": "node tools/check-public.mjs",
     "prepare:world": "node tools/prepare-world.mjs",
+    "render:pilots": "node tools/pilot-views.mjs",
+    "check:pilots": "node tools/check-pilots.mjs",
     "render:world": "blender -b --factory-startup --python-exit-code 1 -P tools/world-cycles.py",
     "sync:world": "node tools/sync-world.mjs",
     "build:zborov": "python3 tools/build-zborov.py",

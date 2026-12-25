@@ -14,7 +14,7 @@ export const plates=()=>catalogue??=fetch('./cycles/index.json').then(r=>r.ok?r.
 const v=(...xyz)=>new T.Vector3(...xyz);
 
 import {fromRecipe} from './assets/household/households.js';
-function compareCanvas(d,canvas) {
+export function compareCanvas(d,canvas) {
   const bank=library();
   const {id}=d.recipe;
   if(d.recipe.version===1)bank.restore(d.recipe);
@@ -50,6 +50,7 @@ function compareCanvas(d,canvas) {
     canvas.width=d.width;
     canvas.height=d.height;
     canvas.getContext('2d').drawImage(buffer,0,0);
+    return renderer.cpu?'Software preview':'Live 3D · Studio';
   }finally{
     floor.geometry.dispose();floor.material.dispose();sun.shadow.dispose();
     disposeAsset(mesh);disposeAsset(model.root);

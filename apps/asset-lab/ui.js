@@ -30,8 +30,8 @@ const paths = {
   river: 'M3 4q5-4 9 0t9 0M3 10q5-4 9 0t9 0M3 16q5-4 9 0t9 0M3 21q5-4 9 0t9 0',
   forest: 'M3 21V6h3v3h3V6h3v3h3V6h3v15H3Zm5 0v-6a2.5 2.5 0 1 1 5 0v6',
 };
-for (const link of document.querySelectorAll('a.visitor'))
-  link.href = 'https://zborov.bodikp.chatgpt.site/';
+export const visitorURL='https://zborov.bodikp.chatgpt.site/';
+for (const link of document.querySelectorAll('a.visitor'))link.href=visitorURL;
 export const $ = (id) => document.getElementById(id);
 export const icon = (type) =>
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + paths[type] + '"/></svg>';

@@ -23,12 +23,7 @@ export function cameraRig(world,cam,body,{height:H,support,eye}){
   }
   return -1
  }
- function turn(x,y){
-  const sensitivity=.0044*clamp(cam.fov/65,.3,1.25)
-  look.y-=x*sensitivity
-  look.x=clamp(look.x-y*sensitivity,-1.566,1.566)
-  look.z=0;cam.quaternion.setFromEuler(look)
- }
+ const turn=(x,y)=>turnLens(cam,look,x,y)
  // Preserve any clear components of a blocked gesture, notably vertical
  // motion when pushing into the side of a tower. Sweep every component.
  function slide(delta){
@@ -84,12 +79,11 @@ export function cameraRig(world,cam,body,{height:H,support,eye}){
   return before.distanceToSquared(pos)>1e-10
  }
  function pan(dx,dy,pixels){
-  const scale=2*clamp(pos.y-H(pos.x,pos.z),3,100)*Math.tan(cam.fov*Math.PI/360)/Math.max(1,pixels)
+  const scale=panScale(cam,pos.y-H(pos.x,pos.z),pixels)
   return slide(new V(-dx,dy,0).applyQuaternion(cam.quaternion).multiplyScalar(scale))
  }
  function flight(x,z,y,fast,dt){
-  const lift=clamp((pos.y-H(pos.x,pos.z)-4)*.21,0,24)
-  const speed=(4.8+lift)*(fast?2.25:1)
+  const speed=flightSpeed(pos.y-H(pos.x,pos.z),fast)
   const v=new V(x,0,z).applyQuaternion(cam.quaternion)
   v.y+=y;v.clampLength(0,1)
   return slide(v.multiplyScalar(speed*dt))
@@ -124,4 +118,129 @@ export function cameraRig(world,cam,body,{height:H,support,eye}){
   return false
  }
  return {look,sync,turn,pan,flight,slide,reset,land,radius,clear}
+}
+
+// Orbit remains object-relative. Both first-person viewers use the same lens,
+// pointer tracking and physical movement units. Collision response belongs to the scene.
+export const eyeHeight=1.62
+export function turnLens(camera,look,x,y){
+ const sensitivity=.0044*clamp(camera.fov/65,.3,1.25)
+ look.y-=x*sensitivity
+ look.x=clamp(look.x-y*sensitivity,-1.566,1.566)
+ look.z=0
+ camera.quaternion.setFromEuler(look)
+}
+export function flightSpeed(altitude,fast){
+ return (4.8+clamp((altitude-4)*.21,0,24))*(fast?2.25:1)
+}
+export function panScale(camera,altitude,pixels){
+ return 2*clamp(altitude,3,100)*Math.tan(camera.fov*Math.PI/360)/Math.max(1,pixels)
+}
+export function axes(buttons,stick,lift){
+ return {
+  x:(buttons.KeyD||buttons.ArrowRight?1:0)-(buttons.KeyA||buttons.ArrowLeft?1:0)+stick.x,
+  z:(buttons.KeyS||buttons.ArrowDown?1:0)-(buttons.KeyW||buttons.ArrowUp?1:0)+stick.y,
+  y:lift+(buttons.Space||buttons.KeyE?1:0)-(buttons.KeyQ||buttons.ControlLeft||buttons.ControlRight?1:0)
+ }
+}
+export function dragPreference(grab,turn,initial=false){
+ let drag=initial
+ try{
+  const value=localStorage.getItem('zborov.touch')
+  if(value==='grab'||value==='turn')drag=value==='grab'
+ }catch{}
+ function choose(on){
+  drag=on
+  for(const [b,active] of [[grab,on],[turn,!on]]){
+   b.classList.toggle('selected',active)
+   b.setAttribute('aria-pressed',String(active))
+  }
+ }
+ choose(drag)
+ grab.onclick=turn.onclick=e=>{
+  choose(e.currentTarget===grab)
+  try{localStorage.setItem('zborov.touch',drag?'grab':'turn')}catch{}
+ }
+ return ()=>drag
+}
+export function motionPad(pad,rise,sink,{stick,lift,start=()=>{}}){
+ function drive(e){
+  if(!pad.hasPointerCapture(e.pointerId))return
+  const r=pad.getBoundingClientRect()
+  const x=(e.clientX-r.left)/r.width*2-1,y=(e.clientY-r.top)/r.height*2-1
+  const d=Math.max(.76,Math.hypot(x,y))
+  pad.firstElementChild.style.transform='translate('+x/d*r.width*.32+'px,'+y/d*r.height*.32+'px)'
+  stick(x/d,y/d)
+ }
+ pad.onpointerdown=e=>{e.preventDefault();start();pad.setPointerCapture(e.pointerId);drive(e)}
+ pad.onpointermove=drive
+ pad.onlostpointercapture=()=>{stick(0,0);pad.firstElementChild.style.transform=''}
+ for(const [button,value] of [[rise,1],[sink,-1]]){
+  button.onpointerdown=e=>{e.preventDefault();button.setPointerCapture(e.pointerId);lift(value)}
+  button.onlostpointercapture=button.onblur=()=>lift(0)
+  button.onkeydown=e=>{
+   if(e.code==='Space'||e.code==='Enter'){e.preventDefault();e.stopPropagation();lift(value)}
+  }
+  button.onkeyup=()=>lift(0)
+ }
+}
+export function lookGestures(el,{enabled,dragScene,interrupt,turn,pan,pinch,dolly,move,request,tap,approach}){
+ const fingers=new Map()
+ let drag=null,lastTap=null,candidate=null
+ const gesture=()=>{
+  const [a,b]=fingers.values()
+  if(!a)return null
+  if(!b)return {x:a.x,y:a.y,span:0,pan:a.pan}
+  return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,span:Math.hypot(a.x-b.x,a.y-b.y),pan:true}
+ }
+ const cancelTap=()=>{candidate=lastTap=null}
+ el.addEventListener('contextmenu',e=>{if(enabled())e.preventDefault()})
+ el.addEventListener('pointerdown',e=>{
+  if(!enabled()||fingers.size>=2)return
+  const prev=lastTap,travelling=interrupt()
+  cancelTap()
+  el.setPointerCapture(e.pointerId)
+  if(!fingers.size&&e.button===0&&!travelling){
+    candidate={x:e.clientX,y:e.clientY,t:e.timeStamp,id:e.pointerId,type:e.pointerType};lastTap=prev
+  }
+  fingers.set(e.pointerId,{x:e.clientX,y:e.clientY,pan:e.button===2||e.button===1})
+  drag=gesture()
+  if(drag.span>0)pinch(drag.x,drag.y)
+ })
+ el.addEventListener('pointermove',e=>{
+  if(!drag||!fingers.has(e.pointerId)||!enabled())return
+  const a=fingers.get(e.pointerId)
+  a.x=e.clientX;a.y=e.clientY
+  const now=gesture(),dx=now.x-drag.x,dy=now.y-drag.y
+  if(candidate){
+    if(Math.hypot(a.x-candidate.x,a.y-candidate.y)<(e.pointerType==='touch'?6:3))return
+    cancelTap()
+  }
+  if(dx||dy)move()
+  const sign=dragScene()?-1:1
+  if(now.span>3&&drag.span>3)dolly(now.x,now.y,now.span/drag.span)
+  if(!now.pan)turn(dx*sign,dy*sign)
+  else pan(dx,dy,el.clientHeight)
+  drag=now;request()
+ })
+ for(const ev of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(ev,e=>{
+  if(!fingers.delete(e.pointerId))return
+  if(candidate?.id===e.pointerId&&ev==='pointerup'&&e.timeStamp-candidate.t<325&&Math.hypot(candidate.x-e.clientX,candidate.y-e.clientY)<14){
+    if(approach&&lastTap&&lastTap.type===e.pointerType&&e.timeStamp-lastTap.t<355&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<30){
+      move();approach(e.clientX,e.clientY);lastTap=null
+    }else{
+      lastTap={x:e.clientX,y:e.clientY,t:e.timeStamp,type:e.pointerType}
+      tap?.(e)
+    }
+  }else lastTap=null
+  candidate=null;drag=gesture();request()
+ })
+ el.addEventListener('wheel',e=>{
+  if(!enabled()||e.metaKey)return
+  e.preventDefault();interrupt();move()
+  pinch(e.clientX,e.clientY)
+  dolly(e.clientX,e.clientY,Math.exp(-e.deltaY*(e.deltaMode?.038:.002)))
+  request()
+ },{passive:false})
+ return {cancelTap,reset(){cancelTap();drag=null;fingers.clear()},get dragging(){return !!drag}}
 }

@@ -8,10 +8,16 @@
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
-<header><a class="wordmark" href="./index.html">Zborov Lab</a><span>Photo Lab</span>
+<!-- workspace navigation -->
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="./study-nav.css">
+<header id="top" class="studyNav" data-section="assets"><a href="./" class="brand"><img src="mark.svg" width="32" height="32" alt="">Zborov Lab</a></header>
+<script type="module" src="./study-nav.js"></script>
+<!-- end workspace navigation -->
+<div class="photoBar"><a class="wordmark" href="./index.html">Zborov Lab</a><span>Photo Lab</span>
 <a id="back" hidden></a>
 <a id="world" href="./world/index.html#sophia">Map</a>
-<button id="export">Export cameras</button><label class="button">Import<input type="file" id="import" accept=".json" hidden></label></header>
+<button id="export">Export cameras</button><label class="button">Import<input type="file" id="import" accept=".json" hidden></label></div>
 <main>
 <section class="work">
 <div class="title"><div><small id="siteName"></small><h1 id="name">Loading studies…</h1></div><span id="state"></span></div>

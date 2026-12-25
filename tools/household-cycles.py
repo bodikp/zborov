@@ -246,7 +246,7 @@ def outlook():
     turf.diffuse_color=(.265,.31,.087,1)
     bpy.context.object.data.materials.append(turf)
 
-def render(name):
+def render(name, assemble_only=False):
     start=time.time()
     doc=json.loads((base/(name+'.json')).read_text())
     house=doc["house"]
@@ -273,7 +273,7 @@ def render(name):
     s.render.filepath=str(dest/(name+".jpg"))
     s.world=bpy.data.worlds.new("Skylight")
     s.world.color=(.63,.74,.93) if house else (.42,.46,.52)
-    if use_external and not light_only:output_guides(s,name,base)
+    if use_external and not light_only and not assemble_only:output_guides(s,name,base)
     geometry(doc,room)
     if room:outlook()
     target=world(doc["target"])
@@ -322,6 +322,7 @@ def render(name):
     if light_only and not room:
         origin=world(doc["roomCenter"])
         lamp("Ambient bounce",origin+Vector((0,0,2.06)),origin,58,2.3,(1,.94,.85))
+    if assemble_only:return s
     if light_only:
         sunlight(doc,s)
         print("Baked",name,round(time.time()-start,1),"seconds",flush=True)
@@ -334,5 +335,6 @@ def render(name):
     (dest/(name+".json")).write_text(json.dumps(doc,ensure_ascii=False))
     print("Completed",name,round(time.time()-start,1),"seconds",flush=True)
 
-for name in queue:
-    render(name)
+if __name__=="__main__":
+    for name in queue:
+        render(name)

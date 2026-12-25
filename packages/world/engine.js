@@ -1,3 +1,4 @@
+import {lookGestures,axes} from '../renderer/navigation.js'
 import {frameStats} from '../renderer/diagnostics.js'
 import {createRenderer} from '../renderer/runtime.js'
 import { softwareGPU, applyView} from '../renderer/shot.js'
@@ -56,12 +57,11 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
  settings.supported=pipeline.supported
  const solid=buildWorld(ctx.land),body=player(solid),rig=cameraRig(solid,camera,body)
  let accumulated=0,lift=0,fast=false
- const fingers=new Map()
- let lastTap=null,candidate=null
+ let gestures
  const drift=travel(camera,el,solid,rig,body,()=>walking,aimSpot,msg=>window.dispatchEvent(new CustomEvent('travelmsg',{detail:msg})))
  const boost=()=>fast||buttons.ShiftLeft||buttons.ShiftRight
  const rest=()=>{
-  drift.stop();lastTap=candidate=null;buttons={};drag=null;lift=0;joy={x:0,y:0};fingers.clear();accumulated=0
+  drift.stop();gestures?.reset();buttons={};lift=0;joy={x:0,y:0};accumulated=0
  }
  // A new era can remove a landing or add masonry. Keep the eye first.
  function reconcile(){
@@ -190,7 +190,7 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
   direct(p.toArray(),t.toArray(),64)
  }
  let flightMoved=false,walking=false,locked=false,dirty=true,move=null,buttons={},lookDir=rig.look,joy={x:0,y:0}
- let timeDelta=0,drag=null,raf=0,before=0,live=0
+ let timeDelta=0,raf=0,before=0,live=0
  let following=false
  function draw(resume=false,moving=false){
   if(options.paths&&!diagram)buildDiagram()
@@ -354,8 +354,7 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
    return true
  }
  function walkStep(dt){
- let x=(buttons.KeyD||buttons.ArrowRight?1:0)-(buttons.KeyA||buttons.ArrowLeft?1:0)+joy.x,
-     z=(buttons.KeyS||buttons.ArrowDown?1:0)-(buttons.KeyW||buttons.ArrowUp?1:0)+joy.y
+ const {x,y,z}=axes(buttons,joy,lift)
  if(following){
    if(river&&mode!==1680&&body.pos.z< -700)return followRiver(dt,x,z)
    if(mode===1680){
@@ -371,7 +370,6 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
    lookDir.setFromQuaternion(camera.quaternion,'YXZ');return true
   }
  if(!walking){
-   const y=lift+(buttons.Space||buttons.KeyE?1:0)-(buttons.KeyQ||buttons.ControlLeft||buttons.ControlRight?1:0)
    if(!x&&!z&&!y)return false
    markFlight();return rig.flight(x,z,y,boost(),dt)
  }
@@ -440,8 +438,8 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
    if(u===1){move=null;rig.reset()}
   }else if(!locked&&(drift.step(dt)||walkStep(dt)))dirty=again=true
   if(dirty){
-    const moving=!!(following||move||bridgeAnimation||drag||joy.x||joy.y||again)
-    draw(false,moving);dirty=adapting||moving&&!drag
+    const moving=!!(following||move||bridgeAnimation||gestures.dragging||joy.x||joy.y||again)
+    draw(false,moving);dirty=adapting||moving&&!gestures.dragging
   }else if(refining)draw(true)
   if(refining||dirty)again=true
   if(again&&!raf)raf=requestAnimationFrame(loop)
@@ -451,65 +449,21 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
    flightMoved=true;window.dispatchEvent(new Event('manualflight'))
  }
  function interrupt(){
-  drift.stop();lastTap=candidate=null
+  drift.stop();gestures.cancelTap()
   if(move){move=null;rig.reset()}
   if(following){following=false;window.dispatchEvent(new Event('walkdone'))}
  }
- el.addEventListener('contextmenu',e=>e.preventDefault())
- const gesture=()=>{
-   const [a,b]=[...fingers.values()]
-   if(!a)return null
-   if(!b)return {x:a.x,y:a.y,span:0,pan:a.pan}
-   return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,span:Math.hypot(a.x-b.x,a.y-b.y),pan:true}
- }
- el.addEventListener('pointerdown',e=>{
-  if(locked||fingers.size>=2)return
-  const prev=lastTap,wasTravelling=drift.active||following
-  interrupt();el.setPointerCapture(e.pointerId)
-  if(!fingers.size&&e.button===0&&!wasTravelling){
-    candidate={x:e.clientX,y:e.clientY,t:e.timeStamp,id:e.pointerId,type:e.pointerType};lastTap=prev
-  }
-  fingers.set(e.pointerId,{x:e.clientX,y:e.clientY,pan:e.button===2||e.button===1})
-  drag=gesture()
-  if(drag.span>0)drift.pinchStart(drag.x,drag.y)
- })
- el.addEventListener('pointermove',e=>{
-  if(!drag||!fingers.has(e.pointerId)||locked)return
-  const a=fingers.get(e.pointerId)
-  a.x=e.clientX;a.y=e.clientY
-  const now=gesture(),dx=now.x-drag.x,dy=now.y-drag.y
-
-  if(candidate){
-    if(Math.hypot(a.x-candidate.x,a.y-candidate.y)<(e.pointerType==='touch'?6:3))return
-    candidate=lastTap=null
-  }
-  if(dx||dy)markFlight()
-  const factor=dragScene()&&e.pointerType==='touch'?-1:1
-  if(now.span>3&&drag.span>3)drift.dolly(now.x,now.y,now.span/drag.span)
-  if(!now.pan)rig.turn(dx*factor,dy*factor)
-  else if(!walking)rig.pan(dx,dy,el.clientHeight)
-  else{
-   const v=new V(-dx,0,-dy).applyAxisAngle(new V(0,1,0),lookDir.y).multiplyScalar(4/el.clientHeight)
+ gestures=lookGestures(el,{
+  enabled:()=>!locked,dragScene,request,turn:rig.turn,move:markFlight,
+  interrupt:()=>{const active=drift.active||following;interrupt();return active},
+  pinch:drift.pinchStart,dolly:drift.dolly,
+  approach(x,y){drift.start(x,y);before=performance.now()},
+  pan(dx,dy,pixels){
+   if(!walking)return rig.pan(dx,dy,pixels)
+   const v=new V(-dx,0,-dy).applyAxisAngle(new V(0,1,0),lookDir.y).multiplyScalar(4/pixels)
    body.move(v.x,v.z);body.putCamera(camera)
   }
-  drag=now;request()
  })
- for(const ev of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(ev,e=>{
-  if(!fingers.delete(e.pointerId))return
-  if(candidate?.id===e.pointerId&&ev==='pointerup'&&e.timeStamp-candidate.t<325&&Math.hypot(candidate.x-e.clientX,candidate.y-e.clientY)<14){
-    if(lastTap&&lastTap.type===e.pointerType&&e.timeStamp-lastTap.t<355&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<30){
-      markFlight();drift.start(e.clientX,e.clientY);lastTap=null;before=performance.now()
-    }else lastTap={x:e.clientX,y:e.clientY,t:e.timeStamp,type:e.pointerType}
-  }else lastTap=null
-  candidate=null;drag=gesture();request()
- })
- el.addEventListener('wheel',e=>{
-  if(locked||e.metaKey)return
-  e.preventDefault();interrupt();markFlight()
-  drift.pinchStart(e.clientX,e.clientY)
-  drift.dolly(e.clientX,e.clientY,Math.exp(-e.deltaY*(e.deltaMode?.038:.002)))
-  request()
- },{passive:false})
  const keys=['KeyW','KeyA','KeyS','KeyD','KeyQ','KeyE','Space','ControlLeft','ControlRight','ArrowUp','ArrowLeft','ArrowDown','ArrowRight']
  window.addEventListener('keydown',e=>{
   if(document.querySelector('dialog[open]')||locked||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.altKey)return
@@ -546,6 +500,39 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
      const {x,y,z}=overlay.position
      direct([x+13,y+11,z+21],[x,y+2,z],48)
    }else request()
+ }
+ // Opt-in deterministic release check. Run before either site's router,
+ // animation clock or responsive layout can change the starting pose.
+ if(new URLSearchParams(location.search).get('replay')==='routes'){
+   const frames=[]
+   function record(route){
+     scene.updateMatrixWorld()
+     let meshes=0,instances=0,triangles=0,shape=0
+     scene.traverseVisible(o=>{
+       if(!o.isMesh)return
+       const g=o.geometry, p=g.attributes.position, n=o.count??1
+       meshes++;instances+=n;triangles+=n*(g.index||p).count/3
+       for(const x of [p.count,p.getX(0),p.getY(p.count-1),...o.matrixWorld.elements])
+         shape=(Math.imul(31,shape)+Math.round(x*1e4))|0
+     })
+     frames.push({route,walking,meshes,instances,triangles,shape,eye:camera.position.toArray(),
+       rotation:camera.quaternion.toArray(),lens:camera.projectionMatrix.toArray()})
+   }
+   era(2026);camera.aspect=4/3
+   for(const route of ['yard','crossing']){
+     village(route==='yard'?3:4)
+     if(route==='yard')inspectLayer(true)
+     else walk(true)
+     record(route)
+     rig.turn(36,-12);buttons.KeyW=true
+     for(let i=0;i<45;i++)walkStep(1/60)
+     rest();record(route);inspectLayer(false)
+   }
+   walk(false);resize();aimView(0,true)
+   const result=document.createElement('output')
+   result.id='routeReplay';result.hidden=true
+   result.textContent=JSON.stringify({profile,software,frames})
+   document.body.append(result)
  }
  return {inspectLayer,studyFrame,beginRiver,village,R,draw,stats,walkRoom,stopInput:rest,toPath,travelTo,backtrack,get canBacktrack(){return body.canRestore},settings,quality,benchmark,stopTest:()=>finish(true),era,get manualStops(){return manualStops},stopCount:stations.length,bridge,direct,lookAtItem,setOption,dates:ctx.dates,cloud:on=>{sparse=on;refresh()},survey:on=>{laser=on;refresh()},foliage:n=>{vegetation=n;refresh()},look:aimView,walk,resize,setLight:n=>{lighting=n;refresh()},cross:on=>{
     river=null

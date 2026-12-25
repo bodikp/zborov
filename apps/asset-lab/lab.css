@@ -162,3 +162,8 @@ a.labLink.primary:hover { background:var(--ink) }
 @media(max-height:460px) and (min-width:580px) and (max-width:699px) {
   .labHeader .visitor {display:none}
 }
+
+#movement { padding-bottom:12px; border-bottom:1px solid var(--line); margin-bottom:10px }
+#movement #boost { width:100%; min-height:30px; margin-top:7px; border:1px solid var(--line); font-size:12px }
+#movement #boost[aria-pressed=true] { background:var(--green); color:white }
+#craftSettings .bakedVariant { padding:7px 9px; margin:0 0 8px; background:#e7eee3; color:#23503b; font-weight:600; font-size:12px }

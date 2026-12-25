@@ -274,6 +274,7 @@ const licensePaths = {
 export function showPhoto(info, view, more, ref) {
   const $ = (id) => document.getElementById(id);
   $('more').textContent = ref ? 'All studies' : 'Gallery ↗';
+  $('more').target = ref ? '_self' : '_blank';
   if (ref) {
     $('photo').src = './'+ref.file;
     $('photo').alt = info.en+' · '+ref.caption;

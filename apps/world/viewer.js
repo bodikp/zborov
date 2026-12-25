@@ -7,6 +7,7 @@ import {landmarks,lookup} from '../../assets/scenes/landmarks.js';
 import {matches,subjects,photoLink,rememberVisit} from '../asset-lab/locations.js';
 import {agreement,colors,survey,plan} from './map.js';
 
+const specimen=new URLSearchParams(location.search).has('asset');
 const el=id=>document.getElementById(id);
 async function read(file){
   const r=await fetch(file);
@@ -31,7 +32,7 @@ async function world(context){
   return {resize,zoom(k){camera.position.sub(controls.target).divideScalar(k).add(controls.target);controls.update()},
     pose:()=>({eye:camera.position.toArray(),target:controls.target.toArray()}),
     show(i,feature,pose){
-      const {clientWidth:w,clientHeight:h}=canvas,view=select(i,w/h,feature);
+      const {clientWidth:w,clientHeight:h}=canvas,view=select(i,w/h,feature,specimen);
       applyView(camera,view,w,h);
       controls.target.fromArray(pose?.target||view.target);
       if(pose)camera.position.fromArray(pose.eye);
@@ -126,7 +127,7 @@ async function start(){
   }
   function describe(){
     const id=preset?.id, year=preset?.year||2026, site=subjects[id];
-    const subject=site?.camera, from=sceneTab?'scenes':'map';
+    const subject=site, from=sceneTab?'scenes':'map';
     el('context').textContent=(selected?selected.type+' '+selected.id:'Zborov')+' · '+year;
     el('place').textContent=preset?name(preset):address(selected);
     const note=[];
@@ -139,9 +140,21 @@ async function start(){
     else note.push(preset.title+' · Geometry study');
     el('evidence').textContent=note.join(' · ');
     document.title=el('place').textContent+' · '+year+' · Zborov Lab';
+    el('production').hidden=!preset;
+    if(preset)el('production').href='../production.html#'+id;
+    const isolated=specimen&&preset?.kind==='castle'&&active3D();
+    el('assets').toggleAttribute('aria-current',isolated);
+    if(isolated)el('assets').setAttribute('aria-current','page');
+    if(!sceneTab){
+      if(isolated)el('map').removeAttribute('aria-current');
+      else el('map').setAttribute('aria-current','page');
+    }
     const link=el('study');
     link.hidden=false;
-    if(subject){
+    if(preset?.kind==='castle'){
+      link.textContent=isolated?'View with terrain':'Isolated asset';
+      link.href=(isolated?'?scene#':'?asset#')+id;
+    }else if(subject){
       link.textContent='Isolated asset';link.href='../#landmarks/'+id+'/orbit';
     }else if(selected?.type==='Building' && coverage.has(selected.id)){
       link.textContent='Street Atlas';link.href='../g7.html#map/'+selected.id;

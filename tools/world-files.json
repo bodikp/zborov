@@ -180,6 +180,7 @@
     "packages/renderer/materials.js",
     "packages/renderer/resolve.js",
     "packages/renderer/navigation.js",
+    "packages/renderer/comparison.js",
     "apps/zborov/input.js"
   ],
   "reviewed": {

@@ -53,7 +53,7 @@ test('mapped subjects and isolated assets lead to the same fitted camera in all 
 test('isolated landmarks use centred survey geometry and release it on selection change',()=>{
   const scene=new T.Scene(), camera=new T.PerspectiveCamera();
   const nav={set(mode){assert.equal(mode,'orbit')},orbit:{target:new T.Vector3(),update(){}}};
-  for(const id of ['sophia','manor']){
+  for(const id of Object.keys(subjects)){
     const asset=landmarkAsset({entry:{id},scene,camera,nav});
     asset.frame();
     assert.equal(scene.children.length,1);

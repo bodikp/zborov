@@ -1,12 +1,13 @@
 """Assemble Makovica from repository source. Never load code from a media pack."""
-import base64, hashlib, json, os, shutil, subprocess, sys, tempfile
+import base64, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 app=root/'apps/zborov'
 os.chdir(root)
 subprocess.run(['node','tools/check-public.mjs'],check=True)
 out=root/'exports/site-zborov'
-archive=Path(os.environ['ZBOROV_ARCHIVE']).resolve() if os.getenv('ZBOROV_ARCHIVE') else None
+lab='--lab' in sys.argv
+archive=Path(os.environ['ZBOROV_ARCHIVE']).resolve() if not lab and os.getenv('ZBOROV_ARCHIVE') else None
 TEXTURES=['carpentryOak.webp', 'carpentryShake.webp', 'carpentryShakeN.webp', 'carpentryTile.webp', 'carpentryTileN.webp', 'cliff.webp', 'cliffn.webp', 'cobblestone_floor_01_diff.webp', 'cobblestone_floor_01_nor_gl.webp', 'grass.webp', 'leaves.webp', 'meadow.webp', 'normal.webp', 'oak.png', 'path.webp', 'plaster.webp', 'plastern.webp', 'sky.webp', 'stones.webp', 'tree0.webp', 'tree1.webp', 'tree2.webp', 'tree3.webp', 'wood_table_001_diff.webp', 'wood_table_001_nor_gl.webp']
 def copy(a,b):
     if a.is_symlink() or not a.is_file(): raise ValueError(a.name)
@@ -64,6 +65,13 @@ with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
         with open('villageStops.js','a') as f:f.write('\nexport const atlasStart=Infinity,memorialStart=Infinity;')
         copy(app/'no-media.js',src/'streetUI.js')
         Path('streetAtlas.js').write_text("export {openAtlas} from './streetUI.js'")
+    # Lab and visitor compile the same engine. No archive, media, visitor
+    # HTML or external build-time source may enter the public Lab target.
+    if lab:
+        copy(root/'apps/asset-lab/production.js',src/'production.js')
+        js=subprocess.check_output([root/'node_modules/.bin/esbuild','production.js','--bundle','--minify','--format=iife','--target=es2020','--legal-comments=none'])
+        (root/'dist/production.js').write_bytes(b'const assets='+json.dumps(assets).encode()+b';\n'+js)
+        sys.exit(0)
     sys.path.insert(0,str(src))
     from language.build_locale import localized
     if archive:(dest/'compare.html').write_text(localized((app/'compare.html').read_text()))
@@ -71,6 +79,8 @@ with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
     if not archive:
         page=page.replace('</head>','<style>#compare,#studyLandmark,#zImage,#menuGallery,#menuAtlas,#openAtlas,#sarArea,#doorArea,#streetAlbum,#studioOpen,#faceList,a[href*="atlas.html"],a[href*="compare.html"],a[href^="media/"]{display:none!important}</style></head>')
         page=page.replace('src:url(media/display.woff)','src:local(Georgia)').replace('src:url(media/sans.ttf)','src:local(Arial)')
+        page=page.replace('url(media/pol89.jpg) center/cover','none').replace('src="media/plan.jpg"','hidden')
+        page=re.sub(r'<link rel="preload" href="media/[^"]+"[^>]*>', '', page)
     js=subprocess.check_output([root/'node_modules/.bin/esbuild','app.js','--bundle','--minify','--format=iife','--target=es2020','--legal-comments=none'])
     bundle=b'const assets='+json.dumps(assets).encode()+b';\n'+js
     (dest/'model.js').write_bytes(bundle)

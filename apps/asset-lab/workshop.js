@@ -55,7 +55,7 @@ export function workshop({entry,scene,camera,nav,renderer,sun,state,select,chang
     const pending=all.includes('loading');
     const active=ready>0 && !pending;
     indicator.hidden=false;
-    indicator.disabled=view==='plan'||all.every(s=>s==='edited');
+    indicator.disabled=view==='plan'||all.every(s=>s==='edited'||s==='variant');
     indicator.setAttribute('aria-pressed',String(active));
     indicator.title=t('Switch between baked Cycles daylight and live lighting','Prepnúť medzi svetlom z Cycles a živým osvetlením');
     indicator.textContent=view==='plan'?t('Plan · Live light','Pôdorys · Živé svetlo'):
@@ -65,9 +65,12 @@ export function workshop({entry,scene,camera,nav,renderer,sun,state,select,chang
     const note=$('lightNote');
     if(note)note.textContent=view==='plan'?t('Roof removed. Return to Exterior or Walk for the daylight bake.',
       'Strecha je odkrytá. Svetlo z Cycles vidno zvonka alebo pri prechádzke.'):
+      all.includes('variant')?t('This furnished room has baked light on variant ','Táto zariadená izba má vypočítané svetlo vo variante ')+abc[primary.required]+'.':
       all.includes('edited')?t('Edited forms use live lighting. Reset the edited preset to restore its Cycles light.',
       'Upravené tvary používajú živé svetlo. Obnovte variant pre svetlo z Cycles.'):
-      all.some(k=>k==='missing'||k==='stale')?t('No matching light map loaded. Live lighting is active.',
+      all.includes('stale')?t('The geometry, materials or light bake have changed. Using live lighting.',
+        'Geometria, materiál alebo svetlo sa zmenili. Zapnuté je živé osvetlenie.'):
+      all.includes('missing')?t('No matching light map loaded. Live lighting is active.',
         'Mapa svetla nie je dostupná. Zapnuté je živé osvetlenie.'):
       t('Cycles lights the preset shell. Furniture and small details respond to live light. Tap the light label to compare.',
         'Svetlo domu je vypočítané v Cycles. Nábytok a drobné detaily sa osvetľujú naživo. Ťuknutím na označenie porovnáte svetlo.');
@@ -76,10 +79,12 @@ export function workshop({entry,scene,camera,nav,renderer,sun,state,select,chang
     let key=presetKey(id,p);
     if(q.recipe){
       const {style}=q.recipe;
-      if(p.variant===hero(id,style).variant&&!Object.keys(saved.edits(id)).length&&key)
-        key=roomName(id,style);
+      const variant=hero(id,style).variant;
+      key=p.variant===variant&&!Object.keys(saved.edits(id)).length&&key?roomName(id,style):null;
+      q.required=variant;
     }
-    q.light=!key?'edited':!baked||view==='plan'?'live':'loading';
+    if(!key)q.light=q.recipe&&p.variant!==q.required?'variant':'edited';
+    else q.light=!baked||view==='plan'?'live':'loading';
     if(q.light==='loading')q.cancel=requestDaylight(q.visual,key,state=>{
       q.light=state;
       if(disposed||!poses.includes(q))return;
@@ -245,6 +250,12 @@ export function workshop({entry,scene,camera,nav,renderer,sun,state,select,chang
       part(settings,'p',entry.variants[lang][i],'studyName');
       if(house){
         part(settings,'p','','hint').id='lightNote';
+        if(primary.light==='variant'&&view!=='plan'){
+          const v=primary.required;
+          if(presetKey(id,saved.get(id,v)))control(settings,
+            t('Switch to variant ','Prepnúť na variant ')+abc[v]+t(' for baked light',' pre vypočítané svetlo'),
+            ()=>{baked=true;choose(v)},'bakedVariant');
+        }
         status();
       }
       if(house && (view==='exterior'||view==='walk')){
@@ -262,9 +273,9 @@ export function workshop({entry,scene,camera,nav,renderer,sun,state,select,chang
           if(k!=='empty'&&view==='exterior'){closePanel();setView('plan')}
           else refresh(true);
         });
-        const gallery=part(settings,'a',t('Compare with museum photos ↗','Porovnať s fotografiami zo skanzenu ↗'),'studyLink');
+        const gallery=part(settings,'a',t('Photo Lab · Museum rooms','Foto Lab · Izby zo skanzenu'),'studyLink');
         gallery.href='./rooms.html'+(lang?'?sk':'')+'#'+roomName(id,saved.style(id)??0);
-        gallery.target='_blank';gallery.rel='noopener';
+        if(id==='H1')part(settings,'a','Frička · Cycles','studyLink').href='./validation.html#fricka';
         if(hasItems()){
           if(primary.design){
             part(settings,'strong',primary.design.title[lang]);

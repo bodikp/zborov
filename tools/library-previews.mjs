@@ -96,8 +96,7 @@ export async function previews() {
     renderer.setSize(170,170);
     camera.aspect=1;
     scene.background=scene.fog=null;
-    for (const [id,record] of Object.entries(subjects)) {
-      if (!record.camera) continue;
+    for (const id of Object.keys(subjects)) {
       const asset=landmarkAsset({entry:{id},scene,camera,renderer,nav});
       asset.frame();
       await render('landmarks-'+id);

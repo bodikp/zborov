@@ -50,6 +50,29 @@ export function applyDaylight(layout,texture) {
   };
 }
 
+// The UV digest covers the shell. Key the materials of both receivers and
+// occluders as well, including glazing, furniture and procedural tile IDs.
+export function bakeMaterials(visual) {
+  let hash=2166136261;
+  visual.traverse(o=>{
+    // Exclude the live contact shadows and landscape attached after batching.
+    if(!o.isMesh||!o.material.isMeshStandardMaterial||
+       (o.parent!==visual && !o.parent.userData.item))return;
+    const m=o.material;
+    const record=JSON.stringify([m.name,m.userData.pattern,m.userData.period,m.color.toArray(),
+      m.emissive.toArray(),m.roughness,m.metalness,m.opacity,m.transparent]);
+    for(let i=0;i<record.length;i++)hash=Math.imul(hash^record.charCodeAt(i),16777619);
+  });
+  return (hash>>>0).toString(16);
+}
+export function compatibleBake(visual,meta,map) {
+  const k=map.cache;
+  return !!k && map.engine==='BLENDER_CYCLES' && k.rig?.length===64 && k.image?.length===64 &&
+    k.geometry===map.signature && meta.signature===map.signature &&
+    k.samples===map.samples && k.blender===map.version &&
+    meta.width===map.width && meta.height===map.height && k.materials===bakeMaterials(visual);
+}
+
 // Revalidate on every change. A slow request can never write into a newer
 // model, including when the same A/B/C tab is rebuilt while an image loads.
 export function requestDaylight(visual,key,onStatus,recipe) {
@@ -69,10 +92,20 @@ export function requestDaylight(visual,key,onStatus,recipe) {
           })){onStatus('stale');return}
     }
     const layout=daylightLayout(visual);
-    if(layout.meta.signature!==map.signature){onStatus('stale');return}
+    if(!compatibleBake(visual,layout.meta,map)){onStatus('stale');return}
     const img=new Image();
-    img.src='./cycles/'+key+'-'+map.signature+'.png';
-    await img.decode();
+    const url='./cycles/'+key+'-'+map.signature+'.png?v='+map.cache.image.slice(0,14);
+    const res=await fetch(url);
+    if(!res.ok)throw Error('Light map unavailable');
+    const blob=await res.blob();
+    if(globalThis.crypto?.subtle){
+      const bytes=await crypto.subtle.digest('SHA-256',await blob.arrayBuffer());
+      const actual=Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('');
+      if(actual!==map.cache.image){if(!cancelled)onStatus('stale');return}
+    }
+    if(cancelled)return;
+    img.src=URL.createObjectURL(blob);
+    try{await img.decode()}finally{URL.revokeObjectURL(img.src)}
     if(cancelled)return;
     if(img.naturalWidth!==map.width||img.naturalHeight!==map.height)throw Error('Lightmap size');
     release=applyDaylight(layout,new T.Texture(img));

@@ -19,6 +19,8 @@
 
 Open St Sophia or Šerédy manor in Assets, Scenes or Map and choose **Photo Lab**. The inspected model is isolated in Assets and surrounded by the village in Scenes. The links share one camera register. **Back** returns to the previous selection, filters and viewpoint. A camera on the plan shows the registered station. The dashed line connects it to the subject. The on-screen register includes photographs that still need placement.
 
+Use [Zborov production](https://zborov-lab.bodikp.chatgpt.site/production.html#sophia) to walk or fly with the visitor engine. **Geometry** opens the survey model. Both the Lab and visitor build remember **Drag scene** or **Turn view** on their own origin. Orbit remains separate. **Benchmarks** includes the opt-in 60-second castle route and [fixed-camera Cycles comparisons](https://zborov-lab.bodikp.chatgpt.site/validation.html#fricka). See [render validation and release inputs](research/rendering/validation.md) for coverage, the reviewed daylight register and instructions for rebuilding packed Blender scenes.
+
 ## Village and castle · Obec a hrad
 
 [2026 landmark image index and modelling notes](docs/landmarks-2026.md) · [Photo Lab guide and camera register](docs/photo-lab.md)

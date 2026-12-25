@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zborov production · Zborov Lab</title>
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./lab.css">
+<link rel="stylesheet" href="./review.css">
+</head>
+<body>
+<div id="app">
+<header class="labHeader">
+  <a class="brand" href="./"><img src="mark.svg" width="33" height="33" alt=""><strong>Zborov Lab</strong></a>
+  <nav aria-label="Workspace">
+    <a href="./" data-icon="cube">Assets</a>
+    <a href="./#scenes" data-icon="land" aria-current="page">Scenes</a>
+    <a href="./world/" data-icon="map">Map</a>
+    <a href="./#benchmarks" data-icon="pulse">Benchmarks</a>
+  </nav>
+  <div class="actions"><a class="visitor">Open Zborov</a></div>
+</header>
+<main class="review">
+  <aside id="panel">
+    <div class="overline">Live 3D · Visitor engine</div>
+    <h1>Zborov production</h1>
+    <select id="place" aria-label="Scene"></select>
+    <p id="context"></p>
+    <div class="chain"><a id="geometry" class="labLink">Geometry</a><a id="comparisonLink" class="labLink" hidden>Cycles comparison</a></div>
+    <fieldset disabled id="controls">
+      <div id="movement">
+        <div class="label">Movement</div>
+        <div class="segments"><button id="fly" aria-pressed="true">Fly</button><button id="walk">Walk</button></div>
+        <div class="segments"><button id="grab">Drag scene</button><button id="turn">Turn view</button></div>
+        <button id="boost" aria-pressed="false">Speed boost</button>
+        <p>WASD or joystick to move. Use Q and E to change height. Double tap to approach.</p>
+      </div>
+      <div class="label">Environment</div>
+      <select id="light" aria-label="Daylight"><option>Morning</option><option selected>Afternoon</option><option>Soft light</option></select>
+      <select id="quality" aria-label="Display quality"><option value="light">Light</option><option value="balanced">Balanced</option><option value="crisp">Crisp</option></select>
+      <div class="chain"><button id="reset">Reset</button><button id="save">Save view</button><button id="restore">Recall</button></div>
+      <details id="stats"><summary>Live stats &amp; benchmark</summary>
+        <p id="metricsText"></p>
+        <button id="runTest">Run castle route · 60 s</button>
+        <p id="report" role="status"></p>
+      </details>
+    </fieldset>
+    <p>Public terrain and models. Archive photographs, scans and texture pack are excluded. <a href="world/sources.txt">Sources</a></p>
+  </aside>
+  <div id="viewport">
+    <span id="aimSpot" hidden></span>
+    <output id="notice">Building the village…</output>
+    <div id="joystick" hidden aria-label="Drag to move"><i></i></div>
+    <div id="altitude" hidden><button id="rise" data-icon="up" aria-label="Fly up"></button><button id="sink" data-icon="down" aria-label="Fly down"></button></div>
+  </div>
+  <button id="togglePanel" aria-controls="panel" aria-expanded="false" data-icon="sliders">Settings</button>
+</main>
+</div>
+<script type="module" src="./ui.js"></script>
+<script defer src="./production.js"></script>
+</body>
+</html>

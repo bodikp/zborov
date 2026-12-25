@@ -55,9 +55,10 @@ function translate(){
 }
 function reset(){turn=0;pitch=0;zoom=1}
 function stopWalk(){playing=false;previous=0}
+let previousView;
 function select(v){
   if(running)return;
-  current=v;walking=false;stopWalk();reset();
+  previousView=null;current=v;walking=false;stopWalk();reset();
   $('station').value=nearest(current);
   if(!v.image&&['cycles','split'].includes(mode))mode='cluster';
   sync();
@@ -167,15 +168,24 @@ function move(v,play=false){
   if(running||failed)return;
   const fresh=!walking;
   if(fresh)reset();
-  walking=true;playing=play;previous=0;
+  previousView=null;walking=true;playing=play;previous=0;
   if(mode!=='full')mode='cluster';
   $('station').value=limit(v,0,120);
   if(fresh||play)sync();
   else{value('meters',Math.round(v)+' m');value('walk',tr('Walk','Prechádzka'));renderSoon()}
 }
 for(const b of modes)b.onclick=()=>{
-  mode=b.dataset.mode;
-  if(mode==='split'||mode==='cycles')select(current);else sync();
+  if(running)return;
+  const fixed=k=>k==='split'||k==='cycles';
+  const next=b.dataset.mode;
+  if(fixed(next)&&!fixed(mode)){
+    previousView={turn,pitch,zoom,walking,station:$('station').value};
+    walking=false;stopWalk();reset();$('station').value=nearest(current);
+  }else if(!fixed(next)&&previousView){
+    ({turn,pitch,zoom,walking}=previousView);
+    $('station').value=previousView.station;previousView=null;
+  }
+  mode=next;sync();
 };
 $('station').oninput=e=>move(+e.target.value);
 $('walk').onclick=()=>{
@@ -203,7 +213,7 @@ canvas.onpointerdown=e=>{
 };
 canvas.onpointermove=e=>{
   const prev=touches.get(e.pointerId);
-  if(!prev||running)return;
+  if(!prev||running||mode==='split')return;
   const old=gap();
   touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(old)zoom=limit(zoom*gap()/old,.7,4);
@@ -215,7 +225,7 @@ canvas.onpointermove=e=>{
 };
 canvas.onlostpointercapture=e=>touches.delete(e.pointerId);
 canvas.onwheel=e=>{
-  if(running)return;
+  if(running||mode==='split')return;
   e.preventDefault();zoom=limit(zoom*Math.exp(-e.deltaY*.001),.7,4);renderSoon();
 };
 

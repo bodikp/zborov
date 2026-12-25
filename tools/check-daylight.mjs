@@ -10,7 +10,7 @@ import {subjects} from '../assets/household/recipes.js';
 import {display} from '../assets/household/display.js';
 import {enableTextures} from '../assets/household/surfaces.js';
 import {daylightLayout} from '../assets/household/daylight.js';
-import {applyDaylight} from '../assets/household/lighting.js';
+import {applyDaylight,compatibleBake} from '../assets/household/lighting.js';
 import {softwareRenderer} from '../apps/asset-lab/software.js';
 
 const direct=process.env.FROM_EXPORTS, db='dist/cycles/', folder='exports/cycles/';
@@ -28,11 +28,18 @@ globalThis.document={createElement:()=>createCanvas(1,1)};
 enableTextures();
 for(const [row,id] of ids.entries())for(let v=0;v<5;v++){
   const key=v<3?id+'ABC'[v]:roomName(id,v-3);
-  const model=v<3?assembly(id,defaults(id,v),defaults,true):roomStudy(id,v-3);
+  const model=v<3?assembly(id,defaults(id,v),defaults,false):roomStudy(id,v-3);
   const visual=display(model), layout=daylightLayout(visual);
   const map=direct?await json(folder+'light/'+key+'.json'):maps.find(m=>m.name===key);
   const d=direct?await json(folder+key+'.json'):lens.find(m=>m.name===key);
   assert.equal(map.signature,layout.meta.signature,key+' is stale');
+  if(!direct){
+    assert(compatibleBake(visual,layout.meta,map),key+' stale materials or bake');
+    const material=layout.layers[0].mesh.material,roughness=material.roughness;
+    material.roughness+=.01;
+    assert(!compatibleBake(visual,layout.meta,map),key+' accepted edited surface');
+    material.roughness=roughness;
+  }
   assert.equal(map.engine,'BLENDER_CYCLES');
   assert.equal(map.signature,d.daylight.signature);
   assert.deepEqual(map.recipe,model.recipe??{version:1,id,config:defaults(id,v)});

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cycles comparisons · Zborov Lab</title>
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./lab.css">
+<link rel="stylesheet" href="./review.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
+</head>
+<body>
+<div id="app">
+<header class="labHeader">
+  <a class="brand" href="./"><img src="mark.svg" width="33" height="33" alt=""><strong>Zborov Lab</strong></a>
+  <nav aria-label="Workspace">
+    <a href="./" data-icon="cube">Assets</a>
+    <a href="./#scenes" data-icon="land">Scenes</a>
+    <a href="./world/" data-icon="map">Map</a>
+    <a href="./#benchmarks" data-icon="pulse" aria-current="page">Benchmarks</a>
+  </nav>
+  <div class="actions"><a class="visitor">Open Zborov</a></div>
+</header>
+<main id="validation" class="review">
+  <aside id="panel">
+    <div class="overline">Benchmarks · Rendering</div>
+    <h1>Cycles comparisons</h1>
+    <select id="place" aria-label="Scene">
+      <option value="fricka">Frička · H1A</option>
+      <option value="sophia">St Sophia · 2026</option>
+      <option value="duklianska">Duklianska · No. 28</option>
+      <option value="homestead">Lab yard · Fictional</option>
+    </select>
+    <p id="description"></p>
+    <div class="segments" id="profiles" hidden>
+      <a id="surveyBase">Geometry</a><a id="visitorBase">Zborov production</a>
+    </div>
+    <div class="label">Second camera</div>
+    <div class="segments" id="compareModes">
+      <button data-mode="wipe" aria-pressed="true">Wipe</button>
+      <button data-mode="fade">Overlay</button>
+      <button data-mode="pair">Pair</button>
+    </div>
+    <input type="range" id="mix" aria-label="Cycles contribution" value="50" min="0" max="100">
+    <div class="chain">
+      <a id="open" class="labLink primary">Explore live 3D</a>
+      <a id="production" class="labLink" hidden>Zborov production</a>
+    </div>
+    <p id="cache"></p>
+    <div class="label">Offline render</div>
+    <p id="meta"></p>
+    <p>Blender reopened the packed scene and rendered this fixed view. Check edges first, then compare light, colour and shadows.</p>
+    <div class="chain">
+      <a id="still" class="labLink" download>Cycles JPEG</a>
+      <a id="data" class="labLink" download>Camera JSON</a>
+    </div>
+    <p><a href="https://github.com/bodikp/zborov/blob/main/research/rendering/validation.md">Methods, coverage &amp; credits</a></p>
+  </aside>
+  <section id="studyView">
+    <div id="frame">
+      <canvas id="live" aria-label="Live rendering at the review camera"></canvas>
+      <img id="plate" alt="Fixed Cycles render at the review camera">
+      <div id="divider" hidden></div>
+    </div>
+    <div id="labels"><strong>Cycles · Fixed</strong><strong id="baseline">Preparing live view…</strong></div>
+    <output id="notice">Opening comparison…</output>
+  </section>
+</main>
+</div>
+<script type="module" src="validation.js"></script>
+</body>
+</html>

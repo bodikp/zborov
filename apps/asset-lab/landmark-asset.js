@@ -5,10 +5,12 @@ import {closedDoors} from '../../packages/world/landmarkFinish.js';
 import {fitDistance} from '../../assets/household/display.js';
 
 export function landmarkAsset({entry,scene,camera,nav,renderer}) {
-  const groups=[new T.Group(),new T.Group()], index=Number(entry.id==='sophia');
-  landmarks({},groups,[],true);
+  const index=['manor','sophia','margaret','chapel'].indexOf(entry.id);
+  if(index<0)throw Error('Unknown building '+entry.id);
+  const groups=Array.from({length:index<2?2:4},()=>new T.Group());
+  landmarks({},groups,[],true,true);
   const root=groups[index];
-  root.add(closedDoors(frames[index],index===1));
+  if(index<2)root.add(closedDoors(frames[index],index===1));
   const bounds=new T.Box3().setFromObject(root), center=bounds.getCenter(new T.Vector3());
   root.position.set(-center.x,-bounds.min.y,-center.z);
   bounds.translate(root.position);

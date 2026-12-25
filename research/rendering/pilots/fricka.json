@@ -1,0 +1,69 @@
+{
+  "id": "fricka",
+  "kind": "house",
+  "key": "H1A",
+  "recipe": {
+    "version": 1,
+    "id": "H1",
+    "config": {
+      "variant": 0,
+      "seed": 107,
+      "span": 5.4,
+      "room": 5.1,
+      "hall": 4.2,
+      "stable": 3.3,
+      "gate": 2,
+      "pitch": 45,
+      "hip": 2.9,
+      "wash": 0
+    }
+  },
+  "original": {
+    "pipeline": "zborov/1",
+    "eye": [
+      -14.5440224358701,
+      10.567824166305343,
+      23.99472419506593
+    ],
+    "target": [
+      -0.03149771690368652,
+      3.1926066861748694,
+      0.20370006561279297
+    ],
+    "fov": 26,
+    "roll": 0,
+    "shift": 0,
+    "aspect": 1.3333333333333333,
+    "span": 0,
+    "yaw": 0
+  },
+  "view": {
+    "pipeline": "zborov/1",
+    "eye": [
+      14.5440224358701,
+      7.925868124729007,
+      23.99472419506593
+    ],
+    "target": [
+      -0.03149771690368652,
+      3.1926066861748694,
+      0.20370006561279297
+    ],
+    "fov": 28,
+    "roll": 0,
+    "shift": 0,
+    "aspect": 1.3333333333333333,
+    "span": 0,
+    "yaw": 0
+  },
+  "signature": "5e94404cf832ef47d0391bb9b57fcb1aa8defc1895021556cdc36e96f0f2f039",
+  "width": 960,
+  "height": 720,
+  "samples": 24,
+  "engine": "CYCLES",
+  "blender": "4.3.2",
+  "meshes": 34,
+  "objects": 34,
+  "lights": 1,
+  "jpeg": "d45c170f3e40f70dafbc0e1ed6d540ad9ee9db0f4f0bcdcc6f0cabfa77d6b089"
+}

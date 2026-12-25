@@ -1,3 +1,4 @@
+import {eyeHeight} from '../renderer/navigation.js'
 import {villageStep} from './ford.js'
 import {bends} from './ramp.js'
 import {floorUnder,watchOpening} from './circulation.js'
@@ -9,7 +10,7 @@ import {raised} from './fortress.js'
 import * as T from 'three'
 const {abs,hypot,min,max}=Math
 const V=T.Vector3
-export const radius=.28,height=1.78,eye=1.62
+export const radius=.28,height=1.78,eye=eyeHeight
 const decks=Object.entries(rooms)
 export function support(x,z,y,n=1680){
  if(x*x+z*z>143*143)return x*x+z*z>2790*2790?null:(villageStep(x,z,n,y)??H(x,z))

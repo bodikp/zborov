@@ -4,7 +4,7 @@ import {shell,places} from './insideVillage.js'
 import {painter,tint} from './villageCraft.js'
 const {PI,sin,cos}=Math,half=PI/2
 export const frames=[[27,162,-148.22,-1.365],[1.15,.85,-147.17,1.65],[84.8,-330,-146.07,-1.35]]
-export function landmarks(maps,groups,solids,modern){
+export function landmarks(maps,groups,solids,modern,isolated=false){
  let brush,B,R,Q,D,rot,finish
  function start(i){
   brush=painter(maps,groups[i],solids,['Šerédy manor','St Sophia','St Margaret'][i])
@@ -247,7 +247,7 @@ export function landmarks(maps,groups,solids,modern){
  start(2)
  // The ironwork and brick piers define the road boundary. Leave a clear
  // opening on the mapped footpath, with each run stepped into the grade.
- if(modern){
+ if(modern&&!isolated){
   const {yaw,half}=parish
   const atEdge=t=>brush.frame(...edgePoint(parish,t),yaw)
   for(let sign of [-1,1]){
@@ -327,6 +327,13 @@ export function landmarks(maps,groups,solids,modern){
    B('wall',cream,j*6.82,3.22,z-2.22,1.12,7.26,1.01,0,true)
  }
  D('metal',lead,0,-17.5,13.15,1,1,2.88,8);D('metal',lead,0,-17.5,16,1.46,.045,4.82,8);spire(0,-17.5,20.79)
+ // The village keeps both parish buildings in one batch. Specimens
+ // separate the chapel without copying its geometry or the road boundary.
+ if(isolated){
+  brush.finish()
+  brush=painter(maps,groups[3],solids,'St Anne')
+  ;({block:B,roof:R,face:Q,round:D,turned:rot}=brush)
+ }
  brush.trace("51103425")
  brush.frame(75.61,-315.94,modern?.21:-.18,-146.58);if(modern)shell(brush,3)
  if(!modern)D('wall',0xf1cf93,0,0,-.69,3.79,3.79,5.99,8,PI/8)

@@ -10,8 +10,10 @@
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
 </head>
 <body>
-<header><a class="brand" href="./"><img src="mark.svg" alt="" width="30" height="30">Zborov <span>Lab</span></a>
-<div><a href="./#scenes" data-sk="Scény">Scenes</a><a href="g8.html">Duklianska</a><a href="world/" data-sk="Mapa">Map</a><a href="rooms.html" data-sk="Izby">Rooms</a><button id="lang">SK</button></div></header>
+<link rel="stylesheet" href="./study-nav.css">
+<script type="module" src="./study-nav.js"></script>
+<header id="top" class="studyNav" data-section="scenes"><a href="./" class="brand"><img src="mark.svg" width="32" height="32" alt="">Zborov Lab</a><button id="lang">SK</button></header>
+<div class="studyTools"><a href="g8.html">Duklianska</a><a href="rooms.html" data-sk="Izby">Rooms</a></div>
 <main>
 <div class="title">
 <div><small id="slug">Zborov · 2026</small><h1 id="title">Street atlas</h1></div>

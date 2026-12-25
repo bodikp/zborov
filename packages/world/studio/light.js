@@ -44,7 +44,8 @@ export function applyDaylight(meshes,data){
 }
 export function illuminate(meshes,done){
  if(typeof window==='undefined'||!window.DecompressionStream)return
- fetch('media/valley-gi.lut?v=geometry16').then(async res=>{
+ if(typeof assets==='undefined'||!assets['valley-gi.lut'])return
+ fetch(assets['valley-gi.lut']).then(async res=>{
   if(!res.ok)throw Error('Daylight unavailable')
   const raw=await res.arrayBuffer()
   // A static host may already have decoded the wire representation.

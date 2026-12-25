@@ -5,7 +5,8 @@ import {assembly,defaults,disposeAsset,walkLayout} from '../assets/household/cat
 import {library,subjects} from '../assets/household/recipes.js';
 import {display} from '../assets/household/display.js';
 import {daylightLayout} from '../assets/household/daylight.js';
-import {applyDaylight,presetKey,requestDaylight} from '../assets/household/lighting.js';
+import {createHash} from 'node:crypto';
+import {applyDaylight,presetKey,requestDaylight,bakeMaterials,compatibleBake} from '../assets/household/lighting.js';
 
 test('All furnished recipes round-trip and the saved room cameras are walkable',()=>{
   for(const [id,parts] of Object.entries(subjects))for(const v of [0,1,2]){
@@ -77,14 +78,22 @@ test('Six non-overlapping face charts on a box, stable after reload, independent
 test('Old image requests are cancelled and stale geometry never uses the wrong atlas',async t=>{
   const model=fixture();
   const meta=daylightLayout(model).meta;
-  let wake;
+  const blob=new Blob(['daylight']);
+  const image=createHash('sha256').update('daylight').digest('hex');
+  const cache={image,geometry:meta.signature,materials:bakeMaterials(model),rig:'a'.repeat(64),samples:12,blender:'4.3.2'};
+  const map={name:'H1A',...meta,engine:'BLENDER_CYCLES',samples:12,version:'4.3.2',cache};
+  assert.ok(compatibleBake(model,meta,map));
+  assert.ok(!compatibleBake(model,meta,{...map,samples:10}));
+  assert.ok(!compatibleBake(model,meta,{...map,cache:{...cache,materials:'other'}}));
   const fetch=globalThis.fetch;
-  globalThis.fetch=async()=>({ok:true,json:()=>[{name:'H1A',...meta},{name:'H1B',signature:'other'}]});
-  globalThis.Image=class { decode(){ return new Promise(resolve=>{wake=resolve}) } };
+  let wake,started;
+  const pending=new Promise(resolve=>{started=resolve});
+  globalThis.fetch=async()=>({ok:true,blob:async()=>blob,json:()=>[map,{name:'H1B',signature:'other'}]});
+  globalThis.Image=class { decode(){started();return new Promise(resolve=>{wake=resolve})} };
   t.after(()=>{globalThis.fetch=fetch;delete globalThis.Image;disposeAsset(model)});
   const states=[];
   const cancel=requestDaylight(model,'H1A',s=>states.push(s));
-  await new Promise(resolve=>setImmediate(resolve));
+  await pending;
   cancel();
   wake();
   requestDaylight(model,'H1B',s=>states.push(s));

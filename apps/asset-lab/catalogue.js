@@ -4,7 +4,7 @@ import {$, icon, fmt} from './ui.js';
 
 export const monuments = {
   id:'landmarks', label:'Landmarks', type:'Landmark',
-  entries:landmarks.filter(l => subjects[l.id]?.camera).map(l => ({
+  entries:landmarks.filter(l => subjects[l.id]).map(l => ({
     id:l.id, sk:l.title, en:subjects[l.id].name, year:l.year, ...subjects[l.id],
   })),
   views:[['orbit','Orbit','rotate']],
@@ -12,11 +12,12 @@ export const monuments = {
 const village='Village', streets='Streets', farms='Construction & farmsteads';
 const sceneGroup = item => item.study ? farms : item.street ? streets : 'Landscapes';
 const links = [
-  ['materials','Photo gallery','Materials · M1–M5','materials.html','photo','References'],
-  ['houses','Furnished rooms','12 interior comparisons','rooms.html','photo','References'],
-  ['landmarks','St Margaret','Kostol sv. Margity','world/?plan#margaret','map','Mapped landmarks'],
-  ['landmarks','St Anne','Kaplnka sv. Anny','world/?plan#chapel','map','Mapped landmarks'],
-  ['landmarks','Makovica Castle','Zborovský hrad','world/#castle','forest','Mapped landmarks'],
+  ['materials','Photo Lab · Materials','References · M1–M5','materials.html','photo','References'],
+  ['houses','Photo Lab · Furnished rooms','12 interior comparisons','rooms.html','photo','References'],
+  ['landmarks','Photo Lab','Landmark records · Camera editor','landmarks.html','photo','References','R38 S21 manor St Sophia cameras fitted estimated unplaced'],
+  ['landmarks','Makovica Castle','Zborovský hrad · ruins','world/?asset#castle','forest','Landmarks','castle 2026',2026],
+  ['landmarks','Makovica Castle · 1680','Historical reconstruction','world/?asset#castle-1680','forest','Landmarks','castle',1680],
+  ['scenes','Zborov production','Visitor engine · Walk & fly','production.html#village','land',village,'production live 3D baseline'],
   ...landmarks.map(({id,label,title,year,kind})=>[
     'scenes', subjects[id]?.name || ({village:'Village overview','village-1955':'Village · 1955',
       castle:'Castle · 2026','castle-1680':'Castle · 1680'}[id] || label),
@@ -42,7 +43,8 @@ export function library(registry, choose) {
     group:cat.id==='scenes'?sceneGroup(item):cat.label,
     aliases:[cat.label,item.id,item.latin,item.building,...(item.sources||[]),...(item.when||[])].join(' '),
     year:item.year, camera:item.camera, phase:item.phase,
-    photos:['trees','materials','houses','landmarks'].includes(cat.id)||item.study,
+    photos:['trees','materials'].includes(cat.id)||item.study||!!item.camera||
+      (cat.id==='houses' && /^H[1-6]$/.test(item.id)),
   })))];
   const filter=$('catalogFilter'), search=$('search'), list=$('list');
   function reset(scene) {
@@ -52,6 +54,9 @@ export function library(registry, choose) {
     filter.add(new Option('Registered cameras','cameras'));
     filter.add(new Option('With photo references','photos'));
     if(!scene)filter.add(new Option('Baked lighting','baked'));
+    if(!scene) for(const [i,name] of ['Paths & verges','M1 · Walls & foundations','M2 · Timber','M3 · Roofs','M4 · Working ground'].entries())
+      filter.add(new Option(name,'phase-'+i));
+    if(scene)filter.add(new Option('M5 · Assemblies','phase-5'));
     if(scene) for(const year of [2026,1955,1950,1910,1680])filter.add(new Option(String(year),String(year)));
     search.value='';
     list.scrollTop=0;
@@ -64,10 +69,11 @@ export function library(registry, choose) {
       if (!q && (row.category==='scenes')!==scene)continue;
       if (!scene && !q && !group && row.category!==section.id)continue;
       if (group && !(group===row.group || group===String(row.year) ||
-        (group==='cameras' && row.camera) || (group==='baked' && row.category==='houses') ||
+        (group==='cameras' && row.camera) || (group==='baked' && row.category==='houses' && /^H[1-6]$/.test(row.item?.id)) ||
+        (group==='phase-'+row.phase && row.category==='materials') || (group==='phase-5' && row.item?.study) ||
         (group==='photos' && (row.photos || row.camera || row.group==='References'))))continue;
       if (q && !matches([row.title,row.detail,row.aliases,row.group,row.year,row.camera,
-        row.phase && 'M'+row.phase,row.camera && 'Photo Lab'].filter(Boolean).join(' '),q))continue;
+        row.item?.study?'M5':row.phase && 'M'+row.phase,(row.camera||row.photos||row.group==='References') && 'Photo Lab'].filter(Boolean).join(' '),q))continue;
       if (!groups.has(row.group))groups.set(row.group,[]);
       groups.get(row.group).push(row);
       count++;
@@ -110,9 +116,12 @@ export function library(registry, choose) {
 const tests=[
   ['Device','Device baseline','Seven passes across trees, grass and landscapes','benchmark'],
   ['Device','Current view','10-second test in Live stats','local'],
+  ['Device','Zborov production','60-second castle route · Choose Run in Live stats','production.html?test=1#castle-1680','1680 visitor'],
   ['Vegetation','Orchard detail','Compare level of detail along four identical walks','lod'],
   ['Vegetation','Canopy walk','Compare Classic, Cluster and Reference','canopy'],
   ['Streets','Duklianska 26–30','Open the scene and choose Benchmark walk','g8.html','G8'],
+  ...[['fricka','Frička house','H1A'],['sophia','St Sophia','Žofia'],['duklianska','Duklianska 28','G8'],['homestead','Lab yard','Integration']].map(([id,title,alias])=>
+    ['Render comparisons',title,'Second camera · Live 3D and Cycles','validation.html#'+id,alias]),
   ['Render comparisons','Street Atlas','Five fixed Cycles pairs','g7.html#plates','G7'],
   ['Render comparisons','Duklianska 26–30','Compare live clusters and a fixed Cycles view','g8.html#view=28&mode=split','G8'],
 ];

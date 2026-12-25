@@ -1,0 +1,215 @@
+{
+  "rig": "9c9b46e29c966e7a24f361a040fa343a2854c842178c55f7701926cd7b513254",
+  "maps": {
+    "H1A": {
+      "geometry": "1cb37359",
+      "materials": "94c9a377",
+      "samples": 12,
+      "blender": "4.3.2",
+      "image": "6ccb0e56c5d20dd4a29f79b9f88437232c4b2208ca6f2aed3f820277849788b3"
+    },
+    "H1B": {
+      "geometry": "8586f60b",
+      "materials": "1933fd35",
+      "samples": 12,
+      "blender": "4.3.2",
+      "image": "c949b3c39c35319f1016463aa4508236f4491780931755c23c4baf180267b197"
+    },
+    "H1C": {
+      "geometry": "ff6360d4",
+      "materials": "b3b9f3b5",
+      "samples": 12,
+      "blender": "4.3.2",
+      "image": "12800540840acbb3bc4ff6501755fc94a7b6b82ba6077d3b36b56522f37d61b6"
+    },
+    "room": {
+      "geometry": "8586f60b",
+      "materials": "3090fc9b",
+      "samples": 8,
+      "blender": "4.3.2",
+      "image": "64c7836d4703cf7d54308c1c33abd0e8e9cbf93119495b104268d0eafa45a137"
+    },
+    "hearth": {
+      "geometry": "8586f60b",
+      "materials": "b6d70c56",
+      "samples": 8,
+      "blender": "4.3.2",
+      "image": "1caa8226451f6989b577c7e6697e49448bbc254f50d8c033617272dee98a3ab4"
+    },
+    "H2A": {
+      "geometry": "6a345273",
+      "materials": "f11c8c63",
+      "samples": 12,
+      "blender": "4.3.2",
+      "image": "e235740ee630f6418c5742c1625081ec309e6b3ca212e142d63f06904dee0efc"
+    },
+    "H2B": {
+      "geometry": "aebf8b16",
+      "materials": "21b4934b",
+      "samples": 12,
+      "blender": "4.3.2",
+      "image": "580fee57f262e98e7f463c3fc10a8845d1fddfc8d1faf995bc5cf1d877ea2882"
+    },
+    "H2C": {
+      "geometry": "697e5b85",
+      "materials": "d44ca441",
+      "samples": 12,
+      "blender": "4.3.2",
+      "image": "433b7e0c20f2bdf37f8d4cd15434dc83048eb7dbeac9ef1a306a978e408dc755"
+    },
+    "H2-room": {
+      "geometry": "aebf8b16",
+      "materials": "ef7d3ea7",
+      "samples": 8,
+      "blender": "4.3.2",
+      "image": "81731a15b9cb3cd808affa4f57206f3b45c4a987f09aa3892202a4c341c9775e"
+    },
+    "H2-home": {
+      "geometry": "697e5b85",
+      "materials": "fd331d3",
+      "samples": 8,
+      "blender": "4.3.2",
+      "image": "d43c5689c8437782a17575388bfd19985580afe3de266f406d29f23323edb282"
+    },
+    "H3A": {
+      "geometry": "5ac20afa",
+      "materials": "7d87745b",
+      "samples": 12,
+      "blender": "4.3.2",
+      "image": "490d461482a0038de1f2acc82ca52c9de05d9fba8feeb0a5490dc3c546bb9ee3"
+    },
+    "H3B": {
+      "geometry": "9022d45b",
+      "materials": "72c99e97",
+      "samples": 12,
+      "blender": "4.3.2",
+      "image": "d9782ff182c0bc5972434dcee4b9a202a4e4d6e631215462e3d207d651ecdbf4"
+    },
+    "H3C": {
+      "geometry": "4c0f0870",
+      "materials": "f9ce1eaf",
+      "samples": 12,
+      "blender": "4.3.2",
+      "image": "77b76fa4c2c8c84355f3a0ddf0ce4e22a326a2003e4356f4c00784c1d4469ec0"
+    },
+    "H3-room": {
+      "geometry": "9022d45b",
+      "materials": "77e38e84",
+      "samples": 8,
+      "blender": "4.3.2",
+      "image": "d3397b3e647fb544fb3545cb869bcc736e0604555e34965cb3837801f4505a3e"
+    },
+    "H3-home": {
+      "geometry": "9022d45b",
+      "materials": "e7d1ca44",
+      "samples": 8,
+      "blender": "4.3.2",
+      "image": "e0ae6529db29412bb0db80f5428e77088938fcea8fbcfdbe468d91f502e419f9"
+    },
+    "H4A": {
+      "geometry": "c3173605",
+      "materials": "50c78161",
+      "samples": 12,
+      "blender": "4.3.2",
+      "image": "b3875716e132370b46c8a411f9087dedbe2eda328e84f3b4808900f9e5079284"
+    },
+    "H4B": {
+      "geometry": "96b264a0",
+      "materials": "4c981755",
+      "samples": 12,
+      "blender": "4.3.2",
+      "image": "27d304f19c5030a362f70360f5da5b1c2f1c6d5acdf55ded773f72fc2b5a3ab2"
+    },
+    "H4C": {
+      "geometry": "a06c09fb",
+      "materials": "561c73ff",
+      "samples": 12,
+      "blender": "4.3.2",
+      "image": "54590e5edcabbf682781cac98629e8a39aac6af2791b59a94432d44ff59962cf"
+    },
+    "H4-room": {
+      "geometry": "96b264a0",
+      "materials": "aa00a234",
+      "samples": 8,
+      "blender": "4.3.2",
+      "image": "5028f4c02b614027613fa31db8f93370d29b1385604af4880778d8a0a5124afd"
+    },
+    "H4-home": {
+      "geometry": "96b264a0",
+      "materials": "7a060975",
+      "samples": 8,
+      "blender": "4.3.2",
+      "image": "50c9cc6342574383f6e5c76269f87fbc0d1f97d91c1145059e90a245930955dc"
+    },
+    "H5A": {
+      "geometry": "3b000642",
+      "materials": "fb84649a",
+      "samples": 12,
+      "blender": "4.3.2",
+      "image": "be2b7ad69e58a319a60c5b29c6c2f49ce23d91ae6a0d7a2e78e90a6ddec3c656"
+    },
+    "H5B": {
+      "geometry": "baca5574",
+      "materials": "51ffe07a",
+      "samples": 12,
+      "blender": "4.3.2",
+      "image": "a0c181775611540dec20037d5803d81857ff48f9ff6922304fefaee38f7f4ba7"
+    },
+    "H5C": {
+      "geometry": "b45781d9",
+      "materials": "ead15284",
+      "samples": 12,
+      "blender": "4.3.2",
+      "image": "2900de92d867d9595248c8243a4738ad089990c7222d674f4510a9c44c2f7c77"
+    },
+    "H5-room": {
+      "geometry": "baca5574",
+      "materials": "84db69f6",
+      "samples": 8,
+      "blender": "4.3.2",
+      "image": "ffe3803be3c9f0ccf956d75c310a6586fddd75b3031f916082541d3391e7c6af"
+    },
+    "H5-home": {
+      "geometry": "baca5574",
+      "materials": "1e582349",
+      "samples": 8,
+      "blender": "4.3.2",
+      "image": "edb1aa68d652a59be4a8e12491528d80331dcbeed804161f96cb8f925c07dd32"
+    },
+    "H6A": {
+      "geometry": "3ce39d6d",
+      "materials": "d50b0384",
+      "samples": 12,
+      "blender": "4.3.2",
+      "image": "11d8862d7936bfb1b5b60ed1d4dbeffc965b2115e3f0e23f341ad0f3ba071da3"
+    },
+    "H6B": {
+      "geometry": "83af06eb",
+      "materials": "b0611681",
+      "samples": 12,
+      "blender": "4.3.2",
+      "image": "277bc350c5025ba5e55f4c6816593dc9d7a552af706a2972b3ff289cb94f85c2"
+    },
+    "H6C": {
+      "geometry": "abd1eac3",
+      "materials": "b79672c1",
+      "samples": 12,
+      "blender": "4.3.2",
+      "image": "a226750ee6d72a7454f4826d0b0342879ee400597e7783848b884ceb8e1e368b"
+    },
+    "H6-room": {
+      "geometry": "83af06eb",
+      "materials": "fd0bf710",
+      "samples": 8,
+      "blender": "4.3.2",
+      "image": "5ca9560fd4f7111d5c8546273675f79d8afce1536bf1ed6ccafe4ec4fa5b9b0c"
+    },
+    "H6-home": {
+      "geometry": "83af06eb",
+      "materials": "53de5c1a",
+      "samples": 8,
+      "blender": "4.3.2",
+      "image": "6e152ee6a2266426ad80535bb6585ed254a6a8dc741ccab3cfb57d6ed492d028"
+    }
+  }
+}

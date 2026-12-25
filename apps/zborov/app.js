@@ -1,3 +1,5 @@
+import {mixComparison} from '../renderer/comparison.js';
+import {motionPad} from '../renderer/navigation.js'
 import {touchPreference} from './input.js'
 import {homestead} from '../assets/scenes/homestead.js'
 import {openStudy,walkIndex,interiorStart,openCollection,sarStart,sarWalk} from './streetUI.js'
@@ -130,13 +132,6 @@ for(const control of document.querySelectorAll('.motion,#stick,#stage')){
 }
 $('run').addEventListener('pointerdown',e=>{if(e.pointerType==='touch')e.preventDefault()})
 on('run',()=>{rapid=!rapid;flag('run',rapid);E.boost(rapid)})
-for(const [id,value] of [['rise',1],['sink',-1]]){
- const b=$(id)
- b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);E.lift(value)}
- b.onlostpointercapture=()=>E.lift(0)
- b.onkeydown=e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();e.stopPropagation();E.lift(value)}}
- b.onkeyup=()=>E.lift(0)
-}
 import {openAtlas} from './streetAtlas.js'
 import {surveyStart} from './streetUI.js'
 import {destinations,atlasStart,memorialStart} from './villageStops.js'
@@ -370,14 +365,10 @@ window.addEventListener('walkdone',e=>{
  auto=false;resetText()
  if(e.detail==='blocked')$('number').textContent='Path blocked · Move to resume'
 })
-const stick=$('stick')
-let move=e=>{
- let r=stick.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=(e.clientY-r.top)/r.height*2-1,d=Math.max(.76,Math.hypot(x,y))
- stick.firstChild.style.transform='translate('+x/d*34+'px,'+y/d*34+'px)';E.stick(x/d,y/d)
-}
-stick.onpointerdown=e=>{e.preventDefault();if(auto){if(year===1680)paused=destination;auto=false;E.cross(false);resetText()}stick.setPointerCapture(e.pointerId);move(e)}
-stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId))move(e)}
-stick.onlostpointercapture=()=>{E.stick(0,0);stick.firstChild.style.transform=''}
+motionPad($('stick'),$('rise'),$('sink'),{
+ start(){if(auto){if(year===1680)paused=destination;auto=false;E.cross(false);resetText()}},
+ stick:(x,y)=>E?.stick(x,y),lift:y=>E?.lift(y)
+})
 async function era(n){
  if(year===n||busy)return
  if(lab&&village>=0)compare(false)
@@ -426,8 +417,7 @@ function updateStats(){
 function display(k){
  let reframe=k!==mode&&(mode==='both'||k==='both');mode=k;if(reframe)frame();for(let s of ['original','wipe','blend','both','model'])flag(s,k===s)
  show('slider',k==='wipe')
- $('slider').style.left=split+'%';$('slider').setAttribute('aria-valuenow',Math.round(split));$('photo').style.clipPath='inset(0 '+(k==='wipe'?100-split:k==='model'?100:0)+'% 0 0)'
- $('photo').style.opacity=k==='blend'?.48:1
+ mixComparison($('photo'),$('slider'),k==='blend'?'fade':k,k==='blend'?48:split)
 }
 function photo(n){
  const start=village<0?0:firstPlate,len=village<0?firstPlate:route.length-firstPlate

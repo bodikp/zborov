@@ -1,3 +1,4 @@
+import {eyeHeight} from './renderer/navigation.js';
 import {library, monuments, benchmarkPicker} from './catalogue.js';
 import {photoLink, rememberVisit} from './locations.js';
 import comparisons from './material-photos.js';
@@ -255,9 +256,10 @@ function updateUI(switching) {
   stage.classList.toggle('craft', isCraft());
   const landmark = section === monuments;
   stage.classList.toggle('landmark', landmark);
-  $('landmarkPhotos').hidden = $('landmarkSettings').hidden = !landmark;
+  $('landmarkPhotos').hidden = !landmark || !entry.camera;
+  $('landmarkSettings').hidden = !landmark;
   if (landmark) {
-    $('landmarkPhotos').href = './' + photoLink(entry.id,'assets');
+    if(entry.camera)$('landmarkPhotos').href = './' + photoLink(entry.id,'assets');
     $('assetMap').href = './world/?plan#'+entry.id;
     $('assetScene').href = './world/?scene#'+entry.id;
   }
@@ -408,7 +410,7 @@ function compare(show) {
 }
 function facts() {
   if (section === monuments && craft) {
-    pairs('facts', [['Building',entry.building],['Photo Lab',entry.camera],['Renderer',renderer.cpu?'Software':'WebGL 2']]);
+    pairs('facts', [['Building',entry.building],['Photo Lab',entry.camera || 'No camera'],['Renderer',renderer.cpu?'Software':'WebGL 2']]);
   } else if (model) {
     const { count, height, triangles, fruitCount } = model.tree.root.userData;
     const rows = [
@@ -779,12 +781,12 @@ function frameCamera() {
       const zz = Math.min(z, entry.length * 0.3);
       const offset = entry.id === 'river' ? 7.5 : 0;
       const xx = world.layout.route(zz) + offset;
-      camera.position.set(xx, world.layout.elevation(xx, zz) + 1.65, zz);
+      camera.position.set(xx, world.layout.elevation(xx, zz) + eyeHeight, zz);
       orbit.target.set(world.layout.route(zz - 8) + offset, camera.position.y - 0.3, zz - 8);
       if (entry.street) {
         const [u, z, tx, tz] = entry.walk;
         const x = world.layout.route(z) + u;
-        camera.position.set(x, world.layout.elevation(x,z)+1.65,z);
+        camera.position.set(x, world.layout.elevation(x,z)+eyeHeight,z);
         orbit.target.set(world.layout.route(tz)+tx, camera.position.y-1.14, tz);
       }
       if (entry.study) {

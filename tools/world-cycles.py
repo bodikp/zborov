@@ -177,6 +177,7 @@ builtin=study and getattr(_cycles,'with_openimagedenoise',False)
 external=study and not builtin and os.getenv('OIDN_LIBRARY')
 if builtin:scene.cycles.use_denoising=True
 if external:output_guides(scene,'guides',folder)
-bpy.ops.render.render(write_still=True)
-if external:denoise(scene,'guides',folder)
+if __name__=='__main__':
+    bpy.ops.render.render(write_still=True)
+    if external:denoise(scene,'guides',folder)
 

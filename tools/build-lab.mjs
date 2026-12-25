@@ -1,3 +1,4 @@
+import {execFileSync} from 'node:child_process';
 import { cp, mkdir, rm, writeFile, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
@@ -7,11 +8,15 @@ await rm('dist', { force: true, recursive: true });
 await mkdir('dist/vendor', { recursive: true });
 const copy = (src, target) => cp(src, 'dist/' + target, { recursive: true });
 await copy('apps/asset-lab', '');
+execFileSync('python3',['tools/build-zborov.py','--lab'],{stdio:'inherit'});
+await copy('research/rendering/pilots','validation');
 const { materialPhotos } = await import('./material-photos.mjs');
 await writeFile('dist/material-photos.js','export default '+JSON.stringify(materialPhotos())+';');
 await copy('packages/renderer/diagnostics.js','renderer/diagnostics.js');
 await copy('packages/renderer/runtime.js','renderer/runtime.js');
 await copy('packages/renderer/shot.js','renderer/shot.js');
+await copy('packages/renderer/navigation.js','renderer/navigation.js');
+await copy('packages/renderer/comparison.js','renderer/comparison.js');
 await copy('assets', 'assets');
 // Workers do not inherit the document import map. Use the identical local
 // Three.js module URL on both sides of the worker boundary.

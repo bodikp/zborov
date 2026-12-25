@@ -1,4 +1,5 @@
 // Publish only generated public presets. Never include a local custom recipe.
+import {bakeRig,lightEntry} from './daylight-cache.mjs';
 import {mkdir,readdir,readFile,copyFile,writeFile} from 'node:fs/promises';
 import {roomName,roomStudy} from '../assets/household/households.js';
 import {studies,defaults,disposeAsset} from '../assets/household/catalog.js';
@@ -10,6 +11,7 @@ export async function pack(){
   const folder='exports/cycles/plates/';
   const names=await readdir(folder).catch(e=>{if(e.code==='ENOENT')return [];throw e});
   const plates=[],light=[];
+  const rig=await bakeRig();
   const maps='exports/cycles/light/';
   const available=await readdir(maps).catch(e=>{if(e.code==='ENOENT')return [];throw e});
   await mkdir('dist/cycles',{recursive:true});
@@ -33,7 +35,7 @@ export async function pack(){
            m.engine!=='BLENDER_CYCLES'||!/^[0-9a-f]+$/.test(m.signature))
           throw Error('Rebake mismatched daylight '+name);
         await copyFile(maps+name+'.png','dist/cycles/'+name+'-'+m.signature+'.png');
-        light.push(m);
+        light.push(await lightEntry(m,await readFile(maps+name+'.png'),rig));
       }
     }
   }

@@ -35,6 +35,10 @@ function show(){
   document.documentElement.lang=sk?'sk':'en';
   document.title=title+' · '+house+' · Zborov';
   $('lang').textContent=sk?'EN':'SK';
+  for(const n of document.querySelectorAll('[data-sk]')){
+    n.dataset.en??=n.textContent;
+    n.textContent=t(n.dataset.en,n.dataset.sk);
+  }
   $('villages').setAttribute('aria-label',t('House studies','Štúdie domov'));
   for(const [j,a] of [...$('villages').children].entries())a.setAttribute('aria-current',j===v?'true':'false');
   $('villages').children[v].scrollIntoView({block:'nearest',inline:'nearest'});

@@ -19,6 +19,7 @@ const js=app.outputFiles[0].text.replaceAll('./world/index.html#',lab+'world/ind
   .replaceAll('</script>', '<\\/script>');
 const license=await read('node_modules/three/LICENSE');
 const html=(await read('apps/asset-lab/landmarks.html'))
+  .replace(/<!-- workspace navigation -->[\s\S]*?<!-- end workspace navigation -->/,'')
   .replace(/<script type="importmap">.*<\/script>/,'')
   .replace(/<link rel="stylesheet".*>/,()=>'<style>'+css+'</style>')
   .replace('href="./index.html"','href="'+lab+'"')

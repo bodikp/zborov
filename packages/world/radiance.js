@@ -68,6 +68,7 @@ if(finishWeight>0.){
 }
 `
 async function bytes(url,expected){
+ if(!url)throw Error('No packaged light map')
  const response=await fetch(url)
  if(!response.ok)throw Error('Lighting file '+response.status)
  const packed=response.body.pipeThrough(new DecompressionStream('deflate'))
