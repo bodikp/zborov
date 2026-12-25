@@ -2,6 +2,7 @@ import * as T from 'three';
 import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { readFile, writeFile } from 'node:fs/promises';
 import { grasses, covers, buildPatch } from '../assets/ground/index.js';
+import { streetStudies } from '../assets/scenes/streets.js';
 import { scenes } from '../assets/scenes/landscapes.js';
 import { orchardWalk } from '../assets/scenes/plots.js';
 
@@ -62,7 +63,7 @@ export async function previews() {
     renderer.setSize(216, 168);
     camera.aspect = 216 / 168;
     camera.fov = 53;
-    for (const def of scenes) {
+    for (const def of [...scenes,...streetStudies]) {
       const world = supportsCanopy(def.id)
         ? await makeOrchard(def, scene, sun, {
             canvas,

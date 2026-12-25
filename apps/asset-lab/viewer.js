@@ -3,8 +3,11 @@ import {softwareGPU} from './renderer/shot.js';
 import * as T from 'three';
 import { species, sizes, variants, trees, specimen } from './assets/vegetation/catalog.js';
 import { grasses, covers, buildPatch } from './assets/ground/index.js';
+import { streetStudies } from './assets/scenes/streets.js';
 import { scenes } from './assets/scenes/landscapes.js';
 import { collections, workshop, deepLink } from './workshop.js';
+import { materials, materialControls, materialPatch, readRecipe, recipe,
+  surfaceFrame, surfaceLight, surfaceFacts } from './materials.js';
 import { navigation } from './controls.js';
 import { treeModel } from './detail.js';
 import { specimenLoader } from './tree-stream.js';
@@ -148,11 +151,12 @@ const registry = [
     ],
   },
   ...collections,
+  materials,
   {
     id: 'scenes',
     label: 'Scenes',
     type: 'Scene',
-    entries: scenes,
+    entries: [...streetStudies, ...scenes],
     views: [
       ['orbit', 'Orbit', 'rotate'],
       ['walk', 'Walk'],
@@ -164,6 +168,7 @@ const category = (id) => registry.find((cat) => cat.id === id);
 const isWorld = () => section?.id === 'scenes',
   isTree = () => section?.id === 'trees';
 const plot = () => isWorld() && supportsCanopy(entry.id) && (!suite.running || !!suite.phase?.mode);
+const isMaterial = () => section === materials;
 const isCraft = () => collections.includes(section);
 const specimenNow = () => specimen(entry.id, size, variant);
 const toKey = (s) =>
@@ -206,17 +211,17 @@ function renderList() {
       item.sk +
       '</b><small>' +
       item.en +
-      (isWorld() ? ' · ' + fmt(item.count) : '') +
+      (isWorld() && !item.street ? ' · ' + fmt(item.count) : '') +
       '</small></span>';
     b.onclick = () =>
       select(section.id, item.id, isWorld() ? (supportsCanopy(item.id) ? 'walk' : 'orbit') : view);
     list.append(b);
   }
   if (!visible.length) list.textContent = 'No matching ' + section.label.toLowerCase() + '.';
-  $('inventory').textContent = isCraft()
+  $('inventory').textContent = isMaterial() ? section.entries.length + ' materials · metric scale' : isCraft()
     ? section.entries.length + ' ' + section.label.toLowerCase() + ' · 3 forms each'
     : isWorld()
-    ? '7 scenes · 5 to 50,000 trees'
+    ? section.entries.length + ' scenes · 5 to 50,000 trees'
     : isTree()
       ? trees.length + ' trees · 3 sizes · 3 forms'
       : section.entries.length +
@@ -227,7 +232,7 @@ function renderList() {
 function plotSettings() {
   $('canopyOptions').hidden = !plot();
   const physical = plot() && state.mode !== 'classic';
-  $('quality').hidden = isCraft() || !!renderer?.cpu || physical;
+  $('quality').hidden = isCraft() || isMaterial() || !!renderer?.cpu || physical;
   $('lod').hidden = !(isWorld() || isTree()) || (physical && !!renderer?.cpu);
   $('legend').hidden = !state.debug;
   $('legend').textContent = physical
@@ -276,7 +281,11 @@ function updateUI(switching) {
   const env = isWorld(),
     tree = isTree();
   stage.classList.toggle('craft', isCraft());
-  $('download').title = isCraft() ? 'Export selected model as GLB' : tree ? 'Export full tree as GLB' : 'Export patch as GLB';
+  stage.classList.toggle('materials', isMaterial());
+  const action = isMaterial() ? 'Export maps' : 'Export GLB';
+  $('download').setAttribute('aria-label', action);
+  $('download').querySelector('span').textContent = action;
+  $('download').title = isMaterial() ? 'Download PNG maps and recipe as ZIP' : isCraft() ? 'Export selected model as GLB' : tree ? 'Export full tree as GLB' : 'Export patch as GLB';
   stage.classList.toggle('world', env);
   $('assets').setAttribute('aria-pressed', String(!env));
   $('scenes').setAttribute('aria-pressed', String(env));
@@ -293,13 +302,24 @@ function updateUI(switching) {
     $('list').querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest' });
   $('treeSettings').hidden = !tree;
   $('craftSettings').hidden = !isCraft();
-  $('groundSettings').hidden = tree || isCraft();
+  $('groundSettings').hidden = tree || isCraft() || isMaterial();
+  $('materialSettings').hidden = !isMaterial();
+  if (isMaterial()) materialControls(entry, view, () => {
+    const pose = patch?.tile && !loading ? {eye:camera.position.clone(),target:orbit.target.clone()} : null;
+    select('materials', entry.id, view, true, pose);
+  }, key => {
+    if (!loading) patch?.channel(key);
+    lighting();
+    updateLink();
+  });
   $('plantSettings').hidden = env;
   $('worldSettings').hidden = !env;
+  $('streetNote').hidden = !entry.street;
+  if (entry.street) $('streetPhoto').href = entry.reference;
   $('download').hidden = env;
   $('reference').hidden = $('photoToggle').hidden = !tree;
   $('overview').hidden = !env;
-  $('settingTitle').textContent = isCraft() ? 'Study' : env ? 'Environment' : tree ? 'Specimen' : 'Vegetation';
+  $('settingTitle').textContent = isMaterial() ? 'Material' : isCraft() ? 'Study' : env ? 'Environment' : tree ? 'Specimen' : 'Vegetation';
   $('eyebrow').textContent =
     section.type +
     '   /   ' +
@@ -308,7 +328,7 @@ function updateUI(switching) {
     section.entries.length;
   $('name').textContent = entry.sk;
   $('subtitle').innerHTML =
-    entry.en +
+    entry.en + (isMaterial() ? ' · ' + entry.scale : '') +
     (entry.latin ? ' &nbsp;·&nbsp; <i>' + entry.latin + '</i>' : env ? ' · ' + extent(entry) : '');
   document.title = entry.sk + ' · Zborov Asset Lab';
   segments(
@@ -373,7 +393,7 @@ function updateLink() {
       id +
       '/' +
       view +
-      (comparing ? '/compare' : plot() && state.mode !== 'cluster' ? '/' + state.mode : ''),
+      (isMaterial() ? recipe(entry, view) : comparing ? '/compare' : plot() && state.mode !== 'cluster' ? '/' + state.mode : ''),
   );
   if (comparing) showPhoto(specimenNow(), view);
 }
@@ -405,6 +425,7 @@ function facts() {
           ]
         : []),
     ]);
+  else if (patch?.tile) surfaceFacts(patch, entry);
   else if (patch)
     pairs('facts', [
       ['Height', patch.height.toFixed(2) + ' m'],
@@ -436,7 +457,7 @@ async function select(type, id, next, keep = false, pose = null) {
   first = performance.now();
   $('download').disabled = true;
   $('wait').hidden = false;
-  $('waitText').textContent = isCraft() ? 'Building ' + entry.sk + '…' : isWorld()
+  $('waitText').textContent = entry.street ? 'Laying out ' + entry.sk + '…' : isMaterial() ? 'Preparing ' + entry.en.toLowerCase() + '…' : isCraft() ? 'Building ' + entry.sk + '…' : isWorld()
     ? 'Planting ' + fmt(entry.count) + ' trees…'
     : isTree()
       ? 'Growing ' + size + ' tree…'
@@ -454,7 +475,7 @@ async function select(type, id, next, keep = false, pose = null) {
     model = patch = world = craft = null;
     scene.fog = null;
     if (isWorld()) {
-      const streaming = { upload: renderer?.initTexture?.bind(renderer) };
+      const streaming = { upload: renderer?.initTexture?.bind(renderer), signal: growing.signal };
       const nextWorld = plot()
         ? await makeOrchard(entry, scene, sun, {
             cpu: renderer?.cpu,
@@ -470,7 +491,7 @@ async function select(type, id, next, keep = false, pose = null) {
               }
             },
           })
-        : await makeWorld(entry, scene, sun, renderer?.cpu, undefined, streaming);
+        : await makeWorld(entry, scene, sun, renderer?.cpu || (entry.street && software), undefined, streaming);
       if (pending !== token) {
         nextWorld.dispose();
         return;
@@ -483,6 +504,11 @@ async function select(type, id, next, keep = false, pose = null) {
       if (pending !== token) return;
       model = treeModel(info, packet);
       scene.add(model.visual);
+    } else if (isMaterial()) {
+      const nextPatch = await materialPatch(entry, view, growing.signal, software || renderer?.cpu);
+      if (pending !== token) { nextPatch.dispose(); return }
+      patch = nextPatch;
+      scene.add(patch.root);
     } else if (isCraft()) {
       craft = workshop({
         entry, scene, camera, nav, renderer, sun, state, select, setView,
@@ -512,6 +538,11 @@ async function select(type, id, next, keep = false, pose = null) {
     }
     resize(false);
     setView(view);
+    if (pose && patch?.tile) {
+      camera.position.copy(pose.eye);
+      orbit.target.copy(pose.target);
+      orbit.update();
+    }
     if (pose && world) {
       camera.position.copy(pose.eye);
       camera.quaternion.copy(pose.rotation);
@@ -529,7 +560,9 @@ async function select(type, id, next, keep = false, pose = null) {
 
 function lighting() {
   if (!renderer) return;
-  floor.visible = contact.visible = !world;
+  floor.visible = !world;
+  contact.visible = !world && !patch?.tile;
+  floor.position.y = patch?.tile ? patch.bounds.min.y : 0;
   const detailed = world?.layout.plot;
   const h = model?.tree.bounds.max.y ?? (detailed ? 38 : world ? 22 : 1.5);
   const r = detailed
@@ -537,13 +570,13 @@ function lighting() {
       ? 55
       : 17
     : world
-      ? 24
+      ? entry.street ? 32 : 24
       : model
         ? model.tree.bounds.getSize(v()).length() * 0.59
-        : 1.52;
+        : patch?.tile ? 1 : 1.52;
   const resolution = software
     ? 512
-    : Math.min(renderer.capabilities.maxTextureSize, detailed ? 4096 : 1536);
+    : Math.min(renderer.capabilities.maxTextureSize, detailed ? 4096 : entry.street ? 2048 : 1536);
   if (sun.shadow.mapSize.x !== resolution) {
     sun.shadow.map?.dispose();
     sun.shadow.map = null;
@@ -579,7 +612,7 @@ function lighting() {
     const a = ((state.hour - 6) * Math.PI) / 14;
     const strength = state.weather === 'sun' ? 1 : state.weather === 'cloud' ? 0.23 : 0.13;
     aim.set(entry.start[0], world.layout.elevation(entry.start[0], entry.start[2]), entry.start[2]);
-    if (detailed) aim.set(0, 3, 0);
+    if (detailed || entry.street) aim.set(0, 3, 0);
     sun.position
       .set(Math.cos(a), Math.max(0.11, Math.sin(a)), 0.47)
       .multiplyScalar(detailed ? 97 : 48)
@@ -594,6 +627,9 @@ function lighting() {
       sky.intensity = 1.42 + 0.73 * (1 - strength);
     }
     state.light = 0.49 + 0.17 * Math.sin(a) + 0.53 * strength * Math.sin(a);
+  } else if (patch?.tile) {
+    aim.set(0,0,0);
+    surfaceLight(sun, sky, rim);
   } else {
     aim.set(0, h * 0.44, 0);
     sun.position.set(-1.35, 2.44, 1.32).multiplyScalar(h).add(aim);
@@ -644,7 +680,7 @@ function resize(reframe = true) {
       ? 405000
       : 980000
     : software
-      ? 540000
+      ? entry?.street ? 360000 : 540000
       : world
         ? 1800000
         : 2700000;
@@ -659,9 +695,9 @@ function resize(reframe = true) {
     !comparing &&
     (!collapsed || !$('metrics').hidden) &&
     (!world || world.layout.plot);
-  const horizontal = left && !isCraft() ? Math.min(124, w * 0.14) : 0;
+  const horizontal = left && !isCraft() && !isMaterial() ? Math.min(124, w * 0.14) : 0;
   const vertical =
-    world || immersive || isCraft()
+    world || immersive || isCraft() || isMaterial()
       ? 0
       : narrow.matches
         ? comparing
@@ -676,6 +712,10 @@ function resize(reframe = true) {
   invalidate();
 }
 function setView(next, custom) {
+  if (isMaterial() && (loading || (view === 'blend') !== (next === 'blend'))) {
+    select('materials', entry.id, next, true);
+    return;
+  }
   view = next;
   dirty = true;
   meter.stop();
@@ -683,7 +723,7 @@ function setView(next, custom) {
   if (!model || next !== 'leaf') lens?.release();
   press('modes', next);
   stage.classList.toggle('detail', !world && !['tree', 'patch'].includes(view));
-  if (!world && !isCraft())
+  if (!world && !isCraft() && !isMaterial())
     scene.fog = ['branch', 'bark', 'leaf', 'detail'].includes(view)
       ? new T.Fog(0xf2f4ef, 1, 6)
       : null;
@@ -716,7 +756,7 @@ function frameCamera() {
     !comparing &&
     !app.classList.contains('immersive') &&
     (!collapsed || !$('metrics').hidden);
-  camera.fov = world ? (view === 'orbit' ? 51 : 64) : 32;
+  camera.fov = world ? (entry.street ? (camera.aspect < .85 ? 76 : 60) : view === 'orbit' ? 51 : 64) : 32;
   const fy = 0.5 / Math.tan(T.MathUtils.degToRad(camera.fov * 0.5));
   const portrait = camera.aspect < 0.9;
   const cx = hasSide ? 0.66 : 0.84,
@@ -733,6 +773,12 @@ function frameCamera() {
       const xx = world.layout.route(zz) + offset;
       camera.position.set(xx, world.layout.elevation(xx, zz) + 1.65, zz);
       orbit.target.set(world.layout.route(zz - 8) + offset, camera.position.y - 0.3, zz - 8);
+      if (entry.street) {
+        const [u, z, tx, tz] = entry.walk;
+        const x = world.layout.route(z) + u;
+        camera.position.set(x, world.layout.elevation(x,z)+1.65,z);
+        orbit.target.set(world.layout.route(tz)+tx, camera.position.y-1.14, tz);
+      }
       if (world.layout.plot) {
         const p =
           entry.id === 'orchard' ? orchardWalk(world.layout, 0) : [0.68, 1.65, 9.48, 1.64, 0.74, 2];
@@ -746,6 +792,9 @@ function frameCamera() {
     camera.lookAt(orbit.target);
     nav.set(view, world.layout);
     if (view === 'orbit') orbit.update();
+  } else if (patch?.tile) {
+    nav.set('orbit');
+    surfaceFrame(patch, view, camera, orbit);
   } else if (model || patch) {
     nav.set('orbit');
     const bounds = model ? model.tree.bounds : patch.bounds;
@@ -907,22 +956,29 @@ function render(time, measured = false, freezeGrass = false) {
     moving ||
     !$('metrics').hidden ||
     world?.trees.pending ||
-    ((world || patch) && state.wind > 0)
+    ((world || (patch && (!patch.tile || (patch.count && $('materialMap').value === 'lit'))))
+      && state.wind > 0 && !(software && (entry.street || patch?.tile)))
   )
     invalidate();
 }
 async function download() {
   if (loading || (!model && !patch && !craft)) return;
-  const file = (craft ? craft.filename : model ? model.tree.info.id : entry.id) + '.glb';
+  const tile = patch?.tile;
+  const file = tile ? [tile.id,tile.partner,tile.seed,tile.n].filter(Boolean).join('-')+'.zip'
+    : (craft ? craft.filename : model ? model.tree.info.id : entry.id) + '.glb';
   const ref = craft?.root ?? model?.tree.root ?? patch.root,
     seq = token;
   $('download').disabled = true;
   toast('Packing ' + file + '…');
   try {
-    const { GLTFExporter } = await import('./vendor/exporters/GLTFExporter.js');
-    const data = await new GLTFExporter().parseAsync(ref, { binary: true, onlyVisible: false });
+    let data;
+    if (tile) data = await (await import('./assets/materials/map-export.js')).packMaps(tile);
+    else {
+      const { GLTFExporter } = await import('./vendor/exporters/GLTFExporter.js');
+      data = await new GLTFExporter().parseAsync(ref, { binary: true, onlyVisible: false });
+    }
     const a = document.createElement('a');
-    const url = URL.createObjectURL(new Blob([data], { type: 'model/gltf-binary' }));
+    const url = URL.createObjectURL(new Blob([data], { type: tile ? 'application/zip' : 'model/gltf-binary' }));
     a.href = url;
     a.download = file;
     document.body.appendChild(a);
@@ -932,7 +988,7 @@ async function download() {
     toast(file + ' · ' + (data.byteLength / 1e6).toFixed(1) + ' MB');
   } catch (e) {
     console.error(e);
-    toast('GLB export failed. Try a smaller specimen.');
+    toast(tile ? 'Map export failed. Try a smaller map size.' : 'GLB export failed. Try a smaller specimen.');
   } finally {
     if (seq === token) $('download').disabled = false;
   }
@@ -979,6 +1035,7 @@ segments(
 );
 if (renderer?.cpu) $('wind').value = '0';
 for (const input of document.querySelectorAll('input[type=range]')) {
+  if (input.closest('#materialSettings')) continue;
   const key = input.id,
     output = input.parentNode.querySelector('output');
   const set = () => {
@@ -1067,7 +1124,7 @@ $('closePhoto').onclick = () => compare(false);
 $('overview').onclick = overview;
 $('reset').onclick = () => {
   focus = null;
-  setView(section.views[0][0]);
+  setView(isMaterial() ? view : section.views[0][0]);
 };
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape' || app.classList.contains('immersive')) return;
@@ -1220,6 +1277,7 @@ const suite = benchmark({
 $('compareWalk').onclick = () => suite.ready('canopy');
 function route() {
   const [id, a, b, ...recipe] = location.hash.slice(1).split('/');
+  if (id === 'materials') readRecipe(materials.entries.find(f => f.id === a), recipe);
   deepLink(id, recipe.join('/'));
   const mode = recipe[0];
   if (id === 'benchmark' || id === 'lod' || id === 'canopy')

@@ -5,7 +5,7 @@
   gap: 2px;
 }
 #categories button { grid-column: span 2; padding: 0 3px }
-#categories button:nth-child(n+4) { grid-column: span 3 }
+
 #stage.craft { background: radial-gradient(ellipse at 45% 44%,#fffefa 10%,#f3f3eb 54%,#e3e8df) }
 .craft #settings { width: min(268px,calc(100% - 28px)) }
 
@@ -152,3 +152,33 @@
 .farmyard #instructions { color:white; text-shadow:0 1px 4px #233022,0 0 7px #15190c }
 #yardMode { margin:8px 0 }
 .studyActions { flex-wrap:wrap }
+
+#materialSettings select {
+  display:block; width:100%; margin:5px 0 0; padding:6px 8px;
+  color:var(--green); border:1px solid #304d3633; border-radius:8px;
+  font:inherit; background:#fbfcf9;
+}
+#materialSettings label { display:block; margin:10px 0 }
+#materialSettings .label { margin-top:9px }
+#materialSettings .segments button { padding:0 4px }
+.materials #modes button { padding:0 clamp(7px,1.2vw,15px) }
+.materials .title { max-width:70%; pointer-events:none }
+.materials h1 { font-size:clamp(22px,2.6vw,34px) }
+.materials #list .specimen { border-radius:9px }
+#list img[src^="./materials-"] { border-radius:9px; padding:3px; object-fit:cover }
+@media(min-width:981px) and (min-height:591px) {
+  #app:not(.immersive) .materials:has(#settings:not([hidden])) #viewport,
+  #app:not(.immersive) .materials:has(#metrics:not([hidden])) #viewport { margin-right:252px }
+}
+@media(max-width:980px),(max-height:590px) {
+  .materials .title { max-width:65%; padding:10px }
+  .materials h1 { font-size:20px; margin:4px 0 }
+  .materials #subtitle { font-size:11px }
+  .materials #modes button { padding:0 10px; font-size:12px }
+  .materials #modes { bottom:max(15px,env(safe-area-inset-bottom)) }
+  .materials #toolbar { bottom:calc(max(15px,env(safe-area-inset-bottom)) + 49px) }
+  #materialSettings input[type=range] { height:24px }
+  #materialSettings select { font-size:16px }
+}
+#streetNote { margin:10px 0; font-size:12px; color:#516456; line-height:1.5 }
+#streetPhoto { display:block; margin-top:6px; font-weight:650; color:#20513d }

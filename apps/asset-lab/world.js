@@ -282,14 +282,45 @@ export function atmosphere(root, scene, sun) {
 }
 
 export async function makeWorld(def, scene, sun, cpu = false, textures, streaming) {
-  const layout = landscape(def),
-    trees = await forest(layout, textures, streaming);
+  const layout = landscape(def);
+  const trees = await forest(layout, textures, streaming);
   const field = createField({ sample: layout.sample }),
     root = new T.Group();
-  surface(root, layout, cpu);
-  landmarks(root, layout);
+  let roadside;
+  const dispose = () => {
+    roadside?.dispose();
+    root.removeFromParent();
+    field.dispose();
+    trees.dispose();
+    root.traverse(o => {
+      if (!o.isMesh) return;
+      if (o.isInstancedMesh) o.dispose();
+      o.geometry.dispose();
+      for (const tex of new Set([o.material.map,o.material.normalMap,o.material.roughnessMap]))
+        tex?.dispose();
+      o.material.dispose();
+    });
+  };
+  if (def.street) {
+    try {
+      const [{ streetSurface }, { frontages }, { verge }] = await Promise.all([
+        import('./assets/scenes/street-surface.js'), import('./assets/scenes/frontages.js'), import('./assets/scenes/verge.js')
+      ]);
+      await streetSurface(root, layout, cpu, streaming?.signal);
+      streaming?.signal?.throwIfAborted();
+      frontages(root, layout, cpu);
+      roadside = verge(root, layout, cpu);
+    } catch (e) {
+      dispose();
+      throw e;
+    }
+  } else {
+    surface(root, layout, cpu);
+    landmarks(root, layout);
+  }
   const sky = atmosphere(root, scene, sun);
   root.add(trees.root, field.root);
+  let previousBlades = 0;
   return {
     layout,
     root,
@@ -297,20 +328,13 @@ export async function makeWorld(def, scene, sun, cpu = false, textures, streamin
     field,
     update(camera, time, state, freezeGrass = false) {
       sky(camera, state);
+      if (def.street) scene.fog.density = state.weather === 'mist' ? .023 : .006;
+      field.stats.blades -= previousBlades;
       field.update(camera, time, state.wind, state.grass, freezeGrass);
+      previousBlades = roadside?.update(time, state) ?? 0;
+      field.stats.blades += previousBlades;
       return trees.update(camera, time, state);
     },
-    dispose() {
-      root.removeFromParent();
-      field.dispose();
-      trees.dispose();
-      root.traverse((o) => {
-        if (!o.isMesh) return;
-        if (o.isInstancedMesh) o.dispose();
-        o.geometry.dispose();
-        o.material.map?.dispose();
-        o.material.dispose();
-      });
-    },
+    dispose,
   };
 }

@@ -1,3 +1,4 @@
+import { streetLayout } from './streets.js';
 import { species, sizes, specimen } from '../vegetation/catalog.js';
 import { random } from '../vegetation/geometry.js';
 
@@ -113,12 +114,13 @@ export function landscape(definition) {
     cells = new Map();
   // The blue-noise rejection distance depends on the planting, with a fixed
   // clear strip along the water, road or path. Changing density retains seeds.
+  const study = definition.street ? streetLayout(definition) : null;
   function plant(i, x, z, kind, form, variant = i % 3) {
     const spec = specimen(kind, sizes[form], variant),
       scale = rng(0.87, 1.13);
     const tree = {
       x,
-      y: elevation(x, z),
+      y: study ? study.elevation(x,z) : elevation(x, z),
       z,
       kind,
       form,
@@ -146,6 +148,10 @@ export function landscape(definition) {
     cell.min = Math.min(cell.min, tree.y);
     cell.max = Math.max(cell.max, tree.y + tree.height * 1.3);
     cell.trees.push(tree);
+  }
+  if (study) {
+    study.plantStreet(plant);
+    return {...study, entries, cells:[...cells.values()]};
   }
   if (id === 'garden')
     [

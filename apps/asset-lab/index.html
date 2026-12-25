@@ -173,6 +173,36 @@
               <b id="settingTitle">Specimen</b
               ><button id="hideSettings" data-icon="close" aria-label="Hide settings"></button>
             </div>
+            <div id="materialSettings" hidden>
+              <div id="mixControls">
+                <label>Surround with<select id="materialSide"></select></label>
+                <label id="stripWidth">Centre width<output for="mixWidth"></output>
+                  <input id="mixWidth" type="range" data-key="width" min="150" max="1050" step="10">
+                </label>
+              </div>
+              <label>Show<select id="materialMap">
+                <option value="lit">Lit surface</option>
+                <option value="color">Base colour</option>
+                <option value="normal">Surface normals</option>
+                <option value="roughness">Roughness</option>
+                <option value="ao">Ambient occlusion</option>
+                <option value="height">Height</option>
+                <option value="roots">Vegetation mask</option>
+                <option id="edgeChannel" value="edge">Blend mask</option>
+              </select></label>
+              <div class="label">Variation</div>
+              <div id="materialSeed" class="segments" aria-label="Variation"></div>
+              <label>Wear<output for="mixWear"></output>
+                <input id="mixWear" data-key="wear" type="range" min="0" max="100">
+              </label>
+              <label>Wetness<output for="mixWet"></output>
+                <input id="mixWet" data-key="wet" type="range" min="0" max="100">
+              </label>
+              <div class="label">Lighting</div>
+              <div id="materialSun" class="segments" aria-label="Lighting"></div>
+              <div class="label">Map size</div>
+              <div id="mapSize" class="segments" aria-label="Map size"></div>
+            </div>
             <div id="craftSettings" hidden></div>
             <div id="treeSettings">
               <div class="label">Size</div>
@@ -181,6 +211,10 @@
               <div id="forms" class="segments"></div>
             </div>
             <div id="worldSettings" hidden>
+              <div id="streetNote" hidden>
+                Street study with estimated widths and illustrative houses.
+                <a id="streetPhoto" target="_blank" rel="noopener noreferrer">Open Google Street View ↗</a>
+              </div>
               <div id="canopyOptions" hidden>
                 <div class="label">Tree rendering</div>
                 <div id="canopyMode" class="segments" aria-label="Tree rendering"></div>
