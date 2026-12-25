@@ -1,3 +1,4 @@
+import { farmStudies } from '../assets/scenes/farm-plots.js';
 import * as T from 'three';
 import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -63,7 +64,7 @@ export async function previews() {
     renderer.setSize(216, 168);
     camera.aspect = 216 / 168;
     camera.fov = 53;
-    for (const def of [...scenes,...streetStudies]) {
+    for (const def of [...scenes,...streetStudies,...farmStudies]) {
       const world = supportsCanopy(def.id)
         ? await makeOrchard(def, scene, sun, {
             canvas,

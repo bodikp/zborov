@@ -30,6 +30,12 @@ Six editable houses and twenty objects share the same catalogue, cameras and geo
 
 [Compare 12 rooms with museum photographs](https://zborov-lab.bodikp.chatgpt.site/rooms.html) · [Porovnať 12 izieb s fotografiami zo skanzenu](https://zborov-lab.bodikp.chatgpt.site/rooms.html?sk) · [World integration proposal / Návrh začlenenia do obce](docs/world-integration.md)
 
+## Lab materials · Povrchy
+
+Open `/materials.html` in the Lab build to browse 59 procedural surfaces side by side with photographs. Choose **Compare in 3D**, then close the photo and select **Inspect built detail** on any new surface. Eight bays show the construction from roof to ground. In **Scenes**, open **Gazdovstvo** and switch between 1910 and 1950 at a fixed viewpoint. Both farmsteads are experimental exterior studies.
+
+[Review and evidence](research/materials/study.md) · [Photo credits](research/materials/README.md) · [Kontrola a pramene](research/sk/materials/study.md) · [Autori fotografií](research/sk/materials/README.md)
+
 ## Research
 
 [Prehľad prameňov v slovenčine](research/sk/README.md) obsahuje dobové fotografie, pôdorysy, mapy, videá a technické podklady. Začnite [bývaním okolo roku 1955](research/sk/interiors/README.md) alebo [hradom Makovica](research/sk/castle/README.md).

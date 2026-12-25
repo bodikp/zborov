@@ -27,7 +27,46 @@ export const finishes = [
   ['hay','Suchá tráva','Dry verge','turf',0x928253,'dirt','50 – 180 mm',3],
   ['bank','Pobrežná tráva','Stream bank','turf',0x506138,'shingle','180 – 540 mm',4],
   ['clover','Ďatelina a trávy','Clover and grass','turf',0x536834,'flagstone','50 – 140 mm',5],
-].map(([id,sk,en,kind,color,neighbor,scale,cover=0])=>({id,sk,en,kind,color,neighbor,scale,cover}));
+  // M1 · Walls and footings
+  ['limewash','Vápenný náter','Limewash','lime',0xe6decb,'fieldstone','Brush marks',0,1],
+  ['render','Hrubá omietka','Coarse lime render','lime',0xcbb998,'mortar','Sand and trowel',0,1],
+  ['smooth','Hladená omietka','Smooth plaster','lime',0xe3caa5,'sandstone','Fine skim',0,1],
+  ['cracks','Popraskaná omietka','Cracked plaster','lime',0xd8ccb1,'mortar','Hairline fractures',0,1],
+  ['spall','Opadaná omietka','Exposed brickwork','lime',0xd9cebb,'handbrick','Broken edges',0,1],
+  ['stucco','Štruktúrovaná fasáda','Roughcast','lime',0xe6d1a5,'concrete','Raised aggregate',0,1],
+  ['fieldstone','Poľný kameň','Fieldstone wall','masonry',0x978776,'limewash','Mixed faces',0,1],
+  ['rubble','Lomový kameň','Rubble wall','masonry',0x988c7d,'mortar','Split faces',0,1],
+  ['sandstone','Pieskovcové kvádre','Dressed sandstone','masonry',0xc4ab84,'smooth','400 × 200 mm',0,1],
+  ['cobble','Riečny kameň','River cobble wall','masonry',0x91887e,'mortar','Rounded faces',0,1],
+  ['handbrick','Ručná tehla','Handmade brick','masonry',0xb3664a,'render','300 × 75 mm pitch',0,1],
+  ['firedbrick','Strojová tehla','Machine brick','masonry',0xad5942,'mortar','240 × 75 mm pitch',0,1],
+  ['mortar','Vápenná malta','Lime mortar','lime',0xb3a58f,'firedbrick','Lime and sand',0,1],
+  // M2 · Timber
+  ['hewn','Kresané trámy','Hewn logs','timber',0x966a45,'limewash','240 mm courses',0,2],
+  ['split','Štiepané drevo','Split timber','timber',0xa6825c,'sawn','150 mm faces',0,2],
+  ['sawn','Pílené dosky','Rough-sawn boards','timber',0xaf8058,'silver','200 mm boards',0,2],
+  ['planed','Hobľované dosky','Planed boards','timber',0xd9ae7a,'sawn','120 mm boards',0,2],
+  ['silver','Zosivené drevo','Weathered boards','timber',0x8d8273,'sawn','150 mm boards',0,2],
+  ['painted','Natreté dosky','Painted boards','timber',0x537574,'planed','120 mm boards',0,2],
+  ['peeling','Olúpaný náter','Peeling paint','timber',0xabc1ad,'silver','150 mm boards',0,2],
+  ['endgrain','Čelné drevo','End grain','timber',0xbf996c,'hewn','200 mm ends',0,2],
+  // M3 · Roof coverings. Keep shake distinct from river shingle.
+  ['shake','Drevený šindeľ','Wood shingles','roof',0x836d56,'silver','200 mm exposure',0,3],
+  ['beaver','Bobrovka','Beavertail tiles','roof',0xb06347,'pantile','200 × 150 mm pitch',0,3],
+  ['pantile','Drážková škridla','Interlocking clay tiles','roof',0xb05537,'beaver','240 × 300 mm pitch',0,3],
+  ['thatch','Slamená strecha','Thatch','roof',0xbc995e,'shake','300 mm bundles',0,3],
+  ['seam','Falcovaný plech','Standing seam','roof',0x899196,'felt','600 mm pans',0,3],
+  ['corrugated','Vlnitý plech','Corrugated metal','roof',0x90918c,'seam','80 mm waves',0,3],
+  ['felt','Strešná lepenka','Roofing felt','roof',0x4e4c47,'seam','600 mm courses',0,3],
+  ['diamond','Vláknocementové šablóny','Fibre cement diamonds','roof',0x797671,'felt','400 mm diagonal',0,3],
+  // M4 · Working ground
+  ['ruts','Vozové koľaje','Wheel rut','farm',0x977555,'dirt','1.2 m centres',0,4],
+  ['yard','Udupaný dvor','Packed courtyard','farm',0xad8d65,'grass','Worn earth',0,4],
+  ['trampled','Rozšliapané blato','Livestock mud','farm',0x68503b,'yard','Hoof marks',0,4],
+  ['macadam','Štrková cesta','Unbound stone road','farm',0x9b8b79,'grass','5 – 45 mm',0,4],
+  ['twin','Zatrávnená cesta','Grassy cart track','farm',0xa4855b,'yard','1.2 m centres',2,4],
+  ['litter','Slama na zemi','Straw on earth','farm',0x8e6d47,'yard','Broken stems',0,4],
+].map(([id,sk,en,kind,color,neighbor,scale,cover=0,phase=0])=>({id,sk,en,kind,color,neighbor,scale,cover,phase}));
 export const getFinish=id=>{
   const f=finishes.find(o=>o.id===id);
   if(!f) throw new RangeError('Unknown surface '+id);

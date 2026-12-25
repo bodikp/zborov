@@ -174,6 +174,7 @@
               ><button id="hideSettings" data-icon="close" aria-label="Hide settings"></button>
             </div>
             <div id="materialSettings" hidden>
+              <a class="studyIndex" href="./materials.html">Browse all photo pairs →</a>
               <div id="mixControls">
                 <label>Surround with<select id="materialSide"></select></label>
                 <label id="stripWidth">Centre width<output for="mixWidth"></output>
@@ -210,7 +211,20 @@
               <div class="label">Growth form</div>
               <div id="forms" class="segments"></div>
             </div>
+            <button class="primary" id="builtDetail" hidden>Inspect built detail</button>
             <div id="worldSettings" hidden>
+              <div id="studyOptions" hidden>
+                <div id="bayOptions">
+                  <label>Construction bay<select id="bayChoice"></select></label>
+                </div>
+                <div id="farmOptions">
+                  <div class="label">Illustrative farmstead</div>
+                  <div id="farmYear" class="segments" aria-label="Farmstead year"></div>
+                  <div class="label">Viewpoint</div>
+                  <div id="farmPose" class="segments" aria-label="Farmstead viewpoints"></div>
+                  <p>Regional comparisons. Layout, materials and repairs are hypothetical.</p>
+                </div>
+              </div>
               <div id="streetNote" hidden>
                 <div class="label">Inspect street</div>
                 <div class="segments" id="streetPose" aria-label="Street viewpoints">

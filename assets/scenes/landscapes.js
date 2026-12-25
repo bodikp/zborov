@@ -1,3 +1,4 @@
+import { farmPlot } from './farm-plots.js';
 import { streetLayout } from './streets.js';
 import { species, sizes, specimen } from '../vegetation/catalog.js';
 import { random } from '../vegetation/geometry.js';
@@ -148,6 +149,10 @@ export function landscape(definition) {
     cell.min = Math.min(cell.min, tree.y);
     cell.max = Math.max(cell.max, tree.y + tree.height * 1.3);
     cell.trees.push(tree);
+  }
+  if (definition.study) {
+    const plot = farmPlot(definition, plant);
+    return {...plot, entries, cells:[...cells.values()]};
   }
   if (study) {
     study.plantStreet(plant);

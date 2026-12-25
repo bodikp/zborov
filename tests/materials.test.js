@@ -7,7 +7,7 @@ import {buildSurface} from '../assets/materials/mesh.js';
 import {mapPixels} from '../assets/materials/map-export.js';
 
 test('finish recipes have stable seeds, valid maps and matching vegetation',()=>{
-  assert.equal(new Set(finishes.map(f=>f.id)).size,24);
+  assert.equal(new Set(finishes.map(f=>f.id)).size,59);
   const n=128;
   for(const f of finishes){
     assert.ok(f.sk && f.en && getFinish(f.neighbor)!==f);

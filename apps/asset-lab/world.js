@@ -313,7 +313,15 @@ export async function makeWorld(def, scene, sun, cpu = false, textures, streamin
       o.material.dispose();
     });
   };
-  if (def.street) {
+  if (def.study) {
+    try {
+      const { buildFarm } = await import('./assets/scenes/farm.js');
+      await buildFarm(root, def, cpu, streaming?.signal);
+    } catch (error) {
+      dispose();
+      throw error;
+    }
+  } else if (def.street) {
     try {
       const [{ streetSurface }, { frontages }, { verge }] = await Promise.all([
         import('./assets/scenes/street-surface.js'), import('./assets/scenes/frontages.js'), import('./assets/scenes/verge.js')
