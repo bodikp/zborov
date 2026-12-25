@@ -4,9 +4,19 @@ Use the same viewpoint to compare a photograph with the 2026 model. Start with [
 
 ## Open the viewer
 
-With Node.js 22 or newer, run `npm ci`, `npm run build` and `npm run serve`. Select **Photo Lab** in the Asset Lab header or open the links above. The 3D view requires WebGL 2. The village viewer links directly to the study for the selected building.
+With Node.js 22 or newer, run `npm ci`, `npm run build` and `npm run serve`. Select **Photo Lab** in the Asset Lab header or open the links above. WebGL 2 shows the full surface treatment. A software preview uses simpler shading when WebGL is unavailable. The village viewer links directly to the study for the selected building.
 
-For a portable copy, run `npm run build:photo-lab`. Open `exports/photo-lab.html` in a WebGL browser. The model, plan, source register and cameras are embedded. The accompanying `exports/zborov-cameras.json` contains all placed cameras and their control points. Both builds request the selected reference from the credited site. Use **Load local photo** for offline review.
+For a portable copy, run `npm run build:photo-lab`. Open `exports/photo-lab.html` in a WebGL browser. The model, plan, source register, cameras, sky and daylight maps are embedded. The accompanying `exports/zborov-cameras.json` contains all placed cameras and their control points. Both builds request the selected reference from the credited site. Use **Load local photo** for offline review.
+
+## Check the surfaces and lighting
+
+- Open [St Sophia from the road](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R38) and [the manor from the other side](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#S22). **Grounds** hides the approximate planting, lamps and low wall so you can see the whole façade. These objects are excluded from picking and the survey. Their positions and the weather are estimates.
+- Check [the nave](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R50) and [the manor stairs](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#S23). Toggle **Cycles lighting** with the camera held still. A precomputed diffuse map accounts for window light, warm fittings, surface colour bounce and occlusion. The moving camera still sees real geometry. The bake uses open portals. Changing the door panels leaves the diffuse light fixed.
+- **Wipe** compares the model with the source. Check the roof breaks at full size and the window returns at an oblique angle. The photographs show different dates and exposures. The plaster, roof coverings and hall depths are visual interpretations.
+
+The two isolated assets and Photo Lab use the same detail meshes and [metric material recipes](../assets/materials/architecture.js). These use the [Materials catalogue](https://zborov-lab.bodikp.chatgpt.site/materials.html), the studio edge shader and the [G8 sky source](g8.md). The surveyed village retains its own scene budgets, walkable collisions and daylight charts. Its [Cycles comparison](https://zborov-lab.bodikp.chatgpt.site/validation.html#sophia) is a separate camera.
+
+Run `npm run bake:landmarks` with Blender 4.3.2 to regenerate both 1280 × 1280 light maps and the register in `assets/lighting/`. The default bake uses 64 samples and four diffuse bounces. Geometry, colour, indices and atlas placement determine the signature. A mismatch falls back to live lights. Rebuild after editing lights even when geometry stays fixed. Run `node --test tests/landmark-light.test.js tests/landmarks.test.js` and inspect the four views before releasing.
 
 ## Coverage
 

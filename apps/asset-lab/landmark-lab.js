@@ -77,6 +77,7 @@ function openView(id){
   $('shareText').hidden=true;
   $('name').textContent=item.title;
   $('closed').checked=current.closed??defaultClosed(item);
+  $('groundsOption').hidden=!!item.interior||!!render?.cpu;
   $('siteName').textContent=sites[item.site]+'  /  '+item.id+'  /  '+(item.interior?'Interior':'Exterior');
   $('world').href='./world/index.html#plan/'+item.site+(item.pose?'/'+item.id:'');
   $('source').href=item.source;
@@ -84,7 +85,8 @@ function openView(id){
   $('caption').textContent='Reference · '+item.id;
   $('note').textContent=(!item.pose?'No confirmed camera. The starting position is a shared building overview. ':
     !item.points?'Estimated camera from visible features. ':'Fitted to selected architectural points. ')+
-    'The isolated 2026 model omits surroundings, visitors, scaffolding and lost structures. Earlier photographs can show different building states.';
+    (!item.interior&&!render?.cpu?'Grounds are approximate. Switch them off to isolate the building. ':'')+
+    'Earlier photographs can show different building states.';
   for(const b of $('shortcuts').children)b.setAttribute('aria-pressed',String(b.dataset.id===id));
   cancelPoint();
   photo();
@@ -139,6 +141,8 @@ function setMode(next){
   adjustMix();layout();
 }
 $('mix').oninput=adjustMix;
+$('grounds').onchange=requestDraw;
+$('daylight').onchange=()=>{caption($('state').textContent);requestDraw()};
 for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>setMode(b.dataset.mode);
 $('divider').onpointerdown=e=>{$('divider').setPointerCapture(e.pointerId)};
 $('divider').onpointermove=e=>{
@@ -151,8 +155,11 @@ function requestDraw(){
   if(queued||!render)return;
   queued=requestAnimationFrame(()=>{
     queued=0;
-    const w=Math.min(1500,Math.max(320,$('model').clientWidth*devicePixelRatio),1600*current.aspect);
-    render(index,current.pose,current.aspect,current.interior,Math.round(w),$('closed').checked);
+    // Downsample the fine glazing, branches and tiled eaves in paired views.
+    const scale=mode==='pair'&&!render.cpu&&!drag?Math.max(devicePixelRatio,1.85):devicePixelRatio;
+    const w=Math.min(1500,Math.max(320,$('model').clientWidth*scale),1600*current.aspect);
+    render(index,current.pose,current.aspect,current.interior,Math.round(w),$('closed').checked,
+      $('grounds').checked,$('daylight').checked);
   });
 }
 function marks(){
@@ -274,10 +281,15 @@ function drawPlan(){
 function update(fields){
   if(fields)inputs.forEach((input,i)=>input.value=+current.pose[i].toFixed(4));
   const state=drafts.has(item.id)?'Edited':saved[item.id]?'Saved':status(item);
-  $('sceneLabel').textContent=state==='Unplaced'?'2026 · Overview':'2026 · Model';
-  if(render?.cpu)$('sceneLabel').textContent+=' · Software preview';
+  caption(state);
   $('state').textContent=state;$('state').className=state==='Unplaced'?'warn':'';
   drawPlan();marks();layout();
+}
+function caption(state){
+  $('sceneLabel').textContent=state==='Unplaced'?'2026 · Overview':'2026 · Model';
+  $('daylight').disabled=!render?.baked(index);
+  if(!$('daylight').disabled&&$('daylight').checked)$('sceneLabel').textContent+=' · Cycles lighting';
+  if(render?.cpu)$('sceneLabel').textContent+=' · Software preview';
 }
 function edit(fields=true){
   $('shareText').hidden=true;
@@ -339,7 +351,7 @@ $('model').onpointermove=e=>{
   current.pose[3]=clamp(drag[2]-(e.clientX-drag[0])*gain,3);
   current.pose[4]=clamp(drag[3]+(e.clientY-drag[1])*gain,4);edit();
 };
-$('model').onlostpointercapture=()=>drag=null;
+$('model').onlostpointercapture=()=>{drag=null;requestDraw()};
 $('model').onwheel=e=>{
   e.preventDefault();current.pose[5]=clamp(current.pose[5]*Math.exp(e.deltaY*.001),5);edit();
 };
@@ -391,7 +403,7 @@ for(const id of ['R38','R50','R54','S21','S22','S23']){
   const b=document.createElement('button');b.textContent=id;b.dataset.id=id;b.title=byId.get(id).title;
   b.onclick=()=>openView(id);$('shortcuts').append(b);
 }
-try{render=study($('view'))}catch(error){
+try{render=study($('view'),()=>{if(current){caption($('state').textContent);requestDraw()}})}catch(error){
   console.error(error);$('addPoint').disabled=true;
 }
 // A shared angle never writes to browser storage or includes a local image.

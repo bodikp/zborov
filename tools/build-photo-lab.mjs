@@ -7,11 +7,17 @@ import {cameraRecord} from '../apps/asset-lab/landmark-view.js';
 
 process.chdir(fileURLToPath(new URL('..',import.meta.url)));
 const records=registerLandmarks();
+const media={};
+for(const file of ['lighting/manor.png','lighting/sophia.png','scenes/kloofendal-sky.webp']){
+  const data=await readFile('assets/'+file);
+  media[file]='data:image/'+file.split('.').pop()+';base64,'+data.toString('base64');
+}
 const lab='https://zborov-lab.bodikp.chatgpt.site/';
 const app=await build({
   entryPoints:['apps/asset-lab/landmark-lab.js'],bundle:true,minify:true,
   format:'iife',write:false,target:'es2021',
-  define:{LANDMARK_PLAN:JSON.stringify(neighbourhood()),LANDMARK_RECORDS:JSON.stringify(records)}
+  define:{LANDMARK_PLAN:JSON.stringify(neighbourhood()),LANDMARK_RECORDS:JSON.stringify(records),
+    LANDMARK_MEDIA:JSON.stringify(media)}
 });
 const read=path=>readFile(path,'utf8');
 const css=(await read('apps/asset-lab/landmarks.css')).replace(/^@font-face.*$/gm,'');

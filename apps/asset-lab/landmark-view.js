@@ -1,5 +1,7 @@
 import * as T from 'three';
 import {softwareRenderer} from './software.js';
+import {finishes} from './landmark-materials.js';
+import {grounds} from './landmark-grounds.js';
 import {closedDoors} from '../../packages/world/landmarkFinish.js';
 import {landmarks,frames} from '../../packages/world/heritage.js';
 import {at,angle,k} from '../../packages/world/atlas.js';
@@ -35,11 +37,15 @@ export function cameraRecord(source,row,kind){
       heightAboveSite:y,bearing:+bearing(i,yaw).toFixed(5)}};
 }
 
-export function study(canvas){
+export function study(canvas,redraw){
   const context=canvas.getContext('webgl2',{antialias:true,alpha:false,preserveDrawingBuffer:true});
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(40,1,.055,450);
   const groups=[new T.Group(),new T.Group()];
-  landmarks({},groups,[],true);
+  landmarks({},groups,[],true,true);
+  const materials=finishes(!context,redraw);
+  groups.forEach(materials.apply);
+  const setting=grounds();
+  scene.add(setting.root);
   const panels=groups.map((g,i)=>closedDoors(frames[i],i===1));
   scene.add(...panels);
   const hemi=new T.HemisphereLight(0xf5faff,0xd3d1c5,2.4);
@@ -66,7 +72,11 @@ export function study(canvas){
     }
     return set;
   });
-  const ground=new T.Mesh(new T.PlaneGeometry(290,290),new T.MeshStandardMaterial({color:0x7c8b50}));
+  const ground=new T.Mesh(new T.PlaneGeometry(290,290),new T.MeshStandardMaterial({
+    color:0x64802e,...materials.library.get('turf')
+  }));
+  const uv=ground.geometry.attributes.uv;
+  for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*290/1.2,uv.getY(i)*290/1.2);
   ground.rotation.x=-Math.PI/2;
   ground.receiveShadow=true;
   const grassSeed={value:new T.Vector3()};
@@ -76,23 +86,29 @@ export function study(canvas){
       '#include <begin_vertex>\nyard=position.xy;');
     s.fragmentShader='varying vec2 yard; uniform vec3 site;\n'+s.fragmentShader.replace('#include <color_fragment>',`
       #include <color_fragment>
-      vec2 p=mat2(site.x,-site.y,-site.y,-site.x)*yard*1.028085;
+      vec2 p=mat2(site.x,site.y,site.y,-site.x)*yard*1.028085;
       float fleck=fract(52.982*fract(dot(floor(yard*72.),vec2(.06711,.005837))));
       float patchiness=sin(yard.x*.71+sin(yard.y*1.2))*cos(yard.y*1.33+sin(yard.x*.12));
-      float grass=.44+.35*fleck+.13*patchiness;
+      float grass=.56+.21*fleck+.15*patchiness+.10*sin(yard.x*.37+yard.y*.55);
       float dist=site.z<.5?max(abs(p.x)-9.,abs(p.y)-9.):max(abs(p.x)-7.9,abs(p.y+2.88)-10.52);
       if(site.z<.5){
         dist=min(dist,max(abs(p.x+3.45)-5.55,abs(p.y-10.7)-1.7));
         dist=min(dist,max(abs(p.x+9.9)-1.14,abs(p.y-5.23)-1.75));
       }else dist=min(dist,max(abs(p.x)-9.45,abs(p.y-10.7)-3.2));
-      float paving=min(dist,site.z<.5?abs(p.y-5.23)+step(-9.,p.x)*8.:abs(p.x)+step(p.y,12.)*8.);
+      float path=site.z<.5?min(abs(p.y-5.23)+step(-9.,p.x)*8.,abs(p.x+17.2)+.52):abs(p.x)+step(p.y,12.)*8.;
+      float paving=min(dist+.68,path)+.11*(fleck-.5)+.038*patchiness;
       float stone=.69+.26*fleck+.05*patchiness;
       float edge=smoothstep(.02,.85,max(dist,0.));
-      diffuseColor.rgb=mix(vec3(.53,.49,.42)*stone,diffuseColor.rgb*grass,smoothstep(1.36,1.48,paving));
+      vec2 block=p*vec2(5.,9.);
+      block.x+=.5*mod(floor(block.y),2.);
+      float joint=min(abs(fract(block.x)-.5),abs(fract(block.y)-.5));
+      float paved=1.-.22*(1.-smoothstep(.01,.085,joint))*(1.-smoothstep(.11,.9,fwidth(block.x)));
+      vec3 surface=mix(vec3(.53,.49,.42),vec3(.25,.205,.18)*paved,smoothstep(1.,4.,dist));
+      diffuseColor.rgb=mix(surface*stone,diffuseColor.rgb*grass,smoothstep(1.31,1.52,paving));
       diffuseColor.rgb*=.48+.52*edge;`);
   };
   scene.add(ground);
-  scene.background=new T.Color(0xe7eff1);
+  const daylight=scene.background=new T.Color(0xe7eff1);
   const renderer=context ? new T.WebGLRenderer({canvas,context}) : softwareRenderer(canvas,sun,{wind:0});
   if(context){
     renderer.shadowMap.enabled=true;
@@ -102,7 +118,7 @@ export function study(canvas){
     ground.visible=false;
   }
   const finish=context ? contactPass(renderer) : () => renderer.render(scene,camera);
-  const draw=(index,pose,aspect,inside,width=900,closed=!inside)=>{
+  const draw=(index,pose,aspect,inside,width=900,closed=!inside,withGrounds=false,useBake=true)=>{
     const [u,v,h,a]=frames[index], [X,Z]=at(u,v);
     panels.forEach((g,i)=>g.visible=closed&&i===index);
     groups.forEach((g,i)=>g.visible=i===index);
@@ -110,19 +126,25 @@ export function study(canvas){
     ground.position.set(X,h-.02,Z);
     sun.target.position.set(X,h+10,Z);
     sun.position.set(-26,40,16).applyAxisAngle(new T.Vector3(0,1,0),a+angle).add(sun.target.position);
-    sun.intensity=inside?0:1.28;
+    setting.show(index,withGrounds&&!inside&&!!context);
+    scene.background=inside?daylight:materials.sky||daylight;
+    scene.backgroundIntensity=1.1;
+    const baked=materials.lighting(index,useBake);
+    materials.room.value=inside?1:0;
+    sun.intensity=inside?0:baked?.66:1.28;
     sun.castShadow=!inside;
-    lights.forEach((set,i)=>set.forEach(light=>light.visible=inside&&i===index));
-    lamp.intensity=inside?2.6:0;
-    hemi.intensity=inside?(index?1.38:1.88):2.62;
+    lights.forEach((set,i)=>set.forEach(light=>light.visible=inside&&i===index&&!baked));
+    lamp.intensity=inside&&!baked?2.6:0;
+    hemi.intensity=inside?(baked?1.19:index?1.38:1.88):2.45;
     place(camera,index,pose,aspect);
     lamp.position.copy(camera.position);
     lamp.position.y+=1.65;
     renderer.setSize(width,Math.round(width/aspect),false);
-    finish(scene,camera,width,Math.round(width/aspect),inside);
+    finish(scene,camera,width,Math.round(width/aspect),inside,index);
   };
 
   draw.cpu=!!renderer.cpu;
+  draw.baked=i=>materials.pages.has(i);
   draw.pick=(index,x,y)=>{
     const ray=new T.Raycaster();
     ray.setFromCamera({x:2*x-1,y:1-2*y},camera);
@@ -145,7 +167,7 @@ function contactPass(renderer){
   const scene=new T.Scene(),ortho=new T.OrthographicCamera(-1,1,1,-1,0,1);
   const uniforms={
     rgb:{value:target.texture},depth:{value:target.depthTexture},unproject:{value:null},
-    radius:{value:0},focal:{value:0},screen:{value:new T.Vector2()}
+    radius:{value:0},focal:{value:0},screen:{value:new T.Vector2()},overcast:{value:0}
   };
   const material=new T.ShaderMaterial({
     depthWrite:false,depthTest:false,uniforms,
@@ -155,7 +177,7 @@ function contactPass(renderer){
       varying vec2 st;
       uniform mat4 unproject;
       uniform sampler2D depth,rgb;
-      uniform float radius,focal;
+      uniform float radius,focal,overcast;
       uniform vec2 screen;
       vec3 pointAt(vec2 p){
         vec4 v=unproject*vec4(vec3(p,texture2D(depth,p).r)*2.-1.,1.);
@@ -179,19 +201,24 @@ function contactPass(renderer){
             ao+=max(0.,dot(n,delta)/max(.001,l)-.075)*falloff;
           }
           color*=clamp(1.-ao*.16,.32,1.);
-        }else color*=.91+.15*st.y;
+        }else{
+          // Both references were taken under diffuse cloud cover. Retain
+          // the panorama's moving highlights in metal and glazing.
+          color=mix(color,vec3(.87,.909,.926)+.038*st.y,overcast);
+        }
         gl_FragColor=vec4(color,1.);
         #include <colorspace_fragment>
       }`
   });
   scene.add(new T.Mesh(new T.PlaneGeometry(2,2),material));
-  return (world,camera,width,height,inside)=>{
+  return (world,camera,width,height,inside,index)=>{
     target.setSize(width,height);
     renderer.setRenderTarget(target);
     renderer.render(world,camera);
     renderer.setRenderTarget(null);
     uniforms.unproject.value=camera.projectionMatrixInverse;
     uniforms.radius.value=inside?.85:1.75;
+    uniforms.overcast.value=index?.925:.72;
     uniforms.focal.value=height*.5*camera.projectionMatrix.elements[5];
     uniforms.screen.value.set(width,height);
     renderer.render(scene,ortho);

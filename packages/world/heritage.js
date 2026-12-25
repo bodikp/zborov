@@ -5,17 +5,19 @@ import {painter,tint} from './villageCraft.js'
 const {PI,sin,cos}=Math,half=PI/2
 export const frames=[[27,162,-148.22,-1.365],[1.15,.85,-147.17,1.65],[84.8,-330,-146.07,-1.35]]
 export function landmarks(maps,groups,solids,modern,isolated=false){
- let brush,B,R,Q,D,rot,finish
+ let brush,B,R,Q,D,rot,finish,study
  function start(i){
   brush=painter(maps,groups[i],solids,['Šerédy manor','St Sophia','St Margaret'][i])
   brush.trace(["50952056","50952090","51103422"][i])
-  finish=modern&&i<2?landmarkFinish(maps,groups[i],i,frames[i],solids):null
+  finish=modern&&i<2?landmarkFinish(maps,groups[i],i,frames[i],solids,isolated):null
   ;({block:B,roof:R,face:Q,round:D,turned:rot}=brush)
-  const [x,z,h,a]=frames[i];brush.frame(x,z,a,h);if(modern)shell(brush,i)
+  study=isolated&&modern&&i<2
+  const [x,z,h,a]=frames[i];brush.frame(x,z,a,h);if(modern)shell(brush,i,study)
  }
  const lime=modern?0xf8f0de:0xe1d4b6, band=modern?0xd7c59c:0xcfbc95, dark=0x352c24,iron=0x232e32,lead=0x4e6667,window=0x243237
  function bay(x,y,z,w,h,a=0,arch=false,ped=false,door=false,grille=false){
    const {B,Q}=rot(x,z,a), foot=y-h/2, rad=arch?w/2:0, top=y+h/2-rad
+   if(study&&!door&&finish.casement(x,y,z,w,h,a,arch))return
    const stone=modern?0xe0ca99:0xcabc9e, inset=door?0x4d3021:grille?0x1e2929:window
    if(finish&&!door)finish.window(x,y,z,w,h,a,arch,ped,grille)
    const rect=(m,c,u,t,v,W,H,d)=>B(m,c,u,t,v,W,H,d)
@@ -103,15 +105,21 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
  B('wall',stone,-6.5,(ht-.9)/2,10.47,5,ht+.9,3.86,0,true,.61)
  if(!modern)for(let [x,z,w,d]of [[0,0,18,18],[-1.04,10.66,6.25,3.48],[-6.5,10.47,5,3.86]])cornice(x,z,4.85,w,d,0xe5ddc5)
  cornice(0,0,e-.18,18,18,stone)
- R(roofing,roof,0,e,0,19.45,19.45,peak-e-1.6,3.86,3.86)
- R(roofing,roof,0,peak-1.47,0,4.41,4.41,1.47)
+ const shoulder=study?5.75:3.86
+ R(roofing,roof,0,e,0,19.45,19.45,peak-e-(study?2.12:1.6),shoulder,shoulder)
+ if(study)R(roofing,roof,0,peak-2.01,0,6.42,6.42,2.01)
+ else R(roofing,roof,0,peak-1.47,0,4.41,4.41,1.47)
  spire(0,0,peak,1.29)
  R(roofing,roof,-.98,e,10.18,6.85,5.52,1.25,6.45,.03,-2.43)
- R(roofing,roof,-6.5,ht,10.5,5.85,4.98,1.89,2.18,2.03)
- R(roofing,roof,-6.5,ht+1.98,10.5,2.84,2.57,15.15-ht-1.98)
- spire(-6.5,10.5,15.15)
- for(let i=0;i<9;i++)B('wall',band,-8.72+i*.55,ht-.39,12.458,.135,.59,.15)
- for(let i=0;i<24;i++)B('wall',band,-9.047,e-.46,-8.58+i*.73,.15,.6,.125)
+ const towerTop=study?15.56:15.15
+ R(roofing,roof,-6.5,ht,10.5,5.85,4.98,study?1.74:1.89,2.18,2.03)
+ R(roofing,roof,-6.5,ht+(study?1.86:1.98),10.5,2.84,2.57,towerTop-ht-(study?1.86:1.98))
+ spire(-6.5,10.5,towerTop)
+ if(study)finish.frieze()
+ else{
+  for(let i=0;i<9;i++)B('wall',band,-8.72+i*.55,ht-.39,12.458,.135,.59,.15)
+  for(let i=0;i<24;i++)B('wall',band,-9.047,e-.46,-8.58+i*.73,.15,.6,.125)
+ }
  for(let [x,z,top]of [[-5.35,1.85,17.55],[4.9,3.6,15.15]]){
   B('wall',modern?0xb26949:0xd1c5b1,x,(top+10)/2,z,.91,top-10,1.21)
   B('stone',0x948170,x,top,z,1.15,.26,1.47)
@@ -162,12 +170,12 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
    B('metal',0x787872,-9.14,(e-.38)/2,z,.109,e-.37,.115)
    B('metal',0x66615c,-9.34,e-.335,z,.49,.107,.122)
  }
- for(let i=0;i<6;i++)B('wall',band,-9.03,ht-.39,8.9+i*.601,.16,.62,.12)
+ if(!study)for(let i=0;i<6;i++)B('wall',band,-9.03,ht-.39,8.9+i*.601,.16,.62,.12)
  for(let i=0;i<3;i++)B('plain',iron,-5.822,17.14,1.49+i*.36,.06,.27,.19)
  if(modern){
    B('wall',stone,-6.5,8.14,12.514,1.55,.49,.08)
    for(let u of [-7.94,-5.06])B('wall',band,u,7.55,12.55,1.98,.15,.099)
-   for(let [x,z,y] of [[0,0,20.82],[-6.5,10.5,16.01]])
+   for(let [x,z,y] of [[0,0,20.82],[-6.5,10.5,towerTop+.86]])
      B('metal',0xb1aea4,x-.26,y,z,.55,.25,.049)
  }
  for(let z of [-5.2,1.1,6.32])for(let y of [2.35,6.93])bay(9,y,z,1.46,2,half)
@@ -192,7 +200,10 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
   B(modern?'wall':'worn',facade,x,modern?10.9:10.54,10.7,6.4,modern?23.5:23.48,6.4,0,true,.61)
   for(let y of [6.6,11.32,20.08])cornice(x,10.7,y,6.4,6.4,modern?0x746e59:0x948468)
   if(modern){
-   R('metal',0x34534e,x,22.65,10.7,7.6,7.6,5.55)
+   if(study){
+    R('metal',0x395b51,x,22.65,10.7,7.99,7.99,.71,6.08,6.08)
+    R('metal',0x283f40,x,23.34,10.7,6.1,6.1,4.86)
+   }else R('metal',0x34534e,x,22.65,10.7,7.6,7.6,5.55)
    spire(x,10.7,28.2,1.45)
   }else{
    for(let i=0;i<18;i++){
