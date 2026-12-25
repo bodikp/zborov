@@ -1,6 +1,8 @@
 import {mixComparison} from '../../packages/renderer/comparison.js';
 import {study,cameraRecord,defaultClosed} from './landmark-view.js';
-import {limits,clamp,gridPoint,localPoint,bearing,project,residuals,refine} from './landmark-camera.js';
+import {limits,clamp,siteIndex,gridPoint,localPoint,bearing,project,residuals,refine} from './landmark-camera.js';
+
+import {subjects} from './locations.js';
 
 const records=LANDMARK_RECORDS;
 const context=LANDMARK_PLAN;
@@ -12,8 +14,7 @@ const storage='zborov:view-register:1';
 const drafts=new Map(),files=new Map();
 let saved={},current,item,index,mode='pair',planTool='move',drag,plan,picking,render,queued;
 const status=r=>!r.pose?'Unplaced':r.points?'Fitted':'Estimated';
-const sites={manor:'Šerédy manor',sophia:'St Sophia'};
-const mapId=(site,inside)=>site==='manor'?(inside?'S23':'S21'):(inside?'R50':'R38');
+const mapId=(site,inside)=>inside?({manor:'S23',sophia:'R50'}[site]??subjects[site].camera):subjects[site].camera;
 
 function validate(data){
   if(!data||data.version!==1||!Array.isArray(data.views))throw Error('Expected Photo Lab export version 1.');
@@ -42,6 +43,10 @@ function asView(r){
 }
 function editable(r){
   const start=byId.get(mapId(r.site,r.interior));
+  if(!r.pose&&r.interior&&['margaret','chapel'].includes(r.site)){
+    const pose=r.site==='chapel'?[0,1.65,2.72,0,7,68,0,0]:[0,1.65,-4.7,0,9,68,0,0];
+    return {...r,pose,width:1000,points:[]};
+  }
   // For unlocated object details start in the exhibition, never at the street door.
   if(r.site==='manor'&&r.interior&&!r.pose&&r.id>='S24')
     return {...r,pose:[-6.3,6.48,-2.1,36,-6,62,0,0],width:1000,points:[]};
@@ -65,29 +70,31 @@ function filterList(){
   openView($('list').value);
 }
 function openView(id){
-  if(!byId.has(id))id='R38';
+  if(!byId.has(id))id=subjects[subject]?.camera??'R38';
   item=byId.get(id);
-  window.updateStudy?.({page:'landmarks',id:item.site,title:sites[item.site]+' · '+id,station:id,
+  window.updateStudy?.({page:'landmarks',id:item.site,title:subjects[item.site].name+' · '+id,station:id,
     choose:openView,from,active:'photos'});
   if(![...$('list').options].some(o=>o.value===id)){
     $('site').value='';$('filter').value='';list();
   }
   $('list').value=id;
   current={...editable(item),...structuredClone(drafts.get(id)??saved[id]??{})};
-  index=Number(item.site==='sophia');
+  const previousIndex=index;
+  index=siteIndex(item.site);
   if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
   $('shareText').hidden=true;
   $('name').textContent=item.title;
   $('closed').checked=current.closed??defaultClosed(item);
   $('groundsOption').hidden=!!item.interior||!!render?.cpu;
-  $('siteName').textContent=sites[item.site]+'  /  '+item.id+'  /  '+(item.interior?'Interior':'Exterior');
+  if(index>=2||previousIndex>=2)$('grounds').checked=index<2||item.id==='M01';
+  $('siteName').textContent=subjects[item.site].name+'  /  '+item.id+'  /  '+(item.interior?'Interior':'Exterior');
   $('world').href='./world/index.html#plan/'+item.site+(item.pose?'/'+item.id:'');
   $('source').href=item.source;
   $('credit').textContent=item.date+' · '+item.credit;
   $('caption').textContent='Reference · '+item.id;
   $('note').textContent=(!item.pose?'No confirmed camera. The starting position is a shared building overview. ':
     !item.points?'Estimated camera from visible features. ':'Fitted to selected architectural points. ')+
-    (!item.interior&&!render?.cpu?'Grounds are approximate. Switch them off to isolate the building. ':'')+
+    (!item.interior&&!render?.cpu?(index>=2?'Grounds shows the neighbouring landmark. ':'Grounds are approximate. Switch them off to isolate the building. '):'')+
     'Earlier photographs can show different building states.';
   for(const b of $('shortcuts').children)b.setAttribute('aria-pressed',String(b.dataset.id===id));
   cancelPoint();
@@ -254,15 +261,22 @@ function drawPlan(){
     const points=ring.map(p=>screen(...p).join(','));
     svg+='<polygon points="'+points.join(' ')+'" fill="#d5dad0"/>';
   }
-  const blocks=index?[[0,-2.88,15.8,21.04],[-6.25,10.7,6.4,6.4],[6.25,10.7,6.4,6.4],[0,9.9,6.11,5.59]]:
+  const blocks=index===3?[]:index===2?[[0,0,8.5,8.5],[0,-13.73,13.1,19.5],[0,-25,10.14,8.53]]:index===1?[[0,-2.88,15.8,21.04],[-6.25,10.7,6.4,6.4],[6.25,10.7,6.4,6.4],[0,9.9,6.11,5.59]]:
     [[0,0,18,18],[-1.02,10.66,6.24,3.48],[-6.5,10.47,5,3.86],[-9.84,5.23,1.92,3.36]];
-  if(item.interior&&index)for(const x of [-3.86,3.86]){
+  if(item.interior&&index===1)for(const x of [-3.86,3.86]){
     for(const z of [5.85,1.02,-3.81,-8.64])blocks.push([x,z,.91,.97]);
   }
   if(item.interior&&!index)blocks.push([-2.11,5.23,.88,.8],[4.11,5.23,6.22,4.9]);
   for(const [x,z,w,d] of blocks){
     const path=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>screen(...gridPoint(index,x+a*w/2,z+b*d/2)).join(','));
     svg+='<polygon points="'+path.join(' ')+'" stroke="#637e71" fill="#bdcec2"/>';
+  }
+  if(index===3){
+    const ring=Array.from({length:8},(_,i)=>{
+      const a=(i+.5)*Math.PI/4;
+      return screen(...gridPoint(index,3.79*Math.sin(a),3.79*Math.cos(a))).join(',');
+    });
+    svg+='<polygon points="'+ring.join(' ')+'" stroke="#637e71" fill="#bdcec2"/>';
   }
   if(!overview){
     const spread=Math.atan(Math.tan(fov*Math.PI/360)*current.aspect);
@@ -401,7 +415,7 @@ $('list').onchange=()=>openView($('list').value);
 for(const [key,step] of [['next',1],['prev',-1]])$(key).onclick=()=>{
   const el=$('list');el.selectedIndex=(el.selectedIndex+step+el.length)%el.length;openView(el.value);
 };
-for(const id of ['R38','R50','R54','S21','S22','S23']){
+for(const id of ['R38','R50','R54','S21','S22','S23','M02','LM-158']){
   const b=document.createElement('button');b.textContent=id;b.dataset.id=id;b.title=byId.get(id).title;
   b.onclick=()=>openView(id);$('shortcuts').append(b);
 }
@@ -439,7 +453,7 @@ $('share').onclick=async()=>{
 $('share').hidden=location.protocol==='file:';
 const params=new URLSearchParams(location.search);
 const subject=params.get('subject'), from=params.get('from');
-if(['sophia','manor'].includes(subject)) {
+if(Object.hasOwn(subjects,subject)) {
   $('site').value=subject;
   const back=$('back');
   if(['assets','scenes','map','production'].includes(from)){

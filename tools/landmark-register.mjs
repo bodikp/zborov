@@ -7,14 +7,15 @@ export function registerLandmarks(){
   let site;
   for(const line of read('docs/landmarks-2026.md').split('\n')){
     if(line.startsWith('## ')){
-      site=line.startsWith('## St Sophia')?'sophia':line.startsWith('## Šerédy')?'manor':null;
+      site=line.startsWith('## St Sophia')?'sophia':line.startsWith('## Šerédy')?'manor':
+        line.startsWith('## St Margaret')?'margaret':line.startsWith('## St Anne')?'chapel':null;
     }
     if(!site||!line.includes('| image |'))continue;
     const [,id,,date,source,credit]=line.split('|').map(s=>s.trim());
     const links=Array.from(source.matchAll(/\]\((https:\/\/[^)]+)\)/g),m=>m[1]);
     if(!views[id]||!links.length)throw Error('Missing view or source for '+id);
     const photo=links.find(url=>url.startsWith('https://www.zborov.sk/evt_image.php?')||
-        url.startsWith('https://www.staremapy.sk/images/'))??null;
+        url.startsWith('https://www.staremapy.sk/images/')||url.startsWith('https://www.pamiatkynaslovensku.sk/img.php?'))??null;
     records.push({id,site,date,credit,source:links[0],photo,...views[id]});
     delete views[id];
   }
@@ -25,7 +26,7 @@ export function registerLandmarks(){
 // Only nearby survey vectors, in the same north-up grid as the camera.
 export function neighbourhood(){
   const audit=JSON.parse(read('packages/world/geo/release/audit.json'));
-  const nearby=([u,v])=>Math.abs(u)<220&&v>-145&&v<295;
+  const nearby=([u,v])=>Math.abs(u)<220&&v>-411&&v<295;
   const round=([u,v])=>[+u.toFixed(2),+v.toFixed(2)];
   const buildings=Object.entries(audit.buildings)
     .filter(([id,b])=>!['50952056','50952090'].includes(id)&&b.p.some(nearby))

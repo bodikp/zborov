@@ -5,7 +5,7 @@ import {grounds} from './landmark-grounds.js';
 import {closedDoors} from '../../packages/world/landmarkFinish.js';
 import {landmarks,frames} from '../../packages/world/heritage.js';
 import {at,angle,k} from '../../packages/world/atlas.js';
-import {bearing,gridPoint} from './landmark-camera.js';
+import {bearing,gridPoint,siteIndex} from './landmark-camera.js';
 import {applyView,shot} from '../../packages/renderer/shot.js';
 
 // Camera positions are in the exterior painter frame. Only horizontal distances
@@ -23,11 +23,11 @@ export function place(camera,index,pose,aspect){
   return view;
 }
 
-export const defaultClosed=r=>!r.interior||r.id.startsWith('R')&&!['R28','R39'].includes(r.id);
+export const defaultClosed=r=>r.site!=='margaret'&&(!r.interior||r.id.startsWith('R')&&!['R28','R39'].includes(r.id));
 
 // Export both the survey station and a camera ready for the shared renderer.
 export function cameraRecord(source,row,kind){
-  const i=Number(source.site==='sophia'),[x,y,z,yaw]=row.pose;
+  const i=siteIndex(source.site),[x,y,z,yaw]=row.pose;
   const [u,v]=gridPoint(i,x,z);
   const camera=place(new T.PerspectiveCamera(),i,row.pose,row.aspect);
   // Trigonometric functions can differ in the last digit across JS engines.
@@ -40,13 +40,13 @@ export function cameraRecord(source,row,kind){
 export function study(canvas,redraw){
   const context=canvas.getContext('webgl2',{antialias:true,alpha:false,preserveDrawingBuffer:true});
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(40,1,.055,450);
-  const groups=[new T.Group(),new T.Group()];
+  const groups=frames.map(()=>new T.Group());
   landmarks({},groups,[],true,true);
   const materials=finishes(!context,redraw);
   groups.forEach(materials.apply);
   const setting=grounds();
   scene.add(setting.root);
-  const panels=groups.map((g,i)=>closedDoors(frames[i],i===1));
+  const panels=groups.map((g,i)=>closedDoors(frames[i],i));
   scene.add(...panels);
   const hemi=new T.HemisphereLight(0xf5faff,0xd3d1c5,2.4);
   const sun=new T.DirectionalLight(0xfffbf0,1.55);
@@ -60,6 +60,7 @@ export function study(canvas,redraw){
   // Warm practical lights on both sides of the nave and inside the manor hall.
   const lights=groups.map((g,i)=>{
     const [u,v,h,a]=frames[i],[X,Z]=at(u,v);
+    if(i>=2)return [];
     const zList=i?[5.85,1.02,-3.81,-8.64]:[-4.75,-.8];
     const set=[];
     for(const side of [-1,1])for(const z of zList){
@@ -96,6 +97,13 @@ export function study(canvas,redraw){
         dist=min(dist,max(abs(p.x+9.9)-1.14,abs(p.y-5.23)-1.75));
       }else dist=min(dist,max(abs(p.x)-9.45,abs(p.y-10.7)-3.2));
       float path=site.z<.5?min(abs(p.y-5.23)+step(-9.,p.x)*8.,abs(p.x+17.2)+.52):abs(p.x)+step(p.y,12.)*8.;
+      if(site.z>1.5){
+        vec2 q=abs(p);
+        dist=site.z<2.5?min(max(q.x,q.y)-4.25,max(q.x-6.55,abs(p.y+13.73)-9.75)):
+             max(max(q.x,q.y),.707107*(q.x+q.y))-3.5;
+        path=abs(p.x)+step(p.y,3.)*8.+(site.z>2.5?.57:0.);
+        dist+=.47;
+      }
       float paving=min(dist+.68,path)+.11*(fleck-.5)+.038*patchiness;
       float stone=.69+.26*fleck+.05*patchiness;
       float edge=smoothstep(.02,.85,max(dist,0.));
@@ -121,17 +129,21 @@ export function study(canvas,redraw){
   const draw=(index,pose,aspect,inside,width=900,closed=!inside,withGrounds=false,useBake=true)=>{
     const [u,v,h,a]=frames[index], [X,Z]=at(u,v);
     panels.forEach((g,i)=>g.visible=closed&&i===index);
-    groups.forEach((g,i)=>g.visible=i===index);
+    // The chapel masks part of the parish church in M01. Preserve the
+    // surveyed separation, even if the shared sight line exposes a mismatch.
+    const parish=index>=2&&withGrounds&&!inside&&!!context;
+    groups.forEach((g,i)=>g.visible=i===index||(parish&&i>=2));
+    if(parish)materials.lighting(index===2?3:2,useBake);
     grassSeed.value.set(Math.cos(a+angle),Math.sin(a+angle),index);
     ground.position.set(X,h-.02,Z);
     sun.target.position.set(X,h+10,Z);
-    sun.position.set(-26,40,16).applyAxisAngle(new T.Vector3(0,1,0),a+angle).add(sun.target.position);
-    setting.show(index,withGrounds&&!inside&&!!context);
+    sun.position.set(index===2?31:-26,40,index===2?29:16).applyAxisAngle(new T.Vector3(0,1,0),a+angle).add(sun.target.position);
+    setting.show(index,index<2&&withGrounds&&!inside&&!!context);
     scene.background=inside?daylight:materials.sky||daylight;
     scene.backgroundIntensity=1.1;
     const baked=materials.lighting(index,useBake);
     materials.room.value=inside?1:0;
-    sun.intensity=inside?0:baked?.66:1.28;
+    sun.intensity=inside?0:baked?(index===2?2.88:.66):1.28;
     sun.castShadow=!inside;
     lights.forEach((set,i)=>set.forEach(light=>light.visible=inside&&i===index&&!baked));
     lamp.intensity=inside&&!baked?2.6:0;
@@ -167,7 +179,7 @@ function contactPass(renderer){
   const scene=new T.Scene(),ortho=new T.OrthographicCamera(-1,1,1,-1,0,1);
   const uniforms={
     rgb:{value:target.texture},depth:{value:target.depthTexture},unproject:{value:null},
-    radius:{value:0},focal:{value:0},screen:{value:new T.Vector2()},overcast:{value:0}
+    radius:{value:0},focal:{value:0},screen:{value:new T.Vector2()},overcast:{value:0},occlusion:{value:.16}
   };
   const material=new T.ShaderMaterial({
     depthWrite:false,depthTest:false,uniforms,
@@ -177,7 +189,7 @@ function contactPass(renderer){
       varying vec2 st;
       uniform mat4 unproject;
       uniform sampler2D depth,rgb;
-      uniform float radius,focal,overcast;
+      uniform float radius,focal,overcast,occlusion;
       uniform vec2 screen;
       vec3 pointAt(vec2 p){
         vec4 v=unproject*vec4(vec3(p,texture2D(depth,p).r)*2.-1.,1.);
@@ -200,11 +212,14 @@ function contactPass(renderer){
             float falloff=1.-smoothstep(radius*.22,radius*1.55,l);
             ao+=max(0.,dot(n,delta)/max(.001,l)-.075)*falloff;
           }
-          color*=clamp(1.-ao*.16,.32,1.);
+          color*=clamp(1.-ao*occlusion,.32,1.);
         }else{
-          // Both references were taken under diffuse cloud cover. Retain
-          // the panorama's moving highlights in metal and glazing.
-          color=mix(color,vec3(.87,.909,.926)+.038*st.y,overcast);
+          // The municipal parish sequence is under clear blue sky.
+          // Other studies retain a more diffuse vault and cloud reflections.
+          if(overcast<0.){
+            vec3 sky=mix(vec3(.167,.31,.642),vec3(.009,.044,.218),st.y);
+            color=sky*(.885+.23*color);
+          }else color=mix(color,vec3(.87,.909,.926)+.038*st.y,overcast);
         }
         gl_FragColor=vec4(color,1.);
         #include <colorspace_fragment>
@@ -218,7 +233,8 @@ function contactPass(renderer){
     renderer.setRenderTarget(null);
     uniforms.unproject.value=camera.projectionMatrixInverse;
     uniforms.radius.value=inside?.85:1.75;
-    uniforms.overcast.value=index?.925:.72;
+    uniforms.occlusion.value=index>=2?.098:.16;
+    uniforms.overcast.value=[.72,.925,-1,.59][index];
     uniforms.focal.value=height*.5*camera.projectionMatrix.elements[5];
     uniforms.screen.value.set(width,height);
     renderer.render(scene,ortho);

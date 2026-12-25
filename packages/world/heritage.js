@@ -1,9 +1,13 @@
-import {landmarkFinish} from './landmarkFinish.js'
+import {parishFinish} from './parishFinish.js'
+import {landmarkFinish,pigment} from './landmarkFinish.js'
 import {parish,edgePoint} from './precincts.js'
 import {shell,places} from './insideVillage.js'
 import {painter,tint} from './villageCraft.js'
 const {PI,sin,cos}=Math,half=PI/2
-export const frames=[[27,162,-148.22,-1.365],[1.15,.85,-147.17,1.65],[84.8,-330,-146.07,-1.35]]
+// Study frames follow the painter except at St Anne, where +Z faces the street door.
+export const landmarkIds=['manor','sophia','margaret','chapel']
+export const frames=places.map(p=>p.slice())
+frames[3][3]-=half
 export function landmarks(maps,groups,solids,modern,isolated=false){
  let brush,B,R,Q,D,rot,finish,study
  function start(i){
@@ -253,7 +257,12 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
  }
  brush.finish()
  finish?.apply()
- // The paired photo study requests only the two central landmarks.
+ // The visitor bake indexes the original parish batches by quad. Preserve
+ // their chart slots only there. The isolated meshes receive new Cycles UVs.
+ function previous(draw){
+  if(!modern)draw()
+  else if(!isolated)brush.reserve(draw)
+ }
  if(!groups[2])return
  start(2)
  // The ironwork and brick piers define the road boundary. Leave a clear
@@ -292,43 +301,47 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
    brush.rect(0,.88,-.667,.13,1.75,1.38)
   }
   brush.frame(frames[2][0],frames[2][1],frames[2][3],frames[2][2])
+  previous(()=>{
   B('metal',iron,0,5.16,4.36,.119,2.31,.138)
   B('metal',iron,0,5.64,4.36,1.29,.12,.149)
+  })
  }
- const cream=0xeee6d0,copper=modern?0xa4adb0:0x647778
+ const cream=0xeee6d0,copper=modern?0x647274:0x647778
  if(!modern)B('wall',cream,0,12.4,0,8.5,27.2,8.5,0,true,.65)
- if(modern){
-   for(let j=0;j<4;j++){
-    let a=j*half
-    for(let k of [-1,1]){
-     let {B}=rot(3.87*k,4.41,a)
-     const x=3.81*k*cos(a)+4.31*sin(a),z=-3.81*k*sin(a)+4.31*cos(a)
-     brush.block('wall',0xc4b493,x,4.11,z,.61,8.79,.73,a,true)
-     brush.block('wall',cream,x,8.52,z,.77,.26,.93,a)
+ if(modern)for(const sign of [-1,1])brush.rect(4.54*sign,6.29,4.54,1.34,13.48,2.71,sign*PI/4)
+ previous(()=>{
+  if(modern){
+    for(let j=0;j<4;j++){
+     let a=j*half
+     for(let k of [-1,1]){
+      const x=3.81*k*cos(a)+4.31*sin(a),z=-3.81*k*sin(a)+4.31*cos(a)
+      brush.block('wall',0xc4b493,x,4.11,z,.61,8.79,.73,a,true)
+      brush.block('wall',cream,x,8.52,z,.77,.26,.93,a)
+     }
+     for(let k=0;k<5;k++){const {B}=rot(0,0,a);B('plain',iron,0,31.8+k*.192,2.24-k*.051,.72,.094,.093)}
     }
-    for(let k=0;k<5;k++){const {B}=rot(0,0,a);B('plain',iron,0,31.8+k*.192,2.24-k*.051,.72,.094,.093)}
    }
+  for(let y of [10.8,15.6,21,26])cornice(0,0,y,8.5,8.5,0xa39170)
+  for(let i=0;i<4;i++){
+    let a=half*i
+    let {B,Q}=rot(0,0,a)
+    Q('wall',cream,[-3.56,25.94,4.26],[3.56,25.94,4.26],[.006,30.44,4.26],[-.006,30.44,4.26])
+    B('wall',cream,0,27.06,3.85,5.24,2.02,.8)
+    for(let side of [-1,1]){
+     B('wall',0xc9bb9e,4.06*side,18.05,4.26,.39,15.6,.065)
+     Q('metal',lead,[3.56*side,25.94,4.32],[3.56*side,25.94,2.02],[0,30.44,1.95],[0,30.44,4.32])
+    }
+    for(let j=0;j<12;j++)B('plain',iron,.675*sin(j*PI/6),27.34+.675*cos(j*PI/6),4.49,.066,.068,.051)
+    B('metal',0x626d6f,0,27.34,4.36,1.79,1.79,.09)
+    B('plain',cream,0,27.34,4.43,1.58,1.58,.06)
+    B('plain',iron,0,27.64,4.51,.08,.6,.06)
+    B('plain',iron,.2,27.34,4.51,.51,.075,.06)
+    for(let y of [8.2,13.24,18.5,23.45])bay(4.25*sin(a),y,4.25*cos(a),y>15?1.29:.87,y>15?2.65:1.73,a,true,false,false,true)
   }
- for(let y of [10.8,15.6,21,26])cornice(0,0,y,8.5,8.5,0xa39170)
- for(let i=0;i<4;i++){
-   let a=half*i
-   let {B,Q}=rot(0,0,a)
-   Q('wall',cream,[-3.56,25.94,4.26],[3.56,25.94,4.26],[.006,30.44,4.26],[-.006,30.44,4.26])
-   B('wall',cream,0,27.06,3.85,5.24,2.02,.8)
-   for(let side of [-1,1]){
-    B('wall',0xc9bb9e,4.06*side,18.05,4.26,.39,15.6,.065)
-    Q('metal',lead,[3.56*side,25.94,4.32],[3.56*side,25.94,2.02],[0,30.44,1.95],[0,30.44,4.32])
-   }
-   for(let j=0;j<12;j++)B('plain',iron,.675*sin(j*PI/6),27.34+.675*cos(j*PI/6),4.49,.066,.068,.051)
-   B('metal',0x626d6f,0,27.34,4.36,1.79,1.79,.09)
-   B('plain',cream,0,27.34,4.43,1.58,1.58,.06)
-   B('plain',iron,0,27.64,4.51,.08,.6,.06)
-   B('plain',iron,.2,27.34,4.51,.51,.075,.06)
-   for(let y of [8.2,13.24,18.5,23.45])bay(4.25*sin(a),y,4.25*cos(a),y>15?1.29:.87,y>15?2.65:1.73,a,true,false,false,true)
- }
- if(!modern)bay(0,2.08,4.25,1.82,4.16,0,true,true,true)
- R('metal',copper,0,26.07,0,8.44,8.44,3.4,4.14,4.14)
- D('metal',0xc0cbcf,0,0,28,3.24,.09,11.5,8,PI/8);spire(0,0,39.5,1.44)
+  if(!modern)bay(0,2.08,4.25,1.82,4.16,0,true,true,true)
+  R('metal',copper,0,26.07,0,8.44,8.44,3.4,4.14,4.14)
+  D('metal',0xc0cbcf,0,0,28,3.24,.09,11.5,8,PI/8);spire(0,0,39.5,1.44)
+ })
  if(!modern)B('wall',cream,0,4.54,-13.73,13.1,10.23,19.5,0,true,.64)
  R('metal',copper,0,9.72,-13.73,14.14,20.55,4,.03,16)
  if(!modern)B('wall',cream,.1,4.5,-25,10.14,10.05,8.53,0,true)
@@ -337,11 +350,14 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
    bay(j*6.55,5.5,z,1.33,5,j*half,true,false,false,true)
    B('wall',cream,j*6.82,3.22,z-2.22,1.12,7.26,1.01,0,true)
  }
- D('metal',lead,0,-17.5,13.15,1,1,2.88,8);D('metal',lead,0,-17.5,16,1.46,.045,4.82,8);spire(0,-17.5,20.79)
+ previous(()=>{
+  D('metal',lead,0,-17.5,13.15,1,1,2.88,8);D('metal',lead,0,-17.5,16,1.46,.045,4.82,8);spire(0,-17.5,20.79)
+ })
  // The village keeps both parish buildings in one batch. Specimens
  // separate the chapel without copying its geometry or the road boundary.
  if(isolated){
   brush.finish()
+  groups[3].userData.lightDensity=28
   brush=painter(maps,groups[3],solids,'St Anne')
   ;({block:B,roof:R,face:Q,round:D,turned:rot}=brush)
  }
@@ -349,24 +365,32 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
  brush.frame(75.61,-315.94,modern?.21:-.18,-146.58);if(modern)shell(brush,3)
  if(!modern)D('wall',0xf1cf93,0,0,-.69,3.79,3.79,5.99,8,PI/8)
  if(!modern)brush.rect(0,2.23,0,6.97,6.23,6.97)
- if(!modern)D('metal',copper,0,0,5.3,4.22,1.02,2.04,8,PI/8)
- else {
-  for(let j=0;j<9;j++){
-   const r=k=>1.03+3.19*cos(k*PI/18),height=k=>5.3+2.04*sin(k*PI/18)
-   D('metal',0x53716b,0,0,height(j),r(j),r(j+1),height(j+1)-height(j),8,PI/8)
+ previous(()=>{
+  if(!modern)D('metal',copper,0,0,5.3,4.22,1.02,2.04,8,PI/8)
+  else {
+   for(let j=0;j<9;j++){
+    const r=k=>1.03+3.19*cos(k*PI/18),height=k=>5.3+2.04*sin(k*PI/18)
+    D('metal',0x53716b,0,0,height(j),r(j),r(j+1),height(j+1)-height(j),8,PI/8)
+   }
+   bay(3.51,1.18,0,1.4,2.21,half,false,true)
+   for(let j of [0,1,3,4,5,7]){let a=j*PI/4;B('wall',0xf1dfad,3.51*sin(a),1.1,3.51*cos(a),1.84,.151,.16,a)}
   }
-  bay(3.51,1.18,0,1.4,2.21,half,false,true)
-  for(let j of [0,1,3,4,5,7]){let a=j*PI/4;B('wall',0xf1dfad,3.51*sin(a),1.1,3.51*cos(a),1.84,.151,.16,a)}
- }
- for(let [y,r]of [[4.37,3.9],[4.55,3.99],[5.06,4.14],[5.2,4.24]])D('wall',band,0,0,y,r-.17,r,.16,8,PI/8)
- D('wall',0xe7c781,0,0,7.34,.914,.914,1.84,8)
- D('metal',lead,0,0,9.18,1.04,.05,.72);spire(0,0,9.9,.98)
- for(let i=0;i<8;i++){
-   const t=i*PI/4
-   B('wall',band,3.64*sin(t+PI/8),2.59,3.64*cos(t+PI/8),.46,5.3,.44,t)
-   B('wall',band,3.66*sin(t+PI/8),4.29,3.66*cos(t+PI/8),.61,.19,.61,t)
-   bay(.86*sin(t),8.19,.86*cos(t),.32,1.08,t,true)
-   if(!(i%2)&&(!modern||i!==6&&i!==2))bay(3.51*sin(t),3.02,3.51*cos(t),1.01,.79,t,true)
- }
+  for(let [y,r]of [[4.37,3.9],[4.55,3.99],[5.06,4.14],[5.2,4.24]])D('wall',band,0,0,y,r-.17,r,.16,8,PI/8)
+  D('wall',0xe7c781,0,0,7.34,.914,.914,1.84,8)
+  D('metal',lead,0,0,9.18,1.04,.05,.72);spire(0,0,9.9,.98)
+  for(let i=0;i<8;i++){
+    const t=i*PI/4
+    B('wall',band,3.64*sin(t+PI/8),2.59,3.64*cos(t+PI/8),.46,5.3,.44,t)
+    B('wall',band,3.66*sin(t+PI/8),4.29,3.66*cos(t+PI/8),.61,.19,.61,t)
+    bay(.86*sin(t),8.19,.86*cos(t),.32,1.08,t,true)
+    if(!(i%2)&&(!modern||i!==6&&i!==2))bay(3.51*sin(t),3.02,3.51*cos(t),1.01,.79,t,true)
+  }
+ })
  brush.finish()
+ if(modern){
+  const chapel=groups[isolated?3:2]
+  for(const g of new Set([groups[2],chapel]))g.children.forEach(pigment)
+  parishFinish(maps,groups[2],2,frames[2],solids)
+  parishFinish(maps,chapel,3,frames[3],solids)
+ }
 }

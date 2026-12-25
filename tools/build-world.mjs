@@ -39,10 +39,10 @@ for(const file of ['landmark-view.js','landmark-camera.js','landmark-grounds.js'
 console.log(views.length,'landmark sources,',views.filter(v=>v.pose).length,'camera placements');
 // The map needs only the public station coordinates and fit status. Loading the
 // model, editor or third-party photographs is always a separate user action.
-const {gridPoint}=await import('../apps/asset-lab/landmark-camera.js');
+const {gridPoint,siteIndex}=await import('../apps/asset-lab/landmark-camera.js');
 const stations=views.filter(v=>v.pose).map(({id,site,points,pose})=>({
   id,site,kind:points?'Fitted':'Estimated',
-  point:gridPoint(Number(site==='sophia'),pose[0],pose[2]).map(n=>+n.toFixed(4)),
+  point:gridPoint(siteIndex(site),pose[0],pose[2]).map(n=>+n.toFixed(4)),
 }));
 await writeFile(out+'cameras.json',JSON.stringify(stations));
 await build({entryPoints:['apps/asset-lab/review-world.js'],bundle:true,format:'esm',

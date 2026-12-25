@@ -1,15 +1,19 @@
 # Landmark evidence and model decisions
 
-Start here before changing either building. Each **inventory** lists the available sources and leads for a place. Each **period file** selects the useful parts, explains what the model does with them and records what still needs checking. Git tracks edits within a period. Create a new file for a different physical state, such as the manor after the 1969 fire.
+Start here before changing any of these buildings. Each **inventory** lists the available sources and leads for a place. Each **period file** selects the useful parts, explains what the model does with them and records what still needs checking. Git tracks edits within a period. Create a new file for a different physical state, such as the manor after the 1969 fire.
 
 | Landmark | Inventory | Existing models | Proposed study |
 | --- | --- | --- | --- |
 | St Sophia · Kostol sv. Žofie | [Church and adjoining estate](sophia/evidence.md) | [1955](sophia/versions/1955.md) · [2026](sophia/versions/2026.md) | [1910](sophia/versions/1910.md) |
 | Šerédy manor · Kaštieľ Šerédiovcov | [Manor and exhibition](manor/evidence.md) | [1955](manor/versions/1955.md) · [2026](manor/versions/2026.md) | — |
+| St Margaret · Kostol sv. Margity Antiochijskej | [Parish church](margaret/evidence.md) | [2026](margaret/versions/2026.md) | — |
+| St Anne · Kaplnka sv. Anny | [Chapel](chapel/evidence.md) | [2026](chapel/versions/2026.md) | — |
 
 The 1955 village and 2026 models share [construction code](../../packages/world/heritage.js). The [camera register](../../assets/scenes/landmark-views.json) describes the isolated 2026 models. An earlier photograph fitted to one of those buildings still needs a new check against the historical state. See [the period choices](../../research/methods/periods.md) and [the camera guide](../photo-lab.md).
 
 See the [2026 surface review](surface-review.md) for the material trials and the per-camera findings under [St Sophia](sophia/versions/2026.md#review) and [Šerédy manor](manor/versions/2026.md#review).
+
+For St Margaret and St Anne, compare the [aerial roof checks](parish-survey.md) with the [street elevations](../photo-lab.md#how-close-is-the-fit). The two checks measure different features.
 
 ## Before editing a model
 

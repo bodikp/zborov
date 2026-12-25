@@ -2,8 +2,8 @@
 export const subjects = {
   sophia: { building:'50952090', camera:'R38', name:'St Sophia' },
   manor: { building:'50952056', camera:'S21', name:'Šerédy manor' },
-  margaret: { building:'51103422', name:'St Margaret' },
-  chapel: { building:'51103425', name:'St Anne' },
+  margaret: { building:'51103422', camera:'M02', name:'St Margaret' },
+  chapel: { building:'51103425', camera:'LM-158', name:'St Anne' },
 };
 export const normalize = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   .replace(/[–—]/g, '-').replace(/\./g, '').trim();

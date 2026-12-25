@@ -8,7 +8,7 @@ import {painter,tint} from './villageCraft.js'
 const {PI,cos,sin}=Math,half=PI/2
 const ivory=0xf5f1e6, reveal=0x978772, trim=0x75684c, ink=0x271c18, lead=0x454844
 
-function panel(brush,x,z,a=0){
+export function panel(brush,x,z,a=0){
  const {Q}=brush.turned(x,z,a)
  function patch(c,u,y,w,h,v,m='plain',shade=1){
   let l=u-w/2,r=u+w/2,b=y-h/2,t=y+h/2
@@ -382,23 +382,47 @@ function memorial({patch,arc,strip}){
  }
 }
 
-// Painter's texture gains assume the studio albedo maps are installed.
-// Neutralise those gains for the map-free WebGL and mesh-export paths.
-function surface(mesh,[u,v,h,a],church){
+// Undo the coarse village texture gain before applying metric surface maps.
+// This also gives the offline light baker the untextured pigment.
+export function pigment(mesh){
  const key=mesh.name.split(' · ').pop(),mat=mesh.material
- if(mat.map)return
  const gain={wall:3.35,metal:2.05,stone:1.62,oak:1.65,wood:1.25,tile:1.33}[key]??1
  mat.color.setScalar(1/gain)
+ if(mat.map&&['wall','metal'].includes(key)){
+  mat.onBeforeCompile=()=>{}
+  mat.customProgramCacheKey=()=>'architectural-'+key
+ }
+}
+function surface(mesh,[u,v,h,a],church){
+ pigment(mesh)
+ const key=mesh.name.split(' · ').pop(),mat=mesh.material
+ const roles=!!mesh.geometry.attributes.surfaceRole
  if(!['wall','tile','metal','oak','stone','marble'].includes(key))return
  const [X,Z]=at(u,v),ca=cos(a+angle)*Math.sqrt(k),sa=sin(a+angle)*Math.sqrt(k)
- const decl='varying vec3 finishAt; varying vec2 finishUV;\n'
- mat.customProgramCacheKey=()=>'landmark-26-'+key+'-'+h
+ const decl=(roles?'varying float role; ':'')+'varying vec3 finishAt; varying vec2 finishUV;\n'
+ mat.customProgramCacheKey=()=>'landmark-26-'+key+'-'+h+'-'+roles
  mat.onBeforeCompile=shader=>{
-  shader.vertexShader=decl+shader.vertexShader.replace('#include <begin_vertex>',`
+  shader.vertexShader=(roles?'attribute float surfaceRole; ':'')+decl+shader.vertexShader.replace('#include <begin_vertex>',`
    #include <begin_vertex>
+   ${roles?'role=surfaceRole;':''}
    finishAt=position-vec3(${X},${h},${Z});
    finishAt.xz=mat2(${ca},${sa},${-sa},${ca})*finishAt.xz;
    finishUV=uv;`)
+  if(key==='marble'&&church||key==='metal'||key==='tile'){
+   shader.fragmentShader=`
+    float finishHash(vec2 p){
+     vec3 a=fract(p.xyx*vec3(.1031,.1030,.0973));
+     a+=dot(a,a.yzx+33.33);
+     return fract((a.x+a.y)*a.z);
+    }
+    float finishCloud(vec2 p){
+     vec2 i=floor(p),f=fract(p);
+     f=f*f*(3.-2.*f);
+     return mix(mix(finishHash(i),finishHash(i+vec2(1.,0.)),f.x),
+                mix(finishHash(i+vec2(0.,1.)),finishHash(i+vec2(1.)),f.x),f.y)-.5;
+    }
+   `+shader.fragmentShader
+  }
   const pattern={
    marble:!church&&mat.map?'diffuseColor.rgb*=.96+.08*grain;':!church?`
     // Irregular stone flags in the entrance hall. Distances to the nearest
@@ -417,28 +441,42 @@ function surface(mesh,[u,v,h,a],church){
     float fw=length(fwidth(stone));
     float joint=1.-smoothstep(.0,.048+fw*.55,dist.y-dist.x);
     diffuseColor.rgb*=.87+.24*tint+.24*grain+.37*joint*(1.-smoothstep(.16,.84,fw));`:`
-    vec2 b=mat2(.7071,-.7071,.7071,.7071)*finishAt.xz*9.;
-    float footprint=length(fwidth(b));
-    if(abs(finishAt.y-.104)<.001||abs(finishAt.y-.226)<.001){
-     // Four-to-one parquet blocks. The long direction changes every four diagonals.
-     float across=step(4.,mod(floor(b.x)+floor(b.y),8.));
-     b=mix(b,b.yx,across);
-     vec2 block=vec2((b.x+floor(b.y)-4.*across)*.25,b.y);
-     float tint=fract(sin(dot(floor(block),vec2(31.32,7.81)))*7693.);
-     vec2 edge=(.5-abs(fract(block)-.5))*vec2(4.,1.);
-     float joint=1.-smoothstep(.0,.026+footprint*.42,min(edge.x,edge.y));
-     float detail=(.19*(tint-.5)-.32*joint+.08*grain)*(1.-smoothstep(.24,1.15,footprint));
-     diffuseColor.rgb*=vec3(.95,.96,.96)*(.98+detail);
-    }else if(abs(finishAt.y-5.72)<.001){
+    // Floor, plastered gallery and stone share one batch in the village atlas.
+    if(${roles?'role==1.':'false'}){
+     vec2 p=mat2(.707107,-.707107,.707107,.707107)*finishAt.xz*6.65;
+     float body=finishCloud(p*.72),fleck=finishCloud(p*4.);
+     float grit=finishCloud(p*12.);
+     p+=.014*vec2(fleck,body)+.006*grit;
+     float q=mod(floor(p.x)-floor(p.y),4.);
+     vec2 local=fract(p)+vec2(q==1.?1.:0.,q==2.?1.:0.);
+     vec2 size=q>1.?vec2(1.,2.):vec2(2.,1.);
+     vec2 d=min(local,size-local);
+     float fw=max(.001,length(fwidth(p))*.44);
+     float h=finishHash(floor(p-local+.5))-.5;
+     float gap=clamp(.010+.021*fleck+.009*grit,.003,.024);
+     float edge=min(d.x,d.y);
+     float joint=(1.-smoothstep(.0,gap+fw,edge))*(2.*gap)/(2.*gap+fw);
+     float bevel=(1.-smoothstep(.006,.043+fw,edge))*max(.0,.5+fleck);
+     float level=1.-smoothstep(.17,.97,fw);
+     diffuseColor.rgb*=vec3(1.19,1.13,1.08)*(1.+(.19*h-.94*joint-.18*bevel+.095*grain+
+      .175*body+.088*fleck+.064*grit)*level);
+    }else if(${roles?'role==2.':'false'}){
      diffuseColor.rgb*=vec3(1.5,1.54,1.56)*(.92+.08*cos((finishAt.z-1.02)*1.3));
     }else{
-     float vein=sin(dot(finishAt,vec3(13.,-19.,7.))+2.*cos(finishAt.y*17.+finishAt.z*8.));
-     diffuseColor.rgb*=vec3(.94,.97,1.12)*(.88+.12*vein+.16*grain);
+     vec2 uv=vec2(finishAt.x+finishAt.z,finishAt.y);
+     float chip=finishCloud(uv*61.);
+     vec2 stratum=vec2(uv.x+.82*uv.y,uv.y-uv.x*.85);
+     float drift=finishCloud(uv*2.2)+.26*finishCloud(uv*9.)+.086*finishCloud(uv*22.)+.027*chip;
+     stratum.y+=drift*.26;
+     float vein=finishCloud(stratum*vec2(1.64,6.3));
+     float fine=finishCloud(stratum*vec2(8.,34.));
+     float hair=1.-smoothstep(.0,.036+fwidth(vein),abs(vein-.04+.081*fine));
+     diffuseColor.rgb*=vec3(1.18,1.46,1.95)*(1.06+1.16*vein+.41*fine+.26*hair+.26*drift+.27*chip+.17*grain);
     }`,
    wall:`
     float base=1.-smoothstep(.25,1.52,finishAt.y+.1*grain);
     float eave=smoothstep(${church?'10.54,11.31':'8.8,9.44'},finishAt.y)*(1.-step(${church?'11.32':'9.45'},finishAt.y));
-    diffuseColor.rgb*=1.-.19*base-.15*eave+.053*grain;`,
+    diffuseColor.rgb*=1.-.08*base-.08*eave+.017*grain;`,
    tile:`
     #ifndef USE_MAP
     vec2 st=vec2(finishUV.x*15.,finishAt.y*4.8);
@@ -453,9 +491,13 @@ function surface(mesh,[u,v,h,a],church){
     // over its projected width keeps it stable at oblique angles.
     float rows=finishUV.y*8.;
     float footprint=max(fwidth(rows),.001);
-    float ridge=(1.-smoothstep(.014,.063+footprint*.52,abs(fract(rows+.5)-.5)))
-      *(1.-smoothstep(.25,.81,footprint));
-    diffuseColor.rgb*=.94-.41*ridge+.04*grain;
+    // Integrate the overlap over one pixel so that the courses fade at a distance.
+    vec2 rowBox=rows+vec2(-.5,.5)*footprint+.067;
+    vec2 band=floor(rowBox)*.134+min(fract(rowBox),vec2(.134));
+    float ridge=(band.y-band.x)/footprint;
+    float column=floor(finishUV.x*6.+.5*mod(floor(rows),2.));
+    float tileTint=finishHash(vec2(column,floor(rows)))-.5;
+    diffuseColor.rgb*=vec3(.93,.81,.74)*(.99-.73*ridge+.17*tileTint*(1.-smoothstep(.2,.85,footprint))+.04*grain);
     #endif
     ${church?`
     // Three roof lights on the long pitch in R38.
@@ -467,7 +509,13 @@ function surface(mesh,[u,v,h,a],church){
     }`:''}`,
    metal:mat.map?`
     float patina=sin(2.8*finishAt.x+sin(5.*finishAt.z))+cos(3.7*finishAt.y+finishAt.z);
-    diffuseColor.rgb*=1.+.085*patina+.06*grain;`:`
+    diffuseColor.rgb*=1.+.085*patina+.06*grain;
+    if(${church?'finishAt.y>22.4':'false'}){
+      float spots=finishCloud(finishAt.xz*2.4)+.47*finishCloud(finishAt.xz*7.9);
+      float bloom=1.-smoothstep(22.7,26.7,finishAt.y+.42*patina+grain+2.9*spots);
+      diffuseColor.rgb*=1.+.58*spots;
+      diffuseColor.rgb*=mix(vec3(.32,.43,.66),vec3(.71,1.23,.60),bloom);
+    }`:`
     float line=abs(fract(finishUV.x*6.)-.5);
     diffuseColor.rgb*=.93+.11*grain-.25*(1.-smoothstep(.005,.05+fwidth(line),line));`,
    oak:mat.map?'diffuseColor.rgb*=.95+.08*grain;':'diffuseColor.rgb*=.86+.12*grain+.063*sin(finishUV.x*346.+grain);',
@@ -484,10 +532,31 @@ function surface(mesh,[u,v,h,a],church){
 
 // Optional reference state. Door panels span the portals only in the comparison
 // studio. Walk mode always retains its actual open doors and their collisions.
-export function closedDoors(frame,church){
+export function closedDoors(frame,index){
+ const church=index===1
  const group=new Group(),brush=painter({},group,[],'Door study')
  const [u,v,h,a]=frame
  brush.frame(u,v,a,h)
+ if(index>=2){
+  const small=index===3,r=small?.624:1.031,y=small?2.072:2.516,d=small?3.471:4.154
+  const {Q,patch}=panel(brush,0,d)
+  const col=small?0x311e16:0x6b3f22
+  patch(ink,0,y/2,2*r,y,.001)
+  for(let j=0;j<24;j++){
+   const p=k=>[r*sin((k/24-.5)*PI),y+r*cos((k/24-.5)*PI),.002]
+   Q('plain',col,p(j),p(j+1),[0,y,.002],[0,y,.002])
+  }
+  for(let i=0;i<14;i++)patch(col,0,(i+.5)*y/14,2*r-.049,y/14-.011,.008)
+  patch(ink,0,y*.64,r,1.061,.012)
+  patch(0x1b1a19,0,y*.64,r-.153,.927,.015)
+  for(const sign of [-1,1])for(let j=0;j<3;j++){
+   const dx=sign*(r-.092-j*.067),h=r*(.77-j*.218)
+   Q('plain',0x221918,[dx,y-.221,.016],[dx,y-.191,.016],[0,y+h+.029,.016],[0,y+h,.016])
+  }
+  patch(0x916e43,.42,y*.46,.031,.213,.02)
+  brush.finish()
+  return group
+ }
  const {patch,arc}=church?panel(brush,0,12.76):panel(brush,-10.99,5.23,-half)
  const base=church?.1:.36,top=church?3.23:2.55,c=church?0x39241e:0x5c241c
  for(const s of [-1,1]){

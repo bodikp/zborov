@@ -2,16 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from 'three';
 import {createCanvas,loadImage} from '@napi-rs/canvas';
-import {landmarks} from '../packages/world/heritage.js';
+import {landmarks,landmarkIds} from '../packages/world/heritage.js';
 import {charts,resolution} from '../assets/lighting/panels.js';
 import register from '../assets/lighting/register.js';
 import {metricUV,finishLibrary} from '../assets/materials/architecture.js';
 
-const groups=[new T.Group(),new T.Group()];
+const groups=landmarkIds.map(()=>new T.Group());
 landmarks({},groups,[],true,true);
 
 test('each isolated building matches its own Cycles receivers, colour, topology and atlas',async()=>{
-  for(const [i,id] of ['manor','sophia'].entries()){
+  for(const [i,id] of landmarkIds.entries()){
     const {signature,panels,height}=charts(groups[i]);
     assert.deepEqual(register[id],{signature,charts:panels.length,resolution},id+' needs npm run bake:landmarks');
     assert.ok(height<=resolution);
@@ -37,6 +37,16 @@ test('each isolated building matches its own Cycles receivers, colour, topology 
   }
 });
 
+test('St Sophia separates trim, paving and gallery without splitting a daylight chart',()=>{
+  const mesh=groups[1].children.find(m=>m.geometry.attributes.surfaceRole);
+  const {surfaceRole:role,position}=mesh.geometry.attributes;
+  assert.equal(role.count,position.count);
+  assert.deepEqual(new Set(role.array),new Set([0,1,2]));
+  for(let i=0;i<role.count;i+=4){
+    for(let j=1;j<4;j++)assert.equal(role.getX(i+j),role.getX(i));
+  }
+});
+
 test('the tile height follows the slope and does not include lateral hip taper',()=>{
   const geo=new T.BufferGeometry();
   geo.setAttribute('position',new T.Float32BufferAttribute([0,0,0, 6,0,0, 4,3,4, 2,3,4],3));
@@ -48,7 +58,7 @@ test('the tile height follows the slope and does not include lateral hip taper',
 
 test('physical surface maps keep survey paint, shader details and lighting coordinates',()=>{
   const kit=finishLibrary(true);
-  const roofs=groups.map(g=>g.children.find(m=>m.name.endsWith(' · tile')));
+  const roofs=groups.slice(0,2).map(g=>g.children.find(m=>m.name.endsWith(' · tile')));
   for(const m of roofs){
     const before=m.geometry.attributes.color,prior=m.material.onBeforeCompile;
     kit.apply(m,'clay');

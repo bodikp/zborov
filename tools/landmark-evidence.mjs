@@ -110,7 +110,7 @@ export function checkEvidence(write = false) {
   const views = new Map(registerLandmarks().map(v => [v.id, v]));
   const summary = [];
   const index = read('README.md');
-  for (const site of ['sophia', 'manor']) {
+  for (const site of ['sophia', 'manor', 'margaret', 'chapel']) {
     const path = site + '/evidence.md';
     const original = read(path);
     const {text, records} = inventory(original, site, sources, views, write);

@@ -1,7 +1,8 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {createCanvas} from '@napi-rs/canvas';
+import {landmarkIds} from '../packages/world/heritage.js';
 const index={};
-for(const id of ['manor','sophia']){
+for(const id of landmarkIds){
   const base='exports/landmarks/'+id;
   const {signature,resolution:n,boxes}=JSON.parse(await readFile(base+'.json'));
   const data=await readFile(base+'-'+signature+'.rgb');

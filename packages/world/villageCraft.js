@@ -25,14 +25,23 @@ export function painter(maps,group,bodies,tag){
   return [x0+a*x+b*z,y0+y+x*grade,z0-b*x+a*z]
  }
  function rect(x,y,z,w,h,d,a=0,solid=true){
-   if(!solid)return
+   if(!solid||archived)return
    const [X,Y,Z]=xyz(x,y,z)
    bodies.push({x:X,z:Z,y:Y-h/2,y2:Y+h/2,w:w*scale,d:d*scale,a:rot+a})
    return bodies[bodies.length-1]
  }
- let feature,zone=0
+ let feature,zone=0,archived=false
+ // Omitted ornament has no triangles, shadows, survey faces or collisions.
+ // Keep only its receiver slots in the old village daylight table.
+ function reserve(draw){
+  archived=true
+  draw()
+  archived=false
+ }
  function trace(id){feature=id}
  function quad(m,c,A,B,D,E,shade=1){
+  const finish=m==='pavers'?1:m==='gallery'?2:0
+  if(finish)m='marble'
   let b=g.get(m)
   if(!b)g.set(m,b={P:[],U:[],C:[],I:[]})
   const i=b.P.length/3
@@ -41,12 +50,14 @@ export function painter(maps,group,bodies,tag){
   let w=q.fromArray(B).distanceTo(p.fromArray(A))/freq
   let h=r.fromArray(E).distanceTo(p)/freq
   if(!w||!h)return
-  if(feature&&maps.recordFace)maps.recordFace(feature,m,A,B,D,E)
+  if(!archived&&feature&&maps.recordFace)maps.recordFace(feature,m,A,B,D,E)
+  if(finish)(b.surfaces??=[]).push([i,finish])
   if(zone)(b.zones??=[]).push(i,zone)
   let W=q.fromArray(D).distanceTo(r)/freq
   b.P.push(...A,...B,...D,...E);b.U.push(0,0,w,0,(w+W)*.5,h,(w-W)*.5,h)
   const s=typeof shade==='number'?[shade,shade,1,1]:shade
   for(const f of s)b.C.push(rgb[0]*f,rgb[1]*f,rgb[2]*f)
+  if(archived)return
   b.I.push(i,i+1,i+2)
   if(W>1e-5)b.I.push(i,i+2,i+3)
  }
@@ -86,6 +97,11 @@ export function painter(maps,group,bodies,tag){
   for(const [key,b]of g){
    const geo=new T.BufferGeometry()
    for(const [name,a,d]of [['position',b.P,3],['color',b.C,3],['uv',b.U,2]])geo.setAttribute(name,new T.Float32BufferAttribute(a,d))
+   if(b.surfaces){
+    const roles=new Uint8Array(b.P.length/3)
+    for(const [i,value] of b.surfaces)roles.fill(value,i,i+4)
+    geo.setAttribute('surfaceRole',new T.BufferAttribute(roles,1))
+   }
    geo.setIndex(b.I);geo.computeVertexNormals();geo.computeBoundingSphere()
    const mat=mats[key]??=new T.MeshStandardMaterial({map:maps[spec[key][0]]||null,vertexColors:true,roughness:key==='glass'?.27:key==='metal'?.63:.98,side:T.DoubleSide})
    mat.userData.village=true
@@ -166,5 +182,5 @@ export function painter(maps,group,bodies,tag){
   const ring=points.map(([u,v])=>{const [x,,z]=xyz(u,0,v);return [x,z]})
   bodies.push({ring,y:y0+y,y2:y0+y2})
  }
- return {frame,world,xyz,rect,quad,face,block,roof,turned,round,finish,prism,trace,zone:n=>zone=n}
+ return {reserve,frame,world,xyz,rect,quad,face,block,roof,turned,round,finish,prism,trace,zone:n=>zone=n}
 }

@@ -34,8 +34,8 @@ test('every landmark record is discoverable by id and carries its actual registr
   }
   assert.match(search('R37')[0].detail,/13 points/);
   assert.match(search('S22')[0].detail,/20 points/);
-  assert.equal(search('','cameras').length,66);
-  assert.equal(search('','unplaced').length,37);
+  assert.equal(search('','cameras').length,72);
+  assert.equal(search('','unplaced').length,43);
   assert.equal(search('oak','photos').length,0);
   assert.equal(search('oak','photos','trees').length,3);
   assert.equal(search('oak bark')[0].href,'#oak-medium/bark/compare');

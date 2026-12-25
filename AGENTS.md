@@ -2,7 +2,7 @@
 
 ## Landmark models
 
-For St Sophia and Šerédy manor, follow the [landmark evidence workflow](docs/landmarks/README.md). Before changing the model, open the landmark inventory and the specific period file. Inspect the selected sources for the feature, record any exclusions and identify a second view or say what evidence is missing. Camera fit alone cannot establish historical accuracy.
+For St Sophia, Šerédy manor, St Margaret and St Anne, follow the [landmark evidence workflow](docs/landmarks/README.md). Before changing the model, open the landmark inventory and the specific period file. Inspect the selected sources for the feature, record any exclusions and identify a second view or say what evidence is missing. Camera fit alone cannot establish historical accuracy.
 
 Update the affected period files in the same change as geometry, material, furnishing or placement edits. Cite source IDs, describe the decision and confidence, then record the comparison and remaining discrepancies. Mark unverified work explicitly. Run `npm run check:evidence`. Keep third-party media out of the repo.
 

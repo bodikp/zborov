@@ -4,7 +4,7 @@
 import {BufferAttribute,Vector3} from 'three';
 
 export const resolution=1280;
-export function charts(group,density=8){
+export function charts(group,density=group.userData.lightDensity??8){
   const panels=[],a=new Vector3(),b=new Vector3();
   let hash=2166136261;
   const mix=n=>{hash=Math.imul(hash^n,16777619)};

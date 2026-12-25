@@ -2,7 +2,8 @@
 // the offline comparison build. No reference photograph is baked into a map.
 import * as T from 'three';
 import {finishPanels} from '../../packages/world/studio/light.js';
-import {finishLibrary} from '../../assets/materials/architecture.js';
+import {landmarkIds} from '../../packages/world/heritage.js';
+import {finishLibrary,applyLandmarkFinish} from '../../assets/materials/architecture.js';
 import {charts,resolution} from '../../assets/lighting/panels.js';
 import register from '../../assets/lighting/register.js';
 
@@ -24,10 +25,10 @@ function bindLight(mesh,texture,room,index){
         vec3 encoded=texture2D(lightMap,vLightMapUv).rgb;
         vec3 daylight=4.*encoded*encoded;
         // Keep directional highlights live. Light transport is diffuse only.
-        vec3 outdoor=vec3(.065)+daylight*${index?'.915':'.638'};
+        vec3 outdoor=vec3(.065)+daylight*${['.638','.915','.66','.89'][index]};
         vec3 hall=vec3(.181,.147,.122)+daylight*vec3(1.04,.97,.94);
         reflectedLight.indirectDiffuse=material.diffuseColor*mix(outdoor,hall,inHall);
-        reflectedLight.directDiffuse*=.27;
+        reflectedLight.directDiffuse*=${index===2?'.56':'.27'};
       }`);
   };
   mat.needsUpdate=true;
@@ -62,16 +63,12 @@ export function finishes(cpu=false,redraw=()=>{}){
     source.dispose();
   });
   function apply(root,i){
-    const church=i===1,id=church?'sophia':'manor',entry=register[id];
+    const id=landmarkIds[i],entry=register[id];
     const {signature}=charts(root),meshes=[],receivers=[];
     root.traverse(mesh=>{
       if(!mesh.isMesh)return;
       const key=type(mesh),m=mesh.material;
-      const recipe={wall:church?'limewash':'skim',tile:'clay',metal:'standing',
-        stone:'ashlar',wood:'joinery',oak:'joinery',marble:church?'joinery':'flags'}[key];
-      if(recipe)library.apply(mesh,recipe);
-      if(key==='wall'&&church)m.color.multiply(new T.Color(.985,1.025,1.113));
-      if(key==='tile')m.color.multiply(church?new T.Color(1.14,.88,.82):new T.Color(.93,.85,.86));
+      const recipe=applyLandmarkFinish(library,mesh,i);
       if(key==='glass'){
         // Physical reflections replace the flat survey gradient.
         m.onBeforeCompile=()=>{};
@@ -91,7 +88,7 @@ export function finishes(cpu=false,redraw=()=>{}){
       if(recipe)meshes.push(mesh);
     });
     if(!cpu)finishPanels(meshes,{});
-    if(signature!==entry.signature||entry.resolution!==resolution){
+    if(!entry||signature!==entry.signature||entry.resolution!==resolution){
       console.warn('Geometry changed. Live lighting retained for '+id);
       return;
     }

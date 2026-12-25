@@ -9,5 +9,15 @@ export default {
     "signature": "548d15d9",
     "resolution": 1280,
     "charts": 7665
+  },
+  "margaret": {
+    "signature": "295087d8",
+    "resolution": 1280,
+    "charts": 7042
+  },
+  "chapel": {
+    "signature": "b0b36e68",
+    "resolution": 1280,
+    "charts": 1713
   }
 };

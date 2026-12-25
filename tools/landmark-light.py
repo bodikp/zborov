@@ -41,7 +41,7 @@ def bake(job):
     # Ceiling and sconce positions are in each hall's interior frame.
     a, scale = job['angle'], job['scale']
     def lamp(x, y, z, watts, radius, color):
-        if not church:
+        if job['id'] == 'manor':
             x, z = -z, x+5.23
         lamp = add('Practical', bpy.data.lights.new('Light', 'POINT'))
         lamp.location = world([(x*cos(a)+z*sin(a))/scale, y, (z*cos(a)-x*sin(a))/scale])
@@ -54,10 +54,17 @@ def bake(job):
             for z in (5.85, 1.02, -3.81):
                 lamp(3.12*sign, 4.34, z, 21, .27, (1, .64, .29))
             lamp(1.9*sign, 7.4, -12.3, 110, 1.1, (.5, .75, 1))
-        else:
+        elif job['id'] == 'manor':
             lamp(sign*1.83, 3.45, 4.75, 132, .54, (1, .69, .35))
-    if not church:
+    if job['id'] == 'manor':
         lamp(0, 2.12, 8.14, 72, .91, (.71, .79, 1))
+
+    elif job['id'] == 'margaret':
+        for z in (-9.5, -15):
+            lamp(0, 5.4, z, 150, .85, (1, .73, .43))
+    elif job['id'] == 'chapel':
+        for side in (-1, 1):
+            lamp(2.78*side, 3.23, 0, 21, .44, (.79, .89, 1))
 
     positions, coords = [], []
     for part in job['meshes']:
@@ -142,5 +149,5 @@ def bake(job):
     rows.tofile(out)
 
 
-for name in sys.argv[sys.argv.index('--')+1:] or ['manor', 'sophia']:
+for name in sys.argv[sys.argv.index('--')+1:] or ['manor', 'sophia', 'margaret', 'chapel']:
     bake(json.loads((root/'exports/landmarks'/(name+'.json')).read_text()))

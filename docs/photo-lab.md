@@ -10,23 +10,27 @@ For a portable copy, run `npm run build:photo-lab`. Open `exports/photo-lab.html
 
 ## Check the surfaces and lighting
 
+- Compare [the church portal](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#M02) with [the north return](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#M03). In [M01](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#M01) check where the chapel obscures the tower. The blue sky and sun direction are estimates.
+- At St Anne, compare the [street fanlight](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-158), [east slab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-159) and [side lunette](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-ANNE-08). These 2012 photographs show a different paint scheme from the cream frieze and ochre trim in the municipal views.
 - Open [St Sophia from the road](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R38) and [the manor from the other side](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#S22). **Grounds** hides the approximate planting, lamps and low wall so you can see the whole façade. These objects are excluded from picking and the survey. Their positions and the weather are estimates.
 - Check [the nave](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R50) and [the manor stairs](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#S23). Toggle **Cycles lighting** with the camera held still. A precomputed diffuse map accounts for window light, warm fittings, surface colour bounce and occlusion. The moving camera still sees real geometry. The bake uses open portals. Changing the door panels leaves the diffuse light fixed.
 - **Wipe** compares the model with the source. Check the roof breaks at full size and the window returns at an oblique angle. The photographs show different dates and exposures. The plaster, roof coverings and hall depths are visual interpretations.
 
-The two isolated assets and Photo Lab use the same detail meshes and [metric material recipes](../assets/materials/architecture.js). These use the [Materials catalogue](https://zborov-lab.bodikp.chatgpt.site/materials.html), the studio edge shader and the [G8 sky source](g8.md). The surveyed village retains its own scene budgets, walkable collisions and daylight charts. Its [Cycles comparison](https://zborov-lab.bodikp.chatgpt.site/validation.html#sophia) is a separate camera.
+All four isolated assets and Photo Lab use the same detail meshes and [metric material recipes](../assets/materials/architecture.js). These use the [Materials catalogue](https://zborov-lab.bodikp.chatgpt.site/materials.html), the studio edge shader and the [G8 sky source](g8.md). The 2026 village shares these surface recipes and the parish exteriors. Its original 65,416 daylight charts remain assigned to the corresponding panels. New relief receives live lighting. The portals remain open for walking. Its [Cycles comparison](https://zborov-lab.bodikp.chatgpt.site/validation.html#sophia) is a separate camera.
 
-Run `npm run bake:landmarks` with Blender 4.3.2 to regenerate both 1280 × 1280 light maps and the register in `assets/lighting/`. The default bake uses 64 samples and four diffuse bounces. Geometry, colour, indices and atlas placement determine the signature. A mismatch falls back to live lights. Rebuild after editing lights even when geometry stays fixed. Run `node --test tests/landmark-light.test.js tests/landmarks.test.js` and inspect the four views before releasing.
+Run `npm run bake:landmarks` with Blender 4.3.2 to regenerate all four 1280 × 1280 light maps and the register in `assets/lighting/`. The default bake uses 64 samples and four diffuse bounces. Geometry, colour, indices and atlas placement determine the signature. A mismatch falls back to live lights. Rebuild after editing lights even when geometry stays fixed. Run `node --test tests/landmark-light.test.js tests/landmarks.test.js` and inspect the registered views before releasing.
 
 ## Coverage
 
-The [catalogue](landmarks-2026.md) contains 114 entries across the landmarks. This viewer covers the 103 associated with these two sites. They include alternate crops, construction photos, postcards, artwork and views of the former Rákóczi estate.
+The [catalogue](landmarks-2026.md) contains 115 entries across the four landmarks. All 115 can be opened here, with 72 saved viewpoints. They include alternate crops, construction photos, postcards, artwork and views of the former Rákóczi estate.
 
 | Site | Records | Fitted | Estimated | Unplaced | Matched points |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | St Sophia and estate context | 69 | 21 | 26 | 22 | 303 |
 | Šerédy manor | 34 | 9 | 10 | 15 | 160 |
-| Total | 103 | 30 | 36 | 37 | 463 |
+| St Margaret | 7 | 3 | 0 | 4 | 67 |
+| St Anne | 5 | 3 | 0 | 2 | 42 |
+| Total | 115 | 36 | 36 | 43 | 572 |
 
 - **Fitted** means the camera has measured correspondences between features in the photograph and points in the model. R46–R59 cover the restored hall.
 - **Estimated** places the camera from the visible façades, room layout and framing. Check the bearing and lens before tracing details.
@@ -34,7 +38,7 @@ The [catalogue](landmarks-2026.md) contains 114 entries across the landmarks. Th
 
 These are reconstructed viewpoints in the village survey grid. The historical photographers’ exact positions and lens settings remain unknown. A long lens from further away can give nearly the same image as a shorter lens from closer to a wall.
 
-There are 96 direct image links. K13, K19, K22 and K25 use embedded images on postcard pages. A39, A80 and A88 point to pages in *Monument revue* 1/2014. The archive PDF was unavailable during review. Use **Original source** and **Load local photo** for these seven records or if a host blocks a request. Keep the caption and borders when reusing an existing fit. A different aspect ratio clears the active points. Check crops with the same proportions manually. No third-party photograph is distributed with the viewer.
+There are 102 direct image links. K13, K19, K22 and K25 use embedded images on postcard pages. LM-153–155 and LM-157 are gallery pages. A39, A80, A86, A88 and A90 point to pages in *Monument revue* 1/2014. The archive PDF was unavailable during review. Use **Original source** and **Load local photo** for these thirteen records or if a host blocks a request. Keep the caption and borders when reusing an existing fit. A different aspect ratio clears the active points. Check crops with the same proportions manually. No third-party photograph is distributed with the viewer.
 
 ## Match a photograph
 
@@ -50,6 +54,12 @@ The readout averages the straight-line distance between each measured pixel and 
 
 | View | Features to inspect | Mean error by width |
 | --- | --- | ---: |
+| M02 | Entrance front, pointed lights and clock · 20 points | 1.14% |
+| LM-158 | Street door, fanlight and lantern · 14 points | 1.20% |
+| M03 | Tower corner, courses and spire · 21 points | 1.28% |
+| LM-ANNE-08 | Side lunette, eaves and cap · 14 points | 1.31% |
+| LM-159 | East slab and split pediment · 14 points | 1.84% |
+| M01 | Church and foreground chapel together · 26 points | 2.29% |
 | R38 | Tower eaves, left wall and roofline | 0.93% |
 | S21 | Tower, projecting entrance and gallery | 1.24% |
 | S22 | Rear windows, chimney and roof breaks | 1.47% |
@@ -62,7 +72,7 @@ The readout averages the straight-line distance between each measured pixel and 
 
 R59 has the largest mean discrepancy, particularly at the seats and pier mouldings. In R54 the pier sits too close to the memorial in projection. In S23 check the depth of the entrance and the height of the landing against the door on the right. The model simplifies the exhibits and stair railings.
 
-For exterior measurements, switch off **Grounds** to hide the estimated trees and street furniture. Neighbouring buildings, people, scaffolding and lost structures are absent from these isolated views. Use the village link to inspect the wider setting.
+In the parish studies **Grounds** shows the neighbouring building at its survey position. It starts on for M01 and off for the five other fitted parish views. At St Sophia and the manor, switch it off to hide the approximate trees and street furniture. People, scaffolding and lost structures are absent from the isolated views. Use the village link to inspect the wider setting.
 
 ## Keep and transfer edits
 
@@ -72,7 +82,7 @@ For exterior measurements, switch off **Grounds** to hide the estimated trees an
 
 ## Maintain the register
 
-[landmark-register.mjs](../tools/landmark-register.mjs) joins the St Sophia and Šerédy tables in the catalogue to [landmark-views.json](../assets/scenes/landmark-views.json) by ID. Keep one row per record. Use a null pose for unplaced records. To promote an edited placement, copy its pose, aspect, width and points into the matching entry. Omit points for estimates. Keep the source date and credit in the catalogue.
+[landmark-register.mjs](../tools/landmark-register.mjs) joins the four building tables in the catalogue to [landmark-views.json](../assets/scenes/landmark-views.json) by ID. Keep one row per record. Use a null pose for unplaced records. To promote an edited placement, copy its pose, aspect, width and points into the matching entry. Omit points for estimates. Keep the source date and credit in the catalogue.
 
 - Pose order is `[x, height, z, yaw, pitch, verticalFov, shift, roll]`. Horizontal position uses the building's local survey frame. Zero yaw looks toward negative Z and positive yaw turns toward positive X. Positive pitch looks up. Angles are degrees and shift is a fraction of image height.
 - Each control point is `[x, y, z, photoX, photoY]`. Image coordinates start at the top left at the registered width, with height equal to width divided by aspect. Use the full image bounds.

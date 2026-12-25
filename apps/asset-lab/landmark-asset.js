@@ -1,19 +1,19 @@
 // The specimen and Photo Lab use the same surveyed meshes, down to the doors.
 import * as T from 'three';
-import {landmarks,frames} from '../../packages/world/heritage.js';
+import {landmarks,frames,landmarkIds} from '../../packages/world/heritage.js';
 import {closedDoors} from '../../packages/world/landmarkFinish.js';
 import {fitDistance} from '../../assets/household/display.js';
 import {finishes} from './landmark-materials.js';
 
 export function landmarkAsset({entry,scene,camera,nav,renderer,notify}) {
-  const index=['manor','sophia','margaret','chapel'].indexOf(entry.id);
+  const index=landmarkIds.indexOf(entry.id);
   if(index<0)throw Error('Unknown building '+entry.id);
   const groups=Array.from({length:index<2?2:4},()=>new T.Group());
   landmarks({},groups,[],true,true);
   const root=groups[index];
-  const materials=index<2&&renderer&&typeof window!=='undefined'?finishes(renderer.cpu,notify):null;
+  const materials=renderer&&typeof window!=='undefined'?finishes(renderer.cpu,notify):null;
   materials?.apply(root,index);
-  if(index<2)root.add(closedDoors(frames[index],index===1));
+  root.add(closedDoors(frames[index],index));
   const bounds=new T.Box3().setFromObject(root), center=bounds.getCenter(new T.Vector3());
   root.position.set(-center.x,-bounds.min.y,-center.z);
   bounds.translate(root.position);

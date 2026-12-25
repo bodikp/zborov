@@ -1,5 +1,6 @@
 import {streetLayer} from './streetLayer.js'
 import {forecourts} from './precincts.js'
+import {finishLibrary,applyLandmarkFinish} from '../../assets/materials/architecture.js'
 import {illuminate,finishPanels} from './studio/light.js'
 import {sectors} from './sector.js'
 import {extras,understory,sophiaYard,streetGable} from './studio/add.js'
@@ -268,10 +269,20 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
   // Use the rendered roof surfaces for flight, including the unusual spires.
   for(let g of [local,...layer])for(let child of g.children)
     if(/ · (ceramic|tile|slate|metal)$/.test(child.name)||child.name.startsWith('Crossings'))roofs.push(child)
+  for(const detail of layer[2].children)if(detail.isGroup)for(const child of detail.children)
+    if(child.name.endsWith(' · metal'))roofs.push(child)
   let street
   if(now&&typeof window!=='undefined'&&!maps.surveyOnly){
    const meshes=[local,...layer].flatMap(g=>g.children.filter(o=>o.isMesh))
-   finishPanels(meshes,maps);illuminate(meshes,refresh)
+   const finishes=finishLibrary(),details=[]
+   layer.forEach((group,i)=>group.traverse(mesh=>{
+    if(!mesh.isMesh)return
+    applyLandmarkFinish(finishes,mesh,i)
+    if(mesh.parent!==group)details.push(mesh)
+   }))
+   // Relief added after the village bake receives dynamic light. Keep its
+   // panels out of the original chart stream, including on the archive build.
+   finishPanels([...meshes,...details],maps);illuminate(meshes,refresh)
    for(let o of meshes)sectors(o,false,235)
    if(!maps.study)street=streetLayer(local,meshes,gardens,treeData,refresh)
   }

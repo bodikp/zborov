@@ -2,9 +2,17 @@
 
 [St Sophia comparisons](sophia/versions/2026.md#review) · [Šerédy manor comparisons](manor/versions/2026.md#review) · [Material catalogue](../../assets/materials/catalog.js)
 
-**Build two reusable finishes first.** St Sophia needs warm interior paving and veined grey architectural trim. Adapt the existing plaster, clay tile, standing seam and flagstone recipes for both buildings. The manor’s largest exterior differences come from its roof profile, dormers, wall returns and window depth.
+## Original assessment
 
-This is a visual review of [07682ce](https://github.com/bodikp/zborov/commit/07682ce), with a separate local material experiment. The production model, cameras, material library and lightmaps are unchanged. The target year describes the model. The [church](sophia/evidence.md) and [manor](manor/evidence.md) inventories give dates, credits and limits for individual sources.
+St Sophia needs warm interior paving and veined grey architectural trim. Adapt the existing plaster, clay tile, standing seam and flagstone recipes for both buildings. The manor’s largest exterior differences come from its roof profile, dormers, wall returns and window depth.
+
+## Production follow-up
+
+The shared 2026 material binding now uses separate mesh attributes for St Sophia’s warm pavers, light gallery and veined stone trim. It preserves the original quad order. The manor uses light-jointed flagstone, quieter plaster and filtered tile courses. Both the visitor build and the Lab apply the same [metric finishes](../../assets/materials/architecture.js). The parish pair uses the same plaster, stone, standing seam and joinery recipes. No photographed texture was copied. See the [church](margaret/versions/2026.md#review) and [chapel](chapel/versions/2026.md#review) checks.
+
+## Baseline and experiment
+
+The following observations describe [07682ce](https://github.com/bodikp/zborov/commit/07682ce), with a separate local material experiment. The experiment kept the production model, cameras, material library and lightmaps unchanged. The target year describes the model. The [church](sophia/evidence.md) and [manor](manor/evidence.md) inventories give dates, credits and limits for individual sources.
 
 ## Why the same finish looks wrong in several places
 
@@ -12,7 +20,7 @@ This is a visual review of [07682ce](https://github.com/bodikp/zborov/commit/076
 - The same binder gives standing seam to the entire `metal` group, including small fittings. A cap, gutter and door handle need different detail scales. The [metric UV code](../../assets/materials/architecture.js) restarts at each quad. Check the alignment of courses, seams and grain at every return.
 - Separate surfaces by component when generating the mesh. Give the floor, step edge, veined mouldings, gallery soffit and painted walls explicit assignments. Use the shared [colour, normal, occlusion and roughness maps](../../assets/materials/mesh.js). Track any change in quad ordering against the [daylight charts](../../assets/lighting/panels.js).
 
-## Two finishes to author
+## Two finishes in the original trial
 
 | Finish and evidence | Proposed recipe | Acceptance check |
 | --- | --- | --- |
@@ -45,5 +53,5 @@ Rendered eight views in a separate copy with the same registered poses, door sta
 
 1. Check the conflicting point projections in the two period files. Preserve the current baseline cameras. Record any corrected point separately with a reason and compare both projections.
 2. Build a single complete church bay, including the intersecting vault, window recess and pier profiles. Inspect it from R46, R48 and R56 before repeating it. Check the sanctuary returns from R53, R54 and R57. At the manor, solve the upper roof and return dormer in S21 and S22, using only the clear roof edges in S18–S20.
-3. Apply the two new finishes and the adapted recipes. Check scale under neutral light and at an oblique view. Obtain a measured close-up across several pavers, a pier corner in raking light, and both the manor roof return and threshold before claiming exact dimensions.
+3. Verify the released paving, trim and adapted recipes at full scale under neutral light and at an oblique view. Obtain a measured close-up across several pavers, a pier corner in raking light, and both the manor roof return and threshold before claiming exact dimensions.
 4. Regenerate the Cycles daylight maps after geometry changes. Verify the chart signature, then check diffuse bounce, contact at the floor and window brightness with the registered cameras. Keep directional highlights live and event lighting separate. Check both the isolated study and affected village versions before release.

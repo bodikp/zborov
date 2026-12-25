@@ -99,7 +99,7 @@ export function shell(P,i,study=false){
  P.frame(u,v,a,h)
  const {block:B,face:F,round:D,turned:rot}=P
  const white=0xfdf7e9,gold=0xc18b38,brass=0xd0ad69,ink=0x292324,oak=0x754128,iron=0x484644,warm=0xf4d29a
- function solid(x,z,w,d,lo,hi,c=white,m='wall'){B(m,c,x,(lo+hi)/2,z,w,hi-lo,d,0,true,.68)}
+ function solid(x,z,w,d,lo,hi,c=white,m='wall'){B(m,c,x,(lo+hi)/2,z,w,hi-lo,d,0,true,i>=2?.96:.68)}
  function crosswall(x,z,w,d,y,Y,opening,col=white){
   for(let s of [-1,1])solid(x+s*(w+opening)/4,z,(w-opening)/2,d,-.8,y,col)
   solid(x,z,w,d,y,Y,col)
@@ -233,7 +233,7 @@ export function shell(P,i,study=false){
     lightWindow(7.18*s,v,8.29,1.18,2.37,-s*half)
     for(let k=0;k<3;k++)frame(7.14*s,2.05,v-1.24+k*1.24,1.03,.72,-s*half,iron,k===2?0x665858:0x756041)
    }
-   B('marble',0xc1b7aa,5.6*s,5.83,-1.25,3.34,.22,16.32)
+   B('gallery',0xc1b7aa,5.6*s,5.83,-1.25,3.34,.22,16.32)
    lightWindow(s*2.09,-12.98,7.46,1.49,2.91,0)
    B('wall',white,s*6.41,5.03,-10,2.14,10,4.79)
    solid(6.22*s,-10.6,2.33,4.38,.08,8.6)
@@ -241,9 +241,9 @@ export function shell(P,i,study=false){
   }
   solid(0,-13.16,15.8,.48,-.75,11.32);crosswall(0,12.4,6.11,.59,3.26,11.32,2.03)
   gate(12.69,2.02,3.05)
-  B('marble',0xcd9669,0,.014,-2.9,15.6,.18,21.1)
-  B('marble',0xca9368,0,.014,10.09,5.88,.18,5.44)
-  B('marble',0xd5a573,0,.146,-11.09,11.31,.16,4.21)
+  B('pavers',0xcd9669,0,.014,-2.9,15.6,.18,21.1)
+  B('pavers',0xca9368,0,.014,10.09,5.88,.18,5.44)
+  B('pavers',0xd5a573,0,.146,-11.09,11.31,.16,4.21)
   vaulted(-12.9,7.45,3.7,8.72,2.36,4)
   for(let z of [-8.64,5.85])arch(0,z,7.65,7.12,2.85,11.26,.5)
   frame(0,5.94,-12.88,1.97,3.65,0,0xaa8a73,0xefe1cf)
@@ -262,7 +262,7 @@ export function shell(P,i,study=false){
  }else if(i===2){
   // Tower passage, nave and the two oblique sides of the sanctuary.
   for(let s of [-1,1]){
-   solid(3.74*s,0,1.02,8.5,-.96,10.72)
+   solid(3.74*s,0,1.02,8.5,-.96,10.845)
    solid(6.22*s,-13.73,.66,19.5,-.6,9.72)
    solid(4.84*s,-25,.65,8.55,-.5,9.41)
    solid(5.4*s,-23.13,2.12,.71,-.3,9.5)
@@ -284,9 +284,9 @@ export function shell(P,i,study=false){
    lightWindow(2.86*s,-28.84,5,1.09,4.86,0)
    B('wall',white,3.43*s,4.44,-27.26,4.11,9.3,.41,-s*.777,true)
   }
-  B('wall',white,0,18.42,0,8.5,15.16,8.5,0,true)
+  B('wall',white,0,18.413,0,8.501,15.18,8.501,0,true,.97)
   B('stone',0xb5a282,0,-.128,4.55,2.68,.21,.52)
-  crosswall(0,3.94,8.5,.62,3.58,10.82,2.07);gate(4.14,2.06,3.17)
+  crosswall(0,3.94,8.5,.62,3.58,10.82,2.07);gate(3.91,2.06,3.52)
   arch(0,3.97,2.51,2.07,1.08,4.09,.66,white,0xceb997)
   crosswall(0,-4.14,13.1,.58,5.77,9.74,6.33)
   arch(0,-4.1,3.82,6.29,1.97,6.03,.63)
@@ -309,11 +309,11 @@ export function shell(P,i,study=false){
    let t=j*PI/4,s=sin(t),c=cos(t)
    const {B}=rot(3.27*s,3.27*c,t)
    if(j===0){
-    crosswall(0,3.27,2.91,.46,2.97,5.33,1.58,0xf1d39c)
-    arch(0,3.28,2.28,1.58,.71,3.34,.47,0xf2d394,white)
-    gate(3.42,1.56,2.84)
+    crosswall(0,3.27,2.91,.46,2.694,5.33,1.24,0xf1e6c9)
+    arch(0,3.28,2.07,1.24,.62,3.067,.47,0xf1e6c9,white)
+    gate(3.23,1.23,2.68)
    }else{
-    B('wall',0xf5d699,0,2.32,0,2.94,6.05,.46)
+    B('wall',0xf1e6c9,0,2.32,0,2.94,6.05,.46,0,false,.94)
     P.rect(3.27*s,2.32,3.27*c,2.94,6.05,.46,t)
    }
    if(j%2===0&&j!==0&&j!==4)lightWindow(3.03*s,3.03*c,3.23,1.02,1.26,t+PI)

@@ -1,5 +1,11 @@
 import {k} from '../../packages/world/atlas.js';
-import {frames} from '../../packages/world/heritage.js';
+import {frames,landmarkIds} from '../../packages/world/heritage.js';
+
+export function siteIndex(site){
+  const index=landmarkIds.indexOf(site);
+  if(index<0)throw Error('Unknown landmark '+site);
+  return index;
+}
 
 const rad=Math.PI/180;
 const {cos,sin,tan,hypot}=Math;

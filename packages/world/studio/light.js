@@ -59,7 +59,7 @@ export function finishPanels(meshes,maps){
  for(let m of meshes){
   const type=m.name.split(' · ').pop(),mat=m.material
   const normal={wall:'plastern',metal:'plastern',ceramic:'carpentryTileN',tile:'carpentryTileN',stone:'normal'}[type]
-  if(normal&&maps[normal]){
+  if(normal&&maps[normal]&&!mat.normalMap){
    mat.normalMap=maps[normal]
    let f=type==='stone'?.51:type==='wall'?.12:type==='metal'?.047:.63
    mat.normalScale.set(f,f)

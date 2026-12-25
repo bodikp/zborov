@@ -1,8 +1,8 @@
 # Zborov · 2026 landmark references
 
-114 image records from the [village catalogue](https://github.com/bodikp/zborov/blob/main/research/village/images.md), [landmark sources](https://github.com/bodikp/zborov/tree/main/research/landmarks) and Rákóczi study. Includes related historical context. Several records may show the same photograph. Links retain the original credits. Confirm dates and reuse rights before making textures.
+115 image records from the [village catalogue](https://github.com/bodikp/zborov/blob/main/research/village/images.md), [landmark sources](https://github.com/bodikp/zborov/tree/main/research/landmarks) and Rákóczi study. Includes related historical context. Several records may show the same photograph. Links retain the original credits. Confirm dates and reuse rights before making textures.
 
-The [Photo Lab guide](photo-lab.md) covers the 103 records for St Sophia and Šerédy manor, including camera positions, directions and control points. The four village views in `assets/scenes/landmarks.js` use `packages/world/heritage.js` and `insideVillage.js`. The two restored buildings also use `landmarkFinish.js`. Makovica has a separate castle scene. The immersive atlas points to comparison 118 for Sophia, 93 for the manor and 117 for the parish and chapel together.
+The [Photo Lab guide](photo-lab.md) covers records for all four buildings, including camera positions, directions and control points. The four village views in `assets/scenes/landmarks.js` use `packages/world/heritage.js` and `insideVillage.js`. The two restored buildings also use `landmarkFinish.js`. Makovica has a separate castle scene. The immersive atlas points to comparison 118 for Sophia, 93 for the manor and 117 for the parish and chapel together.
 
 For each site capture a dated frontal view, both obliques, rear and a close view of the entrance, sill and wall base. Compare the same camera in overcast and grazing light. Check for floating trim, repeating stains and distant shimmer. Keep roof footprints, entrances and the 1955 model stable.
 
@@ -129,9 +129,9 @@ Check the roof breaks, tower window and gallery wing against [S21](http://127.0.
 
 ## St Margaret
 
-[Open in Lab](https://zborov-lab.bodikp.chatgpt.site/world/#margaret) · 7 records
+[Open in Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#M02) · 7 records
 
-Match the tower silhouette from M01–03 before detailing the belfry. Use LM-153–155 for interior scale and metalwork. A90 is a proposal.
+Check the belfry from M02 and M03. M01 includes the chapel in the foreground. See the [2026 evidence selection](landmarks/margaret/versions/2026.md). Use LM-153–155 for interior scale and metalwork. A90 is a proposal.
 
 | ID | Type | Date | Source | Credit and notes |
 | --- | --- | --- | --- | --- |
@@ -145,13 +145,14 @@ Match the tower silhouette from M01–03 before detailing the belfry. Use LM-153
 
 ## St Anne
 
-[Open in Lab](https://zborov-lab.bodikp.chatgpt.site/world/#chapel) · 4 records
+[Open in Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-158) · 5 records
 
-Compare the street and rear elevations in LM-158–159. Check the roof profile and lantern against the skyline from both directions. LM-157 covers the altar. A86 also shows St Margaret.
+Compare the street and rear elevations in LM-158–159 with the side lunette in LM-ANNE-08. See the [2026 evidence selection](landmarks/chapel/versions/2026.md). Check the roof profile and lantern against the skyline from both directions. LM-157 covers the altar. A86 also shows St Margaret.
 
 | ID | Type | Date | Source | Credit and notes |
 | --- | --- | --- | --- | --- |
 | LM-157 | image | 2012-08 | [Altar · 6](https://www.pamiatkynaslovensku.sk/zborov-kaplnka-sv-anny-6-foto-viliam-mazanec-8-2012) | pamiatkynaslovensku.sk |
-| LM-158 | image | 2012-08 | [Street elevation · 3](https://www.pamiatkynaslovensku.sk/zborov-kaplnka-sv-anny-3-foto-viliam-mazanec-8-2012) | pamiatkynaslovensku.sk |
-| LM-159 | image | 2012-08 | [Rear · 9](https://www.pamiatkynaslovensku.sk/zborov-kaplnka-sv-anny-9-foto-viliam-mazanec-8-2012) | pamiatkynaslovensku.sk |
+| LM-158 | image | 2012-08 | [Street elevation · 3](https://www.pamiatkynaslovensku.sk/zborov-kaplnka-sv-anny-3-foto-viliam-mazanec-8-2012) · [Image](https://www.pamiatkynaslovensku.sk/img.php?file=kostoly/1375004438.jpg&tit=) | pamiatkynaslovensku.sk |
+| LM-159 | image | 2012-08 | [Rear · 9](https://www.pamiatkynaslovensku.sk/zborov-kaplnka-sv-anny-9-foto-viliam-mazanec-8-2012) · [Image](https://www.pamiatkynaslovensku.sk/img.php?file=kostoly/1375004445.jpg&tit=) | pamiatkynaslovensku.sk |
 | A86 | image | Before loss of school in 1915 | [St. Margaret’s, St. Anne’s chapel and school](https://www.pamiatky.sk/fileadmin/documents/ARCHIV/Monument-1-2014.pdf#page=13) | Archív PÚ SR · Monument revue 1/2014, PDF p. 13 |
+| LM-ANNE-08 | image | 2012-08 | [Side lunette and lantern · 8](https://www.pamiatkynaslovensku.sk/zborov-kaplnka-sv-anny-8-foto-viliam-mazanec-8-2012) · [Image](https://www.pamiatkynaslovensku.sk/img.php?file=kostoly/1375004443.jpg&tit=) | Viliam Mazanec · pamiatkynaslovensku.sk |
