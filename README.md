@@ -29,7 +29,7 @@ Use [Zborov production](https://zborov-lab.bodikp.chatgpt.site/production.html#s
 
 ## Village and castle · Obec a hrad
 
-[2026 landmark image index and modelling notes](docs/landmarks-2026.md) · [Photo Lab guide and camera register](docs/photo-lab.md)
+[Landmark evidence and decisions by period](docs/landmarks/README.md) · [2026 landmark image index and modelling notes](docs/landmarks-2026.md) · [Photo Lab guide and camera register](docs/photo-lab.md)
 
 The [Zborov world](packages/world) and [Asset Lab](apps/asset-lab) share the [renderer](packages/renderer). Run `npm ci`, `npm run build` and `npm run serve`. Open **Map** for the 2026 plan. In **Scenes**, choose the 1955 village reconstruction or Makovica Castle in 1680 or 2026. The 1910 and 1950 farmsteads are illustrative compositions. **Open Zborov** goes to the separate visitor site.
 

@@ -31,10 +31,22 @@ For the Šerédy exhibition photographs see [S23–S33](../village/images.md#ser
 | --- | --- | --- | --- | --- |
 | LM-076 | article | — | [Šerédy manor](https://kamna.sk/vylet/presovsky-kraj/bardejov/kastiel-serediovcov/) | kamna.sk |
 | LM-117 | article | 2024 | [Makovica estate exhibition](https://www.zborov.sk/zivot-v-obci/aktuality-2/v-seredyho-kastieli-bola-otvorena-expozicia-dejiny-makovickeho-panstva-660sk.html) · [Exhibition photographs](https://www.zborov.sk/zivot-a-dianie/aktuality-2/v-seredyho-kastieli-bola-otvorena-expozicia-dejiny-makovickeho-panstva-660sk.html) | zborov.sk · Obec Zborov · photographs by Rastislav Juraši. |
+| LM-117-7859 | image | 2024-08-29 · event | [Tower and front elevation above the crowd](https://www.zborov.sk/evt_image.php?img=7859&v=1748031617) | Obec Zborov · Rastislav Juraši · LM-117 |
+| LM-117-7860 | image | 2024-08-29 · event | [Entrance paving and lawn junction](https://www.zborov.sk/evt_image.php?img=7860&v=1748031617) | Obec Zborov · Rastislav Juraši · LM-117 |
+| LM-117-7861 | image | 2024-08-29 · event | [Exhibition doorway and timber floor](https://www.zborov.sk/evt_image.php?img=7861&v=1748031617) | Obec Zborov · Rastislav Juraši · LM-117 |
+| LM-117-7862 | image | 2024-08-29 · event | [Long wall, track lights and end window](https://www.zborov.sk/evt_image.php?img=7862&v=1748031617) | Obec Zborov · Rastislav Juraši · LM-117 |
+| LM-117-7863 | image | 2024-08-29 · event | [Portrait wall and broad window recess](https://www.zborov.sk/evt_image.php?img=7863&v=1748031617) | Obec Zborov · Rastislav Juraši · LM-117 |
+| LM-117-7864 | image | 2024-08-29 · event | [End window, display case and ceiling tracks](https://www.zborov.sk/evt_image.php?img=7864&v=1748031617) | Obec Zborov · Rastislav Juraši · LM-117 |
+| LM-117-7865 | image | 2024-08-29 · event | [Tool display and tall glazed opening](https://www.zborov.sk/evt_image.php?img=7865&v=1748031617) | Obec Zborov · Rastislav Juraši · LM-117 |
+| LM-117-7866 | image | 2024-08-29 · event | [Vestibule arch looking back to the entrance](https://www.zborov.sk/evt_image.php?img=7866&v=1748031617) | Obec Zborov · Rastislav Juraši · LM-117 |
 | LM-139 | article | 2023 | [TASR, 26 August 2023](https://www.teraz.sk/import/kastiel-v-zborove-bude-sluzit-ako-m/737013-clanok.html) | teraz.sk |
 | LM-140 | article | 2023 | [Dromedár, 27 August 2023, Maroš Černý/TASR](https://dromedar.zoznam.sk/cl/1002005/2582811/V-Zborove-zrekonstruovali-Seredyho-kastiel--bude-sluzit-ako-muzeum-a-na-rozne-podujatia) | dromedar.zoznam.sk |
 | LM-141 | article | — | [Šerédy manor · municipal guide](https://www.zborov.sk/o-zborove/pamiatky-a-pamatihodnosti/seredyho-kastiel/) | zborov.sk · Seasonal information can change. |
-| LM-175 | article | — | [Ahoj TV · Šerédy manor restoration and approval](https://www.ahoj.tv/clanky/clanok/10191/seredyho-kastiel-v-zborove-zrekonstruovali-a-skolaudovali/) | ahoj.tv |
+| LM-175 | article | 2023-09-04 | [Ahoj TV · Šerédy manor restoration and approval](https://www.ahoj.tv/clanky/clanok/10191/seredyho-kastiel-v-zborove-zrekonstruovali-a-skolaudovali/) | ahoj.tv |
+| LM-175-52276 | image | 2023-09-04 · published | [Earlier appearance with intact roof](https://ahoj.tv/datap/obrazok/52276/kastiel-zborov-1.jpg) | AHOJ.TV · FB Zborov Online · LM-175 |
+| LM-175-52278 | image | 2023-09-04 · published | [Roofless ruin and wall returns](https://ahoj.tv/datap/obrazok/52278/kastiel-zborov-2.jpg) | AHOJ.TV · FB Zborov Online · LM-175 |
+| LM-175-52280 | image | 2023-09-04 · published | [Dormer and opening repairs](https://ahoj.tv/datap/obrazok/52280/kastiel-zborov-4.jpg) | AHOJ.TV · FB Zborov Online · LM-175 |
+| LM-175-52281 | image | 2023-09-04 · published | [Finished entrance, cornice and tower](https://ahoj.tv/datap/obrazok/52281/kastiel-zborov-6.jpg) | AHOJ.TV · FB Zborov Online · LM-175 |
 | LM-118 | article | — | [Szirmay manor](https://www.zborov.sk/o-zborove/pamiatky-a-pamatihodnosti/sirmajovsky-kastiel/) | zborov.sk |
 
 ## St. Sophia · Kostol sv. Žofie
@@ -44,9 +56,17 @@ For the Šerédy exhibition photographs see [S23–S33](../village/images.md#ser
 | LM-075 | article | — | [St. Sophia’s · Kostol sv. Žofie](https://www.oma.sk/w50952090?s=poi) | oma.sk |
 | LM-149 | article | — | [Rákóczi manor and St. Sophia’s · municipal guide](https://www.zborov.sk/o-zborove/pamiatky-a-pamatihodnosti/rakociho-kastiel-a-kostol-sv-zofie/) | zborov.sk · Seasonal information can change. |
 | LM-142 | image | — | [St. Sophia’s memorial surround, 54](https://www.zborov.sk/evt_image.php?img=8952&width=540&height=540&box=2&v=1779294358) | zborov.sk |
-| LM-143 | article | — | [Municipal event gallery, Spoločenstvo EKC Zborov and EKC.SK](https://www.zborov.sk/zivot-v-obci/aktuality-2/extremna-krizova-cesta-785sk.html) | zborov.sk |
+| LM-143 | article | 2026-03-27 | [Municipal event gallery, Spoločenstvo EKC Zborov and EKC.SK](https://www.zborov.sk/zivot-v-obci/aktuality-2/extremna-krizova-cesta-785sk.html) | zborov.sk |
+| LM-143-8730 | image | 2026-03-27 · event | [Sanctuary and memorial in red light](https://www.zborov.sk/evt_image.php?img=8730&v=1775646965) | Obec Zborov · Spoločenstvo EKC Zborov / EKC.SK · LM-143 |
+| LM-143-8732 | image | 2026-03-27 · event | [Twin towers and side elevation at dusk](https://www.zborov.sk/evt_image.php?img=8732&v=1775647425) | Obec Zborov · Spoločenstvo EKC Zborov / EKC.SK · LM-143 |
+| LM-143-8736 | image | 2026-03-27 · event | [Centre aisle, sanctuary painting and piers](https://www.zborov.sk/evt_image.php?img=8736&v=1775647426) | Obec Zborov · Spoločenstvo EKC Zborov / EKC.SK · LM-143 |
+| LM-143-8737 | image | 2026-03-27 · event | [Musicians beside the side aisle arches](https://www.zborov.sk/evt_image.php?img=8737&v=1775647426) | Obec Zborov · Spoločenstvo EKC Zborov / EKC.SK · LM-143 |
 | LM-144 | image | — | [St. Sophia’s reverse view](https://www.zborov.sk/evt_image.php?img=8742&v=1775647427) | zborov.sk |
 | LM-145 | article | 2023 | [AHOJ.TV, MH, 4 July 2023](https://www.ahoj.tv/clanky/clanok/9965/) | ahoj.tv |
+| LM-145-51425 | image | 2023-07-04 · published | [Concert from centre aisle](https://ahoj.tv/datap/obrazok/51425/zborov-koncert-1-.jpg) | AHOJ.TV · MH · LM-145 |
+| LM-145-51427 | image | 2023-07-04 · published | [Upper view towards the stage](https://ahoj.tv/datap/obrazok/51427/zborov-koncert-3-.jpg) | AHOJ.TV · MH · LM-145 |
+| LM-145-51428 | image | 2023-07-04 · published | [Stage under blue lighting](https://ahoj.tv/datap/obrazok/51428/zborov-koncert-4-.jpg) | AHOJ.TV · MH · LM-145 |
+| LM-176 | video | Undated | [V Zborove otvorili kultúrne leto klasikou a pantomímou](https://www.youtube.com/watch?v=LmlfzgmQKHM) | AHOJ.TV · Embedded in LM-145, published 4 July 2023. Filming date and time ranges need verification. |
 | LM-146 | article | 2022 | [TASR, 19 February 2022](https://www.teraz.sk/regiony/zborov-zrekonstruovany-kostol-sv-zo/613246-clanok.html) | teraz.sk |
 | LM-147 | article | 2022 | [Maroš Černý/TASR via Dromedár, 2 March 2022](https://dromedar.zoznam.sk/cl/1002005/2266049/V-Zborove-zrekonstruovali-kostol-sv--Zofie--Bude-sluzit-na-kulturne-ucely-i-sobase) | dromedar.zoznam.sk |
 | LM-148 | article | 2024 | [Štandard, Zuzana Bérešová, P. Glos, A. Liška, 30 March 2024](https://standard.sk/613326/vojnou-znicena-narodna-kulturna-pamiatka-v-zborove-presla-kompletnou-obnovou-nasli-aj-vyznamne-nalezy) | standard.sk |
