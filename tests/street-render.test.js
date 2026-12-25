@@ -9,6 +9,7 @@ import {selectFaces} from '../packages/world/streetLayer.js'
 import {pilot,extent,nearest,approach} from '../packages/world/streetRoute.js'
 import {houses} from '../packages/world/duklianska.js'
 import {station} from '../packages/world/roads.js'
+import {accessPlan,gates} from '../packages/world/streetAccess.js'
 function fixture(){
  const group=new T.Group(),p=painter({},group,[],'Farmsteads')
  p.world(0,0,0,0)
@@ -59,4 +60,49 @@ test('native meshlets and full reference share every panel and pinned boundary',
  const pipeline=new MeshletDrawingPipeline({dag:true})
  const dag=createMeshlets(m.geometry,null,{hierarchy:pipeline.dag})
  assert(dag.chunkCount>0&&dag.chunkArray.every(Number.isFinite))
+})
+
+test('each driveway and walk passes through its opening with clearance, including paired tracks',()=>{
+ const openings=new Map()
+ for(const {s,sections,gate,link} of accessPlan()){
+   if(link)continue
+   const [lo,hi,d]=gate,a=station(lo,d),b=station(hi,d)
+   const dx=b[0]-a[0],dz=b[1]-a[1],width=Math.hypot(dx,dz)
+   const points=openings.get(s)||[]
+   for(const [x,z] of sections[1]){
+     assert(Math.abs((x-a[0])*dz-(z-a[1])*dx)<1e-7)
+     const t=((x-a[0])*dx+(z-a[1])*dz)/width
+     assert(t>.1&&t<width-.1,'post at '+s)
+     points.push(t-width/2)
+   }
+   openings.set(s,points)
+   for(const p of sections[0])assert(Math.abs(nearest(...p).side-(d<0?-3.52:5.17))<.001)
+ }
+ assert.equal(openings.size,15)
+ for(const [s,values] of openings)assert(Math.abs(Math.min(...values)+Math.max(...values))<1e-7,'gate at '+s)
+})
+test('No. 28 has a continuous paved connection to both gates and the actual stair edge',()=>{
+ const plan=accessPlan()
+ const {sections:drive}=plan.find(r=>r.gate===gates.drive28&&!r.link)
+ const {sections:link}=plan.find(r=>r.gate===gates.drive28&&r.link)
+ const {sections:walk}=plan.find(r=>r.gate===gates.walk28)
+ assert.deepEqual(link,[[drive[3][1],drive[2][1]],[walk[3][0],walk[2][0]]])
+ const [,,x,z,,,a]=houses.find(q=>q[0]===28)
+ for(const [i,[u,v]] of walk.at(-1).entries()){
+   assert(Math.abs((u-x)*Math.cos(a)-(v-z)*Math.sin(a)-3.555)<1e-8)
+   assert(Math.abs((u-x)*Math.sin(a)+(v-z)*Math.cos(a)-(i?5.395:6.805))<1e-8)
+ }
+})
+test('the paving stays convex through bends and changes of width',()=>{
+ for(const {s,sections} of accessPlan()){
+   const sign=s>=507?1:-1
+   for(let j=1;j<sections.length;j++){
+     const loop=[...sections[j-1],...sections[j].toReversed()]
+     for(let i=0;i<4;i++){
+       const [[x,z],[u,v],[a,b]]=[0,1,2].map(k=>loop[(i+k)%4])
+       const cross=(u-x)*(b-v)-(v-z)*(a-u)
+       assert(sign*cross>.01,'fold at '+s)
+     }
+   }
+ }
 })

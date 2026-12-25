@@ -54,6 +54,15 @@ The repository builds the atlas and gallery scripts. Keep the data pack out of G
 and out of dist/. Keep the existing restricted audience for the immersive build.
 Do not run sync:world to deploy. It is only for maintaining legacy studio tools.
 
+For a visitor release, open the existing restricted Site source in a separate
+checkout. Its `src` and `dist/media` supply the archive inputs. Set
+`ZBOROV_ARCHIVE` to that checkout and `REVISION` to the shared GitHub commit
+when running `npm run build:zborov`. The archived build now checks the
+daylight charts against the staged village including the cemetery. Verify
+`archive: true` in `exports/site-zborov/revision.json` and compare the media
+inventory to the previous release before replacing the visitor Site's
+`dist`. Keep its other files and current audience. The Lab build is separate.
+
 For Lab releases restore the generated exports/cycles/plates and light caches or
 regenerate them per household.md. The packer validates recipes and signatures.
 Verify 90 plates and 30 light maps against the current release baseline.

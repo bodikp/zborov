@@ -23,6 +23,13 @@ houses.push(...upper)
 const way=q=>typeof q[1]==='string'?q[1]:'511033'+q[1]
 export const byId=new Map(houses.map(q=>[way(q),q]))
 export const footprint=q=>[way(q),...q.slice(2,7),q[7]+q[8]]
+// First tread centre, going, tread length, width and rise in the local
+// house frame. The garden paving uses the outside edge of the same flight.
+export const flights={
+ 27:{count:6,start:1.57,going:.33,length:.345,width:3.17,rise:.168},
+ 28:{count:8,start:1,going:.34,length:.35,width:1.41,rise:.174,z:6.1},
+ 29:{count:3,start:.23,going:.35,length:.36,width:1.72,rise:.18,x:-1.18}
+}
 export function renderHouse(P,q,base){
  let [n,,x,z,w,d,a,e,r,color,roof,b]=q
  P.frame(x,z,a)
@@ -126,7 +133,8 @@ export function renderHouse(P,q,base){
   add(-1,[-4.8,-.4,4.15],2.4)
   let E=end(1);pane(E,0,5.53,0,1.35,1.45);pane(E,-3.73,2.48,0,1.3,1.42)
   pane(E,.92,2.14,0,1.12,2.21,true)
-  for(let j=0;j<6;j++)E('wall',0x9a8b7b,0,.084*(6-j),1.57+j*.33,3.17,.168*(6-j),.345)
+  const f=flights[n]
+  for(let j=0;j<f.count;j++)E('wall',0x9a8b7b,0,f.rise*.5*(f.count-j),f.start+j*f.going,f.width,f.rise*(f.count-j),f.length)
   E('stone',0x998979,0,.52,.82,3.96,1.04,1.68)
   E('metal',metal,0,3.55,.85,4.52,.17,2.13)
   for(let s of [-1,1]){
@@ -155,8 +163,9 @@ export function renderHouse(P,q,base){
   pane(B,-.74,5.73,5.445,1.53,1.46)
   for(let u=-4.23;u<.39;u+=.36)B('plain',metal,u,5.14,6.9,.033,.94,.04)
   for(let y of [4.82,5.52])B('metal',metal,-2.03,y,6.91,4.64,.04,.043)
-  for(let i=0;i<8;i++)B('wall',0xbda58e,1+i*.34,.087*(8-i),6.1,.35,.174*(8-i),1.41)
-  for(let i=0;i<8;i++)B('metal',0x7e4735,1+i*.34,.174*(8-i)+.44,6.81,.037,.88,.04)
+  const f=flights[n]
+  for(let i=0;i<f.count;i++)B('wall',0xbda58e,f.start+i*f.going,f.rise*.5*(f.count-i),f.z,f.length,f.rise*(f.count-i),f.width)
+  for(let i=0;i<f.count;i++)B('metal',0x7e4735,f.start+i*f.going,f.rise*(f.count-i)+.44,6.81,.037,.88,.04)
   F('plain',0x73432f,[.82,2.28,6.8],[3.62,.85,6.8],[3.62,.91,6.8],[.82,2.34,6.8])
   const E=end(1);E('wall',red,0,3.26,.02,2.46,5.72,.08);pane(E,0,5.43,.068,1.17,1.19)
   for(let v of [-2.86,2.86])pane(E,v,2.71,0,1.18,1.53)
@@ -167,7 +176,8 @@ export function renderHouse(P,q,base){
   for(let i of [-4.91,-3.44,-2.09])pane(B,i,1.93,d/2+.936,1,1.51)
   pane(B,-.8,1.63,d/2,1.09,2.21,true)
   F('ceramic',roof,[-6.04,3.36,4.62],[-1.23,3.36,4.62],[-1.23,4.54,2.65],[-6.04,4.54,2.65])
-  for(let i=0;i<3;i++)B('wall',0xb79e87,-1.18,.09*(3-i),d/2+.23+i*.35,1.72,.18*(3-i),.36)
+  const f=flights[n]
+  for(let i=0;i<f.count;i++)B('wall',0xb79e87,f.x,f.rise*.5*(f.count-i),d/2+f.start+i*f.going,f.width,f.rise*(f.count-i),f.length)
   drip(w/2-.05,d/2+.14,e)
  }else if(n===30){
   add(1,[-1.14,2.66],2.04,1.47,1.58)

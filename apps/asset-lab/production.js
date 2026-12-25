@@ -1,6 +1,6 @@
 // Bundled from the visitor engine's staging tree, with repository data only.
 import {getViews,aimStreet,benchmark} from './streetTour.js';
-import {walkPose,reviewPose,panorama,nearest,extent,pilot} from './streetRoute.js';
+import {walkPose,reviewPose,panorama,nearest,extent,pilot,entrancePose} from './streetRoute.js';
 import {at} from './atlas.js';
 import {H} from './land.js';
 import {connectCamera,readCamera} from '../../assets/scenes/lab-camera.js';
@@ -114,6 +114,9 @@ async function startStreet(E){
   focus.onchange=()=>{
     if(!focus.value)return move();
     stopStreet();walking(false);
+    if(focus.value==='entry'){
+      station(231);aimStreet(E,entrancePose());$('panorama').hidden=true;return;
+    }
     const v=views.find(v=>v.id===+focus.value);
     station(nearest(v.x,v.z).s);aimStreet(E,panorama(v));
     $('panorama').hidden=false;$('panorama').href=v.url;
@@ -121,13 +124,13 @@ async function startStreet(E){
   function fill(id){
     options.scope=scope.value;
     [step.min,step.max]=extent[options.scope];
-    focus.replaceChildren(new Option('Free walk',''));
+    focus.replaceChildren(new Option('Free walk',''),new Option('No. 28 · Gates and steps','entry'));
     for(const v of views)if(options.scope==='street'||pilot(v.house))
       focus.add(new Option('SV-'+String(v.id).padStart(3,'0')+' · '+(v.house?'Duklianska '+v.house:'Approach'),v.id));
     focus.value=id;if(!focus.value)focus.value='27';
     focus.onchange();update();
   }
-  scope.onchange=()=>fill(+focus.value);
+  scope.onchange=()=>fill(focus.value);
   $('measure').onclick=async()=>{
     if(testing)return stopStreet();
     if(E.street.gpu?.preparing||E.street.options.mode==='meshlets'&&!E.street.gpu?.info?.clusters){
@@ -147,7 +150,7 @@ async function startStreet(E){
     $('streetReport').dataset.results=JSON.stringify(results);
   };
   options.enabled=params.get('street')!=='off';
-  fill(+params.get('sv')||27);
+  fill(params.get('view')==='entry'?'entry':+params.get('sv')||27);
 }
 window.addEventListener('lightframe',()=>{
   if(current?.id!=='duklianska'||!engine?.street)return;

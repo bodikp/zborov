@@ -1,4 +1,4 @@
-import {walkPose,panorama,extent} from './streetRoute.js'
+import {walkPose,panorama,extent,entrancePose} from './streetRoute.js'
 import {summarize} from '../../assets/scenes/g8-path.js'
 let pending
 export async function getViews(){
@@ -12,6 +12,7 @@ export function aimStreet(E,pose){
  E.direct(pose.eye,pose.target,pose.fov)
 }
 export async function arrival(E,id=27){
+ if(id==='entry')return aimStreet(E,entrancePose())
  const views=await getViews()
  const v=views.find(v=>v.id===id)||views.find(v=>v.id===27)
  if(E.street)aimStreet(E,panorama(v))

@@ -1,3 +1,4 @@
+import {accessZone,drives,upperGate} from './streetAccess.js'
 import {station} from './roads.js'
 import {hash} from './land.js'
 const {sin,cos,PI}=Math
@@ -99,11 +100,15 @@ export function verge(P,strip,fence,tree,surface){
   }
  }
  // Drives and walks cross the grass strip with lowered kerbs.
- for(let [s,end,depth,w]of [[481,481,24,4.42],[496,495,22,3.28],[507,507,30,3.24],[531,531,31,3.56],[543,543,35,2.2],[564,565,33,2.65],[576,576,36,4],[598,598,29,3.82],[609,609,31,2.72],[631,631,29,3.66],[643,643,30,3.71],[665,666,24,3.32]]){
+ path(481,5.18,481,24,4.42)
+ path(496,5.18,495,22,3.28)
+ P.zone(accessZone)
+ for(const [s,end,depth,w] of drives){
   if(s===543||s===564){
    for(let k of [-1,1])path(s+k*.78,5.18,end+k*.77,depth,.55,'plain',0xa3967f)
   }else path(s,5.18,end,depth,w)
  }
+ P.zone(100)
  for(let [s,u,d]of [[509.58,511.1,14.9],[530,528.4,14.95],[550,550,16.2],[557.5,558,15.91],[581,582,15.2],[592,592,15.5],[647,646.5,14.39],[661,662,14.28]])path(s,5.17,u,d,1.15)
  panel(484,505.25,9.47,0xcdaa79,1);panel(509,522.4,8.14,0xb99367,2);panel(645,658,8.36,0xa29f92,0)
  bed(484,503,7.26,3.7);bed(507,515,10.14,1.47);bed(644,650,11.1,2)
@@ -112,7 +117,7 @@ export function verge(P,strip,fence,tree,surface){
   fence(station(s,8.55),station(s,14.02),'wire',.98)
   fence(station(s,27.89),station(s,42),'wire',1.13)
  }
- for(let s of [507,531,543,564,576,598,609,631,643,665])rail(s-1.55,s+1.55,7.93,s===643?'iron':'wire',1.33,true)
+ for(const [s] of drives)rail(...upperGate(s),s===643?'iron':'wire',1.33,true)
  for(let s of [510,519,547,553,596,617,621,641,657,453,507.4]){
   let d=s===453||s===507.4?-7.8:7.9
   box(s,d,.11,1.1,.09,'plain',steel);box(s,d,.42,.38,.19,'metal',s%2?0xe2ddd0:0x655e51,1.15)

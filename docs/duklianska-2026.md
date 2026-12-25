@@ -29,6 +29,12 @@ WebGL is the default. Enable WebGPU on a compatible browser to try the native pa
 
 The visitor route is `#2026/duklianska`. Add query parameters before the hash. Use `?sv=28` for a camera, `?pilot` for the first five houses, `?draw=meshlets` for native drawing or `?street=off` for the original scene.
 
+### Gates and steps
+
+Open the [visitor view of No. 28](https://zborov.bodikp.chatgpt.site/?view=entry#2026/duklianska) or [the same view in the Lab](https://zborov-lab.bodikp.chatgpt.site/production?view=entry#duklianska). The elevated camera is for inspecting the paving. The street upgrade is active by default when walking or flying near Duklianska in 2026.
+
+The paths use the positions of five gate openings at Nos. 27–29 and ten more on upper Duklianska. The edge of the road or raised sidewalk, both gate posts and the exposed stair treads define the connections. The intermediate paths and the link between both entrances at No. 28 are inferred. The earlier receiver strips remain in the original comparison and baked lighting layout. The upgraded draw list excludes them from both WebGL and WebGPU.
+
 ## Checks and deployment
 
 Run `npm run build:all`, then `npm run check:street`, `npm run check:world` and `npm test`. The street check exercises both extents, both walking directions, year changes and Three.js meshlet construction on the CPU. It does not validate GPU throughput. To reuse a release's complete G7 images, set `ZBOROV_G7_CACHE` to its absolute world directory. The packer checks the register, pair identities and image dimensions. Regenerate changed source material or cameras before publishing.

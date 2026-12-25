@@ -88,6 +88,8 @@ with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
     (dest/'index.html').write_text(page.replace('src="model.js"',f'src="model.js?v={digest(bundle)}"'))
     (dest/'revision.json').write_text(json.dumps(dict(revision=os.getenv('REVISION','local'),archive=bool(archive),model=digest(bundle))))
     os.chdir(root)
+    if archive:
+        subprocess.run(['node','tools/check-immersive.mjs',stage],check=True)
     if out.exists():shutil.rmtree(out)
     shutil.copytree(dest,out)
     print('Built',out,'with archive' if archive else 'media-free')

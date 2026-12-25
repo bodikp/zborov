@@ -106,6 +106,7 @@
     "packages/world/streetRoute.js",
     "packages/world/streetTrees.js",
     "packages/world/streetLayer.js",
+    "packages/world/streetAccess.js",
     "packages/world/streetCraft.js",
     "packages/world/studio/add.js",
     "packages/world/studio/lamps.mjs",

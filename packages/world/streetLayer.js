@@ -4,28 +4,30 @@ import {varyFinish} from './streetFinish.js'
 import {streetTrees} from './streetTrees.js'
 import {grid} from './atlas.js'
 import {pilot,rangeAt,nearest} from './streetRoute.js'
+import {accessRecords,accessZone} from './streetAccess.js'
 
 // Preserve original parent indices for collision, roof queries and daylight.
 // The only things switched here are render-only indices after spatial binning.
 export function selectFaces(meshes,accept){
  const records=[],swaps=[],numbers=new Set()
+ let access=false
  for(const mesh of meshes){
    const tags=mesh.userData.street
    if(!tags)continue
-   const ids=new Set(),geometry=mesh.geometry
+   const ids=new Set(),replaced=[],geometry=mesh.geometry
    for(let j=0;j<tags.length;j+=2){
      const number=tags[j+1]
-     if(number===100){
+     if(number===100||number===accessZone){
        const p=geometry.attributes.position,k=tags[j],{s,d}=nearest(...grid(p.getX(k),p.getZ(k)))
-       if(d>39||!accept(number,s))continue
+       if(d>39||!accept(100,s))continue
      }else{
        if(!accept(number))continue
        numbers.add(number)
      }
      ids.add(tags[j])
+     if(number===accessZone)replaced.push(tags[j])
    }
    if(!ids.size)continue
-   records.push({key:mesh.name.split(' · ')[1],geometry,quads:ids})
    let draws=mesh.children.filter(o=>o.isMesh)
    if(!draws.length){
      const g=new T.BufferGeometry()
@@ -43,7 +45,13 @@ export function selectFaces(meshes,accept){
        swaps.push(on=>g.setIndex(on?index:original))
      }
    }
+   // The index filter subtracts the original paving. Only the new runs
+   // belong in the adaptive panel stream and the full WebGPU geometry.
+   if(replaced.length)access=true
+   for(const i of replaced)ids.delete(i)
+   if(ids.size)records.push({key:mesh.name.split(' · ')[1],geometry,quads:ids})
  }
+ if(access)records.push(...accessRecords(accept))
  return {records,numbers,toggle(on){for(const fn of swaps)fn(on)}}
 }
 

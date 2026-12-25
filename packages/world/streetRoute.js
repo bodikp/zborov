@@ -34,6 +34,12 @@ export function panorama({x,z,heading,pitch,horizontal}){
  return {eye:[u,y,v],target:[u+Math.sin(yaw),y+Math.tan(pitch*Math.PI/180),v-Math.cos(yaw)],
   fov:360/Math.PI*Math.atan(Math.tan(horizontal*Math.PI/360)/1.6)}
 }
+// Elevated inspection of the two gates and the foot of the stair. This
+// camera does not represent a registered photograph.
+export function entrancePose(){
+ const [x,z]=at(...station(231,5.1)),[u,v]=at(...station(234.7,-10))
+ return {eye:[x,H(x,z)+11,z],target:[u,H(u,v)+1.55,v],fov:54}
+}
 // Convert the offline comparison shot with the survey scale on its
 // horizontal axes, just as the originals were unscaled during export.
 export function reviewPose(view){

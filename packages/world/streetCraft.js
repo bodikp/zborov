@@ -1,6 +1,7 @@
 import {burialGrounds} from './geo/gardens.js'
 import {plantPlots} from "./studio/plots.js"
 import {sarGardens} from './sariska.js'
+import {accessZone,gates} from './streetAccess.js'
 import {verge} from './verge.js'
 import {station,curbHeight as curb} from './roads.js'
 import {at} from './atlas.js'
@@ -58,7 +59,7 @@ export function detailStreet(maps,group,fences,tree){
   }
  }
  const bounds=(lo,hi,lateral,type,h,gate)=>fence(station(lo,lateral),station(hi,lateral),type,h,gate)
- for(const args of [[106,130,-5.4,'wood',1.59],[130,139,-5.4,'wood',1.49],[145,166,-6.22,'wire',1.09],[166,180,-5.34,'wood',1.12],[180,187,-5.46,'ochre',1.23],[187,191,-5.46,'iron',1.27,true],[191,194,-5.46,'ochre',1.24],[194,195.4,-5.46,'iron',1.28,true],[195.4,199.7,-5.46,'ochre',1.25],[219,228,-6.45,'sand',1.29],[228,232,-6.45,'iron',1.24,true],[232,236,-6.45,'sand',1.29],[236,238,-6.45,'iron',1.22,true],[238,242,-6.45,'sand',1.29],[242,261,-6.53,'green',1.37],[261,265,-6.53,'green',1.33,true],[265,282,-6.85,'wire',1.2],[282,296,-6.9,'wire',1.19],[145,164,6.63,'wire',1.18],[165,181,6.62,'wire',1.24],[183,208,6.59,'wire',1.25],[265,272,6.35,'iron',1.28],[272,295,6.29,'iron',1.08]])bounds(...args)
+ for(const args of [[106,130,-5.4,'wood',1.59],[130,139,-5.4,'wood',1.49],[145,166,-6.22,'wire',1.09],[166,180,-5.34,'wood',1.12],[180,187,-5.46,'ochre',1.23],[...gates.drive29,'iron',1.27,true],[191,194,-5.46,'ochre',1.24],[...gates.walk29,'iron',1.28,true],[195.4,199.7,-5.46,'ochre',1.25],[219,228,-6.45,'sand',1.29],[...gates.drive28,'iron',1.24,true],[232,236,-6.45,'sand',1.29],[...gates.walk28,'iron',1.22,true],[238,242,-6.45,'sand',1.29],[242,261,-6.53,'green',1.37],[...gates.garden27,'green',1.33,true],[265,282,-6.85,'wire',1.2],[282,296,-6.9,'wire',1.19],[145,164,6.63,'wire',1.18],[165,181,6.62,'wire',1.24],[183,208,6.59,'wire',1.25],[265,272,6.35,'iron',1.28],[272,295,6.29,'iron',1.08]])bounds(...args)
  fence(station(271,6.35),station(271,15),'iron',1.28)
  fence(station(271,15),station(293,15),'wire',1.16)
  // Garden walls and pedestrian access
@@ -87,6 +88,9 @@ export function detailStreet(maps,group,fences,tree){
  fence([352,-12.1],[332,-10.5],'wire',1.15)
  fence(station(265,-6.85),[365.65,-42],'wire',1.21)
  fence([359.66,-40.15],[365.65,-42],'wire',1.12)
+ // Render replacements use the same gates. Keep these receiver quads in
+ // their original order for the village light charts and G8 comparison.
+ P.zone(accessZone)
  strip(station(263,-3.43),station(263,-6.91),3.84,'paving',0xb7ad98)
  // A single light strip is visible in the 2025 image. Follow the bend at
  // the eave, then reach the foot of the east steps, not the roof centre.
@@ -96,6 +100,7 @@ export function detailStreet(maps,group,fences,tree){
  strip(station(230,-3.45),[347.2,4.29],3.53)
  strip(station(188,-3.47),station(188,-5.66),4.46,'paving',0xc7ad95)
  strip(station(194.6,-5.6),[321.47,24.26],1.06)
+ P.zone(100)
  strip(station(181,5.09),[324,51],4.3)
  strip(station(314,-3.48),[415,-63],1.12)
  // Poles and wire bundles follow the change of grade.
