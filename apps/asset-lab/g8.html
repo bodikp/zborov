@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f8f7f2">
+<title>Duklianska · Zborov Asset Lab</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="g8.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
+</head>
+<body>
+<header>
+  <a href="./" class="brand"><img src="mark.svg" width="32" height="32" alt="">Zborov <span>Asset Lab</span></a>
+  <div><a href="g7.html">G7</a><a href="./#canopy" data-sk="Koruny">Canopy</a><a href="world/" data-sk="Obec">Village</a><button id="lang">SK</button></div>
+</header>
+<main>
+  <section class="head">
+    <div><small data-sk="G8 · Geometria v pohybe / 2026">G8 · Geometry in motion / 2026</small>
+    <h1>Duklianska <em>26–30</em></h1></div>
+    <nav aria-label="Rendering mode">
+      <button data-mode="cluster" data-sk="Klastre">Clusters</button>
+      <button data-mode="full" data-sk="Plný detail">Full detail</button>
+      <button data-mode="cycles">Cycles</button>
+      <button data-mode="split" data-sk="Porovnať">Compare</button>
+    </nav>
+  </section>
+  <div class="layout">
+    <article>
+      <div id="stage">
+        <canvas id="gl" tabindex="0" aria-label="Duklianska 2026"></canvas>
+        <img id="plate" alt="Cycles · Duklianska" hidden>
+        <div id="divider" hidden><span></span></div>
+        <input id="wipe" type="range" min="0" max="100" value="50" aria-label="Reveal live geometry and Cycles" hidden>
+        <div class="tag" id="label"></div><div class="tag" id="right" hidden>Cycles</div>
+        <output id="busy" role="status">Loading…</output>
+        <div id="legend" hidden><span data-sk="Základ">Base</span><span data-sk="Stred">Medium</span><span data-sk="Jemné">Fine</span></div>
+        <button id="expand" aria-label="Expand view" title="Expand view"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+      </div>
+      <div id="route">
+        <button id="walk" class="primary" data-sk="Prechádzka">Walk</button>
+        <input type="range" id="station" aria-label="Distance along sidewalk" min="0" max="120" step="any" value="0">
+        <output id="meters"></output>
+        <button id="reset" data-sk="Obnoviť">Reset</button>
+      </div>
+      <div id="strip" aria-label="Camera presets"></div>
+      <div class="caption"><span id="hint"></span><a id="ref" target="_blank" rel="noopener noreferrer" data-sk="Street View · máj 2026">Street View · May 2026</a></div>
+    </article>
+    <aside>
+      <div class="line"><small id="source">SV-028</small><small id="heading"></small></div>
+      <h2 id="house">Duklianska 28</h2>
+      <p id="about"></p>
+      <fieldset id="settings">
+        <div class="line"><label for="pixels" data-sk="Tolerancia detailu">Detail tolerance</label><output id="px"></output></div>
+        <input type="range" id="pixels" min=".25" max="4" step=".05" value="1">
+        <div class="line micro"><span data-sk="Jemnejšie">Finer</span><span data-sk="Menej trojuholníkov">Fewer triangles</span></div>
+        <label class="toggle"><input type="checkbox" id="heat"><span data-sk="Farby úrovní detailu">Color by detail level</span></label>
+      </fieldset>
+      <div id="stats">
+        <div class="line"><small data-sk="Trojuholníky klastrov">Cluster triangles</small><strong id="saved">—</strong></div>
+        <div id="meter"><div></div></div>
+        <div class="line micro"><span id="sent"></span><span id="total"></span></div>
+        <dl>
+          <dt data-sk="Architektúra">Architecture</dt><dd id="arch">—</dd>
+          <dt data-sk="Listy">Leaves</dt><dd id="leaves">—</dd>
+          <dt data-sk="Stránky v pamäti">Resident pages</dt><dd id="pages">—</dd>
+          <dt data-sk="Celá scéna">Whole scene</dt><dd id="whole">—</dd>
+        </dl>
+      </div>
+      <div id="info" hidden></div>
+      <button id="test" data-sk="Test prechádzky">Benchmark walk</button>
+      <output id="status" aria-live="polite"></output>
+      <a id="save" download="duklianska-g8.json" hidden data-sk="Uložiť výsledky">Save results</a>
+    </aside>
+  </div>
+  <details>
+    <summary data-sk="Ako porovnávať modely">How to compare the models</summary>
+    <p data-sk="Klastre prispôsobujú geometriu veľkosti na obrazovke. Plný detail používa rovnakú kameru a najpodrobnejšiu geometriu. Pri načítaní detailov zostane viditeľný základ. Farby zobrazujú úroveň detailu budov, oplotenia a listov.">Clusters adapts the geometry to its size on screen. Full detail keeps the same camera and draws the finest geometry. A base surface stays visible while detail loads. Color mode shows the selected detail on buildings, fences and leaves.</p>
+    <p data-sk="Porovnať obnoví vybranú kameru. Vľavo je živý model, vpravo výpočet Blender Cycles. Pri teste sa po zahriatí zopakuje rovnaká trasa trikrát pre každý režim pri 1280 × 720. Cieľ je 95. percentil do 33,3 ms v každej jazde.">Compare resets to the selected camera. Drag the divider between live clusters on the left and Blender Cycles on the right. The benchmark warms up, then replays the same path three times per mode at 1280 × 720. The target is a 95th percentile frame time of 33.3 ms or less on each run.</p>
+    <p data-sk="Polohy a smery pohľadov vychádzajú z registra panorám. Výška kamery, výsadba a povrchy sú odhady. Klastre sledujú iba premenlivú geometriu. Celá scéna zahŕňa aj terén a ostatné objekty.">Viewpoints use the positions and angles in the panorama register. Camera height, planting and finishes are estimates. Cluster counts cover adaptive geometry only. Whole scene includes terrain and other fixed elements.</p>
+  </details>
+</main>
+<footer>
+  <a href="./world/sources.txt">© OpenStreetMap contributors · ÚGKK SR · Copernicus</a>
+  <a href="https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky">Sky · Poly Haven</a>
+  <a href="https://github.com/bodikp/zborov/blob/main/docs/g8.md" data-sk="Metóda a zdroje">Method &amp; sources</a>
+</footer>
+<script type="module" src="g8.js"></script>
+</body>
+</html>

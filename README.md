@@ -2,6 +2,8 @@
 
 [Explore Zborov](https://zborov.bodikp.chatgpt.site/) · [1955 village](https://zborov.bodikp.chatgpt.site/#1955/village-3) · [Asset Lab](https://zborov-lab.bodikp.chatgpt.site/)
 
+[G8 · Duklianska 26–30](https://zborov-lab.bodikp.chatgpt.site/g8.html) · [Clusters and Cycles / Klastre a Cycles](docs/g8.md)
+
 [G7 · Street atlas / Atlas ulíc](https://zborov-lab.bodikp.chatgpt.site/g7.html) · [Coverage and reproduction / Pokrytie a reprodukcia](docs/g7.md) · [Photo sources / Fotografie](docs/g7-photos.md)
 
 [Build both sites and review the module boundaries](docs/architecture.md)

@@ -50,7 +50,9 @@ Do not run sync:world to deploy. It is only for maintaining legacy studio tools.
 
 For Lab releases restore the generated exports/cycles/plates and light caches or
 regenerate them per household.md. The packer validates recipes and signatures.
-Verify 85 plates and 18 lightmaps against the current release baseline.
+Verify 90 plates and 30 light maps against the current release baseline.
+Keep the five [G7 comparison pairs](g7.md) and seven [G8 street views](g8.md).
+Run npm run render:g7 and npm run render:g8 to regenerate those street views.
 A clean fast Lab build can omit generated Cycles media.
 
 ## Regression checks

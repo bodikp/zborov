@@ -150,11 +150,12 @@ export async function makeOrchard(
     notify,
     canvas,
     classic = false,
+    streetTrees,
     streaming,
     loadTexture = (path) => new T.TextureLoader().loadAsync(path),
   } = {},
 ) {
-  const layout = plotLayout(def);
+  const layout = streetTrees ? {entries:streetTrees} : plotLayout(def);
   const forms = new Map();
   const ids = layout.entries.map((t) => {
     const info = specimen(t.kind, sizes[t.form], t.variant);
@@ -189,13 +190,18 @@ export async function makeOrchard(
   const plants = classic ? [] : layout.entries.map((t, i) => templates.get(ids[i])(t, root));
   templates.clear();
   packets.clear();
-  root.add(createEarth(layout, { cpu }));
-  if (def.id === 'orchard') root.add(createLife(layout, { cpu }));
-  root.add(plotEdges(layout, cpu));
-  shelterbelt(root, layout, cpu);
-  const field = createUnderstory(layout, { cpu });
-  root.add(field.root);
-  const sky = atmosphere(root, scene, sun);
+  // The survey supplies its own terrain, understory and light. Share the
+  // identical foliage pipeline, including the reference cut and GPU planner.
+  let field, sky;
+  if (!streetTrees) {
+    root.add(createEarth(layout, { cpu }));
+    if (def.id === 'orchard') root.add(createLife(layout, { cpu }));
+    root.add(plotEdges(layout, cpu));
+    shelterbelt(root, layout, cpu);
+    field = createUnderstory(layout, { cpu });
+    root.add(field.root);
+    sky = atmosphere(root, scene, sun);
+  }
   const { nodes, parents, ranges } = hierarchy(plants);
   const plan = cpu || classic ? null : planner(nodes, notify);
   const matrix = new T.Matrix4(),
@@ -213,11 +219,11 @@ export async function makeOrchard(
     return frustum.intersectsSphere(sphere);
   }
   function update(camera, time, state) {
-    sky(camera, state);
-    scene.fog.density *= state.weather === 'mist' ? 2.25 : 4.6;
-    field.update(time, state.wind, state.grass);
+    sky?.(camera, state);
+    if (sky) scene.fog.density *= state.weather === 'mist' ? 2.25 : 4.6;
+    field?.update(time, state.wind, state.grass);
     if (baseline) return baseline.update(camera, time, state);
-    const focal = canvas.height * 0.5 * camera.projectionMatrix.elements[5];
+    const focal = canvas.height * 0.5 * camera.projectionMatrix.elements[5] / (state.leafError ?? 1);
     const reference = state.mode === 'reference' && !cpu;
     uniforms.clock.value = time;
     uniforms.reference.value = Number(reference);
@@ -321,7 +327,7 @@ export async function makeOrchard(
       root.removeFromParent();
       plan?.dispose();
       baseline?.dispose();
-      field.dispose();
+      field?.dispose();
       const resources = new Set();
       root.traverse((o) => {
         if (!o.isMesh) return;
