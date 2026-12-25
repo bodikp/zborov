@@ -60,7 +60,9 @@ The readout averages the straight-line distance between each measured pixel and 
 | R52 | Sanctuary elevation | 4.90% |
 | R59 | Gallery looking down at stage and seating | 5.37% |
 
-R59 has the largest mean discrepancy, particularly at the seats and pier mouldings. In R54 the pier sits too close to the memorial in projection. The study isolates the shared building geometry on a simple ground plane. Lighting, plaster, roof tiles and the exhibition layout are interpretations. Trees, adjacent buildings, people, scaffolding and lost structures are absent. Use the village link to inspect the wider setting.
+R59 has the largest mean discrepancy, particularly at the seats and pier mouldings. In R54 the pier sits too close to the memorial in projection. In S23 check the depth of the entrance and the height of the landing against the door on the right. The model simplifies the exhibits and stair railings.
+
+For exterior measurements, switch off **Grounds** to hide the estimated trees and street furniture. Neighbouring buildings, people, scaffolding and lost structures are absent from these isolated views. Use the village link to inspect the wider setting.
 
 ## Keep and transfer edits
 
