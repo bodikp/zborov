@@ -44,7 +44,7 @@ export async function streetSurface(root, layout, cpu, signal) {
       const tire=Math.min(Math.abs(d-half*.23+wear),Math.abs(d-half*.74+wear));
       const stain=.1*Math.exp(-14*tire*tire)+.24*Math.exp(-7*p);
       const mottled=.031*Math.cos(u*3+.57*z)+.026*Math.sin(u*6+z*.85)+.028*Math.sin(u*21+z*3.8);
-      const c=(local?1.39:.94)*(1-stain+mottled+.055*Math.sin(z*.28+u));
+      const c=(local?1.29:.91)*(1-stain+mottled+.055*Math.sin(z*.28+u));
       vert(buf,u,road(u,z),z,u/1.2,-z/1.2,rgb(c,c*1.008,c*1.024));
     });
   }
@@ -75,7 +75,7 @@ export async function streetSurface(root, layout, cpu, signal) {
           -.28*Math.exp(-13*(u-half));
         const joint=id==='kerb'&&Math.abs(z-Math.round(z))<.012?.72:1;
         const c=base*ambient*joint;
-        vert(buf,s*u,y,z,U,-z/1.2,rough?rgb(c*.86,c*1.14,c*.84):id==='two-tone'?rgb(c*.81,c*.95,c*.9):rgb(c));
+        vert(buf,s*u,y,z,U,-z/1.2,rough?rgb(c*.91,c*1.05,c*.88):id==='two-tone'?rgb(c*.82,c*.91,c*.89):rgb(c));
       },s);
     }
     if(A.sec.kerb)strip('kerb',a,b,1,(buf,z,f)=>{

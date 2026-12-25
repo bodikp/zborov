@@ -75,3 +75,67 @@ test('rendered surfaces span every road, with clear paved walks and complete ver
     });
   }
 });
+
+import {views} from '../tools/street-samples.mjs';
+import {streetLight} from '../assets/scenes/street-light.js';
+import {streamReflection} from '../assets/scenes/stream.js';
+
+test('mapped baseline covers all named roads with two street-aligned poses each',()=>{
+  const shots=views();
+  assert.deepEqual(shots,views());
+  const names=new Set(shots.map(s=>s.name));
+  assert.equal(names.size,21);
+  for(const name of names)assert.equal(shots.filter(s=>s.name===name).length,2);
+  for(const {pose:[eye,target],width,offset} of shots){
+    assert.ok(offset<width/2);
+    assert.ok(Math.hypot(eye[0]-target[0],eye[1]-target[1])>8);
+  }
+});
+
+test('street occlusion stays local, respects rotated instances and has a live comparison control',()=>{
+  const root=new T.Group();
+  const mesh=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshStandardMaterial(),1);
+  mesh.name='Frontage · wall';
+  mesh.setMatrixAt(0,new T.Matrix4().makeRotationY(Math.PI/2).scale(new T.Vector3(6,2,1)).setPosition(4,1,0));
+  root.add(mesh);
+  const volume=streetLight(root,2.45);
+  const {data,width,height,depth}=volume.image;
+  assert.equal(data.length,4194304);
+  const voxel=(x,z)=>data[(Math.floor((z+40)*depth/80)*height+12)*width+Math.floor((x+20)*width/40)];
+  assert.equal(voxel(4,2),255);
+  assert.equal(voxel(2,0),0);
+  const shader={uniforms:{},vertexShader:'#include <project_vertex>',fragmentShader:'#include <opaque_fragment>'};
+  mesh.material.onBeforeCompile(shader);
+  volume.userData.amount.value=0;
+  assert.equal(shader.uniforms.amount.value,0);
+  assert.equal(shader.uniforms.streetVolume.value,volume);
+  volume.dispose();
+});
+
+test('river pass reflects the eye, avoids feedback and restores state even when the draw fails',()=>{
+  const scene=new T.Scene(),water=new T.Mesh(new T.PlaneGeometry(),new T.MeshPhongMaterial());
+  assert.equal(streamReflection(scene,-2),undefined);
+  water.name='Street · water';scene.add(water);
+  const stream=streamReflection(scene,-2);
+  const camera=new T.PerspectiveCamera(65,1.6,.055,6500);
+  camera.position.set(-2,2,11);camera.lookAt(0,0,-4);
+  let current=null,calls=0,broken=false;
+  const r={shadowMap:{autoUpdate:true},getRenderTarget:()=>current,setRenderTarget:t=>{current=t},
+    render:(sc,mirror)=>{
+      assert.equal(sc,scene);
+      assert.ok(current&&mirror.projectionMatrix.elements.every(Number.isFinite));
+      assert.equal(water.visible,false);
+      assert.equal(mirror.position.y,-6);
+      calls++;
+      if(broken)throw Error('interrupted');
+    }};
+  stream.draw(r,scene,camera,'A');stream.draw(r,scene,camera,'A');
+  assert.equal(calls,1);
+  stream.draw(r,scene,camera,'B');
+  assert.equal(calls,2);
+  camera.position.x+=1;broken=true;
+  assert.throws(()=>stream.draw(r,scene,camera,'B'),/interrupted/);
+  assert.ok(water.visible&&r.shadowMap.autoUpdate);
+  assert.equal(current,null);
+  stream.dispose();
+});

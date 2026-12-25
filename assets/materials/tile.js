@@ -108,7 +108,7 @@ function layer(f,n,seed,wear){
       const joint=step(gap+1.35,gap-.9,edge),bevel=step(gap+.1,gap+(old?6.4:3.2),edge);
       const stain=step(.08,.38,-weather-.12*d);
       const relief=(key-.5)*(old?4:1.7)*(.6+.8*wear);
-      if(red){rr=167;gg=92;bb=69}
+      if(red){rr=157;gg=105;bb=88}
       v=v*.78+(key-.5)*(old?61:29)+weather*20-stain*21;
       if(stone||old){v+=d*13+a*11;h+=1.6*d+1.3*c;rr+=12*(key-.5);bb-=15*(key-.5)}
       const moss=step(.24,.5,a+.39*c+.28*d)*wear;

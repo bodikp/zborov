@@ -218,11 +218,12 @@ function landmarks(root, { definition: { id }, elevation, route }) {
   root.add(o);
 }
 
-export function atmosphere(root, scene, sun) {
+export function atmosphere(root, scene, sun, panorama = null) {
   const fog = new T.FogExp2(0xdee3d6, 0.0024);
   scene.fog = fog;
   const uniforms = {
     horizon: { value: fog.color },
+    panorama: {value:panorama},
     zenith: { value: color(0x5994c4) },
     sunward: { value: vec() },
     cloud: { value: 0 },
@@ -239,6 +240,7 @@ export function atmosphere(root, scene, sun) {
       fragmentShader: `
     varying vec3 dir;
     uniform vec3 horizon, zenith, sunward;
+    uniform sampler2D panorama;
     uniform float cloud;
     float rand(vec2 p){return fract(sin(dot(p,vec2(13.71,93.48)))*43167.152);}
     float noise(vec2 p){
@@ -254,6 +256,13 @@ export function atmosphere(root, scene, sun) {
       sky=mix(sky,vec3(.99,.97,.91),smoothstep(.55-cloud*.23,.8,n)*smoothstep(.03,.21,t));
       sky+=vec3(1.,.78,.46)*(pow(l,17.)*.33+pow(l,800.)*2.)*(1.-cloud);
       float a=atan(v.z,v.x);
+      ${panorama ? `
+        float azimuth=(a-atan(sunward.z,sunward.x))*.159154943+.604;
+        vec2 uvCloud=vec2(azimuth,asin(clamp(t,0.,1.))*.636619772);
+        vec3 photo=texture2D(panorama,uvCloud).rgb;
+        float heightBlend=smoothstep(.012,.255,t);
+        sky=mix(sky,mix(horizon,photo*1.19,heightBlend),1.-.94*cloud);
+      ` : ''}
       float h=.036+.035*sin(6.*a)+.021*cos(13.*a)+.007*sin(37.*a)+.004*sin(61.*a)+.045;
       sky=mix(sky,mix(vec3(.19,.30,.26),horizon,.59+cloud*.2),1.-smoothstep(h-.003,h,v.y));
       sky=mix(sky,mix(vec3(.13,.235,.17),horizon,.35+cloud*.25),1.-smoothstep(h*.5-.03,h*.5-.028,v.y));
@@ -286,9 +295,12 @@ export async function makeWorld(def, scene, sun, cpu = false, textures, streamin
   const trees = await forest(layout, textures, streaming);
   const field = createField({ sample: layout.sample }),
     root = new T.Group();
-  let roadside;
+  let roadside,volume,water,panorama;
   const dispose = () => {
     roadside?.dispose();
+    volume?.dispose();
+    panorama?.dispose();
+    water?.dispose();
     root.removeFromParent();
     field.dispose();
     trees.dispose();
@@ -309,6 +321,19 @@ export async function makeWorld(def, scene, sun, cpu = false, textures, streamin
       await streetSurface(root, layout, cpu, streaming?.signal);
       streaming?.signal?.throwIfAborted();
       frontages(root, layout, cpu);
+      if (!cpu) volume = (await import('./assets/scenes/street-light.js')).streetLight(root,layout.halfRoad);
+      if (!cpu && def.id === 'bend') water = (await import('./assets/scenes/stream.js')).streamReflection(root,layout.edge(0)-1.99);
+      if (!cpu) {
+        // Poly Haven CC0 upper hemisphere. Keep the procedural sky for offline previews.
+        panorama = await new T.TextureLoader().loadAsync(
+          new URL('./assets/scenes/kloofendal-sky.webp',import.meta.url).href
+        ).catch(()=>null);
+        if (panorama) {
+          panorama.colorSpace=T.SRGBColorSpace;
+          panorama.wrapS=T.RepeatWrapping;
+        }
+        streaming?.signal?.throwIfAborted();
+      }
       roadside = verge(root, layout, cpu);
     } catch (e) {
       dispose();
@@ -318,11 +343,13 @@ export async function makeWorld(def, scene, sun, cpu = false, textures, streamin
     surface(root, layout, cpu);
     landmarks(root, layout);
   }
-  const sky = atmosphere(root, scene, sun);
+  const sky = atmosphere(root, scene, sun, panorama);
   root.add(trees.root, field.root);
   let previousBlades = 0;
   return {
     layout,
+    water,
+    volume,
     root,
     trees,
     field,

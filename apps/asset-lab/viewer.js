@@ -315,7 +315,13 @@ function updateUI(switching) {
   $('plantSettings').hidden = env;
   $('worldSettings').hidden = !env;
   $('streetNote').hidden = !entry.street;
-  if (entry.street) $('streetPhoto').href = entry.reference;
+  if (entry.street) {
+    $('streetPhoto').href = entry.reference;
+    $('streetClose').textContent = entry.id === 'bend' ? 'Bank' : 'Gate';
+    $('streetLite').hidden = !(software || renderer.cpu);
+    $('streetLight').hidden = !$('streetLite').hidden;
+    $('contactLight').checked = true;
+  }
   $('download').hidden = env;
   $('reference').hidden = $('photoToggle').hidden = !tree;
   $('overview').hidden = !env;
@@ -913,6 +919,7 @@ function render(time, measured = false, freezeGrass = false) {
   }
   const submitted = performance.now();
   renderer.info.reset();
+  if (world?.water) world.water.draw(renderer,scene,camera,[state.hour,state.weather,state.grass,state.density,world.volume?.userData.amount.value].join('/'));
   if (craft) craft.draw();
   else if (view === 'leaf' && !software) {
     scene.background = new T.Color(0xf1f4ee);
@@ -1122,6 +1129,26 @@ $('reference').onclick = () => compare(!comparing);
 $('photoToggle').onclick = () => compare(true);
 $('closePhoto').onclick = () => compare(false);
 $('overview').onclick = overview;
+function inspectStreet(pose) {
+  if (loading || !world || !entry.street || suite.running) return;
+  setView('orbit');
+  camera.position.fromArray(pose);
+  orbit.target.fromArray(pose,3);
+  orbit.update();
+  dirty = false;
+  invalidate();
+}
+$('streetStart').onclick = () => inspectStreet(entry.start);
+$('streetClose').onclick = () => inspectStreet(entry.close);
+$('streetReverse').onclick = () => {
+  if (!world || !entry.street) return;
+  inspectStreet([world.layout.route(-12),1.85,-12,world.layout.route(1),.54,1]);
+};
+$('contactLight').onchange = e => {
+  if (!world?.volume) return;
+  world.volume.userData.amount.value = Number(e.target.checked);
+  invalidate();
+};
 $('reset').onclick = () => {
   focus = null;
   setView(isMaterial() ? view : section.views[0][0]);

@@ -212,7 +212,15 @@
             </div>
             <div id="worldSettings" hidden>
               <div id="streetNote" hidden>
-                Street study with estimated widths and illustrative houses.
+                <div class="label">Inspect street</div>
+                <div class="segments" id="streetPose" aria-label="Street viewpoints">
+                  <button type="button" id="streetStart">Street</button>
+                  <button type="button" id="streetClose">Gate</button>
+                  <button type="button" id="streetReverse">Reverse</button>
+                </div>
+                <label id="streetLight"><input type="checkbox" id="contactLight" checked> Contact shading</label>
+                <span id="streetLite" hidden>Reduced detail on software graphics. </span>
+                Estimated widths and illustrative houses.
                 <a id="streetPhoto" target="_blank" rel="noopener noreferrer">Open Google Street View ↗</a>
               </div>
               <div id="canopyOptions" hidden>

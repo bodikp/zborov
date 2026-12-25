@@ -4,7 +4,7 @@ import {random} from '../vegetation/geometry.js';
 
 const V=(...p)=>new T.Vector3(...p), C=(c,a=1)=>new T.Color(c).multiplyScalar(a);
 const up=V(0,1,0), q=new T.Quaternion();
-const metal=0x525357, iron=0x393932, timber=0x67483a;
+const metal=0x525357, iron=0x393932;
 const plaster=[0xf4ebd7,0xd6b48b,0xe7dcc7,0xe8cfa3,0xe0c0a3,0xd5d7be,0xd8aa8e];
 const roof=[0x713122,0x50494a,0x783e2c,0x5f4637,0x494846,0x764133];
 const fence=[0x666863,0x5a342c,0x375343,0x504544];
@@ -16,6 +16,9 @@ function grain(type){
     if(type==='tiles'){
       const u=(i+(j>>4)%2*4)%8, v=j%16;
       a+=Math.sin(u*.7854)*17-(v<1?74:v<3?24:0);
+    }
+    if(type==='wood'){
+      a+=14*Math.sin(j*1.6+2*Math.sin(i*.035+j*.29))+9*Math.sin(j*.33+i*.03)-19;
     }
     if(type==='stone'){
       const u=(i+(j>>6)%2*32)%64,v=j%64;
@@ -63,7 +66,7 @@ export function frontages(root,layout,cpu){
       const ray=V(Math.cos(a)*r,s,Math.sin(a)*r);
       const b=p.clone().add(ray.clone().multiply(V(w,h,d)).multiplyScalar(rand(.36,.51)));
       const tip=b.clone().addScaledVector(ray,rand(.026,.105)).add(V(rand(-.066,.066),rand(.018,.093),rand(-.067,.067)));
-      foliage.leaf(b,tip,rand(.021,.046),C(c,rand(.51,1.58)*(.88+.32*s)),p.y-h,rand(-1.2,1.2));
+      foliage.leaf(b,tip,rand(.021,.046),C(c,rand(.71,1.76)*(.97+.32*s)),p.y-h,rand(-1.2,1.2));
     }
     for(let j=0;j<42;j++){
       const a=rng(0,6.28),s=rng(-.78,.94),r=Math.sqrt(1-s*s);
@@ -74,41 +77,89 @@ export function frontages(root,layout,cpu){
   const curve=(u,h,z)=>V(route(z)+u,edge(z)+h,z);
   function roadside(lot){
     const {side:s,wall,lo,hi,from,to,seed}=lot,rand=random(seed);
-    const near=Math.abs(lot.drive)<39,low=snp?.09:.15;
+    const near=Math.abs(lot.drive)<39,low=snp?.074:lot.type==='shoulder'?.026:river?.1:.134;
     const tone=fence[Math.floor(rand(0,fence.length))];
-    const masonry=lot.i%3===1,thin=lot.type==='shoulder';
-    const p=(z,y=0)=>curve(s*(wall+.095),low+y,z);
-    const front=lot.house&&snp&&lot.i===0;
+    const masonry=lot.i%3===1||(!snp&&lot.i===0&&s>0),thin=lot.type==='shoulder';
+    const style=thin?'wire':lot.i%4===2?'slat':Math.abs(lot.i)%3===0?'spear':'bar';
+    const wood=C([0x714534,0x826047,0x563629,0x73513a][seed%4]);
+    const brick=masonry?(seed%2?0xa29380:0x887267):0x807c72;
+    const p=(z,y=0,d=0)=>curve(s*(wall+.125+d),low+y,z);
+    function span(start,end,y,w,h,color,mat='iron',d=0){
+      const a=p(start,y,d),b=p(end,y,d),v=b.clone().sub(a);
+      box(a.lerp(b,.5),w,h,v.length()+.002,color,mat,Math.atan2(v.x,v.z),
+        -Math.atan2(v.y,Math.hypot(v.x,v.z)));
+    }
+    const post=(z,h,w,stone)=>{
+      box(p(z,(h-.09)/2),w,h+.19,w,stone?brick:tone,stone?'stone':'iron');
+      if(stone){
+        box(p(z,h+.062),w+.075,.057,w+.075,0x787568);
+        box(p(z,h+.101),w+.023,.027,w+.023,0xa59f92);
+      }else if(near)box(p(z,h+.06),w+.017,.034,w+.017,C(tone,1.26));
+    };
+    const front=lot.house&&snp&&lot.i===0,H=thin?1.1:rand(1.08,1.43);
     for(const [start,end,gate] of [[lo,from,false],[from,to,true],[to,hi,false]]){
       if(front&&!gate&&end-start>1.4)continue;
       if(!gate&&lot.hedge&&end-start>1.1){
-        for(let z=start+.38;z<end;z+=.63)shrub(p(z,.84).add(V(s*.49,0,0)),1.14,1.8,C(0x414f20,rand(.69,1.25)),1.34);
+        for(let z=start+.38;z<end;z+=.63)shrub(p(z,.84,.53),1.14,1.8,C(0x414f20,rand(.69,1.25)),1.34);
       }
-      const posts=Math.ceil((end-start)/(gate?5:2.15)),h=gate?1.38:thin?1.09:rand(.96,1.34);
-      for(let i=0;i<posts;i++){
-        const z=start+(end-start)*i/posts,t=start+(end-start)*(i+1)/posts;
-        const w=masonry&&!gate?.25:gate?.119:.066;
-        bar(p(z,-.12),p(z,h+.14),w,masonry?0x956649:tone,masonry?'stone':'solid');
-        if(masonry)box(p(z,h+.14),.32,.052,.31,0x837e75);
-        if(!gate&&!thin)bar(p(z,.081),p(t,.081),.18,0x999183,'stone',.28);
-        for(const y of [gate?.1:thin?.09:.3,h])bar(p(z,y),p(t,y),.047,tone);
-        if(gate&&lot.i%2===0){
-          for(let j=0;j<11;j++)bar(p(z,.137+j*.115),p(t,.137+j*.115),.063,
-            C(lot.i?timber:0x614235,rand(.74,1.19)),'solid',.106);
-          box(p(z+.25,.86),.108,.056,.21,metal);
-        }else if(!cpu||near){
-          const n=Math.round((t-z)/(thin?.26:.123));
-          for(let j=1;j<n;j++){
-            const f=z+(t-z)*j/n;
-            bar(p(f,thin?.085:gate?.1:.28),p(f,h+.037),thin?.014:.025,tone);
+      const h=gate?Math.max(1.36,H):H,solid=gate&&lot.i%2===0;
+      const bays=gate?2:Math.ceil((end-start)/2.15);
+      const bottom=gate?.08:thin?.103:.27;
+      const w=masonry?.245:gate?.117:thin?.048:.069;
+      if(gate){
+        for(const [z,k] of [[start,1],[end,-1]]){
+          post(z,h+.065,w,masonry);
+          if(near)for(const y of [.23,h-.18])box(p(z+k*(w*.5+.035),y,-.034),.068,.126,.082,0x4c4845);
+        }
+        if(near){
+          const m=(start+end)*.5;
+          box(p(m-.082,.86,-.05),.074,.203,.101,tone);
+          box(p(m-.143,.917,-.096),.044,.027,.165,0x97958c);
+          box(p(m-.058,.83,-.092),.027,.034,.036,0x282d2d);
+        }
+      }
+      for(let i=0;i<bays;i++){
+        const z=T.MathUtils.lerp(start,end,i/bays),t=T.MathUtils.lerp(start,end,(i+1)/bays);
+        const a=z+(gate?(i?.014:w*.5+.017):0),b=t-(gate?(i?w*.5+.017:.014):0);
+        if(!gate){
+          if(z!==to)post(z,h+.071,w,masonry);
+          if(!thin){
+            span(z,t,.045,.168,.303,brick,'stone');
+            span(z,t,.205,.191,.044,C(0x969489,1.07),'stone');
           }
+        }else{
+          for(const station of [a+.024,b-.024])box(p(station,(bottom+h)/2),.065,h-bottom,.048,tone,'iron');
+        }
+        const spear=!gate&&style==='spear';
+        for(const y of [bottom,h-(spear?.132:0)])span(a,b,y,thin?.024:.046,thin?.027:.048,tone);
+        if(solid){
+          for(let j=0;j<11;j++){
+            const step=(h-bottom-.068)/11;
+            span(a+.035,b-.035,bottom+.034+(j+.5)*step,.041,step-.008,C(wood,rand(.77,1.17)),'wood',.008);
+          }
+        }else if(!cpu||near){
+          if(style==='slat'&&!gate){
+            for(let j=0;j<6;j++)span(a,b,bottom+(h-bottom)*(j+.5)/6,.042,(h-bottom)/6-.029,C(wood,rand(.81,1.24)),'wood');
+            continue;
+          }
+          const n=Math.round((b-a)/(thin?.18:.119));
+          for(let j=1;j<n;j++){
+            const f=T.MathUtils.lerp(a,b,j/n),head=h+(spear?.056*Math.sin(j/n*Math.PI):.019);
+            const dia=thin?.011:.023;
+            bar(p(f,bottom),p(f,head),dia,tone,'iron');
+            if(near&&spear&&j%2===1)box(p(f,head),.033,.045,.034,C(tone,1.3));
+          }
+          if(thin&&near)for(let j=1;j<7;j++)span(a,b,bottom+(h-bottom)*j/7,.009,.009,tone);
         }
       }
     }
     if(near&&lot.house){
-      box(p(from,.99).add(V(-s*.075,0,0)),.12,.31,.275,0x535454);
-      box(p(from,1.07).add(V(-s*.136,0,0)),.024,.038,.213,iron);
-      if(lot.type!=='walk'&&lot.i>=0&&Math.abs(lot.i)%2===1)shrub(p(from-.82,.8).add(V(-s*.62,0,0)),1.21,1.66,
+      const m=from-.198,d=masonry?-.179:-.099;
+      box(p(m,.99,d),.129,.293,.294,0x535454);
+      box(p(m,1.14,d),.166,.028,.322,0x363737);
+      box(p(m,1.068,d-.065),.024,.026,.213,0x262828);
+      box(p(m,.955,d-.067),.018,.048,.13,0xbcb9a7);
+      if(lot.type!=='walk'&&lot.i>=0&&Math.abs(lot.i)%2===1)shrub(p(from-.82,.8,-.62),1.21,1.66,
         C(0x798433,rand(.72,1.09)),1.14);
     }
   }
@@ -165,8 +216,8 @@ export function frontages(root,layout,cpu){
       block(-.067,y,z,.06,h+.092,w+.095,trim);
       for(let j=0;j<2;j++){
         const zz=z+w*(j?.25:-.25);
-        block(-.101,y,zz,.023,h-.045,w*.5-.054,rand()<.53?0x526165:0x394a52);
-        if(near){
+        block(-.101,y,zz,.023,h-.045,w*.5-.054,rand()<.53?0x526165:0x394a52,'glass');
+        if(near&&cpu){
           block(-.114,y+h*.329,zz,.011,h*.24,w*.5-.064,0x647171);
           block(-.116,y-.061,zz+.13*w,.012,h-.19,.12*w,0x7e7d72);
         }
@@ -176,15 +227,37 @@ export function frontages(root,layout,cpu){
         block(-.125,y+ .174,z,.027,.035,w-.07,trim);
         block(-.031,y+h*.5+.131,z,.22,.067,w+.28,C(color,.98));
       }
-      if(!flowers||cpu)return;
-      block(-.22,y-h*.5+.028,z,.23,.18,w*.8,0x734132);
-      for(let j=0;j<23;j++){
-        const point=p(-rand(.22,.38),y-h*.5+rand(.045,.257),z+rand(-.44,.44)*w);
-        item('spray',point,V(.155,.142,.15),C(j%3?0x455619:0xbb3431,rand(.59,1.28)),q.identity());
+      if(!flowers||cpu||seed%5===2)return;
+      const bloom=[0xb62835,0xe74862,0xe7deda,0xb03224][seed%4];
+      const flower=random(seed+Math.round(z*1e3));
+      block(-.22,y-h*.5+.028,z,.23,.18,w*.8,seed%2?0x84402d:0x5a4739);
+      block(-.22,y-h*.5+.116,z,.251,.038,w*.83,0x864634);
+      for(let j=0;j<17;j++){
+        const base=p(-flower(.18,.287),y-h*.5+.11,z+flower(-.385,.385)*w);
+        const tip=base.clone().add(V(-s*flower(.026,.131),flower(.059,.284),flower(-.05,.05)));
+        foliage.stem(base,tip,.004,C(0x536332),base.y);
+        for(let k=0;k<13;k++){
+          const end=base.clone().lerp(tip,flower(.2,.76));
+          const a=k*2.4;
+          const t=end.clone().add(V(.112*Math.cos(a),flower(-.12,.057),.112*Math.sin(a)));
+          foliage.leaf(end,t,flower(.029,.051),C(0x475d22,flower(.61,1.36)),base.y,flower(-1,1));
+        }
+        if(j%3===0)continue;
+        for(let k=0;k<11;k++){
+          const a=k*2.4;
+          const t=tip.clone().add(V(.051*Math.cos(a),flower(-.02,.043),.047*Math.sin(a)));
+          foliage.leaf(tip,t,.023,C(bloom,flower(.73,1.46)),base.y,flower(-1.4,1.4));
+        }
       }
     }
     window(-W*.244,pl+1.45,1.51,1.33,near);
     window(W*.244,pl+1.45,1.39,1.33,near);
+    if(tall)for(const side of [-1,1]){
+      block(-.055,pl-.465,side*W*.244,.126,.49,1.18,trim);
+      block(-.123,pl-.465,side*W*.244,.03,.387,1.04,0x354343,'glass');
+      block(-.139,pl-.465,side*W*.244,.03,.432,.065,trim);
+      block(-.148,pl-.728,side*W*.244,.21,.06,1.27,0xaba098);
+    }
     if(W>8.5)window(0,pl+1.48,.91,1.14);
     if(H>5)for(const k of [-1,1])window(k*W*.24,pl+4.16,1.48,1.31);
     if(!transverse)window(0,H+(peak-H)*.35,.81,1.04);
@@ -193,9 +266,32 @@ export function frontages(root,layout,cpu){
       for(let j=0;j<n;j++){
         const x=D*(j+.5)/n,z=k*(W/2+.028),door=j===1&&k===1;
         block(x,pl+(door?1.06:1.49),z,door?1.04:1.26,door?2.1:1.43,.083,trim);
-        block(x,pl+(door?1.46:1.49),z+k*.052,door?.75:1.12,door?.73:1.29,.026,0x4d5a5c);
-        if(!door)block(x,pl+1.49,z+k*.078,.05,1.32,.043,trim);
-        else for(let j=0;j<4;j++)block(x,pl*(4-j)*.122,z+k*(.16+.3*j),1.54,pl*(4-j)*.244,.323,0x9e9587);
+        block(x,pl+(door?1.46:1.49),z+k*.052,door?.75:1.12,door?.73:1.29,.026,0x4d5a5c,'glass');
+        if(!door){
+          block(x,pl+1.49,z+k*.078,.05,1.32,.043,trim);
+          block(x,pl+1.68,z+k*.078,1.2,.039,.039,trim);
+          block(x,pl+.736,z+k*.046,1.43,.062,.263,0xc5bdb0);
+          if(tall)block(x,pl-.47,z,.94,.42,.103,0x3e4544);
+        }else{
+          const n=Math.max(2,Math.ceil(pl/.172));
+          for(let j=0;j<n;j++){
+            block(x,pl*(n-j)/n*.5,z+k*(.17+.302*j),1.57,pl*(n-j)/n,.305,0x918d80);
+            block(x,pl*(n-j)/n,z+k*(.17+.302*j),1.61,.041,.328,0xb7b2a6);
+          }
+          block(x,pl+2.35,z+k*.49,1.78,.086,1.14,0x584943,'solid',k*.17);
+          for(const dx of [-.68,.68]){
+            bar(p(x+dx,pl+1.77,z+k*.035),p(x+dx,pl+2.26,z+k*.71),.043,0x353c40,'iron');
+            if(n>3){
+              for(const a of [.13,.302*n-.09]){
+                const base=pl*(1-a/(.302*n));
+                block(x+dx,base+.39,z+k*a,.045,.95,.045,0x434b49,'iron');
+              }
+              bar(p(x+dx,pl+.87,z),p(x+dx,.87,z+k*.302*n),.055,0x454744,'iron');
+            }
+          }
+          block(x-.36,pl+1.05,z+k*.087,.155,.032,.067,0xb8a883);
+          block(x,pl+.426,z+k*.046,.79,.63,.017,C(trim,.78));
+        }
       }
     }
     if(!front&&near&&setback>1.51){
@@ -214,6 +310,52 @@ export function frontages(root,layout,cpu){
     if(lot.house)cottage(lot);
   }
 
+  // Break the hard edge between dissimilar finishes with small, discrete
+  // stones and dry leaves. Keep access thresholds and walking strips clear.
+  function margins(){
+    const rand=random(def.seed+671);
+    for(let i=0;i<(cpu?460:3200);i++){
+      const z=rand(-32,33),s=rand()<.5?-1:1;
+      const lot=layout.lotAt(+(s>0),z);
+      if(lot&&lot.from-.09<z&&z<lot.to+.09)continue;
+      const d=rand(),u=half-(.024+.131*d**3),x=route(z)+s*u;
+      const y=grade(z)-.018*u;
+      const r=rand(.008,.032);
+      const color=rand()<.12?0x947440:rand()<.4?0x756657:0x91877b;
+      item('rock',V(x,y+.0007,z),V(r,.51*r,1.32*r),C(color,rand(.56,1.43)),q.setFromAxisAngle(up,6*d));
+    }
+    if(river)for(let i=0;i<(cpu?150:1080);i++){
+      const z=rand(-42,39);
+      const bands=layout.bands(0,z);
+      const sign=i%2?1:-1;
+      const u=(sign>0?bands[3][0]+.26:bands[4][0]-.49)+rand(-.36,.38);
+      const y=layout.cross(0,z).y(u);
+      if(y<edge(z)-2.21)continue;
+      const r=rand(.052,.36);
+      item('rock',V(route(z)-u,y,z),V(r,r*rand(.52,1.1),r*1.57),
+         C(rand()<.5?0x756a59:0x565746,rand(.71,1.33)),q.setFromEuler(new T.Euler(rand(-.54,.45),rand(-3,3),.11)));
+    }
+    // Recessed cast-iron inlets line the gutter. The orientation and crown
+    // come from the same functions as the centreline.
+    for(const k of snp?[0,1]:[1])for(let j=-2;j<=2;j++){
+      const s=k?1:-1;
+      let z=(snp?(k?-.34:9.28):3.77)+j*27.5;
+      const lot=layout.lotAt(k,z);
+      if(z>=lot.from-.5&&z<=lot.to+.5)z=lot.from-.78;
+      const yaw=Math.atan((route(z+.12)-route(z-.12))/.24);
+      const x=s*(half-.235),y=grade(z)-.018*Math.abs(x);
+      function slot(z0,x0,w,l,col,h){
+        const p=V(x0,0,z0).applyAxisAngle(up,yaw).add(V(route(z)+x,y+h,z));
+        const angle=new T.Euler(-(grade(z+.5)-grade(z-.5)),yaw,-s*.018,'YXZ');
+        item('iron',p,V(w,.005,l),col,q.setFromEuler(angle));
+      }
+      slot(0,0,.412,.601,0x524d43,.003);
+      slot(0,0,.356,.547,0x262724,.006);
+      for(let k=-6;k<=6;k++)slot(k*.041,0,.365,.018,0x665f52,.009);
+      slot(0,0,.018,.548,0x797469,.01);
+    }
+  }
+  margins();
   if(river) {
     for(let j=0;j<49;j++){
       const z=rng(-55,38),u=j%3?-(half+rng(10.2,13.7)):-(half+rng(1.9,2.85));
@@ -303,6 +445,7 @@ export function frontages(root,layout,cpu){
   }
   if(foliage.xyz.length){
     const m=new T.Mesh(foliage.geometry(),new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide}));
+    m.name='Frontage · leaves';
     m.receiveShadow=true;m.castShadow=true;root.add(m);
   }
   for(const [kind,items] of groups){
@@ -311,11 +454,12 @@ export function frontages(root,layout,cpu){
       g=new T.BufferGeometry();
       g.setAttribute('position',new T.Float32BufferAttribute([-.5,0,-.5,-.5,0,.5,-.5,1,0,.5,0,-.5,.5,0,.5,.5,1,0],3));
       g.setIndex([0,1,2,3,5,4,0,2,3,2,5,3,1,4,2,4,5,2]);g=g.toNonIndexed();g.computeVertexNormals();
-    }else if(kind==='spire')g=new T.ConeGeometry(1,1,4);
+    }else if(kind==='rock')g=new T.IcosahedronGeometry(.5,0);
+    else if(kind==='spire')g=new T.ConeGeometry(1,1,4);
     else if(kind==='shrub'||kind==='spray')g=new T.IcosahedronGeometry(.5,kind==='shrub'?(cpu?1:2):0);
     else g=new T.BoxGeometry();
-    const map=['tiles','stone','wall'].includes(kind)?grain(kind):null;
-    const m=new T.MeshStandardMaterial({map,roughness:.88,side:T.DoubleSide});
+    const map=['tiles','stone','wall','wood'].includes(kind)?grain(kind):null;
+    const m=new T.MeshStandardMaterial({map,roughness:kind==='iron'?.53:.88,metalness:kind==='iron'?.24:0,side:T.DoubleSide});
     const mesh=new T.InstancedMesh(g,m,items.length);
     mesh.name='Frontage · '+kind;
     items.forEach(([matrix,c],i)=>{mesh.setMatrixAt(i,matrix);mesh.setColorAt(i,c)});
