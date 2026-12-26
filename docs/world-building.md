@@ -4,7 +4,7 @@
 
 This is the shared guide for contributors and agents. Keep the working procedure here. Keep observations, individual decisions and measurements in the records linked below.
 
-[Shared library and towns](#one-library-one-lab-several-towns) · [Evidence](#filing-evidence-beyond-photographs) · [Geographic data](ground-surveys.md) · [House example](#start-with-a-house) · [Where a change belongs](#decide-where-a-change-belongs) · [G14–G25](#roadmap) · [Existing provenance](#existing-provenance) · [How to contribute](#how-to-contribute) · [Modelling a landmark](landmarks/modelling.md) · [Release](#shared-releases)
+[Shared library and towns](#one-library-one-lab-several-towns) · [Evidence](#filing-evidence-beyond-photographs) · [Geographic data](ground-surveys.md) · [House example](#start-with-a-house) · [Where a change belongs](#decide-where-a-change-belongs) · [G14–G25](#roadmap) · [Existing provenance](#existing-provenance) · [How to contribute](#how-to-contribute) · [Modelling a landmark](landmarks/modelling.md) · [People and animals](life.md) · [Release](#shared-releases)
 
 ## One library, one Lab, several towns
 
@@ -217,6 +217,10 @@ Run `node --test tests/images.test.js tests/discovery.test.js tests/survey.test.
 Record the source ID, date basis, confidence and limits for each observed feature. Reuse the template's research for typical construction. Keep local evidence even when it confirms a default. A confirmed roof covering stays fixed when that default changes. A visually complete model can still have low historical confidence.
 
 For most assets, record this in the existing catalogue, survey or study alongside the affected property. Use the following procedure for [all tracked landmarks](landmarks/README.md).
+
+#### People and animals
+
+Follow [Reviewing people and animals](life.md) for the Lab pilots. Register the exact camera, clip and time alongside the role, clothing or coat, and action. Record independent still and motion judgments separately. Keep controls and findings on the existing asset view. Use the [production cache instructions](../README.md#rebuild-the-people-and-hens) and run `npm run check:life` after a Lab build that changes these studies.
 
 #### Landmark evidence
 

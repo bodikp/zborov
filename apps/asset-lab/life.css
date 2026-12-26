@@ -1,0 +1,48 @@
+@font-face{font-family:News;src:url(vendor/newsreader-latin-wght-normal.woff2)}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5ee;color:#233d34;font:14px system-ui;display:flex;flex-direction:column;height:100dvh;accent-color:#20493d}
+header,.bar,nav,section{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,footer{padding:14px 2.6vw}
+header,.bar{justify-content:space-between}
+a{color:inherit}
+header>a{font-weight:650;display:flex;align-items:center;gap:10px;text-decoration:none}
+button,nav a,select{cursor:pointer;font:inherit;color:inherit;border:1px solid #cccac1;border-radius:24px;padding:8px 14px;background:transparent;text-decoration:none}
+select{padding-right:8px}
+[aria-current=true],button[aria-pressed=true]{background:#20493d;color:white}
+main{flex:1;min-height:200px;position:relative;background:#191e1b}
+main>*{position:absolute;width:100%;height:100%;object-fit:contain;inset:0}
+#comparison{pointer-events:none}
+#wipe{top:auto;left:10%;width:80%;height:24px;margin:0 0 16px;cursor:ew-resize}
+footer{font-size:13px}
+h1,h2{font:30px News,serif;margin:0 0 4px}
+#subjects{border-right:1px solid #cccac1;padding-right:10px}
+#transport{border-top:1px solid #dedbd1;margin-top:12px;padding-top:10px}
+#transport button,#speed{padding:6px 11px}
+#frames{flex:1;min-width:55px;cursor:ew-resize}
+#clock{font-variant-numeric:tabular-nums;min-width:108px;text-align:center}
+label{cursor:pointer;display:flex;align-items:center;gap:3px}
+dialog{background:#f7f5ee;color:inherit;border:0;border-radius:15px;padding:24px;max-width:min(92vw,480px);line-height:1.45}
+dialog::backdrop{background:#12251fb0}
+form{float:right}
+dl{display:grid;grid-template-columns:1fr auto;gap:6px;border-block:1px solid #cccac1;padding:14px 0}
+dd{font-weight:650}
+.fine{font-size:12px;margin-bottom:0}
+[hidden]{display:none}
+button:hover,nav a:hover,select:hover{border-color:#20493d}
+@media(max-width:940px){
+ header,footer{padding:10px 14px;font-size:12px}
+ button,nav a,select,#transport button,#speed{padding:7px 9px}
+ h1{font-size:23px;margin:0}
+ #intro{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+ h1{margin-right:5px}
+}
+@media(max-width:680px){
+ header nav{order:3;width:100%}
+ header,footer{padding:9px 10px}
+ #tools,section,nav{gap:5px}
+ #subjects{padding-right:6px}
+ #clock{min-width:88px}
+ #transport{margin-top:8px;padding-top:8px;gap:4px}
+ #transport button,#speed{padding:7px}
+ #intro{font-size:11px}
+}

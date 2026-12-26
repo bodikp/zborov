@@ -1,3 +1,4 @@
+import {studies as life} from './assets/life/studies.js';
 import {referenceRows,searchRows,studyIndex,tests} from './studies.js';
 import {landmarks} from './assets/scenes/landmarks.js';
 import {subjects, matches} from './locations.js';
@@ -63,7 +64,11 @@ export function library(registry, choose, openTest) {
       ...(item.variants?.flat()||[])].join(' '),
     year:item.year, phase:item.study?5:item.phase,
     photos:['trees','materials','houses'].includes(cat.id)||item.study||!!item.camera||item.street||item.sources?.some(s=>s.startsWith('BK-')),
-  }))), ...links];
+  }))), ...links,
+    ...Object.entries(life).map(([id,{title,year,aliases,action}])=>({
+      category:'scenes', deep:true, group:village, title, year, aliases, symbol:'yard',
+      detail:year+' · '+action, href:'life.html#'+year+'/'+id,
+    }))];
   const filter=$('catalogFilter'), search=$('search'), list=$('list');
   let section,entry,limit=60,previous='',loaded=false,failed=false;
   studyIndex().then(data=>{

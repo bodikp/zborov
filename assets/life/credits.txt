@@ -9,6 +9,8 @@ https://github.com/microsoft/Microsoft-Rocketbox
 
 Adapted from Female_Adult_05 and Male_Adult_08 (café guests), Male_Adult_07
 (pedestrian), Male_Adult_14 (farmer) and Female_Adult_15 (neighbour).
+Bird_Chicken_Brown_01 and Bird_Chicken_White_01 supply the skinned hens.
+Feather normal maps are derived from the bump maps. Pecking is hand animated.
 Rocketbox table gestures, walking cycles and an idle pose were transferred
 to these rigs in Blender. Blink, expression and tool constraints are local.
 MIT License

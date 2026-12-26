@@ -196,22 +196,23 @@ Follow [Shared releases](docs/world-building.md#shared-releases) for the complet
 
 ### Village life · Život v obci
 
-Open **Scenes → Café terrace** ([2026](https://zborov-lab.bodikp.chatgpt.site/life.html#2026)) or **Harvest yard** ([1950](https://zborov-lab.bodikp.chatgpt.site/life.html#1950)). The default view is animated 3D. Pause at any point, orbit or zoom, and use Portrait or Clothing to inspect the rigged figures. Repeat a close-up button to switch between guests. Concept shows an independent AI-generated illustration.
+Open **Scenes → Café terrace** ([2026](https://zborov-lab.bodikp.chatgpt.site/life.html#2026)) or **Harvest yard** ([1950](https://zborov-lab.bodikp.chatgpt.site/life.html#1950)). The default view is animated 3D. Choose [Farmer](https://zborov-lab.bodikp.chatgpt.site/life.html#1950/farmer), [Hen](https://zborov-lab.bodikp.chatgpt.site/life.html#1950/hen) or [Café guest](https://zborov-lab.bodikp.chatgpt.site/life.html#2026/guest) on the same page. Each has fixed cameras, isolation, a playhead, quarter speed and frame stepping. Pause to share the camera preset and frame. **Review** shows [independent findings](docs/life.md), jumps to contact, saves a clean frame or compares a local image. The scene menu retains the host close-ups. Concept shows an independent AI-generated illustration.
 
-The people, clothes, locations and activities are interpretive. The farmer uses CMU 80_34 hand, shoulder and hip motion with a constrained rake. The guests and walkers use Rocketbox clips. The horse and cart are static. The visitor site has no new placements. [Sources and licenses](assets/life/credits.txt).
+The people, clothes, locations and activities are interpretive. The farmer uses CMU 80_34 hand, shoulder and hip motion with a constrained rake. The guests and walkers use Rocketbox clips. The two Rocketbox chicken rigs use a hand-animated peck. The horse and cart are static. The visitor site has no new placements. [Sources and licenses](assets/life/credits.txt).
 
-#### Rebuild the people
+#### Rebuild the people and hens
 
-For releases, use the previous Lab's `dist/world` as `ZBOROV_G7_CACHE` or prepare `exports/life/people` locally. Keep the source packs and exported media outside Git. Use [Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9) and [CMU BVH](https://github.com/una-dinosauria/cmu-mocap/tree/09a07f54f3bbb58797325f009282d0b2048a2871) at the linked revisions. The Blender job list names the required adult folders and animations. Point ROCKET and CMU at the respective checkouts. Run with Blender 4.3, Node 24 and ImageMagick.
+For releases, use the previous Lab's `dist/world` as `ZBOROV_G7_CACHE` or prepare `exports/life/people` locally. Keep the source packs and exported media outside Git. Use [Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9) and [CMU BVH](https://github.com/una-dinosauria/cmu-mocap/tree/09a07f54f3bbb58797325f009282d0b2048a2871) at the linked revisions. The Blender job lists name the required adult folders and animations and the brown and white chicken folders under Assets/Animals. Point ROCKET and CMU at the respective checkouts. Run with Blender 4.3, Node 24 and ImageMagick.
 
 ```sh
 blender -b --python-exit-code 1 -P tools/life-people.py -- "$ROCKET" "$PWD/exports/life/people"
+blender -b --python-exit-code 1 -P tools/life-hens.py -- "$ROCKET" "$PWD/exports/life/people"
 node tools/life-motion.mjs "$CMU/data/080/80_34.bvh"
 curl -fLsS 'https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/ludwikowice_farmland.jpg' -o exports/life/fields.jpg
 convert exports/life/fields.jpg -resize 4096x2048 -strip -quality 85 exports/life/people/fields.webp
 node tests/village-life.test.js
 ```
 
-Use `loadPeople(old)` then `person(parent,id,assets[id])` from `assets/life/people.js`. Each instance owns its rig. Call `update(seconds)` and move walkers along a route at about 1.1 m/s. Use a fresh load or a skeleton clone for additional instances.
+Use `loadPeople(old)` then `person(parent,id,assets[id])` from `assets/life/people.js`. Each instance owns its rig. Call `update(seconds)` and move walkers along a route at about 1.1 m/s. Use a fresh load or a skeleton clone for additional instances. The hen helper in `assets/life/hens.js` clones the skeleton of each bird. Run `npm run check:life` on the built Lab for the complete media, stale review and geometry checks.
 
 Ground maps use Poly Haven's [Rocky Terrain 02](https://polyhaven.com/a/rocky_terrain_02) and [Cobblestone Floor 01](https://polyhaven.com/a/cobblestone_floor_01) under [CC0](https://polyhaven.com/license). For offline use, put the 1K diffuse JPEGs in `exports/life/soil.jpg` and `exports/life/paving.jpg` before building. The packer checks hashes, also accepts a previous Lab cache and falls back to Poly Haven URLs when inputs are absent.
