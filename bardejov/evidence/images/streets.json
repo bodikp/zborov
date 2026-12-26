@@ -1,0 +1,1670 @@
+[
+  {
+    "id": "BJ-FM-191734",
+    "village": "Kružlov",
+    "title": "Kružlov · Gable row and individual gates",
+    "use": "Form",
+    "notes": "Several near-matching gables have different roof colours, openings and gate patterns. Treat the row as a single example of variation.",
+    "tags": [
+      "gable",
+      "roof",
+      "fence",
+      "gate",
+      "verge"
+    ],
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.304886/21.135658&layers=X~I&show=gallery-viewer/191734",
+    "date": "2012-03-10",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/191734/image?width=300",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/191734/image",
+    "location": {
+      "lat": 49.304886,
+      "lon": 21.135658,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/191734"
+      },
+      {
+        "label": "Review size",
+        "url": "https://backend.freemap.sk/gallery/pictures/191734/image?width=1200"
+      }
+    ]
+  },
+  {
+    "id": "BJ-FM-205449",
+    "village": "Vyšný Tvarožec",
+    "title": "Vyšný Tvarožec · Two blue walls and a roof junction",
+    "use": "Detail",
+    "notes": "Horizontal courses on the right contrast with worn render on the left. Follow the sheet seams into the small hip, gutter and downpipe. The underlying wall is hidden.",
+    "tags": [
+      "cladding",
+      "render",
+      "plinth",
+      "metal",
+      "roof",
+      "drainage",
+      "steps"
+    ],
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.380966/21.197317&layers=X~I&show=gallery-viewer/205449",
+    "date": "2011-11-05",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/205449/image?width=300",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/205449/image",
+    "location": {
+      "lat": 49.380966,
+      "lon": 21.197317,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/205449"
+      },
+      {
+        "label": "Review size",
+        "url": "https://backend.freemap.sk/gallery/pictures/205449/image?width=1200"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-170563186",
+    "village": "Dubinné",
+    "title": "Dubinné · Clipped gable at a bend",
+    "use": "Form",
+    "notes": "The pale roof has long seams, a short hip over the end wall and a separate loft window below it. The hedge hides the base.",
+    "tags": [
+      "gable",
+      "clipped gable",
+      "roof",
+      "metal",
+      "render",
+      "fence"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dubinn%C3%A9_35_Slovakia_14.jpg",
+    "date": "2025-07-22",
+    "credit": "Jozef Kotulič",
+    "license": "CC BY 4.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Dubinn%C3%A9_35_Slovakia_14.jpg/330px-Dubinn%C3%A9_35_Slovakia_14.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Dubinn%C3%A9_35_Slovakia_14.jpg",
+    "references": [
+      {
+        "label": "Commons file 170563186",
+        "url": "https://commons.wikimedia.org/?curid=170563186"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Dubinn%C3%A9_35_Slovakia_14.jpg/960px-Dubinn%C3%A9_35_Slovakia_14.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-172593841",
+    "village": "Porúbka",
+    "title": "Porúbka · Faceted corner bay",
+    "use": "Form",
+    "notes": "The projecting corner rises into the hipped roof. Compare the window returns and patterned horizontal bands. This unusual bay needs independent examples.",
+    "tags": [
+      "hip",
+      "bay",
+      "upper floor",
+      "render",
+      "roof",
+      "metal",
+      "fence"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Por%C3%BAbka_25_Slovakia_6.jpg",
+    "date": "2025-08-12",
+    "credit": "Jozef Kotulič",
+    "license": "CC BY 4.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Por%C3%BAbka_25_Slovakia_6.jpg/330px-Por%C3%BAbka_25_Slovakia_6.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Por%C3%BAbka_25_Slovakia_6.jpg",
+    "references": [
+      {
+        "label": "Commons file 172593841",
+        "url": "https://commons.wikimedia.org/?curid=172593841"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Por%C3%BAbka_25_Slovakia_6.jpg/960px-Por%C3%BAbka_25_Slovakia_6.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-FM-738007",
+    "village": "Nižná Voľa",
+    "title": "Nižná Voľa · Cross wing and a walled yard",
+    "use": "Form",
+    "notes": "The projecting wing has an arched opening. A separate end gable is visible behind the boundary wall. The wall hides the entrance route.",
+    "tags": [
+      "gable",
+      "cross wing",
+      "window",
+      "gate",
+      "wall"
+    ],
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.22396833333333/21.3711025&layers=X~I&show=gallery-viewer/738007",
+    "date": "2026-06-07",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/738007/image?width=300",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/738007/image",
+    "location": {
+      "lat": 49.22396833333333,
+      "lon": 21.3711025,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/738007"
+      },
+      {
+        "label": "Review size",
+        "url": "https://backend.freemap.sk/gallery/pictures/738007/image?width=1200"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-156947888",
+    "village": "Kurov",
+    "title": "Kurov · Different finishes across a narrow street",
+    "use": "Form",
+    "notes": "Compare the band of colour across the left gable with the vertical strip and red gate at right. Snow obscures part of the road edge.",
+    "tags": [
+      "gable",
+      "hip",
+      "render",
+      "roof",
+      "gate",
+      "verge"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kurov,_g%C5%82%C3%B3wna_ulica_wsi.jpg",
+    "date": "2024-01-21",
+    "credit": "Bartosz Nadolski",
+    "license": "CC0 1.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Kurov%2C_g%C5%82%C3%B3wna_ulica_wsi.jpg/330px-Kurov%2C_g%C5%82%C3%B3wna_ulica_wsi.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/70/Kurov%2C_g%C5%82%C3%B3wna_ulica_wsi.jpg",
+    "location": {
+      "lat": 49.342538,
+      "lon": 21.134014,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Commons file 156947888",
+        "url": "https://commons.wikimedia.org/?curid=156947888"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Kurov%2C_g%C5%82%C3%B3wna_ulica_wsi.jpg/960px-Kurov%2C_g%C5%82%C3%B3wna_ulica_wsi.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-69392685",
+    "village": "Lukov",
+    "title": "Lukov · Gables and individual ditch crossings",
+    "use": "Form",
+    "notes": "Successive gables face the road. Several separate access slabs bridge an open ditch. A single street cannot establish the prevalence of this layout.",
+    "tags": [
+      "gable",
+      "clipped gable",
+      "roof",
+      "drainage",
+      "driveway"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lukov,main_road.jpg",
+    "date": "2017-09",
+    "credit": "Bertramz",
+    "license": "CC BY-SA 3.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Lukov%2Cmain_road.jpg/330px-Lukov%2Cmain_road.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Lukov%2Cmain_road.jpg",
+    "references": [
+      {
+        "label": "Commons file 69392685",
+        "url": "https://commons.wikimedia.org/?curid=69392685"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Lukov%2Cmain_road.jpg/960px-Lukov%2Cmain_road.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-172386325",
+    "village": "Ortuťová",
+    "title": "Ortuťová · Weathered sheet roof",
+    "use": "Detail",
+    "notes": "Different panels on the same roof have very different rust and streak patterns. The hedge masks the plinth. Check seams and runoff separately.",
+    "tags": [
+      "hip",
+      "roof",
+      "metal",
+      "hedge",
+      "fence"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ortu%C5%A5ov%C3%A1_25_Slovakia_4.jpg",
+    "date": "2025-08-12",
+    "credit": "Jozef Kotulič",
+    "license": "CC BY 4.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Ortu%C5%A5ov%C3%A1_25_Slovakia_4.jpg/330px-Ortu%C5%A5ov%C3%A1_25_Slovakia_4.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/12/Ortu%C5%A5ov%C3%A1_25_Slovakia_4.jpg",
+    "references": [
+      {
+        "label": "Commons file 172386325",
+        "url": "https://commons.wikimedia.org/?curid=172386325"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Ortu%C5%A5ov%C3%A1_25_Slovakia_4.jpg/960px-Ortu%C5%A5ov%C3%A1_25_Slovakia_4.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-FM-522380",
+    "village": "Vyšná Polianka",
+    "title": "Vyšná Polianka · Shallow canopy and paired entrances",
+    "use": "Detail",
+    "notes": "A narrow canopy casts a continuous shadow over two doors. Compare the low steps and worn base band. The building use is uncertain.",
+    "tags": [
+      "eaves",
+      "steps",
+      "canopy",
+      "plinth",
+      "roof",
+      "metal"
+    ],
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.428638/21.351725&layers=X~I&show=gallery-viewer/522380",
+    "date": "2023-07-06",
+    "credit": "Homer-J",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/522380/image?width=300",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/522380/image",
+    "location": {
+      "lat": 49.428638,
+      "lon": 21.351725,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/522380"
+      },
+      {
+        "label": "Review size",
+        "url": "https://backend.freemap.sk/gallery/pictures/522380/image?width=1200"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-16868215",
+    "village": "Raslavice",
+    "title": "Raslavice · Stacked balconies on the road side",
+    "use": "Form",
+    "notes": "The nearer gable has two levels of rails. Its neighbour has tall narrow upper openings. Do not repeat the balcony on every gable.",
+    "tags": [
+      "gable",
+      "balcony",
+      "upper floor",
+      "hedge",
+      "fence"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raslavice11Slovakia5.jpg",
+    "date": "2011-10-01",
+    "credit": "Jozef Kotulič",
+    "license": "CC BY-SA 3.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Raslavice11Slovakia5.jpg/330px-Raslavice11Slovakia5.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Raslavice11Slovakia5.jpg",
+    "references": [
+      {
+        "label": "Commons file 16868215",
+        "url": "https://commons.wikimedia.org/?curid=16868215"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Raslavice11Slovakia5.jpg/960px-Raslavice11Slovakia5.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-112712208",
+    "village": "Vyšný Tvarožec",
+    "title": "Vyšný Tvarožec · Dark wall, pale base and channel",
+    "use": "Detail",
+    "notes": "Compare the dark horizontal wall and white window surround with the pale painted base. A small slab spans the drainage channel by the gate.",
+    "tags": [
+      "cladding",
+      "plinth",
+      "drainage",
+      "window",
+      "gate"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vy%C5%A1n%C3%BD_Tvaro%C5%BEec_main_street.jpg",
+    "date": "2021-11-21",
+    "credit": "Zbooycio",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Vy%C5%A1n%C3%BD_Tvaro%C5%BEec_main_street.jpg/330px-Vy%C5%A1n%C3%BD_Tvaro%C5%BEec_main_street.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Vy%C5%A1n%C3%BD_Tvaro%C5%BEec_main_street.jpg",
+    "location": {
+      "lat": 49.384268,
+      "lon": 21.195239,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Commons file 112712208",
+        "url": "https://commons.wikimedia.org/?curid=112712208"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Vy%C5%A1n%C3%BD_Tvaro%C5%BEec_main_street.jpg/960px-Vy%C5%A1n%C3%BD_Tvaro%C5%BEec_main_street.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-FM-582997",
+    "village": "Stuľany",
+    "title": "Stuľany · Sloping access between buildings",
+    "use": "Detail",
+    "notes": "The unpaved approach rises between two walls. A channel crosses its foot. The route beyond the visible slope is uncertain.",
+    "tags": [
+      "driveway",
+      "gate",
+      "drainage",
+      "verge",
+      "roof"
+    ],
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.138638/21.4097&layers=X~I&show=gallery-viewer/582997",
+    "date": "2024-04-28",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/582997/image?width=300",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/582997/image",
+    "location": {
+      "lat": 49.138638,
+      "lon": 21.4097,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/582997"
+      },
+      {
+        "label": "Review size",
+        "url": "https://backend.freemap.sk/gallery/pictures/582997/image?width=1200"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-173517281",
+    "village": "Brezov",
+    "title": "Brezov · Low hipped roof behind a tree",
+    "use": "Form",
+    "notes": "Compare the dark paired openings, shallow eave and folded seams on the hip. Branches obscure the left side.",
+    "tags": [
+      "hip",
+      "roof",
+      "metal",
+      "window",
+      "plinth"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brezov_25_Slovakia_7.jpg",
+    "date": "2025-08-24",
+    "credit": "Jozef Kotulič",
+    "license": "CC BY 4.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Brezov_25_Slovakia_7.jpg/330px-Brezov_25_Slovakia_7.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Brezov_25_Slovakia_7.jpg",
+    "references": [
+      {
+        "label": "Commons file 173517281",
+        "url": "https://commons.wikimedia.org/?curid=173517281"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Brezov_25_Slovakia_7.jpg/960px-Brezov_25_Slovakia_7.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-173517306",
+    "village": "Brezov",
+    "title": "Brezov · Two storeys on the curve",
+    "use": "Form",
+    "notes": "Two broad fronts have low roof edges. One has a recessed balcony. The exact fall of the roofs and the building uses remain open.",
+    "tags": [
+      "upper floor",
+      "balcony",
+      "render",
+      "fence"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brezov_25_Slovakia_13.jpg",
+    "date": "2025-08-24",
+    "credit": "Jozef Kotulič",
+    "license": "CC BY 4.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Brezov_25_Slovakia_13.jpg/330px-Brezov_25_Slovakia_13.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Brezov_25_Slovakia_13.jpg",
+    "references": [
+      {
+        "label": "Commons file 173517306",
+        "url": "https://commons.wikimedia.org/?curid=173517306"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Brezov_25_Slovakia_13.jpg/960px-Brezov_25_Slovakia_13.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-41338874",
+    "village": "Cigeľka",
+    "title": "Cigeľka · Upper balcony and long side wall",
+    "use": "Form",
+    "notes": "A balcony turns the near corner at left. Low eaves and a taller gable share the opposite verge. Wall construction cannot be read from the finish.",
+    "tags": [
+      "upper floor",
+      "balcony",
+      "eaves",
+      "verge"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cigelka15Slovakia45.JPG",
+    "date": "2015-07-01",
+    "credit": "Jozef Kotulič",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Cigelka15Slovakia45.JPG/330px-Cigelka15Slovakia45.JPG",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Cigelka15Slovakia45.JPG",
+    "references": [
+      {
+        "label": "Commons file 41338874",
+        "url": "https://commons.wikimedia.org/?curid=41338874"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Cigelka15Slovakia45.JPG/960px-Cigelka15Slovakia45.JPG"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-41340948",
+    "village": "Gerlachov",
+    "title": "Gerlachov · Staggered gables inside a curve",
+    "use": "Form",
+    "notes": "Successive pale end walls rise behind a striped fence. Compare the 2024 drive separately. The photographs have no verified parcel match.",
+    "tags": [
+      "gable",
+      "roof",
+      "fence",
+      "verge"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gerlachov15Slovakia.JPG",
+    "date": "2015-07-01",
+    "credit": "Jozef Kotulič",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Gerlachov15Slovakia.JPG/330px-Gerlachov15Slovakia.JPG",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/47/Gerlachov15Slovakia.JPG",
+    "references": [
+      {
+        "label": "Commons file 41340948",
+        "url": "https://commons.wikimedia.org/?curid=41340948"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Gerlachov15Slovakia.JPG/960px-Gerlachov15Slovakia.JPG"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-16899637",
+    "village": "Osikov",
+    "title": "Osikov · Shallow balcony above an opening",
+    "use": "Form",
+    "notes": "The balcony sits under a deep eave. Check the projecting slab, railing, corner downpipe and change from paved frontage to rough verge.",
+    "tags": [
+      "gable",
+      "balcony",
+      "upper floor",
+      "fence",
+      "drainage"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Osikov11Slovakia5.jpg",
+    "date": "2011-10-01",
+    "credit": "Jozef Kotulič",
+    "license": "CC BY-SA 3.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Osikov11Slovakia5.jpg/330px-Osikov11Slovakia5.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Osikov11Slovakia5.jpg",
+    "references": [
+      {
+        "label": "Commons file 16899637",
+        "url": "https://commons.wikimedia.org/?curid=16899637"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Osikov11Slovakia5.jpg/960px-Osikov11Slovakia5.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-41320717",
+    "village": "Petrová",
+    "title": "Petrová · Long elevation across the stream",
+    "use": "Form",
+    "notes": "A low hipped roof spans three window groups. Two pale wheel tracks pass the side wall. The stream separates the camera from the road.",
+    "tags": [
+      "eaves",
+      "hip",
+      "roof",
+      "driveway",
+      "drainage"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Petrova15Slovakia11.JPG",
+    "date": "2015-07-01",
+    "credit": "Jozef Kotulič",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Petrova15Slovakia11.JPG/330px-Petrova15Slovakia11.JPG",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/29/Petrova15Slovakia11.JPG",
+    "references": [
+      {
+        "label": "Commons file 41320717",
+        "url": "https://commons.wikimedia.org/?curid=41320717"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Petrova15Slovakia11.JPG/960px-Petrova15Slovakia11.JPG"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-41320710",
+    "village": "Petrová",
+    "title": "Petrová · Dark gable under a bright roof",
+    "use": "Form",
+    "notes": "Vertical boarding in the gable contrasts with horizontal courses below. The bright roof overhangs both. The age of the covering is unknown.",
+    "tags": [
+      "gable",
+      "cladding",
+      "roof",
+      "metal",
+      "fence",
+      "verge"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Petrova15Slovakia5.JPG",
+    "date": "2015-07-01",
+    "credit": "Jozef Kotulič",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Petrova15Slovakia5.JPG/330px-Petrova15Slovakia5.JPG",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Petrova15Slovakia5.JPG",
+    "references": [
+      {
+        "label": "Commons file 41320710",
+        "url": "https://commons.wikimedia.org/?curid=41320710"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Petrova15Slovakia5.JPG/960px-Petrova15Slovakia5.JPG"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-16868289",
+    "village": "Kobyly",
+    "title": "Kobyly · Hip beside a small front gable",
+    "use": "Form",
+    "notes": "A long pale upper wall sits under a four-sided roof. Compare the small projecting gable next door. Planting conceals much of the ground floor.",
+    "tags": [
+      "hip",
+      "cross wing",
+      "roof",
+      "hedge",
+      "gate"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kobyly11Slovakia9.jpg",
+    "date": "2011-10-01",
+    "credit": "Jozef Kotulič",
+    "license": "CC BY-SA 3.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Kobyly11Slovakia9.jpg/330px-Kobyly11Slovakia9.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Kobyly11Slovakia9.jpg",
+    "references": [
+      {
+        "label": "Commons file 16868289",
+        "url": "https://commons.wikimedia.org/?curid=16868289"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Kobyly11Slovakia9.jpg/960px-Kobyly11Slovakia9.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-170572511",
+    "village": "Lukavica",
+    "title": "Lukavica · Low roof break behind a hedge",
+    "use": "Form",
+    "notes": "The near roof has a small triangular face under the end. A continuous rail runs in front of the planted edge. The photo does not resolve its supports below.",
+    "tags": [
+      "gable",
+      "clipped gable",
+      "hedge",
+      "roof",
+      "rail"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lukavica_25_Slovakia_2.jpg",
+    "date": "2025-07-22",
+    "credit": "Jozef Kotulič",
+    "license": "CC BY 4.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Lukavica_25_Slovakia_2.jpg/330px-Lukavica_25_Slovakia_2.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/Lukavica_25_Slovakia_2.jpg",
+    "references": [
+      {
+        "label": "Commons file 170572511",
+        "url": "https://commons.wikimedia.org/?curid=170572511"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Lukavica_25_Slovakia_2.jpg/960px-Lukavica_25_Slovakia_2.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-204444818",
+    "village": "Varadka",
+    "title": "Varadka · Shallow house and adjacent outbuilding",
+    "use": "Form",
+    "notes": "A low pale building has a red sheet roof and a much smaller dark gable alongside it. The relationship between the buildings is unclear.",
+    "tags": [
+      "hip",
+      "eaves",
+      "roof",
+      "metal",
+      "outbuilding"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Varadka_(HB2).jpg",
+    "date": "2022-05-15",
+    "credit": "Henryk Bielamowicz",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Varadka_%28HB2%29.jpg/330px-Varadka_%28HB2%29.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Varadka_%28HB2%29.jpg",
+    "references": [
+      {
+        "label": "Commons file 204444818",
+        "url": "https://commons.wikimedia.org/?curid=204444818"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Varadka_%28HB2%29.jpg/960px-Varadka_%28HB2%29.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-172550219",
+    "village": "Nemcovce",
+    "title": "Nemcovce · Offset gable with a higher wing",
+    "use": "Form",
+    "notes": "The small front gable and the higher metal-covered roof meet off centre. The white patch on the wall cannot establish a former opening.",
+    "tags": [
+      "gable",
+      "cross wing",
+      "roof",
+      "render"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nemcovce_25_Slovakia_7.jpg",
+    "date": "2025-08-12",
+    "credit": "Jozef Kotulič",
+    "license": "CC BY 4.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Nemcovce_25_Slovakia_7.jpg/330px-Nemcovce_25_Slovakia_7.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Nemcovce_25_Slovakia_7.jpg",
+    "references": [
+      {
+        "label": "Commons file 172550219",
+        "url": "https://commons.wikimedia.org/?curid=172550219"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Nemcovce_25_Slovakia_7.jpg/960px-Nemcovce_25_Slovakia_7.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-173454509",
+    "village": "Oľšavce",
+    "title": "Oľšavce · A low hip opposite upper storeys",
+    "use": "Form",
+    "notes": "Low and taller forms face one another. A raised crossing and a trimmed hedge change the perceived height of the low front.",
+    "tags": [
+      "hip",
+      "upper floor",
+      "hedge",
+      "drainage"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:O%C4%BE%C5%A1avce_25_Slovakia_5.jpg",
+    "date": "2025-08-24",
+    "credit": "Jozef Kotulič",
+    "license": "CC BY 4.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/O%C4%BE%C5%A1avce_25_Slovakia_5.jpg/330px-O%C4%BE%C5%A1avce_25_Slovakia_5.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/15/O%C4%BE%C5%A1avce_25_Slovakia_5.jpg",
+    "references": [
+      {
+        "label": "Commons file 173454509",
+        "url": "https://commons.wikimedia.org/?curid=173454509"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/O%C4%BE%C5%A1avce_25_Slovakia_5.jpg/960px-O%C4%BE%C5%A1avce_25_Slovakia_5.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-173504456",
+    "village": "Marhaň",
+    "title": "Marhaň · Light and dark weathering on an end wall",
+    "use": "Detail",
+    "notes": "A patchy end wall and altered lower openings are visible through wires and vegetation. Building use and the sequence of repairs remain unknown.",
+    "tags": [
+      "gable",
+      "render",
+      "plinth",
+      "repair"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marha%C5%88_25_Slovakia_12.jpg",
+    "date": "2025-08-24",
+    "credit": "Jozef Kotulič",
+    "license": "CC BY 4.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Marha%C5%88_25_Slovakia_12.jpg/330px-Marha%C5%88_25_Slovakia_12.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Marha%C5%88_25_Slovakia_12.jpg",
+    "references": [
+      {
+        "label": "Commons file 173504456",
+        "url": "https://commons.wikimedia.org/?curid=173504456"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Marha%C5%88_25_Slovakia_12.jpg/960px-Marha%C5%88_25_Slovakia_12.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-204493068",
+    "village": "Frička",
+    "title": "Frička · Sheet joints on a long façade",
+    "use": "Detail",
+    "notes": "Rust forms strips on individual metal panels. Compare the two raised thresholds and patched base. The commercial frontage is useful for details only.",
+    "tags": [
+      "eaves",
+      "metal",
+      "roof",
+      "steps",
+      "render"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fri%C4%8Dka_(HB3).jpg",
+    "date": "2024-05-09",
+    "credit": "Henryk Bielamowicz",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Fri%C4%8Dka_%28HB3%29.jpg/330px-Fri%C4%8Dka_%28HB3%29.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Fri%C4%8Dka_%28HB3%29.jpg",
+    "references": [
+      {
+        "label": "Commons file 204493068",
+        "url": "https://commons.wikimedia.org/?curid=204493068"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Fri%C4%8Dka_%28HB3%29.jpg/960px-Fri%C4%8Dka_%28HB3%29.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-16835654",
+    "village": "Hervartov",
+    "title": "Hervartov · Vertical boards above a rough base",
+    "use": "Detail",
+    "notes": "Narrow boards sit over a highly uneven painted base on a slope. The small lower opening is separate from the upper window. Use as an outbuilding comparison.",
+    "tags": [
+      "gable",
+      "cladding",
+      "plinth",
+      "outbuilding"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hervartov11Slovakia55.jpg",
+    "date": "2011-10-01",
+    "credit": "Jozef Kotulič",
+    "license": "CC BY-SA 3.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Hervartov11Slovakia55.jpg/330px-Hervartov11Slovakia55.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Hervartov11Slovakia55.jpg",
+    "references": [
+      {
+        "label": "Commons file 16835654",
+        "url": "https://commons.wikimedia.org/?curid=16835654"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Hervartov11Slovakia55.jpg/960px-Hervartov11Slovakia55.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-127595828",
+    "village": "Livovská Huta",
+    "title": "Livovská Huta · Deep eaves and a sheltered gallery",
+    "use": "Detail",
+    "notes": "Compare the shaded posts, dark horizontal courses and raised base. The front shelter obscures part of the gallery.",
+    "tags": [
+      "cladding",
+      "roof",
+      "canopy",
+      "verge"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Poh%C4%BEad_do_ulice.jpg",
+    "date": "2022-10-10",
+    "credit": "Zberateľ",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Poh%C4%BEad_do_ulice.jpg/330px-Poh%C4%BEad_do_ulice.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Poh%C4%BEad_do_ulice.jpg",
+    "references": [
+      {
+        "label": "Commons file 127595828",
+        "url": "https://commons.wikimedia.org/?curid=127595828"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Poh%C4%BEad_do_ulice.jpg/960px-Poh%C4%BEad_do_ulice.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-172642531",
+    "village": "Kučín",
+    "title": "Kučín · Mixed roof finishes on a bend",
+    "use": "Detail",
+    "notes": "Compare the pale seamed roof with the warm small-unit covering farther along. A photograph alone cannot identify the exact roofing product.",
+    "tags": [
+      "roof",
+      "hip",
+      "metal",
+      "gate",
+      "road"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ku%C4%8D%C3%ADn_25_Slovakia_6.jpg",
+    "date": "2025-08-12",
+    "credit": "Jozef Kotulič",
+    "license": "CC BY 4.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Ku%C4%8D%C3%ADn_25_Slovakia_6.jpg/330px-Ku%C4%8D%C3%ADn_25_Slovakia_6.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/88/Ku%C4%8D%C3%ADn_25_Slovakia_6.jpg",
+    "references": [
+      {
+        "label": "Commons file 172642531",
+        "url": "https://commons.wikimedia.org/?curid=172642531"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Ku%C4%8D%C3%ADn_25_Slovakia_6.jpg/960px-Ku%C4%8D%C3%ADn_25_Slovakia_6.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-FM-585721",
+    "village": "Janovce",
+    "title": "Janovce · Low wall, slats and recessed gate",
+    "use": "Detail",
+    "notes": "Timber-coloured slats sit on a low base beside a paved walk. Compare the roof vent and deep eave. The sign suggests a public use.",
+    "tags": [
+      "fence",
+      "gate",
+      "roof",
+      "window",
+      "verge"
+    ],
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.190533/21.304468&layers=X~I&show=gallery-viewer/585721",
+    "date": "2024-05-05",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/585721/image?width=300",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/585721/image",
+    "location": {
+      "lat": 49.190533,
+      "lon": 21.304468,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/585721"
+      },
+      {
+        "label": "Review size",
+        "url": "https://backend.freemap.sk/gallery/pictures/585721/image?width=1200"
+      }
+    ]
+  },
+  {
+    "id": "BJ-FM-585544",
+    "village": "Osikov",
+    "title": "Osikov · Stone-filled fence and paved walk",
+    "use": "Detail",
+    "notes": "A stone-filled base and posts support dark horizontal slats. A narrow coloured strip follows the kerb across the entrance.",
+    "tags": [
+      "wall",
+      "fence",
+      "gate",
+      "paving",
+      "hedge"
+    ],
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.173927/21.263117&layers=X~I&show=gallery-viewer/585544",
+    "date": "2024-05-05",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/585544/image?width=300",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/585544/image",
+    "location": {
+      "lat": 49.173927,
+      "lon": 21.263117,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/585544"
+      },
+      {
+        "label": "Review size",
+        "url": "https://backend.freemap.sk/gallery/pictures/585544/image?width=1200"
+      }
+    ]
+  },
+  {
+    "id": "BJ-FM-183665",
+    "village": "Tročany",
+    "title": "Tročany · Covered entrance with paired arches",
+    "use": "Detail",
+    "notes": "Two shallow arches carry a small cover below an upper window. Snow hides the entrance threshold and path.",
+    "tags": [
+      "canopy",
+      "steps",
+      "gate",
+      "upper floor"
+    ],
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.18243/21.321915&layers=X~I&show=gallery-viewer/183665",
+    "date": "2012-02-19",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/183665/image?width=300",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/183665/image",
+    "location": {
+      "lat": 49.18243,
+      "lon": 21.321915,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/183665"
+      },
+      {
+        "label": "Review size",
+        "url": "https://backend.freemap.sk/gallery/pictures/183665/image?width=1200"
+      }
+    ]
+  },
+  {
+    "id": "BJ-FM-205294",
+    "village": "Cigeľka",
+    "title": "Cigeľka · Side approach and raised terrace",
+    "use": "Detail",
+    "notes": "Short steps rise from the grass beside the gravel approach. A solid high plinth under the terrace meets the slope. The foreground fence belongs to a separate line.",
+    "tags": [
+      "driveway",
+      "balcony",
+      "fence",
+      "steps",
+      "plinth"
+    ],
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.404423/21.145357&layers=X~I&show=gallery-viewer/205294",
+    "date": "2011-11-05",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/205294/image?width=300",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/205294/image",
+    "location": {
+      "lat": 49.404423,
+      "lon": 21.145357,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/205294"
+      },
+      {
+        "label": "Review size",
+        "url": "https://backend.freemap.sk/gallery/pictures/205294/image?width=1200"
+      }
+    ]
+  },
+  {
+    "id": "BJ-FM-583128",
+    "village": "Vyšný Kručov",
+    "title": "Vyšný Kručov · Mixed masonry and a narrow lane",
+    "use": "Detail",
+    "notes": "A small hipped roof meets an exposed tall brick end. Follow the edge of the render and the narrow grass strip. No dwelling use assumed.",
+    "tags": [
+      "outbuilding",
+      "render",
+      "repair",
+      "roof",
+      "verge"
+    ],
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.169456/21.434517&layers=X~I&show=gallery-viewer/583128",
+    "date": "2024-04-28",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/583128/image?width=300",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/583128/image",
+    "location": {
+      "lat": 49.169456,
+      "lon": 21.434517,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/583128"
+      },
+      {
+        "label": "Review size",
+        "url": "https://backend.freemap.sk/gallery/pictures/583128/image?width=1200"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-173454511",
+    "village": "Oľšavce",
+    "title": "Oľšavce · Access slabs over a roadside ditch",
+    "use": "Detail",
+    "notes": "The near left crossing has a dark void below. More driveways interrupt the grass on both sides. Do not infer ditch depth.",
+    "tags": [
+      "driveway",
+      "drainage",
+      "verge",
+      "fence"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:O%C4%BE%C5%A1avce_25_Slovakia_6.jpg",
+    "date": "2025-08-24",
+    "credit": "Jozef Kotulič",
+    "license": "CC BY 4.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/O%C4%BE%C5%A1avce_25_Slovakia_6.jpg/330px-O%C4%BE%C5%A1avce_25_Slovakia_6.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/O%C4%BE%C5%A1avce_25_Slovakia_6.jpg",
+    "references": [
+      {
+        "label": "Commons file 173454511",
+        "url": "https://commons.wikimedia.org/?curid=173454511"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/O%C4%BE%C5%A1avce_25_Slovakia_6.jpg/960px-O%C4%BE%C5%A1avce_25_Slovakia_6.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-FM-737332",
+    "village": "Vyšná Voľa",
+    "title": "Vyšná Voľa · Raised paving against worn asphalt",
+    "use": "Detail",
+    "notes": "The shelter stands on small light pavers with a contrasting band and a raised kerb. Treat the stop as a public edge treatment.",
+    "tags": [
+      "paving",
+      "road",
+      "verge"
+    ],
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.248356666666666/21.36295861111111&layers=X~I&show=gallery-viewer/737332",
+    "date": "2026-05-31",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/737332/image?width=300",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/737332/image",
+    "location": {
+      "lat": 49.248356666666666,
+      "lon": 21.36295861111111,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/737332"
+      },
+      {
+        "label": "Review size",
+        "url": "https://backend.freemap.sk/gallery/pictures/737332/image?width=1200"
+      }
+    ]
+  },
+  {
+    "id": "BJ-FM-738364",
+    "village": "Nemcovce",
+    "title": "Nemcovce · Separate aprons and open drainage",
+    "use": "Detail",
+    "notes": "Two driveways span the grass and drainage line. Compare the culvert opening with long dark asphalt repairs.",
+    "tags": [
+      "driveway",
+      "drainage",
+      "road",
+      "gate"
+    ],
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.20993666666667/21.43987166666667&layers=X~I&show=gallery-viewer/738364",
+    "date": "2026-06-07",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/738364/image?width=300",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/738364/image",
+    "location": {
+      "lat": 49.20993666666667,
+      "lon": 21.43987166666667,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/738364"
+      },
+      {
+        "label": "Review size",
+        "url": "https://backend.freemap.sk/gallery/pictures/738364/image?width=1200"
+      }
+    ]
+  },
+  {
+    "id": "BJ-PX-ecc01f98",
+    "village": "Rokytov",
+    "title": "Rokytov · Plain garage end on a bend",
+    "use": "Detail",
+    "notes": "A dark upper gable sits over a much wider pair of doors. Use the proportions only. Motion and blur conceal small joinery.",
+    "tags": [
+      "outbuilding",
+      "gate",
+      "gable",
+      "cladding"
+    ],
+    "source": "Panoramax",
+    "sourceUrl": "https://api.panoramax.xyz/api/collections/d0e0b5c9-5bcc-4d2d-9956-d2464295e021/items/ecc01f98-834d-4f8b-8f33-b8973cc57f82",
+    "date": "2024-08-24",
+    "credit": "czecko",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://panoramax.openstreetmap.fr/derivates/ec/c0/1f/98/834d-4f8b-8f33-b8973cc57f82/thumb.jpg",
+    "imageUrl": "https://panoramax.openstreetmap.fr/images/ec/c0/1f/98/834d-4f8b-8f33-b8973cc57f82.jpg",
+    "location": {
+      "lat": 49.317514,
+      "lon": 21.1892102,
+      "kind": "camera",
+      "heading": 292
+    },
+    "references": [
+      {
+        "label": "Review size",
+        "url": "https://panoramax.openstreetmap.fr/derivates/ec/c0/1f/98/834d-4f8b-8f33-b8973cc57f82/sd.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-170506370",
+    "village": "Abrahámovce",
+    "title": "Abrahámovce · Hedge line and mixed roof heights",
+    "use": "Setting",
+    "notes": "A clipped evergreen screen changes height at each gateway. Warm and pale roofs meet at the bend. Strong colour saturation limits colour comparisons.",
+    "tags": [
+      "hedge",
+      "roof",
+      "verge"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abrah%C3%A1movce,_okres_Bardejov_25_Slovakia_2.jpg",
+    "date": "2025-07-22",
+    "credit": "Jozef Kotulič",
+    "license": "CC BY 4.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Abrah%C3%A1movce%2C_okres_Bardejov_25_Slovakia_2.jpg/330px-Abrah%C3%A1movce%2C_okres_Bardejov_25_Slovakia_2.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/Abrah%C3%A1movce%2C_okres_Bardejov_25_Slovakia_2.jpg",
+    "references": [
+      {
+        "label": "Commons file 170506370",
+        "url": "https://commons.wikimedia.org/?curid=170506370"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Abrah%C3%A1movce%2C_okres_Bardejov_25_Slovakia_2.jpg/960px-Abrah%C3%A1movce%2C_okres_Bardejov_25_Slovakia_2.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-69419688",
+    "village": "Krivé",
+    "title": "Krivé · Patchwork asphalt on a slope",
+    "use": "Setting",
+    "notes": "A rough road edge passes a grass bank and broken patchwork. The slope changes at each access. Vegetation hides much of the housing.",
+    "tags": [
+      "road",
+      "drainage",
+      "verge",
+      "driveway"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krive,main_road.jpg",
+    "date": "2017-09",
+    "credit": "Bertramz",
+    "license": "CC BY-SA 3.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Krive%2Cmain_road.jpg/330px-Krive%2Cmain_road.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/90/Krive%2Cmain_road.jpg",
+    "references": [
+      {
+        "label": "Commons file 69419688",
+        "url": "https://commons.wikimedia.org/?curid=69419688"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Krive%2Cmain_road.jpg/960px-Krive%2Cmain_road.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-16840393",
+    "village": "Kľušov",
+    "title": "Kľušov · Roofs and plots from above",
+    "use": "Setting",
+    "notes": "A distant view shows the mix of long roofs, short roofs and sheds behind the street. Use for relative layout only.",
+    "tags": [
+      "roof",
+      "outbuilding",
+      "hedge"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Klusov11Slovakia.jpg",
+    "date": "2011-10-01",
+    "credit": "Jozef Kotulič",
+    "license": "CC BY-SA 3.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Klusov11Slovakia.jpg/330px-Klusov11Slovakia.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/40/Klusov11Slovakia.jpg",
+    "references": [
+      {
+        "label": "Commons file 16840393",
+        "url": "https://commons.wikimedia.org/?curid=16840393"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Klusov11Slovakia.jpg/960px-Klusov11Slovakia.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-192932603",
+    "village": "Rokytov",
+    "title": "Rokytov · Stream beside a narrow road",
+    "use": "Setting",
+    "notes": "An open channel passes between a lane and fenced gardens. Check the top of the wall, bridge rails and width of the grass margins.",
+    "tags": [
+      "drainage",
+      "driveway",
+      "rail",
+      "verge"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_Rokytov,_ciek_Rakovec.jpg",
+    "date": "2025-02-05",
+    "credit": "Bartosz Nadolski",
+    "license": "CC0 1.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/2025_Rokytov%2C_ciek_Rakovec.jpg/330px-2025_Rokytov%2C_ciek_Rakovec.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/2025_Rokytov%2C_ciek_Rakovec.jpg",
+    "location": {
+      "lat": 49.317533,
+      "lon": 21.189365,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Commons file 192932603",
+        "url": "https://commons.wikimedia.org/?curid=192932603"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/2025_Rokytov%2C_ciek_Rakovec.jpg/960px-2025_Rokytov%2C_ciek_Rakovec.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-FM-738487",
+    "village": "Komárov",
+    "title": "Komárov · A junction with grass shoulders",
+    "use": "Setting",
+    "notes": "Wide view of the branching lanes, hedge and setbacks. Distortion prevents measurements. The publisher does not flag this as a spherical panorama.",
+    "tags": [
+      "road",
+      "verge",
+      "gate"
+    ],
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.27919583333333/21.345768055555553&layers=X~I&show=gallery-viewer/738487",
+    "date": "2026-06-07",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/738487/image?width=300",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/738487/image",
+    "location": {
+      "lat": 49.27919583333333,
+      "lon": 21.345768055555553,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/738487"
+      },
+      {
+        "label": "Review size",
+        "url": "https://backend.freemap.sk/gallery/pictures/738487/image?width=1200"
+      }
+    ]
+  },
+  {
+    "id": "BJ-FM-737519",
+    "village": "Oľšavce",
+    "title": "Oľšavce · Shallow ditch and corner crossing",
+    "use": "Setting",
+    "notes": "A small bridge leads to the corner plot on the left. Compare a hipped roof at the opposite junction. The buildings are secondary.",
+    "tags": [
+      "drainage",
+      "driveway",
+      "hip",
+      "verge"
+    ],
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.20297333333334/21.38450027777778&layers=X~I&show=gallery-viewer/737519",
+    "date": "2026-05-31",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/737519/image?width=300",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/737519/image",
+    "location": {
+      "lat": 49.20297333333334,
+      "lon": 21.38450027777778,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/737519"
+      },
+      {
+        "label": "Review size",
+        "url": "https://backend.freemap.sk/gallery/pictures/737519/image?width=1200"
+      }
+    ]
+  },
+  {
+    "id": "BJ-FM-747239",
+    "village": "Kochanovce",
+    "title": "Kochanovce · Gravel lane and raised house base",
+    "use": "Setting",
+    "notes": "A pale hipped building sits beside a narrow gravel lane with worn wheel tracks. The ground rises along the side wall.",
+    "tags": [
+      "verge",
+      "road",
+      "hip",
+      "plinth"
+    ],
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.1894225/21.388749999999998&layers=X~I&show=gallery-viewer/747239",
+    "date": "2026-07-22",
+    "credit": "M. F.",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/747239/image?width=300",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/747239/image",
+    "location": {
+      "lat": 49.1894225,
+      "lon": 21.388749999999998,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/747239"
+      },
+      {
+        "label": "Review size",
+        "url": "https://backend.freemap.sk/gallery/pictures/747239/image?width=1200"
+      }
+    ]
+  },
+  {
+    "id": "BJ-FM-22266",
+    "village": "Livovská Huta",
+    "title": "Livovská Huta · Long timber elevation on a bank",
+    "use": "Form",
+    "notes": "A deep overhang shades the long wall. Short stairs reach the central opening above a base exposed by the slope. The date and use of the building remain open.",
+    "tags": [
+      "eaves",
+      "cladding",
+      "plinth",
+      "steps",
+      "roof"
+    ],
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.241901/21.027143&layers=X~I&show=gallery-viewer/22266",
+    "date": "2012-08-19",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/22266/image?width=300",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/22266/image",
+    "location": {
+      "lat": 49.241901,
+      "lon": 21.027143,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/22266"
+      },
+      {
+        "label": "Review size",
+        "url": "https://backend.freemap.sk/gallery/pictures/22266/image?width=1200"
+      }
+    ]
+  },
+  {
+    "id": "BJ-PX-6bd5eba2",
+    "village": "Nižná Polianka",
+    "title": "Nižná Polianka · Gables close to the carriageway",
+    "use": "Form",
+    "notes": "Both ends stand close to the road. Check loft openings and the depth of the roof edge. The camera cuts off the near façades.",
+    "tags": [
+      "gable",
+      "clipped gable",
+      "roof",
+      "metal"
+    ],
+    "source": "Panoramax",
+    "sourceUrl": "https://api.panoramax.xyz/api/collections/a0ee70d3-a383-4e80-aeab-825f6e4a637c/items/6bd5eba2-0732-4e72-a495-bf5460ee0e43",
+    "date": "2024-08-24",
+    "credit": "czecko",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://panoramax.openstreetmap.fr/derivates/6b/d5/eb/a2/0732-4e72-a495-bf5460ee0e43/thumb.jpg",
+    "imageUrl": "https://panoramax.openstreetmap.fr/images/6b/d5/eb/a2/0732-4e72-a495-bf5460ee0e43.jpg",
+    "location": {
+      "lat": 49.4046291,
+      "lon": 21.403711,
+      "kind": "camera",
+      "heading": 256
+    },
+    "references": [
+      {
+        "label": "Review size",
+        "url": "https://panoramax.openstreetmap.fr/derivates/6b/d5/eb/a2/0732-4e72-a495-bf5460ee0e43/sd.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-PX-e59ad770",
+    "village": "Smilno",
+    "title": "Smilno · Upper projection above the front wall",
+    "use": "Form",
+    "notes": "The pink wall on the right rises into a broad roof projection. The edge of the frame cuts off the return.",
+    "tags": [
+      "upper floor",
+      "cross wing",
+      "roof",
+      "verge"
+    ],
+    "source": "Panoramax",
+    "sourceUrl": "https://api.panoramax.xyz/api/collections/a0ee70d3-a383-4e80-aeab-825f6e4a637c/items/e59ad770-4e35-47b4-971b-e20af384f3a8",
+    "date": "2024-08-24",
+    "credit": "czecko",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://panoramax.openstreetmap.fr/derivates/e5/9a/d7/70/4e35-47b4-971b-e20af384f3a8/thumb.jpg",
+    "imageUrl": "https://panoramax.openstreetmap.fr/images/e5/9a/d7/70/4e35-47b4-971b-e20af384f3a8.jpg",
+    "location": {
+      "lat": 49.3864323,
+      "lon": 21.3531417,
+      "kind": "camera",
+      "heading": 246
+    },
+    "references": [
+      {
+        "label": "Review size",
+        "url": "https://panoramax.openstreetmap.fr/derivates/e5/9a/d7/70/4e35-47b4-971b-e20af384f3a8/sd.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-PX-32ea9d3d",
+    "village": "Tarnov",
+    "title": "Tarnov · Long eaves opposite a plain gable",
+    "use": "Form",
+    "notes": "A low long red roof faces a plain end with a lean-to. Hedges screen the opening positions. Early light affects paint colour.",
+    "tags": [
+      "eaves",
+      "gable",
+      "metal",
+      "roof",
+      "hedge"
+    ],
+    "source": "Panoramax",
+    "sourceUrl": "https://api.panoramax.xyz/api/collections/d0e0b5c9-5bcc-4d2d-9956-d2464295e021/items/32ea9d3d-ad3d-4682-813b-666136d441b7",
+    "date": "2024-08-24",
+    "credit": "czecko",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://panoramax.openstreetmap.fr/derivates/32/ea/9d/3d/ad3d-4682-813b-666136d441b7/thumb.jpg",
+    "imageUrl": "https://panoramax.openstreetmap.fr/images/32/ea/9d/3d/ad3d-4682-813b-666136d441b7.jpg",
+    "location": {
+      "lat": 49.3203785,
+      "lon": 21.1676313,
+      "kind": "camera",
+      "heading": 273
+    },
+    "references": [
+      {
+        "label": "Review size",
+        "url": "https://panoramax.openstreetmap.fr/derivates/32/ea/9d/3d/ad3d-4682-813b-666136d441b7/sd.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-PX-f6b15f51",
+    "village": "Gerlachov",
+    "title": "Gerlachov · Alternating roof heights on the curve",
+    "use": "Form",
+    "notes": "Two upper windows face the road at right above the striped fence. Use this as a second Gerlachov street sample alongside the 2015 photograph.",
+    "tags": [
+      "gable",
+      "roof",
+      "fence",
+      "verge"
+    ],
+    "source": "Panoramax",
+    "sourceUrl": "https://api.panoramax.xyz/api/collections/d0e0b5c9-5bcc-4d2d-9956-d2464295e021/items/f6b15f51-fe38-4c46-b47c-80c6a204ade1",
+    "date": "2024-08-24",
+    "credit": "czecko",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://panoramax.openstreetmap.fr/derivates/f6/b1/5f/51/fe38-4c46-b47c-80c6a204ade1/thumb.jpg",
+    "imageUrl": "https://panoramax.openstreetmap.fr/images/f6/b1/5f/51/fe38-4c46-b47c-80c6a204ade1.jpg",
+    "location": {
+      "lat": 49.3192767,
+      "lon": 21.1196575,
+      "kind": "camera",
+      "heading": 288
+    },
+    "references": [
+      {
+        "label": "Review size",
+        "url": "https://panoramax.openstreetmap.fr/derivates/f6/b1/5f/51/fe38-4c46-b47c-80c6a204ade1/sd.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-PX-26f2819f",
+    "village": "Gerlachov",
+    "title": "Gerlachov · Pale gable and short side return",
+    "use": "Form",
+    "notes": "The left wall has a high loft window above a rim at floor level. The same drive supplies other views of this street. Keep them together for evaluation.",
+    "tags": [
+      "gable",
+      "upper floor",
+      "gate",
+      "fence"
+    ],
+    "source": "Panoramax",
+    "sourceUrl": "https://api.panoramax.xyz/api/collections/d0e0b5c9-5bcc-4d2d-9956-d2464295e021/items/26f2819f-4c70-4077-8409-6c05289cc6e7",
+    "date": "2024-08-24",
+    "credit": "czecko",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://panoramax.openstreetmap.fr/derivates/26/f2/81/9f/4c70-4077-8409-6c05289cc6e7/thumb.jpg",
+    "imageUrl": "https://panoramax.openstreetmap.fr/images/26/f2/81/9f/4c70-4077-8409-6c05289cc6e7.jpg",
+    "location": {
+      "lat": 49.3194305,
+      "lon": 21.1168055,
+      "kind": "camera",
+      "heading": 273
+    },
+    "references": [
+      {
+        "label": "Review size",
+        "url": "https://panoramax.openstreetmap.fr/derivates/26/f2/81/9f/4c70-4077-8409-6c05289cc6e7/sd.jpg"
+      }
+    ]
+  }
+]

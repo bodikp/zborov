@@ -106,6 +106,8 @@ Keep authored inputs sparse. Generate complete geometry, collision, attachment p
 
 ## Grow the regional library
 
+Use [Bardejov district references](../bardejov/evidence/README.md) to test the house and material library across villages. These references have their own Photos filter. Separate the location of the camera, an architectural precedent and evidence for a particular address. Use the municipal census to check sampling bias. Keep entire villages aside when testing transfer.
+
 - **Houses.** Expand the [six domestic studies](household.md) with recurring forms supported by [local evidence](../research/README.md). Cover both the 1950s and the modern village, including older houses with later renovations. Add a template when the layout or construction differs. A paint colour or roofing change only needs a parameter.
 - **Custom buildings.** Author distinctive massing, proportions and ornament where needed. Reuse windows, walls, roof assemblies and [shared finishes](landmarks/surface-review.md). A custom outline should still benefit from a better plaster recipe.
 - **Streets and objects.** Build paths, gates, fences, drainage, utilities and furnishings from reusable parts. Use the same road edge, gate opening and stair landing to generate the path, clear the planting and check walking access.

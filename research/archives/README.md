@@ -38,3 +38,9 @@ See also the Christmas recollection and the Zborovčan archive in [Zborov homes]
 | AR-108 | article | — | [Zborov municipal contacts](https://www.zborov.sk/sk/kontakty/) | zborov.sk |
 | AR-109 | article | — | [School chronicle](https://spojenaskolazborov.edupage.org/a/skolsky-kronikar) | spojenaskolazborov.edupage.org |
 | AR-110 | article | — | [Fire brigade history](https://www.dhzzborov.sk/historia/) | dhzzborov.sk |
+
+## Bardejov district
+
+| ID | Type | Date | Source | Credit and notes |
+| --- | --- | --- | --- | --- |
+| AR-BJ01 | dataset | 2021 | [SODB · houses](https://www.scitanie.sk/domy/zakladne-vysledky/pocet-domov/OK/SK0411/OB) · [02 type](https://www.scitanie.sk/themes/web-sodb/assets/public/disem/data/Z02_02_OK_SK0411_OB.json) · [03 construction period](https://www.scitanie.sk/themes/web-sodb/assets/public/disem/data/Z02_03_OK_SK0411_OB.json) · [06 structure](https://www.scitanie.sk/themes/web-sodb/assets/public/disem/data/Z02_06_OK_SK0411_OB.json) · [11 last renovation](https://www.scitanie.sk/themes/web-sodb/assets/public/disem/data/Z02_11_OK_SK0411_OB.json) | Statistical Office of the Slovak Republic, population and housing census. Municipality totals in district SK0411. Construction period and load-bearing material describe the stock counted in 2021. Neither identifies a façade finish or assigns data to a parcel. |
