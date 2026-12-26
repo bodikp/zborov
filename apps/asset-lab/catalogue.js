@@ -13,6 +13,8 @@ export const monuments = {
 const village='Village', streets='Streets', farms='Construction & farmsteads';
 const sceneGroup = item => item.study ? farms : item.street ? streets : 'Landscapes';
 const links = [
+  ["scenes","Café terrace","2026 · Conversation and walking","life.html#2026","yard",village,"Life people kaviareň",2026],
+  ["scenes","Harvest yard","1950 · Raking hay and feeding hens","life.html#1950","yard",village,"Life farm animals gazdovstvo",1950],
   ['materials','Photo Lab · Materials','References · M1–M5','materials.html','photo','References'],
   ['houses','Village survey','Classes and examples','discovery.html','yard',farms,'Street View discovery evidence inventory'],
   ['houses','Regional houses','1955 and 2026 · Design evidence','houses.html','yard',farms,'G14 G15 G16 G17 templates shrubs Street View'],

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Village life · Zborov Lab</title>
+<link rel="icon" href="mark.svg">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
+<style>
+@font-face{font-family:News;src:url(vendor/newsreader-latin-wght-normal.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#233d34;font:15px system-ui;display:flex;flex-direction:column;height:100dvh}
+header,footer,nav,section{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{padding:16px 3vw;justify-content:space-between}
+a{color:inherit;text-decoration:none}header>a{font-weight:650;display:flex;align-items:center;gap:10px}
+button,nav a{cursor:pointer;font:inherit;color:inherit;border:1px solid #cccac1;border-radius:24px;padding:9px 16px;background:transparent}
+[aria-current=true],button[aria-pressed=true]{background:#20493d;color:white}
+main{flex:1;min-height:220px;position:relative;background:#191e1b}main>*{position:absolute;width:100%;height:100%;object-fit:contain}
+footer{font-size:13px}h1{font:32px News,serif;margin:0 0 5px}
+[hidden]{display:none}button:hover,nav a:hover{border-color:#20493d}
+@media(max-width:720px){header,footer{padding:10px 14px;font-size:12px;gap:9px}button,nav a{padding:7px 10px}h1{font-size:24px}nav{order:3;width:100%}}
+</style></head>
+<body>
+<header><a href="./#scenes"><img src="mark.svg" width="28" alt="">Zborov Lab / Scenes</a>
+<nav><a href="#2026">2026 · Café terrace</a><a href="#1950">1950 · Harvest yard</a></nav>
+<section><button id="still">Concept</button><button id="live">Live 3D</button></section></header>
+<main><img id="plate" alt=""><canvas hidden></canvas></main>
+<footer><div><h1></h1><span id="caption"></span></div>
+<section id="tools" hidden><button id="pause">Pause</button><button id="reset">Reset view</button></section></footer>
+<script type="module" src="life.js"></script></body></html>

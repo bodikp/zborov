@@ -131,7 +131,7 @@ function atelier(){
 
 // A portrait assembled around the bridge of the nose. Small departures from
 // bilateral symmetry keep adjacent people from reading as identical copies.
-function portrait(A,kind,v,costume,pitch,yaw,neck){
+function portrait(A,kind,v,costume,pitch,yaw,neck,bare=false){
  const {loft,tube,egg,rod}=A
  const guard=kind==='guard',woman=kind==='servant'||kind==='cook'
  const [cloth,edge,flesh,hair]=costume
@@ -174,7 +174,7 @@ function portrait(A,kind,v,costume,pitch,yaw,neck){
  egg(hair,[0,.126,-.054],.078,.099,.059,12,map)
  for(let s of signs){
    tube(hair,[[s*.06,.17,.029],[s*.073,.139,.026],[s*.072,.104,.022],[s*.07,.087,.02]],[.023,.017,.010,.003],7,map)
-   for(let i=0;i<4;i++){
+   if(!bare)for(let i=0;i<4;i++){
      let x=s*(.067-.017*i),z=-.043-.014*i
      tube(hair,[[x,.116,z],[x*1.15,.071,z-.002],[x,.036,z],[x+s*.006,.013,z-.006]],[.020,.018,.016,.004],7,map)
    }
@@ -182,6 +182,16 @@ function portrait(A,kind,v,costume,pitch,yaw,neck){
      tube(hair,[[s*.004,.066,.075],[s*.016,.062,.078],[s*.030,.055,.073],[s*.043,.056,.066],[s*.055,.067,.061]],[.004,.008,.007,.004,.0008],7,map)
      if(!guard||v%2)tube(hair,[[s*.070,.088,.018],[s*.059,.049,.044],[s*.042,.025,.055],[s*.020,.013,.058],[0,.007,.054]],[.005,.010,.014,.015,.014],8,map)
    }
+ }
+ if(bare){
+   egg(hair,[0,.137,-.058],.081,.093,.061,18,map)
+   for(let i=-9;i<=9;i++){
+     const x=i*.0078,y=.181-.032*(i/9)**2
+     tube(hair,[[x,y,.063-.037*(i/9)**2],[x*.88,y+.036,.041],[x*.84,y+.049,-.016],[x*.92,y+.026,-.071]],[.009,.013,.012,.009],8,map)
+   }
+   egg(hair,[0,.184,-.019],.084,.059,.096,20,map)
+   if(woman)egg(hair,[0,.182,-.122],.061,.067,.061,15,map)
+   return
  }
  if(woman){
    egg(hair,[0,.11,-.126],.058,.058,.048,10,map)
@@ -484,4 +494,11 @@ export function household(maps){
    root.add(mesh)
    return mesh
  }
+}
+
+// Separate pivot at the neck for animated Lab studies.
+export function studyHead(woman,skin,hair,scarf=false){
+ const a=atelier()
+ portrait(a,woman?'servant':'carrier',0,[linen,brass,skin,hair],0,0,[0,0,0],!scarf)
+ return new T.Mesh(a.geometry(),material())
 }

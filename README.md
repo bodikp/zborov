@@ -191,3 +191,13 @@ The tests cover catalog IDs, determinism, triangle winding, numeric validity, fo
 ## Deploying the Asset Lab through ChatGPT
 
 Follow [Shared releases](docs/world-building.md#shared-releases) for the complete Lab build, media checks, publication and live revision check. See [build outputs and ownership](docs/architecture.md) for the two Sites.
+
+### Village life · Život v obci
+
+Open **Scenes → Café terrace** ([2026](https://zborov-lab.bodikp.chatgpt.site/life.html#2026)) or **Harvest yard** ([1950](https://zborov-lab.bodikp.chatgpt.site/life.html#1950)). Concept shows an AI-generated illustration. Live 3D opens an independently constructed animated study. Add `?live` before the year fragment to start in 3D. Drag to orbit, zoom and pause to inspect poses.
+
+These are fictional Lab scenes. Neither the buildings' locations nor clothing, people and activities establish historical facts. The models are procedural and stylized. The horse and cart are static. Pedestrians follow a fixed path without collision detection. The visitor site has no new placements.
+
+Use `inhabitant(parent, activity, options)` in `assets/life/actors.js` with `walk`, `sit` or `rake`, or `hen(parent, phase, color)`. Each returns a root at ground level facing +Z, with metres and Y up, and an update function taking elapsed seconds. The walk is in place. Move the root along a route at about 1.09 m/s. Scenes use the existing household portrait generator, horse, cart, H1 and H3 shells, sky and woodland.
+
+Ground maps use Poly Haven's [Rocky Terrain 02](https://polyhaven.com/a/rocky_terrain_02) and [Cobblestone Floor 01](https://polyhaven.com/a/cobblestone_floor_01) under [CC0](https://polyhaven.com/license). For offline use, put the 1K diffuse JPEGs in `exports/life/soil.jpg` and `exports/life/paving.jpg` before building. The packer checks hashes, also accepts a previous Lab cache and falls back to Poly Haven URLs when inputs are absent.
