@@ -1,11 +1,29 @@
 import {createAsset} from '../household/catalog.js'
-import {shelterbelt} from '../scenes/woodland.js'
+import {surface} from '../household/surfaces.js'
 import * as T from 'three'
-import {inhabitant,hen,group,mesh,drum,box,oval} from './actors.js'
+import {person} from "./people.js"
+import {hen,group,mesh,drum,box,oval} from './actors.js'
 import {household} from '../../packages/world/life.js'
 const wood=0x805132,iron=0x262725,cream=0xf2dfbb,white=0xfff4e6
 const {PI,sin,cos}=Math
+// Soft, short-range occlusion below shoes, furniture and the pottery.
+function contact(p,x,z,width,depth,alpha=.44,y=.004){
+ const n=48,data=new Uint8Array(n*n*4)
+ for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+  const d=((i+.5)/n-.5)**2+((j+.5)/n-.5)**2
+  data[4*(j*n+i)+3]=Math.round(255*Math.max(0,1-4*d)**2)
+ }
+ const map=new T.DataTexture(data,n,n)
+ map.magFilter=T.LinearFilter;map.needsUpdate=true
+ const shadow=new T.Mesh(new T.PlaneGeometry(width,depth),new T.MeshBasicMaterial({map,opacity:alpha,transparent:true,depthWrite:false}))
+ shadow.rotation.x=-Math.PI/2
+ shadow.position.set(x,y,z)
+ p.add(shadow)
+}
 function chair(p){
+ contact(p,0,.13,1.03,1.14)
+ for(const s of [-1,1])contact(p,s*.113,.51,.24,.46,.58)
+
  box(p,wood,0,.427,0,.46,.045,.44)
  for(const s of [-1,1]){
   for(const d of [-1,1])box(p,iron,s*.195,.213,d*.188,.023,.426,.023)
@@ -13,25 +31,29 @@ function chair(p){
  }
  for(let i=0;i<4;i++)box(p,wood,0,.67+i*.069,-.213,.435,.054,.028)
 }
-function cafe(p,place){
- drum(p,wood,0,.74,0,.474,.474,.052)
+function cafe(p,place,people){
+ contact(p,0,0,1.46,1.46)
+ drum(p,surface('oak'),0,.74,0,.474,.474,.052)
  drum(p,iron,0,.36,0,.037,.045,.72)
  drum(p,iron,0,.015,0,.26,.28,.03)
  for(const s of [-1,1]){
-  const seat=group(p,s*.745,0,0)
+  const seat=group(p,s*.77,0,0)
   seat.rotation.y=-s*PI/2
   chair(seat)
-  place(inhabitant(seat,'sit',{woman:s<0,phase:s*1.4,shirt:s<0?0xa64924:0x174443,pants:s<0?0x354865:0x776a50}))
-  const cup=group(p,s*.256,.766,.04)
+  box(seat,surface('linen'),0,.464,0,.453,s<0?.058:.033,.413)
+  const id=s<0?'guest':'host'
+  place(person(seat,id,people[id]),0,s<0?.014:0,.032)
+  const cup=group(p,s*.222,.766,.16)
+  contact(cup,0,0,.23,.23,.57,.002)
   drum(cup,white,0,.007,0,.082,.063,.014)
   drum(cup,white,0,.053,0,.043,.031,.076)
   drum(cup,0x351604,0,.092,0,.038,.038,.002)
   mesh(cup,new T.TorusGeometry(.02,.005,8,20),white,s*.045,.057,0)
  }
- box(p,cream,-4,1.8,-2.86,11,3.6,.32)
+ box(p,surface('plaster'),-4,1.8,-2.86,11,3.6,.32)
  for(let i=-3;i<1;i++){
   const x=i*2
-  box(p,0x273838,x,1.45,-2.66,1.72,2,.1)
+  box(p,new T.MeshStandardMaterial({color:0x4f6565,metalness:.6,roughness:.18}),x,1.45,-2.66,1.72,2,.1)
   for(const j of [-1,0,1])box(p,0x493527,x+.85*j,1.45,-2.59,.062,2.1,.09)
   for(const j of [-1,1])box(p,wood,x,1.45+j,-2.58,1.8,.095,.17)
   box(p,wood,x,2,-2.58,1.8,.041,.054)
@@ -49,10 +71,11 @@ function cafe(p,place){
   }
  }
 }
-function farm(p,place){
+function farm(p,place,people){
+ contact(p,-.51,.17,.95,.74)
  const cart=group(p,-2.65,0,-2.62),model=household()
  model(cart,'cart');model(group(cart,2.3,0,0),'horse')
- place(inhabitant(p,'rake',{period:true,shirt:0xdfd3b4,pants:0x4a4236}),-.52,0,.12,.73)
+ place(person(p,'farmer',people.farmer),-.52,0,.12,.73)
  for(const [i,x,z] of [[0,1.25,.15],[1,1.9,.64],[2,1.55,1.26]]){
   place(hen(p,i*1.4,[0x923e19,white,0xbb7337][i]),x,0,z,-1+i*2)
  }
@@ -70,7 +93,7 @@ function farm(p,place){
  }
  p.add(hay)
 }
-export function setting(p,old,map){
+export function setting(p,old,map,people){
  const actors=[]
  function place(a,x=0,y=0,z=0,yaw=0){
   actors.push(a);a.root.position.set(x,y,z);a.root.rotation.y=yaw
@@ -78,12 +101,11 @@ export function setting(p,old,map){
  map.wrapS=map.wrapT=T.RepeatWrapping;map.repeat.set(15,15);map.colorSpace=T.SRGBColorSpace
  const floor=mesh(p,new T.PlaneGeometry(48,48),new T.MeshStandardMaterial({map,bumpMap:map,bumpScale:.023}),0,0,0)
  floor.rotation.x=-PI/2;floor.castShadow=false
- if(old)farm(p,place);else cafe(p,place)
- const walker=inhabitant(p,'walk',{woman:old,period:old,shirt:old?0x876758:0x876f56})
+ if(old)farm(p,place,people);else cafe(p,place,people)
+ const walkerId=old?'neighbour':'pedestrian'
+ const walker=person(p,walkerId,people[walkerId])
  place(walker)
- const belt=group(p)
- shelterbelt(belt,{definition:{id:'garden'},elevation:()=>0},true)
- belt.scale.set(.46,.69,.46)
+ contact(walker.root,0,.05,.71,.94)
  const house=createAsset(old?'H1':'H3')
  house.position.set(old?-5:5,0,-11)
  p.add(house)
@@ -102,7 +124,7 @@ export function setting(p,old,map){
   p.add(grass)
  }
  return t=>{
-  const u=t*1.09%22
+  const u=(t*1.1+(old?.35:5.6))%22
   walker.root.position.set(u<11?u-5.5:16.5-u,0,old?-4.24:-.83)
 
   walker.root.rotation.y=u<11?PI/2:-PI/2

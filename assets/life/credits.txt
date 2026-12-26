@@ -1,0 +1,49 @@
+Zborov Asset Lab · Village life
+
+The people, clothes, lighting and activities are illustrative. The two AI
+concept illustrations were created separately from these interactive scenes.
+
+Character geometry, textures, skeletons and animation
+Microsoft Rocketbox Avatar Library (MIT), revision 0943055db6ec570bcef9f2c8b41c9e5467c808f9
+https://github.com/microsoft/Microsoft-Rocketbox
+
+Adapted from Female_Adult_05 and Male_Adult_08 (café guests), Male_Adult_07
+(pedestrian), Male_Adult_14 (farmer) and Female_Adult_15 (neighbour).
+Rocketbox table gestures, walking cycles and an idle pose were transferred
+to these rigs in Blender. Blink, expression and tool constraints are local.
+MIT License
+
+Copyright (c) 2020 Microsoft
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Raking motion
+The data used in this project was obtained from mocap.cs.cmu.edu.
+The database was created with funding from NSF EIA-0196217.
+CMU 80_34, raking leaves. Bruce Hahne's BVH conversion, mirrored at
+https://github.com/una-dinosauria/cmu-mocap
+The farmer uses a short extract of the captured hand, hip and shoulder
+movement to control the rake. The elbows and wrists are solved locally.
+
+Poly Haven · CC0
+https://polyhaven.com/a/rocky_terrain_02
+https://polyhaven.com/a/cobblestone_floor_01
+https://polyhaven.com/a/ludwikowice_farmland
+The panorama is an environmental light and backdrop from Poland.
+It does not document the view from Zborov.

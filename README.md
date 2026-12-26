@@ -196,10 +196,22 @@ Follow [Shared releases](docs/world-building.md#shared-releases) for the complet
 
 ### Village life · Život v obci
 
-Open **Scenes → Café terrace** ([2026](https://zborov-lab.bodikp.chatgpt.site/life.html#2026)) or **Harvest yard** ([1950](https://zborov-lab.bodikp.chatgpt.site/life.html#1950)). Concept shows an AI-generated illustration. Live 3D opens an independently constructed animated study. Add `?live` before the year fragment to start in 3D. Drag to orbit, zoom and pause to inspect poses.
+Open **Scenes → Café terrace** ([2026](https://zborov-lab.bodikp.chatgpt.site/life.html#2026)) or **Harvest yard** ([1950](https://zborov-lab.bodikp.chatgpt.site/life.html#1950)). The default view is animated 3D. Pause at any point, orbit or zoom, and use Portrait or Clothing to inspect the rigged figures. Repeat a close-up button to switch between guests. Concept shows an independent AI-generated illustration.
 
-These are fictional Lab scenes. Neither the buildings' locations nor clothing, people and activities establish historical facts. The models are procedural and stylized. The horse and cart are static. Pedestrians follow a fixed path without collision detection. The visitor site has no new placements.
+The people, clothes, locations and activities are interpretive. The farmer uses CMU 80_34 hand, shoulder and hip motion with a constrained rake. The guests and walkers use Rocketbox clips. The horse and cart are static. The visitor site has no new placements. [Sources and licenses](assets/life/credits.txt).
 
-Use `inhabitant(parent, activity, options)` in `assets/life/actors.js` with `walk`, `sit` or `rake`, or `hen(parent, phase, color)`. Each returns a root at ground level facing +Z, with metres and Y up, and an update function taking elapsed seconds. The walk is in place. Move the root along a route at about 1.09 m/s. Scenes use the existing household portrait generator, horse, cart, H1 and H3 shells, sky and woodland.
+#### Rebuild the people
+
+For releases, use the previous Lab's `dist/world` as `ZBOROV_G7_CACHE` or prepare `exports/life/people` locally. Keep the source packs and exported media outside Git. Use [Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9) and [CMU BVH](https://github.com/una-dinosauria/cmu-mocap/tree/09a07f54f3bbb58797325f009282d0b2048a2871) at the linked revisions. The Blender job list names the required adult folders and animations. Point ROCKET and CMU at the respective checkouts. Run with Blender 4.3, Node 24 and ImageMagick.
+
+```sh
+blender -b --python-exit-code 1 -P tools/life-people.py -- "$ROCKET" "$PWD/exports/life/people"
+node tools/life-motion.mjs "$CMU/data/080/80_34.bvh"
+curl -fLsS 'https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/ludwikowice_farmland.jpg' -o exports/life/fields.jpg
+convert exports/life/fields.jpg -resize 4096x2048 -strip -quality 85 exports/life/people/fields.webp
+node tests/village-life.test.js
+```
+
+Use `loadPeople(old)` then `person(parent,id,assets[id])` from `assets/life/people.js`. Each instance owns its rig. Call `update(seconds)` and move walkers along a route at about 1.1 m/s. Use a fresh load or a skeleton clone for additional instances.
 
 Ground maps use Poly Haven's [Rocky Terrain 02](https://polyhaven.com/a/rocky_terrain_02) and [Cobblestone Floor 01](https://polyhaven.com/a/cobblestone_floor_01) under [CC0](https://polyhaven.com/license). For offline use, put the 1K diffuse JPEGs in `exports/life/soil.jpg` and `exports/life/paving.jpg` before building. The packer checks hashes, also accepts a previous Lab cache and falls back to Poly Haven URLs when inputs are absent.

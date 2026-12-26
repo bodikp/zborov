@@ -68,3 +68,6 @@ if (revision) {
 }
 await copy('packages/world/life.js','packages/world/life.js');
 await (await import('./life-textures.mjs')).packLife();
+for(const file of ['loaders/GLTFLoader.js','utils/BufferGeometryUtils.js','utils/SkeletonUtils.js'])
+  await copy(three+'examples/jsm/'+file,'vendor/'+file);
+await (await import('./pack-people.mjs')).packPeople();
