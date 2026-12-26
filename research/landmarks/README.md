@@ -131,3 +131,21 @@ For the Šerédy exhibition photographs see [S23–S33](../village/images.md#ser
 | LM-ANNE-38 | pdf | 2020–2021 | [St Anne’s Chapel from the street, fig. 38](https://www.epa.hu/05100/05193/00009/pdf/EPA05193_tortenelem_es_muzeologia_2020-2021_1-2_055-140.pdf#page=69) | Éva Gyulai · epa.hu · PDF p. 69 · Publication date, capture undated. |
 | LM-ANNE-39 | pdf | 2020–2021 | [Altar of St Anne’s Chapel, fig. 39](https://www.epa.hu/05100/05193/00009/pdf/EPA05193_tortenelem_es_muzeologia_2020-2021_1-2_055-140.pdf#page=70) | Éva Gyulai · epa.hu · PDF p. 70 · Publication date, capture undated. |
 | LM-160 | pdf | 2024 | [Mariana Čentéšová, Kniha, 2024, fig. 3](https://casopiskniha.snk.sk/fileadmin/user_upload/I_2024/6.pdf#page=5) | casopiskniha.snk.sk · PDF p. 5 |
+
+
+## The estate, belfry and bridge
+
+| ID | Type | Date | Source | Credit and notes |
+| --- | --- | --- | --- | --- |
+| RK-08 | pdf | 1911 | [Rákóczi estate and St Sophia, fig. 27](https://www.epa.hu/05100/05193/00009/pdf/EPA05193_tortenelem_es_muzeologia_2020-2021_1-2_055-140.pdf#page=47) | Éva Gyulai · ZM KGy 113257 · p. 101 |
+| SJ-01 | image | 2017-05-12 | [Kamenec flood and wayside shrine](https://www.zborov.sk/evt_image.php?img=6352&v=1746132134) | Obec Zborov · EXIF · [518](https://www.zborov.sk/zivot-a-dianie/fotogaleria-1/ostatne-fotogalerie/prietrz-mracien-a-vyliaty-potok-v-zborove-518sk.html) |
+| SJ-02 | map | 2026 | [St John by Hlavná](https://www.openstreetmap.org/node/2823268157) | OpenStreetMap · 2823268157 · ODbL |
+| SJ-03 | pdf | 1816 | [Statue at the bridge, parcel 223](https://www.zborov.sk/e_download.php?file=/data/editor/129sk_29.pdf&original=ZP_%C3%9APN_ZBOROV_C_I.pdf#page=17) | Obec Zborov · ÚPN §2.2.2.3 · ÚZPF 1866/0 |
+| SJ-04 | image | 2011-08-05 | [Village heritage board, site 4](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia32.JPG) | Jozef Kotulič · Wikimedia Commons |
+| BEL-01 | image | 2012-07-14 | [Belfry from the road](https://commons.wikimedia.org/wiki/File:Military_cemetery_1939-45,_Zborov,_Slovakia-5560.jpg) | Raimond Spekking · Wikimedia Commons · 5560 |
+| BEL-02 | image | 2011-08-05 | [Roof and cross](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia4.JPG) | Jozef Kotulič · Wikimedia Commons · 4 |
+| BEL-03 | image | 2016-05-08 | [Footpath and timber posts](https://www.zborov.sk/evt_image.php?img=6629&v=1746132135) | Obec Zborov · EXIF |
+| BEL-04 | image | 2012-07-14 | [Memorial cross](https://commons.wikimedia.org/wiki/File:Military_cemetery_1939-45,_Zborov,_Slovakia-5553.jpg) | Raimond Spekking · Wikimedia Commons · 5553 |
+| BEL-05 | gallery | — | [Military cemetery, 21 files](https://commons.wikimedia.org/wiki/Category:Military_cemetery_World_War_II,_Zborov) | Wikimedia Commons |
+| BEL-06 | gallery | — | [Maintenance and entrance](https://www.zborov.sk/zivot-a-dianie/fotogaleria-1/rozne/mladi-ludia-z-nemecka-pomahali-v-zborove-247sk.html) | Obec Zborov |
+| BEL-07 | image | 2017-05-08 | [Service beneath the two roofs](https://www.zborov.sk/evt_image.php?img=6364&v=1746132134) | Obec Zborov · EXIF |

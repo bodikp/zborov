@@ -1,3 +1,4 @@
+import {wayside} from '../../assets/architecture/wayside.js'
 import {construction} from '../../assets/architecture/batch.js'
 import {coverings} from '../../assets/architecture/catalog.js'
 import {regionalBuilder} from './regional.js'
@@ -218,6 +219,24 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
     for(const mesh of parts.children){
       if(coverings.includes(mesh.name.split(' · ')[1]))roofs.push(mesh)
       if(live)sectors(mesh,false,175)
+    }
+  }
+  // The two small monuments cast live shadows outside the baked chart stream.
+  // Use the same survey transform for meshes and pedestrian clearance.
+  if(now){
+    const finishes=typeof window!=='undefined'&&!maps.surveyOnly?finishLibrary(true):null
+    const frame=painter(maps,local,fences,'Monuments')
+    for(const monument of wayside){
+      const [u,v,a]=monument.anchor
+      if(maps.study&&!maps.study.include(u,v))continue
+      // Leave the coping above the high side of the sloping riverbank.
+      frame.frame(u,v,a,H(...at(u,v))+(monument.rise??0))
+      const batch=construction()
+      monument.build(batch,frame.xyz,frame.rect)
+      const coat={origin:frame.xyz(0,0,0),grain:1.05,roll:.008,splash:.36}
+      const place=batch.finish(group(local),finishes,{label:monument.id,coat})
+      place.name=monument.id
+      for(const mesh of place.children)if(/ · (oldShake|standing)$/.test(mesh.name))roofs.push(mesh)
     }
   }
   const treeData=[[],[],[]]

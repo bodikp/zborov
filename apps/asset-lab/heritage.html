@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Landmark studies · Zborov Lab</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="houses.css">
+<link rel="stylesheet" href="heritage.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<header><a class="brand" href="./"><img src="mark.svg" width="32" height="32" alt="">Zborov Lab</a>
+<a href="./#landmarks">Landmarks</a><a href="./landmarks.html">Photo Lab</a>
+<a id="village" href="production.html#sophia">Village</a></header>
+<main>
+  <div class="mast">
+    <div><small id="folio">Landmark studies</small><h1 id="title">Zborov</h1></div>
+    <div class="selector"><select id="study" aria-label="Landmark and period"></select></div>
+  </div>
+  <div class="layout">
+    <section>
+      <div id="frame">
+        <div id="stage"><canvas id="view" aria-label="Drag to orbit the model. Pinch or scroll to zoom."></canvas>
+          <div id="photo" hidden></div>
+        </div>
+        <div id="error" role="status" hidden></div>
+      </div>
+      <div class="caption"><span id="caption"></span><span id="count"></span></div>
+    </section>
+    <aside>
+      <div class="row"><h2>Viewpoint</h2><button id="reset">Reset view</button></div>
+      <label for="camera">Camera</label><select id="camera"></select>
+      <div id="compare" hidden>
+        <div class="row"><button id="load">Compare photo</button><a id="source" target="_blank" rel="noopener noreferrer">Source</a></div>
+        <div id="mix" hidden><label for="opacity">Photo opacity <output id="amount">50%</output></label><input id="opacity" type="range" min="0" max="100" value="50"></div>
+        <p id="check"></p><p id="byline"></p>
+      </div>
+      <details><summary>Camera position and direction</summary>
+        <p id="pose"></p>
+        <p>Local metres along X, Y and Z. Y is up. Heading starts at −Z and increases towards +X.</p>
+      </details>
+      <label for="sun">Light direction <output id="bearing"></output></label>
+      <input type="range" id="sun" min="-180" max="180" value="-39">
+      <div class="adoption">
+        <small id="status"></small>
+        <p id="note"></p>
+        <a id="record" target="_blank" rel="noopener noreferrer">Evidence and model decisions</a>
+      </div>
+    </aside>
+  </div>
+  <div class="evidence">
+    <div><h2>Construction and date</h2><p id="history"></p><div id="finishes"></div></div>
+    <div><h2>Other views</h2><div id="references"></div></div>
+  </div>
+</main>
+<script type="module" src="./heritage.js"></script>
+</body>
+</html>

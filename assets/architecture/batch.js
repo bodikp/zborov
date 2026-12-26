@@ -7,12 +7,13 @@ import {architecture} from '../materials/architecture.js';
 export function construction(){
   const groups=new Map(),pigment=new T.Color(),cache=new Map();
   const a=new T.Vector3(),b=a.clone(),n=a.clone(),u=a.clone(),v=a.clone();
-  function quad(name,c,A,B,C,D,shade=1){
+  function quad(name,c,A,B,C,D,shade=1,along=null){
     a.fromArray(A);b.fromArray(B).sub(a);n.fromArray(D).sub(a);
     n.crossVectors(b,n);
     if(n.lengthSq()<1e-13)return;
     n.normalize();
-    u.set(n.z,0,-n.x);
+    if(along)u.fromArray(along).projectOnPlane(n);
+    else u.set(n.z,0,-n.x);
     if(u.lengthSq()<1e-9)u.set(1,0,0);
     u.normalize();v.crossVectors(n,u);
     let batch=groups.get(name);
@@ -35,7 +36,7 @@ export function construction(){
     indices.push(i,i+1,i+2);
     if(C!==D&&b.fromArray(C).distanceToSquared(a.fromArray(D))>1e-10)indices.push(i,i+2,i+3);
   }
-  function finish(group,library){
+  function finish(group,library,{label="Regional",coat}={}){
     for(const [name,b] of groups){
       const g=new T.BufferGeometry();
       g.setAttribute('position',new T.Float32BufferAttribute(b.positions,3));
@@ -46,8 +47,15 @@ export function construction(){
       const m=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,
         roughness:name==='glass'?.23:name==='metal'?.55:.92,metalness:name==='metal'?.2:0});
       const mesh=new T.Mesh(g,m);
-      mesh.name='Regional · '+name;
+      mesh.name=label+' · '+name;
+      if(coat&&name==='limewash'){
+        g.userData.plaster={ranges:[{start:0,coat}],exterior:Array.from({length:b.positions.length/12},(_,i)=>4*i)};
+      }
       mesh.castShadow=mesh.receiveShadow=true;
+      if(name==='glazing'){
+        Object.assign(m,{name:"glass",transparent:true,opacity:.17,depthWrite:false,roughness:.15});
+        mesh.castShadow=false;
+      }
       if(library&&Object.hasOwn(architecture,name))library.apply(mesh,name);
       group.add(mesh);
     }

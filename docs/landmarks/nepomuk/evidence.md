@@ -1,0 +1,21 @@
+# St John of Nepomuk · Sv. Ján Nepomucký
+
+[Landmarks](../README.md) · [2026](versions/2026.md)
+
+Site at Hlavná beside the Kamenec crossing. Keep the listed statue, its enclosure and the bridge distinct.
+
+| Source | Date | Camera | Observation |
+| --- | --- | --- | --- |
+| [SJ-01](https://www.zborov.sk/evt_image.php?img=6352&v=1746132134) | 2017-05-12 | Estimated | Roofed enclosure, slender posts, raised base and figure mass. One small, oblique background view. Exclude flood level, vehicles and passers-by. |
+| [SJ-02](https://www.openstreetmap.org/node/2823268157) | 2026 | — | Position and identity. The plan gives 1816 for the statue only. The node gives a position, not a survey. |
+| [SJ-03](https://www.zborov.sk/e_download.php?file=/data/editor/129sk_29.pdf&original=ZP_%C3%9APN_ZBOROV_C_I.pdf#page=17) | 1816 | — | Position and identity. The plan gives 1816 for the statue only. The node gives a position, not a survey. |
+| [SJ-04](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia32.JPG) | 2011-08-05 | — | Board site 4 and the Kamenec approach. Schematic placement only. |
+| [VH-UPN](https://www.zborov.sk/e_download.php?file=/data/editor/129sk_29.pdf&original=ZP_%C3%9APN_ZBOROV_C_I.pdf#page=30) | Modern survey | — | Board site 4 and the Kamenec approach. Schematic placement only. |
+| [ML-SEAM](https://commons.wikimedia.org/wiki/File:Standing_seam_metal_roof_4.jpg) | 2023-09-22 | — | Roof, base and post analogues. Colours, species and exact materials remain provisional. |
+| [ML-SANDSTONE](https://commons.wikimedia.org/wiki/File:Sandstone_wall_with_a_bench_mark_in_Meols_Parade_-_geograph.org.uk_-_6424314.jpg) | 2017-04-24 | — | Roof, base and post analogues. Colours, species and exact materials remain provisional. |
+| [ML-PAINTED](https://commons.wikimedia.org/wiki/File:Blue_door_and_portal_in_Walled_Garden_at_Goodnestone_Park_Kent_England.jpg) | 2016-08-10 | — | Roof, base and post analogues. Colours, species and exact materials remain provisional. |
+| [ML-CONCRETE](https://commons.wikimedia.org/wiki/File:DIEGO_GARCIA_%28June_25,_2019%29_%285565519%29.jpg) | 2019-06-25 | — | Cast step analogue. Verify weathered base. |
+| [ML-SMOOTH](https://commons.wikimedia.org/wiki/File:Blue_window_on_white_lime_plaster_wall,_Potamia,_Tinos,_Greece_julesvernex2.jpg) | 2024-08-27 | — | Pale mineral surface for the silhouette. |
+| [ML-LIMEWASH](https://commons.wikimedia.org/wiki/File:Bardejovsk%C3%A9_K%C3%BApele_skanzen_14_02.jpg) | 2015-06-24 | — | Coating on the small pedestal. Verify composition. |
+| [ML-PLANED](https://commons.wikimedia.org/wiki/File:Wood_planks_background.jpg) | Undated | — | Analogue for the gable edges and horizontal woodwork. |
+| [ML-LAWN](https://commons.wikimedia.org/wiki/File:2021-04-20_11_22_52_Freshly_mowed_lawn_along_Glendundee_Drive_in_the_Chantilly_Highlands_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg) | 2021-04-20 | — | Short grass in the isolated study. |

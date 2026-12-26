@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {existsSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {readPairs} from '../research/find.mjs';
+import {studies} from '../assets/scenes/heritage.js';
 import {registerLandmarks} from './landmark-register.mjs';
 
 const root = new URL('../docs/landmarks/', import.meta.url);
@@ -110,10 +111,19 @@ export function checkEvidence(write = false) {
   const views = new Map(registerLandmarks().map(v => [v.id, v]));
   const summary = [];
   const index = read('README.md');
-  for (const site of ['sophia', 'manor', 'margaret', 'chapel']) {
+  for (const site of ['sophia', 'manor', 'margaret', 'chapel', 'rakoczi', 'belfry', 'nepomuk']) {
     const path = site + '/evidence.md';
     const original = read(path);
-    const {text, records} = inventory(original, site, sources, views, write);
+    // A source may have a second local pose against the prewar estate.
+    // Preserve the independent Photo Lab record for the church today.
+    const local=new Map(views);
+    for(const v of studies.find(s=>s.id===site)?.views??[]){
+      const links=sources.get(v.id)?.links??[];
+      const photo=links.find(l=>l.url===v.photo||l.url===v.source)?.url;
+      assert(photo,'Missing study source '+v.id);
+      local.set(v.id,{site,id:v.id,photo,pose:v.eye});
+    }
+    const {text, records} = inventory(original, site, sources, local, write);
     if (write && original !== text) writeFileSync(new URL(path, root), text);
     const versions = readdirSync(new URL(site + '/versions/', root)).filter(name => name.endsWith('.md')).sort();
     assert(versions.length, site + ' No versions');

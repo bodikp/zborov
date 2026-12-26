@@ -18,6 +18,12 @@ export const architecture={
   ashlar:   {id:'sandstone',wear:.14,contrast:.64,bump:.65},
   joinery:  {id:'planed',wear:.18,contrast:.48,bump:.35},
   flags:    {id:'flagstone',wear:.10,contrast:.63,bump:.29},
+  // Single timber members, aged shingle roofs and compacted courtyards.
+  weatherboard:{id:'silver',wear:.61,contrast:.72,bump:.53,roughness:.92},
+  oldShake: {id:'shake',wear:.62,contrast:1.12,bump:1.07,roughness:.91},
+  casement: {id:'painted',wear:.24,contrast:.37,bump:.23,roughness:.69},
+  masonryBase:{id:'concrete',wear:.42,contrast:.82,bump:.61,roughness:.92},
+  courtyard:{id:'grit',wear:.34,contrast:1.11,bump:.81,roughness:.94},
   turf:     {id:'lawn',wear:.52,contrast:.85,bump:.76},
 };
 

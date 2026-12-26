@@ -30,23 +30,26 @@ export function burialGrounds(P,fence,tree){
    B('leaf',0x667240,0,.31+top*.55,0,w+.015,.15,.46)
   })
  }
- // Granite high cross and memorial stone. The bell tower form is interpretive.
+ // G04 and BEL-04 show a red finish on the high cross.
  P.frame(542.9,-63.03,.407)
  slab(0x85847d,0,.08,0,1.18,.38,.83,'stone')
- cross(0,0,.26,4.02,1.65,.235,'plain',0x555451)
+ cross(0,0,.26,4.02,1.65,.235,'plain',0x883626)
  slab(0xb6af9d,0,.29,.49,1.34,.61,.2,'marble')
  P.rect(0,2,0,1.23,4,.85)
- P.frame(515.44,-70.15,.41)
- for(const x of [-.81,.81])for(const z of [-.62,.62]){
-  B('stone',0x9f9a8b,x,.07,z,.34,.46,.34)
-  B('oak',0x845531,x,1.76,z,.18,3.11,.18)
- }
- for(const z of [-.62,.62])B('oak',0x684127,0,3.19,z,2.1,.22,.24)
- B('oak',0x6e4228,0,2.96,0,1.89,.17,.18)
- B('oak',0x7c5034,0,1.06,0,1.83,1.45,.16)
- for(let j=-2;j<=2;j++)slab(0x9e9c92,.32*j,1.11,-.092,.29,1.07,.032,'metal')
- P.roof('slate',0x545654,0,3.28,0,2.42,2.05,1,1.16,.025)
- P.rect(0,1.57,0,1.83,3.37,1.34)
+ // Keep the old tower’s daylight slots. Shared wayside geometry now
+ // supplies the visible two-tiered belfry and its individual post contacts.
+ P.reserve(()=>{
+   P.frame(515.44,-70.15,.41)
+   for(const x of [-.81,.81])for(const z of [-.62,.62]){
+    B('stone',0x9f9a8b,x,.07,z,.34,.46,.34)
+    B('oak',0x845531,x,1.76,z,.18,3.11,.18)
+   }
+   for(const z of [-.62,.62])B('oak',0x684127,0,3.19,z,2.1,.22,.24)
+   B('oak',0x6e4228,0,2.96,0,1.89,.17,.18)
+   B('oak',0x7c5034,0,1.06,0,1.83,1.45,.16)
+   for(let j=-2;j<=2;j++)slab(0x9e9c92,.32*j,1.11,-.092,.29,1.07,.032,'metal')
+   P.roof('slate',0x545654,0,3.28,0,2.42,2.05,1,1.16,.025)
+ })
  // Crosses, slabs and monuments share a local frame with their collision shape.
  for(const [i,[x,z,w,d,a,t,,tone]] of site.plots.entries()){
   const seed=hash(i,734)

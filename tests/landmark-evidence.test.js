@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {checkEvidence, checkVersion, inventory} from '../tools/landmark-evidence.mjs';
 
-test('the bilingual sources, all four inventories and every period agree', () => {
+test('the bilingual sources, all seven inventories and every period agree', () => {
   const summaries = checkEvidence();
-  for (const version of ['sophia/1910', 'sophia/1955', 'sophia/2026', 'manor/1955', 'manor/2026', 'margaret/1955', 'margaret/2026', 'chapel/1955', 'chapel/2026']) {
+  for (const version of ['sophia/1910', 'sophia/1955', 'sophia/2026', 'manor/1955', 'manor/2026', 'margaret/1955', 'margaret/2026', 'chapel/1955', 'chapel/2026', 'rakoczi/1910', 'belfry/2026', 'nepomuk/2026']) {
     const [site, state] = version.split('/');
     assert(summaries.some(s => s.startsWith(site + '/versions/' + state + '.md ')), version);
   }

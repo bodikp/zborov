@@ -9,6 +9,7 @@ import {familyById} from '../../assets/architecture/catalog.js';
 import {connectCamera,readCamera} from '../../assets/scenes/lab-camera.js';
 import {init} from './engine.js';
 import {homestead} from '../../assets/scenes/homestead.js';
+import {wayside} from '../../assets/architecture/wayside.js';
 import {landmarks} from '../../assets/scenes/landmarks.js';
 import {dragPreference,motionPad} from '../renderer/navigation.js';
 
@@ -18,7 +19,8 @@ const $=id=>document.getElementById(id);
 const studies=landmarks.filter(p=>['manor','sophia','margaret','chapel'].includes(p.id))
   .map(p=>({...p,id:p.id+'-1955',source:p.id,year:1955,label:p.label+' · Study',title:p.title+' · Approximate exterior'}));
 const regional=[2026,1955].map(year=>({id:'regional-'+year,title:'Regional houses',label:'Regional houses',year,kind:'regional'}));
-const scenes=[...landmarks,...studies,...regional,{id:'duklianska',title:'G13 · Duklianska',label:'Duklianska · G13',year:2026}];
+const monuments=wayside.map(p=>({...p,label:p.name,title:p.sk,kind:'wayside'}));
+const scenes=[...landmarks,...studies,...regional,...monuments,{id:'duklianska',title:'G13 · Duklianska',label:'Duklianska · G13',year:2026}];
 const cameras={duklianska:3,manor:0,sophia:1,footbridge:2,village:3,'village-1955':3,
   bridge:4,margaret:5,chapel:6,valley:7,homestead:3};
 const place=$('place'),panel=$('panel'),message=$('notice');
@@ -64,8 +66,9 @@ function route(){
   $('geometry').hidden=id==='duklianska';
   stopStreet();
   $('context').textContent=kind==='demo'?'Fictional furnished yard · Integration study':title+' · '+year;
-  const sceneId=current.source?'village-1955':kind==='regional'?(year===1955?'village-1955':'village'):id;
-  $('familyLink').hidden=kind!=='regional';
+  const sceneId=kind==='wayside'?'village':current.source?'village-1955':kind==='regional'?(year===1955?'village-1955':'village'):id;
+  $('familyLink').hidden=kind!=='regional'&&kind!=='wayside';
+  $('familyLink').textContent=kind==='wayside'?'Reference study':'House study';
   connectCamera($('geometry'),'./world/?scene#'+sceneId,sceneId,pose);
   window.updateStudy?.({page:'production',id:sceneId,title:current.label+' · '+year,year,pose,from:'production',active:'render',settings:()=>{toggle(true);$('light').focus()}});
   $('comparisonLink').hidden=!['sophia','homestead','duklianska'].includes(id);
@@ -74,6 +77,13 @@ function route(){
   if(running)engine.stopTest();
   engine.era(year);walking(false);
   if(kind==='castle')engine.look(0,true);
+  else if(kind==='wayside'){
+    const [u,v,a]=current.anchor,[x,z]=at(u,v),h=H(x,z)+(current.rise??0),d=current.height*1.65;
+    const offset=id==='nepomuk'?-.49:.23;
+    const [X,Z]=at(u+d*Math.sin(a+offset),v+d*Math.cos(a+offset));
+    engine.direct([X,H(X,Z)+1.7,Z],[x,h+current.height*.45,z],43);
+    $('familyLink').href='heritage.html#'+id;
+  }
   else if(kind==='regional'){
     const list=estates[year].architecture;
     const requested=new URLSearchParams(location.search).get('building');

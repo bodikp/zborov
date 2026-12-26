@@ -131,3 +131,21 @@ Fotografie expozície v Šerédyho kaštieli nájdete pod číslami [S23–S33](
 | LM-ANNE-38 | PDF | 2020–2021 | [Kaplnka sv. Anny od ulice, obr. 38](https://www.epa.hu/05100/05193/00009/pdf/EPA05193_tortenelem_es_muzeologia_2020-2021_1-2_055-140.pdf#page=69) | Éva Gyulai · epa.hu · PDF s. 69 · Dátum vydania, snímka nedatovaná. |
 | LM-ANNE-39 | PDF | 2020–2021 | [Oltár Kaplnky sv. Anny, obr. 39](https://www.epa.hu/05100/05193/00009/pdf/EPA05193_tortenelem_es_muzeologia_2020-2021_1-2_055-140.pdf#page=70) | Éva Gyulai · epa.hu · PDF s. 70 · Dátum vydania, snímka nedatovaná. |
 | LM-160 | PDF | 2024 | [Mariana Čentéšová, Kniha, 2024, obr. 3](https://casopiskniha.snk.sk/fileadmin/user_upload/I_2024/6.pdf#page=5) | casopiskniha.snk.sk · PDF s. 5 |
+
+
+## Kaštieľ, zvonica a most
+
+| ID | Typ | Dátum | Zdroj | Autor a poznámky |
+| --- | --- | --- | --- | --- |
+| RK-08 | PDF | 1911 | [Rákociho kaštieľ s kostolom sv. Žofie, obr. 27](https://www.epa.hu/05100/05193/00009/pdf/EPA05193_tortenelem_es_muzeologia_2020-2021_1-2_055-140.pdf#page=47) | Éva Gyulai · ZM KGy 113257 · p. 101 |
+| SJ-01 | snímka | 2017-05-12 | [Povodeň na Kamenci a kaplnka pri moste](https://www.zborov.sk/evt_image.php?img=6352&v=1746132134) | Obec Zborov · EXIF · [518](https://www.zborov.sk/zivot-a-dianie/fotogaleria-1/ostatne-fotogalerie/prietrz-mracien-a-vyliaty-potok-v-zborove-518sk.html) |
+| SJ-02 | mapa | 2026 | [Sv. Ján pri Hlavnej](https://www.openstreetmap.org/node/2823268157) | OpenStreetMap · 2823268157 · ODbL |
+| SJ-03 | PDF | 1816 | [Socha pri moste, parcela 223](https://www.zborov.sk/e_download.php?file=/data/editor/129sk_29.pdf&original=ZP_%C3%9APN_ZBOROV_C_I.pdf#page=17) | Obec Zborov · ÚPN §2.2.2.3 · ÚZPF 1866/0 |
+| SJ-04 | snímka | 2011-08-05 | [Informačná tabuľa obce, pamiatka 4](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia32.JPG) | Jozef Kotulič · Wikimedia Commons |
+| BEL-01 | snímka | 2012-07-14 | [Zvonica od cesty](https://commons.wikimedia.org/wiki/File:Military_cemetery_1939-45,_Zborov,_Slovakia-5560.jpg) | Raimond Spekking · Wikimedia Commons · 5560 |
+| BEL-02 | snímka | 2011-08-05 | [Strecha a kríž](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia4.JPG) | Jozef Kotulič · Wikimedia Commons · 4 |
+| BEL-03 | snímka | 2016-05-08 | [Chodník a drevené stĺpy](https://www.zborov.sk/evt_image.php?img=6629&v=1746132135) | Obec Zborov · EXIF |
+| BEL-04 | snímka | 2012-07-14 | [Pamätný kríž](https://commons.wikimedia.org/wiki/File:Military_cemetery_1939-45,_Zborov,_Slovakia-5553.jpg) | Raimond Spekking · Wikimedia Commons · 5553 |
+| BEL-05 | galéria | — | [Vojenský cintorín, 21 súborov](https://commons.wikimedia.org/wiki/Category:Military_cemetery_World_War_II,_Zborov) | Wikimedia Commons |
+| BEL-06 | galéria | — | [Údržba a vstup](https://www.zborov.sk/zivot-a-dianie/fotogaleria-1/rozne/mladi-ludia-z-nemecka-pomahali-v-zborove-247sk.html) | Obec Zborov |
+| BEL-07 | snímka | 2017-05-08 | [Pietna spomienka pri zvonici](https://www.zborov.sk/evt_image.php?img=6364&v=1746132134) | Obec Zborov · EXIF |
