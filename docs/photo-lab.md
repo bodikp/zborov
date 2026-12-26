@@ -120,7 +120,7 @@ In the parish studies **Grounds** shows the neighbouring building at its survey 
 
 For Košice see the [cathedral register](#košice). The following placement and grid conventions describe Zborov.
 
-[landmark-register.mjs](../tools/landmark-register.mjs) joins the four building tables in the catalogue to [landmark-views.json](../assets/scenes/landmark-views.json) by ID. Keep one row per record. Use a null pose for unplaced records. To promote an edited placement, copy its pose, aspect, width and points into the matching entry. Omit points for estimates. Keep the source date and credit in the catalogue.
+[landmark-register.mjs](../tools/landmark-register.mjs) joins the four building tables in the [Zborov catalogue](landmarks-2026.md) to [landmark-views.json](../assets/scenes/landmark-views.json) by ID. Keep one row per record. Use a null pose for unplaced records. To promote an edited placement, copy its pose, aspect, width and points into the matching entry. Omit points for estimates. Keep the source date and credit in the catalogue.
 
 - Pose order is `[x, height, z, yaw, pitch, verticalFov, shift, roll]`. Horizontal position uses the building's local survey frame. Zero yaw looks toward negative Z and positive yaw turns toward positive X. Positive pitch looks up. Angles are degrees and shift is a fraction of image height.
 - Each control point is `[x, y, z, photoX, photoY]`. Image coordinates start at the top left at the registered width, with height equal to width divided by aspect. Use the full image bounds.
