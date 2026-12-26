@@ -148,8 +148,63 @@ function sourcesPage(){
     <p>The linked comparisons illustrate appearance. Only the credited comparison files already held by the Lab are served here. Open original files to check rights. Inspect material, species and age separately.</p>
     <p>For streets without a verified side view, seek a dated, permitted survey from both sides of the street. Include adjacent houses, the verge, entrances and obstructing vegetation.</p></div>`;
 }
+let buildList;
+async function renderBuildList(){
+  page.innerHTML='<p role="status">Loading photo comparisons…</p>';
+  try {
+    if(!buildList){
+      const response=await fetch('survey.json');
+      if(!response.ok) throw Error(response.status);
+      buildList=await response.json();
+    }
+    if(current!=='build')return;
+    const {counts,screened,groups,examples,items}=buildList;
+    const useLink=(key,label)=>`<a href="photos.html?use=${key}">${fmt(counts[key]||0)} ${label}</a>`;
+    const photo=id=>{
+      const r=examples[id];
+      const preview=r.thumbnailUrl && /^(CC0 |CC BY(?:-SA)? |Public domain$)/.test(r.license);
+      const credit=[r.credit,r.source!==r.credit&&r.source,r.date,r.license].filter(Boolean).join(' · ');
+      return `<a class="sample" href="photos.html#${esc(id)}">
+        ${preview?`<img loading="lazy" referrerpolicy="no-referrer" src="${esc(r.thumbnailUrl)}" alt="${esc(r.title)}">`:''}
+        <strong>${esc(id)} ↗</strong><span>${esc(r.note)}</span><small>${esc(credit)}</small></a>`;
+    };
+    const entry=item=>`<details class="group decision" ${item===items[0]?'open':''}>
+      <summary><span>${esc(item.name)}</span><small>${esc(item.action)}</small></summary>
+      <div class="brief"><p>${esc(item.check)}</p>
+        <p><b>Parameters</b> ${esc(item.inputs)}</p>
+        ${item.candidates.length?`<p><b>Compare existing designs</b> ${item.candidates.map(esc).join(' · ')}</p>`:''}
+        <div class="samples">${item.exampleIds.map(photo).join('')}</div>
+      </div></details>`;
+    const sections={House:'House templates',Material:'Materials',Asset:'Shared parts and planting'};
+    page.innerHTML=`<section class="reviewIntro"><div class="eyebrow">Photo review · G21–22</div>
+      <h2>What to build next</h2>
+      <p>${useLink('Form','house views')} fall into ${fmt(groups)} groups of related shots. ${useLink('Detail','detail views')}
+        and ${useLink('Setting','landscape views')} help connect each house to the street.</p>
+      <p>These are proposals. Open one to see its parameters, what to check and the source photos.
+        Several views can show the same house. The main road is overrepresented.</p>
+      <details><summary>How we screened ${fmt(screened)} records</summary>
+        <p>We reviewed available thumbnails, photos and cited pages for features useful in the modern village.
+        The model year is separate from the date of the photo. View groups collect related shots and can contain several buildings.</p>
+        <p>We kept ${useLink('History','historical references')}, ${useLink('Comparison','comparison images')}
+        and ${useLink('Context','other records')} separate. The last group includes castle views, events and distant approaches.</p>
+        <p>Outside the visual review were ${useLink('Index','gallery indexes')}, ${useLink('Unavailable','unavailable archive records')}
+        and ${fmt(counts.Excluded)} Google Street View links. ${counts.Pending?useLink('Pending','new records await review.'):''}
+        Earlier survey tabs retain their original sources.</p>
+        <p>Existing designs are engineering references. Confirm their visible features independently using the linked evidence.
+        An observation supports only the features described. Check reuse rights at the source.</p></details></section>
+      ${Object.entries(sections).map(([kind,title])=>{
+        const list=items.filter(p=>p.kind===kind);
+        return `<section class="decisions"><h2>${title} <em>${list.length}</em></h2>${list.map(entry).join('')}</section>`;
+      }).join('')}`;
+    for(const img of page.querySelectorAll('.sample img'))img.onerror=()=>img.remove();
+  }catch(error){
+    if(current==='build')page.innerHTML='<p>Could not load the build list. Try the <a href="photos.html?use=Form">house photos</a>.</p>';
+  }
+}
+
 function render(){
   const {classes,examples,buildings,uses}=data;
+  if(current==='build'){renderBuildList();return;}
   if(current==='sources'){page.innerHTML=sourcesPage();return;}
   if(current==='views') cameras();
   if(current==='examples')page.innerHTML=`<p class="lede">Trace a feature to its source. The same property can appear in several records. The earlier descriptions and regional comparisons are labelled separately.</p>`+
@@ -208,7 +263,7 @@ function render(){
 
 function route(){
   const [target,id]=location.hash.slice(1).split('/');
-  const tab=['classes','examples','sources','buildings'].includes(target)?target:'views';
+  const tab=['build','classes','examples','sources','buildings'].includes(target)?target:'views';
   const detail=tab==='classes'&&Object.hasOwn(byClass,id)?explain(byClass[id]):
     tab==='examples'&&Object.hasOwn(byExample,id)?card(byExample[id],true):null;
   if(!detail&&dialog.open)dialog.close();

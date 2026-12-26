@@ -40,3 +40,13 @@ dialog{padding:0 22px 26px;width:min(95%,760px);background:var(--paper);color:in
 footer{border-top:1px solid var(--rule);margin-top:35px;padding:22px 0 48px;color:var(--mute);font-size:.8rem}footer p{margin-bottom:5px}
 @media(max-width:860px){.spread{grid-template-columns:1fr}.maparea{min-height:300px}#feature{border:0}.line{grid-template-columns:44px 1fr 100px 75px}.line>span:nth-last-child(-n+2){display:none}.source{grid-template-columns:1fr 1fr}.source p{grid-column:1/-1}.line img,.symbol{width:40px}}
 @media(max-width:570px){.mast{gap:9px;min-height:58px;font-size:.78rem}.brand{font-size:1.16rem;gap:4px}.brand img{width:24px}.mast>a:nth-child(2){display:none}.title{padding:22px 0 10px;gap:8px}h1{font-size:2.25rem}.title .eyebrow{font-size:.63rem}.download summary{padding:6px;font-size:.76rem}.download{margin-left:auto}nav{gap:0 15px}nav a{font-size:.86rem;padding:7px 0}#page{margin-top:16px}.maparea{min-height:275px}.tools input{flex-basis:100%}.tools select{flex:1;min-width:132px}.tools select,.tools input{font-size:1rem}.line{grid-template-columns:40px 1fr 78px;gap:8px;padding:9px}.line>span:nth-last-child(3){display:none}.card{padding:16px}.source{gap:7px}.source p{font-size:.89rem}.group summary{padding:12px}.group summary small{max-width:36%}dialog{padding:0 12px 12px}.action,button{font-size:.83rem}.actions{gap:7px}}
+.reviewIntro{max-width:76ch}.reviewIntro h2{margin:9px 0 13px}
+.reviewIntro p,.brief p{margin:8px 0;color:var(--mute)}
+.reviewIntro a,.reviewIntro summary,.brief b{color:var(--ink);font-weight:600}.reviewIntro summary{margin-top:12px}
+.decisions{margin:32px 0}.decisions h2{margin-bottom:14px}
+.decision summary small{font-size:.9rem;color:var(--rust)}
+.brief{padding:0 20px 20px}.brief p{max-width:83ch}.brief b{margin-right:.5em}
+.samples{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));margin-top:18px}
+.sample{display:flex;flex-direction:column;gap:7px;border-top:1px solid var(--rule);padding-top:14px;text-decoration:none;overflow-wrap:anywhere}
+.sample strong{font-size:.9rem;text-decoration:underline}.sample small{color:var(--mute);font-size:.83rem}
+.sample img{width:100%;aspect-ratio:16/9;object-fit:contain;background:var(--wash);border-radius:6px}

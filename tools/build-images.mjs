@@ -1,6 +1,7 @@
 // Compile URL records only. Neither a build nor a test requests external photos.
 import {mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
+import {buildPlan,checkSources,reviewInventory} from './discovery/survey.mjs';
 import {readPairs} from '../research/find.mjs';
 import {registerLandmarks} from './landmark-register.mjs';
 
@@ -75,25 +76,26 @@ export function readImages() {
     return batch;
   });
   const ids = validateImages(rows);
-  for (const {en} of readPairs()) {
-    if (['image','gallery','plan','panorama'].includes(en.type) && !ids.has(en.id))
-      throw Error('Missing research photo ' + en.id);
-  }
+  checkSources(ids,readPairs());
   const studies = new Set();
   for (const {id} of registerLandmarks()) {
     if (!ids.has(id)) throw Error('Missing Photo Lab view ' + id);
     studies.add(ids.get(id).id);
   }
-  return rows.map(item => ({
+  return reviewInventory(rows.map(item => ({
     ...item, collection: collections.get(item.id),
+    ...(item.notes==='Title describes the album. Individual frame not reviewed.' ? {notes:'Title describes the album.'} : {}),
     ...(studies.has(item.id) ? {photoLab: 'landmarks.html#' + item.id} : {})
-  }));
+  })));
 }
 
 export function buildImages() {
   const rows = readImages();
+  const plan = buildPlan(rows);
   mkdirSync('dist',{recursive:true});
   writeFileSync('dist/images.json',JSON.stringify(rows)+'\n');
+  writeFileSync('dist/survey.json',JSON.stringify(plan)+'\n');
+  console.log('G22 screened',plan.screened,plan.counts);
   console.log('Photos:', rows.length, 'records,',rows.filter(r=>r.imageUrl).length,'direct image links');
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) buildImages();

@@ -29,10 +29,18 @@ function era(date='') {
   return year;
 }
 
+const surveyUse = {
+  Form:'House form', Detail:'Street or building detail', Setting:'Landscape and setting',
+  History:'Historical reference', Comparison:'Comparison only', Context:'Screened · other subjects',
+  Index:'Gallery index', Unavailable:'Source unavailable', Excluded:'Outside this study', Pending:'Awaiting review'
+};
+const periodName = y=>({1910:'1910s',1955:'1950s',2026:'Modern · 2026'})[y];
+const tagsFor = r=>[...new Set([...(r.tags || []), ...(r.review.tags || [])])];
 const filters = {
+  use:r=>surveyUse[r.review.use], period:r=>r.review.periods.map(periodName),
   collection:r=>names[r.collection] || r.collection,
   source:r=>r.source, era:r=>era(r.date), license:r=>r.license || 'Unverified',
-  tag:r=>r.tags || [], geo:r=>r.location ? 'With coordinates' : 'Without coordinates'
+  tag:tagsFor, geo:r=>r.location ? 'With coordinates' : 'Without coordinates'
 };
 function node(tag, text, parent, cls) {
   const el = document.createElement(tag);
@@ -83,6 +91,7 @@ function card(r) {
   node('span',r.id,top);
   node('span',r.date || 'Undated',top);
   node('strong',r.title,el);
+  if (r.review.note && r.review.use!=='Comparison') node('span',r.review.note,el,'observation');
   node('span',[r.credit, r.source!==r.credit && r.source, r.license].filter(Boolean).join(' · '),el,'byline');
   el.onclick=()=>openRecord(r);
 }
@@ -127,6 +136,11 @@ function openRecord(r) {
     return node('dd',value,$('metadata'));
   };
   field('Date',r.date || 'Undated');
+  field('Survey use',filters.use(r));
+  if (r.review.periods.length) field('Model reference',filters.period(r).join(' · '));
+  if (r.review.group) field('View group',r.review.group);
+  if (r.review.note && r.review.note!==r.notes) field('Observation',r.review.note);
+  if (r.review.use==='Unavailable') field('Access','The archive PDF was unavailable during review. No visual claims used.');
   field('Source',r.source);
   if (r.credit) field('Credit',r.credit);
   const cc = r.license?.match(/^CC (BY(?:-SA)?) (\d\.\d)(?: ([a-z]+))?$/);
@@ -144,7 +158,7 @@ function openRecord(r) {
   if (r.photoLab) link($('related'),'Compare with the 3D model ↗',r.photoLab);
   if (r.cropOf) link($('related'),'Parent image · '+r.cropOf,'#'+r.cropOf);
   for (const ref of r.references || []) link($('related'),ref.label+' ↗',ref.url);
-  for (const tag of r.tags || []) {
+  for (const tag of tagsFor(r)) {
     const button=node('button',tag,$('keywords'));
     button.onclick=()=>{
       detail.close();
@@ -160,19 +174,26 @@ function openRecord(r) {
 }
 function fromHash() {
   const item = byId.get(location.hash.slice(1));
-  if (item && results.includes(item)) openRecord(item);
+  if (!item) return;
+  if (!results.includes(item)) {
+    $('filters').reset();
+    search();
+  }
+  openRecord(item);
 }
 function init(data) {
   rows = data.sort((a,b)=>rank(a)-rank(b));
   for (const r of rows) {
     for (const id of [r.id,...r.aliases || []]) byId.set(id,r);
     r.searchText=normalize([r.id,r.title,r.credit,r.source,r.notes,r.date,r.license,filters.collection(r),
-      ...(r.aliases||[]),...(r.tags||[]),...(r.references||[]).map(x=>x.label)].join(' '));
+      r.review.note,r.review.group,...(r.aliases||[]),...tagsFor(r),...(r.references||[]).map(x=>x.label)].join(' '));
   }
   for (const [key,get] of Object.entries(filters)) {
     for (const value of [...new Set(rows.flatMap(get))].sort((a,b)=>a.localeCompare(b,'en')))
       $(key).add(new Option(value,value));
   }
+  const use = new URLSearchParams(location.search).get('use');
+  if (Object.hasOwn(surveyUse,use)) $('use').value=surveyUse[use];
   $('filters').onsubmit = e=>e.preventDefault();
   $('filters').oninput = search;
   $('preview').oninput = search;

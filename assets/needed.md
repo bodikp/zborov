@@ -1,6 +1,8 @@
 # Assets needed for Zborov
 
-Start with **V1, V2 and F1** on the 2026 street. Build the assets as reusable recipes and inspect them in the Lab. The street integration can proceed with existing substitutes. A period in this list describes the intended use of a variant. Each placement still needs its own evidence.
+For the **G22 village survey**, use the [2026 build list](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build) and its [source](../tools/discovery/requirements.mjs). It gives parameters, photo IDs and a check for each proposed item. The [shared procedure](../docs/world-building.md#survey-ordinary-streets-before-designing-a-family) separates this evidence from the earlier Street View references below.
+
+For the earlier Duklianska pilot, start with **V1, V2 and F1** on the 2026 street. Build the assets as reusable recipes and inspect them in the Lab. The street integration can proceed with existing substitutes. A period in this list describes the intended use of a variant. Each placement still needs its own evidence.
 
 The [regional house studies](architecture/catalog.js) now cover common openings, entry stairs, rails, garage doors and several roof and wall finishes. [Shrub studies](vegetation/shrubs.js) provide a clipped hedge, flowering bank and upright screen. Extend those components for V1 and H1–H2. We still need evidence for species, gate breaks, construction details and weathering. Follow the [shared procedure](../docs/world-building.md#regional-houses-in-practice).
 
