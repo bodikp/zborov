@@ -8,12 +8,14 @@
 
 [G7 · Street atlas / Atlas ulíc](https://zborov-lab.bodikp.chatgpt.site/g7.html) · [Coverage and reproduction / Pokrytie a reprodukcia](docs/g7.md) · [Photo sources / Fotografie](docs/g7-photos.md)
 
-[How we build Zborov](docs/world-building.md) · [Build both sites and review the module boundaries](docs/architecture.md)
+[World building](docs/world-building.md) · [Zborov evidence](evidence/README.md) · [Košice Old Town](kosice/evidence/README.md) · [Build both sites and review the module boundaries](docs/architecture.md)
 
 [Open the public Asset Lab](https://zborov-lab.bodikp.chatgpt.site/) to inspect procedural 3D assets, compare them with photographs and explore outdoor scenes. Use the four tabs to find the following studies.
 
 | Tab | What to open |
 | --- | --- |
+| Places | [Shared studies and town evidence](https://zborov-lab.bodikp.chatgpt.site/places.html) for Zborov and Košice. |
+| Photos | [Zborov](https://zborov-lab.bodikp.chatgpt.site/photos.html) or [Košice](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=kosice). Search the selected inventory by ID, period or subject. |
 | Assets | [Landmarks](https://zborov-lab.bodikp.chatgpt.site/#landmarks/sophia/orbit), houses, objects, vegetation, ground and materials. Search by English or Slovak name. Use the filters for camera registrations, photo references and baked lighting. |
 | Scenes | [Village locations](https://zborov-lab.bodikp.chatgpt.site/world/?scene#sophia), castle, streets, construction bays, farmsteads, landscapes and integration tests. Search for Street Atlas (G7), Duklianska 26–30 (G8) or SNP walk. |
 | Map | [North-up plan](https://zborov-lab.bodikp.chatgpt.site/world/), 3D and [Review](https://zborov-lab.bodikp.chatgpt.site/world/#review/sophia/R38). Search by location, survey feature ID, street address or registered camera. The plan and review work without WebGL 2. |

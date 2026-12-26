@@ -53,7 +53,7 @@ Some links open archives covering much of Slovakia. Check file sizes and coverag
 | ID | Type | Date | Source | Credit and notes |
 | --- | --- | --- | --- | --- |
 | MP-164 | dataset | — | [GKÚ orthophoto products](https://www.gku.sk/gku/produkty-sluzby/na-stiahnutie/zbgis.html#ortofoto) | gku.sk |
-| MP-165 | pdf | 2023–25 | [Orthophoto technical report](https://www.skgeodesy.sk/files/gku/produkty-sluzby/zbgis/technicka_sprava_ortofotomozaika_sr_2023-2025.pdf) | skgeodesy.sk |
+| MP-165 | pdf | 2023–25 | [Orthophoto technical report](https://www.gku.sk/files/gku/produkty-sluzby/zbgis/technicka_sprava_ortofotomozaika_sr_2023-2025.pdf) | gku.sk |
 | MP-166 | dataset | — | [Orthophoto sheet index](https://www.gku.sk/files/gku/produkty-sluzby/na-stiahnutie/klad_ml_ortofoto_shp.zip) | gku.sk |
 | MP-167 | dataset | 2025 | [Eastern Slovakia RGB archive 2, very large](https://opendata.skgeodesy.sk/static/Ortofotomozaika_SR/3_cyklus_2023-2025/Ortofoto_2025_vychod_rgb_2.zip) | opendata.skgeodesy.sk · Large download. |
 | MP-168 | dataset | — | [Flight footprint archive](https://opendata.skgeodesy.sk/static/Ortofotomozaika_SR/prehlady-lms/lms_datum_snimkovania_3.zip) | opendata.skgeodesy.sk |
@@ -77,3 +77,13 @@ DMR gives bare terrain. DMP includes visible surfaces such as rooftops and trees
 | MP-102 | dataset | — | [DMP 1.0](https://opendata.skgeodesy.sk/static/LLS/DMP1/DMP1_0_sjtsk03_bpv.zip) | opendata.skgeodesy.sk |
 | MP-100 | dataset | — | [Copernicus GLO-30](https://registry.opendata.aws/copernicus-dem/) | registry.opendata.aws |
 | MP-069 | licence | — | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | creativecommons.org · Check the terms for each dataset. |
+
+## Shared survey indexes and satellite scenes
+
+| ID | Type | Date | Source | Credit and notes |
+| --- | --- | --- | --- | --- |
+| MP-175 | dataset | — | [Second-cycle LAS footprints by lot](https://opendata.skgeodesy.sk/static/LLS/Footprints/2_cyklus/las_footprints_s-jtsk03_2_cyklus_shp.zip) | ÚGKK SR · S-JTSK03. Check the included lots against MP-095. |
+| MP-176 | doc | — | [Sentinel-2 mission and band resolutions](https://sentiwiki.copernicus.eu/web/s2-mission) · [Level-2A processing and scene classification](https://sentiwiki.copernicus.eu/web/s2-processing) | Copernicus · SCL is a quality and scene classification layer. |
+| MP-177 | dataset | 2025-07-02 | [S2C 34UEV · Košice and Zborov](https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_34UEV_20250702_0_L2A) | Copernicus Sentinel-2 L2A via Earth Search · use the scl asset. |
+| MP-178 | dataset | 2025-08-13 | [S2B 34UEV · Košice and Zborov](https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_34UEV_20250813_1_L2A) | Copernicus Sentinel-2 L2A via Earth Search · second summer observation. |
+| MP-179 | doc | 2025–26 | [Košice town planning](https://www.kosice.sk/obcan/uzemne-planovanie) · [City plan portal](https://opendata.kosice.sk/pages/uzemny-plan) | City of Košice · effective dates and amendments. Verify construction separately. |

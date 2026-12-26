@@ -75,3 +75,8 @@ dt{color:var(--mute)}dd{margin:0;font-weight:550}
 }
 @media(prefers-reduced-motion:reduce){.frame img{transition:none}}
 .observation{font-size:.9rem;line-height:1.4;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.towns{display:flex;gap:4px;margin:0 0 24px;font-weight:650;font-size:14px}
+.towns a{padding:8px 16px;border-radius:20px;text-decoration:none;border:1px solid var(--rule)}
+.towns a[aria-current]{background:var(--ink);color:white;border-color:var(--ink)}
+.towns a:not([aria-current]):hover{background:var(--wash)}
+#setNote{margin:12px 0 0;font-size:14px}

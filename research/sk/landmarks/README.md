@@ -153,3 +153,9 @@ Fotografie expozície v Šerédyho kaštieli nájdete pod číslami [S23–S33](
 | BEL-05 | galéria | — | [Vojenský cintorín, 21 súborov](https://commons.wikimedia.org/wiki/Category:Military_cemetery_World_War_II,_Zborov) | Wikimedia Commons |
 | BEL-06 | galéria | — | [Údržba a vstup](https://www.zborov.sk/zivot-a-dianie/fotogaleria-1/rozne/mladi-ludia-z-nemecka-pomahali-v-zborove-247sk.html) | Obec Zborov |
 | BEL-07 | snímka | 2017-05-08 | [Pietna spomienka pri zvonici](https://www.zborov.sk/evt_image.php?img=6364&v=1746132134) | Obec Zborov · EXIF |
+
+## Košice · Dóm svätej Alžbety
+
+| ID | Typ | Dátum | Zdroj | Autor a poznámky |
+| --- | --- | --- | --- | --- |
+| LM-KE01 | článok | 1877–1896, 1906 | [História dómu](https://domsvalzbety.sk/historia/) | Farnosť · udalosti v časti o Steindlovi. Zmenila sa dispozícia a klenby. Krypta pod severnou loďou pribudla v roku 1906. |

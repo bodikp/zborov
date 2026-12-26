@@ -2,6 +2,16 @@
 
 Before editing, follow the [shared evidence procedure](../world-building.md#landmark-evidence). Each **inventory** lists sources and leads. Each **period file** records which features they support, what the model does with them and what still needs checking.
 
+## Košice · Staré Mesto
+
+| Landmark | Inventory | Proposed present study | Historical comparison |
+| --- | --- | --- | --- |
+| St Elisabeth Cathedral · Dóm svätej Alžbety | [Structure and interior](ke-elisabeth/evidence.md) | [2026](ke-elisabeth/versions/2026.md) | [Around 1910](ke-elisabeth/versions/1910.md) |
+
+These are evidence studies. The [Košice survey](../../kosice/evidence/README.md) has no fitted cameras or visitor model yet.
+
+## Zborov
+
 | Landmark | Inventory | Village models | Isolated study |
 | --- | --- | --- | --- |
 | St Sophia · Kostol sv. Žofie | [Church and adjoining estate](sophia/evidence.md) | [1955](sophia/versions/1955.md) · [2026](sophia/versions/2026.md) | [1910](sophia/versions/1910.md) |
@@ -13,6 +23,8 @@ Before editing, follow the [shared evidence procedure](../world-building.md#land
 | St John of Nepomuk · Sv. Ján Nepomucký | [Sources](nepomuk/evidence.md) | [2026](nepomuk/versions/2026.md) | — |
 
 ## Period coverage
+
+These placements and studies refer to Zborov.
 
 The mid-century village is **1955**. A missing model can mean that the structure was absent, that research remains open, or that a separate exterior still needs building. Keep these cases distinct.
 

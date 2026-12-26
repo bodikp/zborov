@@ -91,7 +91,7 @@ function select(){
   const {id,name,year,width,depth,parts:p}=model;
   $('family').value=id;
   $('title').textContent=name;
-  document.title=name+' · Zborov Lab';
+  document.title=name+' · Asset Lab';
   $('folio').textContent=`Šariš   /   ${year}   /   ${String($('family').selectedIndex+1).padStart(2,'0')} of ${families.length}`;
   $('width').min=p.passage?8:p.garage?(p.service?p.bays*3:9):p.shutters?9:Math.max(3,Math.ceil(p.bays*1.83));
   if(p.study)$('width').min=['hip','end'].includes(p.study)?4:8;

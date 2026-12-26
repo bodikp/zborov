@@ -53,7 +53,7 @@ Niektoré odkazy vedú na archívy pokrývajúce veľkú časť Slovenska. Najpr
 | ID | Typ | Dátum | Zdroj | Autorstvo a poznámky |
 | --- | --- | --- | --- | --- |
 | MP-164 | údaje | — | [Ortofotomapy GKÚ](https://www.gku.sk/gku/produkty-sluzby/na-stiahnutie/zbgis.html#ortofoto) | gku.sk |
-| MP-165 | PDF | 2023–25 | [Technická správa k ortofotomape](https://www.skgeodesy.sk/files/gku/produkty-sluzby/zbgis/technicka_sprava_ortofotomozaika_sr_2023-2025.pdf) | skgeodesy.sk |
+| MP-165 | PDF | 2023–25 | [Technická správa k ortofotomape](https://www.gku.sk/files/gku/produkty-sluzby/zbgis/technicka_sprava_ortofotomozaika_sr_2023-2025.pdf) | gku.sk |
 | MP-166 | údaje | — | [Klad listov ortofotomapy](https://www.gku.sk/files/gku/produkty-sluzby/na-stiahnutie/klad_ml_ortofoto_shp.zip) | gku.sk |
 | MP-167 | údaje | 2025 | [Východné Slovensko, archív RGB č. 2, veľmi veľký súbor](https://opendata.skgeodesy.sk/static/Ortofotomozaika_SR/3_cyklus_2023-2025/Ortofoto_2025_vychod_rgb_2.zip) | opendata.skgeodesy.sk · Veľký súbor na stiahnutie. |
 | MP-168 | údaje | — | [Archív pokrytia leteckým snímkovaním](https://opendata.skgeodesy.sk/static/Ortofotomozaika_SR/prehlady-lms/lms_datum_snimkovania_3.zip) | opendata.skgeodesy.sk |
@@ -77,3 +77,13 @@ Digitálny model reliéfu (DMR) zachytáva terén bez stavieb a porastov. Digit�
 | MP-102 | údaje | — | [DMP 1.0](https://opendata.skgeodesy.sk/static/LLS/DMP1/DMP1_0_sjtsk03_bpv.zip) | opendata.skgeodesy.sk |
 | MP-100 | údaje | — | [Copernicus GLO-30](https://registry.opendata.aws/copernicus-dem/) | registry.opendata.aws |
 | MP-069 | licencia | — | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | creativecommons.org · Overte podmienky pri každej množine údajov. |
+
+## Spoločné prehľady meraní a družicové snímky
+
+| ID | Typ | Dátum | Zdroj | Autor a poznámky |
+| --- | --- | --- | --- | --- |
+| MP-175 | údaje | — | [Pokrytie súbormi LAS podľa lokalít druhého cyklu](https://opendata.skgeodesy.sk/static/LLS/Footprints/2_cyklus/las_footprints_s-jtsk03_2_cyklus_shp.zip) | ÚGKK SR · S-JTSK03. Porovnať dostupné lokality s MP-095. |
+| MP-176 | dokument | — | [Sentinel-2 a rozlíšenie pásiem](https://sentiwiki.copernicus.eu/web/s2-mission) · [Spracovanie L2A a klasifikácia scény](https://sentiwiki.copernicus.eu/web/s2-processing) | Copernicus · SCL je vrstva kvality a klasifikácie scény. |
+| MP-177 | údaje | 2025-07-02 | [S2C 34UEV · Košice a Zborov](https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_34UEV_20250702_0_L2A) | Copernicus Sentinel-2 L2A cez Earth Search · použiť vrstvu scl. |
+| MP-178 | údaje | 2025-08-13 | [S2B 34UEV · Košice a Zborov](https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_34UEV_20250813_1_L2A) | Copernicus Sentinel-2 L2A cez Earth Search · druhé letné pozorovanie. |
+| MP-179 | dokument | 2025–26 | [Územné plánovanie mesta Košice](https://www.kosice.sk/obcan/uzemne-planovanie) · [Územný plán mesta](https://opendata.kosice.sk/pages/uzemny-plan) | Mesto Košice · účinnosť a zmeny plánu. Realizáciu overiť osobitne. |
