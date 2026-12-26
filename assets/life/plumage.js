@@ -8,26 +8,38 @@ function layer(rig,joint){
  rig.getObjectByName('chicken_'+joint).attach(part)
  return part
 }
-function vanes(white){
- const vertices=[],uv=[],colour=[],indices=[]
- function feather(base,end,width,bow,shade,tilt){
+// Build cambered vanes, with a narrow leading web and broader trailing
+// web. Two relative shapes change the spread and the lag at the free ends.
+function vanes(white,animated=false){
+ const vertices=[],uv=[],colour=[],indices=[],open=[],lag=[]
+ function feather(base,end,width,bow,shade,tilt,phase){
   const from=new T.Vector3(...base),to=new T.Vector3(...end)
   const axis=to.clone().sub(from).normalize()
-  const across=new T.Vector3(tilt,1-tilt,0).cross(axis).normalize()
+  const side=Math.sign(end[0])||1
+  const across=new T.Vector3(side*tilt,1-tilt,0).cross(axis).normalize()
   const normal=axis.clone().cross(across)
-  const tone=new T.Color(white?0xe2d8c4:0x94603d).multiplyScalar(shade)
-  const tip=new T.Color(white?0xaaa69d:0x382922)
-  for(let i=0;i<=12;i++){
-   const u=i/12,curve=sin(PI*u)
+  const tone=new T.Color(white?0xe7dccc:0xa16b47).multiplyScalar(shade)
+  const tip=new T.Color(white?0xbeb9af:0x483329)
+  for(let i=0;i<=20;i++){
+   const u=.5-.5*cos(PI*i/20),curve=sin(PI*u)
    const centre=from.clone().lerp(to,u).addScaledVector(normal,curve*bow)
-   for(let j=-2;j<=2;j++){
-    const v=j/2,k=vertices.length/3
-    const radius=width*(.04+Math.pow(curve,.53))*(.8+.3*u)
-    const p=centre.clone().addScaledVector(across,radius*v)
-     .addScaledVector(normal,-v*v*radius*.19)
-    const c=tone.clone().lerp(tip,u*u*.88).multiplyScalar(1.08-.22*Math.abs(v))
-    vertices.push(...p.toArray());uv.push(v/2+.5,u);colour.push(c.r,c.g,c.b)
-    if(i&&j>-2)indices.push(k-6,k-5,k,k-6,k,k-1)
+   centre.x+=side*.0025*sin(phase+u*5)*curve
+   const radius=width*(.013+curve**.49)*(.67+.57*u)
+   for(let j=-4;j<=4;j++){
+    const v=j/4,k=vertices.length/3
+    const curl=v*v*(.12+.13*u)+v*.12*sin(phase+u*4)
+    const p=centre.clone().addScaledVector(across,radius*v*(1+.17*v*side))
+     .addScaledVector(normal,-curl*radius)
+    const c=tone.clone().lerp(tip,u**2*.77)
+    const marking=.84+.18*cos(phase+u*7+v*2)+.12*cos(phase*3+v*2+u*17)
+    c.multiplyScalar(marking*(1.1-.16*Math.abs(v)))
+    vertices.push(p.x,p.y,p.z);uv.push(v/2+.5,u);colour.push(c.r,c.g,c.b)
+    if(animated){
+     const flex=u*u*(.68+.32*tilt)
+     open.push(side*.018*flex,(-.016*tilt+.003*cos(phase))*flex,.003*flex)
+     lag.push(.002*flex*sin(phase),(.014+.005*cos(phase))*flex,.008*flex)
+    }
+    if(i&&j>-4)indices.push(k-10,k-9,k,k-10,k,k-1)
    }
   }
  }
@@ -37,29 +49,37 @@ function vanes(white){
    g.setAttribute(name,new T.Float32BufferAttribute(data,n))
   }
   g.setIndex(indices);g.computeVertexNormals()
+  if(animated){
+   g.morphTargetsRelative=true
+   g.morphAttributes.position=[open,lag].map(data=>new T.Float32BufferAttribute(data,3))
+  }
   const feathers=new T.Mesh(g,new T.MeshStandardMaterial({
-   map:barbs(),alphaTest:.45,vertexColors:true,side:T.DoubleSide,roughness:.86
+   map:barbs(),alphaTest:.42,vertexColors:true,side:T.DoubleSide,roughness:.83
   }))
-  feathers.name='Overlapping feathers'
+  feathers.name=animated?'Tail feathers':'Wing coverts'
   feathers.castShadow=feathers.receiveShadow=true
   parent.add(feathers)
+  return feathers
  }
  return {feather,finish}
 }
 let vaneTexture
 function barbs(){
  if(vaneTexture)return vaneTexture
- const pixels=new Uint8Array(128*256*4)
- for(let y=0;y<256;y++)for(let x=0;x<128;x++){
-  const t=y/256,u=Math.abs(x-63.5)/64,index=4*(y*128+x)
-  const rib=y-u*(19+12*t)+sin(t*23)*1.6
-  const grain=sin(rib*3.1)*15+sin(1.43*rib)*8
-  const streaks=14*sin(5*t+u*9)+12*sin(rib*.154+u*17)+9*sin(rib*.31)
-  const shade=u<.025?244:198+grain+streaks
+ const pixels=new Uint8Array(192*384*4)
+ for(let y=0;y<384;y++)for(let x=0;x<192;x++){
+  const t=y/384,u=Math.abs(x-95.5)/96,index=4*(y*192+x)
+  const rib=y-u*(18+27*t+9*u)+sin(t*15)*2+(x<96?15:0)
+  const barb=sin(rib*2.2)*19+sin(rib*1.36)*11
+  const streaks=19*sin(5*t+u*9)+14*sin(rib*.154+u*17)+11*sin(rib*.31)
+  const shaft=Math.exp(-((u/(.029-.019*t))**2))
+  const shade=Math.min(255,184+barb+streaks+58*shaft)
   pixels.fill(shade,index,index+3)
-  pixels[index+3]=u>.91+.06*sin(rib*3.7)||u>.55&&sin(rib*.69)>.981?0:255
+  const split=Math.max(0,sin(.33*rib)*cos(.17*rib))**9
+  const edge=.974-.21*split+.017*sin(3*rib)
+  pixels[index+3]=255*T.MathUtils.smoothstep(edge-u,0,.046)
  }
- vaneTexture=new T.DataTexture(pixels,128,256)
+ vaneTexture=new T.DataTexture(pixels,192,384)
  vaneTexture.generateMipmaps=true;vaneTexture.minFilter=T.LinearMipmapLinearFilter
  vaneTexture.magFilter=T.LinearFilter;vaneTexture.needsUpdate=true
  return vaneTexture
@@ -90,24 +110,32 @@ function comb(parent){
  parent.add(ridge)
 }
 export function plumage(rig,white){
- const mount=layer(rig,'Tail'),tail=vanes(white)
- const fan=group(mount,0,.23,-.105)
- const plumes=group(fan,0,-.23,.105)
- for(let i=-6;i<=6;i++){
-  const x=i/6,a=Math.abs(x)
-  tail.feather([.006*x,.212,-.079],[.029*x,.335-.044*a+.012*sin(i*7),-.228+.021*a+.007*cos(i*3)],
-   .012+.0015*cos(i),.014-.003*a,.99+.25*cos(i*5),.06+.54*a)
- }
- tail.finish(plumes)
- const body=layer(rig,'Spine'),cover=vanes(white)
+ const tail=vanes(white,true),cover=vanes(white)
  for(const s of [-1,1]){
-  for(let i=0;i<14;i++){
-   const t=i/13
-   cover.feather([s*.022,.158+.048*t,.017],[s*(.034-.015*t),.153+.091*t+.005*sin(i*13),-.106-.01*sin(7*i)-.027*t],
-    .009,(.018+.002*sin(i*3))*s,1.07+.24*sin(i*5),1)
+  // The two halves overlap at the centre. The outer feathers drop away
+  // from the spine and roll onto their sides at the edge of the fan.
+  for(let i=0;i<7;i++){
+   const u=i/6,p=5*i+.7*s
+   tail.feather([s*.006,.215-.008*u,-.081],
+    [s*(.004+.029*u),.344-.073*u**1.52+.003*sin(p),-.224+.027*u+.008*cos(p)],
+    .0145-.001*u,.015-.005*u,.85+.12*sin(p),.18+.77*u,p)
+  }
+  // Shorter, warm coverts flush with the rump bridge the dark tip
+  // feathers to the mottled texture on the skin.
+  for(let i=0;i<11;i++){
+   const u=i/10,p=4*i+s
+   tail.feather([s*.009,.212-.034*u,-.045],
+    [s*(.009+.033*u),.313-.084*u+.006*cos(p),-.196+.04*u+.011*sin(p)],
+    .013,.016+.004*sin(p),1.07+.18*sin(p),.17+.74*u,p)
+  }
+  for(let i=0;i<16;i++){
+   const u=i/15,p=i*7+s
+   cover.feather([s*.022,.158+.048*u,.017],[s*(.033-.014*u),.153+.091*u+.005*sin(i*13),-.106-.01*sin(7*i)-.027*u],
+    .009,.018+.002*sin(i*3),1.08+.23*sin(i*5),1,p)
   }
  }
- cover.finish(body)
+ const tips=tail.finish(layer(rig,'Tail'))
+ cover.finish(layer(rig,'Spine'))
  const face=layer(rig,'Head')
  comb(face)
  const wattle=group(face,0,.365,.18)
@@ -128,8 +156,9 @@ export function plumage(rig,white){
   lobe.castShadow=lobe.receiveShadow=true
   wattle.add(lobe)
  }
- return d=>{
-  fan.rotation.x=.07*d
+ return (d,spread,velocity)=>{
+  tips.morphTargetInfluences[0]=spread
+  tips.morphTargetInfluences[1]=velocity
   wattle.rotation.x=.18+.23*d
  }
 }

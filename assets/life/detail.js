@@ -151,14 +151,26 @@ export function felt(hat){
  rings([[.101,.009],[.1011,.0077]],0x76604e,.81,nap)
 }
 
-// Follow the silhouette of the source bob with tapered locks. Work in bind
-// coordinates so the fine edges stay attached through every captured head turn.
+// The original fringe uses four intersecting strips and their back faces.
+// Keep the tucked sides, nape and lashes. Replace just those strips.
+export function trimFringe(skin){
+ const g=skin.geometry
+ const keep=[]
+ const fringe=i=>i>=437&&i<499||i>=782&&i<844
+ const ids=g.index.array
+ for(let j=0;j<ids.length;j+=3){
+  if(!fringe(ids[j]))keep.push(ids[j],ids[j+1],ids[j+2])
+ }
+ g.setIndex(keep)
+}
+
+// Trace layered locks over the actual skin in model metres. Each lock
+// has a shallow curved cross-section and a tapered, freely moving end.
 export function hair(model,head){
- const vertices=[],indices=[],colours=[]
- const rand=i=>Math.sin(518.2*i+17)*.5+.5
+ const {cos,sin,PI}=Math
+ const vertices=[],indices=[],colours=[],strandUV=[],swing=[]
+ const random=i=>.5+.5*sin(i*147.37+12)
  const scalp=model.getObjectsByProperty('isSkinnedMesh',true).find(o=>o.material.name.endsWith('_head'))
- // Skinned GLB positions are stored in mesh space, at a different scale
- // from the model. Cast against the posed skin in model metres.
  const surface=new T.BufferGeometry()
  const P=new T.Vector3(),positions=new Float32Array(scalp.geometry.attributes.position.count*3)
  const toModel=model.matrixWorld.clone().invert().multiply(scalp.matrixWorld)
@@ -168,45 +180,112 @@ export function hair(model,head){
  surface.setIndex(scalp.geometry.index)
  surface.setAttribute('position',new T.BufferAttribute(positions,3))
  const shell=new T.Mesh(surface,scalp.material)
- // Sample the actual bind surface once per lock group. Strands grow out
- // of it even where the asymmetrical haircut turns behind the ear.
- const ray=new T.Raycaster()
- for(const s of [-1,1])for(let band=0;band<24;band++){
-  const path=[],z=-.142+.0057*band
-  ray.ray.direction.set(-s,0,0)
-  for(let j=0;j<24;j++){
-   const y=1.732-.0096*j
-   ray.ray.origin.set(.25*s,y,z+.007*Math.cos(.22*j))
-   const first=ray.intersectObject(shell,false)[0]
-   if(!first||s*first.point.x<.038)continue
-   path.push(first.point)
-  }
-  if(path.length<6)continue
-  for(let i=0;i<9;i++){
-   const r=rand(i+band*18)
-   const width=.00035+.00064*rand(i*.87+band)
-   const c=new T.Color(0x382820).multiplyScalar(.3+rand(i*.35+band)*1.04)
-   for(let j=0;j<path.length;j++){
-    const t=j/(path.length-1),p=path[j].clone()
-    const edge=Math.sin(Math.PI*t)
-    p.x+=s*((.0038+.0027*r)*edge-.0036+.001*Math.sin(t*7+i))
-    p.z+=.005*(r-.5)+.0028*Math.sin(i*.18+band+t*6)
-    p.y-=.009*t**5*rand(i*2.7+band)
-    const d=width*(1-t*t)*.5
-    const k=vertices.length/3
-    vertices.push(p.x-d,p.y,p.z-d*s,p.x+d,p.y,p.z+d*s)
-    colours.push(c.r,c.g,c.b,c.r,c.g,c.b)
-    if(j)indices.push(k-2,k-1,k,k,k-1,k+1)
+ const centre=new T.Vector3(-.004,1.621,-.053)
+ function lock(path,width,number,front=false){
+  const base=new T.Color(0x332723).multiplyScalar(.71+.41*random(number))
+  const spline=new T.CatmullRomCurve3(path)
+  const N=26
+  for(let j=0;j<=N;j++){
+   const t=j/N,p=spline.getPoint(t),direction=spline.getTangent(t)
+   const out=p.clone().sub(centre).normalize()
+   const across=direction.clone().cross(out).normalize()
+   const normal=across.clone().cross(direction)
+   const radius=width*(.003+(1-t**2)**.88)*(.21+.79*sin(PI*t)**.62)
+   const light=.65+.24*t+.28*sin(t*PI)+.09*cos(12*t+number)
+   for(let i=-1;i<=1;i++){
+    const d=vertices.length/3
+    const point=p.clone().addScaledVector(across,radius*i).addScaledVector(normal,-.31*radius*i*i)
+    vertices.push(point.x,point.y,point.z)
+    const shade=light*(1-.14*i*i)
+    colours.push(base.r*shade,base.g*shade,base.b*shade)
+    strandUV.push(.5+.5*i,t)
+    const free=t**3*(.65+.35*random(number+1))
+    swing.push(.001*free,0,free*(front?.0016:.0047))
+    if(i>-1&&j)indices.push(d-4,d-3,d,d-4,d,d-1)
    }
   }
+ }
+ // Swept shorter layers bridge the visible parting and temple.
+ for(let i=0;i<24;i++){
+  const u=i/23,h=.003*cos(4*i)
+  const points=[
+   [-.016,1.718+.012*u,.003-.035*u],
+   [-.026,1.716+.012*u,.026-.038*u],
+   [-.049,1.697+.011*u,.031-.038*u],
+   [-.071,1.666+.014*u,.02-.035*u],
+   [-.08,1.633+h,.008-.029*u],
+   [-.08,1.603+h,-.009-.02*u]
+  ]
+  lock(points.map(([x,y,z])=>new T.Vector3(x,y+h,z)),.00075+.0018*random(i*3),i+170)
+ }
+ const ray=new T.Raycaster()
+ for(const side of [-1,1])for(let i=0;i<76;i++){
+  const path=[],u=i/75,angle=.91+u*2.24,seed=side*(i+13)
+  for(let j=0;j<=22;j++){
+   const t=j/22,phi=side*(angle-.24*(1-t)*sin(angle)+.053*sin(6*t+seed))
+   const arc=.09+t*(2.07+.15*random(seed))
+   ray.ray.direction.set(sin(phi)*sin(arc),1.22*cos(arc),cos(phi)*sin(arc)).normalize()
+   ray.ray.origin.copy(centre).addScaledVector(ray.ray.direction,.32)
+   ray.ray.direction.negate()
+   const hit=ray.intersectObject(shell,false)[0]
+   if(!hit||hit.distance>.245)break
+   const height=.0004+.0024*random(seed)+.0011*sin(8*t+seed)
+   const p=hit.point.addScaledVector(ray.ray.direction,-height)
+   if(j===0)p.y-=.005
+   if(p.y<1.511)break
+   if(path.length>1&&p.distanceTo(path.at(-1))>.032)break
+   path.push(p)
+  }
+  if(path.length<12)continue
+  // Vary the ends instead of drawing a level line across the nape.
+  const end=path.at(-1).clone()
+  end.y-=.003+.01*random(seed*.32)
+  end.x*=.95;end.z+=.004*sin(seed)
+  path.push(end)
+  lock(path,.0015+.0032*random(seed*.7),seed)
+ }
+ // The front part sweeps to the wearer's left above the brow. Narrow
+ // flyaways overlap the larger locks and finish at different heights.
+ for(let i=0;i<24;i++){
+  const u=i/23,a=random(i*.68),h=.006*sin(i)
+  const knots=[
+   [-.017,1.711+.007*u,.027],
+   [.001,1.698+.012*u,.053-.01*u],
+   [.031,1.681+.015*u,.061-.007*u],
+   [.055+.004*u,1.666+.015*u,.047-.008*u],
+   [.068+.007*u,1.642+.012*u+h,.031-.01*u],
+   [.074+.005*a,1.619+.021*u+h,.012-.013*u]
+  ]
+  const points=knots.map(([x,y,z],j)=>new T.Vector3(x+.002*cos(j+i),y,z+.0025*sin(j*.7+i)))
+  lock(points,i%4?.0015+.0014*a:.00065,i+250,true)
  }
  surface.dispose()
  const g=new T.BufferGeometry()
  g.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
  g.setAttribute('color',new T.Float32BufferAttribute(colours,3))
+ g.setAttribute('uv',new T.Float32BufferAttribute(strandUV,2))
+ g.morphTargetsRelative=true
+ g.morphAttributes.position=[new T.Float32BufferAttribute(swing,3)]
  g.setIndex(indices);g.computeVertexNormals()
- const locks=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.7,side:T.DoubleSide}))
+ const data=new Uint8Array(128*256*4)
+ for(let i=0;i<256;i++)for(let j=0;j<128;j++){
+  const a=j+2*sin(i/70+j/18),tone=185+22*sin(1.33*a)+27*cos(a*.47)+14*sin(a*2.8)
+  data.fill(tone,4*(128*i+j),4*(128*i+j)+3)
+  data[4*(128*i+j)+3]=255
+ }
+ const grain=new T.DataTexture(data,128,256)
+ grain.generateMipmaps=true;grain.minFilter=T.LinearMipmapLinearFilter
+ grain.magFilter=T.LinearFilter;grain.needsUpdate=true
+ const locks=new T.Mesh(g,new T.MeshStandardMaterial({
+  map:grain,vertexColors:true,roughness:.74,side:T.DoubleSide
+ }))
  locks.name='Hair strands'
+ locks.receiveShadow=true
  model.add(locks)
  head.attach(locks)
+ // Small inertial follow-through at the two changes of direction.
+ return t=>{
+  const settle=(a,w)=>{const x=(t-a)/w;return x*Math.exp(-x*x)}
+  locks.morphTargetInfluences[0]=1.8*(settle(1.69,.39)-settle(11.97,.32)+.35*settle(6.61,.55))
+ }
 }

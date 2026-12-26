@@ -59,7 +59,11 @@ export function hen(parent,asset,phase=0){
   head(-.70*d+.07*Math.sin(3*cycle)*(1-d))
   bone('Head').rotateX(.41*(1-d)*Math.sin(cycle*2+.42))
   tail(-.18*d+.045*Math.sin(cycle*3))
-  flutter(.65*Math.sin(cycle*4)-.35*d)
+  // Analytic delayed stroke, so the tips follow the flex at each dip
+  // even when a reviewer seeks backwards across the loop boundary.
+  const delayed=dip(t-.09,1,.42,.48)+dip(t-.09,1.7,.22,.53)
+  flutter(.65*Math.sin(cycle*4)-.35*d,.12+.47*d+.08*Math.sin(cycle*2),
+   .14*Math.sin(cycle*3-.47)+1.36*(delayed-hit))
   // Yaw from the base of the neck towards a second seed, leaving the feet
   // and the height of the beak unchanged. Close the jaw coming out of a dip.
   axis.set(0,1,0).applyQuaternion(turn.getWorldQuaternion(q).invert())

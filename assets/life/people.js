@@ -1,4 +1,6 @@
-import {sleeves,refine,felt,hair} from './detail.js'
+import {tailor} from './cloth.js'
+import {faceSurface,expression} from './face.js'
+import {sleeves,refine,felt,hair,trimFringe} from './detail.js'
 import {surface} from '../household/surfaces.js'
 import {studies,seconds} from './studies.js'
 import * as T from 'three'
@@ -82,14 +84,98 @@ function reach(model,side,tool,height,pole){
  const direction=at(0,-1,0).sub(at(0,0,0))
  const project=x=>x.addScaledVector(alongHand,-x.dot(alongHand)).normalize()
  turn(hand,new T.Quaternion().setFromUnitVectors(project(across),project(direction)))
- for(let i=1;i<=4;i++){
+ // The distal joint has no child in this skeleton. Its local X axis
+ // runs to the nail, and must roll back towards the handle as well.
+ function curl(tip,end){
+  const direction=v(1,0,0).applyQuaternion(rotation(tip))
+  turn(tip,new T.Quaternion().setFromUnitVectors(direction,end.sub(pos(tip)).normalize()))
+ }
+ for(const [i,depth,reach,tipDepth] of [[1,.024,.013,.021],[2,.022,.016,.018],[3,.024,.011,.021],[4,.036,.004,.024]]){
   const name='Finger'+i
   const y=height-tool.worldToLocal(pos(joint(name))).y
-  point(joint(name),joint(name+'1'),at(-.026,y,.008))
-  point(joint(name+'1'),joint(name+'2'),at(-.006,y,.027))
+  point(joint(name),joint(name+'1'),at(i===4?-.029:-.026,y,.008))
+  point(joint(name+'1'),joint(name+'2'),at(-.006,y,depth))
+  curl(joint(name+'2'),at(reach,y+.001*(i-2),tipDepth))
  }
- point(joint('Finger0'),joint('Finger01'),at(.029,-.026,.012))
- point(joint('Finger01'),joint('Finger02'),at(.002,-.028,.02))
+ // Oppose the thumb above the index finger, on its own track.
+ point(joint('Finger0'),joint('Finger01'),at(.035,-.034,.014))
+ point(joint('Finger01'),joint('Finger02'),at(.006,-.044,.032))
+ curl(joint('Finger02'),at(-.014,-.045,.026))
+}
+
+// The source gesture floats above the crossed legs at the start and end.
+// Lower the stacked hands together, preserving wrist orientation. Fade to
+// the captured elbow planes and hand paths before the speaker leans in.
+function lapRest(root,model){
+ const arms=['L','R'].map(side=>['UpperArm','Forearm','Hand'].map(n=>bone(model,side+'_'+n)))
+ const joints=arms.flat().map(o=>[o,o.quaternion.clone()])
+ return {
+  reset(){for(const [o,q] of joints)o.quaternion.copy(q)},
+  pose(t){
+   for(const [o,q] of joints)q.copy(o.quaternion)
+   const smooth=T.MathUtils.smoothstep
+   const rest=1-smooth(t,.22,1.05)+smooth(t,12.14,13.07)
+   if(!rest)return
+   const shift=v(0,-.104,.006).multiplyScalar(rest).applyQuaternion(rotation(root))
+   for(const [upper,elbow,hand] of arms){
+    const q=rotation(hand)
+    solveLimb(upper,elbow,hand,pos(hand).add(shift),pos(elbow).sub(pos(upper)))
+    turn(hand,q.multiply(rotation(hand).invert()))
+   }
+  }
+ }
+}
+
+// The imported resting pose holds the fingers nearly parallel. Relax
+// the outer fingers first and retain the captured support during the lean.
+function fingerPose(model){
+ const joints=[]
+ for(const side of ['L','R'])for(let i=1;i<=4;i++){
+  const name=side+'_Finger'+i
+  for(const [k,suffix] of ['','1','2'].entries()){
+   const o=bone(model,name+suffix)
+   joints.push({o,rest:o.quaternion.clone(),side,i,k})
+  }
+ }
+ return {
+  reset(){for(const {o,rest} of joints)o.quaternion.copy(rest)},
+  pose(t){
+   const reach=T.MathUtils.smoothstep(t,.67,1.8)*(1-T.MathUtils.smoothstep(t,11.38,12.69))
+   for(const {o,rest,i,k,side} of joints){
+    rest.copy(o.quaternion)
+    const relaxed=(.018+.073*i)*(side==='L'?.69:1)
+    // Keep the captured support hand clear of the tabletop as the
+    // elbow releases, then curl the fingers again over the lap.
+    const relax=side==='L'?(1-reach)**2:1
+    const gesture=(i-1)*.046*(1+.32*Math.sin(t*2.8+i))
+    const bend=side==='L'?relaxed*relax:T.MathUtils.lerp(relaxed,gesture,reach)
+    o.rotateZ(bend*[.38,1,.63][k])
+    if(k===0)o.rotateY((i-2.5)*.021*(side==='L'?-relax:1))
+   }
+  }
+ }
+}
+
+// Fingertips keep a constant pose relative to the wood, so the soft
+// occlusion in the webbing and around the shaft can be baked once.
+function gripShade(model,tool){
+ const skin=model.getObjectsByProperty('isSkinnedMesh',true).find(o=>o.material.name.endsWith('_body'))
+ const {color,skinIndex}=skin.geometry.attributes
+ model.updateMatrixWorld(true)
+ const relative=tool.matrixWorld.clone().invert().multiply(skin.matrixWorld)
+ const p=v(),smooth=T.MathUtils.smoothstep
+ for(let i=0;i<color.count;i++){
+  const match=/_([LR])_(Hand|Finger)/.exec(skin.skeleton.bones[skinIndex.getX(i)].name)
+  if(!match)continue
+  skin.getVertexPosition(i,p).applyMatrix4(relative)
+  const lateral=p.y-(match[1]==='L'?1.165:1.42)
+  const seam=Math.min(...[.033,.0115,-.011,-.031].map(d=>Math.abs(d-lateral)))
+  const r=Math.hypot(p.x,p.z)
+  const contact=.53+.47*smooth(r,.014,.034)
+  const web=1-.41*(1-smooth(seam,.001,.0055))*(1-smooth(r,.038,.056))
+  const shade=web*contact
+  color.setXYZ(i,color.getX(i)*shade,color.getY(i)*shade,color.getZ(i)*shade)
+ }
 }
 
 // Crossfade the ten overlapping source frames at the loop boundary.
@@ -167,33 +253,6 @@ function rake(root,model,strokes){
   }
  }
 }
-// Eyelids are paired, head-local joints in the Rocketbox facial rig.
-function expression(model,id){
- const face=['guest','host'].includes(id)
- const parts=['REyeBlinkTop','LEyeBlinkTop','REyeBlinkBottom','LEyeBlinkBottom','MJaw','LMouthCorner','RMouthCorner']
- const joints=parts.map(n=>bone(model,n))
- const rest=joints.map(j=>j.position.clone())
- const offset=['guest','host','neighbour','pedestrian','farmer'].indexOf(id)*1.67
- return t=>{
-  const phase=t+offset
-  // Close faster than the lids open. The guest's blink times follow
-  // the changes in gaze and the release from the long forward lean.
-  const pulse=d=>Math.exp(-((d/(d<0?.046:.081))**2))
-  const blink=id==='guest'?Math.max(...[1.13,5.46,8.14,11.68,14.52].map(x=>pulse(t%seconds(id)-x))):
-   id==='farmer'?pulse(t%seconds(id)-2.58):pulse(phase%4.13-1.2)
-  for(let i=0;i<2;i++){
-   joints[i].position.lerpVectors(rest[i],rest[i+2],.76*blink)
-   joints[i+2].position.lerpVectors(rest[i+2],rest[i],.22*blink)
-  }
-  if(face){
-   const beat=id==='guest'?t*2*Math.PI/seconds(id):.46*t
-   const speech=Math.max(0,Math.sin(beat*2+(id==='guest'?0:Math.PI)))
-   joints[4].position.copy(rest[4]).x-=speech*(.16+.12*Math.sin(21*t)+.07*Math.sin(12*t))
-   for(let i=5;i<7;i++)joints[i].position.copy(rest[i]).x+=.08+.07*Math.sin(beat*3+offset)
-  }
- }
-}
-
 function feltHat(model){
  const head=bone(model,'Head'),hat=group(model)
  hat.name='Felt hat'
@@ -210,13 +269,20 @@ export function person(parent,id,asset){
  root.add(model)
  root.updateWorldMatrix(true,false)
  model.updateMatrixWorld(true)
+ let cloth
  model.traverse(o=>{
   if(!o.isSkinnedMesh)return
   o.castShadow=o.receiveShadow=true
   o.frustumCulled=false
   const m=o.material
-  if((id==='farmer'||id==='guest')&&m.name.endsWith('_body'))sleeves(o,id==='farmer')
-  if(id==='guest'&&m.name.endsWith('_opacity'))refine(o,n=>n==='Bip01_Head'?.24:0)
+  if((id==='farmer'||id==='guest')&&m.name.endsWith('_body')){
+   sleeves(o,id==='farmer')
+   cloth=tailor(o,id==='farmer')
+  }
+  if(id==='guest'&&m.name.endsWith('_opacity')){
+   trimFringe(o)
+   refine(o,n=>n==='Bip01_Head'?.24:0)
+  }
   if((id==='guest'||id==='farmer')&&m.name.endsWith('_head')){
    const p=v(),toModel=model.matrixWorld.clone().invert().multiply(o.matrixWorld)
    // The brim excludes the sky above the temples even on the sunlit side.
@@ -227,43 +293,53 @@ export function person(parent,id,asset){
    }
    refine(o,n=>n==='Bip01_Head'?.29:n==='Bip01_MJaw'?.21:0,id==='farmer'?shade:null)
   }
+  if(['guest','host','farmer'].includes(id)&&m.name.endsWith('_head'))faceSurface(o)
   if(m.transparent){
    m.alphaTest=.08;m.transparent=true;m.depthWrite=false;m.side=T.DoubleSide
   }
   if(m.map)m.map.anisotropy=8
  })
- if(id==='guest')hair(model,bone(model,'Head'))
+ const sway=id==='guest'?hair(model,bone(model,'Head')):null
  const clip=asset.animations[0],mixer=new T.AnimationMixer(model)
  mixer.clipAction(clip).play()
  mixer.setTime(0)
  const pelvis=bone(model,'Pelvis'),head=bone(model,'Head')
  if(asset.strokes)feltHat(model)
- const animateFace=expression(model,id)
+ const face=expression(model,id)
  const work=asset.strokes&&rake(root,model,asset.strokes)
  const walking=id==='pedestrian'||id==='neighbour'
  const duration=clip.duration-1/30
  const headPose=head.quaternion.clone()
  const feet=id==='guest'?seatedFeet(root,model):null
+ const lap=id==='guest'?lapRest(root,model):null
+ const fingers=id==='guest'?fingerPose(model):null
  function update(t){
-  if(work){work(t);animateFace(t);return}
+  if(work){work(t);cloth();face.pose(t,pos(root.getObjectByName('Hay rake')));return}
   if(walking){
    mixer.setTime(1/30+t%duration)
-   animateFace(t)
+   face.pose(t)
    model.position.z=0
    model.position.z=-model.worldToLocal(pos(pelvis)).z
    return
   }
   // Let the listener settle between gestures.
-  const phase=(t+(id==='guest'?1.2:0))%(duration+(id==='guest'?1:4))
+  const phase=id==='guest'?(t+1.2)%(duration+1):(t%seconds('guest'))*2/seconds('guest')%1*(duration+4)
   head.quaternion.copy(headPose)
   feet?.reset()
+  lap?.reset()
+  fingers?.reset()
   mixer.setTime(Math.min(phase,duration))
   feet?.plant()
+  lap?.pose(t%seconds('guest'))
+  cloth?.()
+  fingers?.pose(t%seconds('guest'))
+  sway?.(t%seconds('guest'))
   headPose.copy(head.quaternion)
-  const nod=.042*Math.sin(id==='guest'?t*16*Math.PI/seconds(id):3*t+1)
+  const nod=.042*Math.sin(id==='guest'?t*16*Math.PI/seconds(id):16*t*Math.PI/seconds('guest')+1)
   head.rotateZ(nod)
-  animateFace(t)
+  face.pose(t)
  }
  update(0)
- return {root,head,update}
+ if(work)gripShade(model,root.getObjectByName('Hay rake'))
+ return {root,head,face,update}
 }

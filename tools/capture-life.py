@@ -16,6 +16,7 @@ parser.add_argument('--view', default='body')
 parser.add_argument('--frame', type=int, default=0)
 parser.add_argument('--width', type=int, default=1200)
 parser.add_argument('--height', type=int, default=750)
+parser.add_argument('--mesa', action='store_true', help='Use local ANGLE EGL with Mesa on Linux')
 parser.add_argument('--solo', action='store_true')
 parser.add_argument('--motion', action='store_true', help='Render a full cycle and play twice in a silent MP4')
 parser.add_argument('--stride', type=int, default=1, help='Keep every nth frame of a motion capture')
@@ -40,14 +41,20 @@ def serve(route):
 
 
 with sync_playwright() as playwright:
-    browser = playwright.chromium.launch(executable_path=shutil.which('chromium'),
-                                         args=['--enable-unsafe-swiftshader'])
+    flags = (['--use-gl=angle', '--use-angle=gl-egl', '--ignore-gpu-blocklist']
+             if args.mesa else ['--enable-unsafe-swiftshader'])
+    browser = playwright.chromium.launch(executable_path=shutil.which('chromium'), args=flags)
     page = browser.new_page(viewport={'width': args.width, 'height': args.height})
     page.on('pageerror', lambda e: print(e, flush=True))
     page.route('**/*', serve)
     page.goto('https://lab.test/life.html#' + key)
     page.add_style_tag(content='header,footer{display:none} main{min-height:0}')
     page.wait_for_function("document.querySelector('#review').hidden===false", timeout=120000)
+    renderer = page.evaluate("""()=>{
+        const gl = document.querySelector('canvas').getContext('webgl2')
+        const info = gl.getExtension('WEBGL_debug_renderer_info')
+        return gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)
+    }""")
     spec = page.evaluate("""async id=>(await import('./assets/life/studies.js')).studies[id]""", args.subject)
     if args.view not in spec['views'] or not 0 <= args.frame < spec['frames']:
         parser.error('Unknown view or frame outside the cycle')
@@ -85,6 +92,6 @@ with sync_playwright() as playwright:
     browser.close()
 
 # Retain the actual view and source timings alongside the images.
-record = dict(key=key, camera=spec['views'][args.view], fps=spec['fps'], frames=list(frames),
+record = dict(key=key, renderer=renderer, camera=spec['views'][args.view], fps=spec['fps'], frames=list(frames),
               size=[args.width, args.height], cycles=2 if args.motion else 0)
 (out / (name + ('' if args.motion else f'-{args.frame}') + '.json')).write_text(json.dumps(record, indent=2))

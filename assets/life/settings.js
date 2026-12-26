@@ -39,7 +39,7 @@ function chair(p,guest){
 }
 export const seating={radius:.44,top:.744,offset:.802,forward:.032,guest:.009,host:.003,base:.16}
 function cafe(p,place,people){
- const pads=[]
+ const pads=[],pair=[]
  const table=group(p)
  table.name='Table'
  const {radius,top,offset,forward}=seating
@@ -55,6 +55,7 @@ function cafe(p,place,people){
   seat.name=id+' chair'
   const actor=person(seat,id,people[id])
   place(actor,0,seating[id],forward)
+  pair.push(actor)
   pads.push(cushion(seat,actor))
   const cup=group(table,s*.222,top,.16)
   contact(cup,0,0,.23,.23,.57,.002)
@@ -83,7 +84,14 @@ function cafe(p,place,people){
    oval(p,i%2?0xbe332a:0xd64939,x+.21*sin(i),.739+.094*cos(i*8),-1.5+.2*cos(i),.041,.047,.045)
   }
  }
- return ()=>{for(const deform of pads)deform()}
+ return t=>{
+  const [guest,host]=pair
+  // The hidden partner still supplies the same eye target in isolation.
+  if(!host.root.parent.visible)host.update(t)
+  guest.face.pose(t,host.face.centre())
+  host.face.pose(t,guest.face.centre())
+  for(const deform of pads)deform()
+ }
 }
 function farm(p,place,people){
  const cart=group(p,-2.65,0,-2.62),model=household()

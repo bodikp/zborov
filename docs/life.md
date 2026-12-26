@@ -114,3 +114,49 @@ The final solo clips repeat the cycle twice. Farmer and hen use all poses at 27 
 The reviewer used ordered samples from Video Understanding. At 1.00 and 1.70 seconds the hen reaches the grain. The tail still lifts as a unit. The guest brings her hand up as she leans forward, withdraws it around 11.5 seconds and returns to stacked hands by 12.75 seconds. The additional paired stills at f0, f54, f180, f348 and f389 show both participants. They face one another at the start and end. The guest's gaze drops towards her hand in the middle. The paired frames do not establish eye contact or conversational timing.
 
 The farmer's boots hold position. The teeth enter the straw around 0.56–0.67 seconds and lift clear around 2.74–2.85 seconds, with little visible change to the pile. No large pose jump was evident around the sampled joins at 4.78 seconds for the farmer, 3.80 seconds for the hen or 16.13 seconds for the guest. Continuous playback, real-world timing and task resistance remain unverified. Keep the photographic and motion judgments separate.
+
+## Rounds 6–10 on ce6f755
+
+The same independent reviewer returned with prior knowledge of rounds 1–5. The three subjects use their existing cameras and page. All changes to the rigs run in the public WebGL scene. The licensed GLBs and the captured motion sources are unchanged. The stills are 960 × 600 pixels. The new clips are 800 × 500 at the native study rates, with the full cycle repeated once. They use the full figure or full bird view in isolation. The paired café stills show the second actor. The solo clips cannot establish the timing of the exchange from both sides.
+
+| Round | Change to the rig | What to inspect |
+|---|---|---|
+| 6 · 11 stills | Layer the tail on both sides with curved vanes, shafts and coverts. Flex the tips as the body dips. | [Rear](https://zborov-lab.bodikp.chatgpt.site/life.html#1950/hen/back/0/solo) volume improves. The repeated edges are sharper than the body texture. The tail still pitches with the torso. |
+| 7 · 14 stills | Aim both eyes at the partner or tool, follow the gaze with the lids and shift the brows, mouth corners and jaw. Vary roughness over eyes and lips. | The farmer looks down at work. Compare [both guests](https://zborov-lab.bodikp.chatgpt.site/life.html#2026/guest/exchange/54/solo) with the guest portrait at f180. The guest's gaze sometimes looks strained. The phrases are authored without dialogue. |
+| 8 · 9 stills | Replace the straight fringe strips on RB05 with swept locks fitted to the head and move the ends through the lean. | The part and back have more coverage. The first version left strong bands along the part. |
+| 9 · 14 stills | Curl the ends of the farmer's fingers toward the wood, oppose both thumbs, shade the grip and release the guest's fingers in stages. | [Palm side](https://zborov-lab.bodikp.chatgpt.site/life.html#1950/farmer/reverse/16/solo) still suggests a gap at the thumb. Check the guest's low hand as the elbow withdraws at f349. |
+| 10 · 26 stills | Drive oblique folds in both sleeves from each elbow angle. Lower the guest's stacked hands toward the lap at rest, soften the hair part and limit eye rotation. | Compare [rest](https://zborov-lab.bodikp.chatgpt.site/life.html#2026/guest/hands/0/solo) and [lean](https://zborov-lab.bodikp.chatgpt.site/life.html#2026/guest/hands/54/solo). Inspect the outside of the work shirt on the reverse lift. |
+
+### Replaying the review
+
+Build the Lab with its licensed inputs. Use the capture command for each of `hen`, `farmer` and `guest`. The optional `--mesa` selects ANGLE EGL on the Linux review host. The MP4 and its matching JSON stay together. Use fresh output folders for each playback.
+
+```sh
+python3 tools/capture-life.py hen /tmp/life --mesa --motion --solo --width 800 --height 500
+python3 tools/play-life.py /tmp/life/hen-body-solo.mp4 /tmp/life/normal
+python3 tools/play-life.py /tmp/life/hen-body-solo.mp4 /tmp/life/slow --rate .25 --start .6 --end 4.2
+```
+
+The reviewer used a local version of the player above. Chromium plays the video against the browser clock. Its video frame callback records the presentation time, expected display time, media time and the visible frame. Read each sheet left to right, top to bottom, with the zero-based source indices in `timing.json`. A missing callback can occur even when the browser reports no dropped frames. Preserve the first log, replay without competing renders and inspect any missing indices directly in the source clip. Compare normal speed, slow replay, the repeated-cycle boundary and selected details at native size. Record the actual coverage and limitations. A timing log alone gives no visual verdict.
+
+### Independent timed review · Life judge v1
+
+The agent inspected the ordered playback images in groups, used the video tool to check source frames and reviewed selected intervals at quarter speed. These observations support judgments of displacement, contact and continuity. Human perception during uninterrupted viewing, close facial motion in the portrait view, the second actor's full performance and comparison to independent footage remain unverified.
+
+| Subject | Photographic stills | Appearance evidence | Motion realism | Action evidence |
+|---|---|---|---|---|
+| Farmer | Fail | Partial | Partial | Partial |
+| Hen | Fail | Partial | Partial | Partial |
+| Guest | Fail | Partial | Partial | Partial |
+
+**Farmer** · Both normal-speed plays covered the 9.556 s sequence. Chromium reported 12 dropped frames under load and zero on retry. The reviewer inspected 245 ordered callback images from the retry and filled 13 gaps from the first play, checking those against the source. The ¼× replay covered all 78 frames from f60 to f137, including the join at f129. Torso, stance and hands move together. Stalks flick back at 0.07–0.15 s, and the lift at 2.74–2.93 s suggests too little resistance. The raised fist looks carved and the outside of the sleeve has a new sharp point at f76.
+
+**Hen** · One 7.602 s playback returned all 228 images and the ¼× replay returned all 108 from 0.60–4.20 s. Both had zero reported drops. The reviewer checked all 228 frames against the source as well. Both pickups and releases read in motion, with no obvious slip of the feet. At about 0.73 s the tail pitches with the trunk and the legs barely give. The grain reset becomes visible near the end of a cycle in close view.
+
+**Guest** · Three plays of the 32.267 s sequence yielded 889, 935 and 936 callback images with 50, 15 and 19 browser drops respectively. The combined record covers all 968 indices. Quarter speed captured all 52 images at the release and 39 across the join, with zero drops. Her fingers briefly overlap the table edge in projection around 0.57–0.77 s. The stronger clue is the long held lean from 1.8 to 11.3 s with little visible weight on the arm. Her hands settle into the lap by 12.9 s. The reviewer saw no obvious jump between f483 and f484. The gaze still looks high, and the crown shows bands near the part.
+
+### Geometry checks
+
+The tests seek backward through the new morphs and check that the same time restores each shape. For both people, the iris axis follows a nearby target within the allowance for a small fixation shift. The grip probes use skin vertices weighted to the last bone in all ten digits. At f16 and f76 the closest vertices for each fingertip are 15–18 mm from the centre of the shaft. That does not establish pressure, or exclude a local intersection with a handle whose radius is about 16 mm.
+
+For the guest the sampled vertical gap between the lower hand and nearby thigh vertices is 7.5 mm at f0, 14.4 mm at f389 and 7.7 mm at f483 in the placed chair. The f0 gap measured about 3 mm before the seat height and foot constraints were applied in the scene. The closest body vertex over the table clears it by 2.1 mm in the 484 sampled poses. The first trial of the new finger curl clipped the tabletop on the way out of the lean at f349. Holding the support fingers closer to the captured pose until the hand clears the table resolved the sampled intersection. Both hen skins retain the original beak and toe checks.

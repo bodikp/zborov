@@ -38,7 +38,7 @@ for(const id of ['host','guest','neighbour','pedestrian','farmer','hen-brown','h
   const asset=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length),'')
   const bird=id.startsWith('hen-')
   if(id==='farmer')asset.strokes=JSON.parse(readFileSync(folder+'/rake.json'))
-  const {root,update}=bird?hen(new Group(),asset):person(new Group(),id,asset)
+  const {root,update,face}=bird?hen(new Group(),asset):person(new Group(),id,asset)
   const meshes=root.getObjectsByProperty('isSkinnedMesh',true)
   assert.ok(meshes.length>=(bird?1:2)&&meshes.every(o=>o.material.map))
   assert.ok(meshes.some(o=>o.material.normalMap))
@@ -58,7 +58,7 @@ for(const id of ['host','guest','neighbour','pedestrian','farmer','hen-brown','h
   function sample(time){
    update(time);root.updateMatrixWorld(true)
    const transforms=[]
-   root.traverse(o=>transforms.push(...o.matrixWorld.elements))
+   root.traverse(o=>transforms.push(...o.matrixWorld.elements,...(o.morphTargetInfluences||[])))
    assert.ok(transforms.every(Number.isFinite))
    return transforms
   }
@@ -67,7 +67,21 @@ for(const id of ['host','guest','neighbour','pedestrian','farmer','hen-brown','h
   const again=sample(.34)
   assert.ok(again.every((x,i)=>Math.abs(x-first[i])<.00001))
   const p=new Vector3()
+  // Compare the deformed surfaces as well as the underlying bone transforms.
+  function driven(mesh,start,end){
+   sample(start)
+   const a=mesh.morphTargetInfluences.slice()
+   sample(end)
+   assert.ok(mesh.morphTargetInfluences.some((w,i)=>Math.abs(w-a[i])>.001),mesh.name+' changes shape')
+   sample(start)
+   assert.ok(mesh.morphTargetInfluences.every((w,i)=>Math.abs(w-a[i])<.00001))
+   for(const attr of mesh.geometry.morphAttributes.position){
+    assert.ok(attr.array.every(Number.isFinite)&&attr.array.some(x=>Math.abs(x)>.0001))
+   }
+  }
   if(bird){
+   assert.ok(root.getObjectByName('Wing coverts').geometry.index.count>1000)
+   driven(root.getObjectByName('Tail feathers'),0,1)
    sample(0)
    const planted=body.localToWorld(body.getVertexPosition(758,p)).clone()
    const grains=[0,1].map(i=>root.getObjectByName('Grain '+i))
@@ -101,6 +115,21 @@ for(const id of ['host','guest','neighbour','pedestrian','farmer','hen-brown','h
    }
   }
   if(id==='farmer'||id==='guest'){
+   driven(body,0,id==='farmer'?76/27:1.8)
+   const head=meshes.find(o=>o.material.name.endsWith('_head'))
+   const moisture=head.geometry.attributes.moisture
+   assert.ok(moisture.array.some(x=>x>.9)&&moisture.array.some(x=>x===0))
+   sample(0)
+   const gaze=root.getObjectByName('Bip01_REye')
+   const axis=()=>new Vector3(1,0,0).transformDirection(gaze.matrixWorld)
+   face.pose(0)
+   root.updateMatrixWorld(true)
+   const forward=axis()
+   const target=forward.clone().applyAxisAngle(new Vector3(0,1,0),.14)
+   face.pose(0,world('REye').add(target))
+   root.updateMatrixWorld(true)
+   // At a metre the café guest can shift fixation by up to 29 mm.
+   assert.ok(axis().distanceTo(target)<(id==='guest'?.03:.001),'Iris follows a nearby gaze target')
    const eye=side=>world(side+'EyeBlinkTop').distanceTo(world(side+'EyeBlinkBottom'))
    for(const side of ['L','R']){
     sample(0)
@@ -113,6 +142,22 @@ for(const id of ['host','guest','neighbour','pedestrian','farmer','hen-brown','h
   }
   if(id==='farmer'){
    const shaft=root.getObjectByName('Hay rake')
+   // The last finger joint stops short of the tip. Check the actual skin
+   // around the shaft at the draw and lift, including the opposed thumbs.
+   for(const frame of [16,76]){
+    sample(frame/27)
+    const near=new Map(),indices=body.geometry.attributes.skinIndex
+    const matrix=new Matrix4().copy(shaft.matrixWorld).invert().multiply(body.matrixWorld)
+    for(let i=0;i<indices.count;i++){
+     const name=body.skeleton.bones[indices.getX(i)].name
+     if(!/_[LR]_Finger[0-4]2$/.test(name))continue
+     body.getVertexPosition(i,p).applyMatrix4(matrix)
+     near.set(name,Math.min(near.get(name)??Infinity,Math.hypot(p.x,p.z)))
+    }
+    assert.equal(near.size,10)
+    for(const [name,r] of near)assert.ok(r>.012&&r<.0205,name+' at '+r+' m on frame '+frame)
+    t.diagnostic('Nearest skin radius per fingertip, f'+frame+' (mm) '+Array.from(near.values(),r=>Math.round(r*1000)))
+   }
    const boots=['L_Foot','R_Foot','L_Toe0','R_Toe0'].map(world)
    const stage=root.parent,straw=hayfield(stage,{root},asset.strokes)
    const stems=stage.getObjectByName('Hay').instanceMatrix.array
@@ -181,6 +226,31 @@ for(const id of ['host','guest','neighbour','pedestrian','farmer','hen-brown','h
   }
   if(id==='guest'||id==='host'){
    const {radius,offset,top,base}=seating
+   if(id==='guest'){
+    driven(root.getObjectByName('Hair strands'),0,1.8)
+    // Sample the bottom of the lower hand against nearby trouser vertices.
+    // The wrist alone cannot reveal a hand suspended above the thigh.
+    const indices=body.geometry.attributes.skinIndex
+    const palm=[],lap=[]
+    for(let i=0;i<indices.count;i++){
+     const name=body.skeleton.bones[indices.getX(i)].name
+     if(/_R_(Hand|Finger)/.test(name))palm.push(i)
+     if(/_Thigh/.test(name))lap.push(i)
+    }
+    for(const frame of [0,389,483]){
+     sample(frame/30)
+     const height=root.worldToLocal(world('R_Hand')).y
+     assert.ok(height>.64&&height<.67,'Resting wrist at '+height+' m')
+     const local=i=>root.worldToLocal(body.localToWorld(body.getVertexPosition(i,new Vector3())))
+     const thigh=lap.map(local).filter(q=>q.z>.08&&q.y>.42)
+     let gap=Infinity
+     for(const hand of palm.map(local))for(const q of thigh){
+      if((hand.x-q.x)**2+(hand.z-q.z)**2<.012**2)gap=Math.min(gap,hand.y-q.y)
+     }
+     assert.ok(gap>=0&&gap<.015,'Hand to lap distance '+gap+' m on frame '+frame)
+     t.diagnostic('Hand to lap at f'+frame+' (mm) '+(1000*gap).toFixed(1))
+    }
+   }
    sample(0)
    const chair=new Group()
    chair.position.x=-offset;chair.rotation.y=Math.PI/2
