@@ -1,20 +1,20 @@
 // Life judge v1. See docs/life.md for scope, first pass and recheck.
 // Verdict order is still realism, appearance evidence, motion realism, action evidence.
-export const inputs='7db640c82ba222a1f96a75ed5850375640207705eb583f8ac1e46d3db34f9246'
+export const inputs='d3c9366dd63bb1d8db786e83a4fc0e01694505656c6e2520fc68f65b65488dab'
 export const reviews={
  farmer:{
   sources:['RB14','CMU80'],frame:16,
-  verdicts:['Fail','Partial','Partial','Partial'],
-  note:'The fingers wrap around the wood and the sleeves gather at the elbow. The raised fist still looks carved. In two cycles the boots stay planted, but little hay travels with the rake during the lift at 2.74–2.93 s.',
+  verdicts:['Fail','Partial','Fail','Partial'],
+  note:'The thumb wraps the shaft, but the other fingers still form smooth ridges. The knees bend and a small crest of hay rises at 2.8 s. The shoulders spring back too quickly for a loaded draw at 0.81–1.04 s.',
  },
  hen:{
   sources:['RB-B'],frame:30,
-  verdicts:['Fail','Partial','Partial','Partial'],
-  note:'The layered tail has more depth from behind, but its edges still repeat. Both pickups and the recovery read clearly in playback. The tail pitches with the body around 0.73 s. Two grains reappear near the loop.',
+  verdicts:['Fail','Partial','Fail','Partial'],
+  note:'The tail base sits inside the fan, but the wing tips repeat and the breast creases at the thigh. The neck bends before two distinct pickups. Around 0.8 s the belly still rolls over nearly rigid legs.',
  },
  guest:{
   sources:['RB05'],frame:54,
-  verdicts:['Fail','Partial','Partial','Partial'],
-  note:'The hands settle in her lap by 12.9 s and the elbow looks rounder. Her gaze still sits high and the hair shows bands at the part. She holds the lean from 1.8 to 11.3 s with little visible weight on the supporting arm.',
+  verdicts:['Fail','Partial','Fail','Partial'],
+  note:'The hairline is smoother, but dark seams cross the crown. The fingers rise together at 0.77–1.13 s. The open palm reads as a reply at 9.27 s, with a pinched cuff and little change in her expression.',
  },
 }

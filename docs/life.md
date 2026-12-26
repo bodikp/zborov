@@ -160,3 +160,53 @@ The agent inspected the ordered playback images in groups, used the video tool t
 The tests seek backward through the new morphs and check that the same time restores each shape. For both people, the iris axis follows a nearby target within the allowance for a small fixation shift. The grip probes use skin vertices weighted to the last bone in all ten digits. At f16 and f76 the closest vertices for each fingertip are 15–18 mm from the centre of the shaft. That does not establish pressure, or exclude a local intersection with a handle whose radius is about 16 mm.
 
 For the guest the sampled vertical gap between the lower hand and nearby thigh vertices is 7.5 mm at f0, 14.4 mm at f389 and 7.7 mm at f483 in the placed chair. The f0 gap measured about 3 mm before the seat height and foot constraints were applied in the scene. The closest body vertex over the table clears it by 2.1 mm in the 484 sampled poses. The first trial of the new finger curl clipped the tabletop on the way out of the lean at f349. Holding the support fingers closer to the captured pose until the hand clears the table resolved the sampled intersection. Both hen skins retain the original beak and toe checks.
+
+## Rounds 11–15 from 0b7dffa
+
+A new reviewer started with the brief and the unmarked round 11 captures. The reviewer saw the earlier output after the first assessment and knew the subjects for the later rounds. The same three entries open in the existing Lab viewer. The work changes live rigging, shading and motion. The seven source rigs, the motion files, the lighting and the cameras are unchanged.
+
+| Round | Work | Observation and recheck |
+|---|---|---|
+| 11 · 17 stills | Transfer the hen's skin weights and markings to curved flank feathers, give the tail a delayed response and bend the legs over planted feet. Settle new grain into place during recovery. | At [the side](https://zborov-lab.bodikp.chatgpt.site/life.html#1950/hen/side/60/solo) the original solid tail projected through the new fan. The neck flattened at 0.77 s. Both photographic and motion judgments were Fail. |
+| 12 · 19 stills | Shade the lids, cheek, chin and knuckles on the moving skin. Add short stubble under the brim and round the folds on the outside of the sleeves. | [Farmer portrait](https://zborov-lab.bodikp.chatgpt.site/life.html#1950/farmer/portrait/16/solo) showed low contrast under the lids. The guest's low hand was hard to separate from the elbow. Motion left open. |
+| 13 · 20 stills | Lighten the eyes, soften the stubble boundary, bring each thumb around the shaft and integrate drag, lift and settling on the loose stalks over repeated draws. | The reviewer saw the [tines clear the pile](https://zborov-lab.bodikp.chatgpt.site/life.html#1950/farmer/contact/76/solo) and both hands hold. Shoulders recoiled with little response in the knees. Stills and motion both Fail. |
+| 14 · 13 stills | Fit the roots of the bob against the head mesh, move the ends on a turn and divide the change in gaze between neck and eyes. Look toward the cup during the exchange. | At [f54](https://zborov-lab.bodikp.chatgpt.site/life.html#2026/guest/exchange/54/solo) the direction of attention read more clearly. The part showed a hook and overlapping strips, clearest at f116. Motion left open. |
+| 15 · 73 stills and 20 before the hay correction | Refit all three after review. Tuck the tail base, add a neck bend and deepen the crouch. Move the hips with the loaded draw and let a ridge of straw form in the path of the teeth. Fit finer locks and shift the lower hand under the sleeve as the guest opens her palm twice. | Check [the first approach](https://zborov-lab.bodikp.chatgpt.site/life.html#1950/hen/body/23/solo), [the loaded draw](https://zborov-lab.bodikp.chatgpt.site/life.html#1950/farmer/side/16/solo) and [the reply](https://zborov-lab.bodikp.chatgpt.site/life.html#2026/guest/hands/278/solo). All three actions reopened for playback. |
+
+### Geometry checks
+
+Both hen skins carry 203 additional flank feathers each. The checks verify shared skeletons and normalized weights. Both foot joints stay within 0.1 mm of the placed anchors for all 114 poses, with the lower leg lengths preserved. The pelvis drops about 21–22 mm on the strikes. The beak reaches each target within 3 mm on just f30 and f51, respectively. The kernel then follows the beak for three frames. A single planted toe probe and joint checks leave the rest of the sole untested.
+
+The farmer's pelvis rises 56 mm between f16 and f28. Sampled shaft clearances at 120 Hz reach minima of 31 mm at the face and 23 mm at the brim. At f16 and f76 the nearest fingertip skin vertices measure 15–18 mm from the shaft axis. Stems travel up to 88 mm horizontally from f16 to f25. At f76 the centres of 132 stems sit at least 60 mm higher than at both f72 and f84. The motion uses precomputed contact and damping at 27 Hz with interpolation during playback. A repeated cycle returns to the same pile. The contact model does not simulate lasting redistribution or forces on the hands.
+
+The guest's opening beats peak around 9.28 and 10.19 s. The right wrist at f278 reaches over 80 mm farther forward than at f240. The test seeks back to the gesture after the second beat. The sampled lower hand still clears the thigh by 7.5, 14.4 and 7.7 mm at f0, f389 and f483. The closest sampled clearance above the tabletop is 2.1 mm. Vertex distances do not establish contact pressure between fingers, sleeve and chin.
+
+### Timed playback and coverage
+
+The baseline and final body captures have matching manifests for all three studies. Each renders one full cycle in isolation at 800 × 500 and plays it twice. The unmarked stills are 960 × 600. The independent agent inspected the timed Chromium images in order, checked missing images against the encoded source and sampled the original videos at native resolution. This gives a frame-by-frame review of movement and contact. It leaves uninterrupted human viewing and the partner's complete performance untested.
+
+| Stage | 1× callbacks over two cycles | Reported drops at 1× | ¼× callback coverage |
+|---|---|---|---|
+| R11 hen | 223 of 228 | 2 | 80 of 81 |
+| R13 farmer | 225 then 208 of 258 | 3 then 2 | All 90 |
+| R15 hen | 80, 177 then 221 of 228 | 56, 25 then 2 | 79 of 81 in both runs |
+| R15 farmer | 230 of 258 | 2 | 84 of 90 |
+| R15 guest | 910 of 968 | 25 | 282 of 286 requested, plus one at the end |
+
+The first round 15 hen run competed with other renders. The final retries ran after rendering stopped. Browser counters and callback gaps measure different stages. The slow intervals cover the join and another strike for the bird (f105–185), the loaded return and join for the farmer (f63–152) and the guest's outward gesture through the join (f264–549). The guest's slow log also includes f550 because Chromium gave 18.333333 s for 550/30 s. The [player](../tools/play-life.py) now selects the exact range of frame indices used to count coverage. A separate check from 18 s to 550/30 s returned exactly f540–549 with no reported drops.
+
+### Independent recheck · Life judge v1
+
+**Hen** · The tail no longer has a dark block sticking through the rear. Neck curvature improves around 0.77–0.87 s. Both pickups read at 1.00 and 1.70 s. The head lifts earlier after the second strike. The belly pivots over stiff shanks and pinches against the thigh. Repeated wing edges and a sharp upper tail root show up in the plumage view. The reviewer found no visible jump at the join at 3.80 s.
+
+**Farmer** · The first round 15 lift left two stalks apparently suspended above the crossbar. Reducing the lift of stems near the top of the pile removed the pair. The reviewer checked each frame from f72 through f84. A crest rises behind the tines and settles as a group. Both hands stay with the shaft, the knees flex and the feet hold. The shoulders still spring up at 0.81–1.04 s with little resistance from the hay. The loop at 4.78 s reads cleanly. Hair at the temples looks painted and the fingers show little change in pressure on reversal.
+
+**Café guest** · Compared with round 10 the smoother hairline and chin lift help at f54. Dark seams remain at the crown. The straight fingers travel together past the rim at 0.77–1.13 s. The gesture at 9.27 s breaks up the long lean, but the cuff pinches and the lips hardly respond. The low hand stays clear of the table in the reverse view. Continuous weight on the supporting arm is unresolved. No obvious jump at the 16.13 s join.
+
+| Subject | Photographic stills | Appearance evidence | Motion realism | Action evidence |
+|---|---|---|---|---|
+| Farmer | Fail | Partial | Fail | Partial |
+| Hen | Fail | Partial | Fail | Partial |
+| Guest | Fail | Partial | Fail | Partial |
+
+Keep all three as Lab studies. The new reviewer held the movement to a real-footage standard and judged all three below it. The earlier Partial ratings remain recorded above. A change in reviewer and the extra angles make the grade change alone unreliable as a measure of regression. No new dated local appearance sources or independent performance footage were added.

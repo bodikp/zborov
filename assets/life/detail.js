@@ -14,7 +14,7 @@ export function refine(skin,amount,tone){
   if(!weld.has(id))weld.set(id,i)
   points.push({pos,vertex:weld.get(id)})
   const name=skin.skeleton.bones[a.skinIndex.getX(i)].name
-  strength.push(amount(name))
+  strength.push(amount(name,i))
   const c=tone?.(name,i)??[1,1,1]
   if(a.color)for(let j=0;j<3;j++)c[j]*=a.color.getComponent(i,j)
   colours.push(...c)
@@ -164,25 +164,54 @@ export function trimFringe(skin){
  g.setIndex(keep)
 }
 
+// Cast from outside the head to find the hair surface under each lock.
+// Partition the bind triangles once, since each layer needs thousands
+// of projections. Keep separate buckets for the two ears and the crown.
+function scalpSurface(skin,model,centre){
+ const transform=model.matrixWorld.clone().invert().multiply(skin.matrixWorld)
+ const points=Array.from({length:skin.geometry.attributes.position.count},(_,i)=>
+  skin.getVertexPosition(i,new T.Vector3()).applyMatrix4(transform))
+ const index=skin.geometry.index.array,bins=new Map()
+ for(let i=0;i<index.length;i+=3){
+  const a=points[index[i]],b=points[index[i+1]],c=points[index[i+2]]
+  const key=Math.floor(a.x*40)*10000+Math.floor(a.y*40)*100+Math.floor(a.z*40)
+  if(!bins.has(key))bins.set(key,{box:new T.Box3(),faces:[]})
+  const {box,faces}=bins.get(key)
+  box.expandByPoint(a).expandByPoint(b).expandByPoint(c)
+  faces.push([a,b,c])
+ }
+ const ray=new T.Ray(),point=new T.Vector3()
+ return (direction,height)=>{
+  ray.origin.copy(centre).addScaledVector(direction,.32)
+  ray.direction.copy(direction).negate()
+  let distance=.245
+  for(const {box,faces} of bins.values()){
+   if(!ray.intersectsBox(box))continue
+   for(const [a,b,c] of faces){
+    if(ray.intersectTriangle(a,b,c,true,point))distance=Math.min(distance,point.distanceTo(ray.origin))
+   }
+  }
+  return distance<.245?ray.at(distance-height,new T.Vector3()):null
+ }
+}
+
 // Trace layered locks over the actual skin in model metres. Each lock
 // has a shallow curved cross-section and a tapered, freely moving end.
 export function hair(model,head){
  const {cos,sin,PI}=Math
- const vertices=[],indices=[],colours=[],strandUV=[],swing=[]
+ const vertices=[],indices=[],colours=[],strandUV=[],swing=[],twist=[]
  const random=i=>.5+.5*sin(i*147.37+12)
  const scalp=model.getObjectsByProperty('isSkinnedMesh',true).find(o=>o.material.name.endsWith('_head'))
- const surface=new T.BufferGeometry()
- const P=new T.Vector3(),positions=new Float32Array(scalp.geometry.attributes.position.count*3)
- const toModel=model.matrixWorld.clone().invert().multiply(scalp.matrixWorld)
- for(let i=0;i<positions.length/3;i++){
-  scalp.getVertexPosition(i,P).applyMatrix4(toModel).toArray(positions,i*3)
- }
- surface.setIndex(scalp.geometry.index)
- surface.setAttribute('position',new T.BufferAttribute(positions,3))
- const shell=new T.Mesh(surface,scalp.material)
  const centre=new T.Vector3(-.004,1.621,-.053)
+ const project=scalpSurface(scalp,model,centre)
  function lock(path,width,number,front=false){
-  const base=new T.Color(0x332723).multiplyScalar(.71+.41*random(number))
+  const base=new T.Color(0x372720).multiplyScalar(.68+.48*random(number))
+  // Average the triangle boundaries along the part. Leave the roots and
+  // tips in place and round the spans in between.
+  for(let pass=0;pass<2;pass++){
+   path=path.map((p,j)=>j===0||j===path.length-1?p:
+    p.clone().multiplyScalar(.50).addScaledVector(path[j-1],.25).addScaledVector(path[j+1],.25))
+  }
   const spline=new T.CatmullRomCurve3(path)
   const N=26
   for(let j=0;j<=N;j++){
@@ -190,47 +219,30 @@ export function hair(model,head){
    const out=p.clone().sub(centre).normalize()
    const across=direction.clone().cross(out).normalize()
    const normal=across.clone().cross(direction)
-   const radius=width*(.003+(1-t**2)**.88)*(.21+.79*sin(PI*t)**.62)
+   const radius=width*(.003+(1-t**2)**.88)*((front?.05:.36)+(front?.95:.64)*sin(PI*t)**.58)
    const light=.65+.24*t+.28*sin(t*PI)+.09*cos(12*t+number)
    for(let i=-1;i<=1;i++){
     const d=vertices.length/3
-    const point=p.clone().addScaledVector(across,radius*i).addScaledVector(normal,-.31*radius*i*i)
+    const point=p.clone().addScaledVector(across,radius*i).addScaledVector(normal,-.095*radius*i*i)
     vertices.push(point.x,point.y,point.z)
-    const shade=light*(1-.14*i*i)
+    const shade=light*(1-.08*i*i)
     colours.push(base.r*shade,base.g*shade,base.b*shade)
     strandUV.push(.5+.5*i,t)
     const free=t**3*(.65+.35*random(number+1))
-    swing.push(.001*free,0,free*(front?.0016:.0047))
+    swing.push(.002*free,.001*free,free*(front?.0047:.009))
+    twist.push(.007*free,.001*free*sin(number),-.003*free*Math.sign(p.x))
     if(i>-1&&j)indices.push(d-4,d-3,d,d-4,d,d-1)
    }
   }
  }
- // Swept shorter layers bridge the visible parting and temple.
- for(let i=0;i<24;i++){
-  const u=i/23,h=.003*cos(4*i)
-  const points=[
-   [-.016,1.718+.012*u,.003-.035*u],
-   [-.026,1.716+.012*u,.026-.038*u],
-   [-.049,1.697+.011*u,.031-.038*u],
-   [-.071,1.666+.014*u,.02-.035*u],
-   [-.08,1.633+h,.008-.029*u],
-   [-.08,1.603+h,-.009-.02*u]
-  ]
-  lock(points.map(([x,y,z])=>new T.Vector3(x,y+h,z)),.00075+.0018*random(i*3),i+170)
- }
- const ray=new T.Raycaster()
- for(const side of [-1,1])for(let i=0;i<76;i++){
-  const path=[],u=i/75,angle=.91+u*2.24,seed=side*(i+13)
+ for(const side of [-1,1])for(let i=0;i<113;i++){
+  const path=[],u=i/112,angle=.85+u*2.29,seed=side*(i+249)
   for(let j=0;j<=22;j++){
    const t=j/22,phi=side*(angle-.24*(1-t)*sin(angle)+.053*sin(6*t+seed))
    const arc=.09+t*(2.07+.15*random(seed))
-   ray.ray.direction.set(sin(phi)*sin(arc),1.22*cos(arc),cos(phi)*sin(arc)).normalize()
-   ray.ray.origin.copy(centre).addScaledVector(ray.ray.direction,.32)
-   ray.ray.direction.negate()
-   const hit=ray.intersectObject(shell,false)[0]
-   if(!hit||hit.distance>.245)break
-   const height=.0004+.0024*random(seed)+.0011*sin(8*t+seed)
-   const p=hit.point.addScaledVector(ray.ray.direction,-height)
+   const dir=new T.Vector3(sin(phi)*sin(arc),1.22*cos(arc),cos(phi)*sin(arc)).normalize()
+   const p=project(dir,.0005+.004*random(seed)+.0012*sin(8*t+seed))
+   if(!p)break
    if(j===0)p.y-=.005
    if(p.y<1.511)break
    if(path.length>1&&p.distanceTo(path.at(-1))>.032)break
@@ -239,33 +251,50 @@ export function hair(model,head){
   if(path.length<12)continue
   // Vary the ends instead of drawing a level line across the nape.
   const end=path.at(-1).clone()
-  end.y-=.003+.01*random(seed*.32)
+  end.y-=.004+.021*random(seed*.32)
   end.x*=.95;end.z+=.004*sin(seed)
   path.push(end)
-  lock(path,.0015+.0032*random(seed*.7),seed)
+  lock(path,i%6?.0016+.0023*random(seed*.7):.00052,seed)
  }
- // The front part sweeps to the wearer's left above the brow. Narrow
- // flyaways overlap the larger locks and finish at different heights.
- for(let i=0;i<24;i++){
-  const u=i/23,a=random(i*.68),h=.006*sin(i)
-  const knots=[
-   [-.017,1.711+.007*u,.027],
-   [.001,1.698+.012*u,.053-.01*u],
-   [.031,1.681+.015*u,.061-.007*u],
-   [.055+.004*u,1.666+.015*u,.047-.008*u],
-   [.068+.007*u,1.642+.012*u+h,.031-.01*u],
-   [.074+.005*a,1.619+.021*u+h,.012-.013*u]
-  ]
-  const points=knots.map(([x,y,z],j)=>new T.Vector3(x+.002*cos(j+i),y,z+.0025*sin(j*.7+i)))
-  lock(points,i%4?.0015+.0014*a:.00065,i+250,true)
+ // Two unequal sweeps from a side part. Project the roots and the
+ // parting onto the skin, then release the ends over the temples.
+ for(const side of [-1,1])for(let i=0;i<106;i++){
+  const u=i/105,seed=side*(i+101)
+  const first=new T.Vector3(-.014-.009*u+.002*sin(i),1.688+.047*u,.041-.095*u)
+  const curve=new T.CatmullRomCurve3([
+   first,
+   new T.Vector3(-.014+side*.024,1.689+.042*u,.057-.087*u),
+   new T.Vector3(side*.048,1.671+.044*u,.053-.079*u),
+   new T.Vector3(side*.071,1.644+.046*u,.032-.084*u),
+   new T.Vector3(side*.083,1.602+.032*u,.011-.081*u),
+   new T.Vector3(side*.076,1.564+.012*u,.001-.069*u)
+  ])
+  const path=[]
+  for(let k=0;k<=16;k++){
+   const t=k/16*(.84+.16*random(seed))
+   const raw=curve.getPoint(t)
+   raw.y+=.004*sin(7*t+seed)
+   raw.z+=.003*cos(6*t+seed)
+   const dir=raw.sub(centre).normalize()
+   const height=-.001+.0076*sin(t*3.1)*(.75+.34*random(seed))+.0011*sin(8*t+seed)
+   const p=project(dir,height)
+   if(!p||path.length&&p.distanceTo(path.at(-1))>.035)break
+   path.push(p)
+  }
+  if(path.length<9)continue
+  const end=path.at(-1).clone()
+  end.y-=.009+.022*random(i*.7)
+  end.x+=side*.004*cos(seed*5)
+  end.z+=.006*sin(i)
+  path.push(end)
+  lock(path,i%4?.00094+.00154*random(i*.7):.00038,seed,true)
  }
- surface.dispose()
  const g=new T.BufferGeometry()
  g.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
  g.setAttribute('color',new T.Float32BufferAttribute(colours,3))
  g.setAttribute('uv',new T.Float32BufferAttribute(strandUV,2))
  g.morphTargetsRelative=true
- g.morphAttributes.position=[new T.Float32BufferAttribute(swing,3)]
+ g.morphAttributes.position=[new T.Float32BufferAttribute(swing,3),new T.Float32BufferAttribute(twist,3)]
  g.setIndex(indices);g.computeVertexNormals()
  const data=new Uint8Array(128*256*4)
  for(let i=0;i<256;i++)for(let j=0;j<128;j++){
@@ -277,7 +306,7 @@ export function hair(model,head){
  grain.generateMipmaps=true;grain.minFilter=T.LinearMipmapLinearFilter
  grain.magFilter=T.LinearFilter;grain.needsUpdate=true
  const locks=new T.Mesh(g,new T.MeshStandardMaterial({
-  map:grain,vertexColors:true,roughness:.74,side:T.DoubleSide
+  map:grain,vertexColors:true,roughness:.67,side:T.DoubleSide
  }))
  locks.name='Hair strands'
  locks.receiveShadow=true
@@ -286,6 +315,7 @@ export function hair(model,head){
  // Small inertial follow-through at the two changes of direction.
  return t=>{
   const settle=(a,w)=>{const x=(t-a)/w;return x*Math.exp(-x*x)}
-  locks.morphTargetInfluences[0]=1.8*(settle(1.69,.39)-settle(11.97,.32)+.35*settle(6.61,.55))
+  locks.morphTargetInfluences[0]=1.8*(settle(1.69,.39)-settle(11.97,.32)+.5*settle(6.61,.55))
+  locks.morphTargetInfluences[1]=1.7*(settle(1.43,.32)-settle(5.96,.61)+settle(7.37,.55)-settle(12.49,.37))
  }
 }

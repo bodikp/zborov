@@ -81,8 +81,17 @@ for(const id of ['host','guest','neighbour','pedestrian','farmer','hen-brown','h
   }
   if(bird){
    assert.ok(root.getObjectByName('Wing coverts').geometry.index.count>1000)
+   const flank=root.getObjectByName('Flank feathers')
+   assert.ok(flank.isSkinnedMesh&&flank.skeleton===body.skeleton)
+   assert.ok(flank.geometry.attributes.position.count>8000)
    driven(root.getObjectByName('Tail feathers'),0,1)
    sample(0)
+   const joint=n=>root.getObjectByName('chicken_'+n).getWorldPosition(new Vector3())
+   const hip=root.worldToLocal(joint('Pelvis'))
+   const legs=['L_','R_'].map(s=>({
+    s,anchor:joint(s+'Foot'),
+    length:joint(s+'Calf').distanceTo(joint(s+'Foot'))
+   }))
    const planted=body.localToWorld(body.getVertexPosition(758,p)).clone()
    const grains=[0,1].map(i=>root.getObjectByName('Grain '+i))
    const targets=grains.map(k=>k.position.clone())
@@ -91,6 +100,13 @@ for(const id of ['host','guest','neighbour','pedestrian','farmer','hen-brown','h
    // Both exports have the same topology. Probe the actual beak tip and toe.
    for(let i=0;i<studies.hen.frames;i++){
     sample(i/studies.hen.fps)
+    const pelvis=root.worldToLocal(joint('Pelvis'))
+    if(i===21)assert.ok(pelvis.x-hip.x>.005)
+    if(i===30||i===51)assert.ok(hip.y-pelvis.y>.02)
+    for(const {s,anchor,length} of legs){
+     assert.ok(joint(s+'Foot').distanceTo(anchor)<.0001)
+     assert.ok(Math.abs(joint(s+'Calf').distanceTo(anchor)-length)<.0001)
+    }
     body.localToWorld(body.getVertexPosition(758,p))
     assert.ok(p.distanceTo(planted)<.0001)
     root.worldToLocal(body.localToWorld(body.getVertexPosition(656,p)))
@@ -107,8 +123,9 @@ for(const id of ['host','guest','neighbour','pedestrian','farmer','hen-brown','h
    grains.forEach((g,i)=>assert.ok(g.visible&&g.position.equals(targets[i])&&g.scale.y===.0017))
    t.diagnostic('Distinct grain contacts on frames 30 and 51')
   }
-  if(id==='farmer'||id==='guest'||bird){
-   const weights=body.geometry.attributes.skinWeight
+  const surfaces=bird?[body,root.getObjectByName('Flank feathers')]:[body]
+  for(const skin of surfaces){
+   const weights=skin.geometry.attributes.skinWeight
    for(let i=0;i<weights.count;i++){
     const sum=weights.getX(i)+weights.getY(i)+weights.getZ(i)+weights.getW(i)
     assert.ok(Math.abs(1-sum)<.001,'Skin weight at vertex '+i)
@@ -170,11 +187,30 @@ for(const id of ['host','guest','neighbour','pedestrian','farmer','hen-brown','h
    }
    t.diagnostic('Maximum straw transport between f16 and f25 (m) '+displacement)
    assert.ok(displacement>.065&&displacement<.35)
+   // The lifted tufts should rise and fall. Check the same stems on
+   // both sides of the lift, including after a backwards seek.
+   straw(72/27)
+   const low=stems.slice()
+   straw(76/27)
+   const high=stems.slice()
+   straw(84/27)
+   let tufts=0
+   for(let k=13;k<stems.length;k+=16){
+    if(high[k]-Math.max(low[k],stems[k])>.06)tufts++
+   }
+   t.diagnostic('Stems raised at least 60 mm at f76 above both f72 and f84: '+tufts)
+   assert.ok(tufts>=6)
+   straw(76/27)
+   assert.deepEqual(stems,high)
+   straw(0)
+   const start=stems.slice()
+   straw(seconds(id)-.00001)
+   assert.ok(stems.every((x,i)=>Math.abs(start[i]-x)<.0001))
    sample(16/27);straw(16/27)
    assert.deepEqual(stems,reach)
    const pelvis=world('Pelvis').y
    sample(28/27)
-   assert.ok(world('Pelvis').y-pelvis>.02)
+   assert.ok(world('Pelvis').y-pelvis>.04)
    assert.equal(asset.strokes.length-10,studies.farmer.frames)
    const face=meshes.find(o=>o.material.name.endsWith('_head'))
    const hat=root.getObjectByName('Felt hat')
@@ -228,6 +264,14 @@ for(const id of ['host','guest','neighbour','pedestrian','farmer','hen-brown','h
    const {radius,offset,top,base}=seating
    if(id==='guest'){
     driven(root.getObjectByName('Hair strands'),0,1.8)
+    function wrist(frame){
+     sample(frame/30)
+     return root.worldToLocal(world('R_Hand'))
+    }
+    const chin=wrist(240),first=wrist(278),second=wrist(306)
+    assert.ok(first.z-chin.z>.08&&first.y<chin.y-.05)
+    assert.ok(second.z-wrist(340).z>.05)
+    assert.ok(wrist(278).distanceTo(first)<.00001)
     // Sample the bottom of the lower hand against nearby trouser vertices.
     // The wrist alone cannot reveal a hand suspended above the thigh.
     const indices=body.geometry.attributes.skinIndex

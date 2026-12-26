@@ -30,3 +30,27 @@ export function pinBranches(joint,...limbs){
   }
  }
 }
+
+const pos=o=>o.getWorldPosition(new T.Vector3())
+const rotation=o=>o.getWorldQuaternion(new T.Quaternion())
+// Apply a rotation in world space irrespective of the FBX bind axes.
+export function turn(joint,q){
+ const parent=rotation(joint.parent)
+ joint.quaternion.premultiply(parent.clone().invert().multiply(q).multiply(parent))
+ joint.updateWorldMatrix(true,true)
+}
+export function point(joint,tip,end){
+ const p=pos(joint)
+ turn(joint,new T.Quaternion().setFromUnitVectors(pos(tip).sub(p).normalize(),end.clone().sub(p).normalize()))
+}
+export function solveLimb(upper,lower,tip,target,pole){
+ const start=pos(upper),a=start.distanceTo(pos(lower)),b=pos(lower).distanceTo(pos(tip))
+
+ const axis=target.clone().sub(start).normalize()
+ const length=T.MathUtils.clamp(target.distanceTo(start),Math.abs(a-b)+.01,a+b-.001)
+ const bend=pole.addScaledVector(axis,-pole.dot(axis)).normalize()
+ const along=(a*a-b*b+length*length)/(2*length)
+ const middle=start.clone().addScaledVector(axis,along).addScaledVector(bend,Math.sqrt(Math.max(0,a*a-along*along)))
+ point(upper,lower,middle)
+ point(lower,tip,start.clone().addScaledVector(axis,length))
+}

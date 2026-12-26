@@ -5,7 +5,7 @@ import {surface} from '../household/surfaces.js'
 import {studies,seconds} from './studies.js'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
-import {group,box,mesh,pinBranches} from './actors.js'
+import {group,box,mesh,pinBranches,turn,point,solveLimb} from './actors.js'
 
 const v=(...args)=>new T.Vector3(...args)
 const pos=o=>o.getWorldPosition(v())
@@ -21,27 +21,6 @@ export async function loadPeople(old){
  return people
 }
 
-// Apply a rotation in world space irrespective of the FBX bind axes.
-function turn(joint,q){
- const parent=rotation(joint.parent)
- joint.quaternion.premultiply(parent.clone().invert().multiply(q).multiply(parent))
- joint.updateWorldMatrix(true,true)
-}
-function point(joint,tip,end){
- const p=pos(joint)
- turn(joint,new T.Quaternion().setFromUnitVectors(pos(tip).sub(p).normalize(),end.clone().sub(p).normalize()))
-}
-function solveLimb(upper,lower,tip,target,pole){
- const start=pos(upper),a=start.distanceTo(pos(lower)),b=pos(lower).distanceTo(pos(tip))
-
- const axis=target.clone().sub(start).normalize()
- const length=T.MathUtils.clamp(target.distanceTo(start),Math.abs(a-b)+.01,a+b-.001)
- const bend=pole.addScaledVector(axis,-pole.dot(axis)).normalize()
- const along=(a*a-b*b+length*length)/(2*length)
- const middle=start.clone().addScaledVector(axis,along).addScaledVector(bend,Math.sqrt(Math.max(0,a*a-along*along)))
- point(upper,lower,middle)
- point(lower,tip,start.clone().addScaledVector(axis,length))
-}
 // Keep the crossed shoes on the paving. Preserve the captured knee plane,
 // shoe yaw and the original segment lengths while the torso leans.
 function seatedFeet(root,model){
@@ -98,15 +77,20 @@ function reach(model,side,tool,height,pole){
   curl(joint(name+'2'),at(reach,y+.001*(i-2),tipDepth))
  }
  // Oppose the thumb above the index finger, on its own track.
- point(joint('Finger0'),joint('Finger01'),at(.035,-.034,.014))
- point(joint('Finger01'),joint('Finger02'),at(.006,-.044,.032))
- curl(joint('Finger02'),at(-.014,-.045,.026))
+ point(joint('Finger0'),joint('Finger01'),at(.026,-.034,.014))
+ point(joint('Finger01'),joint('Finger02'),at(.003,-.04,.031))
+ curl(joint('Finger02'),at(-.016,-.042,.026))
 }
 
+function reply(t){
+ const smooth=T.MathUtils.smoothstep
+ const accent=(a,b,c)=>smooth(t,a,b)*(1-smooth(t,b,c))
+ return accent(8.52,9.28,10.08)+.79*accent(9.49,10.19,11.11)
+}
 // The source gesture floats above the crossed legs at the start and end.
 // Lower the stacked hands together, preserving wrist orientation. Fade to
 // the captured elbow planes and hand paths before the speaker leans in.
-function lapRest(root,model){
+function seatedArms(root,model){
  const arms=['L','R'].map(side=>['UpperArm','Forearm','Hand'].map(n=>bone(model,side+'_'+n)))
  const joints=arms.flat().map(o=>[o,o.quaternion.clone()])
  return {
@@ -115,10 +99,24 @@ function lapRest(root,model){
    for(const [o,q] of joints)q.copy(o.quaternion)
    const smooth=T.MathUtils.smoothstep
    const rest=1-smooth(t,.22,1.05)+smooth(t,12.14,13.07)
-   if(!rest)return
-   const shift=v(0,-.104,.006).multiplyScalar(rest).applyQuaternion(rotation(root))
-   for(const [upper,elbow,hand] of arms){
+   const hold=smooth(t,1.19,1.76)*(1-smooth(t,10.95,11.56))
+   if(!rest&&!hold)return
+   const lift=reply(t),seat=rotation(root)
+   const pressure=smooth(t,4.81,5.91)*(1-smooth(t,7.1,8.39))
+   for(const [side,[upper,elbow,hand]] of arms.entries()){
     const q=rotation(hand)
+    const shift=v(0,-.104,.006).multiplyScalar(rest)
+    if(side===0){
+     // Slide the supporting fingers under the outside of the sleeve.
+     shift.addScaledVector(v(-.006,-.038+.019*pressure-.005*lift,.004+.025*pressure+.003*lift),hold)
+    }else{
+     // Release the chin for two beats of the speaker's next phrase.
+     shift.addScaledVector(v(-.041,-.065,.104),lift)
+     shift.addScaledVector(v(.009,.01,-.002),pressure)
+     const flick=new T.Quaternion().setFromEuler(new T.Euler(.58*lift,.14*lift,-.21*lift))
+     q.premultiply(seat.clone().multiply(flick).multiply(seat.clone().invert()))
+    }
+    shift.applyQuaternion(seat)
     solveLimb(upper,elbow,hand,pos(hand).add(shift),pos(elbow).sub(pos(upper)))
     turn(hand,q.multiply(rotation(hand).invert()))
    }
@@ -141,16 +139,17 @@ function fingerPose(model){
   reset(){for(const {o,rest} of joints)o.quaternion.copy(rest)},
   pose(t){
    const reach=T.MathUtils.smoothstep(t,.67,1.8)*(1-T.MathUtils.smoothstep(t,11.38,12.69))
+   const open=reply(t)
    for(const {o,rest,i,k,side} of joints){
     rest.copy(o.quaternion)
     const relaxed=(.018+.073*i)*(side==='L'?.69:1)
     // Keep the captured support hand clear of the tabletop as the
     // elbow releases, then curl the fingers again over the lap.
     const relax=side==='L'?(1-reach)**2:1
-    const gesture=(i-1)*.046*(1+.32*Math.sin(t*2.8+i))
+    const gesture=(i-1)*.046*(1+.32*Math.sin(t*2.8+i))*(1+.51*open)
     const bend=side==='L'?relaxed*relax:T.MathUtils.lerp(relaxed,gesture,reach)
     o.rotateZ(bend*[.38,1,.63][k])
-    if(k===0)o.rotateY((i-2.5)*.021*(side==='L'?-relax:1))
+    if(k===0)o.rotateY((i-2.5)*.021*(side==='L'?-relax:1+.65*open))
    }
   }
  }
@@ -223,8 +222,13 @@ function rake(root,model,strokes){
   const [x,y,z,shift,twist,tilt]=rakePose(strokes,t)
   const load=T.MathUtils.smoothstep(z,.16,.56)
   const lift=T.MathUtils.smoothstep(y,-.072,.075)
-  model.position.copy(origin).add(v(.12*shift,-.015-.028*load,.029*load))
-  const lean=.27+.65*z-.28*y
+  // The torso trails the teeth during a loaded draw, then recovers as
+  // they come clear. Use a fixed time offset even when scrubbing.
+  const prior=rakePose(strokes,(t+seconds('farmer')-.135)%seconds('farmer'))
+  const effort=T.MathUtils.smoothstep(prior[2]-z,.025,.175)*(1-lift)
+  const weight=.64*load+.36*T.MathUtils.smoothstep(prior[2],.16,.56)
+  model.position.copy(origin).add(v(.019+.17*shift,-.014-.069*weight-.01*effort,.038*weight-.038*effort))
+  const lean=.269+.49*z+.16*prior[2]-.28*y+.048*effort
   const bend=angle=>new T.Quaternion().setFromAxisAngle(v(1,0,0),angle)
   root.updateWorldMatrix(true,true)
   const facing=rotation(root)
@@ -293,7 +297,7 @@ export function person(parent,id,asset){
    }
    refine(o,n=>n==='Bip01_Head'?.29:n==='Bip01_MJaw'?.21:0,id==='farmer'?shade:null)
   }
-  if(['guest','host','farmer'].includes(id)&&m.name.endsWith('_head'))faceSurface(o)
+  if(['guest','host','farmer'].includes(id)&&m.name.endsWith('_head'))faceSurface(o,id)
   if(m.transparent){
    m.alphaTest=.08;m.transparent=true;m.depthWrite=false;m.side=T.DoubleSide
   }
@@ -311,7 +315,7 @@ export function person(parent,id,asset){
  const duration=clip.duration-1/30
  const headPose=head.quaternion.clone()
  const feet=id==='guest'?seatedFeet(root,model):null
- const lap=id==='guest'?lapRest(root,model):null
+ const arms=id==='guest'?seatedArms(root,model):null
  const fingers=id==='guest'?fingerPose(model):null
  function update(t){
   if(work){work(t);cloth();face.pose(t,pos(root.getObjectByName('Hay rake')));return}
@@ -326,17 +330,28 @@ export function person(parent,id,asset){
   const phase=id==='guest'?(t+1.2)%(duration+1):(t%seconds('guest'))*2/seconds('guest')%1*(duration+4)
   head.quaternion.copy(headPose)
   feet?.reset()
-  lap?.reset()
+  arms?.reset()
   fingers?.reset()
   mixer.setTime(Math.min(phase,duration))
   feet?.plant()
-  lap?.pose(t%seconds('guest'))
+  arms?.pose(t%seconds('guest'))
   cloth?.()
   fingers?.pose(t%seconds('guest'))
   sway?.(t%seconds('guest'))
   headPose.copy(head.quaternion)
   const nod=.042*Math.sin(id==='guest'?t*16*Math.PI/seconds(id):16*t*Math.PI/seconds('guest')+1)
   head.rotateZ(nod)
+  if(id==='guest'){
+   // Raise the face toward the other chair during the long lean. Share
+   // the change in aim between the head and eyes, easing off at the cup.
+   const u=t%seconds('guest'),smooth=T.MathUtils.smoothstep
+   const lean=smooth(u,.34,1.79)*(1-smooth(u,11.1,12.49))
+   const down=smooth(u,2.98,3.7)*(1-smooth(u,4.12,4.86))
+   const lift=lean*(.15+.042*Math.sin(2.16*u)-.134*down)
+   const axis=v(1,0,0).applyQuaternion(rotation(root))
+   turn(head,new T.Quaternion().setFromAxisAngle(axis,-lift))
+   turn(head,new T.Quaternion().setFromAxisAngle(v(0,1,0),lean*(.084+.027*Math.cos(3*u))))
+  }
   face.pose(t)
  }
  update(0)
