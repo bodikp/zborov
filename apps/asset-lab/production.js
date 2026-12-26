@@ -2,6 +2,7 @@
 import {getViews,aimStreet,benchmark} from './streetTour.js';
 import {walkPose,reviewPose,panorama,nearest,extent,pilot,entrancePose} from './streetRoute.js';
 import {at} from './atlas.js';
+import {monumentStop,monumentView} from './waypoints.js';
 import {H} from './land.js';
 import {estates} from './valley.js';
 import {reviewCamera} from './regional.js';
@@ -78,10 +79,7 @@ function route(){
   engine.era(year);walking(false);
   if(kind==='castle')engine.look(0,true);
   else if(kind==='wayside'){
-    const [u,v,a]=current.anchor,[x,z]=at(u,v),h=H(x,z)+(current.rise??0),d=current.height*1.65;
-    const offset=id==='nepomuk'?-.49:.23;
-    const [X,Z]=at(u+d*Math.sin(a+offset),v+d*Math.cos(a+offset));
-    engine.direct([X,H(X,Z)+1.7,Z],[x,h+current.height*.45,z],43);
+    engine.direct(...monumentView(monumentStop(current),engine.camera.aspect));
     $('familyLink').href='heritage.html#'+id;
   }
   else if(kind==='regional'){

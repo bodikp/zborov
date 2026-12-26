@@ -60,7 +60,9 @@ function reset(){
   controls.update();resize();
   $('caption').textContent=view?view.id+' · Estimated camera · Drag to adjust':'Drag to orbit · Scroll or pinch to zoom';
 }
+let serial=0;
 function choose(){
+  serial++;$('file').value='';
   view=current.views.find(v=>v.id===$('camera').value);
   $('compare').hidden=!view;
   $('photo').replaceChildren();$('photo').hidden=$('mix').hidden=$('error').hidden=true;
@@ -82,13 +84,33 @@ $('load').onclick=()=>{
     $('photo').hidden=$('mix').hidden=!$('mix').hidden;
     $('load').textContent=$('mix').hidden?'Compare photo':'Hide photo';return;
   }
-  const img=new Image(),selected=view;
+  if(view.photo)overlay(view.photo);
+};
+$('local').onclick=()=>$('file').click();
+$('file').onchange=()=>{
+  const file=$('file').files[0];
+  if(file&&view)overlay(URL.createObjectURL(file),true);
+  $('file').value='';
+};
+function overlay(url,local=false){
+  const img=new Image(),request=++serial;
+  const release=()=>{if(local)URL.revokeObjectURL(url)};
+  const fail=message=>{
+    if(serial!==request)return;
+    $('load').disabled=false;$('error').hidden=false;$('error').textContent=message;
+  };
   img.referrerPolicy='no-referrer';img.alt=view.title+' · '+view.credit;
   $('load').disabled=true;$('error').hidden=true;
   img.onload=()=>{
-    if(view!==selected)return;
-    $('load').disabled=false;$('load').textContent='Hide photo';
-    if(view.crop){
+    release();
+    if(serial!==request)return;
+    const ratio=img.naturalWidth/img.naturalHeight;
+    const matches=r=>Math.abs(ratio/r-1)<.02;
+    const full=view.crop&&matches(view.crop[4]/view.crop[5]);
+    if(!full&&!matches(view.aspect))return fail('This image has different proportions. Check the original framing.');
+    $('load').hidden=false;$('load').disabled=false;$('load').textContent='Hide photo';
+    $('byline').textContent=(local?'Local image · Reference credit · ':'')+view.credit;
+    if(full){
       const [x,y,w,h,W,H]=view.crop;
       Object.assign(img.style,{left:-100*x/w+'%',top:-100*y/h+'%',width:100*W/w+'%',height:100*H/h+'%'});
     }
@@ -96,12 +118,11 @@ $('load').onclick=()=>{
     $('opacity').value='50';mix();
   };
   img.onerror=()=>{
-    if(view!==selected)return;
-    $('load').disabled=false;$('error').hidden=false;
-    $('error').textContent='Photo unavailable here. Use Source to open the original.';
+    release();
+    fail(local?'Cannot read this image. Try a JPEG, PNG or WebP.':'Use Source to open the original, then open a local copy here.');
   };
-  img.src=view.photo;
-};
+  img.src=url;
+}
 function select(){
   const [site,ref]=location.hash.slice(1).split('/');
   current=studies.find(s=>s.id===site)??studies[0];

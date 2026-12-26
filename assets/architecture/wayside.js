@@ -5,9 +5,9 @@ import {parts,identity} from './landmarkParts.js';
 // Collision bounds below use the same local axes and dimensions as the model.
 export const wayside=[
   {id:'belfry',name:'Timber belfry',sk:'Drevená zvonica',year:2026,source:'G05',
-    anchor:[515.44,-70.15,-1.16],width:4.76,height:7.02,build:belfry},
+    anchor:[515.44,-70.15,-1.16],viewOffset:.23,width:4.76,height:7.02,build:belfry},
   {id:'nepomuk',name:'St John of Nepomuk',sk:'Sv. Ján Nepomucký',year:2026,source:'SJ-02',
-    anchor:[133.4,139.3,.32],rise:.21,width:1.82,height:3.93,build:shrine},
+    anchor:[133.4,139.3,.32],viewOffset:-.49,rise:.21,width:1.82,height:3.93,build:shrine},
 ];
 
 function cross(P,y,s){
@@ -52,10 +52,10 @@ function belfry(batch,point=identity,solid=()=>{}){
       F.beam('weatherboard',oak,[i*1.46,1.53,1.42],[i*.83,2.14,1.37],.13);
       F.beam('weatherboard',oak,[i*.96,4.64,.94],[i*.57,5.03,.89],.092);
     }
-    // The dark midsection is boarded, with a narrow break at the shingle skirt.
+    // Keep the vertical ends behind the shingle lip and below the belt.
     for(let k=-13;k<=13;k++){
       const u=k/13;
-      F.beam('weatherboard',k%3?0x554033:0x604a3b,[u*1.32,2.92,1.33],[u*1.12,3.85,1.13],.093,.048);
+      F.beam('weatherboard',k%3?0x554033:0x604a3b,[u*1.143,3.375,1.163],[u*1.095,3.708,1.124],.084,.035);
     }
     for(let k=-5;k<=5;k++)F.beam('weatherboard',oak,[.26*k,2.1,2.29],[.15*k,2.77,1.33],.084,.115);
   }
@@ -68,6 +68,7 @@ function belfry(batch,point=identity,solid=()=>{}){
         [[level(k)-.018,edge(k)-.033],[level(k),edge(k)],[level(k+1),Math.max(.01,edge(k+1)-.034)]]);
     }
   }
+  P.profile('weatherboard',0x36291f,[[3.39,1.142],[3.665,1.101]]);
   skirt(2.23,2.38,2.95,1.34,5);
   skirt(3.04,1.38,3.47,1.22,2);
   skirt(5.07,1.72,6.63,.038,10);
@@ -83,7 +84,8 @@ function shrine(batch,point=identity,solid=()=>{}){
   solid(0,1.38,0,1.82,3.4,1.54);
   for(const i of [-1,1]){
     for(const j of [-1,1]){
-      P.box('casement',0x775940,.673*i,2.04,.541*j,.085,1.78,.085);
+      const x=.673*i,z=.541*j;
+      P.beam('casement',0x775940,[x,1.15,z],[x,2.93,z],.085);
       P.box('casement',0x483f33,.673*i,2.84,.541*j,.132,.13,.13);
     }
     const F=P.sub(0,0,0,i===1?0:Math.PI);

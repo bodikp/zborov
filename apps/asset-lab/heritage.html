@@ -33,6 +33,11 @@
       <label for="camera">Camera</label><select id="camera"></select>
       <div id="compare" hidden>
         <div class="row"><button id="load">Compare photo</button><a id="source" target="_blank" rel="noopener noreferrer">Source</a></div>
+        <div class="fileRow">
+          <button id="local">Open local copy</button>
+          <input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <span>Stays on this device</span>
+        </div>
         <div id="mix" hidden><label for="opacity">Photo opacity <output id="amount">50%</output></label><input id="opacity" type="range" min="0" max="100" value="50"></div>
         <p id="check"></p><p id="byline"></p>
       </div>

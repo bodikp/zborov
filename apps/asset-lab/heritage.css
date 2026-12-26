@@ -16,3 +16,5 @@ select{appearance:none;padding-right:32px;background:#fffef9 url("data:image/svg
 details{margin-top:18px;padding-top:13px;border-color:var(--line);font-size:.9rem}
 summary{font-weight:600;cursor:pointer}
 #pose{font-variant-numeric:tabular-nums}
+.fileRow{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem .7rem;font-size:.82rem}
+#local{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px;color:var(--warm)}

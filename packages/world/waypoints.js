@@ -1,3 +1,24 @@
+import {at} from './atlas.js'
+import {H} from './land.js'
+
+// Both the village and the Lab use the same map anchors. The local
+// camera offsets avoid obstructions at the cemetery and the steep bridge bank.
+export function monumentStop(site){
+ const [u,v,a]=site.anchor,d=site.height*1.65,angle=a+site.viewOffset
+ const eye=[u+d*Math.sin(angle),v+d*Math.cos(angle),1.7]
+ const target=[u,v,site.height*.45+(site.rise??0)]
+ return [site.name,eye,target,43,0,site.sk+' · Provisional exterior',{landmark:site.id}]
+}
+export function monumentView(stop,aspect){
+ const point=([u,v,h])=>{
+  const [x,z]=at(u,v)
+  return [x,H(x,z)+h,z]
+ }
+ const [,eye,target,f]=stop
+ const lens=aspect<.94?Math.min(91,2*Math.atan(Math.tan(f*Math.PI/360)*.94/aspect)*180/Math.PI):f
+ return [point(eye),point(target),lens]
+}
+
 // The street approach to the parish church is behind the 1955 tree canopy.
 // Keep the same stop number and look along the opposite return in that era.
 export function villageView(stops,i,year){

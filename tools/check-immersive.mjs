@@ -30,6 +30,23 @@ for(const year of [1680,1955,2026,1680]){
    const charts=applyDaylight(ctx.street.meshes,table);
    assert(charts>0);
    assert.equal(charts,new Uint32Array(table,0,4)[2]);
+   // A stop may be valid yet stare into a tree, house or bridge parapet.
+   // Cast through the centre of the actual archived village in both cases.
+   const {destinations,visit}=await import(new URL('villageStops.js',base));
+   const meshes=[];
+   scene.updateMatrixWorld(true);
+   scene.traverseVisible(o=>{if(o.isMesh&&o.material.visible)meshes.push(o)});
+   for(const id of ['belfry','nepomuk']){
+     const index=destinations.findIndex(stop=>stop[6]?.landmark===id);
+     assert(index>=0,id+' stop missing');
+     const [eye,target,fov]=visit(index,1.5,2026);
+     assert(visit(index,.5,2026)[2]>fov,'Portrait lens '+id);
+     const origin=new T.Vector3(...eye),direction=new T.Vector3(...target).sub(origin);
+     const ray=new T.Raycaster(origin,direction.clone().normalize(),.03,direction.length()+.5);
+     const first=ray.intersectObjects(meshes,false)[0]?.object.name;
+     assert(first?.startsWith(id+' · '),id+' sightline obstructed by '+first);
+     console.log('Verified',id,'visitor sightline, stop',index);
+   }
    console.log('Verified',charts,'daylight charts on the archive-backed 2026 model.');
  }
  let meshes=0,instances=0;

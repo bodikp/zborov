@@ -137,6 +137,8 @@ import {openAtlas} from './streetAtlas.js'
 import {surveyStart} from './streetUI.js'
 import {destinations,atlasStart,memorialStart} from './villageStops.js'
 import {drawVillage} from './villageUI.js'
+const monumentAt=i=>destinations[i]?.[6]?.landmark
+const surroundings=i=>monumentAt(i)==='belfry'?memorialStart+2:4
 const firstPlate=route.findIndex(f=>f.epoch)
 let village=-1,returnPose=null
 const entrances={0:0,1:2,5:4,6:6},outside=i=>[0,0,1,1,5,5,6][i-interiorStart]??i
@@ -178,6 +180,7 @@ function gallery(){toggle();openCollection(E,arrive,village)}
 on('streetAlbum',gallery)
 function studio(){
  let i=village
+ if(monumentAt(i))i=surroundings(i)
  if(i>=memorialStart)return location.assign('atlas.html#d'+[0,0,1,2][i-memorialStart])
  let j=i>=atlasStart&&i<atlasStart+21?96+i-atlasStart:i>=9&&i<23?i-9:i>=55&&i<76?i-55+14:i>=83&&i<101?i-83+35:i>=140&&i<168?i-140+53:i>=76&&i<=82?i-76+86:({0:93,1:94,5:53,6:54,3:2})[i]??2
  location.assign('compare.html#'+j)
@@ -287,7 +290,7 @@ function resetText(){
   else params.set('review',String(study+1))
   if(E.settings.original)params.set('look','before')
   else params.delete('look')
-  window.history.replaceState(null,'',location.pathname+(params.size?'?'+params:'')+'#'+year+'/'+(village>=0?(auto?(village===sarWalk?'sar-walk':village===walkIndex?'duk-walk':'river-walk'):'village-'+village):auto&&year===1680?'to-'+destination:tour))
+  window.history.replaceState(null,'',location.pathname+(params.size?'?'+params:'')+'#'+year+'/'+(village>=0?(auto?(village===sarWalk?'sar-walk':village===walkIndex?'duk-walk':'river-walk'):(monumentAt(village)??'village-'+village)):auto&&year===1680?'to-'+destination:tour))
  }
  for(let [i,b]of [...$('options').children].entries())if(i>=19)b.lastChild.textContent=(year===1680?'':'Site of · ')+(names[tours[i][4]]||tours[i][0])
 
@@ -297,7 +300,7 @@ function resetText(){
  if(walking&&year===1955)$('cross').textContent='Gate'
  if(!walking&&year===1680&&['watch','treasury'].includes(sel))$('leg').textContent='Reconstructed stair · Inferred route'
  walkingLabel()
- show('compare',!walking);$('compare').lastChild.textContent=village>=memorialStart?'Aerial map':village>=atlasStart?'Street atlas':village>=surveyStart?'Street views':village>=interiorStart&&village<sarStart?'Outside':year===2026&&village in entrances?'Go inside':village>=9?'Compare':'Match photos'
+ show('compare',!walking);$('compare').lastChild.textContent=monumentAt(village)?'Wider view':village>=memorialStart?'Aerial map':village>=atlasStart?'Street atlas':village>=surveyStart?'Street views':village>=interiorStart&&village<sarStart?'Outside':year===2026&&village in entrances?'Go inside':village>=9?'Compare':'Match photos'
  if(free&&!walking){
    $('number').textContent='In flight   /   '+year
    $('viewname').textContent='Explore freely'
@@ -455,7 +458,7 @@ function compare(b){
   }else go(tour,true)
  }
 }
-on('compare',()=>{if(village>=memorialStart)return location.assign('atlas.html#d'+[0,0,1,2][village-memorialStart]);if(village>=atlasStart)return atlas();if(village>=surveyStart)return gallery();if(village>=interiorStart&&village<sarStart)return arrive(outside(village));if(year===2026&&village in entrances)return arrive(interiorStart+entrances[village]);if(village>=9){studyStreet();return}if(village>=0)plate=localPhoto();else if(plate>=firstPlate)plate=0;compare(true)});on('exitCompare',()=>compare(false))
+on('compare',()=>{if(monumentAt(village))return arrive(surroundings(village));if(village>=memorialStart)return location.assign('atlas.html#d'+[0,0,1,2][village-memorialStart]);if(village>=atlasStart)return atlas();if(village>=surveyStart)return gallery();if(village>=interiorStart&&village<sarStart)return arrive(outside(village));if(year===2026&&village in entrances)return arrive(interiorStart+entrances[village]);if(village>=9){studyStreet();return}if(village>=0)plate=localPhoto();else if(plate>=firstPlate)plate=0;compare(true)});on('exitCompare',()=>compare(false))
 on('back',()=>photo(plate-1));on('forward',()=>photo(plate+1))
 for(let k of ['original','wipe','blend','both','model'])on(k,()=>display(k))
 on('points',()=>{marks=!marks;updateStats()})
@@ -543,6 +546,10 @@ async function linkTo(){
    return
  }
  if(!route.length&&date===2026&&place!=='river-walk'&&!/^village-[0-8]$/.test(place)&&!Number.isInteger(idx)){arrive(3);return}
+ if(date===2026&&place){
+  const index=destinations.findIndex((_,i)=>monumentAt(i)===place)
+  if(index>=0){arrive(index);return}
+ }
  if(date===2026&&place==='atlas'){arrive(3);atlas();return}
  if(date===2026&&place==='survey'){arrive(surveyStart);gallery();return}
  if(date===2026&&place==='sar-walk'){sarTrip();return}
