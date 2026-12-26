@@ -230,5 +230,64 @@
       "KE-WM-195931330",
       "KE-PANO-HL"
     ]
+  },
+  {
+    "name": "Hlavná · house types",
+    "note": "Check each address against the first square study. Match permanent window axes and cornices before shops or signs.",
+    "ids": [
+      "KE-WM-131204009",
+      "KE-WM-131443838",
+      "KE-WM-198134030",
+      "KE-WM-43626626",
+      "KE-WM-43627124",
+      "KE-WM-43630802",
+      "KE-WM-43673296",
+      "KE-WM-43828408",
+      "KE-WM-44139084",
+      "KE-WM-44141739",
+      "KE-WM-44155257",
+      "KE-WM-48731543",
+      "KE-WM-48732318",
+      "KE-WM-48773863",
+      "KE-WM-48787420",
+      "KE-WM-48788014",
+      "KE-WM-48788195",
+      "KE-WM-48788481",
+      "KE-WM-49009909",
+      "KE-WM-51348100",
+      "KE-WM-62880153",
+      "KE-WM-62880868"
+    ]
+  },
+  {
+    "name": "Cathedral · square and roof",
+    "note": "Check the paired towers, crossing and chapel from several directions. Keep the tile detail separate from geometric evidence.",
+    "ids": [
+      "KE-WM-192132",
+      "KE-WM-192136",
+      "KE-WM-192154",
+      "KE-WM-8189793",
+      "KE-WM-1005237",
+      "KE-WM-10916088",
+      "KE-WM-10959273",
+      "KE-WM-11083245",
+      "KE-WM-11119443",
+      "KE-WM-11119484",
+      "KE-WM-11314727",
+      "KE-WM-11372359",
+      "KE-WM-11395408",
+      "KE-WM-131202490",
+      "KE-WM-198025179",
+      "KE-WM-99548774",
+      "KE-WM-180760595",
+      "KE-WM-180760599",
+      "KE-WM-180760603",
+      "KE-WM-180760604",
+      "KE-WM-180760608",
+      "KE-WM-180760611",
+      "KE-WM-130153898",
+      "KE-WM-11314642",
+      "KE-WM-106495017"
+    ]
   }
 ]

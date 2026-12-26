@@ -4,11 +4,11 @@ Before editing, follow the [shared evidence procedure](../world-building.md#land
 
 ## Košice · Staré Mesto
 
-| Landmark | Inventory | Proposed present study | Historical comparison |
+| Landmark | Inventory | Present study | Historical comparison |
 | --- | --- | --- | --- |
 | St Elisabeth Cathedral · Dóm svätej Alžbety | [Structure and interior](ke-elisabeth/evidence.md) | [2026](ke-elisabeth/versions/2026.md) | [Around 1910](ke-elisabeth/versions/1910.md) |
 
-These are evidence studies. The [Košice survey](../../kosice/evidence/README.md) has no fitted cameras or visitor model yet.
+The [first Lab scene](../../kosice/square.md) includes a provisional 2026 cathedral shell and nave. The [Košice survey](../../kosice/evidence/README.md) has no fitted cameras or visitor model. The earlier period remains a research study.
 
 ## Zborov
 

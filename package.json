@@ -5,6 +5,7 @@
   "scripts": {
     "build": "node tools/build-lab.mjs",
     "build:images": "node tools/build-images.mjs",
+    "render:square": "node tools/render-square.mjs",
     "render:survey": "node tools/render-survey.mjs",
     "discover": "node tools/build-discovery.mjs",
     "test": "node --test",

@@ -6,7 +6,7 @@
 
 | Publisher | Records | Visually checked | Selection and limits |
 | --- | ---: | ---: | --- |
-| Wikimedia Commons | 1,678 | 316 | Category and location metadata merged by file page ID. Includes architectural studies. |
+| Wikimedia Commons | 1,678 | 355 | Category and location metadata merged by file page ID. Includes architectural studies. |
 | imhd.sk | 482 | 46 | Individual media pages. Location and date labels retained even for ranges. |
 | Fortepan | 274 | 20 | Old Town candidates from the Kassa city index. Other records have metadata only. |
 | Freemap | 250 | 250 | All accessible previews in the 200 m search. |

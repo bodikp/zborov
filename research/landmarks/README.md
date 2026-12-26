@@ -159,3 +159,4 @@ For the Šerédy exhibition photographs see [S23–S33](../village/images.md#ser
 | ID | Type | Date | Source | Credit and notes |
 | --- | --- | --- | --- | --- |
 | LM-KE01 | article | 1877–1896, 1906 | [History of the cathedral](https://domsvalzbety.sk/historia/) | Cathedral parish · events in the Steindl section. The layout and vaults changed. The crypt under the north aisle followed in 1906. |
+| LM-KE02 | article | — | [Dóm svätej Alžbety · dimensions and Žigmundova veža](https://sk.wikipedia.org/wiki/D%C3%B3m_sv%C3%A4tej_Al%C5%BEbety) | Slovak Wikipedia contributors · secondary summary. 60 × 36 m exterior, 24 m nave, 12 m aisles, north tower about 59 m. Check reference levels independently. |

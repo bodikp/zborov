@@ -159,3 +159,4 @@ Fotografie expozície v Šerédyho kaštieli nájdete pod číslami [S23–S33](
 | ID | Typ | Dátum | Zdroj | Autor a poznámky |
 | --- | --- | --- | --- | --- |
 | LM-KE01 | článok | 1877–1896, 1906 | [História dómu](https://domsvalzbety.sk/historia/) | Farnosť · udalosti v časti o Steindlovi. Zmenila sa dispozícia a klenby. Krypta pod severnou loďou pribudla v roku 1906. |
+| LM-KE02 | článok | — | [Dóm svätej Alžbety · rozmery a Žigmundova veža](https://sk.wikipedia.org/wiki/D%C3%B3m_sv%C3%A4tej_Al%C5%BEbety) | Prispievatelia slovenskej Wikipédie · druhotný prehľad. Vonkajšie rozmery 60 × 36 m, výška hlavnej lode 24 m, bočných lodí 12 m, severnej veže približne 59 m. Výškové úrovne overiť. |

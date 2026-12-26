@@ -23,7 +23,8 @@ On 26 December 2026 we intersected **200 m squares** at the search centres below
 
 | Research window, longitude and latitude | First-cycle lot and scanning interval | Second-cycle index | Orthophoto sheets |
 | --- | --- | --- | --- |
-| Cathedral, 21.2576, 48.7202 | 35 Košice · 10–26 April 2021 | 61 Košice | KOSICE_5-9 |
+| Original cathedral search, 21.2576, 48.7202 | 35 Košice · 10–26 April 2021 | 61 Košice | KOSICE_5-9 |
+| [Lab block](../kosice/square.md), 21.258198, 48.720281 | 35 Košice · 10–26 April 2021 | 61 Košice | KOSICE_5-9 |
 | Village, 21.309299, 49.366253 | 37 Bardejov · 7 January–29 May 2022 | 62 Bardejov | BARDEJOV_2-3 and BARDEJOV_2-4 |
 
 The 2023–25 report MP-165 gives a 15 cm delivered pixel and the eastern campaign year 2025. Record the local flight date from MP-168 or provider metadata before asserting a particular day. The new Košice result covers index polygons only. Zborov already has [resampled terrain and aerial measurements](../packages/world/SOURCES.md) and a [reproducible parish roof comparison](landmarks/parish-survey.md).
@@ -32,7 +33,7 @@ Download the three small index ZIPs from the [register](../research/maps/README.
 
 ```sh
 survey=/path/to/local/survey
-python3 tools/survey-coverage.py 21.2576 48.7202 --half-width 100 \
+python3 tools/survey-coverage.py 21.258198 48.720281 --half-width 100 \
   "$survey/prehlad_lokalit_lls_1_cyklus.zip" "$survey/prehlad_lokalit_lls_2_cyklus.zip" "$survey/klad_ml_ortofoto_shp.zip"
 python3 tools/survey-coverage.py 21.309299 49.366253 --half-width 100 \
   "$survey/prehlad_lokalit_lls_1_cyklus.zip" "$survey/prehlad_lokalit_lls_2_cyklus.zip" "$survey/klad_ml_ortofoto_shp.zip"
@@ -53,7 +54,7 @@ For a historical sheet, keep the original unwarped scan reference, scale and leg
 
 ## A satellite check we can repeat
 
-Both towns fall on Sentinel-2 tile 34UEV. We sampled the same two summer scenes at both centres. These are **pixel counts in the Level-2A scene classification**, a coarse check on how much vegetation a neighbourhood should suggest. The counts do not measure canopy area, individual trees or change in land use.
+Both towns fall on Sentinel-2 tile 34UEV. The cathedral counts below use the original search centre. The [block record](../kosice/square.md) gives a smaller sample at the model centre. We sampled the same two summer scenes at both centres. These are **pixel counts in the Level-2A scene classification**, a coarse check on how much vegetation a neighbourhood should suggest. The counts do not measure canopy area, individual trees or change in land use.
 
 | Centre | Scene | Top-left column, row | Class 4 vegetation | Class 5 non-vegetated | Class 2 dark or shadow | Class 4 share of all 2,601 cells |
 | --- | --- | --- | ---: | ---: | ---: | ---: |

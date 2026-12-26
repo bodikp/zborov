@@ -1,0 +1,98 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {Box3,Vector3,Raycaster} from 'three';
+import {compose,shots,square} from '../assets/scenes/kosice.js';
+import {elisabeth} from '../assets/architecture/ke-elisabeth.js';
+import {resolveFront,types} from '../assets/architecture/townhouse.js';
+import {civicTile,civicFinishes} from '../assets/materials/civic.js';
+import {frontageView} from '../apps/asset-lab/square-camera.js';
+import {houses} from '../kosice/fronts.js';
+import {lines,trees} from '../kosice/plan.js';
+import {kosicePhotos} from '../kosice/inventory.mjs';
+
+test('Košice uses canonical reviewed photos, including the two nave directions',()=>{
+  const {rows,sets}=kosicePhotos();
+  const checked=new Set(rows.filter(r=>r.review.use==='Thumbnail').map(r=>r.id));
+  const refs=new Set(houses.flatMap(h=>h.refs));
+  assert(refs.size>=19);
+  assert(sets.some(s=>s.name==='Hlavná · house types'&&s.ids.length>=20));
+  assert(sets.some(s=>s.name==='Cathedral · square and roof'&&s.ids.length>=20));
+  for(const shot of Object.values(shots)){
+    assert(shot.refs.length>=2);
+    for(const id of shot.refs)refs.add('KE-'+id);
+  }
+  for(const id of refs)assert(checked.has(id),id);
+  assert(shots.nave.eye[0]<shots.nave.target[0]);
+  assert(shots.organ.eye[0]>shots.organ.target[0]);
+  for(const file of ['places.html','catalogue.js']){
+    const text=readFileSync(new URL('../apps/asset-lab/'+file,import.meta.url),'utf8');
+    assert(text.includes('square.html#square'));
+    for(const [,key] of text.matchAll(/square\.html#(\w+)/g))
+      assert(Object.hasOwn(shots,key)||key==='finishes',key);
+  }
+});
+
+test('the town supplies street lines and overrides without changing the reusable families',()=>{
+  assert.deepEqual(new Set(houses.map(h=>h.type)),new Set(Object.keys(types)));
+  assert.equal(new Set(houses.map(h=>h.id)).size,houses.length);
+  assert.equal(houses.filter(h=>h.way).length,Object.keys(lines).length);
+  for(const h of houses){
+    const front=resolveFront(h),[[x,z],[u,v]]=h.line;
+    assert.equal(front.width,Math.hypot(x-u,z-v));
+    assert(front.width>4&&front.width<50&&front.eave>7&&front.eave<20);
+    if(h.way)assert.deepEqual(lines[h.id.slice(3)].line,h.line);
+  }
+  const spec={type:'tenement',line:[[0,0],[12,0]]};
+  assert(!resolveFront({...spec,balcony:false}).balcony);
+  assert(resolveFront(spec).balcony);
+  assert.throws(()=>resolveFront({...spec,line:[[1,1],[1,1]]}));
+});
+
+test('civic recipes produce repeatable base, normal and packed maps',()=>{
+  for(const [id,{repeat}] of Object.entries(civicFinishes)){
+    assert(repeat>0);
+    const a=civicTile(id,256),b=civicTile(id,256);
+    for(const channel of ['rgb','normal','ormh']){
+      assert.equal(a[channel].length,256*256*4);
+      assert.deepEqual(a[channel],b[channel]);
+      assert(new Set(a[channel]).size>2);
+    }
+  }
+});
+
+test('one 200 m scene has clear inspection cameras for the cathedral and all frontages',()=>{
+  const {group,parts,dispose}=compose({materials:false});
+  group.updateMatrixWorld(true);
+  try{
+    const [x,,z]=square.centre;
+    assert.equal(square.size,200);
+    assert.equal(parts.Trees.children.length,trees.length);
+    assert.equal(group.children.length,Object.keys(parts).length);
+    const bounds=new Box3().setFromObject(parts['St Elisabeth']);
+    assert(Math.abs(bounds.max.y-elisabeth.anchors.tower[1])<.5);
+    assert(bounds.containsPoint(new Vector3(...elisabeth.anchors.crossing)));
+    for(const part of ['St Elisabeth','St Michael','Urban Tower','Hlavná']){
+      const {min,max}=new Box3().setFromObject(parts[part]);
+      assert(min.x>=x-100&&max.x<=x+100&&min.z>=z-100&&max.z<=z+100,part);
+    }
+    const cast=({eye,target,fov})=>{
+      const p=new Vector3(...eye),v=new Vector3(...target).sub(p);
+      assert(fov>0&&fov<110&&v.length()>1);
+      const ray=new Raycaster(p,v.clone().normalize(),0,200);
+      return {hit:ray.intersectObject(group,true)[0],aim:v.length()};
+    };
+    for(const [name,view] of Object.entries(shots)){
+      const {hit}=cast(view);
+      assert(hit?.distance>2,name);
+      const subject=['market','east','palace'].includes(name)?'Hlavná':'St Elisabeth';
+      assert.equal(hit.object.parent.name,subject,name);
+    }
+    const neighbours=Object.values(parts).filter(p=>p!==parts.Square);
+    for(const h of houses){
+      const {hit,aim}=cast(frontageView(resolveFront(h),neighbours));
+      assert.equal(hit?.object.parent.name,'Hlavná',h.id);
+      assert(Math.abs(aim-hit.distance)<1.55,h.id+' obstructed');
+    }
+  }finally{dispose()}
+});

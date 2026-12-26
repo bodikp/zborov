@@ -1,0 +1,59 @@
+"""Reduce the MP-180 XML snapshot to the pilot's local plan. No user metadata."""
+import json
+import sys
+import xml.etree.ElementTree as ET
+
+# Selected way vertices in the 2026-12-26 extract, oriented with the street on
+# the left in our east/south frame. Recheck indices before adopting new data.
+edges = {
+    '26': (48286971, 6, 0), '28': (48286973, 20, 13), '30': (48286965, 9, 6),
+    '32': (48358336, 0, 3), '34': (48358414, 0, 1), '36': (48358416, 6, 8),
+    '38': (48358415, 0, 1), '40': (48358417, 10, 12), '42': (48358419, 0, 3),
+    '44': (48358421, 8, 1), '46': (48358436, 0, 4),
+    '23': (48941772, 0, 1), '25': (48941770, 4, 11), '29': (48941761, 1, 0),
+    '31': (48941762, 1, 0), '33': (48941799, 12, 10), '35': (54917630, 2, 0),
+    '37': (48941806, 3, 0), '39': (48941800, 2, 0), '41': (48911073, 8, 0),
+    '43': (48911074, 3, 2), '45': (1254662205, 5, 3), '47': (48911076, 1, 0),
+    'M2': (1247696411, 0, 1), 'M3': (48941801, 1, 0), 'M4': (48911106, 1, 0),
+    'M5': (48941802, 2, 0)
+}
+root = ET.parse(sys.argv[1])
+def tags(e):
+    return {tag.get('k'): tag.get('v') for tag in e.findall('tag')}
+
+nodes, trees = {}, []
+for node in root.iter('node'):
+    x = round((float(node.get('lon')) - 21.2576) * 73583, 2)
+    z = round((48.7202 - float(node.get('lat'))) * 111204, 2)
+    nodes[node.get('id')] = [x, z]
+    if -55 <= x <= 143 and -108 <= z <= 90 and tags(node).get('natural') == 'tree':
+        trees.append([x,z])
+
+ways = {int(w.get('id')): [nodes[n.get('ref')] for n in w.findall('nd')] for w in root.iter('way')}
+def clip(points, axis, sign, edge):
+    result = []
+    for a,b in zip(points[-1:] + points[:-1],points):
+        outside = sign * (a[axis] - edge) > 0
+        if outside != (sign * (b[axis] - edge) > 0):
+            t = (edge-a[axis]) / (b[axis]-a[axis])
+            result.append([round(u+t*(v-u),2) for u,v in zip(a,b)])
+        if sign * (b[axis] - edge) <= 0:
+            result.append(b)
+    return result
+
+lawns = {}
+for i in [*range(955814822,955814831), *range(955814842,955814856)]:
+    points = ways[i][:-1]
+    for axis,sign,edge in [(1,1,91),(1,-1,-109)]:
+        points = clip(points,axis,sign,edge)
+    if len(points) >= 3:
+        lawns[i] = points
+lines = {key: dict(way=i,line=[ways[i][a],ways[i][b]]) for key,(i,a,b) in edges.items()}
+print('// MP-180 · © OpenStreetMap contributors, ODbL 1.0 · https://www.openstreetmap.org/copyright')
+print('// Generated with kosice/measure-block.py. East and south in metres from 21.2576, 48.7202.')
+for name,obj in [('lines',lines),('lawns',lawns)]:
+    print('export const '+name+'={')
+    for key,val in obj.items():
+        print('  '+json.dumps(str(key))+':'+json.dumps(val,separators=(',',':'))+',')
+    print('};')
+print('export const trees='+json.dumps(trees,separators=(',',':'))+';')

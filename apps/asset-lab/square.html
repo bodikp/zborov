@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cathedral square · Košice · Asset Lab</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="photo-explorer.css">
+  <link rel="stylesheet" href="study-nav.css">
+  <link rel="stylesheet" href="square.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
+  <script type="module" src="study-nav.js"></script>
+  <script type="module" src="square.js"></script>
+</head>
+<body>
+  <header class="studyNav" data-section="scenes"><a href="./" class="brand"><img src="mark.svg" width="32" height="32" alt="">Asset Lab</a></header>
+  <main>
+    <div class="intro">
+      <div>
+        <div class="eyebrow"><a href="places.html#kosice">Košice</a> &nbsp; / &nbsp; Staré Mesto &nbsp; / &nbsp; 2026 study</div>
+        <h1>Cathedral square</h1>
+      </div>
+      <div class="actions"><a href="#fronts">Street fronts</a><a href="#finishes">Materials</a><a href="photos.html?town=kosice">Photo inventory ↗</a></div>
+    </div>
+    <div class="workbench" id="scene">
+      <section>
+        <figure>
+          <div class="window">
+            <img id="still" width="1280" height="960" alt="Košice cathedral square model">
+            <canvas id="model" aria-label="Orbit the Košice square model" hidden></canvas>
+            <span id="status" role="status" hidden></span>
+            <div class="switch">
+              <button type="button" id="render" aria-pressed="true">Render</button>
+              <button type="button" id="explore" aria-pressed="false">Explore 3D</button>
+            </div>
+          </div>
+          <div id="liveTools" hidden>
+            <div class="actions"><button id="reset" class="pill">Reset view</button><span>Drag to orbit · Right-drag to pan · Scroll or pinch to zoom</span></div>
+            <div id="layers" aria-label="Visible layers"></div>
+          </div>
+          <figcaption aria-live="polite">
+            <div><h2 id="viewTitle">Cathedral square</h2><p id="observation"></p></div>
+            <div class="steps"><button id="prev" aria-label="Previous view">←</button><button id="next" aria-label="Next view">→</button></div>
+          </figcaption>
+        </figure>
+        <div class="sources">
+          <div class="actions"><h3>Photo comparisons</h3><label><input id="preview" type="checkbox"> Load publisher previews</label></div>
+          <div id="references"></div>
+        </div>
+      </section>
+      <aside>
+        <div class="eyebrow">One scene &nbsp; / &nbsp; 200 × 200 m</div>
+        <div id="views" role="group" aria-label="Views of the square"></div>
+        <p class="caution"><strong>First model</strong> &nbsp; The street edges come from the map. Roof heights, the nave and planting are estimates. The ground is flat. The cameras are for comparison.</p>
+        <a class="credit" href="https://www.openstreetmap.org/copyright">Map data © OpenStreetMap contributors · ODbL</a>
+      </aside>
+    </div>
+
+    <section id="fronts" class="lower">
+      <div class="plan">
+        <svg viewBox="-56 -109 200 200" id="mapPlan" aria-label="Košice pilot plan, north up. Select an address here or in the list.">
+          <g id="greens"></g><g id="plots"></g>
+          <g class="churches">
+            <path d="M16 -26 H24 V-25 H61 V-15 H67 L74 -12 V-7 L67 -4 H61 V6 H44 V12 H33 V6 H24 V7 H16 Z"/>
+            <rect x="34" y="-57" width="11.4" height="11.4" transform="rotate(-20 39.7 -51.3)"/>
+            <rect x="52" y="28" width="15" height="8.3" transform="rotate(-21 59.4 32.2)"/>
+          </g>
+          <text x="42" y="-8" text-anchor="middle" fill="white">St Elisabeth</text>
+          <text x="130" y="-97" text-anchor="middle">N</text>
+          <path d="M130 -93 l-2 5 2 -1 2 1z" fill="#21493d"/>
+          <path d="M-46 78 v3 h25 v-3" stroke="#21493d" stroke-width="1"/>
+          <text x="-46" y="75">25 m</text>
+        </svg>
+      </div>
+      <div>
+        <div class="eyebrow">Shared templates &nbsp; / &nbsp; Local dimensions</div>
+        <h2>Along Hlavná</h2>
+        <p>Select a frontage to inspect its street width and the choices behind its windows, floors and roof. The rear walls and depths are schematic.</p>
+        <label for="address">Street frontage</label>
+        <select id="address"></select>
+        <dl id="parameters"></dl>
+        <div id="houseRefs"></div>
+        <div class="actions"><button class="pill" id="face">View frontage in 3D</button><a href="photos.html?town=kosice&amp;set=Hlavn%C3%A1+%C2%B7+house+types">House photos ↗</a></div>
+      </div>
+    </section>
+    <section id="finishes" class="lower">
+      <div class="eyebrow">Shared materials &nbsp; / &nbsp; One repeat each</div>
+      <h2>From paving to roof</h2>
+      <p>The same recipes cover the street and its buildings. The swatches show base colour before tinting and lighting. Repeat sizes are estimates.</p>
+      <div id="samples"></div>
+    </section>
+    <footer class="actions">
+      <a href="https://github.com/bodikp/zborov/blob/main/kosice/square.md">Study notes and sources ↗</a>
+      <a href="https://github.com/bodikp/zborov/blob/main/docs/landmarks/ke-elisabeth/versions/2026.md">Cathedral decisions ↗</a>
+      <a href="photos.html?town=kosice&amp;subject=cathedral">Cathedral interiors</a>
+      <a href="places.html">All places</a>
+    </footer>
+  </main>
+</body>
+</html>

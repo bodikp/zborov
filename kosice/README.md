@@ -2,13 +2,15 @@
 
 [Town evidence](evidence/README.md) · [Around 1910](periods/1910.md) · [2026](periods/2026.md) · [Cathedral decisions](../docs/landmarks/ke-elisabeth/evidence.md) · [Browse in the shared Lab](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=kosice)
 
-26 December 2026 · [Cathedral and other interiors](interiors.md) · [Source audit](sources.md) · [13 study sets](evidence/sets.json) · [Inventory files](evidence/images)
+26 December 2026 · [Cathedral and other interiors](interiors.md) · [Source audit](sources.md) · [15 study sets](evidence/sets.json) · [Inventory files](evidence/images)
+
+**[Open the composed 200 × 200 m scene](https://zborov-lab.bodikp.chatgpt.site/square.html#square)** · [Block research, address choices and checks](square.md)
 
 **Start inside Dóm svätej Alžbety.** Use the main aisle from the organ loft to the high altar as the first walk. The reverse views, rib patterns, pulpit and three arches under the organ give us features to check from several angles. The key gap is measured modern geometry. For an exterior test, take Hlavná 28 across 1978 and 2016, then the theatre axis across the 1996–97 works and the pedestrian street.
 
 ## What we have
 
-The register contains **2,821 source records** and 60 alternate IDs. These include individual files, drawings, crops, scans, panoramas and 14 album indexes. Related exposures can appear in several publications. We inspected 755 records visually at least at thumbnail size, including all 272 interior candidates. A checked thumbnail establishes subject matter only. The inventory has no solved cameras or building assignments.
+The register contains **2,821 source records** and 60 alternate IDs. These include individual files, drawings, crops, scans, panoramas and 14 album indexes. Related exposures can appear in several publications. We inspected 794 records visually at least at thumbnail size, including all 272 interior candidates. A checked thumbnail establishes subject matter only. The inventory has no solved cameras. Provisional photo-to-frontage links live in the [block study](fronts.js).
 
 | Date basis | Records | Practical reading |
 | --- | ---: | --- |
@@ -52,9 +54,9 @@ Tags come from source categories, multilingual captions, locations and selected 
 
 | Search | 2000+ | Historical | Checked |
 | --- | ---: | ---: | ---: |
-| Hlavná | 430 | 310 | 104 |
-| Alžbetina | 77 | 19 | 12 |
-| Mlynská | 79 | 10 | 8 |
+| Hlavná | 430 | 310 | 131 |
+| Alžbetina | 77 | 19 | 14 |
+| Mlynská | 79 | 10 | 9 |
 | Mäsiarska | 71 | 10 | 9 |
 | Kováčska | 60 | 7 | 4 |
 | Hrnčiarska | 41 | 8 | 3 |

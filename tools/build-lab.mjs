@@ -20,6 +20,8 @@ await copy('bardejov/evidence/coverage.csv','bardejov-coverage.csv');
 const {kosicePhotos} = await import('../kosice/inventory.mjs');
 await writeFile('dist/kosice-images.json',JSON.stringify(kosicePhotos())+'\n');
 (await import('./study-plates.mjs')).packStudies();
+for(const name of ['fronts','plan'])await copy('kosice/'+name+'.js','kosice/'+name+'.js');
+(await import('./square-plates.mjs')).packSquare();
 await copy('packages/renderer/diagnostics.js','renderer/diagnostics.js');
 await copy('packages/renderer/runtime.js','renderer/runtime.js');
 await copy('packages/renderer/shot.js','renderer/shot.js');

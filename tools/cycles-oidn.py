@@ -1,4 +1,4 @@
-"""Optional Open Image Denoise 1.x helper for Blender distributions without OIDN."""
+"""Optional Open Image Denoise 1.x or 2.x helper for Blender distributions without OIDN."""
 import ctypes, os, sys
 prefix, w, h = sys.argv[1:]
 width, height = int(w), int(h)
@@ -26,7 +26,7 @@ for k in ("color", "normal", "albedo", "output"):
             raw[i] = 1
     arrays[k] = raw
     fn("SetSharedFilterImage","n","pspizzzzz")(f,k.encode(),raw,3,width,height,0,16,width*16)
-fn("SetFilter1b","n","psb")(f,b"hdr",True)
+fn("SetFilterBool" if hasattr(oidn, "oidnSetFilterBool") else "SetFilter1b","n","psb")(f,b"hdr",True)
 fn("CommitFilter","n","p")(f)
 fn("ExecuteFilter","n","p")(f)
 msg = ctypes.c_char_p()
