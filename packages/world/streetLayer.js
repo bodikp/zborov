@@ -2,30 +2,36 @@ import * as T from 'three'
 import {panelDraw,panelSource} from '../renderer/streetPanels.js'
 import {varyFinish} from './streetFinish.js'
 import {streetTrees} from './streetTrees.js'
+import {finishLibrary} from '../../assets/materials/architecture.js'
+import {buildFronts,replacePart,surface,fitFacades} from './streetFronts.js'
 import {grid} from './atlas.js'
 import {pilot,rangeAt,nearest} from './streetRoute.js'
 import {accessRecords,accessZone} from './streetAccess.js'
 
 // Preserve original parent indices for collision, roof queries and daylight.
 // The only things switched here are render-only indices after spatial binning.
-export function selectFaces(meshes,accept){
+export function selectFaces(meshes,accept,residential=false){
+ const components=new Set()
  const records=[],swaps=[],numbers=new Set()
  let access=false
  for(const mesh of meshes){
-   const tags=mesh.userData.street
+   const tags=mesh.userData.street,parts=residential?mesh.userData.parts:null
    if(!tags)continue
    const ids=new Set(),replaced=[],geometry=mesh.geometry
    for(let j=0;j<tags.length;j+=2){
-     const number=tags[j+1]
+     const number=tags[j+1],part=parts?.get(tags[j])
      if(number===100||number===accessZone){
        const p=geometry.attributes.position,k=tags[j],{s,d}=nearest(...grid(p.getX(k),p.getZ(k)))
-       if(d>39||!accept(100,s))continue
+       const anchor=part?.center?nearest(...grid(part.center[0],part.center[2])):null
+       if((anchor?.d??d)>39||!accept(100,part?.s??anchor?.s??s))continue
      }else{
        if(!accept(number))continue
        numbers.add(number)
      }
      ids.add(tags[j])
-     if(number===accessZone)replaced.push(tags[j])
+     if(number===accessZone)access=true
+     if(part)components.add(part)
+     if(number===accessZone||replacePart(part))replaced.push(tags[j])
    }
    if(!ids.size)continue
    let draws=mesh.children.filter(o=>o.isMesh)
@@ -45,32 +51,43 @@ export function selectFaces(meshes,accept){
        swaps.push(on=>g.setIndex(on?index:original))
      }
    }
-   // The index filter subtracts the original paving. Only the new runs
-   // belong in the adaptive panel stream and the full WebGPU geometry.
-   if(replaced.length)access=true
+   // Remove replaced parts from the adaptive stream too. One opening
+   // may span many material bins, but it is built only once.
    for(const i of replaced)ids.delete(i)
-   if(ids.size)records.push({key:mesh.name.split(' · ')[1],geometry,quads:ids})
+   if(ids.size)records.push({key:mesh.name.split(' · ')[1],geometry,quads:ids,parts})
  }
  if(access)records.push(...accessRecords(accept))
- return {records,numbers,toggle(on){for(const fn of swaps)fn(on)}}
+ return {records,numbers,components,toggle(on){for(const fn of swaps)fn(on)}}
 }
 
 const mapped=new Set(['wall','sheet','ceramic','glass','stone','metal','oak','wood','pavers'])
-function materialSet(keys,upgrade,refresh){
- const loader=new T.TextureLoader(),textures=new Map(),pbr={},plain={}
- let bytes=0,pending=0
- function load(file,color){
+// Share decoded and uploaded images across extents and editions. Keep
+// readiness and memory counters scoped to the maps that edition references.
+function streetMaps(refresh){
+ const loader=new T.TextureLoader(),textures=new Map()
+ return (file,color)=>{
    if(!textures.has(file)){
-     pending++
-     const tex=loader.load('street/'+file+'.webp',t=>{
-       pending--;bytes+=Math.ceil(t.image.width*t.image.height*4*4/3);refresh()
-     },undefined,()=>{pending--;refresh()})
+     const item={ready:false,bytes:0}
+     const finish=()=>{item.ready=true;refresh()}
+     const tex=item.texture=loader.load('street/'+file+'.webp',t=>{
+       item.bytes=Math.ceil(t.image.width*t.image.height*4*4/3)
+       finish()
+     },undefined,finish)
      tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=4
      if(color)tex.colorSpace=T.SRGBColorSpace
-     textures.set(file,tex)
+     textures.set(file,item)
    }
    return textures.get(file)
  }
+}
+function materialSet(keys,upgrade,maps,library){
+ const used=new Set(),pbr={},plain={}
+ function load(file,color){
+   const item=maps(file,color)
+   used.add(item)
+   return item.texture
+ }
+ const weather=library?load('wall-rgb',true):null
  for(const key of keys){
    const m=plain[key]=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,flatShading:true,roughness:.87})
    m.userData.village=true
@@ -80,43 +97,64 @@ function materialSet(keys,upgrade,refresh){
      n.roughnessMap=load(key+'-ormh');n.roughness=1
      n.metalness={sheet:.38,glass:.19,metal:.42}[key]||0
      n.normalScale.setScalar(.67);varyFinish(n,key)
+   }else if(library&&['render','ashlar','mosaic','clay','concreteTile','crossing','grid','joinery','enamel','zinc'].includes(key)){
+     // Cluster buffers are streamed every frame with metric UVs already set.
+     const settings=key==='crossing'?{gain:.79,wear:.46}:
+       key==='clay'||key==='concreteTile'?{roughnessFloor:.82,bump:.53,roughness:1}: {}
+     library.apply({material:n,geometry:{userData:{metric:true}}},key,settings)
+     varyFinish(n,key,key==='render'?weather:null)
    }
    upgrade({material:m});upgrade({material:n})
  }
- return {pbr,plain,get ready(){return !pending},get bytes(){return bytes}}
+ const images=[...used]
+ return {pbr,plain,weather,get ready(){return images.every(m=>m.ready)},get bytes(){return images.reduce((n,m)=>n+m.bytes,0)}}
 }
 
 export function streetLayer(local,meshes,gardens,roots,refresh){
- const options={enabled:true,scope:'street',materials:true,planting:true,lighting:true,mode:'clusters',pixels:1,debug:false}
+ const options={enabled:true,scope:'street',edition:'g13',materials:true,planting:true,lighting:true,mode:'clusters',pixels:1,debug:false}
  const stats={active:false}
- const variants={}
- let data
- function prepare(upgrade){
-   const scope=options.scope
-   const faces=selectFaces(meshes,(n,s)=>scope==='street'||(n===100?s>=169&&s<=321:pilot(n)))
-   const source=panelSource(faces.records)
-   const materials=materialSet(new Set(source.pages.flatMap(p=>p.nodes.flatMap(n=>n.keys||[]))),upgrade,refresh)
+ const variants={},plantings={},maps=streetMaps(refresh)
+ let data,finishes
+ function prepare(upgrade,edition){
+   const scope=options.scope,residential=edition==='g36'
+   const library=residential?(finishes??=finishLibrary()):null
+   const faces=selectFaces(meshes,(n,s)=>scope==='street'||(n===100?s>=169&&s<=321:pilot(n)),residential)
+   const facades=residential?fitFacades(faces.records,faces.components):null
+   const source=panelSource(faces.records,residential?surface:null)
+   const materials=materialSet(new Set(source.pages.flatMap(p=>p.nodes.flatMap(n=>n.keys||[]))),upgrade,maps,library)
    const cut=panelDraw(source,materials.pbr,refresh)
    local.add(cut.root)
-   return {scope,faces,source,cut,materials}
+   const fronts=residential?buildFronts(faces.components,facades,library,upgrade,materials.weather):null
+   if(fronts)local.add(fronts.root)
+   const textures=new Set()
+   function count(m){
+     for(const t of [m.map,m.normalMap,m.roughnessMap])if(t?.isDataTexture)textures.add(t)
+   }
+   for(const m of Object.values(materials.pbr))count(m)
+   fronts?.root.traverse(o=>{if(o.isMesh)count(o.material)})
+   const finishBytes=[...textures].reduce((n,t)=>n+Math.ceil(t.image.data.byteLength*4/3),0)
+   return {scope,edition,faces,source,cut,materials,fronts,finishBytes}
  }
  function update(camera,settings,upgrade,R,plate){
    const range=options.enabled&&!plate?rangeAt(camera.position,options.scope):0
    const on=range>0
    stats.lightRange=options.lighting?range:0
-   if(on&&(!data||data.scope!==options.scope)){
+   const edition=['gpu','meshlets'].includes(options.mode)?'g13':options.edition
+   if(on&&(!data||data.scope!==options.scope||data.edition!==edition)){
      if(data){
        data.faces.toggle(false);data.cut.root.visible=false;data.trees?.toggle(false)
+       if(data.fronts)data.fronts.root.visible=false
      }
      stats.active=false
-     data=variants[options.scope]??=prepare(upgrade)
+     data=variants[options.scope+edition]??=prepare(upgrade,edition)
    }
    if(on!==stats.active){
      stats.active=on
      data.faces.toggle(on);data.cut.root.visible=on;R.shadowMap.needsUpdate=true
+     if(data.fronts)data.fronts.root.visible=on
    }
    const plant=on&&options.planting&&gardens.visible
-   if(plant)data.trees??=streetTrees(gardens,roots,options.scope,refresh)
+   if(plant)data.trees??=plantings[options.scope]??=streetTrees(gardens,roots,options.scope,refresh)
    data?.trees?.toggle(plant)
    if(!on)return
    // Avoid paying for a WebGL cut during a native WebGPU timing pass.
@@ -124,12 +162,13 @@ export function streetLayer(local,meshes,gardens,roots,refresh){
      stats.uploaded=0;return
    }
    camera.updateMatrixWorld()
-   const {cut,materials,faces}=data
+   const {cut,materials,faces,fronts}=data
+   fronts?.update(plant,options.materials&&materials.ready)
    for(const o of cut.root.children)o.material=(options.materials&&materials.ready?materials.pbr:materials.plain)[o.name]
    const focal=(settings.pixelsHigh||720)*camera.projectionMatrix.elements[5]/2
    const foliage=plant?data.trees.draw(camera,focal,options,settings.software):{trees:0,leafTriangles:0,leaves:0}
    Object.assign(stats,foliage,cut.update(camera,{focal,pixels:options.pixels,debug:options.debug,shadowRadius:settings.cascade?19:0,full:options.mode==='full'}),
-     {houses:faces.numbers.size,textures:materials.bytes})
+     {edition,detail:fronts?.summary,houses:faces.numbers.size,textures:materials.bytes+data.finishBytes})
  }
  const api={options,stats,update,meshes,get data(){return data}}
  return api

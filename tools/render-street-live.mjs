@@ -1,0 +1,100 @@
+// Offline renderer fixture. Use the actual village engine, public terrain and
+// street maps from the Lab build. No server, panorama requests or live URLs.
+import {build} from 'esbuild'
+import {mkdirSync,readFileSync,readdirSync,writeFileSync} from 'node:fs'
+import {createRequire} from 'node:module'
+import assert from 'node:assert/strict'
+import {summarize} from '../assets/scenes/g8-path.js'
+const {chromium}=createRequire(import.meta.url)('playwright')
+const shadows=process.argv.includes('--shadows')
+const highlights=process.argv.includes('--highlights')
+const dir=shadows?'exports/street-sun':'exports/street-live'
+mkdirSync(dir,{recursive:true})
+const timed=process.argv.includes('--measure')
+assert(!(timed&&(highlights||shadows)),'Use default software effects and all stations for measurement')
+const viewport=timed?{width:640,height:400}:{width:960,height:600}
+const maps={}
+for(const path of readdirSync('dist/street')){
+  const type={webp:'webp',jpg:'jpeg',png:'png'}[path.split('.').at(-1)]
+  if(type)maps['street/'+path]='data:image/'+type+';base64,'+readFileSync('dist/street/'+path,'base64')
+}
+const data=readFileSync('dist/production.js','utf8').split('\n',1)[0]
+assert(data.startsWith('const assets='))
+const fixture=await build({stdin:{resolveDir:process.cwd(),contents:`
+ import {DefaultLoadingManager as manager} from 'three'
+ import {init} from './packages/world/engine.js'
+ import {walkPose,entrancePose,panorama} from './packages/world/streetRoute.js'
+ import {aimStreet} from './packages/world/streetTour.js'
+ globalThis.prepare=async (maps,views,shadows)=>{
+   const failures=[]
+   manager.setURLModifier(path=>maps[path]||path)
+   manager.onError=url=>failures.push(url.slice(0,30))
+   // The fixture drives the engine explicitly, once per sample.
+   window.requestAnimationFrame=()=>1
+   const E=await init({aimSpot:document.createElement('i')})
+   E.era(2026)
+   if(shadows)for(const k of ['cascade','detail','reflections'])E.quality(k,true)
+   const gl=E.R.getContext(),pixel=new Uint8Array(4)
+   const pose=([s,side])=>s==='entry'?entrancePose():side?walkPose(s,side):panorama(views.find(v=>v.id===s))
+   globalThis.capture=async ({edition,view,still})=>{
+     E.street.options.edition=edition
+     const p=pose(view)
+     aimStreet(E,p)
+     const start=performance.now()
+     E.draw()
+     // Force completion for timing. Do not include JPEG encoding or IPC.
+     gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel)
+     const ms=performance.now()-start
+     const {calls,triangles}=E.R.info.render
+     const {stats:s,data}=E.street
+     if(!s.active||s.edition!==edition||!calls||gl.isContextLost()||failures.length)throw Error('Incomplete draw '+failures)
+     const bytes=s.allocated+s.reserved+s.textures+(s.detail?.detailBytes||0)
+     return {edition,view,ms,calls,triangles,bytes,ready:data.materials.ready,pending:s.pending,
+       jpeg:still?E.R.domElement.toDataURL('image/jpeg',.95).split(',')[1]:undefined}
+   }
+   return [gl.drawingBufferWidth,gl.drawingBufferHeight,E.settings.software]
+ }`},bundle:true,format:'iife',write:false})
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM||'/usr/bin/chromium',
+ args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']})
+try{
+ const page=await browser.newPage({offline:true,viewport})
+ const errors=[]
+ page.on('pageerror',e=>{console.error(e);errors.push(e.message)})
+ page.on('console',m=>{if(m.type()==='error'){console.error(m.text().slice(0,600));errors.push(m.text())}})
+ await page.setContent('<style>*{margin:0}#viewport{height:100vh}</style><div id="viewport"></div>')
+ await page.addScriptTag({content:data+'\n'+fixture.outputFiles[0].text})
+ const views=JSON.parse(readFileSync('dist/street/views.json'))
+ const profile=await page.evaluate(args=>prepare(...args),[maps,views,shadows])
+ console.log('Framebuffer and software profile',profile)
+ const capture=(edition,view,still=false)=>page.evaluate(args=>capture(args),{edition,view,still})
+ const editions=['g13','g36']
+ for(const edition of editions){
+   const warmup=highlights?['entry']:[27]
+   const cold=await capture(edition,warmup)
+   console.log('Cold',cold)
+   for(let i=0;i<12;i++){
+     const row=await capture(edition,warmup)
+     if(row.ready&&!row.pending)break
+     assert(i<11,'Street did not settle')
+   }
+ }
+ const rows=[]
+ const samples=highlights?[['entry'],[236,-1],[180,-1],[449,-1],[517,1],[617,1],[654,1]]:timed?Array.from({length:12},(_,i)=>[7+61*i,-1]).flatMap(([s])=>[[s,-1],[s,1]]):
+   [['entry'],[27],[180,-1],[236,-1],[449,-1],[517,1],[617,1],[654,1],[626,1],[171,-1],[440,-1]]
+ for(const [i,view] of samples.entries())for(const edition of i%2?[...editions].reverse():editions){
+   if(!timed)await capture(edition,view)
+   const {jpeg,...row}=await capture(edition,view,!timed)
+   assert(row.ready)
+   if(jpeg)writeFileSync(dir+'/'+edition+'-'+view.join('_')+'.jpg',Buffer.from(jpeg,'base64'))
+   rows.push(row)
+   console.log(edition,view,Math.round(row.ms),row.calls,row.triangles)
+ }
+ assert.equal(errors.length,0)
+ for(const edition of editions){
+   const records=rows.filter(r=>r.edition===edition)
+   const median=k=>{const v=records.map(r=>r[k]).sort((a,b)=>a-b);return (v[Math.floor((v.length-1)/2)]+v[Math.floor(v.length/2)])/2}
+   console.log(edition,{...summarize(records.map(r=>r.ms)),median:median('ms'),calls:median('calls'),
+    triangles:median('triangles'),peak:Math.max(...records.map(r=>r.bytes))})
+ }
+ writeFileSync(dir+'/'+(timed?'measure':'stills')+'.json',JSON.stringify({profile,rows},null,2))
+}finally{await browser.close()}

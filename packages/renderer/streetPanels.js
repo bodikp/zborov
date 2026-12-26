@@ -10,7 +10,7 @@ const gain={wall:3.35,stone:1.62,oak:1.65,ceramic:2.68,metal:2.05,wood:1.25,slat
 const rings=topology(2)
 const bytes=2*panel*4
 function profile(key,w,h){
- const glass=key==='glass',roof=key==='ceramic'||key==='sheet'
+ const glass=key==='glass',roof=key==='ceramic'||key==='sheet'||key==='clay'||key==='concreteTile'
  const depth=min(w*.14,h*.14,glass?.004:roof?.023:key==='wall'?.004:.005)
  const inset=min(w*.19,h*.19,glass?.044:roof?.055:.027)
  return {inset,depth:glass?-depth:depth,error:Math.hypot(inset*1.45,depth)}
@@ -31,21 +31,22 @@ function child(data,i,key,out,start){
    }
  }
 }
-export function panelSource(records){
+export function panelSource(records,finish){
  const patches=[]
- for(const {geometry,key:type,quads} of records){
+ for(const {geometry,key:type,quads,parts} of records){
    const {position,color}=geometry.attributes
    for(const i of quads){
      const p=[0,1,2,3].map(j=>new V().fromBufferAttribute(position,i+j))
      const w=p[0].distanceTo(p[1]),h=p[0].distanceTo(p[3]),top=p[2].distanceTo(p[3])
      const normal=p[1].clone().sub(p[0]).cross(p[3].clone().sub(p[0])).normalize()
-     const key=type==='metal'&&w*h>1&&abs(normal.y)>.4||type==='slate'?'sheet':
-       type==='gridStone'?'stone':type==='paving'?'pavers':type
+     const treatment=finish?.(type,parts?.get(i),p,normal,color,i)
+     const key=treatment?.key??(type==='metal'&&w*h>1&&abs(normal.y)>.4||type==='slate'?'sheet':
+       type==='gridStone'?'stone':type==='paving'?'pavers':type)
      const size=span[key]||1
      const data=new Float32Array(panel)
      for(let j=0;j<4;j++){
        const {x,y,z}=p[j],rgb=[...color.array.subarray(3*(i+j),3*(i+j+1))]
-       const uv=key==='glass'?[[0,0],[1,0],[1,1],[0,1]][j]:key==='pavers'?[(x+z)*.5893,(x-z)*.5893]:
+       const uv=treatment?treatment.project(p[j]):key==='glass'?[[0,0],[1,0],[1,1],[0,1]][j]:key==='pavers'?[(x+z)*.5893,(x-z)*.5893]:
          [[0,0],[w/size,0],[(w+top)*.5/size,h/size],[(w-top)*.5/size,h/size]][j]
        data.set([x,y,z,...uv,...rgb.map(v=>key==='glass'?v*2.7+.044:v/(gain[type]||1))],j*8)
      }

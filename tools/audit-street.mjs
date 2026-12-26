@@ -16,7 +16,11 @@ import {panorama,walkPose,rangeAt,entrancePose} from '../packages/world/streetRo
 import {accessRecords} from '../packages/world/streetAccess.js';
 import {H} from '../packages/world/land.js';
 import {support} from '../packages/world/walker.js'
-T.TextureLoader.prototype.load=()=>new T.Texture()
+T.TextureLoader.prototype.load=(path,loaded)=>{
+ const t=new T.Texture({width:1,height:1})
+ loaded?.(t)
+ return t
+}
 const views=JSON.parse(readFileSync('dist/street/views.json'))
 const camera=new T.PerspectiveCamera(64,1.6,.1,3000)
 const R={shadowMap:{}}
@@ -108,6 +112,94 @@ for(const {geometry:g} of full.children){
 }
 assert.equal(triangles,source.count*18)
 console.log('r'+T.REVISION,triangles,'reference triangles,',chunks,'DAG chunks')
+// The Lab compares both versions on the same engine. Revisit each edit
+// after changing scope and backend to catch leaked indices and stale masks.
+import {byId} from '../packages/world/duklianska.js'
+const street=ctx.street,original=street.data
+const expected=new Set([...byId].filter(([,q])=>q[0]!==9).map(([id])=>id))
+street.options.edition='g36'
+aim(entrancePose())
+const enhanced=street.data,{fronts}=enhanced
+assert.equal(street.stats.houses,byId.size)
+assert.deepEqual(fronts.addresses,expected)
+assert.equal(enhanced.trees,original.trees)
+assert.equal(enhanced.materials.weather,original.materials.pbr.wall.map)
+assert(!original.cut.root.visible&&fronts.root.visible)
+const report=fronts.summary
+assert.equal(report.gates,15)
+assert.equal(report.closures,1)
+assert.equal(report.windows+report.doors,219)
+assert.equal(report.recesses,193)
+assert.equal(report.facades,87)
+assert(report.shrubs>=100&&report.detailBytes<28*1024*1024)
+assert(enhanced.source.count<original.source.count)
+assert(enhanced.source.base.every(Number.isFinite))
+fronts.root.traverse(o=>{
+ if(!o.isMesh)return
+ const g=o.geometry
+ for(const a of Object.values(g.attributes))assert(a.array.every(Number.isFinite))
+ assert(g.index.array.every(i=>i<g.attributes.position.count))
+})
+for(const side of [1,-1])for(let i=0;i<=11;i++){
+ aim(walkPose(7+i*61,side))
+ assert(street.stats.active&&street.stats.edition==='g36')
+ await Promise.resolve()
+}
+for(const v of views){
+ aim(panorama(v))
+ assert.equal(street.stats.houses,30)
+ assert(street.stats.active&&fronts.root.visible)
+}
+Object.assign(street.options,{materials:false,planting:false,mode:'full'})
+aim(entrancePose())
+assert.equal(street.stats.triangles,street.stats.total)
+assert.equal(street.stats.trees,0)
+assert.equal(fronts.root.children[0].visible,false)
+Object.assign(street.options,{materials:true,planting:true,mode:'clusters',scope:'pilot'})
+aim(entrancePose())
+const small=street.data
+assert.equal(small.fronts.addresses.size,5)
+assert(!fronts.root.visible)
+street.options.scope='street'
+aim(entrancePose())
+assert.equal(street.data,enhanced)
+assert(fronts.root.visible&&!small.fronts.root.visible)
+street.options.enabled=false
+aim(entrancePose())
+assert(!fronts.root.visible&&!enhanced.cut.root.visible)
+Object.assign(street.options,{enabled:true,mode:'meshlets'})
+aim(entrancePose())
+assert.equal(street.data,original)
+assert(!fronts.root.visible&&original.cut.root.visible)
+street.options.mode='clusters'
+aim(entrancePose())
+assert.equal(street.data,enhanced)
+street.update(camera,{pixelsHigh:720,software:true},()=>{},R,true)
+assert(!street.stats.active&&!fronts.root.visible)
+aim(entrancePose())
+assert(fronts.root.visible)
+street.options.edition='g13'
+aim(entrancePose())
+assert.equal(street.data,original)
+assert(!fronts.root.visible)
+console.log('G36',report,'on',fronts.addresses.size,'residential buildings')
+
+// Exercise the browser benchmark's ordering and cancellation against the
+// live scene graph. No frame times from this driver are performance data.
+import {compareWalk} from '../packages/world/streetTour.js'
+const previousWindow=globalThis.window
+globalThis.window=new EventTarget()
+const sequence={g13:[],g36:[]}
+const engine={street,R:{info:{render:{calls:0,triangles:0}}},direct(eye,target,fov){
+ aim({eye,target,fov})
+ sequence[street.stats.edition].push([...eye,...target])
+ queueMicrotask(()=>window.dispatchEvent(new Event('lightframe')))
+}}
+const result=await compareWalk(engine,()=>{},()=>false)
+assert.deepEqual(result.map(r=>[r.edition,r.frames]),[['g13',24],['g36',24]])
+assert.deepEqual(sequence.g13,sequence.g36)
+assert.equal(await compareWalk(engine,()=>{},()=>true),undefined)
+globalThis.window=previousWindow
 const initial=ctx.street
 for(const epoch of [1955,1680,2026]){
  ctx.year(epoch,{})

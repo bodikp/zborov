@@ -1,4 +1,5 @@
 import {accessZone,drives,upperGate} from './streetAccess.js'
+import {at} from './atlas.js'
 import {station} from './roads.js'
 import {hash} from './land.js'
 const {sin,cos,PI}=Math
@@ -8,12 +9,19 @@ export function verge(P,strip,fence,tree,surface){
  const B=P.block,F=P.face
  const grey=0xb8b1a3,steel=0x3c4245,brown=0x633e28
  function frame(s,d){let [x,z]=station(s,d),[a,b]=station(s+1,d);P.frame(x,z,Math.atan2(z-b,a-x))}
- function path(s,d,t,v,w,m='paving',c=grey,h=.042){strip(station(s,d),station(t,v),w,m,c,h)}
+ function path(s,d,t,v,w,m='paving',c=grey,h=.042){
+  const a=station(s,d),b=station(t,v)
+  if(w>=2&&Math.abs(v-d)>w)P.part({kind:'drive',a:at(...a),b:at(...b)})
+  strip(a,b,w,m,c,h)
+  P.part(null)
+ }
  function box(s,d,w,h,l,m,c,y=h/2){frame(s,d);B(m,c,0,y,0,w,h,l)}
  const green=(s,d,h,i=0)=>tree(...station(s,d),h,Math.abs(Math.round(i)))
  // Fine branching and conical foliage below the level of roof crowns.
  function bush(s,d,H,W,color,seed,taper=false){
   frame(s,d)
+  // Retain the taller trees outside the residential shrub envelopes.
+  if(H<=7)P.part({kind:'plant',s,d,height:H,width:W,form:taper?'screen':'hedge'})
   B('oak',0x60432c,0,H*.32,0,.085*H,H*.73,.071*H)
   const levels=taper?6:3
   for(let i=0;i<levels;i++){
@@ -25,12 +33,14 @@ export function verge(P,strip,fence,tree,surface){
    }
    for(let j=0;j<9;j++)F('leaf',color,point(j,0),point(j+1,0),point(j+1,1),point(j,1),[.32,.39,.81+.29*hash(seed,j),.92])
   }
+  P.part(null)
  }
  function hedge(s,t,d,h,color=0x5d7934){
   for(let j=0;j<t-s;j+=.74)bush(j+s,d,h*(.92+.16*hash(j,s)),1.49,color,j+s)
  }
  function bed(s,t,d,width){
   path(s,d,t,d,width,'plain',0x594532,.048)
+  P.part({kind:'bed',s,t,d,width})
   for(let j=0;j<(t-s)*width*1.65;j++){
    let h=hash(s,j),v=hash(t,j)
    frame(s+h*(t-s),d+width*(v-.5))
@@ -44,6 +54,7 @@ export function verge(P,strip,fence,tree,surface){
     F('plain',c,[x-.072,y,z-.04],[x+.056,y,z-.055],[x+.062,y+.044,z+.052],[x-.047,y+.084,z+.062])
    }
   }
+  P.part(null)
  }
  function panel(s,t,d,col,design,height=1.45){
   let N=Math.ceil((t-s)/2.91),w=(t-s)/N
@@ -55,6 +66,7 @@ export function verge(P,strip,fence,tree,surface){
    B('plain',grey,0,.43,0,w,.064,.37)
    B('stone',col,-w/2,.65,0,.33,height+.31,.37)
    B('plain',grey,-w/2,height+.026,0,.39,.116,.43)
+   P.part({kind:'infill',center:P.xyz(0,0,0),right:P.xyz(1,0,0),width:w,height,color:steel,j:i,cnt:N,design})
    for(let j of [.5,height-.18])B('metal',steel,0,j,0,w,.047,.05)
    if(design===0){
     for(let k=0;k<6;k++)B('metal',steel,0,.566+k*.133,0,w-.32,.106,.061)
@@ -72,6 +84,7 @@ export function verge(P,strip,fence,tree,surface){
      F('plain',steel,[-.014,.47,0],[.014,.47,0],[f+.019,1.25-.13*f*f,0],[f-.019,1.25-.13*f*f,0])
     }
    }
+   P.part(null)
   }
  }
  const rail=(s,t,d,m,h=1.22,g=false)=>fence(station(s,d),station(t,d),m,h,g)

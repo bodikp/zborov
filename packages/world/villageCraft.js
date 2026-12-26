@@ -31,7 +31,7 @@ export function painter(maps,group,bodies,tag){
    bodies.push({x:X,z:Z,y:Y-h/2,y2:Y+h/2,w:w*scale,d:d*scale,a:rot+a})
    return bodies[bodies.length-1]
  }
- let feature,coat,skin,zone=0,archived=false
+ let feature,coat,skin,part,zone=0,archived=false
  // Omitted ornament has no triangles, shadows, survey faces or collisions.
  // Keep only its receiver slots in the old village daylight table.
  function reserve(draw){
@@ -67,6 +67,7 @@ export function painter(maps,group,bodies,tag){
   }
   if(finish)(b.surfaces??=[]).push([i,finish])
   if(zone)(b.zones??=[]).push(i,zone)
+  if(zone&&part)(b.parts??=new Map()).set(i,part)
   let W=q.fromArray(D).distanceTo(r)/freq
   b.P.push(...A,...B,...D,...E);b.U.push(0,0,w,0,(w+W)*.5,h,(w-W)*.5,h)
   const s=typeof shade==='number'?[shade,shade,1,1]:shade
@@ -113,10 +114,14 @@ export function painter(maps,group,bodies,tag){
    quad('plain',0x403528,L[3],L[2],L[1],L[0])
    if(rw>.06&&rd>.06)quad(m,c,...B)
  }
+ // Resolve the local frame while this particular lot is current. The
+ // street viewer can later replace a whole component across material bins.
+ block.point=xyz
  function turned(x,z,a){
   const f=(u,y,v)=>[x+cos(a)*u+sin(a)*v,y,z-sin(a)*u+cos(a)*v]
   const B=(m,c,u,y,v,w,h,d)=>block(m,c,...f(u,y,v),w,h,d,a)
   const Q=(m,c,A,B,D,E,s)=>face(m,c,...[A,B,D,E].map(t=>f(...t)),s)
+  B.point=(u,y,v)=>xyz(...f(u,y,v))
   return {f,B,Q}
  }
  function round(m,c,x,z,y,r,s,h,n=12,offset=0){
@@ -227,7 +232,8 @@ export function painter(maps,group,bodies,tag){
     }
    }
    if(key==='lumen'){mat.emissive.setRGB(.68,.53,.31);mat.emissiveIntensity=.92}
-   const o=new T.Mesh(geo,mat);if(b.zones)o.userData.street=Uint32Array.from(b.zones);o.name=tag+' · '+key;o.receiveShadow=o.castShadow=true;group.add(o)
+   const o=new T.Mesh(geo,mat);if(b.zones)o.userData.street=Uint32Array.from(b.zones);if(b.parts)o.userData.parts=b.parts
+   o.name=tag+' · '+key;o.receiveShadow=o.castShadow=true;group.add(o)
   }
   g.clear()
  }
@@ -235,5 +241,5 @@ export function painter(maps,group,bodies,tag){
   const ring=points.map(([u,v])=>{const [x,,z]=xyz(u,0,v);return [x,z]})
   bodies.push({ring,y:y0+y,y2:y0+y2})
  }
- return {skin:fn=>skin=fn,coat:value=>coat=value,sill,reserve,frame,world,xyz,rect,quad,face,strip,sweep,block,roof,turned,round,finish,prism,trace,zone:n=>zone=n}
+ return {skin:fn=>skin=fn,coat:value=>coat=value,sill,reserve,frame,world,xyz,rect,quad,face,strip,sweep,block,roof,turned,round,finish,prism,trace,zone:n=>zone=n,part:value=>part=value}
 }

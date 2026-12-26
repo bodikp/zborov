@@ -106,11 +106,13 @@ export function upperHouse(P,q,base,helpers){
    for(let k of [-1,1])F('wall',c,[u+k*3.62,3.22,-6.36],[u+k*3.62,3.22,-5.21],[u+k*3.62,4.23,-5.21],[u+k*3.62,3.22,-6.36])
    window(-s*.87,2.55,-6.36,n===19?.89:1.68,n===19?.7:1.04,n===19?1:2,white,true)
    let cx=s*3.42
+   P.part?.({kind:'arch',center:P.xyz(cx,0,-6.42),right:P.xyz(cx-1,0,-6.42),width:1.18,spring:2.27,color:c})
    B('plain',0x33291d,cx,1.14,-6.378,1.18,2.28,.062)
    for(let j=0;j<15;j++){
     const p=i=>[cx+.59*Math.cos(i*Math.PI/15),2.27+.59*Math.sin(i*Math.PI/15),-6.42]
     F('plain',0x33291d,p(j),p(j+1),[cx,2.27,-6.42],[cx,2.27,-6.42])
    }
+   P.part?.(null)
    if(n>=18){
     F('metal',iron,[g,3.21,-5.62],[g+s*3.87,2.52,-5.62],[g+s*3.87,2.52,3.9],[g,3.21,3.9])
     for(let v of [-5.51,3.84])B('metal',iron,g+s*3.78,1.2,v,.15,2.66,.15)

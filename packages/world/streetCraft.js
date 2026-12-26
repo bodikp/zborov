@@ -39,6 +39,7 @@ export function detailStreet(maps,group,fences,tree){
   for(let j=0;j<cnt;j++){
    let k=(j+.5)/cnt,x=a[0]+dx*k,z=a[1]+dz*k,L=l/cnt
    P.frame(x,z,atan2(-dz,dx))
+   P.part({kind:gate?'gate':'fence',center:P.xyz(0,0,0),right:P.xyz(1,0,0),height,width:L,j,cnt,color,wood,wire})
    if(!gate)P.rect(0,height/2,0,L,height,.104)
    if(plinth)B(type==='ochre'?'wall':'stone',type==='ochre'?0xbe8962:0xab9880,0,.077,0,L+.006,.6,.268)
    if(stone&&type!=='green'&&!gate){
@@ -56,6 +57,7 @@ export function detailStreet(maps,group,fences,tree){
     }
    }
    if(gate)B('metal',color,0,.196,0,L,.29,.051)
+   P.part(null)
   }
  }
  const bounds=(lo,hi,lateral,type,h,gate)=>fence(station(lo,lateral),station(hi,lateral),type,h,gate)

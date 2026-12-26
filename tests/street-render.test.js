@@ -106,3 +106,41 @@ test('the paving stays convex through bends and changes of width',()=>{
    }
  }
 })
+
+import {fitFacades,replacePart,surface} from '../packages/world/streetFronts.js'
+import {k} from '../packages/world/atlas.js'
+test('residential fitting cuts only coplanar clear apertures and leaves the survey immutable',()=>{
+ const u=1/Math.sqrt(k),positions=[-4*u,0,0,4*u,0,0,4*u,4,0,-4*u,4,0]
+ const geometry=new T.BufferGeometry()
+ geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3))
+ geometry.setIndex([0,1,2,0,2,3])
+ const index=geometry.index,quads=new Set([0])
+ const parts=new Map([[0,{id:'a',kind:'shell',plinth:.5,color:0xeeeecc}]])
+ const opening=(id,x,y,z=0,s=1)=>({id,kind:'window',color:0xdddddd,w:1,h:1,div:2,
+  center:[u*x,y,z],right:[u*(x+s),y,z]})
+ const first=opening('a',0,2),next=opening('a',2,2)
+ const rejected=[opening('b',-2,2),opening('a',-2,2,.1),opening('a',-2,2,0,-1),
+   opening('a',3.75,2),opening('a',-2,.6),opening('a',-2,3.8)]
+ const records=[{geometry,quads,parts}]
+ assert.equal(fitFacades(records,rejected).walls.length,0)
+ assert.equal(quads.size,1)
+ const {walls,fitted}=fitFacades(records,new Set([first,next,opening('a',0,2.4),...rejected]))
+ assert.deepEqual([...fitted],[first,next])
+ assert.equal(walls.length,1)
+ assert.equal(walls[0].holes[0].y,1.5)
+ assert.equal(walls[0].holes[0].depth,.14)
+ assert.deepEqual(walls[0].holes[0].divisions,[.5])
+ assert(!quads.size)
+ assert.equal(geometry.index,index)
+ assert.deepEqual([...index.array],[0,1,2,0,2,3])
+ assert(replacePart(first)&&!replacePart({kind:'gate'}))
+})
+test('paving coordinates agree on both sides of a cut and upright fence grain follows the picket',()=>{
+ const v=new T.Vector3(3,2,5),up=new T.Vector3(0,1,0),out=new T.Vector3(0,0,1)
+ const a=surface('paving',null,[],up),b=surface('paving',null,[],new T.Vector3(.02,.99,0))
+ assert.deepEqual(a.project(v),b.project(v))
+ const grain=surface('oak',{wood:true},[],out)
+ const [u,w]=grain.project(v),[s,t]=grain.project(v.clone().add(up))
+ assert.equal(w,t)
+ assert(s>u)
+})

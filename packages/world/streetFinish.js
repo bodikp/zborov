@@ -40,15 +40,25 @@ export const tarVariation=`
  tar=mix(tar,bitumen,enabled);
 `
 
-export function varyFinish(m,key){
+export function varyFinish(m,key,weather){
  const metal=key==='sheet',clay=key==='ceramic',paving=key==='pavers'
- m.customProgramCacheKey=()=>key+'-street-v2'
+ m.customProgramCacheKey=()=>key+'-street-v2'+(weather?'-weather':'')
  m.onBeforeCompile=s=>{
+   if(weather){
+     s.uniforms.streetWeather={value:weather}
+     s.fragmentShader='uniform sampler2D streetWeather;\n'+s.fragmentShader
+   }
    s.vertexShader='varying vec3 finishPoint;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfinishPoint=position;')
    s.fragmentShader='varying vec3 finishPoint;\n'+s.fragmentShader.replace('#include <map_fragment>',`
     #include <map_fragment>
     vec2 metres=finishPoint.xz+finishPoint.y*vec2(.72,.46);
     vec2 uv26=vMapUv;
+    ${weather?`
+     // Fine residential grain under the broad runoff from the existing
+     // wall texture. Keep the wash continuous across aperture cuts.
+     float wash=texture2D(streetWeather,uv26*.294).r;
+     diffuseColor.rgb*=clamp(.38+.77*wash,.52,1.05);
+    `:''}
     float wet=sin(.67*metres.x+.84*sin(.46*metres.y))*sin(.81*metres.y+.32*cos(.41*metres.x));
     float films=.065*wet+.047*cos(metres.x*.52-metres.y*.99);
     ${metal||clay||paving?`

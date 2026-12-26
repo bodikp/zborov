@@ -37,13 +37,57 @@ export async function benchmark(E,side,status,cancel){
      if(cancel())return
      const {stats:s,gpu}=E.street
      if(s.active&&!gpu){
-       uploads+=s.uploaded||0;peak=Math.max(peak,s.allocated+s.textures+s.reserved||0)
+       uploads+=s.uploaded||0;peak=Math.max(peak,s.allocated+s.textures+s.reserved+(s.detail?.detailBytes||0))
      }
      const render=gpu?.render||E.R.info.render
      calls=Math.max(calls,render.drawCalls??render.calls)
      triangles=Math.max(triangles,render.triangles+(opts.mode==='meshlets'?(gpu?.info?.triangles||0):0))
    }
-   reports.push({...summarize(intervals),mode:opts.enabled?opts.mode:'original',scope:opts.scope,calls,triangles,uploads,peak})
+   reports.push({...summarize(intervals),edition:E.street.stats.edition,mode:opts.enabled?opts.mode:'original',scope:opts.scope,calls,triangles,uploads,peak})
  }
  return reports
+}
+
+// Same stations, direction and viewport for both editions. Reverse the order
+// for the return leg. The first frame after a switch and material loading
+// are excluded. These are browser frame intervals, not isolated GPU times.
+export async function compareWalk(E,status,cancel){
+ const {options}=E.street,[a,b]=extent[options.scope]
+ const editions=['g13','g36'],steps=11
+ const samples={g13:[],g36:[]}
+ async function frame(s,side){
+   const next=new Promise(resolve=>window.addEventListener('lightframe',()=>resolve(performance.now()),{once:true}))
+   aimStreet(E,walkPose(s,side))
+   return next
+ }
+ for(const side of [-1,1])for(const edition of side<0?editions:[...editions].reverse()){
+   if(cancel())return
+   options.edition=edition
+   const station=i=>side<0?a+(b-a)*i/steps:b-(b-a)*i/steps
+   status('Preparing '+edition.toUpperCase()+'…')
+   let last
+   for(let i=0;i<120;i++){
+     last=await frame(station(0),side)
+     if(cancel())return
+     if(i>=2&&E.street.data?.materials.ready)break
+     if(i===119)throw Error('Street finishes still loading. Please retry.')
+   }
+   for(let i=0;i<=steps;i++){
+     status(edition.toUpperCase()+' · '+(side<0?'Left':'Right')+' · '+Math.round(station(i))+' m')
+     const t=await frame(station(i),side)
+     if(cancel())return
+     const {stats:s}=E.street
+     if(!s.active||s.edition!==edition)throw Error('Street view changed during comparison.')
+     const {calls,triangles}=E.R.info.render
+     samples[edition].push({ms:t-last,calls,triangles,bytes:s.allocated+s.reserved+s.textures+(s.detail?.detailBytes||0)})
+     last=t
+   }
+ }
+ return editions.map(edition=>{
+   const rows=samples[edition],values=rows.map(r=>r.ms).sort((a,b)=>a-b)
+   const mid=values.length/2
+   return {edition,...summarize(values),median:(values[mid-1]+values[mid])/2,
+     calls:Math.max(...rows.map(r=>r.calls)),triangles:Math.max(...rows.map(r=>r.triangles)),
+     peak:Math.max(...rows.map(r=>r.bytes)),frames:rows.length}
+ })
 }

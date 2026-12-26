@@ -108,6 +108,7 @@
     "packages/world/streetGPU.js",
     "packages/world/streetRoute.js",
     "packages/world/streetTrees.js",
+    "packages/world/streetFronts.js",
     "packages/world/streetLayer.js",
     "packages/world/streetAccess.js",
     "packages/world/streetCraft.js",

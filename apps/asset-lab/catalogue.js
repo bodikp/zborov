@@ -40,7 +40,7 @@ const links = [
     [id,'geometry production walk fly',kind==='demo'?'lab yard':''].join(' '),year,subjects[id]?.camera,id,
   ]),
   ['scenes','Street Atlas','Survey & façade studies','g7.html#map','street',streets,'G7 atlas ulíc',2026],
-  ['scenes','Duklianska · 2026','30 houses · Walk both sides','production.html#duklianska','street',streets,'G13 meshlets WebGPU clusters',2026],
+  ['scenes','Duklianska · 2026','30 buildings · Walk both sides','production.html#duklianska','street',streets,'G36 residential G13 meshlets WebGPU clusters',2026],
   ['scenes','Duklianska · 26–30','Seven cameras · Live 3D & Cycles','g8.html','street',streets,'G8',2026],
   ['scenes','SNP · Fictional walk','20 plots · Gate to kitchen','g7.html#walk/0','yard',streets,'G6 G7'],
 ].map(([category,title,detail,href,symbol,group,aliases,year,camera,locationId]) =>

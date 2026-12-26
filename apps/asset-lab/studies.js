@@ -8,7 +8,7 @@ export const tests=[
   ['Vegetation','Orchard detail','Compare level of detail along four identical walks','lod'],
   ['Vegetation','Canopy walk','Compare Classic, Cluster and Reference','canopy'],
   ['Streets','SNP · Fictional walk','Choose Time 3 walks in the furnished street','g7.html#walk/0','G6 G7'],
-  ['Streets','Duklianska · G13','30 houses · Compare WebGL and WebGPU','production.html?test=1#duklianska','G13'],
+  ['Streets','Duklianska · G36','Compare G13 and G36 on both sides','production.html?test=1#duklianska','G36'],
   ['Streets','Duklianska 26–30','Open the scene and choose Benchmark walk','g8.html','G8'],
   ...[['fricka','Frička house','H1A'],['sophia','St Sophia','Žofia'],['duklianska','Duklianska 28','G8'],['homestead','Lab yard','Integration']].map(([id,title,alias])=>
     ['Render comparisons',title,'Second camera · Live 3D and Cycles','validation.html#'+id,alias]),

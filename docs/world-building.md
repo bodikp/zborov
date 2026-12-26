@@ -147,6 +147,7 @@ The [domestic studies](household.md), [G7 survey](g7.md), [G8 experiment](g8.md)
 | **G33 · First residential library** | Scope six building plans, eight finish classes and a shared garden and street edge. | Trace the [choices and limits](templates/residential/evidence.md) to inventory records. Keep sample counts separate from local prevalence. |
 | **G34 · One complete plot** | Build the street gable from the garage and front steps out to the road. | Follow both paths from four views. Compare the corner, court and porch with SNP. |
 | **G35 · Reuse across plots** | Exercise the same construction on six plots. | Review [12 matched cameras](templates/residential/review.md) in both outputs. Change one field at a time in the [village renderer](https://zborov-lab.bodikp.chatgpt.site/production.html#property). |
+| **G36 · Fit an authored street** | Exercise shared residential parts across [Duklianska](duklianska-2026.md#g36--residential-details-on-the-whole-street). Keep surveyed geometry, room loads and collision unchanged. | Compare the two WebGL editions from identical cameras in the [village engine](https://zborov-lab.bodikp.chatgpt.site/production.html#duklianska). Run `npm run check:street` and review both sides. |
 
 Measure performance throughout. The existing [WebGPU study](duklianska-2026.md#rendering) uses simplified surroundings. Its numbers cannot settle a comparison against the full WebGL village.
 

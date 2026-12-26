@@ -5,7 +5,11 @@ export function outdoorLighting(R,scene,small,settings){
  R.shadowMap.enabled=!settings.software;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false
  sun.shadow.mapSize.setScalar(settings.software?1024:small?2048:3072)
  Object.assign(sun.shadow.camera,{near:10,far:550,left:-118,right:118,bottom:-118,top:118})
- sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.048;sun.shadow.bias=-.000085
+ sun.shadow.camera.updateProjectionMatrix()
+ // Preserve the desktop offset in texels when the shadow map is smaller.
+ // A fixed world offset leaves bands of self-shadow on walls at low resolution.
+ sun.shadow.normalBias=.048*3072/sun.shadow.mapSize.x
+ sun.shadow.bias=-.000085
  return {hemi,sun}
 }
 

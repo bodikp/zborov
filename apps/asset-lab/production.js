@@ -1,5 +1,5 @@
 // Bundled from the visitor engine's staging tree, with repository data only.
-import {getViews,aimStreet,benchmark} from './streetTour.js';
+import {getViews,aimStreet,benchmark,compareWalk} from './streetTour.js';
 import {walkPose,reviewPose,panorama,nearest,extent,pilot,entrancePose} from './streetRoute.js';
 import {at} from './atlas.js';
 import {monumentStop,monumentView} from './waypoints.js';
@@ -145,7 +145,7 @@ function mount(v){
 
 const regional=[2026,1955].map(year=>({id:'regional-'+year,title:'Regional houses',label:'Regional houses',year,kind:'regional'}));
 const monuments=wayside.map(p=>({...p,label:p.name,title:p.sk,kind:'wayside'}));
-const scenes=[...landmarks,...studies,residential,...regional,...monuments,{id:'duklianska',title:'G13 · Duklianska',label:'Duklianska · G13',year:2026}];
+const scenes=[...landmarks,...studies,residential,...regional,...monuments,{id:'duklianska',title:'Duklianska',label:'Duklianska · G36',year:2026}];
 const cameras={duklianska:3,manor:0,sophia:1,footbridge:2,village:3,'village-1955':3,
   bridge:4,margaret:5,chapel:6,valley:7,homestead:3};
 const place=$('place'),panel=$('panel'),message=$('notice');
@@ -240,9 +240,11 @@ function route(){
   try{$('restore').disabled=!localStorage.getItem(storage())}catch{$('restore').disabled=true}
   return setup;
 }
-let side=-1,trial=0,testing=false;
+let side=-1,trial=0,testing=false,endComparison;
 function stopStreet(){
   trial++;testing=false;$('measure').textContent='Benchmark walk';
+  endComparison?.();endComparison=null;
+  $('compareWalk').textContent='Compare G13 & G36';
 }
 async function startStreet(E){
   const views=await getViews();
@@ -251,35 +253,57 @@ async function startStreet(E){
   const focus=$('streetView'),step=$('station'),scope=$('scope');
   if(['full','gpu','meshlets','clusters'].includes(params.get('draw')))$('drawing').value=params.get('draw');
   scope.value=params.has('pilot')?'pilot':'street';
+  let edition=params.get('street')==='g13'?'g13':'g36';
+  let enabled=params.get('street')!=='off';
   const update=()=>{
     stopStreet();
+    const native=['gpu','meshlets'].includes($('drawing').value);
+    options.enabled=enabled;
+    options.edition=native?'g13':edition;
     for(const k of ['materials','lighting','planting','debug'])options[k]=$(k).checked;
     options.pixels=+$('error').value;
     $('pixels').textContent=options.pixels+' px';
     options.mode=$('drawing').value;
     E.street.error='';
-    $('gpuNote').hidden=!['gpu','meshlets'].includes(options.mode);
-    press($('after'),options.enabled);press($('before'),!options.enabled);
+    $('gpuNote').hidden=!native;
+    $('compareWalk').disabled=native;
+    press($('after'),enabled&&options.edition==='g36');press($('g13'),enabled&&options.edition==='g13');
+    press($('before'),!enabled);
     $('error').disabled=options.mode==='full';
     E.R.shadowMap.needsUpdate=true;E.request();
   };
   const station=s=>{
     step.value=s;$('metres').textContent=Math.round(step.value)+' m';
   };
-  const move=()=>{
+  const move=(preset='')=>{
     stopStreet();walking(false);station(+step.value);
-    aimStreet(E,walkPose(+step.value,side));focus.value='';$('panorama').hidden=true;
+    aimStreet(E,walkPose(+step.value,side));focus.value=preset;$('panorama').hidden=true;
   };
   for(const [button,value] of [['left',-1],['right',1]])$(button).onclick=()=>{
     side=value;press($('left'),side<0);press($('right'),side>0);move();
   };
-  step.oninput=move;
-  $('before').onclick=()=>{options.enabled=false;update()};
-  $('after').onclick=()=>{options.enabled=true;update()};
+  step.oninput=()=>move();
+  $('before').onclick=()=>{enabled=false;update()};
+  $('g13').onclick=()=>{enabled=true;edition='g13';update()};
+  $('after').onclick=()=>{
+    enabled=true;edition='g36';
+    if(['gpu','meshlets'].includes($('drawing').value))$('drawing').value='clusters';
+    update();
+  };
   for(const k of ['materials','lighting','planting','debug','drawing','error'])$(k).oninput=update;
+  const stops=[
+    [180,-1,'Nos. 29–30 · Dormers'],[236,-1,'No. 28 · From the sidewalk'],
+    [449,-1,'No. 23 · Hip roof'],[517,1,'Nos. 10–11 · Shared ridge'],
+    [617,1,'Nos. 16–17 · Front hedge'],[654,1,'Nos. 18–19 · Upper end']
+  ];
+  const look=(s,d,id='')=>{
+    side=d;press($('left'),side<0);press($('right'),side>0);station(s);move(id);
+  };
   focus.onchange=()=>{
     if(!focus.value)return move();
     stopStreet();walking(false);
+    const stop=stops.find(([s])=>focus.value==='walk-'+s);
+    if(stop)return look(stop[0],stop[1],focus.value);
     if(focus.value==='entry'){
       station(231);aimStreet(E,entrancePose());$('panorama').hidden=true;return;
     }
@@ -291,12 +315,35 @@ async function startStreet(E){
     options.scope=scope.value;
     [step.min,step.max]=extent[options.scope];
     focus.replaceChildren(new Option('Free walk',''),new Option('No. 28 · Gates and steps','entry'));
+    for(const [s,,title] of stops)if(s>=+step.min&&s<=+step.max)focus.add(new Option(title,'walk-'+s));
     for(const v of views)if(options.scope==='street'||pilot(v.house))
       focus.add(new Option('SV-'+String(v.id).padStart(3,'0')+' · '+(v.house?'Duklianska '+v.house:'Approach'),v.id));
-    focus.value=id;if(!focus.value)focus.value='27';
+    focus.value=id;if(!focus.value)focus.value='entry';
     focus.onchange();update();
   }
   scope.onchange=()=>fill(focus.value);
+  $('compareWalk').onclick=async()=>{
+    if(testing)return stopStreet();
+    const key=++trial,saved=pose(),prior={enabled:options.enabled,edition:options.edition};
+    const report=$('streetReport'),status=t=>report.textContent=t;
+    delete report.dataset.results;
+    testing=true;walking(false);$('compareWalk').textContent='Stop comparison';
+    endComparison=()=>{
+      Object.assign(options,prior);
+      aimStreet(E,saved);
+      if(!report.dataset.results)status('Comparison stopped.');
+    };
+    options.enabled=true;
+    try{
+      const rows=await compareWalk(E,status,()=>key!==trial);
+      if(!rows||key!==trial)return;
+      const result=rows.map(r=>r.edition.toUpperCase()+' · '+r.median.toFixed(1)+' ms median · '+r.p95.toFixed(1)+
+        ' ms p95 · '+r.calls+' peak draws · '+(r.triangles/1e6).toFixed(2)+' M peak triangles');
+      status(rows[0].frames+' views each · '+E.R.domElement.width+' × '+E.R.domElement.height+' · '+result.join(' · '));
+      report.dataset.results=JSON.stringify(rows);
+    }catch(e){if(key===trial)notice(e.message,true)}
+    finally{if(key===trial)stopStreet()}
+  };
   $('measure').onclick=async()=>{
     if(testing)return stopStreet();
     if(E.street.gpu?.preparing||E.street.options.mode==='meshlets'&&!E.street.gpu?.info?.clusters){
@@ -312,18 +359,23 @@ async function startStreet(E){
     status('First pass p95 '+results[0].p95.toFixed(1)+' ms · warm '+warm.map(s=>s.p95.toFixed(1)).join(' / ')+' ms · worst '+Math.max(...warm.map(s=>s.max)).toFixed(1)+' ms · '+warm.reduce((n,s)=>s.over50+n,0)+' over 50 ms · '+E.R.domElement.width+' × '+E.R.domElement.height);
     const peak=key=>Math.max(...warm.map(v=>v[key]));
     $('streetReport').textContent+=' · up to '+peak('calls')+' draws · '+peak('triangles').toLocaleString()+' triangles'+
-      (peak('peak')?' · '+(peak('peak')/1048576).toFixed(1)+' MiB panels & maps · '+(peak('uploads')/1048576).toFixed(1)+' MiB panel uploads':'');
+      (peak('peak')?' · '+(peak('peak')/1048576).toFixed(1)+' MiB street geometry & maps · '+(peak('uploads')/1048576).toFixed(1)+' MiB panel uploads':'');
     $('streetReport').dataset.results=JSON.stringify(results);
   };
-  options.enabled=params.get('street')!=='off';
-  fill(params.get('view')==='entry'?'entry':+params.get('sv')||27);
+  side=params.get('side')==='right'?1:-1;
+  press($('left'),side<0);press($('right'),side>0);
+  fill(params.get('view')==='entry'?'entry':+params.get('sv')||'entry');
+  if(params.has('station')&&Number.isFinite(+params.get('station'))){
+    const s=+params.get('station');
+    look(s,side,stops.some(([x,d])=>x===s&&d===side)?'walk-'+s:'');
+  }
 }
 window.addEventListener('lightframe',()=>{
   if(current?.id!=='duklianska'||!engine?.street)return;
   const {stats:s,options,gpu,error}=engine.street;
   if(error&&testing){stopStreet();$('streetReport').textContent='Benchmark stopped when the renderer changed.'}
   if(error){
-    $('drawing').value='clusters';$('gpuNote').hidden=true;
+    $('drawing').value='clusters';$('gpuNote').hidden=true;$('compareWalk').disabled=false;
     $('streetStats').textContent=error;return;
   }
   if(gpu){
@@ -331,7 +383,17 @@ window.addEventListener('lightframe',()=>{
     $('streetStats').textContent=gpu.preparing?'Preparing WebGPU geometry…':label;
     return;
   }
-  $('streetStats').textContent=s.active?s.houses+' houses · '+s.triangles.toLocaleString()+' / '+s.total.toLocaleString()+' panel triangles · '+s.trees+' 3D trees · '+s.leaves.toLocaleString()+' leaves · '+s.items+' / '+s.pages+' pages · '+((s.allocated+s.reserved+s.textures)/1048576).toFixed(1)+' MiB panels & maps':'Original village';
+  if(!s.active){$('streetStats').textContent='Original village';return}
+  const {calls,triangles}=engine.R.info.render;
+  const bytes=s.allocated+s.reserved+s.textures+(s.detail?.detailBytes||0);
+  $('streetStats').textContent=[
+    s.edition.toUpperCase()+' · '+s.houses+' buildings',
+    s.detail?s.detail.windows+' windows · '+s.detail.gates+' gates · '+(options.planting?s.detail.shrubs:0)+' shrubs':'',
+    s.triangles.toLocaleString()+' / '+s.total.toLocaleString()+' panel triangles',
+    s.trees+' 3D trees · '+s.leaves.toLocaleString()+' leaves',
+    s.items+' / '+s.pages+' pages · '+(bytes/1048576).toFixed(1)+' MiB panels, parts & maps',
+    'Whole scene · '+calls+' draws · '+triangles.toLocaleString()+' triangles'
+  ].filter(Boolean).join(' · ');
 });
 
 async function start(){

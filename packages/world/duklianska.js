@@ -39,11 +39,16 @@ export function renderHouse(P,q,base){
  const trim=[4,6,8,26,1,2,3,32].includes(n)?white:dark
  const foot=n===4?0x9e5036:n===28?0xb5674c:n===27?0xa49179:pair?0x684941:0x937968
  const main=(u,v,l,t,h,c,pl=b)=>{
+  P.part?.({kind:'shell',id:way(q),color:c,plinth:P.xyz(0,pl,0)[1]})
   B('wall',c,u,(h+base)/2,v,l,h-base,t,0,true,.78)
+  P.part?.({kind:'plinth'})
   B(n===27||n===26?'stone':'wall',foot,u,(pl+base)/2,v,l+.039,pl-base,t+.038,0,false,.68)
+  P.part?.(null)
   B('plain',n===27?white:foot,u,pl,v,l+.12,.084,t+.12)
  }
  function pane(B,u,y,depth,W=1.48,H=1.43,door=false,c=trim,div=2){
+  if(B.point)P.part?.({kind:door?'door':'window',id:way(q),center:B.point(u,y,depth),
+    right:B.point(u+1,y,depth),w:W,h:H,div,color:c,trim:color})
   B('plain',0x3e332b,u,y,depth+.023,W+.14,H+.14,.079)
   B('plain',c,u,y,depth+.072,W+.05,H+.05,.086)
   if(!door){
@@ -57,6 +62,7 @@ export function renderHouse(P,q,base){
    for(let i=-1;i<=1;i++)B('oak',0x67402c,u+i*W*.3,y,depth+.131,W*.28,H-.07,.036)
    B('metal',0xe3bd85,u+W*.34,y,depth+.17,.13,.055,.07)
   }
+  P.part?.(null)
  }
  function ridge(u,v,l,t,y,rise,c,hip=0,material=tile?'ceramic':'metal',wall=color,attached=false,edge=.34){
   const D=t/2+edge,L=l/2+(attached?0:edge),R=L-hip
@@ -161,8 +167,13 @@ export function renderHouse(P,q,base){
   F('wall',color,...cap,cap[2])
   for(let i=0;i<2;i++)F('metal',roof,cap[i],[cap[i][0],6.71,.55],[-.74,8.07,.55],cap[2])
   pane(B,-.74,5.73,5.445,1.53,1.46)
+  // Keep the receiver strips. The shared guard follows the measured bay
+  // width and seats on the top of the slab, with returns to the facade.
+  P.part?.({kind:'guard',center:P.xyz(-2.05,e+.155,d/2+1.54),right:P.xyz(-1.05,e+.155,d/2+1.54),
+    width:4.55,depth:1.54,height:1.01,color:metal})
   for(let u=-4.23;u<.39;u+=.36)B('plain',metal,u,5.14,6.9,.033,.94,.04)
   for(let y of [4.82,5.52])B('metal',metal,-2.03,y,6.91,4.64,.04,.043)
+  P.part?.(null)
   const f=flights[n]
   for(let i=0;i<f.count;i++)B('wall',0xbda58e,f.start+i*f.going,f.rise*.5*(f.count-i),f.z,f.length,f.rise*(f.count-i),f.width)
   for(let i=0;i<f.count;i++)B('metal',0x7e4735,f.start+i*f.going,f.rise*(f.count-i)+.44,6.81,.037,.88,.04)

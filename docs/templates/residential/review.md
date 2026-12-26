@@ -75,3 +75,42 @@ The five additional Cycles views were scored separately in realism / constructio
 The second review found better stair contacts, wing drainage, barn grain, lawn variation, crossing supports and vehicle access. The new glazing makes the live door seams more visible. The ground colour changes abruptly beside the plot and a neighbouring wall appears to float in the garage-court view. The background belongs to the camera set.
 
 Before considering deployment in the visitor world, inspect the door and roof sampling in motion, soften the repeated verge and ditch treatment, and inspect the outlet and roof junction at the attached garage. Repeat the same cameras after changes and measure a street of mixed properties before selecting a detail strategy.
+
+## G36 · Duklianska
+
+**Release for inspection in the Lab. Hold automatic adoption.** The working base is `1f61db8`. The [street experiment](../../duklianska-2026.md#g36--residential-details-on-the-whole-street) transfers shared parts to surveyed geometry, with no automatic assignment of a house plan. The 2026 visitor site, historical states, previous gallery and Cycles plates are outside this comparison. No new photograph, Google image or training sample was taken. The existing registered camera poses serve only to revisit geometry. Opening variation is deterministic from the building ID and aperture centre. Garden variation uses form, station and lateral position.
+
+### Independent WebGL review
+
+The separate reviewer had seen the residential studies, earlier drafts and their references. In the first round they examined eight new village cameras at 960 × 600 using Chromium SwiftShader with reduced effects. In the second they saw those eight again and three additional angles, with shadows, finish detail and reflections enabled. In both rounds they inspected G36 first, read the [regional brief](evidence.md) and [street scope](../../duklianska-2026.md), then compared G13. No independent address photography or held-out street was available. The change of lighting between rounds limits attribution.
+
+The first two score columns give realism / construction. P means Pass, M Partial, F Fail and U Unverified. Regional refers only to visible feature types in the second review. The first eight views were all Partial for regional resemblance.
+
+| Camera | First | Second | Regional | Strongest observation from the second round |
+| --- | --- | --- | --- | --- |
+| No. 28 overhead | F/F | M/P | M | The balcony returns meet the slab and the wire run ends on a post. Bands cross the walk. |
+| SV-027 | F/M | F/M | M | Fine wire fades at the bend. The eave breaks into dashes. |
+| 171 left | — | F/P | M | Timber runs upright. Diagonal shadow bands remain on the wall. |
+| 180 left | F/M | M/M | M | The grain improved. The porch support still appears outside the fence. |
+| 236 left | F/F | F/P | M | Balcony stands on the slab. Shadow bands cross the plaster. |
+| 440 left | — | F/M | M | Dark crowns partly mask the house. The tan drive meets undifferentiated wire. |
+| 449 left | F/M | F/M | M | A post now supports the end. The crossing still reads as fixed. |
+| 517 right | F/M | M/P | M | Fan spokes reach the rail. Green tile highlights repeat. |
+| 617 right | F/M | F/M | M | The fence has a terminal post. A white sash shows broken fine lines. |
+| 626 right | — | F/M | U | Dark foliage obscures the view. The gate and next fence appear separated. |
+| 654 right | F/M | M/M | M | The horizontal slats have end supports. The entrance reads as a flat arch. |
+
+**Variation was Partial** in both rounds. Glazing, garden screens and mailboxes repeat despite clear differences in roofs and boundaries. Generalization, individual address accuracy and the G36 Cycles result remain unverified. The priority fixes were seated rails and ends, full-depth openings where possible and directionally correct timber with less tile glare. After review, the final pass framed the wire bay crossing the tan drive as a closed leaf, added porch arch returns and lifted the foliage albedo. It also kept raised roof folds clear of the adaptive surface and scaled the wide shadow bias in texels for lower resolutions. These are follow-up changes, without a new independent approval.
+
+### Whole-scene cost
+
+The [offline fixture](../../../tools/render-street-live.mjs) used the same real village WebGL engine and 2026 assets as the Lab. In the timed run the browser used SwiftShader with its default reduced effects at 640 × 400, adaptive panels at 1 px, and planting and finishes enabled. After warming both at SV-027, the fixture took one synchronized draw per edition at every 61 m from 7 through 678 m in each viewing direction. The first edition alternates by view. The 24 samples per edition include paging on camera jumps. These are CPU rasterization timings with readback. They do not predict interactive frame rates on a tablet.
+
+| Edition | Median draw | p95 | Median draws per frame | Median triangles | Peak tracked MiB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| G13 | 1,186.6 ms | 1,585.0 ms | 133.5 | 987,255 | 61.5 |
+| G36 | 1,259.5 ms | 1,901.5 ms | 144.5 | 1,034,383 | 84.0 |
+
+The median draw took 6.1% longer. The heaviest common view was station 251 left, with 2.51 M and 2.59 M triangles. The G36 p95 came from station 7 right, where both drew exactly 944,518 triangles in 184 calls. A single spike there cannot be attributed to extra geometry. Repeat on hardware with **Compare G13 & G36** and use **Benchmark walk** for sustained motion before making a promotion decision.
+
+The tracked estimate sums the active panel buffers, reserved pages, fitted geometry and finish maps. It excludes the base village, crown buffers, temporary and driver allocations, shadow targets and inactive editions. The fitted batches store 438,618 triangles in 26,703,086 bytes before frustum culling. Separating the two road sides and reducing garden cell length from 64 m to 24 m cut the median scene triangle increase from 9.2% to 4.8% across the same poses. The walk audit also exercised 13,420 steps, 34 registered cameras, both extents, the era switch and restoration of the G13 meshlet source.
