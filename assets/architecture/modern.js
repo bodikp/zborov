@@ -1,0 +1,139 @@
+import {frame,turn,sequence,facade,balustrade,roof,dormer,downpipe} from './components.js';
+
+const {min,max,abs}=Math;
+const trim=0xf4e7d1;
+const windowAt=(x,w=1.38,y=1.69,h=1.29)=>({x,w,y,h});
+export function steps(t,x,y,w=1.32,rail=false){
+  const count=Math.max(1,Math.ceil(y/.17)),run=.68+.29*(count-1);
+  for(let i=0;i<count;i++){
+    const z=run-i*.29,length=i===count-1?z:.29,height=y*(i+1)/count;
+    t.box('masonryBase',0xb4aa99,x,(height-.03)/2,z-length/2,w,height-.03,length);
+    t.box('paving',0xd2cabb,x,height-.015,z-length/2+.009,w+.04,.03,length+.018);
+  }
+  if(rail)for(const s of [-1,1]){
+    const a=x+s*(w/2-.045);
+    t.pipe('enamel',0x4e4137,[a,.94,run],[a,y+.9,.56],.026);
+    for(let i=0;i<count;i++){
+      const z=run-.29*i;t.pipe('enamel',0x4e4137,[a,.05,z],[a,.94+i*y/count,z],.019);
+    }
+  }
+  return run;
+}
+
+// Fill the end between the wall plate and the roof. A front light and a
+// pair of slots are independent choices under exactly the same roof planes.
+export function gable(t,{half,eave,rise,clip=0,loft='blank',style,over=.36}){
+  const height=rise*(1-clip)-.07;
+  const side=half+over,top=Math.max(0,side*clip);
+  const y=eave+height;
+  const h=Math.min(1.25,height*.63),width=min(1.5,half*.47);
+  const holes=loft==='blank'||height<.56?[]:loft==='vents'?
+    [-1,1].map(s=>({x:s*width*.32,y:eave+height*.41,w:.13,h:min(.44,h*.76),kind:'vent'})):
+    [{x:0,y:eave+h*.58+.105,w:width,h,rail:loft==='rail'}];
+  const cut=holes.length?Math.max(...holes.map(o=>o.y+o.h/2))+.03:eave;
+  const sideAt=side-(side-top)*(cut-eave)/height;
+  const section=min(half-.001,sideAt);
+  if(cut>eave)facade(t,2*section,eave,cut,holes,style);
+  const c=style.color,m=style.wall||'render';
+  for(const sign of [-1,1]){
+    const x=sign*half,u=sign*section;
+    const endAt=eave+height*over/(side-top);
+    if(cut>eave)t.polygon(m,c,[[u,eave,0],[x,eave,0],[x,endAt,0],[u,cut,0]]);
+  }
+  t.quad(m,c,[-section,cut,0],[section,cut,0],[top,y,0],[-top,y,0]);
+}
+
+function bay(t,x,width,depth,height,hip,style,cover,tone){
+  const face=t.at(x,0,depth),half=width/2;
+  facade(face,width,-.12,height,[windowAt(0,1.34,1.68),windowAt(0,1.22,height-.97,1.21)],style);
+  for(const sign of [-1,1]){
+    const flank=t.at(x+sign*half,0,depth/2,turn*sign);
+    facade(flank,depth,-.12,height,[],style);
+    downpipe(face,sign*(half-.15),height,.23);
+  }
+  const ridge=height+width*.29;
+  if(!hip)gable(face,{half,eave:height,rise:ridge-height,style,over:.23});
+  // Set the back of the cap inside the main slope to form the valley.
+  roof(t.at(x,0,depth/2-1.46,turn),{length:depth+2.92,depth:width,front:height,
+    peak:ridge,clip:hip?1:0,cover,tone,over:.23});
+}
+
+export function buildModern(batch,h,{point=(...v)=>v,floor=-.18,height}={}){
+  const {width:w,depth:d,parts:p}=h,t=frame(batch,point);
+  const end=p.form==='end',hip=p.form==='hip',front=t.at(0,0,d/2);
+  const sideDoor=p.entry==='side',level=2.95,e=height??(p.base+.12+level*p.levels);
+  const long=end?d:w,across=end?w:d;
+  const rise=min(4.45,across/2*p.pitch);
+  const style={wall:p.wall,color:h.wallTone,base:p.base,foot:p.study==='eaves'?0x704638:0x968475,
+    trim:p.blinds?0xc6a080:trim,frame:p.frame};
+  const n=p.bays,unit=w/n,span=min(1.68,unit*.6),wing=p.wing?min(3.3,w*.235):0;
+  const wx=w*(p.offset??0);
+  const entryX=sideDoor?0:p.study==='eaves'?w*.375:p.garage?-w*.125:-w*.375;
+  const doorSide=sideDoor?t.at(w/2,0,0,turn):front;
+  const sill=p.study==='eaves'?.065:p.base;
+  const run=steps(doorSide,entryX,sill,1.24,sill>.47);
+  const entrance={point:doorSide.point(entryX,sill,0),width:1.24,
+    apron:doorSide.point(entryX,0,run),outward:sideDoor?[1,0]:[0,1]};
+  const door={x:entryX,w:1.03,h:2.12,y:sill+1.06,kind:'door',frame:'oak'};
+  const openings=sideDoor?[]:[door];
+  for(let i=0;i<n;i++){
+    const x=unit*(i+.5)-w/2;
+    if(!sideDoor&&abs(x-entryX)<max(1.48,unit*.52))continue;
+    if(wing&&abs(x-wx)<wing*.5+span*.5+.2)continue;
+    if(end&&p.loft==='bare')continue;
+    if(p.garage&&i===0){
+      openings.push({x,y:1.08,w:min(2.58,unit-.26),h:2.16,kind:'garage',frame:0x563a32});
+      continue;
+    }
+    openings.push({...windowAt(x,span,1.55+p.base*.4),blind:p.blinds?.65:0,
+      divisions:p.join?[.31,.7]:span>1.1?[.46]:[]});
+  }
+  if(p.levels===2){
+    const y=level+p.base;
+    for(let i=0;i<n;i++){
+      const x=unit*(i+.5)-w/2;
+      openings.push(i===1&&p.balcony?{...windowAt(x,1.13,y+1.07,2.14)}:windowAt(x,span,level+1.66));
+    }
+    if(p.balcony){
+      const bw=min(w*.6,4.7);
+      front.box('masonryBase',0xbaa695,0,y-.083,p.balcony/2,bw,.16,p.balcony);
+      balustrade(front,0,y,p.balcony,bw);
+      for(const sign of [-1,1])balustrade(front.at(sign*bw/2,0,p.balcony/2,turn*sign),0,y,0,p.balcony);
+    }
+  }
+  facade(front,w,floor,e,openings,style);
+  if(wing)bay(front,wx,wing,p.wing,e+.94,p.cap==='hip',{...style,color:0xcf814e},p.material,h.tone);
+  const rows=(len,entry)=>{
+    const m=Math.max(2,Math.floor(len/2.72));
+    return sequence(m,i=>(i+.5)*len/m-len*.5).filter(x=>!entry||Math.abs(x)>1.6)
+      .flatMap(x=>sequence(p.levels,k=>windowAt(x,min(1.28,len/m*.55),1.65+k*level)));
+  };
+  facade(t.at(0,0,-d/2,Math.PI),w,floor,e,rows(w,false),style);
+  for(const s of [1,-1]){
+    const has=s===1&&sideDoor,holes=p.join?[]:rows(d,has);
+    if(has)holes.push(door);
+    facade(t.at(s*w/2,0,0,s*turn),d,floor,e,holes,style);
+  }
+  const base=end?t.at(0,0,0,turn):t;
+  if(!hip){
+    for(const sign of [1,-1])gable(base.at(sign*long/2,0,0,sign*turn),
+      {half:across/2,eave:e,rise,clip:p.clip,loft:p.loft==='bare'?'blank':p.loft,style});
+  }
+  roof(base,{length:long,depth:across,front:e,peak:e+rise,clip:hip?1:p.clip,
+    cover:p.material,tone:h.tone,trimEnds:p.join?.075:.36});
+  for(const sign of [-1,1])downpipe(base.at(0,0,sign*across/2,sign===1?0:Math.PI),-long/2+.12,e);
+  if(p.dormers&&rise>1.37){
+    const m=p.dormers,y=e+rise*.20;
+    for(let i=0;i<m;i++){
+      const x=m===1?0:(i-.5)*w*.615;
+      dormer(front.at(x,y,.36-(d/2+.36)*.20),{w:min(1.92,w*.19),h:min(1.26,rise*.45),
+        slope:rise/(d/2+.36),run:min(2.4,d*.43),style:{color:0xffead1,base:-1},tone:h.tone,cover:p.material});
+    }
+  }
+  if(h.parts.chimney){
+    const x=-long*.21;
+    base.box('courses',0xb7937d,x,e+(rise+.76)/2,0,.52,rise+.76,.57);
+    base.box('masonryBase',0x6d6a63,x,e+rise+.78,0,.66,.1,.69);
+  }
+  return {eave:e,rise,entrance,garage:p.garage?front.point(-w*.375,0,0):null};
+}

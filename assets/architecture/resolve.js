@@ -17,6 +17,23 @@ export function resolveHouse({template,width,depth},{id='study',year,changes=[],
   const p={...model.parts,chimney:model.kind==='house'};
   const origin=Object.fromEntries(Object.keys(p).map(key=>[key,'template/'+template]));
   const fixed=new Set();
+  const option=(key,v)=>{
+    if(!p.study)return false;
+    if(key==='pitch')return Number.isFinite(v)&&v>=.4&&v<=1.1;
+    if(key==='clip')return p.study==='end'&&Number.isFinite(v)&&v>=0&&v<=.45;
+    if(key==='loft')return p.study==='end'&&['blank','bare','window','vents','rail'].includes(v);
+    if(key==='cap')return p.study==='projection'&&['hip','gable'].includes(v);
+    if(key==='offset')return p.study==='projection'&&Number.isFinite(v)&&Math.abs(v)<=.11;
+    if(key==='wing')return p.study==='projection'&&Number.isFinite(v)&&v>=.4&&v<=3;
+    if(key==='dormers')return ['projection','eaves'].includes(p.study)&&[0,2].includes(v);
+    if(key==='bays')return ['end','hip'].includes(p.study)&&[2,3].includes(v);
+    if(key==='garage')return p.study==='upper'&&typeof v==='boolean';
+    if(key==='blinds')return p.study==='hip'&&typeof v==='boolean';
+    if(key==='join')return p.study==='eaves'&&typeof v==='boolean';
+    return false;
+  };
+  if(p.study && (width<([ 'projection','eaves','upper' ].includes(p.study)?8:4)||depth<4))
+    throw RangeError('Street study requires space for openings');
   for(const change of changes){
     const {from,to=Infinity,source,values}=change;
     if(!Number.isInteger(from)||!(to===Infinity||Number.isInteger(to))||to<from||!source?.trim()||!values)
@@ -25,7 +42,7 @@ export function resolveHouse({template,width,depth},{id='study',year,changes=[],
       let field=key,v=value;
       if(key==='roof'&&value&&Object.keys(value).length===1&&Object.hasOwn(value,'material')){
         field='material';v=value.material;
-      }else if(!['frame','chimney'].includes(key))throw RangeError('Unknown field '+key);
+      }else if(!['frame','chimney'].includes(key)&&!option(key,v))throw RangeError('Unknown field '+key);
       if(field==='material'&&!coverings.includes(v)||field==='frame'&&!frames.includes(v)||
         field==='chimney'&&(typeof v!=='boolean'||model.kind==='service'))
         throw RangeError('Incompatible '+field);
@@ -55,7 +72,7 @@ export function chooseFamily({id,year,width,depth,eave,tag,hip,end}){
   let best=Infinity,result;
   for(const t of families){
     const p=t.parts;
-    if(t.year!==year||!!p.service!==service||p.levels!==(eave>=5.55&&!service?2:1))continue;
+    if(p.study||t.year!==year||!!p.service!==service||p.levels!==(eave>=5.55&&!service?2:1))continue;
     if(!old&&service&&((tag==='garage')!==!!p.garage))continue;
     if(p.passage&&width<7.5)continue;
     if(p.garage&&width<(service?p.bays*2.7:8.4))continue;

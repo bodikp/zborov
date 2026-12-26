@@ -112,6 +112,20 @@ modern('equipment','Equipment bay',9,6,'gable','ribbed','HH-01 IN-09 SV-029',
   'A large farm opening adapted to a modern utility wing, with two high lights. Current use and door hardware are inferred.',
   {...service,bays:3,passage:true,high:true});
 
+// G24 has its own evidence. Keep the photographed forms available for
+// explicit placements until their fit across independent streets is tested.
+const study=(id,name,width,depth,form,cover,refs,note,parts)=>modern('g24-'+id,name,
+  width,depth,form,cover,refs,note,{...parts,study:id,wall:'render'});
+study('end','Street gable',8,13,'end','standing','PX-13 PX-14951de1 PX-df813eef PX-409a6944 MUN-6600 ZS-14',
+  'Clip the roof tip separately from the loft openings. A blank end can have a windowed flank.',{entry:'side',bays:2,clip:.32,loft:'window',pitch:.84});
+study('eaves','Low eaves row',14,7.5,'gable','standing','G7-03 G7-03-2 PX-05 PX-e2df5910 MUN-6349 ZS-09',
+  'A narrow band of dark courses follows the footway. Glazing and changes of finish are independent of the continuous ridge.',{bays:4,base:.28,pitch:.57,join:true});
+study('hip','Garden hip',9,11,'hip','clay','G7-04 PX-747f2d9c PX-cb80e3ad MUN-6355',
+  'Two recessed windows, a low hip and contrasting surrounds. The opening count and garden edge can change separately.',{bays:2,entry:'side',pitch:.52,blinds:true});
+study('projection','Cross wing',14,9,'gable','clay','PX-a7284b47 PX-b9c4285c PX-de52b8c9',
+  'A projecting room carries an upper window. Its own short hip can be replaced with a gable.',{bays:4,pitch:.77,wing:1.36,cap:'hip',offset:.04,dormers:2});
+study('upper','Upper floor',12,9,'hip','standing','MUN-1656 PX-4dd8bcad MUN-6349 PX-e2df5910',
+  'Trial of a full upper wall with a shallow railed balcony. The ground floor, garage and rear remain estimates.',{levels:2,bays:4,balcony:.85,garage:true,pitch:.53});
 export const planting=[
   {id:'hedge',name:'Clipped hedge',sources:['SV-016','SV-019'],basis:'Narrow trimmed street boundary. Species unknown.'},
   {id:'bank',name:'Flowering bank',sources:['SV-035'],basis:'Low flowering growth on the verge. Species and bloom colour are estimates.'},

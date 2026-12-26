@@ -1,3 +1,4 @@
+import {exterior} from './exterior.js';
 import {getFinish,span,hard} from './catalog.js';
 import {random} from '../ground/catalog.js';
 
@@ -225,6 +226,12 @@ function finish(t,wet){
 export function makeTile(id,{n=1024,seed=17,wear=.65,wet=0,partner=null,width=.5}={}){
   if(![128,256,512,1024,2048].includes(n))throw RangeError('Unsupported tile resolution');
   if(![wear,wet,width].every(x=>x>=0&&x<=1&&Number.isFinite(x))||!Number.isInteger(seed))throw RangeError('Invalid finish parameters');
+  if(['courses','enamel','pressed','courtBlocks','terracotta'].includes(id)){
+    if(partner)throw RangeError('Architectural finishes require a separate edge');
+    const A=base(n);
+    exterior(id,A,wear,seed);
+    return {...finish(A,wet),id,seed,wear,wet};
+  }
   const f=getFinish(id),A=layer(f,n,seed,wear);
   let edge;
   if(partner){

@@ -1,6 +1,6 @@
 # Assets needed for Zborov
 
-For the **G22 village survey**, use the [2026 build list](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build) and its [source](../tools/discovery/requirements.mjs). It gives parameters, photo IDs and a check for each proposed item. The [shared procedure](../docs/world-building.md#survey-ordinary-streets-before-designing-a-family) separates this evidence from the earlier Street View references below.
+For **G24 and G25**, use the [2026 design studies](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build) and its [source](../tools/discovery/requirements.mjs). All 21 items have prototypes. The [photo review](../tools/discovery/review.mjs) lists remaining gaps. Prioritise independent views of ground floors, roof openings and changes of cladding before adding more house families. The [SNP study](https://zborov-lab.bodikp.chatgpt.site/discovery.html#snp) checks one property from three angles. The [shared procedure](../docs/world-building.md#survey-ordinary-streets-before-designing-a-family) separates this evidence from the earlier Street View references below.
 
 For the earlier Duklianska pilot, start with **V1, V2 and F1** on the 2026 street. Build the assets as reusable recipes and inspect them in the Lab. The street integration can proceed with existing substitutes. A period in this list describes the intended use of a variant. Each placement still needs its own evidence.
 

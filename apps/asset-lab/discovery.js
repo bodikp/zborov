@@ -148,8 +148,87 @@ function sourcesPage(){
     <p>The linked comparisons illustrate appearance. Only the credited comparison files already held by the Lab are served here. Open original files to check rights. Inspect material, species and age separately.</p>
     <p>For streets without a verified side view, seek a dated, permitted survey from both sides of the street. Include adjacent houses, the verge, entrances and obstructing vegetation.</p></div>`;
 }
-let buildList;
-async function renderBuildList(){
+let buildList,viewer,epoch=0;
+const studyImage=(id,alt)=>`<img loading="lazy" src="survey/${id}.jpg" alt="${esc(alt)}">`;
+const chooseStudy=(key,label)=>`<a class="openStudy" href="#build/${key}">${studyImage(key,'')}<span>${esc(label)} →</span></a>`;
+
+function showStudy(id,photo){
+  const snp=current==='snp';
+  const {views,items}=buildList;
+  const list=snp?views:items;
+  const item=list.find(v=>v.id===id)||list[0],index=list.indexOf(item);
+  const key=item.id,route=snp?'snp':'build';
+  const pager=i=>`#${route}/${list[(index+list.length+i)%list.length].id}`;
+  const tags=snp?'G25 · One property, three views':'G24 · '+item.kind+' study';
+  const other=key==='roof'?'street':key==='joinery'?'porch':['walk','access','apron'].includes(key)?'yard':null;
+  page.innerHTML=`<article class="study">
+    <div class="picture">
+      <div id="viewport">
+        <img src="survey/${key}.jpg" alt="${esc(item.name)} · generated view">
+        <span class="badge">Cycles render</span>
+      </div>
+      <div class="viewBar">
+        <button id="orbit">Explore in 3D</button><button id="homePose" hidden>Reset camera</button>
+        <small role="status" id="help">${snp?'Same house and courtyard in all three views':'Illustrative plot · 2026'}</small>
+      </div>
+      ${snp?`<div class="poseList">${views.map(v=>`<a href="#snp/${v.id}" ${v.id===key?'aria-current="page"':''}>
+        ${studyImage(v.id,'')}${esc(v.name)}</a>`).join('')}</div>`:''}
+    </div>
+    <section class="caption">
+      <div class="studyStep"><a href="${pager(-1)}" aria-label="Previous view">←</a>
+        ${index+1} / ${list.length}<a href="${pager(1)}" aria-label="Next view">→</a></div>
+      <div class="eyebrow">${esc(tags)}</div>
+      <h2>${snp?'SNP <em>· '+esc(item.name)+'</em>':esc(item.name)}</h2>
+      <p>${esc(item.seen)}</p>
+      <h3>Still uncertain</h3><p>${esc(item.limits)}</p>
+      ${snp?`<p class="smallNote">The listing identifies SNP. The parcel, dimensions and camera positions are unverified. This study stays off the village map.</p>
+        <div class="sourceLink">${link('Open original photo',item.url)}
+          <a href="photos.html#${item.photo}">${item.photo} · photo record</a></div>`:
+        `<p class="smallNote">${esc(item.inputs)}</p>
+        ${item.kind==='House'?`<a class="action" href="houses.html#g24-${key}">Adjust this template →</a>`:''}
+        ${other?`<a class="action" href="#snp/${other}">See it at SNP →</a>`:''}`}
+      <a class="back" href="#build">← All 21 studies</a>
+    </section></article>
+    ${snp?'':`<section class="decisions"><h3>Photo references</h3><div class="samples">${item.exampleIds.map(photo).join('')}</div></section>`}`;
+  const box=$('viewport'),toggle=$('orbit'),home=$('homePose'),help=$('help');
+  const plate=box.querySelector('img'),badge=box.querySelector('.badge');
+  const turn=epoch;
+  let missing=false;
+  toggle.onclick=async()=>{
+    if(viewer){
+      viewer.release();viewer=null;
+      box.querySelector('canvas')?.remove();
+      home.hidden=true;plate.hidden=false;badge.textContent='Cycles render';
+      help.textContent='Saved camera view';toggle.textContent='Explore in 3D';
+      return;
+    }
+    help.textContent='Preparing the 3D model…';toggle.disabled=true;
+    const canvas=document.createElement('canvas');
+    try{
+      const {orbit}=await import('./survey-orbit.js');
+      if(epoch!==turn)return;
+      box.prepend(canvas);
+      viewer=orbit(canvas,key);
+      plate.hidden=true;home.hidden=false;badge.textContent='3D model';
+      toggle.textContent='Show render';toggle.hidden=missing;
+      help.textContent='Drag to orbit · scroll or pinch to zoom';
+    }catch(e){
+      canvas.remove();
+      help.textContent='3D needs WebGL 2. You can still inspect the photo records.';
+      toggle.hidden=true;
+    }finally{toggle.disabled=false}
+  };
+  home.onclick=()=>viewer?.reset();
+  plate.onerror=()=>{
+    missing=true;
+    if(!viewer&&!toggle.disabled&&turn===epoch)toggle.click();
+  };
+  if(plate.complete&&!plate.naturalWidth)plate.onerror();
+  for(const img of page.querySelectorAll('.poseList img, .sample img'))img.onerror=()=>img.remove();
+}
+
+async function renderBuildList(id){
+  const turn=epoch;
   page.innerHTML='<p role="status">Loading photo comparisons…</p>';
   try {
     if(!buildList){
@@ -157,7 +236,7 @@ async function renderBuildList(){
       if(!response.ok) throw Error(response.status);
       buildList=await response.json();
     }
-    if(current!=='build')return;
+    if(turn!==epoch)return;
     const {counts,screened,groups,examples,items}=buildList;
     const useLink=(key,label)=>`<a href="photos.html?use=${key}">${fmt(counts[key]||0)} ${label}</a>`;
     const photo=id=>{
@@ -168,20 +247,26 @@ async function renderBuildList(){
         ${preview?`<img loading="lazy" referrerpolicy="no-referrer" src="${esc(r.thumbnailUrl)}" alt="${esc(r.title)}">`:''}
         <strong>${esc(id)} ↗</strong><span>${esc(r.note)}</span><small>${esc(credit)}</small></a>`;
     };
+    if(current==='snp'||items.some(item=>item.id===id)){
+      showStudy(id,photo);
+      return;
+    }
     const entry=item=>`<details class="group decision" ${item===items[0]?'open':''}>
-      <summary><span>${esc(item.name)}</span><small>${esc(item.action)}</small></summary>
-      <div class="brief"><p>${esc(item.check)}</p>
+      <summary><span>${esc(item.name)}</span><small>${item.id==="upper"?"Trial":"View study"}</small></summary>
+      <div class="brief">
+        <div class="checkView">${chooseStudy(item.id,'Open view')}<div>
+          <p>${esc(item.seen)}</p><p><b>Still uncertain</b> ${esc(item.limits)}</p>
+        </div></div>
         <p><b>Parameters</b> ${esc(item.inputs)}</p>
         ${item.candidates.length?`<p><b>Compare existing designs</b> ${item.candidates.map(esc).join(' · ')}</p>`:''}
         <div class="samples">${item.exampleIds.map(photo).join('')}</div>
       </div></details>`;
     const sections={House:'House templates',Material:'Materials',Asset:'Shared parts and planting'};
-    page.innerHTML=`<section class="reviewIntro"><div class="eyebrow">Photo review · G21–22</div>
-      <h2>What to build next</h2>
+    page.innerHTML=`<section class="reviewIntro"><div class="eyebrow">G24 · 2026</div>
+      <h2>From photos to parts</h2>
       <p>${useLink('Form','house views')} fall into ${fmt(groups)} groups of related shots. ${useLink('Detail','detail views')}
         and ${useLink('Setting','landscape views')} help connect each house to the street.</p>
-      <p>These are proposals. Open one to see its parameters, what to check and the source photos.
-        Several views can show the same house. The main road is overrepresented.</p>
+      <p>These are local studies. The same house can appear several times and the main road is overrepresented. See the <a href="#snp">SNP house from three angles</a> to check how the parts fit together.</p>
       <details><summary>How we screened ${fmt(screened)} records</summary>
         <p>We reviewed available thumbnails, photos and cited pages for features useful in the modern village.
         The model year is separate from the date of the photo. View groups collect related shots and can contain several buildings.</p>
@@ -192,19 +277,24 @@ async function renderBuildList(){
         Earlier survey tabs retain their original sources.</p>
         <p>Existing designs are engineering references. Confirm their visible features independently using the linked evidence.
         An observation supports only the features described. Check reuse rights at the source.</p></details></section>
+      <div class="studyShelf">${items.filter(item=>item.kind==='House').map(item=>chooseStudy(item.id,item.name)).join('')}</div>
+      <details class="crossCheck"><summary>What changes in 12 other groups of photos</summary>
+        <p>We checked these views after choosing the design examples. They come from other groups in the same survey. A different group can still show the same property.</p>
+        ${buildList.checks.map(r=>`<p><a href="photos.html#${esc(r.id)}">${esc(r.id)}</a> ${esc(r.note)}</p>`).join('')}</details>
       ${Object.entries(sections).map(([kind,title])=>{
         const list=items.filter(p=>p.kind===kind);
         return `<section class="decisions"><h2>${title} <em>${list.length}</em></h2>${list.map(entry).join('')}</section>`;
       }).join('')}`;
-    for(const img of page.querySelectorAll('.sample img'))img.onerror=()=>img.remove();
+    for(const img of page.querySelectorAll('.sample img, .openStudy img'))img.onerror=()=>img.remove();
   }catch(error){
-    if(current==='build')page.innerHTML='<p>Could not load the build list. Try the <a href="photos.html?use=Form">house photos</a>.</p>';
+    console.error(error);
+    if(turn===epoch)page.innerHTML='<p>Could not load the build list. Try the <a href="photos.html?use=Form">house photos</a>.</p>';
   }
 }
 
-function render(){
+function render(id){
   const {classes,examples,buildings,uses}=data;
-  if(current==='build'){renderBuildList();return;}
+  if(current==='build'||current==='snp'){renderBuildList(id);return;}
   if(current==='sources'){page.innerHTML=sourcesPage();return;}
   if(current==='views') cameras();
   if(current==='examples')page.innerHTML=`<p class="lede">Trace a feature to its source. The same property can appear in several records. The earlier descriptions and regional comparisons are labelled separately.</p>`+
@@ -263,14 +353,15 @@ function render(){
 
 function route(){
   const [target,id]=location.hash.slice(1).split('/');
-  const tab=['build','classes','examples','sources','buildings'].includes(target)?target:'views';
+  const tab=['snp','build','classes','examples','sources','buildings'].includes(target)?target:'views';
   const detail=tab==='classes'&&Object.hasOwn(byClass,id)?explain(byClass[id]):
     tab==='examples'&&Object.hasOwn(byExample,id)?card(byExample[id],true):null;
   if(!detail&&dialog.open)dialog.close();
-  if(!current||(!detail&&current!==tab)){
+  if(!current||(!detail&&(current!==tab||['snp','build'].includes(tab)))){
+    epoch++;viewer?.release();viewer=null;
     current=tab; limit=24;
     document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+current?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-    render();
+    render(id);
     window.scrollTo(0,0);
   }
   if(detail){

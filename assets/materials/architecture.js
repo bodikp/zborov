@@ -8,6 +8,24 @@ import {surfaceMaps} from './mesh.js';
 import {span} from './catalog.js';
 
 export const architecture={
+  courses:  {id:'courses',wear:.18,contrast:1.22,bump:.72},
+  enamel:   {id:'enamel',wear:.12,contrast:.88,bump:.38,roughness:.96,metalness:.22},
+  pressed:  {id:'pressed',wear:.12,contrast:.93,bump:.85,metalness:.12},
+  court:    {id:'courtBlocks',wear:.23,contrast:1.22,bump:.84},
+  ceramic:  {id:'terracotta',wear:.06,contrast:.85,bump:.55},
+  crossing: {id:'pavers',wear:.29,contrast:.95,bump:.7},
+  grid:     {id:'lattice',wear:.36,contrast:1,bump:.89},
+  asphalt:  {id:'road',wear:.39,contrast:.71,bump:.57},
+  patch:    {id:'repair',wear:.55,contrast:.75,bump:.57},
+  stripe:   {id:'paint',wear:.45,contrast:.85,bump:.37},
+  verge:    {id:'grass',wear:.34,contrast:.87,bump:.69},
+  bank:     {id:'bank',wear:.43,contrast:.67,bump:.59},
+  gravel:   {id:'gravel',wear:.45,contrast:.86,bump:.87},
+  paving:   {id:'slab',wear:.23,contrast:.82,bump:.74},
+  upright:  {id:'planed',wear:.18,contrast:.88,bump:.55},
+  boards:   {id:'painted',wear:.16,contrast:.56,bump:.37},
+  repairWall:{id:'spall',wear:.54,contrast:.63,bump:.75},
+  render:   {id:'render',wear:.16,contrast:.33,bump:.31},
   limewash: {id:'limewash',wear:.05,contrast:.15,bump:.11},
   skim:     {id:'smooth',wear:.05,contrast:.19,bump:.12},
   clay:     {id:'beaver',wear:.21,contrast:1.18,bump:1.17},
@@ -80,7 +98,7 @@ export function finishLibrary(cpu=false){
   function get(name,options={}){
     const {wear,contrast,seed,wet,roughnessFloor}=parameters(name,options);
     const key=[name,wear,contrast,seed,wet,roughnessFloor].join('/');
-    if(!cache.has(key))cache.set(key,finishMaps(name,cpu?128:name==='clay'?512:256,options));
+    if(!cache.has(key))cache.set(key,finishMaps(name,cpu?128:['clay','pressed','court','courses'].includes(name)?512:256,options));
     return cache.get(key);
   }
   function apply(mesh,name,options={}){
@@ -88,6 +106,12 @@ export function finishLibrary(cpu=false){
     Object.assign(m,get(name,options));
     if(name==='limewash'||name==='skim')mineralWall(mesh);
     else if(!mesh.geometry.userData.metric)metricUV(mesh.geometry);
+    if(name==='upright'&&!mesh.geometry.userData.upright){
+      const {uv}=mesh.geometry.attributes;
+      for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getY(i),-uv.getX(i));
+      uv.needsUpdate=true;
+      mesh.geometry.userData.upright=true;
+    }
     m.normalScale.setScalar(bump);
     m.color.multiplyScalar(gain);
     m.aoMapIntensity=ao;

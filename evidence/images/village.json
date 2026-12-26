@@ -2166,7 +2166,8 @@
       "house",
       "listing"
     ],
-    "imageUrl": "https://www.bazos.sk/img/3t/071/198339071.jpg?t=1796992114",
+    "imageUrl": "https://www.bazos.sk/img/3/071/198339071.jpg?t=1796992114",
+    "thumbnailUrl": "https://www.bazos.sk/img/3t/071/198339071.jpg?t=1796992114",
     "references": [
       {
         "label": "Street attribution / Určenie ulice",
@@ -2200,7 +2201,8 @@
       "house",
       "listing"
     ],
-    "imageUrl": "https://www.bazos.sk/img/5t/071/198339071.jpg?t=1796992114",
+    "imageUrl": "https://www.bazos.sk/img/5/071/198339071.jpg?t=1796992114",
+    "thumbnailUrl": "https://www.bazos.sk/img/5t/071/198339071.jpg?t=1796992114",
     "references": [
       {
         "label": "Street attribution / Určenie ulice",

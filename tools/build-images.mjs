@@ -1,3 +1,4 @@
+import {compareStudies} from './discovery/review.mjs';
 // Compile URL records only. Neither a build nor a test requests external photos.
 import {mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
@@ -91,7 +92,7 @@ export function readImages() {
 
 export function buildImages() {
   const rows = readImages();
-  const plan = buildPlan(rows);
+  const plan = compareStudies(buildPlan(rows),rows);
   mkdirSync('dist',{recursive:true});
   writeFileSync('dist/images.json',JSON.stringify(rows)+'\n');
   writeFileSync('dist/survey.json',JSON.stringify(plan)+'\n');
