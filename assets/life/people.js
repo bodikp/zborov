@@ -26,19 +26,37 @@ function point(joint,tip,end){
  const p=pos(joint)
  turn(joint,new T.Quaternion().setFromUnitVectors(pos(tip).sub(p).normalize(),end.clone().sub(p).normalize()))
 }
-function reach(model,side,target,pole){
+function reach(model,side,tool,height,pole){
+ const sign=side==='L'?1:-1
+ const at=(x,y,z)=>tool.localToWorld(v(sign*x,height+y,z))
+ const target=at(.074,0,-.028)
  const joint=n=>bone(model,side+'_'+n)
  const arm=joint('UpperArm'),fore=joint('Forearm'),hand=joint('Hand'),finger=joint('Finger2')
  const start=pos(arm),a=start.distanceTo(pos(fore)),b=pos(fore).distanceTo(pos(hand))
- const palm=pos(hand).distanceTo(pos(finger))*.69
+
  const axis=target.clone().sub(start).normalize()
- const length=T.MathUtils.clamp(target.distanceTo(start)-palm,Math.abs(a-b)+.01,a+b-.001)
+ const length=T.MathUtils.clamp(target.distanceTo(start),Math.abs(a-b)+.01,a+b-.001)
  const bend=pole.addScaledVector(axis,-pole.dot(axis)).normalize()
  const along=(a*a-b*b+length*length)/(2*length)
  const elbow=start.clone().addScaledVector(axis,along).addScaledVector(bend,Math.sqrt(Math.max(0,a*a-along*along)))
  point(arm,fore,elbow)
  point(fore,hand,start.clone().addScaledVector(axis,length))
- point(hand,finger,target)
+ // Lay the knuckles along the shaft. Wrap the two finger segments
+ // around the wood and bring the thumb around from the opposite side.
+ point(hand,finger,at(-.021,0,-.028))
+ const across=pos(joint('Finger1')).sub(pos(joint('Finger4')))
+ const alongHand=pos(finger).sub(pos(hand)).normalize()
+ const direction=at(0,-1,0).sub(at(0,0,0))
+ const project=x=>x.addScaledVector(alongHand,-x.dot(alongHand)).normalize()
+ turn(hand,new T.Quaternion().setFromUnitVectors(project(across),project(direction)))
+ for(let i=1;i<=4;i++){
+  const name='Finger'+i
+  const y=tool.worldToLocal(pos(joint(name))).y-height
+  point(joint(name),joint(name+'1'),at(-.026,y,.008))
+  point(joint(name+'1'),joint(name+'2'),at(-.006,y,.027))
+ }
+ point(joint('Finger0'),joint('Finger01'),at(.029,-.026,.012))
+ point(joint('Finger01'),joint('Finger02'),at(.002,-.028,.02))
 }
 
 // Retain the captured weight shift, reach, lateral sweep and shoulder turn.
@@ -66,8 +84,8 @@ function rake(root,model,strokes){
   localTurn(head,bend(.2-lean*.35))
   tool.rotation.set(-.56+tilt*.14,0,.24)
   tool.position.set(.236+x*.49,.085+Math.max(0,y+.09)*.84,.955+.55*z)
-  for(const [s,h,sign] of [['L',1.145,1],['R',1.42,-1]]){
-   reach(model,s,tool.localToWorld(v(0,h,0)),v(sign*.65,-1,-.35).applyQuaternion(facing))
+  for(const [s,h,sign] of [['L',1.165,1],['R',1.42,-1]]){
+   reach(model,s,tool,h,v(sign*.65,-1,-.35).applyQuaternion(facing))
   }
  }
 }
@@ -95,7 +113,8 @@ function expression(model,id){
 function feltHat(model){
  const head=bone(model,'Head'),hat=group(model)
  hat.position.copy(model.worldToLocal(pos(head)))
- hat.position.y+=.145
+ hat.position.y+=.157
+ hat.rotation.x=-.16
  const profile=[[.001,.093],[.068,.099],[.088,.078],[.103,.011],[.112,.002],[.159,-.009],[.16,-.003],[.103,.012]]
  const crown=mesh(hat,new T.LatheGeometry(profile.map(pair=>new T.Vector2(...pair)),48),0x544336)
  crown.material.side=T.DoubleSide

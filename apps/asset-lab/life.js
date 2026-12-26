@@ -21,7 +21,7 @@ function resize(){
  camera.updateProjectionMatrix()
 }
 function reset(){
- focus=0;lastView=null
+ focus=0;lastView=null;controls.maxPolarAngle=Math.PI*.498
  camera.position.set(...(old?[.35,1.30,4.25]:[-.12,1.16,3.03]))
  controls.target.set(0,old?.86:.81,old?.07:0)
  controls.update()
@@ -40,7 +40,8 @@ function inspect(mode){
  camera.position.copy(target)
  camera.position.x+=old?.48:side*(close?.57:1.02)
  camera.position.z+=close?.77:1.87
- camera.position.y+=close?.02:.08
+ controls.maxPolarAngle=close?1.94:Math.PI*.498
+ camera.position.y+=close?(old?-.24:-.048):.08
  controls.target.copy(target)
  controls.update();dirty=true
 }

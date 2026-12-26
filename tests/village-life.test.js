@@ -47,9 +47,9 @@ for(const id of ['host','guest','neighbour','pedestrian','farmer']){
    const shaft=root.getObjectByName('Hay rake')
    for(let i=0;i<150;i++){
     sample(i/30)
-    for(const [s,y] of [['L',1.145],['R',1.42]]){
-     const grip=world(s+'_Hand').lerp(world(s+'_Finger2'),.69)
-     assert.ok(shaft.worldToLocal(grip).distanceTo(new Vector3(0,y,0))<.002)
+    for(const [s,y] of [['L',1.165],['R',1.42]]){
+     const grip=world(s+'_Hand')
+     assert.ok(shaft.worldToLocal(grip).distanceTo(new Vector3(s==="L"?.074:-.074,y,-.028))<.002)
     }
    }
   }
