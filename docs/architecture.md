@@ -9,10 +9,9 @@ Keep each distribution separate, including on the hosting service.
 | npm run build:zborov | exports/site-zborov/ | Interactive Makovica, village and historical controls |
 | npm run build:all | Both paths | Independent deployable roots |
 
-Run npm ci, npm test, npm run check:privacy and npm run check:world.
-Set REVISION to the checked out commit before building. Use npm run serve for
-the Lab and python3 -m http.server 8001 --directory exports/site-zborov
-for the immersive site. Check the revision.json in each root.
+Follow the [shared workflow](world-building.md#how-to-contribute) for checks and releases.
+Use `npm run serve` for the Lab and `python3 -m http.server 8001 --directory exports/site-zborov`
+for the immersive site on a local machine. Check `revision.json` in each root.
 
 ## Ownership
 
@@ -54,21 +53,11 @@ The repository builds the atlas and gallery scripts. Keep the data pack out of G
 and out of dist/. Keep the existing restricted audience for the immersive build.
 Do not run sync:world to deploy. It is only for maintaining legacy studio tools.
 
-For a visitor release, open the existing restricted Site source in a separate
-checkout. Its `src` and `dist/media` supply the archive inputs. Set
-`ZBOROV_ARCHIVE` to that checkout and `REVISION` to the shared GitHub commit
-when running `npm run build:zborov`. The archived build now checks the
-daylight charts against the staged village including the cemetery. Verify
-`archive: true` in `exports/site-zborov/revision.json` and compare the media
-inventory to the previous release before replacing the visitor Site's
-`dist`. Keep its other files and current audience. The Lab build is separate.
-
-For Lab releases restore the generated exports/cycles/plates and light caches or
-regenerate them per household.md. The packer validates recipes and signatures.
-Verify 90 plates and 30 light maps against the current release baseline.
-Keep the five [G7 comparison pairs](g7.md) and seven [G8 street views](g8.md).
-Run npm run render:g7 and npm run render:g8 to regenerate those street views.
-A clean fast Lab build can omit generated Cycles media.
+The restricted Site's `src` and `dist/media` supply the archive inputs. The
+archived build checks daylight charts against the staged village including
+the cemetery. The Lab uses separate Cycles caches. Its packer validates
+recipes and signatures. A fast local build can omit generated media.
+See [Shared releases](world-building.md#shared-releases) for both release paths.
 
 ## Regression checks
 

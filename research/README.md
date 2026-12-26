@@ -1,6 +1,6 @@
 # Zborov research
 
-**English** · [Slovenčina](sk/README.md)
+**English** · [Slovenčina](sk/README.md) · [Using sources in a model](../docs/world-building.md#2-inspect-and-register-evidence)
 
 Public sources for Zborov in the Bardejov district of Slovakia. Each record keeps the original links, their context and a stable ID. Photographs, scans, videos and other source files stay with their publishers.
 

@@ -1,6 +1,6 @@
 # Zborov a okolie v historických prameňoch
 
-[English](../README.md) · **Slovenčina**
+[English](../README.md) · **Slovenčina** · [Použitie prameňov pri tvorbe modelu (po anglicky)](../../docs/world-building.md#2-inspect-and-register-evidence)
 
 Verejne dostupné pramene k dejinám Zborova v okrese Bardejov. Pri každom zázname nájdete pôvodné odkazy, poznámky a stále ID, ktoré je v oboch jazykoch rovnaké. Fotografie, skeny, videá a ďalšie súbory zostávajú u vydavateľov.
 

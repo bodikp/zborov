@@ -8,7 +8,7 @@
 
 [G7 · Street atlas / Atlas ulíc](https://zborov-lab.bodikp.chatgpt.site/g7.html) · [Coverage and reproduction / Pokrytie a reprodukcia](docs/g7.md) · [Photo sources / Fotografie](docs/g7-photos.md)
 
-[Build both sites and review the module boundaries](docs/architecture.md)
+[How we build Zborov](docs/world-building.md) · [Build both sites and review the module boundaries](docs/architecture.md)
 
 [Open the public Asset Lab](https://zborov-lab.bodikp.chatgpt.site/) to inspect procedural 3D assets, compare them with photographs and explore outdoor scenes. Use the four tabs to find the following studies.
 
@@ -190,11 +190,4 @@ The tests cover catalog IDs, determinism, triangle winding, numeric validity, fo
 
 ## Deploying the Asset Lab through ChatGPT
 
-GitHub is the source of truth for the app in `apps/asset-lab/` and the models in `assets/`. Use the existing Zborov Asset Lab Site for public hosting. A GitHub push and a Site deployment are separate operations.
-
-1. Check out the desired commit on `main`. Install from the lockfile with `npm ci` and run `npm test`.
-2. Prepare the [Cycles gallery](docs/household.md#reproduction--reprodukcia) with `npm run cycles` or reuse the matching local cache. Prepare the five G7 pairs with `npm run render:g7` or reuse the matching cache. Run `npm run build -- <full-git-commit-sha>` to include the GitHub revision in `dist/revision.json`. Run `npm run check:plates` and `npm run check:daylight` before deploying to preserve the gallery and the baked lighting.
-3. In ChatGPT, deploy that build's `dist/` directory to the existing static Site. Keep its hosting manifest and credentials outside this repository.
-4. Check the deployment result and compare the revision file with the intended Git commit. To revert a deployment, repeat the build using a previous commit.
-
-No server process, GitHub Action or hosted database is required. The lab creates the trees locally and can export them without uploading a user's scene.
+Follow [Shared releases](docs/world-building.md#shared-releases) for the complete Lab build, media checks, publication and live revision check. See [build outputs and ownership](docs/architecture.md) for the two Sites.
