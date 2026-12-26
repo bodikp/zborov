@@ -1,16 +1,37 @@
 import {$, icon, fmt} from './ui.js';
 
 const params = new URLSearchParams(location.search);
-const kosice = params.get('town')==='kosice' || location.hash.startsWith('#KE-');
-const inventory = kosice ? 'kosice-images.json' : 'images.json';
+const hashTown = location.hash.startsWith('#KE-') ? 'kosice' : location.hash.startsWith('#BJ-') ? 'bardejov' : null;
+const town = hashTown || params.get('town');
+const kosice = town==='kosice', district = town==='bardejov';
+const curated = kosice || district;
+const inventory = curated ? town+'-images.json' : 'images.json';
 const viewSets = new Map();
 const membership = new Map();
-$(kosice?'kosice':'zborov').setAttribute('aria-current','page');
-if (kosice) {
-  if (!params.has('town')) {
-    params.set('town','kosice');
+$(curated ? town : 'zborov').setAttribute('aria-current','page');
+if (curated) {
+  if (params.get('town')!==town) {
+    params.set('town',town);
     history.replaceState(null,'','?'+params+location.hash);
   }
+  $('downloadJSON').href=inventory;
+  $('downloadJSON').download=inventory;
+  $('period').replaceChildren(new Option('All view sets',''));
+  $('period').setAttribute('aria-label','View set');
+}
+if (district) {
+  document.title='Bardejov district photos · Asset Lab';
+  $('place').textContent='Bardejov district, Slovakia   /   Regional references';
+  $('summary').textContent='Compare house shapes, finishes and street edges across villages. Dates describe the photographs. Choose a view set to study a feature.';
+  $('buildLink').href='https://github.com/bodikp/zborov/blob/main/bardejov/evidence/README.md';
+  $('buildLink').textContent='Survey notes';
+  $('surveyLink').href='bardejov-coverage.csv';
+  $('surveyLink').download='bardejov-coverage.csv';
+  $('surveyLink').textContent='Coverage CSV';
+  $('collection').replaceChildren(new Option('All villages',''));
+  $('collection').setAttribute('aria-label','Village');
+}
+if (kosice) {
   document.title='Košice photos · Asset Lab';
   $('place').textContent='Košice, Slovakia   /   Staré Mesto';
   $('summary').textContent='Historic views, street fronts and interiors. Thumbnail checks establish the subject only.';
@@ -18,10 +39,6 @@ if (kosice) {
   $('buildLink').textContent='Town studies';
   $('surveyLink').href='photos.html?town=kosice&subject=cathedral';
   $('surveyLink').textContent='Cathedral interiors';
-  $('downloadJSON').href=inventory;
-  $('downloadJSON').download=inventory;
-  $('period').replaceChildren(new Option('All view sets',''));
-  $('period').setAttribute('aria-label','View set');
   $('use').replaceChildren(new Option('All review stages',''));
   $('use').setAttribute('aria-label','Review stage');
   $('era').replaceChildren(new Option('All date groups',''));
@@ -34,7 +51,7 @@ const names = {
   materials:'Materials', trees:'Tree references', municipal:'Municipal albums',
   freemap:'Freemap', panoramax:'Panoramax', streetview:'Street View'
 };
-const featured = kosice ? ['KE-WM-43591043','KE-FM-335233','KE-WM-198255029','KE-WM-48773863'] : [
+const featured = district ? [] : kosice ? ['KE-WM-43591043','KE-FM-335233','KE-WM-198255029','KE-WM-48773863'] : [
   'FM-399821','PX-06','ZS-08','RK-01','FM-399822','ZS-14','PX-09','FM-25726',
   'WM-201170909','com01','FM-399829','ZS-09','FM-38715','PX-07','LM-MARG-04',
   'FM-193241','ZS-07','BK-002','FM-458146','TREE-oak-tree','ML-PAVERS','FM-399835'
@@ -49,7 +66,7 @@ let rows = [], results = [], shown = 0, current;
 
 function era(date='') {
   // Publication captions and bounds such as "after 1969" are not exact years.
-  const year = date.match(/^(?:[A-Za-z]{3} |Summer )?(\d{4})(?:-\d\d-\d\d|–\d{4})?$/)?.[1];
+  const year = date.match(/^(?:[A-Za-z]{3} |Summer )?(\d{4})(?:-\d\d(?:-\d\d)?|–\d{4})?$/)?.[1];
   if (!year) return date ? 'Approximate or contextual' : 'Undated';
   if (+year < 1919) return 'Before 1919';
   if (+year < 1990) return '1919–1989';
@@ -71,8 +88,8 @@ const filters = {
   source:r=>r.source, era:r=>era(r.date), license:r=>r.license || 'Unverified',
   tag:tagsFor, geo:r=>r.location ? 'With coordinates' : 'Without coordinates'
 };
+if (curated) filters.period=r=>membership.get(r.id) || [];
 if (kosice) {
-  filters.period=r=>membership.get(r.id) || [];
   filters.collection=r=>r.tags.includes('interior') ?
     (r.tags.includes('cathedral')?'Cathedral interior':'Other interiors') : 'Other records';
   filters.era=r=>r.tags.find(t=>['2000+','historical','publication context','unresolved'].includes(t));
@@ -110,7 +127,10 @@ function picture(box,r,large=false) {
   const choices = [r.thumbnailUrl];
   if (r.thumbnailUrl.startsWith('https://thumb.wikimedia.org/'))
     choices.push(r.thumbnailUrl.replace('thumb.wikimedia.org','upload.wikimedia.org'));
-  if (large && r.imageUrl) choices.unshift(r.imageUrl);
+  if (large && r.imageUrl) {
+    const review = r.references?.find(ref=>ref.label==='Review size');
+    choices.unshift(review?.url || r.imageUrl);
+  }
   img.onerror = () => {
     if (choices.length) { img.src = choices.shift(); return; }
     img.remove();
@@ -151,7 +171,7 @@ function search() {
   $('count').textContent = results.length ?
     fmt(results.length)+' of '+fmt(rows.length)+' records' : 'No matches. Try fewer filters or reset.';
   const set = $('period').value;
-  if (kosice) {
+  if (curated) {
     const study = viewSets.get(set);
     if (study) results.sort((a,b)=>study.ids.indexOf(a.id)-study.ids.indexOf(b.id));
     $('setNote').textContent=study?.note || '';
@@ -181,7 +201,7 @@ function openRecord(r) {
   };
   field('Date',r.date || 'Undated');
   field(kosice?'Review stage':'Survey use',filters.use(r));
-  if (kosice && filters.period(r).length) field('View sets',filters.period(r).join(' / '));
+  if (curated && filters.period(r).length) field('View sets',filters.period(r).join(' / '));
   if (r.review.periods.length) field('Model reference',filters.period(r).join(' · '));
   if (r.review.group) field('View group',r.review.group);
   if (r.review.note && r.review.note!==r.notes) field('Observation',r.review.note);
@@ -234,7 +254,7 @@ function init(data) {
       membership.get(id).push(set.name);
     }
   }
-  rows = (kosice?data.rows:data).sort((a,b)=>rank(a)-rank(b));
+  rows = (curated?data.rows:data).sort((a,b)=>rank(a)-rank(b));
   for (const r of rows) {
     for (const id of [r.id,...r.aliases || []]) byId.set(id,r);
     r.searchText=normalize([r.id,r.title,r.credit,r.source,r.notes,r.date,r.license,filters.collection(r),
@@ -244,8 +264,9 @@ function init(data) {
     for (const value of [...new Set(rows.flatMap(get))].sort((a,b)=>a.localeCompare(b,'en')))
       $(key).add(new Option(value,value));
   }
-  if (kosice) {
-    if (params.get('subject')==='cathedral') $('collection').value='Cathedral interior';
+  if (curated) {
+    if (district && params.has('village')) $('collection').value=params.get('village');
+    if (kosice && params.get('subject')==='cathedral') $('collection').value='Cathedral interior';
     if (viewSets.has(params.get('set'))) $('period').value=params.get('set');
     if (params.has('tag')) $('tag').value=params.get('tag');
   }

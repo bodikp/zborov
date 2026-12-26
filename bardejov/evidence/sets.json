@@ -1,0 +1,87 @@
+[
+  {
+    "name": "Gables and repeated rows",
+    "note": "Compare the shape of the end wall, loft openings and the space between gates. Count each village once when testing transfer.",
+    "ids": [
+      "BJ-FM-191734",
+      "BJ-WM-69392685",
+      "BJ-WM-170563186",
+      "BJ-WM-156947888",
+      "BJ-WM-41340948",
+      "BJ-PX-f6b15f51",
+      "BJ-PX-26f2819f",
+      "BJ-PX-6bd5eba2"
+    ]
+  },
+  {
+    "name": "Hips, wings and balconies",
+    "note": "Look for the break in the roof and the shadow of a projection. Reserve the faceted corner in Porúbka for a separate test.",
+    "ids": [
+      "BJ-FM-738007",
+      "BJ-WM-173517281",
+      "BJ-WM-41320717",
+      "BJ-WM-16868289",
+      "BJ-WM-172550219",
+      "BJ-WM-16868215",
+      "BJ-WM-16899637",
+      "BJ-WM-173517306",
+      "BJ-WM-172593841"
+    ]
+  },
+  {
+    "name": "Roof joints and wear",
+    "note": "Follow the seams into the hips, eaves and gutter. Use rust, sheltered patches and repair lines to test variation. A photograph cannot identify a proprietary product.",
+    "ids": [
+      "BJ-FM-205449",
+      "BJ-WM-172386325",
+      "BJ-WM-204493068",
+      "BJ-WM-170563186",
+      "BJ-WM-172642531",
+      "BJ-FM-522380",
+      "BJ-WM-41320710"
+    ]
+  },
+  {
+    "name": "Cladding and wall bases",
+    "note": "Compare board direction, painted and rough surfaces, splash damage and the way the base meets a slope. A visible finish may hide a different structural material.",
+    "ids": [
+      "BJ-FM-205449",
+      "BJ-WM-112712208",
+      "BJ-WM-16835654",
+      "BJ-FM-22266",
+      "BJ-WM-127595828",
+      "BJ-FM-583128",
+      "BJ-WM-173504456",
+      "BJ-WM-41320710"
+    ]
+  },
+  {
+    "name": "Gates, paths and ditches",
+    "note": "Trace a route from the road to the gate across the verge or ditch. Check for a kerb, culvert, landing and a change in paving.",
+    "ids": [
+      "BJ-FM-582997",
+      "BJ-FM-738364",
+      "BJ-WM-173454511",
+      "BJ-WM-69392685",
+      "BJ-FM-585544",
+      "BJ-FM-585721",
+      "BJ-FM-205294",
+      "BJ-FM-183665",
+      "BJ-FM-737332",
+      "BJ-WM-192932603"
+    ]
+  },
+  {
+    "name": "Street context",
+    "note": "Compare open grass edges, clipped hedges, utility lines and setbacks at different scales. These are observations of particular places and years.",
+    "ids": [
+      "BJ-WM-16840393",
+      "BJ-WM-170506370",
+      "BJ-WM-69419688",
+      "BJ-FM-738487",
+      "BJ-FM-747239",
+      "BJ-WM-173454509",
+      "BJ-PX-32ea9d3d"
+    ]
+  }
+]

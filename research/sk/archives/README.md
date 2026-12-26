@@ -38,3 +38,9 @@ Pozrite si aj spomienku na Vianoce a archív časopisu Zborovčan v časti [Býv
 | AR-108 | článok | — | [Kontakty na obec Zborov](https://www.zborov.sk/sk/kontakty/) | zborov.sk |
 | AR-109 | článok | — | [Školská kronika](https://spojenaskolazborov.edupage.org/a/skolsky-kronikar) | spojenaskolazborov.edupage.org |
 | AR-110 | článok | — | [História hasičského zboru](https://www.dhzzborov.sk/historia/) | dhzzborov.sk |
+
+## Okres Bardejov
+
+| ID | Typ | Dátum | Zdroj | Autorstvo a poznámky |
+| --- | --- | --- | --- | --- |
+| AR-BJ01 | údaje | 2021 | [SODB · domy](https://www.scitanie.sk/domy/zakladne-vysledky/pocet-domov/OK/SK0411/OB) · [02 typ domu](https://www.scitanie.sk/themes/web-sodb/assets/public/disem/data/Z02_02_OK_SK0411_OB.json) · [03 obdobie výstavby](https://www.scitanie.sk/themes/web-sodb/assets/public/disem/data/Z02_03_OK_SK0411_OB.json) · [06 nosná konštrukcia](https://www.scitanie.sk/themes/web-sodb/assets/public/disem/data/Z02_06_OK_SK0411_OB.json) · [11 posledná obnova](https://www.scitanie.sk/themes/web-sodb/assets/public/disem/data/Z02_11_OK_SK0411_OB.json) | Štatistický úrad SR, Sčítanie obyvateľov, domov a bytov. Súhrny podľa obcí okresu SK0411. Obdobie výstavby a materiál nosnej konštrukcie opisujú domy sčítané v roku 2021. Nedokladajú povrch fasády ani údaje o konkrétnej parcele. |
