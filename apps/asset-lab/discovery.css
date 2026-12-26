@@ -4,6 +4,7 @@
 @font-face{font-family:News;src:url(vendor/newsreader-latin-wght-normal.woff2);font-weight:200 800}
 :root{--ink:#183c31;--mute:#596d60;--rust:#99452c;--rule:#d7dbd1;--wash:#e6eee3;--paper:#faf9f3;--white:#fffef9;color:var(--ink);background:var(--paper);font:16px/1.52 DM,sans-serif}
 *{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}a{color:inherit;text-underline-offset:.22em}a:hover{color:var(--rust)}
+a[target="_blank"]::after{content:"→";display:inline-block;transform:rotate(-45deg);margin-left:.28em;text-decoration:none}
 button,input,select,summary{font:inherit;color:inherit;cursor:pointer}button,input,select,.download summary,.action{padding:.64em .92em;border:1px solid #bec8bd;background:var(--white);border-radius:8px;font-weight:550;font-size:.89rem}
 input{cursor:text}button:hover,.download summary:hover,.tag:hover{background:var(--wash)}:focus-visible{outline:3px solid #c9704c;outline-offset:2px}
 .wrap{width:min(1320px,92%);margin:auto}header{background:var(--white);border-bottom:1px solid var(--rule)}

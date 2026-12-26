@@ -4,7 +4,8 @@ const fold=v=>String(v).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
 const unique=a=>[...new Set(a)];
 const fmt=n=>n.toLocaleString('en-US');
 const page=$('page'), dialog=$('details');
-const link=(name,url)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)} ↗</a>`;
+const count=(n,singular)=>fmt(n)+' '+singular+(n===1?'':'s');
+const link=(name,url)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a>`;
 const options=(id,title,items)=>`<select aria-label="${title}" id="${id}"><option value="">${title}</option>${items.map(item=>`<option value="${esc(item)}">${esc(item)}</option>`).join('')}</select>`;
 const controls=(placeholder,fields)=>`<div class="tools"><input id="query" aria-label="Search" placeholder="${placeholder}" type="search">${fields}<button id="reset">Clear</button></div><div id="total" class="count" role="status"></div><div id="results"></div>`;
 const osm=id=>'https://www.openstreetmap.org/way/'+id;
@@ -34,8 +35,8 @@ function camera(v){
 function explain(c){
   return `<div class="tiny">${c.section} / ${esc(c.family)}</div><h2>${esc(c.label)}</h2>
     <p>${c.uses.map(k=>esc(data.uses[k])).join(' · ')}</p>
-    <p>${c.side} side views · ${c.road} road views · ${c.examples.length} total references</p>
-    ${c.finish?`<p><a href="materials.html">Material library ↗</a> · ${esc(c.finish)}</p>`:''}
+    <p>${count(c.side,'side view')} · ${count(c.road,'road view')} · ${count(c.examples.length,'total reference')}</p>
+    ${c.finish?`<p><a href="materials.html">Material library</a> · ${esc(c.finish)}</p>`:''}
     ${c.try.length?'<p>Recipes to compare visually</p>'+tags(c.try):''}
     ${c.status==='Comparison only'?'<p>This study has no tagged local example yet.</p>':''}
     ${c.examples.length?c.examples.map(id=>card(byExample[id])).join(''):'<p>Search target only. Find a dated example before including it in the kit.</p>'}`;
@@ -65,10 +66,10 @@ function classGroups(rows){
     const line=c=>{
       const pic=c.examples.map(k=>byExample[k].image).find(Boolean);
       const icon=pic?`<img src="${esc(pic)}" alt="" loading="lazy">`:`<span class="symbol">${c.side||'·'}</span>`;
-      return `<a class="line" href="#classes/${c.id}">${icon}<span><b>${esc(c.label)}</b><small>${c.finish?'Recipe · '+c.id:c.try.length?'Compare '+c.try.length+' recipes':esc(c.id)}</small></span>
+      return `<a class="line" href="#classes/${c.id}">${icon}<span><b>${esc(c.label)}</b><small>${c.finish?'Recipe · '+c.id:c.try.length?'Compare '+count(c.try.length,'recipe'):esc(c.id)}</small></span>
         <small class="${c.local?'':'missing'}">${c.status}</small><span>${c.side} side</span><span>${c.examples.length} total</span><span>→</span></a>`;
     };
-    return `<details class="group" ${!i||groups.size<=5?'open':''}><summary><span>${esc(name)}</span><small>${items.length} variants · ${items.filter(c=>c.local).length} local</small></summary>${items.map(line).join('')}</details>`;
+    return `<details class="group" ${!i||groups.size<=5?'open':''}><summary><span>${esc(name)}</span><small>${count(items.length,'variant')} · ${items.filter(c=>c.local).length} local</small></summary>${items.map(line).join('')}</details>`;
   }).join('');
 }
 
@@ -102,11 +103,11 @@ function feature(rows){
   focusId=e.id;
   const v=byView[e.id], i=rows.indexOf(e);
   box.innerHTML=`<div class="map"><div class="maparea">${mapGraphic(rows,e)}</div>
-    <div class="mapkey"><span>${rows.length} camera${rows.length===1?'':'s'} · ${unique(rows.map(r=>r.street)).length} streets</span>${link('© OpenStreetMap contributors','https://www.openstreetmap.org/copyright')}</div></div>
+    <div class="mapkey"><span>${count(rows.length,'camera')} · ${count(unique(rows.map(r=>r.street)).length,'street')}</span>${link('© OpenStreetMap contributors','https://www.openstreetmap.org/copyright')}</div></div>
     <div id="feature"><div class="row"><div class="tiny">${e.id} &nbsp; / &nbsp; ${e.role||e.kind}</div><small>${i+1} of ${rows.length}</small></div>
     <h2>${esc(e.label)}</h2><small>${esc(e.date)} · ${esc(e.credit)} ${v?' · '+camera(v):''}</small>
     <p>${esc(e.description)}</p>${e.goal?`<p class="check"><b>Reconstruction check</b>${esc(e.goal)}</p>`:''}
-    <div class="actions"><a class="action" href="${esc(e.links[0].url)}" target="_blank" rel="noopener noreferrer">${e.links[0].label} ↗</a>
+    <div class="actions"><a class="action" href="${esc(e.links[0].url)}" target="_blank" rel="noopener noreferrer">${e.links[0].label}</a>
     <a class="tag" href="#examples/${e.id}">${e.tags.length} features</a>
     <button id="prev" aria-label="Previous camera">←</button><button id="next" aria-label="Next camera">→</button></div></div>`;
   const pick=id=>{focusId=id;feature(rows);};
@@ -180,21 +181,21 @@ function render(){
         (f.kind===road||!f.role||e.role===f.role)&&(!f.family||e.tags.some(k=>byClass[k].family===f.family))&&
         matches(e.id,e.label,e.description,e.date,e.goal,e.kind,e.credit,e.tags.map(k=>byClass[k].label)));
       if(current==='views')feature(rows);
-      unit=current==='views'?'views':'references';
+      unit=current==='views'?'view':'reference';
     }
     if(current==='classes'){
       rows=classes.filter(c=>(!f.section||c.section===f.section)&&(!f.status||f.status===c.status)&&
         (!f.use||c.uses.some(k=>uses[k]===f.use))&&matches(c.label,c.family,c.id,c.uses.map(k=>uses[k])));
-      unit='variants';
+      unit='variant';
     }
     if(current==='buildings'){
       rows=buildings.filter(b=>(!f.street||f.street===(b.street||'No street'))&&(!f.shape||f.shape===b.group)&&
         (!f.scope||({'Camera target':b.targets.length,'Address note':b.notes.length,'No camera target':!b.targets.length,'Geometry review':b.match==='Review'})[f.scope])&&
         matches(b.id,b.street,b.number,b.tone,b.tag,b.notes,b.targets));
-      unit='footprints';
+      unit='footprint';
     }
     const groups=current==='classes';
-    $('total').innerHTML=`<strong>${fmt(rows.length)} ${unit}</strong><span class="muted">${groups?'Open a class to see variants':current==='views'?'Camera targets can include neighbours':`Showing ${Math.min(rows.length,limit)}`}</span>`;
+    $('total').innerHTML=`<strong>${count(rows.length,unit)}</strong><span class="muted">${groups?'Open a class to see variants':current==='views'?'Camera targets can include neighbours':`Showing ${Math.min(rows.length,limit)}`}</span>`;
     $('results').innerHTML=!rows.length?'<p>No matches. Try clearing a filter.</p>':groups?classGroups(rows):
       `<div class="grid">${rows.slice(0,limit).map(e=>current==='buildings'?footprint(e):card(e)).join('')}</div>
       ${rows.length>limit?'<p class="count"><button id="more">Show more</button></p>':''}`;
