@@ -55,6 +55,7 @@ def material(g):
     bs=tree.nodes.get('Principled BSDF')
     bs.inputs['Metallic'].default_value=g['metalness']
     bs.inputs['Roughness'].default_value=g['roughness']
+    bs.inputs['Alpha'].default_value=g.get('opacity',1)
     paint=node('ShaderNodeVertexColor')
     paint.layer_name='Tint'
     color=paint.outputs[0]

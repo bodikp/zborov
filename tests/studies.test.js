@@ -9,6 +9,7 @@ import {buildHouse} from '../assets/architecture/house.js';
 import {resolveHouse,chooseFamily} from '../assets/architecture/resolve.js';
 import {frame} from '../assets/architecture/components.js';
 import {frontage} from '../assets/scenes/exterior.js';
+import {familyViews} from '../assets/scenes/house-row.js';
 import {studies,assemble} from '../assets/scenes/survey.js';
 import {dimensions,snpViews} from '../assets/scenes/snp.js';
 import {finishMaps} from '../assets/materials/architecture.js';
@@ -19,10 +20,10 @@ test('each G22 requirement has a view and photo comparison, keeping the extra gr
   assert.equal(plan.checks.length,12);
   assert.equal(plan.views.length,3);
   assert.equal(houses.length,5);
-  assert.deepEqual(Object.keys(studies).sort(),[...plan.items,...plan.views].map(v=>v.id).sort());
+  assert.deepEqual(Object.keys(studies).filter(k=>k==='end'||!Object.hasOwn(familyViews,k)).sort(),[...plan.items,...plan.views].map(v=>v.id).sort());
   for(const v of [...plan.items,...plan.views])assert.ok(v.seen&&v.limits);
   for(const {parts,sources} of houses)
-    assert.deepEqual(sources,plan.items.find(v=>v.id===parts.study).exampleIds);
+    assert.deepEqual(sources.filter(id=>!id.startsWith('BJ-')),plan.items.find(v=>v.id===parts.study).exampleIds);
   for(const {id,photo,url} of plan.views){
     assert.equal(studies[id].site,'snp');
     assert.equal(plan.examples[photo].group,'snp-yard');

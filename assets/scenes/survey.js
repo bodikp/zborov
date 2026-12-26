@@ -1,3 +1,4 @@
+import {familyViews,houseRow} from './house-row.js';
 import {snpViews,snp} from './snp.js';
 import * as T from 'three';
 import {construction} from '../architecture/batch.js';
@@ -11,7 +12,7 @@ import {bridge,frontage,planting,shelter,turf,utility} from './exterior.js';
 const shot=(site,eye,target,fov=42)=>({site,eye,target,fov});
 export const studies={
   ...snpViews,
-  end:shot('end',[6,2.3,21],[0,3,5.6],39),
+  ...familyViews,
   eaves:shot('eaves',[-12,2.1,13],[-1,1.85,3.7],40),
   hip:shot('hip',[10,2.32,20],[.45,2.5,4],36),
   projection:shot('projection',[6,3.1,21],[0,3.3,4],41),
@@ -107,6 +108,11 @@ function garden(t,site,settings){
     contextHouse(t.at(s*(w/2+10.21),0,-.46),9,8,3.61,0xe7d7b7,'clay',0x995141);
     planting(t.at(s*(w/2+3.34),0,z+.64,turn),'side'+s,'screen',{scale:1.29});
   }
+  if(site==='end'){
+    planting(t.at(-2.2,0,gateZ-.95),'bank','hedge',{scale:1.26});
+    planting(t.at(-3.45,0,gateZ-1.66),'corner','screen',{scale:1.32});
+    turf(t.at(0,-.005,gateZ+.93),w,1.82,{surface:false,blades:4100,height:.072});
+  }
   if(site==='hip'){
     planting(t.at(-2.4,0,gateZ-.72),'street','hedge',{stem:.92,scale:1.22});
     planting(t.at(.1,0,gateZ-.73),'flowers','bank');
@@ -121,17 +127,20 @@ export function assemble(site,library,settings={}){
   let info;
   if(site==='bridge')bridge(t);
   else {
-    turf(t.at(0,-.012,0),58,42,{blades:0});
+    turf(t.at(0,-.012,0),site==='row'?98:58,42,{blades:0});
     t.box('bank',0x76833e,0,-.23,0,190,.36,135);
-    if(site==='snp')info=snp(t,tree,contextHouse);
+    if(site==='row')info=houseRow(t,tree);
+    else if(site==='snp')info=snp(t,tree,contextHouse);
     else if(site==='street'){
       road(t,true);
       for(let i=-2;i<=2;i++)contextHouse(t.at(i*13,0,-14),9,8,3.6,0xe7d7b7);
     }else info=garden(t,site,settings);
   }
-  if(site!=='snp')tree('hornbeam',0,-8,-7,8);
-  tree('lime',1,9,-10,10.5);
-  tree('apple',2,-13,-6.76,4.8);
+  if(site!=='row'){
+    if(site!=='snp')tree('hornbeam',0,-8,-7,8);
+    tree('lime',1,site==='end'?5:9,site==='end'?-15:-10,10.5);
+    tree('apple',2,-13,-6.76,4.8);
+  }
   batch.finish(group,library,{label:'Study'});
   const glass=group.children.find(o=>o.name.endsWith(' · glass'));
   if(glass){glass.material.roughness=.13;glass.material.metalness=.22}

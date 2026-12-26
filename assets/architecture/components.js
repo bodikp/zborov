@@ -1,3 +1,4 @@
+import {sample} from './resolve.js';
 import {toolsFor} from './batch.js';
 import {Vector3} from 'three';
 
@@ -71,7 +72,32 @@ function opening(t,o){
     }
     return;
   }
-  t.pane('glass',o.glass??0x35434a,0,0,-depth,w,h,.46);
+  if(o.detail){
+    const seed=sample(o.seed,'sash/'+o.x+'/'+o.y);
+    // Recess a dark lining behind the clear pane. Short waves in the side
+    // curtains remain visible from the street and in a grazing view.
+    t.box('plain',seed<.17?0x49494b:0x232730,0,0,-depth-.226,w+.01,h+.01,.025);
+    for(const sign of [-1,1]){
+      t.box('plain',0x4c4840,sign*x,0,-depth-.11,.012,h,.23);
+      t.box('plain',0x4c4840,0,sign*y,-depth-.11,w,.012,.23);
+      if(seed<.17)continue;
+      const width=w*(.12+.26*seed),n=Math.ceil(width/.018);
+      const at=i=>[sign*(x-i*width/n),-depth-.123+.024*Math.cos(i*1.21)];
+      for(let i=0;i<n;i++){
+        const [l,a]=at(i),[r,b]=at(i+1);
+        t.quad('plain',seed>.63?0xc8bda7:0x979590,[l,-y,a],[r,-y,b],[r,y,b],[l,y,a],.75);
+      }
+    }
+    t.pane('glazing',0x78919e,0,0,-depth,w,h);
+    for(const k of [-1,1]){
+      t.box('plain',0x282a27,k*(x-.06),0,-depth+.012,.013,h-.1,.016);
+      t.box('plain',0x282a27,0,k*(y-.06),-depth+.012,w-.1,.013,.016);
+      t.box(m,c,k*(x-.081),0,-depth+.032,.034,h-.12,.041);
+      t.box(m,c,0,k*(y-.081),-depth+.032,w-.12,.034,.041);
+    }
+    if(o.transom&&frame!=='six-light')t.box(m,c,0,h*.19,-depth+.04,w-.12,.063,.056);
+    t.box('enamel',0x695c50,0,-y-.087,.125,w+.232,.023,.012);
+  }else t.pane('glass',o.glass??0x35434a,0,0,-depth,w,h,.46);
   const split=o.divisions??(frame==='six-light'?[.5]:w>1?[.48]:[]);
   for(const part of split)t.box(m,c,w*part-x,0,-depth+.026,.056,h,.055);
   if(frame==='six-light')for(const sign of [-1,1])t.box(m,c,0,sign*h/6,-depth+.03,w,.041,.05);
@@ -85,14 +111,44 @@ function opening(t,o){
 export function facade(t,length,bottom,top,holes=[],style={}){
   const {wall='render',color=0xf2e6cb,base=.32,skirt='courses',foot=0x957868}=style;
   const bands=[bottom,top,base,...holes.flatMap(o=>[o.y-o.h/2,o.y+o.h/2])];
+  if(style.detail&&base>bottom)bands.push(base+.075,base+.29);
   const levels=[...new Set(bands.filter(y=>y>=bottom&&y<=top))].sort((a,b)=>a-b);
   const sorted=[...holes].sort((a,b)=>a.x-b.x);
+  const condition=style.detail ? .68+1.08*sample(style.seed,'exposure') : 1;
   for(let j=1;j<levels.length;j++){
     const lo=levels[j-1],hi=levels[j],mid=(lo+hi)/2;
     let start=-length/2;
     function fill(x){
       if(x<start-.001)throw RangeError('Overlapping openings or insufficient wall length');
-      if(x-start>.0001)t.pane(mid<base?skirt:wall,mid<base?foot:color,(start+x)/2,mid,0,x-start,hi-lo,.96);
+      if(x-start<=.0001)return;
+      const material=mid<base?skirt:wall,tint=mid<base?foot:color;
+      if(!style.detail||wall==='upright'){
+        t.pane(material,tint,(start+x)/2,mid,0,x-start,hi-lo,.96);
+        return;
+      }
+      // Continuous exposure across adjacent bands. Concentrate splash at
+      // grade and under drips. Never stamp the same stain on every window.
+      const exposure=(u,y)=>{
+        const wear=.5+.25*sin(u*2.7+sin(y*3))+.25*cos(u*7.17-y);
+        // Clamp the below-grade apron at the grade value. Negative
+        // pigment would wrap when converted to unsigned vertex colours.
+        const splash=y<base&&base>0 ? .29*max(0,1-max(0,y)/base) : .19*max(0,1-(y-base)/.28);
+        let loss=0;
+        for(const o of sorted){
+          const drop=o.y-o.h/2-y;
+          if(drop<0||drop>1)continue;
+          const dx=Math.abs(Math.abs(u-o.x)-o.w/2-.08);
+          loss=max(loss,max(0,1-dx/.24)*(1-drop)*.18);
+        }
+        return max(.36,1-(.04+condition*(splash+loss))*(.38+wear));
+      };
+      let a=start;
+      for(let i=Math.floor(start/.18)+1;a<x-.0001;i++){
+        const b=min(i*.18,x);
+        t.pane(material,tint,(a+b)/2,mid,0,b-a,hi-lo,
+          [exposure(a,lo),exposure(b,lo),exposure(b,hi),exposure(a,hi)]);
+        a=b;
+      }
     }
     for(const o of sorted)if(Math.abs(mid-o.y)<o.h/2){
       fill(o.x-o.w/2);start=o.x+o.w/2;
@@ -106,15 +162,35 @@ export function facade(t,length,bottom,top,holes=[],style={}){
 }
 
 export function downpipe(t,x,eave,over=.39,color=0x847c73){
-  const points=[[x,eave-.055,over],[x,eave-.21,over],[x,eave-.39,.095],[x,.22,.095],[x,.13,.23]];
-  for(let i=1;i<points.length;i++)t.pipe('enamel',color,points[i-1],points[i],.055,10);
-  for(const y of [.38,eave-.55])t.pipe('enamel',color,[x,y,.095],[x,y+.05,.095],.066);
+  // Miter adjacent runs in their common bisector plane. A closed cylinder
+  // at each end would leave exposed caps and a wedge through every bend.
+  const path=[[eave-.055,over],[eave-.22,over],[eave-.41,.095],[.24,.095],[.13,.23]];
+  const directions=path.slice(1).map(([y,z],i)=>Math.atan2(z-path[i][1],path[i][0]-y));
+  const n=24,r=.052;
+  const rings=path.map(([y,z],i)=>{
+    const a=directions[max(0,i-1)],b=directions[min(i,directions.length-1)];
+    const angle=(a+b)/2,scale=1/cos((b-a)/2);
+    return sequence(n,k=>{
+      const phi=k*2*PI/n,d=r*sin(phi)*scale;
+      return [x+r*cos(phi),y+d*sin(angle),z+d*cos(angle)];
+    });
+  });
+  for(let i=1;i<rings.length;i++)for(let j=0;j<n;j++){
+    const k=(j+1)%n,a=rings[i-1],b=rings[i];
+    t.quad('enamel',color,a[j],a[k],b[k],b[j]);
+  }
+  for(const y of [eave-.195,eave-.453])
+    t.pipe('enamel',color,[x,y-.024,y>eave-.3?over:.095],[x,y,y>eave-.3?over:.095],.057,n);
+  for(const y of [.38,eave-.55]){
+    t.pipe('enamel',color,[x,y,.095],[x,y+.05,.095],.066);
+    t.box('enamel',color,x,y+.023,.032,.024,.027,.08);
+  }
 }
 
 // X follows the ridge. Either side can have a different eave. A clipped
 // gable starts the hip partway up the roof. A full hip starts at the gutter.
 export function roof(t,{length,depth,front,rear=front,peak,ridge=0,clip=0,over=.36,
-  cover='clay',tone=0x834f38,fascia=0x564337,gutter=0x777572,ends=true,trimEnds=over}){
+  folds=false,cover='clay',tone=0x834f38,fascia=0x564337,gutter=0x777572,ends=true,trimEnds=over}){
   const X=length/2+trimEnds,Z=depth/2+over;
   const run=min(X*.95,Z)*clip;
   const hi=X-run;
@@ -123,8 +199,52 @@ export function roof(t,{length,depth,front,rear=front,peak,ridge=0,clip=0,over=.
     const h=sign===1?front:rear,z=ridge*sign;
     const cut=Z+(z-Z)*(1-clip),yc=peak-clip*(peak-h);
     const a=[-X,h,Z],b=[X,h,Z],c=[X,yc,cut],d=[-X,yc,cut],l=[-hi,peak,z],r=[hi,peak,z];
-    if(clip<1)side.quad(cover,tone,a,b,c,d);
-    if(clip>0)side.quad(cover,tone,d,c,r,l);
+    if(folds){
+      // The standing finish repeats every 600 mm along the eave. Phase
+      // from the batch's world projection so a translated plot stays aligned.
+      const [ox,,oz]=side.point(0,0,0),[ux,,uz]=side.point(1,0,0);
+      const offset=ox*(ux-ox)+oz*(uz-oz);
+      const fraction=x=>run>0?1-clip*max(0,(Math.abs(x)-hi)/run):1;
+      const pos=(x,f)=>[x,h+f*(peak-h),Z+f*(z-Z)];
+      const cuts=[-X,X];
+      if(clip>0)cuts.push(-hi,hi);
+      for(let x=Math.ceil((offset-X)/.6)*.6-offset;x<X-.01;x+=.6){
+        const f=fraction(x);
+        if(f<.005||x<-X+.01)continue;
+        cuts.push(x);
+        const [u,y,v]=pos(x,f);
+        side.pipe('enamel',tone,[x,h+.008,Z],[u,y+.008,v],.012,4);
+      }
+      cuts.sort((a,b)=>a-b);
+      for(let i=1;i<cuts.length;i++){
+        const u=cuts[i-1],v=cuts[i];
+        if(v-u<1e-7)continue;
+        const pan=Math.floor((offset+(u+v)/2)/.6);
+        const value=.8+.26*sample(folds,'pan/'+sign+'/'+pan);
+        const points=[pos(u,0),pos(v,0),pos(v,fraction(v)),pos(u,fraction(u))];
+        // The outside corner at the foot of a full hip is a triangle.
+        if(fraction(u)<1e-6)points[3]=points[2];
+        if(fraction(v)<1e-6)points[2]=points[3];
+        side.quad(cover,tone,...points,[.91*value,.91*value,value,value]);
+      }
+    }else if(cover==='clay'&&clip===0){
+      // Lap courses on a plain gable. The same clay map supplies the
+      // surface. The edge of each course projects over the row below it.
+      const rows=Math.ceil(Math.hypot(peak-h,Z-z)/.15),columns=Math.ceil(2*X/.2);
+      const at=(i,j,lip=0)=>[-X+2*X*i/columns,h+(peak-h)*j/rows+lip,Z+(z-Z)*j/rows];
+      const origin=side.point(0,0,0).join('/');
+      for(let j=0;j<rows;j++)for(let i=0;i<columns;i++){
+        const value=.89+.09*sin(i*.27+sin(j*.47))+.06*sin(i*.14-j*.18)
+          +.26*(sample(origin,'course/'+sign+'/'+i+'/'+j)-.5);
+        const u=at(i,j,.019),v=at(i+1,j,.019);
+        side.quad(cover,tone,u,v,at(i+1,j+1),at(i,j+1),
+          [value,value,value*.83,value*.83]);
+        side.quad('plain',tone,at(i,j),at(i+1,j),v,u,[.51,.51,.73,.73]);
+      }
+    }else{
+      if(clip<1)side.quad(cover,tone,a,b,c,d);
+      if(clip>0)side.quad(cover,tone,d,c,r,l);
+    }
     if(clip>0){
       const back=sign===1?rear:front;
       const other=[X,peak-clip*(peak-back),-Z+(z+Z)*(1-clip)];
@@ -132,16 +252,33 @@ export function roof(t,{length,depth,front,rear=front,peak,ridge=0,clip=0,over=.
       side.pipe('enamel',tone,c,r,.052,6);
       side.pipe('enamel',tone,other,r,.052,6);
       side.box('boards',fascia,X-.025,yc-.068,z*clip,.055,.14,Z*clip*2);
+      if(trimEnds>0)side.box('joinery',fascia,X-trimEnds/2,yc-.137,z*clip,trimEnds,.026,Z*clip*2);
     }
     if(clip<1)for(const dx of [-X,X]){
       const up=[dx,yc,cut],low=[dx,h,Z];
       side.quad('boards',fascia,low,up,[dx,yc-.154,cut],[dx,h-.154,Z]);
       const offset=dx-Math.sign(dx)*trimEnds;
+      // Close the triangular return between level soffit and sloping verge.
+      const t0=dx+Math.sign(dx)*.003;
+      const end=Z-over;
+      side.polygon('boards',fascia,[[t0,h-.15,Z],[t0,h-.15,end],
+        [t0,h-.145+(yc-h)*over/(Z-cut),end]]);
       side.quad('joinery',fascia,[dx,h-.154,Z],[dx,yc-.154,cut],[offset,yc-.154,cut],[offset,h-.154,Z]);
     }
-    side.box('boards',fascia,0,h-.08,Z-.04,X*2,.156,.085);
-    side.box('joinery',0xa48a69,0,h-.135,Z-over*.55,X*2,.036,over+.045);
-    if(gutter)side.pipe('enamel',gutter,[-X,h-.089,Z+.019],[X,h-.089,Z+.019],.069,10);
+    side.box('boards',fascia,0,h-.08,Z-.04,X*2-.046,.156,.085);
+    side.box('joinery',0xa48a69,0,h-.135,Z-over*.55,X*2-.046,.036,over+.045);
+    if(gutter){
+      const channel=(x,r=.071)=>sequence(13,i=>[x,h-.065-r*sin(i*PI/12),Z+.062+r*cos(i*PI/12)]);
+      const left=channel(-X),right=channel(X);
+      for(let i=0;i<12;i++)side.quad('enamel',gutter,left[i],right[i],right[i+1],left[i+1]);
+      for(const i of [0,12])side.pipe('enamel',gutter,left[i],right[i],.008);
+      for(const s of [-1,1])side.polygon('enamel',gutter,channel(s*X,.073));
+      const count=Math.ceil(X*2/.84);
+      for(let j=0;j<count;j++){
+        const x=X*((2*j+1)/count-1),a=channel(x-.013,.076),b=channel(x+.013,.076);
+        for(let i=0;i<12;i++)side.quad('enamel',0x625f58,a[i],b[i],b[i+1],a[i+1]);
+      }
+    }
     if(ends&&clip<1)side.pipe('enamel',fascia,b,c,.034,6);
   }
   t.pipe('enamel',tone,[-hi,peak,ridge],[hi,peak,ridge],.083,8);

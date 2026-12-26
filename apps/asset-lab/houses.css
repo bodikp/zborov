@@ -39,6 +39,11 @@ aside,.adoption,.evidence,details{border-top:1px solid var(--ink);padding-top:18
 #reset{color:var(--warm);padding:0;text-decoration:underline;text-underline-offset:4px}
 label{margin:15px 0 6px;font-size:14px;font-weight:600}
 output{font-variant-numeric:tabular-nums;color:var(--warm)}
+#district{padding:6px 0;font-size:14px}
+#district label{margin-top:8px}
+#variations:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(114px,1fr));gap:0 10px}
+#variations div{min-width:0}
+#variations select{font-size:14px;padding:0 4px}
 input{width:100%;margin:7px 0;accent-color:var(--ink)}
 .adoption,details{margin-top:26px}
 .adoption h2{margin-top:10px}

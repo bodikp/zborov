@@ -21,12 +21,21 @@ export function resolveHouse({template,width,depth},{id='study',year,changes=[],
     if(!p.study)return false;
     if(key==='pitch')return Number.isFinite(v)&&v>=.4&&v<=1.1;
     if(key==='clip')return p.study==='end'&&Number.isFinite(v)&&v>=0&&v<=.45;
-    if(key==='loft')return p.study==='end'&&['blank','bare','window','vents','rail'].includes(v);
+    if(key==='loft')return p.study==='end'&&['blank','bare','window','vents','rail','twin'].includes(v);
+    if(key==='wall')return ['render','roughcast','skim'].includes(v);
+    if(p.study==='end'){
+      if(key==='bays')return [1,2,3].includes(v);
+      if(key==='levels')return [1,2].includes(v);
+      if(key==='base')return Number.isFinite(v)&&v>=.25&&v<=.9;
+      if(key==='spacing')return ['regular','close'].includes(v);
+      if(key==='transom')return typeof v==='boolean';
+      if(key==='loftFinish')return ['wall','boards','contrast'].includes(v);
+    }
     if(key==='cap')return p.study==='projection'&&['hip','gable'].includes(v);
     if(key==='offset')return p.study==='projection'&&Number.isFinite(v)&&Math.abs(v)<=.11;
     if(key==='wing')return p.study==='projection'&&Number.isFinite(v)&&v>=.4&&v<=3;
     if(key==='dormers')return ['projection','eaves'].includes(p.study)&&[0,2].includes(v);
-    if(key==='bays')return ['end','hip'].includes(p.study)&&[2,3].includes(v);
+    if(key==='bays')return p.study==='hip'&&[2,3].includes(v);
     if(key==='garage')return p.study==='upper'&&typeof v==='boolean';
     if(key==='blinds')return p.study==='hip'&&typeof v==='boolean';
     if(key==='join')return p.study==='eaves'&&typeof v==='boolean';

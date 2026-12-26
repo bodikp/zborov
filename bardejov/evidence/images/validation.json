@@ -1,0 +1,378 @@
+[
+  {
+    "id": "BJ-FM-142275",
+    "village": "Livov",
+    "title": "Livov · Narrow end beside the tower",
+    "use": "Form",
+    "notes": "Middle house. One lower opening and one loft light under a clipped roof. The separate decorated front at right does not belong to this house.",
+    "tags": [
+      "gable",
+      "clipped gable",
+      "roof",
+      "window",
+      "metal"
+    ],
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.251617/21.088207&layers=X~I&show=gallery-viewer/142275",
+    "date": "2012-10-21",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/142275/image?width=300",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/142275/image",
+    "location": {
+      "lat": 49.251617,
+      "lon": 21.088207,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/142275"
+      },
+      {
+        "label": "Review size",
+        "url": "https://backend.freemap.sk/gallery/pictures/142275/image?width=1200"
+      }
+    ]
+  },
+  {
+    "id": "BJ-FM-142276",
+    "village": "Livov",
+    "title": "Livov · Projecting skirt under the dark loft",
+    "use": "Form",
+    "notes": "At right. A small roof projects at the bottom of the dark gable over a close pair. Distinguish this from clipping the apex. Fence masks the foot.",
+    "tags": [
+      "gable",
+      "cladding",
+      "window",
+      "render",
+      "gate"
+    ],
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.252289/21.08884&layers=X~I&show=gallery-viewer/142276",
+    "date": "2012-10-21",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/142276/image?width=300",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/142276/image",
+    "location": {
+      "lat": 49.252289,
+      "lon": 21.08884,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/142276"
+      },
+      {
+        "label": "Review size",
+        "url": "https://backend.freemap.sk/gallery/pictures/142276/image?width=1200"
+      }
+    ]
+  },
+  {
+    "id": "BJ-FM-142271",
+    "village": "Livov",
+    "title": "Livov · Planked gable and paired vents",
+    "use": "Detail",
+    "notes": "Upright boards and two small vents above a projecting skirt, horizontal courses below it. Side hidden. The same walk as the neighbouring views.",
+    "tags": [
+      "cladding",
+      "gable",
+      "window",
+      "eaves"
+    ],
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.249519/21.088009&layers=X~I&show=gallery-viewer/142271",
+    "date": "2012-10-21",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/142271/image?width=300",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/142271/image",
+    "location": {
+      "lat": 49.249519,
+      "lon": 21.088009,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/142271"
+      },
+      {
+        "label": "Review size",
+        "url": "https://backend.freemap.sk/gallery/pictures/142271/image?width=1200"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-41321860",
+    "village": "Sveržov",
+    "title": "Sveržov · Short hip behind a pole",
+    "use": "Form",
+    "notes": "On the right. A single upright light under a clipped metal roof. Pole and planting hide the lower front. Only judge the top.",
+    "tags": [
+      "gable",
+      "clipped gable",
+      "window",
+      "roof",
+      "metal"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sverzov15Slovakia5.JPG",
+    "date": "2015-07-01",
+    "credit": "Jozef Kotulič",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Sverzov15Slovakia5.JPG/330px-Sverzov15Slovakia5.JPG",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Sverzov15Slovakia5.JPG",
+    "references": [
+      {
+        "label": "Commons file 41321860",
+        "url": "https://commons.wikimedia.org/?curid=41321860"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Sverzov15Slovakia5.JPG/960px-Sverzov15Slovakia5.JPG"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-41321857",
+    "village": "Sveržov",
+    "title": "Sveržov · Two rows under a red gable",
+    "use": "Form",
+    "notes": "Right edge. Two tiers of paired windows below one loft light and a pointed tip. Grass hides the base. The striped gable farther left is separate.",
+    "tags": [
+      "gable",
+      "upper floor",
+      "window",
+      "roof"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sverzov15Slovakia1.JPG",
+    "date": "2015-07-01",
+    "credit": "Jozef Kotulič",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Sverzov15Slovakia1.JPG/330px-Sverzov15Slovakia1.JPG",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Sverzov15Slovakia1.JPG",
+    "references": [
+      {
+        "label": "Commons file 41321857",
+        "url": "https://commons.wikimedia.org/?curid=41321857"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Sverzov15Slovakia1.JPG/960px-Sverzov15Slovakia1.JPG"
+      }
+    ]
+  },
+  {
+    "id": "BJ-FM-56590",
+    "village": "Sveržov",
+    "title": "Sveržov · Long ridge across a field",
+    "use": "Form",
+    "notes": "At right above the maize. Plain pointed gable with one light. Three stacks along the ridge. Do not infer the number of dwellings or hidden entrances.",
+    "tags": [
+      "gable",
+      "roof",
+      "window"
+    ],
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.340351/21.159437&layers=X~I&show=gallery-viewer/56590",
+    "date": "2016-07-31",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/56590/image?width=300",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/56590/image",
+    "location": {
+      "lat": 49.340351,
+      "lon": 21.159437,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/56590"
+      },
+      {
+        "label": "Review size",
+        "url": "https://backend.freemap.sk/gallery/pictures/56590/image?width=1200"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-41321871",
+    "village": "Sveržov",
+    "title": "Sveržov · Low roof over a recessed upper gallery",
+    "use": "Form",
+    "notes": "The nearer grey building has one low sloping roofline and a deep upper recess with a rail. A gable with a small guard would change the silhouette. Use is unresolved.",
+    "tags": [
+      "upper floor",
+      "balcony",
+      "rail",
+      "roof"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sverzov15Slovakia13.JPG",
+    "date": "2015-07-01",
+    "credit": "Jozef Kotulič",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Sverzov15Slovakia13.JPG/330px-Sverzov15Slovakia13.JPG",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Sverzov15Slovakia13.JPG",
+    "references": [
+      {
+        "label": "Commons file 41321871",
+        "url": "https://commons.wikimedia.org/?curid=41321871"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Sverzov15Slovakia13.JPG/960px-Sverzov15Slovakia13.JPG"
+      }
+    ]
+  },
+  {
+    "id": "BJ-WM-52669860",
+    "village": "Chmeľová",
+    "title": "Chmeľová · Civic entrance below a projecting roof",
+    "use": "Detail",
+    "notes": "Entrance with a small gable between two large doors. Public building. Exclude from dwelling shape tests.",
+    "tags": [
+      "roof",
+      "metal",
+      "render",
+      "window"
+    ],
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Obecn%C3%AD_%C3%BA%C5%99ad_Chme%C4%BEov%C3%A1_(okr._Bardejov).jpg",
+    "date": "2016-10-28",
+    "credit": "Raest",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Obecn%C3%AD_%C3%BA%C5%99ad_Chme%C4%BEov%C3%A1_%28okr._Bardejov%29.jpg/330px-Obecn%C3%AD_%C3%BA%C5%99ad_Chme%C4%BEov%C3%A1_%28okr._Bardejov%29.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Obecn%C3%AD_%C3%BA%C5%99ad_Chme%C4%BEov%C3%A1_%28okr._Bardejov%29.jpg",
+    "location": {
+      "lat": 49.399693,
+      "lon": 21.298175,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Commons file 52669860",
+        "url": "https://commons.wikimedia.org/?curid=52669860"
+      },
+      {
+        "label": "Review size",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Obecn%C3%AD_%C3%BA%C5%99ad_Chme%C4%BEov%C3%A1_%28okr._Bardejov%29.jpg/960px-Obecn%C3%AD_%C3%BA%C5%99ad_Chme%C4%BEov%C3%A1_%28okr._Bardejov%29.jpg"
+      }
+    ]
+  },
+  {
+    "id": "BJ-FM-399796",
+    "village": "Andrejová",
+    "title": "Andrejová · Roof profiles above the meadow",
+    "use": "Form",
+    "notes": "The nearest left end has one light under a pointed tip. Its long slope has a dormer. Grass obscures the lower front. The clipped white end behind it is separate.",
+    "tags": [
+      "gable",
+      "window",
+      "clipped gable",
+      "roof",
+      "dormer"
+    ],
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.338787/21.333227&layers=X~I&show=gallery-viewer/399796",
+    "date": "2022-05-21",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399796/image?width=300",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399796/image",
+    "location": {
+      "lat": 49.338787,
+      "lon": 21.333227,
+      "kind": "geotag",
+      "heading": 127.817
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399796"
+      },
+      {
+        "label": "Review size",
+        "url": "https://backend.freemap.sk/gallery/pictures/399796/image?width=1200"
+      }
+    ]
+  },
+  {
+    "id": "BJ-FM-199715",
+    "village": "Becherov",
+    "title": "Becherov · Long white block behind a low fence",
+    "use": "Form",
+    "notes": "Several small gabled dormers interrupt a hipped roof above two levels of divided windows. A long, much larger building. Use and internal divisions unverified. Exclude from the ordinary gable sample.",
+    "tags": [
+      "hip",
+      "metal",
+      "dormer",
+      "upper floor",
+      "window",
+      "fence"
+    ],
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.427776/21.317871&layers=X~I&show=gallery-viewer/199715",
+    "date": "2011-05-20",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/199715/image?width=300",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/199715/image",
+    "location": {
+      "lat": 49.427776,
+      "lon": 21.317871,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/199715"
+      },
+      {
+        "label": "Review size",
+        "url": "https://backend.freemap.sk/gallery/pictures/199715/image?width=1200"
+      }
+    ]
+  },
+  {
+    "id": "BJ-FM-743224",
+    "village": "Beloveža",
+    "title": "Beloveža · Wide door at a lane junction",
+    "use": "Setting",
+    "notes": "A pointed gable is visible on the yellow building at right. A single broad door fills the end. Compare verge and access only. No evidence that this is a house.",
+    "tags": [
+      "gable",
+      "verge",
+      "driveway",
+      "outbuilding"
+    ],
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.30009388888889/21.375025&layers=X~I&show=gallery-viewer/743224",
+    "date": "2026-06-24",
+    "credit": "M. F.",
+    "license": "CC BY-SA 4.0",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/743224/image?width=300",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/743224/image",
+    "location": {
+      "lat": 49.30009388888889,
+      "lon": 21.375025,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/743224"
+      },
+      {
+        "label": "Review size",
+        "url": "https://backend.freemap.sk/gallery/pictures/743224/image?width=1200"
+      }
+    ]
+  }
+]

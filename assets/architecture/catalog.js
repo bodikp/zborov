@@ -116,8 +116,9 @@ modern('equipment','Equipment bay',9,6,'gable','ribbed','HH-01 IN-09 SV-029',
 // explicit placements until their fit across independent streets is tested.
 const study=(id,name,width,depth,form,cover,refs,note,parts)=>modern('g24-'+id,name,
   width,depth,form,cover,refs,note,{...parts,study:id,wall:'render'});
-study('end','Street gable',8,13,'end','standing','PX-13 PX-14951de1 PX-df813eef PX-409a6944 MUN-6600 ZS-14',
-  'Clip the roof tip separately from the loft openings. A blank end can have a windowed flank.',{entry:'side',bays:2,clip:.32,loft:'window',pitch:.84});
+study('end','Street gable',8,13,'end','standing','PX-13 PX-14951de1 PX-df813eef PX-409a6944 MUN-6600 ZS-14 BJ-FM-191734 BJ-WM-69392685 BJ-WM-170563186 BJ-WM-170563189 BJ-WM-41340949 BJ-WM-41340950 BJ-WM-41320710 BJ-WM-172386325 BJ-WM-16868215 BJ-FM-738038',
+  'Kružlov and Lukov show repeated gables with different roof tips and loft windows. Try the boarded end, raised base and close window pair separately. The side entrance and dimensions are estimates.',
+  {entry:'side',bays:2,clip:.24,loft:'window',pitch:.93,loftFinish:'wall',spacing:'regular',transom:false});
 study('eaves','Low eaves row',14,7.5,'gable','standing','G7-03 G7-03-2 PX-05 PX-e2df5910 MUN-6349 ZS-09',
   'A narrow band of dark courses follows the footway. Glazing and changes of finish are independent of the continuous ridge.',{bays:4,base:.28,pitch:.57,join:true});
 study('hip','Garden hip',9,11,'hip','clay','G7-04 PX-747f2d9c PX-cb80e3ad MUN-6355',

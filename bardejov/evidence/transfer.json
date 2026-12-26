@@ -1,0 +1,117 @@
+{
+  "template": "g24-end",
+  "year": 2026,
+  "baseRevision": "e2bcaa8fe665fbf0cd6825813d6112dedea34294",
+  "candidateSignature": "f12932d4f8b34cf0dbfb969ea50527037c34d27909cde3194bb47ec3ddac8080",
+  "reserved": [
+    "Livov",
+    "Sveržov",
+    "Chmeľová",
+    "Andrejová",
+    "Becherov",
+    "Beloveža"
+  ],
+  "tests": [
+    {
+      "id": "BJ-FM-142275",
+      "outcome": "Parameter",
+      "values": {
+        "bays": 1
+      },
+      "observed": "Middle end, one lower opening below a single light and a clipped tip.",
+      "limit": "Do not infer the depth, exact opening width or decoration of the adjacent house."
+    },
+    {
+      "id": "BJ-FM-142276",
+      "outcome": "Component",
+      "values": {
+        "clip": 0,
+        "spacing": "close",
+        "loft": "blank",
+        "loftFinish": "boards"
+      },
+      "observed": "Dark gable above two close windows, with a separate small roof at its foot.",
+      "limit": "The projecting skirt and its gutter are missing. The nearby fence hides the base."
+    },
+    {
+      "id": "BJ-FM-142271",
+      "outcome": "Component",
+      "values": {
+        "clip": 0,
+        "loftFinish": "boards",
+        "loft": "vents",
+        "transom": true,
+        "spacing": "close"
+      },
+      "observed": "Two vents in a boarded gable with a projecting skirt and divided lower lights.",
+      "limit": "Horizontal lower timber and skirt are missing. The door and return are outside the frame."
+    },
+    {
+      "id": "BJ-WM-41321860",
+      "outcome": "Default",
+      "values": {},
+      "observed": "Only the clipped silhouette and single vertical loft opening on the right.",
+      "limit": "Covering colour excluded. The pole and trees obscure the lower front."
+    },
+    {
+      "id": "BJ-WM-41321857",
+      "outcome": "Parameter",
+      "values": {
+        "levels": 2,
+        "clip": 0
+      },
+      "observed": "Two rows of paired openings and a pointed end with one upper light.",
+      "limit": "The grass hides the base. Do not infer the plan or number of households."
+    },
+    {
+      "id": "BJ-FM-56590",
+      "outcome": "Component",
+      "values": {
+        "clip": 0
+      },
+      "observed": "One light under a plain gable with three stacks on a long ridge.",
+      "limit": "The builder has one optional stack. Field obscures the lower part. A divided plan remains possible."
+    },
+    {
+      "id": "BJ-WM-41321871",
+      "outcome": "Family",
+      "observed": "Low single sloping profile and deep upper gallery on the grey building.",
+      "limit": "Outside this gable family. Use is unknown. Seek a second independent example before adding a family."
+    },
+    {
+      "id": "BJ-WM-52669860",
+      "outcome": "Unknown",
+      "observed": "Civic entrance between two large doors.",
+      "limit": "Excluded from dwelling inference. No qualifying house in the reviewed Chmeľová frames."
+    },
+    {
+      "id": "BJ-FM-399796",
+      "outcome": "Component",
+      "values": {
+        "clip": 0
+      },
+      "observed": "Left end above grass, one light under a pointed tip with an apparent dormer on the long slope.",
+      "limit": "The roof matches in outline. The existing dormer cannot be enabled on this family. The junction, lower walls and use are unclear."
+    },
+    {
+      "id": "BJ-FM-199715",
+      "outcome": "Family",
+      "observed": "Long hipped block, two window tiers and several small dormers.",
+      "limit": "Different generator required. The scale and unknown use exclude a dwelling claim."
+    },
+    {
+      "id": "BJ-FM-743224",
+      "outcome": "Unknown",
+      "observed": "The yellow gable at right has a large door across its end.",
+      "limit": "Possible outbuilding. The gable alone cannot identify a dwelling."
+    }
+  ],
+  "followUp": {
+    "candidateSignature": "b857c256833fbcdab30df4d66b4ed69b35b95fbc86cc7029587b5190645d72a8",
+    "ids": [
+      "BJ-FM-399796",
+      "BJ-FM-199715",
+      "BJ-FM-743224"
+    ]
+  }
+}

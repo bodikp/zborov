@@ -154,12 +154,13 @@ const chooseStudy=(key,label)=>`<a class="openStudy" href="#build/${key}">${stud
 
 function showStudy(id,photo){
   const snp=current==='snp';
-  const {views,items}=buildList;
-  const list=snp?views:items;
+  const {views,items,family}=buildList;
+  const district=!snp&&family.some(v=>v.id===id);
+  const list=snp?views:district?family:items;
   const item=list.find(v=>v.id===id)||list[0],index=list.indexOf(item);
   const key=item.id,route=snp?'snp':'build';
   const pager=i=>`#${route}/${list[(index+list.length+i)%list.length].id}`;
-  const tags=snp?'G25 · One property, three views':'G24 · '+item.kind+' study';
+  const tags=snp?'G25 · One property, three views':district?'Bardejov district · Street gable':'G24 · '+item.kind+' study';
   const other=key==='roof'?'street':key==='joinery'?'porch':['walk','access','apron'].includes(key)?'yard':null;
   page.innerHTML=`<article class="study">
     <div class="picture">
@@ -169,9 +170,9 @@ function showStudy(id,photo){
       </div>
       <div class="viewBar">
         <button id="orbit">Explore in 3D</button><button id="homePose" hidden>Reset camera</button>
-        <small role="status" id="help">${snp?'Same house and courtyard in all three views':'Illustrative plot · 2026'}</small>
+        <small role="status" id="help">${snp?'Same house and courtyard in all three views':district?'Illustrative study · 2026':'Illustrative plot · 2026'}</small>
       </div>
-      ${snp?`<div class="poseList">${views.map(v=>`<a href="#snp/${v.id}" ${v.id===key?'aria-current="page"':''}>
+      ${snp||district?`<div class="poseList">${list.map(v=>`<a href="#${route}/${v.id}" ${v.id===key?'aria-current="page"':''}>
         ${studyImage(v.id,'')}${esc(v.name)}</a>`).join('')}</div>`:''}
     </div>
     <section class="caption">
@@ -185,7 +186,9 @@ function showStudy(id,photo){
         <div class="sourceLink">${link('Open original photo',item.url)}
           <a href="photos.html#${item.photo}">${item.photo} · photo record</a></div>`:
         `<p class="smallNote">${esc(item.inputs)}</p>
-        ${item.kind==='House'?`<a class="action" href="houses.html#g24-${key}">Adjust this template →</a>`:''}
+        ${item.kind==='House'?`<a class="action" href="houses.html#g24-${district?'end':key}">Adjust this template →</a>`:''}
+        ${district?`<div class="sourceLink"><a href="photos.html?town=bardejov&amp;set=Street+gable+%C2%B7+2026">Ten district references</a>
+          <a href="https://github.com/bodikp/zborov/blob/main/docs/templates/gable-house/review.md">Review and limits</a></div>`:''}
         ${other?`<a class="action" href="#snp/${other}">See it at SNP →</a>`:''}`}
       <a class="back" href="#build">← All 21 studies</a>
     </section></article>
@@ -237,17 +240,17 @@ async function renderBuildList(id){
       buildList=await response.json();
     }
     if(turn!==epoch)return;
-    const {counts,screened,groups,examples,items}=buildList;
+    const {counts,screened,groups,examples,items,family,familyExamples}=buildList;
     const useLink=(key,label)=>`<a href="photos.html?use=${key}">${fmt(counts[key]||0)} ${label}</a>`;
     const photo=id=>{
-      const r=examples[id];
+      const r=familyExamples[id]||examples[id];
       const preview=r.thumbnailUrl && /^(CC0 |CC BY(?:-SA)? |Public domain$)/.test(r.license);
       const credit=[r.credit,r.source!==r.credit&&r.source,r.date,r.license].filter(Boolean).join(' · ');
-      return `<a class="sample" href="photos.html#${esc(id)}">
+      return `<a class="sample" href="photos.html${familyExamples[id]?'?town=bardejov':''}#${esc(id)}">
         ${preview?`<img loading="lazy" referrerpolicy="no-referrer" src="${esc(r.thumbnailUrl)}" alt="${esc(r.title)}">`:''}
         <strong>${esc(id)} ↗</strong><span>${esc(r.note)}</span><small>${esc(credit)}</small></a>`;
     };
-    if(current==='snp'||items.some(item=>item.id===id)){
+    if(current==='snp'||items.some(item=>item.id===id)||family.some(item=>item.id===id)){
       showStudy(id,photo);
       return;
     }
@@ -266,7 +269,7 @@ async function renderBuildList(id){
       <h2>From photos to parts</h2>
       <p>${useLink('Form','house views')} fall into ${fmt(groups)} groups of related shots. ${useLink('Detail','detail views')}
         and ${useLink('Setting','landscape views')} help connect each house to the street.</p>
-      <p>These are local studies. The same house can appear several times and the main road is overrepresented. See the <a href="#snp">SNP house from three angles</a> to check how the parts fit together.</p>
+      <p>These are local studies. The same house can appear several times and the main road is overrepresented. See the <a href="#snp">SNP house from three angles</a> to check how the parts fit together. Compare <a href="#build/row">five street gables in Bardejov district</a> to see how one design varies.</p>
       <details><summary>How we screened ${fmt(screened)} records</summary>
         <p>We reviewed available thumbnails, photos and cited pages for features useful in the modern village.
         The model year is separate from the date of the photo. View groups collect related shots and can contain several buildings.</p>

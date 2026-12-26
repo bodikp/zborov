@@ -1,12 +1,52 @@
 # Bardejov district · houses and materials
 
-[Open the 51 selected views](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=bardejov) · [Coverage by municipality](coverage.csv) · [House workflow](../../docs/world-building.md#regional-houses-in-practice) · [Original Zborov survey](../../evidence/images/README.md)
+[Open the district photos](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=bardejov) · [Coverage by municipality](coverage.csv) · [House workflow](../../docs/world-building.md#regional-houses-in-practice) · [Original Zborov survey](../../evidence/images/README.md)
+
+## District survey · 26 December 2026
+
+[See the five houses](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build/row) · [Try the settings](https://zborov-lab.bodikp.chatgpt.site/houses.html#g24-end) · [Workflow](../../docs/templates/modelling.md) · [Independent review](../../docs/templates/gable-house/review.md)
+
+**379 selected photographs in 68 of 84 comparison villages** include 176 Form views across 52 villages, 163 Detail views and 40 Setting views. The sources are 199 Wikimedia Commons, 128 Freemap and 52 Panoramax. Of these, 189 have a camera location or geotag. No claim of a photographed house at that point follows. The date belongs to the photograph.
+
+The development set contains the [51 pilot records](images/streets.json) and [317 further records](images/district.json). That gives 368 photographs from 62 villages, including 168 Form views across 48 villages. Keep all the views from one village together. There are 121 distinct combinations of village, credited name and recorded date. This helps identify potential duplication. Independent visit counts remain unknown. Dates may have month precision, a name can have aliases and a drive can span villages. Jozef Kotulič accounts for 162 development photos, `*Martin*` for 66 and czecko for 52. Do not fit housing frequencies from this selection.
+
+The [11 transfer records](images/validation.json) are separate. Livov, Sveržov and Chmeľová were withheld from design. Thumbnails may have appeared during the pilot. The transfer check tests the reach of a fixed design in other villages. Its [outcomes](transfer.json) include a civic exclusion. A follow-up checked Andrejová, Becherov and Beloveža after the third review build. All six villages are now exposed.
+
+### How the district extension was screened
+
+The [original coverage table](coverage.csv) preserves the search snapshot described below. Each admission needs visual review beyond the preview and a link labelled **Review size**. The inventory contains the selected photographs as references, with no downloaded media.
+
+| Source | Extension beyond the pilot | Added to development |
+| --- | --- | --- |
+| Commons | Set aside the three test villages and pilot IDs. Screened 541 distinct previews in 61 villages and revisited 181 at larger size. | 166 in 37 villages |
+| Freemap | Excluding the pilot IDs and test villages left 1,791 candidates. Sampled across village and upload ID groups. Checked metadata for 700 records in 66 villages, screened 689 dated previews and revisited 125 at larger size. Checked the camera against the municipal boundary. | 105 in 47 villages |
+| Panoramax | Reviewed 260 spaced frames including earlier selections. Sampled near village labels at roughly 65 m, then 45 m with a 790 m search radius, excluding immediate neighbours of earlier selections. Revisited 79 further frames at larger size. One forward drive on 24 August 2024. | 46 more, 52 total in eight villages |
+
+For the reserved test we inspected 23 Commons previews and 25 Freemap previews, then 21 larger views. Two additional in-boundary Freemap leads near Chmeľová showed a sign and a road. Selection favours legible parts and includes counterexamples. It cannot estimate the probability that a random house will fit.
+
+After freezing the third model, we searched all 19 remaining villages with a 1.25 km Freemap radius. Excluding earlier metadata IDs, we shuffled each result list with seed 187 plus the village index and checked up to 12 new candidates per search. We inspected 127 metadata records, 94 dated in-boundary previews and five larger images. The three selected records include a partly visible gable, a hipped block and a possible outbuilding. Earlier searches may include other views of the same streets. The three photographers also contributed to development.
+
+### Which parts recur
+
+Run `npm run check:templates` to reproduce the counts and exercise the visible fits. The table uses **Form** records in the development set. A photo may contribute to multiple rows. A roof can belong to a secondary structure. Use the tags to find photographs for a brief.
+
+| Search tag | Photos | Villages | Decision |
+| --- | ---: | ---: | --- |
+| gable | 115 | 40 | Start with the [street gable](../../docs/templates/gable-house/versions/2026.md). The 48 clipped-gable views in 27 villages warrant a roof control. |
+| upper floor | 52 | 28 | Retain a storey count where the same shell continues. Check recessed galleries and corner balconies separately from a small rail. |
+| hip | 38 | 22 | Compare the existing garden hip with wider fronts, multi-window bays and partially exposed lower floors. |
+| eaves | 24 | 17 | Separate an eaves-facing home from the long side of an end-facing one. Verify party walls and the entrance before choosing a row. |
+| cross wing | 17 | 14 | Check the junction of the two roofs from a return view. A projection alone cannot establish the plan. |
+
+Across **all development uses**, 98 views show drainage, 95 fences, 72 metal, 71 plinths, 57 render, 56 cladding and 32 repairs. These are search leads. Only four are tagged dormer. Use [other angles](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=bardejov&set=Other+angles) to look for the same frontage in several frames before classifying it. The first [ten precedents](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=bardejov&set=Street+gable+%C2%B7+2026) are the only district images used to design this family. Keep the other four studies provisional.
+
+## Original pilot
 
 The pilot asks how much of an ordinary street we can describe with shared parts. It adds **39 villages outside Zborov**. The 25 house-form photographs come from 21 villages. Another 19 show details and seven show the setting. These are primary uses of photographs. Some frames show a row, others show a fragment, and several may overlap. There is no verified number of distinct houses.
 
 Each [selected image](images/streets.json) received a second review at a larger size after the initial preview. The original links, dates, authors, licences and viewing limits travel with each record. Six [view sets](sets.json) put related photographs together. Only 25 records have a camera location or geotag. A village name can come from a caption. Neither locates a particular house. The dates run from 2011 to 2026. There are no assignments to a parcel, model year or template in this pass.
 
-## What the pictures buy us
+### What the pilot pictures show
 
 | Compare | What to test with existing parts | What remains open |
 | --- | --- | --- |
@@ -17,11 +57,11 @@ Each [selected image](images/streets.json) received a second review at a larger 
 | [Stuľany, Nemcovce and Oľšavce](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=bardejov&set=Gates%2C+paths+and+ditches) | Trace road edge → ditch → slab or culvert → gate → approach. Check the vertical join and walkable path as well as the materials. | Ditch depth and hidden yard paths require other evidence. |
 | [Street context](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=bardejov&set=Street+context) | Check fence heights, layers of planting, road repairs, gaps and outbuildings from several distances. | Perspective and occlusion limit size estimates. |
 
-## Search coverage
+### Pilot search coverage
 
 On 26 December 2026 the search covered the district's 84 villages beyond Zborov. The town of Bardejov and Zborov keep their census rows but have blank search counts. The three searches returned at least one lead in **79 of 84** villages. These totals include signs, churches, paths, fields and repeats. They describe the search pool, with no inference of house coverage. Opening an index or requesting a preview alone never puts a record in the modelling set.
 
-| Source and method | Raw result | Selected |
+| Source and method | Raw result | Pilot selection |
 | --- | --- | --- |
 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Villages_and_municipalities_in_Bardejov_District) · follow the village category IDs in the CSV and count direct File members ending in .jpg or .jpeg, case insensitive. No subcategory recursion. | 612 memberships in 67 categories, 611 distinct file IDs. One postcard is filed twice. | 29. Good for oblique façades. Jozef Kotulič contributed 21 of these. |
 | [Freemap](https://www.freemap.sk/) · query 0.5 km around each OSM village label. The CSV links to each result list. Inspect the metadata at https://backend.freemap.sk/gallery/pictures/191734 with the relevant ID. | 1,832 distinct picture IDs in 69 searches. A radius can cross a boundary. Check camera location individually. | 16. Strongest close details and side views. |

@@ -28,7 +28,7 @@ export function orbit(canvas,key){
   try{
     const {group}=assemble(view.site,library);
     scene.background=new T.Color(0xa6c7df);
-    scene.fog=new T.Fog(0xe7ece5,29,83);
+    scene.fog=new T.FogExp2(0xe7ece5,.004);
     renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
     renderer.toneMapping=T.ACESFilmicToneMapping;
     renderer.toneMappingExposure=key==='porch'?1.31:1.06;
@@ -39,11 +39,27 @@ export function orbit(canvas,key){
     sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.setScalar(2048);
     sun.shadow.bias=-.00012;sun.shadow.normalBias=.018;
     scene.add(group,sun,sun.target,new T.HemisphereLight(0xf4f9ff,0xd1c4ae,1.72));
-    controls.maxPolarAngle=Math.PI*.51;controls.minDistance=.48;controls.maxDistance=58;
     camera.position.fromArray(view.eye);controls.target.fromArray(view.target);
+    // Allow the registered upward street views before clamping an orbit.
+    const offset=camera.position.clone().sub(controls.target);
+    controls.maxPolarAngle=Math.max(Math.PI*.51,offset.angleTo(camera.up)+.001);
+    controls.minDistance=.48;controls.maxDistance=Math.max(58,offset.length());
+
     controls.update();controls.saveState();
     controls.addEventListener('change',draw);
     resize.observe(canvas);
-    return {release,reset:()=>controls.reset()};
+    function report(){
+      const {calls,triangles}=renderer.info.render;
+      const textures=new Set();
+      group.traverse(o=>{
+        if(o.isMesh)for(const map of Object.values(o.material)){
+          if(map?.isTexture&&map.image?.data)textures.add(map.image.data);
+        }
+      });
+      const textureBytes=[...textures].reduce((n,data)=>n+data.byteLength,0);
+      return {calls,triangles,textureBytes,eye:camera.position.toArray(),
+        target:controls.target.toArray(),fov:camera.fov};
+    }
+    return {release,reset:()=>controls.reset(),report};
   }catch(e){release();throw e}
 }

@@ -75,9 +75,9 @@ export function fence(t,length,{pattern='picket',height=1.28,spacing=2.08,skipLa
   return spans;
 }
 
-export function frontage(t,{width,gateZ,roadZ,access,grade=()=>0,pattern='arch',color=green}){
+export function frontage(t,{width,gateZ,roadZ,access,grade=()=>0,pattern='arch',color=green,skipLast=false}){
   const openings=access.map(({gate,width,open})=>({x:gate,width:width+.34,open}));
-  const spans=fence(t,width,{gaps:openings,pattern,color,grade:x=>grade(x,0)});
+  const spans=fence(t,width,{gaps:openings,pattern,color,skipLast,grade:x=>grade(x,0)});
   const at=(x,z,w)=>[x,grade(x,z)+.013,z,w];
   const paths=access.map(({start,gate,end,width,finish='crossing',tint=0xbbb2a2})=>{
     if(!(start[2]<gateZ&&roadZ>gateZ))throw RangeError('Gate outside route');
@@ -91,6 +91,8 @@ export function frontage(t,{width,gateZ,roadZ,access,grade=()=>0,pattern='arch',
     const z=roadZ-gateZ;
     const section=(x,d)=>[x,grade(x,d)+.071,d];
     t.quad('masonryBase',grey,section(l,z-.155),section(l,z),section(r,z),section(r,z-.155));
+    for(const x of [l,r])t.quad('masonryBase',grey,[x,grade(x,z)-.02,z],[x,grade(x,z-.155)-.02,z-.155],
+      section(x,z-.155),section(x,z));
     for(const d of [z-.155,z])t.quad('masonryBase',grey,[l,grade(l,d)-.02,d],[r,grade(r,d)-.02,d],section(r,d),section(l,d));
   }
   return {spans,paths,openings};
@@ -133,15 +135,15 @@ export function turf(t,width,depth,{seed=87,finish='verge',color=0x809543,blades
   }
 }
 
-export function utility(t,length=21,height=7.1){
-  for(const x of [-length/2,length/2]){
+export function utility(t,length=21,height=7.1,posts=true){
+  if(posts)for(const x of [-length/2,length/2]){
     t.pipe('masonryBase',grey,[x,0,0],[x,height,0],.14,10,.092);
     t.box('enamel',green,x,height-.28,0,.065,.065,1.66);
   }
   for(const z of [-.62,0,.62]){
     const point=u=>[(u-.5)*length,height-.1-4*.54*u*(1-u),z];
     for(let j=0;j<16;j++)t.pipe('plain',0x261f19,point(j/16),point((j+1)/16),.013,4);
-    for(const u of [0,1])t.pipe('enamel',0xeee3c3,point(u),[point(u)[0],height-.29,z],.055,6);
+    if(posts)for(const u of [0,1])t.pipe('enamel',0xeee3c3,point(u),[point(u)[0],height-.29,z],.055,6);
   }
 }
 

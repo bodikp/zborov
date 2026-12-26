@@ -2,6 +2,7 @@ import * as T from 'three';
 import {softwareRenderer} from './software.js';
 import {OrbitControls} from './vendor/OrbitControls.js';
 import {families,familyById,planting,frames,coverings} from './assets/architecture/catalog.js';
+import {plots} from './assets/scenes/house-row.js';
 import {resolveHouse} from './assets/architecture/resolve.js';
 import {construction,toolsFor} from './assets/architecture/batch.js';
 import {buildHouse} from './assets/architecture/house.js';
@@ -68,7 +69,8 @@ function refs(parent,keys){
   $(parent).replaceChildren();
   for(const key of keys){
     const s=data?.sources[key];
-    if(s)link(parent,s.url,`${key} · ${s.label} · ${s.date} ↗`,true);
+    if(s&&key.startsWith('BJ-'))link(parent,'photos.html?town=bardejov#'+key,`${key} · ${s.label} · ${s.date}`);
+    else if(s)link(parent,s.url,`${key} · ${s.label} · ${s.date} ↗`,true);
   }
 }
 function choices(id,list,key){
@@ -78,14 +80,30 @@ function choices(id,list,key){
 // Each change travels through the same sparse override validator used by
 // the house builder. A new appearance never becomes a new family.
 const variations={
-  end:[['loft','Gable face',{window:'Window',vents:'Pair of vents',blank:'Plain loft',bare:'Blank end',rail:'Light with rail'}],
-    ['clip','Roof end',{0:'Full gable',0.32:'Clipped tip'}],['bays','Lower bays',{2:'Two',3:'Three'}]],
+  end:[['loft','Loft',{window:'Window',twin:'Twin lights',vents:'Two vents',blank:'Plain loft',bare:'Blank end',rail:'With rail'}],
+    ['loftFinish','Gable finish',{wall:'Same wall',contrast:'Contrast',boards:'Boards'}],
+    ['clip','Roof tip',{0:'Full gable',0.16:'Small clip',0.24:'Clipped',0.32:'Deep clip'}],
+    ['pitch','Roof slope',{0.65:'65%',0.84:'84%',0.93:'93%',1.05:'105%'}],
+    ['levels','Storeys',{1:'One',2:'Two'}],['bays','Bays',{1:'One',2:'Two',3:'Three'}],
+    ['spacing','Spacing',{regular:'Regular',close:'Close'}],['transom','Transoms',{false:'Off',true:'On'}],
+    ['base','Base height',{0.25:'25 cm',0.42:'42 cm',0.55:'55 cm',0.75:'75 cm',0.9:'90 cm'}]],
   eaves:[['join','Ends',{true:'Joined',false:'Detached'}],['dormers','Dormers',{0:'None',2:'Pair'}]],
   hip:[['blinds','Blinds',{true:'Partly lowered',false:'Open'}],['bays','Window bays',{2:'Two',3:'Three'}]],
   projection:[['cap','Wing roof',{hip:'Hip',gable:'Gable'}],['wing','Projection',{0.8:'Shallow',1.36:'Medium',2.5:'Deep'}],
     ['dormers','Dormers',{0:'None',2:'Pair'}]],
   upper:[['garage','Ground floor',{true:'Garage bay',false:'Window bay'}]]
 };
+for(const list of Object.values(variations))list.push(['wall','Wall finish',{render:'Render',roughcast:'Roughcast',skim:'Smooth'}]);
+for(const [i,plot] of plots.entries())$('plot').add(option((i+1)+' · '+plot.name,i));
+function applyPlot(){
+  const plot=plots[+$('plot').value],v=plot.values;
+  for(const [key] of variations.end)$('choice-'+key).value=String(v[key]??model.parts[key]);
+  $('width').value=plot.width;$('depth').value=plot.depth;
+  $('roof').value=v.roof?.material??model.parts.material;
+  $('windows').value=v.frame??model.parts.frame;
+  draw();resetView(view);
+}
+$('plot').onchange=applyPlot;
 function select(){
   model=familyById.get(location.hash.slice(1))??families[0];
   const {id,name,year,width,depth,parts:p}=model;
@@ -95,6 +113,7 @@ function select(){
   $('folio').textContent=`Šariš   /   ${year}   /   ${String($('family').selectedIndex+1).padStart(2,'0')} of ${families.length}`;
   $('width').min=p.passage?8:p.garage?(p.service?p.bays*3:9):p.shutters?9:Math.max(3,Math.ceil(p.bays*1.83));
   if(p.study)$('width').min=['hip','end'].includes(p.study)?4:8;
+  $('district').hidden=p.study!=='end';$('plot').value='2';
   const choicesBox=$('variations');
   choicesBox.replaceChildren();choicesBox.hidden=!p.study;
   for(const [key,title,options] of variations[p.study]||[]){
@@ -102,7 +121,8 @@ function select(){
     label.htmlFor=field.id='choice-'+key;label.textContent=title;
     for(const [value,name] of Object.entries(options))field.add(option(name,value));
     field.value=String(p[key]??0);field.onchange=()=>{draw();resetView(view)};
-    choicesBox.append(label,field);
+    const control=document.createElement('div');
+    control.append(label,field);choicesBox.append(control);
   }
   $('width').value=width;$('depth').value=depth;
   choices('roof',coverings,p.material);choices('windows',frames,p.frame);
@@ -115,6 +135,7 @@ function select(){
   $('adopted').textContent=item?format(item.count)+' fitted '+(item.count===1?'example':'examples'):'Study only';
   $('limits').textContent=item?year===2026?'Mapped outlines with inferred façades. Roof colour and covering have separate sources.':'Illustrative placements on the historical plan. Individual addresses remain uncertain.':'No matching village placement was selected.';
   $('examples').replaceChildren();
+  if(p.study==='end')link('examples','discovery.html#build/row','Explore the five houses together');
   if(p.study)link('examples','discovery.html#build/'+p.study,'View the photo checks →');
   const route='production.html#regional-'+year;
   $('village').href=route;
@@ -136,7 +157,8 @@ function draw(fit=false){
   if(m!==model.parts.material)values.roof={material:m};
   if(f!==model.parts.frame)values.frame=f;
   const changes=Object.keys(values).length?[{from:model.year,source:'temporary study',values}]:[];
-  const h=resolveHouse({template:model.id,width,depth},{changes,id:'study/'+(model.parts.study||model.id)});
+  const id=model.parts.study==='end'?'row/'+plots[+$('plot').value].name:'study/'+(model.parts.study||model.id);
+  const h=resolveHouse({template:model.id,width,depth},{changes,id});
   $('w').value=width+' m';$('d').value=depth+' m';
   $('size').textContent=`${width} × ${depth} m   ·   ${h.parts.levels===1?'Single storey':'Two storeys'}`;
   $('finish').textContent=labels[m]+(values.roof?' · override':' · inherited');

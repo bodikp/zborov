@@ -27,7 +27,7 @@ function map(texture){
 }
 const request=process.argv.slice(2),signature=inputs();
 for(const key of request)if(!studies[key]&&!Object.values(studies).some(v=>v.site===key))throw Error(key);
-for(const site of new Set(Object.values(studies).map(v=>v.site))){
+for(const site of new Set(['end','row',...Object.values(studies).map(v=>v.site)])){
   const views=Object.entries(studies).filter(([id,v])=>v.site===site&&(!request.length||request.includes(site)||request.includes(id)));
   if(!views.length)continue;
   const {group}=assemble(site,finishes),groups=[],p=new Vector3();
@@ -48,7 +48,7 @@ for(const site of new Set(Object.values(studies).map(v=>v.site))){
     const indices=g.index?new Uint32Array(g.index.array):Uint32Array.from({length:position.count},(_,i)=>i);
     groups.push({key:o.name.split(' · ').pop(),count:position.count,indices:indices.length,
       color:map(m.map),normal:map(m.normalMap),orm:map(m.roughnessMap),
-      metalness:m.metalness,roughness:m.roughness,bump:m.normalScale?.x});
+      opacity:m.opacity,metalness:m.metalness,roughness:m.roughness,bump:m.normalScale?.x});
     writeSync(f,a);writeSync(f,indices);
   });
   closeSync(f);
