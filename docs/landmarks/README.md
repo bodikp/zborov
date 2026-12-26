@@ -8,7 +8,7 @@ Before editing, follow the [landmark modelling guide](modelling.md). Each **inve
 | --- | --- | --- | --- |
 | St Elisabeth Cathedral · Dóm svätej Alžbety | [Structure and interior](ke-elisabeth/evidence.md) | [2026](ke-elisabeth/versions/2026.md) | [Around 1910](ke-elisabeth/versions/1910.md) |
 
-The [first Lab scene](../../kosice/square.md) includes a provisional 2026 cathedral shell and nave. The [Košice survey](../../kosice/cathedral-survey.md) now supports the roof section. [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice) has 13 fitted cameras. There is no visitor model. The earlier period remains a research study.
+The [first Lab scene](../../kosice/square.md) includes a provisional 2026 cathedral shell and nave. The [Košice survey](../../kosice/cathedral-survey.md) now supports the roof section. [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice) has 13 fitted and ten estimated cameras. See [five further rounds of review](ke-elisabeth/rounds-2026.md). There is no visitor model. The earlier period remains a research study.
 
 ## Zborov
 

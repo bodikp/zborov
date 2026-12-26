@@ -28,16 +28,18 @@ function rib(d,path,r){
   }
 }
 
-function cell(batch,x0,x1,z0,z1,kind){
+function cell(batch,x0,x1,z0,z1,kind,outerEdge){
   const d=kind==='arm'?elevation(batch,(u,y,v)=>[-v,y,u]):elevation(batch),low=kind==='aisle',cross=kind==='crossing',east=kind==='choir';
   const bottom=low?8.21:15.22,top=low?11.88:23.71;
   const pt=(u,v)=>{
     const arch=t=>Math.cos(t*pi/2);
-    const y=bottom+(top-bottom)*Math.max(arch(v),arch(u)*(low?.93:.63));
-    return [(x0+x1+u*(x1-x0))/2,y,(z0+z1+v*(z1-z0))/2];
+    const y=bottom+(top-bottom)*Math.max(arch(v),arch(u)*(low?.93:cross?1:.63));
+    const x=(x0+x1+u*(x1-x0))/2;
+    const furthest=outerEdge?outerEdge(x):z1;
+    return [x,y,z0+(furthest-z0)*(1+v)/2];
   };
   const line=(a,b,r)=>rib(d,t=>pt(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t),r);
-  const n=low?8:14;
+  const n=low?16:18;
   for(let j=0;j<n;j++)for(let k=0;k<n;k++){
     const point=(a,b)=>pt((j+a)*2/n-1,(k+b)*2/n-1);
     d.quad('skim',east?0xdabf91:low?0xe1c58d:ochre,point(0,0),point(1,0),point(1,1),point(0,1));
@@ -53,39 +55,54 @@ function cell(batch,x0,x1,z0,z1,kind){
       line(corner,[0,0],.128);
       line(corner,mid,.099);
       line(mid,boss,.113);
-      if(cross||east)line([s,0],mid,.114);
+      if(cross||east||kind==='arm')line([s,0],mid,.114);
       if(cross)line([0,t],boss,.11);
     }
   }
-  const [x,,z]=d.point((x0+x1)/2,0,(z0+z1)/2);
+  const [x,,z]=d.point(...pt(0,0));
   turn(batch,x,z,[[top-.58,.025],[top-.41,.31,grey],
     [top-.32,.34,gold,'metal'],[top,.22,ash]]);
 }
 
-function arcades(batch){
+function arcades(batch,southWall){
+  // The outer southern aisle ends against the cut-back chevet. Follow
+  // its actual wall segments, stopping inside the masonry on each turn.
+  const returnAt=x=>{
+    const i=southWall.findIndex(p=>p[0]>=x);
+    if(i<=0)return -4.14;
+    const [a,b]=southWall[i-1],[c,d]=southWall[i];
+    return Math.max(-4.14,b+(x-a)*(d-b)/(c-a)-.72);
+  };
   const d=elevation(batch);
   const stations=[24,28.6,33.2,44.2,49.9,55.65,61.4];
   for(const side of [-1,1]){
     for(const x of stations){
       pier(batch,x,axis+side*5.14,true);
-      pier(batch,x,axis+side*10.48,false);
+      if(side<0||x<61.4)pier(batch,x,axis+side*10.48,false);
     }
     for(let j=1;j<stations.length;j++){
       const left=stations[j-1],right=stations[j],cross=j===3;
       if(side===1)cell(batch,left,right,axis-5.18,axis+5.18,cross?'crossing':'nave');
       if(cross){
-        const z=axis+side*10.29;
-        cell(batch,z-5.29,z+5.29,-44.18,-33.2,'arm');
+        const z=axis+side*10.38;
+        cell(batch,z-5.2,z+5.2,-right,-left,'arm');
         for(const x of [left,right]){
-          const f=face(batch,x,z,x===left?-pi/2:pi/2);
-          f.box('skim',chalk,0,17.6,0,10.3,11.74,.28);
-          for(const u of [-2.49,2.49]){
+          const facing=x===left?-1:1;
+          const f=face(batch,x,z,facing*pi/2);
+          f.box('skim',chalk,0,17.81,0,10.42,11.8,.28);
+          // Use the same pier centres and cosine section as the two adjoining
+          // aisle cells. Adjacent halves share a seam at the middle pier.
+          for(const [start,end] of [[5.13,10.48],[10.48,15.3]]){
+            const u=side*facing*((start+end)/2-10.38),r=(end-start)/2;
             glass(f,u,14,2.53,7.25,3);
-            for(const s of [-1,1])for(let k=0;k<12;k++){
-              const pt=t=>[u+s*2.55*Math.cos(t*pi/2),8.05+3.58*Math.sin(t*pi/2)];
-              const a=pt(k/12),b=pt((k+1)/12);
-              f.quad('skim',chalk,[...a,0],[...b,0],[b[0],11.85,0],[a[0],11.85,0]);
-              f.strip(stone,ash,a,b,.09,.223);
+            for(const sign of [-1,1])for(let k=0;k<8;k++){
+              const pt=t=>[u+sign*r*t,8.21+3.67*Math.cos(t*pi/2)];
+              const a=pt(k/8),b=pt((k+1)/8);
+              const spring=p=>[p[0],p[1]-.16,.14];
+              f.quad('skim',chalk,spring(a),spring(b),[b[0],12.01,.14],[a[0],12.01,.14]);
+              f.quad(stone,ash,spring(a),spring(b),[...b,0],[...a,0]);
+              f.strip(stone,ash,spring(a),spring(b),.154,.177);
+              f.strip(stone,chalk,a,b,.172,.082);
             }
           }
         }
@@ -94,6 +111,8 @@ function arcades(batch){
         continue;
       }
       const z=axis+side*5.13;
+      d.box('skim',chalk,(left+right)/2,17.96,z-side*.153,right-left,11.5,.113);
+      d.box(stone,ash,(left+right)/2,12.58,z-side*.24,right-left,.135,.191);
       for(const sign of [-1,1]){
         const edge=t=>[(left+right)/2+sign*(right-left)/2*Math.cos(t*pi/2),8.05+3.38*Math.sin(t*pi/2),z-side*.131];
         rib(d,edge,.21);
@@ -109,7 +128,11 @@ function arcades(batch){
           d.quad(stone,ash,a,b,reveal(b),reveal(a));
         }
       }
-      const outer=side>0?(j<5?19.6:j===5?13.4:11.3):(j>4?11.55:15.3);
+      if(side>0&&j===6){
+        cell(batch,left,right,z,axis+10.48,'aisle',returnAt);
+        continue;
+      }
+      const outer=side>0?(j<5?19.6:13.4):(j>4?11.55:15.3);
       cell(batch,left,right,z,axis+side*10.48,'aisle');
       cell(batch,left,right,axis+side*10.48,axis+side*outer,'aisle');
     }
@@ -196,13 +219,25 @@ function altar(batch,x,z,scale){
         f.strip('joinery',gold,[u+sign*.51,y+1.12],[u,y+1.56],.49,.064);
         f.ring('joinery',gold,u+sign*.29,y+1.36,.45,.132,.031,8);
       }
-      for(const s of [-1,1])figure(batch,f,u+s*.21,y+.14,.37,s===1?1.08:.86,
-        [0x99442a,0x335069,0x995721,0x523c32][(k+j+s+1)%4]);
+      const scene=k+3*j+(sign>0?6:0),count=[3,2,4,3,2,3,4,2,3,2,3,4][scene];
+      for(let a=0;a<count;a++){
+        const offset=(a-(count-1)/2)*.81/count,back=(a+scene)%3===1;
+        figure(batch,f,u+offset,y+(back?.31:.076),back?.319:.427,
+          .73+.31*Math.abs(Math.sin(a+scene*1.31)),[0x862f21,0x375266,0xc27d32,0x553e2e,0xc0a264][(a+scene)%5]);
+      }
+      if(scene%3===0)f.strip('joinery',0xa57132,[u-.37,y+.376],[u+.39,y+1.21],.473,.032);
     }
     f.box('joinery',gold,sign*4.46,6,.24,.12,5.41,.24);
   }
   for(let j=-1;j<=1;j++){
     f.arch('boards',ebony,j*1.32,3.84,.29,1.15,4.77,-.43*Math.abs(j)+2,.079,gold);
+    f.box('joinery',wood,j*1.32,3.895,.513,1.18,.25,.831);
+    f.box('joinery',gold,j*1.32,3.99,.571,1.23,.092,.824);
+    for(let i=-2;i<=2;i++){
+      const x=j*1.32+i*.21;
+      f.arch('joinery',wood,x,7.14-.3*Math.abs(j),.625,.164,.83-.115*Math.abs(i),.211,.037,gold);
+      f.ring('joinery',gold,x,7.113-.3*Math.abs(j),.677,.074,.038,9);
+    }
     figure(batch,f,j*1.32,4.03,.57,j?2.66:3.27,j===0?0xd5a349:j<0?0x935334:0x64421f);
     if(j===0&&scale===1){
       figure(batch,f,.318,5.59,.921,.884,0xe4bd79);
@@ -210,6 +245,10 @@ function altar(batch,x,z,scale){
       f.ring('metal',gold,-.389,6.8,.881,.086,.042,8);
     }
     const h=10.29-1.32*Math.abs(j);
+    for(const t of [-1,1]){
+      f.strip('joinery',gold,[j*1.32+t*.47,4.07],[j*1.32+t*.196,6.17],.77,.091);
+      for(let a=0;a<6;a++)f.ring('metal',gold,j*1.32+t*.443,7.49+a*.168,.629,.083,.041,10);
+    }
     for(const s of [-1,1]){
       const u=j*1.32+.58*s;
       f.box('joinery',gold,u,6.19,.47,.096,4.83,.19);
@@ -249,13 +288,15 @@ function altar(batch,x,z,scale){
 function gallery(batch){
   const f=face(batch,24.8,axis,-pi/2),back=face(batch,17,axis,-pi/2);
   cell(batch,16.8,24,axis-5.24,axis+5.24,'nave');
-  back.box('skim',chalk,0,11.8,-.16,14.57,23.6,.27);
+  // Stop the gallery lining at the nave walls. Beyond these walls the
+  // upper bridge bays are open to the roofs on either side.
+  back.box('skim',chalk,0,11.8,-.16,10.47,23.6,.27);
   // Close the upper returns above the organ loft, below the patterned roof.
   for(const s of [-1,1])elevation(batch).box('skim',chalk,20.5,15.46,axis+5.26*s,7.22,16,.28);
   // The upper glass sits behind the pipework. A pale section of the
   // west wall separates it from the small light seen through the case.
-  glass(back,0,14.8,5.8,7.62,5);
-  glass(back,0,7.42,2.46,4.06,3);
+  glass(back,0,16.44,5.8,6.94,5);
+  glass(back,0,7.42,2.46,4.93,3);
   back.arch('boards',ebony,0,.06,.19,3.7,6.72,2,.23,ash);
   for(const s of [-1,1]){
     back.box('joinery',ebony,s*2.83,2.41,.16,.124,3.58,.13);
@@ -281,6 +322,18 @@ function gallery(batch){
       for(const k of [0,1])f.strip(stone,k?ash:chalk,a,b,.08*k,.26-k*.14);
     }
   }
+  // Three pointed hoods run into the lower tracery course of the rail.
+  for(let i=-1;i<=1;i++)for(const s of [-1,1]){
+    const u=i*3.49;
+    for(let j=0;j<9;j++){
+      const point=t=>[u+s*1.32*(1-t),4.51+.72*t+1.12*t*t];
+      const a=point(j/9),b=point((j+1)/9);
+      f.strip(stone,ash,a,b,.237,.139);
+      f.strip(stone,chalk,a,b,.261,.081);
+      if(j%2)f.ring(stone,chalk,a[0]+s*.11,a[1]+.083,.241,.067,.081,9);
+    }
+    f.box(stone,ash,u+s*1.526,5.36,.174,.111,2.39,.27);
+  }
   for(const u of [-5.23,-1.745,1.745,5.23]){
     turn(batch,24.71,axis-u,[[.06,.42],[.63,.39,ash],[3.38,.31,chalk],[3.7,.45,ash],[6.7,.26,chalk]]);
     f.box(stone,chalk,u,7.46,.09,.27,2.61,.39);
@@ -291,25 +344,37 @@ function gallery(batch){
   for(const y of [6.54,7.86])f.box(stone,chalk,0,y,.11,10.51,.17,.32);
   for(let i=-4;i<=4;i++){
     const u=i*1.15;
-    f.ring(stone,chalk,u,7.19,.09,.598,.136,14);
-    for(const s of [-1,1]){
+    for(const sign of [-1,1])for(const t of [-1,1]){
+      const a=[u+sign*.579,7.19],b=[u,7.19+t*.572],z=.244;
+      f.strip(stone,chalk,a,b,z,.132);
+      f.quad(stone,ash,[...a,.013],[...b,.013],[...b,z],[...a,z]);
+      // Cut-back lobes inside each diamond leave the passage visible.
       for(let j=0;j<7;j++){
-        const p=t=>[u+s*.57*(2*Math.cos(t*pi/3)-1),6.74+.92*Math.sin(t*pi/3)/.866];
-        f.strip(stone,chalk,p(j/7),p((j+1)/7),.203,.097);
+        const edge=k=>[u+sign*(.127+.19*Math.cos(k*pi/2)),7.19+t*(.127+.19*Math.sin(k*pi/2))];
+        f.strip(stone,chalk,edge(j/7),edge((j+1)/7),z,.083);
       }
-      f.box(stone,chalk,u+s*.553,7.16,.116,.069,1.28,.15);
+      f.strip(stone,chalk,[u+sign*.317,7.19+t*.127],[u+sign*.199,7.19],z,.081);
     }
-    for(let j=0;j<4;j++)f.ring(stone,ash,u+.27*Math.cos(j*pi/2),7.19+.27*Math.sin(j*pi/2),.14,.217,.073);
   }
+  // Each pipe has an open rim, foot and mouth. The two outer ranks sit
+  // behind the projecting principal towers.
+  const pipe=(u,top,base,r,depth)=>{
+    const [x,,z]=f.point(u,0,depth),silver=0xb1a99d;
+    turn(batch,x,z,[[base,r*.26],[base+.31,r*.82,silver,'metal'],[base+.413,r,ash,'metal'],
+      [top-.051,r,silver,'metal'],[top,r*1.042,0xdfd9cb,'metal'],[top,r*.89,ash,'metal'],
+      [top-.093,r*.88,0x251b16,'metal'],[top-.093,0,ebony,'metal']],12);
+    f.pane('metal',0x2e2520,u,base+.517,depth+r+.004,r*1.09,r*.79);
+    f.box('metal',0xc9c2b4,u,base+.517-r*.47,depth+r,r*1.27,r*.21,.025);
+  };
   for(const s of [-1,1])for(let i=0;i<3;i++){
     const u=s*[1.52,2.98,4.21][i],w=[1.07,1.57,.81][i],top=[16.1,13.11,14.68][i];
     f.box('boards',ebony,u,(top+7.85)/2,-2.03,w+.14,top-7.85,1.84);
-    for(let j=-3;j<=3;j++){
-      const h=top-9.09-Math.abs(j)*.33;
-      const [x,,z]=f.point(u+j*w/7,0,-.96);
-      turn(batch,x,z,[[8.7,w*.016],[9.18,w*.067,0x8d7e6f,'metal'],
-        [8.71+h,w*.067,j%2?0xb7b3aa:0xe3ddd0,'metal'],[8.8+h,0,0x55473b,'metal']]);
-    }
+    const n=i===1?5:3,pitch=w/(2*n+1);
+    for(let j=-n;j<=n;j++)
+      pipe(u+j*pitch,top-.38-(j/n)**2*(i===1?1.26:.83),8.62,pitch*.46,-.99+(i===0?.114:0));
+    for(const h of [8.63,top-.22])f.box('joinery',wood,u,h,-.854,w+.15,.141,.277);
+    for(let j=-2;j<=2;j++)f.arch('joinery',ebony,u+j*w*.172,top-.114,-.91,
+      w*.141,(i===0?1.6:.92)*(1-.35*Math.abs(j)),.215,.034,gold);
     const peak=i===0?19.6:top+2.04;
     for(const t of [-1,1]){
       const p=u+t*w*.49;
@@ -335,12 +400,16 @@ function gallery(batch){
     }
   }
   for(let i=-4;i<=4;i++){
-    const [x,,z]=f.point(i*.198,0,-1.23);
-    turn(batch,x,z,[[12.64,.087],[14.8-.153*Math.abs(i),.087,0xdfd9c8,'metal']]);
+    const u=i*.198,h=14.047-.125*Math.abs(i);
+    pipe(u,h,12.64,.087,-1.23);
+    f.strip('joinery',wood,[u-.099,h-.12],[u,h+.17],-.93,.045);
+    f.strip('joinery',wood,[u+.099,h-.12],[u,h+.17],-.93,.045);
+    f.ring('joinery',gold,u,h+.197,-.939,.042,.023,8);
   }
   for(const s of [-1,1])for(let j=0;j<9;j++){
     const p=t=>[s*1.02*Math.cos(t*pi/2),10.98+1.56*Math.sin(t*pi/2)];
-    f.strip('joinery',gold,p(j/9),p((j+1)/9),-.79,.165);
+    f.strip('joinery',wood,p(j/9),p((j+1)/9),-.79,.188);
+    f.strip('joinery',gold,p(j/9),p((j+1)/9),-.746,.051);
   }
   f.box('joinery',wood,0,12.63,-1.06,9.38,.17,.36);
   for(const s of [-1,1]){
@@ -405,55 +474,118 @@ function southGallery(batch){
   const d=elevation(batch),x=38.6,z=3.91;
   for(const s of [-1,1])d.box(stone,chalk,x+s*3.56,7.48,z,3.09,.46,3.11);
   for(const s of [-1,1])d.box(stone,chalk,x,7.48,z+s*1.28,4.04,.46,.55);
-  for(let i=-4;i<=4;i++)face(batch,x+i*1.09,2.33,pi).ring(stone,ash,0,8.22,0,.51,.11);
+  for(let i=-4;i<=1;i++)face(batch,x+i*1.09,2.33,pi).ring(stone,ash,0,8.22,0,.51,.11);
   d.box(stone,chalk,x,8.76,2.34,10.22,.12,.32);
-  const seam=(u,y,v)=>[x+u,y,z+v];
-  for(let i=0;i<=4;i++){
-    const y=.16*12*i;
-    for(const s of [-1,1]){
-      const a=seam(0,y,-.69),b=seam(s*.407,y,-.353),c=seam(s*.407,y,.353),e=seam(0,y,.69);
-      const below=p=>[p[0],y-.117,p[2]];
-      d.quad(stone,chalk,a,b,c,e);
-      d.quad(stone,ash,below(e),below(c),below(b),below(a));
-      for(const [A,B] of [[a,b],[b,c],[c,e]]){
-        d.quad(stone,grey,A,B,below(B),below(A));
-        const edge=p=>[x+(p[0]-x)*.91,y+.003,z+(p[2]-z)*.91];
-        d.quad('metal',bronze,A,B,edge(B),edge(A));
-      }
-    }
+  // The stair sits beside the oratory. Keep its opening clear of the
+  // gallery slab and distinguish the crucifix from the stair handrail.
+  const g=face(batch,x+3.33,2.32,pi);
+  g.box('skim',chalk,0,5.68,0,3.75,3.64,.27);
+  g.arch('boards',ebony,0,.14,.18,3.49,4.6,1.26,.17,ash,false);
+  g.box('joinery',wood,0,1.38,.3,3.38,2.44,.24);
+  for(let i=-2;i<=2;i++)g.box('joinery',ebony,i*.687,1.37,.432,.51,2.18,.034);
+  g.pane('skim',0xad8b59,0,6.3,.16,3.54,1.59);
+  g.pane('skim',0xdcc596,0,6.3,.18,3.39,1.44);
+  // Bound the inscription panel without inventing lettering.
+  for(const s of [-1,1]){
+    g.box('skim',chalk,0,6.29+s*.859,.203,3.617,.079,.133);
+    g.box('skim',chalk,s*1.826,6.29,.203,.078,1.814,.139);
   }
-  // Pierced outer screen behind the central treads.
-  const rail=face(batch,x,z+1.073,pi);
-  for(let j=0;j<4;j++){
-    const y=1.92*j;
-    for(const h of [y+.065,y+1.84])rail.box(stone,ash,0,h,0,3.89,.173,.21);
-    for(let k=-2;k<=2;k++){
-      const u=k*.754;
-      rail.box(stone,chalk,u+.377,y+.912,0,.113,1.74,.165);
+  for(let i=-2;i<=2;i++){
+    g.ring(stone,chalk,i*.74,8.21,.17,.359,.09,14);
+    g.box(stone,ash,i*.74+.347,8.24,.132,.095,1.024,.158);
+  }
+  g.box('joinery',ebony,0,10.64,.071,.147,3.84,.176);
+  g.box('joinery',ebony,0,11.67,.071,2.41,.153,.171);
+  figure(batch,g,0,9.76,.18,2.11,0xd1b287);
+  for(const s of [-1,1]){
+    g.strip('joinery',0xb49369,[0,11.19],[s*.991,11.71],.313,.12);
+    figure(batch,g,s*1.181,8.64,.225,1.75,s<0?0x692419:gold);
+  }
+
+  // The narrower screen visible above the oratory. Only the visible
+  // winding steps are inferred here. Its upper destination is unknown.
+  const stair=face(batch,x+.81,z,pi);
+  turn(batch,x+.81,z,[[7.64,.14],[14.59,.142,chalk]]);
+  for(let k=0;k<8;k++){
+    const a=k*pi/4,f=face(batch,x+.81-Math.sin(a)*1.083,z+Math.cos(a)*1.083,a);
+    f.box(stone,chalk,.454,11.073,0,.119,6.873,.229);
+    for(let j=0;j<4;j++){
+      const y=7.73+1.623*j+k*.023;
+      f.box(stone,ash,0,y,0,1.004,.121,.232);
       for(const s of [-1,1]){
-        rail.strip(stone,chalk,[u+.38*s,y+1.36],[u,y+1.69],.087,.147);
-        rail.strip(stone,ash,[u+.38*s,y+.407],[u,y+.17],.079,.123);
+        f.strip(stone,chalk,[s*.416,y+1.112],[0,y+1.611],.083,.151);
+        f.strip(stone,chalk,[s*.413,y+.43],[0,y+.056],.083,.113);
       }
+      f.ring(stone,ash,0,y+1.318,.091,.142,.065,8);
     }
   }
-  // Reflected flights meet at the central seam five times. Conjectural
-  // height and pitch. No continuation through the ceiling or collision mesh.
+  for(let j=0;j<39;j++){
+    const y=7.75+j*.17,p=(a,r,h)=>[Math.cos(a*pi/6)*r,y+h,Math.sin(a*pi/6)*r];
+    stair.quad('skim',chalk,p(j,.134,0),p(j,1.059,0),p(j+1,1.059,0),p(j+1,.134,0));
+    stair.quad('skim',ash,p(j,.134,-.17),p(j,1.059,-.17),p(j,1.059,0),p(j,.134,0));
+    stair.quad('skim',ash,p(j,1.059,-.17),p(j,1.059,0),p(j+1,1.059,0),p(j+1,1.059,-.17));
+  }
+  // One plan edge for both sides of each joint. The centre narrows into
+  // the winders at the two posts. Five common landings include the top.
+  const seam=(s,j,y)=>[x+s*[.32,.427,.49][Math.abs(j)],y,z+[0,.481,.866][Math.abs(j)]*Math.sign(j)];
+  const tread='skim',limestone=0xc3b8a8,lip=0x83654e;
+  for(let i=0;i<=4;i++){
+    const y=1.92*i+.069;
+    for(let j=-2;j<2;j++){
+      const a=seam(-1,j,y),b=seam(1,j,y),c=seam(1,j+1,y),e=seam(-1,j+1,y);
+      const below=p=>[p[0],y-.24,p[2]];
+      d.quad(tread,limestone,a,b,c,e);
+      d.quad(tread,ash,below(e),below(c),below(b),below(a));
+      for(const [A,B] of [[a,b],[b,c],[c,e],[e,a]])d.quad(tread,grey,A,B,below(B),below(A));
+    }
+    for(const s of [-1,1])for(const t of [-1,1]){
+      const a=[x,y+.006,z+t*.23],b=seam(s,t,y+.006);
+      d.quad('metal',lip,a,b,[b[0],b[1],b[2]+t*.039],[x,a[1],a[2]+t*.039]);
+    }
+  }
+  // Pierced stone screen, six thin posts and a continuous sill per tier.
+  for(const side of [-1,1]){
+    const rail=face(batch,x,z+side*1.073,pi);
+    for(let j=0;j<4;j++){
+      const y=1.92*j;
+      if(side<0&&j===0)continue;
+      for(const h of [y+.065,y+1.84])rail.box(stone,ash,0,h,0,3.98,.173,.21);
+      for(let k=-2;k<=2;k++){
+        const u=k*.782;
+        rail.box(tread,chalk,u+.391,y+.912,0,.133,1.74,.193);
+        for(const s of [-1,1]){
+          rail.strip(tread,chalk,[u+.38*s,y+1.36],[u,y+1.69],.087,.147);
+          rail.strip(tread,ash,[u+.38*s,y+.407],[u,y+.17],.079,.123);
+          rail.quad(tread,ash,[u+.38*s,y+1.36,-.113],[u,y+1.69,-.113],
+            [u,y+1.69,.113],[u+.38*s,y+1.36,.113]);
+        }
+      }
+    }
+    rail.box(tread,chalk,-1.955,3.92,0,.133,7.67,.193);
+  }
   for(const side of [-1,1]){
     const u=x+side*.99;
-    turn(batch,u,z,[[0,.18],[7.71,.18,chalk]]);
+    turn(batch,u,z,[[0,.195],[7.74,.19,limestone,tread],[8.63,.174,chalk,tread],[8.78,.23,ash]]);
+    const edge=(j,r,y)=>{
+      const angle=j*pi/6,n=(j+6)%12-6;
+      if(r===1&&Math.abs(n)<=2)return seam(side,n,y);
+      return [u-side*r*Math.cos(angle),y,z+r*Math.sin(angle)];
+    };
     for(let i=0;i<48;i++){
-      const a=i*pi/6,y=.16*(i+1);
-      const p=(angle,r,h)=>{
-        const edge=r===1&&Math.abs(Math.sin(angle))<.51&&Math.cos(angle)>0?.69:r;
-        return [u-side*edge*Math.cos(angle),y+h,z+edge*Math.sin(angle)];
-      };
-      for(const r of [0,-.115])d.quad(stone,chalk,p(a,.14,r),p(a,1,r),p(a+pi/6,1,r),p(a+pi/6,.14,r));
-      d.quad(stone,ash,p(a,.14,0),p(a,1,0),p(a,1,-.16),p(a,.14,-.16));
-      d.quad('metal',bronze,p(a,.14,.002),p(a,1,.002),p(a+.035,1,.002),p(a+.035,.14,.002));
-      if(i%12>1&&i%12<10){
-        const [b,,c]=p(a,.95,0);
-        turn(batch,b,c,[[y,.062],[y+.94,.062,chalk]],5);
-        d.quad(stone,ash,p(a,.91,.94),p(a,1,.94),p(a+pi/6,1,1.1),p(a+pi/6,.91,1.1));
+      const y=.069+.16*(i+1),p=(j,r,h=0)=>edge(i+j,r,y+h);
+      d.quad(tread,i%3?limestone:0xb9ae9f,p(0,.14),p(0,1),p(1,1),p(1,.14));
+      d.quad(tread,ash,p(0,.14,-.36),p(0,1,-.36),p(1,1,-.2),p(1,.14,-.2));
+      d.quad(tread,ash,p(0,.14),p(0,1),p(0,1,-.16),p(0,.14,-.16));
+      d.quad(tread,limestone,p(0,1),p(1,1),p(1,1,-.2),p(0,1,-.36));
+      // Interpolate the nosing along the actual polygon edge, including
+      // the six cut-back vertices beside the common landing.
+      const nose=(r,t)=>p(0,r,.005).map((a,j)=>a+(p(1,r,.005)[j]-a)*t);
+      d.quad('metal',lip,nose(.182,0),nose(1,0),nose(1,.049),nose(.182,.19));
+      if(i%12>=2&&i%12<10){
+        const [b,,c]=p(0,.95);
+        turn(batch,b,c,[[y,.057],[y+.94,.057,chalk,tread]],6);
+        for(const h of [.813,.94])d.quad(tread,ash,p(0,.91,h),p(0,1,h),p(1,1,h+.16),p(1,.91,h+.16));
+        for(const r of [.91,1])d.quad(tread,limestone,p(0,r,.813),p(0,r,.94),p(1,r,1.1),p(1,r,.973));
       }
     }
   }
@@ -461,7 +593,7 @@ function southGallery(batch){
 
 function benches(batch){
   const d=elevation(batch);
-  for(const side of [-1,1])for(const x of [26.9,28,29.1,30.2,31.3,32.4,45.87,46.97,48.07,49.17,50.27,51.37,52.47,53.57]){
+  for(const side of [-1,1])for(const x of [26.9,28,29.1,30.2,31.3,32.4,33.5,34.6,35.7,43.67,44.77,45.87,46.97,48.07,49.17,50.27,51.37,52.47,53.57]){
     const z=axis+side*2.65;
     d.box('boards',wood,x,.54,z,.46,.092,2.48);
     d.box('skim',0x981920,x,.622,z,.448,.073,2.34);
@@ -476,7 +608,11 @@ function benches(batch){
       // scrolls on a projecting panel, including at grazing angles.
       f.box('joinery',wood,0,.687,.026,.599,.818,.074);
       f.arch('boards',wood,0,.26,.065,.41,.74,.23,0,wood);
-      f.ring('joinery',ebony,0,.65,.068,.15,.05,8);
+      f.ring('joinery',ebony,0,.65,.068,.15,.05,16);
+      f.ring('joinery',0x764528,0,.654,.079,.109,.023,16);
+      f.pane('joinery',0x764528,0,.66,.081,.047,.258);
+      f.pane('joinery',0x764528,0,.697,.081,.152,.047);
+      f.box('joinery',wood,-s*.252,1.133,.014,.165,.127,.224);
       for(const v of [-1,1]){
         f.ring('joinery',wood,.17*v,.923,.068,.115,.063);
         f.strip('joinery',ebony,[v*.24,.9],[v*.18,.38],.068,.052);
@@ -485,11 +621,11 @@ function benches(batch){
   }
 }
 
-export function interior(batch){
+export function interior(batch,southWall){
   const d=elevation(batch);
   d.box('diagonalFlags',0xffffff,39,.02,axis,45,.07,30.98);
   d.box('diagonalFlags',0xffffff,38.6,.02,3.8,10.68,.07,5.16);
-  arcades(batch);
+  arcades(batch,southWall);
   sanctuary(batch);
   gallery(batch);
   altar(batch,65,axis,1);
@@ -500,7 +636,10 @@ export function interior(batch){
   for(const s of [-1,1]){
     const f=face(batch,57.6,axis,pi/2);
     for(let j=0;j<12;j++){
-      const p=t=>[s*1.16*Math.cos(t*pi/2),.32+.82*Math.sin(t*pi/2)];
+      const p=t=>{
+        const rise=Math.sin(t*pi/2);
+        return [s*1.16*Math.cos(t*pi/2)+s*.31*rise,.32+.82*rise];
+      };
       const a=p(j/12),b=p((j+1)/12);
       for(const z of [-.583,.583])
         f.quad('skim',0xd6cbb4,[...a,z],[...b,z],[b[0],1.29,z],[a[0],1.29,z]);

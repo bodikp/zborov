@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import * as T from 'three';
 import {finishes, getFinish} from '../assets/materials/catalog.js';
 import {makeTile} from '../assets/materials/tile.js';
+import {civicFinishes,civicLibrary,civicTile} from '../assets/materials/civic.js';
 import {buildSurface} from '../assets/materials/mesh.js';
 import {mapPixels} from '../assets/materials/map-export.js';
 
@@ -75,5 +76,37 @@ test('sample relief, channel switching, disposal and PNG row order',()=>{
     patch.dispose();
     assert.equal(disposals.size,3);
     assert.equal(root.children.length,0);
+  }
+});
+
+
+test('honed squares keep the diagonal bond with larger slabs and a quieter colour range',()=>{
+  const pale=civicTile('limestoneFlags',128),polished=civicTile('diagonalFlags',128);
+  assert.deepEqual(pale.normal,polished.normal);
+  assert.deepEqual(pale.ormh,polished.ormh);
+  const range=tile=>{
+    const reds=tile.rgb.filter((_,i)=>i%4===0&&tile.ormh[i+2]>100);
+    return Math.max(...reds)-Math.min(...reds);
+  };
+  assert(range(pale)<range(polished)/2);
+  const {repeat,rough}=civicFinishes.limestoneFlags;
+  assert(Math.abs(repeat/(4*Math.SQRT2)-.636)<.001);
+  const library=civicLibrary(),group=new T.Group();
+  for(const name of ['Landing','Hall']){
+    const m=new T.Mesh(new T.PlaneGeometry(),new T.MeshStandardMaterial());
+    m.name=name+' · limestoneFlags';
+    group.add(m);
+  }
+  try{
+    library.apply(group);
+    const [a,b]=group.children;
+    assert(a.material.map&&a.material.normalMap);
+    assert.equal(a.material.map,b.material.map);
+    assert.equal(a.material.normalMap,b.material.normalMap);
+    assert.equal(a.material.roughness,rough);
+    assert(Math.abs(a.geometry.attributes.uv.getX(1)-1.2/repeat)<1e-6);
+  }finally{
+    library.dispose();
+    for(const m of group.children){m.geometry.dispose();m.material.dispose()}
   }
 });

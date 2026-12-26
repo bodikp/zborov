@@ -1,6 +1,8 @@
-# St Elisabeth · photographic review of the 2026 study
+# St Elisabeth · phases 5 and 6 of the 2026 study
 
 [Brief and measurements](versions/2026.md) · [Source decisions](evidence.md) · [676 observations](../../../kosice/evidence/cathedral-review.tsv) · [Square](https://zborov-lab.bodikp.chatgpt.site/square.html) · [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice)
+
+[Continue to the five further rounds and current verdicts](rounds-2026.md)
 
 **Hold for further work.** Use the scene for architectural comparison. The dates, visible differences and synthetic details below prevent a claim of photographic parity. The 2026 state remains provisional.
 

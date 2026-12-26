@@ -2,7 +2,7 @@
 
 [Old Town survey](README.md) · [Source and rights notes](sources.md) · [Selected views](evidence/sets.json)
 
-**A walk down the cathedral nave is feasible as a photographic reconstruction.** The strongest evidence covers both ends of the main aisle, the pulpit, the organ gallery and the pattern of the vaults. Scale, pier depths, side passages and stair connections remain open. We have five provisional interior camera fits and five estimated interior comparisons, including the crypt and bell chamber. The search for a modern measured plan, section and complete interior scan remains open.
+**A walk down the cathedral nave is feasible as a photographic reconstruction.** The strongest evidence covers both ends of the main aisle, the pulpit, the organ gallery and the pattern of the vaults. Scale, pier depths, side passages and stair connections remain open. We have five provisional interior camera fits and eight estimated interior comparisons, including the crypt and bell chamber. The search for a modern measured plan, section and complete interior scan remains open.
 
 ## What the 233 cathedral entries mean
 
@@ -34,7 +34,7 @@ Start facing the high altar, turn at the crossing and walk back underneath the o
 
 ### Current model
 
-Compare the [altar](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-43591043) and [organ](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-FM-335231) in Photo Lab. The [same interior](../assets/architecture/ke-elisabeth-interior.js) appears in both directions in the [composed block](square.md). The [review](../docs/landmarks/ke-elisabeth/versions/2026.md#second-visual-check) records the gallery fit and the large error at the nearer pulpit. The paired stair tests the arrangement at the southern gallery. Its ascent, the crypt and a continuous walking route remain unverified.
+Compare the [altar](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-43591043) and [organ](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-FM-335231) in Photo Lab. The [same interior](../assets/architecture/ke-elisabeth-interior.js) appears in both directions in the [composed block](square.md). The [review](../docs/landmarks/ke-elisabeth/rounds-2026.md) records the gallery fit and the large error at the nearer pulpit. Compare the shared stair treads with the [gallery screen](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-41185465). The [wider crypt](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11243155) catches another sarcophagus at the right edge. The [second bell angle](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-57758781) checks the relationship between the yokes and clappers. Its ascent, the crypt and a continuous walking route remain unverified.
 
 ### Suggested modelling sequence
 

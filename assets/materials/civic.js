@@ -10,6 +10,7 @@ export const civicFinishes={
   dressedCourse:{en:'Mixed dressed stone',sk:'Zmiešané kvádre',base:'sandstone',repeat:4.8,rough:.95,bump:.78,size:512},
   diamondSlate:{en:'Diamond tile lattice',sk:'Kosoštvorcová mriežka',base:'beaver',repeat:4.8,rough:.67,bump:.8,size:512},
   diagonalFlags:{en:'Polished diagonal paving',sk:'Leštená diagonálna dlažba',base:'smooth',repeat:2.4,rough:.69,bump:.24,size:512},
+  limestoneFlags:{en:'Honed limestone squares',sk:'Brúsená vápencová dlažba',base:'smooth',repeat:3.6,rough:.85,bump:.19,size:512},
   leadedLight:{en:'Leaded coloured glass',sk:'Farebná vitráž',base:'enamel',repeat:2.4,rough:.44,bump:.42,size:512,glow:.84},
   glazedScale:{en:'Glazed scale tiles',sk:'Glazovaná bobrovka',base:'beaver',repeat:4.8,rough:.59,bump:.85,size:512},
   bandStone:{en:'Coursed pale limestone',sk:'Riadkové vápencové murivo',base:'sandstone',repeat:1.2,rough:1,bump:.64},
@@ -45,11 +46,16 @@ export function civicTile(key,n=256){
       normal[i+1]=128+(edge(b)<.05?(fract(b)<.5?-44:44):13*(pore-.5));
       normal[i+2]=seam<.015?242:254;
       ormh[i]=seam<.007?173:250;ormh[i+1]=194+36*pore;ormh[i+2]=seam<.008?97:131+6*pore;
-    }else if(key==='diagonalFlags'){
+    }else if(key==='diagonalFlags'||key==='limestoneFlags'){
       const a=(u+v)*4,b=(u-v)*4,col=wrap(Math.floor(a),4),row=wrap(Math.floor(b),4);
       const tone=rand(col,row),seam=Math.min(edge(a),edge(b)),joint=seam<.009;
       base=tone<.18?0xad8160:tone<.39?0xd2ad80:tone<.71?0xe1b884:0xf2d295;
       light=(.98+.044*Math.cos(2*Math.PI*(v*8+2*u)+Math.sin(38*u))+.04*(rand(y,x)-.5))*(joint?.56:1);
+      if(key==='limestoneFlags'){
+        // Honed stone keeps the same diagonal bond with a narrower tonal range.
+        base=0xe6d3b2;
+        light=(.89+.082*tone+.026*rand(x,y)+.014*Math.sin(2*Math.PI*(4*u+9*v)))*(joint?.78:1);
+      }
       const slope=seam<.024?(fract(edge(a)<edge(b)?a:b)>.5?36:-36):0;
       normal[i]=128+slope;normal[i+1]=128+(edge(a)<edge(b)?slope:-slope);normal[i+2]=slope?245:254;
       ormh[i]=joint?152:254;ormh[i+1]=joint?251:112+tone*48+7*rand(x,y);ormh[i+2]=joint?92:133;

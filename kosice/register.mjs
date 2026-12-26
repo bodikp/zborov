@@ -38,7 +38,13 @@ export function cathedralViews(){
     ['KE-WM-81303443','Crypt · three tombs',true,4608,3072,[45.82,-3.34,-19.2,90,-6,60,0,0]],
     ['KE-FM-335215','Bell chamber · iron supports',true,1200,800,[20,35.88,-18.91,0,19,77,0,0]],
     ['KE-FM-335230','Sanctuary · open wings',true,683,1024,[52.1,1.57,-9.5,90,23,71,0,0]],
-    ['KE-WM-11314964','South gallery · joined stair',true,2816,2112,[38.6,5.36,2.97,180,-59,62,0,0]]
+    ['KE-WM-11314964','South gallery · joined stair',true,2816,2112,[38.6,5.36,2.97,180,-59,62,0,0]],
+    // Independent checks of details occluded or cropped in the first set.
+    // The gallery photograph is portrait after EXIF orientation.
+    ['KE-WM-73485574','South porch · grille and pendant',false,648,1000,[38.67,1.58,28.9,0,28,72,0,0]],
+    ['KE-WM-41185465','South gallery · stair screen',true,2136,3216,[40.51,1.62,-5.8,180,32,80,0,0]],
+    ['KE-WM-11243155','Crypt · wider chamber',true,2816,2112,[45.21,-3.73,-19.2,90,3,61,0,0]],
+    ['KE-WM-57758781','Bells · from below',true,4896,3672,[19.61,35.63,-19.01,7,36,62,0,0]]
   ];
   return [...registerCathedral(),...estimates.map(([id,title,interior,width,height,start])=>
     record(ids,id,{title,interior,width,height,start}))];

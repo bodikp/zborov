@@ -52,6 +52,10 @@ MP-180 way 22895889 spans **61.66 × 41.77 m** on the local axes. The northmost 
 
 The parish history, the available diocesan page and the image inventory gave no verified post-rebuild measured section. The 1866 plan predates the change of aisle count. For the next survey obtain a clear span across known piers, longitudinal bay spacing, a springing level and a common doorway datum. Reserve independent ground corners and roof returns for validation before moving the entire block.
 
+## Five further rounds · roof check
+
+Compared the same MP-181 aerial window with the recomposed square. The projecting porch still meets the transept and the short tower is at the west end of the southern slope. Its cap now reads grey in both views. The chapel remains oblique and separate, though broad lattice bands and a different apparent roof length stand out. The lower roofs and paving remain darker and more uniform in the render. The aerial crop cuts off the high clock stage. It supplies no evidence for clock depth, the 2026 finish or access below ground. The main ridge and four slope controls are unchanged.
+
 ## Third study · roof check
 
 Reopened the same 595 × 475 window of MP-181 against the updated overhead render. The chapel roof runs obliquely across the lower right with a dark lattice and a projection at the west end. The main church has much lighter lower roofs and a narrower patterned porch returning to the transept. The model still renders the lower roofs too dark. The new lantern profile and dial housings require a street view. The aerial crop clips the north tower. No new height inference or change to the ridge fit follows from this comparison.
