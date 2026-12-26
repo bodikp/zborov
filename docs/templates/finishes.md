@@ -1,6 +1,6 @@
 # Residential finishes · 2026
 
-[Catalogue](../../assets/materials/residential.js) · [Metric profiles](../../assets/materials/architecture.js) · [District inventory](../../bardejov/evidence/README.md) · [Review procedure](modelling.md)
+[Shared material procedure](../materials.md) · [Catalogue](../../assets/materials/residential.js) · [Metric profiles](../../assets/materials/architecture.js) · [District inventory](../../bardejov/evidence/README.md) · [Review procedure](modelling.md)
 
 G33 fixes **37 choices in eight classes** for the first complete property. G35 implements them with 33 shared batch keys. The same concrete can face a base and a drive, and two PVC pigments share one set of maps. Changing a pigment leaves the material, relief and asset ID intact.
 

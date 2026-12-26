@@ -1,6 +1,10 @@
 # Working on Zborov
 
-Read [How we build Zborov](docs/world-building.md) first. It holds the shared design, G14–G20 roadmap, provenance rules, checks and release procedure. Update that guide when a common procedure changes.
+Read [How we build Zborov](docs/world-building.md) first. [Choose the goal](docs/world-building.md#choose-a-goal) for each affected part and identify the [visit](docs/worlds.md) it must support. Use the existing record for scope, evidence, checks and what is still open. A working route and a close-up realism judgment are separate results. Update the shared guide when a common procedure changes.
+
+## Integrated worlds and shared parts
+
+Preserve stable IDs, period overrides, anchors and working routes as parts improve. Follow the [material procedure](docs/materials.md) for shared finishes. Test an additional consumer of a shared change. For world or engine work use the [visit checks](docs/worlds.md#run-the-checks) and the [module boundaries](docs/architecture.md).
 
 ## Landmark models
 
@@ -16,4 +20,4 @@ For Village life follow the [pilot briefs and review procedure](docs/life.md). K
 
 ## Shared releases
 
-Several agents share `main`. Unless the user requests another workflow, follow [Shared releases](docs/world-building.md#shared-releases) for every repository change. Fetch, merge, test, commit only your work, push and redeploy the existing Lab. Preserve other agents’ changes and newer deployments. Never force-push.
+Several agents share `main`. Unless the user requests another workflow, follow [Shared releases](docs/world-building.md#shared-releases) for every repository change. Fetch, merge, test, commit only your work, push, build the pushed revision, run `npm run check:lab` and redeploy the existing Lab. Preserve other agents’ changes and newer deployments. Never force-push.

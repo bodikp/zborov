@@ -2,6 +2,8 @@
 
 Keep the subject in its existing Lab scene. Register its role, body or species, clothing or coat, action, prop and placement separately. One camera **and one time** identify a still. Retain stills that fail even when the movement reads well. Use [landmark review](landmarks/modelling.md) for evidence scope and independent views.
 
+Set the [visit goal](world-building.md#choose-a-goal) in the brief. An overview can omit activity. On a walk, specify the spectator position, required action and what happens if the rig is unavailable. Check the path with and without the actor. A placement change reopens the affected contacts and sightlines. A new motion or close appearance claim requires the corresponding independent review below. The illustrative 1950 action supplies no local evidence of a person in the 1955 village.
+
 ## Pilot briefs
 
 These are fictional vignettes. Judge at yard or table distance, then at arm's length in daylight. Judge the live WebGL model and its deformed surfaces. Exclude the independent concept illustrations, other characters, houses and sky except where they reveal scale, contact or an interaction.

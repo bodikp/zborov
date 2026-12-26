@@ -13,6 +13,8 @@ const base=stage?pathToFileURL(stage+'/packages/world/'):new URL('../packages/wo
 const {world}=await import(new URL('render.js',base));
 const {applyDaylight}=await import(new URL('studio/light.js',base));
 const dir=stage?stage+'/output':'exports/site-zborov';
+const archive=stage && process.argv[3]!=='--public';
+if(stage) assert.equal(JSON.parse(readFileSync(dir+'/revision.json')).archive,archive);
 globalThis.window={};
 globalThis.document={createElement(name){assert.equal(name,'canvas');return createCanvas(4,4)}};
 const text=readFileSync(dir+'/model.js','utf8').split('\n',1)[0];
@@ -23,7 +25,7 @@ const ctx=await world({shadowMap:{},clippingPlanes:[]},scene,data,true,null,{sof
 const samples=[];
 for(const year of [1680,1955,2026,1680]){
  ctx.year(year,{});ctx.setLight(0);
- if(stage&&year===2026){
+ if(archive&&year===2026){
    const raw=readFileSync(dir+'/media/valley-gi.lut');
    const bytes=raw[0]===31?gunzipSync(raw):raw;
    const table=bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length);
@@ -54,4 +56,6 @@ for(const year of [1680,1955,2026,1680]){
  assert(meshes>0);samples.push({year,meshes,instances});
 }
 assert.deepEqual(samples.at(-1),samples[0]);
+assert.equal(new Set(samples.map(({meshes,instances})=>meshes+':'+instances)).size,3,
+  'Expected three distinct visible scene inventories when switching periods');
 console.log(samples);

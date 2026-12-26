@@ -4,7 +4,51 @@
 
 This is the shared guide for contributors and agents. Keep the working procedure here. Keep observations, individual decisions and measurements in the records linked below.
 
-[Shared library and towns](#one-library-one-lab-several-towns) · [Evidence](#filing-evidence-beyond-photographs) · [Geographic data](ground-surveys.md) · [House example](#start-with-a-house) · [Where a change belongs](#decide-where-a-change-belongs) · [G14–G32](#roadmap) · [Existing provenance](#existing-provenance) · [How to contribute](#how-to-contribute) · [Modelling a landmark](landmarks/modelling.md) · [People and animals](life.md) · [Release](#shared-releases)
+[Choose a goal](#choose-a-goal) · [Current worlds and next visits](worlds.md) · [Shared library and towns](#one-library-one-lab-several-towns) · [Where a change belongs](#decide-where-a-change-belongs) · [G14–G36](#roadmap) · [How to contribute](#how-to-contribute) · [Release](#shared-releases)
+
+## Choose a goal
+
+Start with a place, a physical state and what someone should be able to do there. **For a first end-to-end world, pick one short walk.** Give its surroundings an overview goal. Reserve close work for a named stop or a separate task. A new place can start with research alone. The G numbers below describe projects, and the renderer’s quality settings describe device cost. Neither tells us when a visit works.
+
+| Goal for this task | What to build | When to stop |
+| --- | --- | --- |
+| **Overview** | A bounded scene at named viewpoints. Ground, routes, scale, silhouettes and the right features for the period. Simple shells, representative surfaces and grouped planting are fine. | Inspect the assembled scene from two directions at the promised distance. Check placement against the available control, visibility, boundaries and obvious gaps. Mark inaccessible areas and inferred parts. |
+| **Walk** | A continuous named route with an approach, destination and return. Resolve the path, grade, barriers, entrances, transitions and actions the visit uses. Retain simpler surroundings. | Traverse both ways in the intended engine. Check footing, clearance, recognizable stops, loading, reset and the period switch where offered. Inspect at eye height. Record the device and any stalls. A bird’s-eye view or an isolated room cannot establish access. |
+| **Close study** | A named feature, object, performance or building at a fixed distance, camera or time. Use its specialist brief and existing judge. | Compare to the stated references, check a second view or action and record the actual verdicts. End the agreed experiment even if it fails. Only claim parity for the views, outputs and actions that passed. |
+
+Goals apply **per feature and use**. A church can have a walkable entrance, an overview roof and a close study of the chandelier. Set any distance, cost budget, iteration limit and required output before building. A blocked bridge fails a walk even if the metalwork is perfect. A failed close-up may coexist with a working crossing. Do not lower a brief after seeing a result. Record a new task with the narrower scope and preserve the old finding.
+
+**A useful first assignment** — “Walk from the manor past St Sophia to the footbridge in both periods. Keep surrounding houses at overview quality. Fix anything that breaks the walk. Record visible defects by stop and leave close studies for follow-up.” A later task can isolate one doorway without reopening every roof.
+
+### Write the handoff once
+
+Use these five lines in the existing period, family, route or review note. For a small edit update the relevant lines there. Link existing decisions and tests. Avoid another copy of the evidence or a score for the entire world.
+
+```md
+- Visit — place / period / model key, user action, start → stop → return, target build
+- Goal — overview, walk or close study per part, viewing conditions, exclusions and stop rule
+- Inputs — source IDs and limits, shared IDs and defaults, dated overrides, permitted substitutes
+- Verify — baseline revision, repeatable views or times, route, checks and any device budget
+- Result — revision and observed outcome, where enabled, unresolved issue → next isolated change and recheck
+```
+
+Record three decisions separately. **Does this visit work?** Give the observation or the failed step. **What is supported?** Keep evidence, visual and motion verdicts in their own terms. **Where is it enabled?** Distinguish an isolated study, an opt-in world comparison, a dated placement and a visitor default. Publishing the Lab changes none of those decisions by itself.
+
+### Pick the owner
+
+| Change | Canonical record and process | Keep stable when improving it |
+| --- | --- | --- |
+| Town, terrain, streets and crossings | [Town evidence](#one-library-one-lab-several-towns), [survey procedure](ground-surveys.md), [current visits](worlds.md) | Frame, datum, source IDs, period, anchors, connected routes and collision |
+| Surfaces and weathering | [Shared materials](materials.md), then the component binding | Scale, UV direction, local tint and exposure, other consumers and fallback |
+| Ordinary buildings, plots and repeatable parts | [Template workflow](templates/modelling.md), [resolver example](#start-with-a-house), [rooms](household.md) | Fitted shell, part IDs, doors and paths, explicit overrides, reserved examples |
+| Identified landmark and furnishings | [Landmark workflow](landmarks/modelling.md) and [period index](landmarks/README.md) | Identity, source selection, survey position, camera controls, contact and door states |
+| Ground cover, trees and gardens | [Specimens](vegetation-lod.md) and [garden rules](templates/garden.md) | Root, seed, crown, clearance, changes of detail in motion |
+| People, animals and props | [Life workflow](life.md) | Role, rig, clip, time, contact anchors and prior still and motion judgments |
+| Engine, review and deployment | [Module boundaries](architecture.md), [rendering](rendering.md), [release](#shared-releases) | Same resolved model, saved views, controls, budgets and audience |
+
+**Work independently.** The person assembling a visit owns the connections and names the fallback for each unfinished part. Split work by component. For example, the street builder owns the gate opening and landing, the joinery builder fits a leaf to those anchors and the Life builder adapts the hand contact to the latch. Each records the affected visit and one check for the next person. A contributor can improve one part against that fixed example. Keep the ID, units, anchors and overrides compatible. If an interface must change, migrate its callers and repeat affected visits together. Test a second consumer for shared changes. Compare a previously working route before changing its default. Keep experimental variants removable.
+
+**Keep the standards fixed.** Every goal keeps provenance, uncertainty, rights, privacy, period separation and regression checks. A route using existing parts needs the route checks. A change to a part also follows its specialist workflow. Reuse approved parts or explicitly label a temporary stand-in. A lower goal never grants automatic template selection, a new historical claim, a photographic Pass or permission to publish the visitor site.
 
 ## One library, one Lab, several towns
 
@@ -75,7 +119,7 @@ The example is hypothetical. The [Frička study](../assets/architecture/catalog.
 
 ## Regional houses in practice
 
-Follow [Building templates · G26–G35](templates/modelling.md) for district sampling, family briefs, shared construction, matched renders, independent review and release. Start with [the Bardejov street gable](templates/gable-house/evidence.md). Use the district inventory for new regional analogues and exclude Google Street View and derivatives from this survey. The following local studies include older sources.
+Follow [Building templates · G26–G36](templates/modelling.md) for district sampling, family briefs, shared construction, matched renders, independent review and release. Start with [the Bardejov street gable](templates/gable-house/evidence.md). Use the district inventory for new regional analogues and exclude Google Street View and derivatives from this survey. The following local studies include older sources.
 
 1. **Record the precedent.** Add dated observations to the [bilingual register](../research/README.md). For Street View keep the panorama ID, heading and capture date. Link from the catalogue using the source ID. Do not commit panorama pixels. The existing [Duklianska](../packages/world/duklianska.js), [upper street](../packages/world/upper.js) and [Šarišská](../packages/world/sariska.js) notes document interpreted façades. Watch for obscured openings and later alterations. At Duklianska 27 the earlier red roof in SV-024 and the dark roof in SV-025–027 describe different observed states.
 2. **Describe the transferable feature.** Each [family](../assets/architecture/catalog.js) has a stable ID, period, example dimensions, construction settings, source IDs and a short account of what transfers and what remains an estimate. The same rule applies to shrubs. For a new elevation use [shared components](../assets/architecture/front.js), [surface recipes](../assets/materials/architecture.js) and the [rectangular builder](../assets/architecture/house.js). Keep the building and part names stable when seeding variation. The surface batch uses metric UVs across the triangles of each roof slope.
@@ -176,7 +220,7 @@ The landmark checker validates the records offline. The Lab publishes selected c
 
 ### 1. Identify the change
 
-Fetch and merge the latest shared main branch, preserving other agents' work. Identify the feature, physical state, affected callers, periods and comparison views. Choose the smallest reusable change using the table above. Capture a baseline before editing geometry or appearance. Keep a second view independent of fitting where possible.
+Set the [goal and handoff](#choose-a-goal) and choose the smallest [visit](worlds.md) that exercises it. Fetch and merge the latest shared main branch, preserving other agents' work. Identify the feature, physical state, affected callers, periods and comparison views. Choose the smallest reusable change using the table above. Capture a baseline before editing geometry or appearance. Keep a second view independent of fitting where possible.
 
 ### 2. Inspect and register evidence
 
@@ -248,7 +292,7 @@ Follow the [module boundaries](architecture.md#ownership). Keep the [asset needs
 | Responsibility | What to supply |
 | --- | --- |
 | Asset | Stable ID, English and Slovak labels, date range, seed, dimensions in metres, Y up, footprint, attachment axes and named anchors. A fence accepts endpoints, heights and openings. |
-| Material | Reuse [finishes](../assets/materials/catalog.js) and [blend fields](../assets/materials/tile.js). Specify physical repeat size, sRGB base colour, linear OpenGL +Y normals, occlusion, roughness, height and metalness as appropriate. The current packed blue channel carries height. Preserve roof and board direction. |
+| Material | Follow the [shared material workflow](materials.md). Reuse [finishes](../assets/materials/catalog.js) and [blend fields](../assets/materials/tile.js). Specify physical repeat size, sRGB base colour, linear OpenGL +Y normals, occlusion, roughness, height and metalness as appropriate. The current packed blue channel carries height. Preserve roof and board direction. |
 | World | Resolve dated choices and placement. Build connections and collision from the same dimensions and anchors. Record source ID, date, licence and confidence separately for shape, material and placement. |
 | Renderer | Consume one deterministic asset with indexed geometry, normals, UVs and recoverable vertex tints. Separate opaque, cutout and transparent parts. Control visibility, streaming and detail without changing the underlying asset ID, alignment or collision. |
 
@@ -268,7 +312,9 @@ Run checks from the repository root with Node 24 and Python 3. Use `npm ci` for 
 | Sources and landmark decisions | `node research/find.mjs --check` and `npm run check:evidence` without `--write`. Verify rights and visual claims manually. |
 | Building templates | `npm run check:templates`, review both outputs with [Template Judge v1](templates/modelling.md#template-judge-v1) and record the adoption decision. |
 | Landmark cameras and finishes | [Camera register](photo-lab.md#maintain-the-register), `node --test tests/landmarks.test.js tests/mineral.test.js` and [lighting checks](photo-lab.md#check-the-surfaces-and-lighting). |
-| World geometry or street | `npm run check:world` and, after building the Lab, `npm run check:street` for the upgraded street. |
+| People and animals | `npm run check:life` with the packed inputs and the [still and motion review](life.md#procedure) for affected actions. |
+| World geometry or street | `npm run check:world` and, after building the Lab, `npm run check:street` for Duklianska. |
+| Shared visit or engine | After building the Lab, `npm run check:visit` for the [Lab and a temporary visitor build](architecture.md#regression-checks). Follow the [visit-specific checks](worlds.md#run-the-checks). |
 | Rendering | Use the [same-view comparison](rendering.md#render-from-the-same-view-in-cycles) and [route benchmark](duklianska-2026.md#checks-and-deployment). A CPU check cannot establish device frame rate. |
 
 Turn an open question into a concrete next task, for example “Find a dated west view that distinguishes tiles from sheet joints.” Identify the affected period and what the answer would change.
@@ -278,8 +324,8 @@ Turn an open question into a concrete next task, for example “Find a dated wes
 Unless the user specifies another workflow, finish every repository change on shared `main` and redeploy the existing [Asset Lab](https://zborov-lab.bodikp.chatgpt.site/). GitHub records the source. Sites publishes a separate build.
 
 1. **Integrate and push.** Fetch `origin/main` and merge it into `main`. Preserve other contributors’ work, review the staged diff and commit only this task. Push to `origin/main`. If the branch advances, fetch, merge, retest and retry. Never force-push shared work.
-2. **Prepare the full Lab.** Restore matching [Cycles plates and light maps](household.md#reproduction--reprodukcia), [G7 pairs](g7.md#reproduction--reprodukcia) and [G8 views](g8.md#reproduce). Regenerate stale inputs with `npm run cycles`, `npm run render:g7` or `npm run render:g8` as needed. For a matching G7 cache, set `ZBOROV_G7_CACHE` to the previous release's absolute `dist/world` path.
-3. **Build the pushed revision.** Run `npm run build -- "$(git rev-parse HEAD)"`, then `npm run check:plates` and `npm run check:daylight`. Confirm `dist/revision.json` and preserve the full gallery of 90 plates, 30 light maps, five G7 pairs and seven G8 views, plus the original 24 survey views, eight more street-gable views, 12 residential plot views and eight Košice views. Check the village life rigs and textures against the previous Lab. Compare the media with the previous release.
+2. **Prepare the full Lab.** Restore matching [Cycles plates and light maps](household.md#reproduction--reprodukcia), [G7 pairs](g7.md#reproduction--reprodukcia) and [G8 views](g8.md#reproduce). Regenerate stale inputs with `npm run cycles`, `npm run render:g7` or `npm run render:g8` as needed. Set `ZBOROV_G7_CACHE` to the previous release’s absolute `dist/world` path for compatible G7, survey, property, square and Life inputs. Check local exports first as some packers prefer them. Regenerate changed sets via `npm run render:survey`, `npm run render:properties` or `npm run render:square`. See [Life inputs](../README.md#rebuild-the-people-and-hens).
+3. **Build the pushed revision.** Run `npm run build -- "$(git rev-parse HEAD)"`, then `npm run check:lab` for the galleries, household plates, daylight maps and Life. Development builds can skip missing galleries. Restore missing inputs before publishing. Confirm `dist/revision.json` and preserve the full gallery of 90 plates, 30 light maps, five G7 pairs and seven G8 views, plus the original 24 survey views, eight more street-gable views, 12 residential plot views and eight Košice views. Check the village life rigs and textures against the previous Lab. Compare the media with the previous release.
 4. **Publish safely.** Recheck GitHub, the current Site version and the [live revision](https://zborov-lab.bodikp.chatgpt.site/revision.json) immediately before publishing. Keep a newer deployment that includes this work. If shared main has advanced, integrate and rebuild. Publish only the verified `dist/` to the existing Lab, preserving its audience. Keep the Site checkout, manifest and credentials outside the source repository.
 5. **Verify and hand off.** Match the live revision to GitHub. Report the commit, affected Lab view, checks, scope and remaining uncertainty. If a rollback is requested, rebuild the selected prior revision with matching media.
 

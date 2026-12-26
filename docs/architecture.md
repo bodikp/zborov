@@ -61,7 +61,11 @@ See [Shared releases](world-building.md#shared-releases) for both release paths.
 
 ## Regression checks
 
-Run node tools/check-immersive.mjs after each immersive build to construct the
+After `npm run build`, use **`npm run check:visit`** with Python Playwright and Chromium. It assembles the visitor model from the current checkout in a temporary directory, ignoring `ZBOROV_ARCHIVE` and preserving `exports/site-zborov/`. It checks scene switching with Three.js, then opens the built Lab and the temporary visitor entry point in separate Chromium contexts with local files. No server, account or publication is needed.
+
+The [replay](../tools/check-replay.py) compares the furnished yard flight and main crossing walk in 2026. It checks movement, projection, mode and sampled scene geometry. A change in either entry point can break the comparison. Rebuild the Lab before diagnosing a difference. The replay covers neither an entire street nor the restricted archive. Use [the visit checks](worlds.md#run-the-checks) for the route, then inspect it on device.
+
+Run `node tools/check-immersive.mjs` after each immersive build to construct the
 scene with canvas stand-ins and cycle 1680, 1955, 2026 and 1680. This checks
 scene construction and visibility, not browser shaders or performance.
 Run npm run prepare:world -- homestead to exercise the shared export path.

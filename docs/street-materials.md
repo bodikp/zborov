@@ -1,5 +1,7 @@
 # Street materials and full-scale studies
 
+For current work use the [shared material procedure](materials.md). This note records the early street experiments.
+
 Use **Assets → Materials** in the Lab to inspect the first 24 bilingual surfaces, then **Scenes** to walk the three 104 × 136 m studies. The map is procedural. The public village, historical layers and survey measurements are untouched.
 
 The [construction and farmstead studies](../research/materials/study.md) extend the same catalogue with 35 surfaces, eight bays and two illustrative farmsteads. Open `/materials.html` for photographs.

@@ -6,6 +6,8 @@ Use this workflow for a new landmark, a different period or one changed detail. 
 
 [Evidence and scope](#evidence-and-scope) → [Cameras](#fit-the-cameras) → [Construction](#build-the-model) → [Materials](#use-and-create-shared-materials) → [Renders](#render-and-compare) → [Independent review](#independent-review) → [Release](#record-and-release)
 
+Set the [goal for this visit](../world-building.md#choose-a-goal) in the parity brief. An overview can limit resemblance to placement and visible massing. Keep the judge’s realism scale unchanged. A walk adds approach, ground contact, openings and sightlines. Name the exact interior, fitting or other feature for close work. Preserve the inventory, period decisions and independent review for changed features at every scope. Keep previous failures. Record untested details as outside this task or Unverified. Traversing an unchanged landmark does not reopen its entire photo review.
+
 **Before editing** save the current revision, read the period files and capture the existing views. **After each change** rerender the same views and a second angle. **Before claiming parity** check photographic realism and resemblance independently. Record a failure even when the change improves the model.
 
 ## Evidence and scope
@@ -62,22 +64,7 @@ Before modelling, enter the proposed choice in **Decisions**. Cite only Compare,
 
 ## Use and create shared materials
 
-Inspect the [Materials Lab](https://zborov-lab.bodikp.chatgpt.site/materials.html), [catalogue](../../assets/materials/catalog.js), [architectural recipes](../../assets/materials/architecture.js) and the component's current binding before adding a texture. Check a broad area, a return and a close detail under ordinary and diffuse light. Decide whether the defect follows the mesh, UVs, light or material.
-
-| Observation | Action | Check |
-| --- | --- | --- |
-| Wall outlines change with the silhouette | Build the return, reveal, drip edge or projecting sill. Use a small shader roll for fine highlights. | Verify depth at an oblique angle and inspect the cast shadow. |
-| Existing finish has the right structure | Reuse `skim` or `limewash` for plaster, `standing` for sheet roofs, `joinery` for timber and `ashlar` for masonry where supported. | Count units across a known width. Check grain direction and seams across adjoining faces. |
-| Existing finish has the wrong response | Adjust physical scale, pigment, normal strength, roughness and wear independently. Keep the building's tint and evidence local. | Compare a fixed camera with the original recipe and another angle in softer light. |
-| A repeatable construction needs distinct properties | Add a named parameterised recipe or component material and share it across render paths. Brass fittings need their own response, separate from roof sheet seams. | Check highlights, texture scale and fallback on a second object. |
-| No existing tile can represent the process | Add a shared surface family with documented evidence, physical units and defaults. | Inspect a swatch, two applications, near and distant views and a repeated tile boundary. |
-
-**For a new shared surface**
-
-1. Give it a stable ID, English and Slovak names, material process, dry colour, feature sizes and reference IDs. Define millimetre dimensions at the [catalogue](../../assets/materials/catalog.js) scale of 1,200 mm per tile. Use a deterministic seed and bounded controls. Keep building names, camera IDs, stains and period colour choices out of the recipe.
-2. Extend the [tile generator](../../assets/materials/tile.js) and [map adapter](../../assets/materials/mesh.js) as needed. Generate colour without baked shadows, relief, normals and packed occlusion and roughness. Keep colour in sRGB and data maps linear. Check real joint widths and avoid obvious repetition. Use separately authored materials for non-tiled features such as a woven border.
-3. Set defaults in [architecture.js](../../assets/materials/architecture.js). Bind by component in `applyLandmarkFinish` or the corresponding shared assembly. Reuse one `finishLibrary` per scene and dispose it with the scene. Changing `seed`, `wear`, `wet`, `contrast` or `roughnessFloor` can allocate another map set. Prefer `bump`, `gain`, `ao`, `roughness` and `metalness` for response changes that can share maps.
-4. Check the live, offline and applicable village bindings, including any simplified fallback. Verify scale, shading across subdivisions, map reuse, filtering and the cost of new textures. Add a regression test in [materials](../../tests/materials.test.js) or [mineral finishes](../../tests/mineral.test.js). Test another consumer and an unchanged period. Record which uses remain untested.
+Use the [shared material procedure](../materials.md) to inspect existing finishes, adjust a recipe or create a surface in physical units. For a landmark, begin with the [current binding](../../assets/materials/architecture.js). Keep the local tint, grade and documented condition in the period record. Compare the same wall on a return and from the approach. Rebuild any affected bakes and check the village and isolated render separately.
 
 **For plaster and wear** set one coat origin per building, period and grade. Keep it continuous across panels. Expose only weather-facing surfaces. Attach runoff to a real sill and splash to the local ground. Give each persistent mark a source, location, extent and confidence. Avoid painting shadows, general grime or one period's damage into the base tile. See [the painter example and tests](surface-review.md#use-on-another-building).
 
@@ -130,7 +117,7 @@ Keep the two verdicts separate. Do not average them across categories, cameras, 
 
 Update **Decisions** and **Review** in every affected period file in the same change. Save the revision or working base, scope, settings, control and check errors, judge version, one result per view and output, what improved, what regressed and the next test. A shared review can be linked from both period files. Keep earlier findings. Unavailable views remain unverified. A passing test suite establishes technical readiness only.
 
-Run the applicable checks from the repository root with Node.js 22 or later and dependencies installed with `npm ci`.
+Run the applicable checks from the repository root with [the shared toolchain](../architecture.md) and dependencies installed with `npm ci`.
 
 ```sh
 node research/find.mjs --check
@@ -150,7 +137,7 @@ Use Git history for revisions within a state. For a different physical state, ad
 ```md
 ## Parity brief
 
-- **Target** — Name the era, physical state, interior or exterior and normal viewing conditions.
+- **Target** — Name the era, state, visit goal, distance, interior or exterior, lighting and stop rule.
 - **Judge** — List features that count toward parity, including which attached objects belong.
 - **Context only** — Name adjacent objects and boundaries, and where they will be reviewed.
 - **Ignore** — Exclude camera effects, temporary changes and concealed areas.

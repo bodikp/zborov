@@ -85,7 +85,19 @@ function inspectionYard(grid,height){
   const [x,z]=grid(u,v);
   anchor={x,z,y:height(x,z),grid,height};
   yard.position.set(x,anchor.y,z);
+  // Engine startup can inspect the yard before the router runs. Only an
+  // explicit residential plot should start with an empty mounting point.
+  if(!engine||current.kind!=='property')showHomestead();
   return yard;
+}
+function showHomestead(){
+  if(!legacy){
+    legacy=homestead(anchor.grid,anchor.height);
+    legacy.position.set(0,0,0);
+    yard.add(legacy);
+  }
+  legacy.visible=true;
+  yard.position.set(anchor.x,anchor.y,anchor.z);
 }
 function unmount({keepMaps=false}={}){
   if(!lot)return;
@@ -231,9 +243,8 @@ function route(){
   }else engine.village(cameras[current.source??id]);
   distance=20;
   if(kind==='demo'){
-    if(!yard)engine.inspectLayer(true);
-    if(!legacy){legacy=homestead(anchor.grid,anchor.height);legacy.position.set(0,0,0);yard.add(legacy)}
-    legacy.visible=true;yard.position.set(anchor.x,anchor.y,anchor.z);
+    if(yard)showHomestead();
+    else engine.inspectLayer(true);
   }
   if(!property)engine.inspectLayer(kind==='demo');
   const setup=id==='duklianska'?startStreet(engine).catch(e=>notice(e.message,true)):null;

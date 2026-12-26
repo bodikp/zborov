@@ -2,7 +2,9 @@
 
 [Explore Zborov](https://zborov.bodikp.chatgpt.site/) · [1955 village](https://zborov.bodikp.chatgpt.site/#1955/village-3) · [Asset Lab](https://zborov-lab.bodikp.chatgpt.site/)
 
-[G13 · Duklianska 2026](https://zborov-lab.bodikp.chatgpt.site/production.html#duklianska) · [Five-house pilot](https://zborov-lab.bodikp.chatgpt.site/production.html?pilot#duklianska) · [Rendering and testing](docs/duklianska-2026.md)
+**Building a world?** [Choose the goal](docs/world-building.md#choose-a-goal) · [See which visits work](docs/worlds.md) · [Shared materials](docs/materials.md) · [Building templates](docs/templates/modelling.md) · [Landmarks](docs/landmarks/modelling.md) · [People and animals](docs/life.md)
+
+[G13 and G36 · Duklianska 2026](https://zborov-lab.bodikp.chatgpt.site/production.html#duklianska) · [Five-house pilot](https://zborov-lab.bodikp.chatgpt.site/production.html?pilot#duklianska) · [Rendering and testing](docs/duklianska-2026.md)
 
 [G8 · Duklianska 26–30](https://zborov-lab.bodikp.chatgpt.site/g8.html) · [Clusters and Cycles / Klastre a Cycles](docs/g8.md)
 
@@ -67,7 +69,7 @@ Open `/materials.html` in the Lab build to browse 59 procedural surfaces side by
 
 ## Run the lab
 
-Use Node.js 22 or newer and npm. WebGL 2 is recommended.
+The [shared build](docs/architecture.md) uses Node 24, npm and Python 3. WebGL 2 is recommended.
 
 ```sh
 npm ci
@@ -75,7 +77,9 @@ npm run build
 npm run serve
 ```
 
-Open [the lab](http://127.0.0.1:4173/), [a cherry](http://127.0.0.1:4173/#cherry-medium-b/tree), [an oak leaf comparison](http://127.0.0.1:4173/#oak-medium/leaf/compare) or [the orchard](http://127.0.0.1:4173/#scenes/orchard/orbit). The static build includes Three.js, fonts, license files, the generated texture atlas and the reference photographs. External source links require internet access.
+For an end-to-end check after the build, run `npm run check:visit` with Python Playwright and Chromium installed. This compares two short motions in the Lab and a temporary visitor build. See [route checks and limitations](docs/worlds.md#run-the-checks). For publication use the [full Lab checks](docs/world-building.md#shared-releases).
+
+Open [the lab](http://127.0.0.1:4173/), [a cherry](http://127.0.0.1:4173/#cherry-medium-b/tree), [an oak leaf comparison](http://127.0.0.1:4173/#oak-medium/leaf/compare) or [the orchard](http://127.0.0.1:4173/#scenes/orchard/orbit). The static build includes Three.js, fonts, license files, the generated texture atlas and links to photographic references. External images require internet access.
 
 - **[Photo Lab](http://127.0.0.1:4173/landmarks.html#R38)** compares St Sophia, Šerédy manor, [St Margaret](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#M02) and [St Anne](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-158) with photographs. Pick a camera on the plan, drag the wipe across the image or fit another angle using matching corners. These photographs load from the credited sites or a local file. Run `npm run build:photo-lab` for a standalone viewer and camera data.
 - **Assets** filters by Slovak, English, scientific or internal name. Search works without diacritics. Each tree has three sizes and three independently seeded growth forms. Rotate by dragging, zoom with the wheel or pinch, and pan with a right-drag or two fingers. Tap a leaf to inspect that instance. Use the bark, branch and foliage views to compare against photographs.

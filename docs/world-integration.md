@@ -2,6 +2,8 @@
 
 [G6 and G7 results · Výsledky G6 a G7](g7.md)
 
+For the current workflow see [visit goals](world-building.md#choose-a-goal) and [working routes](worlds.md). The following proposal records the earlier milestones and their proposed tests.
+
 **Proposal · Návrh**  |  [G5 rooms / Izby](https://zborov-lab.bodikp.chatgpt.site/rooms.html)  ·  [Street studies / Ulice](street-materials.md)  ·  [Rendering](rendering.md)  ·  [Applications](architecture.md)
 
 ## English

@@ -6,6 +6,8 @@ A family is a repeatable way to construct a building. Judge it by the range of c
 
 Keep one directory for the family, a file for each evidenced physical state and a running review. Keep placements in the world data. A family improvement should reach compatible placements on rebuild. An exceptional building can use the same windows and roofs in an individual assembly.
 
+Choose the [visit and goal](../world-building.md#choose-a-goal) before selecting a family. Reuse an existing assignment for a first walk. Record which gates or entrances must function and where a shell suffices. A placement edit checks the affected property, neighbouring joins and route. Changing the family or broadening automatic use still requires the design, review and transfer work below. Keep the placement decision separate from the family verdict.
+
 ## G26 · Survey
 
 1. Define the geography, period, question and **reserved villages before design**. Keep every view of the same property, development and visit together. When uncertain, group the whole village. Record repeated photographers, shared drives and prior exposure. To test a new photographer or district, reserve those separately.
@@ -36,7 +38,7 @@ For each decision separate observation, interpretation, artistic choice and unce
 
 ## G29 · Build once
 
-Use the [resolver](../../assets/architecture/resolve.js), [house builder](../../assets/architecture/house.js), shared [components](../../assets/architecture/components.js) and [material procedure](../landmarks/modelling.md#use-and-create-shared-materials). Inspect existing recipes before making another finish. Keep relief, seams, grain direction and weathering in physical units. Use geometry for visible depth, contact, parallax and shadows. Separate tint from texture. Inspect a return, an opening, the base and a broad repeat under different lighting. Test the smallest and largest supported forms, overrides, a second family and an older state. Keep gates, walks and steps on common anchors.
+Use the [resolver](../../assets/architecture/resolve.js), [house builder](../../assets/architecture/house.js), shared [components](../../assets/architecture/components.js) and [material procedure](../materials.md). Inspect existing recipes before making another finish. Keep relief, seams, grain direction and weathering in physical units. Use geometry for visible depth, contact, parallax and shadows. Separate tint from texture. Inspect a return, an opening, the base and a broad repeat under different lighting. Test the smallest and largest supported forms, overrides, a second family and an older state. Keep gates, walks and steps on common anchors.
 
 ## G30 · Render and review
 

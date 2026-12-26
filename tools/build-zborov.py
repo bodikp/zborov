@@ -7,7 +7,10 @@ os.chdir(root)
 subprocess.run(['node','tools/check-public.mjs'],check=True)
 out=root/'exports/site-zborov'
 lab='--lab' in sys.argv
-archive=Path(os.environ['ZBOROV_ARCHIVE']).resolve() if not lab and os.getenv('ZBOROV_ARCHIVE') else None
+visit='--check-visit' in sys.argv
+if visit and (lab or not (root/'dist/production.js').is_file()):
+    sys.exit('Run npm run build first, then npm run check:visit separately.')
+archive=Path(os.environ['ZBOROV_ARCHIVE']).resolve() if not (lab or visit) and os.getenv('ZBOROV_ARCHIVE') else None
 TEXTURES=['carpentryOak.webp', 'carpentryShake.webp', 'carpentryShakeN.webp', 'carpentryTile.webp', 'carpentryTileN.webp', 'cliff.webp', 'cliffn.webp', 'cobblestone_floor_01_diff.webp', 'cobblestone_floor_01_nor_gl.webp', 'grass.webp', 'leaves.webp', 'meadow.webp', 'normal.webp', 'oak.png', 'path.webp', 'plaster.webp', 'plastern.webp', 'sky.webp', 'stones.webp', 'tree0.webp', 'tree1.webp', 'tree2.webp', 'tree3.webp', 'wood_table_001_diff.webp', 'wood_table_001_nor_gl.webp']
 def copy(a,b):
     if a.is_symlink() or not a.is_file(): raise ValueError(a.name)
@@ -88,6 +91,11 @@ with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
     (dest/'index.html').write_text(page.replace('src="model.js"',f'src="model.js?v={digest(bundle)}"'))
     (dest/'revision.json').write_text(json.dumps(dict(revision=os.getenv('REVISION','local'),archive=bool(archive),model=digest(bundle))))
     os.chdir(root)
+    # Compare the two public builds offline. Never overwrite a visitor export.
+    if visit:
+        subprocess.run(['node','tools/check-immersive.mjs',stage,'--public'],check=True)
+        subprocess.run([sys.executable,'tools/check-replay.py','--local',dest],check=True)
+        sys.exit(0)
     if archive:
         subprocess.run(['node','tools/check-immersive.mjs',stage],check=True)
     if out.exists():shutil.rmtree(out)

@@ -44,7 +44,7 @@ In Plan or Walk choose **Home I** or **Home II**. Open the item list or tap a pi
 
 ## Reproduction · Reprodukcia
 
-Use Node.js 22+ and Blender 4.3 with Cycles. Install dependencies with `npm ci`. Source geometry and receipts use Y up, metres. Render output stays under `exports/`.
+Use the [shared toolchain](architecture.md) and Blender 4.3 with Cycles. Install dependencies with `npm ci`. Source geometry and receipts use Y up, metres. Render output stays under `exports/`.
 
 ```sh
 npm test

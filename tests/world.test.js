@@ -5,6 +5,21 @@ import {readFileSync} from 'node:fs';
 import {plan,survey,hitTest} from '../apps/world/map.js';
 import {build} from 'esbuild';
 import {resolve,dirname} from 'node:path';
+import {passage} from '../packages/world/villageWalk.js';
+import {villageOrigins} from '../packages/world/waypoints.js';
+import {at} from '../packages/world/atlas.js';
+
+// Collision alone would also pass if the path missed a stop. Allow the two
+// street networks to change length and shape independently between visits.
+for(const year of [1955,2026])test(year+' walk connects the manor, St Sophia and footbridge viewpoints',()=>{
+  const route=passage(year);
+  assert(route.church>0&&route.church<route.length);
+  for(const [i,d] of [0,route.church,route.length].entries()){
+    const [name,[u,v]]=villageOrigins[i];
+    const [x,z]=route.sample(d),[a,b]=at(u,v);
+    assert(Math.hypot(x-a,z-b)<1e-6,name+' stop left the route');
+  }
+});
 
 test('Lab links to the plan and the import map covers the entire viewer bundle',async()=>{
  const page=readFileSync('apps/asset-lab/index.html','utf8');
