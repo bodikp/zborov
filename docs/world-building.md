@@ -27,6 +27,8 @@ Use [Cathedral square](../kosice/square.md) as the first block. Put the bounded 
 
 Publish it through [Places](../apps/asset-lab/places.html) and the [existing Lab catalogue](../apps/asset-lab/catalogue.js). Use the same resolved assets, camera coordinates, aspect and vertical field of view for the live model and the offline renders. Include a roof view, opposing approaches, at least one ordinary street and reciprocal interior views when the evidence supports them. Link the comparison photographs, record which are held out and keep uncalibrated study cameras out of the photographic register. Test sightlines against adjacent walls and trees as well as the target.
 
+Use [Košice](../kosice/cathedral-survey.md) as a worked example for a new town. Reproduce measurements from local files with a town reducer. Preserve the coordinate system, masks, sample counts, height datum and disagreements. Register photo controls and unused checks separately in native pixels. [Photo Lab](photo-lab.md#košice) uses the same camera controls, renderer conventions and export format across towns. Supply a town frame and scene adapter for new subjects. Check each optical axis against the composed scene before accepting the fit.
+
 Run `npm run render:square` for the eight Košice views whenever their inputs change. [The packer](../tools/square-plates.mjs) checks the scene dependency signature and hashes for all eight views, first under `exports/square`, then in the previous Lab beside `ZBOROV_G7_CACHE`. A development build without plates can open Explore 3D. Preserve the full set for publication.
 
 ### Filing evidence beyond photographs

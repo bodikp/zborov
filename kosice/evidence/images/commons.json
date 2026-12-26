@@ -455,8 +455,10 @@
     "tags": [
       "2000+",
       "cathedral",
-      "north portal"
-    ]
+      "north portal",
+      "thumbnail checked"
+    ],
+    "notes": "North relief in two tiers below a cusped pointed frame."
   },
   {
     "id": "KE-WM-11118773",
@@ -471,8 +473,10 @@
     "tags": [
       "2000+",
       "cathedral",
-      "portal"
-    ]
+      "portal",
+      "thumbnail checked"
+    ],
+    "notes": "West portal with vertical fields above a central entry."
   },
   {
     "id": "KE-WM-11118786",
@@ -486,8 +490,10 @@
     "license": "Public domain",
     "tags": [
       "2000+",
-      "cathedral"
-    ]
+      "cathedral",
+      "thumbnail checked"
+    ],
+    "notes": "South porch vault ribs converge at a pendant above the inner doors."
   },
   {
     "id": "KE-WM-11119418",

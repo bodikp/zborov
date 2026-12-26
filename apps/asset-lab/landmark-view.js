@@ -5,16 +5,18 @@ import {grounds} from './landmark-grounds.js';
 import {closedDoors} from '../../packages/world/landmarkFinish.js';
 import {landmarks,frames} from '../../packages/world/heritage.js';
 import {at,angle,k} from '../../packages/world/atlas.js';
-import {bearing,gridPoint,siteIndex} from './landmark-camera.js';
+import {bearing,gridPoint,siteIndex,cathedral} from './landmark-camera.js';
 import {applyView,shot} from '../../packages/renderer/shot.js';
 
 // Camera positions are in the exterior painter frame. Only horizontal distances
 // use the survey scale. Pitch looks up, roll is clockwise in the image.
 export function place(camera,index,pose,aspect){
-  const [u,v,h,a]=frames[index], [X,Z]=at(u,v);
+  const [u,v,h,a]=index===cathedral?[0,0,0,-angle]:frames[index];
+  const [X,Z]=index===cathedral?[0,0]:at(u,v);
+  const scale=index===cathedral?1:Math.sqrt(k);
   const [x,y,z,yaw,pitch,fov,shift=0,roll=0]=pose;
   const rad=T.MathUtils.degToRad;
-  const eye=new T.Vector3(x/Math.sqrt(k),y,z/Math.sqrt(k))
+  const eye=new T.Vector3(x/scale,y,z/scale)
     .applyAxisAngle(new T.Vector3(0,1,0),a+angle).add(new T.Vector3(X,h,Z));
   const target=new T.Vector3(0,0,-8)
     .applyEuler(new T.Euler(rad(pitch),a+angle-rad(yaw),0,'YXZ')).add(eye);
@@ -33,7 +35,8 @@ export function cameraRecord(source,row,kind){
   // Trigonometric functions can differ in the last digit across JS engines.
   for(const key of ['eye','target'])camera[key]=camera[key].map(n=>+n.toFixed(7));
   return {...row,closed:row.closed??defaultClosed(source),site:source.site,kind,source:source.source,camera,
-    grid:{epsg:8353,east:+(u-255840).toFixed(5),north:+(-1167770-v).toFixed(5),
+    grid:i===cathedral?{frame:'ke-square',x,z,heightAboveSite:y,bearing:+bearing(i,yaw).toFixed(5)}:
+      {epsg:8353,east:+(u-255840).toFixed(5),north:+(-1167770-v).toFixed(5),
       heightAboveSite:y,bearing:+bearing(i,yaw).toFixed(5)}};
 }
 

@@ -1,4 +1,4 @@
-# Zborov Photo Lab
+# Photo Lab · Zborov and Košice
 
 Use the same viewpoint to compare a photograph with the 2026 model. Start with [St Sophia from the road](http://127.0.0.1:4173/landmarks.html#R38), [the central aisle](http://127.0.0.1:4173/landmarks.html#R50) or [the manor entrance](http://127.0.0.1:4173/landmarks.html#S21).
 
@@ -6,7 +6,19 @@ Use the same viewpoint to compare a photograph with the 2026 model. Start with [
 
 With Node.js 22 or newer, run `npm ci`, `npm run build` and `npm run serve`. Open a landmark and choose **Photo Lab** in its study bar. You can also search for a camera ID from Assets or Scenes. WebGL 2 shows the full surface treatment. A software preview uses simpler shading when WebGL is unavailable. The village viewer links directly to the study for the selected building.
 
-For a portable copy, run `npm run build:photo-lab`. Open `exports/photo-lab.html` in a WebGL browser. The model, plan, source register, cameras, sky and daylight maps are embedded. The accompanying `exports/zborov-cameras.json` contains all placed cameras and their control points. Both builds request the selected reference from the credited site. Use **Load local photo** for offline review.
+For a portable copy, run `npm run build:photo-lab`. Open `exports/photo-lab.html` in a WebGL browser. The model, plan, source register, cameras, sky and daylight maps are embedded. The accompanying `exports/zborov-cameras.json` contains the Zborov cameras and their control points. Both builds request the selected reference from the credited site. Use **Load local photo** for offline review.
+
+## Košice
+
+Choose **Košice** in the same viewer or open the [south front](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-192132), [north entrance](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11083245), [sanctuary](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-43591043) or [reverse view](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-FM-335231). The square’s **Photo Lab** link opens the matching study for each cathedral view. **Square** returns to the composed scene. Its eight illustrations have different cameras. In Photo Lab, **Grounds** brings the rest of the square into the exterior WebGL views. The software preview keeps the cathedral and paving. Both use fixed doors and live shading. The Zborov daylight maps apply only to Zborov.
+
+Select **Points** and **Overlay**. Orange circles and green crosses show each measured and projected pair. Blue squares and dashed lines show the separate checks. Try the reverse view first. The three gallery arches nearly align while the nearer pulpit drifts. A fit to a single wall can conceal large depth errors. Load the uncropped local original if the source host blocks the image. Changing image dimensions hides the reference checks.
+
+The [measurement file](../kosice/cameras.json) holds eight exterior and five interior views. We marked features manually on 480-pixel-wide full frames and scaled them back to delivered pixels. Each row contains a starting pose, fit points and withheld checks in the order described below. The [register](../kosice/register.mjs) joins credits by inventory ID and refits from those starts on every build. The plan is schematic. Local +x points east, +z south and y up, in metres from [the square origin](../kosice/square.md). Exported `grid.frame` is `ke-square`. The standalone copy writes `exports/kosice-cameras.json` and the live viewer saves edits separately for each town. The source checks stay with the original register.
+
+The initial eye height is 1.65 m except for the steep porch view KE-WM-11119443 at 1.60 m. The robust fit penalises drift from the starting pose, with horizontal scales of 1 m in nearby street views, 11 m for the two approaches along Alžbetina and 4 m indoors. Height, yaw, pitch, vertical field, shift and roll scales are 0.36 m, 12°, 12°, 18°, 0.045 image heights and 2°. These are modelling choices. Lens distortion and geolocation remain unresolved. The two far western stations fall outside the 200 m patch. The missing parts of the street cannot check either camera.
+
+Run `node kosice/register.mjs` for the mean pixel distances as percentages of full width. Run `npm run render:square -- --registered` for the 13 matched Cycles frames in `exports/square-registered/`. Append an ID for one comparison. Override the default 480-pixel width and four samples for detail work. Run `node --test tests/kosice-cameras.test.js` for projection, sightline and roof checks. See the [results by view](landmarks/ke-elisabeth/versions/2026.md#second-visual-check) and [roof measurements](../kosice/cathedral-survey.md).
 
 ## Check the surfaces and lighting
 
@@ -98,6 +110,8 @@ In the parish studies **Grounds** shows the neighbouring building at its survey 
 - **Copy camera link** on a served page encodes the source ID, pose and door state. The recipient needs access to the same build. Send camera JSON separately for custom control points. The standalone file uses export and import for sharing.
 
 ## Maintain the register
+
+For Košice see the [cathedral register](#košice). The following placement and grid conventions describe Zborov.
 
 [landmark-register.mjs](../tools/landmark-register.mjs) joins the four building tables in the catalogue to [landmark-views.json](../assets/scenes/landmark-views.json) by ID. Keep one row per record. Use a null pose for unplaced records. To promote an edited placement, copy its pose, aspect, width and points into the matching entry. Omit points for estimates. Keep the source date and credit in the catalogue.
 

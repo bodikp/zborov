@@ -1,7 +1,10 @@
 import {k} from '../../packages/world/atlas.js';
 import {frames,landmarkIds} from '../../packages/world/heritage.js';
 
+// Separate local metre frame. No Zborov painter transform or survey origin.
+export const cathedral='ke-elisabeth';
 export function siteIndex(site){
+  if(site===cathedral)return cathedral;
   const index=landmarkIds.indexOf(site);
   if(index<0)throw Error('Unknown landmark '+site);
   return index;
@@ -12,21 +15,24 @@ const {cos,sin,tan,hypot}=Math;
 // x, height, z, yaw, pitch, vertical FOV, principal point shift, image roll.
 export const limits=[[-250,250],[.1,80],[-250,250],[-720,720],[-89,89],[6,115],[-.7,.7],[-45,45]];
 export const clamp=(x,i)=>Math.max(limits[i][0],Math.min(x,limits[i][1]));
-export const bearing=(index,yaw)=>(yaw-frames[index][3]/rad+1080)%360;
+export const bearing=(index,yaw)=> (yaw-(index===cathedral?0:frames[index][3]/rad)+1080)%360;
 export function gridPoint(index,x,z){
+  if(index===cathedral)return [x,z];
   const [u,v,,a]=frames[index];
   return [u+x*cos(a)+z*sin(a),v-x*sin(a)+z*cos(a)];
 }
 export function localPoint(index,u,v){
+  if(index===cathedral)return [u,v];
   const [x,z,,a]=frames[index];
   return [(u-x)*cos(a)-(v-z)*sin(a),(u-x)*sin(a)+(v-z)*cos(a)];
 }
 
 // Match the WebGL lens without a GPU. Pixel coordinates are measured on the
 // registered image width, with the original aspect ratio including captions.
-export function project([x,y,z,yaw,pitch,fov,shift,roll],[X,Y,Z],width,aspect){
+export function project([x,y,z,yaw,pitch,fov,shift,roll],[X,Y,Z],width,aspect,site){
+  const scale=site===cathedral?1:Math.sqrt(k);
   const a=yaw*rad,b=pitch*rad,r=roll*rad;
-  const dx=(X-x)/Math.sqrt(k),dy=Y-y,dz=(Z-z)/Math.sqrt(k);
+  const dx=(X-x)/scale,dy=Y-y,dz=(Z-z)/scale;
   const u=dx*cos(a)+dz*sin(a),v=dx*sin(a)-dz*cos(a);
   const t=v*sin(b)-dy*cos(b),depth=v*cos(b)+dy*sin(b);
   if(depth<.055)return null;
@@ -34,9 +40,9 @@ export function project([x,y,z,yaw,pitch,fov,shift,roll],[X,Y,Z],width,aspect){
   return [width*.5+(u*cos(r)-t*sin(r))*f,h*(.5+shift)+(t*cos(r)+u*sin(r))*f];
 }
 
-export function residuals({points,width,aspect,pose}){
+export function residuals({points,width,aspect,pose,site}){
   return points.map(p=>{
-    const q=project(pose,p,width,aspect);
+    const q=project(pose,p,width,aspect,site);
     return q?[q[0]-p[3],q[1]-p[4]]:null;
   });
 }
@@ -61,11 +67,16 @@ function solve(matrix){
 // Local fit, not geolocation. Scales keep shift and angle steps comparable to
 // distance steps. Reject candidate steps that put an anchor behind the camera.
 export function refine(record){
-  const {width,points,interior}=record;
+  const {width,points,interior,prior}=record;
   if(points.length<6)return null;
   const error=pose=>{
     const delta=residuals({...record,pose});
-    return delta.includes(null)?null:delta.flat().map(d=>d/width);
+    if(delta.includes(null))return null;
+    const errors=delta.flat().map(d=>d/width);
+    // Especially on nearly planar crops, bound drift in eye level, lens
+    // shift and roll. Prior scales are modelling choices, not EXIF data.
+    if(prior)for(let i=0;i<8;i++)errors.push(.012*(pose[i]-record.start[i])/prior[i]);
+    return errors;
   };
   const scale=[interior?1:5,.45,interior?1:5,6,6,8,.045,1.4];
   const loss=v=>v.reduce((sum,x)=>sum+hypot(.012,x)-.012,0);

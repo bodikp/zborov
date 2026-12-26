@@ -1,4 +1,5 @@
 // Standalone review copy. Only the selected source photograph needs a network.
+import {registerCathedral} from '../kosice/register.mjs';
 import {build} from 'esbuild';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
@@ -6,7 +7,7 @@ import {neighbourhood,registerLandmarks} from './landmark-register.mjs';
 import {cameraRecord} from '../apps/asset-lab/landmark-view.js';
 
 process.chdir(fileURLToPath(new URL('..',import.meta.url)));
-const records=registerLandmarks();
+const records=registerLandmarks(),cathedral=registerCathedral();
 const media={};
 for(const file of ['lighting/manor.png','lighting/sophia.png','lighting/margaret.png','lighting/chapel.png','scenes/kloofendal-sky.webp']){
   const data=await readFile('assets/'+file);
@@ -16,7 +17,7 @@ const lab='https://zborov-lab.bodikp.chatgpt.site/';
 const app=await build({
   entryPoints:['apps/asset-lab/landmark-lab.js'],bundle:true,minify:true,
   format:'iife',write:false,target:'es2021',
-  define:{LANDMARK_PLAN:JSON.stringify(neighbourhood()),LANDMARK_RECORDS:JSON.stringify(records),
+  define:{CATHEDRAL_RECORDS:JSON.stringify(cathedral),LANDMARK_PLAN:JSON.stringify(neighbourhood()),LANDMARK_RECORDS:JSON.stringify(records),
     LANDMARK_MEDIA:JSON.stringify(media)}
 });
 const read=path=>readFile(path,'utf8');
@@ -30,11 +31,18 @@ const html=(await read('apps/asset-lab/landmarks.html'))
   .replace(/<link rel="stylesheet".*>/,()=>'<style>'+css+'</style>')
   .replace('href="./index.html"','href="'+lab+'"')
   .replace(/<script type="module".*<\/script>/,()=>'<script>/*\n'+license+'*/\n'+js+'</script>');
-const views=records.filter(r=>r.pose).map(r=>{
-  const {id,pose,aspect,width=1000,points=[]}=r;
-  return cameraRecord(r,{id,pose,aspect,width,points},r.points?'Fitted':'Estimated');
-});
+function exportCameras(records){
+  return records.filter(r=>r.pose).map(r=>{
+    const {id,pose,aspect,width=1000,points=[]}=r;
+    return cameraRecord(r,{id,pose,aspect,width,points},r.points?'Fitted':'Estimated');
+  });
+}
 await mkdir('exports',{recursive:true});
 await writeFile('exports/photo-lab.html',html);
-await writeFile('exports/zborov-cameras.json',JSON.stringify({version:1,views},null,2)+'\n');
-console.log('Photo Lab in exports/photo-lab.html and',views.length,'views in exports/zborov-cameras.json');
+for(const [town,registry] of [['zborov',records],['kosice',cathedral]]){
+  const views=exportCameras(registry);
+  const path='exports/'+town+'-cameras.json';
+  await writeFile(path,JSON.stringify({version:1,views},null,2)+'\n');
+  console.log(views.length,'views in',path);
+}
+console.log('Photo Lab in exports/photo-lab.html');

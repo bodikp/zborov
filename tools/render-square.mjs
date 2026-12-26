@@ -7,10 +7,19 @@ import {spawnSync} from 'node:child_process';
 import {mkdirSync,writeFileSync,openSync,writeSync,closeSync} from 'node:fs';
 
 const request=process.argv.slice(2),signature=squareSignature();
-const out=process.env.SURVEY_OUTPUT=request.length?'exports/square-draft':'exports/square';
-process.env.WIDTH??=request.length?'560':'1280';
-process.env.SAMPLES??=request.length?'3':'14';
-for(const key of request)if(!Object.hasOwn(shots,key))throw Error(key);
+const registered=request[0]==='--registered';
+let selection=shots;
+if(registered){
+  request.shift();
+  process.env.SQUARE_REGISTERED='1';
+  const {registerCathedral}=await import('../kosice/register.mjs');
+  const {cameraRecord}=await import('../apps/asset-lab/landmark-view.js');
+  selection=Object.fromEntries(registerCathedral().map(v=>[v.id,cameraRecord(v,v,'Fitted').camera]));
+}
+const out=process.env.SURVEY_OUTPUT=registered?'exports/square-registered':request.length?'exports/square-draft':'exports/square';
+process.env.WIDTH??=registered?'480':request.length?'560':'1280';
+process.env.SAMPLES??=registered?'4':request.length?'3':'14';
+for(const key of request)if(!Object.hasOwn(selection,key))throw Error(key);
 mkdirSync(out,{recursive:true});
 const sky=createCanvas(2048,1024),context=sky.getContext('2d');
 context.fillStyle='#919689';context.fillRect(0,0,2048,1024);
@@ -29,7 +38,7 @@ function map(texture){
   maps.set(texture,name);
   return name;
 }
-const views=Object.entries(shots).filter(([key])=>!request.length||request.includes(key));
+const views=Object.entries(selection).filter(([key])=>!request.length||request.includes(key));
 const site='kosice';
 const {group}=compose(),groups=[],p=new Vector3();
 group.updateMatrixWorld(true);
@@ -57,4 +66,4 @@ writeFileSync(out+'/job.json',JSON.stringify({groups,views,site}));
 const {error,status}=spawnSync(process.env.BLENDER||'blender',['-b','-t',process.env.THREADS||'4',
   '--python-exit-code','1','-P','tools/square-cycles.py'],{stdio:'inherit'});
 if(error||status!==0)throw error||Error('Render failed for '+site);
-if(!request.length)indexSquare(out,signature);
+if(!registered&&!request.length)indexSquare(out,signature);

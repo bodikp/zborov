@@ -1,3 +1,4 @@
+import {registerCathedral} from '../kosice/register.mjs';
 import {build} from 'esbuild';
 import {cp, mkdir, writeFile, readFile, rm} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
@@ -31,11 +32,11 @@ console.log('World bundle',Object.keys(job.metafile.inputs).length,'modules');
 const {registerLandmarks,neighbourhood}=await import('./landmark-register.mjs');
 const views=registerLandmarks();
 await build({entryPoints:['apps/asset-lab/landmark-lab.js'],bundle:true,format:'esm',
-  define:{LANDMARK_PLAN:JSON.stringify(neighbourhood()),LANDMARK_RECORDS:JSON.stringify(views)},minify:true,external:['three'],
+  define:{CATHEDRAL_RECORDS:JSON.stringify(registerCathedral()),LANDMARK_PLAN:JSON.stringify(neighbourhood()),LANDMARK_RECORDS:JSON.stringify(views)},minify:true,external:['three'],
   outfile:'dist/landmark-lab.js',target:'es2021'});
 await cp('apps/asset-lab/landmarks.html','dist/landmarks.html');
 await cp('apps/asset-lab/landmarks.css','dist/landmarks.css');
-for(const file of ['landmark-view.js','landmark-camera.js','landmark-grounds.js','landmark-materials.js'])await rm('dist/'+file,{force:true});
+for(const file of ['landmark-view.js','landmark-camera.js','landmark-grounds.js','landmark-materials.js','cathedral-study.js'])await rm('dist/'+file,{force:true});
 console.log(views.length,'landmark sources,',views.filter(v=>v.pose).length,'camera placements');
 // The map needs only the public station coordinates and fit status. Loading the
 // model, editor or third-party photographs is always a separate user action.

@@ -17,7 +17,7 @@ const notes={
   market:'Count the upper bays above the shops. The low corner house gives way to a balcony and a narrower ochre frontage.',
   palace:'The long pink front of Hlavná 28 has a central carriage portal with a balcony above it. Compare its rhythm with the shops farther north.',
   east:'Look for the narrow blue frontage at 33 and the change of height towards 37. At 35 and 39 the windows and colours are provisional.',
-  nave:'Looking east, the pulpit falls on the left. The ribs, pier spacing and altar are a first sketch. The oblique photo is held for a separate check.',
+  nave:'Looking east, the pulpit falls on the left. Follow the crossing ribs to the winged altar and three tall lights. Pier spacing and vault heights are provisional.',
   organ:'Looking west, the pulpit changes sides. Check the three openings below the gallery against two photographs from the same 2021 visit.'
 };
 const keys=Object.keys(shots),buttons=new Map(),unavailable=new Set();
@@ -54,6 +54,9 @@ function caption(){
   const view=current();
   $('viewTitle').textContent=view.title;
   $('observation').textContent=view.note;
+  const comparison=!front&&({square:'KE-WM-11372359',south:'KE-WM-192132',west:'KE-WM-11314642',
+    nave:'KE-WM-43591043',organ:'KE-FM-335231'})[key];
+  $('compare').href='landmarks.html?town=kosice'+(comparison?'#'+comparison:'');
   sources(view.refs);
   if(!view.refs.length)$('references').textContent='No photograph linked to this frontage.';
   for(const [k,b] of buttons)b.setAttribute('aria-pressed',String(!front&&k===key));

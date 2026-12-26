@@ -6,7 +6,7 @@
 
 | Publisher | Records | Visually checked | Selection and limits |
 | --- | ---: | ---: | --- |
-| Wikimedia Commons | 1,678 | 355 | Category and location metadata merged by file page ID. Includes architectural studies. |
+| Wikimedia Commons | 1,678 | 358 | Category and location metadata merged by file page ID. Includes architectural studies. |
 | imhd.sk | 482 | 46 | Individual media pages. Location and date labels retained even for ranges. |
 | Fortepan | 274 | 20 | Old Town candidates from the Kassa city index. Other records have metadata only. |
 | Freemap | 250 | 250 | All accessible previews in the 200 m search. |
@@ -16,7 +16,7 @@
 | Foto Košice.eu | 14 | 0 | Album indexes only. Image delivery was unreliable. |
 | 360Cities | 7 | 7 | Publisher metadata and preview, viewer links only. |
 
-**Visual review** means a thumbnail, preview or larger file was inspected. Spot checks included full files for the cathedral, historical views and street comparisons. Records without the tag remain pending, even when their descriptions are precise. Only 755 records have a visual check. A panorama preview cannot establish what is visible in every direction. No complete remote link audit or survey-grade alignment has been performed.
+**Visual review** means a thumbnail, preview or larger file was inspected. Spot checks included full files for the cathedral, historical views and street comparisons. Records without the tag remain pending, even when their descriptions are precise. 797 records have a visual check. A panorama preview cannot establish what is visible in every direction. No complete remote link audit or survey-grade alignment has been performed.
 
 ## Search log
 

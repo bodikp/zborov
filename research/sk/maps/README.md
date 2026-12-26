@@ -56,6 +56,9 @@ Niektoré odkazy vedú na archívy pokrývajúce veľkú časť Slovenska. Najpr
 | MP-165 | PDF | 2023–25 | [Technická správa k ortofotomape](https://www.gku.sk/files/gku/produkty-sluzby/zbgis/technicka_sprava_ortofotomozaika_sr_2023-2025.pdf) | gku.sk |
 | MP-166 | údaje | — | [Klad listov ortofotomapy](https://www.gku.sk/files/gku/produkty-sluzby/na-stiahnutie/klad_ml_ortofoto_shp.zip) | gku.sk |
 | MP-167 | údaje | 2025 | [Východné Slovensko, archív RGB č. 2, veľmi veľký súbor](https://opendata.skgeodesy.sk/static/Ortofotomozaika_SR/3_cyklus_2023-2025/Ortofoto_2025_vychod_rgb_2.zip) | opendata.skgeodesy.sk · Veľký súbor na stiahnutie. |
+| MP-181 | údaje | 2025 | [Východ 2025 RGB, archív č. 1, KOSICE_5-9](https://opendata.skgeodesy.sk/static/Ortofotomozaika_SR/3_cyklus_2023-2025/Ortofoto_2025_vychod_rgb_1.zip) | GKÚ Bratislava · Veľký archív. |
+| MP-182 | údaje | — | [Terén DMR 5.0, prvý cyklus](https://opendata.skgeodesy.sk/static/LLS/DMR5/DMR5_0_sjtsk03_bpv.zip) | GKÚ Bratislava · Veľký archív. |
+| MP-183 | údaje | — | [Povrch DMP 1.0, prvý cyklus](https://opendata.skgeodesy.sk/static/LLS/DMP1/DMP1_0_sjtsk03_bpv.zip) | GKÚ Bratislava · Veľký archív. |
 | MP-168 | údaje | — | [Archív pokrytia leteckým snímkovaním](https://opendata.skgeodesy.sk/static/Ortofotomozaika_SR/prehlady-lms/lms_datum_snimkovania_3.zip) | opendata.skgeodesy.sk |
 | MP-163 | údaje | — | [Výrez údajov OpenStreetMap](https://api.openstreetmap.org/api/0.6/map?bbox=21.294,49.352,21.320,49.378) | api.openstreetmap.org |
 | MP-174 | licencia | — | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | opendatacommons.org |

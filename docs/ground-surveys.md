@@ -27,7 +27,7 @@ On 26 December 2026 we intersected **200 m squares** at the search centres below
 | [Lab block](../kosice/square.md), 21.258198, 48.720281 | 35 Košice · 10–26 April 2021 | 61 Košice | KOSICE_5-9 |
 | Village, 21.309299, 49.366253 | 37 Bardejov · 7 January–29 May 2022 | 62 Bardejov | BARDEJOV_2-3 and BARDEJOV_2-4 |
 
-The 2023–25 report MP-165 gives a 15 cm delivered pixel and the eastern campaign year 2025. Record the local flight date from MP-168 or provider metadata before asserting a particular day. The new Košice result covers index polygons only. Zborov already has [resampled terrain and aerial measurements](../packages/world/SOURCES.md) and a [reproducible parish roof comparison](landmarks/parish-survey.md).
+The 2023–25 report MP-165 gives a 15 cm delivered pixel and the eastern campaign year 2025. Record the local flight date from MP-168 or provider metadata before asserting a particular day. The [Košice roof study](../kosice/cathedral-survey.md) now includes a terrain and surface cut, four plane fits and the 2025 RGB sheet. Zborov already has [resampled terrain and aerial measurements](../packages/world/SOURCES.md) and a [reproducible parish roof comparison](landmarks/parish-survey.md).
 
 Download the three small index ZIPs from the [register](../research/maps/README.md) to a working directory outside Git. With Python 3 and GDAL's osgeo bindings, run these commands from the repository root. The lookup uses each layer's own metric projection and keeps all intersecting sheets. Omit the half-width for point lookup. For large corridors split the area into smaller searches and inspect the combined footprints.
 

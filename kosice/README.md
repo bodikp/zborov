@@ -2,7 +2,7 @@
 
 [Town evidence](evidence/README.md) · [Around 1910](periods/1910.md) · [2026](periods/2026.md) · [Cathedral decisions](../docs/landmarks/ke-elisabeth/evidence.md) · [Browse in the shared Lab](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=kosice)
 
-26 December 2026 · [Cathedral and other interiors](interiors.md) · [Source audit](sources.md) · [15 study sets](evidence/sets.json) · [Inventory files](evidence/images)
+26 December 2026 · [Cathedral and other interiors](interiors.md) · [Source audit](sources.md) · [16 study sets](evidence/sets.json) · [Inventory files](evidence/images)
 
 **[Open the composed 200 × 200 m scene](https://zborov-lab.bodikp.chatgpt.site/square.html#square)** · [Block research, address choices and checks](square.md)
 
@@ -10,7 +10,7 @@
 
 ## What we have
 
-The register contains **2,821 source records** and 60 alternate IDs. These include individual files, drawings, crops, scans, panoramas and 14 album indexes. Related exposures can appear in several publications. We inspected 794 records visually at least at thumbnail size, including all 272 interior candidates. A checked thumbnail establishes subject matter only. The inventory has no solved cameras. Provisional photo-to-frontage links live in the [block study](fronts.js).
+The register contains **2,821 source records** and 60 alternate IDs. These include individual files, drawings, crops, scans, panoramas and 14 album indexes. Related exposures can appear in several publications. We inspected 797 records visually at least at thumbnail size, including all 272 interior candidates. A checked thumbnail establishes subject matter only. The [camera register](cameras.json) has 13 provisional cathedral fits, reviewed separately in [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice). Provisional photo-to-frontage links live in the [block study](fronts.js).
 
 | Date basis | Records | Practical reading |
 | --- | ---: | --- |

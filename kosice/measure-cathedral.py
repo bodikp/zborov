@@ -1,0 +1,84 @@
+"""Read matching 1 m EPSG:8353/Bpv DMR and DMP windows. No resampling."""
+import argparse
+from hashlib import sha256
+import numpy as np
+from osgeo import gdal, osr
+
+gdal.UseExceptions()
+gdal.SetConfigOption("GTIFF_SRS_SOURCE", "EPSG")
+EAST, NORTH, WIDTH, HEIGHT = -262882, -1239490, 217, 216
+# Centres of pixels in the 200 m square plus a registration margin.
+row, column = np.indices((HEIGHT, WIDTH)) + .5
+east, north = EAST + column, NORTH - row
+
+
+def read(path):
+    src = gdal.Open(path)
+    crs = src.GetSpatialRef()
+    if crs is None or crs.GetAuthorityCode("PROJCS") != "8353":
+        raise ValueError("Expected EPSG:8353")
+    e, dx, a, n, b, dy = src.GetGeoTransform()
+    if not np.allclose([dx, a, b, dy], [1, 0, 0, -1], atol=1e-6, rtol=0):
+        raise ValueError("Expected unrotated 1 m grid")
+    u, v = EAST - e, n - NORTH
+    if max(abs(u-round(u)), abs(v-round(v))) > .001:
+        raise ValueError("Grid phase differs from survey")
+    band = src.GetRasterBand(1)
+    data = band.ReadAsArray(round(u), round(v), WIDTH, HEIGHT)
+    if not np.isfinite(data).all() or np.any(data == band.GetNoDataValue()) or np.any(data <= 0):
+        raise ValueError("Missing or invalid height")
+    print(sha256(data.astype('<f4').tobytes()).hexdigest())
+    return data
+
+
+def local_frame():
+    here, grid = osr.SpatialReference(), osr.SpatialReference()
+    here.ImportFromEPSG(4326)
+    here.SetAxisMappingStrategy(osr.OAMS_TRADITIONAL_GIS_ORDER)
+    grid.ImportFromEPSG(8353)
+    project = osr.CoordinateTransformation(here, grid)
+
+    def at(x, z):
+        return np.array(project.TransformPoint(21.2576+x/73583, 48.7202-z/111204)[:2])
+
+    origin = at(0, 0)
+    basis = np.column_stack([at(100, 0)-origin, at(0, 100)-origin])/100
+    print("Origin", origin, "basis", basis)
+    return np.einsum('ij,jkl->ikl', np.linalg.inv(basis), [east-origin[0], north-origin[1]])
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("terrain")
+    parser.add_argument("surface")
+    args = parser.parse_args()
+    ground = read(args.terrain)
+    height = read(args.surface) - ground
+    x, z = local_frame()
+    print("Region | cells | ground median | relative P05 / median / P95 / max | peak x,z")
+    for name, left, right, top, bottom in [
+        ('Žigmund', 15, 25, -27, -17), ('Matthias', 16, 24, -1, 7),
+        ('Crossing', 37, 41, -12, -7), ('West ridge', 25, 33, -10, -9),
+        ('East ridge', 46, 59, -10, -9), ('Choir', 60, 72, -10, -9),
+        ('Porch', 37, 40, 7, 11), ('North arm', 37, 40, -25, -16),
+        ('Lower south', 26, 32, 7, 10), ('Lower north', 46, 51, -24, -20),
+        ('West street', 9, 13, -13, -6), ('East street', 76, 80, -13, -6)
+    ]:
+        m = (x >= left) & (x < right) & (z >= top) & (z < bottom)
+        peak = np.argmax(np.where(m, height, -np.inf))
+        values = ' / '.join(f'{h:.1f}' for h in np.percentile(height[m], [5, 50, 95, 100]))
+        print(f'{name} | {m.sum()} | {np.median(ground[m]):.1f} | {values} | {x.flat[peak]:.1f}, {z.flat[peak]:.1f}')
+    # Fit both slopes independently, leaving out eaves and the one-metre ridge strip.
+    for left, right in [(25, 33), (46, 59)]:
+        for side in [-1, 1]:
+            depth = side * (z + 9.5)
+            m = (x >= left) & (x < right) & (depth >= 1) & (depth < 4.7)
+            design = np.column_stack((np.ones(m.sum()), x[m] - (left+right)/2, depth[m]))
+            beta = np.linalg.lstsq(design, height[m], rcond=None)[0]
+            rms = np.mean((design @ beta - height[m])**2)**.5
+            print(f'x {left}–{right} side {side:+} n={m.sum()} ridge intercept, longitudinal, outward',
+                  beta.round(2), f'RMS {rms:.2f} m')
+
+
+if __name__ == '__main__':
+    main()

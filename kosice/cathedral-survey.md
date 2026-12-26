@@ -1,0 +1,53 @@
+# Košice · From a roof survey to the cathedral section
+
+[Square](square.md) · [2026 decisions](../docs/landmarks/ke-elisabeth/versions/2026.md) · [Source register](../research/maps/README.md) · [Survey method](../docs/ground-surveys.md)
+
+**Use the first-cycle grids for broad roof slopes and differences of level.** Keep the block on nominal paving until there is ground control at the thresholds. The matching roofs make a useful test of the exterior. They cannot tell us where the vault springs inside.
+
+## What was actually read
+
+On 26 December 2026 we read a 217 × 216 m cut around the 200 m block. MP-094 and MP-096 place it in lot 35, Košice, surveyed 10–26 April 2021. This is a lot interval. There are no classified point returns in the study. MP-095 gives a later index polygon only. The surface and terrain are **LiDAR-derived 1 m rasters**, DMP 1.0 and DMR 5.0 from GKÚ Bratislava, ÚGKK SR, S-JTSK (JTSK03) / Krovak East North, EPSG 8353, heights in Bpv. Ground values below the building interpolate across it.
+
+The national archives are very large. Request a matching cut or supply the two original TIFFs. The working copy used HTTP ranges to read the end directories and recover the required compressed TIFF tiles. We matched sequences of tile byte lengths to the TIFF offsets and decoded the tiles in GDAL. We did not verify the full national ZIP checksums. The two hashes below apply only to the cut, row-major little-endian Float32, before subtraction. Keep all source media outside the repository.
+
+| Layer | File inside archive | SHA-256 of cut |
+| --- | --- | --- |
+| MP-182 | dmr5_0/dmr5_jtsk03.tif | `499aa3ec295349426204fe22a229d2f098ba0ca579245782ac43b6aeb5cfac42` |
+| MP-183 | dmp1_0/dmp1_jtsk03.tif | `5265769b6df910ded409d759912cee9f790c9d4ff18dae9bad3beb757d468f8a` |
+
+Run `python3 kosice/measure-cathedral.py /data/dmr5_jtsk03.tif /data/dmp1_jtsk03.tif` with GDAL and NumPy. The script selects the EPSG definition over inconsistent embedded keys, checks pixel phase and rejects missing data. Use the same vertical datum on both inputs. The extent runs from E −262882 to −262665 and N −1239706 to −1239490. The northwest cell centre is at −262881.5, −1239490.5. We accepted the 0.1 mm origin discrepancy. No interpolation or vertical scaling.
+
+Transform the [square origin](square.md) and two 100 m offsets in GDAL. The resulting approximate basis is E = −262818.157 + 0.998794 x − 0.046627 z, N = −1239604.537 − 0.046616 x − 0.998827 z. Invert for every cell centre before selecting the local strips. Street checks independently west and east of the building each give a median surface minus terrain of 0.1 m on 28 cells, with median ground 207.6 and 207.8 m Bpv. This supports the subtraction. The differences do not establish a doorway datum.
+
+## From the sections to the model
+
+| Feature | Cells | Median / maximum above local ground, m | Interpretation |
+| --- | ---: | --- | --- |
+| Žigmund | 100 | 43.1 / 56.4 | Peak near (19.7, −22.0). Keep the reported 59 m cross. A thin tip can miss the grid. |
+| Matthias | 63 | 28.5 / 34.3 | Peak near (19.8, 3.0). Raise the model point to 34.5 m. |
+| Crossing | 20 | 41.2 / 47.4 | Peak near (38.3, −8.8). Model tip 48 m. |
+| West / east ridge strips | 8 / 13 | 32.5 / 32.7 and 32.3 / 32.5 | The highest sampled surface is below the intersection of the slopes. |
+| Choir strip | 12 | 32.0 / 32.9 | Ridge continues east before dropping into the hip. |
+| South porch / north arm | 12 / 27 | 29.4 / 32.4 and 31.7 / 33.6 | Separate the porch from the high transept. The inner edge mixes the two roofs. |
+| Lower south / north | 18 / 20 | 12.8 / 12.9 and 13.9 / 14.4 | The lower roofs do not fix aisle vault heights. |
+
+Fit each face separately on x = 25–33 and 46–59, 1 to 4.7 m off the assumed ridge at z = −9.5. The four least-squares models use height = intercept + longitudinal slope × distance from strip midpoint + outward slope × distance from ridge. They exclude the spike, towers, ridge strip and eaves. These are in-sample residuals.
+
+| Face | Cells | Ridge intercept, m | Outward slope | RMS, m |
+| --- | ---: | ---: | ---: | ---: |
+| West, north | 26 | 33.20 | −1.96 | 0.08 |
+| West, south | 30 | 33.66 | −1.94 | 0.11 |
+| East, north | 45 | 33.19 | −1.96 | 0.07 |
+| East, south | 46 | 33.22 | −1.93 | 0.08 |
+
+The [shell](../assets/architecture/ke-elisabeth.js) uses a common 33.25 m crest, 1.94 rise per metre and a short flare over the coping. The earlier 29.5 m crest was too low. Preserve the 0.41 m west-south discrepancy pending a centreline check. The model extends this pitch to both arms by analogy. The [ray test](../tests/kosice-cameras.test.js) compares 16 model samples against the fitted faces, a regression test using the same evidence.
+
+## Horizontal checks and limits
+
+MP-166 selects KOSICE_5-9 in **MP-181, eastern RGB archive 1**. Ortofotomozaika SR 2025, GKÚ Bratislava and NLC Zvolen. The 16,668 × 13,335 TIFF and its TFW passed the individual ZIP CRC checks. TIFF SHA-256 is `5e5305d47ab993ae3ad43f23ff0fde3a85410dd4543218255930875369f469c0`. MP-165 describes this delivered grid in EPSG 5514. The TFW puts the first pixel centre at E −264999.975, N −1238000.025 with 0.15 m pixels. Do the projection separately from EPSG 8353. The local flight day and any seam remain open.
+
+For a visual check use `gdal_translate -srcwin 14600 10610 595 475 KOSICE_5-9.tif check.tif`. MP-180 way 917207771 puts the west end of the steps near crop pixel (100,211) and the southeast turn near (298,223). In the mosaic they fall near the ends of the light band, within several pixels by eye. Shadows and pale stone prevent precise corner picks. The aerial view confirms the little south roof projecting beyond the crossing, flanking lower roofs and a polygonal east end. Tall roofs lean away from their mapped bases. Do not translate ground geometry to the tops. No ground transformation fitted to this sheet, no independent horizontal accuracy claim and no tracing from the satellite vegetation index.
+
+MP-180 way 22895889 spans **61.66 × 41.77 m** on the local axes. The northmost point (22.74, −28.48) and southmost (28.80, 13.29) are on different projections. Approximate wall planes at z = −25.4 and 6.41 give **31.81 m**. Reaching the south porch at 11.89 gives **37.29 m**. The commonly cited 36 m in LM-KE02 lacks endpoints. A footprint bounding box and a measured width between walls answer different questions. Keep these three spans distinct until a dimensioned plan after 1896 identifies the endpoints.
+
+The parish history, the available diocesan page and the image inventory gave no verified post-rebuild measured section. The 1866 plan predates the change of aisle count. For the next survey obtain a clear span across known piers, longitudinal bay spacing, a springing level and a common doorway datum. Reserve independent ground corners and roof returns for validation before moving the entire block.

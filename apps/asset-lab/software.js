@@ -162,7 +162,9 @@ export function softwareRenderer(canvas, sun, state) {
     const { position, normal, uv, color, corner } = attrs;
     const p = position.array,
       n = normal?.array,
-      c = color?.array,
+      // Architecture batches pack linear RGB into normalized bytes.
+      // Three's component getters decode the attribute just as WebGL does.
+      c = color?.normalized ? null : color?.array,
       coords = uv?.array,
       index = geo.index?.array;
     const tex = texture(mat.map);
@@ -240,9 +242,9 @@ export function softwareRenderer(canvas, sun, state) {
           ? 1
           : intensity *
             (0.46 + illuminance * (mat.side === T.DoubleSide ? Math.abs(cos) : Math.max(0, cos)));
-        a[k + 3] = red * light * (c ? c[j] : 1);
-        a[k + 4] = green * light * (c ? c[j + 1] : 1);
-        a[k + 5] = blue * light * (c ? c[j + 2] : 1);
+        a[k + 3] = red * light * (c ? c[j] : color?.getX(i) ?? 1);
+        a[k + 4] = green * light * (c ? c[j + 1] : color?.getY(i) ?? 1);
+        a[k + 5] = blue * light * (c ? c[j + 2] : color?.getZ(i) ?? 1);
         if (coords) {
           a[k + 6] = corner ? u0 + (0.01 + 0.98 * coords[i * 2]) / cols : coords[i * 2];
           a[k + 7] = corner ? v0 + (0.01 + 0.98 * coords[i * 2 + 1]) / rows : coords[i * 2 + 1];

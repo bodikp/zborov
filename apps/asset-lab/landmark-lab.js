@@ -1,16 +1,30 @@
 import {mixComparison} from '../../packages/renderer/comparison.js';
 import {study,cameraRecord,defaultClosed} from './landmark-view.js';
-import {limits,clamp,siteIndex,gridPoint,localPoint,bearing,project,residuals,refine} from './landmark-camera.js';
+import {cathedral,limits,clamp,siteIndex,gridPoint,localPoint,bearing,project,residuals,refine} from './landmark-camera.js';
 
-import {subjects} from './locations.js';
+import {subjects as village} from './locations.js';
+import {cathedralPlan,cathedralStudy} from './cathedral-study.js';
 
-const records=LANDMARK_RECORDS;
-const context=LANDMARK_PLAN;
+const kosice=new URLSearchParams(location.search).get('town')==='kosice';
+const records=kosice?CATHEDRAL_RECORDS:LANDMARK_RECORDS;
+const subjects=kosice?{[cathedral]:{name:'St Elisabeth',camera:records[0].id}}:village;
+const context=kosice?cathedralPlan():LANDMARK_PLAN;
 const byId=new Map(records.map(item=>[item.id,item]));
 const $=id=>document.getElementById(id);
 const message=s=>$('help').textContent=s;
 const defaults='Drag the model to aim. Scroll to zoom. Use Points to inspect the camera fit.';
-const storage='zborov:view-register:1';
+const storage=kosice?'kosice:view-register:1':'zborov:view-register:1';
+if(kosice){
+  document.title='Photo Lab · Košice 2026';
+  $('site').replaceChildren(new Option('St Elisabeth',cathedral));
+  $('town').textContent='Zborov';
+  $('town').href=location.pathname;
+  if(location.protocol==='file:')$('town').href=location.href.split(/[?#]/)[0];
+  $('world').textContent='Square';
+  $('closed').parentElement.hidden=true;
+  $('daylight').parentElement.hidden=true;
+  $('grounds').checked=true;
+}
 const drafts=new Map(),files=new Map();
 let saved={},current,item,index,mode='pair',planTool='move',drag,plan,picking,render,queued;
 const status=r=>!r.pose?'Unplaced':r.points?'Fitted':'Estimated';
@@ -70,9 +84,9 @@ function filterList(){
   openView($('list').value);
 }
 function openView(id){
-  if(!byId.has(id))id=subjects[subject]?.camera??'R38';
+  if(!byId.has(id))id=kosice?records[0].id:subjects[subject]?.camera??'R38';
   item=byId.get(id);
-  window.updateStudy?.({page:'landmarks',id:item.site,title:subjects[item.site].name+' · '+id,station:id,
+  if(!kosice)window.updateStudy?.({page:'landmarks',id:item.site,title:subjects[item.site].name+' · '+id,station:id,
     choose:openView,from,active:'photos'});
   if(![...$('list').options].some(o=>o.value===id)){
     $('site').value='';$('filter').value='';list();
@@ -86,13 +100,18 @@ function openView(id){
   $('name').textContent=item.title;
   $('closed').checked=current.closed??defaultClosed(item);
   $('groundsOption').hidden=!!item.interior||!!render?.cpu;
-  if(index>=2||previousIndex>=2)$('grounds').checked=index<2||index===2&&!item.interior;
+  if(!kosice&&(index>=2||previousIndex>=2))$('grounds').checked=index<2||index===2&&!item.interior;
   $('siteName').textContent=subjects[item.site].name+'  /  '+item.id+'  /  '+(item.interior?'Interior':'Exterior');
-  $('world').href='./world/index.html#plan/'+item.site+(item.pose?'/'+item.id:'');
+  if(kosice){
+    const {pose:[x,,z,yaw],interior}=item;
+    const approach=interior?(yaw<0?'organ':'nave'):x<0?'west':z>0?'south':'square';
+    const base=location.protocol==='file:'?'https://zborov-lab.bodikp.chatgpt.site/':'./';
+    $('world').href=base+'square.html#'+approach;
+  }else $('world').href='./world/index.html#plan/'+item.site+(item.pose?'/'+item.id:'');
   $('source').href=item.source;
   $('credit').textContent=item.date+' · '+item.credit;
   $('caption').textContent='Reference · '+item.id;
-  $('note').textContent=(!item.pose?'No confirmed camera. The starting position is a shared building overview. ':
+  $('note').textContent=kosice?'Provisional fit to the 2026 model. Blue squares are separate checks. The plan uses local metres. Doors are fixed.':(!item.pose?'No confirmed camera. The starting position is a shared building overview. ':
     !item.points?'Estimated camera from visible features. ':'Fitted to selected architectural points. ')+
     (!item.interior&&!render?.cpu?(index>=2?'Grounds shows the neighbouring landmark. ':'Grounds are approximate. Switch them off to isolate the building. '):'')+
     (item.id==='M02'?'The tower fit leaves St Anne’s chapel too far left. Check both buildings in M01.':
@@ -185,6 +204,12 @@ function marks(){
       points.length+' points · '+(100*mean/width).toFixed(2)+'% mean error by width':
       good.length+' of '+points.length+' points in front of camera';
   }
+  const checks=aspect===item.aspect&&width===item.width?item.checks:null;
+  if(checks){
+    const deltas=residuals({...current,points:checks});
+    const mean=deltas.every(Boolean)?deltas.reduce((s,p)=>s+Math.hypot(...p),0)/width/checks.length:null;
+    label+=' · '+checks.length+' withheld · '+(mean===null?'outside view':(100*mean).toFixed(2)+'%');
+  }
   $('metric').textContent=label;
   $('solve').disabled=points.length<6||picking!=null;
   $('undoPoint').disabled=!points.length||picking!=null;
@@ -193,11 +218,16 @@ function marks(){
     for(const p of points){
       const [u,v]=p.slice(3);
       seen+='<circle cx="'+u+'" cy="'+v+'" r="'+size+'"/>';
-      const q=project(pose,p,width,aspect);
+      const q=project(pose,p,width,aspect,item.site);
       if(!q)continue;
       const [x,y]=q;
       predicted+='<path d="M'+(x-size)+' '+y+'h'+2*size+'M'+x+' '+(y-size)+'v'+2*size+'"/>';
     }
+  }
+  if(checks&&$('marks').checked)for(const p of checks){
+    const [u,v]=p.slice(3),q=project(pose,p,width,aspect,item.site),r=width*.011;
+    seen+='<rect stroke="#56baff" x="'+(u-r)+'" y="'+(v-r)+'" width="'+2*r+'" height="'+2*r+'"/>';
+    if(q)predicted+='<path stroke="#56baff" stroke-dasharray="'+r*.6+'" d="M'+u+' '+v+'L'+q.join(' ')+'"/>';
   }
   for(const [id,content,color] of [['observed',seen,'#ffad50'],['projected',predicted,'#09ddba']]){
     const svg=$(id);
@@ -222,13 +252,14 @@ labels.forEach((label,i)=>{
 });
 function drawPlan(){
   const [x,y,z,yaw,,fov]=current.pose,[u,v]=gridPoint(index,x,z);
-  const [cx,cz]=gridPoint(index,0,0);
+  const [cx,cz]=kosice?[44,-9]:gridPoint(index,0,0);
   const heading=bearing(index,yaw),angle=heading*Math.PI/180;
   const overview=!item.pose&&!drafts.has(item.id)&&!saved[item.id];
   $('bearing').textContent=overview?'Overview':heading.toFixed(1)+'° from north';
   $('coords').textContent=overview?'No photo position. Choose Place to set one.':
+    kosice?'Local · X '+x.toFixed(1)+' · Z '+z.toFixed(1)+' m':
     'EPSG 8353 · E '+(u-255840).toFixed(1)+' · N '+(-1167770-v).toFixed(1);
-  const range=(a,b)=>Math.max(16,Math.abs(a-cx)*.61,Math.abs(b-cz));
+  const range=(a,b)=>Math.max(kosice?24:16,Math.abs(a-cx)*.61,Math.abs(b-cz));
   let extent=range(u,v);
   const pins=[];
   $('mapHelp').hidden=planTool!=='browse';
@@ -263,8 +294,12 @@ function drawPlan(){
     const points=ring.map(p=>screen(...p).join(','));
     svg+='<polygon points="'+points.join(' ')+'" fill="#d5dad0"/>';
   }
-  const blocks=index===3?[]:index===2?[[0,0,8.5,8.5],[0,-13.73,13.1,19.5],[0,-25,10.14,8.53]]:index===1?[[0,-2.88,15.8,21.04],[-6.25,10.7,6.4,6.4],[6.25,10.7,6.4,6.4],[0,9.9,6.11,5.59]]:
+  const blocks=kosice?[[38.5,-9.5,45.3,31.6],[67,-9.5,12,11],[38.6,9.1,8.3,5.5],
+    [28.9,8.7,10.9,5.4],[47.8,8.6,10.1,5.2]]:index===3?[]:index===2?[[0,0,8.5,8.5],[0,-13.73,13.1,19.5],[0,-25,10.14,8.53]]:index===1?[[0,-2.88,15.8,21.04],[-6.25,10.7,6.4,6.4],[6.25,10.7,6.4,6.4],[0,9.9,6.11,5.59]]:
     [[0,0,18,18],[-1.02,10.66,6.24,3.48],[-6.5,10.47,5,3.86],[-9.84,5.23,1.92,3.36]];
+  if(kosice&&item.interior)for(const x of [24,28.6,33.2,44.2,49.9,55.65,61.4]){
+    for(const side of [-1,1])blocks.push([x,-9.5+side*5.14,1.24,1.24],[x,-9.5+side*10.48,.8,.8]);
+  }
   if(item.interior&&index===1)for(const x of [-3.86,3.86]){
     for(const z of [5.85,1.02,-3.81,-8.64])blocks.push([x,z,.91,.97]);
   }
@@ -396,7 +431,7 @@ $('export').onclick=()=>{
     return [cameraRecord(r,row,kind)];
   });
   const url=URL.createObjectURL(new Blob([JSON.stringify({version:1,views},null,2)],{type:'application/json'}));
-  const a=document.createElement('a');a.download='zborov-cameras.json';a.href=url;a.click();
+  const a=document.createElement('a');a.download=kosice?'kosice-cameras.json':'zborov-cameras.json';a.href=url;a.click();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 $('import').onchange=async()=>{
@@ -417,11 +452,11 @@ $('list').onchange=()=>openView($('list').value);
 for(const [key,step] of [['next',1],['prev',-1]])$(key).onclick=()=>{
   const el=$('list');el.selectedIndex=(el.selectedIndex+step+el.length)%el.length;openView(el.value);
 };
-for(const id of ['R38','R50','R54','S21','S22','S23','M01','M02','LM-153','LM-155','LM-158']){
-  const b=document.createElement('button');b.textContent=id;b.dataset.id=id;b.title=byId.get(id).title;
+for(const id of kosice?records.map(r=>r.id):['R38','R50','R54','S21','S22','S23','M01','M02','LM-153','LM-155','LM-158']){
+  const b=document.createElement('button');b.textContent=kosice?id.slice(3):id;b.dataset.id=id;b.title=byId.get(id).title;
   b.onclick=()=>openView(id);$('shortcuts').append(b);
 }
-try{render=study($('view'),()=>{if(current){caption($('state').textContent);requestDraw()}})}catch(error){
+try{render=kosice?cathedralStudy($('view')):study($('view'),()=>{if(current){caption($('state').textContent);requestDraw()}})}catch(error){
   console.error(error);$('addPoint').disabled=true;
 }
 // A shared angle never writes to browser storage or includes a local image.
@@ -442,7 +477,7 @@ function readLink(){
 }
 $('share').onclick=async()=>{
   const url=new URL(location.href);
-  url.search='';
+  url.search=kosice?'?town=kosice':'';
   url.hash=item.id+'/'+current.pose.map(x=>+x.toFixed(5)).join(',')+'/'+($('closed').checked?'closed':'open');
   const box=$('shareText');
   box.value=url.href;
