@@ -111,8 +111,8 @@ function towerFace(P,a){
    const k=Math.max(0,(h+pitch*.81-spring)/r)
    const x=r*(sqrt(Math.max(0,1.31**2-k*k))-.31)
    const back=d-.082
-   Q('plain',large?0xdedfe1:0x7c7974,[-x,h,d],[x,h,d],[x,h+pitch*.79,back],[-x,h+pitch*.79,back],.89)
-   Q('plain',large?0xf1f3f6:0xa2a3a4,[-x,h-.023,d],[x,h-.023,d],[x,h,d],[-x,h,d])
+   Q('plain',large?0xb9b8b7:0x7c7974,[-x,h,d],[x,h,d],[x,h+pitch*.79,back],[-x,h+pitch*.79,back],.89)
+   Q('plain',large?0xd8d7d6:0xa2a3a4,[-x,h-.023,d],[x,h-.023,d],[x,h,d],[-x,h,d])
   }
  }
  if(!a)for(const y of [9.23,13.93])lancet(y,false)
@@ -348,7 +348,13 @@ function courses(P,profile,folds=0,door=false){
    const {Q}=P.turned(0,0,j*quarter)
    const edge=(r,h,s)=>[s*r*sin(PI/8),h,r*cos(PI/8)]
    if(j)Q(m,c,edge(r,y,-1),edge(r,y,1),edge(R,Y,1),edge(R,Y,-1))
-   else for(const s of [-1,1])Q(m,c,edge(r,y,s),[s*.733,y,r*cos(PI/8)],[s*.733,Y,R*cos(PI/8)],edge(R,Y,s))
+   else for(const s of [-1,1]){
+    // Both halves face the same way so the bake sees daylight at both jambs.
+    const inner=(h,r)=>[s*.733,h,r*cos(PI/8)]
+    const a=edge(r,y,s),b=inner(y,r),c1=inner(Y,R),d=edge(R,Y,s)
+    if(s<0)Q(m,c,a,b,c1,d)
+    else Q(m,c,b,a,d,c1)
+   }
   }
   if(folds)for(let j=0;j<8;j++){
    const {Q}=P.turned(0,0,j*quarter)
@@ -369,7 +375,7 @@ function fanlight(P,a,y,r){
  for(const t of [-quarter,0,quarter])segment(f,0x4d3a32,0,y,r*sin(t),y+r*cos(t),3.558,.037)
  Q('wall',ochre,[-.089,y+r-.03,3.684],[.089,y+r-.03,3.684],[.142,y+r+.223,3.686],[-.142,y+r+.223,3.686])
  P.sill(3.5*sin(a),y-.144,3.5*cos(a),2*r+.367,a)
- B('wall',ochre,0,y-.067,3.552,2*r+.367,.154,.19)
+ B('wall',ochre,0,y-(a?.096:.067),3.552,2*r+.367,a?.218:.154,.19)
  B('wall',0xc69c67,0,y-.013,3.584,2*r+.426,.056,.243)
 }
 
@@ -389,11 +395,11 @@ function east(P){
    arch(f,h,[[.051,.032],[.068,.032,iron,'plain']],0,-2,2,16)
   }
  }
- // Model the raised oval and its bevel only. There is no legible text.
- const oval=(i,r,z)=>[r*sin(i*PI/16),1.304+1.167*r*cos(i*PI/16),z]
+ // Model the round relief and its bevel only. There is no legible text.
+ const oval=(i,r,z)=>[r*sin(i*PI/16),1.304+r*cos(i*PI/16),z]
  for(let i=0;i<32;i++){
-  f.Q('wall',0x94938b,oval(i,.214,3.632),oval(i+1,.214,3.632),oval(i+1,.23,3.666),oval(i,.23,3.666))
-  f.Q('wall',0xa2a198,oval(i,.23,3.666),oval(i+1,.23,3.666),oval(i+1,.275,3.629),oval(i,.275,3.629))
+  f.Q('wall',0x94938b,oval(i,.257,3.632),oval(i+1,.257,3.632),oval(i+1,.278,3.666),oval(i,.278,3.666))
+  f.Q('wall',0xa2a198,oval(i,.278,3.666),oval(i+1,.278,3.666),oval(i+1,.308,3.629),oval(i,.308,3.629))
  }
  B('wall',lime,0,1.818,3.55,1.57,.251,.186)
  B('wall',stone,0,2.002,3.55,1.617,.15,.211)
@@ -403,26 +409,35 @@ function east(P){
  B('wall',0x9b9182,0,2.483,3.599,.268,.064,.245)
  for(const s of [-1,1]){
   B('wall',0x928d82,s*.633,2.297,3.553,.302,.27,.153)
-  arch(f,1.798,[[.809,3.494],[.809,3.654,0x867d6f],[.849,3.686,stone],[.924,3.68,0x998d78],[.965,3.743,lime],[.976,3.503,stone]],0,.217*s,.741*s,12)
+  arch(f,1.74,[[.809,3.494],[.809,3.654,0x867d6f],[.849,3.686,stone],[.924,3.68,0x998d78],[.965,3.743,lime],[.976,3.503,stone]],0,.193*s,.693*s,16)
  }
 }
 function chapel(P){
  const D=P.round
  // LM-ANNE-38 and M01 put the warm pigment on the mouldings. The
  // August 2012 sequence constrains their shape under the earlier paint.
- courses(P,[[-.62,3.864],[.409,3.864,0xbeb19b],[.46,3.814,stone],
-  [.478,3.807,lime]],0,true)
+ courses(P,[[-.62,3.864],[.409,3.864,0xc79660],[.46,3.814,ochre],
+  [.478,3.807,ochre]],0,true)
  courses(P,[[4.159,3.773],[4.185,3.877,ochre],[4.225,3.887,ochre],[4.26,3.939,ochre],
   [4.299,3.948,ochre],[4.32,3.879,ochre],[4.354,3.912,ochre],[4.369,3.825,ochre],
   [4.707,3.825,ivory],[4.74,3.889,ochre],[4.791,3.892,ochre],[4.815,3.965,ochre],
   [4.872,3.966,ochre],[4.911,4.014,ochre],[4.96,4.019,ochre],[5.11,4.13,ochre],
   [5.154,4.192,ochre],[5.22,4.199,ochre],[5.267,4.253,lead,'metal'],[5.30,4.256,lead,'metal']])
+ // LM-ANNE-38. A thin lip, concave neck and abacus wrap each corner.
+ // The frieze dies into the continuous cornice without a second capital.
+ const profile=[[-.1,.37,3.926],[.416,.37,3.926],[.46,.338,3.892],
+  [3.908,.338,3.892],[3.939,.375,3.918],[3.962,.375,3.918],[3.982,.344,3.903],
+  [4.06,.356,3.911],[4.108,.384,3.935],[4.163,.43,3.966],[4.196,.432,3.967],
+  [4.234,.399,3.946],[4.278,.451,3.99],[4.306,.46,4.004],[4.331,.383,3.941],
+  [4.359,.459,3.989],[4.39,.459,3.989],[4.414,.346,3.91],[4.736,.346,3.91],
+  [4.808,.397,3.975],[4.834,.397,3.975],[4.866,.338,3.94],[5.016,.338,3.94]]
  for(let i=0;i<8;i++){
-  const t=i*quarter+PI/8
-  for(const [y,h,w,r,d] of [[2.159,4.27,.329,3.719,.382],[4.102,.099,.401,3.728,.42],
-   [4.185,.116,.443,3.75,.481],[4.293,.155,.496,3.769,.457],[4.539,.433,.364,3.73,.407],
-   [4.805,.163,.516,3.821,.425],[5.032,.211,.62,3.909,.438]]){
-   P.block('wall',ochre,r*sin(t),y,r*cos(t),w,h,d,t)
+  const {Q}=P.turned(0,0,i*quarter+PI/8)
+  const at=([y,w,d],s,z)=>[s*w/2,y,z?d:3.57]
+  for(let j=1;j<profile.length;j++){
+   const a=profile[j-1],b=profile[j]
+   for(const [u,v] of [[[-1,0],[-1,1]],[[-1,1],[1,1]],[[1,1],[1,0]]])
+    Q('wall',ochre,at(a,...u),at(a,...v),at(b,...v),at(b,...u))
   }
  }
  // Clear the west doorway, including the plinth. The upper opening is
@@ -430,29 +445,46 @@ function chapel(P){
  surround(P,0,2.07,.034,.601,[[.601,3.434],[.618,3.563,0xb49371],[.684,3.621,ochre],[.801,3.607,ochre],[.806,3.492,ochre]],0,false)
  // LM-ANNE-05 and -38. The sill and door head enclose two light spandrels.
  for(const s of [-1,1]){
-  P.block('wall',ochre,.778*s,2.415,3.587,.124,.717,.132)
+  P.block('wall',ochre,.757*s,2.415,3.587,.157,.717,.132)
+  // Fill only the two haunches, keeping the arched door clear.
+  P.strip('wall',ivory,14,(i,top)=>{
+   const t=1.43*(s>0?i:14-i)/14
+   return [s*.695*sin(t),top?2.768:2.07+.695*cos(t),3.574]
+  })
   P.block('wall',ochre,.733*s,1.219,3.572,.208,2.437,.119)
  }
  P.block('wall',ochre,0,2.758,3.614,1.663,.065,.096)
  P.face('wall',ochre,[-.081,2.624,3.679],[.081,2.624,3.679],[.11,2.796,3.679],[-.11,2.796,3.679])
  fanlight(P,0,2.886,.554)
- for(const a of [-half,half])fanlight(P,a,2.701,.509)
+ for(const a of [-half,half])fanlight(P,a,2.701,.486)
  east(P)
  courses(P,[[5.3,4.259],[6.018,3.106,0x768078,'metal'],[6.929,1.884,0x717d78,'metal'],
   [7.256,1.267,copper,'metal'],[7.344,.878,copper,'metal']],4)
- // Octagonal lantern, inset lights, capital and folded cap.
- D('wall',ivory,0,0,7.318,.701,.701,1.481,32,PI/8)
+ // LM-158, LM-159 and LM-ANNE-08 show one full light square on.
+ // M01 sees two on the diagonal. Leave the intervening sectors solid.
+ D('wall',ivory,0,0,7.318,.701,.701,.195,32,PI/8)
+ D('wall',ivory,0,0,8.33,.701,.701,.275,32,PI/8)
  courses(P,[[7.31,.905],[7.382,.836,lead,'metal'],[7.421,.864,ochre],[7.439,.793,ochre]])
- for(let j=0;j<8;j++){
-  const a=j*quarter
-  const f=surround(P,a,8.18,7.494,.141,[[.141,.706],[.156,.759,0x8e7357],[.192,.782,ochre],[.222,.788,0xe4bd83],[.229,.65,ochre]])
-  f.B('plain',0x8f8983,0,7.843,.716,.279,.694,.014)
-  arch(f,8.18,[[.0001,.725],[.14,.725,0x8f8983,'plain']])
-  f.B('wall',ochre,0,7.469,.765,.519,.095,.14)
-  f.B('plain',0x503a2a,0,7.819,.751,.341,.025,.029)
-  f.B('plain',0x503a2a,0,7.866,.752,.017,.785,.024)
-  const t=a+PI/8
-  P.block('wall',ivory,.712*sin(t),8.021,.712*cos(t),.076,1.234,.083,t)
+ for(let j=0;j<4;j++){
+  const a=j*half
+  // Leave a slot through the drum and set the glass behind its reveal.
+  const cut=Math.asin(.155/.701)
+  P.strip('wall',ivory,10,(i,top)=>{
+   const t=a+cut+(half-2*cut)*i/10
+   return [.701*sin(t),top?8.336:7.502,.701*cos(t)]
+  })
+  const f=surround(P,a,8.18,7.49,.153,[[.153,.596],[.17,.692,0x946c4d],[.213,.701,ochre],
+   [.225,.719,ochre],[.25,.703,ochre],[.263,.713,0xe4bd83],[.281,.616,ochre]])
+  f.B('glass',0x625556,0,7.838,.609,.301,.684,.014)
+  arch(f,8.18,[[.0001,.615],[.152,.615,0x625556,'glass']])
+  f.B('wall',ochre,0,7.469,.677,.556,.095,.091)
+  f.B('plain',0x503a2a,0,7.819,.628,.302,.025,.026)
+  f.B('plain',0x503a2a,0,7.905,.628,.019,.858,.024)
+  for(const side of [-1,1]){
+   const t=a+side*.564
+   P.block('wall',ivory,.69*sin(t),8.021,.69*cos(t),.048,1.234,.052,t)
+   f.B('wall',ochre,side*.221,8.157,.694,.13,.052,.057)
+  }
  }
  // The lantern mouldings turn continuously above the faceted roof.
  const rings=[[8.563,.704],[8.612,.757],[8.682,.749],[8.71,.792],[8.748,.81],[8.791,.744],

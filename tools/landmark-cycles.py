@@ -113,8 +113,13 @@ def shader(part):
     if key == 'lumen':
         link(color, bs.inputs['Emission Color'])
         bs.inputs['Emission Strength'].default_value = 8
-    elif key == 'glass':
-        bs.inputs['Roughness'].default_value = .12
+    elif key == 'glass' and part.get('opacity', 1) < 1:
+        # Thin glass over the actual outer door, with no fictitious solid volume.
+        mix = node('ShaderNodeMixShader')
+        mix.inputs[0].default_value = part['opacity']
+        link(node('ShaderNodeBsdfTransparent').outputs[0], mix.inputs[1])
+        link(bs.outputs[0], mix.inputs[2])
+        link(mix.outputs[0], tree.nodes.get('Material Output').inputs['Surface'])
     return mat
 
 
@@ -126,6 +131,12 @@ for part in job['meshes']:
     mesh = bpy.data.meshes.new(key)
     mesh.from_pydata(p.tolist(), [], ids.tolist())
     mesh.update()
+    # Preserve the shared normals along swept metalwork and curved plaster.
+    # The painter already splits vertices at every hard joint.
+    if 'normals' in part:
+        normals = orient(np.asarray(part['normals'], dtype='f').reshape(-1, 3))
+        mesh.polygons.foreach_set('use_smooth', np.ones(len(ids), dtype=bool))
+        mesh.normals_split_custom_set_from_vertices(normals.tolist())
     rgba = np.ones((len(p), 4), dtype='f')
     rgba[:, :3] = np.array(part['tint']).reshape(-1, 3)
     mesh.color_attributes.new(name='Tint', type='FLOAT_COLOR', domain='POINT').data.foreach_set('color', rgba.ravel())

@@ -1,5 +1,7 @@
 # St Margaret and St Anne · 2000+ visual review
 
+[Five subsequent rounds and the latest verdicts](parish-iterations.md) cover the camera trial, revised models and lighting. This page records the baseline.
+
 [Modelling workflow and judge v1](modelling.md#judge-prompt-v1) · [Church brief](margaret/versions/2026.md#parity-brief) · [Chapel brief](chapel/versions/2026.md#parity-brief) · [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-153)
 
 **No render passed photographic realism.** Both reviewers gave Partial to the live [M03 tower](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#M03) and the Cycles [LM-154 chandelier](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-154). The other 16 outputs looked synthetic at viewing size.

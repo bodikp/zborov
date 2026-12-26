@@ -77,6 +77,18 @@ test('landmark corners stay aligned, and local fitting improves a displaced came
   }
 });
 
+test('M02 near trial reduces the chapel error without replacing the tower fit',()=>{
+  const view=records.find(r=>r.id==='M02');
+  const {pose,eaves}=view.joint;
+  assert.equal(view.points.length,20);
+  assert.equal(eaves.length,2);
+  assert.ok(pose[1]>.7);
+  const original=mean({...view,points:eaves});
+  const trial=mean({...view,pose,points:eaves});
+  assert.ok(trial<.07 && trial<original/4);
+  assert.ok(mean({...view,pose})<.043);
+});
+
 test('camera downloads preserve angle, survey coordinates, door state and measurements',()=>{
   const cameras=records.filter(r=>r.pose);
   assert.ok(cameras.length>=75);

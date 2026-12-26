@@ -32,7 +32,7 @@ function bindLight(mesh,texture,room,index){
           index===2?'vec3(.158,.149,.142)+daylight*vec3(1.16,1.13,1.11)':
           'vec3(.181,.147,.122)+daylight*vec3(1.04,.97,.94)'};
         reflectedLight.indirectDiffuse=material.diffuseColor*mix(outdoor,hall,inHall);
-        reflectedLight.directDiffuse*=${index===2?'.86':index===3?'.46':'.27'};
+        reflectedLight.directDiffuse*=${index===2?'mix(.86,.14,inHall)':index===3?'.46':'.27'};
       }`);
   };
   mat.needsUpdate=true;
@@ -81,7 +81,7 @@ export function finishes(cpu=false,redraw=()=>{}){
         m.envMapIntensity=.75;
       }else if(key==='metal')m.envMapIntensity=.54;
       else if(key==='tile')m.envMapIntensity=.23;
-      else if(key==='gilt')m.envMapIntensity=.55;
+      else if(key==='gilt')m.envMapIntensity=i===2?.84:.55;
       if(['glass','metal','tile','gilt'].includes(key))reflective.push(m);
       if(key==='lumen'){
         m.emissive.setRGB(.84,.86,.95);
@@ -117,8 +117,8 @@ export function finishes(cpu=false,redraw=()=>{}){
       const key=type(mesh),m=mesh.material;
       if(key==='oak')library.apply(mesh,'joinery');
       if(key==='glass'||key==='gilt'){
-        if(key==='glass'){m.onBeforeCompile=()=>{};m.roughness=.124}
-        m.envMapIntensity=key==='glass'?.19:.59;
+        if(key==='glass')m.onBeforeCompile=()=>{};
+        m.envMapIntensity=key==='glass'?.92:.59;
         reflective.push(m);
       }
     }

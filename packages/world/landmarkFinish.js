@@ -546,16 +546,41 @@ export function closedDoors(frame,index){
   }
   for(let i=0;i<14;i++)patch(col,0,(i+.5)*y/14,2*r-.049,y/14-.011,.008)
   patch(ink,0,y*.64,small?.817:r,1.061,.012)
-  patch(0x1b1a19,0,y*.64,small?.61:r-.153,small?.739:.927,.015,small?'glass':'plain')
+  // LM-ANNE-05 and -38 show a deeply shaded inset behind the rails.
+  if(small){
+   patch(0x110f0c,0,y*.64,.66,.812,.015,'glass')
+   for(const sign of [-1,1]){
+    patch(col,sign*.344,y*.64,.043,.843,.022)
+    patch(col,0,y*.64+sign*.421,.718,.039,.026)
+   }
+  }else patch(0x1b1a19,0,y*.64,r-.153,.927,.015)
+  if(small){
+   patch(col,0,y+.116,.059,.683,.026)
+   patch(col,0,y+.197,.986,.058,.026)
+  }
   for(const sign of [-1,1])for(let j=0;j<3;j++){
    const dx=sign*(r-.092-j*.067),h=r*(.77-j*.218)
-   Q('plain',0x221918,[dx,y-.221,.016],[dx,y-.191,.016],[0,y+h+.029,.016],[0,y+h,.016])
+   const start=small?1.872:y-.221,top=y+h
+   Q('plain',0x221918,[dx,start,.016],[dx,start+.018,.016],[0,top+.018,.016],[0,top,.016])
   }
   patch(0x916e43,small?-.514:.42,y*.46,.031,.213,.02)
   if(small)patch(0x846846,-.457,y*.493,.135,.028,.039)
-  if(!small)glazedDoor(brush)
+  if(!small){
+   // The outer leaves have a second, darker face seen through the inner glass.
+   for(const s of [-1,1]){
+    for(const u of [.065,.922])patch(0x432820,s*u,1.344,.112,2.626,-.074,'oak')
+    for(const h of [.352,1.245,2.224])patch(0x57321c,s*.5,h,.869,.12,-.072,'oak')
+   }
+   glazedDoor(brush)
+  }
   brush.finish()
   if(!small){group.children.forEach(pigment);finishFurnishings(group)}
+  // Thin panes over a recessed opening. Keep a clear path to the outer
+  // leaves and let the studio supply the local specular environment.
+  for(const o of group.children)if(o.name.endsWith(' · glass')){
+   Object.assign(o.material,{transparent:true,opacity:small?.27:.32,depthWrite:false,roughness:.103})
+   o.material.onBeforeCompile=()=>{}
+  }
   return group
  }
  const {patch,arc}=church?panel(brush,0,12.76):panel(brush,-10.99,5.23,-half)

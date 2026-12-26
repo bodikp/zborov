@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from 'three';
 import {createCanvas,loadImage} from '@napi-rs/canvas';
-import {landmarks,landmarkIds} from '../packages/world/heritage.js';
+import {landmarks,landmarkIds,frames} from '../packages/world/heritage.js';
+import {closedDoors} from '../packages/world/landmarkFinish.js';
 import {charts,resolution} from '../assets/lighting/panels.js';
 import register from '../assets/lighting/register.js';
 import {metricUV,finishLibrary} from '../assets/materials/architecture.js';
@@ -35,6 +36,24 @@ test('each isolated building matches its own Cycles receivers, colour, topology 
     }
     assert.ok(lit>50000&&dark>50000,'missing illumination range in '+id);
   }
+});
+
+test('parish doors transmit light and the swept carving and brass have finite surface normals',()=>{
+  for(const i of [2,3]){
+    const door=closedDoors(frames[i],i);
+    const pane=door.children.find(o=>o.name.endsWith(' · glass'));
+    assert.ok(pane.material.transparent && !pane.material.depthWrite);
+    assert.ok(pane.material.opacity>0 && pane.material.opacity<1);
+  }
+  const strips=new Set();
+  groups[2].traverse(m=>{
+    if(!m.isMesh||!m.geometry.userData.strips)return;
+    const {normal,position}=m.geometry.attributes;
+    assert.equal(normal.count,position.count);
+    assert.ok(normal.array.every(Number.isFinite)&&position.array.every(Number.isFinite));
+    strips.add(m.name.split(' · ').pop());
+  });
+  assert.ok(strips.has('gilt')&&strips.has('plain'));
 });
 
 test('St Sophia separates trim, paving and gallery without splitting a daylight chart',()=>{

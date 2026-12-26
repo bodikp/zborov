@@ -80,6 +80,7 @@ export function study(canvas,redraw){
   scene.add(setting.root);
   const panels=groups.map((g,i)=>closedDoors(frames[i],i));
   materials.door(panels[2]);
+  materials.door(panels[3]);
   scene.add(...panels);
   const hemi=new T.HemisphereLight(0xf5faff,0xd3d1c5,2.4);
   const sun=new T.DirectionalLight(0xfffbf0,1.55);
@@ -106,6 +107,41 @@ export function study(canvas,redraw){
     }
     return set;
   });
+  // The bake stores diffuse irradiance. Give the small, uncharted carving
+  // and polished brass fixed sources at the vestibule and nave openings.
+  // Neither light follows a camera. The chandelier itself stays unlit.
+  const [east,south,datum,yaw]=frames[2],[cx,cz]=at(east,south);
+  const parishPoint=(x,y,z)=>new T.Vector3(x/Math.sqrt(k),y,z/Math.sqrt(k))
+    .applyAxisAngle(new T.Vector3(0,1,0),yaw+angle).add(new T.Vector3(cx,datum,cz));
+  const apertures=[[.12,2.48,3.32,0xffecd3,5.1],[-1.56,2.89,-3.18,0xfff6e7,5.5]].map(([x,y,z,c,power])=>{
+    const light=new T.PointLight(c,power,7,2);
+    light.position.copy(parishPoint(x,y,z));
+    scene.add(light);
+    return light;
+  });
+  // A single local reflection probe sees the actual room around the brass
+  // and glazing. Clip the fixture itself to avoid self-reflection. Recapture
+  // on a door change, never on an orbit or drag.
+  const polished=[];
+  for(const root of [groups[2],panels[2]])root.traverse(o=>{
+    if(o.isMesh&&/ · (gilt|glass)$/.test(o.name))polished.push(o.material);
+  });
+  let probe,lastDoor;
+  function reflectRoom(active,closed){
+    if(!context||!materials.sky)return;
+    if(active&&(!probe||lastDoor!==closed)){
+      if(!probe){
+        const type=renderer.extensions.has('EXT_color_buffer_float')?T.HalfFloatType:T.UnsignedByteType;
+        probe=new T.CubeCamera(.96,75,new T.WebGLCubeRenderTarget(128,{type}));
+        probe.position.copy(parishPoint(0,3.51,0));
+      }
+      for(const m of polished)if(m.envMap!==materials.sky){m.envMap=materials.sky;m.needsUpdate=true}
+      probe.update(renderer,scene);
+      lastDoor=closed;
+    }
+    const map=active?probe.renderTarget.texture:materials.sky;
+    for(const m of polished)if(m.envMap!==map){m.envMap=map;m.needsUpdate=true}
+  }
   const ground=new T.Mesh(new T.PlaneGeometry(290,290),new T.MeshStandardMaterial({
     color:0x64802e,...materials.library.get('turf')
   }));
@@ -183,6 +219,10 @@ export function study(canvas,redraw){
     lights.forEach((set,i)=>set.forEach(light=>light.visible=inside&&i===index&&!baked));
     lamp.intensity=inside&&!baked?2.6:0;
     hemi.intensity=inside?(baked?1.19:index?1.38:1.88):2.45;
+    const parishRoom=!!context&&index===2&&inside&&baked;
+    // The outer leaves cut off direct portal light when the doors close.
+    apertures.forEach((light,i)=>light.visible=parishRoom&&(i!==0||!closed));
+    reflectRoom(parishRoom,closed);
     place(camera,index,pose,aspect);
     lamp.position.copy(camera.position);
     lamp.position.y+=1.65;
@@ -233,7 +273,12 @@ function contactPass(renderer){
       void main(){
         vec3 color=texture2D(rgb,st).rgb;
         vec3 p=pointAt(st);
-        vec3 n=normalize(cross(dFdx(p),dFdy(p)));
+        // Prefer the nearer neighbour on each axis at depth discontinuities.
+        // Cross-silhouette derivatives produce black stipple on fine metalwork.
+        vec2 stepUV=1./screen;
+        vec3 l=p-pointAt(st-vec2(stepUV.x,0.)),r=pointAt(st+vec2(stepUV.x,0.))-p;
+        vec3 b=p-pointAt(st-vec2(0.,stepUV.y)),t=pointAt(st+vec2(0.,stepUV.y))-p;
+        vec3 n=normalize(cross(abs(l.z)<abs(r.z)?l:r,abs(b.z)<abs(t.z)?b:t));
         float ao=0.;
         if(p.z > -170.){
           float pixels=clamp(radius*focal/(-p.z),5.,110.);
@@ -243,9 +288,9 @@ function contactPass(renderer){
             float d=(float(i)+.6)/18.;
             vec2 q=st+vec2(sin(angle),cos(angle))*(1.1+d*d*pixels)/screen;
             vec3 delta=pointAt(q)-p;
-            float l=length(delta);
-            float falloff=1.-smoothstep(radius*.22,radius*1.55,l);
-            ao+=max(0.,dot(n,delta)/max(.001,l)-.075)*falloff;
+            float dist=length(delta);
+            float falloff=1.-smoothstep(radius*.22,radius*1.55,dist);
+            ao+=max(0.,dot(n,delta)/max(.001,dist)-.075)*falloff;
           }
           color*=clamp(1.-ao*occlusion,.32,1.);
         }else{
@@ -268,7 +313,7 @@ function contactPass(renderer){
     renderer.setRenderTarget(null);
     uniforms.unproject.value=camera.projectionMatrixInverse;
     uniforms.radius.value=inside?.85:1.75;
-    uniforms.occlusion.value=index>=2?.098:.16;
+    uniforms.occlusion.value=index>=2?.077:.16;
     uniforms.overcast.value=[.72,.925,-1,.59][index];
     uniforms.focal.value=height*.5*camera.projectionMatrix.elements[5];
     uniforms.screen.value.set(width,height);

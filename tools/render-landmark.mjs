@@ -15,9 +15,13 @@ import {registerLandmarks} from './landmark-register.mjs';
 const records=registerLandmarks().filter(r=>['margaret','chapel'].includes(r.site)&&r.pose);
 const ids=process.argv.slice(2);
 const views=(ids.length?ids:records.map(r=>r.id)).map(id=>{
-  const r=records.find(r=>r.id===id);
+  // Keep the trial outside the nine registered defaults. The same photo
+  // and buildings are rendered at the alternative sightline on request.
+  const trial=id.endsWith('-near');
+  const r=records.find(v=>trial?v.joint&&v.id+'-near'===id:v.id===id);
   if(!r)throw Error('Select a placed parish view from '+records.map(r=>r.id).join(', '));
-  const {camera,closed}=cameraRecord(r,r,r.points?'fitted':'estimated');
+  const row=trial?{...r,pose:r.joint.pose,points:[...r.points,...r.joint.eaves]}:r;
+  const {camera,closed}=cameraRecord(r,row,trial?'trial':r.points?'fitted':'estimated');
   return {id,camera,interior:r.interior,church:r.site==='margaret',chapel:!r.interior,
     vestibule:closed&&r.site==='margaret',chapelDoor:closed&&r.site==='chapel'};
 });
@@ -48,11 +52,11 @@ function record(group,index,role){
     if(!mesh.isMesh)return;
     const {material:m,geometry:g}=mesh,key=mesh.name.split(' · ').pop();
     applyLandmarkFinish(library,mesh,index);
-    const {position,color,uv}=g.attributes;
+    const {position,color,uv,normal}=g.attributes;
     const rgb=m.color.toArray();
-    meshes.push({key,role,position:[...position.array],triangles:[...g.index.array],
+    meshes.push({key,role,position:[...position.array],normals:g.userData.strips?[...normal.array]:undefined,triangles:[...g.index.array],
       tint:[...color.array].map((n,i)=>n*rgb[i%3]),uv:[...uv.array],
-      rough:m.roughness,metal:m.metalness,bump:m.normalScale.x,
+      rough:m.roughness,metal:m.metalness,opacity:m.opacity,bump:m.normalScale.x,
       map:image(m.map),normal:image(m.normalMap),orm:image(m.roughnessMap)});
   });
 }

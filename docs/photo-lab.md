@@ -42,14 +42,14 @@ Run `npm run bake:landmarks` with Blender 4.3.2 to regenerate all four 1280 × 1
 Use [Modelling a landmark](landmarks/modelling.md) for the complete workflow, source selection, camera checks, materials and independent judge. For St Margaret and St Anne run the following commands at the repository root with Blender 4.3.2.
 
 ```sh
-npm run render:landmark -- LM-153 M02
+npm run render:landmark -- LM-153 M02 M02-near
 WIDTH=720 SAMPLES=18 PASSES=1 npm run render:landmark
 LANDMARK_OUTPUT=exports/landmarks/neutral NEUTRAL=1 npm run render:landmark -- M02
 ```
 
-Supply one or more placed parish IDs, or omit IDs for all nine. The [exporter](../tools/render-landmark.mjs) writes the job, maps and PNGs to `exports/landmarks/study` by default. Use separate output directories to retain each run. The defaults are 960 pixels wide, 32 samples and four threads. Set `THREADS` and `BLENDER` to override. Where Blender lacks built-in denoising, `OIDN_LIBRARY` can point to the external Open Image Denoise library. `PASSES=1` also writes multilayer EXRs with colour, direct and indirect diffuse, direct glossy, depth, normals and roughness. `NEUTRAL=1` gives diffuse light without the sun.
+Supply one or more placed parish IDs, or omit IDs for all nine. Add `M02-near` explicitly to export the provisional second sightline. The [exporter](../tools/render-landmark.mjs) writes the job, maps and PNGs to `exports/landmarks/study` by default. Use separate output directories to retain each run. The defaults are 960 pixels wide, 32 samples and four threads. Set `THREADS` and `BLENDER` to override. Where Blender lacks built-in denoising, `OIDN_LIBRARY` can point to the external Open Image Denoise library. `PASSES=1` also writes multilayer EXRs with colour, direct and indirect diffuse, direct glossy, depth, normals and roughness. `NEUTRAL=1` gives diffuse light without the sun.
 
-The [Cycles study](../tools/landmark-cycles.py) shares the registered camera, door state, detail meshes and material maps. It uses a simplified ground surface, fixed interior and exterior exposure settings, and no flash. Live shader effects such as rounded plaster highlights and local runoff differ from Cycles. Check the live build separately. The **Cycles lighting** checkbox uses a diffuse bake in WebGL.
+The [Cycles study](../tools/landmark-cycles.py) shares the registered camera, door state, detail meshes and material maps. It uses a simplified ground surface, fixed interior and exterior exposure settings, and no flash. Live shader effects such as rounded plaster highlights and local runoff differ from Cycles. Check the live build separately. The **Cycles lighting** checkbox uses a diffuse bake in WebGL. In the parish interior a fixed reflection probe samples the room around the chandelier. Two fixed lights at the openings add highlights. Cycles traces those reflections directly. Check the brass and thin door panes in both outputs.
 
 ## Coverage
 
@@ -88,6 +88,7 @@ The readout averages the straight-line distance between each measured pixel and 
 | LM-153 | Sanctuary arch, altar tiers, table and aisle · 12 points | 0.83% |
 | LM-155 | Vestibule opening, stone arch, inner doorway · 13 points | 0.91% |
 | M02 | Tower only, including entrance, pointed lights and clock · 20 points | 1.14% |
+| M02 near trial | Same tower points plus two probable chapel corners · 22 points | 4.44% |
 | LM-158 | Street door, fanlight and lantern · 14 points | 1.20% |
 | M03 | Tower corner, courses and spire · 21 points | 1.28% |
 | LM-ANNE-08 | Side lunette, eaves and cap · 14 points | 1.31% |
@@ -103,11 +104,11 @@ The readout averages the straight-line distance between each measured pixel and 
 | R52 | Sanctuary elevation | 4.90% |
 | R59 | Gallery looking down at stage and seating | 5.37% |
 
-Turn on **Points** in LM-153 and LM-155. Blue squares mark features kept out of the camera fit. The mean error at those points is 1.63% for the four nave checks and 0.30% for the three vestibule checks. The largest miss is at the partly hidden nave arch. The [visual review](landmarks/parish-judgment.md) records the separate resemblance and realism verdicts. The camera export keeps the reserved coordinates in `checks` when the registered dimensions are unchanged.
+Turn on **Points** in LM-153 and LM-155. Blue squares mark features kept out of the camera fit. The mean error at those points is 1.63% for the four nave checks and 0.30% for the three vestibule checks. The largest miss is at the partly hidden nave arch. The [five-round review](landmarks/parish-iterations.md) records the separate resemblance and realism verdicts. The camera export keeps the reserved coordinates in `checks` when the registered dimensions are unchanged.
 
 R59 has the largest mean discrepancy, particularly at the seats and pier mouldings. In R54 the pier sits too close to the memorial in projection. In S23 check the depth of the entrance and the height of the landing against the door on the right. The model simplifies the exhibits and stair railings.
 
-In the parish studies **Grounds** shows the neighbouring building at its survey position. It starts on for the three church exteriors. At the three chapel cameras, turn it on to include the church. In M02 the tower fit leaves the chapel too far left and too low. Check the overlap in M01 as well. At St Sophia and the manor, switch it off to hide the approximate trees and street furniture. People, scaffolding and lost structures are absent from the isolated views. Use the village link to inspect the wider setting.
+In the parish studies **Grounds** shows the neighbouring building at its survey position. It starts on for the three church exteriors. At the three chapel cameras, turn it on to include the church. In M02 try **Tower fit** and **Tower + chapel trial** with **Points** on. The first places the chapel too far left and low. The second adds the two eave corners, exposes the red annex and narrows the tower’s right face too much. Both keep the site fixed. Compare the diagonal overlap in M01 as well. At St Sophia and the manor, switch it off to hide the approximate trees and street furniture. People, scaffolding and lost structures are absent from the isolated views. Use the village link to inspect the wider setting.
 
 ## Keep and transfer edits
 

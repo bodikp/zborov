@@ -118,7 +118,7 @@ function openView(id){
     'Estimated camera without measured points. Room levels, details and sightlines are provisional.'):(!item.pose?'No confirmed camera. The starting position is a shared building overview. ':
     !item.points?'Estimated camera from visible features. ':'Fitted to selected architectural points. ')+
     (!item.interior&&!render?.cpu?(index>=2?'Grounds shows the neighbouring landmark. ':'Grounds are approximate. Switch them off to isolate the building. '):'')+
-    (item.id==='M02'?'The fit uses the tower alone. The chapel sits too far left and low, hiding the south wing. Check both buildings in M01.':
+    (item.id==='M02'?'Compare the tower and chapel together in M01. The nearer M02 station is provisional. Both cameras use the surveyed positions.':
      item.id==='LM-154'?'Use this 2011 view for the chandelier shape only. Ignore flash and glare.':
      item.site==='margaret'&&item.interior?'Compare the visible 2011 furnishings. Ignore flash and glare. Blue squares mark points held out of the fit.':
      item.site==='chapel'&&item.points?'Compare the 2012 shape. The model uses the ochre trim and light frieze seen in the municipal views.':
@@ -157,6 +157,7 @@ $('file').onchange=()=>{
 $('revert').onclick=()=>{
   URL.revokeObjectURL(files.get(item.id));files.delete(item.id);
   current.aspect=item.aspect;current.width=item.width??1000;current.points=structuredClone(item.points??[]);
+  if(item.joint&&matchesPose(item.joint.pose))useEaves(true);
   photo();edit(true);
 };
 function adjustMix(){
@@ -338,6 +339,15 @@ function drawPlan(){
   $('plan').innerHTML=svg+'<g font-size="10" fill="#19382f"><text x="24" y="22">N</text><text x="12" y="154">'+grid+' m</text></g>';
 }
 function update(fields){
+  $('sightlines').hidden=!item.joint||current.aspect!==item.aspect||current.width!==item.width||!!render?.cpu;
+  if(item.joint){
+    const primary=matchesPose(item.pose),trial=matchesPose(item.joint.pose);
+    $('primaryPose').setAttribute('aria-pressed',String(primary));
+    $('jointPose').setAttribute('aria-pressed',String(trial));
+    $('sightlineNote').textContent=primary?'The chapel hides too much of the south wing.':
+      trial?'The wing is visible, but the tower’s right face is too narrow.':
+      'Choose a preset to replace the edited camera angle.';
+  }
   if(fields)inputs.forEach((input,i)=>input.value=+current.pose[i].toFixed(4));
   const state=drafts.has(item.id)?'Edited':saved[item.id]?'Saved':status(item);
   caption(state);
@@ -414,6 +424,26 @@ $('model').onlostpointercapture=()=>{drag=null;requestDraw()};
 $('model').onwheel=e=>{
   e.preventDefault();current.pose[5]=clamp(current.pose[5]*Math.exp(e.deltaY*.001),5);edit();
 };
+// Both fits use the same unmodified site and image. Keep the two additional
+// eave observations as controls only on the trial that was fitted to them.
+function matchesPose(pose){
+  return pose.every((n,i)=>current.pose[i]===n);
+}
+function useEaves(joint){
+  // Keep user observations when switching presets, including after a save.
+  const eaves=item.joint.eaves;
+  current.points=current.points.filter(p=>!eaves.some(q=>q.every((n,i)=>p[i]===n)));
+  if(joint)current.points.push(...structuredClone(eaves));
+}
+function sightline(joint){
+  cancelPoint();
+  current.pose=(joint?item.joint.pose:item.pose).slice();
+  useEaves(joint);
+  $('grounds').checked=true;
+  edit();
+}
+$('primaryPose').onclick=()=>sightline(false);
+$('jointPose').onclick=()=>sightline(true);
 $('undoPoint').onclick=()=>{current.points.pop();edit()};
 $('solve').onclick=()=>{
   const next=refine(current);
@@ -476,6 +506,10 @@ function readLink(){
     return;
   }
   current.pose=pose;
+  if(item.joint&&current.aspect===item.aspect&&current.width===item.width){
+    if(matchesPose(item.joint.pose))useEaves(true);
+    else if(matchesPose(item.pose))useEaves(false);
+  }
   current.closed=$('closed').checked=door==='closed';
   edit();
   history.replaceState(null,'','#'+id+'/'+values+'/'+(current.closed?'closed':'open'));

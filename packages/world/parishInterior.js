@@ -29,82 +29,204 @@ function portal(P,z,w,y,h,top,depth){
  })
  P.strip('wall',shell,40,(j,s)=>edge(depth>0?40-j:j,s*depth))
 }
-function figure(P,x,y,z,h,robe,cloak,facing=1){
- // Low relief with an offset mantle and head. Colours and folds approximate
- // the visible masses. No attempt to identify or reproduce painted faces.
- const ring=(i,k)=>{
-  const [b,w,u]=[[0,.156,0],[.07,.143,0],[.46,.085,.01],[.69,.134,-.02],[.78,.088,0],[.82,.046,0]][k]
-  const t=i*PI/8,r=h*w*(1+.125*cos(t*7))
-  return [x+u*h+r*sin(t),y+h*b,z+r*cos(t)*.62]
+// A local carving frame. Width, height and projection are relative to the
+// statue's height. Positive local x is the viewer's right on both walls.
+function carving(P,x,y,z,h,facing){
+ const at=(u,v,d)=>[x+facing*h*u,y+h*v,z+facing*h*d]
+ function skin(c,n,rows,point,m='plain'){
+  for(let j=0;j<rows;j++)P.strip(m,c,n,(i,s)=>at(...point(i/n,j+s)))
  }
- for(let j=0;j<5;j++)for(let i=0;i<16;i++)
-  P.face('plain',i>1&&i<7?cloak:robe,ring(i,j),ring(i+1,j),ring(i+1,j+1),ring(i,j+1),.73)
- turn(P,'plain',0xd5a177,x,y,z,[[.79*h,.029*h],[.84*h,.06*h],[.912*h,.07*h],[.95*h,.04*h]])
- turn(P,'plain',cloak,x,y,z,[[.914*h,.075*h],[.96*h,.057*h],[h,.003]])
- for(const side of pair){
-  turn(P,'plain',cloak,x+side*.065*h,y,z-.012*h*facing,[[.734*h,.014*h],[.862*h,.034*h],[.939*h,.014*h]],8)
+ function bead(c,u,v,d,w,b,r,n=8){
+  skin(c,n,5,(s,j)=>{
+   const a=(j/5-.5)*3.06,t=s*2*PI
+   return [u+w*cos(a)*sin(t),v+b*sin(a),d+r*cos(a)*cos(t)]
+  })
  }
- turn(P,'plain',0xc88a64,x,y,z+facing*.064*h,[[.861*h,.012*h],[.868*h,.014*h],[.897*h,.003*h]],8)
- // Carved sleeves, raised hands and folds break up the robe in raking light.
- for(const s of pair){
-  const at=(t,r,k)=>[x+s*h*(.124-t*.078)+h*r*cos(k*PI/5),y+h*(.722-.126*sin(t*PI*.74)),z+facing*h*(.116*t+r*sin(k*PI/5))]
-  for(let j=0;j<5;j++)for(let k=0;k<10;k++){
-   const row=(i,a)=>at(i/5,.038+.011*sin(i*1.4),a)
-   P.face('plain',s>0?cloak:robe,row(j,k),row(j,k+1),row(j+1,k+1),row(j+1,k))
+ // The centreline may lean forward. Lay each ring normal to the path.
+ function limb(c,path,n=8){
+  skin(c,n,path.length-1,(s,j)=>{
+   const [u,v,d,r]=path[j],a=path[Math.max(0,j-1)],b=path[Math.min(j+1,path.length-1)]
+   const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2]
+   const l=Math.hypot(dx,dy),len=Math.hypot(l,dz)
+   const q=r*cos(2*PI*s)/l,k=r*sin(2*PI*s)/len
+   return [u-dy*q-dx*dz*k/l,v+dx*q-dy*dz*k/l,d+l*k]
+  })
+ }
+ function cloth(c,rows,folds,open=0,n=24){
+  skin(c,n,rows.length-1,(s,j)=>{
+   const [v,w,d,u=0,forward=0,slope=0,twist=0]=rows[j]
+   const t=open+(2*PI-2*open)*s,a=t+twist
+   const relief=1+folds*(.73*cos(a*7)+.38*sin(a*11))
+   return [u+w*relief*sin(t),v+slope*sin(t),forward+d*relief*cos(t)]
+  })
+ }
+ return {skin,bead,limb,cloth}
+}
+
+// LM-MARG-30 shows the child resting on the arm, a banded blue sphere,
+// a green tunic and a diagonal brown mantle. LM-155 gives both silhouettes.
+function vestibuleCarving(P,x,carrier){
+ const {skin,bead,limb,cloth}=carving(P,x,carrier?1.85:1.947,.967,carrier?1.062:.876,-1)
+ const flesh=carrier?0xbd8b67:0xe0b190,hair=0x302223,brown=0x763e30,olive=0x848051
+ const veil=0xeadaba,blue=0x4488a4
+ function head(u,v,d,r,c,tilt,beard=false){
+  const feature=(col,a,b,e,w,t,k)=>bead(col,u+r*(a+b*tilt),v+r*b,d+r*e,w*r,t*r,k*r)
+  feature(c,0,0,0,.87,1.16,.91)
+  feature(hair,0,.37,-.37,1.07,1.05,.92)
+  feature(c,-.06,-.11,.89,.129,.26,.18)
+  feature(0x84453b,-.07,-.45,.842,.239,.057,.044)
+  for(const s of pair){
+   feature(hair,s*.34,.145,.84,.224,.052,.066)
+   feature(0x573931,s*.34,.016,.842,.119,.052,.062)
+   if(carrier)for(let i=0;i<4;i++)
+    feature(hair,s*(.78+.104*sin(i)),.81-.365*i,-.033,.273,.417,.446)
+   if(beard)feature(hair,s*.493,-.691,.488,.269,.442,.311)
   }
-  turn(P,'plain',0xd5a177,x+s*.039*h,y,z+facing*.13*h,[[.601*h,.018*h],[.638*h,.024*h],[.681*h,.009*h]],8)
-  for(let j=0;j<3;j++){
-   const edge=(u,t)=>[x+s*h*(.014+.031*j+u+t*(.019+j*.01)),y+h*(.481-.43*t),z+facing*h*(.058+.055*t-.011*j+u)]
-   P.face('plain',j===2?cloak:robe,edge(0,0),edge(.012,0),edge(.012,1),edge(0,1),.48)
+  if(beard)feature(hair,-.088,-.988,.584,.571,.441,.452)
+ }
+ const robe=carrier?0x433039:0x8cafbc
+ cloth(robe,[[0,.164,.103],[.047,.16,.099,0,0,0,.03],[.24,.118,.083,.004,0,0,-.05],
+  [.496,.067,.054,-.007,0,0,.075],[.716,.098,.059],[.803,.067,.043],[.859,.043,.048]],.195)
+ for(const s of pair)bead(flesh,s*.078,.015,.084,.028,.015,.037)
+ if(carrier){
+  // The hem falls to the ground on the viewer's right.
+  const hem=(s,j)=>{
+   const t=(s-.5)*2.88,f=j/8
+   return [.155*sin(t)-.022*f,.176-.124*sin(t)+(.266+.103*sin(t))*f,(.131-.029*f)*cos(t)+.009*sin(13*t+11*f)]
+  }
+  skin(brown,32,8,hem)
+  skin(brass,32,1,(s,j)=>hem(s,j*.131),'gilt')
+  cloth(olive,[[.391,.161,.151,0,0,-.021],[.463,.149,.141,0,0,-.013,.036],
+   [.554,.106,.101,0,0,.049,.164],[.611,.116,.103,0,0,.09,.24],
+   [.745,.128,.074],[.818,.068,.059,-.034]],.106)
+  cloth(brown,[[.071,.17,.13,0,0,-.049],[.539,.162,.134,0,0,.066,.105],
+   [.763,.152,.11],[.829,.063,.053,-.023]],.098,.89)
+  limb(brown,[[.073,.766,0,.066],[.127,.691,.031,.057],[.13,.616,.076,.05],[.094,.657,.134,.046]])
+  limb(flesh,[[.092,.645,.128,.021],[.076,.68,.151,.027],[.061,.712,.152,.013]])
+  limb(brown,[[-.081,.754,.015,.063],[-.146,.667,.044,.052],[-.144,.557,.089,.05],[-.09,.536,.126,.046]])
+  bead(flesh,-.112,.554,.155,.058,.026,.033)
+  head(-.037,.903,.072,.069,flesh,-.37,true)
+  const linen=0xe9d6b8
+  cloth(linen,[[.493,.04,.036,-.145,.155],[.576,.057,.047,-.146,.167],
+   [.641,.066,.06,-.13,.159],[.732,.058,.052,-.139,.146],[.795,.029,.026,-.146,.145]],.136,0,16)
+  limb(linen,[[-.106,.635,.185,.04],[-.139,.612,.213,.036],[-.138,.568,.222,.025]])
+  bead(flesh,-.14,.559,.222,.02,.021,.029)
+  head(-.134,.809,.144,.049,0xe3b993,.085)
+  bead(0x638399,-.104,.712,.223,.037,.037,.037)
+  for(const a of [0,PI/2])skin(brass,12,1,(s,j)=>{
+   const t=PI*(s-.5),u=.038*sin(t),v=.008*(j-.5)
+   return [-.104+u*cos(a)-v*sin(a),.712+u*sin(a)+v*cos(a),.223+.038*cos(t)]
+  },'gilt')
+  limb(linen,[[-.175,.747,.142,.027],[-.178,.727,.193,.023],[-.129,.753,.213,.022]])
+  bead(flesh,-.119,.757,.216,.02,.014,.016)
+ }else{
+  head(.011,.897,.029,.059,flesh,.16)
+  cloth(veil,[[.244,.15,.107,0,0,.049],[.508,.119,.083,.013,0,0,.142],
+   [.76,.131,.093],[.892,.079,.084,.01],[.954,.063,.072,.016,.011],[.988,.032,.041,.017,.012],[1,.004,.003,.018]],.117,.584)
+  for(const s of pair){
+   limb(blue,[[s*.038,.677,.081,.021],[s*.065,.526,.072,.03],[s*.117,.343,.067,.022],[s*.146,.302,.058,.009]])
+   limb(veil,[[s*.079,.763,0,.054],[s*.123,.671,.052,.041],[s*.073,.685,.102,.051],[s*.033,.736,.113,.03]])
+   limb(flesh,[[s*.033,.72,.115,.018],[s*.013,.766,.111,.016],[s*.006,.819,.099,.005]])
   }
  }
 }
 
-// A bent round bar in a radial plane. The points are (radius, elevation).
-function arm(P,t,path,r){
- const edge=(i,j)=>{
-  const [u,v]=path[i],a=path[Math.max(0,i-1)],b=path[Math.min(i+1,path.length-1)]
-  const n=r*cos(j*PI/3)/Math.hypot(b[1]-a[1],b[0]-a[0])
-  const R=u+(a[1]-b[1])*n,S=r*sin(j*PI/3)
-  return [R*cos(t)-S*sin(t),v+(b[0]-a[0])*n,R*sin(t)+S*cos(t)]
+// Smaller retable carvings use fewer rings at the nave's viewing distance.
+function figure(P,x,y,z,h,robe,cloak){
+ const {cloth,bead,limb}=carving(P,x,y,z,h,1)
+ const lean=x<0?.04:-.035
+ cloth(robe,[[0,.177,.081],[.112,.146,.087,0,0,0,.07],[.43,.095,.054,lean,0,0,.226],
+  [.677,.133,.083],[.769,.126,.067],[.832,.042,.041]],.205,0,16)
+ cloth(cloak,[[.071,.182,.116,0,0,lean*2],[.377,.136,.107,lean,0,.077,.09],
+  [.694,.141,.098],[.787,.118,.083],[.823,.041,.053]],.102,.871,16)
+ bead(0xd6a173,lean,.895,.024,.073,.097,.078)
+ bead(0x473128,lean,.918,-.013,.083,.101,.082)
+ for(const s of pair){
+  const lift=s*lean*2
+  limb(s<0?robe:cloak,[[s*.101,.734,0,.054],[s*.144,.583+lift,.062,.046],[s*.046,.651+lift,.116,.031]])
+  bead(0xc99465,s*.037,.669+lift,.13,.031,.048,.027)
  }
- for(let i=0;i<path.length-1;i++)for(let j=0;j<6;j++)
-  P.face('gilt',brass,edge(i,j),edge(i+1,j),edge(i+1,j+1),edge(i,j+1))
 }
+// Sweep a round bar along a cubic centreline in a radial plane. Sampling
+// the tangent on either side keeps the section normal through tight curls.
+function arm(P,t,path,r,twist=false){
+ const n=twist?6:4,last=path.length-1
+ const curve=(j,v)=>{
+  const a=path[Math.max(0,j-1)],b=path[j],c=path[j+1],d=path[Math.min(last,j+2)]
+  return b.map((u,k)=>u+.5*v*((c[k]-a[k])+v*(2*a[k]-5*u+4*c[k]-d[k]+v*(3*(u-c[k])+d[k]-a[k]))))
+ }
+ const points=Array.from({length:last*n},(_,i)=>curve(Math.floor(i/n),i%n/n))
+ points.push(path[last])
+ const sides=twist?10:8
+ for(let j=0;j<sides;j++){
+  P.strip('gilt',brass,points.length-1,(i,k)=>{
+   const [u,v]=points[i],a=points[Math.max(0,i-1)],b=points[Math.min(points.length-1,i+1)]
+   const phi=(j+k)*2*PI/sides
+   const radius=twist?r*(1+.137*sin(3*phi+.974*i)):r
+   const delta=radius*cos(phi)/Math.hypot(b[1]-a[1],b[0]-a[0])
+   const R=u+(a[1]-b[1])*delta,S=radius*sin(phi)
+   return [R*cos(t)-S*sin(t),v+(b[0]-a[0])*delta,R*sin(t)+S*cos(t)]
+  })
+ }
+}
+
 function chandelier(P){
  const D=P.round
- D('gilt',bronze,0,0,4.04,.009,.009,1.46,8)
- turn(P,'gilt',brass,0,0,0,[[3.085,.005],[3.15,.043],[3.26,.024],[3.31,.093],[3.35,.069],[3.39,.137],[3.49,.148],[3.51,.103],[3.73,.06],[3.91,.114],[3.95,.056],[4.018,.107],[4.06,.018]],16)
- for(const [y,r] of [[3.37,.12],[3.5,.146],[3.88,.111],[4.03,.09],[5.44,.057]])
-  turn(P,'gilt',gilt,0,y,0,[[0,r*.9],[.016,r],[.033,r*.9]],16)
+ D('gilt',bronze,0,0,4.04,.007,.007,1.46,10)
+ turn(P,'gilt',brass,0,0,0,[[3.045,.002],[3.065,.025],[3.114,.034],[3.202,.03],
+  [3.347,.052],[3.363,.095],[3.378,.091],[3.398,.082],[3.504,.09],[3.548,.056],
+  [3.693,.042],[3.854,.05],[3.917,.071],[3.941,.049],[4.006,.092],[4.024,.089],[4.073,.013]],20)
+ for(const [y,r] of [[3.112,.035],[3.363,.094],[3.492,.097],[3.898,.069],[4.012,.091],[5.44,.057]])
+  turn(P,'gilt',gilt,0,y,0,[[0,r*.9],[.009,r],[.016,r],[.026,r*.85]],20)
+ // LM-154 supports two ranks and two scales of scroll. Counts remain provisional.
  for(const high of [false,true]){
-  const count=high?6:12,R=high?.48:.81,y=high?3.71:3.51
-  const path=high?[[.072,3.67],[.15,3.53],[.24,3.49],[.3,3.5],[.36,3.56],[.4,3.58],[.47,3.6],[.48,3.69]]:
-   [[.09,3.48],[.19,3.42],[.25,3.34],[.35,3.28],[.48,3.23],[.61,3.22],[.71,3.24],[.77,3.29],[.8,3.39],[.81,3.51]]
+  const count=high?6:12,R=high?.483:.81,y=high?3.73:3.51
+  const path=high?[[.054,3.552],[.14,3.626],[.218,3.675],[.304,3.668],[.398,3.617],[.461,3.619],[R,3.648],[R,y]]:
+   [[.056,3.384],[.111,3.334],[.203,3.273],[.308,3.245],[.457,3.217],[.594,3.209],[.708,3.225],[.783,3.266],[R,3.356],[R,y]]
   for(let i=0;i<count;i++){
    const t=(i+.5)*2*PI/count,x=R*cos(t),z=R*sin(t)
-   arm(P,t,path,high?.014:.018)
+   arm(P,t,path,high?.01:.016,!high)
    if(high){
-    arm(P,t,[[.08,3.99],[.16,4.04],[.218,4.029],[.257,3.98],[.23,3.81],[.19,3.72],[.146,3.76],[.15,3.81],[.18,3.825]],.012)
+    arm(P,t,[[.061,3.989],[.137,4.031],[.197,4.036],[.224,3.997],[.202,3.925],[.136,3.898],
+     [.086,3.942],[.126,3.985],[.159,3.963],[.149,3.94]],.009)
+    arm(P,t,[[.08,3.488],[.14,3.548],[.244,3.561],[.31,3.519],[.306,3.455],[.25,3.432],
+     [.207,3.478],[.236,3.516],[.266,3.494],[.256,3.478]],.011)
+    arm(P,t,[[.061,3.543],[.148,3.686],[.193,3.817],[.224,3.995]],.008)
    }else{
-    for(const j of [3,6,8]){
+    for(const j of [2,4,6,8]){
      const [r,h]=path[j]
-     D('gilt',gilt,r*cos(t),r*sin(t),h-.024,.032,.023,.05,7)
+     turn(P,'gilt',gilt,r*cos(t),h,r*sin(t),[[-.027,.005],[-.018,.025],[0,.029],[.018,.025],[.027,.004]],8)
     }
    }
-   turn(P,'gilt',brass,x,y,z,[[-.09,.013],[-.058,.044],[-.027,.029],[0,.084],[.026,.074],[.04,.049],[.083,.051],[.095,.032]],16)
-   turn(P,'gilt',gilt,x,y,z,[[.001,.085],[.012,.088],[.021,.084]],16)
-   turn(P,'gilt',bronze,x,y,z,[[-.125,.009],[-.09,.031],[-.067,.022]],12)
-   D('plain',cream,x,z,y+.095,.03,.029,.29,10)
-   turn(P,'plain',0xe5dcc6,x,y,z,[[.385,.013],[.42,.032],[.455,.02],[.48,.002]],8)
+   turn(P,'gilt',brass,x,y,z,[[-.156,.012],[-.144,.026],[-.132,.023],[-.088,.018],[-.072,.032],
+    [-.061,.034],[-.053,.023],[-.036,.03],[-.022,.058],[-.006,.071],[.016,.068],[.026,.045],
+    [.046,.028],[.062,.033],[.067,.041],[.094,.043],[.102,.03]],16)
+   turn(P,'gilt',gilt,x,y,z,[[-.008,.07],[.001,.074],[.008,.073],[.012,.066]],16)
+   D('plain',cream,x,z,y+.102,.022,.02,.274,12)
+   turn(P,'glass',0xa49274,x,y,z,[[.376,.014],[.387,.024],[.407,.027],[.438,.019],[.463,.002]],10)
   }
  }
 }
 
+function crucifix(P,x,y,z,h,facing){
+ const {bead,limb,cloth}=carving(P,x,y,z,h,facing)
+ const body=0xb87e54
+ for(const s of pair){
+  limb(body,[[s*.067,.745,0,.042],[s*.179,.788,.015,.029],[s*.291,.836,.014,.024],[s*.424,.908,-.014,.018]])
+  bead(body,s*.428,.913,-.016,.026,.033,.019)
+  limb(body,[[s*.051,.473,.012,.049],[s*.037,.303,.071,.04],[s*.026,.188,.048,.033],[s*.015,.047,.01,.018]])
+  bead(body,s*.014,.036,.044,.025,.027,.043)
+ }
+ cloth(body,[[.395,.084,.051],[.557,.074,.049],[.705,.127,.068],[.76,.106,.051],[.794,.033,.03]],.043)
+ cloth(0xe4ceaa,[[.356,.09,.073,0,.023,.063],[.468,.105,.077,0,.018,.017,.171],[.532,.092,.073,0,.018,-.023]],.162)
+ bead(0x4a2817,-.046,.865,.053,.076,.104,.064)
+ bead(body,-.046,.852,.083,.061,.081,.059)
+ bead(0x502d1b,-.059,.812,.121,.044,.044,.04)
+}
 // Separate comparison leaves. They never obstruct the entrance in walk mode.
 export function glazedDoor(P){
  const B=P.block,wood=0xb36b36
- B('glass',0x100b0c,0,1.245,2.93,1.74,1.97,.045)
+ P.face('glass',0x242324,[-.87,.26,2.92],[.87,.26,2.92],[.87,2.23,2.92],[-.87,2.23,2.92])
  archBand(P,'glass',0x100b0c,0,2.23,2.92,.001,.001,.86)
  for(const r of [.464,.79])archBand(P,'oak',wood,0,2.23,2.86,r,r,r>.5?.085:.032,.05)
  for(const s of pair){
@@ -114,7 +236,15 @@ export function glazedDoor(P){
   }
   B('oak',wood,.431*s,.393,2.85,.85,.244,.103)
   B('oak',wood,.431*s,2.23,2.85,.85,.059,.077)
-  B('oak',0xbf7c45,.44*s,1.33,2.823,.756,.147,.109)
+  B('oak',0xbf7c45,.413*s,1.33,2.823,.684,.147,.109)
+  P.strip('oak',0xbf7c45,12,(i,back)=>{
+   const t=PI*(i/12-.5)
+   return [s*(.755+.073*cos(t)),1.33+.073*sin(t),back?2.878:2.768]
+  })
+  for(let i=0;i<12;i++){
+   const p=j=>[s*(.755+.073*cos(PI*(j/12-.5))),1.33+.073*sin(PI*(j/12-.5)),2.768]
+   P.face('oak',0xbf7c45,p(i),p(i+1),[s*.755,1.33,2.768],[s*.755,1.33,2.768])
+  }
   B('gilt',gilt,.083*s,1.75,2.778,.032,.175,.071)
   for(const x of [.13,.75])B('gilt',brass,x*s,1.33,2.761,.019,.019,.013)
  }
@@ -133,11 +263,11 @@ function vestibule(P){
   for(const h of [.691,1.011])B('oak',oak,s*1.68,h,.67,.684,.053,h>.8?.151:.063)
   B('plain',0x87111d,s*1.68,.209,.416,.714,.146,.511)
   B('oak',walnut,s*1.68,.133,.423,.738,.083,.576)
-  const x=-s*1.628
+  const x=s<0?1.548:-1.637
   B('oak',oak,x,1.78,1.003,.397,.066,.211)
   B('plain',walnut,x,1.831,.976,.321,.045,.152)
-  figure(P,x,1.85,.948,s===1?1.064:1.159,s===1?0x548ba9:0x754031,s===1?cream:0x435636,-1)
-  if(s<0)figure(P,x+.116,2.39,.839,.483,0xe5d5ba,0x473524,-1)
+  if(s>0)turn(P,'oak',walnut,x,1.836,.969,[[0,.161],[.041,.128],[.083,.147],[.116,.131]],12)
+  vestibuleCarving(P,x,s<0)
   for(const h of [.25,.43,2.17,2.252,2.323])
    B('wall',0xb39670,1.032*s,h,2.756,.353,.058,.317)
   for(let i=0;i<5;i++)B('wall',0x927959,(.947+.039*i)*s,1.3,2.674,.023,1.55,.043)
@@ -149,8 +279,9 @@ function vestibule(P){
  B('marble',0x9e806a,0,.19,2.87,2.12,.14,.5)
  B('plain',0x382725,-.366,.129,2.23,.975,.012,.44)
  turn(P,'plain',0x352625,-1.114,1.21,1.92,[[0,.046],[.045,.116],[.108,.157],[.134,.156]])
- B('plain',dark,-.1,3.85,1.02,.124,1.111,.12)
+ B('plain',dark,-.1,3.85,.992,.124,1.111,.12)
  B('plain',dark,-.1,4.139,1.02,.704,.085,.12)
+ crucifix(P,-.1,3.352,.893,.861,-1)
  // Pointed plaster surfaces in the tower passage.
  for(const s of pair)P.strip('wall',shell,32,(i,t)=>{
   const q=(s>0?i:32-i)/32
@@ -186,17 +317,28 @@ function retable(P){
     P.round('gilt',gilt,x+.075*sin(a),z+.37+.075*cos(a),base+.28,.012,.009,h-.592,6)
    }
   }
-  const niche=(x,r)=>{
-   const spring=top-r-.26
-   B('plain',dark,x,(base+top)/2,z+.24,2*r+.034,h-.4,.056)
+  // LM-153. The lower side panels have two separate arched fields.
+  // The individual subjects and painted scenes remain unresolved.
+  const niche=(x,r,lo=base+.196,hi=top-.181)=>{
+   const spring=hi-r
+   B('plain',x?0x47211b:dark,x,(lo+hi)/2,z+.24,2*r+.034,hi-lo,.056)
    for(const d of [0,.044]){
-    archBand(P,'gilt',d?brass:gilt,x,spring,z+.353-d,r+d,r+d,.034,-.06,12)
-    for(const side of pair)B('gilt',d?brass:gilt,x+(r+d+.017)*side,(spring+base+.24)/2,z+.33-d,.031,spring-base-.24,.04)
+    archBand(P,'gilt',d?brass:gilt,x,spring,z+.353-d,r+d,r+d,.034,-.06,16)
+    for(const side of pair)B('gilt',d?brass:gilt,x+(r+d+.017)*side,(spring+lo)/2,z+.33-d,.031,spring-lo,.04)
    }
-   figure(P,x,base+.264,z+.325,h-.554,large?(x?0xa17743:0x963e2b):0x704834,x?brass:0x3c5952)
+   B('gilt',brass,x,lo,z+.333,r*2+.132,.063,.093)
+   const paint=x?(lo>3?0x905030:0x99643f):large?0x963e2b:0x704834
+   figure(P,x,lo+.04,z+.331,hi-lo-.11,paint,x?brass:0x3c5952)
   }
   niche(0,span-.174)
-  if(large)for(const s of pair)niche(s*(span+w/2)*.5,(w/2-span)*.5-.144)
+  if(large)for(const s of pair){
+   const x=s*(span+w/2)*.5,r=(w/2-span)*.5-.144
+   if(base<3){
+    niche(x,r,base+.187,base+.91)
+    niche(x,r,base+1.261,top-.216)
+    turn(P,'gilt',brass,x,base+.945,z+.35,[[0,.063],[.101,.137],[.207,.068]],10)
+   }else niche(x,r)
+  }
   for(const s of pair){
    for(let j=0;j<13;j++){
     const t=j/13,x=s*(w*.5+.103+sin(t*PI)*.253)
@@ -242,7 +384,7 @@ function chancel(P){
   archBand(P,'wall',shell,x,6.63,z+.057,.293,.293,.241,-.27)
   for(const j of pair)B('wall',shell,x+.394*j,5.162,z+.035,.196,2.94,.348)
   B('wall',shell,x,4.461,z+.087,1.103,.152,.568)
-  // Ribs follow the sanctuary ceiling rather than the freestanding oratory.
+  // Diagonal sanctuary ribs spring from either side of the retable.
   for(const z0 of [-26.73,-23.55]){
    const Q=(j,offset)=>{
     const t=j*PI/40
@@ -260,11 +402,7 @@ function chancel(P){
  }
  B('oak',0x401f18,4.25,3.179,-20.05,.124,3.33,.143)
  B('oak',0x51261b,4.25,4.06,-20.05,1.395,.125,.122)
- figure(P,4.25,2.927,-19.922,1.103,0xbb8554,0x673817)
- for(const side of pair){
-  const x=4.25
-  P.face('plain',0xb6855d,[x,3.68,-19.891],[x,3.766,-19.891],[x+.62*side,4.053,-19.908],[x+.62*side,3.994,-19.908])
- }
+ crucifix(P,4.25,2.569,-19.945,1.619,1)
  turn(P,'gilt',gilt,3.56,1.81,-19.972,[[0,.012],[.09,.196],[.24,.226],[.51,.096],[.67,.018]])
  for(const [x,y,w,h,z] of [[-4.41,3.09,1.12,1.612,-20.06],[-2.48,4.13,.647,.991,-24.38]]){
   B('oak',walnut,x,y,z,w,h,.112)
@@ -301,7 +439,7 @@ export function finishFurnishings(group){
  for(const o of group.children){
   const m=o.material
   if(o.name.endsWith(' · gilt')){
-   m.metalness=.76;m.roughness=.236
+   m.metalness=.87;m.roughness=.213
   }else if(o.name.endsWith(' · runner')){
    m.map=brocade()
    m.roughness=.98
@@ -332,7 +470,16 @@ export function parishInterior(P){
     B('oak',0x6e2e11,x,.385,z-.531,.094,.421,.091)
     B('oak',0x813918,x,.215,z-.244,.137,.162,.723)
     B('oak',0x813918,x,.931,z-.238,.127,.117,.628)
-    B('oak',0xe49a4f,x,.989,z-.248,.14,.035,.655)
+    B('oak',0xc47b37,x,.989,z-.248,.14,.035,.655)
+    // Rounded nosing and shaped inset on the aisle end, clear of the aisle.
+    P.strip('oak',0xb46a2f,10,(i,end)=>{
+     const t=PI*i/10
+     return [x+(end?.07:-.07),.932+.071*cos(t),z+.076+.067*sin(t)]
+    })
+    for(const side of pair)P.strip('oak',0x924518,12,(i,end)=>{
+     const t=i/12
+     return [x+.059*side,.866-.537*t,z-.13-.289*t*t-(end?.088:0)]
+    })
     const p=(t,k)=>[x+.059*t,.867-.538*k,z-.14-.277*k*k]
     for(let j=0;j<6;j++)P.face('oak',0x944520,p(-1,j/6),p(1,j/6),p(1,(j+1)/6),p(-1,(j+1)/6))
     P.rect(x,.632,z-.224,.134,1.02,.685)

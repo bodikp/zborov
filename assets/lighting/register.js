@@ -11,13 +11,13 @@ export default {
     "charts": 7665
   },
   "margaret": {
-    "signature": "633f1cd5",
+    "signature": "37145b67",
     "resolution": 1280,
-    "charts": 8744
+    "charts": 9901
   },
   "chapel": {
-    "signature": "6299730a",
+    "signature": "1b2b19ed",
     "resolution": 1280,
-    "charts": 1704
+    "charts": 1626
   }
 };
