@@ -24,6 +24,8 @@ V pôdoryse alebo pri prechádzke vyberte **Domov I** alebo **Domov II**. Rozba�
 
 ## English
 
+For a new household or placement, start with the [visit goal](world-building.md#choose-a-goal) and [where to keep decisions](../places/sk/README.md#where-artifacts-belong). Keep the furniture study separate from claims about a particular household. Test door clearance, supports and contact in the assembled room.
+
 Choose **Houses** or **Objects**, then a form A, B or C. **Compare** keeps all three at the same scale and angle. Every slider uses the units shown. **Save** writes the active recipe as JSON with its seed. Compare also includes the alternate configurations. **Load** replays it. **Link** copies an address containing that configuration. Local edits persist per variant when browser storage is available. **Export GLB** writes the active model in metres with the full roof even in Plan.
 
 In Plan or Walk choose **Home I** or **Home II**. Open the item list or tap a piece and use **Apply to** to return. An edit belongs to that instance, household and house form. A table refits its cloth and a bed refits its bedding. Walk uses WASD, arrow keys or the touch stick. Select Yard, Hall or Room to move to a starting point. The two Podhradie heaters meet at a hollow duct.

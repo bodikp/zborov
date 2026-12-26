@@ -1,5 +1,9 @@
 # Vegetation in motion
 
+[Visit goals](world-building.md#choose-a-goal) · [Garden evidence](templates/garden.md) · [Vegetation catalogue](../README.md#vegetation-catalog)
+
+For a named place, record the observed footprint, season and any species evidence in the [local study](../places/sk/README.md#where-artifacts-belong). Keep growth and rendering reusable. Revisit the same approach and retreat in the assembled scene to check what changed in motion.
+
 ## One tree from the far gate to the leaf
 
 Use the [orchard walk](https://zborov-lab.bodikp.chatgpt.site/#canopy) for three six-second passes. The path, planting, ground cover, weather, camera and resolution stay fixed. Wind is off. Watch the low apple branch near the bend, gaps in the crowns against the sky and the grass at the wheel ruts. Use **Copy results** for timings, whole-tree swaps, block changes and the fraction of full leaf triangles submitted.

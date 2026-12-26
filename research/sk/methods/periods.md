@@ -4,6 +4,8 @@
 
 [Prehľad výskumu](../README.md) · [Metódy rekonštrukcie](README.md) · [Pramene k obciam podľa rokov](../interiors/1900-1960.md)
 
+**Návrh výskumu.** [Návštevníci](../../../evidence/README.md) si môžu vybrať roky 1680, 1955 a 2026. [Areál kaštieľa okolo roku 1910](../../../docs/landmarks/rakoczi/versions/1910.md) má samostatnú štúdiu. [Porovnanie gazdovstva](../materials/study.md) zachytáva roky 1910 a 1950. Inventár z apríla 1684 odlišujme od modelu hradu v roku 1680.
+
 Najskôr porovnajme obec v rokoch **1910 a 1955**. **Apríl 1684** vyhraďme pre obývaný hrad a jeho okolie. Na porovnanie so súčasnosťou použime **rok 2026**. Ide o návrh scén. Pri prameňoch zachovávame vlastné dátumy vrátane medziľahlých rokov.
 
 ## Apríl 1684

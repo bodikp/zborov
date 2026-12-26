@@ -1,5 +1,7 @@
 # Bardejov district · houses and materials
 
+[Slovakia](../../places/sk/README.md) · [Example of reusing the district survey in Kobyly](../../places/sk/localities/kobyly/README.md)
+
 [Open the district photos](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=bardejov) · [Coverage by municipality](coverage.csv) · [House workflow](../../docs/world-building.md#regional-houses-in-practice) · [Original Zborov survey](../../evidence/images/README.md)
 
 ## District survey · 26 December 2026

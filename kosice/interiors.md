@@ -16,7 +16,7 @@ All 233 received a visual check at preview size or better. There are 186 records
 | Cathedral parish | 13 | Selected from 22 gallery images. The gallery credits photographs from Jan William Drnek’s 2024 book. No exposure dates established. |
 | 360Cities | 1 | A spherical view in the tower. No verified nave panorama here. |
 
-The 14 historical architectural references in [drawings.json](evidence/images/drawings.json) are counted separately. The interior set includes **190 records with a Commons or Freemap rights label**. Check the original file page and any artwork rights for the proposed use. The remaining 44 stay reference-only in this study.
+The 14 historical architectural references in [drawings.json](evidence/images/drawings.json) are counted separately. The interior set includes **189 records with a Commons or Freemap rights label**. Check the original file page and any artwork rights for the proposed use. The remaining 44 stay reference-only in this study.
 
 ## First walk and camera checks
 

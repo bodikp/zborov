@@ -2,7 +2,7 @@
 
 [Explore Zborov](https://zborov.bodikp.chatgpt.site/) · [1955 village](https://zborov.bodikp.chatgpt.site/#1955/village-3) · [Asset Lab](https://zborov-lab.bodikp.chatgpt.site/)
 
-**Building a world?** [Choose the goal](docs/world-building.md#choose-a-goal) · [See which visits work](docs/worlds.md) · [Shared materials](docs/materials.md) · [Building templates](docs/templates/modelling.md) · [Landmarks](docs/landmarks/modelling.md) · [People and animals](docs/life.md)
+**Building a world?** [Start here](docs/world-building.md) · [Slovakia and the repository layout](places/sk/README.md) · [Current visits and open work](docs/worlds.md) · [Shared materials](docs/materials.md) · [Building templates](docs/templates/modelling.md) · [Landmarks](docs/landmarks/modelling.md) · [People and animals](docs/life.md)
 
 [G13 and G36 · Duklianska 2026](https://zborov-lab.bodikp.chatgpt.site/production.html#duklianska) · [Five-house pilot](https://zborov-lab.bodikp.chatgpt.site/production.html?pilot#duklianska) · [Rendering and testing](docs/duklianska-2026.md)
 
@@ -10,14 +10,14 @@
 
 [G7 · Street atlas / Atlas ulíc](https://zborov-lab.bodikp.chatgpt.site/g7.html) · [Coverage and reproduction / Pokrytie a reprodukcia](docs/g7.md) · [Photo sources / Fotografie](docs/g7-photos.md)
 
-[World building](docs/world-building.md) · [Zborov evidence](evidence/README.md) · [Košice Old Town](kosice/evidence/README.md) · [Build both sites and review the module boundaries](docs/architecture.md)
+[Zborov evidence](evidence/README.md) · [Košice Old Town](kosice/evidence/README.md) · [Build both sites and review the module boundaries](docs/architecture.md)
 
 [Open the public Asset Lab](https://zborov-lab.bodikp.chatgpt.site/) to inspect procedural 3D assets, compare them with photographs and explore outdoor scenes. Use the workspace tabs to find the following studies.
 
 | Tab | What to open |
 | --- | --- |
 | Places | [Shared studies and town evidence](https://zborov-lab.bodikp.chatgpt.site/places.html) for Zborov and Košice. |
-| Photos | [Zborov](https://zborov-lab.bodikp.chatgpt.site/photos.html) or [Košice](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=kosice). Search the selected inventory by ID, period or subject. |
+| Photos | [Zborov](https://zborov-lab.bodikp.chatgpt.site/photos.html), [Bardejov district](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=bardejov) or [Košice](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=kosice). Search the selected inventory by ID, period or subject. |
 | Assets | [Landmarks](https://zborov-lab.bodikp.chatgpt.site/#landmarks/sophia/orbit), houses, objects, vegetation, ground and materials. Search by English or Slovak name. Use the filters for camera registrations, photo references and baked lighting. |
 | Scenes | [Košice · Cathedral square](https://zborov-lab.bodikp.chatgpt.site/square.html#square) with [street and landmark evidence](kosice/square.md). [Village locations](https://zborov-lab.bodikp.chatgpt.site/world/?scene#sophia), castle, streets, construction bays, farmsteads, landscapes and integration tests. Search for Street Atlas (G7), Duklianska 26–30 (G8) or SNP walk. |
 | Map | [North-up plan](https://zborov-lab.bodikp.chatgpt.site/world/), 3D and [Review](https://zborov-lab.bodikp.chatgpt.site/world/#review/sophia/R38). Search by location, survey feature ID, street address or registered camera. The plan and review work without WebGL 2. |
@@ -185,7 +185,7 @@ for (const m of Object.values(materials)) {
 }
 ```
 
-Coordinates are Y-up in metres. Roots start at the origin. Tree generators, ground recipes and seeded placements live in separate modules under [assets](assets/). The lab owns rendering, input, comparison, telemetry and export. Add future asset families to the shared catalog in [viewer.js](apps/asset-lab/viewer.js) and provide their construction, camera presets and cleanup there. Scene recipes live in [landscapes.js](assets/scenes/landscapes.js).
+Coordinates are Y-up in metres. Roots start at the origin. Tree generators, ground recipes and seeded placements live in separate modules under [assets](assets/). The lab owns rendering, input, comparison, telemetry and export. Add discoverable entries in the [Lab catalogue](apps/asset-lab/catalogue.js). Keep reusable construction in the [owning family](docs/world-building.md#pick-the-owner) and handle viewing and cleanup in the relevant viewer. [Landscapes](assets/scenes/landscapes.js) is one example of a scene recipe.
 
 ```sh
 npm test
@@ -198,13 +198,13 @@ The tests cover catalog IDs, determinism, triangle winding, numeric validity, fo
 
 Follow [Shared releases](docs/world-building.md#shared-releases) for the complete Lab build, media checks, publication and live revision check. See [build outputs and ownership](docs/architecture.md) for the two Sites.
 
-### Village life · Život v obci
+## Village life · Život v obci
 
 Open **Scenes → Café terrace** ([2026](https://zborov-lab.bodikp.chatgpt.site/life.html#2026)) or **Harvest yard** ([1950](https://zborov-lab.bodikp.chatgpt.site/life.html#1950)). The default view is animated 3D. Choose [Farmer](https://zborov-lab.bodikp.chatgpt.site/life.html#1950/farmer), [Hen](https://zborov-lab.bodikp.chatgpt.site/life.html#1950/hen) or [Café guest](https://zborov-lab.bodikp.chatgpt.site/life.html#2026/guest) on the same page. Each has fixed cameras, isolation, a playhead, quarter speed and frame stepping. Pause to share the camera preset and frame. **Review** shows [independent findings](docs/life.md), jumps to contact, saves a clean frame or compares a local image. The scene menu retains the host close-ups. Concept shows an independent AI-generated illustration.
 
 The people, clothes, locations and activities are interpretive. The farmer uses CMU 80_34 hand, shoulder and hip motion with a constrained rake. The guests and walkers use Rocketbox clips. The two Rocketbox chicken rigs use a hand-animated peck. The horse and cart are static. The visitor site has no new placements. [Sources and licenses](assets/life/credits.txt).
 
-#### Rebuild the people and hens
+### Rebuild the people and hens
 
 For releases, use the previous Lab's `dist/world` as `ZBOROV_G7_CACHE` or prepare `exports/life/people` locally. Keep the source packs and exported media outside Git. Use [Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9) and [CMU BVH](https://github.com/una-dinosauria/cmu-mocap/tree/09a07f54f3bbb58797325f009282d0b2048a2871) at the linked revisions. The Blender job lists name the required adult folders and animations and the brown and white chicken folders under Assets/Animals. Point ROCKET and CMU at the respective checkouts. Run with Blender 4.3, Node 24 and ImageMagick.
 

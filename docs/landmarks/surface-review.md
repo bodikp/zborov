@@ -1,5 +1,7 @@
 # Shared architectural finishes
 
+Use [Shared materials](../materials.md) for the current procedure. This record explains the landmark experiments and the [mineral coat implementation](#use-on-another-building).
+
 [St Sophia comparisons](sophia/versions/2026.md#review) · [Šerédy manor comparisons](manor/versions/2026.md#review) · [Material catalogue](../../assets/materials/catalog.js)
 
 ## Four buildings, two periods

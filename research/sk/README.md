@@ -2,7 +2,7 @@
 
 [English](../README.md) · **Slovenčina** · [Použitie prameňov pri tvorbe modelu (po anglicky)](../../docs/world-building.md#2-inspect-and-register-evidence)
 
-Verejne dostupné pramene k dejinám Zborova v okrese Bardejov. Pri každom zázname nájdete pôvodné odkazy, poznámky a stále ID, ktoré je v oboch jazykoch rovnaké. Fotografie, skeny, videá a ďalšie súbory zostávajú u vydavateľov.
+Verejne dostupné pramene k dejinám Zborova, okresu Bardejov a Košíc aj podklady na porovnanie s ďalšími oblasťami. [Prehľad lokalít na Slovensku](../../places/sk/README.md) uvádza miestne zbierky aj [pravidlá zápisu](../../places/sk/README.md#source-records). Fotografie z Košíc hľadajte v [miestnej zbierke](../../kosice/README.md). Pri každom zázname nájdete pôvodné odkazy, poznámky a stále ID, ktoré je v oboch jazykoch rovnaké. Fotografie, skeny, videá a ďalšie súbory zostávajú u vydavateľov.
 
 [Fotografie v Laboratóriu](https://zborov-lab.bodikp.chatgpt.site/photos.html) · [Register fotografií v angličtine](../../evidence/images/README.md)
 

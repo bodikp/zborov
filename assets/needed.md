@@ -1,5 +1,7 @@
 # Assets needed for Zborov
 
+Start with the [current visit](../docs/worlds.md) and the [G36 street review](../docs/templates/residential/review.md#g36--duklianska). The lists below belong to individual studies. Some parts are now available in the optional Lab street. Check the affected scene before treating a request as outstanding.
+
 For **G33–35**, start with the [2026 residential library](../docs/templates/residential/evidence.md), [finish choices](../docs/templates/finishes.md) and [garden forms](../docs/templates/garden.md). Check the [review](../docs/templates/residential/review.md) before duplicating a part. Evidence is particularly useful for garage roof junctions, covered entries, boundary returns and the continuity of a garden from the street to the side door.
 
 For **G24 and G25**, use the [2026 design studies](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build) and its [source](../tools/discovery/requirements.mjs). All 21 items have prototypes. The [photo review](../tools/discovery/review.mjs) lists remaining gaps. Prioritise independent views of ground floors, roof openings and changes of cladding before adding more house families. The [SNP study](https://zborov-lab.bodikp.chatgpt.site/discovery.html#snp) checks one property from three angles. The [shared procedure](../docs/world-building.md#survey-ordinary-streets-before-designing-a-family) separates this evidence from the earlier Street View references below.

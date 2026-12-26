@@ -6,7 +6,7 @@
 
 **[Open the composed 200 × 200 m scene](https://zborov-lab.bodikp.chatgpt.site/square.html#square)** · [Block research, address choices and checks](square.md)
 
-**Start inside Dóm svätej Alžbety.** Use the main aisle from the organ loft to the high altar as the first walk. The reverse views, rib patterns, pulpit and three arches under the organ give us features to check from several angles. The key gap is measured modern geometry. For an exterior test, take Hlavná 28 across 1978 and 2016, then the theatre axis across the 1996–97 works and the pedestrian street.
+**Start inside Dóm svätej Alžbety.** The proposed first walk follows the main aisle from below the organ loft to the high altar. The [first model](interiors.md#current-model) has opposing views. Continuous access remains open. The reverse views, rib patterns, pulpit and three arches under the organ give us features to check from several angles. The key gap is measured modern geometry. For an exterior test, take Hlavná 28 across 1978 and 2016, then the theatre axis across the 1996–97 works and the pedestrian street.
 
 [Explore all 676 cathedral review records](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=kosice&set=Cathedral+%C2%B7+all+reviewed) or [read the observations](evidence/cathedral-review.tsv). Search by subject, ID or visible detail. Each record was inspected at least at preview size. The [model review](../docs/landmarks/ke-elisabeth/versions/2026.md#review) distinguishes camera comparisons from supporting evidence.
 

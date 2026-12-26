@@ -2,7 +2,7 @@
 
 **English** · [Slovenčina](sk/README.md) · [Using sources in a model](../docs/world-building.md#2-inspect-and-register-evidence)
 
-Public sources for Zborov in the Bardejov district of Slovakia. Each record keeps the original links, their context and a stable ID. Photographs, scans, videos and other source files stay with their publishers.
+Public sources for Zborov, Bardejov district, Košice and wider comparisons. See the [Slovakia index](../places/sk/README.md) for local inventories and [which records to add here](../places/sk/README.md#source-records). Search Košice photographs in the [local collection](../kosice/README.md). Each record keeps the original links, their context and a stable ID. Photographs, scans, videos and other source files stay with their publishers.
 
 [Browse Photos in Lab](https://zborov-lab.bodikp.chatgpt.site/photos.html) · [Photo inventory and editing guide](../evidence/images/README.md)
 

@@ -64,6 +64,6 @@ For St Margaret and St Anne, compare the [aerial roof checks](parish-survey.md) 
 
 ## Reading the records
 
-The first reviews reconstructed earlier choices from code, camera fits and comparisons. New sources are candidates for verification. Their inclusion does not establish what an earlier modeller saw. The 1910 study records hypotheses only.
+The first reviews reconstructed earlier choices from code, camera fits and comparisons. New sources are candidates for verification. Their inclusion does not establish what an earlier modeller saw. The [1910 estate model](rakoczi/versions/1910.md) is an isolated reconstruction. [Košice around 1910](ke-elisabeth/versions/1910.md) remains a research question.
 
 Use the [new period template](modelling.md#period-template) for a new source, model decision or state, then [record the comparison](../world-building.md#5-verify-and-record-the-result).

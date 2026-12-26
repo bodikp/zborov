@@ -18,7 +18,7 @@ Start with a place, an era and a question. Confirm the site's identity and mappe
 
 1. Search the [research register](../../research/README.md), town image inventory, surveys and existing studies. Look for plans and measured sections, both ends of the building, oblique street views, roof views, interiors in both directions and close-ups of joints and fittings. Look for missing angles and evidence against the preferred interpretation.
 2. Open each image at useful resolution. Check date, photographer, source, rights, crop, orientation and which room or elevation it shows. Follow a gallery to the actual frame. Record an inaccessible source as Pending. Multiple crops from one capture count once. Reserve another visit or angle for an independent check.
-3. Register images in the [town inventory](../../evidence/images/README.md) and document observations in the [bilingual research register](../../research/README.md#add-a-source) before citing them. Keep third-party photos and private material outside Git and site builds. Keep the ID, credit, link, parent frame, crop and observation. Use permitted local copies for close inspection.
+3. Follow the [source rules for the collection](../../places/sk/README.md#source-records). Zborov and Bardejov record modelling claims in the [bilingual register](../../research/README.md#add-a-source). Cite [Košice images](../../kosice/evidence/README.md) directly by their canonical ID and keep observations with the study. Keep third-party photos and private material outside Git and site builds. Keep the ID, credit, link, parent frame, crop and observation. Use permitted local copies for close inspection.
 
 Add the site to the [landmark index](README.md) using one stable ID across periods, components, views and both renderers. Prefix new IDs by town. The checker discovers every landmark directory and reads the bilingual register and canonical Košice image IDs. A new landmark needs an inventory and at least one version, even before it has a model.
 
@@ -88,7 +88,7 @@ Give a separate reviewer the exact text between the prompt markers below, follow
 - Live and offline render paths, resolution and ordinary lighting conditions
 - Previous renders, independent angles and any missing inputs
 
-Use the [parish run](parish-judgment.md) as an example of the handoff and results.
+Use the [parish run](parish-judgment.md) for the original handoff. The [later parish rounds](parish-rounds-6-15.md) show a rejected roof change. The [cathedral rounds](ke-elisabeth/rounds-2026.md) show how to divide a large comparison between interior and exterior reviewers. Revisit the shared threshold and one frame showing the surrounding block. Link the current decision from each affected state and flag changes made since the last independent review.
 
 ## Judge prompt v1
 

@@ -1,8 +1,10 @@
 # Košice · Old Town evidence
 
-[Shared procedure](../../docs/world-building.md) · [Photo coverage](../README.md) · [Around 1910](../periods/1910.md) · [2026](../periods/2026.md) · [Cathedral](../../docs/landmarks/ke-elisabeth/evidence.md) · [Survey measurements](../../docs/ground-surveys.md)
+[Slovakia](../../places/sk/README.md) · [Shared procedure](../../docs/world-building.md) · [Photo coverage](../README.md) · [Around 1910](../periods/1910.md) · [2026](../periods/2026.md) · [Cathedral](../../docs/landmarks/ke-elisabeth/evidence.md) · [Survey measurements](../../docs/ground-surveys.md)
 
 [Cathedral review](cathedral-review.tsv) · [Search observations in the Lab](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=kosice&set=Cathedral+%C2%B7+all+reviewed) · [Model comparisons](../../docs/landmarks/ke-elisabeth/versions/2026.md#review)
+
+Use the canonical image IDs from [this collection](images) directly. Keep observations in the local study and link them from the applicable period or landmark. Use [paired research records](../../research/README.md) for separate publications and survey products. See the [collection rules](../../places/sk/README.md#source-records).
 
 The 676 candidates combine cathedral tags, matching titles, selected sets and landmark citations. They include 433 modern records, 212 historical subjects, 22 publication-only records and nine unresolved dates. Each row records the ID, catalogue date, subject, pixel dimensions of the available image and a visual observation. The dimensions describe the input file. Reviewers used labelled contact sheets with selected enlargements. A panorama poster covers only its displayed direction. Keep each printed copy and scan in the ledger, even where several represent one exposure. Correct identification tags without deleting the evidence. KE-WM-2960506 stays in the review as a different church.
 
@@ -22,7 +24,7 @@ Look up MP and LM IDs in the [maps](../../research/maps/README.md) and [landmark
 
 ## Acquire next
 
-1. From MAPKA (MP-099), request the smallest matching terrain, surface and classified return cutouts for the cathedral square. Record terms, dimensions and control residuals in the [2026 record](../periods/2026.md). Do not place a tree or tower directly from a raster maximum.
+1. The [roof survey](../cathedral-survey.md) already measured a matching 2021 terrain and surface cut and checked the 2025 mosaic. Seek classified point returns for the same extent and independent ground controls at the entrances. Check the western roof discrepancy and door levels before replacing the nominal paving datum. Link new measurements from the [2026 record](../periods/2026.md).
 2. Locate a measured conservation plan, transverse section and longitudinal section, including scale bars, revisions, survey date and institution. Ask for the organ gallery and crypt levels. Compare them with LM-KE01 before accepting measurements.
 3. For around 1910, locate an as-surveyed cadastral sheet, address concordance and garden works records. Log an archive reference, sheet or folio, revision year and any uncertain identification. Map proposals and later memories stay separately labelled.
 4. For later changes, separate wartime damage, transport alignments and the 1990s street works. Add another period file when a specific reconstruction needs one. Retain uncertain images in the [inventory](images) without assigning a model year.

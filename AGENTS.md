@@ -1,10 +1,12 @@
 # Working on Zborov
 
-Read [How we build Zborov](docs/world-building.md) first. [Choose the goal](docs/world-building.md#choose-a-goal) for each affected part and identify the [visit](docs/worlds.md) it must support. Use the existing record for scope, evidence, checks and what is still open. A working route and a close-up realism judgment are separate results. Update the shared guide when a common procedure changes.
+Start with [How we build a world](docs/world-building.md#how-to-pick-up-a-task). Find the place and the [owner of each artifact](places/sk/README.md). Read the brief, last decision and any subsequent changes to the scene. [Choose the goal](docs/world-building.md#choose-a-goal) for the affected feature. A [current visit](docs/worlds.md) can use simple surroundings while one detail receives a close review.
+
+Inspect the actual evidence and the current result before editing. Compare at the intended distance or playback speed, then check another view. Record what you saw, what you kept or rejected, where it is enabled and what would change that decision. Leave the [handoff](docs/world-building.md#write-the-handoff-once) with the subject. Keep missing views and unresolved claims visible. Update a shared guide when a method changes.
 
 ## Integrated worlds and shared parts
 
-Preserve stable IDs, period overrides, anchors and working routes as parts improve. Follow the [material procedure](docs/materials.md) for shared finishes. Test an additional consumer of a shared change. For world or engine work use the [visit checks](docs/worlds.md#run-the-checks) and the [module boundaries](docs/architecture.md).
+Preserve stable IDs, period overrides, anchors and working routes as parts improve. Follow the [material procedure](docs/materials.md) for shared finishes. Test an additional consumer of a shared change. [Review the assembled visit](docs/world-building.md#review-the-assembled-visit). Use the [engineering checks](docs/architecture.md#visit-checks) for regressions.
 
 ## Landmark models
 

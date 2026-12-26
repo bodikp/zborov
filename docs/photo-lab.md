@@ -104,7 +104,7 @@ The readout averages the straight-line distance between each measured pixel and 
 | R52 | Sanctuary elevation | 4.90% |
 | R59 | Gallery looking down at stage and seating | 5.37% |
 
-Turn on **Points** in LM-153 and LM-155. Blue squares mark features kept out of the camera fit. The mean error at those points is 1.63% for the four nave checks and 0.30% for the three vestibule checks. The largest miss is at the partly hidden nave arch. The [five-round review](landmarks/parish-iterations.md) records the separate resemblance and realism verdicts. The camera export keeps the reserved coordinates in `checks` when the registered dimensions are unchanged.
+Turn on **Points** in LM-153 and LM-155. Blue squares mark features kept out of the camera fit. The mean error at those points is 1.63% for the four nave checks and 0.30% for the three vestibule checks. The largest miss is at the partly hidden nave arch. The [first five rounds](landmarks/parish-iterations.md) and [rounds 6–15](landmarks/parish-rounds-6-15.md) record the separate resemblance and realism verdicts. The camera export keeps the reserved coordinates in `checks` when the registered dimensions are unchanged.
 
 R59 has the largest mean discrepancy, particularly at the seats and pier mouldings. In R54 the pier sits too close to the memorial in projection. In S23 check the depth of the entrance and the height of the landing against the door on the right. The model simplifies the exhibits and stair railings.
 

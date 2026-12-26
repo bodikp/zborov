@@ -1,5 +1,9 @@
 # Reviewing people and animals
 
+[World building](world-building.md) · [Pilot briefs](#pilot-briefs) · [Review procedure](#procedure) · [Playback instructions](#replaying-the-review) · [Rounds 11–15](#rounds-1115-from-0b7dffa) · [Published findings](../assets/life/reviews.js)
+
+**Current decision for the three pilots.** Keep them as Lab studies. The last independent review found visible giveaways in both stills and motion. For the farmer, examine the shoulder recoil during the loaded draw. For the hen, watch the legs under the moving breast. For the guest, watch the fingertips as they pass the cup. The [timed review](#timed-playback-and-coverage) states which frames were actually inspected.
+
 Keep the subject in its existing Lab scene. Register its role, body or species, clothing or coat, action, prop and placement separately. One camera **and one time** identify a still. Retain stills that fail even when the movement reads well. Use [landmark review](landmarks/modelling.md) for evidence scope and independent views.
 
 Set the [visit goal](world-building.md#choose-a-goal) in the brief. An overview can omit activity. On a walk, specify the spectator position, required action and what happens if the rig is unavailable. Check the path with and without the actor. A placement change reopens the affected contacts and sightlines. A new motion or close appearance claim requires the corresponding independent review below. The illustrative 1950 action supplies no local evidence of a person in the 1955 village.
@@ -18,7 +22,7 @@ These are fictional vignettes. Judge at yard or table distance, then at arm's le
 
 [Production credits and rights](../assets/life/credits.txt) cover the reusable assets. **RB14**, **RB05**, **RB-B** refer to the pinned Rocketbox Male_Adult_14, Female_Adult_05 and Bird_Chicken_Brown_01 respectively. Use the original preview and mesh as **Support** for transferred appearance only. RB05's table clip supports the authored gesture. **CMU80** is [80_34](../tools/life-motion.mjs), leaf raking, **Partial** for the path of a two-handed tool. The hen performance is hand animated. None of these sources independently establishes photographic realism, local dress or task accuracy.
 
-For new observations use the [town registers](world-building.md#2-inspect-and-register-evidence). Classify each feature as Compare, Partial, Support, Context, Exclude or Pending. Record parent ID, licence, take, visible interval, frame rate, cuts and viewpoint. Adjacent frames from a take count once. Reserve a second angle or take. Keep private and third-party reference media out of Git and the public Lab.
+For a new subject, link its brief and review from here. Keep reusable rig and clip choices with the subject, dated placement with the [local study](../places/sk/README.md#where-artifacts-belong), and the on-screen summary with the asset. For new observations use the [source rules](../places/sk/README.md#source-records). Classify each feature as Compare, Partial, Support, Context, Exclude or Pending. Record parent ID, licence, take, visible interval, frame rate, cuts and viewpoint. Adjacent frames from a take count once. Reserve a second angle or take. Keep private and third-party reference media out of Git and the public Lab.
 
 ## Procedure
 
@@ -48,6 +52,8 @@ python3 tools/capture-life.py hen /tmp/review --view contact --frame 30 --width 
 python3 tools/capture-life.py farmer /tmp/review --view hands --frame 16 --solo --width 960 --height 600
 python3 tools/capture-life.py guest /tmp/review --solo --motion --stride 2 --width 448 --height 280
 ```
+
+Keep the clip beside its camera and frame manifest. Follow [Replaying the review](#replaying-the-review) to distinguish playback gaps, sampled frames and a performance watched in real time. Record any missed intervals before drawing a conclusion about motion.
 
 The source-only tests may skip absent media. The release check requires the licensed rigs, texture inputs, evidence keys, four verdicts and a valid review frame. It prints a digest covering the viewer, rig logic, views, shared materials, dependency lock and packed inputs. When it changes, inspect the diff, repeat affected captures and record the review before changing the digest in [reviews.js](../assets/life/reviews.js). Preserve gaps as Unverified. The digest identifies the checked inputs. It cannot judge the images.
 
