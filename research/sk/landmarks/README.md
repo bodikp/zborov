@@ -142,6 +142,10 @@ Fotografie expozície v Šerédyho kaštieli nájdete pod číslami [S23–S33](
 | SJ-02 | mapa | 2026 | [Sv. Ján pri Hlavnej](https://www.openstreetmap.org/node/2823268157) | OpenStreetMap · 2823268157 · ODbL |
 | SJ-03 | PDF | 1816 | [Socha pri moste, parcela 223](https://www.zborov.sk/e_download.php?file=/data/editor/129sk_29.pdf&original=ZP_%C3%9APN_ZBOROV_C_I.pdf#page=17) | Obec Zborov · ÚPN §2.2.2.3 · ÚZPF 1866/0 |
 | SJ-04 | snímka | 2011-08-05 | [Informačná tabuľa obce, pamiatka 4](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia32.JPG) | Jozef Kotulič · Wikimedia Commons |
+| SJ-05 | snímka | 2017-05-12 | [Šikmý pohľad na striešku a kríž](https://www.zborov.sk/evt_image.php?img=6353&v=1746132134) | Obec Zborov · EXIF 19:48:06 · [518](https://www.zborov.sk/zivot-a-dianie/fotogaleria-1/ostatne-fotogalerie/prietrz-mracien-a-vyliaty-potok-v-zborove-518sk.html) |
+| SJ-06 | snímka | 2017-05-12 | [Kaplnka oproti križovatke](https://www.zborov.sk/evt_image.php?img=6356&v=1746132134) | Obec Zborov · EXIF 20:08:16 · [518](https://www.zborov.sk/zivot-a-dianie/fotogaleria-1/ostatne-fotogalerie/prietrz-mracien-a-vyliaty-potok-v-zborove-518sk.html) |
+| SJ-07 | katalóg | 2022-03-26 | [Sv. Ján Nepomucký, objekt 701-1866/1](https://www.wikidata.org/wiki/Q112101387) | Wikidata · Q112101387 · dátum prístupu k registru · CC0 |
+| SJ-08 | katalóg | — | [Zoznam kultúrnych pamiatok v obci Zborov, socha 701-1866/0](https://sk.wikipedia.org/wiki/Zoznam_kult%C3%BArnych_pamiatok_v_obci_Zborov) | Wikipédia · 701-1866/0 |
 | BEL-01 | snímka | 2012-07-14 | [Zvonica od cesty](https://commons.wikimedia.org/wiki/File:Military_cemetery_1939-45,_Zborov,_Slovakia-5560.jpg) | Raimond Spekking · Wikimedia Commons · 5560 |
 | BEL-02 | snímka | 2011-08-05 | [Strecha a kríž](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia4.JPG) | Jozef Kotulič · Wikimedia Commons · 4 |
 | BEL-03 | snímka | 2016-05-08 | [Chodník a drevené stĺpy](https://www.zborov.sk/evt_image.php?img=6629&v=1746132135) | Obec Zborov · EXIF |

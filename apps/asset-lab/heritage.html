@@ -23,6 +23,7 @@
       <div id="frame">
         <div id="stage"><canvas id="view" aria-label="Drag to orbit the model. Pinch or scroll to zoom."></canvas>
           <div id="photo" hidden></div>
+          <canvas id="marks" aria-hidden="true" hidden></canvas>
         </div>
         <div id="error" role="status" hidden></div>
       </div>
@@ -39,6 +40,11 @@
           <span>Stays on this device</span>
         </div>
         <div id="mix" hidden><label for="opacity">Photo opacity <output id="amount">50%</output></label><input id="opacity" type="range" min="0" max="100" value="50"></div>
+        <div id="fit" hidden>
+          <button id="toggleMarks" aria-pressed="false" aria-controls="marks legend">Show alignment</button>
+          <p id="residual"></p>
+          <p id="legend" hidden>Rings mark photo features. Squares mark features left out of the camera fit. Dots follow the model. Error is the mean distance as a percentage of photo width.</p>
+        </div>
         <p id="check"></p><p id="byline"></p>
       </div>
       <details><summary>Camera position and direction</summary>

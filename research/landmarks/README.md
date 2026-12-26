@@ -142,6 +142,10 @@ For the Šerédy exhibition photographs see [S23–S33](../village/images.md#ser
 | SJ-02 | map | 2026 | [St John by Hlavná](https://www.openstreetmap.org/node/2823268157) | OpenStreetMap · 2823268157 · ODbL |
 | SJ-03 | pdf | 1816 | [Statue at the bridge, parcel 223](https://www.zborov.sk/e_download.php?file=/data/editor/129sk_29.pdf&original=ZP_%C3%9APN_ZBOROV_C_I.pdf#page=17) | Obec Zborov · ÚPN §2.2.2.3 · ÚZPF 1866/0 |
 | SJ-04 | image | 2011-08-05 | [Village heritage board, site 4](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia32.JPG) | Jozef Kotulič · Wikimedia Commons |
+| SJ-05 | image | 2017-05-12 | [Oblique view of the canopy and cross](https://www.zborov.sk/evt_image.php?img=6353&v=1746132134) | Obec Zborov · EXIF 19:48:06 · [518](https://www.zborov.sk/zivot-a-dianie/fotogaleria-1/ostatne-fotogalerie/prietrz-mracien-a-vyliaty-potok-v-zborove-518sk.html) |
+| SJ-06 | image | 2017-05-12 | [Shrine across the junction](https://www.zborov.sk/evt_image.php?img=6356&v=1746132134) | Obec Zborov · EXIF 20:08:16 · [518](https://www.zborov.sk/zivot-a-dianie/fotogaleria-1/ostatne-fotogalerie/prietrz-mracien-a-vyliaty-potok-v-zborove-518sk.html) |
+| SJ-07 | catalogue | 2022-03-26 | [St John, object 701-1866/1](https://www.wikidata.org/wiki/Q112101387) | Wikidata · Q112101387 · register retrieval · CC0 |
+| SJ-08 | catalogue | — | [Monuments of Zborov, statue 701-1866/0](https://sk.wikipedia.org/wiki/Zoznam_kult%C3%BArnych_pamiatok_v_obci_Zborov) | Wikipédia · 701-1866/0 |
 | BEL-01 | image | 2012-07-14 | [Belfry from the road](https://commons.wikimedia.org/wiki/File:Military_cemetery_1939-45,_Zborov,_Slovakia-5560.jpg) | Raimond Spekking · Wikimedia Commons · 5560 |
 | BEL-02 | image | 2011-08-05 | [Roof and cross](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia4.JPG) | Jozef Kotulič · Wikimedia Commons · 4 |
 | BEL-03 | image | 2016-05-08 | [Footpath and timber posts](https://www.zborov.sk/evt_image.php?img=6629&v=1746132135) | Obec Zborov · EXIF |

@@ -4,7 +4,7 @@ import {createCanvas} from '@napi-rs/canvas';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {softwareRenderer} from '../apps/asset-lab/software.js';
 import {finishLibrary} from '../assets/materials/architecture.js';
-import {studies,buildStudy} from '../assets/scenes/heritage.js';
+import {setStudyCamera,studies,buildStudy} from '../assets/scenes/heritage.js';
 
 const out=process.argv[2]??'exports/heritage';
 await mkdir(out,{recursive:true});
@@ -25,7 +25,7 @@ for(const model of studies){
     const renderer=softwareRenderer(canvas,sun,{wind:0});
     globalThis.document=prev;
     const camera=new T.PerspectiveCamera(v.fov,v.aspect,.045,450);
-    camera.position.fromArray(v.eye);camera.lookAt(...v.target);camera.updateMatrixWorld();
+    setStudyCamera(camera,v);
     renderer.setSize(w,h);renderer.render(scene,camera);
     const ctx=canvas.getContext('2d'),sky=ctx.createLinearGradient(0,0,0,h);
     sky.addColorStop(0,'#92b4cb');sky.addColorStop(.62,'#e2e7e1');sky.addColorStop(1,'#f0eee2');

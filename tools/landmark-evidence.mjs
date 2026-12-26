@@ -45,7 +45,7 @@ export function inventory(text, site, sources, views, write = false) {
     const link = url.replaceAll('(', '%28').replaceAll(')', '%29');
     const output = '| [' + id + '](' + link + ') | ' + source.date + ' | ' + camera + ' | ' + row.at(-1) + ' |';
     if (!write) assert.equal(line, output, where + ' Refresh ' + id + ' with npm run check:evidence -- --write');
-    records.set(id, {camera, type: source.type});
+    records.set(id, {camera, type: source.type, year: view?.year ?? 2026});
     return output;
   });
   for (const {id, site: owner} of views.values()) {
@@ -84,8 +84,8 @@ export function checkVersion(text, path, records) {
       const record = records.get(id);
       assert(record, where + ' Missing inventory entry for ' + id);
       if (role === 'Compare' || role === 'Partial') {
-        // The current camera register describes the isolated 2026 models only.
-        assert(path.endsWith('/2026.md') && record.camera === 'Fitted', where + ' No fitted camera for this state ' + id);
+        // A historical exposure may have separate poses for different models.
+        assert(path.endsWith('/'+(record.year??2026)+'.md') && record.camera === 'Fitted', where + ' No fitted camera for this state ' + id);
       }
       if (record.type === 'video' && positive.has(role)) {
         assert(timeRange(feature + ' ' + limits), where + ' Give a valid video time range for ' + id);
@@ -117,11 +117,12 @@ export function checkEvidence(write = false) {
     // A source may have a second local pose against the prewar estate.
     // Preserve the independent Photo Lab record for the church today.
     const local=new Map(views);
-    for(const v of studies.find(s=>s.id===site)?.views??[]){
+    const study=studies.find(s=>s.id===site);
+    for(const v of study?.views??[]){
       const links=sources.get(v.id)?.links??[];
       const photo=links.find(l=>l.url===v.photo||l.url===v.source)?.url;
       assert(photo,'Missing study source '+v.id);
-      local.set(v.id,{site,id:v.id,photo,pose:v.eye});
+      local.set(v.id,{site,id:v.id,photo,pose:v.eye,points:v.points,year:study.year});
     }
     const {text, records} = inventory(original, site, sources, local, write);
     if (write && original !== text) writeFileSync(new URL(path, root), text);

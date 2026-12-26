@@ -2,7 +2,7 @@ import * as T from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 import {softwareRenderer} from './software.js';
 import {finishLibrary} from './assets/materials/architecture.js';
-import {studies,buildStudy} from './assets/scenes/heritage.js';
+import {studies,buildStudy,setStudyCamera,projectMarks} from './assets/scenes/heritage.js';
 
 const $=id=>document.getElementById(id);
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(40,1,.045,450);
@@ -22,6 +22,44 @@ const controls=new OrbitControls(camera,canvas);
 controls.minDistance=1;controls.maxDistance=158;controls.maxPolarAngle=Math.PI*.72;
 const materials=finishLibrary(renderer.cpu);
 let current,object,view,scheduled=false;
+function alignment(){
+  if(!view?.points)return;
+  const marks=projectMarks(camera,view);
+  const error=check=>{
+    const set=marks.filter(p=>p.check===check);
+    return set.length+(check?' checks':' fit points')+' · '+
+      (set.reduce((sum,p)=>sum+p.error,0)/set.length).toFixed(2)+'%';
+  };
+  $('residual').textContent=marks.every(m=>m.visible)
+    ?error(false)+'  /  '+error(true):'Features behind camera · Reset view to compare';
+  const layer=$('marks');
+  if(layer.hidden)return;
+  const w=layer.clientWidth,h=layer.clientHeight,dpr=Math.min(devicePixelRatio,2);
+  layer.width=Math.round(w*dpr);layer.height=Math.round(h*dpr);
+  const ctx=layer.getContext('2d');
+  ctx.scale(dpr,dpr);
+  const sx=w/view.size[0],sy=h/view.size[1];
+  for(const {u,v,left,top,check,visible} of marks){
+    const x=u*sx,y=v*sy,X=left*sx,Y=top*sy;
+    ctx.beginPath();
+    if(visible){ctx.moveTo(x,y);ctx.lineTo(X,Y)}
+    if(check)ctx.rect(x-4.5,y-4.5,9,9);
+    else{ctx.moveTo(x+5,y);ctx.arc(x,y,5,0,2*Math.PI)}
+    ctx.lineWidth=3.5;ctx.strokeStyle='#18262e';ctx.stroke();
+    ctx.lineWidth=1.7;ctx.strokeStyle=check?'#87faff':'#ffd36a';ctx.stroke();
+    if(!visible)continue;
+    ctx.beginPath();ctx.arc(X,Y,2.85,0,2*Math.PI);
+    ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=1.3;ctx.strokeStyle='#18262e';ctx.stroke();
+  }
+}
+function toggleMarks(show){
+  $('legend').hidden=$('marks').hidden=!show;
+  $('toggleMarks').setAttribute('aria-pressed',String(show));
+  $('toggleMarks').textContent=show?'Hide alignment':'Show alignment';
+  render();
+}
+$('toggleMarks').onclick=()=>toggleMarks($('marks').hidden);
+
 function render(){
   if(scheduled)return;
   scheduled=true;
@@ -32,7 +70,9 @@ function render(){
     const heading=(Math.atan2(d.x,-d.z)*deg+360)%360;
     const at=camera.position.toArray().map(x=>x.toFixed(2)).join(', ');
     $('pose').textContent='Eye ('+at+') m · Heading '+heading.toFixed(1)+'° · Tilt '+
-      (Math.asin(T.MathUtils.clamp(d.y,-1,1))*deg).toFixed(1)+'° · Vertical field '+camera.fov.toFixed(1)+'°';
+      (Math.asin(T.MathUtils.clamp(d.y,-1,1))*deg).toFixed(1)+'° · Vertical field '+camera.fov.toFixed(1)+'°'+
+      (view?.points?' · Roll at reset '+view.roll.toFixed(2)+'° · Vertical shift '+(view.shift*100).toFixed(1)+'%':'');
+    alignment();
     renderer.render(scene,camera);
   });
 }
@@ -56,15 +96,17 @@ function light(){
 }
 function reset(){
   const [eye,target,fov]=view?[view.eye,view.target,view.fov]:current.overview;
-  controls.target.fromArray(target);camera.position.fromArray(eye);camera.fov=fov;
+  controls.target.fromArray(target);
+  setStudyCamera(camera,view??{eye,target,fov,aspect:1.48});
   controls.update();resize();
-  $('caption').textContent=view?view.id+' · Estimated camera · Drag to adjust':'Drag to orbit · Scroll or pinch to zoom';
+  $('caption').textContent=view?view.id+(view.points?' · Fitted camera':' · Estimated camera')+' · Drag to adjust':'Drag to orbit · Scroll or pinch to zoom';
 }
 let serial=0;
 function choose(){
   serial++;$('file').value='';
   view=current.views.find(v=>v.id===$('camera').value);
   $('compare').hidden=!view;
+  $('fit').hidden=!view?.points;toggleMarks(false);
   $('photo').replaceChildren();$('photo').hidden=$('mix').hidden=$('error').hidden=true;
   if(view){
     $('source').href=view.source??view.photo;

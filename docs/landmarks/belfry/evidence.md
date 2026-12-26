@@ -6,9 +6,9 @@ Entrance to the German military cemetery. The current layout was consecrated in 
 
 | Source | Date | Camera | Observation |
 | --- | --- | --- | --- |
-| [G05](https://www.zborov.sk/evt_image.php?img=8972&v=1779429741) | Modern reference | Estimated | Splayed legs, two roofs and open upper stage. Front view. Date of exposure unknown. |
-| [BEL-01](https://commons.wikimedia.org/wiki/File:Military_cemetery_1939-45,_Zborov,_Slovakia-5560.jpg) | 2012-07-14 | Estimated | Reverse side, shingle course and finial. 2012. Position 49.369195 N 21.314340 E and bearing 96.73° are camera metadata. |
-| [BEL-02](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia4.JPG) | 2011-08-05 | Estimated | Oblique eaves and high cross. Reserve this dark view as an independent silhouette check. |
+| [G05](https://www.zborov.sk/evt_image.php?img=8972&v=1779429741) | Modern reference | Fitted | Splayed legs, two roofs and open upper stage. Front view. Date of exposure unknown. |
+| [BEL-01](https://commons.wikimedia.org/wiki/File:Military_cemetery_1939-45,_Zborov,_Slovakia-5560.jpg) | 2012-07-14 | Fitted | Roadside elevation, shingle courses and finial. G05 and this view both look towards the graves. 2012. Position 49.369195 N 21.314340 E and bearing 96.73° are camera metadata. |
+| [BEL-02](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia4.JPG) | 2011-08-05 | Fitted | Oblique eaves and high cross. Reserve this dark view as an independent silhouette check. |
 | [BEL-03](https://www.zborov.sk/evt_image.php?img=6629&v=1746132135) | 2016-05-08 | — | Posts, path and ground contact. People obscure parts of the bases. |
 | [BEL-07](https://www.zborov.sk/evt_image.php?img=6364&v=1746132134) | 2017-05-08 | — | Posts, path and ground contact. People obscure parts of the bases. |
 | [G04](https://www.zborov.sk/o-zborove/pamiatky-a-pamatihodnosti/nemecky-vojensky-cintorin-z-ii-sv-vojny/historia-nemeckeho-vojenskeho-cintorina-z-ii-sv-vojny-811sk.html) | Modern reference | — | Central cross and landscape. Separate the foreground memorial from the belfry. |

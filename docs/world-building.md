@@ -126,7 +126,7 @@ Add a source once to each language using the [research row format](../research/R
 
 Record the source ID, date basis, confidence and limits for each observed feature. Reuse the template's research for typical construction. Keep local evidence even when it confirms a default. A confirmed roof covering stays fixed when that default changes. A visually complete model can still have low historical confidence.
 
-For most assets, record this in the existing catalogue, survey or study alongside the affected property. For St Sophia, Šerédy manor, St Margaret and St Anne use the following additional procedure.
+For most assets, record this in the existing catalogue, survey or study alongside the affected property. Use the following procedure for [all tracked landmarks](landmarks/README.md).
 
 #### Landmark evidence
 
@@ -136,7 +136,7 @@ In **Source selection**, classify every inventory ID for every affected state, i
 
 | Use | Meaning for this feature and period |
 | --- | --- |
-| Compare | Check the named stable features at a fitted camera for this state. Registered fits currently cover 2026 only. |
+| Compare | Check the named stable features at a fitted camera for this state. Photo Lab fits belong to the 2026 shell. A [local study fit](landmarks/README.md#checking-a-camera) belongs to the year of that study. |
 | Partial | Check only the visible part of a fitted view. Write “Ignore …” or “Exclude …” in Limits and mask those areas before measuring errors. |
 | Support | Specify a constraint from a plan, date, detail or analogy without claiming an overlay match. |
 | Context | Explain surroundings or changes. No independent justification for a model choice. |

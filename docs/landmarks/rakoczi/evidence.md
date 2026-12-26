@@ -6,10 +6,10 @@ The vanished estate adjoined [St Sophia](../sophia/versions/1910.md). Keep its a
 
 | Source | Date | Camera | Observation |
 | --- | --- | --- | --- |
-| [RK-01](https://www.staremapy.sk/images/1428.jpg) | 1912 | Estimated | Mansard breaks, shutters, chimneys and round pavilion. 1912. The Fortepan and StaréMapy versions are one exposure. |
-| [R04](https://www.zborov.sk/evt_image.php?img=8897&v=1779294159) | 1906 · printed caption | Estimated | Courtyard range, portal and domed towers. 1906. The tree occludes the junction. |
+| [RK-01](https://www.staremapy.sk/images/1428.jpg) | 1912 | Fitted | Mansard breaks, shutters, chimneys and round pavilion. 1912. The Fortepan and StaréMapy versions are one exposure. |
+| [R04](https://www.zborov.sk/evt_image.php?img=8897&v=1779294159) | 1906 · printed caption | Fitted | Courtyard range, portal and domed towers. 1906. The tree occludes the junction. |
 | [RK-08](https://www.epa.hu/05100/05193/00009/pdf/EPA05193_tortenelem_es_muzeologia_2020-2021_1-2_055-140.pdf#page=47) | 1911 | — | Terrace, arched gate and relationship to towers. Same postcard composition. Count once. The 1911 caption dates the reproduced card. |
-| [K25](https://kepeslapok.adatbank.sk/foto/zboro-25/) | Historic postcard · exposure undated | Estimated | Terrace, arched gate and relationship to towers. Same postcard composition. Count once. The 1911 caption dates the reproduced card. |
+| [K25](https://kepeslapok.adatbank.sk/foto/zboro-25/) | Historic postcard · exposure undated | Fitted | Terrace, arched gate and relationship to towers. Same postcard composition. Count once. The 1911 caption dates the reproduced card. |
 | [K19](https://kepeslapok.adatbank.sk/foto/zboro-19/) | Historic postcard · exposure undated | — | Returns, dormers and bay spacing. Treat as related views. Foliage obscures the corner. |
 | [K22](https://kepeslapok.adatbank.sk/foto/zboro-22/) | Historic postcard · exposure undated | — | Returns, dormers and bay spacing. Treat as related views. Foliage obscures the corner. |
 | [LM-004](https://www.epa.hu/05100/05193/00009/pdf/EPA05193_tortenelem_es_muzeologia_2020-2021_1-2_055-140.pdf#page=53) | 1875 | — | Church proportions and old tower crowns. Check the 1875 scale and surviving walls before placing this in the village. |
@@ -43,6 +43,7 @@ The vanished estate adjoined [St Sophia](../sophia/versions/1910.md). Keep its a
 | [ML-SMOOTH](https://commons.wikimedia.org/wiki/File:Blue_window_on_white_lime_plaster_wall,_Potamia,_Tinos,_Greece_julesvernex2.jpg) | 2024-08-27 | — | Metric finish analogues. Colours and exact roof covering remain interpretive. |
 | [ML-PLANED](https://commons.wikimedia.org/wiki/File:Wood_planks_background.jpg) | Undated | — | Metric finish analogues. Colours and exact roof covering remain interpretive. |
 | [ML-SANDSTONE](https://commons.wikimedia.org/wiki/File:Sandstone_wall_with_a_bench_mark_in_Meols_Parade_-_geograph.org.uk_-_6424314.jpg) | 2017-04-24 | — | Metric finish analogues. Colours and exact roof covering remain interpretive. |
+| [ML-FLAGSTONE](https://commons.wikimedia.org/wiki/File:Flagstone_path_-_geograph.org.uk_-_7496118.jpg) | 2023-05-24 | — | Flagstone at the threshold is an analogue. The photographs do not resolve individual paving joints. |
 | [ML-GRIT](https://commons.wikimedia.org/wiki/File:Fine_gravel_path_in_Voltino,_Zagreb.jpg) | 2023-01-05 | — | Metric finish analogues. Colours and exact roof covering remain interpretive. |
 | [ML-SHAKE](https://commons.wikimedia.org/wiki/File:Topola_detail_strechy.jpg) | 2014-08-20 | — | Roof analogue. The surface reads in fine courses in RK-01. Exact covering unknown. |
 | [ML-PAINTED](https://commons.wikimedia.org/wiki/File:Blue_door_and_portal_in_Walled_Garden_at_Goodnestone_Park_Kent_England.jpg) | 2016-08-10 | — | Painted frame analogue. Pigment inferred. |

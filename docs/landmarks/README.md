@@ -12,7 +12,33 @@ Before editing, follow the [shared evidence procedure](../world-building.md#land
 | Timber belfry · Drevená zvonica | [Sources](belfry/evidence.md) | [2026](belfry/versions/2026.md) | — |
 | St John of Nepomuk · Sv. Ján Nepomucký | [Sources](nepomuk/evidence.md) | [2026](nepomuk/versions/2026.md) | — |
 
-The [Landmark studies](https://zborov-lab.bodikp.chatgpt.site/heritage.html#rakoczi) page uses seven estimated local cameras. [Study poses](../../assets/scenes/heritage.js) record the eye and target in metres, vertical field of view in degrees and source aspect ratio. For SJ-01 use the recorded pixel crop. For K25 open the Source link and compare a local copy in the original proportions. Local files stay on the device. Run `node tools/render-heritage.mjs` to render all ten frames including overviews under `exports/heritage/`. The tool does not download evidence. Keep the estimates at **Support** until a fit to the correct period is verified. The two [wayside models](../../assets/architecture/wayside.js) also appear in the 2026 village.
+## Period coverage
+
+The mid-century village is **1955**. A missing model can mean that the structure was absent, that research remains open, or that a separate exterior still needs building. Keep these cases distinct.
+
+| Landmark | c. 1910 | 1955 | 2026 |
+| --- | --- | --- | --- |
+| St Sophia | Early exterior with the estate | Provisional village shell | Village |
+| Šerédy manor | Establish prewar roof and bays | Provisional village shell | Village |
+| St Margaret | Separate the early repairs from later fabric | Provisional village shell | Village |
+| St Anne | Check the 1902 to 1924 repair interval | Provisional village shell | Village |
+| Rákóczi manor | Intact estate study | Possible ruins. Seek a dated view between R13 and R14 | Cleared |
+| Timber belfry | Present cemetery layout postdates this period | Present cemetery layout postdates this period | Village and study |
+| St John | Seek a dated bridge view showing the statue | Check survival, bank position and enclosure independently | Provisional village and study |
+
+The [period rationale](../../research/methods/periods.md) and [clearance accounts](../../research/landmarks/rakoczi-manor.md#what-to-show-in-1955) explain the time slices. Neither the date of the statue nor a current geographic pin establishes a historical shelter.
+
+## Checking a camera
+
+[Landmark studies](https://zborov-lab.bodikp.chatgpt.site/heritage.html#rakoczi/RK-01) has six fitted cameras and three estimates for St John. Choose **Compare photo** and adjust opacity. For K25 open **Source** and use **Open local copy** with the uncropped postcard. For St John the Lab extracts the recorded crop from the full frame. Local files stay on the device.
+
+**Show alignment** draws a ring at each image mark used in fitting, a square at each reserved mark and a white dot at the model projection. Orbit to inspect the geometry, then use **Reset view** to recover the registered frame. The two errors are mean Euclidean distances divided by full photo width. Checks are excluded from the camera solve. Marks from one image still share a lens and viewpoint. BEL-02 uses an independent angle with the belfry dimensions held fixed.
+
+For an update, record the model year, source bounds and [named landmarks](../../assets/scenes/heritage-fits.js). Recheck their coordinates after geometry changes. Pixel origin is the top left. X, Y and Z refer to each model’s local frame in metres. Keep all marked points off people, occlusions and transient features. Mark reserved points with a trailing 1 before fitting. Use reasonably distributed controls at different depths.
+
+Run `python3 tools/fit-heritage.py R04` with NumPy and SciPy, or omit the ID for all six. The robust perspective fit starts from approximate poses. It adjusts eye, direction, vertical field, vertical shift and roll. Shift is a fraction of frame height, positive down. Roll is in degrees, clockwise in the image. Compare the proposed poses and held-out errors before copying accepted values into the register. Estimates in [heritage.js](../../assets/scenes/heritage.js) stay at Support or Context. Use `node tools/render-heritage.mjs` for all twelve frames including overviews under `exports/heritage/`. Neither tool downloads photographs. Check the result by eye, record remaining discrepancies and run `node tests/heritage-studies.test.js`.
+
+The [wayside models](../../assets/architecture/wayside.js) also appear in the 2026 village. The Rákóczi study includes the early St Sophia exterior in its own local frame. R04 and K25 have separate records against today’s church.
 
 The four earlier 1955 and 2026 models share [construction code](../../packages/world/heritage.js). The [camera register](../../assets/scenes/landmark-views.json) describes the isolated 2026 models. An earlier photograph fitted to one of those buildings still needs a new check against the historical state. See [the period choices](../../research/methods/periods.md) and [the camera guide](../photo-lab.md).
 

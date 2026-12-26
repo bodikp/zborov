@@ -66,3 +66,9 @@ test('supporting video evidence needs a positive time range', () => {
   }
   assert.equal(check(video.replace('Concert', '00:01:05–00:01:07 · side window')), 1);
 });
+
+test('a historical local fit applies only to the named model year',()=>{
+  const data=new Map(records).set('R36',{type:'image',camera:'Fitted',year:1910});
+  assert.equal(check(text,'sophia/versions/1910.md',data),1);
+  assert.throws(()=>check(text,'sophia/versions/2026.md',data),/No fitted camera/);
+});

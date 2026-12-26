@@ -5,7 +5,7 @@ import {parts,identity} from './landmarkParts.js';
 // Collision bounds below use the same local axes and dimensions as the model.
 export const wayside=[
   {id:'belfry',name:'Timber belfry',sk:'Drevená zvonica',year:2026,source:'G05',
-    anchor:[515.44,-70.15,-1.16],viewOffset:.23,width:4.76,height:7.02,build:belfry},
+    anchor:[515.44,-70.15,-1.16],viewOffset:.23,width:4.16,height:7.02,build:belfry},
   {id:'nepomuk',name:'St John of Nepomuk',sk:'Sv. Ján Nepomucký',year:2026,source:'SJ-02',
     anchor:[133.4,139.3,.32],viewOffset:-.49,rise:.21,width:1.82,height:3.93,build:shrine},
 ];
@@ -19,62 +19,83 @@ function belfry(batch,point=identity,solid=()=>{}){
   // BEL-01 and G05 show a paved pad and an inclined row of low tablets.
   // Leave inscriptions unresolved, including the colour of each plate.
   P.box('flags',0x968b78,0,-.06,0,4.13,.25,4.14);
+  // The tablets stand just beyond the rear legs. Leave the centre of
+  // the entrance open, even when crossing the pad diagonally.
+  P.box('flags',0x968b78,.45,-.06,-2.56,3.48,.25,1);
   for(let i=-2;i<=2;i++){
-    const F=P.sub(i*.502,0,-1.38);
-    F.box('masonryBase',0x827969,0,.115,0,.49,.184,.59);
-    F.quad('ashlar',i%2?0xaea998:0xc1baa6,[-.239,.21,.28],[.239,.21,.28],[.239,.39,-.28],[-.239,.39,-.28]);
-    F.box('ashlar',0x958b76,0,.27,-.292,.48,.24,.04);
+    const x=.45+i*.636,z=-2.56,F=P.sub(x,0,z);
+    F.profile('masonryBase',0x776e60,[[.054,.314,.407],[.21,.278,.351],[.21,.273,.345]]);
+    F.box('ashlar',0x827969,0,.23,0,.604,.064,.686);
+    F.quad('ashlar',i%2?0xaea998:0xc1baa6,[-.286,.262,.314],[.286,.262,.314],[.286,.456,-.314],[-.286,.456,-.314]);
+    F.box('ashlar',0x958b76,0,.35,-.318,.578,.206,.035);
     for(const side of [-1,1]){
-      const x=side*.239;
-      F.quad('ashlar',0x91856f,[x,.19,.28],[x,.19,-.28],[x,.39,-.28],[x,.21,.28]);
+      const a=side*.286;
+      F.quad('ashlar',0x91856f,[a,.25,.314],[a,.25,-.314],[a,.456,-.314],[a,.262,.314]);
     }
-    solid(i*.502,.21,-1.38,.5,.38,.59);
+    solid(x,.23,z,.636,.46,.814);
   }
+  // G05 and BEL-01 constrain the fit. Keep the roof peak and scale fixed
+  // while fitting the splay, the open stage and both eave widths.
+  const foot=1.65,post=y=>foot-.99*(y-.13)/4.5;
   for(const i of [-1,1])for(const j of [-1,1]){
-    const x=i*1.69,z=j*1.69;
-    const foot=P.sub(x,0,z);
-    foot.profile('masonryBase',0x999583,[[-.54,.265],[.1,.265],[.16,.215],[.16,.002]]);
-    P.beam('weatherboard',oak,[x,.13,z],[i*.86,5.17,j*.86],.205,.21);
-    solid(x,.1,z,.54,.54,.54);
-    solid(i*1.52,1.19,j*1.52,.39,2.14,.39);
-    for(const y of [.27,1.93,4.1]){
-      const a=1.69-.83*(y-.13)/5.04;
-      P.box('metal',iron,i*a,y,j*a,.31,.06,.31);
+    const x=i*foot,z=j*foot;
+    P.sub(x,0,z).profile('masonryBase',0x999583,[[-.54,.21],[.082,.21],[.132,.174],[.132,.002]]);
+    P.beam('weatherboard',oak,[x,.13,z],[i*.66,4.63,j*.66],.194,.203);
+    solid(x,.1,z,.46,.54,.46);
+    solid(i*post(1.2),1.19,j*post(1.2),.41,2.14,.41);
+    for(const y of [.18,1.88]){
+      const a=post(y);
+      P.box('metal',iron,i*a,y,j*a,.245,.047,.245);
     }
   }
   for(let j=0;j<4;j++){
     const F=P.sub(0,0,0,j*Math.PI/2);
-    for(const [y,l]of [[2.15,1.41],[3.68,1.19],[5.02,.94]]){
-      F.box('weatherboard',oak,0,y,l,2*l+.28,.185,.17);
-      for(const i of [-1,1])F.box('metal',iron,i*l,y,l+.092,.065,.062,.016);
+    for(const y of [2.16,3.53,4.5]){
+      const l=post(y);
+      F.box('weatherboard',oak,0,y,l,2*l+.18,.152,.165);
+      for(const i of [-1,1])F.box('metal',iron,i*l,y,l+.094,.043,.043,.022);
     }
     for(const i of [-1,1]){
-      F.beam('weatherboard',oak,[i*1.46,1.53,1.42],[i*.83,2.14,1.37],.13);
-      F.beam('weatherboard',oak,[i*.96,4.64,.94],[i*.57,5.03,.89],.092);
+      F.beam('weatherboard',oak,[i*post(1.62),1.62,post(1.62)],[i*.85,2.16,post(2.16)],.092);
+      F.beam('weatherboard',oak,[i*post(4.28),4.28,post(4.28)],[i*.6,4.51,post(4.51)],.08);
     }
-    // Keep the vertical ends behind the shingle lip and below the belt.
-    for(let k=-13;k<=13;k++){
-      const u=k/13;
-      F.beam('weatherboard',k%3?0x554033:0x604a3b,[u*1.143,3.375,1.163],[u*1.095,3.708,1.124],.084,.035);
-    }
-    for(let k=-5;k<=5;k++)F.beam('weatherboard',oak,[.26*k,2.1,2.29],[.15*k,2.77,1.33],.084,.115);
+    for(let k=-4;k<=4;k++)F.beam('weatherboard',oak,[.27*k,2.214,1.966],[.15*k,2.78,1.33],.08,.086);
   }
-  function skirt(y,r,top,t,count){
-    P.box('weatherboard',0x3b3029,0,y-.062,0,2*r-.036,.12,2*r-.036);
-    const edge=k=>r+(t-r)*k/count,level=k=>y+(top-y)*k/count;
+  // The two upper bands on the skirt have a much steeper pitch. The
+  // underside is boarded, with a thin dark edge below the first course.
+  const roofs=[[2.28,2.08,2.94,1.27,5],[2.94,1.27,3.65,1.07,2],[4.58,1.54,6.55,.034,11]];
+  for(const [y,r,top,t,count] of roofs){
+    if(y!==2.94){
+      for(let j=0;j<22;j++){
+        const w=(2*r-.12)/22;
+        P.box('weatherboard',j%3?0x544335:0x5a493a,(j-10.5)*w,y-.052,0,w-.004,.074,2*r-.12);
+      }
+    }
+    const step=(r-t)/count,rise=(top-y)/count;
     for(let k=0;k<count;k++){
-      // Overlapping eaves cast an actual shadow at grazing angles.
-      P.profile('oldShake',[0x665749,0x61564a,0x695d50][k%3],
-        [[level(k)-.018,edge(k)-.033],[level(k),edge(k)],[level(k+1),Math.max(.01,edge(k+1)-.034)]]);
+      const a=r-step*k,b=a-step,h=y+k*rise;
+      P.profile('oldShake',0x41372f,[[h-.018,a-.036],[h,a-.015],[h+rise,Math.max(.006,b-.031)]]);
+      for(let j=0;j<4;j++){
+        const F=P.sub(0,0,0,j*Math.PI/2);
+        // Clip each split shingle at the hips. Stagger the joints, expose
+        // end grain and break the ruler-straight drip line by a few mm.
+        const n=Math.ceil(a*2/.14),pitch=2*a/n;
+        for(let i=0;i<n;i++){
+          const v=Math.sin(101*i+47*j+231*k),lip=.006*v;
+          const left=-a+pitch*i,right=left+pitch;
+          const u=Math.min(b,Math.max(-b,left)),w=Math.min(b,Math.max(-b,right));
+          const L=[left+.0015,h+lip,a],R=[right-.0015,h+lip,a];
+          F.quad('oldShake',v>.45?0x756759:v<-.55?0x625748:0x695f52,
+            L,R,[w,h+rise,b-.025],[u,h+rise,b-.025]);
+          F.quad('oldShake',0x453629,[L[0],h+lip-.021,a-.017],[R[0],h+lip-.021,a-.017],R,L);
+        }
+      }
     }
   }
-  P.profile('weatherboard',0x36291f,[[3.39,1.142],[3.665,1.101]]);
-  skirt(2.23,2.38,2.95,1.34,5);
-  skirt(3.04,1.38,3.47,1.22,2);
-  skirt(5.07,1.72,6.63,.038,10);
-  P.profile('metal',0x79503c,[[6.54,.175],[6.67,.036],[6.68,.001]]);
-  cross(P,6.62,.4);
+  P.profile('metal',0x925238,[[6.416,.155],[6.55,.036],[6.56,.001]]);
+  cross(P,6.52,.5);
 }
+
 
 function shrine(batch,point=identity,solid=()=>{}){
   const P=parts(batch,point);
@@ -93,11 +114,20 @@ function shrine(batch,point=identity,solid=()=>{}){
     F.box('metal',0x574736,0,2.05,.553,.032,1.68,.032);
     F.pane('glazing',0xb4cac6,0,2.05,.539,1.36,1.7);
     F.sub(.67,0,0,Math.PI/2).pane('glazing',0xb4cac6,0,2.05,0,1.09,1.7);
-    F.quad('casement',0x64432c,[-.79,2.97,.58],[.79,2.97,.58],[0,3.4,.58],[0,3.4,.58]);
-    F.quad('standing',0x796b51,[.87,2.94,.75],[.87,2.94,-.75],[0,3.44,-.75],[0,3.44,.75]);
-    for(const j of [-1,1])F.beam('joinery',0x68503c,[0,3.43,.75],[j*.88,2.93,.75],.072,.082);
   }
-  // The photo resolves a light silhouette only. No invented inscription.
+  // SJ-05 separates the intersecting gables from the house behind
+  // SJ-01. Join the roof planes along valleys leading to the corners.
+  for(let i=0;i<4;i++){
+    const F=P.sub(0,0,0,i*Math.PI/2);
+    const w=i%2?.75:.87,d=i%2?.87:.75;
+    F.quad('casement',0x64432c,[-w,2.94,d-.018],[w,2.94,d-.018],[0,3.42,d-.018],[0,3.42,d-.018]);
+    for(const j of [-1,1]){
+      F.quad('standing',0xa49e8c,[0,3.42,0],[0,3.42,d],[j*w,2.95,d],[j*w,2.95,d]);
+      F.beam('joinery',0x68503c,[0,3.42,d],[j*w,2.95,d],.071,.078);
+    }
+    F.beam('standing',0xb4a895,[0,3.43,0],[0,3.43,d],.037,.062);
+  }
+  // The evidence resolves a light silhouette only. No invented inscription.
   P.box('ashlar',0xc8b392,0,1.29,0,.65,.18,.56);
   P.profile('skim',0xd4c6ac,[[1.38,.245,.19],[1.44,.25,.195],[1.455,.228,.18],[1.53,.225,.176],
     [1.88,.178,.139],[2.12,.163,.122],[2.35,.224,.143],[2.42,.212,.13],[2.47,.112,.111],
