@@ -1,0 +1,114 @@
+[
+  {
+    "id": "KE-PANO-HL",
+    "title": "Tree-lined centre with water channel",
+    "source": "360Cities",
+    "sourceUrl": "https://www.360cities.net/image/kosice",
+    "credit": "Pali Ko",
+    "tags": [
+      "panorama",
+      "2000+",
+      "thumbnail checked",
+      "street"
+    ],
+    "date": "2026-06-14",
+    "notes": "Spherical · 7680x3840 as listed. Publisher viewer only."
+  },
+  {
+    "id": "KE-PANO-JA",
+    "title": "Jakabov palác at street level",
+    "source": "360Cities",
+    "sourceUrl": "https://www.360cities.net/image/palac2-easyhdr",
+    "credit": "Pouli Ko",
+    "tags": [
+      "panorama",
+      "2000+",
+      "thumbnail checked",
+      "Jakabov palác"
+    ],
+    "date": "2015-05-01",
+    "notes": "Spherical · 12230x6115 as listed. Publisher viewer only."
+  },
+  {
+    "id": "KE-PANO-JP",
+    "title": "Jakabov palác and approach",
+    "source": "360Cities",
+    "sourceUrl": "https://www.360cities.net/image/3-320",
+    "credit": "Marek Harman",
+    "tags": [
+      "panorama",
+      "2000+",
+      "thumbnail checked",
+      "Jakabov palác"
+    ],
+    "date": "2017-04-08",
+    "notes": "Spherical · 30000x15000 as listed. Publisher viewer only."
+  },
+  {
+    "id": "KE-PANO-MI",
+    "title": "St Michael’s Chapel and cathedral",
+    "source": "360Cities",
+    "sourceUrl": "https://www.360cities.net/image/kaplnka-sv-michala-a-dom-sv-alzbety-slovakia",
+    "credit": "Marek Harman",
+    "tags": [
+      "panorama",
+      "2000+",
+      "thumbnail checked",
+      "cathedral",
+      "exterior",
+      "St Michael"
+    ],
+    "date": "2017-04-08",
+    "notes": "Spherical · 30000x15000 as listed. Publisher viewer only."
+  },
+  {
+    "id": "KE-PANO-RO",
+    "title": "Tower lookout and roofscape",
+    "source": "360Cities",
+    "sourceUrl": "https://www.360cities.net/image/kosice-z-zigmundovej-veze-slovakia",
+    "credit": "Marek Harman",
+    "tags": [
+      "panorama",
+      "2000+",
+      "thumbnail checked",
+      "cathedral",
+      "tower",
+      "roofscape"
+    ],
+    "date": "2017-04-08",
+    "notes": "Spherical · 25852x12926 as listed. Publisher viewer only."
+  },
+  {
+    "id": "KE-PANO-UR",
+    "title": "Space beside Urban Tower and cathedral",
+    "source": "360Cities",
+    "sourceUrl": "https://www.360cities.net/image/kosice-1",
+    "credit": "Pouli Ko",
+    "tags": [
+      "panorama",
+      "2000+",
+      "thumbnail checked",
+      "Urbanova veža",
+      "cathedral"
+    ],
+    "date": "2011-08-13",
+    "notes": "Spherical · 2500x1250 as listed. Publisher viewer only."
+  },
+  {
+    "id": "KE-PANO-ZV",
+    "title": "Sigismund Tower · timber framing and windows",
+    "source": "360Cities",
+    "sourceUrl": "https://www.360cities.net/image/zigmundova-veza-zvonica-slovakia",
+    "credit": "Marek Harman",
+    "tags": [
+      "panorama",
+      "2000+",
+      "thumbnail checked",
+      "cathedral",
+      "interior",
+      "tower"
+    ],
+    "date": "2017-04-08",
+    "notes": "Spherical · 25690x12845 as listed. Publisher viewer only."
+  }
+]

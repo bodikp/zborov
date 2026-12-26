@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Košice · Old Town image register</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f5f3ed;color:#182f32;margin:0;font:16px/1.5 system-ui,sans-serif}
+header{background:#153838;color:#fffaf0}
+main,header div{max-width:1300px;margin:auto;padding:24px clamp(16px,4vw,54px)}
+h1{font:normal clamp(32px,5vw,62px)/1.15 Georgia,serif;margin:10px 0}
+small,summary,label{font-size:13px}header small{color:#badad4;letter-spacing:.1em}
+p{margin:8px 0}nav,.filters,footer{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,a,select,input{color:#125654;font:inherit}
+a{font-weight:600;text-underline-offset:3px}
+button,select,input{border:1px solid #bac8bf;background:#fffdf8;border-radius:4px;padding:9px;min-width:0;max-width:100%}
+button,summary,select{cursor:pointer}
+button[aria-pressed=true],button:hover{background:#15544c;color:white}
+.filters{margin:16px 0 8px}#query{flex:1 0 230px}
+label{display:flex;align-items:center;gap:5px}
+#results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin:15px 0}
+article{border:1px solid #d3d8ce;background:#fffdf9;padding:17px;border-top:3px solid #2c756b;overflow-wrap:anywhere;display:flex;flex-direction:column}
+article.old{border-top-color:#ae5b2c}
+article small{display:block;color:#596762}h2{font:normal 22px/1.26 Georgia,serif;margin:9px 0}
+article p,details,footer{font-size:14px}footer{margin-top:auto;padding-top:14px}
+img{width:100%;height:235px;object-fit:contain;background:#efede6;margin-top:12px}
+details{padding:8px 0}summary{color:#385c59}#note{max-width:85ch}
+#total{font-weight:bold}#status{color:#526665;font-size:14px}
+</style>
+<header><div><small>STARÉ MESTO &nbsp; / &nbsp; IMAGE REGISTER &nbsp; · &nbsp; 26 DEC 2026</small>
+<h1>Košice · Old Town</h1>
+<p>Photographs, postcards and architectural drawings. Search the catalogue or open a study set.</p></div></header>
+<main>
+<nav aria-label="Scope" id="nav"></nav>
+<div class="filters">
+<input type="search" id="query" placeholder="Address, year, author or ID" aria-label="Search inventory">
+<select id="study" aria-label="Study set"><option value="">All study sets and records</option></select>
+<select id="publisher" aria-label="Publisher"><option value="">All publishers</option></select>
+<button id="clear">Reset</button></div>
+<div class="filters">
+<label><input type="checkbox" id="checked">Thumbnail checked</label>
+<label><input type="checkbox" id="preview">Load attributed open previews from publishers</label></div>
+<p id="note"></p><p id="status">Records include related views, scans and gallery leads. Dates may refer to cards or publications. Check rights on the source page.</p>
+<div id="total" role="status"></div>
+<div id="results"></div><button id="more" hidden>Show more</button>
+</main>
+<script>
+const db=/*DATA*/null;
+const $=id=>document.getElementById(id);
+if (!db) $('total').textContent='Run node kosice/inventory.mjs --html and open kosice.html.';
+else {
+ const {rows,sets}=db;
+ const fold=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+ const byId=new Map(rows.map(r=>[r.id,r]));
+ const words=new Map(rows.map(r=>[r,fold([r.id,r.title,r.source,r.date,r.credit,r.notes,r.license,...r.tags,...(r.aliases||[])].join(' '))]));
+ const scope={'All':[], 'Cathedral interior':['cathedral','interior'], 'All interiors':['interior'], '2000+':['2000+'], 'Historical':['historical'], 'Plans & studies':['architecture study']};
+ let mode='All', shown=0, filtered=[];
+ const make=(parent,type,s)=>{const el=document.createElement(type);el.textContent=s;parent.append(el);return el};
+ const link=(node,text,url)=>Object.assign(make(node,'a',text),{href:url,target:'_blank',rel:'noopener noreferrer'});
+ for(const key in scope) make($('nav'),'button',key).onclick=()=>{mode=key;$('study').value='';render()};
+ sets.forEach((s,i)=>$('study').add(new Option(s.name,i)));
+ for(const s of [...new Set(rows.map(r=>r.source))].sort()) $('publisher').add(new Option(s,s));
+ function card(r){
+  const el=make($('results'),'article','');
+  if(r.tags.includes('historical')) el.className='old';
+  make(el,'small',r.id+'  ·  '+(r.date||'Undated'));
+  if($('preview').checked && r.credit && r.thumbnailUrl && /^(CC0 |CC BY(?:-SA)? |Public domain$)/.test(r.license)){
+   const photo=make(el,'img','');
+   photo.loading='lazy';photo.alt=r.title;
+   photo.onerror=()=>photo.replaceWith('Preview unavailable. Open source.');
+   photo.src=r.thumbnailUrl;
+  }
+  make(el,'h2',r.title);
+  make(el,'small',[r.source,r.credit,r.license||'Reuse unverified'].filter(Boolean).join(' · '));
+  if(r.notes) make(el,'p',r.notes);
+  const d=make(el,'details','');
+  make(d,'summary','Tags and references');make(d,'p',r.tags.join(' · '));
+  if(r.location)make(d,'p',[r.location.kind,r.location.lat,r.location.lon].join(' · '));
+  if(r.aliases)make(d,'p','Also indexed as '+r.aliases.join(', '));
+  if(r.cropOf)link(d,'Parent '+r.cropOf,byId.get(r.cropOf).sourceUrl);
+  for(const ref of r.references||[])link(make(d,'p',''),ref.label,ref.url);
+  const f=make(el,'footer','');link(f,'Open source ↗',r.sourceUrl);
+  if(r.imageUrl)link(f,'Image ↗',r.imageUrl);
+  if(r.license?.startsWith('CC')){
+   const lic=r.license.toLowerCase().replace('cc by','by').split(' ');
+   link(f,'Licence',lic[0]==='cc0'?'https://creativecommons.org/publicdomain/zero/1.0/':'https://creativecommons.org/licenses/'+lic.join('/')+'/');
+  }
+ }
+ function next(){
+  filtered.slice(shown,shown+36).forEach(card);shown=Math.min(shown+36,filtered.length);
+  $('total').textContent=shown+' of '+filtered.length+' records';$('more').hidden=shown>=filtered.length;
+ }
+ function render(){
+  for(const b of $('nav').children)b.setAttribute('aria-pressed',b.textContent===mode);
+  const s=sets[$('study').value], terms=fold($('query').value.trim()).split(/\s+/);
+  const src=$('publisher').value;
+  const base=s?s.ids.map(id=>byId.get(id)):rows;
+  $('note').textContent=s?s.note:'Search ignores accents. All search terms must match.';
+  filtered=base.filter(r=>scope[mode].every(t=>r.tags.includes(t)) && (!src||r.source===src)
+    && (!$('checked').checked||r.tags.includes('thumbnail checked')) && terms.every(t=>words.get(r).includes(t)));
+  if(!s)filtered.sort((a,b)=>Number(b.tags.includes('thumbnail checked'))-Number(a.tags.includes('thumbnail checked')) || (a.date||'zz').localeCompare(b.date||'zz'));
+  $('results').replaceChildren();shown=0;next();
+ }
+ $('query').oninput=render;
+ for(const id of ['publisher','checked','preview'])$(id).onchange=render;
+ $('study').onchange=()=>{mode='All';$('query').value=$('publisher').value='';$('checked').checked=false;render()};
+ $('more').onclick=next;
+ $('clear').onclick=()=>{$('study').value='';$('study').onchange()};
+ $('study').value='1';render();
+}
+</script>
+</html>
