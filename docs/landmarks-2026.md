@@ -1,4 +1,4 @@
-# Zborov · 2026 landmark references
+# Zborov · modern landmark references
 
 115 image records from the [village catalogue](https://github.com/bodikp/zborov/blob/main/research/village/images.md), [landmark sources](https://github.com/bodikp/zborov/tree/main/research/landmarks) and Rákóczi study. Includes related historical context. Several records may show the same photograph. Links retain the original credits. Confirm dates and reuse rights before making textures.
 
@@ -131,7 +131,7 @@ Check the roof breaks, tower window and gallery wing against [S21](http://127.0.
 
 [Open in Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#M02) · 7 records
 
-Check the belfry from M02 and M03. M01 includes the chapel in the foreground. See the [2026 evidence selection](landmarks/margaret/versions/2026.md). Use LM-153–155 for interior scale and metalwork. A90 is a proposal.
+Check the parish tower from M02 and M03. M01 includes the chapel in the foreground. See the [2000+ evidence selection](landmarks/margaret/versions/2026.md). Use LM-153–155 for interior scale and metalwork. A90 is a proposal.
 
 | ID | Type | Date | Source | Credit and notes |
 | --- | --- | --- | --- | --- |
@@ -147,7 +147,7 @@ Check the belfry from M02 and M03. M01 includes the chapel in the foreground. Se
 
 [Open in Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-158) · 5 records
 
-Compare the street and rear elevations in LM-158–159 with the side lunette in LM-ANNE-08. See the [2026 evidence selection](landmarks/chapel/versions/2026.md). Check the roof profile and lantern against the skyline from both directions. LM-157 covers the altar. A86 also shows St Margaret.
+Compare the street and rear elevations in LM-158–159 with the side lunette in LM-ANNE-08. See the [2000+ evidence selection](landmarks/chapel/versions/2026.md). Check the roof profile and lantern against the skyline from both directions. LM-157 covers the altar. A86 also shows St Margaret.
 
 | ID | Type | Date | Source | Credit and notes |
 | --- | --- | --- | --- | --- |

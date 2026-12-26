@@ -1,6 +1,6 @@
 # St Anne’s Chapel · Kaplnka sv. Anny
 
-[2026 choices and checks](versions/2026.md) · [1955 study](versions/1955.md) · [Evidence workflow](../README.md)
+[2000+ choices and checks](versions/2026.md) · [1955 study](versions/1955.md) · [Evidence workflow](../README.md)
 
 The freestanding octagon in St Margaret’s churchyard has a street door, two high side windows and a low framed slab on the opposite wall. These features distinguish it from the parish church’s attached chapels. The neighbouring tower sometimes overlaps the small lantern. Read the roofline separately in each view.
 
@@ -36,7 +36,7 @@ All ten pictures in LM-156 were inspected. Numbers follow the gallery. They reco
 | --- | --- | --- | --- |
 | [LM-MARG-05](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia52.JPG) | 2011-08-05 | — | Jozef Kotulič’s earlier street view. Church at left, separate chapel and fence at right. A church turret aligns with the chapel finial. |
 | [LM-MARG-10](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia57.JPG) | 2011-08-05 | — | Parish boundary detail. Brick pier, stone coping and metalwork belong to the enclosure. The exact segment needs locating. |
-| [LM-ANNE-38](https://www.epa.hu/05100/05193/00009/pdf/EPA05193_tortenelem_es_muzeologia_2020-2021_1-2_055-140.pdf#page=69) | 2020–2021 | — | Éva Gyulai, fig. 38, printed p. 123. Street view through the fence. Ochre capitals, pilasters, arches and lantern surrounds contrast with cream panels. Clear fanlight bars and lantern crossbar. The accompanying text calls it six-sided, contrary to the mapped outline and visible sequence of faces. |
+| [LM-ANNE-38](https://www.epa.hu/05100/05193/00009/pdf/EPA05193_tortenelem_es_muzeologia_2020-2021_1-2_055-140.pdf#page=69) | 2020–2021 | — | Éva Gyulai, fig. 38, printed p. 123. Street view through the fence. Ochre capitals, pilasters, arches and lantern surrounds contrast with cream panels. The visible base also appears warm. Clear fanlight bars and lantern crossbar. The accompanying text calls it six-sided, contrary to the mapped outline and visible sequence of faces. |
 | [LM-ANNE-39](https://www.epa.hu/05100/05193/00009/pdf/EPA05193_tortenelem_es_muzeologia_2020-2021_1-2_055-140.pdf#page=70) | 2020–2021 | — | Gyulai, fig. 39, p. 124. Altar from the front with the lower panel exposed. Two painted levels, flanking figures in blue recesses, upper IHS cartouche. Publication dates apply to both figures. |
 | [M01](https://www.zborov.sk/evt_image.php?img=8964&v=1779428863) | Modern reference | — | Municipal wide view. Chapel at right across the boundary, second side lunette, muted green-grey seamed roof, warm trim and light frieze. |
 | [M02](https://www.zborov.sk/evt_image.php?img=8965&v=1779428873) | Modern reference | — | Right edge of another parish view. Part of the eaves and warm pilaster treatment. Most of the chapel falls outside the frame. |

@@ -10,7 +10,9 @@ Use this workflow for a new landmark, a different period or one changed detail. 
 
 ## Evidence and scope
 
-Start with a place, a year and a question. Confirm the site's identity and mapped footprint. Establish what was standing, repaired, missing or hidden in that period. Use separate period files when the fabric, layout or use changes. A photo date, a model year and a release date can all differ.
+Start with a place, an era and a question. Confirm the site's identity and mapped footprint. Establish what was standing, repaired, missing or hidden in that period. Use separate period files when the fabric, layout or use changes. A photo date, a model year and a release date can all differ.
+
+**Modern briefs.** Use **2000+** when the target spans visits from 2000 onward. Name the state chosen for each feature. A dated image can directly establish what is visible in that state. A different finish or alteration needs its own limits even within the era. Keep undated material labelled as such. Never assume the selected features coexisted in one particular year. Retain the registered model key in the filename and camera data, and state the review era in the brief.
 
 1. Search the [research register](../../research/README.md), town image inventory, surveys and existing studies. Look for plans and measured sections, both ends of the building, oblique street views, roof views, interiors in both directions and close-ups of joints and fittings. Look for missing angles and evidence against the preferred interpretation.
 2. Open each image at useful resolution. Check date, photographer, source, rights, crop, orientation and which room or elevation it shows. Follow a gallery to the actual frame. Record an inaccessible source as Pending. Multiple crops from one capture count once. Reserve another visit or angle for an independent check.
@@ -20,13 +22,13 @@ Add the site to the [landmark index](README.md) using one stable ID across perio
 
 Open the [inventory and every affected period file](README.md) before changing geometry, materials, furnishings or placement. Add new observations to the inventory as `| ID | Observation and limits |`. Run `npm run check:evidence -- --write` to refresh links, dates and camera labels. It preserves the observation and reports incomplete selections until all versions account for the ID. A dash means there is no camera record for this landmark. **Unplaced** means the study carries the record but lacks a pose.
 
-Agree on a short **Parity brief** in each period file before modelling or reviewing it. Both the builder and the independent reviewer read the same brief. Give the reviewer the [versioned judge prompt](#judge-prompt-v1) and the run inputs. Record photographic realism and resemblance separately. Keep its scope fixed across passes. Mark uncertain or obscured features as unknown. Record any change in scope before the next review. See [St Margaret 2026](margaret/versions/2026.md#parity-brief).
+Agree on a short **Parity brief** in each period file before modelling or reviewing it. Both the builder and the independent reviewer read the same brief. Give the reviewer the [versioned judge prompt](#judge-prompt-v1) and the run inputs. Record photographic realism and resemblance separately. Keep its scope fixed across passes. Mark uncertain or obscured features as unknown. Record any change in scope before the next review. See [St Margaret 2000+](margaret/versions/2026.md#parity-brief).
 
 In **Source selection**, classify every inventory ID for every affected state, including unavailable and contrary sources. Group space-separated IDs only when their limits agree. A source may support several features. Split them when the checks differ.
 
 | Use | Meaning for this feature and period |
 | --- | --- |
-| Compare | Check the named stable features at a fitted camera for this state. Photo Lab fits belong to the 2026 shell. A [local study fit](README.md#checking-a-camera) belongs to the year of that study. |
+| Compare | Check the named stable features at a fitted camera for this state. Photo Lab fits belong to the specific geometry used for registration. A [local study fit](README.md#checking-a-camera) belongs to the year of that study. |
 | Partial | Check only the visible part of a fitted view. Write “Ignore …” or “Exclude …” in Limits and mask those areas before measuring errors. |
 | Support | Specify a constraint from a plan, date, detail or analogy without claiming an overlay match. |
 | Context | Explain surroundings or changes. No independent justification for a model choice. |
@@ -37,7 +39,7 @@ For video, keep one parent ID and a row per useful shot. For supporting uses inc
 
 Before modelling, enter the proposed choice in **Decisions**. Cite only Compare, Partial or Support sources. Separate what is visible, inferred and artistic. Explain confidence, contrary evidence and what would change the decision. For example, R36 allows a partial check around scaffolding. The likely pre-fire roof in S01 can support the 1955 study despite its fitted camera belonging to a different state.
 
-**Example scope.** At St Margaret in 2026, the wall crucifix, tower crosses and the separate chapel exterior count. The roadside crucifix and fence are context. Flash in a 2011 photo tells us little about daylight in the vestibule. That photo can still establish which side of a figure holds a child. The 2026 interior remains provisional.
+**Example scope.** At St Margaret in the 2000+ study, the wall crucifix, tower crosses and the separate chapel exterior count. The roadside crucifix and fence are context. Flash in a 2011 photo tells us little about daylight in the vestibule. That photo can still establish which side of a figure holds a child. Judge the photographed furnishings directly. The hidden side of the gallery remains provisional.
 
 ## Fit the cameras
 
@@ -146,11 +148,11 @@ Use Git history for revisions within a state. For a different physical state, ad
 ```md
 ## Parity brief
 
-- **Target** — Name the physical state, period, interior or exterior and normal viewing conditions.
+- **Target** — Name the era, physical state, interior or exterior and normal viewing conditions.
 - **Judge** — List features that count toward parity, including which attached objects belong.
 - **Context only** — Name adjacent objects and boundaries, and where they will be reviewed.
 - **Ignore** — Exclude camera effects, temporary changes and concealed areas.
-- **Evidence limits** — Name the comparison views, historical uncertainties and unverified details.
+- **Evidence limits** — Name the comparison views, dates and chosen features. Separate incompatible states and unverified details.
 
 ## Source selection
 

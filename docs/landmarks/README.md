@@ -16,8 +16,8 @@ The [first Lab scene](../../kosice/square.md) includes a provisional 2026 cathed
 | --- | --- | --- | --- |
 | St Sophia · Kostol sv. Žofie | [Church and adjoining estate](sophia/evidence.md) | [1955](sophia/versions/1955.md) · [2026](sophia/versions/2026.md) | [1910](sophia/versions/1910.md) |
 | Šerédy manor · Kaštieľ Šerédiovcov | [Manor and exhibition](manor/evidence.md) | [1955](manor/versions/1955.md) · [2026](manor/versions/2026.md) | — |
-| St Margaret · Kostol sv. Margity Antiochijskej | [Parish church](margaret/evidence.md) | [1955](margaret/versions/1955.md) · [2026](margaret/versions/2026.md) | — |
-| St Anne · Kaplnka sv. Anny | [Chapel](chapel/evidence.md) | [1955](chapel/versions/1955.md) · [2026](chapel/versions/2026.md) | — |
+| St Margaret · Kostol sv. Margity Antiochijskej | [Parish church](margaret/evidence.md) | [1955](margaret/versions/1955.md) · [2000+](margaret/versions/2026.md) | — |
+| St Anne · Kaplnka sv. Anny | [Chapel](chapel/evidence.md) | [1955](chapel/versions/1955.md) · [2000+](chapel/versions/2026.md) | — |
 | Rákóczi manor · Rákociho kaštieľ | [Sources](rakoczi/evidence.md) | — | [1910](rakoczi/versions/1910.md) |
 | Timber belfry · Drevená zvonica | [Sources](belfry/evidence.md) | [2026](belfry/versions/2026.md) | — |
 | St John of Nepomuk · Sv. Ján Nepomucký | [Sources](nepomuk/evidence.md) | [2026](nepomuk/versions/2026.md) | — |
@@ -28,7 +28,7 @@ Read the period’s **Parity brief** before modelling or judging it. Give the re
 
 ## Period coverage
 
-These placements and studies refer to Zborov.
+These placements and studies refer to Zborov. The columns identify model slots. St Margaret and St Anne use the modern slot for a **2000+** reconstruction. Their [visual review](parish-judgment.md) identifies the observations used for each part.
 
 The mid-century village is **1955**. A missing model can mean that the structure was absent, that research remains open, or that a separate exterior still needs building. Keep these cases distinct.
 

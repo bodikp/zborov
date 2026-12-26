@@ -17,7 +17,9 @@ export function registerLandmarks(){
     const photo=links.find(url=>url.startsWith('https://www.zborov.sk/evt_image.php?')||
         url.startsWith('https://upload.wikimedia.org/wikipedia/commons/thumb/')||
         url.startsWith('https://www.staremapy.sk/images/')||url.startsWith('https://www.pamiatkynaslovensku.sk/img.php?'))??null;
-    records.push({id,site,date,credit,source:links[0],photo,...views[id]});
+    // The comparison era belongs to the model. Each source retains its own date.
+    const reviewEra=['margaret','chapel'].includes(site)?'2000+':'2026';
+    records.push({id,site,reviewEra,date,credit,source:links[0],photo,...views[id]});
     delete views[id];
   }
   if(Object.keys(views).length)throw Error('Unlinked cameras '+Object.keys(views));

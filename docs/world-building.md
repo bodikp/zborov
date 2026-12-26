@@ -162,7 +162,7 @@ The following counts describe [the baseline at 7c3bf12](https://github.com/bodik
 
 The visitor model has 1680, 1955 and 2026 views. The [1910 St Sophia study](landmarks/sophia/versions/1910.md) records hypotheses. The Lab's 1910 and 1950 farmsteads are illustrative. Keep [proposed study dates](../research/methods/periods.md) distinct from released periods and from the dates of individual sources.
 
-**Example from St Margaret.** [M03](landmarks/margaret/evidence.md) supports visible darkening at the tower and nave junction. The [2026 decision](landmarks/margaret/versions/2026.md#decisions) records the estimated extent. The [generator](../packages/world/heritage.js) attaches the source to the modern mark. The [1955 study](landmarks/margaret/versions/1955.md) excludes it. A [regression test](../tests/mineral.test.js) protects that separation while the plaster technique improves both periods.
+**Example from St Margaret.** [M03](landmarks/margaret/evidence.md) supports visible darkening at the tower and nave junction. The [2000+ decision](landmarks/margaret/versions/2026.md#decisions) records the estimated extent. The [generator](../packages/world/heritage.js) attaches the source to the modern mark. The [1955 study](landmarks/margaret/versions/1955.md) excludes it. A [regression test](../tests/mineral.test.js) protects that separation while the plaster technique improves both periods.
 
 The landmark checker validates the records offline. The Lab publishes selected camera references. Automatic provenance for every generated property and a village-wide research queue remain G14 and G19 work.
 
@@ -231,7 +231,7 @@ Follow [Reviewing people and animals](life.md) for the Lab pilots. Register the 
 
 #### Landmark evidence
 
-Follow **[Modelling a landmark](landmarks/modelling.md)** from the first image through camera fitting, shared materials, rendering, independent review and release. It includes the [period template](landmarks/modelling.md#period-template) and [judge prompt](landmarks/modelling.md#judge-prompt-v1). Keep the evidence and results for each building in its [inventory and period files](landmarks/README.md).
+Follow **[Modelling a landmark](landmarks/modelling.md)** from the first image through camera fitting, shared materials, rendering, independent review and release. It includes the [period template](landmarks/modelling.md#period-template) and [judge prompt](landmarks/modelling.md#judge-prompt-v1). Keep the evidence and results for each building in its [inventory and period files](landmarks/README.md). Use **2000+** for a modern landmark brief that combines several visits. Identify the chosen state of each feature and retain the source dates. The village year selects the model used for the camera fit.
 
 ### 4. Build and connect the asset
 

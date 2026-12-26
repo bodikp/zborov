@@ -1,6 +1,6 @@
 # Photo Lab · Zborov and Košice
 
-Use the same viewpoint to compare a photograph with the 2026 model. Start with [St Sophia from the road](http://127.0.0.1:4173/landmarks.html#R38), [the central aisle](http://127.0.0.1:4173/landmarks.html#R50) or [the manor entrance](http://127.0.0.1:4173/landmarks.html#S21).
+Use the same viewpoint to compare a photograph with the model for the selected landmark. Start with [St Sophia from the road](http://127.0.0.1:4173/landmarks.html#R38), [the central aisle](http://127.0.0.1:4173/landmarks.html#R50) or [the manor entrance](http://127.0.0.1:4173/landmarks.html#S21).
 
 ## Open the viewer
 
@@ -21,6 +21,8 @@ The initial eye height is 1.65 m except for the steep porch view KE-WM-11119443 
 Run `node kosice/register.mjs` for the mean pixel distances as percentages of full width. Run `npm run render:square -- --registered` for the 13 matched Cycles frames in `exports/square-registered/`. Append an ID for one comparison. Override the default 480-pixel width and four samples for detail work. Run `node --test tests/kosice-cameras.test.js` for projection, sightline and roof checks. See the [results by view](landmarks/ke-elisabeth/versions/2026.md#second-visual-check) and [roof measurements](../kosice/cathedral-survey.md).
 
 ## Check the surfaces and lighting
+
+The **2000+** label for St Margaret and St Anne gives the comparison era. The village uses its existing `2026` model slot. Each source keeps its actual date or dating limits. Use the [church brief](landmarks/margaret/versions/2026.md#parity-brief) and [chapel brief](landmarks/chapel/versions/2026.md#parity-brief) to pick the relevant features.
 
 - Compare [the church portal](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#M02) with [the north return](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#M03). In [M01](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#M01) check where the chapel obscures the tower. The blue sky and sun direction are estimates.
 - Inside St Margaret, check the [nave](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-153) and [vestibule](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-155) against the 2011 photos. The [chandelier](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-154) has an estimated camera. Read the [parity brief](landmarks/margaret/versions/2026.md#parity-brief) first.
@@ -98,6 +100,8 @@ The readout averages the straight-line distance between each measured pixel and 
 | R54 | Memorial surround and adjacent pier | 4.48% |
 | R52 | Sanctuary elevation | 4.90% |
 | R59 | Gallery looking down at stage and seating | 5.37% |
+
+Turn on **Points** in LM-153 and LM-155. Blue squares mark features kept out of the camera fit. The mean error at those points is 1.63% for the four nave checks and 0.30% for the three vestibule checks. The largest miss is at the partly hidden nave arch. The [visual review](landmarks/parish-judgment.md) records the separate resemblance and realism verdicts. The camera export keeps the reserved coordinates in `checks` when the registered dimensions are unchanged.
 
 R59 has the largest mean discrepancy, particularly at the seats and pier mouldings. In R54 the pier sits too close to the memorial in projection. In S23 check the depth of the entrance and the height of the landing against the door on the right. The model simplifies the exhibits and stair railings.
 

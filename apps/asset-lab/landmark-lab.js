@@ -92,6 +92,7 @@ function openView(id){
     $('site').value='';$('filter').value='';list();
   }
   $('list').value=id;
+  if(!kosice)document.title='Photo Lab · Zborov '+item.reviewEra;
   current={...editable(item),...structuredClone(drafts.get(id)??saved[id]??{})};
   const previousIndex=index;
   index=siteIndex(item.site);
@@ -114,8 +115,10 @@ function openView(id){
   $('note').textContent=kosice?'Provisional fit to the 2026 model. Blue squares are separate checks. The plan uses local metres. Doors are fixed.':(!item.pose?'No confirmed camera. The starting position is a shared building overview. ':
     !item.points?'Estimated camera from visible features. ':'Fitted to selected architectural points. ')+
     (!item.interior&&!render?.cpu?(index>=2?'Grounds shows the neighbouring landmark. ':'Grounds are approximate. Switch them off to isolate the building. '):'')+
-    (item.id==='M02'?'The tower fit leaves St Anne’s chapel too far left. Check both buildings in M01.':
-     item.site==='margaret'&&item.interior?'Use the 2011 photos for layout. The 2026 furnishings remain provisional.':
+    (item.id==='M02'?'The fit uses the tower alone. The chapel sits too far left and low, hiding the south wing. Check both buildings in M01.':
+     item.id==='LM-154'?'Use this 2011 view for the chandelier shape only. Ignore flash and glare.':
+     item.site==='margaret'&&item.interior?'Compare the visible 2011 furnishings. Ignore flash and glare. Blue squares mark points held out of the fit.':
+     item.site==='chapel'&&item.points?'Compare the 2012 shape. The model uses the ochre trim and light frieze seen in the municipal views.':
      'Earlier photographs can show different building states.');
   for(const b of $('shortcuts').children)b.setAttribute('aria-pressed',String(b.dataset.id===id));
   cancelPoint();
@@ -339,7 +342,7 @@ function update(fields){
   drawPlan();marks();layout();
 }
 function caption(state){
-  $('sceneLabel').textContent=state==='Unplaced'?'2026 · Overview':'2026 · Model';
+  $('sceneLabel').textContent=(item.reviewEra??'2026')+(state==='Unplaced'?' · Overview':' · Model');
   $('daylight').disabled=!render?.baked(index);
   if(!$('daylight').disabled&&$('daylight').checked)$('sceneLabel').textContent+=' · Cycles lighting';
   if(render?.cpu)$('sceneLabel').textContent+=' · Software preview';

@@ -24,6 +24,7 @@ test('the register covers all four catalogues, including items without a defensi
   assert.ok(records.filter(r=>r.points).length>=38);
   for(const r of records){
     assert.ok(r.title && r.date && r.credit && r.aspect>0,r.id);
+    assert.equal(r.reviewEra,['margaret','chapel'].includes(r.site)?'2000+':'2026',r.id);
     assert.equal(new URL(r.source).protocol,'https:');
     if(!r.pose){assert.equal(r.points,undefined);continue}
     assert.equal(r.pose.length,8);
@@ -108,6 +109,21 @@ test('the 2011 interior photographs keep two fitted poses and one supporting est
     assert.equal(new URL(r.photo).hostname,'upload.wikimedia.org');
     assert.equal(r.points?.length??0,n);
     assert.equal(r.flash,undefined);
+  }
+});
+
+test('the parish reserves seven image marks for checking the fit and keeps their original crop',()=>{
+  for(const [id,count,error] of [['LM-153',4,'1.63'],['LM-155',3,'0.30']]){
+    const r=records.find(r=>r.id===id);
+    const {checks,points,pose,aspect,width}=r;
+    assert.equal(checks.length,count);
+    assert.ok(checks.every(p=>!points.some(q=>q[3]===p[3]&&q[4]===p[4])));
+    assert.equal((100*mean({...r,points:checks})).toFixed(2),error);
+    const view=cameraRecord(r,{id,points,pose,aspect,width},'Fitted');
+    assert.equal(view.reviewEra,'2000+');
+    assert.deepEqual(view.checks,checks);
+    assert.deepEqual(view.points,points);
+    assert.equal(cameraRecord(r,{...view,aspect:1},'Edited').checks,undefined);
   }
 });
 
