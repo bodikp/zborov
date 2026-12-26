@@ -14,7 +14,7 @@ const storage='zborov:view-register:1';
 const drafts=new Map(),files=new Map();
 let saved={},current,item,index,mode='pair',planTool='move',drag,plan,picking,render,queued;
 const status=r=>!r.pose?'Unplaced':r.points?'Fitted':'Estimated';
-const mapId=(site,inside)=>inside?({manor:'S23',sophia:'R50'}[site]??subjects[site].camera):subjects[site].camera;
+const mapId=(site,inside)=>inside?({manor:'S23',sophia:'R50',margaret:'LM-153'}[site]??subjects[site].camera):subjects[site].camera;
 
 function validate(data){
   if(!data||data.version!==1||!Array.isArray(data.views))throw Error('Expected Photo Lab export version 1.');
@@ -86,7 +86,7 @@ function openView(id){
   $('name').textContent=item.title;
   $('closed').checked=current.closed??defaultClosed(item);
   $('groundsOption').hidden=!!item.interior||!!render?.cpu;
-  if(index>=2||previousIndex>=2)$('grounds').checked=index<2||item.id==='M01';
+  if(index>=2||previousIndex>=2)$('grounds').checked=index<2||index===2&&!item.interior;
   $('siteName').textContent=subjects[item.site].name+'  /  '+item.id+'  /  '+(item.interior?'Interior':'Exterior');
   $('world').href='./world/index.html#plan/'+item.site+(item.pose?'/'+item.id:'');
   $('source').href=item.source;
@@ -95,7 +95,9 @@ function openView(id){
   $('note').textContent=(!item.pose?'No confirmed camera. The starting position is a shared building overview. ':
     !item.points?'Estimated camera from visible features. ':'Fitted to selected architectural points. ')+
     (!item.interior&&!render?.cpu?(index>=2?'Grounds shows the neighbouring landmark. ':'Grounds are approximate. Switch them off to isolate the building. '):'')+
-    'Earlier photographs can show different building states.';
+    (item.id==='M02'?'The tower fit leaves St Anne’s chapel too far left. Check both buildings in M01.':
+     item.site==='margaret'&&item.interior?'Use the 2011 photos for layout. The 2026 furnishings remain provisional.':
+     'Earlier photographs can show different building states.');
   for(const b of $('shortcuts').children)b.setAttribute('aria-pressed',String(b.dataset.id===id));
   cancelPoint();
   photo();
@@ -415,7 +417,7 @@ $('list').onchange=()=>openView($('list').value);
 for(const [key,step] of [['next',1],['prev',-1]])$(key).onclick=()=>{
   const el=$('list');el.selectedIndex=(el.selectedIndex+step+el.length)%el.length;openView(el.value);
 };
-for(const id of ['R38','R50','R54','S21','S22','S23','M02','LM-158']){
+for(const id of ['R38','R50','R54','S21','S22','S23','M01','M02','LM-153','LM-155','LM-158']){
   const b=document.createElement('button');b.textContent=id;b.dataset.id=id;b.title=byId.get(id).title;
   b.onclick=()=>openView(id);$('shortcuts').append(b);
 }

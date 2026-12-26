@@ -138,9 +138,9 @@ Check the belfry from M02 and M03. M01 includes the chapel in the foreground. Se
 | M01 | image | Modern reference | [St. Margaret’s parish church, tower and surroundings](https://www.zborov.sk/o-zborove/pamiatky-a-pamatihodnosti/kostol-sv-margity-antiochijskej/historia-kostola-sv-margity-antiochijskej-810sk.html) · [Image](https://www.zborov.sk/evt_image.php?img=8964&v=1779428863) | Obec Zborov |
 | M02 | image | Modern reference | [St. Margaret’s parish church, tower and surroundings](https://www.zborov.sk/o-zborove/pamiatky-a-pamatihodnosti/kostol-sv-margity-antiochijskej/historia-kostola-sv-margity-antiochijskej-810sk.html) · [Image](https://www.zborov.sk/evt_image.php?img=8965&v=1779428873) | Obec Zborov |
 | M03 | image | Modern reference | [St. Margaret’s parish church, tower and surroundings](https://www.zborov.sk/o-zborove/pamiatky-a-pamatihodnosti/kostol-sv-margity-antiochijskej/historia-kostola-sv-margity-antiochijskej-810sk.html) · [Image](https://www.zborov.sk/evt_image.php?img=8966&v=1779428885) | Obec Zborov |
-| LM-153 | image | 2011-08-05 | [Nave and main altar · 49](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia49.JPG) | commons.wikimedia.org |
-| LM-154 | image | 2011-08-05 | [Brass chandelier · 48](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia48.JPG) | commons.wikimedia.org |
-| LM-155 | image | 2011-08-05 | [Vestibule · 47](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia47.JPG) | commons.wikimedia.org |
+| LM-153 | image | 2011-08-05 | [Nave and main altar · 49](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia49.JPG) · [960 px](https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Zborov11Slovakia49.JPG/960px-Zborov11Slovakia49.JPG) | commons.wikimedia.org |
+| LM-154 | image | 2011-08-05 | [Brass chandelier · 48](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia48.JPG) · [960 px](https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Zborov11Slovakia48.JPG/960px-Zborov11Slovakia48.JPG) | commons.wikimedia.org |
+| LM-155 | image | 2011-08-05 | [Vestibule · 47](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia47.JPG) · [960 px](https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Zborov11Slovakia47.JPG/960px-Zborov11Slovakia47.JPG) | commons.wikimedia.org |
 | A90 | image | 1937 | [Proposed extension to the parish church](https://www.pamiatky.sk/fileadmin/documents/ARCHIV/Monument-1-2014.pdf#page=13) | Archív PÚ SR · Monument revue 1/2014, PDF p. 13 |
 
 ## St Anne

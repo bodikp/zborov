@@ -15,6 +15,7 @@ export function registerLandmarks(){
     const links=Array.from(source.matchAll(/\]\((https:\/\/[^)]+)\)/g),m=>m[1]);
     if(!views[id]||!links.length)throw Error('Missing view or source for '+id);
     const photo=links.find(url=>url.startsWith('https://www.zborov.sk/evt_image.php?')||
+        url.startsWith('https://upload.wikimedia.org/wikipedia/commons/thumb/')||
         url.startsWith('https://www.staremapy.sk/images/')||url.startsWith('https://www.pamiatkynaslovensku.sk/img.php?'))??null;
     records.push({id,site,date,credit,source:links[0],photo,...views[id]});
     delete views[id];

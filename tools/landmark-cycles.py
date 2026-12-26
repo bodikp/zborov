@@ -1,0 +1,183 @@
+"""Render a parish study job. Use the same world coordinates, lens and roll as Photo Lab."""
+import json, os, sys
+from pathlib import Path
+from math import cos, sin
+import bpy, _cycles
+import numpy as np
+
+root = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(root / 'packages/renderer'))
+from cycles_common import setup, orient, world, use_view, denoise, output_guides
+
+out = Path(sys.argv[sys.argv.index('--') + 1])
+job = json.loads((out / 'study.json').read_text())
+bpy.ops.wm.read_factory_settings(use_empty=True)
+scene = bpy.context.scene
+setup(scene, 0)
+scene.cycles.samples = int(os.getenv('SAMPLES', '32'))
+scene.cycles.max_bounces = 6
+scene.cycles.diffuse_bounces = 4
+scene.cycles.sample_clamp_indirect = 6
+scene.cycles.seed = 118
+scene.cycles.use_denoising = bool(getattr(_cycles, 'with_openimagedenoise', False))
+external = not scene.cycles.use_denoising and os.getenv('OIDN_LIBRARY')
+scene.render.resolution_x = int(os.getenv('WIDTH', '960'))
+scene.render.image_settings.file_format = 'PNG'
+scene.render.use_persistent_data = True
+neutral = os.getenv('NEUTRAL') == '1'
+passes = os.getenv('PASSES') == '1'
+layer = scene.view_layers[0]
+if passes:
+    for name in ('normal', 'z', 'diffuse_direct', 'diffuse_indirect', 'diffuse_color', 'glossy_direct'):
+        setattr(layer, 'use_pass_' + name, True)
+    layer.aovs.add().name = 'Roughness'
+
+
+def add(name, data):
+    obj = bpy.data.objects.new(name, data)
+    scene.collection.objects.link(obj)
+    return obj
+
+
+def shader(part):
+    key = part['key']
+    mat = bpy.data.materials.new(key)
+    mat.use_nodes = True
+    tree = mat.node_tree
+    node, link = tree.nodes.new, tree.links.new
+    bs = tree.nodes.get('Principled BSDF')
+    bs.inputs['Metallic'].default_value = part['metal']
+    bs.inputs['Roughness'].default_value = part['rough']
+    tint = node('ShaderNodeVertexColor')
+    tint.layer_name = 'Tint'
+    color = tint.outputs[0]
+
+    def tex(field):
+        t = node('ShaderNodeTexImage')
+        t.image = bpy.data.images.load(str(out / part[field]), check_existing=True)
+        if field != 'map':
+            t.image.colorspace_settings.name = 'Non-Color'
+        return t.outputs[0]
+
+    if part.get('map'):
+        blend = node('ShaderNodeMixRGB')
+        blend.blend_type = 'MULTIPLY'
+        blend.inputs[0].default_value = 1
+        link(color, blend.inputs[1])
+        link(tex('map'), blend.inputs[2])
+        color = blend.outputs[0]
+    if key == 'marble':
+        # Match the live floor joint spacing in world metres.
+        uv = node('ShaderNodeVectorRotate')
+        uv.rotation_type = 'Z_AXIS'
+        uv.inputs['Angle'].default_value = -.479
+        link(node('ShaderNodeNewGeometry').outputs['Position'], uv.inputs['Vector'])
+        tile = node('ShaderNodeTexBrick')
+        tile.offset = 0
+        tile.inputs['Scale'].default_value = 1
+        tile.inputs['Brick Width'].default_value = 1/2.1
+        tile.inputs['Row Height'].default_value = 1/2.1
+        tile.inputs['Mortar Size'].default_value = .006
+        tile.inputs['Mortar Smooth'].default_value = .8
+        for socket, value in [('Color1', .89), ('Color2', 1), ('Mortar', .44)]:
+            tile.inputs[socket].default_value = (value, value, value, 1)
+        link(uv.outputs[0], tile.inputs[0])
+        blend = node('ShaderNodeMixRGB')
+        blend.blend_type = 'MULTIPLY'
+        blend.inputs[0].default_value = 1
+        link(color, blend.inputs[1])
+        link(tile.outputs[0], blend.inputs[2])
+        color = blend.outputs[0]
+    if part.get('normal'):
+        normal = node('ShaderNodeNormalMap')
+        normal.inputs['Strength'].default_value = part['bump']
+        link(tex('normal'), normal.inputs['Color'])
+        link(normal.outputs[0], bs.inputs['Normal'])
+    if part.get('orm'):
+        split = node('ShaderNodeSeparateXYZ')
+        link(tex('orm'), split.inputs[0])
+        rough = node('ShaderNodeMath')
+        rough.operation = 'MULTIPLY'
+        rough.inputs[0].default_value = part['rough']
+        link(split.outputs[1], rough.inputs[1])
+        link(rough.outputs[0], bs.inputs['Roughness'])
+    if passes:
+        aov = node('ShaderNodeOutputAOV')
+        aov.aov_name = 'Roughness'
+        value = bs.inputs['Roughness']
+        if value.is_linked:
+            link(value.links[0].from_socket, aov.inputs['Color'])
+        else:
+            aov.inputs['Color'].default_value = (value.default_value,) * 3 + (1,)
+    link(color, bs.inputs['Base Color'])
+    if key == 'lumen':
+        link(color, bs.inputs['Emission Color'])
+        bs.inputs['Emission Strength'].default_value = 8
+    elif key == 'glass':
+        bs.inputs['Roughness'].default_value = .12
+    return mat
+
+
+movable = []
+for part in job['meshes']:
+    key = part['key']
+    p = orient(np.array(part['position']).reshape(-1, 3))
+    ids = np.array(part['triangles']).reshape(-1, 3)
+    mesh = bpy.data.meshes.new(key)
+    mesh.from_pydata(p.tolist(), [], ids.tolist())
+    mesh.update()
+    rgba = np.ones((len(p), 4), dtype='f')
+    rgba[:, :3] = np.array(part['tint']).reshape(-1, 3)
+    mesh.color_attributes.new(name='Tint', type='FLOAT_COLOR', domain='POINT').data.foreach_set('color', rgba.ravel())
+    uv = np.array(part['uv'], dtype='f').reshape(-1, 2)
+    mesh.uv_layers.new().data.foreach_set('uv', uv[ids].ravel())
+    mesh.materials.append(shader(part))
+    obj = add(key, mesh)
+    movable.append((obj, part['role']))
+
+cam = add('Registered camera', bpy.data.cameras.new('Parish'))
+scene.camera = cam
+scene.world = bpy.data.worlds.new('Sky')
+scene.world.use_nodes = True
+tree = scene.world.node_tree
+bg = tree.nodes.get('Background')
+if neutral:
+    bg.inputs[0].default_value = (.85, .91, 1, 1)
+    bg.inputs[1].default_value = 1.35
+else:
+    sky = tree.nodes.new('ShaderNodeTexEnvironment')
+    sky.image = bpy.data.images.load(str(out / 'sky.png'))
+    tree.links.new(sky.outputs[0], bg.inputs[0])
+    bg.inputs[1].default_value = 1.24
+ground = bpy.data.meshes.new('Parish grade')
+ground.from_pydata(orient(np.array(job['grade']['points'])).tolist(), [],
+                   np.array(job['grade']['indices']).reshape(-1, 3).tolist())
+ground.update()
+add('Ground', ground)
+grass = bpy.data.materials.new('Ground bounce')
+grass.diffuse_color = (.13, .162, .076, 1)
+ground.materials.append(grass)
+sun = add('Sun', bpy.data.lights.new('Day', 'SUN'))
+a = job['rotation']
+direction = world((22*cos(a)+42*sin(a), 40, 42*cos(a)-22*sin(a)))
+sun.rotation_euler = (-direction).to_track_quat('-Z', 'Y').to_euler()
+sun.data.energy = 0 if neutral else 5.32
+sun.data.angle = .021
+sun.data.color = (1, .961, .904)
+for view in job['views']:
+    name, camera = view['id'], view['camera']
+    use_view(cam, camera, camera['aspect'])
+    for obj, role in movable:
+        obj.hide_render = not view[role]
+    scene.render.resolution_y = round(scene.render.resolution_x / camera['aspect'])
+    scene.view_settings.exposure = 1.92 if view['interior'] else .37
+    scene.render.filepath = str(out / (name + '.png'))
+    if external:
+        output_guides(scene, name, out)
+    bpy.ops.render.render(write_still=True)
+    if passes:
+        scene.render.image_settings.file_format = 'OPEN_EXR_MULTILAYER'
+        bpy.data.images['Render Result'].save_render(str(out / (name + '.exr')), scene=scene)
+        scene.render.image_settings.file_format = 'PNG'
+    if external:
+        denoise(scene, name, out)

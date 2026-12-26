@@ -27,8 +27,9 @@ function bindLight(mesh,texture,room,index){
         // Keep directional highlights live. Light transport is diffuse only.
         // Hard sunlight in M02–03 leaves the return in cool skylight.
         // Keep this ratio in lighting so a turn or a different sky can change it.
-        vec3 outdoor=vec3(.052)+daylight*${['.54','.97','vec3(.126,.153,.191)','.68'][index]};
+        vec3 outdoor=vec3(.052)+daylight*${['.54','.97','vec3(.087,.117,.169)','.68'][index]};
         vec3 hall=${index===1?'vec3(.148,.115,.081)+daylight*vec3(1.12,.97,.79)':
+          index===2?'vec3(.158,.149,.142)+daylight*vec3(1.16,1.13,1.11)':
           'vec3(.181,.147,.122)+daylight*vec3(1.04,.97,.94)'};
         reflectedLight.indirectDiffuse=material.diffuseColor*mix(outdoor,hall,inHall);
         reflectedLight.directDiffuse*=${index===2?'.86':index===3?'.46':'.27'};
@@ -80,7 +81,8 @@ export function finishes(cpu=false,redraw=()=>{}){
         m.envMapIntensity=.75;
       }else if(key==='metal')m.envMapIntensity=.54;
       else if(key==='tile')m.envMapIntensity=.23;
-      if(['glass','metal','tile'].includes(key))reflective.push(m);
+      else if(key==='gilt')m.envMapIntensity=.55;
+      if(['glass','metal','tile','gilt'].includes(key))reflective.push(m);
       if(key==='lumen'){
         m.emissive.setRGB(.84,.86,.95);
         m.onBeforeCompile=s=>{
@@ -109,6 +111,18 @@ export function finishes(cpu=false,redraw=()=>{}){
       redraw();
     },undefined,()=>console.warn('Live lighting retained for '+id));
   }
+  // The glazed passage doors can move independently of the receiver atlas.
+  function door(group){
+    for(const mesh of group.children){
+      const key=type(mesh),m=mesh.material;
+      if(key==='oak')library.apply(mesh,'joinery');
+      if(key==='glass'||key==='gilt'){
+        if(key==='glass'){m.onBeforeCompile=()=>{};m.roughness=.124}
+        m.envMapIntensity=key==='glass'?.19:.59;
+        reflective.push(m);
+      }
+    }
+  }
   function lighting(index,enabled){
     const page=pages.get(index);
     if(!page)return false;
@@ -123,5 +137,5 @@ export function finishes(cpu=false,redraw=()=>{}){
     library.dispose();
     textures.forEach(t=>t.dispose());
   }
-  return {apply,dispose,library,pages,lighting,room,get sky(){return sky}};
+  return {apply,door,dispose,library,pages,lighting,room,get sky(){return sky}};
 }

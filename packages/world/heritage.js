@@ -40,9 +40,9 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
   if(modern&&i===2){
    // M03 shows local darkening at the tower/nave return. No attribution
    // to a particular leak or species, and no transfer to the 1955 coat.
-   coats[i].marks=[{source:'M03',point:brush.xyz(-4.25,2.45,-3.85),radius:2.2,height:4.1,amount:.94}]
+   coats[i].marks=[{source:'M03',point:brush.xyz(-4.25,2.61,-3.44),radius:2.55,height:5.3,amount:1.48}]
   }
-  if(modern)shell(brush,i,study)
+  if(modern)shell(brush,i,study,isolated)
  }
  const lime=modern?0xf8f0de:0xe1d4b6, band=modern?0xd7c59c:0xcfbc95, dark=0x352c24,iron=0x232e32,lead=0x4e6667,window=0x243237
  function bay(x,y,z,w,h,a=0,arch=false,ped=false,door=false,grille=false){
@@ -370,7 +370,7 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
   D('metal',0xc0cbcf,0,0,28,3.24,.09,11.5,8,PI/8);spire(0,0,39.5,1.44)
  })
  if(!modern)B('wall',cream,0,4.54,-13.73,13.1,10.23,19.5,0,true,.64,[0,1,2,3])
- R('metal',copper,0,9.72,-13.73,14.14,20.55,4,.03,16)
+ previous(()=>R('metal',copper,0,9.72,-13.73,14.14,20.55,4,.03,16))
  if(!modern)B('wall',cream,.1,4.5,-25,10.14,10.05,8.53,0,true,.82,[0,1,2,3])
  R('metal',lead,0,9.4,-25,11,9.6,3,.15,4)
  for(let j of [-1,1])for(let z of [-6.21,-11.37,-16.53,-21.69]){

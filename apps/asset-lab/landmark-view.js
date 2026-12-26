@@ -23,7 +23,7 @@ export function place(camera,index,pose,aspect){
   return view;
 }
 
-export const defaultClosed=r=>r.site!=='margaret'&&(!r.interior||r.id.startsWith('R')&&!['R28','R39'].includes(r.id));
+export const defaultClosed=r=>r.closed??(r.site!=='margaret'&&(!r.interior||r.id.startsWith('R')&&!['R28','R39'].includes(r.id)));
 
 // Export both the survey station and a camera ready for the shared renderer.
 export function cameraRecord(source,row,kind){
@@ -37,6 +37,33 @@ export function cameraRecord(source,row,kind){
       heightAboveSite:y,bearing:+bearing(i,yaw).toFixed(5)}};
 }
 
+// Keep the ground clear of both thresholds. Only the building datums are
+// measured here. The short connecting grade is an interpolation for studies.
+export function parishGrade(){
+  const [[u,v,h],[U,V,H]]=frames.slice(2),[x,z]=at(u,v),[X,Z]=at(U,V);
+  const d=Math.hypot(X-x,Z-z),c=(X-x)/d,s=(Z-z)/d;
+  const points=[],indices=[];
+  for(const [run,y] of [[-220,h],[6.2,h],[d-4.5,H],[220,H]]){
+    const i=points.length;
+    for(const w of [-220,220])points.push([x+run*c-w*s,y-.02,z+run*s+w*c]);
+    if(i)indices.push(i-2,i-1,i,i,i-1,i+1);
+  }
+  return {points,indices};
+}
+function parishPlane(index){
+  const {points,indices}=parishGrade(),[u,v,h]=frames[index],[x,z]=at(u,v);
+  const g=new T.BufferGeometry(),p=[],uv=[];
+  for(const [X,Y,Z] of points){
+    p.push(X-x,z-Z,Y-h+.02);
+    uv.push((X-x)/1.2,(z-Z)/1.2);
+  }
+  g.setAttribute('position',new T.Float32BufferAttribute(p,3));
+  g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+  g.setIndex(indices);
+  g.computeVertexNormals();
+  return g;
+}
+
 export function study(canvas,redraw){
   const context=canvas.getContext('webgl2',{antialias:true,alpha:false,preserveDrawingBuffer:true});
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(40,1,.055,450);
@@ -47,6 +74,7 @@ export function study(canvas,redraw){
   const setting=grounds();
   scene.add(setting.root);
   const panels=groups.map((g,i)=>closedDoors(frames[i],i));
+  materials.door(panels[2]);
   scene.add(...panels);
   const hemi=new T.HemisphereLight(0xf5faff,0xd3d1c5,2.4);
   const sun=new T.DirectionalLight(0xfffbf0,1.55);
@@ -76,6 +104,7 @@ export function study(canvas,redraw){
   const ground=new T.Mesh(new T.PlaneGeometry(290,290),new T.MeshStandardMaterial({
     color:0x64802e,...materials.library.get('turf')
   }));
+  const flat=ground.geometry,grades=[parishPlane(2),parishPlane(3)];
   const uv=ground.geometry.attributes.uv;
   for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*290/1.2,uv.getY(i)*290/1.2);
   ground.rotation.x=-Math.PI/2;
@@ -135,6 +164,7 @@ export function study(canvas,redraw){
     groups.forEach((g,i)=>g.visible=i===index||(parish&&i>=2));
     if(parish)materials.lighting(index===2?3:2,useBake);
     grassSeed.value.set(Math.cos(a+angle),Math.sin(a+angle),index);
+    ground.geometry=parish?grades[index-2]:flat;
     ground.position.set(X,h-.02,Z);
     sun.target.position.set(X,h+10,Z);
     sun.position.set(index===2?22:index===3?25:-26,40,index===2?42:16).applyAxisAngle(new T.Vector3(0,1,0),a+angle).add(sun.target.position);
@@ -143,7 +173,7 @@ export function study(canvas,redraw){
     scene.backgroundIntensity=1.1;
     const baked=materials.lighting(index,useBake);
     materials.room.value=inside?1:0;
-    sun.intensity=inside?0:baked?[.66,.66,4.38,1.32][index]:1.28;
+    sun.intensity=inside?0:baked?[.66,.66,4.53,1.32][index]:1.28;
     sun.castShadow=!inside;
     lights.forEach((set,i)=>set.forEach(light=>light.visible=inside&&i===index&&!baked));
     lamp.intensity=inside&&!baked?2.6:0;

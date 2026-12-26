@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {PerspectiveCamera,Vector3} from 'three';
 import {registerLandmarks,neighbourhood} from '../tools/landmark-register.mjs';
-import {place,cameraRecord} from '../apps/asset-lab/landmark-view.js';
+import {place,cameraRecord,parishGrade} from '../apps/asset-lab/landmark-view.js';
 import {siteIndex,bearing,clamp,gridPoint,localPoint,project,refine,residuals} from '../apps/asset-lab/landmark-camera.js';
 import {at,grid} from '../packages/world/atlas.js';
 import {frames} from '../packages/world/heritage.js';
@@ -18,10 +18,10 @@ test('the register covers all four catalogues, including items without a defensi
   assert.equal(records.filter(r=>r.photo&&['sophia','manor'].includes(r.site)).length,96);
   for(const [site,index] of [['margaret',2],['chapel',3]]){
     assert.equal(siteIndex(site),index);
-    assert.equal(records.filter(r=>r.site===site&&r.photo&&r.points?.length>=6).length,3);
+    assert.equal(records.filter(r=>r.site===site&&!r.interior&&r.photo&&r.points?.length>=6).length,3);
   }
   assert.throws(()=>siteIndex('unknown'));
-  assert.ok(records.filter(r=>r.points).length>=36);
+  assert.ok(records.filter(r=>r.points).length>=38);
   for(const r of records){
     assert.ok(r.title && r.date && r.credit && r.aspect>0,r.id);
     assert.equal(new URL(r.source).protocol,'https:');
@@ -63,7 +63,7 @@ test('map stations, bearings and registered pixels agree with the shared Three.j
 });
 
 test('landmark corners stay aligned, and local fitting improves a displaced camera',()=>{
-  for(const [id,max] of Object.entries({R38:.011,R36:.026,S21:.016,S22:.018,R50:.019,M01:.024,M02:.013,M03:.014,'LM-158':.014,'LM-159':.020,'LM-ANNE-08':.015})){
+  for(const [id,max] of Object.entries({R38:.011,R36:.026,S21:.016,S22:.018,R50:.019,M01:.024,M02:.013,M03:.014,'LM-153':.009,'LM-155':.010,'LM-158':.014,'LM-159':.020,'LM-ANNE-08':.015})){
     const r=records.find(r=>r.id===id);
     assert.ok(mean(r)<max,id);
     const shifted=structuredClone(r);
@@ -78,7 +78,7 @@ test('landmark corners stay aligned, and local fitting improves a displaced came
 
 test('camera downloads preserve angle, survey coordinates, door state and measurements',()=>{
   const cameras=records.filter(r=>r.pose);
-  assert.ok(cameras.length>=72);
+  assert.ok(cameras.length>=75);
   for(const r of cameras){
     const {id,pose,aspect,points=[],width=1000}=r;
     const row={id,pose,aspect,width,points};
@@ -92,10 +92,32 @@ test('camera downloads preserve angle, survey coordinates, door state and measur
     assert.equal(station.heightAboveSite,pose[1]);
     assert.deepEqual([camera.fov,camera.shift,camera.roll],pose.slice(5));
     assert.deepEqual(view.points,points);
-    if(r.site==='margaret')assert.equal(view.closed,false,id);
+    if(r.site==='margaret')assert.equal(view.closed,id==='LM-155',id);
     if(r.site==='chapel')assert.equal(view.closed,true,id);
     assert.equal(cameraRecord(r,{...row,closed:!view.closed},'User').closed,!view.closed);
     if(points.length)assert.ok(mean(r)<.055,id);
   }
   for(let n=46;n<=59;n++)assert.ok(cameras.find(r=>r.id==='R'+n).points.length>=6);
+});
+
+test('the 2011 interior photographs keep two fitted poses and one supporting estimate',()=>{
+  for(const [id,n] of [['LM-153',12],['LM-154',0],['LM-155',13]]){
+    const r=records.find(r=>r.id===id);
+    assert.ok(r.interior&&r.site==='margaret'&&r.pose,id);
+    assert.match(r.date,/2011/);
+    assert.equal(new URL(r.photo).hostname,'upload.wikimedia.org');
+    assert.equal(r.points?.length??0,n);
+    assert.equal(r.flash,undefined);
+  }
+});
+
+test('shared parish grade meets the two distinct surveyed thresholds',()=>{
+  const {points,indices}=parishGrade();
+  assert.equal(indices.length,18);
+  for(const [n,i] of [[2,2],[3,4]]){
+    const [u,v,h]=frames[n],[x,z]=at(u,v);
+    for(const point of [points[i],points[i+1]])near(point[1],h-.02);
+    const centre=points[i].map((p,j)=>(p+points[i+1][j])/2);
+    assert.ok(Math.hypot(centre[0]-x,centre[2]-z)<7);
+  }
 });

@@ -60,8 +60,13 @@ def bake(job):
         lamp(0, 2.12, 8.14, 72, .91, (.71, .79, 1))
 
     elif job['id'] == 'margaret':
-        for z in (-9.5, -15):
-            lamp(0, 5.4, z, 150, .85, (1, .73, .43))
+        # Indirect daylight from the aisles and high sanctuary openings.
+        # The chandelier in LM-154 is unlit. Camera flash stays out of the bake.
+        for side in (-1, 1):
+            lamp(2.17*side, 5.97, -25.51, 132, 1.17, (.76, .88, 1))
+        lamp(-4.05, 4.48, -17.6, 248, 1.11, (.94, .96, 1))
+        lamp(4.12, 3.32, -9.2, 425, .74, (1, .79, .48))
+        lamp(.6, 3.82, -12.2, 96, 1.09, (1, .87, .71))
     elif job['id'] == 'chapel':
         for side in (-1, 1):
             lamp(2.78*side, 3.23, 0, 21, .44, (.79, .89, 1))
