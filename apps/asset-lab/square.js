@@ -46,7 +46,9 @@ function sources(ids){
 function current(){
   if(!front)return {...shots[key],refs:shots[key].refs.map(ref=>'KE-'+ref),note:notes[key]};
   const {refs}=front;
-  return {...live.frontage(front),refs,title:address(front),refs,note:summary(front)+' · '+(refs.length?'Compare the openings with the linked views.':'The appearance is an estimate without an assigned photograph.')};
+  const note=front.id==='ke-40'?'The photograph shows the neighbouring row. The bay count here is estimated.':
+    refs.length?'Compare the openings with the linked views.':'The appearance is an estimate without an assigned photograph.';
+  return {...live.frontage(front),refs,title:address(front),note:summary(front)+' · '+note};
 }
 function caption(){
   const view=current();

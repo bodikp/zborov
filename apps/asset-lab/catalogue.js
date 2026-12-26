@@ -43,7 +43,8 @@ const links = [
   ['scenes','Duklianska · 26–30','Seven cameras · Live 3D & Cycles','g8.html','street',streets,'G8',2026],
   ['scenes','SNP · Fictional walk','20 plots · Gate to kitchen','g7.html#walk/0','yard',streets,'G6 G7'],
 ].map(([category,title,detail,href,symbol,group,aliases,year,camera,locationId]) =>
-  ({category,title,detail,href,symbol,group,aliases,year,locationId,photos:!!camera||group==='References'||href==='g8.html',
+  ({category,title,detail,href,symbol,group,aliases,year,locationId,photos:!!camera||group==='References'||href==='g8.html'||href.startsWith('square.html'),
+    cycles:href.startsWith('square.html#')&&category!=='materials',
     key:href==='g7.html#map'?'G7':href==='g8.html'?'G8':href==='production.html#duklianska'?'G13':undefined}));
 
 function heading(parent, text) {
