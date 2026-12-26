@@ -261,7 +261,7 @@ export const photos = {
   },
 };
 
-const licensePaths = {
+export const licensePaths = {
   'CC BY-SA 4.0': 'licenses/by-sa/4.0/',
   'CC BY-SA 3.0': 'licenses/by-sa/3.0/',
   'CC BY-SA 3.0 RS': 'licenses/by-sa/3.0/rs/',

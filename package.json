@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node tools/build-lab.mjs",
+    "discover": "node tools/build-discovery.mjs",
     "test": "node --test",
     "serve": "node tools/serve.mjs",
     "assets": "node tools/export-trees.mjs",

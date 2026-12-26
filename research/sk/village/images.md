@@ -219,3 +219,28 @@ Ak sú k dispozícii dva odkazy, názov otvorí stránku zdroja a **Snímka** sa
 | --- | --- | --- | --- | --- |
 | F01 | snímka | Obálka novodobej knihy | [100 rokov zborovského futbalu](https://www.zborov.sk/zivot-v-obci/aktuality-1/knizna-publikacia-100-rokov-zborovskeho-futbalu-586sk.html) · [Snímka](https://www.zborov.sk/evt_image.php?img=6896&v=1747943717) | Obec Zborov |
 | H01 | snímka | Súčasný záber na porovnanie | [Hrad Makovica zo vzduchu](https://www.zborov.sk/o-zborove/pamiatky-a-pamatihodnosti/zborovsky-hrad/historia-zborovskeho-hradu-814sk.html) · [Snímka](https://www.zborov.sk/evt_image.php?img=8984&v=1779694562) | Obec Zborov |
+
+## Ulice a povrchy
+
+| ID | Typ | Dátum | Zdroj | Autorstvo a poznámky |
+| --- | --- | --- | --- | --- |
+| ZS-01 | snímka | 2024-08-29 | [Traktor s ošúchaným náterom, šikmý pohľad](https://commons.wikimedia.org/wiki/File:Tractor_in_Zborov%2C_Bardejov_District%2C_Slovakia%2C_2024%2C_01.jpg) | Chris Olszewski · Wikimedia Commons · CC BY-SA 4.0 |
+| ZS-02 | snímka | 2024-08-29 | [Ten istý traktor zboku](https://commons.wikimedia.org/wiki/File:Tractor_in_Zborov%2C_Bardejov_District%2C_Slovakia%2C_2024%2C_02.jpg) | Chris Olszewski · Wikimedia Commons · CC BY-SA 4.0 |
+| ZS-03 | snímka | 2025-08-26 | [Rady okien, prístrešok a štrková plocha](https://commons.wikimedia.org/wiki/File:Zborov_%28HB1%29.jpg) | Henryk Bielamowicz · Wikimedia Commons · CC BY-SA 4.0 |
+| ZS-04 | snímka | 2025-08-26 | [Žltá fasáda pri záhone](https://commons.wikimedia.org/wiki/File:Zborov_%28HB2%29.jpg) | Henryk Bielamowicz · Wikimedia Commons · CC BY-SA 4.0 |
+| ZS-05 | snímka | 2025-08-26 | [Pomník a dlažba pod stromami](https://commons.wikimedia.org/wiki/File:Zborov_%28HB3%29.jpg) | Henryk Bielamowicz · Wikimedia Commons · CC BY-SA 4.0 |
+| ZS-06 | snímka | 2012-03-17 | [Polia a obec z hradu](https://commons.wikimedia.org/wiki/File:Zborov-Poh%C4%BEadzHradu.jpg) | Pistal · Wikimedia Commons · CC BY-SA 4.0 |
+| ZS-07 | snímka | 2008-07-31 | [Premostenie pod poľami](https://commons.wikimedia.org/wiki/File:Zborov1.jpg) | Peko · Wikimedia Commons · CC BY-SA 3.0 |
+| ZS-08 | snímka | Bez dátumu | [Most a stred obce](https://commons.wikimedia.org/wiki/File:Zborov2.jpg) | Peko · Wikimedia Commons · CC BY-SA 3.0 |
+| ZS-09 | snímka | 2011-08-05 | [Rad domov v zákrute](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia22.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |
+| ZS-10 | snímka | 2011-08-05 | [Trávnaté nárožie s hydrantom](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia23.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |
+| ZS-11 | snímka | 2011-08-05 | [Oblúkový otvor a dláždený okraj](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia24.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |
+| ZS-12 | snímka | 2011-08-05 | [Prístrešok a križovatka](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia25.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |
+| ZS-13 | snímka | 2011-08-05 | [Štrkový nános pod haťou](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia26.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |
+| ZS-14 | snímka | 2011-08-05 | [Štítová stena v zákrute](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia27.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |
+| ZS-15 | snímka | 2011-08-05 | [Strechy za náhrobkami](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia28.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |
+| ZS-16 | snímka | 2011-08-05 | [Okraj obce pod poľami](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia29.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |
+| ZS-17 | snímka | 2011-08-05 | [Pomník a nízky plot](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia30.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |
+| ZS-18 | snímka | 2011-08-05 | [Informačná tabuľa, detail](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia31.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |
+| ZS-19 | snímka | 2011-08-05 | [Informačné tabule nad múrom](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia33.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |
+| ZS-20 | snímka | 2011-08-05 | [Smerové stĺpiky pred obcou](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia34.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |

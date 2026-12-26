@@ -219,3 +219,28 @@ For the 1912 Fortepan photograph and how R13 and R14 constrain the 1955 view, se
 | --- | --- | --- | --- | --- |
 | F01 | image | Modern book cover | [100 rokov zborovského futbalu](https://www.zborov.sk/zivot-v-obci/aktuality-1/knizna-publikacia-100-rokov-zborovskeho-futbalu-586sk.html) · [Image](https://www.zborov.sk/evt_image.php?img=6896&v=1747943717) | Obec Zborov |
 | H01 | image | Modern reference | [Makovica castle from the air](https://www.zborov.sk/o-zborove/pamiatky-a-pamatihodnosti/zborovsky-hrad/historia-zborovskeho-hradu-814sk.html) · [Image](https://www.zborov.sk/evt_image.php?img=8984&v=1779694562) | Obec Zborov |
+
+## Streets and surfaces
+
+| ID | Type | Date | Source | Credit and notes |
+| --- | --- | --- | --- | --- |
+| ZS-01 | image | 2024-08-29 | [Tractor with worn paint, three-quarter view](https://commons.wikimedia.org/wiki/File:Tractor_in_Zborov%2C_Bardejov_District%2C_Slovakia%2C_2024%2C_01.jpg) | Chris Olszewski · Wikimedia Commons · CC BY-SA 4.0 |
+| ZS-02 | image | 2024-08-29 | [The same tractor in profile](https://commons.wikimedia.org/wiki/File:Tractor_in_Zborov%2C_Bardejov_District%2C_Slovakia%2C_2024%2C_02.jpg) | Chris Olszewski · Wikimedia Commons · CC BY-SA 4.0 |
+| ZS-03 | image | 2025-08-26 | [Window rows, canopy and gravel forecourt](https://commons.wikimedia.org/wiki/File:Zborov_%28HB1%29.jpg) | Henryk Bielamowicz · Wikimedia Commons · CC BY-SA 4.0 |
+| ZS-04 | image | 2025-08-26 | [Yellow façade beside a flower bed](https://commons.wikimedia.org/wiki/File:Zborov_%28HB2%29.jpg) | Henryk Bielamowicz · Wikimedia Commons · CC BY-SA 4.0 |
+| ZS-05 | image | 2025-08-26 | [Memorial and paving under trees](https://commons.wikimedia.org/wiki/File:Zborov_%28HB3%29.jpg) | Henryk Bielamowicz · Wikimedia Commons · CC BY-SA 4.0 |
+| ZS-06 | image | 2012-03-17 | [Fields and settlement from the castle](https://commons.wikimedia.org/wiki/File:Zborov-Poh%C4%BEadzHradu.jpg) | Pistal · Wikimedia Commons · CC BY-SA 4.0 |
+| ZS-07 | image | 2008-07-31 | [Crossing below the fields](https://commons.wikimedia.org/wiki/File:Zborov1.jpg) | Peko · Wikimedia Commons · CC BY-SA 3.0 |
+| ZS-08 | image | Undated | [Bridge and village centre](https://commons.wikimedia.org/wiki/File:Zborov2.jpg) | Peko · Wikimedia Commons · CC BY-SA 3.0 |
+| ZS-09 | image | 2011-08-05 | [Bend with a row of houses](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia22.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |
+| ZS-10 | image | 2011-08-05 | [Grassy corner and hydrant](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia23.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |
+| ZS-11 | image | 2011-08-05 | [Arched opening and paved edge](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia24.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |
+| ZS-12 | image | 2011-08-05 | [Shelter and junction](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia25.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |
+| ZS-13 | image | 2011-08-05 | [Gravel bar below a weir](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia26.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |
+| ZS-14 | image | 2011-08-05 | [Gable wall at the bend](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia27.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |
+| ZS-15 | image | 2011-08-05 | [Roofs seen over cemetery monuments](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia28.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |
+| ZS-16 | image | 2011-08-05 | [Edge of the village below fields](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia29.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |
+| ZS-17 | image | 2011-08-05 | [Memorial and low fence](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia30.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |
+| ZS-18 | image | 2011-08-05 | [Heritage sign, detail](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia31.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |
+| ZS-19 | image | 2011-08-05 | [Heritage signs above the wall](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia33.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |
+| ZS-20 | image | 2011-08-05 | [Road markers at the village entrance](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia34.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |

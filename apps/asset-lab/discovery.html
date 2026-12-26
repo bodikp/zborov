@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Village survey · Zborov Lab</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="discovery.css">
+</head>
+<body>
+  <header><div class="wrap mast">
+    <a class="brand" href="./"><img src="mark.svg" width="33" height="33" alt="">Zborov Lab</a>
+    <a href="./#houses">House library</a><a href="houses.html">Regional houses ↗</a>
+  </div></header>
+  <main class="wrap">
+    <div class="title">
+      <div><div class="eyebrow">Field notes &nbsp; / &nbsp; Zborov, Slovakia</div>
+      <h1>Village survey <em>2026</em></h1></div>
+      <details class="download"><summary>Download data ↓</summary>
+        <div>
+          <a href="discovery-views.csv" download>Camera register · CSV</a>
+          <a href="discovery-classes.csv" download>Classes · CSV</a>
+          <a href="discovery-examples.csv" download>Examples · CSV</a>
+          <a href="discovery-streets.csv" download>Street coverage · CSV</a>
+          <a href="discovery-buildings.csv" download>Footprints · CSV</a>
+          <a href="discovery.json" download>Complete survey · JSON</a>
+        </div>
+      </details>
+    </div>
+    <nav aria-label="Survey">
+      <a href="#views">Field views</a><a href="#classes">Classes</a><a href="#examples">Examples</a>
+      <a href="#buildings">Footprints</a><a href="#sources">Sources</a>
+    </nav>
+    <div id="page"><p role="status">Loading the survey…</p></div>
+    <footer>
+      <p>Surveyed 26 December 2026 · Follow the original links to inspect photography and rights. Each image belongs to its credited author. Source links can change.</p>
+      <p>Footprints and roads © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Roof tones and audit derived from Ortofotomozaika SR 2025 © GKÚ Bratislava, NLC · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    </footer>
+  </main>
+  <dialog id="details" aria-label="Survey detail"><form method="dialog"><button aria-label="Close">Close ×</button></form><div id="inside"></div></dialog>
+  <script type="module" src="discovery.js"></script>
+</body>
+</html>

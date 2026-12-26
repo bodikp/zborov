@@ -1,0 +1,15 @@
+// Coverage check, 26 December 2026. An inaccessible catalogue is not a negative observation.
+export const sources = [
+  ['Google Street View','Frontages','24 distinct cameras inspected at the saved headings in May 2026 and August 2024 imagery. Check each camera label against the façade, neighbouring roofs and street geometry. Reference links only.','https://www.google.com/maps/'],
+  ['Panoramax','Street edges','275 frames in the search box, all from czecko on 24 August 2024. The 24 inspected road views face forward. Use for verge, surface, crossing and curb continuity. CC BY-SA 4.0 applies to those photos.','https://api.panoramax.xyz/api/search?bbox=21.28,49.35,21.34,49.388&limit=500'],
+  ['Wikimedia Commons','Local detail','21 selected local images, including repeat subjects, earlier streets, gardens and water. Follow each file page for date, author and licence.','https://commons.wikimedia.org/wiki/Category:Zborov,_Bardejov_District'],
+  ['G7 listing studies','Private-side details','Five previously documented groups. Useful for porches and courtyards. Only the second has a matched street number. Publication dates do not date construction or capture. Link only.','https://github.com/bodikp/zborov/blob/main/docs/g7-photos.md'],
+  ['Slovak Road Administration · MMS','Possible panoramas','The survey vehicle records 5400 × 2700 panoramas and laser scans at road level. Neither local availability nor permission to reuse raw panoramas is established. Verify road segment, date and rights before use.','https://www.cdb.sk/sk/cdb-cestna-databanka/Zber-udajov/mms.alej'],
+  ['Cestná databanka · provision','Access check','The published offer lists statistics, maps and vector data. It does not establish public access to raw survey photographs.','https://www.cdb.sk/sk/poskytovanie-udajov.alej'],
+  ['Freemap Slovakia','Point photographs','29 results within 1.2 km of the centre query. None of the 25 metadata records checked indicated a panorama. Spot checks favour landmarks, signs and crossings. Check individual licences.','https://backend.freemap.sk/gallery/pictures?by=radius&lat=49.366253&lon=21.309299&distance=1.2'],
+  ['Zborov municipal archive','Historical context','Dated streetscapes can constrain an earlier period. Check the actual date and whether the same building survived.','https://www.zborov.sk/zivot-a-dianie/fotogaleria-1/zborovske-historicke-fotky/'],
+  ['Mapillary','Unverified','Image search needs API access. No verified local sequence in this pass. Check for 360° captures and direction before adding any.','https://www.mapillary.com/app/?lat=49.366253&lng=21.309299&z=15'],
+  ['KartaView','Unverified','The bounding-box query returned restricted access. Local coverage remains unknown.','https://kartaview.org/'],
+  ['Mapy.com Panorama','Outside coverage','The provider documents Panorama for Czechia. Zborov is in Slovakia.','https://help.mapy.com/map/panorama/'],
+  ['Apple Look Around','Outside listed coverage','Slovakia was absent from the provider’s Look Around availability list at review.','https://www.apple.com/ios/feature-availability/#maps-look-around']
+];
