@@ -153,3 +153,9 @@ For the Šerédy exhibition photographs see [S23–S33](../village/images.md#ser
 | BEL-05 | gallery | — | [Military cemetery, 21 files](https://commons.wikimedia.org/wiki/Category:Military_cemetery_World_War_II,_Zborov) | Wikimedia Commons |
 | BEL-06 | gallery | — | [Maintenance and entrance](https://www.zborov.sk/zivot-a-dianie/fotogaleria-1/rozne/mladi-ludia-z-nemecka-pomahali-v-zborove-247sk.html) | Obec Zborov |
 | BEL-07 | image | 2017-05-08 | [Service beneath the two roofs](https://www.zborov.sk/evt_image.php?img=6364&v=1746132134) | Obec Zborov · EXIF |
+
+## Košice · St Elisabeth Cathedral
+
+| ID | Type | Date | Source | Credit and notes |
+| --- | --- | --- | --- | --- |
+| LM-KE01 | article | 1877–1896, 1906 | [History of the cathedral](https://domsvalzbety.sk/historia/) | Cathedral parish · events in the Steindl section. The layout and vaults changed. The crypt under the north aisle followed in 1906. |

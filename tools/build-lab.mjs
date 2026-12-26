@@ -14,6 +14,8 @@ const { materialPhotos } = await import('./material-photos.mjs');
 await writeFile('dist/material-photos.js','export default '+JSON.stringify(materialPhotos())+';');
 (await import('./build-discovery.mjs')).buildDiscovery();
 (await import('./build-images.mjs')).buildImages();
+const {kosicePhotos} = await import('../kosice/inventory.mjs');
+await writeFile('dist/kosice-images.json',JSON.stringify(kosicePhotos())+'\n');
 (await import('./study-plates.mjs')).packStudies();
 await copy('packages/renderer/diagnostics.js','renderer/diagnostics.js');
 await copy('packages/renderer/runtime.js','renderer/runtime.js');

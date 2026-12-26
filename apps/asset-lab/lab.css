@@ -14,12 +14,12 @@
 }
 .labHeader .visitor { font-size:13px; font-weight:550; color:var(--green); margin-right:10px; white-space:nowrap }
 .labHeader .visitor:hover, a.labLink:not(.primary):hover { text-decoration:underline; text-underline-offset:3px }
-@media(max-width:1200px) {
+@media(max-width:1340px) {
   .labHeader .brand { width:auto }
   .labHeader .actions span { display:none }
   .labHeader nav :is(a,button) { padding:0 9px }
 }
-@media(max-width:1040px) {
+@media(max-width:1140px) {
   .labHeader { gap:8px; padding:0 12px }
   .labHeader nav svg { display:none }
   .labHeader nav :is(a,button) { font-size:13px; padding:0 7px }
@@ -168,3 +168,6 @@ a.labLink.primary:hover { background:var(--ink) }
 #movement #boost { width:100%; min-height:30px; margin-top:7px; border:1px solid var(--line); font-size:12px }
 #movement #boost[aria-pressed=true] { background:var(--green); color:white }
 #craftSettings .bakedVariant { padding:7px 9px; margin:0 0 8px; background:#e7eee3; color:#23503b; font-weight:600; font-size:12px }
+@media(max-width:350px) {
+  .labHeader nav :is(a,button) { font-size:11px; padding-inline:1px }
+}

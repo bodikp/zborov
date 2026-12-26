@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Photos · Zborov Lab</title>
+  <title>Photos · Asset Lab</title>
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="photo-explorer.css">
   <link rel="stylesheet" href="study-nav.css">
@@ -11,17 +11,21 @@
   <script type="module" src="photo-explorer.js"></script>
 </head>
 <body>
-  <header id="top" class="studyNav" data-section="photos"><a href="./" class="brand"><img src="mark.svg" width="32" height="32" alt="">Zborov Lab</a></header>
+  <header id="top" class="studyNav" data-section="photos"><a href="./" class="brand"><img src="mark.svg" width="32" height="32" alt="">Asset Lab</a></header>
   <main>
+    <nav class="towns" aria-label="Photo inventory">
+      <a id="zborov" href="photos.html">Zborov</a>
+      <a id="kosice" href="photos.html?town=kosice">Košice</a>
+    </nav>
     <div class="intro">
-      <div><div class="eyebrow">Zborov, Slovakia &nbsp; / &nbsp; Research</div>
+      <div><div class="eyebrow" id="place">Zborov, Slovakia &nbsp; / &nbsp; Research</div>
         <h1>Photo inventory</h1>
-        <p>Village streets, historic views, landmarks and regional examples.</p>
+        <p id="summary">Village streets, historic views, landmarks and regional examples.</p>
       </div>
       <div class="actions">
-        <a href="discovery.html#build">2026 build list</a>
-        <a href="discovery.html">Village survey</a>
-        <a class="pill" href="images.json" download="images.json" data-icon="download">Full JSON</a>
+        <a id="buildLink" href="discovery.html#build">2026 build list</a>
+        <a id="surveyLink" href="discovery.html">Village survey</a>
+        <a id="downloadJSON" class="pill" href="images.json" download="images.json" data-icon="download">Full JSON</a>
       </div>
     </div>
     <form id="filters" role="search">
@@ -39,6 +43,7 @@
         <select id="tag" aria-label="Tag"><option value="">All tags</option></select>
         <select id="geo" aria-label="Location"><option value="">Any location</option></select>
       </div>
+      <p hidden id="setNote"></p>
     </form>
     <div class="toolbar">
       <strong role="status" id="count">Loading records…</strong>

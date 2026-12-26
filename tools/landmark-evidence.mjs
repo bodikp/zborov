@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
+import {readKosice} from '../kosice/inventory.mjs';
 import {readPairs} from '../research/find.mjs';
 import {studies} from '../assets/scenes/heritage.js';
 import {registerLandmarks} from './landmark-register.mjs';
@@ -108,10 +109,17 @@ export function checkVersion(text, path, records) {
 
 export function checkEvidence(write = false) {
   const sources = new Map(readPairs().map(({en}) => [en.id, en]));
+  // Keep town image IDs canonical. The bilingual register owns non-image records.
+  for (const {id,date,sourceUrl} of readKosice().rows) {
+    assert(!sources.has(id), 'Repeated research ID ' + id);
+    sources.set(id, {type:'image',date:date || '—',links:[{url:sourceUrl}]});
+  }
   const views = new Map(registerLandmarks().map(v => [v.id, v]));
   const summary = [];
   const index = read('README.md');
-  for (const site of ['sophia', 'manor', 'margaret', 'chapel', 'rakoczi', 'belfry', 'nepomuk']) {
+  const sites = readdirSync(root,{withFileTypes:true}).filter(e=>e.isDirectory()).map(e=>e.name);
+  for (const site of sites.sort()) {
+    assert(index.includes('](' + site + '/evidence.md)'), 'Missing landmark index link for ' + site);
     const path = site + '/evidence.md';
     const original = read(path);
     // A source may have a second local pose against the prewar estate.

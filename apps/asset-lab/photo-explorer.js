@@ -1,11 +1,40 @@
 import {$, icon, fmt} from './ui.js';
 
+const params = new URLSearchParams(location.search);
+const kosice = params.get('town')==='kosice' || location.hash.startsWith('#KE-');
+const inventory = kosice ? 'kosice-images.json' : 'images.json';
+const viewSets = new Map();
+const membership = new Map();
+$(kosice?'kosice':'zborov').setAttribute('aria-current','page');
+if (kosice) {
+  if (!params.has('town')) {
+    params.set('town','kosice');
+    history.replaceState(null,'','?'+params+location.hash);
+  }
+  document.title='Košice photos · Asset Lab';
+  $('place').textContent='Košice, Slovakia   /   Staré Mesto';
+  $('summary').textContent='Historic views, street fronts and interiors. Thumbnail checks establish the subject only.';
+  $('buildLink').href='places.html#kosice';
+  $('buildLink').textContent='Town studies';
+  $('surveyLink').href='photos.html?town=kosice&subject=cathedral';
+  $('surveyLink').textContent='Cathedral interiors';
+  $('downloadJSON').href=inventory;
+  $('downloadJSON').download=inventory;
+  $('period').replaceChildren(new Option('All view sets',''));
+  $('period').setAttribute('aria-label','View set');
+  $('use').replaceChildren(new Option('All review stages',''));
+  $('use').setAttribute('aria-label','Review stage');
+  $('era').replaceChildren(new Option('All date groups',''));
+  $('era').setAttribute('aria-label','Date group');
+  $('collection').replaceChildren(new Option('All subjects',''));
+  $('collection').setAttribute('aria-label','Subject');
+}
 const names = {
   village:'Village', landmarks:'Landmarks', castle:'Castle', interiors:'Interiors & museums',
   materials:'Materials', trees:'Tree references', municipal:'Municipal albums',
   freemap:'Freemap', panoramax:'Panoramax', streetview:'Street View'
 };
-const featured = [
+const featured = kosice ? ['KE-WM-43591043','KE-FM-335233','KE-WM-198255029','KE-WM-48773863'] : [
   'FM-399821','PX-06','ZS-08','RK-01','FM-399822','ZS-14','PX-09','FM-25726',
   'WM-201170909','com01','FM-399829','ZS-09','FM-38715','PX-07','LM-MARG-04',
   'FM-193241','ZS-07','BK-002','FM-458146','TREE-oak-tree','ML-PAVERS','FM-399835'
@@ -32,7 +61,7 @@ function era(date='') {
 const surveyUse = {
   Form:'House form', Detail:'Street or building detail', Setting:'Landscape and setting',
   History:'Historical reference', Comparison:'Comparison only', Context:'Screened · other subjects',
-  Index:'Gallery index', Unavailable:'Source unavailable', Excluded:'Outside this study', Pending:'Awaiting review'
+  Index:'Gallery index', Unavailable:'Source unavailable', Excluded:'Outside this study', Pending:'Awaiting review', Thumbnail:'Thumbnail checked'
 };
 const periodName = y=>({1910:'1910s',1955:'1950s',2026:'Modern · 2026'})[y];
 const tagsFor = r=>[...new Set([...(r.tags || []), ...(r.review.tags || [])])];
@@ -42,6 +71,12 @@ const filters = {
   source:r=>r.source, era:r=>era(r.date), license:r=>r.license || 'Unverified',
   tag:tagsFor, geo:r=>r.location ? 'With coordinates' : 'Without coordinates'
 };
+if (kosice) {
+  filters.period=r=>membership.get(r.id) || [];
+  filters.collection=r=>r.tags.includes('interior') ?
+    (r.tags.includes('cathedral')?'Cathedral interior':'Other interiors') : 'Other records';
+  filters.era=r=>r.tags.find(t=>['2000+','historical','publication context','unresolved'].includes(t));
+}
 function node(tag, text, parent, cls) {
   const el = document.createElement(tag);
   if (text) el.textContent = text;
@@ -102,17 +137,26 @@ function append() {
   $('more').textContent = 'Show more · ' + fmt(results.length-shown) + ' remaining';
 }
 function search() {
-  const terms = normalize($('query').value).trim().split(/\s+/).filter(Boolean);
+  const query = $('query').value.trim();
+  const exact = byId.get(query) || byId.get(query.toUpperCase());
+  const terms = normalize(query).split(/\s+/).filter(Boolean);
   const active = Object.entries(filters).filter(([key]) => {
     const selected = Boolean($(key).value);
     $(key).classList.toggle('active',selected);
     return selected;
   });
   results = rows.filter(r => (!$('preview').checked || canShow(r)) &&
-    terms.every(term=>r.searchText.includes(term)) &&
+    (exact ? r===exact : terms.every(term=>r.searchText.includes(term))) &&
     active.every(([key,get])=>[get(r)].flat().includes($(key).value)));
   $('count').textContent = results.length ?
     fmt(results.length)+' of '+fmt(rows.length)+' records' : 'No matches. Try fewer filters or reset.';
+  const set = $('period').value;
+  if (kosice) {
+    const study = viewSets.get(set);
+    if (study) results.sort((a,b)=>study.ids.indexOf(a.id)-study.ids.indexOf(b.id));
+    $('setNote').textContent=study?.note || '';
+    $('setNote').hidden=!set;
+  }
   $('gallery').replaceChildren();
   shown = 0;
   append();
@@ -136,7 +180,8 @@ function openRecord(r) {
     return node('dd',value,$('metadata'));
   };
   field('Date',r.date || 'Undated');
-  field('Survey use',filters.use(r));
+  field(kosice?'Review stage':'Survey use',filters.use(r));
+  if (kosice && filters.period(r).length) field('View sets',filters.period(r).join(' / '));
   if (r.review.periods.length) field('Model reference',filters.period(r).join(' · '));
   if (r.review.group) field('View group',r.review.group);
   if (r.review.note && r.review.note!==r.notes) field('Observation',r.review.note);
@@ -182,7 +227,14 @@ function fromHash() {
   openRecord(item);
 }
 function init(data) {
-  rows = data.sort((a,b)=>rank(a)-rank(b));
+  for (const set of data.sets || []) {
+    viewSets.set(set.name,set);
+    for (const id of set.ids) {
+      if (!membership.has(id)) membership.set(id,[]);
+      membership.get(id).push(set.name);
+    }
+  }
+  rows = (kosice?data.rows:data).sort((a,b)=>rank(a)-rank(b));
   for (const r of rows) {
     for (const id of [r.id,...r.aliases || []]) byId.set(id,r);
     r.searchText=normalize([r.id,r.title,r.credit,r.source,r.notes,r.date,r.license,filters.collection(r),
@@ -192,7 +244,12 @@ function init(data) {
     for (const value of [...new Set(rows.flatMap(get))].sort((a,b)=>a.localeCompare(b,'en')))
       $(key).add(new Option(value,value));
   }
-  const use = new URLSearchParams(location.search).get('use');
+  if (kosice) {
+    if (params.get('subject')==='cathedral') $('collection').value='Cathedral interior';
+    if (viewSets.has(params.get('set'))) $('period').value=params.get('set');
+    if (params.has('tag')) $('tag').value=params.get('tag');
+  }
+  const use = params.get('use');
   if (Object.hasOwn(surveyUse,use)) $('use').value=surveyUse[use];
   $('filters').onsubmit = e=>e.preventDefault();
   $('filters').oninput = search;
@@ -220,7 +277,7 @@ function init(data) {
   search();
   fromHash();
 }
-fetch('images.json').then(response=>{
+fetch(inventory).then(response=>{
   if (!response.ok) throw Error('Inventory returned '+response.status);
   return response.json();
 }).then(init).catch(error=>{

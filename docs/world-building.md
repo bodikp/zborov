@@ -1,10 +1,47 @@
-# How we build Zborov
+# How we build Zborov and Košice
 
 **Describe a place once. Let shared templates fill the gaps. Keep the evidence for every exception.** An improvement to a window, a roof or a tree should reach every compatible instance on the next build, whether you visit it in the Lab or walk past it in the village.
 
 This is the shared guide for contributors and agents. Keep the working procedure here. Keep observations, individual decisions and measurements in the records linked below.
 
-[House example](#start-with-a-house) · [Where a change belongs](#decide-where-a-change-belongs) · [G14–G25](#roadmap) · [Existing provenance](#existing-provenance) · [How to contribute](#how-to-contribute) · [Release](#shared-releases)
+[Shared library and towns](#one-library-one-lab-several-towns) · [Evidence](#filing-evidence-beyond-photographs) · [Geographic data](ground-surveys.md) · [House example](#start-with-a-house) · [Where a change belongs](#decide-where-a-change-belongs) · [G14–G25](#roadmap) · [Existing provenance](#existing-provenance) · [How to contribute](#how-to-contribute) · [Release](#shared-releases)
+
+## One library, one Lab, several towns
+
+Start in [Places](https://zborov-lab.bodikp.chatgpt.site/places.html). Shared studies describe what we can build. [Zborov](../evidence/README.md) and [Košice](../kosice/evidence/README.md) describe where it belongs and when. Keep one build in `apps/asset-lab`. Add a town entry and its own data to that Lab when a new place arrives. The Zborov visitor release, map, street survey, fitted cameras and existing deep links retain their current scope.
+
+| If the change concerns… | Record it here | Example |
+| --- | --- | --- |
+| A material, construction part, object, species or renderer | Existing family under [assets](../assets), [renderer](../packages/renderer) and the corresponding [research theme](../research/README.md) | One limewash shader, stone joint or tree generator. Cite measured ranges and the regions or dates in which they apply. |
+| A recurring building type | [Architecture](../assets/architecture) or [households](../assets/household), with precedents and parameters | Reuse a window assembly. Keep a Hlavná frontage's local dimensions and distribution out of the village defaults. |
+| A unique landmark | One [landmark hierarchy](landmarks/README.md) and the existing [scene library](../assets/scenes) | Keep `sophia` and `ke-elisabeth` as peers. Use a stable, globally unique ID, prefixed by town for new sites. Keep the same ID across years, interiors, cameras and future scene registrations. |
+| A source, independent of models | Bilingual [research register](../research/README.md#add-a-source) for texts, maps, plans, datasets and methods. Image rows in the town inventory. | One source ID per record, reused by several sites and periods. Link a drawing's image ID directly. Give its publication a separate ID only if using the text independently. |
+| A town or district | [Zborov evidence](../evidence/README.md) or [Košice evidence](../kosice/evidence/README.md) | Boundary, street aliases, typical uses, local frame, survey coverage, observations spanning periods and missing records. |
+| A physical state | Town period note, then [landmark inventory and versions](#landmark-evidence) | [Košice around 1910](../kosice/periods/1910.md) owns the street and gardens. [Cathedral around 1910](landmarks/ke-elisabeth/versions/1910.md) owns the gallery and crypt. |
+
+**Share the construction rules. Record the selection locally.** Resolve each property separately. Start from a shared part and family, apply supported regional or period choices, then town, block and dated instance evidence. A measured instance wins over an inherited estimate. Keep an explicit unknown when evidence conflicts. Inherit across periods only after checking continuity. Never turn one cathedral repair into a global sandstone default. Test a change to shared code against at least one existing use in another context. A new town can begin with evidence alone.
+
+### Filing evidence beyond photographs
+
+1. **Register the source.** Search by several names and stable ID first. Keep matching English and Slovak rows with the same ID and URLs. Register the whole report once. Cite page, sheet, table, folio, feature ID or timestamp in each observation. For a book or archive without a digital copy, cite a catalogue link if available. Otherwise record the institution and shelf mark as a local lead until it can be checked. Keep scans, point clouds, GIS downloads and private notes out of Git and both releases.
+2. **File the observation at its narrowest useful scope.** For another town use `<town>/evidence/README.md`, `<town>/evidence/images/*.json` and `<town>/periods/<state>.md`. Zborov keeps its root [images](../evidence/images/README.md), [survey](../evidence/survey) and existing study files. Link those from its index. Put shared methods in this guide or a linked technical note. Keep a street observation with its survey. Keep a landmark's evidence under `docs/landmarks/<id>/evidence.md` and decisions in `versions/<state>.md`. Reference the same ID wherever it matters.
+3. **Translate evidence into a constraint.** A dated account can establish a demolition interval. A works contract describes intent until completion is confirmed. A tax roll may support use and household count, with no façade dimensions. A measured plan gives dimensions only for its surveyed phase. A material specification supports composition, while age, soiling and colour need separate evidence. An oral history needs provenance, permission and independent dating. Keep conflicting accounts and state what would resolve them.
+4. **Measure and verify.** Follow [LiDAR, orthophotos, historic maps and satellite data](ground-surveys.md) before fitting terrain or roofs. Keep source dates, datum, precise area, transformations and observed uncertainty with the derived result. State what remained unobserved. Reserve a second source or unused measurements to check the fit. Two crops, or two products from one flight, share a dependency.
+5. **Connect it to the asset.** Cite the observation from the affected period, stable building ID or shared family. Name the exact parameter, unit, confidence, fallback and reason. After an edit record the measured result, comparison, remaining gap and revision. A new source can change just one property. Check other periods using it before extending the change.
+
+Use this compact table inside a town, period or family note. For landmarks use the stricter [selection and decision tables](#landmark-evidence).
+
+| Feature and scope | Source ID and locator | Observation and date basis | Decision and confidence | Test or missing evidence |
+| --- | --- | --- | --- | --- |
+| Košice cathedral nave, rebuilt state | LM-KE01, section 1877–1896 and KE-WM-23233798, fig. 1 | Parish reports new vaults and changed aisle count after the 1866 plan | Exclude the old pier grid for 1910 and 2026. Strong chronology, dimensions unknown. | Seek a measured post-rebuild section and check opposing views. |
+
+For survey rows also give product, tile, acquisition, spatial and vertical references, resolution, method, error and rights. Keep measured, inferred, proposed and excluded claims distinguishable. Use Git history for editing a decision. Create a new state when the place itself changes. The year of a file, an event, a capture and a model can all differ.
+
+### Adding a town to the Lab
+
+Use unique photo prefixes and canonical IDs. Keep the town loader separate from Zborov's placement and screening logic. Validate across inventories, then publish URL metadata through the [Lab build](../tools/build-lab.mjs). Use [Košice](../kosice/inventory.mjs) as an example. Add the town to [Places](../apps/asset-lab/places.html) and the [photo selector](../apps/asset-lab/photos.html). Link the shared materials and studies. Only offer map, scene and fitted comparison actions when that town has real data for them. A thumbnail check, a survey use and a fitted camera are different stages.
+
+Run `node research/find.mjs --check`, `node kosice/inventory.mjs`, `npm run check:evidence` and the [usual tests](#how-to-contribute). Check both town inventories and an old Zborov photo link before [publishing](#shared-releases).
 
 ## Start with a house
 
@@ -172,6 +209,8 @@ Record the source ID, date basis, confidence and limits for each observed featur
 For most assets, record this in the existing catalogue, survey or study alongside the affected property. Use the following procedure for [all tracked landmarks](landmarks/README.md).
 
 #### Landmark evidence
+
+Register the site with links in the common index. The checker discovers every landmark directory and reads the bilingual register and canonical Košice image IDs. A new landmark needs an inventory and at least one version, even before it has a model.
 
 Open the [inventory and every affected period file](landmarks/README.md) before changing geometry, materials, furnishings or placement. Add new observations to the inventory as `| ID | Observation and limits |`. Run `npm run check:evidence -- --write` to refresh links, dates and camera labels. It preserves the observation and reports incomplete selections until all versions account for the ID. A dash means there is no camera record for this landmark. **Unplaced** means the study carries the record but lacks a pose.
 

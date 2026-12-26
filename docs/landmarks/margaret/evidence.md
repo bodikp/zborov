@@ -92,7 +92,7 @@ The [world source notes](../../../packages/world/SOURCES.md) describe terrain an
 | [MP-171](https://mapy.tuzvo.sk/HOFM/?pcx=-255705&pcy=-1167870&psc=3150&player=orto1950cb&poverlays=rokSnimkovania) | — | — | Historical aerial viewer. Check actual local flight year. |
 | [MP-079](https://gis.tuzvo.sk/?page_id=1226) | — | — | TU Zvolen mosaic context for MP-171. |
 | [MP-164](https://www.gku.sk/gku/produkty-sluzby/na-stiahnutie/zbgis.html#ortofoto) | — | — | GKÚ catalogue of orthophotos. Check coverage and use terms. |
-| [MP-165](https://www.skgeodesy.sk/files/gku/produkty-sluzby/zbgis/technicka_sprava_ortofotomozaika_sr_2023-2025.pdf) | 2023–25 | — | Technical report for 2023–25. Verify coordinate system and resolution. |
+| [MP-165](https://www.gku.sk/files/gku/produkty-sluzby/zbgis/technicka_sprava_ortofotomozaika_sr_2023-2025.pdf) | 2023–25 | — | Technical report for 2023–25. Verify coordinate system and resolution. |
 | [MP-166](https://www.gku.sk/files/gku/produkty-sluzby/na-stiahnutie/klad_ml_ortofoto_shp.zip) | — | — | Sheet index for locating Zborov. |
 | [MP-167](https://opendata.skgeodesy.sk/static/Ortofotomozaika_SR/3_cyklus_2023-2025/Ortofoto_2025_vychod_rgb_2.zip) | 2025 | — | Eastern Slovakia RGB archive. Checked BARDEJOV_2-3 at 15 cm for [roof edges](../parish-survey.md). Flight day unknown. |
 | [MP-168](https://opendata.skgeodesy.sk/static/Ortofotomozaika_SR/prehlady-lms/lms_datum_snimkovania_3.zip) | — | — | Flight footprints for dating the actual pass over the churchyard. |

@@ -1,5 +1,7 @@
 # Košice · Staré Mesto image survey
 
+[Town evidence](evidence/README.md) · [Around 1910](periods/1910.md) · [2026](periods/2026.md) · [Cathedral decisions](../docs/landmarks/ke-elisabeth/evidence.md) · [Browse in the shared Lab](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=kosice)
+
 26 December 2026 · [Cathedral and other interiors](interiors.md) · [Source audit](sources.md) · [13 study sets](evidence/sets.json) · [Inventory files](evidence/images)
 
 **Start inside Dóm svätej Alžbety.** Use the main aisle from the organ loft to the high altar as the first walk. The reverse views, rib patterns, pulpit and three arches under the organ give us features to check from several angles. The key gap is measured modern geometry. For an exterior test, take Hlavná 28 across 1978 and 2016, then the theatre axis across the 1996–97 works and the pedestrian street.
@@ -29,7 +31,7 @@ node kosice/inventory.mjs --html
 
 Open the generated `kosice/kosice.html` in a browser. If local file viewing is restricted, run `python3 -m http.server 8006 --bind 127.0.0.1 --directory kosice` and open [the catalogue](http://127.0.0.1:8006/kosice.html). It opens on the nave and organ study. Select **Cathedral interior** for all 234 entries. Try `pulpit`, `crypt`, `Hlavna 28`, `Leninova`, `1940`, or an ID. The index works offline. Only following links or enabling publisher previews requests images.
 
-The arrays under `kosice/evidence/images/` use the [Zborov inventory format](../evidence/images/README.md). Keep Košice records here so the existing Lab and survey totals remain independent. The checker applies the same schema and also checks duplicate IDs and image URLs across projects. Keep IDs stable, add archive duplicates as aliases with references, and link actual crops using `cropOf`. Preserve original source names, captions and dates. Use the English tags for discovery. Add the inspection tag only after viewing the image. The view sets contain canonical IDs and reading notes. The HTML is generated locally. No photographs or rendered scans are in Git.
+The arrays under `kosice/evidence/images/` use the [Zborov inventory format](../evidence/images/README.md). Keep Košice records here so Zborov and Košice totals remain independent in the shared Lab. The checker applies the same schema and also checks duplicate IDs and image URLs across projects. Keep IDs stable, add archive duplicates as aliases with references, and link actual crops using `cropOf`. Preserve original source names, captions and dates. Use the English tags for discovery. Add the inspection tag only after viewing the image. The view sets contain canonical IDs and reading notes. The HTML is generated locally. No photographs or rendered scans are in Git.
 
 ## Modern coverage
 
