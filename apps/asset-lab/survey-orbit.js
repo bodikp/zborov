@@ -1,9 +1,11 @@
 import * as T from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
-import {assemble,studies} from './assets/scenes/survey.js';
+import * as survey from './assets/scenes/survey.js';
+import * as properties from './assets/scenes/property-studies.js';
 import {finishLibrary} from './assets/materials/architecture.js';
 
-export function orbit(canvas,key){
+export function orbit(canvas,key,changes={}){
+  const {assemble,studies}=Object.hasOwn(properties.studies,key)?properties:survey;
   const view=studies[key],scene=new T.Scene();
   const camera=new T.PerspectiveCamera(view.fov,4/3,.036,220);
   const renderer=new T.WebGLRenderer({canvas,antialias:true});
@@ -26,7 +28,7 @@ export function orbit(canvas,key){
     renderer.forceContextLoss();
   }
   try{
-    const {group}=assemble(view.site,library);
+    const {group}=assemble(view.site,library,changes);
     scene.background=new T.Color(0xa6c7df);
     scene.fog=new T.FogExp2(0xe7ece5,.004);
     renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;

@@ -1,4 +1,4 @@
-## Bardejov district · gable houses
+## Bardejov district · houses and properties
 
 | ID | Type | Date | Source | Observation |
 | --- | --- | --- | --- | --- |
@@ -23,3 +23,21 @@
 | BJ-FM-399796 | image | 2022-05-21 | [Andrejová · Freemap](https://www.freemap.sk/#map=17/49.338787/21.333227&layers=X~I&show=gallery-viewer/399796) | matushaun · CC BY-SA 4.0 · Second test. One light on the left gable. A dormer breaks the long slope. Grass hides the lower front. |
 | BJ-FM-199715 | image | 2011-05-20 | [Becherov · Freemap](https://www.freemap.sk/#map=17/49.427776/21.317871&layers=X~I&show=gallery-viewer/199715) | PavolG · CC BY-SA 4.0 · Second test. A long hip with small dormers above two storeys. Building use unknown. |
 | BJ-FM-743224 | image | 2026-06-24 | [Beloveža · Freemap](https://www.freemap.sk/#map=17/49.30009388888889/21.375025&layers=X~I&show=gallery-viewer/743224) | M. F. · CC BY-SA 4.0 · Second test. A broad door fills a small pointed end on the right. No dwelling inference. |
+| BJ-FM-523014 | image | 2023-07-06 | [Jedlinka · Freemap](https://www.freemap.sk/#map=17/49.39901/21.370073&layers=X~I&show=gallery-viewer/523014) | Homer-J · CC BY-SA 4.0 · Paired slab tracks and timber leaves between capped piers. The pedestrian opening is separate. |
+| BJ-WM-170563172 | image | 2025-07-22 | [Dubinné · Wikimedia Commons](https://commons.wikimedia.org/?curid=170563172) | Jozef Kotulič · CC BY 4.0 · Round pipe below a hard crossing. The channel remains open beyond the driveway. |
+| BJ-WM-41338149 | image | 2015-07-01 | [Cigeľka · Wikimedia Commons](https://commons.wikimedia.org/?curid=41338149) | Jozef Kotulič · CC BY-SA 4.0 · Shallow gable above wide doors and horizontal lower courses. Use unknown. |
+| BJ-WM-172386346 | image | 2025-08-12 | [Ortuťová · Wikimedia Commons](https://commons.wikimedia.org/?curid=172386346) | Jozef Kotulič · CC BY 4.0 · Four bays below the long eave on the right. A low wall hides the threshold. |
+| BJ-WM-172539927 | image | 2025-08-12 | [Koprivnica · Wikimedia Commons](https://commons.wikimedia.org/?curid=172539927) | Jozef Kotulič · CC BY 4.0 · Projecting roof and sheltered stair at left. Depth unmeasured. |
+| BJ-WM-61843221 | image | 2017-08-16 | [Hervartov · Wikimedia Commons](https://commons.wikimedia.org/?curid=61843221) | Palickap · CC BY-SA 4.0 · Low hip over a raised blue base beside the bend. Rear hidden. |
+| BJ-WM-170563153 | image | 2025-07-22 | [Dubinné · Wikimedia Commons](https://commons.wikimedia.org/?curid=170563153) | Jozef Kotulič · CC BY 4.0 · Raised dwelling with a garage below a railed balcony and a broad paved approach. |
+| BJ-WM-16868287 | image | 2011-10-01 | [Kobyly · Wikimedia Commons](https://commons.wikimedia.org/?curid=16868287) | Jozef Kotulič · CC BY-SA 3.0 · Tall hedge behind dark slats. Species unknown. |
+| BJ-WM-173517296 | image | 2025-08-24 | [Brezov · Wikimedia Commons](https://commons.wikimedia.org/?curid=173517296) | Jozef Kotulič · CC BY 4.0 · Upright crowns behind red panels and low yellow blooms at the ditch. |
+| BJ-WM-16878538 | image | 2011-10-01 | [Kľušov · Wikimedia Commons](https://commons.wikimedia.org/?curid=16878538) | Jozef Kotulič · CC BY-SA 3.0 · Rounded shrubs at uneven intervals behind a low rail. |
+| BJ-WM-16899634 | image | 2011-10-01 | [Osikov · Wikimedia Commons](https://commons.wikimedia.org/?curid=16899634) | Jozef Kotulič · CC BY-SA 3.0 · Spreading grey-green foliage above the narrow fence boards. |
+| BJ-FM-24085 | image | 2012-02-19 | [Rešov · Freemap](https://www.freemap.sk/#map=17/49.238403/21.331142&layers=X~I&show=gallery-viewer/24085) | \*Martin\* · CC BY-SA 4.0 · Upright dark boards over exposed brick with recessed joints. |
+| BJ-FM-523032 | image | 2023-07-06 | [Jedlinka · Freemap](https://www.freemap.sk/#map=17/49.400528/21.36618&layers=X~I&show=gallery-viewer/523032) | Homer-J · CC BY-SA 4.0 · Red wave profile with transverse steps. Product unknown. |
+| BJ-WM-173535271 | image | 2025-08-24 | [Lascov · Wikimedia Commons](https://commons.wikimedia.org/?curid=173535271) | Jozef Kotulič · CC BY 4.0 · Tiled hip next to a paved walk, capped base and grass edge. |
+| BJ-FM-200631 | image | 2011-05-27 | [Nižná Polianka · Freemap](https://www.freemap.sk/#map=17/49.40427/21.40254&layers=X~I&show=gallery-viewer/200631) | PavolG · CC BY-SA 4.0 · Folded seams near a chimney and darkened metal above a coarse wall. |
+| BJ-WM-41340955 | image | 2015-07-01 | [Gerlachov · Wikimedia Commons](https://commons.wikimedia.org/?curid=41340955) | Jozef Kotulič · CC BY-SA 4.0 · Light divided frames beside dark horizontal courses. |
+| BJ-WM-16899638 | image | 2011-10-01 | [Osikov · Wikimedia Commons](https://commons.wikimedia.org/?curid=16899638) | Jozef Kotulič · CC BY-SA 3.0 · Dark gate with pale posts and grass separating wheel tracks. |
+| BJ-FM-738364 | image | 2026-06-07 | [Nemcovce · Freemap](https://www.freemap.sk/#map=17/49.20993666666667/21.43987166666667&layers=X~I&show=gallery-viewer/738364) | \*Martin\* · CC BY-SA 4.0 · Elongated asphalt repairs beside broad crossings and a channel. |

@@ -1,6 +1,6 @@
 # Building templates
 
-[World building](../world-building.md) · [Bardejov district](../../bardejov/evidence/README.md) · [First family](gable-house/evidence.md) · [2026 decisions](gable-house/versions/2026.md) · [Review](gable-house/review.md)
+[World building](../world-building.md) · [Bardejov district](../../bardejov/evidence/README.md) · [First family](gable-house/evidence.md) · [2026 decisions](gable-house/versions/2026.md) · [Review](gable-house/review.md) · [Residential plots](residential/evidence.md)
 
 A family is a repeatable way to construct a building. Judge it by the range of credible houses it can produce, including houses that nobody used to design it. A landmark has an identified subject and often a fitted camera. A district photograph can support one part of a family without identifying a house, measuring a dimension or establishing how common it is.
 
@@ -64,3 +64,13 @@ Run the [shared checks and release](../world-building.md#shared-releases), plus 
 2. Use `SURVEY_OUTPUT=exports/trial npm run render:survey -- end row` for the two scenes in this family. Review individual cameras by their registered keys. For release, render the complete set using [the survey instructions](../world-building.md#survey-ordinary-streets-before-designing-a-family). The build compares its input and image hashes.
 3. On a QA machine with Playwright and Chromium available, use `npm run render:templates:live`. Set `CHROMIUM` if the executable is elsewhere than `/usr/bin/chromium`. The offline fixture uses Three.js from the lockfile and checks the camera after reset. It writes unannotated JPEGs to `exports/template-live` and reports triangles, calls, source texture bytes and JPEG size. Software WebGL is useful for camera and surface checks. Record device performance separately.
 4. Keep generated frames outside Git. Record the working base and survey input signature alongside the decisions, prior exposure and fixed scope. Refer to the shared [review example](gable-house/review.md) for the table and ordering. A new reviewer can open the published views or reproduce the captures without any private photographs.
+
+## Residential plots · G33–35
+
+Use the [brief](residential/versions/2026.md), [evidence](residential/evidence.md) and [review](residential/review.md) together. Keep a new option in the shared house, [finish](finishes.md), [garden](garden.md) or frontage system. Explain why the available choices cannot cover it. Use existing inventory IDs for the feature and keep the limitations in the caption. Run the same G26–32 checks and judge the complete property in addition to its parts.
+
+1. Add a parameterised recipe to [the property studies](../../assets/scenes/property-studies.js) with a stable plot ID. Bind each camera to the recipe and its [comparison notes](../../tools/discovery/properties.mjs). Keep location, display name and camera separate from the seed.
+2. Run `npm run check:templates`. Inspect the common anchors, drain level, gate posts, planting exclusions and both ends of every route. A failed constraint means the proposed plot needs a different layout.
+3. To iterate use `SURVEY_OUTPUT=exports/property-trial npm run render:properties -- cottage` and `npm run render:templates:live -- property track landing plot`. For the complete assessment use `npm run render:properties` and `npm run render:templates:live -- --properties`. The latter requires the same QA dependencies as the gable study. Compare both outputs at 840 × 630.
+4. Keep the 12 property images and their own input signature in `exports/properties`. Never substitute a partial render during a release. Rebuild affected survey and Košice sets after shared component changes. The gallery, production controls and source links belong in the existing Houses and survey views.
+5. A review can approve a study for inspection while holding adoption. Require new independent transfer observations, street-scale performance and surveyed boundary checks before changing the village selector.

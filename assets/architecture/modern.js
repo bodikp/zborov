@@ -11,11 +11,18 @@ export function steps(t,x,y,w=1.32,rail=false){
     t.box('paving',0xd2cabb,x,height-.015,z-length/2+.009,w+.04,.03,length+.018);
   }
   if(rail)for(const s of [-1,1]){
-    const a=x+s*(w/2-.045);
-    t.pipe('enamel',0x4e4137,[a,.94,run],[a,y+.9,.56],.026);
+    // Anchor each upright on the tread, clear of the nosing. The top
+    // member pitches between those anchors and returns along the landing.
+    const a=x+s*(w/2-.045),color=0x4e4137,riser=y/count;
+    const high=[a,y+.9,.545];
+    if(count>1)t.pipe('enamel',color,[a,riser+.9,run-.135],high,.026);
+    t.pipe('enamel',color,high,[a,y+.9,.05],.026);
     for(let i=0;i<count;i++){
-      const z=run-.29*i;t.pipe('enamel',0x4e4137,[a,.05,z],[a,.94+i*y/count,z],.019);
+      const z=run-.29*i-.135,h=(i+1)*riser;
+      t.pipe('enamel',color,[a,h,z],[a,h+.9,z],.019);
+      t.box('enamel',color,a,h+.007,z,.072,.014,.082);
     }
+    t.pipe('enamel',color,[a,y,.075],[a,y+.9,.075],.019);
   }
   return run;
 }
@@ -60,7 +67,9 @@ function bay(t,x,width,depth,height,hip,style,cover,tone){
   for(const sign of [-1,1]){
     const flank=t.at(x+sign*half,0,depth/2,turn*sign);
     facade(flank,depth,-.12,height,[],style);
-    downpipe(face,sign*(half-.15),height,.23);
+    // The return gutter follows the side wall, perpendicular to the
+    // street. Its channel is 62 mm beyond the 230 mm overhang.
+    downpipe(flank,-sign*(depth/2-.17),height,.23+.062);
   }
   const ridge=height+width*.29;
   if(!hip)gable(face,{half,eave:height,rise:ridge-height,style,over:.23});
@@ -75,7 +84,7 @@ export function buildModern(batch,h,{point=(...v)=>v,floor=-.18,height}={}){
   const sideDoor=p.entry==='side',level=2.95,e=height??(p.base+.12+level*p.levels);
   const long=end?d:w,across=end?w:d;
   const rise=min(4.45,across/2*p.pitch);
-  const style={wall:p.wall,color:h.wallTone,base:p.base,foot:p.study==='eaves'?0x704638:0x968475,
+  const style={skirt:p.plinth?.key,sash:p.sash,wall:p.wall,color:h.wallTone,base:p.base,foot:p.plinth?.color??(p.study==='eaves'?0x704638:0x968475),
     trim:p.blinds?0xc6a080:trim,frame:p.frame,detail:true,transom:p.transom,seed:h.id};
   const endStyle={...style};
   if(p.loftFinish==='boards')Object.assign(endStyle,{wall:'upright',color:0x664937});
@@ -108,6 +117,7 @@ export function buildModern(batch,h,{point=(...v)=>v,floor=-.18,height}={}){
     const y=level+p.base;
     for(let i=0;i<n;i++){
       const x=bayX(i);
+      if(wing&&abs(x-wx)<wing*.5+span*.5+.2)continue;
       openings.push(i===1&&p.balcony?{...windowAt(x,1.13,y+1.07,2.14)}:windowAt(x,span,end?y+1.49:level+1.66,end?1.44:1.29));
     }
     if(p.balcony){
@@ -150,7 +160,7 @@ export function buildModern(batch,h,{point=(...v)=>v,floor=-.18,height}={}){
   }
   roof(base,{length:long,depth:across,front:e,peak:e+rise,clip:hip?1:p.clip,
     cover:p.material,tone:h.tone,folds:p.material==='standing'&&h.id,trimEnds:p.join?.075:.36});
-  for(const sign of [-1,1])downpipe(base.at(0,0,sign*across/2,sign===1?0:Math.PI),-long/2+.12,e);
+  for(const sign of [-1,1])downpipe(base.at(0,0,sign*across/2,sign===1?0:Math.PI),-long/2+.12,e,.36+.062);
   if(p.dormers&&rise>1.37){
     const m=p.dormers,y=e+rise*.20;
     for(let i=0;i<m;i++){
@@ -159,8 +169,17 @@ export function buildModern(batch,h,{point=(...v)=>v,floor=-.18,height}={}){
         slope:rise/(d/2+.36),run:min(2.4,d*.43),style:{color:0xffead1,base:-1},tone:h.tone,cover:p.material});
     }
   }
+  if(p.canopy){
+    const mount=doorSide.at(entryX,0,0),y=sill+2.42;
+    mount.quad(p.material,h.tone,[-.95,y+.25,0],[-.95,y,1.03],[.95,y,1.03],[.95,y+.25,0]);
+    mount.box('enamel',0x68584c,0,y-.03,1.03,1.94,.09,.04);
+    for(const side of [-.81,.81]){
+      mount.pipe('enamel',0x604e43,[side,y-.52,0],[side,y,.94],.032,6);
+      mount.pipe('enamel',0x604e43,[side,y+.21,0],[side,y-.04,1.04],.04,6);
+    }
+  }
   if(h.parts.chimney){
-    const x=-long*.21;
+    const x=hip&&p.plinth?-min(long*.21,max(0,(long-across)/2-.52)):-long*.21;
     base.box('courses',0xb7937d,x,e+(rise+.76)/2,0,.52,rise+.76,.57);
     base.box('masonryBase',0x6d6a63,x,e+rise+.78,0,.66,.1,.69);
     // Turn the apron up against the stack, then down each roof plane.

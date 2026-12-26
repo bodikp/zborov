@@ -46,7 +46,8 @@ function opening(t,o){
   const {w,h,kind='window',trim=0xdfc8a0,frame='white',blind=0,depth=.14}=o;
   const x=w/2,y=h/2;
   const garage=kind==='garage',door=kind==='door',wood=kind==='timber',vent=kind==='vent';
-  const c=frames[frame]??frame,m=garage?'enamel':door||wood?'joinery':'plain';
+  const profile=kind==='window'&&o.sash;
+  const c=profile?profile.color:frames[frame]??frame,m=profile?profile.key:garage?'enamel':door||wood?'joinery':'plain';
   if(vent){
     t.pane('plain',0x251d16,0,0,-depth,w,h);
     for(let j=0;j<4;j++)t.box('enamel',0x624f3d,0,(j-1.5)*h/4,-depth*.55,w,.024,.045);
@@ -62,6 +63,18 @@ function opening(t,o){
   t.box('render',trim,0,y+.048,.021,w+.2,.096,.046);
   if(!door&&!garage)t.box('enamel',o.sill??0xb8a589,0,-y-.046,.04,w+.235,.085,.175);
   if(door||garage||wood){
+    if(o.boards&&(garage||wood)){
+      // Deep shadow behind the joint. Recess the backing well clear of
+      // the planks at oblique angles, even with a village-scale far plane.
+      t.pane('plain',0x241d17,0,0,-depth-.04,w,h);
+      const count=2*Math.ceil(w/.245),step=(w-.094)/count;
+      for(let i=0;i<count;i++){
+        const shade=sample(o.seed,'board/'+o.x+'/'+i);
+        const tint=wood?(shade<.28?0x6c4b34:shade>.64?0x7f5940:0x73503b):c;
+        t.box(wood?'upright':m,tint,(i+.5-count/2)*step,0,-depth+.017,step-.006,h-.09,.035);
+      }
+      return;
+    }
     t.pane(m,c,0,0,-depth,w,h,.74);
     if(garage||wood){
       const count=Math.ceil(w/.102);

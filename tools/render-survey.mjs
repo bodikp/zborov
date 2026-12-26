@@ -1,12 +1,13 @@
 import {inputs,indexPlates} from './study-plates.mjs';
-import {assemble,studies} from '../assets/scenes/survey.js';
+const properties=process.argv[2]==='--properties';
+const {assemble,studies}=properties?await import('../assets/scenes/property-studies.js'):await import('../assets/scenes/survey.js');
 import {finishLibrary} from '../assets/materials/architecture.js';
 import {createCanvas,ImageData,loadImage} from '@napi-rs/canvas';
 import {Vector3} from 'three';
 import {spawnSync} from 'node:child_process';
 import {mkdirSync,writeFileSync,openSync,writeSync,closeSync} from 'node:fs';
 
-const out=process.env.SURVEY_OUTPUT||'exports/survey';
+const out=process.env.SURVEY_OUTPUT??=(properties?'exports/properties':'exports/survey');
 mkdirSync(out,{recursive:true});
 const sky=createCanvas(2048,1024),context=sky.getContext('2d');
 context.fillStyle='#919689';context.fillRect(0,0,2048,1024);
@@ -25,7 +26,7 @@ function map(texture){
   maps.set(texture,name);
   return name;
 }
-const request=process.argv.slice(2),signature=inputs();
+const request=process.argv.slice(properties?3:2),signature=inputs(properties);
 for(const key of request)if(!studies[key]&&!Object.values(studies).some(v=>v.site===key))throw Error(key);
 for(const site of new Set(['end','row',...Object.values(studies).map(v=>v.site)])){
   const views=Object.entries(studies).filter(([id,v])=>v.site===site&&(!request.length||request.includes(site)||request.includes(id)));
@@ -58,6 +59,6 @@ for(const site of new Set(['end','row',...Object.values(studies).map(v=>v.site)]
   if(error||status!==0)throw error||Error('Render failed for '+site);
 }
 if(!request.length){
-  if(signature!==inputs())throw Error('Inputs changed while rendering');
-  indexPlates(out,signature);
+  if(signature!==inputs(properties))throw Error('Inputs changed while rendering');
+  indexPlates(out,signature,Object.keys(studies));
 }

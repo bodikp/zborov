@@ -1,0 +1,126 @@
+// Modern garden studies. Each interval is already clear of paths and gates.
+// Root at the centre, +X along a fence, Y up. Dimensions are envelopes in m.
+import {sample} from '../architecture/resolve.js';
+import {random,tau} from '../ground/catalog.js';
+
+const {abs,min,max,sin,cos}=Math;
+export const gardenForms=[
+  {id:'hedge',name:'Clipped hedge',sk:'Strihaný živý plot',width:3,height:1.34,depth:.95,sources:['BJ-WM-16868287']},
+  {id:'bank',name:'Flowering bank',sk:'Kvitnúci lem',width:1.65,height:.47,depth:.74,sources:['BJ-WM-173517296']},
+  {id:'screen',name:'Upright evergreen',sk:'Stĺpovitá drevina',width:.98,height:2.58,depth:.98,sources:['BJ-WM-173517296']},
+  {id:'loose',name:'Loose hedge',sk:'Voľne rastúci živý plot',width:3,height:1.56,depth:1.24,sources:[]},
+  {id:'round',name:'Rounded shrub',sk:'Guľovitý ker',width:1.32,height:1.09,depth:1.18,sources:['BJ-WM-16878538']},
+  {id:'spread',name:'Spreading conifer',sk:'Rozložitý ihličnan',width:1.8,height:.92,depth:1.44,sources:['BJ-WM-16899634']}
+];
+
+// Normalised crown radii from skirt to leader. Power < 1 squares a cut face.
+// Separate habits carry shape and colour only. Species and planting ages are unknown.
+const profiles={
+  hedge: {r:[.55,.92,.98,1,.97,.95,.9,.02],power:.22,rough:.04,base:.02,green:[0x48612b,0x617937,0x455a25]},
+  bank:  {r:[.54,.86,.98,1,.91,.75,.48,.02],power:1,rough:.30,base:.02,green:[0x73824a,0x64733a,0x778862]},
+  screen:{r:[.47,.9,1,.88,.69,.49,.20,.02],power:1,rough:.17,base:.058,green:[0x314927,0x465d2c,0x3e5628]},
+  loose: {r:[.41,.86,.99,1,.83,.64,.25,.02],power:1,rough:.31,base:.06,green:[0x607833,0x5e7034,0x788d41]},
+  round: {r:[.31,.78,.95,1,.97,.77,.52,.02],power:1,rough:.09,base:.09,green:[0x566a27,0x7e8d34,0x84933a]},
+  spread:{r:[.42,.91,1,.88,.69,.56,.37,.02],power:1,rough:.25,base:.06,green:[0x405d4e,0x526d5e,0x3d584b]}
+};
+const levels=[0,.11,.28,.49,.69,.86,.975,1];
+const wood=0x4a3b2b;
+const mix=(a,b,t)=>a+(b-a)*t;
+
+// A compact inflorescence. The flower stream is independent of the plant.
+function bloom(t,[x,y,z],r,phase){
+  const petal=a=>[x+r*cos(a),y+r*(.36+.33*sin(2*a)),z+r*sin(a)];
+  const centre=[x,y,z];
+  for(let i=0;i<5;i++){
+    const a=phase+i*tau/5;
+    t.quad('leaf',0xffce28,centre,petal(a),petal(a+.94),petal(a+.94),.83);
+  }
+}
+
+// Both the dark interior and the outer leaf sprays follow the same branching
+// profile. Every spray starts on a crown triangle, never on a camera-facing card.
+function grow(t,seed,form,w,h,d,budget,flowers){
+  const p=profiles[form],rng=random(seed),petals=random(seed^0x36dc5);
+  const upright=form==='screen',evergreen=upright||form==='spread';
+  const leaf=p.green[Math.floor(rng()*p.green.length)],angle=rng()*tau;
+  const reach=min(.17,w*.18,d*.18,h*.235);
+  const rx=w/2-reach,rz=d/2-reach;
+  const q=2/p.power;
+  const y0=h*p.base+reach*.14,y1=h-reach;
+  const n=budget>2400?14:10,limbs=n+2;
+  const top=[0,mix(y0,y1,.84),0];
+  t.pipe('joinery',wood,[0,0,0],top,min(.038,rx*.17),5,.006);
+  for(let j=0;j<limbs;j++){
+    const a=angle+j*2.39996,k=j%4+1;
+    const y=mix(y0,y1,levels[k]);
+    t.pipe('joinery',wood,[0,.018+y*(upright?.80:.45)*rng(),0],
+      [rx*p.r[k]*cos(a)*.8,y,rz*p.r[k]*sin(a)*.8],min(.014,rx*.12),4,.005);
+  }
+  const rings=levels.map((level,j)=>Array.from({length:n},(_,i)=>{
+    const a=angle+tau*(i+.26*(j%2)+.25*rng())/n;
+    const r=p.r[j]*(1-p.rough*rng())/(abs(cos(a))**q+abs(sin(a))**q)**(1/q);
+    const jitter=j?min(p.rough*.33,(level-levels[j-1])*.8):0;
+    const y=mix(y0,y1,level-jitter*rng());
+    return [rx*cos(a)*r,y,rz*sin(a)*r];
+  }));
+  let blooms=0;
+  const surfaces=n*(levels.length-1);
+  // The five-sided stem and four-sided branches are open ended.
+  const woodFaces=10+8*limbs;
+  const leaves=max(1,Math.floor((budget-woodFaces-2*surfaces)/(2*surfaces)));
+  for(let j=0;j<levels.length-1;j++)for(let i=0;i<n;i++){
+    const k=(i+1)%n,A=rings[j][i],B=rings[j+1][i],C=rings[j+1][k],D=rings[j][k];
+    const light=(.73+.56*levels[j])*(.77+rng()*.48);
+    t.quad('leaf',leaf,A,B,C,D,[.21,.39,.31,.22].map(v=>v*light));
+    const outward=angle+tau*(i+.67)/n;
+    for(let l=0;l<leaves;l++){
+      const u=rng(),v=rng();
+      // Barycentric points on either side of the AC diagonal used by the batch.
+      const origin=A.map((a,k)=>mix(a,C[k],min(u,v))+(u>v?B[k]-a:D[k]-a)*abs(u-v));
+      const azimuth=outward+(rng()-.5)*2.69;
+      const pitch=max(-origin[1]/reach,(upright?.77:-.05)+.86*levels[j]+(rng()-.5)*2.05);
+      const len=reach*(.44+.55*rng()),half=len*(evergreen?.22:.31);
+      const axis=[len*cos(pitch)*cos(azimuth),len*sin(pitch),len*cos(pitch)*sin(azimuth)];
+      const tip=origin.map((x,k)=>x+axis[k]);
+      const tilt=.66+rng()*.34,up=(rng()-.5)*1.36;
+      const side=s=>[origin[0]+.43*axis[0]+s*half*sin(azimuth)*tilt,
+        max(0,origin[1]+.43*axis[1]+half*(.23+s*up)),origin[2]+.43*axis[2]-s*half*cos(azimuth)*tilt];
+      const value=light*(.62+rng()*1.14);
+      t.quad('leaf',leaf,origin,side(1),tip,side(-1),[.31*value,.98*value,1.23*value,.75*value]);
+      if(flowers&&j>=3&&petals()<.12&&len<reach*.76){
+        bloom(t,tip,reach*.225,petals()*tau);
+        blooms++;
+      }
+    }
+  }
+  return {triangles:woodFaces+2*surfaces*(leaves+1)+5*blooms,blooms};
+}
+
+export function gardenShrub(t,id,form,options={}){
+  const record=gardenForms.find(f=>f.id===form);
+  if(!record)throw RangeError('Unknown garden form '+form);
+  if(id==null||id==='')throw TypeError('Missing garden ID');
+  const {width=record.width,height=record.height,depth=record.depth,flowers=form==='bank'}=options;
+  if(![width,height,depth].every(v=>Number.isFinite(v)&&v>=.2)||width>60||height>7||depth>5)
+    throw RangeError('Invalid garden dimensions');
+  if(typeof flowers!=='boolean')throw TypeError('Expected a flowering state');
+  if(flowers&&form!=='bank')throw RangeError('Only the flowering bank has blooms');
+  const hedge=form==='hedge'||form==='loose';
+  const spacing=hedge?max(.77,depth*.72):form==='screen'?depth:form==='bank'?depth*.82:depth*1.35;
+  const count=max(1,Math.round(width/spacing));
+  // Overlap individuals without growing across the ends of the reserved run.
+  const step=width/(count+(hedge?.91:.24)),w=width-(count-1)*step;
+  const budget=hedge?1980*width/count:form==='bank'?1680:5300;
+  const roots=[];
+  let triangles=0,blooms=0;
+  for(let i=0;i<count;i++){
+    const key=sample(id,'garden/'+form+'/'+i);
+    const x=(i-(count-1)/2)*step;
+    const h=height*(count===1?1:1-profiles[form].rough*key);
+    roots.push(t.point(x,0,0));
+    const plant=grow(t.at(x,0,0),Math.floor(key*4294967296),form,w,h,depth,budget,flowers);
+    triangles+=plant.triangles;
+    blooms+=plant.blooms;
+  }
+  return {id,form,width,height,depth,roots,triangles,blooms};
+}

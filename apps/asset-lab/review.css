@@ -58,3 +58,8 @@
 #channels label { display:flex; gap:4px; align-items:center }
 #channels input { accent-color:var(--green) }
 #streetStats { font-variant-numeric:tabular-nums; min-height:2.9em }
+
+#plotParts{display:grid;gap:.35rem;margin:1rem 0}
+#plotParts label{font-weight:600;font-size:.91rem}
+#plotParts select{margin:0 0 .45rem;min-width:0}
+#plotControls summary{cursor:pointer;line-height:1.35}

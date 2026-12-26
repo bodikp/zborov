@@ -20,6 +20,17 @@ export function sections(c,data){
   const t=(en,sl)=>sk?sl:en;
   const local=page==='library',production=page==='production',world=page==='world';
   const locked=page==='validation',house=category==='houses'||page==='rooms'||id==='fricka';
+  // A temporary test plot has no geometry, map or walk destination.
+  if(production&&id==='property'){
+    const url='discovery.html#build/'+c.propertyView;
+    model('Saved design','Orbit the plot and inspect the connections',url);
+    photo('Photo references','Visible features and limits',url);
+    render('Village renderer','Lighting and quality',c.settings,true);
+    render('Cycles','Original design at the saved camera',url);
+    evidence('Residential plots','Design choices and sources',repo+'docs/templates/residential/evidence.md');
+    test('Independent review','WebGL and Cycles',repo+'docs/templates/residential/review.md');
+    return groups;
+  }
   const item=id==='fricka'?'H1':id;
   const site=subjects[id],castle=id?.startsWith('castle');
   const compare=['sophia','homestead','H1','duklianska'].includes(item)?(item==='H1'?'fricka':id):null;

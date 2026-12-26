@@ -6,11 +6,13 @@ import {createRequire} from 'node:module';
 import {resolve,join} from 'node:path';
 import assert from 'node:assert/strict';
 import {familyViews} from '../assets/scenes/house-row.js';
+import {studies as propertyViews} from '../assets/scenes/property-studies.js';
 
 // Optional QA dependency, supplied by the render worker.
 const {chromium}=createRequire(import.meta.url)('playwright');
-const keys=process.argv.length>2?process.argv.slice(2):Object.keys(familyViews);
-for(const key of keys)assert(Object.hasOwn(familyViews,key));
+const cameras={...familyViews,...propertyViews};
+const keys=process.argv[2]==='--properties'?Object.keys(propertyViews):process.argv.length>2?process.argv.slice(2):Object.keys(familyViews);
+for(const key of keys)assert(Object.hasOwn(cameras,key));
 const dir=resolve('exports/template-live');
 mkdirSync(dir,{recursive:true});
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM||'/usr/bin/chromium',
@@ -39,7 +41,7 @@ try{
   await page.addScriptTag({content:result.outputFiles[0].text});
   for(const key of keys){
     const {data,pose}=await page.evaluate(k=>globalThis.renderStudy(k),key);
-    const expected=familyViews[key];
+    const expected=cameras[key];
     assert(pose.target.every((x,i)=>Math.abs(x-expected.target[i])<1e-6),key+' target');
     assert(pose.eye.every((x,i)=>Math.abs(x-expected.eye[i])<1e-6),key+' eye');
     assert.equal(pose.fov,expected.fov);

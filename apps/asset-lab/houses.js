@@ -135,6 +135,7 @@ function select(){
   $('adopted').textContent=item?format(item.count)+' fitted '+(item.count===1?'example':'examples'):'Study only';
   $('limits').textContent=item?year===2026?'Mapped outlines with inferred façades. Roof colour and covering have separate sources.':'Illustrative placements on the historical plan. Individual addresses remain uncertain.':'No matching village placement was selected.';
   $('examples').replaceChildren();
+  if(year===2026)link('examples','discovery.html#build/property','Explore complete residential plots');
   if(p.study==='end')link('examples','discovery.html#build/row','Explore the five houses together');
   if(p.study)link('examples','discovery.html#build/'+p.study,'View the photo checks →');
   const route='production.html#regional-'+year;

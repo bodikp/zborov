@@ -1,4 +1,4 @@
-## Okres Bardejov · štítové domy
+## Okres Bardejov · domy a pozemky
 
 | ID | Druh | Dátum | Zdroj | Pozorovanie |
 | --- | --- | --- | --- | --- |
@@ -23,3 +23,21 @@
 | BJ-FM-399796 | snímka | 2022-05-21 | [Andrejová · Freemap](https://www.freemap.sk/#map=17/49.338787/21.333227&layers=X~I&show=gallery-viewer/399796) | matushaun · CC BY-SA 4.0 · Druhá skúška. Jedno okno v ľavom štíte. Dlhú strešnú rovinu prerušuje vikier. Tráva zakrýva prízemie. |
 | BJ-FM-199715 | snímka | 2011-05-20 | [Becherov · Freemap](https://www.freemap.sk/#map=17/49.427776/21.317871&layers=X~I&show=gallery-viewer/199715) | PavolG · CC BY-SA 4.0 · Druhá skúška. Dlhá valbová strecha s malými vikiermi nad dvoma podlažiami. Účel budovy nie je známy. |
 | BJ-FM-743224 | snímka | 2026-06-24 | [Beloveža · Freemap](https://www.freemap.sk/#map=17/49.30009388888889/21.375025&layers=X~I&show=gallery-viewer/743224) | M. F. · CC BY-SA 4.0 · Druhá skúška. Široká brána vypĺňa malý štít vpravo. Obytný dom z toho nemožno odvodiť. |
+| BJ-FM-523014 | snímka | 2023-07-06 | [Jedlinka · Freemap](https://www.freemap.sk/#map=17/49.39901/21.370073&layers=X~I&show=gallery-viewer/523014) | Homer-J · CC BY-SA 4.0 · Dva pásy dlažby a drevené krídla medzi piliermi so strieškami. Bránka pre chodcov je samostatná. |
+| BJ-WM-170563172 | snímka | 2025-07-22 | [Dubinné · Wikimedia Commons](https://commons.wikimedia.org/?curid=170563172) | Jozef Kotulič · CC BY 4.0 · Okrúhla rúra pod spevneným prejazdom. Za vjazdom zostáva priekopa otvorená. |
+| BJ-WM-41338149 | snímka | 2015-07-01 | [Cigeľka · Wikimedia Commons](https://commons.wikimedia.org/?curid=41338149) | Jozef Kotulič · CC BY-SA 4.0 · Nízky štít nad širokou bránou a vodorovnými radmi. Účel budovy je neistý. |
+| BJ-WM-172386346 | snímka | 2025-08-12 | [Ortuťová · Wikimedia Commons](https://commons.wikimedia.org/?curid=172386346) | Jozef Kotulič · CC BY 4.0 · Štyri otvory pod dlhým odkvapom vpravo. Múrik zakrýva prah. |
+| BJ-WM-172539927 | snímka | 2025-08-12 | [Koprivnica · Wikimedia Commons](https://commons.wikimedia.org/?curid=172539927) | Jozef Kotulič · CC BY 4.0 · Vystupujúca strecha a kryté schody vľavo. Hĺbka nie je zmeraná. |
+| BJ-WM-61843221 | snímka | 2017-08-16 | [Hervartov · Wikimedia Commons](https://commons.wikimedia.org/?curid=61843221) | Palickap · CC BY-SA 4.0 · Nízka valba nad vysokým modrým soklom pri zákrute. Zadná strana je skrytá. |
+| BJ-WM-170563153 | snímka | 2025-07-22 | [Dubinné · Wikimedia Commons](https://commons.wikimedia.org/?curid=170563153) | Jozef Kotulič · CC BY 4.0 · Zvýšený dom s garážou pod balkónom so zábradlím a širokým dláždeným vjazdom. |
+| BJ-WM-16868287 | snímka | 2011-10-01 | [Kobyly · Wikimedia Commons](https://commons.wikimedia.org/?curid=16868287) | Jozef Kotulič · CC BY-SA 3.0 · Vysoký živý plot za tmavými lamelami. Druh dreviny je neistý. |
+| BJ-WM-173517296 | snímka | 2025-08-24 | [Brezov · Wikimedia Commons](https://commons.wikimedia.org/?curid=173517296) | Jozef Kotulič · CC BY 4.0 · Vzpriamené koruny za červenými dielcami a nízke žlté kvety pri priekope. |
+| BJ-WM-16878538 | snímka | 2011-10-01 | [Kľušov · Wikimedia Commons](https://commons.wikimedia.org/?curid=16878538) | Jozef Kotulič · CC BY-SA 3.0 · Oblé kry v nepravidelných rozstupoch za nízkym zábradlím. |
+| BJ-WM-16899634 | snímka | 2011-10-01 | [Osikov · Wikimedia Commons](https://commons.wikimedia.org/?curid=16899634) | Jozef Kotulič · CC BY-SA 3.0 · Rozložitá sivozelená koruna nad úzkymi latami plota. |
+| BJ-FM-24085 | snímka | 2012-02-19 | [Rešov · Freemap](https://www.freemap.sk/#map=17/49.238403/21.331142&layers=X~I&show=gallery-viewer/24085) | \*Martin\* · CC BY-SA 4.0 · Tmavé zvislé dosky nad neomietnutými tehlami so zapustenými škárami. |
+| BJ-FM-523032 | snímka | 2023-07-06 | [Jedlinka · Freemap](https://www.freemap.sk/#map=17/49.400528/21.36618&layers=X~I&show=gallery-viewer/523032) | Homer-J · CC BY-SA 4.0 · Červený zvlnený profil s priečnymi stupňami. Výrobok je neznámy. |
+| BJ-WM-173535271 | snímka | 2025-08-24 | [Lascov · Wikimedia Commons](https://commons.wikimedia.org/?curid=173535271) | Jozef Kotulič · CC BY 4.0 · Valba so škridlami vedľa dláždeného chodníka, podmurovky a pásu trávy. |
+| BJ-FM-200631 | snímka | 2011-05-27 | [Nižná Polianka · Freemap](https://www.freemap.sk/#map=17/49.40427/21.40254&layers=X~I&show=gallery-viewer/200631) | PavolG · CC BY-SA 4.0 · Stojaté drážky pri komíne a stmavnutý kov nad hrubou omietkou. |
+| BJ-WM-41340955 | snímka | 2015-07-01 | [Gerlachov · Wikimedia Commons](https://commons.wikimedia.org/?curid=41340955) | Jozef Kotulič · CC BY-SA 4.0 · Svetlé členené rámy pri tmavých vodorovných radoch. |
+| BJ-WM-16899638 | snímka | 2011-10-01 | [Osikov · Wikimedia Commons](https://commons.wikimedia.org/?curid=16899638) | Jozef Kotulič · CC BY-SA 3.0 · Tmavá brána so svetlými stĺpikmi a trávou medzi jazdnými pásmi. |
+| BJ-FM-738364 | snímka | 2026-06-07 | [Nemcovce · Freemap](https://www.freemap.sk/#map=17/49.20993666666667/21.43987166666667&layers=X~I&show=gallery-viewer/738364) | \*Martin\* · CC BY-SA 4.0 · Pozdĺžne opravy asfaltu popri širokých vjazdoch a priekope. |

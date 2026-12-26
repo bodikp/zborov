@@ -31,6 +31,15 @@
     <p id="context"></p>
     <div class="chain"><a id="familyLink" class="labLink" hidden>House study</a><a id="geometry" class="labLink">Geometry</a><a id="comparisonLink" class="labLink" hidden>Cycles comparison</a></div>
     <fieldset disabled id="controls">
+      <div id="plotControls" hidden>
+        <select id="plotCamera" aria-label="Property view"></select>
+        <p id="plotSize"></p>
+        <details><summary>Change materials and garden</summary>
+          <div id="plotParts"></div>
+          <button id="plotReset" type="button">Restore design</button>
+          <p>Changes stay in this view. Switch property to load its saved design.</p>
+        </details>
+      </div>
       <div id="streetControls" hidden>
         <div class="segments"><button id="before">Original</button><button id="after" aria-pressed="true">Upgraded</button></div>
         <select id="scope" aria-label="Extent"><option value="pilot">Pilot · 26–30</option><option value="street">Whole street · 30 houses</option></select>

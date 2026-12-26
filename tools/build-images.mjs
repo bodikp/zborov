@@ -1,3 +1,4 @@
+import {propertyStudies} from './discovery/properties.mjs';
 import {gableStudy} from './discovery/gable.mjs';
 import {compareStudies} from './discovery/review.mjs';
 // Compile URL records only. Neither a build nor a test requests external photos.
@@ -40,7 +41,7 @@ export function buildImages() {
   const plan = compareStudies(buildPlan(rows),rows);
   mkdirSync('dist',{recursive:true});
   writeFileSync('dist/images.json',JSON.stringify(rows)+'\n');
-  writeFileSync('dist/survey.json',JSON.stringify({...plan,...gableStudy()})+'\n');
+  writeFileSync('dist/survey.json',JSON.stringify({...plan,...gableStudy(),...propertyStudies()})+'\n');
   console.log('G22 screened',plan.screened,plan.counts);
   console.log('Photos:', rows.length, 'records,',rows.filter(r=>r.imageUrl).length,'direct image links');
 }

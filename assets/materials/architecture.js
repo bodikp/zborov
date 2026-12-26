@@ -1,3 +1,4 @@
+import {residentialProfiles} from './residential.js';
 import {mineralWall} from './mineral.js';
 // Metric finishes for colour-tinted architectural meshes. The base pigment is
 // supplied by the building. Only the measured-scale variation belongs to the
@@ -8,6 +9,7 @@ import {surfaceMaps} from './mesh.js';
 import {span} from './catalog.js';
 
 export const architecture={
+  ...residentialProfiles,
   courses:  {id:'courses',wear:.18,contrast:1.22,bump:.72},
   enamel:   {id:'enamel',wear:.12,contrast:.88,bump:.38,roughness:.96,metalness:.22},
   pressed:  {id:'pressed',wear:.12,contrast:.93,bump:.85,metalness:.12},
@@ -72,6 +74,7 @@ export function finishMaps(name,n=256,options={}){
     const tint=(1-.23*wet)*((name==='flags'?222:231)+contrast*(value-mean)*(1-grout)+32*grout);
     rgb[i]=rgb[i+1]=rgb[i+2]=tint;
   }
+  architecture[name].refine?.(tile);
   return surfaceMaps(tile);
 }
 
@@ -98,7 +101,7 @@ export function finishLibrary(cpu=false){
   function get(name,options={}){
     const {wear,contrast,seed,wet,roughnessFloor}=parameters(name,options);
     const key=[name,wear,contrast,seed,wet,roughnessFloor].join('/');
-    if(!cache.has(key))cache.set(key,finishMaps(name,cpu?128:['clay','pressed','court','courses'].includes(name)?512:256,options));
+    if(!cache.has(key))cache.set(key,finishMaps(name,cpu?128:['clay','pressed','court','courses','brick','concreteTile'].includes(name)?512:256,options));
     return cache.get(key);
   }
   function apply(mesh,name,options={},handApplied=false){

@@ -1,0 +1,75 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {Box3,Group} from 'three';
+import {gardenForms,gardenShrub} from '../assets/vegetation/garden.js';
+import {frame} from '../assets/architecture/components.js';
+import {construction} from '../assets/architecture/batch.js';
+
+function specimen(form,options,id='plot/left'){
+  const batch=construction(),plant=gardenShrub(frame(batch),id,form,options);
+  const group=batch.finish(new Group());
+  const box=new Box3().setFromObject(group);
+  const geometry=kind=>group.children.find(m=>m.name.endsWith(' · '+kind)).geometry;
+  return {plant,box,leaf:geometry('leaf'),wood:geometry('joinery')};
+}
+
+test('six garden forms stay rooted and within their reserved space',()=>{
+  assert.deepEqual(gardenForms.map(f=>f.id),['hedge','bank','screen','loose','round','spread']);
+  for(const {id,name,sk} of gardenForms){
+    assert(name&&sk);
+    const {plant,box,leaf,wood}=specimen(id);
+    assert.equal(plant.triangles,(leaf.index.count+wood.index.count)/3);
+    assert(plant.triangles<6000&&plant.triangles>2000);
+    assert(leaf.attributes.position.array.every(Number.isFinite));
+    assert(wood.attributes.position.array.every(Number.isFinite));
+    assert(plant.roots.every(([x,y,z])=>Math.abs(x)<plant.width/2&&y===0&&z===0));
+    assert.equal(box.min.y,0);
+    assert(box.max.y<=plant.height&&box.max.y>plant.height*.6);
+    assert(box.min.x>=-plant.width/2&&box.max.x<=plant.width/2);
+    assert(box.min.z>=-plant.depth/2&&box.max.z<=plant.depth/2);
+  }
+});
+
+test('gate break and perpendicular return use independent planting intervals',()=>{
+  const batch=construction(),frame0=frame(batch);
+  const half=1.6;
+  for(const [x,w,id] of [[-1.5-half,3,'west'],[2+half,4,'east']]){
+    const plant=gardenShrub(frame0.at(x,0,0),id,'hedge',{width:w});
+    assert(plant.roots.length>1);
+    assert(plant.triangles<=2000*w);
+  }
+  const turn=gardenShrub(frame0.at(5,0,-2.62,Math.PI/2),'return','loose',{width:4});
+  assert(turn.roots.every(([x,y,z])=>x===5&&y===0&&z<-.62));
+  assert(turn.triangles<=8000);
+  for(const m of batch.finish(new Group()).children){
+    const p=m.geometry.attributes.position;
+    for(let i=0;i<p.count;i++)assert(Math.abs(p.getX(i))>=half);
+  }
+});
+
+test('instance identity and flower stream are independent',()=>{
+  const a=specimen('bank'),b=specimen('bank'),c=specimen('bank',{flowers:false}),d=specimen('bank',{},'plot/right');
+  assert.deepEqual(a.leaf.attributes.position.array,b.leaf.attributes.position.array);
+  assert.notDeepEqual(a.leaf.attributes.position.array,d.leaf.attributes.position.array);
+  assert.deepEqual(a.wood.attributes.position.array,c.wood.attributes.position.array);
+  assert(a.plant.blooms>0);
+  assert.equal(c.plant.blooms,0);
+  assert.equal(a.plant.triangles-c.plant.triangles,5*a.plant.blooms);
+  // Blooms are triangles. After excluding those, every four-vertex spray
+  // and crown patch should land in its original position.
+  const plain=[],p=a.leaf.attributes.position.array;
+  for(let i=0;i<p.length;i+=12){
+    if(p[i+6]===p[i+9]&&p[i+7]===p[i+10]&&p[i+8]===p[i+11])continue;
+    plain.push(...p.subarray(i,i+12));
+  }
+  assert.deepEqual(new Float32Array(plain),c.leaf.attributes.position.array);
+});
+
+test('invalid plant requests fail before geometry emission',()=>{
+  const empty=frame({quad:()=>assert.fail('Unexpected geometry')});
+  for(const opts of [{width:Infinity},{height:NaN},{depth:0},{width:61},{flowers:'no'}])
+    assert.throws(()=>gardenShrub(empty,'plant','bank',opts),/garden dimensions|flowering state/);
+  assert.throws(()=>gardenShrub(empty,'plant','screen',{flowers:true}),/bloom/);
+  assert.throws(()=>gardenShrub(empty,'plant','other'),/garden form/);
+  assert.throws(()=>gardenShrub(empty,'','loose'),/garden ID/);
+});

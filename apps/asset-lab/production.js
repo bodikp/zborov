@@ -9,6 +9,14 @@ import {reviewCamera} from './regional.js';
 import {familyById} from '../../assets/architecture/catalog.js';
 import {connectCamera,readCamera} from '../../assets/scenes/lab-camera.js';
 import {init} from './engine.js';
+import {Group} from 'three';
+import {assemble as assembleProperty,studies as propertyViews} from '../../assets/scenes/property-studies.js';
+import {boundaries,mechanisms} from '../../assets/scenes/property-edge.js';
+import {gardenForms} from '../../assets/vegetation/garden.js';
+import {residentialFinishes} from '../../assets/materials/residential.js';
+import {finishLibrary} from '../../assets/materials/architecture.js';
+import {construction} from '../../assets/architecture/batch.js';
+import {frame} from '../../assets/architecture/components.js';
 import {homestead} from '../../assets/scenes/homestead.js';
 import {wayside} from '../../assets/architecture/wayside.js';
 import {landmarks} from '../../assets/scenes/landmarks.js';
@@ -19,9 +27,125 @@ const $=id=>document.getElementById(id);
 // of the 2026 camera register and its isolated daylight pages.
 const studies=landmarks.filter(p=>['manor','sophia','margaret','chapel'].includes(p.id))
   .map(p=>({...p,id:p.id+'-1955',source:p.id,year:1955,label:p.label+' · Study',title:p.title+' · Approximate exterior'}));
+// The existing Lab yard is a removable inspection layer, separate from the
+// measured village. Reuse its position, lighting, controls and visitor camera.
+const residential={id:'property',year:2026,label:'Residential plots',kind:'property',title:'Residential plots'};
+const params=new URLSearchParams(location.search);
+const first=params.get('view');
+let shot=Object.hasOwn(propertyViews,first)?first:'property',overrides={};
+let yard,lot,library,legacy,anchor,activeSite,activeOptions;
+const controls=new Map();
+const choices={
+  pattern:['Fence',Object.entries(boundaries).map(([key,[name]])=>[key,name])],
+  mechanism:['Vehicle gate',Object.entries(mechanisms).map(([key,[name]])=>[key,name])],
+  plant:['Front planting',gardenForms.map(f=>[f.id,f.name])],
+  drainage:['Roadside',[['grass','Grass verge'],['channel','Grate and kerb'],['ditch','Ditch and culvert']]],
+  tracks:['Driveway',[['full','Full width'],['tracks','Wheel tracks']]]
+};
+const labels={wall:'Wall',roof:'Roof',plinth:'Base',frame:'Window frame',metal:'Metal',paving:'Paving',road:'Road',ground:'Garden'};
+for(const [key,group] of Object.entries(residentialFinishes)){
+  choices[key]=[labels[key],Object.entries(group).filter(([id])=>id!=='patch').map(([id,m])=>[id,m.name])];
+}
+for(const [key,[name,options]] of Object.entries(choices)){
+  const el=document.createElement('select'),label=document.createElement('label');
+  el.id='plot-'+key;label.htmlFor=el.id;label.textContent=name;
+  for(const [value,title] of options)el.add(new Option(title,value));
+  el.onchange=()=>{
+    const was=overrides;
+    if(Object.hasOwn(residentialFinishes,key))overrides={...overrides,finishes:{...overrides.finishes,[key]:el.value}};
+    else overrides={...overrides,[key]:key==='tracks'?el.value==='tracks':el.value};
+    try{showLot(false)}
+    catch(e){overrides=was;fillLotControls();notice(e.message)}
+  };
+  controls.set(key,el);
+  $('plotParts').append(label,el);
+}
+for(const [key,v] of Object.entries(propertyViews))$('plotCamera').add(new Option(v.label,key));
+$('plotCamera').value=shot;
+$('plotCamera').onchange=()=>{
+  const previous=propertyViews[shot].site;
+  shot=$('plotCamera').value;
+  if(previous!==propertyViews[shot].site)overrides={};
+  const url=new URL(location.href);url.searchParams.set('view',shot);
+  history.replaceState(null,'',url);route();
+};
+$('plotReset').onclick=()=>{overrides={};showLot(true)};
+function fillLotControls(){
+  const {plot}=lot.info;
+  for(const [key,select] of controls)select.value=key==='tracks'?(plot.tracks?'tracks':'full'):
+    plot[key]??plot.home.finishes[key];
+  const {home,aux}=plot;
+  $('plotSize').textContent=home.width+' × '+home.depth+' m · '+(aux.family==='barn'?'Barn':aux.attached?'Attached garage':aux.doors===2?'Double garage':'Garage');
+  $('familyLink').textContent='Compare saved design';
+  $('familyLink').href='discovery.html#build/'+shot;
+}
+function inspectionYard(grid,height){
+  yard=new Group();
+  const {u,v}=landmarks.find(p=>p.id==='homestead');
+  const [x,z]=grid(u,v);
+  anchor={x,z,y:height(x,z),grid,height};
+  yard.position.set(x,anchor.y,z);
+  return yard;
+}
+function unmount({keepMaps=false}={}){
+  if(!lot)return;
+  yard.remove(lot.group);
+  lot.group.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}});
+  if(!keepMaps){library.dispose();library=null}
+  lot=activeSite=activeOptions=null;
+}
+function showLot(reset){
+  const camera=propertyViews[shot];
+  const old=reset?null:pose(),before=yard.position.y;
+  // Moving between views of the same house needs only a camera change.
+  if(!lot||activeSite!==camera.site||activeOptions!==overrides)mount(camera);
+  fillLotControls();
+  const position=([u,h,w])=>yard.localToWorld(yard.position.clone().set(u,h,w)).toArray();
+  engine.inspectLayer(true);
+  if(reset)engine.direct(position(camera.eye),position(camera.target),camera.fov);
+  else{
+    // A deep drain may lift the test surface above the village terrain.
+    for(const point of [old.eye,old.target])point[1]+=yard.position.y-before;
+    engine.direct(old.eye,old.target,old.fov);
+  }
+}
+function mount(v){
+  // Reuse the metric tile maps across edits. Build before removing the
+  // displayed model so a rejected combination keeps the last valid plot.
+  library??=finishLibrary(engine.settings.software);
+  const built=assembleProperty(v.site,library,overrides,false);
+  unmount({keepMaps:true});
+  lot=built;
+  if(legacy)legacy.visible=false;
+  const {width,rear,roadZ,drainage}=lot.info.plot;
+  // Keep the hollow of the ditch above the unmodified visitor terrain.
+  const {x,y,z,height}=anchor;
+  let lift=0;
+  for(let u=-width/2;u<=width/2;u++)for(let w=rear;w<=roadZ+5.72;w++){
+    const drain=drainage==='ditch'&&w>roadZ-3&&w<roadZ;
+    lift=Math.max(lift,height(x+u,z+w)-y+(drain?.64:w>roadZ-3?.15:.055));
+  }
+  yard.position.set(x,y+lift,z);
+  // Close the temporary bench down to the ground where the grade falls away.
+  const apron=construction(),t=frame(apron);
+  const row=[[-width/2,rear],[width/2,rear],[width/2,roadZ+5.7],[-width/2,roadZ+5.7]];
+  for(let i=0;i<4;i++){
+    const [a,b]=row[i],[c,d]=row[(i+1)%4];
+    const n=Math.ceil(Math.hypot(c-a,d-b));
+    const edge=(j,lower)=>{
+      const u=a+(c-a)*j/n,w=b+(d-b)*j/n;
+      return [u,lower?height(x+u,z+w)-y-lift-.1:w<lot.info.plot.gateZ?-.006:w>roadZ?-.08:lot.info.edge.grade(w)-.012,w];
+    };
+    for(let j=0;j<n;j++)t.quad('earth',0xa39870,edge(j,true),edge(j+1,true),edge(j+1,false),edge(j,false));
+  }
+  apron.finish(lot.group,library);
+  yard.add(lot.group);
+  activeSite=v.site;activeOptions=overrides;
+}
+
 const regional=[2026,1955].map(year=>({id:'regional-'+year,title:'Regional houses',label:'Regional houses',year,kind:'regional'}));
 const monuments=wayside.map(p=>({...p,label:p.name,title:p.sk,kind:'wayside'}));
-const scenes=[...landmarks,...studies,...regional,...monuments,{id:'duklianska',title:'G13 · Duklianska',label:'Duklianska · G13',year:2026}];
+const scenes=[...landmarks,...studies,residential,...regional,...monuments,{id:'duklianska',title:'G13 · Duklianska',label:'Duklianska · G13',year:2026}];
 const cameras={duklianska:3,manor:0,sophia:1,footbridge:2,village:3,'village-1955':3,
   bridge:4,margaret:5,chapel:6,valley:7,homestead:3};
 const place=$('place'),panel=$('panel'),message=$('notice');
@@ -44,7 +168,7 @@ function walking(on){
   if(on&&!active)notice('Move closer to the ground to start walking.');
   press($('walk'),active);press($('fly'),!active);$('altitude').hidden=active;
 }
-const storage=()=>'lab.camera.'+current.id;
+const storage=()=>'lab.camera.'+current.id+(current.kind==='property'?'/'+shot:'');
 let distance=20;
 function pose(){
   if(!engine)return;
@@ -64,20 +188,29 @@ function route(){
   const {id,title,year,kind}=current;
   place.value=id;
   $('streetControls').hidden=id!=='duklianska';
-  $('geometry').hidden=id==='duklianska';
+  const property=kind==='property';
+  $('plotControls').hidden=!property;
+  $('walk').disabled=property;
+  $('geometry').hidden=id==='duklianska'||property;
   stopStreet();
   $('context').textContent=kind==='demo'?'Fictional furnished yard · Integration study':title+' · '+year;
+  if(property)$('context').textContent='Illustrative property · 2026 · Fly to inspect';
   const sceneId=kind==='wayside'?'village':current.source?'village-1955':kind==='regional'?(year===1955?'village-1955':'village'):id;
-  $('familyLink').hidden=kind!=='regional'&&kind!=='wayside';
+  $('familyLink').hidden=!property&&kind!=='regional'&&kind!=='wayside';
   $('familyLink').textContent=kind==='wayside'?'Reference study':'House study';
   connectCamera($('geometry'),'./world/?scene#'+sceneId,sceneId,pose);
-  window.updateStudy?.({page:'production',id:sceneId,title:current.label+' · '+year,year,pose,from:'production',active:'render',settings:()=>{toggle(true);$('light').focus()}});
+  window.updateStudy?.({page:'production',id:sceneId,propertyView:property?shot:null,title:current.label+' · '+year,year,pose,from:'production',active:'render',settings:()=>{toggle(true);$('light').focus()}});
   $('comparisonLink').hidden=!['sophia','homestead','duklianska'].includes(id);
   connectCamera($('comparisonLink'),'validation.html?production&resume=production#'+id,id,pose);
   if(!engine)return;
   if(running)engine.stopTest();
   engine.era(year);walking(false);
-  if(kind==='castle')engine.look(0,true);
+  if(!property){unmount();overrides={}}
+  if(property){
+    if(!yard)engine.inspectLayer(true);
+    showLot(true);
+  }
+  else if(kind==='castle')engine.look(0,true);
   else if(kind==='wayside'){
     engine.direct(...monumentView(monumentStop(current),engine.camera.aspect));
     $('familyLink').href='heritage.html#'+id;
@@ -97,7 +230,12 @@ function route(){
     engine.direct([x+42,y+37,z+55],[x,y+3,z],48);
   }else engine.village(cameras[current.source??id]);
   distance=20;
-  engine.inspectLayer(kind==='demo');
+  if(kind==='demo'){
+    if(!yard)engine.inspectLayer(true);
+    if(!legacy){legacy=homestead(anchor.grid,anchor.height);legacy.position.set(0,0,0);yard.add(legacy)}
+    legacy.visible=true;yard.position.set(anchor.x,anchor.y,anchor.z);
+  }
+  if(!property)engine.inspectLayer(kind==='demo');
   const setup=id==='duklianska'?startStreet(engine).catch(e=>notice(e.message,true)):null;
   try{$('restore').disabled=!localStorage.getItem(storage())}catch{$('restore').disabled=true}
   return setup;
@@ -204,7 +342,7 @@ async function start(){
     if(engine)history.replaceState({lab:{id:current.id,pose:pose()}},'');
   });
   $('stats').open=new URLSearchParams(location.search).has('test');
-  const E=engine=await init({layer:homestead,dragScene:dragPreference($('grab'),$('turn')),aimSpot:$('aimSpot')});
+  const E=engine=await init({layer:inspectionYard,dragScene:dragPreference($('grab'),$('turn')),aimSpot:$('aimSpot')});
   $('controls').disabled=$('joystick').hidden=false;
   $('quality').value=E.settings.profile;
   $('quality').onchange=()=>E.quality('profile',$('quality').value);
