@@ -1,4 +1,4 @@
-import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
+import {cushion,hayfield} from './contact.js'
 import {createAsset} from '../household/catalog.js'
 import {surface} from '../household/surfaces.js'
 import * as T from 'three'
@@ -39,6 +39,7 @@ function chair(p,guest){
 }
 export const seating={radius:.44,top:.744,offset:.802,forward:.032,guest:.009,host:.003,base:.16}
 function cafe(p,place,people){
+ const pads=[]
  const table=group(p)
  table.name='Table'
  const {radius,top,offset,forward}=seating
@@ -50,10 +51,11 @@ function cafe(p,place,people){
   const seat=group(p,s*offset,0,0)
   seat.rotation.y=-s*PI/2
   chair(seat,s<0)
-  mesh(seat,new RoundedBoxGeometry(.453,.061,.413,3,.021),surface('linen'),0,.456,0)
   const id=s<0?'guest':'host'
   seat.name=id+' chair'
-  place(person(seat,id,people[id]),0,seating[id],forward)
+  const actor=person(seat,id,people[id])
+  place(actor,0,seating[id],forward)
+  pads.push(cushion(seat,actor))
   const cup=group(table,s*.222,top,.16)
   contact(cup,0,0,.23,.23,.57,.002)
   drum(cup,white,0,.007,0,.082,.063,.014)
@@ -81,6 +83,7 @@ function cafe(p,place,people){
    oval(p,i%2?0xbe332a:0xd64939,x+.21*sin(i),.739+.094*cos(i*8),-1.5+.2*cos(i),.041,.047,.045)
   }
  }
+ return ()=>{for(const deform of pads)deform()}
 }
 function farm(p,place,people){
  const cart=group(p,-2.65,0,-2.62),model=household()
@@ -96,36 +99,7 @@ function farm(p,place,people){
  }
  for(let i=0;i<12;i++)box(p,wood,2.7+i*.99,.56,-2,.105,1.12,.108)
  for(const y of [.42,.91])box(p,wood,8.25,y,-2,11.2,.099,.06)
- // A drift of individual cut stalks.
- const hay=new T.InstancedMesh(new T.CylinderGeometry(.002,.003,1,4),new T.MeshStandardMaterial(),4200)
- const m=new T.Object3D(),loose=[]
- for(let i=0;i<hay.count;i++){
-  const r=.92*Math.sqrt(i/hay.count)
-  m.position.set(.32+r*sin(i*4),.015+.17*(1-r)**2*(1+sin(i)),1.2+r*cos(i*4)*.57)
-  if(m.position.z<1.08&&Math.abs(m.position.x-.44)<.46)loose.push([i,m.position.clone()])
-  m.rotation.set(0,i*1.01,PI/2+.046*sin(i*7))
-  m.scale.y=.29+.18*cos(i*3)
-  m.updateMatrix();hay.setMatrixAt(i,m.matrix);hay.setColorAt(i,new T.Color().setHSL(.1+.025*sin(i),.47,.39+.17*cos(i)))
- }
- hay.name='Hay'
- p.add(hay)
- // Bend the loose fringe beneath the moving rake. Recompute from the
- // undisturbed positions so reversing the playhead never accumulates drift.
- const rake=farmer.root.getObjectByName('Hay rake')
- const point=new T.Vector3(),matrix=new T.Matrix4()
- return ()=>{
-  if(!hay.visible)return
-  p.worldToLocal(rake.getWorldPosition(point))
-  const load=T.MathUtils.clamp((.18-point.y)/.085,0,1)
-  for(const [i,{x,y,z}] of loose){
-   const d=((x-point.x)/.37)**2+((z-point.z)/.24)**2
-   const bend=load*Math.max(0,1-d)**2
-   hay.getMatrixAt(i,matrix)
-   matrix.setPosition(x-.036*bend,Math.max(.008,y*(1-.6*bend)),z-.052*bend)
-   hay.setMatrixAt(i,matrix)
-  }
-  hay.instanceMatrix.needsUpdate=true
- }
+ return hayfield(p,farmer,people.farmer.strokes)
 }
 export function setting(p,old,map,people){
  const actors=[]
@@ -167,10 +141,11 @@ export function setting(p,old,map,people){
 
   walker.root.rotation.y=u<11?PI/2:-PI/2
   for(const a of actors)if(a.root.visible&&a.root.parent.visible)a.update(t)
-  respond?.()
+  respond(t)
  }
- function isolate(id){
+ function isolate(id,view){
   const keep={farmer:['farmer','Hay'],hen:['hen'],guest:['guest chair','Table']}
+  if(view==='exchange')keep.guest.push('host chair')
   for(const obj of stage.children)obj.visible=!id||keep[id].includes(obj.name)
  }
  return {update,isolate}

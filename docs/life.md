@@ -78,3 +78,39 @@ A separate reviewer had no prior captures or builder verdict. Brief and source d
 - **Guest.** The checked jacket and jeans match RB05. The hand clears the chin and the elbow floats clear of the table in side f54. The hand withdraws around 11.5 s. The f54 shoe study improved from Fail to Partial after the heel adjustment and new contact shadows. The revised samples show stable feet through the lean and release. Portrait shading improved. The hard hairline, angular elbow and weak cushion compression still show the model. Eye contact and turn-taking require another view and a partner clip.
 
 The recheck used the same isolation cameras and body views. The revised guest was captured again at 15 fps. The final grip check uses f16 and f76 and a diagnostic 9 fps export of the unchanged stroke timing. Keep these findings provisional. No subject has passed photographic or motion parity.
+
+## Five rounds after the pilot
+
+The base was `784701a`, with the Life studies from `028de2e`. A separate review agent followed all five rounds. The reviewer saw the brief and earlier pilot findings, then the unmarked current images and the corresponding earlier views. The reviewer reserved the side views until the other images had been assessed. The later comparisons therefore benefit from earlier observations. The 960 × 600 stills use the original cameras and daylight. Three additional camera presets on the same page show the palm side of the upper grip, the far sleeve and both faces at the table. The Both guests view keeps both chairs in isolation.
+
+| Round | What changed | What the reviewer saw |
+|---|---|---|
+| 1 · 8 stills | Subdivide the sleeves and hands in the original skin. Blend colours at the cuffs and keep four normalized bone weights. | The farmer's hands better match the face and the elbows look rounder. The upper fist remains a wedge and the guest's checks bend into a sharp V. |
+| 2 · 9 stills | Pinch the felt crown, shape the brim, refine the head meshes and retime eyelid closure after the captured pose. | The crown and band separate. Both pairs of lids close at the sampled instants. A gap remains at the guest's temple. A subsequent geometry check found an empty strand layer. The round 2 hair observations apply to the underlying mesh alone. |
+| 3 · 11 stills | Attach feather layers, comb and wattles to the bird. Aim and close the beak on different kernels. | The two grains lift at different positions. Flat feather roots interrupt the mottled wing and the wattle looks round. Check the rear view before accepting the edge. |
+| 4 · 18 stills | Shift weight through the farmer's knees, bend loose stalks along the captured draw and compress the café seat at the moving garment vertices. | Stance and the cushion edge improve. The reviewer saw the shaft crossing the brim at side f76. A 3D check confirmed that it also crossed the face. |
+| 5 · 32 stills and 6 paired views | Offset the shaft and shoulder on the lift. Shade the brow and both grips. Fit strands to the guest's actual skinned surface. Tuck feather roots under the wing and narrow the wattles. | See the recheck below. |
+
+### Geometry recheck
+
+- The farmer's [lift](https://zborov-lab.bodikp.chatgpt.site/life.html#1950/farmer/reverse/76/solo) clears the face and hat. The 120 Hz sweep gives minimum sampled clearances of 14.5 mm and 33.9 mm, using an 18 mm radius along the shaft. The feet and toes remain within 0.1 mm of their anchors. The lowest tooth ranges from 1 to 179 mm above the soil. The maximum horizontal movement of a stem centre between f16 and f25 is 124 mm. The fringe returns to rest. No permanent pile accumulates.
+- Both hen skins pass the [first](https://zborov-lab.bodikp.chatgpt.site/life.html#1950/hen/contact/30/solo) and [second](https://zborov-lab.bodikp.chatgpt.site/life.html#1950/hen/contact/51/solo) beak tests within 3 mm. Kernel centres start 16 mm apart. They follow the tip on pickup and disappear, then reset before the loop. One toe vertex is checked for slip. The tests cannot establish swallowing or live bird timing.
+- The guest's lowest sampled upper cushion surface rises from 449 mm at [rest](https://zborov-lab.bodikp.chatgpt.site/life.html#2026/guest/contact/0/solo) to 464 mm in the [lean](https://zborov-lab.bodikp.chatgpt.site/life.html#2026/guest/contact/54/solo). The four heel and ball probes stay within 2 mm of the paving through 484 poses. The closest body vertex over the table clears it by 2.2 mm. These are vertex and joint checks, with no guarantee of full surface separation between samples.
+
+### Independent recheck · Life judge v1
+
+| Subject | Photographic stills | Appearance evidence | Motion realism | Action evidence |
+|---|---|---|---|---|
+| Farmer | Fail | Partial | Unverified | Partial |
+| Hen | Fail | Partial | Unverified | Partial |
+| Guest | Fail | Partial | Unverified | Partial |
+
+- **Farmer.** At [side f76](https://zborov-lab.bodikp.chatgpt.site/life.html#1950/farmer/side/76/solo) and f80 the handle runs continuously in front of the brim. The portrait and full figure confirm the separation. The palm view shows curled fingertips at f16, with a loose-looking wrap. The upper fist still reads as a rigid shape. The straw response does not yet show the weight of a gathered bundle.
+- **Hen.** The [wing](https://zborov-lab.bodikp.chatgpt.site/life.html#1950/hen/clothes/0/solo) blends into the mottled body more convincingly and the wattle is slimmer. Tail roots and a narrow one-sided fan remain conspicuous in the rear view. Follow the two grain pickups at f30–32 and f51–53.
+- **Guest.** The [far arm](https://zborov-lab.bodikp.chatgpt.site/life.html#2026/guest/reverse/54/solo) reveals the supporting palm. The hair outline is softer, with fine dots near the ear and a straight lock above the brow. The checks still form a hard V over the elbow. The [paired view](https://zborov-lab.bodikp.chatgpt.site/life.html#2026/guest/exchange/54) exposes the partner's eye line during the lean.
+
+The final solo clips repeat the cycle twice. Farmer and hen use all poses at 27 and 30 fps respectively, at 448 × 280. The guest uses every other pose at 15 fps, at 512 × 320. The register and source limitations above still apply.
+
+The reviewer used ordered samples from Video Understanding. At 1.00 and 1.70 seconds the hen reaches the grain. The tail still lifts as a unit. The guest brings her hand up as she leans forward, withdraws it around 11.5 seconds and returns to stacked hands by 12.75 seconds. The additional paired stills at f0, f54, f180, f348 and f389 show both participants. They face one another at the start and end. The guest's gaze drops towards her hand in the middle. The paired frames do not establish eye contact or conversational timing.
+
+The farmer's boots hold position. The teeth enter the straw around 0.56–0.67 seconds and lift clear around 2.74–2.85 seconds, with little visible change to the pile. No large pose jump was evident around the sampled joins at 4.78 seconds for the farmer, 3.80 seconds for the hen or 16.13 seconds for the guest. Continuous playback, real-world timing and task resistance remain unverified. Keep the photographic and motion judgments separate.

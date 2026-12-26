@@ -12,7 +12,10 @@ Adapted from Female_Adult_05 and Male_Adult_08 (café guests), Male_Adult_07
 Bird_Chicken_Brown_01 and Bird_Chicken_White_01 supply the skinned hens.
 Feather normal maps are derived from the bump maps. Pecking is hand animated.
 Rocketbox table gestures, walking cycles and an idle pose were transferred
-to these rigs in Blender. Blink, expression and tool constraints are local.
+to these rigs in Blender. Local changes include skin subdivision, colour
+adjustments, hair strands, the felt hat, feather layers, comb and wattles.
+Eyelids, expression, boot placement, grips, cloth compression on the chairs
+and the response of cut hay are animated locally.
 MIT License
 
 Copyright (c) 2020 Microsoft

@@ -15,7 +15,7 @@ function include(path,source){
  hash.update(bytes)
 }
 for(const name of ['life.js','life.html','life.css'])include('dist/'+name,'apps/asset-lab/'+name)
-for(const name of ['actors','hens','people','settings','studies'])include(root+name+'.js','assets/life/'+name+'.js')
+for(const name of ['actors','contact','detail','hens','people','plumage','settings','studies'])include(root+name+'.js','assets/life/'+name+'.js')
 for(const name of ['assets/household/surfaces.js','packages/world/life.js'])include('dist/'+name,name)
 include('package-lock.json')
 for(const name of ['soil.jpg','paving.jpg'])include(root+name)

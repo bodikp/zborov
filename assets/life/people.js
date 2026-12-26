@@ -1,8 +1,9 @@
+import {sleeves,refine,felt,hair} from './detail.js'
 import {surface} from '../household/surfaces.js'
 import {studies,seconds} from './studies.js'
 import * as T from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
-import {group,drum,box,mesh,pinBranches} from './actors.js'
+import {group,box,mesh,pinBranches} from './actors.js'
 
 const v=(...args)=>new T.Vector3(...args)
 const pos=o=>o.getWorldPosition(v())
@@ -91,12 +92,31 @@ function reach(model,side,tool,height,pole){
  point(joint('Finger01'),joint('Finger02'),at(.002,-.028,.02))
 }
 
+// Crossfade the ten overlapping source frames at the loop boundary.
+export function rakePose(strokes,t){
+ const n=strokes.length-10,u=t*studies.farmer.fps%n,i=Math.floor(u)
+ const key=j=>strokes[j].map((x,k)=>j<10?T.MathUtils.lerp(strokes[n+j][k],x,j/10):x)
+ const next=key((i+1)%n)
+ return key(i).map((a,k)=>T.MathUtils.lerp(a,next[k],u-i))
+}
+
 // Retain the captured weight shift, reach, lateral sweep and shoulder turn.
 // Fit a fixed-length wooden rake and solve elbows for its two grips.
 function rake(root,model,strokes){
  const tool=group(root),wood=surface('wood')
  tool.name='Hay rake'
- const handle=drum(tool,wood,0,.86,0,.016,.018,1.72)
+ const finish=wood.clone()
+ finish.vertexColors=true
+ const handle=mesh(tool,new T.CylinderGeometry(.016,.018,1.72,32,120),finish,0,.86,0)
+ const positions=handle.geometry.attributes.position
+ const colour=[]
+ for(let i=0;i<positions.count;i++){
+  const y=positions.getY(i)+.86
+  const gap=Math.min(Math.abs(y-1.165),Math.abs(y-1.42))
+  const light=.41+.59*T.MathUtils.smoothstep(gap,.024,.071)
+  colour.push(light,light,light)
+ }
+ handle.geometry.setAttribute('color',new T.Float32BufferAttribute(colour,3))
  // The household board texture runs along U. Map the grain up the handle.
  const uv=handle.geometry.attributes.uv
  for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getY(i)*1.5,uv.getX(i)*.18)
@@ -104,26 +124,41 @@ function rake(root,model,strokes){
  for(let i=-6;i<=6;i++)box(tool,wood,.046*i,-.029,-.034,.012,.098,.014).rotation.x=.72
  const spine=bone(model,'Spine'),head=bone(model,'Head')
  const plant=pinBranches(spine,bone(model,'L_Thigh'),bone(model,'R_Thigh'))
+ const origin=model.position.clone()
+ const stance=['L','R'].map(side=>{
+  const [hip,knee,foot]=['Thigh','Calf','Foot'].map(n=>bone(model,side+'_'+n))
+  const anchor=root.worldToLocal(pos(foot))
+  const sole=rotation(root).invert().multiply(rotation(foot))
+  return {hip,knee,foot,anchor,sole,side}
+ })
  const rest=model.getObjectsByProperty('isBone',true).map(o=>[o,o.quaternion.clone()])
  return t=>{
   for(const [o,q] of rest)o.quaternion.copy(q)
-  const n=strokes.length-10,u=t*studies.farmer.fps%n,i=Math.floor(u)
-  const key=j=>strokes[j].map((x,k)=>j<10?T.MathUtils.lerp(strokes[n+j][k],x,j/10):x)
-  const next=key((i+1)%n)
-  const [x,y,z,shift,twist,tilt]=key(i).map((a,k)=>T.MathUtils.lerp(a,next[k],u-i))
+  const [x,y,z,shift,twist,tilt]=rakePose(strokes,t)
+  const load=T.MathUtils.smoothstep(z,.16,.56)
+  const lift=T.MathUtils.smoothstep(y,-.072,.075)
+  model.position.copy(origin).add(v(.12*shift,-.015-.028*load,.029*load))
   const lean=.27+.65*z-.28*y
   const bend=angle=>new T.Quaternion().setFromAxisAngle(v(1,0,0),angle)
   root.updateWorldMatrix(true,true)
   const facing=rotation(root)
   function localTurn(o,q){turn(o,facing.clone().multiply(q).multiply(facing.clone().invert()))}
-  localTurn(spine,new T.Quaternion().setFromEuler(new T.Euler(lean,-twist*.64,-shift*.55,'YXZ')))
+  localTurn(spine,new T.Quaternion().setFromEuler(new T.Euler(lean,-twist*.64,-shift*.55-.065*lift,'YXZ')))
   plant()
+  // Let the knees take the load as the teeth reach out. Constrain the
+  // entire boot, including its pitch and toe direction, in yard space.
+  for(const {hip,knee,foot,anchor,sole,side} of stance){
+   const pole=v(side==='L'?.14:-.14,0,1).applyQuaternion(facing)
+   solveLimb(hip,knee,foot,root.localToWorld(anchor.clone()),pole)
+   turn(foot,facing.clone().multiply(sole).multiply(rotation(foot).invert()))
+  }
   localTurn(head,bend(.2-lean*.35))
   // Keep the captured shaft direction, rolling the head level across the soil.
   const incline=-.56+tilt*.14
   const pitch=-Math.acos(Math.cos(.24)*Math.cos(incline))
   const yaw=Math.atan2(Math.sin(.24),-Math.cos(.24)*Math.sin(incline))
-  tool.rotation.set(pitch,yaw,0,'YXZ')
+  // Sweep the shaft past the right shoulder on the lift, clear of the brim.
+  tool.rotation.set(pitch,yaw+.135*lift,0,'YXZ')
   // Support the bottom corner of the tilted teeth, including their thickness.
   const depth=.029*Math.cos(pitch)-.034*Math.sin(pitch)+.049*Math.cos(pitch+.72)+.007*Math.abs(Math.sin(pitch+.72))
   tool.position.set(.236+x*.49,.001+depth+Math.max(0,y+.09)*.84,.955+.55*z)
@@ -141,8 +176,11 @@ function expression(model,id){
  const offset=['guest','host','neighbour','pedestrian','farmer'].indexOf(id)*1.67
  return t=>{
   const phase=t+offset
-  const interval=id==='guest'?seconds(id)/4:4.13
-  const blink=Math.exp(-(((phase%interval-1.2)/.063)**2))
+  // Close faster than the lids open. The guest's blink times follow
+  // the changes in gaze and the release from the long forward lean.
+  const pulse=d=>Math.exp(-((d/(d<0?.046:.081))**2))
+  const blink=id==='guest'?Math.max(...[1.13,5.46,8.14,11.68,14.52].map(x=>pulse(t%seconds(id)-x))):
+   id==='farmer'?pulse(t%seconds(id)-2.58):pulse(phase%4.13-1.2)
   for(let i=0;i<2;i++){
    joints[i].position.lerpVectors(rest[i],rest[i+2],.76*blink)
    joints[i+2].position.lerpVectors(rest[i+2],rest[i],.22*blink)
@@ -158,14 +196,11 @@ function expression(model,id){
 
 function feltHat(model){
  const head=bone(model,'Head'),hat=group(model)
+ hat.name='Felt hat'
  hat.position.copy(model.worldToLocal(pos(head)))
  hat.position.y+=.157
  hat.rotation.x=-.16
- const profile=[[.001,.093],[.068,.099],[.088,.078],[.103,.011],[.112,.002],[.159,-.009],[.16,-.003],[.103,.012]]
- const crown=mesh(hat,new T.LatheGeometry(profile.map(pair=>new T.Vector2(...pair)),48),0x544336)
- crown.material.side=T.DoubleSide
- drum(hat,0x382c22,0,.025,0,.1,.105,.033)
- hat.scale.z=1.12
+ felt(hat)
  head.attach(hat)
 }
 
@@ -173,16 +208,31 @@ export function person(parent,id,asset){
  const root=group(parent),model=asset.scene
  root.name=id
  root.add(model)
+ root.updateWorldMatrix(true,false)
+ model.updateMatrixWorld(true)
  model.traverse(o=>{
   if(!o.isSkinnedMesh)return
   o.castShadow=o.receiveShadow=true
   o.frustumCulled=false
   const m=o.material
+  if((id==='farmer'||id==='guest')&&m.name.endsWith('_body'))sleeves(o,id==='farmer')
+  if(id==='guest'&&m.name.endsWith('_opacity'))refine(o,n=>n==='Bip01_Head'?.24:0)
+  if((id==='guest'||id==='farmer')&&m.name.endsWith('_head')){
+   const p=v(),toModel=model.matrixWorld.clone().invert().multiply(o.matrixWorld)
+   // The brim excludes the sky above the temples even on the sunlit side.
+   const shade=(_,i)=>{
+    o.getVertexPosition(i,p).applyMatrix4(toModel)
+    const light=1-.45*T.MathUtils.smoothstep(p.y-.11*p.z,1.635,1.738)
+    return [light,light,light]
+   }
+   refine(o,n=>n==='Bip01_Head'?.29:n==='Bip01_MJaw'?.21:0,id==='farmer'?shade:null)
+  }
   if(m.transparent){
    m.alphaTest=.08;m.transparent=true;m.depthWrite=false;m.side=T.DoubleSide
   }
   if(m.map)m.map.anisotropy=8
  })
+ if(id==='guest')hair(model,bone(model,'Head'))
  const clip=asset.animations[0],mixer=new T.AnimationMixer(model)
  mixer.clipAction(clip).play()
  mixer.setTime(0)
@@ -195,10 +245,10 @@ export function person(parent,id,asset){
  const headPose=head.quaternion.clone()
  const feet=id==='guest'?seatedFeet(root,model):null
  function update(t){
-  animateFace(t)
-  if(work){work(t);return}
+  if(work){work(t);animateFace(t);return}
   if(walking){
    mixer.setTime(1/30+t%duration)
+   animateFace(t)
    model.position.z=0
    model.position.z=-model.worldToLocal(pos(pelvis)).z
    return
@@ -212,6 +262,7 @@ export function person(parent,id,asset){
   headPose.copy(head.quaternion)
   const nod=.042*Math.sin(id==='guest'?t*16*Math.PI/seconds(id):3*t+1)
   head.rotateZ(nod)
+  animateFace(t)
  }
  update(0)
  return {root,head,update}

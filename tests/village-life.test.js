@@ -1,10 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync} from 'node:fs'
-import {Group,Vector3} from 'three'
+import {Group,Matrix4,Vector3} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {hen} from '../assets/life/hens.js'
 import {person} from '../assets/life/people.js'
+import {cushion,hayfield} from '../assets/life/contact.js'
 import {seating} from '../assets/life/settings.js'
 import {studies,seconds,readStudy} from '../assets/life/studies.js'
 
@@ -45,7 +46,11 @@ for(const id of ['host','guest','neighbour','pedestrian','farmer','hen-brown','h
   if(id==='guest'||id==='host'){
    root.rotation.y=Math.PI/2
    root.position.set(seating.forward-seating.offset,seating[id],0)
-  }else if(!bird){
+   if(id==='guest')assert.ok(root.getObjectByName('Hair strands').geometry.attributes.position.count>1000)
+  }else if(bird){
+   root.rotation.y=-1
+   root.position.set(1.25,0,.15)
+  }else{
    root.rotation.y=.73
    root.position.set(-.52,0,.12)
   }
@@ -65,24 +70,84 @@ for(const id of ['host','guest','neighbour','pedestrian','farmer','hen-brown','h
   if(bird){
    sample(0)
    const planted=body.localToWorld(body.getVertexPosition(758,p)).clone()
+   const grains=[0,1].map(i=>root.getObjectByName('Grain '+i))
+   const targets=grains.map(k=>k.position.clone())
+   assert.ok(targets[0].distanceTo(targets[1])>.015)
    const hits=[]
    // Both exports have the same topology. Probe the actual beak tip and toe.
    for(let i=0;i<studies.hen.frames;i++){
     sample(i/studies.hen.fps)
     body.localToWorld(body.getVertexPosition(758,p))
     assert.ok(p.distanceTo(planted)<.0001)
-    body.localToWorld(body.getVertexPosition(656,p))
+    root.worldToLocal(body.localToWorld(body.getVertexPosition(656,p)))
     assert.ok(p.y>=0)
-    if(p.distanceTo(new Vector3(0,.0017,.237))<.003)hits.push(i)
+    for(const [j,target] of targets.entries()){
+     if(p.distanceTo(target)<.003)hits.push([i,j])
+     const dt=i-[30,51][j]
+     if(dt>0&&dt<4)assert.ok(grains[j].visible&&grains[j].position.distanceTo(p)<.00001)
+     if(dt===5)assert.equal(grains[j].visible,false)
+    }
    }
-   assert.deepEqual(hits,[30,51])
-   t.diagnostic('Grain contact on frames '+hits.join(' and '))
+   assert.deepEqual(hits,[[30,0],[51,1]])
+   sample(0)
+   grains.forEach((g,i)=>assert.ok(g.visible&&g.position.equals(targets[i])&&g.scale.y===.0017))
+   t.diagnostic('Distinct grain contacts on frames 30 and 51')
+  }
+  if(id==='farmer'||id==='guest'||bird){
+   const weights=body.geometry.attributes.skinWeight
+   for(let i=0;i<weights.count;i++){
+    const sum=weights.getX(i)+weights.getY(i)+weights.getZ(i)+weights.getW(i)
+    assert.ok(Math.abs(1-sum)<.001,'Skin weight at vertex '+i)
+   }
+  }
+  if(id==='farmer'||id==='guest'){
+   const eye=side=>world(side+'EyeBlinkTop').distanceTo(world(side+'EyeBlinkBottom'))
+   for(const side of ['L','R']){
+    sample(0)
+    const open=eye(side)
+    sample((id==='farmer'?70:34)/studies[id].fps)
+    assert.ok(eye(side)<.05*open)
+    sample(0)
+    assert.ok(Math.abs(eye(side)-open)<.00001)
+   }
   }
   if(id==='farmer'){
    const shaft=root.getObjectByName('Hay rake')
-   const boots=['L_Foot','R_Foot'].map(world)
+   const boots=['L_Foot','R_Foot','L_Toe0','R_Toe0'].map(world)
+   const stage=root.parent,straw=hayfield(stage,{root},asset.strokes)
+   const stems=stage.getObjectByName('Hay').instanceMatrix.array
+   sample(16/27);straw(16/27)
+   const reach=stems.slice()
+   sample(25/27);straw(25/27)
+   let displacement=0
+   for(let k=12;k<stems.length;k+=16){
+    displacement=Math.max(displacement,Math.hypot(reach[k]-stems[k],reach[k+2]-stems[k+2]))
+   }
+   t.diagnostic('Maximum straw transport between f16 and f25 (m) '+displacement)
+   assert.ok(displacement>.065&&displacement<.35)
+   sample(16/27);straw(16/27)
+   assert.deepEqual(stems,reach)
+   const pelvis=world('Pelvis').y
+   sample(28/27)
+   assert.ok(world('Pelvis').y-pelvis>.02)
    assert.equal(asset.strokes.length-10,studies.farmer.frames)
-   let min=Infinity,max=-Infinity,worst=0
+   const face=meshes.find(o=>o.material.name.endsWith('_head'))
+   const hat=root.getObjectByName('Felt hat')
+   const relative=new Matrix4()
+   function gap(mesh){
+    relative.copy(shaft.matrixWorld).invert().multiply(mesh.matrixWorld)
+    const a=mesh.geometry.attributes.position
+    let nearest=Infinity
+    for(let i=0;i<a.count;i++){
+     if(mesh.isSkinnedMesh)mesh.getVertexPosition(i,p)
+     else p.fromBufferAttribute(a,i)
+     p.applyMatrix4(relative)
+     const end=Math.max(0,p.y-1.72)
+     nearest=Math.min(nearest,p.x*p.x+p.z*p.z+end*end)
+    }
+    return Math.sqrt(nearest)-.018
+   }
+   let min=Infinity,max=-Infinity,worst=0,brimGap=Infinity,faceGap=Infinity
    for(let i=0;i<seconds(id)*120;i++){
     sample(i/120)
     for(const [j,s,y] of [[0,'L',1.165],[1,'R',1.42]]){
@@ -90,6 +155,7 @@ for(const id of ['host','guest','neighbour','pedestrian','farmer','hen-brown','h
      const target=new Vector3(j?-.074:.074,y,.028).applyAxisAngle(new Vector3(0,1,0),j?-.88:0)
      worst=Math.max(worst,grip.distanceTo(target))
      assert.ok(world(s+'_Foot').distanceTo(boots[j])<.0001)
+     assert.ok(world(s+'_Toe0').distanceTo(boots[j+2])<.0001)
      // Each fingertip wraps around the shaft in its own plane.
      for(let k=1;k<=4;k++){
       const name=s+'_Finger'+k
@@ -99,6 +165,8 @@ for(const id of ['host','guest','neighbour','pedestrian','farmer','hen-brown','h
       assert.ok(Math.hypot(tip.x,tip.z)>.017)
      }
     }
+    brimGap=Math.min(brimGap,...hat.children.map(gap))
+    faceGap=Math.min(faceGap,gap(face))
     let low=Infinity
     for(const tooth of shaft.children.slice(2)){
      const a=tooth.geometry.attributes.position
@@ -107,10 +175,36 @@ for(const id of ['host','guest','neighbour','pedestrian','farmer','hen-brown','h
     min=Math.min(low,min);max=Math.max(low,max)
    }
    t.diagnostic('Lowest tooth range (m) '+[min,max].join(' to ')+', worst wrist error (m) '+worst)
+   t.diagnostic('Minimum shaft clearance at head and hat vertices (m) '+[faceGap,brimGap])
+   assert.ok(faceGap>.01&&brimGap>.02)
    assert.ok(worst<.002&&min>=0&&min<.003&&max>.12)
   }
   if(id==='guest'||id==='host'){
    const {radius,offset,top,base}=seating
+   sample(0)
+   const chair=new Group()
+   chair.position.x=-offset;chair.rotation.y=Math.PI/2
+   // Reparent in the same world pose as the actual scene. A stale skin
+   // inverse on the first frame would otherwise produce an empty seat.
+   chair.add(root)
+   root.position.set(0,seating[id],seating.forward)
+   root.rotation.y=0
+   const compress=cushion(chair,{root})
+   const pad=chair.getObjectByName('Seat cushion')
+   const topGrid=pad.geometry.attributes.position
+   function pressure(frame){
+    sample(frame/30);compress()
+    let low=.487
+    for(let j=0;j<topGrid.count;j++){
+     if(pad.geometry.attributes.normal.getY(j)>.9)low=Math.min(low,topGrid.getY(j)+pad.position.y)
+    }
+    return low
+   }
+   const rest=pressure(0),lean=pressure(54)
+   assert.ok(rest>.44&&rest<.456)
+   if(id==='guest')assert.ok(lean-rest>.01&&lean<.47)
+   assert.equal(pressure(0),rest)
+   t.diagnostic('Pad surface in the seated area at f0 and f54 (m) '+[rest,lean])
    let low=Infinity,high=-Infinity,table=Infinity,seatMin=Infinity,seatMax=-Infinity,clear=Infinity
    for(let i=0;i<(id==='guest'?studies.guest.frames:114);i++){
     update(i/30);root.updateMatrixWorld(true)

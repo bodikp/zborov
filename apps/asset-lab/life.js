@@ -46,7 +46,7 @@ function reframe(){
 }
 function isolate(){
  const only=id&&solo.checked
- stage.isolate(only?id:'')
+ stage.isolate(only?id:'',view.value)
  scene.background=only?neutral:sky
  // Keep the shadow texel size small enough to inspect toes and fingertips.
  const extent=only?(id==='hen'?.54:2.1):6
@@ -203,7 +203,7 @@ window.onhashchange=()=>{
  if(readStudy(location.hash).year!==year)return location.reload()
  if(stage&&!canvas.hidden)select()
 }
-view.onchange=()=>{clearCompare();reframe();remember()}
+view.onchange=()=>{clearCompare();isolate();reframe();remember()}
 $('#reset').onclick=reframe
 $('#pause').onclick=()=>{clearCompare();pause(!paused)}
 $('#live').onclick=()=>{if(canvas.hidden||!stage)show(true)}
