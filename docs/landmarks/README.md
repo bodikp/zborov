@@ -1,6 +1,6 @@
 # Landmark evidence and model decisions
 
-Before editing, follow the [shared evidence procedure](../world-building.md#landmark-evidence). Each **inventory** lists sources and leads. Each **period file** records which features they support, what the model does with them and what still needs checking.
+Before editing, follow the [landmark modelling guide](modelling.md). Each **inventory** lists sources and leads. Each **period file** records which features they support, what the model does with them and what still needs checking.
 
 ## Košice · Staré Mesto
 
@@ -21,6 +21,10 @@ The [first Lab scene](../../kosice/square.md) includes a provisional 2026 cathed
 | Rákóczi manor · Rákociho kaštieľ | [Sources](rakoczi/evidence.md) | — | [1910](rakoczi/versions/1910.md) |
 | Timber belfry · Drevená zvonica | [Sources](belfry/evidence.md) | [2026](belfry/versions/2026.md) | — |
 | St John of Nepomuk · Sv. Ján Nepomucký | [Sources](nepomuk/evidence.md) | [2026](nepomuk/versions/2026.md) | — |
+
+## Independent review
+
+Read the period’s **Parity brief** before modelling or judging it. Give the reviewer the [judge prompt and run inputs](modelling.md#judge-prompt-v1). Record each verdict and the visible reason in the period file. A camera fit measures projection error only.
 
 ## Period coverage
 
@@ -62,4 +66,4 @@ For St Margaret and St Anne, compare the [aerial roof checks](parish-survey.md) 
 
 The first reviews reconstructed earlier choices from code, camera fits and comparisons. New sources are candidates for verification. Their inclusion does not establish what an earlier modeller saw. The 1910 study records hypotheses only.
 
-Use the [landmark procedure and new period template](../world-building.md#landmark-evidence) for a new source, model decision or state, then [record the comparison](../world-building.md#5-verify-and-record-the-result).
+Use the [new period template](modelling.md#period-template) for a new source, model decision or state, then [record the comparison](../world-building.md#5-verify-and-record-the-result).

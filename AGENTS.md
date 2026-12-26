@@ -4,7 +4,7 @@ Read [How we build Zborov](docs/world-building.md) first. It holds the shared de
 
 ## Landmark models
 
-Follow the [landmark evidence procedure](docs/world-building.md#landmark-evidence) before editing a landmark. Read its [inventory and period files](docs/landmarks/README.md), update the decisions and review in the same change, and run `npm run check:evidence`. Keep third-party media and private material out of Git.
+Follow the [landmark modelling guide](docs/landmarks/modelling.md) before editing a landmark. Read its [inventory and period files](docs/landmarks/README.md), update the decisions and review in the same change, and run `npm run check:evidence`. Keep third-party media and private material out of Git.
 
 ## Shared releases
 

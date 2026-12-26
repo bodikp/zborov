@@ -13,6 +13,7 @@ export function painter(maps,group,bodies,tag){
  let x0=0,z0=0,y0=0,rot=0,scale=unit
  const mats={},g=new Map()
  const spec={
+  gilt:[null,1,1],runner:[null,1,1],
   worn:['plaster',5.2,2.96],wall:['plaster',3.2,3.35],stone:['stones',3.4,1.62],slate:['carpentryShake',3.8,1.52],tile:['carpentryTile',3.9,1.33],oak:['carpentryOak',2.7,1.65],ceramic:['carpentryTile',4.1,2.68],leaf:[null,1,1],gridStone:[null,1,1],marble:[null,1,1],lumen:[null,1,1],paving:[null,1,1],plain:[null,1,1],glass:[null,1,1],metal:['plaster',3,2.05],wood:['wood_table_001_diff',3,1.25]
  }
  function frame(u,v,a=0,h){
@@ -75,6 +76,15 @@ export function painter(maps,group,bodies,tag){
   if(W>1e-5)b.I.push(i,i+2,i+3)
  }
  const face=(m,c,a,b,d,e,v)=>quad(m,c,xyz(...a),xyz(...b),xyz(...d),xyz(...e),v)
+ // Connected quad strip with a single light chart and continuous normals.
+ // edge(i,side) returns either side of an arch, vault or other smooth band.
+ function strip(m,c,n,edge){
+  const start=(g.get(m)?.P.length??0)/3
+  for(let i=0;i<n;i++)face(m,c,edge(i,0),edge(i+1,0),edge(i+1,1),edge(i,1))
+  const batch=g.get(m)
+  if(batch.P.length/3!==start+n*4)throw Error('Collapsed '+m+' strip')
+  ;(batch.strips??=[]).push([start,n])
+ }
  // Outside side indices in the rotated block frame are +Z, +X, -Z, -X.
  function block(m,c,x,y,z,w,h,d,a=0,solid=false,shade=.82,exterior=[]){
    const u=cos(a)*w*.5,v=sin(a)*w*.5,f=sin(a)*d*.5,l=cos(a)*d*.5
@@ -118,6 +128,17 @@ export function painter(maps,group,bodies,tag){
    }
    if(b.coats)geo.userData.plaster={ranges:b.coats,exterior:b.exterior??[]}
    geo.setIndex(b.I);geo.computeVertexNormals();geo.computeBoundingSphere()
+   if(b.strips){
+    geo.userData.strips=b.strips
+    const normal=geo.attributes.normal
+    for(const [start,n] of b.strips)for(let i=1;i<n;i++){
+     const v=start+i*4
+     for(const [a,d] of [[v-3,v],[v-2,v+3]]){
+      p.fromBufferAttribute(normal,a).add(q.fromBufferAttribute(normal,d)).normalize()
+      for(const j of [a,d])normal.setXYZ(j,p.x,p.y,p.z)
+     }
+    }
+   }
    const mat=mats[key]??=new T.MeshStandardMaterial({map:maps[spec[key][0]]||null,vertexColors:true,roughness:key==='glass'?.27:key==='metal'?.63:.98,side:T.DoubleSide})
    mat.userData.village=true
    // Retain fine variation without printing the castle's coarse stone pattern
@@ -197,5 +218,5 @@ export function painter(maps,group,bodies,tag){
   const ring=points.map(([u,v])=>{const [x,,z]=xyz(u,0,v);return [x,z]})
   bodies.push({ring,y:y0+y,y2:y0+y2})
  }
- return {skin:fn=>skin=fn,coat:value=>coat=value,sill,reserve,frame,world,xyz,rect,quad,face,block,roof,turned,round,finish,prism,trace,zone:n=>zone=n}
+ return {skin:fn=>skin=fn,coat:value=>coat=value,sill,reserve,frame,world,xyz,rect,quad,face,strip,block,roof,turned,round,finish,prism,trace,zone:n=>zone=n}
 }

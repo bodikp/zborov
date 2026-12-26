@@ -4,7 +4,7 @@
 
 This is the shared guide for contributors and agents. Keep the working procedure here. Keep observations, individual decisions and measurements in the records linked below.
 
-[Shared library and towns](#one-library-one-lab-several-towns) · [Evidence](#filing-evidence-beyond-photographs) · [Geographic data](ground-surveys.md) · [House example](#start-with-a-house) · [Where a change belongs](#decide-where-a-change-belongs) · [G14–G25](#roadmap) · [Existing provenance](#existing-provenance) · [How to contribute](#how-to-contribute) · [Release](#shared-releases)
+[Shared library and towns](#one-library-one-lab-several-towns) · [Evidence](#filing-evidence-beyond-photographs) · [Geographic data](ground-surveys.md) · [House example](#start-with-a-house) · [Where a change belongs](#decide-where-a-change-belongs) · [G14–G25](#roadmap) · [Existing provenance](#existing-provenance) · [How to contribute](#how-to-contribute) · [Modelling a landmark](landmarks/modelling.md) · [Release](#shared-releases)
 
 ## One library, one Lab, several towns
 
@@ -37,7 +37,7 @@ Run `npm run render:square` for the eight Košice views whenever their inputs ch
 4. **Measure and verify.** Follow [LiDAR, orthophotos, historic maps and satellite data](ground-surveys.md) before fitting terrain or roofs. Keep source dates, datum, precise area, transformations and observed uncertainty with the derived result. State what remained unobserved. Reserve a second source or unused measurements to check the fit. Two crops, or two products from one flight, share a dependency.
 5. **Connect it to the asset.** Cite the observation from the affected period, stable building ID or shared family. Name the exact parameter, unit, confidence, fallback and reason. After an edit record the measured result, comparison, remaining gap and revision. A new source can change just one property. Check other periods using it before extending the change.
 
-Use this compact table inside a town, period or family note. For landmarks use the stricter [selection and decision tables](#landmark-evidence).
+Use this compact table inside a town, period or family note. For landmarks use the [period template](landmarks/modelling.md#period-template).
 
 | Feature and scope | Source ID and locator | Observation and date basis | Decision and confidence | Test or missing evidence |
 | --- | --- | --- | --- | --- |
@@ -151,7 +151,7 @@ The following counts describe [the baseline at 7c3bf12](https://github.com/bodik
 | 2026 geometry for 1,718 buildings, 244 road sections and 13 crossings | [Map and terrain sources](../packages/world/SOURCES.md), [audit](../packages/world/geo/release/audit.json) and [Review](rendering.md#2026-geometry) | OpenStreetMap, terrain and surface models, and the 2025 orthophoto support different measurements. Edge agreement concerns placement. It says little about use, facade or earlier states. |
 | Dated street views, house studies and surface references | [Street register](../research/streets/README.md), [domestic evidence](../assets/household/evidence.js), [materials](../research/materials/README.md) and [G7 decisions](g7.md) | A photograph may identify a particular gate. A regional example can justify a construction technique while its use at that gate remains uncertain. |
 | Four landmark inventories, nine period files and 47 decisions | [Landmark index](landmarks/README.md) | The 308 inventory rows refer to 241 distinct source IDs. A source can serve several buildings and play a different role in each period. |
-| 115 Photo Lab records | [View register](../assets/scenes/landmark-views.json) and [camera guide](photo-lab.md#coverage) | 36 fitted, 36 estimated and 43 unplaced. Fit measures agreement at control points. A fit alone cannot establish historical accuracy. |
+| 115 Photo Lab records | [View register](../assets/scenes/landmark-views.json) and [camera guide](photo-lab.md#coverage) | The baseline had 36 fitted, 36 estimated and 43 unplaced. See the camera guide for current counts. Fit measures agreement at control points. A fit alone cannot establish historical accuracy. |
 
 The visitor model has 1680, 1955 and 2026 views. The [1910 St Sophia study](landmarks/sophia/versions/1910.md) records hypotheses. The Lab's 1910 and 1950 farmsteads are illustrative. Keep [proposed study dates](../research/methods/periods.md) distinct from released periods and from the dates of individual sources.
 
@@ -220,49 +220,7 @@ For most assets, record this in the existing catalogue, survey or study alongsid
 
 #### Landmark evidence
 
-Register the site with links in the common index. The checker discovers every landmark directory and reads the bilingual register and canonical Košice image IDs. A new landmark needs an inventory and at least one version, even before it has a model.
-
-Open the [inventory and every affected period file](landmarks/README.md) before changing geometry, materials, furnishings or placement. Add new observations to the inventory as `| ID | Observation and limits |`. Run `npm run check:evidence -- --write` to refresh links, dates and camera labels. It preserves the observation and reports incomplete selections until all versions account for the ID. A dash means there is no camera record for this landmark. **Unplaced** means the study carries the record but lacks a pose.
-
-In **Source selection**, classify every inventory ID for every affected state, including unavailable and contrary sources. Group space-separated IDs only when their limits agree. A source may support several features. Split them when the checks differ.
-
-| Use | Meaning for this feature and period |
-| --- | --- |
-| Compare | Check the named stable features at a fitted camera for this state. Photo Lab fits belong to the 2026 shell. A [local study fit](landmarks/README.md#checking-a-camera) belongs to the year of that study. |
-| Partial | Check only the visible part of a fitted view. Write “Ignore …” or “Exclude …” in Limits and mask those areas before measuring errors. |
-| Support | Specify a constraint from a plan, date, detail or analogy without claiming an overlay match. |
-| Context | Explain surroundings or changes. No independent justification for a model choice. |
-| Exclude | State why the evidence does not apply, such as a replacement roof. |
-| Pending | Identify the missing step, such as retrieval, dating, rights or room identification. Leave the claim open. |
-
-For video, keep one parent ID and a row per useful shot. For supporting uses include a positive time range such as `00:01:12–00:01:18` in Feature or Limits. Describe motion, cuts, visibility and the selected frame. A matched still needs its own crop and calibration.
-
-Before modelling, enter the proposed choice in **Decisions**. Cite only Compare, Partial or Support sources. Separate what is visible, inferred and artistic. Explain confidence, contrary evidence and what would change the decision. For example, R36 allows a partial check around scaffolding. The likely pre-fire roof in S01 can support the 1955 study despite its fitted camera belonging to a different state.
-
-<details>
-<summary>Starting a new landmark period</summary>
-
-Use Git history for revisions within a state. For a different physical state, add `docs/landmarks/<site>/versions/<state>.md` and link it from both the inventory and landmark index. Replace the example rows and classify every inventory ID.
-
-```md
-## Source selection
-
-| Sources | Use | Feature | Limits |
-| --- | --- | --- | --- |
-| ID | Support | Visible feature or figure | Date basis and uncertainty |
-
-## Decisions
-
-| Feature | Sources | Model choice | Confidence and reason | Verification or gap |
-| --- | --- | --- | --- | --- |
-| Component | ID | Proposed or existing action | Evidence for and against | Independent check or missing view |
-
-## Review
-
-Record the model and revision, observations, discrepancies and remaining work.
-```
-
-</details>
+Follow **[Modelling a landmark](landmarks/modelling.md)** from the first image through camera fitting, shared materials, rendering, independent review and release. It includes the [period template](landmarks/modelling.md#period-template) and [judge prompt](landmarks/modelling.md#judge-prompt-v1). Keep the evidence and results for each building in its [inventory and period files](landmarks/README.md).
 
 ### 4. Build and connect the asset
 

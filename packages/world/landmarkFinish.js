@@ -1,3 +1,4 @@
+import {glazedDoor,finishFurnishings} from './parishInterior.js'
 // Surface work for the two restored buildings. Vertical relief is kept separate
 // from the original mesh buffers so the studio's baked chart indices stay valid.
 // Trace every face through the normal aerial check. The sanctuary returns
@@ -535,7 +536,7 @@ export function closedDoors(frame,index){
  const [u,v,h,a]=frame
  brush.frame(u,v,a,h)
  if(index>=2){
-  const small=index===3,r=small?.624:1.031,y=small?2.072:2.516,d=small?3.471:4.154
+  const small=index===3,r=small?.624:1.031,y=small?2.072:2.516,d=small?3.255:4.154
   const {Q,patch}=panel(brush,0,d)
   const col=small?0x311e16:0x6b3f22
   patch(ink,0,y/2,2*r,y,.001)
@@ -544,14 +545,17 @@ export function closedDoors(frame,index){
    Q('plain',col,p(j),p(j+1),[0,y,.002],[0,y,.002])
   }
   for(let i=0;i<14;i++)patch(col,0,(i+.5)*y/14,2*r-.049,y/14-.011,.008)
-  patch(ink,0,y*.64,r,1.061,.012)
-  patch(0x1b1a19,0,y*.64,r-.153,.927,.015)
+  patch(ink,0,y*.64,small?.817:r,1.061,.012)
+  patch(0x1b1a19,0,y*.64,small?.61:r-.153,small?.739:.927,.015,small?'glass':'plain')
   for(const sign of [-1,1])for(let j=0;j<3;j++){
    const dx=sign*(r-.092-j*.067),h=r*(.77-j*.218)
    Q('plain',0x221918,[dx,y-.221,.016],[dx,y-.191,.016],[0,y+h+.029,.016],[0,y+h,.016])
   }
-  patch(0x916e43,.42,y*.46,.031,.213,.02)
+  patch(0x916e43,small?-.514:.42,y*.46,.031,.213,.02)
+  if(small)patch(0x846846,-.457,y*.493,.135,.028,.039)
+  if(!small)glazedDoor(brush)
   brush.finish()
+  if(!small){group.children.forEach(pigment);finishFurnishings(group)}
   return group
  }
  const {patch,arc}=church?panel(brush,0,12.76):panel(brush,-10.99,5.23,-half)

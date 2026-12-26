@@ -40,14 +40,14 @@ The dates below describe [registered sources](../../../research/landmarks/README
 
 ## Interior and fittings
 
-The 2011 interior observations use Commons previews. Verify small details against the original images. The 2012 close-ups provide an independent check on individual sculptures. For the printed plates, use PDF page numbers, which differ from the journal pagination.
+Rechecked the 960 px Commons images for LM-153 through LM-155. All three are from one visit on 5 August 2011. The nave used available light. The chandelier and vestibule used flash. The photographs cannot date the present fittings. The 2012 close-ups provide an independent check on individual sculptures. For the printed plates, use PDF page numbers, which differ from the journal pagination.
 
 | Source | Register date | Camera | Observation or lead |
 | --- | --- | --- | --- |
 | [LM-151](https://commons.wikimedia.org/wiki/Category:Saint_Margaret_of_Antioch_church_%28Zborov,_Bardejov_district%29,_interior) | 2011-08-05 | — | Category for seven 2011 interior photographs, files 43–49. All seven are individually accounted for below. |
-| [LM-153](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia49.JPG) | 2011-08-05 | Unplaced | File 49. Rows of timber pews flank a central red runner. A tall tiered altarpiece stands beneath a pointed vault, with a separate altar table in front. |
-| [LM-154](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia48.JPG) | 2011-08-05 | Unplaced | File 48. Curving brass-coloured arms and candle lamps below a pointed plaster vault. No reliable dimensions. |
-| [LM-155](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia47.JPG) | 2011-08-05 | Unplaced | File 47. Glazed timber double door within a deep round-headed opening. Statues on either side. Distinguish these leaves from the outside door in LM-MARG-08. |
+| [LM-153](https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Zborov11Slovakia49.JPG/960px-Zborov11Slovakia49.JPG) | 2011-08-05 | Fitted | File 49, 960 × 1280. A low arch and ceiling lamp frame the pointed sanctuary with two bright windows. Rows of timber pews flank a central red runner. A tall tiered altarpiece stands beneath a pointed vault, with a separate altar table in front. |
+| [LM-154](https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Zborov11Slovakia48.JPG/960px-Zborov11Slovakia48.JPG) | 2011-08-05 | Estimated | File 48, 960 × 720. The dark cross below the central stem recurs in file 47. Curving brass-coloured arms and candle lamps below a pointed plaster vault. No reliable dimensions. |
+| [LM-155](https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Zborov11Slovakia47.JPG/960px-Zborov11Slovakia47.JPG) | 2011-08-05 | Fitted | File 47, 960 × 911. Cropped frame with the bottom of the chandelier above a dark cross. Glazed timber double door within a deep round-headed opening. Statues on either side. Distinguish these leaves from the outside door in LM-MARG-08. |
 | [LM-MARG-12](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia43.JPG) | 2011-08-05 | — | File 43. Brown-robed figure, child and flowers next to a wooden bench and plaque. Compare LM-MARG-29. |
 | [LM-MARG-13](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia44.JPG) | 2011-08-05 | — | File 44. Polychrome sculptural group with radiating ornament. Compare LM-MARG-28. |
 | [LM-MARG-14](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia45.JPG) | 2011-08-05 | — | File 45. Pale and blue figure on a small base, consistent with the right side of LM-155. |

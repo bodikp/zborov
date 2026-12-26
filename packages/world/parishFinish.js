@@ -1,5 +1,6 @@
 // Contemporary work on the parish pair. +Z faces each street portal.
 // See docs/landmarks/{margaret,chapel}/versions/2026.md for source decisions.
+import {parishInterior,finishFurnishings} from './parishInterior.js'
 import {Group} from 'three'
 import {painter,tint} from './villageCraft.js'
 import {panel,pigment} from './landmarkFinish.js'
@@ -45,11 +46,18 @@ function dial(P,a){
  const f=P.turned(0,0,a),{B}=f,y=27.34
  B('plain',0x787776,0,y,4.31,2.13,1.94,.099)
  B('plain',0xe9e9e6,0,y,4.375,2,1.81,.035)
- // Engraved chapter ring and hands. The displayed time is illustrative.
- for(let i=0;i<60;i++){
-  const t=i*PI/30,x=sin(t),v=cos(t),length=i%5?.029:.122
-  segment(f,iron,.7*x,y+.7*v,(.7-length)*x,y+(.7-length)*v,4.401,i%5?.014:.041)
-  segment(f,lead,.735*x,y+.735*v,.735*sin(t+PI/30),y+.735*cos(t+PI/30),4.402,.015)
+ // The quarter marks are legible in LM-MARG-26. Time is illustrative.
+ const glyphs={I:[[0,0]],V:[[-.059,0],[.059,0]],X:[[-.047,.047],[.047,-.047]]}
+ for(const [label,x,h] of [['XII',0,.664],['III',.689,0],['VI',0,-.657],['IX',-.689,0]]){
+  for(const [i,c] of [...label].entries()){
+   const u=x+.116*(i-(label.length-1)/2)
+   for(const [l,r] of glyphs[c])segment(f,iron,u+l,y+h+.106,u+r,y+h-.106,4.401,.028)
+  }
+ }
+ arch(f,y,[[.001,4.402],[.292,4.402,0x89919b,'plain'],[.336,4.402,0x4c5257,'plain']],0,-2,2,32)
+ for(let i=0;i<24;i++){
+  const t=i*PI/12
+  segment(f,lead,.354*sin(t),y+.354*cos(t),.438*sin(t),y+.438*cos(t),4.405,.019)
  }
  for(const [t,r,w] of [[-1.3,.51,.072],[1.22,.66,.046]]){
   const x=sin(t),v=cos(t)
@@ -59,23 +67,57 @@ function dial(P,a){
  B('plain',iron,0,y,4.427,.146,.146,.044)
 }
 
-function lancet(P,a,y,large){
- const r=large?.535:.27,base=y-(large?1.25:.84),spring=y+(large?.58:.52),splay=large?.33:.25
- const w=r+splay
- const f=surround(P,a,spring,base,r,[[r,4.267],[r+.045,4.328,0x4b433b],
-  [w-.057,4.375,0xb9ac91],[w,4.383,stone],[w+.18,4.392,stone],[w+.18,4.231,lime]],.31)
- const {B,Q}=f
- B('metal',lead,0,base,4.334,2*w+.086,.045,.221)
- P.sill(4.25*sin(a),base-.19,4.25*cos(a),2*w+.36,a)
- B('wall',stone,0,base-.104,4.287,2*w+.36,.17,.182)
- // Inclined sheet blades narrow inside the pointed head.
- const pitch=large?.156:.127
- for(let h=base+.036;h<spring+r*1.10;h+=pitch){
-  const k=Math.max(0,(h+pitch*.66-spring)/r)
-  const x=r*(sqrt(Math.max(0,1.31**2-k*k))-.31)
-  if(x<.02)break
-  Q('plain',large?0xb2b1af:0x766d64,[-x,h,4.342],[x,h,4.342],[x,h+pitch*.84,4.272],[-x,h+pitch*.84,4.272],.44)
+// The upper stages are hollowed into the tower. Each face runs up to the
+// actual arched opening, including its soffit, splayed jambs and stone sill.
+function towerFace(P,a){
+ const f=P.turned(0,0,a),{Q,B}=f
+ const panel=(l,b,r,t)=>Q('facade',0xfdf7e9,[l,b,4.25],[r,b,4.25],[r,t,4.25],[l,t,4.25])
+ let cursor=a?10.82:3.58
+ if(!a)B('wall',ivory,0,7.2,3.65,8.5,7.24,.04)
+ function lancet(y,large){
+  const r=large?.535:.248,base=y-(large?1.23:.84),spring=y+(large?.56:.46)
+  const depth=3.69
+  const w=r+(large?.46:.489),throat=r+(large?.122:.117)
+  const top=spring+throat*1.35
+  panel(-4.25,cursor,4.25,base)
+  for(const sign of [-1,1]){
+   panel(sign<0?-4.25:throat,base,sign<0?-throat:4.25,top)
+  }
+  const edge=i=>{
+   const x=sin(i*PI/20)
+   return [x*throat,spring+throat*sqrt(Math.max(0,1.31**2-(Math.abs(x)+.31)**2)),4.25]
+  }
+  for(let i=-10;i<10;i++){
+   const l=edge(i),r=edge(i+1)
+   Q('facade',0xfdf7e9,l,r,[r[0],top,4.25],[l[0],top,4.25])
+  }
+  cursor=top
+  surround(P,a,spring,base,r,[[r,depth],[r,depth+.07,0x463f36],
+   [throat,4.286,0xd5c9b0],[throat+.04,4.315,0xf7efd8],[w,4.31,0xe6dcc5],[w,4.241,lime]],.31)
+  B('metal',lead,0,base,4.104,2*throat+.078,.044,.709)
+  B('wall',0xe3d8bf,0,base-.089,4.258,2*w,.139,.11)
+  P.sill(4.25*sin(a),base-.16,4.25*cos(a),2*throat,a)
+  if(!large){
+   for(const s of [-1,1])for(let h=base+.412;h<spring;h+=.421)
+    segment(f,0x978d7d,s*(throat+.03),h,s*w,h,4.316,.013)
+  }
+  if(y<10){
+   B('plain',0xb5b7b9,0,base+.58,3.999,.354,.372,.218)
+   arch(f,base+.58,[[.001,4.11],[.116,4.11,0x868889,'plain'],[.14,4.11,0xd7d8db,'plain']],0,-2,2)
+  }
+  // Leave a dark pocket over the inclined blades.
+  const pitch=large?.118:.091,d=depth+.177
+  for(let h=base+.029;h<spring+(large?.262:.02);h+=pitch){
+   const k=Math.max(0,(h+pitch*.81-spring)/r)
+   const x=r*(sqrt(Math.max(0,1.31**2-k*k))-.31)
+   const back=d-.082
+   Q('plain',large?0xdedfe1:0x7c7974,[-x,h,d],[x,h,d],[x,h+pitch*.79,back],[-x,h+pitch*.79,back],.89)
+   Q('plain',large?0xf1f3f6:0xa2a3a4,[-x,h-.023,d],[x,h-.023,d],[x,h,d],[-x,h,d])
+  }
  }
+ if(!a)for(const y of [9.23,13.93])lancet(y,false)
+ for(const y of [18.5,23.45])lancet(y,true)
+ panel(-4.25,cursor,4.25,26.003)
 }
 
 function portal(P){
@@ -87,7 +129,7 @@ function portal(P){
   for(const y of [.16,.48,.57,2.49,2.57])B('wall',tint(stone,.85),s*1.17,y,4.36,.44,.058,.411)
   for(const y of [.12,.23,.34,.45,.56,.67,.78,.89,.99])B('wall',stone,s*1.163,y+1.42,4.378,.196,.009,.029)
   for(const [t,c] of [[0,lead],[.072,stone],[.171,lead]]){
-   segment(f,c,1.49*s,4.068+t,.46*s,4.865+t,4.56,.088)
+   segment(f,c,1.49*s,4.068+t,.46*s,4.865+t,4.56,.063)
    Q('wall',stone,[1.49*s,4.068+t,4.56],[.46*s,4.865+t,4.56],[.46*s,4.865+t,4.24],[1.49*s,4.068+t,4.24])
   }
   const roll=panel(P,.299*s,4.529)
@@ -139,6 +181,12 @@ function parishBays(P){
    }
    if(c===clay){
     if(!i)opening(.2,.113,1.927,.727,true)
+    for(let j=1;j<Math.ceil(w/.68);j++){
+     const u=j/Math.ceil(w/.68)-.5
+     const point=s=>[centre[0]+s*dx*.04,h+rise+.013,centre[1]+s*dz*.04]
+     const e=s=>f(s*w,h+.013,0)
+     P.face('metal',0x6e3a2c,e(u-.003),e(u+.003),point(u+.003),point(u-.003))
+    }
     if(i===2)for(const at of [-1.83,0,1.83])opening(at,1.25,2.456,.213)
    }else if(window.includes(i)){
     opening(0,2.867,h-1.91,.388)
@@ -151,21 +199,47 @@ function parishBays(P){
  bay([[6.423,-14.821],[9.884,-14.821],[11.946,-16.394],[11.946,-19.517],[10.46,-21.419],[6.421,-21.7]],[8.77,-18.124],9.22,2.139,copper,[1,2,3])
  bay([[4.766,-21.556],[7.12,-21.709],[8.96,-23.244],[8.96,-26.131],[6.171,-28.134],[4.784,-28.134]],[5.955,-24.837],8.944,2.365,copper,[2,3])
  bay([[-6.421,-22.44],[-8.616,-22.224],[-10.192,-20.993],[-10.192,-18.124],[-8.698,-16.58],[-6.412,-16.58]],[-7.813,-19.471],9.016,1.873,copper,[1,2,3])
- bay([[-6.411,-16.782],[-9.318,-16.782],[-9.318,-5.998],[-6.408,-5.998]],[-6.387,-11.961],6.498,1.45,copper,[])
+ bay([[-6.411,-16.782],[-9.318,-16.782],[-9.318,-7.86],[-6.408,-7.86]],[-6.387,-11.961],7.312,2.283,copper,[])
 }
 
 
+// Façades beside the tower, visible in M02, M03 and LM-ANNE-38.
+// Infer the obscured rear pitches, retaining the surveyed nave footprint.
+function shoulders(P){
+ for(const side of [-1,1]){
+  const {B,Q}=P.turned(0,0,side*half)
+  const edge=(z,h,x)=>[z*side,h,x]
+  Q('facade',ivory,edge(4.253,0,7.19),edge(8.29,0,7.19),edge(8.29,8.671,7.19),edge(4.253,10.536,7.19))
+  Q('wall',ivory,edge(4.253,0,4.25),edge(4.253,0,7.19),edge(4.253,10.536,7.19),edge(4.253,10.536,4.25))
+  Q('metal',copper,edge(4.232,10.55,4.19),edge(4.232,10.55,7.39),edge(8.54,8.652,7.39),edge(8.54,8.652,4.19))
+  Q('metal',lead,edge(4.232,10.55,7.39),edge(8.54,8.652,7.39),edge(8.54,8.516,7.39),edge(4.232,10.429,7.39))
+  const z=7.32*side
+  B('wall',ivory,z,3.636,7.469,.966,7.295,.884)
+  for(const [y,width] of [[4.6,8.026],[7.23,7.92]]){
+   B('wall',stone,z,y,width-.498,1.027,.144,1.016)
+   Q('metal',0xb6c2c8,[z-.557,y,width],[z+.557,y,width],[z+.557,y+.511,7.126],[z-.557,y+.511,7.126])
+  }
+  P.rect(7.12*side,3.9,-6.228,.346,8.66,4.01)
+  if(side>0){
+   P.block('plain',0x232527,5.794,7.798,-4.217,.464,.646,.087)
+   P.block('metal',lead,5.794,7.461,-4.183,.555,.034,.172)
+  }
+ }
+}
 function tower(P){
  parishBays(P)
+ shoulders(P)
+ P.roof('metal',0x647274,0,9.72,-13.73,14.14,20.55,5.48,.03,16)
  const B=P.block,D=P.round
+ B('wall',0xfdf7e9,0,10.806,0,8.488,.028,8.488)
+ B('plain',shade,0,18.42,0,7.29,15.18,7.29)
  for(let j=0;j<4;j++){
   const a=j*half,{B,Q}=P.turned(0,0,a)
-  for(const y of [18.5,23.45])lancet(P,a,y,true)
-  if(!j)for(const y of [9.23,13.93])lancet(P,a,y,false)
+  towerFace(P,a)
   // The pale quoins alternate at each return, above the lower plain stage.
   for(const s of [-1,1])for(let n=0;n<31;n++){
    const w=(n+j)%2?.45:.75
-   B('wall',n%3?0xe3d9c2:0xe9deca,s*(4.26-w/2),11.035+n*.49,4.24,w,.489,.04)
+   B('wall',n%3?0xece4cf:0xefe6d4,s*(4.26-w/2),11.072+n*.485,4.238,w,.483,.034)
   }
   B('wall',ivory,0,27.071,4.066,8.49,2.184,.384)
   Q('wall',ivory,[-2.117,28.14,4.262],[2.117,28.14,4.262],[.003,30.44,4.262],[-.003,30.44,4.262])
@@ -181,13 +255,13 @@ function tower(P){
   B('metal',0xb9b6ad,0,30.703,4.406,.066,.476,.066)
   B('metal',0xb9b6ad,0,30.752,4.406,.321,.064,.072)
   // A hooded vent follows each inclined roof face, with cheek flashings.
-  const z=2.19
-  B('plain',shade,0,32.64,z,.632,1.229,.038)
-  for(let i=0;i<9;i++)B('plain',lead,0,32.137+.122*i,z+.029,.616,.064,.058)
+  const z=1.895
+  B('plain',shade,0,32.64,z,.464,1.229,.038)
+  for(let i=0;i<9;i++)B('plain',lead,0,32.137+.122*i,z+.029,.445,.064,.058)
   for(const s of [-1,1]){
-   Q('metal',0xc5cccd,[.34*s,32,z+.044],[.34*s,32,1.93],[.34*s,33.26,1.42],[.34*s,33.26,z+.044])
-   Q('metal',0x797d7d,[.45*s,33.238,z+.128],[.45*s,33.238,1.34],[0,33.559,1.34],[0,33.559,z+.128])
-   segment({Q},lead,.45*s,33.238,0,33.559,z+.133,.089)
+   Q('metal',0xc5cccd,[.26*s,32,z+.044],[.26*s,32,1.74],[.26*s,33.26,1.42],[.26*s,33.26,z+.044])
+   Q('metal',0x797d7d,[.344*s,33.238,z+.128],[.344*s,33.238,1.34],[0,33.559,1.34],[0,33.559,z+.128])
+   segment({Q},lead,.344*s,33.238,0,33.559,z+.133,.089)
   }
  }
  for(const y of [15.6,21,26]){
@@ -199,34 +273,48 @@ function tower(P){
  // street. Their sloped weatherings are visible in both M02 and M03.
  for(const s of [-1,1]){
   const {B,Q}=P.turned(4.58*s,4.58,s*quarter)
-  for(const [lo,hi,d] of [[-.49,8.18,1.214],[8.18,13.04,1.018]]){
-   B('wall',0xd5ccb9,0,(lo+hi)/2,d-1.29,1.34,hi-lo,2.58)
-   for(let h=Math.max(0,lo)+.68;h<hi;h+=.627)B('wall',0xbeb69e,0,h,d,1.33,.012,.016)
+  for(const [lo,hi,d] of [[-.49,6.38,1.356],[6.38,12.59,1.038]]){
+   B('wall',0xe8dfcd,0,(lo+hi)/2,d-1.29,1.34,hi-lo,2.58)
+   for(let h=Math.max(0,lo)+.68;h<hi;h+=.627)B('wall',0xa19583,0,h,d,1.33,.015,.019)
    B('wall',stone,0,hi-.07,d-.091,1.46,.133,.33)
-   const rise=hi>10?1.09:.249,back=hi>10?-1.329:.658
-   Q('metal',0x9da1a0,[-.76,hi,d+.161],[.76,hi,d+.161],[.76,hi+rise,back],[-.76,hi+rise,back])
+   const rise=hi>10?1.79:.419,back=hi>10?-1.329:.658
+   B('metal',0xbfc6ce,0,hi-.021,d+.151,1.52,.066,.037)
+   Q('metal',0xdce3e9,[-.76,hi,d+.161],[.76,hi,d+.161],[.76,hi+rise,back],[-.76,hi+rise,back])
    for(const t of [-1,1])Q('wall',lime,[.664*t,hi-.01,d+.133],[.664*t,hi-.01,back],[.664*t,hi+rise,back],[.664*t,hi+.008,d+.133])
   }
   B('wall',0xd9c9ab,0,.417,.52,1.443,.908,1.52)
  }
  portal(P)
- P.roof('metal',copper,0,28.227,0,8.741,8.741,1.233,4.001,4.001)
+ P.roof('metal',0xadb9bc,0,28.227,0,8.741,8.741,1.233,4.001,4.001)
  D('metal',0xd3d8dc,0,0,28.72,3.028,.092,10.78,8,PI/8)
  finial(P,39.5,1.47,true)
  // LM-MARG-31 and M01. The belfry on the nave ridge has a dark open
  // drum under a flared, weathered roof and a separate finial.
- D('metal',0x37413f,0,-17.5,13.15,1.006,1.006,3.31,8,PI/8)
- for(let i=0;i<8;i++){
-  const {B}=P.turned(0,-17.5,i*quarter)
-  B('plain',iron,0,15.38,.937,.472,1.42,.048)
-  for(const s of [-1,1])B('metal',copper,.271*s,15.411,.967,.067,1.52,.083)
-  B('metal',lead,0,15.492,.972,.531,.055,.067)
+ const lift=1.56
+ B('metal',0x333b39,0,14.805+lift/2,-17.5,1.866,3.31+lift,1.866)
+ B('metal',0x566259,0,14.643+lift,-17.5,2.013,.094,2.013)
+ for(let i=0;i<4;i++){
+  const {B}=P.turned(0,-17.5,i*half)
+  B('plain',iron,0,15.38+lift,.937,.472,1.42,.048)
+  for(const s of [-1,1])B('metal',copper,.271*s,15.411+lift,.967,.067,1.52,.083)
+  B('metal',lead,0,15.492+lift,.972,.531,.055,.067)
  }
- for(const [y,r,R,h] of [[16.28,1.107,1.61,.194],[16.474,1.61,1.109,1.023],[17.497,1.109,.076,4.036]])D('metal',0x5b786e,0,-17.5,y,r,R,h,8,PI/8)
- D('plain',iron,0,-17.5,21.533,.039,.032,1.21,8)
- D('metal',0x827867,0,-17.5,21.686,.067,.209,.178)
- D('metal',0x827867,0,-17.5,21.864,.209,.069,.178)
- B('plain',iron,0,22.472,-17.5,.482,.05,.04)
+ const roof=[[16.28,1.107,1.61,.194],[16.474,1.61,1.109,1.023],[17.497,1.109,.076,4.036]]
+ for(const [y,r,R,h] of roof){
+  D('metal',0x59776a,0,-17.5,y+lift,r,R,h,8,PI/8)
+  for(let j=0;j<8;j++){
+   const {Q}=P.turned(0,-17.5,j*quarter)
+   for(const u of [0,sin(PI/8)]){
+    const edge=(r,y,s)=>[u*r+s*.016,y+lift,r*cos(PI/8)+.018]
+    Q('metal',0x405653,edge(r,y,-1),edge(r,y,1),edge(R,y+h,1),edge(R,y+h,-1))
+   }
+  }
+ }
+ D('plain',iron,0,-17.5,21.533+lift,.039,.032,1.21,8)
+ D('metal',0x827867,0,-17.5,21.686+lift,.067,.209,.178)
+ D('metal',0x827867,0,-17.5,21.864+lift,.209,.069,.178)
+ B('plain',iron,0,22.472+lift,-17.5,.482,.05,.04)
+ B('plain',iron,0,22.653+lift,-17.5,.332,.035,.039)
  // Weatherings along the nave supports return into the body of the wall.
  for(const s of [-1,1])for(const z of [-8.43,-13.59,-18.75,-23.91]){
   const {Q,B}=P.turned(6.55*s,z,s*half)
@@ -237,13 +325,17 @@ function tower(P){
 }
 
 function finial(P,y,h,double=false){
- const d=double?.285:.138
- P.round('plain',iron,0,0,y,.053,.022,h,8)
+ const d=double?.311:.127
+ P.round('plain',iron,0,0,y,double?.044:.026,.015,h,8)
  for(let k=0;k<6;k++){
   const r=i=>d*Math.max(.05,sin(i*PI/6))
-  P.round('metal',double?0x8c8272:lead,0,0,y+h*.316+k*d/3,r(k),r(k+1),d/3,12)
+  P.round('metal',double?0x8c8272:lead,0,0,y+h*(double?.246:.461)+k*d*.212,r(k),r(k+1),d*.212,16)
  }
- P.block('plain',iron,0,y+h*.856,0,.553,.045,.055)
+ P.block('plain',iron,0,y+h*.856,0,double?.698:.497,double?.052:.028,.04)
+ if(!double){
+  const f=P.turned(0,0,0)
+  for(const s of [-1,1])segment(f,iron,-.111,y+h*.856-.114*s,.111,y+h*.856+.114*s,.01,.014)
+ }
  if(double)P.block('plain',iron,0,y+h*.952,0,.357,.046,.061)
 }
 
@@ -297,7 +389,12 @@ function east(P){
    arch(f,h,[[.051,.032],[.068,.032,iron,'plain']],0,-2,2,16)
   }
  }
- arch(f,1.317,[[.29,3.631],[.304,3.632,0x948d7c,'plain'],[.317,3.634,lime,'plain']],0,-2,2,32)
+ // Model the raised oval and its bevel only. There is no legible text.
+ const oval=(i,r,z)=>[r*sin(i*PI/16),1.304+1.167*r*cos(i*PI/16),z]
+ for(let i=0;i<32;i++){
+  f.Q('wall',0x94938b,oval(i,.214,3.632),oval(i+1,.214,3.632),oval(i+1,.23,3.666),oval(i,.23,3.666))
+  f.Q('wall',0xa2a198,oval(i,.23,3.666),oval(i+1,.23,3.666),oval(i+1,.275,3.629),oval(i,.275,3.629))
+ }
  B('wall',lime,0,1.818,3.55,1.57,.251,.186)
  B('wall',stone,0,2.002,3.55,1.617,.15,.211)
  B('wall',0x8a8071,0,2.112,3.603,1.913,.095,.264)
@@ -305,6 +402,7 @@ function east(P){
  B('wall',stone,0,2.317,3.571,.193,.282,.211)
  B('wall',0x9b9182,0,2.483,3.599,.268,.064,.245)
  for(const s of [-1,1]){
+  B('wall',0x928d82,s*.633,2.297,3.553,.302,.27,.153)
   arch(f,1.798,[[.809,3.494],[.809,3.654,0x867d6f],[.849,3.686,stone],[.924,3.68,0x998d78],[.965,3.743,lime],[.976,3.503,stone]],0,.217*s,.741*s,12)
  }
 }
@@ -330,28 +428,41 @@ function chapel(P){
  // Clear the west doorway, including the plinth. The upper opening is
  // separated from the door arch by its own projecting sill.
  surround(P,0,2.07,.034,.601,[[.601,3.434],[.618,3.563,0xb49371],[.684,3.621,ochre],[.801,3.607,ochre],[.806,3.492,ochre]],0,false)
- P.block('wall',ochre,0,2.759,3.584,.174,.147,.109)
+ // LM-ANNE-05 and -38. The sill and door head enclose two light spandrels.
+ for(const s of [-1,1]){
+  P.block('wall',ochre,.778*s,2.415,3.587,.124,.717,.132)
+  P.block('wall',ochre,.733*s,1.219,3.572,.208,2.437,.119)
+ }
+ P.block('wall',ochre,0,2.758,3.614,1.663,.065,.096)
+ P.face('wall',ochre,[-.081,2.624,3.679],[.081,2.624,3.679],[.11,2.796,3.679],[-.11,2.796,3.679])
  fanlight(P,0,2.886,.554)
  for(const a of [-half,half])fanlight(P,a,2.701,.509)
  east(P)
- courses(P,[[5.3,4.259],[5.91,3.101,0x768078,'metal'],[6.736,1.816,0x717d78,'metal'],
-  [7.171,1.206,copper,'metal'],[7.344,.878,copper,'metal']],4)
+ courses(P,[[5.3,4.259],[6.018,3.106,0x768078,'metal'],[6.929,1.884,0x717d78,'metal'],
+  [7.256,1.267,copper,'metal'],[7.344,.878,copper,'metal']],4)
  // Octagonal lantern, inset lights, capital and folded cap.
- D('wall',ochre,0,0,7.318,.773,.773,1.481,8,PI/8)
+ D('wall',ivory,0,0,7.318,.701,.701,1.481,32,PI/8)
  courses(P,[[7.31,.905],[7.382,.836,lead,'metal'],[7.421,.864,ochre],[7.439,.793,ochre]])
  for(let j=0;j<8;j++){
   const a=j*quarter
-  const f=surround(P,a,8.18,7.494,.161,[[.161,.721],[.179,.776,0x8e7357],[.222,.803,ochre],[.264,.811,0xe3b77e],[.271,.691,ochre]])
+  const f=surround(P,a,8.18,7.494,.141,[[.141,.706],[.156,.759,0x8e7357],[.192,.782,ochre],[.222,.788,0xe4bd83],[.229,.65,ochre]])
+  f.B('plain',0x8f8983,0,7.843,.716,.279,.694,.014)
+  arch(f,8.18,[[.0001,.725],[.14,.725,0x8f8983,'plain']])
   f.B('wall',ochre,0,7.469,.765,.519,.095,.14)
   f.B('plain',0x503a2a,0,7.819,.751,.341,.025,.029)
   f.B('plain',0x503a2a,0,7.866,.752,.017,.785,.024)
   const t=a+PI/8
-  P.block('wall',ochre,.758*sin(t),8.021,.758*cos(t),.094,1.234,.105,t)
+  P.block('wall',ivory,.712*sin(t),8.021,.712*cos(t),.076,1.234,.083,t)
  }
- courses(P,[[8.563,.762],[8.622,.841,ochre],[8.688,.855,ochre],[8.738,.929,ochre],
-  [8.773,.905,ochre],[8.872,.917,ochre],[8.931,.987,ochre],[9.025,1.011,ochre],[9.066,1.076,lead,'metal']])
- courses(P,[[9.066,1.076],[9.265,.932,copper,'metal'],[9.593,.533,copper,'metal'],
-  [9.71,.262,copper,'metal'],[9.754,.077,copper,'metal'],[9.98,.048,lead,'metal']],2)
+ // The lantern mouldings turn continuously above the faceted roof.
+ const rings=[[8.563,.704],[8.612,.757],[8.682,.749],[8.71,.792],[8.748,.81],[8.791,.744],
+  [8.828,.837],[8.883,.841],[8.914,.878],[9.02,.919],[9.066,.966]]
+ for(let i=1;i<rings.length;i++){
+  const [y,r]=rings[i-1],[Y,R]=rings[i]
+  D(i===10?'metal':'wall',i===10?lead:ivory,0,0,y,r,R,Y-y,32)
+ }
+ courses(P,[[9.066,.986],[9.265,.837,copper,'metal'],[9.593,.472,copper,'metal'],
+  [9.71,.224,copper,'metal'],[9.754,.077,copper,'metal'],[9.98,.048,lead,'metal']],2)
  finial(P,9.934,1.224)
 }
 
@@ -362,8 +473,9 @@ export function parishFinish(maps,parent,index,[u,v,h,a],solids,coat){
  P.frame(u,v,a,h)
  P.coat(coat)
  if(isChapel)chapel(P)
- else tower(P)
+ else {tower(P);parishInterior(P)}
  P.finish()
  detail.children.forEach(pigment)
+ if(!isChapel)finishFurnishings(detail)
  parent.add(detail)
 }

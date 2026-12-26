@@ -33,6 +33,7 @@
     "build:world": "node tools/build-world.mjs",
     "build:photo-lab": "node tools/build-photo-lab.mjs",
     "check:evidence": "node tools/landmark-evidence.mjs",
+    "render:landmark": "node tools/render-landmark.mjs",
     "bake:landmarks": "node tools/landmark-light.mjs && blender -b --factory-startup --python-exit-code 1 -P tools/landmark-light.py -- && node tools/pack-landmark-light.mjs",
     "check:privacy": "node tools/check-public.mjs",
     "prepare:world": "node tools/prepare-world.mjs",

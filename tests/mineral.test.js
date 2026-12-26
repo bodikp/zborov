@@ -131,3 +131,22 @@ test('the 1955 parish batch preserves two datums and omits modern marks and ligh
   }
   library.dispose();
 });
+
+test('adjacent panels on a vault share normals and light coordinates across every joint',async()=>{
+  const {charts}=await import('../assets/lighting/panels.js');
+  const group=new Group(),P=painter({},group,[],'Vault');
+  P.world(0,0,0,0);
+  P.strip('wall',0xffffff,12,(j,t)=>[Math.cos(j*Math.PI/12),Math.sin(j*Math.PI/12),2*t]);
+  P.finish();
+  const {panels}=charts(group);
+  assert.equal(panels.length,1);
+  const {normal,uv1}=group.children[0].geometry.attributes;
+  for(let i=4;i<48;i+=4){
+    for(const [a,b] of [[i-3,i],[i-2,i+3]]){
+      for(const attr of [normal,uv1]){
+        for(let j=0;j<attr.itemSize;j++)assert.equal(attr.getComponent(a,j),attr.getComponent(b,j));
+      }
+      assert.ok(uv1.getX(a)>0);
+    }
+  }
+});
