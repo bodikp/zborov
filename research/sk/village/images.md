@@ -231,7 +231,7 @@ Ak sú k dispozícii dva odkazy, názov otvorí stránku zdroja a **Snímka** sa
 | ZS-05 | snímka | 2025-08-26 | [Pomník a dlažba pod stromami](https://commons.wikimedia.org/wiki/File:Zborov_%28HB3%29.jpg) | Henryk Bielamowicz · Wikimedia Commons · CC BY-SA 4.0 |
 | ZS-06 | snímka | 2012-03-17 | [Polia a obec z hradu](https://commons.wikimedia.org/wiki/File:Zborov-Poh%C4%BEadzHradu.jpg) | Pistal · Wikimedia Commons · CC BY-SA 4.0 |
 | ZS-07 | snímka | 2008-07-31 | [Premostenie pod poľami](https://commons.wikimedia.org/wiki/File:Zborov1.jpg) | Peko · Wikimedia Commons · CC BY-SA 3.0 |
-| ZS-08 | snímka | Bez dátumu | [Most a stred obce](https://commons.wikimedia.org/wiki/File:Zborov2.jpg) | Peko · Wikimedia Commons · CC BY-SA 3.0 |
+| ZS-08 | snímka | 2008-07-31 | [Most a stred obce](https://commons.wikimedia.org/wiki/File:Zborov2.jpg) | Peko · Wikimedia Commons · CC BY-SA 3.0 · EXIF, rovnaká minúta ako pri ZS-07 |
 | ZS-09 | snímka | 2011-08-05 | [Rad domov v zákrute](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia22.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |
 | ZS-10 | snímka | 2011-08-05 | [Trávnaté nárožie s hydrantom](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia23.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |
 | ZS-11 | snímka | 2011-08-05 | [Oblúkový otvor a dláždený okraj](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia24.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |

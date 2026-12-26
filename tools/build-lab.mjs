@@ -13,6 +13,7 @@ await copy('research/rendering/pilots','validation');
 const { materialPhotos } = await import('./material-photos.mjs');
 await writeFile('dist/material-photos.js','export default '+JSON.stringify(materialPhotos())+';');
 (await import('./build-discovery.mjs')).buildDiscovery();
+(await import('./build-images.mjs')).buildImages();
 await copy('packages/renderer/diagnostics.js','renderer/diagnostics.js');
 await copy('packages/renderer/runtime.js','renderer/runtime.js');
 await copy('packages/renderer/shot.js','renderer/shot.js');

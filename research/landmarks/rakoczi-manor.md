@@ -21,7 +21,7 @@ For the municipal photographs, dates follow the printed captions. The viewpoints
 
 | ID | Type | Date | Source | Credit and notes |
 | --- | --- | --- | --- | --- |
-| RK-01 | image | 1912 | [Rákócziho kaštieľ, StaréMapy](https://www.staremapy.sk/f/1428/rakocziho-kastiel-zborov/) · [Photograph](https://www.staremapy.sk/images/1428.jpg) · [Fortepan 86565](https://fortepan.hu/hu/photos/?id=86565) · [Gyulai, fig. 43](https://tma-miskolc.hermuz.hu/wp-content/uploads/2022/04/4-Tort-Muz-Gyulai-2022-apr-4_.pdf#page=78) · [Journal copy](https://real-j.mtak.hu/29523/1/T%C3%A9M_2021_6_1-2_.pdf#page=134) | Fortepan / Magyar Földrajzi Múzeum / Erdélyi Mór cége. Éva Gyulai, printed p. 132, identifies the same photograph as MFM FFDGY 86565. The image is dated to 1912, two years before the fire. |
+| RK-01 | image | 1912 | [Rákócziho kaštieľ, StaréMapy](https://www.staremapy.sk/f/1428/rakocziho-kastiel-zborov/) · [Photograph](https://www.staremapy.sk/images/1428.jpg) · [Fortepan 86565](https://fortepan.hu/hu/photos/?id=86565) · [Gyulai, fig. 43](https://tma-miskolc.hermuz.hu/wp-content/uploads/2022/04/4-Tort-Muz-Gyulai-2022-apr-4_.pdf#page=78) · [Journal copy](https://real-j.mtak.hu/29523/1/T%C3%A9M_2021_6_1-2_.pdf#page=134) · [Commons scan](https://commons.wikimedia.org/wiki/File:R%C3%A1k%C3%B3czi-kast%C3%A9ly._Fortepan_86565.jpg) | Fortepan / Magyar Földrajzi Múzeum / Erdélyi Mór cége. Éva Gyulai, printed p. 132, identifies the same photograph as MFM FFDGY 86565. The image is dated to 1912, two years before the fire. |
 
 ## Rákóczi manor in 1955
 

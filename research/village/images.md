@@ -231,7 +231,7 @@ For the 1912 Fortepan photograph and how R13 and R14 constrain the 1955 view, se
 | ZS-05 | image | 2025-08-26 | [Memorial and paving under trees](https://commons.wikimedia.org/wiki/File:Zborov_%28HB3%29.jpg) | Henryk Bielamowicz · Wikimedia Commons · CC BY-SA 4.0 |
 | ZS-06 | image | 2012-03-17 | [Fields and settlement from the castle](https://commons.wikimedia.org/wiki/File:Zborov-Poh%C4%BEadzHradu.jpg) | Pistal · Wikimedia Commons · CC BY-SA 4.0 |
 | ZS-07 | image | 2008-07-31 | [Crossing below the fields](https://commons.wikimedia.org/wiki/File:Zborov1.jpg) | Peko · Wikimedia Commons · CC BY-SA 3.0 |
-| ZS-08 | image | Undated | [Bridge and village centre](https://commons.wikimedia.org/wiki/File:Zborov2.jpg) | Peko · Wikimedia Commons · CC BY-SA 3.0 |
+| ZS-08 | image | 2008-07-31 | [Bridge and village centre](https://commons.wikimedia.org/wiki/File:Zborov2.jpg) | Peko · Wikimedia Commons · CC BY-SA 3.0 · EXIF, same minute as ZS-07 |
 | ZS-09 | image | 2011-08-05 | [Bend with a row of houses](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia22.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |
 | ZS-10 | image | 2011-08-05 | [Grassy corner and hydrant](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia23.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |
 | ZS-11 | image | 2011-08-05 | [Arched opening and paved edge](https://commons.wikimedia.org/wiki/File:Zborov11Slovakia24.JPG) | Ing. Mgr. Jozef Kotulič · Wikimedia Commons · CC BY 3.0 |

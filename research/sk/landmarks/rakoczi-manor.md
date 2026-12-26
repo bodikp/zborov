@@ -21,7 +21,7 @@ Dátumy fotografií obce preberáme z tlačených popisov. Zábery vznikli z rô
 
 | ID | Typ | Dátum | Zdroj | Autorstvo a poznámky |
 | --- | --- | --- | --- | --- |
-| RK-01 | snímka | 1912 | [Rákócziho kaštieľ, StaréMapy](https://www.staremapy.sk/f/1428/rakocziho-kastiel-zborov/) · [Fotografia](https://www.staremapy.sk/images/1428.jpg) · [Fortepan 86565](https://fortepan.hu/hu/photos/?id=86565) · [Gyulai, obr. 43](https://tma-miskolc.hermuz.hu/wp-content/uploads/2022/04/4-Tort-Muz-Gyulai-2022-apr-4_.pdf#page=78) · [Číslo časopisu](https://real-j.mtak.hu/29523/1/T%C3%A9M_2021_6_1-2_.pdf#page=134) | Fortepan / Magyar Földrajzi Múzeum / Erdélyi Mór cége. Éva Gyulai na tlačenej s. 132 uvádza tú istú fotografiu pod označením MFM FFDGY 86565. Vznikla v roku 1912, dva roky pred požiarom. |
+| RK-01 | snímka | 1912 | [Rákócziho kaštieľ, StaréMapy](https://www.staremapy.sk/f/1428/rakocziho-kastiel-zborov/) · [Fotografia](https://www.staremapy.sk/images/1428.jpg) · [Fortepan 86565](https://fortepan.hu/hu/photos/?id=86565) · [Gyulai, obr. 43](https://tma-miskolc.hermuz.hu/wp-content/uploads/2022/04/4-Tort-Muz-Gyulai-2022-apr-4_.pdf#page=78) · [Číslo časopisu](https://real-j.mtak.hu/29523/1/T%C3%A9M_2021_6_1-2_.pdf#page=134) · [Sken na Commons](https://commons.wikimedia.org/wiki/File:R%C3%A1k%C3%B3czi-kast%C3%A9ly._Fortepan_86565.jpg) | Fortepan / Magyar Földrajzi Múzeum / Erdélyi Mór cége. Éva Gyulai na tlačenej s. 132 uvádza tú istú fotografiu pod označením MFM FFDGY 86565. Vznikla v roku 1912, dva roky pred požiarom. |
 
 ## Rákociho kaštieľ v roku 1955
 

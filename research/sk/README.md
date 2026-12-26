@@ -4,6 +4,8 @@
 
 Verejne dostupné pramene k dejinám Zborova v okrese Bardejov. Pri každom zázname nájdete pôvodné odkazy, poznámky a stále ID, ktoré je v oboch jazykoch rovnaké. Fotografie, skeny, videá a ďalšie súbory zostávajú u vydavateľov.
 
+[Fotografie v Laboratóriu](https://zborov-lab.bodikp.chatgpt.site/photos.html) · [Register fotografií v angličtine](../../evidence/images/README.md)
+
 ## Prehľad podľa tém
 
 | Téma | Kde začať |

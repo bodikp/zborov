@@ -4,6 +4,8 @@
 
 Public sources for Zborov in the Bardejov district of Slovakia. Each record keeps the original links, their context and a stable ID. Photographs, scans, videos and other source files stay with their publishers.
 
+[Browse Photos in Lab](https://zborov-lab.bodikp.chatgpt.site/photos.html) · [Photo inventory and editing guide](../evidence/images/README.md)
+
 ## Browse by subject
 
 | Subject | Where to start |

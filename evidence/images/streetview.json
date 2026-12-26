@@ -1,0 +1,1328 @@
+[
+  {
+    "id": "SV-001",
+    "title": "Funeral hall",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=w3onworfyn-bBXmVUC599g&viewpoint=49.3691761%2C21.3138013&heading=155&pitch=3&fov=70",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3691761,
+      "lon": 21.3138013,
+      "heading": 155.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-002",
+    "title": "Funeral hall",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=fsyB3qLbLJrat38UAkO1ZQ&viewpoint=49.3692211%2C21.3139277&heading=209&pitch=3&fov=82",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3692211,
+      "lon": 21.3139277,
+      "heading": 209.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-003",
+    "title": "Funeral hall",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=THcOSlWwdR2EVrJkAQrixw&viewpoint=49.3693134%2C21.314183&heading=66&pitch=3&fov=85",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3693134,
+      "lon": 21.314183,
+      "heading": 66.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-004",
+    "title": "Duklianska",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=cop7XmPdOiVUypbSNOo7gw&viewpoint=49.368439%2C21.312346&heading=45&pitch=0&fov=86",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.368439,
+      "lon": 21.312346,
+      "heading": 45.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-005",
+    "title": "Duklianska",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=r2RxAwr9Q7t5K7a9EFIsxA&viewpoint=49.367942%2C21.3116373&heading=319&pitch=5&fov=90",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.367942,
+      "lon": 21.3116373,
+      "heading": 319.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-006",
+    "title": "Duklianska 1 & 2",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=jNgugfgTH-ayQ7yY1akh7w&viewpoint=49.3677351%2C21.3113407&heading=142&pitch=7&fov=90",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3677351,
+      "lon": 21.3113407,
+      "heading": 142.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-007",
+    "title": "Duklianska 3",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=kINQziDS6PkUARaAqnvZ2A&viewpoint=49.3680117%2C21.3117363&heading=131&pitch=3&fov=65",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3680117,
+      "lon": 21.3117363,
+      "heading": 131.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-008",
+    "title": "Duklianska 4",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=r2RxAwr9Q7t5K7a9EFIsxA&viewpoint=49.367942%2C21.3116373&heading=136&pitch=5&fov=90",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.367942,
+      "lon": 21.3116373,
+      "heading": 136.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-009",
+    "title": "Duklianska 6",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=5e99NRf1KXsG6ovZ6qMEgA&viewpoint=49.3682233%2C21.3120363&heading=162&pitch=5&fov=90",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3682233,
+      "lon": 21.3120363,
+      "heading": 162.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-010",
+    "title": "Duklianska 7 & 8",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=njAic-jzUzayHCdFUS3THg&viewpoint=49.368906%2C21.3130742&heading=195&pitch=7&fov=90",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.368906,
+      "lon": 21.3130742,
+      "heading": 195.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-011",
+    "title": "Duklianska 10",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=zm4yhvBlSG6DyHVhaE93JA&viewpoint=49.36983%2C21.3155534&heading=152&pitch=3&fov=85",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.36983,
+      "lon": 21.3155534,
+      "heading": 152.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-012",
+    "title": "Duklianska 11",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=LXX7mdW3eWgCmmuoj1DRwQ&viewpoint=49.3697351%2C21.3153042&heading=126&pitch=3&fov=85",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3697351,
+      "lon": 21.3153042,
+      "heading": 126.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-013",
+    "title": "Duklianska 12",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=zy8vMM8mAZWqx4v128qAgA&viewpoint=49.3699729%2C21.3159331&heading=152&pitch=3&fov=85",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3699729,
+      "lon": 21.3159331,
+      "heading": 152.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-014",
+    "title": "Duklianska 13",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=cH4XClzpIqg-nsmCtXUAYw&viewpoint=49.3700206%2C21.31606&heading=163&pitch=3&fov=85",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3700206,
+      "lon": 21.31606,
+      "heading": 163.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-015",
+    "title": "Duklianska 15",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=vo8ujJ6Lm5tM1m4Jmq87Vw&viewpoint=49.370168%2C21.3164434&heading=152&pitch=3&fov=85",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.370168,
+      "lon": 21.3164434,
+      "heading": 152.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-016",
+    "title": "Duklianska 16",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=TxPTY89bm0-0mimuOQPu0Q&viewpoint=49.3703164%2C21.316832&heading=152&pitch=3&fov=85",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3703164,
+      "lon": 21.316832,
+      "heading": 152.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-017",
+    "title": "Duklianska 18",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=lVrArHW8SPFPVj06LUKdpg&viewpoint=49.3704175%2C21.3170957&heading=152&pitch=3&fov=85",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3704175,
+      "lon": 21.3170957,
+      "heading": 152.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-018",
+    "title": "Duklianska 19",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=pglGR82jWm2VStN2LS7yDA&viewpoint=49.3705723%2C21.3175015&heading=192&pitch=3&fov=85",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3705723,
+      "lon": 21.3175015,
+      "heading": 192.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-019",
+    "title": "Duklianska 21",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Pl9VrfsE8PBWDlon1rfVqQ&viewpoint=49.3698774%2C21.3156792&heading=333&pitch=3&fov=85",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3698774,
+      "lon": 21.3156792,
+      "heading": 333.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-020",
+    "title": "Duklianska 21",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=TAoOKfN1UdDGrTPiQMHT4g&viewpoint=49.3699248%2C21.3158061&heading=298&pitch=3&fov=90",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3699248,
+      "lon": 21.3158061,
+      "heading": 298.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-021",
+    "title": "Duklianska 22",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=eaKCkZiXw4gtlGC0iGW0Kg&viewpoint=49.3697826%2C21.3154284&heading=330&pitch=3&fov=85",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3697826,
+      "lon": 21.3154284,
+      "heading": 330.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-022",
+    "title": "Duklianska 23",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=-wXS39WwmV-DB7VRQvgd0Q&viewpoint=49.3695469%2C21.3148098&heading=331&pitch=3&fov=85",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3695469,
+      "lon": 21.3148098,
+      "heading": 331.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-023",
+    "title": "Duklianska 26",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=uuYLgixfZ29_oP5O64vrNQ&viewpoint=49.3688428%2C21.3129497&heading=317&pitch=3&fov=75",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3688428,
+      "lon": 21.3129497,
+      "heading": 317.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-024",
+    "title": "Duklianska 27",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Ckr891HYGVaGqsPPt15j5w&viewpoint=49.3685627%2C21.3125806&heading=320&pitch=2&fov=75",
+    "date": "Apr 2012",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3685627,
+      "lon": 21.3125806,
+      "heading": 320.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-025",
+    "title": "Duklianska 27",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Gvw-5infSllvNbamTUKotg&viewpoint=49.368783%2C21.3128504&heading=286&pitch=3&fov=90",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.368783,
+      "lon": 21.3128504,
+      "heading": 286.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-026",
+    "title": "Duklianska 27",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ph-UT0dDW35NOb6kZUlZUA&viewpoint=49.3685857%2C21.3125559&heading=320&pitch=2&fov=80",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3685857,
+      "lon": 21.3125559,
+      "heading": 320.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-027",
+    "title": "Duklianska 27",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Y5IX2DV-1YnBXPZ6YpyC2w&viewpoint=49.3686487%2C21.3126476&heading=355&pitch=4&fov=90",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3686487,
+      "lon": 21.3126476,
+      "heading": 355.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-028",
+    "title": "Duklianska 28",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=cop7XmPdOiVUypbSNOo7gw&viewpoint=49.368439%2C21.312346&heading=327&pitch=5&fov=90",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.368439,
+      "lon": 21.312346,
+      "heading": 327.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-029",
+    "title": "Duklianska 29",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=5e99NRf1KXsG6ovZ6qMEgA&viewpoint=49.3682233%2C21.3120363&heading=316&pitch=4&fov=90",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3682233,
+      "lon": 21.3120363,
+      "heading": 316.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-030",
+    "title": "Duklianska 30",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=5e99NRf1KXsG6ovZ6qMEgA&viewpoint=49.3682233%2C21.3120363&heading=259&pitch=4&fov=90",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3682233,
+      "lon": 21.3120363,
+      "heading": 259.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-031",
+    "title": "Duklianska 32",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=NQlZrUuDZNbfnwztp2LB5Q&viewpoint=49.3678039%2C21.3114402&heading=292&pitch=3&fov=80",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3678039,
+      "lon": 21.3114402,
+      "heading": 292.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-032",
+    "title": "Duklianska 32 & 33",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=jNgugfgTH-ayQ7yY1akh7w&viewpoint=49.3677351%2C21.3113407&heading=310&pitch=3&fov=90",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3677351,
+      "lon": 21.3113407,
+      "heading": 310.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-033",
+    "title": "Duklianska 33",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=1-_TBilO1Bg-zhT_Cmtemg&viewpoint=49.3676006%2C21.3111442&heading=325&pitch=3&fov=82",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3676006,
+      "lon": 21.3111442,
+      "heading": 325.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-034",
+    "title": "Duklianska 35",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=eQXbMbL2GjyOOFy9IeGF-w&viewpoint=49.3690003%2C21.3133035&heading=337&pitch=3&fov=85",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3690003,
+      "lon": 21.3133035,
+      "heading": 337.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-035",
+    "title": "Duklianska 36",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=GEI9zIq2xFRNPtUeszAfqw&viewpoint=49.3696879%2C21.3151808&heading=153&pitch=3&fov=85",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3696879,
+      "lon": 21.3151808,
+      "heading": 153.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-036",
+    "title": "Námestie Čsl. Arm. -west",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=cxpZFjqtNi0VpC5o5DCMzQ&viewpoint=49.3681468%2C21.3096509&heading=265&pitch=6&fov=90",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3681468,
+      "lon": 21.3096509,
+      "heading": 265.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-037",
+    "title": "Námestie Čsl. Arm. 14",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=tU0IXc3ykBQS6dhrdeyKdw&viewpoint=49.3676893%2C21.3097424&heading=85&pitch=4&fov=88",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3676893,
+      "lon": 21.3097424,
+      "heading": 85.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-038",
+    "title": "Námestie Čsl. Arm. 23",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=6_x-scgm4wNPnDMr0WHP6A&viewpoint=49.3684984%2C21.3095329&heading=76&pitch=7&fov=90",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3684984,
+      "lon": 21.3095329,
+      "heading": 76.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-039",
+    "title": "Obrancov mieru 1",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=kiZCY5PCWq9WNLv_PgJwrg&viewpoint=49.3699179%2C21.307531&heading=263&pitch=4&fov=88",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3699179,
+      "lon": 21.307531,
+      "heading": 263.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-040",
+    "title": "Obrancov mieru 3",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=lpNMdflDDCgjRj-MJnvA2g&viewpoint=49.3695657%2C21.3077221&heading=245&pitch=4&fov=88",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3695657,
+      "lon": 21.3077221,
+      "heading": 245.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-041",
+    "title": "Obrancov mieru 5",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=JzvoEBpWw1ZjI8xVpJYN7Q&viewpoint=49.3692429%2C21.3080053&heading=243&pitch=4&fov=88",
+    "date": "May 2026",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3692429,
+      "lon": 21.3080053,
+      "heading": 243.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-042",
+    "title": "Obrancov mieru 7",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=aDnWhtOvCxR6Kn0dhgLrZg&viewpoint=49.3688358%2C21.3081129&heading=259&pitch=4&fov=88",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3688358,
+      "lon": 21.3081129,
+      "heading": 259.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-043",
+    "title": "Obrancov mieru 9",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=xsewSnmA5UC5Hv34qcA_Nw&viewpoint=49.3685534%2C21.3082114&heading=257&pitch=10&fov=88",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3685534,
+      "lon": 21.3082114,
+      "heading": 257.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-044",
+    "title": "SNP 5",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=DfBIG6_E-NC6oHt_gZMPhQ&viewpoint=49.368836%2C21.3093357&heading=71&pitch=4&fov=88",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.368836,
+      "lon": 21.3093357,
+      "heading": 71.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-045",
+    "title": "SNP 10",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=LyUmWoG8RPryYd_3HMSyZw&viewpoint=49.3691718%2C21.3091428&heading=79&pitch=4&fov=88",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3691718,
+      "lon": 21.3091428,
+      "heading": 79.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-046",
+    "title": "SNP 14",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=-CR9OZpsNEjNEFPlyCN7DQ&viewpoint=49.3694619%2C21.3090296&heading=82&pitch=4&fov=88",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3694619,
+      "lon": 21.3090296,
+      "heading": 82.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-047",
+    "title": "SNP 16",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=O6zJdb3SwOCrDgXsf2uCDQ&viewpoint=49.3698948%2C21.3087554&heading=55&pitch=4&fov=88",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3698948,
+      "lon": 21.3087554,
+      "heading": 55.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-048",
+    "title": "SNP 18",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=O16ZZCeHofY2yhLf7RA12Q&viewpoint=49.3708713%2C21.3082157&heading=82&pitch=4&fov=88",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3708713,
+      "lon": 21.3082157,
+      "heading": 82.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-049",
+    "title": "SNP 20",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=k9zOaHP10aws_cJw-aRkzg&viewpoint=49.3713168%2C21.3080626&heading=83&pitch=14&fov=95",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3713168,
+      "lon": 21.3080626,
+      "heading": 83.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-050",
+    "title": "SNP 22",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=J6McjszL5biMp-PDaw1evg&viewpoint=49.3718393%2C21.3078823&heading=83&pitch=4&fov=88",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3718393,
+      "lon": 21.3078823,
+      "heading": 83.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-051",
+    "title": "SNP 33",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=NuCr97L7Eg2gUfzKfWtweg&viewpoint=49.3722822%2C21.3077613&heading=260&pitch=4&fov=88",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3722822,
+      "lon": 21.3077613,
+      "heading": 260.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-052",
+    "title": "SNP 35",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=yU8RXafmczGJ6atZW6wGYw&viewpoint=49.3720173%2C21.3078379&heading=263&pitch=4&fov=88",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3720173,
+      "lon": 21.3078379,
+      "heading": 263.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-053",
+    "title": "SNP 41",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=kheUt_zTek3b87DUL6xj_g&viewpoint=49.3715807%2C21.3079655&heading=263&pitch=4&fov=88",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3715807,
+      "lon": 21.3079655,
+      "heading": 263.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-054",
+    "title": "SNP 43",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=eiK5a8P2_uFvBvtomGEG9g&viewpoint=49.3709614%2C21.3081847&heading=262&pitch=4&fov=88",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3709614,
+      "lon": 21.3081847,
+      "heading": 262.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-055",
+    "title": "SNP 44",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=IJtkKQze-BhKkV9uEtTQlg&viewpoint=49.3700477%2C21.3085999&heading=241&pitch=4&fov=88",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3700477,
+      "lon": 21.3085999,
+      "heading": 241.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-056",
+    "title": "SNP 46",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=9Fj8Y6eItO8XR-0b0DRNUw&viewpoint=49.369723%2C21.3089104&heading=255&pitch=4&fov=88",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.369723,
+      "lon": 21.3089104,
+      "heading": 255.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-057",
+    "title": "SNP 48",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=-CR9OZpsNEjNEFPlyCN7DQ&viewpoint=49.3694619%2C21.3090296&heading=262&pitch=4&fov=88",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3694619,
+      "lon": 21.3090296,
+      "heading": 262.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-058",
+    "title": "SNP 50",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=5DSUwLpOhcAccjWk9iUgpA&viewpoint=49.369086%2C21.309186&heading=254&pitch=4&fov=88",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.369086,
+      "lon": 21.309186,
+      "heading": 254.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-059",
+    "title": "Sokolovská-east",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Usz6BTl6gY1gu4eotedA-Q&viewpoint=49.3699586%2C21.3100281&heading=3&pitch=5&fov=90",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3699586,
+      "lon": 21.3100281,
+      "heading": 3.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-060",
+    "title": "Sokolovská-west",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=1J4Z7fiQ-oKn9624YLUV9w&viewpoint=49.3701238%2C21.3085282&heading=20&pitch=4&fov=88",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3701238,
+      "lon": 21.3085282,
+      "heading": 20.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-061",
+    "title": "Šarišská 4",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=-d2YPPIBS_GAUFCGUZy2Sg&viewpoint=49.3698522%2C21.3098077&heading=152&pitch=5&fov=90",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3698522,
+      "lon": 21.3098077,
+      "heading": 152.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-062",
+    "title": "Šarišská 6",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=U_j8a83BgKEB6CG2ZIYMYA&viewpoint=49.3702166%2C21.3103914&heading=138&pitch=5&fov=90",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3702166,
+      "lon": 21.3103914,
+      "heading": 138.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-063",
+    "title": "Šarišská 7",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=l8Fq1rn5JLEkDCc4ghZD5A&viewpoint=49.3706066%2C21.3107051&heading=111&pitch=5&fov=90",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3706066,
+      "lon": 21.3107051,
+      "heading": 111.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-064",
+    "title": "Šarišská 8",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=9ThcwgzALliOOSTmQepEUA&viewpoint=49.3707833%2C21.3107518&heading=84&pitch=5&fov=90",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3707833,
+      "lon": 21.3107518,
+      "heading": 84.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-065",
+    "title": "Šarišská 9",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=OluQAx9Xa4ppvI0f5WaRhQ&viewpoint=49.3709584%2C21.3107034&heading=75&pitch=5&fov=90",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3709584,
+      "lon": 21.3107034,
+      "heading": 75.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-066",
+    "title": "Šarišská 9",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=oT9iLT2_O6LAbEaD1zk8cg&viewpoint=49.3708722%2C21.3107393&heading=46&pitch=4&fov=88",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3708722,
+      "lon": 21.3107393,
+      "heading": 46.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-067",
+    "title": "Šarišská 9",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=AxCzekQOWDs_UlTWPkzoeA&viewpoint=49.3711288%2C21.3106168&heading=108&pitch=4&fov=88",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3711288,
+      "lon": 21.3106168,
+      "heading": 108.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-068",
+    "title": "Šarišská 10",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=AxCzekQOWDs_UlTWPkzoeA&viewpoint=49.3711288%2C21.3106168&heading=73&pitch=5&fov=90",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3711288,
+      "lon": 21.3106168,
+      "heading": 73.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-069",
+    "title": "Šarišská 11",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Ep8gzyITu03LCfYl433wTw&viewpoint=49.3712962%2C21.3105114&heading=66&pitch=4&fov=88",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3712962,
+      "lon": 21.3105114,
+      "heading": 66.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-070",
+    "title": "Šarišská 13",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=guXykziz2KLX9DMsXqrMDQ&viewpoint=49.3715765%2C21.3101692&heading=45&pitch=5&fov=90",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3715765,
+      "lon": 21.3101692,
+      "heading": 45.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-071",
+    "title": "Šarišská 15",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=mF0S_ky8QGt9uEHMUXNZyg&viewpoint=49.3717612%2C21.3096963&heading=31&pitch=5&fov=90",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3717612,
+      "lon": 21.3096963,
+      "heading": 31.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-072",
+    "title": "Šarišská 17",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=H2C8v0qNohn5clmAMfFPEA&viewpoint=49.3719199%2C21.3091904&heading=41&pitch=5&fov=90",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3719199,
+      "lon": 21.3091904,
+      "heading": 41.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-073",
+    "title": "Šarišská 20",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=GvrzQ5F_vtLIbt6WsNhIkA&viewpoint=49.3721263%2C21.3085625&heading=39&pitch=5&fov=90",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3721263,
+      "lon": 21.3085625,
+      "heading": 39.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-074",
+    "title": "Šarišská 22",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=uvENkRzVXpfgWYaxY0-W7w&viewpoint=49.3723924%2C21.3081895&heading=79&pitch=5&fov=90",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3723924,
+      "lon": 21.3081895,
+      "heading": 79.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-075",
+    "title": "Šarišská 24",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=--7qOMoAGOYUiE7-2RzQfA&viewpoint=49.3728401%2C21.3081845&heading=103&pitch=5&fov=90",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3728401,
+      "lon": 21.3081845,
+      "heading": 103.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-076",
+    "title": "Šarišská 26",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=b0VChw5S_ro8IzsTIWQrxg&viewpoint=49.373201%2C21.3082487&heading=95&pitch=5&fov=90",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.373201,
+      "lon": 21.3082487,
+      "heading": 95.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-077",
+    "title": "Šarišská 31",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=BGHeAI-v7Gvhc2AbP_-nIg&viewpoint=49.3739958%2C21.3080287&heading=61&pitch=5&fov=90",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3739958,
+      "lon": 21.3080287,
+      "heading": 61.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  },
+  {
+    "id": "SV-078",
+    "title": "Šarišská 34",
+    "source": "Google Street View",
+    "sourceUrl": "https://www.google.com/maps/@?api=1&map_action=pano&pano=rLNFZ0A1iLJjW7qn4NqnkA&viewpoint=49.3744311%2C21.3076479&heading=69&pitch=5&fov=90",
+    "date": "Aug 2024",
+    "tags": [
+      "viewer link"
+    ],
+    "location": {
+      "lat": 49.3744311,
+      "lon": 21.3076479,
+      "heading": 69.0,
+      "kind": "requested viewpoint"
+    },
+    "notes": "Opens in Google Maps. The requested view may change."
+  }
+]

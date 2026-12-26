@@ -11,7 +11,8 @@ links.setAttribute('role','navigation');
 links.setAttribute('aria-label','Workspace');
 for(const [id,label,sk,url,symbol] of [
   ['assets','Assets','Objekty','./','cube'],['scenes','Scenes','Scény','./#scenes','land'],
-  ['map','Map','Mapa','./world/','map'],['benchmarks','Benchmarks','Testy','./#benchmarks','pulse']]){
+  ['map','Map','Mapa','./world/','map'],['photos','Photos','Fotografie','./photos.html','photo'],
+  ['benchmarks','Benchmarks','Testy','./#benchmarks','pulse']]){
   const link=document.createElement('a');
   link.href=url;
   if(id===header.dataset.section)link.setAttribute('aria-current','page');

@@ -1,0 +1,645 @@
+[
+  {
+    "id": "TREE-oak-tree",
+    "title": "Pedunculate oak · tree",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Quercus_robur_-_alone_tree.jpg",
+    "date": "2013-06-02",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Look at the broad crown, gaps between heavy limbs and the uneven lower edge.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Quercus_robur_-_alone_tree.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Quercus_robur_-_alone_tree.jpg/500px-Quercus_robur_-_alone_tree.jpg",
+    "credit": "Bartosz Cuber",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "id": "TREE-oak-leaf",
+    "title": "Pedunculate oak · leaf",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Quercus_robur_-_leaves.jpg",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Compare the rounded lobes and short stalk. Side veins run from the midrib toward the lobe tips.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Quercus_robur_-_leaves.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Quercus_robur_-_leaves.jpg/500px-Quercus_robur_-_leaves.jpg",
+    "license": "CC BY-SA 3.0",
+    "credit": "4nuc (uploader)"
+  },
+  {
+    "id": "TREE-oak-bark",
+    "title": "Pedunculate oak · bark",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oak_bark.jpg",
+    "date": "2020-03-21",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Follow the long, rough ridges where they split and rejoin around deep grooves.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Oak_bark.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Oak_bark.jpg/500px-Oak_bark.jpg",
+    "credit": "Martin Vorel",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "TREE-birch-tree",
+    "title": "Silver birch · tree",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Betula_Pendula_at_Stockholm_University_2005-07-01.jpg",
+    "date": "2005-07-01",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Look for the pale trunk behind the canopy and the long, hanging ends of the branches.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Betula_Pendula_at_Stockholm_University_2005-07-01.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Betula_Pendula_at_Stockholm_University_2005-07-01.jpg/500px-Betula_Pendula_at_Stockholm_University_2005-07-01.jpg",
+    "credit": "Jordgubbe",
+    "license": "CC BY-SA 2.0"
+  },
+  {
+    "id": "TREE-birch-leaf",
+    "title": "Silver birch · leaf",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Betula_pendula_leaves.jpg",
+    "date": "2020-05-04",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Compare the long stalk, triangular blade, fine double teeth and tapered tip.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/39/Betula_pendula_leaves.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Betula_pendula_leaves.jpg/500px-Betula_pendula_leaves.jpg",
+    "credit": "Nefronus",
+    "license": "CC0 1.0"
+  },
+  {
+    "id": "TREE-birch-bark",
+    "title": "Silver birch · bark",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Betula_pendula_bark.jpg",
+    "date": "2020-04-10",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Look for dark horizontal marks and thin curls lifting from the pale bark.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Betula_pendula_bark.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Betula_pendula_bark.jpg/500px-Betula_pendula_bark.jpg",
+    "credit": "kallerna",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "TREE-spruce-tree",
+    "title": "Norway spruce · tree",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Picea_abies_tree.JPG",
+    "date": "2008-10-09",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Follow a bough from the trunk. The smaller branchlets hang below it and the tip turns upward.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/10/Picea_abies_tree.JPG",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Picea_abies_tree.JPG/500px-Picea_abies_tree.JPG",
+    "credit": "Gmihail at Serbian Wikipedia",
+    "license": "CC BY-SA 3.0 rs"
+  },
+  {
+    "id": "TREE-spruce-leaf",
+    "title": "Norway spruce · leaf",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Picea-abies-needles-buds-2010-02-11.jpg",
+    "date": "2010-02-11",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Compare the angle and spacing of individual needles around the woody shoot.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Picea-abies-needles-buds-2010-02-11.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Picea-abies-needles-buds-2010-02-11.jpg/500px-Picea-abies-needles-buds-2010-02-11.jpg",
+    "credit": "Sten Porse",
+    "license": "CC BY-SA 3.0",
+    "location": {
+      "lat": 56.057833,
+      "lon": 10.200417,
+      "kind": "geotag"
+    }
+  },
+  {
+    "id": "TREE-spruce-bark",
+    "title": "Norway spruce · bark",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bark_of_Picea_abies.JPG",
+    "date": "2006-04-15",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Compare the size of the small rounded scales and the dark cracks between them.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Bark_of_Picea_abies.JPG",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Bark_of_Picea_abies.JPG/500px-Bark_of_Picea_abies.JPG",
+    "credit": "Gmihail at Serbian Wikipedia",
+    "license": "CC BY-SA 3.0 rs"
+  },
+  {
+    "id": "TREE-beech-tree",
+    "title": "European beech · tree",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fagus_sylvatica_Buk_zwyczajny_2018-07-02_01.jpg",
+    "date": "2018-07-02",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Follow the tall trunk into the crown. The lower branches spread in thin, flat layers.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/52/Fagus_sylvatica_Buk_zwyczajny_2018-07-02_01.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Fagus_sylvatica_Buk_zwyczajny_2018-07-02_01.jpg/500px-Fagus_sylvatica_Buk_zwyczajny_2018-07-02_01.jpg",
+    "credit": "Agnieszka Kwiecień, Nova",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "TREE-beech-leaf",
+    "title": "European beech · leaf",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fagus_sylvatica_leaves_TK_2021-05-15_1.jpg",
+    "date": "2021-05-15",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Follow the side veins across the smooth blade to the ripples along its edge.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/49/Fagus_sylvatica_leaves_TK_2021-05-15_1.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Fagus_sylvatica_leaves_TK_2021-05-15_1.jpg/500px-Fagus_sylvatica_leaves_TK_2021-05-15_1.jpg",
+    "credit": "T. Kebert",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "TREE-beech-bark",
+    "title": "European beech · bark",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fagus_sylvatica_trunk_TK_2022-04-30_1.jpg",
+    "date": "2022-04-30",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Compare the smooth grey surface with the shallow horizontal scars on the trunk.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/45/Fagus_sylvatica_trunk_TK_2022-04-30_1.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Fagus_sylvatica_trunk_TK_2022-04-30_1.jpg/500px-Fagus_sylvatica_trunk_TK_2022-04-30_1.jpg",
+    "credit": "T. Kebert",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "TREE-fir-tree",
+    "title": "Silver fir · tree",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2004_Wei%C3%9F-Tanne_3395.jpg",
+    "date": "2014-08-15",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Look at the gaps between the branch tiers and the single upright shoot at the top.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b9/2004_Wei%C3%9F-Tanne_3395.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/2004_Wei%C3%9F-Tanne_3395.jpg/500px-2004_Wei%C3%9F-Tanne_3395.jpg",
+    "credit": "NobbiP",
+    "license": "CC BY-SA 3.0",
+    "location": {
+      "lat": 49.097222,
+      "lon": 9.279444,
+      "kind": "geotag"
+    }
+  },
+  {
+    "id": "TREE-fir-leaf",
+    "title": "Silver fir · leaf",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abies_alba_Zweig_Detailaufnahme.jpg",
+    "date": "2012-08-14",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Compare the flat needles, their rounded tips and the angle where they meet the twig.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Abies_alba_Zweig_Detailaufnahme.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Abies_alba_Zweig_Detailaufnahme.jpg/500px-Abies_alba_Zweig_Detailaufnahme.jpg",
+    "credit": "Simon A. Eugster",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "id": "TREE-fir-bark",
+    "title": "Silver fir · bark",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abies_alba_trunk.jpg",
+    "date": "2009-05-28",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "This mature fir in Malá Fatra, Slovakia, has a straight trunk broken up by small plates of bark.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Abies_alba_trunk.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Abies_alba_trunk.jpg/500px-Abies_alba_trunk.jpg",
+    "credit": "Crusier",
+    "license": "CC BY 3.0"
+  },
+  {
+    "id": "TREE-lime-tree",
+    "title": "Small-leaved lime · tree",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tilia_cordata-Tilleul_des_bois-20180620.jpg",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Trace the rounded crown from the sunlit flower clusters to the branches near the ground.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Tilia_cordata-Tilleul_des_bois-20180620.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Tilia_cordata-Tilleul_des_bois-20180620.jpg/500px-Tilia_cordata-Tilleul_des_bois-20180620.jpg",
+    "credit": "Daniel VILLAFRUELA.",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 48.418247,
+      "lon": 2.707818,
+      "kind": "geotag"
+    }
+  },
+  {
+    "id": "TREE-lime-leaf",
+    "title": "Small-leaved lime · leaf",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tilia_cordata_-_leaves_01.jpg",
+    "date": "2013-06-02",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Look for the heart-shaped base, the fine teeth and the veins that fan out from the stalk.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Tilia_cordata_-_leaves_01.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Tilia_cordata_-_leaves_01.jpg/500px-Tilia_cordata_-_leaves_01.jpg",
+    "credit": "Bartosz Cuber",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "id": "TREE-lime-bark",
+    "title": "Small-leaved lime · bark",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tilia-cordata-bark.JPG",
+    "date": "2009-12-21",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Follow the long vertical grooves and look for fine cracks crossing the broad ridges.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/Tilia-cordata-bark.JPG",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Tilia-cordata-bark.JPG/500px-Tilia-cordata-bark.JPG",
+    "credit": "Sten Porse",
+    "license": "CC BY-SA 3.0",
+    "location": {
+      "lat": 56.040528,
+      "lon": 10.200694,
+      "kind": "geotag"
+    }
+  },
+  {
+    "id": "TREE-hornbeam-tree",
+    "title": "European hornbeam · tree",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carpinus_betulus_in_summer.jpg",
+    "date": "2007-05-20",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Compare the dense, tapered crowns and the short, nearly horizontal lower branches.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Carpinus_betulus_in_summer.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Carpinus_betulus_in_summer.jpg/500px-Carpinus_betulus_in_summer.jpg",
+    "credit": "Andrew Gray",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "id": "TREE-hornbeam-leaf",
+    "title": "European hornbeam · leaf",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carpinus_betulus_leaves_02.05.2011_p.jpg",
+    "date": "2011-05-02",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Trace the parallel folds from the midrib to the sharp teeth along the edge.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Carpinus_betulus_leaves_02.05.2011_p.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Carpinus_betulus_leaves_02.05.2011_p.jpg/500px-Carpinus_betulus_leaves_02.05.2011_p.jpg",
+    "credit": "The making of this document was supported by Wikimedia Polska.",
+    "license": "CC BY 3.0",
+    "location": {
+      "lat": 51.041667,
+      "lon": 18.741944,
+      "kind": "geotag"
+    }
+  },
+  {
+    "id": "TREE-hornbeam-bark",
+    "title": "European hornbeam · bark",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carpinus_betulus_bark.jpg",
+    "date": "2014-11-06",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Look for shallow vertical folds beneath the mottled grey bark.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Carpinus_betulus_bark.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Carpinus_betulus_bark.jpg/500px-Carpinus_betulus_bark.jpg",
+    "credit": "Димитър Найденов / Dimìtar Nàydenov",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "id": "TREE-alder-tree",
+    "title": "Black alder · tree",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alnus_glutinosa_.jpg",
+    "date": "2007-12-26",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Compare the narrow top with the wide spread and low position of the bottom branches.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Alnus_glutinosa_.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Alnus_glutinosa_.jpg/500px-Alnus_glutinosa_.jpg",
+    "credit": "Bruce Marlin",
+    "license": "CC BY-SA 3.0",
+    "location": {
+      "lat": 41.814668,
+      "lon": -88.061986,
+      "kind": "geotag"
+    }
+  },
+  {
+    "id": "TREE-alder-leaf",
+    "title": "Black alder · leaf",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alnus_glutinosa_leaves.jpg",
+    "date": "2009",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Look at the rounded ends of the young leaves and the pairs of veins lit from behind.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Alnus_glutinosa_leaves.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Alnus_glutinosa_leaves.jpg/500px-Alnus_glutinosa_leaves.jpg",
+    "credit": "kallerna",
+    "license": "Public domain",
+    "location": {
+      "lat": 61.731111,
+      "lon": 21.777222,
+      "kind": "geotag"
+    }
+  },
+  {
+    "id": "TREE-alder-bark",
+    "title": "Black alder · bark",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alnus-glutinosa-bark.jpg",
+    "date": "2008-01-22",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Compare the irregular plates of bark and the depth of the gaps between them.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Alnus-glutinosa-bark.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Alnus-glutinosa-bark.jpg/500px-Alnus-glutinosa-bark.jpg",
+    "credit": "Sten Porse",
+    "license": "CC BY-SA 3.0",
+    "location": {
+      "lat": 56.071167,
+      "lon": 10.209722,
+      "kind": "geotag"
+    }
+  },
+  {
+    "id": "TREE-willow-tree",
+    "title": "Crack willow · tree",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salix_fragilis_(s._str.)_sl66.jpg",
+    "date": "2026-07-25",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Follow the leaning stems into the loose crown and look for light between the leafy sprays.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/25/Salix_fragilis_%28s._str.%29_sl66.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Salix_fragilis_%28s._str.%29_sl66.jpg/500px-Salix_fragilis_%28s._str.%29_sl66.jpg",
+    "credit": "Stefan.lefnaer",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 48.982148,
+      "lon": 15.086141,
+      "kind": "geotag"
+    }
+  },
+  {
+    "id": "TREE-willow-leaf",
+    "title": "Crack willow · leaf",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salix_fragilis_closeup.jpg",
+    "date": "2010-05-03",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Compare the narrow blades, pale midrib and tiny teeth along the leaf edge.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Salix_fragilis_closeup.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Salix_fragilis_closeup.jpg/500px-Salix_fragilis_closeup.jpg",
+    "credit": "Matt Lavin",
+    "license": "CC BY-SA 2.0",
+    "location": {
+      "lat": 47.809638,
+      "lon": -110.672901,
+      "kind": "geotag"
+    }
+  },
+  {
+    "id": "TREE-willow-bark",
+    "title": "Crack willow · bark",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salix_fragilis_trunk_2015.08.22_-_andrey_zharkikh.jpg",
+    "date": "2015-08-22",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Compare the deep furrows and the long, interlocking ridges on the willow trunk.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Salix_fragilis_trunk_2015.08.22_-_andrey_zharkikh.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Salix_fragilis_trunk_2015.08.22_-_andrey_zharkikh.jpg/500px-Salix_fragilis_trunk_2015.08.22_-_andrey_zharkikh.jpg",
+    "credit": "Andrey Zharkikh from Salt Lake City, USA",
+    "license": "CC BY 2.0"
+  },
+  {
+    "id": "TREE-apple-tree",
+    "title": "Domestic apple · tree",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ehrenbach,_old_apple_tree_against_village_and_valley.jpg",
+    "date": "2026-11-10",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Autumn reveals the low fork and the uneven spread of the main limbs on this old apple tree.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/Ehrenbach%2C_old_apple_tree_against_village_and_valley.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Ehrenbach%2C_old_apple_tree_against_village_and_valley.jpg/500px-Ehrenbach%2C_old_apple_tree_against_village_and_valley.jpg",
+    "credit": "Gerda Arendt",
+    "license": "CC0 1.0"
+  },
+  {
+    "id": "TREE-apple-leaf",
+    "title": "Domestic apple · leaf",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malus_domestica_3985.jpg",
+    "date": "2026-04-24",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Compare the short clusters of oval leaves and the way their tips curl toward the light.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Malus_domestica_3985.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Malus_domestica_3985.jpg/500px-Malus_domestica_3985.jpg",
+    "credit": "Chris Light",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "TREE-apple-bark",
+    "title": "Domestic apple · bark",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Siemianowice_Malus_domestica_bark.jpg",
+    "date": "2025-10-19",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Look for peeling edges and uneven, overlapping flakes in the older bark.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/81/Siemianowice_Malus_domestica_bark.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Siemianowice_Malus_domestica_bark.jpg/500px-Siemianowice_Malus_domestica_bark.jpg",
+    "credit": "Adrian Tync",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 50.307319,
+      "lon": 19.017366,
+      "kind": "geotag"
+    }
+  },
+  {
+    "id": "TREE-cherry-tree",
+    "title": "Sweet cherry · tree",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prunus_avium_(Cherry)_tree_at_Skardu.JPG",
+    "date": "2016-04-07",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Spring blossom outlines the ascending limbs and finer side shoots of this cherry tree.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Prunus_avium_%28Cherry%29_tree_at_Skardu.JPG",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Prunus_avium_%28Cherry%29_tree_at_Skardu.JPG/500px-Prunus_avium_%28Cherry%29_tree_at_Skardu.JPG",
+    "credit": "Dr. Altaf A. Dasti",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "id": "TREE-cherry-leaf",
+    "title": "Sweet cherry · leaf",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prunus_avium_-_merise_et_feuille.jpg",
+    "date": "2013-07-04",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Use the cherry for scale. Compare the pointed tip and the fine teeth along the edge.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Prunus_avium_-_merise_et_feuille.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Prunus_avium_-_merise_et_feuille.jpg/500px-Prunus_avium_-_merise_et_feuille.jpg",
+    "credit": "Eiku",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "id": "TREE-cherry-bark",
+    "title": "Sweet cherry · bark",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wild_Cherry_bark_lenticels.JPG",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Look for rows of short horizontal marks, called lenticels, across the warmer bands of bark.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Wild_Cherry_bark_lenticels.JPG",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Wild_Cherry_bark_lenticels.JPG/500px-Wild_Cherry_bark_lenticels.JPG",
+    "credit": "Rosser1954",
+    "license": "Public domain"
+  },
+  {
+    "id": "TREE-pear-tree",
+    "title": "European pear · tree",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pyrus_communis_-_Hohenwettersbach_01.jpg",
+    "date": "2020-04-11",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Compare the upright oval outline and the gaps around the lower limbs of this flowering pear.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Pyrus_communis_-_Hohenwettersbach_01.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Pyrus_communis_-_Hohenwettersbach_01.jpg/500px-Pyrus_communis_-_Hohenwettersbach_01.jpg",
+    "credit": "H. Zell",
+    "license": "CC BY-SA 3.0",
+    "location": {
+      "lat": 48.976772,
+      "lon": 8.477481,
+      "kind": "geotag"
+    }
+  },
+  {
+    "id": "TREE-pear-leaf",
+    "title": "European pear · leaf",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:(ALB)_P._communis_-_hojas-1.jpg",
+    "date": "2017-04-12",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Compare the long, slender stalks, glossy blades and fine teeth along the edges.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ef/%28ALB%29_P._communis_-_hojas-1.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/%28ALB%29_P._communis_-_hojas-1.jpg/500px-%28ALB%29_P._communis_-_hojas-1.jpg",
+    "credit": "Philmarin",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 38.173637,
+      "lon": -0.867727,
+      "kind": "geotag"
+    }
+  },
+  {
+    "id": "TREE-pear-bark",
+    "title": "European pear · bark",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maserknolle_an_Birnbaum,_n%C3%B6rdlich_07751_Bucha,_an_K_190,_Germany_02.jpg",
+    "date": "2025-02-22",
+    "tags": [
+      "tree",
+      "species example"
+    ],
+    "notes": "Compare the small blocky plates on the trunk below the large knot on this old pear.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Maserknolle_an_Birnbaum%2C_n%C3%B6rdlich_07751_Bucha%2C_an_K_190%2C_Germany_02.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Maserknolle_an_Birnbaum%2C_n%C3%B6rdlich_07751_Bucha%2C_an_K_190%2C_Germany_02.jpg/500px-Maserknolle_an_Birnbaum%2C_n%C3%B6rdlich_07751_Bucha%2C_an_K_190%2C_Germany_02.jpg",
+    "credit": "KaiKemmann",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 50.886969,
+      "lon": 11.514389,
+      "kind": "geotag"
+    }
+  }
+]

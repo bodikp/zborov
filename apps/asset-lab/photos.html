@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Photos · Zborov Lab</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="photo-explorer.css">
+  <link rel="stylesheet" href="study-nav.css">
+  <script type="module" src="study-nav.js"></script>
+  <script type="module" src="photo-explorer.js"></script>
+</head>
+<body>
+  <header id="top" class="studyNav" data-section="photos"><a href="./" class="brand"><img src="mark.svg" width="32" height="32" alt="">Zborov Lab</a></header>
+  <main>
+    <div class="intro">
+      <div><div class="eyebrow">Zborov, Slovakia &nbsp; / &nbsp; Research</div>
+        <h1>Photo inventory</h1>
+        <p>Village streets, historic views, landmarks and regional examples.</p>
+      </div>
+      <div class="actions">
+        <a href="discovery.html">Village survey</a>
+        <a class="pill" href="images.json" download="images.json" data-icon="download">Full JSON</a>
+      </div>
+    </div>
+    <form id="filters" role="search">
+      <div class="search"><span data-icon="search"></span>
+        <input id="query" type="search" aria-label="Search photos" placeholder="Search a street, subject, author or ID…" autocomplete="off">
+        <button type="reset">Reset</button>
+      </div>
+      <div class="filters">
+        <select id="collection" aria-label="Collection"><option value="">All collections</option></select>
+        <select id="source" aria-label="Source"><option value="">All sources</option></select>
+        <select id="era" aria-label="Date"><option value="">All dates</option></select>
+        <select id="license" aria-label="Licence"><option value="">All licences</option></select>
+        <select id="tag" aria-label="Tag"><option value="">All tags</option></select>
+        <select id="geo" aria-label="Location"><option value="">Any location</option></select>
+      </div>
+    </form>
+    <div class="toolbar">
+      <strong role="status" id="count">Loading records…</strong>
+      <label><input id="preview" type="checkbox" form="filters"> With previews</label>
+      <label for="size">Size <input id="size" type="range" min="140" max="420" step="20" value="260"></label>
+    </div>
+    <section id="gallery" aria-label="Photo records"></section>
+    <div class="end"><button id="more" class="pill" hidden>Show more</button><a href="#top">Back to top ↑</a></div>
+    <footer>Dates follow source captions and may be approximate. Map pins can mark the camera or the requested viewpoint. Some records open only at the publisher. Check the individual source and licence before reuse.</footer>
+  </main>
+  <dialog id="detail" aria-labelledby="name">
+    <div class="controls">
+      <span id="position"></span>
+      <button id="prev" aria-label="Previous photo" title="Previous (left arrow)">←</button>
+      <button id="next" aria-label="Next photo" title="Next (right arrow)">→</button>
+      <button id="close" aria-label="Close photo" autofocus>×</button>
+    </div>
+    <div class="spread">
+      <div id="stage"></div>
+      <section class="sheet">
+        <div class="eyebrow" id="code"></div>
+        <h2 id="name"></h2>
+        <div id="links"></div>
+        <dl id="metadata"></dl>
+        <p id="notes"></p>
+        <div id="related"></div>
+        <div id="keywords"></div>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>

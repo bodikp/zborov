@@ -19,7 +19,7 @@
   .labHeader .actions span { display:none }
   .labHeader nav :is(a,button) { padding:0 9px }
 }
-@media(max-width:945px) {
+@media(max-width:1040px) {
   .labHeader { gap:8px; padding:0 12px }
   .labHeader nav svg { display:none }
   .labHeader nav :is(a,button) { font-size:13px; padding:0 7px }
@@ -35,6 +35,7 @@
   .labHeader .actions button { width:34px; min-width:0; padding:0 }
 }
 @media(max-width:390px) {
+  .labHeader nav :is(a,button) { font-size:12px; padding:0 2px }
   .labHeader { padding-inline:7px }
   .labHeader .brand img { display:none }
   .labHeader .actions button { width:30px }

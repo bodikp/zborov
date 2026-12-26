@@ -9,7 +9,7 @@ header.studyNav { color:#1d392f; margin:0; padding:0 20px; width:100%; min-heigh
 .studyNav .visit { margin-left:auto; color:#24563c; font-size:13px }
 .studyNav #lang { flex:none }
 .studyTools { display:flex; align-items:center; gap:19px; width:min(93%,1300px); margin:13px auto; font-size:13px; flex-wrap:wrap }
-@media(max-width:960px){
+@media(max-width:1040px){
   header.studyNav { gap:9px; padding:0 12px }
   .studyNav a.brand { margin:0 }
   .studyNav svg { display:none }

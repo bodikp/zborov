@@ -1,0 +1,5517 @@
+[
+  {
+    "id": "FM-288",
+    "title": "Castle in mist",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.358017/21.312441&layers=X~I&show=gallery-viewer/288",
+    "date": "2010-05-02",
+    "tags": [
+      "castle"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/288/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/288/image?width=300",
+    "credit": "Ľuboš Petrovič",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.358017,
+      "lon": 21.312441,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/288"
+      }
+    ]
+  },
+  {
+    "id": "FM-289",
+    "title": "Village panorama",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.358017/21.312441&layers=X~I&show=gallery-viewer/289",
+    "date": "2010-05-02",
+    "tags": [
+      "village"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/289/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/289/image?width=300",
+    "credit": "Ľuboš Petrovič",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.358017,
+      "lon": 21.312441,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/289"
+      }
+    ]
+  },
+  {
+    "id": "FM-25716",
+    "title": "Carved face on the woodland path",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.349735/21.295582&layers=X~I&show=gallery-viewer/25716",
+    "date": "2013-05-08",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/25716/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/25716/image?width=300",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.349735,
+      "lon": 21.295582,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/25716"
+      }
+    ]
+  },
+  {
+    "id": "FM-25717",
+    "title": "Carved face on a tree stump",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.350094/21.298744&layers=X~I&show=gallery-viewer/25717",
+    "date": "2013-05-08",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/25717/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/25717/image?width=300",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.350094,
+      "lon": 21.298744,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/25717"
+      }
+    ]
+  },
+  {
+    "id": "FM-25718",
+    "title": "Wooden figure beside the path",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352039/21.299213&layers=X~I&show=gallery-viewer/25718",
+    "date": "2013-05-08",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/25718/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/25718/image?width=300",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352039,
+      "lon": 21.299213,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/25718"
+      }
+    ]
+  },
+  {
+    "id": "FM-25719",
+    "title": "Castle walls above the grassy slope",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352684/21.298885&layers=X~I&show=gallery-viewer/25719",
+    "date": "2013-05-08",
+    "tags": [
+      "castle",
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/25719/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/25719/image?width=300",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352684,
+      "lon": 21.298885,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/25719"
+      }
+    ]
+  },
+  {
+    "id": "FM-25720",
+    "title": "Tower beside the approach",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.3531/21.298943&layers=X~I&show=gallery-viewer/25720",
+    "date": "2013-05-08",
+    "tags": [
+      "tower"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/25720/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/25720/image?width=300",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3531,
+      "lon": 21.298943,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/25720"
+      }
+    ]
+  },
+  {
+    "id": "FM-25721",
+    "title": "Castle courtyard and hillside",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353226/21.298679&layers=X~I&show=gallery-viewer/25721",
+    "date": "2013-05-08",
+    "tags": [
+      "castle"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/25721/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/25721/image?width=300",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353226,
+      "lon": 21.298679,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/25721"
+      }
+    ]
+  },
+  {
+    "id": "FM-25722",
+    "title": "Tower roof and wall walk",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353333/21.298492&layers=X~I&show=gallery-viewer/25722",
+    "date": "2013-05-08",
+    "tags": [
+      "tower",
+      "roof",
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/25722/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/25722/image?width=300",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353333,
+      "lon": 21.298492,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/25722"
+      }
+    ]
+  },
+  {
+    "id": "FM-25723",
+    "title": "High wall with window openings",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353333/21.298489&layers=X~I&show=gallery-viewer/25723",
+    "date": "2013-05-08",
+    "tags": [
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/25723/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/25723/image?width=300",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353333,
+      "lon": 21.298489,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/25723"
+      }
+    ]
+  },
+  {
+    "id": "FM-25724",
+    "title": "Courtyard and wooded valley",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353333/21.298492&layers=X~I&show=gallery-viewer/25724",
+    "date": "2013-05-08",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/25724/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/25724/image?width=300",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353333,
+      "lon": 21.298492,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/25724"
+      }
+    ]
+  },
+  {
+    "id": "FM-25725",
+    "title": "Window wall and the distant valley",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353428/21.298479&layers=X~I&show=gallery-viewer/25725",
+    "date": "2013-05-08",
+    "tags": [
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/25725/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/25725/image?width=300",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353428,
+      "lon": 21.298479,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/25725"
+      }
+    ]
+  },
+  {
+    "id": "FM-25726",
+    "title": "Village streets and roofs from the hill",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353519/21.298756&layers=X~I&show=gallery-viewer/25726",
+    "date": "2013-05-08",
+    "tags": [
+      "roof",
+      "village"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/25726/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/25726/image?width=300",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353519,
+      "lon": 21.298756,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/25726"
+      }
+    ]
+  },
+  {
+    "id": "FM-25727",
+    "title": "Freestanding wall and path",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353519/21.298758&layers=X~I&show=gallery-viewer/25727",
+    "date": "2013-05-08",
+    "tags": [
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/25727/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/25727/image?width=300",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353519,
+      "lon": 21.298758,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/25727"
+      }
+    ]
+  },
+  {
+    "id": "FM-25728",
+    "title": "Panorama of the village and castle",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353519/21.298758&layers=X~I&show=gallery-viewer/25728",
+    "date": "2013-05-08",
+    "tags": [
+      "castle",
+      "village"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/25728/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/25728/image?width=300",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353519,
+      "lon": 21.298758,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/25728"
+      }
+    ]
+  },
+  {
+    "id": "FM-25729",
+    "title": "Steep slope inside the castle",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353703/21.2988&layers=X~I&show=gallery-viewer/25729",
+    "date": "2013-05-08",
+    "tags": [
+      "castle"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/25729/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/25729/image?width=300",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353703,
+      "lon": 21.2988,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/25729"
+      }
+    ]
+  },
+  {
+    "id": "FM-25730",
+    "title": "Inside the window wall",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353622/21.298494&layers=X~I&show=gallery-viewer/25730",
+    "date": "2013-05-08",
+    "tags": [
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/25730/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/25730/image?width=300",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353622,
+      "lon": 21.298494,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/25730"
+      }
+    ]
+  },
+  {
+    "id": "FM-25731",
+    "title": "Scaffolded wall above a passage",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353428/21.298311&layers=X~I&show=gallery-viewer/25731",
+    "date": "2013-05-08",
+    "tags": [
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/25731/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/25731/image?width=300",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353428,
+      "lon": 21.298311,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/25731"
+      }
+    ]
+  },
+  {
+    "id": "FM-25732",
+    "title": "Tower and curtain wall from below",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353077/21.298712&layers=X~I&show=gallery-viewer/25732",
+    "date": "2013-05-08",
+    "tags": [
+      "tower",
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/25732/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/25732/image?width=300",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353077,
+      "lon": 21.298712,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/25732"
+      }
+    ]
+  },
+  {
+    "id": "FM-25733",
+    "title": "Outer walls in sunlight",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352676/21.298717&layers=X~I&show=gallery-viewer/25733",
+    "date": "2013-05-08",
+    "tags": [
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/25733/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/25733/image?width=300",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352676,
+      "lon": 21.298717,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/25733"
+      }
+    ]
+  },
+  {
+    "id": "FM-25734",
+    "title": "Round tower and wall from the slope",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353134/21.297861&layers=X~I&show=gallery-viewer/25734",
+    "date": "2013-05-08",
+    "tags": [
+      "tower",
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/25734/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/25734/image?width=300",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353134,
+      "lon": 21.297861,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/25734"
+      }
+    ]
+  },
+  {
+    "id": "FM-25735",
+    "title": "Arch through the lower wall",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353531/21.297832&layers=X~I&show=gallery-viewer/25735",
+    "date": "2013-05-08",
+    "tags": [
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/25735/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/25735/image?width=300",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353531,
+      "lon": 21.297832,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/25735"
+      }
+    ]
+  },
+  {
+    "id": "FM-25736",
+    "title": "Grassy bank below the walls",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353683/21.299036&layers=X~I&show=gallery-viewer/25736",
+    "date": "2013-05-08",
+    "tags": [
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/25736/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/25736/image?width=300",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353683,
+      "lon": 21.299036,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/25736"
+      }
+    ]
+  },
+  {
+    "id": "FM-25737",
+    "title": "Tower in silhouette",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353432/21.299118&layers=X~I&show=gallery-viewer/25737",
+    "date": "2013-05-08",
+    "tags": [
+      "tower"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/25737/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/25737/image?width=300",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353432,
+      "lon": 21.299118,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/25737"
+      }
+    ]
+  },
+  {
+    "id": "FM-38715",
+    "title": "Village from the meadow",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.354122/21.301458&layers=X~I&show=gallery-viewer/38715",
+    "date": "2013-07-21",
+    "tags": [
+      "village"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/38715/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/38715/image?width=300",
+    "credit": "HIMI",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.354122,
+      "lon": 21.301458,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/38715"
+      }
+    ]
+  },
+  {
+    "id": "FM-69548",
+    "title": "Hiking signpost",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.356819/21.292963&layers=X~I&show=gallery-viewer/69548",
+    "date": "2013-05-08",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/69548/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/69548/image?width=300",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.356819,
+      "lon": 21.292963,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/69548"
+      }
+    ]
+  },
+  {
+    "id": "FM-69549",
+    "title": "Trail directions at a junction",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.356819/21.292963&layers=X~I&show=gallery-viewer/69549",
+    "date": "2013-05-08",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/69549/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/69549/image?width=300",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.356819,
+      "lon": 21.292963,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/69549"
+      }
+    ]
+  },
+  {
+    "id": "FM-69550",
+    "title": "Walking distances on the trail sign",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.356819/21.292965&layers=X~I&show=gallery-viewer/69550",
+    "date": "2013-05-08",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/69550/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/69550/image?width=300",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.356819,
+      "lon": 21.292965,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/69550"
+      }
+    ]
+  },
+  {
+    "id": "FM-69551",
+    "title": "Woodland signpost",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352283/21.299309&layers=X~I&show=gallery-viewer/69551",
+    "date": "2013-05-08",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/69551/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/69551/image?width=300",
+    "credit": "*Martin*",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352283,
+      "lon": 21.299309,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/69551"
+      }
+    ]
+  },
+  {
+    "id": "FM-179098",
+    "title": "Military graves",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.368965/21.314266&layers=X~I&show=gallery-viewer/179098",
+    "date": "2012-05-10",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/179098/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/179098/image?width=300",
+    "credit": "Blazej Polacko",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.368965,
+      "lon": 21.314266,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/179098"
+      }
+    ]
+  },
+  {
+    "id": "FM-179099",
+    "title": "Timber pavilion",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.368965/21.314266&layers=X~I&show=gallery-viewer/179099",
+    "date": "2012-05-10",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/179099/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/179099/image?width=300",
+    "credit": "Blazej Polacko",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.368965,
+      "lon": 21.314266,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/179099"
+      }
+    ]
+  },
+  {
+    "id": "FM-193168",
+    "title": "Logs and gravel forest road",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.351116/21.299072&layers=X~I&show=gallery-viewer/193168",
+    "date": "2012-04-18",
+    "tags": [
+      "road"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193168/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193168/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.351116,
+      "lon": 21.299072,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193168"
+      }
+    ]
+  },
+  {
+    "id": "FM-193169",
+    "title": "Wooded edge of the ruins",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352764/21.298733&layers=X~I&show=gallery-viewer/193169",
+    "date": "2012-04-18",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193169/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193169/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352764,
+      "lon": 21.298733,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193169"
+      }
+    ]
+  },
+  {
+    "id": "FM-193170",
+    "title": "Castle wall at the edge of the clearing",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353497/21.297649&layers=X~I&show=gallery-viewer/193170",
+    "date": "2012-04-18",
+    "tags": [
+      "castle",
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193170/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193170/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353497,
+      "lon": 21.297649,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193170"
+      }
+    ]
+  },
+  {
+    "id": "FM-193171",
+    "title": "Ruined tower on the slope",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353603/21.298836&layers=X~I&show=gallery-viewer/193171",
+    "date": "2012-04-18",
+    "tags": [
+      "tower"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193171/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193171/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353603,
+      "lon": 21.298836,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193171"
+      }
+    ]
+  },
+  {
+    "id": "FM-193172",
+    "title": "Tower from below",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353127/21.29887&layers=X~I&show=gallery-viewer/193172",
+    "date": "2012-04-18",
+    "tags": [
+      "tower"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193172/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193172/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353127,
+      "lon": 21.29887,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193172"
+      }
+    ]
+  },
+  {
+    "id": "FM-193173",
+    "title": "Dirt road in the woods",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.349354/21.294922&layers=X~I&show=gallery-viewer/193173",
+    "date": "2012-04-18",
+    "tags": [
+      "road"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193173/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193173/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.349354,
+      "lon": 21.294922,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193173"
+      }
+    ]
+  },
+  {
+    "id": "FM-193174",
+    "title": "Cut tree stump and forest floor",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.350201/21.298935&layers=X~I&show=gallery-viewer/193174",
+    "date": "2012-04-18",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193174/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193174/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.350201,
+      "lon": 21.298935,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193174"
+      }
+    ]
+  },
+  {
+    "id": "FM-193175",
+    "title": "Forest road at the bend",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.350323/21.298969&layers=X~I&show=gallery-viewer/193175",
+    "date": "2012-04-18",
+    "tags": [
+      "road"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193175/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193175/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.350323,
+      "lon": 21.298969,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193175"
+      }
+    ]
+  },
+  {
+    "id": "FM-193176",
+    "title": "Masonry inside a rounded bastion",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353699/21.298746&layers=X~I&show=gallery-viewer/193176",
+    "date": "2012-04-18",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193176/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193176/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353699,
+      "lon": 21.298746,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193176"
+      }
+    ]
+  },
+  {
+    "id": "FM-193177",
+    "title": "Houses along the valley floor",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.359852/21.293056&layers=X~I&show=gallery-viewer/193177",
+    "date": "2012-04-18",
+    "tags": [
+      "house"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193177/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193177/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.359852,
+      "lon": 21.293056,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193177"
+      }
+    ]
+  },
+  {
+    "id": "FM-193197",
+    "title": "Winding forest road",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.346329/21.294029&layers=X~I&show=gallery-viewer/193197",
+    "date": "2012-04-18",
+    "tags": [
+      "road"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193197/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193197/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.346329,
+      "lon": 21.294029,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193197"
+      }
+    ]
+  },
+  {
+    "id": "FM-193198",
+    "title": "Woodland ground cover",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.346752/21.294056&layers=X~I&show=gallery-viewer/193198",
+    "date": "2012-04-18",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193198/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193198/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.346752,
+      "lon": 21.294056,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193198"
+      }
+    ]
+  },
+  {
+    "id": "FM-193199",
+    "title": "Straight forest road",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.347382/21.293879&layers=X~I&show=gallery-viewer/193199",
+    "date": "2012-04-18",
+    "tags": [
+      "road"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193199/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193199/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.347382,
+      "lon": 21.293879,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193199"
+      }
+    ]
+  },
+  {
+    "id": "FM-193200",
+    "title": "Conifers beside the road",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.348003/21.29372&layers=X~I&show=gallery-viewer/193200",
+    "date": "2012-04-18",
+    "tags": [
+      "road"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193200/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193200/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.348003,
+      "lon": 21.29372,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193200"
+      }
+    ]
+  },
+  {
+    "id": "FM-193201",
+    "title": "Uphill gravel track",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.349636/21.295443&layers=X~I&show=gallery-viewer/193201",
+    "date": "2012-04-18",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193201/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193201/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.349636,
+      "lon": 21.295443,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193201"
+      }
+    ]
+  },
+  {
+    "id": "FM-193202",
+    "title": "Forest clearing above the village",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.349682/21.295488&layers=X~I&show=gallery-viewer/193202",
+    "date": "2012-04-18",
+    "tags": [
+      "village"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193202/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193202/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.349682,
+      "lon": 21.295488,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193202"
+      }
+    ]
+  },
+  {
+    "id": "FM-193203",
+    "title": "Carved face at a tree stump",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.349743/21.295677&layers=X~I&show=gallery-viewer/193203",
+    "date": "2012-04-18",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193203/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193203/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.349743,
+      "lon": 21.295677,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193203"
+      }
+    ]
+  },
+  {
+    "id": "FM-193204",
+    "title": "Bare tree beside the ruins",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352303/21.299393&layers=X~I&show=gallery-viewer/193204",
+    "date": "2012-04-18",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193204/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193204/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352303,
+      "lon": 21.299393,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193204"
+      }
+    ]
+  },
+  {
+    "id": "FM-193205",
+    "title": "Scaffolding above the gate",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352375/21.29924&layers=X~I&show=gallery-viewer/193205",
+    "date": "2012-04-18",
+    "tags": [
+      "gate"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193205/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193205/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352375,
+      "lon": 21.29924,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193205"
+      }
+    ]
+  },
+  {
+    "id": "FM-193206",
+    "title": "Castle entrance under repair",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35265/21.299154&layers=X~I&show=gallery-viewer/193206",
+    "date": "2012-04-18",
+    "tags": [
+      "castle"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193206/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193206/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.35265,
+      "lon": 21.299154,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193206"
+      }
+    ]
+  },
+  {
+    "id": "FM-193207",
+    "title": "Outer castle on the green slope",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35276/21.298761&layers=X~I&show=gallery-viewer/193207",
+    "date": "2012-04-18",
+    "tags": [
+      "castle"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193207/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193207/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.35276,
+      "lon": 21.298761,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193207"
+      }
+    ]
+  },
+  {
+    "id": "FM-193208",
+    "title": "Castle ramparts and round tower",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352829/21.298342&layers=X~I&show=gallery-viewer/193208",
+    "date": "2012-04-18",
+    "tags": [
+      "castle",
+      "tower"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193208/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193208/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352829,
+      "lon": 21.298342,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193208"
+      }
+    ]
+  },
+  {
+    "id": "FM-193209",
+    "title": "Long stone wall and path",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352898/21.298147&layers=X~I&show=gallery-viewer/193209",
+    "date": "2012-04-18",
+    "tags": [
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193209/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193209/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352898,
+      "lon": 21.298147,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193209"
+      }
+    ]
+  },
+  {
+    "id": "FM-193210",
+    "title": "Tower and battlements",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352962/21.298018&layers=X~I&show=gallery-viewer/193210",
+    "date": "2012-04-18",
+    "tags": [
+      "tower"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193210/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193210/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352962,
+      "lon": 21.298018,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193210"
+      }
+    ]
+  },
+  {
+    "id": "FM-193211",
+    "title": "Tall tower and crenellations",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353336/21.297783&layers=X~I&show=gallery-viewer/193211",
+    "date": "2012-04-18",
+    "tags": [
+      "tower"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193211/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193211/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353336,
+      "lon": 21.297783,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193211"
+      }
+    ]
+  },
+  {
+    "id": "FM-193212",
+    "title": "Broken wall above the bank",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353416/21.297743&layers=X~I&show=gallery-viewer/193212",
+    "date": "2012-04-18",
+    "tags": [
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193212/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193212/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353416,
+      "lon": 21.297743,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193212"
+      }
+    ]
+  },
+  {
+    "id": "FM-193213",
+    "title": "Castle corner from below",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353489/21.297663&layers=X~I&show=gallery-viewer/193213",
+    "date": "2012-04-18",
+    "tags": [
+      "castle"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193213/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193213/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353489,
+      "lon": 21.297663,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193213"
+      }
+    ]
+  },
+  {
+    "id": "FM-193214",
+    "title": "Inner face of the curtain wall",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353504/21.297783&layers=X~I&show=gallery-viewer/193214",
+    "date": "2012-04-18",
+    "tags": [
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193214/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193214/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353504,
+      "lon": 21.297783,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193214"
+      }
+    ]
+  },
+  {
+    "id": "FM-193215",
+    "title": "Wall walk and corner",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353745/21.298428&layers=X~I&show=gallery-viewer/193215",
+    "date": "2012-04-18",
+    "tags": [
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193215/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193215/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353745,
+      "lon": 21.298428,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193215"
+      }
+    ]
+  },
+  {
+    "id": "FM-193216",
+    "title": "Window wall from below",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353672/21.298531&layers=X~I&show=gallery-viewer/193216",
+    "date": "2012-04-18",
+    "tags": [
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193216/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193216/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353672,
+      "lon": 21.298531,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193216"
+      }
+    ]
+  },
+  {
+    "id": "FM-193217",
+    "title": "Brickwork on the ruined wall",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35368/21.298658&layers=X~I&show=gallery-viewer/193217",
+    "date": "2012-04-18",
+    "tags": [
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193217/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193217/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.35368,
+      "lon": 21.298658,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193217"
+      }
+    ]
+  },
+  {
+    "id": "FM-193218",
+    "title": "Openings in the high wall",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35368/21.298677&layers=X~I&show=gallery-viewer/193218",
+    "date": "2012-04-18",
+    "tags": [
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193218/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193218/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.35368,
+      "lon": 21.298677,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193218"
+      }
+    ]
+  },
+  {
+    "id": "FM-193219",
+    "title": "Arched recesses in the masonry",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35363/21.298801&layers=X~I&show=gallery-viewer/193219",
+    "date": "2012-04-18",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193219/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193219/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.35363,
+      "lon": 21.298801,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193219"
+      }
+    ]
+  },
+  {
+    "id": "FM-193220",
+    "title": "Castle wall and horizon",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353611/21.298798&layers=X~I&show=gallery-viewer/193220",
+    "date": "2012-04-18",
+    "tags": [
+      "castle",
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193220/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193220/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353611,
+      "lon": 21.298798,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193220"
+      }
+    ]
+  },
+  {
+    "id": "FM-193221",
+    "title": "End of the curtain wall",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35331/21.298901&layers=X~I&show=gallery-viewer/193221",
+    "date": "2012-04-18",
+    "tags": [
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193221/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193221/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.35331,
+      "lon": 21.298901,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193221"
+      }
+    ]
+  },
+  {
+    "id": "FM-193222",
+    "title": "Inside the castle enclosure",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353142/21.29888&layers=X~I&show=gallery-viewer/193222",
+    "date": "2012-04-18",
+    "tags": [
+      "castle"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193222/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193222/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353142,
+      "lon": 21.29888,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193222"
+      }
+    ]
+  },
+  {
+    "id": "FM-193223",
+    "title": "Scaffolding and wall above the valley",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352943/21.298943&layers=X~I&show=gallery-viewer/193223",
+    "date": "2012-04-18",
+    "tags": [
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193223/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193223/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352943,
+      "lon": 21.298943,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193223"
+      }
+    ]
+  },
+  {
+    "id": "FM-193224",
+    "title": "Trees beside the high wall",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352863/21.299091&layers=X~I&show=gallery-viewer/193224",
+    "date": "2012-04-18",
+    "tags": [
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193224/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193224/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352863,
+      "lon": 21.299091,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193224"
+      }
+    ]
+  },
+  {
+    "id": "FM-193225",
+    "title": "Castle tower with arched windows",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352852/21.299089&layers=X~I&show=gallery-viewer/193225",
+    "date": "2012-04-18",
+    "tags": [
+      "castle",
+      "tower"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193225/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193225/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352852,
+      "lon": 21.299089,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193225"
+      }
+    ]
+  },
+  {
+    "id": "FM-193226",
+    "title": "Round tower and hillside",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352737/21.298975&layers=X~I&show=gallery-viewer/193226",
+    "date": "2012-04-18",
+    "tags": [
+      "tower"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193226/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193226/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352737,
+      "lon": 21.298975,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193226"
+      }
+    ]
+  },
+  {
+    "id": "FM-193227",
+    "title": "Lane through tall trees",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352051/21.299381&layers=X~I&show=gallery-viewer/193227",
+    "date": "2012-04-18",
+    "tags": [
+      "lane"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193227/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193227/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352051,
+      "lon": 21.299381,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193227"
+      }
+    ]
+  },
+  {
+    "id": "FM-193229",
+    "title": "Meadow track",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.357944/21.293358&layers=X~I&show=gallery-viewer/193229",
+    "date": "2012-04-18",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193229/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193229/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.357944,
+      "lon": 21.293358,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193229"
+      }
+    ]
+  },
+  {
+    "id": "FM-193230",
+    "title": "Power lines below the wooded hill",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.358376/21.293318&layers=X~I&show=gallery-viewer/193230",
+    "date": "2012-04-18",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193230/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193230/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.358376,
+      "lon": 21.293318,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193230"
+      }
+    ]
+  },
+  {
+    "id": "FM-193231",
+    "title": "Row of trees across the meadow",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.359379/21.293139&layers=X~I&show=gallery-viewer/193231",
+    "date": "2012-04-18",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193231/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193231/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.359379,
+      "lon": 21.293139,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193231"
+      }
+    ]
+  },
+  {
+    "id": "FM-193232",
+    "title": "Meadow and distant roofs",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.359821/21.293282&layers=X~I&show=gallery-viewer/193232",
+    "date": "2012-04-18",
+    "tags": [
+      "roof"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193232/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193232/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.359821,
+      "lon": 21.293282,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193232"
+      }
+    ]
+  },
+  {
+    "id": "FM-193233",
+    "title": "Cemetery cross on the slope",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.360062/21.293276&layers=X~I&show=gallery-viewer/193233",
+    "date": "2012-04-18",
+    "tags": [
+      "cemetery"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193233/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193233/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.360062,
+      "lon": 21.293276,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193233"
+      }
+    ]
+  },
+  {
+    "id": "FM-193234",
+    "title": "Cemetery crosses and spring flowers",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.360142/21.293173&layers=X~I&show=gallery-viewer/193234",
+    "date": "2012-04-18",
+    "tags": [
+      "cemetery"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193234/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193234/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.360142,
+      "lon": 21.293173,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193234"
+      }
+    ]
+  },
+  {
+    "id": "FM-193235",
+    "title": "Cemetery crosses overlooking the village",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.360283/21.293077&layers=X~I&show=gallery-viewer/193235",
+    "date": "2012-04-18",
+    "tags": [
+      "cemetery",
+      "village"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193235/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193235/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.360283,
+      "lon": 21.293077,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193235"
+      }
+    ]
+  },
+  {
+    "id": "FM-193236",
+    "title": "Cemetery crosses under trees",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.360142/21.292997&layers=X~I&show=gallery-viewer/193236",
+    "date": "2012-04-18",
+    "tags": [
+      "cemetery"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193236/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193236/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.360142,
+      "lon": 21.292997,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193236"
+      }
+    ]
+  },
+  {
+    "id": "FM-193237",
+    "title": "Trees along the cemetery edge",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.36005/21.292982&layers=X~I&show=gallery-viewer/193237",
+    "date": "2012-04-18",
+    "tags": [
+      "cemetery"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193237/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193237/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.36005,
+      "lon": 21.292982,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193237"
+      }
+    ]
+  },
+  {
+    "id": "FM-193238",
+    "title": "Roadside parking and shoulder",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.359928/21.293034&layers=X~I&show=gallery-viewer/193238",
+    "date": "2012-04-18",
+    "tags": [
+      "road"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193238/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193238/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.359928,
+      "lon": 21.293034,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193238"
+      }
+    ]
+  },
+  {
+    "id": "FM-193239",
+    "title": "Ruins above the forest",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.359898/21.293041&layers=X~I&show=gallery-viewer/193239",
+    "date": "2012-04-18",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193239/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193239/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.359898,
+      "lon": 21.293041,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193239"
+      }
+    ]
+  },
+  {
+    "id": "FM-193240",
+    "title": "Village below castle hill",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35973/21.293055&layers=X~I&show=gallery-viewer/193240",
+    "date": "2012-04-18",
+    "tags": [
+      "castle",
+      "village"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193240/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193240/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.35973,
+      "lon": 21.293055,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193240"
+      }
+    ]
+  },
+  {
+    "id": "FM-193241",
+    "title": "Row of houses at the edge of a field",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35817/21.293369&layers=X~I&show=gallery-viewer/193241",
+    "date": "2012-04-18",
+    "tags": [
+      "house"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/193241/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/193241/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.35817,
+      "lon": 21.293369,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/193241"
+      }
+    ]
+  },
+  {
+    "id": "FM-199822",
+    "title": "Castle hill above the roofs",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.362118/21.3029&layers=X~I&show=gallery-viewer/199822",
+    "date": "2011-05-20",
+    "tags": [
+      "castle",
+      "roof"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/199822/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/199822/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.362118,
+      "lon": 21.3029,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/199822"
+      }
+    ]
+  },
+  {
+    "id": "FM-200884",
+    "title": "Road approaching the village",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.376293/21.301746&layers=X~I&show=gallery-viewer/200884",
+    "date": "2011-05-27",
+    "tags": [
+      "road",
+      "village"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/200884/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/200884/image?width=300",
+    "credit": "PavolG",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.376293,
+      "lon": 21.301746,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/200884"
+      }
+    ]
+  },
+  {
+    "id": "FM-264759",
+    "title": "Castle entrance bridge during repairs",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352303/21.299057&layers=X~I&show=gallery-viewer/264759",
+    "date": "2019-05-02",
+    "tags": [
+      "bridge",
+      "castle"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/264759/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/264759/image?width=300",
+    "credit": "eastern-slovakia",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352303,
+      "lon": 21.299057,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/264759"
+      }
+    ]
+  },
+  {
+    "id": "FM-399804",
+    "title": "Wooded trail junction",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.347332/21.327759&layers=X~I&show=gallery-viewer/399804",
+    "date": "2022-05-21",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399804/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399804/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.347332,
+      "lon": 21.327759,
+      "heading": 298.52,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399804"
+      }
+    ]
+  },
+  {
+    "id": "FM-399805",
+    "title": "Narrow path under a green canopy",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.349255/21.323406&layers=X~I&show=gallery-viewer/399805",
+    "date": "2022-05-21",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399805/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399805/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.349255,
+      "lon": 21.323406,
+      "heading": 276.618,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399805"
+      }
+    ]
+  },
+  {
+    "id": "FM-399806",
+    "title": "Waymark on a tree",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.349331/21.322884&layers=X~I&show=gallery-viewer/399806",
+    "date": "2022-05-21",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399806/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399806/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.349331,
+      "lon": 21.322884,
+      "heading": 282.542,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399806"
+      }
+    ]
+  },
+  {
+    "id": "FM-399807",
+    "title": "Clearing beside the path",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.349327/21.322861&layers=X~I&show=gallery-viewer/399807",
+    "date": "2022-05-21",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399807/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399807/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.349327,
+      "lon": 21.322861,
+      "heading": 18.853,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399807"
+      }
+    ]
+  },
+  {
+    "id": "FM-399808",
+    "title": "Woodland trail signs",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.34935/21.322819&layers=X~I&show=gallery-viewer/399808",
+    "date": "2022-05-21",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399808/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399808/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.34935,
+      "lon": 21.322819,
+      "heading": 233.531,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399808"
+      }
+    ]
+  },
+  {
+    "id": "FM-399809",
+    "title": "Trail sign detail",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.349342/21.322803&layers=X~I&show=gallery-viewer/399809",
+    "date": "2022-05-21",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399809/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399809/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.349342,
+      "lon": 21.322803,
+      "heading": 169.227,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399809"
+      }
+    ]
+  },
+  {
+    "id": "FM-399810",
+    "title": "Overgrown forest track",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.351505/21.321533&layers=X~I&show=gallery-viewer/399810",
+    "date": "2022-05-21",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399810/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399810/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.351505,
+      "lon": 21.321533,
+      "heading": 320.026,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399810"
+      }
+    ]
+  },
+  {
+    "id": "FM-399811",
+    "title": "Sunken woodland lane",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.355309/21.317257&layers=X~I&show=gallery-viewer/399811",
+    "date": "2022-05-21",
+    "tags": [
+      "lane"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399811/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399811/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.355309,
+      "lon": 21.317257,
+      "heading": 302.579,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399811"
+      }
+    ]
+  },
+  {
+    "id": "FM-399812",
+    "title": "Fields and trees · 1",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.356247/21.314707&layers=X~I&show=gallery-viewer/399812",
+    "date": "2022-05-21",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399812/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399812/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.356247,
+      "lon": 21.314707,
+      "heading": 317.6,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399812"
+      }
+    ]
+  },
+  {
+    "id": "FM-399813",
+    "title": "Fields and trees · 2",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.356251/21.314703&layers=X~I&show=gallery-viewer/399813",
+    "date": "2022-05-21",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399813/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399813/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.356251,
+      "lon": 21.314703,
+      "heading": 339.222,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399813"
+      }
+    ]
+  },
+  {
+    "id": "FM-399814",
+    "title": "Fields and trees · 3",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.356785/21.313606&layers=X~I&show=gallery-viewer/399814",
+    "date": "2022-05-21",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399814/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399814/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.356785,
+      "lon": 21.313606,
+      "heading": 333.002,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399814"
+      }
+    ]
+  },
+  {
+    "id": "FM-399815",
+    "title": "Fields and trees · 4",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.357376/21.312914&layers=X~I&show=gallery-viewer/399815",
+    "date": "2022-05-21",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399815/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399815/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.357376,
+      "lon": 21.312914,
+      "heading": 320.937,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399815"
+      }
+    ]
+  },
+  {
+    "id": "FM-399816",
+    "title": "Fields and trees · 5",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35746/21.312841&layers=X~I&show=gallery-viewer/399816",
+    "date": "2022-05-21",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399816/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399816/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.35746,
+      "lon": 21.312841,
+      "heading": 275.518,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399816"
+      }
+    ]
+  },
+  {
+    "id": "FM-399817",
+    "title": "Fields and trees · 6",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.357487/21.312832&layers=X~I&show=gallery-viewer/399817",
+    "date": "2022-05-21",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399817/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399817/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.357487,
+      "lon": 21.312832,
+      "heading": 343.858,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399817"
+      }
+    ]
+  },
+  {
+    "id": "FM-399818",
+    "title": "Fields and trees · 7",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.357525/21.312805&layers=X~I&show=gallery-viewer/399818",
+    "date": "2022-05-21",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399818/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399818/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.357525,
+      "lon": 21.312805,
+      "heading": 143.659,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399818"
+      }
+    ]
+  },
+  {
+    "id": "FM-399819",
+    "title": "Fields and trees · 8",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.357754/21.312578&layers=X~I&show=gallery-viewer/399819",
+    "date": "2022-05-21",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399819/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399819/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.357754,
+      "lon": 21.312578,
+      "heading": 245.703,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399819"
+      }
+    ]
+  },
+  {
+    "id": "FM-399820",
+    "title": "Gravel lane and power lines",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.360596/21.311632&layers=X~I&show=gallery-viewer/399820",
+    "date": "2022-05-21",
+    "tags": [
+      "lane"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399820/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399820/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.360596,
+      "lon": 21.311632,
+      "heading": 2.659,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399820"
+      }
+    ]
+  },
+  {
+    "id": "FM-399821",
+    "title": "Narrow lane with concrete fence posts, grass verge and overhead wires",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.363098/21.311831&layers=X~I&show=gallery-viewer/399821",
+    "date": "2022-05-21",
+    "tags": [
+      "lane",
+      "fence",
+      "verge"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399821/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399821/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.363098,
+      "lon": 21.311831,
+      "heading": 317.087,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399821"
+      }
+    ]
+  },
+  {
+    "id": "FM-399822",
+    "title": "Blue bridge rails over the Kamenec and a house",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.364208/21.310766&layers=X~I&show=gallery-viewer/399822",
+    "date": "2022-05-21",
+    "tags": [
+      "bridge",
+      "house"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399822/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399822/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.364208,
+      "lon": 21.310766,
+      "heading": 338.485,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399822"
+      }
+    ]
+  },
+  {
+    "id": "FM-399823",
+    "title": "Shaded lane",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.366608/21.309944&layers=X~I&show=gallery-viewer/399823",
+    "date": "2022-05-21",
+    "tags": [
+      "lane"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399823/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399823/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.366608,
+      "lon": 21.309944,
+      "heading": 185.263,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399823"
+      }
+    ]
+  },
+  {
+    "id": "FM-399824",
+    "title": "Peach façade at the intersection",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.367073/21.309864&layers=X~I&show=gallery-viewer/399824",
+    "date": "2022-05-21",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399824/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399824/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.367073,
+      "lon": 21.309864,
+      "heading": 343.537,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399824"
+      }
+    ]
+  },
+  {
+    "id": "FM-399825",
+    "title": "Junction with a paved shoulder",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.367073/21.30986&layers=X~I&show=gallery-viewer/399825",
+    "date": "2022-05-21",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399825/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399825/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.367073,
+      "lon": 21.30986,
+      "heading": 55.8,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399825"
+      }
+    ]
+  },
+  {
+    "id": "FM-399826",
+    "title": "Trail signpost",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.366253/21.309299&layers=X~I&show=gallery-viewer/399826",
+    "date": "2022-05-21",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399826/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399826/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.366253,
+      "lon": 21.309299,
+      "heading": 65.008,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399826"
+      }
+    ]
+  },
+  {
+    "id": "FM-399827",
+    "title": "Curved street and grass verge",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.366264/21.309294&layers=X~I&show=gallery-viewer/399827",
+    "date": "2022-05-21",
+    "tags": [
+      "verge"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399827/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399827/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.366264,
+      "lon": 21.309294,
+      "heading": 341.728,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399827"
+      }
+    ]
+  },
+  {
+    "id": "FM-399828",
+    "title": "Railings by the village square",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.367081/21.309868&layers=X~I&show=gallery-viewer/399828",
+    "date": "2022-05-21",
+    "tags": [
+      "village"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399828/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399828/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.367081,
+      "lon": 21.309868,
+      "heading": 260.552,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399828"
+      }
+    ]
+  },
+  {
+    "id": "FM-399829",
+    "title": "Shopfronts and pedestrian crossing",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.366245/21.30929&layers=X~I&show=gallery-viewer/399829",
+    "date": "2022-05-21",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399829/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399829/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.366245,
+      "lon": 21.30929,
+      "heading": 197.007,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399829"
+      }
+    ]
+  },
+  {
+    "id": "FM-399830",
+    "title": "Blue footbridge",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.362743/21.306528&layers=X~I&show=gallery-viewer/399830",
+    "date": "2022-05-21",
+    "tags": [
+      "bridge"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399830/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399830/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.362743,
+      "lon": 21.306528,
+      "heading": 267.33,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399830"
+      }
+    ]
+  },
+  {
+    "id": "FM-399831",
+    "title": "Steel footbridge and pipe",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.362747/21.306467&layers=X~I&show=gallery-viewer/399831",
+    "date": "2022-05-21",
+    "tags": [
+      "bridge"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399831/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399831/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.362747,
+      "lon": 21.306467,
+      "heading": 200.037,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399831"
+      }
+    ]
+  },
+  {
+    "id": "FM-399832",
+    "title": "Bridge pavement and houses",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.362606/21.306097&layers=X~I&show=gallery-viewer/399832",
+    "date": "2022-05-21",
+    "tags": [
+      "bridge",
+      "house"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399832/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399832/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.362606,
+      "lon": 21.306097,
+      "heading": 259.143,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399832"
+      }
+    ]
+  },
+  {
+    "id": "FM-399833",
+    "title": "Side street at the bridge junction",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.362705/21.306177&layers=X~I&show=gallery-viewer/399833",
+    "date": "2022-05-21",
+    "tags": [
+      "bridge"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399833/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399833/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.362705,
+      "lon": 21.306177,
+      "heading": 210.388,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399833"
+      }
+    ]
+  },
+  {
+    "id": "FM-399834",
+    "title": "Road with bollards",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.360077/21.297916&layers=X~I&show=gallery-viewer/399834",
+    "date": "2022-05-21",
+    "tags": [
+      "road"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399834/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399834/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.360077,
+      "lon": 21.297916,
+      "heading": 230.765,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399834"
+      }
+    ]
+  },
+  {
+    "id": "FM-399835",
+    "title": "Houses below the forest",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.362137/21.303036&layers=X~I&show=gallery-viewer/399835",
+    "date": "2022-05-21",
+    "tags": [
+      "house"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399835/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399835/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.362137,
+      "lon": 21.303036,
+      "heading": 182.083,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399835"
+      }
+    ]
+  },
+  {
+    "id": "FM-399836",
+    "title": "Paved road and grass verge",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.357414/21.293709&layers=X~I&show=gallery-viewer/399836",
+    "date": "2022-05-21",
+    "tags": [
+      "road",
+      "verge"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399836/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399836/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.357414,
+      "lon": 21.293709,
+      "heading": 207.95,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399836"
+      }
+    ]
+  },
+  {
+    "id": "FM-399837",
+    "title": "Dirt lane beside a signboard",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.357403/21.293686&layers=X~I&show=gallery-viewer/399837",
+    "date": "2022-05-21",
+    "tags": [
+      "lane"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399837/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399837/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.357403,
+      "lon": 21.293686,
+      "heading": 284.71,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399837"
+      }
+    ]
+  },
+  {
+    "id": "FM-399838",
+    "title": "Meadow and wooded hill",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.359222/21.293371&layers=X~I&show=gallery-viewer/399838",
+    "date": "2022-05-21",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399838/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399838/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.359222,
+      "lon": 21.293371,
+      "heading": 158.718,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399838"
+      }
+    ]
+  },
+  {
+    "id": "FM-399839",
+    "title": "Trail junction sign",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.356945/21.29285&layers=X~I&show=gallery-viewer/399839",
+    "date": "2022-05-21",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399839/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399839/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.356945,
+      "lon": 21.29285,
+      "heading": 213.804,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399839"
+      }
+    ]
+  },
+  {
+    "id": "FM-399840",
+    "title": "Grass track through a meadow",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.356937/21.292856&layers=X~I&show=gallery-viewer/399840",
+    "date": "2022-05-21",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399840/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399840/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.356937,
+      "lon": 21.292856,
+      "heading": 262.901,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399840"
+      }
+    ]
+  },
+  {
+    "id": "FM-399841",
+    "title": "Dirt track at the edge of a field",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.356953/21.292862&layers=X~I&show=gallery-viewer/399841",
+    "date": "2022-05-21",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399841/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399841/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.356953,
+      "lon": 21.292862,
+      "heading": 147.62,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399841"
+      }
+    ]
+  },
+  {
+    "id": "FM-399842",
+    "title": "Tree-lined fork",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.356937/21.292856&layers=X~I&show=gallery-viewer/399842",
+    "date": "2022-05-21",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399842/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399842/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.356937,
+      "lon": 21.292856,
+      "heading": 336.154,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399842"
+      }
+    ]
+  },
+  {
+    "id": "FM-399843",
+    "title": "Straight gravel lane",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.357243/21.281895&layers=X~I&show=gallery-viewer/399843",
+    "date": "2022-05-21",
+    "tags": [
+      "lane"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399843/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399843/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.357243,
+      "lon": 21.281895,
+      "heading": 291.249,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399843"
+      }
+    ]
+  },
+  {
+    "id": "FM-399844",
+    "title": "Lane and overhanging trees",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.357403/21.291706&layers=X~I&show=gallery-viewer/399844",
+    "date": "2022-05-21",
+    "tags": [
+      "lane"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399844/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399844/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.357403,
+      "lon": 21.291706,
+      "heading": 258.721,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399844"
+      }
+    ]
+  },
+  {
+    "id": "FM-399845",
+    "title": "Gravel road at the woodland edge",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.357361/21.281565&layers=X~I&show=gallery-viewer/399845",
+    "date": "2022-05-21",
+    "tags": [
+      "road"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/399845/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/399845/image?width=300",
+    "credit": "matushaun",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.357361,
+      "lon": 21.281565,
+      "heading": 114.43,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/399845"
+      }
+    ]
+  },
+  {
+    "id": "FM-409445",
+    "title": "Unpaved approach through the trees",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.349728/21.297678&layers=X~I&show=gallery-viewer/409445",
+    "date": "2022-07-09",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/409445/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/409445/image?width=300",
+    "credit": "vlado saro",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.349728,
+      "lon": 21.297678,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/409445"
+      }
+    ]
+  },
+  {
+    "id": "FM-409446",
+    "title": "Castle gate and wooden bridge",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352264/21.299271&layers=X~I&show=gallery-viewer/409446",
+    "date": "2022-07-09",
+    "tags": [
+      "bridge",
+      "castle",
+      "gate"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/409446/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/409446/image?width=300",
+    "credit": "vlado saro",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352264,
+      "lon": 21.299271,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/409446"
+      }
+    ]
+  },
+  {
+    "id": "FM-409447",
+    "title": "Bridge looking toward the gate",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352478/21.299164&layers=X~I&show=gallery-viewer/409447",
+    "date": "2022-07-09",
+    "tags": [
+      "bridge",
+      "gate"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/409447/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/409447/image?width=300",
+    "credit": "vlado saro",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352478,
+      "lon": 21.299164,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/409447"
+      }
+    ]
+  },
+  {
+    "id": "FM-409448",
+    "title": "Clearing below the bridge",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35252/21.299128&layers=X~I&show=gallery-viewer/409448",
+    "date": "2022-07-09",
+    "tags": [
+      "bridge"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/409448/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/409448/image?width=300",
+    "credit": "vlado saro",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.35252,
+      "lon": 21.299128,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/409448"
+      }
+    ]
+  },
+  {
+    "id": "FM-409449",
+    "title": "Looking out of the stone gate",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352539/21.299103&layers=X~I&show=gallery-viewer/409449",
+    "date": "2022-07-09",
+    "tags": [
+      "gate"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/409449/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/409449/image?width=300",
+    "credit": "vlado saro",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352539,
+      "lon": 21.299103,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/409449"
+      }
+    ]
+  },
+  {
+    "id": "FM-409450",
+    "title": "Timber bridge from inside the gate",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352634/21.298979&layers=X~I&show=gallery-viewer/409450",
+    "date": "2022-07-09",
+    "tags": [
+      "bridge",
+      "gate"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/409450/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/409450/image?width=300",
+    "credit": "vlado saro",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352634,
+      "lon": 21.298979,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/409450"
+      }
+    ]
+  },
+  {
+    "id": "FM-409451",
+    "title": "Outer castle above the bench",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352673/21.298914&layers=X~I&show=gallery-viewer/409451",
+    "date": "2022-07-09",
+    "tags": [
+      "castle"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/409451/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/409451/image?width=300",
+    "credit": "vlado saro",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352673,
+      "lon": 21.298914,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/409451"
+      }
+    ]
+  },
+  {
+    "id": "FM-409452",
+    "title": "Castle conservation notice",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352699/21.298618&layers=X~I&show=gallery-viewer/409452",
+    "date": "2022-07-09",
+    "tags": [
+      "castle"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/409452/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/409452/image?width=300",
+    "credit": "vlado saro",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352699,
+      "lon": 21.298618,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/409452"
+      }
+    ]
+  },
+  {
+    "id": "FM-409453",
+    "title": "High curtain wall and arch openings",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353043/21.29796&layers=X~I&show=gallery-viewer/409453",
+    "date": "2022-07-09",
+    "tags": [
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/409453/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/409453/image?width=300",
+    "credit": "vlado saro",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353043,
+      "lon": 21.29796,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/409453"
+      }
+    ]
+  },
+  {
+    "id": "FM-409454",
+    "title": "Outer wall and round tower above the slope",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353092/21.297897&layers=X~I&show=gallery-viewer/409454",
+    "date": "2022-07-09",
+    "tags": [
+      "tower",
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/409454/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/409454/image?width=300",
+    "credit": "vlado saro",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353092,
+      "lon": 21.297897,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/409454"
+      }
+    ]
+  },
+  {
+    "id": "FM-409455",
+    "title": "Barrel vault and timber benches",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353615/21.297871&layers=X~I&show=gallery-viewer/409455",
+    "date": "2022-07-09",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/409455/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/409455/image?width=300",
+    "credit": "vlado saro",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353615,
+      "lon": 21.297871,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/409455"
+      }
+    ]
+  },
+  {
+    "id": "FM-409456",
+    "title": "Scaffolded round tower from the path",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352825/21.299&layers=X~I&show=gallery-viewer/409456",
+    "date": "2022-07-09",
+    "tags": [
+      "tower"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/409456/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/409456/image?width=300",
+    "credit": "vlado saro",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352825,
+      "lon": 21.299,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/409456"
+      }
+    ]
+  },
+  {
+    "id": "FM-409457",
+    "title": "Waymark beside the scaffold",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352928/21.298899&layers=X~I&show=gallery-viewer/409457",
+    "date": "2022-07-09",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/409457/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/409457/image?width=300",
+    "credit": "vlado saro",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352928,
+      "lon": 21.298899,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/409457"
+      }
+    ]
+  },
+  {
+    "id": "FM-409458",
+    "title": "Tall tower from the walled lane",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353127/21.298883&layers=X~I&show=gallery-viewer/409458",
+    "date": "2022-07-09",
+    "tags": [
+      "lane",
+      "tower",
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/409458/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/409458/image?width=300",
+    "credit": "vlado saro",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353127,
+      "lon": 21.298883,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/409458"
+      }
+    ]
+  },
+  {
+    "id": "FM-409459",
+    "title": "Tower beside a roofed building",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353142/21.298838&layers=X~I&show=gallery-viewer/409459",
+    "date": "2022-07-09",
+    "tags": [
+      "tower",
+      "roof"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/409459/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/409459/image?width=300",
+    "credit": "vlado saro",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353142,
+      "lon": 21.298838,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/409459"
+      }
+    ]
+  },
+  {
+    "id": "FM-409460",
+    "title": "Stone passage and roofed building",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353107/21.298738&layers=X~I&show=gallery-viewer/409460",
+    "date": "2022-07-09",
+    "tags": [
+      "roof"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/409460/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/409460/image?width=300",
+    "credit": "vlado saro",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353107,
+      "lon": 21.298738,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/409460"
+      }
+    ]
+  },
+  {
+    "id": "FM-409461",
+    "title": "Ruins on a grassy mound",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353363/21.29863&layers=X~I&show=gallery-viewer/409461",
+    "date": "2022-07-09",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/409461/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/409461/image?width=300",
+    "credit": "vlado saro",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353363,
+      "lon": 21.29863,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/409461"
+      }
+    ]
+  },
+  {
+    "id": "FM-409462",
+    "title": "Window openings in an isolated wall",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353313/21.298609&layers=X~I&show=gallery-viewer/409462",
+    "date": "2022-07-09",
+    "tags": [
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/409462/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/409462/image?width=300",
+    "credit": "vlado saro",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353313,
+      "lon": 21.298609,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/409462"
+      }
+    ]
+  },
+  {
+    "id": "FM-409463",
+    "title": "Castle skyline above the treeline",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.354485/21.303162&layers=X~I&show=gallery-viewer/409463",
+    "date": "2022-07-09",
+    "tags": [
+      "castle"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/409463/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/409463/image?width=300",
+    "credit": "vlado saro",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.354485,
+      "lon": 21.303162,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/409463"
+      }
+    ]
+  },
+  {
+    "id": "FM-409464",
+    "title": "Footbridge and information board",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.357105/21.297003&layers=X~I&show=gallery-viewer/409464",
+    "date": "2022-07-09",
+    "tags": [
+      "bridge"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/409464/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/409464/image?width=300",
+    "credit": "vlado saro",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.357105,
+      "lon": 21.297003,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/409464"
+      }
+    ]
+  },
+  {
+    "id": "FM-409465",
+    "title": "Castle trail notices",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.357132/21.296976&layers=X~I&show=gallery-viewer/409465",
+    "date": "2022-07-09",
+    "tags": [
+      "castle"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/409465/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/409465/image?width=300",
+    "credit": "vlado saro",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.357132,
+      "lon": 21.296976,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/409465"
+      }
+    ]
+  },
+  {
+    "id": "FM-409466",
+    "title": "Narrow footbridge with blue railings",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.357166/21.296986&layers=X~I&show=gallery-viewer/409466",
+    "date": "2022-07-09",
+    "tags": [
+      "bridge"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/409466/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/409466/image?width=300",
+    "credit": "vlado saro",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.357166,
+      "lon": 21.296986,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/409466"
+      }
+    ]
+  },
+  {
+    "id": "FM-409467",
+    "title": "Castle seen through the trees",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35693/21.292883&layers=X~I&show=gallery-viewer/409467",
+    "date": "2022-07-09",
+    "tags": [
+      "castle"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/409467/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/409467/image?width=300",
+    "credit": "vlado saro",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.35693,
+      "lon": 21.292883,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/409467"
+      }
+    ]
+  },
+  {
+    "id": "FM-409468",
+    "title": "Metal trail signpost",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.356953/21.292917&layers=X~I&show=gallery-viewer/409468",
+    "date": "2022-07-09",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/409468/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/409468/image?width=300",
+    "credit": "vlado saro",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.356953,
+      "lon": 21.292917,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/409468"
+      }
+    ]
+  },
+  {
+    "id": "FM-458146",
+    "title": "Snow on the castle bridge",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352409/21.299229&layers=X~I&show=gallery-viewer/458146",
+    "date": "2021-12-26",
+    "tags": [
+      "bridge",
+      "castle"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/458146/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/458146/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352409,
+      "lon": 21.299229,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/458146"
+      }
+    ]
+  },
+  {
+    "id": "FM-458147",
+    "title": "Snow below the round bastion",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352596/21.298971&layers=X~I&show=gallery-viewer/458147",
+    "date": "2021-12-26",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/458147/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/458147/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352596,
+      "lon": 21.298971,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/458147"
+      }
+    ]
+  },
+  {
+    "id": "FM-458148",
+    "title": "Winter light on the tower and wall",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352936/21.298292&layers=X~I&show=gallery-viewer/458148",
+    "date": "2021-12-26",
+    "tags": [
+      "tower",
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/458148/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/458148/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352936,
+      "lon": 21.298292,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/458148"
+      }
+    ]
+  },
+  {
+    "id": "FM-458149",
+    "title": "Curtain wall on a snowy bank",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352932/21.298292&layers=X~I&show=gallery-viewer/458149",
+    "date": "2021-12-26",
+    "tags": [
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/458149/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/458149/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352932,
+      "lon": 21.298292,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/458149"
+      }
+    ]
+  },
+  {
+    "id": "FM-458150",
+    "title": "Roofed building in the snow",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352932/21.298285&layers=X~I&show=gallery-viewer/458150",
+    "date": "2021-12-26",
+    "tags": [
+      "roof"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/458150/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/458150/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352932,
+      "lon": 21.298285,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/458150"
+      }
+    ]
+  },
+  {
+    "id": "FM-458151",
+    "title": "Tower and buttress in winter",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353157/21.297859&layers=X~I&show=gallery-viewer/458151",
+    "date": "2021-12-26",
+    "tags": [
+      "tower"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/458151/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/458151/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353157,
+      "lon": 21.297859,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/458151"
+      }
+    ]
+  },
+  {
+    "id": "FM-458152",
+    "title": "Timber benches under a stone vault",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353523/21.297726&layers=X~I&show=gallery-viewer/458152",
+    "date": "2021-12-26",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/458152/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/458152/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353523,
+      "lon": 21.297726,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/458152"
+      }
+    ]
+  },
+  {
+    "id": "FM-458153",
+    "title": "Castle history plaque",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353603/21.297977&layers=X~I&show=gallery-viewer/458153",
+    "date": "2021-12-26",
+    "tags": [
+      "castle"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/458153/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/458153/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353603,
+      "lon": 21.297977,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/458153"
+      }
+    ]
+  },
+  {
+    "id": "FM-458154",
+    "title": "Snow-covered fields from the castle",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353813/21.298655&layers=X~I&show=gallery-viewer/458154",
+    "date": "2021-12-26",
+    "tags": [
+      "castle"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/458154/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/458154/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353813,
+      "lon": 21.298655,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/458154"
+      }
+    ]
+  },
+  {
+    "id": "FM-458155",
+    "title": "Winter view of the outer towers",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353218/21.297777&layers=X~I&show=gallery-viewer/458155",
+    "date": "2021-12-26",
+    "tags": [
+      "tower"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/458155/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/458155/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353218,
+      "lon": 21.297777,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/458155"
+      }
+    ]
+  },
+  {
+    "id": "FM-458156",
+    "title": "Benches in a stone chamber",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35294/21.298275&layers=X~I&show=gallery-viewer/458156",
+    "date": "2021-12-26",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/458156/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/458156/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.35294,
+      "lon": 21.298275,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/458156"
+      }
+    ]
+  },
+  {
+    "id": "FM-458157",
+    "title": "Tall castle tower in the snow",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353062/21.298918&layers=X~I&show=gallery-viewer/458157",
+    "date": "2021-12-26",
+    "tags": [
+      "castle",
+      "tower"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/458157/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/458157/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353062,
+      "lon": 21.298918,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/458157"
+      }
+    ]
+  },
+  {
+    "id": "FM-458158",
+    "title": "Scaffolding and brick arch in the snow",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353172/21.298588&layers=X~I&show=gallery-viewer/458158",
+    "date": "2021-12-26",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/458158/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/458158/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353172,
+      "lon": 21.298588,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/458158"
+      }
+    ]
+  },
+  {
+    "id": "FM-458159",
+    "title": "Snow on the wall walk and valley",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353413/21.298365&layers=X~I&show=gallery-viewer/458159",
+    "date": "2021-12-26",
+    "tags": [
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/458159/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/458159/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353413,
+      "lon": 21.298365,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/458159"
+      }
+    ]
+  },
+  {
+    "id": "FM-458160",
+    "title": "Village roofs and winter fields",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353542/21.298534&layers=X~I&show=gallery-viewer/458160",
+    "date": "2021-12-26",
+    "tags": [
+      "roof",
+      "village"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/458160/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/458160/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353542,
+      "lon": 21.298534,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/458160"
+      }
+    ]
+  },
+  {
+    "id": "FM-458161",
+    "title": "Snow in the lower castle",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35355/21.298529&layers=X~I&show=gallery-viewer/458161",
+    "date": "2021-12-26",
+    "tags": [
+      "castle"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/458161/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/458161/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.35355,
+      "lon": 21.298529,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/458161"
+      }
+    ]
+  },
+  {
+    "id": "FM-458162",
+    "title": "Castle information board",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352207/21.299189&layers=X~I&show=gallery-viewer/458162",
+    "date": "2021-12-26",
+    "tags": [
+      "castle"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/458162/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/458162/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352207,
+      "lon": 21.299189,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/458162"
+      }
+    ]
+  },
+  {
+    "id": "FM-458163",
+    "title": "Conservation information panel",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.351719/21.298992&layers=X~I&show=gallery-viewer/458163",
+    "date": "2021-12-26",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/458163/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/458163/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.351719,
+      "lon": 21.298992,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/458163"
+      }
+    ]
+  },
+  {
+    "id": "FM-458164",
+    "title": "Winter approach to the castle gate",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352314/21.299171&layers=X~I&show=gallery-viewer/458164",
+    "date": "2021-12-26",
+    "tags": [
+      "castle",
+      "gate"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/458164/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/458164/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352314,
+      "lon": 21.299171,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/458164"
+      }
+    ]
+  },
+  {
+    "id": "FM-458165",
+    "title": "Snow-covered track in the woods",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.351326/21.299089&layers=X~I&show=gallery-viewer/458165",
+    "date": "2021-12-26",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/458165/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/458165/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.351326,
+      "lon": 21.299089,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/458165"
+      }
+    ]
+  },
+  {
+    "id": "FM-458167",
+    "title": "Snowy lane at the woodland edge",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.349564/21.295238&layers=X~I&show=gallery-viewer/458167",
+    "date": "2021-12-26",
+    "tags": [
+      "lane"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/458167/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/458167/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.349564,
+      "lon": 21.295238,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/458167"
+      }
+    ]
+  },
+  {
+    "id": "FM-458168",
+    "title": "Bend in the snowy lane",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.349564/21.295235&layers=X~I&show=gallery-viewer/458168",
+    "date": "2021-12-26",
+    "tags": [
+      "lane"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/458168/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/458168/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.349564,
+      "lon": 21.295235,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/458168"
+      }
+    ]
+  },
+  {
+    "id": "FM-458169",
+    "title": "Parking at the edge of the woods",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.351223/21.299118&layers=X~I&show=gallery-viewer/458169",
+    "date": "2021-12-26",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/458169/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/458169/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.351223,
+      "lon": 21.299118,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/458169"
+      }
+    ]
+  },
+  {
+    "id": "FM-511721",
+    "title": "Information board beside the trail",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.357533/21.296858&layers=X~I&show=gallery-viewer/511721",
+    "date": "2023-07-23",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/511721/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/511721/image?width=300",
+    "credit": "1ondrej chopper",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.357533,
+      "lon": 21.296858,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/511721"
+      }
+    ]
+  },
+  {
+    "id": "FM-511722",
+    "title": "Leaf-covered forest path",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.355843/21.298986&layers=X~I&show=gallery-viewer/511722",
+    "date": "2023-07-23",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/511722/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/511722/image?width=300",
+    "credit": "1ondrej chopper",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.355843,
+      "lon": 21.298986,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/511722"
+      }
+    ]
+  },
+  {
+    "id": "FM-511723",
+    "title": "Trunks on a wooded bank",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.354755/21.298548&layers=X~I&show=gallery-viewer/511723",
+    "date": "2023-07-23",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/511723/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/511723/image?width=300",
+    "credit": "1ondrej chopper",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.354755,
+      "lon": 21.298548,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/511723"
+      }
+    ]
+  },
+  {
+    "id": "FM-511724",
+    "title": "Outer castle in late light",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352623/21.299006&layers=X~I&show=gallery-viewer/511724",
+    "date": "2023-07-23",
+    "tags": [
+      "castle"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/511724/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/511724/image?width=300",
+    "credit": "1ondrej chopper",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352623,
+      "lon": 21.299006,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/511724"
+      }
+    ]
+  },
+  {
+    "id": "FM-511725",
+    "title": "Signs on the woodland approach",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.357292/21.296904&layers=X~I&show=gallery-viewer/511725",
+    "date": "2023-07-23",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/511725/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/511725/image?width=300",
+    "credit": "1ondrej chopper",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.357292,
+      "lon": 21.296904,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/511725"
+      }
+    ]
+  },
+  {
+    "id": "FM-511726",
+    "title": "Trail marker at a fork",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.356869/21.297148&layers=X~I&show=gallery-viewer/511726",
+    "date": "2023-07-23",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/511726/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/511726/image?width=300",
+    "credit": "1ondrej chopper",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.356869,
+      "lon": 21.297148,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/511726"
+      }
+    ]
+  },
+  {
+    "id": "FM-511727",
+    "title": "Sunlit woodland slope",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.354992/21.299053&layers=X~I&show=gallery-viewer/511727",
+    "date": "2023-07-23",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/511727/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/511727/image?width=300",
+    "credit": "1ondrej chopper",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.354992,
+      "lon": 21.299053,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/511727"
+      }
+    ]
+  },
+  {
+    "id": "FM-511728",
+    "title": "Signpost and route map",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352245/21.299236&layers=X~I&show=gallery-viewer/511728",
+    "date": "2023-07-23",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/511728/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/511728/image?width=300",
+    "credit": "1ondrej chopper",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352245,
+      "lon": 21.299236,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/511728"
+      }
+    ]
+  },
+  {
+    "id": "FM-511729",
+    "title": "Castle gate framed by trees",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352261/21.299288&layers=X~I&show=gallery-viewer/511729",
+    "date": "2023-07-23",
+    "tags": [
+      "castle",
+      "gate"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/511729/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/511729/image?width=300",
+    "credit": "1ondrej chopper",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352261,
+      "lon": 21.299288,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/511729"
+      }
+    ]
+  },
+  {
+    "id": "FM-511730",
+    "title": "Information board in the woods",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352039/21.299217&layers=X~I&show=gallery-viewer/511730",
+    "date": "2023-07-23",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/511730/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/511730/image?width=300",
+    "credit": "1ondrej chopper",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.352039,
+      "lon": 21.299217,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/511730"
+      }
+    ]
+  },
+  {
+    "id": "FM-511731",
+    "title": "Valley through a clearing",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.349728/21.298084&layers=X~I&show=gallery-viewer/511731",
+    "date": "2023-07-23",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/511731/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/511731/image?width=300",
+    "credit": "1ondrej chopper",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.349728,
+      "lon": 21.298084,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/511731"
+      }
+    ]
+  },
+  {
+    "id": "FM-511736",
+    "title": "Forest road in the shade",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.349728/21.29809&layers=X~I&show=gallery-viewer/511736",
+    "date": "2023-07-23",
+    "tags": [
+      "road"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/511736/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/511736/image?width=300",
+    "credit": "1ondrej chopper",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.349728,
+      "lon": 21.29809,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/511736"
+      }
+    ]
+  },
+  {
+    "id": "FM-511737",
+    "title": "Fallen trunk and signboard",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.351704/21.298979&layers=X~I&show=gallery-viewer/511737",
+    "date": "2023-07-23",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/511737/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/511737/image?width=300",
+    "credit": "1ondrej chopper",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.351704,
+      "lon": 21.298979,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/511737"
+      }
+    ]
+  },
+  {
+    "id": "FM-511796",
+    "title": "Barrier across a forest track",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.349041/21.288267&layers=X~I&show=gallery-viewer/511796",
+    "date": "2023-07-23",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/511796/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/511796/image?width=300",
+    "credit": "1ondrej chopper",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.349041,
+      "lon": 21.288267,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/511796"
+      }
+    ]
+  },
+  {
+    "id": "FM-511797",
+    "title": "Carved timber sign on a trail",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.357498/21.294092&layers=X~I&show=gallery-viewer/511797",
+    "date": "2023-07-23",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/511797/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/511797/image?width=300",
+    "credit": "1ondrej chopper",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.357498,
+      "lon": 21.294092,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/511797"
+      }
+    ]
+  },
+  {
+    "id": "FM-676045",
+    "title": "Track through open fields",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.360207/21.332211&layers=X~I&show=gallery-viewer/676045",
+    "date": "2025-08-07",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/676045/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/676045/image?width=300",
+    "credit": "M. F.",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.360207,
+      "lon": 21.332211,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/676045"
+      }
+    ]
+  },
+  {
+    "id": "FM-726918",
+    "title": "Village roofs between the castle walls",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353079722222226/21.298916666666667&layers=X~I&show=gallery-viewer/726918",
+    "date": "2025-06-05",
+    "tags": [
+      "castle",
+      "roof",
+      "wall",
+      "village"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/726918/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/726918/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3530797,
+      "lon": 21.2989167,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/726918"
+      }
+    ]
+  },
+  {
+    "id": "FM-726919",
+    "title": "Stone gate and entrance bridge",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35230861111111/21.29919166666667&layers=X~I&show=gallery-viewer/726919",
+    "date": "2025-06-05",
+    "tags": [
+      "bridge",
+      "gate"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/726919/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/726919/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3523086,
+      "lon": 21.2991917,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/726919"
+      }
+    ]
+  },
+  {
+    "id": "FM-726920",
+    "title": "Round bastion above the grass",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35265166666667/21.298896944444447&layers=X~I&show=gallery-viewer/726920",
+    "date": "2025-06-05",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/726920/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/726920/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3526517,
+      "lon": 21.2988969,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/726920"
+      }
+    ]
+  },
+  {
+    "id": "FM-726921",
+    "title": "Castle walls above the lower ward",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35265666666667/21.29889&layers=X~I&show=gallery-viewer/726921",
+    "date": "2025-06-05",
+    "tags": [
+      "castle",
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/726921/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/726921/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3526567,
+      "lon": 21.29889,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/726921"
+      }
+    ]
+  },
+  {
+    "id": "FM-726922",
+    "title": "Wood and stone at the foot of the wall",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35265666666667/21.29889&layers=X~I&show=gallery-viewer/726922",
+    "date": "2025-06-05",
+    "tags": [
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/726922/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/726922/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3526567,
+      "lon": 21.29889,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/726922"
+      }
+    ]
+  },
+  {
+    "id": "FM-726923",
+    "title": "Tower openings and masonry",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35286638888889/21.298170833333334&layers=X~I&show=gallery-viewer/726923",
+    "date": "2025-06-05",
+    "tags": [
+      "tower"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/726923/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/726923/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3528664,
+      "lon": 21.2981708,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/726923"
+      }
+    ]
+  },
+  {
+    "id": "FM-726924",
+    "title": "Lower courtyard and grassy slope",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353175/21.297736944444445&layers=X~I&show=gallery-viewer/726924",
+    "date": "2025-06-05",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/726924/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/726924/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.353175,
+      "lon": 21.2977369,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/726924"
+      }
+    ]
+  },
+  {
+    "id": "FM-726925",
+    "title": "Timber gallery above the path",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353613611111115/21.29791888888889&layers=X~I&show=gallery-viewer/726925",
+    "date": "2025-06-05",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/726925/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/726925/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3536136,
+      "lon": 21.2979189,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/726925"
+      }
+    ]
+  },
+  {
+    "id": "FM-726926",
+    "title": "Twin towers above a bank",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353613611111115/21.29791888888889&layers=X~I&show=gallery-viewer/726926",
+    "date": "2025-06-05",
+    "tags": [
+      "tower"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/726926/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/726926/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3536136,
+      "lon": 21.2979189,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/726926"
+      }
+    ]
+  },
+  {
+    "id": "FM-726927",
+    "title": "Path through a broken arch",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353613611111115/21.29791888888889&layers=X~I&show=gallery-viewer/726927",
+    "date": "2025-06-05",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/726927/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/726927/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3536136,
+      "lon": 21.2979189,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/726927"
+      }
+    ]
+  },
+  {
+    "id": "FM-726928",
+    "title": "Passage between high walls",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35297527777778/21.299164444444447&layers=X~I&show=gallery-viewer/726928",
+    "date": "2025-06-05",
+    "tags": [
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/726928/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/726928/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3529753,
+      "lon": 21.2991644,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/726928"
+      }
+    ]
+  },
+  {
+    "id": "FM-726929",
+    "title": "Path and roofed corner tower",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353097500000004/21.298884722222223&layers=X~I&show=gallery-viewer/726929",
+    "date": "2025-06-05",
+    "tags": [
+      "tower",
+      "roof"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/726929/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/726929/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3530975,
+      "lon": 21.2988847,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/726929"
+      }
+    ]
+  },
+  {
+    "id": "FM-726930",
+    "title": "Castle façade and round tower",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352828333333335/21.298136666666668&layers=X~I&show=gallery-viewer/726930",
+    "date": "2025-06-05",
+    "tags": [
+      "castle",
+      "tower"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/726930/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/726930/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3528283,
+      "lon": 21.2981367,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/726930"
+      }
+    ]
+  },
+  {
+    "id": "FM-726931",
+    "title": "Courtyard and roof from above",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35311305555555/21.297989444444447&layers=X~I&show=gallery-viewer/726931",
+    "date": "2025-06-05",
+    "tags": [
+      "roof"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/726931/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/726931/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3531131,
+      "lon": 21.2979894,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/726931"
+      }
+    ]
+  },
+  {
+    "id": "FM-726932",
+    "title": "Courtyard and curtain wall from above",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35311027777778/21.297988333333336&layers=X~I&show=gallery-viewer/726932",
+    "date": "2025-06-05",
+    "tags": [
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/726932/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/726932/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3531103,
+      "lon": 21.2979883,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/726932"
+      }
+    ]
+  },
+  {
+    "id": "FM-726933",
+    "title": "Building with exposed windows and scaffold",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353275555555555/21.298516944444447&layers=X~I&show=gallery-viewer/726933",
+    "date": "2025-06-05",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/726933/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/726933/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3532756,
+      "lon": 21.2985169,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/726933"
+      }
+    ]
+  },
+  {
+    "id": "FM-726934",
+    "title": "Scaffolding and loose masonry",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353299444444445/21.298525555555557&layers=X~I&show=gallery-viewer/726934",
+    "date": "2025-06-05",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/726934/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/726934/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3532994,
+      "lon": 21.2985256,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/726934"
+      }
+    ]
+  },
+  {
+    "id": "FM-726935",
+    "title": "Long roof in the lower castle",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35353861111111/21.298310833333336&layers=X~I&show=gallery-viewer/726935",
+    "date": "2025-06-05",
+    "tags": [
+      "castle",
+      "roof"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/726935/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/726935/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3535386,
+      "lon": 21.2983108,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/726935"
+      }
+    ]
+  },
+  {
+    "id": "FM-726936",
+    "title": "Stone arch with woodland beyond",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353700277777776/21.298830555555558&layers=X~I&show=gallery-viewer/726936",
+    "date": "2025-06-05",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/726936/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/726936/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3537003,
+      "lon": 21.2988306,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/726936"
+      }
+    ]
+  },
+  {
+    "id": "FM-726937",
+    "title": "Steep slope below a high wall",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35351722222222/21.298910000000003&layers=X~I&show=gallery-viewer/726937",
+    "date": "2025-06-05",
+    "tags": [
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/726937/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/726937/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3535172,
+      "lon": 21.29891,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/726937"
+      }
+    ]
+  },
+  {
+    "id": "FM-726938",
+    "title": "Castle spur above the trees",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35351666666667/21.298908333333333&layers=X~I&show=gallery-viewer/726938",
+    "date": "2025-06-05",
+    "tags": [
+      "castle"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/726938/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/726938/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3535167,
+      "lon": 21.2989083,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/726938"
+      }
+    ]
+  },
+  {
+    "id": "FM-726939",
+    "title": "Castle and forest panorama",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35192583333333/21.29856277777778&layers=X~I&show=gallery-viewer/726939",
+    "date": "2025-06-05",
+    "tags": [
+      "panorama",
+      "castle"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/726939/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/726939/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3519258,
+      "lon": 21.2985628,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/726939"
+      }
+    ]
+  },
+  {
+    "id": "FM-726940",
+    "title": "Castle enclosure panorama",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35317916666667/21.298021666666667&layers=X~I&show=gallery-viewer/726940",
+    "tags": [
+      "panorama",
+      "castle"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/726940/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/726940/image?width=300",
+    "credit": "Marek Soták",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3531792,
+      "lon": 21.2980217,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/726940"
+      }
+    ]
+  },
+  {
+    "id": "FM-727234",
+    "title": "Bare fields and woodland edge",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35684583333334/21.33327472222222&layers=X~I&show=gallery-viewer/727234",
+    "date": "2026-03-15",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/727234/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/727234/image?width=300",
+    "credit": "M. F.",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3568458,
+      "lon": 21.3332747,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/727234"
+      }
+    ]
+  },
+  {
+    "id": "FM-747386",
+    "title": "Gravel road at a meadow",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.351711111111115/21.299005833333336&layers=X~I&show=gallery-viewer/747386",
+    "date": "2026-06-18",
+    "tags": [
+      "road"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/747386/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/747386/image?width=300",
+    "credit": "M. F.",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3517111,
+      "lon": 21.2990058,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/747386"
+      }
+    ]
+  },
+  {
+    "id": "FM-747387",
+    "title": "Narrow road under trees",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353366666666666/21.303265833333334&layers=X~I&show=gallery-viewer/747387",
+    "date": "2026-06-18",
+    "tags": [
+      "road"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/747387/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/747387/image?width=300",
+    "credit": "M. F.",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3533667,
+      "lon": 21.3032658,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/747387"
+      }
+    ]
+  },
+  {
+    "id": "FM-747395",
+    "title": "Lane climbing into the woods",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35172638888889/21.29903388888889&layers=X~I&show=gallery-viewer/747395",
+    "date": "2026-06-18",
+    "tags": [
+      "lane"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/747395/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/747395/image?width=300",
+    "credit": "M. F.",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3517264,
+      "lon": 21.2990339,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/747395"
+      }
+    ]
+  },
+  {
+    "id": "FM-747396",
+    "title": "Fallen tree beside the trail board",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35172638888889/21.29903388888889&layers=X~I&show=gallery-viewer/747396",
+    "date": "2026-06-18",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/747396/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/747396/image?width=300",
+    "credit": "M. F.",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3517264,
+      "lon": 21.2990339,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/747396"
+      }
+    ]
+  },
+  {
+    "id": "FM-747397",
+    "title": "Building timber below the castle wall",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352646666666665/21.298866944444445&layers=X~I&show=gallery-viewer/747397",
+    "date": "2026-06-18",
+    "tags": [
+      "castle",
+      "wall"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/747397/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/747397/image?width=300",
+    "credit": "M. F.",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3526467,
+      "lon": 21.2988669,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/747397"
+      }
+    ]
+  },
+  {
+    "id": "FM-747398",
+    "title": "Bridge and gate behind a tree",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.352331944444444/21.29927388888889&layers=X~I&show=gallery-viewer/747398",
+    "date": "2026-06-18",
+    "tags": [
+      "bridge",
+      "gate"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/747398/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/747398/image?width=300",
+    "credit": "M. F.",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3523319,
+      "lon": 21.2992739,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/747398"
+      }
+    ]
+  },
+  {
+    "id": "FM-747399",
+    "title": "Trail notice in the leaves",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.353366388888894/21.303227500000002&layers=X~I&show=gallery-viewer/747399",
+    "date": "2026-06-18",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/747399/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/747399/image?width=300",
+    "credit": "M. F.",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3533664,
+      "lon": 21.3032275,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/747399"
+      }
+    ]
+  },
+  {
+    "id": "FM-747424",
+    "title": "Dirt track and open fields",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35682833333333/21.333269444444444&layers=X~I&show=gallery-viewer/747424",
+    "date": "2026-06-18",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/747424/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/747424/image?width=300",
+    "credit": "M. F.",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3568283,
+      "lon": 21.3332694,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/747424"
+      }
+    ]
+  },
+  {
+    "id": "FM-760189",
+    "title": "Straight road and white verge markers",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.374325/21.327336666666667&layers=X~I&show=gallery-viewer/760189",
+    "date": "2026-07-06",
+    "tags": [
+      "road",
+      "verge"
+    ],
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/760189/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/760189/image?width=300",
+    "credit": "Miroslav Gabriel",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.374325,
+      "lon": 21.3273367,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/760189"
+      }
+    ]
+  },
+  {
+    "id": "FM-761173",
+    "title": "Field beneath broken clouds",
+    "source": "Freemap",
+    "sourceUrl": "https://www.freemap.sk/#map=17/49.35664527777778/21.33492638888889&layers=X~I&show=gallery-viewer/761173",
+    "date": "2026-09-13",
+    "imageUrl": "https://backend.freemap.sk/gallery/pictures/761173/image",
+    "thumbnailUrl": "https://backend.freemap.sk/gallery/pictures/761173/image?width=300",
+    "credit": "M. F.",
+    "license": "CC BY-SA 4.0",
+    "location": {
+      "lat": 49.3566453,
+      "lon": 21.3349264,
+      "kind": "geotag"
+    },
+    "references": [
+      {
+        "label": "Photo metadata",
+        "url": "https://backend.freemap.sk/gallery/pictures/761173"
+      }
+    ]
+  }
+]
