@@ -6,7 +6,12 @@ import {surfaceMaps} from './mesh.js';
 import {finishLibrary} from './architecture.js';
 
 export const civicFinishes={
-  glazedScale:{en:'Glazed scale tiles',sk:'Glazovaná bobrovka',base:'beaver',repeat:4.8,rough:.46,bump:.85},
+  // Larger fields break short repeats. Sizes and uses in kosice/square.md.
+  dressedCourse:{en:'Mixed dressed stone',sk:'Zmiešané kvádre',base:'sandstone',repeat:4.8,rough:.95,bump:.78,size:512},
+  diamondSlate:{en:'Diamond tile lattice',sk:'Kosoštvorcová mriežka',base:'beaver',repeat:4.8,rough:.67,bump:.8,size:512},
+  diagonalFlags:{en:'Polished diagonal paving',sk:'Leštená diagonálna dlažba',base:'smooth',repeat:2.4,rough:.69,bump:.24,size:512},
+  leadedLight:{en:'Leaded coloured glass',sk:'Farebná vitráž',base:'enamel',repeat:2.4,rough:.44,bump:.42,size:512,glow:.84},
+  glazedScale:{en:'Glazed scale tiles',sk:'Glazovaná bobrovka',base:'beaver',repeat:4.8,rough:.59,bump:.85,size:512},
   bandStone:{en:'Coursed pale limestone',sk:'Riadkové vápencové murivo',base:'sandstone',repeat:1.2,rough:1,bump:.64},
   patinatedSheet:{en:'Oxidised sheet metal',sk:'Patinovaný plech',base:'seam',repeat:1.2,rough:.75,bump:.48},
   graniteSetts:{en:'Granite street setts',sk:'Žulová dlažba',base:'setts',repeat:1.2,rough:.94,bump:.8}
@@ -19,21 +24,61 @@ export function civicTile(key,n=256){
   const {rgb,ormh,normal}=tile;
   // A 24 × 24 field of overlapping scales. Staggered courses meet across
   // tile boundaries. The coloured lozenges repeat every twelve columns.
-  const glaze=[0xa1492f,0x82341e,0xbe633d,0xc49031,0x36565a,0xe4cfa2];
+  const glaze=[0x914e38,0x864832,0xb76c44,0xd29a49,0x46505b,0xeadcb0];
+  const jewels=[0x731e20,0x354e89,0xb17027,0xc84923,0x296255,0x6c3c71];
+  const edge=t=>Math.min(fract(t),1-fract(t));
+  const wrap=(x,n)=>(x%n+n)%n;
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){
     const u=x/n,v=y/n,i=(x+n*y)*4;
     const grain=.91+rand(x,y)*.14;
     let base=0xffffff,light=grain;
-    if(key==='glazedScale'){
+    if(key==='dressedCourse'){
+      // Sixteen courses, irregular bond and occasional iron-rich blocks.
+      const b=v*16,row=Math.floor(b),a=u*7+rand(row,51),col=Math.floor(a)%7;
+      const vein=.05*Math.sin(2*Math.PI*(4*u+9*v)+.8*Math.sin(12*Math.PI*u));
+      const tone=rand(col,row),seam=Math.min(edge(a)*.686,edge(b)*.3);
+      const pore=rand(x,y);
+      base=tone<.1?0xbebabb:tone<.32?0xe0d3c4:tone<.65?0xe5dcd3:0xf7f2ed;
+      light=(.95+vein+.087*(tone-.5)+.098*(pore-.5))*(seam<.007?.8:seam<.014?.93:1);
+      if(pore>.979)light*=.72;
+      normal[i]=128+(edge(a)<.024?(fract(a)<.5?-39:39):12*(rand(y,x)-.5));
+      normal[i+1]=128+(edge(b)<.05?(fract(b)<.5?-44:44):13*(pore-.5));
+      normal[i+2]=seam<.015?242:254;
+      ormh[i]=seam<.007?173:250;ormh[i+1]=194+36*pore;ormh[i+2]=seam<.008?97:131+6*pore;
+    }else if(key==='diagonalFlags'){
+      const a=(u+v)*4,b=(u-v)*4,col=wrap(Math.floor(a),4),row=wrap(Math.floor(b),4);
+      const tone=rand(col,row),seam=Math.min(edge(a),edge(b)),joint=seam<.009;
+      base=tone<.18?0xad8160:tone<.39?0xd2ad80:tone<.71?0xe1b884:0xf2d295;
+      light=(.98+.044*Math.cos(2*Math.PI*(v*8+2*u)+Math.sin(38*u))+.04*(rand(y,x)-.5))*(joint?.56:1);
+      const slope=seam<.024?(fract(edge(a)<edge(b)?a:b)>.5?36:-36):0;
+      normal[i]=128+slope;normal[i+1]=128+(edge(a)<edge(b)?slope:-slope);normal[i+2]=slope?245:254;
+      ormh[i]=joint?152:254;ormh[i+1]=joint?251:112+tone*48+7*rand(x,y);ormh[i+2]=joint?92:133;
+    }else if(key==='leadedLight'){
+      // Alternating rose and lozenge medallions under a lead lattice.
+      const a=u*4,b=v*3,dx=fract(a)-.5,dy=fract(b)-.5,r=Math.hypot(dx,dy);
+      const sector=Math.floor((Math.atan2(dy,dx)/Math.PI+1)*6);
+      const k=Math.floor(a)+2*Math.floor(b);
+      const flower=.205+.049*Math.cos(6*Math.atan2(dy,dx));
+      const lead=Math.min(edge(a),edge(b),edge(a+b)*.67,edge(a-b)*.67,
+        Math.abs(r-.402),Math.abs(r-.341),Math.abs(r-.09),Math.abs(r-flower))<.013;
+      base=lead?0x221e22:r<.09?0xfff3c2:r<flower?jewels[k%6]:r<.34?0xefc48a:
+        r<.4?jewels[(sector+k)%6]:sector%2?0xb95432:0xe4e2c7;
+      light*=.96+.14*Math.sin(2*Math.PI*(18*u+33*v));
+      normal[i]=120+17*rand(x,y);normal[i+1]=lead?95:120+17*rand(y,x);normal[i+2]=lead?250:254;
+      ormh[i]=lead?190:254;ormh[i+1]=lead?203:111+36*rand(x,y);ormh[i+2]=lead?169:127;
+    }else if(key==='glazedScale'||key==='diamondSlate'){
       const row=Math.floor(v*24),a=u*24+(row%2)*.5;
       const f=fract(a)-.5,curve=.32*Math.sqrt(1-4*f*f);
       const j=Math.floor(v*24+curve),k=Math.floor(u*24+(j%2)*.5);
       const d=Math.abs((k+.5-.5*(j%2))%12-6)+Math.abs((j+.5)%12-6);
-      base=glaze[d<1.7?5:d<3?4:d<4.4?3:d<5.6?4:Math.floor(rand(k,j)*3)];
+      const sample=rand(k%24,j%24);
+      const band=Math.abs((k+.5-.5*(j%2))%8-4)+Math.abs((j+.5)%8-4);
+      base=key==='diamondSlate'?(Math.abs(band-4)<.64?0xd7b25c:sample<.52?0x463639:0x392c30):
+        glaze[d<1.35?5:d<3?4:d<4?3:d<5.25?4:sample<.14?4:Math.floor(sample*3)];
       const t=fract(v*24+curve),rim=t>.90||Math.abs(f)>.46;
-      light*=rim?.54:.86+.14*t;
+      light*=(.84+.21*sample)*(rim?.52:.85+.15*t);
       normal[i]=128+18*f;normal[i+1]=rim?63:137;normal[i+2]=rim?237:254;
-      ormh[i]=rim?128:247;ormh[i+1]=189;ormh[i+2]=rim?103:141;
+      ormh[i]=rim?128:247;ormh[i+1]=146+sample*66;ormh[i+2]=rim?103:141;
     }else if(key==='patinatedSheet'){
       const bloom=Math.sin(31.42*u+2*Math.sin(v*6.283))*Math.sin(12.566*v+Math.sin(u*25.13));
       base=bloom>.24?0x689789:0x3d706d;
@@ -57,11 +102,14 @@ export function civicLibrary(){
     for(const mesh of group.children){
       const key=mesh.name.split(' · ').at(-1),def=civicFinishes[key];
       if(!def)continue;
-      if(!cache.has(key))cache.set(key,surfaceMaps(civicTile(key,key==='glazedScale'?512:256)));
+      if(!cache.has(key))cache.set(key,surfaceMaps(civicTile(key,def.size??256)));
       const uv=mesh.geometry.attributes.uv;
       if(def.repeat!==span/1000)for(let i=0;i<uv.array.length;i++)uv.array[i]*=span/(1000*def.repeat);
       const m=mesh.material;
       Object.assign(m,cache.get(key));
+      if(def.glow){
+        m.emissive.set(0xffffff);m.emissiveIntensity=def.glow;m.emissiveMap=m.map;
+      }
       m.normalScale.setScalar(def.bump);
       m.roughness=def.rough;m.metalness=key==='patinatedSheet'?.44:0;
     }

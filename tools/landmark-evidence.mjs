@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {registerCathedral} from '../kosice/register.mjs';
+import {cathedralViews} from '../kosice/register.mjs';
 import {readKosice} from '../kosice/inventory.mjs';
 import {readPairs} from '../research/find.mjs';
 import {studies} from '../assets/scenes/heritage.js';
@@ -115,7 +115,7 @@ export function checkEvidence(write = false) {
     assert(!sources.has(id), 'Repeated research ID ' + id);
     sources.set(id, {type:'image',date:date || '—',links:[{url:sourceUrl}]});
   }
-  const views = new Map([...registerLandmarks(),...registerCathedral()].map(v => [v.id, v]));
+  const views = new Map([...registerLandmarks(),...cathedralViews()].map(v => [v.id, v]));
   const summary = [];
   const index = read('README.md');
   const sites = readdirSync(root,{withFileTypes:true}).filter(e=>e.isDirectory()).map(e=>e.name);

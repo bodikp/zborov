@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {frontageView} from './square-camera.js';
-import {compose,square} from './assets/scenes/kosice.js';
+import {cathedralLights,compose,square} from './assets/scenes/kosice.js';
 
 // All cameras share this one set of meshes. Update the static shadow map
 // only when a layer changes. An idle study has no animation loop.
@@ -27,7 +27,7 @@ export function viewer(canvas,layers,onLoss){
   const model=compose();
   model.group.updateMatrixWorld();
   const buildings=['Hlavná','St Michael','Urban Tower','St Elisabeth','Trees'].map(id=>model.parts[id]);
-  scene.add(sun,sun.target,new T.HemisphereLight(0xf7f7ff,0xcab8a2,1.84),model.group);
+  scene.add(...cathedralLights(),sun,sun.target,new T.HemisphereLight(0xf7f7ff,0xcab8a2,1.84),model.group);
   const controls=new OrbitControls(camera,canvas);
   controls.minDistance=.45;
   controls.maxDistance=310;

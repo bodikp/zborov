@@ -1,11 +1,12 @@
 import {mixComparison} from '../../packages/renderer/comparison.js';
 import {study,cameraRecord,defaultClosed} from './landmark-view.js';
-import {cathedral,limits,clamp,siteIndex,gridPoint,localPoint,bearing,project,residuals,refine} from './landmark-camera.js';
+import {cathedral,bounds,clamp as limitValue,siteIndex,gridPoint,localPoint,bearing,project,residuals,refine} from './landmark-camera.js';
 
 import {subjects as village} from './locations.js';
 import {cathedralPlan,cathedralStudy} from './cathedral-study.js';
 
 const kosice=new URLSearchParams(location.search).get('town')==='kosice';
+const clamp=(n,i)=>limitValue(n,i,kosice?cathedral:undefined);
 const records=kosice?CATHEDRAL_RECORDS:LANDMARK_RECORDS;
 const subjects=kosice?{[cathedral]:{name:'St Elisabeth',camera:records[0].id}}:village;
 const context=kosice?cathedralPlan():LANDMARK_PLAN;
@@ -112,7 +113,9 @@ function openView(id){
   $('source').href=item.source;
   $('credit').textContent=item.date+' · '+item.credit;
   $('caption').textContent='Reference · '+item.id;
-  $('note').textContent=kosice?'Provisional fit to the 2026 model. Blue squares are separate checks. The plan uses local metres. Doors are fixed.':(!item.pose?'No confirmed camera. The starting position is a shared building overview. ':
+  $('note').textContent=kosice?(item.points?
+    'Provisional 2026 fit. Blue squares mark points held out of the fit. The plan uses local metres. Doors are fixed.':
+    'Estimated camera without measured points. Room levels, details and sightlines are provisional.'):(!item.pose?'No confirmed camera. The starting position is a shared building overview. ':
     !item.points?'Estimated camera from visible features. ':'Fitted to selected architectural points. ')+
     (!item.interior&&!render?.cpu?(index>=2?'Grounds shows the neighbouring landmark. ':'Grounds are approximate. Switch them off to isolate the building. '):'')+
     (item.id==='M02'?'The fit uses the tower alone. The chapel sits too far left and low, hiding the south wing. Check both buildings in M01.':
@@ -245,7 +248,7 @@ const labels=['Local X','Height (m)','Local Z','Yaw (°)','Pitch (°)','FOV (°)
 labels.forEach((label,i)=>{
   const el=document.createElement('label'),input=document.createElement('input');
   input.type='number';input.step=i===6?.005:i>=3?.25:.1;
-  [input.min,input.max]=limits[i];
+  [input.min,input.max]=bounds(i,kosice?cathedral:undefined);
   el.textContent=label;el.append(input);$('fields').append(el);inputs.push(input);
   input.oninput=()=>{
     if(!Number.isFinite(input.valueAsNumber))return;

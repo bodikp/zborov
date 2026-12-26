@@ -53,7 +53,7 @@ else {
  const {rows,sets}=db;
  const fold=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
  const byId=new Map(rows.map(r=>[r.id,r]));
- const words=new Map(rows.map(r=>[r,fold([r.id,r.title,r.source,r.date,r.credit,r.notes,r.license,...r.tags,...(r.aliases||[])].join(' '))]));
+ const words=new Map(rows.map(r=>[r,fold([r.id,r.title,r.source,r.date,r.credit,r.notes,r.review?.group,r.review?.note,r.license,...r.tags,...(r.aliases||[])].join(' '))]));
  const scope={'All':[], 'Cathedral interior':['cathedral','interior'], 'All interiors':['interior'], '2000+':['2000+'], 'Historical':['historical'], 'Plans & studies':['architecture study']};
  let mode='All', shown=0, filtered=[];
  const make=(parent,type,s)=>{const el=document.createElement(type);el.textContent=s;parent.append(el);return el};
@@ -74,6 +74,7 @@ else {
   make(el,'h2',r.title);
   make(el,'small',[r.source,r.credit,r.license||'Reuse unverified'].filter(Boolean).join(' · '));
   if(r.notes) make(el,'p',r.notes);
+  if(r.review?.note) make(el,'p',r.review.note);
   const d=make(el,'details','');
   make(d,'summary','Tags and references');make(d,'p',r.tags.join(' · '));
   if(r.location)make(d,'p',[r.location.kind,r.location.lat,r.location.lon].join(' · '));

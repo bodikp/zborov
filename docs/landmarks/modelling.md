@@ -24,6 +24,8 @@ Open the [inventory and every affected period file](README.md) before changing g
 
 Agree on a short **Parity brief** in each period file before modelling or reviewing it. Both the builder and the independent reviewer read the same brief. Give the reviewer the [versioned judge prompt](#judge-prompt-v1) and the run inputs. Record photographic realism and resemblance separately. Keep its scope fixed across passes. Mark uncertain or obscured features as unknown. Record any change in scope before the next review. See [St Margaret 2000+](margaret/versions/2026.md#parity-brief).
 
+For a complete review, build the candidate list from inventory tags, titles, study sets and cited IDs. Include doubtful identifications and contrary views. Review every candidate at available resolution. Keep one observation or access gap per ID in a [coverage register](../../kosice/evidence/cathedral-review.tsv). Link it from the period file. Grouping copies into one exposure for measurement still requires inspecting each copy. The visual reviewer needs the full comparison images, including unused angles. Keep source coverage distinct from the per-render results.
+
 In **Source selection**, classify every inventory ID for every affected state, including unavailable and contrary sources. Group space-separated IDs only when their limits agree. A source may support several features. Split them when the checks differ.
 
 | Use | Meaning for this feature and period |

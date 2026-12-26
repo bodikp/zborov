@@ -9,6 +9,22 @@ const read = path => readFileSync(root+'/'+path,'utf8');
 const periods = ['2000+', 'historical', 'publication context', 'unresolved'];
 const tagged = (r,t)=>r.tags.includes(t);
 
+// Source observations stay keyed to the original record, including near
+// misses, duplicate compositions and drawings. Never copy third-party media.
+function cathedralReview(ids){
+  const [header,...lines]=read('evidence/cathedral-review.tsv').trimEnd().split(/\r?\n/);
+  assert.equal(header,'id\tdate\tsubject\tpreview_px\tobservation');
+  const entries=new Map();
+  for(const line of lines){
+    const [id,date,group,size,note,...extra]=line.split('\t');
+    assert(!entries.has(id)&&ids.get(id)?.id===id,'Check review ID '+id);
+    assert.equal(ids.get(id).date||'—',date,'Review date changed '+id);
+    assert(group&&note?.length>=20&&!extra.length&&/^\d+x\d+$/.test(size),'Check observation '+id);
+    entries.set(id,{group,note});
+  }
+  return entries;
+}
+
 export function readKosice() {
   const files = readdirSync(root+'/evidence/images').filter(n=>n.endsWith('.json')).sort();
   const collections = files.map(n=>JSON.parse(read('evidence/images/'+n)));
@@ -18,6 +34,9 @@ export function readKosice() {
     .flatMap(n=>JSON.parse(read('../evidence/images/'+n)));
   validateImages([...existing,...rows]);
   const sets = JSON.parse(read('evidence/sets.json'));
+  const review=cathedralReview(ids);
+  sets.push({name:'Cathedral · all reviewed',ids:[...review.keys()],
+    note:'Each preview has a searchable observation. Includes historical views, drawings, nearby buildings and mistaken identifications. Dates may refer to publication.'});
   for (const [id,r] of ids) {
     assert.match(id, /^KE-[A-Z]+-[A-Za-z0-9]+$/);
     assert.equal(periods.filter(t=>tagged(r,t)).length,1,id);
@@ -41,14 +60,14 @@ export function readKosice() {
     for (const [id] of read(file).matchAll(/\bKE-[A-Z]+-[A-Za-z0-9]+\b/g))
       assert.ok(ids.has(id),file+' references unknown ID '+id);
   }
-  return {files,collections,rows,ids,sets};
+  return {files,collections,rows,ids,sets,review};
 }
 
 export function kosicePhotos() {
-  const {files,collections,sets} = readKosice();
+  const {files,collections,sets,review} = readKosice();
   const rows = collections.flatMap((batch,i)=>batch.map(r=>({
     ...r, collection:files[i].slice(0,-5),
-    review:{use:tagged(r,'thumbnail checked')?'Thumbnail':'Pending', periods:[]}
+    review:{use:tagged(r,'thumbnail checked')?'Thumbnail':'Pending', periods:[],...review.get(r.id)}
   })));
   return {rows,sets};
 }
@@ -62,7 +81,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   console.log('Records',rows.length,'aliases',ids.size-rows.length,'view sets',sets.length,counts(rows));
   console.log('Cathedral interior',cathedral.length,counts(cathedral));
   if (process.argv.includes('--html')) {
-    const payload = JSON.stringify({rows,sets}).replaceAll('<','\\u003c');
+    const payload = JSON.stringify(kosicePhotos()).replaceAll('<','\\u003c');
     const html = read('viewer.html').replace('/*DATA*/null',()=>payload);
     writeFileSync(root+'/kosice.html', html);
   }

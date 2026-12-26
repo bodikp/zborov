@@ -51,3 +51,7 @@ For a visual check use `gdal_translate -srcwin 14600 10610 595 475 KOSICE_5-9.ti
 MP-180 way 22895889 spans **61.66 × 41.77 m** on the local axes. The northmost point (22.74, −28.48) and southmost (28.80, 13.29) are on different projections. Approximate wall planes at z = −25.4 and 6.41 give **31.81 m**. Reaching the south porch at 11.89 gives **37.29 m**. The commonly cited 36 m in LM-KE02 lacks endpoints. A footprint bounding box and a measured width between walls answer different questions. Keep these three spans distinct until a dimensioned plan after 1896 identifies the endpoints.
 
 The parish history, the available diocesan page and the image inventory gave no verified post-rebuild measured section. The 1866 plan predates the change of aisle count. For the next survey obtain a clear span across known piers, longitudinal bay spacing, a springing level and a common doorway datum. Reserve independent ground corners and roof returns for validation before moving the entire block.
+
+## Third study · roof check
+
+Reopened the same 595 × 475 window of MP-181 against the updated overhead render. The chapel roof runs obliquely across the lower right with a dark lattice and a projection at the west end. The main church has much lighter lower roofs and a narrower patterned porch returning to the transept. The model still renders the lower roofs too dark. The new lantern profile and dial housings require a street view. The aerial crop clips the north tower. No new height inference or change to the ridge fit follows from this comparison.

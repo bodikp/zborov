@@ -233,6 +233,8 @@ Follow [Reviewing people and animals](life.md) for the Lab pilots. Register the 
 
 Follow **[Modelling a landmark](landmarks/modelling.md)** from the first image through camera fitting, shared materials, rendering, independent review and release. It includes the [period template](landmarks/modelling.md#period-template) and [judge prompt](landmarks/modelling.md#judge-prompt-v1). Keep the evidence and results for each building in its [inventory and period files](landmarks/README.md). Use **2000+** for a modern landmark brief that combines several visits. Identify the chosen state of each feature and retain the source dates. The village year selects the model used for the camera fit.
 
+Keep the parity brief short. For a whole building, include the setting, interiors, furnishings and temporary states. Separate what can be measured from what must be checked visually. Give reviewers every candidate image, including duplicates, contrary evidence and undated records. Link a per-image observation or access gap by canonical ID, as in the [Košice review](../kosice/evidence/cathedral-review.tsv). Record the comparison verdicts separately for each view and output. A thumbnail check establishes the visible subject only.
+
 ### 4. Build and connect the asset
 
 Follow the [module boundaries](architecture.md#ownership). Keep the [asset needs list](../assets/needed.md) for specific missing parts. For each new or changed asset, provide what applies from this list.

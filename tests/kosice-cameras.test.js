@@ -1,11 +1,12 @@
+import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {PerspectiveCamera,Vector3,Raycaster} from 'three';
-import {readKosice} from '../kosice/inventory.mjs';
-import {registerCathedral,meanError} from '../kosice/register.mjs';
-import {compose} from '../assets/scenes/kosice.js';
+import {kosicePhotos,readKosice} from '../kosice/inventory.mjs';
+import {cathedralViews,registerCathedral,meanError} from '../kosice/register.mjs';
+import {compose,shots} from '../assets/scenes/kosice.js';
 import {cameraRecord,place} from '../apps/asset-lab/landmark-view.js';
-import {cathedral,siteIndex,project,refine} from '../apps/asset-lab/landmark-camera.js';
+import {cathedral,clamp,siteIndex,project,refine} from '../apps/asset-lab/landmark-camera.js';
 
 const views=registerCathedral();
 test('cathedral camera measurements and independent marks use the uncropped image and metre frame',()=>{
@@ -94,4 +95,99 @@ test('software preview decodes packed architecture colours like float colours',a
   assert.deepEqual(packed,render(new Float32BufferAttribute(values.map(v=>v/255),3)));
   geometry.dispose();
   mesh.material.dispose();
+});
+
+test('cathedral coverage includes every tagged, named, selected and cited reference',()=>{
+  const {rows,sets,review}=readKosice();
+  const expected=new Set(rows.filter(r=>r.tags.includes('cathedral')||
+    /Dóm(?:u)? sv|cathedral|Elisabeth|Elizabeth|Alžbet[yē]|székesegyház|dóm\b/iu.test(r.title)).map(r=>r.id));
+  for(const s of sets){
+    if(!s.name.startsWith('Cathedral · ')||s.name==='Cathedral · all reviewed')continue;
+    for(const id of s.ids)expected.add(id);
+  }
+  const inventory=readFileSync(new URL('../docs/landmarks/ke-elisabeth/evidence.md',import.meta.url),'utf8');
+  for(const [,id] of inventory.matchAll(/\[(KE-[A-Z]+-\w+)\]/g))expected.add(id);
+  assert.deepEqual(new Set(review.keys()),expected);
+  const published=kosicePhotos();
+  const seen=published.rows.filter(r=>r.review.note);
+  assert.equal(seen.length,review.size);
+  for(const r of seen){
+    assert.equal(r.review.use,'Thumbnail',r.id);
+    assert.equal(r.review.note,review.get(r.id).note,r.id);
+  }
+  const other=seen.find(r=>r.id==='KE-WM-2960506');
+  assert(!other.tags.includes('cathedral'));
+  assert.equal(other.review.group,'other church');
+});
+
+test('estimated studies use real inventory IDs, independent poses and the same visible cathedral',()=>{
+  const {ids}=readKosice(),all=cathedralViews(),unfitted=all.filter(v=>!v.points);
+  assert.equal(new Set(all.map(v=>v.id)).size,all.length);
+  assert.deepEqual(all.filter(v=>v.points),views);
+  for(const id of ['KE-WM-41185467','KE-WM-130153898','KE-WM-81303443','KE-FM-335215','KE-FM-335230','KE-WM-11314964'])
+    assert(unfitted.some(v=>v.id===id),id);
+  const {group,parts,dispose}=compose({materials:false});
+  group.updateMatrixWorld(true);
+  try{
+    for(const v of unfitted){
+      const {id,site,pose}=v;
+      const {camera,kind,checks,grid}=cameraRecord(v,v,'Estimated');
+      assert.equal(kind,'Estimated');
+      assert.equal(checks,undefined);
+      assert.equal(grid.frame,'ke-square');
+      assert.equal(v.photo,ids.get(id).imageUrl);
+      assert.equal(pose.length,8);
+      assert(pose.every((n,i)=>Number.isFinite(n)&&clamp(n,i,site)===n));
+      const p=new Vector3(...camera.eye);
+      const ray=new Raycaster(p,new Vector3(...camera.target).sub(p).normalize());
+      const [hit]=ray.intersectObject(group,true);
+      assert.equal(hit?.object.parent,parts['St Elisabeth'],id);
+      assert(hit.distance>1,id);
+    }
+    const crypt=unfitted.find(v=>v.id==='KE-WM-81303443');
+    assert(crypt.pose[1]<0);
+    assert(clamp(crypt.pose[1],1)>0,'preserve village limits');
+    for(const direction of [-1,1]){
+      const [hit]=new Raycaster(new Vector3(...crypt.pose),new Vector3(0,direction,0)).intersectObject(group,true);
+      assert.equal(hit?.object.parent,parts['St Elisabeth'],'crypt clear of the street slab');
+    }
+  }finally{dispose()}
+});
+
+test('the nave keeps a clear central passage from the gallery to the altar steps',()=>{
+  const {group,parts,dispose}=compose({materials:false});
+  group.updateMatrixWorld(true);
+  try{
+    const church=parts['St Elisabeth'];
+    const along=new Vector3(1,0,0),down=new Vector3(0,-1,0);
+    for(const z of [-10.1,-9.5,-8.9]){
+      for(const y of [.22,1,1.65,2.05]){
+        const hits=new Raycaster(new Vector3(25.6,y,z),along,0,29.9).intersectObject(church);
+        assert.equal(hits.length,0,'Obstacle along the nave at height '+y+' and z '+z);
+      }
+    }
+    for(const x of [26,31,36,41,46,51,55]){
+      const [floor]=new Raycaster(new Vector3(x,1.65,-9.5),down).intersectObject(church);
+      assert(Math.abs(floor.point.y-.055)<.01,'Floor at station '+x);
+    }
+  }finally{dispose()}
+});
+
+test('the cathedral review records both judgments for each camera and renderer',()=>{
+  const report=readFileSync(new URL('../docs/landmarks/ke-elisabeth/review-2026.md',import.meta.url),'utf8');
+  const views=[...Object.keys(shots),...cathedralViews().map(v=>v.id)];
+  const expected=views.flatMap(id=>['Cycles','WebGL'].map(output=>id+' '+output)).sort();
+  const verdicts=['Pass','Partial','Fail','Unverified'];
+  const rounds=report.split(/^## Phase \d+ · /m).slice(1);
+  assert(rounds.length>0);
+  for(const round of rounds){
+    const results=[];
+    for(const line of round.split('\n')){
+      const [,id,output,realism,detail,resemblance,issue]=line.split('|').map(s=>s.trim());
+      if(!['WebGL','Cycles'].includes(output))continue;
+      assert(verdicts.includes(realism)&&verdicts.includes(resemblance)&&detail&&issue,id);
+      results.push(id+' '+output);
+    }
+    assert.deepEqual(results.sort(),expected);
+  }
 });

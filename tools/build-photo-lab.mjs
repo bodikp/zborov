@@ -1,5 +1,5 @@
 // Standalone review copy. Only the selected source photograph needs a network.
-import {registerCathedral} from '../kosice/register.mjs';
+import {cathedralViews} from '../kosice/register.mjs';
 import {build} from 'esbuild';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
@@ -7,7 +7,7 @@ import {neighbourhood,registerLandmarks} from './landmark-register.mjs';
 import {cameraRecord} from '../apps/asset-lab/landmark-view.js';
 
 process.chdir(fileURLToPath(new URL('..',import.meta.url)));
-const records=registerLandmarks(),cathedral=registerCathedral();
+const records=registerLandmarks(),cathedral=cathedralViews();
 const media={};
 for(const file of ['lighting/manor.png','lighting/sophia.png','lighting/margaret.png','lighting/chapel.png','scenes/kloofendal-sky.webp']){
   const data=await readFile('assets/'+file);

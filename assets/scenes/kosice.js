@@ -26,7 +26,7 @@ const stone=0xd2bfa3,roof=0x804733,iron=0x373836;
 function chapel(b){
   const rot=-.36,pt=wall(59.4,32.17,rot),f=elevation(b,pt);
   f.box('skim',0xeee7d5,0,5.2,0,15.05,10.4,8.31);
-  hip(f,'glazedScale',0xe4debf,0,0,15.33,8.72,10.42,6.56,15.2);
+  hip(f,'diamondSlate',0xffffff,0,0,15.33,8.72,10.42,6.56,15.2);
   for(const s of [-1,1]){
     for(let i=-1;i<=1;i++){
       const g=elevation(b,(x,y,d)=>pt(i*4.54+x,y,s*(4.18+d)));
@@ -39,14 +39,43 @@ function chapel(b){
     g.quad('skim',0xe1d8bf,[-4.16,10.36,.01],[4.16,10.36,.01],top,top);
     g.arch('joinery',0x39291d,0,.07,.12,2.09,4.36,1.55,.23,stone);
     g.ring('bandStone',0x776857,0,8,.14,1.03,.19,18);
+    if(s===-1){
+      // West window and the projecting porch in front of the gable.
+      g.ring('glass',0x282d32,0,8,.174,.47,.94,24);
+      for(let i=0;i<6;i++){
+        const a=i*Math.PI/3;
+        g.ring('bandStone',stone,.51*Math.cos(a),8+.51*Math.sin(a),.202,.25,.071,12);
+      }
+      for(const t of [-1,1]){
+        g.box('dressedCourse',0xae9d89,t*3.38,3.1,.995,.88,6.18,2.17);
+        g.box('bandStone',stone,t*3.38,6.1,1.01,1.06,.29,2.32);
+        g.arch('dressedCourse',0xa79b87,2.08*t,1.33,.089,.863,3.41,.89,.124,stone);
+        for(let i=0;i<16;i++){
+          const p=v=>[t*3.03*(2*Math.cos(v*Math.PI/3)-1),6.17+5.76*Math.sin(v*Math.PI/3)/.866];
+          const a=p(i/16),c=p((i+1)/16);
+          g.quad('dressedCourse',0x9a8b7b,[...a,.011],[...c,.011],[...c,2.04],[...a,2.04]);
+          g.quad('dressedCourse',stone,[...a,2.04],[...c,2.04],[c[0],13.86,2.04],[a[0],13.86,2.04]);
+          g.strip('bandStone',0xb8a188,a,c,2.081,.28);
+        }
+        g.box('bandStone',stone,t*2.13,11.95,1.02,.37,4.16,2.21);
+      }
+      g.box('dressedCourse',stone,0,15.91,1.07,3.27,4.27,2.06);
+      for(const y of [13.91,17.83])g.box('bandStone',stone,0,y,1.09,3.61,.17,2.42);
+      for(const t of [-1,1])g.arch('glass',iron,t*.52,14.67,2.11,.71,2.71,.93,.131,stone);
+      hip(g,'diamondSlate',0xffffff,0,1.06,3.67,2.61,17.92,2.72,.13);
+    }
     for(let i=-1;i<=1;i++)g.arch('glass',iron,i*.57,11.2,.12,.36,1.45,.39,.06,stone);
     for(const k of [-1,1])g.box('bandStone',stone,3.65*k,4.3,.31,.56,8.6,.61);
   }
-  f.box('bandStone',stone,-6.4,16,0,2.56,4.94,2.69);
-  for(const s of [-1,1])f.pane('glass',iron,-6.4,16.6,s*1.36,.76,1.75);
-  hip(f,'glazedScale',0xeed885,-6.4,0,3.2,3.18,18.5,2.27,2.63);
-  f.box('metal',iron,-6.4,21.1,0,.09,1.53,.09);
-  f.box('metal',iron,-6.4,21.44,0,.88,.085,.1);
+  for(const side of [-1,1])for(let j=0;j<4;j++){
+    const u=-6.8+j*4.54;
+    for(const [y,w] of [[1,1.32],[4,.97],[7.2,.68]]){
+      f.box('dressedCourse',stone,u,y,side*4.49,.63,3.1,w);
+      f.box('bandStone',stone,u,y+1.49,side*4.49,.78,.18,w+.22);
+    }
+  }
+  f.box('metal',iron,-8.6,20.88,0,.09,1.53,.09);
+  f.box('metal',iron,-8.6,21.22,0,.88,.085,.1);
 }
 function urbanTower(b){
   const pt=wall(39.65,-51.23,-.35),f=elevation(b,pt);
@@ -69,7 +98,25 @@ function urbanTower(b){
 
 function landscape(b){
   const d=elevation(b);
-  d.box('graniteSetts',0xb5a999,44,-.76,-9,200,1.52,200);
+  // Keep the paving slab above the crypt crown. Its top stays at y = 0.
+  d.box('graniteSetts',0xb5a999,44,-.14,-9,200,.28,200);
+  // Extend the street paving around the exposed corners of Alžbetina.
+  for(const h of houses.filter(h=>['ke-30','ke-32'].includes(h.id))){
+    const [[x,z],[X,Z]]=h.line,a=Math.atan2(Z-z,X-x),s=h.returnWall;
+    const point=wall(s>0?X:x,s>0?Z:z,a);
+    const f=elevation(b,(u,y,d)=>point(s*d,y,-u));
+    f.box('paving',0xb8ab96,h.depth/2,.013,1,h.depth,.035,2.14);
+    f.box('bandStone',0x80736b,h.depth/2,.038,2.14,h.depth,.028,.17);
+    for(const u of [5.25,13.77,20.66]){
+      f.box('skim',0xe6cfac,u,1.83,.285,2.79,3.65,.39);
+      f.box('joinery',0x5e4033,u,1.59,.502,2.52,3.18,.19);
+      for(const t of [-1,1]){
+        f.pane('glass',0x33444a,u+t*.574,1.69,.602,1.039,2.62);
+        f.box('joinery',0x4b3832,u+t*.567,.63,.621,1.16,.147,.13);
+      }
+      f.box('joinery',s>0?0x7f3024:0x464637,u,3.48,.48,2.72,.43,.32);
+    }
+  }
   // Continuous borders along the two building lines, preserving the crossings.
   for(const a of houses.filter(h=>!h.id.startsWith('ke-M'))){
     const [[x,z],[X,Z]]=a.line,w=Math.hypot(X-x,Z-z);
@@ -139,4 +186,17 @@ export function compose({materials=true}={}){
     library?.dispose();
     group.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
   }};
+}
+
+// Local, range-limited fill in the enclosed rooms. Shares the same
+// origins for the orbit scene and the photographic comparisons.
+export function cathedralLights(){
+  return [[41.88,5.78,-9.5,0xffddb1,47,12],[42,12,-6.1,0xe6f1ff,72,14],
+    [52.3,8.4,-9.5,0xffdfab,42,10],[61,8,-9.5,0xffebc3,71,10],
+    [49,-2.4,-19,0xffd3a5,9,5],[18,37.5,-22,0xc7e2ff,12,5]]
+    .map(([x,y,z,tint,power,range])=>{
+      const lamp=new T.PointLight(tint,power,range);
+      lamp.position.set(x,y,z);
+      return lamp;
+    });
 }

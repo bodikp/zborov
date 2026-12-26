@@ -12,9 +12,9 @@ let selection=shots;
 if(registered){
   request.shift();
   process.env.SQUARE_REGISTERED='1';
-  const {registerCathedral}=await import('../kosice/register.mjs');
+  const {cathedralViews}=await import('../kosice/register.mjs');
   const {cameraRecord}=await import('../apps/asset-lab/landmark-view.js');
-  selection=Object.fromEntries(registerCathedral().map(v=>[v.id,cameraRecord(v,v,'Fitted').camera]));
+  selection=Object.fromEntries(cathedralViews().map(v=>[v.id,cameraRecord(v,v,v.points?'Fitted':'Estimated').camera]));
 }
 const out=process.env.SURVEY_OUTPUT=registered?'exports/square-registered':request.length?'exports/square-draft':'exports/square';
 process.env.WIDTH??=registered?'480':request.length?'560':'1280';

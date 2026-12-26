@@ -21,14 +21,28 @@ def light_nave(scene, *args):
         use_view(scene.camera, spec, spec['aspect'])
     if bpy.data.objects.get('Clerestory 0'):
         return
-    for i,x in enumerate([20,27,34,41,48,55,62,69]):
+    # The coloured panes have an opaque exterior. Supply approximate
+    # inward radiance and local fill without opening the roof to the sky.
+    glass = bpy.data.materials.get('leadedLight')
+    if glass:
+        tree = glass.node_tree
+        bs = tree.nodes.get('Principled BSDF')
+        tree.links.new(bs.inputs['Base Color'].links[0].from_socket, bs.inputs.get('Emission Color') or bs.inputs['Emission'])
+        bs.inputs['Emission Strength'].default_value = 1.1
+    daylight, warm = (.91, .96, 1.), (1., .74, .47)
+    lights = [(x, 9.5 + (-1 if i % 2 else 1)*3.8, 12.7, 1120, daylight, 2.2)
+              for i, x in enumerate([21, 28, 34, 42, 48, 55, 62, 69])]
+    lights += [(x, 9.5, 6.9, 335, warm, 1.25) for x in [41.88, 52.3, 61.5]]
+    lights += [(49, 19, -2.31, 198, warm, .8), (18, 22, 37.5, 400, daylight, .82),
+               (22, 23.8, 37.2, 340, warm, .72), (20, 9.5, 4, 245, warm, .94)]
+    for i, (x, depth, height, energy, tint, radius) in enumerate(lights):
         lamp = bpy.data.lights.new('Reflected daylight', 'POINT')
-        lamp.energy = 1480
-        lamp.color = (1.0,.88,.71)
-        lamp.shadow_soft_size = 2.4
+        lamp.energy = energy
+        lamp.color = tint
+        lamp.shadow_soft_size = radius
         obj = bpy.data.objects.new('Clerestory '+str(i), lamp)
         scene.collection.objects.link(obj)
-        obj.location = (x, 9.5 + (-1 if i % 2 else 1)*2, 11.2)
+        obj.location = (x, depth, height)
     scene.render.image_settings.quality = 94
 
 bpy.app.handlers.render_init.append(light_nave)

@@ -2,6 +2,10 @@
 
 [Shared procedure](../../docs/world-building.md) · [Photo coverage](../README.md) · [Around 1910](../periods/1910.md) · [2026](../periods/2026.md) · [Cathedral](../../docs/landmarks/ke-elisabeth/evidence.md) · [Survey measurements](../../docs/ground-surveys.md)
 
+[Cathedral review](cathedral-review.tsv) · [Search observations in the Lab](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=kosice&set=Cathedral+%C2%B7+all+reviewed) · [Model comparisons](../../docs/landmarks/ke-elisabeth/versions/2026.md#review)
+
+The 676 candidates combine cathedral tags, matching titles, selected sets and landmark citations. They include 433 modern records, 212 historical subjects, 22 publication-only records and nine unresolved dates. Each row records the ID, catalogue date, subject, pixel dimensions of the available image and a visual observation. The dimensions describe the input file. Reviewers used labelled contact sheets with selected enlargements. A panorama poster covers only its displayed direction. Keep each printed copy and scan in the ledger, even where several represent one exposure. Correct identification tags without deleting the evidence. KE-WM-2960506 stays in the review as a different church.
+
 The [first Lab model](../square.md) covers the 200 m cathedral block. Start on the Hlavná spine from the cathedral to the theatre. Alžbetina and Mlynská give cross-street checks. This is a research area inside Staré Mesto. The photograph collection also contains views from outside it.
 
 ## Local questions across periods
