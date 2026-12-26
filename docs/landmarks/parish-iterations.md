@@ -1,6 +1,6 @@
 # St Margaret and St Anne · Five more rounds in the 2000+ study
 
-[Church brief](margaret/versions/2026.md) · [Chapel brief](chapel/versions/2026.md) · [Previous review](parish-judgment.md) · [Judge prompt v1](modelling.md#judge-prompt-v1) · [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-155)
+[Church brief](margaret/versions/2026.md) · [Chapel brief](chapel/versions/2026.md) · [Previous review](parish-judgment.md) · [Next ten rounds](parish-rounds-6-15.md) · [Judge prompt v1](modelling.md#judge-prompt-v1) · [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-155)
 
 **The live [chandelier](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-154) moved from Fail to Partial for photographic realism.** Its curved arms now reflect the room. The repeating collars still give it away. The [tower in M03](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#M03) in WebGL and the chandelier in Cycles remain Partial. No image passed. The chapel’s new lantern and capitals are closer in shape, but its walls and glazing still look artificial.
 

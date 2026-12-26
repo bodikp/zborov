@@ -53,8 +53,12 @@ function record(group,index,role){
     const {material:m,geometry:g}=mesh,key=mesh.name.split(' · ').pop();
     applyLandmarkFinish(library,mesh,index);
     const {position,color,uv,normal}=g.attributes;
+    // The offline scene contains one building per role. Pass its measured
+    // weathering locations and the exterior mask along with the metric maps.
+    const marks=g.userData.plaster?.ranges.flatMap(r=>r.coat.marks??[]);
+    const exposed=marks?.length?Array.from({length:position.count},(_,j)=>g.attributes.sillRange.getW(j)>0?1:0):undefined;
     const rgb=m.color.toArray();
-    meshes.push({key,role,position:[...position.array],normals:g.userData.strips?[...normal.array]:undefined,triangles:[...g.index.array],
+    meshes.push({key,role,marks,exposed,position:[...position.array],normals:g.userData.strips?[...normal.array]:undefined,triangles:[...g.index.array],
       tint:[...color.array].map((n,i)=>n*rgb[i%3]),uv:[...uv.array],
       rough:m.roughness,metal:m.metalness,opacity:m.opacity,bump:m.normalScale.x,
       map:image(m.map),normal:image(m.normalMap),orm:image(m.roughnessMap)});

@@ -66,6 +66,60 @@ def shader(part):
         link(color, blend.inputs[1])
         link(tex('map'), blend.inputs[2])
         color = blend.outputs[0]
+    if part.get('marks'):
+        # A local deposit follows the mapped wall in every view. Use the
+        # actual exterior flags so this cannot migrate to the nave wall.
+        mask = node('ShaderNodeAttribute')
+        mask.attribute_name = 'Exposed'
+        position = node('ShaderNodeNewGeometry').outputs['Position']
+
+        def math_node(op, a, b):
+            n = node('ShaderNodeMath')
+            n.operation = op
+            for socket, value in zip(n.inputs, (a, b)):
+                if isinstance(value, (int, float)):
+                    socket.default_value = value
+                else:
+                    link(value, socket)
+            return n.outputs[0]
+
+        fleck = node('ShaderNodeTexNoise')
+        fleck.inputs['Scale'].default_value = 4.8
+        fleck.inputs['Detail'].default_value = 5
+        fleck.inputs['Roughness'].default_value = .72
+        link(position, fleck.inputs['Vector'])
+        broad = node('ShaderNodeTexNoise')
+        broad.inputs['Scale'].default_value = 1.23
+        broad.inputs['Detail'].default_value = 2.5
+        link(position, broad.inputs['Vector'])
+        noise = math_node('SUBTRACT', math_node('ADD', fleck.outputs['Fac'], broad.outputs['Fac']), .98)
+        deposit = 0
+        for mark in part['marks']:
+            delta = node('ShaderNodeVectorMath')
+            delta.operation = 'SUBTRACT'
+            delta.inputs[1].default_value = world(mark['point'])
+            link(position, delta.inputs[0])
+            scale = node('ShaderNodeVectorMath')
+            scale.operation = 'DIVIDE'
+            scale.inputs[1].default_value = (mark['radius'], mark['radius'], mark['height'])
+            link(delta.outputs[0], scale.inputs[0])
+            length = node('ShaderNodeVectorMath')
+            length.operation = 'LENGTH'
+            link(scale.outputs[0], length.inputs[0])
+            edge = math_node('SUBTRACT', 1, length.outputs['Value'])
+            weight = math_node('MULTIPLY', math_node('MAXIMUM', edge, 0), mark['amount'])
+            deposit = math_node('MAXIMUM', deposit, weight)
+        # Constrain the modulation before mixing, including where the two
+        # observed deposits meet. A negative multiplier can invert the lime.
+        flecks = math_node('ADD', .48, math_node('MULTIPLY', 1.6, noise))
+        strength = math_node('MAXIMUM', .08, math_node('MINIMUM', flecks, 1))
+        amount = math_node('MINIMUM', .92, math_node('MULTIPLY', deposit, strength))
+        mix = node('ShaderNodeMixRGB')
+        mix.blend_type = 'MULTIPLY'
+        mix.inputs[2].default_value = (.51, .49, .45, 1)
+        link(math_node('MULTIPLY', amount, mask.outputs['Fac']), mix.inputs[0])
+        link(color, mix.inputs[1])
+        color = mix.outputs[0]
     if key == 'marble':
         # Match the live floor joint spacing in world metres.
         uv = node('ShaderNodeVectorRotate')
@@ -116,9 +170,29 @@ def shader(part):
     elif key == 'glass' and part.get('opacity', 1) < 1:
         # Thin glass over the actual outer door, with no fictitious solid volume.
         mix = node('ShaderNodeMixShader')
-        mix.inputs[0].default_value = part['opacity']
-        link(node('ShaderNodeBsdfTransparent').outputs[0], mix.inputs[1])
-        link(bs.outputs[0], mix.inputs[2])
+        # Uncoated sheet, two interfaces. Sum the internal reflections
+        # as 2F/(1+F) and transmit straight through the thin pane.
+        fresnel = node('ShaderNodeFresnel')
+        fresnel.inputs['IOR'].default_value = 1.51
+        denom = node('ShaderNodeMath')
+        denom.operation = 'ADD'
+        denom.inputs[0].default_value = 1
+        link(fresnel.outputs[0], denom.inputs[1])
+        factor = node('ShaderNodeMath')
+        factor.operation = 'MULTIPLY'
+        factor.inputs[1].default_value = 2
+        link(fresnel.outputs[0], factor.inputs[0])
+        reflect = node('ShaderNodeMath')
+        reflect.operation = 'DIVIDE'
+        link(factor.outputs[0], reflect.inputs[0])
+        link(denom.outputs[0], reflect.inputs[1])
+        link(reflect.outputs[0], mix.inputs[0])
+        through = node('ShaderNodeBsdfTransparent')
+        through.inputs[0].default_value = (.942, .961, .953, 1)
+        mirror = node('ShaderNodeBsdfAnisotropic')
+        mirror.inputs['Roughness'].default_value = part['rough']
+        link(through.outputs[0], mix.inputs[1])
+        link(mirror.outputs[0], mix.inputs[2])
         link(mix.outputs[0], tree.nodes.get('Material Output').inputs['Surface'])
     return mat
 
@@ -142,6 +216,9 @@ for part in job['meshes']:
     mesh.color_attributes.new(name='Tint', type='FLOAT_COLOR', domain='POINT').data.foreach_set('color', rgba.ravel())
     uv = np.array(part['uv'], dtype='f').reshape(-1, 2)
     mesh.uv_layers.new().data.foreach_set('uv', uv[ids].ravel())
+    if 'exposed' in part:
+        outside = mesh.attributes.new(name='Exposed', type='FLOAT', domain='POINT')
+        outside.data.foreach_set('value', np.asarray(part['exposed'], dtype='f'))
     mesh.materials.append(shader(part))
     obj = add(key, mesh)
     movable.append((obj, part['role']))

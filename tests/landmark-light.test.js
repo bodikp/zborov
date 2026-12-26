@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import * as T from 'three';
 import {createCanvas,loadImage} from '@napi-rs/canvas';
 import {landmarks,landmarkIds,frames} from '../packages/world/heritage.js';
+import {at,angle,k} from '../packages/world/atlas.js';
 import {closedDoors} from '../packages/world/landmarkFinish.js';
 import {charts,resolution} from '../assets/lighting/panels.js';
 import register from '../assets/lighting/register.js';
@@ -44,6 +45,7 @@ test('parish doors transmit light and the swept carving and brass have finite su
     const pane=door.children.find(o=>o.name.endsWith(' · glass'));
     assert.ok(pane.material.transparent && !pane.material.depthWrite);
     assert.ok(pane.material.opacity>0 && pane.material.opacity<1);
+    assert.equal(pane.material.userData.clearPane,i===2);
   }
   const strips=new Set();
   groups[2].traverse(m=>{
@@ -54,6 +56,15 @@ test('parish doors transmit light and the swept carving and brass have finite su
     strips.add(m.name.split(' · ').pop());
   });
   assert.ok(strips.has('gilt')&&strips.has('plain'));
+});
+
+test('the closed chapel door clears the marble threshold at its first board seam',()=>{
+  const [u,v,h,a]=frames[3],[x,z]=at(u,v);
+  const front=new T.Vector3(0,0,1).applyAxisAngle(new T.Vector3(0,1,0),angle+a);
+  const eye=new T.Vector3(x,h+.16,z).addScaledVector(front,5/Math.sqrt(k));
+  const ray=new T.Raycaster(eye,front.clone().negate());
+  const [hit]=ray.intersectObject(closedDoors(frames[3],3));
+  assert.ok(hit&&5-hit.distance*Math.sqrt(k)>3.55*Math.cos(Math.PI/8));
 });
 
 test('St Sophia separates trim, paving and gallery without splitting a daylight chart',()=>{

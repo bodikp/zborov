@@ -118,7 +118,9 @@ export function finishes(cpu=false,redraw=()=>{}){
       if(key==='oak')library.apply(mesh,'joinery');
       if(key==='glass'||key==='gilt'){
         if(key==='glass')m.onBeforeCompile=()=>{};
-        m.envMapIntensity=key==='glass'?.92:.59;
+        // Alpha blending scales the reflected light with the pane.
+        // Recover the two interfaces on the clear vestibule panes.
+        m.envMapIntensity=key==='glass'?(m.userData.clearPane?1.52/m.opacity:.92):.59;
         reflective.push(m);
       }
     }

@@ -85,6 +85,14 @@ export function painter(maps,group,bodies,tag){
   if(batch.P.length/3!==start+n*4)throw Error('Collapsed '+m+' strip')
   ;(batch.strips??=[]).push([start,n])
  }
+ // A swept section has a second set of shared normals around its
+ // circumference. Keep each strip's own light chart and both end rims.
+ function sweep(m,c,n,sides,point,closed=true){
+  const start=(g.get(m)?.P.length??0)/3
+  for(let j=0;j<sides;j++)strip(m,c,n,(i,s)=>point(i,closed?(j+s)%sides:j+s))
+  const batch=g.get(m)
+  ;(batch.sweeps??=[]).push([start,n,sides,closed])
+ }
  // Outside side indices in the rotated block frame are +Z, +X, -Z, -X.
  function block(m,c,x,y,z,w,h,d,a=0,solid=false,shade=.82,exterior=[]){
    const u=cos(a)*w*.5,v=sin(a)*w*.5,f=sin(a)*d*.5,l=cos(a)*d*.5
@@ -131,11 +139,20 @@ export function painter(maps,group,bodies,tag){
    if(b.strips){
     geo.userData.strips=b.strips
     const normal=geo.attributes.normal
+    const join=(a,d)=>{
+     p.fromBufferAttribute(normal,a).add(q.fromBufferAttribute(normal,d)).normalize()
+     for(const j of [a,d])normal.setXYZ(j,p.x,p.y,p.z)
+    }
     for(const [start,n] of b.strips)for(let i=1;i<n;i++){
      const v=start+i*4
-     for(const [a,d] of [[v-3,v],[v-2,v+3]]){
-      p.fromBufferAttribute(normal,a).add(q.fromBufferAttribute(normal,d)).normalize()
-      for(const j of [a,d])normal.setXYZ(j,p.x,p.y,p.z)
+     join(v-3,v)
+     join(v-2,v+3)
+    }
+    for(const [start,n,sides,closed] of b.sweeps??[])for(let j=0;j<(closed?sides:sides-1);j++){
+     for(let i=0;i<n;i++){
+      const v=start+4*(j*n+i),w=start+4*(((j+1)%sides)*n+i)
+      join(v+3,w)
+      join(v+2,w+1)
      }
     }
    }
@@ -218,5 +235,5 @@ export function painter(maps,group,bodies,tag){
   const ring=points.map(([u,v])=>{const [x,,z]=xyz(u,0,v);return [x,z]})
   bodies.push({ring,y:y0+y,y2:y0+y2})
  }
- return {skin:fn=>skin=fn,coat:value=>coat=value,sill,reserve,frame,world,xyz,rect,quad,face,strip,block,roof,turned,round,finish,prism,trace,zone:n=>zone=n}
+ return {skin:fn=>skin=fn,coat:value=>coat=value,sill,reserve,frame,world,xyz,rect,quad,face,strip,sweep,block,roof,turned,round,finish,prism,trace,zone:n=>zone=n}
 }

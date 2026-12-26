@@ -101,10 +101,10 @@ export function finishLibrary(cpu=false){
     if(!cache.has(key))cache.set(key,finishMaps(name,cpu?128:['clay','pressed','court','courses'].includes(name)?512:256,options));
     return cache.get(key);
   }
-  function apply(mesh,name,options={}){
+  function apply(mesh,name,options={},handApplied=false){
     const m=mesh.material,{bump,gain,ao,roughness,metalness}=parameters(name,options);
     Object.assign(m,get(name,options));
-    if(name==='limewash'||name==='skim')mineralWall(mesh);
+    if(name==='limewash'||name==='skim')mineralWall(mesh,handApplied);
     else if(!mesh.geometry.userData.metric)metricUV(mesh.geometry);
     if(name==='upright'&&!mesh.geometry.userData.upright){
       const {uv}=mesh.geometry.attributes;
@@ -131,11 +131,14 @@ export function finishLibrary(cpu=false){
 export function applyLandmarkFinish(library,mesh,i,year=2026){
   const key=mesh.name.split(' · ').pop(),m=mesh.material,church=i===1;
   if(key==='wall'||key==='worn'){
-    const recipe=church?'limewash':'skim';
+    const fineLime=year===2026&&(i===2||i===3);
+    const recipe=church||fineLime?'limewash':'skim';
     const options=year===1955
       ?{wear:key==='worn'?.62:.32,contrast:.36,bump:.32,ao:.2,seed:55}
+      :fineLime?{seed:i===2?245:137,wear:i===2?.3:.135,contrast:i===2?.16:.167,
+        roughnessFloor:.68,bump:i===2?.34:.29,ao:.21}
       :{contrast:church?.18:.26,bump:church?.16:.23,ao:.12};
-    library.apply(mesh,recipe,options);
+    library.apply(mesh,recipe,options,fineLime);
     if(i===0&&year===2026)m.color.multiply(new Color(.94,.98,1.06));
     if(church&&year===2026)m.color.multiply(new Color(.985,1.025,1.113));
     return recipe;
@@ -148,6 +151,8 @@ export function applyLandmarkFinish(library,mesh,i,year=2026){
   const recipe={tile:'clay',metal:'standing',
     stone:'ashlar',wood:'joinery',oak:'joinery',marble:i===0?'flags':null}[key];
   const options=key==='tile'?{roughness:.81}:
+    key==='metal'&&i>=2&&year===2026?{roughness:.95,roughnessFloor:.66,metalness:.24,wear:.36,
+      contrast:i===3?.26:.84,bump:i===3?.06:.44}:
     key==='metal'&&i>=2?{roughness:.98,roughnessFloor:.66,metalness:.24,wear:.36}:{};
   if(recipe)library.apply(mesh,recipe,options);
   if(key==='marble'&&i===0)m.color.multiply(new Color(.80,.93,1.16));

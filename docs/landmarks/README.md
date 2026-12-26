@@ -28,7 +28,7 @@ Read the period’s **Parity brief** before modelling or judging it. Give the re
 
 ## Period coverage
 
-These placements and studies refer to Zborov. The columns identify model slots. St Margaret and St Anne use the modern slot for a **2000+** reconstruction. Their [baseline review](parish-judgment.md) and [five subsequent rounds](parish-iterations.md) identify the observations used for each part and the independent verdicts.
+These placements and studies refer to Zborov. The columns identify model slots. St Margaret and St Anne use the modern slot for a **2000+** reconstruction. Their [baseline review](parish-judgment.md), [rounds 1–5](parish-iterations.md) and [rounds 6–15](parish-rounds-6-15.md) identify the observations used for each part and the independent verdicts.
 
 The mid-century village is **1955**. A missing model can mean that the structure was absent, that research remains open, or that a separate exterior still needs building. Keep these cases distinct.
 

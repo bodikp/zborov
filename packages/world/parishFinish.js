@@ -37,7 +37,9 @@ function surround(P,a,y,bottom,r,profile,point=0,fill=true){
  arch(f,y,profile,point)
  for(const s of [-1,1])for(let i=1;i<profile.length;i++){
   const [u,z]=profile[i-1],[v,t,c,m='wall']=profile[i]
-  Q(m,c,[s*u,bottom,z],[s*v,bottom,t],[s*v,y,t],[s*u,y,z])
+  const a=[s*u,bottom,z],b=[s*v,bottom,t],d=[s*v,y,t],e=[s*u,y,z]
+  if(s<0)Q(m,c,b,a,e,d)
+  else Q(m,c,a,b,d,e)
  }
  return f
 }
@@ -106,13 +108,13 @@ function towerFace(P,a){
    arch(f,base+.58,[[.001,4.11],[.116,4.11,0x868889,'plain'],[.14,4.11,0xd7d8db,'plain']],0,-2,2)
   }
   // Leave a dark pocket over the inclined blades.
-  const pitch=large?.118:.091,d=depth+.177
+  const pitch=large?.118:.091,d=depth+.137
   for(let h=base+.029;h<spring+(large?.262:.02);h+=pitch){
    const k=Math.max(0,(h+pitch*.81-spring)/r)
    const x=r*(sqrt(Math.max(0,1.31**2-k*k))-.31)
    const back=d-.082
-   Q('plain',large?0xb9b8b7:0x7c7974,[-x,h,d],[x,h,d],[x,h+pitch*.79,back],[-x,h+pitch*.79,back],.89)
-   Q('plain',large?0xd8d7d6:0xa2a3a4,[-x,h-.023,d],[x,h-.023,d],[x,h,d],[-x,h,d])
+   Q('plain',large?0x92908d:0x5b5851,[-x,h,d],[x,h,d],[x,h+pitch*.79,back],[-x,h+pitch*.79,back],.89)
+   Q('plain',large?0xa4a09a:0x76736a,[-x,h-.014,d],[x,h-.014,d],[x,h,d],[-x,h,d])
   }
  }
  if(!a)for(const y of [9.23,13.93])lancet(y,false)
@@ -227,11 +229,33 @@ function shoulders(P){
  }
 }
 function tower(P){
+ const B=P.block,D=P.round
  parishBays(P)
  shoulders(P)
- P.roof('metal',0x647274,0,9.72,-13.73,14.14,20.55,5.48,.03,16)
- const B=P.block,D=P.round
- B('wall',0xfdf7e9,0,10.806,0,8.488,.028,8.488)
+ // M01 and M03 constrain the pitch. Keep the plan fixed to the
+ // surveyed perimeter, including the short hip at the tower.
+ P.roof('metal',0x647274,0,9.72,-13.73,14.14,20.55,6.01,.03,16.68)
+ // M03 shows plaster rising right up to the flashing on this side.
+ // Continue the side pitch across the corner of the hip, within the
+ // original eave. On the opposite side M02 still shows the short hip.
+ const outer=-7.07,inner=-4.206,z=-3.455
+ const pitch=x=>9.72+(x-outer)*6.01/7.055
+ const edge=x=>[x,pitch(x),z]
+ // The face of the gable passes the horizontal fascia below the hip.
+ // The vertical drip edge of the flashing overlaps the lime by 9 mm.
+ const wall=(x,t)=>[x,t?pitch(x)-.095:-.29,z+.006]
+ const lip=(x,dy=0)=>[x,pitch(x)+dy,z+.015]
+ const back=[inner,pitch(inner),z-(inner-outer)*1.935/7.055]
+ P.face('metal',0x647274,edge(outer),edge(inner),back,back)
+ P.face('metal',lead,lip(outer,-.132),lip(inner,-.132),lip(inner),lip(outer))
+ P.face('facade',ivory,wall(-6.926,0),wall(inner,0),wall(inner,1),wall(-6.926,1))
+ P.face('wall',ivory,[-6.926,-.29,-4.275],wall(-6.926,0),wall(-6.926,1),[-6.926,9.74,-4.275])
+ for(const s of [-1,1]){
+  B('wall',ivory,s*6.541,9.494,-13.861,.249,.217,19.27)
+  B('wall',stone,s*6.657,9.56,-13.861,.18,.108,19.27)
+  B('metal',lead,s*6.995,9.651,-13.73,.142,.165,20.55)
+ }
+ B('wall',0xfdf7e9,0,10.806,0,8.462,.028,8.462)
  B('plain',shade,0,18.42,0,7.29,15.18,7.29)
  for(let j=0;j<4;j++){
   const a=j*half,{B,Q}=P.turned(0,0,a)
@@ -275,12 +299,18 @@ function tower(P){
   const {B,Q}=P.turned(4.58*s,4.58,s*quarter)
   for(const [lo,hi,d] of [[-.49,6.38,1.356],[6.38,12.59,1.038]]){
    B('wall',0xe8dfcd,0,(lo+hi)/2,d-1.29,1.34,hi-lo,2.58)
-   for(let h=Math.max(0,lo)+.68;h<hi;h+=.627)B('wall',0xa19583,0,h,d,1.33,.015,.019)
+   for(let h=Math.max(0,lo)+.68;h<hi;h+=.627)B('wall',0xb9ac97,0,h,d,1.33,.009,.012)
    B('wall',stone,0,hi-.07,d-.091,1.46,.133,.33)
    const rise=hi>10?1.79:.419,back=hi>10?-1.329:.658
    B('metal',0xbfc6ce,0,hi-.021,d+.151,1.52,.066,.037)
    Q('metal',0xdce3e9,[-.76,hi,d+.161],[.76,hi,d+.161],[.76,hi+rise,back],[-.76,hi+rise,back])
-   for(const t of [-1,1])Q('wall',lime,[.664*t,hi-.01,d+.133],[.664*t,hi-.01,back],[.664*t,hi+rise,back],[.664*t,hi+.008,d+.133])
+   for(const t of [-1,1]){
+    // Fold the edge down along the rake, then return it over the stone.
+    const p=(x,y,z)=>[t*x,hi+y,z]
+    Q('metal',0x888f90,p(.76,0,d+.161),p(.76,-.065,d+.161),p(.76,rise-.065,back),p(.76,rise,back))
+    Q('metal',lead,p(.76,-.065,d+.161),p(.684,-.055,d+.151),p(.684,rise-.055,back),p(.76,rise-.065,back))
+    Q('wall',lime,p(.664,-.01,d+.133),p(.664,-.01,back),p(.664,rise,back),p(.664,.008,d+.133))
+   }
   }
   B('wall',0xd9c9ab,0,.417,.52,1.443,.908,1.52)
  }
@@ -360,47 +390,79 @@ function courses(P,profile,folds=0,door=false){
    const {Q}=P.turned(0,0,j*quarter)
    for(let k=0;k<folds;k++){
     const u=(2*k/folds-1)*sin(PI/8)
-    const p=(r,y,t)=>[r*u+t,y,r*cos(PI/8)+.012]
-    Q('plain',0x424846,p(r,y,-.013),p(r,y,.013),p(R,Y,.013),p(R,Y,-.013))
+    // Both feet meet the sheet. The crest stays continuous across
+    // the changes of pitch instead of hovering beyond each facet.
+    const p=(r,y,t,lift=0)=>[r*u+t,y+lift,r*cos(PI/8)]
+    for(const s of [-1,1])Q('plain',s>0?0x515957:0x77807a,
+     p(r,y,s*.012),p(R,Y,s*.012),p(R,Y,0,.026),p(r,y,0,.026))
    }
   }
  }
 }
 
+// LM-ANNE-05. The keys taper into the intrados. The one between the
+// two openings has a pecked face, with no identifiable inscription.
+function keyBlock({Q},bottom,top,w,d,tooled=false){
+ const p=(x,t,z)=>[x*w*(.69+.31*t),bottom+t*(top-bottom),z]
+ for(const s of [-1,1]){
+  Q('wall',ochre,p(s,0,3.541),p(s,0,d),p(s,1,d),p(s,1,3.541))
+  const t=(s+1)/2
+  Q('wall',ochre,p(-1,t,3.541),p(1,t,3.541),p(1,t,d),p(-1,t,d))
+ }
+ if(!tooled)Q('wall',ochre,p(-1,0,d),p(1,0,d),p(1,1,d),p(-1,1,d))
+ else{
+  const face=(i,j)=>p(i/4-1,j/10,d+.003*sin(i*11.4+j*3.41)+.004*cos(j*7.9-i*2.2))
+  for(let i=0;i<8;i++)for(let j=0;j<10;j++)
+   Q('plain',ochre,face(i,j),face(i+1,j),face(i+1,j+1),face(i,j+1),.92)
+ }
+}
+
 function fanlight(P,a,y,r){
  const f=P.turned(0,0,a),{B,Q}=f
- arch(f,y,[[.0001,3.529],[r,3.529,shade,'plain']])
+ arch(f,y,[[.0001,3.499],[r,3.499,0x191817,'plain']])
+ arch(f,y,[[.0001,3.526],[r,3.526,0x27231e,'glass']])
  arch(f,y,[[r,3.524],[r+.017,3.608,0x907254],[r+.066,3.654,ochre],
   [r+.123,3.633,0xe4bb83],[r+.156,3.666,ochre],[r+.179,3.644,ochre],[r+.184,3.471,ochre]])
  for(const t of [-quarter,0,quarter])segment(f,0x4d3a32,0,y,r*sin(t),y+r*cos(t),3.558,.037)
- Q('wall',ochre,[-.089,y+r-.03,3.684],[.089,y+r-.03,3.684],[.142,y+r+.223,3.686],[-.142,y+r+.223,3.686])
+ keyBlock(f,y+r-.004,y+r+.194,a?.101:.123,3.673)
  P.sill(3.5*sin(a),y-.144,3.5*cos(a),2*r+.367,a)
- B('wall',ochre,0,y-(a?.096:.067),3.552,2*r+.367,a?.218:.154,.19)
- B('wall',0xc69c67,0,y-.013,3.584,2*r+.426,.056,.243)
+ B('wall',ochre,0,y-.074,3.548,2*r+.367,.142,.144)
+ B('wall',0xc69c67,0,y-.014,3.569,2*r+.403,.038,.183)
+ B('wall',0xe4bb83,0,y+.008,3.58,2*r+.411,.016,.201)
 }
 
 function east(P){
  const f=P.turned(0,0,PI),{B}=f
  // Stop the slab below the string course. LM-159 has four fittings and
  // a circular relief. The inscription is not readable in this view.
- B('stone',0x96948d,0,.852,3.539,1.073,1.732,.105)
- B('plain',0x87827b,0,.485,3.603,1.033,.946,.046)
- B('plain',0xa39f92,0,1.307,3.603,1.042,.684,.046)
+ // LM-ANNE-10 shows one grey surface across the shallow horizontal
+ // break. The rim is carved into this plane, behind the two upper rings.
+ B('stone',0x96948d,0,.852,3.508,1.073,1.732,.112)
+ B('wall',0x999891,0,.48,3.576,1.043,.957,.078)
+ B('wall',0xa09e97,0,1.319,3.573,1.043,.718,.075)
  for(const s of [-1,1]){
-  B('wall',lime,s*.667,1.233,3.548,.286,1.636,.195)
+  B('wall',lime,s*.667,1.235,3.548,.286,1.669,.195)
+  B('wall',0xc79660,s*.667,.142,3.553,.293,.535,.174)
+  B('wall',stone,s*.842,1.658,3.556,.064,.496,.156)
   B('stone',0x978e80,s*.667,2.034,3.59,.302,.142,.218)
-  for(const h of [.234,1.326]){
-   const f=P.turned(-s*.36,-3.639,PI)
-   f.B('plain',iron,0,h+.072,.001,.058,.065,.05)
-   arch(f,h,[[.051,.032],[.068,.032,iron,'plain']],0,-2,2,16)
+  B('wall',0x989589,s*.512,1.31,3.611,.036,.699,.034)
+  for(const h of [.215,1.285]){
+   const x=s*.334,metal=0x50372a
+   B('plain',0x362d27,x,h+.086,3.638,.035,.057,.07)
+   B('metal',metal,x,h+.087,3.668,.031,.042,.035)
+   // The ring stands proud of the staple at the bottom.
+   for(let j=0;j<6;j++)P.strip('metal',metal,18,(i,k)=>{
+    const a=i*PI/9,b=(j+k)*PI/3,r=.067+.01*cos(b)
+    return [-x-r*sin(a),h+r*cos(a),-3.666-.01*sin(b)-.009*(1-cos(a))]
+   })
   }
  }
- // Model the round relief and its bevel only. There is no legible text.
- const oval=(i,r,z)=>[r*sin(i*PI/16),1.304+r*cos(i*PI/16),z]
- for(let i=0;i<32;i++){
-  f.Q('wall',0x94938b,oval(i,.257,3.632),oval(i+1,.257,3.632),oval(i+1,.278,3.666),oval(i,.278,3.666))
-  f.Q('wall',0xa2a198,oval(i,.278,3.666),oval(i+1,.278,3.666),oval(i+1,.308,3.629),oval(i,.308,3.629))
- }
+ const rim=[[.233,3.612],[.247,3.618],[.258,3.631],[.277,3.641],[.292,3.638],[.307,3.625],[.319,3.606]]
+ for(let k=1;k<rim.length;k++)P.strip('wall',0xa5a299,40,(i,edge)=>{
+  const t=i*PI/20,[r,z]=rim[k-1+edge],w=.003*cos(7*t)+.002*sin(13*t)
+  return [-(r+w)*sin(t),1.303+(r+w)*cos(t),-z-w]
+ })
+ B('wall',0x87877c,0,1.638,3.618,1.023,.028,.041)
  B('wall',lime,0,1.818,3.55,1.57,.251,.186)
  B('wall',stone,0,2.002,3.55,1.617,.15,.211)
  B('wall',0x8a8071,0,2.112,3.603,1.913,.095,.264)
@@ -442,24 +504,24 @@ function chapel(P){
  }
  // Clear the west doorway, including the plinth. The upper opening is
  // separated from the door arch by its own projecting sill.
- surround(P,0,2.07,.034,.601,[[.601,3.434],[.618,3.563,0xb49371],[.684,3.621,ochre],[.801,3.607,ochre],[.806,3.492,ochre]],0,false)
- // LM-ANNE-05 and -38. The sill and door head enclose two light spandrels.
+ const door=surround(P,0,2.017,.034,.548,[[.548,3.264],[.561,3.536,0xb49371],
+  [.582,3.596,ochre],[.673,3.604,ochre],[.686,3.584,ochre],[.686,3.471,ochre]],0,false)
  for(const s of [-1,1]){
-  P.block('wall',ochre,.757*s,2.415,3.587,.157,.717,.132)
-  // Fill only the two haunches, keeping the arched door clear.
-  P.strip('wall',ivory,14,(i,top)=>{
-   const t=1.43*(s>0?i:14-i)/14
-   return [s*.695*sin(t),top?2.768:2.07+.695*cos(t),3.574]
-  })
-  P.block('wall',ochre,.733*s,1.219,3.572,.208,2.437,.119)
+  // Recess the pale fields into the frame and leave the portal clear.
+  const corner=(i,upper)=>{
+   const a=(s>0?i:14-i)*half/14
+   return [s*.687*sin(a),upper?2.74:2.017+.685*cos(a),3.568]
+  }
+  for(let i=0;i<14;i++)door.Q('wall',ivory,corner(i,0),corner(i+1,0),corner(i+1,1),corner(i,1))
+  P.block('wall',ochre,.752*s,1.387,3.536,.14,2.737,.131)
  }
- P.block('wall',ochre,0,2.758,3.614,1.663,.065,.096)
- P.face('wall',ochre,[-.081,2.624,3.679],[.081,2.624,3.679],[.11,2.796,3.679],[-.11,2.796,3.679])
+ P.block('wall',ochre,0,2.709,3.541,1.39,.113,.139)
+ keyBlock(door,2.566,2.769,.11,3.633,true)
  fanlight(P,0,2.886,.554)
  for(const a of [-half,half])fanlight(P,a,2.701,.486)
  east(P)
  courses(P,[[5.3,4.259],[6.018,3.106,0x768078,'metal'],[6.929,1.884,0x717d78,'metal'],
-  [7.256,1.267,copper,'metal'],[7.344,.878,copper,'metal']],4)
+  [7.256,1.267,copper,'metal'],[7.344,.878,copper,'metal']],3)
  // LM-158, LM-159 and LM-ANNE-08 show one full light square on.
  // M01 sees two on the diagonal. Leave the intervening sectors solid.
  D('wall',ivory,0,0,7.318,.701,.701,.195,32,PI/8)

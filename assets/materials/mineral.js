@@ -65,7 +65,7 @@ export function mineralGeometry(geometry){
       const a=p[k],b=p[(k+1)%4],j=i+k;
       uv.setXY(j,a.dot(u)*1000/span,a.dot(v)*1000/span);
       local.set([a.x,a.y,a.z,markStart],j*4);
-      settings.set([coat.grain,coat.roll,outside?coat.splash:0,outside?coat.runoff:0],j*4);
+      settings.set([outside?coat.grain:coat.shelteredGrain??coat.grain,coat.roll,outside?coat.splash:0,outside?coat.runoff:0],j*4);
       rain.set([a.dot(u),first,count,outside?marks.length/8-markStart:0],j*4);
       if(a.distanceToSquared(b)<1e-8)continue;
       const id=range+':'+[key(a),key(b)].sort().join('/');
@@ -93,11 +93,11 @@ export function mineralGeometry(geometry){
   return {sills:new Float32Array(records),marks:new Float32Array(marks)};
 }
 
-export function mineralWall(mesh){
+export function mineralWall(mesh,handApplied=false){
   const m=mesh.material,{sills,marks}=mineralGeometry(mesh.geometry);
   const prior=m.onBeforeCompile,program=m.customProgramCacheKey();
   m.userData.continuousMineral=true;
-  m.customProgramCacheKey=()=>program+'-mineral-2-'+sills.length+'-'+marks.length;
+  m.customProgramCacheKey=()=>program+'-mineral-3-'+handApplied+'-'+sills.length+'-'+marks.length;
   m.onBeforeCompile=function(shader,renderer){
     prior.call(this,shader,renderer);
     const vars='varying vec3 mineralAt; varying float markStart; varying vec4 turn,coat,sillAt;\n';
@@ -129,7 +129,16 @@ export function mineralWall(mesh){
       float plaster=.60*coverage(a*.85)+.46*coverage(b*1.57)+.41*coverage(a*3.6+b*.17);
       float drag=(coverage((a+b*.28)*vec2(3.1,7.5))+.64*coverage(b*vec2(13.8,7.2)))*(1.-smoothstep(.025,.11,pixel));
       float fine=coverage((a-b*.41)*52.)*(1.-smoothstep(.004,.023,pixel));
-      diffuseColor.rgb*=1.+coat.x*(vec3(.131,.116,.095)*plaster+.088*drag+.071*fine);
+      ${handApplied?`
+      // Slow trowel passes and a broken edge to the second coat. Use the
+      // building frame and filter the grain independently of the brush map.
+      vec2 sweep=vec2(a.x+.64*b.x,a.y)+.14*vec2(plaster,drag);
+      vec2 turnUV=mat2(.82,.57,-.57,.82)*sweep;
+      float broken=coverage(turnUV*4.2)+.52*coverage(sweep*11.6)+.34*fine;
+      float patchiness=smoothstep(.035,.19,broken-.22*plaster)*(1.-smoothstep(.036,.11,pixel));
+      diffuseColor.rgb*=1.+coat.x*(vec3(.099,.092,.081)*plaster+
+        .052*drag+.055*fine+.059*broken+.054*(patchiness-.36));
+      `:'diffuseColor.rgb*=1.+coat.x*(vec3(.131,.116,.095)*plaster+.088*drag+.071*fine);'}
       float deposit=0.;
       if(gl_FrontFacing&&(coat.z>0.||coat.w>0.||sillAt.w>.5)){
         vec2 p=vec2(sillAt.x,mineralAt.y);
@@ -151,7 +160,7 @@ export function mineralWall(mesh){
           int k=2*(int(markStart+.5)+j);
           vec4 mark=mineralMarks[k];
           vec3 offset=(mineralAt-mark.xyz)*mineralMarks[k+1].xyz;
-          float trace=coverage(p*vec2(11.,2.7))+.48*waviness;
+          float trace=coverage(p*vec2(11.,2.7))+.48*waviness+.33*coverage(p*vec2(2.4,.74));
           float fade=1.-smoothstep(.05,1.,length(offset)+.35*trace);
           deposit=max(deposit,mark.w*fade*clamp(.73+1.46*trace,.08,1.));
         }`:''}

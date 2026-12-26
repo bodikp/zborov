@@ -102,7 +102,19 @@ test('all four coats have exposed and dry faces, matching sills and stable recei
     assert.equal(ranges[0].coat.id,landmarkIds[i]);
     assert.ok(exterior.length>0&&exterior.length<positions.length/12);
     assert.ok(sills.length>0);
-    assert.equal(marks.length,i===2?8:0);
+    assert.equal(marks.length,i===2?16:0);
+    if(i===2){
+      // The church has a finer sheltered coat. The exterior flag also
+      // bounds the local deposit mask supplied to the Cycles export.
+      const {coat}=ranges[0],outside=new Set(exterior);
+      assert.deepEqual(coat.marks.map(({source})=>source),['M03','M03']);
+      assert.ok(coat.shelteredGrain<coat.grain);
+      for(let j=0;j<g.attributes.position.count;j+=4){
+        const exposed=outside.has(j);
+        assert.equal(g.attributes.sillRange.getW(j)>0,exposed);
+        assert.equal(g.attributes.coatSettings.getX(j),Math.fround(exposed?coat.grain:coat.shelteredGrain));
+      }
+    }
     assert.deepEqual(g.attributes.position.array,positions);
     assert.deepEqual(g.index.array,index);
     const outside=new Set(exterior);
@@ -147,6 +159,31 @@ test('adjacent panels on a vault share normals and light coordinates across ever
         for(let j=0;j<attr.itemSize;j++)assert.equal(attr.getComponent(a,j),attr.getComponent(b,j));
       }
       assert.ok(uv1.getX(a)>0);
+    }
+  }
+});
+
+test('swept mouldings share normals across strips without welding the two edges of an open mantle',async()=>{
+  const {charts}=await import('../assets/lighting/panels.js');
+  for(const closed of [true,false]){
+    const group=new Group(),P=painter({},group,[],'Moulding');
+    P.world(0,0,0,0);
+    const sides=8,n=3;
+    P.sweep('gilt',0xffbb66,n,sides,(i,j)=>{
+      const t=(closed?2:1)*Math.PI*j/sides;
+      return [Math.cos(t),i*.25,Math.sin(t)];
+    },closed);
+    P.finish();
+    assert.equal(charts(group).panels.length,sides);
+    const {normal,position}=group.children[0].geometry.attributes;
+    const xyz=(attr,i)=>[attr.getX(i),attr.getY(i),attr.getZ(i)];
+    for(let j=0;j<sides;j++)for(let i=0;i<n;i++){
+      const a=4*(j*n+i),b=4*(((j+1)%sides)*n+i);
+      for(const attr of [position,normal])for(const [u,v] of [[a+3,b],[a+2,b+1]]){
+        if(!closed&&j===sides-1)assert.notDeepEqual(xyz(attr,u),xyz(attr,v));
+        else assert.deepEqual(xyz(attr,u),xyz(attr,v));
+      }
+      assert.ok(Math.abs(Math.hypot(...xyz(normal,a))-1)<1e-6);
     }
   }
 });

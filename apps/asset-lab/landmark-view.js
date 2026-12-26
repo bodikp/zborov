@@ -119,14 +119,15 @@ export function study(canvas,redraw){
     scene.add(light);
     return light;
   });
-  // A single local reflection probe sees the actual room around the brass
-  // and glazing. Clip the fixture itself to avoid self-reflection. Recapture
-  // on a door change, never on an orbit or drag.
-  const polished=[];
+  // Sample the room at the fixture and at the door. The panes look
+  // back into the nave below the chandelier. Clip the nearest hardware
+  // and recapture on a door change, never on an orbit or drag.
+  const polished=[],panes=new Set();
   for(const root of [groups[2],panels[2]])root.traverse(o=>{
     if(o.isMesh&&/ · (gilt|glass)$/.test(o.name))polished.push(o.material);
   });
-  let probe,lastDoor;
+  for(const o of panels[2].children)if(o.name.endsWith(' · glass'))panes.add(o.material);
+  let probe,entry,lastDoor;
   function reflectRoom(active,closed){
     if(!context||!materials.sky)return;
     if(active&&(!probe||lastDoor!==closed)){
@@ -134,13 +135,18 @@ export function study(canvas,redraw){
         const type=renderer.extensions.has('EXT_color_buffer_float')?T.HalfFloatType:T.UnsignedByteType;
         probe=new T.CubeCamera(.96,75,new T.WebGLCubeRenderTarget(128,{type}));
         probe.position.copy(parishPoint(0,3.51,0));
+        entry=new T.CubeCamera(.32,75,new T.WebGLCubeRenderTarget(128,{type}));
+        entry.position.copy(parishPoint(0,1.64,2.68));
       }
       for(const m of polished)if(m.envMap!==materials.sky){m.envMap=materials.sky;m.needsUpdate=true}
       probe.update(renderer,scene);
+      if(closed)entry.update(renderer,scene);
       lastDoor=closed;
     }
-    const map=active?probe.renderTarget.texture:materials.sky;
-    for(const m of polished)if(m.envMap!==map){m.envMap=map;m.needsUpdate=true}
+    for(const m of polished){
+      const map=active?(closed&&panes.has(m)?entry:probe).renderTarget.texture:materials.sky;
+      if(m.envMap!==map){m.envMap=map;m.needsUpdate=true}
+    }
   }
   const ground=new T.Mesh(new T.PlaneGeometry(290,290),new T.MeshStandardMaterial({
     color:0x64802e,...materials.library.get('turf')

@@ -15,8 +15,8 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
  const profiles=modern?[
   {grain:.76,roll:.006,splash:.22,runoff:.13}, // S21–22
   {grain:.65,roll:.006,splash:.15,runoff:.09}, // R38, restored
-  {grain:1.12,roll:.009,splash:.52,runoff:.29}, // M02–03
-  {grain:.85,roll:.007,splash:.32,runoff:.18}, // M01, LM-ANNE-38
+  {grain:.91,shelteredGrain:.39,roll:.014,splash:.52,runoff:.29}, // M02–03
+  {grain:.64,roll:.012,splash:.32,runoff:.18}, // M01, LM-ANNE-38
  ]:[
   {grain:1.23,roll:.009,splash:.52,runoff:.27}, // S01, approximate
   {grain:1.32,roll:.011,splash:.46,runoff:.24}, // R12–14, broken tower caps
@@ -40,7 +40,10 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
   if(modern&&i===2){
    // M03 shows local darkening at the tower/nave return. No attribution
    // to a particular leak or species, and no transfer to the 1955 coat.
-   coats[i].marks=[{source:'M03',point:brush.xyz(-4.25,2.61,-3.44),radius:2.55,height:5.3,amount:1.48}]
+   coats[i].marks=[
+    {source:'M03',point:brush.xyz(-4.25,2.89,-3.44),radius:2.81,height:5.8,amount:1.55},
+    {source:'M03',point:brush.xyz(-4.25,1.86,-.59),radius:2.67,height:3.9,amount:.94},
+   ]
   }
   if(modern)shell(brush,i,study,isolated)
  }

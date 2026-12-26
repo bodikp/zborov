@@ -536,22 +536,25 @@ export function closedDoors(frame,index){
  const [u,v,h,a]=frame
  brush.frame(u,v,a,h)
  if(index>=2){
-  const small=index===3,r=small?.624:1.031,y=small?2.072:2.516,d=small?3.255:4.154
+  // Close in front of the octagonal floor edge at 3.55 cos(π/8).
+  // Otherwise the marble pokes through the first joint at 16 cm.
+  const small=index===3,r=small?.603:1.031,y=small?2.017:2.516,d=small?3.289:4.154
   const {Q,patch}=panel(brush,0,d)
   const col=small?0x311e16:0x6b3f22
-  patch(ink,0,y/2,2*r,y,.001)
+  patch(small?0x140f0d:ink,0,y/2,2*r,y,.001)
   for(let j=0;j<24;j++){
    const p=k=>[r*sin((k/24-.5)*PI),y+r*cos((k/24-.5)*PI),.002]
-   Q('plain',col,p(j),p(j+1),[0,y,.002],[0,y,.002])
+   Q(small?'oak':'plain',col,p(j),p(j+1),[0,y,.002],[0,y,.002])
   }
-  for(let i=0;i<14;i++)patch(col,0,(i+.5)*y/14,2*r-.049,y/14-.011,.008)
+  const rows=small?13:14
+  for(let i=0;i<rows;i++)patch(col,0,(i+.5)*y/rows,2*r-.036,y/rows-.009,.008,small?'oak':'plain')
   patch(ink,0,y*.64,small?.817:r,1.061,.012)
   // LM-ANNE-05 and -38 show a deeply shaded inset behind the rails.
   if(small){
-   patch(0x110f0c,0,y*.64,.66,.812,.015,'glass')
+   patch(0x24211e,0,y*.64,.587,.812,.015,'glass')
    for(const sign of [-1,1]){
-    patch(col,sign*.344,y*.64,.043,.843,.022)
-    patch(col,0,y*.64+sign*.421,.718,.039,.026)
+    patch(col,sign*.31,y*.64,.043,.843,.022)
+    patch(col,0,y*.64+sign*.421,.659,.039,.026)
    }
   }else patch(0x1b1a19,0,y*.64,r-.153,.927,.015)
   if(small){
@@ -563,8 +566,8 @@ export function closedDoors(frame,index){
    const start=small?1.872:y-.221,top=y+h
    Q('plain',0x221918,[dx,start,.016],[dx,start+.018,.016],[0,top+.018,.016],[0,top,.016])
   }
-  patch(0x916e43,small?-.514:.42,y*.46,.031,.213,.02)
-  if(small)patch(0x846846,-.457,y*.493,.135,.028,.039)
+  patch(0x916e43,small?-.467:.42,y*.46,.031,.213,.02)
+  if(small)patch(0x846846,-.411,y*.493,.135,.028,.039)
   if(!small){
    // The outer leaves have a second, darker face seen through the inner glass.
    for(const s of [-1,1]){
@@ -578,7 +581,8 @@ export function closedDoors(frame,index){
   // Thin panes over a recessed opening. Keep a clear path to the outer
   // leaves and let the studio supply the local specular environment.
   for(const o of group.children)if(o.name.endsWith(' · glass')){
-   Object.assign(o.material,{transparent:true,opacity:small?.27:.32,depthWrite:false,roughness:.103})
+   o.material.userData.clearPane=!small
+   Object.assign(o.material,{transparent:true,opacity:small?.27:.19,depthWrite:false,roughness:small?.103:.061})
    o.material.onBeforeCompile=()=>{}
   }
   return group

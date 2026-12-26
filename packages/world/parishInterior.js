@@ -36,29 +36,42 @@ function carving(P,x,y,z,h,facing){
  function skin(c,n,rows,point,m='plain'){
   for(let j=0;j<rows;j++)P.strip(m,c,n,(i,s)=>at(...point(i/n,j+s)))
  }
- function bead(c,u,v,d,w,b,r,n=8){
-  skin(c,n,5,(s,j)=>{
-   const a=(j/5-.5)*3.06,t=s*2*PI
-   return [u+w*cos(a)*sin(t),v+b*sin(a),d+r*cos(a)*cos(t)]
+ function bead(c,u,v,d,w,b,r,n=10){
+  P.sweep('plain',c,6,n,(i,j)=>{
+   const a=(i/6-.5)*3.06,t=-j*2*PI/n
+   return at(u+w*cos(a)*sin(t),v+b*sin(a),d+r*cos(a)*cos(t))
   })
  }
  // The centreline may lean forward. Lay each ring normal to the path.
- function limb(c,path,n=8){
-  skin(c,n,path.length-1,(s,j)=>{
+ function limb(c,path,n=10){
+  P.sweep('plain',c,path.length-1,n,(j,i)=>{
+   const s=-i/n
    const [u,v,d,r]=path[j],a=path[Math.max(0,j-1)],b=path[Math.min(j+1,path.length-1)]
    const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2]
    const l=Math.hypot(dx,dy),len=Math.hypot(l,dz)
    const q=r*cos(2*PI*s)/l,k=r*sin(2*PI*s)/len
-   return [u-dy*q-dx*dz*k/l,v+dx*q-dy*dz*k/l,d+l*k]
+   return at(u-dy*q-dx*dz*k/l,v+dx*q-dy*dz*k/l,d+l*k)
   })
  }
- function cloth(c,rows,folds,open=0,n=24){
-  skin(c,n,rows.length-1,(s,j)=>{
-   const [v,w,d,u=0,forward=0,slope=0,twist=0]=rows[j]
-   const t=open+(2*PI-2*open)*s,a=t+twist
-   const relief=1+folds*(.73*cos(a*7)+.38*sin(a*11))
-   return [u+w*relief*sin(t),v+slope*sin(t),forward+d*relief*cos(t)]
+ function cloth(c,rows,folds,open=0,n=36){
+  // Interpolate the changing section, including the slope of the hem.
+  // Draw the folds toward the supporting arm or the turn of the hip.
+  const last=rows.length-1,steps=n>20?3:2
+  const rings=Array.from({length:last*steps+1},(_,k)=>{
+   const j=Math.min(last-1,Math.floor(k/steps)),t=k/steps-j
+   return Array.from({length:7},(_,i)=>{
+    const value=q=>rows[Math.min(last,Math.max(0,q))][i]??0
+    const a=value(j-1),b=value(j),c=value(j+1),d=value(j+2)
+    return b+t*.5*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a)))
+   })
   })
+  P.sweep('plain',c,rings.length-1,n,(j,i)=>{
+   const s=1-i/n
+   const [v,w,d,u,forward,slope,twist]=rings[j]
+   const t=open+(2*PI-2*open)*s,a=t+twist+.067*sin(v*8+t)
+   const relief=1+folds*(.67*cos(a*7)+.41*sin(a*11)+.17*cos(a*4+14*v))
+   return at(u+w*relief*sin(t),v+slope*sin(t),forward+d*relief*cos(t))
+  },!open)
  }
  return {skin,bead,limb,cloth}
 }
@@ -71,15 +84,19 @@ function vestibuleCarving(P,x,carrier){
  const veil=0xeadaba,blue=0x4488a4
  function head(u,v,d,r,c,tilt,beard=false){
   const feature=(col,a,b,e,w,t,k)=>bead(col,u+r*(a+b*tilt),v+r*b,d+r*e,w*r,t*r,k*r)
-  feature(c,0,0,0,.87,1.16,.91)
-  feature(hair,0,.37,-.37,1.07,1.05,.92)
+  // Tilt the face with the features and narrow the chin.
+  skin(c,16,10,(s,j)=>{
+   const a=(j/10-.5)*3.08,b=1.14*sin(a),w=.875*cos(a)*(.96+.131*b)
+   return [u+r*(w*sin(2*PI*s)+b*tilt),v+r*b,d+r*(.91*cos(a)*cos(2*PI*s)-.074*b)]
+  })
+  feature(hair,-.03,.43,-.29,1.04,.97,.93)
   feature(c,-.06,-.11,.89,.129,.26,.18)
   feature(0x84453b,-.07,-.45,.842,.239,.057,.044)
   for(const s of pair){
    feature(hair,s*.34,.145,.84,.224,.052,.066)
    feature(0x573931,s*.34,.016,.842,.119,.052,.062)
    if(carrier)for(let i=0;i<4;i++)
-    feature(hair,s*(.78+.104*sin(i)),.81-.365*i,-.033,.273,.417,.446)
+    feature(hair,s*(.74+.102*sin(i)),.84-.339*i,.036,.262,.404,.417)
    if(beard)feature(hair,s*.493,-.691,.488,.269,.442,.311)
   }
   if(beard)feature(hair,-.088,-.988,.584,.571,.441,.452)
@@ -91,11 +108,16 @@ function vestibuleCarving(P,x,carrier){
  if(carrier){
   // The hem falls to the ground on the viewer's right.
   const hem=(s,j)=>{
-   const t=(s-.5)*2.88,f=j/8
-   return [.155*sin(t)-.022*f,.176-.124*sin(t)+(.266+.103*sin(t))*f,(.131-.029*f)*cos(t)+.009*sin(13*t+11*f)]
+   const t=(s-.5)*2.88,f=j/12
+   const crease=.012*sin(13*t+10*f)+.007*cos(7*t+6*f)
+   return [(.158+crease)*sin(t)-.022*f,.166-.124*sin(t)+(.279+.103*sin(t))*f,
+    (.14-.024*f+crease)*cos(t)]
   }
-  skin(brown,32,8,hem)
-  skin(brass,32,1,(s,j)=>hem(s,j*.131),'gilt')
+  skin(brown,44,12,hem)
+  for(const band of [0,.39])skin(brass,44,1,(s,j)=>{
+   const [u,v,d]=hem(s,band+j*.102)
+   return [u,v,d+.001]
+  },'gilt')
   cloth(olive,[[.391,.161,.151,0,0,-.021],[.463,.149,.141,0,0,-.013,.036],
    [.554,.106,.101,0,0,.049,.164],[.611,.116,.103,0,0,.09,.24],
    [.745,.128,.074],[.818,.068,.059,-.034]],.106)
@@ -104,7 +126,16 @@ function vestibuleCarving(P,x,carrier){
   limb(brown,[[.073,.766,0,.066],[.127,.691,.031,.057],[.13,.616,.076,.05],[.094,.657,.134,.046]])
   limb(flesh,[[.092,.645,.128,.021],[.076,.68,.151,.027],[.061,.712,.152,.013]])
   limb(brown,[[-.081,.754,.015,.063],[-.146,.667,.044,.052],[-.144,.557,.089,.05],[-.09,.536,.126,.046]])
-  bead(flesh,-.112,.554,.155,.058,.026,.033)
+  limb(brown,[[-.145,.568,.084,.052],[-.177,.549,.142,.043],[-.189,.579,.185,.035]])
+  bead(flesh,-.188,.599,.196,.023,.039,.027)
+  for(let i=0;i<4;i++){
+   // Fingertips wrap the outer edge of the child's garment. The
+   // opposite hand emerges from a cuff and gathers the mantle.
+   bead(flesh,-.186+.004*i,.621-i*.011,.212,.019,.006,.012)
+   bead(flesh,.074+i*.004,.711-i*.011,.169,.021,.006,.011)
+  }
+  bead(flesh,.052,.698,.153,.009,.021,.011)
+  limb(0x876254,[[.117,.63,.106,.043],[.113,.648,.128,.046],[.097,.661,.137,.036]])
   head(-.037,.903,.072,.069,flesh,-.37,true)
   const linen=0xe9d6b8
   cloth(linen,[[.493,.04,.036,-.145,.155],[.576,.057,.047,-.146,.167],
@@ -112,7 +143,7 @@ function vestibuleCarving(P,x,carrier){
   limb(linen,[[-.106,.635,.185,.04],[-.139,.612,.213,.036],[-.138,.568,.222,.025]])
   bead(flesh,-.14,.559,.222,.02,.021,.029)
   head(-.134,.809,.144,.049,0xe3b993,.085)
-  bead(0x638399,-.104,.712,.223,.037,.037,.037)
+  bead(0x72868e,-.104,.712,.223,.037,.037,.037,16)
   for(const a of [0,PI/2])skin(brass,12,1,(s,j)=>{
    const t=PI*(s-.5),u=.038*sin(t),v=.008*(j-.5)
    return [-.104+u*cos(a)-v*sin(a),.712+u*sin(a)+v*cos(a),.223+.038*cos(t)]
@@ -134,50 +165,67 @@ function vestibuleCarving(P,x,carrier){
 // Smaller retable carvings use fewer rings at the nave's viewing distance.
 function figure(P,x,y,z,h,robe,cloak){
  const {cloth,bead,limb}=carving(P,x,y,z,h,1)
- const lean=x<0?.04:-.035
+ const lean=.036*sin(x*3.3+y*1.89)
+ const liftArm=cos(x*4.1-y)
  cloth(robe,[[0,.177,.081],[.112,.146,.087,0,0,0,.07],[.43,.095,.054,lean,0,0,.226],
   [.677,.133,.083],[.769,.126,.067],[.832,.042,.041]],.205,0,16)
  cloth(cloak,[[.071,.182,.116,0,0,lean*2],[.377,.136,.107,lean,0,.077,.09],
   [.694,.141,.098],[.787,.118,.083],[.823,.041,.053]],.102,.871,16)
- bead(0xd6a173,lean,.895,.024,.073,.097,.078)
+ bead(0xb8835c,lean,.895,.024,.065,.096,.068)
+ bead(0x965931,lean,.887,.086,.011,.019,.016)
+ for(const s of pair)bead(0x5e3927,lean+s*.026,.912,.084,.016,.005,.006)
  bead(0x473128,lean,.918,-.013,.083,.101,.082)
  for(const s of pair){
-  const lift=s*lean*2
-  limb(s<0?robe:cloak,[[s*.101,.734,0,.054],[s*.144,.583+lift,.062,.046],[s*.046,.651+lift,.116,.031]])
-  bead(0xc99465,s*.037,.669+lift,.13,.031,.048,.027)
+  const lift=s*liftArm*.094,reach=.054+.044*sin(y*4+x*s)
+  limb(s<0?robe:cloak,[[s*.101,.734,0,.054],[s*.144,.559+lift,.062,.046],[s*reach,.628+lift,.116,.031]])
+  bead(0xc99465,s*reach,.642+lift,.13,.028,.046,.024)
+  limb(0x4c2e26,[[lean,.952,.035,.033],[lean+s*.062,.91,0,.025],[lean+s*.065,.812,.011,.021]])
  }
 }
 // Sweep a round bar along a cubic centreline in a radial plane. Sampling
 // the tangent on either side keeps the section normal through tight curls.
 function arm(P,t,path,r,twist=false){
- const n=twist?6:4,last=path.length-1
+ const n=twist?10:5,last=path.length-1
  const curve=(j,v)=>{
   const a=path[Math.max(0,j-1)],b=path[j],c=path[j+1],d=path[Math.min(last,j+2)]
   return b.map((u,k)=>u+.5*v*((c[k]-a[k])+v*(2*a[k]-5*u+4*c[k]-d[k]+v*(3*(u-c[k])+d[k]-a[k]))))
  }
  const points=Array.from({length:last*n},(_,i)=>curve(Math.floor(i/n),i%n/n))
  points.push(path[last])
- const sides=twist?10:8
- for(let j=0;j<sides;j++){
-  P.strip('gilt',brass,points.length-1,(i,k)=>{
-   const [u,v]=points[i],a=points[Math.max(0,i-1)],b=points[Math.min(points.length-1,i+1)]
-   const phi=(j+k)*2*PI/sides
-   const radius=twist?r*(1+.137*sin(3*phi+.974*i)):r
-   const delta=radius*cos(phi)/Math.hypot(b[1]-a[1],b[0]-a[0])
-   const R=u+(a[1]-b[1])*delta,S=radius*sin(phi)
-   return [R*cos(t)-S*sin(t),v+(b[0]-a[0])*delta,R*sin(t)+S*cos(t)]
-  })
- }
+ const sides=twist?16:10
+ // The bindings turn with the rod. Two ridges in each collar catch
+ // light across the twisted flutes, including on the sloping returns.
+ P.sweep('gilt',twist?0xa47535:0x885323,points.length-1,sides,(i,j)=>{
+  const [u,v]=points[i],a=points[Math.max(0,i-1)],b=points[Math.min(points.length-1,i+1)]
+  const phi=j*2*PI/sides
+  let radius=r
+  if(twist){
+   const gap=abs(i-Math.max(2,2*Math.round(i/(2*n)))*n)
+   radius*=gap<3?[1.41,1.81,1.12][gap]*(1+.094*cos(7*phi)):1+.135*sin(3*phi+.67*i)
+  }
+  const delta=radius*cos(phi)/Math.hypot(b[1]-a[1],b[0]-a[0])
+  const R=u+(a[1]-b[1])*delta,S=radius*sin(phi)
+  return [R*cos(t)-S*sin(t),v+(b[0]-a[0])*delta,R*sin(t)+S*cos(t)]
+ })
 }
 
 function chandelier(P){
  const D=P.round
  D('gilt',bronze,0,0,4.04,.007,.007,1.46,10)
- turn(P,'gilt',brass,0,0,0,[[3.045,.002],[3.065,.025],[3.114,.034],[3.202,.03],
+ // LM-154. Close the suspension rose around the stem into the vault.
+ turn(P,'gilt',bronze,0,0,0,[[5.37,.006],[5.377,.03],[5.394,.048],[5.421,.058],
+  [5.456,.054],[5.48,.049],[5.501,.018]],20)
+ turn(P,'gilt',0x93632a,0,0,0,[[3.045,.002],[3.065,.025],[3.114,.034],[3.202,.03],
   [3.347,.052],[3.363,.095],[3.378,.091],[3.398,.082],[3.504,.09],[3.548,.056],
   [3.693,.042],[3.854,.05],[3.917,.071],[3.941,.049],[4.006,.092],[4.024,.089],[4.073,.013]],20)
  for(const [y,r] of [[3.112,.035],[3.363,.094],[3.492,.097],[3.898,.069],[4.012,.091],[5.44,.057]])
   turn(P,'gilt',gilt,0,y,0,[[0,r*.9],[.009,r],[.016,r],[.026,r*.85]],20)
+ // Scallops on the casting below the scrolls, inside the turned rims.
+ P.sweep('gilt',0x9e6c2e,10,48,(i,j)=>{
+  const f=i/10,t=j*PI/24
+  const r=.083+.008*f+.009*sin(PI*f)*cos(12*t+.6*sin(f*PI))
+  return [r*cos(t),3.389+.109*f,r*sin(t)]
+ })
  // LM-154 supports two ranks and two scales of scroll. Counts remain provisional.
  for(const high of [false,true]){
   const count=high?6:12,R=high?.483:.81,y=high?3.73:3.51
@@ -185,23 +233,18 @@ function chandelier(P){
    [[.056,3.384],[.111,3.334],[.203,3.273],[.308,3.245],[.457,3.217],[.594,3.209],[.708,3.225],[.783,3.266],[R,3.356],[R,y]]
   for(let i=0;i<count;i++){
    const t=(i+.5)*2*PI/count,x=R*cos(t),z=R*sin(t)
-   arm(P,t,path,high?.01:.016,!high)
+   arm(P,t,path,high?.01:.014,!high)
    if(high){
     arm(P,t,[[.061,3.989],[.137,4.031],[.197,4.036],[.224,3.997],[.202,3.925],[.136,3.898],
      [.086,3.942],[.126,3.985],[.159,3.963],[.149,3.94]],.009)
     arm(P,t,[[.08,3.488],[.14,3.548],[.244,3.561],[.31,3.519],[.306,3.455],[.25,3.432],
      [.207,3.478],[.236,3.516],[.266,3.494],[.256,3.478]],.011)
     arm(P,t,[[.061,3.543],[.148,3.686],[.193,3.817],[.224,3.995]],.008)
-   }else{
-    for(const j of [2,4,6,8]){
-     const [r,h]=path[j]
-     turn(P,'gilt',gilt,r*cos(t),h,r*sin(t),[[-.027,.005],[-.018,.025],[0,.029],[.018,.025],[.027,.004]],8)
-    }
    }
-   turn(P,'gilt',brass,x,y,z,[[-.156,.012],[-.144,.026],[-.132,.023],[-.088,.018],[-.072,.032],
+   turn(P,'gilt',0xa76e25,x,y,z,[[-.156,.012],[-.144,.026],[-.132,.023],[-.088,.018],[-.072,.032],
     [-.061,.034],[-.053,.023],[-.036,.03],[-.022,.058],[-.006,.071],[.016,.068],[.026,.045],
-    [.046,.028],[.062,.033],[.067,.041],[.094,.043],[.102,.03]],16)
-   turn(P,'gilt',gilt,x,y,z,[[-.008,.07],[.001,.074],[.008,.073],[.012,.066]],16)
+    [.046,.028],[.062,.033],[.067,.041],[.094,.043],[.102,.03]],20)
+   turn(P,'gilt',0xc49142,x,y,z,[[-.008,.07],[.001,.074],[.008,.073],[.012,.066]],20)
    D('plain',cream,x,z,y+.102,.022,.02,.274,12)
    turn(P,'glass',0xa49274,x,y,z,[[.376,.014],[.387,.024],[.407,.027],[.438,.019],[.463,.002]],10)
   }
@@ -245,10 +288,24 @@ export function glazedDoor(P){
    const p=j=>[s*(.755+.073*cos(PI*(j/12-.5))),1.33+.073*sin(PI*(j/12-.5)),2.768]
    P.face('oak',0xbf7c45,p(i),p(i+1),[s*.755,1.33,2.768],[s*.755,1.33,2.768])
   }
-  B('gilt',gilt,.083*s,1.75,2.778,.032,.175,.071)
   for(const x of [.13,.75])B('gilt',brass,x*s,1.33,2.761,.019,.019,.013)
  }
- B('oak',wood,0,2.67,2.851,.238,.85,.092)
+ // LM-155 has a broad meeting stile and a single latch to the
+ // viewer's right. The small ferrule returns into the timber.
+ B('oak',wood,0,1.675,2.787,.293,2.802,.061)
+ for(const s of pair){
+  B('oak',0x8b4b24,s*.143,1.652,2.754,.018,2.719,.018)
+  for(const x of [.415,.516,.757]){
+   for(const [lo,hi] of [[.5,1.259],[1.4,2.202]])
+    B('oak',0xd08a4a,s*x,(lo+hi)/2,2.806,.013,hi-lo,.023)
+  }
+ }
+ B('oak',walnut,0,1.653,2.755,.007,2.727,.012)
+ turn(P,'gilt',brass,-.071,1.454,2.746,[[0,.006],[.022,.021],[.061,.011],[.118,.026],
+  [.156,.021],[.174,.013],[.203,.019],[.224,.004]],14)
+ B('gilt',bronze,-.071,1.589,2.711,.038,.041,.095)
+ turn(P,'gilt',gilt,-.071,1.55,2.658,[[0,.009],[.041,.034],[.078,.009]],14)
+ B('gilt',brass,-.119,1.589,2.658,.103,.019,.021)
 }
 function vestibule(P){
  const B=P.block
@@ -270,7 +327,22 @@ function vestibule(P){
   vestibuleCarving(P,x,s<0)
   for(const h of [.25,.43,2.17,2.252,2.323])
    B('wall',0xb39670,1.032*s,h,2.756,.353,.058,.317)
-  for(let i=0;i<5;i++)B('wall',0x927959,(.947+.039*i)*s,1.3,2.674,.023,1.55,.043)
+  // Rounded flutes lose more of the light finish beneath the capital
+  // and near the foot. Keep the weathering on the stone, off the plaster.
+  for(let i=0;i<6;i++){
+   const x=(.928+.042*i)*s
+   const profile=[[.448,.79],[.613,.59],[.851,.83],[1.542,.9],[1.824+.061*sin(i*7+s),.69],[2.11,.38],[2.154,.57]]
+   for(let j=1;j<profile.length;j++){
+    const [y,v]=profile[j-1],[h,w]=profile[j]
+    for(let k=0;k<6;k++){
+     const point=(u,t)=>[x+.021*cos(PI*u/6),t,2.651+.016*sin(PI*u/6)]
+     const a=.84+.13*cos(PI*k/3)
+     P.face('wall',0xb59673,point(k,y),point(k+1,y),point(k+1,h),point(k,h),[v*a,v*a,w*a,w*a])
+    }
+   }
+  }
+  B('wall',0x977c62,1.032*s,.332,2.751,.324,.376,.266)
+  B('wall',0xb79c7b,1.032*s,.524,2.751,.319,.033,.281)
   B('oak',walnut,1.22*s,.204,1.89,.064,.157,1.6)
  }
  portal(P,2.663,1.161,2.23,1.179,4.013,.308)
@@ -340,12 +412,27 @@ function retable(P){
    }else niche(x,r)
   }
   for(const s of pair){
-   for(let j=0;j<13;j++){
-    const t=j/13,x=s*(w*.5+.103+sin(t*PI)*.253)
-    const y=base+.18+(h-.241)*t
-    turn(P,'gilt',j%3?brass:gilt,x,y,z+.24,[[0,.022],[.067,.087+.044*sin(j*3)],[.152,.021]],8)
-    if(!(j%3))turn(P,'gilt',bronze,x+s*.103,y,z+.268,[[0,.021],[.098,.076],[.225,.018]],7)
-    B('oak',walnut,x-s*.119,y,z+.147,.281,.13,.153)
+   // Openwork at the sides breaks the hard outline. LM-153 gives the
+   // alternating curls and extent, not a catalogue of individual motifs.
+   const side=t=>s*(w*.5+.096+sin(t*PI)*(large?.333:.162))
+   for(let j=0;j<6;j++){
+    const t=(j+.5)/6,x=side(t),y=base+.121+(h-.193)*t,r=(h-.18)/12
+    // A turned edge on a deep wooden ground, visible even when the
+    // curl runs horizontally. A flat strip vanished against the lights.
+    for(const ground of [true,false]){
+     const m=ground?'oak':'gilt',c=ground?walnut:j%2?brass:0xbe903d
+     P.sweep(m,c,18,8,(i,k)=>{
+      const f=i/18,a=f*PI*2.27-PI*.5,b=k*PI/4
+      const relief=r*(ground?.39:.25)*(.82+.26*cos(a*2))
+      const radius=r*(1.06-.82*f)+relief*cos(b)
+      return [x+s*cos(a)*radius,y+sin(a)*radius,z+(ground?.216:.278)+sin(b)*(ground?.076:.039)]
+     })
+    }
+    B('oak',walnut,(x+s*w*.5)/2,y,z+.168,abs(x)-w*.5+.069,r*1.89,.122)
+    for(const dir of pair)P.sweep('gilt',dir>0?0xb68934:bronze,8,8,(i,k)=>{
+     const a=k*PI/3,f=i/8,radius=.006+r*.277*sin(PI*f)
+     return [x+s*(.059+r*(.61*sin(f*2.32)+.22*sin(j))),y+dir*r*(f-.13)+radius*cos(a),z+.238+radius*sin(a)]
+    })
    }
   }
  }
@@ -385,16 +472,20 @@ function chancel(P){
   for(const j of pair)B('wall',shell,x+.394*j,5.162,z+.035,.196,2.94,.348)
   B('wall',shell,x,4.461,z+.087,1.103,.152,.568)
   // Diagonal sanctuary ribs spring from either side of the retable.
-  for(const z0 of [-26.73,-23.55]){
-   const Q=(j,offset)=>{
-    const t=j*PI/40
-    return [s*(1.81+1.65*cos(t)),6.62+2.351*cos(t),z0+offset+2.37*cos(t)]
-   }
-   for(let j=0;j<20;j++){
-    const low=k=>{const [x,y,z]=Q(k,0);return [x,y-.124,z]}
-    P.face('wall',0xb59673,low(j),low(j+1),Q(j+1,0),Q(j,0))
-    P.face('wall',0xdac9a8,Q(j,0),Q(j+1,0),Q(j+1,.173),Q(j,.173))
-   }
+  // Rounded ribs with a projecting centre bead. The concealed reach
+  // behind the altar and the springing depth are approximate.
+  // Spring from the inner reveal. The abacus overlaps both the
+  // return and the turned foot, clear of the bright window opening.
+  const spring=x-s*.394,reach=z+.294
+  B('wall',0xc4ae8c,spring,6.323,z+.219,.207,.251,.255)
+  turn(P,'wall',0xb79c7c,spring,6.245,reach,[[0,.066],[.086,.094],[.15,.116],[.205,.109]],16)
+  for(const direction of pair){
+   P.sweep('wall',0xac9070,20,12,(i,j)=>{
+    const a=i*PI/40,t=j*PI/6,r=.072+.016*cos(3*t)
+    const span=direction<0?1.247:2.02
+    const offset=span-(span+r*cos(t))*cos(a)
+    return [spring+s*direction*offset,6.43+(2.59+r*cos(t))*sin(a),reach+2.21*(1-cos(a))+r*sin(t)]
+   })
   }
   B('oak',walnut,s*2.952,.982,-26.363,2.56,1.091,.324)
   B('oak',oak,s*2.952,1.568,-26.363,2.751,.113,.46)
