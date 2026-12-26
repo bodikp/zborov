@@ -2,6 +2,8 @@
 
 Start with **V1, V2 and F1** on the 2026 street. Build the assets as reusable recipes and inspect them in the Lab. The street integration can proceed with existing substitutes. A period in this list describes the intended use of a variant. Each placement still needs its own evidence.
 
+The [regional house studies](architecture/catalog.js) now cover common openings, entry stairs, rails, garage doors and several roof and wall finishes. [Shrub studies](vegetation/shrubs.js) provide a clipped hedge, flowering bank and upright screen. Extend those components for V1 and H1–H2. We still need evidence for species, gate breaks, construction details and weathering. Follow the [shared procedure](../docs/world-building.md#regional-houses-in-practice).
+
 ## Modern village · May 2026
 
 The [street register](../research/streets/README.md) gives dated external views. [Duklianska](../packages/world/duklianska.js) and [upper street](../packages/world/upper.js) contain the existing model notes. Treat hidden details as estimates. Start with Nos. 26–30, then extend to 1–4, 6–8, 32, 33 and 35, then 9–19, 21–23 and 36. These are 30 addressed buildings including Dom smútku. Include both verges and the spaces between buildings.

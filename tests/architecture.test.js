@@ -1,0 +1,94 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {families,familyById,planting} from '../assets/architecture/catalog.js';
+import {chooseFamily,resolveHouse,sample} from '../assets/architecture/resolve.js';
+import {construction} from '../assets/architecture/batch.js';
+import {buildHouse} from '../assets/architecture/house.js';
+import {finishLibrary} from '../assets/materials/architecture.js';
+import {shrub} from '../assets/vegetation/shrubs.js';
+import {readPairs} from '../research/find.mjs';
+
+const study={template:'fricka',width:6,depth:14};
+const changes=[{from:1998,to:2026,source:'fixture/renovation',values:{roof:{material:'standing'},chimney:false}}];
+
+test('a precedent supports design, while placement and date belong to the instance',()=>{
+  const pairs=readPairs();
+  assert.equal(familyById.size,families.length);
+  for(const t of [...families,...planting]){
+    assert(t.sources.length&&t.basis.length>20,t.id);
+    for(const key of t.sources){
+      const source=pairs.find(p=>p.en.id===key);
+      assert(source?.en.date&&source.sk.links.length,key);
+      if(key.startsWith('SV-')){
+        const {type,links}=source.en;
+        assert.equal(type,'panorama');
+        assert(new URL(links[0].url).searchParams.has('pano'));
+        assert.notEqual(t.year,1955);
+      }
+    }
+  }
+  const a=resolveHouse(study,{year:1955,changes});
+  const b=resolveHouse(study,{year:2026,changes,id:'B',sampledTone:0xa55c43});
+  assert.equal(a.parts.material,'shake');assert(a.parts.chimney);
+  assert.equal(b.parts.material,'standing');assert(!b.parts.chimney);
+  assert.equal(a.parts.frame,b.parts.frame);assert.equal(b.origin.material,'fixture/renovation');
+  assert.equal(b.origin.tone,'roof25/B');
+  const c=resolveHouse(study,{year:2026,id:'B',sampledTone:b.tone});
+  assert.equal(c.parts.material,'shake');assert.equal(c.tone,b.tone);
+  assert.equal(c.origin.material,'template/fricka');
+  const shade=sample(b.id,'front.window.1');
+  sample(b.id,'downpipe');
+  assert.equal(shade,sample(c.id,'front.window.1'));
+  assert.notEqual(shade,sample(c.id,'front.window.2'));
+});
+
+test('incompatible periods, materials, ambiguous changes and unsuitable footprints fail safely',()=>{
+  assert.throws(()=>resolveHouse({...study,template:'unknown'}));
+  assert.throws(()=>resolveHouse({...study,width:NaN}));
+  assert.throws(()=>resolveHouse({...study,template:'veranda'},{year:1955}));
+  assert.throws(()=>resolveHouse(study,{changes:[{from:1955,values:{frame:'white'}}]}));
+  assert.throws(()=>resolveHouse(study,{year:2026,changes:[...changes,...changes]}));
+  for(const values of [{roof:{material:'grass'}},{windows:'x'},{frame:'vinyl'},{chimney:2}])
+    assert.throws(()=>resolveHouse(study,{changes:[{from:1950,source:'fixture',values}]}));
+  const p={id:'lot',year:2026,width:9,depth:11,eave:3.6,tag:'detached',hip:true};
+  for(const tag of ['apartments','chapel','office','ruins'])assert.equal(chooseFamily({...p,tag}),undefined);
+  assert.equal(chooseFamily({...p,depth:1.5}),undefined);
+  assert.equal(chooseFamily({...p,street:'Hlavná'}),chooseFamily({...p,street:'Bardejovská'}));
+  assert(!familyById.get(chooseFamily({...p,width:5,depth:5,eave:2.6,tag:'yes'})).parts.garage);
+});
+
+test('every family produces finite metric geometry, an entrance and its specified covering',()=>{
+  const library=finishLibrary(true);
+  for(const t of families)for(const scale of [1,1.23]){
+    const h=resolveHouse({template:t.id,width:t.width*scale,depth:t.depth});
+    const batch=construction();
+    const {entrance}=buildHouse(batch,h);
+    assert(entrance?.point.every(Number.isFinite),t.id);
+    const group=batch.finish(new T.Group(),library);
+    assert(group.children.some(o=>o.name==='Regional · '+t.parts.material&&o.material.normalMap),t.id);
+    for(const o of group.children){
+      const g=o.geometry;
+      assert(g.index.count>0);
+      for(const attr of Object.values(g.attributes))assert(attr.array.every(Number.isFinite),o.name);
+      g.dispose();o.material.dispose();
+    }
+  }
+  library.dispose();
+});
+
+test('each shrub keeps its seeded volume and has a separate evidence trail',()=>{
+  const make=(id,form)=>{
+    const batch=construction();
+    shrub(batch,(...v)=>v,id,form);
+    const g=batch.finish(new T.Group()).children[0].geometry;
+    g.computeBoundingBox();
+    const v=g.boundingBox.getSize(new T.Vector3());
+    assert(v.x>1.5&&v.z>.5&&v.y>.4);
+    return g.attributes.position.array;
+  };
+  for(const {id} of planting){
+    assert.deepEqual(make('A',id),make('A',id));
+    assert.notDeepEqual(make('A',id),make('B',id));
+  }
+});

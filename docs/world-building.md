@@ -8,23 +8,40 @@ This is the shared guide for contributors and agents. Keep the working procedure
 
 ## Start with a house
 
-A template should produce a complete, plausible house from a few dimensions in metres. The world supplies the building's stable ID, placement, orientation, surveyed footprint when available and the period being shown. These examples describe the intended design. Existing generators still have different input formats.
+Try the [regional house studies](https://zborov-lab.bodikp.chatgpt.site/houses.html). The [resolver](../assets/architecture/resolve.js) accepts these dimensions in metres. The world supplies the building's stable ID, placement, orientation, surveyed footprint when available and the period being shown.
 
 ```json
-{ "template": "HOUSE-3", "width": 8, "depth": 14 }
+{ "template": "fricka", "width": 6, "depth": 14 }
 ```
 
 Suppose a dated photograph establishes the roof covering for this house in 2026. Store only the following change in its 2026 record, alongside the source reference.
 
 ```json
-{ "roof": { "material": "MATERIAL-8" } }
+{ "roof": { "material": "standing" } }
 ```
 
-The roof keeps its pitch and outline. The walls, windows and gutters still follow the template. If the template later gains better window recesses, this house gets them too. If its default roof covering changes, this house keeps `MATERIAL-8`. Improvements to `MATERIAL-8` itself still reach the house. Removing the override restores the current default.
+The roof keeps its pitch and outline. The walls, windows and gutters still follow the template. If the template later gains better window recesses, this house gets them too. If its default roof covering changes, this house keeps `standing`. Improvements to `standing` itself still reach the house. Removing the override restores the current default.
 
 **Omitted fields inherit.** Save only the choices the author made. Copying the fully generated house into its record would freeze all its defaults. Represent a known absence explicitly, such as a house with no chimney.
 
-`HOUSE-3` and `MATERIAL-8` are illustrative. Reuse existing IDs. For example, [H3](../assets/household/homes.js) is the Podhradie household study, and [`standing`](../assets/materials/architecture.js) is a roof finish backed by the `seam` surface. A regional study alone cannot place a house at a Zborov address.
+The example is hypothetical. The [Frička study](../assets/architecture/catalog.js) draws on IN-13, BK-006 and BK-016. The photographs show a surviving house in 2010. They do not establish its original roof covering or place a copy in Zborov. The older [H1–H6 studies](../assets/household/homes.js) include editable domestic interiors. Their IDs are separate from the historical layout's H1–H245 placement IDs.
+
+## Regional houses in practice
+
+1. **Record the precedent.** Add dated observations to the [bilingual register](../research/README.md). For Street View keep the panorama ID, heading and capture date. Link from the catalogue using the source ID. Do not commit panorama pixels. The existing [Duklianska](../packages/world/duklianska.js), [upper street](../packages/world/upper.js) and [Šarišská](../packages/world/sariska.js) notes document interpreted façades. Watch for obscured openings and later alterations. At Duklianska 27 the earlier red roof in SV-024 and the dark roof in SV-025–027 describe different observed states.
+2. **Describe the transferable feature.** Each [family](../assets/architecture/catalog.js) has a stable ID, period, example dimensions, construction settings, source IDs and a short account of what transfers and what remains an estimate. The same rule applies to shrubs. For a new elevation use [shared components](../assets/architecture/front.js), [surface recipes](../assets/materials/architecture.js) and the [rectangular builder](../assets/architecture/house.js). Keep the building and part names stable when seeding variation. The surface batch uses metric UVs across the triangles of each roof slope.
+3. **Fit only compatible buildings.** The [world adapter](../packages/world/regional.js) chooses an exposed front from the registered frontage or road bearing. The family selector uses building use, proportions and height. It leaves unsupported uses, steep thresholds, party walls and individually recorded fronts alone. The modern shell keeps the established ring, roof planes and collision prism. The existing daylight chart slots stay in order. Replacement surfaces receive live lighting. The historical builder fits rectangular plans and allows an entrance from either an end approach or a courtyard. These assignments are inferences.
+4. **Apply local evidence separately.** Put sparse entries in the adapter's `renovations` map keyed by placement ID. Each entry has `from`, optional inclusive `to`, the local register ID in `source` and `values`. Allowed fields are `roof.material`, `frame` and `chimney`. Resolve overlapping claims before publishing. Never use a precedent as an address-specific source without local evidence. The default map is empty. Inspect `estates[year].architecture` for the placement, origins, template sources, entrance and review camera. A sampled pigment has its own origin, independent of the inferred covering.
+5. **Check the transfer.** Run `node --test tests/architecture.test.js` and the shared checks below. The [Lab build](../tools/build-regional.mjs) validates dates and links, counts included and excluded placements and selects camera views with clearance. Inspect `dist/regional.json`, the study and the production links. Check at least one street outside the references, such as Hlavná or Bardejovská. A clear camera verifies visibility only. Check the actual openings against a local source before upgrading confidence.
+
+### First village fit
+
+| Period | Accepted placements | Inferred homes | Service buildings | Other placements |
+| --- | ---: | ---: | ---: | --- |
+| 2026 | 1,714 | 653 | 577 | 69 individual designs, 20 recorded fronts, 395 other uses or unsuitable fits |
+| 1955 | 210 | 171 | 28 | 11 unsuitable fits |
+
+These counts refer to the settlement builder. The geometry audit also includes four landmarks in 2026. Of 32 families, 30 currently have examples in the village. Two flat-roof studies stay in the Lab while their match to mapped roof shapes is uncertain. The 115 inferred planting groups use [three shrub forms](../assets/vegetation/shrubs.js) supported by the recorded Street View notes. Species, exact locations and flower colours remain uncertain. These are exterior studies. Detailed interiors, evidence for individual houses, gate access and path connections require separate checks.
 
 ## Decide where a change belongs
 
@@ -59,7 +76,7 @@ Keep authored inputs sparse. Generate complete geometry, collision, attachment p
 
 ## Roadmap
 
-The [domestic studies](household.md), [G7 survey](g7.md), [G8 experiment](g8.md) and [G9–G13 street work](duklianska-2026.md) give us reference cases. G14–G20 are planned steps. A working Lab example is the start of a phase. The last column describes how to demonstrate its result.
+The [domestic studies](household.md), [G7 survey](g7.md), [G8 experiment](g8.md) and [G9–G13 street work](duklianska-2026.md) give us reference cases. The [first regional fit](#regional-houses-in-practice) implements the shared house workflow in G14–G17. Further work includes migrating custom joinery and documenting individual renovations. A working Lab example is the start of a phase. The last column describes how to demonstrate its result.
 
 | Phase | Work | How to verify it |
 | --- | --- | --- |

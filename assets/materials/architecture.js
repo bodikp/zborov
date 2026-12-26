@@ -11,6 +11,9 @@ export const architecture={
   limewash: {id:'limewash',wear:.05,contrast:.15,bump:.11},
   skim:     {id:'smooth',wear:.05,contrast:.19,bump:.12},
   clay:     {id:'beaver',wear:.21,contrast:1.18,bump:1.17},
+  shake:    {id:'shake',wear:.37,contrast:.94,bump:.92},
+  ribbed:   {id:'corrugated',wear:.29,contrast:.76,bump:.87,metalness:.28},
+  roughcast:{id:'stucco',wear:.21,contrast:.44,bump:.51},
   standing: {id:'seam',wear:.23,contrast:.84,bump:.78},
   ashlar:   {id:'sandstone',wear:.14,contrast:.64,bump:.65},
   joinery:  {id:'planed',wear:.18,contrast:.48,bump:.35},
@@ -78,7 +81,7 @@ export function finishLibrary(cpu=false){
     const m=mesh.material,{bump,gain,ao,roughness,metalness}=parameters(name,options);
     Object.assign(m,get(name,options));
     if(name==='limewash'||name==='skim')mineralWall(mesh);
-    else metricUV(mesh.geometry);
+    else if(!mesh.geometry.userData.metric)metricUV(mesh.geometry);
     m.normalScale.setScalar(bump);
     m.color.multiplyScalar(gain);
     m.aoMapIntensity=ao;

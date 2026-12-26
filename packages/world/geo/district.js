@@ -87,7 +87,7 @@ function roof(P,pts,e,rise,hip,roofMat,tone,wall,cross){
  }
  return height
 }
-export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear,variant){
+export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear,variant,regional,sampledTone){
  const {id,x,z,a,w,d}=p, [ring,eaves,shared]=data[id]
  const local=([u,v])=>[(u-x)*cos(a)-(v-z)*sin(a),(u-x)*sin(a)+(v-z)*cos(a)]
  const points=ring.map(local), edge=eaves.map(local)
@@ -96,7 +96,6 @@ export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear
  const F=!barn&&frontage(id,x,z,a,w,d)
  const hip=F?.s?.[3]??(seed<.34?.32:.99)
  const cross=F&&hip===1&&abs(sin(F.t))<.5
- const level=roof(P,edge,e,rise,hip,mat,tone,face,cross)
  let fav=-1,best=-1
  const axes=points.map(([u,v],i)=>{
   const [X,Z]=points[(i+1)%points.length],l=hypot(X-u,Z-v),t=Math.atan2(v-Z,X-u),mx=(u+X)/2,mz=(v+Z)/2
@@ -106,6 +105,9 @@ export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear
   }
   return {l,t,mx,mz}
  })
+ const skin=regional?.fitted(p,{axes,shared,terrain,F,hip,eave:e,rise,mat,sampledTone,wall:face})
+ if(skin)P.skin(skin.surface)
+ const level=roof(P,edge,e,rise,hip,mat,tone,face,cross)
  // The closed collision prism uses the very same wall ring as the visible model.
  P.prism(points,base,e)
  for(let [i,{l,t,mx,mz}] of axes.entries()){
@@ -113,6 +115,7 @@ export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear
   if(l<.0001)continue
   P.face(wood?'oak':'wall',face,v(A,base),v(B,base),v(B,e-.122),v(A,e-.122),.59)
   if(shared.includes(i)||l<.48)continue
+  if(skin)fine.skin(()=>true)
   const {B:box,Q}=fine.turned(mx,mz,t)
   if(variant?.edge===i){
    variant.dress(fine.turned(mx,mz,t),{e,l,base,terrain:[terrain[i],terrain[(i+1)%terrain.length]]})
@@ -123,7 +126,7 @@ export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear
    let off=mx*sin(t)+mz*cos(t),len=l
    // Position ornament on the wall plane, including offset wings.
    let shifted={...F,l:len,g:off*2,t}
-   const proxy={turned:(u,r,T)=>fine.turned(mx,mz,T)}
+   const proxy={turned:(u,r,T)=>fine.turned(mx,mz,T),endFacade:()=>fine.skin(null)}
    dress(proxy,shifted,id,e,rise,seed,v=>{
     const X=x+mx*cos(a)+mz*sin(a),Z=z-mx*sin(a)+mz*cos(a)
     return clear({x:X+sin(a+t)*v,z:Z+cos(a+t)*v,w:l,d:.4,a:a+t})
@@ -144,6 +147,7 @@ export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear
    pane(door?'oak':'glass',door?0x6e4934:0x334453,u,yy,.078,ww,h)
   }
  }
+ if(skin){P.skin(skin.chimney?null:()=>true);fine.skin(null)}
  if(!barn&&w>3&&d>2.5&&rise>.22){
   let u=-w*.19,r=0
   if(!inside(points,u,r)){let q=points[0];u=.81*q[0];r=.81*q[1]}
@@ -152,6 +156,7 @@ export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear
    P.block('stone',0x786352,u,h+1.07,r,.68,.15,.8)
   }
  }
+ if(skin)P.skin(null)
 }
 function inside(a,x,z){
  let flag=false

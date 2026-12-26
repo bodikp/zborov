@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regional houses · Zborov Lab</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="houses.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<header><a class="brand" href="./"><img src="mark.svg" width="32" height="32" alt="">Zborov Lab</a>
+  <a href="./#houses">House library</a><a id="village" href="production.html#regional-2026">Explore village ↗</a>
+</header>
+<main>
+  <div class="mast">
+    <div><small id="folio">Šariš · Regional houses</small><h1 id="title">Regional houses</h1></div>
+    <div class="selector"><button id="prev" aria-label="Previous family">←</button>
+    <select id="family" aria-label="House family"></select><button id="next" aria-label="Next family">→</button></div>
+  </div>
+  <div class="layout">
+    <section>
+      <div id="frame">
+        <canvas id="view" aria-label="Interactive architectural study. Drag to orbit and pinch to zoom."></canvas>
+        <div class="stamp" id="size"></div>
+        <div class="cameras"><button id="threequarter">Orbit</button><button id="front">Front</button><button id="side">Side</button></div>
+        <p id="error" role="alert" hidden></p>
+      </div>
+      <div class="caption"><span>Drag to orbit · Pinch or scroll to zoom</span><span id="finish"></span></div>
+      <div class="evidence">
+        <div><small>Design evidence</small><p id="basis"></p><div id="references"></div></div>
+        <div><small>Planting</small><p id="plantBasis"></p><div id="plantRefs"></div></div>
+      </div>
+    </section>
+    <aside>
+      <div class="row"><h2>Study settings</h2><button id="reset">Reset</button></div>
+      <label for="width">Width <output for="width" id="w"></output></label>
+      <input type="range" id="width" min="4" max="22" step=".5">
+      <label for="depth">Depth <output for="depth" id="d"></output></label>
+      <input type="range" id="depth" min="4" max="24" step=".5">
+      <label for="roof">Roof covering</label><select id="roof"></select>
+      <label for="windows">Window frames</label><select id="windows"></select>
+      <label for="plant">Garden</label><select id="plant"></select>
+      <div class="adoption">
+        <small id="period"></small>
+        <h2 id="adopted">Village examples</h2>
+        <p id="limits"></p>
+        <div id="examples"></div>
+      </div>
+    </aside>
+  </div>
+  <details><summary>Village coverage and limits</summary>
+    <div id="coverage"></div>
+    <p>Street View links open Google Maps. The descriptions use the project's recorded observations. A source supports a design feature at its original location. It cannot establish that feature at another address. Regional plans and surviving houses give possible forms for 1955. They do not confirm survival at a particular plot.</p>
+    <p>The study has a rectangular plan. A fitted 2026 house keeps its mapped outline, existing roof planes and any aerial roof colour sample. The covering, unrecorded openings and garden are estimates. Changes here affect this preview only.</p>
+  </details>
+</main>
+<script type="module" src="houses.js"></script>
+</body></html>

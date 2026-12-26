@@ -14,6 +14,9 @@ const village='Village', streets='Streets', farms='Construction & farmsteads';
 const sceneGroup = item => item.study ? farms : item.street ? streets : 'Landscapes';
 const links = [
   ['materials','Photo Lab · Materials','References · M1–M5','materials.html','photo','References'],
+  ['houses','Regional houses','1955 and 2026 · Design evidence','houses.html','yard',farms,'G14 G15 G16 G17 templates shrubs Street View'],
+  ['scenes','Regional houses','Village placements · 2026','production.html#regional-2026','yard',village,'G17 catalogue',2026],
+  ['scenes','Regional farmsteads','Village placements · 1955','production.html#regional-1955','yard',village,'G17 catalogue',1955],
   ['houses','Photo Lab · Furnished rooms','12 interior comparisons','rooms.html','photo','References'],
   ['landmarks','Photo Lab','Landmark records · Camera editor','landmarks.html','photo','References','cameras editor'],
   ['landmarks','Makovica Castle','Zborovský hrad · ruins','world/?asset#castle','forest','Landmarks','castle 2026',2026],

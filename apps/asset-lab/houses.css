@@ -1,0 +1,71 @@
+@font-face{font-family:DM;src:url(vendor/dm-sans-latin-wght-normal.woff2)}
+@font-face{font-family:News;src:url(vendor/newsreader-latin-wght-normal.woff2)}
+@font-face{font-family:News;src:url(vendor/newsreader-latin-ext-wght-normal.woff2);unicode-range:U+0100-024F}
+:root{--ink:#19392f;--paper:#f8f7f1;--line:#d6d9ce;--warm:#974823;color:var(--ink);background:var(--paper);font:15px/1.45 DM,system-ui,sans-serif}
+*{box-sizing:border-box}
+body,h1,h2{margin:0}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:var(--warm)}
+header,.brand,.selector,.mast,.caption,.row,label,.cameras{display:flex;align-items:center;gap:12px}
+header{padding:0 4%;height:68px;border-bottom:1px solid var(--line);background:#fffef9;gap:25px;font-weight:600;font-size:14px}
+.brand{font:600 25px News,Georgia,serif;text-decoration:none;letter-spacing:-1px}
+#village{margin-left:auto}
+main{max-width:1560px;margin:auto;padding:32px 4% 60px}
+small{font-size:11px;font-weight:750;letter-spacing:1.65px;text-transform:uppercase}
+.mast,.caption,.row,label{justify-content:space-between}
+.mast{align-items:end;margin-bottom:23px}
+h1,h2{font-family:News,Georgia,serif;line-height:1;font-weight:480}
+h1{font-size:clamp(36px,4.6vw,68px);letter-spacing:-.043em;margin:10px 0 -5px}
+h2{font-size:26px;letter-spacing:-.03em}
+.layout,.evidence,#coverage{display:grid;gap:clamp(22px,3vw,50px);grid-template-columns:minmax(0,1fr) minmax(272px,26%)}
+section,aside{min-width:0}
+#frame{position:relative;height:clamp(390px,58vh,730px);border-radius:9px;overflow:hidden;background:linear-gradient(#99b8ca,#eef2ec 64%,#c3c996)}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+button,select{font:inherit;color:inherit;height:42px;border:1px solid #c9cec2;border-radius:7px;background:#fffef9;padding:0 12px;cursor:pointer;max-width:100%}
+button:hover,button[aria-pressed=true]{color:#fff;background:var(--ink)}
+select{width:100%}
+.selector{gap:6px;min-width:318px}
+.selector select{min-width:0;font-weight:600}
+.selector button{font-size:20px}
+.cameras,.stamp,#error{position:absolute;left:16px;border-radius:7px;background:#fffef9ee}
+.cameras{bottom:16px;gap:0;padding:4px}
+.cameras button,#reset{height:34px;background:transparent;border:0;font-size:14px;font-weight:600}
+.cameras button:hover,.cameras button[aria-pressed=true]{background:var(--ink)}
+.stamp{top:16px;font-size:13px;padding:7px 12px;font-weight:600}
+#error{top:40%;right:16px;padding:14px}
+.caption{margin:11px 0 24px;font-size:13px;color:#546458}
+aside,.adoption,.evidence,details{border-top:1px solid var(--ink);padding-top:18px}
+.row{margin-bottom:4px}
+#reset{color:var(--warm);padding:0;text-decoration:underline;text-underline-offset:4px}
+label{margin:15px 0 6px;font-size:14px;font-weight:600}
+output{font-variant-numeric:tabular-nums;color:var(--warm)}
+input{width:100%;margin:7px 0;accent-color:var(--ink)}
+.adoption,details{margin-top:26px}
+.adoption h2{margin-top:10px}
+p{margin:8px 0 12px;color:#45584e}
+.evidence{grid-template-columns:1.7fr 1fr;border-top-color:var(--line)}
+#references a,#plantRefs a,#examples a{display:block;width:fit-content;font-size:14px;margin:9px 0}
+summary{cursor:pointer;font-weight:600}
+#coverage{grid-template-columns:1fr 1fr;margin:20px 0}
+details p{max-width:78ch}
+@media(max-width:920px){
+ .mast{align-items:start;flex-direction:column;gap:22px}
+ .selector{min-width:0;width:min(100%,430px)}
+ .layout{grid-template-columns:minmax(0,1fr) 242px}
+ .evidence{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+ header{height:55px;gap:13px;font-size:12px}
+ .brand{font-size:20px;gap:4px}
+ .brand img{width:23px}
+ main{padding-top:20px}
+ .mast{margin-bottom:12px;gap:16px}
+ .layout,#coverage{display:flex;flex-direction:column}
+ section{display:contents}
+ .caption{margin:-12px 0 0;font-size:12px}
+ .evidence{order:3}
+ #frame{height:clamp(265px,46vh,430px)}
+ .stamp{left:9px;top:9px}
+ .cameras{bottom:9px;left:9px}
+}
+@media(max-width:405px){.brand img{display:none}.caption span+span{display:none}}

@@ -30,7 +30,7 @@ export function painter(maps,group,bodies,tag){
    bodies.push({x:X,z:Z,y:Y-h/2,y2:Y+h/2,w:w*scale,d:d*scale,a:rot+a})
    return bodies[bodies.length-1]
  }
- let feature,coat,zone=0,archived=false
+ let feature,coat,skin,zone=0,archived=false
  // Omitted ornament has no triangles, shadows, survey faces or collisions.
  // Keep only its receiver slots in the old village daylight table.
  function reserve(draw){
@@ -70,7 +70,7 @@ export function painter(maps,group,bodies,tag){
   b.P.push(...A,...B,...D,...E);b.U.push(0,0,w,0,(w+W)*.5,h,(w-W)*.5,h)
   const s=typeof shade==='number'?[shade,shade,1,1]:shade
   for(const f of s)b.C.push(rgb[0]*f,rgb[1]*f,rgb[2]*f)
-  if(archived)return
+  if(archived||skin?.(m,c,A,B,D,E,shade))return
   b.I.push(i,i+1,i+2)
   if(W>1e-5)b.I.push(i,i+2,i+3)
  }
@@ -197,5 +197,5 @@ export function painter(maps,group,bodies,tag){
   const ring=points.map(([u,v])=>{const [x,,z]=xyz(u,0,v);return [x,z]})
   bodies.push({ring,y:y0+y,y2:y0+y2})
  }
- return {coat:value=>coat=value,sill,reserve,frame,world,xyz,rect,quad,face,block,roof,turned,round,finish,prism,trace,zone:n=>zone=n}
+ return {skin:fn=>skin=fn,coat:value=>coat=value,sill,reserve,frame,world,xyz,rect,quad,face,block,roof,turned,round,finish,prism,trace,zone:n=>zone=n}
 }

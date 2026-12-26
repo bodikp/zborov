@@ -56,6 +56,7 @@ export function dress(fine,F,id,e,rise,seed,clear){
   }
  }
  if(id=="50952278"){B("plain",0xaa3023,0,e*.42,.74,l*.8,.23,1.49);B("stone",0xcb856a,0,e*.51,.57,l*.91,.21,1.2);for(let j=-12;j<=12;j++)B("metal",0x292621,j*l*.036,e*.51+.49,1.13,.046,.93,.053);B("metal",tin,0,e*.51+.94,1.13,l*.9,.07,.08)}
+ fine.endFacade?.()
  const v=Math.min(4,offset-g/2-1.65)
  if(id==="50952069"||v<1.6||xDuk(F)||l<5||!clear(v))return
  const iron=id=='50952505'||id=='50952507'?0x983a33:0x49443d

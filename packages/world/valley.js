@@ -1,10 +1,13 @@
+import {construction} from '../../assets/architecture/batch.js'
+import {coverings} from '../../assets/architecture/catalog.js'
+import {regionalBuilder} from './regional.js'
 import {streetLayer} from './streetLayer.js'
 import {forecourts} from './precincts.js'
 import {finishLibrary,applyLandmarkFinish} from '../../assets/materials/architecture.js'
 import {illuminate,finishPanels} from './studio/light.js'
 import {sectors} from './sector.js'
-import {extras,understory,sophiaYard,streetGable} from './studio/add.js'
-import {frontage,dress,sidewalks} from './frontage.js'
+import {understory,sophiaYard} from './studio/add.js'
+import {frontage,sidewalks} from './frontage.js'
 import {sarHouse,sarisById} from './sariska.js'
 import canopy from './tree25.json' with {type:'json'}
 import {byId,renderHouse} from './duklianska.js'
@@ -102,8 +105,12 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
   const precincts=[{x:1,z:.86,w:28,d:18,a:.08},{x:26,z:162,w:24,d:19,a:.205},{x:96,z:-333,w:38,d:17,a:.22},{x:76,z:-316,w:9,d:9,a:0}]
   const noBuild=[...precincts,...crossings.map(([a,b,x,z,w])=>({x:(x+a)/2,z:(z+b)/2,a:Math.atan2(b-z,x-a),w:hypot(x-a,z-b),d:w+.62}))]
   const index=spatial([...noBuild,...roads])
-  if(now)for(let [id,x,z,w,d,a]of layout.b)index.add({x,z,w,d,a})
+  if(now)for(let [id,x,z,w,d,a]of layout.b)index.add({id,x,z,w,d,a})
   const collides=p=>index.hit(p,overlaps)
+  const architecture=[],regionalBatch=construction()
+  const free=(r,id)=>!index.hit(r,(q,o)=>o.id!==id&&overlaps(q,o))&&
+    (now||!layout.b.some(([k,x,z,w,d,a])=>k!==id&&overlaps(r,{x,z,w,d,a})))
+  const regional=maps.study?null:regionalBuilder(regionalBatch,architecture,roads,building,free)
   let reduced=0
   for(let [id,x,z,W,L,a,ht]of layout.b){
     if(now&&maps.study&&!maps.study.include(x,z))continue
@@ -114,12 +121,12 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
      if(collides(p))continue
      reduced++
     }
-    if(!now)index.add(p)
+    if(!now)index.add({...p,id})
     if(now)p.ring=traced[id][0]
     w=p.w;d=p.d
     accepted.push({...p,id})
     const [X,Z]=at(x,z),floor=H(X,Z),b=building.block
-    let barn=now?ht<3.5:seed>.84,high=now&&ht>7.6
+    let barn=now?ht<3.5:seed>.84
     let e=now?Math.min(12,Math.max(2.65,ht-.23*d)):barn?2.84:3.48+seed*.67
     let rise=now?min(d*.38,ht*.42):d*(barn?.39:.55)
     let wood=barn||!now&&seed<.16,face=wood?0x815e3f:amber[~~(seed*amber.length)]
@@ -162,48 +169,36 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
       tone=F?.s?.[1]??roofTones[sample]??tone
       if(ht<3.1){e=2.3;rise=min(.68,d*.27)}
       const variant=maps.study?.variant(id)
-      fitted(building,fine,{...p,id},e,rise,variant?.wall??face,tone,sample==='red'?'ceramic':sample?'metal':tile?'tile':'slate',barn,wood,detail,seed,r=>!collides(r),variant)
+      fitted(building,fine,{...p,id},e,rise,variant?.wall??face,tone,sample==='red'?'ceramic':sample?'metal':tile?'tile':'slate',barn,wood,detail,seed,r=>!collides(r),variant,regional,roofTones[sample])
       continue
     }
-    b(wood?'oak':'wall',face,0,(e+base)*.5,0,w,e-base,d,0,true,.59)
-    if(detail)b('stone',0x907a65,0,(.51+base)/2,0,w+.11,.51-base,d+.11)
-    let hip=seed<.34?.32:.96
-    const sample=now&&samples[id]?.[0]
-    if(sample)tone=roofTones[sample]
-    if(F){
-      hip=F.s[3]??hip;tone=F.s[1]??tone
-      if(hip<.1){rise=.15;hip=.97}
-      dress(fine,F,id,e,rise,seed,v=>{
-        let r={x:x+sin(a+F.t)*(F.g/2+v),z:z+cos(a+F.t)*(F.g/2+v),w:F.l,d:.4,a:a+F.t}
-        return !collides(r)&&!layout.b.some(([k,x,z,w,d,a])=>k!==id&&overlaps(r,{x,z,w,d,a}))
-      })
+    if(!regional?.historical(p,id,e,base)){
+      b(wood?'oak':'wall',face,0,(e+base)*.5,0,w,e-base,d,0,true,.59)
+      if(detail)b('stone',0x907a65,0,(.51+base)/2,0,w+.11,.51-base,d+.11)
+      let hip=seed<.34?.32:.96
+      building.roof(tile?'tile':'slate',tone,0,e,0,w+.86,d+.86,rise,w*hip,.02)
+      if(!barn){
+        b('wall',0xa8856d,-w*.19,e+rise*.83,0,.58,1.72+rise*.36,.73)
+        if(detail)b('stone',0x77544a,-w*.19,e+rise*1.01+.87,0,.73,.16,.85)
+      }
+      for(let [t,g,l] of [[0,d,w],[PI,d,w],[PI*.5,w,d],[-PI*.5,w,d]]){
+       const {B,Q}=fine.turned(sin(t)*g/2,cos(t)*g/2,t)
+       const panes=min(7,max(1,~~(l/3)))
+       for(let j=0;j<panes;j++){
+         let u=l*((j+.5)/panes-.5),door=j===1&&t===0,oy=door?1.21:1.84
+         if(barn&&!door)continue
+         const ww=door?1.23:1.12,h=door?2.39:1.45
+         const patch=(col,xx,yy,v,W,Y)=>Q('plain',col,[xx-W/2,yy-Y/2,v],[xx+W/2,yy-Y/2,v],[xx+W/2,yy+Y/2,v],[xx-W/2,yy+Y/2,v])
+         if(detail){
+          B('oak',wood?0xd5ceb0:seed>.5?0x5f4937:0x45574f,u,oy,.055,ww+.23,h+.24,.13)
+          if(!door)B('wall',0xddccac,u,oy-h/2-.13,.17,ww+.37,.12,.31)
+          patch(door?0x714d35:0x293537,u,oy,.128,ww,h)
+          if(!door){patch(0xe4d5b2,u,oy,.151,.067,h);patch(0xe4d5b2,u,oy+.24,.148,ww,.058)}
+         }else patch(door?0x644739:0x273136,u,oy,.076,ww,h)
+       }
+      }
     }
-    const cross=F&&F.s[3]===1&&abs(sin(F.t))<.5
-    if(F&&F.s[3]===1)streetGable(building,id,F,e,rise,sample==='red'?'ceramic':'metal',tone,face)
-    else building.roof(sample?(sample==='red'?'ceramic':'metal'):tile?'tile':'slate',tone,0,e,0,w+.86,d+.86,rise,cross?.02:w*hip,cross?d:rise===.15?d:.02)
-    if(now&&!barn)extras(building,id,x,z,a,w,d,e,rise,cross,hip,tone,seed,!!F)
-    if(!barn){
-      b('wall',0xa8856d,-w*.19,e+rise*.83,0,.58,1.72+rise*.36,.73)
-      if(detail)b('stone',0x77544a,-w*.19,e+rise*1.01+.87,0,.73,.16,.85)
-    }
-    for(let [t,g,l] of [[0,d,w],[PI,d,w],[PI*.5,w,d],[-PI*.5,w,d]]){
-     if(F&&cos(t-F.t)>.99)continue
-     const {B,Q}=fine.turned(sin(t)*g/2,cos(t)*g/2,t)
-     const panes=min(7,max(1,~~(l/3)))
-     for(let j=0;j<panes;j++)for(let n=0;n<(high?2:1);n++){
-       let u=l*((j+.5)/panes-.5),door=n===0&&j===1&&t===0,oy=door?1.21:1.84+n*e*.45
-       if(barn&&!door)continue
-       const ww=door?1.23:1.12,h=door?2.39:1.45
-       const patch=(col,xx,yy,v,W,Y)=>Q(now&&!door&&ww===W?'glass':'plain',col,[xx-W/2,yy-Y/2,v],[xx+W/2,yy-Y/2,v],[xx+W/2,yy+Y/2,v],[xx-W/2,yy+Y/2,v])
-       if(detail){
-        B('oak',wood?0xd5ceb0:seed>.5?0x5f4937:0x45574f,u,oy,.055,ww+.23,h+.24,.13)
-        if(!door)B('wall',0xddccac,u,oy-h/2-.13,.17,ww+.37,.12,.31)
-        patch(door?0x714d35:0x293537,u,oy,.128,ww,h)
-        if(!door){patch(0xe4d5b2,u,oy,.151,.067,h);patch(0xe4d5b2,u,oy+.24,.148,ww,.058)}
-       }else patch(door?0x644739:0x273136,u,oy,.076,ww,h)
-     }
-    }
-    if(detail&&seed>.4&&!now){
+    if(detail&&seed>.4){
      for(const s of [-1,1]){
       let z1=(d/2+1.6)*s
       let rail={x:x+sin(a)*z1,z:z+cos(a)*z1,w:w-.85,d:.15,a}
@@ -217,6 +212,14 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
   if(now)sidewalks(fine,(x,z,h)=>{let [X,Z]=at(x,z);return [X,H(X,Z)+h,Z]},p=>!collides(p))
   if(now){forecourts(fine);sophiaYard(fine)}
   building.finish();fine.finish()
+  if(architecture.length){
+    const live=typeof window!=='undefined'&&!maps.surveyOnly
+    const parts=regionalBatch.finish(group(local),live?finishLibrary(true):null)
+    for(const mesh of parts.children){
+      if(coverings.includes(mesh.name.split(' · ')[1]))roofs.push(mesh)
+      if(live)sectors(mesh,false,175)
+    }
+  }
   const treeData=[[],[],[]]
   function tree(x,z,h,i){
    if(now&&maps.study&&!maps.study.include(x,z))return
@@ -266,7 +269,7 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
     }
     layer.castShadow=true;layer.receiveShadow=false;gardens.add(layer)
   }
-  estates[year]={accepted,groves,reduced,roads,layout,solids,fences}
+  estates[year]={architecture,accepted,groves,reduced,roads,layout,solids,fences}
   // Use the rendered roof surfaces for flight, including the unusual spires.
   for(let g of [local,...layer])for(let child of g.children)
     if(/ · (ceramic|tile|slate|metal)$/.test(child.name)||child.name.startsWith('Crossings'))roofs.push(child)

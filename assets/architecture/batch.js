@@ -1,0 +1,75 @@
+import * as T from 'three';
+import {span} from '../materials/catalog.js';
+import {architecture} from '../materials/architecture.js';
+
+// Draw by surface, including the parts common to different buildings. Keep
+// projected courses continuous over triangulated hips and irregular eaves.
+export function construction(){
+  const groups=new Map(),pigment=new T.Color(),cache=new Map();
+  const a=new T.Vector3(),b=a.clone(),n=a.clone(),u=a.clone(),v=a.clone();
+  function quad(name,c,A,B,C,D,shade=1){
+    a.fromArray(A);b.fromArray(B).sub(a);n.fromArray(D).sub(a);
+    n.crossVectors(b,n);
+    if(n.lengthSq()<1e-13)return;
+    n.normalize();
+    u.set(n.z,0,-n.x);
+    if(u.lengthSq()<1e-9)u.set(1,0,0);
+    u.normalize();v.crossVectors(n,u);
+    let batch=groups.get(name);
+    if(!batch)groups.set(name,batch={positions:[],colors:[],uv:[],indices:[]});
+    const {positions,colors,uv,indices}=batch,i=positions.length/3;
+    let rgb=c;
+    if(!Array.isArray(c)){
+      if(!cache.has(c))cache.set(c,pigment.set(c).toArray());
+      rgb=cache.get(c);
+    }
+    let k=0;
+    for(const point of [A,B,C,D]){
+      positions.push(...point);
+      const f=Array.isArray(shade)?shade[k]:k<2?shade:1;
+      for(let j=0;j<3;j++)colors.push(Math.min(255,Math.round(rgb[j]*f*255)));
+      b.fromArray(point);
+      uv.push(b.dot(u)*1000/span,b.dot(v)*1000/span);
+      k++;
+    }
+    indices.push(i,i+1,i+2);
+    if(C!==D&&b.fromArray(C).distanceToSquared(a.fromArray(D))>1e-10)indices.push(i,i+2,i+3);
+  }
+  function finish(group,library){
+    for(const [name,b] of groups){
+      const g=new T.BufferGeometry();
+      g.setAttribute('position',new T.Float32BufferAttribute(b.positions,3));
+      g.setAttribute('color',new T.Uint8BufferAttribute(b.colors,3,true));
+      g.setAttribute('uv',new T.Float32BufferAttribute(b.uv,2));
+      g.userData.metric=true;
+      g.setIndex(b.indices);g.computeVertexNormals();g.computeBoundingSphere();
+      const m=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,
+        roughness:name==='glass'?.23:name==='metal'?.55:.92,metalness:name==='metal'?.2:0});
+      const mesh=new T.Mesh(g,m);
+      mesh.name='Regional · '+name;
+      mesh.castShadow=mesh.receiveShadow=true;
+      if(library&&Object.hasOwn(architecture,name))library.apply(mesh,name);
+      group.add(mesh);
+    }
+    groups.clear();
+    return group;
+  }
+  return {quad,finish};
+}
+
+// Attach parts in the coordinate system of a wall, +z pointing outdoors.
+export function toolsFor(batch,point){
+  const quad=(m,c,A,B,C,D,s)=>batch.quad(m,c,point(...A),point(...B),point(...C),point(...D),s);
+  const pane=(m,c,x,y,z,w,h,s)=>quad(m,c,[x-w/2,y-h/2,z],[x+w/2,y-h/2,z],
+    [x+w/2,y+h/2,z],[x-w/2,y+h/2,z],s);
+  function box(m,c,x,y,z,w,h,d){
+    const row=t=>[[-1,1],[1,1],[1,-1],[-1,-1]].map(([i,j])=>point(x+i*w/2,t,z+j*d/2));
+    const lo=row(y-h/2),hi=row(y+h/2);
+    for(let k=0;k<4;k++){
+      const j=(k+1)%4;
+      batch.quad(m,c,lo[k],lo[j],hi[j],hi[k],.77);
+    }
+    batch.quad(m,c,...hi);batch.quad(m,c,...lo.reverse());
+  }
+  return {quad,pane,box};
+}

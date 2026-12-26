@@ -90,6 +90,7 @@
     "packages/world/ramp.js",
     "packages/world/render.js",
     "packages/world/resolve.js",
+    "packages/world/regional.js",
     "packages/world/roads.js",
     "packages/world/roof25.json",
     "packages/world/rooftops.js",

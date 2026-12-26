@@ -3,6 +3,9 @@ import {getViews,aimStreet,benchmark} from './streetTour.js';
 import {walkPose,reviewPose,panorama,nearest,extent,pilot,entrancePose} from './streetRoute.js';
 import {at} from './atlas.js';
 import {H} from './land.js';
+import {estates} from './valley.js';
+import {reviewCamera} from './regional.js';
+import {familyById} from '../../assets/architecture/catalog.js';
 import {connectCamera,readCamera} from '../../assets/scenes/lab-camera.js';
 import {init} from './engine.js';
 import {homestead} from '../../assets/scenes/homestead.js';
@@ -14,7 +17,8 @@ const $=id=>document.getElementById(id);
 // of the 2026 camera register and its isolated daylight pages.
 const studies=landmarks.filter(p=>['manor','sophia','margaret','chapel'].includes(p.id))
   .map(p=>({...p,id:p.id+'-1955',source:p.id,year:1955,label:p.label+' · Study',title:p.title+' · Approximate exterior'}));
-const scenes=[...landmarks,...studies,{id:'duklianska',title:'G13 · Duklianska',label:'Duklianska · G13',year:2026}];
+const regional=[2026,1955].map(year=>({id:'regional-'+year,title:'Regional houses',label:'Regional houses',year,kind:'regional'}));
+const scenes=[...landmarks,...studies,...regional,{id:'duklianska',title:'G13 · Duklianska',label:'Duklianska · G13',year:2026}];
 const cameras={duklianska:3,manor:0,sophia:1,footbridge:2,village:3,'village-1955':3,
   bridge:4,margaret:5,chapel:6,valley:7,homestead:3};
 const place=$('place'),panel=$('panel'),message=$('notice');
@@ -60,7 +64,8 @@ function route(){
   $('geometry').hidden=id==='duklianska';
   stopStreet();
   $('context').textContent=kind==='demo'?'Fictional furnished yard · Integration study':title+' · '+year;
-  const sceneId=current.source?'village-1955':id;
+  const sceneId=current.source?'village-1955':kind==='regional'?(year===1955?'village-1955':'village'):id;
+  $('familyLink').hidden=kind!=='regional';
   connectCamera($('geometry'),'./world/?scene#'+sceneId,sceneId,pose);
   window.updateStudy?.({page:'production',id:sceneId,title:current.label+' · '+year,year,pose,from:'production',active:'render',settings:()=>{toggle(true);$('light').focus()}});
   $('comparisonLink').hidden=!['sophia','homestead','duklianska'].includes(id);
@@ -69,6 +74,16 @@ function route(){
   if(running)engine.stopTest();
   engine.era(year);walking(false);
   if(kind==='castle')engine.look(0,true);
+  else if(kind==='regional'){
+    const list=estates[year].architecture;
+    const requested=new URLSearchParams(location.search).get('building');
+    const h=list.find(r=>r.id===requested)??list.find(r=>r.template===(year===1955?'podhradie':'veranda')&&reviewCamera(r,estates[year]))??list.find(r=>reviewCamera(r,estates[year]))??list[0];
+    const {eye,target,fov}=reviewCamera(h,estates[year])??h.camera;
+    engine.direct(eye,target,fov);
+    $('context').textContent=[h.street,h.id,familyById.get(h.template).name,'Inferred · '+year,
+      h.origin.tone.startsWith('roof25/')?'Sampled roof colour':'Estimated roof colour'].filter(Boolean).join(' · ');
+    $('familyLink').href='houses.html#'+h.template;
+  }
   else if(id==='square'){
     const [x,z]=at(current.u,current.v),y=H(x,z);
     engine.direct([x+42,y+37,z+55],[x,y+3,z],48);

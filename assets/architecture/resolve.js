@@ -1,0 +1,70 @@
+import {families,familyById,coverings,frames} from './catalog.js';
+
+// One stream per named part. Independent of enumeration, camera and position.
+export function sample(id,part){
+  let h=2166136261;
+  for(const c of String(id)+'/'+part)h=Math.imul(h^c.charCodeAt(0),16777619);
+  h=Math.imul(h^(h>>>16),0x7feb352d);
+  return ((h^(h>>>15))>>>0)/4294967296;
+}
+
+export function resolveHouse({template,width,depth},{id='study',year,changes=[],sampledTone}={}){
+  const model=familyById.get(template);
+  if(!model)throw RangeError('Unknown template '+template);
+  year??=model.year;
+  if(![2026,1955].includes(year)||year<model.year)throw RangeError('Incompatible period');
+  if(![width,depth].every(x=>Number.isFinite(x)&&x>=2.5&&x<=60))throw RangeError('Dimensions outside 2.5–60 m');
+  const p={...model.parts,chimney:model.kind==='house'};
+  const origin=Object.fromEntries(Object.keys(p).map(key=>[key,'template/'+template]));
+  const fixed=new Set();
+  for(const change of changes){
+    const {from,to=Infinity,source,values}=change;
+    if(!Number.isInteger(from)||!(to===Infinity||Number.isInteger(to))||to<from||!source?.trim()||!values)
+      throw TypeError('A dated change needs its source, period and values');
+    for(const [key,value] of Object.entries(values)){
+      let field=key,v=value;
+      if(key==='roof'&&value&&Object.keys(value).length===1&&Object.hasOwn(value,'material')){
+        field='material';v=value.material;
+      }else if(!['frame','chimney'].includes(key))throw RangeError('Unknown field '+key);
+      if(field==='material'&&!coverings.includes(v)||field==='frame'&&!frames.includes(v)||
+        field==='chimney'&&(typeof v!=='boolean'||model.kind==='service'))
+        throw RangeError('Incompatible '+field);
+      if(year<from||year>to)continue;
+      if(fixed.has(field))throw RangeError('Conflicting dated changes for '+field);
+      fixed.add(field);p[field]=v;origin[field]=source;
+    }
+  }
+  const old=model.year===1955;
+  const palette=old?[0xe7dcc2,0xd3cdb3,0xece3d2]:[0xeee0c9,0xdcb87d,0xe8ccb0,0xd9d6c8,0xe9bd9e,0xf3ebde];
+  const wallTone=p.wall==='joinery'?0x865e40:palette[Math.floor(sample(id,'paint')*palette.length)];
+  const roofTone={standing:0x888b89,shake:0x746452,ribbed:0x867f78,clay:0xa2503b}[p.material];
+  origin.tone=sampledTone==null?'inferred/palette':'roof25/'+id;
+  origin.wallTone='inferred/palette';
+  return {id,year,template,width,depth,parts:p,origin,sources:model.sources,wallTone,tone:sampledTone??roofTone};
+}
+
+// Associate by form and dimensions. No location, street name or evidence
+// transfer. Exclusions intentionally fall through to the survey generator.
+export function chooseFamily({id,year,width,depth,eave,tag,hip,end}){
+  const old=year===1955,area=width*depth,short=Math.min(width,depth);
+  if(short<2.5||area<10||area>320||Math.max(width,depth)>32||eave>8.4)return;
+  if(!old&&!['yes','house','detached','bungalow','farm_auxiliary','shed','garage'].includes(tag))return;
+  const service=old?eave<3:['farm_auxiliary','shed','garage'].includes(tag)||tag==='yes'&&(eave<2.85||area<35);
+  if(!service&&(short<4||eave<2.85||area<35))return;
+  if(service&&area>155)return;
+  let best=Infinity,result;
+  for(const t of families){
+    const p=t.parts;
+    if(t.year!==year||!!p.service!==service||p.levels!==(eave>=5.55&&!service?2:1))continue;
+    if(!old&&service&&((tag==='garage')!==!!p.garage))continue;
+    if(p.passage&&width<7.5)continue;
+    if(p.garage&&width<(service?p.bays*2.7:8.4))continue;
+    if(!old&&!service&&p.form==='flat')continue; // No evidence of a flat roof from a pitched envelope.
+    if(!old&&service&&p.form==='flat'&&eave>2.6)continue;
+    const form=hip?'hip':end?'end':'gable';
+    const score=Math.abs(Math.log(width/t.width))+.7*Math.abs(Math.log(depth/t.depth))+
+      (old||service||form===p.form?0:.55)+sample(id,t.id)*.43;
+    if(score<best){result=t.id;best=score}
+  }
+  return result;
+}
