@@ -48,6 +48,9 @@ export async function benchmark(E,side,status,cancel){
  return reports
 }
 
+// Keep stable edition IDs in saved measurements and label them in the Lab.
+export const editionName=id=>id==='g36'?'Houses':id==='g13'?'Street':'Original'
+
 // Same stations, direction and viewport for both editions. Reverse the order
 // for the return leg. The first frame after a switch and material loading
 // are excluded. These are browser frame intervals, not isolated GPU times.
@@ -64,7 +67,7 @@ export async function compareWalk(E,status,cancel){
    if(cancel())return
    options.edition=edition
    const station=i=>side<0?a+(b-a)*i/steps:b-(b-a)*i/steps
-   status('Preparing '+edition.toUpperCase()+'…')
+   status('Preparing '+editionName(edition)+'…')
    let last
    for(let i=0;i<120;i++){
      last=await frame(station(0),side)
@@ -73,7 +76,7 @@ export async function compareWalk(E,status,cancel){
      if(i===119)throw Error('Street finishes still loading. Please retry.')
    }
    for(let i=0;i<=steps;i++){
-     status(edition.toUpperCase()+' · '+(side<0?'Left':'Right')+' · '+Math.round(station(i))+' m')
+     status(editionName(edition)+' · '+(side<0?'Left':'Right')+' · '+Math.round(station(i))+' m')
      const t=await frame(station(i),side)
      if(cancel())return
      const {stats:s}=E.street

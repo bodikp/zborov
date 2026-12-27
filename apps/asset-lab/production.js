@@ -1,5 +1,5 @@
 // Bundled from the visitor engine's staging tree, with repository data only.
-import {getViews,aimStreet,benchmark,compareWalk} from './streetTour.js';
+import {getViews,aimStreet,benchmark,compareWalk,editionName} from './streetTour.js';
 import {walkPose,reviewPose,panorama,nearest,extent,pilot,entrancePose} from './streetRoute.js';
 import {at} from './atlas.js';
 import {monumentStop,monumentView} from './waypoints.js';
@@ -157,7 +157,6 @@ function mount(v){
 
 const regional=[2026,1955].map(year=>({id:'regional-'+year,title:'Regional houses',label:'Regional houses',year,kind:'regional'}));
 const monuments=wayside.map(p=>({...p,label:p.name,title:p.sk,kind:'wayside'}));
-const editionName=id=>id==='g36'?'Houses':'Street';
 const scenes=[...landmarks,...studies,residential,...regional,...monuments,{id:'duklianska',title:'Duklianska',label:'Duklianska · Whole street',year:2026}];
 const cameras={duklianska:3,manor:0,sophia:1,footbridge:2,village:3,'village-1955':3,
   bridge:4,margaret:5,chapel:6,valley:7,homestead:3};
