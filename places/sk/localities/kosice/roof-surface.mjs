@@ -12,6 +12,10 @@ import {cathedralId} from '../../../../assets/architecture/ke-elisabeth-parts.js
 export function roofSurface(points,subject=cathedralId){
   const build=new Map([[cathedralId,buildElisabeth],[michaelId,buildMichael]]).get(subject);
   if(!build)throw Error('No roof sampler for '+subject);
+  return sampleRoof(points,build,subject+'.exterior.');
+}
+
+export function sampleRoof(points,build,prefix){
   const buckets=new Map(),hits=points.map(()=>null);
   for(const [i,[x,z]] of points.entries()){
     const key=Math.floor(x)+','+Math.floor(z);
@@ -25,7 +29,7 @@ export function roofSurface(points,subject=cathedralId){
     const p=g.attributes.position.array,indices=g.index.array,parts=g.userData.parts;
     for(let r=0;r<parts.length;r++){
       const {id,first}=parts[r];
-      if(!id.startsWith(subject+'.exterior.'))continue;
+      if(!id.startsWith(prefix))continue;
       const end=parts[r+1]?.first*3||indices.length;
       for(let j=3*first;j<end;j+=3){
         const a=indices[j]*3,b=indices[j+1]*3,c=indices[j+2]*3;

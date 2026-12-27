@@ -11,7 +11,7 @@ import {civicLibrary} from '../materials/civic.js';
 import {gardenTree} from '../vegetation/study-tree.js';
 import {shrub} from '../vegetation/shrubs.js';
 import {trees,lawns,alzbetina} from '../../places/sk/localities/kosice/plan.js';
-import {houses} from '../../places/sk/localities/kosice/fronts.js';
+import {houses,westShops} from '../../places/sk/localities/kosice/fronts.js';
 
 export const square={id:'ke-square',en:'Cathedral square',sk:'Hlavné námestie',year:2026,centre:[44,0,-9],size:200};
 export const shots={
@@ -139,9 +139,9 @@ export function returnFront(a){
   const [x,,z]=pt(north?0:a.width,0,-a.depth);
   const end=north?alzbetina.north[2]:alzbetina.south[4];
   return {type:north?'merchant':'plain',shop:north,bays:north?8:2,
-    trim:north?0xeee2cf:0xba7361,storey:north?3.63:4.12,
+    trim:north?0xeee2cf:0xecdabc,storey:north?4.99:5.29,pitch:north?18:34,
     paint:north?0xe2bd96:0xf2debd,
-    line:north?[end,[x,z]]:[[x,z],end],ground:3.77,depth:7.1,seed:north?44:50};
+    line:north?[end,[x,z]]:[[x,z],end],ground:north?4.46:4.65,depth:north?8.1:10,seed:north?44:50};
 }
 
 function streetEnd(b,a){
@@ -174,22 +174,9 @@ function streetLamp(b,x,z){
 
 // Use the same lines and depths to draw the Photo Lab station plan.
 export function* westernFronts(){
-  for(const north of [true,false]){
-    const edge=north?alzbetina.north:alzbetina.south;
-    // Near end, far end, bays, levels, ground-floor shop, wall colour.
-    const rows=north?[
-      [2,3,4,2,true,0xcf996a],[3,4,2,2,true,0xe7c189],
-      [4,5,3,3,true,0xe3cdb1],[5,6,4,3,true,0xe8d4bc],[6,7,4,3,true,0xc48657]
-    ]:[
-      [5,6,12,3,false,0xf0ddbd],[6,7,2,3,true,0xd7aa7a],
-      [7,9,5,3,true,0xe3c8a6],[9,10,5,3,true,0xd5b797]
-    ];
-    for(const [start,end,bays,levels,shop,paint] of rows){
-      const side=north?'north':'south',type=north&&levels===2?'merchant':'plain';
-      yield {side,type,line:north?[edge[end],edge[start]]:[edge[start],edge[end]],
-        shop,bays,levels,depth:8.1,seed:136+start+(north?18:0),ground:north?3.69:4.18,
-        storey:north?3.646:4.13,trim:north?0xf4e7ca:0xb96b59,paint};
-    }
+  for(const {side,start,end,...spec} of westShops){
+    const edge=alzbetina[side],north=side==='north';
+    yield {side,line:north?[edge[end],edge[start]]:[edge[start],edge[end]],...spec};
   }
 }
 
@@ -201,18 +188,19 @@ function westernApproach(b){
   d.box('graniteSetts',0xa39889,-78,-.14,26,44,.28,66);
   for(const row of westernFronts()){
     const {side,shop}=row;
-    b.part(key+'.'+side+'.frontage');
+    b.part(key+'.'+side+'.frontage.'+row.address);
     const spec=buildFront(b,row);
     const f=elevation(b,wall(spec.x,spec.z,spec.angle)),w=spec.width;
+    b.part(key+'.'+side+'.frontage');
     f.box('paving',0xb5a78f,w/2,.015,1,w,.036,2.12);
-    if(side==='south')for(let i=0;i<=spec.bays;i++){
+    if(!shop)for(let i=0;i<=spec.bays;i++){
       const u=i*w/spec.bays;
       f.box('skim',spec.trim,u,spec.eave/2,.088,.176,spec.eave,.145);
-      for(const y of [4.11,8.23,spec.eave-.32])
+      for(const y of [spec.ground,spec.ground+spec.storey,spec.eave-.32])
         f.box('skim',spec.trim,u,y,.149,.289,.217,.226);
     }
-    if(!shop)continue;
-    for(let i=0;i<Math.ceil(w/8);i++){
+    if(!shop||row.attic)continue;
+    for(let i=0;i<Math.min(2,Math.ceil(w/8));i++){
       const u=w*(.247+.51*i);
       f.box('joinery',0x634534,u,3.14,.544,.066,.086,.969);
       for(const t of [-1,1])f.box('metal',iron,u,2.956,.641+t*.219,.034,.328,.033);

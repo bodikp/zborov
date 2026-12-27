@@ -2,7 +2,7 @@
 
 [Town evidence](../../../../evidence/collections/kosice/README.md) · [Around 1910](periods/1910.md) · [2026](periods/2026.md) · [Cathedral decisions](landmarks/ke-elisabeth/evidence.md) · [Browse in the shared Lab](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=kosice)
 
-26 December 2026 · [Cathedral and other interiors](interiors.md) · [Source audit](sources.md) · [16 curated sets](../../../../evidence/collections/kosice/sets.json) and [one review set](../../../../evidence/collections/kosice/cathedral-review.tsv) · [Inventory files](../../../../evidence/collections/kosice/images)
+27 December 2026 · [Alžbetina roof survey](alzbetina.md) · [Cathedral and other interiors](interiors.md) · [Source audit](sources.md) · [17 curated sets](../../../../evidence/collections/kosice/sets.json) and [one review set](../../../../evidence/collections/kosice/cathedral-review.tsv) · [Inventory files](../../../../evidence/collections/kosice/images)
 
 **[Open the composed 200 × 200 m scene](https://zborov-lab.bodikp.chatgpt.site/square.html#square)** · [Block research, address choices and checks](../../../../scenes/locations/kosice/cathedral-square/2026/README.md)
 
@@ -14,7 +14,7 @@
 
 ## What we have
 
-The register contains **2,821 source records** and 60 alternate IDs. These include individual files, drawings, crops, scans, panoramas and 14 album indexes. Related exposures can appear in several publications. We inspected 1,153 records visually at least at thumbnail size, including all 272 interior candidates. A checked thumbnail establishes subject matter only. The [camera register](cameras.json) has 41 cathedral fits (20 exterior and 21 interior) and four [estimated views](register.mjs), reviewed separately in [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice). Provisional photo-to-frontage links live in the [block study](fronts.js).
+The register contains **2,821 source records** and 60 alternate IDs. These include individual files, drawings, crops, scans, panoramas and 14 album indexes. Related exposures can appear in several publications. We inspected 1,159 records visually at least at thumbnail size, including all 272 interior candidates. A checked thumbnail establishes subject matter only. The [camera register](cameras.json) has 41 cathedral fits (20 exterior and 21 interior) and four [estimated views](register.mjs), reviewed separately in [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice). Provisional photo-to-frontage links live in the [block study](fronts.js).
 
 | Date basis | Records | Practical reading |
 | --- | ---: | --- |
@@ -50,7 +50,7 @@ Tags come from source categories, multilingual captions, locations and selected 
 | Search | 2000+ | Historical | Checked |
 | --- | ---: | ---: | ---: |
 | Hlavná | 430 | 310 | 131 |
-| Alžbetina | 77 | 19 | 14 |
+| Alžbetina | 77 | 19 | 20 |
 | Mlynská | 79 | 10 | 9 |
 | Mäsiarska | 71 | 10 | 9 |
 | Kováčska | 60 | 7 | 4 |

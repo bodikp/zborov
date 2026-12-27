@@ -9,13 +9,12 @@ from osgeo import gdal, osr
 
 gdal.UseExceptions()
 gdal.SetConfigOption("GTIFF_SRS_SOURCE", "EPSG")
-EAST, NORTH, WIDTH, HEIGHT = -262882, -1239490, 217, 216
-# Centres of pixels in the 200 m square plus a registration margin.
-row, column = np.indices((HEIGHT, WIDTH)) + .5
-east, north = EAST + column, NORTH - row
+SQUARE = -262882, -1239490, 217, 216
+STREET = -262935, -1239585, 106, 80
 
 
-def read(path):
+def read(path, window):
+    east, north, width, height = window
     src = gdal.Open(path)
     crs = src.GetSpatialRef()
     if crs is None or crs.GetAuthorityCode("PROJCS") != "8353":
@@ -23,18 +22,21 @@ def read(path):
     e, dx, a, n, b, dy = src.GetGeoTransform()
     if not np.allclose([dx, a, b, dy], [1, 0, 0, -1], atol=1e-6, rtol=0):
         raise ValueError("Expected unrotated 1 m grid")
-    u, v = EAST - e, n - NORTH
+    u, v = east - e, n - north
     if max(abs(u-round(u)), abs(v-round(v))) > .001:
         raise ValueError("Grid phase differs from survey")
     band = src.GetRasterBand(1)
-    data = band.ReadAsArray(round(u), round(v), WIDTH, HEIGHT)
+    data = band.ReadAsArray(round(u), round(v), width, height)
     if not np.isfinite(data).all() or np.any(data == band.GetNoDataValue()) or np.any(data <= 0):
         raise ValueError("Missing or invalid height")
     print(sha256(data.astype('<f4').tobytes()).hexdigest())
     return data
 
 
-def local_frame():
+def local_frame(window):
+    e, n, width, height = window
+    row, column = np.indices((height, width)) + .5
+    east, north = e + column, n - row
     here, grid = osr.SpatialReference(), osr.SpatialReference()
     here.ImportFromEPSG(4326)
     here.SetAxisMappingStrategy(osr.OAMS_TRADITIONAL_GIS_ORDER)
@@ -132,6 +134,29 @@ def canopy(x, z, height, centres):
             print(f"r < {distance} m | {len(samples)} | {values}")
 
 
+def street(x, z, height):
+    points = np.column_stack([x.ravel(), z.ravel()])
+    cmd = ["node", str(Path(__file__).with_name("street-surface.mjs"))]
+    model = json.loads(subprocess.check_output(cmd, text=True, input=json.dumps(points.tolist())))
+    pred = np.array(model['heights'], dtype=float).reshape(height.shape)
+    errors = []
+    print("First endpoint | cells | pitch slope | eave | median absolute residual | model absolute error median / P90")
+    for (a, b), (c, d) in model['lines']:
+        w = np.hypot(c-a, d-b)
+        u = ((x-a)*(c-a)+(z-b)*(d-b))/w
+        depth = ((x-a)*(d-b)-(z-b)*(c-a))/w
+        m = (u >= .75) & (u < w-.75) & (depth >= 1) & (depth < 4.5)
+        if not np.isfinite(pred[m]).all():
+            raise ValueError(f"Missing roof over {a}, {b}")
+        fit = np.polyfit(depth[m], height[m], 1)
+        residual = np.median(abs(np.polyval(fit, depth[m])-height[m]))
+        delta = abs(pred[m]-height[m])
+        errors.extend(delta)
+        print(f"{a}, {b} | {m.sum()} | {fit[0]:.2f} | {fit[1]:.2f} | {residual:.2f} | "
+              f"{np.median(delta):.2f} / {np.percentile(delta,90):.2f}")
+    print(f"All strips | {len(errors)} | {np.median(errors):.2f} / {np.percentile(errors,90):.2f}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("terrain")
@@ -140,10 +165,16 @@ def main():
     parser.add_argument("--chapel", action="store_true", help="Measure the chapel masking the south aisle")
     parser.add_argument("--canopy", action="append", nargs=2, type=float, metavar=("X", "Z"),
                         help="Check survey heights near a mapped tree or sightline in local metres")
+    parser.add_argument("--street", action="store_true", help="Check the separate Alžbetina window")
     args = parser.parse_args()
-    ground = read(args.terrain)
-    height = read(args.surface) - ground
-    x, z = local_frame()
+    if args.street and (args.compare or args.chapel or args.canopy):
+        parser.error("--street uses its own window and cannot be combined with square measurements")
+    window = STREET if args.street else SQUARE
+    ground = read(args.terrain, window)
+    height = read(args.surface, window) - ground
+    x, z = local_frame(window)
+    if args.street:
+        return street(x, z, height)
     if args.canopy:
         canopy(x, z, height, args.canopy)
     if args.chapel:

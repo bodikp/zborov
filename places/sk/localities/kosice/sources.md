@@ -2,11 +2,11 @@
 
 [Coverage](README.md) · [Interiors](interiors.md) · [JSON collections](../../../../evidence/collections/kosice/images)
 
-**Snapshot on 26 December 2026.** Searches overlap. A hit, a published file, a unique exposure and a usable camera are different units. The survey used the cathedral–theatre area as its centre and expanded by named streets, related monuments, historic names and gallery membership. A publisher link can change after review.
+**Snapshot on 26 December 2026.** Added six visual checks on [Alžbetina](alzbetina.md) on 27 December. Searches overlap. A hit, a published file, a unique exposure and a usable camera are different units. The survey used the cathedral–theatre area as its centre and expanded by named streets, related monuments, historic names and gallery membership. A publisher link can change after review.
 
 | Publisher | Records | Visually checked | Selection and limits |
 | --- | ---: | ---: | --- |
-| Wikimedia Commons | 1,678 | 614 | Category and location metadata merged by file page ID. Includes architectural studies. |
+| Wikimedia Commons | 1,678 | 620 | Category and location metadata merged by file page ID. Includes architectural studies. |
 | imhd.sk | 482 | 58 | Individual media pages. Location and date labels retained even for ranges. |
 | Fortepan | 274 | 108 | Old Town candidates from the Kassa city index. Other records have metadata only. |
 | Freemap | 250 | 250 | All accessible previews in the 200 m search. |
@@ -16,7 +16,7 @@
 | Foto Košice.eu | 14 | 0 | Album indexes only. Image delivery was unreliable. |
 | 360Cities | 7 | 7 | Publisher metadata and preview, viewer links only. |
 
-**Visual review** means a thumbnail, preview or larger file was inspected. Spot checks included full files for the cathedral, historical views and street comparisons. Records without the tag remain pending, even when their descriptions are precise. 1,153 records have a visual check. A panorama preview cannot establish what is visible in every direction. No complete remote link audit or survey-grade alignment has been performed.
+**Visual review** means a thumbnail, preview or larger file was inspected. Spot checks included full files for the cathedral, historical views and street comparisons. Records without the tag remain pending, even when their descriptions are precise. 1,159 records have a visual check. A panorama preview cannot establish what is visible in every direction. No complete remote link audit or survey-grade alignment has been performed.
 
 ## Search log
 

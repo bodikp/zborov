@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {Box3,Vector3,Raycaster} from 'three';
-import {compose,shots,square} from '../assets/scenes/kosice.js';
+import {compose,shots,square,westernFronts} from '../assets/scenes/kosice.js';
 import {elisabeth} from '../assets/architecture/ke-elisabeth.js';
 import {partAt} from '../assets/architecture/batch.js';
 import {archedShops} from '../assets/architecture/arched-shops.js';
@@ -62,6 +62,27 @@ test('the Photo Lab shows both mapped street edges beside the three western stat
     const edge=alzbetina[side];
     assert(buildings.some(([u,v])=>matches(u,edge[a])&&matches(v,edge[b])));
   }
+});
+
+test('the Alžbetina roofs step down from No. 3 and the long Hlavná return',async()=>{
+  const {streetSurface}=await import('../places/sk/localities/kosice/street-surface.mjs');
+  const fronts=[...westernFronts()].map(resolveFront);
+  assert.equal(new Set(fronts.map(f=>f.address)).size,9);
+  const {sets}=kosicePhotos();
+  const refs=sets.find(s=>s.name==='Alžbetina · shopfronts');
+  assert.equal(refs.ids.length,11);
+  const samples=fronts.map(({x,z,width,angle})=>[
+    x+width*.37*Math.cos(angle)+2*Math.sin(angle),
+    z+width*.37*Math.sin(angle)-2*Math.cos(angle)
+  ]);
+  const {lines,heights}=streetSurface(samples);
+  assert.equal(lines.length,11);
+  for(const [i,h] of heights.entries()){
+    const expected=[15,11.4,10.2,10.1,10.8,17.2,9.7,10,11.5][i];
+    assert(Math.abs(h-expected)<1.3,fronts[i].address+' roof at 2 m depth '+h);
+  }
+  assert(fronts[0].attic&&fronts[1].gable);
+  assert.deepEqual(fronts.map(f=>f.levels),[3,2,2,2,2,3,2,2,2]);
 });
 
 test('arched shop bays stay within the named parcel and cannot overlap',()=>{

@@ -59,6 +59,47 @@ function balcony(d,x,y,w,c){
   }
 }
 
+// Low parapet with raised, clipped heads. The first head spans two bays.
+function attic(f,w,h,step,c){
+  f.box('skim',c,w/2,h+.131,.051,w,.29,.34);
+  for(const [x,b,rise] of [[step,step*.94,.61],[step*2.5,step*.78,.36],[step*3.5,step*.78,.36]]){
+    const y=h+.24;
+    f.box('skim',c,x,y+rise/2,.08,b*.53,rise,.32);
+    f.box('bandStone',c,x,y+rise,.109,b*.61,.087,.39);
+    for(const sign of [-1,1]){
+      const s=sign*b/2,t=.51*s;
+      for(const d of [-.072,.236])
+        f.quad('skim',c,[x+s,y,d],[x+t,y,d],[x+t,y+rise,d],[x+t,y+rise,d]);
+      f.quad('bandStone',c,[x+s,y,-.085],[x+t,y+rise,-.085],[x+t,y+rise,.26],[x+s,y,.26]);
+      f.box('skim',c,x+sign*b*.14,y+.44*rise,.26,.098,rise*.88,.115);
+    }
+  }
+}
+
+// Narrow brick-edged gable with paired round-headed attic lights.
+function gable(f,w,h,trim){
+  const brick=0x97472e,x=w/2,rise=w*.565,b=w*.32;
+  for(const sign of [-1,1]){
+    const p=t=>[x+sign*b*(1-t),h+rise*t];
+    const a=p(0),c=p(1);
+    for(const z of [.13,.464])
+      f.quad('skim',trim,[x,h,z],[...a,z],[...c,z],[...c,z]);
+    f.quad('clay',brick,[...a,.12],[...c,.12],[...c,.54],[...a,.54]);
+    f.strip('clay',brick,a,c,.49,.145);
+    for(let j=0;j<6;j++){
+      const [u,v]=p((j+.5)/6);
+      f.box('clay',brick,u,v,.48,.256,.33,.096);
+    }
+    f.arch('glass',0x415056,x+sign*.282,h-.04,.49,.406,1.168,.227,.095,trim,false);
+    for(let j=0;j<10;j++){
+      const a=i=>[x+sign*.682*Math.cos(i*Math.PI/20),h+.977+.812*Math.sin(i*Math.PI/20)];
+      f.strip('bandStone',trim,a(j),a(j+1),.562,.134);
+    }
+  }
+  f.box('clay',brick,x,h+rise-.043,.301,.46,.699,.514);
+  f.box('clay',brick,x,h+rise+.32,.302,.57,.159,.621);
+}
+
 export function buildFront(batch,spec){
   const a=resolveFront(spec),{width:w,depth:d,eave:h,ground:g,trim,paint,bays:n,levels:l}=a;
   const point=wall(a.x,a.z,a.angle),f=elevation(batch,point),{pane,box}=f;
@@ -75,6 +116,8 @@ export function buildFront(batch,spec){
       for(let y=.5;y<g-.25;y+=.46)box('skim',trim,x,y,.14,.49,.41,.21);
     }
   }
+  if(a.attic)attic(f,w,h,step,trim);
+  if(a.gable)gable(f,w,h,trim);
   for(let j=0;j<l-1;j++){
     const y=g+a.storey*(j+.48);
     if(j)box('skim',trim,w/2,g+a.storey*j,.065,w,.14,.12);
@@ -106,7 +149,11 @@ export function buildFront(batch,spec){
         pane('glass',door?0x303c40:0x435050,x+k*ww*.24,hh*.54,.211,ww*.45,hh*.8);
         pane('glass',0x6c7877,x+k*ww*.24,hh*.83,.22,ww*.45,hh*.15);
       }
-      const frame=seed%2?0x38433c:0x623f2f;
+      const frame=a.joinery??(seed%2?0x38433c:0x623f2f);
+      if(a.joinery!=null)for(const s of [-1,1]){
+        box('joinery',frame,x+s*ww*.513,hh*.5,.21,.187,hh,.328);
+        box('joinery',frame,x+s*ww*.513,hh-.082,.284,.269,.172,.31);
+      }
       for(const s of [-1,1]){
         const u=x+s*ww*.24;
         box('joinery',frame,u,hh*.76,.236,ww*.48,.066,.083);
@@ -124,7 +171,7 @@ export function buildFront(batch,spec){
         }
       }
       box('joinery',frame,x,hh*.5,.24,.08,hh,.07);
-      box('boards',seed%2?0x365348:0x764935,x,hh+.29,.17,ww+.34,.48,.24);
+      box('boards',a.shopSigns??(seed%2?0x365348:0x764935),x,hh+.29,.17,ww+.34,.48,.24);
       if(a.awning&&!door){
         f.quad('render',a.awning,[x-ww/2,2.42,1.44],[x+ww/2,2.42,1.44],[x+ww/2,2.96,.22],[x-ww/2,2.96,.22]);
         pane('render',a.awning,x,2.34,1.44,ww,.17);
