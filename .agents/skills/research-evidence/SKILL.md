@@ -27,7 +27,9 @@ For derivative use check the author, required credit, modifications, share-alike
 
 ## Selection for a version
 
-In the owning `evidence.json` use `sources` rows with `id`, `use`, and optional `camera`, `locator`, `limits` and `notes`. Assign actual photos for the subject × state where available. Document missing angles or why the task has no applicable imagery. An example selection for the [parish brief](../world-building/assets/brief.md) follows.
+Assign sources in the asset version’s or world’s `evidence.json`. Include relevant photos, prose, maps, measurements and footage. For an asset select evidence of its physical state, appearance or behaviour. For a world select evidence of the dated layout, activity and relationships between placements. Refer to inherited landmark matches by asset, version and camera ID. A Lab scene can display these sources without its own selection.
+
+Use `sources` rows with `id`, `use`, and optional `camera`, `locator`, `limits` and `notes`. Document missing angles or why the task has no applicable imagery. An example selection for the [parish brief](../world-building/assets/brief.md) follows.
 
 ```json
 {
@@ -45,7 +47,15 @@ In the owning `evidence.json` use `sources` rows with `id`, `use`, and optional 
 - `support` constrains a feature without an overlay. `independent-check` records what was withheld and from which decisions. A second crop shares a viewpoint. Disclose any exposure or reuse during tuning.
 - `context`, `exclude` and `pending` explain relevant surroundings, conflicting states and unresolved access or dating. Use these where a choice needs explaining. Leave other discovered items in the collection.
 
-Keep discovered, inspected, assigned, fitted and visually reviewed sets distinct. Select for information, diversity and risk, including inconvenient angles. No photo quota or blanket calibration requirement. Record the sampling basis and omissions. For an explicit exhaustive audit keep an observation or gap per candidate, as in the [cathedral survey](../../../evidence/collections/kosice/cathedral-review.tsv).
+Keep three facts distinct when reporting photos.
+
+| Term | What establishes it |
+| --- | --- |
+| Assigned | The version or world selects the source for a stated use. It can remain unplaced. |
+| Camera-matched | A fitted camera resolves for that subject and state. Label estimates separately. |
+| Compared | A reviewer inspected the source and actual output together and recorded the result and limits for that use. An intended `compare` row or inherited fit alone cannot establish this. |
+
+Choose views for information, diversity and risk, including inconvenient angles. No photo quota or blanket calibration requirement. Record the sampling basis and omissions. For an explicit exhaustive audit keep an observation or gap per candidate, as in the [cathedral survey](../../../evidence/collections/kosice/cathedral-review.tsv).
 
 ## How to evaluate evidence
 

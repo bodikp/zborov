@@ -4,6 +4,8 @@
 
 A real location owns the placement. Regional examples, fictional plots, street types and landscape tests keep their own scope. A public Lab link is optional for a composition already exposed through a model viewer.
 
+Scenes are unscored test collections. Older briefs and findings linked below document study history. Current [reviews](../.agents/skills/review-reconstruction/SKILL.md#what-gets-a-score) belong to the asset version or the world for a place and era.
+
 ## Locations
 
 - [Košice · Cathedral square / Hlavné námestie · 2026](locations/kosice/cathedral-square/2026/brief.md)

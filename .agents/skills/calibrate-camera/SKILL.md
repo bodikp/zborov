@@ -17,6 +17,14 @@ Store `cameras.json` for the version or reference the existing [place register](
 - With the Zborov convention, `pose` is `[x,height,z,yaw,pitch,verticalFov,shift,roll]` in local metres and degrees, with vertical shift as a fraction of height. Zero yaw looks down negative Z, positive yaw toward positive X, positive pitch up. Define any other frame explicitly. Preserve the original solver’s conventions.
 - Points and reserved checks pair `[x,y,z,photoX,photoY]` in the declared local frame and pixels from the top left at the registered width. Store counts, mean Euclidean pixel error as a percentage of full width for each set separately, and any withheld coordinates absent from the runtime register in the review.
 
+## Transfer a landmark camera to a world
+
+For every placed landmark, resolve all camera matches for its compatible physical state. Key the view by asset version, placement and camera ID. Preserve the source, date limits, crop, mask, lens, roll, aspect and reserved checks. Keep one canonical fit. Store additional world views such as a street panorama with the world.
+
+Map the eye, orientation and controls from the registered frame through the actual placement into the visitor frame. Apply a shared survey transform only once. Verify the projection against fixed landmarks. Flag an unsupported state, missing transform or obstructed view explicitly. Keep the original fit intact while diagnosing the discrepancy.
+
+For a [world review](../assemble-world/SKILL.md), choose informative views from this set and compare the actual visitor render with neighbours, terrain and ordinary visibility enabled. Record the build, station, settings, source and result. A fitted view in the Lab establishes neither a comparison nor a pass in the world.
+
 ## Interior checks
 
 Keep outer width and internal clear span separate. A measured plan and section, or spans along and across the room with a height control, help fix scale. Otherwise state relative dimensions. Check the shell with permanent points at several depths, including aisle axis, pier centres, springing and termination. Fit the reverse view independently with the shell held fixed. Reserve corners or arch peaks for checking. Report discrepancies in pixels and as a fraction of image width. Revisit lens assumptions before changing the building. Movable furniture is a poor structural control.

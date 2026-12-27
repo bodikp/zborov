@@ -17,21 +17,25 @@ Paths start at the repository root. These are authoring records. Runtime entry p
 
 For assets and landmarks the subject directory above `versions/` owns shared `src/`, `files/` and a `README.md` indexing the identity, states and evidence collection IDs. Share code across states. A stable `base` state is enough for an unchanged recipe. Use lower-case stable keys, disambiguated across places. Keep source, subject, version, instance, shot and camera IDs distinct. Labels, list order and coordinates make poor IDs.
 
-## Common files in a version, scene or world
+## Files for an asset version or a world
 
 - **[brief.md](../assets/brief.md)** has YAML fields `id`, `version`, `era`, `scope` (one geographic ID or a list), `viewing` and `target` with numeric `accuracy`, `realism` and `coverage` from [the scale](../SKILL.md#quality-goals). State the intended use and limits in unrestricted prose. Keep decisions with the brief, citing source IDs, dates, confidence and alternatives for material choices. A brief can cover a group of variants.
-- **evidence.json** assigns the [selected evidence](../../research-evidence/SKILL.md#selection-for-a-version) to this version. Include its own placement evidence for a scene or world. Reference dependencies for inherited decisions. A source-free experiment can use `{"sources":[],"gap":"Fictional fit test"}`. Give the actual reason for any gap.
-- **[review.md](../../review-reconstruction/assets/review.md)** records achieved levels and the actual findings for a named revision. Keep earlier trials and disagreements accessible. Reference retained renders, clips and measurements under `reviews/<revision>/` or by a durable authorized location and reproduction recipe. Never require a private reference to be published.
-- **cameras.json** accompanies aligned comparisons. Use [the camera record](../../calibrate-camera/SKILL.md) or a reference to a single existing register and its stable view IDs. Ordinary design cameras stay in the scene.
-- **One manifest** from the table below gives the implementation. A research-only record needs no model, empty directories or rating.
+- **evidence.json** assigns [selected evidence](../../research-evidence/SKILL.md#selection-for-a-version) to the version or world. Select sources for the asset’s appearance and behaviour or the world’s dated placements and relationships. Cite existing IDs. Explain any gap, for example `{"sources":[],"gap":"No dated accounts of this crossing located yet."}`.
+- **[review.md](../../review-reconstruction/assets/review.md)** holds one decision per asset version or place and era at a named revision. A world reviewer can add local ratings in the prose. Retain earlier trials and disagreements. Reference outputs under `reviews/<revision>/` or by a durable authorized location and reproduction recipe. Never require a private reference to be published.
+- **cameras.json** is optional. Store [camera matches](../../calibrate-camera/SKILL.md) or reference one existing register and stable view IDs. In a world store only additional matches. Derive inherited landmark cameras from the version and placement.
+- **asset.json** or **world.json** describes the implementation below. A research-only record needs no model, empty directories or rating.
+
+## Files for a Lab scene
+
+Deliver **scene.json**. An optional `README.md` can explain how to use the test and cite sources for the setup. A scene needs no brief, evidence selection, camera register or review. Its design views live in the manifest. Refer to actual matches by owner and camera ID. Keep older scene notes and evidence accessible for provenance. Exclude legacy scene targets and verdicts from scorecards.
 
 ## What the manifest supplies
 
 | File | Contents |
 | --- | --- |
 | `asset.json` | `id`, `version`, `kind`, `entry` (relative generator or model path, with export if needed), `parameters` (per named control, type, unit where physical, default and bounds or choices), `dependencies` (asset IDs and states). Include frame, anchors, seed, outputs and fallbacks as applicable. Editable sources in `src/` and runtime resources in `files/` may be shared or referenced by path. For ignored or licensed files keep the source, rights, revision and build recipe. |
-| `scene.json` | `id`, `version`, `frame` (origin, units, axes and datum), `instances` (instance ID, asset ID and version, transform and sparse overrides), `environment` (light, time, ground and seed where used), `views` (stable camera or route IDs and definitions). Supply a local extent and placement sources for a real place. A deterministic placement recipe with stable generated IDs can stand in for repeated instances. |
-| `world.json` | `id`, `place`, `era`, `extent` (boundary or named footprint), `frame`, `terrain` (source and datum), `scenes` (IDs, states and transforms), `routes` (entries, stops, permitted actions and limits), `defaults` (applicable regional and era choices). Link local overrides, navigation, collision, fallbacks and the visitor entry point. Reference the same resolved assets as the Lab. |
+| `scene.json` | `id`, `version`, `entry` (repository path and export), `frame` (origin, units, axes and datum), `instances` (instance ID, asset ID and version, transform and sparse overrides), `environment` (light, time, ground and seed where used), `views` (stable camera or route IDs and definitions). Supply a local extent for a real place. A deterministic placement recipe with stable generated IDs can stand in for repeated instances. |
+| `world.json` | `id`, `place`, `era`, `extent` (boundary or named footprint), `frame`, `terrain` (source and datum), `scenes` (IDs, states and transforms resolving the placed assets), `routes` (entries, stops, permitted actions and limits), `defaults` (applicable regional and era choices). Link local overrides, navigation, collision, fallbacks and the visitor entry point. Keep the reviewer’s geographic breakdown out of the manifest. |
 
 See [a gate, scene and world example](examples.md). Keep JSON small. A field can reference its canonical definition in an existing module or register when that definition already lives there. Specify how to resolve the reference. Use an empty array or object for a genuinely empty set.
 

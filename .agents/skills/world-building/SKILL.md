@@ -17,19 +17,19 @@ Choose the relevant outcome. Each row can stand on its own. See [exact files and
 | --- | --- | --- |
 | Local knowledge | Indexed place note and links to source IDs. New collections have `sources.json` and `README.md`. | Another researcher can find the observation, date it, see its limits and identify the next decision. |
 | Browsable evidence | Optional [Lab listing](../compose-scene/references/towns.md#adding-a-town-to-the-lab) with selected public links. | Places and Photos open the intended records. Only supported actions appear. |
-| Reusable part or unique landmark | `asset.json` for a physical state, editable implementation and parameters. | Inspect the promised views, movement or range. Test a second use before claiming transfer. |
-| Lab study | `scene.json` and a working [composition](../compose-scene/SKILL.md). | Inspect the whole, the joins and the approaches in the actual renderer. |
-| Visitor experience | `world.json` for a place × era and a working [visit](../assemble-world/SKILL.md) on the main site or its local build. | Follow the promised route both ways. Check access, orientation, loading and period changes in the visitor engine. |
+| Asset × version | `asset.json`, editable implementation and parameters. Includes materials, templates, life and landmarks. | Review the whole version against its assigned evidence. Test a second use before claiming transfer. |
+| Lab study | `scene.json` and a working [composition](../compose-scene/SKILL.md). | Exercise assets together. A scene has no review or score. |
+| World × era | `world.json` and a working [visit](../assemble-world/SKILL.md) for that place and era. | Compare the assembled visit to historical evidence. Check spatial relationships, coherence and access in the visitor engine. |
 
-Each model version, scene and world has a [brief](assets/brief.md), [selected evidence](../research-evidence/SKILL.md#selection-for-a-version) in `evidence.json` and a [review](../review-reconstruction/SKILL.md) in `review.md`. Include `cameras.json` for aligned comparisons. Existing studies can link equivalent records in place. Preserve the decision and its evidence once. State the use, scope, exclusions and goals in plain language. Leave the method and iteration count open.
+Only **asset versions** and **worlds for a place and era** have a [brief](assets/brief.md), [assigned evidence](../research-evidence/SKILL.md#selection-for-a-version) in `evidence.json` and a [review](../review-reconstruction/SKILL.md) in `review.md`. Select useful photos for [camera matching](../calibrate-camera/SKILL.md). A world inherits all compatible landmark matches and can add views of its own. Record which comparisons a reviewer actually made.
 
 ## Add a town
 
 1. **Establish identity.** Search the [Slovakia index](../../../places/sk/README.md), nearby surveys and aliases. Link `places/sk/localities/<key>/README.md` from the index. Use a stable, unique lowercase key. Record Slovak and English names, district, extent, source of identity, verified municipality code with issuing authority and date when available, and the first question. Date aliases, boundary changes, mergers and address renumbering. Distinguish a town from a district of the same name. [Kobyly](../../../places/sk/localities/kobyly/README.md) is a complete research-only start.
 2. **Establish what can be placed and when.** Cite existing IDs. Index new [photos, maps, LiDAR, text and film](../research-evidence/SKILL.md) once. Identify local periods, changes, contradictions and gaps. A district photograph may support a fence type while the plot remains unknown. For a public collection, [select the records](../compose-scene/references/towns.md#adding-a-town-to-the-lab) deliberately.
-3. **Give the first study a boundary.** Choose one era and a named route, block or site. For example, aim for accuracy 2, realism 2 and coverage 1 at street distance on a walk from a square to a bridge. Give distant surroundings their own simpler goal. Tie terrain, silhouettes and entrances to a common frame. Select shared materials, templates, vegetation and life where supported. Keep unique buildings at `places/sk/localities/<key>/landmarks/<id>/versions/<state>/`.
-4. **Make the block inspectable.** Put its record in `scenes/locations/<key>/<study>/<state>/`. Connect the actual scene to the Lab. Review sightlines, grade and contact together, compare selected photos manually and save the verdict. [Košice](../../../scenes/locations/kosice/cathedral-square/2026/README.md) illustrates a bounded study.
-5. **When a visit is wanted**, create `worlds/sk/<key>/<era>/`. Select reviewed states, terrain, navigation and entry points. Wire the visitor loader and test the route independently. Link the working visit and limits from [current visits](../../../worlds/README.md). [Zborov](../../../packages/world) shows an existing integration. Publication of the visitor site requires a request.
+3. **Choose assets for a first study.** Pick an era and a route, block or site. Tie terrain, silhouettes and entrances to a common frame. Select shared materials, templates, vegetation and life where supported. Keep unique buildings at `places/sk/localities/<key>/landmarks/<id>/versions/<state>/`. Give each new version its own brief and evidence.
+4. **Make the block inspectable.** Put its composition in `scenes/locations/<key>/<study>/<state>/scene.json` and connect it to the Lab. Test sightlines, grade and contact. Record findings about a model in that asset version’s review. [Košice](../../../scenes/locations/kosice/cathedral-square/2026/README.md) illustrates a bounded study.
+5. **When a visit is wanted**, create `worlds/sk/<key>/<era>/`. Choose dated placements, terrain, navigation and entry points. A first world could target A2/R2/C1 at street distance from a square to a bridge. Wire the visitor loader, compare selected historical views and walk both ways. Link the visit and limits from [current visits](../../../worlds/README.md). [Zborov](../../../packages/world) shows an existing integration. Visitor publication requires a request.
 
 ## Add an era
 
@@ -57,7 +57,7 @@ Follow the [Lab and main site layout](references/site-layout.md) when exposing w
 
 ## Resume or share work
 
-For repository changes, follow [shared releases](../publish-world/SKILL.md#shared-releases) from the start. Fetch and merge shared main, preserve others’ work and agree on IDs, frames, anchors and ownership at shared boundaries. The scene or world owner reviews the joins.
+For repository changes, follow [shared releases](../publish-world/SKILL.md#shared-releases) from the start. Fetch and merge shared main, preserve others’ work and agree on IDs, frames, anchors and ownership at shared boundaries.
 
 Find the [place](../../../places/sk/README.md), [current study](../../../worlds/README.md), latest review and changes since that revision. [Worked examples](references/study-history.md) show how evidence and reviews connect. Inspect the actual evidence and current result before editing. Keep a comparable baseline and an opposing view, second use or independent take. Name the first failure that matters to the goal.
 
@@ -65,7 +65,10 @@ Record decisions and review with the change, including what was kept, rejected, 
 
 ## Quality goals
 
-Choose one value on each axis for the declared use. Different combinations are valid.
+Choose one target on each axis for the declared use. Describe priorities, exceptions and exclusions in prose.
+
+- **Asset × version.** One review and one set of achieved levels cover the whole version, even for a castle. Findings can identify a particular wall, room, camera, action or variant. They inform the single decision.
+- **World × era.** Review what the assembled world adds. The reviewer can break down findings by street, approach, district or any useful distinction in prose. No predefined review areas are required. Leave overall levels open where the inspection supports only a local conclusion.
 
 | Axis | 1 | 2 | 3 |
 | --- | --- | --- | --- |
@@ -73,11 +76,11 @@ Choose one value on each axis for the declared use. Different combinations are v
 | Realism | Recognizable at the intended scale, with visible simplifications. | Convincing in a high-quality game. Form, materials, light, contact and motion hold together. | Photorealistic. A reviewer inspecting the actual views or footage struggles to distinguish them from reality. |
 | Coverage | Selective. Named features, views, examples or stops. | Representative. Principal characteristics and typical variation across the scope. | Comprehensive. Substantially complete for the declared subject, area and uses, including important exceptions. |
 
-**Viewing** sets the review distance. Use `overview` for a skyline or aerial, `street` for walking or driving at human scale, `close` for detailed inspection or interaction. Specify the actual view, distance, motion or route that matters. A renderer preset only controls cost. Assign different goals to subareas or outputs in the brief when needed.
+**Viewing** sets the review distance. Use `overview` for a skyline or aerial, `street` for walking or driving at human scale, `close` for detailed inspection or interaction. Specify the actual view, distance, motion or route that matters. A renderer preset only controls cost.
 
 **Geography** sets applicability. Use one or more named IDs for country, region, district, locality, area or site. An individual exception can refer to one asset or placement. Include a boundary, survey frame or route for spatial claims. Regions may overlap or change over time. Record the geography actually inspected separately in the review. A Slovakia-wide material can have a single local trial.
 
-Keep targets fixed during a comparison. [Record achieved levels](../review-reconstruction/SKILL.md) separately with reasons and the inspected extent. An unreviewed axis has no score. Never average axes or inherit a child’s rating for the scene. A revised brief can narrow the next task while preserving the previous verdict.
+Keep targets fixed during a comparison. [Record achieved levels](../review-reconstruction/SKILL.md) separately with reasons and the inspected extent. An unreviewed axis has no score. Never average scores or inherit an asset rating for a world. A revised brief can narrow the next task while preserving the previous verdict.
 
 ## Where a change belongs
 
@@ -91,6 +94,6 @@ Keep targets fixed during a comparison. [Record achieved levels](../review-recon
 | A Lab composition or a visit on the main site | [Scene](../compose-scene/SKILL.md) or [assemble a visitor world](../assemble-world/SKILL.md) |
 | Shared main, full Lab build, checks and deployment | [Publish](../publish-world/SKILL.md) |
 
-One owner per fact. A source can support several states. A state changes when physical fabric, use or layout changes. Git tracks refinements to our interpretation. A world selects versions appropriate to its place and era. Keep stable IDs, frame, anchors, period overrides and routes across improvements. For joint work agree on the interfaces and have the scene owner review the joins.
+One owner per fact. A source can support several states. A state changes when physical fabric, use or layout changes. Git tracks refinements to our interpretation. A world selects versions appropriate to its place and era. Keep stable IDs, frame, anchors, period overrides and routes across improvements. Test joins wherever assets meet.
 
 Research and internal decisions are in English. Keep Slovak and English names for places and named landmarks, retaining original credits and historical aliases. Write text shown on the site in both languages. Keep private records, restricted data and third-party reference pixels outside Git and releases.
