@@ -159,6 +159,15 @@ test('one 200 m scene has clear inspection cameras for the cathedral and all fro
         assert(!hit,id+' closed by '+(hit&&partAt(hit))+' at '+y);
       }
     }
+    // The roadway used to stop as a rectangle in front of the arch.
+    const crossing=alzbetina.crossing;
+    for(let j=1;j<crossing.length;j++){
+      const [x,z]=crossing[j-1],[u,v]=crossing[j];
+      const ray=new Raycaster(new Vector3((x+u)/2,.4,(z+v)/2),new Vector3(0,-1,0));
+      const [road]=ray.intersectObject(passage,true);
+      assert.equal(partAt(road),'sk.kosice.cathedral-square.alzbetina.street.crossing');
+      assert(Math.abs(road.point.y-.046)<.001);
+    }
     const roof=new Raycaster(new Vector3(-89.725,1.65,42.84),new Vector3(0,1,0));
     const [hit]=roof.intersectObject(passage,true);
     assert.equal(partAt(hit),'sk.kosice.cathedral-square.alzbetina.south.frontage.house-8.passage.vault');

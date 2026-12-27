@@ -66,5 +66,6 @@ alzb['bocna'] = {str(i):ways[i] for i in [48286985,946007239,946007242]}
 alzb['north'].append(ways[48358338][1])
 alzb['south'].append(ways[48286962][2])
 alzb['masiarska'] = {str(i):ways[i] for i in [48358410,949151735,949151737]}
+alzb['crossing'] = ways[48358411][:-1] + ways[5073915]
 print('export const alzbetina='+json.dumps(alzb,separators=(',',':'))+';')
 print('export const trees='+json.dumps(trees,separators=(',',':'))+';')

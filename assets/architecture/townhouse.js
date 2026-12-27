@@ -143,7 +143,15 @@ function carriageway(batch,f,a){
   for(const [s,t,c] of [[-r,-1.17,0xb6afa5],[-1.17,1.17,0x766d5d],[1.17,r,0xb6afa5]]){
     const y=s===-1.17?.046:.105;
     f.quad('graniteSetts',c,[from+s,y,.14],[from+t,y,.14],[to+t,y,-d],[to+s,y,-d]);
-    for(const u of [s,t])f.quad('bandStone',0x948672,[from+u,0,.14],[from+u,y,.14],[to+u,y,-d],[to+u,0,-d]);
+    if(y>.05){
+      const u=s===-r?t:s;
+      f.quad('bandStone',0x948672,[from+u,.046,.14],[from+u,y,.14],[to+u,y,-d],[to+u,.046,-d]);
+      for(const [x,z,end,low] of [[from,.14,.94,.033],[to,-d,-d-.85,.034]]){
+        f.quad('graniteSetts',c,[x+s,y,z],[x+t,y,z],[x+t,low,end],[x+s,low,end]);
+        for(const u of [s,t])f.quad('bandStone',0x948672,[x+u,0,z],[x+u,y,z],[x+u,low,end],[x+u,0,end]);
+        f.quad('bandStone',0x948672,[x+s,0,end],[x+t,0,end],[x+t,low,end],[x+s,low,end]);
+      }
+    }
   }
   if(a.part)batch.part(a.part);
 }

@@ -43,7 +43,7 @@ houses.push({id:'ke-infill',line:[lines[29].line[1],lines[25].line[0]],type:'pla
 export const westShops=[
   // Side, endpoints, address, upper bays, ground height, eave, roof depth, pitch, paint and overrides.
   ['north',2,3,'house-3',4,4.44,14.35,16,19,0xdfd9cf,
-    {levels:3,attic:true,shops:3,shopEdges:[0,.421,.674,1],doorFrame:0x716657,joinery:0x38597a,trim:0xf1eadf,shopSigns:0xa6bfcb}],
+    {levels:3,attic:true,shops:3,shopEdges:[0,.421,.674,1],doorFrame:0x516472,joinery:0x38597a,trim:0xf1eadf,shopSigns:0xa6bfcb}],
   ['north',3,4,'house-5',2,4.1,8.83,13.6,34,0xd5bc9d,{shops:2,gable:true}],
   ['north',4,5,'house-7',4,4.1,8.85,15,37,0xe0ded6,{shops:4,joinery:0x924931}],
   ['north',5,6,'house-9',4,4,8.5,13,39,0xc6d2a7,{shops:4,balcony:true,roof:0x775242}],

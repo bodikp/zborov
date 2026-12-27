@@ -180,12 +180,33 @@ export function* westernFronts(){
   }
 }
 
+// Pavement edges are common to adjoining sections, including the sloped
+// shoulders at each end of a passage. Each section is ordered left to right.
+function streetBend(f,entries,path){
+  const middle=path.slice(1,-1).map(([x,z],i)=>{
+    const [a,b]=path[i],[c,d]=path[i+2],length=Math.hypot(c-a,d-b);
+    return u=>[x+u*(b-d)/length,.046,z+u*(c-a)/length];
+  });
+  // MP-180 orders this line from north to south. Use the fixed ends of
+  // the actual arch openings so map rounding cannot leave cracks at the lips.
+  const edge=[u=>entries.masiarska(-u),...middle,u=>entries.bocna(u)];
+  for(let j=1;j<edge.length;j++){
+    const l=edge[j-1],r=edge[j];
+    f.quad('graniteSetts',0x766d5d,l(-1.17),l(1.17),r(1.17),r(-1.17));
+    for(const u of [-1.17,1.17]){
+      const a=l(u),b=r(u);
+      f.quad('bandStone',0x948672,a,b,[b[0],0,b[2]],[a[0],0,a[2]]);
+    }
+  }
+}
+
 // Beyond the 200 m square use the shared frontage families along both
 // measured edges of Alžbetina. These are context, with provisional uses.
 function westernApproach(b){
   const d=elevation(b),key='sk.kosice.cathedral-square.alzbetina';
   b.part(key+'.street');
   d.box('graniteSetts',0xa39889,-87,-.14,29,62,.28,77);
+  const entries={};
   for(const row of westernFronts()){
     const {side,shop}=row;
     const part=key+'.'+side+'.frontage.'+row.address;
@@ -199,8 +220,15 @@ function westernApproach(b){
       const {from,to}=spec.passage;
       const depth=spec.depth,end=side==='north'?12.3:16.45;
       b.part(part+'.passage.road');
-      for(const [u,v,z,t] of [[from,from,3.6,.14],[to,end,-depth,-23.08]]){
-        f.quad('graniteSetts',0x776f65,[u-1.17,.053,z],[u+1.17,.053,z],[v+1.17,.053,t],[v-1.17,.053,t]);
+      entries[spec.passage.street]=u=>f.point(from+u,.046,.14);
+      f.quad('graniteSetts',0x766d5d,[to-1.17,.046,-depth],[to+1.17,.046,-depth],
+        [end+1.17,.046,-23.08],[end-1.17,.046,-23.08]);
+      for(const u of [-1.17,1.17]){
+        const v=Math.sign(u)*3.03;
+        f.quad('paving',0xb9aa98,[to+u,.034,-depth],[to+v,.034,-depth],
+          [end+v,.034,-23.08],[end+u,.034,-23.08]);
+        f.quad('bandStone',0x948672,[to+u,0,-depth],[to+u,.046,-depth],
+          [end+u,.046,-23.08],[end+u,0,-23.08]);
       }
       // Approximate the two visible flanks beyond the far mouth.
       b.part(key+'.'+spec.passage.street+'.returns');
@@ -225,6 +253,8 @@ function westernApproach(b){
       f.box('boards',i?0x774837:0x405244,u,2.667,.64,.111,.517,.831);
     }
   }
+  b.part(key+'.street.crossing');
+  streetBend(d,entries,alzbetina.crossing);
   // Compare the same street furniture from all three registered stations.
   // These provisional positions never enter the camera control sets.
   for(const [side,locations] of [
