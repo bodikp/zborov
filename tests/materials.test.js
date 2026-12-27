@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import * as T from 'three';
 import {finishes, getFinish} from '../assets/materials/catalog.js';
@@ -82,8 +83,11 @@ test('sample relief, channel switching, disposal and PNG row order',()=>{
 
 test('honed squares keep the diagonal bond with larger slabs and a quieter colour range',()=>{
   const pale=civicTile('limestoneFlags',128),polished=civicTile('diagonalFlags',128);
-  assert.deepEqual(pale.normal,polished.normal);
-  assert.deepEqual(pale.ormh,polished.ormh);
+  // Retain every channel of the honed stone before the two recipes split.
+  assert.equal(createHash('sha256').update(pale.normal).update(pale.ormh).update(pale.rgb).digest('hex'),
+    '7aef13173b90a6266a84b5ad47472c6c3c1aaedeabc70fdd2613ab2eee81e8cc');
+  assert.notDeepEqual(pale.normal,polished.normal);
+  assert.notDeepEqual(pale.ormh,polished.ormh);
   const range=tile=>{
     const reds=tile.rgb.filter((_,i)=>i%4===0&&tile.ormh[i+2]>100);
     return Math.max(...reds)-Math.min(...reds);

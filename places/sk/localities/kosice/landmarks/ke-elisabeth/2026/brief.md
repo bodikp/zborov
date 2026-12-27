@@ -19,7 +19,7 @@ Judge the whole cathedral and its setting as they would appear in 2026, inside a
 
 ## Source selection
 
-[Selection](evidence.json) · [Review](review.md) · [Matched views](cameras.json) · [Fit quality](registration.md) · [North section](north-section.md) · [West stair and pulpit](west-stair-and-pulpit.md) · [Skyline and porch](skyline-and-porch.md) · [Model](asset.json)
+[Selection](evidence.json) · [Review](review.md) · [Matched views](cameras.json) · [Fit quality](registration.md) · [North section](north-section.md) · [West stair and pulpit](west-stair-and-pulpit.md) · [Skyline and porch](skyline-and-porch.md) · [Nave floor](nave-floor.md) · [Model](asset.json)
 
 The selection records each use and its limits. Only the listed comparison cameras support overlay. The targets above guide the next review.
 

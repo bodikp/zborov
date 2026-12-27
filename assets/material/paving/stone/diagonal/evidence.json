@@ -1,4 +1,24 @@
 {
-  "sources": [],
-  "gap": "No suitable reference assigned to this selection. See the review for limits."
+  "sources": [
+    {
+      "id": "KE-FM-335233",
+      "use": "support",
+      "notes": "Two runs of diagonal joints at the western pew break. Warm irregular flags with narrow worn joints. The mark over the foreground obscures part of the paving."
+    },
+    {
+      "id": "KE-WM-43591043",
+      "use": "support",
+      "notes": "Two further runs facing east. A broad dim reflection crosses individual stones. The warm light and oblique angle limit colour readings."
+    },
+    {
+      "id": "KE-FM-335231",
+      "use": "support",
+      "notes": "Long reflected highlights below the western gallery. A different location in the same visit as KE-FM-335233."
+    },
+    {
+      "id": "KE-DSA-09",
+      "use": "support",
+      "notes": "Elevated rear view with individual tones visible along the side aisle. Date and possible perspective correction uncertain."
+    }
+  ]
 }

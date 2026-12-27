@@ -351,3 +351,16 @@ test('carved cheeks turn in above their plinths and leave the nave aisle clear',
     library.dispose();
   }
 });
+
+test('opposing nave joint runs support the diagonal paving module',async()=>{
+  const {measureNave}=await import('../places/sk/localities/kosice/nave-measures.mjs');
+  const {aisle,flags}=measureNave();
+  assert.equal(aisle.length,6);
+  for(const {width} of aisle)assert(width>2.34&&width<2.43);
+  const side=civicFinishes.diagonalFlags.repeat/(8*Math.SQRT2);
+  assert.deepEqual(flags.map(f=>f.edges.map(line=>line.length)),[[8,7],[5,6]]);
+  for(const {edges} of flags)for(const values of edges){
+    const mean=values.reduce((a,b)=>a+b)/values.length;
+    assert(Math.abs(mean-side)<.016);
+  }
+});
