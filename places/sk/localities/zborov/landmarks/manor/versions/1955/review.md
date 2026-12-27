@@ -4,11 +4,16 @@ achieved:
   accuracy: 2
   realism: 1
   coverage: 1
+comparisons: []
 ---
 
 # Šerédy manor · Kaštieľ Šerédiovcov · 1955
 
 **Photo coverage** · 4 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
+
+## Reinspection · 1561af3
+
+Landmark judge v1. I returned as the independent Codex reviewer with prior findings known. I reopened the software visitor output at 540 × 477 and compared the visible forms by eye. At stop 0 the chimney, turret and paired upper arches place the manor close to S01 and S02, A2. The turret rises nearly to the main ridge in projection. Dark grilles flatten the recesses and the entrance hood looks paper-thin, R1. C1 for one corner. The angle leaves the gallery depth unresolved.
 
 ## Visual decision · 1561af3
 

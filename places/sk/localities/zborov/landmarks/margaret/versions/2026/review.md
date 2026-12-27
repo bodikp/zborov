@@ -4,13 +4,35 @@ achieved:
   accuracy: 2
   realism: 1
   coverage: 2
+comparisons:
+  - {camera: M01, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: M01, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: M02, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: M02, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: M03, renderer: webgl, accuracy: 2, realism: 2}
+  - {camera: M03, renderer: cycles, accuracy: 2, realism: 2}
+  - {camera: LM-153, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: LM-153, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: LM-155, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: LM-155, renderer: cycles, accuracy: 2, realism: 1}
 ---
 
 # St Margaret · Kostol sv. Margity Antiochijskej · 2000+
 
-**Photo coverage** · 35 assigned · 5 camera-matched · 5 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
+**Photo coverage** · 35 assigned · 5 camera-matched · 5 inspected in WebGL · 5 in Cycles. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
 
 WebGL judgments (Pass / Partial / Fail) · photo realism 0 / 1 / 4 · resemblance 0 / 4 / 1.
+
+## Camera scores · 1561af3
+
+Codex, independent Landmark judge v1, returning after the first comparison and review of the draft. I reopened all five photographs and both sets of renders at the registered poses, using the masks and door states below. The WebGL frames are the saved Lab captures. I regenerated the render inputs for Cycles. The round 15b interior study (SHA-256 prefix `020748474ac6`), sky and 13 maps matched byte for byte, so I inspected those two saved frames. The round 15a exterior meshes differed. I rendered M01–03 again with `WIDTH=720 SAMPLES=18 THREADS=4 node tools/render-landmark.mjs M03 M01 M02` in Blender 4.3.2 with OIDN, producing 720 × 960 frames. The older exterior observations below are historical only. The new frames preserve the same visible overlaps.
+
+- M01 earns A2 in both views for the lantern in front of the tower and the smaller turret beyond it. The narrow clock stage and short visible nave limit the match. WebGL outlines the bands uniformly and Cycles leaves the plaster and roof very smooth. Both read as R1.
+- M02 earns A1 in both. The tower lines up, but the chapel doorway occupies the area where the photograph shows the annex. Even allowing for the uncertain station, this undermines the whole composition. Outlined cornices in WebGL and broad blank buttresses in Cycles keep both at R1.
+- M03 reaches R2 at street size. The light across the corner in WebGL and the deep recess shadows in Cycles make the tower convincing. The diffuse stain still looks artificial. The tower stages and second spire support A2, with some doubt about the width of the turret.
+- LM-153 and LM-155 each support A2 in both outputs. The runner leads to the correct sequence of altar tiers and the vestibule figures flank the centre join. The missing upper painting and shallow glazing limit verification. Cycles adds warmth to the vault and highlights to the glass, but the repetitive gilding and angular clothing still read as R1, as in WebGL.
+
+Taken together the exterior and interior landmarks support A2. The M02 conflict rules out verification. M03 is the strongest approach, while the simpler finishes elsewhere set R1 overall. C2 reflects the range of approaches and interior directions, with side spaces still untested.
 
 ## Visual decision · 1561af3
 

@@ -4,11 +4,18 @@ achieved:
   accuracy: 2
   realism: 1
   coverage: 2
+comparisons: []
 ---
 
 # Makovica · 1680 · Review
 
 **Photo coverage** · 0 assigned · 0 camera-matched · 0 matched pairs inspected. No photographic assignment for this version.
+
+## Reinspection · Landmark judge v1
+
+Codex, independent reviewer with prior exposure to these views and findings. I checked the unchanged 1561af3 render inputs and revisited the outputs and sources below.
+
+In WebGL lite the gate arch frames the uphill route in 1, and the bridge line still meets the projecting entrance in 10. Both fit the approach on MK-P002 and MK-P003. Cut exposes room divisions while bare retains the roofline. The aligned dormers in 3 and near-black gallery underside in 5 look graphic even before close inspection. Keep A2 for the plan and documented occupancy, R1 for flat surfaces and C2 for the approach, wards, room 19 and controls. The table setting and a walk between rooms remain conjectural.
 
 ## Visual decision · 1561af3
 

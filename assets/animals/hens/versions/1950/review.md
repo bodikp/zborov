@@ -4,11 +4,18 @@ achieved:
   accuracy: 1
   realism: 1
   coverage: 1
+comparisons: []
 ---
 
 # Hens · Life · Review
 
 **Photo coverage** · 0 assigned · 0 camera-matched · 0 matched pairs inspected. No photographic assignment for this version.
+
+## Reinspection · 1561af3
+
+Life judge v1. I returned as the independent Codex reviewer with prior findings known. I reopened the WebGL stills at the sizes below. Normal-speed movement remains unverified.
+
+The packed textures distinguish two plausible domestic birds without identifying local stock, A1. The comb stands clear in the brown hen portrait. The white bird’s needlelike toes and the rigid blades of the tails are conspicuous at close range, R1. C1 covers these two appearances with most action views confined to one bird.
 
 ## 1561af3 · Hens · 1950
 

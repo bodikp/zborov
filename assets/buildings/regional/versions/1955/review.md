@@ -4,11 +4,18 @@ achieved:
   accuracy: 1
   realism: 1
   coverage: 2
+comparisons: []
 ---
 
 # Regional building families · Regionálne stavby · Review
 
 **Photo coverage** · 2 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons.
+
+## Reinspection · Template Judge v1
+
+Codex, independent reviewer with prior exposure to these views and findings. I checked the unchanged 1561af3 render inputs and revisited the outputs and sources below.
+
+In WebGL the shallow step on Frička’s side is legible beside the projecting sills, while the cart barn’s braced doors give way to a blank rear. BK-016 shows a heavier timber sill. The hipped end of BK-006 also weakens the case for the straight gable. Keep A1 for the inferred period treatment and R1 for the flat glazing and rigid thresholds. C2 covers representative front, side and service forms. It leaves a working wagon passage unverified.
 
 ## Decision
 

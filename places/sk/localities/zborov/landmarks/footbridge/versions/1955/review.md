@@ -4,11 +4,18 @@ achieved:
   accuracy: 1
   realism: 1
   coverage: 2
+comparisons: []
 ---
 
 # Kamenec footbridge · 1955 · Review
 
 **Photo coverage** · 0 assigned · 0 camera-matched · 0 matched pairs inspected. No photographic assignment for this version.
+
+## Reinspection · Landmark judge v1
+
+Codex, independent reviewer with prior exposure to these views and findings. I checked the unchanged 1561af3 render inputs and revisited the outputs and sources below.
+
+In village 2 the rails converge on the opposite road. Reversing the view in the old-0 fixture keeps the walking strip continuous between posts. The broadside places both ends beyond visible water, but the bank joint disappears into the pale ground. Keep A1 for a plausible crossing with no verified historical alignment, R1 for the striped deck and C2 for the two approaches and side check. MP-073 remains pending. The walking stations cannot date the timberwork.
 
 ## Visual decision · 1561af3
 

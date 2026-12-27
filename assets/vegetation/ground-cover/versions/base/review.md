@@ -4,11 +4,24 @@ achieved:
   accuracy: 1
   realism: 1
   coverage: 1
+comparisons: []
 ---
 
 # Ground cover · Pôdny kryt · Review
 
 **Photo coverage** · 5 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons.
+
+## Reinspection · 1561af3
+
+[Brief](brief.md) · [Evidence selection](evidence.json) · [Earlier assessment](#visual-decision--1561af3)
+
+General judge v1. An independent Codex reviewer familiar with the earlier previews and references assessed fresh WebGL 2 frames at street scale. The reviewer did not implement the models or capture the new frames. The previous record below describes the earlier sample. No geometry changed.
+
+Keep A1/R1/C1 for the boundary study. All seven Lab ground patches distinguish broadly plausible cover. The default verge mixes slender heads and scattered blooms. The bank has taller brown plumes. The stronger bands of colour in ML-GRASS and ML-LAWN, isolated clover in ML-CLOVER and exposed soil in ML-HAY give useful analogues. ML-BANK shows an open water margin. These views cannot establish the particular seed mix or mowing regime.
+
+I checked the [verge](https://zborov-lab.bodikp.chatgpt.site/#ground/verge/patch) and [bank](https://zborov-lab.bodikp.chatgpt.site/#ground/bank/patch) in Patch and Detail at the Lab defaults, then changed grass density to 45% and cut height to 55% in succession. More soil shows at reduced density. Cutting removes both distinctive sets of heads and makes the two stands look like similar dense brushes of blunt blades. Flat orange rectangles give away the forest litter. Automatic framing prevents a direct density measurement from screen area.
+
+Chromium, 1610 × 930 viewport, WebGL 2. The garden walk shows a path thinning into grass under sun and cloud. It uses a separate understory implementation. The discs expose individual forms but leave the actual transition from forest floor to verge and the wet bank edge unverified at ground level. Check these in one continuous planting at a common eye height before extending the verdict to installed cover. Wind response remains open.
 
 ## Visual decision · 1561af3
 

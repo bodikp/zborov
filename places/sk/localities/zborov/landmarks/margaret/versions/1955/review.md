@@ -4,11 +4,16 @@ achieved:
   accuracy: 1
   realism: 1
   coverage: 1
+comparisons: []
 ---
 
 # St Margaret · Kostol sv. Margity Antiochijskej · 1955
 
 **Photo coverage** · 5 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
+
+## Reinspection · 1561af3
+
+Landmark judge v1. I returned as the independent Codex reviewer with prior findings known. I reopened the software visitor output at 540 × 477 and compared the visible forms by eye. At stop 5 the clock gable, spire and rising tiers of lights recall M02 and M03. These later views cannot establish the missing lower light or 1955 finish, A1. The arch openings look cut out and the tower bands stay uniformly thin even at stop 6, R1. The chapel masks the lower return there, C1.
 
 ## Visual decision · 1561af3
 

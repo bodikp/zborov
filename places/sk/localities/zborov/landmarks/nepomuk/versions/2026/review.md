@@ -4,11 +4,16 @@ achieved:
   accuracy: 1
   realism: 1
   coverage: 1
+comparisons: []
 ---
 
 # St John of Nepomuk · Sv. Ján Nepomucký · 2026
 
 **Photo coverage** · 10 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
+
+## Reinspection · 1561af3
+
+Landmark judge v1. I returned as the independent Codex reviewer with prior findings known. I reopened the three estimated WebGL views and their flood crops. SJ-01 suggests a narrower dark base, SJ-05 supports the crossing gables and cross, and SJ-06 barely separates the shrine from the background. A1 for that plausible outline. The pale figure breaks into stacked planes behind ruler-straight posts at close range, R1. C1 for views from one event with no clear reverse. None is fitted.
 
 ## Visual decision · 1561af3
 

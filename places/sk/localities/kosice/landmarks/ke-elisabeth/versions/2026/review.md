@@ -4,15 +4,50 @@ achieved:
   accuracy: 2
   realism: 1
   coverage: 2
+comparisons:
+  - {camera: KE-WM-192132, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-192132, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-11372359, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-11372359, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-8189793, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-8189793, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-11119443, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-11119443, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-11314642, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-11314642, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-11395408, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: KE-WM-11395408, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-192136, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: KE-WM-192136, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-11083245, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-11083245, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-FM-335231, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-FM-335231, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-FM-335233, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-FM-335233, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-62898223, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-62898223, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-43599052, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-43599052, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-43591043, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-43591043, renderer: cycles, accuracy: 2, realism: 1}
 ---
 
 # St Elisabeth Cathedral · Dóm svätej Alžbety · 2026
 
-**Photo coverage** · 75 assigned · 13 camera-matched · 13 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
+**Photo coverage** · 75 assigned · 13 camera-matched · 13 inspected in WebGL · 13 in Cycles. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
 
 WebGL judgments (Pass / Partial / Fail) · photo realism 0 / 0 / 13 · resemblance 0 / 12 / 1.
 
 [Brief and decisions](brief.md) · [Evidence](evidence.json)
+
+## Camera scores · 1561af3
+
+I’m the independent Codex reviewer who inspected this cathedral previously. I reopened all 13 registered views in WebGL and Cycles at native size, then compared each output with its source using Landmark judge v1 and the masks and settings below. This is a reassessment of the same build. The [designated comparisons](#designated-comparisons) give the visible reasons for each row. Estimated views remain separate.
+
+Both outputs support A2 for the southern porch and tower grouping, the north door relief layout, the three west entrances in KE-WM-11314642 and the interior axes. The two organ close views confirm the opening between the spires even though the central pipes are too short. KE-FM-335231 confirms which side the pulpit occupies but leaves its depth uncertain. Two views stay at A1 in both outputs. KE-WM-11395408 loses the near street walls that frame the approach. KE-WM-192136 preserves the corner dial but loses the projecting supports that define the tower base. Neither angle verifies the dated setting.
+
+I get R1 throughout. WebGL resolves individual blocks and fittings but gives glass, carving and furniture similarly sharp edges and little depth. Cycles separates the porch and gallery shadows better. The coarse silhouettes remain legible through the sampling noise, which precludes judging fine surface relief. Together the approaches and opposed interior views support the representative C2 decision below.
 
 ## Decision
 

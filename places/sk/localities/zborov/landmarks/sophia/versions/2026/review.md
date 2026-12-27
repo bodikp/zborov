@@ -4,13 +4,43 @@ achieved:
   accuracy: 2
   realism: 1
   coverage: 2
+comparisons:
+  - {camera: R24, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: R27, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: R28, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: R36, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: R37, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: R38, renderer: webgl, accuracy: 2, realism: 2}
+  - {camera: R39, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: R46, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: R47, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: R48, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: R49, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: R50, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: R51, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: R52, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: R53, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: R54, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: R55, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: R56, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: R57, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: R58, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: R59, renderer: webgl, accuracy: 2, realism: 1}
 ---
 
 # St Sophia · Kostol sv. Žofie · 2026
 
-**Photo coverage** · 50 assigned · 21 camera-matched · 21 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
+**Photo coverage** · 50 assigned · 21 camera-matched · 21 inspected in WebGL. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
 
 WebGL judgments (Pass / Partial / Fail) · photo realism 0 / 0 / 21 · resemblance 0 / 21 / 0.
+
+## Camera scores · 1561af3
+
+As the independent Codex reviewer from the previous pass, I revisited all 21 Lab WebGL frames at native size and compared them with the photographs using Landmark judge v1. I kept the registered doors, lighting and visibility limits in the table below. This review covers the restored hall and surviving fabric. The Cycles bake belongs to the WebGL frames.
+
+The opposing axial views and the offsets in R48–49 support A2 for the hall layout. R27 and R54 agree on three pointed bays. R52 and R58–59 place the stage between the piers, with its precise depth still open. I give A1 to the cross offset in R24, the incomplete return in R36 and the flattened doorway and soffit in R39. The wider R28 and R37 establish the opening groups better. In R56–57 the gallery is so compressed that the tall upper arches become narrow slits. R53 also stays at A1 because neither the angle of the step nor the door clearance holds up close.
+
+R38 reaches R2 at street distance. The light under the eaves, recessed windows and distinct metal and tile surfaces give convincing depth despite the angular caps. R36 exposes repeated shallow frames, and the other close views show thin trim, rigid pier junctions or weak floor contact as detailed below. Those limitations keep the whole hall at R1. The exterior, both aisles and views from above support C2, with the current event layout still uncertain.
 
 ## Visual decision · 1561af3
 

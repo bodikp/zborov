@@ -4,11 +4,18 @@ achieved:
   accuracy: 1
   realism: 1
   coverage: 1
+comparisons: []
 ---
 
 # Pecking grain · Review
 
 **Photo coverage** · 0 assigned · 0 camera-matched · 0 matched pairs inspected. No photographic assignment for this version.
+
+## Reinspection · 1561af3
+
+Life judge v1. I returned as the independent Codex reviewer with prior findings known. I reopened the WebGL stills at the sizes below. Normal-speed movement remains unverified.
+
+I checked the body frame sheet against the close views. The bill straddles a grain at f30. Its tips meet just above the second kernel at f53. A1 for a plausible pair of dips with the grip unresolved. The toes stay sharply splayed and flat as the weight moves forward, R1. C1 covers one bird in one repeated take.
 
 ## 1561af3 · Pecking · 1950
 

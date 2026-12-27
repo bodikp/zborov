@@ -4,11 +4,18 @@ achieved:
   accuracy: 1
   realism: 1
   coverage: 2
+comparisons: []
 ---
 
 # Gateway · Brána · Review
 
 **Photo coverage** · 3 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons.
+
+## Reinspection · General judge v1
+
+Codex, independent reviewer with prior exposure to these views and findings. I checked the unchanged 1561af3 render inputs and revisited the outputs and sources below.
+
+At 8 m the WebGL kerb and reverse views keep the latch centred while the outer bays step up on the 5% slope. The driveway view of the 5 m descending case still shows a level lower rail. G7-01-3 supplies a boundary precedent but no latch detail. A1 and R1 reflect inferred construction and very even rail thickness and finish. C2 spans the flat test, opposing grades and width limits. Swing clearance is still open.
 
 ## Decision
 

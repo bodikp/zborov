@@ -4,11 +4,18 @@ achieved:
   accuracy: 1
   realism: 1
   coverage: 2
+comparisons: []
 ---
 
 # Civic finishes · Mestské povrchy · Review
 
 **Photo coverage** · 3 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons.
+
+## Reinspection · General judge v1
+
+Codex, independent reviewer with prior exposure to these views and findings. I checked the unchanged 1561af3 render inputs and revisited the outputs and sources below.
+
+I checked the same `south`, `west` and `square` views in Cycles and WebGL. The darker entrance stones in Cycles lose contrast in WebGL, which exposes regular rows of paving most clearly. The coloured roof survives both. KE-WM-131202490 shows more variation in paving bands near the tower. A1 and R1 reflect the plausible palette and conspicuous repetition. C2 spans principal surfaces and both outputs, with patina and nationwide transfer still uncertain.
 
 ## Decision
 

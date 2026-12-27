@@ -4,11 +4,18 @@ achieved:
   accuracy: 1
   realism: 1
   coverage: 1
+comparisons: []
 ---
 
 # Architectural finishes · Review
 
 **Photo coverage** · 5 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons.
+
+## Reinspection · General judge v1
+
+Codex, independent reviewer with prior exposure to these views and findings. I checked the unchanged 1561af3 render inputs and revisited the outputs and sources below.
+
+The side view of the modern manor keeps a shallow shadow below the band. The roof hip turns abruptly without the visibly overlapping tips of ML-BEAVER. The earlier thin standing joints nearly disappear in the same light. At St Sophia the hard light boundary by the cross overwhelms any plaster relief. Keep A1 for plausible finish classes and R1 for the simplified junctions. C1 reflects selected walls and a readable manor roof. The high St Sophia view still misses the sheet joint.
 
 ## Decision
 

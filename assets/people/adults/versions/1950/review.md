@@ -4,11 +4,18 @@ achieved:
   accuracy: 1
   realism: 1
   coverage: 1
+comparisons: []
 ---
 
 # Adults · Life · Review
 
 **Photo coverage** · 0 assigned · 0 camera-matched · 0 matched pairs inspected. No photographic assignment for this version.
+
+## Reinspection · 1561af3
+
+Life judge v1. I returned as the independent Codex reviewer with prior findings known. I reopened the WebGL stills at the sizes below. Normal-speed movement remains unverified.
+
+The farmer’s bent stance suits work, but the neighbour’s high heels on rough ground need period support, A1. The blue blouse and skirt separate in the reverse view. At f16 the farmer’s gripping fingers merge into broad ridges, R1. C1 covers just these two roles. The clothing maps cannot date the outfits.
 
 ## 1561af3 · Adults · 1950
 

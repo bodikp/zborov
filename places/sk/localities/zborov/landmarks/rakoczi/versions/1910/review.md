@@ -4,13 +4,32 @@ achieved:
   accuracy: 2
   realism: 1
   coverage: 2
+comparisons:
+  - {camera: RK-01, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: RK-01, renderer: cycles, accuracy: 2, realism: 2}
+  - {camera: R04, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: R04, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: K25, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: K25, renderer: cycles, accuracy: 2, realism: 2}
 ---
 
 # Rákóczi manor · Rákociho kaštieľ · 1910
 
-**Photo coverage** · 14 assigned · 3 camera-matched · 3 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
+**Photo coverage** · 14 assigned · 3 camera-matched · 3 WebGL and 3 Cycles pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
 
 WebGL judgments (Pass / Partial / Fail) · photo realism 0 / 0 / 3 · resemblance 0 / 3 / 0.
+
+## Reinspection · 1561af3
+
+Landmark judge v1. I returned as the independent Codex reviewer with prior findings known. I reopened all three photos and both outputs per view. For the archived 6b62017 Cycles frames I regenerated the study inputs. Mesh, camera and material exports matched after normalizing paths, and decoded texture pixels matched. This checks reuse of those daylight renders only.
+
+A2 and C2 hold across the entrance, courtyard and garden. Trees hide the church junction and the postcard leaves the grade uncertain. The repeated open shutter outlines and conspicuous drainpipe at courtyard distance keep the whole at R1.
+
+| View | Accuracy in both outputs | WebGL | Cycles |
+| --- | --- | --- | --- |
+| RK-01 | A2. Roof breaks and upper lights agree. The right pavilion has two prominent openings where one dominates the source. | R1. Bright passage and flat shutter surrounds. | R2. Shadow under the eave and between balusters gives convincing depth at this distance. |
+| R04 | A2. The arch and wing line up with the church but empty shutter frames replace closed slats. | R1. A pipe crosses the upper sash left of the passage. | R1. Deeper dormer shadows help, but the pipe still cuts across the window and the shutter frames look bare. |
+| K25 | A2. Round ends and wall leading to the gate hold. Pavilion and terrace look low against the printed card. | R1. Identical window outlines flatten the long return. | R2. Corner shadow and visible courses in the retaining wall establish a credible change of level. |
 
 ## Visual decision · 1561af3
 

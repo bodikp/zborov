@@ -4,13 +4,32 @@ achieved:
   accuracy: 2
   realism: 1
   coverage: 2
+comparisons:
+  - {camera: G05, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: G05, renderer: cycles, accuracy: 2, realism: 2}
+  - {camera: BEL-01, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: BEL-01, renderer: cycles, accuracy: 2, realism: 2}
+  - {camera: BEL-02, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: BEL-02, renderer: cycles, accuracy: 2, realism: 2}
 ---
 
 # Timber belfry · Drevená zvonica · 2026
 
-**Photo coverage** · 13 assigned · 3 camera-matched · 3 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
+**Photo coverage** · 13 assigned · 3 camera-matched · 3 WebGL and 3 Cycles pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
 
 WebGL judgments (Pass / Partial / Fail) · photo realism 0 / 0 / 3 · resemblance 1 / 2 / 0.
+
+## Reinspection · 1561af3
+
+Landmark judge v1. I returned as the independent Codex reviewer with prior findings known. I reopened all three photos and both outputs per view. For the archived 6b62017 Cycles frames I regenerated the study inputs. Mesh, camera and material exports matched after normalizing paths, and decoded texture pixels matched. This checks reuse of those daylight renders only.
+
+The three directions support A2 and C2. The hidden joints and the earlier use of BEL-02 limit verification. The WebGL study still looks schematic at the feet and roof returns, keeping the whole at R1 despite convincing Cycles views.
+
+| View | Accuracy in both outputs | WebGL | Cycles |
+| --- | --- | --- | --- |
+| G05 | A2. Post spread and both open bands hold. The cross faces us more squarely and the shingles look broader. | R1. Smooth slab and weak brace joints. | R2. Wood grain and shade at the post heads give the braces depth. |
+| BEL-01 | A2. The roof break holds at road distance. The opening looks taller and the cross shows more of its arms. | R1. Even light on the pad weakens contact. | R2. Shadows seat the feet on the pad and separate the two roofs. |
+| BEL-02 | A2. The reverse eaves and cross agree. Five separate blocks read more distinctly than the stepped dark base in the source. | R1. Flat underside and smooth knee braces. | R2. The overlapping eaves cast credible shade on the boards despite regular edges. |
 
 ## Visual decision · 1561af3
 

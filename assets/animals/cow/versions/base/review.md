@@ -4,11 +4,18 @@ achieved:
   accuracy: 1
   realism: 1
   coverage: 1
+comparisons: []
 ---
 
 # Dairy cow · Base
 
 **Photo coverage** · 0 assigned · 0 camera-matched · 0 matched pairs inspected. No photographic assignment for this version.
+
+## Reinspection · 1561af3
+
+Life judge v1. I returned as the independent Codex reviewer with prior findings known. I reopened the WebGL stills at the sizes below. Normal-speed movement remains unverified.
+
+The forehead blaze in Watch and white flank band in Walk agree with the packed coat map. That supports a plausible dairy type, A1. Smooth tubular legs give away the profile despite a clear grazing posture, R1. The muzzle nearly leaves the mid Graze close view. C1 covers a single animal and selected angles.
 
 ## 1561af3 · Cow · base
 

@@ -4,11 +4,18 @@ achieved:
   accuracy: 1
   realism: 1
   coverage: 1
+comparisons: []
 ---
 
 # Adults · Life · Review
 
 **Photo coverage** · 0 assigned · 0 camera-matched · 0 matched pairs inspected. No photographic assignment for this version.
+
+## Reinspection · 1561af3
+
+Life judge v1. I returned as the independent Codex reviewer with prior findings known. I reopened the WebGL stills at the sizes below. Normal-speed movement remains unverified.
+
+The checked shirt reads clearly at the table at f165. A jacket distinguishes the walker from the blue-shirted host, A1 for plausible contemporary roles. Their similar profiles and sharply bounded hairlines make the repeated head shape conspicuous, R1. C1 covers the seated group and part of a passing stride.
 
 ## 1561af3 · Adults · 2026
 

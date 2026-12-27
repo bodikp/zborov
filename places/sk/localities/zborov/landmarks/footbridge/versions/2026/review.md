@@ -4,11 +4,18 @@ achieved:
   accuracy: 2
   realism: 1
   coverage: 2
+comparisons: []
 ---
 
 # Kamenec footbridge · 2026 · Review
 
 **Photo coverage** · 0 assigned · 0 camera-matched · 0 matched pairs inspected. No photographic assignment for this version.
+
+## Reinspection · Landmark judge v1
+
+Codex, independent reviewer with prior exposure to these views and findings. I checked the unchanged 1561af3 render inputs and revisited the outputs and sources below.
+
+In village 2 the narrow exit points towards the road edge. Both fixture approaches show a short exposed deck beyond the rail ends, and the broadside spans the channel. OSM-277881848’s plan dimensions agree after the inverse scale in `packages/world/atlas.js`. Keep A2 for the mapped reach and R1 for rigidly repeated posts and colour bands. C2 covers both approaches, crossing and side view. The map gives no finish or bank section, and the diagnostic background obscures the landings.
 
 ## Visual decision · 1561af3
 

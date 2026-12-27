@@ -4,13 +4,28 @@ achieved:
   accuracy: 2
   realism: 1
   coverage: 2
+comparisons:
+  - {camera: S18, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: S19, renderer: webgl, accuracy: 2, realism: 2}
+  - {camera: S20, renderer: webgl, accuracy: 2, realism: 2}
+  - {camera: S21, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: S22, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: S23, renderer: webgl, accuracy: 1, realism: 1}
 ---
 
 # Šerédy manor · Kaštieľ Šerédiovcov · 2026
 
-**Photo coverage** · 38 assigned · 6 camera-matched · 6 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
+**Photo coverage** · 38 assigned · 6 camera-matched · 6 inspected in WebGL. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
 
 WebGL judgments (Pass / Partial / Fail) · photo realism 0 / 0 / 6 · resemblance 0 / 6 / 0.
+
+## Camera scores · 1561af3
+
+I previously checked this version as an independent Codex reviewer. For this reassessment I reopened all six registered WebGL captures at native size, then compared the photographs under Landmark judge v1 using the masks and door settings below. Only the WebGL result with baked light is scored.
+
+S18–22 support A2 for the chimney, dormer, tower and roof sequence. The compressed dormer opening in S18 and the missing return dormer in the S22 projection leave dimensions uncertain. On the exposed roof and tower alone, S19–20 reach R2. The chimney meets the roof convincingly and the eave shadows separate both cap tiers. S18 shows little depth in the tile courses. S21–22 reveal detached trim, dark flat windows and weak contact at the base. These hold the finished exterior at R1.
+
+S23 shows the expected paired openings but the threshold, stair turn and pier width together give only a plausible entrance at A1. The paving and lights look diagrammatic at R1. The completed approaches and threshold, challenged by the earlier works views, support C2. Exhibition rooms beyond the stair remain outside the matched coverage.
 
 ## Visual decision · 1561af3
 

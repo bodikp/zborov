@@ -4,11 +4,16 @@ achieved:
   accuracy: 1
   realism: 1
   coverage: 1
+comparisons: []
 ---
 
 # St Anne’s Chapel · Kaplnka sv. Anny · 1955
 
 **Photo coverage** · 5 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
+
+## Reinspection · 1561af3
+
+Landmark judge v1. I returned as the independent Codex reviewer with prior findings known. I reopened the software visitor output at 540 × 477 and compared the visible forms by eye. At stop 6 the shallow side lights and narrow lantern recall LM-ANNE-08. LM-158 and LM-159 show later entrance and rear details outside this angle. A1 for the inferred period form. The cornice and base look sharply ruled against the bare ground, R1. Stop 5 confirms a separate roof but adds little wall detail, C1.
 
 ## Visual decision · 1561af3
 

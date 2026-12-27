@@ -4,11 +4,18 @@ achieved:
   accuracy: 2
   realism: 2
   coverage: 2
+comparisons: []
 ---
 
 # Residential finishes · Povrchy domov · Review
 
 **Photo coverage** · 8 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons.
+
+## Reinspection · General judge v1
+
+Codex, independent reviewer with prior exposure to these views and findings. I checked the unchanged 1561af3 render inputs and revisited the outputs and sources below.
+
+Across `longHouse`, `crossRoof` and `garagePair` in Cycles and WebGL, brick courses remain horizontal and the sheet ribs follow the fall. The live ribs lose contrast at the far rake. BJ-FM-523032 and BJ-FM-200631 support contrasting coverings and gutters, with more irregular colour at the chimney. A2 holds for those finish classes, R2 for street-scale relief and C2 for the principal roof, base, frame and paving combinations. Isolated pigment and repeat-length checks remain open.
 
 ## Decision
 

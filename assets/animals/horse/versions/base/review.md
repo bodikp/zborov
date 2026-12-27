@@ -4,11 +4,18 @@ achieved:
   accuracy: 1
   realism: 1
   coverage: 1
+comparisons: []
 ---
 
 # Bay horse · Base
 
 **Photo coverage** · 0 assigned · 0 camera-matched · 0 matched pairs inspected. No photographic assignment for this version.
+
+## Reinspection · 1561af3
+
+Life judge v1. I returned as the independent Codex reviewer with prior findings known. I reopened the WebGL stills at the sizes below. Normal-speed movement remains unverified.
+
+The bay body and dark mane are plausible and agree with the source coat map, A1. At mid Graze the curve of the neck reads well. In the Walk profile the stiff thin tail and rodlike forelegs break the impression, R1. C1 covers one animal with selected head and full-body views.
 
 ## 1561af3 · Horse · base
 

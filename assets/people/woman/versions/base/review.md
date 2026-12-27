@@ -4,11 +4,18 @@ achieved:
   accuracy: 1
   realism: 1
   coverage: 1
+comparisons: []
 ---
 
 # Woman · Base
 
 **Photo coverage** · 0 assigned · 0 camera-matched · 0 matched pairs inspected. No photographic assignment for this version.
+
+## Reinspection · 1561af3
+
+Life judge v1. I returned as the independent Codex reviewer with prior findings known. I reopened the WebGL stills at the sizes below. Normal-speed movement remains unverified.
+
+A1 for a plausible adult in fitted clothes. At mid Laugh the teeth read as one strip. At mid Stretch the blouse stripes zigzag across the torso, even though the pattern reads clearly in the map. Those close details keep realism at R1. C1 covers selected combinations, including the overlapping shoes in the Walk profile.
 
 ## 1561af3 · Woman · base
 

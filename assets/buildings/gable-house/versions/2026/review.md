@@ -4,11 +4,18 @@ achieved:
   accuracy: 2
   realism: 2
   coverage: 2
+comparisons: []
 ---
 
 # Street gable · Uličný štít · Review
 
 **Photo coverage** · 21 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons.
+
+## Reinspection · Template Judge v1
+
+Codex, independent reviewer with prior exposure to these views and findings. I checked the unchanged 1561af3 render inputs and revisited the outputs and sources below.
+
+In both WebGL and Cycles, the paired lower windows in `pair` cast separate sill shadows. In `row`, the clipped tip and the boarded end interrupt the roofline, though the finishes stay uniformly fresh. BJ-FM-191734 supports the sequence of pitched ends. The previously reserved BJ-FM-142271 shows deeper shelter over the windows. Keep A2 for the documented profiles, R2 for street depth and C2 for the detached, row and narrow tests. The exposed sample cannot supply another blind transfer result.
 
 ## Decision
 

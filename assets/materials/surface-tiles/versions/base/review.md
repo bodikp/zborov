@@ -3,18 +3,27 @@ revision: 1561af3
 achieved:
   accuracy: 1
   realism: 1
-  coverage: 1
+  coverage: 2
+comparisons: []
 ---
 
 # Surface tiles · Povrchy · Review
 
 **Photo coverage** · 62 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons.
 
-## Decision
+## Reinspection · General judge v1
+
+Codex, independent reviewer with prior exposure to these views and findings. I checked the unchanged 1561af3 render inputs and expanded the WebGL sample.
+
+I reopened the four WebGL specimens below and rendered fourteen more with the same 1.2 m bed, seed, lighting and cameras. For each I compared dry wear 0 and .65, wetness 1 at wear .65 and the dry oblique detail against the corresponding `photos/materials` analogue. The additions were lattice, flagstone, gravel, repair, track, bank, cracks, handbrick, hewn, peeling, beaver, corrugated, ruts and litter.
+
+Wear reveals dark fissures on `cracks` and exposes long streaks on `peeling`. ML-PEELING shows more isolated flakes. ML-HANDBRICK has broken faces where the model rounds almost every shoulder. The patch seam stays distinct when wet but shares a bright central stripe with the track and roof tiles. Keep A1 for the plausible courses and R1 for the repetitive relief and reflection. Raise coverage to C2 for eighteen specimens across the main processes. The bank detail is obscured by blades and installed blends remain open.
+
+## Previous decision
 
 Keep these shared surfaces as selectable Lab studies. The paving and metal cues are recognizable. Coarse stone relief and uniform wet response prevent a convincing close pass across the group. I have selective evidence for physical response and no basis for a surveyed Slovak material specification.
 
-## Findings
+## Previous findings
 
 Codex, independent review agent, General judge v1. No role in building the model. I saw the implementation and source descriptions before some captures. I reviewed unmarked output before the source comparisons.
 

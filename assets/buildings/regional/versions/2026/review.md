@@ -4,11 +4,18 @@ achieved:
   accuracy: 1
   realism: 1
   coverage: 2
+comparisons: []
 ---
 
 # Regional building families · Regionálne stavby · Review
 
 **Photo coverage** · 60 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons. Includes 29 panoramas.
+
+## Reinspection · Template Judge v1
+
+Codex, independent reviewer with prior exposure to these views and findings. I checked the unchanged 1561af3 render inputs and revisited the outputs and sources below.
+
+I compared the default and narrowed WebGL long wing and double garage against the single garage, veranda and equipment shed. The small double loses the pier and becomes visually interchangeable with a single. C2 still reflects distinct normal and limiting fits. Dark, flush panes and repetitive joinery keep R1. G7-03 and BJ-FM-191734 support the base and roof classes, leaving service widths and the frequency of each configuration inferred at A1.
 
 ## Decision
 

@@ -4,11 +4,18 @@ achieved:
   accuracy: 2
   realism: 1
   coverage: 2
+comparisons: []
 ---
 
 # Townhouse fronts · Meštianske domy · Review
 
 **Photo coverage** · 23 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
+
+## Reinspection · Template Judge v1
+
+Codex, independent reviewer with prior exposure to these views and findings. I checked the unchanged 1561af3 render inputs and revisited the outputs and sources below.
+
+At `market` both outputs distinguish the double fanlights from the neighbouring shop grid. `east` exposes repeated dark display panes below the much more varied upper bays. KE-WM-198134030 supports the relative heights of the grey and yellow fronts and KE-WM-48773863 the high central carriage opening. Keep A2 for the documented forms, R1 for flat shop depth and C2 for the four profiles across frontal, oblique and roof views. Exact party-wall joins remain open.
 
 ## Decision
 

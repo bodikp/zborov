@@ -4,11 +4,18 @@ achieved:
   accuracy: 1
   realism: 1
   coverage: 2
+comparisons: []
 ---
 
 # Makovica · 1955 · Review
 
 **Photo coverage** · 0 assigned · 0 camera-matched · 0 matched pairs inspected. No photographic assignment for this version.
+
+## Reinspection · Landmark judge v1
+
+Codex, independent reviewer with prior exposure to these views and findings. I checked the unchanged 1561af3 render inputs and revisited the outputs and sources below.
+
+The upright keep in village 8 remains identifiable behind the gate in 1. The open crest in 5 contrasts with the intact upper openings of the later study. MK-P002 and MK-P003 support enclosure shape. Neither establishes that vegetation was this sparse in 1955. Keep A1 for a plausible earlier state and R1 for the sawtooth crest and smooth open slopes. C2 covers the valley, hill, ridge and two street stops. The visible lack of overgrowth in this mode needs a dated check.
 
 ## Visual decision · 1561af3
 

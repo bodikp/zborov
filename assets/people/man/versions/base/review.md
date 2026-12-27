@@ -4,11 +4,18 @@ achieved:
   accuracy: 1
   realism: 1
   coverage: 1
+comparisons: []
 ---
 
 # Man · Base
 
 **Photo coverage** · 0 assigned · 0 camera-matched · 0 matched pairs inspected. No photographic assignment for this version.
+
+## Reinspection · 1561af3
+
+Life judge v1. I returned as the independent Codex reviewer with prior findings known. I reopened the WebGL stills at the sizes below. Normal-speed movement remains unverified.
+
+A1 for the plausible adult proportions in the Walk profile. The raised heel and open hands at mid Wave read clearly, but the red stripes turn through sharp corners at the elbows and the hairline breaks into teeth in portrait, R1. C1 covers selected poses and outfits. The packed cloth map confirms the pattern only.
 
 ## 1561af3 · Man · base
 

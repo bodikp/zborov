@@ -4,13 +4,28 @@ achieved:
   accuracy: 2
   realism: 1
   coverage: 2
+comparisons:
+  - {camera: LM-158, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: LM-158, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: LM-159, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: LM-159, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: LM-ANNE-08, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: LM-ANNE-08, renderer: cycles, accuracy: 2, realism: 1}
 ---
 
 # St Anne’s Chapel · Kaplnka sv. Anny · 2000+
 
-**Photo coverage** · 21 assigned · 3 camera-matched · 3 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
+**Photo coverage** · 21 assigned · 3 camera-matched · 3 inspected in WebGL · 3 in Cycles. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
 
 WebGL judgments (Pass / Partial / Fail) · photo realism 0 / 0 / 3 · resemblance 0 / 3 / 0.
+
+## Camera scores · 1561af3
+
+I was the independent Codex reviewer in the earlier WebGL pass. I reopened the three WebGL captures and three archived Cycles frames at native size, then compared each with the registered 2012 photograph under Landmark judge v1. I checked the two joint street views separately. The fitted sources test the exterior shape. The later ochre scheme has separate support.
+
+I verified the round 15 Cycles inputs against a fresh export from `tools/render-landmark.mjs`. The camera records, rotation, grade, eleven chapel meshes, three closed-door meshes, sky and all surface maps match. The changed church meshes are hidden in these three isolated jobs. The Cycles scripts are unchanged from `6cf36b7`. These are the original 720-pixel-wide Blender 4.3.2 daylight frames at 18 samples.
+
+All three faces support A2 in each output. LM-158 establishes the stacked arches, LM-159 the low split pediment and four rings, and LM-ANNE-08 the lunette between blank returns. The entry recess, slab proportions and roof joints still differ. WebGL shows heavy edge shading and uniformly mottled plaster. Cycles gives a clearer shadow under the fanlight but its speckled pane, squared backing behind the memorial and hard roof fold keep the three views at R1. C2 reflects the contrasting faces and lantern. The unresolved overlap in M02 precludes verifying the whole setting.
 
 ## Visual decision · 1561af3
 

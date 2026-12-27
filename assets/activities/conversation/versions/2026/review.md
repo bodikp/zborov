@@ -4,11 +4,18 @@ achieved:
   accuracy: 1
   realism: 1
   coverage: 1
+comparisons: []
 ---
 
 # Table conversation · Review
 
 **Photo coverage** · 0 assigned · 0 camera-matched · 0 matched pairs inspected. No photographic assignment for this version.
+
+## Reinspection · 1561af3
+
+Life judge v1. I returned as the independent Codex reviewer with prior findings known. I reopened the WebGL stills at the sizes below. Normal-speed movement remains unverified.
+
+At f165 the reverse view weakens the impression of support on the table and the raised fingers clear the chin. The open palm at f278 reads as a plausible gesture, A1, though the checked cuff pinches into a stiff ridge, R1. C1 covers one take and selected paired views. The sampled sequence leaves the timing of the response open.
 
 ## 1561af3 · Conversation · 2026
 

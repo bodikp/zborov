@@ -4,11 +4,18 @@ achieved:
   accuracy: 1
   realism: 1
   coverage: 1
+comparisons: []
 ---
 
 # Beagle · Dog · Base
 
 **Photo coverage** · 0 assigned · 0 camera-matched · 0 matched pairs inspected. No photographic assignment for this version.
+
+## Reinspection · 1561af3
+
+Life judge v1. I returned as the independent Codex reviewer with prior findings known. I reopened the WebGL stills at the sizes below. Normal-speed movement remains unverified.
+
+The tan ears and dark saddle agree with the packed map and suggest the intended beagle, A1. At mid Walk the upright tail has little taper. At mid Sniff the near ear looks like a smooth paddle and the toes separate by thin grooves, R1. C1 covers one coat and selected poses.
 
 ## 1561af3 · Dog · base
 

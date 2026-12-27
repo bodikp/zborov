@@ -4,11 +4,18 @@ achieved:
   accuracy: 2
   realism: 2
   coverage: 2
+comparisons: []
 ---
 
 # Building parts · Stavebné prvky · Review
 
 **Photo coverage** · 3 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons.
+
+## Reinspection · General judge v1
+
+Codex, independent reviewer with prior exposure to these views and findings. I checked the unchanged 1561af3 render inputs and revisited the outputs and sources below.
+
+The Cycles `eave` view shows the pipe turning below the gutter, while WebGL resolves a sharp elbow with a narrower shadow. On the second host at `sideGarage` the offset clears the small roof but ends over unmarked paving. The paired lights and contrasting reveals in BJ-WM-170563189 and BJ-WM-16868215 support A2. Keep R2 for readable projection and contact at street distance and C2 across the two junctions, casing variations and short gable. The outlet and concealed fasteners remain unverified.
 
 ## Decision
 

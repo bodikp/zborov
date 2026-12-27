@@ -4,11 +4,16 @@ achieved:
   accuracy: 2
   realism: 1
   coverage: 1
+comparisons: []
 ---
 
 # St Sophia · Kostol sv. Žofie · 1910
 
 **Photo coverage** · 6 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
+
+## Reinspection · 1561af3
+
+Landmark judge v1. I returned as the independent Codex reviewer with prior findings known. I reopened the Rákóczi ensemble in WebGL and the verified archived Cycles frames beside the photos. K25 supports the two crowns above the wing and R04 the exposed gable, A2. At courtyard distance the clock looks blank and the centre lights stay flat in both outputs, R1. R04 crops the near crown and RK-01 chiefly shows the wing. C1 for partial views through another asset’s cameras.
 
 ## Visual decision · 1561af3
 

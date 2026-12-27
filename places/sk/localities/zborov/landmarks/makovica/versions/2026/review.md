@@ -4,11 +4,18 @@ achieved:
   accuracy: 2
   realism: 1
   coverage: 2
+comparisons: []
 ---
 
 # Makovica · 2026 · Review
 
 **Photo coverage** · 4 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
+
+## Reinspection · Landmark judge v1
+
+Codex, independent reviewer with prior exposure to these views and findings. I checked the unchanged 1561af3 render inputs and revisited the outputs and sources below.
+
+From 8 the tall keep dominates the lower rounded flanks, as in MK-A001 and MK-A004. In 10 the open loop is legible but the outer edge lacks the dense trees of MK-A002. At street height the canopy in 1 and repaired arch surrounds in 5 distinguish the present route. Keep A2 for survival and approach, R1 for the abrupt bare wall bases and C2 across the elevated circuit and these two stops. The aerials cannot date the latest repairs or validate every path.
 
 ## Visual decision · 1561af3
 

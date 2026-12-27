@@ -4,11 +4,18 @@ achieved:
   accuracy: 1
   realism: 1
   coverage: 1
+comparisons: []
 ---
 
 # Raking hay · Review
 
 **Photo coverage** · 0 assigned · 0 camera-matched · 0 matched pairs inspected. No photographic assignment for this version.
+
+## Reinspection · 1561af3
+
+Life judge v1. I returned as the independent Codex reviewer with prior findings known. I reopened the WebGL stills at the sizes below. Normal-speed movement remains unverified.
+
+The f16 close view shows fingers like parallel bars around the shaft, R1. At f76 loose stems cross the left side of the head while the right teeth clear the pile. The draw is plausible, A1. The leaf-raking source cannot establish the effort of lifting hay. C1 covers one worker, one load and selected contacts.
 
 ## 1561af3 · Raking · 1950
 

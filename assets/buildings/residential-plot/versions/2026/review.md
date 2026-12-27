@@ -4,11 +4,18 @@ achieved:
   accuracy: 2
   realism: 2
   coverage: 2
+comparisons: []
 ---
 
 # Residential plot · Obytný pozemok · Review
 
 **Photo coverage** · 23 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons.
+
+## Reinspection · Template Judge v1
+
+Codex, independent reviewer with prior exposure to these views and findings. I checked the unchanged 1561af3 render inputs and revisited the outputs and sources below.
+
+I reopened the twelve property poses in both outputs. At `track`, the two strips meet separate halves of the drive gate. `plot` shows their continuation to the garage, while `landing` locates the turn and stair on the opposite side. Cycles gives the culvert a deeper shadow than WebGL. The crossing, two service arrangements and six plots sustain C2 and the built depth sustains R2. BJ-FM-523014 and G7-01 support the tracks and garage relationship at A2. The porch screen in G7-01-2 remains unresolved.
 
 ## Decision
 

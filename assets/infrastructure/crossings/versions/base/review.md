@@ -4,11 +4,18 @@ achieved:
   accuracy: 1
   realism: 1
   coverage: 2
+comparisons: []
 ---
 
 # Bridge spans · Mosty · Review
 
 **Photo coverage** · 0 assigned · 0 camera-matched · 0 matched pairs inspected. No photographic assignment for this version.
+
+## Reinspection · General judge v1
+
+Codex, independent reviewer with prior exposure to these views and findings. I checked the unchanged 1561af3 render inputs and revisited the outputs and sources below.
+
+I reopened both approaches and the elevated views for all 17 spans. The narrow 813095848 has almost no spare width beyond the posts. Broad 60335229 has conspicuous pale margins, and the road across 1448137324 ends against featureless terrain in the fixture. That diagnostic limitation and the repeated stripes hold R1. The plausible reaches and unverified bank fabric hold A1. The range earns C2, with water contact obscured in several side views. The centreline tests cannot establish lateral kerb contact.
 
 ## Decision
 

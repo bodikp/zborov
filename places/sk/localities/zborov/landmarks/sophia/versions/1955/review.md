@@ -4,11 +4,16 @@ achieved:
   accuracy: 2
   realism: 1
   coverage: 1
+comparisons: []
 ---
 
 # St Sophia · Kostol sv. Žofie · 1955
 
 **Photo coverage** · 4 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
+
+## Reinspection · 1561af3
+
+Landmark judge v1. I returned as the independent Codex reviewer with prior findings known. I reopened the software visitor output at 540 × 477 and compared the visible forms by eye. At stop 1 the short towers and covered nave fit the sequence from roof work in R12 to the distant church in R14, A2. R13 shows the residence. The nearly level, neatly edged tower tops understate the irregular damage suggested by R14, R1. Stop 2 repeats the same flank at the frame edge, C1.
 
 ## Visual decision · 1561af3
 

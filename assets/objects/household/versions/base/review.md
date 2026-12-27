@@ -4,11 +4,18 @@ achieved:
   accuracy: 2
   realism: 2
   coverage: 2
+comparisons: []
 ---
 
 # Household objects · Predmety domácnosti · Review
 
 **Photo coverage** · 14 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons.
+
+## Reinspection · General judge v1
+
+Codex, independent reviewer with prior exposure to these views and findings. I checked the unchanged 1561af3 render inputs and revisited the outputs and sources below.
+
+I compared Cycles A–C for the tables, bedding, pots, jugs and frames with `room`, `hearth` and H4-room. The open drawer on 01C has visible depth, and both handles on 11B meet the body cleanly. The nearer loop is visible on the stove in H4-room. The stacked bedding in 06C looks rigid beside the softer cover in BK-040. BK-020 and BK-039 support the table and bed arrangements. Keep A2 for the types, R2 for close joins and weight and C2 across the catalogue and room sample. The display does not establish simultaneous use.
 
 ## Decision
 

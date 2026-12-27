@@ -2,13 +2,28 @@
 revision: 1561af3
 achieved:
   accuracy: 2
-  realism: 1
-  coverage: 1
+  realism: 2
+  coverage: 2
+comparisons: []
 ---
 
 # Trees · Stromy · Review
 
 **Photo coverage** · 36 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons.
+
+## Reinspection · 1561af3
+
+[Brief](brief.md) · [Evidence selection](evidence.json) · [Earlier assessment](#visual-decision--1561af3)
+
+General judge v1. An independent Codex reviewer familiar with the earlier previews and references assessed fresh WebGL 2 frames at street scale. The reviewer did not implement the models or capture the new frames. The previous record below describes the earlier sample. No geometry changed.
+
+Keep A2 and raise realism to R2 for street use. The small previews understated the separation of the main branches and the variation at the crown edge. In the [natural oak](https://zborov-lab.bodikp.chatgpt.site/#oak-medium/tree) the right branch spreads low and the centre opens up. The [upright form](https://zborov-lab.bodikp.chatgpt.site/#oak-medium-b/tree) has a longer clear stem. Open flat fir whorls, denser spruce tips and the pale drooping birch are distinct as in TREE-fir-tree, TREE-spruce-tree and TREE-birch-tree. The spruce silhouette is still more even than in the photograph.
+
+In the [garden walk](https://zborov-lab.bodikp.chatgpt.site/#scenes/garden/walk), the layered crowns, trunk contact and broken shade across the path remain convincing under sun and cloud. At closer range the [oak leaf](https://zborov-lab.bodikp.chatgpt.site/#oak-medium/leaf) has the rounded lobes and pale branching veins of TREE-oak-leaf, but the shapes repeat. The [bark](https://zborov-lab.bodikp.chatgpt.site/#oak-medium/bark) shows longitudinal furrows with a horizontal seam near the fork. TREE-oak-bark has deeper, less uniform ridges. Resolve that junction before claiming photographic detail.
+
+C2 for the static street brief. The final checks expand the five medium examples (including beech) with a slender 3.13 m small oak and a spreading 11.47 m large irregular oak. The close birch study shows dark horizontal scars but a visible seam on the left and little of the curling surface in TREE-birch-bark. Spruce needles radiate from the twig while the outer sprays look blocky. These join the oak detail checks and two planted settings. The [orchard](https://zborov-lab.bodikp.chatgpt.site/#scenes/orchard/walk) shows flared roots meeting the slope, fruit-bearing branches and irregular grass along both wheel tracks.
+
+Reproduce in Chromium, Lab WebGL 2 at 1610 × 930 viewport, default specimen lighting, garden default sun then Cloud. The orchard check used the initial walk frame at a 1440 × 900 viewport. Static frames leave wind, changes of detail while walking, seasons, the remaining species and local planting unverified.
 
 ## Visual decision · 1561af3
 
