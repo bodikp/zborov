@@ -389,10 +389,14 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
     southPart(.02,25.76,'gable.statue');
     // Look straight up at the pendant and at each pair of tiercerons.
     // A rib should project below its web with a clear field beside it.
-    const vault=(u,v)=>new Raycaster(new Vector3(38.6+u*2.74,3,9.265+v*2.635),
+    const vault=(u,v,y=7.32)=>new Raycaster(new Vector3(38.6+u*2.74,y,9.265+v*2.635),
       new Vector3(0,1,0)).intersectObject(church);
     const vaultKey=cathedralId+'.exterior.transept.south.portal.vault';
-    const [boss]=vault(0,0);
+    // The door canopies project below the rear pair. Probe that
+    // obstruction from below, then start above them to test the web.
+    for(const s of [-1,1])assert.equal(partAt(vault(s*.32,-.784,3)[0]),
+      cathedralId+'.exterior.transept.south.portal.doors.canopies');
+    const [boss]=vault(0,0,3);
     assert.equal(partAt(boss),vaultKey+'.pendant');
     assert(boss.point.y>6.7&&boss.point.y<6.8);
     for(const side of [-1,1])for(const end of [-1,1]){
