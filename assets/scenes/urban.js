@@ -1,0 +1,27 @@
+// Observe resolved placements at construction time. Only the Lab indexer
+// supplies a consumer. The renderer and the inspector share the same calls.
+import {buildFront} from '../architecture/townhouse.js';
+import {gardenTree} from '../vegetation/study-tree.js';
+import {shrub} from '../vegetation/shrubs.js';
+
+export function frontage(b,spec,id=spec.id) {
+  const a=buildFront(b,spec);
+  b.placed?.({id,builder:'buildFront',key:a.type,front:a});
+  return a;
+}
+export function bed(b,point,id,form) {
+  shrub(b,point,id,form);
+  b.placed?.({id,builder:'gardenShrub',key:form,transform:{position:point(0,0,0)}});
+}
+export function plantTrees(park,trees,base,heightAt,placed) {
+  const crowns=['lime','oak','lime'].map((key,i)=>({key,tree:gardenTree(key,i,0,0,1)}));
+  trees.forEach(([x,z],i)=>{
+    const variant=i%crowns.length,{key,tree}=crowns[variant],copy=tree.clone();
+    const height=heightAt(i),yaw=i*2.39996;
+    copy.position.set(x,base,z);
+    copy.rotation.y=yaw;
+    copy.scale.multiplyScalar(height);
+    park.add(copy);
+    placed?.({id:'tree-'+x+'-'+z,builder:'buildTree',key,variant,transform:{x,z,height,yaw}});
+  });
+}

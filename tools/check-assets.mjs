@@ -1,6 +1,6 @@
 // Cross-record checks supplement the portable schema. They do not grade appearance.
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 import {records, entryFile} from './reconstruction.mjs';
@@ -60,14 +60,16 @@ export function checkBuildings(assets) {
     for(const key of keys)assert(declarations.has(name+'/'+key),'Missing building '+name+'/'+key);
 }
 
-export function checkAssets() {
+export function checkAssets({drafts=false}={}) {
   const assets=records('asset'),scenes=records('scene');
   for(const [id,state] of assets) {
     const {record:a,folder}=state;
     try {
       checkAsset(a);
-      const brief=frontmatter(readFileSync(join(folder,'brief.md'),'utf8'));
-      assert(brief.id===id && brief.scope && brief.era && !('version' in brief),'Brief and model disagree');
+      if(!drafts || existsSync(join(folder,'brief.md'))){
+        const brief=frontmatter(readFileSync(join(folder,'brief.md'),'utf8'));
+        assert(brief.id===id && brief.scope && brief.era && !('version' in brief),'Brief and model disagree');
+      }
       if(a.kind!=='landmark') assert(folder.endsWith('/assets/'+id.replaceAll('.','/')),'Wrong subject directory');
       entryFile(state);
     } catch(e){throw Error(id+' · '+e.message)}

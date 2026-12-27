@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
-import {relative,join} from 'node:path';
+import {relative,join,dirname} from 'node:path';
 import {Group} from 'three';
 import {records} from './reconstruction.mjs';
-import {frontmatter} from './check-reviews.mjs';
+import {reviewData} from './review-summary.mjs';
 import {catalogue} from '../packages/catalogue/usage.js';
 import {roomChildren} from '../packages/catalogue/bindings.js';
 import {createRegistry} from '../packages/catalogue/registry.js';
@@ -15,11 +15,10 @@ import {civicFinishes} from '../assets/materials/civic.js';
 import {construction} from '../assets/architecture/batch.js';
 import {buildHouse} from '../assets/architecture/house.js';
 import {resolveHouse} from '../assets/architecture/resolve.js';
-import {buildFront,resolveFront} from '../assets/architecture/townhouse.js';
-import {houses} from '../places/sk/localities/kosice/fronts.js';
+import {buildFront} from '../assets/architecture/townhouse.js';
 import {studies,buildStudy} from '../assets/scenes/heritage.js';
 import {compose} from '../assets/scenes/kosice.js';
-import {fronts as presovFronts,compose as presovScene} from '../assets/scenes/presov.js';
+import {compose as presovScene} from '../assets/scenes/presov.js';
 import {cathedralViews} from '../places/sk/localities/kosice/register.mjs';
 import {examples,assemble} from '../assets/scenes/property-studies.js';
 import {specimen,sizes} from '../assets/vegetation/catalog.js';
@@ -32,11 +31,12 @@ import {farmStudies} from '../assets/scenes/farm-plots.js';
 import {buildFarm} from '../assets/scenes/farm.js';
 
 const read=path=>readFileSync(path,'utf8');
-export async function buildCatalogue(regional) {
+export async function buildCatalogue(regional, index=reviewData({drafts:true})) {
+  const info=new Map(index.assets.map(a=>[a.id,a]));
   const assets=records('asset'), sceneList=records('scene'), contexts=[],parts={},uses=[];
   const models=[...assets.values()].map(({record:a,folder})=>{
     const {id,aliases,entry:{key,year,export:builder},parameters,presets,presetLabels,children}=a;
-    const {scope,era}=frontmatter(read(join(folder,'brief.md')));
+    const {scope,era}=info.get(id);
     return {id,aliases,entry:{key,year,export:builder},parameters,presets,presetLabels,children,scope,era};
   });
   const api=createRegistry(models);
@@ -146,35 +146,36 @@ export async function buildCatalogue(regional) {
     const parent=s.id==='rakoczi'?parentScene('sk.zborov.rakoczi@1910'):select('buildStudy',s.id);
     surfaces(parent,g);disposeAsset(g);
   }
-  function urbanScene(square,fronts,make){
-    for(const h of fronts){
-      const row=uses.find(u=>u.parent===square&&u.id===h.id);
-      assert.equal(row.asset,select('buildFront',h.type));
-      const a=resolveFront(h);
-      row.parameters=Object.fromEntries(Object.keys(api.parameters(row.asset)).map(k=>[k,a[k]??false]));
-      row.line=h.line;
-      api.resolve(row);
+  function urbanScene(parent,make){
+    const ids=new Set(uses.filter(r=>r.parent===parent).map(r=>r.id));
+    function placed({id,builder,key,front,transform,variant}){
+      assert(id&&!ids.has(id),'Duplicate placement '+parent+'/'+id);
+      ids.add(id);
+      const asset=select(builder,key);
+      if(front){
+        const parameters=Object.fromEntries(Object.keys(api.parameters(asset)).map(k=>[k,front[k]??false]));
+        const roof=select('finishMaps',front.sheet?'standing':'clay');
+        uses.push({parent,asset,id,parameters,role:'scene',line:front.line,roof},
+          {parent,id,asset:roof,role:'roof',building:asset});
+      }else if(builder==='buildTree'){
+        uses.push({parent,asset,id,transform,role:'tree',preset:specimen(key,'small',variant).id});
+      }else uses.push({parent,asset,id,transform,role:'shrub'});
     }
-    const composition=make({materials:false});
+    const composition=make({materials:false,placed});
     for(const [slot,group] of Object.entries(composition.parts)) {
       const owner=group.userData.assetId;
-      surfaces(owner??square,group,owner?undefined:slot);
+      if(owner)assert(uses.some(u=>u.parent===parent && u.asset===owner),owner+' missing from '+parent);
+      surfaces(owner??parent,group,owner?undefined:slot);
     }
     composition.dispose();
   }
-  const square=parentScene('sk.kosice.cathedral-square@2026');
-  urbanScene(square,houses,compose);
-  urbanScene(parentScene('sk.presov.hlavna@2026'),presovFronts,presovScene);
+  urbanScene(parentScene('sk.kosice.cathedral-square@2026'),compose);
+  urbanScene(parentScene('sk.presov.hlavna@2026'),presovScene);
   for(const {id,assetId,partId,points} of cathedralViews()){
     const part=parts[assetId].components.find(p=>p.id===partId);
     assert(part,'Missing model part for '+id+' · '+partId);
     part.views.push({id,fitted:!!points,href:'landmarks.html?town=kosice#'+id});
   }
-  // Four short returns at 30 and 32, then six inferred approach fronts.
-  // None is an additional surveyed address among the 28 named plots.
-  for(const [slot,merchant,plain] of [['Hlavná',2,2],['Alžbetina',1,5]])
-    for(const [k,count] of [['merchant',merchant],['plain',plain]])
-      uses.push({parent:square,asset:select('buildFront',k),role:'return',slot,count});
   const gables=parentScene('sk.bardejov-district.street-gables@2026');
   for(const site of ['end','row','eaves','hip','projection','upper','snp','street','bridge']){
     const {group}=survey(site,null);
@@ -251,7 +252,7 @@ export async function buildCatalogue(regional) {
     assert(assets.has(u.parent)||contexts.some(c=>c.id===u.parent),'Unknown owner '+u.parent);
     if(u.parameters||u.preset)api.resolve(u);
   }
-  const data={models,contexts,uses,parts};
+  const data={models,contexts,uses,parts,index};
   catalogue(data,regional);
   return data;
 }
@@ -259,6 +260,8 @@ export async function buildCatalogue(regional) {
 if(import.meta.main){
   const regional=JSON.parse(read(process.argv[2]??'dist/regional.json'));
   const data=await buildCatalogue(regional);
-  writeFileSync(process.argv[3]??'dist/catalogue.json',JSON.stringify(data));
+  const out=process.argv[3]??'dist/catalogue.json';
+  writeFileSync(join(dirname(out),'reviews.json'),JSON.stringify(data.index));
+  writeFileSync(out,JSON.stringify(data));
   console.log(data.models.length+' assets, '+data.contexts.length+' scenes and worlds, '+data.uses.length+' direct uses');
 }

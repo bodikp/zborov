@@ -9,7 +9,7 @@ target:
   coverage: 3
 ---
 
-# Konkatedrála sv. Mikuláša · Hlavná 141
+# St Nicholas Co-Cathedral · Konkatedrála sv. Mikuláša · Hlavná 141
 
 ## Parity brief
 

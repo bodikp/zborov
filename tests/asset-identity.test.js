@@ -4,11 +4,12 @@ import {checkAsset, checkAssets, checkBuildings} from '../tools/check-assets.mjs
 import {records} from '../tools/reconstruction.mjs';
 import {families} from '../assets/architecture/catalog.js';
 import {houses} from '../places/sk/localities/kosice/fronts.js';
+import {compose as squareStudy} from '../assets/scenes/kosice.js';
 import {examples} from '../assets/scenes/property-studies.js';
 import {propertyPlan} from '../assets/scenes/property.js';
 import {studyLots} from '../assets/scenes/threshold.js';
 import {subjects} from '../assets/household/recipes.js';
-import {reviewData} from '../tools/review-summary.mjs';
+import {reviewData,loadAsset} from '../tools/review-summary.mjs';
 
 const assets = checkAssets();
 const scenes = records('scene');
@@ -55,8 +56,11 @@ test('each building has its own Lab row, including aliases and study-only models
 });
 
 test('Košice frontages, furnished rooms and street lots resolve the selected model',()=>{
-  const square = instances('sk.kosice.cathedral-square@2026');
-  for (const h of houses) assert.equal(model(square.get(h.id)).entry.key,h.type);
+  const square=new Map();
+  const s=squareStudy({materials:false,placed:row=>square.set(row.id,row)});
+  try {
+    for(const h of houses)assert.equal(square.get(h.id).key,h.type);
+  } finally {s.dispose()}
   const rooms = instances('examples.furnished-rooms@base');
   for (const id of Object.keys(subjects)) assert.equal(model(rooms.get(id)).entry.key,id);
   const walk = instances('examples.snp-walk@base');
@@ -76,4 +80,17 @@ test('each property refers to its own house, service building and driveway gate'
     assert.equal(model(gate).id,'infrastructure.gate.driveway');
     assert.deepEqual(gate.parameters,{pattern,mechanism});
   }
+});
+
+test('an asset can enter the Lab before it has a brief, evidence or a review',()=>{
+  const state={record:{id:'landmark.sk.presov.new-site.1910',kind:'landmark',entry:{export:'newBuilder'}},
+    folder:'places/sk/localities/presov/landmarks/new-site/1910'};
+  const a=loadAsset(state,new Map(),{drafts:true});
+  assert.equal(a.location,'Prešov');
+  assert.equal(a.title,'New site');
+  assert.deepEqual(a.missing,['brief.md','evidence.json','review.md']);
+  assert.deepEqual(a.levels,[null,null,null]);
+  assert.deepEqual(a.goals,[null,null,null]);
+  assert(!a.met);
+  assert.throws(()=>loadAsset(state,new Map()),/missing brief.md/);
 });

@@ -60,9 +60,9 @@ function details(cell, a, renderers) {
   if (a.key && a.key!==a.id) el(links,'span',tr('Builder key','Kľúč modelu')+' · '+a.key);
   if (a.variants?.length) el(links,'span',tr('Presets','Varianty')+' · '+a.variants.join(', '));
   const path = repo+a.dir+'/';
-  link(links,tr('Review','Hodnotenie'),path+'review.md');
-  link(links,tr('Brief','Zadanie'),path+'brief.md');
-  link(links,tr('Evidence','Pramene'),path+'evidence.json');
+  if(!a.missing?.includes('review.md')) link(links,tr('Review','Hodnotenie'),path+'review.md');
+  if(!a.missing?.includes('brief.md')) link(links,tr('Brief','Zadanie'),path+'brief.md');
+  if(!a.missing?.includes('evidence.json')) link(links,tr('Evidence','Pramene'),path+'evidence.json');
   if (a.revision) link(links,tr('Reviewed build','Hodnotená verzia')+' '+a.revision,
     'https://github.com/bodikp/zborov/commit/'+encodeURIComponent(a.revision));
   if (a.presets.length) {
@@ -133,10 +133,10 @@ function group(kind, assets, renderers) {
     }
     a.levels.forEach((value,i) => {
       const td = el(row,'td',null,i===0?'start':'');
-      const gap = value == null ? '' : ['met','near','far'][Math.max(0,a.goals[i]-value)];
+      const gap = value == null || a.goals[i]==null ? '' : ['met','near','far'][Math.max(0,a.goals[i]-value)];
       el(td,'span',value ?? '—','score '+gap);
     });
-    a.goals.forEach((value,i) => el(row,'td',value,i===0?'target start':'target'));
+    a.goals.forEach((value,i) => el(row,'td',value ?? '—',i===0?'target start':'target'));
     const more = el(body,'tr');
     more.id = a.id;
     more.hidden = params.get('open') !== more.id;
@@ -220,12 +220,12 @@ function configure() {
   render();
 }
 try {
-  const [reviews,models,regional]=await Promise.all(['reviews','catalogue','regional'].map(async id=>{
+  const [models,regional]=await Promise.all(['catalogue','regional'].map(async id=>{
     const r=await fetch('./'+id+'.json');
     if(!r.ok)throw Error(id+' '+r.status);
     return r.json();
   }));
-  data=reviews;
+  data=models.index;
   const api=catalogue(models,regional);
   catalogueUI=explorer(api,data.assets,{tr,el,link,repo});
   const target=params.get('open')??params.get('asset');

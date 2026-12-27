@@ -76,7 +76,7 @@ export function explorer(api,assets,{tr,el,link,repo}){
         const {role,id:local,slot,preset,slots,style,on,weight}=item;
         const label=[slot,style==null?null:tr('Layout ','Zostava ')+(style+1),local,preset,slots?.join(', '),
           on?'→ '+on:null,weight?Math.round(100*weight)+'%':null,item.count?'× '+item.count:null].filter(Boolean).join(' · ');
-        if(role==='footprint'||role==='roof')link(list,label,'?q='+encodeURIComponent(local)+tr('','&lang=sk'));
+        if(role==='footprint'||role==='roof'&&item.parent.startsWith('world:'))link(list,label,'?q='+encodeURIComponent(local)+tr('','&lang=sk'));
         else el(list,'span',label);
       }
     }

@@ -1,5 +1,5 @@
-import { readFileSync, writeFileSync } from 'node:fs';
-import { relative, sep, resolve } from 'node:path';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { relative, sep, resolve, join } from 'node:path';
 import { checkAssets } from './check-assets.mjs';
 import { checkReview, frontmatter } from './check-reviews.mjs';
 import { readSources } from '../research/find.mjs';
@@ -22,7 +22,11 @@ function scopeLabel(scope, asset) {
   return [scope].flat().map(id => {
     // The landmark name already identifies the last segment of a site scope.
     const parent = asset.kind === 'landmark' && id.includes('.') ? id.slice(0, id.lastIndexOf('.')) : id;
-    return locations[parent] ?? parent;
+    if (locations[parent]) return locations[parent];
+    const town=parent.split('.')[1];
+    if(!town || !/^[a-z0-9-]+$/.test(town))return parent;
+    const listing='places/sk/localities/'+town+'/lab.json';
+    return (existsSync(listing) && json(listing).name.en) || town.replaceAll('-',' ').replace(/^./,c=>c.toUpperCase());
   }).join(', ');
 }
 
@@ -43,33 +47,39 @@ export function photoCounts(sources, types, rows) {
   return [assigned.size, matched.size, done.length];
 }
 
-function loadAsset({record:asset, folder}, types) {
+export function loadAsset({record:asset, folder}, types, {drafts=false}={}) {
   const dir = relative('.',folder).split(sep).join('/');
-  const brief = text(dir + '/brief.md');
-  const {scope, era, target} = frontmatter(brief);
-  const [title,translation] = (brief.match(/^# (.+)/m)?.[1] ?? asset.id).split(' · ');
-  const sk = translation;
-  const {revision, achieved, comparisons} = checkReview(dir + '/review.md');
-  const {sources} = json(dir + '/evidence.json');
+  const has=file=>existsSync(join(folder,file));
+  const missing=['brief.md','evidence.json','review.md'].filter(f=>!has(f));
+  if(missing.length&&!drafts)throw Error(asset.id+' missing '+missing.join(', '));
+  const brief = has('brief.md') ? text(join(folder,'brief.md')) : '';
+  const {scope, era='undated', target} = brief ? frontmatter(brief) : {};
+  const fallback=asset.id.split('.').slice(-2).filter(k=>!/^\d{4}$/.test(k)).join(' ').replaceAll('-',' ').replace(/^./,c=>c.toUpperCase());
+  const [title,sk] = (brief.match(/^# (.+)/m)?.[1] ?? fallback).split(' · ');
+  const {revision, achieved, comparisons} = has('review.md')&&has('evidence.json')
+    ? checkReview(join(folder,'review.md')) : {revision:null,achieved:{},comparisons:[]};
+  const {sources} = has('evidence.json') ? json(join(folder,'evidence.json')) : {sources:[]};
   const photos = photoCounts(sources, types, comparisons);
   const views = new Map(sources.filter(s => s.use === 'compare' && s.camera).map(s => [s.camera, s.id]));
-  const register = views.size ? json(dir + '/cameras.json') : {};
+  const register = views.size && has('cameras.json') ? json(dir + '/cameras.json') : {};
   const kind = asset.kind === 'landmark' ? 'Landmarks' : asset.kind[0].toUpperCase() + asset.kind.slice(1);
-  const location = scopeLabel(scope, asset);
+  const inferred=dir.match(/^places\/sk\/localities\/([^/]+)\//)?.[1];
+  const location=scopeLabel(scope??(inferred?'sk.'+inferred+'.site':'Unspecified'),asset);
   const goals = axes.map(axis => {
+    if(!brief)return null;
     if (![1, 2, 3].includes(target?.[axis])) throw Error(dir + '/brief.md needs a target for ' + axis);
     return target[axis];
   });
-  const levels = axes.map(axis => achieved[axis]);
-  const met = levels.every((level, i) => level != null && level >= goals[i]);
+  const levels = axes.map(axis => achieved[axis] ?? null);
+  const met = levels.every((level, i) => level != null && goals[i] != null && level >= goals[i]);
   const cameras = [...views].sort(([x],[y]) => compare(x,y)).map(([id, source]) => ({
-    id, source, url: cameraPath(dir, register, id),
+    id, source, url: cameraPath(dir, register, id, asset.lab),
     outputs: comparisons.filter(row => row.camera === id).map(({renderer, accuracy, realism}) =>
       ({renderer, accuracy, realism})),
   }));
-  const presets = asset.kind === 'vegetation' && asset.entry.export === 'buildTree' ? Object.keys(asset.presets) : [];
-  return {id:asset.id, dir, kind, location, title, era, aliases:asset.aliases, revision,
-    sk, lab:asset.lab, key:asset.entry.key, variants:asset.entry.export==='createAsset' ? Object.keys(asset.presets) : undefined,
+  const presets = asset.kind === 'vegetation' && asset.entry.export === 'buildTree' ? Object.keys(asset.presets??{}) : [];
+  return {id:asset.id, dir, kind, location, title, scope, era, ...(missing.length?{missing}:{}), aliases:asset.aliases, revision,
+    sk, lab:asset.lab, key:asset.entry.key, variants:asset.entry.export==='createAsset' ? Object.keys(asset.presets??{}) : undefined,
     goals, levels, met, photos, cameras, presets};
 }
 
@@ -81,18 +91,19 @@ export function mark(level, goal) {
 
 const lab = 'https://zborov-lab.bodikp.chatgpt.site/';
 
-function cameraPath(dir, register, id) {
+function cameraPath(dir, register, id, study) {
   const key = encodeURIComponent(id);
   const path = register.register ? resolve(dir, register.register).split(sep).join('/') : '';
   if (path.endsWith('/scenes/heritage.js')) return 'heritage.html#' + register.subject + '/' + key;
   if (path.endsWith('/kosice/register.mjs')) return 'landmarks.html?town=kosice#' + key;
   if (path.endsWith('/landmark-register.mjs')) return 'landmarks.html#' + key;
+  if(register[id]?.status==='fitted' && study?.includes('.html#'))return study.split('#')[0]+'#'+key;
   return null;
 }
 
-export function reviewData() {
+export function reviewData(options={}) {
   const types = new Map(readSources().map(({en}) => [en.id, en.type]));
-  const assets = [...checkAssets().values()].map(state => loadAsset(state,types))
+  const assets = [...checkAssets(options).values()].map(state => loadAsset(state,types,options))
     .sort((a, b) => compare(a.kind,b.kind) || compare(a.location,b.location) ||
       compare(a.title,b.title) || compare(a.id,b.id));
 

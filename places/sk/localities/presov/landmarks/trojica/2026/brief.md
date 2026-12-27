@@ -9,7 +9,7 @@ target:
   coverage: 3
 ---
 
-# Evanjelický chrám Svätej Trojice · Hlavná 143
+# Holy Trinity Lutheran Church · Evanjelický chrám Svätej Trojice · Hlavná 143
 
 ## Parity brief
 

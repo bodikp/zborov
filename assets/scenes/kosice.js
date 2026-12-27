@@ -3,13 +3,11 @@ import * as T from 'three';
 import {construction} from '../architecture/batch.js';
 import {sample} from '../architecture/resolve.js';
 import {archedShops} from '../architecture/arched-shops.js';
-import {buildFront,resolveFront} from '../architecture/townhouse.js';
+import {frontage,bed,plantTrees} from './urban.js';
 import {elevation,turn,wall,hip} from '../architecture/stonework.js';
 import {buildElisabeth,elisabeth} from '../architecture/ke-elisabeth.js';
 import {michaelId,buildMichael} from '../architecture/ke-michael.js';
 import {civicLibrary} from '../materials/civic.js';
-import {gardenTree} from '../vegetation/study-tree.js';
-import {shrub} from '../vegetation/shrubs.js';
 import {trees,lawns,alzbetina} from '../../places/sk/localities/kosice/plan.js';
 import {houses,westShops} from '../../places/sk/localities/kosice/fronts.js';
 
@@ -116,7 +114,7 @@ function landscape(b){
   }
   for(let i=0;i<11;i++){
     const x=i<5?42+i*3.85:17+(i-5)*2,z=i<5?48+i*1.7:-74+(i-5)*1.7;
-    shrub(b,wall(x,z,.38),'ke-bed-'+i,i%3?'hedge':'bank');
+    bed(b,wall(x,z,.38),'ke-bed-'+i,i%3?'hedge':'bank');
   }
   for(let j=0;j<2;j++)for(let i=0;i<8;i++){
     const z=-91+i*23,x=(j?78:2)+z*.368;
@@ -145,7 +143,7 @@ export function returnFront(a){
 }
 
 function streetEnd(b,a){
-  const spec=buildFront(b,returnFront(a));
+  const spec=frontage(b,returnFront(a),a.id+'-return');
   const f=elevation(b,wall(spec.x,spec.z,spec.angle));
   f.box('paving',0xcbbfae,spec.width/2,.013,1,spec.width,.035,2.14);
 }
@@ -211,7 +209,7 @@ function westernApproach(b){
     const {side,shop}=row;
     const part=key+'.'+side+'.frontage.'+row.address;
     b.part(part);
-    const spec=buildFront(b,{...row,part});
+    const spec=frontage(b,{...row,part},part);
     const f=elevation(b,wall(spec.x,spec.z,spec.angle)),w=spec.width;
     if(spec.archedShops)archedShops(b,spec);
     b.part(key+'.'+side+'.frontage');
@@ -239,8 +237,8 @@ function westernApproach(b){
         const a=f.point(west?18.37:to+sign*3.02,0,-depth);
         const c=f.point(west?18.86:end+sign*3.02,0,-23.08);
         const line=[a,c].map(([x,,z])=>[x,z]);
-        buildFront(b,{type:'merchant',line:sign>0?line.reverse():line,
-          shop:false,levels:2,bays:5,depth:6.5,paint:sign>0?0xe4cfac:0xcbbea4});
+        frontage(b,{type:'merchant',line:sign>0?line.reverse():line,
+          shop:false,levels:2,bays:5,depth:6.5,paint:sign>0?0xe4cfac:0xcbbea4},part+'.return.'+(sign>0?'right':'left'));
       }
     }
     if(!shop)for(let i=0;i<=spec.bays;i++){
@@ -285,7 +283,7 @@ function westernApproach(b){
 
 // Address-specific masonry on the shared frontage, measured along its chord.
 function streetFront(b,house){
-  const a=buildFront(b,house),{width:w,ground:y,eave:h,trim}=a;
+  const a=frontage(b,house),{width:w,ground:y,eave:h,trim}=a;
   if(a.archedShops)archedShops(b,a);
   if(a.id==='ke-30'||a.id==='ke-32')streetEnd(b,a);
   const f=elevation(b,wall(a.x,a.z,a.angle)),u=w/2;
@@ -337,11 +335,12 @@ function streetFront(b,house){
   }
 }
 
-export function compose({materials=true}={}){
+export function compose({materials=true,placed}={}){
   const library=materials?civicLibrary():null;
   const group=new T.Group(),parts={};
   function layer(name,draw){
     const b=construction(),g=new T.Group();
+    b.placed=placed;
     g.name=name;
     draw(b);
     b.finish(g,library?.regular,{label:name});library?.apply(g);
@@ -361,13 +360,7 @@ export function compose({materials=true}={}){
   layer('St Elisabeth',buildElisabeth).userData.assetId=elisabeth.assetId;
   const park=new T.Group();group.add(park);parts.Trees=park;
   // Reuse three crowns across the mapped positions. Sizes and species are illustrative.
-  const kinds=['lime','oak','lime'].map((kind,i)=>gardenTree(kind,i,0,0,1));
-  trees.forEach(([x,z],i)=>{
-    const tree=kinds[i%3].clone();
-    tree.position.set(x,.1,z);tree.rotation.y=i*2.39996;
-    tree.scale.multiplyScalar((i>=26?3.5:6.4)+sample(i,'street')*3.3);
-    park.add(tree);
-  });
+  plantTrees(park,trees,.1,i=>(i>=26?3.5:6.4)+sample(i,'street')*3.3,placed);
   return {group,parts,dispose(){
     library?.dispose();
     group.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});

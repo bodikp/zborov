@@ -15,9 +15,12 @@ const landmarks=['mikulas','palac','trojica'];
 test('Hlavná uses its own parcel lines and the shared townhouse builders',()=>{
   const ids=new Map(scene.instances.map(a=>[a.id,a.asset]));
   assert.equal(ids.size,scene.instances.length);
+  const placed=new Map();
+  const s=compose({materials:false,placed:row=>placed.set(row.id,row)});
+  s.dispose();
   assert.equal(fronts.length,28);
   for(const h of fronts){
-    assert.equal(ids.get(h.id),'building.urban.frontage.'+h.type);
+    assert.equal(placed.get(h.id).key,h.type);
     assert.ok(h.line.flat().every(Number.isFinite));
   }
   for(const n of [81,82,83,84,85,87,88,90]){

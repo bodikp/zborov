@@ -9,7 +9,7 @@ target:
   coverage: 3
 ---
 
-# Rákociho palác · Hlavná 86
+# Rákóczi Palace · Rákociho palác · Hlavná 86
 
 ## Parity brief
 

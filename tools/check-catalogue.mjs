@@ -37,7 +37,14 @@ for(const [year,{total,assigned,selected}] of Object.entries(regional.coverage))
 }
 const byRole=role=>data.uses.filter(u=>u.role===role);
 const named=byRole('scene').filter(r=>r.line);
-assert.deepEqual(ids(named),ids([...houses,...presovFronts]));
+assert.deepEqual(data.index,read('reviews'));
+for(const h of [...houses,...presovFronts]){
+  const r=named.find(r=>r.id===h.id);
+  assert.deepEqual(r.line,h.line);
+  assert.equal(api.get(r.asset).entry.key,h.type);
+}
+for(const row of named)assert(api.usedBy(row.roof).some(r=>r.parent===row.parent&&r.id===row.id));
+assert.equal(new Set(named.map(r=>r.parent+'/'+r.id)).size,named.length);
 const components=api.parts(cathedralId).components;
 assert.equal(new Set(ids(components)).size,components.length);
 const views=cathedralViews();
@@ -68,5 +75,5 @@ for(const r of rooms.filter(r=>r.on))
 assert.equal(byRole('deck').length,Object.values(regional.crossings).flat().length);
 for(const [year,{rooms}] of Object.entries(regional.castle))
   assert.deepEqual(api.parts('landmark.sk.zborov.makovica.'+year).rooms,rooms);
-console.log('Verified',data.models.length,'models,',api.rows.length,'footprints,',named.length,'named fronts,',
+console.log('Verified',data.models.length,'models,',api.rows.length,'footprints,',named.length,'frontages,',
   rooms.length,'room objects,',byRole('deck').length,'decks and',data.uses.length,'direct uses');
