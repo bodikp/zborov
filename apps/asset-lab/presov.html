@@ -23,7 +23,7 @@
       </div>
       <div class="actions">
         <a href="photos.html?town=presov">Photo inventory</a>
-        <a href="https://www.openstreetmap.org/#map=19/48.9979/21.2401">OpenStreetMap ↗</a>
+        <a href="https://www.openstreetmap.org/#map=19/48.9979/21.2401">OpenStreetMap</a>
       </div>
     </div>
     <div class="workbench">
@@ -32,11 +32,20 @@
           <div class="window">
             <img id="still" width="880" height="660" alt="Hlavná model" hidden>
             <canvas id="model" aria-label="Drag to orbit Hlavná" hidden></canvas>
+            <div id="comparison" hidden></div>
             <span id="status" role="status" hidden></span>
             <div class="switch">
               <button type="button" id="render" aria-pressed="true">Render</button>
               <button type="button" id="explore" aria-pressed="false">Explore 3D</button>
             </div>
+          </div>
+          <div id="photoTools" hidden>
+            <label><input type="checkbox" id="compare">Compare with a Wikimedia Commons photo</label>
+            <div id="wipe" hidden>
+              <label>Photo <input type="range" min="0" max="100" value="50" id="split" aria-label="Photo coverage in percent"> Model</label>
+              <a id="credit"></a>
+            </div>
+            <div id="photoState" role="status"></div>
           </div>
           <div id="liveTools" hidden>
             <div class="actions">
@@ -48,7 +57,7 @@
           </div>
           <figcaption>
             <div><div id="number" class="eyebrow"></div><h2 id="title"></h2>
-              <a id="reference">Related photograph ↗</a>
+              <a id="reference">Related photograph</a>
               <p class="caution" id="metrics" hidden></p>
             </div>
             <div class="steps">

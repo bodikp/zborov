@@ -34,6 +34,7 @@ async function mode(show){
   $('model').hidden=$('liveTools').hidden=!show;
   $('still').hidden=show;
   notice('');
+  compare();
   if(!show)return;
   if(!live){
     notice('Preparing the street…');
@@ -79,17 +80,18 @@ function select(){
   showPosition(key,v);
   $('render').disabled=missing||!!v.way;
   for(const a of $('addresses').children)a.classList.toggle('here',a.hash==='#'+key);
-  $('reference').textContent=v.fit?'Source photograph ↗':'Related photograph ↗';
+  $('reference').textContent=v.fit?'Source photograph':'Related photograph';
   $('metrics').hidden=!v.fit;
   $('metrics').textContent=v.fit?
     'Average projection error is '+v.fit.error.toFixed(1)+'% of image width on fitted points and '+
     v.fit.check.toFixed(1)+'% on points held back for checking. '+v.fit.mask:'';
+  compare();
   $('title').textContent=v.title;
   $('number').textContent=v.label;
   $('reference').href='photos.html?town=presov#PO-WM-'+v.ref;
   if(v.way){
     $('reference').href='https://www.openstreetmap.org/way/'+v.way;
-    $('reference').textContent='Street line on OpenStreetMap ↗';
+    $('reference').textContent='Street line on OpenStreetMap';
     if($('explore').disabled){notice('This frontage needs WebGL 2.');return}
     mode(true);
     return;
@@ -98,6 +100,48 @@ function select(){
   if(!$('render').disabled)$('still').src='presov/'+key+'.jpg';
   if(exploring)live?.show(v);
 }
+// Load a credited external preview only on request. Keep a slow response
+// for a previous view from replacing a newer image or covering the 3D canvas.
+let inventory,request=0;
+async function compare(){
+  const seq=++request,view=shots[key];
+  $('comparison').hidden=$('wipe').hidden=true;
+  $('comparison').replaceChildren();
+  $('photoState').textContent='';
+  $('photoTools').hidden=exploring||!view?.fit;
+  if($('photoTools').hidden||!$('compare').checked)return;
+  $('photoState').textContent='Loading photograph…';
+  try{
+    inventory??=fetch('places/presov.json').then(r=>r.json());
+    const photo=(await inventory).rows.find(row=>row.id==='PO-WM-'+view.ref);
+    if(seq!==request)return;
+    if(!photo?.thumbnailUrl||!/^(CC0 |CC BY(?:-SA)? |Public domain$)/.test(photo.license))
+      throw Error('Unavailable');
+    const image=new Image();
+    image.alt=photo.title;
+    image.referrerPolicy='no-referrer';
+    image.src=photo.thumbnailUrl;
+    try{await image.decode()}
+    catch(error){
+      if(seq!==request||!photo.thumbnailUrl.startsWith('https://thumb.wikimedia.org/'))throw error;
+      image.src=photo.thumbnailUrl.replace('thumb.wikimedia.org','upload.wikimedia.org');
+      await image.decode();
+    }
+    if(seq!==request)return;
+    $('comparison').append(image);
+    $('comparison').hidden=$('wipe').hidden=false;
+    $('credit').href=photo.sourceUrl;
+    $('credit').textContent=[photo.credit,photo.date,photo.license].filter(Boolean).join(' · ');
+    $('photoState').textContent='';
+  }catch{
+    if(seq!==request)return;
+    inventory=null;
+    $('photoState').textContent='Preview unavailable. Open the source photograph below.';
+  }
+}
+$('compare').onchange=compare;
+$('split').oninput=()=>$('comparison').style.setProperty('--split',$('split').value+'%');
+
 function step(n){
   const list=shots[key].way?Object.keys(streetViews).sort():keys.filter(matches);
   location.hash=list[(list.indexOf(key)+list.length+n)%list.length];

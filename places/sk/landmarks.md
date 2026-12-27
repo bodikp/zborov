@@ -10,6 +10,16 @@ The [landmark skill](../../.agents/skills/reconstruct-landmark/SKILL.md) covers 
 
 The [first Lab scene](../../scenes/locations/kosice/cathedral-square/2026/README.md) includes a provisional 2026 cathedral shell and nave. The [Košice survey](localities/kosice/cathedral-survey.md) now supports the roof section. [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice) has 13 fitted and ten estimated cameras. See [five further rounds of review](localities/kosice/landmarks/ke-elisabeth/2026/reviews/rounds-2026.md). There is no visitor model. The earlier period remains a research study.
 
+## Prešov · Hlavná
+
+[Street study and measurements](localities/presov/README.md) · [2026 Lab](https://zborov-lab.bodikp.chatgpt.site/presov.html#overview) · [Image sources](../../evidence/collections/presov/README.md)
+
+| Public exterior | Scope | Registration | Decision |
+| --- | --- | --- | --- |
+| Konkatedrála sv. Mikuláša | [2026](localities/presov/landmarks/mikulas/2026/brief.md) | [PO-S](localities/presov/landmarks/mikulas/2026/cameras.json) | [Review](localities/presov/landmarks/mikulas/2026/review.md) |
+| Rákociho palác | [2026](localities/presov/landmarks/palac/2026/brief.md) | [PO-B](localities/presov/landmarks/palac/2026/cameras.json) | [Review](localities/presov/landmarks/palac/2026/review.md) |
+| Evanjelický chrám Svätej Trojice | [2026](localities/presov/landmarks/trojica/2026/brief.md) | [PO-T](localities/presov/landmarks/trojica/2026/cameras.json) | [Review](localities/presov/landmarks/trojica/2026/review.md) |
+
 ## Zborov
 
 | Landmark | Inventory | Village models | Isolated study |
