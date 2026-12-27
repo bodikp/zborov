@@ -33,6 +33,10 @@ function rib(d,path,r){
   }
 }
 
+// Two intersecting circular arcs. The aisle's longitudinal web and
+// the stone reveal under it must meet along exactly the same curve.
+const pointed=t=>Math.sqrt(Math.max(0,(4-(1+Math.abs(t))**2)/3));
+
 function cell(batch,x0,x1,z0,z1,kind,outerEdge){
   const arm=kind==='arm';
   const d=arm?elevation(batch,(u,y,v)=>[-v,y,u]):elevation(batch),low=kind==='aisle',cross=kind==='crossing';
@@ -45,7 +49,7 @@ function cell(batch,x0,x1,z0,z1,kind,outerEdge){
     const t=Math.abs(v),section=arch(v);
     const y=bottom+(top-bottom)*(kind==='nave'||arm?
       section+.807*(1-section)*Math.max(0,1-u*u)**.69*t**2.2:
-      Math.max(section,arch(u)*(low?.93:cross?1:.63)));
+      Math.max(section,low?.93*pointed(u):arch(u)*(cross?1:.63)));
     const x=(x0+x1+u*(x1-x0))/2;
     const furthest=outerEdge?outerEdge(x):z1;
     return [x,y,z0+(furthest-z0)*(1+v)/2];
@@ -147,17 +151,33 @@ function arcades(batch,southWall){
       identify(batch,side===1?'interior.aisle.south':'interior.aisle.north');
       const z=axis+side*5.13;
       d.box('skim',chalk,(left+right)/2,17.96,z-side*.153,right-left,11.5,.113);
-      d.box(stone,ash,(left+right)/2,12.58,z-side*.24,right-left,.135,.191);
+      // Follow both string courses into the transept. The edge of the
+      // return and the nearest arcade are controls in KE-DSA-09.
+      const middle=(left+right)/2;
+      for(const h of [12.11,14.63]){
+        d.box(stone,ash,middle,h,z-side*.24,right-left,.103,.191);
+        d.box(stone,chalk,middle,h+.074,z-side*.27,right-left,.041,.201);
+      }
+      d.box('skim',0xe2dacc,middle,14.238,z-side*.365,right-left,.703,.061);
+      const wallFace=face(batch,middle,z-side*.241,side<0?0:pi);
+      const span=(right-left)/2;
+      for(let j=0;j<Math.floor(span*9);j++){
+        const u=-span+.17+j*2/9;
+        wallFace.ring(stone,0x827669,u,12.09,.103,.052,.017,8);
+      }
       for(const sign of [-1,1]){
-        const edge=t=>[(left+right)/2+sign*(right-left)/2*Math.cos(t*pi/2),8.05+3.38*Math.sin(t*pi/2),z-side*.131];
-        rib(d,edge,.21);
-        for(let k=0;k<10;k++){
-          const a=edge(k/10),b=edge((k+1)/10);
+        const profile=(t,offset=0)=>[sign*(span+offset)*(2*Math.cos(t*pi/3)-1),
+          8.05+(3.38+offset)*Math.sin(t*pi/3)*2/Math.sqrt(3)];
+        const edge=t=>[middle+profile(t)[0],profile(t)[1],z-side*.131];
+        for(const [offset,r,dye] of [[0,.128,ash],[.136,.066,chalk],[.254,.051,0xbeb4a9]])
+          moulding(wallFace,stone,dye,t=>profile(t,offset),0,r,16);
+        for(let k=0;k<16;k++){
+          const a=edge(k/16),b=edge((k+1)/16);
           // Turn the reveal back to the actual low vault, so the web
           // cannot project as a cut yellow wedge over the arcade.
           const reveal=p=>{
             const u=(p[0]-(left+right)/2)*2/(right-left);
-            return [p[0],8.21+3.67*.93*Math.cos(u*pi/2),z+side*.13];
+            return [p[0],8.21+3.67*.93*pointed(u),z];
           };
           d.quad('skim',chalk,a,b,[b[0],15.67,z],[a[0],15.67,z]);
           d.quad(stone,ash,a,b,reveal(b),reveal(a));
@@ -878,9 +898,29 @@ function southGallery(batch){
   }
 }
 
+function crossingChairs(batch){
+  identify(batch,'interior.crossing.chairs');
+  for(let row=0;row<3;row++)for(let j=0;j<4;j++){
+    const f=face(batch,39.723+row*.827,axis+1.633+j*.557,pi/2);
+    const finish=0x5c3724,red=0x8c1726;
+    f.box('joinery',finish,0,.48,0,.45,.059,.433);
+    f.box('skim',red,0,.54,0,.431,.065,.429);
+    f.box('joinery',finish,0,.843,.198,.457,.325,.051);
+    f.box('skim',red,0,.829,.211,.384,.227,.065);
+    for(const s of [-1,1]){
+      for(const t of [-1,1])f.box('joinery',finish,s*.191,t>0?.551:.282,t*.192,.038,t>0?.99:.468,.044);
+      f.ring('metal',0xb79454,.191*s,1.041,.201,.021,.032,8);
+    }
+  }
+}
+
 function benches(batch){
   const d=elevation(batch);
-  for(const side of [-1,1])for(const x of [26.9,28,29.1,30.2,31.3,32.4,33.5,34.6,35.7,43.67,44.77,45.87,46.97,48.07,49.17,50.27,51.37,52.47,53.57]){
+  // The elevated photo distinguishes an aisle break, two short north
+  // rows and loose red chairs just beyond the taller south backs.
+  const west=[26.9,28,29.1,30.2,31.3,32.4,33.5,34.6,35.7,36.8,37.9];
+  const east=[43.67,44.77,45.87,46.97,48.07,49.17,50.27,51.37,52.47,53.57];
+  for(const side of [-1,1])for(const x of [...west,...(side<0?[39.97,41.04,42.11]:[]),...east]){
     // Clear the pulpit fence and the projecting base of the sacrament house.
     const cut=side===-1&&((x>43&&x<47.5)||x>52)?1.31:0;
     const z=axis+side*(2.65-cut/2),r=1.24-cut/2;
@@ -888,6 +928,15 @@ function benches(batch){
     d.box('skim',0x981920,x,.622,z,.448,.073,2*r-.14);
     d.box('boards',ebony,x-.27,.78,z,.088,.71,2*r-.12);
     d.box('boards',wood,x-.27,1.14,z,.14,.084,2*r+.14);
+    if(r>1)for(const s of [-1,1]){
+      const frame=face(batch,x-.328,z+s*.593,pi/2);
+      frame.box('boards',wood,0,.794,0,1.066,.516,.056);
+      frame.pane('boards',0x39221a,0,.798,.03,.922,.41);
+      for(const t of [-1,1]){
+        frame.box('joinery',wood,.473*t,.791,.039,.029,.427,.037);
+        frame.box('joinery',wood,0,.791+.208*t,.036,.959,.032,.034);
+      }
+    }
     for(const s of [-1,1]){
       d.box('joinery',ebony,x,.58,z+s*r,.68,1.01,.12);
       d.box('joinery',wood,x,.16,z+s*r,.77,.18,.18);
@@ -978,5 +1027,6 @@ export function interior(batch,southWall){
   southGallery(batch);
   identify(batch,'interior.nave.pews');
   benches(batch);
+  crossingChairs(batch);
   fittings(batch);
 }
