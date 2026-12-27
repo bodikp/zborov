@@ -404,9 +404,13 @@ function finial(batch,x,z,y,size=1){
   turn(batch,x,z,[[y,.32*h],[y+.36*h,.37*h,pale],[y+.5*h,.27*h,trim],
     [y+2.62*h,.043*h,base],[y+2.69*h,.12*h,trim],[y+3.08*h,0,pale]],4,pi/4);
 }
-function buttress(batch,f,x,h,depth){
+function buttress(batch,f,x,h,depth,sill=.08){
   for(const [lo,hi,z] of [[.08,1.3,depth+.28],[1.3,h*.42,depth],[h*.42,h*.8,depth*.76],[h*.8,h,.49]]){
-    f.box(stone,lo<1?base:pale,x,(lo+hi)/2,z/2,.72,hi-lo,z);
+    // The clerestory buttress starts above the aisle. A full-height
+    // ground course here would hang through the aisle vault.
+    if(hi<=sill)continue;
+    const bottom=Math.max(sill,lo);
+    f.box(stone,lo<1?base:pale,x,(bottom+hi)/2,z/2,.72,hi-bottom,z);
     f.box(stone,trim,x,hi,.5*z,.89,.19,z+.15);
     f.quad(stone,base,[x-.42,hi+.09,z],[x+.42,hi+.09,z],[x+.42,hi+.5,0],[x-.42,hi+.5,0]);
   }
@@ -838,7 +842,7 @@ function bay(batch,f,w,upper,blind=false){
   if(blind)blindBay(f,w,upper);
   else lancet(f,0,y+(upper?1.87:2.14),.08,Math.min(3.2,w*.57),upper?7.8:8.06,3);
   const top=upper?23.6:12.53;
-  buttress(batch,f,w*.5,top,upper?.65:1.26);
+  buttress(batch,f,w*.5,top,upper?.65:1.26,upper?12.02:.08);
   rail(f,w,upper?23.848:12.536,.108,Math.max(3,Math.round(w/1.13)),upper?.858:1.026);
   for(let i=0;i<6;i++){
     const u=w*((i+.5)/6-.5);

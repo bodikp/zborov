@@ -336,13 +336,13 @@ function figure(batch,f,u,y,z,h,c){
 // beside the SE crossing pier in KE-WM-43591043 and KE-DSA-09. Retain
 // relief and colour masses without assigning names to the smaller figures.
 function southShrine(batch){
-  const f=face(batch,43.01,-3.969,pi/2),oak=0x42211a,brass=0xb88537,gilt=0xe0a341;
+  const f=face(batch,43.2,-3.969,pi/2),oak=0x42211a,brass=0xb88537,gilt=0xe0a341;
   const id='interior.crossing.south-shrine';
   identify(batch,id);
-  f.box('boards',oak,0,1.26,.273,2.62,2.41,.755);
+  f.box('boards',oak,0,1.26,.229,2.62,2.41,.666);
   for(const y of [.147,.818,1.119,1.371,2.204,2.339]){
-    f.box('joinery',brass,0,y,.294,y>1.2?2.84:2.63,.068,.941);
-    f.box('joinery',oak,0,y-.083,.29,y>1.2?2.78:2.59,.1,.902);
+    f.box('joinery',brass,0,y,.218,y>1.2?2.84:2.63,.068,.749);
+    f.box('joinery',oak,0,y-.083,.214,y>1.2?2.78:2.59,.1,.721);
   }
   f.box('skim',0x157468,0,1.016,.441,2.794,.21,1.038);
   for(let i=-1;i<=1;i++){
@@ -352,9 +352,9 @@ function southShrine(batch){
     f.ring('metal',gilt,u,.547,.755,.161,.027);
     f.strip('metal',brass,[u-.173,.547],[u+.173,.547],.758,.041);
     f.strip('metal',brass,[u,.378],[u,.716],.762,.041);
-    f.box('joinery',brass,u,1.794,.646,.799,.712,.112);
-    f.box('joinery',i?oak:0x771a20,u,1.794,.687,.684,.622,.091);
-    for(let j=-2;j<=2;j++)ogee(f,'metal',gilt,u+.125*j,1.53,.743,.112,.495,.016);
+    f.box('joinery',brass,u,1.794,.511,.799,.712,.112);
+    f.box('joinery',i?oak:0x771a20,u,1.794,.552,.684,.622,.091);
+    for(let j=-2;j<=2;j++)ogee(f,'metal',gilt,u+.125*j,1.53,.607,.112,.495,.016);
   }
   identify(batch,id+'.retable');
   f.box('joinery',oak,0,4.238,.004,1.282,3.997,.407);
@@ -380,15 +380,40 @@ function southShrine(batch){
       openPinnacle(f,q*s,h-.122,.193,.095,.878,1,oak,brass);
     }
     for(let j=0;j<4;j++)ogee(f,'joinery',gilt,s*(.732+j*.175),4.415,.173,.171,.224,.024);
-    const [x,,z]=f.point(s*.943,0,.986);
-    turn(batch,x,z,[[.172,.184],[.304,.142,brass,'metal'],[.42,.057,oak,'metal'],
+    // KE-DSA-09. The candles rise on either side of the tabernacle.
+    // Seat the feet on the projecting shelf, clear of the front panels.
+    const [x,,z]=f.point(s*.926,0,.712);
+    turn(batch,x,z,[[1.113,.117],[1.192,.112,brass,'metal'],[1.35,.039,oak,'metal'],
       [1.992,.028,gilt,'metal'],[2.139,.106,brass,'metal'],[2.173,.03,gilt,'metal'],
       [2.654,.028,0xf6e0b1,'skim']],10);
   }
+  // The choir side in KE-DSA-07 has two dark painted fields and
+  // gilded tracery. Keep the groups distinct from the west face.
+  identify(batch,id+'.retable.reverse');
+  const rear=face(batch,43.2,-3.969,-pi/2);
+  for(const side of [-1,1]){
+    const u=side*.98;
+    rear.box('joinery',oak,u,3.354,.156,.763,2.137,.039);
+    for(let j=0;j<2;j++){
+      const h=2.358+j*.963;
+      rear.box('joinery',brass,u,h+.487,.186,.655,.953,.039);
+      rear.pane('skim',j?0x614935:0x25353a,u,h+.492,.213,.584,.858);
+      for(let i=-1;i<=1;i++){
+        ogee(rear,'joinery',gilt,u+i*.17,h+.729,.232,.176,.174,.021);
+        rear.ring('metal',brass,u+i*.17,h+.795,.237,.057,.021);
+        if(j||i===0)figure(batch,rear,u+i*.133,h+.162,.241,.348-.064*i,i===1?0x552a1c:0xb2946f);
+      }
+    }
+    rear.box('joinery',gilt,u,4.373,.166,.799,.061,.168);
+  }
+  identify(batch,id+'.retable');
   for(let j=-2;j<=2;j++){
     const u=j*.196,y=4.095+.029*j*j;
-    f.ring('joinery',0x888377,u,y,.256,.132,.202,14);
-    f.ring('joinery',0xb8b1a3,u,y,.271,.149,.033,16);
+    const [x,,z]=f.point(u,y,.305);
+    turn(batch,x,z,[[y-.146,.027],[y-.111,.121,0x8f887f,'joinery'],
+      [y-.011,.171,0xa8a094,'joinery'],[y+.083,.152,0xb8b1a3,'joinery'],
+      [y+.151,.02,0xccc2aa,'joinery']],11);
+    f.ring('joinery',0xc7bcab,u,y,.448,.123,.023,16);
     figure(batch,f,u,2.548+Math.abs(j)*.093,.264,.418+.061*(j+2),j%2?0x874431:0xaf8260);
   }
   figure(batch,f,0,3.167,.294,.896,0xe0d5b6);
@@ -693,7 +718,7 @@ function gallery(batch){
 }
 
 function pulpit(batch){
-  const x=44,z=-13.7,d=elevation(batch);
+  const x=44,z=-13.7,d=elevation(batch),gold=0xb37532;
   // Free-standing shafts under the pierced gallery. Leave the dark
   // openings deep enough to read against the stone pier behind them.
   turn(batch,x,z,[[.06,.88],[.21,.88,ash],[.313,.795,chalk],[.56,.48,grey],
@@ -722,20 +747,43 @@ function pulpit(batch){
   // The octagonal coffer is visible in the frontal and oblique studies.
   turn(batch,x,z,[[5.951,.026],[6.013,.161,gold,'metal'],[6.056,.246,wood,'joinery'],
     [6.11,.259,gold,'metal'],[6.153,.354,0x552811,'joinery'],[6.211,.373,gold,'metal']],24);
+  // Eight lobed gilt reserves and a small pale bird under the central
+  // medallion. The axial coffer is visible from below in KE-FM-335234/5.
+  identify(batch,'interior.nave.pulpit.canopy.soffit');
   for(let j=0;j<8;j++){
     const a=j*pi/4;
-    const rosette=(t,w,rise=0)=>{
-      const r=.31+t*1.144,b=a+w;
-      return [x+r*Math.cos(b),6.158+.108*t+rise,z+r*Math.sin(b)];
-    };
-    for(let i=0;i<14;i++){
-      const point=(k,edge)=>rosette(k/14,edge*(.036+.157*Math.sin(pi*k/14)),-.014*edge);
-      for(const side of [-1,1]){
-        d.quad('joinery',side>0?0x9b5519:0xe5a743,point(i,0),point(i+1,0),point(i+1,side),point(i,side));
-        d.quad('joinery',0x7f4718,rosette(i/14,side*.369),rosette(i/14,side*.406),
-          rosette((i+1)/14,side*.406),rosette((i+1)/14,side*.369));
-      }
+    const plane=elevation(batch,(r,u,h)=>[
+      x+r*Math.cos(a)-u*Math.sin(a),6.094+r*.091-h,z+r*Math.sin(a)+u*Math.cos(a)
+    ]);
+    const border=[[.31,0],[.477,.131],[.561,.097],[.706,.231],[.758,.16],
+      [.91,.256],[1.043,.189],[.97,.101],[1.182,.128],[1.264,.058],[1.15,0]];
+    for(const s of [-1,1])for(let i=1;i<border.length;i++){
+      const p=k=>[border[k][0],s*border[k][1],.014];
+      const mid=[.821,0,.04],q=p(i);
+      plane.quad('joinery',s<0?0xc08837:0x95551f,mid,p(i-1),q,q);
+      plane.strip('joinery',0x372519,p(i-1),q,.036,.036);
     }
+    for(const s of [-1,1]){
+      plane.ring('metal',0x91542c,.637,s*.212,.049,.083,.035);
+      plane.strip('joinery',0x80502b,[.83,s*.33],[1.314,s*.54],.017,.047);
+      plane.strip('joinery',0xb77533,[1.302,s*.537],[1.302,0],.023,.043);
+      plane.ring('metal',0x955b22,1.293,s*.486,.053,.068,.04);
+      plane.ring('joinery',0x683818,1.469,s*.191,.003,.033,.032,8);
+    }
+    plane.ring('metal',0x805022,.521,0,.072,.107,.063,16);
+    plane.ring('joinery',0x273239,.521,0,.076,.054,.09,12);
+    plane.strip('joinery',0x553116,[.312,0],[.514,0],.078,.057);
+  }
+  const bird=elevation(batch,(u,v,h)=>[x+u,5.939-h,z+v]);
+  bird.ring('joinery',0x572e1e,0,0,.007,.149,.14,20);
+  bird.ring('metal',0xbb803e,0,0,.009,.193,.024,22);
+  bird.pane('joinery',0xe1c799,0,0,.02,.037,.163);
+  for(const s of [-1,1])for(let i=0;i<4;i++){
+    const w=s*(.134-.016*i),v=.074-i*.024;
+    bird.quad('joinery',0xe7d2aa,[0,.035,.026],[w,v,.029],[w,v-.027,.042],[0,-.036,.031]);
+  }
+  for(let j=0;j<8;j++){
+    const a=j*pi/4;
     const f=face(batch,x-Math.sin(a),z+Math.cos(a),a);
     identify(batch,'interior.nave.pulpit.basket');
     f.arch('skim',0x988674,0,2.98,.09,.69,1,.38,.061,chalk);
@@ -778,8 +826,7 @@ function pulpit(batch){
       f.strip('joinery',gold,[s*.42,6.59],[0,7.15],.52,.033);
       f.strip('joinery',wood,[s*.42,6.67],[0,9.42],.22,.051);
     }
-    const [u,,v]=f.point(0,0,.27);
-    turn(batch,u,v,[[6.59,.14],[7.13,.16,wood,'boards'],[8.43,.025,gold,'metal']]);
+    openPinnacle(f,0,6.634,.248,.132,1.804,2,ebony,0x956332);
   }
   for(let j=0;j<12;j++){
     const a=j*pi/6,f=face(batch,x-1.51*Math.sin(a),z+1.51*Math.cos(a),a);

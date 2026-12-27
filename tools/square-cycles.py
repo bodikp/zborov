@@ -34,7 +34,10 @@ def light_nave(scene, *args):
     daylight, warm = (.91, .96, 1.), (1., .74, .47)
     lights = [(x, 9.5 + (-1 if i % 2 else 1)*3.8, 12.7, 554, daylight, 2.2)
               for i, x in enumerate([21, 28, 34, 42, 48, 55, 62, 69])]
-    lights += [(x, 9.5, 6.9, 335, warm, 1.25) for x in [38.95, 52.3, 61.5]]
+    # Soft pools above and below the two tiers. Keep the fill off the
+    # suspended oval and on the side from which the window light enters.
+    lights += [(38.95, 9.5, 6.96, 277, warm, 1.25), (38.95, 9.5, 3.89, 58, warm, .89),
+               (52.3, 6.3, 9.6, 263, warm, 1.25), (61.5, 9.5, 6.9, 335, warm, 1.25)]
     lights += [(48.2, 19.4, -2.54, 85, warm, .85),
                (50.6, 16.8, -2.82, 32, daylight, .64), (50.6, 21.6, -2.82, 32, daylight, .64), (38.6, -3.15, 5.83, 62, daylight, .36), (18, 22, 37.5, 400, daylight, .82),
                (22, 23.8, 37.2, 340, warm, .72), (20, 9.5, 4, 245, warm, .94)]
