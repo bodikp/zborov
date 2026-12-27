@@ -124,6 +124,12 @@
       },
       "uniqueItems": true
     },
+    "views": {
+      "description": "Optional additional Lab views. All models inherit family defaults.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"enum":["front","side","top","face","crown","trunk","sphere","block"]}
+    },
     "version": false
   }
 }

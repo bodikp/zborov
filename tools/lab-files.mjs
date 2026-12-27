@@ -4,6 +4,7 @@ import {copyFileSync, lstatSync, mkdirSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 
 const folders = [
+  ['apps/asset-lab', '', /^views\.json$/],
   ['apps/asset-lab', '', /\.(?:html|css|js|svg)$/],
   ['apps/asset-lab/photos', 'photos', /^(?:CREDITS\.md|.+\.(?:jpg|png))$/],
   ['apps/asset-lab/photos/materials', 'photos/materials', /\.(?:jpg|png)$/],

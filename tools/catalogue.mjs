@@ -39,7 +39,7 @@ export async function buildCatalogue(regional, index=reviewData({drafts:true})) 
     const {scope,era}=info.get(id);
     const module=relative('.',entryFile({record:a,folder})).replaceAll('\\','/');
     const civic=a.kind==='landmark' && /^assets\/architecture\/[a-z0-9-]+\.js$/.test(module);
-    return {id,aliases,entry:{key,year,export:builder,...(civic?{module}:{})},parameters,presets,presetLabels,children,scope,era};
+    return {id,aliases,views:a.views,entry:{key,year,export:builder,...(civic?{module}:{})},parameters,presets,presetLabels,children,scope,era};
   });
   const api=createRegistry(models);
   const selectors=new Map();

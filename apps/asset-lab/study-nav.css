@@ -27,3 +27,5 @@ header.studyNav { color:#1d392f; margin:0; padding:0 20px; width:100%; min-heigh
   .studyNav div[role=navigation] { overflow-x:auto }
   .studyNav div a,.studyNav div a:first-of-type { font-size:11px; padding-inline:2px }
 }
+
+.embeddedStudy :is(header.studyNav,#studyBar,.photoBar) {display:none!important}

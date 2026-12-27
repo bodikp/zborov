@@ -1,6 +1,7 @@
 import {catalogue} from './packages/catalogue/usage.js';
 import {explorer} from './explorer.js';
 import {slovak} from './asset-labels.js';
+import {modes,viewsFor} from './asset-views.js';
 import {prepare,supports} from './asset-preview.js';
 
 const $=id=>document.getElementById(id);
@@ -84,7 +85,7 @@ function cameraRows(a,node){
   el(node,'small',tr('Accuracy · Realism','Presnosť · Realizmus'));
   for(const c of a.cameras){
     const box=el(node,'div',null,'camera');
-    if(c.url)link(box,c.id+' ↗',c.url);
+    if(c.url)link(box,c.id+' ↗',url(a.id)+'&tab=review&view=compare&camera='+encodeURIComponent(c.id));
     else el(box,'b',c.id);
     el(box,'span',c.source);
     for(const o of c.outputs)el(box,'small',({webgl:'WebGL',cycles:'Cycles'}[o.renderer]??o.renderer)+'  '+(o.accuracy??'—')+' · '+(o.realism??'—'));
@@ -126,7 +127,7 @@ function records(a,node){
   }
 }
 async function library(){
-  const [data,regional]=await Promise.all([fetchJSON('catalogue'),fetchJSON('regional')]);
+  const [data,regional,config]=await Promise.all([fetchJSON('catalogue'),fetchJSON('regional'),fetchJSON('views')]);
   const api=catalogue(data,regional),assets=data.index.assets;
   const ui=explorer(api,assets,{tr,el,link,repo,assetURL:url});
   const search=new Map(assets.map(a=>[a.id,normalize([a.id,...a.aliases??[],a.key,a.title,a.sk,slovak[a.title],
@@ -163,7 +164,7 @@ async function library(){
         item.onclick=e=>{
           if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
           e.preventDefault();browse(false);
-          navigate({id:a.id,tab:'',view:'',preset:''},true);
+          navigate({id:a.id,tab:'',view:'',camera:'',preset:''},true);
           select(a);
         };
       }
@@ -202,14 +203,57 @@ async function library(){
     if(a.lab)link($('heading'),tr('Open study ↗','Otvoriť štúdiu ↗'),'./'+a.lab);
     for(const [id,name] of Object.entries(tabs))button($('tabs'),name,()=>tab(id)).dataset.tab=id;
     tab(Object.hasOwn(tabs,params.get('tab'))?params.get('tab'):'model');
-    if(editable)draw();
-    else{
-      const note=el(stage,'div',null,'placeholder');
-      if(a.lab)link(note,tr('Explore in the study ↗','Preskúmať v štúdii ↗'),'./'+a.lab);
-      else el(note,'p',tr('No 3D preview yet.','3D náhľad zatiaľ nie je dostupný.'));
+    const available=viewsFor(model,a,config).filter(v=>editable||v==='compare'||v==='model');
+    view=available.includes(params.get('view'))?params.get('view'):'model';
+    if(available.length>1){
+      const select=el($('views'),'select');
+      select.setAttribute('aria-label',tr('View','Pohľad'));
+      for(const id of available)select.add(new Option(tr(...modes[id]),id));
+      select.value=view;
+      select.onchange=()=>{
+        view=select.value;
+        navigate({view:view==='model'?'':view,camera:''});
+        present();
+      };
     }
+    present();
+  }
+  function present(){
+    if(view==='compare')return comparison();
+    navigate({camera:''});
+    if(editable)return draw();
+    clear(stage);clear($('tools'));clear($('message'));
+    const a=current;
+    const note=el(stage,'div',null,'placeholder');
+    if(a.lab)link(note,tr('Explore in the study ↗','Preskúmať v štúdii ↗'),'./'+a.lab);
+    else el(note,'p',tr('No 3D preview yet.','3D náhľad zatiaľ nie je dostupný.'));
+  }
+  function comparison(){
+    ++request;
+    preview?.dispose();preview=null;
+    clear(stage);clear($('message'));
+    const cameras=current.cameras.filter(c=>c.url);
+    const select=el(clear($('tools')),'select');
+    select.setAttribute('aria-label',tr('Matched camera','Priradená kamera'));
+    for(const c of cameras)select.add(new Option(c.id,c.id));
+    select.value=(cameras.find(c=>c.id===params.get('camera'))??cameras[0]).id;
+    const full=link($('tools'),tr('Open ↗','Otvoriť ↗'),'');
+    function change(){
+      const c=cameras.find(c=>c.id===select.value);
+      navigate({camera:c.id});
+      full.href=c.url;
+      const target=new URL(c.url,location.href);
+      target.searchParams.set('embedded','asset');
+      const frame=el(clear(stage),'iframe');
+      frame.title=title(current)+' · '+c.id;
+      frame.src=target.href;
+      $('message').textContent=c.source+' · '+c.id;
+    }
+    select.onchange=change;
+    change();
   }
   async function draw(){
+    if(view==='compare')return;
     const token=++request,message=$('message');
     clear($('tools'));
     message.textContent=tr('Building model…','Pripravuje sa model…');

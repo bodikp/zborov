@@ -1,0 +1,40 @@
+{
+  "families": {
+    "building": [
+      "front",
+      "side"
+    ],
+    "landmark": [
+      "front",
+      "side"
+    ],
+    "material": [
+      "sphere",
+      "block"
+    ],
+    "vegetation.tree": [
+      "crown",
+      "trunk"
+    ],
+    "vegetation.shrub": [
+      "front"
+    ],
+    "object": [
+      "front",
+      "side"
+    ]
+  },
+  "builders": {
+    "cast": [
+      "face",
+      "side"
+    ],
+    "buildPatch": [
+      "top"
+    ],
+    "buildFront": [
+      "front",
+      "side"
+    ]
+  }
+}

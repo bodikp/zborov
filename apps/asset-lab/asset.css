@@ -129,3 +129,13 @@ main button {font-weight:600}
   main input,main select {font-size:16px}
   #tabs button {font-size:13px}
 }
+
+#stage:has(iframe) {inset:52px 0 34px}
+#views select {max-width:100%}
+#viewer:has(iframe) #views {max-width:46%}
+#viewer:has(iframe) #tools {max-width:49%;flex-wrap:nowrap}
+@media(max-width:760px){
+  #workspace:has(iframe) {grid-template-rows:76dvh auto}
+  #tools a {white-space:nowrap}
+  .toolbar button,.toolbar select,.toolbar a {padding:6px;font-size:11px}
+}

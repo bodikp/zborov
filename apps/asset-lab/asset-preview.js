@@ -85,7 +85,10 @@ async function subject(api,selection,context){
     return {root,dispose:()=>lib.dispose()};
   }
   if(!['makeTile','civicTile','finishMaps','surface'].includes(builder))throw Error('Unsupported model '+builder);
-  const wall=builder!=='makeTile',plane=new T.PlaneGeometry(1.2,1.2);
+  const wall=builder!=='makeTile';
+  const solid=['sphere','block'].includes(view);
+  const plane=view==='sphere'?new T.SphereGeometry(.68,80,48):
+    view==='block'?new T.BoxGeometry(1.15,1.15,1.15):new T.PlaneGeometry(1.2,1.2);
   plane.userData.metric=true;
   const material=builder==='surface'?(enableTextures(),surface(p.name)):new T.MeshStandardMaterial({side:T.DoubleSide});
   const mesh=new T.Mesh(plane,material);
@@ -100,9 +103,9 @@ async function subject(api,selection,context){
   }else if(builder==='civicTile'){
     Object.assign(material,surfaceMaps(civicTile(key,512)));
   }
-  if(!wall)mesh.rotation.x=-Math.PI/2;
+  if(!wall&&!solid)mesh.rotation.x=-Math.PI/2;
   root.add(mesh);
-  return {root,plane:wall?'vertical':'horizontal',dispose:()=>lib?.dispose()};
+  return {root,plane:solid?null:wall?'vertical':'horizontal',dispose:()=>lib?.dispose()};
 }
 
 let renderer;
@@ -177,7 +180,8 @@ export function prepare(container){
     const box=new T.Box3().setFromObject(next.root);
     if(box.isEmpty())throw Error('Empty model');
     const size=box.getSize(new T.Vector3()),target=box.getCenter(new T.Vector3());
-    const direction=next.plane==='vertical'?[.12,.13,1]:next.plane?[.12,1,.24]:[.57,.36,1];
+    const axisViews={front:[0,.01,1],side:[1,.01,0],top:[0,1,.001]};
+    const direction=axisViews[view]??(next.plane==='vertical'?[.12,.13,1]:next.plane?[.12,1,.24]:[.57,.36,1]);
     const axis=new T.Vector3(...direction).normalize();
     const scale=Math.max(size.x,size.y,size.z);
     controls.target.copy(target);
@@ -190,6 +194,12 @@ export function prepare(container){
     for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z]){
       const v=new T.Vector3(x,y,z).sub(target).applyQuaternion(inv);
       d=Math.max(d,v.z+Math.max(Math.abs(v.x)/camera.aspect,Math.abs(v.y))/t);
+    }
+    // Focus on the real mesh. The orbit target remains on the chosen detail.
+    if(view==='crown'||view==='trunk'){
+      target.y=box.min.y+size.y*(view==='crown'?.74:.2);
+      controls.target.copy(target);
+      d*=view==='crown'?.41:.28;
     }
     camera.near=scale*.001;camera.far=scale*50;
     camera.position.copy(target).addScaledVector(axis,d*1.09);

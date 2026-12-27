@@ -22,6 +22,10 @@ export function checkAsset(a) {
   assert(a.entry.path && key(a.entry.export),'Missing implementation');
   if ('year' in a.entry) assert(Number.isInteger(a.entry.year),'Invalid fixed year');
   if ('key' in a.entry) assert(key(a.entry.key),'Invalid model key');
+  if ('views' in a) {
+    assert(Array.isArray(a.views)&&new Set(a.views).size===a.views.length,'Expected distinct Lab views');
+    for(const view of a.views)assert(schema.properties.views.items.enum.includes(view),'Unknown Lab view '+view);
+  }
   if ('lab' in a) assert(/^(?:[a-z0-9-]+\.html|world\/\?asset)?#[\w/-]+$/.test(a.lab),'Expected a local Lab route');
   assert(mapping(a.parameters),'Resolve the parameter registry first');
   if (a.kind==='buildings') {

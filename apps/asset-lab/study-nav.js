@@ -30,3 +30,7 @@ visitor.href=visitorURL;
 visitor.className='visit';visitor.textContent='Open Zborov';visitor.dataset.sk='Otvoriť Zborov';
 header.append(visitor);
 if(toggle)header.append(toggle);
+
+if(window!==window.parent && new URLSearchParams(location.search).get('embedded')==='asset'){
+  document.documentElement.classList.add('embeddedStudy');
+}
