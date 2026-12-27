@@ -2,15 +2,15 @@
 
 [Model decision](brief.md) · [Camera stability](stability.md) · [Measurements](../../../cameras.json) · [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-43591043) · [EXIF and duplicate audit](../../../../../../../evidence/collections/kosice/cathedral-audit.md) · [Roof grid](../../../cathedral-survey.md)
 
-## Current comparison set · 382f4ac
+## Current comparison set
 
-The [40 fits](../../../cameras.json) and [four estimated cameras](../../../register.mjs) use one metre frame. Columns in each pose give east, height, south, yaw clockwise from local north, pitch, vertical field, vertical shift in frame heights and roll. Angles are degrees. Keep all 20 [validation photographs](reviews/validation-32.md) separate from modelling and fitting. A fitted pose describes an image in this model, with no surveyed camera position implied.
+The [41 fits](../../../cameras.json) and [four estimated cameras](../../../register.mjs) use one metre frame. Columns in each pose give east, height, south, yaw clockwise from local north, pitch, vertical field, vertical shift in frame heights and roll. Angles are degrees. Keep all 20 [validation photographs](reviews/validation-32.md) separate from modelling and fitting. A fitted pose describes an image in this model, with no surveyed camera position implied.
 
 | Fit set | Fit marks | Separate checks | Fit < 1% | Checks < 2% | Both |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 20 exterior | 173 | 39 | 7 | 16 | 7 |
-| 20 interior | 210 | 48 | 14 | 13 | 11 |
-| 40 total | 383 | 87 | 21 | 29 | 18 |
+| 21 interior | 217 | 51 | 15 | 13 | 11 |
+| 41 total | 390 | 90 | 22 | 29 | 18 |
 
 Use the unrounded mean of Euclidean pixel errors divided by the full display-oriented width, separately per photograph and set. Run `node places/sk/localities/kosice/register.mjs` to list all fits.
 
@@ -64,6 +64,16 @@ KE-DSA-09 once passed both limits on nine marks concentrated in the sanctuary an
 | Round 23 onward | 1.32% | 3.88% | 2.67% | 2.89% |
 
 An unconstrained trial entered the organ case. Start just east of the projecting pipes at x = 24.27 m, with a provisional 0.083 m prior scale to keep the eye clear. The support and height of the real camera remain unknown. Shifting the seed to 24.58 or 25.20 m gives 2.81 / 2.78% or 3.10 / 2.59%. The retained pose restores both piers and includes the pew break and the chair group. Its projected lamp centre now misses by 1.51% at 420 px. All seating and the lamp remain outside the solve. The window still sits low, the aisle opens too far and the gallery end enters the left edge. Keep this as a failed tolerance test, pending a dimensioned transverse section or another elevated photograph.
+
+### North interior and the threshold
+
+KE-WM-43743100 shows the whole wall on 23 September 2015. Use the 3072 × 4608 frame. EXIF records 20 mm and a 30 mm full-frame equivalent. The nominal portrait field is 61.93°. Transfer the two door heads from the outer portal at height 5.05 m, then both edges at the window sill, both spring points and its apex from the outer window. The two depth planes differ by just 6 cm. All seven marks can constrain a single elevation while leaving lens and viewing distance ambiguous.
+
+The first solve gives 63.07°, 0.706% fit and 2.143% check. The lintel centre and middle mullion at the sill miss by about 19 and 8 px. The threshold is partly hidden and misses by 171 px, mostly vertical. Leave all three checks out of refinement. The floor level, entrance depth and modelled height need a measured section. Deleting the west door head moves the eye 0.98 m and misses that mark by 3.32%.
+
+With the same seven marks and a tighter 1.4° lens prior, the fit is 0.727% and the check is 1.948%. With a 13° prior they are 0.642% and 2.294%. These sensitivity runs were made with the check results visible. Keep the original seed and scales in the [measurement file](../../../cameras.json), including the missed target.
+
+Intersect the first pose with z = −24.56 m using the [north section method](north-section.md). At 580 px display width use (76, 548) and (492, 548) for the lower corners, (102, 311) and (473, 291) for the painted upper edge, then (108, 295) and (466, 275) for the bottom of the frieze and (119, 222) and (463, 199) for its top. The lower span ranges from 7.59 to 7.98 m. The main field rises from 5.10 to about 10.54 m. The upper three panels span approximately 10.97 to 13.07 m in height. These dimensions are inferred from this camera and do not independently validate it.
 
 ### Two supporting views with obstructed stations
 
@@ -134,6 +144,7 @@ The last column names each missed threshold using unrounded errors. A dash in bo
 | [KE-FM-335227](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-FM-335227) | 39.01, 1.59, -9.38 | 0.63, 86.78 | 103.75 | -0.0081 | -90.62 | 10 + 2 | 0.758 | 4.203 | Check high |
 | [KE-WM-41185472](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-41185472) | 49.57, 1.77, -10.28 | 264.21, 23.36 | 63.18 | 0.0119 | -0.28 | 11 + 2 | 1.392 | 1.898 | Fit high |
 | [KE-DSA-34](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-DSA-34) | 63.07, 10.93, -11.80 | 135.27, 78.29 | 82.05 | -0.0349 | 45.21 | 17 + 2 | 0.983 | 1.166 | Within limits |
+| [KE-WM-43743100](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-43743100) | 39.77, 1.47, -12.06 | 355.75, 25.22 | 63.07 | -0.0003 | 0.99 | 7 + 3 | 0.706 | 2.143 | Check high |
 | [KE-WM-41185467](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-41185467) | 53.00, 1.62, -10.10 | 261.00, 8.00 | 52.00 | 0.0000 | 0.00 | — | — | — | Estimate |
 | [KE-FM-335230](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-FM-335230) | 52.10, 1.57, -9.50 | 90.00, 23.00 | 71.00 | 0.0000 | 0.00 | — | — | — | Estimate |
 | [KE-WM-11314964](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11314964) | 38.60, 5.36, 2.97 | 180.00, -59.00 | 62.00 | 0.0000 | 0.00 | — | — | — | Estimate |

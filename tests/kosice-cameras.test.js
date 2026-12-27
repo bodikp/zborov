@@ -244,6 +244,17 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
     ]);
     sightlines('DSA-07',265,[[58,279,'crossing.south-shrine.retable.reverse']]);
     sightlines('WM-43591043',310,[[285,314,'crossing.south-shrine']]);
+    // The unlined north wall used to show exterior masonry through
+    // the pulpit views. Verify the same parts from the wall study and
+    // from both fitted approaches to the basket.
+    sightlines('WM-43743100',580,[
+      [252,133,'transept.north.window'],[317,252,'transept.north.paintings.frieze'],
+      [284,365,'transept.north.paintings.procession'],[264,482,'transept.north.paintings.lunette'],
+      [316,604,'transept.north.portal.doors'],[450,653,'transept.north.portal.cross'],
+      [423,764,'transept.north.portal.vestibule'],[108,773,'transept.north.portal.vestibule']
+    ]);
+    for(const [id,x,y] of [['FM-335234',109,416],['WM-131361300',116,371]])
+      sightlines(id,640,[[x,y,'transept.north.paintings.frieze']]);
     // The paired figures and middle trumeau should align at chest height
     // in the close study. A single lintel joins both shallow arches.
     const north=(id,width,marks)=>{

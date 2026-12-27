@@ -2,7 +2,7 @@
 
 [Registration and error limits](registration.md) · [Measurements](../../../cameras.json) · [Refit script](../../../camera-stability.mjs) · [North section](north-section.md)
 
-At 382f4ac, 18 of the 40 fitted views meet both the fit and separate check targets. For three of those 18 the inferred eye moves by over a metre when a single fitting point is removed. Use these views to test the arrangement of features. Get additional dimensions before using the eye as a measured position.
+Across the current set, 18 of the 41 fitted views meet both the fit and separate check targets. For three of those 18 the inferred eye moves by over a metre when a single fitting point is removed. Use these views to test the arrangement of features. Get additional dimensions before using the eye as a measured position.
 
 ## Where to measure next
 
@@ -30,7 +30,7 @@ The largest eye movement under deletion falls from 2.27 to 0.87 m. The mean fit 
 
 Run `node places/sk/localities/kosice/camera-stability.mjs` to reproduce the table. For each row remove one fit point, reset the solver to its original pose and prior, refit the remaining points and project the omitted one. Repeat for every point. Values show the mean and maximum prediction error divided by full oriented width, then the greatest three-dimensional eye movement from the complete fit. Each mark number uses one-based order in the points array and belongs to the maximum immediately to its left.
 
-This gives 377 refits in 39 photographs. KE-WM-10959273 has exactly six controls, the solver minimum. Its dashes mean the test is unavailable. Check points and reserved photos never enter this calculation. The registered sources, points and cameras are unchanged. These figures measure sensitivity to individual observations under the existing model. They give no statistical confidence interval and cannot detect a bias shared by all marks.
+This gives 384 refits in 40 photographs. KE-WM-10959273 has exactly six controls, the solver minimum. Its dashes mean the test is unavailable. Check points and reserved photos never enter this calculation. The registered sources, points and cameras are unchanged. These figures measure sensitivity to individual observations under the existing model. They give no statistical confidence interval and cannot detect a bias shared by all marks.
 
 | Photo | Fit marks | Mean omitted % | Largest % | Mark | Largest eye shift, m | Mark |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -74,3 +74,4 @@ This gives 377 refits in 39 photographs. KE-WM-10959273 has exactly six controls
 | KE-WM-80649081 | 8 | 1.49 | 2.22 | 5 | 0.19 | 6 |
 | KE-WM-93843435 | 7 | 0.73 | 1.36 | 4 | 0.03 | 5 |
 | KE-WM-139698967 | 8 | 1.15 | 2.16 | 2 | 0.23 | 2 |
+| KE-WM-43743100 | 7 | 1.54 | 3.32 | 1 | 0.98 | 1 |

@@ -270,9 +270,9 @@ export function romanHours(f,y,z,scale,ink,fourStrokes=false){
 
 // Four lancets below a net of lozenges. The two faces follow the same
 // profile and pitch. The backing material changes with the viewing side.
-export function fourLightHead(f,x,y,z,w,h,pane,colour){
+export function fourLightHead(f,x,y,z,w,h,pane,colour,rise=h*.542){
   const edge='carvedStone',pale=0xe6dcc9,shade=0xa79c8c,pi=Math.PI;
-  const rise=h*.542,spring=y+h-rise,pitch=w/4;
+  const spring=y+h-rise,pitch=w/4;
   f.arch(pane,colour,x,y,z,w,h,rise);
   for(let i=0;i<4;i++){
     const u=x+(i-1.5)*pitch,b=spring+(i===0||i===3?.064:-.107);
@@ -280,13 +280,13 @@ export function fourLightHead(f,x,y,z,w,h,pane,colour){
       f.box(edge,shade,u-pitch/2,(spring+y)/2,z+.036,.107,spring-y,.156);
       f.box(edge,pale,u-pitch/2,(spring+y)/2,z+.141,.064,spring-y,.067);
     }
-    for(let j=1;j<6;j++)f.pane('metal',0x514a42,u,y+j*.305,z+.019,pitch-.065,.017);
+    for(let j=1;j*.305<spring-y;j++)f.pane('metal',0x514a42,u,y+j*.305,z+.019,pitch-.065,.017);
     for(const sign of [-1,1]){
       const arc=t=>[u+sign*pitch*(Math.cos(t*pi/3)-.5),b+.573*Math.sin(t*pi/3)];
       moulding(f,edge,pale,arc,z+.092,.058,12);
       const lobe=q=>[u+sign*(.176+.139*Math.cos(q*pi*1.056)),b+.172*Math.sin(q*pi*1.056)];
       moulding(f,edge,pale,lobe,z+.066,.037,9);
-      f.pane('metal',0x77716a,u+sign*.111,y+.841,z+.018,.012,1.673);
+      f.pane('metal',0x77716a,u+sign*.111,(y+spring)/2,z+.018,.012,spring-y-.008);
     }
   }
   for(const [u,v,a,b] of [[0,.854,.791,.837],[0,.61,.72,.76],

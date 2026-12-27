@@ -4,6 +4,7 @@ import {identify} from './ke-elisabeth-parts.js';
 import {moulding,ogee,openPinnacle,paintedLancets,vaultRib,fourLightHead} from './gothic.js';
 import {armStar,choirVault} from './ke-elisabeth-vaults.js';
 import {oratory,stairFront} from './ke-elisabeth-oratory.js';
+import {northInterior} from './ke-elisabeth-north.js';
 import {pulpit} from './ke-elisabeth-pulpit.js';
 import {fittings} from './ke-elisabeth-fittings.js';
 import {turn,elevation,wall} from './stonework.js';
@@ -154,8 +155,7 @@ function arcades(batch,southWall,northWall){
         }
         if(side<0){
           const end=face(batch,38.7,-24.66,0);
-          end.box('skim',chalk,0,17.84,-.102,10.17,11.74,.201);
-          glass(end,0,13.95,4.71,8.1,4);
+          northInterior(batch,end,figure);
         }
         continue;
       }
