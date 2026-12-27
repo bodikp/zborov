@@ -74,6 +74,22 @@ test('camera stability reuses only fit controls and restarts each trial from the
   assert.equal(trial.drift.mark,6);
 });
 
+test('the two gallery trials keep their original marks and stay outside the scored comparison set',()=>{
+  const trials=JSON.parse(readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/visibility-trials.json',import.meta.url)));
+  for(const [id,n,blocked,visible] of [['KE-DSA-21',12,[1.882,3.271],[2.032,3.661]],
+    ['KE-DSA-06',9,[1.662,1.460],[1.700,1.830]]]){
+    const trial=trials[id];
+    assert.equal(trial.points.length,n);
+    assert.equal(trial.checks.length,3);
+    assert(!cathedralViews().some(camera=>camera.id===id));
+    for(const [key,expected] of [['blocked',blocked],['visible',visible]]){
+      const view={...trial,...trial[key],site:cathedral,pose:trial[key].start,aspect:trial.width/trial.height};
+      view.pose=refine(view);
+      assert.deepEqual([meanError(view),meanError(view,view.checks)].map(error=>+error.toFixed(3)),expected);
+    }
+  }
+});
+
 test('the published eye, direction, link and errors describe each current photo camera',()=>{
   const doc=readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/registration.md',import.meta.url),'utf8');
   const table=doc.split('### All camera positions and directions')[1].split(/^## /m,1)[0];

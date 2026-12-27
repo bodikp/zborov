@@ -65,7 +65,20 @@ KE-DSA-09 once passed both limits on nine marks concentrated in the sanctuary an
 
 An unconstrained trial entered the organ case. Start just east of the projecting pipes at x = 24.27 m, with a provisional 0.083 m prior scale to keep the eye clear. The support and height of the real camera remain unknown. Shifting the seed to 24.58 or 25.20 m gives 2.81 / 2.78% or 3.10 / 2.59%. The retained pose restores both piers and includes the pew break and the chair group. Its projected lamp centre now misses by 1.51% at 420 px. All seating and the lamp remain outside the solve. The window still sits low, the aisle opens too far and the gallery end enters the left edge. Keep this as a failed tolerance test, pending a dimensioned transverse section or another elevated photograph.
 
-### All camera positions and directions
+### Two supporting views with obstructed stations
+
+The two undated [gallery originals](../evidence.md) are 1775 × 2560. Mark the full frames at 710 px wide and multiply both coordinates by 2.5. The [trial record](reviews/visibility-trials.json) preserves the native points and check pixels. Use the same refinement as for the registered views, once from each seed with its listed prior scales. Only the station assumptions change between solves. The three separate checks per photograph never enter the fit.
+
+| Source | Fit marks | Initial fit / check | First obstruction | Visible fit / check | Revised east, up, south in m | Bearing, pitch, vertical field |
+| --- | ---: | ---: | --- | ---: | --- | --- |
+| KE-DSA-21 | 12 | 1.882% / 3.271% | West frontage and street furniture | 2.032% / 3.661% | −29.09, 1.78, 3.95 | 71.66°, −3.58°, 70.46° |
+| KE-DSA-06 | 9 | 1.662% / 1.460% | Pier about 0.4 m from the lens | 1.700% / 1.830% | 43.97, 1.66, −5.11 | 0.54°, 23.71°, 57.55° |
+
+Render both stations against the complete block at 076938d. The numerically better fits hide the subjects. Restricting the stations to the open street and aisle restores the views at the cost of a larger residual. Neither trial meets the fit target. Both guide inspection of local features only and remain outside the scored cameras and validation set.
+
+In the west photograph the stair door and slit line up about 70 native pixels left of the high lancet. The revised pose projects roughly 60 px separation, with the whole group too far right and low. Check that offset separately from the adjacent façade. In the pulpit view all marks are on the same fitting. They constrain the rim and basket much more tightly than the surrounding arcade or the thickness of the carved fields. Use a measured bay before interpreting either station as a physical measurement.
+
+## All camera positions and directions
 
 Choose a photograph to open its uncropped Lab comparison. Read the eye as east, height and south in metres. Direction gives clockwise bearing from local north and pitch above the horizon. These are model coordinates. The vertical field, shift and roll complete the projection. Open the camera editor for full precision. The estimates use no control marks and have no measured error.
 
