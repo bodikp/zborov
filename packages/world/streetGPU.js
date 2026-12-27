@@ -29,7 +29,7 @@ function extract(geometry,scope,gain=1){
 }
 function surroundings(street){
  const result=[]
- for(const mesh of street.meshes){
+ for(const mesh of [...street.meshes,...street.regionalMeshes]){
    const [group,key]=mesh.name.split(' · ')
    if(!['Duklianska','Farmsteads','Joinery','Crossings','Regional'].includes(group))continue
    const gain={wall:3.35,stone:1.62,oak:1.65,ceramic:2.68,metal:2.05,wood:1.25,slate:1.52}[key]||1

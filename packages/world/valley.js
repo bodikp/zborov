@@ -351,7 +351,7 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
    // panels out of the original chart stream, including on the archive build.
    finishPanels([...meshes,...details],maps);illuminate(meshes,refresh)
    for(let o of meshes)sectors(o,false,235)
-   if(!maps.study)street=streetLayer(local,[...meshes,...regionalMeshes],gardens,treeData,refresh,streetNumbers)
+   if(!maps.study)street=streetLayer(local,meshes,gardens,treeData,refresh,streetNumbers,regionalMeshes)
   }
   registry.set(year,{solids,fences,roofs})
   return {parent,local,gardens,layer,layout,accepted,groves,street}

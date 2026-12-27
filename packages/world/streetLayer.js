@@ -110,7 +110,7 @@ function materialSet(keys,upgrade,maps,library){
  return {pbr,plain,weather,get ready(){return images.every(m=>m.ready)},get bytes(){return images.reduce((n,m)=>n+m.bytes,0)}}
 }
 
-export function streetLayer(local,meshes,gardens,roots,refresh,streetNumbers){
+export function streetLayer(local,meshes,gardens,roots,refresh,streetNumbers,regionalMeshes){
  const options={enabled:true,scope:'street',edition:'g36',materials:true,planting:true,lighting:true,mode:'clusters',pixels:1,debug:false}
  const stats={active:false}
  const variants={},plantings={},maps=streetMaps(refresh)
@@ -171,6 +171,6 @@ export function streetLayer(local,meshes,gardens,roots,refresh,streetNumbers){
    Object.assign(stats,foliage,cut.update(camera,{focal,pixels:options.pixels,debug:options.debug,shadowRadius:settings.cascade?19:0,full:options.mode==='full'}),
      {edition,detail:fronts?.summary,houses:faces.numbers.size,textures:materials.bytes+data.finishBytes})
  }
- const api={options,stats,update,meshes,get data(){return data}}
+ const api={options,stats,update,meshes,regionalMeshes,get data(){return data}}
  return api
 }

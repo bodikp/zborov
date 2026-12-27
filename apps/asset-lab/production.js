@@ -322,8 +322,8 @@ async function startStreet(E){
   };
   for(const k of ['materials','lighting','planting','debug','drawing','error'])$(k).oninput=update;
   const stops=[
-    [180,-1,'Nos. 29–30 · Dormers'],[236,-1,'No. 28 · From the sidewalk'],
-    [449,-1,'No. 23 · Hip roof'],[517,1,'Nos. 10–11 · Shared ridge'],
+    [180,-1,'Nos. 29–30 · Bend'],[236,-1,'No. 28 · From the sidewalk'],
+    [449,-1,'No. 23 · Hip roof'],[517,1,'Nos. 10–11 · Paired houses'],
     [617,1,'Nos. 16–17 · Front hedge'],[654,1,'Nos. 18–19 · Upper end']
   ];
   const look=(s,d,id='')=>{
