@@ -109,6 +109,22 @@ test('the two gallery trials keep their original marks and stay outside the scor
   }
 });
 
+test('both south porch solutions miss the targets and remain unscored',()=>{
+  const trial=JSON.parse(readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/porch-trials.json',import.meta.url)));
+  assert.equal(trial.id,'KE-WM-11118786');
+  assert.equal(trial.points.length,10);
+  assert.equal(trial.checks.length,3);
+  assert(!cathedralViews().some(camera=>camera.id===trial.id));
+  for(const [name,fit,check] of [['high',1.268,3.472],['eye',2.783,3.683]]){
+    const {prior,pose}=trial.trials[name];
+    const view={...trial,prior,pose:trial.start,site:cathedral,aspect:trial.width/trial.height};
+    view.pose=refine(view);
+    assert.deepEqual(view.pose,pose);
+    assert.equal(+meanError(view).toFixed(3),fit);
+    assert.equal(+meanError(view,view.checks).toFixed(3),check);
+  }
+});
+
 test('the published eye, direction, link and errors describe each current photo camera',()=>{
   const doc=readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/registration.md',import.meta.url),'utf8');
   const table=doc.split('### All camera positions and directions')[1].split(/^## /m,1)[0];
@@ -230,6 +246,18 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
     for(const y of [16.1,21.2])for(const s of [-1,1]){
       const through=new Raycaster(new Vector3(13,y,-9.5+s*6.53),new Vector3(1,0,0),0,4.5);
       assert.equal(through.intersectObject(church).length,0,'Blocked west gallery bay');
+    }
+    // From the two western stations these rays used to hit interior
+    // plaster. The rear wall remains beyond the open arcade in both tiers.
+    for(const id of ['KE-WM-11314642','KE-WM-11395408']){
+      const eye=new Vector3(...views.find(v=>v.id===id).pose.slice(0,3));
+      for(const y of [15.28,16.71,20.54,22.03]){
+        const dir=new Vector3(16,y,-9.5+6.53).sub(eye).normalize();
+        const [wall,lining]=new Raycaster(eye,dir).intersectObject(group);
+        assert.equal(partAt(wall),cathedralId+'.exterior.west.gallery.south.return',id);
+        assert(wall.point.x>18&&wall.point.x<20,id);
+        assert.equal(partAt(lining),cathedralId+'.interior.gallery.west',id);
+      }
     }
     // Look through the same full frame as the Lab. Reproducing a centre
     // ray alone can miss both framing piers, an exposed roof or a candle

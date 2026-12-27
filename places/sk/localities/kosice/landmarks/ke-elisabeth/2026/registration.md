@@ -130,6 +130,17 @@ Render both stations against the complete block at 076938d. The numerically bett
 
 In the west photograph the stair door and slit line up about 70 native pixels left of the high lancet. The revised pose projects roughly 60 px separation, with the whole group too far right and low. Check that offset separately from the adjacent façade. In the pulpit view all marks are on the same fitting. They constrain the rim and basket much more tightly than the surrounding arcade or the thickness of the carved fields. Use a measured bay before interpreting either station as a physical measurement.
 
+### South porch close-up · round 46
+
+KE-WM-11118786 remains support. For the [two trials](reviews/porch-trials.json) use the round 45 geometry at d9ea6f1. In the 2816 × 2112 frame mark the two outer arch peaks, two shield shoulders, two deeper pointed heads, two smaller canopy peaks and two outer spring points. Reserve two points on the pendant and one inner spring. None of these three entered the fit. EXIF records a 5.8 mm lens and 5 August 2010. The catalogue gives 31 July.
+
+| Prior on eye height | Eye in metres | Vertical field | Fit % | Check % | Largest station change omitting one control |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 0.32 m | 38.60, 5.19, 16.97 | 43.95° | 1.268 | 3.472 | 4.05 m |
+| 0.046 m | 38.61, 1.66, 20.95 | 29.82° | 2.783 | 3.683 | 1.45 m |
+
+The first station requires an unsupported elevated viewpoint. At standing height the two shoulders project 75 and 83 pixels too far towards the centre at 1232 pixels wide. The separation between front and rear elements needs an oblique measurement. Keep the full frame and both failures outside the scored set. Neither solution establishes porch depth.
+
 ### All camera positions and directions
 
 Choose a photograph to open its uncropped Lab comparison. Read the eye as east, height and south in metres. Direction gives clockwise bearing from local north and pitch above the horizon. These are model coordinates. The vertical field, shift and roll complete the projection. Open the camera editor for full precision. The estimates use no control marks and have no measured error.

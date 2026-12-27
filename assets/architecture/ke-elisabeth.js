@@ -3,7 +3,7 @@
 // openings and the nave section are a provisional photo-based interpretation.
 import {cathedralId,identify} from './ke-elisabeth-parts.js';
 import {southGable,southWindow,southGallery,southPiers,southPortal} from './ke-elisabeth-south.js';
-import {moulding,ogee,piercedDiamond,romanHours,fourLightHead,drapedFigure} from './gothic.js';
+import {moulding,cuspedLight,ogee,piercedDiamond,romanHours,fourLightHead,drapedFigure} from './gothic.js';
 import {interior,pavementTint} from './ke-elisabeth-interior.js';
 import {elevation,turn,wall,hip} from './stonework.js';
 
@@ -340,32 +340,76 @@ function buttress(batch,f,x,h,depth,sill=.08){
   const [u,,v]=f.point(x,h,.28);
   finial(batch,u,v,h,h>17?1.37:1.04);
 }
-// Two open stages connect the central west wall to each tower. Their
-// openings show roof and sky in different proportions from either side.
+// KE-DSA-37 and KE-WM-41185517 show roof tiles or sky between the
+// towers. The longer views down Alžbetina look into the sides of the
+// organ loft. Face the plaster there without closing the bridge bays.
 function westBridges(batch,f){
   for(const s of [-1,1]){
-    const u=s*6.532;
+    const u=s*6.532,key='exterior.west.gallery.'+(s<0?'north':'south');
+    identify(batch,key+'.return');
+    f.box(stone,0x756958,s*5.484,17.76,-4.42,.248,11.52,7.42);
+    f.box('bandStone',base,s*5.518,23.469,-4.42,.339,.19,7.56);
+    for(const y of [13.129,18.22,22.994])
+      f.box('bandStone',0x9a8971,s*5.508,y,-4.479,.307,.168,7.34);
+    for(const d of [-.969,-4.367,-7.837]){
+      f.box(stone,0x72665b,s*5.569,17.694,d,.283,11.444,.475);
+      for(const y of [14.219,18.118,22.942])f.box('bandStone',base,s*5.579,y,d,.394,.169,.627);
+    }
     for(const y of [13.18,18.28]){
-      f.box(stone,pale,u,y,-.18,2.59,.377,1.23);
-      f.box(stone,trim,u,y+.23,-.174,2.68,.149,1.4);
-      for(let j=-2;j<=2;j++){
-        const v=u+j*.479;
-        f.ring(stone,trim,v,y+.687,.232,.24,.081);
-        f.box(stone,base,v+.238,y+.73,.124,.084,.91,.244);
+      const upper=y>18;
+      identify(batch,key+(upper?'.upper':'.lower'));
+      f.box(stone,base,u,y,-.18,2.59,.377,1.23);
+      f.box('bandStone',pale,u,y+.23,-.174,2.68,.149,1.4);
+      if(upper){
+        for(let j=0;j<6;j++){
+          const v=u+(j-2.5)*.38;
+          cuspedLight(f,v,y+.34,.381,.706,.223,pale);
+          f.pane('bandStone',base,v,y+.533,-.138,.367,.446);
+          for(const t of [-1,1]){
+            f.strip('carvedStone',pale,[v+t*.118,y+.687],[v+t*.118,y+.493],.122,.037);
+            f.strip('carvedStone',pale,[v+t*.118,y+.493],[v,y+.383],.122,.037);
+          }
+        }
+      }else{
+        for(const t of [-1,1])piercedDiamond(f,u+t*.534,y+.709,.026,1.134,.931,.251);
       }
-      f.box(stone,pale,u,y+1.14,.192,2.55,.16,.369);
+      f.box('bandStone',pale,u,y+1.138,.092,2.55,.168,.609);
+      f.box('bandStone',base,u,y+1.247,.117,2.58,.059,.649);
       for(const t of [-1,1]){
         f.box(stone,base,u+t*1.159,y+2.278,-.184,.198,4.59,1.06);
+        f.box('bandStone',pale,u+t*1.104,y+2.225,.327,.127,1.961,.207);
+        const curve=q=>{
+          const angle=q*(upper?pi/3:pi/2);
+          return [u+t*1.078*(upper?2*Math.cos(angle)-1:Math.cos(angle)),
+            y+3.19+(upper?1.509:1.016)*Math.sin(angle)];
+        };
         for(let j=0;j<12;j++){
-          const p=k=>[u+t*1.118*Math.cos(k*pi/24),y+3.21+1.34*Math.sin(k*pi/24)];
-          const a=p(j),b=p(j+1);
-          f.quad(stone,base,[...a,-.674],[...b,-.674],[...b,.277],[...a,.277]);
-          f.quad(stone,pale,[...a,.277],[...b,.277],[b[0],y+5.015,.277],[a[0],y+5.015,.277]);
-          f.strip(stone,trim,a,b,.312,.125);
+          const a=curve(j/12),b=curve((j+1)/12);
+          f.quad(stone,dark,[...a,-.674],[...b,-.674],[...b,.277],[...a,.277]);
+          f.quad(stone,base,[...a,.277],[...b,.277],[b[0],y+5.015,.277],[a[0],y+5.015,.277]);
         }
+        moulding(f,'bandStone',pale,curve,.321,.082);
+        moulding(f,'carvedStone',base,q=>{
+          const [x,v]=curve(q);
+          return [x+t*.151*(1-q),v+.202*q];
+        },.353,.056);
       }
     }
+    identify(batch,key+'.crest');
+    for(const t of [-1,1]){
+      piercedDiamond(f,u+t*.599,23.971,.112,1.279,1.116,.199);
+      f.box('bandStone',pale,u+t*1.158,23.956,.167,.193,1.074,.422);
+      const path=q=>[u+t*1.245*(1-q),22.076+1.484*q+.279*Math.sin(q*2*pi)];
+      moulding(f,'carvedStone',pale,path,.429,.079);
+      for(let j=1;j<=6;j++){
+        const [x,y]=path(j/7);
+        f.strip('carvedStone',base,[x,y],[x+t*.079,y+.146],.456,.091);
+      }
+    }
+    f.box('bandStone',pale,u,24.527,.14,2.594,.138,.495);
+    f.box('carvedStone',base,u,23.984,.265,.133,1.666,.219);
   }
+  identify(batch,'exterior.west');
   f.arch(stone,base,0,6.76,.385,1.494,3.19,1.16,.186,trim);
   f.arch(stone,dark,0,6.94,.431,1.08,2.78,1.09,.112,base);
   niche(batch,f,0,7.094,.713,1.52);
@@ -702,7 +746,7 @@ function front(batch,f,w,kind){
     southPiers(batch,f);
     return;
   }
-  for(const y of (west?[ledge,sill-.17,h-.39,h]:[h-.39,h]))f.box(stone,trim,0,y,.13,w,.22,.57);
+  for(const y of (west?[ledge,sill-.17,h-.39,h]:[h-.39,h]))f.box(stone,trim,0,y,.13,west&&y===sill-.17?10.71:w,.22,.57);
   if(kind==='north'){
     northWindow(batch,f);
     northGallery(batch,f);
