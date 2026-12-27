@@ -1,6 +1,6 @@
 // Use the very same survey mesh factory as prepare-world and the Map viewer.
 import * as T from 'three';
-import {createScene} from '../world/scene.js';
+import {createScene} from './world/scene.js';
 import {createRenderer} from '../../packages/renderer/runtime.js';
 import {applyView} from '../../packages/renderer/shot.js';
 
