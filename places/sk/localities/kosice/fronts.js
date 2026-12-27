@@ -47,14 +47,20 @@ export const westShops=[
   ['north',3,4,'house-5',2,4.1,8.83,13.6,34,0xd5bc9d,{shops:2,gable:true}],
   ['north',4,5,'house-7',4,4.1,8.85,15,37,0xe0ded6,{shops:4,joinery:0x924931}],
   ['north',5,6,'house-9',4,4,8.5,13,39,0xc6d2a7,{shops:4,balcony:true,roof:0x775242}],
-  ['north',6,7,'house-11',4,4.2,9.24,14,40,0xd5c5ae,{}],
+  ['north',6,7,'house-11',3,4.2,9.24,14,40,0xe2ddd3,
+    {shops:0,balcony:true,archedDoor:1,archedShops:[[.191,.24],[.5,.212],[.81,.24]]}],
   ['south',5,6,'hlavna-30',12,4.57,15.53,10,42,0xedd9b6,
     {type:'plain',levels:3,shop:false,trim:0xdbc298}],
   ['south',6,7,'house-4',2,4.06,8.72,16,31,0xd8a357,{shops:2,sheet:true,roof:0x847871,trim:0xe0b16e}],
   ['south',7,9,'house-6',4,4.12,8.85,15,33,0xadb9c3,{shops:4,trim:0xcfced0}],
   ['south',9,11,'house-8',6,4.65,10.12,8.73,36,0xf0dbaf,
-    {shops:4,balcony:true,roof:0x735348,passage:{from:15.2,to:15.51,span:4.98,spring:2.48,rise:1.47,shopEnd:12.18}}]
+    {shops:4,balcony:true,roof:0x735348,passage:{from:15.2,to:15.51,span:4.98,spring:2.48,rise:1.47,shopEnd:12.18,street:'bocna'}}],
+  ['south',11,12,'house-10',3,4.68,9.92,16,32,0xe7c895,
+    {shops:0,balcony:true,archedDoor:1,archedShops:[[.198,.228],[.5,.16],[.802,.228]]}],
+  ['north',7,8,'house-13',5,4.41,9.11,11.92,33,0xc4b25f,
+    {type:'plain',levels:2,shops:2,sheet:true,roof:0x847e78,trim:0xd2bd72,
+      passage:{from:12.2,to:12.2,span:4.68,spring:2.53,rise:1.36,shopEnd:9.46,street:'masiarska'}}]
 ].map(([side,start,end,address,bays,ground,eave,depth,pitch,paint,options])=>({
-  side,start,end,address,type:'merchant',bays,ground,depth,pitch,paint,shop:true,
+  side,start,end,address,type:'merchant',levels:2,bays,ground,depth,pitch,paint,shop:true,
   storey:(eave-ground-.62)/((options.levels??2)-1),seed:136+start+(side==='north'?18:0),...options
 }));

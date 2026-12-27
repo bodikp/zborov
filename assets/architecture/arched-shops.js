@@ -5,7 +5,7 @@ import {wall,elevation} from './stonework.js';
 function archedShop(f,a,i){
   const {width,ground,archedShops:shops,paint,trim}=a;
   const [centre,span]=shops[i],x=centre*width,w=span*width,wood=0x5b2d22;
-  const sill=.106,rise=.431*w,spring=.54*ground,door=i===0;
+  const sill=.106,rise=.431*w,spring=.54*ground,door=i===(a.archedDoor??0);
   const p=(t,r=1)=>[x+w*.5*r*Math.cos(t),spring+rise*r*Math.sin(t)];
   f.arch('glass',door?0x372e29:0x354240,x,sill,.148,w,spring+rise-sill,rise,.095,wood,false);
   f.box('joinery',wood,x,spring,.202,w+.193,.106,.12);

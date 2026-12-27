@@ -67,22 +67,22 @@ test('the Photo Lab shows both mapped street edges beside the three western stat
 test('the Alžbetina roofs step down from No. 3 and the long Hlavná return',async()=>{
   const {streetSurface}=await import('../places/sk/localities/kosice/street-surface.mjs');
   const fronts=[...westernFronts()].map(resolveFront);
-  assert.equal(new Set(fronts.map(f=>f.address)).size,9);
+  assert.equal(new Set(fronts.map(f=>f.address)).size,11);
   const {sets}=kosicePhotos();
   const refs=sets.find(s=>s.name==='Alžbetina · shopfronts');
-  assert.equal(refs.ids.length,11);
+  assert.equal(refs.ids.length,14);
   const samples=fronts.map(({x,z,width,angle})=>[
     x+width*.37*Math.cos(angle)+2*Math.sin(angle),
     z+width*.37*Math.sin(angle)-2*Math.cos(angle)
   ]);
   const {lines,heights}=streetSurface(samples);
-  assert.equal(lines.length,11);
+  assert.equal(lines.length,13);
   for(const [i,h] of heights.entries()){
-    const expected=[15,11.4,10.2,10.1,10.8,17.2,9.7,10,11.5][i];
+    const expected=[15,11.4,10.2,10.1,10.8,17.2,9.7,10,11.5,11.1,10.3][i];
     assert(Math.abs(h-expected)<1.3,fronts[i].address+' roof at 2 m depth '+h);
   }
   assert(fronts[0].attic&&fronts[1].gable);
-  assert.deepEqual(fronts.map(f=>f.levels),[3,2,2,2,2,3,2,2,2]);
+  assert.deepEqual(fronts.map(f=>f.levels),[3,2,2,2,2,3,2,2,2,2,2]);
 });
 
 test('arched shop bays stay within the named parcel and cannot overlap',()=>{
@@ -145,12 +145,13 @@ test('one 200 m scene has clear inspection cameras for the cathedral and all fro
       const {min,max}=new Box3().setFromObject(parts[part]);
       assert(min.x>=x-100&&max.x<=x+100&&min.z>=z-100&&max.z<=z+100,part);
     }
-    // All three MP-180 routes below No. 8 must remain open at head
+    // All six MP-180 routes below No. 8 and No. 13 must remain open at head
     // height along the whole mapped length, in either direction.
     const passage=parts['Alžbetina · context'];
     assert.equal(Object.keys(alzbetina.bocna).length,3);
-    for(const [id,ends] of Object.entries(alzbetina.bocna)){
-      for(const y of [.37,1.8,id==='48286985'?3.3:2.14]){
+    assert.equal(Object.keys(alzbetina.masiarska).length,3);
+    for(const [id,ends] of Object.entries({...alzbetina.bocna,...alzbetina.masiarska})){
+      for(const y of [.37,1.8,['48286985','48358410'].includes(id)?3.3:2.14]){
         const [p,q]=ends.map(([x,z])=>new Vector3(x,y,z));
         const d=q.clone().sub(p),length=d.length();
         const ray=new Raycaster(p,d.normalize(),0,length);

@@ -185,24 +185,25 @@ export function* westernFronts(){
 function westernApproach(b){
   const d=elevation(b),key='sk.kosice.cathedral-square.alzbetina';
   b.part(key+'.street');
-  d.box('graniteSetts',0xa39889,-78,-.14,26,44,.28,66);
+  d.box('graniteSetts',0xa39889,-87,-.14,29,62,.28,77);
   for(const row of westernFronts()){
     const {side,shop}=row;
     const part=key+'.'+side+'.frontage.'+row.address;
     b.part(part);
     const spec=buildFront(b,{...row,part});
     const f=elevation(b,wall(spec.x,spec.z,spec.angle)),w=spec.width;
+    if(spec.archedShops)archedShops(b,spec);
     b.part(key+'.'+side+'.frontage');
     f.box('paving',0xb5a78f,w/2,.015,1,w,.036,2.12);
     if(spec.passage){
       const {from,to}=spec.passage;
-      const depth=spec.depth,end=16.45;
+      const depth=spec.depth,end=side==='north'?12.3:16.45;
       b.part(part+'.passage.road');
       for(const [u,v,z,t] of [[from,from,3.6,.14],[to,end,-depth,-23.08]]){
         f.quad('graniteSetts',0x776f65,[u-1.17,.053,z],[u+1.17,.053,z],[v+1.17,.053,t],[v-1.17,.053,t]);
       }
       // Approximate the two visible flanks beyond the far mouth.
-      b.part(key+'.bocna.returns');
+      b.part(key+'.'+spec.passage.street+'.returns');
       for(const sign of [-1,1]){
         const a=f.point(to+sign*3.02,0,-depth),c=f.point(end+sign*3.02,0,-23.08);
         const line=[a,c].map(([x,,z])=>[x,z]);

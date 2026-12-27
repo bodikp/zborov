@@ -106,7 +106,7 @@ function carriageway(batch,f,a){
   const {width:w,eave:h,depth:d,ground:g,paint,trim,passage:p}=a;
   const {from,to,span,spring,rise}=p,r=span/2,beam=g-.28;
   const label=s=>{if(a.part)batch.part(a.part+'.passage.'+s)};
-  if(!(from>r+.4&&to>r+.4&&from+r<w-.4&&to+r<w-.225&&span>1&&spring>0&&rise>0&&
+  if(!(from>r+.4&&to>r+.4&&from+r<w-.1&&to+r<w-.1&&span>1&&spring>0&&rise>0&&
        spring+rise<beam&&p.shopEnd<=from-r))throw Error('Invalid through arch '+a.address);
   const shift=(v,t)=>v+(to-from)*t;
   const panel=(mat,c,l,b,y,z,t,u)=>{
@@ -236,7 +236,7 @@ export function buildFront(batch,spec){
       pane('boards',0x67492d,x,1.44,.29,1.43,2.78);
     }else sash(f,x,2.15,Math.min(1.34,stride*.5),1.94,trim,0,i+seed);
   }
-  for(const x of [.07,w-.07])box('standing',0x66594a,x,h*.5,.33,.088,h,.085);
+  for(const x of a.passage?[.07]:[.07,w-.07])box('standing',0x66594a,x,h*.5,.33,.088,h,.085);
   if(a.returnWall){
     const s=a.returnWall,pt=(u,y,z)=>point(s>0?w+z:-z,y,-d/2-s*u);
     const side=elevation(batch,pt);
