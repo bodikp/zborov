@@ -1,12 +1,47 @@
 ---
-revision: null
+revision: 1561af3
 achieved:
-  accuracy: null
-  realism: null
-  coverage: null
+  accuracy: 2
+  realism: 1
+  coverage: 2
 ---
 
 # St Margaret · Kostol sv. Margity Antiochijskej · 2000+
+
+**Photo coverage** · 35 assigned · 5 camera-matched · 5 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
+
+WebGL judgments (Pass / Partial / Fail) · photo realism 0 / 1 / 4 · resemblance 0 / 4 / 1.
+
+## Visual decision · 1561af3
+
+[Brief](brief.md) · [Evidence selection](evidence.json) · [Prior record](#prior-record)
+
+Codex, Landmark judge v1. An independent reviewer assessed the version and checked the initial self-review against the evidence. The reviewer checked all designated WebGL pairs before reading the draft. Earlier Cycles observations and additional village checks are supplementary. No model changes.
+
+Keep the 2000+ church and chapel group for orientation. A2 for the hierarchy of spires, tower stages, sanctuary and vestibule confirmed across municipal and 2011 photographs. The disagreement in M02 blocks verified placement. R1 for repeated gilding and flat sculpture even when M03 works at street size. C2 spans both approaches and both directions inside. These views leave the side spaces and hidden junctions unresolved.
+
+The chapel and fixed crosses count. Disregard the fence, freestanding cross, plants, movable items, flash, exposure and wires. M01 only checks visible fabric. M02 fits the tower alone. Do not move the chapel to fix one projection. Check both footprints and eye height against an independent street station first. Then check altar depth in a side view and door transmission from inside and outside.
+
+LM-153 has 4 withheld points at 1.63% against 0.83% fitted. LM-155 has 3 at 0.30% against 0.91% fitted. No equivalent holdout on the three exterior fits. I also opened the earlier Cycles LM-154 against the chandelier photograph. The brass arms catch light convincingly, but curls bunch around the centre and the candles lack irregular detail. Partial realism and partial shape only, estimated pose. The additional Cycles rows below are the archived round 15 exterior and final interior studies, not a new offline render. The earlier M03 success and M02 conflict persist.
+
+I also checked the local production engine in WebGL lite at 840 × 572 (540 × 477 canvas), 2026 village stop 5. The separate chapel overlaps the tower and the low wing remains visible behind it in this view. This different station does not resolve M02. This is an unmatched check of the asset.
+
+[Camera selection](cameras.json) · Lab WebGL, registered crop, 1740 × 1040 viewport, original pose and door preset. Lighting baked in Cycles is part of the WebGL result. Fit is mean error as a percentage of image width. A dash marks a supplementary output at the registered pose.
+
+| View | Output | Fit | Photo realism | Resemblance | Visible clue and comparison |
+| --- | --- | --- | --- | --- | --- |
+| [M02](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#M02) | WebGL | 1.14%, open | Fail | Fail | Uniform plaster and inked cornices. The chapel fills the lower right, hiding the annex that remains visible in the photo despite the tight tower fit. |
+| [M02](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#M02) | Cycles | — | Fail | Fail | Faceted blank buttresses. Same major overlap error with the chapel doorway in frame. |
+| [M03](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#M03) | WebGL | 1.28%, open | Partial | Partial | Believable sunlit corner at street size, regular seams on close inspection. Tower tiers agree, nave turret reads broad and the wall stain is diffuse. |
+| [M03](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#M03) | Cycles | — | Partial | Partial | Recess shadows work, shaded wall looks airbrushed. Correct relation of spires, return and turret width uncertain. |
+| [M01](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#M01) | WebGL | 2.29%, open | Fail | Partial | Evenly outlined trim and plain roof. Lantern overlaps the tower, but the clock stage looks narrow and too little nave shows beyond the chapel. |
+| [M01](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#M01) | Cycles | — | Fail | Partial | Flat ochre bands. Foreground scale plausible, tower appears slender behind it. Base obscured in photo. |
+| [LM-153](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-153) | WebGL | 0.83%, open | Fail | Partial | Repeating square pew ends, gilt loops and flat figures. Aisle and crucifix align broadly, upper painted field and depth of carvings are lost. |
+| [LM-153](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-153) | Cycles | — | Fail | Partial | Warm vault light, stiff crucifix figure. Same tier sequence but much simpler panel and rib junctions. |
+| [LM-155](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-155) | WebGL | 0.91%, closed | Fail | Partial | Hazy panes and sharp break at springing. Arch and flanking figures sit well, stone and glazing lack depth. |
+| [LM-155](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-155) | Cycles | — | Fail | Partial | Highlights return to glass, fabric remains angular. Centre join agrees, lower glazing still reveals little beyond. |
+
+## Prior record
 
 [Brief and decisions](brief.md) · [Evidence](evidence.json)
 

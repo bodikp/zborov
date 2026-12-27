@@ -1,12 +1,41 @@
 ---
-revision: null
+revision: 1561af3
 achieved:
-  accuracy: null
-  realism: null
-  coverage: null
+  accuracy: 2
+  realism: 1
+  coverage: 2
 ---
 
 # St Anne’s Chapel · Kaplnka sv. Anny · 2000+
+
+**Photo coverage** · 21 assigned · 3 camera-matched · 3 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
+
+WebGL judgments (Pass / Partial / Fail) · photo realism 0 / 0 / 3 · resemblance 0 / 3 / 0.
+
+## Visual decision · 1561af3
+
+[Brief](brief.md) · [Evidence selection](evidence.json) · [Prior record](#prior-record)
+
+Codex, Landmark judge v1. An independent reviewer assessed the version and checked the initial self-review against the evidence. The reviewer checked all designated WebGL pairs before reading the draft. Earlier Cycles observations and additional village checks are supplementary. No model changes.
+
+Keep the 2000+ exterior. A2 for the octagon, lantern, differing faces and fixed memorial supported on three sides. R1 for ruler-straight trim, repeated broad plaster shading and hard base contact. C2 covers entrance, rear, side and relationship to St Margaret. No interior claim. Use the 2012 walk for shape, not the date or exact colour of the warmer repaint. Fence, street cross, planting and temporary effects are outside scope.
+
+In the church’s M01 the lantern overlaps the tower plausibly. In M02 the chapel obscures the annex and sits much farther inside the frame than in the municipal photo in both outputs. These are supporting views here. Preserve mapped placement until an independent street angle tests both buildings together. Check the memorial width against the rear returns and vary the base wear across side and rear without copying the earlier paint. No withheld control set for these three fits. Archived round 15 Cycles frames below still show the same regular finish.
+
+I also checked the local production engine in WebGL lite at 840 × 572 (540 × 477 canvas), 2026 village stop 6. The lantern stands clear against the tower and the door is partly hidden by the fence. The meeting with the ground is obscured. This is an unmatched check of the asset.
+
+[Camera selection](cameras.json) · Lab WebGL, registered crop, 1740 × 1040 viewport, original pose and door preset. Lighting baked in Cycles is part of the WebGL result. Fit is mean error as a percentage of image width. A dash marks a supplementary output at the registered pose.
+
+| View | Output | Fit | Photo realism | Resemblance | Visible clue and comparison |
+| --- | --- | --- | --- | --- | --- |
+| [LM-158](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-158) | WebGL | 1.20%, closed | Fail | Partial | Heavy even cornice shading. Fanlight and lantern line up, door surround reads narrower and darker. Closed leaf hides opening depth. |
+| [LM-158](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-158) | Cycles | — | Fail | Partial | Flat facets and sharp capital shadows. Main axis holds, arch recess and eave depth less convincing. |
+| [LM-159](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-159) | WebGL | 1.84%, closed | Fail | Partial | Clean plinth and regular ring relief. Broken pediment and four pulls recognizable, memorial reads narrower and taller than the reference. |
+| [LM-159](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-159) | Cycles | — | Fail | Partial | Roof seams resemble dark rules. Memorial stays slender, sides meet the base without the irregular return. |
+| [LM-ANNE-08](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-ANNE-08) | WebGL | 1.31%, closed | Fail | Partial | Repeating mottling across faces. Half-round light sits slightly high, roof seams differ across the facets. |
+| [LM-ANNE-08](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-ANNE-08) | Cycles | — | Fail | Partial | Even surfaces above an abrupt base. Opening type and lantern agree, lower wall lacks local variation. |
+
+## Prior record
 
 [Brief and decisions](brief.md) · [Evidence](evidence.json)
 

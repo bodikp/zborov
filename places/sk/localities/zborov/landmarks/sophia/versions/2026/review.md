@@ -1,12 +1,56 @@
 ---
-revision: null
+revision: 1561af3
 achieved:
-  accuracy: null
-  realism: null
-  coverage: null
+  accuracy: 2
+  realism: 1
+  coverage: 2
 ---
 
 # St Sophia · Kostol sv. Žofie · 2026
+
+**Photo coverage** · 50 assigned · 21 camera-matched · 21 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
+
+WebGL judgments (Pass / Partial / Fail) · photo realism 0 / 0 / 21 · resemblance 0 / 21 / 0.
+
+## Visual decision · 1561af3
+
+[Brief](brief.md) · [Evidence selection](evidence.json) · [Prior record](#prior-record)
+
+Codex, Landmark judge v1. An independent reviewer assessed the version and checked the initial self-review against the evidence. The reviewer checked all designated WebGL pairs before reading the draft. Earlier Cycles observations and additional village checks are supplementary. No model changes.
+
+Keep the restored concert hall for orientation. A2 for the twin caps, bay spacing, aisle, gallery and platform established from opposing angles. R1 because continuous dark outlines and rigid vault intersections read as manufactured even across the hall. C2 covers the street, construction glimpses, both directions in the hall and elevated views. The earlier finding on dark edging persists. No new offline frame or dated confirmation of the hanging painting.
+
+R24–39 test only exposed permanent features within each mask. Exclude excavation, infill, scaffold, poles and the changing ground. Treat movable seating, panels and lights separately from masonry. No independent check points in these fits. The larger residuals near the stage limit depth judgments. First check the projected slope of the step in R53 from R52 and R58, then rebuild the vault springing against R46 and R56. Recheck the memorial relief in R54 before accepting any close view.
+
+I also checked the local production engine in WebGL lite at 840 × 572 (540 × 477 canvas), 2026 village stop 1. The two caps, bright nave roof and front cross remain clear at village distance. The arcade detail is too small to judge. This is an unmatched check of the asset.
+
+[Camera selection](cameras.json) · Lab WebGL, registered crop, 1740 × 1040 viewport, original pose and door preset. Lighting baked in Cycles is part of the WebGL result. Fit is mean error as a percentage of image width.
+
+| View | Output | Fit | Photo realism | Resemblance | Visible clue and comparison |
+| --- | --- | --- | --- | --- | --- |
+| [R24](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R24) | WebGL | 1.93%, closed | Fail | Partial | Sharp-edged pilasters. Cross sits left of the entrance but lines up with both slits instead of sitting nearer the inside corner. Excavation excluded. |
+| [R27](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R27) | WebGL | 2.32%, closed | Fail | Partial | Flat trim around the roundel. Three pointed openings survive, with too little reveal at the surround. |
+| [R28](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R28) | WebGL | 1.61%, open | Fail | Partial | Rigid upper box. Central light sits above the arch, whose curve appears shallow. |
+| [R36](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R36) | WebGL | 2.35%, closed | Fail | Partial | Sharp repeated frames. Inward tower face reads blank where a round opening and window show. Lower rear pediments absent from this projection. Scaffold excluded. |
+| [R37](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R37) | WebGL | 3.45%, closed | Fail | Partial | Rail and trim read as strips. Stage-end lights pair correctly but their proportions differ. |
+| [R38](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R38) | WebGL | 0.93%, closed | Fail | Partial | Flat cap facets and dark doubled eave stand out even at street scale. Both caps, red nave and four bays read well, eave thickness still draws the eye. |
+| [R39](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R39) | WebGL | 1.36%, open | Fail | Partial | Flat lintel. Passage is there, far arch and its soffit ring are lost. |
+| [R46](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R46) | WebGL | 3.57%, closed | Fail | Partial | Rib bands cross the smooth vault. Correct bay rhythm, near right opening too wide. |
+| [R47](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R47) | WebGL | 2.48%, closed | Fail | Partial | Busy, tiny paving joints. Aisle converges well but right doorway stretches sideways. |
+| [R48](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R48) | WebGL | 3.69%, closed | Fail | Partial | Square pier feet. Upper lights drift relative to the pier line on this oblique. |
+| [R49](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R49) | WebGL | 3.43%, closed | Fail | Partial | Hard rectangular soffits. Bay spacing is recognizable, arcades lose their curved transitions in reverse. |
+| [R50](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R50) | WebGL | 1.69%, closed | Fail | Partial | Identical pin-thin chair frames give away scale. Axis holds, high lights at the end are too large. |
+| [R51](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R51) | WebGL | 3.14%, closed | Fail | Partial | Sanctuary reads as a flat panel. Nearest framing arch is lost from this angle. |
+| [R52](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R52) | WebGL | 4.90%, closed | Fail | Partial | Thin slab edge. Left opening appears wider and higher in frame. Step height understated. |
+| [R53](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R53) | WebGL | 4.17%, closed | Fail | Partial | Missing stone edging. The step projects towards the lower right in both views but looks much steeper here. The door reads wider. Verify the pose before changing dimensions. |
+| [R54](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R54) | WebGL | 4.48%, closed | Fail | Partial | Flat plus signs replace flared crosses. Triple division survives, projecting base and plaque profile do not. |
+| [R55](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R55) | WebGL | 3.59%, closed | Fail | Partial | Uniform maroon seats. End position holds, missing curved head above the small rear door. |
+| [R56](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R56) | WebGL | 2.52%, closed | Fail | Partial | Triangular corners at the upper wall. Parapet present with an extra band beneath the smooth vault. |
+| [R57](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R57) | WebGL | 3.26%, closed | Fail | Partial | Memorial reads as an uncapped block. Rail runs too far into the wall. |
+| [R58](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R58) | WebGL | 2.47%, closed | Fail | Partial | Boxed highlights in the arch corners. Pier feet and stage width read well where visible, uncertain edge behind seating. |
+| [R59](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R59) | WebGL | 5.37%, closed | Fail | Partial | Flat jambs. Stage depth plausible, too much of the left door is visible. Largest fit error, weak evidence for moving the edge. |
+
+## Prior record
 
 [Brief and decisions](brief.md) · [Evidence](evidence.json)
 

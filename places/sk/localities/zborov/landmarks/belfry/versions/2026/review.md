@@ -1,12 +1,39 @@
 ---
-revision: null
+revision: 1561af3
 achieved:
-  accuracy: null
-  realism: null
-  coverage: null
+  accuracy: 2
+  realism: 1
+  coverage: 2
 ---
 
 # Timber belfry · Drevená zvonica · 2026
+
+**Photo coverage** · 13 assigned · 3 camera-matched · 3 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
+
+WebGL judgments (Pass / Partial / Fail) · photo realism 0 / 0 / 3 · resemblance 1 / 2 / 0.
+
+## Visual decision · 1561af3
+
+[Brief](brief.md) · [Evidence selection](evidence.json) · [Prior record](#prior-record)
+
+Codex, Landmark judge v1. An independent reviewer assessed the version and checked the initial self-review against the evidence. The reviewer inspected the primary renders and references before the draft. Additional context checks followed. The earlier Cycles observations are supplementary. No model changes.
+
+Keep the modern roadside silhouette and post splay. A2 for proportions supported from front, road and reverse. R1 for an evenly finished skirt, thin shadow under the enclosure and regular joints. C2 covers principal elevations and gaps. Feet, individual fixings and hidden sides remain uncertain. Treat BEL-02 as a previously seen reverse check, not fresh independent evidence. Ignore surroundings and do not infer construction under occlusion.
+
+First test a deeper soffit against BEL-01 and BEL-02. Check the cross length at G05 before revising the ridge. The earlier offline shadows help under the roof but leave the timber regular.
+
+[Camera selection](cameras.json) · Lab WebGL in an 1180 × 828 viewport. The error column separates fitted and check points as percentages of image width. Cycles rows refer to the earlier 6b62017 study and apply only to that output.
+
+| View | Output | Fit | Photo realism | Resemblance | Visible clue and comparison |
+| --- | --- | --- | --- | --- | --- |
+| [G05](https://zborov-lab.bodikp.chatgpt.site/heritage.html#belfry/G05) | WebGL | .234/.440 | Fail | Partial | Clean skirt edge. Gaps and post spread agree, top cross appears short. |
+| [G05](https://zborov-lab.bodikp.chatgpt.site/heritage.html#belfry/G05) | Cycles | — | Fail | Partial | Even timber ends. Main outline holds, cross still short. |
+| [BEL-01](https://zborov-lab.bodikp.chatgpt.site/heritage.html#belfry/BEL-01) | WebGL | .400/.601 | Fail | Partial | Weak contact below dark enclosure. Roof courses and opening agree. Cross faces the viewer where the source shows it nearly edge-on. |
+| [BEL-01](https://zborov-lab.bodikp.chatgpt.site/heritage.html#belfry/BEL-01) | Cycles | — | Fail | Partial | Deeper shade but identical post edges. Good roof break, uncertain enclosure depth at road distance. |
+| [BEL-02](https://zborov-lab.bodikp.chatgpt.site/heritage.html#belfry/BEL-02) | WebGL | .522/.578 | Fail | Pass | Repeated board lengths. Reverse roof and visible leg ends line up within the crop. Obscured feet excluded. |
+| [BEL-02](https://zborov-lab.bodikp.chatgpt.site/heritage.html#belfry/BEL-02) | Cycles | — | Fail | Pass | Under-roof shadow adds depth but joints repeat. Roof edge and exposed post positions hold. |
+
+## Prior record
 
 [Brief and decisions](brief.md) · [Evidence](evidence.json)
 

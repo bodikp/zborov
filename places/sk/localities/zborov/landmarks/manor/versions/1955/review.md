@@ -1,12 +1,26 @@
 ---
-revision: null
+revision: 1561af3
 achieved:
-  accuracy: null
-  realism: null
-  coverage: null
+  accuracy: 2
+  realism: 1
+  coverage: 1
 ---
 
 # Šerédy manor · Kaštieľ Šerédiovcov · 1955
+
+**Photo coverage** · 4 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
+
+## Visual decision · 1561af3
+
+[Brief](brief.md) · [Evidence selection](evidence.json) · [Prior record](#prior-record)
+
+Codex, Landmark judge v1. An independent reviewer assessed the version and checked the initial self-review against the evidence. The reviewer inspected the primary renders and references before the draft. Additional context checks followed. The earlier Cycles observations are supplementary. No model changes.
+
+Zborov village, 1955, stop 0 in the local production engine. I inspected the asset in WebGL lite at 840 × 572 (540 × 477 canvas). This tests the software display path only. No matched camera or offline parity claim.
+
+Keep the intact forestry-era massing. A2 for the steep roof, chimney, projecting turret and two upper gallery arches supported by S01 and S02. In the oblique view the very dark openings obscure whether the gallery is open as in S01. The main roof looks low relative to the turret and the portal moulding is narrow beside S01. The roof reads as a single dark sheet and the plinth nearly disappears into the ground, R1. C1 because the principal corner is visible but the other faces and the service side are untested. Do not reuse the restored model’s camera checks here. Inspect the gallery from the archival angle and verify the entrance canopy against a dated pre-fire elevation.
+
+## Prior record
 
 [Brief and decisions](brief.md) · [Evidence](evidence.json)
 

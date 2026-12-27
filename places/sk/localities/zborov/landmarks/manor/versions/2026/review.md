@@ -1,12 +1,43 @@
 ---
-revision: null
+revision: 1561af3
 achieved:
-  accuracy: null
-  realism: null
-  coverage: null
+  accuracy: 2
+  realism: 1
+  coverage: 2
 ---
 
 # Šerédy manor · Kaštieľ Šerédiovcov · 2026
+
+**Photo coverage** · 38 assigned · 6 camera-matched · 6 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
+
+WebGL judgments (Pass / Partial / Fail) · photo realism 0 / 0 / 6 · resemblance 0 / 6 / 0.
+
+## Visual decision · 1561af3
+
+[Brief](brief.md) · [Evidence selection](evidence.json) · [Prior record](#prior-record)
+
+Codex, Landmark judge v1. An independent reviewer assessed the version and checked the initial self-review against the evidence. The reviewer checked all designated WebGL pairs before reading the draft. Earlier Cycles observations and additional village checks are supplementary. No model changes.
+
+Keep the restored exterior as an A2 reference for the roof breaks, tower attachment, entrance and gallery. The threshold, detailing and light still limit this to R1. C2 includes both finished obliques, the open vestibule and three earlier construction angles. The interior arrangement after the opening and rooms behind the stair remain uncertain. No fresh offline comparison.
+
+First check the threshold height, pier width and stair against the reverse LM-117-7866 before changing the geometry from S23 alone. Test tower trim continuity in S21 and S22. S18–20 constrain completed roof and exposed corners only. Exclude temporary joinery, scaffolding, bare walls, signs, trees and exhibits. No withheld points in this set.
+
+I also opened the three historical camera pairs against this restored output. S01 shows a much more open upper loggia, S02 a similar steep roof and a less obstructed corner. S12 has empty upper openings and no roof. Each is a cross-period observation only. Their fits cannot verify restoration or the separate 1955 model.
+
+I also checked the local production engine in WebGL lite at 840 × 572 (540 × 477 canvas), 2026 village stop 0. The tower, roof step and canopy read together. The gallery is too dark to establish arch depth. This is an unmatched check of the asset.
+
+[Camera selection](cameras.json) · Lab WebGL, registered crop, 1740 × 1040 viewport, original pose and door preset. Lighting baked in Cycles is part of the WebGL result. Fit is mean error as a percentage of image width.
+
+| View | Output | Fit | Photo realism | Resemblance | Visible clue and comparison |
+| --- | --- | --- | --- | --- | --- |
+| [S18](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#S18) | WebGL | 1.56%, closed | Fail | Partial | Flat roof texture. Dormer and tower locate well, dormer opening compressed vertically. |
+| [S19](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#S19) | WebGL | 1.38%, closed | Fail | Partial | Repetitive serrated eaves beneath the cap. Tower corner and chimney agree broadly, lower tier of cap reads thin. |
+| [S20](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#S20) | WebGL | 1.37%, closed | Fail | Partial | Flat dormer glazing and floating U-shaped trim. Ridge and exposed tower corner hold, dormer face looks shallow. Hidden junction omitted. |
+| [S21](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#S21) | WebGL | 1.24%, closed | Fail | Partial | Thin projecting trim appears detached. Canopy and arch group align, missing continuity of the storey band around the tower. |
+| [S22](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#S22) | WebGL | 1.47%, closed | Fail | Partial | Even dark glazing, weak tile highlights. Main opening pattern agrees. Left return dormer visible in the photo is missing from this projection. |
+| [S23](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#S23) | WebGL | 2.69%, open | Fail | Partial | Uniform stone grid and graphic lamps. Two openings and right door present, central pier thin, threshold too high and stair return hard to read. Crop and exhibits excluded. |
+
+## Prior record
 
 [Brief and decisions](brief.md) · [Evidence](evidence.json)
 

@@ -1,12 +1,39 @@
 ---
-revision: null
+revision: 1561af3
 achieved:
-  accuracy: null
-  realism: null
-  coverage: null
+  accuracy: 2
+  realism: 1
+  coverage: 2
 ---
 
 # Rákóczi manor · Rákociho kaštieľ · 1910
+
+**Photo coverage** · 14 assigned · 3 camera-matched · 3 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
+
+WebGL judgments (Pass / Partial / Fail) · photo realism 0 / 0 / 3 · resemblance 0 / 3 / 0.
+
+## Visual decision · 1561af3
+
+[Brief](brief.md) · [Evidence selection](evidence.json) · [Prior record](#prior-record)
+
+Codex, Landmark judge v1. An independent reviewer assessed the version and checked the initial self-review against the evidence. The reviewer inspected the primary renders and references before the draft. Additional context checks followed. The earlier Cycles observations are supplementary. No model changes.
+
+Retain the pre-fire exterior as an evidence-based study. A2 for the roof sequence, upper openings and relation to St Sophia across three archival views around 1910. R1 for dark outlined shutters and repeating surfaces across long walls. C2 for entrance, connection and garden, with the hidden joins and garden levels still uncertain. Monochrome evidence cannot settle finish colour. The different dates and obstructions rule out a precise single-year claim.
+
+Keep the main roof. Check the pavilion openings obliquely against RK-01 and R04 before altering them. Then resolve terrace depth in K25, the weakest fit. The older offline frames help separate shading from geometry, with no new offline release tested.
+
+[Camera selection](cameras.json) · Lab WebGL in an 1180 × 828 viewport. The error column separates fitted and check points as percentages of image width. Cycles rows refer to the earlier 6b62017 study and apply only to that output.
+
+| View | Output | Fit | Photo realism | Resemblance | Visible clue and comparison |
+| --- | --- | --- | --- | --- | --- |
+| [RK-01](https://zborov-lab.bodikp.chatgpt.site/heritage.html#rakoczi/RK-01) | WebGL | .872/1.152 | Fail | Partial | Bright hole in the passage. Four upper lights and tiered roof hold, right pavilion reads as two main openings where one dominates. |
+| [RK-01](https://zborov-lab.bodikp.chatgpt.site/heritage.html#rakoczi/RK-01) | Cycles | — | Fail | Partial | Eave has more depth but equally repeated shutters. Right end still over-divided. |
+| [R04](https://zborov-lab.bodikp.chatgpt.site/heritage.html#rakoczi/R04) | WebGL | .930/1.151 | Fail | Partial | Thin drainpipe and dark dormers. Upper rhythm survives, but blank open shutters replace closed slats. Poplar and crop hide the joint and cap. |
+| [R04](https://zborov-lab.bodikp.chatgpt.site/heritage.html#rakoczi/R04) | Cycles | — | Fail | Partial | Repeated dark dormer mouths. Main line to church plausible, junction hidden in source. |
+| [K25](https://zborov-lab.bodikp.chatgpt.site/heritage.html#rakoczi/K25) | WebGL | 1.697/1.599 | Fail | Partial | Flat terrace against wavy ground. Corners and two spires locate the garden, retaining depth and crown look low. |
+| [K25](https://zborov-lab.bodikp.chatgpt.site/heritage.html#rakoczi/K25) | Cycles | — | Fail | Partial | Soft light helps the corners, terrace edge still a straight strip. Low silhouette persists. |
+
+## Prior record
 
 [Brief and decisions](brief.md) · [Evidence](evidence.json)
 

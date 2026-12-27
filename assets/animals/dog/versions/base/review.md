@@ -1,5 +1,5 @@
 ---
-revision: cast-2
+revision: 1561af3
 achieved:
   accuracy: 1
   realism: 1
@@ -7,6 +7,30 @@ achieved:
 ---
 
 # Beagle · Dog · Base
+
+**Photo coverage** · 0 assigned · 0 camera-matched · 0 matched pairs inspected. No photographic assignment for this version.
+
+## 1561af3 · Dog · base
+
+Independent Codex reviewer for Life, no authorship. Life judge v1. I saw viewer hints before stills and the earlier review before inspecting playback sheets. Chromium WebGL 2 on Mesa llvmpipe, unmarked Lab canvas, 560 × 440, default studio lighting and level ground. Phase runs from 0 to 1000 on the paused Lab slider. No Cycles or visitor claim.
+
+Keep the undated beagle for isolated Lab inspection. A1 for recognizable species features supported by the transferred rig. R1 for the readable stance with conspicuous close details. C1 for selected poses across all three actions. Photographic realism and representative motion coverage remain open. No local identity, period or route is implied.
+
+Reproduce at `#animals/dog/body`. Watch at phase 0 includes body, front, face and reserved side. For Watch, Walk and Sniff, inspect the side at 0, 250, 500, 750 and 1000, with the head at mid Walk and mid Sniff.
+
+| WebGL clip and local time | Finding |
+| --- | --- |
+| Watch, 0–5.60 s | At 0 s the far ear narrows to a thin strip under the jaw in the head view. From the front both ears are broad. The raised white tail and rounded paws read clearly from the side. |
+| Walk, 0–0.93 s | At 0.47 s the forelegs have exchanged positions. The white paw tips merge with the lower legs and show little articulation at the ground. |
+| Sniff, 0–6.00 s | At 3.00 s a sliver of space separates nose and shadow. The ears tip forward together while the back and upright tail retain much of the standing outline. |
+
+**Still realism — Fail** at close scale. **Appearance accuracy — Partial.** The white stripe between the eyes, tan shoulder patch and dark saddle agree with RB-DOG. The packed `dog.glb` base colour and geometry are production evidence only. **Behaviour accuracy — Partial** for the three legible actions as posed. No independent gait take was assigned. **Motion realism — Unverified.** The end samples resemble the starts, but these static comparisons cannot establish pacing, release, weight transfer or a seamless repeat.
+
+Separately, I inspected the CPU frame sheets from `node tools/check-cast.mjs --capture`, 320 × 320 at 15 fps in registry order. Chromium replayed the combined reel twice at 1× via `tools/play-life.py`. There were 372/378 callbacks and 4 reported drops. Both passes together covered all 189 frame positions. The head turns in Watch. In Sniff the ears move forward with the head while the tail stays high. I reviewed discrete frames. The cuts between actions do not test individual loop seams.
+
+The GLB matches the cast-2 hash below. The earlier ear concern persists. Follow the far ear and rear paw from a low opposite quarter through the sniff and a full stride beside a real take. A first-pass comparison under matched lighting was unavailable, so no improvement or regression is claimed.
+
+## Earlier record · cast-2 · A1/R1/C1
 
 [Brief](brief.md) · [Evidence](evidence.json) · [Recipe](../../../../life/cast.md)
 

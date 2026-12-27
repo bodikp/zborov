@@ -1,12 +1,26 @@
 ---
-revision: null
+revision: 1561af3
 achieved:
-  accuracy: null
-  realism: null
-  coverage: null
+  accuracy: 2
+  realism: 1
+  coverage: 1
 ---
 
 # St Sophia · Kostol sv. Žofie · 1910
+
+**Photo coverage** · 6 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
+
+## Visual decision · 1561af3
+
+[Brief](brief.md) · [Evidence selection](evidence.json) · [Prior record](#prior-record)
+
+Codex, Landmark judge v1. An independent reviewer assessed the version and checked the initial self-review against the evidence. The reviewer inspected the primary renders and references before the draft. Additional context checks followed. The earlier Cycles observations are supplementary. No model changes.
+
+Keep the intact church as part of the prewar residence ensemble. A2 for separate crowned towers, central gable and the residence meeting the church. R1 because the upper stages read as flat uniformly edged cutouts. C1 because these checks are largely distant and one side is hidden. They cannot settle the free façade or exact condition in 1910.
+
+Inspected the church in [R04](https://zborov-lab.bodikp.chatgpt.site/heritage.html#rakoczi/R04), K25 and RK-01 at Lab Heritage WebGL 1180 × 828 with the archival photographs. The paired lanterns and gap around the gable remain visible over the garden at K25. The near cap clips in R04 and the lintels read as undifferentiated dark strokes. Trees hide the seam and RK-01 mainly checks the wing. Earlier offline ensemble views have the same visibility limits. The cameras belong to Rákóczi. Keep them as supporting angles here. Check K13 and the LM-004 plan from a dedicated façade pose before claiming the opening details.
+
+## Prior record
 
 [Brief and decisions](brief.md) · [Evidence](evidence.json)
 

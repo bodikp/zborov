@@ -1,5 +1,5 @@
 ---
-revision: cast-2
+revision: 1561af3
 achieved:
   accuracy: 1
   realism: 1
@@ -7,6 +7,30 @@ achieved:
 ---
 
 # Dairy cow · Base
+
+**Photo coverage** · 0 assigned · 0 camera-matched · 0 matched pairs inspected. No photographic assignment for this version.
+
+## 1561af3 · Cow · base
+
+Independent Codex reviewer for Life, no authorship. Life judge v1. I saw viewer hints before stills and the earlier review before inspecting playback sheets. Chromium WebGL 2 on Mesa llvmpipe, unmarked Lab canvas, 560 × 440, default studio lighting and level ground. Phase runs from 0 to 1000 on the paused Lab slider. No Cycles or visitor claim.
+
+Keep the undated dairy cow for isolated Lab inspection. A1 for recognizable species features supported by the transferred rig. R1 for the readable stance with conspicuous close details. C1 for selected poses across all three actions. Photographic realism and representative motion coverage remain open. No local identity, period or route is implied.
+
+Reproduce at `#animals/cow/body`. Watch at phase 0 includes body, front, face and reserved side. For Watch, Walk and Graze, inspect the side at 0, 250, 500, 750 and 1000, with the head at mid Walk and mid Graze.
+
+| WebGL clip and local time | Finding |
+| --- | --- |
+| Watch, 0–5.60 s | At 0 s the straight forelegs end in blunt, nearly undivided dark blocks. The frontal view shows the tapering white blaze, small horns and broad ears. The side separates the udder and narrow hanging tail. |
+| Walk, 0–1.53 s | At 0.77 s one foreleg reaches past the other. The barrel stays nearly level in the sampled stances. The far hoof is hard to separate from the near hoof as the legs cross. |
+| Graze, 0–6.00 s | At 3.00 s the muzzle meets its shadow ahead of both forefeet. The neck sweeps down in a nearly uniform arc while all four feet appear planted. |
+
+**Still realism — Fail** at close scale. **Appearance accuracy — Partial.** The irregular white midsection and second white patch over the rump match RB-COW. The packed `cow.glb` base colour and geometry are production evidence only. **Behaviour accuracy — Partial** for the three legible actions as posed. No independent gait take was assigned. **Motion realism — Unverified.** The end samples resemble the starts, but these static comparisons cannot establish pacing, release, weight transfer or a seamless repeat.
+
+Separately, I inspected the CPU frame sheets from `node tools/check-cast.mjs --capture`, 320 × 320 at 15 fps in registry order. Chromium replayed the combined reel twice at 1× via `tools/play-life.py`. There were 388/394 callbacks and 6 reported drops. Both passes together covered all 197 frame positions. The white belt stays almost level through the short walk. All four legs remain below the body as the muzzle lowers. I reviewed discrete frames. The cuts between actions do not test individual loop seams.
+
+The GLB matches the cast-2 hash below. The earlier hoof concern persists. Compare front hoof spread and shoulder drop against a walking cow from a low oblique angle. A first-pass comparison under matched lighting was unavailable, so no improvement or regression is claimed.
+
+## Earlier record · cast-2 · A1/R1/C1
 
 [Brief](brief.md) · [Evidence](evidence.json) · [Recipe](../../../../life/cast.md)
 

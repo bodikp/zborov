@@ -1,14 +1,163 @@
 ---
-revision: null
+revision: 1561af3
 achieved:
-  accuracy: null
-  realism: null
-  coverage: null
+  accuracy: 2
+  realism: 1
+  coverage: 2
 ---
 
 # St Elisabeth Cathedral · Dóm svätej Alžbety · 2026
 
+**Photo coverage** · 75 assigned · 13 camera-matched · 13 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
+
+WebGL judgments (Pass / Partial / Fail) · photo realism 0 / 0 / 13 · resemblance 0 / 12 / 1.
+
 [Brief and decisions](brief.md) · [Evidence](evidence.json)
+
+## Decision
+
+Keep the 2026 cathedral in the [Košice Lab study](../../../../../../../../scenes/locations/kosice/cathedral-square/2026/README.md). It works for comparing the silhouette, entrances and facing directions inside. It falls short of photographic reconstruction at close range. No visitor route was reviewed.
+
+- **Accuracy 2.** Several visits support the unequal west towers, projecting porch, paired northern doors, pulpit side and three gallery arches. The western street ends inside the frame. The crypt columns obstruct the tomb grouping. The organ and pulpit have unresolved depth conflicts. These prevent verification of the whole place.
+- **Realism 1.** Both outputs give recognizable architecture. Opaque glazing, shallow arch joints, stiff figure silhouettes and weak contact under furnishings remain obvious at normal viewing size. Cycles improves local shadow depth. Its clearer large plates still show the same simplifications.
+- **Coverage 2.** The shell, approaches, nave in both directions, chancel, stair, crypt and bells give a representative sample. The setting is truncated and unoccupied. The eastern return, upper rooms, access between levels, seasonal furnishings and temporary works remain incomplete or unseen.
+
+## Independent comparison at 1561af3
+
+St Elisabeth Cathedral, Košice, close inspection of the proposed 2026 state. The [brief](brief.md) includes the setting, people and works as well as the shell, rooms, fittings and towers. I used the open festive altar and closed doors. The images span different years. A good match to an earlier view cannot date a repair or establish the current door state.
+
+I was the separate Codex visual reviewer for this asset. I read the brief, [selection](evidence.json), camera and rendering instructions before judging. I did not build the model. I knew the intended design and the recorded survey constraints, including the provisional cap colour. I used [Landmark judge v1](../../../../../../../../.agents/skills/reconstruct-landmark/references/judge-v1.md). I inspected the unmarked outputs before comparing the full frames with their references. I read the prior decision after the photographic comparisons, before completing the wider Lab checks. No mesh, light or camera adjustments.
+
+### Reproduce the comparison
+
+- At `1561af3`, open the built Lab's `landmarks.html?town=kosice#<ID>` in a fresh Chromium profile. Select each [camera](cameras.json) in side-by-side mode. Capture the WebGL 2 canvas after it redraws, with exterior grounds on, fixed doors, default sun, shadows and interior fill. I used headless Chromium at device scale 1. The first five views in the table below used a 1740 × 1060 viewport with SwiftShader (1212 pixels wide in landscape, 956 in portrait). The remaining comparisons and estimates used 890 × 685 with ANGLE and Mesa llvmpipe (790 pixels wide in landscape, 535–618 in portrait). This is Photo Lab, separate from a visitor walk.
+- Run `THREADS=2 node tools/render-square.mjs --registered` with Blender 4.3.2. Inspect `exports/square-registered/<ID>.jpg` at native size, 480 pixels wide, 4 samples, default late morning sun, sky and added interior lights. No denoiser here. Speckling makes fine relief and shadows uncertain. I judged the forms still visible through that noise. The larger Lab `square/{south,west,nave,organ}.jpg` plates are separate views.
+- Use original files from [the inventory](../../evidence.md), full oriented frame, no crop or refit. I opened local copies of the originals at comparison size alongside the outputs. I used the whole image at its recorded aspect, with EXIF orientation applied. I excluded vegetation, other occluders and the Freemap watermark from masonry checks, then looked at context separately. I counted the two Freemap positions as one visit. Closed model doors do not establish the state behind shadows or barriers. I ignored exposure, flash and sky differences.
+
+### Camera check
+
+Recompute with `node places/sk/localities/kosice/register.mjs`. These are mean point distances in percent of original image width, separated by use. The north portal checks are on the doorway itself. They cannot validate the sculpture. The northwest corner has only one check. At KE-FM-335231 the floor check misses by 1.65% but the pulpit mark projects 11.95% of frame width too far left. From the opposite direction at KE-WM-43591043 the lower pulpit mark projects 6.52% of width too high. Check the camera and the identification of the marks before moving the pulpit.
+
+| ID | Fit points | Fit % | Withheld points | Withheld % |
+| --- | ---: | ---: | ---: | ---: |
+| KE-WM-192132 | 9 | 2.17 | 2 | 2.01 |
+| KE-WM-11372359 | 9 | 1.88 | 2 | 1.68 |
+| KE-WM-8189793 | 10 | 2.60 | 2 | 4.16 |
+| KE-WM-11119443 | 7 | 2.09 | 2 | 2.94 |
+| KE-WM-11314642 | 10 | 2.85 | 2 | 2.13 |
+| KE-WM-11395408 | 9 | 1.57 | 2 | 1.77 |
+| KE-WM-192136 | 9 | 3.24 | 1 | 0.71 |
+| KE-WM-11083245 | 8 | 1.29 | 2 | 0.51 |
+| KE-FM-335231 | 8 | 0.94 | 2 | 6.87 |
+| KE-FM-335233 | 8 | 0.49 | 2 | 0.86 |
+| KE-WM-62898223 | 8 | 0.84 | 2 | 1.78 |
+| KE-WM-43599052 | 8 | 0.71 | 2 | 0.70 |
+| KE-WM-43591043 | 10 | 2.10 | 2 | 3.99 |
+
+### Designated comparisons
+
+I manually compared all 13 photographs with both WebGL and Cycles. The first eight exterior views and the two Freemap interiors are partial views. The other three interiors retain their perspective and date limits. The resemblance judgments apply to the visible features within those limits.
+
+| Camera | Output | Photographic realism and first clue | Resemblance and limiting observation |
+| --- | --- | --- | --- |
+| KE-WM-192132 | WebGL | Fail. Identical opaque blue panes repeat over a patchwork of unusually clean blocks. | Partial. Both towers stack to the left of the porch. The low windows run almost to grade instead of standing on a tall plinth. The short tower has large paired lights where the photograph shows narrow openings. |
+| KE-WM-192132 | Cycles | Fail. The porch has real shadow depth but the rigid matching windows and smooth pointed cap still look manufactured. | Partial. The crossing spike barely clears the gable. The roof lacks the continuous horizontal zigzags and crosses. The grey cap differs from the 2004 red one. |
+| KE-WM-11372359 | WebGL | Fail. The chapel roof looks stamped and the lawn and block hedges have weak contact. | Partial. The chapel screens the east end as expected, but the belfry sits low, the long roof runs out of frame and the lawn occupies too much of the pedestrian strip. |
+| KE-WM-11372359 | Cycles | Fail. The detached church casts a convincing shadow but its blank side and identical blade buttresses look like a scale model. | Partial. The foreground church remains distinct. The masonry arch is much heavier and the diamond bands broader. The low cathedral sills recur. The lamp and pedestrians are absent. |
+| KE-WM-8189793 | WebGL | Fail. The porch flank is a sheer checkerboard wall with a sharp transition to a plain light panel behind it. | Partial. The porch projects in front of the aisle as it should, but the spike seen behind it is a short smooth needle. The red short cap and deep dark ornament in the 2002 view differ. |
+| KE-WM-8189793 | Cycles | Fail. Side shadow restores depth at the return. Repeated thin pointed fins still look cut out. | Partial. The clock is partly hidden behind the nearer tower. The tower stage has tall matched panes in place of recessed stone bays. The return misses a check by over 5% of width horizontally. |
+| KE-WM-11119443 | WebGL | Fail. Thin polygonal loops end abruptly at the parapet sides. Regular block joints continue over both shield faces. | Partial. The four openings sit over twin shields and a pointed arch. The shields hang square instead of turning in, the window is overlarge and flush, and the deep concentric arch mouldings are lost. |
+| KE-WM-11119443 | Cycles | Fail. There is relief beneath the rail but flat discs and blunt square teeth stand in for carving. | Partial. The side shafts and central crest are legible. The rail is shallow, the shadowed arch has a pinched point and both parapet checks sit low. |
+| KE-WM-11314642 | WebGL | Fail. The two bright dial discs stand proud on dark cylinders. Blank shopfronts and identical lamps line the approach. | Partial. The gable falls between the towers with the crossing spike to its right. The spike is squat and the right street wall too low. All three doors read as closed, unlike the dark central passage in 2010. |
+| KE-WM-11314642 | Cycles | Fail. The clock has a believable lit rim, but repeated shop bays and the empty unbroken paving still give the view away. | Partial. The tower hierarchy survives. Too much of the short tower is visible over the street. The central window lacks the deep tracery shadow and the flanking masonry is thin. |
+| KE-WM-11395408 | WebGL | Fail. Blank end walls cut off both sides of the street. The roof on the left is a plain red pyramid. | Fail. The framed gable survives but the right street terminates beside the camera. It should extend past the foreground lamp and hide much more of the short tower. |
+| KE-WM-11395408 | Cycles | Fail. Flat building ends and the repeated shop grid read as an unfinished set even with street shadow. | Fail. The same street break persists. The separate tower on the left is too exposed. The nearest lamp, kiosk and active pedestrian foreground are missing. The lens is beyond the detailed block. |
+| KE-WM-192136 | WebGL | Fail. A long angular shaft meets a smooth block base with almost no projecting detail. | Partial. The low north dial and west gable are on the correct faces. The massive stepped buttresses with pointed caps at the foot of the clock tower are missing. The upper lantern clips the frame. |
+| KE-WM-192136 | Cycles | Fail. The corner reads as a smooth pillar with thin courses, ending in two projecting discs. | Partial. Both elevations meet correctly but the west entrance lacks depth and the tower base loses the heavy spur silhouette. The 2004 tree and scaffold hide part of the north arm. |
+| KE-WM-11083245 | WebGL | Fail. Masonry joints break across faceted bodies and heads. Identical loops repeat down the dark doors. | Partial. Paired leaves, central figure, two flanking pairs and stepped panels agree. The large cutout groups replace crowded recessed relief, and the cusps and canopies are underspecified. |
+| KE-WM-11083245 | Cycles | Fail. Ledges cast real shadows, but the block figures stand out like tokens on shelves. | Partial. The two door heads and central pier line up well. Panel recesses remain shallow, outer figures oversized and fine straps unreadable. |
+| KE-FM-335231 | WebGL | Fail. A faceted red cone stands in for the figure. The black and gold canopy has a flat underside. | Partial. The pulpit reverses correctly to the right. The oval hangs too low, the canopy is too central and small, and the stair descends much more steeply. |
+| KE-FM-335231 | Cycles | Fail. Vault modelling helps, but a featureless dark canopy and ruler-straight pew ends remain. | Partial. The chandelier crosses the pipes as expected. The aisle lacks the reflected light and the extra chairs along the right. The oversized oval crowds the organ. |
+| KE-FM-335233 | WebGL | Fail. Bright angular pendants intrude from the top edge. The tiled foreground looks unlit under the seat ends. | Partial. Three arches and twin spires align. The benches stop far too early, the top of the frame should clear the chandelier and the side arches appear blocked. |
+| KE-FM-335233 | Cycles | Fail. The pews sit in shadow but end in two boxy benches with unbroken red strips. | Partial. The central passage and diagonal floor read. Too much empty floor separates the viewer from the seats. The west door has bright patterned glass in place of the dark glazed vestibule. |
+| KE-WM-62898223 | WebGL | Fail. Rows of gold rings on solid dark cones, matte pinstripes for pipes and angular vault ribs. | Partial. The tall pair encloses the high glass. The connecting pipe rank is much too short and the outer ranks lack their lower timber panels. |
+| KE-WM-62898223 | Cycles | Fail. The recessed centre darkens convincingly, but the paired ranks look like continuous grey sheets. | Partial. The upper light extends too far down, beneath thin ribs with a different crossing pattern. The lower light peeks through in the right place. |
+| KE-WM-43599052 | WebGL | Fail. Diamond cutouts meet the rail in square strips. The central soffit looks like a smooth tube. | Partial. The low angle correctly hides most of the lower glass. The two inner pinnacles remain but the high central bank should cover nearly all the window above. |
+| KE-WM-43599052 | Cycles | Fail. The hard black opening and uniform pipe fields dominate despite stronger shadow under the loft. | Partial. The opening, rail and three gables register. The narrow middle pipes, unbroken side banks and sparse tracery change the organ case. Small ornaments are unresolved. |
+| KE-WM-43591043 | WebGL | Fail. The lamp is a ring of bright polygons. Angular figures repeat across the altar wings and pulpit niches. | Partial. The pulpit sits left of the open altar below three lights. The canopy is too broad, the altar too wide, and the rich side altars and occupied rows are lost. |
+| KE-WM-43591043 | Cycles | Fail. The white patch on the crossing pier, flat dark pew rows and evenly orange vault look staged. | Partial. The lamp overlaps the oval above the altar but hangs high. The oval is oversized and the bright foreground lacks the long floor reflection. Dark lateral bays obscure smaller fittings. |
+
+### Estimates and reserved views
+
+I compared both outputs to all ten additional photographs at their existing estimates. These checks concern the named features only. None supplies an overlay or an error measurement. The first two are reserved from fitting but have informed previous reviews.
+
+| Evidence | Output | Photographic realism | Resemblance within support limits |
+| --- | --- | --- | --- |
+| KE-WM-130153898 | WebGL | Fail. Slab buttresses meet flat plaster along St Michael’s. | Partial. The chapel screens the cathedral beyond the porch. Its belfry sits low and its steep open arch nearly fills the west face. |
+| KE-WM-130153898 | Cycles | Fail. The flat white side wall and repeated roof diamonds remain conspicuous. | Partial. The separation from the gable reads. The bell stage scarcely clears the nave roof, while the photograph shows most of it above. Check viewpoint height. |
+| KE-WM-41185467 | WebGL | Fail. The stair has thin loop rails against a nearly plain stone box. | Partial. It descends to the right, but too steeply. The shifted aisle and clipped canopy make the offset unreliable. |
+| KE-WM-41185467 | Cycles | Fail. A flat canopy slab cuts across the upper corner. | Partial. The screen remains right of the arcade. The chandelier covers the case and the oval is out of shot. The camera misses the pictured alignment. |
+| KE-WM-81303443 | WebGL | Fail. Rigid, parallel ribbons hang clear of plain white chests. | Fail. Two columns divide the three tombs across a sightline that should be open. The centre lacks the shield and stepped foot. |
+| KE-WM-81303443 | Cycles | Unverified. Noise obscures the fabric and stone. | Fail. A central wreath reads, but the bright middle bay is isolated from the two darker tombs by supports. |
+| KE-FM-335215 | WebGL | Fail. Faceted bell rims and clean timbers lack wear or fastenings. | Partial. The left bell hangs higher. The near braces and yokes are sparse and a large central window replaces a stone corner in this view. |
+| KE-FM-335215 | Cycles | Unverified. Only the bright windows and silhouettes are clear. | Partial. Both mouths read, but the X bracing mainly appears behind them. Orientation remains uncertain. |
+| KE-FM-335230 | WebGL | Fail. Triangular bodies stand on blank fields of red. | Partial. Twelve wing panels surround three figures. The free altar lacks its sculpted solid base, and the glazing repeats one pattern. |
+| KE-FM-335230 | Cycles | Fail. The central robes form three stiff wedges. | Partial. The open wings and stalls register. The crown merges with pale glass. The visible floor beside the altar lacks the broad red carpet. |
+| KE-WM-11314964 | WebGL | Fail. Knife edges on unworn pale slabs. | Partial. Treads fan out about two shafts, but the landing lacks the visible opening and the central junction differs. |
+| KE-WM-11314964 | Cycles | Unverified. The landing is nearly black. | Unverified. No reliable view through the screen or across the tread edges. |
+| KE-WM-73485574 | WebGL | Fail. An even fence of thin bars sits below tiny uniform figures. | Partial. Twin doors and the grille read. The pendant is short and the side windows nearly reach the step. |
+| KE-WM-73485574 | Cycles | Fail. Flat shield faces and even glass grids survive the stronger shadows. | Partial. The gate sits below paired arches. The deep shadow hides the boss and door straps. |
+| KE-WM-41185465 | WebGL | Fail. Bare inscription panel and circular gallery loops. | Partial. The screen rises to the right of the cross. The wide exposed flights and open base differ from the enclosed shaft. |
+| KE-WM-41185465 | Cycles | Fail. Square cuts and stepped stair rims interrupt the thin screen. | Partial. Dark recesses clarify the stacked openings. The upper shaft stops low in front of the glass and the gallery rail cuts into it. |
+| KE-WM-11243155 | WebGL | Fail. A perfectly circular wreath faces the camera over a bare slab. | Fail. The fourth warm edge is visible but the nearer supports again cut across the trio. The source arch spans the group. |
+| KE-WM-11243155 | Cycles | Unverified. The side bays are lost in grain. | Fail. The brightly lit arch encloses just the central tomb. The fourth cannot be confirmed. |
+| KE-WM-57758781 | WebGL | Fail. Smooth bands replace cast decoration and the ropes look like rods. | Partial. Two clappers and the low right bell agree. The rope crosses the right mouth and the overhead bearings lack depth. |
+| KE-WM-57758781 | Cycles | Fail. The left rim breaks into facets beside a straight brace. | Partial. The mouths differ in height and size as expected. The right bell hangs against a blank field and the suspension is hard to trace. |
+
+### Evidence beyond the camera list
+
+I also opened 54 supporting and contextual images in contact sheets, the two catalogue postcard previews and the two written sources. These support feature checks only. The 79 selected image IDs include an older plan and duplicated views. This inspection covers the selection. The earlier search of 676 candidates was outside this run. The following groups use the ID suffix after KE-WM unless another prefix is given.
+
+- **Place and section.** KE-HU-1376045 and KE-HU-1235681 already show the pulpit changing sides with the direction of view and three arches at the organ end. Treat their benches and lamps as historical. The plan 23233798 predates the rebuilding. LM-KE01 supports the five-aisle conversion and a north crypt in 1906. LM-KE02 describes that conversion but its summary also lists six aisles. Its widths of 35.5 and 36 m have unclear endpoints. I used [the survey account](../../../../cathedral-survey.md) for MP-096, MP-166, MP-180, MP-181, MP-182 and MP-183. The raw map and scan inputs were not remeasured or independently inspected. The 1 m grids cannot establish finials or a stair section.
+- **Roofs and entries.** The elevated 10959273 supports the spike at the junction. KE-DSA-18, 20 and 37 with 192154 show applied gilding, recessed dials and deep gable tiers. The protruding cylinders and thin gable loops stand out at street level. The staggered zigzags and white diamonds in 11314727 and 64118197 break into scattered colour in the model. The stepped buttresses and strong plinth bands in 10916088, 11119484 and 180760604 lose depth. The crowded panels, recessed doorway and hanging boss in 11118762, 11118773 and 11118786 are reduced to spaced masses. Compare the open central west door in 41185517 and the branching northern straps in 64118206 before inferring any one door state.
+- **Square and date.** KE-DSA-23, 1005237 and the August 2026 chapel photo 198025179 show a narrow belfry over a deep gable with a small rose. The model exaggerates the arch and omits much of the surrounding carving. The red cap in the early visits conflicts with the cooler appearance in 57105590, 43569501 and 64118200. Backlit 64118203 looks warmer. Retain grey provisionally. The lamps, shop returns and kiosks in 93843435 and 11371973 matter to street scale. The latter repeats 11395408. The scaffold wrap in 54777718 and the people and barriers in other visits have no dated equivalent here. Their absence makes the setting feel empty. The chapel photo cannot settle the cathedral’s 2026 works or roof finish.
+- **Interior.** KE-DSA-07 and 09 with 192143 and 192168 support the reflective aisle and separation of the two hangings. The vault net, painted surfaces and lamp in KE-DSA-34, KE-FM-335227, 11119311, 11119092, 82658971 and 43598855 show more variation than the simple ochre webs. The sculpted canopy underside and pierced stair in KE-FM-335234, KE-FM-335235, 131361300 and 41185457 make the flat underside conspicuous. KE-DSA-26 and 43674207 support the taller pipes and delicate gallery rail. KE-DSA-30 and 43587403 support the open altar, but the artwork is unresolved and the alternate states in KE-DSA-31 and 32 are absent. Exclude 2960506, a different interior with a single central shrine.
+- **Access.** The reverse of the crucifix in 11355024 supports the gallery group. The boards and pierced tower lights in KE-FM-335213 give no bell level. The gate, stone steps and warm fourth tomb in 11119496, 41185492, 41185493, 11355037 and 81312446 remain unverified as a connected layout. No continuous passage from the nave to the crypt, upper stair, bells or roof space was demonstrated.
+
+### Eight additional Lab angles
+
+I used `square.html#<view>` with all layers on, default daylight and no orbit. Explore 3D ran in Chromium with Mesa at a 1380 × 980 viewport, about 870 × 652 on screen. Render uses the Lab’s 1280 × 960 Cycles plates. I checked these after seeing the related photos. They have no registration. Street views facing away from the church test the setting visually. I leave their address-specific likeness open because the house comparisons lie outside this selection.
+
+| View | Output | Photographic realism | Resemblance |
+| --- | --- | --- | --- |
+| square | WebGL | Fail. Hard cut through the town and a carpet of repeating tile. | Fail for setting. The high roof and spike agree broadly with 10959273, but the surrounding town vanishes. |
+| square | Cycles | Fail. Blank roofs over both aisles interrupt the detailed main slopes. | Fail for setting. The chapel stands apart as in 11372359. Both street rows end abruptly. |
+| south | WebGL | Fail. Identical near-black glass and a rigid green verge. | Partial. The porch projects, but 192132 shows much higher sills. |
+| south | Cycles | Fail. Deep shadows frame evenly repeated windows. | Partial. Gate and parapet read. The shields lack the relief in 11119443. |
+| west | WebGL | Fail. Projecting white clock discs and flat shop panes. | Partial. The three doors align as in 41185517, but their surrounds lack depth. |
+| west | Cycles | Fail. The empty paving and repeated fronts overpower the lantern detail. | Partial. The street frames both towers but exposes too much of the short one compared with 11314642. |
+| market | WebGL | Fail. Identical display blocks sit behind grey glass. | Unverified. The church is behind the camera. |
+| market | Cycles | Fail. Balcony shadows help, but a sharp dark wedge opens at the pavement join. | Unverified. Only the frontage is visible. |
+| palace | WebGL | Fail. The bench and lamp barely touch the bare paving. | Unverified. The fence alone cannot locate the church. |
+| palace | Cycles | Fail. The bench casts a strong shadow across an otherwise empty forecourt. Repeated opaque windows look painted. | Unverified. No comparable cathedral sightline. |
+| east | WebGL | Fail. Flat black shops and matching triangular window hoods. | Unverified. A sliver at right cannot establish the chevet. |
+| east | Cycles | Fail. The shaded row still lacks interiors. | Unverified. The angle excludes the roof and east termination. |
+| nave | WebGL | Fail. Faceted red figure and a hot patch on the right pier. | Partial. The altar and pulpit agree in direction with 43591043. The hanging oval crowds the wings. |
+| nave | Cycles | Fail. Solid bench ends and a flat dark canopy underside. | Partial. The aisle sweeps toward the altar, but the pierced crown and side furnishings are poorly resolved against 43591043. |
+| organ | WebGL | Fail. Flat figures beneath the canopy and large white stair loops. | Partial. The reversal holds against KE-FM-335231. The chandelier masks the upper case. |
+| organ | Cycles | Fail. The pipes read as flat banks beyond the bright lamp. | Partial. The three arch heads agree with KE-FM-335233. The outer passages appear filled. |
+
+### What to test next
+
+1. Survey the crypt bay and column positions. Check that the entire trio fits under the visible arch in both 81303443 and 11243155 before placing the fourth tomb or connecting the gate.
+2. Measure the gallery opening, central pipe head and pulpit relative to a crossing pier. Check the central strip of glass at both 62898223 and 43599052 and the canopy against both nave directions and 41185467 with fixed geometry.
+3. Extend the west approach to both camera stations using dated frontage evidence. Check the short tower occlusion from 11395408 and 11314642. Verify the street furniture, current works and occupancy before treating the bare paving as a dated state.
+
+### Comparison with earlier work
+
+I read the previous decisions after the camera checks. No earlier matched image set was supplied for a controlled visual comparison. The current south gate, right edge of the fourth tomb and two bell clappers are visible in the added angles. The earlier report’s opposing changes in organ errors persist. The near check improves from 1.86% to 0.70% and the farther one worsens from 0.90% to 1.78% after moving the model mark. These checks informed earlier work and are independent of the fit only. I cannot attribute a visual gain or regression to a revision from those numbers or from the difference between lighting setups.
+
+## Review history
 
 The whole building and setting count. Image masks limit geometric measurements only. Earlier reviews used a narrower brief. See [the latest comparisons and open issues](reviews/rounds-2026.md), [phases 5 and 6](reviews/review-2026.md) and [all source observations](../../../../../../../../evidence/collections/kosice/cathedral-review.tsv).
 
