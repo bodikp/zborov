@@ -2,6 +2,7 @@
 // nominal paving. See the 2026 decisions for the limits of each reconstruction.
 import {identify} from './ke-elisabeth-parts.js';
 import {moulding,ogee} from './gothic.js';
+import {choirVault} from './ke-elisabeth-vaults.js';
 import {fittings} from './ke-elisabeth-fittings.js';
 import {turn,elevation,wall} from './stonework.js';
 const bronze=0x70543b,stone='bandStone',chalk=0xe6e1d8,ash=0x9e948e,grey=0x817773,
@@ -31,7 +32,7 @@ function rib(d,path,r){
 }
 
 function cell(batch,x0,x1,z0,z1,kind,outerEdge){
-  const d=kind==='arm'?elevation(batch,(u,y,v)=>[-v,y,u]):elevation(batch),low=kind==='aisle',cross=kind==='crossing',east=kind==='choir';
+  const d=kind==='arm'?elevation(batch,(u,y,v)=>[-v,y,u]):elevation(batch),low=kind==='aisle',cross=kind==='crossing';
   const bottom=low?8.21:15.22,top=low?11.88:23.71;
   const pt=(u,v)=>{
     const arch=t=>Math.cos(t*pi/2);
@@ -44,7 +45,7 @@ function cell(batch,x0,x1,z0,z1,kind,outerEdge){
   const n=low?16:18;
   for(let j=0;j<n;j++)for(let k=0;k<n;k++){
     const point=(a,b)=>pt((j+a)*2/n-1,(k+b)*2/n-1);
-    d.quad('skim',east?0xdabf91:low?0xe1c58d:ochre,point(0,0),point(1,0),point(1,1),point(0,1));
+    d.quad('skim',low?0xe1c58d:ochre,point(0,0),point(1,0),point(1,1),point(0,1));
   }
   for(const s of [-1,1]){
     line([s,-1],[s,1],low?.115:.175);
@@ -57,7 +58,7 @@ function cell(batch,x0,x1,z0,z1,kind,outerEdge){
       line(corner,[0,0],.128);
       line(corner,mid,.099);
       line(mid,boss,.113);
-      if(cross||east||kind==='arm')line([s,0],mid,.114);
+      if(cross||kind==='arm')line([s,0],mid,.114);
       if(cross)line([0,t],boss,.11);
     }
   }
@@ -167,7 +168,8 @@ function glass(f,u,y,w,h,count){
 function sanctuary(batch){
   const d=elevation(batch),points=[[61.4,-14.44],[66.8,-14.44],[70.6,-13.23],[72.8,-10.99],
     [72.8,-8.01],[70.6,-5.77],[66.8,-4.56],[61.4,-4.56]];
-  cell(batch,61.4,66.8,-14.55,-4.45,'choir');
+  choirVault(batch,points);
+  identify(batch,'interior.choir');
   for(let i=1;i<points.length;i++){
     const [a,b]=points[i-1],[x,z]=points[i],w=Math.hypot(a-x,b-z);
     const f=face(batch,(a+x)/2,(b+z)/2,Math.atan2(z-b,x-a));
@@ -175,12 +177,7 @@ function sanctuary(batch){
     for(const y of [1.34,4.31,22.11])f.box(stone,ash,0,y,.13,w+.13,.18,.28);
     glass(f,0,4.6,w*.639,16.78,3);
     turn(batch,a,b,[[.06,.26],[.5,.32,ash],[16,.2,chalk],[22.4,.17,ash]]);
-    if(i===1||i===7)continue;
-    const fan=(u,t)=>[66.8+(a+(x-a)*u-66.8)*t,23.71-1.45*t*t,
-      axis+(b+(z-b)*u-axis)*t];
-    for(let j=0;j<6;j++)d.quad('skim',0xdcbf90,fan(0,j/6),fan(0,(j+1)/6),fan(1,(j+1)/6),fan(1,j/6));
-    rib(d,t=>fan(0,t),.14);
-    if(i===6)rib(d,t=>fan(1,t),.14);
+
   }
   d.box('diagonalFlags',0xffffff,65.7,.02,axis,8.6,.08,9.97);
   d.box('diagonalFlags',0xffffff,71,.02,axis,3.8,.08,5.23);

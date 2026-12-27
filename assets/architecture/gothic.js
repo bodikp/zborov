@@ -23,3 +23,46 @@ export function ogee(f,m,c,x,y,z,w,h,r){
     moulding(f,m,c,path,z,r,10);
   }
 }
+
+// Follow a vault in plan. The profile coordinates give lateral offset and
+// drop in half-widths. Common rings keep coves and fillets joined on a bend.
+export function vaultRib(d,path,r=.079,steps=10,colour=0xe2d8c6,depth=1){
+  const half=[[1.29,-.33],[1.29,.38],[.82,.58],[.61,1.23],[.72,1.49],
+    [.72,1.7],[.38,1.82],[.34,2.09],[0,2.25]];
+  const section=[...half,...half.slice(0,-1).reverse().map(([u,h])=>[-u,h])];
+  const shade=[.63,.75,.98,.72,.87,1,.84,.97];
+  const samples=Array.from({length:steps+1},(_,i)=>path(i/steps));
+  let prev;
+  for(const [i,[x,y,z]] of samples.entries()){
+    const [a,,b]=samples[Math.max(i-1,0)],[e,,f]=samples[Math.min(i+1,steps)];
+    const size=r/(Math.hypot(f-b,e-a)||1);
+    const ring=section.map(([u,h])=>[x+(b-f)*size*u,y-h*r*depth,z+(e-a)*size*u]);
+    if(prev)for(let j=1;j<ring.length;j++)
+      d.quad('carvedStone',colour,prev[j-1],prev[j],ring[j],ring[j-1],shade[Math.min(j-1,ring.length-j-1)]);
+    prev=ring;
+  }
+}
+
+// Eight folded leaves below a stepped circular rim. Build each leaf from
+// the ridge out so both flanks catch oblique light from the lancets.
+export function leafBoss(d,[x,y,z],r=.214,colour=0xe5dbcb){
+  const p=(a,w,h)=>[x+r*w*Math.cos(a),y-h*r,z+r*w*Math.sin(a)];
+  const rim=[[.01,1.43],[.21,1.42],[.32,1.31],[.4,1.15],[.94,1.15],
+    [1.03,1.06],[1,.94],[.86,.88],[.91,.61],[.83,-.1]];
+  for(let j=0;j<24;j++){
+    const a=j*Math.PI/12,b=a+Math.PI/12;
+    for(let k=1;k<rim.length;k++){
+      const s=rim[k-1],t=rim[k];
+      d.quad('carvedStone',colour,p(a,...s),p(b,...s),p(b,...t),p(a,...t),k===4?.64:.93);
+    }
+  }
+  for(let i=0;i<8;i++){
+    const a=i*Math.PI/4;
+    for(const s of [-1,1]){
+      const root=p(a,.22,1.26),mid=p(a,.72,1.46),tip=p(a,.93,1.36),heel=p(a+s*.32,.48,1.19);
+      const edge=p(a+s*.29,.77,1.21);
+      d.quad('carvedStone',colour,root,mid,edge,heel,s===1?.96:.77);
+      d.quad('carvedStone',colour,edge,mid,tip,tip,.87);
+    }
+  }
+}
