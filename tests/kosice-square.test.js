@@ -372,3 +372,24 @@ test('opposing nave joint runs support the diagonal paving module',async()=>{
     assert(Math.abs(mean-side)<.016);
   }
 });
+
+test('the west section uses a common door head and brings three glass heights closer together',async()=>{
+  const {measureGallery}=await import('../places/sk/localities/kosice/gallery-measures.mjs');
+  const studies=measureGallery(),[fm,loft]=studies.map(row=>row.features);
+  assert.equal(studies.length,3);
+  assert(Math.abs(fm.screen[1].north-fm.screen[0].north-2.82)<.027);
+  assert(Math.abs(fm.screen[3].level-loft.screen[0].level)<.1);
+  assert(Math.abs(fm.screen[2].level-loft.screen[1].level)<.053);
+  assert(fm.cross[0].north< -3.6);
+  const heights=key=>studies.map(row=>row.features[key][0].level);
+  const span=values=>Math.max(...values)-Math.min(...values);
+  assert(span(heights('upper light'))>1.95);
+  const upper=heights('upper light trial');
+  assert(span(upper)<1.01);
+  for(const top of upper)assert(Math.abs(top-22.24)<.89);
+  // Only the uppermost glass is visible behind the rail in the steep view.
+  for(const {features} of studies){
+    const light=features['lower light trial'];
+    assert(Math.abs(light[Math.min(1,light.length-1)].level-11.531)<.44);
+  }
+});

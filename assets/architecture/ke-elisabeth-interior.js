@@ -594,10 +594,16 @@ function entranceScreen(batch){
   }
 }
 
-function loftGlass(batch,back){
+function loftGlass(batch){
   for(const upper of [true,false]){
     identify(batch,'interior.gallery.west.windows.'+(upper?'upper':'lower'));
-    const sill=upper?16.44:7.42,w=upper?5.8:2.87,top=upper?23.38:12.89;
+    // Carry the exterior west lancet levels through to the loft.
+    // The lower screen has no demonstrated daylight path through the
+    // portal relief. Both inward faces and the returns are provisional.
+    const sill=upper?15.6:7.42,w=upper?4.44:2.87,top=upper?22.24:12.36;
+    const x=upper?18.85:18.45,back=face(batch,x,axis,-pi/2);
+    const depth=x-16.95,low=upper?14.3:6.55,high=upper?23.38:14.3;
+    back.box('skim',0xd4d0c7,0,(low+high)/2,-depth/2,8.67,high-low,depth);
     const h=top-sill,rise=w*.737;
     back.arch('carvedStone',0xc1b7a7,0,sill,.075,w,h,rise,.108,ash);
     for(const s of [-1,1])for(const k of [0,1]){
@@ -605,25 +611,25 @@ function loftGlass(batch,back){
         top-rise+(rise+.205*k)*Math.sin(t*pi/3)/.8660254];
       moulding(back,'carvedStone',k?0xcac0b6:ash,head,.16+.09*k,k ? .093 : .101,16);
     }
-    const count=upper?5:3,pitch=(w-.241)/count,light=upper?3.469:3.153;
+    const count=upper?5:3,pitch=(w-.241)/count,light=upper?3.674:2.937;
     for(let j=0;j<count;j++){
       const u=(j-(count-1)/2)*pitch;
       back.arch('leadedLight',0xffffff,u,sill,.107,pitch-.128,light,pitch*.76,.056,0xb3a99a);
       if(j)back.box('carvedStone',chalk,u-pitch/2,sill+(light-.57)/2,.186,.114,light-.57,.224);
-      for(let i=1;i<6;i++)back.pane('metal',ebony,u,sill+.516*i,.123,pitch-.125,.023);
+      for(let i=1;i<6;i++)back.pane('metal',ebony,u,sill+(upper?.536:.391)*i,.123,pitch-.125,.023);
     }
     if(upper){
       // A central quatrefoil with four trefoils at the cardinal points.
-      foilLight(back,0,21.59,.102,.608,4,pi/4,3);
+      foilLight(back,0,20.758,.102,.539,4,pi/4,3);
       for(let i=0;i<4;i++){
         const a=i*pi/2;
-        foilLight(back,1.113*Math.sin(a),21.59+1.113*Math.cos(a),.102,.475,3,a,0);
+        foilLight(back,1.024*Math.sin(a),20.758+1.024*Math.cos(a),.102,.404,3,a,0);
       }
-      for(const s of [-1,1])foilLight(back,s*1.18,20.44,.102,.456,4,pi/4,2);
+      for(const s of [-1,1])foilLight(back,s*1.005,19.732,.102,.407,4,pi/4,2);
     }else{
-      foilLight(back,0,11.972,.098,.392,3,0,1);
-      foilLight(back,0,11.116,.098,.371,3,pi,1);
-      for(const s of [-1,1])foilLight(back,s*.648,11.568,.098,.371,4,0,0);
+      foilLight(back,0,11.531,.098,.382,3,0,1);
+      foilLight(back,0,10.728,.098,.359,3,pi,1);
+      for(const s of [-1,1])foilLight(back,s*.606,11.136,.098,.364,4,0,0);
     }
   }
 }
@@ -681,7 +687,7 @@ function gallery(batch){
   for(const s of [-1,1])elevation(batch).box('skim',chalk,20.5,15.46,axis+5.26*s,7.22,16,.28);
   // The upper glass sits behind the pipework. A pale section of the
   // west wall separates it from the small light seen through the case.
-  loftGlass(batch,back);
+  loftGlass(batch);
   identify(batch,'interior.gallery.west.vestibule.cross');
   // The cross hangs on the left when facing west. The north bay has
   // no equivalent cross in either of the two independent visits.

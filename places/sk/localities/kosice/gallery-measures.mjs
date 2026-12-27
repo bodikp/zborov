@@ -1,4 +1,4 @@
-// Back-project observed gallery details in the two fitted photographs.
+// Back-project observed gallery details in three fitted photographs.
 // All levels depend on the assumed screen, rail and west wall planes.
 import {PerspectiveCamera,Vector3} from 'three';
 import {fileURLToPath} from 'node:url';
@@ -19,6 +19,10 @@ const marks=[
     ['upper light',17.1,[[1530,1690],[1530,1874],[1530,1772],[1394,1866],[1667,1866],[1530,1975]]],
     ['rail',24.99,[[480,3387],[743,3387],[1126,3387],[1354,3387],[1676,3380],[1908,3380],[2290,3380],[2555,3380]]],
     ['pipe feet',23.95,[[883,2941],[1205,2934]]]
+  ]],
+  ['KE-WM-43599052',[
+    ['lower light',17.1,[[2238,2190]]],
+    ['upper light',17.1,[[2238,810],[2238,960]]]
   ]]
 ];
 
@@ -28,7 +32,12 @@ export function measureGallery(){
     const v=views.find(v=>v.id===id),camera=new PerspectiveCamera();
     place(camera,v.site,v.pose,v.aspect);
     camera.updateMatrixWorld(true);
-    return {id,features:Object.fromEntries(features.map(([name,x,points])=>[name,points.map(([u,j])=>{
+    const probes=[...features];
+    for(const [name,x] of [['upper light',18.95],['lower light',18.55]]){
+      const [, ,points]=features.find(([key])=>key===name);
+      probes.push([name+' trial',x,points]);
+    }
+    return {id,features:Object.fromEntries(probes.map(([name,x,points])=>[name,points.map(([u,j])=>{
       const d=new Vector3(2*u/v.width-1,1-2*j/v.height,.5).unproject(camera).sub(camera.position);
       const p=d.multiplyScalar((x-camera.position.x)/d.x).add(camera.position);
       return {north:-9.5-p.z,level:p.y};
