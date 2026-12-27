@@ -2,6 +2,7 @@
 import * as T from 'three';
 import {construction} from '../architecture/batch.js';
 import {frontage,bed,plantTrees} from './urban.js';
+import {shrub} from '../vegetation/shrubs.js';
 import {weathered} from '../architecture/wall-weathering.js';
 import {buildMikulas,buildPalac,buildTrojica,edge,museumReturns} from '../architecture/presov.js';
 import {elevation,turn,wall} from '../architecture/stonework.js';
@@ -97,7 +98,15 @@ function street(b){
   for(const [i,u] of [1.49,3.63,10.54,12.68,14.82,16.96,19.1,21.24,23.38].entries()){
     side.box('bank',0x574632,u,.056,5.06,2.14,.106,1.28);
     for(const s of [-1,1])side.box('carvedStone',0x989484,u,.094,5.06+s*.661,2.14,.129,.076);
-    bed(b,(x,y,z)=>front(x+u,.108+y*(.72+.13*Math.sin(i*2)),5.062+z),'po-museum-bed-'+i,i<5?'bank':'hedge');
+    // The verge in 110097374 is a continuous mass with irregular shoots.
+    // Stagger two narrow rows inside the kerb, keeping the entry breaks.
+    for(const s of [-1,1]){
+      const id='po-museum-bed-'+i+(s<0?'-rear':'');
+      const scale=(s<0?1.08:.76)+.154*Math.sin(i*2+s);
+      const point=(x,y,z)=>front(x+u+s*.075,.108+y*scale,5.06+.263*s+.818*z);
+      shrub(b,point,id,'bank',{shoots:190});
+      b.placed?.({id,builder:'gardenShrub',key:'bank',transform:{position:point(0,0,0)}});
+    }
   }
   const gardenEdge=wall(-2.45,25.3,-.414);
   for(const u of [7,9.4,11.8,14.2,16.6,19,21.4,23.8,26.2]){

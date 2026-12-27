@@ -197,15 +197,23 @@ test('Hlavná 86 has seven attic vents, recessed bay lights and two different wa
     }
     const [n,p]=lines[84].line,mid=Math.hypot(p[0]-n[0],p[1]-n[1])/2;
     const frame=edge(n,p),row=group.getObjectByName('Street fronts');
-    function touches84(x,y){
+    function hit84(x,y){
       const from=new Vector3(...frame(x,y,1));
       const d=new Vector3(...frame(x,y,0)).sub(from).normalize();
-      return new Raycaster(from,d,0,1.5).intersectObject(row,true).length>0;
+      return new Raycaster(from,d,0,1.5).intersectObject(row,true)[0];
     }
     for(const y of [10.52,11.04,11.74,13.8]){
-      assert.ok(!touches84(mid,y),'Blocked opening at No. 84, height '+y);
-      assert.ok(touches84(mid-.71,y)&&touches84(mid+.71,y));
+      assert.ok(!hit84(mid,y),'Blocked opening at No. 84, height '+y);
+      assert.ok(hit84(mid-.71,y)&&hit84(mid+.71,y));
     }
-    assert.ok(touches84(mid,13.24));
+    assert.ok(hit84(mid,13.24));
+    function plasterTint(y){
+      const {object,face,barycoord}=hit84(mid-1,y);
+      const rgb=object.geometry.attributes.color;
+      return rgb.getX(face.a)*barycoord.x+rgb.getX(face.b)*barycoord.y+rgb.getX(face.c)*barycoord.z;
+    }
+    for(const y of [13.637,13.964]){
+      assert.ok(Math.abs(plasterTint(y-.01)-plasterTint(y+.01))<.01,'Seam beside upper slot');
+    }
   }finally{dispose()}
 });

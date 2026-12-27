@@ -414,7 +414,17 @@ export function museumReturns(batch){
   // PO-WM-56824210 shows a full-height break interrupting both orders
   // and a separate, much shorter vent above. Leave both open to the rear.
   const mid=length/2;
-  const wallBlock=(x,w,lo,hi)=>r.box('render',chalk,x,(lo+hi)/2,-.22,w,hi-lo,.46);
+  // Keep one wash over the whole upper wall. Restarting the box gradient
+  // beside the high slot draws a bright horizontal joint through the plaster.
+  function wallBlock(x,w,lo,hi){
+    const l=x-w/2,h=x+w/2,tint=y=>.77+.23*(y-8.544)/6.448;
+    r.quad('render',chalk,[l,lo,.01],[h,lo,.01],[h,hi,.01],[l,hi,.01],
+      [tint(lo),tint(lo),tint(hi),tint(hi)]);
+    r.pane('render',chalk,x,(lo+hi)/2,-.45,w,hi-lo,[tint(lo),tint(lo),tint(hi),tint(hi)]);
+    for(const u of [l,h])r.quad('render',chalk,[u,lo,-.45],[u,lo,.01],[u,hi,.01],[u,hi,-.45],
+      [tint(lo),tint(lo),tint(hi),tint(hi)]);
+    for(const y of [lo,hi])r.quad('render',chalk,[l,y,-.45],[h,y,-.45],[h,y,.01],[l,y,.01]);
+  }
   wallBlock(mid,length,8.544,9.837);
   wallBlock(mid,length,12.218,13.637);
   wallBlock(mid,length,13.964,14.992);
