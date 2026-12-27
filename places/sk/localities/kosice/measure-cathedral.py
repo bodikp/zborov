@@ -73,6 +73,15 @@ def compare(x, z, height):
     high = height[m] >= 8
     print("DMP >= 8 m without model", (high & np.isnan(predicted)).sum(),
           "model >= 8 m with low DMP", ((predicted >= 8) & ~high).sum())
+    # Fixed window. A deeper buttress can catch a different set of
+    # pixels, so keep the empty cells in both sides of this comparison.
+    xs, zs, heights = x[m], z[m], height[m]
+    west = (xs < 16) & (zs >= -26) & (zs < -17)
+    print("West tower x, z | terrain-relative survey | model (m) | top part")
+    for index in np.flatnonzero(west):
+        y = predicted[index]
+        top = f"{y:.2f}" if np.isfinite(y) else "—"
+        print(f"{xs[index]:.2f}, {zs[index]:.2f} | {heights[index]:.2f} | {top} | {parts[index]}")
     return predicted, m
 
 

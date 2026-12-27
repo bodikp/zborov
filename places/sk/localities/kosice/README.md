@@ -14,7 +14,7 @@
 
 ## What we have
 
-The register contains **2,821 source records** and 60 alternate IDs. These include individual files, drawings, crops, scans, panoramas and 14 album indexes. Related exposures can appear in several publications. We inspected 1,153 records visually at least at thumbnail size, including all 272 interior candidates. A checked thumbnail establishes subject matter only. The [camera register](cameras.json) has 40 cathedral fits and four [estimated views](register.mjs), reviewed separately in [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice). Provisional photo-to-frontage links live in the [block study](fronts.js).
+The register contains **2,821 source records** and 60 alternate IDs. These include individual files, drawings, crops, scans, panoramas and 14 album indexes. Related exposures can appear in several publications. We inspected 1,153 records visually at least at thumbnail size, including all 272 interior candidates. A checked thumbnail establishes subject matter only. The [camera register](cameras.json) has 41 cathedral fits (20 exterior and 21 interior) and four [estimated views](register.mjs), reviewed separately in [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice). Provisional photo-to-frontage links live in the [block study](fronts.js).
 
 | Date basis | Records | Practical reading |
 | --- | ---: | --- |

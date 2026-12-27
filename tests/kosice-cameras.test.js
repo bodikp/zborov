@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {PerspectiveCamera,Vector3,Raycaster} from 'three';
 import {kosicePhotos,readKosice} from '../places/sk/localities/kosice/inventory.mjs';
 import {cathedralViews,registerCathedral,meanError} from '../places/sk/localities/kosice/register.mjs';
+import {crossingHeights,heightTable} from '../places/sk/localities/kosice/crossing-height.mjs';
 import {stability,stabilityTable} from '../places/sk/localities/kosice/camera-stability.mjs';
 import {partAt} from '../assets/architecture/batch.js';
 import {cathedralId} from '../assets/architecture/ke-elisabeth-parts.js';
@@ -61,6 +62,18 @@ test('cathedral camera measurements and independent marks use the uncropped imag
       assert(Math.hypot(x-(1+q.x)*width/2,y-(1-q.y)*height/2)<1e-6,id);
     }
   }
+});
+
+test('the skyline test omits the tip, saved pose and all separate checks from each refit',()=>{
+  const rows=crossingHeights(views);
+  assert.equal(rows.length,8);
+  assert.equal(rows.filter(v=>v.omitted).length,6);
+  assert(rows.every(v=>v.marks>=6&&Number.isFinite(v.height)));
+  const altered=views.map(v=>({...v,pose:[],checks:[[NaN]],points:v.points.map(p=>
+    p[1]===48&&p[2]===-9.5?[p[0],p[1]+5,p[2],p[3],p[4]]:p)}));
+  assert.deepEqual(crossingHeights(altered),rows);
+  const doc=readFileSync(new URL('../places/sk/localities/kosice/cathedral-survey.md',import.meta.url),'utf8');
+  assert(doc.includes(heightTable(rows)));
 });
 
 test('camera stability reuses only fit controls and restarts each trial from the recorded seed',()=>{
@@ -163,13 +176,15 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
     assert(pavingVertices>20,'Missing choir and nave paving');
     assert.equal(tints.size,1,'Continuous tiles should keep one tint across the arcade');
     for(const v of cathedralViews())assert(paths.has(v.partId),v.id+' · '+v.partId);
-    const guide=readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/north-section.md',import.meta.url),'utf8');
-    const links=[...guide.matchAll(/\[`([a-z.-]+)`\]\(([^)]+)\)/g)];
-    assert.equal(new Set(links.map(m=>m[1])).size,18);
-    for(const [,suffix,href] of links){
-      const id=cathedralId+'.'+suffix;
-      assert(paths.has(id),id);
-      assert.equal(href,'https://zborov-lab.bodikp.chatgpt.site/reviews.html?open='+cathedralId+'&q='+id);
+    for(const [name,count] of [['north-section',18],['west-stair-and-pulpit',32]]){
+      const guide=readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/'+name+'.md',import.meta.url),'utf8');
+      const links=[...guide.matchAll(/\[`([a-z.-]+)`\]\(([^)]+)\)/g)];
+      assert.equal(new Set(links.map(m=>m[1])).size,count);
+      for(const [,suffix,href] of links){
+        const id=cathedralId+'.'+suffix;
+        assert(paths.has(id),id);
+        assert.equal(href,'https://zborov-lab.bodikp.chatgpt.site/reviews.html?open='+cathedralId+'&q='+id);
+      }
     }
     for(const v of views){
       const {eye,target}=cameraRecord(v,v,'Fitted').camera;
@@ -665,6 +680,23 @@ test('the six northern and oratory studies retain individual judgments in each r
   assert(!cathedralViews().some(v=>v.id==='KE-WM-41185513'),'Provisional support cannot count as a comparison');
 });
 
+test('the west stair, pulpit and north wall have paired reviews and separate unscored trials',()=>{
+  const review=readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/west-rounds.md',import.meta.url),'utf8');
+  const west=['DSA-21','WM-11395408','WM-11314642','WM-192136','WM-139698967','WM-93843435'];
+  const common=['DSA-06','FM-335234','WM-131361300','FM-335227'];
+  const pulpit=[...common,'WM-41185467','FM-335231'];
+  const north=['WM-43743100',...common,'DSA-09','WM-41185472'];
+  const focus=[west,pulpit,west,pulpit,pulpit,north,north,[...pulpit,'WM-43743100']];
+  const rounds=review.split(/^## (?:3[3-9]|40) · /m).slice(1);
+  assert.equal(rounds.length,focus.length);
+  focus.forEach((ids,i)=>checkReview(rounds[i],ids.map(id=>'KE-'+id)));
+  for(const row of review.split('\n').filter(row=>/^\| KE-.*? \| (WebGL|Cycles) \|/.test(row))){
+    const id=row.split('|')[1].trim();
+    const trial=['KE-DSA-06','KE-DSA-21','KE-WM-41185467'].includes(id);
+    assert.equal(row.endsWith('| null | null |'),trial,id);
+  }
+});
+
 test('each full cathedral checkpoint accounts for every earlier view and the twenty reserved photos',()=>{
   const read=name=>readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/'+name+'.md',import.meta.url),'utf8');
   const prior=read('acceptance');
@@ -672,6 +704,9 @@ test('each full cathedral checkpoint accounts for every earlier view and the twe
   assert.equal(new Set(views).size,52);
   checkReview(prior,views);
   for(const n of [18,25,32])checkReview(read('checkpoint-'+n),views);
+  const current=[...views,'KE-WM-43743100'];
+  assert.equal(new Set(current).size,53);
+  checkReview(read('checkpoint-41'),current);
 
   const audit=readFileSync(new URL('../evidence/collections/kosice/cathedral-audit.tsv',import.meta.url),'utf8');
   const ids=audit.trim().split('\n').slice(1).map(row=>row.split('\t'));
@@ -680,8 +715,8 @@ test('each full cathedral checkpoint accounts for every earlier view and the twe
   const reserved=[...ids.filter(row=>row[2]==='independent check').map(row=>row[0]),
     ...extra.trim().split('\n').slice(1).map(row=>row.split('\t')[0])];
   assert.equal(new Set(reserved).size,20);
-  for(const id of reserved)assert(!views.includes(id),id);
-  for(const n of [18,25,32]){
+  for(const id of reserved)assert(!current.includes(id),id);
+  for(const n of [18,25,32,41]){
     const verification=read('validation-'+n);
     checkReview(verification,reserved);
     for(const row of verification.split('\n').filter(row=>/^\| KE-.*? \| (WebGL|Cycles) \|/.test(row)))
@@ -689,8 +724,8 @@ test('each full cathedral checkpoint accounts for every earlier view and the twe
   }
 });
 
-test('the complete round 32 review accounts for the production plates and assigns scores only to fitted views',()=>{
-  const report=readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/checkpoint-32.md',import.meta.url),'utf8');
+for(const [round,count] of [[32,40],[41,41]])test('the round '+round+' review covers all plates and scores only fitted views',()=>{
+  const report=readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/checkpoint-'+round+'.md',import.meta.url),'utf8');
   const plates=report.split('## Production views')[1].split('## Additional and historical photographs')[0];
   const verdicts='(Pass|Fail|Partial|Unverified)';
   const pattern=new RegExp('^\\| ([a-z]+) \\| '+verdicts+' \\| '+verdicts+' \\| .+ \\|$','gm');
@@ -707,5 +742,13 @@ test('the complete round 32 review accounts for the production plates and assign
       scored.push(id+' '+renderer);
     }
   }
-  assert.equal(new Set(scored).size,80);
+  assert.equal(new Set(scored).size,2*count);
+  if(round===41){
+    const rows=report.split('## Additional and historical photographs')[1];
+    const evidence=readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json',import.meta.url),'utf8');
+    const support=JSON.parse(evidence).sources.filter(s=>s.use==='support'||s.use==='context');
+    const reviewed=support.filter(s=>s.id.startsWith('KE-'));
+    assert.equal(reviewed.length,57);
+    for(const {id} of reviewed)assert(rows.includes(id),id);
+  }
 });

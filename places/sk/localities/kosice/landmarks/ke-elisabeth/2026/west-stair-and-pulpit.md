@@ -1,0 +1,64 @@
+# West stair, pulpit and north transept · Košice 2026
+
+[Source list](../evidence.md) · [Camera and check measurements](registration.md) · [Rounds 33–40](reviews/west-rounds.md) · [Round 41](reviews/checkpoint-41.md) · [Brief](brief.md)
+
+## Two entrances on the same tower
+
+In [the west view](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11395408), read from left to right across the foot of Žigmund Tower. A projecting stair with a cap, frontal slit and pointed door stands partly in front of a pair of barred openings. KE-DSA-21 resolves the small roof cross, the steps and the glazed hood over the shorter grille. The entrance below the dial faces north. Moving one door to the other face would lose a route.
+
+The [two trial stations](registration.md#two-supporting-views-with-obstructed-stations) show why a lower numerical error alone is insufficient. The first west sightline enters the buildings across the street. In the revised station the door remains too far right and low. Use the photograph for the arrangement. Along the [northwest view](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-192136) and KE-WM-139698967, the near buttress should hide the entrance and part of the tall lancet. A trial projection of 3.51 m at the lower stage leaves a thin return in the model. The fitted poses do not establish the exact projection. Inspect KE-WM-93843435 for the spacing of bars in shadow. An interior stair section, entry depth and landing heights are still needed.
+
+## Reading the pulpit from three directions
+
+- [KE-FM-335234](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-FM-335234) locates the seated reliefs and the reading rest just before the stair. KE-FM-335235 shows the diamond background and niche figures. The lower arches sit on narrow shafts. The individual sculpted poses remain provisional.
+- [KE-WM-131361300](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-131361300) separates the dark pendant from the octagonal board and shows the stair against the adjoining arcade. The earlier KE-WM-11119335 shows a pale fitting on an arm. The exact 2026 mounting is open.
+- KE-DSA-06 resolves a central dove, coloured spandrels, gilt ribs and a fringe below the crest. Its fitted trial looks toward the wrong background. Use the side view KE-WM-11119335 to check the turn past the first pair of scrolls. The red textile obscures part of that opening. The 2010 EXIF and catalogue differ by ten days. Use the [westward nave view](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-FM-335231) to test how much of the return appears from the opposite direction.
+
+The earlier straight flight projected beyond the frame. Starting a constant curve at the basket brought the post back but hid the second opening. The current study turns the flight behind a taller newel. The open landing is 2.82 m above nominal paving. The lowest step is at 0.186 m. These are construction assumptions. [Ray tests](../../../../../../../tests/kosice-cameras.test.js) sample three positions across each tread from 1.9 m above it and check the entry into the basket at four heights. They exposed a niche projecting into the first two steps. They test internal clearance only. Obtain a measured plan and side elevation before treating the fifteen steps as a historical count.
+
+## North wall from the crossing
+
+The [2015 fitted view](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-43743100) adds the north doors, draught lobby, crucifix, painted lunette, mounted figure, upper procession and four lights behind the pulpit. Transfer the door head and window levels from the [outer face](north-section.md). See the [measurement notes](registration.md#north-interior-and-the-threshold) for the planar assumptions. A 171 px threshold error prevents a confident conclusion on floor level. The partly open booth and small furnishings need current evidence.
+
+KE-WM-41185455 resolves the divisions between the three upper panels. KE-WM-11119364 confirms the red banner above the horse and the stepped crowd in 2010. The [interior construction](../../../../../../../assets/architecture/ke-elisabeth-north.js) uses separate pigment layers. In Cycles, coincident layers left black holes in the painted arch and overlapping figures. Sample the arch from the whole wall and from both pulpit views. In the free nave and organ views, coincident jambs beside the high lights also caused black lines. Check the single bevel at the outer edge of each window.
+
+The [shared heraldic finish](../../../../../../../assets/material/glass/leaded/heraldic/brief.md) provides four variants. Each lancet selects a strip in its own wall frame. KE-WM-131361300 shows three complete portraits with lower devices and the edge of the fourth behind the pier. A gold animal, a profile and a paired shield with red and gold lozenges can be distinguished. These support colour and grouping. Attribution, lead width and transmission remain uncertain. No photographic textures were projected onto the wall.
+
+## Parts in the Lab
+
+The [cathedral hierarchy](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth) retains the earlier 110 part IDs and 44 view links. These 32 paths extend `landmark.sk.kosice.ke-elisabeth`. The new fitted photo opens the north interior, where the painting, portal and glazing can each be inspected separately. Material IDs remain common across towns.
+
+| Part | Path below the cathedral |
+| --- | --- |
+| West buttresses | [`exterior.tower.sigismund.west.buttresses`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.exterior.tower.sigismund.west.buttresses) |
+| Stair turret | [`exterior.tower.sigismund.west.stair`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.exterior.tower.sigismund.west.stair) |
+| Entrance and lower steps | [`exterior.tower.sigismund.west.stair.entrance`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.exterior.tower.sigismund.west.stair.entrance) |
+| Cap and cross | [`exterior.tower.sigismund.west.stair.roof`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.exterior.tower.sigismund.west.stair.roof) |
+| Stair slit | [`exterior.tower.sigismund.west.stair.slit`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.exterior.tower.sigismund.west.stair.slit) |
+| Basket frieze | [`interior.nave.pulpit.basket.frieze`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.interior.nave.pulpit.basket.frieze) |
+| Reading rest | [`interior.nave.pulpit.basket.lectern`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.interior.nave.pulpit.basket.lectern) |
+| Corner niches | [`interior.nave.pulpit.basket.niches`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.interior.nave.pulpit.basket.niches) |
+| Seated reliefs | [`interior.nave.pulpit.basket.reliefs`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.interior.nave.pulpit.basket.reliefs) |
+| Pendant | [`interior.nave.pulpit.canopy.pendant`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.interior.nave.pulpit.canopy.pendant) |
+| Pierced upper rail and fringe | [`interior.nave.pulpit.canopy.rim`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.interior.nave.pulpit.canopy.rim) |
+| Carved bosses | [`interior.nave.pulpit.canopy.soffit.bosses`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.interior.nave.pulpit.canopy.soffit.bosses) |
+| Central medallion | [`interior.nave.pulpit.canopy.soffit.medallion`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.interior.nave.pulpit.canopy.soffit.medallion) |
+| Dove | [`interior.nave.pulpit.canopy.soffit.medallion.dove`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.interior.nave.pulpit.canopy.soffit.medallion.dove) |
+| Radial panels | [`interior.nave.pulpit.canopy.soffit.panels`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.interior.nave.pulpit.canopy.soffit.panels) |
+| Painted spandrels | [`interior.nave.pulpit.canopy.soffit.spandrels`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.interior.nave.pulpit.canopy.soffit.spandrels) |
+| Arcade under the flight | [`interior.nave.pulpit.stair.arcade`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.interior.nave.pulpit.stair.arcade) |
+| Carved newels | [`interior.nave.pulpit.stair.newels`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.interior.nave.pulpit.stair.newels) |
+| Pierced stair panels | [`interior.nave.pulpit.stair.screen`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.interior.nave.pulpit.stair.screen) |
+| Treads and risers | [`interior.nave.pulpit.stair.treads`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.interior.nave.pulpit.stair.treads) |
+| Basket supports | [`interior.nave.pulpit.supports`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.interior.nave.pulpit.supports) |
+| Painted wall | [`interior.transept.north.paintings`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.interior.transept.north.paintings) |
+| Upper panels | [`interior.transept.north.paintings.frieze`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.interior.transept.north.paintings.frieze) |
+| Lunette over the doorway | [`interior.transept.north.paintings.lunette`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.interior.transept.north.paintings.lunette) |
+| Rider and procession | [`interior.transept.north.paintings.procession`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.interior.transept.north.paintings.procession) |
+| North entrance | [`interior.transept.north.portal`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.interior.transept.north.portal) |
+| Cross | [`interior.transept.north.portal.cross`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.interior.transept.north.portal.cross) |
+| Doors and straps | [`interior.transept.north.portal.doors`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.interior.transept.north.portal.doors) |
+| Chairs | [`interior.transept.north.portal.seats`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.interior.transept.north.portal.seats) |
+| Statues beside the entrance | [`interior.transept.north.portal.statues`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.interior.transept.north.portal.statues) |
+| Timber lobby and grille | [`interior.transept.north.portal.vestibule`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.interior.transept.north.portal.vestibule) |
+| Four-light window | [`interior.transept.north.window`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth&q=landmark.sk.kosice.ke-elisabeth.interior.transept.north.window) |

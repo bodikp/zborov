@@ -1,5 +1,5 @@
 ---
-revision: "382f4ac"
+revision: "b7a6da4"
 achieved:
   accuracy: 2
   realism: 1
@@ -20,3 +20,5 @@ The [independent decision after round 18](../../ke-elisabeth/2026/reviews/checkp
 The [round 25 assessment](../../ke-elisabeth/2026/reviews/checkpoint-25.md#independent-decision) keeps the same levels. In KE-WM-10959273 the WebGL banding across the chapel roof and walls recedes. Cycles retains a bright stripe. The framing and the inferred belfry height have not changed. The niches, stepped west approach, northern flank and interior still need separate checks.
 
 The [round 32 reviewer](../../ke-elisabeth/2026/reviews/checkpoint-32.md#independent-decision) confirmed representative coverage of the exterior. The angled east end, three side lights, recessed rose and two roof slopes are identifiable. The west niches lack figures. The lattice omits the upper zigzag. The bell stage overlap, north return and ground contact need additional checks. The chapel interior is missing. No dedicated camera fit was added.
+
+The [round 41 review](../../ke-elisabeth/2026/reviews/checkpoint-41.md#independent-decision) checks both buildings across the southern overlap. The transverse belfry, coarse tile pattern, empty niches and side volumes still need work. The unchanged 1 m roof check again gives 0.13 m median absolute error across 120 nave cells. The twenty belfry cells give 2.43 m. No separate chapel fit or interior review.

@@ -116,6 +116,44 @@ Use the same elevation grid, two hashes and `--compare` procedure. The [catalogu
 
 The six measured values in the last row have a median of 41.48 m. In the next half-metre ring the measured median remains 37.07 m against 32.53 m in both models. The change in cell membership limits the comparison. In KE-WM-11314642 the current lens puts the projected tip over 200 native pixels below the marked one. In KE-WM-11372359 the difference exceeds 270 px. A one-metre surface product can miss the narrow finial entirely. Keep the silhouette disagreement open pending the underlying classified points or an independent height and a better camera solution.
 
+## West stair and buttresses · b7a6da4
+
+Rerun `--compare` with the same MP-182 and MP-183 grids. The two hashes match the original survey cut. For comparison, use 076938d with its own roof sampler at the same cell centres. At each centre in the window 12 ≤ x < 16 and −26 ≤ z < −17, take the top exterior triangle or record an empty cell. Heights are relative to interpolated terrain. A dash means the vertical ray misses. The [west study](landmarks/ke-elisabeth/2026/west-stair-and-pulpit.md) describes the separate frontal and northwest tests.
+
+| Sample x, z (m) | Survey (m) | Round 32 (m) | Round 41 (m) |
+| --- | ---: | ---: | ---: |
+| 12.48, −25.65 | 0.25 | — | 10.90 |
+| 12.52, −24.65 | 1.23 | — | 10.92 |
+| 13.52, −24.70 | 16.15 | 5.20 | 13.75 |
+| 14.52, −24.74 | 17.48 | 10.75 | 13.75 |
+| 14.57, −23.74 | 16.99 | — | 10.00 |
+| 13.61, −22.70 | 3.20 | — | 9.59 |
+| 14.61, −22.75 | 15.33 | — | 10.21 |
+| 13.80, −18.70 | 17.33 | 11.31 | 13.75 |
+| 14.80, −18.75 | 21.81 | 10.53 | 17.21 |
+| 12.85, −17.66 | 2.97 | — | 11.56 |
+
+The central cells along z ≈ −24.7 and −18.7 improve. Both outer edges extend above low returns. The three cells meeting the small stair roof disagree even in sign. The entire Žigmund subtree grows from 106 to 112 sampled cells. Median absolute error increases from 2.02 to 2.27 m while P90 falls from 14.99 to 14.22 m. Across the search rectangle, empty cells with returns of at least 8 m decrease from 139 to 138. Cells where the model alone reaches 8 m increase from 10 to 15. Treat buttress depth as unresolved. Check the projected overlap of the two entrances again before trimming the returns. The main roof retains 720 cells and a median absolute error of 0.22 m.
+
+## Crossing tip from eight cameras
+
+In KE-WM-25282218 the crossing needle ends above the clock tower. The first model comparison reverses their order. In the more distant KE-WM-10959273 the clock remains higher and the gap is overstated. These two photographs already have fitted cameras. The extra observations were made after inspecting the outputs. They are diagnostic only and do not increase any camera or validation count.
+
+Run `node places/sk/localities/kosice/crossing-height.mjs`. For each of the six cameras that used the tip, omit it and refit from the original seed with at least six other marks. Use the unchanged control set for the other two. In each case project the current axis (38.70, height, −9.50) and solve for the height that matches the vertical pixel coordinate of the tip. Report the horizontal error separately, positive to the right. Five earlier fit marks used x = 38.60. The same axis is used for all eight diagnostics. No separate check mark or reserved frame enters this procedure.
+
+| Photograph | Source of tip | Pixel x, y | Other marks | Fit % | At 48 m, down px | Implied m | Remaining right px |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| KE-WM-192132 | Omitted | 1189.3, 53.3 | 8 | 1.225 | 197.8 | 55.14 | 38.3 |
+| KE-WM-11372359 | Omitted | 1375.2, 36 | 15 | 1.709 | 307.3 | 58.32 | 87.7 |
+| KE-WM-8189793 | Omitted | 469.3, 83.2 | 9 | 1.781 | 112.6 | 59.43 | -7.1 |
+| KE-WM-11314642 | Omitted | 1262.8, 638 | 9 | 1.898 | 266.0 | 56.18 | 31.9 |
+| KE-WM-11395408 | Omitted | 1225, 283.3 | 8 | 1.146 | 139.1 | 57.43 | -102.0 |
+| KE-WM-10959273 | Additional | 113, 42 | 6 | 1.397 | 23.1 | 53.85 | -0.3 |
+| KE-WM-25282218 | Additional | 1520, 31 | 7 | 0.684 | 235.9 | 54.66 | 64.1 |
+| KE-WM-73485574 | Omitted | 276, 8 | 6 | 0.909 | 10.7 | 48.61 | 18.3 |
+
+Seven inferred heights fall between 53.85 and 59.43 m. The close portal photograph gives 48.61 m. Its camera relies on six remaining controls low in the image and a large off-centre shift. The two fits below 1% disagree by 6.05 m. Their remaining horizontal errors are 64 and 18 pixels. Lens, camera distance, axis location and the identification of the tip all matter. The 47.4 m return is the maximum at sampled cells and cannot constrain the entire thin shaft. Keep the model at 48 m during this comparison. A surveyed height or a measured relation between the outer pins, shoulder and finial would discriminate between the alternatives.
+
 ## St Michael’s Chapel and the south sightlines
 
 The earlier block used an angle of −0.36 rad and a 16.98 m ridge. The southern wall on MP-180 way 25720528 runs from approximately (53.89, 38.48) to (65.39, 36.14). Set the west porch origin at (50.12, 34.28) and the longitudinal angle at −0.206 rad, using the north edge as a second check. Positive local v points towards the garden. See the [chapel record](landmarks/ke-michael/2026/brief.md).

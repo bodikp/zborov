@@ -1,5 +1,5 @@
 ---
-revision: "382f4ac"
+revision: "b7a6da4"
 achieved:
   accuracy: 1
   realism: 1
@@ -20,3 +20,5 @@ The [whole-model reviewer](../../../../../places/sk/localities/kosice/landmarks/
 The [round 25 reviewer](../../../../../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/checkpoint-25.md#independent-decision) found the same red and green ordering in KE-WM-11119311. The borders in KE-DSA-34 still fade and the repeated fields do not resolve individual scenes. Check leading width, contact with the stone and transmitted daylight in a second installation before raising the levels.
 
 The [round 32 comparison](../../../../../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/checkpoint-32.md#independent-decision) keeps all three levels at 1. KE-WM-11119311 shows the colour ordering reversing across the choir, while the model repeats the same strips. KE-DSA-34 loses the contrasting diamond borders, especially in Cycles. A second site and an eye-level detail are needed to verify the lead widths, edge contact and transmission.
+
+The [round 41 review](../../../../../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/checkpoint-41.md#independent-decision) still shows a repeated sequence in the choir. The individual subjects, borders and response to daylight remain open. The north wall uses a separate [heraldic finish](../heraldic/brief.md) above the doors. Its four devices belong to a different installation.

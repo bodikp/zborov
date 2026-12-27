@@ -1,5 +1,5 @@
 ---
-revision: 382f4ac
+revision: b7a6da4
 achieved:
   accuracy: 2
   realism: 1
@@ -85,13 +85,33 @@ comparisons:
   - {camera: KE-WM-93843435, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-139698967, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-WM-139698967, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-43743100, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-43743100, renderer: cycles, accuracy: 2, realism: 1}
 ---
 
 # St Elisabeth Cathedral · Dóm svätej Alžbety · 2026
 
-**St Elisabeth and its setting remain a 2026 Lab study.** [Brief](brief.md) · [Complete review](reviews/checkpoint-32.md) · [Validation](reviews/validation-32.md) · [Registration](registration.md)
+**St Elisabeth and its setting remain a 2026 Lab study.** [Brief](brief.md) · [Complete review](reviews/checkpoint-41.md) · [Validation](reviews/validation-41.md) · [Registration](registration.md)
 
-## Decision · 382f4ac
+## Decision · b7a6da4
+
+Accuracy **2**, realism **1**, coverage **2** against a **3 / 3 / 3** target. See the [independent decision](reviews/checkpoint-41.md#independent-decision) for the whole model.
+
+The [west stair and pulpit](west-stair-and-pulpit.md) are now distinguishable in two more of the reserved photographs. Each renderer gives 19 partial resemblances and one unverified subject in the [twenty independent checks](reviews/validation-41.md). The Three Kings altar still lacks a comparable angle. The reviewer had seen earlier versions and some views share visits.
+
+All 41 fitted photographs show partial resemblance in both renderers. **No matched output passes photographic realism.** The stair post loses definition against repeated glass. The painted procession has stiff figures and abrupt edges. The measured roof still needs a better crossing tip, and the western supports obscure too much of the adjoining tower in one oblique.
+
+1. Use the [eight-camera skyline study](../../../cathedral-survey.md#crossing-tip-from-eight-cameras) and survey the finial. The two fits below 1% imply heights 6.05 m apart.
+2. Check the [western returns](../../../cathedral-survey.md#west-stair-and-buttresses--b7a6da4) against the survey grid and the northwest views before changing the stair cap or buttress depth.
+3. Obtain a north transept section. Recheck the fourth light, threshold and passage past the pulpit. Compare both fitted pulpit photographs and the westward nave view.
+
+The [selection](evidence.json) covers 41 fitted photographs, 53 supporting photographs including four estimates, 20 separate validation photographs, four context records and eight other sources. The [eight focused reviews](reviews/west-rounds.md) cover 102 outputs before this inspection. The [construction study](west-stair-and-pulpit.md) links 32 new parts. All 110 earlier part IDs and all 44 earlier view links remain.
+
+**18 of 41 cameras** meet both mean error limits, seven outside and eleven inside. The [camera register](registration.md) gives positions and directions based on 390 fitting marks and 90 separate checks. The new [north wall](registration.md#north-interior-and-the-threshold) gives 0.706% fit and 2.143% check. The partly obscured threshold misses by 171 px. Keep it out of the fit. The [stability test](stability.md) shows why a passing mean cannot certify an eye position.
+
+[North wall](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-43743100) · [Pulpit](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-FM-335234) · [West approach](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11395408) · [Part hierarchy](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth) · [Nave](https://zborov-lab.bodikp.chatgpt.site/square.html#nave)
+
+## Previous checkpoint · 382f4ac
 
 Accuracy **2**, realism **1**, coverage **2** against a **3 / 3 / 3** target. See the [independent decision](reviews/checkpoint-32.md#independent-decision) for the whole model.
 
