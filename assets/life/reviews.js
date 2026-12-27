@@ -1,6 +1,6 @@
 // Life judge v1. See docs/life-pilots.md for scope, first pass and recheck.
 // Verdict order is still realism, appearance evidence, motion realism, action evidence.
-export const inputs='d3c9366dd63bb1d8db786e83a4fc0e01694505656c6e2520fc68f65b65488dab'
+export const inputs='1b779df2716cb4e2acfaec861ad2355c37b26996cc46bfe377ef5b61bd2dd821'
 export const reviews={
  farmer:{
   sources:['RB14','CMU80'],frame:16,

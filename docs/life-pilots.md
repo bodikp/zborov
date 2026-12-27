@@ -4,6 +4,10 @@
 
 **Current decision for the three pilots.** Keep them as Lab studies. The last independent review found visible giveaways in both stills and motion. For the farmer, examine the shoulder recoil during the loaded draw. For the hen, watch the legs under the moving breast. For the guest, watch the fingertips as they pass the cup. The [timed review](#timed-playback-and-coverage) states which frames were actually inspected.
 
+## Lab navigation review · 13e32f3
+
+The yard and café are under [Fictional studies](https://zborov-lab.bodikp.chatgpt.site/places.html#examples). The only reviewed input that changed from `429f38d` was the header link in `life.html`. The [capture tool](../tools/capture-life.py) hides the header. The viewer code, styles, rigs, actions, cameras, materials and packed media matched the previous release byte for byte. All eight rig and contact checks passed on the packed inputs. No review frame or interval changed. The original judgments and playback limits stand without a new visual rating.
+
 ## Pilot briefs
 
 These are fictional vignettes. Judge at yard or table distance, then at arm's length in daylight. Judge the live WebGL model and its deformed surfaces. Exclude the independent concept illustrations, other characters, houses and sky except where they reveal scale, contact or an interaction.
