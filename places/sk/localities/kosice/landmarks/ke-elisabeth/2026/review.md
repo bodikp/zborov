@@ -1,5 +1,5 @@
 ---
-revision: b7a6da4
+revision: b090f85
 achieved:
   accuracy: 2
   realism: 1
@@ -91,9 +91,27 @@ comparisons:
 
 # St Elisabeth Cathedral · Dóm svätej Alžbety · 2026
 
-**St Elisabeth and its setting remain a 2026 Lab study.** [Brief](brief.md) · [Complete review](reviews/checkpoint-41.md) · [Validation](reviews/validation-41.md) · [Registration](registration.md)
+**St Elisabeth and its setting remain a 2026 Lab study.** [Brief](brief.md) · [Complete review](reviews/checkpoint-57.md) · [Validation](reviews/validation-57.md) · [Registration](registration.md)
 
-## Decision · b7a6da4
+## Decision · b090f85
+
+Accuracy **2**, realism **1**, coverage **2** against a **3 / 3 / 3** target. See the [independent decision](reviews/checkpoint-57.md#independent-decision) for the whole model.
+
+The [southern entrance and skyline](skyline-and-porch.md) now show a deeper gallery, a suspended vault and a taller crossing spire. Two side streets pass through the [western shopfronts](../../../alzbetina.md). All fitted outputs still show partial resemblance. **None passes photographic realism.** Of twenty reserved photos, nineteen show partial resemblance in each engine. The Three Kings altar remains unverified. Some photographs share visits and reviewers had seen earlier versions.
+
+The interior reviewer rates coverage 1. Routes through the towers and crypt, altar states, furnishings, people and temporary works remain poorly established. The current complete 2026 state is uncertain.
+
+1. Check the south approach against the measured window and gallery. The nearby railing intrudes and the gate merges with the shadowed doors. Check the lamp, tree and opaque wall before moving the lens.
+2. Inspect the western openings from both sides. Confirm the tile and sky sightlines, and obtain classified returns from the [three indexed flight files](../../../cathedral-survey.md#first-cycle-point-files) before fixing the crossing tip.
+3. Compare reflected light on the pews and gallery in the nave and organ views. Establish pier depth, pulpit height, window returns and the fourth north light against a measured section. The shields, figures, glass and stone remain schematic.
+
+The [selection](evidence.json) covers 41 fitted photographs, 53 supporting photographs including four estimates, 20 separate validation photographs, four context records and eight other sources. The [fifteen focused reviews](reviews/skyline-rounds.md) cover 238 outputs before this inspection. The [skyline and porch study](skyline-and-porch.md) links 46 new parts. All 142 earlier part IDs and all 45 earlier view links remain.
+
+**18 of 41 cameras** meet both mean error limits, seven outside and eleven inside. The [camera register](registration.md) gives positions and directions based on 399 fitting marks and 90 separate checks. The [full street view](registration.md#testing-the-full-street-depth--round-52) gives 1.127% fit and 0.539% check. The [stability test](stability.md) shows why a passing mean cannot certify an eye position.
+
+[North wall](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-43743100) · [Pulpit](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-FM-335234) · [West approach](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11395408) · [Part hierarchy](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth) · [Nave](https://zborov-lab.bodikp.chatgpt.site/square.html#nave)
+
+## Previous checkpoint · b7a6da4
 
 Accuracy **2**, realism **1**, coverage **2** against a **3 / 3 / 3** target. See the [independent decision](reviews/checkpoint-41.md#independent-decision) for the whole model.
 

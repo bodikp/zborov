@@ -1,5 +1,5 @@
 ---
-revision: "b7a6da4"
+revision: "b090f85"
 achieved:
   accuracy: 2
   realism: 1
@@ -16,3 +16,5 @@ The interior reviewer examined all four variants in WebGL and Cycles against KE-
 At [round 39](../../../../../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/west-rounds.md#39--glass-jambs-and-pigment-layers--0c028ce), the round device and three crowned shields read in the right order. The small gold animal and profile looked like a dot and a stripe. The current version adds those shapes, a clear margin below the small arches and quieter variation across the glass. A pier should cover most of the fourth strip in the darker oblique view. Both engines reveal nearly all of it. Check the pier and sill in section.
 
 The white field looks printed. The lower devices crowd the sill. A nominal 13 mm lead projects to about half a pixel in the inspection. Lead width, physical depth, transmission and exact heraldic subjects remain unverified. Test at eye level and at another installation.
+
+The [round 57 interior review](../../../../../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/checkpoint-57.md#heraldic-glass) rechecked KE-WM-43743100, KE-WM-131361300 and KE-FM-335234. The three WebGL images match the earlier pixels. The devices crowd the sill, the fourth is too exposed from the nave and the canopy view shows too much upper light. Keep the height and return depth provisional.

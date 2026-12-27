@@ -1,5 +1,5 @@
 ---
-revision: "b7a6da4"
+revision: "b090f85"
 achieved:
   accuracy: 2
   realism: 1
@@ -22,3 +22,5 @@ The [round 25 assessment](../../ke-elisabeth/2026/reviews/checkpoint-25.md#indep
 The [round 32 reviewer](../../ke-elisabeth/2026/reviews/checkpoint-32.md#independent-decision) confirmed representative coverage of the exterior. The angled east end, three side lights, recessed rose and two roof slopes are identifiable. The west niches lack figures. The lattice omits the upper zigzag. The bell stage overlap, north return and ground contact need additional checks. The chapel interior is missing. No dedicated camera fit was added.
 
 The [round 41 review](../../ke-elisabeth/2026/reviews/checkpoint-41.md#independent-decision) checks both buildings across the southern overlap. The transverse belfry, coarse tile pattern, empty niches and side volumes still need work. The unchanged 1 m roof check again gives 0.13 m median absolute error across 120 nave cells. The twenty belfry cells give 2.43 m. No separate chapel fit or interior review.
+
+The [round 57 review](../../ke-elisabeth/2026/reviews/checkpoint-57.md#exterior-review) confirms the overlap south of St Elisabeth. Check the lighter lattice, west threshold, northern annexes and missing planting against KE-WM-1005237, KE-WM-198025179, KE-DSA-23 and the [aerial outline](../../../cathedral-survey.md#roof-outline-after-the-skyline-work). No new fitted chapel views or interior inspection.
