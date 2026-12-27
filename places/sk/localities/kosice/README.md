@@ -10,11 +10,11 @@
 
 [Explore all 676 cathedral review records](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=kosice&set=Cathedral+%C2%B7+all+reviewed) or [read the observations](../../../../evidence/collections/kosice/cathedral-review.tsv). Search by subject, ID or visible detail. Each record was inspected at least at preview size. The [model review](landmarks/ke-elisabeth/2026/review.md) distinguishes camera comparisons from supporting evidence.
 
-[Forty camera fits and their limits](landmarks/ke-elisabeth/2026/registration.md) · [Source conflicts and EXIF](../../../../evidence/collections/kosice/cathedral-audit.md)
+[Camera positions, directions and errors](landmarks/ke-elisabeth/2026/registration.md#all-camera-positions-and-directions) · [Source conflicts and EXIF](../../../../evidence/collections/kosice/cathedral-audit.md)
 
 ## What we have
 
-The register contains **2,821 source records** and 60 alternate IDs. These include individual files, drawings, crops, scans, panoramas and 14 album indexes. Related exposures can appear in several publications. We inspected 1,153 records visually at least at thumbnail size, including all 272 interior candidates. A checked thumbnail establishes subject matter only. The [camera register](cameras.json) has 13 provisional cathedral fits and ten [estimated views](register.mjs), reviewed separately in [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice). Provisional photo-to-frontage links live in the [block study](fronts.js).
+The register contains **2,821 source records** and 60 alternate IDs. These include individual files, drawings, crops, scans, panoramas and 14 album indexes. Related exposures can appear in several publications. We inspected 1,153 records visually at least at thumbnail size, including all 272 interior candidates. A checked thumbnail establishes subject matter only. The [camera register](cameras.json) has 40 cathedral fits and four [estimated views](register.mjs), reviewed separately in [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice). Provisional photo-to-frontage links live in the [block study](fronts.js).
 
 | Date basis | Records | Practical reading |
 | --- | ---: | --- |

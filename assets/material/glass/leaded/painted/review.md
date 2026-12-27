@@ -1,5 +1,5 @@
 ---
-revision: "aa573b3"
+revision: "4f383b6"
 achieved:
   accuracy: 1
   realism: 1
@@ -16,3 +16,5 @@ The reviewer inspected the installation in rounds 14 and 16 in both WebGL and Cy
 The three fitted photographs belong to St Elisabeth. They provide support for this shared recipe at one installation. The close-view rating still needs an independently measured pane, front and oblique detail, and a second installation. Keep the placement and iconography with the landmark.
 
 The [whole-model reviewer](../../../../../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/checkpoint-18.md#independent-decision) retained level 1 for each axis. Bright repeated panels do not reproduce the individual scenes, and the coloured borders fade on the returns. The approximate ordering of colours alone cannot establish close-view accuracy.
+
+The [round 25 reviewer](../../../../../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/checkpoint-25.md#independent-decision) found the same red and green ordering in KE-WM-11119311. The borders in KE-DSA-34 still fade and the repeated fields do not resolve individual scenes. Check leading width, contact with the stone and transmitted daylight in a second installation before raising the levels.

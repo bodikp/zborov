@@ -62,6 +62,32 @@ test('cathedral camera measurements and independent marks use the uncropped imag
   }
 });
 
+test('the published eye, direction, link and errors describe each current photo camera',()=>{
+  const doc=readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/registration.md',import.meta.url),'utf8');
+  const table=doc.split('### All camera positions and directions')[1].split(/^## /m,1)[0];
+  const rows=table.split('\n').filter(row=>row.startsWith('| [KE-')).map(row=>row.slice(2,-2).split(' | '));
+  const all=cathedralViews();
+  assert.equal(rows.length,all.length);
+  for(const v of all){
+    const key='['+v.id+'](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#'+v.id+')';
+    const row=rows.find(([link])=>link===key);
+    assert(row,v.id);
+    const [eye,direction,field,shift,roll]=row.slice(1,6);
+    const actual=[...eye.split(', '),...direction.split(', '),field,shift,roll].map(Number);
+    const pose=v.pose.slice();
+    pose[3]=(pose[3]+360)%360;
+    assert.equal(actual.length,pose.length);
+    pose.forEach((n,i)=>assert(Math.abs(n-actual[i])<=(i===6 ? .000051 : .00501),v.id+' pose '+i));
+    if(!v.points){
+      assert.deepEqual(row.slice(6),['—','—','—','Estimate']);
+      continue;
+    }
+    const fit=meanError(v),check=meanError(v,v.checks);
+    const status=fit>=1?(check>=2?'Both high':'Fit high'):(check>=2?'Check high':'Within limits');
+    assert.deepEqual(row.slice(6),[v.points.length+' + '+v.checks.length,fit.toFixed(3),check.toFixed(3),status],v.id);
+  }
+});
+
 test('the overhead portrait preserves the crossing piers’ vertical vanishing point',()=>{
   for(const sign of [-1,1]){
     assert.equal(clamp(sign*180,7,cathedral),sign*180);
@@ -144,6 +170,39 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
     for(const y of [16.1,21.2])for(const s of [-1,1]){
       const through=new Raycaster(new Vector3(13,y,-9.5+s*6.53),new Vector3(1,0,0),0,4.5);
       assert.equal(through.intersectObject(church).length,0,'Blocked west gallery bay');
+    }
+    // Look through the same full frame as the Lab. Reproducing a centre
+    // ray alone can miss both framing piers, an exposed roof or a candle
+    // in front of the Calvary door. The widths below are inspection widths.
+    const probe=new PerspectiveCamera(),ray=new Raycaster();
+    const sightlines=(photo,width,marks)=>{
+      const view=views.find(v=>v.id==='KE-'+photo);
+      place(probe,cathedral,view.pose,view.aspect);
+      probe.updateMatrixWorld();
+      for(const [x,y,suffix] of marks){
+        ray.setFromCamera({x:2*x/width-1,y:1-2*y*view.aspect/width},probe);
+        const [hit]=ray.intersectObject(church);
+        assert.equal(partAt(hit),cathedralId+'.interior.'+suffix,photo+' at '+x+', '+y);
+      }
+    };
+    sightlines('FM-335227',683,[
+      [127,505,'transept.south.vault.star'],[509,505,'transept.north.vault.star'],
+      [81,391,'transept.south.clerestory.east'],[68,631,'transept.south.clerestory.west'],
+      [550,397,'transept.north.clerestory.east'],[587,624,'transept.north.clerestory.west'],
+      [337,514,'crossing.chandelier.finial']
+    ]);
+    sightlines('FM-335234',640,[[595,386,'aisle.north']]);
+    sightlines('WM-41185465',240,[[22,282,'gallery.south.entrance'],[19,41,'transept.south']]);
+    sightlines('DSA-09',316,[
+      [11,265,'nave.arcades'],[253,228,'nave.arcades'],[225,313,'crossing.south-shrine.retable']
+    ]);
+    sightlines('DSA-07',265,[[58,279,'crossing.south-shrine.retable.reverse']]);
+    sightlines('WM-43591043',310,[[285,314,'crossing.south-shrine']]);
+    for(const name of ['exterior.roof.crossing-spire','exterior.roof.crossing-spire.lantern',
+      'exterior.roof.crossing-spire.pinnacles','interior.crossing.chairs',
+      'interior.crossing.chandelier','interior.crossing.chandelier.upper-crown',
+      'interior.crossing.chandelier.lower-crown','interior.nave.pulpit.canopy.soffit']){
+      assert(paths.has(cathedralId+'.'+name),name);
     }
     // At the turn of the south aisle the square vault previously broke
     // through the exterior. Check several points just below the cornice.
@@ -367,13 +426,28 @@ test('all 676 audit decisions map to sources, independent frames stay out of the
 });
 
 
-test('the next cathedral checkpoint accounts for every earlier view and the twenty reserved photos',()=>{
+test('crossing and gallery rounds keep both outputs for each inspected comparison',()=>{
+  const review=readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/crossing-rounds.md',import.meta.url),'utf8');
+  const focus=[
+    ['FM-335227','DSA-34'],
+    ['FM-335227','DSA-09','WM-41185465','DSA-07','WM-43591043'],
+    ['FM-335227','WM-43591043','WM-41185472','FM-335231','DSA-07','DSA-09'],
+    ['WM-43591043','DSA-09','WM-41185465','DSA-07','FM-335227'],
+    ['DSA-09','WM-43591043','DSA-07','WM-41185465','FM-335227'],
+    ['WM-41185465','DSA-07','DSA-09','FM-335234','FM-335227','WM-43591043','WM-41185472']
+  ];
+  const rounds=review.split(/^## (?:19|2[0-4]) · /m).slice(1);
+  assert.equal(rounds.length,focus.length);
+  focus.forEach((ids,i)=>checkReview(rounds[i],ids.map(id=>'KE-'+id)));
+});
+
+test('each full cathedral checkpoint accounts for every earlier view and the twenty reserved photos',()=>{
   const read=name=>readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/'+name+'.md',import.meta.url),'utf8');
   const prior=read('acceptance');
   const views=[...prior.matchAll(/^\| ([^| ]+) \| WebGL \|/gm)].map(m=>m[1]);
   assert.equal(new Set(views).size,52);
   checkReview(prior,views);
-  checkReview(read('checkpoint-18'),views);
+  for(const n of [18,25])checkReview(read('checkpoint-'+n),views);
 
   const audit=readFileSync(new URL('../evidence/collections/kosice/cathedral-audit.tsv',import.meta.url),'utf8');
   const ids=audit.trim().split('\n').slice(1).map(row=>row.split('\t'));
@@ -383,8 +457,10 @@ test('the next cathedral checkpoint accounts for every earlier view and the twen
     ...extra.trim().split('\n').slice(1).map(row=>row.split('\t')[0])];
   assert.equal(new Set(reserved).size,20);
   for(const id of reserved)assert(!views.includes(id),id);
-  const verification=read('validation-18');
-  checkReview(verification,reserved);
-  for(const row of verification.split('\n').filter(row=>/^\| KE-.*? \| (WebGL|Cycles) \|/.test(row)))
-    assert(row.endsWith('| null | null |'),row);
+  for(const n of [18,25]){
+    const verification=read('validation-'+n);
+    checkReview(verification,reserved);
+    for(const row of verification.split('\n').filter(row=>/^\| KE-.*? \| (WebGL|Cycles) \|/.test(row)))
+      assert(row.endsWith('| null | null |'),row);
+  }
 });

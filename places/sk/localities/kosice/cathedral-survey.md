@@ -98,6 +98,24 @@ These are model diagnostics on a reused grid. Grouping the new parts prevents th
 
 At the crossing the 1.5–2 m ring still reads 41.48 against 38.14 m. The outer geometry needs more scrutiny. The 47.4 m peak return remains compatible with a narrow 48 m tip. The apparent height in the western photographs alone does not justify lengthening the spire. The measurement priority is a classified point cloud and a common horizontal and vertical control at the base and crossing. Keep the two grid hashes, raw source provenance and physical controls with the next comparison.
 
+## Lantern and collar · 4f383b6
+
+The earlier stage was transparent through both sides. On KE-WM-11314642 crop x = 1150–1395 and y = 616–1409 from the 2112 × 2816 west photograph. The lower posts show gaps, with a darker central body behind. Higher up there are slatted faces capped by projecting spouts. KE-WM-25282218 and KE-WM-11372359 repeat those features from the south. The apron visible between roof slopes in KE-WM-10959273 belongs to the foot of the lantern. A separate triangular roof behind the choir belongs to Urban Tower in the model. Its current colour and the distant skyline remain unresolved.
+
+Use the same elevation grid, two hashes and `--compare` procedure. The [catalogue hierarchy](../../../../assets/architecture/ke-elisabeth.js) retains `exterior.roof.crossing-spire` for the apron and tip. The new `.lantern` and `.pinnacles` continue under it. Evaluate the combined surface.
+
+| Test | Round 18 | Round 25 |
+| --- | ---: | ---: |
+| Highest surveyed surface minus terrain in crossing sample | 47.4 m | 47.4 m |
+| Model tip | 48.0 m | 48.0 m |
+| Cells whose highest triangle belongs to the spire | 15 | 16 |
+| Signed median of model minus measured height | −2.32 m | −2.01 m |
+| Median absolute error | 2.32 m | 2.19 m |
+| 90th percentile absolute error | 4.15 m | 4.21 m |
+| Median model height, six fixed cells at 1.5–2 m radius | 38.14 m | 39.47 m |
+
+The six measured values in the last row have a median of 41.48 m. In the next half-metre ring the measured median remains 37.07 m against 32.53 m in both models. The change in cell membership limits the comparison. In KE-WM-11314642 the current lens puts the projected tip over 200 native pixels below the marked one. In KE-WM-11372359 the difference exceeds 270 px. A one-metre surface product can miss the narrow finial entirely. Keep the silhouette disagreement open pending the underlying classified points or an independent height and a better camera solution.
+
 ## St Michael’s Chapel and the south sightlines
 
 The earlier block used an angle of −0.36 rad and a 16.98 m ridge. The southern wall on MP-180 way 25720528 runs from approximately (53.89, 38.48) to (65.39, 36.14). Set the west porch origin at (50.12, 34.28) and the longitudinal angle at −0.206 rad, using the north edge as a second check. Positive local v points towards the garden. See the [chapel record](landmarks/ke-michael/2026/brief.md).

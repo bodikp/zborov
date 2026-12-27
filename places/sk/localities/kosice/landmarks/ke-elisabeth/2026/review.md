@@ -1,5 +1,5 @@
 ---
-revision: aa573b3
+revision: 4f383b6
 achieved:
   accuracy: 2
   realism: 1
@@ -15,10 +15,10 @@ comparisons:
   - {camera: KE-WM-11119443, renderer: cycles, accuracy: 1, realism: 1}
   - {camera: KE-WM-11314642, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-WM-11314642, renderer: cycles, accuracy: 2, realism: 1}
-  - {camera: KE-WM-11395408, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-11395408, renderer: cycles, accuracy: 1, realism: 1}
-  - {camera: KE-WM-192136, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-192136, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-11395408, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-11395408, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-192136, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-192136, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-11083245, renderer: webgl, accuracy: 1, realism: 1}
   - {camera: KE-WM-11083245, renderer: cycles, accuracy: 1, realism: 1}
   - {camera: KE-FM-335231, renderer: webgl, accuracy: 2, realism: 1}
@@ -47,22 +47,22 @@ comparisons:
   - {camera: KE-WM-131361300, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-DSA-07, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-DSA-07, renderer: cycles, accuracy: 2, realism: 1}
-  - {camera: KE-DSA-09, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-DSA-09, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-DSA-09, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-DSA-09, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-11119311, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-WM-11119311, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-43587403, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-WM-43587403, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-43674207, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-WM-43674207, renderer: cycles, accuracy: 2, realism: 1}
-  - {camera: KE-FM-335227, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-FM-335227, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-FM-335227, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-FM-335227, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-41185472, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-WM-41185472, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-DSA-34, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-DSA-34, renderer: cycles, accuracy: 2, realism: 1}
-  - {camera: KE-WM-3915086, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-3915086, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-3915086, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-3915086, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-8540696, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-WM-8540696, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-10959273, renderer: webgl, accuracy: 2, realism: 1}
@@ -73,29 +73,45 @@ comparisons:
   - {camera: KE-WM-41185511, renderer: cycles, accuracy: 1, realism: 1}
   - {camera: KE-WM-53024365, renderer: webgl, accuracy: 1, realism: 1}
   - {camera: KE-WM-53024365, renderer: cycles, accuracy: 1, realism: 1}
-  - {camera: KE-WM-53530624, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-53530624, renderer: cycles, accuracy: 1, realism: 1}
-  - {camera: KE-WM-54777435, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-54777435, renderer: cycles, accuracy: 1, realism: 1}
-  - {camera: KE-WM-73485574, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-73485574, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-53530624, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-53530624, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-54777435, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-54777435, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-73485574, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-73485574, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-80649081, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-WM-80649081, renderer: cycles, accuracy: 2, realism: 1}
-  - {camera: KE-WM-93843435, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-93843435, renderer: cycles, accuracy: 1, realism: 1}
-  - {camera: KE-WM-139698967, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-139698967, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-93843435, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-93843435, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-139698967, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-139698967, renderer: cycles, accuracy: 2, realism: 1}
 ---
 
 # St Elisabeth Cathedral · Dóm svätej Alžbety · 2026
 
-**The whole cathedral and its setting remain a 2026 Lab study.** [Brief](brief.md) · [Latest review](reviews/checkpoint-18.md) · [Validation](reviews/validation-18.md) · [Registration](registration.md) · [Earlier decision](reviews/acceptance.md)
+**St Elisabeth and its setting remain a 2026 Lab study.** [Brief](brief.md) · [Complete review](reviews/checkpoint-25.md) · [Validation](reviews/validation-25.md) · [Registration](registration.md)
 
-## Decision · aa573b3
+## Decision · 4f383b6
+
+Accuracy **2**, realism **1**, coverage **2** against a **3 / 3 / 3** target. See the [independent decision](reviews/checkpoint-25.md#independent-decision) for the whole model.
+
+The two previous failed matches, the overhead crossing and the elevated nave, reach partial resemblance in both engines. The fitted set now has 40 partial resemblances and **zero photographic passes per renderer**. Reframing accounts for part of the gain. Unchanged views also show the new stars, suspended crowns and shrine opposite the pulpit.
+
+The twenty withheld photographs give 17 partial resemblances, two failures and one unverified bay per engine. They stayed out of camera fitting. Some photographs share a visit with a comparison, and earlier reviews were available before this round. The west tower stair entrance and the relief under the pulpit canopy still fail. The Three Kings altar remains unverified.
+
+The crossing lantern loses too much light at its sides. The stair and high returns show dark seams in Cycles. In the production views, pews obscure more of the cross aisle and a brown wedge at the upper left of the organ view has turned black. Resolve these joins and verify the tower profiles and gallery section before relying on the inferred heights. The three close north door views and the upward south view expose the most severe mismatch in the carving, parapets and glazing. The streets, routes between levels, seasonal arrangements and 2026 activity need more evidence.
+
+The [selection](evidence.json) includes 40 fitted comparisons, 45 supporting photographs including four estimates and 20 separate validation photographs. Four additional context records cover earlier states and identification. The [six focused reviews](reviews/crossing-rounds.md) record 60 judgments before the complete reinspection. All 75 earlier cathedral part IDs survive in the 92-part catalogue.
+
+Only 17 of 40 cameras meet both error limits, six outside and eleven inside. The new pier and window marks bring the count to 383 fitting points and 87 checks. KE-DSA-09 recovers the framing piers but fails both numeric thresholds. KE-FM-335227 now places the chandelier within about 1% of image width while the independent organ tips still miss by 4.20%. See the [diagnostics](registration.md) before using either lens for measurement.
+
+[Visit the nave](https://zborov-lab.bodikp.chatgpt.site/square.html#nave) · [Part hierarchy](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth) · [Gallery comparison](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-DSA-09) · [Vault comparison](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-FM-335227)
+
+## Previous checkpoint · aa573b3
 
 Accuracy **2**, realism **1**, coverage **2** against a **3 / 3 / 3** target. The [independent decision](reviews/checkpoint-18.md#independent-decision) credits the measured roof slopes and the distinctive relationship of doors, choir, gallery and organ. The exterior specialist judged the carving, roof emblems and joins at accuracy 1. The missing tower stair door, shrine and transept stars, and unresolved survey and lens checks preclude verification.
 
-The [six focused rounds and threshold correction](reviews/further-rounds.md) improve the choir net, painted lights, stair front and southern overlap. The current inspection covers **104 outputs** in WebGL and Cycles, with a separate full-size check of all eight release views. Of 40 fits in each engine, 38 show partial resemblance and two fail. **All 80 fitted outputs fail photographic realism.** The two gains in the continuing review are KE-WM-41185465 and KE-DSA-34. The prior comparison team differed on four views. The table records each reviewer’s verdict for the new model.
+The [six focused rounds and threshold correction](reviews/further-rounds.md) improve the choir net, painted lights, stair front and southern overlap. That inspection covered **104 outputs** in WebGL and Cycles, with a separate full-size check of all eight release views. Of 40 fits in each engine, 38 show partial resemblance and two fail. **All 80 fitted outputs fail photographic realism.** The two gains in the continuing review are KE-WM-41185465 and KE-DSA-34. The prior comparison team differed on four views. The table records each reviewer’s verdict for the new model.
 
 The [selection](evidence.json) contains 105 assigned photographs. There are 40 fitted views, 45 support images including four estimates, and 20 independent checks. Four additional historical or identification images supply context. The 20 validation photographs were never used for camera fitting. The reviewer saw prior previews and some related shoots. Each engine has 14 partial matches, five failures and one unverified subject on these checks.
 

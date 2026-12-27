@@ -1,5 +1,5 @@
 ---
-revision: "aa573b3"
+revision: "4f383b6"
 achieved:
   accuracy: 2
   realism: 1
@@ -16,3 +16,5 @@ The exterior reviewer found partial resemblance and failed photographic realism 
 The 1 m surface grid supports the central roof better than the ends. Median absolute errors are 0.13 m across the nave roof, 2.43 m at the belfry and 2.57 m on the north wing. The slope and datum use the same survey. Recheck the belfry and the east hip from independent ground or terrestrial measurements before relying on heights. The tracery and side glazing changed after this first review.
 
 The [independent decision after round 18](../../ke-elisabeth/2026/reviews/checkpoint-18.md#independent-decision) recognises the west arch and rose, three lights, angled east end and measured roof planes. Together they give representative coverage of the envelope. The revised bell stage rises above the cathedral cross in KE-WM-11372359 where it should appear below. The estimated KE-WM-130153898 repeats this warning. KE-WM-8540696 shows a closer overlap at the wall but loses the roof behind a tree. Verify the ground stations, west steps, north return and bell roof. The interior and 2026 activity remain unverified.
+
+The [round 25 assessment](../../ke-elisabeth/2026/reviews/checkpoint-25.md#independent-decision) keeps the same levels. In KE-WM-10959273 the WebGL banding across the chapel roof and walls recedes. Cycles retains a bright stripe. The framing and the inferred belfry height have not changed. The niches, stepped west approach, northern flank and interior still need separate checks.
