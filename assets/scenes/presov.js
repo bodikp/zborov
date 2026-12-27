@@ -12,11 +12,11 @@ import {lines} from '../../places/sk/localities/presov/lines.js';
 export const shots={
   overview:{title:'Hlavná',label:'The square from the south',eye:[66,95,127],target:[2,10,1],fov:52,ref:186115450},
   mikulas:{title:'Sv. Mikuláš',label:'A · From the park',eye:[25.2,1.68,68.8],target:[-5,26,2],fov:54,ref:186115445},
-  palac:{title:'Rákociho palác',label:'B · Across Hlavná',eye:[31.6,1.68,-4],target:[48.3,6.56,-11.3],fov:48,ref:64027609},
+  palac:{title:'Rákociho palác',label:'B · Across Hlavná',eye:[29.1,1.68,-3],target:[48.3,7.25,-11.3],fov:46,ref:64027609},
   trojica:{title:'Svätá Trojica',label:'C · Looking north',eye:[37,1.68,-20.5],target:[4,12,-47],fov:49,ref:109479227},
   doorway:{title:'Sv. Mikuláš',label:'South entrance',eye:[-2.8,1.7,34.6],target:[-3.53,7.92,15],fov:54,ref:153985168},
   choir:{title:'Sv. Mikuláš',label:'Eastern chapels',eye:[54,1.68,25],target:[0,17,-4],fov:57,ref:116626982},
-  attic:{title:'Rákociho palác',label:'Renaissance parapet',eye:[30,1.68,-19.1],target:[48,6.9,-10],fov:48,ref:86568983},
+  attic:{title:'Rákociho palác',label:'Renaissance parapet',eye:[30,1.68,-19.1],target:[48,8.12,-10],fov:48,ref:86568983},
   lantern:{title:'Svätá Trojica',label:'From the school',eye:[-14.9,1.68,-19.42],target:[-1.2,11,-43.2],fov:64,ref:186273092},
   west:{title:'Sv. Mikuláš',label:'West entrance',eye:[-42,1.7,2],target:[-23,7,-.6],fov:59,ref:131418389},
   north:{title:'Sv. Mikuláš',label:'North aisle',eye:[-12,1.7,-32],target:[-3,8,-15],fov:62,ref:165736058},
@@ -88,6 +88,16 @@ function street(b){
     f.box('bandStone',0x8d8175,w/2,.04,4.27,w,.045,.21);
   }
   garden(b);
+  // PO-WM-53347076 and 21528514 show a break in the bed by the
+  // entrance to No. 88. Keep the two approaches to the museum clear.
+  const front=edge(...lines[86].line),side=elevation(b,front);
+  side.box('paving',0x9f7464,8.7,.046,1.93,17.4,.019,3.81);
+  for(const z of [.28,3.64])side.box('graniteSetts',0x908575,8.7,.059,z,17.4,.013,.232);
+  for(const [i,u] of [1.49,3.63,10.54,12.68,14.82,16.96,19.1,21.24,23.38].entries()){
+    side.box('bank',0x574632,u,.056,5.06,2.14,.106,1.28);
+    for(const s of [-1,1])side.box('carvedStone',0x989484,u,.094,5.06+s*.661,2.14,.129,.076);
+    bed(b,(x,y,z)=>front(x+u,.108+y*(.72+.13*Math.sin(i*2)),5.062+z),'po-museum-bed-'+i,i<5?'bank':'hedge');
+  }
   const gardenEdge=wall(-2.45,25.3,-.414);
   for(const u of [7,9.4,11.8,14.2,16.6,19,21.4,23.8,26.2]){
     bed(b,(x,y,z)=>gardenEdge(x+u,y,z+11.2),'po-bed-'+u,'bank');
@@ -157,8 +167,8 @@ export function compose({materials=true,placed}={}){
     b.finish(g,library?.regular,{label:name});
     library?.apply(g);
     for(const mesh of g.children)if(mesh.name.endsWith(' · glass')){
-      mesh.material.roughness=.154;
-      mesh.material.metalness=.23;
+      mesh.material.roughness=asset==='palac'?.102:.154;
+      mesh.material.metalness=asset==='palac'?.41:.23;
     }
     group.add(g);parts[name]=g;
   }

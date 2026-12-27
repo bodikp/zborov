@@ -1,0 +1,435 @@
+// Public front of Hlavná 86. X runs towards No. 84, Z out to the pavement.
+// Keep the individual mouldings in the same local frame as the camera marks.
+import {elevation,wall,hip} from './stonework.js';
+
+const pi=Math.PI, tau=2*pi, lime=0xfff9ea, pale=0xf7efe1, honey=0xd6b594;
+const rose=0xc27262, soot=0x302923, ochre=0xa7856a, slate=0x554f49;
+const cut='carvedStone', wood='varnishedWood', bronze='castBronze';
+const centre=7.03, spring=2.73, oriels=[2.12,11.08,15.76];
+
+// A swept section on the front and two mitred ends. Each course has a
+// physical soffit. Flat strips cast no shadow under the red dentils.
+function course(f,x,w,profile,m=cut){
+  for(let i=1;i<profile.length;i++){
+    const [y,z]=profile[i-1], [h,d,c]=profile[i];
+    const pt=(s,y,z)=>[x+s*(w/2+z*(f.mitre??1)),y,z];
+    f.quad(m,c,pt(-1,y,z),pt(1,y,z),pt(1,h,d),pt(-1,h,d),.86);
+    for(const s of [-1,1])f.quad(m,c,[x+s*w/2,y,0],pt(s,y,z),pt(s,h,d),[x+s*w/2,h,0]);
+  }
+}
+
+// Both jambs continue into a semicircular head. The wall above is filled
+// independently so the reveal can be inspected from either side.
+function arch(f,m,c,x,y,h,r,z,R,d,n=20){
+  for(const sign of [-1,1]){
+    const a=x+sign*r,b=x+sign*R;
+    f.quad(m,c,[a,y,z],[b,y,d],[b,h,d],[a,h,z],.82);
+  }
+  const pt=(i,r,z)=>[x+r*Math.cos(pi*i/n),h+r*Math.sin(pi*i/n),z];
+  for(let i=0;i<n;i++)f.quad(m,c,pt(i,r,z),pt(i,R,d),pt(i+1,R,d),pt(i+1,r,z));
+}
+function shoulder(f,c,x,h,r,top){
+  const pt=t=>[x+r*Math.cos(pi*t/20),h+r*Math.sin(pi*t/20),0];
+  for(let i=0;i<20;i++){
+    const a=pt(i),b=pt(i+1);
+    f.quad('render',c,b,a,[a[0],top,0],[b[0],top,0]);
+  }
+}
+function plaster(f,l,r,bottom,top,c=lime){
+  if(r-l<.0001||top<=bottom)return;
+  // Preserve a continuous wash across the wall joints. Rain collects
+  // below ledges and at pavement level, with a sheltered zone behind each bay.
+  const cols=Math.ceil((r-l)/.156),rows=Math.ceil((top-bottom)/.138);
+  const sample=(i,j)=>{
+    const x=l+(r-l)*i/cols,y=bottom+(top-bottom)*j/rows;
+    const streak=.5+.25*Math.sin(x*29+y*.571)+.25*Math.cos(x*11-y*.08);
+    const patch=Math.sin(x*1.36+y*2.12)*Math.sin(x*4.22-y*.89);
+    const ledge=Math.exp(-Math.abs(y-5.13)*6)+Math.exp(-Math.abs(y-9.92)*4);
+    const bay=f.mitre?0:Math.max(...oriels.map(u=>Math.exp(-((x-u)**2)*.88-((y-4.18)**2)*3.5)));
+    const foot=Math.exp(-Math.max(0,y-.45)*2.6);
+    return .962+patch*.036-streak*.043-(.12+.23*streak)*foot-(.08+.18*streak)*ledge-.24*bay;
+  };
+  for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
+    const quad=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]];
+    f.quad('render',c,...quad.map(([u,v])=>[l+(r-l)*u/cols,bottom+(top-bottom)*v/rows,0]),
+      quad.map(([u,v])=>sample(u,v)));
+  }
+}
+
+// Tool-cut leaves taper to the tips. Pairing them around a stem gives the
+// mirrored scrolls in the parapet panels and the much smaller sill frieze.
+function leaf(f,x,y,z,w,h,c,lean=0){
+  const p=(k,s)=>{
+    const t=k/5;
+    return [x+lean*t+w*s*Math.sin(pi*t)*.5,y+h*t,z+.002*Math.sin(pi*t)];
+  };
+  f.quad('skim',c,p(1,1),p(1,-1),p(0,1),p(0,1));
+  for(let k=1;k<5;k++)f.quad('skim',c,p(k,-1),p(k+1,-1),p(k+1,1),p(k,1));
+}
+function flourish(f,x,y,z,w,h,c){
+  leaf(f,x,y,z,.115*w,.69*h,c);
+  for(const s of [-1,1]){
+    leaf(f,x+.04*s*w,y,z,.099*w,.36*h,c,s*.23*w);
+    leaf(f,x+.036*s*w,y+h*.42,z,.089*w,.46*h,c,s*.104*w);
+    const arc=i=>{
+      const a=(i/15*1.67-.98)*pi,r=.25-.01*i;
+      return [x+s*w*(.28+r*Math.cos(a)),y+h*(.51+r*1.57*Math.sin(a))];
+    };
+    for(let i=0;i<15;i++)f.strip('skim',c,arc(i),arc(i+1),z,.032*w);
+    const [u,v]=arc(15);
+    leaf(f,u,v-.085*h,z,.084*w,.17*h,c);
+  }
+}
+
+function frieze(f,l,r){
+  const w=r-l,x=(l+r)/2,n=Math.max(1,Math.round(w/.59)),dx=w/n;
+  course(f,x,w,[[5.06,0],[5.1,.085,honey],[5.14,.112,pale],[5.19,.112,honey],[5.21,.072,pale]]);
+  f.pane('skim',0x928779,x,5.355,.074,w,.31);
+  for(let i=0;i<n;i++){
+    const u=l+dx*(i+.5);
+    flourish(f,u,5.235,.08,dx*.91,.242,0xe4d9be);
+    leaf(f,u,5.408,.08,.07,.082,pale);
+  }
+  course(f,x,w,[[5.50,.075],[5.54,.117,pale],[5.62,.154,honey],[5.67,.169,pale],[5.70,.185,slate],[5.71,0,slate]]);
+  course(f,x,w,[[7.86,0],[7.93,.088,honey],[8.01,.091,pale],[8.04,.132,honey],[8.11,.158,pale],[8.14,.16,slate],[8.15,0,slate]]);
+}
+
+// Separate panes keep a shallow bevel and a small change of plane at each
+// rail. Their normal and sky contribution move with the viewer.
+function upper(f,x,seed){
+  const y=5.68,h=7.29,r=.241;
+  shoulder(f,lime,x,h,r,8.72);
+  arch(f,cut,pale,x,y,h,r,-.118,r+.006,.034);
+  arch(f,cut,0xfff9e9,x,y,h,r+.006,.034,r+.119,.034);
+  arch(f,cut,honey,x,y,h,r+.119,.034,r+.136,0);
+  arch(f,wood,soot,x,y,h,r-.027,-.112,r,-.102);
+  for(const s of [-1,1])f.box(cut,pale,x+s*(r+.066),h,.039,.156,.076,.11);
+  const hues=[0x8a98a6,0x8793a2,0x74818d,0x99a4b1,0x7d8f9d];
+  const colour=i=>hues[(seed*7+i)%hues.length];
+  f.arch('glass',colour(3),x,h-.035,-.124,2*r-.042,r+.015,r-.022,0,0,false);
+  for(let i=0;i<4;i++){
+    const low=y+(h-y)*i/4,high=y+(h-y)*(i+1)/4;
+    const p=(s,v)=>[x+s*(r-.024),v,-.123+.0035*s*Math.sin(seed*12+i)];
+    f.quad('glass',colour(Math.floor(i/2)),p(-1,low),p(1,low),p(1,high),p(-1,high),[.77,.92,1,.95]);
+    if(i)f.box(wood,0x3d3430,x,low,-.098,r*2,.036,.045);
+  }
+}
+function upperWall(f,l,r,windows,seed){
+  let from=l;
+  for(const [i,x] of windows.entries()){
+    plaster(f,from,x-.241,5.68,8.72);
+    upper(f,x,seed+i);
+    from=x+.241;
+  }
+  plaster(f,from,r,5.68,8.72);
+  frieze(f,l,r);
+}
+
+// The grille is wrought in long diamonds, with a small curled tie where
+// the rods cross. Clip the bars to the actual opening, including the fanlight.
+function lattice(f,x,y,z,w,h,round=false){
+  const half=w/2,step=half/2.5,slope=round?1.94:2.32;
+  const spring=h-(round?half:0),dy=step*slope;
+  for(let i=-3;i*dy<h+dy*3;i++){
+    for(const s of [-1,1]){
+      const a=i*dy,lo=Math.max(-half,-a/slope);
+      let hi=Math.min(half,(h-a)/slope);
+      if(round&&a+slope*hi>spring){
+        const k=a-spring,disc=(1+slope*slope)*half**2-k*k;
+        if(disc<0)continue;
+        hi=Math.min(hi,(-slope*k+Math.sqrt(disc))/(1+slope*slope));
+      }
+      if(hi-lo<.002)continue;
+      const p=t=>[x+s*t,y+a+t*slope];
+      f.strip('metal',0x231e1b,p(lo),p(hi),z+s*.002,.016);
+    }
+    for(let j=-2;j<=2;j++){
+      const v=(i+(j%2?.5:0))*dy;
+      if(v<.09||v>spring-.05)continue;
+      const u=x+j*step*.5;
+      for(const sign of [-1,1])f.ring('metal',0x484137,u+sign*.022,y+v,z+.007,.021,.008,8);
+    }
+  }
+}
+function lower(f,x,n){
+  const w=n*1.02-.16,y=1.18,h=1.72;
+  f.pane('glass',0x56595a,x,y+h/2,-.18,w,h,[.46,.63,.91,.68]);
+  const a=x-w/2,b=x+w/2;
+  f.quad(cut,ochre,[a,y,0],[b,y,0],[b,y,-.19],[a,y,-.19]);
+  f.quad(cut,ochre,[a,y+h,-.19],[b,y+h,-.19],[b,y+h,0],[a,y+h,0]);
+  for(const s of [-1,1]){
+    const u=x+s*w/2;
+    f.box(cut,honey,u+s*.087,y+h/2,-.053,.175,h+.08,.29);
+    f.box(cut,pale,u+s*.03,y+h/2,.09,.027,h,.046);
+  }
+  if(n===2)f.box(cut,honey,x,y+h/2,-.025,.16,h,.26);
+  for(let i=0;i<n;i++)lattice(f,x+(i-(n-1)/2)*1.02,y,-.032,.86,h);
+  course(f,x,w+.28,[[1.025,0],[1.067,.146,ochre],[1.143,.155,honey],[1.18,0,pale]]);
+  course(f,x,w+.31,[[2.885,0],[2.90,.08,honey],[3.017,.08,honey],[3.046,.115,pale],
+    [3.094,.121,ochre],[3.148,.19,honey],[3.179,.232,pale],[3.225,.237,honey],[3.236,0,slate]]);
+}
+
+// The carving fans out from one pendant into three flat faces (29987881).
+// Curve each flute twice, first along its length, then across its width.
+function support(b,x,outline){
+  const f=elevation(b);
+  const profile=[
+    [3.60,.046],[3.67,.076],[3.77,.204],[3.865,.425],[3.93,.65],
+    [3.96,.84],[4.00,.946],[4.06,.989],[4.15,1],[4.22,1.01]
+  ];
+  for(let j=0;j<3;j++){
+    const [u,v]=outline[j], [r,s]=outline[j+1],count=j===1?13:7;
+    function pt(i,k){
+      const t=i/(count*6),[y,h]=profile[k],wave=Math.sin(pi*i/6)**2;
+      const scale=h*(1+wave*.018);
+      return [x+(u+(r-u)*t)*scale,y-.033*wave*Math.sin(pi*k/9),.041+(v+(s-v)*t-.041)*scale];
+    }
+    for(let i=0;i<count*6;i++)for(let k=0;k<profile.length-1;k++){
+      const light=i%6===0?.77:.97;
+      f.quad(cut,0xe2c7a7,pt(i,k),pt(i+1,k),pt(i+1,k+1),pt(i,k+1),[light,1,1,light]);
+    }
+  }
+  f.box(cut,ochre,x,3.61,.054,.154,.085,.145);
+}
+
+function oriel(b,x,seed){
+  const f=elevation(b);
+  const outline=[[-1.42,0],[-.826,.81],[.826,.81],[1.42,0]];
+  support(b,x,outline);
+  for(let j=0;j<3;j++){
+    const [u,v]=outline[j], [r,s]=outline[j+1],w=Math.hypot(r-u,s-v);
+    const g=elevation(b,wall(x+u,v,Math.atan2(s-v,r-u)));
+    g.mitre=Math.tan(Math.atan2(.81,.594)/2);
+    course(g,w/2,w,[[4.18,0],[4.22,.034,honey],[4.265,.025,pale],[4.34,.108,honey],
+      [4.366,.147,pale],[4.41,.146,slate],[4.42,0,slate]]);
+    plaster(g,0,w,4.39,5.69);
+    upperWall(g,0,w,j===1?[w/2-.334,w/2+.334]:[w/2],seed*4+j);
+    for(const y of [5.87,7.41])for(const u of [.064,w-.064]){
+      const h=y>7?.39:1.27;
+      g.pane('skim',0xa69782,u,y+h/2,.01,.061,h);
+      for(let i=0;i<Math.floor(h/.103);i++)leaf(g,u,y+.098*i,.016,.035,.092,pale,.013);
+    }
+    g.box(cut,rose,w/2,8.565,.021,w,.21,.11);
+    const n=Math.round(w/.149);
+    for(let i=0;i<n;i++)g.box(cut,rose,(i+.5)*w/n,8.537,.107,.069,.137,.105);
+    course(g,w/2,w,[[8.58,.02],[8.636,.175,rose],[8.725,.196,rose],
+      [8.76,.238,slate],[8.79,.243,slate],[8.807,0,slate]]);
+    // Clipped hip. The drip follows the angled returns all the way to
+    // the facade instead of leaving dark horizontal triangles at the corners.
+    const bottom=([a,z])=>[x+a*1.166,8.79,z*1.28];
+    const ridge=a=>[x+Math.sign(a)*.526,9.059,.14];
+    const end=([a,z])=>z?ridge(a):[x+Math.sign(a)*.578,9.059,0];
+    f.quad('metal',slate,bottom(outline[j]),bottom(outline[j+1]),end(outline[j+1]),end(outline[j]));
+  }
+  f.quad('metal',slate,[x-.578,9.059,0],[x+.578,9.059,0],[x+.526,9.059,.14],[x-.526,9.059,.14]);
+}
+
+// Three recesses per scallop. The outer two triplets are blind at No. 86.
+// Alternate wide decorated pilasters with the narrow herringbone strips.
+export function attic(b,w,spans,main){
+  const f=elevation(b),step=w/spans;
+  const body=0x988a76,ground=0x776a59,paint=0xe6dbc4;
+  f.box('render',body,w/2,11.82,-.247,w,3.44,.35);
+  if(main){
+    course(f,w/2,w-.22,[[9.87,0],[9.927,.056,rose],[9.974,.115,rose],[10.049,.12,rose],
+      [10.113,.15,rose],[10.373,.149,rose],[10.456,.256,rose],[10.51,.266,rose],
+      [10.54,.301,pale],[10.607,.312,honey],[10.663,0,pale]]);
+    for(let i=0;i<spans*6;i++)f.box(cut,rose,(i+.5)*step/6,10.235,.202,.148,.285,.181);
+  }else f.box(cut,honey,w/2,10.397,.089,w,.443,.517);
+  for(let j=0;j<spans;j++){
+    for(let k=0;k<3;k++){
+      const x=(j+.5)*step+(k-1)*(step-.096)/3,vent=k===1&&(!main||j>0&&j<spans-1);
+      f.arch('skim',ground,x,10.6,-.061,.504,1.98,.241,0,0,false);
+      arch(f,cut,0x9c8667,x,10.6,12.337,.244,-.057,.244,.129,12);
+      arch(f,cut,pale,x,10.6,12.337,.244,.129,.293,.129,12);
+      if(vent){
+        f.arch('boards',0x211e17,x,11.474,-.049,.218,.498,.108,0,0,false);
+        arch(f,cut,paint,x,11.474,11.864,.11,-.048,.126,.007,10);
+      }
+      for(let i=0;i<5;i++){
+        if(vent&&(i===2||i===3))continue;
+        const y=10.65+.368*i;
+        flourish(f,x,y,-.049,.422,.36,(j+k+i)%3?0xbdb199:0xafa085);
+      }
+      const wide=k===0,u=wide?step*j:x-step/6+.016,a=wide?.272:.129;
+      f.box(cut,0xdac8ad,u,11.43,.061,a,1.676,.194);
+      f.pane('skim',body,u,11.43,.164,a-.03,1.59);
+      for(let i=0;i<8;i++){
+        const y=10.682+i*.185;
+        for(const s of [-1,1])leaf(f,u,y,.17,wide?.068:.029,.159,paint,s*a*.286);
+      }
+      f.box(cut,honey,u,12.304,.083,a+.081,.144,.264);
+      f.box(cut,pale,u,12.39,.098,a+.126,.043,.306);
+      flourish(f,u,12.441,.109,a+.172,.215,paint);
+    }
+  }
+  f.box(cut,honey,w-.075,11.48,.045,.176,1.84,.227);
+  course(f,w/2,w-.25,[[12.668,0],[12.72,.126,pale],[12.79,.128,main?rose:body],
+    [13.019,.137,main?rose:body],[13.066,.185,main?rose:honey],[13.151,.205,main?rose:honey],[13.182,0,slate]]);
+  for(let i=0;i<spans;i++){
+    const top=(u,z)=>[(i+u)*step,13.642+1.268*(1-Math.sqrt(Math.max(0,1-(2*u-1)**2))),z];
+    for(let j=0;j<24;j++){
+      const a=top(j/24,.021),d=top((j+1)/24,.021);
+      f.quad('skim',0xaea08b,[a[0],13.085,.021],[d[0],13.085,.021],d,a);
+      f.quad('metal',slate,a,d,top((j+1)/24,-.318),top(j/24,-.318));
+      f.strip('metal',slate,a,d,.034,.054);
+    }
+    for(const s of [-1,1]){
+      const x=(i+.5+s*.191)*step;
+      flourish(f,x,13.209,.038,.69,.419,paint);
+      leaf(f,x+s*.206,13.431,.036,.098,.365,paint,s*.21);
+    }
+  }
+  for(let i=0;i<=spans;i++){
+    const x=i*step;
+    f.box(cut,0xbda98e,x,13.804,.026,.267,1.364,.298);
+    f.pane('skim',body,x,13.811,.179,.158,1.127);
+    for(let j=0;j<8;j++)for(const s of [-1,1])leaf(f,x,13.294+.121*j,.183,.033,.122,paint,s*.055);
+    for(const s of [-1,1]){
+      f.ring(cut,honey,x+.185*s,14.648,.135,.103,.091,14);
+      f.strip(cut,0xcdc1a8,[x+s*.146,13.301],[x+s*.243,14.646],.098,.075);
+    }
+    f.box(cut,0xc6b398,x,14.658,-.044,.367,.437,.465);
+    f.box(cut,ochre,x,14.906,-.033,.51,.126,.561);
+    f.box(cut,0xdacaaf,x,15.103,-.029,.334,.293,.456);
+    f.box(cut,0xe5d5b7,x,15.247,-.027,.395,.067,.514);
+    // Round hood over the square post, with a recessed lunette.
+    f.arch('skim',0x97836c,x,15.25,.151,.443,.313,.217,0,0,false);
+    arch(f,cut,pale,x,15.26,15.324,.168,.163,.232,.174,14);
+    arch(f,'metal',slate,x,15.258,15.324,.258,.192,.258,-.337,14);
+  }
+}
+
+// Simple brass strokes for the sign. Only the large lettering resolves at
+// street distance. Do not invent legible plaque copy or temporary banners.
+const letters={
+  M:[[0,0,0,1,.5,.42,1,1,1,0]],
+  Ú:[[0,1,0,.17,.17,0,.83,0,1,.17,1,1],[.39,1.14,.68,1.39]],
+  U:[[0,1,0,.17,.17,0,.83,0,1,.17,1,1]],
+  Z:[[0,1,1,1,0,0,1,0]],
+  E:[[1,1,0,1,0,0,1,0],[0,.5,.87,.5]]
+};
+function shield(f,x,y,z,w){
+  f.pane(bronze,0x62472c,x,y,z,w,.84*w);
+  for(const i of [-1,0,1])f.ring(bronze,0xf3c979,x+i*w*.263,y+w*.225,z+.003,.084*w,.025*w,8);
+  for(const i of [0,1])f.pane(bronze,0xeccc87,x,y-w*(.03+.25*i),z+.004,w,w*.127);
+}
+function signs(f){
+  const x=9.47,y=2.55;
+  const pt=(i,z)=>[x+.572*Math.cos(tau*i/48),y+.339*Math.sin(tau*i/48),z];
+  for(let i=0;i<48;i++){
+    const q=pt(i+1,.081);
+    f.quad(bronze,0xc08d52,[x,y,.081],pt(i,.081),q,q);
+    f.quad(bronze,0x84623c,pt(i,.008),pt(i+1,.008),q,pt(i,.081));
+  }
+  shield(f,x,y+.214,.091,.193);
+  for(const [i,ch] of [...'MÚZEUM'].entries()){
+    const p=(a,k)=>[x+(i-2.5)*.144+(a[k]-.5)*.098,y-.142+a[k+1]*.153];
+    for(const a of letters[ch])for(let j=2;j<a.length;j+=2)
+      f.strip(bronze,0x46301c,p(a,j-2),p(a,j),.095,.021);
+  }
+  for(const [i,v] of [2.062,2.481].entries()){
+    const u=4.914;
+    f.box(bronze,i?0xaf8661:0xb79664,u,v,.038,.504,.357,.065);
+    shield(f,u-.157,v+.098,.076,.076);
+    for(const [j,len] of [.158,.111,.415,.397,.417,.394,.418,.217].entries()){
+      const h=j<2?.012:.007;
+      f.pane(bronze,0xe6c490,u+(j<2?.027:0),v+.121-j*.032-(j>1?.015:0),.079,len,h);
+    }
+  }
+  f.box('metal',0x7f776e,8.65,1.261,.044,.162,.223,.078);
+  f.pane('skim',pale,8.65,1.258,.087,.127,.18);
+  f.ring('metal',soot,8.65,1.24,.097,.034,.019);
+}
+function portal(f){
+  const x=centre,h=spring;
+  // Concentric stone fillets continue down the jambs to the two foot blocks.
+  const section=[[1.206,-.176],[1.206,.062,ochre],[1.248,.116,honey],[1.284,.131,pale],
+    [1.315,.112,ochre],[1.35,.116,honey],[1.398,.151,honey],[1.44,.157,pale],[1.477,.076,ochre],[1.477,0,honey]];
+  for(let i=1;i<section.length;i++){
+    const [r,z]=section[i-1],[R,d,c]=section[i];
+    arch(f,cut,c,x,.23,h,r,z,R,d,32);
+  }
+  for(const s of [-1,1]){
+    f.box(cut,honey,x+s*1.353,.471,.039,.344,.575,.293);
+    f.box(cut,0xe2c8a1,x+s*1.353,.77,.055,.37,.062,.297);
+  }
+  for(const [y,w,d] of [[3.932,.264,.226],[4.078,.309,.243],[4.263,.391,.273]])
+    f.box(cut,honey,x,y,d-.12,w,y===4.078?.266:.088,.245);
+  for(const [y,z,w,d] of [[.094,.611,3.43,.46],[.184,.224,3.146,.344],[.279,-.046,2.535,.277]])
+    f.box(cut,0xe5ded0,x,y,z,w,.12,d);
+  // Dark boarded door with an inset arched light, narrow rails and studs.
+  f.arch(wood,0x321e19,x,.316,-.179,2.426,3.637,1.203,0,0,false);
+  for(const s of [-1,1])for(let i=0;i<4;i++){
+    const u=.479+i*.196;
+    const top=h+Math.sqrt(1.20**2-(u+.096)**2);
+    f.box(wood,[0x562d22,0x4c261d,0x47271e,0x4c2b25][i],x+s*u,(top+.306)/2,-.164,.191,top-.306,.061);
+    for(const y of [.619,1.087,2.692]){
+      f.ring('metal',0x2c201a,x+s*u,y,-.114,.028,.022,10);
+      f.ring('metal',0x926440,x+s*u-.004,y+.004,-.11,.016,.007,10);
+    }
+  }
+  for(const r of [.378,.428,.681,.749]){
+    arch(f,wood,0x361f1b,x,.318,h-.003,r,-.118,r+.036,-.126);
+    arch(f,wood,0x74452e,x,.318,h-.003,r+.036,-.126,r+.048,-.16);
+  }
+  f.arch('glass',0x414642,x,.855,-.133,.738,2.279,.369,0,0,false);
+  lattice(f,x,.863,-.102,.728,2.249,true);
+  f.box(wood,0x4b2b22,x,.59,-.138,.782,.535,.043);
+  f.box(wood,0x301d17,x,.839,-.105,.801,.043,.042);
+  f.box('metal',0x32251a,x-.458,1.885,-.093,.089,.312,.07);
+  f.box(bronze,0xd4a55e,x-.381,1.92,-.048,.184,.029,.05);
+  signs(f);
+}
+
+function base(f,l,r,vents){
+  const joints=[l,...vents.flatMap(u=>[u-.273,u+.273]),r];
+  for(let j=1;j<joints.length;j++){
+    const a=joints[j-1],b=joints[j],u=(a+b)/2;
+    if(j%2===0){
+      f.pane('metal',0x251f1a,u,.246,.008,b-a,.414);
+      for(let i=0;i<4;i++)f.box('metal',0x675447,u,.101+.079*i,.091,b-a,.022,.03);
+    }else{
+      const n=Math.ceil((b-a)/1.176),w=(b-a)/n;
+      for(let i=0;i<n;i++)f.box(cut,(i+j)%3?0xbfae95:0xcab59b,a+(i+.5)*w,.209,.058,w-.007,.444,.119);
+    }
+    f.box(cut,honey,u,.46,.066,b-a-.003,.066,.143);
+  }
+}
+
+export function palace(b,w){
+  const f=elevation(b),id='landmark.sk.presov.palac';
+  b.part(id+'.front');
+  f.box('render',lime,w/2,5.078,-5.28,w,10.156,9.44);
+  hip(f,'clay',0x985041,w/2,-5.1,w,9.72,10.12,2.42,13);
+  // Lay out each wall around the actual apertures. The shallow backing
+  // remains behind every frame, never between the glass and the viewer.
+  const l=centre-1.206,r=centre+1.206;
+  for(const [left,right,windows] of [[0,l,[[1.21,1],[3.26,1]]],[r,w,[[11.38,2],[15.38,2]]]]){
+    let from=left;
+    for(const [x,n] of windows){
+      const a=x-(1.02*n-.16)/2,d=2*x-a;
+      plaster(f,from,a,0,5.68);
+      plaster(f,a,d,0,1.18);
+      plaster(f,a,d,2.9,5.68);
+      lower(f,x,n);
+      from=d;
+    }
+    plaster(f,from,right,0,5.68);
+  }
+  shoulder(f,lime,centre,spring,1.206,5.68);
+  base(f,0,centre-1.501,[2.31,5.064]);
+  base(f,centre+1.501,w,[11.38,15.38]);
+  upperWall(f,0,w,[6.013,6.699,7.385,13.04,13.723],3);
+  plaster(f,0,w,8.72,10.238);
+  for(const x of [.052,w-.052]){
+    f.box('metal',0x7a7066,x,5.074,.057,.082,10.148,.093);
+    for(let j=0;j<5;j++)f.box('metal',slate,x,.532+j*2.02,.062,.109,.054,.114);
+  }
+  b.part(id+'.portal');
+  portal(f);
+  b.part(id+'.oriels');
+  oriels.forEach((x,i)=>oriel(b,x,i));
+  b.part(id+'.attic');
+  attic(b,w,9,true);
+}
