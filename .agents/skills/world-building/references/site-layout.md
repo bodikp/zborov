@@ -25,7 +25,7 @@ Preserve free camera and lens across compatible render modes. A fitted photo tem
 
 ## Main visitor site
 
-Use the [visitor shell](../../../../apps/zborov/ui.html) and [language resources](../../../../apps/zborov/language). The principal view is the visit at the chosen place, era and stop. Keep loading and recovery clear. Preserve existing single-town entry links. When a second town is available, put the place chooser in the existing navigation and allow a direct link to bypass it.
+Use the [visitor shell](../../../../apps/visitor/ui.html) and [language resources](../../../../apps/visitor/language). The principal view is the visit at the chosen place, era and stop. Keep loading and recovery clear. Preserve existing single-town entry links. When a second town is available, put the place chooser in the existing navigation and allow a direct link to bypass it.
 
 | Region | Contents |
 | --- | --- |

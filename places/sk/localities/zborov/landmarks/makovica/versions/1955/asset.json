@@ -1,0 +1,31 @@
+{
+  "id": "sk.zborov.makovica",
+  "version": "1955",
+  "kind": "landmark",
+  "entry": {
+    "path": "../../../../../../../../packages/world/ruin.js",
+    "export": "makeCastle"
+  },
+  "parameters": {
+    "layer": {
+      "type": "year",
+      "default": 1955,
+      "selector": "packages/world/fabric.js#choose"
+    },
+    "options": {
+      "type": "view controls",
+      "choices": [
+        "evidence"
+      ]
+    }
+  },
+  "dependencies": [],
+  "frame": {
+    "units": "m",
+    "origin": "Makovica castle local frame",
+    "axes": "X, Y up, Z",
+    "datum": "packages/world/geography.js#level",
+    "transform": "packages/world/atlas.js#grid"
+  },
+  "assembly": "packages/world/render.js"
+}

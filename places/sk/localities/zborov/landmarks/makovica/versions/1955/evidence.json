@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "id": "MK-P003",
+      "use": "support",
+      "limits": "Plan control. Neither plan is a contemporary photograph."
+    },
+    {
+      "id": "MK-P002",
+      "use": "support",
+      "limits": "Plan control. Neither plan is a contemporary photograph."
+    },
+    {
+      "id": "MK-V018",
+      "use": "context",
+      "limits": "Bracket survival and landscape only. No exact 1955 elevation."
+    },
+    {
+      "id": "MK-P005",
+      "use": "context",
+      "limits": "Bracket survival and landscape only. No exact 1955 elevation."
+    },
+    {
+      "id": "MP-079",
+      "use": "context",
+      "limits": "Bracket survival and landscape only. No exact 1955 elevation."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Zborov · okres Bardejov / Bardejov district
 
-[Slovakia](../../README.md) · [Lab studies](https://zborov-lab.bodikp.chatgpt.site/places.html#zborov) · [Period evidence](periods.md) · [Survey frame](../../../../packages/world/SOURCES.md)
+[Slovakia](../../README.md) · [Lab studies](https://zborov-lab.bodikp.chatgpt.site/places.html#zborov) · [Period evidence](periods.md) · [Survey frame](survey.md)
 
 Zborov has municipality code `SK0411519961` in the [2021 census comparison](../../../../evidence/collections/bardejov-district/coverage.csv). Historical sources include the spelling Zboró. The village, the castle and the neighbouring district sample have different geographic and temporal coverage.
 
@@ -14,9 +14,16 @@ Zborov has municipality code `SK0411519961` in the [2021 census comparison](../.
 
 ## Other evidence and studies
 
-[Landmark states](../../landmarks.md#zborov) include a 1910 estate study. [Current visits](../../../../docs/worlds.md) distinguish working routes from untested connections. Individual [street types](../../../../assets/materials/surface-tiles/evidence.md) reproduce features in local coordinates. The [fictional SNP walk](https://zborov-lab.bodikp.chatgpt.site/street-atlas.html#walk/0) uses a representative cross section. Its twenty households have no mapped parcel assignment.
+[Landmark states](../../landmarks.md#zborov) include a 1910 estate study. [Current visits](../../../../worlds/README.md) distinguish working routes from untested connections. Individual [street types](../../../../assets/materials/surface-tiles/evidence.md) reproduce features in local coordinates. The [fictional SNP walk](https://zborov-lab.bodikp.chatgpt.site/street-atlas.html#walk/0) uses a representative cross section. Its twenty households have no mapped parcel assignment.
 
 
 ## Manor to footbridge · Od kaštieľa k lávke
 
 [Visits](../../../../worlds/sk/zborov/README.md) · [Manor](landmarks/manor/README.md) · [St Sophia](landmarks/sophia/README.md) · [Footbridge](landmarks/footbridge/README.md)
+
+
+## Visitor worlds
+
+[1680 · Makovica](../../../../worlds/sk/zborov/1680/brief.md) · [1955 · Zborov](../../../../worlds/sk/zborov/1955/brief.md) · [2026 · Zborov](../../../../worlds/sk/zborov/2026/brief.md) · [Survey geometry](geo) · [Terrain grids](terrain)
+
+The approved geometry and grids use the [survey frame](survey.md). The [public file register](../../../../tools/world-files.json) tracks these files. The public census and atlas contain no private cemetery records.

@@ -26,7 +26,7 @@
     "units": "m",
     "crs": "EPSG:8353",
     "axes": "u = E + 255840, v = −1167770 − N",
-    "datum": "packages/world/SOURCES.md",
+    "datum": "places/sk/localities/zborov/survey.md",
     "transform": "packages/world/atlas.js#at"
   },
   "anchors": [

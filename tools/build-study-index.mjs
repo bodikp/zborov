@@ -2,7 +2,7 @@
 // and survey geometry stay in their original tools and are loaded on demand.
 import {readFile,writeFile} from 'node:fs/promises';
 import {registerLandmarks} from './landmark-register.mjs';
-import {survey} from '../apps/world/map.js';
+import {survey} from '../apps/asset-lab/world/map.js';
 import landmarkLight from '../assets/lighting/register.js';
 import {photos} from '../apps/asset-lab/photos.js';
 import {materialPhotos} from './material-photos.mjs';

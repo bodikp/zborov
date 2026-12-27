@@ -1,0 +1,50 @@
+{
+  "id": "examples.homestead",
+  "place": "examples",
+  "version": "2026",
+  "entry": "assets/scenes/homestead.js#homestead",
+  "frame": {
+    "units": "m",
+    "origin": "local origin of assets/scenes/homestead.js#homestead",
+    "axes": "X across, Y up, Z depth",
+    "datum": "local ground"
+  },
+  "extent": "H1, three fruit trees and a yard patch",
+  "instances": [
+    {
+      "id": "household-houses",
+      "asset": "household-houses",
+      "version": "base",
+      "transform": "assets/scenes/homestead.js#homestead relative to demo anchor"
+    },
+    {
+      "id": "household",
+      "asset": "household",
+      "version": "base",
+      "transform": "assets/scenes/homestead.js#homestead relative to demo anchor"
+    },
+    {
+      "id": "trees",
+      "asset": "trees",
+      "version": "base",
+      "transform": "assets/scenes/homestead.js#homestead relative to demo anchor"
+    },
+    {
+      "id": "ground-cover",
+      "asset": "ground-cover",
+      "version": "base",
+      "transform": "assets/scenes/homestead.js#homestead relative to demo anchor"
+    }
+  ],
+  "environment": {
+    "ground": "yard",
+    "seed": 25,
+    "light": "viewer daylight"
+  },
+  "views": [
+    {
+      "id": "study",
+      "definition": "assets/scenes/landmarks.js#homestead"
+    }
+  ]
+}

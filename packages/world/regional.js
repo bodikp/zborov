@@ -1,6 +1,6 @@
 import {at,grid} from './atlas.js';
 import {H} from './land.js';
-import source from './geo/source.json' with {type:'json'};
+import source from '../../places/sk/localities/zborov/geo/source.json' with {type:'json'};
 import {chooseFamily,resolveHouse,sample} from '../../assets/architecture/resolve.js';
 import {elevation} from '../../assets/architecture/front.js';
 import {buildHouse} from '../../assets/architecture/house.js';

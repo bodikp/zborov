@@ -28,7 +28,7 @@ test('the search handles Slovak diacritics, places and address ranges',()=>{
 
 test('mapped subjects and isolated assets lead to the same fitted camera in all three contexts',()=>{
   const records=registerLandmarks();
-  const {buildings}=JSON.parse(readFileSync('packages/world/geo/release/audit.json'));
+  const {buildings}=JSON.parse(readFileSync('places/sk/localities/zborov/geo/release/audit.json'));
   for(const [id,subject] of Object.entries(subjects)){
     assert.equal(buildings[subject.building].why,'landmark');
     assert.ok(lookup(id)>=0);

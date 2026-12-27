@@ -1,0 +1,39 @@
+{
+  "sources": [
+    {
+      "id": "MK-P003",
+      "use": "support",
+      "limits": "Plan control. Neither plan is a contemporary photograph."
+    },
+    {
+      "id": "MK-P002",
+      "use": "support",
+      "limits": "Plan control. Neither plan is a contemporary photograph."
+    },
+    {
+      "id": "MK-A001",
+      "use": "support",
+      "limits": "2023 aerial series. Check repairs made since capture."
+    },
+    {
+      "id": "MK-A002",
+      "use": "support",
+      "limits": "2023 aerial series. Check repairs made since capture."
+    },
+    {
+      "id": "MK-A003",
+      "use": "support",
+      "limits": "2023 aerial series. Check repairs made since capture."
+    },
+    {
+      "id": "MK-A004",
+      "use": "support",
+      "limits": "2023 aerial series. Check repairs made since capture."
+    },
+    {
+      "id": "MK-V018",
+      "use": "context",
+      "limits": "Earlier ruin profile."
+    }
+  ]
+}

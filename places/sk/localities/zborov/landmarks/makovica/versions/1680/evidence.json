@@ -1,0 +1,34 @@
+{
+  "sources": [
+    {
+      "id": "MK-P003",
+      "use": "support",
+      "limits": "Plan control. Neither plan is a contemporary photograph."
+    },
+    {
+      "id": "MK-P002",
+      "use": "support",
+      "limits": "Plan control. Neither plan is a contemporary photograph."
+    },
+    {
+      "id": "MK-017",
+      "use": "support",
+      "limits": "Room uses and contents, with different inventory dates."
+    },
+    {
+      "id": "MK-041",
+      "use": "support",
+      "limits": "Room uses and contents, with different inventory dates."
+    },
+    {
+      "id": "MK-018",
+      "use": "context",
+      "limits": "Later evidence only."
+    },
+    {
+      "id": "MK-V018",
+      "use": "context",
+      "limits": "Later evidence only."
+    }
+  ]
+}

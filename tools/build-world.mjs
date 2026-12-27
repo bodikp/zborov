@@ -12,16 +12,16 @@ await import('./three-vendor.mjs');
 await cp('node_modules/three/examples/jsm/controls/OrbitControls.js','dist/vendor/OrbitControls.js');
 await cp('node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js','dist/vendor/RoundedBoxGeometry.js');
 await cp('node_modules/three/LICENSE','dist/vendor/LICENSE-three');
-await cp('apps/world/index.html',out+'index.html');
+await cp('apps/asset-lab/world/index.html',out+'index.html');
 await cp('assets/scenes/lab-camera.js','dist/assets/scenes/lab-camera.js');
-await cp('packages/world/SOURCES.md',out+'sources.txt');
-await cp('packages/world/geo/release/audit.json',out+'audit.json');
-await cp('packages/world/geo/release/review.json',out+'review.json');
+await cp('places/sk/localities/zborov/survey.md',out+'sources.txt');
+await cp('places/sk/localities/zborov/geo/release/audit.json',out+'audit.json');
+await cp('places/sk/localities/zborov/geo/release/review.json',out+'review.json');
 process.chdir(root+'packages/world');
 try{
   for(const k of ['valley','ground','relief'])await writeFile(root+out+k+'.bin',elevation(k));
 }finally{process.chdir(root)}
-const job=await build({entryPoints:['apps/world/viewer.js'],bundle:true,format:'esm',minify:true,
+const job=await build({entryPoints:['apps/asset-lab/world/viewer.js'],bundle:true,format:'esm',minify:true,
   external:['three'],outfile:out+'viewer.js',metafile:true,target:'es2021'});
 for(const file of Object.keys(job.metafile.inputs)){
  if(/(^|\/)(data|private|dist|media|\.openai)\/|\.(webp|png|zip|jpg|lut|bin)$/i.test(file))
@@ -51,7 +51,7 @@ await build({entryPoints:['apps/asset-lab/review-world.js'],bundle:true,format:'
 await build({entryPoints:['apps/asset-lab/landmark-asset.js'],bundle:true,format:'esm',
   minify:true,external:['three'],outfile:'dist/landmark-asset.js',target:'es2021'});
 for (const file of ['ui.js','style.css','lab.css','mark.svg','study-nav.js','study-nav.css','study.js','study.css','study-menu.js','studies.js','study-scopes.js','locations.js','room-data.js']) await cp('apps/asset-lab/'+file,'dist/'+file);
-const geo=async file=>JSON.parse(await readFile('packages/world/geo/'+file+'.json','utf8'));
+const geo=async file=>JSON.parse(await readFile('places/sk/localities/zborov/geo/'+file+'.json','utf8'));
 const {lots}=await geo('source');
 const addresses={
   buildings:Object.fromEntries(Object.entries(lots).map(([id,[,street,number]])=>

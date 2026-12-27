@@ -2,14 +2,14 @@
 
 [Slovakia](../../README.md) · [Shared procedure](../../../../.agents/skills/world-building/SKILL.md) · [Research](../../../../research/README.md) · [Photos](../../../../evidence/collections/zborov/README.md) · [Street screening and village fit](../../../../evidence/surveys/zborov/README.md) · [Landmarks](../../landmarks.md) · [Survey comparison](../../../../.agents/skills/research-evidence/references/ground-surveys.md)
 
-Keep the village's established IDs and working files. Use [village history](../../../../research/village/README.md) for names, estate records and event dates. Check terrain provenance and the village transform in [SOURCES](../../../../packages/world/SOURCES.md) before measuring. The modern surface has already been resampled into the village frame.
+Keep the village's established IDs and working files. Use [village history](../../../../research/village/README.md) for names, estate records and event dates. Check terrain provenance and the village transform in [SOURCES](survey.md) before measuring. The modern surface has already been resampled into the village frame.
 
 | Target | Where decisions live | Boundary to check |
 | --- | --- | --- |
 | 1680 | [Historical reconstruction](../../../../packages/world/fabric.js) and [castle sources](../../../../research/castle/README.md) | Confirm the estate phase and landscape separately. Modern parcels have no automatic historical authority. |
 | Around 1910 | [St Sophia](landmarks/sophia/versions/1910/brief.md) and [Rákóczi manor](landmarks/rakoczi/versions/1910/brief.md) | Isolated studies. Do not populate a whole village from the estate. |
 | 1955 | [Map MP-073](../../../../research/maps/README.md), [manor chronology](../../../../research/landmarks/rakoczi-manor.md), [St Sophia](landmarks/sophia/versions/1955/brief.md) | Use the 1∶5,000 map for placement, check the flight year, and retain uncertainty about postwar ruins. |
-| 2026 | [Building and road audit](../../../../packages/world/geo/release/audit.json), [review](../../../../packages/world/geo/release/review.json), [Duklianska](../../../../scenes/locations/zborov/duklianska/2026/README.md), [St Sophia](landmarks/sophia/versions/2026/brief.md) | Separate survey measurements, panorama estimates, inferred house families and reviewed exceptions. |
+| 2026 | [Building and road audit](geo/release/audit.json), [review](geo/release/review.json), [Duklianska](../../../../scenes/locations/zborov/duklianska/2026/README.md), [St Sophia](landmarks/sophia/versions/2026/brief.md) | Separate survey measurements, panorama estimates, inferred house families and reviewed exceptions. |
 
 The visitor world offers 1680, 1955 and 2026. The [April 1684 inventory and proposed comparisons](../../../../research/methods/periods.md) give research targets. The [1910 and 1950 farmsteads](../../../../research/materials/study.md) and [1950 Life scenes](../../../../assets/activities/reviews/pilots.md) are illustrative. The [2000+ parish brief](landmarks/margaret/versions/2026/brief.md) selects features from several visits for the 2026 model key.
 

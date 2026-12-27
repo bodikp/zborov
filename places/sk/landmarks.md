@@ -24,6 +24,8 @@ The [first Lab scene](../../scenes/locations/kosice/cathedral-square/2026/README
 
 The [Kamenec footbridge](localities/zborov/landmarks/footbridge/README.md) has separate crossing records for [1955](localities/zborov/landmarks/footbridge/versions/1955/brief.md) and [2026](localities/zborov/landmarks/footbridge/versions/2026/brief.md). Its alignment comes from the two walking routes. Deck details remain provisional.
 
+[Makovica · Zborovský hrad](localities/zborov/landmarks/makovica/README.md) has three separate states for 1680, 1955 and 2026.
+
 ## Period coverage
 
 These placements and studies refer to Zborov. The columns identify model slots. St Margaret and St Anne use the modern slot for a **2000+** reconstruction. Their [baseline review](localities/zborov/landmarks/margaret/versions/2026/reviews/parish-judgment.md), [rounds 1–5](localities/zborov/landmarks/margaret/versions/2026/reviews/parish-iterations.md) and [rounds 6–15](localities/zborov/landmarks/margaret/versions/2026/reviews/parish-rounds-6-15.md) identify the observations used for each part and the independent verdicts.

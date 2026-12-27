@@ -6,8 +6,8 @@ import {finishFor} from '../assets/scenes/reveals.js';
 import {village,mountSurvey} from '../apps/asset-lab/g7-scene.js';
 import {elevation} from '../packages/world/terrain.mjs';
 import {estates} from '../packages/world/valley.js';
-import rings from '../packages/world/geo/buildings.json' with {type:'json'};
-import report from '../packages/world/geo/release/audit.json' with {type:'json'};
+import rings from '../places/sk/localities/zborov/geo/buildings.json' with {type:'json'};
+import report from '../places/sk/localities/zborov/geo/release/audit.json' with {type:'json'};
 const book=register(),{entries}=book;
 test('one block plus a disjoint village sample, explicit refusals and no assigned households',()=>{
  assert.deepEqual(book,register());

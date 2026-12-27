@@ -11,7 +11,8 @@ import {stations} from '../geo/samples.js'
 const load=p=>JSON.parse(fs.readFileSync(p,'utf8'))
 const sha=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex')
 const offline=process.argv.includes('--offline')
-const dir=offline?'geo/release/':'../dist/media/',a=load(dir+'audit.json'),base=load('geo/source.json')
+const source=offline?'../../places/sk/localities/zborov/geo/':'geo/'
+const dir=offline?source+'release/':'../dist/media/',a=load(dir+'audit.json'),base=load(source+'source.json')
 const modern=offline?(await import('../rooftops.js')).modern:load(dir+'valley-map.json').modern
 const rescan=load(dir+'review.json')
 assert.equal(rescan.audit,sha(dir+'audit.json'))
@@ -20,7 +21,7 @@ const temp=fs.mkdtempSync(path.join(os.tmpdir(),'atlas26-'))
 try{
  execFileSync(process.execPath,['geo/project.mjs',temp],{stdio:'inherit'})
  for(const [k,h] of Object.entries(a.files)){
-  const file=k==='emitted.json'?path.join(temp,k):'geo/'+k
+  const file=k==='emitted.json'?path.join(temp,k):source+k
   assert.equal(sha(file),h,'Outdated or altered geometry. Re-run the image checks for '+k)
  }
  const live=load(path.join(temp,'emitted.json'))
@@ -63,15 +64,15 @@ if(!offline){
 assert.deepEqual(a.sites,load('geo/cemetery.json'))
 assert.deepEqual([0,1,2].map(i=>a.sites.plots.filter(o=>o[5]===i).length),[682,173,28])
 }else{assert(!a.sites && !a.posts)}
-if(offline)a.previous=load('geo/previous.json')
-else assert.deepEqual(a.previous,load('geo/previous.json'))
+if(offline)a.previous=load(source+'previous.json')
+else assert.deepEqual(a.previous,load(source+'previous.json'))
 assert.equal(Object.keys(a.previous).length,1610)
 for(const [k,[old,p]] of Object.entries(a.previous)){
  assert(p.length>2)
  const b=a.buildings[k]
  if(old-b.v[2]>.150001)assert.equal(b.v[0],0,'Unflagged regression at '+k)
 }
-const floors=load('geo/evidence.json')
+const floors=load(source+'evidence.json')
 function verify(category,items,expected,cap){
  assert.equal(items.length,expected)
  let n=0,review=0,hits=0

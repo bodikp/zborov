@@ -1,0 +1,19 @@
+{
+  "sources": [
+    {
+      "id": "MK-P003",
+      "use": "support",
+      "limits": "Approach and plan. Modern terrain is a proxy."
+    },
+    {
+      "id": "MP-098",
+      "use": "support",
+      "limits": "Approach and plan. Modern terrain is a proxy."
+    },
+    {
+      "id": "MK-041",
+      "use": "support",
+      "limits": "Approach and plan. Modern terrain is a proxy."
+    }
+  ]
+}

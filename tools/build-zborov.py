@@ -2,7 +2,7 @@
 import base64, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
-app=root/'apps/zborov'
+app=root/'apps/visitor'
 os.chdir(root)
 subprocess.run(['node','tools/check-public.mjs'],check=True)
 out=root/'exports/site-zborov'
@@ -22,14 +22,17 @@ with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
     shutil.copytree(root/'packages/world',src)
     shutil.copytree(root/'packages/renderer',stage/'packages/renderer')
     shutil.copytree(root/'assets',stage/'assets')
-    # Stage only the walking stations, never the complete authoring records.
-    for era in ('1955','2026'):
-        key=Path('scenes/locations/zborov/river-walk')/era/'scene.json'
-        points=json.loads((root/key).read_text())['views'][0]['path']
-        if not all(len(pair)==2 and all(type(n) in (int,float) for n in pair) for pair in points):
-            raise ValueError(key)
+    geography=Path('places/sk/localities/zborov')
+    for part in ['geo','terrain']:
+        shutil.copytree(root/geography/part,stage/geography/part)
+    # Zborov's renderer has a castle layer and two settlement networks.
+    # Resolve the place first so a second town's era can never bleed into it.
+    plan=json.loads(subprocess.check_output(['node','tools/visitor-plan.mjs','sk.zborov']))
+    for walk in plan['walks']:
+        key=Path('scenes/locations/zborov/river-walk')/str(walk['year'])/'scene.json'
         (stage/key).parent.mkdir(parents=True,exist_ok=True)
-        (stage/key).write_text(json.dumps({'views':[{'path':points}]}))
+        (stage/key).write_text(json.dumps({'views':[{'path':walk.pop('path')}]}))
+    (src/'visit-plan.json').write_text(json.dumps(plan))
     os.chdir(src)
     for name in ['app.js','input.js','history.js','ui.html']:copy(app/name,src/name)
     shutil.copytree(app/'language',src/'language')
@@ -61,6 +64,7 @@ with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
             assets[k]='data:application/octet-stream;base64,'+base64.b64encode((data/'data'/k).read_bytes()).decode()
         for k in ['route','plates','approaches','street','sarisViews','district','faces','geo/cemetery']:
             copy(data/(k+'.json'),src/(k+'.json'))
+            if k=='district':copy(data/'district.json',stage/geography/'geo/district.json')
         for k in ['streetUI','streetAtlas','villageStops']:copy(app/(k+'.js'),src/(k+'.js'))
         copy(app/'furniture.js',src/'geo/gardens.js')
         Path('cameraData.js').write_text("import fortPhotos from './route.json';import villagePhotos from './plates.json';export {fortPhotos,villagePhotos}")
@@ -71,7 +75,7 @@ with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
         for k in TEXTURES:assets[k]=None
         Path('faces.json').write_text('[]')
         Path('language/credits.json').write_text('{}')
-        copy(root/'packages/world/SOURCES.md',src/'LICENSE-sources')
+        copy(root/'places/sk/localities/zborov/survey.md',src/'LICENSE-sources')
         copy(root/'node_modules/three/LICENSE',src/'LICENSE-three')
         with open('villageStops.js','a') as f:f.write('\nexport const atlasStart=Infinity,memorialStart=Infinity;')
         copy(app/'no-media.js',src/'streetUI.js')

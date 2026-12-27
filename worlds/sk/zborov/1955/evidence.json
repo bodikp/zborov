@@ -4,6 +4,16 @@
       "id": "MP-073",
       "use": "support",
       "limits": "Earlier street alignment only. Verify individual structures separately."
+    },
+    {
+      "id": "MP-098",
+      "use": "context",
+      "limits": "Terrain and castle placement. See the separate dated scene selections."
+    },
+    {
+      "id": "MK-P003",
+      "use": "context",
+      "limits": "Terrain and castle placement. See the separate dated scene selections."
     }
   ]
 }

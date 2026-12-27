@@ -7,7 +7,7 @@ description: Use for an end-to-end visitor world for a place and era, a walkable
 
 [World building](../world-building/SKILL.md) · [Shared work and releases](../world-building/SKILL.md#resume-or-share-work) · [Site layout](../world-building/references/site-layout.md#main-visitor-site)
 
-Deliver [a world record](../world-building/references/deliverables.md) under `worlds/sk/<place>/<era>/` and the working visitor experience it describes. Choose a concrete use such as a return walk from the manor past St Sophia to Kamenec. Keep simple surroundings and a few close studies if they meet the [brief](../world-building/SKILL.md#quality-goals). See [current visits](../../../docs/worlds.md). Avoid promising an entire settlement based on one block.
+Deliver [a world record](../world-building/references/deliverables.md) under `worlds/sk/<place>/<era>/` and the working visitor experience it describes. Choose a concrete use such as a return walk from the manor past St Sophia to Kamenec. Keep simple surroundings and a few close studies if they meet the [brief](../world-building/SKILL.md#quality-goals). See [current visits](../../../worlds/README.md). Avoid promising an entire settlement based on one block.
 
 ## Place and time
 
@@ -17,7 +17,7 @@ A world chooses the compatible asset version for its era. Keep acquisition dates
 
 ## Integration and acceptance
 
-Keep scene definitions shared with the [Lab](../compose-scene/SKILL.md). In Zborov, [valley assembly](../../../packages/world/valley.js) selects dated placements, the [district builder](../../../packages/world/geo/district.js) handles general modern stock and [the visitor app](../../../apps/zborov) owns its interface. Keep application dependencies out of the shared renderer. Preserve stable URLs, numeric presets, accessible controls and bilingual visitor text. See [module boundaries and visit checks](references/integration.md).
+Keep scene definitions shared with the [Lab](../compose-scene/SKILL.md). In Zborov, [valley assembly](../../../packages/world/valley.js) selects dated placements, the [district builder](../../../packages/world/geo/district.js) handles general modern stock and [the visitor app](../../../apps/visitor) owns its interface. Keep application dependencies out of the shared renderer. Preserve stable URLs, numeric presets, accessible controls and bilingual visitor text. See [module boundaries and visit checks](references/integration.md).
 
 Inspect the promised use in the intended engine. Walk both directions without jumping between cameras. Check footing, barriers, access, loading, contact, destination cues, resets and period changes where offered. Test adjoining blocks, returns, ordinary views and representative device performance. The [furnished entrance example](references/entrance.md) illustrates one bounded study. Its numerical targets only apply where adopted in a brief.
 

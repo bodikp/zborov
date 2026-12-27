@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createCanvas} from '@napi-rs/canvas';
 import {readFileSync} from 'node:fs';
-import {plan,survey,hitTest} from '../apps/world/map.js';
+import {plan,survey,hitTest} from '../apps/asset-lab/world/map.js';
 import {build} from 'esbuild';
 import {resolve,dirname} from 'node:path';
 import {passage} from '../packages/world/villageWalk.js';
@@ -23,16 +23,16 @@ for(const year of [1955,2026])test(year+' walk connects the manor, St Sophia and
 
 test('Lab links to the plan and the import map covers the entire viewer bundle',async()=>{
  const page=readFileSync('apps/asset-lab/index.html','utf8');
- const view=readFileSync('apps/world/index.html','utf8');
+ const view=readFileSync('apps/asset-lab/world/index.html','utf8');
  assert(page.includes('href="./world/index.html"'));
  assert(view.includes('href="../index.html"'));
  const imports=JSON.parse(view.match(/<script type="importmap">(.+?)<\/script>/)[1]).imports;
- const result=await build({entryPoints:['apps/world/viewer.js'],bundle:true,format:'esm',external:['three'],write:false,metafile:true});
+ const result=await build({entryPoints:['apps/asset-lab/world/viewer.js'],bundle:true,format:'esm',external:['three'],write:false,metafile:true});
  for(const mod of Object.values(result.metafile.outputs)[0].imports)
    assert(imports[mod.path] && resolve(dirname('dist/world/index.html'),imports[mod.path]).startsWith(resolve('dist/vendor')+'/'));
 });
 test('plan, detail and evidence modes paint the measured village geometry',()=>{
- const a=JSON.parse(readFileSync('packages/world/geo/release/audit.json'));
+ const a=JSON.parse(readFileSync('places/sk/localities/zborov/geo/release/audit.json'));
  const canvas=createCanvas(720,540),status={};
  globalThis.innerWidth=720;globalThis.innerHeight=540;globalThis.devicePixelRatio=1;
  const map=plan(canvas,a,status);
@@ -49,7 +49,7 @@ test('plan, detail and evidence modes paint the measured village geometry',()=>{
 });
 
 test('review colours count the actual records and every section has a unique route',()=>{
- const data=JSON.parse(readFileSync('packages/world/geo/release/audit.json'));
+ const data=JSON.parse(readFileSync('places/sk/localities/zborov/geo/release/audit.json'));
  const {features,counts}=survey(data);
  assert.deepEqual(counts,[383,679,913]);
  assert.equal(features.length,1975);
@@ -59,7 +59,7 @@ test('review colours count the actual records and every section has a unique rou
 });
 
 test('the survey picks buildings, bridges over roads, and road sections but leaves empty ground alone',()=>{
- const data=JSON.parse(readFileSync('packages/world/geo/release/audit.json'));
+ const data=JSON.parse(readFileSync('places/sk/localities/zborov/geo/release/audit.json'));
  const {features}=survey(data);
  assert.equal(hitTest(features,1,1,0).id,'50952090');
  assert.equal(hitTest(features,27,162,0).id,'50952056');
@@ -73,7 +73,7 @@ test('the survey picks buildings, bridges over roads, and road sections but leav
 test('Review, redraw and restoration preserve the north-up pan and zoom',()=>{
  const canvas=createCanvas(600,500);
  globalThis.innerWidth=600;globalThis.innerHeight=500;globalThis.devicePixelRatio=1;
- const map=plan(canvas,JSON.parse(readFileSync('packages/world/geo/release/audit.json')),{});
+ const map=plan(canvas,JSON.parse(readFileSync('places/sk/localities/zborov/geo/release/audit.json')),{});
  map.focus(25,30,150,false);
  map.zoom(1.7,50,-60);
  const extent=map.extent();

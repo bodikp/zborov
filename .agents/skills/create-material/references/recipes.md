@@ -79,7 +79,7 @@ Street, Gate or Bank, and Reverse in Environment frame the same geometry for rep
 
 Kamenec uses a 512 × 320 reflected camera with clipping below one nominal water plane. It updates with changes in the view, weather, contact shading and density. It does not redraw for wind alone. The river grade and ripple normals approximate an uneven surface. Software rendering keeps the inexpensive static river shader and lighter planting, without the volume. The sky texture is an upper-hemisphere crop of the CC0 [Kloofendal partly cloudy sky from Poly Haven](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky), also used in the village.
 
-Run `node tools/street-samples.mjs` for a read-only coverage report or pass an output path to emit 42 poses in the studio renderer's coordinate system. Each street uses the longest named section. Samples at 28% and 72% snap to the closest compatible fitted carriageway and face opposite directions at 1.72 m and 4.15 m. These are current-model comparisons, not a record of actual sidewalk or fence locations. Source geometry and attribution are in [world sources](../../../../packages/world/SOURCES.md).
+Run `node tools/street-samples.mjs` for a read-only coverage report or pass an output path to emit 42 poses in the studio renderer's coordinate system. Each street uses the longest named section. Samples at 28% and 72% snap to the closest compatible fitted carriageway and face opposite directions at 1.72 m and 4.15 m. These are current-model comparisons, not a record of actual sidewalk or fence locations. Source geometry and attribution are in [world sources](../../../../places/sk/localities/zborov/survey.md).
 
 ## Relevant checks
 

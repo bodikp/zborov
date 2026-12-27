@@ -6,5 +6,5 @@ test('public model contains only reviewed code, geometric data and numeric terra
  for(const example of ['.env','media/image.jpg','private/records.json','geo/cemetery.json','studio/embeds.json'])
    assert.throws(()=>checkEntry('packages/world/'+example,'{}'));
  assert.throws(()=>checkEntry('packages/renderer/shot.js','example'+'@example.org'));
- assert.throws(()=>checkEntry('packages/world/geo/source.json','{}'));
+ assert.throws(()=>checkEntry('places/sk/localities/zborov/geo/source.json','{}'));
 });

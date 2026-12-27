@@ -1,0 +1,20 @@
+{
+  "sources": [
+    {
+      "id": "MP-098",
+      "use": "support"
+    },
+    {
+      "id": "MP-164",
+      "use": "support"
+    },
+    {
+      "id": "OSM-277881848",
+      "use": "support"
+    },
+    {
+      "id": "ZB-STREET-SURVEY",
+      "use": "support"
+    }
+  ]
+}

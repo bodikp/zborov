@@ -1,0 +1,56 @@
+{
+  "id": "sk.zborov.village",
+  "place": "zborov",
+  "version": "2026",
+  "entry": "packages/world/valley.js#settlement",
+  "frame": {
+    "units": "m",
+    "crs": "EPSG:8353",
+    "axes": "u = E + 255840, v = −1167770 − N",
+    "datum": "places/sk/localities/zborov/survey.md",
+    "transform": "packages/world/atlas.js#at"
+  },
+  "extent": "Village centre, main crossing, surrounding streets and valley sightlines",
+  "instances": [
+    {
+      "id": "regional",
+      "asset": "regional",
+      "version": "2026",
+      "transform": "packages/world/valley.js#estates by year and feature ID, with wayside anchors in assets/architecture/wayside.js"
+    },
+    {
+      "id": "crossings",
+      "asset": "crossings",
+      "version": "base",
+      "transform": "packages/world/valley.js#estates by year and feature ID, with wayside anchors in assets/architecture/wayside.js"
+    },
+    {
+      "id": "trees",
+      "asset": "trees",
+      "version": "base",
+      "transform": "packages/world/valley.js#estates by year and feature ID, with wayside anchors in assets/architecture/wayside.js"
+    },
+    {
+      "id": "belfry",
+      "asset": "sk.zborov.belfry",
+      "version": "2026",
+      "transform": "packages/world/valley.js#estates by year and feature ID, with wayside anchors in assets/architecture/wayside.js"
+    },
+    {
+      "id": "nepomuk",
+      "asset": "sk.zborov.nepomuk",
+      "version": "2026",
+      "transform": "packages/world/valley.js#estates by year and feature ID, with wayside anchors in assets/architecture/wayside.js"
+    }
+  ],
+  "environment": {
+    "light": "Study defaults from the viewer",
+    "ground": "packages/world/valley.js#settlement"
+  },
+  "views": [
+    {
+      "id": "study",
+      "definition": "packages/world/waypoints.js#villageOrigins[3,4,7,8]"
+    }
+  ]
+}

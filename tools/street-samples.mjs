@@ -2,8 +2,8 @@
 // on the fitted carriageway by proximity, nominal width and tangent agreement.
 import {writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
-import district from '../packages/world/district.json' with {type:'json'};
-import roads from '../packages/world/geo/roads.json' with {type:'json'};
+import district from '../places/sk/localities/zborov/geo/district.json' with {type:'json'};
+import roads from '../places/sk/localities/zborov/geo/roads.json' with {type:'json'};
 
 function arc(points,widths,w){
   let length=0;

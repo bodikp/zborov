@@ -4,7 +4,9 @@
 
 **[World building](.agents/skills/world-building/SKILL.md)** · [Add a town](.agents/skills/world-building/SKILL.md#add-a-town) · [Add an era](.agents/skills/world-building/SKILL.md#add-an-era)
 
-[Site layout](.agents/skills/world-building/references/site-layout.md) · [Files and scope](.agents/skills/world-building/references/deliverables.md) · [Slovakia](places/sk/README.md) · [Current visits](docs/worlds.md) · [Visual review](.agents/skills/review-reconstruction/SKILL.md) · [Build and publish](.agents/skills/publish-world/SKILL.md)
+[Site layout](.agents/skills/world-building/references/site-layout.md) · [Files and scope](.agents/skills/world-building/references/deliverables.md) · [Slovakia](places/sk/README.md) · [Current visits](worlds/README.md) · [Visual review](.agents/skills/review-reconstruction/SKILL.md) · [Build and publish](.agents/skills/publish-world/SKILL.md)
+
+[Evidence collections](evidence/README.md) · [Places](places/sk/README.md) · [Shared assets](assets/README.md) · [Lab scenes](scenes/README.md) · [Visitor worlds](worlds/README.md)
 
 [Zborov evidence](places/sk/localities/zborov/periods.md) · [Košice Old Town](evidence/collections/kosice/README.md) · [Build both sites and review the module boundaries](.agents/skills/assemble-world/references/integration.md)
 
@@ -33,7 +35,7 @@ Use [Zborov production](https://zborov-lab.bodikp.chatgpt.site/production.html#s
 
 The [Zborov world](packages/world) and [Asset Lab](apps/asset-lab) share the [renderer](packages/renderer). [Local build and controls](.agents/skills/publish-world/references/checks.md#run-the-lab) · [Device comparisons](.agents/skills/publish-world/references/benchmark.md). Open **Map** for the 2026 plan. In **Scenes**, choose the 1955 village reconstruction or Makovica Castle in 1680 or 2026. The 1910 and 1950 farmsteads are illustrative compositions. **Open Zborov** goes to the separate visitor site.
 
-[Rendering guide, verification and next steps](.agents/skills/compose-scene/references/rendering.md) · [Geometry and terrain sources](packages/world/SOURCES.md)
+[Rendering guide, verification and next steps](.agents/skills/compose-scene/references/rendering.md) · [Geometry and terrain sources](places/sk/localities/zborov/survey.md)
 
 **Review** shows edge agreement between surveyed 2026 features and the 2025 aerial imagery. The legend is calculated from the audit. An edge score applies only to a footprint or road section. It cannot establish building use, historical appearance or accuracy of a camera fit. Select a feature to see its source ID and available links. The same road way can appear as several sections. Suffixes such as `-2` distinguish these in the Lab.
 

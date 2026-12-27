@@ -3,10 +3,10 @@ import * as T from 'three'
 import {at,grid} from '../atlas.js'
 import {H} from '../land.js'
 import {frontage,dress} from '../frontage.js'
-import data from './buildings.json' with {type:'json'}
-import boxes from './boxes.json' with {type:'json'}
-import roads from './roads.json' with {type:'json'}
-import spans from './bridges.json' with {type:'json'}
+import data from '../../../places/sk/localities/zborov/geo/buildings.json' with {type:'json'}
+import boxes from '../../../places/sk/localities/zborov/geo/boxes.json' with {type:'json'}
+import roads from '../../../places/sk/localities/zborov/geo/roads.json' with {type:'json'}
+import spans from '../../../places/sk/localities/zborov/geo/bridges.json' with {type:'json'}
 export {data,spans}
 const {hypot,cos,sin,min,max,abs}=Math
 export function solved(layout){

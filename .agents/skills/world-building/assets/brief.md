@@ -1,8 +1,8 @@
 ---
-id: sk.zborov.st-margaret
+id: sk.zborov.margaret
 version: modern
 era: "2000+"
-scope: sk.zborov.st-margaret
+scope: sk.zborov.margaret
 viewing: close
 target:
   accuracy: 3

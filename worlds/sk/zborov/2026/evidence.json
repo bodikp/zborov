@@ -14,6 +14,16 @@
       "id": "MP-167",
       "use": "support",
       "limits": "Modern footprint and surface context. No registration of an entire walk."
+    },
+    {
+      "id": "MP-098",
+      "use": "context",
+      "limits": "Terrain and castle placement. See the separate dated scene selections."
+    },
+    {
+      "id": "MK-P003",
+      "use": "context",
+      "limits": "Terrain and castle placement. See the separate dated scene selections."
     }
   ]
 }

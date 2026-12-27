@@ -3,7 +3,7 @@
     {
       "id": "OSM-277881848",
       "use": "support",
-      "locator": "packages/world/geo/release/audit.json#bridges",
+      "locator": "places/sk/localities/zborov/geo/release/audit.json#bridges",
       "limits": "Partial survey of the deck. No matching photograph."
     }
   ]

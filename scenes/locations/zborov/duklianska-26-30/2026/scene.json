@@ -7,7 +7,7 @@
     "units": "m",
     "crs": "EPSG:8353",
     "axes": "u = E + 255840, v = −1167770 − N",
-    "datum": "packages/world/SOURCES.md",
+    "datum": "places/sk/localities/zborov/survey.md",
     "transform": "packages/world/atlas.js#at"
   },
   "extent": "Street stations 183–303 m",
@@ -20,7 +20,7 @@
     },
     {
       "id": "residential",
-      "asset": "residential",
+      "asset": "residential-plot",
       "version": "2026",
       "transform": "packages/world/duklianska.js#houses and tools/g8-street.mjs#street"
     },

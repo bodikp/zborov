@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import {mkdirSync,writeFileSync,openSync,closeSync,writeSync} from 'node:fs';
 import {createCanvas} from '@napi-rs/canvas';
-import {createScene,presets} from '../apps/world/scene.js';
+import {createScene,presets} from '../apps/asset-lab/world/scene.js';
 import {lookup} from '../assets/scenes/landmarks.js';
 import {elevation} from '../packages/world/terrain.mjs';
 import {meshStreams,bytes} from '../packages/renderer/mesh.mjs';
@@ -70,4 +70,3 @@ const {data,width,height}=world.field?.tex.image??{};
 if(data)writeFileSync(out+'/road.bin',Buffer.from(data.filter((_,i)=>!(i%4))));
 writeFileSync(out+'/world.json',JSON.stringify({id,view,groups,width,height,study,detail}));
 console.log('Exported',study?id:presets[id][0],groups.length,'meshes',groups.reduce((a,g)=>a+g.instances*g.indices/3,0),'triangles');
-

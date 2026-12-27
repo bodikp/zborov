@@ -53,14 +53,14 @@ The [English](../../../../../../research/README.md) and [Slovak](../../../../../
 
 | Source | Register date | Camera | Observation or lead |
 | --- | --- | --- | --- |
-| [OSM-51103425](https://www.openstreetmap.org/way/51103425) | — | — | Eight-sided footprint in the [world data](../../../../../../packages/world/geo/source.json), approximately 6.65 by 6.62 m across the bounding box. |
+| [OSM-51103425](https://www.openstreetmap.org/way/51103425) | — | — | Eight-sided footprint in the [world data](../../geo/source.json), approximately 6.65 by 6.62 m across the bounding box. |
 | [OSM-51103422](https://www.openstreetmap.org/way/51103422) | — | — | Neighbouring parish church. Confirms the two buildings have separate outlines. |
 | [SV-049](https://www.google.com/maps/@?api=1&map_action=pano&pano=k9zOaHP10aws_cJw-aRkzg&viewpoint=49.3713168%2C21.3080626&heading=83&pitch=14&fov=95) | Aug 2024 | — | SNP 20, heading 83°. First panorama to inspect for street colour and fence clearance. |
 | [SV-048](https://www.google.com/maps/@?api=1&map_action=pano&pano=O16ZZCeHofY2yhLf7RA12Q&viewpoint=49.3708713%2C21.3082157&heading=82&pitch=4&fov=88) | Aug 2024 | — | SNP 18. Check the approach for an unobstructed side opening. |
 | [SV-050](https://www.google.com/maps/@?api=1&map_action=pano&pano=J6McjszL5biMp-PDaw1evg&viewpoint=49.3718393%2C21.3078823&heading=83&pitch=4&fov=88) | Aug 2024 | — | SNP 22. Inspect separation from the tower on the other approach. |
 | [SV-053](https://www.google.com/maps/@?api=1&map_action=pano&pano=kheUt_zTek3b87DUL6xj_g&viewpoint=49.3715807%2C21.3079655&heading=263&pitch=4&fov=88) | Aug 2024 | — | SNP 41. Rotate east from the registered westward heading to check visibility. |
 | [SV-054](https://www.google.com/maps/@?api=1&map_action=pano&pano=eiK5a8P2_uFvBvtomGEG9g&viewpoint=49.3709614%2C21.3081847&heading=262&pitch=4&fov=88) | Aug 2024 | — | SNP 43. Second westward start, turn towards the churchyard. |
-| [MP-164](https://www.gku.sk/gku/produkty-sluzby/na-stiahnutie/zbgis.html#ortofoto) | — | — | National orthophoto catalogue. The [derived roof record](../../../../../../packages/world/roof25.json) for 51103425 is classified silver, RGB 157, 194, 194. See [imagery provenance](../../../../../../packages/world/SOURCES.md). |
+| [MP-164](https://www.gku.sk/gku/produkty-sluzby/na-stiahnutie/zbgis.html#ortofoto) | — | — | National orthophoto catalogue. The [derived roof record](../../geo/roof25.json) for 51103425 is classified silver, RGB 157, 194, 194. See [imagery provenance](../../survey.md). |
 | [MP-165](https://www.gku.sk/files/gku/produkty-sluzby/zbgis/technicka_sprava_ortofotomozaika_sr_2023-2025.pdf) | 2023–25 | — | Orthophoto technical report for the 2023–25 cycle. |
 | [MP-166](https://www.gku.sk/files/gku/produkty-sluzby/na-stiahnutie/klad_ml_ortofoto_shp.zip) | — | — | Sheet index for locating the parish parcel. |
 | [MP-167](https://opendata.skgeodesy.sk/static/Ortofotomozaika_SR/3_cyklus_2023-2025/Ortofoto_2025_vychod_rgb_2.zip) | 2025 | — | Eastern Slovakia RGB archive. Checked BARDEJOV_2-3 at 15 cm for [roof edges](../margaret/versions/2026/reviews/parish-survey.md). Flight day unknown. |

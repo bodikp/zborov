@@ -35,7 +35,7 @@ Choose 0 for the village, 1 for the square, 2 for Hlavná bridge, 3 for the cast
 
 | Part | Implementation | Verification |
 | --- | --- | --- |
-| World and asset recipes | [Model](../../../../packages/world), [Lab assets](../../../../assets), [scene assembly](../../../../apps/world/scene.js) | Regenerate roads, bridge decks, roofs and collision solids from source. The square uses an oak from the Lab. |
+| World and asset recipes | [Model](../../../../packages/world), [Lab assets](../../../../assets), [scene assembly](../../../../apps/asset-lab/world/scene.js) | Regenerate roads, bridge decks, roofs and collision solids from source. The square uses an oak from the Lab. |
 | Cameras and display | [shot.js](../../../../packages/renderer/shot.js) | Positions in metres, Y up, vertical field of view and roll in degrees, vertical shift as a fraction of frame height. Orthographic plans use horizontal span and yaw in radians. |
 | Mesh exchange | [mesh.mjs](../../../../packages/renderer/mesh.mjs) | Indexed triangles carry normals and UVs. The studio also uses face-aligned quads for its lighting atlas. Both use typed array views and check attribute lengths. |
 | Blender adapter | [cycles_common.py](../../../../packages/renderer/cycles_common.py) | Convert (x,y,z) to (x,−z,y) once. Both jobs share camera setup, index validation, Principled BSDF inputs and AgX. |
@@ -54,7 +54,7 @@ The release covers the mapped study window. Its 1,714 regular buildings and four
 
 The evidence comes from the 2025 orthophoto. A hit means a sufficiently strong image edge fell within approximately 60 cm along a sampled normal. A strong grade requires at least 65% hits. Partial starts at 40%. Building joins, clearances, large footprint differences and regressions can override the score. A second set of 188,329 interleaved samples checks sensitivity to sample placement on the same image. It cannot establish a 2026 construction date, verify a hidden edge or locate a wall under a roof.
 
-`npm run check:world` recreates the visible geometry and validates its digest, individual feature scores, sample masks, road coverage, collision and traversability. Offline checks protect the last measured baseline. A change to measured geometry requires a new survey run in the studio. Keep the image sources there. Review the per-feature changes before updating checksums or evidence floors. See [source and database terms](../../../../packages/world/SOURCES.md).
+`npm run check:world` recreates the visible geometry and validates its digest, individual feature scores, sample masks, road coverage, collision and traversability. Offline checks protect the last measured baseline. A change to measured geometry requires a new survey run in the studio. Keep the image sources there. Review the per-feature changes before updating checksums or evidence floors. See [source and database terms](../../../../places/sk/localities/zborov/survey.md).
 
 ## Keeping data separate
 

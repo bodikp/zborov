@@ -1,4 +1,5 @@
 // Bundled from the visitor engine's staging tree, with repository data only.
+import visitPlan from './visit-plan.json' with {type:'json'};
 import {getViews,aimStreet,benchmark,compareWalk,editionName} from './streetTour.js';
 import {walkPose,reviewPose,panorama,nearest,extent,pilot,entrancePose} from './streetRoute.js';
 import {at} from './atlas.js';
@@ -155,10 +156,9 @@ function mount(v){
   activeSite=v.site;activeOptions=overrides;
 }
 
-const regional=[2026,1955].map(year=>({id:'regional-'+year,title:'Regional houses',label:'Regional houses',year,kind:'regional'}));
+const regional=visitPlan.eras.filter(e=>e.village).reverse().map(({year})=>({id:'regional-'+year,title:'Regional houses',label:'Regional houses',year,kind:'regional'}));
 const monuments=wayside.map(p=>({...p,label:p.name,title:p.sk,kind:'wayside'}));
-const walks=[1955,2026].map(year=>({id:'river-walk-'+year,kind:'walk',source:'manor',
-  title:'Manor to footbridge / Od kaštieľa k lávke',label:'Manor to footbridge',year}));
+const walks=visitPlan.walks.map(walk=>({...walk,kind:'walk'}));
 const scenes=[...landmarks,...walks,...studies,residential,...regional,...monuments,{id:'duklianska',title:'Duklianska',label:'Duklianska · Whole street',year:2026}];
 const cameras={duklianska:3,manor:0,sophia:1,footbridge:2,village:3,'village-1955':3,
   bridge:4,margaret:5,chapel:6,valley:7,homestead:3};

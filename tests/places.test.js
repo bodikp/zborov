@@ -213,3 +213,22 @@ test('public Lab copy keeps runtime files and excludes nested sources, research 
   for (const path of internal) assert(!existsSync(join(dest,'assets',path)),path);
   assert(!existsSync(join(dest,'scratch.jpg')));
 });
+
+test('a new place can publish a versioned scene without duplicating the URL in its listing', t=>{
+  const {base,put}=fixture(t);
+  const name={en:'Example',sk:'Príklad'};
+  const listing='places/sk/localities/example/lab.json';
+  put(listing,{name});
+  const href='square.html#test';
+  const title={en:'Test square',sk:'Skúšobné námestie'};
+  put('scenes/locations/example/square/1955/scene.json',{
+    id:'sk.example.square',version:'1955',place:'example',lab:{title,href},notes:'unpublished',
+  });
+  const places=placeInventories(readImages(),base);
+  assert.equal(localStudies(places).length,1);
+  assert.equal(localStudies(places)[0].scope.id,'sk.example');
+  const html=placePages(places)['places.html'];
+  assert(html.includes(href)&&html.includes(title.sk)&&!html.includes('unpublished'));
+  put(listing,{name,studies:[{title,href,era:'1955'}]});
+  assert.throws(()=>placeInventories(readImages(),base),/Duplicate Lab study/);
+});

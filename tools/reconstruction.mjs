@@ -33,9 +33,9 @@ export function resolveWorld(key,base=repo) {
     if(!state)throw Error(key+' missing '+id+'@'+version);
     return state.record;
   };
-  return {...world, scenes:world.scenes.map(({id,version})=>{
+  return {...world, scenes:world.scenes.map(({id,version,transform})=>{
     const scene=requireState(scenes,id,version);
-    return {...scene,instances:scene.instances.map(i=>({...i,model:requireState(assets,i.asset,i.version)}))};
+    return {...scene,transform,instances:scene.instances.map(i=>({...i,model:requireState(assets,i.asset,i.version)}))};
   })};
 }
 

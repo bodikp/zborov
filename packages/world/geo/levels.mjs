@@ -2,7 +2,7 @@
 globalThis.baseSurvey=true;await import('../setup.mjs')
 import {H} from '../land.js'
 import {at} from '../atlas.js'
-import spans from './bridges.json' with {type:'json'}
+import spans from '../../../places/sk/localities/zborov/geo/bridges.json' with {type:'json'}
 import fs from 'node:fs'
 let levels=spans.map(([x,z,u,v,w,id])=>{
  const L=Math.hypot(x-u,z-v),dx=(u-x)/L,dz=(v-z)/L
@@ -12,4 +12,4 @@ let levels=spans.map(([x,z,u,v,w,id])=>{
  const y=Math.max(profile[0],profile[1]-rise*L)
  return [id,+y.toFixed(3),+rise.toFixed(6),+h(L*.5,0).toFixed(2)]
 })
-fs.writeFileSync(new URL('./levels.json',import.meta.url),JSON.stringify(levels))
+fs.writeFileSync(new URL('../../../places/sk/localities/zborov/geo/levels.json',import.meta.url),JSON.stringify(levels))

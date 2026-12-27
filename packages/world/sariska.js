@@ -1,5 +1,5 @@
 // Plan in the common survey frame. Number 249 is the building number, 9 the street number.
-import data from './saris.json' with {type:'json'}
+import data from '../../places/sk/localities/zborov/geo/saris.json' with {type:'json'}
 const {PI,cos,sin,hypot,ceil,min,max}=Math
 const chalk=0xf0eade,bronze=0x49382f,iron=0x342e29
 const walls={c:0xe7decb,o:0xe7bd87,p:0xe4bca8,w:0xf2edde,t:0xcec4b6}

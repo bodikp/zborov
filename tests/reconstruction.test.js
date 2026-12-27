@@ -6,6 +6,7 @@ import {records,resolveWorld,entryFile} from '../tools/reconstruction.mjs';
 import {walkLine,passage} from '../packages/world/villageWalk.js';
 import {villageOrigins} from '../packages/world/waypoints.js';
 import {placeInventories,placePages,localStudies} from '../tools/build-places.mjs';
+import {visitorPlan} from '../tools/visitor-plan.mjs';
 import {readSources} from '../research/find.mjs';
 import {readImages} from '../tools/build-images.mjs';
 
@@ -31,13 +32,18 @@ test('each visit resolves the correct assets, stops and Lab view for the Kamenec
 
 test('version records lead to the implementation and its own selection and judgment',()=>{
   const assets=records('asset');
+  const kinds=new Map();
+  for(const {record:{id,kind}} of assets.values()){
+    if(kinds.has(id))assert.equal(kinds.get(id),kind,id+' refers to two kinds');
+    kinds.set(id,kind);
+  }
   const sources=new Set(readSources().map(({en})=>en.id));
   for(const type of ['asset','scene','world'])for(const state of records(type).values()){
     for(const file of ['brief.md','review.md','evidence.json'])assert(existsSync(join(state.folder,file)),join(state.folder,file));
     const evidence=JSON.parse(readFileSync(join(state.folder,'evidence.json')));
     assert(evidence.sources.length||evidence.gap,state.record.id);
     for(const source of evidence.sources)assert(sources.has(source.id),state.record.id+' '+source.id);
-    if(type==='scene'&&state.record.entry)assert(existsSync(new URL('../'+state.record.entry.split('#')[0],import.meta.url)),state.record.id);
+    if(type==='scene')assert(existsSync(new URL('../'+state.record.entry.split('#')[0],import.meta.url)),state.record.id);
     if(type==='asset')entryFile(state);
     for(const {id,version} of state.record.dependencies??[])assert(assets.has(id+'@'+version),id);
     for(const {asset,version} of state.record.instances??[])assert(assets.has(asset+'@'+version),asset);
@@ -52,4 +58,22 @@ test('search joins image metadata to citations without splitting IDs or declarin
   assert.match(index.get('KE-WM-43591043').file,/collections\/kosice\/images/);
   assert.match(index.get('BJ-FM-191734').inventory,/collections\/bardejov-district\/images/);
   assert.equal(index.get('ZB-STREET-SURVEY').type,'survey');
+});
+
+test('visitor controls and route stations stay in their own place and era',()=>{
+  const {eras,start,fallback,walks}=visitorPlan('sk.zborov');
+  assert.deepEqual(eras.map(e=>e.year),[1680,1955,2026]);
+  assert.deepEqual(start,{year:2026,place:'village-3'});
+  assert.equal(fallback,1680);
+  assert.deepEqual(walks.map(w=>w.year),[1955,2026]);
+  for(const w of walks)assert.deepEqual(w.path,walkLine(w.year));
+  assert.throws(()=>visitorPlan('sk.kosice'),/No visitor world/);
+  for(const {year} of eras){
+    const world=resolveWorld('sk.zborov@'+year);
+    const castle=world.scenes.find(s=>s.id==='sk.zborov.castle');
+    assert.equal(castle.instances[0].model.version,String(year));
+    assert.equal(world.scenes.some(s=>s.id==='sk.zborov.parish'),year!==1680);
+    assert.equal(world.scenes.some(s=>s.id==='sk.zborov.duklianska'),year===2026);
+    assert(world.scenes.every(s=>s.transform));
+  }
 });

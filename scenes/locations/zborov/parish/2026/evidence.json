@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {
+      "id": "OSM-51103422",
+      "use": "support",
+      "limits": "Site relation. Each building owns its camera selection."
+    },
+    {
+      "id": "OSM-51103425",
+      "use": "support",
+      "limits": "Site relation. Each building owns its camera selection."
+    },
+    {
+      "id": "M02",
+      "use": "support",
+      "limits": "Site relation. Each building owns its camera selection."
+    },
+    {
+      "id": "LM-158",
+      "use": "support",
+      "limits": "Site relation. Each building owns its camera selection."
+    }
+  ]
+}

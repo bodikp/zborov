@@ -1,0 +1,48 @@
+{
+  "id": "sk.zborov",
+  "place": "sk.zborov",
+  "era": "1680",
+  "frame": {
+    "units": "m",
+    "origin": "Makovica castle local frame",
+    "axes": "X, Y up, Z",
+    "datum": "packages/world/geography.js#level",
+    "transform": "packages/world/atlas.js#grid"
+  },
+  "extent": "Makovica castle hill and approach",
+  "terrain": {
+    "entry": "packages/world/land.js",
+    "source": "places/sk/localities/zborov/survey.md",
+    "grids": "places/sk/localities/zborov/terrain",
+    "datum": "Local heights relative to each survey frame"
+  },
+  "scenes": [
+    {
+      "id": "sk.zborov.castle",
+      "version": "1680",
+      "transform": "castle-local identity"
+    }
+  ],
+  "routes": [
+    {
+      "id": "castle",
+      "entry": "0",
+      "scene": "sk.zborov.castle",
+      "stops": "packages/world/views.js#tours",
+      "actions": [
+        "walk",
+        "fly"
+      ],
+      "limits": "Reconstructed interiors and four-gate passage"
+    }
+  ],
+  "defaults": {
+    "year": 1680,
+    "button": "winter",
+    "visitor": "apps/visitor/app.js",
+    "composition": "packages/world/render.js#world",
+    "collision": "packages/world/collision.js",
+    "start": "#1680/0",
+    "fallback": true
+  }
+}

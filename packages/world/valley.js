@@ -10,11 +10,11 @@ import {sectors} from './sector.js'
 import {understory,sophiaYard} from './studio/add.js'
 import {frontage,sidewalks} from './frontage.js'
 import {sarHouse,sarisById} from './sariska.js'
-import canopy from './tree25.json' with {type:'json'}
+import canopy from '../../places/sk/localities/zborov/geo/tree25.json' with {type:'json'}
 import {byId,renderHouse} from './duklianska.js'
 import {roadField} from './roads.js'
 import {detailStreet} from './streetCraft.js'
-import samples from './roof25.json' with {type:'json'}
+import samples from '../../places/sk/localities/zborov/geo/roof25.json' with {type:'json'}
 export const roofTones={red:0xb95743,rust:0x976353,silver:0xbdc1bf,zinc:0x84888b,graphite:0x54575a,coal:0x36383c}
 import * as T from 'three'
 import {at,grid,angle} from './atlas.js'
@@ -24,7 +24,7 @@ import {landmarks} from './heritage.js'
 import {pigment} from './landmarkFinish.js'
 import {painter,tint} from './villageCraft.js'
 import {span,bridges,villageStep} from './ford.js'
-import channel from './channel.json' with {type:'json'}
+import channel from '../../places/sk/localities/zborov/geo/channel.json' with {type:'json'}
 const {sqrt,cos,sin,min,max,abs,PI,hypot}=Math
 const group=parent=>{let o=new T.Group();parent.add(o);return o}
 import {fitted,data as traced,spans,spatial} from './geo/district.js'

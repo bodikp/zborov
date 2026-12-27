@@ -1,7 +1,7 @@
-import source from '../../packages/world/geo/source.json' with {type:'json'};
-import tones from '../../packages/world/roof25.json' with {type:'json'};
-import audit from '../../packages/world/geo/release/audit.json' with {type:'json'};
-import modern from '../../packages/world/modern.json' with {type:'json'};
+import source from '../../places/sk/localities/zborov/geo/source.json' with {type:'json'};
+import tones from '../../places/sk/localities/zborov/geo/roof25.json' with {type:'json'};
+import audit from '../../places/sk/localities/zborov/geo/release/audit.json' with {type:'json'};
+import modern from '../../places/sk/localities/zborov/geo/modern.json' with {type:'json'};
 import {frontage} from '../../packages/world/frontage.js';
 
 // Width and length are the short and long dimensions of the minimum-area

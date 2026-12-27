@@ -28,7 +28,7 @@ test('property cameras use registered development examples or the three existing
   assert.deepEqual(new Set(Object.values(studies).map(v=>v.site)),keys(examples));
   assert.deepEqual(used,new Set([...keys(propertyExamples),'G7-01','G7-01-2','G7-01-3']));
   assert(Object.values(plans).flatMap(p=>p.sources).every(id=>used.has(id)));
-  const evidence=readFileSync(new URL('../assets/buildings/residential/evidence.md',import.meta.url),'utf8');
+  const evidence=readFileSync(new URL('../assets/buildings/residential-plot/evidence.md',import.meta.url),'utf8');
   assert.deepEqual(new Set(evidence.match(/BJ-(?:WM|FM|PX)-[a-z0-9]+|G7-01(?:-[23])?/g)),used);
   assert(properties.every(v=>!previous[v.id]&&v.name&&v.seen&&v.limits&&v.inputs));
   for(const id of used){

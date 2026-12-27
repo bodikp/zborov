@@ -8,7 +8,7 @@ import {sarisById} from '../packages/world/sariska.js';
 import {frontage} from '../packages/world/frontage.js';
 import {hash} from '../packages/world/land.js';
 
-const raw=k=>readFileSync(new URL('../packages/world/geo/'+k+'.json',import.meta.url));
+const raw=k=>readFileSync(new URL('../places/sk/localities/zborov/geo/'+k+'.json',import.meta.url));
 const get=k=>JSON.parse(raw(k)),audit=get('release/audit'),review=get('release/review');
 const rings=get('buildings'),boxes=Object.fromEntries(modern.b.map(([id,...rest])=>[id,rest])),{lots}=get('source'),roads=get('roads');
 const digest=k=>createHash('sha256').update(raw(k)).digest('hex');
@@ -104,7 +104,7 @@ export function register(){
  if(digest('release/audit')!==review.audit)throw Error('Stale review');
  const block=Array.from({length:10},(_,i)=>ids.find(k=>lots[k][1]==='Hlavná'&&+lots[k][2]===i+11));
  // Two addresses per named street, then eight guard cases near the western footbridge.
- const sample=[],streets=JSON.parse(readFileSync(new URL('../packages/world/district.json',import.meta.url))).names;
+ const sample=[],streets=JSON.parse(readFileSync(new URL('../places/sk/localities/zborov/geo/district.json',import.meta.url))).names;
  for(const street of streets){
   const group=ids.filter(k=>lots[k][1]===street&&!block.includes(k))
    .sort((a,b)=>hash(+a,7)-hash(+b,7));

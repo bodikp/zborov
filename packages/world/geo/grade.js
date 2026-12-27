@@ -1,7 +1,7 @@
 // Anchor each approach to the original terrain height sampled at the banks.
 // Aerial photos constrain the plan only. Grades and channel depths are estimates.
-import decks from './bridges.json' with {type:'json'}
-import levels from './levels.json' with {type:'json'}
+import decks from '../../../places/sk/localities/zborov/geo/bridges.json' with {type:'json'}
+import levels from '../../../places/sk/localities/zborov/geo/levels.json' with {type:'json'}
 const lookup=new Map(),cell=(x,z)=>Math.floor(x/40)+Math.floor(z/40)*1000
 const spans=decks.map(([x,z,a,b,w,id],j)=>{
  const [key,y,s]=levels[j],l=Math.hypot(a-x,b-z)

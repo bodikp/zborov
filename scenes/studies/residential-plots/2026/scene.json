@@ -13,7 +13,7 @@
   "instances": [
     {
       "id": "residential",
-      "asset": "residential",
+      "asset": "residential-plot",
       "version": "2026",
       "transform": "assets/scenes/property-studies.js#assemble"
     },

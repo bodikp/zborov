@@ -1,0 +1,38 @@
+{
+  "id": "sk.zborov.parish",
+  "place": "zborov",
+  "version": "2026",
+  "entry": "packages/world/heritage.js#landmarks",
+  "frame": {
+    "units": "m",
+    "crs": "EPSG:8353",
+    "axes": "u = E + 255840, v = −1167770 − N",
+    "datum": "places/sk/localities/zborov/survey.md",
+    "transform": "packages/world/atlas.js#at"
+  },
+  "extent": "Parish church, chapel and forecourt",
+  "instances": [
+    {
+      "id": "margaret",
+      "asset": "sk.zborov.margaret",
+      "version": "2026",
+      "transform": "packages/world/heritage.js#frames[2..3]"
+    },
+    {
+      "id": "chapel",
+      "asset": "sk.zborov.chapel",
+      "version": "2026",
+      "transform": "packages/world/heritage.js#frames[2..3]"
+    }
+  ],
+  "environment": {
+    "light": "Study defaults from the viewer",
+    "ground": "packages/world/heritage.js#landmarks"
+  },
+  "views": [
+    {
+      "id": "study",
+      "definition": "packages/world/waypoints.js#villageOrigins[5..6]"
+    }
+  ]
+}

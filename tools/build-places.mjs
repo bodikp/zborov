@@ -46,22 +46,24 @@ export function placeInventories(zborov, base = root) {
   const ids = validateImages(rows.map(({collection, review, photoLab, ...row}) => row));
   const existing = new Map(rows.map(row => [row.id, row]));
   const sources = readCollections(base, [...ids.keys(), ...readPairs().map(({en}) => en.id)]);
+  const listings = listedScenes(base);
   const folder = join(base, 'places/sk/localities');
   for (const key of readdirSync(folder).sort()) {
     const listing = join(folder, key, 'lab.json');
     if (!existsSync(listing)) continue;
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(key) || key === 'examples' || key === 'bardejov-district' || places.some(p => p.key === key))
       throw Error('Invalid or duplicate place ' + key);
+    const listed = listings.some(s=>s.key===key);
     const {name, photos = [], links = {}, era, studies = []} = JSON.parse(readFileSync(listing, 'utf8'));
     if (!bilingual(name) || !Array.isArray(studies) || !Array.isArray(photos) ||
-        (!studies.length && !photos.length && !Object.keys(links).length))
+        (!listed && !studies.length && !photos.length && !Object.keys(links).length))
       throw Error(key + ' needs both names and at least one public study or photo');
     for (const [action, url] of Object.entries(links)) {
       if (!Object.hasOwn(labels, action) || !labLink(url))
         throw Error(key + ' invalid Lab action ' + action);
     }
     if (era != null && !validText(era)) throw Error(key + ' invalid era');
-    if (studies.length && (links.scene || era)) throw Error(key + ' set the era and URL per study');
+    if ((listed || studies.length) && (links.scene || era)) throw Error(key + ' set the era and URL per study');
     const scenes = studies.map(({title, era, href}) => {
       if (!bilingual(title) || !validText(era) || !labLink(href)) throw Error(key + ' invalid study');
       return {title:title.en, sk:title.sk, year:era, href};
@@ -73,12 +75,13 @@ export function placeInventories(zborov, base = root) {
     places.push({key, name:name.en === name.sk ? name.en : name.en + ' / ' + name.sk,
       kind:'local', links, era, studies:scenes, file:rows.length ? 'places/' + key + '.json' : null, data:{rows}});
   }
-  const listings = listedScenes(base);
   if (listings.some(s=>s.key==='examples'))
     places.push({key:'examples',kind:'studies',name:examples.name});
   for(const {key,order,...study} of listings){
     const owner=places.find(p=>p.key===key);
     if(!owner)throw Error('No Lab scope for '+key);
+    if (owner.studies?.some(s=>s.href===study.href && String(s.year)===String(study.year)))
+      throw Error('Duplicate Lab study '+key+' '+study.href);
     (owner.studies??=[]).push(study);
   }
   return places;
@@ -116,11 +119,14 @@ export function placePages(places, source = join(root, 'apps/asset-lab')) {
     if (!template.includes(marker)) throw Error('Missing place list in ' + name);
     return template.replace(marker, () => content);
   };
-  const builtIn = scope => studyLinks(places.find(p=>placeScopes.get(p.key)===scope)?.studies??[]);
+  const square = places.find(p=>p.key==='kosice')?.studies?.find(s=>s.href.startsWith('square.html#'));
+  const builtIn = scope => studyLinks((places.find(p=>placeScopes.get(p.key)===scope)?.studies??[])
+    .filter(s=>s!==square));
   return {
     'photos.html': page('photos.html', '<!-- photo inventories -->', selector),
     'places.html': page('places.html', '<!-- local studies -->', cards)
-      .replace('<!-- square URL -->',escape(places.find(p=>p.key==='kosice')?.studies?.find(s=>s.href.startsWith('square.html#'))?.href ?? 'square.html'))
+      .replace('<!-- square URL -->',escape(square?.href ?? 'square.html'))
+      .replace('<!-- studies:kosice -->', builtIn(placeScopes.get('kosice')))
       .replace('<!-- studies:zborov -->', builtIn(zborov))
       .replace('<!-- studies:district -->', builtIn(district))
       .replace('<!-- studies:examples -->', builtIn(examples))

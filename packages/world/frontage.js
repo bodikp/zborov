@@ -1,4 +1,4 @@
-import district from './district.json' with {type:'json'}
+import district from '../../places/sk/localities/zborov/geo/district.json' with {type:'json'}
 const {sin,cos,PI,abs,hypot}=Math
 const streets=district.names.slice(0,6)
 const lines=streets.flatMap(n=>district.streets[n].flatMap(([width,p])=>p.slice(1).map(([X,Z],i)=>{

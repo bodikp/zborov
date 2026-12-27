@@ -27,8 +27,8 @@ export function sections(c,data){
     photo('Photo references','Visible features and limits',url);
     render('Village renderer','Lighting and quality',c.settings,true);
     render('Cycles','Original design at the saved camera',url);
-    evidence('Residential plots','Design choices and sources',repo+'assets/buildings/residential/evidence.md');
-    test('Independent review','WebGL and Cycles',repo+'assets/buildings/residential/versions/2026/reviews/history.md');
+    evidence('Residential plots','Design choices and sources',repo+'assets/buildings/residential-plot/evidence.md');
+    test('Independent review','WebGL and Cycles',repo+'assets/buildings/residential-plot/versions/2026/reviews/history.md');
     return groups;
   }
   const item=id==='fricka'?'H1':id;

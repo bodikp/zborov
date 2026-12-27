@@ -78,7 +78,7 @@ Rechecked the 960 px Commons images for LM-153 through LM-155. All three are fro
 
 ## Location and measurement leads
 
-The [world source notes](../../../../../../packages/world/SOURCES.md) describe terrain and image provenance. The [churchyard layout](../../../../../../packages/world/precincts.js) uses the 2025 orthophoto for the approach and labels the posts and hidden boundaries as estimates. The listed SNP viewpoints are search leads, with no new imagery downloaded or registered from them.
+The [world source notes](../../survey.md) describe terrain and image provenance. The [churchyard layout](../../../../../../packages/world/precincts.js) uses the 2025 orthophoto for the approach and labels the posts and hidden boundaries as estimates. The listed SNP viewpoints are search leads, with no new imagery downloaded or registered from them.
 
 | Source | Register date | Camera | Observation or lead |
 | --- | --- | --- | --- |

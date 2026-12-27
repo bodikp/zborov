@@ -1,0 +1,33 @@
+{
+  "id": "sk.zborov.castle",
+  "place": "zborov",
+  "version": "2026",
+  "entry": "packages/world/render.js#world",
+  "frame": {
+    "units": "m",
+    "origin": "Makovica castle local frame",
+    "axes": "X, Y up, Z",
+    "datum": "packages/world/geography.js#level",
+    "transform": "packages/world/atlas.js#grid"
+  },
+  "extent": "Castle hill, bridge, wards and surrounding slope",
+  "instances": [
+    {
+      "id": "makovica",
+      "asset": "sk.zborov.makovica",
+      "version": "2026",
+      "transform": "identity in castle coordinates"
+    }
+  ],
+  "environment": {
+    "ground": "packages/world/land.js",
+    "light": "packages/world/render.js",
+    "season": "visitor defaults"
+  },
+  "views": [
+    {
+      "id": "study",
+      "definition": "packages/world/views.js#tours and packages/world/journey.js#routes"
+    }
+  ]
+}

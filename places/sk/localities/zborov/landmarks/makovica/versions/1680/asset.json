@@ -1,0 +1,33 @@
+{
+  "id": "sk.zborov.makovica",
+  "version": "1680",
+  "kind": "landmark",
+  "entry": {
+    "path": "../../../../../../../../packages/world/fortress.js",
+    "export": "castle"
+  },
+  "parameters": {
+    "layer": {
+      "type": "year",
+      "default": 1680,
+      "selector": "packages/world/fabric.js#choose"
+    },
+    "options": {
+      "type": "view controls",
+      "choices": [
+        "bare",
+        "cut",
+        "people"
+      ]
+    }
+  },
+  "dependencies": [],
+  "frame": {
+    "units": "m",
+    "origin": "Makovica castle local frame",
+    "axes": "X, Y up, Z",
+    "datum": "packages/world/geography.js#level",
+    "transform": "packages/world/atlas.js#grid"
+  },
+  "assembly": "packages/world/render.js"
+}

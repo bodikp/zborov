@@ -2,7 +2,7 @@
 
 [World building](../../../.agents/skills/world-building/SKILL.md) · [Village periods](../../../places/sk/localities/zborov/periods.md) · [Photo inventory](../../collections/zborov/README.md) · [District transfer](../../collections/bardejov-district/README.md) · [Template workflow](../../../.agents/skills/create-building-template/SKILL.md)
 
-The first village fit, later photographic screening and optional property studies use different samples. Follow the relevant record below. Keep the original survey choices reproducible. For current street experiments see [Duklianska · Residential details](../../../scenes/locations/zborov/duklianska/2026/README.md) and its [review](../../../assets/buildings/residential/versions/2026/reviews/history.md#duklianska).
+The first village fit, later photographic screening and optional property studies use different samples. Follow the relevant record below. Keep the original survey choices reproducible. For current street experiments see [Duklianska · Residential details](../../../scenes/locations/zborov/duklianska/2026/README.md) and its [review](../../../assets/buildings/residential-plot/versions/2026/reviews/history.md#duklianska).
 
 ## Regional houses in practice
 

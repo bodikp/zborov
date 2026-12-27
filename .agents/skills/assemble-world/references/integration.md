@@ -23,12 +23,14 @@ for the immersive site on a local machine. Check `revision.json` in each root.
   supply study actions to study.js. Only Geometry and Production share a free
   camera through assets/scenes/lab-camera.js. Local models and registered
   photographs keep their own coordinate systems.
-- apps/world owns the Lab's survey viewer. The same scene factory feeds
+- apps/asset-lab/world owns the Lab's survey viewer. The same scene factory feeds
   tools/prepare-world.mjs. Keep the plan, survey shading and orbit controls.
-- apps/zborov owns the immersive interface, touch preferences, language resources,
+- apps/visitor owns the immersive interface, touch preferences, language resources,
   gallery, street atlas and the optional data adapters. The build stages these
   alongside the repository world modules so their original relative imports resolve.
-- packages/world owns Zborov geography, history, collisions, local routes,
+- [Zborov](../../../../places/sk/localities/zborov/README.md) owns its survey, approved geometry and terrain. Keep the reviewed file list and data hashes with the release tools.
+- [World records](../../../../worlds/README.md) select the era, scene versions, routes and defaults. The [visitor plan](../../../../tools/visitor-plan.mjs) projects the selected place into the two builds. Zborov uses a castle layer, two settlement networks and an existing set of era buttons. A new place needs its own supported renderer and route bindings before it can be offered to visitors. A locality or a Lab scene alone never creates a visit.
+- packages/world owns the existing Zborov renderer, history, collisions, local routes,
   environmental effects and scene assembly. Browser events and state for this
   world remain in engine.js. The world-specific camera adapter supplies terrain,
   support and eye height to the reusable navigation code.

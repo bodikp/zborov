@@ -1,7 +1,7 @@
 import {readFileSync, mkdirSync, writeFileSync, existsSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {readPairs} from '../research/find.mjs';
-import geo from '../packages/world/geo/source.json' with {type:'json'};
+import geo from '../places/sk/localities/zborov/geo/source.json' with {type:'json'};
 import {families,planting} from '../assets/architecture/catalog.js';
 import {byId} from '../packages/world/duklianska.js';
 import {sarisById} from '../packages/world/sariska.js';

@@ -1,0 +1,14 @@
+{
+  "sources": [
+    {
+      "id": "MP-098",
+      "use": "support",
+      "limits": "Terrain frame and plan axes."
+    },
+    {
+      "id": "MK-P003",
+      "use": "support",
+      "limits": "Terrain frame and plan axes."
+    }
+  ]
+}

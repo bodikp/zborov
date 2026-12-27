@@ -28,3 +28,4 @@ packages/world/**/*.png
 *.blend
 *.npy
 *.tar.gz
+places/sk/localities/*/geo/cemetery*.json

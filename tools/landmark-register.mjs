@@ -28,7 +28,7 @@ export function registerLandmarks(){
 
 // Only nearby survey vectors, in the same north-up grid as the camera.
 export function neighbourhood(){
-  const audit=JSON.parse(read('packages/world/geo/release/audit.json'));
+  const audit=JSON.parse(read('places/sk/localities/zborov/geo/release/audit.json'));
   const nearby=([u,v])=>Math.abs(u)<220&&v>-411&&v<295;
   const round=([u,v])=>[+u.toFixed(2),+v.toFixed(2)];
   const buildings=Object.entries(audit.buildings)
