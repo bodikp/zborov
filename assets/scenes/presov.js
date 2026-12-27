@@ -102,6 +102,15 @@ function street(b){
     f.box('limestoneFlags',0xc7bca9,w/2,.009,0,w,.026,3.17);
     for(const s of [-1,1])f.box('bandStone',0x746b5f,w/2,.019,s*1.7,w,.01,.16);
   }
+  for(const [x,z] of [[-3.9,-29.4],[.72,-30.3],[5.21,-31.17]]){
+    const f=elevation(b,wall(x,z,-.21));
+    for(const s of [-1,1]){
+      f.box('metal',iron,s*.79,.262,0,.082,.524,.54);
+      f.box('metal',iron,s*.79,.668,-.21,.066,.57,.075);
+    }
+    for(let i=0;i<4;i++)f.box('boards',0x846143,0,.53,i*.132-.185,2.12,.06,.12);
+    for(let i=0;i<2;i++)f.box('boards',0x855c39,0,.72+i*.19,-.21,2.12,.16,.052);
+  }
   for(const [x,z] of [[-19.9,19.1],[1.73,26.5],[18.4,31.1],[26.1,34.5],[28.5,34.98]]){
     turn(b,x,z,[[0,.265],[.23,.25,0x544c44],[.26,.17,iron],[.84,.123,iron],[.93,.159,iron],[1.02,0,iron]]);
   }
@@ -121,7 +130,7 @@ function street(b){
     if(i===4)for(let j=0;j<13;j++)f.box('skim',0xe7e4d9,w*.58,.047,(j-6)*.51,3.64,.014,.29);
     const n=Math.ceil(w/22);
     for(let j=0;j<n;j++){
-      const u=(j+(i===3?.55:.24))*w/n;
+      const u=(j+(i===3?.937:.24))*w/n;
       f.box('metal',iron,u,6.06,0,.029,.032,10.34);
       for(const s of [-1,1]){
         const z=s*5.1;
@@ -135,13 +144,52 @@ function street(b){
   }
 }
 
+// Broad wall panels share a vertical wash. Split the planes so runoff near
+// arrises and splashback at the foot survive either renderer's interpolation.
+function weathered(batch){
+  function quad(m,c,a,b,d,e,s){
+    const width=Math.hypot(b[0]-a[0],b[2]-a[2]),h=e[1]-a[1];
+    if(!['render','dressedCourse','bandStone'].includes(m)||h<.85||width<.65||
+      b[1]!==a[1]||e[0]!==a[0]||e[2]!==a[2]||d[0]!==b[0]||d[2]!==b[2])
+      return batch.quad(m,c,a,b,d,e,s);
+    const n=Math.ceil(width/.245);
+    function sample(i,y){
+      const u=i/n,x=a[0]+(b[0]-a[0])*u,z=a[2]+(b[2]-a[2])*u,v=a[1]+y;
+      const edge=Math.min(u,1-u)*width,wet=.5+.25*Math.sin(x*3+z*9)+.25*Math.cos(x*11-z*13);
+      const tone=.949+.024*Math.sin(1.9*x+2.5*z+.87*y)+.031*Math.cos(z-x+y*.26)
+        -(.23+.16*wet)*Math.exp(-v*2.56)-.12*Math.exp(-edge*4)
+        -(.17+.14*wet)*Math.exp((y-h)*(2.31-wet))-.078*wet*wet;
+      return {p:[x,v,z],tone};
+    }
+    const heights=[0,.13,.38];
+    for(let y=.75;y<h-.45;y+=.85)heights.push(y);
+    heights.push(h-.28,h-.08,h);
+    let row=heights.map(y=>sample(0,y));
+    for(let i=1;i<=n;i++){
+      const next=heights.map(y=>sample(i,y));
+      for(let j=1;j<heights.length;j++){
+        const corners=[row[j-1],next[j-1],next[j],row[j]];
+        batch.quad(m,c,...corners.map(q=>q.p),corners.map(q=>q.tone));
+      }
+      row=next;
+    }
+  }
+  return {quad,part:batch.part};
+}
+
 export function compose({materials=true}={}){
   const library=materials?civicLibrary():null, group=new T.Group(),parts={};
   function layer(name,draw,asset){
     const b=construction(),g=new T.Group();
     g.name=name;
     if(asset)g.userData.assetId='landmark.sk.presov.'+asset;
-    draw(b);b.finish(g,library?.regular,{label:name});library?.apply(g);
+    draw(asset?weathered(b):b);
+    b.finish(g,library?.regular,{label:name});
+    library?.apply(g);
+    for(const mesh of g.children)if(mesh.name.endsWith(' · glass')){
+      mesh.material.roughness=.154;
+      mesh.material.metalness=.23;
+    }
     group.add(g);parts[name]=g;
   }
   layer('Hlavná',street);
@@ -150,11 +198,14 @@ export function compose({materials=true}={}){
     b.part('po-museum-returns');museumReturns(b);
     b.part('po-backdrop');
     for(const [line,bays] of [
-      [[[-14.6,-121.7],[.53,-80.3]],12],
-      [[[.53,-80.3],[-29,-69.5]],8],
+      [[[.53,-80.3],[-14.6,-121.7]],12],
+      [[[-29,-69.5],[.53,-80.3]],8],
       [[[-56.2,-37.1],[-54.6,-28.58]],3],
       [[[-73.5,-35],[-75.9,-51]],5],
       [[[2.6,-125.3],[17.6,-87.2]],11],
+      [[[-14.6,-121.7],[-29.1,-162.4]],10],
+      [[[-11.8,-164],[2.6,-125.3]],10],
+      [[[-29.1,-162.4],[-11.8,-164]],5],
       [[[94.7,91.7],[110,131]],11],
     ]){
       const a=elevation(b,edge(...line)),w=Math.hypot(line[1][0]-line[0][0],line[1][1]-line[0][1]);
@@ -165,6 +216,11 @@ export function compose({materials=true}={}){
         a.pane('glass',0x584d42,u,y,.04,1.2,1.9);
         a.box('bandStone',0xeedcbd,u,y-1,.04,1.59,.12,.28);
         a.box('joinery',0xc8aa83,u,y,.07,.06,1.92,.09);
+      }
+      for(let j=0;j<=bays;j++){
+        const u=w*j/bays;
+        a.box('skim',0xe3d3b9,u,5.62,.083,.279,11.24,.207);
+        a.box('bandStone',0xc6a583,u,10.81,.136,.46,.43,.365);
       }
       a.box('clay',0x984c38,w/2,11.68,-3.89,w+.24,.66,8.14);
     }

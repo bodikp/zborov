@@ -2,13 +2,31 @@ import {buildSync} from 'esbuild';
 import {createHash} from 'node:crypto';
 import {existsSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {shots} from '../assets/scenes/presov.js';
+import {shots as estimates} from '../assets/scenes/presov.js';
+
+export const shots={...estimates};
+const registers=['mikulas','palac','trojica'].map(id=>'places/sk/localities/presov/landmarks/'+id+'/2026/cameras.json');
+for(const file of registers){
+  for(const [id,view] of Object.entries(JSON.parse(readFileSync(file)))){
+    const {source,pose,asset,capture}=view;
+    if(view.status!=='fitted'||view.aspect!==4/3||pose[6]||pose[7])throw Error('Unsupported projection for '+id);
+    const [x,h,z,yaw,pitch,fov]=pose,r=Math.PI/180;
+    const length=20*Math.cos(pitch*r);
+    shots[id]={title:estimates[asset.split('.').at(-1)].title,label:'Photo fit · '+capture,
+      eye:[x,h,z],target:[x+length*Math.sin(yaw*r),h+20*Math.sin(pitch*r),z-length*Math.cos(yaw*r)],
+      fov,ref:Number(source.split('-').at(-1)),fit:{error:view.fitPercent,check:view.checkPercent,mask:view.mask}};
+  }
+}
+export function writeViews(dir){
+  writeFileSync(join(dir,'presov-views.js'),'export const shots='+JSON.stringify(shots)+';\n');
+}
+
 
 const digest=data=>createHash('sha256').update(data).digest('hex');
 export function presovSignature(){
   const {metafile}=buildSync({entryPoints:['assets/scenes/presov.js'],external:['three'],
     bundle:true,write:false,metafile:true,outdir:'exports/presov'});
-  const files=[...Object.keys(metafile.inputs),'package-lock.json','assets/scenes/kloofendal-sky.webp',
+  const files=[...registers,'tools/presov-plates.mjs',...Object.keys(metafile.inputs),'package-lock.json','assets/scenes/kloofendal-sky.webp',
     'tools/render-presov.mjs','tools/survey-cycles.py','packages/renderer/cycles_common.py'];
   return digest(JSON.stringify(files.sort().map(key=>[key,digest(readFileSync(key))])));
 }
@@ -24,6 +42,7 @@ export function indexPresov(dir,signature){
   writeFileSync(join(dir,'index.json'),JSON.stringify({signature,plates})+'\n');
 }
 export function packPresov(){
+  writeViews('dist');
   const signature=presovSignature(),cache=process.env.ZBOROV_G7_CACHE;
   for(const src of ['exports/presov',cache&&join(cache,'../presov')]){
     if(!src||!existsSync(join(src,'index.json')))continue;

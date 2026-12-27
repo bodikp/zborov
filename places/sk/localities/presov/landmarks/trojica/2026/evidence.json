@@ -8,9 +8,10 @@
     },
     {
       "id": "PO-WM-109479227",
-      "use": "support",
+      "use": "compare",
       "notes": "Stepped east wall, vestry and eaves from the street. Trolley wires cross roof.",
-      "limits": "No present-day condition claim from an earlier capture."
+      "limits": "South and east facing masonry, roof lantern and vestry. Ignore traffic, trees, overhead wires and deep street returns. School-side door invisible.",
+      "camera": "PO-T"
     },
     {
       "id": "PO-WM-165736058",

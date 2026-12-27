@@ -72,9 +72,10 @@
     },
     {
       "id": "PO-WM-62103685",
-      "use": "support",
+      "use": "compare",
       "notes": "Southern entrance, ridge turret and silhouette of the choir from the park before recent maintenance.",
-      "limits": "South and tower fabric only. No control on the west threshold or north door."
+      "limits": "South elevation and visible roof only. Café umbrellas, vegetation and sculpture obscure the lower courses. Use permanent fabric from 2017. Southern leaves closed. West and north entrances unseen.",
+      "camera": "PO-S"
     }
   ]
 }

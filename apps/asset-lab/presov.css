@@ -14,3 +14,17 @@
   #title{font-size:26px}
   #number{font-size:10px}
 }
+
+#views{position:relative}
+#views button[hidden]{display:none}
+#filter{margin-bottom:10px;width:100%;font-size:14px}
+#metrics{max-width:58ch;margin-top:8px}
+@media(min-width:891px){
+  #views{overflow-y:auto;max-height:clamp(340px,38vw,556px);scrollbar-width:thin}
+}
+@media(max-width:520px){
+  #views{grid-template-columns:1fr}
+  #views button span{font-size:13px}
+  #views button strong{font-size:14px}
+  #views img{width:60px}
+}

@@ -1,6 +1,6 @@
 // Use the existing survey renderer's vertex, material and shot format.
-import {compose,shots} from '../assets/scenes/presov.js';
-import {presovSignature,indexPresov} from './presov-plates.mjs';
+import {compose} from '../assets/scenes/presov.js';
+import {presovSignature,indexPresov,shots} from './presov-plates.mjs';
 import {createCanvas,ImageData,loadImage} from '@napi-rs/canvas';
 import {Vector3} from 'three';
 import {spawnSync} from 'node:child_process';
@@ -30,7 +30,7 @@ function map(texture){
   maps.set(texture,name);
   return name;
 }
-const views=Object.entries(selection).filter(([key])=>!request.length||request.includes(key));
+const views=Object.entries(selection).sort((a,b)=>Number(!!b[1].fit)-Number(!!a[1].fit)).filter(([key])=>!request.length||request.includes(key));
 const site='presov';
 const {group}=compose(),groups=[],p=new Vector3();
 group.updateMatrixWorld(true);

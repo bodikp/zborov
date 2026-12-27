@@ -49,6 +49,7 @@
           <figcaption>
             <div><div id="number" class="eyebrow"></div><h2 id="title"></h2>
               <a id="reference">Related photograph ↗</a>
+              <p class="caution" id="metrics" hidden></p>
             </div>
             <div class="steps">
               <button id="back" aria-label="Previous view">←</button>
@@ -59,8 +60,15 @@
       </section>
       <aside>
         <h3 class="eyebrow">Južný park to Trojica</h3>
+        <select id="filter" aria-label="Filter Hlavná views">
+          <option value="all">All views</option>
+          <option value="mikulas">Sv. Mikuláš</option>
+          <option value="palac">Rákociho palác</option>
+          <option value="trojica">Svätá Trojica</option>
+          <option value="fit">Photo comparisons</option>
+        </select>
         <div id="views"></div>
-        <p class="caution">A 200 × 120 m study of three public exteriors. Heights, street details and camera positions are estimates. Some details follow earlier photographs.</p>
+        <p class="caution">A 200 × 120 m study of three public exteriors. Heights and street details are estimates. Three views use fitted cameras from earlier photographs. All other viewpoints are approximate.</p>
         <p class="credit">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL 1.0</p>
       </aside>
     </div>

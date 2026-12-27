@@ -1,4 +1,5 @@
-import {compose,shots} from './assets/scenes/presov.js';
+import {shots} from './presov-views.js';
+import {compose} from './assets/scenes/presov.js';
 
 const $=id=>document.getElementById(id), keys=Object.keys(shots);
 const buttons=new Map();
@@ -34,11 +35,40 @@ async function mode(show){
   }
   live.show(shots[key]);
 }
+function matches(k){
+  const f=$('filter').value;
+  if(f==='all')return true;
+  if(f==='fit')return !!shots[k].fit;
+  if(k==='passage')return f==='mikulas'||f==='trojica';
+  return shots[k].title===shots[f].title;
+}
+function updateList(){
+  for(const [k,b] of buttons){
+    b.hidden=!matches(k);
+    b.setAttribute('aria-pressed',k===key);
+  }
+  const list=$('views'),b=buttons.get(key);
+  if(list.scrollHeight>list.clientHeight&&b){
+    const offset=b.offsetTop;
+    if(offset<list.scrollTop||offset+b.offsetHeight>list.scrollTop+list.clientHeight)
+      list.scrollTop=Math.max(0,offset-list.clientHeight/2);
+  }
+}
+$('filter').onchange=()=>{
+  if(!matches(key))location.hash=keys.find(matches);
+  else updateList();
+};
 function select(){
   const id=location.hash.slice(1);
   key=Object.hasOwn(shots,id)?id:keys[0];
   const v=shots[key];
-  for(const [k,b] of buttons)b.setAttribute('aria-pressed',k===key);
+  if(!matches(key))$('filter').value='all';
+  updateList();
+  $('reference').textContent=v.fit?'Source photograph ↗':'Related photograph ↗';
+  $('metrics').hidden=!v.fit;
+  $('metrics').textContent=v.fit?
+    'Average projection error is '+v.fit.error.toFixed(1)+'% of image width on fitted points and '+
+    v.fit.check.toFixed(1)+'% on points held back for checking. '+v.fit.mask:'';
   $('title').textContent=v.title;
   $('number').textContent=v.label;
   $('reference').href='photos.html?town=presov#PO-WM-'+v.ref;
@@ -46,7 +76,10 @@ function select(){
   if(!$('render').disabled)$('still').src='presov/'+key+'.jpg';
   if(exploring)live?.show(v);
 }
-function step(n){location.hash=keys[(keys.indexOf(key)+keys.length+n)%keys.length]}
+function step(n){
+  const list=keys.filter(matches);
+  location.hash=list[(list.indexOf(key)+list.length+n)%list.length];
+}
 for(const [i,k] of keys.entries()){
   const v=shots[k],b=document.createElement('button');
   const img=new Image(),number=document.createElement('small'),text=document.createElement('span');

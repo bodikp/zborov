@@ -72,3 +72,38 @@ test('Presov layers have finite surfaces, contact with street and separate ident
     assert.ok(bounds.get('mikulas').max.y>bounds.get('trojica').max.y);
   }finally{dispose()}
 });
+
+test('Photo fittings reproduce the registered controls and independent point errors',async()=>{
+  const {shots:views}=await import('../tools/presov-plates.mjs');
+  const {PerspectiveCamera,Vector3}=await import('three');
+  for(const id of landmarks){
+    const dir=place+'landmarks/'+id+'/2026/';
+    const sources=data(dir+'evidence.json').sources;
+    const registers=Object.entries(data(dir+'cameras.json'));
+    assert.ok(registers.length>0);
+    for(const [name,r] of registers){
+      const v=views[name];
+      assert.equal(r.asset,'landmark.sk.presov.'+id);
+      assert.ok(sources.some(s=>s.id===r.source&&s.camera===name&&s.use==='compare'));
+      assert.ok(r.points.length>=6&&r.checks.length>=3);
+      assert.equal(r.fitCount,r.points.length);
+      assert.equal(r.checkCount,r.checks.length);
+      assert.equal(r.width/r.height,r.aspect);
+      const camera=new PerspectiveCamera(v.fov,r.aspect,.075,800);
+      camera.position.fromArray(v.eye);
+      camera.lookAt(...v.target);
+      camera.updateMatrixWorld();
+      function error(rows){
+        let total=0;
+        for(const [x,y,z,u,w] of rows){
+          const p=new Vector3(x,y,z).project(camera);
+          assert.ok(p.z<1&&p.z>-1);
+          total+=Math.hypot((1+p.x)*r.width/2-u,(1-p.y)*r.height/2-w);
+        }
+        return total*100/(r.width*rows.length);
+      }
+      assert.ok(Math.abs(error(r.points)-r.fitPercent)<.0001);
+      assert.ok(Math.abs(error(r.checks)-r.checkPercent)<.0001);
+    }
+  }
+});

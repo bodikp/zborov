@@ -13,15 +13,25 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
   renderer.shadowMap.needsUpdate=true;
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(48,4/3,.075,800);
   scene.background=new T.Color(0xc9d8df);
-  let backdrop;
+  let backdrop,disposed=false;
   if(sky){
-    backdrop=new T.TextureLoader().load('assets/scenes/kloofendal-sky.webp',texture=>{
-      texture.mapping=T.EquirectangularReflectionMapping;
-      texture.colorSpace=T.SRGBColorSpace;
-      scene.background=texture;
-      scene.environment=texture;scene.environmentIntensity=.28;
+    // The cloud strip supplied by the Lab covers the upper hemisphere.
+    // Add a neutral ground return before Three builds its reflection map.
+    const dome=document.createElement('canvas');
+    dome.width=1024;dome.height=512;
+    const ctx=dome.getContext('2d'),image=new Image();
+    image.onload=()=>{
+      if(disposed)return;
+      ctx.fillStyle='#919689';ctx.fillRect(0,0,1024,512);
+      ctx.drawImage(image,0,0,1024,256);
+      backdrop=new T.CanvasTexture(dome);
+      backdrop.mapping=T.EquirectangularReflectionMapping;
+      backdrop.colorSpace=T.SRGBColorSpace;
+      scene.background=scene.environment=backdrop;
+      scene.environmentIntensity=.28;
       draw();
-    });
+    };
+    image.src='assets/scenes/kloofendal-sky.webp';
   }
   const sun=new T.DirectionalLight(0xfff0db,3.55);
   sun.castShadow=true;
@@ -89,6 +99,8 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
       controls.update();resize();draw();
     },
     dispose(){
+      disposed=true;
+      if(frame)cancelAnimationFrame(frame);
       observer.disconnect();controls.dispose();
       canvas.removeEventListener('webglcontextlost',onLoss);
       backdrop?.dispose();model.dispose();renderer.dispose();layers.replaceChildren();

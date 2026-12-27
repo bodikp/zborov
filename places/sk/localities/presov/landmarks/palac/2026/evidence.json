@@ -8,9 +8,10 @@
     },
     {
       "id": "PO-WM-86568983",
-      "use": "support",
+      "use": "compare",
       "notes": "Parapet and oriels, oblique. Deep shadow on the ground floor.",
-      "limits": "No present-day condition claim from an earlier capture."
+      "limits": "No. 86 and joins with Nos. 84 and 88. Exclude light poles, wires, shadowed road and obscured doorway. Entrance in deep shadow. Model closed.",
+      "camera": "PO-B"
     },
     {
       "id": "PO-WM-110097374",
