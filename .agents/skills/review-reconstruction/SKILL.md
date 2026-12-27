@@ -15,9 +15,35 @@ Deliver [review.md](assets/review.md) alongside the [brief and implementation](.
 - **World × era.** Judge the dated assembly in the actual visitor build. The reviewer may group findings and give local levels in prose wherever results vary, for example by street, approach or landscape. State where each conclusion holds and what remains unseen. No predefined areas, boundaries, separate files or manifest fields are needed. Give an overall level only where the evidence supports it for the promised use.
 - A [Lab scene](../compose-scene/SKILL.md) lets you exercise assets together. It has no review. Cite its setup in the relevant asset finding. Verify any suspected world issue in the assembled visit.
 
+## Asset review record
+
+One reviewer owns the decision for each asset version. Keep its current scores in the YAML frontmatter of a single `review.md` beside `asset.json`. Keep all findings, limitations, inspection conditions, prior decisions and supporting links in the Markdown body. Do not create a second score file. For example, two outputs from the same camera can differ.
+
+```yaml
+---
+revision: "1561af3"
+achieved:
+  accuracy: 2
+  realism: 1
+  coverage: 2
+comparisons:
+  - {camera: M02, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: M02, renderer: cycles, accuracy: 1, realism: 2}
+---
+```
+
+- Name the reviewed build in `revision` as a string. Use a null revision only for an unscored draft. `achieved` covers the whole version. Each level is an integer 1–3 or `null`. Keep targets in the brief.
+- Give each designated fitted camera one row per applicable output. Use its local `cameras.json` ID and a stable lowercase renderer ID. Identify the photograph through its `compare` assignment in `evidence.json`. Several cameras may reference one source. Keep estimated views, historical outputs, unmapped photos and non-photo evidence in the prose. Use `comparisons: []` when there are no matches. Worlds keep their own place-and-era decision without asset comparison rows.
+- Open each source beside the actual render. Score realism at the intended size and accuracy against the visible, in-scope features using the [same levels](../world-building/SKILL.md#quality-goals). Give reasons per view and output in Markdown. Coverage applies only to the whole version. If a pair is unavailable, record the row with both scores null and explain the gap. Reuse prior renders only after verifying the relevant inputs still match.
+- Derive counts from the linked records. Count assigned photographic IDs once across support, independent checks and comparisons. Count matched photos by distinct assigned source IDs with fits. Count fully scored photos once per renderer by source ID, retaining any missing camera rows as gaps. Keep the numbers of sources, cameras and outputs distinct. Never infer review from a camera fit alone.
+
+Run `npm run check:reviews -- assets/vegetation/trees/versions/base/review.md` with the relevant path or paths. Run `npm run check:reviews` for all asset versions. The [checker](../../../tools/check-reviews.mjs) verifies fields, levels, duplicate rows and local camera assignments. It cannot verify inspection or visual quality.
+
 ## Visual judgment
 
 Use the real output at the promised viewing size, then inspect native details. For an independent review supply the brief, actual unannotated outputs and applicable sources, including contradictions and reserved examples. Withhold the builder’s preferred verdict. Record who assessed it, their role and prior exposure. Call self-review self-review. Keep the prompt version. A review-only task leaves the model unchanged.
+
+Score only what the inspection supports. Thumbnails help choose views. Inspect the actual output at the promised scale, including decisive close details, variation and context where relevant. Compare with the assigned evidence and challenge the first impression under another condition. A limited inspection constrains coverage and may leave accuracy or realism open. Never lower a quality score solely because evidence or views were unavailable.
 
 Use the following shared prompt or the applicable specialist prompt with the same scope and reporting requirements.
 

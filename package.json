@@ -37,6 +37,7 @@
     "build:world": "node tools/build-world.mjs",
     "build:photo-lab": "node tools/build-photo-lab.mjs",
     "check:evidence": "node tools/landmark-evidence.mjs",
+    "check:reviews": "node tools/check-reviews.mjs",
     "check:templates": "node --test tests/templates.test.js tests/properties.test.js tests/garden.test.js tests/residential-materials.test.js && node tools/template-survey.mjs",
     "render:templates:live": "node tools/render-template-live.mjs",
     "check:life": "node tools/check-life.mjs && node tools/check-cast.mjs",
@@ -62,6 +63,7 @@
     "esbuild": "0.28.2",
     "gltf-validator": "2.0.0-dev.3.10",
     "recast-navigation": "0.44.0",
-    "three-mesh-bvh": "0.9.5"
+    "three-mesh-bvh": "0.9.5",
+    "yaml": "2.9.1"
   }
 }
