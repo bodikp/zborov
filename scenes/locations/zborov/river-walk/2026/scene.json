@@ -1,0 +1,135 @@
+{
+  "id": "sk.zborov.river-walk",
+  "version": "2026",
+  "frame": {
+    "units": "m",
+    "crs": "EPSG:8353",
+    "axes": "u = E + 255840, v = −1167770 − N",
+    "datum": "packages/world/SOURCES.md",
+    "transform": "packages/world/atlas.js#at"
+  },
+  "extent": "Manor, St Sophia and Kamenec banks",
+  "instances": [
+    {
+      "id": "manor",
+      "asset": "sk.zborov.manor",
+      "version": "2026",
+      "transform": {
+        "frame": "packages/world/heritage.js#frames[0]"
+      }
+    },
+    {
+      "id": "sophia",
+      "asset": "sk.zborov.sophia",
+      "version": "2026",
+      "transform": {
+        "frame": "packages/world/heritage.js#frames[1]"
+      }
+    },
+    {
+      "id": "footbridge",
+      "asset": "sk.zborov.footbridge",
+      "version": "2026",
+      "transform": {
+        "frame": "packages/world/valley.js#277881848"
+      }
+    }
+  ],
+  "environment": {
+    "terrain": "packages/world/land.js",
+    "light": "viewer daylight",
+    "seed": "packages/world/valley.js"
+  },
+  "views": [
+    {
+      "id": "river-walk",
+      "path": [
+        [
+          -7,
+          141
+        ],
+        [
+          0,
+          140
+        ],
+        [
+          18,
+          133
+        ],
+        [
+          28,
+          117
+        ],
+        [
+          39,
+          97
+        ],
+        [
+          40,
+          93
+        ],
+        [
+          39,
+          64
+        ],
+        [
+          41,
+          51
+        ],
+        [
+          43,
+          34
+        ],
+        [
+          51,
+          23
+        ],
+        [
+          68,
+          23
+        ],
+        [
+          91,
+          18
+        ],
+        [
+          97,
+          38
+        ],
+        [
+          103,
+          53
+        ],
+        [
+          116,
+          54
+        ],
+        [
+          125.08,
+          52.6
+        ],
+        [
+          154.08,
+          48.6
+        ],
+        [
+          159,
+          47
+        ]
+      ],
+      "stops": [
+        "manor",
+        "sophia",
+        "footbridge"
+      ],
+      "cameras": "packages/world/waypoints.js#villageOrigins[0..2]"
+    }
+  ],
+  "lab": {
+    "title": {
+      "en": "Manor to footbridge",
+      "sk": "Od kaštieľa k lávke"
+    },
+    "href": "production.html#river-walk-2026"
+  }
+}

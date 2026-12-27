@@ -14,8 +14,8 @@ The [first Lab scene](../../kosice/square.md) includes a provisional 2026 cathed
 
 | Landmark | Inventory | Village models | Isolated study |
 | --- | --- | --- | --- |
-| St Sophia · Kostol sv. Žofie | [Church and adjoining estate](sophia/evidence.md) | [1955](sophia/versions/1955.md) · [2026](sophia/versions/2026.md) | [1910](sophia/versions/1910.md) |
-| Šerédy manor · Kaštieľ Šerédiovcov | [Manor and exhibition](manor/evidence.md) | [1955](manor/versions/1955.md) · [2026](manor/versions/2026.md) | — |
+| St Sophia · Kostol sv. Žofie | [Church and adjoining estate](../../places/sk/localities/zborov/landmarks/sophia/evidence.md) | [1955](../../places/sk/localities/zborov/landmarks/sophia/versions/1955/brief.md) · [2026](../../places/sk/localities/zborov/landmarks/sophia/versions/2026/brief.md) | [1910](../../places/sk/localities/zborov/landmarks/sophia/versions/1910/brief.md) |
+| Šerédy manor · Kaštieľ Šerédiovcov | [Manor and exhibition](../../places/sk/localities/zborov/landmarks/manor/evidence.md) | [1955](../../places/sk/localities/zborov/landmarks/manor/versions/1955/brief.md) · [2026](../../places/sk/localities/zborov/landmarks/manor/versions/2026/brief.md) | — |
 | St Margaret · Kostol sv. Margity Antiochijskej | [Parish church](margaret/evidence.md) | [1955](margaret/versions/1955.md) · [2000+](margaret/versions/2026.md) | — |
 | St Anne · Kaplnka sv. Anny | [Chapel](chapel/evidence.md) | [1955](chapel/versions/1955.md) · [2000+](chapel/versions/2026.md) | — |
 | Rákóczi manor · Rákociho kaštieľ | [Sources](rakoczi/evidence.md) | — | [1910](rakoczi/versions/1910.md) |

@@ -1,10 +1,10 @@
 # St Sophia · evidence
 
-[Workflow](../README.md) · [1910](versions/1910.md) · [1955](versions/1955.md) · [2026](versions/2026.md)
+[Workflow](../../../../../../docs/landmarks/README.md) · [1910](versions/1910/brief.md) · [1955](versions/1955/brief.md) · [2026](versions/2026/brief.md)
 
-**Kostol sv. Žofie** · `sophia` · [site frame 1](../../../packages/world/heritage.js). The lost **Rákóczi residence** joined the church. Its roof, windows and clearance have a separate history. Never assign that residence to [Šerédy manor](../manor/evidence.md) or the hilltop castle.
+**Kostol sv. Žofie** · `sophia` · [site frame 1](../../../../../../packages/world/heritage.js). The lost **Rákóczi residence** joined the church. Its roof, windows and clearance have a separate history. Never assign that residence to [Šerédy manor](../manor/evidence.md) or the hilltop castle.
 
-The [municipal series and postcards](../../../research/village/images.md#rakoczi-estate-and-st-sophia) supply the historical dates below. R16–45 use the years printed under the images. R26 is a later painting. R46–59 show the restored hall without a confirmed capture year. The [estate study](../../../research/landmarks/rakoczi-manor.md) explains conflicting clearance dates. A39 and A88 remain catalogue references until the journal is retrieved.
+The [municipal series and postcards](../../../../../../research/village/images.md#rakoczi-estate-and-st-sophia) supply the historical dates below. R16–45 use the years printed under the images. R26 is a later painting. R46–59 show the restored hall without a confirmed capture year. The [estate study](../../../../../../research/landmarks/rakoczi-manor.md) explains conflicting clearance dates. A39 and A88 remain catalogue references until the journal is retrieved.
 
 ## Before the fire and after the war
 

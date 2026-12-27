@@ -1,0 +1,37 @@
+{
+  "id": "sk.zborov.footbridge",
+  "version": "1955",
+  "kind": "landmark",
+  "entry": {
+    "path": "../../../../../../../../packages/world/valley.js",
+    "export": "settlement"
+  },
+  "parameters": {
+    "year": {
+      "type": "integer",
+      "default": 1955
+    },
+    "span": {
+      "type": "survey key",
+      "default": "old-0"
+    }
+  },
+  "dependencies": [],
+  "frame": {
+    "units": "m",
+    "crs": "EPSG:8353",
+    "axes": "u = E + 255840, v = −1167770 − N",
+    "datum": "packages/world/SOURCES.md",
+    "transform": "packages/world/atlas.js#at"
+  },
+  "anchors": [
+    [
+      125,
+      52
+    ],
+    [
+      154,
+      48
+    ]
+  ]
+}

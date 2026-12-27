@@ -15,3 +15,8 @@ Zborov has municipality code `SK0411519961` in the [2021 census comparison](../.
 ## Other evidence and studies
 
 [Landmark states](../../../../docs/landmarks/README.md#zborov) include a 1910 estate study. [Current visits](../../../../docs/worlds.md) distinguish working routes from untested connections. Individual [street types](../../../../docs/street-materials.md) reproduce features in local coordinates. The [fictional SNP walk](https://zborov-lab.bodikp.chatgpt.site/street-atlas.html#walk/0) uses a representative cross section. Its twenty households have no mapped parcel assignment.
+
+
+## Manor to footbridge · Od kaštieľa k lávke
+
+[Visits](../../../../worlds/sk/zborov/README.md) · [Manor](landmarks/manor/README.md) · [St Sophia](landmarks/sophia/README.md) · [Footbridge](landmarks/footbridge/README.md)

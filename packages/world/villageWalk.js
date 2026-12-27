@@ -2,13 +2,11 @@ import {lane} from './sariska.js'
 import {old} from './rooftops.js'
 import {station} from './roads.js'
 import {at} from './atlas.js'
-// A proposed visit in each street network. Coordinates are independent of camera
-// animation. Movement always passes through the same body as the joystick.
+import earlier from '../../scenes/locations/zborov/river-walk/1955/scene.json' with {type:'json'}
+import current from '../../scenes/locations/zborov/river-walk/2026/scene.json' with {type:'json'}
+// The same dated stations drive the Lab and visitor walks.
 export function walkLine(year){
- return [[-7,141],[0,140],...(year===1955
-   ?[[0,122],[-3,94],[0,83],[15,68],[28,46],[43,34],[60,53],[77,76],[116,68],[118,48]]
-   :[[18,133],[28,117],[39,97],[40,93],[39,64],[41,51],[43,34],[51,23],[68,23],[91,18],[97,38],[103,53],[116,54]]),
-   ...(year===1955?[[125,52],[154,48]]:[[125.08,52.6],[154.08,48.6]]),[159,47]]
+ return (year===1955?earlier:current).views[0].path.map(point=>point.slice())
 }
 export function streetLine(year){
  return year===1955

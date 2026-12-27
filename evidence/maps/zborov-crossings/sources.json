@@ -1,0 +1,19 @@
+{
+  "sources": [
+    {
+      "id": "OSM-277881848",
+      "type": "map",
+      "date": null,
+      "places": [
+        "sk.zborov"
+      ],
+      "subjects": [
+        "footbridge"
+      ],
+      "source": "https://www.openstreetmap.org/way/277881848",
+      "credit": "OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "notes": "Partial trace for the modern Kamenec footbridge. The 1955 deck is independently inferred."
+    }
+  ]
+}

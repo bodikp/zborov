@@ -22,6 +22,14 @@ with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
     shutil.copytree(root/'packages/world',src)
     shutil.copytree(root/'packages/renderer',stage/'packages/renderer')
     shutil.copytree(root/'assets',stage/'assets')
+    # Stage only the walking stations, never the complete authoring records.
+    for era in ('1955','2026'):
+        key=Path('scenes/locations/zborov/river-walk')/era/'scene.json'
+        points=json.loads((root/key).read_text())['views'][0]['path']
+        if not all(len(pair)==2 and all(type(n) in (int,float) for n in pair) for pair in points):
+            raise ValueError(key)
+        (stage/key).parent.mkdir(parents=True,exist_ok=True)
+        (stage/key).write_text(json.dumps({'views':[{'path':points}]}))
     os.chdir(src)
     for name in ['app.js','input.js','history.js','ui.html']:copy(app/name,src/name)
     shutil.copytree(app/'language',src/'language')

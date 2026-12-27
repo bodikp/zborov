@@ -1,65 +1,20 @@
-# St Sophia · 2026
+---
+revision: null
+achieved:
+  accuracy: null
+  realism: null
+  coverage: null
+---
 
-[Inventory](../evidence.md) · [How to update](../../README.md) · Restored concert hall · existing model
+# St Sophia · Kostol sv. Žofie · 2026
 
-Work from the completed exterior and restored hall. The façade in R38 predates the 2022 opening. Treat museum panels, chairs, the hanging painting and ceremonial fittings as a dated arrangement. The 2026 event supplies a check on what changed since the undated hall series.
+[Brief and decisions](brief.md) · [Evidence](evidence.json)
 
-The [envelope](../../../../packages/world/heritage.js) and [interior](../../../../packages/world/insideVillage.js) also feed the village. Check whether an edit affects the isolated study, the village or both. The study adds [trim](../../../../packages/world/landmarkFinish.js), [material recipes](../../../../assets/materials/architecture.js) and [estimated grounds](../../../../apps/asset-lab/landmark-grounds.js).
-
-## Source selection
-
-| Sources | Use | Feature | Limits |
-| --- | --- | --- | --- |
-| R38 | Compare | Tower heads, roof breaks, eaves and window rhythm | Ignore poles, trees, caption and foreground. Recheck the five-year gap. |
-| R36 | Partial | Rear corner, unblocked window pediments and north cap | Ignore scaffold, sheeting, damp exposed base, finish and all hidden tower edges. |
-| R24 | Partial | Cross relative to entrance wall | Ignore excavation, workers, temporary grade and patched windows. |
-| R27 R28 R37 R39 | Partial | Surround, retained arches, springing points and upper openings | Ignore infill, bare masonry colour, equipment and floor level. Check survival against R46–59. |
-| R46 R47 R50 R51 R55 | Compare | Vault sequence, aisle axis and end openings from both directions | Fit the shell first. Exclude seat edges, lights and loose panels from structural checks. |
-| R48 R49 R56 R57 | Compare | Pier spacing, upper arcades and parapet height | Use fixed masonry. Moving lights and chairs cannot set scale. |
-| R52 R53 R54 | Compare | Platform edge, door return, memorial and distance to pier | Check recess geometry separately from decoration and furniture. |
-| R58 R59 | Partial | Elevated sightlines to pier bases and stage edge | Ignore all seats, their shadows and the blocked foot of the stage. R59 has a large residual. |
-| R47 R48 R49 R50 R53 | Support | Paver proportions, veined trim, smooth plaster, contact shadows and window light | Use visible surfaces only. Treat changing light, exhibits and furniture as appearance references. No absolute colour or product identification. |
-| R38 | Support | Relative contrast of plaster, red field and green caps | Do not sample absolute colours from one exposure. |
-| R18 R19 R20 R21 R22 R23 R32 | Support | Vault centring, rebuilt supports and exposed courses | Separate new work from retained fabric. No present brick finish follows from this. |
-| R40 R41 R42 R43 R44 R45 | Support | Parapet construction, finished floor pattern and pier bands | Use R43 for the upper gallery only. Disregard unfinished edges. |
-| LM-142 | Support | Three bays of the surround | Crop of R54. Never count the two as independent checks. |
-| LM-143 LM-144 LM-143-8730 LM-143-8736 LM-143-8737 | Support | Event layout, pier bands and sanctuary picture in March 2026 | Cameras need placing. Ignore the crowd, cross, instruments and coloured lights. |
-| LM-143-8732 LM-148 | Support | Tower silhouette and side fenestration from additional views | Dusk and uncertain exposure dates preclude colour matching. |
-| LM-145 LM-145-51425 LM-145-51427 LM-145-51428 | Support | Location of stage below two windows, central recess in 2023 | One concert. Disregard coloured spotlights and performers. |
-| LM-117 LM-146 | Support | Completion and opening sequence, empty nave | An opening announcement alone cannot date each image. |
-| OSM-50952090 | Support | Locate the church in the modern grid | Use the survey frame to check identity. Do not scale windows from the footprint. |
-| ML-LIMEWASH ML-SMOOTH ML-BEAVER ML-SEAM ML-SANDSTONE ML-PLANED ML-LAWN | Support | Material response and repeat scale | Analogies only. Local type, wear, pigment and ground cover remain provisional. |
-| R01 R02 R03 R04 R05 R06 R07 R08 R09 R10 R11 R12 R13 R14 R15 | Context | Prewar fabric, fire, damage and repairs | Trace change only. Do not reinstate lost fittings or broken caps. |
-| R16 R29 R30 R31 R33 R34 | Context | Crypt, old flooring and temporary assemblies | No evidence of these exposed surfaces or this seat layout today. |
-| K13 K25 LM-003 LM-004 LM-005 RK-02 | Context | Earlier massing and adjoining estate | Check continuity before carrying over even one opening. |
-| R17 R25 R35 R26 K19 K22 Z08 RK-01 | Exclude | Portraits, painting and lost residence | Unsuitable for measurements of the surviving church. |
-| A39 A88 RK-03 RK-04 RK-05 RK-06 RK-07 | Context | Lost manor and clearance accounts | Separate site history. A39, A88 and the journal remain uninspected. |
-| LM-149 | Context | Municipal guide | The opening-hours graphic cannot establish proportions. |
-| LM-176 | Pending | Concert footage | Check cuts and record exact time ranges and camera motion before selecting any frame. |
-| LM-075 LM-147 | Pending | Listing and related press coverage | Establish independent observations and dates. |
-| MP-073 MP-130 MP-171 MP-079 | Pending | Boundary and aerial change | Confirm sheet and flight dates for this parcel before reuse. |
-| MP-164 MP-094 MP-095 | Pending | Roof shape and spot heights | Acquire actual coverage, acquisition date and datum first. |
-
-## Decisions
-
-| Feature | Sources | Model choice | Confidence and reason | Verification or gap |
-| --- | --- | --- | --- | --- |
-| Tower profiles | R38 R36 LM-143-8732 | Keep flared metal caps over the twin towers, with a separate red nave roof. | High for silhouette across dates. Panel widths are inferred. | Compare rear return in R36 and cap edges against the dusk sky before altering heights. |
-| Vaults and piers | R46 R50 R55 R48 R20 R22 R41 | Use the rendered two-level arcade with distinct bands and upper rail. Preserve the rebuilt supports. | High for layout from opposite directions. Springing depth is less certain. | Check both ends from fixed cameras and sight down each side aisle. |
-| Memorial | R27 R52 R54 R57 | Model a pointed surround with three internal bays beside the platform. | High for bay count. Pier clearance remains uncertain. | Reverse the view in R57 before moving either the pier or the memorial. |
-| Sanctuary picture | R52 LM-145-51427 LM-143-8736 | Keep the existing recess. Document the framed painting as an unresolved 2026 addition. | High for its presence at the event. Permanence is unknown. | Obtain an event-free 2026 view. Do not assume the painting and cross share the same history. |
-| Seating and stage | R47 R50 R53 R58 R59 LM-143-8736 | Retain a raised platform and movable chair blocks with a central aisle. | Medium. Multiple views show the aisle but arrangements vary. | Verify platform height at the marble doorway independently of chair spacing. |
-| Surface and light | R38 R43 R50 ML-LIMEWASH ML-BEAVER | Use pale textured plaster, scaled roof courses, warm floor and diffuse window light. | Medium for colour relationships. Low for specific pigment or coating. | Use neutral exposures. Keep stage lighting out of the material and fixed daylight bake. |
-| Floor and pier trim | R47 R48 R49 R50 R53 R44 | Separate the short warm pavers, pale gallery and veined grey trim in the mesh. The rolled profiles still need work. | High for the visual distinction and profiles. Low for composition and exact unit dimensions. | Check joint count across the step and vein direction at the jamb. R44 shows the shape during works only. |
-| Surface response | R38 R46 R47 R48 R50 R53 R56 ML-LIMEWASH ML-BEAVER | Keep the restored facade clean with a 6 mm roll. Limit splash and sill deposits to marked outward faces. Soften distant floor grain and give bounced hall light a warmer balance. | High for relative roof and plaster contrast, low for the precise grain and lighting. | Inspect a neutral close view of the plaster and a measured aisle section. |
-
-## Review
-
-**Shared finish pass based on `e1c9fe5`.** Compared R38 and every view from R46 through R57 by eye at the saved poses. The updated roof reads redder against the pale field in R38. R46, R56 and R57 show warmer vaults on the last pass, though the simulated galleries still have too much dark edging. R47, R48 and R49 retain a dry pier base and less floor speckle. The chairs and windows differ in R50, R51 and R55. R52, R53 and R54 still show a skewed platform edge, an overly regular memorial and missing local wall losses. Leave those losses unpainted until their date and position are secure. See the [shared tests](../../surface-review.md).
+**Shared finish pass based on `e1c9fe5`.** Compared R38 and every view from R46 through R57 by eye at the saved poses. The updated roof reads redder against the pale field in R38. R46, R56 and R57 show warmer vaults on the last pass, though the simulated galleries still have too much dark edging. R47, R48 and R49 retain a dry pier base and less floor speckle. The chairs and windows differ in R50, R51 and R55. R52, R53 and R54 still show a skewed platform edge, an overly regular memorial and missing local wall losses. Leave those losses unpainted until their date and position are secure. See the [shared tests](../../../../../../../../docs/landmarks/surface-review.md).
 
 **Released finishes**
 
-Compared the 2026 working tree based on `7834dad` by eye against all 13 Compare views, using the registered poses, door states and Cycles lighting. The [shared finish code](../../../../packages/world/landmarkFinish.js) now distinguishes the floor, gallery and veined trim on the original daylight charts. The village and the isolated study use the same surface assignments. No camera moved.
+Compared the 2026 working tree based on `7834dad` by eye against all 13 Compare views, using the registered poses, door states and Cycles lighting. The [shared finish code](../../../../../../../../packages/world/landmarkFinish.js) now distinguishes the floor, gallery and veined trim on the original daylight charts. The village and the isolated study use the same surface assignments. No camera moved.
 
 | Views | Observed result and remaining work |
 | --- | --- |
@@ -71,7 +26,7 @@ Compared the 2026 working tree based on `7834dad` by eye against all 13 Compare 
 
 ### Baseline camera checks
 
-Baseline at [92bcb4d](https://github.com/bodikp/zborov/commit/92bcb4d). The [recorded fits](../../../../.agents/skills/calibrate-camera/references/photo-lab.md#how-close-is-the-fit) give mean point offsets of 0.93% of image width on R38, 2.35% on R36 and 1.69% on R50. These include the original points before any new exclusions. R54 still puts the pier too close to the surround. R59 reaches 5.37%. The front seating appears low in R50.
+Baseline at [92bcb4d](https://github.com/bodikp/zborov/commit/92bcb4d). The [recorded fits](../../../../../../../../.agents/skills/calibrate-camera/references/photo-lab.md#how-close-is-the-fit) give mean point offsets of 0.93% of image width on R38, 2.35% on R36 and 1.69% on R50. These include the original points before any new exclusions. R54 still puts the pier too close to the surround. R59 reaches 5.37%. The front seating appears low in R50.
 
 The newly catalogued March event views are independent candidates for the next check. They have no registered cameras yet. Check the painting and pier bands first, then record the tested revision, visible region, discrepancies and any revised decision here.
 
@@ -79,7 +34,7 @@ The newly catalogued March event views are independent candidates for the next c
 
 Inspected all 13 Compare and 8 Partial views side by side in the offline Photo Lab. Each used the saved pose, crop, aspect, door state and Cycles daylight. The links reopen the corresponding live cameras and may show a later build. The notes describe the baseline, before the local material trial.
 
-Start with a single side bay seen in R46, R48 and R56. The barrel and flat gallery underside in [the hall mesh](../../../../packages/world/insideVillage.js) cannot make the curved intersections in these views. Recheck the sanctuary returns before moving a pier. Keep the dates and temporary fittings in **Source selection** above separate from these structural checks.
+Start with a single side bay seen in R46, R48 and R56. The barrel and flat gallery underside in [the hall mesh](../../../../../../../../packages/world/insideVillage.js) cannot make the curved intersections in these views. Recheck the sanctuary returns before moving a pier. Keep the dates and temporary fittings in **Source selection** above separate from these structural checks.
 
 **Where to recheck the marks.** These are projections of the saved 3D points relative to their marked image positions, rounded to pixels at the register width. They can expose a bad correspondence as well as a mesh error.
 
@@ -88,7 +43,7 @@ Start with a single side bay seen in R46, R48 and R56. The barrel and flat galle
 - At 485 px in R53 the lintel centre is 4 px left and 2 px high. The rear floor corner is 72 px left and 11 px low. Check the identity of the corner and the wide-angle crop.
 - At 485 px in R54 the medallion point is 1 px left and 3 px high. The adjacent 4.03 pier point is 86 px left and 51 px high. Preserve the three bay centres until the pier can be checked from the reverse view.
 
-The [surface trial](../../surface-review.md) favours short warm pavers, veined grey trim and quieter plaster in R47, R48, R50 and R53. R38 still needs a shaped metal edge. Dimensions, stone type and pigment remain provisional.
+The [surface trial](../../../../../../../../docs/landmarks/surface-review.md) favours short warm pavers, veined grey trim and quieter plaster in R47, R48, R50 and R53. R38 still needs a shaped metal edge. Dimensions, stone type and pigment remain provisional.
 
 #### Compare
 

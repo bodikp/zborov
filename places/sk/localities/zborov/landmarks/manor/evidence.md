@@ -1,10 +1,10 @@
 # Šerédy manor · evidence
 
-[Workflow](../README.md) · [1955](versions/1955.md) · [2026](versions/2026.md)
+[Workflow](../../../../../../docs/landmarks/README.md) · [1955](versions/1955/brief.md) · [2026](versions/2026/brief.md)
 
-**Kaštieľ Šerédiovcov** · `manor` · [site frame 0](../../../packages/world/heritage.js). The village manor is distinct from the residence attached to [St Sophia](../sophia/evidence.md) and the hilltop castle. The exhibition covers the Makovica estate. Its objects do not establish how this house was furnished in 1955.
+**Kaštieľ Šerédiovcov** · `manor` · [site frame 0](../../../../../../packages/world/heritage.js). The village manor is distinct from the residence attached to [St Sophia](../sophia/evidence.md) and the hilltop castle. The exhibition covers the Makovica estate. Its objects do not establish how this house was furnished in 1955.
 
-Use the [municipal series](../../../research/village/images.md#seredy-manor) with the [opening and restoration sources](../../../research/landmarks/README.md#manors-and-exhibitions). S01–02 are probably pre-fire. S21–33 only have broad dates. The municipality dates the restoration to 2023 and exhibition opening to 29 August 2024. These milestones do not date every photograph.
+Use the [municipal series](../../../../../../research/village/images.md#seredy-manor) with the [opening and restoration sources](../../../../../../research/landmarks/README.md#manors-and-exhibitions). S01–02 are probably pre-fire. S21–33 only have broad dates. The municipality dates the restoration to 2023 and exhibition opening to 29 August 2024. These milestones do not date every photograph.
 
 ## Pre-fire, fire and surviving fabric
 

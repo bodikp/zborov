@@ -2,7 +2,7 @@
 
 [Workflow](../README.md) · [2000+](versions/2026.md) · [1955 study](versions/1955.md)
 
-**Kostol sv. Margity Antiochijskej** · `margaret` · [site frame 2](../../../packages/world/heritage.js). The single pale tower belongs to the parish church. Its southern Rákóczi oratory is part of the church. The octagonal [St Anne’s chapel](../chapel/evidence.md) stands separately inside the same boundary. [St Sophia](../sophia/evidence.md) has twin towers on another parcel.
+**Kostol sv. Margity Antiochijskej** · `margaret` · [site frame 2](../../../packages/world/heritage.js). The single pale tower belongs to the parish church. Its southern Rákóczi oratory is part of the church. The octagonal [St Anne’s chapel](../chapel/evidence.md) stands separately inside the same boundary. [St Sophia](../../../places/sk/localities/zborov/landmarks/sophia/evidence.md) has twin towers on another parcel.
 
 The dates below describe [registered sources](../../../research/landmarks/README.md). Capture dates for the three municipal photographs remain unknown. Treat LM-MARG-01–11 as one Commons collection with several viewpoints, LM-MARG-21–31 as a separate August 2012 visit, and repeated crops as a single observation. Publisher links supply the originals and individual reuse terms. Keep the photographs out of the mesh, texture maps and repository.
 

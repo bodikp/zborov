@@ -4,6 +4,7 @@ import {existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'n
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {scopedStudies, zborov, district, examples} from '../apps/asset-lab/study-scopes.js';
+import {listedScenes} from './reconstruction.mjs';
 import {districtPhotos} from '../bardejov/inventory.mjs';
 import {kosicePhotos} from '../kosice/inventory.mjs';
 import {readCollections} from '../research/collections.mjs';
@@ -72,13 +73,18 @@ export function placeInventories(zborov, base = root) {
     places.push({key, name:name.en === name.sk ? name.en : name.en + ' / ' + name.sk,
       kind:'local', links, era, studies:scenes, file:rows.length ? 'places/' + key + '.json' : null, data:{rows}});
   }
+  for(const {key,...study} of listedScenes(base)){
+    const owner=places.find(p=>p.key===key);
+    if(!owner)throw Error('No Lab scope for '+key);
+    (owner.studies??=[]).push(study);
+  }
   return places;
 }
 
 export function localStudies(places) {
-  return places.filter(p => p.kind === 'local').flatMap(p => {
+  return places.filter(p => p.studies?.length || p.links?.scene).flatMap(p => {
     const scope = {id:'sk.' + p.key, name:p.name};
-    const scenes = p.links.scene ? [{title:'Local study', sk:'Miestna štúdia', year:p.era, href:p.links.scene}] : p.studies;
+    const scenes = p.links?.scene ? [{title:'Local study', sk:'Miestna štúdia', year:p.era, href:p.links.scene}] : p.studies;
     return scenes.map(s => ({...s, scope, group:'Local studies', detail:s.sk}));
   });
 }
@@ -107,7 +113,8 @@ export function placePages(places, source = join(root, 'apps/asset-lab')) {
     if (!template.includes(marker)) throw Error('Missing place list in ' + name);
     return template.replace(marker, () => content);
   };
-  const builtIn = scope => studyLinks(scopedStudies.filter(s => s.scope === scope));
+  const builtIn = scope => studyLinks([...scopedStudies.filter(s=>s.scope===scope),
+    ...(places.find(p=>'sk.'+p.key===scope.id)?.studies??[])]);
   return {
     'photos.html': page('photos.html', '<!-- photo inventories -->', selector),
     'places.html': page('places.html', '<!-- local studies -->', cards)

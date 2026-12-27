@@ -1,0 +1,17 @@
+---
+id: sk.zborov
+version: 1955
+era: "1955"
+scope: sk.zborov
+viewing: street
+target:
+  accuracy: 2
+  realism: 2
+  coverage: 1
+---
+
+# Zborov · 1955
+
+Walk from Šerédy manor past St Sophia to the Kamenec footbridge and back. Check orientation, steps, sightlines and ground contact. Leave interiors, close surface inspection and distant streets to separate reviews. Retain the provisional postwar exteriors. The modern bridge does not establish the earlier structure.
+
+[Selection](evidence.json) · [Implementation](world.json) · [Review](review.md)

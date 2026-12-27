@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {existsSync,readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {records,resolveWorld,entryFile} from '../tools/reconstruction.mjs';
+import {walkLine,passage} from '../packages/world/villageWalk.js';
+import {villageOrigins} from '../packages/world/waypoints.js';
+import {placeInventories,placePages,localStudies} from '../tools/build-places.mjs';
+import {readImages} from '../tools/build-images.mjs';
+
+test('each visit resolves the correct assets, stops and Lab view for the Kamenec walk',()=>{
+  const places=placeInventories(readImages());
+  const page=placePages(places)['places.html'];
+  for(const year of [1955,2026]){
+    const world=resolveWorld('sk.zborov@'+year);
+    const walk=world.scenes.find(s=>s.id==='sk.zborov.river-walk');
+    const line=walkLine(year);
+    assert.deepEqual(walk.views[0].path,line);
+    assert.deepEqual(walk.instances.map(i=>i.id),['manor','sophia','footbridge']);
+    walk.instances.forEach(({model},i)=>{
+      assert.equal(model.version,String(year));
+      const [u,v]=villageOrigins[i][1];
+      assert(line.some(p=>p[0]===u&&p[1]===v));
+    });
+    assert.equal(Math.round(passage(year).length),year===1955?279:272);
+    assert(page.includes('href="'+walk.lab.href+'"'));
+    assert(localStudies(places).some(r=>r.href===walk.lab.href && r.year===String(year)));
+  }
+});
+
+test('version records lead to the implementation and its own selection and judgment',()=>{
+  const assets=records('asset');
+  for(const type of ['asset','scene','world'])for(const state of records(type).values()){
+    for(const file of ['brief.md','review.md','evidence.json'])assert(existsSync(join(state.folder,file)),join(state.folder,file));
+    const evidence=JSON.parse(readFileSync(join(state.folder,'evidence.json')));
+    assert(evidence.sources.length||evidence.gap,state.record.id);
+    if(type==='asset')entryFile(state);
+    for(const {id,version} of state.record.dependencies??[])assert(assets.has(id+'@'+version),id);
+    for(const {asset,version} of state.record.instances??[])assert(assets.has(asset+'@'+version),asset);
+  }
+});

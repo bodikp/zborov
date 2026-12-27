@@ -119,23 +119,55 @@ export function checkEvidence(write = false) {
   const views = new Map([...registerLandmarks(),...cathedralViews()].map(v => [v.id, v]));
   const summary = [];
   const index = read('README.md');
-  const sites = readdirSync(root,{withFileTypes:true}).filter(e=>e.isDirectory()).map(e=>e.name);
+  const sites = [...index.matchAll(/\]\(([^)]+)\/evidence\.md\)/g)].map(m=>m[1]);
   for (const site of sites.sort()) {
     assert(index.includes('](' + site + '/evidence.md)'), 'Missing landmark index link for ' + site);
     const path = site + '/evidence.md';
     const original = read(path);
     // A source may have a second local pose against the prewar estate.
     // Preserve the independent Photo Lab record for the church today.
+    const key=site.split('/').at(-1);
     const local=new Map(views);
-    const study=studies.find(s=>s.id===site);
+    const study=studies.find(s=>s.id===key);
     for(const v of study?.views??[]){
       const links=sources.get(v.id)?.links??[];
       const photo=links.find(l=>l.url===v.photo||l.url===v.source)?.url;
       assert(photo,'Missing study source '+v.id);
-      local.set(v.id,{site,id:v.id,photo,pose:v.eye,points:v.points,year:study.year});
+      local.set(v.id,{site:key,id:v.id,photo,pose:v.eye,points:v.points,year:study.year});
     }
-    const {text, records} = inventory(original, site, sources, local, write);
+    const {text, records} = inventory(original, key, sources, local, write);
     if (write && original !== text) writeFileSync(new URL(path, root), text);
+    if (site.startsWith('../')) {
+      const versions=readdirSync(new URL(site+'/versions/',root)).sort();
+      assert(versions.length,site+' No versions');
+      for(const year of versions){
+        const dir=site+'/versions/'+year+'/';
+        const file=dir+'brief.md';
+        assert(text.includes('](versions/'+year+'/brief.md)'),path+' Missing state '+year);
+        assert(index.includes(']('+file+')'),'Missing index link to '+file);
+        const selection=JSON.parse(read(dir+'evidence.json')).sources;
+        const matched=new Set();
+        const rows=selection.map(({id,use,camera,partial,notes,limits})=>{
+          if(use==='compare'){
+            assert.equal(camera,id,file+' Missing camera for '+id);
+            matched.add(id);
+          }
+          const role=partial?'Partial':use[0].toUpperCase()+use.slice(1);
+          return '| '+[id,role,notes,limits].join(' | ')+' |';
+        });
+        if(matched.size){
+          const cameras=JSON.parse(read(dir+'cameras.json'));
+          assert.deepEqual(new Set(cameras.ids),matched);
+          assert(existsSync(new URL(dir+cameras.register,root)));
+        }
+        const brief=read(file).replace('## Source selection','## Source selection\n'+rows.join('\n'));
+        assert(read(dir+'review.md').includes('achieved:'));
+        const label=key+'/versions/'+year+'.md';
+        const count=checkVersion(brief,label,records);
+        summary.push(label+' · '+records.size+' sources classified · '+count+' decisions');
+      }
+      continue;
+    }
     const versions = readdirSync(new URL(site + '/versions/', root)).filter(name => name.endsWith('.md')).sort();
     assert(versions.length, site + ' No versions');
     for (const version of versions) {

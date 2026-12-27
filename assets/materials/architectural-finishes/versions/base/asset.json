@@ -1,0 +1,20 @@
+{
+  "id": "architectural-finishes",
+  "version": "base",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../architecture.js",
+    "export": "finishLibrary"
+  },
+  "parameters": {
+    "cpu": {
+      "type": "boolean",
+      "default": false
+    },
+    "recipes": {
+      "type": "registry",
+      "source": "architecture"
+    }
+  },
+  "dependencies": []
+}

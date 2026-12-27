@@ -1,0 +1,12 @@
+{
+  "register": "../../../../../../../../tools/landmark-register.mjs",
+  "subject": "manor",
+  "ids": [
+    "S21",
+    "S22",
+    "S23",
+    "S18",
+    "S19",
+    "S20"
+  ]
+}

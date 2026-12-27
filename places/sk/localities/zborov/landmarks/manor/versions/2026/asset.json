@@ -1,0 +1,31 @@
+{
+  "id": "sk.zborov.manor",
+  "version": "2026",
+  "kind": "landmark",
+  "entry": {
+    "path": "../../../../../../../../packages/world/heritage.js",
+    "export": "landmarks"
+  },
+  "parameters": {
+    "modern": {
+      "type": "boolean",
+      "default": true
+    },
+    "isolated": {
+      "type": "boolean",
+      "default": false
+    },
+    "group": {
+      "type": "index",
+      "default": 0
+    }
+  },
+  "dependencies": [
+    {
+      "id": "architectural-finishes",
+      "version": "base"
+    }
+  ],
+  "modelKey": "manor",
+  "era": "2026"
+}

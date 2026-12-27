@@ -7,9 +7,9 @@ Keep the village's established IDs and working files. Use [village history](../r
 | Target | Where decisions live | Boundary to check |
 | --- | --- | --- |
 | 1680 | [Historical reconstruction](../packages/world/fabric.js) and [castle sources](../research/castle/README.md) | Confirm the estate phase and landscape separately. Modern parcels have no automatic historical authority. |
-| Around 1910 | [St Sophia](../docs/landmarks/sophia/versions/1910.md) and [Rákóczi manor](../docs/landmarks/rakoczi/versions/1910.md) | Isolated studies. Do not populate a whole village from the estate. |
-| 1955 | [Map MP-073](../research/maps/README.md), [manor chronology](../research/landmarks/rakoczi-manor.md), [St Sophia](../docs/landmarks/sophia/versions/1955.md) | Use the 1∶5,000 map for placement, check the flight year, and retain uncertainty about postwar ruins. |
-| 2026 | [Building and road audit](../packages/world/geo/release/audit.json), [review](../packages/world/geo/release/review.json), [Duklianska](../scenes/locations/zborov/duklianska/2026/README.md), [St Sophia](../docs/landmarks/sophia/versions/2026.md) | Separate survey measurements, panorama estimates, inferred house families and reviewed exceptions. |
+| Around 1910 | [St Sophia](../places/sk/localities/zborov/landmarks/sophia/versions/1910/brief.md) and [Rákóczi manor](../docs/landmarks/rakoczi/versions/1910.md) | Isolated studies. Do not populate a whole village from the estate. |
+| 1955 | [Map MP-073](../research/maps/README.md), [manor chronology](../research/landmarks/rakoczi-manor.md), [St Sophia](../places/sk/localities/zborov/landmarks/sophia/versions/1955/brief.md) | Use the 1∶5,000 map for placement, check the flight year, and retain uncertainty about postwar ruins. |
+| 2026 | [Building and road audit](../packages/world/geo/release/audit.json), [review](../packages/world/geo/release/review.json), [Duklianska](../scenes/locations/zborov/duklianska/2026/README.md), [St Sophia](../places/sk/localities/zborov/landmarks/sophia/versions/2026/brief.md) | Separate survey measurements, panorama estimates, inferred house families and reviewed exceptions. |
 
 The visitor world offers 1680, 1955 and 2026. The [April 1684 inventory and proposed comparisons](../research/methods/periods.md) give research targets. The [1910 and 1950 farmsteads](../research/materials/study.md) and [1950 Life scenes](../docs/life-pilots.md) are illustrative. The [2000+ parish brief](../docs/landmarks/margaret/versions/2026.md) selects features from several visits for the 2026 model key.
 

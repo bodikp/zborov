@@ -157,7 +157,9 @@ function mount(v){
 
 const regional=[2026,1955].map(year=>({id:'regional-'+year,title:'Regional houses',label:'Regional houses',year,kind:'regional'}));
 const monuments=wayside.map(p=>({...p,label:p.name,title:p.sk,kind:'wayside'}));
-const scenes=[...landmarks,...studies,residential,...regional,...monuments,{id:'duklianska',title:'Duklianska',label:'Duklianska · Whole street',year:2026}];
+const walks=[1955,2026].map(year=>({id:'river-walk-'+year,kind:'walk',source:'manor',
+  title:'Manor to footbridge / Od kaštieľa k lávke',label:'Manor to footbridge',year}));
+const scenes=[...landmarks,...walks,...studies,residential,...regional,...monuments,{id:'duklianska',title:'Duklianska',label:'Duklianska · Whole street',year:2026}];
 const cameras={duklianska:3,manor:0,sophia:1,footbridge:2,village:3,'village-1955':3,
   bridge:4,margaret:5,chapel:6,valley:7,homestead:3};
 const place=$('place'),panel=$('panel'),message=$('notice');
@@ -218,7 +220,7 @@ function route(){
   stopStreet();
   $('context').textContent=kind==='demo'?'Fictional furnished yard · 2026':(title==='Zborov'?'':'Zborov · ')+title+' · '+year;
   if(property)$('context').textContent='Bardejov district · Illustrative plot · 2026';
-  const sceneId=kind==='wayside'?'village':current.source?'village-1955':kind==='regional'?(year===1955?'village-1955':'village'):id;
+  const sceneId=kind==='wayside'?'village':current.source?(year===1955?'village-1955':'village'):kind==='regional'?(year===1955?'village-1955':'village'):id;
   $('familyLink').hidden=!property&&kind!=='regional'&&kind!=='wayside';
   $('familyLink').textContent=kind==='wayside'?'Reference study':'House study';
   connectCamera($('geometry'),'./world/?scene#'+sceneId,sceneId,pose);
@@ -252,6 +254,11 @@ function route(){
     const [x,z]=at(current.u,current.v),y=H(x,z);
     engine.direct([x+42,y+37,z+55],[x,y+3,z],48);
   }else engine.village(cameras[current.source??id]);
+  if(kind==='walk'){
+    const active=engine.beginRiver();
+    press($('walk'),active);press($('fly'),!active);$('altitude').hidden=active;
+    if(!active)notice('The start of the trail is blocked.');
+  }
   distance=20;
   if(kind==='demo'){
     if(yard)showHomestead();

@@ -1,0 +1,15 @@
+---
+revision: 66ef66a
+achieved:
+  accuracy: null
+  realism: null
+  coverage: null
+---
+
+# Zborov · 1955 · Review
+
+The [route record](../../../../evidence/README.md#manor-to-footbridge) reports collision traversal in each direction at 66ef66a. Visual continuity and wayfinding remain unverified. Walk the return from the bank first.
+
+No verdict on the whole village follows from a single walk.
+
+[Brief](brief.md) · [Evidence](evidence.json)

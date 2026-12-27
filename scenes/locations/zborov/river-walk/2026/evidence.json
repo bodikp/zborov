@@ -1,0 +1,19 @@
+{
+  "sources": [
+    {
+      "id": "OSM-50952056",
+      "use": "support",
+      "limits": "Modern footprint and surface context. No registration of an entire walk."
+    },
+    {
+      "id": "OSM-50952090",
+      "use": "support",
+      "limits": "Modern footprint and surface context. No registration of an entire walk."
+    },
+    {
+      "id": "MP-167",
+      "use": "support",
+      "limits": "Modern footprint and surface context. No registration of an entire walk."
+    }
+  ]
+}

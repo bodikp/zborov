@@ -2,7 +2,7 @@
 
 Use [Shared materials](../../.agents/skills/create-material/SKILL.md) for the current procedure. This record explains the landmark experiments and the [mineral coat implementation](../../.agents/skills/create-material/references/recipes.md#use-on-another-building).
 
-[St Sophia comparisons](sophia/versions/2026.md#review) · [Šerédy manor comparisons](manor/versions/2026.md#review) · [Material catalogue](../../assets/materials/catalog.js)
+[St Sophia comparisons](../../places/sk/localities/zborov/landmarks/sophia/versions/2026/review.md) · [Šerédy manor comparisons](../../places/sk/localities/zborov/landmarks/manor/versions/2026/review.md) · [Material catalogue](../../assets/materials/catalog.js)
 
 ## Four buildings, two periods
 
@@ -22,7 +22,7 @@ The review began on `e1c9fe5`. The [catalogue](../../assets/materials/catalog.js
 - A fixed 960 × 576 WebGL render of a 6 × 3.6 m test wall compared one quad with twelve under identical lights. Previously 19.3% of pixels exceeded two levels of mean absolute RGB difference out of 255. With the continuous finish none exceeded the threshold. This isolates subdivision, with constant vertex pigment and no lightmap. [Regression tests](../../tests/mineral.test.js) check UVs, corners, wetness, exposure, ranges and reserved charts.
 - [Mineral shading](../../assets/materials/mineral.js) pairs fully coincident convex turns within one range. It leaves unmatched or ambiguous edges alone. A shader roll affects highlights only. Give silhouette edges and large projecting sills physical geometry. Independently baked panels can still show a faint line.
 - Inspected all 20 **Compare** photographs plus the visible regions of M01 and S23 beside the renders, checking saved pose, aspect, door state and Cycles availability. The fit error refers to control points. It does not measure the quality of a material.
-- See [St Sophia](sophia/versions/2026.md#review), [Šerédy manor](manor/versions/2026.md#review), [St Margaret](margaret/versions/2026.md#review) and [St Anne](chapel/versions/2026.md#review). The two parish light pages were rebaked. Both projected roof boundaries retained the same aerial sample counts. The historical models use live lighting and have no period-specific photo fit.
+- See [St Sophia](../../places/sk/localities/zborov/landmarks/sophia/versions/2026/review.md), [Šerédy manor](../../places/sk/localities/zborov/landmarks/manor/versions/2026/review.md), [St Margaret](margaret/versions/2026.md#review) and [St Anne](chapel/versions/2026.md#review). The two parish light pages were rebaked. Both projected roof boundaries retained the same aerial sample counts. The historical models use live lighting and have no period-specific photo fit.
 
 ## Original assessment
 
@@ -34,7 +34,7 @@ The shared 2026 material binding now uses separate mesh attributes for St Sophia
 
 ## Baseline and experiment
 
-The following observations describe [07682ce](https://github.com/bodikp/zborov/commit/07682ce), with a separate local material experiment. The experiment kept the production model, cameras, material library and lightmaps unchanged. The target year describes the model. The [church](sophia/evidence.md) and [manor](manor/evidence.md) inventories give dates, credits and limits for individual sources.
+The following observations describe [07682ce](https://github.com/bodikp/zborov/commit/07682ce), with a separate local material experiment. The experiment kept the production model, cameras, material library and lightmaps unchanged. The target year describes the model. The [church](../../places/sk/localities/zborov/landmarks/sophia/evidence.md) and [manor](../../places/sk/localities/zborov/landmarks/manor/evidence.md) inventories give dates, credits and limits for individual sources.
 
 ## Why the same finish looks wrong in several places
 

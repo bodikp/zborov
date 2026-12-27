@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "id": "ML-LIMEWASH",
+      "use": "support",
+      "limits": "Scale and finish analogy only."
+    },
+    {
+      "id": "ML-SMOOTH",
+      "use": "support",
+      "limits": "Scale and finish analogy only."
+    },
+    {
+      "id": "ML-SANDSTONE",
+      "use": "support",
+      "limits": "Scale and finish analogy only."
+    },
+    {
+      "id": "ML-BEAVER",
+      "use": "support",
+      "limits": "Scale and finish analogy only."
+    },
+    {
+      "id": "ML-SEAM",
+      "use": "support",
+      "limits": "Scale and finish analogy only."
+    }
+  ]
+}

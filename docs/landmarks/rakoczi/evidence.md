@@ -2,7 +2,7 @@
 
 [Landmarks](../README.md) · [1910](versions/1910.md)
 
-The vanished estate adjoined [St Sophia](../sophia/versions/1910.md). Keep its archive separate from Šerédy manor. See [the clearance accounts](../../../research/landmarks/rakoczi-manor.md). The study uses a local courtyard frame and assumed dimensions.
+The vanished estate adjoined [St Sophia](../../../places/sk/localities/zborov/landmarks/sophia/versions/1910/brief.md). Keep its archive separate from Šerédy manor. See [the clearance accounts](../../../research/landmarks/rakoczi-manor.md). The study uses a local courtyard frame and assumed dimensions.
 
 | Source | Date | Camera | Observation |
 | --- | --- | --- | --- |

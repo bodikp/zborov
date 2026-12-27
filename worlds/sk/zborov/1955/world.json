@@ -1,0 +1,46 @@
+{
+  "id": "sk.zborov",
+  "place": "sk.zborov",
+  "era": "1955",
+  "extent": "Zborov and Makovica in the village and castle survey frames",
+  "frame": {
+    "units": "m",
+    "crs": "EPSG:8353",
+    "axes": "u = E + 255840, v = −1167770 − N",
+    "datum": "packages/world/SOURCES.md",
+    "transform": "packages/world/atlas.js#at"
+  },
+  "terrain": {
+    "entry": "packages/world/land.js",
+    "source": "packages/world/SOURCES.md"
+  },
+  "scenes": [
+    {
+      "id": "sk.zborov.river-walk",
+      "version": "1955"
+    }
+  ],
+  "routes": [
+    {
+      "id": "river-walk",
+      "scene": "sk.zborov.river-walk",
+      "entry": "manor",
+      "stops": [
+        "manor",
+        "sophia",
+        "footbridge"
+      ],
+      "actions": [
+        "walk",
+        "fly"
+      ]
+    }
+  ],
+  "defaults": {
+    "year": 1955,
+    "collision": "packages/world/collision.js",
+    "composition": "packages/world/valley.js#settlement",
+    "visitor": "apps/zborov/app.js",
+    "start": "#1955/river-walk"
+  }
+}
