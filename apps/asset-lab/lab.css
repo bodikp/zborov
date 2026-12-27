@@ -192,3 +192,5 @@ a.labLink.primary:hover { background:var(--ink) }
   #castSettings label { margin:6px 0 }
   #castSettings select { font-size:14px }
 }
+
+.libHead .reviewLink { margin-left:auto; padding:6px 3px; font-size:13px; font-weight:650; color:#24563c; text-underline-offset:3px }

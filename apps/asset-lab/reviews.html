@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Asset reviews · Zborov Lab</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="study-nav.css">
+  <link rel="stylesheet" href="reviews.css">
+</head>
+<body>
+  <header class="studyNav" data-section="assets">
+    <a href="./" class="brand"><img src="mark.svg" width="32" height="32" alt="">Zborov Lab</a>
+    <button id="lang" type="button">SK</button>
+  </header>
+  <script type="module" src="study-nav.js"></script>
+  <main>
+    <div class="heading">
+      <h1 data-sk="Hodnotenia objektov">Asset reviews</h1>
+      <a href="https://github.com/bodikp/zborov/blob/main/asset-reviews.md" data-sk="Prehľad na GitHube">View on GitHub</a>
+    </div>
+    <form id="filters" role="search">
+      <input name="q" type="search" placeholder="Asset, preset or camera ID" aria-label="Search">
+      <select name="kind"></select>
+      <select name="location"></select>
+      <select name="status"></select>
+      <button type="reset" data-sk="Zrušiť filtre">Clear filters</button>
+    </form>
+    <div id="totals" role="status"></div>
+    <div class="key">
+      <span class="met" data-sk="Cieľ splnený">Target met</span>
+      <span class="near" data-sk="O stupeň nižšie">One below</span>
+      <span class="far" data-sk="O dva stupne nižšie">Two below</span>
+      <span data-sk="— Bez hodnotenia">— Unscored</span>
+      <details>
+        <summary data-sk="Ako čítať hodnotenia">How to read the scores</summary>
+        <p data-sk="Každá os má tri stupne. Cieľ vychádza zo zadania danej verzie. Kliknutím na názov otvoríte hodnotenie, zdroje a dostupné pohľady.">All three axes use levels 1 to 3. Each target comes from the version brief. Select a name for the review, sources and available views.</p>
+        <ol>
+          <li data-sk="Presnosť · vierohodná, doložená, overená">Accuracy · plausible, evidence-based, verified</li>
+          <li data-sk="Realizmus · rozpoznateľný, presvedčivý v hre, fotorealistický">Realism · recognizable, convincing in a game, photorealistic</li>
+          <li data-sk="Pokrytie · výberové, reprezentatívne, úplné">Coverage · selective, representative, comprehensive</li>
+        </ol>
+        <p data-sk="Fotografie · priradené, so zodpovedajúcou kamerou, vyhodnotené. Pre každú určenú kameru treba obe skóre aspoň v jednom výstupe. Kamery majú samostatné skóre presnosti a realizmu.">Photos · assigned, matched, scored. Each designated camera needs both scores in at least one renderer for a photo to count as scored. Camera ratings cover accuracy and realism only.</p>
+      </details>
+    </div>
+    <div id="results"></div>
+  </main>
+  <script type="module" src="reviews.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "sources": [
+    {
+      "id": "TREE-lime-tree",
+      "use": "support"
+    },
+    {
+      "id": "TREE-lime-leaf",
+      "use": "support"
+    },
+    {
+      "id": "TREE-lime-bark",
+      "use": "support"
+    }
+  ]
+}

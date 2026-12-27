@@ -25,8 +25,20 @@
       "transform": "packages/world/duklianska.js#houses and tools/g8-street.mjs#street"
     },
     {
-      "id": "trees",
-      "asset": "trees",
+      "id": "trees-apple",
+      "asset": "tree-apple",
+      "version": "base",
+      "transform": "packages/world/duklianska.js#houses and tools/g8-street.mjs#street"
+    },
+    {
+      "id": "trees-birch",
+      "asset": "tree-birch",
+      "version": "base",
+      "transform": "packages/world/duklianska.js#houses and tools/g8-street.mjs#street"
+    },
+    {
+      "id": "trees-cherry",
+      "asset": "tree-cherry",
       "version": "base",
       "transform": "packages/world/duklianska.js#houses and tools/g8-street.mjs#street"
     },

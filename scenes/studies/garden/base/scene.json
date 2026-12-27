@@ -15,8 +15,32 @@
   },
   "instances": [
     {
-      "id": "trees",
-      "asset": "trees",
+      "id": "trees-apple",
+      "asset": "tree-apple",
+      "version": "base",
+      "transform": "assets/scenes/landscapes.js#scenes.garden"
+    },
+    {
+      "id": "trees-birch",
+      "asset": "tree-birch",
+      "version": "base",
+      "transform": "assets/scenes/landscapes.js#scenes.garden"
+    },
+    {
+      "id": "trees-cherry",
+      "asset": "tree-cherry",
+      "version": "base",
+      "transform": "assets/scenes/landscapes.js#scenes.garden"
+    },
+    {
+      "id": "trees-lime",
+      "asset": "tree-lime",
+      "version": "base",
+      "transform": "assets/scenes/landscapes.js#scenes.garden"
+    },
+    {
+      "id": "trees-pear",
+      "asset": "tree-pear",
       "version": "base",
       "transform": "assets/scenes/landscapes.js#scenes.garden"
     },

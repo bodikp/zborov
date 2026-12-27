@@ -1,0 +1,44 @@
+{
+  "id": "tree-alder",
+  "version": "base",
+  "kind": "vegetation",
+  "entry": {
+    "path": "../../../growth.js",
+    "export": "buildTree"
+  },
+  "parameters": {
+    "kind": {
+      "default": "alder",
+      "choices": [
+        "alder"
+      ]
+    },
+    "size": {
+      "choices": [
+        "small",
+        "medium",
+        "large"
+      ]
+    },
+    "variant": {
+      "default": 0,
+      "choices": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "dependencies": [],
+  "variants": [
+    "alder-small",
+    "alder-medium",
+    "alder-large",
+    "alder-small-b",
+    "alder-medium-b",
+    "alder-large-b",
+    "alder-small-c",
+    "alder-medium-c",
+    "alder-large-c"
+  ]
+}

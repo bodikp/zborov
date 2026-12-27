@@ -24,8 +24,62 @@
       "transform": "assets/scenes/streets.js#streetStudies.duklianska"
     },
     {
-      "id": "trees",
-      "asset": "trees",
+      "id": "trees-alder",
+      "asset": "tree-alder",
+      "version": "base",
+      "transform": "assets/scenes/streets.js#streetStudies.duklianska"
+    },
+    {
+      "id": "trees-apple",
+      "asset": "tree-apple",
+      "version": "base",
+      "transform": "assets/scenes/streets.js#streetStudies.duklianska"
+    },
+    {
+      "id": "trees-birch",
+      "asset": "tree-birch",
+      "version": "base",
+      "transform": "assets/scenes/streets.js#streetStudies.duklianska"
+    },
+    {
+      "id": "trees-cherry",
+      "asset": "tree-cherry",
+      "version": "base",
+      "transform": "assets/scenes/streets.js#streetStudies.duklianska"
+    },
+    {
+      "id": "trees-fir",
+      "asset": "tree-fir",
+      "version": "base",
+      "transform": "assets/scenes/streets.js#streetStudies.duklianska"
+    },
+    {
+      "id": "trees-hornbeam",
+      "asset": "tree-hornbeam",
+      "version": "base",
+      "transform": "assets/scenes/streets.js#streetStudies.duklianska"
+    },
+    {
+      "id": "trees-lime",
+      "asset": "tree-lime",
+      "version": "base",
+      "transform": "assets/scenes/streets.js#streetStudies.duklianska"
+    },
+    {
+      "id": "trees-oak",
+      "asset": "tree-oak",
+      "version": "base",
+      "transform": "assets/scenes/streets.js#streetStudies.duklianska"
+    },
+    {
+      "id": "trees-pear",
+      "asset": "tree-pear",
+      "version": "base",
+      "transform": "assets/scenes/streets.js#streetStudies.duklianska"
+    },
+    {
+      "id": "trees-spruce",
+      "asset": "tree-spruce",
       "version": "base",
       "transform": "assets/scenes/streets.js#streetStudies.duklianska"
     }

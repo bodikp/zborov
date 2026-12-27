@@ -15,8 +15,56 @@
   },
   "instances": [
     {
-      "id": "trees",
-      "asset": "trees",
+      "id": "trees-alder",
+      "asset": "tree-alder",
+      "version": "base",
+      "transform": "assets/scenes/landscapes.js#scenes.river"
+    },
+    {
+      "id": "trees-beech",
+      "asset": "tree-beech",
+      "version": "base",
+      "transform": "assets/scenes/landscapes.js#scenes.river"
+    },
+    {
+      "id": "trees-birch",
+      "asset": "tree-birch",
+      "version": "base",
+      "transform": "assets/scenes/landscapes.js#scenes.river"
+    },
+    {
+      "id": "trees-fir",
+      "asset": "tree-fir",
+      "version": "base",
+      "transform": "assets/scenes/landscapes.js#scenes.river"
+    },
+    {
+      "id": "trees-hornbeam",
+      "asset": "tree-hornbeam",
+      "version": "base",
+      "transform": "assets/scenes/landscapes.js#scenes.river"
+    },
+    {
+      "id": "trees-lime",
+      "asset": "tree-lime",
+      "version": "base",
+      "transform": "assets/scenes/landscapes.js#scenes.river"
+    },
+    {
+      "id": "trees-oak",
+      "asset": "tree-oak",
+      "version": "base",
+      "transform": "assets/scenes/landscapes.js#scenes.river"
+    },
+    {
+      "id": "trees-spruce",
+      "asset": "tree-spruce",
+      "version": "base",
+      "transform": "assets/scenes/landscapes.js#scenes.river"
+    },
+    {
+      "id": "trees-willow",
+      "asset": "tree-willow",
       "version": "base",
       "transform": "assets/scenes/landscapes.js#scenes.river"
     },

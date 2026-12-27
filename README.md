@@ -6,7 +6,7 @@
 
 [Site layout](.agents/skills/world-building/references/site-layout.md) · [Files and scope](.agents/skills/world-building/references/deliverables.md) · [Slovakia](places/sk/README.md) · [Current visits](worlds/README.md) · [Visual review](.agents/skills/review-reconstruction/SKILL.md) · [Build and publish](.agents/skills/publish-world/SKILL.md)
 
-[Evidence collections](evidence/README.md) · [Places](places/sk/README.md) · [Shared assets](assets/README.md) · [Lab scenes](scenes/README.md) · [Visitor worlds](worlds/README.md)
+[Evidence collections](evidence/README.md) · [Places](places/sk/README.md) · [Shared assets](assets/README.md) · [Asset reviews](asset-reviews.md) ([Lab](https://zborov-lab.bodikp.chatgpt.site/reviews.html)) · [Lab scenes](scenes/README.md) · [Visitor worlds](worlds/README.md)
 
 [Zborov evidence](places/sk/localities/zborov/periods.md) · [Košice Old Town](evidence/collections/kosice/README.md) · [Build both sites and review the module boundaries](.agents/skills/assemble-world/references/integration.md)
 
@@ -67,7 +67,7 @@ Open `/materials.html` in the Lab build to browse 59 procedural surfaces side by
 
 ## Vegetation catalog
 
-108 modeled trees = 12 species × small, medium and large × natural, upright and irregular. The original specimen URLs select the natural form. The table reports measured natural-form heights in metres and individual leaf or needle counts for the large tree.
+[108 tree presets](assets/vegetation/trees/README.md) = 12 species assets × small, medium and large × natural, upright and irregular. The original specimen URLs select the natural form. The table reports measured natural-form heights in metres and individual leaf or needle counts for the large tree.
 
 | Slovak | English | Scientific | S | M | L | L foliage |
 | --- | --- | --- | ---: | ---: | ---: | ---: |

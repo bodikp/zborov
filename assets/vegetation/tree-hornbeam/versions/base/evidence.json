@@ -1,0 +1,16 @@
+{
+  "sources": [
+    {
+      "id": "TREE-hornbeam-tree",
+      "use": "support"
+    },
+    {
+      "id": "TREE-hornbeam-leaf",
+      "use": "support"
+    },
+    {
+      "id": "TREE-hornbeam-bark",
+      "use": "support"
+    }
+  ]
+}

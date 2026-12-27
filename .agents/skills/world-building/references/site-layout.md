@@ -21,7 +21,7 @@ For example, **Zborov · 2026** includes the atlas, the full Duklianska street a
 
 **Within a study**, keep the object or scene central. The library and search belong on the left, with settings and details on the right where the viewer supports them. Collapse side panels on narrow screens. Reuse the [study bar](../../../../apps/asset-lab/study-menu.js) for **3D**, **Photo Lab**, **Rendering**, **Evidence** and **Related tests**. Offer only actions backed by data. A new tool that needs its own canvas opens under the same workspace with the subject, place and era intact. Keep controls near what they affect.
 
-Preserve free camera and lens across compatible render modes. A fitted photo temporarily owns the comparison camera. Returning restores the free view. Label unmatched or partial regions and keep an unobstructed comparison available. One current result and its evidence should be easy to find. Keep intermediate attempts, agent prompts, scores, rejected options and work queues with the authoring records. Publish only reviewed, authorized references and purpose-made summaries.
+Preserve free camera and lens across compatible render modes. A fitted photo temporarily owns the comparison camera. Returning restores the free view. Label unmatched or partial regions and keep an unobstructed comparison available. One current result and its evidence should be easy to find. Link the [review summary](../../../../asset-reviews.md) from the asset library. Show achieved and target levels in separate columns. Keep the source reviews, intermediate attempts, agent prompts, rejected options and work queues with the authoring records. Publish only reviewed, authorized references and purpose-made summaries.
 
 ## Main visitor site
 

@@ -1,0 +1,44 @@
+{
+  "id": "tree-spruce",
+  "version": "base",
+  "kind": "vegetation",
+  "entry": {
+    "path": "../../../growth.js",
+    "export": "buildTree"
+  },
+  "parameters": {
+    "kind": {
+      "default": "spruce",
+      "choices": [
+        "spruce"
+      ]
+    },
+    "size": {
+      "choices": [
+        "small",
+        "medium",
+        "large"
+      ]
+    },
+    "variant": {
+      "default": 0,
+      "choices": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "dependencies": [],
+  "variants": [
+    "spruce-small",
+    "spruce-medium",
+    "spruce-large",
+    "spruce-small-b",
+    "spruce-medium-b",
+    "spruce-large-b",
+    "spruce-small-c",
+    "spruce-medium-c",
+    "spruce-large-c"
+  ]
+}

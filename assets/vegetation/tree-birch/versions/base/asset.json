@@ -1,0 +1,44 @@
+{
+  "id": "tree-birch",
+  "version": "base",
+  "kind": "vegetation",
+  "entry": {
+    "path": "../../../growth.js",
+    "export": "buildTree"
+  },
+  "parameters": {
+    "kind": {
+      "default": "birch",
+      "choices": [
+        "birch"
+      ]
+    },
+    "size": {
+      "choices": [
+        "small",
+        "medium",
+        "large"
+      ]
+    },
+    "variant": {
+      "default": 0,
+      "choices": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "dependencies": [],
+  "variants": [
+    "birch-small",
+    "birch-medium",
+    "birch-large",
+    "birch-small-b",
+    "birch-medium-b",
+    "birch-large-b",
+    "birch-small-c",
+    "birch-medium-c",
+    "birch-large-c"
+  ]
+}

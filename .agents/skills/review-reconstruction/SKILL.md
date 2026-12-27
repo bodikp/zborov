@@ -37,7 +37,9 @@ comparisons:
 - Open each source beside the actual render. Score realism at the intended size and accuracy against the visible, in-scope features using the [same levels](../world-building/SKILL.md#quality-goals). Give reasons per view and output in Markdown. Coverage applies only to the whole version. If a pair is unavailable, record the row with both scores null and explain the gap. Reuse prior renders only after verifying the relevant inputs still match.
 - Derive counts from the linked records. Count assigned photographic IDs once across support, independent checks and comparisons. Count matched photos by distinct assigned source IDs with fits. Count fully scored photos once per renderer by source ID, retaining any missing camera rows as gaps. Keep the numbers of sources, cameras and outputs distinct. Never infer review from a camera fit alone.
 
-Run `npm run check:reviews -- assets/vegetation/trees/versions/base/review.md` with the relevant path or paths. Run `npm run check:reviews` for all asset versions. The [checker](../../../tools/check-reviews.mjs) verifies fields, levels, duplicate rows and local camera assignments. It cannot verify inspection or visual quality.
+Run `npm run check:reviews -- assets/vegetation/tree-oak/versions/base/review.md` with the relevant path or paths. Run `npm run check:reviews` for all asset versions. The [checker](../../../tools/check-reviews.mjs) verifies fields, levels, duplicate rows and local camera assignments. It cannot verify inspection or visual quality.
+
+After changing a brief, evidence selection, camera assignment or asset review, regenerate the [asset summary](../../../asset-reviews.md) with `npm run review:summary`. Use `npm run review:summary -- --check` to check freshness without writing. The Markdown and [Lab summary](https://zborov-lab.bodikp.chatgpt.site/reviews.html) share the same record reader. Publish only the selected summary fields. Keep scores and targets in separate columns. Keep judgments and reasons in each asset’s own `review.md`.
 
 ## Visual judgment
 

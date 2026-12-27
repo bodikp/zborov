@@ -24,8 +24,32 @@
       "transform": "assets/scenes/property-studies.js#assemble"
     },
     {
-      "id": "trees",
-      "asset": "trees",
+      "id": "trees-apple",
+      "asset": "tree-apple",
+      "version": "base",
+      "transform": "assets/scenes/property-studies.js#assemble"
+    },
+    {
+      "id": "trees-cherry",
+      "asset": "tree-cherry",
+      "version": "base",
+      "transform": "assets/scenes/property-studies.js#assemble"
+    },
+    {
+      "id": "trees-hornbeam",
+      "asset": "tree-hornbeam",
+      "version": "base",
+      "transform": "assets/scenes/property-studies.js#assemble"
+    },
+    {
+      "id": "trees-lime",
+      "asset": "tree-lime",
+      "version": "base",
+      "transform": "assets/scenes/property-studies.js#assemble"
+    },
+    {
+      "id": "trees-pear",
+      "asset": "tree-pear",
       "version": "base",
       "transform": "assets/scenes/property-studies.js#assemble"
     }

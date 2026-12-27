@@ -59,4 +59,4 @@ Families share a brief where they use the same generator and evidence policy. Ea
 
 - [Garden planting · Záhradná výsadba · base](vegetation/garden/versions/base/brief.md)
 - [Ground cover · Pôdny kryt · base](vegetation/ground-cover/versions/base/brief.md)
-- [Trees · Stromy · base](vegetation/trees/versions/base/brief.md)
+- [Trees · Stromy · 12 species and 108 presets](vegetation/trees/README.md)

@@ -1,0 +1,16 @@
+{
+  "sources": [
+    {
+      "id": "TREE-pear-tree",
+      "use": "support"
+    },
+    {
+      "id": "TREE-pear-leaf",
+      "use": "support"
+    },
+    {
+      "id": "TREE-pear-bark",
+      "use": "support"
+    }
+  ]
+}

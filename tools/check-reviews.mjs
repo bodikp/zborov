@@ -19,12 +19,16 @@ function scores(value, path, axes) {
   }
 }
 
-export function parseReview(markdown) {
+export function frontmatter(markdown) {
   const match = /^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(markdown);
   requireField(match, 'expected YAML frontmatter between --- lines');
   const doc = parseDocument(match[1]);
   if (doc.errors.length || doc.warnings.length) throw doc.errors[0] ?? doc.warnings[0];
-  const data = doc.toJS({ maxAliasCount: 0 });
+  return doc.toJS({ maxAliasCount: 0 });
+}
+
+export function parseReview(markdown) {
+  const data = frontmatter(markdown);
   fields(data, ['revision', 'achieved', 'comparisons'], 'review');
   const { revision, achieved, comparisons } = data;
   const axes = ['accuracy', 'realism', 'coverage'];

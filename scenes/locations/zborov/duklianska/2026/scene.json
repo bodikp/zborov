@@ -25,10 +25,28 @@
       "transform": "packages/world/duklianska.js#houses and packages/world/streetLayer.js#streetLayer"
     },
     {
-      "id": "trees",
-      "asset": "trees",
+      "id": "trees-apple",
+      "asset": "tree-apple",
       "version": "base",
-      "transform": "packages/world/duklianska.js#houses and packages/world/streetLayer.js#streetLayer"
+      "transform": "packages/world/streetTrees.js#planting by root layer and index"
+    },
+    {
+      "id": "trees-birch",
+      "asset": "tree-birch",
+      "version": "base",
+      "transform": "packages/world/streetTrees.js#planting by root layer and index"
+    },
+    {
+      "id": "trees-cherry",
+      "asset": "tree-cherry",
+      "version": "base",
+      "transform": "packages/world/streetTrees.js#planting by root layer and index"
+    },
+    {
+      "id": "trees-pear",
+      "asset": "tree-pear",
+      "version": "base",
+      "transform": "packages/world/streetTrees.js#planting by root layer and index"
     },
     {
       "id": "surface-tiles",

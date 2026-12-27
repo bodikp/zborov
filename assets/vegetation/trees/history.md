@@ -1,19 +1,12 @@
----
-revision: 1561af3
-achieved:
-  accuracy: 2
-  realism: 2
-  coverage: 2
-comparisons: []
----
+# Historical family review · Trees
 
-# Trees · Stromy · Review
+The original A2 R2 C2 decision applied to the sampled family. See [current species reviews](README.md) for individual decisions.
 
 **Photo coverage** · 36 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons.
 
 ## Reinspection · 1561af3
 
-[Brief](brief.md) · [Evidence selection](evidence.json) · [Earlier assessment](#visual-decision--1561af3)
+[Brief](history/brief.md) · [Evidence selection](history/evidence.json) · [Earlier assessment](#visual-decision--1561af3)
 
 General judge v1. An independent Codex reviewer familiar with the earlier previews and references assessed fresh WebGL 2 frames at street scale. The reviewer did not implement the models or capture the new frames. The previous record below describes the earlier sample. No geometry changed.
 
@@ -27,7 +20,7 @@ Reproduce in Chromium, Lab WebGL 2 at 1610 × 930 viewport, default specimen lig
 
 ## Visual decision · 1561af3
 
-[Brief](brief.md) · [Evidence selection](evidence.json) · [Prior record](#prior-record)
+[Brief](history/brief.md) · [Evidence selection](history/evidence.json) · [Prior record](#prior-record)
 
 Codex, General judge v1. An independent reviewer assessed the version and checked the initial self-review against the evidence. The independent reviewer had seen related garden and bridge studies and produced the bridge diagnostic frames. Some garden wording was familiar. No model changes.
 
@@ -39,4 +32,4 @@ A2 for these evidence-backed distinctions in habit, with no placement or date cl
 
 The catalogue groups habit, foliage and bark by species. Seasonal coverage and individual tree correspondence remain open.
 
-[Brief](brief.md) · [Evidence](evidence.json)
+[Brief](history/brief.md) · [Evidence](history/evidence.json)

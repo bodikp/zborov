@@ -23,17 +23,12 @@
       "asset": "crossings",
       "version": "base",
       "transform": "packages/world/valley.js#estates by year and feature ID, with wayside anchors in assets/architecture/wayside.js"
-    },
-    {
-      "id": "trees",
-      "asset": "trees",
-      "version": "base",
-      "transform": "packages/world/valley.js#estates by year and feature ID, with wayside anchors in assets/architecture/wayside.js"
     }
   ],
   "environment": {
     "light": "Study defaults from the viewer",
-    "ground": "packages/world/valley.js#settlement"
+    "ground": "packages/world/valley.js#settlement",
+    "trees": "packages/world/valley.js#settlement uses three generic crown textures on crossed planes. No species assignment."
   },
   "views": [
     {

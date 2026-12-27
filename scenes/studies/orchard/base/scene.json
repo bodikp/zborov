@@ -15,8 +15,20 @@
   },
   "instances": [
     {
-      "id": "trees",
-      "asset": "trees",
+      "id": "trees-apple",
+      "asset": "tree-apple",
+      "version": "base",
+      "transform": "assets/scenes/landscapes.js#scenes.orchard"
+    },
+    {
+      "id": "trees-cherry",
+      "asset": "tree-cherry",
+      "version": "base",
+      "transform": "assets/scenes/landscapes.js#scenes.orchard"
+    },
+    {
+      "id": "trees-pear",
+      "asset": "tree-pear",
       "version": "base",
       "transform": "assets/scenes/landscapes.js#scenes.orchard"
     },

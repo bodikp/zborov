@@ -1,5 +1,5 @@
 {
-  "id": "trees",
+  "id": "tree-fir",
   "version": "base",
   "kind": "vegetation",
   "entry": {
@@ -8,19 +8,9 @@
   },
   "parameters": {
     "kind": {
+      "default": "fir",
       "choices": [
-        "oak",
-        "birch",
-        "spruce",
-        "beech",
-        "fir",
-        "lime",
-        "hornbeam",
-        "alder",
-        "willow",
-        "apple",
-        "cherry",
-        "pear"
+        "fir"
       ]
     },
     "size": {
@@ -40,5 +30,15 @@
     }
   },
   "dependencies": [],
-  "variants": "assets/vegetation/catalog.js#trees"
+  "variants": [
+    "fir-small",
+    "fir-medium",
+    "fir-large",
+    "fir-small-b",
+    "fir-medium-b",
+    "fir-large-b",
+    "fir-small-c",
+    "fir-medium-c",
+    "fir-large-c"
+  ]
 }

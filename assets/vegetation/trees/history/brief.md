@@ -14,4 +14,4 @@ target:
 
 Inspect overall habit, branch hierarchy, bark and leaf shape at several distances. Use planting observations for locations. A species study establishes no local date.
 
-[Selection](evidence.json) · [Implementation](asset.json) · [Review](review.md)
+[Selection](evidence.json) · [Current species](../README.md) · [Original review](../history.md)

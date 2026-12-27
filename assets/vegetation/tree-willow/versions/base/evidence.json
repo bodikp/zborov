@@ -1,0 +1,16 @@
+{
+  "sources": [
+    {
+      "id": "TREE-willow-tree",
+      "use": "support"
+    },
+    {
+      "id": "TREE-willow-leaf",
+      "use": "support"
+    },
+    {
+      "id": "TREE-willow-bark",
+      "use": "support"
+    }
+  ]
+}

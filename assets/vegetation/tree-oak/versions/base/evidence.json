@@ -1,0 +1,16 @@
+{
+  "sources": [
+    {
+      "id": "TREE-oak-tree",
+      "use": "support"
+    },
+    {
+      "id": "TREE-oak-leaf",
+      "use": "support"
+    },
+    {
+      "id": "TREE-oak-bark",
+      "use": "support"
+    }
+  ]
+}

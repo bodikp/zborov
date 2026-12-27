@@ -1,0 +1,44 @@
+{
+  "id": "tree-oak",
+  "version": "base",
+  "kind": "vegetation",
+  "entry": {
+    "path": "../../../growth.js",
+    "export": "buildTree"
+  },
+  "parameters": {
+    "kind": {
+      "default": "oak",
+      "choices": [
+        "oak"
+      ]
+    },
+    "size": {
+      "choices": [
+        "small",
+        "medium",
+        "large"
+      ]
+    },
+    "variant": {
+      "default": 0,
+      "choices": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "dependencies": [],
+  "variants": [
+    "oak-small",
+    "oak-medium",
+    "oak-large",
+    "oak-small-b",
+    "oak-medium-b",
+    "oak-large-b",
+    "oak-small-c",
+    "oak-medium-c",
+    "oak-large-c"
+  ]
+}

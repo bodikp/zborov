@@ -2,6 +2,7 @@ import {execFileSync} from 'node:child_process';
 import { cp, mkdir, rm, writeFile, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import {copyLabFiles} from './lab-files.mjs';
+import {reviewData} from './review-summary.mjs';
 import {buildPlaces, placeInventories, localStudies} from './build-places.mjs';
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 const revision = process.argv[2] || process.env.REVISION;
@@ -10,6 +11,7 @@ await rm('dist', { force: true, recursive: true });
 await mkdir('dist/vendor', { recursive: true });
 const copy = (src, target) => cp(src, 'dist/' + target, { recursive: true });
 copyLabFiles('.', 'dist');
+await writeFile('dist/reviews.json', JSON.stringify(reviewData()));
 // Earlier bookmarks retain their fragments and query strings.
 await copy('apps/asset-lab/street-atlas.html','g7.html');
 await copy('apps/asset-lab/duklianska.html','g8.html');
