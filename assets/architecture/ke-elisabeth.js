@@ -503,7 +503,9 @@ function northWindow(batch,f){
       const u=s*(.541+i*1.082);
       for(let j=0;j<14;j++){
         const y=14.651+.521*j;
-        if(i<2&&(i===0?y<21.02:y<19.47))continue;
+        // Run the backing through the spandrels behind the glass.
+        // A stepped cut here casts an unsupported line above the arch.
+        if(i<2&&y<17.51)continue;
         f.box(stone,[0xaaa295,0xa8a299,0x9a958e,0xb2a89b][(i+3*j+(s+1))%4],u,y,.048,1.071,.512,.116);
       }
       f.arch('bandStone',0xa59483,u,21.65,.125,.966,.934,.636,.12,pale);
@@ -539,7 +541,9 @@ function northWindow(batch,f){
     f.box('bandStone',base,s*2.16,18.287,.213,.138,6.54,.211);
 
   }
-  f.arch('glass',0x637184,0,sill,.126,2*half,peak-sill,peak-spring);
+  f.box('bandStone',pale,0,21.642,.218,.133,1.862,.19);
+  f.box('bandStone',trim,0,21.642,.319,.056,1.862,.067);
+  f.arch('glass',0x697f8c,0,sill,.126,2*half,peak-sill,peak-spring);
   f.box(stone,pale,0,sill,.218,3.68,.2,.476);
   identify(batch,key+'.window.tracery');
   const pitch=half/2;
@@ -547,12 +551,17 @@ function northWindow(batch,f){
     const u=(i-1.5)*pitch,top=spring+.326*(i===0||i===3);
     for(let j=0;j<7;j++){
       const y=sill+.271+.43*j;
-      f.box('metal',0x342f29,u,y,.163,pitch,.023,.041);
-      for(const s of [-1,1])f.box('metal',0x827660,u+s*.122,y,.157,.009,.437,.018);
+      f.box('metal',0x534b45,u,y,.14,pitch,.018,.017);
+      for(const s of [-1,1])f.box('metal',0x827660,u+s*.122,y,.14,.009,.437,.012);
       if(j%2===1){
-        f.ring('metal',0x927c62,u,y+.14,.179,.264,.028,20);
+        f.ring('glass',0x68849d,u,y+.14,.149,.246,.076,24);
+        f.ring('metal',0xa39a83,u,y+.14,.159,.272,.014,24);
+        for(let k=0;k<8;k++){
+          const a=k*pi/4;
+          f.ring('glass',k%2?0x98b0ad:0x8299a9,u+.213*Math.cos(a),y+.14+.213*Math.sin(a),.154,.057,.021,8);
+        }
         const p=t=>[u+.21*Math.cos(t),y+.14+.21*Math.sin(t)];
-        for(let j=0;j<12;j+=2)f.strip('metal',0x776661,p(j*pi/6),p((j+5)*pi/6),.169,.019);
+        for(let j=0;j<12;j+=2)f.strip('metal',0x776661,p(j*pi/6),p((j+5)*pi/6),.162,.01);
       }
     }
     for(const s of [-1,1]){
@@ -560,6 +569,8 @@ function northWindow(batch,f){
       moulding(f,'carvedStone',trim,curve,.275,.057,10);
       moulding(f,'carvedStone',pale,t=>[u+s*(.183+.143*Math.cos(t*pi*.927)),top-.394+.206*Math.sin(t*pi*.927)],.243,.036,10);
     }
+    for(const s of [-1,1])
+      moulding(f,'carvedStone',pale,t=>[u+s*.163*Math.sin(t*pi*.966),top-.29+.389*t],.272,.034,10);
     if(i===0)continue;
     f.box('carvedStone',base,u-pitch/2,(spring+sill)/2,.216,.136,spring-sill,.191);
     f.box('carvedStone',trim,u-pitch/2,(spring+sill)/2,.338,.081,spring-sill,.075);
@@ -575,76 +586,102 @@ function northWindow(batch,f){
   }
 }
 
+// Each paired railing has a solid cornice, a pierced lower field and
+// a row of trefoils with a triangular pendant. The centre steps back.
+// Dimensions are estimates from the front and both oblique photographs.
 function northGallery(batch,f){
-  const key='exterior.transept.north.gallery';
+  const key='exterior.transept.north.gallery',piece='carvedStone';
   identify(batch,key);
-  const piece='carvedStone';
   for(const n of [-1,0,1]){
-    const u=n*3,foot=n?11.895:11.794,d=n?.66:.359;
-    const slab=(v,h,extra,tint)=>f.box('bandStone',tint,u,foot+v,d/2,3.026,h,d+extra);
-    // Deep shadow at the wall behind the pierced screen. Hold the
-    // tread back from the drip and separate the two horizontal rails.
-    f.box(stone,0x433733,u,foot+1.287,.11,3.031,2.344,.165);
-    f.box(stone,0x2c2927,u,foot+1.959,d-.139,2.876,.816,.091);
-    f.box(stone,0x49423b,u,foot+1.044,d-.217,2.89,1.079,.092);
-    slab(.064,.109,.352,base);
-    slab(.16,.082,.632,pale);
-    slab(.347,.206,.343,base);
-    slab(.456,.094,.572,trim);
-    slab(1.453,.094,.239,pale);
-    slab(1.554,.058,.257,base);
-    slab(2.331,.174,.472,pale);
+    const u=n*3,foot=n?11.966:11.694,z=n?.819:.524;
+    const rail=(v,h,front,tint)=>f.box('bandStone',tint,u,foot+v,front/2,3.016,h,front);
+    f.box(stone,0x574f44,u,foot+1.29,.111,3.011,2.367,.164);
+    f.box(stone,0x282420,u,foot+1.937,z-.219,2.889,.822,.079);
+    f.box(stone,n?0x494238:0x968675,u,foot+.965,z-.29,2.88,1.081,.083);
+    rail(.022,.071,z-.097,pale);
+    rail(.137,.195,z+.013,dark);
+    rail(.28,.095,z+.209,pale);
+    rail(.349,.048,z+.137,base);
+    rail(1.352,.079,z+.214,trim);
+    rail(1.423,.066,z+.122,base);
+    rail(1.476,.046,z+.19,pale);
+    rail(2.19,.124,z+.091,trim);
+    rail(2.282,.067,z+.146,base);
+    rail(2.351,.061,z+.198,pale);
+    // Set the drip forward of the vine and bevel the underside to the
+    // wall. The low angle from Hlavná exposes this whole surface.
+    const edge=(v,d)=>[-1,1].map(s=>[u+1.508*s,foot+v,d]);
+    for(const [v1,d1,v2,d2,c] of [[-.125,.052,-.013,z-.091,pale],[.193,z,.243,z+.212,base]]){
+      const [a,b]=edge(v1,d1),[c1,d]=edge(v2,d2);
+      f.quad(piece,c,a,b,d,c1);
+    }
+    for(let i=-8;i<=8;i++){
+      const x=u+i*.171,y=foot+.139;
+      for(const s of [-1,1]){
+        const p=(a,b,d)=>[x+s*a,y+b,z+d];
+        f.quad(piece,i%2?pale:base,p(.005,-.091,.018),p(.055,-.037,.117),p(.086,.057,.098),p(.024,.085,.024));
+        f.quad(piece,trim,p(.026,-.057,.076),p(.055,-.037,.117),p(.029,.068,.13),p(0,.039,.104));
+      }
+    }
     for(const s of [-1,1]){
-      const x=u+s*.746,z=d+.267;
-      piercedDiamond(f,x,foot+.965,z-.087,1.35,1.078,.202);
+      const x=u+s*.746,y=foot+.839;
+      piercedDiamond(f,x,y,z-.095,.824,.822,.203);
       for(const sign of [-1,1]){
-        const y=foot+.963;
-        // Run each sweeping branch into a corner of the next panel.
-        const branch=t=>[x-.657+1.314*t,y+sign*.464*(Math.sin(t*pi/2)-Math.cos(t*pi/2))];
-        moulding(f,piece,trim,branch,z+.108,.061,14);
         for(const t of [-1,1]){
-          const bud=q=>[x+t*(.516+.126*Math.cos(pi*q)),y+sign*(.413-.158*Math.sin(pi*q))];
-          moulding(f,piece,pale,bud,z+.037,.041,7);
+          // The paired ribbons pass round the opening, meeting along
+          // the four cusps. Crossing through the middle would fill it.
+          const sweep=q=>[x+t*(.021+.657*q),y+sign*(.411-.824*q+.438*q*q+.417*q*q*q)];
+          moulding(f,piece,pale,sweep,z+.026,.057,11);
+          moulding(f,piece,trim,sweep,z+.103,.023,11);
+          const bud=q=>[x+t*(.543+.121*Math.cos(1.261*pi*q)),y+sign*(.244+.164*Math.sin(1.261*pi*q))];
+          moulding(f,piece,pale,bud,z+.062,.042,10);
         }
-        const arc=t=>[x+sign*.632*(1-t),foot+1.613+.598*Math.sqrt(t*(2-t))];
-        moulding(f,piece,pale,arc,z,.085,10);
-        moulding(f,piece,trim,t=>[x+sign*(.443+.193*Math.cos(t*pi*.993)),foot+1.671+.301*Math.sin(t*pi*.993)],z+.031,.053,8);
-        f.box('bandStone',trim,x+sign*.681,foot+1.377,z,.119,1.879,.315);
+        const arc=t=>[x+sign*.65*Math.cos(t*pi/2),foot+1.512+.643*Math.sin(t*pi/2)];
+        moulding(f,piece,trim,arc,z,.077,14);
+        moulding(f,piece,pale,arc,z+.079,.028,14);
+        const cusp=q=>[x+sign*(.49+.127*Math.cos(q*pi*1.222)),foot+1.589+.202*Math.sin(q*pi*1.222)];
+        moulding(f,piece,pale,cusp,z+.04,.054,10);
+        const pendant=q=>[x+sign*(.289-.289*Math.cos(q*pi/2)),foot+1.697+.215*Math.sin(q*pi/2)];
+        moulding(f,piece,trim,pendant,z+.029,.051,10);
+        f.box('bandStone',trim,x+sign*.696,foot+1.296,z,.092,1.956,.248);
+        f.quad(piece,pale,[x,foot+1.854,z+.05],[x+.35*sign,foot+1.961,z+.05],
+          [x+.165*sign,foot+2.133,z+.05],[x,foot+2.157,z+.05]);
       }
       for(let i=0;i<4;i++){
         const a=x+(i-1.5)*.355;
-        f.box(piece,trim,a,foot+2.464,z-.138,.188,.248,.218);
-        f.box(piece,pale,a,foot+2.602,z-.135,.242,.066,.281);
-        f.box(piece,trim,a,foot+2.354,z-.091,.359,.067,.298);
-        for(const t of [-1,1]){
-          const k=a+t*.081,b=foot+.276;
-          f.quad(piece,pale,[k,b-.1,z],[k+t*.109,b+.035,z+.041],
-            [k+t*.04,b+.108,z+.075],[k,b,z+.126]);
-        }
+        f.box(piece,trim,a,foot+2.453,z+.021,.188,.197,.218);
+        f.box(piece,pale,a,foot+2.567,z+.031,.242,.066,.281);
       }
     }
   }
   identify(batch,key+'.spouts');
   for(const s of [-1,1]){
     const u=s*1.51;
-    f.box('bandStone',pale,u,13.18,.62,.377,2.21,.682);
-    for(const t of [-1,1])
-      f.box('carvedStone',trim,u+t*.131,12.998,.98,.086,1.92,.084);
-    f.box('bandStone',trim,u,12.698,.77,.298,1.468,.411);
-    f.box('carvedStone',base,u,12.179,1.071,.319,.222,1.243);
-    for(const sign of [-1,1]){
-      const arc=t=>[u+sign*(.201-.103*t),12.295+.124*Math.sin(t*pi)];
-      moulding(f,piece,pale,arc,1.643,.097,7);
-      f.box(piece,pale,u+sign*.136,12.22,1.397,.087,.171,.816);
-    }
+    f.box('bandStone',pale,u,13.18,.62,.347,2.21,.682);
     for(const t of [-1,1]){
-      const p=(v,h,b)=>[u+t*v,12.06+h,b];
-      f.quad(piece,0xa3927b,p(.18,.045,.936),p(.266,.264,1.335),p(.227,.212,1.682),p(.141,.006,1.765));
-      f.quad(piece,pale,p(.037,.294,1.358),p(.218,.369,1.443),p(.183,.217,1.824),p(.051,.158,1.826));
-      f.box(piece,0x827567,u+.119*t,12.318,1.731,.099,.076,.071);
+      f.box(piece,trim,u+t*.113,13.228,.978,.076,2.04,.115);
+      moulding(f,piece,trim,q=>[u+t*(.035+.11*q),14.52-.347*q],.982,.056,6);
     }
-    f.box(piece,0x534839,u,12.171,1.743,.178,.106,.079);
-    f.box(piece,pale,u,12.032,1.6,.29,.119,.324);
+    // Taper a projecting neck to a muzzle, with separate folds, ears,
+    // sockets and lower jaw. Species and expression remain uncertain.
+    for(const t of [-1,1]){
+      const p=(w,h,d)=>[u+t*(w-.079*(d-.93)*s),12.15+h,d];
+      const skin=(a,b,c,d,tint=pale)=>f.quad(piece,tint,p(...a),p(...b),p(...c),p(...d));
+      skin([0,-.189,.896],[.143,-.139,.893],[.224,-.071,1.474],[0,-.064,1.494],base);
+      skin([.143,-.139,.893],[.25,.21,.918],[.27,.238,1.47],[.224,-.071,1.474]);
+      skin([.25,.21,.918],[0,.279,.931],[0,.35,1.43],[.27,.238,1.47],trim);
+      skin([.224,-.071,1.474],[.27,.238,1.47],[.149,.129,1.842],[.099,-.032,1.907]);
+      skin([.27,.238,1.47],[0,.35,1.43],[0,.163,1.828],[.149,.129,1.842],trim);
+      skin([0,.163,1.828],[.149,.129,1.842],[.099,-.032,1.907],[0,-.016,1.927],base);
+      skin([.099,-.032,1.907],[0,-.016,1.927],[0,-.127,1.864],[.089,-.145,1.84],0x42392f);
+      skin([.173,-.077,1.426],[.089,-.145,1.84],[0,-.127,1.864],[0,-.181,1.475]);
+      skin([.25,.205,1.435],[.211,.445,1.351],[.166,.316,1.56],[.077,.251,1.756]);
+      for(let j=0;j<4;j++){
+        const d=.982+.123*j;
+        skin([.179,.204,d],[.302,.149,d+.023],[.248,-.137,d+.098],[.184,.01,d+.164],j%2?base:pale);
+      }
+      f.box(piece,0x51473c,...p(.162,.163,1.696),.088,.075,.078);
+    }
   }
 }
 
