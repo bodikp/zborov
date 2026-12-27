@@ -628,6 +628,49 @@ function loftGlass(batch,back){
   }
 }
 
+function organShoulder(batch,f,u,side,base){
+  const id='interior.gallery.west.organ.'+(side>0?'north':'south');
+  identify(batch,id+'.shoulder');
+  f.box('varnishedWood',ebony,u,base-.071,-.785,1.842,.157,.359);
+  f.box('metal',0xad824b,u,base+.012,-.607,1.787,.038,.037);
+  // Three winged figures on low plinths, between the main and outer ranks.
+  // The attributes, gestures and colours of individual angels are unresolved.
+  identify(batch,id+'.angels');
+  for(let j=-1;j<=1;j++){
+    const v=u+j*.482,z=-.797-.05*j*side,h=.713+.048*(1-j*j);
+    f.box('varnishedWood',wood,v,base+.044,z,.23,.104,.228);
+    figure(batch,f,v,base+.096,z,h,[0x868278,0xa6a7a2,0x687b79][1+side*j]);
+    for(const s of [-1,1]){
+      const d=s*j*side;
+      const p=(a,b,c)=>[v+s*h*a,base+.096+h*b,z+h*c];
+      for(let i=0;i<5;i++){
+        const q=i/5,tip=p(.172+.123*q,.625+.42*q+.091*d,-.083);
+        const a=p(.04,.456+.24*q,-.067),b=p(.095,.6+.207*q,-.095);
+        const outer=p(.14+.132*q,.688+.407*q+.087*d,-.144);
+        f.quad('joinery',i%2?0xb99349:0xd8cba4,a,b,outer,tip);
+        f.quad('joinery',0xa58351,tip,b,a,a);
+      }
+    }
+    const arm=side*(j||1);
+    f.strip('joinery',0xbaa48d,[v,base+h*.798],[v+arm*h*.154,base+h*.938],z+.066,h*.053);
+    f.strip('metal',0xb48533,[v,base+h*.973],[v+arm*h*.284,base+h*(.949+.113*j)],z+.103,h*.027);
+  }
+  identify(batch,id+'.screen');
+  for(let j=-1;j<=1;j++)for(const sign of [-1,1]){
+    const mid=u+j*.382;
+    const path=t=>[mid+sign*.190*(2*Math.cos(t*pi/3)-1),11.052+.482*Math.sin(t*pi/3)];
+    moulding(f,'joinery',wood,path,-.656,.034,8);
+    moulding(f,'metal',0xcb9855,path,-.62,.011,8);
+  }
+  for(const r of [.324,.357])moulding(f,'joinery',r<.34?0xb79358:wood,t=>
+    [u+r*Math.cos(2*pi*t),11.773+r*Math.sin(2*pi*t)],-.627,.029,24);
+  for(let j=0;j<3;j++){
+    const a=j*2*pi/3,v=u+.168*Math.sin(a),y=11.773+.168*Math.cos(a);
+    f.ring('joinery',0x95683d,v,y,-.589,.151,.043,12);
+    floralBoss(f,'metal',0xd4b384,v,y,-.578,.095,5);
+  }
+}
+
 function gallery(batch){
   const f=face(batch,24.8,axis,-pi/2),back=face(batch,17,axis,-pi/2);
   cell(batch,16.8,24,axis-5.24,axis+5.24,'nave');
@@ -754,7 +797,7 @@ function gallery(batch){
   // tower stage. Two groups of five smaller pipes flank each tower.
   const organ='interior.gallery.west.organ';
   for(const s of [-1,1])for(let i=0;i<3;i++){
-    const u=s*[1.52,2.98,4.21][i],w=[1.07,1.57,.81][i],top=[16.1,13.11,14.68][i];
+    const u=s*[1.52,2.98,4.21][i],w=[1.07,1.57,.81][i],top=[15.76,12.52,14.15][i];
     f.box('boards',ebony,u,(top+7.85)/2,-2.03,w+.14,top-7.85,1.84);
     const count=i===1?10:5,pitch=(w-.041)/count;
     // A projecting chest, pipe mouths and two principal ranks divided by
@@ -770,7 +813,7 @@ function gallery(batch){
         fluePipe(f,p,base,12.506,di,r,lip);
         fluePipe(f,p,12.596,top-.623-.233*(j%2===0),di,r,13.106);
       }else{
-        const peak=i===1?top-.95-.531*(Math.abs((j%5)-2)/2)**2:top-.63-.321*edge;
+        const peak=i===1?top-.48-.37*(Math.abs((j%5)-2)/2)**2:top-.63-.321*edge;
         fluePipe(f,p,base,peak,di,r,lip);
       }
     }
@@ -779,27 +822,29 @@ function gallery(batch){
       for(const y of [12.32,12.615])f.box('joinery',ebony,u,y,-.61,w+.14,.096,.311);
       for(let j=-2;j<=2;j++)ogee(f,'joinery',wood,u+j*.211,12.32,-.445,.211,.276,.035);
     }
-    for(let j=-2;j<=2;j++){
-      const h=top-1.482+(1-(j/2)**2)*.567;
-      ogee(f,'joinery',wood,u+j*w*.181,h,depth+.224,w*.191,.403,.041);
-      f.ring('joinery',0xc4a362,u+j*w*.181,h+.357,depth+.227,.061,.018,9);
-    }
-    for(const h of [8.63,top-.22])f.box('joinery',wood,u,h,-.854,w+.15,.141,.277);
-    for(let j=-2;j<=2;j++)f.arch('joinery',ebony,u+j*w*.172,top-.114,-.91,
-      w*.141,(i===0?1.6:.92)*(1-.35*Math.abs(j)),.215,.034,gold);
-    const peak=i===0?19.6:top+2.04;
-    for(const t of [-1,1]){
-      const p=u+t*w*.49;
-      f.box('joinery',wood,p,(top+7.77)/2,-.82,.085,top-7.77,.19);
-      f.strip('joinery',gold,[p,top-.62],[u,peak],-.78,.052);
-      f.strip('joinery',wood,[p,top-1.16],[u,peak-.62],-.76,.096);
-      f.box('joinery',wood,p,top-.26,-.77,.114,3.09,.134);
-      f.box('joinery',gold,p,top+1.28,-.77,.057,.46,.093);
-      for(let j=0;j<5;j++){
-        const y=top-.73+.34*j;
-        f.ring('joinery',gold,p,y,-.65,.074,.033,8);
+    for(const h of [8.92,top-.13])f.box('joinery',wood,u,h,-.854,w+.15,.139,.277);
+    if(i===1)organShoulder(batch,f,u,s,top+.048);
+    else{
+      identify(batch,organ+'.'+(s>0?'north':'south')+'.pinnacles');
+      const peak=i===0?19.6:17.303;
+      const colour=0x775333;
+      openPinnacle(f,u,top-.057,-.83,w*.334,peak-top+.057,3,ebony,colour);
+      for(const t of [-1,1])openPinnacle(f,u+t*w*.41,top-.12,-.659,w*.092,i?1.349:1.784,2,wood,colour);
+      f.ring('varnishedWood',0x382920,u,top-.389,-.472,w*.283,.063,28);
+      for(let j=0;j<8;j++){
+        const a=j*pi/4;
+        f.ring('joinery',0x9c794a,u+w*.186*Math.sin(a),top-.389+w*.186*Math.cos(a),-.439,w*.07,.024,10);
       }
-      for(let j=0;j<7;j++)f.box('joinery',wood,u+t*w*.46*(1-j/7),top-.3+j*(peak-top)/7,-.8,.146,.14,.29);
+      floralBoss(f,'metal',0xd8c79d,u,top-.39,-.408,w*.12,8);
+    }
+    identify(batch,organ);
+    for(const t of [-1,1]){
+      const p=u+t*w*.499;
+      f.box('joinery',wood,p,(top+7.77)/2,-.67,.085,top-7.77,.19);
+      for(const h of [8.912,top-.143]){
+        f.box('joinery',ebony,p,h,-.617,.137,.19,.206);
+        floralBoss(f,'metal',0xb18648,p,h,-.499,.061,5);
+      }
     }
     for(const side of [-1,1]){
       const arch=t=>[u+side*w*.464*(2*Math.cos(t*pi/3)-1),top-1.28+1.39*Math.sin(t*pi/3)/.866];
@@ -833,10 +878,17 @@ function gallery(batch){
     floralBoss(f,'metal',0xb58c4b,u,14.164,-.962,.043,5);
   }
   f.box('joinery',wood,.893,13.298,-1.044,.024,1.376,.07);
-  for(const s of [-1,1])for(let j=0;j<9;j++){
-    const p=t=>[s*1.02*Math.cos(t*pi/2),10.98+1.56*Math.sin(t*pi/2)];
-    f.strip('joinery',wood,p(j/9),p((j+1)/9),-.79,.188);
-    f.strip('joinery',gold,p(j/9),p((j+1)/9),-.746,.051);
+  for(const s of [-1,1]){
+    const crown=t=>[s*(2*Math.cos(t*pi/3)-1),10.926+1.601*Math.sin(t*pi/3)/.8660254];
+    moulding(f,'varnishedWood',wood,crown,-.749,.098,18);
+    moulding(f,'joinery',0xd3a164,crown,-.649,.028,18);
+    for(let j=0;j<7;j++){
+      const [x,y]=crown((j+.5)/7),dx=-s*.077,dy=-.131*j/7;
+      const [a,b]=crown(j/7),[c,d]=crown((j+1)/7);
+      f.strip('joinery',0xa77b4d,[a,b],[x+dx,y+dy],-.601,.03);
+      f.strip('joinery',0xa77b4d,[c,d],[x+dx,y+dy],-.601,.03);
+      floralBoss(f,'metal',0xc49756,x+dx,y+dy,-.573,.051,6);
+    }
   }
   identify(batch,organ);
   f.box('joinery',wood,0,12.63,-1.06,9.38,.17,.36);
@@ -847,10 +899,13 @@ function gallery(batch){
       f.box('joinery',ebony,u,8.19,-.67,.98,.55,.088);
       f.ring('joinery',gold,u,8.19,-.58,.21,.044);
     }
-    for(let j=0;j<5;j++){
-      f.box('joinery',wood,s*1.52,16.14+j*.68,-.73,.69-j*.117,.65,.61-j*.105);
-      f.ring('metal',gold,s*1.52,16.12+j*.68,-.39,.19-j*.028,.048);
+    const u=s*2.98;
+    f.box('varnishedWood',0x704329,u,8.459,-.554,.74,.578,.064);
+    for(const t of [-1,1]){
+      f.box('joinery',0xaf8654,u+.369*t,8.459,-.512,.025,.57,.018);
+      f.box('joinery',0xaf8654,u,8.459+.281*t,-.512,.74,.025,.018);
     }
+    floralBoss(f,'joinery',s===1?0x8c653e:0x3d4339,u,8.459,-.487,.177,7);
   }
 }
 
