@@ -10,7 +10,7 @@ const face=(b,x,z,a)=>elevation(b,wall(x,z,a));
 
 // A small low relief with shoulders, folds, sleeves and head above the
 // panel. Each pose is a massing study. No individual saint is identified.
-function reliefFigure(f,u,y,h,lean,gesture,robe,head){
+function reliefFigure(f,u,y,h,lean,gesture,robe,head,material='joinery'){
   const p=(a,b,d)=>[u+h*(a+b*lean),y+b*h,.036+d*h];
   const levels=[[0,.215,.101],[.19,.163,.122],[.49,.093,.155],
     [.61,.128,.151],[.718,.148,.142],[.781,.071,.119]];
@@ -19,20 +19,26 @@ function reliefFigure(f,u,y,h,lean,gesture,robe,head){
     return p(q*w,t+(i===0?.021*Math.cos(j*2):0),d*(1-.65*q*q)+(j%2?.008:.035));
   }
   for(let i=1;i<levels.length;i++)for(let j=-4;j<4;j++)
-    f.quad('joinery',robe,fold(i-1,j),fold(i-1,j+1),fold(i,j+1),fold(i,j),.85);
+    f.quad(material,robe,fold(i-1,j),fold(i-1,j+1),fold(i,j+1),fold(i,j),.85);
+  const back=q=>[q[0],q[1],0];
+  for(let j=-4;j<4;j++)f.quad(material,robe,fold(0,j),fold(0,j+1),back(fold(0,j+1)),back(fold(0,j)));
   for(const s of [-1,1]){
+    for(let i=1;i<levels.length;i++){
+      const m=fold(i-1,4*s),n=fold(i,4*s);
+      f.quad(material,robe,m,n,back(n),back(m),.83);
+    }
     const a=p(s*.111,.705,.112),b=p(s*.211,s===gesture?.651:.47,.157);
     const c=p(s===gesture?s*.245:-s*.024,s===gesture?.895:.604,.212);
     for(const [m,n,w] of [[a,b,.069],[b,c,.048]]){
       const point=(o,i)=>[o[0]+w*h*Math.cos(i*pi/3),o[1],o[2]+w*h*Math.sin(i*pi/3)];
-      for(let i=0;i<6;i++)f.quad('joinery',robe,point(m,i),point(m,i+1),point(n,i+1),point(n,i));
+      for(let i=0;i<6;i++)f.quad(material,robe,point(m,i),point(m,i+1),point(n,i+1),point(n,i));
     }
   }
   const contour=[[.75,.053,.14],[.82,.102,.183],[.916,.095,.167],[.968,.069,.119],[.993,0,.098]];
   const brow=([t,r,d],i)=>p(r*Math.sin(pi*i/8),t,d*Math.cos(pi*i/16));
   for(let j=1;j<contour.length;j++)for(let i=-4;i<4;i++){
     const a=contour[j-1],b=contour[j];
-    f.quad('joinery',head,brow(a,i),brow(a,i+1),brow(b,i+1),brow(b,i),.84);
+    f.quad(material,head,brow(a,i),brow(a,i+1),brow(b,i+1),brow(b,i),.84);
   }
 }
 
@@ -130,6 +136,92 @@ function medallion(batch,x,z,key){
   }
 }
 
+// A seated figure in a single cusped field, flanked by narrow projecting
+// niches. Use different hands, books and robe folds in adjacent panels.
+// Views support the arrangement, not the identity of individual figures.
+function basket(batch,x,z,j){
+  const key='interior.nave.pulpit.basket',a=j*pi/4;
+  const f=face(batch,x,z,a);
+  identify(batch,key);
+  f.box('skim',0xd2cabc,0,3.55,1.065,.856,1.207,.073);
+  f.arch('skim',0xd4cbbf,0,2.985,1.108,.692,1.087,.32,.039,chalk);
+  // Fine incised diaper. Stop the lattice at the base of the cusps.
+  for(const s of [-1,1])for(let i=-6;i<=6;i++){
+    const h=3.422+.114*i,lo=Math.max(-.337,(3.002-h)/1.18),hi=Math.min(.337,(3.797-h)/1.18);
+    if(hi>lo)f.strip('skim',0xa9a196,[s*lo,h+1.18*lo],[s*hi,h+1.18*hi],1.111,.004);
+  }
+  for(const s of [-1,1]){
+    f.box('carvedStone',chalk,s*.342,3.362,1.128,.049,.823,.076);
+    const arc=t=>[s*.346*Math.cos(t*pi/2),3.769+.311*Math.sin(t*pi/2)];
+    moulding(f,'carvedStone',chalk,arc,1.148,.038,12);
+    for(let i=0;i<5;i++){
+      const path=t=>arc((i+t)/5).map((n,k)=>{
+        const m=k?3.769:0;
+        return m+(n-m)*(.764+.133*Math.sin(pi*t));
+      });
+      moulding(f,'carvedStone',0xe8dfcc,path,1.148,.017,7);
+      floralBoss(f,'carvedStone',0xd1c7b6,...path(0),1.163,.027,5);
+    }
+  }
+  identify(batch,key+'.reliefs');
+  const sign=j%2?1:-1,tilt=.072*Math.cos(a*3),bone=0xded6c8;
+  const carving=elevation(batch,(u,h,d)=>f.point(u,h,1.091+d));
+  reliefFigure(carving,.037*sign,3.031,.792,tilt,sign,bone,0xd6cdbd,'carvedStone');
+  // Break the hem at the projecting knees. Each set of pleats runs over
+  // the lap, then turns down toward the footstool.
+  const levels=[[3.047,.178,1.224],[3.124,.161,1.291],[3.28,.164,1.322],
+    [3.325,.174,1.346],[3.368,.151,1.332],[3.413,.096,1.209]];
+  const fold=(i,k)=>{
+    const [y,w,d]=levels[i];
+    return [w*k/5+.041*sign,y+.012*Math.sin(k*1.3+j),d+.023*Math.cos(k*2.51+i*.36)-.025*Math.abs(k)/5];
+  };
+  for(let i=1;i<levels.length;i++)for(let k=-5;k<5;k++)
+    f.quad('carvedStone',bone,fold(i-1,k),fold(i-1,k+1),fold(i,k+1),fold(i,k),.84);
+  for(const s of [-1,1]){
+    const u=s*.119+.041*sign;
+    f.box('carvedStone',0xc0b7ad,u,3.065,1.272,.068,.047,.143);
+    const sleeve=t=>[u*(1-.56*t)+s*.082*Math.sin(pi*t),3.589-.217*t+.093*Math.pow(t,4)];
+    moulding(f,'carvedStone',bone,sleeve,1.273,.042,7);
+    f.box('carvedStone',0xc9bbac,...sleeve(1),1.311,.063,.055,.056);
+  }
+  if(j%3!==1)for(const s of [-1,1]){
+    const u=.038*sign;
+    f.quad('carvedStone',s>0?chalk:0xd1c3ad,[u,3.396,1.328],[u+s*.108,3.393,1.286],
+      [u+s*.112,3.507,1.273],[u,3.512,1.304]);
+  }
+  for(let n=-3;n<=3;n++){
+    const p=t=>[.038*sign+tilt*.676+n*(.014-.005*t),3.69-.129*t+.016*Math.abs(n)];
+    moulding(f,'carvedStone',n%2?0xd7ccbc:0xbeaf9c,p,1.268,.009,3,5);
+  }
+  f.box('carvedStone',chalk,0,3.016,1.194,.653,.045,.207);
+  // One corner tabernacle per octagonal arris.
+  identify(batch,key+'.niches');
+  const g=face(batch,x,z,a+pi/8);
+  g.box('carvedStone',0xc8bfaf,0,3.524,1.138,.124,1.371,.164);
+  const [X,,Z]=g.point(0,0,1.207);
+  turn(batch,X,Z,[[2.77,.069],[2.88,.096,ash],[3.081,.08,chalk],[3.194,.151,0xd1c6b8],
+    [3.234,.142,chalk],[3.271,.127,ash]],8);
+  const corner=elevation(batch,(u,h,d)=>g.point(.75*u,h,1.202+d));
+  reliefFigure(corner,0,3.27,.531,-tilt,sign,0xcac0b3,0xcfc2b0,'carvedStone');
+  openPinnacle(g,0,3.792,1.228,.115,.489,1,0xd5cbbc,chalk,'carvedStone');
+  for(const s of [-1,1]){
+    const over=t=>[s*.119*Math.cos(t*pi/2),3.756+.121*Math.sin(t*pi/2)];
+    moulding(g,'carvedStone',chalk,over,1.327,.026,7);
+  }
+  identify(batch,key+'.frieze');
+  f.box(stone,0x9c8e7d,0,2.563,1.043,.889,.317,.116);
+  for(let k=0;k<4;k++){
+    const u=(k-1.5)*.211;
+    const curve=t=>[u-.105*Math.cos(pi*t),2.504+.107*Math.sin(pi*t)];
+    moulding(f,'carvedStone',0xdaceb9,curve,1.152,.025,10);
+    for(const s of [-1,1]){
+      const lobe=t=>[u+s*(.041+.046*Math.cos(t*pi)),2.509+.051*Math.sin(t*pi)];
+      moulding(f,'carvedStone',0xdecfb9,lobe,1.146,.015,6);
+    }
+    floralBoss(f,'carvedStone',chalk,u+.105,2.47,1.168,.044,5);
+  }
+}
+
 export function pulpit(batch,figure){
   const x=44,z=-13.7,gold=0xb37532;
   // Free-standing shafts under the pierced gallery. Leave the dark
@@ -139,19 +231,27 @@ export function pulpit(batch,figure){
     [2.77,1.132,grey],[2.81,1.18,ash],[2.951,1.132,chalk],
     [4.05,1.11,chalk],[4.114,1.18,ash],[4.177,1.128,chalk],
     [4.22,1.21,ash],[4.289,1.23,chalk],[4.31,1.21,chalk]]);
-  for(let j=0;j<12;j++){
-    const a=(j+.5)*pi/6,sx=x-.897*Math.sin(a),sz=z+.897*Math.cos(a);
-    turn(batch,sx,sz,[[.22,.188],[.372,.19,ash],[.483,.14,chalk],[.573,.157,ash],
-      [.61,.093,chalk],[1.621,.085,0xccb68e],[1.67,.138,ash],[1.76,.165,chalk],
-      [1.85,.114,ash],[2.201,.085,chalk],[2.49,.18,chalk]],10);
-    const g=face(batch,x,z,j*pi/6);
-    ogee(g,'skim',chalk,0,1.752,.91,.46,.663,.073);
-    ogee(g,'skim',ash,0,1.751,.824,.389,.541,.047);
+  identify(batch,'interior.nave.pulpit.supports');
+  for(let j=0;j<8;j++){
+    const a=(j+.5)*pi/4,sx=x-.881*Math.sin(a),sz=z+.881*Math.cos(a);
+    turn(batch,sx,sz,[[.093,.174],[.236,.193,ash],[.317,.145,chalk],[.411,.135,ash],
+      [.491,.084,0xaf884e],[1.452,.087,0xa98751],[1.503,.128,ash],[1.569,.139,chalk],
+      [1.629,.092,0xbfb4a1],[1.781,.079,chalk],[2.285,.103,chalk],[2.471,.159,ash]],10);
+    const g=face(batch,x,z,j*pi/4);
     for(const side of [-1,1]){
-      const p=t=>[side*(.175+.078*Math.cos(t*pi)),1.914+.138*Math.sin(t*pi)];
-      moulding(g,'skim',0xd3c8b6,p,.957,.044,8);
+      const main=t=>[side*.338*(2*Math.cos(pi*t/3)-1),1.578+.68*Math.sin(pi*t/3)/.866];
+      const toe=t=>[side*(.235+.103*Math.cos(t*pi)),1.586+.179*Math.sin(t*pi)];
+      const leaf=t=>[side*.132*(2*Math.cos(pi*t/3)-1),1.586+.384*Math.sin(pi*t/3)/.866];
+      for(const [r,d,c] of [[.06,.816,0xd4cab8],[.036,.874,chalk]]){
+        moulding(g,'carvedStone',c,main,d,r,10);
+        moulding(g,'carvedStone',c,toe,d,r*.66,8);
+        moulding(g,'carvedStone',c,leaf,d,r*.65,9);
+      }
+      const bracket=t=>[side*(.344+.107*t),1.568+.768*Math.sqrt(t)];
+      moulding(g,'carvedStone',chalk,bracket,.884,.056,9);
+      floralBoss(g,'carvedStone',0xd7c8ad,side*.34,1.508,.894,.089,6);
     }
-    g.ring('skim',0xd1ba99,0,2.443,1.019,.091,.033,9);
+    g.box('carvedStone',chalk,0,2.377,.886,.711,.087,.432);
   }
   identify(batch,'interior.nave.pulpit.canopy');
   turn(batch,x,z,[[6.347,1.57],[6.387,1.62,wood,'joinery'],[6.417,1.63,gold,'metal'],
@@ -162,30 +262,20 @@ export function pulpit(batch,figure){
   for(let j=0;j<8;j++){
     const a=j*pi/4;
     const f=face(batch,x-Math.sin(a),z+Math.cos(a),a);
-    identify(batch,'interior.nave.pulpit.basket');
-    f.arch('skim',0x988674,0,2.98,.09,.69,1,.38,.061,chalk);
-    figure(batch,f,0,3.01,.22,.78,chalk);
-    for(const side of [-1,1]){
-      figure(batch,f,.197*side,3.017,.192,.531,0xd8cfb9);
-      const scallop=t=>[side*.346*(2*Math.cos(t*pi/3)-1),3.556+.485*Math.sin(t*pi/3)/.866];
-      moulding(f,'skim',chalk,scallop,.221,.058,9);
-      for(let k=0;k<5;k++){
-        const [a,b]=scallop(k/5);
-        f.ring('skim',0xdfd2bf,a,b+.075,.248,.052,.027,9);
-      }
+    basket(batch,x,z,j);
+    identify(batch,'interior.nave.pulpit.canopy.rim');
+    for(const [h,r,c] of [[6.327,.018,brass],[6.355,.011,leaf],[6.507,.015,leaf],
+      [6.549,.026,0x286462],[6.58,.013,leaf],[6.635,.019,0x973322]]){
+      f.box('joinery',c,0,h,.498,1.236,2*r,.067);
     }
-    for(let k=-2;k<=2;k++){
-      ogee(f,'skim',0xd9c9af,.146*k,2.403,.054,.147,.207,.025);
-      f.ring('skim',chalk,k*.157,2.796,.106,.057,.02,9);
+    for(let i=0;i<10;i++){
+      const u=(i-4.5)*.123;
+      ogee(f,'joinery',0xe2aa63,u,6.346,.543,.115,.143,.012);
+      const [p,,q]=f.point(u+.0615,0,.532);
+      turn(batch,p,q,[[6.254,.003],[6.291,.026,gold,'metal'],[6.317,.013,leaf,'metal'],
+        [6.346,.018,gold,'metal']],6);
     }
     identify(batch,'interior.nave.pulpit.canopy');
-    for(let i=-4;i<=4;i++){
-      const u=i*.135;
-      ogee(f,'joinery',0xe2aa63,u,6.368,.475,.129,.17,.017);
-      f.ring('metal',0xc78f43,u,6.573,.507,.051,.019,8);
-      const [p,,q]=f.point(u,0,.478);
-      turn(batch,p,q,[[6.293,.006],[6.338,.032,gold,'metal'],[6.395,.011,wood,'joinery']],6);
-    }
     for(let level=0;level<5;level++){
       const y=7.31+level*.635,r=.854-level*.158;
       for(let k=-1;k<=1;k++){
@@ -197,9 +287,6 @@ export function pulpit(batch,figure){
     }
     f.ring('joinery',gold,0,6.92,.41,.18,.046);
     for(const s of [-1,1]){
-      identify(batch,'interior.nave.pulpit.basket');
-      f.box(stone,chalk,s*.389,3.52,.15,.074,1.37,.171);
-      identify(batch,'interior.nave.pulpit.canopy');
       f.strip('joinery',gold,[s*.42,6.59],[0,7.15],.52,.033);
       f.strip('joinery',wood,[s*.42,6.67],[0,9.42],.22,.051);
     }
@@ -207,12 +294,23 @@ export function pulpit(batch,figure){
   }
   for(let j=0;j<12;j++){
     const a=j*pi/6,f=face(batch,x-1.51*Math.sin(a),z+1.51*Math.cos(a),a);
-    f.ring('joinery',gold,0,6.59,.044,.175,.041,10);
     const [u,,v]=f.point(0,0,-.46);
     turn(batch,u,v,[[6.94,.13],[7.6,.13,wood,'boards'],[8.07,.18,gold,'metal'],
       [8.23,.126,wood,'joinery'],[8.96,.016,wood,'joinery']],5);
     for(const s of [-1,1])f.strip('joinery',gold,[s*.33,6.68],[0,7.87],-.32,.051);
   }
+  // The 2021 pair and KE-DSA-06 show the shorter dark fitting.
+  // Other visits differ. Its 2026 length and mounting are unknown.
+  identify(batch,'interior.nave.pulpit.canopy.pendant');
+  turn(batch,x-.826,z+.86,[[5.967,0],[5.989,.071,0x242223,'glass'],
+    [6.048,.097,0x17191a,'glass'],[6.088,.099,ebony,'metal'],
+    [6.097,.128,0x362b24,'metal'],[6.186,.132,0x282422,'metal'],
+    [6.224,.086,ebony,'metal'],[6.288,.072,ebony,'metal']],16);
+  identify(batch,'interior.nave.pulpit.basket.lectern');
+  const desk=face(batch,x,z,0);
+  desk.box('joinery',wood,0,4.352,.779,.494,.099,.274);
+  desk.box('joinery',0x6f4830,0,4.422,.784,.571,.061,.359);
+  for(let i=-3;i<=3;i++)desk.ring('joinery',brass,i*.064,4.347,.921,.021,.011,8);
   pulpitStair(batch,x,z,figure);
   const f=face(batch,x,z,0);
   identify(batch,'interior.nave.pulpit.fence');
@@ -229,10 +327,10 @@ export function pulpit(batch,figure){
 // (KE-WM-11119335) shows the rail sweeping away past it. The continuation,
 // lower landing, tread count and inside radius are inferred.
 function pulpitStair(batch,x,z,figure){
-  const key='interior.nave.pulpit.stair',pitch=1.025,run=4*pitch,radius=1.78;
+  const key='interior.nave.pulpit.stair',pitch=.889,run=4*pitch,radius=1.36;
   const at=(s,y,d)=>{
     const a=Math.max(0,s-2*pitch)/radius,reach=radius+d;
-    return [x+.857+Math.min(s,2*pitch)+reach*Math.sin(a),y,z+.56+reach*Math.cos(a)-radius];
+    return [x+.985+Math.min(s,2*pitch)+reach*Math.sin(a),y,z+.56+reach*Math.cos(a)-radius];
   };
   const floor=s=>2.82-2.634*s/run,stairs=elevation(batch,at);
   identify(batch,key);
@@ -263,23 +361,25 @@ function pulpitStair(batch,x,z,figure){
     stairs.quad(stone,ash,step(b,-.957),step(b,-.059),[b,floor(b),-.059],[b,floor(b),-.957]);
     stairs.quad(stone,ash,step(a,-.957),step(b,-.957),[b,floor(b)-.173,-.957],[a,floor(a)-.173,-.957]);
   }
+  // Carry the last riser down to the pavement beyond the end post.
+  stairs.box(stone,0xbfb3a5,run+.169,.11,-.504,.338,.152,1.04);
   identify(batch,key+'.screen');
   for(let i=0;i<4;i++){
     const mid=(i+.5)*pitch;
-    flamboyantRoundel(stairs,mid,floor(mid)+.707,-.073,.449,.171,chalk);
+    flamboyantRoundel(stairs,mid,floor(mid)+.707,-.073,.396,.171,chalk);
     const a=i*pitch;
     stairs.box(stone,chalk,a,floor(a)+.702,.009,.085,1.273,.173);
     for(const sign of [-1,1]){
-      const p=t=>[mid+sign*(.117+.356*t),floor(mid)+.707-sign*(.442-.112*Math.sin(t*pi*.941))];
+      const p=t=>[mid+sign*(.113+.332*t),floor(mid)+.707-sign*(.39-.117*Math.sin(t*pi*.791))];
       moulding(stairs,'carvedStone',chalk,p,.021,.042);
-      const q=t=>[mid+sign*(.172+.208*t),floor(mid)+.707-sign*(.541-.138*Math.sin(t*pi))];
-      moulding(stairs,'carvedStone',chalk,q,.048,.025);
+      const q=t=>[mid+sign*(.026+.419*t),floor(mid)+.707-sign*(.626-.254*Math.sin(t*pi*.797))];
+      moulding(stairs,'carvedStone',chalk,q,.048,.031);
     }
     for(let j=0;j<4;j++){
       const s=a+pitch*(j+.5)/4;
-      const path=t=>[s-.116*Math.cos(t*pi),floor(s)-.26+.134*Math.sin(t*pi)+.074*Math.cos(t*pi)];
+      const path=t=>[s-.111*Math.cos(t*pi),floor(s)-.26+.134*Math.sin(t*pi)+.074*Math.cos(t*pi)];
       moulding(stairs,'carvedStone',chalk,path,.173,.027,9);
-      floralBoss(stairs,'carvedStone',chalk,s+.116,floor(s+.116)-.296,.196,.049,5);
+      floralBoss(stairs,'carvedStone',chalk,s+.111,floor(s+.111)-.296,.196,.049,5);
     }
   }
   identify(batch,key+'.newels');
