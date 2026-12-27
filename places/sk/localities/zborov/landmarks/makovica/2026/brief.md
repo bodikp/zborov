@@ -9,7 +9,7 @@ target:
   coverage: 2
 ---
 
-# Makovica · 2026
+# Makovica · Makovica · 2026
 
 Show the surviving silhouette, modern repairs, approach and public paths. Compare wall survival and terrain contact in the current state. [Sources and states](../README.md)
 

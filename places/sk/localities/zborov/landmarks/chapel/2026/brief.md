@@ -9,7 +9,7 @@ target:
   coverage: 2
 ---
 
-# St Anne’s Chapel · 2000+
+# St Anne’s Chapel · Kaplnka sv. Anny · 2000+
 
 [Inventory](../evidence.md) · [Evidence workflow](../../../../../landmarks.md) · [Construction](../../../../../../../packages/world/heritage.js) · [modern relief](../../../../../../../packages/world/parishFinish.js)
 
