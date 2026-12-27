@@ -70,6 +70,10 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
     assert.equal(church.userData.assetId,cathedralId);
     for(const object of church.children){
       const g=object.geometry,runs=g.userData.parts;
+      for(const [name,attribute] of Object.entries(g.attributes))
+        assert.ok(attribute.array.every(Number.isFinite),object.name+" "+name);
+      g.computeBoundingSphere();
+      assert.ok(Number.isFinite(g.boundingSphere.radius),object.name);
       assert.equal(runs?.[0]?.first,0,object.name);
       for(const [i,run] of runs.entries()){
         const next=runs[i+1]?.first??g.index.count/3;

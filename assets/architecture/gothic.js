@@ -47,13 +47,16 @@ export function vaultRib(d,path,r=.079,steps=10,colour=0xe2d8c6,depth=1){
 // the ridge out so both flanks catch oblique light from the lancets.
 export function leafBoss(d,[x,y,z],r=.214,colour=0xe5dbcb){
   const p=(a,w,h)=>[x+r*w*Math.cos(a),y-h*r,z+r*w*Math.sin(a)];
-  const rim=[[.01,1.43],[.21,1.42],[.32,1.31],[.4,1.15],[.94,1.15],
+  const rim=[[0,1.43],[.21,1.42],[.32,1.31],[.4,1.15],[.94,1.15],
     [1.03,1.06],[1,.94],[.86,.88],[.91,.61],[.83,-.1]];
   for(let j=0;j<24;j++){
     const a=j*Math.PI/12,b=a+Math.PI/12;
     for(let k=1;k<rim.length;k++){
       const s=rim[k-1],t=rim[k];
-      d.quad('carvedStone',colour,p(a,...s),p(b,...s),p(b,...t),p(a,...t),k===4?.64:.93);
+      if(k===1){
+        const tip=p(a,...s);
+        d.quad('carvedStone',colour,tip,p(b,...t),p(a,...t),p(a,...t));
+      }else d.quad('carvedStone',colour,p(a,...s),p(b,...s),p(b,...t),p(a,...t),k===4?.53:.93);
     }
   }
   for(let i=0;i<8;i++){

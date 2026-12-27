@@ -6,13 +6,19 @@ import {identify} from './ke-elisabeth-parts.js';
 import {elevation} from './stonework.js';
 
 const axis=-9.5,crown=23.71,spring=16.9,span=4.94;
-const lime=0xd9c3a1,stone=0xe5dfd1;
+const lime=0xc1a175,stone=0xeee6da;
 export const choirCentre=i=>66.8-1.35*i;
 
 function mesh(d,pt,n,m){
   for(let i=0;i<n;i++)for(let j=0;j<m;j++){
     const a=(u,v)=>pt((i+u)/n,(j+v)/m);
-    d.quad('skim',lime,a(0,0),a(1,0),a(1,1),a(0,1),.99-.083*(j/m)**4);
+    const corner=a(0,0),next=a(1,0);
+    const shade=(u,v)=>.97-.19*((j+v)/m)**3-.046*Math.cos((i+u)*Math.PI*2/n);
+    const colours=[shade(0,0),shade(1,0),shade(1,1),shade(0,1)];
+    if(j===0&&corner[0]===next[0]&&corner[2]===next[2]){
+      const end=a(0,1);
+      d.quad('skim',lime,corner,a(1,1),end,end,colours);
+    }else d.quad('skim',lime,corner,next,a(1,1),a(0,1),colours);
   }
 }
 
@@ -21,7 +27,7 @@ function mesh(d,pt,n,m){
 function birds(d,fan){
   for(const side of [-1,1]){
     const point=(x,y)=>{
-      const p=fan(.5+side*(.285+x*.48),.327+y*.235);
+      const p=fan(.5+side*(.245+x*.565),.26+y*.145);
       return [p[0],p[1]-.026,p[2]];
     };
     const strip=(path,r)=>{
@@ -51,9 +57,9 @@ export function choirVault(batch,points){
   // clear glass on the lit flank and blind plaster panels on the other.
   const pt=(u,v)=>{
     const t=Math.abs(v)/span;
-    const arch=Math.pow(Math.max(0,Math.sin(Math.PI*u/4)),.61);
+    const arch=Math.abs(Math.sin(Math.PI*u/2))**.61;
     const drop=(crown-spring)*(t**2*.61+t**5*.39);
-    return [choirCentre(u),crown-drop+5.24*arch*t**5,axis+v];
+    return [choirCentre(u),crown-drop+5.24*arch*t**7,axis+v];
   };
   id('net');
   for(const s of [-1,1]){
@@ -63,7 +69,7 @@ export function choirVault(batch,points){
     };
     // Every intersection between two tiers has four incident ribs.
     for(let i=0;i<4;i++){
-      const q=[i+.5,1.01];
+      const q=[i+.5,1.04];
       for(const j of [i,i+1]){
         link([j,0],q);
         link(q,[j,1.97]);
@@ -71,7 +77,11 @@ export function choirVault(batch,points){
     }
     for(let i=0;i<=4;i++)link([i,1.97],[i<2?0:i>2?4:2,span]);
     link([0,0],[0,1.97]);
-    vaultRib(d,t=>pt(t*4,s*(span-.055)),.113,30);
+    vaultRib(d,t=>pt(t*4,s*(span-.055)),.113,36);
+    // A pair of short arcs rises from a single respond on each side.
+    for(const edge of [0,4]){
+      link([edge===0?1:3,1.97],[2,span],.07);
+    }
   }
   id('arch');
   // The transverse order projects down in front of the finer lattice.
@@ -79,7 +89,9 @@ export function choirVault(batch,points){
     const r=off===0?.182:Math.abs(off)<.2?.087:.074;
     vaultRib(d,t=>{
       const p=pt(4,(2*t-1)*span);p[0]+=off;
-      p[1]-=.42-Math.abs(off)*.69;
+      // Keep the mouldings beneath the adjoining nave web at all heights.
+      const nave=15.22+8.49*Math.cos((t-.5)*Math.PI);
+      p[1]=Math.min(nave,p[1])-.25+Math.abs(off)*.45;
       return p;
     },r,44,off===0?0xbfb7aa:stone);
   }

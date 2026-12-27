@@ -175,10 +175,49 @@ function sanctuary(batch){
     const f=face(batch,(a+x)/2,(b+z)/2,Math.atan2(z-b,x-a));
     f.box('skim',chalk,0,11.68,0,w+.16,23.36,.18);
     for(const y of [1.34,4.31,22.11])f.box(stone,ash,0,y,.13,w+.13,.18,.28);
-    glass(f,0,4.6,w*.639,16.78,3);
+    // Opposing evidence from the polygon and the vault. The western
+    // half of the south wall is blind, as are both northern returns.
+    const light=(u,width,open)=>{
+      const h=16.78,m=width*.664;
+      if(open)glass(f,u,4.6,m,h,3);
+      else f.arch('skim',0xd6d2c9,u,4.6,.109,m,h,m*.82,.127,ash);
+      for(const sign of [-1,1]){
+        const x=u+sign*m*.5;
+        for(const off of [.14,.249]){
+          f.box('carvedStone',chalk,x+sign*off,4.6+(h-m*.8)/2,.158,.107,h-m*.8,.142);
+          moulding(f,'carvedStone',off>.2?chalk:ash,t=>
+            [u+sign*(m*.5+off)*(Math.cos(t*pi/3)*2-1),
+              4.6+h-m*.8+(m*.8+off)*Math.sin(t*pi/3)/Math.sin(pi/3)],
+            .225,.071,12);
+        }
+      }
+    };
+    if(i===1||i===7){
+      for(const side of [-1,1])light(side*w/4,w/2,i===7&&side===-1);
+      const [u,,v]=f.point(0,0,.15);
+      turn(batch,u,v,[[.06,.21],[.48,.242,ash],[16.91,.16,chalk],[17.11,.22,ash]]);
+    }else light(0,w,i>2);
     turn(batch,a,b,[[.06,.26],[.5,.32,ash],[16,.2,chalk],[22.4,.17,ash]]);
 
   }
+  // The entrance piers wrap the south and north stair-turret returns.
+  // Keep the external ventilation slits outside the lined sanctuary.
+  identify(batch,'interior.choir.responds');
+  for(const side of [-1,1]){
+    const z=axis+side*5.5;
+    for(let j=-6;j<6;j++){
+      const p=(n,y)=>[61.4+1.422*Math.sin(n*.19),y,z-side*1.422*Math.cos(n*.19)];
+      for(const [base,head,c] of [[.04,.89,ash],[.89,15.22,chalk],[15.22,15.51,ash],[15.51,16.7,chalk]])
+        d.quad('skim',c,p(j,base),p(j+1,base),p(j+1,head),p(j,head));
+    }
+    for(let j=-3;j<=3;j++){
+      const a=.247*j;
+      turn(batch,61.4+1.41*Math.sin(a),z-side*1.41*Math.cos(a),
+        [[.058,.14],[.815,.162,ash],[1.11,.113,chalk],[15.34,.115,chalk,'carvedStone'],
+          [15.52,.161,ash],[16.07,.116,chalk]],9);
+    }
+  }
+  identify(batch,'interior.choir');
   d.box('diagonalFlags',0xffffff,65.7,.02,axis,8.6,.08,9.97);
   d.box('diagonalFlags',0xffffff,71,.02,axis,3.8,.08,5.23);
   for(let i=0;i<3;i++)d.box(stone,chalk,59.23+.33*i,.09+i*.103,axis,2.8,.14,9.88);
