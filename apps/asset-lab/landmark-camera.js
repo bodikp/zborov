@@ -14,8 +14,18 @@ const rad=Math.PI/180;
 const {cos,sin,tan,hypot}=Math;
 // x, height, z, yaw, pitch, vertical FOV, principal point shift, image roll.
 export const limits=[[-250,250],[.1,80],[-250,250],[-720,720],[-89,89],[6,115],[-.7,.7],[-45,45]];
-export const bounds=(i,site)=>i===1&&site===cathedral?[-6,80]:limits[i];
-export const clamp=(x,i,site)=>Math.max(bounds(i,site)[0],Math.min(x,limits[i][1]));
+export function bounds(i,site){
+  if(site===cathedral){
+    if(i===1)return [-6,80];
+    // A portrait aimed into the vault may cross a quarter turn at the zenith.
+    if(i===7)return [-180,180];
+  }
+  return limits[i];
+}
+export function clamp(x,i,site){
+  const [min,max]=bounds(i,site);
+  return Math.max(min,Math.min(x,max));
+}
 export const bearing=(index,yaw)=> (yaw-(index===cathedral?0:frames[index][3]/rad)+1080)%360;
 export function gridPoint(index,x,z){
   if(index===cathedral)return [x,z];

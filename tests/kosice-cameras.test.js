@@ -62,6 +62,19 @@ test('cathedral camera measurements and independent marks use the uncropped imag
   }
 });
 
+test('the overhead portrait preserves the crossing piers’ vertical vanishing point',()=>{
+  for(const sign of [-1,1]){
+    assert.equal(clamp(sign*180,7,cathedral),sign*180);
+    assert.equal(clamp(sign*90,7,'chapel'),sign*45);
+  }
+  const v=views.find(v=>v.id==='KE-FM-335227');
+  // Four straight shaft arrises measured in the full 683 × 1024 photograph.
+  // Test a direction, independently of the chandelier and the organ checks.
+  const [x,y,z]=v.pose;
+  const [u,w]=project(v.pose,[x,y+1e6,z],v.width,v.aspect,v.site);
+  assert(Math.hypot(u-318.91,w-503.44)<2);
+});
+
 test('registered sightlines clear neighbouring buildings and the main slopes follow DMP sections',()=>{
   const {group,parts,dispose}=compose({materials:false});
   group.updateMatrixWorld(true);
