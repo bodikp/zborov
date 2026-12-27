@@ -176,7 +176,8 @@ test('Hlavná 86 has seven attic vents, recessed bay lights and two different wa
     }
     for(const y of [2.062,2.481])assert.equal(surface(4.914,y).key,'castBronze');
     assert.equal(surface(4.914,2.274).key,'render');
-    assert.equal(surface(9.47,2.55).key,'castBronze');
+    assert.equal(surface(9.47,2.55).key,'burnishedSheet');
+    assert.equal(surface(9.324,3.38).key,'skim');
     assert.equal(surface(9.01,2.834).key,'render');
   }finally{dispose()}
 });

@@ -349,6 +349,23 @@ export function museumReturns(batch){
   const b=local(batch,edge(...lines[88].line)),w=Math.hypot(...lines[88].line[0].map((x,i)=>x-lines[88].line[1][i]));
   const f=elevation(b);
   attic(b,w,4,false);
+  // No. 88 shares the crest, but has its own three draped panels over
+  // brown transomed windows (PO-WM-86568983). Retain the townhouse shell.
+  for(let i=0;i<3;i++){
+    const x=(i+.5)*w/3;
+    for(let j=-1;j<=1;j++)f.box('joinery',0x654333,x+j*.632,6.727,.11,.053,2.34,.056);
+    for(let j=-2;j<=2;j++)f.box('joinery',0x694533,x,6.728+j*.458,.113,1.35,.044,.06);
+    const swag=t=>[x+.866*t,8.25+.388*t*t];
+    for(let j=-8;j<8;j++){
+      const p=swag(j/8);
+      f.strip('carvedStone',0xb39d80,p,swag((j+1)/8),.158,.091);
+      f.box('carvedStone',0xd7c4aa,p[0],p[1]-.094,.117,.059,.149,.082);
+    }
+    for(const s of [-1,1]){
+      f.box('carvedStone',0xc9b495,x+s*.876,8.414,.096,.125,.768,.171);
+      f.ring('carvedStone',0xaa9376,x+s*.876,8.647,.196,.091,.06,14);
+    }
+  }
   for(const x of [1.41,3.77]){
     casement(f,x,1.44,1.167,1.92,.042,0xd6c4ac);
     for(let j=-3;j<=3;j++)f.box('metal',iron,x+j*.162,2.42,.204,.021,1.89,.027);
@@ -368,13 +385,24 @@ export function museumReturns(batch){
       const p=t=>[x+w/6*t,9.74+.29*Math.sin(t*pi),.724];
       for(let i=0;i<12;i++){
         const a=p(i/12),q=p((i+1)/12);
-        f.quad('carvedStone',0xb49b77,a,q,[q[0],q[1],0],[a[0],a[1],0]);
+        f.quad('carvedStone',0x95795a,a,q,[q[0],q[1],0],[a[0],a[1],0],[.86,.86,.44,.44]);
         f.quad('carvedStone',0xe7d8b8,a,q,[q[0],10.24,.724],[a[0],10.24,.724]);
       }
     }
   }
   f.box('bandStone',0xd2b490,w/2,10.241,.33,w,.354,.8);
   const r=elevation(batch,edge(...lines[84].line));
+  // The grey panels continue almost to the cornice. They are confined
+  // to the three bays on this chord, with a white dividing pier.
+  const length=Math.hypot(...lines[84].line[0].map((v,i)=>v-lines[84].line[1][i]));
+  for(let i=0;i<3;i++){
+    const x=(i+.5)*length/3;
+    r.pane('skim',0x938d88,x,8.494,.269,2.406,1.338);
+    r.pane('skim',0x938d88,x,4.617,.248,2.406,.605);
+    for(const s of [-1,1])r.box('joinery',0x693d2a,x+s*.703,6.31,.104,.066,2.34,.043);
+    r.box('joinery',0x693d2a,x,6.31,.101,.072,2.342,.056);
+    for(let j=-2;j<=2;j++)r.box('joinery',0x633a26,x,6.311+j*.48,.11,1.471,.059,.05);
+  }
   r.box('render',chalk,4.33,11.767,-.22,8.66,6.45,.46);
   r.box('skim',0x9b917f,4.33,11.044,.012,8.66,2.77,.104);
   r.arch('boards',0x39312c,4.33,13.637,.039,.781,.339,.184,.059,0xe5d8c6,false);

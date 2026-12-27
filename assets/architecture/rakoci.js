@@ -3,7 +3,7 @@
 import {elevation,wall,hip} from './stonework.js';
 
 const pi=Math.PI, tau=2*pi, lime=0xfff9ea, pale=0xf7efe1, honey=0xd6b594;
-const rose=0xc27262, soot=0x302923, ochre=0xa7856a, slate=0x554f49;
+const rose=0xc77c74, soot=0x302923, ochre=0xa7856a, slate=0x554f49;
 const cut='carvedStone', wood='varnishedWood', bronze='castBronze';
 const centre=7.03, spring=2.73, oriels=[2.12,11.08,15.76];
 
@@ -47,7 +47,9 @@ function plaster(f,l,r,bottom,top,c=lime){
     const ledge=Math.exp(-Math.abs(y-5.13)*6)+Math.exp(-Math.abs(y-9.92)*4);
     const bay=f.mitre?0:Math.max(...oriels.map(u=>Math.exp(-((x-u)**2)*.88-((y-4.18)**2)*3.5)));
     const foot=Math.exp(-Math.max(0,y-.45)*2.6);
-    return .962+patch*.036-streak*.043-(.12+.23*streak)*foot-(.08+.18*streak)*ledge-.24*bay;
+    const damp=foot*(.12+.24*streak+.18*Math.max(0,patch+.18));
+    const drip=f.mitre?Math.exp(-Math.abs(y-4.45)*5):0;
+    return .962+patch*.048-streak*.04-damp-(.1+.23*streak)*(ledge+drip)-.38*bay;
   };
   for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
     const quad=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]];
@@ -104,7 +106,7 @@ function upper(f,x,seed){
   arch(f,cut,honey,x,y,h,r+.119,.034,r+.136,0);
   arch(f,wood,soot,x,y,h,r-.027,-.112,r,-.102);
   for(const s of [-1,1])f.box(cut,pale,x+s*(r+.066),h,.039,.156,.076,.11);
-  const hues=[0x8a98a6,0x8793a2,0x74818d,0x99a4b1,0x7d8f9d];
+  const hues=[0xb8bfca,0xadb5bf,0xa9abb3,0xc1c5c8,0x9da6ad];
   const colour=i=>hues[(seed*7+i)%hues.length];
   f.arch('glass',colour(3),x,h-.035,-.124,2*r-.042,r+.015,r-.022,0,0,false);
   for(let i=0;i<4;i++){
@@ -181,15 +183,20 @@ function support(b,x,outline){
     const [u,v]=outline[j], [r,s]=outline[j+1],count=j===1?13:7;
     function pt(i,k){
       const t=i/(count*6),[y,h]=profile[k],wave=Math.sin(pi*i/6)**2;
-      const scale=h*(1+wave*.018);
-      return [x+(u+(r-u)*t)*scale,y-.033*wave*Math.sin(pi*k/9),.041+(v+(s-v)*t-.041)*scale];
+      const scale=h*(1+wave*.036);
+      return [x+(u+(r-u)*t)*scale,y-.048*wave*Math.sin(pi*k/9),.041+(v+(s-v)*t-.041)*scale];
     }
+    const tone=(i,k)=>(.62+.38*Math.sin(pi*i/6))*(.47+.055*k);
     for(let i=0;i<count*6;i++)for(let k=0;k<profile.length-1;k++){
-      const light=i%6===0?.77:.97;
-      f.quad(cut,0xe2c7a7,pt(i,k),pt(i+1,k),pt(i+1,k+1),pt(i,k+1),[light,1,1,light]);
+      const a=i%6;
+      f.quad(cut,0xe2c7a7,pt(i,k),pt(i+1,k),pt(i+1,k+1),pt(i,k+1),
+        [tone(a,k),tone(a+1,k),tone(a+1,k+1),tone(a,k+1)]);
     }
   }
-  f.box(cut,ochre,x,3.61,.054,.154,.085,.145);
+  for(let i=0;i<14;i++){
+    const point=(j,y,r)=>[x+r*Math.cos(pi*j/14),y,.023+r*Math.sin(pi*j/14)];
+    f.quad(cut,ochre,point(i,3.568,.042),point(i+1,3.568,.042),point(i+1,3.648,.093),point(i,3.648,.093));
+  }
 }
 
 function oriel(b,x,seed){
@@ -234,6 +241,7 @@ export function attic(b,w,spans,main){
     course(f,w/2,w-.22,[[9.87,0],[9.927,.056,rose],[9.974,.115,rose],[10.049,.12,rose],
       [10.113,.15,rose],[10.373,.149,rose],[10.456,.256,rose],[10.51,.266,rose],
       [10.54,.301,pale],[10.607,.312,honey],[10.663,0,pale]]);
+    f.pane(cut,0x9e5a51,w/2,10.243,.153,w-.03,.251);
     for(let i=0;i<spans*6;i++)f.box(cut,rose,(i+.5)*step/6,10.235,.202,.148,.285,.181);
   }else f.box(cut,honey,w/2,10.397,.089,w,.443,.517);
   for(let j=0;j<spans;j++){
@@ -270,7 +278,7 @@ export function attic(b,w,spans,main){
     const top=(u,z)=>[(i+u)*step,13.642+1.268*(1-Math.sqrt(Math.max(0,1-(2*u-1)**2))),z];
     for(let j=0;j<24;j++){
       const a=top(j/24,.021),d=top((j+1)/24,.021);
-      f.quad('skim',0xaea08b,[a[0],13.085,.021],[d[0],13.085,.021],d,a);
+      f.quad('skim',0xbcae98,[a[0],13.085,.021],[d[0],13.085,.021],d,a,[.89,.89,.73,.73]);
       f.quad('metal',slate,a,d,top((j+1)/24,-.318),top(j/24,-.318));
       f.strip('metal',slate,a,d,.034,.054);
     }
@@ -315,12 +323,27 @@ function shield(f,x,y,z,w){
   for(const i of [-1,0,1])f.ring(bronze,0xf3c979,x+i*w*.263,y+w*.225,z+.003,.084*w,.025*w,8);
   for(const i of [0,1])f.pane(bronze,0xeccc87,x,y-w*(.03+.25*i),z+.004,w,w*.127);
 }
+// The enamel field above the oval is visible in 29987881 and 64025527.
+// Resolve the quarters and bars, leaving the tiny devices and text schematic.
+function enamel(f,x,y){
+  f.box('skim',0xfffcf2,x,y,.022,.412,.531,.039);
+  for(const s of [-1,1]){
+    const u=x+s*.077;
+    f.pane('skim',s<0?0x344b84:0xb13227,u,y+.129,.044,.154,.155);
+    for(let i=-1;i<=1;i++)f.pane('skim',0xfac74d,u+.036*i,y+.131,.045,.02,.045-.012*Math.abs(i));
+    const a=[x,y+.051,.044],b=[x+s*.154,y+.051,.044],c=[x+s*.132,y-.052,.044],d=[x,y-.127,.044];
+    f.quad('skim',s<0?0xb13227:0x344b84,a,b,c,d);
+    for(let i=0;i<3;i++)f.pane('skim',pale,x+s*(.073-.012*i),y+.02-.051*i,.046,.134-.028*i,.022);
+  }
+  for(const s of [-1,1])for(const t of [-1,1])f.ring('metal',ochre,x+s*.186,y+t*.244,.044,.006,.004,8);
+}
 function signs(f){
   const x=9.47,y=2.55;
+  enamel(f,9.324,3.38);
   const pt=(i,z)=>[x+.572*Math.cos(tau*i/48),y+.339*Math.sin(tau*i/48),z];
   for(let i=0;i<48;i++){
     const q=pt(i+1,.081);
-    f.quad(bronze,0xc08d52,[x,y,.081],pt(i,.081),q,q);
+    f.quad('burnishedSheet',0xe7a362,[x,y,.081],pt(i,.081),q,q);
     f.quad(bronze,0x84623c,pt(i,.008),pt(i+1,.008),q,pt(i,.081));
   }
   shield(f,x,y+.214,.091,.193);
@@ -331,7 +354,7 @@ function signs(f){
   }
   for(const [i,v] of [2.062,2.481].entries()){
     const u=4.914;
-    f.box(bronze,i?0xaf8661:0xb79664,u,v,.038,.504,.357,.065);
+    f.box(bronze,i?0xc79872:0xdfbb8e,u,v,.038,.504,.357,.065);
     shield(f,u-.157,v+.098,.076,.076);
     for(const [j,len] of [.158,.111,.415,.397,.417,.394,.418,.217].entries()){
       const h=j<2?.012:.007;
@@ -357,26 +380,40 @@ function portal(f){
   }
   for(const [y,w,d] of [[3.932,.264,.226],[4.078,.309,.243],[4.263,.391,.273]])
     f.box(cut,honey,x,y,d-.12,w,y===4.078?.266:.088,.245);
-  for(const [y,z,w,d] of [[.094,.611,3.43,.46],[.184,.224,3.146,.344],[.279,-.046,2.535,.277]])
-    f.box(cut,0xe5ded0,x,y,z,w,.12,d);
+  // Two worn stone treads with a joint in the lower one.
+  for(const s of [-1,1]){
+    f.box(cut,s<0?0xc8bda8:0xbeb49f,x+s*.861,.109,.568,1.714,.161,.458);
+    f.box(cut,0xd6cec1,x+s*.861,.182,.775,1.713,.033,.071);
+  }
+  f.box(cut,0xd2cbbf,x,.257,.094,2.537,.156,.542);
+  f.box(cut,0xe0dbce,x,.317,.371,2.53,.037,.064);
   // Dark boarded door with an inset arched light, narrow rails and studs.
-  f.arch(wood,0x321e19,x,.316,-.179,2.426,3.637,1.203,0,0,false);
+  f.arch(wood,0x713427,x,.316,-.179,2.426,3.637,1.203,0,0,false);
   for(const s of [-1,1])for(let i=0;i<4;i++){
     const u=.479+i*.196;
-    const top=h+Math.sqrt(1.20**2-(u+.096)**2);
-    f.box(wood,[0x562d22,0x4c261d,0x47271e,0x4c2b25][i],x+s*u,(top+.306)/2,-.164,.191,top-.306,.061);
+    // Clip each board to the curve of the arch. Square ends give a
+    // staircase of pale gaps above the two outer studs in raking light.
+    const a=x+s*u-.096,b=x+s*u+.096;
+    const top=p=>h+Math.sqrt(1.20**2-(p-x)**2);
+    const dye=[0x8e3023,0x753223,0x66291f,0x662c22][i];
+    f.quad(wood,dye,[a,.306,-.134],[b,.306,-.134],[b,top(b),-.134],[a,top(a),-.134],
+      [.64,.75,.88,.71],[[.306,a],[.306,b],[top(b),b],[top(a),a]]);
     for(const y of [.619,1.087,2.692]){
       f.ring('metal',0x2c201a,x+s*u,y,-.114,.028,.022,10);
       f.ring('metal',0x926440,x+s*u-.004,y+.004,-.11,.016,.007,10);
     }
   }
   for(const r of [.378,.428,.681,.749]){
-    arch(f,wood,0x361f1b,x,.318,h-.003,r,-.118,r+.036,-.126);
-    arch(f,wood,0x74452e,x,.318,h-.003,r+.036,-.126,r+.048,-.16);
+    arch(f,wood,r<.5?0x9e3a26:0x58261e,x,.318,h-.003,r,-.10,r+.036,-.099);
+    arch(f,wood,0x7b3220,x,.318,h-.003,r+.036,-.099,r+.048,-.139);
   }
-  f.arch('glass',0x414642,x,.855,-.133,.738,2.279,.369,0,0,false);
+  for(let i=0;i<7;i++){
+    const a=i*pi/6;
+    f.ring('metal',0x46251b,x+.563*Math.cos(a),h+.563*Math.sin(a),-.112,.027,.026,12);
+  }
+  f.arch('glass',0x475658,x,.855,-.133,.738,2.279,.369,0,0,false);
   lattice(f,x,.863,-.102,.728,2.249,true);
-  f.box(wood,0x4b2b22,x,.59,-.138,.782,.535,.043);
+  f.box(wood,0x823024,x,.59,-.138,.782,.535,.043);
   f.box(wood,0x301d17,x,.839,-.105,.801,.043,.042);
   f.box('metal',0x32251a,x-.458,1.885,-.093,.089,.312,.07);
   f.box(bronze,0xd4a55e,x-.381,1.92,-.048,.184,.029,.05);
