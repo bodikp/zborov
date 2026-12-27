@@ -45,6 +45,6 @@ Check the closed gate from the inside and the culvert from below on a measured l
 
 ## Earlier record
 
-[Original judgments, contrary evidence and release limits](../../versions/2026/reviews/history.md) apply to the examples reviewed.
+[Original judgments, contrary evidence and release limits](reviews/history.md) apply to the examples reviewed.
 
 [Brief](brief.md) · [Evidence](evidence.json)

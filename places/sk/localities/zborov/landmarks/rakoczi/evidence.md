@@ -1,8 +1,8 @@
 # Rákóczi manor · Rákociho kaštieľ
 
-[Landmarks](../../../../landmarks.md) · [1910](versions/1910/brief.md)
+[Landmarks](../../../../landmarks.md) · [1910](1910/brief.md)
 
-The vanished estate adjoined [St Sophia](../sophia/versions/1910/brief.md). Keep its archive separate from Šerédy manor. See [the clearance accounts](../../../../../../research/landmarks/rakoczi-manor.md). The study uses a local courtyard frame and assumed dimensions.
+The vanished estate adjoined [St Sophia](../sophia/1910/brief.md). Keep its archive separate from Šerédy manor. See [the clearance accounts](../../../../../../research/landmarks/rakoczi-manor.md). The study uses a local courtyard frame and assumed dimensions.
 
 | Source | Date | Camera | Observation |
 | --- | --- | --- | --- |

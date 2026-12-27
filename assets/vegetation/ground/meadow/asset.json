@@ -1,0 +1,11 @@
+{
+  "id": "vegetation.ground.meadow",
+  "kind": "vegetation",
+  "entry": {
+    "path": "../../../ground/index.js",
+    "export": "buildPatch",
+    "key": "meadow"
+  },
+  "parameters": "patch",
+  "lab": "#ground/meadow/patch"
+}

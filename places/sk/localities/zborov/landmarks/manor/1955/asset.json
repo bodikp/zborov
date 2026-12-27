@@ -1,0 +1,15 @@
+{
+  "id": "landmark.sk.zborov.manor.1955",
+  "aliases": [
+    "sk.zborov.manor@1955"
+  ],
+  "kind": "landmark",
+  "entry": {
+    "path": "../../../../../../../packages/world/heritage.js",
+    "export": "landmarks",
+    "key": "manor"
+  },
+  "parameters": {},
+  "state": "1955",
+  "lab": "production.html#river-walk-1955"
+}

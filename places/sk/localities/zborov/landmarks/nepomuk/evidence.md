@@ -1,6 +1,6 @@
 # St John of Nepomuk · Sv. Ján Nepomucký
 
-[Landmarks](../../../../landmarks.md) · [2026](versions/2026/brief.md)
+[Landmarks](../../../../landmarks.md) · [2026](2026/brief.md)
 
 Site at Hlavná beside the Kamenec crossing. Keep the listed statue, its enclosure and the bridge distinct.
 

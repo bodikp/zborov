@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.block.setts",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "setts"
+  },
+  "parameters": "tile",
+  "lab": "#materials/setts/sample",
+  "aliases": [
+    "surface-tiles/setts"
+  ]
+}

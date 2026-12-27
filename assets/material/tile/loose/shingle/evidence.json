@@ -1,0 +1,8 @@
+{
+  "sources": [
+    {
+      "id": "ML-SHINGLE",
+      "use": "support"
+    }
+  ]
+}

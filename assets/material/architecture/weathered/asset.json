@@ -1,0 +1,13 @@
+{
+  "id": "material.architecture.weathered",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../materials/architecture.js",
+    "export": "finishMaps",
+    "key": "weathered"
+  },
+  "parameters": "profile",
+  "aliases": [
+    "architectural-finishes/weathered"
+  ]
+}

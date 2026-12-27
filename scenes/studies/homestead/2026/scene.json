@@ -13,39 +13,61 @@
   "instances": [
     {
       "id": "H1",
-      "asset": "H1",
-      "version": "base",
+      "asset": "building.traditional.farmhouse.fricka-timber-furnished",
       "transform": "assets/scenes/homestead.js#homestead"
     },
     {
-      "id": "household",
-      "asset": "household",
-      "version": "base",
+      "id": "yard/01",
+      "asset": "object.furniture.table",
+      "transform": "assets/scenes/homestead.js#homestead relative to demo anchor"
+    },
+    {
+      "id": "yard/02",
+      "asset": "object.furniture.bench-bed",
+      "transform": "assets/scenes/homestead.js#homestead relative to demo anchor"
+    },
+    {
+      "id": "yard/09",
+      "asset": "object.hearth.oven",
+      "transform": "assets/scenes/homestead.js#homestead relative to demo anchor"
+    },
+    {
+      "id": "yard/15",
+      "asset": "object.kitchen.plate",
+      "transform": "assets/scenes/homestead.js#homestead relative to demo anchor"
+    },
+    {
+      "id": "yard/16",
+      "asset": "object.kitchen.jug",
       "transform": "assets/scenes/homestead.js#homestead relative to demo anchor"
     },
     {
       "id": "trees-apple",
-      "asset": "tree-apple",
-      "version": "base",
-      "transform": "assets/scenes/homestead.js#homestead relative to demo anchor"
+      "asset": "vegetation.tree.apple",
+      "transform": "assets/scenes/homestead.js#homestead relative to demo anchor",
+      "preset": "apple-small"
     },
     {
       "id": "trees-cherry",
-      "asset": "tree-cherry",
-      "version": "base",
-      "transform": "assets/scenes/homestead.js#homestead relative to demo anchor"
+      "asset": "vegetation.tree.cherry",
+      "transform": "assets/scenes/homestead.js#homestead relative to demo anchor",
+      "preset": "cherry-small-c"
     },
     {
       "id": "trees-pear",
-      "asset": "tree-pear",
-      "version": "base",
-      "transform": "assets/scenes/homestead.js#homestead relative to demo anchor"
+      "asset": "vegetation.tree.pear",
+      "transform": "assets/scenes/homestead.js#homestead relative to demo anchor",
+      "preset": "pear-small-b"
     },
     {
       "id": "ground-cover",
-      "asset": "ground-cover",
-      "version": "base",
+      "asset": "vegetation.ground.yard",
       "transform": "assets/scenes/homestead.js#homestead relative to demo anchor"
+    },
+    {
+      "id": "fescue",
+      "asset": "vegetation.grass.fescue",
+      "transform": "assets/scenes/homestead.js#homestead"
     }
   ],
   "environment": {

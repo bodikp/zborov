@@ -1,6 +1,6 @@
 # Košice · From a roof survey to the cathedral section
 
-[Square](../../../../scenes/locations/kosice/cathedral-square/2026/README.md) · [2026 decisions](landmarks/ke-elisabeth/versions/2026/brief.md) · [Source register](../../../../research/maps/README.md) · [Survey method](../../../../.agents/skills/research-evidence/references/ground-surveys.md)
+[Square](../../../../scenes/locations/kosice/cathedral-square/2026/README.md) · [2026 decisions](landmarks/ke-elisabeth/2026/brief.md) · [Source register](../../../../research/maps/README.md) · [Survey method](../../../../.agents/skills/research-evidence/references/ground-surveys.md)
 
 **Use the first-cycle grids for broad roof slopes and differences of level.** Keep the block on nominal paving until there is ground control at the thresholds. The matching roofs make a useful test of the exterior. They cannot tell us where the vault springs inside.
 

@@ -13,15 +13,15 @@
   "instances": [
     {
       "id": "rakoczi",
-      "asset": "sk.zborov.rakoczi",
-      "version": "1910",
-      "transform": "assets/scenes/heritage.js#studies.rakoczi"
+      "asset": "landmark.sk.zborov.rakoczi.1910",
+      "transform": "assets/scenes/heritage.js#studies.rakoczi",
+      "assembly": "estate"
     },
     {
       "id": "sophia",
-      "asset": "sk.zborov.sophia",
-      "version": "1910",
-      "transform": "assets/scenes/heritage.js#studies.rakoczi"
+      "asset": "landmark.sk.zborov.sophia.1910",
+      "transform": "assets/scenes/heritage.js#studies.rakoczi",
+      "assembly": "estate"
     }
   ],
   "environment": {

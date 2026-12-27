@@ -1,0 +1,14 @@
+{
+  "id": "object.furniture.dresser",
+  "kind": "objects",
+  "entry": {
+    "path": "../../../household/catalog.js",
+    "export": "createAsset",
+    "key": "14"
+  },
+  "parameters": "household",
+  "lab": "#objects/14/model",
+  "aliases": [
+    "household/14"
+  ]
+}

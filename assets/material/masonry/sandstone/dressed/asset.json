@@ -1,0 +1,14 @@
+{
+  "id": "material.masonry.sandstone.dressed",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/civic.js",
+    "export": "civicTile",
+    "key": "dressedCourse"
+  },
+  "parameters": {},
+  "aliases": [
+    "dressedCourse",
+    "civic-finishes.masonry.sandstone.dressed"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "vegetation.tree.oak",
+  "aliases": [
+    "tree-oak@base"
+  ],
+  "kind": "vegetation",
+  "entry": {
+    "path": "../../growth.js",
+    "export": "buildTree",
+    "key": "oak"
+  },
+  "parameters": "tree",
+  "lab": "#oak-medium/tree"
+}

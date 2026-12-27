@@ -1,0 +1,14 @@
+{
+  "id": "object.lighting.kerosene-lamp",
+  "kind": "objects",
+  "entry": {
+    "path": "../../../household/catalog.js",
+    "export": "createAsset",
+    "key": "17"
+  },
+  "parameters": "household",
+  "lab": "#objects/17/model",
+  "aliases": [
+    "household/17"
+  ]
+}

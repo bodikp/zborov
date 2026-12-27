@@ -1,0 +1,14 @@
+{
+  "id": "object.furniture.dish-rack",
+  "kind": "objects",
+  "entry": {
+    "path": "../../../household/catalog.js",
+    "export": "createAsset",
+    "key": "13"
+  },
+  "parameters": "household",
+  "lab": "#objects/13/model",
+  "aliases": [
+    "household/13"
+  ]
+}

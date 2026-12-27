@@ -4,12 +4,12 @@ Each body and species has a single searchable entry in **Assets**. Open a subjec
 
 | Asset record | URL fragment | Choices |
 | --- | --- | --- |
-| [Man](../people/man/README.md) | `#people/man/body` | 3 faces, 3 hairstyles, 4 colours, 4 outfits |
-| [Woman](../people/woman/README.md) | `#people/woman/face` | 3 faces, 4 hairstyles, 4 colours, 3 outfits |
-| [Child](../people/child/README.md) | `#people/child/body` | 3 faces, 4 hairstyles, 4 colours, 4 outfits |
-| [Beagle](../animals/dog/README.md) | `#animals/dog/body` | Watch, walk, sniff |
-| [Dairy cow](../animals/cow/README.md) | `#animals/cow/body` | Watch, walk, graze |
-| [Bay horse](../animals/horse/README.md) | `#animals/horse/body` | Watch, walk, graze |
+| [Man](../person/man/README.md) | `#people/man/body` | 3 faces, 3 hairstyles, 4 colours, 4 outfits |
+| [Woman](../person/woman/README.md) | `#people/woman/face` | 3 faces, 4 hairstyles, 4 colours, 3 outfits |
+| [Child](../person/child/README.md) | `#people/child/body` | 3 faces, 4 hairstyles, 4 colours, 4 outfits |
+| [Beagle](../animal/dog/README.md) | `#animals/dog/body` | Watch, walk, sniff |
+| [Dairy cow](../animal/cow/README.md) | `#animals/cow/body` | Watch, walk, graze |
+| [Bay horse](../animal/horse/README.md) | `#animals/horse/body` | Watch, walk, graze |
 
 Choose a motion, scrub to pause on a pose, or play at quarter, half, normal or 1.5× speed. Reduced-motion preference starts playback paused. The page remembers a separate look per subject during the session. Copy the address to save the view, selected parts and action. For example, `#people/man/face/round/short02/chestnut/male_worksuit01/wave` restores the round face, short crop, chestnut colour, overalls and wave. Time and playback speed are temporary.
 

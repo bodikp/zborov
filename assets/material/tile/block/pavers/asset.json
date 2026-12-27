@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.block.pavers",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "pavers"
+  },
+  "parameters": "tile",
+  "lab": "#materials/pavers/sample",
+  "aliases": [
+    "surface-tiles/pavers"
+  ]
+}

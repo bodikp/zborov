@@ -1,0 +1,13 @@
+{
+  "id": "material.architecture.worn-grass",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../materials/architecture.js",
+    "export": "finishMaps",
+    "key": "wornGrass"
+  },
+  "parameters": "profile",
+  "aliases": [
+    "architectural-finishes/wornGrass"
+  ]
+}

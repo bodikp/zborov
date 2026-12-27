@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.roof.thatch",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "thatch"
+  },
+  "parameters": "tile",
+  "lab": "#materials/thatch/sample",
+  "aliases": [
+    "surface-tiles/thatch"
+  ]
+}

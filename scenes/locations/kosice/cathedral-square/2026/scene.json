@@ -25,188 +25,157 @@
   "instances": [
     {
       "id": "ke-23",
-      "asset": "merchant",
-      "version": "base",
+      "asset": "building.urban.frontage.merchant",
       "transform": "places/sk/localities/kosice/fronts.js#houses by ID"
     },
     {
       "id": "ke-25",
-      "asset": "tenement",
-      "version": "base",
+      "asset": "building.urban.frontage.tenement",
       "transform": "places/sk/localities/kosice/fronts.js#houses by ID"
     },
     {
       "id": "ke-26",
-      "asset": "tenement",
-      "version": "base",
+      "asset": "building.urban.frontage.tenement",
       "transform": "places/sk/localities/kosice/fronts.js#houses by ID"
     },
     {
       "id": "ke-28",
-      "asset": "palace",
-      "version": "base",
+      "asset": "building.urban.frontage.palace",
       "transform": "places/sk/localities/kosice/fronts.js#houses by ID"
     },
     {
       "id": "ke-29",
-      "asset": "plain",
-      "version": "base",
+      "asset": "building.urban.frontage.plain",
       "transform": "places/sk/localities/kosice/fronts.js#houses by ID"
     },
     {
       "id": "ke-30",
-      "asset": "plain",
-      "version": "base",
+      "asset": "building.urban.frontage.plain",
       "transform": "places/sk/localities/kosice/fronts.js#houses by ID"
     },
     {
       "id": "ke-31",
-      "asset": "tenement",
-      "version": "base",
+      "asset": "building.urban.frontage.tenement",
       "transform": "places/sk/localities/kosice/fronts.js#houses by ID"
     },
     {
       "id": "ke-32",
-      "asset": "merchant",
-      "version": "base",
+      "asset": "building.urban.frontage.merchant",
       "transform": "places/sk/localities/kosice/fronts.js#houses by ID"
     },
     {
       "id": "ke-33",
-      "asset": "tenement",
-      "version": "base",
+      "asset": "building.urban.frontage.tenement",
       "transform": "places/sk/localities/kosice/fronts.js#houses by ID"
     },
     {
       "id": "ke-34",
-      "asset": "tenement",
-      "version": "base",
+      "asset": "building.urban.frontage.tenement",
       "transform": "places/sk/localities/kosice/fronts.js#houses by ID"
     },
     {
       "id": "ke-35",
-      "asset": "tenement",
-      "version": "base",
+      "asset": "building.urban.frontage.tenement",
       "transform": "places/sk/localities/kosice/fronts.js#houses by ID"
     },
     {
       "id": "ke-36",
-      "asset": "tenement",
-      "version": "base",
+      "asset": "building.urban.frontage.tenement",
       "transform": "places/sk/localities/kosice/fronts.js#houses by ID"
     },
     {
       "id": "ke-37",
-      "asset": "merchant",
-      "version": "base",
+      "asset": "building.urban.frontage.merchant",
       "transform": "places/sk/localities/kosice/fronts.js#houses by ID"
     },
     {
       "id": "ke-38",
-      "asset": "tenement",
-      "version": "base",
+      "asset": "building.urban.frontage.tenement",
       "transform": "places/sk/localities/kosice/fronts.js#houses by ID"
     },
     {
       "id": "ke-39",
-      "asset": "tenement",
-      "version": "base",
+      "asset": "building.urban.frontage.tenement",
       "transform": "places/sk/localities/kosice/fronts.js#houses by ID"
     },
     {
       "id": "ke-40",
-      "asset": "merchant",
-      "version": "base",
+      "asset": "building.urban.frontage.merchant",
       "transform": "places/sk/localities/kosice/fronts.js#houses by ID"
     },
     {
       "id": "ke-41",
-      "asset": "tenement",
-      "version": "base",
+      "asset": "building.urban.frontage.tenement",
       "transform": "places/sk/localities/kosice/fronts.js#houses by ID"
     },
     {
       "id": "ke-42",
-      "asset": "tenement",
-      "version": "base",
+      "asset": "building.urban.frontage.tenement",
       "transform": "places/sk/localities/kosice/fronts.js#houses by ID"
     },
     {
       "id": "ke-43",
-      "asset": "tenement",
-      "version": "base",
+      "asset": "building.urban.frontage.tenement",
       "transform": "places/sk/localities/kosice/fronts.js#houses by ID"
     },
     {
       "id": "ke-44",
-      "asset": "tenement",
-      "version": "base",
+      "asset": "building.urban.frontage.tenement",
       "transform": "places/sk/localities/kosice/fronts.js#houses by ID"
     },
     {
       "id": "ke-45",
-      "asset": "tenement",
-      "version": "base",
+      "asset": "building.urban.frontage.tenement",
       "transform": "places/sk/localities/kosice/fronts.js#houses by ID"
     },
     {
       "id": "ke-46",
-      "asset": "merchant",
-      "version": "base",
+      "asset": "building.urban.frontage.merchant",
       "transform": "places/sk/localities/kosice/fronts.js#houses by ID"
     },
     {
       "id": "ke-47",
-      "asset": "merchant",
-      "version": "base",
+      "asset": "building.urban.frontage.merchant",
       "transform": "places/sk/localities/kosice/fronts.js#houses by ID"
     },
     {
       "id": "ke-M2",
-      "asset": "tenement",
-      "version": "base",
+      "asset": "building.urban.frontage.tenement",
       "transform": "places/sk/localities/kosice/fronts.js#houses by ID"
     },
     {
       "id": "ke-M3",
-      "asset": "merchant",
-      "version": "base",
+      "asset": "building.urban.frontage.merchant",
       "transform": "places/sk/localities/kosice/fronts.js#houses by ID"
     },
     {
       "id": "ke-M4",
-      "asset": "plain",
-      "version": "base",
+      "asset": "building.urban.frontage.plain",
       "transform": "places/sk/localities/kosice/fronts.js#houses by ID"
     },
     {
       "id": "ke-M5",
-      "asset": "tenement",
-      "version": "base",
+      "asset": "building.urban.frontage.tenement",
       "transform": "places/sk/localities/kosice/fronts.js#houses by ID"
     },
     {
       "id": "ke-infill",
-      "asset": "plain",
-      "version": "base",
+      "asset": "building.urban.frontage.plain",
       "transform": "places/sk/localities/kosice/fronts.js#houses by ID"
     },
     {
       "id": "cathedral",
       "asset": "landmark.sk.kosice.ke-elisabeth",
-      "version": "2026",
       "transform": "identity"
     },
     {
       "id": "trees-lime",
-      "asset": "tree-lime",
-      "version": "base",
+      "asset": "vegetation.tree.lime",
       "transform": "places/sk/localities/kosice/plan.js#trees, crown proxies via assets/vegetation/study-tree.js#gardenTree"
     },
     {
       "id": "trees-oak",
-      "asset": "tree-oak",
-      "version": "base",
+      "asset": "vegetation.tree.oak",
       "transform": "places/sk/localities/kosice/plan.js#trees, crown proxies via assets/vegetation/study-tree.js#gardenTree"
     }
   ],

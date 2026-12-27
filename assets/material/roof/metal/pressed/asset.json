@@ -1,0 +1,13 @@
+{
+  "id": "material.roof.metal.pressed",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/architecture.js",
+    "export": "finishMaps",
+    "key": "pressed"
+  },
+  "parameters": "profile",
+  "aliases": [
+    "architectural-finishes/pressed"
+  ]
+}

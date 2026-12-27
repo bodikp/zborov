@@ -1,0 +1,11 @@
+{
+  "id": "vegetation.grass.bluegrass",
+  "kind": "vegetation",
+  "entry": {
+    "path": "../../../ground/index.js",
+    "export": "buildPatch",
+    "key": "bluegrass"
+  },
+  "parameters": "patch",
+  "lab": "#grasses/bluegrass/patch"
+}

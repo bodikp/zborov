@@ -1,0 +1,14 @@
+{
+  "id": "building.modern.house.shuttered-wing",
+  "aliases": [
+    "shutters@2026"
+  ],
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/house.js",
+    "export": "buildHouse",
+    "key": "shutters"
+  },
+  "parameters": "regional",
+  "lab": "houses.html#shutters"
+}

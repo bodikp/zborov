@@ -14,26 +14,17 @@
   "instances": [
     {
       "id": "trees-apple",
-      "asset": "tree-apple",
-      "version": "base",
+      "asset": "vegetation.tree.apple",
       "transform": "packages/world/duklianska.js#houses and tools/g8-street.mjs#street"
     },
     {
       "id": "trees-birch",
-      "asset": "tree-birch",
-      "version": "base",
+      "asset": "vegetation.tree.birch",
       "transform": "packages/world/duklianska.js#houses and tools/g8-street.mjs#street"
     },
     {
       "id": "trees-cherry",
-      "asset": "tree-cherry",
-      "version": "base",
-      "transform": "packages/world/duklianska.js#houses and tools/g8-street.mjs#street"
-    },
-    {
-      "id": "surface-tiles",
-      "asset": "surface-tiles",
-      "version": "base",
+      "asset": "vegetation.tree.cherry",
       "transform": "packages/world/duklianska.js#houses and tools/g8-street.mjs#street"
     }
   ],

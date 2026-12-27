@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.timber.planed",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "planed"
+  },
+  "parameters": "tile",
+  "lab": "#materials/planed/sample",
+  "aliases": [
+    "surface-tiles/planed"
+  ]
+}

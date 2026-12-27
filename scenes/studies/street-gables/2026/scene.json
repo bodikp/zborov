@@ -13,32 +13,42 @@
   "instances": [
     {
       "id": "g24-eaves",
-      "asset": "g24-eaves",
-      "version": "2026",
+      "asset": "building.modern.house.eaves-front",
       "transform": "assets/scenes/survey.js#assemble"
     },
     {
       "id": "g24-hip",
-      "asset": "g24-hip",
-      "version": "2026",
+      "asset": "building.modern.house.hipped-garden",
       "transform": "assets/scenes/survey.js#assemble"
     },
     {
       "id": "g24-projection",
-      "asset": "g24-projection",
-      "version": "2026",
+      "asset": "building.modern.house.cross-wing",
       "transform": "assets/scenes/survey.js#assemble"
     },
     {
       "id": "g24-upper",
-      "asset": "g24-upper",
-      "version": "2026",
+      "asset": "building.modern.house.upper-floor-balcony",
       "transform": "assets/scenes/survey.js#assemble"
     },
     {
       "id": "gable-house",
-      "asset": "gable-house",
-      "version": "2026",
+      "asset": "building.modern.house.gable-front",
+      "transform": "assets/scenes/survey.js#assemble"
+    },
+    {
+      "id": "context/lime",
+      "asset": "vegetation.tree.lime",
+      "transform": "assets/scenes/survey.js#assemble"
+    },
+    {
+      "id": "context/hornbeam",
+      "asset": "vegetation.tree.hornbeam",
+      "transform": "assets/scenes/survey.js#assemble"
+    },
+    {
+      "id": "context/apple",
+      "asset": "vegetation.tree.apple",
       "transform": "assets/scenes/survey.js#assemble"
     }
   ],

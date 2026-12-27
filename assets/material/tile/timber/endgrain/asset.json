@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.timber.endgrain",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "endgrain"
+  },
+  "parameters": "tile",
+  "lab": "#materials/endgrain/sample",
+  "aliases": [
+    "surface-tiles/endgrain"
+  ]
+}

@@ -14,14 +14,12 @@
   "instances": [
     {
       "id": "margaret",
-      "asset": "sk.zborov.margaret",
-      "version": "1955",
+      "asset": "landmark.sk.zborov.margaret.1955",
       "transform": "packages/world/heritage.js#frames[2..3]"
     },
     {
       "id": "chapel",
-      "asset": "sk.zborov.chapel",
-      "version": "1955",
+      "asset": "landmark.sk.zborov.chapel.1955",
       "transform": "packages/world/heritage.js#frames[2..3]"
     }
   ],

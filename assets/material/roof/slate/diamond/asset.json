@@ -1,0 +1,14 @@
+{
+  "id": "material.roof.slate.diamond",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/civic.js",
+    "export": "civicTile",
+    "key": "diamondSlate"
+  },
+  "parameters": {},
+  "aliases": [
+    "diamondSlate",
+    "civic-finishes.roof.slate.diamond"
+  ]
+}

@@ -28,7 +28,7 @@ export function sections(c,data){
     render('Village renderer','Lighting and quality',c.settings,true);
     render('Cycles','Original design at the saved camera',url);
     evidence('Residential plots','Design choices and sources',repo+'assets/buildings/residential-plot/evidence.md');
-    test('Independent review','WebGL and Cycles',repo+'assets/buildings/residential-plot/versions/2026/reviews/history.md');
+    test('Independent review','WebGL and Cycles',repo+'assets/buildings/residential-plot/history/2026/reviews/history.md');
     return groups;
   }
   const item=id==='fricka'?'H1':id;
@@ -49,7 +49,7 @@ export function sections(c,data){
   if(local){
     if(category==='people'||category==='animals'){
       evidence('Models and motion','Sources and licences','assets/life/cast/credits.txt');
-      evidence('Asset review','Appearance, motion and limitations',repo+'assets/'+category+'/'+id+'/versions/base/review.md');
+      evidence('Asset review','Appearance, motion and limitations',repo+'assets/'+(category==='people'?'person':'animal')+'/'+id+'/review.md');
     }
     for(const [key,label] of c.views)model(label,key===c.view?'Current view':'',()=>c.view3D(key),key===c.view&&!c.comparing);
     if(c.year&&c.study){

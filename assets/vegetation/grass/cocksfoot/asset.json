@@ -1,0 +1,11 @@
+{
+  "id": "vegetation.grass.cocksfoot",
+  "kind": "vegetation",
+  "entry": {
+    "path": "../../../ground/index.js",
+    "export": "buildPatch",
+    "key": "cocksfoot"
+  },
+  "parameters": "patch",
+  "lab": "#grasses/cocksfoot/patch"
+}

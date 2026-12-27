@@ -6,7 +6,7 @@ test('research and town inventories agree for every landmark period', () => {
   const summaries = checkEvidence();
   for (const version of ['ke-elisabeth/1910', 'ke-elisabeth/2026', 'sophia/1910', 'sophia/1955', 'sophia/2026', 'manor/1955', 'manor/2026', 'margaret/1955', 'margaret/2026', 'chapel/1955', 'chapel/2026', 'rakoczi/1910', 'belfry/2026', 'nepomuk/2026']) {
     const [site, state] = version.split('/');
-    assert(summaries.some(s => s.startsWith(site + '/versions/' + state + '/brief.md ')), version);
+    assert(summaries.some(s => s.startsWith(site + '/' + state + '/brief.md ')), version);
   }
 });
 
@@ -37,7 +37,7 @@ const text = [
   '## Review',
   'Study only.',
 ].join('\n');
-const check = (study, path = 'sophia/versions/2026/brief.md', data = records) => {
+const check = (study, path = 'sophia/2026/brief.md', data = records) => {
   const selection = study.split('## Decisions')[0].split('\n').filter(s=>s.startsWith('|')).map(line=>{
     const [,id,role,notes,limits] = line.split('|').map(s=>s.trim());
     const partial = role==='Partial';
@@ -59,7 +59,7 @@ test('skipped sources, conflicting evidence and unjustified decisions fail close
 
 test('a camera fit cannot override a scaffold, a missing pose or a different period', () => {
   assert.throws(() => check(text.replace('Ignore scaffolding', 'Looks good')), /Specify what to ignore/);
-  assert.throws(() => check(text, 'sophia/versions/1955/brief.md'), /No fitted camera/);
+  assert.throws(() => check(text, 'sophia/1955/brief.md'), /No fitted camera/);
   for (const camera of ['Estimated', 'Unplaced', '—']) {
     const data = new Map(records).set('R36', {type:'image', camera});
     assert.throws(() => check(text.replace('Partial', 'Compare'), undefined, data), /No fitted camera/);
@@ -76,6 +76,6 @@ test('supporting video evidence needs a positive time range', () => {
 
 test('a historical local fit applies only to the named model year',()=>{
   const data=new Map(records).set('R36',{type:'image',camera:'Fitted',year:1910});
-  assert.equal(check(text,'sophia/versions/1910/brief.md',data),1);
-  assert.throws(()=>check(text,'sophia/versions/2026/brief.md',data),/No fitted camera/);
+  assert.equal(check(text,'sophia/1910/brief.md',data),1);
+  assert.throws(()=>check(text,'sophia/2026/brief.md',data),/No fitted camera/);
 });

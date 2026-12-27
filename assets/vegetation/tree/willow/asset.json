@@ -1,0 +1,14 @@
+{
+  "id": "vegetation.tree.willow",
+  "aliases": [
+    "tree-willow@base"
+  ],
+  "kind": "vegetation",
+  "entry": {
+    "path": "../../growth.js",
+    "export": "buildTree",
+    "key": "willow"
+  },
+  "parameters": "tree",
+  "lab": "#willow-medium/tree"
+}

@@ -2,7 +2,7 @@
 
 [Slovakia](../../../places/sk/README.md) · [Shared procedure](../../../.agents/skills/world-building/SKILL.md) · [Photo coverage](../../../places/sk/localities/kosice/README.md) · [Around 1910](../../../places/sk/localities/kosice/periods/1910.md) · [2026](../../../places/sk/localities/kosice/periods/2026.md) · [Cathedral](../../../places/sk/localities/kosice/landmarks/ke-elisabeth/evidence.md) · [Survey measurements](../../../.agents/skills/research-evidence/references/ground-surveys.md)
 
-[Cathedral review](cathedral-review.tsv) · [Second reading and EXIF](cathedral-audit.md) · [Search observations in the Lab](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=kosice&set=Cathedral+%C2%B7+all+reviewed) · [Model comparisons](../../../places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/review.md)
+[Cathedral review](cathedral-review.tsv) · [Second reading and EXIF](cathedral-audit.md) · [Search observations in the Lab](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=kosice&set=Cathedral+%C2%B7+all+reviewed) · [Model comparisons](../../../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/review.md)
 
 [Local images](images) have canonical KE IDs. Period and landmark studies cite them directly. Separate publications and survey products appear in the [research index](../../../research/README.md). [Collection conventions](../../../.agents/skills/research-evidence/references/collections.md#maintaining-košice).
 

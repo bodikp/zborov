@@ -1,0 +1,14 @@
+{
+  "id": "building.modern.house.garden-cottage",
+  "aliases": [
+    "garden-cottage@2026"
+  ],
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/house.js",
+    "export": "buildHouse",
+    "key": "garden"
+  },
+  "parameters": "regional",
+  "lab": "houses.html#garden"
+}

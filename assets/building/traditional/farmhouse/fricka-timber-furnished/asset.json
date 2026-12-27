@@ -1,0 +1,14 @@
+{
+  "id": "building.traditional.farmhouse.fricka-timber-furnished",
+  "aliases": [
+    "H1@base"
+  ],
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../household/catalog.js",
+    "export": "createAsset",
+    "key": "H1"
+  },
+  "parameters": "household",
+  "lab": "#houses/H1/exterior"
+}

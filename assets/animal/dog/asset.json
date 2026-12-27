@@ -1,0 +1,41 @@
+{
+  "id": "animal.dog",
+  "aliases": [
+    "dog@base"
+  ],
+  "kind": "animals",
+  "entry": {
+    "path": "../../life/cast.js",
+    "export": "cast",
+    "key": "dog"
+  },
+  "parameters": {
+    "action": {
+      "type": "enum",
+      "default": "watch",
+      "choices": [
+        "watch",
+        "walk",
+        "sniff"
+      ]
+    }
+  },
+  "frame": {
+    "units": "m",
+    "up": "+Y",
+    "forward": "+Z",
+    "ground": 0,
+    "height": 0.61
+  },
+  "anchors": [
+    "beagle Pelvis",
+    "beagle Head",
+    "beagle L Finger0",
+    "beagle R Finger0",
+    "beagle L Toe0",
+    "beagle R Toe0"
+  ],
+  "recipe": "../../../../life/cast.md",
+  "output": "assets/life/cast/dog.glb",
+  "lab": "#animals/dog/body"
+}

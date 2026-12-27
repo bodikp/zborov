@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.timber.peeling",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "peeling"
+  },
+  "parameters": "tile",
+  "lab": "#materials/peeling/sample",
+  "aliases": [
+    "surface-tiles/peeling"
+  ]
+}

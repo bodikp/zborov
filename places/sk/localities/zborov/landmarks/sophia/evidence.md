@@ -1,6 +1,6 @@
 # St Sophia · evidence
 
-[Workflow](../../../../landmarks.md) · [1910](versions/1910/brief.md) · [1955](versions/1955/brief.md) · [2026](versions/2026/brief.md)
+[Workflow](../../../../landmarks.md) · [1910](1910/brief.md) · [1955](1955/brief.md) · [2026](2026/brief.md)
 
 **Kostol sv. Žofie** · `sophia` · [site frame 1](../../../../../../packages/world/heritage.js). The lost **Rákóczi residence** joined the church. Its roof, windows and clearance have a separate history. Never assign that residence to [Šerédy manor](../manor/evidence.md) or the hilltop castle.
 

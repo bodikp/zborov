@@ -13,195 +13,163 @@
   "instances": [
     {
       "id": "lot/1/-1",
-      "asset": "H3",
-      "version": "base",
+      "asset": "building.traditional.farmhouse.podhradie-brick-furnished",
       "transform": "assets/scenes/threshold.js#studyLots by k and i",
-      "overrides": {
+      "parameters": {
         "style": 0
       }
     },
     {
       "id": "lot/1/1",
-      "asset": "H3",
-      "version": "base",
+      "asset": "building.traditional.farmhouse.podhradie-brick-furnished",
       "transform": "assets/scenes/threshold.js#studyLots by k and i",
-      "overrides": {
+      "parameters": {
         "style": 1
       }
     },
     {
       "id": "lot/0/2",
-      "asset": "H2",
-      "version": "base",
+      "asset": "building.traditional.farmhouse.richvald-l-plan-furnished",
       "transform": "assets/scenes/threshold.js#studyLots by k and i",
-      "overrides": {
+      "parameters": {
         "style": 0
       }
     },
     {
       "id": "lot/0/3",
-      "asset": "H2",
-      "version": "base",
+      "asset": "building.traditional.farmhouse.richvald-l-plan-furnished",
       "transform": "assets/scenes/threshold.js#studyLots by k and i",
-      "overrides": {
+      "parameters": {
         "style": 1
       }
     },
     {
       "id": "lot/0/0",
-      "asset": "H1",
-      "version": "base",
+      "asset": "building.traditional.farmhouse.fricka-timber-furnished",
       "transform": "assets/scenes/threshold.js#studyLots by k and i",
-      "overrides": {
+      "parameters": {
         "style": 0
       }
     },
     {
       "id": "lot/1/0",
-      "asset": "H1",
-      "version": "base",
+      "asset": "building.traditional.farmhouse.fricka-timber-furnished",
       "transform": "assets/scenes/threshold.js#studyLots by k and i",
-      "overrides": {
+      "parameters": {
         "style": 1
       }
     },
     {
       "id": "lot/0/1",
-      "asset": "H4",
-      "version": "base",
+      "asset": "building.traditional.farmhouse.dlha-luka-courtyard-furnished",
       "transform": "assets/scenes/threshold.js#studyLots by k and i",
-      "overrides": {
+      "parameters": {
         "style": 0
       }
     },
     {
       "id": "lot/1/-2",
-      "asset": "H4",
-      "version": "base",
+      "asset": "building.traditional.farmhouse.dlha-luka-courtyard-furnished",
       "transform": "assets/scenes/threshold.js#studyLots by k and i",
-      "overrides": {
+      "parameters": {
         "style": 1
       }
     },
     {
       "id": "lot/0/-2",
-      "asset": "H5",
-      "version": "base",
+      "asset": "building.traditional.farmhouse.mokroluh-earthen-hall-furnished",
       "transform": "assets/scenes/threshold.js#studyLots by k and i",
-      "overrides": {
+      "parameters": {
         "style": 0
       }
     },
     {
       "id": "lot/1/2",
-      "asset": "H5",
-      "version": "base",
+      "asset": "building.traditional.farmhouse.mokroluh-earthen-hall-furnished",
       "transform": "assets/scenes/threshold.js#studyLots by k and i",
-      "overrides": {
+      "parameters": {
         "style": 1
       }
     },
     {
       "id": "lot/0/-1",
-      "asset": "H6",
-      "version": "base",
+      "asset": "building.traditional.farmhouse.stebnik-two-room-furnished",
       "transform": "assets/scenes/threshold.js#studyLots by k and i",
-      "overrides": {
+      "parameters": {
         "style": 0
       }
     },
     {
       "id": "lot/1/3",
-      "asset": "H6",
-      "version": "base",
+      "asset": "building.traditional.farmhouse.stebnik-two-room-furnished",
       "transform": "assets/scenes/threshold.js#studyLots by k and i",
-      "overrides": {
+      "parameters": {
         "style": 1
       }
     },
     {
       "id": "lot/0/4",
-      "asset": "H4",
-      "version": "base",
+      "asset": "building.traditional.farmhouse.dlha-luka-courtyard-furnished",
       "transform": "assets/scenes/threshold.js#studyLots by k and i",
-      "overrides": {
+      "parameters": {
         "style": 1
       }
     },
     {
       "id": "lot/0/-3",
-      "asset": "H6",
-      "version": "base",
+      "asset": "building.traditional.farmhouse.stebnik-two-room-furnished",
       "transform": "assets/scenes/threshold.js#studyLots by k and i",
-      "overrides": {
+      "parameters": {
         "style": 1
       }
     },
     {
       "id": "lot/0/-4",
-      "asset": "H1",
-      "version": "base",
+      "asset": "building.traditional.farmhouse.fricka-timber-furnished",
       "transform": "assets/scenes/threshold.js#studyLots by k and i",
-      "overrides": {
+      "parameters": {
         "style": 1
       }
     },
     {
       "id": "lot/0/-5",
-      "asset": "H5",
-      "version": "base",
+      "asset": "building.traditional.farmhouse.mokroluh-earthen-hall-furnished",
       "transform": "assets/scenes/threshold.js#studyLots by k and i",
-      "overrides": {
+      "parameters": {
         "style": 1
       }
     },
     {
       "id": "lot/1/4",
-      "asset": "H1",
-      "version": "base",
+      "asset": "building.traditional.farmhouse.fricka-timber-furnished",
       "transform": "assets/scenes/threshold.js#studyLots by k and i",
-      "overrides": {
+      "parameters": {
         "style": 0
       }
     },
     {
       "id": "lot/1/-3",
-      "asset": "H4",
-      "version": "base",
+      "asset": "building.traditional.farmhouse.dlha-luka-courtyard-furnished",
       "transform": "assets/scenes/threshold.js#studyLots by k and i",
-      "overrides": {
+      "parameters": {
         "style": 0
       }
     },
     {
       "id": "lot/1/-4",
-      "asset": "H6",
-      "version": "base",
+      "asset": "building.traditional.farmhouse.stebnik-two-room-furnished",
       "transform": "assets/scenes/threshold.js#studyLots by k and i",
-      "overrides": {
+      "parameters": {
         "style": 0
       }
     },
     {
       "id": "lot/1/-5",
-      "asset": "H5",
-      "version": "base",
+      "asset": "building.traditional.farmhouse.mokroluh-earthen-hall-furnished",
       "transform": "assets/scenes/threshold.js#studyLots by k and i",
-      "overrides": {
+      "parameters": {
         "style": 0
       }
-    },
-    {
-      "id": "household",
-      "asset": "household",
-      "version": "base",
-      "transform": "assets/scenes/threshold.js"
-    },
-    {
-      "id": "gate",
-      "asset": "gateway",
-      "version": "base",
-      "transform": "assets/scenes/threshold.js#threshold"
     }
   ],
   "environment": {

@@ -1,6 +1,6 @@
 # Timber belfry · Drevená zvonica
 
-[Landmarks](../../../../landmarks.md) · [2026](versions/2026/brief.md)
+[Landmarks](../../../../landmarks.md) · [2026](2026/brief.md)
 
 Entrance to the German military cemetery. The current layout was consecrated in 1992. Use anonymous site features only. Camera metadata is a starting point.
 

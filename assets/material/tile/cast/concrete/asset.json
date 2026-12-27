@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.cast.concrete",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "concrete"
+  },
+  "parameters": "tile",
+  "lab": "#materials/concrete/sample",
+  "aliases": [
+    "surface-tiles/concrete"
+  ]
+}

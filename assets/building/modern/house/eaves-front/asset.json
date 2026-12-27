@@ -1,0 +1,14 @@
+{
+  "id": "building.modern.house.eaves-front",
+  "aliases": [
+    "g24-eaves@2026"
+  ],
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/house.js",
+    "export": "buildHouse",
+    "key": "g24-eaves"
+  },
+  "parameters": "regional",
+  "lab": "houses.html#frontage-eaves"
+}

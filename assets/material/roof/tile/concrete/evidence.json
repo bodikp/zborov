@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {
+      "id": "ML-PANTILE",
+      "use": "support"
+    },
+    {
+      "id": "BJ-FM-523032",
+      "use": "support"
+    }
+  ]
+}

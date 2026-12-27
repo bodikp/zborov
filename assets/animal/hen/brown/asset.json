@@ -1,0 +1,11 @@
+{
+  "id": "animal.hen.brown",
+  "kind": "animals",
+  "entry": {
+    "path": "../../../life/hens.js",
+    "export": "hen",
+    "key": "hen-brown"
+  },
+  "parameters": {},
+  "lab": "life.html#1950"
+}

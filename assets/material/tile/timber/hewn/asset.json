@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.timber.hewn",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "hewn"
+  },
+  "parameters": "tile",
+  "lab": "#materials/hewn/sample",
+  "aliases": [
+    "surface-tiles/hewn"
+  ]
+}

@@ -13,45 +13,33 @@
   "instances": [
     {
       "id": "H1",
-      "asset": "H1",
-      "version": "base",
+      "asset": "building.traditional.farmhouse.fricka-timber-furnished",
       "transform": "assets/household/households.js#roomStudy by house ID and style"
     },
     {
       "id": "H2",
-      "asset": "H2",
-      "version": "base",
+      "asset": "building.traditional.farmhouse.richvald-l-plan-furnished",
       "transform": "assets/household/households.js#roomStudy by house ID and style"
     },
     {
       "id": "H3",
-      "asset": "H3",
-      "version": "base",
+      "asset": "building.traditional.farmhouse.podhradie-brick-furnished",
       "transform": "assets/household/households.js#roomStudy by house ID and style"
     },
     {
       "id": "H4",
-      "asset": "H4",
-      "version": "base",
+      "asset": "building.traditional.farmhouse.dlha-luka-courtyard-furnished",
       "transform": "assets/household/households.js#roomStudy by house ID and style"
     },
     {
       "id": "H5",
-      "asset": "H5",
-      "version": "base",
+      "asset": "building.traditional.farmhouse.mokroluh-earthen-hall-furnished",
       "transform": "assets/household/households.js#roomStudy by house ID and style"
     },
     {
       "id": "H6",
-      "asset": "H6",
-      "version": "base",
+      "asset": "building.traditional.farmhouse.stebnik-two-room-furnished",
       "transform": "assets/household/households.js#roomStudy by house ID and style"
-    },
-    {
-      "id": "household",
-      "asset": "household",
-      "version": "base",
-      "transform": "assets/household/households.js#roomStudy"
     }
   ],
   "environment": {

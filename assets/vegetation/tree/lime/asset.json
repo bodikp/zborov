@@ -1,0 +1,14 @@
+{
+  "id": "vegetation.tree.lime",
+  "aliases": [
+    "tree-lime@base"
+  ],
+  "kind": "vegetation",
+  "entry": {
+    "path": "../../growth.js",
+    "export": "buildTree",
+    "key": "lime"
+  },
+  "parameters": "tree",
+  "lab": "#lime-medium/tree"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.earth.track",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "track"
+  },
+  "parameters": "tile",
+  "lab": "#materials/track/sample",
+  "aliases": [
+    "surface-tiles/track"
+  ]
+}

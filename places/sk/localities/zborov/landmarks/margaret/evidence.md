@@ -1,6 +1,6 @@
 # St Margaret · evidence
 
-[Workflow](../../../../landmarks.md) · [2000+](versions/2026/brief.md) · [1955 study](versions/1955/brief.md)
+[Workflow](../../../../landmarks.md) · [2000+](2026/brief.md) · [1955 study](1955/brief.md)
 
 **Kostol sv. Margity Antiochijskej** · `margaret` · [site frame 2](../../../../../../packages/world/heritage.js). The single pale tower belongs to the parish church. Its southern Rákóczi oratory is part of the church. The octagonal [St Anne’s chapel](../chapel/evidence.md) stands separately inside the same boundary. [St Sophia](../sophia/evidence.md) has twin towers on another parcel.
 
@@ -94,7 +94,7 @@ The [world source notes](../../survey.md) describe terrain and image provenance.
 | [MP-164](https://www.gku.sk/gku/produkty-sluzby/na-stiahnutie/zbgis.html#ortofoto) | — | — | GKÚ catalogue of orthophotos. Check coverage and use terms. |
 | [MP-165](https://www.gku.sk/files/gku/produkty-sluzby/zbgis/technicka_sprava_ortofotomozaika_sr_2023-2025.pdf) | 2023–25 | — | Technical report for 2023–25. Verify coordinate system and resolution. |
 | [MP-166](https://www.gku.sk/files/gku/produkty-sluzby/na-stiahnutie/klad_ml_ortofoto_shp.zip) | — | — | Sheet index for locating Zborov. |
-| [MP-167](https://opendata.skgeodesy.sk/static/Ortofotomozaika_SR/3_cyklus_2023-2025/Ortofoto_2025_vychod_rgb_2.zip) | 2025 | — | Eastern Slovakia RGB archive. Checked BARDEJOV_2-3 at 15 cm for [roof edges](versions/2026/reviews/parish-survey.md). Flight day unknown. |
+| [MP-167](https://opendata.skgeodesy.sk/static/Ortofotomozaika_SR/3_cyklus_2023-2025/Ortofoto_2025_vychod_rgb_2.zip) | 2025 | — | Eastern Slovakia RGB archive. Checked BARDEJOV_2-3 at 15 cm for [roof edges](2026/reviews/parish-survey.md). Flight day unknown. |
 | [MP-168](https://opendata.skgeodesy.sk/static/Ortofotomozaika_SR/prehlady-lms/lms_datum_snimkovania_3.zip) | — | — | Flight footprints for dating the actual pass over the churchyard. |
 | [MP-094](https://www.gku.sk/files/gku/produkty-sluzby/na-stiahnutie/prehlad_lokalit_lls_1_cyklus.zip) | — | — | First-cycle laser survey index. Confirm coverage and point classification. |
 | [MP-095](https://www.gku.sk/files/gku/produkty-sluzby/na-stiahnutie/prehlad_lokalit_lls_2_cyklus.zip) | — | — | Second-cycle index. Check availability separately from the first survey. |

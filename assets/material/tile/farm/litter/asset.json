@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.farm.litter",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "litter"
+  },
+  "parameters": "tile",
+  "lab": "#materials/litter/sample",
+  "aliases": [
+    "surface-tiles/litter"
+  ]
+}

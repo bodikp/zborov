@@ -25,9 +25,9 @@ test('each body has independent look controls and round-trips each valid URL',()
 test('asset manifests, credits and review links agree with the Lab registry',()=>{
   for(const family of cast)for(const entry of family.entries) {
     const {id}=entry,category=family.id;
-    const dir='assets/'+category+'/'+id+'/versions/base/';
+    const dir='assets/'+(category==='people'?'person':'animal')+'/'+id+'/';
     const manifest=JSON.parse(readFileSync(dir+'asset.json'));
-    assert.equal(manifest.id,id);
+    assert.equal(manifest.entry.key,id);
     for(const [key,choices] of Object.entries(entry.parameters)){
       assert.deepEqual(manifest.parameters[key].choices,Object.keys(choices));
       assert.equal(manifest.parameters[key].default,readCast(entry)[key]);

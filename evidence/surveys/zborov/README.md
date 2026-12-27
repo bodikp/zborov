@@ -2,11 +2,11 @@
 
 [World building](../../../.agents/skills/world-building/SKILL.md) · [Village periods](../../../places/sk/localities/zborov/periods.md) · [Photo inventory](../../collections/zborov/README.md) · [District transfer](../../collections/bardejov-district/README.md) · [Template workflow](../../../.agents/skills/create-building-template/SKILL.md)
 
-The first village fit, later photographic screening and optional property studies use different samples. Follow the relevant record below. Keep the original survey choices reproducible. For current street experiments see [Duklianska · Residential details](../../../scenes/locations/zborov/duklianska/2026/README.md) and its [review](../../../assets/buildings/residential-plot/versions/2026/reviews/history.md#duklianska).
+The first village fit, later photographic screening and optional property studies use different samples. Follow the relevant record below. Keep the original survey choices reproducible. For current street experiments see [Duklianska · Residential details](../../../scenes/locations/zborov/duklianska/2026/README.md) and its [review](../../../assets/buildings/residential-plot/history/2026/reviews/history.md#duklianska).
 
 ## Regional houses in practice
 
-Follow [Building templates](../../../.agents/skills/create-building-template/SKILL.md) for district sampling, family briefs, shared construction, matched renders, independent review and release. Start with [the Bardejov street gable](../../../assets/buildings/gable-house/evidence.md). Use the district inventory for new regional analogues and exclude Google Street View and derivatives from this survey. The following local studies include older sources.
+Follow [Building templates](../../../.agents/skills/create-building-template/SKILL.md) for district sampling, family briefs, shared construction, matched renders, independent review and release. Start with [the Bardejov street gable](../../../assets/building/modern/house/gable-front/evidence.md). Use the district inventory for new regional analogues and exclude Google Street View and derivatives from this survey. The following local studies include older sources.
 
 The [regional fitting examples](../../../.agents/skills/create-building-template/references/houses.md#fitting-the-existing-regional-studies) describe the resolver, local observations and overrides.
 

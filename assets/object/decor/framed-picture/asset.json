@@ -1,0 +1,14 @@
+{
+  "id": "object.decor.framed-picture",
+  "kind": "objects",
+  "entry": {
+    "path": "../../../household/catalog.js",
+    "export": "createAsset",
+    "key": "20"
+  },
+  "parameters": "household",
+  "lab": "#objects/20/model",
+  "aliases": [
+    "household/20"
+  ]
+}

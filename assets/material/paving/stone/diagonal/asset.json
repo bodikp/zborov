@@ -1,0 +1,14 @@
+{
+  "id": "material.paving.stone.diagonal",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/civic.js",
+    "export": "civicTile",
+    "key": "diagonalFlags"
+  },
+  "parameters": {},
+  "aliases": [
+    "diagonalFlags",
+    "civic-finishes.paving.stone.diagonal"
+  ]
+}

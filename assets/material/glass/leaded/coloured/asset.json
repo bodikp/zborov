@@ -1,0 +1,14 @@
+{
+  "id": "material.glass.leaded.coloured",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/civic.js",
+    "export": "civicTile",
+    "key": "leadedLight"
+  },
+  "parameters": {},
+  "aliases": [
+    "leadedLight",
+    "civic-finishes.glass.leaded.coloured"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.earth.mud",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "mud"
+  },
+  "parameters": "tile",
+  "lab": "#materials/mud/sample",
+  "aliases": [
+    "surface-tiles/mud"
+  ]
+}

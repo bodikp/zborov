@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.loose.grit",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "grit"
+  },
+  "parameters": "tile",
+  "lab": "#materials/grit/sample",
+  "aliases": [
+    "surface-tiles/grit"
+  ]
+}

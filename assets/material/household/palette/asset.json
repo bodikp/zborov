@@ -1,0 +1,68 @@
+{
+  "id": "material.household.palette",
+  "aliases": [
+    "household-surfaces@base"
+  ],
+  "kind": "materials",
+  "entry": {
+    "path": "../../../household/surfaces.js",
+    "export": "surface"
+  },
+  "parameters": {
+    "name": {
+      "type": "enum",
+      "choices": [
+        "homespun",
+        "oak",
+        "pine",
+        "walnut",
+        "beam",
+        "wood",
+        "endgrain",
+        "painted",
+        "sage",
+        "blue",
+        "redwood",
+        "whitewood",
+        "cream",
+        "trim",
+        "lime",
+        "plaster",
+        "brick",
+        "stone",
+        "dirt",
+        "thatch",
+        "shingle",
+        "terracotta",
+        "tile",
+        "ceramic",
+        "glaze",
+        "cobalt",
+        "enamel",
+        "iron",
+        "black",
+        "steel",
+        "copper",
+        "brass",
+        "glass",
+        "light",
+        "linen",
+        "lace",
+        "redcloth",
+        "stripe",
+        "rug",
+        "rope",
+        "straw",
+        "wicker",
+        "coal",
+        "paper",
+        "soot",
+        "white",
+        "green",
+        "red",
+        "gold"
+      ],
+      "default": "oak"
+    }
+  }
+}

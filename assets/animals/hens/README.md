@@ -1,3 +1,3 @@
 # Hens · Life
 
-- [1950](versions/1950/brief.md) · [Evidence](versions/1950/evidence.json) · [Findings](versions/1950/review.md)
+- [1950](history/1950/brief.md) · [Evidence](history/1950/evidence.json) · [Findings](history/1950/review.md)

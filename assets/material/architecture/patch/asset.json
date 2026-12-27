@@ -1,0 +1,13 @@
+{
+  "id": "material.architecture.patch",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../materials/architecture.js",
+    "export": "finishMaps",
+    "key": "patch"
+  },
+  "parameters": "profile",
+  "aliases": [
+    "architectural-finishes/patch"
+  ]
+}

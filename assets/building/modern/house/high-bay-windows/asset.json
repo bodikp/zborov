@@ -1,0 +1,14 @@
+{
+  "id": "building.modern.house.high-bay-windows",
+  "aliases": [
+    "raised-bay@2026"
+  ],
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/house.js",
+    "export": "buildHouse",
+    "key": "raised-bay"
+  },
+  "parameters": "regional",
+  "lab": "houses.html#raised-bay"
+}

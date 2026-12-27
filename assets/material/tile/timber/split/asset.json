@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.timber.split",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "split"
+  },
+  "parameters": "tile",
+  "lab": "#materials/split/sample",
+  "aliases": [
+    "surface-tiles/split"
+  ]
+}

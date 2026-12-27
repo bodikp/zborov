@@ -1,0 +1,14 @@
+{
+  "id": "material.masonry.limestone.coursed",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/civic.js",
+    "export": "civicTile",
+    "key": "bandStone"
+  },
+  "parameters": {},
+  "aliases": [
+    "bandStone",
+    "civic-finishes.masonry.limestone.coursed"
+  ]
+}

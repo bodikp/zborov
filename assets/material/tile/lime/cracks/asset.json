@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.lime.cracks",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "cracks"
+  },
+  "parameters": "tile",
+  "lab": "#materials/cracks/sample",
+  "aliases": [
+    "surface-tiles/cracks"
+  ]
+}

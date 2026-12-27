@@ -1,0 +1,14 @@
+{
+  "id": "building.traditional.house.dlha-luka-courtyard",
+  "aliases": [
+    "dlha@1955"
+  ],
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/house.js",
+    "export": "buildHouse",
+    "key": "dlha"
+  },
+  "parameters": "regional",
+  "lab": "houses.html#dlha"
+}

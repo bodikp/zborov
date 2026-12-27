@@ -55,7 +55,7 @@ export function parseReview(markdown) {
 
 export function checkReview(file) {
   const dir = dirname(file);
-  requireField(basename(file) === 'review.md' && existsSync(join(dir, 'asset.json')), 'expected an asset version review.md');
+  requireField(basename(file) === 'review.md' && existsSync(join(dir, 'asset.json')), 'expected an asset review.md');
   const read = name => JSON.parse(readFileSync(join(dir, name), 'utf8'));
   const review = parseReview(readFileSync(file, 'utf8'));
   const sources = read('evidence.json').sources;
@@ -73,7 +73,7 @@ export function checkReview(file) {
     } else {
       const view = cameras[camera];
       requireField(view?.status === 'fitted' && view.source === id, camera + ' needs a fitted camera for ' + id);
-      requireField(String(view.version) === String(read('asset.json').version), camera + ' belongs to another version');
+      requireField(view.asset && view.asset === read('asset.json').id, camera + ' belongs to another asset');
     }
     matches.set(camera, id);
   }

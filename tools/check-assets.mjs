@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {basename, dirname, join} from 'node:path';
+import {join} from 'node:path';
 import {records, entryFile} from './reconstruction.mjs';
 import {frontmatter} from './check-reviews.mjs';
 import schema from './asset.schema.json' with {type:'json'};
@@ -10,100 +10,83 @@ import {families} from '../assets/architecture/catalog.js';
 import {types} from '../assets/architecture/townhouse.js';
 import {subjects} from '../assets/household/recipes.js';
 
-const keyPattern = new RegExp(schema.$defs.key.pattern);
-const labPattern = new RegExp(schema.properties.lab.pattern);
-const key = value => typeof value==='string' && keyPattern.test(value);
-const mapping = value => value && typeof value==='object' && !Array.isArray(value);
-const selectors = schema.then.properties.parameters.propertyNames.not.enum;
+import {createRegistry} from '../packages/catalogue/registry.js';
 
+const keyPattern = new RegExp(schema.properties.id.pattern);
+const key=value=>typeof value==='string' && /^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(value);
+const mapping=value=>value && typeof value==='object' && !Array.isArray(value);
 export function checkAsset(a) {
   for (const field of schema.required) assert(Object.hasOwn(a,field), 'Missing '+field);
-  assert(key(a.id) && key(a.version), 'Invalid ID or version');
-  assert(schema.properties.kind.enum.includes(a.kind), 'Unknown kind '+a.kind);
-  assert(mapping(a.entry) && typeof a.entry.path==='string' && a.entry.path.length, 'Missing implementation');
-  if ('export' in a.entry) assert(key(a.entry.export), 'Invalid export');
-  if ('key' in a.entry) assert(key(a.entry.key), 'Invalid model key');
-  assert(mapping(a.parameters), 'Expected named controls');
-  assert(Array.isArray(a.dependencies), 'Expected dependencies');
-  const seen = new Set();
-  for (const {id,version} of a.dependencies) {
-    const dep = id+'@'+version;
-    assert(key(id) && key(version) && !seen.has(dep), 'Invalid or duplicate dependency '+dep);
-    seen.add(dep);
-  }
-  if ('lab' in a) assert(typeof a.lab==='string' && labPattern.test(a.lab), 'Expected a local Lab route');
-  if (Array.isArray(a.variants)) {
-    assert(a.variants.every(key) && new Set(a.variants).size===a.variants.length, 'Invalid or duplicate preset');
-  } else if ('variants' in a) assert(typeof a.variants==='string' && a.variants.length, 'Invalid preset register');
+  assert(keyPattern.test(a.id) && !('version' in a), 'Invalid ID or obsolete asset version');
+  assert(schema.properties.kind.enum.includes(a.kind),'Unknown kind '+a.kind);
+  assert(a.entry.path && key(a.entry.export),'Missing implementation');
+  if ('key' in a.entry) assert(key(a.entry.key),'Invalid model key');
+  if ('lab' in a) assert(/^(?:[a-z0-9-]+\.html|world\/\?asset)?#[\w/-]+$/.test(a.lab),'Expected a local Lab route');
+  assert(mapping(a.parameters),'Resolve the parameter registry first');
   if (a.kind==='buildings') {
-    assert(a.entry.key && a.entry.export, 'A building needs one fixed entry.key and export');
-    for (const name of selectors) assert(!(name in a.parameters), 'Model selector in parameters.'+name);
+    assert(a.entry.key,'A building needs a fixed model key');
+    for(const name of ['id','type','template']) assert(!Object.hasOwn(a.parameters,name),'Model selector in parameters.'+name);
+  }
+  for(const [name,p] of Object.entries(a.parameters)) {
+    assert(mapping(p) && typeof p.type==='string',a.id+' invalid control '+name);
+    if(!Object.hasOwn(p,'default'))continue;
+    const v=p.default;
+    assert(!p.choices || p.choices.includes(v),'Invalid default for '+name);
+    if(p.min!=null) assert(v>=p.min,'Below minimum '+name);
+    if(p.max!=null) assert(v<=p.max,'Above maximum '+name);
   }
 }
 
 export function checkBuildings(assets) {
-  // A runtime key is local to its builder. Two builders may share a spelling.
-  const builders = {
-    buildHouse: {file:'architecture/house.js', entries:families.map(f=>[f.id,String(f.year)])},
-    buildFront: {file:'architecture/townhouse.js', entries:Object.keys(types).map(id=>[id,'base'])},
-    createAsset: {file:'household/catalog.js', entries:Object.keys(subjects).map(id=>[id,'base'])},
+  const declarations=new Map();
+  const builders={
+    buildHouse:['architecture/house.js',families.map(f=>f.id)],
+    buildFront:['architecture/townhouse.js',Object.keys(types)],
+    createAsset:['household/catalog.js',Object.keys(subjects)]
   };
-  const models = new Set(), owners = new Map();
-  for (const [id,{record:a,folder}] of assets) {
-    if (a.kind!=='buildings') continue;
-    const name = a.entry.export, model = name+'/'+a.entry.key, ref = model+'@'+a.version;
-    assert(!models.has(ref), ref+' registered by both '+owners.get(model)+' and '+id);
-    if (owners.has(model)) assert.equal(owners.get(model),a.id,'Two asset IDs for '+model);
-    owners.set(model,a.id);
-    models.add(ref);
-    if (!Object.hasOwn(builders,name)) continue;
-    const {file,entries} = builders[name];
-    assert(entries.some(([k])=>k===a.entry.key), 'Unknown building '+ref);
-    assert.equal(entryFile({record:a,folder}),fileURLToPath(new URL('../assets/'+file,import.meta.url)),
-      'Wrong builder for '+id);
+  for(const [id,state] of assets) {
+    const a=state.record;
+    if(a.kind!=='buildings')continue;
+    const {export:name,key}=a.entry, selector=name+'/'+key;
+    assert(!declarations.has(selector),selector+' registered by both '+id+' and '+declarations.get(selector));
+    declarations.set(selector,id);
+    if(!Object.hasOwn(builders,name))continue;
+    const [file,entries]=builders[name];
+    assert(entries.includes(key),'Unknown building '+selector);
+    assert.equal(entryFile(state),fileURLToPath(new URL('../assets/'+file,import.meta.url)),'Wrong builder for '+id);
   }
-  for (const [name,{entries}] of Object.entries(builders)) {
-    for (const [k,version] of entries) {
-      const ref = name+'/'+k+'@'+version;
-      assert(models.has(ref), 'Missing building '+ref);
-    }
-  }
+  for(const [name,[,keys]] of Object.entries(builders))
+    for(const key of keys)assert(declarations.has(name+'/'+key),'Missing building '+name+'/'+key);
 }
 
 export function checkAssets() {
-  const assets = records('asset'), scenes = records('scene'), kinds = new Map();
-  for (const [id,state] of assets) {
-    const {record:a,folder} = state;
+  const assets=records('asset'),scenes=records('scene');
+  for(const [id,state] of assets) {
+    const {record:a,folder}=state;
     try {
       checkAsset(a);
-      assert(!kinds.has(a.id) || kinds.get(a.id)===a.kind, 'ID belongs to multiple kinds');
-      kinds.set(a.id,a.kind);
-      const subject = basename(dirname(dirname(folder)));
-      assert(basename(folder)===a.version && basename(dirname(folder))==='versions', 'Wrong version directory');
-      assert(a.kind==='landmark' ? a.id.endsWith('.'+subject) : subject===a.id, 'Wrong subject directory');
-      const brief = frontmatter(readFileSync(join(folder,'brief.md'),'utf8'));
-      assert(brief.id===a.id && String(brief.version)===a.version, 'Brief and model disagree');
+      const brief=frontmatter(readFileSync(join(folder,'brief.md'),'utf8'));
+      assert(brief.id===id && brief.scope && brief.era && !('version' in brief),'Brief and model disagree');
+      if(a.kind!=='landmark') assert(folder.endsWith('/assets/'+id.replaceAll('.','/')),'Wrong subject directory');
       entryFile(state);
-      for (const dep of a.dependencies) assert(assets.has(dep.id+'@'+dep.version), 'Unknown dependency '+dep.id);
-    } catch (error) { throw Error(id+' · '+error.message); }
+    } catch(e){throw Error(id+' · '+e.message)}
   }
   checkBuildings(assets);
-  for (const [scene,{record}] of scenes) {
-    const ids = new Set();
-    for (const {id,asset,version,transform,overrides} of record.instances) {
-      assert(typeof id==='string' && id.trim() && !ids.has(id), scene+' invalid or duplicate instance '+id);
-      ids.add(id);
-      assert(key(asset) && key(version) && assets.has(asset+'@'+version), scene+' unknown '+asset+'@'+version);
-      if (overrides && assets.get(asset+'@'+version).record.kind==='buildings') {
-        assert(mapping(overrides) && selectors.every(k=>!(k in overrides)), scene+' cannot override model for '+id);
-      }
-      assert(transform, scene+' missing transform for '+id);
+  const api=createRegistry([...assets.values()].map(s=>s.record));
+  for(const [scene,{record}] of scenes) {
+    const ids=new Set();
+    for(const i of record.instances) {
+      assert(typeof i.id==='string' && i.id.trim() && !ids.has(i.id),scene+' duplicate or missing local ID');
+      ids.add(i.id);
+      assert(assets.has(i.asset) && !('version' in i) && !('overrides' in i),scene+' unknown or legacy reference '+i.asset);
+      assert(i.transform,scene+' missing transform '+i.id);
+      // A generated population supplies its size and placement-specific inputs at expansion.
+      if(i.preset || i.parameters)api.resolve(i);
     }
   }
-  for (const [world,{record}] of records('world')) {
-    for (const {id,version} of record.scenes) assert(scenes.has(id+'@'+version), world+' unknown scene '+id+'@'+version);
-  }
+  for(const [world,{record}] of records('world'))
+    for(const {id,version} of record.scenes)assert(scenes.has(id+'@'+version),world+' unknown scene '+id);
   return assets;
 }
 
-if (import.meta.main) console.log(checkAssets().size+' asset versions, scene instances and world references checked');
+if(import.meta.main)console.log(checkAssets().size+' assets, scene instances and world references checked');
