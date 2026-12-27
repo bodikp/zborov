@@ -974,6 +974,87 @@ function hood(batch,f,u,y,z,rise){
   finial(batch,x,v,y+rise-.231,.738);
 }
 
+// The small stair between the west buttresses is separate from the door
+// under the north dial. Its front is offset to the left of the lancet.
+// Local u runs south, depth west. The circulation inside is unresolved.
+function westStair(batch,f){
+  const key='exterior.tower.sigismund.west.stair',u=-1.18,edge=2.115;
+  // Two barred openings and a pointed recess behind the short stair.
+  for(const [x,y,w,h] of [[.694,3.514,1.216,1.752],[.343,6.847,1.016,1.091]]){
+    f.box('bandStone',trim,x,y,.217,w+.332,h+.252,.336);
+    f.box('glass',0x141c22,x,y,.386,w,h,.041);
+    for(let i=-2;i<=2;i++)f.box('metal',dark,x+i*w*.18,y,.436,.038,h,.052);
+    for(const s of [-1,1])f.box('metal',bronze,x,y+s*h*.214,.449,w,.031,.053);
+    f.box('bandStone',base,x,y+h*.5+.134,.314,w+.379,.256,.386);
+  }
+  f.arch('bandStone',dark,.081,7.572,.395,1.522,1.066,.826,.141,trim);
+  f.arch('glass',glass,.081,7.652,.406,1.196,.812,.68,.084,base);
+  for(let i=0;i<10;i++)ogee(f,'carvedStone',pale,(i-4.5)*.371,10.17,.294,.34,.541,.055);
+
+  identify(batch,key);
+  // Chamfered corners join the lighter front to the long shaded sides.
+  for(const s of [-1,1]){
+    f.box(stone,trim,u+s*.91,4.747,.851,.192,9.391,1.672);
+    for(let j=0;j<21;j++){
+      const Y=.073+j*.444,A=[u+s*1.006,Y,1.687],B=[u+s*.72,Y,edge];
+      const up=([x,y,z])=>[x,y+.444,z];
+      f.quad('bandStone',j%4===0?base:j%3?trim:pale,A,B,up(B),up(A));
+    }
+  }
+  const panel=(a,b,c=trim)=>f.box('bandStone',c,u,(a+b)/2,edge-.123,1.441,b-a,.246);
+  function recess(lo,hi,w,inner){
+    for(const s of [-1,1]){
+      const x=u+s*(.72+w*.5)/2;
+      f.box('bandStone',trim,x,(lo+hi)/2,edge-.123,.72-w*.5,hi-lo,.246);
+      f.box('bandStone',base,u+s*(w/2-.048),(lo+hi)/2,edge-.167,.096,hi-lo,.354);
+    }
+    const glazed=inner==='glass';
+    f.box(inner,glazed?0x121719:0x302020,u,(lo+hi)/2,edge-(glazed?.147:.338),w,hi-lo,.058);
+    for(const y of [lo,hi])f.box('bandStone',base,u,y,edge-.093,w+.154,.068,.422);
+  }
+  panel(.068,.512,base);
+  panel(2.558,3.711);
+  panel(4.907,9.394);
+  for(const [h,t] of [[.269,.207],[3.564,.124],[9.248,.123],[9.426,.144]]){
+    f.box('bandStone',h<.5?base:pale,u,h,edge+.043,1.576,t,.229);
+    for(const s of [-1,1]){
+      const p=(a,y)=>[u+s*(a?1.092:.781),h+y*t,a?1.736:edge+.157];
+      f.quad('bandStone',pale,p(0,-.5),p(0,.5),p(1,.5),p(1,-.5));
+      f.box('bandStone',pale,u+s,h,.858,.184,t,1.758);
+    }
+  }
+  identify(batch,key+'.slit');
+  recess(3.711,4.907,.496,'glass');
+  identify(batch,key+'.entrance');
+  recess(.512,2.558,.849,'joinery');
+  for(let i=-2;i<=2;i++)f.pane('joinery',0x622e1b,u+i*.13,1.54,edge-.301,.119,1.933);
+  for(let j=0;j<8;j++)f.box('metal',bronze,u,.714+j*.23,edge-.277,.64,.019,.041);
+  f.ring('metal',gold,u+.157,1.405,edge-.241,.044,.019,14);
+  for(let j=0;j<3;j++)f.box(stone,base,u,.098+j*.143,edge+.576-j*.261,1.546-.125*j,.165,.39);
+  for(const s of [-1,1]){
+    const path=t=>[u+s*.466*(1-t*t*(3-2*t)),2.534+.746*t];
+    moulding(f,'carvedStone',pale,path,edge+.062,.086);
+    moulding(f,'carvedStone',base,path,edge+.141,.028);
+    for(let j=0;j<5;j++){
+      const [x,y]=path((j+.5)/5);
+      f.ring('carvedStone',trim,x+s*.083,y+.038,edge+.114,.051,.037,9);
+    }
+  }
+  f.box('carvedStone',pale,u,3.313,edge+.092,.089,.324,.13);
+  f.box('carvedStone',trim,u,3.333,edge+.103,.261,.072,.123);
+  identify(batch,key+'.roof');
+  for(let i=-2;i<=2;i++){
+    ogee(f,'carvedStone',pale,u+i*.273,8.863,edge+.04,.252,.309,.044);
+    f.ring('bandStone',base,u+i*.273,9.037,edge+.062,.061,.038,9);
+  }
+  const [X,,Z]=f.point(u,0,1.192);
+  turn(batch,X,Z,[[9.461,1.213],[9.525,1.248,trim],[9.801,.87,0x69646a,'standing'],
+    [9.846,.92,base],[10.119,.548,0x69646a,'standing'],[10.155,.578,base],
+    [10.43,.081,0x736b60,'standing'],[10.536,.073,gold,'metal']]);
+  f.box('metal',bronze,u,10.646,1.192,.058,.451,.059);
+  f.box('metal',gold,u,10.712,1.192,.268,.051,.073);
+}
+
 function tower(batch,north){
   const z=north?-21.8:3.1,x=20,d=elevation(batch),h=north?42:26,paint=north?0xc5b39b:0xb3a08a;
   // Offset stair turret visible beside the octagonal belfry from the west.
@@ -994,8 +1075,10 @@ function tower(batch,north){
         identify(batch,'exterior.tower.sigismund.west');
         lancet(f,0,11.26,.031,1.532,5.77,2);
         f.box('bandStone',base,0,10.946,.147,2.353,.284,.456);
-        for(const s of [-1,0,1]){
-          const u=3.566*s,depth=s?2.19:1.66;
+        westStair(batch,f);
+        identify(batch,'exterior.tower.sigismund.west');
+        for(const s of [-1,1]){
+          const u=3.566*s,depth=2.19;
           for(const [lo,hi,w,d] of [[.065,1.31,1.62,depth+.425],[1.31,5.13,1.52,depth+.224],
             [5.13,9.18,1.301,depth],[9.18,10.46,1.175,depth-.087]]){
             f.box(stone,lo>5?paint:base,u,(lo+hi)*.5,d*.5,w,hi-lo,d);
@@ -1003,7 +1086,7 @@ function tower(batch,north){
             f.box('bandStone',dark,u,hi-.166,d*.5,w+.052,.043,d+.091);
           }
           hood(batch,f,u,10.54,depth+.018,2.48);
-          if(s)hood(batch,f,u,17.083,.576,2.681);
+          hood(batch,f,u,17.083,.576,2.681);
         }
         identify(batch,'exterior.tower.sigismund');
       }else if(!north||k===6)lancet(f,0,3.5,.03,north?1.28:1.72,6.9,2);

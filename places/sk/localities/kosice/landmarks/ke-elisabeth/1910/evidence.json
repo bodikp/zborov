@@ -92,6 +92,8 @@
     {"id": "KE-WM-8540696", "use": "context", "notes": "South · chapel in foreground", "limits": "Later record. No evidence for the appearance of this feature in 1910 without a dated comparison."},
     {"id": "KE-WM-25282218", "use": "context", "notes": "South · full transept and crossing", "limits": "Later record. No evidence for the appearance of this feature in 1910 without a dated comparison."},
     {"id": "KE-WM-41185511", "use": "context", "notes": "North · oblique portal steps", "limits": "Later record. No evidence for the appearance of this feature in 1910 without a dated comparison."},
+    {"id": "KE-DSA-21", "use": "exclude", "notes": "Later visit", "limits": "Undated modern photograph. Do not infer the 1910 finishes, doors or furnishings from this view."},
+    {"id": "KE-DSA-06", "use": "exclude", "notes": "Later visit", "limits": "Undated modern photograph. Do not infer the 1910 finishes, doors or furnishings from this view."},
     {"id": "KE-DSA-02", "use": "exclude", "notes": "Later north façade", "limits": "Modern view. Keep present tracery, repairs and door state outside the 1910 reconstruction."},
     {"id": "KE-WM-41185513", "use": "exclude", "notes": "Later north façade", "limits": "Modern view. Keep present tracery, repairs and door state outside the 1910 reconstruction."},
     {"id": "KE-WM-53025455", "use": "exclude", "notes": "Later north façade", "limits": "Modern view. Keep present tracery, repairs and door state outside the 1910 reconstruction."},

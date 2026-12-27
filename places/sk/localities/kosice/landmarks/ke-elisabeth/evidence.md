@@ -106,6 +106,8 @@ This selection covers the envelope, approaches, nave, side spaces, furnishings, 
 | [KE-DSA-02](https://domsvalzbety.sk/galeria/) | — | — | Angled view across four high lights, a two-level gallery and a stone arch on the upper western return. The two lower aisle lancets differ from the slits immediately under the dial. A 2024 gallery credit does not date the exposure. |
 | [KE-WM-41185513](https://commons.wikimedia.org/wiki/File:Lava_strana.JPG) | 2015-04-30 | — | Same visit as KE-WM-41185511, seen from the opposite side. The balcony projects in front of the glazed head. The lip steps back in the middle. The oblique establishes depth order better than dimensions. |
 | [KE-WM-53025455](https://commons.wikimedia.org/wiki/File:Kosice_23.jpg) | 2016-07-15 | — | A four-light window under a stepped tracery pattern. The eastern transept return shows glass. The clock tower is sunlit while the lower relief lies in shadow. |
+| [KE-DSA-21](https://domsvalzbety.sk/galeria/) | — | — | West tower beside the left portal. A low capped stair sits left of the tall light, with a short flight, wood door, peaked stone surround and single slit. Two dark openings behind it. Confirm the offset against KE-WM-11395408. Gallery credit dates neither exposure. |
+| [KE-DSA-06](https://domsvalzbety.sk/galeria/) | — | — | Looking up past the pale pulpit. A coloured medallion, gilt relief in radial fields and stepped octagonal rim are visible in front of the pier. Two large openings in the raking screen. Compare KE-FM-335234 for the visible depth. |
 
 ## Independent checks for 2026
 

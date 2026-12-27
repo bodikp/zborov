@@ -260,6 +260,21 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
       const [hit]=new Raycaster(new Vector3(x,y,-35),new Vector3(0,0,1)).intersectObject(church);
       assert.equal(partAt(hit),cathedralId+'.exterior.tower.sigismund.north.'+name);
     }
+    // A second, lower flight faces west. Check the actual door and
+    // glazing, as a solid buttress could otherwise satisfy a path check.
+    const westStair=cathedralId+'.exterior.tower.sigismund.west.stair';
+    for(const [y,part,finish] of [[1.433,'.entrance','joinery'],[4.175,'.slit','glass'],
+      [7.57,'','bandStone'],[9.956,'.roof','standing']]){
+      const [hit]=new Raycaster(new Vector3(10,y,-22.98),new Vector3(1,0,0)).intersectObject(church);
+      assert.equal(partAt(hit),westStair+part);
+      assert.equal(hit.object.name,'St Elisabeth · '+finish);
+    }
+    const frontal=views.find(v=>v.id==='KE-WM-11395408');
+    const eye=new Vector3(...frontal.pose.slice(0,3));
+    const direction=new Vector3(14.05,1.433,-22.98).sub(eye).normalize();
+    const [door]=new Raycaster(eye,direction).intersectObject(group,true);
+    assert.equal(partAt(door),westStair+'.entrance');
+    assert(door.object.name.endsWith(' · joinery'));
     // The blind upper bay is directly opposite the glazed east head.
     for(const sign of [-1,1]){
       const [hit]=new Raycaster(new Vector3(38.7+sign*9,18.23,-19.612),new Vector3(-sign,0,0)).intersectObject(church);
