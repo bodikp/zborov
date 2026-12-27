@@ -56,37 +56,61 @@ function niche(batch,f,x,y,z,size){
 // Carve the north portal as two narrative registers inside a stepped surround.
 // Poses indicate masses and gestures only. The scenes need a measured relief.
 function relief(batch,f){
-  function drape(x,y,d,h,i,raised=false){
-    const sign=i%2?1:-1,lean=.076*Math.sin(i*2.37),tint=[pale,0xc9b7a0,0xb4a594,trim][Math.abs(i)%4];
+  const stone='carvedStone';
+  identify(batch,'exterior.transept.north.portal.tympanum');
+  function drape(x,y,d,h,i,raised=false,statue=false){
+    const sign=i%2?1:-1,lean=.047*Math.sin(i*2.37),tint=statue?0xfff5de:[0xbaa998,0xb9aa99,0xac9e8f,0xc3b4a3][Math.abs(i)%4];
     const point=(u,v,depth)=>[x+h*(u+lean*v),y+h*v,d+depth*h];
     const at=(u,v)=>point(u,v,0).slice(0,2);
     const [a,,b]=f.point(...point(lean*.25,.86,.035));
-    turn(batch,a,b,[[.71,.041],[.79,.068],[.83,.105],[.94,.108],[1,.069],[1.018,.004]]
-      .map(([v,r])=>[y+v*h,r*h,tint]),7);
-    // The hem flares independently of the shoulders. Alternate raised folds
-    // cross the waist, then fall to the foot of the figure.
-    const pleat=(j,v,w,r)=>point(j*w+.055*Math.sin(3*v+i),v,
-      r*(1-j*j*.036)+(j%2?.018:-.016));
-    const levels=[[0,.049,.09],[.22,.041,.116],[.5,.028,.13],[.693,.047,.117],[.77,.029,.063]];
-    for(let k=1;k<levels.length;k++)for(let j=-4;j<4;j++){
-      const prev=levels[k-1],next=levels[k];
-      f.quad('bandStone',tint,pleat(j,...prev),pleat(j+1,...prev),pleat(j+1,...next),pleat(j,...next));
+    const size=statue?.79:.92;
+    turn(batch,a,b,[[.663,.067],[.781,.061],[.821,.047],[.841,.085],[.915,.099],[.961,.095],[1,.062],[1.012,0]]
+      .map(([v,r])=>[y+v*h,r*h*size,tint,stone]),12);
+    const relief=statue?.115:.094;
+    // The cloak returns into the recess. Faces, hair and fingers are
+    // approximate silhouettes, without an assigned individual likeness.
+    turn(batch,a,b,[[.014,.133],[.147,.114],[.52,.069],[.661,.098],[.751,.093],[.809,.036]]
+      .map(([v,r])=>[y+v*h,r*h,tint,stone]),9);
+    for(let j=-3;j<=3;j++){
+      const q=j*.022,tt=at(q,.927),bottom=at(q+.009*Math.sin(i+j),.928-.089*Math.abs(j/3));
+      f.strip(stone,base,tt,bottom,d+relief*h,.017*h);
     }
     for(const s of [-1,1]){
+      const eye=at(s*.029,.893);
+      f.strip(stone,base,[eye[0]-.014*h,eye[1]], [eye[0]+.014*h,eye[1]],d+(relief+.009)*h,.008*h);
+      f.quad(stone,tint,point(0,.906,relief),point(.018*s,.861,relief),point(0,.867,relief+.039),point(0,.867,relief+.039));
+    }
+    // The hem flares independently of the shoulders. Alternate raised folds
+    // cross the waist, then fall to the foot of the figure.
+    const pleat=(j,v,w,r)=>point(j*w*size+.031*Math.sin(3*v+i),v,
+      r*(1-j*j*.036)+(j%2?.018:-.016));
+    const levels=[[0,.041,.144],[.16,.043,.13],[.37,.032,.115],[.5,.031,.13],[.636,.041,.135],[.71,.043,.131],[.784,.021,.072]];
+    for(let k=1;k<levels.length;k++)for(let j=-4;j<4;j++){
+      const prev=levels[k-1],next=levels[k];
+      f.quad(stone,tint,pleat(j,...prev),pleat(j+1,...prev),pleat(j+1,...next),pleat(j,...next));
+    }
+    for(const s of [-1,1]){
+      for(let k=1;k<levels.length;k++){
+        const A=pleat(s*4,...levels[k-1]),B=pleat(s*4,...levels[k]);
+        f.quad(stone,tint,A,B,[B[0],B[1],d-.053],[A[0],A[1],d-.053]);
+      }
       const elbow=at(s*.186,.48+.21*(raised||s===sign)),hand=at(s*(raised?.31:.05),
         raised?.871:s===sign?.703+.112*Math.cos(i):.422);
-      f.strip('bandStone',tint,at(s*.121,.684),elbow,d+.131*h,.102*h);
-      f.strip('bandStone',tint,elbow,hand,d+.158*h,.081*h);
-      f.ring('bandStone',pale,...hand,d+.169*h,.025*h,.053*h,7);
+      const sleeve=(t,p,q)=>[p[0]*(1-t)+q[0]*t,p[1]*(1-t)+q[1]*t];
+      moulding(f,stone,tint,t=>sleeve(t,at(s*.103,.695),elbow),d+.114*h,.053*h,3);
+      moulding(f,stone,tint,t=>sleeve(t,elbow,hand),d+.135*h,.046*h,3);
+      f.ring(stone,tint,...hand,d+.169*h,.025*h,.053*h,7);
     }
   }
   // Close the recess behind the groups right down to the lintel.
   f.box(stone,base,0,6.25,.354,3.04,2.31,.37);
   f.arch(stone,0x877462,0,5.16,.57,2.77,2.28,1.26,.11,trim);
-  for(let j=-4;j<=4;j++){
-    drape(j*.287,5.24,.609,.77+.11*Math.sin(5*j),j,j===2||j===4);
-    if(Math.abs(j)<=3)drape(j*.29,6.19,.6,1.03-j*j*.049,j+4,j===0||j===-2);
+  // Two contiguous registers of figures converge below the canopy.
+  for(let j=-6;j<=6;j++){
+    drape(j*.196,5.173,.634,.816+.083*Math.sin(5*j),j,Math.abs(j)>3);
+    if(Math.abs(j)<=5)drape(j*.204,6.146,.631,.989-j*j*.022,j+4,j===0||j===-3);
   }
+  for(let i=-4;i<=4;i++)drape(i*.248,5.16,.706,.58+.095*Math.cos(1.38*i),i+6,i===2);
   for(const y of [5.12,6.121])f.box(stone,pale,0,y,.595,2.87,.09,.264);
   for(const s of [-1,1])for(let k=0;k<14;k++){
     const p=j=>[s*1.426*Math.cos(j*pi/28),6.18+1.29*Math.sin(j*pi/28)];
@@ -95,6 +119,18 @@ function relief(batch,f){
     f.quad(stone,base,[...a,.568],[...a,.863],[...b,.863],[...b,.568]);
     if(k%2)f.ring(stone,trim,a[0],a[1],.921,.068,.061,8);
   }
+  for(const sign of [-1,1]){
+    const arch=t=>[sign*1.446*(2*Math.cos(t*pi/3)-1),5.991+1.486*Math.sin(t*pi/3)/.866];
+    moulding(f,stone,trim,arch,.911,.099,18);
+    for(let j=0;j<6;j++){
+      const leaf=t=>{
+        const [x,y]=arch((j+t)/6),l=Math.sin(t*pi)*.209;
+        return [x-sign*l*(1-j/6),y-l*j/6];
+      };
+      moulding(f,stone,pale,leaf,.937,.047,11);
+    }
+  }
+  identify(batch,'exterior.transept.north.portal.panels');
   f.box(stone,base,0,7.9,.409,1.14,.898,.33);
   drape(0,7.54,.617,.708,3);
   // Outer panels have deep sill returns and a narrow canopy of cusps.
@@ -102,7 +138,18 @@ function relief(batch,f){
     const x=i*1.39,y=8.36-Math.abs(i)*1.412;
     f.box(stone,base,x,y+.938,.266,1.41,2.31,.57);
     f.box(stone,0x938675,x,y+.938,.551,1.21,1.79,.094);
-    drape(x,y+.17,.629,1.38+.082*Math.cos(i*2),i,i===0||i===-2);
+    drape(x,y+.048,.643,1.551+.082*Math.cos(i*2),i,i===0||i===-2);
+    for(let j=-2;j<=2;j++){
+      drape(x+.21*j,y+.038,.706,.533+.272*Math.abs(Math.cos(j+i)),j+2);
+      const u=x+j*.252;
+      ogee(f,stone,trim,u,y+1.671,.861,.25,.184,.035);
+    }
+    for(const t of [-1,1]){
+      f.box(stone,base,x+.571*t,y+.949,.684,.081,1.91,.165);
+      f.box(stone,pale,x+.519*t,y+.949,.754,.041,1.901,.191);
+    }
+    f.box(stone,trim,x,y+1.928,.777,1.298,.113,.268);
+    f.box(stone,base,x,y+1.846,.812,1.255,.037,.205);
     if(!i){
       f.box(stone,trim,0,y+1.124,.709,.083,1.726,.11);
       f.box(stone,pale,0,y+1.342,.703,1.041,.104,.093);
@@ -122,10 +169,19 @@ function relief(batch,f){
       f.ring(stone,base,x+j*.26,y-.236,.61,.096,.064,8);
     }
   }
+  identify(batch,'exterior.transept.north.portal.jambs');
   for(let i=-2;i<=2;i++){
     const u=Math.sign(i)*(1.792+.602*Math.abs(i)),y=i?2.32:2.03,h=i?1.34+.049*Math.cos(i):1.64;
     f.box(stone,base,u,y-.192,.8,.46,.38,.64);
-    drape(u,y,.943,h,i+2);
+    drape(u,y,.963,h,i+2,false,true);
+    const [px,,pz]=f.point(u,0,.882);
+    turn(batch,px,pz,[[.16,.324],[.573,.318,base,stone],[.652,.277,pale,stone],
+      [y-.287,.227,base,stone],[y-.143,.298,trim,stone],[y-.071,.344,pale,stone],[y,.277,trim,stone]],8);
+    for(let j=-2;j<=2;j++){
+      f.box(stone,pale,u+j*.088,y*.5+.181,1.095,.038,y-.686,.107);
+      f.box(stone,base,u+j*.121,y+h+.481,1.14,.046,.787,.156);
+    }
+    ogee(f,stone,trim,u,y+h+.106,1.281,.516,.413,.055);
     f.box(stone,pale,u,y+h+.088,.851,.647,.158,.566);
     for(let j=-1;j<=1;j++){
       f.arch(stone,base,u+j*.15,y+h+.092,1.173,.14,.5,.16,.048,trim);
@@ -136,6 +192,13 @@ function relief(batch,f){
   for(const side of [-1,1]){
     const x=side*1.03;
     f.box(stone,trim,x,5.015,.508,1.97,.102,.487);
+    f.box(stone,pale,x,5.108,.699,2.019,.08,.312);
+    for(let i=-2;i<=2;i++){
+      const a=i*pi/5,x0=x+.824*Math.sin(a),y=4.052+.846*Math.cos(a);
+      const path=t=>[x0-.157*Math.sin(a)+.172*Math.sin(t*1.37*pi+a),
+        y-.157*Math.cos(a)+.172*Math.cos(t*1.37*pi+a)];
+      moulding(f,stone,trim,path,.739,.053,14);
+    }
     for(const sign of [-1,1]){
       for(let j=0;j<11;j++){
         const pt=t=>[x+sign*.811*(2*Math.cos(t*pi/3)-1),3.94+1.16*Math.sin(t*pi/3)/.866];
@@ -150,7 +213,13 @@ function relief(batch,f){
       for(let i=0;i<4;i++){
         const y=1.088+i*.887;
         f.strip('metal',0x201b1a,[x+sign*.773,y],[x+sign*.075,y],.321,.051);
-        for(const s of [-1,1])f.ring('metal',0x221e1a,x+sign*.345,y+s*.17,.325,.174,.037,15);
+        for(const s of [-1,1]){
+          const curl=t=>{
+            const a=t*pi*2.36,r=.175-.121*t;
+            return [x+sign*(.352+r*Math.sin(a)),y+s*(.172-r*Math.cos(a))];
+          };
+          moulding(f,'metal',0x221e1a,curl,.329,.018,17,4);
+        }
       }
     }
   }
@@ -299,10 +368,11 @@ function portal(batch,f,kind){
   }
   if(north){
     relief(batch,f);
-    f.box(stone,base,0,1.11,.68,.48,2.1,.62);
+    identify(batch,'exterior.transept.north.portal');
+    f.box('carvedStone',base,0,1.11,.68,.48,2.1,.62);
     for(const sign of [-1,1]){
       for(let j=0;j<20;j++){
-        const width=j%3===0?1.41:1.04;
+        const width=j%3===0?1.284:.997;
         f.box(stone,j%2?0x736664:0x615957,sign*(4.45-width/2),.28+j*.45,.057,width,.438,.106);
       }
       for(let k=0;k<2;k++){

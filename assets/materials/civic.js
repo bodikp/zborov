@@ -15,6 +15,7 @@ export const civicFinishes={
   leadedLight:{id:'material.glass.leaded.coloured',en:'Leaded coloured glass',sk:'Farebná vitráž',base:'enamel',repeat:2.4,rough:.44,bump:.42,size:512,glow:.84},
   glazedScale:{id:'material.roof.tile.glazed-scale',en:'Glazed scale tiles',sk:'Glazovaná bobrovka',base:'beaver',repeat:4.8,rough:.59,bump:.85,size:512},
   bandStone:{id:'material.masonry.limestone.coursed',en:'Coursed pale limestone',sk:'Riadkové vápencové murivo',base:'sandstone',repeat:1.2,rough:1,bump:.64},
+  carvedStone:{id:'material.masonry.limestone.carved',en:'Carved limestone',sk:'Vyrezávaný vápenec',base:'smooth',repeat:1.2,rough:.93,bump:.42},
   castBronze:{id:'material.metal.bronze.cast',en:'Cast bronze',sk:'Liaty bronz',base:'smooth',repeat:1.2,rough:.81,bump:.47,metal:.53},
   patinatedSheet:{id:'material.metal.sheet.patinated',en:'Oxidised sheet metal',sk:'Patinovaný plech',base:'seam',repeat:1.2,rough:.75,bump:.48},
   graniteSetts:{id:'material.paving.granite.setts',en:'Granite street setts',sk:'Žulová dlažba',base:'setts',repeat:1.2,rough:.94,bump:.8}
@@ -44,7 +45,14 @@ export function civicTile(key,n=256){
     const u=x/n,v=y/n,i=(x+n*y)*4;
     const grain=.91+rand(x,y)*.14;
     let base=0xffffff,light=grain;
-    if(key==='castBronze'){
+    if(key==='carvedStone'){
+      // A single carved block has fine pits and tool marks, without bed joints.
+      const pit=rand(x+24,y)<.016,mark=Math.sin(Math.PI*2*(17*u-9*v)+2*Math.sin(12*Math.PI*v));
+      base=0xefe9df;
+      light=(pit?.69:.97+.017*mark+.022*Math.sin(2*Math.PI*(3*u+v)))*grain;
+      normal[i]=124+11*rand(x,y)+(pit?37:0);normal[i+1]=126+5*mark;normal[i+2]=pit?247:254;
+      ormh[i]=pit?164:254;ormh[i+1]=225+26*rand(y,x);ormh[i+2]=pit?86:126+4*mark;
+    }else if(key==='castBronze'){
       // Fine pits and broader uneven oxidation. The casting itself owns
       // raised bands and protected or burnished regions.
       const a=2*Math.PI*u,b=2*Math.PI*v,noise=rand(x+47,y);
