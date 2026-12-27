@@ -16,6 +16,7 @@
   <nav aria-label="Workspace">
     <a href="./" data-icon="cube">Assets</a>
     <a href="./#scenes" data-icon="land" aria-current="page">Scenes</a>
+    <a href="./places.html" data-icon="list">Places</a>
     <a href="./world/" data-icon="map">Map</a>
     <a href="./photos.html" data-icon="photo">Photos</a>
     <a href="./#benchmarks" data-icon="pulse">Benchmarks</a>
@@ -41,10 +42,10 @@
         </details>
       </div>
       <div id="streetControls" hidden>
-        <div class="segments"><button id="before">Original</button><button id="g13">G13</button><button id="after" aria-pressed="true">G36</button></div>
+        <div class="segments"><button id="before">Original</button><button id="g13" title="Street surfaces and planting / Povrchy a zeleň">Street</button><button id="after" aria-pressed="true" title="Street with residential details / Ulica s detailmi domov">Houses</button></div>
         <select id="scope" aria-label="Extent"><option value="pilot">Pilot · 26–30</option><option value="street">Whole street · 30 buildings</option></select>
         <select id="streetView" aria-label="Camera"></select>
-        <div class="chain"><a class="labLink" id="panorama" target="_blank" rel="noopener">Source panorama ↗</a><a class="labLink" href="g8.html">G8 study</a></div>
+        <div class="chain"><a class="labLink" id="panorama" target="_blank" rel="noopener">Source panorama ↗</a><a class="labLink" href="duklianska.html">Duklianska 26–30</a></div>
         <div class="label">Sidewalk · <span id="metres"></span></div>
         <input type="range" id="station" aria-label="Street station" step=".2" value="268" min="183" max="303">
         <div class="segments"><button id="left" aria-pressed="true">Left</button><button id="right">Right</button></div>
@@ -62,9 +63,9 @@
           <label><input type="checkbox" checked id="lighting"> Close light</label>
           <label><input type="checkbox" id="debug"> Detail colours</label>
         </div>
-        <p id="gpuNote" hidden>G13 WebGPU study · Simplified landscape and tree crowns. Meshlet counts include padding.</p>
+        <p id="gpuNote" hidden>Street · WebGPU · Simplified landscape and tree crowns. Meshlet counts include padding.</p>
         <p id="streetStats" aria-live="polite"></p>
-        <div class="chain"><button id="compareWalk">Compare G13 &amp; G36</button><button id="measure">Benchmark walk</button></div>
+        <div class="chain"><button id="compareWalk">Compare editions</button><button id="measure">Benchmark walk</button></div>
         <p id="streetReport" role="status"></p>
       </div>
       <div id="movement">

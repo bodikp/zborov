@@ -2,11 +2,11 @@
 
 [Fixed brief](versions/2026.md) · [Development photos](../../../bardejov/evidence/README.md) · [Material examples](../finishes.md) · [Planting examples](../garden.md) · [Review](review.md) · [Open the plots](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build/property)
 
-## G33 · What belongs in the first release
+## What belongs in the first release
 
 Give an ordinary house a usable front garden, boundary, street edge and service building. Allow a change of material, upper floor or window layout without multiplying house IDs. Keep a house with individual evidence, an incompatible footprint or an exceptional roof separate. Limit this version to the 2026 state. Older years need separate observations.
 
-The [survey](../../../tools/template-survey.mjs) contains 368 development photographs from 62 villages in 121 village, author and date groups. The eleven images in six reserved villages already used for G31 remain outside design. The 12 views here link **20 district photographs from 15 villages** (ten Form and ten Detail) and three existing SNP photographs. Additional component precedents appear in the linked finish and planting registers. No Google Street View imagery or photo-derived textures were used for this set.
+The [survey](../../../tools/template-survey.mjs) contains 368 development photographs from 62 villages in 121 village, author and date groups. The eleven images in six reserved villages already used in the transfer review remain outside design. The 12 views here link **20 district photographs from 15 villages** (ten Form and ten Detail) and three existing SNP photographs. Additional component precedents appear in the linked finish and planting registers. No Google Street View imagery or photo-derived textures were used for this set.
 
 | Development tag | Photos | Villages | Form photos | Decision |
 | --- | ---: | ---: | ---: | --- |
@@ -23,7 +23,7 @@ The [survey](../../../tools/template-survey.mjs) contains 368 development photog
 
 Counts overlap and include incidental buildings. An author may return to the same place. No row measures housing prevalence. Do not turn these counts into sampling weights.
 
-## G34 · Follow the connections
+## Follow the connections
 
 At [the gate](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build/property), change to **Wheel tracks**, **Garden path** and **From above**. All four views use the same 8 × 13 m street gable. The entrance is on the side. Trace the turn at the foot of the steps, the smaller gate and the road edge. The garage has a separate pair of tracks through the broader gate. The fenced area and the verge share these coordinates.
 
@@ -35,7 +35,7 @@ For Zborov, use [SNP](https://zborov-lab.bodikp.chatgpt.site/discovery.html#snp)
 | G7-01-2 | In the court a low garage and a covered bay meet the house roof. Paving runs to the opening. | The side garage meets a blind end and a narrower court. The passage and roof joint need separate evidence. |
 | G7-01-3 | At the threshold the paving changes colour beneath a timber porch with a railing and flower boxes. | The side stair tests the route only. Neither its height nor the open canopy follows from this porch. |
 
-## G35 · Which parts travel
+## Which parts travel
 
 The following district records are **Support**. Open a view to find its individual photo links and credits. The [English](../../../research/streets/bardejov.md) and [Slovak](../../../research/sk/streets/bardejov.md) registers record dates and originals. Use the listed features as examples only. Property boundaries, colours, dimensions and hidden elevations remain inferred.
 

@@ -51,13 +51,15 @@ Use the narrowest supported scope, from a national recipe through district and t
 
 ## Where work appears
 
+Name every study for its subject, scope and applicable era. A street atlas belongs under Zborov in 2026. A close comparison of Duklianska 26–30 has a narrower extent. A regional house sample belongs under its district. A fictional street has its own design scope even when its references come from a real village. Keep project numbers out of titles, navigation, routes and instructions. Preserve stable source IDs in citations.
+
 Follow the [Lab and main site layout](references/site-layout.md) when exposing work. Keep the Lab workspace in the order **Assets, Scenes, Places, Map, Photos, Benchmarks**. Give a town one listing in Places, a version its subject’s state selector, and a comparison its study bar. On the main site keep the visit central, with place and era in navigation, stops along a route and optional context in the existing panel. Preserve deep links. Add content inside this structure without adding a global tab or a separate site per place.
 
 ## Resume or share work
 
 For repository changes, follow [shared releases](../publish-world/SKILL.md#shared-releases) from the start. Fetch and merge shared main, preserve others’ work and agree on IDs, frames, anchors and ownership at shared boundaries. The scene or world owner reviews the joins.
 
-Find the [place](../../../places/sk/README.md), [current study](../../../docs/worlds.md), latest review and changes since that revision. [Historical phase numbers](references/study-history.md) explain earlier work. Inspect the actual evidence and current result before editing. Keep a comparable baseline and an opposing view, second use or independent take. Name the first failure that matters to the goal.
+Find the [place](../../../places/sk/README.md), [current study](../../../docs/worlds.md), latest review and changes since that revision. [Worked examples](references/study-history.md) show how evidence and reviews connect. Inspect the actual evidence and current result before editing. Keep a comparable baseline and an opposing view, second use or independent take. Name the first failure that matters to the goal.
 
 Record decisions and review with the change, including what was kept, rejected, enabled or left unverified and what would reopen it. Update a shared skill when the method changes. For repository edits, commit only the task, push and verify the full Lab deployment. A discussion or read-only review needs no release.
 

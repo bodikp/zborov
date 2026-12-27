@@ -50,7 +50,7 @@ function el(parent,tag,text,attrs={}){
   parent.append(node);
   return node;
 }
-const groups=['Paths and verges','M1 · Walls and foundations','M2 · Timber','M3 · Roofs','M4 · Working ground','M5 · Assemblies','Farm equipment and buildings'];
+const groups=['Paths and verges','Walls and foundations','Timber','Roofs','Working ground','Assemblies','Farm equipment and buildings'];
 const main=document.querySelector('main');
 for(const [i,title] of groups.entries()){
   el(document.querySelector('nav'),'a',title,{href:'#group-'+i});

@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Tile structure or physical relief | [Catalogue](../../../../assets/materials/catalog.js), [generator](../../../../assets/materials/tile.js) and [map adapter](../../../../assets/materials/mesh.js) | Same tile on two shapes, including a joint or corner |
 | Finish response on architecture | [Profiles and bindings](../../../../assets/materials/architecture.js), [mineral coats](../../../../assets/materials/mineral.js) | An inherited finish and an explicit override, exposed and sheltered |
-| A residential component choice | [Finish options](../../../../assets/materials/residential.js) and [evidence](../../../../docs/templates/finishes.md) | A plot and a [fitted façade](../../../../docs/duklianska-2026.md#g36--residential-details-on-the-whole-street) |
+| A residential component choice | [Finish options](../../../../assets/materials/residential.js) and [evidence](../../../../docs/templates/finishes.md) | A plot and a [fitted façade](../../../../scenes/locations/zborov/duklianska/2026/README.md#residential-details-on-the-whole-street) |
 | Stone, leaded light or patina in Košice | [Civic library](../../../../assets/materials/civic.js) | Check the recipe’s own repeat and the binding on the cathedral or frontage |
 | Paint, splash, contact or repair at a named site | Dated placement, part or [landmark](../../reconstruct-landmark/SKILL.md#model-and-materials) | Adjacent face and another period without the mark |
 | Cloth, furniture, vegetation or a moving surface | [Household surfaces](../../../../assets/household/surfaces.js), [Life](../../../../docs/life-pilots.md), [vegetation](../../create-vegetation/references/vegetation-lod.md) | Inspect the native shader at a second pose or distance. Preserve deformation and cutouts. |
@@ -58,7 +58,7 @@ Resolve a choice on the component, for example `const {key,color}=residentialFin
 
 The 1.2 m metric maps supply surface relief to both renderers. New profiles reuse the existing tile fields. The brick uses the 240 × 75 mm pitch and its height channel to separate joints from faces. The interlocking roof uses the 240 × 300 mm pan profile with a rougher concrete response. The mosaic attenuates 3 mm flecks on coarser maps. The galvanized finish varies roughness across grains at about 20 mm spacing. Oxidation varies across several scales. These settings are illustrative. Use geometry for raised seams, individual laps, ground transitions and open grid pockets where visible.
 
-Run `node --test tests/residential-materials.test.js tests/materials.test.js tests/mineral.test.js`. The material tests exercise every choice through the production batch, including map sharing, linear data channels, repeat scale, seed variation, pigment separation and wet relief. At base revision `70082d6` with G35 changes, requesting every option at once used 6,488,064 source texture bytes at 128² and 35,389,440 at full resolution, excluding mipmaps. A scene requests only the profiles it uses.
+Run `node --test tests/residential-materials.test.js tests/materials.test.js tests/mineral.test.js`. The material tests exercise every choice through the production batch, including map sharing, linear data channels, repeat scale, seed variation, pigment separation and wet relief. At base revision `70082d6` with the residential plot changes, requesting every option at once used 6,488,064 source texture bytes at 128² and 35,389,440 at full resolution, excluding mipmaps. A scene requests only the profiles it uses.
 
 ## Street surfaces
 

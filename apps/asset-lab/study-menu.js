@@ -137,7 +137,7 @@ export function sections(c,data){
     photo(ref.name+' · '+ref.code,'Reference only · '+ref.credit+' · '+ref.license,()=>c.showPhoto(c.view),c.comparing);
     photo('All material studies','Surfaces, assemblies and sources','materials.html#'+id);
     evidence(ref.code+' · '+ref.credit,ref.caption+' '+ref.date+' · '+ref.license,ref.source);
-    evidence('Methods and sources','Materials · M1–M5',materialGuide);
+    evidence('Methods and sources','Materials and assemblies',materialGuide);
     if(c.study)for(const [key,r] of Object.entries(data.materials)){
       if(!r.file)evidence(r.name,r.caption,'materials.html#'+key);
     }
@@ -145,7 +145,7 @@ export function sections(c,data){
   }
   if(page==='materials'){
     model('Material sample','Surface controls','#materials/limewash/sample');
-    for(const key of ['bays','farm-1910','farm-1950'])model(data?.materials[key]?.name||key,'M5 · Assemblies','#scenes/'+key+'/orbit');
+    for(const key of ['bays','farm-1910','farm-1950'])model(data?.materials[key]?.name||key,'Assemblies','#scenes/'+key+'/orbit');
     for(const [key,r] of Object.entries(data?.materials||{})){
       if(r.file)photo(r.name+' · '+r.code,r.credit+' · '+r.license,materialLink(key,r));
     }
@@ -175,8 +175,8 @@ export function sections(c,data){
   if(houseNumber)for(const v of streetViews.filter(v=>String(v.house)===houseNumber))
     photo(station(v),'Duklianska '+v.house+' · Estimated street camera',streetLink(v.id));
   if(id==='duklianska'){
-    if(!production)model('Duklianska · G36','Village · 30 buildings','production.html?sv='+(c.station||27)+'#duklianska');
-    test('G13 / G36 · Compare','Whole street · Walk both sides','production.html?test=1#duklianska');
+    if(!production)model(t('Duklianska · Whole street','Duklianska · Celá ulica'),'Village · 30 buildings','production.html?sv='+(c.station||27)+'#duklianska');
+    test(t('Compare street editions','Porovnať verzie ulice'),'Whole street · Walk both sides','production.html?test=1#duklianska');
     if(page!=='g8')model('Duklianska 26–30','Street cameras · Full detail & clusters',streetLink(28,'full'));
     if(!local)model(t('Sidewalk study','Štúdia chodníka'),t('Local model · Unregistered','Miestny model · Bez registrácie'),'#scenes/duklianska/orbit');
     for(const v of streetViews)photo(station(v)+' · Duklianska '+v.house,t('Estimated camera · Street View','Odhad polohy · Street View'),
@@ -192,13 +192,13 @@ export function sections(c,data){
         if(!button.disabled)render(label,['cluster','full'].includes(key)?'Live 3D':t('Fixed camera','Pevná kamera'),()=>button.click(),c.mode===key);
       }
       if(!$('walk').disabled)model($('walk').textContent,t('Along the sidewalk','Po chodníku'),click('walk'));
-      model(t('Street Atlas','Atlas ulíc'),'2026','g7.html#map');
+      model(t('Street Atlas','Atlas ulíc'),'2026','street-atlas.html#map');
       evidence(t('Street study','Štúdia ulice'),'Duklianska · 26–30',streetGuide);
     }
-    test(t('Benchmark walk','Test prechádzky'),'Duklianska · 26–30',page==='g8'?focus('test'):'g8.html');
+    test(t('Benchmark walk','Test prechádzky'),'Duklianska · 26–30',page==='g8'?focus('test'):'duklianska.html');
   }
   if(id==='snp')model(local?'SNP · Fictional walk':'SNP · Grass verges',local?'20 plots · Furnished houses':'Local street study',
-    local?'g7.html#walk/0':'#scenes/snp/orbit');
+    local?'street-atlas.html#walk/0':'#scenes/snp/orbit');
   if(page==='g7'&&id==='snp'){
     model('Street Atlas','2026',()=>c.jump('map'));
     model(t('Room studies','Izby'),'12 · Photo Lab','rooms.html');
@@ -209,16 +209,16 @@ export function sections(c,data){
   const entry=c.atlas||data?.atlas.entries.find(e=>feature?.type==='Building'&&e.id===feature.id);
   if(entry){
     const name=streetName(entry);
-    const go=mode=>c.jump?()=>c.jump(mode):'g7.html#'+mode+'/'+entry.id;
+    const go=mode=>c.jump?()=>c.jump(mode):'street-atlas.html#'+mode+'/'+entry.id;
     model(t('Street Atlas','Atlas ulíc')+' · 3D',name,go('model'),c.mode==='model');
     model(t('Street Atlas','Atlas ulíc')+' · '+t('Map','Mapa'),entry.id,go('map'),c.mode==='map');
     if(world&&entry.fit)photo(name,entry.reference?'Street Atlas · Address identified':'Street Atlas · Regional analogy',go('map'));
     if(page==='g7'){
       model('SNP',t('Fictional walk','Modelová prechádzka'),()=>c.jump('walk'));
-      model('Duklianska 26–30',t('Street cameras','Uličné zábery'),'g8.html');
+      model('Duklianska 26–30',t('Street cameras','Uličné zábery'),'duklianska.html');
       render(entry.fit?t('Façade study','Štúdia fasády'):t('Survey','Základ'),'Live 3D',go('model'),c.mode==='model');
       if(c.url)photo(name,entry.reference?'Address identified · Approximate':'Regional analogy · Unregistered',c.url);
-      evidence(name,c.note,repo+'docs/g7-photos.md');
+      evidence(name,c.note,repo+'scenes/locations/zborov/street-atlas/2026/sources.md');
       evidence('Map · '+entry.id,'Survey · 2026','world/#plan/building-'+entry.id);
     }
     if(data?.atlas.plates.some(p=>p.id===entry.id)){

@@ -157,12 +157,24 @@ function mount(v){
 
 const regional=[2026,1955].map(year=>({id:'regional-'+year,title:'Regional houses',label:'Regional houses',year,kind:'regional'}));
 const monuments=wayside.map(p=>({...p,label:p.name,title:p.sk,kind:'wayside'}));
-const scenes=[...landmarks,...studies,residential,...regional,...monuments,{id:'duklianska',title:'Duklianska',label:'Duklianska · G36',year:2026}];
+const editionName=id=>id==='g36'?'Houses':'Street';
+const scenes=[...landmarks,...studies,residential,...regional,...monuments,{id:'duklianska',title:'Duklianska',label:'Duklianska · Whole street',year:2026}];
 const cameras={duklianska:3,manor:0,sophia:1,footbridge:2,village:3,'village-1955':3,
   bridge:4,margaret:5,chapel:6,valley:7,homestead:3};
 const place=$('place'),panel=$('panel'),message=$('notice');
 const press=(button,on)=>button.setAttribute('aria-pressed',String(on));
-for(const p of scenes)place.add(new Option(p.label+' · '+p.year,p.id));
+const sceneGroups=new Map();
+for(const p of scenes){
+  const area=p.kind==='demo'?'Fictional studies':p.kind==='property'?'Bardejov district':'Zborov';
+  const label=area+' · '+p.year;
+  if(!sceneGroups.has(label)){
+    const group=document.createElement('optgroup');
+    group.label=label;
+    sceneGroups.set(label,group);
+    place.append(group);
+  }
+  sceneGroups.get(label).append(new Option(p.label+' · '+p.year,p.id));
+}
 let engine,current,timer,running=false;
 function notice(text,keep=false){
   clearTimeout(timer);
@@ -205,8 +217,8 @@ function route(){
   $('walk').disabled=property;
   $('geometry').hidden=id==='duklianska'||property;
   stopStreet();
-  $('context').textContent=kind==='demo'?'Fictional furnished yard · Integration study':title+' · '+year;
-  if(property)$('context').textContent='Illustrative property · 2026 · Fly to inspect';
+  $('context').textContent=kind==='demo'?'Fictional furnished yard · 2026':(title==='Zborov'?'':'Zborov · ')+title+' · '+year;
+  if(property)$('context').textContent='Bardejov district · Illustrative plot · 2026';
   const sceneId=kind==='wayside'?'village':current.source?'village-1955':kind==='regional'?(year===1955?'village-1955':'village'):id;
   $('familyLink').hidden=!property&&kind!=='regional'&&kind!=='wayside';
   $('familyLink').textContent=kind==='wayside'?'Reference study':'House study';
@@ -233,9 +245,9 @@ function route(){
     const h=list.find(r=>r.id===requested)??list.find(r=>r.template===(year===1955?'podhradie':'veranda')&&reviewCamera(r,estates[year]))??list.find(r=>reviewCamera(r,estates[year]))??list[0];
     const {eye,target,fov}=reviewCamera(h,estates[year])??h.camera;
     engine.direct(eye,target,fov);
-    $('context').textContent=[h.street,h.id,familyById.get(h.template).name,'Inferred · '+year,
+    $('context').textContent=['Zborov',h.street,h.id,familyById.get(h.template).name,'Inferred · '+year,
       h.origin.tone.startsWith('roof25/')?'Sampled roof colour':'Estimated roof colour'].filter(Boolean).join(' · ');
-    $('familyLink').href='houses.html#'+h.template;
+    $('familyLink').href='houses.html#'+h.template.replace(/^g24-/,'frontage-');
   }
   else if(id==='square'){
     const [x,z]=at(current.u,current.v),y=H(x,z);
@@ -255,7 +267,7 @@ let side=-1,trial=0,testing=false,endComparison;
 function stopStreet(){
   trial++;testing=false;$('measure').textContent='Benchmark walk';
   endComparison?.();endComparison=null;
-  $('compareWalk').textContent='Compare G13 & G36';
+  $('compareWalk').textContent='Compare editions';
 }
 async function startStreet(E){
   const views=await getViews();
@@ -348,7 +360,7 @@ async function startStreet(E){
     try{
       const rows=await compareWalk(E,status,()=>key!==trial);
       if(!rows||key!==trial)return;
-      const result=rows.map(r=>r.edition.toUpperCase()+' · '+r.median.toFixed(1)+' ms median · '+r.p95.toFixed(1)+
+      const result=rows.map(r=>editionName(r.edition)+' · '+r.median.toFixed(1)+' ms median · '+r.p95.toFixed(1)+
         ' ms p95 · '+r.calls+' peak draws · '+(r.triangles/1e6).toFixed(2)+' M peak triangles');
       status(rows[0].frames+' views each · '+E.R.domElement.width+' × '+E.R.domElement.height+' · '+result.join(' · '));
       report.dataset.results=JSON.stringify(rows);
@@ -398,7 +410,7 @@ window.addEventListener('lightframe',()=>{
   const {calls,triangles}=engine.R.info.render;
   const bytes=s.allocated+s.reserved+s.textures+(s.detail?.detailBytes||0);
   $('streetStats').textContent=[
-    s.edition.toUpperCase()+' · '+s.houses+' buildings',
+    editionName(s.edition)+' · '+s.houses+' buildings',
     s.detail?s.detail.windows+' windows · '+s.detail.gates+' gates · '+(options.planting?s.detail.shrubs:0)+' shrubs':'',
     s.triangles.toLocaleString()+' / '+s.total.toLocaleString()+' panel triangles',
     s.trees+' 3D trees · '+s.leaves.toLocaleString()+' leaves',

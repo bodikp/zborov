@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {referenceRows,searchRows,rooms,streetLink} from '../apps/asset-lab/studies.js';
+import {scopedStudies,studyRow,itemScope,scopeTitle,zborov,district,examples,streetTypes} from '../apps/asset-lab/study-scopes.js';
 import {registerLandmarks} from '../tools/landmark-register.mjs';
 import {cameraLink,readCamera} from '../assets/scenes/lab-camera.js';
 import {photos} from '../apps/asset-lab/photos.js';
@@ -26,6 +27,25 @@ const rows=referenceRows({
 },registry);
 const search=(query,filter='',id='landmarks')=>searchRows(rows,{id},query,filter);
 
+test('scope and era separate surveyed streets, regional examples and fictional scenes',()=>{
+  const all=[...scopedStudies.map(studyRow),...rows];
+  const inScope=(scope,period='',query='')=>searchRows(all,{id:'scenes'},query,period,scope.id);
+  const local=inScope(zborov,'2026');
+  assert.deepEqual(local.map(r=>r.href),['street-atlas.html#map','production.html#duklianska','duklianska.html']);
+  assert(local.every(r=>scopeTitle(r)==='Zborov · 2026'));
+  assert.equal(inScope(district,'2026').length,2);
+  assert.equal(inScope(district,'','Duklianska').length,0);
+  assert.equal(inScope(zborov,'','SV-026')[0].href,streetLink(26));
+  const surveyed=inScope(zborov,'','SNP');
+  assert(surveyed.length && surveyed.every(r=>r.href.startsWith('street-atlas.html#map/')));
+  assert.equal(inScope(examples,'','SNP')[0].href,'street-atlas.html#walk/0');
+  assert.equal(inScope(examples,'1950')[0].href,'life.html#1950');
+  assert.equal(inScope(examples,'2026')[0].href,'life.html#2026');
+  assert.equal(itemScope('scenes',{street:true}),streetTypes);
+  assert.equal(itemScope('landmarks',{}),zborov);
+  assert.equal(itemScope('materials',{}),undefined);
+});
+
 test('every landmark record is discoverable by id and carries its actual registration status',()=>{
   for(const record of records){
     const row=search(record.id)[0];
@@ -42,14 +62,14 @@ test('every landmark record is discoverable by id and carries its actual registr
 });
 test('address, map and experiment searches preserve the requested feature and camera',()=>{
   const found=search('sarisska 29');
-  assert.deepEqual(found.map(r=>r.href),['g7.html#map/51103544','world/#plan/building-51103544']);
-  assert.equal(found[0].comparison,'g7.html#plates/51103544');
+  assert.deepEqual(found.map(r=>r.href),['street-atlas.html#map/51103544','world/#plan/building-51103544']);
+  assert.equal(found[0].comparison,'street-atlas.html#plates/51103544');
   assert.equal(search('road-458-2')[0].href,'world/#plan/road-458-2');
   assert.equal(search('Duklianska 26')[0].href,streetLink(23));
   assert.ok(!search('Duklianska 26').some(r=>r.href===streetLink(26)||r.category==='map'));
   assert.equal(search('SV-026')[0].href,streetLink(26));
-  assert.equal(search('G7').filter(r=>r.group==='Street Atlas').length,atlas.entries.length);
-  assert.equal(search('SNP benchmark')[0].href,'g7.html#walk/0');
+  assert.equal(search('Zborov Street Atlas').filter(r=>r.group==='Street Atlas').length,atlas.entries.length);
+  assert.equal(search('SNP benchmark')[0].href,'street-atlas.html#walk/0');
   assert.equal(search('Orchard detail')[0].test,'lod');
 });
 test('the catalogue resolves the published plate, room and reference without guessing a variant',()=>{

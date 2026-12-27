@@ -18,7 +18,7 @@ for the immersive site on a local machine. Check `revision.json` in each root.
 - apps/asset-lab owns catalogue and experiment UI. The Lab copies browser modules
   next to its HTML. Its renderer modules are copied from packages/renderer only.
   The full build generates study-index.json from the public registers, map and
-  packaged renders. studies.js reads the deployed G7 manifest separately so a
+  packaged renders. studies.js reads the deployed street atlas manifest separately so a
   release with restored pairs has the right comparison links. Page controllers
   supply study actions to study.js. Only Geometry and Production share a free
   camera through assets/scenes/lab-camera.js. Local models and registered
@@ -87,7 +87,7 @@ Use Node 24, Python 3 and `npm ci` at the repository root. A local world check c
 | Do the stops still lie on both paths? | `node --test tests/world.test.js` | Checks station positions, the survey map and links. |
 | Can the player traverse the geometry? | `npm run check:world` | Includes both directions of the [village routes](../../../../packages/world/checks/village-walk.mjs), spans, sidewalks, room paths and the 2026 road audit. This uses the player and collision model without a browser. |
 | Do both entry points still agree? | `npm run build` then `npm run check:visit` | Requires Python Playwright and Chromium. [Visit replay](#regression-checks) checks scene construction across periods, then two short 2026 motions in Chromium. |
-| Did the street edition break a connection? | `npm run check:street` after the Lab build | CPU check of routes and fitted parts. Use [G36](../../../../docs/duklianska-2026.md) to inspect the rendered result. |
+| Did the street edition break a connection? | `npm run check:street` after the Lab build | CPU check of routes and fitted parts. Use [Duklianska](../../../../scenes/locations/zborov/duklianska/2026/README.md) to inspect the rendered result. |
 | Does the Košice composition still hold? | `node --test tests/kosice-square.test.js tests/kosice-cameras.test.js` | Checks camera sightlines, coverage and nave clearance. A clear ray cannot prove a person can get through a door. |
 
 ### What the review caught

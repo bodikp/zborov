@@ -1,6 +1,6 @@
-# G7 · Zborov, okres Bardejov
+# Property photographs · Zborov, okres Bardejov
 
-[Street register](../research/streets/README.md) · [Register ulíc](../research/sk/streets/README.md) · [Lab studies](street-materials.md)
+[Street register](../../../../../research/streets/README.md) · [Register ulíc](../../../../../research/sk/streets/README.md) · [Lab studies](../../../../../docs/street-materials.md)
 
 ## Photographic references · Fotografické podklady
 

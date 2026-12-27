@@ -1,0 +1,17 @@
+# Zborov · okres Bardejov / Bardejov district
+
+[Slovakia](../../README.md) · [Lab studies](https://zborov-lab.bodikp.chatgpt.site/places.html#zborov) · [Period evidence](../../../../evidence/README.md) · [Survey frame](../../../../packages/world/SOURCES.md)
+
+Zborov has municipality code `SK0411519961` in the [2021 census comparison](../../../../bardejov/evidence/coverage.csv). Historical sources include the spelling Zboró. The village, the castle and the neighbouring district sample have different geographic and temporal coverage.
+
+## Street studies · 2026
+
+| Study | Coverage and limits | In the Lab |
+| --- | --- | --- |
+| [Street atlas](../../../../scenes/locations/zborov/street-atlas/2026/README.md) | 60 selected addresses and features. The [listing photographs](../../../../scenes/locations/zborov/street-atlas/2026/sources.md) include examples without a verified parcel. | [Survey map](https://zborov-lab.bodikp.chatgpt.site/street-atlas.html#map) |
+| [Duklianska](../../../../scenes/locations/zborov/duklianska/2026/README.md) | Whole street, 30 buildings. The optional residential edition includes 29 residential buildings. | [Walk in both directions](https://zborov-lab.bodikp.chatgpt.site/production.html#duklianska) |
+| [Duklianska 26–30](../../../../scenes/locations/zborov/duklianska-26-30/2026/README.md) | Seven camera positions. The close study has its own terrain, light and planting. | [Compare camera 28](https://zborov-lab.bodikp.chatgpt.site/duklianska.html#view=28&mode=split) |
+
+## Other evidence and studies
+
+[Landmark states](../../../../docs/landmarks/README.md#zborov) include a 1910 estate study. [Current visits](../../../../docs/worlds.md) distinguish working routes from untested connections. Individual [street types](../../../../docs/street-materials.md) reproduce features in local coordinates. The [fictional SNP walk](https://zborov-lab.bodikp.chatgpt.site/street-atlas.html#walk/0) uses a representative cross section. Its twenty households have no mapped parcel assignment.

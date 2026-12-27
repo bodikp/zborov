@@ -77,7 +77,7 @@ function earlierNotes(add,lots,sv){
 }
 
 function publishedStudies(add,lots,sv){
-  const g7=read('docs/g7-photos.md').split('\n');
+  const g7=read('scenes/locations/zborov/street-atlas/2026/sources.md').split('\n');
   const text=g7.filter(s=>/^[1-5]\. \*\*/.test(s)).slice(0,5);
   g7.filter(s=>s.startsWith('| G7-')).forEach((row,i)=>{
     const [,id,label,sources]=row.split('|').map(s=>s.trim());
@@ -85,7 +85,7 @@ function publishedStudies(add,lots,sv){
     const lot=id==='G7-02'?'51103544':'';
     if(lot)lots.find(l=>l.id===lot).notes.push(id);
     add(id,'Listing study',label,listings[i],text[i].slice(3).replaceAll('**',''),{
-      links:links(sources),lot,date:'Capture unknown',credit:'G7 photo notes · publisher links may expire'});
+      links:links(sources),lot,date:'Capture unknown',credit:'Zborov listing notes · publisher links may expire'});
   });
   const refs=links(read('docs/street-materials.md')).filter(v=>v.url.startsWith('https://www.google.com/maps/'));
   check(refs.length===roads.length,'Street material sources changed');

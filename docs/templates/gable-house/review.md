@@ -10,7 +10,7 @@
 
 Use the image to inspect the Cycles output. Select **Explore in 3D**, orbit around the joint, then **Reset camera** to return to the comparison. In Houses, select a starting house to load one of the five combinations. Try a different wall finish with the same dimensions. The controls change the study only. The row combines observations from several places. There is no map fit.
 
-## G30 · Final visual review
+## Final visual review
 
 The independent reviewer used [Template Judge v1](../../../.agents/skills/create-building-template/references/judge-v1.md) and the [fixed parity brief](versions/2026.md#parity-brief). The first review started without previous exposure to the asset or photos. The reviewer saw all nine Cycles studies, then all nine WebGL views, all ten district precedents and eight reserved frames, then the former default and draft images. The same reviewer returned for each correction. They saw three further reserved frames after the third build. The last check revisited all 18 outputs, comparing the previous return, eave, pair and lights views last. Each later assessment revisits the same reviewer’s earlier findings. No fitted comparison, image score or unobserved elevation earned credit.
 
@@ -43,7 +43,7 @@ The working base was `e2bcaa8`, integrated with `028de2e`. The complete final su
 
 The family views used Blender 4.3 Cycles, 840 × 630, nine samples, seed 128, denoising and the shared daylight setup. The live fixture used Three.js r188, WebGL 2 with software rendering and the same initial and reset poses at 840 × 630. The detached scene had 18 MiB and the row had 21 MiB of unique texture source buffers. These figures exclude mipmaps, shadow targets and other GPU allocations. They do not establish a tablet frame rate.
 
-## G31 · What transferred
+## What transferred
 
 See the [machine-readable cases](../../../bardejov/evidence/transfer.json), [first photographs](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=bardejov&set=Reserved+villages+%C2%B7+first+test) and [follow-up](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=bardejov&set=Reserved+villages+%C2%B7+follow-up). Each row covers a visible observation. The builder exercised the default, both parameter changes and the four partial constructions. It did not generate speculative houses for Family or Unknown. A successful construction says nothing about the remaining fields.
 
@@ -63,7 +63,7 @@ See the [machine-readable cases](../../../bardejov/evidence/transfer.json), [fir
 
 **Transfer is Partial for visible components and Unverified for whole houses.** The first eight observations were withheld from design, with possible pilot thumbnail exposure. The last three followed the third build. The [screening notes](../../../bardejov/evidence/README.md) document sampling, shared authors and limits. All cases have now been seen. The display correction received a repeat check on these examples. There was no new blind final round.
 
-## G32 · Next tests before adoption
+## Next tests before adoption
 
 1. Compare differently maintained houses in the same light. Inspect transverse joints, repaired sheets and local wall ageing from ridge, return and row.
 2. Use independent exposures of a window return to check reflection, dark recesses and curtain repetition from pair, lights and front.

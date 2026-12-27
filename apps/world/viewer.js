@@ -107,7 +107,7 @@ async function start(){
     if(q){
       for(const c of cameras)if(matches(c.id+' '+c.kind,q))
         row('Photo Lab',c.id+' · '+subjects[c.site].name,c.kind,c.id,()=>choose(landmarks[lookup(c.site)],'plan',c.id));
-      for(const [id,f] of features)if(matches([f.address,f.type,f.id,coverage.has(f.id)?'G7 Street Atlas':''].join(' '),q))
+      for(const [id,f] of features)if(matches([f.address,f.type,f.id,coverage.has(f.id)?'Zborov Street Atlas':''].join(' '),q))
         row('Survey',address(f),f.address?f.type+' · '+f.id:agreement[f.record.v[0]],id,()=>chooseFeature(f,true));
     }
     if(!list.children.length)list.textContent='No matching locations or features.';
@@ -166,12 +166,12 @@ async function start(){
     }else if(subject){
       link.textContent='Isolated asset';link.href='../#landmarks/'+id+'/orbit';
     }else if(selected?.type==='Building' && coverage.has(selected.id)){
-      link.textContent='Street Atlas';link.href='../g7.html#map/'+selected.id;
+      link.textContent='Street Atlas';link.href='../street-atlas.html#map/'+selected.id;
     }else if(selected?.type==='Building' && /^Duklianska (2[6-9]|30)$/.test(selected.address)){
       const house=Number(selected.address.split(' ')[1]);
-      link.textContent='Street cameras';link.href='../g8.html#view='+(house===26?23:house)+'&mode=cluster';
+      link.textContent='Street cameras';link.href='../duklianska.html#view='+(house===26?23:house)+'&mode=cluster';
     }else if(!selected&&year===2026&&preset.kind==='village'){
-      link.textContent='Street Atlas';link.href='../g7.html#map';
+      link.textContent='Street Atlas';link.href='../street-atlas.html#map';
     }else link.hidden=true;
     select.hidden=el('photos').hidden=!station;
     if(station){

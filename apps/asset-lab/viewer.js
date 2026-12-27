@@ -2,6 +2,7 @@ import {eyeHeight} from './renderer/navigation.js';
 import './study.js';
 import {sources} from './assets/household/evidence.js';
 import {library, monuments, benchmarkPicker, showStats} from './catalogue.js';
+import {itemScope,scopeTitle} from './study-scopes.js';
 import {photoLink, rememberVisit} from './locations.js';
 import comparisons from './material-photos.js';
 import { farmStudies, farmViews, bays, bayView } from './assets/scenes/farm-plots.js';
@@ -325,7 +326,8 @@ function updateUI(switching) {
   $('reference').hidden = $('photoToggle').hidden = !hasPhoto();
   $('overview').hidden = !env;
   $('settingTitle').textContent = landmark ? 'Landmark' : isMaterial() ? 'Material' : isCraft() ? 'Study' : env ? 'Environment' : tree ? 'Specimen' : 'Vegetation';
-  $('eyebrow').textContent =
+  const scope=itemScope(section.id,entry);
+  $('eyebrow').textContent = scope ? scopeTitle({scope,year:entry.year}) :
     section.type +
     '   /   ' +
     String(section.entries.indexOf(entry) + 1).padStart(2, '0') +
@@ -1062,7 +1064,7 @@ async function download() {
   }
 }
 
-$('catalogFilter').onchange = $('search').oninput = () => {renderList(); $('list').scrollTop = 0};
+$('scopeFilter').onchange = $('catalogFilter').onchange = $('search').oninput = () => {renderList(); $('list').scrollTop = 0};
 $('scenes').onclick = () => {
   if (!isWorld()) select('scenes', lastScene, supportsCanopy(lastScene) ? 'walk' : 'orbit');
   if (narrow.matches) $('browse').click();
@@ -1381,7 +1383,7 @@ const suite = benchmark({
 $('compareWalk').onclick = () => suite.ready('canopy');
 const pickBenchmark = benchmarkPicker(suite.ready, updateLink);
 rememberVisit(() => ({
-  hash:location.hash, query:$('search').value, filter:$('catalogFilter').value,
+  hash:location.hash, query:$('search').value, filter:$('catalogFilter').value, scope:$('scopeFilter').value,
   scroll:$('list').scrollTop, collapsed,
   eye:camera.position.toArray(), target:orbit.target.toArray(), rotation:camera.quaternion.toArray(), fov:camera.fov,
 }));
@@ -1427,6 +1429,7 @@ async function route() {
     syncPanels();
     $('search').value=saved.query;
     $('catalogFilter').value=saved.filter;
+    $('scopeFilter').value=saved.scope||'';
     renderList();
     $('list').scrollTop=saved.scroll;
     dirty=false;

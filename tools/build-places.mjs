@@ -3,6 +3,7 @@
 import {existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {scopedStudies, zborov, district, examples} from '../apps/asset-lab/study-scopes.js';
 import {districtPhotos} from '../bardejov/inventory.mjs';
 import {kosicePhotos} from '../kosice/inventory.mjs';
 import {readCollections} from '../research/collections.mjs';
@@ -12,6 +13,9 @@ import {validateImages} from './image-records.mjs';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const escape = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const labels = {map:'Map / Mapa', scene:'Scene / Scéna', compare:'Compare / Porovnať'};
+const validText = value => typeof value === 'string' && !!value.trim();
+const bilingual = name => [name?.en, name?.sk].every(validText);
+const labLink = url => validText(url) && /^(?:[\w-]+\/)*(?:[\w-]+\.html|[\w-]+\/)(?:[?#][^\s]*)?$/.test(url);
 
 function photo(id, key, sources, existing) {
   // Reuse an already public reference without importing another town's review or placement.
@@ -45,25 +49,44 @@ export function placeInventories(zborov, base = root) {
   for (const key of readdirSync(folder).sort()) {
     const listing = join(folder, key, 'lab.json');
     if (!existsSync(listing)) continue;
-    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(key) || places.some(p => p.key === key))
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(key) || key === 'examples' || key === 'bardejov-district' || places.some(p => p.key === key))
       throw Error('Invalid or duplicate place ' + key);
-    const {name, photos = [], links = {}} = JSON.parse(readFileSync(listing, 'utf8'));
-    if (![name?.en,name?.sk].every(s => typeof s === 'string' && s.trim()) ||
-        !Array.isArray(photos) || (!photos.length && !Object.keys(links).length))
+    const {name, photos = [], links = {}, era, studies = []} = JSON.parse(readFileSync(listing, 'utf8'));
+    if (!bilingual(name) || !Array.isArray(studies) || !Array.isArray(photos) ||
+        (!studies.length && !photos.length && !Object.keys(links).length))
       throw Error(key + ' needs both names and at least one public study or photo');
     for (const [action, url] of Object.entries(links)) {
-      if (!Object.hasOwn(labels, action) || typeof url !== 'string' ||
-          !/^(?:[\w-]+\/)*(?:[\w-]+\.html|[\w-]+\/)(?:[?#][^\s]*)?$/.test(url))
+      if (!Object.hasOwn(labels, action) || !labLink(url))
         throw Error(key + ' invalid Lab action ' + action);
     }
+    if (era != null && !validText(era)) throw Error(key + ' invalid era');
+    if (studies.length && (links.scene || era)) throw Error(key + ' set the era and URL per study');
+    const scenes = studies.map(({title, era, href}) => {
+      if (!bilingual(title) || !validText(era) || !labLink(href)) throw Error(key + ' invalid study');
+      return {title:title.en, sk:title.sk, year:era, href};
+    });
     const images = photos.map(id => photo(id, key, sources, existing));
     // A subset may refer to another collection. Validate the projected rows independently.
     validateImages(images);
     const rows = images.map(image => ({...image, collection:key, review:{use:'Pending', periods:[]}}));
     places.push({key, name:name.en === name.sk ? name.en : name.en + ' / ' + name.sk,
-      kind:'local', links, file:rows.length ? 'places/' + key + '.json' : null, data:{rows}});
+      kind:'local', links, era, studies:scenes, file:rows.length ? 'places/' + key + '.json' : null, data:{rows}});
   }
   return places;
+}
+
+export function localStudies(places) {
+  return places.filter(p => p.kind === 'local').flatMap(p => {
+    const scope = {id:'sk.' + p.key, name:p.name};
+    const scenes = p.links.scene ? [{title:'Local study', sk:'Miestna štúdia', year:p.era, href:p.links.scene}] : p.studies;
+    return scenes.map(s => ({...s, scope, group:'Local studies', detail:s.sk}));
+  });
+}
+
+function studyLinks(studies) {
+  return studies.map(({href, title, sk, year}) =>
+    `<li><a class="scopeStudy" href="${escape(href)}"><span>${escape(title)} <small lang="sk">/ ${escape(sk)}</small></span>${year ? '<time>' + escape(String(year)) + '</time>' : ''}</a></li>`
+  ).join('\n          ');
 }
 
 export function placePages(places, source = join(root, 'apps/asset-lab')) {
@@ -74,22 +97,29 @@ export function placePages(places, source = join(root, 'apps/asset-lab')) {
   const cards = places.filter(p => p.kind === 'local').map(p => {
     const links = Object.entries(p.links).map(([action,url]) => `<a href="${escape(url)}">${labels[action]}</a>`);
     if (p.file) links.unshift(`<a href="${href(p)}">Photos / Fotografie (${p.data.rows.length})</a>`);
-    return `<section id="${p.key}"><h2>${escape(p.name)}</h2><div class="actions">${links.join('')}</div></section>`;
+    const period = p.era ? `<div class="eyebrow">${escape(p.era)}</div>` : '';
+    const actions = links.length ? `<div class="actions">${links.join('')}</div>` : '';
+    const studies = p.studies.length ? `<ul>${studyLinks(p.studies)}</ul>` : '';
+    return `<section id="${p.key}">${period}<h2>${escape(p.name)}</h2>${actions}${studies}</section>`;
   }).join('\n      ');
   const page = (name, marker, content) => {
     const template = readFileSync(join(source, name), 'utf8');
     if (!template.includes(marker)) throw Error('Missing place list in ' + name);
     return template.replace(marker, () => content);
   };
+  const builtIn = scope => studyLinks(scopedStudies.filter(s => s.scope === scope));
   return {
     'photos.html': page('photos.html', '<!-- photo inventories -->', selector),
     'places.html': page('places.html', '<!-- local studies -->', cards)
+      .replace('<!-- studies:zborov -->', builtIn(zborov))
+      .replace('<!-- studies:district -->', builtIn(district))
+      .replace('<!-- studies:examples -->', builtIn(examples))
   };
 }
 
 export function buildPlaces(places, dist = 'dist') {
   for (const place of places) {
-    for (const link of Object.values(place.links ?? {})) {
+    for (const link of [...Object.values(place.links ?? {}), ...(place.studies ?? []).map(s => s.href)]) {
       const path = link.split(/[?#]/)[0];
       if (!existsSync(join(dist, path.endsWith('/') ? path + 'index.html' : path)))
         throw Error(place.key + ' missing Lab page ' + path);

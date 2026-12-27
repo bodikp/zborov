@@ -1,6 +1,6 @@
 # Domy a ulice
 
-## Záznamy z prieskumu G24 a G25
+## Zborov · Pramene k domom a pozemkom
 
 | ID | Typ | Dátum | Zdroj | Pozorovanie |
 | --- | --- | --- | --- | --- |

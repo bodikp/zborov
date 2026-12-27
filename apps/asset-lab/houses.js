@@ -105,7 +105,7 @@ function applyPlot(){
 }
 $('plot').onchange=applyPlot;
 function select(){
-  model=familyById.get(location.hash.slice(1))??families[0];
+  model=familyById.get(location.hash.slice(1).replace(/^frontage-/,'g24-'))??families[0];
   const {id,name,year,width,depth,parts:p}=model;
   $('family').value=id;
   $('title').textContent=name;
@@ -223,9 +223,10 @@ async function start(){
   for(const id of ['front','side','threequarter'])$(id).onclick=()=>resetView(id);
   for(const id of ['width','depth','roof','windows','plant'])$(id).oninput=()=>draw();
   for(const id of ['width','depth'])$(id).onchange=()=>resetView(view);
-  $('family').onchange=()=>location.hash=$('family').value;
+  const openFamily=id=>location.hash=id.replace(/^g24-/,'frontage-');
+  $('family').onchange=()=>openFamily($('family').value);
   for(const [key,step] of [['prev',-1],['next',1]])$(key).onclick=()=>{
-    location.hash=$('family').options[($('family').selectedIndex+step+families.length)%families.length].value;
+    openFamily($('family').options[($('family').selectedIndex+step+families.length)%families.length].value);
   };
   $('reset').onclick=select;
   window.addEventListener('hashchange',select);select();

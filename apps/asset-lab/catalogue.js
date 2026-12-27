@@ -1,3 +1,4 @@
+import {zborov, kosice, examples, itemScope, scopedStudies, studyRow, scopeTitle} from './study-scopes.js';
 import {studies as life} from './assets/life/studies.js';
 import {referenceRows,searchRows,studyIndex,tests} from './studies.js';
 import {landmarks} from './assets/scenes/landmarks.js';
@@ -14,17 +15,15 @@ export const monuments = {
 const village='Village', streets='Streets', farms='Construction & farmsteads';
 const sceneGroup = item => item.study ? farms : item.street ? streets : 'Landscapes';
 const links = [
-  ['scenes','Košice · Cathedral square','200 m · Live 3D & Cycles','square.html#square','street',streets,'Dóm svätej Alžbety Staré Mesto Hlavná',2026],
+  ['scenes','Cathedral square','200 m · Live 3D & Cycles','square.html#square','street',streets,'Dóm svätej Alžbety Staré Mesto Hlavná',2026],
   ['landmarks','St Elisabeth Cathedral','Košice · Exterior and nave','square.html#south','yard','Landmarks','Dóm svätej Alžbety tower organ',2026],
   ['houses','Hlavná · Košice','Street fronts · Four templates','square.html#market','street',streets,'townhouse shops balcony palace',2026],
   ['materials','Street and cathedral','Košice · Four shared finishes','square.html#finishes','yard','Materials','glazed tile limestone granite patina',2026],
-  ["scenes","Café terrace","2026 · Conversation and walking","life.html#2026","yard",village,"Life people kaviareň",2026],
-  ["scenes","Harvest yard","1950 · Raking hay and feeding hens","life.html#1950","yard",village,"Life farm animals gazdovstvo",1950],
-  ['materials','Photo Lab · Materials','References · M1–M5','materials.html','photo','References'],
+  ['materials','Photo Lab · Materials','Surfaces and assemblies','materials.html','photo','References'],
   ['houses','Village survey','Classes and examples','discovery.html','yard',farms,'Street View discovery evidence inventory'],
-  ['houses','Regional houses','1955 and 2026 · Design evidence','houses.html','yard',farms,'G14 G15 G16 G17 templates shrubs Street View'],
-  ['scenes','Regional houses','Village placements · 2026','production.html#regional-2026','yard',village,'G17 catalogue',2026],
-  ['scenes','Regional farmsteads','Village placements · 1955','production.html#regional-1955','yard',village,'G17 catalogue',1955],
+  ['houses','Regional houses','1955 and 2026 · Design evidence','houses.html','yard',farms,'templates shrubs Street View'],
+  ['scenes','Regional houses','Village placements · 2026','production.html#regional-2026','yard',village,'catalogue',2026],
+  ['scenes','Regional farmsteads','Village placements · 1955','production.html#regional-1955','yard',village,'catalogue',1955],
   ['houses','Photo Lab · Furnished rooms','12 interior comparisons','rooms.html','photo','References'],
   ['landmarks','Rákóczi manor & St Sophia','Circa 1910 · Courtyard study','heritage.html#rakoczi','yard','Landmarks','Rákociho kaštieľ Zboró estate',1910],
   ['landmarks','Timber belfry','Drevená zvonica · Duklianska','heritage.html#belfry','yard','Landmarks','cemetery shingles',2026],
@@ -32,6 +31,9 @@ const links = [
   ['landmarks','Photo Lab','Landmark records · Camera editor','landmarks.html','photo','References','cameras editor'],
   ['landmarks','Makovica Castle','Zborovský hrad · ruins','world/?asset#castle','forest','Landmarks','castle 2026',2026],
   ['landmarks','Makovica Castle · 1680','Historical reconstruction','world/?asset#castle-1680','forest','Landmarks','castle',1680],
+  ...Object.entries(subjects).map(([id,site])=>[
+    'landmarks',site.name,'Approximate exterior · Village scene','production.html#'+id+'-1955','yard','Landmarks',id,1955,
+  ]),
   ...landmarks.map(({id,label,title,year,kind})=>[
     'scenes', subjects[id]?.name || ({village:'Village overview','village-1955':'Village · 1955',
       castle:'Castle · 2026','castle-1680':'Castle · 1680'}[id] || label),
@@ -39,14 +41,11 @@ const links = [
     kind==='castle'?'forest':kind==='demo'?'yard':'map', kind==='castle'?'Castle':kind==='demo'?'Integration tests':village,
     [id,'geometry production walk fly',kind==='demo'?'lab yard':''].join(' '),year,subjects[id]?.camera,id,
   ]),
-  ['scenes','Street Atlas','Survey & façade studies','g7.html#map','street',streets,'G7 atlas ulíc',2026],
-  ['scenes','Duklianska · 2026','30 buildings · Walk both sides','production.html#duklianska','street',streets,'G36 residential G13 meshlets WebGPU clusters',2026],
-  ['scenes','Duklianska · 26–30','Seven cameras · Live 3D & Cycles','g8.html','street',streets,'G8',2026],
-  ['scenes','SNP · Fictional walk','20 plots · Gate to kitchen','g7.html#walk/0','yard',streets,'G6 G7'],
 ].map(([category,title,detail,href,symbol,group,aliases,year,camera,locationId]) =>
-  ({category,title,detail,href,symbol,group,aliases,year,locationId,photos:!!camera||group==='References'||href==='g8.html'||href.startsWith('square.html'),
+  ({category,title,detail,href,symbol,group,aliases,year,locationId,photos:!!camera||group==='References'||href.startsWith('square.html'),
     cycles:href.startsWith('square.html#')&&category!=='materials',
-    key:href==='g7.html#map'?'G7':href==='g8.html'?'G8':href==='production.html#duklianska'?'G13':undefined}));
+    scope:href.startsWith('square.html') ? kosice : group==='Integration tests' ? examples :
+      ['scenes','landmarks'].includes(category) ? zborov : undefined}));
 
 function heading(parent, text) {
   const h=document.createElement('h3');
@@ -54,10 +53,11 @@ function heading(parent, text) {
   parent.append(h);
 }
 export function library(registry, choose, openTest) {
-  const rows = [...registry.flatMap(cat => cat.entries.map(item => ({
+  const rows = [...scopedStudies.map(studyRow), ...registry.flatMap(cat => cat.entries.map(item => ({
     category:cat.id, item, key:item.id,
+    scope:itemScope(cat.id,item),
     title:({duklianska:'Duklianska · Sidewalk',snp:'SNP · Grass verges'}[item.id]||item.sk),
-    detail:item.street?'Local study · '+item.en:item.en+
+    detail:item.street?'Unplaced · '+item.en:item.en+
       (cat.id==='scenes' && !item.study ? ' · '+fmt(item.count) : ''),
     group:cat.id==='scenes'?sceneGroup(item):cat.label,
     aliases:[cat.label,item.sk,item.latin,item.building,...(item.sources||[]),...(item.when||[]),
@@ -66,14 +66,25 @@ export function library(registry, choose, openTest) {
     photos:['trees','materials','houses'].includes(cat.id)||item.study||!!item.camera||item.street||item.sources?.some(s=>s.startsWith('BK-')),
   }))), ...links,
     ...Object.entries(life).map(([id,{title,year,aliases,action}])=>({
-      category:'scenes', deep:true, group:village, title, year, aliases, symbol:'yard',
+      category:'scenes', deep:true, scope:examples, group:'Village life', title, year, aliases, symbol:'yard',
       detail:year+' · '+action, href:'life.html#'+year+'/'+id,
     }))];
+  const scope=$('scopeFilter');
+  function populateScopes(id){
+    const selected=scope.value;
+    const scoped=rows.filter(r=>r.category===id && r.scope && !r.deep);
+    const options=new Map(scoped.map(r=>[r.scope.id,r.scope.name]));
+    scope.replaceChildren(new Option('All scopes / Všetky oblasti',''));
+    for(const [key,name] of options)scope.add(new Option(name,key));
+    if(options.has(selected))scope.value=selected;
+    scope.hidden=!['scenes','landmarks'].includes(id)||options.size<2;
+  }
   const filter=$('catalogFilter'), search=$('search'), list=$('list');
   let section,entry,limit=60,previous='',loaded=false,failed=false;
   studyIndex().then(data=>{
     for(const row of rows)row.baked=data.baked.includes(row.item?.id);
-    rows.push(...referenceRows(data,registry));
+    rows.push(...(data.localStudies||[]).map(studyRow),...referenceRows(data,registry));
+    if(section && data.localStudies?.length)populateFilters(section.id);
     loaded=true;
     if(section)draw(section,entry);
   }).catch(error=>{
@@ -88,12 +99,14 @@ export function library(registry, choose, openTest) {
     e.preventDefault();
     list.querySelector('button[data-id]')?.click();
   };
-  function reset(id) {
+  function populateFilters(id) {
     const scene=id==='scenes';
+    const selected=filter.value;
+    populateScopes(id);
     const add=(text,value=text)=>filter.add(new Option(text,value));
     filter.replaceChildren();
     add(scene?'All scenes':'All in category','');
-    if(scene)for(const name of [village,streets,farms,'Landscapes','Castle','Integration tests'])add(name);
+    if(scene)for(const name of new Set(rows.filter(r=>r.category===id&&!r.deep).map(r=>r.group)))add(name);
     if(id==='landmarks'){
       add('Positioned cameras','cameras');
       add('Unplaced records','unplaced');
@@ -101,30 +114,36 @@ export function library(registry, choose, openTest) {
     if(['materials','trees','houses','objects','landmarks','scenes'].includes(id))add('With photo references','photos');
     if(['objects','houses','scenes'].includes(id))add('Cycles comparisons','cycles');
     if(id==='houses'||id==='landmarks')add('Baked lighting','baked');
-    if(id==='materials')for(const [i,name] of ['Paths & verges','M1 · Walls & foundations','M2 · Timber','M3 · Roofs','M4 · Working ground'].entries())
+    if(id==='materials')for(const [i,name] of ['Paths & verges','Walls & foundations','Timber','Roofs','Working ground'].entries())
       add(name,'phase-'+i);
-    if(scene)add('M5 · Assemblies','phase-5');
-    if(scene||id==='landmarks')for(const year of (scene?[2026,1955,1950,1910,1680]:[2026,1680]))add(String(year));
+    if(scene)add('Assemblies','phase-5');
+    if(scene||id==='landmarks')for(const year of new Set(rows.filter(r=>r.category===id && r.year).map(r=>String(r.year)).sort().reverse()))add(year);
+    if(selected)filter.value=selected;
     filter.hidden=filter.length<2;
+  }
+  function reset(id) {
+    scope.value='';
+    filter.value='';
+    populateFilters(id);
     search.value='';
     list.scrollTop=0;
   }
   function draw(current,selected) {
     section=current;entry=selected;
-    const scene=section.id==='scenes', q=search.value.trim(), group=filter.value;
-    search.placeholder=group?'Search '+section.label.toLowerCase():'Search all collections';
-    const request=[section.id,q,group].join('/');
+    const scene=section.id==='scenes', q=search.value.trim(), group=filter.value, area=scope.value;
+    search.placeholder=group||area?'Search '+section.label.toLowerCase():'Search all collections';
+    const request=[section.id,q,group,area].join('/');
     if(previous!==request){previous=request;limit=60}
-    const results=searchRows(rows,section,q,group);
+    const results=searchRows(rows,section,q,group,area);
     const count=results.length,groups=new Map();
     for(const row of results.slice(0,limit)){
-      if(!groups.has(row.group))groups.set(row.group,[]);
-      groups.get(row.group).push(row);
+      const heading=row.scope ? scopeTitle(row) : row.group;
+      if(!groups.has(heading))groups.set(heading,[]);
+      groups.get(heading).push(row);
     }
     list.replaceChildren();
     for(const [name,items] of groups) {
-      if (scene || q || group || groups.size>1)heading(list,name);
-      if(!q&&name===streets)items.sort((a,b)=>a.title.localeCompare(b.title,'sk'));
+      if (scene || q || group || area || groups.size>1)heading(list,name);
       for(const row of items) {
         const b=document.createElement('button');
         const production=row.locationId&&/production/i.test(q);
@@ -167,7 +186,7 @@ export function library(registry, choose, openTest) {
       p.className='empty'; p.textContent=(!loaded&&!failed)?'Searching…':'No matches. Try another name or clear the filter.';
       list.append(p);
     }
-    $('inventory').textContent=count+(count===1?' entry':' entries')+(q?' · '+(group?section.label:'All collections'):'')+(failed?' · Limited index':'');
+    $('inventory').textContent=count+(count===1?' entry':' entries')+(q?' · '+(group||area?section.label:'All collections'):'')+(failed?' · Limited index':'');
   }
   return {reset,draw};
 }
@@ -181,7 +200,7 @@ export function benchmarkPicker(ready,restoreLink) {
   function draw(){
     choices.replaceChildren();
     let category;
-    for (const [group,title,detail,key,alias] of tests) {
+    for (const [group,title,detail,key,alias] of groupedTests) {
       if (!matches([group,title,detail,key,alias].join(' '),field.value))continue;
       if (category!==group)heading(choices,category=group);
       const button=document.createElement('button'), sub=document.createElement('small');
@@ -200,6 +219,7 @@ export function benchmarkPicker(ready,restoreLink) {
     }
     if(!category)choices.textContent='No matching tests.';
   }
+  const groupedTests=[...new Set(tests.map(([group])=>group))].flatMap(group=>tests.filter(t=>t[0]===group));
   field.oninput=draw;
   $('dismissPicker').onclick=()=>dialog.close();
   dialog.onclose=()=>{if(location.hash==='#benchmarks')restoreLink()};

@@ -1,6 +1,6 @@
 # A furnished entrance as a bounded study
 
-This was a proposal for the synthetic SNP street. The original goals, dimensions and performance limits below are examples for this experiment. Choose appropriate acceptance criteria for a new brief. See [the project history](../../world-building/references/study-history.md).
+This was a proposal for the synthetic SNP street. The original goals, dimensions and performance limits below are examples for this experiment. Choose appropriate acceptance criteria for a new brief. See [other examples](../../world-building/references/study-history.md).
 
 **Start on the synthetic SNP street.** Walk from a worn grass path through the gate and across a real threshold into the front room. Inspect the table, turn back to the windows, leave by the same door and walk to the next house. Record this route once and replay it in every build. This tests the hardest join between the two systems and leaves the surveyed map intact.
 
@@ -16,7 +16,7 @@ Use `streetLayout` and the existing SNP drive interval in `assets/scenes/streets
 
 **Exit test** — Replay the route in both directions. A 0.50 m diameter, 1.80 m tall probe reaches every intended room. Raycast across each material seam and step. Proposed tolerance for unintended gaps is 1 cm. Steps have explicit risers. Require zero buried footings, floating furniture, duplicated walls, intersecting gates and grass in the indoor footprint. Compare fixed cameras at road, gate, sill, kitchen and table in Three.js and Cycles.
 
-### 2. G6, a street of twenty
+### 2. A fictional street of twenty plots
 
 Build one seeded neighbourhood with all six houses and both household arrangements. Reuse the SNP, Road 545 bend and Duklianska cross sections as stress cases. Include a missing sidewalk on one bank, a verge path, dropped kerbs, gates on a slope, a narrow plot, a mirrored farm and adjoining drives. Generate transitions at shared road stations. Test the joining of two streets separately because the current street studies have no general junction solver.
 

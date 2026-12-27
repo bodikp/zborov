@@ -162,7 +162,7 @@ function showStudy(id,photo){
   const item=list.find(v=>v.id===id)||list[0],index=list.indexOf(item);
   const key=item.id,route=snp?'snp':'build';
   const pager=i=>`#${route}/${list[(index+list.length+i)%list.length].id}`;
-  const tags=property?'Residential plots · 2026':snp?'G25 · One property, three views':district?'Bardejov district · Street gable':'G24 · '+item.kind+' study';
+  const tags=property?'Bardejov district · Plots · 2026':snp?'Zborov · One property, three views':district?'Bardejov district · Street gable':'Zborov · '+item.kind+' study';
   const other=key==='sideGarage'?'yard':key==='landing'?'porch':key==='longHouse'?'street':key==='roof'?'street':key==='joinery'?'porch':['walk','access','apron'].includes(key)?'yard':null;
   page.innerHTML=`<article class="study">
     <div class="picture">
@@ -190,7 +190,7 @@ function showStudy(id,photo){
         `<p class="smallNote">${esc(item.inputs)}</p>
         ${property?`<div class="sourceLink"><a href="production.html?view=${key}#property">Adjust in village renderer</a>
           <a href="https://github.com/bodikp/zborov/blob/main/docs/templates/residential/review.md">Review</a></div>`:''}
-        ${item.kind==='House'?`<a class="action" href="houses.html#g24-${district?'end':key}">Adjust this template →</a>`:''}
+        ${item.kind==='House'?`<a class="action" href="houses.html#frontage-${district?'end':key}">Adjust this template →</a>`:''}
         ${district?`<div class="sourceLink"><a href="photos.html?town=bardejov&amp;set=Street+gable+%C2%B7+2026">Ten district references</a>
           <a href="https://github.com/bodikp/zborov/blob/main/docs/templates/gable-house/review.md">Review and limits</a></div>`:''}
         ${other?`<a class="action" href="#snp/${other}">See it at SNP →</a>`:''}`}
@@ -270,7 +270,7 @@ async function renderBuildList(id){
         <div class="samples">${item.exampleIds.map(photo).join('')}</div>
       </div></details>`;
     const sections={House:'House templates',Material:'Materials',Asset:'Shared parts and planting'};
-    page.innerHTML=`<section class="reviewIntro"><div class="eyebrow">G24 · 2026</div>
+    page.innerHTML=`<section class="reviewIntro"><div class="eyebrow">Zborov · House studies · 2026</div>
       <h2>From photos to parts</h2>
       <p>${useLink('Form','house views')} fall into ${fmt(groups)} groups of related shots. ${useLink('Detail','detail views')}
         and ${useLink('Setting','landscape views')} help connect each house to the street.</p>

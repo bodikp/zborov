@@ -5,7 +5,7 @@ import {mixComparison} from './renderer/comparison.js';
 const cases={
   fricka:['./#houses/H1/exterior','Compare the eaves, porch posts and door openings of the timber house.','Baked 3D is available in Exterior and Walk for the original presets.'],
   sophia:['./world/?scene#sophia','Follow the twin towers, nave and churchyard wall against the surveyed village.'],
-  duklianska:['./g8.html#view=28&mode=full','Compare the salmon bay and stairs. G8 uses the full street study. Production uses the 2026 village.'],
+  duklianska:['./duklianska.html#view=28&mode=full','Compare the salmon bay and stairs. The close view covers Duklianska 26–30. Production uses the 2026 village.'],
   homestead:['./world/?scene#homestead','An illustrative furnished house and trees placed in the valley for integration testing.'],
 };
 const id=Object.hasOwn(cases,location.hash.slice(1))?location.hash.slice(1):'fricka';
@@ -88,7 +88,7 @@ async function draw(d){
     return compareCanvas({...original,...d.view,width:d.width,height:d.height},canvas);
   }
   if(d.kind==='world'||d.kind==='street'){
-    if(d.kind==='street')$('surveyBase').textContent='G8 · Full detail';
+    if(d.kind==='street')$('surveyBase').textContent='Duklianska 26–30 · Full detail';
     $('production').hidden=false;
     $('production').href='production.html?camera=review#'+id;
     const visitor=new URLSearchParams(location.search).has('production');

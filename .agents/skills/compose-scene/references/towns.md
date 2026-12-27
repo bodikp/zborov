@@ -35,8 +35,20 @@ The ID resolves to an existing public photo or to an [indexed source](../../rese
 
 Use a stable prefix and keep the original source title or bilingual caption. A new image needs a public HTTPS source and the locality key or `sk.<key>` in `places`. The public projection includes the ID, title, source link, host, date, credit, licence and optional authorized `thumbnailUrl`. Leave that URL out unless embedding is permitted. Authoring notes, other sources, camera claims and precise coordinates stay out of this projection. Reusing an existing public record preserves its publisher links. A town listing makes no new survey, era or pose claim.
 
-Optional `links` can supply `scene`, `map` or `compare` with working relative Lab URLs, for example `"links": {"scene":"square.html#square"}` for the existing Košice scene. A scene-only listing can omit `photos`. Omit unsupported actions. A new map or fitted view needs real registration, a town frame and the corresponding viewer integration before linking it.
+Optional `links` can supply `scene`, `map` or `compare` with working relative Lab URLs, for example `"links": {"scene":"square.html#square"}` for the existing Košice scene. For a dated scene include a top-level `era` string, for example `"era":"1955"`. It appears under the place and era in Scenes as well as in Places. A scene-only listing can omit `photos`. Omit unsupported actions. A new map or fitted view needs real registration, a town frame and the corresponding viewer integration before linking it.
 
-The [builder](../../../../tools/build-places.mjs) shares one list across [Places](../../../../apps/asset-lab/places.html), the [Photos selector](../../../../apps/asset-lab/photos.html) and the individual inventories. Zborov, Bardejov district and Košice retain their specialist adapters and existing URLs. New places use `places.html#<key>` and, with photos, `photos.html?town=<key>#<id>`. A full Lab build publishes only the selection. No editing a town list in the viewer or tests is necessary.
+For several subjects or periods use `studies` in the same listing. Give each entry its own bilingual title, era and working destination. Omit the single `links.scene` and top-level `era` in this case. For example, a town with two versions of its square could publish the following once both views exist.
+
+```json
+{
+  "name": {"sk": "Príklad", "en": "Example"},
+  "studies": [
+    {"title":{"sk":"Námestie","en":"Square"}, "era":"1955", "href":"example.html#square-1955"},
+    {"title":{"sk":"Námestie","en":"Square"}, "era":"2026", "href":"example.html#square-2026"}
+  ]
+}
+```
+
+The [builder](../../../../tools/build-places.mjs) shares one list across Scenes, [Places](../../../../apps/asset-lab/places.html), the [Photos selector](../../../../apps/asset-lab/photos.html) and the individual inventories. Zborov, Bardejov district and Košice retain their specialist adapters and existing URLs. New places use `places.html#<key>` and, with photos, `photos.html?town=<key>#<id>`. A full Lab build publishes only the selection. No editing a town list in the viewer or tests is necessary.
 
 Inspect the built listing and an individual record, return to the study and retry an old deep link. Check the [site layout](../../world-building/references/site-layout.md), `node research/find.mjs --check`, `node --test tests/places.test.js` and [applicable release checks](../../publish-world/references/checks.md#technical-checks).

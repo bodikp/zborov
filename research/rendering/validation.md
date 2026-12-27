@@ -34,7 +34,7 @@ Run `node tools/compare-frames.mjs`. Both inputs are sampled on a common 480-pix
 
 The [packed scene exporter](../../.agents/skills/compose-scene/references/rendering.md#packed-blender-scenes) supports 13 named world presets, 26 × 3 household forms, 12 room keys and Duklianska.
 
-Those inputs describe export capability. Only the four rows above have been checked by reopening a packed file and rendering a second camera here. Other Lab experiments, including the illustrative 1910 and 1950 farmsteads, still need dedicated validation. The farmsteads carry the free pose through a year switch. The 1955 mapped village has a separate route. Existing G7 paired views and G8 station views retain their own exporters and credit records.
+Those inputs describe export capability. Only the four rows above have been checked by reopening a packed file and rendering a second camera here. Other Lab experiments, including the illustrative 1910 and 1950 farmsteads, still need dedicated validation. The farmsteads carry the free pose through a year switch. The 1955 mapped village has a separate route. Existing street atlas pairs and Duklianska station views retain their own exporters and credit records.
 
 ## Movement and geometry regression
 
@@ -54,4 +54,4 @@ In the Frička workshop switch from exterior A to Walk, then select the suggeste
 
 ## Evidence and credits
 
-See [house and interior evidence](../interiors/skanzen.md), [landmark modelling](../../docs/landmarks-2026.md), [Photo Lab registration](../../.agents/skills/calibrate-camera/references/photo-lab.md), [terrain and survey sources](../../packages/world/SOURCES.md), [Street Atlas](../../docs/g7-photos.md) and [Duklianska](../../docs/g8.md). The comparison images are renders of project geometry. They introduce no new source photographs or additional historical claims.
+See [house and interior evidence](../interiors/skanzen.md), [landmark modelling](../../docs/landmarks-2026.md), [Photo Lab registration](../../.agents/skills/calibrate-camera/references/photo-lab.md), [terrain and survey sources](../../packages/world/SOURCES.md), [Street Atlas](../../scenes/locations/zborov/street-atlas/2026/sources.md) and [Duklianska](../../scenes/locations/zborov/duklianska-26-30/2026/README.md). The comparison images are renders of project geometry. They introduce no new source photographs or additional historical claims.

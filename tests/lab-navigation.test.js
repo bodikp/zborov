@@ -19,10 +19,10 @@ test('legacy village presets keep their IDs, order and numeric aliases',()=>{
   assert.equal(lookup('unknown'),-1);
 });
 
-test('the search handles Slovak diacritics, old study codes and address ranges',()=>{
+test('the search handles Slovak diacritics, places and address ranges',()=>{
   assert.ok(matches('St Sophia · Kostol sv. Žofie','ZOFIE'));
   assert.ok(matches('Kaštieľ Šerédiovcov','serediovcov kastiel'));
-  assert.ok(matches('G8 Duklianska 26–30','g8 26-30'));
+  assert.ok(matches('Zborov Duklianska 26–30','zborov 26-30'));
   assert.ok(!matches('Duklianska 28','Duklianska 26'));
 });
 

@@ -1,6 +1,6 @@
 # Houses and streets
 
-## G24 and G25 study references
+## Zborov · House and plot references
 
 | ID | Type | Date | Source | Observation |
 | --- | --- | --- | --- | --- |

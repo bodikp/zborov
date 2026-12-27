@@ -2,7 +2,7 @@
 
 [Workflow](../../../.agents/skills/create-building-template/SKILL.md) · [2026 brief](versions/2026.md) · [Review](review.md) · [District inventory](../../../bardejov/evidence/README.md) · [Houses](https://zborov-lab.bodikp.chatgpt.site/houses.html#g24-end)
 
-Bardejov district, ordinary dwellings with their short end toward the street. Start from the [G24 study](../../../assets/architecture/catalog.js). The six original Zborov examples remain with that study. The following regional observations test its range. Each village is a single group for selection. All views are uncalibrated. See the [English](../../../research/streets/bardejov.md) and [Slovak](../../../research/sk/streets/bardejov.md) registers for dates and links.
+Bardejov district, ordinary dwellings with their short end toward the street. Start from the [Zborov house study](../../../assets/architecture/catalog.js). The six original Zborov examples remain with that study. The following regional observations test its range. Each village is a single group for selection. All views are uncalibrated. See the [English](../../../research/streets/bardejov.md) and [Slovak](../../../research/sk/streets/bardejov.md) registers for dates and links.
 
 | ID | Visible part and limit |
 | --- | --- |

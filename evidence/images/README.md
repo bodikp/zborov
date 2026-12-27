@@ -17,7 +17,7 @@ The [survey procedure](../../.agents/skills/create-building-template/SKILL.md#ev
 
 | File | Coverage and limits |
 | --- | --- |
-| [village.json](village.json) | Local photographs, postcards, flooding, streets, military sites and the [five listing groups](../../docs/g7-photos.md). Listing dates do not establish capture dates. |
+| [village.json](village.json) | Local photographs, postcards, flooding, streets, military sites and the [five listing groups](../../scenes/locations/zborov/street-atlas/2026/sources.md). Listing dates do not establish capture dates. |
 | [castle.json](castle.json) | Castle approaches, masonry, aerial views, historical views, plans, Commons and two Flickr links. |
 | [landmarks.json](landmarks.json) | Manor, churches, chapel, synagogue and other monuments. Photos with a matching camera link to Photo Lab. |
 | [interiors.json](interiors.json) | Regional museum interiors, buildings, furniture, archive forms and gallery leads. |

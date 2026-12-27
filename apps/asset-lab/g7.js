@@ -2,7 +2,7 @@ const el=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)
 const read=async url=>{const r=await fetch('world/'+url+'.json');if(!r.ok)throw Error(r.status);return r.json()};
 const [book,survey]=await Promise.all([read('g7'),read('audit')]);
 const {entries,plates}=book,byId=id=>entries.find(e=>e.id===id),plate=e=>plates.find(p=>p.id===e.id);
-const links='https://github.com/bodikp/zborov/blob/main/docs/g7-photos.md';
+const links='https://github.com/bodikp/zborov/blob/main/scenes/locations/zborov/street-atlas/2026/sources.md';
 const label=e=>e.street+' '+(e.number||'· '+e.id);
 const hash=location.hash.slice(1).split('/');
 let mode=['walk','map','model','plates'].includes(hash[0])?hash[0]:'plates';
@@ -81,7 +81,7 @@ function render(){
  all('[data-sk]').forEach(b=>{b.dataset.en??=b.textContent;b.textContent=tr(b.dataset.en,b.dataset.sk)});
  all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
  text('lang',tr('SK','EN'));text('title',walking?tr('From gate to kitchen','Od brány do kuchyne'):mapping?tr('Village coverage','Pokrytie obce'):label(e));
- text('slug',walking?tr('Synthetic SNP street','Modelová ulica SNP'):tr('Street Atlas  ·  2026','Atlas ulíc  ·  2026'));
+ text('slug',walking?tr('Fictional study · SNP','Modelová štúdia · SNP'):tr('Zborov · Street atlas · 2026','Zborov · Atlas ulíc · 2026'));
  for(const id of ['actions','tools','strip','facts'])el(id).replaceChildren();
  el('compare').hidden=mode!=='plates';el('gl').hidden=!walking&&mode!=='model';el('plan').hidden=!mapping;
  el('move').hidden=!walking;el('stage').classList.toggle('live',mode!=='plates');

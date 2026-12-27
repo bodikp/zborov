@@ -11,7 +11,11 @@ p{line-height:1.5;max-width:52ch}
 .library a:hover{text-decoration:underline}
 .townGrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,96px)}
 .townGrid section{display:flex;flex-direction:column;border-top:2px solid var(--ink);padding-top:22px}
-.townGrid p{flex:1;margin:8px 0 22px}
+.townGrid p{margin:8px 0 22px}
+.townGrid p[lang=sk]{margin-top:-16px;font-size:0.938rem}
+.townGrid .scopeStudy{display:flex;align-items:baseline;gap:12px;justify-content:space-between}
+.scopeStudy small{font-weight:500;color:var(--mute);font-size:0.875rem}
+.scopeStudy time{font-weight:500;font-variant-numeric:tabular-nums}
 ul{padding:0;list-style:none;margin:24px 0 0}
 li{border-top:1px solid var(--rule)}
 li a{display:block;padding:13px 0;text-decoration:none;font-size:15px;font-weight:550}

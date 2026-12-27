@@ -5,13 +5,27 @@ import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import {districtPhotos} from '../bardejov/inventory.mjs';
 import {readImages,validateImages} from '../tools/build-images.mjs';
-import {buildPlaces,placeInventories,placePages} from '../tools/build-places.mjs';
+import {buildPlaces,placeInventories,placePages,localStudies} from '../tools/build-places.mjs';
+import {studyRow,scopeTitle} from '../apps/asset-lab/study-scopes.js';
 import {kosicePhotos} from '../kosice/inventory.mjs';
 import {readPairs, readSources} from '../research/find.mjs';
 import {copyLabFiles} from '../tools/lab-files.mjs';
 
 const root = new URL('../',import.meta.url);
 const read = file => readFileSync(new URL(file,root),'utf8');
+
+test('Places lists each study under its own extent without exposing project numbers',()=>{
+  const html=placePages(placeInventories(readImages()))['places.html'];
+  const card=key=>html.split('<section id="'+key+'">')[1].split('</section>')[0];
+  assert.match(card('zborov'),/street-atlas\.html#map/);
+  assert.match(card('zborov'),/duklianska\.html/);
+  assert.match(card('zborov'),/production\.html#duklianska/);
+  assert.doesNotMatch(card('zborov'),/#walk|#build\/property|life\.html/);
+  assert.match(card('bardejov'),/discovery\.html#build\/property/);
+  assert.match(card('examples'),/street-atlas\.html#walk\/0/);
+  assert.match(card('examples'),/life\.html#1950/);
+  assert.doesNotMatch(html,/\bG\d+\b/i);
+});
 
 test('Košice studies link only screened records and leave model periods open',()=>{
   const {rows,sets}=kosicePhotos();
@@ -159,6 +173,26 @@ test('a locality can stay research-only, publish a selection or offer a scene wi
   assert.throws(list,/invalid Lab action/);
   put('evidence/collections/gates/sources.json',{sources:[{...image,id:village[0].id}]});
   assert.throws(list,/duplicate source ID/);
+});
+
+test('one town can list a study in two eras with the same scope in Places and Scenes', t => {
+  const {base,put}=fixture(t);
+  const name={en:'Example',sk:'Príklad'}, title={en:'First square',sk:'Prvé námestie'};
+  const studies=['1955','2026'].map(era=>({title,era,href:'square.html#'+era,notes:'private'}));
+  const file='places/sk/localities/example/lab.json';
+  put(file,{name,studies});
+  const input=readImages(),list=()=>placeInventories(input,base);
+  const places=list();
+  const html=placePages(places)['places.html'];
+  const rows=localStudies(places).map(studyRow);
+  assert.deepEqual(rows.map(scopeTitle),['Example / Príklad · 1955','Example / Príklad · 2026']);
+  assert.deepEqual(rows.map(r=>r.href),studies.map(s=>s.href));
+  assert(rows.every(r=>r.scope.id==='sk.example' && !r.photos));
+  for(const row of rows) assert(html.includes('href="'+row.href+'"'));
+  assert(!JSON.stringify(localStudies(places)).includes('private'));
+  assert.throws(()=>buildPlaces(places,join(base,'dist')),/missing Lab page square/);
+  put(file,{name,studies:[{title,era:'1955',href:'../private.html'}]});
+  assert.throws(list,/invalid study/);
 });
 
 test('public Lab copy keeps runtime files and excludes nested sources, research and trials', t => {
