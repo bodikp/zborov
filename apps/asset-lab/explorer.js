@@ -41,7 +41,8 @@ export function explorer(api,assets,{tr,el,link,repo}){
   }
   const text=k=>tr(pretty(String(k)),controls[k]??pretty(String(k)));
   const inputs=new Map(assets.map(({id})=>[id,[...api.usedBy(id).flatMap(u=>[u.id,u.parent,u.preset]),
-    ...api.dependencies(id).map(u=>u.asset),...api.containing(id),...Object.keys(api.parameters(id))].filter(Boolean)]));
+    ...api.dependencies(id).map(u=>u.asset),...api.containing(id),...Object.keys(api.parameters(id)),
+    ...(api.parts(id).components??[]).flatMap(p=>[p.id,...p.views.map(v=>v.id)])].filter(Boolean)]));
   let preview;
   function clear(){preview?.dispose();preview=null}
   function related(node,title,rows,field){
@@ -88,6 +89,44 @@ export function explorer(api,assets,{tr,el,link,repo}){
     }
     return matches.length;
   }
+  // Branches group the underlying mesh IDs. A branch can also have its
+  // own finish selections and cameras, distinct from those of its children.
+  function components(node,owner,rows){
+    const tree={children:new Map()};
+    for(const part of rows){
+      let entry=tree;
+      for(const key of part.id.slice(owner.length+1).split('.')){
+        if(!entry.children.has(key))entry.children.set(key,{children:new Map()});
+        entry=entry.children.get(key);
+      }
+      entry.part=part;
+    }
+    const q=(new URLSearchParams(location.search).get('q')??'').toLowerCase().trim();
+    const focus=rows.find(p=>p.views.some(v=>v.id.toLowerCase()===q))?.id??q;
+    const selected=id=>focus===id||focus.startsWith(id+'.');
+    const root=el(node,'details',null,'connections model-parts');
+    root.open=focus.startsWith(owner+'.');
+    el(root,'summary',tr('Model parts','Časti modelu')+' · '+rows.length);
+    function branch(parent,path,children){
+      for(const [key,entry] of children){
+        const id=path+'.'+key,d=el(parent,'details');
+        d.open=selected(id);
+        const {part}=entry;
+        el(d,'summary',key).title=id;
+        if(part){
+          const links=el(d,'div',null,'links');
+          link(links,id,'?open='+encodeURIComponent(owner)+'&q='+encodeURIComponent(id)+tr('','&lang=sk'));
+          for(const mat of part.materials)link(links,name(mat),url(mat));
+          const basic={metal:['Metal','Kov'],glass:['Glass','Sklo']};
+          for(const key of part.basic)el(links,'span',tr('Basic finish · ','Základný povrch · ')+
+            (basic[key]?tr(...basic[key]):key));
+          for(const v of part.views)link(links,v.id+' · '+(v.fitted?tr('Fitted','Kalibrovaná'):tr('Estimated','Odhadnutá')),v.href);
+        }
+        branch(d,id,entry.children);
+      }
+    }
+    branch(root,owner,tree.children);
+  }
   function inspect(cell,a){
     const model=api.get(a.id), {parameters:defs,entry:{export:builder,key}}=model;
     const presets=api.presets(a.id),presetIds=Object.keys(presets);
@@ -96,6 +135,7 @@ export function explorer(api,assets,{tr,el,link,repo}){
     link(info,tr('Asset record','Záznam objektu'),repo+a.dir+'/asset.json');
     const parts=api.parts(a.id);
     for(const [section,values] of Object.entries(parts)){
+      if(section==='components'){components(info,a.id,values);continue}
       const labels={pattern:['Internal pattern','Vnútorný vzor'],layers:['Layers','Vrstvy'],rooms:['Rooms','Miestnosti'],
         implementations:['Builders','Generátory']};
       if(!values.length)continue;

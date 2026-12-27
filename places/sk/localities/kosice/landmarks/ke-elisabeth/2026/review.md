@@ -1,5 +1,5 @@
 ---
-revision: 4c69f12
+revision: 556abd8
 achieved:
   accuracy: 2
   realism: 1
@@ -11,8 +11,8 @@ comparisons:
   - {camera: KE-WM-11372359, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-8189793, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-WM-8189793, renderer: cycles, accuracy: 2, realism: 1}
-  - {camera: KE-WM-11119443, renderer: webgl, accuracy: 2, realism: 1}
-  - {camera: KE-WM-11119443, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-11119443, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: KE-WM-11119443, renderer: cycles, accuracy: 1, realism: 1}
   - {camera: KE-WM-11314642, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-WM-11314642, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-11395408, renderer: webgl, accuracy: 1, realism: 1}
@@ -77,10 +77,10 @@ comparisons:
   - {camera: KE-WM-53530624, renderer: cycles, accuracy: 1, realism: 1}
   - {camera: KE-WM-54777435, renderer: webgl, accuracy: 1, realism: 1}
   - {camera: KE-WM-54777435, renderer: cycles, accuracy: 1, realism: 1}
-  - {camera: KE-WM-73485574, renderer: webgl, accuracy: 2, realism: 1}
-  - {camera: KE-WM-73485574, renderer: cycles, accuracy: 2, realism: 1}
-  - {camera: KE-WM-80649081, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-80649081, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-73485574, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: KE-WM-73485574, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-80649081, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-80649081, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-93843435, renderer: webgl, accuracy: 1, realism: 1}
   - {camera: KE-WM-93843435, renderer: cycles, accuracy: 1, realism: 1}
   - {camera: KE-WM-139698967, renderer: webgl, accuracy: 1, realism: 1}
@@ -88,6 +88,24 @@ comparisons:
 ---
 
 # St Elisabeth Cathedral · Dóm svätej Alžbety · 2026
+
+**Hold for reconstruction.** [Parity brief and decisions](brief.md) · [Camera measurements](registration.md) · [Full baseline](reviews/baseline-40.md) · [Ten rounds](reviews/extended-rounds.md) · [Independent validation](reviews/validation.md)
+
+## Round ten · 556abd8
+
+The same two reviewers judged every fitted camera in both engines at all three checkpoints. The counts below apply separately to each renderer. No fitted view passed either photographic test. The score for each camera and renderer reflects its visible evidence, independent of the fit residual.
+
+| Checkpoint | Fitted per engine | Partial resemblance | Failed resemblance | Failed realism |
+| --- | ---: | ---: | ---: | ---: |
+| Baseline · c8992f6 | 40 | 27 | 13 | 40 |
+| Round five · 4c69f12 | 40 | 33 | 7 | 40 |
+| Round ten · 556abd8 | 40 | 36 | 4 | 40 |
+
+The 85 assigned photographs comprise 40 fits and 45 supports. The four estimated views are drawn from those supports. Four historical context photographs and ten additional validation photographs are separate. In each engine the latter yielded five partial resemblances, four failures and one unverified view. Nine failed realism. No available view established the Three Kings altar. The ten extra sources remained outside the fitting and modelling process for this comparison.
+
+The north blind bays and both west approaches gained the three partial verdicts since round five. The remaining failures are the split stair screen, high view across the pews, crossing lamp and choir vault. The lamp hides less of the organ. New dark slots intrude beside the choir and the upper wall is too bare. The modelling and camera changes need separate tests before accepting the new overlap. The west approach outside the study boundary is inferred.
+
+## Earlier checkpoint · 4c69f12
 
 **Hold for reconstruction.** [Full baseline](reviews/baseline-40.md) · [Five rounds and full checkpoint](reviews/extended-rounds.md) · [Registration and station changes](registration.md) · [Decisions](brief.md)
 

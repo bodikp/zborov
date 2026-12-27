@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import { relative, sep } from 'node:path';
+import { relative, sep, resolve } from 'node:path';
 import { checkAssets } from './check-assets.mjs';
 import { checkReview, frontmatter } from './check-reviews.mjs';
 import { readSources } from '../research/find.mjs';
@@ -63,7 +63,7 @@ function loadAsset({record:asset, folder}, types) {
   const levels = axes.map(axis => achieved[axis]);
   const met = levels.every((level, i) => level != null && level >= goals[i]);
   const cameras = [...views].sort(([x],[y]) => compare(x,y)).map(([id, source]) => ({
-    id, source, url: cameraPath(register, id),
+    id, source, url: cameraPath(dir, register, id),
     outputs: comparisons.filter(row => row.camera === id).map(({renderer, accuracy, realism}) =>
       ({renderer, accuracy, realism})),
   }));
@@ -81,9 +81,9 @@ export function mark(level, goal) {
 
 const lab = 'https://zborov-lab.bodikp.chatgpt.site/';
 
-function cameraPath(register, id) {
+function cameraPath(dir, register, id) {
   const key = encodeURIComponent(id);
-  const path = register.register ?? '';
+  const path = register.register ? resolve(dir, register.register).split(sep).join('/') : '';
   if (path.endsWith('/scenes/heritage.js')) return 'heritage.html#' + register.subject + '/' + key;
   if (path.endsWith('/kosice/register.mjs')) return 'landmarks.html?town=kosice#' + key;
   if (path.endsWith('/landmark-register.mjs')) return 'landmarks.html#' + key;

@@ -91,6 +91,10 @@ small {display:block;font-size:12px;font-weight:450;color:#65746c}
 .trace>a {display:inline-block;margin-bottom:10px}
 .trace summary {font-weight:600}
 .trace p {margin:5px 0}
+.model-parts details {width:auto;margin:5px 0 5px 10px;border-left:1px solid #d5e1d3;padding-left:8px}
+.model-parts details summary {font:13px/1.65 monospace}
+.model-parts .links {font-size:13px;gap:4px 12px;padding:4px 0 9px}
+.model-parts .links a:first-child {width:100%;font-size:12px}
 .connection {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 9px;margin:7px 0;font-size:13px}
 .connection>span {color:#57705f;max-width:12em}
 .connection details {grid-column:1/-1}
