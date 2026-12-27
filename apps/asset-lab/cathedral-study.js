@@ -5,6 +5,7 @@ import {contactShadows} from './contact-shadows.js';
 import {cathedralLights,compose} from '../../assets/scenes/kosice.js';
 import {houses} from '../../places/sk/localities/kosice/fronts.js';
 import {resolveFront} from '../../assets/architecture/townhouse.js';
+import {chapelFrame} from '../../assets/architecture/ke-michael.js';
 import {wall} from '../../assets/architecture/stonework.js';
 import {partAt} from '../../assets/architecture/batch.js';
 import {place} from './landmark-view.js';
@@ -25,7 +26,7 @@ export function cathedralPlan(){
     return footprint(wall(x,z,angle),0,0,width,depth);
   });
   buildings.push(footprint(wall(39.65,-51.23,-.35),-5.68,5.68,11.36,11.36),
-    footprint(wall(59.4,32.17,-.36),-7.525,4.155,15.05,8.31));
+    footprint(chapelFrame,1.942,4.77,17.478,9.54));
   return {roads:[],buildings};
 }
 

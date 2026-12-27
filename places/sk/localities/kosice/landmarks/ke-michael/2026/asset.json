@@ -1,0 +1,16 @@
+{
+  "id": "landmark.sk.kosice.ke-michael",
+  "aliases": [
+    "sk.kosice.ke-michael",
+    "sk.kosice.ke-michael@2026",
+    "ke-michael"
+  ],
+  "kind": "landmark",
+  "entry": {
+    "path": "../../../../../../../assets/architecture/ke-michael.js",
+    "export": "buildMichael",
+    "key": "ke-michael"
+  },
+  "parameters": {},
+  "lab": "square.html#south"
+}

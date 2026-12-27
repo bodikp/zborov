@@ -97,3 +97,16 @@ Run the same GDAL command with `--compare`. At revision 32602e7 the command also
 These are model diagnostics on a reused grid. Grouping the new parts prevents the quieter cupola alone from standing for the entire tower. Cell membership follows the topmost visible triangle and can change at a silhouette. The radius comparison uses the same fixed cells in each ring. Between radii 2.5 and 3 m the nine Žigmund cells give a median of 46.99 m against 47.13 m modelled. At 4–4.5 m, 13 cells give 42.18 against 44.24 m. At 4.5–5 m the model misses part of the observed shoulder, 34.38 against 18.76 m. Check the off-centre turret, the exact plan and registration before changing the main tower again.
 
 At the crossing the 1.5–2 m ring still reads 41.48 against 38.14 m. The outer geometry needs more scrutiny. The 47.4 m peak return remains compatible with a narrow 48 m tip. The apparent height in the western photographs alone does not justify lengthening the spire. The measurement priority is a classified point cloud and a common horizontal and vertical control at the base and crossing. Keep the two grid hashes, raw source provenance and physical controls with the next comparison.
+
+## St Michael’s Chapel and the south sightlines
+
+The earlier block used an angle of −0.36 rad and a 16.98 m ridge. The southern wall on MP-180 way 25720528 runs from approximately (53.89, 38.48) to (65.39, 36.14). Set the west porch origin at (50.12, 34.28) and the longitudinal angle at −0.206 rad, using the north edge as a second check. Positive local v points towards the garden. See the [chapel record](landmarks/ke-michael/2026/brief.md).
+
+Run the same terrain and surface command with **--chapel**. Use the two unchanged cuts with the sample hashes above. Fit an intercept and slopes across and along the nave at u = 10 m. Only cells with 6 < u < 15 and 0.7 < |v| < 4.45 m enter the fits. Compare the actual roof triangles at the same cell centres using a common 23.35 m crest and 1.80 rise per metre.
+
+| Strip | Cells | Ridge m | Across | Along | Median absolute error m | P90 m |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| North | 33 | 23.365 | −1.793 | −0.012 | 0.095 | 0.172 |
+| South | 31 | 23.328 | −1.808 | 0.030 | 0.100 | 0.181 |
+
+These are in-sample errors. The whole nave roof has 120 projected cells with 0.13 m median and 0.91 m P90. Error rises at the east hip (36 cells, 0.61 / 3.14 m), belfry roof (20, 2.43 / 6.24 m), north wing (20, 2.57 / 7.08 m), west portal (8, 2.49 / 6.69 m) and flanks (21, 1.83 / 4.38 m). The highest local return is 27.66 m, below the proposed roof and crosses. Verify their height with a measured section. Nineteen cells reach 8 m without a projection in the wider window. Check vegetation and eaves separately. The grid supports a high crown near (52.03, 64.25), with a maximum of 11.4 m within 2.35 m of this tree. Its precise outline and the 2026 leaf state remain unknown.

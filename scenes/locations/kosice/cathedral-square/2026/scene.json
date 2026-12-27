@@ -169,6 +169,11 @@
       "transform": "identity"
     },
     {
+      "id": "chapel",
+      "asset": "landmark.sk.kosice.ke-michael",
+      "transform": "identity"
+    },
+    {
       "id": "trees-lime",
       "asset": "vegetation.tree.lime",
       "transform": "places/sk/localities/kosice/plan.js#trees, crown proxies via assets/vegetation/study-tree.js#gardenTree"
@@ -182,7 +187,7 @@
   "environment": {
     "ground": "MP-180 at y=0",
     "light": "cathedralLights in entry module and square viewer daylight",
-    "context": "compose layers for St Michael, Urban Tower and 29 tree positions"
+    "context": "compose layers for Urban Tower and 29 tree positions"
   },
   "views": [
     {

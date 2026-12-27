@@ -1,0 +1,70 @@
+{
+  "sources": [
+    {
+      "id": "MP-180",
+      "use": "support",
+      "notes": "Way 25720528 fixes the west porch and the slope of both long walls.",
+      "limits": "Small area transform. Wall thickness and offsets remain estimates."
+    },
+    {
+      "id": "MP-181",
+      "use": "support",
+      "notes": "Oblique chapel ridge and a compact western tower in plan.",
+      "limits": "The projected roof outline can move relative to the walls."
+    },
+    {
+      "id": "MP-182",
+      "use": "support",
+      "notes": "Terrain grid below the first cycle surface.",
+      "limits": "The terrain under the walls is interpolated."
+    },
+    {
+      "id": "MP-183",
+      "use": "support",
+      "notes": "Open roof strips either side of the ridge, separated from the west tower.",
+      "limits": "One metre pixels mix slopes, plantings and narrow edges. The lot survey predates 2026."
+    },
+    {
+      "id": "KE-WM-198025179",
+      "use": "support",
+      "notes": "West porch, circular window, paired niches and belfry with finials on either side.",
+      "limits": "Foreshortening limits the heights."
+    },
+    {
+      "id": "KE-DSA-23",
+      "use": "support",
+      "notes": "Oblique south wall with stepped buttresses and dark lattice roof.",
+      "limits": "Perspective and landscaping obscure the base."
+    },
+    {
+      "id": "KE-WM-130153898",
+      "use": "support",
+      "notes": "Three side windows, steep diamond roof and projecting west porch.",
+      "limits": "Estimated cathedral station. The foreground hides the base."
+    },
+    {
+      "id": "KE-WM-8540696",
+      "use": "support",
+      "notes": "The west end masks the east aisle of St Elisabeth.",
+      "limits": "The 2026 tree canopy need not match the exposure."
+    },
+    {
+      "id": "KE-WM-11372359",
+      "use": "support",
+      "notes": "Check the southward end of the transverse ridge against the west tower.",
+      "limits": "The lamp obscures the east roof."
+    },
+    {
+      "id": "KE-WM-192132",
+      "use": "support",
+      "notes": "Edge of the west arch and the central roundel.",
+      "limits": "Cropping and vegetation limit the flank."
+    },
+    {
+      "id": "KE-WM-10959273",
+      "use": "support",
+      "notes": "Elevated view of the east hip against the lower aisle.",
+      "limits": "The small image is a check on mass and overlap only."
+    }
+  ]
+}

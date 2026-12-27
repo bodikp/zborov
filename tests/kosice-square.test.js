@@ -165,3 +165,20 @@ test('painted lights start at the jamb on both flanks and preserve the choice of
   geometry.dispose();
   material.dispose();
 });
+
+test('the surveyed chapel has a separate identity, transverse turret and paired nave slopes',async()=>{
+  const {chapelFrame,michaelId}=await import('../assets/architecture/ke-michael.js');
+  const {roofSurface}=await import('../places/sk/localities/kosice/roof-surface.mjs');
+  const samples=[[2.45,0],[8,0],[8,-3],[8,3],[14,3],[14,-3]];
+  const points=samples.map(([u,v])=>{
+    const [x,,z]=chapelFrame(u,0,v);
+    return [x,z];
+  });
+  const [belfry,...roof]=roofSurface(points,michaelId);
+  assert.equal(belfry.id,michaelId+'.exterior.roof.belfry');
+  assert(belfry.y>29&&belfry.y<30);
+  for(const [i,hit] of roof.entries()){
+    assert.equal(hit.id,michaelId+'.exterior.roof.nave');
+    assert(Math.abs(hit.y-(23.35-1.8*Math.abs(samples[i+1][1])))<.005);
+  }
+});

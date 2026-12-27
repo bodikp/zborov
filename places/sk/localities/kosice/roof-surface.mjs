@@ -4,11 +4,14 @@ import {readFileSync} from 'node:fs';
 import {Group} from 'three';
 import {construction} from '../../../../assets/architecture/batch.js';
 import {buildElisabeth} from '../../../../assets/architecture/ke-elisabeth.js';
+import {buildMichael,michaelId} from '../../../../assets/architecture/ke-michael.js';
 import {cathedralId} from '../../../../assets/architecture/ke-elisabeth-parts.js';
 
 // Unrotated, metre-wide buckets keep the work linear in surface area.
 // Centring each ray in the measured cell avoids inventing sub-cell returns.
-export function roofSurface(points){
+export function roofSurface(points,subject=cathedralId){
+  const build=new Map([[cathedralId,buildElisabeth],[michaelId,buildMichael]]).get(subject);
+  if(!build)throw Error('No roof sampler for '+subject);
   const buckets=new Map(),hits=points.map(()=>null);
   for(const [i,[x,z]] of points.entries()){
     const key=Math.floor(x)+','+Math.floor(z);
@@ -16,13 +19,13 @@ export function roofSurface(points){
     buckets.get(key).push(i);
   }
   const batch=construction();
-  buildElisabeth(batch);
+  build(batch);
   const model=batch.finish(new Group());
   for(const {geometry:g,material} of model.children){
     const p=g.attributes.position.array,indices=g.index.array,parts=g.userData.parts;
     for(let r=0;r<parts.length;r++){
       const {id,first}=parts[r];
-      if(!id.startsWith(cathedralId+'.exterior.'))continue;
+      if(!id.startsWith(subject+'.exterior.'))continue;
       const end=parts[r+1]?.first*3||indices.length;
       for(let j=3*first;j<end;j+=3){
         const a=indices[j]*3,b=indices[j+1]*3,c=indices[j+2]*3;
@@ -47,4 +50,4 @@ export function roofSurface(points){
   }
   return hits;
 }
-if(import.meta.main)console.log(JSON.stringify(roofSurface(JSON.parse(readFileSync(0,'utf8')))));
+if(import.meta.main)console.log(JSON.stringify(roofSurface(JSON.parse(readFileSync(0,'utf8')),process.argv[2])));

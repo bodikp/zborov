@@ -76,15 +76,46 @@ def compare(x, z, height):
     return predicted, m
 
 
+def chapel(x, z, height):
+    # Way 25720528. Work at the original grid centres without rotating
+    # or interpolating the raster. Exclude the turret and the east hip
+    # from the plane fits but retain both in the triangle comparison.
+    c, s = np.cos(-.206), np.sin(-.206)
+    u = c*(x-50.12) + s*(z-34.28)
+    v = -s*(x-50.12) + c*(z-34.28)
+    window = (abs(u-9) < 15) & (abs(v) < 10)
+    points = np.column_stack([x[window], z[window]])
+    cmd = ["node", str(Path(__file__).with_name("roof-surface.mjs")), "landmark.sk.kosice.ke-michael"]
+    hits = json.loads(subprocess.check_output(cmd, text=True, input=json.dumps(points.tolist())))
+    measured = height[window]
+    model = np.array([h["y"] if h else np.nan for h in hits])
+    u, v = u[window], v[window]
+    for side in (-1, 1):
+        mask = (u > 6) & (u < 15) & (v*side > .7) & (v*side < 4.45)
+        design = np.column_stack([np.ones(mask.sum()), v[mask]*side, u[mask]-10])
+        beta = np.linalg.lstsq(design, measured[mask], rcond=None)[0]
+        delta = model[mask] - measured[mask]
+        print("Chapel side", side, mask.sum(), "ridge, cross, along", beta.round(3),
+              "median and P90 absolute error", np.percentile(abs(delta), [50, 90]).round(3))
+    for part in sorted({h["id"] for h in hits if h}):
+        mask = np.array([bool(h and h["id"] == part) for h in hits])
+        print(part, mask.sum(), np.percentile(abs(model[mask]-measured[mask]), [50, 90]).round(2))
+    print("Chapel local high cell", measured.max(), "m. Model misses", ((measured >= 8) &
+          ~np.isfinite(model)).sum(), "high cells in the window including nearby crowns.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("terrain")
     parser.add_argument("surface")
     parser.add_argument("--compare", action="store_true", help="Intersect current model over the survey grid")
+    parser.add_argument("--chapel", action="store_true", help="Measure the chapel masking the south aisle")
     args = parser.parse_args()
     ground = read(args.terrain)
     height = read(args.surface) - ground
     x, z = local_frame()
+    if args.chapel:
+        chapel(x, z, height)
     if args.compare:
         predicted, m = compare(x, z, height)
         print("Tower | inner radius (m) | cells | DMP minus DMR median and model median (m)")

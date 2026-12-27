@@ -5,6 +5,7 @@ import {sample} from '../architecture/resolve.js';
 import {buildFront,resolveFront} from '../architecture/townhouse.js';
 import {elevation,turn,wall,hip} from '../architecture/stonework.js';
 import {buildElisabeth,elisabeth} from '../architecture/ke-elisabeth.js';
+import {michaelId,buildMichael} from '../architecture/ke-michael.js';
 import {civicLibrary} from '../materials/civic.js';
 import {gardenTree} from '../vegetation/study-tree.js';
 import {shrub} from '../vegetation/shrubs.js';
@@ -23,78 +24,6 @@ export const shots={
   organ:{title:'Organ gallery',eye:[51,1.68,-9.5],target:[24,8,-9.5],fov:62,refs:['FM-335231','FM-335233']},
 };
 const stone=0xd2bfa3,roof=0x804733,iron=0x373836;
-function chapel(b){
-  const rot=-.36,pt=wall(59.4,32.17,rot),f=elevation(b,pt);
-  f.box('skim',0xeee7d5,0,5.2,0,15.05,10.4,8.31);
-  hip(f,'diamondSlate',0xffffff,0,0,15.33,8.72,10.42,6.56,14.94);
-  for(const s of [-1,1]){
-    for(let i=-1;i<=1;i++){
-      const g=elevation(b,(x,y,d)=>pt(i*4.54+x,y,s*(4.18+d)));
-      g.arch('glass',0x394648,0,2.16,.04,1.9,6.94,1.7,.17,stone);
-      g.box('bandStone',stone,0,5.3,.16,.081,6,.22);
-      g.box('bandStone',stone,2.25,4.52,.25,.48,9.04,.72);
-    }
-    const g=elevation(b,(x,y,d)=>pt(s*(7.54+d),y,x));
-    const top=[0,16.96,.01];
-    g.quad('skim',0xe1d8bf,[-4.16,10.36,.01],[4.16,10.36,.01],top,top);
-    g.arch('joinery',0x39291d,0,.07,.12,2.09,4.36,1.55,.23,stone);
-    g.ring('bandStone',0x776857,0,8,.14,1.03,.19,18);
-    if(s===-1){
-      // West window and the projecting porch in front of the gable.
-      g.ring('glass',0x282d32,0,8,.174,.47,.94,24);
-      for(let i=0;i<6;i++){
-        const a=i*Math.PI/3;
-        g.ring('bandStone',stone,.51*Math.cos(a),8+.51*Math.sin(a),.202,.25,.071,12);
-      }
-      for(const t of [-1,1]){
-        g.box('dressedCourse',0xae9d89,t*3.38,3.1,.92,.88,6.18,1.98);
-        g.box('bandStone',stone,t*3.38,6.1,.97,1.06,.29,2.27);
-        g.arch('dressedCourse',0xa79b87,2.08*t,1.33,.089,.863,3.41,.89,.124,stone);
-        for(let i=0;i<16;i++){
-          const p=v=>[t*3.03*(2*Math.cos(v*Math.PI/3)-1),6.17+5.76*Math.sin(v*Math.PI/3)/.866];
-          const a=p(i/16),c=p((i+1)/16);
-          g.quad('dressedCourse',0x9a8b7b,[...a,.011],[...c,.011],[...c,2.04],[...a,2.04]);
-          g.quad('dressedCourse',stone,[...a,2.04],[...c,2.04],[c[0],13.86,2.04],[a[0],13.86,2.04]);
-          g.strip('bandStone',0xb8a188,a,c,2.081,.28);
-        }
-        // Close both spandrels up to the sloping shoulders of the bell stage.
-        g.quad('dressedCourse',0xbcae99,[t*3.03,6.13,0],[t*3.03,6.13,2.04],
-          [t*3.03,13.86,2.04],[t*3.03,13.86,0]);
-        g.quad('dressedCourse',stone,[t*3.03,13.86,2.04],[t*1.56,13.86,2.04],
-          [t*1.56,16.11,2.04],[t*1.56,16.11,2.04]);
-        g.quad('bandStone',0x928677,[t*3.1,13.85,2.12],[t*1.55,16.2,2.12],
-          [t*1.55,16.2,-.08],[t*3.1,13.85,-.08]);
-        g.box('bandStone',stone,t*3.16,10.1,1.02,.4,7.9,2.21);
-        g.box('bandStone',0xb5a48e,t*3.12,13.9,1,.66,.17,2.34);
-        g.arch('dressedCourse',0x867363,t*2.09,14.03,2.05,.38,.72,.26,.06,stone);
-        const side=elevation(b,(u,y,d)=>pt(-8.62+u,y,t*(1.645+d)));
-        side.arch('glass',0x272829,0,14.83,.015,.97,2.43,.84,.126,stone);
-        side.box('bandStone',stone,0,15.74,.071,.089,1.81,.12);
-        for(const u of [-.78,.78])side.box('bandStone',0xb3a18c,u,16.02,.052,.19,3.91,.18);
-        for(const u of [-1.54,1.54])g.box('bandStone',stone,u,16.02,t>0?2.17:-.02,.21,3.9,.28);
-      }
-      g.box('dressedCourse',stone,0,15.91,1.07,3.27,4.27,2.06);
-      for(const y of [13.91,17.83])g.box('bandStone',stone,0,y,1.09,3.61,.17,2.42);
-      for(const t of [-1,1])g.arch('glass',iron,t*.52,14.67,2.11,.71,2.71,.93,.131,stone);
-      hip(g,'clay',0x716965,0,1.06,3.67,2.61,17.92,2.72,.53);
-      for(const t of [-1,1]){
-        g.box('metal',iron,0,20.26,1.06+t*.66,.085,1.54,.085);
-        g.ring('metal',iron,0,20.78,1.06+t*.66,.18,.063);
-      }
-    }
-    else for(let i=-1;i<=1;i++)g.arch('glass',iron,i*.57,11.2,.12,.36,1.45,.39,.06,stone);
-    for(const k of [-1,1])g.box('bandStone',stone,3.65*k,4.3,.31,.56,8.6,.61);
-  }
-  for(const side of [-1,1])for(let j=0;j<4;j++){
-    const u=-6.8+j*4.54;
-    for(const [y,w] of [[1,1.32],[4,.97],[7.2,.68]]){
-      f.box('dressedCourse',stone,u,y,side*4.49,.63,3.1,w);
-      f.box('bandStone',stone,u,y+1.49,side*4.49,.78,.18,w+.22);
-    }
-  }
-  f.box('metal',iron,-8.6,20.88,0,.09,1.53,.09);
-  f.box('metal',iron,-8.6,21.22,0,.88,.085,.1);
-}
 function urbanTower(b){
   const pt=wall(39.65,-51.23,-.35),f=elevation(b,pt);
   f.box('skim',0xf0eadb,0,14.9,0,11.36,29.8,11.36);
@@ -333,7 +262,7 @@ export function compose({materials=true}={}){
   layer('Square',landscape);
   layer('Hlavná',b=>houses.forEach(h=>streetFront(b,h)));
   layer('Alžbetina · context',westernApproach);
-  layer('St Michael',chapel);
+  layer('St Michael',buildMichael).userData.assetId=michaelId;
   layer('Urban Tower',urbanTower);
   layer('St Elisabeth',buildElisabeth).userData.assetId=elisabeth.assetId;
   const park=new T.Group();group.add(park);parts.Trees=park;
