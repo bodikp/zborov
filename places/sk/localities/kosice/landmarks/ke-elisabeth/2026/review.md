@@ -11,16 +11,16 @@ comparisons:
   - {camera: KE-WM-11372359, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-8189793, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-WM-8189793, renderer: cycles, accuracy: 2, realism: 1}
-  - {camera: KE-WM-11119443, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-11119443, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-11119443, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-11119443, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-11314642, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-WM-11314642, renderer: cycles, accuracy: 2, realism: 1}
-  - {camera: KE-WM-11395408, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-11395408, renderer: cycles, accuracy: 1, realism: 1}
-  - {camera: KE-WM-192136, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-192136, renderer: cycles, accuracy: 1, realism: 1}
-  - {camera: KE-WM-11083245, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-11083245, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-11395408, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-11395408, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-192136, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-192136, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-11083245, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-11083245, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-FM-335231, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-FM-335231, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-FM-335233, renderer: webgl, accuracy: 2, realism: 1}
@@ -49,8 +49,8 @@ comparisons:
   - {camera: KE-DSA-07, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-DSA-09, renderer: webgl, accuracy: 1, realism: 1}
   - {camera: KE-DSA-09, renderer: cycles, accuracy: 1, realism: 1}
-  - {camera: KE-WM-11119311, renderer: webgl, accuracy: 2, realism: 1}
-  - {camera: KE-WM-11119311, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-11119311, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: KE-WM-11119311, renderer: cycles, accuracy: 1, realism: 1}
   - {camera: KE-WM-43587403, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-WM-43587403, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-43674207, renderer: webgl, accuracy: 2, realism: 1}
@@ -61,35 +61,45 @@ comparisons:
   - {camera: KE-WM-41185472, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-DSA-34, renderer: webgl, accuracy: 1, realism: 1}
   - {camera: KE-DSA-34, renderer: cycles, accuracy: 1, realism: 1}
-  - {camera: KE-WM-3915086, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-3915086, renderer: cycles, accuracy: 1, realism: 1}
-  - {camera: KE-WM-8540696, renderer: webgl, accuracy: 2, realism: 1}
-  - {camera: KE-WM-8540696, renderer: cycles, accuracy: 2, realism: 1}
-  - {camera: KE-WM-10959273, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-10959273, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-3915086, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-3915086, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-8540696, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: KE-WM-8540696, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-10959273, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-10959273, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-25282218, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-WM-25282218, renderer: cycles, accuracy: 2, realism: 1}
-  - {camera: KE-WM-41185511, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-41185511, renderer: cycles, accuracy: 1, realism: 1}
-  - {camera: KE-WM-53024365, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-53024365, renderer: cycles, accuracy: 1, realism: 1}
-  - {camera: KE-WM-53530624, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-53530624, renderer: cycles, accuracy: 1, realism: 1}
-  - {camera: KE-WM-54777435, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-54777435, renderer: cycles, accuracy: 1, realism: 1}
-  - {camera: KE-WM-73485574, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-73485574, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-41185511, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-41185511, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-53024365, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-53024365, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-53530624, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-53530624, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-54777435, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-54777435, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-73485574, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-73485574, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-80649081, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-WM-80649081, renderer: cycles, accuracy: 2, realism: 1}
-  - {camera: KE-WM-93843435, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-93843435, renderer: cycles, accuracy: 1, realism: 1}
-  - {camera: KE-WM-139698967, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-139698967, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-93843435, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-93843435, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-139698967, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-139698967, renderer: cycles, accuracy: 2, realism: 1}
 ---
 
 # St Elisabeth Cathedral · Dóm svätej Alžbety · 2026
 
-**Hold for reconstruction.** [Parity brief and decisions](brief.md) · [Camera measurements](registration.md) · [Full baseline](reviews/baseline-40.md) · [Ten rounds](reviews/extended-rounds.md) · [Independent validation](reviews/validation.md)
+**Keep this as a Lab study. The model fails photographic parity.** [Acceptance review](reviews/acceptance.md) · [Independent photographs](reviews/validation.md) · [Camera errors](registration.md) · [Whole brief](brief.md) · [Baseline](reviews/baseline-40.md) · [Ten rounds](reviews/extended-rounds.md)
+
+## Decision · 556abd8
+
+Accuracy **2**, realism **1**, coverage **2**. The target remains **3 / 3 / 3** for the whole 2026 building and setting. The volume hierarchy, main axes, roof survey and relationships among the fittings support the model at building scale. At close range the stair, vault topology, chapel overlap and missing sanctuary objects contradict photographs. Repeated glazing, unjointed ribs, block figures, shallow relief and lighting expose the model in both engines. The study covers the principal approaches, nave, galleries, choir, crypt, belfry and square. Access, hidden rooms, side altars, furnishings, street activity and the precise 2026 works remain incomplete.
+
+The final reviewers judged 40 fitted cameras in both engines. **All 80 outputs failed photographic realism.** In each renderer, 36 partially resembled the reference and four failed. The two review teams agreed on 34 partial results and two failures. Resolve the [six views that failed either review](reviews/acceptance.md) before promoting any camera. Four estimates and eight free views in each engine remain supplementary. At production resolution the palace stair and nave furnishings still fail, and none of the eight Cycles plates passes realism.
+
+The [evidence register](evidence.json) now contains 95 assigned photographs. Forty have a fitted camera, 45 supply feature evidence including the four estimates, and ten were withheld from fitting and modelling through the locked revision. Four historical context views stay separate. Only 18 of 40 fits meet both mean error targets. The other 22 remain individually documented. A small projection error alone cannot verify a surface, an opening or a scale.
+
+First obtain a measured section through gallery and choir. Recover both stair turns, three bosses and the crossing chain from opposite directions. Check the chapel flank against the street plan and the narrow west entrance against a ground-level photograph. Restore the left tabernacle and right shrine. Once the ten validation photographs inform changes, use new independent photographs for acceptance.
 
 ## Round ten · 556abd8
 
@@ -101,7 +111,7 @@ The same two reviewers judged every fitted camera in both engines at all three c
 | Round five · 4c69f12 | 40 | 33 | 7 | 40 |
 | Round ten · 556abd8 | 40 | 36 | 4 | 40 |
 
-The 85 assigned photographs comprise 40 fits and 45 supports. The four estimated views are drawn from those supports. Four historical context photographs and ten additional validation photographs are separate. In each engine the latter yielded five partial resemblances, four failures and one unverified view. Nine failed realism. No available view established the Three Kings altar. The ten extra sources remained outside the fitting and modelling process for this comparison.
+The 85 photographs available to the modelling team comprised 40 fits and 45 supports. The four estimated views are drawn from those supports. The independent reviewer checked the ten withheld photographs separately. In each engine the latter yielded five partial resemblances, four failures and one unverified view. Nine failed realism. No available view established the Three Kings altar. The ten extra sources remained outside the fitting and modelling process for this comparison.
 
 The north blind bays and both west approaches gained the three partial verdicts since round five. The remaining failures are the split stair screen, high view across the pews, crossing lamp and choir vault. The lamp hides less of the organ. New dark slots intrude beside the choir and the upper wall is too bare. The modelling and camera changes need separate tests before accepting the new overlap. The west approach outside the study boundary is inferred.
 

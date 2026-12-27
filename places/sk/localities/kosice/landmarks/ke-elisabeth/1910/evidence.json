@@ -96,6 +96,16 @@
     {"id": "KE-WM-53530624", "use": "context", "notes": "Southeast · apse and lower transept", "limits": "Later record. No evidence for the appearance of this feature in 1910 without a dated comparison."},
     {"id": "KE-WM-54777435", "use": "context", "notes": "Southeast · apse, crossing and transept", "limits": "Later record. No evidence for the appearance of this feature in 1910 without a dated comparison."},
     {"id": "KE-WM-80649081", "use": "context", "notes": "Northeast · spire, transept and tower", "limits": "Later record. No evidence for the appearance of this feature in 1910 without a dated comparison."},
-    {"id": "KE-WM-139698967", "use": "context", "notes": "Northwest · projecting clock bay", "limits": "Later record. No evidence for the appearance of this feature in 1910 without a dated comparison."}
+    {"id": "KE-WM-139698967", "use": "context", "notes": "Northwest · projecting clock bay", "limits": "Later record. No evidence for the appearance of this feature in 1910 without a dated comparison."},
+    {"id": "KE-IM-74074", "use": "exclude", "notes": "Alžbetina street and west front", "limits": "Modern photograph. No direct evidence of the 1910 state."},
+    {"id": "KE-WM-61979660", "use": "exclude", "notes": "West tower foot and narrow stepped access", "limits": "Modern photograph. No direct evidence of the 1910 state."},
+    {"id": "KE-WM-80657205", "use": "exclude", "notes": "Closed north doors, relief, plaque, stone and straps", "limits": "Modern photograph. No direct evidence of the 1910 state."},
+    {"id": "KE-WM-34069866", "use": "exclude", "notes": "Southeast apse, terrace and square", "limits": "Modern photograph. No direct evidence of the 1910 state."},
+    {"id": "KE-WM-180760611", "use": "exclude", "notes": "East approach in low sunlight", "limits": "Modern photograph. No direct evidence of the 1910 state."},
+    {"id": "KE-WM-131360532", "use": "exclude", "notes": "Canopy underside and tiers", "limits": "Modern photograph. No direct evidence of the 1910 state."},
+    {"id": "KE-WM-131363182", "use": "exclude", "notes": "Three Kings altar, its window and enclosures", "limits": "Modern photograph. No direct evidence of the 1910 state."},
+    {"id": "KE-WM-41185466", "use": "exclude", "notes": "EXIF orientation 8", "limits": "Modern photograph. No direct evidence of the 1910 state."},
+    {"id": "KE-WM-4250905", "use": "exclude", "notes": "Open retable, stone tabernacle and iron rail", "limits": "Modern photograph. No direct evidence of the 1910 state."},
+    {"id": "KE-WM-53025459", "use": "exclude", "notes": "Right pier shrine and sightline to the sanctuary", "limits": "Modern photograph. No direct evidence of the 1910 state."}
   ]
 }
