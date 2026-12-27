@@ -13,7 +13,8 @@ export const landmarks = [
   ['manor','Manor','Kaštieľ Šerédiovcov',26,162,78,2026],
   ['footbridge','Footbridge','Kamenec',75,59,54,2026],
   ['valley','Valley','Údolie',56,105,1100,2026],
-  ['homestead','Lab yard','Lab · modelový dvor',-200,205,26,2026,'demo']
+  ['homestead','Lab yard','Lab · modelový dvor',-200,205,26,2026,'demo'],
+  ['castle-1955','Castle · 1955','Makovica',0,0,205,1955,'castle']
 ].map(([id,label,title,u,v,span,year,kind='village'])=>Object.freeze({id,label,title,u,v,span,year,kind}));
 export const presets=landmarks.map(({title,u,v,span,year})=>[title+' · '+year,u,v,span,year]);
 export function lookup(key){

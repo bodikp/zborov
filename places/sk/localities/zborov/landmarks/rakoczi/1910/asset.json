@@ -7,10 +7,10 @@
   "entry": {
     "path": "../../../../../../../assets/scenes/heritage.js",
     "export": "buildStudy",
-    "key": "rakoczi"
+    "key": "rakoczi",
+    "year": 1910
   },
   "parameters": {},
-  "state": "1910",
   "lab": "heritage.html#rakoczi",
   "assembly": "rakoczi"
 }

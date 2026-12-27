@@ -25,10 +25,11 @@ for(const [year,{total,assigned,selected}] of Object.entries(regional.coverage))
   assert.equal(rows.length,total);
   const actual=rows.filter(r=>r.asset);
   assert.equal(actual.length,assigned);
+  assert.equal(api.occurrences('world:'+regional.place+'@'+year).filter(r=>r.role==='footprint').length,assigned);
   for(const {id,asset,parameters} of actual){
     api.resolve({asset,parameters});
     for(const key of [asset,parameters.roof])
-      assert(api.usedBy(key).some(u=>u.id===id && u.parent==='world:sk.zborov@'+year));
+      assert(api.usedBy(key).some(u=>u.id===id && u.parent==='world:'+regional.place+'@'+year));
   }
   for(const [key,{count}] of Object.entries(selected))
     assert.equal(actual.filter(r=>api.get(r.asset).entry.key===key).length,count);

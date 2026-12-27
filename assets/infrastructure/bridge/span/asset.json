@@ -42,5 +42,6 @@
       ],
       "required": true
     }
-  }
+  },
+  "lab": "production.html#footbridge"
 }

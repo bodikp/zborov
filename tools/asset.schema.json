@@ -37,6 +37,7 @@
         "path": {
           "type": "string"
         },
+        "year": {"type": "integer"},
         "export": {
           "type": "string"
         },

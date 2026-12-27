@@ -4,24 +4,24 @@ These example records illustrate the [file definitions](deliverables.md). The fi
 
 ## Asset
 
-A reusable gate has a base state. In `assets/components/gate/versions/base/asset.json` the generator belongs to the parent subject. Its origin is the hinge at grade.
+A reusable gate in `assets/infrastructure/gate/timber/asset.json` shares a finish with other buildings. Its origin is the hinge at grade.
 
 ```json
 {
-  "id": "gate",
-  "version": "base",
-  "kind": "component",
-  "entry": {"path": "../../src/gate.js", "export": "buildGate"},
+  "id": "infrastructure.gate.timber",
+  "kind": "infrastructure",
+  "entry": {"path": "../../../architecture/gate.js", "export": "buildGate"},
   "parameters": {
     "width": {"type": "number", "unit": "m", "min": 0.8, "max": 1.6, "default": 1.1},
-    "hinge": {"type": "string", "choices": ["left", "right"], "default": "left"}
+    "finish": {"type": "asset", "choices": ["material.architecture.joinery"], "default": "material.architecture.joinery"},
+    "hinge": {"type": "enum", "choices": ["left", "right"], "default": "left"}
   },
   "anchors": ["hinge", "latch"],
-  "dependencies": [{"id": "joinery", "version": "base"}]
+  "presets": {"wide": {"width": 1.6}}
 }
 ```
 
-The gate’s `evidence.json` can cite joinery descriptions, detail photographs and a measured drawing. None requires a camera fit. The two hinge settings below contribute to one gate review. For a landmark with direct comparisons see the [parish selection](../../research-evidence/SKILL.md#selection-for-a-version).
+The gate’s `evidence.json` can cite joinery descriptions, detail photographs and a measured drawing. None requires a camera fit. The two hinge settings below contribute to one gate review. For a landmark with direct comparisons see the [parish selection](../../research-evidence/SKILL.md#selection-for-an-asset-or-world).
 
 ## Scene
 
@@ -34,8 +34,8 @@ In `scenes/studies/gate-pair/base/scene.json` the second instance overrides one 
   "entry": "assets/scenes/gates.js#gatePair",
   "frame": {"origin": "west hinge", "units": "m", "up": "Y", "forward": "-Z", "datum": "test ground"},
   "instances": [
-    {"id": "west", "asset": "gate", "version": "base", "position": [0,0,0], "yaw": 0},
-    {"id": "east", "asset": "gate", "version": "base", "position": [4,0,0], "yaw": 0, "overrides": {"hinge": "right"}}
+    {"id": "west", "asset": "infrastructure.gate.timber", "transform": {"position": [0,0,0], "yaw": 0}},
+    {"id": "east", "asset": "infrastructure.gate.timber", "transform": {"position": [4,0,0], "yaw": 0}, "parameters": {"hinge": "right"}}
   ],
   "environment": {"light": "overcast", "ground": "level", "seed": 37},
   "views": [{"id": "approach", "eye": [2,1.65,8], "target": [2,1,0], "verticalFov": 45}]
@@ -62,4 +62,4 @@ In a hypothetical `worlds/sk/example/1955/world.json` the gate pair supplies pla
 
 The scene needs no verdict. The gate review might report a hinge intersecting its post at the widest setting. The world brief could target A1/R2/C1. A world reviewer might find the western entrance easy to reach and the eastern one blocked by a ditch. They can explain the difference directly in `review.md` without defining two areas or rescoring the hinge.
 
-For a larger example, review one Makovica Castle version as a whole. Use findings from the gate, wards and roofs to explain the decision and any unseen parts. When the castle is placed in a world, compare its skyline against the ridge and walk up to the gate. The world reviewer may discuss the approach and the village separately.
+For a larger example, review one dated Makovica Castle asset as a whole. Use findings from the gate, wards and roofs to explain the decision and any unseen parts. When the castle is placed in a world, compare its skyline against the ridge and walk up to the gate. The world reviewer may discuss the approach and the village separately.

@@ -26,7 +26,7 @@ import {dragPreference,motionPad} from '../renderer/navigation.js';
 const $=id=>document.getElementById(id);
 // These exterior studies use the village's historical shells. Keep them out
 // of the 2026 camera register and its isolated daylight pages.
-const studies=landmarks.filter(p=>['manor','sophia','margaret','chapel'].includes(p.id))
+const studies=landmarks.filter(p=>['manor','sophia','margaret','chapel','footbridge'].includes(p.id))
   .map(p=>({...p,id:p.id+'-1955',source:p.id,year:1955,label:p.label+' · Study',title:p.title+' · Approximate exterior'}));
 // The existing Lab yard is a removable inspection layer, separate from the
 // measured village. Reuse its position, lighting, controls and visitor camera.

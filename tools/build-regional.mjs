@@ -152,4 +152,4 @@ for(const year of [1955,2026]){
   console.log('Regional',year,{total,assigned,homes,excluded,shrubs});
 }
 for(const id of renovations.keys())assert([1955,2026].some(y=>estates[y].architecture.some(h=>h.id===id)),'Unmatched renovation '+id);
-if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify({sources,coverage,models,placements,crossings,castle,crowns,landmarkSurfaces}));
+if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify({place:'sk.zborov',sources,coverage,models,placements,crossings,castle,crowns,landmarkSurfaces}));

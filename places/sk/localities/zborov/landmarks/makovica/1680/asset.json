@@ -6,7 +6,8 @@
   "kind": "landmark",
   "entry": {
     "path": "../../../../../../../packages/world/fortress.js",
-    "export": "castle"
+    "export": "castle",
+    "year": 1680
   },
   "parameters": "castle",
   "frame": {
@@ -17,6 +18,5 @@
     "transform": "packages/world/atlas.js#grid"
   },
   "assembly": "packages/world/render.js",
-  "state": "1680",
   "lab": "world/?asset#castle-1680"
 }

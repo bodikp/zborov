@@ -1,6 +1,5 @@
 ---
 id: sk.zborov
-version: 1955
 era: "1955"
 scope: sk.zborov
 viewing: street

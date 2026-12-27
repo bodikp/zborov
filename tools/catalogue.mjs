@@ -34,9 +34,9 @@ const read=path=>readFileSync(path,'utf8');
 export async function buildCatalogue(regional) {
   const assets=records('asset'), sceneList=records('scene'), contexts=[],parts={},uses=[];
   const models=[...assets.values()].map(({record:a,folder})=>{
-    const {id,aliases,entry:{key,export:builder},parameters,presets,presetLabels,children}=a;
+    const {id,aliases,entry:{key,year,export:builder},parameters,presets,presetLabels,children}=a;
     const {scope,era}=frontmatter(read(join(folder,'brief.md')));
-    return {id,aliases,entry:{key,export:builder},parameters,presets,presetLabels,children,scope,era};
+    return {id,aliases,entry:{key,year,export:builder},parameters,presets,presetLabels,children,scope,era};
   });
   const api=createRegistry(models);
   const selectors=new Map();
@@ -57,7 +57,10 @@ export async function buildCatalogue(regional) {
   const parentScene=key=>'scene:'+key;
   for(const [key,{folder,record:s}] of sceneList) {
     const parent=parentScene(key);
-    contexts.push({id:parent,dir:relative('.',folder),href:s.lab?.href,title:s.lab?.title,worlds:[]});
+    const primary=s.instances.length===1?assets.get(s.instances[0].asset).record:null;
+    const useModel=primary?.kind==='landmark';
+    contexts.push({id:parent,dir:relative('.',folder),href:s.lab?.href??(useModel?primary.lab:undefined),
+      title:s.lab?.title,worlds:[]});
     for(const {asset,id,preset,parameters,transform,assembly} of s.instances)
       uses.push({parent,asset,id,preset,parameters,transform,assembly,role:'scene'});
   }
@@ -199,6 +202,9 @@ export async function buildCatalogue(regional) {
     const key=[...sceneList].find(([,s])=>s.folder.endsWith(join('studies',name,'base')))?.[0] ??
       (def.id==='bays'?'examples.construction-bays@base':'examples.farmstead@'+def.year);
     const parent=parentScene(key);
+    const context=contexts.find(c=>c.id===parent);
+    context.title??={en:def.en,sk:def.sk};
+    context.href??='#scenes/'+def.id+'/orbit';
     const counts=new Map();
     for(const {kind,form,variant} of landscape(def).entries){
       const preset=specimen(kind,sizes[form],variant).id;

@@ -104,7 +104,7 @@ export function expandControls(states) {
     tree:treeControls,household:householdControls,profile:profileControls,
     regional:key=>regionalControls(key,k=>lookup('finishMaps',k)),
     frontage:frontageControls,shrub:shrubControls,
-    castle:(_,m)=>castleControls(m.state),
+    castle:(_,m)=>castleControls(m.entry.year),
     tile:key=>({parameters:{n:choice([128,256,512,1024,2048],1024),seed:seed(17),
       wear:number(.65,0,1),wet:number(0,0,1),width:number(.5,0,1),
       partner:{type:'asset',choices:finishes.filter(f=>f.id!==key).map(f=>lookup('makeTile',f.id))}}}),

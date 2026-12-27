@@ -1,4 +1,4 @@
-// Public runtime files only. A new subject's src/, files/, versions/ and review
+// Public runtime files only. A new subject's src/, files/, history/ and review
 // records need an explicit runtime export, even when nested below these roots.
 import {copyFileSync, lstatSync, mkdirSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';

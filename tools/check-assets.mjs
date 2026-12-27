@@ -20,6 +20,7 @@ export function checkAsset(a) {
   assert(keyPattern.test(a.id) && !('version' in a), 'Invalid ID or obsolete asset version');
   assert(schema.properties.kind.enum.includes(a.kind),'Unknown kind '+a.kind);
   assert(a.entry.path && key(a.entry.export),'Missing implementation');
+  if ('year' in a.entry) assert(Number.isInteger(a.entry.year),'Invalid fixed year');
   if ('key' in a.entry) assert(key(a.entry.key),'Invalid model key');
   if ('lab' in a) assert(/^(?:[a-z0-9-]+\.html|world\/\?asset)?#[\w/-]+$/.test(a.lab),'Expected a local Lab route');
   assert(mapping(a.parameters),'Resolve the parameter registry first');

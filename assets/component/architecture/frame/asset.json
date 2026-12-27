@@ -8,5 +8,6 @@
     "path": "../../../architecture/components.js",
     "export": "frame"
   },
-  "parameters": {}
+  "parameters": {},
+  "lab": "houses.html#frontage-end"
 }

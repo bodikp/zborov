@@ -1,6 +1,6 @@
 # Landmark judge v1
 
-For a new version supply `brief.md` as the parity brief and `evidence.json` as the period selection. A comparison with visibility limits is a Partial view. Keep the held-out evidence distinct from fit points. For existing studies the period file carries both parts.
+For a new physical state supply `brief.md` as the parity brief and `evidence.json` as the period selection. A comparison with visibility limits is a Partial view. Keep the held-out evidence distinct from fit points. For existing studies the period file carries both parts.
 
 Give a separate reviewer the exact text between the prompt markers below, followed by the run inputs. Supply original references and unannotated renders. Withhold the builder's preferred verdict. Ask a fresh reviewer for a blind assessment when one is needed. Record prior exposure. Keep the prompt version in the review and increment it when the instructions change.
 
