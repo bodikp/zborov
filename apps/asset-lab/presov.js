@@ -1,9 +1,20 @@
-import {shots} from './presov-views.js';
+import {shots as gallery} from './presov-views.js';
+import {streetViews,plan} from './presov-plan.js';
+const shots={...gallery,...streetViews};
 import {compose} from './assets/scenes/presov.js';
 
-const $=id=>document.getElementById(id), keys=Object.keys(shots);
+const $=id=>document.getElementById(id), keys=Object.keys(gallery);
+const showPosition=plan($('plan'),shots);
+for(const id of Object.keys(streetViews).sort()){
+  const a=document.createElement('a');
+  a.href='#'+id;a.textContent=id.slice(6);a.setAttribute('aria-label',streetViews[id].title);
+  $('addresses').append(a);
+}
+document.querySelector('.frontagePlan').addEventListener('click',event=>{
+  if(event.target.closest('a'))document.querySelector('.window').scrollIntoView({block:'start'});
+});
 const buttons=new Map();
-let live,loading,exploring=false,key;
+let live,loading,exploring=false,key,missing=false;
 
 function notice(text){
   $('status').textContent=text;
@@ -12,6 +23,7 @@ function notice(text){
 function failed(){
   live?.dispose();live=null;
   $('explore').disabled=true;
+  if(shots[key]?.way){location.hash='overview';return}
   mode(false);
   notice('3D unavailable. Try a browser with WebGL 2.');
 }
@@ -55,7 +67,7 @@ function updateList(){
   }
 }
 $('filter').onchange=()=>{
-  if(!matches(key))location.hash=keys.find(matches);
+  if(shots[key]?.way||!matches(key))location.hash=keys.find(matches);
   else updateList();
 };
 function select(){
@@ -64,6 +76,9 @@ function select(){
   const v=shots[key];
   if(!matches(key))$('filter').value='all';
   updateList();
+  showPosition(key,v);
+  $('render').disabled=missing||!!v.way;
+  for(const a of $('addresses').children)a.classList.toggle('here',a.hash==='#'+key);
   $('reference').textContent=v.fit?'Source photograph ↗':'Related photograph ↗';
   $('metrics').hidden=!v.fit;
   $('metrics').textContent=v.fit?
@@ -72,12 +87,19 @@ function select(){
   $('title').textContent=v.title;
   $('number').textContent=v.label;
   $('reference').href='photos.html?town=presov#PO-WM-'+v.ref;
+  if(v.way){
+    $('reference').href='https://www.openstreetmap.org/way/'+v.way;
+    $('reference').textContent='Street line on OpenStreetMap ↗';
+    if($('explore').disabled){notice('This frontage needs WebGL 2.');return}
+    mode(true);
+    return;
+  }
   $('still').alt=v.title+' · '+v.label;
   if(!$('render').disabled)$('still').src='presov/'+key+'.jpg';
   if(exploring)live?.show(v);
 }
 function step(n){
-  const list=keys.filter(matches);
+  const list=shots[key].way?Object.keys(streetViews).sort():keys.filter(matches);
   location.hash=list[(list.indexOf(key)+list.length+n)%list.length];
 }
 for(const [i,k] of keys.entries()){
@@ -98,9 +120,10 @@ $('afternoon').onchange=()=>live?.daylight($('afternoon').checked);
 $('render').onclick=()=>mode(false);
 $('explore').onclick=()=>mode(true);
 $('still').onerror=()=>{
+  missing=true;
   $('render').disabled=true;
   if(!$('explore').disabled)mode(true);
   else notice('This study needs WebGL 2 or the rendered views.');
 };
 window.addEventListener('hashchange',select);
-select();mode(false);
+mode(false);select();

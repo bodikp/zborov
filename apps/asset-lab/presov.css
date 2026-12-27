@@ -28,3 +28,12 @@
   #views button strong{font-size:14px}
   #views img{width:60px}
 }
+.frontagePlan{border-top:1px solid var(--rule);padding:24px 0;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+.frontagePlan p{font-size:15px;line-height:1.5}
+.frontagePlan nav{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 22px}
+.frontagePlan nav a{font-size:14px;border-radius:6px;padding:9px 12px;background:var(--wash);text-decoration:none;font-weight:600}
+.frontagePlan nav a:hover,.frontagePlan nav a.here{background:var(--ink);color:#fff}
+#plan{width:100%;max-height:510px;background:#ece9de;border-radius:13px;fill:white;text-anchor:middle;font-size:5px;font-weight:650}
+#plan a polygon{stroke:#f8f5eb;stroke-width:.35px}
+#plan a:is(:hover,:focus,.here) polygon{fill:#b74419;stroke:#88391c;stroke-width:.8px}
+@media(max-width:660px){.frontagePlan{grid-template-columns:1fr}}

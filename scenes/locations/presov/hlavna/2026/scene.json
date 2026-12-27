@@ -215,6 +215,10 @@
       "definition": "assets/scenes/presov.js#shots.trojica"
     },
     {
+      "id": "doorway",
+      "definition": "assets/scenes/presov.js#shots.doorway"
+    },
+    {
       "id": "choir",
       "definition": "assets/scenes/presov.js#shots.choir"
     },
@@ -249,6 +253,50 @@
     {
       "id": "passage",
       "definition": "assets/scenes/presov.js#shots.passage"
+    },
+    {
+      "id": "PO-S",
+      "definition": "places/sk/localities/presov/landmarks/mikulas/2026/cameras.json#PO-S"
+    },
+    {
+      "id": "PO-B",
+      "definition": "places/sk/localities/presov/landmarks/palac/2026/cameras.json#PO-B"
+    },
+    {
+      "id": "PO-T",
+      "definition": "places/sk/localities/presov/landmarks/trojica/2026/cameras.json#PO-T"
+    },
+    {
+      "id": "front-81",
+      "definition": "apps/asset-lab/presov-plan.js#streetViews"
+    },
+    {
+      "id": "front-82",
+      "definition": "apps/asset-lab/presov-plan.js#streetViews"
+    },
+    {
+      "id": "front-83",
+      "definition": "apps/asset-lab/presov-plan.js#streetViews"
+    },
+    {
+      "id": "front-84",
+      "definition": "apps/asset-lab/presov-plan.js#streetViews"
+    },
+    {
+      "id": "front-85",
+      "definition": "apps/asset-lab/presov-plan.js#streetViews"
+    },
+    {
+      "id": "front-87",
+      "definition": "apps/asset-lab/presov-plan.js#streetViews"
+    },
+    {
+      "id": "front-88",
+      "definition": "apps/asset-lab/presov-plan.js#streetViews"
+    },
+    {
+      "id": "front-90",
+      "definition": "apps/asset-lab/presov-plan.js#streetViews"
     }
   ],
   "lab": {
