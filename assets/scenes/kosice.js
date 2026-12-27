@@ -304,7 +304,7 @@ export function compose({materials=true}={}){
 // Local, range-limited fill in the enclosed rooms. Shares the same
 // origins for the orbit scene and the photographic comparisons.
 export function cathedralLights(){
-  return [[40.79,6.2,-9.5,0xffddb1,47,12],[42,12,-6.1,0xe6f1ff,72,14],
+  return [[38.95,5.74,-9.5,0xffddb1,47,12],[42,12,-6.1,0xe6f1ff,72,14],
     [52.3,8.4,-9.5,0xffdfab,42,10],[61,8,-9.5,0xffebc3,71,10],
     [49,-2.4,-19,0xffd3a5,9,5],[18,37.5,-22,0xc7e2ff,12,5]]
     .map(([x,y,z,tint,power,range])=>{

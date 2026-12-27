@@ -12,36 +12,56 @@ function pendant(batch,x,y){
     [y-.23,.3,gold,metal],[y+.33,.07,bronze,metal],[y+.62,.18,gold,metal],
     [y+1,.018,bronze,metal],[23.7,.018,iron,metal]]);
   for(const k of [0,1]){
-    const r=k?.83:1.65,h=y-k*.58;
+    const r=k?.87:1.739,h=y-k*.415;
     for(let j=0;j<20;j++){
       const a=j*tau/20,f=elevation(batch,wall(x,axis,a));
       const p=t=>[x+Math.cos(a+t)*r,h,axis+Math.sin(a+t)*r];
       const A=p(0),B=p(tau/20);
       d.quad(metal,bronze,A,B,[B[0],h+.115,B[2]],[A[0],h+.115,A[2]]);
-      f.strip(metal,gold,[0,h-.34],[r,h],0,.039);
+      // Alternating cast scrolls join the lower circlet and outer lamps.
+      const point=t=>[t*r,h-.34+.34*t-.161*Math.sin(2*pi*t)];
+      for(let i=0;i<9;i++)f.strip(metal,j%2?gold:bronze,point(i/9),point((i+1)/9),0,.043);
+      f.ring(metal,bronze,.71*r,h+.043,.005,.16,.029,14);
+      f.ring(metal,gold,.44*r,h-.203,.005,.099,.022,11);
       if(j%4===0)f.strip(metal,bronze,[0,y+1.3],[r,h],0,.026);
       const [u,,v]=A;
-      turn(batch,u,v,[[h-.46,.002],[h-.34,.057,pale,'glass'],[h-.13,.022,gold,metal],
-        [h+.03,.1,bronze,metal],[h+.13,.045,gold,metal],[h+.22,.077,0xffefce,'skim'],
-        [h+.32,0,0xfff4e1,'skim']],6);
+      turn(batch,u,v,[[h-.255,0],[h-.178,.046,bronze,metal],[h-.116,.023,gold,metal],
+        [h+.046,.085,bronze,metal],[h+.094,.115,gold,metal],[h+.158,.038,bronze,metal],
+        [h+.218,.061,pale,'skim'],[h+.302,.107,0xffefce,'skim'],
+        [h+.32,.094,0xfff4e1,'skim'],[h+.297,0,0xf6dc94,'skim']],10);
     }
   }
 }
 
 function medallion(batch){
-  const x=51.23,y=7.07;
+  const x=51.65,y=7.63;
   turn(batch,x,axis,[[y+1.46,.052],[y+1.76,.09,gold,metal],[y+2,.019,bronze,metal],[23.6,.019,iron,metal]]);
   const f=elevation(batch,wall(x,axis,pi/2));
   const pt=(t,r)=>[Math.sin(t)*r,y+1.37*Math.cos(t)*r];
   for(let j=0;j<48;j++){
     const a=tau*j/48,b=tau*(j+1)/48;
-    for(const [r,w,c] of [[1.13,.08,gold],[1.02,.153,0x394853],[.918,.063,gold]])
+    for(const [r,w,c] of [[1.13,.08,gold],[1.02,.153,0x1b365a],[.918,.063,gold]])
       f.strip(metal,c,pt(a,r),pt(b,r),0,w);
-    f.strip(metal,gold,pt(a,.96),pt(a,j%3?1.44:1.59),.004,.026);
+    const ray=(t,side)=>{
+      const curl=j%2?.039*Math.sin(t*2*pi):0;
+      return [...pt(a+curl+side*.031*(1-t),1.141+t*(j%2?.29:.47)),side?0:.046];
+    };
+    for(let k=0;k<9;k++)for(const side of [-1,1])
+      f.quad(metal,side<0?0xe4a032:gold,ray(k/9,side),ray(k/9,0),ray((k+1)/9,0),ray((k+1)/9,side));
     f.strip(metal,gold,pt(a,.93),pt(a,.63),.004,.019);
-    if(j%3===0)f.ring(metal,gold,...pt(a,1.035),.012,.074,.033,9);
+    const [u,v]=pt(a,1.03);
+    for(const s of [-1,1]){
+      if(j%3===0){
+        f.ring(metal,gold,u,v,s*.021,.085,.038,14);
+        f.ring('skim',0xefcf9d,u,v,s*.023,.036,.066,13);
+      }else{
+        for(let k=0;k<5;k++)f.ring(metal,0xf9d785,u+.039*Math.sin(k*tau/5),
+          v+.039*Math.cos(k*tau/5),s*.022,.014,.026,6);
+        f.ring('skim',0x8a1918,u,v,s*.026,.017,.034,9);
+      }
+    }
   }
-  turn(batch,x,axis,[[y-1.22,0],[y-.94,.26,bronze,metal],[y-.78,.23,gold,metal],
+  turn(batch,x,axis,[[y-1.24,0],[y-1.16,.201,0x263548,metal],[y-.98,.274,0x36475b,metal],[y-.78,.23,gold,metal],
     [y-.73,.33,0x902618,'joinery'],[y+.05,.17,0xbf3820,'joinery'],[y+.47,.32,gold,metal],
     [y+.57,.11,bronze,'joinery'],[y+.74,.173,0xefbd89,'joinery'],[y+.91,.1,bronze,'joinery'],
     [y+1.03,.15,gold,metal]],10);
@@ -155,7 +175,7 @@ function crypt(batch){
   identify(batch,'interior.crypt.tombs');
   // The wider photograph catches the end of a warmer tomb at the right.
   // The long shield face is visible from the central aisle.
-  const side=elevation(batch,wall(47.31,z+2.78,pi));
+  const side=elevation(batch,wall(47.07,z+3.16,pi));
   for(const [y,w,h,depth] of [[.078,3.2,.156,1.61],[.231,2.96,.151,1.46],[.59,2.53,.32,1.14],
     [.943,2.83,.437,1.294],[1.188,3.01,.112,1.362],[1.32,2.931,.148,1.29],[1.484,2.832,.184,1.141]]){
     side.box(stone,0xc3a170,0,floor+y,0,w,h,depth);
@@ -238,13 +258,13 @@ function belfry(batch){
   }
   for(let j=0;j<18;j++)back.box(metal,iron,0,34.98+j*.315,.03,.53,.039,.059);
   // Keep the frame inside the octagon of Sigismund's tower.
-  for(const h of [34.5,40.95])d.box('boards',0x6d543c,x,h,z,6.06,.26,6.06);
+  for(const h of [34.5,40.95])d.box('boards',0x6d543c,x,h,z,6.06,.26,6.28);
   for(let j=0;j<8;j++){
     const a=j*pi/4,f=elevation(batch,wall(x,z,a));
     f.box('dressedCourse',j%3?0x917e68:0x736755,0,37.73,-3.38,2.84,6.42,.22);
     if(j%2)continue;
     const u=j===0?-.844:0;
-    f.arch('skim',0xfff5da,u,35.41,-3.24,1.6,4.9,1.15,.26,0x9d8b70);
+    f.arch('skim',0xfff5da,u,35.41,-3.24,1.6,4.9,1.15,.158,0x9d8b70);
     for(const a of [-.48,.48])f.box(metal,iron,u+a,37.47,-3.19,.038,4.17,.04);
     for(let k=0;k<6;k++)f.box(metal,iron,u,35.6+k*.66,-3.17,1.69,.033,.04);
   }
@@ -335,7 +355,7 @@ function belfry(batch){
 
 export function fittings(batch){
   identify(batch,'interior.crossing.chandelier');
-  pendant(batch,40.79,6.41);
+  pendant(batch,38.95,5.57);
   identify(batch,'interior.nave.medallion');
   medallion(batch);
   identify(batch,'interior.crypt');

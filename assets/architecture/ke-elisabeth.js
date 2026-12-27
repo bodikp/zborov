@@ -650,11 +650,14 @@ function aisle(batch,points){
 // Four independent strips give rise/run of 1.93–1.96. A short outward
 // flare clears the coping without extrapolating the fitted pitch to the drip.
 function steepRoof(f,length){
-  hip(f,'glazedScale',0xffffff,0,0,length,10,23.55,9.7,length,false);
-  const a=length/2;
-  for(const s of [-1,1]){
-    f.quad('glazedScale',0xffffff,[-a,23.55,5*s],[a,23.55,5*s],[a,23.34,5.71*s],[-a,23.34,5.71*s]);
-    f.box('metal',bronze,0,23.31,s*5.69,length,.14,.13);
+  // Both ridges meet at the same height. Cut each roof to the diagonal
+  // valleys so the opposite eaves cannot enter the star vault below.
+  for(const s of [-1,1])for(const t of [-1,1]){
+    const a=t*length/2;
+    f.quad('glazedScale',0xffffff,[t*5,23.55,s*5],[a,23.55,s*5],[a,33.25,0],[0,33.25,0]);
+    f.quad('glazedScale',0xffffff,[t*5,23.55,s*5],[a,23.55,s*5],
+      [a,23.34,s*5.71],[t*5.71,23.34,s*5.71]);
+    f.box('metal',bronze,(a+t*5.64)/2,23.31,s*5.69,length/2-5.64,.14,.13);
   }
 }
 

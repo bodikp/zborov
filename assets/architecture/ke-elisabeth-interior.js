@@ -313,9 +313,14 @@ function gallery(batch){
   back.arch('skim',0xe1d6bd,0,2.61,.23,2.46,2.9,1.91,.08,wood);
   for(const side of [-1,1]){
     back.box('joinery',0x967b5b,.31*side,3.87,.285,.036,2.12,.044);
-    const fork=t=>[side*.78*t*t,2.58+1.61*t];
+    const head=t=>[side*.925*(2*Math.cos(t*pi/3)-1),2.84+1.984*Math.sin(t*pi/3)];
+    moulding(f,'joinery',ebony,head,-1.78,.113,19);
+    f.box('joinery',ebony,side*.925,1.47,-1.78,.222,2.84,.217);
+    // End the Y at the inner edge of the arched screen.
+    const fork=t=>[side*.568*t*t,2.58+1.414*t];
     moulding(f,'joinery',ebony,fork,-1.78,.077,16);
   }
+  f.box('joinery',ebony,0,2.671,-1.78,1.92,.186,.179);
   f.box('joinery',ebony,0,1.42,-1.78,.159,2.41,.151);
   for(let i=-2;i<=2;i++)back.box('joinery',wood,i*.48,3.48,.32,.068,1.81,.1);
   back.box('joinery',wood,0,3.1,.32,2.69,.096,.096);
@@ -740,17 +745,18 @@ function southGallery(batch){
 function benches(batch){
   const d=elevation(batch);
   for(const side of [-1,1])for(const x of [26.9,28,29.1,30.2,31.3,32.4,33.5,34.6,35.7,43.67,44.77,45.87,46.97,48.07,49.17,50.27,51.37,52.47,53.57]){
-    if(side===-1&&x>43&&x<47.5)continue;
-    const z=axis+side*2.65;
-    d.box('boards',wood,x,.54,z,.46,.092,2.48);
-    d.box('skim',0x981920,x,.622,z,.448,.073,2.34);
-    d.box('boards',ebony,x-.27,.78,z,.088,.71,2.36);
-    d.box('boards',wood,x-.27,1.14,z,.14,.084,2.62);
+    // On the pulpit side stop before the fence, preserving the aisle.
+    const cut=side===-1&&x>43&&x<47.5?1.31:0;
+    const z=axis+side*(2.65-cut/2),r=1.24-cut/2;
+    d.box('boards',wood,x,.54,z,.46,.092,2*r);
+    d.box('skim',0x981920,x,.622,z,.448,.073,2*r-.14);
+    d.box('boards',ebony,x-.27,.78,z,.088,.71,2*r-.12);
+    d.box('boards',wood,x-.27,1.14,z,.14,.084,2*r+.14);
     for(const s of [-1,1]){
-      d.box('joinery',ebony,x,.58,z+s*1.24,.68,1.01,.12);
-      d.box('joinery',wood,x,.16,z+s*1.24,.77,.18,.18);
-      d.box('joinery',wood,x,1.08,z+s*1.24,.73,.08,.18);
-      const f=face(batch,x,z+s*1.3,s===1?0:pi);
+      d.box('joinery',ebony,x,.58,z+s*r,.68,1.01,.12);
+      d.box('joinery',wood,x,.16,z+s*r,.77,.18,.18);
+      d.box('joinery',wood,x,1.08,z+s*r,.73,.08,.18);
+      const f=face(batch,x,z+s*(r+.06),s===1?0:pi);
       // End carving is bedded into the side cheek. Carry the applied
       // scrolls on a projecting panel, including at grazing angles.
       f.box('joinery',wood,0,.687,.026,.599,.818,.074);
