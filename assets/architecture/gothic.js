@@ -158,12 +158,12 @@ export function paintedLancets(f,x,y,z,w,h,order){
 
 // Open stages of a timber pinnacle, with crockets at each arris. The
 // height includes the terminal knop. The local frame has +z facing out.
-export function openPinnacle(f,x,y,z,r,h,stages=2,wood=0x492921,gilt=0xc39043){
+export function openPinnacle(f,x,y,z,r,h,stages=2,wood=0x492921,gilt=0xc39043,finish='joinery'){
   const course=h*.585/stages;
   const at=(angle,w,v)=>[x+w*Math.cos(angle),y+v,z+w*Math.sin(angle)];
   const crown=(v,w)=>{
     for(const [a,s] of [[0,1],[.42,1.111],[.81,.85]]){
-      f.box('joinery',a===.42?gilt:wood,x,y+v+a*r*.276,z,2*w*s,r*.121,2*w*s);
+      f.box(finish,a===.42?gilt:wood,x,y+v+a*r*.276,z,2*w*s,r*.121,2*w*s);
     }
   };
   for(let i=0;i<=stages;i++){
@@ -173,25 +173,60 @@ export function openPinnacle(f,x,y,z,r,h,stages=2,wood=0x492921,gilt=0xc39043){
     for(const s of [-1,1])for(const t of [-1,1]){
       const p=(u,a,b)=>[x+s*w*(1-.55*u/(stages-i*.55))+a*w*.103,y+v+course*u,z+t*w*.73+b*w*.097];
       for(const side of [-1,1]){
-        f.quad('joinery',side===1?gilt:wood,p(0,-1,side),p(1,-1,side),p(1,1,side),p(0,1,side));
-        f.quad('joinery',wood,p(0,side,-1),p(1,side,-1),p(1,side,1),p(0,side,1));
+        f.quad(finish,side===1?gilt:wood,p(0,-1,side),p(1,-1,side),p(1,1,side),p(0,1,side));
+        f.quad(finish,wood,p(0,side,-1),p(1,side,-1),p(1,side,1),p(0,side,1));
       }
     }
-    ogee(f,'joinery',gilt,x,y+v+course*.44,z+.71*w,1.64*w,course*.52,w*.053);
+    ogee(f,finish,gilt,x,y+v+course*.44,z+.71*w,1.64*w,course*.52,w*.053);
   }
   for(let i=0;i<6;i++){
     const a=i*Math.PI/3,b=a+Math.PI/3;
     const p=(u,t)=>at(u,r*.59*(1-t),h*(.585+t*.415));
     const top=p(a,1);
-    f.quad('joinery',i%2?wood:gilt,p(a,0),p(b,0),top,top);
+    f.quad(finish,i%2?wood:gilt,p(a,0),p(b,0),top,top);
   }
   for(let i=1;i<6;i++){
     const w=r*(.53-.058*i);
     const v=h*(.6+i*.058);
     for(const sign of [-1,1])
-      f.strip('metal',gilt,[x+sign*w*.78,y+v],[x+sign*w*1.494,y+v+.46*w],z,w*.448);
+      f.strip(finish==='joinery'?'metal':finish,gilt,[x+sign*w*.78,y+v],[x+sign*w*1.494,y+v+.46*w],z,w*.448);
   }
-  f.box('metal',gilt,x,y+h*.97,z,r*.304,r*.316,r*.304);
+  f.box(finish==='joinery'?'metal':finish,gilt,x,y+h*.97,z,r*.304,r*.316,r*.304);
+}
+
+// Paired, opposed mouchettes around a central upright. The stone returns
+// through the screen at each cusp, preserving the open spaces between.
+export function flamboyantRoundel(f,u,y,z,r,depth,colour=0xe4dbca){
+  const tau=2*Math.PI;
+  function bar(path,width,n){
+    let prev;
+    for(let i=0;i<=n;i++){
+      const t=i/n,[x0,y0]=path(Math.max(0,t-.001)),[x1,y1]=path(Math.min(1,t+.001));
+      const [x,h]=path(t),k=r*width/Math.hypot(x1-x0,y1-y0);
+      const ring=[[-1,0],[1,0],[1,.8],[.56,1],[-.56,1],[-1,.8]].map(([b,d])=>
+        [u+x*r+b*k*(y1-y0),y+h*r-b*k*(x1-x0),z+d*depth]);
+      if(prev)for(let j=0;j<6;j++){
+        const next=(j+1)%6;
+        f.quad('carvedStone',colour,prev[j],ring[j],ring[next],prev[next],j%4===1?.76:.97);
+      }
+      prev=ring;
+    }
+  }
+  bar(t=>[Math.cos(t*tau),Math.sin(t*tau)],.088,32);
+  bar(t=>[0,2*t-1],.065,2);
+  for(const s of [-1,1]){
+    const curve=(a,b,c,d)=>t=>{
+      const q=1-t;
+      return a.map((v,i)=>s*(v*q**3+3*b[i]*q*q*t+3*c[i]*t*t*q+d[i]*t**3));
+    };
+    bar(curve([0,1],[.1,.208],[.847,.411],[.853,-.154]),.079,12);
+    bar(curve([.853,-.154],[.821,-.568],[.136,-.727],[0,-.958]),.074,11);
+    bar(curve([0,-.218],[.095,-.492],[.323,-.528],[.341,-.267]),.054,8);
+    bar(curve([.341,-.267],[.675,-.592],[.885,-.15],[.656,-.063]),.055,9);
+    bar(curve([.656,-.063],[.724,.27],[.402,.263],[.307,.103]),.05,8);
+    bar(curve([.307,.103],[.212,.321],[.027,.262],[0,.088]),.05,6);
+    bar(curve([.163,.598],[.396,.487],[.572,.673],[.438,.855]),.042,7);
+  }
 }
 
 // Four lobes carved through a diamond. The observer sees a small

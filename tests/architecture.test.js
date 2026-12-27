@@ -5,7 +5,7 @@ import {families,familyById,planting} from '../assets/architecture/catalog.js';
 import {chooseFamily,resolveHouse,sample} from '../assets/architecture/resolve.js';
 import {construction} from '../assets/architecture/batch.js';
 import {elevation} from '../assets/architecture/stonework.js';
-import {piercedDiamond,romanHours,floralBoss} from '../assets/architecture/gothic.js';
+import {piercedDiamond,romanHours,floralBoss,flamboyantRoundel} from '../assets/architecture/gothic.js';
 import {buildHouse} from '../assets/architecture/house.js';
 import {finishLibrary} from '../assets/materials/architecture.js';
 import {shrub} from '../assets/vegetation/shrubs.js';
@@ -104,6 +104,23 @@ test('carved bosses follow the relief plane and project beyond the folded petals
     const [centre]=probe(.004),[petal]=probe(.077);
     assert(centre.point.y<petal.point.y&&petal.point.y<1.9);
     assert.equal(probe(.125).length,0);
+  }finally{
+    for(const mesh of group.children){mesh.geometry.dispose();mesh.material.dispose()}
+  }
+});
+
+test('the opposed stone scrolls have two clear openings and a continuous vertical bar',()=>{
+  const batch=construction();
+  flamboyantRoundel(elevation(batch),0,0,0,1,.136);
+  const group=batch.finish(new T.Group());
+  try{
+    const hits=(x,y)=>new T.Raycaster(new T.Vector3(x,y,1),new T.Vector3(0,0,-1)).intersectObject(group);
+    for(const sign of [-1,1]){
+      assert.equal(hits(sign*.32,0).length,0);
+      assert(hits(sign*.96,0).length>0);
+      assert(hits(0,sign*.49).length>0);
+      assert.equal(hits(sign*1.13,0).length,0);
+    }
   }finally{
     for(const mesh of group.children){mesh.geometry.dispose();mesh.material.dispose()}
   }

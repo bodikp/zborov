@@ -108,6 +108,7 @@ This selection covers the envelope, approaches, nave, side spaces, furnishings, 
 | [KE-WM-53025455](https://commons.wikimedia.org/wiki/File:Kosice_23.jpg) | 2016-07-15 | — | A four-light window under a stepped tracery pattern. The eastern transept return shows glass. The clock tower is sunlit while the lower relief lies in shadow. |
 | [KE-DSA-21](https://domsvalzbety.sk/galeria/) | — | — | West tower beside the left portal. A low capped stair sits left of the tall light, with a short flight, wood door, peaked stone surround and single slit. Two dark openings behind it. Confirm the offset against KE-WM-11395408. Gallery credit dates neither exposure. |
 | [KE-DSA-06](https://domsvalzbety.sk/galeria/) | — | — | Looking up past the pale pulpit. A coloured medallion, gilt relief in radial fields and stepped octagonal rim are visible in front of the pier. Two large openings in the raking screen. Compare KE-FM-335234 for the visible depth. |
+| [KE-WM-11119335](https://commons.wikimedia.org/wiki/File:Kazate%C4%BEnicaSv.Al%C5%BEbeta.jpg) | 2010-07-31 | — | The outer rail turns behind a carved post. One clear pair of S-shaped fields in KE-DSA-06, a further complete field and part of a fourth in this view. Red textile hides part of the first pair. EXIF gives 21 July 2010. Keep both dates. |
 
 ## Independent checks for 2026
 

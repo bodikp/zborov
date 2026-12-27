@@ -1,7 +1,7 @@
 // Košice, St Elisabeth. KE-DSA-06 and KE-FM-335234 show the carved
 // sounding board from below. The ornament is interpreted at street scale.
 import {identify} from './ke-elisabeth-parts.js';
-import {moulding,ogee,openPinnacle,floralBoss} from './gothic.js';
+import {moulding,ogee,openPinnacle,floralBoss,flamboyantRoundel} from './gothic.js';
 import {turn,elevation,wall} from './stonework.js';
 
 const pi=Math.PI,stone='bandStone',chalk=0xe6e1d8,ash=0x9e948e,grey=0x817773,
@@ -131,7 +131,7 @@ function medallion(batch,x,z,key){
 }
 
 export function pulpit(batch,figure){
-  const x=44,z=-13.7,d=elevation(batch),gold=0xb37532;
+  const x=44,z=-13.7,gold=0xb37532;
   // Free-standing shafts under the pierced gallery. Leave the dark
   // openings deep enough to read against the stone pier behind them.
   turn(batch,x,z,[[.06,.88],[.21,.88,ash],[.313,.795,chalk],[.56,.48,grey],
@@ -213,18 +213,8 @@ export function pulpit(batch,figure){
       [8.23,.126,wood,'joinery'],[8.96,.016,wood,'joinery']],5);
     for(const s of [-1,1])f.strip('joinery',gold,[s*.33,6.68],[0,7.87],-.32,.051);
   }
+  pulpitStair(batch,x,z,figure);
   const f=face(batch,x,z,0);
-  identify(batch,'interior.nave.pulpit.stair');
-  for(const h of [2.81,3.88,3.99])f.strip(stone,chalk,[.66,h],[3.91,h-2.55],.56,.137);
-  for(let i=0;i<6;i++){
-    const x=1.05+.47*i,y=3.24-i*.369;
-    for(const [r,z] of [[.251,.5],[.291,.58]])
-      moulding(f,'skim',chalk,t=>[x+r*Math.cos(t*2*pi),y+r*Math.sin(t*2*pi)],z,.039,18);
-    for(let j=0;j<4;j++){
-      const a=pi*j/2;
-      f.ring('skim',0xd9ccb7,x+.13*Math.cos(a),y+.13*Math.sin(a),.612,.108,.033,11);
-    }
-  }
   identify(batch,'interior.nave.pulpit.fence');
   for(let i=-6;i<=9;i++){
     const u=i*.228;
@@ -233,9 +223,91 @@ export function pulpit(batch,figure){
     f.strip('metal',ebony,[u,1.51],[u,1.78],1.402,.059);
   }
   for(const y of [.34,1.16,1.52])f.box('metal',ebony,.34,y,1.38,3.66,.046,.049);
-  identify(batch,'interior.nave.pulpit.stair');
-  for(let i=0;i<13;i++){
-    d.box(stone,chalk,x+.8+i*.25,2.66-i*.196,z,.27,.23,.87);
-    d.box(stone,ash,x+.8+i*.25,3.24-i*.196,z+.42,.14,1.1,.17);
+}
+
+// Two large lights before the figure post in KE-DSA-06. A side view
+// (KE-WM-11119335) shows the rail sweeping away past it. The continuation,
+// lower landing, tread count and inside radius are inferred.
+function pulpitStair(batch,x,z,figure){
+  const key='interior.nave.pulpit.stair',pitch=1.025,run=4*pitch,radius=1.78;
+  const at=(s,y,d)=>{
+    const a=Math.max(0,s-2*pitch)/radius,reach=radius+d;
+    return [x+.857+Math.min(s,2*pitch)+reach*Math.sin(a),y,z+.56+reach*Math.cos(a)-radius];
+  };
+  const floor=s=>2.82-2.634*s/run,stairs=elevation(batch,at);
+  identify(batch,key);
+  // Continuous sloping handrail and string, with full returns at the
+  // elbows. Depth runs perpendicular to the arc of each tread.
+  function beam(y,h,d,w,c){
+    const g=elevation(batch,(u,v,n)=>at(u,floor(u)+y+v,d+n));
+    const corners=s=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([v,n])=>[s,v*h/2,n*w/2]);
+    let prev=corners(0);
+    g.quad(stone,c,...prev);
+    for(let i=1;i<=24;i++){
+      const next=corners(run*i/24);
+      for(let j=0;j<4;j++){
+        const k=(j+1)%4;
+        g.quad(stone,c,prev[j],prev[k],next[k],next[j]);
+      }
+      prev=next;
+    }
+    g.quad(stone,c,...prev.reverse());
+  }
+  for(const [y,h,d,w,c] of [[-.269,.325,-.431,1.058,ash],[-.234,.117,.026,.265,chalk],
+    [-.056,.097,.027,.218,ash],[.036,.112,.032,.251,chalk],[1.338,.092,.011,.192,ash],
+    [1.416,.099,.02,.259,chalk],[1.479,.042,.012,.283,0xd6cbb7]])beam(y,h,d,w,c);
+  identify(batch,key+'.treads');
+  for(let j=0;j<14;j++){
+    const a=run*j/14,b=run*(j+1)/14,level=floor(a),step=(u,d)=>[u,level,d];
+    stairs.quad(stone,chalk,step(a,-.957),step(a,-.059),step(b,-.059),step(b,-.957));
+    stairs.quad(stone,ash,step(b,-.957),step(b,-.059),[b,floor(b),-.059],[b,floor(b),-.957]);
+    stairs.quad(stone,ash,step(a,-.957),step(b,-.957),[b,floor(b)-.173,-.957],[a,floor(a)-.173,-.957]);
+  }
+  identify(batch,key+'.screen');
+  for(let i=0;i<4;i++){
+    const mid=(i+.5)*pitch;
+    flamboyantRoundel(stairs,mid,floor(mid)+.707,-.073,.449,.171,chalk);
+    const a=i*pitch;
+    stairs.box(stone,chalk,a,floor(a)+.702,.009,.085,1.273,.173);
+    for(const sign of [-1,1]){
+      const p=t=>[mid+sign*(.117+.356*t),floor(mid)+.707-sign*(.442-.112*Math.sin(t*pi*.941))];
+      moulding(stairs,'carvedStone',chalk,p,.021,.042);
+      const q=t=>[mid+sign*(.172+.208*t),floor(mid)+.707-sign*(.541-.138*Math.sin(t*pi))];
+      moulding(stairs,'carvedStone',chalk,q,.048,.025);
+    }
+    for(let j=0;j<4;j++){
+      const s=a+pitch*(j+.5)/4;
+      const path=t=>[s-.116*Math.cos(t*pi),floor(s)-.26+.134*Math.sin(t*pi)+.074*Math.cos(t*pi)];
+      moulding(stairs,'carvedStone',chalk,path,.173,.027,9);
+      floralBoss(stairs,'carvedStone',chalk,s+.116,floor(s+.116)-.296,.196,.049,5);
+    }
+  }
+  identify(batch,key+'.newels');
+  for(const s of [2*pitch,run]){
+    const y=floor(s),[a,,b]=at(s,0,.067),angle=-Math.max(0,s-2*pitch)/radius;
+    const g=face(batch,a,b,angle);
+    g.box(stone,ash,0,y+.599,0,.175,1.991,.325);
+    for(const h of [-.341,.196,1.38])g.box(stone,chalk,0,y+h,0,.264,.119,.427);
+    turn(batch,a,b,[[y-.369,.228],[y-.129,.153,chalk],[y+.04,.122,ash],[y+.531,.094,chalk]]);
+    figure(batch,g,0,y+.268,.197,.844,0xcfbfa6);
+    openPinnacle(g,0,y+1.055,.19,.144,1.304,2,ash,chalk,'carvedStone');
+  }
+  identify(batch,key+'.arcade');
+  // Small cusped arches under the visible flight, partly hidden behind
+  // the iron fence. Their arrangement on the return remains uncertain.
+  for(const s of [.18,1.047,1.896,2.734]){
+    const [X,,Z]=at(s,0,-.129),h=floor(s)-.416;
+    turn(batch,X,Z,[[.04,.132],[.203,.138,ash],[.294,.094,chalk],
+      [h*.68,.076,0xac8755],[h*.714,.124,ash],[h,.119,chalk]],8);
+  }
+  for(const s of [.612,1.468,2.315]){
+    const h=floor(s)-.394;
+    for(const sign of [-1,1]){
+      const over=t=>[s+sign*.424*(2*Math.cos(t*pi/3)-1),h*(.543+.404*Math.sin(t*pi/3)/.866)];
+      moulding(stairs,'carvedStone',chalk,over,-.054,.071,10);
+      const inner=t=>[s+sign*(.304+.116*Math.cos(t*pi)),h*.541+.231*Math.sin(t*pi)];
+      moulding(stairs,'carvedStone',chalk,inner,-.017,.032,8);
+      moulding(stairs,'carvedStone',chalk,t=>[s+sign*.188*Math.cos(t*pi/2),h*.545+.34*Math.sin(t*pi/2)],-.018,.033,7);
+    }
   }
 }
