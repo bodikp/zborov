@@ -14,6 +14,7 @@ export const civicFinishes={
   leadedLight:{id:'civic-finishes.glass.leaded.coloured',en:'Leaded coloured glass',sk:'Farebná vitráž',base:'enamel',repeat:2.4,rough:.44,bump:.42,size:512,glow:.84},
   glazedScale:{id:'civic-finishes.roof.tile.glazed-scale',en:'Glazed scale tiles',sk:'Glazovaná bobrovka',base:'beaver',repeat:4.8,rough:.59,bump:.85,size:512},
   bandStone:{id:'civic-finishes.masonry.limestone.coursed',en:'Coursed pale limestone',sk:'Riadkové vápencové murivo',base:'sandstone',repeat:1.2,rough:1,bump:.64},
+  castBronze:{id:'civic-finishes.metal.bronze.cast',en:'Cast bronze',sk:'Liaty bronz',base:'smooth',repeat:1.2,rough:.81,bump:.47,metal:.53},
   patinatedSheet:{id:'civic-finishes.metal.sheet.patinated',en:'Oxidised sheet metal',sk:'Patinovaný plech',base:'seam',repeat:1.2,rough:.75,bump:.48},
   graniteSetts:{id:'civic-finishes.paving.granite.setts',en:'Granite street setts',sk:'Žulová dlažba',base:'setts',repeat:1.2,rough:.94,bump:.8}
 };
@@ -33,7 +34,20 @@ export function civicTile(key,n=256){
     const u=x/n,v=y/n,i=(x+n*y)*4;
     const grain=.91+rand(x,y)*.14;
     let base=0xffffff,light=grain;
-    if(key==='dressedCourse'){
+    if(key==='castBronze'){
+      // Fine pits and broader uneven oxidation. The casting itself owns
+      // raised bands and protected or burnished regions.
+      const a=2*Math.PI*u,b=2*Math.PI*v,noise=rand(x+47,y);
+      const bloom=.34*Math.cos(3*a+Math.sin(5*b))+.28*Math.sin(6*b-2*a)+
+        .17*Math.cos(15*a+4*b)+.18*Math.sin(8*a+17*b)+.29*(noise-.5);
+      const pit=rand(x+51,y+12)>.971;
+      base=bloom>.46?0x729889:bloom>.19?0x7a8c7b:bloom<-.47?0x807664:0x817f70;
+      light=(pit?.58:.9+.18*noise+.088*bloom)*grain;
+      normal[i]=128+(pit?54:13)*(2*rand(x+1,y)-1);
+      normal[i+1]=128+(pit?54:13)*(2*rand(x,y+1)-1);
+      normal[i+2]=pit?243:254;
+      ormh[i]=pit?160:252;ormh[i+1]=159+53*noise+36*bloom;ormh[i+2]=pit?102:132+8*noise;
+    }else if(key==='dressedCourse'){
       // Sixteen courses, irregular bond and occasional iron-rich blocks.
       const b=v*16,row=Math.floor(b),a=u*7+rand(row,51),col=Math.floor(a)%7;
       const vein=.05*Math.sin(2*Math.PI*(4*u+9*v)+.8*Math.sin(12*Math.PI*u));
@@ -118,7 +132,7 @@ export function civicLibrary(){
         m.emissive.set(0xffffff);m.emissiveIntensity=def.glow;m.emissiveMap=m.map;
       }
       m.normalScale.setScalar(def.bump);
-      m.roughness=def.rough;m.metalness=key==='patinatedSheet'?.44:0;
+      m.roughness=def.rough;m.metalness=def.metal??(key==='patinatedSheet'?.44:0);
     }
     return group;
   }

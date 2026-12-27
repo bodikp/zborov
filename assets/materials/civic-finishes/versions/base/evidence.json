@@ -14,6 +14,18 @@
       "id": "KE-WM-131202490",
       "use": "support",
       "limits": "Appearance and surface distribution only. No measured reflectance."
+    },
+    {
+      "id": "KE-FM-335215",
+      "use": "support",
+      "notes": "Cast bronze mouth, crown, raised bands and sheltered interior.",
+      "limits": "No measured reflectance, alloy analysis or verified patina date."
+    },
+    {
+      "id": "KE-WM-57758781",
+      "use": "support",
+      "notes": "Cast bronze mouth, crown, raised bands and sheltered interior.",
+      "limits": "No measured reflectance, alloy analysis or verified patina date."
     }
   ]
 }

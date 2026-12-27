@@ -230,15 +230,23 @@ function crypt(batch){
 
 function belfry(batch){
   const z=-21.8,d=elevation(batch),x=20;
+  // Iron ladder and tie rails stand off the masonry behind the pair.
+  const back=elevation(batch,wall(x-.93,z-2.807,.19));
+  for(const side of [-1,1]){
+    back.box(metal,iron,side*.26,37.68,.03,.063,6.05,.074);
+    for(const y of [35.16,37.58,40.16])back.box(metal,iron,side*.26,y,-.12,.064,.065,.36);
+  }
+  for(let j=0;j<18;j++)back.box(metal,iron,0,34.98+j*.315,.03,.53,.039,.059);
   // Keep the frame inside the octagon of Sigismund's tower.
   for(const h of [34.5,40.95])d.box('boards',0x6d543c,x,h,z,6.06,.26,6.06);
   for(let j=0;j<8;j++){
     const a=j*pi/4,f=elevation(batch,wall(x,z,a));
-    f.box('dressedCourse',0x8f7e66,0,37.73,-3.38,2.84,6.42,.22);
+    f.box('dressedCourse',j%3?0x917e68:0x736755,0,37.73,-3.38,2.84,6.42,.22);
     if(j%2)continue;
-    f.arch('skim',0xfff5da,0,35.41,-3.24,1.6,4.9,1.15,.26,0x9d8b70);
-    for(const u of [-.48,0,.48])f.box(metal,iron,u,37.47,-3.19,.038,4.17,.04);
-    for(let k=0;k<6;k++)f.box(metal,iron,0,35.6+k*.66,-3.17,1.69,.033,.04);
+    const u=j===0?-.844:0;
+    f.arch('skim',0xfff5da,u,35.41,-3.24,1.6,4.9,1.15,.26,0x9d8b70);
+    for(const a of [-.48,.48])f.box(metal,iron,u+a,37.47,-3.19,.038,4.17,.04);
+    for(let k=0;k<6;k++)f.box(metal,iron,u,35.6+k*.66,-3.17,1.69,.033,.04);
   }
   for(const s of [-1,1]){
     const f=elevation(batch,wall(x,z+1.6*s));
@@ -256,6 +264,7 @@ function belfry(batch){
       };
       brace([t*2.59,34.724],[t*.207,38.9]);
       if(s<0)brace([t*2.59,38.9],[0,34.724]);
+      else if(t===1)brace([t*2.59,38.9],[.18,34.724]);
       for(const h of [34.94,38.83,39.51]){
         f.box(metal,0x28272a,t*2.56,h,0,.318,.299,.201);
         for(const k of [-1,1])f.box(metal,0x827365,t*2.56+k*.088,h,.098,.054,.058,.035);
@@ -268,25 +277,59 @@ function belfry(batch){
   }
   for(const s of [-1,1])for(const h of [34.76,38.9,39.48])
     d.box(metal,iron,x+s*2.596,h,z,.146,.18,3.35);
+  // A single braided rope drops in front of the pair.
+  const rope=elevation(batch,wall(19.982,z+1.256));
+  for(let k=0;k<3;k++)for(let j=0;j<147;j++){
+    const p=t=>[.008*Math.cos(t*1.29+tau*k/3),34.67+.033*t];
+    rope.strip('joinery',[0xb49c76,0xe0c49c,0xdac49f][k],p(j),p(j+1),.009*k,.013);
+  }
+  for(const side of [-1,1]){
+    const frame=elevation(batch,wall(x,z+side*1.602));
+    for(let j=-8;j<=8;j++){
+      frame.box(metal,0x322f2c,j*.295,38.95,.113,.071,.056,.04);
+      frame.box(metal,0x8b7363,j*.295,38.95,.143,.036,.042,.032);
+    }
+  }
   identify(batch,'interior.tower.sigismund.bells');
   for(const s of [-1,1]){
-    const u=x+s*1.16,h=s>0?36.87:37.74,r=s>0?.92:.68;
-    d.box('boards',0x654530,u,h+1.72,z,.35,.38,3.84);
-    d.box(metal,iron,u,h+1.5,z,.21,.62,.16);
+    const u=x+s*1.005,h=s>0?36.92:37.676,r=s>0?.952:.671;
+    const cz=z-s*.118,rise=(s>0?1.447:1.114)/1.34,ball=s>0?.218:.277;
+    const axle=h+1.42*rise+.266;
+    d.box(metal,0x372f2a,u,axle,z,.31,.294,3.74);
+    d.box('boards',0x654530,u,axle+.085,z,.35,.171,3.84);
+    d.box(metal,iron,u,axle-.16,cz,.21,.47,.16);
     for(const t of [-1,1]){
-      d.box(metal,iron,u,h+1.717,z+t*1.584,.39,.52,.19);
-      d.box(metal,bronze,u,h+1.72,z+t*1.706,.17,.185,.11);
-      d.box(metal,iron,u,h+1.577,z+t*.38,.384,.592,.079);
-      d.box(metal,iron,u,h+1.927,z+t*.38,.433,.073,.135);
+      d.box(metal,iron,u,axle,z+t*1.584,.39,.52,.19);
+      d.box(metal,iron,u,(axle+38.9)/2,z+t*1.584,.226,Math.abs(axle-38.9)+.11,.178);
+      for(const q of [-1,1]){
+        const arm=elevation(batch,wall(u,cz+t*.127));
+        arm.strip(metal,iron,[q*.194,axle+.03],[q*.442*r,h+1.09*rise],0,.069);
+        arm.box(metal,0x867564,q*.156,axle,.097,.088,.077,.073);
+      }
+      d.box(metal,bronze,u,axle,z+t*1.706,.17,.185,.11);
+      d.box(metal,iron,u,axle-.13,cz+t*.38,.384,.592,.079);
+      d.box(metal,iron,u,axle+.213,cz+t*.38,.433,.073,.135);
     }
     const outline=[[.93,0],[.87,.448],[.53,.59],[.213,.728],[.026,.96],[0,1],
       [.077,1.02],[.13,.96],[.17,.89],[.264,.791],[.362,.736],[.74,.625],[.788,.639],[.812,.617],
       [1.1,.57],[1.18,.59],[1.22,.58],[1.34,.46],[1.37,.22],[1.42,.17],[1.42,0]];
-    turn(batch,u,z,outline.map(([a,b],i)=>[h+a,b*r,i<6?0x101210:[7,12,15,18].includes(i)?0x826442:0x535647,metal]),40);
-    turn(batch,u,z,[[h-.706,.021],[h-.673,.042,bronze,metal],[h-.411,.039,bronze,metal],
-      [h-.378,.101,bronze,metal],[h-.302,.132,bronze,metal],[h-.229,.106,bronze,metal],
-      [h-.184,.052,bronze,metal],[h+1,.047,iron,metal]],12);
-    d.box('joinery',0xbaa886,u-s*.787,37.085,z+1.39,.026,4.883,.026);
+    turn(batch,u,cz,outline.map(([a,b],i)=>[h+a*rise,b*r,
+      i<6?0x566959:[7,12,15,18].includes(i)?0xe4b98b:0xb6bdab,'castBronze']),64);
+    // Relief below the shoulder and above the skirt, without invented text.
+    for(const [level,rad] of [[.232,.835],[1.085,.58]]){
+      const radius=r*rad;
+      for(let j=0;j<48;j++){
+        const a=j*tau/48,f=elevation(batch,wall(u-radius*Math.sin(a),cz+radius*Math.cos(a),a));
+        const w=radius*Math.tan(pi/48),y=h+level*rise;
+        for(const side of [-1,1]){
+          f.strip('castBronze',0xe0b986,[side*w,y-.032],[0,y+.023],.006,.018);
+          f.strip('castBronze',0xb7b8a1,[side*w,y+.017],[0,y-.035],.011,.013);
+        }
+      }
+    }
+    turn(batch,u,cz,[[h-ball-.4,.021],[h-ball-.37,.036,bronze,metal],[h-ball-.114,.033,bronze,metal],
+      [h-ball-.077,.101,bronze,metal],[h-ball,.132,bronze,metal],[h-ball+.081,.106,bronze,metal],
+      [h-ball+.119,.052,bronze,metal],[h+.98,.047,iron,metal]],20);
   }
 }
 

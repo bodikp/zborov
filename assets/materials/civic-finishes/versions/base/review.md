@@ -9,7 +9,11 @@ comparisons: []
 
 # Civic finishes · Mestské povrchy · Review
 
-**Photo coverage** · 3 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons.
+## Cast bronze trial · 27 December 2026
+
+[Cathedral comparisons](../../../../../places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/reviews/extended-rounds.md) cover both the large and small mouths in a close underside and an oblique room view. The separate reviewer recognised the same finish across the pair, with excess mottling outside in WebGL and loss of detail in shadow on the larger bell in Cycles. Two sizes in one installation give limited transfer evidence. The earlier overall rating predates the new recipe. Existing stone, paving and roof bindings are unchanged in this trial.
+
+**Prior photo coverage** · 3 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons.
 
 ## Reinspection · General judge v1
 
