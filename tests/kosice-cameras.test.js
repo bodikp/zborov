@@ -214,6 +214,23 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
     // ray alone can miss both framing piers, an exposed roof or a candle
     // in front of the Calvary door. The widths below are inspection widths.
     const probe=new PerspectiveCamera(),ray=new Raycaster();
+    // Two coplanar stone faces along the high window jambs used to
+    // cast a black line across these pixels in the production frames.
+    for(const [key,x,side] of [['nave',243,'north.clerestory.east'],
+      ['nave',1036,'south.clerestory.east'],['organ',247,'south.clerestory.west']]){
+      const {eye,target,fov}=shots[key];
+      probe.position.set(...eye);
+      probe.lookAt(...target);
+      probe.fov=fov;
+      probe.aspect=4/3;
+      probe.updateProjectionMatrix();
+      probe.updateMatrixWorld();
+      ray.setFromCamera({x:2*(x+.5)/1280-1,y:1-2*76.5/960},probe);
+      const [jamb,back]=ray.intersectObject(church);
+      assert.equal(partAt(jamb),cathedralId+'.interior.transept.'+side);
+      assert(jamb.object.name.endsWith(' · carvedStone'));
+      assert(back.distance-jamb.distance>.06,side+' has a second face on the reveal');
+    }
     const sightlines=(photo,width,marks)=>{
       const view=views.find(v=>v.id==='KE-'+photo);
       place(probe,cathedral,view.pose,view.aspect);
@@ -255,6 +272,11 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
     ]);
     for(const [id,x,y] of [['FM-335234',109,416],['WM-131361300',116,371]])
       sightlines(id,640,[[x,y,'transept.north.paintings.frieze']]);
+    const wallView=views.find(v=>v.id==='KE-WM-43743100');
+    place(probe,cathedral,wallView.pose,wallView.aspect);
+    probe.updateMatrixWorld();
+    ray.setFromCamera({x:2*252/580-1,y:1-2*133*wallView.aspect/580},probe);
+    assert(ray.intersectObject(church)[0].object.name.endsWith(' · heraldicLight'));
     // The paired figures and middle trumeau should align at chest height
     // in the close study. A single lintel joins both shallow arches.
     const north=(id,width,marks)=>{

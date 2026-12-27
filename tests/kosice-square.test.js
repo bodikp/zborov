@@ -188,6 +188,35 @@ test('painted lights start at the jamb on both flanks and preserve the choice of
   material.dispose();
 });
 
+test('heraldic lancets retain each shield and its orientation on rotated walls',async()=>{
+  const {construction}=await import('../assets/architecture/batch.js');
+  const {medallionPanel}=await import('../assets/architecture/gothic.js');
+  const {wall,elevation}=await import('../assets/architecture/stonework.js');
+  const {Group}=await import('three');
+  const {span}=await import('../assets/materials/catalog.js');
+  const batch=construction(),order=[2,0,3,1];
+  for(const angle of [0,Math.PI,-1.16,2.71]){
+    const f=elevation(batch,wall(16.2,-19.5,angle));
+    order.forEach((shield,i)=>medallionPanel(f,shield,i,4,.02,.94,3.91));
+  }
+  const group=batch.finish(new Group());
+  assert.equal(group.children.length,1);
+  const [{geometry,material}]=group.children;
+  const uv=geometry.attributes.uv,scale=span/1000/civicFinishes.heraldicLight.repeat;
+  assert.equal(uv.count,64);
+  for(let i=0;i<uv.count;i++){
+    const u=uv.getX(i)*scale,v=uv.getY(i)*scale;
+    assert.equal(Math.floor(u*4),order[Math.floor(i/4)%4]);
+    assert(v>0&&v<1);
+    if(i%4===2){
+      assert(u-uv.getX(i-2)*scale>.24);
+      assert(v-uv.getY(i-2)*scale>.99);
+    }
+  }
+  geometry.dispose();
+  material.dispose();
+});
+
 test('the surveyed chapel has a separate identity, transverse turret and paired nave slopes',async()=>{
   const {chapelFrame,michaelId}=await import('../assets/architecture/ke-michael.js');
   const {roofSurface}=await import('../places/sk/localities/kosice/roof-surface.mjs');

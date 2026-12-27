@@ -1,0 +1,14 @@
+{
+  "id": "material.glass.leaded.heraldic",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/civic.js",
+    "export": "civicTile",
+    "key": "heraldicLight"
+  },
+  "parameters": {},
+  "aliases": [
+    "heraldicLight",
+    "civic-finishes.glass.leaded.heraldic"
+  ]
+}

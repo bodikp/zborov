@@ -70,3 +70,78 @@ export function glassField(u,v){
   }
   return {tint,edge};
 }
+
+// Four medallion lights on pale glass. The panels share the stained
+// glass finish and vary in emblem, figure, crown and mantle. Colours
+// stand for the observed patches. The small arms have no identification.
+export function heraldicField(u,v){
+  const i=Math.floor(u*4),x=fract(u*4)-.5,y=v*4,d=Math.abs(x);
+  const light=0xf2efda,ink=0x512c23;
+  let tint=light,edge=Math.min(.5-d,y,4-y);
+  const line=q=>{edge=Math.min(edge,Math.abs(q))};
+  line(y-1.317);line(y-2.732);
+  if(y>=1.317&&y<=2.732){
+    const dy=y-2.011,r=Math.hypot(x,dy),a=Math.atan2(dy,x);
+    const border=.422+.072*Math.cos(4*a),rim=[ruby,ruby,violet,blue][i];
+    // Four rounded lobes, with a seated bust occupying the lower half.
+    line(r-border);
+    if(r<border){
+      const lean=[-.036,.042,-.064,.018][i],cx=x+lean,cy=dy-.136;
+      const halo=Math.hypot(cx,cy),face=Math.hypot(cx*1.15,cy*1.07);
+      tint=r>border-.033?rim:i<2?ruby:white;
+      line(r-border+.033);
+      if(dy<-.018-.59*cx*cx){
+        const fold=fract((cx+dy*(i%2?.46:-.36)+.023*Math.sin(14*dy))*6);
+        tint=[ivory,0xc47534,0x9e331f,0x27467b][i];
+        if(fold<.41)tint=[white,ivory,teal,0x603625][i];
+        line((fold-.41)/6);
+        const book=Math.abs(cx+.28*dy)+1.6*Math.abs(dy+.183);
+        if(book<.219)tint=book>.163?gold:ivory;
+        line(book-.219);
+      }
+      if(halo<.193)tint=halo<.167?ivory:gold;
+      if(face<.139)tint=face>.101||cy>.056?ink:0xd28c60;
+      line(halo-.193);line(face-.12);
+      if(face<.09){
+        line(cy+.048);
+        if(Math.abs(cx)>.024)line(cy-.008);
+      }
+    }
+  }else if(y<1.317){
+    const b=y-.567;
+    if(i===0){
+      const outer=Math.hypot(x,b*1.18);
+      if(outer<.337){
+        tint=outer>.285?gold:blue;
+        if(Math.abs(b+.082)<.021||Math.hypot(x-.086,b-.023)<.104)tint=gold;
+        line(b+.082);line(Math.hypot(x-.086,b-.023)-.104);
+      }
+      line(outer-.337);
+    }else{
+      // A tapered lower point, an asymmetric mantle and a narrow crown.
+      const xx=i===2?fract(2*x)-.5:x;
+      const w=.336-.155*Math.pow(Math.max(0,-b/.43),2),side=Math.abs(xx)-w;
+      if(Math.abs(b)<.334&&side<0){
+        const a=xx+.536*b;
+        tint=i===1?0x348298:b*xx<0?teal:ruby;
+        if(i===2&&x>0){
+          const saw=xx+Math.abs(fract(5*b)-.5)*.751-.183;
+          tint=saw>0?gold:ruby;
+          line(saw*.52);
+        }else{
+          if(Math.abs(a)<.076)tint=i===1?ivory:gold;
+          line(Math.abs(a)-.076);
+          line(b);line(xx);
+        }
+      }else if(i===1&&d<.448&&Math.abs(b)<.263)tint=ruby;
+      if(Math.abs(b)<.34)line(side);
+      if(side<0)line(Math.abs(b)-.334);
+      const point=.472+.109*Math.abs(Math.sin(23*x));
+      if(d<.26&&b>.36&&b<point){
+        tint=b>.423?gold:0x935217;
+        line(b-.423);line(b-point);
+      }
+    }
+  }
+  return {tint,edge};
+}

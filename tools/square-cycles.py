@@ -23,7 +23,7 @@ def light_nave(scene, *args):
         return
     # The coloured panes have an opaque exterior. Supply approximate
     # inward radiance and local fill without opening the roof to the sky.
-    for finish, strength in [('leadedLight', 1.1), ('paintedLight', 2.95)]:
+    for finish, strength in [('leadedLight', 1.1), ('paintedLight', 2.95), ('heraldicLight', 1.6)]:
         glass = bpy.data.materials.get(finish)
         if not glass:
             continue

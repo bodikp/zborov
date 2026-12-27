@@ -225,10 +225,26 @@ function transeptLight(f,blind,four){
     f.arch('skim',0xc1b18e,0,17.6,.108,w,3.87,2.24,.141,ash);
   }else if(four)fourLightHead(f,0,17.6,.093,w,3.87,'leadedLight',0xffffff);
   else glass(f,0,17.6,w,3.87,3);
+  // The three blind panels meet on two common jambs. Two complete
+  // borders at each joint previously shared the same front surface.
+  const pitch=w/3,opening=pitch-.116,sill=14.691,spring=16.862;
   for(let i=-1;i<=1;i++){
-    const u=i*w/3;
-    f.arch('skim',0xcabda6,u,14.691,.064,w/3-.061,2.881,.71,.081,ash);
+    const u=i*pitch;
+    f.arch('skim',0xd7cdb9,u,sill,.064,opening,2.881,.71);
+    for(const side of [-1,1]){
+      const path=t=>[u+side*pitch*(Math.cos(t*pi/3)-.5),spring+.703*Math.sin(t*pi/3)/.8660254];
+      moulding(f,'carvedStone',0xbdb3a7,path,.082,.062,11);
+    }
     f.ring(stone,chalk,u,16.958,.121,.175,.057);
+  }
+  for(const i of [-1.5,-.5,.5,1.5]){
+    const u=i*pitch;
+    const section=[[-.058,.017],[-.058,.088],[-.035,.128],[.035,.128],[.058,.088],[.058,.017]];
+    const p=([x,z],h)=>[u+x,h,z];
+    for(let j=1;j<section.length;j++){
+      const a=section[j-1],b=section[j];
+      f.quad('carvedStone',j===3?chalk:0xc6bbaa,p(a,sill),p(b,sill),p(b,spring),p(a,spring));
+    }
   }
   f.box(stone,chalk,0,17.56,.141,w+.25,.109,.275);
 }
