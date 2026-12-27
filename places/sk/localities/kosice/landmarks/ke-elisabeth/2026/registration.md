@@ -2,6 +2,39 @@
 
 [Model decision](brief.md) · [Measurements](../../../cameras.json) · [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-43591043) · [EXIF and duplicate audit](../../../../../../../evidence/collections/kosice/cathedral-audit.md) · [Roof grid](../../../cathedral-survey.md)
 
+## Current comparison set · 556abd8
+
+The 40 cameras have a fitted position, direction, vertical field, principal point shift and roll in the square’s local frame. The [register](../../../register.mjs) and the [full pixel record](../../../cameras.json) reproduce them. Four extra views have estimated stations only. The remaining inventory has no complete pose assignment. Geographic or EXIF tags alone cannot locate an eye inside the church.
+
+| Fitted photographs | Fit marks | Separate checks | Fit below 1% | Checks below 2% | Both |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 20 exterior | 162 | 39 | 7 | 17 | 7 |
+| 20 interior | 172 | 47 | 13 | 14 | 11 |
+| 40 total | 334 | 86 | 20 | 31 | 18 |
+
+The limits apply to the mean Euclidean error as a percentage of full image width. Fit and check points are disjoint within each frame. Each retained camera has at least six fit marks. The check coordinates follow changes in the same structure. Their image pixels were left out of the fit, although the reviewers and builders saw trial discrepancies. Only the ten separate photographs in the final validation set were kept apart from modelling. The geographic subject remains `sk.kosice.ke-elisabeth`. Current camera exports use the registered model root `landmark.sk.kosice.ke-elisabeth`.
+
+### Changes after round five
+
+| Photo | Fit marks | Checks | Previous fit / check % | Current fit / check % | Current station, orientation and lens |
+| --- | ---: | ---: | --- | --- | --- |
+| KE-WM-192132 | 9 | 2 | 2.17 / 2.01 | 1.87 / 1.76 | `36.067 1.731 66.279 2.962 16.614 37.741 0.006 -1.298` |
+| KE-WM-11372359 | 9 | 2 | 1.88 / 1.68 | 1.65 / 1.48 | `41.104 1.7 77.172 3.723 13.116 37.116 0.006 -1.531` |
+| KE-WM-8189793 | 10 | 2 | 2.60 / 4.16 | 2.21 / 4.25 | `24.086 1.853 40.542 19.374 29.831 40.958 -0.005 -0.159` |
+| KE-WM-11119443 | 7 | 2 | 2.09 / 2.94 | 2.25 / 1.55 | `38.616 1.553 16.704 0.477 64.481 37.271 0.002 -0.358` |
+| KE-WM-11314642 | 10 | 2 | 2.85 / 2.13 | 2.69 / 2.13 | `-81.624 1.692 23.755 71.576 13.793 32.365 0.004 -1.387` |
+| KE-WM-11395408 | 9 | 2 | 1.57 / 1.77 | 1.50 / 1.74 | `-73.559 1.667 29.952 64.561 13.635 33.706 0.009 -1.949` |
+| KE-WM-62898223 | 8 | 2 | 0.84 / 1.78 | 0.97 / 1.83 | `39.411 1.909 -9.897 -91.2 33.89 60.691 0.012 -0.393` |
+| KE-WM-43591043 | 8 | 2 | 2.10 / 3.99 | 1.54 / 3.96 | `26.36 1.673 -8.803 85.123 12.335 69.518 0.045 -0.9` |
+| KE-WM-3915086 | 8 | 2 | 2.25 / 3.37 | 1.67 / 1.29 | `89.474 1.657 12.55 -58.203 16.778 63.194 0.014 2.172` |
+| KE-WM-53530624 | 8 | 2 | 1.53 / 1.79 | 1.47 / 1.66 | `90.506 1.631 14.868 -61.099 25.71 43.371 -0.01 -0.342` |
+| KE-WM-54777435 | 9 | 2 | 2.62 / 2.07 | 2.19 / 1.96 | `91.155 1.72 25.558 -44.381 19.355 53.576 0.008 1.241` |
+
+- KE-WM-43591043 shows the east glazing disappearing behind the altar. Two rays previously assigned to sill corners at y = 7.30 m actually terminate at the visual overlap. Their source pixels (1510.4, 2675.2) and (1984.0, 2662.4) remain here for diagnosis. Retire these two fit marks. Do not count them as extra checks. The other eight and both check pixels remain. The new station still leaves the raised oval partly hidden behind the lamp.
+- KE-WM-62898223 has a nominal 61.93° vertical field. Constraining the station near the crossing improves the view of the loft under the lamp. Both errors rise slightly. The registration and lamp depth remain coupled. The ring still crosses the top of the view.
+- On KE-WM-3915086, KE-WM-53530624 and KE-WM-54777435, test common sill heights from 3.6 to 6.4 m by 0.2 m, clear heads from 18 to 21 m by 0.5 m and finial ends between 26 and 28 m. Refit each station against its fit marks, minimising the sum of the three mean fit errors. An exterior-only minimum near 4.6, 19.5 and 27.65 m challenges the high sills. Retain 4.6 and 27.65 m, with the taller 20.89 m outer head and a 21.38 m internal reveal pending a measured section. Lowering the whole opening conflicts with the choir net and grouped glass seen from inside.
+- The smaller, lower dials follow the new dome profile. Update both western controls and the corresponding southern check coordinates to the same dial centres. The southern light head and porch crown move from 22.1 and 9.55 m to 20.65 and 8.834 m. Their pixels remain unchanged. Compare the two west and four south frames above, including the higher check error in KE-WM-8189793. The long Alžbetina axes still cross the western front after adding street context.
+
 ## Baseline, 27 December 2026
 
 Forty full photographic frames, 20 inside and 20 outside. The earlier 13 remain. Six of the earlier ten estimates now have measured correspondences. Keep the frontal altar and shared stair landing as diagnostics, and the original two obliques as checks. Catalogue coordinates or a compass tag alone cannot supply a pose.

@@ -1,6 +1,6 @@
 # Košice · Cathedral square
 
-[Scene brief](brief.md) · [Review](review.md)
+[Scene](scene.json) · [Cathedral review](../../../../../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/review.md)
 
 [Open in the Lab](https://zborov-lab.bodikp.chatgpt.site/square.html#square) · [Town evidence](../../../../../evidence/collections/kosice/README.md) · [2026 choices](../../../../../places/sk/localities/kosice/periods/2026.md) · [Cathedral decisions](../../../../../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/brief.md) · [Photo inventory](../../../../../places/sk/localities/kosice/README.md)
 
@@ -52,3 +52,7 @@ The closest odd satellite window is 11 × 11 cells, 220 m across. Run `python3 t
 [Rendering setup and comparison views](../../../../../.agents/skills/compose-scene/references/towns.md#compose-a-town-study-in-the-lab) · Release views are 1280 × 960, 14 samples, rendered from one geometry export. Eight high daylight sources, three lower fills and five local lights in Cycles approximate illumination through unresolved openings. WebGL uses a sky, sun and six local lights. Do not infer historic lighting from either.
 
 Working base 0b7dffa. The composed scene submits up to 136 meshes and 3,197,180 triangles including repeated tree crowns. There are 29.25 MiB of unique texture pixels before mipmaps. The cathedral contributes 292,529 indexed triangles. Of those, 1,832 collapse to repeated vertices and have no visible area. The previous model had 1,464 such triangles among 222,425. Counts include those entries. Positions, normals and UVs were finite. Geometry tests check the first surface along the centre ray for every fixed camera and every address. This caught obstructed views near the chevet and on Mlynská. It does not establish frame rate, full façade visibility or measurement accuracy.
+
+## Western photographic context
+
+The study remains 200 × 200 m. Three Alžbetina stations lie 17–26 m west of the mapped boundary at x = −56. The separate `Alžbetina · context` group continues the pavement to x = −98 and adds six unnumbered shopfronts on the street returns. The shared merchant and plain templates take their heights and tints from the long views KE-WM-93843435, KE-WM-11395408 and KE-WM-11314642. This is an estimate of the visible street enclosure. Keep these six outside the list of surveyed addresses. Every view uses the same scene, including the context layer.

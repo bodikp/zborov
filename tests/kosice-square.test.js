@@ -61,6 +61,10 @@ test('the composed square resolves public keys, canonical IDs and previous expor
   assert(scene.instances.some(i=>i.asset===elisabeth.assetId&&!('version' in i)));
   assert.equal(registry.list('material.paving').length,3);
   for(const [key,finish] of Object.entries(civicFinishes)){
+    const file='assets/'+finish.id.replaceAll('.','/')+'/asset.json';
+    const record=JSON.parse(readFileSync(file));
+    assert.equal(record.id,finish.id);
+    assert.equal(record.entry.key,key);
     assert.equal(registry.get(key).id,finish.id);
     const legacy=finish.id.replace('material.','civic-finishes.');
     assert.equal(registry.get(legacy).entry.key,key);

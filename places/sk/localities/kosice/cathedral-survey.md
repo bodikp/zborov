@@ -83,3 +83,17 @@ Add `--compare` to the command above. The [model sampler](roof-surface.mjs) proj
 The search rectangle is x from 12 to 76 and z from −30 to 15. Of the grid centres at least 8 m above terrain, 156 do not meet cathedral geometry. Six samples of model surfaces 8 m or higher fall above lower grid values. Other buildings, trees, eaves and interpolation mix at this scale. The grid informed the original roof planes, so those residuals measure consistency. They cannot validate the model independently.
 
 The main roof and apse agree best. Look closer at Žigmund’s dome and the break from the tower into the west front. Compare the twelve crossing cells individually before changing the finial height. Their negative bias can also arise from a slender taper, a shifted axis or an interpolated spire. Mixed cells around projecting doors and buttresses are unsuitable for setting the portal height. Use opposing photographs for mouldings and accept any revision only after checking neighbouring parts and the aerial outline.
+
+## Radius checks and the revised towers
+
+Run the same GDAL command with `--compare`. At revision 32602e7 the command also groups all subparts of each tower and reports the measured and predicted median height in successive half-metre annuli. Centres are (20, −21.8) and (38.7, −9.5) m. Fit the broad shoulders from multiple cells, then check the lanterns, dials, pinnacles and stepped returns against the street views. The 2021 grid includes trees, occlusion and mixed returns. The aerial outline shows the long hips meeting the crossing and the southeast turn above the raised approach. It does not resolve the crest or the vault.
+
+| Topmost surface | Baseline cells | Revised cells | Median absolute error before / after, m | Revised P90, m |
+| --- | ---: | ---: | ---: | ---: |
+| Main roof | 725 | 722 | 0.23 / 0.22 | 1.14 |
+| Sigismund including dials, west and cupola | 104 | 104 | 3.74 / 2.00 | 12.70 |
+| Crossing spire including outer pins | 12 | 15 | 4.59 / 2.32 | 4.15 |
+
+These are model diagnostics on a reused grid. Grouping the new parts prevents the quieter cupola alone from standing for the entire tower. Cell membership follows the topmost visible triangle and can change at a silhouette. The radius comparison uses the same fixed cells in each ring. Between radii 2.5 and 3 m the nine Žigmund cells give a median of 46.99 m against 47.13 m modelled. At 4–4.5 m, 13 cells give 42.18 against 44.24 m. At 4.5–5 m the model misses part of the observed shoulder, 34.38 against 18.76 m. Check the off-centre turret, the exact plan and registration before changing the main tower again.
+
+At the crossing the 1.5–2 m ring still reads 41.48 against 38.14 m. The outer geometry needs more scrutiny. The 47.4 m peak return remains compatible with a narrow 48 m tip. The apparent height in the western photographs alone does not justify lengthening the spire. The measurement priority is a classified point cloud and a common horizontal and vertical control at the base and crossing. Keep the two grid hashes, raw source provenance and physical controls with the next comparison.
