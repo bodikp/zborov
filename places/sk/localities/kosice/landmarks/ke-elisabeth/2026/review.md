@@ -91,7 +91,7 @@ comparisons:
 
 # St Elisabeth Cathedral · Dóm svätej Alžbety · 2026
 
-**St Elisabeth and its setting remain a 2026 Lab study.** [Brief](brief.md) · [Complete review](reviews/checkpoint-70.md) · [Validation](reviews/validation-70.md) · [Registration](registration.md)
+**St Elisabeth and its setting remain a 2026 Lab study.** [Brief](brief.md) · [Complete review](reviews/checkpoint-70.md) · [Validation](reviews/validation-70.md) · [Registration](registration.md) · [Retrospective](retrospective.md)
 
 ## Decision · 28a3740
 
