@@ -1,9 +1,9 @@
 export function weathered(batch){
-  function quad(m,c,a,b,d,e,s){
+  function quad(m,c,a,b,d,e,s,along,metric){
     const width=Math.hypot(b[0]-a[0],b[2]-a[2]),h=e[1]-a[1];
-    if(!['render','dressedCourse','bandStone'].includes(m)||h<.85||width<.65||
+    if(metric||!['render','dressedCourse','bandStone'].includes(m)||h<.85||width<.65||
       b[1]!==a[1]||e[0]!==a[0]||e[2]!==a[2]||d[0]!==b[0]||d[2]!==b[2])
-      return batch.quad(m,c,a,b,d,e,s);
+      return batch.quad(m,c,a,b,d,e,s,along,metric);
     const n=Math.ceil(width/.245);
     function sample(i,y){
       const u=i/n,x=a[0]+(b[0]-a[0])*u,z=a[2]+(b[2]-a[2])*u,v=a[1]+y;

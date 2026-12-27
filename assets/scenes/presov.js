@@ -159,6 +159,7 @@ function street(b){
 
 export function compose({materials=true,placed}={}){
   const library=materials?civicLibrary():null, group=new T.Group(),parts={};
+  let reflection;
   function layer(name,draw,asset){
     const b=construction(),g=new T.Group();
     b.placed=placed;
@@ -170,6 +171,7 @@ export function compose({materials=true,placed}={}){
     for(const mesh of g.children)if(mesh.name.endsWith(' · glass')){
       mesh.material.roughness=asset==='palac'?.102:.154;
       mesh.material.metalness=asset==='palac'?.41:.23;
+      if(asset==='palac')reflection={mesh,eye:edge(...lines[86].line)(7.03,3.38,1.16)};
     }
     group.add(g);parts[name]=g;
   }
@@ -211,7 +213,7 @@ export function compose({materials=true,placed}={}){
   layer('Svätá Trojica',buildTrojica,'trojica');
   const park=new T.Group();group.add(park);parts.Trees=park;
   plantTrees(park,trees,.08,i=>i===0?3.82:6.67+(i*47%11)*.43,placed);
-  return {group,parts,dispose(){
+  return {group,parts,reflection,dispose(){
     library?.dispose();
     group.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
   }};

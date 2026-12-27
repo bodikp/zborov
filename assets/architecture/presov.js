@@ -13,7 +13,15 @@ export function edge(a,b){
 }
 
 function local(batch,point){
-  return {quad:elevation(batch,point).quad,part:id=>batch.part(id)};
+  // A nested elevation passes batch arguments, including the grain direction
+  // or panel UVs after the shade. Keep those in the same argument slots.
+  return {
+    quad(m,c,a,b,d,e,shade,along,metric){
+      const direction=along?point(...along).map((v,i)=>v-point(0,0,0)[i]):null;
+      batch.quad(m,c,point(...a),point(...b),point(...d),point(...e),shade,direction,metric);
+    },
+    part:id=>batch.part(id)
+  };
 }
 
 // Recess, two shoulders and a drip edge. The glass is set behind the jambs.

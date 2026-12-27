@@ -86,7 +86,8 @@ function flourish(f,x,y,z,w,h,c){
 function frieze(f,l,r){
   const w=r-l,x=(l+r)/2,n=Math.max(1,Math.round(w/.59)),dx=w/n;
   course(f,x,w,[[5.06,0],[5.1,.085,honey],[5.14,.112,pale],[5.19,.112,honey],[5.21,.072,pale]]);
-  f.pane('skim',0x928779,x,5.355,.074,w,.31);
+  // Extend the painted field to the same mitre as the two mouldings.
+  f.pane('skim',0x928779,x,5.355,.074,w+2*.074*(f.mitre??0),.31);
   for(let i=0;i<n;i++){
     const u=l+dx*(i+.5);
     flourish(f,u,5.235,.08,dx*.91,.242,0xe4d9be);
@@ -373,13 +374,27 @@ function portal(f){
   for(let i=1;i<section.length;i++){
     const [r,z]=section[i-1],[R,d,c]=section[i];
     arch(f,cut,c,x,.23,h,r,z,R,d,32);
+    // Follow the actual section over the joints in the stone surround.
+    for(const j of [0,4,8,12,20,24,28,32]){
+      const pt=(k,r,z)=>[x+r*Math.cos(pi*k/32),h+r*Math.sin(pi*k/32),z+.001];
+      f.quad(cut,0xaf8a69,pt(j-.027,r,z),pt(j-.027,R,d),pt(j+.027,R,d),pt(j+.027,r,z));
+    }
   }
   for(const s of [-1,1]){
-    f.box(cut,honey,x+s*1.353,.471,.039,.344,.575,.293);
+    // Foot blocks rest on the pavement at either side of the upper tread.
+    f.box(cut,honey,x+s*1.353,.399,.039,.344,.719,.293);
     f.box(cut,0xe2c8a1,x+s*1.353,.77,.055,.37,.062,.297);
   }
-  for(const [y,w,d] of [[3.932,.264,.226],[4.078,.309,.243],[4.263,.391,.273]])
-    f.box(cut,honey,x,y,d-.12,w,y===4.078?.266:.088,.245);
+  for(const [y,w,d] of [[3.932,.264,.226],[3.981,.244,.2],[4.215,.346,.256],[4.263,.391,.273]])
+    f.box(cut,honey,x,y,d-.12,w,.07,.245);
+  for(let j=0;j<8;j++){
+    const pt=(s,k)=>[x+s*(.116+.0073*k),3.98+.029*k,.204+.00081*k*k];
+    f.quad(cut,honey,pt(-1,j),pt(1,j),pt(1,j+1),pt(-1,j+1));
+    for(const s of [-1,1]){
+      const a=pt(s,j),b=pt(s,j+1);
+      f.quad(cut,ochre,a,b,[b[0],b[1],.09],[a[0],a[1],.09]);
+    }
+  }
   // Two worn stone treads with a joint in the lower one.
   for(const s of [-1,1]){
     f.box(cut,s<0?0xc8bda8:0xbeb49f,x+s*.861,.109,.568,1.714,.161,.458);
@@ -387,6 +402,7 @@ function portal(f){
   }
   f.box(cut,0xd2cbbf,x,.257,.094,2.537,.156,.542);
   f.box(cut,0xe0dbce,x,.317,.371,2.53,.037,.064);
+  for(const s of [-1,1])f.box(cut,0xb8a98d,x+s*1.49,.113,.197,.44,.159,.308);
   // Dark boarded door with an inset arched light, narrow rails and studs.
   f.arch(wood,0x713427,x,.316,-.179,2.426,3.637,1.203,0,0,false);
   for(const s of [-1,1])for(let i=0;i<4;i++){
@@ -395,7 +411,7 @@ function portal(f){
     // staircase of pale gaps above the two outer studs in raking light.
     const a=x+s*u-.096,b=x+s*u+.096;
     const top=p=>h+Math.sqrt(1.20**2-(p-x)**2);
-    const dye=[0x8e3023,0x753223,0x66291f,0x662c22][i];
+    const dye=[0x862c23,0x712d21,0x65271e,0x622820][i];
     f.quad(wood,dye,[a,.306,-.134],[b,.306,-.134],[b,top(b),-.134],[a,top(a),-.134],
       [.64,.75,.88,.71],[[.306,a],[.306,b],[top(b),b],[top(a),a]]);
     for(const y of [.619,1.087,2.692]){
@@ -411,9 +427,13 @@ function portal(f){
     const a=i*pi/6;
     f.ring('metal',0x46251b,x+.563*Math.cos(a),h+.563*Math.sin(a),-.112,.027,.026,12);
   }
-  f.arch('glass',0x475658,x,.855,-.133,.738,2.279,.369,0,0,false);
+  f.arch('glass',0x232625,x,.855,-.133,.738,2.279,.369,0,0,false);
   lattice(f,x,.863,-.102,.728,2.249,true);
-  f.box(wood,0x823024,x,.59,-.138,.782,.535,.043);
+  f.box(wood,0x722618,x,.59,-.138,.782,.535,.043);
+  f.box(wood,0x511812,x,.359,-.105,.776,.063,.04);
+  // A flat recessed kick panel is captured between the two cross rails.
+  for(const s of [-1,1])f.box(wood,0x8a2c1b,x+s*.346,.596,-.095,.048,.453,.035);
+  f.pane(wood,0x692116,x,.597,-.109,.638,.414,[.7,.7,.82,.82]);
   f.box(wood,0x301d17,x,.839,-.105,.801,.043,.042);
   f.box('metal',0x32251a,x-.458,1.885,-.093,.089,.312,.07);
   f.box(bronze,0xd4a55e,x-.381,1.92,-.048,.184,.029,.05);

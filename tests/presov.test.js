@@ -154,7 +154,7 @@ test('Hlavná 86 has seven attic vents, recessed bay lights and two different wa
       const d=new Vector3(...project(x,y,-1)).sub(from).normalize();
       const hit=new Raycaster(from,d,0,4).intersectObject(palace,true)[0];
       assert.ok(hit,'Open surface at '+x+', '+y);
-      return {key:hit.object.name.split(' · ').at(-1),z:3-hit.distance};
+      return {key:hit.object.name.split(' · ').at(-1),z:3-hit.distance,uv:hit.uv};
     }
     for(let i=0;i<9;i++){
       const mid=(i+.5)*width/9;
@@ -163,6 +163,10 @@ test('Hlavná 86 has seven attic vents, recessed bay lights and two different wa
     }
     for(const x of [2.12,11.08,15.76]){
       for(const side of [-1,1]){
+        // The recessed frieze has to meet at the projecting mitre.
+        const fold=surface(x+side*.846,5.349);
+        assert.equal(fold.key,'skim');
+        assert.ok(fold.z>.88);
         const glass=surface(x+side*.334,6.3);
         assert.equal(glass.key,'glass');
         assert.ok(glass.z>.65&&glass.z<.72);
@@ -179,5 +183,15 @@ test('Hlavná 86 has seven attic vents, recessed bay lights and two different wa
     assert.equal(surface(9.47,2.55).key,'burnishedSheet');
     assert.equal(surface(9.324,3.38).key,'skim');
     assert.equal(surface(9.01,2.834).key,'render');
+    // The grain runs along U. Check the final UVs after both local
+    // transforms and the street's wall-weathering adapter.
+    for(const s of [-1,1]){
+      const x=7.03+s*.876;
+      const lo=surface(x,1.52),hi=surface(x,2.18);
+      assert.equal(lo.key,'varnishedWood');
+      assert.equal(hi.key,lo.key);
+      assert.ok(hi.uv.x>lo.uv.x&&Math.abs(hi.uv.y-lo.uv.y)<1e-5);
+      assert.equal(surface(7.03+s*1.36,.11).key,'carvedStone');
+    }
   }finally{dispose()}
 });
