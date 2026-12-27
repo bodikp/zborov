@@ -78,7 +78,7 @@ Render both stations against the complete block at 076938d. The numerically bett
 
 In the west photograph the stair door and slit line up about 70 native pixels left of the high lancet. The revised pose projects roughly 60 px separation, with the whole group too far right and low. Check that offset separately from the adjacent façade. In the pulpit view all marks are on the same fitting. They constrain the rim and basket much more tightly than the surrounding arcade or the thickness of the carved fields. Use a measured bay before interpreting either station as a physical measurement.
 
-## All camera positions and directions
+### All camera positions and directions
 
 Choose a photograph to open its uncropped Lab comparison. Read the eye as east, height and south in metres. Direction gives clockwise bearing from local north and pitch above the horizon. These are model coordinates. The vertical field, shift and roll complete the projection. Open the camera editor for full precision. The estimates use no control marks and have no measured error.
 

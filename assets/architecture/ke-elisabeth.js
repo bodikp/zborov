@@ -978,34 +978,42 @@ function hood(batch,f,u,y,z,rise){
 // under the north dial. Its front is offset to the left of the lancet.
 // Local u runs south, depth west. The circulation inside is unresolved.
 function westStair(batch,f){
-  const key='exterior.tower.sigismund.west.stair',u=-1.18,edge=2.115;
-  // Two barred openings and a pointed recess behind the short stair.
+  const key='exterior.tower.sigismund.west.stair',u=-1.29,edge=2.115,ashlar=0xb8ac9c;
+  // Two barred openings and a pointed glazed head, set back behind
+  // separate lintels. The upper group steps toward the turret.
   for(const [x,y,w,h] of [[.694,3.514,1.216,1.752],[.343,6.847,1.016,1.091]]){
-    f.box('bandStone',trim,x,y,.217,w+.332,h+.252,.336);
-    f.box('glass',0x141c22,x,y,.386,w,h,.041);
-    for(let i=-2;i<=2;i++)f.box('metal',dark,x+i*w*.18,y,.436,.038,h,.052);
-    for(const s of [-1,1])f.box('metal',bronze,x,y+s*h*.214,.449,w,.031,.053);
-    f.box('bandStone',base,x,y+h*.5+.134,.314,w+.379,.256,.386);
+    f.box('glass',0x141c22,x,y,.206,w,h,.049);
+    for(const s of [-1,1]){
+      f.box('bandStone',0xb2a495,x+s*(w+.179)/2,y,.249,.179,h,.481);
+      f.box('bandStone',base,x,y+s*(h+.218)/2,.264,w+.368,.218,.52);
+    }
+    for(let i=-2;i<=2;i++)f.box('metal',dark,x+i*w*.18,y,.334,.038,h,.052);
+    for(const s of [-1,1])f.box('metal',bronze,x,y+s*h*.214,.361,w,.031,.053);
   }
-  f.arch('bandStone',dark,.081,7.572,.395,1.522,1.066,.826,.141,trim);
-  f.arch('glass',glass,.081,7.652,.406,1.196,.812,.68,.084,base);
+  f.arch('bandStone',base,.108,7.572,.411,1.473,1.206,.996,.131,pale);
+  f.arch('glass',glass,.108,7.637,.435,1.206,.953,.887,.082,base);
+  for(const s of [-1,1]){
+    const path=t=>[.108+s*.682*(1-t*t),7.667+1.014*t];
+    moulding(f,'bandStone',0xb6a691,path,.511,.073);
+  }
+  f.box('bandStone',base,.108,7.711,.51,1.525,.074,.129);
   for(let i=0;i<10;i++)ogee(f,'carvedStone',pale,(i-4.5)*.371,10.17,.294,.34,.541,.055);
 
   identify(batch,key);
   // Chamfered corners join the lighter front to the long shaded sides.
   for(const s of [-1,1]){
-    f.box(stone,trim,u+s*.91,4.747,.851,.192,9.391,1.672);
+    f.box(stone,ashlar,u+s*.91,4.747,.851,.192,9.391,1.672);
     for(let j=0;j<21;j++){
       const Y=.073+j*.444,A=[u+s*1.006,Y,1.687],B=[u+s*.72,Y,edge];
       const up=([x,y,z])=>[x,y+.444,z];
-      f.quad('bandStone',j%4===0?base:j%3?trim:pale,A,B,up(B),up(A));
+      f.quad('bandStone',j%4===0?base:j%3?ashlar:pale,A,B,up(B),up(A));
     }
   }
-  const panel=(a,b,c=trim)=>f.box('bandStone',c,u,(a+b)/2,edge-.123,1.441,b-a,.246);
+  const panel=(a,b,c=ashlar)=>f.box('bandStone',c,u,(a+b)/2,edge-.123,1.441,b-a,.246);
   function recess(lo,hi,w,inner){
     for(const s of [-1,1]){
       const x=u+s*(.72+w*.5)/2;
-      f.box('bandStone',trim,x,(lo+hi)/2,edge-.123,.72-w*.5,hi-lo,.246);
+      f.box('bandStone',ashlar,x,(lo+hi)/2,edge-.123,.72-w*.5,hi-lo,.246);
       f.box('bandStone',base,u+s*(w/2-.048),(lo+hi)/2,edge-.167,.096,hi-lo,.354);
     }
     const glazed=inner==='glass';
@@ -1050,9 +1058,51 @@ function westStair(batch,f){
   const [X,,Z]=f.point(u,0,1.192);
   turn(batch,X,Z,[[9.461,1.213],[9.525,1.248,trim],[9.801,.87,0x69646a,'standing'],
     [9.846,.92,base],[10.119,.548,0x69646a,'standing'],[10.155,.578,base],
-    [10.43,.081,0x736b60,'standing'],[10.536,.073,gold,'metal']]);
-  f.box('metal',bronze,u,10.646,1.192,.058,.451,.059);
-  f.box('metal',gold,u,10.712,1.192,.268,.051,.073);
+    [10.291,.081,0x736b60,'standing'],[10.319,.073,gold,'metal']]);
+  f.box('metal',bronze,u,10.405,1.192,.058,.352,.059);
+  f.box('metal',gold,u,10.477,1.192,.268,.051,.073);
+}
+
+// The two hoods on each support step back with the tower. The nearest
+// support hides the stair from both northwest stations. See the sightline
+// study for the projected widths and the limits of this interpretation.
+function westButtresses(batch,f){
+  identify(batch,'exterior.tower.sigismund.west.buttresses');
+  for(const s of [-1,1]){
+    const u=s<0?-3.14:3.61;
+    for(const [lo,hi,w,d,c] of [[.052,.594,1.484,3.648,base],
+      [.594,5.86,1.38,3.51,0x99897d],[5.86,10.822,1.32,3.32,0xbdae9a],
+      [10.822,11.486,1.28,2.957,0xb9ac9c],[11.486,13.746,1.254,2.779,0xbdae9a],
+      [13.746,17.131,1.215,.968,0xb6aa9c]]){
+      f.box(stone,c,u,(lo+hi)/2,d/2,w,hi-lo,d);
+      if(hi===13.746)continue;
+      f.box('bandStone',base,u,hi-.042,d/2,w+.047,.131,d+.125);
+      f.box('bandStone',pale,u,hi+.038,d/2,w+.106,.079,d+.229);
+      if(hi===10.822||hi===17.131){
+        for(let j=-2;j<=2;j++){
+          const x=u+j*.249;
+          ogee(f,'carvedStone',base,x,hi-.36,d+.06,.235,.215,.033);
+          f.ring('bandStone',trim,x,hi-.196,d+.085,.047,.037,9);
+        }
+        for(const side of [-1,1])for(let j=0;j<Math.floor(d/.261);j++){
+          const y=hi-.15,z=.137+j*.261;
+          f.box('bandStone',base,u+side*w*.5,y,z,.122,.208,.136);
+        }
+      }
+    }
+    // The little gables sit on sloping weatherings. Return the lead
+    // covering to the masonry behind, closing both ends of each wedge.
+    for(const [y,d,back,w,rise] of [[10.916,3.368,1.112,.723,1.065],[17.198,1.015,0,.684,.567]]){
+      const p=(side,k)=>[u+side*w,y+rise*k,k?back:d];
+      f.quad('standing',0x82756b,p(-1,0),p(1,0),p(1,1),p(-1,1));
+      for(const side of [-1,1]){
+        const q=[u+side*w,y,back];
+        f.quad(stone,base,p(side,0),p(side,1),q,q);
+      }
+    }
+    hood(batch,f,u,11.55,2.807,2.656);
+    hood(batch,f,u,17.203,.978,2.681);
+  }
 }
 
 function tower(batch,north){
@@ -1076,22 +1126,11 @@ function tower(batch,north){
         lancet(f,0,11.26,.031,1.532,5.77,2);
         f.box('bandStone',base,0,10.946,.147,2.353,.284,.456);
         westStair(batch,f);
-        identify(batch,'exterior.tower.sigismund.west');
-        for(const s of [-1,1]){
-          const u=3.566*s,depth=2.19;
-          for(const [lo,hi,w,d] of [[.065,1.31,1.62,depth+.425],[1.31,5.13,1.52,depth+.224],
-            [5.13,9.18,1.301,depth],[9.18,10.46,1.175,depth-.087]]){
-            f.box(stone,lo>5?paint:base,u,(lo+hi)*.5,d*.5,w,hi-lo,d);
-            f.box('bandStone',trim,u,hi,d*.5,w+.136,.143,d+.191);
-            f.box('bandStone',dark,u,hi-.166,d*.5,w+.052,.043,d+.091);
-          }
-          hood(batch,f,u,10.54,depth+.018,2.48);
-          hood(batch,f,u,17.083,.576,2.681);
-        }
+        westButtresses(batch,f);
         identify(batch,'exterior.tower.sigismund');
       }else if(!north||k===6)lancet(f,0,3.5,.03,north?1.28:1.72,6.9,2);
       const corner=north&&(k===2||k===4);
-      for(const s of [-1,1])buttress(batch,f,s*3.61,corner?16.95:14.38,corner?2.03:.74);
+      if(!(north&&k===2))for(const s of [-1,1])buttress(batch,f,s*3.61,corner?16.95:14.38,corner?2.03:.74);
       if(corner){
         for(const y of [1.03,4.97,8.84,14.78]){
           if(k===2&&y>11){

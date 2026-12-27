@@ -281,16 +281,33 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
     const westStair=cathedralId+'.exterior.tower.sigismund.west.stair';
     for(const [y,part,finish] of [[1.433,'.entrance','joinery'],[4.175,'.slit','glass'],
       [7.57,'','bandStone'],[9.956,'.roof','standing']]){
-      const [hit]=new Raycaster(new Vector3(10,y,-22.98),new Vector3(1,0,0)).intersectObject(church);
+      const [hit]=new Raycaster(new Vector3(10,y,-23.09),new Vector3(1,0,0)).intersectObject(church);
       assert.equal(partAt(hit),westStair+part);
       assert.equal(hit.object.name,'St Elisabeth · '+finish);
     }
     const frontal=views.find(v=>v.id==='KE-WM-11395408');
     const eye=new Vector3(...frontal.pose.slice(0,3));
-    const direction=new Vector3(14.05,1.433,-22.98).sub(eye).normalize();
+    const direction=new Vector3(14.05,1.433,-23.09).sub(eye).normalize();
     const [door]=new Raycaster(eye,direction).intersectObject(group,true);
     assert.equal(partAt(door),westStair+'.entrance');
     assert(door.object.name.endsWith(' · joinery'));
+    const barred=new Vector3(15.463,3.12,-21.106).sub(eye).normalize();
+    const [opening]=new Raycaster(eye,barred).intersectObject(group,true);
+    assert.equal(partAt(opening),cathedralId+'.exterior.tower.sigismund.west');
+    assert(opening.object.name.endsWith(' · glass'));
+    // From the northwest the same west door, slit and near half of
+    // the tall light should disappear. Keep the far half and the thin
+    // side strip of the stair visible in both obliques.
+    for(const id of ['KE-WM-192136','KE-WM-139698967']){
+      const origin=new Vector3(...views.find(v=>v.id===id).pose.slice(0,3));
+      for(const [x,y,z,suffix] of [[14.051,1.433,-23.09,'.buttresses'],[13.88,4.175,-23.09,'.buttresses'],
+        [15.7,13.21,-22.22,'.buttresses'],[15.7,13.21,-21.41,''],[13.765,7.57,-22.48,'.stair']]){
+        const target=new Vector3(x,y,z).sub(origin).normalize();
+        const [hit]=new Raycaster(origin,target).intersectObject(group,true);
+        assert.equal(partAt(hit),cathedralId+'.exterior.tower.sigismund.west'+suffix,id);
+        if(!suffix)assert(hit.object.name.endsWith(' · glass'));
+      }
+    }
     // The blind upper bay is directly opposite the glazed east head.
     for(const sign of [-1,1]){
       const [hit]=new Raycaster(new Vector3(38.7+sign*9,18.23,-19.612),new Vector3(-sign,0,0)).intersectObject(church);
