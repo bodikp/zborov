@@ -1090,10 +1090,7 @@ $('scenes').onclick = () => {
   if (!isWorld()) select('scenes', lastScene, supportsCanopy(lastScene) ? 'walk' : 'orbit');
   if (narrow.matches) $('browse').click();
 };
-$('assets').onclick = () => {
-  if (isWorld()) select(...lastAsset);
-  if (narrow.matches) $('browse').click();
-};
+$('assets').onclick = () => location.assign('./asset.html');
 segments(
   'categories',
   registry.filter((s) => s.id !== 'scenes').map((s) => [s.id, s.label]),

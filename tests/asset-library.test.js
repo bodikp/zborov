@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {projectEvidence} from '../tools/asset-evidence.mjs';
+import {viewsFor,studyRoute,viewerKind,landmarkRows} from '../apps/asset-lab/asset-views.js';
+import defaults from '../apps/asset-lab/views.json' with {type:'json'};
 
 test('the asset gallery exposes only selected public inventory fields',()=>{
   const types=new Map([['A','image'],['B','text'],['C','image']]);
@@ -15,9 +17,6 @@ test('the asset gallery exposes only selected public inventory fields',()=>{
   assert(!JSON.stringify(result).includes('private'));
 });
 
-import {viewsFor} from '../apps/asset-lab/asset-views.js';
-import defaults from '../apps/asset-lab/views.json' with {type:'json'};
-
 test('views are inherited by exact namespace, builder and camera capability',()=>{
   const tree={id:'vegetation.tree.example',entry:{export:'buildTree'},views:['trunk','top']};
   const blank={cameras:[]};
@@ -28,4 +27,19 @@ test('views are inherited by exact namespace, builder and camera capability',()=
   const unknown={id:'example.new',entry:{export:'other'}};
   assert.deepEqual(viewsFor(unknown,{cameras:[{url:'a.html#C1'}]},defaults),['model','compare']);
   assert.throws(()=>viewsFor({...unknown,views:['../custom.js']},blank,defaults),/Unknown Lab view/);
+});
+
+test('a new place, a draft and an activity require no menu edit',()=>{
+  const id='landmark.sk.town.chapel';
+  const a={id,dir:'places/sk/localities/town/landmarks/chapel/1990',location:'Town',
+    kind:'Landmarks',era:'1990',title:'Chapel',photos:[0,0,0],cameras:[]};
+  const [row]=landmarkRows([a]);
+  assert.equal(row.href,'asset.html?id='+id);
+  assert.equal(row.scope.id,'sk.town');
+  assert.equal(viewerKind({entry:{export:'unknown'}},a),'record');
+  assert.equal(viewerKind({entry:{export:'buildChapel',module:'assets/architecture/chapel.js'}},a),'native');
+  const activity={entry:{export:'studies',key:'hen'}};
+  const study={lab:'life.html#1950'};
+  assert.equal(viewerKind(activity,study),'study');
+  assert.equal(studyRoute(activity,study),'life.html#1950/hen/body');
 });

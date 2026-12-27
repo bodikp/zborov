@@ -36,5 +36,11 @@
       "front",
       "side"
     ]
+  },
+  "parameters": {
+    "gateway": {
+      "width": 8,
+      "depth": 1.5
+    }
   }
 }

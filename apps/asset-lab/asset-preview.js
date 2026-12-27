@@ -21,16 +21,21 @@ import {createAsset} from './assets/household/catalog.js';
 import {furnish} from './assets/household/households.js';
 import {surface,enableTextures} from './assets/household/surfaces.js';
 
-export const standardBuilders=['buildTree','buildPatch','buildHouse','createAsset','buildFront',
-  'finishMaps','makeTile','civicTile','surface','gardenShrub','cast'];
-export const supports=({entry})=>!!entry.module || standardBuilders.includes(entry.export);
-
 async function subject(api,selection,context){
   const {view}=context;
   const {asset,parameters:p}=api.resolve(selection);
   const {entry:{export:builder,key},era}=api.get(asset);
   const root=new T.Group();
   const entry=api.get(asset).entry;
+  if(builder==='landmarks'){
+    // This module is bundled by build-world along with the survey's painter.
+    const {landmarkAsset}=await import('./landmark-asset.js');
+    return landmarkAsset({...context,entry:{id:key,year:entry.year??era}});
+  }
+  if(['buildStudy','person','hen','frame','gateway','buildEdge'].includes(builder)){
+    const {specimen}=await import('./specimen.js');
+    return specimen(builder,key,p,root,context);
+  }
   if(entry.module){
     const mod=await import('./'+entry.module);
     const b=construction(),lib=civicLibrary();
@@ -58,8 +63,8 @@ async function subject(api,selection,context){
   if(builder==='buildTree'){
     const tree=buildTree(key,p.size,createMaterials(key),variants.indexOf(p.shape));
     const g=tree.leaves.geometry,{position,uv}=g.attributes;
-    // The same coarse leaf mesh as distant street trees. Preserve every attachment.
-    if(!tree.info.conifer){
+    // Keep every attachment. Close inspections use the original leaf mesh.
+    if(!tree.info.conifer&&view==='model'){
       const lod=bladeLevels(position.array,uv.array,g.index.array)[0];
       g.setIndex(Array.from(lod.index,i=>lod.keep[i]));
       g.scale(lod.stretch,1,1);
@@ -127,11 +132,14 @@ export function prepare(container){
     if(closed||frameId!=null)return;
     frameId=requestAnimationFrame(now=>{
       frameId=null;
-      if(current?.draw){
-        current.draw(Math.min(.06,(now-(tick??now))/1000));
-        tick=now;
-        if(current.playing)render();
-      }else renderer.render(scene,camera);
+      const dt=Math.min(.06,(now-(tick??now))/1000);
+      tick=now;
+      if(current?.draw)current.draw(dt);
+      else{
+        current?.update?.(dt);
+        renderer.render(scene,camera);
+      }
+      if(current?.playing)render();
     });
   };
   controls.addEventListener('change',render);
@@ -152,6 +160,7 @@ export function prepare(container){
     model.root.removeFromParent();
     model.root.traverse(o=>{
       o.geometry?.dispose();
+      o.skeleton?.dispose();
       if(o.isInstancedMesh)o.dispose();
       if(o.material)for(const m of [o.material].flat()){
         for(const tex of new Set(Object.values(m)))if(tex?.isTexture)tex.dispose();
@@ -173,8 +182,8 @@ export function prepare(container){
     controls.minDistance=.01;controls.maxDistance=2000;
     scene.add(next.root);
     resize();
-    if(next.frame){
-      next.start?.();next.frame();controls.saveState();render();
+    if(next.start){
+      next.start();next.frame();controls.saveState();render();
       return next;
     }
     const box=new T.Box3().setFromObject(next.root);
@@ -208,7 +217,13 @@ export function prepare(container){
     controls.update();controls.saveState();render();
     return next;
   }
-  return {show,reset:()=>controls.reset(),dispose(){
+  return {show,reset:()=>controls.reset(),
+    pose:()=>({eye:camera.position.clone(),target:controls.target.clone(),fov:camera.fov}),
+    restore({eye,target,fov}){
+      camera.fov=fov;camera.position.copy(eye);controls.target.copy(target);
+      camera.updateProjectionMatrix();controls.update();render();
+    },
+    dispose(){
     closed=true;observer.disconnect();cancelAnimationFrame(frameId);controls.dispose();release(current);canvas.remove();
   }};
 }

@@ -1,6 +1,7 @@
 // Cross-check a built Lab against the current source records and placement totals.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {landmarkRows,viewsFor,viewerKind,studyRoute} from '../apps/asset-lab/asset-views.js';
 import {catalogue} from '../packages/catalogue/usage.js';
 import {records} from './reconstruction.mjs';
 import {trees} from '../assets/vegetation/catalog.js';
@@ -45,6 +46,24 @@ for(const h of [...houses,...presovFronts]){
 }
 for(const row of named)assert(api.usedBy(row.roof).some(r=>r.parent===row.parent&&r.id===row.id));
 assert.equal(new Set(named.map(r=>r.parent+'/'+r.id)).size,named.length);
+const config=read('views'),coverage={native:0,study:0,record:0};
+const landmarks=data.index.assets.filter(a=>a.kind==='Landmarks');
+assert.deepEqual(landmarkRows(data.index.assets).map(r=>r.key).sort(),ids(landmarks));
+for(const a of data.index.assets){
+  const model=api.get(a.id),kind=viewerKind(model,a);
+  coverage[kind]++;
+  const sources=read('asset-data/'+a.id);
+  assert(Array.isArray(sources));
+  const views=viewsFor(model,a,config);
+  assert.equal(views.includes('compare'),a.cameras.some(c=>c.url));
+  for(const camera of a.cameras)assert(sources.some(s=>s.camera===camera.id&&s.id===camera.source));
+  if(kind==='native'){
+    const preset=Object.keys(api.presets(a.id))[0];
+    api.resolve({asset:a.id,preset,parameters:config.parameters[model.entry.export]});
+  }
+  if(kind==='study')assert(studyRoute(model,a)?.includes('#'));
+}
+console.log('Asset pages',coverage,'including',landmarks.length,'landmark states');
 const components=api.parts(cathedralId).components;
 assert.equal(new Set(ids(components)).size,components.length);
 const views=cathedralViews();

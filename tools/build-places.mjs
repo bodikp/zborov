@@ -101,13 +101,21 @@ function studyLinks(studies) {
   ).join('\n          ');
 }
 
-export function placePages(places, source = join(root, 'apps/asset-lab')) {
+export function placePages(places, source = join(root, 'apps/asset-lab'), assets = []) {
+  function assetLink(key){
+    const local=assets.filter(a=>a.dir.startsWith('places/sk/localities/'+key+'/landmarks/'));
+    if(!local.length)return '';
+    const href='asset.html?kind=Landmarks&amp;location='+encodeURIComponent(local[0].location);
+    return '<a href="'+href+'">Landmarks / Pamiatky ('+local.length+')</a>';
+  }
   const href = p => p.kind === 'survey' ? 'photos.html' : 'photos.html?town=' + p.key;
   const selector = places.filter(p => p.file).map(p =>
     `<a data-town="${p.key}" data-kind="${p.kind}" data-prefix="${p.prefix || ''}" data-file="${p.file}" href="${href(p)}">${escape(p.name)}</a>`
   ).join('\n      ');
   const cards = places.filter(p => p.kind === 'local').map(p => {
     const links = Object.entries(p.links).map(([action,url]) => `<a href="${escape(url)}">${labels[action]}</a>`);
+    const library=assetLink(p.key);
+    if(library)links.push(library);
     if (p.file) links.unshift(`<a href="${href(p)}">Photos / Fotografie (${p.data.rows.length})</a>`);
     const period = p.era ? `<div class="eyebrow">${escape(p.era)}</div>` : '';
     const actions = links.length ? `<div class="actions">${links.join('')}</div>` : '';
@@ -125,6 +133,8 @@ export function placePages(places, source = join(root, 'apps/asset-lab')) {
   return {
     'photos.html': page('photos.html', '<!-- photo inventories -->', selector),
     'places.html': page('places.html', '<!-- local studies -->', cards)
+      .replace('<!-- assets:zborov -->',assetLink('zborov'))
+      .replace('<!-- assets:kosice -->',assetLink('kosice'))
       .replace('<!-- square URL -->',escape(square?.href ?? 'square.html'))
       .replace('<!-- studies:kosice -->', builtIn(placeScopes.get('kosice')))
       .replace('<!-- studies:zborov -->', builtIn(zborov))
@@ -133,7 +143,7 @@ export function placePages(places, source = join(root, 'apps/asset-lab')) {
   };
 }
 
-export function buildPlaces(places, dist = 'dist') {
+export function buildPlaces(places, dist = 'dist', assets = []) {
   for (const place of places) {
     for (const link of [...Object.values(place.links ?? {}), ...(place.studies ?? []).map(s => s.href)]) {
       const path = link.split(/[?#]/)[0];
@@ -145,5 +155,5 @@ export function buildPlaces(places, dist = 'dist') {
     mkdirSync(dirname(file), {recursive:true});
     writeFileSync(file, JSON.stringify(place.data) + '\n');
   }
-  for (const [file, html] of Object.entries(placePages(places))) writeFileSync(join(dist,file), html);
+  for (const [file, html] of Object.entries(placePages(places,undefined,assets))) writeFileSync(join(dist,file), html);
 }

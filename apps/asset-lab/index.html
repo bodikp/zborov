@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#f9f9f5" />
     <title>Asset Lab</title>
+    <script>
+      // Old model/study links (including benchmark and camera queries)
+      // still open the specialist studio. Bare Assets opens the full index.
+      if(!location.hash && ![...new URLSearchParams(location.search).keys()].some(
+        k=>!['id','asset','kind','location','lang','q','view','camera','tab','preset'].includes(k)))
+        location.replace('asset.html'+location.search);
+    </script>
     <link rel="icon" href="./mark.svg" />
     <link rel="stylesheet" href="./style.css" />
     <link rel="stylesheet" href="./workshop.css" />

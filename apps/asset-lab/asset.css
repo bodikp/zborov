@@ -42,7 +42,7 @@ main button {font-weight:600}
 #heading small {font-weight:600;white-space:pre-wrap}
 #heading h1 {font-size:clamp(27px,2.6vw,44px);line-height:1.08;margin:7px 0 0}
 #heading code {color:var(--muted);font-size:11px;overflow-wrap:anywhere}
-#heading>a {font-size:13px}
+#heading .links {font-size:13px;gap:8px 13px}
 #workspace {flex:1;display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,24vw,390px);min-height:340px;gap:16px}
 #viewer,#inspector {border:1px solid var(--line);border-radius:14px;overflow:hidden}
 #viewer {position:relative;background:radial-gradient(ellipse at 52% 36%,#fafbf7 0%,#e7eee9 48%,#cfd9d4);isolation:isolate}
@@ -139,3 +139,5 @@ main button {font-weight:600}
   #tools a {white-space:nowrap}
   .toolbar button,.toolbar select,.toolbar a {padding:6px;font-size:11px}
 }
+#viewer:not(:has(#views select)):has(iframe) #stage {inset:0 0 34px}
+#panel>p:first-child {margin-top:0;color:var(--muted)}

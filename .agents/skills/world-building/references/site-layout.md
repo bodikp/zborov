@@ -19,6 +19,14 @@ Keep the [workspace header](../../../../apps/asset-lab/index.html) and [study na
 
 For example, **Zborov · 2026** includes the atlas, the full Duklianska street and a close study of Nos. 26–30. **Bardejov district · 2026** contains the regional gable and plot demonstrations. The twenty-household SNP walk belongs under **Fictional studies**. Project phase numbers, filenames and test run IDs are unsuitable labels. Existing bookmarks can remain as aliases. A source ID belongs in a citation or a photo search.
 
+### Automatic asset pages
+
+A valid `asset.json` in the shared or place tree gives a model one searchable [library page](../../../../apps/asset-lab/asset.js) at `asset.html?id=<canonical-id>`. Existing aliases resolve to it. A missing brief, selection or review stays visible as a gap. Complete the normal authoring deliverables before claiming a review. Let the build project the existing inventory, scores, camera register, placements and asset dependencies. Keep a single definition of each parameter, preset and compatible material. Use only the reviewed public image selection for thumbnails.
+
+- Check the default view, an override or preset, the reverse link from a consumer and the narrow layout. A page with no adapter still exposes its record. It does not demonstrate a working model.
+- [Shared defaults](../../../../apps/asset-lab/views.json) add views by ID prefix and builder. For example, a new tree inherits crown and trunk views. An optional `"views": ["top"]` on one asset adds a supported view. Comparisons come from assigned, matched cameras. Check a real camera link against its exact photo and era. Preserve historic assemblies and label their shared context.
+- Prefer a reusable builder adapter for a new model family. Use `lab` only for a useful specialist destination such as a street, animation or castle study. Keep its old links working. Avoid a hand-maintained menu entry or a second usage list. Examples include [town observation](../../../../assets/scenes/urban.js) and the [catalogue](../../../../tools/catalogue.mjs).
+
 **In existing study tools**, keep the object or scene central. The library and search belong on the left, with settings and details on the right where the viewer supports them. Collapse side panels on narrow screens. Reuse the [study bar](../../../../apps/asset-lab/study-menu.js) for **3D**, **Photo Lab**, **Rendering**, **Evidence** and **Related tests**. Offer only actions backed by data. A new tool that needs its own canvas opens under the same workspace with the subject, place and era intact. Keep controls near what they affect.
 
 Preserve free camera and lens across compatible render modes. A fitted photo temporarily owns the comparison camera. Returning restores the free view. Label unmatched or partial regions and keep an unobstructed comparison available. One current result and its evidence should be easy to find. Link the [review summary](../../../../asset-reviews.md) from the asset library. Show achieved and target levels in separate columns. Keep the source reviews, intermediate attempts, agent prompts, rejected options and work queues with the authoring records. Publish only reviewed, authorized references and purpose-made summaries.
@@ -27,7 +35,7 @@ Keep [asset reviews](https://zborov-lab.bodikp.chatgpt.site/reviews.html) compac
 
 ## Landmark and scene pages
 
-Use one shared Lab. The design for landmark work is **one page per landmark**, with place, state or era and a stable link. A separate **scene page** is optional. These are responsibilities for the shared interface. Existing studies can still open a scene or the older camera editor. Preserve those links and defer interface migration to Lab work. A modelling task needs no new page implementation.
+Use one shared Lab. The design for landmark work is **one page per landmark**, with place, state or era and a stable link. A separate **scene page** is optional. These are responsibilities for the shared interface. Keep the scene or camera editor accessible as a specialist study. The generated asset page handles routine modelling work.
 
 - **Explore 3D** opens the landmark on its own with a few named views. Offer interiors and finished renders where supported. Show the current state and how to return to the surrounding scene when relevant.
 - **Compare photos** stays on that subject. Use the existing camera matches, descriptive view names and source dates, credits and links. Let the user compare side by side, wipe or overlay and include context when it matters. Distinguish estimates from fits. Restore the exploration pose afterwards.

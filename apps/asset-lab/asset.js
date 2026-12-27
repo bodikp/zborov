@@ -1,8 +1,7 @@
 import {catalogue} from './packages/catalogue/usage.js';
 import {explorer} from './explorer.js';
 import {slovak} from './asset-labels.js';
-import {modes,viewsFor} from './asset-views.js';
-import {prepare,supports} from './asset-preview.js';
+import {modes,viewsFor,supports,studyRoute,viewerKind} from './asset-views.js';
 
 const $=id=>document.getElementById(id);
 const repo='https://github.com/bodikp/zborov/blob/main/';
@@ -142,9 +141,11 @@ async function library(){
     select.add(new Option(name,''));
     for(const v of [...new Set(assets.map(a=>a[key]))].sort())select.add(new Option(label(v),v));
   }
-  let current,preview,selection,editable,initial,request=0,view='model';
+  let current,preview,selection,editable,initial,saved,request=0,view='model';
   function filtered(){
     const {q,kind,location:place}=Object.fromEntries(new FormData(form));
+    const exact=assets.find(a=>a.id===q.trim()||a.aliases?.includes(q.trim()));
+    if(exact&&(!kind||kind===exact.kind)&&(!place||exact.location===place))return [exact];
     const words=normalize(q.trim()).split(/\s+/);
     return assets.filter(a=>(!kind||kind===a.kind)&&(!place||place===a.location)&&words.every(w=>search.get(a.id).includes(w)));
   }
@@ -182,7 +183,7 @@ async function library(){
   function select(a){
     ++request;
     preview?.dispose();preview=null;
-    current=a;
+    current=a;saved=null;
     renderList(true);
     for(const id of ['stage','views','tools','message','heading','tabs','panel'])clear($(id));
     if(!a){
@@ -193,14 +194,33 @@ async function library(){
     const model=api.get(a.id);
     const presets=Object.keys(api.presets(a.id));
     initial=presets.find(p=>a.lab?.includes('/'+p+'/')||a.lab?.startsWith('#'+p+'/'))??presets[0];
-    selection={asset:a.id,preset:presets.includes(params.get('preset'))?params.get('preset'):initial,parameters:{}};
+    selection={asset:a.id,preset:presets.includes(params.get('preset'))?params.get('preset'):initial,
+      parameters:{...config.parameters[model.entry.export]}};
     editable=supports(model);
     const h=el($('heading'),'div');
     el(h,'small',[label(a.kind),label(a.location),label(a.era)].join('   /   '));
     el(h,'h1',title(a));
     document.title=title(a)+' · Zborov Lab';
     el(h,'code',a.id);
-    if(a.lab)link($('heading'),tr('Open study ↗','Otvoriť štúdiu ↗'),'./'+a.lab);
+    const actions=el($('heading'),'div',null,'links');
+    const study=studyRoute(model,a);
+    if(a.kind==='Landmarks'){
+      const subject=asset=>asset.dir.slice(0,asset.dir.lastIndexOf('/'));
+      const states=assets.filter(row=>subject(row)===subject(a)).sort((x,y)=>x.dir.localeCompare(y.dir));
+      if(states.length>1){
+        const picker=el(actions,'select');
+        picker.setAttribute('aria-label',tr('Era','Obdobie'));
+        for(const row of states)picker.add(new Option(label(row.era),row.id));
+        picker.value=a.id;
+        picker.onchange=()=>{
+          navigate({id:picker.value,view:'',camera:'',preset:''},true);
+          select(states.find(row=>row.id===picker.value));
+        };
+      }
+    }
+    if(model.entry.export==='landmarks'&&model.entry.year===2026)
+      link(actions,tr('Lighting ↗','Osvetlenie ↗'),'./#landmarks/'+model.entry.key+'/orbit');
+    if(study)link(actions,tr('Open study ↗','Otvoriť štúdiu ↗'),'./'+study);
     for(const [id,name] of Object.entries(tabs))button($('tabs'),name,()=>tab(id)).dataset.tab=id;
     tab(Object.hasOwn(tabs,params.get('tab'))?params.get('tab'):'model');
     const available=viewsFor(model,a,config).filter(v=>editable||v==='compare'||v==='model');
@@ -211,6 +231,7 @@ async function library(){
       for(const id of available)select.add(new Option(tr(...modes[id]),id));
       select.value=view;
       select.onchange=()=>{
+        if(select.value==='compare'&&preview)saved={view,pose:preview.pose()};
         view=select.value;
         navigate({view:view==='model'?'':view,camera:''});
         present();
@@ -224,9 +245,17 @@ async function library(){
     if(editable)return draw();
     clear(stage);clear($('tools'));clear($('message'));
     const a=current;
-    const note=el(stage,'div',null,'placeholder');
-    if(a.lab)link(note,tr('Explore in the study ↗','Preskúmať v štúdii ↗'),'./'+a.lab);
-    else el(note,'p',tr('No 3D preview yet.','3D náhľad zatiaľ nie je dostupný.'));
+    const model=api.get(a.id);
+    if(viewerKind(model,a)==='study'){
+      const target=new URL(studyRoute(model,a),location.href);
+      target.searchParams.set('embedded','asset');
+      const frame=el(stage,'iframe');
+      frame.title=title(a);frame.src=target.href;
+      $('message').textContent=tr('Interactive study','Interaktívna štúdia')+' · '+label(a.location)+' · '+label(a.era);
+    }else{
+      const note=el(stage,'div',null,'placeholder');
+      el(note,'p',tr('No 3D preview yet.','3D náhľad zatiaľ nie je dostupný.'));
+    }
   }
   function comparison(){
     ++request;
@@ -258,9 +287,13 @@ async function library(){
     clear($('tools'));
     message.textContent=tr('Building model…','Pripravuje sa model…');
     try{
+      const {prepare}=await import('./asset-preview.js');
+      if(token!==request)return;
       preview??=prepare(stage);
       const object=await preview.show(api,selection,view);
       if(token!==request)return;
+      if(saved?.view===view)preview.restore(saved.pose);
+      saved=null;
       message.textContent=tr('Drag to orbit · Scroll or pinch to zoom','Ťahaním otáčate · Kolieskom alebo prstami priblížite');
       button($('tools'),tr('Reset view','Obnoviť pohľad'),()=>preview.reset());
       if(object?.toggle){
@@ -271,6 +304,8 @@ async function library(){
       if(token!==request)return;
       preview?.dispose();preview=null;
       message.textContent=tr('3D preview unavailable.','3D náhľad nie je dostupný.');
+      const route=studyRoute(api.get(current.id),current);
+      if(route)link(el(clear(stage),'div',null,'placeholder'),tr('Open study ↗','Otvoriť štúdiu ↗'),'./'+route);
       console.error(error);
       button($('tools'),tr('Retry','Skúsiť znova'),draw);
     }
@@ -282,9 +317,16 @@ async function library(){
     const node=clear(panel);
     node.scrollTop=0;
     if(id==='model'){
+      const {entry}=api.get(a.id);
+      if(entry.export==='buildStudy'&&String(a.era)==='1910')
+        el(node,'p',tr('Shared reconstruction of the manor and St Sophia.','Spoločná rekonštrukcia kaštieľa a Kostola sv. Žofie.'));
+      if(['frame','gateway','buildEdge'].includes(entry.export))
+        el(node,'p',tr('Example assembly with illustrative dimensions.','Ukážková zostava s ilustračnými rozmermi.'));
+      if(['settlement','span'].includes(entry.export))
+        el(node,'p',tr('The crossing is shown in its village setting.','Most je zobrazený v prostredí obce.'));
       const choices=el(node,'div',null,'choices');
       const reset=preset=>{
-        selection={asset:a.id,preset,parameters:{}};
+        selection={asset:a.id,preset,parameters:{...config.parameters[api.get(a.id).entry.export]}};
         navigate({preset:preset===initial?'':preset});
         tab('model');if(editable)draw();
       };

@@ -9,11 +9,12 @@ export function landmarkAsset({entry,scene,camera,nav,renderer,notify}) {
   const index=landmarkIds.indexOf(entry.id);
   if(index<0)throw Error('Unknown building '+entry.id);
   const groups=Array.from({length:index<2?2:4},()=>new T.Group());
-  landmarks({},groups,[],true,true);
+  const modern=Number(entry.year)!==1955;
+  landmarks({},groups,[],modern,true);
   const root=groups[index];
-  const materials=renderer&&typeof window!=='undefined'?finishes(renderer.cpu,notify):null;
+  const materials=modern&&renderer&&typeof window!=='undefined'?finishes(renderer.cpu,notify):null;
   materials?.apply(root,index);
-  root.add(closedDoors(frames[index],index));
+  if(modern)root.add(closedDoors(frames[index],index));
   const bounds=new T.Box3().setFromObject(root), center=bounds.getCenter(new T.Vector3());
   root.position.set(-center.x,-bounds.min.y,-center.z);
   bounds.translate(root.position);

@@ -20,3 +20,34 @@ export function viewsFor(model,asset,config){
   if(asset.cameras.some(c=>c.url))views.add('compare');
   return [...views];
 }
+
+// Keep the routing policy independent of WebGL. This also drives the built
+// catalogue audit and the links inside the specialist studios.
+export const nativeBuilders=[
+  'buildTree','buildPatch','buildHouse','createAsset','buildFront',
+  'finishMaps','makeTile','civicTile','surface','gardenShrub','cast',
+  'landmarks','buildStudy','hen','person','gateway','buildEdge','frame'
+];
+export const supports=({entry})=>!!entry.module||nativeBuilders.includes(entry.export);
+
+export function studyRoute(model,asset){
+  if(model.entry.export==='studies'&&asset.lab)
+    return asset.lab.split('/')[0]+'/'+model.entry.key+'/body';
+  return asset.lab;
+}
+export function viewerKind(model,asset){
+  if(supports(model))return 'native';
+  const route=studyRoute(model,asset);
+  return route&&/^(?:world\/\?asset|[a-z0-9-]+\.html)#/.test(route)?'study':'record';
+}
+export function landmarkRows(assets){
+  return assets.filter(a=>a.kind==='Landmarks').map(a=>{
+    const scope=a.dir.match(/^places\/sk\/localities\/([^/]+)\//)?.[1];
+    return {category:'landmarks',title:a.title,detail:[a.sk,a.era].filter(Boolean).join(' · '),
+      studyKey:a.era==='1955'?undefined:a.key,year:a.era,group:'Landmarks',key:a.id,scope:{id:scope?'sk.'+scope:a.location,name:a.location},
+      symbol:'yard',aliases:[a.id,...a.aliases??[],a.key,a.lab].join(' '),
+      href:'asset.html?id='+encodeURIComponent(a.id),photos:a.photos[0]>0,
+      fit:a.cameras.some(c=>c.url)?'Fitted':undefined,
+      cycles:a.cameras.some(c=>c.outputs.some(o=>o.renderer==='cycles'))};
+  });
+}

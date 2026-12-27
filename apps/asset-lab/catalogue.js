@@ -1,3 +1,4 @@
+import {landmarkRows} from './asset-views.js';
 import {zborov, kosice, examples, itemScope, studyRow, scopeTitle} from './study-scopes.js';
 import {studies as life} from './assets/life/studies.js';
 import {referenceRows,searchRows,studyIndex,tests} from './studies.js';
@@ -15,7 +16,6 @@ export const monuments = {
 const village='Village', streets='Streets', farms='Construction & farmsteads';
 const sceneGroup = item => item.study ? farms : item.street ? streets : 'Landscapes';
 const links = [
-  ['landmarks','St Elisabeth Cathedral','Košice · Exterior and nave','square.html#south','yard','Landmarks','Dóm svätej Alžbety tower organ',2026],
   ['houses','Hlavná · Košice','Street fronts · Four templates','square.html#market','street',streets,'townhouse shops balcony palace',2026],
   ['materials','Street and cathedral','Košice · Four shared finishes','square.html#finishes','yard','Materials','glazed tile limestone granite patina',2026],
   ['materials','Photo Lab · Materials','Surfaces and assemblies','materials.html','photo','References'],
@@ -24,16 +24,7 @@ const links = [
   ['scenes','Regional houses','Village placements · 2026','production.html#regional-2026','yard',village,'catalogue',2026],
   ['scenes','Regional farmsteads','Village placements · 1955','production.html#regional-1955','yard',village,'catalogue',1955],
   ['houses','Photo Lab · Furnished rooms','12 interior comparisons','rooms.html','photo','References'],
-  ['landmarks','Rákóczi manor & St Sophia','Circa 1910 · Courtyard study','heritage.html#rakoczi','yard','Landmarks','Rákociho kaštieľ Zboró estate',1910],
-  ['landmarks','Timber belfry','Drevená zvonica · Duklianska','heritage.html#belfry','yard','Landmarks','cemetery shingles',2026],
-  ['landmarks','St John of Nepomuk','Sv. Ján Nepomucký · Hlavná','heritage.html#nepomuk','yard','Landmarks','shrine bridge',2026],
   ['landmarks','Photo Lab','Landmark records · Camera editor','landmarks.html','photo','References','cameras editor'],
-  ['landmarks','Makovica Castle','Zborovský hrad · ruins','world/?asset#castle','forest','Landmarks','castle 2026',2026],
-  ['landmarks','Makovica Castle · 1955','Zborovský hrad · earlier ruin','world/?asset#castle-1955','forest','Landmarks','castle',1955],
-  ['landmarks','Makovica Castle · 1680','Historical reconstruction','world/?asset#castle-1680','forest','Landmarks','castle',1680],
-  ...Object.entries(subjects).map(([id,site])=>[
-    'landmarks',site.name,'Approximate exterior · Village scene','production.html#'+id+'-1955','yard','Landmarks',id,1955,
-  ]),
   ...landmarks.map(({id,label,title,year,kind})=>[
     'scenes', subjects[id]?.name || ({village:'Village overview','village-1955':'Village · 1955',
       castle:'Castle · 2026','castle-1955':'Castle · 1955','castle-1680':'Castle · 1680'}[id] || label),
@@ -53,7 +44,7 @@ function heading(parent, text) {
   parent.append(h);
 }
 export function library(registry, choose, openTest) {
-  const rows = [...registry.flatMap(cat => cat.entries.map(item => ({
+  const rows = [...registry.filter(cat=>cat!==monuments).flatMap(cat => cat.entries.map(item => ({
     category:cat.id, item, key:item.id,
     scope:itemScope(cat.id,item),
     title:({duklianska:'Duklianska · Sidewalk',snp:'SNP · Grass verges'}[item.id]||item.sk),
@@ -81,8 +72,22 @@ export function library(registry, choose, openTest) {
   }
   const filter=$('catalogFilter'), search=$('search'), list=$('list');
   let section,entry,limit=60,previous='',loaded=false,failed=false;
+  let baked=[];
+  function lighting(row){
+    row.baked=baked.includes(row.item?.id??row.studyKey);
+  }
+  fetch('./catalogue.json').then(r=>r.json()).then(({index})=>{
+    const landmarks=landmarkRows(index.assets);
+    landmarks.forEach(lighting);
+    rows.push(...landmarks);
+    if(section){
+      populateFilters(section.id);
+      draw(section,entry);
+    }
+  }).catch(error=>console.warn('Landmark library unavailable',error));
   studyIndex().then(data=>{
-    for(const row of rows)row.baked=data.baked.includes(row.item?.id);
+    baked=data.baked;
+    rows.forEach(lighting);
     rows.push(...(data.localStudies||[]).map(studyRow),...referenceRows(data,registry));
     if(section && data.localStudies?.length)populateFilters(section.id);
     loaded=true;
