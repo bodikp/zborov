@@ -43,7 +43,7 @@ houses.push({id:'ke-infill',line:[lines[29].line[1],lines[25].line[0]],type:'pla
 export const westShops=[
   // Side, endpoints, address, upper bays, ground height, eave, roof depth, pitch, paint and overrides.
   ['north',2,3,'house-3',4,4.44,14.35,16,19,0xdfd9cf,
-    {levels:3,attic:true,shops:3,joinery:0x38597a,trim:0xf1eadf,shopSigns:0xa6bfcb}],
+    {levels:3,attic:true,shops:3,shopEdges:[0,.421,.674,1],doorFrame:0x716657,joinery:0x38597a,trim:0xf1eadf,shopSigns:0xa6bfcb}],
   ['north',3,4,'house-5',2,4.1,8.83,13.6,34,0xd5bc9d,{shops:2,gable:true}],
   ['north',4,5,'house-7',4,4.1,8.85,15,37,0xe0ded6,{shops:4,joinery:0x924931}],
   ['north',5,6,'house-9',4,4,8.5,13,39,0xc6d2a7,{shops:4,balcony:true,roof:0x775242}],
@@ -52,7 +52,8 @@ export const westShops=[
     {type:'plain',levels:3,shop:false,trim:0xdbc298}],
   ['south',6,7,'house-4',2,4.06,8.72,16,31,0xd8a357,{shops:2,sheet:true,roof:0x847871,trim:0xe0b16e}],
   ['south',7,9,'house-6',4,4.12,8.85,15,33,0xadb9c3,{shops:4,trim:0xcfced0}],
-  ['south',9,10,'house-8',6,4.65,10.12,13,36,0xf0dbaf,{shops:5,balcony:true,roof:0x735348}]
+  ['south',9,11,'house-8',6,4.65,10.12,8.73,36,0xf0dbaf,
+    {shops:4,balcony:true,roof:0x735348,passage:{from:15.2,to:15.51,span:4.98,spring:2.48,rise:1.47,shopEnd:12.18}}]
 ].map(([side,start,end,address,bays,ground,eave,depth,pitch,paint,options])=>({
   side,start,end,address,type:'merchant',bays,ground,depth,pitch,paint,shop:true,
   storey:(eave-ground-.62)/((options.levels??2)-1),seed:136+start+(side==='north'?18:0),...options

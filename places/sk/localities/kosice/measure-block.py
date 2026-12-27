@@ -60,5 +60,8 @@ for name,obj in [('lines',lines),('lawns',lawns)]:
 # Use the road area to preserve shared vertices and the return at no. 30.
 edge = ways[919283019]
 alzb = dict(way=919283019, north=edge[:8], south=edge[31:20:-1])
+# The last house straddles Bočná. Its west wall extends beyond the pedestrian area.
+alzb['south'].append(ways[48286983][6])
+alzb['bocna'] = {str(i):ways[i] for i in [48286985,946007239,946007242]}
 print('export const alzbetina='+json.dumps(alzb,separators=(',',':'))+';')
 print('export const trees='+json.dumps(trees,separators=(',',':'))+';')

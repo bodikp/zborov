@@ -100,16 +100,67 @@ function gable(f,w,h,trim){
   f.box('clay',brick,x,h+rise+.32,.302,.57,.159,.621);
 }
 
+// A street passing beneath the upper storeys. Both mouths stay open.
+// The rear centre can move along the wall as the street bends.
+function carriageway(batch,f,a){
+  const {width:w,eave:h,depth:d,ground:g,paint,trim,passage:p}=a;
+  const {from,to,span,spring,rise}=p,r=span/2,beam=g-.28;
+  const label=s=>{if(a.part)batch.part(a.part+'.passage.'+s)};
+  if(!(from>r+.4&&to>r+.4&&from+r<w-.4&&to+r<w-.225&&span>1&&spring>0&&rise>0&&
+       spring+rise<beam&&p.shopEnd<=from-r))throw Error('Invalid through arch '+a.address);
+  const shift=(v,t)=>v+(to-from)*t;
+  const panel=(mat,c,l,b,y,z,t,u)=>{
+    f.quad(mat,c,[l,y,z],[b,y,z],[b,t,u],[l,t,u]);
+  };
+  f.box('render',paint,w/2,(h+beam)/2,-d/2,w,h-beam,d);
+  for(const [edge,start] of [[0,from-r],[w,from+r]]){
+    for(const [t,z] of [[0,0],[1,-d]]){
+      const end=shift(start,t);
+      panel('render',paint,edge,end,0,z,beam,z);
+      panel('bandStone',0x968878,edge,end,0,z+(t?-.018:.018),.68,z+(t?-.018:.018));
+      if(!t)for(let j=1;j<beam/.43;j++)panel('render',0x948676,edge,end,j*.43,.025,j*.43+.019,.025);
+    }
+    f.box('render',paint,edge,beam/2,-d/2,.018,beam,d);
+  }
+  label('reveals');
+  for(const sign of [-1,1]){
+    const x=from+sign*r,u=to+sign*r;
+    f.quad('render',0xb5a380,[x,0,0],[u,0,-d],[u,spring,-d],[x,spring,0]);
+    for(const y of [.57,spring-.085])f.box('bandStone',trim,x+sign*.052,y,.078,.38,.24,.272);
+    for(const t of [0,1])f.box('bandStone',trim,x+t*(to-from)+sign*.116,spring/2,-t*d,.216,spring,.152);
+  }
+  label('vault');
+  const q=(i,z)=>[from+(to-from)*(-z/d)+r*Math.cos(i*Math.PI/24),spring+rise*Math.sin(i*Math.PI/24),z];
+  for(let i=0;i<24;i++){
+    f.quad('render',0xb6a78a,q(i,0),q(i+1,0),q(i+1,-d),q(i,-d));
+    for(const z of [0,-d]){
+      const l=q(i,z),u=q(i+1,z);
+      f.quad('render',paint,l,u,[u[0],beam,z],[l[0],beam,z]);
+      f.strip('bandStone',i%3?trim:0xdccbad,l,u,z+(z?-.065:.065),.174);
+    }
+  }
+  label('road');
+  for(const [s,t,c] of [[-r,-1.17,0xb6afa5],[-1.17,1.17,0x766d5d],[1.17,r,0xb6afa5]]){
+    const y=s===-1.17?.046:.105;
+    f.quad('graniteSetts',c,[from+s,y,.14],[from+t,y,.14],[to+t,y,-d],[to+s,y,-d]);
+    for(const u of [s,t])f.quad('bandStone',0x948672,[from+u,0,.14],[from+u,y,.14],[to+u,y,-d],[to+u,0,-d]);
+  }
+  if(a.part)batch.part(a.part);
+}
+
 export function buildFront(batch,spec){
   const a=resolveFront(spec),{width:w,depth:d,eave:h,ground:g,trim,paint,bays:n,levels:l}=a;
   const point=wall(a.x,a.z,a.angle),f=elevation(batch,point),{pane,box}=f;
   const step=w/n,seed=a.seed??7;
-  box('render',paint,w/2,h/2,-d/2,w,h,d);
-  box('bandStone',0x9b9180,w/2,.34,.02,w,.68,.21);
+  if(a.passage)carriageway(batch,f,a);
+  else{
+    box('render',paint,w/2,h/2,-d/2,w,h,d);
+    box('bandStone',0x9b9180,w/2,.34,.02,w,.68,.21);
+  }
   for(const [b,z,t] of [[g-.16,.17,.24],[g+.11,.28,.14],[h-.57,.14,.18],[h-.32,.21,.16],[h-.1,.34,.22]])
     box('skim',trim,w/2,b,z/2,w+.08,t,z+.13);
   if(a.type!=='plain'){
-    for(let i=1;i<g/.43;i++)pane('render',0x948676,w/2,i*.43,.025,w,.019);
+    if(!a.passage)for(let i=1;i<g/.43;i++)pane('render',0x948676,w/2,i*.43,.025,w,.019);
     for(let i=0;i<w/.4;i++)box('skim',trim,.18+i*.4,h-.43,.19,.13,.17,.23);
     for(const x of [.25,w-.25]){
       box('skim',trim,x,h/2,.07,.39,h-.68,.19);
@@ -132,9 +183,13 @@ export function buildFront(batch,spec){
   }
   if(a.balcony)balcony(f,w/2,g+.11,Math.min(.75*w,step*(n%2?1.44:2.13)),trim);
   const openings=a.shops??(a.shop?Math.max(2,Math.round(w/3.6)):n);
-  const stride=w/openings;
+  const run=a.passage?.shopEnd??w;
+  const ends=a.shopEdges??Array.from({length:openings+1},(_,i)=>i/openings);
+  if(openings&&(ends.length!==openings+1||ends[0]!==0||ends.at(-1)!==1||
+      ends.some((t,i)=>i&&!(t>ends[i-1]))))throw Error('Invalid shop edges');
   for(let i=0;i<openings;i++){
-    const x=(i+.5)*stride,door=i===Math.floor(openings/2),ww=Math.min(stride*.76,3.45);
+    const stride=(ends[i+1]-ends[i])*run,x=(ends[i+1]+ends[i])*run/2;
+    const door=i===Math.floor(openings/2),ww=Math.min(stride*.76,3.45);
     if(door&&a.portal){
       f.arch('boards',0x4c3928,x,.04,.23,ww,g-.31,ww*.45,.29,trim,false);
       box('metal',iron,x,1.5,.26,.055,3,.04);
@@ -149,7 +204,7 @@ export function buildFront(batch,spec){
         pane('glass',door?0x303c40:0x435050,x+k*ww*.24,hh*.54,.211,ww*.45,hh*.8);
         pane('glass',0x6c7877,x+k*ww*.24,hh*.83,.22,ww*.45,hh*.15);
       }
-      const frame=a.joinery??(seed%2?0x38433c:0x623f2f);
+      const frame=(door?a.doorFrame:null)??a.joinery??(seed%2?0x38433c:0x623f2f);
       if(a.joinery!=null)for(const s of [-1,1]){
         box('joinery',frame,x+s*ww*.513,hh*.5,.21,.187,hh,.328);
         box('joinery',frame,x+s*ww*.513,hh-.082,.284,.269,.172,.31);
@@ -171,7 +226,7 @@ export function buildFront(batch,spec){
         }
       }
       box('joinery',frame,x,hh*.5,.24,.08,hh,.07);
-      box('boards',a.shopSigns??(seed%2?0x365348:0x764935),x,hh+.29,.17,ww+.34,.48,.24);
+      if(!door||!a.doorFrame)box('boards',a.shopSigns??(seed%2?0x365348:0x764935),x,hh+.29,.17,ww+.34,.48,.24);
       if(a.awning&&!door){
         f.quad('render',a.awning,[x-ww/2,2.42,1.44],[x+ww/2,2.42,1.44],[x+ww/2,2.96,.22],[x-ww/2,2.96,.22]);
         pane('render',a.awning,x,2.34,1.44,ww,.17);

@@ -188,11 +188,28 @@ function westernApproach(b){
   d.box('graniteSetts',0xa39889,-78,-.14,26,44,.28,66);
   for(const row of westernFronts()){
     const {side,shop}=row;
-    b.part(key+'.'+side+'.frontage.'+row.address);
-    const spec=buildFront(b,row);
+    const part=key+'.'+side+'.frontage.'+row.address;
+    b.part(part);
+    const spec=buildFront(b,{...row,part});
     const f=elevation(b,wall(spec.x,spec.z,spec.angle)),w=spec.width;
     b.part(key+'.'+side+'.frontage');
     f.box('paving',0xb5a78f,w/2,.015,1,w,.036,2.12);
+    if(spec.passage){
+      const {from,to}=spec.passage;
+      const depth=spec.depth,end=16.45;
+      b.part(part+'.passage.road');
+      for(const [u,v,z,t] of [[from,from,3.6,.14],[to,end,-depth,-23.08]]){
+        f.quad('graniteSetts',0x776f65,[u-1.17,.053,z],[u+1.17,.053,z],[v+1.17,.053,t],[v-1.17,.053,t]);
+      }
+      // Approximate the two visible flanks beyond the far mouth.
+      b.part(key+'.bocna.returns');
+      for(const sign of [-1,1]){
+        const a=f.point(to+sign*3.02,0,-depth),c=f.point(end+sign*3.02,0,-23.08);
+        const line=[a,c].map(([x,,z])=>[x,z]);
+        buildFront(b,{type:'merchant',line:sign>0?line.reverse():line,
+          shop:false,levels:2,bays:5,depth:6.5,paint:sign>0?0xe4cfac:0xcbbea4});
+      }
+    }
     if(!shop)for(let i=0;i<=spec.bays;i++){
       const u=i*w/spec.bays;
       f.box('skim',spec.trim,u,spec.eave/2,.088,.176,spec.eave,.145);
@@ -201,7 +218,7 @@ function westernApproach(b){
     }
     if(!shop||row.attic)continue;
     for(let i=0;i<Math.min(2,Math.ceil(w/8));i++){
-      const u=w*(.247+.51*i);
+      const u=(spec.passage?.shopEnd??w)*(.247+.51*i);
       f.box('joinery',0x634534,u,3.14,.544,.066,.086,.969);
       for(const t of [-1,1])f.box('metal',iron,u,2.956,.641+t*.219,.034,.328,.033);
       f.box('boards',i?0x774837:0x405244,u,2.667,.64,.111,.517,.831);

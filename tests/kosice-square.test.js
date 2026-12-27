@@ -145,6 +145,23 @@ test('one 200 m scene has clear inspection cameras for the cathedral and all fro
       const {min,max}=new Box3().setFromObject(parts[part]);
       assert(min.x>=x-100&&max.x<=x+100&&min.z>=z-100&&max.z<=z+100,part);
     }
+    // All three MP-180 routes below No. 8 must remain open at head
+    // height along the whole mapped length, in either direction.
+    const passage=parts['Alžbetina · context'];
+    assert.equal(Object.keys(alzbetina.bocna).length,3);
+    for(const [id,ends] of Object.entries(alzbetina.bocna)){
+      for(const y of [.37,1.8,id==='48286985'?3.3:2.14]){
+        const [p,q]=ends.map(([x,z])=>new Vector3(x,y,z));
+        const d=q.clone().sub(p),length=d.length();
+        const ray=new Raycaster(p,d.normalize(),0,length);
+        const [hit]=ray.intersectObject(passage,true);
+        assert(!hit,id+' closed by '+(hit&&partAt(hit))+' at '+y);
+      }
+    }
+    const roof=new Raycaster(new Vector3(-89.725,1.65,42.84),new Vector3(0,1,0));
+    const [hit]=roof.intersectObject(passage,true);
+    assert.equal(partAt(hit),'sk.kosice.cathedral-square.alzbetina.south.frontage.house-8.passage.vault');
+    assert(hit.point.y>3.79&&hit.point.y<4.02);
     const cast=({eye,target,fov})=>{
       const p=new Vector3(...eye),v=new Vector3(...target).sub(p);
       assert(fov>0&&fov<110&&v.length()>1);
