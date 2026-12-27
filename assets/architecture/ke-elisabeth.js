@@ -2,7 +2,7 @@
 // First-cycle height grids and roof parts constrain the silhouette. Profiles,
 // openings and the nave section are a provisional photo-based interpretation.
 import {cathedralId,identify} from './ke-elisabeth-parts.js';
-import {southGable,southWindow,southGallery,southPiers} from './ke-elisabeth-south.js';
+import {southGable,southWindow,southGallery,southPiers,southPortal} from './ke-elisabeth-south.js';
 import {moulding,ogee,piercedDiamond,romanHours,fourLightHead,drapedFigure} from './gothic.js';
 import {interior,pavementTint} from './ke-elisabeth-interior.js';
 import {elevation,turn,wall,hip} from './stonework.js';
@@ -248,119 +248,11 @@ function relief(batch,f){
 }
 
 function portal(batch,f,kind){
-  const foil=(u,y,z,r)=>{
-    f.ring(stone,base,u,y,z,r,.082,16);
-    for(let i=0;i<4;i++)f.ring(stone,trim,u+Math.cos(i*pi/2)*r*.53,y+Math.sin(i*pi/2)*r*.53,z+.048,r*.41,.048,9);
-  };
-  const north=kind==='north',south=kind==='south';
-  if(south){
-    // A porch with an actual recess. Its jambs carry a smaller ribbed vault.
-    for(const s of [-1,1]){
-      f.box(stone,pale,s*3.43,4.95,-2.67,1.39,9.9,5.42);
-      f.box(stone,base,s*3.43,.73,-2.67,1.58,1.46,5.61);
-      for(let j=0;j<15;j++){
-        const edge=t=>[s*2.74*(1-t),5.913+2.921*(.776*Math.sqrt(t*(2-t))+.224*t**3)];
-        const a=edge(j/15),b=edge((j+1)/15);
-        f.quad(stone,pale,[...a,0],[...b,0],[b[0],10,0],[a[0],10,0]);
-        f.quad(stone,base,[...a,0],[...b,0],[...b,-5.41],[...a,-5.41]);
-        f.strip(stone,trim,a,b,.09,.23);
-        for(let k=1;k<=3;k++){
-          const inset=([x,y])=>[x+s*k*.061,y+k*.079];
-          f.strip(stone,k%2?base:trim,inset(a),inset(b),.09+.058*k,.105);
-        }
-        if(j%2){
-          f.ring(stone,trim,a[0],a[1]+.38,.28,.104,.086,7);
-          const mid=edge((j+.5)/15);
-          for(const sign of [-1,1])f.strip(stone,trim,[mid[0],mid[1]-.21],[mid[0]+.166*sign,mid[1]],.19,.053);
-          f.ring(stone,pale,mid[0],mid[1]-.051,.235,.159,.062,16);
-        }
-        for(const t of [-1,1]){
-          const rib=(p,d)=>[p[0],p[1]-.1,-2.7+t*p[0]+d];
-          f.quad(stone,trim,rib(a,-.1),rib(a,.1),rib(b,.1),rib(b,-.1));
-        }
-      }
-      // Carved cusps project from a second moulding inside the arch.
-      const arch=t=>[s*2.733*(1-t),5.913+2.921*(.776*Math.sqrt(t*(2-t))+.224*t**3)];
-      moulding(f,'bandStone',trim,arch,.248,.091,29);
-      for(let i=0;i<8;i++){
-        const pt=t=>{
-          const [x,y]=arch(((i+t)/8)**1.56);
-          const h=Math.sin(pi*t)*.157;
-          return [x-s*h*(1-(i+t)/8),y-h*(i+t)/8];
-        };
-        moulding(f,'bandStone',trim,pt,.276,.053,9);
-      }
-      // Shield carried on a corbel with a rounded helm and side scrolls.
-      const u=s*1.82;
-      f.box(stone,base,u,9.98,.102,.62,.67,.259);
-      f.box(stone,base,u,10.48,.09,.68,.516,.197);
-      for(const sign of [-1,1]){
-        f.ring(stone,pale,u+sign*.158,10.51,.239,.182,.079,12);
-        f.strip(stone,trim,[u+sign*.28,10.54],[u+sign*.184,10.86],.162,.085);
-      }
-      for(let j=0;j<8;j++){
-        const edge=t=>[u+s*.38*Math.cos(t*pi),9.89-.39*Math.sin(t*pi)];
-        const a=edge(j/8),b=edge((j+1)/8);
-        f.quad(stone,pale,[...a,.253],[...b,.253],[b[0],10.26,.253],[a[0],10.26,.253]);
-        f.quad(stone,base,[...a,.014],[...b,.014],[...b,.253],[...a,.253]);
-        f.strip(stone,trim,a,b,.262,.057);
-      }
-      f.box(stone,trim,u,10.28,.167,.87,.084,.317);
-      for(const t of [-1,1]){
-        const p=[u+t*.351,10.24,.32],q=[u+t*.282,9.805,.315];
-        f.quad('bandStone',t===1?0xdbcbae:0xc5b698,[u,10.27,.438],p,q,[u,9.513,.384]);
-        f.strip('bandStone',trim,[u+t*.36,10.26],[u+t*.278,9.781],.353,.061);
-        f.strip('bandStone',trim,[u+t*.278,9.781],[u,9.51],.386,.064);
-        for(let j=0;j<4;j++){
-          const path=a=>[u+t*(.206+j*.046+.152*Math.sin(1.56*pi*a)),10.83-j*.078-.361*a];
-          moulding(f,'bandStone',trim,path,.349,.036,10);
-        }
-      }
-      const [hx,,hz]=f.point(u,10,.38);
-      turn(batch,hx,hz,[[10.284,.159],[10.38,.205,base],[10.5,.184,pale],[10.548,.211,dark],
-        [10.644,.169,trim],[10.769,.082,pale],[10.824,0,base]],12);
-      for(const t of [-1,1]){
-        f.strip(stone,base,[u+t*.28,10.27],[u,10.62],.24,.085);
-        f.ring(stone,trim,u+t*.208,10.51,.24,.133,.054);
-        f.box(stone,trim,u+t*.37,10.07,.14,.044,.43,.28);
-      }
-      for(let j=1;j<=6;j++){
-        const u=s*j*.435;
-        f.ring(stone,base,u,10.884,.18,.178,.061,12);
-        f.box(stone,trim,u,10.729,.163,.083,.182,.23);
-        for(const sign of [-1,1])f.strip(stone,trim,[u,10.791],[u+sign*.198,11.019],.29,.053);
-      }
-      // The finial grows from the crown, with crockets on the stem.
-      f.strip('carvedStone',trim,[s*.253,8.928],[0,9.343],.34,.108);
-      f.box('carvedStone',base,s*.047,9.434,.307,.104,1.233,.186);
-      for(let i=0;i<4;i++){
-        const y=9.081+i*.228;
-        f.strip('carvedStone',pale,[0,y],[s*.123,y+.093],.429,.082);
-        f.ring('carvedStone',trim,s*.119,y+.132,.448,.058,.053,10);
-      }
-    }
-    // The shields meet the frieze on a stone backing. Keep the grille
-    // inside the porch, with the paired doors behind it.
-    f.box(stone,trim,0,11.866,.208,6.11,.126,.473);
-    f.box(stone,pale,0,11.84,.11,6.16,.31,.223);
-    for(let i=-16;i<=16;i++){
-      f.box('metal',bronze,i*.163,1.13,-1.04,.028,2.25,.034);
-      if(i%2===0)f.ring('metal',bronze,i*.163,2.112,-1.01,.124,.025,12);
-    }
-    for(const y of [.17,1.18,1.948,2.26])f.box('metal',bronze,0,y,-1.05,5.48,.058,.09);
-    foil(0,10.96,.31,.37);
-    niche(batch,f,0,9.88,.27,.61);
-    const [x,,z]=f.point(0,0,-2.7);
-    turn(batch,x,z,[[7.412,.022],[7.545,.105,base],[7.61,.083,trim],[7.711,.13,pale],
-      [7.803,.099,base],[8.173,.163,trim],[8.217,.202,base],[8.41,.163,pale],
-      [8.543,.273,trim],[8.69,.294,base],[8.803,.463,pale]],12);
-    for(let j=0;j<8;j++){
-      const a=j*pi/4;
-      turn(batch,x+.166*Math.sin(a),z+.166*Math.cos(a),[[7.907,.012],[8.226,.044,trim],
-        [8.308,.026,base],[8.628,.087,pale]]);
-    }
+  if(kind==='south'){
+    southPortal(batch,f);
+    return;
   }
-  const depth=south?-5.11:.04;
+  const north=kind==='north',depth=.04;
   const door=(x,w,h)=>{
     f.arch('joinery',north?0x635650:0x41261b,x,.12,depth+.19,w,h,1.04,.13,trim);
     for(let i=-2;i<=2;i++)f.pane('joinery',0x291e18,x+i*w*.18,2.13,depth+.22,.022,3.95);
@@ -374,11 +266,10 @@ function portal(batch,f,kind){
     }
   };
   if(!north)for(let j=0;j<4;j++)f.arch(stone,j%2?base:dark,0,.1,depth+.04*j,5.2-.31*j,7.97-.24*j,2.68-.14*j,.16,trim);
-  if(north||south){
-    if(north)identify(batch,'exterior.transept.north.portal.doors');
+  if(north){
+    identify(batch,'exterior.transept.north.portal.doors');
     for(const side of [-1,1])door(side*1.03,1.56,4.88);
-    if(north)identify(batch,'exterior.transept.north.portal');
-    if(south)niche(batch,f,0,2.42,depth+.48,1.56);
+    identify(batch,'exterior.transept.north.portal');
     f.box(stone,pale,0,1.28,depth+.35,.45,2.52,.46);
   }else{
     door(0,2.5,5.16);

@@ -2,7 +2,7 @@
 // See KE-WM-25282218, KE-WM-73485574 and the close view KE-WM-11119443.
 import {identify} from './ke-elisabeth-parts.js';
 import {turn} from './stonework.js';
-import {moulding,floralBoss,cuspedArch,drapedFigure,piercedDiamond,fourLightHead} from './gothic.js';
+import {moulding,floralBoss,cuspedArch,drapedFigure,piercedDiamond,fourLightHead,vaultRib,leafBoss} from './gothic.js';
 
 const stone='carvedStone',pale=0xded4bf,base=0xa99883,trim=0xeee4cd,pi=Math.PI;
 const part=(b,s)=>identify(b,'exterior.transept.south.'+s);
@@ -228,4 +228,248 @@ export function southPiers(batch,f){
       floralBoss(f,stone,trim,x,20.623,d-.106,.144,7);
     }
   }
+}
+
+// The clear opening and the outer label are two different curves.
+// The old barrel met the upper label, losing the band of pierced stone.
+const archPoint=(s,t,k=0)=>{
+  const a=t*pi/2,u=Math.cos(a);
+  return [s*(2.74+.304*k)*u,5.453+(2.621+.76*k)*(.834*Math.sin(a)+.166*(1-u)**3)];
+};
+
+function porchVault(batch,f){
+  part(batch,'portal.vault');
+  const span=2.74,half=2.635,z=-half;
+  const height=t=>archPoint(1,Math.acos(Math.min(1,Math.abs(t)))*2/pi)[1];
+  for(const side of [-1,1])for(const sign of [-1,1]){
+    // Give each web a diagonal edge shared with the next. The four
+    // springers sit just inside the reveals behind the front arch.
+    for(const along of [false,true]){
+      const pt=(i,j)=>{
+        const u=Math.sin(i*pi/32),v=u+(1-u)*j/6;
+        const x=span*side*(along?v:u),d=half*sign*(along?u:v);
+        return [x,height(u)+.157*(1-v)*(1-u),z+d];
+      };
+      for(let i=0;i<16;i++)for(let j=0;j<6;j++){
+        const a=pt(i,j),b=pt(i+1,j),c=pt(i+1,j+1),e=pt(i,j+1);
+        f.quad('skim',0xd1ad78,a,b,c,e);
+      }
+    }
+    const rib=t=>{
+      const r=Math.sin(t*pi/2);
+      return [side*r*span,height(r)+.157*(1-r)**2,z+sign*half*r];
+    };
+    vaultRib(f,rib,.097,23,0xdbceba);
+    // Free ribs rise away from the pendant. They meet the diagonal
+    // ribs below their highest point, leaving a gap beside the stem.
+    const joint=rib(.32);
+    vaultRib(f,t=>[joint[0]*t,7.19+(joint[1]-7.19)*(.901*Math.sqrt(t*(2-t))+.099*t)+.262*Math.sin(t*pi),
+      z+(joint[2]-z)*t],.064,16,trim);
+  }
+  for(const side of [-1,1]){
+    vaultRib(f,t=>[span*side*t,8.231-.157*t,z],.054,8,pale);
+    vaultRib(f,t=>[0,8.231-.157*t,z+half*side*t],.054,8,pale);
+    for(const [dx,dz] of [[0,side],[side,0]]){
+      vaultRib(f,t=>[dx*span*.794*t,7.19+.988*Math.sqrt(t*(2-t))-.097*t,
+        z+dz*half*.794*t],.071,18,trim);
+    }
+  }
+  part(batch,'portal.vault.pendant');
+  const [x,,v]=f.point(0,0,z);
+  turn(batch,x,v,[[7.028,.08],[7.088,.148,base,stone],[7.13,.127,pale,stone],
+    [7.164,.204,trim,stone],[7.24,.185,base,stone],[7.263,.126,trim,stone],
+    [8.018,.127,pale,stone],[8.093,.162,base,stone],[8.193,.286,pale,stone],
+    [8.249,.29,trim,stone]],12);
+  leafBoss(f,[0,7.099,z],.148,pale);
+  for(let i=0;i<8;i++){
+    const a=i*pi/4;
+    turn(batch,x+.149*Math.cos(a),v+.149*Math.sin(a),
+      [[7.144,.034],[7.251,.048,pale,stone],[7.36,.019,trim,stone]],6);
+  }
+}
+
+function porchArch(batch,f){
+  part(batch,'portal.arch');
+  for(const s of [-1,1]){
+    // A continuous return bridges the thickness from the soffit up
+    // to the receding field of the pierced cusps.
+    for(let i=0;i<28;i++){
+      const inner=t=>archPoint(s,t),outer=t=>archPoint(s,t,1);
+      const a=inner(i/28),b=inner((i+1)/28),c=outer((i+1)/28),d=outer(i/28);
+      f.quad('bandStone',base,[...a,.032],[...b,.032],[...c,.032],[...d,.032]);
+      f.quad('bandStone',pale,[...a,.032],[...b,.032],[...b,.266],[...a,.266]);
+      f.quad('bandStone',pale,[...d,.032],[...c,.032],[c[0],10.994,.032],[d[0],10.994,.032]);
+    }
+    for(const [k,z,c,r] of [[0,.129,base,.089],[.04,.198,trim,.069],[.155,.232,pale,.069],
+      [.841,.33,base,.068],[.953,.36,trim,.078],[1,.37,pale,.066]]){
+      moulding(f,stone,c,t=>archPoint(s,t,k),z,r,31);
+    }
+    part(batch,'portal.arch.cusps');
+    for(let j=0;j<7;j++){
+      const t=i=>.961*(j+i)/7;
+      const bow=u=>archPoint(s,t(u),.143+.695*Math.sin(pi*u)**.667);
+      moulding(f,stone,pale,bow,.347,.049,16);
+      for(let m=0;m<3;m++){
+        const leaf=u=>{
+          const p=(m+u)/3;
+          const bulge=.173*Math.sin(pi*u);
+          return archPoint(s,t(p),.097+Math.sin(pi*p)**.648*(.443+bulge));
+        };
+        moulding(f,stone,trim,leaf,.372,.036,8);
+      }
+      const [x,y]=bow(1);
+      floralBoss(f,stone,trim,x,y,.409,.095,6);
+    }
+    for(let j=0;j<10;j++){
+      const [x,y]=archPoint(s,.056+.094*j,1.078);
+      floralBoss(f,stone,pale,x+s*.037,y+.062,.297,.089,5);
+    }
+    moulding(f,stone,trim,t=>[s*.201*Math.sin(pi*t),8.135+.597*t],.404,.05,13);
+    part(batch,'portal.arch');
+  }
+}
+
+// Shields hang at opposing angles. Their bodies are shallow curved
+// surfaces. The raised mantling above returns into the backing wall.
+function shield(f,side){
+  const x=side*1.81,cream=0xe4dccc;
+  const pt=(t,h)=>{
+    const angle=t*pi;
+    const u=.37*Math.cos(angle),v=-.17-.352*Math.sin(angle);
+    return [x+u-.175*side*v,9.35+v+.279*side*u,.114+h];
+  };
+  for(let i=0;i<18;i++){
+    const a=pt(i/18,.071),b=pt((i+1)/18,.071);
+    const upper=p=>[p[0]-.089*side,9.612+.315*side*(p[0]-x),.203];
+    f.quad(stone,cream,a,b,upper(b),upper(a));
+    f.quad(stone,base,pt(i/18,0),pt((i+1)/18,0),b,a);
+  }
+  moulding(f,stone,base,t=>pt(t,0),.196,.032,19);
+  const arm=s=>t=>[x+s*(.109+.315*t+.114*Math.sin(t*pi*2)),10.051-.507*t+.196*Math.cos(t*pi*3)];
+  for(const s of [-1,1]){
+    moulding(f,stone,pale,arm(s),.226,.058,23);
+    for(let i=1;i<4;i++){
+      const [u,y]=arm(s)(i*.275);
+      floralBoss(f,stone,i%2?pale:trim,u,y,.258,.092,6);
+    }
+    f.strip(stone,base,[x,10.249],[x+s*.098,10.452],.174,.056);
+  }
+  f.box(stone,base,x,9.678,.133,.201,.743,.142);
+  for(const [y,r] of [[9.758,.16],[10.033,.129],[10.25,.118]])floralBoss(f,stone,trim,x,y,.289,r,7);
+}
+
+function gate(batch,f){
+  part(batch,'portal.grille');
+  const metal='metal',iron=0x393c3b;
+  for(let j=-17;j<=17;j++){
+    const u=j*.1498,h=2.476+.029*(j%2);
+    f.box(metal,iron,u,.122+h/2,-1.042,.027,h,.036);
+    if(!(j%2))f.ring(metal,0x625b50,u,2.363,-1,.099,.02,13);
+    if(j%3===0)f.box(metal,0x7b6956,u,2.645,-1.042,.055,.092,.054);
+  }
+  for(const y of [.145,.254,1.172,1.411,2.206,2.498])
+    f.box(metal,iron,0,y,-1.019,5.41,.047,.092);
+  for(const s of [-1,1]){
+    f.strip(metal,iron,[s*.046,1.161],[s*.822,.227],-.983,.049);
+    f.strip(metal,iron,[s*.046,1.416],[s*.822,2.229],-.983,.049);
+    for(const j of [0,.974,1.923,2.659]){
+      f.box(metal,iron,s*(j+.042),1.371,-1.083,.062,2.496,.147);
+      if(j<.01||j>1.11)continue;
+      const [x,,z]=f.point(s*j,0,-1.049);
+      turn(batch,x,z,[[2.488,.114],[2.691,.127,iron,metal],[2.763,.154,base,metal],
+        [3.315,.047,iron,metal],[3.446,.016,iron,metal]],6);
+      for(const t of [-1,1]){
+        f.strip(metal,iron,[s*j,3.063],[s*j+t*.131,3.377],-.997,.041);
+        f.ring(metal,iron,s*j+t*.133,3.37,-.972,.043,.026);
+      }
+    }
+  }
+}
+
+// Seen behind the pendant in KE-WM-11118786. Both canopies have an
+// open point above the stepped shoulders, with two higher blind bays.
+function innerDoors(batch,f){
+  const d=-5.04;
+  part(batch,'portal.doors');
+  f.box('bandStone',0xb0a395,0,4.324,d-.134,5.496,8.648,.237);
+  for(const sign of [-1,1]){
+    const u=sign*1.005;
+    part(batch,'portal.doors');
+    f.arch('joinery',0x402d26,u,.109,d+.052,1.673,4.711,.819,.082,pale);
+    for(let i=-4;i<=4;i++)f.box('joinery',i%3?0x423026:0x483429,u+.168*i,2.118,d+.081,.161,3.95,.036);
+    for(const v of [.628,1.846,3.619]){
+      f.box('metal',0x554434,u,v,d+.112,1.62,.068,.042);
+      for(const side of [-1,1])f.ring('metal',0x312c29,u+side*.528,v+.096,d+.132,.117,.038,11);
+    }
+    cuspedArch(f,u,4.047,d+.164,1.698,.79,.102,5,trim);
+    for(const t of [-1,1])f.box(stone,pale,u+t*.861,2.068,d+.152,.163,3.942,.249);
+    part(batch,'portal.doors.canopies');
+    for(const side of [-1,1]){
+      for(const [offset,r] of [[0,.068],[.172,.044],[.267,.056]]){
+        const path=t=>[u+side*(1.054+offset)*(1-t),5.985+(1.234+offset)*Math.sin(t*pi/2)+.286*t**3];
+        moulding(f,stone,pale,path,d+.112,r,19);
+      }
+      const shoulder=[[side*1.056,4.183],[side*.797,4.521],[side*.526,4.646],[side*.341,4.993],[0,4.993]];
+      for(let j=0;j<4;j++){
+        const pt=i=>[u+shoulder[i][0],shoulder[i][1]];
+        f.strip(stone,base,pt(j),pt(j+1),d+.316,.21);
+        f.strip(stone,trim,pt(j),pt(j+1),d+.354,.113);
+      }
+      const slope=t=>[u+side*.908*(1-t),5.146+1.398*t];
+      for(const [v,r] of [[-.137,.08],[0,.053],[.092,.084]])
+        moulding(f,stone,v===0?base:pale,t=>[slope(t)[0],slope(t)[1]+v],d+.309,.78*r,3);
+      for(let i=0;i<6;i++){
+        const [x,y]=slope(i/6);
+        floralBoss(f,stone,trim,x+.061*side,y+.184,d+.299,.092,5);
+      }
+      cuspedArch(f,u+side*.317,5.049,d+.342,.593,.257,.049,3,trim);
+    }
+    f.box(stone,trim,u,5.411,d+.24,1.463,.129,.353);
+    piercedDiamond(f,u,5.791,d+.19,.633,.741,.178);
+    floralBoss(f,stone,pale,u,6.723,d+.279,.163,6);
+    for(const t of [-1,1])pinnacle(batch,f,u+t*.754,5.388,d+.14,1.447);
+  }
+  part(batch,'portal.doors.trumeau');
+  f.box(stone,pale,0,2.426,d+.216,.398,4.852,.48);
+  f.box(stone,base,0,1.896,d+.487,.44,.138,.359);
+  drapedFigure(batch,f,0,1.958,d+.549,1.438,5,false,true);
+  pinnacle(batch,f,0,3.435,d+.463,.921);
+}
+
+export function southPortal(batch,f){
+  part(batch,'portal');
+  for(const s of [-1,1]){
+    f.box('bandStone',pale,s*3.437,4.999,-2.642,1.394,10.01,5.297);
+    f.box('bandStone',base,s*3.437,.52,-2.702,1.423,1.031,5.521);
+    for(const [r,d,c] of [[.072,.129,base],[.126,.197,pale],[.181,.236,trim],[.28,.323,pale]]){
+      f.box(stone,c,s*(2.736+r),2.811,d,.113,5.352,.219);
+    }
+  }
+  porchVault(batch,f);
+  innerDoors(batch,f);
+  gate(batch,f);
+  porchArch(batch,f);
+  part(batch,'portal.frieze');
+  f.box('bandStone',trim,0,11.025,.212,6.107,.118,.401);
+  for(let j=-6;j<=6;j++){
+    const u=j*.453;
+    cuspedArch(f,u,10.581,.184,.453,.347,.035);
+    floralBoss(f,stone,pale,u-.226,10.546,.262,.077,6);
+  }
+  part(batch,'portal.arms');
+  for(const sign of [-1,1])shield(f,sign);
+  pinnacle(batch,f,0,8.798,.287,1.729);
+  floralBoss(f,stone,pale,0,10.573,.379,.259,9);
+  part(batch,'portal.jambs');
+  for(const s of [-1,1]){
+    const u=s*3.321;
+    f.box(stone,base,u,2.214,1.089,.476,.189,.424);
+    drapedFigure(batch,f,u,2.31,1.141,1.353,s===1?4:9,false,true);
+    pinnacle(batch,f,u,3.723,1.063,1.574);
+    for(const t of [-1,1]){
+      f.box(stone,pale,u+t*.217,3.481,1.088,.076,2.071,.116);
+    }
+  }
+  part(batch,'portal.steps');
+  for(let i=0;i<3;i++)f.box('bandStone',base,0,.045+i*.038,.59,6.8-i*.45,.088,2.2-i*.48);
 }

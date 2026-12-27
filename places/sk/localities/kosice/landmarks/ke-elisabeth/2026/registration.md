@@ -149,7 +149,7 @@ The last column names each missed threshold using unrounded errors. A dash in bo
 | [KE-WM-192136](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-192136) | -6.82, 1.78, -42.28 | 129.13, 3.33 | 76.06 | 0.4115 | 0.22 | 9 + 1 | 3.243 | 0.709 | Fit high |
 | [KE-WM-11083245](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11083245) | 39.04, 2.01, -34.44 | 180.03, 4.85 | 69.08 | 0.2375 | -0.01 | 8 + 2 | 0.676 | 1.386 | Within limits |
 | [KE-WM-3915086](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-3915086) | 89.47, 1.66, 12.55 | 301.80, 16.78 | 63.19 | 0.0136 | 2.17 | 8 + 2 | 1.668 | 1.289 | Fit high |
-| [KE-WM-8540696](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-8540696) | 48.12, 1.61, 75.73 | -8.64, 19.10 | 33.92 | -0.0378 | 1.60 | 11 + 2 | 1.454 | 2.593 | Both high |
+| [KE-WM-8540696](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-8540696) | 48.12, 1.61, 75.73 | 351.36, 19.10 | 33.92 | -0.0378 | 1.60 | 11 + 2 | 1.454 | 2.593 | Both high |
 | [KE-WM-10959273](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-10959273) | 192.96, 44.00, 245.03 | 329.69, -4.29 | 16.39 | 0.0004 | -1.01 | 6 + 2 | 1.397 | 4.152 | Both high |
 | [KE-WM-25282218](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-25282218) | 30.76, 1.69, 54.96 | 7.10, 11.61 | 42.72 | 0.1842 | 0.46 | 7 + 2 | 0.556 | 1.614 | Within limits |
 | [KE-WM-41185511](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-41185511) | 35.07, 1.63, -41.87 | 171.20, 14.04 | 65.70 | -0.0117 | -0.24 | 8 + 2 | 0.806 | 0.803 | Within limits |
