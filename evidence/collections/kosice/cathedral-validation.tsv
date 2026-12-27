@@ -1,0 +1,11 @@
+id	side	date	prior_exposure	selection_limits
+KE-WM-41185462	interior	2015-04-30	Prior catalogue preview audit only. No identified modelling, camera or validation use.	Same date and credit as assigned material. Independent frame only. Use EXIF orientation 8.
+KE-WM-43596570	interior	2015-09-23	Prior catalogue preview audit only. No identified modelling, camera or validation use.	Same date and credit as assigned material. Independent frame only.
+KE-WM-62833428	interior	2017-09-27	Prior catalogue preview audit only. No identified modelling, camera or validation use.	Same date and credit as assigned material. Independent frame only.
+KE-WM-82658970	interior	2019-09-23	Prior catalogue preview audit only. No identified modelling, camera or validation use.	Same date and credit as assigned material. Independent frame only. No original exposure tag.
+KE-WM-6576744	interior	2009-04-18	Prior catalogue preview audit only. No identified modelling, camera or validation use.	Distinct catalogue date from the assigned cathedral photographs. EXIF gives 2006-04-28. Preserve both dates. Original is 732 × 533.
+KE-WM-95265658	exterior	2019-10-12	Prior catalogue preview audit only. No identified modelling, camera or validation use.	Distinct catalogue date from the assigned cathedral photographs. Use EXIF orientation 6.
+KE-WM-156981001	exterior	2024-12-17	Prior catalogue preview audit only. No identified modelling, camera or validation use.	Distinct catalogue date from the assigned cathedral photographs. Use EXIF orientation 6.
+KE-WM-4761651	exterior	2008-07-06	Prior catalogue preview audit only. No identified modelling, camera or validation use.	Distinct catalogue date from the assigned cathedral photographs. Single-camera projection unverified.
+KE-WM-113106873	exterior	2018-05-21	Prior catalogue preview audit only. No identified modelling, camera or validation use.	Distinct catalogue date from the assigned cathedral photographs. Invalid EXIF orientation. Keep stored orientation.
+KE-IM-74068	exterior	2008-11-22	Full public inventory file used in the catalogue audit. No identified modelling, camera or validation use.	Distinct catalogue date from the assigned cathedral photographs. No original exposure tag. Public inventory original from imhd.sk. Reuse rights unconfirmed.

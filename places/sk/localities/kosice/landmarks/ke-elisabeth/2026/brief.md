@@ -64,6 +64,10 @@ The selection records each use and its limits. Only the listed comparison camera
 | Cap and crossing | MP-182 MP-183 KE-DSA-18 KE-DSA-20 KE-WM-192136 KE-WM-11314642 KE-WM-25282218 | Profile the cap from half-metre radial groups, seat the dials, open the crossing lantern and keep the reported tower heights. | Medium for cap, weak for thin projections. | Check both dials on each corner and the crossing against classified returns. |
 | Portal details | KE-WM-11083245 KE-WM-41185511 KE-WM-53024365 KE-WM-11119443 KE-WM-73485574 | Separate coursed masonry from the sculptural reliefs and model the south pendant, shields and crest. | Arrangement clear. Figures and crests approximated. | Test under raking light, including plinths, angels, ironwork and carved returns. |
 | Alžbetina | KE-WM-93843435 KE-WM-11395408 KE-WM-11314642 | Continue the street to the west of the 200 m block for the three long views. | Unnumbered context inferred from the two visible rows. | Confirm wall lines, shop bays and ground profiles against the cadastral plan. |
+| Sanctuary net and glass | KE-DSA-34 KE-WM-11119311 KE-WM-43591043 | Place three bosses between the fan and arch. Set three painted lights per open face and use diamond borders on the returns. | Multiple angles support the order. | Verify the eagle field, glass subjects and the open south bay. |
+| Oratory and stair front | KE-WM-41185465 KE-WM-11314964 KE-WM-11355024 | Stop the balustrade at the faceted stair and continue with a narrow upper flight. Return the aisle roof at the transept. | Multiple sides, no measured section. | Verify landing strips, upper destination and inscription. |
+| Chancel fittings | KE-WM-43587403 KE-WM-43591043 KE-DSA-09 | Place the clustered stone sacrament house on the north of the chancel steps. | Clear in two scales. | Check the height and hidden return from the north aisle. |
+| South overlap | MP-180 MP-182 MP-183 KE-WM-8540696 KE-WM-11372359 KE-WM-10959273 | Use the measured chapel axis and ridge. Fit both buildings in the two street views. | Strong on the nave pitches. | Check the belfry and western porch, where the grid misses narrow details. |
 
 ## Review
 

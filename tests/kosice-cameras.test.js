@@ -325,7 +325,17 @@ test('all 676 audit decisions map to sources, independent frames stay out of the
   assert.deepEqual(audit.map(([id])=>id),[...register.review.keys()]);
   const check=new Set(audit.filter(r=>r[2]==='independent check').map(r=>r[0]));
   assert.equal(check.size,10);
-  for(const {id} of views)assert(!check.has(id),id);
+  const more=readFileSync(new URL('../evidence/collections/kosice/cathedral-validation.tsv',import.meta.url),'utf8')
+    .trim().split('\n').slice(1).map(row=>row.split('\t'));
+  assert.equal(more.length,10);
+  for(const side of ['interior','exterior'])assert.equal(more.filter(row=>row[1]===side).length,5);
+  for(const [id,,date,history,limits] of more){
+    assert(register.review.has(id)&&date&&history&&limits,id);
+    assert(!check.has(id),id);
+    check.add(id);
+  }
+  assert.equal(check.size,20);
+  for(const {id} of cathedralViews())assert(!check.has(id),id);
   const assigned=JSON.parse(readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json',import.meta.url)));
   assert.deepEqual(new Set(assigned.sources.filter(s=>s.use==='independent-check').map(s=>s.id)),check);
   assert.deepEqual(new Set(assigned.sources.filter(s=>s.use==='compare').map(s=>s.camera)),new Set(views.map(v=>v.id)));

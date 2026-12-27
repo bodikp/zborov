@@ -120,3 +120,20 @@ These photographs stayed outside modelling and camera adjustment through revisio
 | [KE-WM-41185466](https://commons.wikimedia.org/wiki/File:Detail_int_8.JPG) | 2015-04-30 | — | EXIF orientation 8. Organ bridge, opening and rail. The visible glazing depends on height. |
 | [KE-WM-4250905](https://commons.wikimedia.org/wiki/File:St._Elisabeth_Cathedral_3.jpg) | 2008-05-19 | — | Open retable, stone tabernacle and iron rail. Digitisation date only. Fixtures and banners may change. |
 | [KE-WM-53025459](https://commons.wikimedia.org/wiki/File:Kosice_26.jpg) | 2016-07-15 | — | Right pier shrine and sightline to the sanctuary. The congregation masks the lower choir. |
+
+## Further checks after round ten
+
+A separate reviewer reserved five additional interior and five additional exterior originals before this pass. The [second selection](../../../../../../evidence/collections/kosice/cathedral-validation.tsv) preserves the original audit as a historical record. These are disjoint frames. Some share a shoot with previously selected material. Keep both sets outside the model, camera controls, texture inputs and registration checks.
+
+| Source | Date | Camera | Observation and limits |
+| --- | --- | --- | --- |
+| [KE-WM-41185462](https://commons.wikimedia.org/wiki/File:Detail_int_7.JPG) | 2015-04-30 | — | Interior validation. Same date and credit as assigned material. Independent frame only. Use EXIF orientation 8. |
+| [KE-WM-43596570](https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_D%C3%B3m_sv%C3%A4tej_Al%C5%BEbety_-_interi%C3%A9r_%284%29.jpg) | 2015-09-23 | — | Interior validation. Same date and credit as assigned material. Independent frame only. |
+| [KE-WM-62833428](https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_D%C3%B3m_sv._Al%C5%BEbety_-_Olt%C3%A1r_Troch_ko%C5%A1ick%C3%BDch_mu%C4%8Den%C3%ADkov.jpg) | 2017-09-27 | — | Interior validation. Same date and credit as assigned material. Independent frame only. |
+| [KE-WM-82658970](https://commons.wikimedia.org/wiki/File:Interi%C3%A9r_kostola.3.jpg) | 2019-09-23 | — | Interior validation. Same date and credit as assigned material. Independent frame only. No original exposure tag. |
+| [KE-WM-6576744](https://commons.wikimedia.org/wiki/File:R%C3%A1k%C3%B3czi_s%C3%ADrja.jpg) | 2009-04-18 | — | Interior validation. Distinct catalogue date from the assigned cathedral photographs. EXIF gives 2006-04-28. Preserve both dates. Original is 732 × 533. |
+| [KE-WM-95265658](https://commons.wikimedia.org/wiki/File:D%C3%B3m_sv._Al%C5%BEbety_v_Ko%C5%A1iciach.jpg) | 2019-10-12 | — | Exterior validation. Distinct catalogue date from the assigned cathedral photographs. Use EXIF orientation 6. |
+| [KE-WM-156981001](https://commons.wikimedia.org/wiki/File:Catedral_de_Ko%C5%A1ice.jpg) | 2024-12-17 | — | Exterior validation. Distinct catalogue date from the assigned cathedral photographs. Use EXIF orientation 6. |
+| [KE-WM-4761651](https://commons.wikimedia.org/wiki/File:D%C3%B3m_sv%C3%A4tej_Al%C5%BEbety_a_Kaplnka_sv._Michala,_Ko%C5%A1ice,_Slovensko.jpg) | 2008-07-06 | — | Exterior validation. Distinct catalogue date from the assigned cathedral photographs. Single-camera projection unverified. |
+| [KE-WM-113106873](https://commons.wikimedia.org/wiki/File:Szlov%C3%A1kia,_Kassa,_2.jpg) | 2018-05-21 | — | Exterior validation. Distinct catalogue date from the assigned cathedral photographs. Invalid EXIF orientation. Keep stored orientation. |
+| [KE-IM-74068](https://imhd.sk/ke/galeria-media/1841/Star%C3%A9-Mesto/74068/D%C3%B3m-sv-Al%C5%BEbety) | 2008-11-22 | — | Exterior validation. Distinct catalogue date from the assigned cathedral photographs. No original exposure tag. Public inventory original from imhd.sk. Reuse rights unconfirmed. |
