@@ -59,7 +59,7 @@ export function library(registry, choose, openTest) {
     detail:item.street?'Unplaced · '+item.en:item.en+
       (cat.id==='scenes' && !item.study ? ' · '+fmt(item.count) : ''),
     group:cat.id==='scenes'?sceneGroup(item):cat.label,
-    aliases:[cat.label,item.sk,item.latin,item.building,...(item.sources||[]),...(item.when||[]),
+    aliases:[cat.label,item.sk,item.aliases,item.latin,item.building,...(item.sources||[]),...(item.when||[]),
       ...(item.variants?.flat()||[])].join(' '),
     year:item.year, phase:item.study?5:item.phase,
     photos:['trees','materials','houses'].includes(cat.id)||item.study||!!item.camera||item.street||item.sources?.some(s=>s.startsWith('BK-')),
@@ -155,7 +155,7 @@ export function library(registry, choose, openTest) {
         else {
           const thumb=document.createElement('img');
           thumb.className=row.category==='scenes'?'landscape':'specimen';
-          thumb.src='./'+(row.category==='trees'?'':row.category+'-')+row.item.id+'.png';
+          thumb.src=['people','animals'].includes(row.category) ? './assets/life/cast/'+row.item.id+'.png' : './'+(row.category==='trees'?'':row.category+'-')+row.item.id+'.png';
           thumb.alt='';
           b.append(thumb);
         }

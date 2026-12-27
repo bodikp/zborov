@@ -12,6 +12,9 @@ Families share a brief where they use the same generator and evidence policy. Ea
 
 ## Animals
 
+- [Beagle · Pes](animals/dog/versions/base/brief.md)
+- [Dairy cow · Krava](animals/cow/versions/base/brief.md)
+- [Bay horse · Kôň](animals/horse/versions/base/brief.md)
 - [Hens · Life · 1950](animals/hens/versions/1950/brief.md)
 
 ## Buildings
@@ -46,6 +49,9 @@ Families share a brief where they use the same generator and evidence policy. Ea
 
 ## People
 
+- [Man · Muž](people/man/versions/base/brief.md)
+- [Woman · Žena](people/woman/versions/base/brief.md)
+- [Child · Dieťa](people/child/versions/base/brief.md)
 - [Adults · Life · 1950](people/adults/versions/1950/brief.md)
 - [Adults · Life · 2026](people/adults/versions/2026/brief.md)
 

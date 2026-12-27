@@ -39,7 +39,7 @@
     "check:evidence": "node tools/landmark-evidence.mjs",
     "check:templates": "node --test tests/templates.test.js tests/properties.test.js tests/garden.test.js tests/residential-materials.test.js && node tools/template-survey.mjs",
     "render:templates:live": "node tools/render-template-live.mjs",
-    "check:life": "node tools/check-life.mjs",
+    "check:life": "node tools/check-life.mjs && node tools/check-cast.mjs",
     "render:landmark": "node tools/render-landmark.mjs",
     "bake:landmarks": "node tools/landmark-light.mjs && blender -b --factory-startup --python-exit-code 1 -P tools/landmark-light.py -- && node tools/pack-landmark-light.mjs",
     "check:privacy": "node tools/check-public.mjs",

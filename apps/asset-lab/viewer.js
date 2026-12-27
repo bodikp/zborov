@@ -1,6 +1,7 @@
 import {eyeHeight} from './renderer/navigation.js';
 import './study.js';
 import {sources} from './assets/household/evidence.js';
+import {cast,readCast,castPath} from './assets/life/cast.js';
 import {library, monuments, benchmarkPicker, showStats} from './catalogue.js';
 import {itemScope,scopeTitle} from './study-scopes.js';
 import {photoLink, rememberVisit} from './locations.js';
@@ -161,6 +162,7 @@ const registry = [
   ...collections,
   materials,
   monuments,
+  ...cast,
   {
     id: 'scenes',
     label: 'Scenes',
@@ -179,7 +181,9 @@ const isWorld = () => section?.id === 'scenes',
 const plot = () => isWorld() && supportsCanopy(entry.id) && (!suite.running || !!suite.phase?.mode);
 const isMaterial = () => section === materials;
 const hasPhoto = () => isTree() || isMaterial() || entry.study;
-const isCraft = () => collections.includes(section) || section === monuments;
+const looks = new Map();
+const isCast = () => cast.includes(section);
+const isCraft = () => isCast() || collections.includes(section) || section === monuments;
 const specimenNow = () => specimen(entry.id, size, variant);
 const label = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const specific = (name, keys, cb) =>
@@ -262,6 +266,9 @@ function updateUI(switching) {
     tree = isTree();
   stage.classList.toggle('craft', isCraft());
   const landmark = section === monuments;
+  stage.classList.toggle('cast', isCast());
+  $('castSettings').hidden = !isCast();
+  $('castSettings').replaceChildren();
   stage.classList.toggle('landmark', landmark);
   $('landmarkPhotos').hidden = !landmark || !entry.camera;
   $('landmarkSettings').hidden = !landmark;
@@ -286,7 +293,7 @@ function updateUI(switching) {
   if (!narrow.matches && !env)
     $('list').querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest' });
   $('treeSettings').hidden = !tree;
-  $('craftSettings').hidden = !isCraft() || landmark;
+  $('craftSettings').hidden = !isCraft() || landmark || isCast();
   $('groundSettings').hidden = tree || isCraft() || isMaterial();
   $('materialSettings').hidden = !isMaterial();
   if (isMaterial()) materialControls(entry, view, () => {
@@ -325,7 +332,7 @@ function updateUI(switching) {
   $('download').hidden = env;
   $('reference').hidden = $('photoToggle').hidden = !hasPhoto();
   $('overview').hidden = !env;
-  $('settingTitle').textContent = landmark ? 'Landmark' : isMaterial() ? 'Material' : isCraft() ? 'Study' : env ? 'Environment' : tree ? 'Specimen' : 'Vegetation';
+  $('settingTitle').textContent = isCast() ? (entry.person ? 'Character' : 'Animation') : landmark ? 'Landmark' : isMaterial() ? 'Material' : isCraft() ? 'Study' : env ? 'Environment' : tree ? 'Specimen' : 'Vegetation';
   const scope=itemScope(section.id,entry);
   $('eyebrow').textContent = scope ? scopeTitle({scope,year:entry.year}) :
     section.type +
@@ -430,6 +437,7 @@ function updateLink() {
       id +
       '/' +
       view +
+      (isCast() ? castPath(entry,looks.get(entry.id)) : '') +
       (isMaterial() ? recipe(entry, view) : '') +
       (comparing ? '/compare' : plot() && state.mode !== 'cluster' ? '/' + state.mode : ''),
   );
@@ -462,7 +470,9 @@ function compare(show) {
   updateLink();
 }
 function facts() {
-  if (section === monuments && craft) {
+  if (isCast()) {
+    pairs('facts', [['Height',entry.height.toFixed(2)+' m'],['Motion',entry.person?'CMU capture':'Hand animated']]);
+  } else if (section === monuments && craft) {
     pairs('facts', [['Building',entry.building],['Photo Lab',entry.camera || 'No camera'],['Renderer',renderer.cpu?'Software':'WebGL 2']]);
   } else if (model) {
     const { count, height, triangles, fruitCount } = model.tree.root.userData;
@@ -502,6 +512,7 @@ async function select(type, id, next, keep = false, pose = null) {
     switching = section?.id !== type;
   section = category(type);
   entry = section.entries.find((x) => x.id === id) ?? section.entries[0];
+  if (isCast() && !looks.has(entry.id)) looks.set(entry.id,readCast(entry));
   view = section.views.some(([k]) => k === next) ? next : section.views[0][0];
   if (!hasPhoto()) comparing = false;
   if (isWorld()) lastScene = entry.id;
@@ -569,6 +580,13 @@ async function select(type, id, next, keep = false, pose = null) {
       if (pending !== token) { nextPatch.dispose(); return }
       patch = nextPatch;
       scene.add(patch.root);
+    } else if (isCast()) {
+      const {loadCast} = await import('./cast-view.js');
+      if (pending !== token) return;
+      const subject = await loadCast({entry,scene,camera,nav,renderer,options:looks.get(entry.id),notify:invalidate,changed:updateLink});
+      if (pending !== token) { subject.dispose(); return; }
+      craft = subject;
+      craft.mount($('castSettings'));
     } else if (section === monuments) {
       const {landmarkAsset} = await import('./landmark-asset.js');
       if (pending !== token) return;
@@ -667,6 +685,7 @@ function lighting() {
     sun.shadow.camera.updateProjectionMatrix();
     sun.shadow.normalBias = r * .001;
     sun.shadow.bias = -.00011;
+    craft.light?.({sun,sky,rim});
     renderer.shadowMap.needsUpdate = true;
     invalidate();
     return;
@@ -945,7 +964,8 @@ function render(time, measured = false, freezeGrass = false) {
     frame = 0;
     return;
   }
-  const dt = Math.min(0.066, Math.max(0, (time - last) * 0.001));
+  const elapsed = Math.max(0, (time - last) * 0.001);
+  const dt = Math.min(0.066, elapsed);
   last = time;
   const moving = !measured && nav.move(dt);
   if (meter.active) {
@@ -983,7 +1003,7 @@ function render(time, measured = false, freezeGrass = false) {
   const submitted = performance.now();
   renderer.info.reset();
   if (world?.water) world.water.draw(renderer,scene,camera,[state.hour,state.weather,state.grass,state.density,world.volume?.userData.amount.value].join('/'));
-  if (craft) craft.draw();
+  if (craft) craft.draw(Math.min(.24,elapsed));
   else if (view === 'leaf' && !software) {
     scene.background = new T.Color(0xf1f4ee);
     lens.draw(scene, camera, distance);
@@ -1023,7 +1043,7 @@ function render(time, measured = false, freezeGrass = false) {
   meter.tick(time, { counts, blades: world?.field.stats.blades ?? patch?.count, loadInfo });
   frame = 0;
   if (
-    moving ||
+    moving || craft?.playing ||
     !$('metrics').hidden ||
     world?.trees.pending ||
     ((world || (patch && (!patch.tile || (patch.count && $('materialMap').value === 'lit'))))
@@ -1043,6 +1063,7 @@ async function download() {
   try {
     let data;
     if (tile) data = await (await import('./assets/materials/map-export.js')).packMaps(tile);
+    else if (craft?.exportGLB) data = await craft.exportGLB();
     else {
       const { GLTFExporter } = await import('./vendor/exporters/GLTFExporter.js');
       data = await new GLTFExporter().parseAsync(ref, { binary: true, onlyVisible: false });
@@ -1400,6 +1421,8 @@ async function route() {
     return;
   }
   const [id, a, b, ...recipe] = location.hash.slice(1).split('/');
+  const subject = cast.find(f=>f.id===id)?.entries.find(e=>e.id===a);
+  if (subject) looks.set(a,readCast(subject,recipe));
   if (id === 'materials' || id === 'scenes') {
     comparing = recipe.at(-1) === 'compare';
     if (comparing) recipe.pop();

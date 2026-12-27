@@ -1,0 +1,35 @@
+{
+  "sources": [
+    {
+      "id": "MH-BODY",
+      "use": "support",
+      "limits": "Source geometry and materials only."
+    },
+    {
+      "id": "MH-FIT",
+      "use": "support",
+      "limits": "Source geometry and materials only."
+    },
+    {
+      "id": "CMU-143_32",
+      "use": "support",
+      "limits": "Body motion only. Retargeted for this rig."
+    },
+    {
+      "id": "CMU-143_25",
+      "use": "support",
+      "limits": "Body motion only. Retargeted for this rig."
+    },
+    {
+      "id": "CMU-79_70",
+      "use": "support",
+      "limits": "Body motion only. Retargeted for this rig."
+    },
+    {
+      "id": "CMU-143_30",
+      "use": "support",
+      "limits": "Body motion only. Retargeted for this rig."
+    }
+  ],
+  "gap": "No independent portrait or local dress reference. Adult capture cannot verify child behaviour."
+}

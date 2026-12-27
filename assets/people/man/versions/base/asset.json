@@ -1,0 +1,79 @@
+{
+  "id": "man",
+  "version": "base",
+  "kind": "people",
+  "entry": {
+    "path": "../../../../life/cast.js",
+    "export": "cast",
+    "key": "man"
+  },
+  "parameters": {
+    "face": {
+      "type": "enum",
+      "default": "classic",
+      "choices": [
+        "classic",
+        "angular",
+        "round"
+      ]
+    },
+    "hair": {
+      "type": "enum",
+      "default": "short04",
+      "choices": [
+        "short04",
+        "short02",
+        "afro01"
+      ]
+    },
+    "shade": {
+      "type": "enum",
+      "default": "natural",
+      "choices": [
+        "natural",
+        "chestnut",
+        "dark",
+        "flax"
+      ]
+    },
+    "outfit": {
+      "type": "enum",
+      "default": "male_casualsuit05",
+      "choices": [
+        "male_casualsuit05",
+        "male_casualsuit03",
+        "male_worksuit01",
+        "male_elegantsuit01"
+      ]
+    },
+    "action": {
+      "type": "enum",
+      "default": "walk",
+      "choices": [
+        "walk",
+        "wave",
+        "laugh",
+        "stretch"
+      ]
+    }
+  },
+  "dependencies": [],
+  "frame": {
+    "units": "m",
+    "up": "+Y",
+    "forward": "+Z",
+    "ground": 0,
+    "height": 1.75
+  },
+  "anchors": [
+    "Hips",
+    "Head",
+    "LeftFoot",
+    "RightFoot",
+    "LeftHand",
+    "RightHand"
+  ],
+  "recipe": "../../../../../docs/cast.md",
+  "output": "assets/life/cast/man.glb",
+  "lab": "#people/man/body"
+}

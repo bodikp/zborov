@@ -11,8 +11,10 @@ function texture(map) {
   c.width = image.width;
   c.height = image.height;
   const ctx = c.getContext('2d');
-  ctx.translate(0, c.height);
-  ctx.scale(1, -1);
+  if (map.flipY) {
+    ctx.translate(0, c.height);
+    ctx.scale(1, -1);
+  }
   ctx.drawImage(image, 0, 0);
   const result = ctx.getImageData(0, 0, c.width, c.height);
   texels.set(map, result);
@@ -155,8 +157,25 @@ export function softwareRenderer(canvas, sun, state) {
     }
   }
 
+  // CPU fallback uses the same fitted skin and face shapes as the GPU.
+  const deformation = new WeakMap(), vertex = new T.Vector3();
+  function posed(obj) {
+    let geometry = deformation.get(obj);
+    if (!geometry) {
+      geometry = obj.geometry.clone();
+      deformation.set(obj,geometry);
+    }
+    const p = geometry.attributes.position;
+    for (let i=0;i<p.count;i++) {
+      obj.getVertexPosition(i,vertex);
+      p.setXYZ(i,vertex.x,vertex.y,vertex.z);
+    }
+    geometry.computeVertexNormals();
+    return geometry;
+  }
+
   function drawObject(obj, camera) {
-    const geo = obj.geometry,
+    const geo = obj.isSkinnedMesh ? posed(obj) : obj.geometry,
       mat = obj.material,
       attrs = geo.attributes;
     const { position, normal, uv, color, corner } = attrs;

@@ -1,0 +1,40 @@
+{
+  "id": "cow",
+  "version": "base",
+  "kind": "animals",
+  "entry": {
+    "path": "../../../../life/cast.js",
+    "export": "cast",
+    "key": "cow"
+  },
+  "parameters": {
+    "action": {
+      "type": "enum",
+      "default": "watch",
+      "choices": [
+        "watch",
+        "walk",
+        "graze"
+      ]
+    }
+  },
+  "dependencies": [],
+  "frame": {
+    "units": "m",
+    "up": "+Y",
+    "forward": "+Z",
+    "ground": 0,
+    "height": 1.45
+  },
+  "anchors": [
+    "cow Pelvis",
+    "cow Head",
+    "cow L Finger0",
+    "cow R Finger0",
+    "cow L Toe0",
+    "cow R Toe0"
+  ],
+  "recipe": "../../../../../docs/cast.md",
+  "output": "assets/life/cast/cow.glb",
+  "lab": "#animals/cow/body"
+}

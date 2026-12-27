@@ -103,6 +103,130 @@
       "credit": "CMU Motion Capture Database, Bruce Hahne conversion",
       "license": "See original CMU terms and assets/life/credits.txt",
       "locator": "80_34 leaf raking"
+    },
+    {
+      "id": "MH-BODY",
+      "type": "rig",
+      "source": "https://github.com/makehumancommunity/mpfb2/tree/30c159e4632ce72a6c0c6ec9650987cf432608cc/src/mpfb/data",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "man",
+        "woman",
+        "child"
+      ],
+      "credit": "MakeHuman community",
+      "license": "CC0 core data",
+      "locator": "hm08, macro and expression targets, cmu_mb rig and weights"
+    },
+    {
+      "id": "MH-FIT",
+      "type": "wardrobe",
+      "source": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "man",
+        "woman",
+        "child"
+      ],
+      "credit": "MakeHuman community",
+      "license": "CC0",
+      "locator": "Core skin, eyes, hair, brows, eyelashes, teeth, garments and footwear"
+    },
+    {
+      "id": "CMU-143_32",
+      "type": "motion",
+      "source": "https://github.com/una-dinosauria/cmu-mocap/blob/09a07f54f3bbb58797325f009282d0b2048a2871/data/143/143_32.bvh",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "Walk"
+      ],
+      "credit": "CMU Graphics Lab, Bruce Hahne conversion",
+      "license": "CMU database terms, NSF EIA-0196217. See assets/life/cast-credits.txt",
+      "locator": "134–297 after removing calibration, every fourth sample at 120 Hz"
+    },
+    {
+      "id": "CMU-143_25",
+      "type": "motion",
+      "source": "https://github.com/una-dinosauria/cmu-mocap/blob/09a07f54f3bbb58797325f009282d0b2048a2871/data/143/143_25.bvh",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "Waving"
+      ],
+      "credit": "CMU Graphics Lab, Bruce Hahne conversion",
+      "license": "CMU database terms, NSF EIA-0196217. See assets/life/cast-credits.txt",
+      "locator": "310–654 after removing calibration, every fourth sample at 120 Hz"
+    },
+    {
+      "id": "CMU-79_70",
+      "type": "motion",
+      "source": "https://github.com/una-dinosauria/cmu-mocap/blob/09a07f54f3bbb58797325f009282d0b2048a2871/data/079/79_70.bvh",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "Laughing"
+      ],
+      "credit": "CMU Graphics Lab, Bruce Hahne conversion",
+      "license": "CMU database terms, NSF EIA-0196217. See assets/life/cast-credits.txt",
+      "locator": "12–744 after removing calibration, every fourth sample at 120 Hz"
+    },
+    {
+      "id": "CMU-143_30",
+      "type": "motion",
+      "source": "https://github.com/una-dinosauria/cmu-mocap/blob/09a07f54f3bbb58797325f009282d0b2048a2871/data/143/143_30.bvh",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "Stretch and yawn"
+      ],
+      "credit": "CMU Graphics Lab, Bruce Hahne conversion",
+      "license": "CMU database terms, NSF EIA-0196217. See assets/life/cast-credits.txt",
+      "locator": "48–368 after removing calibration, every fourth sample at 120 Hz"
+    },
+    {
+      "id": "RB-DOG",
+      "type": "rig",
+      "source": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animals/Dog_Beagle_01",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "dog",
+        "Dog_Beagle_01"
+      ],
+      "credit": "Microsoft Rocketbox",
+      "license": "MIT",
+      "locator": "Dog_Beagle_01 mesh, bind, colour and bump maps"
+    },
+    {
+      "id": "RB-HORSE",
+      "type": "rig",
+      "source": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animals/Horse_Brown_01",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "horse",
+        "Horse_Brown_01"
+      ],
+      "credit": "Microsoft Rocketbox",
+      "license": "MIT",
+      "locator": "Horse_Brown_01 mesh, bind, colour and bump maps"
+    },
+    {
+      "id": "RB-COW",
+      "type": "rig",
+      "source": "https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9/Assets/Animals/Cow_Black_01",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "cow",
+        "Cow_Black_01"
+      ],
+      "credit": "Microsoft Rocketbox",
+      "license": "MIT",
+      "locator": "Cow_Black_01 mesh, bind, colour and bump maps"
     }
   ]
 }

@@ -47,6 +47,10 @@ export function sections(c,data){
     model('Resume '+(back==='world'?'Geometry':'Production'),'Return to the free camera',back==='world'?geometry():visitor());
   }
   if(local){
+    if(category==='people'||category==='animals'){
+      evidence('Models and motion','Sources and licences','assets/life/cast/credits.txt');
+      evidence('Asset review','Appearance, motion and limitations',repo+'assets/'+category+'/'+id+'/versions/base/review.md');
+    }
     for(const [key,label] of c.views)model(label,key===c.view?'Current view':'',()=>c.view3D(key),key===c.view&&!c.comparing);
     if(c.year&&c.study){
       const other=c.year===1910?1950:1910;

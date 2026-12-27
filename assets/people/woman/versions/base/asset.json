@@ -1,0 +1,79 @@
+{
+  "id": "woman",
+  "version": "base",
+  "kind": "people",
+  "entry": {
+    "path": "../../../../life/cast.js",
+    "export": "cast",
+    "key": "woman"
+  },
+  "parameters": {
+    "face": {
+      "type": "enum",
+      "default": "classic",
+      "choices": [
+        "classic",
+        "angular",
+        "round"
+      ]
+    },
+    "hair": {
+      "type": "enum",
+      "default": "ponytail01",
+      "choices": [
+        "ponytail01",
+        "bob01",
+        "braid01",
+        "short03"
+      ]
+    },
+    "shade": {
+      "type": "enum",
+      "default": "natural",
+      "choices": [
+        "natural",
+        "chestnut",
+        "dark",
+        "flax"
+      ]
+    },
+    "outfit": {
+      "type": "enum",
+      "default": "female_elegantsuit01",
+      "choices": [
+        "female_elegantsuit01",
+        "female_casualsuit01",
+        "male_casualsuit01"
+      ]
+    },
+    "action": {
+      "type": "enum",
+      "default": "walk",
+      "choices": [
+        "walk",
+        "wave",
+        "laugh",
+        "stretch"
+      ]
+    }
+  },
+  "dependencies": [],
+  "frame": {
+    "units": "m",
+    "up": "+Y",
+    "forward": "+Z",
+    "ground": 0,
+    "height": 1.604
+  },
+  "anchors": [
+    "Hips",
+    "Head",
+    "LeftFoot",
+    "RightFoot",
+    "LeftHand",
+    "RightHand"
+  ],
+  "recipe": "../../../../../docs/cast.md",
+  "output": "assets/life/cast/woman.glb",
+  "lab": "#people/woman/body"
+}

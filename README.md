@@ -98,6 +98,10 @@ The [36 reference images and their credits](apps/asset-lab/photos/CREDITS.md) co
 
 [Grass and ground recipes](assets/ground/catalog.js) combine meadow bluegrass, red fescue, cocksfoot, tall oatgrass, Timothy and reed canary grass into a mown lawn, village yard, overgrown garden, wildflower meadow, roadside verge, stream bank and forest floor. Density, cut height and moisture affect patches. Ground cover includes small flowers, litter or moss depending on the habitat.
 
+## People and animals · Ľudia a zvieratá
+
+Open **Assets → People** or **Assets → Animals**. Each subject has one viewer. Choose a face, hairstyle, hair colour, outfit and movement for a person, or a movement for an animal. Pause, scrub and export an animated GLB. See the [asset recipes and reviews](docs/cast.md).
+
 ## Village life · Život v obci
 
 Open **Scenes → Café terrace** ([2026](https://zborov-lab.bodikp.chatgpt.site/life.html#2026)) or **Harvest yard** ([1950](https://zborov-lab.bodikp.chatgpt.site/life.html#1950)). The default view is animated 3D. Choose [Farmer](https://zborov-lab.bodikp.chatgpt.site/life.html#1950/farmer), [Hen](https://zborov-lab.bodikp.chatgpt.site/life.html#1950/hen) or [Café guest](https://zborov-lab.bodikp.chatgpt.site/life.html#2026/guest) on the same page. Each has fixed cameras, isolation, a playhead, quarter speed and frame stepping. Pause to share the camera preset and frame. **Review** shows [independent findings](assets/activities/reviews/pilots.md), jumps to contact, saves a clean frame or compares a local image. The scene menu retains the host close-ups. Concept shows an independent AI-generated illustration.

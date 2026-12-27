@@ -80,3 +80,4 @@ await (await import('./life-textures.mjs')).packLife();
 for(const file of ['loaders/GLTFLoader.js','utils/BufferGeometryUtils.js','utils/SkeletonUtils.js'])
   await copy(three+'examples/jsm/'+file,'vendor/'+file);
 await (await import('./pack-people.mjs')).packPeople();
+await (await import('./pack-cast.mjs')).packCast();
