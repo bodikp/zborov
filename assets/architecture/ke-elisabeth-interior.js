@@ -2,7 +2,7 @@
 // nominal paving. See the 2026 decisions for the limits of each reconstruction.
 import {pewPlatform,pewRow} from './church-pew.js';
 import {identify} from './ke-elisabeth-parts.js';
-import {moulding,ogee,foilLight,openPinnacle,paintedLancets,vaultRib,fourLightHead} from './gothic.js';
+import {moulding,ogee,foilLight,floralBoss,piercedLozenge,openPinnacle,paintedLancets,vaultRib,fourLightHead} from './gothic.js';
 import {armStar,choirVault} from './ke-elisabeth-vaults.js';
 import {oratory,stairFront} from './ke-elisabeth-oratory.js';
 import {northInterior} from './ke-elisabeth-north.js';
@@ -704,8 +704,6 @@ function gallery(batch){
     turn(batch,24.71,axis-u,[[.06,.42],[.63,.39,ash],[3.38,.31,chalk],[3.7,.45,ash],[6.7,.26,chalk]]);
     f.box(stone,chalk,u,7.46,.09,.27,2.61,.39);
     figure(batch,f,u,2.94,.47,1.19,wood);
-    turn(batch,24.95,axis-u,[[7.86,.182],[8.13,.212,ash],[8.23,.158,chalk],[8.59,.139,chalk],
-      [8.74,.21,ash],[9.22,.029,chalk]]);
   }
   identify(batch,'interior.gallery.west.parapet');
   for(const y of [6.54,7.86]){
@@ -713,20 +711,40 @@ function gallery(batch){
     f.box('skim',0xd3c7b2,0,y+.072,.189,10.51,.071,.34);
   }
   f.box('skim',0xe3dac7,0,6.913,-.147,10.36,.711,.093);
-  // The intersecting arcs form a sequence of open trefoils over a
-  // continuous lower panel. Each adjacent pair shares a springing point.
-  for(let i=-4;i<=4;i++){
-    const u=i*1.15;
-    for(const sign of [-1,1])for(const t of [-1,1]){
-      const path=a=>[u+sign*.577*Math.sin(pi*a/2),7.19+t*.568*Math.cos(pi*a/2)];
-      moulding(f,'skim',0xb0a598,path,.12,.108,11);
-      moulding(f,'skim',0xe4d8bd,path,.212,.073,11);
-      const curl=a=>[u+sign*(.103+.17*Math.cos(pi*a*.72)),7.19+t*(.174+.17*Math.sin(pi*a*.72))];
-      moulding(f,'skim',0xd7cbb4,curl,.201,.052,8);
+  identify(batch,'interior.gallery.west.parapet.tracery');
+  // Inner and outer pairs differ in pitch in KE-WM-62898223. The
+  // intermediate crosses fall in line with the centre of each arch.
+  for(const sign of [-1,1]){
+    for(const [offset,r] of [[.564,.554],[1.498,.422],[2.378,.493],[3.118,.306],[3.974,.554],[4.881,.377]]){
+      const u=sign*offset;
+      piercedLozenge(f,u,7.199,.106,r,.506,.183);
+      for(const side of [-1,1])for(const t of [-1,1]){
+        // Continue the outer arris over the inverted triangular space.
+        const path=a=>[u+side*r*a,7.199+t*(.506+.099*(2*a-a*a))];
+        moulding(f,'carvedStone',0xdacebd,path,.121,.061,7);
+      }
     }
-    for(const sign of [-1,1]){
-      const path=t=>[u+sign*.572*t,7.19+.403*Math.cos(pi*t/2)];
-      moulding(f,'skim',0xd8d0c2,path,.192,.042,7);
+  }
+  identify(batch,'interior.gallery.west.parapet.finials');
+  for(const u of [-5.23,-3.49,-1.745,0,1.745,3.49,5.23]){
+    const shaft=Math.abs(u)===1.745;
+    const r=shaft?.151:.087;
+    f.box('carvedStone',chalk,u,7.13,.26,1.67*r,1.71,r*1.65);
+    for(const [v,s] of [[6.61,1.26],[7.187,1.77],[7.293,1.44],[7.802,1.19]]){
+      f.box('carvedStone',0xd1c9bd,u,v,.29,r*s*1.74,.111,.231);
+      f.box('carvedStone',chalk,u,v+.067,.284,r*s*1.93,.043,.254);
+    }
+    for(let j=0;j<(shaft?7:3);j++)for(const side of [-1,1])
+      floralBoss(f,'carvedStone',0xd3cbbf,u+side*r*.823,6.729+.182*j,.383,r*.64,5);
+    if(shaft){
+      // Fluted rectangular shafts carry square, not conical terminals.
+      f.box('carvedStone',chalk,u,8.338,.153,.32,.834,.326);
+      for(const side of [-1,1])for(let j=0;j<4;j++)
+        f.box('carvedStone',0xded3c6,u+side*.151,7.879+.201*j,.34,.075,.086,.126);
+      for(const [y,w,h] of [[8.658,.413,.104],[8.761,.482,.102],[8.833,.416,.052]])
+        f.box('carvedStone',chalk,u,y,.164,w,h,w);
+      for(const side of [-1,1])for(const t of [-1,1])
+        f.box('carvedStone',chalk,u+side*.171,8.929,.164+t*.171,.121,.14,.121);
     }
   }
   identify(batch,'interior.gallery.west.organ');

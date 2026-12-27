@@ -419,3 +419,24 @@ export function foilLight(f,x,y,z,r,lobes,rotation,jewel,stone=0xd6c9b5){
     }
   }
 }
+
+// Four cusps inside intersecting arcs of a parapet. Form both sides and
+// the reveal from the same stations so oblique views see actual openings.
+export function piercedLozenge(f,x,y,z,w,h,depth,stone=0xd9d0c3){
+  const profile=[[0,.862],[.18,.748],[.259,.59],[.245,.426],[.165,.278],
+    [.278,.165],[.426,.245],[.59,.259],[.748,.18],[.862,0]];
+  const frame=[[0,1],[.144,.926],[.288,.833],[.421,.73],[.547,.619],
+    [.619,.547],[.73,.421],[.833,.288],[.926,.144],[1,0]];
+  for(const s of [-1,1])for(const t of [-1,1]){
+    const at=(i,b,d)=>{
+      const [u,v]=profile[i],[a,c]=frame[i];
+      return [x+s*w*(u+b*(a-u)),y+t*h*(v+b*(c-v)),z+depth*d];
+    };
+    const courses=[[1,-.5],[.23,-.49],[0,-.35],[0,.21],[.24,.37],[.41,.39],[.68,.52],[1,.52]];
+    for(let i=1;i<frame.length;i++)for(let j=1;j<courses.length;j++){
+      const a=courses[j-1],b=courses[j];
+      const c=[0,.84,.71,.56,.74,.88,.94,1][j];
+      f.quad('carvedStone',stone,at(i-1,...a),at(i,...a),at(i,...b),at(i-1,...b),[c,c,c,c]);
+    }
+  }
+}
