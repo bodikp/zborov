@@ -313,3 +313,41 @@ test('the surveyed chapel has a separate identity, transverse turret and paired 
     assert(Math.abs(hit.y-height)<.005);
   }
 });
+
+test('carved cheeks turn in above their plinths and leave the nave aisle clear',async()=>{
+  const {pewRow,pewPlatform}=await import('../assets/architecture/church-pew.js');
+  const {construction}=await import('../assets/architecture/batch.js');
+  const {Group}=await import('three');
+  const {civicLibrary}=await import('../assets/materials/civic.js');
+  const timber='material.timber.joinery.varnished';
+  const library=civicLibrary(),group=new Group(),b=construction();
+  for(const side of [-1,1]){
+    const bank=side<0?'north':'south';
+    b.part('pews');
+    pewPlatform(b,-.45,.411,side*1.199,side,2.75);
+    pewRow(b,0,side*2.57,1.304,p=>b.part(bank+'.'+p),0x49352b);
+  }
+  b.finish(group,library.regular);
+  library.apply(group);
+  group.updateMatrixWorld(true);
+  try{
+    const first=(x,y,sign)=>new Raycaster(new Vector3(x,y,0),new Vector3(0,0,sign)).intersectObject(group)[0];
+    for(const sign of [-1,1]){
+      const bank=sign<0?'north':'south';
+      const plinth=first(-.1,.1,sign),cheek=first(.1,.59,sign),top=first(-.2,1,sign);
+      assert.equal(partAt(plinth),'pews');
+      assert(Math.abs(plinth.distance-1.1725)<.002);
+      for(const end of [cheek,top]){
+        assert.equal(partAt(end),bank+'.cheeks');
+        assert.equal(end.object.material.userData.finishId,timber);
+        assert(end.distance>1.2&&end.distance<1.25);
+      }
+      assert.equal(first(.1,1,sign),undefined);
+      assert.equal(first(.39,.42,sign),undefined);
+      assert.equal(partAt(first(-.295,1.12,sign)),bank+'.backs');
+    }
+  }finally{
+    for(const mesh of group.children){mesh.geometry.dispose();mesh.material.dispose()}
+    library.dispose();
+  }
+});

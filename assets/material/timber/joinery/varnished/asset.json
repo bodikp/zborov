@@ -1,0 +1,14 @@
+{
+  "id": "material.timber.joinery.varnished",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/civic.js",
+    "export": "civicTile",
+    "key": "varnishedWood"
+  },
+  "parameters": {},
+  "aliases": [
+    "varnishedWood",
+    "civic-finishes.timber.joinery.varnished"
+  ]
+}

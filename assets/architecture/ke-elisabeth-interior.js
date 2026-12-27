@@ -1,5 +1,6 @@
 // St Elisabeth, rebuilt state. All levels here are model parameters above
 // nominal paving. See the 2026 decisions for the limits of each reconstruction.
+import {pewPlatform,pewRow} from './church-pew.js';
 import {identify} from './ke-elisabeth-parts.js';
 import {moulding,ogee,openPinnacle,paintedLancets,vaultRib,fourLightHead} from './gothic.js';
 import {armStar,choirVault} from './ke-elisabeth-vaults.js';
@@ -844,47 +845,26 @@ function crossingChairs(batch){
 }
 
 function benches(batch){
-  const d=elevation(batch);
-  // The elevated photo distinguishes an aisle break, two short north
-  // rows and loose red chairs just beyond the taller south backs.
-  const west=[26.9,28,29.1,30.2,31.3,32.4,33.5,34.6,35.7,36.8,37.9];
-  const east=[43.67,44.77,45.87,46.97,48.07,49.17,50.27,51.37,52.47,53.57];
-  for(const side of [-1,1])for(const x of [...west,...(side<0?[39.97,41.04,42.11]:[]),...east]){
-    // Clear the pulpit fence and the projecting base of the sacrament house.
-    const cut=side===-1&&((x>43&&x<47.5)||x>52)?1.31:0;
-    const z=axis+side*(2.65-cut/2),r=1.24-cut/2;
-    d.box('boards',wood,x,.54,z,.46,.092,2*r);
-    d.box('skim',0x981920,x,.622,z,.448,.073,2*r-.14);
-    d.box('boards',ebony,x-.27,.78,z,.088,.71,2*r-.12);
-    d.box('boards',wood,x-.27,1.14,z,.14,.084,2*r+.14);
-    if(r>1)for(const s of [-1,1]){
-      const frame=face(batch,x-.328,z+s*.593,pi/2);
-      frame.box('boards',wood,0,.794,0,1.066,.516,.056);
-      frame.pane('boards',0x39221a,0,.798,.03,.922,.41);
-      for(const t of [-1,1]){
-        frame.box('joinery',wood,.473*t,.791,.039,.029,.427,.037);
-        frame.box('joinery',wood,0,.791+.208*t,.036,.959,.032,.034);
+  const tints=[0x49352b,0x493328,0x423029,0x51392b,0x453127];
+  for(const side of [-1,1]){
+    const north=side<0;
+    const pews='interior.nave.pews';
+    const bank=(name,start,count,cut=0)=>{
+      const r=1.304-cut/2,z=axis+side*(1.266+r);
+      const root=pews+(north?'.north.':'.south.')+name;
+      identify(batch,pews);
+      pewPlatform(batch,start-.45,start+(count-1)*1.1+.411,axis+side*1.199,side,2*r+.142);
+      for(let j=0;j<count;j++){
+        const tint=tints[(j+(north?3:0))%tints.length];
+        pewRow(batch,start+1.1*j,z,r,part=>identify(batch,root+'.'+part),tint);
       }
-    }
-    for(const s of [-1,1]){
-      d.box('joinery',ebony,x,.58,z+s*r,.68,1.01,.12);
-      d.box('joinery',wood,x,.16,z+s*r,.77,.18,.18);
-      d.box('joinery',wood,x,1.08,z+s*r,.73,.08,.18);
-      const f=face(batch,x,z+s*(r+.06),s===1?0:pi);
-      // End carving is bedded into the side cheek. Carry the applied
-      // scrolls on a projecting panel, including at grazing angles.
-      f.box('joinery',wood,0,.687,.026,.599,.818,.074);
-      f.arch('boards',wood,0,.26,.065,.41,.74,.23,0,wood);
-      f.ring('joinery',ebony,0,.65,.068,.15,.05,16);
-      f.ring('joinery',0x764528,0,.654,.079,.109,.023,16);
-      f.pane('joinery',0x764528,0,.66,.081,.047,.258);
-      f.pane('joinery',0x764528,0,.697,.081,.152,.047);
-      f.box('joinery',wood,-s*.252,1.133,.014,.165,.127,.224);
-      for(const v of [-1,1]){
-        f.ring('joinery',wood,.17*v,.923,.068,.115,.063);
-        f.strip('joinery',ebony,[v*.24,.9],[v*.18,.38],.068,.052);
-      }
-    }
+    };
+    bank('west',26.9,9);
+    bank('middle',36.8,2);
+    if(north)bank('crossing',39.97,3);
+    bank('east',43.67,4,north?1.48:0);
+    bank('choir',48.07,3);
+    bank('sanctuary',51.37,3,north?1.48:0);
   }
 }
 
@@ -954,7 +934,6 @@ export function interior(batch,southWall,northWall){
   southShrine(batch);
   identify(batch,'interior.gallery.south');
   southGallery(batch);
-  identify(batch,'interior.nave.pews');
   benches(batch);
   crossingChairs(batch);
   fittings(batch);

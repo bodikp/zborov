@@ -19,6 +19,7 @@ export const civicFinishes={
   glazedScale:{id:'material.roof.tile.glazed-scale',en:'Glazed scale tiles',sk:'Glazovaná bobrovka',base:'beaver',repeat:4.8,rough:.59,bump:.85,size:512},
   bandStone:{id:'material.masonry.limestone.coursed',en:'Coursed pale limestone',sk:'Riadkové vápencové murivo',base:'sandstone',repeat:1.2,rough:1,bump:.64},
   carvedStone:{id:'material.masonry.limestone.carved',en:'Carved limestone',sk:'Vyrezávaný vápenec',base:'smooth',repeat:1.2,rough:.93,bump:.42},
+  varnishedWood:{id:'material.timber.joinery.varnished',en:'Varnished timber',sk:'Lakované drevo',base:'smooth',repeat:1.2,rough:.51,bump:.28,size:512},
   castBronze:{id:'material.metal.bronze.cast',en:'Cast bronze',sk:'Liaty bronz',base:'smooth',repeat:1.2,rough:.81,bump:.47,metal:.53},
   patinatedSheet:{id:'material.metal.sheet.patinated',en:'Oxidised sheet metal',sk:'Patinovaný plech',base:'seam',repeat:1.2,rough:.75,bump:.48},
   graniteSetts:{id:'material.paving.granite.setts',en:'Granite street setts',sk:'Žulová dlažba',base:'setts',repeat:1.2,rough:.94,bump:.8}
@@ -55,6 +56,20 @@ export function civicTile(key,n=256){
       light=(pit?.69:.97+.017*mark+.022*Math.sin(2*Math.PI*(3*u+v)))*grain;
       normal[i]=124+11*rand(x,y)+(pit?37:0);normal[i+1]=126+5*mark;normal[i+2]=pit?247:254;
       ormh[i]=pit?164:254;ormh[i+1]=225+26*rand(y,x);ormh[i+2]=pit?86:126+4*mark;
+    }else if(key==='varnishedWood'){
+      // Grain runs along u. A single member has no board seams. Dye, worn
+      // edges and the way each piece is cut belong to the joiner.
+      const a=2*Math.PI*u,b=2*Math.PI*v;
+      const cut=b+.054*Math.sin(a+2*Math.sin(b))+.015*Math.sin(2*a-3*b);
+      const wave=22*cut+1.7*Math.sin(5*cut+a)+.9*Math.sin(3*a+8*cut);
+      const late=Math.pow(.5+.5*Math.cos(wave),6);
+      const fibre=Math.sin(151*cut+2.3*Math.sin(3*a-7*b));
+      const pore=rand(x+27,y)>.94&&fibre<-.27;
+      light=.894+.052*Math.sin(4*cut)+.036*fibre-.107*late+(grain-.98)*.65-(pore?.18:0);
+      normal[i]=128+4*(rand(y,x)-.5);normal[i+1]=128+7*fibre+5*Math.sin(wave)-(pore?21:0);
+      normal[i+2]=pore?252:255;
+      ormh[i]=pore?182:255;ormh[i+1]=144+37*late+16*fibre+33*rand(x,y);
+      ormh[i+2]=129-4*late+3*fibre-(pore?17:0);
     }else if(key==='castBronze'){
       // Fine pits and broader uneven oxidation. The casting itself owns
       // raised bands and protected or burnished regions.
