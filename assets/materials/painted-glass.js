@@ -108,13 +108,23 @@ export function heraldicField(u,v){
       }
     }
   }else if(y<1.317){
-    const b=y-.567;
+    const b=y-.661;
     if(i===0){
       const outer=Math.hypot(x,b*1.18);
       if(outer<.337){
         tint=outer>.285?gold:blue;
-        if(Math.abs(b+.082)<.021||Math.hypot(x-.086,b-.023)<.104)tint=gold;
-        line(b+.082);line(Math.hypot(x-.086,b-.023)-.104);
+        // Animal in profile, with a raised foreleg and turned tail.
+        const bar=(u,v,p,q,r)=>{
+          const t=Math.max(0,Math.min(1,((x-u)*p+(b-v)*q)/(p*p+q*q)));
+          return Math.hypot(x-u-p*t,b-v-q*t)-r;
+        };
+        const silhouette=Math.min(Math.hypot(.38*x,b)-.042,
+          bar(.073,.021,.036,.052,.057),bar(.105,.084,.042,.008,.034),
+          bar(.052,-.028,.05,-.058,.024),bar(.096,-.081,.083,-.009,.017),
+          bar(-.075,-.016,-.057,-.059,.032),bar(-.131,-.066,-.015,-.033,.016),
+          bar(-.099,.001,-.063,.068,.013),bar(-.163,.065,.051,.071,.013));
+        if(silhouette<0||Math.abs(b+.126)<.014)tint=gold;
+        line(b+.126);line(silhouette);
       }
       line(outer-.337);
     }else{
@@ -128,8 +138,17 @@ export function heraldicField(u,v){
           const saw=xx+Math.abs(fract(5*b)-.5)*.751-.183;
           tint=saw>0?gold:ruby;
           line(saw*.52);
+        }else if(i===1){
+          // A pale left-facing profile in the blue field.
+          const outline=Math.min(Math.hypot(x-.011,(b-.035)*.85)-.128,
+            Math.abs(x+.103)+Math.abs(b-.012)-.066,Math.max(Math.abs(x-.046)-.064,Math.abs(b+.097)-.093));
+          if(outline<0){
+            tint=b>.055-.37*x&&x>-.11?ivory:0xb57564;
+            if(x<-.029&&Math.abs(b-.04)<.011)tint=ink;
+          }
+          line(outline);
         }else{
-          if(Math.abs(a)<.076)tint=i===1?ivory:gold;
+          if(Math.abs(a)<.076)tint=gold;
           line(Math.abs(a)-.076);
           line(b);line(xx);
         }

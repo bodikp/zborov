@@ -981,14 +981,20 @@ function westStair(batch,f){
   const key='exterior.tower.sigismund.west.stair',u=-1.29,edge=2.115,ashlar=0xb8ac9c;
   // Two barred openings and a pointed glazed head, set back behind
   // separate lintels. The upper group steps toward the turret.
-  for(const [x,y,w,h] of [[.694,3.514,1.216,1.752],[.343,6.847,1.016,1.091]]){
+  for(const [x,y,w,h] of [[.589,3.523,1.59,1.881],[.39,6.794,1.238,1.167]]){
     f.box('glass',0x141c22,x,y,.206,w,h,.049);
     for(const s of [-1,1]){
       f.box('bandStone',0xb2a495,x+s*(w+.179)/2,y,.249,.179,h,.481);
       f.box('bandStone',base,x,y+s*(h+.218)/2,.264,w+.368,.218,.52);
     }
-    for(let i=-2;i<=2;i++)f.box('metal',dark,x+i*w*.18,y,.334,.038,h,.052);
-    for(const s of [-1,1])f.box('metal',bronze,x,y+s*h*.214,.361,w,.031,.053);
+    // Dark cross ties behind a more widely spaced outer grille.
+    // The landing and its pointed hood have independent surrounds.
+    for(let i=-1;i<=1;i++){
+      f.box('metal',0x403833,x+i*w*.256,y,.361,.045,h,.058);
+      f.box('metal',bronze,x,y+i*h*.259,.332,w,.038,.059);
+    }
+    f.box('bandStone',pale,x,y+h*.5+.178,.383,w+.443,.104,.452);
+    f.box('bandStone',base,x,y-h*.5-.043,.424,w+.276,.081,.3);
   }
   f.arch('bandStone',base,.108,7.572,.411,1.473,1.206,.996,.131,pale);
   f.arch('glass',glass,.108,7.637,.435,1.206,.953,.887,.082,base);

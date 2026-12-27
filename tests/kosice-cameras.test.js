@@ -277,6 +277,13 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
     probe.updateMatrixWorld();
     ray.setFromCamera({x:2*252/580-1,y:1-2*133*wallView.aspect/580},probe);
     assert(ray.intersectObject(church)[0].object.name.endsWith(' · heraldicLight'));
+    // Dark holes in overlapping painted hems and adjacent frieze
+    // panels in the 640 px Cycles study. Keep the pigment layers apart.
+    for(const [x,y] of [[491,514],[498,575],[463,574],[232,281],[402,280]]){
+      ray.setFromCamera({x:2*(x+.5)/640-1,y:1-2*(y+.5)*wallView.aspect/640},probe);
+      const [front,behind]=ray.intersectObject(church);
+      assert(behind.distance-front.distance>.002,'duplicate mural face at '+x+','+y);
+    }
     // The paired figures and middle trumeau should align at chest height
     // in the close study. A single lintel joins both shallow arches.
     const north=(id,width,marks)=>{
@@ -328,6 +335,15 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
     const [opening]=new Raycaster(eye,barred).intersectObject(group,true);
     assert.equal(partAt(opening),cathedralId+'.exterior.tower.sigismund.west');
     assert(opening.object.name.endsWith(' · glass'));
+    // See glazing at both shoulders of the upper grille and between
+    // the bars below it. Bars have to stand proud of the panes.
+    for(const [y,z,finish] of [[6.64,-21.81,'glass'],[6.64,-20.81,'glass'],[6.63,-21.41,'metal'],
+      [3.12,-21.106,'glass'],[3.24,-21.211,'metal']]){
+      const [hit]=new Raycaster(new Vector3(10,y,z),new Vector3(1,0,0)).intersectObject(church);
+      assert.equal(partAt(hit),cathedralId+'.exterior.tower.sigismund.west');
+      assert(hit.object.name.endsWith(' · '+finish));
+      assert(finish==='glass'?hit.point.x>15.62:hit.point.x<15.54);
+    }
     // From the northwest the same west door, slit and near half of
     // the tall light should disappear. Keep the far half and the thin
     // side strip of the stair visible in both obliques.
@@ -379,13 +395,19 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
     // basket and clear headroom above each step. Probe across the run
     // as well as down it. This checks the inferred stair, not its date.
     const pulpit=cathedralId+'.interior.nave.pulpit';
-    for(let i=0;i<15;i++){
-      const s=i===14?3.725:3.556*(i+.5)/14,a=Math.min(Math.PI/2,s/1.276);
+    const steps=[
+      [45.144,-13.839,0.056],[45.269,-14.013,0.169],[45.394,-14.181,0.281],
+      [45.522,-14.342,0.394],[45.651,-14.498,0.506],[45.784,-14.649,0.618],
+      [45.921,-14.794,0.731],[46.036,-14.917,0.905],[46.108,-15.035,1.141],
+      [46.15,-15.166,1.377],[46.161,-15.304,1.613],[46.135,-15.456,1.816],
+      [46.073,-15.702,1.816],[46.012,-15.949,1.816],[45.94,-16.236,1.816]
+    ];
+    for(const [i,[u,v,a]] of steps.entries()){
       const y=2.82-2.634*i/14;
-      for(const r of [.986,.786,.586]){
-        const x=45.082+r*Math.sin(a),z=-14.536+r*Math.cos(a)-Math.max(0,s-1.276*Math.PI/2);
+      for(const d of [-.2,0,.2]){
+        const x=u+d*Math.sin(a),z=v+d*Math.cos(a);
         const [hit]=new Raycaster(new Vector3(x,y+1.9,z),new Vector3(0,-1,0)).intersectObject(church);
-        assert.equal(partAt(hit),pulpit+'.stair.treads','tread '+i+' at radius '+r);
+        assert.equal(partAt(hit),pulpit+'.stair.treads','tread '+i+' at offset '+d);
         assert(Math.abs(hit.point.y-y)<.002);
       }
     }

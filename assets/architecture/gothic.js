@@ -290,6 +290,21 @@ export function fourLightHead(f,x,y,z,w,h,pane,colour,rise=h*.542,order){
     }
     if(order){
       medallionPanel(f,order[i],u,y,z+.008,pitch,spring-y);
+      // Above the straight lights, keep clear glass inside each
+      // small pointed arch. Use the blank upper margin of its panel.
+      for(const sign of [-1,1]){
+        const pt=t=>[u+sign*pitch*(Math.cos(t*pi/3)-.5),b+.573*Math.sin(t*pi/3),z+.01];
+        const base=t=>[pt(t)[0],spring-.002,z+.01];
+        const uv=(p,v)=>[order[i]*.6+.3+(p[0]-u)*.56/pitch,v];
+        for(let j=0;j<10;j++){
+          const t=j/10,r=(j+1)/10;
+          const a=pt(t),c=pt(r);
+          if(c[1]<spring)continue;
+          a[1]=Math.max(a[1],spring);
+          f.quad('heraldicLight',0xffffff,base(t),base(r),c,a,1,
+            [uv(a,1.89),uv(c,1.89),uv(c,2.33),uv(a,2.33)]);
+        }
+      }
       for(const t of [.329,.683])f.pane('metal',0x363335,u,y+t*(spring-y),z+.023,pitch,.031);
     }else for(let j=1;j*.305<spring-y;j++)f.pane('metal',0x514a42,u,y+j*.305,z+.019,pitch-.065,.017);
     for(const sign of [-1,1]){

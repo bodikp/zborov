@@ -197,19 +197,22 @@ function basket(batch,x,z,j){
     }
     f.box('carvedStone',chalk,0,3.016,1.194,.653,.045,.207);
   }
-  // One corner tabernacle per octagonal arris.
-  identify(batch,key+'.niches');
-  const g=face(batch,x,z,a+pi/8);
-  g.box('carvedStone',0xc8bfaf,0,3.524,1.138,.124,1.371,.164);
-  const [X,,Z]=g.point(0,0,1.207);
-  turn(batch,X,Z,[[2.77,.069],[2.88,.096,ash],[3.081,.08,chalk],[3.194,.151,0xd1c6b8],
-    [3.234,.142,chalk],[3.271,.127,ash]],8);
-  const corner=elevation(batch,(u,h,d)=>g.point(.75*u,h,1.202+d));
-  reliefFigure(corner,0,3.27,.531,-tilt,sign,0xcac0b3,0xcfc2b0,'carvedStone');
-  openPinnacle(g,0,3.792,1.228,.115,.489,1,0xd5cbbc,chalk,'carvedStone');
-  for(const s of [-1,1]){
-    const over=t=>[s*.119*Math.cos(t*pi/2),3.756+.121*Math.sin(t*pi/2)];
-    moulding(g,'carvedStone',chalk,over,1.327,.026,7);
+  // Leave the inner corner of the entry free of carving. A projecting
+  // niche here would occupy the first two steps.
+  if(j!==5){
+    identify(batch,key+'.niches');
+    const g=face(batch,x,z,a+pi/8);
+    g.box('carvedStone',0xc8bfaf,0,3.524,1.138,.124,1.371,.164);
+    const [X,,Z]=g.point(0,0,1.207);
+    turn(batch,X,Z,[[2.77,.069],[2.88,.096,ash],[3.081,.08,chalk],[3.194,.151,0xd1c6b8],
+      [3.234,.142,chalk],[3.271,.127,ash]],8);
+    const corner=elevation(batch,(u,h,d)=>g.point(.75*u,h,1.202+d));
+    reliefFigure(corner,0,3.27,.531,-tilt,sign,0xcac0b3,0xcfc2b0,'carvedStone');
+    openPinnacle(g,0,3.792,1.228,.115,.489,1,0xd5cbbc,chalk,'carvedStone');
+    for(const s of [-1,1]){
+      const over=t=>[s*.119*Math.cos(t*pi/2),3.756+.121*Math.sin(t*pi/2)];
+      moulding(g,'carvedStone',chalk,over,1.327,.026,7);
+    }
   }
   identify(batch,key+'.frieze');
   f.box(stone,0x9c8e7d,0,2.563,1.043,.889,.317,.116);
@@ -355,11 +358,19 @@ export function pulpit(batch,figure){
 // (KE-WM-11119335) shows the rail sweeping away past it. The continuation,
 // lower landing, tread count and inside radius are inferred.
 function pulpitStair(batch,x,z,figure){
-  const key='interior.nave.pulpit.stair',pitch=.889,run=4*pitch,radius=1.276;
-  const angle=s=>Math.min(pi/2,s/radius);
+  // The two upper panels read close to a straight run in both
+  // fitted views. Turn the lower flight away behind the tall newel.
+  const key='interior.nave.pulpit.stair',pitch=.889,run=4*pitch;
+  const bend=2*pitch,heading=.787,radius=1.076,end=1.816;
+  const angle=s=>Math.min(end,heading+Math.max(0,s-bend)/radius);
   const at=(s,y,d)=>{
-    const a=angle(s),reach=radius+d,tail=Math.max(0,s-radius*pi/2);
-    return [x+1.082+reach*Math.sin(a),y,z+.44+reach*Math.cos(a)-radius-tail];
+    const a=angle(s),front=Math.min(bend,s),tail=Math.max(0,s-bend-radius*(end-heading));
+    // Fan the top treads from the open side of the basket. At the
+    // newel the risers are perpendicular to the line of the string.
+    const fan=a*Math.min(1,s/bend);
+    const u=front*Math.cos(heading)+radius*(Math.sin(a)-Math.sin(heading))+tail*Math.cos(end);
+    const v=front*Math.sin(heading)+radius*(Math.cos(heading)-Math.cos(a))+tail*Math.sin(end);
+    return [x+1.082+u+d*Math.sin(fan),y,z+.44-v+d*Math.cos(fan)];
   };
   const floor=s=>2.82-2.634*s/run,stairs=elevation(batch,at);
   identify(batch,key);
@@ -401,8 +412,13 @@ function pulpitStair(batch,x,z,figure){
     for(const sign of [-1,1]){
       const p=t=>[mid+sign*(.113+.332*t),floor(mid)+.707-sign*(.39-.117*Math.sin(t*pi*.791))];
       moulding(stairs,'carvedStone',chalk,p,.021,.042);
-      const q=t=>[mid+sign*(.026+.419*t),floor(mid)+.707-sign*(.626-.254*Math.sin(t*pi*.797))];
+      const q=t=>[mid+sign*(.026+.419*t),floor(mid)+.707-sign*(.673-.281*Math.sin(t*pi*.797))];
       moulding(stairs,'carvedStone',chalk,q,.048,.031);
+      // Turn the terminal into the string or handrail at full depth.
+      const [u,h]=q(0);
+      const target=floor(u)+(sign>0?.015:1.412);
+      stairs.box('carvedStone',chalk,u,(target+h)/2,.041,.085,Math.abs(target-h)+.076,.133);
+      floralBoss(stairs,'carvedStone',chalk,u,h,.106,.065,5);
     }
     for(let j=0;j<4;j++){
       const s=a+pitch*(j+.5)/4;
@@ -419,7 +435,17 @@ function pulpitStair(batch,x,z,figure){
     for(const h of [-.341,.196,1.38])g.box(stone,chalk,0,y+h,0,.264,.119,.427);
     turn(batch,a,b,[[y-.369,.228],[y-.129,.153,chalk],[y+.04,.122,ash],[y+.531,.094,chalk]]);
     figure(batch,g,0,y+.268,.197,.844,0xcfbfa6);
-    openPinnacle(g,0,y+1.055,.19,.144,1.304,2,ash,chalk,'carvedStone');
+    const h=s===run?1.303:1.96;
+    openPinnacle(g,0,y+1.055,.19,.161,h,3,ash,chalk,'carvedStone');
+    if(s===run)continue;
+    const [u,,v]=g.point(0,0,.188);
+    turn(batch,u,v,[[y+1.114,.116],[y+1.694,.103,chalk],[y+1.788,.119,ash],
+      [y+1.874,.108,chalk],[y+2.521,.065,ash],[y+2.942,.026,chalk]],6);
+    for(let j=0;j<6;j++){
+      const t=j/6;
+      floralBoss(g,'carvedStone',chalk,0,y+2.264+t*.753,.283-.075*t,.054,5);
+    }
+    floralBoss(g,'carvedStone',chalk,0,y+3.025,.201,.088,5);
   }
   identify(batch,key+'.arcade');
   // Small cusped arches under the visible flight, partly hidden behind

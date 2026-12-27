@@ -192,7 +192,7 @@ function paintings(batch,f){
       person(u,7.738-.329*j,1.841+.231*Math.cos(j*3+s),robes[(j+(s<0?2:0))%7],j+s+3,.069+.005*(j%2));
     }
     for(let j=0;j<3;j++)person(s*(2.287+j*.563),5.523,1.571+.072*j,
-      j===1&&s<0?0x365887:robes[(j+4)%7],j+5,.082);
+      j===1&&s<0?0x365887:robes[(j+4)%7],j+5,.082+.006*j);
   }
   // Horse and rider facing east, a red standard streaming west above.
   for(const s of [-1,1])for(let j=0;j<2;j++){
@@ -240,7 +240,10 @@ function paintings(batch,f){
   identify(batch,id+'.frieze');
   for(const j of [-1,0,1]){
     const x=2.813*j,w=j?2.098:3.396;
-    f.box(stone,ash,x,12.021,.036,w+.143,2.088,.071);
+    // Return a 31 mm lip at each edge. Adjoining panels have a
+    // 66 mm joint and must not share a front face.
+    f.box(stone,chalk,x,12.021,.036,w+.062,2.088,.071);
+    for(const side of [-1,1])f.box(stone,chalk,x+side*(w/2+.009),12.021,.086,.042,2.003,.027);
     rect(x,12.021,.079,w,1.929,0x533128);
     rect(x,12.134,.081,w-.132,1.467,0xae7641);
     const count=j?5:7;

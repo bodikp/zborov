@@ -97,7 +97,8 @@ export function civicTile(key,n=256){
     }else if(key==='paintedLight'||key==='heraldicLight'){
       const field=key==='paintedLight'?glassField(u,v):heraldicField(u,v),lead=field.edge<.009;
       base=lead?0x211d25:field.tint;
-      light*=.96+.096*Math.sin(2*Math.PI*(7*u+26*v)+1.15*Math.sin(22*u))+.029*rand(x,y);
+      const ripple=key==='heraldicLight'?.027:.096;
+      light*=.96+ripple*Math.sin(2*Math.PI*(7*u+26*v)+1.15*Math.sin(22*u))+.029*rand(x,y);
       normal[i]=120+16*rand(x,y);normal[i+1]=lead?101:118+20*rand(y,x);normal[i+2]=lead?247:254;
       ormh[i]=lead?185:255;ormh[i+1]=lead?226:101+42*rand(x,y);ormh[i+2]=lead?176:129;
     }else if(key==='leadedLight'){
