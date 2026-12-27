@@ -102,24 +102,62 @@ export function buildMikulas(batch){
     }
   }
   b.part(name+'.chancel');
-  for(let i=-1;i<=1;i++){
-    const end=i?19:24, z=i*9;
-    const corners=[[13,z+4.5],[end-2,z+4.5],[end,z+2.2],[end,z-2.2],[end-2,z-4.5],[13,z-4.5]];
-    for(let j=0;j<5;j++){
-      const a=corners[j],q=corners[j+1];
-      if(j===0&&i!==1||j===4&&i!==-1)continue;
-      const {f:d,w}=face(b,a,q,h,chalk,stone);
-      if(w>3.8)light(d,w/2,3.68,Math.min(2.78,w*.55),12,0,stone,true);
-      d.box('bandStone',stone,.12,7.95,.33,.75,15.9,1.12);
+  // Walk one continuous eave, clockwise from the south side. Separate
+  // eastern hips spring from the same valley, above a closed wall return.
+  const polygon=[[13,13.5],[20.14,13.5],[23.18,9.35],[23.18,4.84],[25.55,2.42],
+    [25.55,-1.85],[22.81,-6.51],[17.82,-9.59],[15.78,-12.81],[13,-13.5]];
+  const south=[17.81,24.04,8.78],north=[13.6,24.52,-8.33],central=[18.83,25.82,-1.05];
+  const valley=[13,25.25,4.59],back=[13,25.25,-5.51];
+  const eave=i=>[polygon[i][0],h,polygon[i][1]];
+  for(let i=0;i<polygon.length-1;i++){
+    const a=polygon[i],q=polygon[i+1],{f:d,w}=face(b,a,q,h,chalk,stone);
+    if(w>3.7)light(d,w/2,3.08,Math.min(2.84,w*.56),11.64,0,0x986c4c,true);
+    if(i>0){
+      d.box('dressedCourse',stone,.08,7.78,.51,.98,15.56,1.38);
+      for(let j=0;j<5;j++)d.box('bandStone',0xa58667,.08,1.21+j*3.45,.49,1.06,.17,1.51);
+      d.quad('patinatedSheet',0x688577,[-.47,15.55,1.34],[.63,15.55,1.34],[.63,16.65,0],[-.47,16.65,0]);
+      d.box('metal',0x706553,.72,7.5,.16,.097,15,.095);
     }
-    const d=elevation(b,wall(0,z));
-    hip(d,'clay',clay,(13+end)/2,0,end-12.2,9.38,h,5.1,end-15.6);
+    const peak=i<3?south:i<7?central:north;
+    f.quad('clay',clay,eave(i),eave(i+1),peak,peak);
+    d.box('metal',0x615347,w/2,h-.04,.24,w,.152,.126);
   }
+  const ridge=[11.88,29.02,0];
+  for(const [a,b,c] of [[eave(3),central,valley],[valley,south,eave(3)],[eave(0),south,valley],
+    [eave(7),north,back],[back,central,eave(7)],[eave(9),back,north],[ridge,valley,central],
+    [ridge,central,back],[ridge,eave(0),valley],[ridge,back,eave(9)]]){
+    f.quad('clay',clay,a,b,c,c);
+  }
+  // Dark ridge turret, distinct from Trojica's open lantern.
+  turn(b,13.21,-1.1,[[23.9,1.22],[29.4,1.22,0x514539,'boards'],[29.64,1.38,iron,'metal'],
+    [30.91,1.03,0x423b37,'boards'],[31,1.29,iron,'metal'],[32.36,.66,copper,'patinatedSheet'],
+    [34.14,.059,iron,'metal'],[34.42,.15,gold],[35.12,.021,iron,'metal']]);
+  for(let i=0;i<8;i++){
+    const g=elevation(b,wall(13.21,-1.1,i*pi/4));
+    for(let j=0;j<4;j++)g.box('metal',0x302d28,0,29.77+j*.26,1.1,.78,.109,.14);
+  }
+  // Narrow stair and north-side annex at the passage.
+  turn(b,-6.42,13.24,[[0,1.66],[16.87,1.66,0xf1e7d5,'render'],[17.12,1.73,stone],
+    [18.94,.03,clay,'clay']],12);
+  for(const y of [3.33,6.91,10.16,13.51])f.pane('glass',iron,-6.42,y,14.861,.244,.72);
+  f.box('render',chalk,8.56,3.53,-14.3,7.46,7.06,1.83);
+  hip(f,'clay',clay,8.56,-14.44,7.91,2.35,7.06,1.31,6);
+  const porch=elevation(b,wall(-6.27,-15.7,pi));
+  for(const x of [-1.7,1.7]){
+    porch.box('bandStone',stone,x,2.42,-1.18,.47,4.84,.46);
+    porch.box('bandStone',stone,x,.38,-1.18,.68,.76,.61);
+    porch.box('bandStone',stone,x,4.52,-1.18,.68,.38,.61);
+  }
+  porch.box('render',chalk,0,4.95,-1.68,4.13,.61,1.38);
+  hip(porch,'clay',clay,0,-1.39,4.46,2.9,5.27,1.16,2.1);
+  door(porch,0,2.12,3.79,stone,-2.17);
   b.part(name+'.porch');
-  f.box('render',chalk,-6.6,4.45,16,7.2,8.9,5);
-  hip(f,'clay',clay,-6.6,16,7.67,5.6,8.92,3.1,4.9);
-  for(const x of [-8.03,-5.17])door(f,x,2,4.4,stone,18.52);
-  f.ring('bandStone',stone,-6.6,6.47,18.54,1.03,.18,24);
+  f.box('render',chalk,-4.31,4.45,16.45,7.3,8.9,5.9);
+  hip(f,'clay',clay,-4.31,16.45,7.87,6.33,8.92,3.1,4.9);
+  for(const x of [-5.74,-2.88])door(f,x,2,4.4,stone,19.42);
+  f.arch('glass',iron,-4.31,5.46,19.46,1.84,1.94,.93,.1,stone,false);
+  f.ring('bandStone',stone,-4.31,6.47,19.55,1.03,.18,24);
+  for(let i=0;i<8;i++)f.ring('bandStone',stone,-4.31+.59*Math.sin(i*pi/4),6.47+.59*Math.cos(i*pi/4),19.54,.25,.088);
   b.part(name+'.tower');
   const x=-20.66,r=5;
   f.box('render',chalk,x,22.5,0,10,45,10);
@@ -136,10 +174,14 @@ export function buildMikulas(batch){
       d.box('metal',iron,i*1.14,42.26,r+.35,.31,.67,.59);
     }
     for(const s of [-1,1])d.box('metal',iron,0,44.13+s*1.08,r+.2,10.6,.19,.34);
-    d.quad('patinatedSheet',copper,[-5.45,45.65,5.4],[5.45,45.65,5.4],[2.11,48.5,4.45],[-2.11,48.5,4.45]);
+    d.quad('patinatedSheet',copper,[-5.45,45.65,5.45],[5.45,45.65,5.45],[2.01,47,4.34],[-2.01,47,4.34]);
+    for(const sign of [-1,1]){
+      const corner=[sign*5.45,45.65,5.45];
+      d.quad('patinatedSheet',copper,corner,[sign*2.01,47,4.34],[sign*4.34,47,2.01],[sign*4.34,47,2.01]);
+    }
   }
   b.part(name+'.spire');
-  steeple(b,x,0,45.52,5.14,23.95);
+  steeple(b,x,0,46.24,5.14,23.66);
   for(const u of [-4.31,4.31])for(const v of [-4.31,4.31]){
     turn(b,x+u,v,[[42,.73],[43.11,1.1,iron],[45.6,1.1,0x564635],[46,1.23,iron]],8);
     steeple(b,x+u,v,46,1.22,7.78);
