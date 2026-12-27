@@ -375,6 +375,24 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
       assert.equal(partAt(hit),soffit+suffix);
       assert(Math.abs(hit.point.y-y)<.012,suffix);
     }
+    // A turn around the shaft has to leave an open entry through the
+    // basket and clear headroom above each step. Probe across the run
+    // as well as down it. This checks the inferred stair, not its date.
+    const pulpit=cathedralId+'.interior.nave.pulpit';
+    for(let i=0;i<15;i++){
+      const s=i===14?3.725:3.556*(i+.5)/14,a=Math.min(Math.PI/2,s/1.276);
+      const y=2.82-2.634*i/14;
+      for(const r of [.986,.786,.586]){
+        const x=45.082+r*Math.sin(a),z=-14.536+r*Math.cos(a)-Math.max(0,s-1.276*Math.PI/2);
+        const [hit]=new Raycaster(new Vector3(x,y+1.9,z),new Vector3(0,-1,0)).intersectObject(church);
+        assert.equal(partAt(hit),pulpit+'.stair.treads','tread '+i+' at radius '+r);
+        assert(Math.abs(hit.point.y-y)<.002);
+      }
+    }
+    for(const y of [2.97,3.28,3.75,4.25]){
+      const ray=new Raycaster(new Vector3(44.56,y,-13.7),new Vector3(1,0,0),0,.74);
+      assert.equal(ray.intersectObject(church).length,0,'blocked landing at '+y);
+    }
     // At the turn of the south aisle the square vault previously broke
     // through the exterior. Check several points just below the cornice.
     const south=views.find(v=>v.id==='KE-WM-192132'),lens=new PerspectiveCamera();
