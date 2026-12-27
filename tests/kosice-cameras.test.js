@@ -194,6 +194,7 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
       [550,397,'transept.north.clerestory.east'],[587,624,'transept.north.clerestory.west'],
       [337,514,'crossing.chandelier.finial']
     ]);
+    sightlines('FM-335227',568,[[49,450,'gallery.south.canopy'],[55,450,'gallery.south.canopy']]);
     sightlines('FM-335234',640,[[595,386,'aisle.north']]);
     sightlines('WM-41185465',240,[[22,282,'gallery.south.entrance'],[19,41,'transept.south']]);
     // The upper stair opening once exposed dressed exterior stone

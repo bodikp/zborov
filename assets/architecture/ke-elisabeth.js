@@ -905,7 +905,7 @@ function front(batch,f,w,kind){
           f.box('bandStone',j%3?0x756f6b:0x908072,u,lo+.214+j*.433,d,.319,.427,.05);
         }
       }
-      buttress(batch,f,4.966*side,h+.58,1.307);
+      buttress(batch,f,4.966*side,h+.58,.934);
       for(const t of [-1,1]){
         const a=x+t*.31;
         f.box('bandStone',trim,a,6.914,1.742,.065,4.688,.082);
@@ -1227,27 +1227,28 @@ function eastReturn(f,u){
 // Thin crockets rise between the two northern lights above the street.
 function northAislePier(batch,f,x){
   identify(batch,'exterior.aisles.north.paired.pier');
-  for(const [lo,hi,d,w,c] of [[.093,4.03,1.67,1.027,base],[4.03,6.353,1.531,.866,pale],[6.353,10.34,1.354,.755,trim]]){
+  for(const [lo,hi,d,w,c] of [[.093,4.03,1.463,.946,base],[4.03,6.353,1.195,.726,pale],[6.353,10.34,1.037,.604,trim]]){
     f.box('bandStone',c,x,(lo+hi)/2,d/2,w,hi-lo,d);
     f.box('bandStone',pale,x,hi,d/2,w+.121,.118,d+.158);
     f.box('bandStone',base,x,hi+.106,d/2,w+.075,.063,d+.132);
   }
   for(const s of [-1,1]){
-    f.box('carvedStone',pale,x+s*.276,8.463,1.372,.072,3.922,.135);
-    moulding(f,'carvedStone',pale,q=>[x+s*.284*(2*Math.cos(q*pi/3)-1),9.417+1.012*Math.sin(q*pi/3)],1.413,.048,12);
+    f.box('carvedStone',pale,x+s*.222,8.463,1.062,.072,3.922,.135);
+    moulding(f,'carvedStone',pale,q=>[x+s*.237*(2*Math.cos(q*pi/3)-1),9.417+1.012*Math.sin(q*pi/3)],1.093,.048,12);
     for(let j=0;j<9;j++){
-      const a=x+s*(.431-.049*j),y=9.925+.258*j;
-      f.strip('carvedStone',pale,[a,y],[a+s*.121,y+.142],1.366,.052);
-      f.ring('carvedStone',base,a+s*.114,y+.16,1.39,.071,.058,9);
+      const a=x+s*(.356-.041*j),y=9.925+.258*j;
+      f.strip('carvedStone',pale,[a,y],[a+s*.121,y+.142],1.06,.052);
+      f.ring('carvedStone',base,a+s*.114,y+.16,1.094,.071,.058,9);
     }
   }
-  const [u,,v]=f.point(x,0,1.143);
+  const [u,,v]=f.point(x,0,.86);
   turn(batch,u,v,[[10.39,.31],[10.634,.269,pale],[11.654,.233,trim],
     [11.721,.311,base],[11.899,.217,pale],[13.37,.141,trim]],8);
   finial(batch,u,v,13.368,.896);
+  identify(batch,'exterior.aisles.north.paired');
 }
 
-function bay(batch,f,w,upper,blind=false,paired=false){
+function bay(batch,f,w,upper,blind=false,paired=false,decoratedPier=false){
   const y=upper?12.02:.04,h=upper?11.38:11.97;
   f.box(stone,pale,0,y+h/2,-.27,w+.02,h,.54);
   f.box(stone,base,0,y+.53,.025,w,1.06,.19);
@@ -1266,7 +1267,8 @@ function bay(batch,f,w,upper,blind=false,paired=false){
   }
   else lancet(f,0,y+(upper?1.87:2.14),.08,Math.min(3.2,w*.57),upper?7.8:8.06,3);
   const top=upper?23.6:12.53;
-  buttress(batch,f,w*.5,top,upper?.65:1.26,upper?12.02:.08);
+  if(decoratedPier)northAislePier(batch,f,w*.5);
+  else buttress(batch,f,w*.5,top,upper?.65:1.26,upper?12.02:.08);
   rail(f,w,upper?23.848:12.536,.108,Math.max(3,Math.round(w/1.13)),upper?.858:1.026);
   for(let i=0;i<6;i++){
     const u=w*((i+.5)/6-.5);
@@ -1398,11 +1400,7 @@ function aisle(batch,points){
     const paired=points===aisles[2]||points===aisles[3]&&j===points.length-1;
     identify(batch,blind?'exterior.aisles.north.blocked':paired?'exterior.aisles.north.paired':'exterior.aisles');
     const outer=face(batch,...mid,angle);
-    bay(batch,outer,w,false,blind,paired);
-    if(points===aisles[2]&&j===1){
-      northAislePier(batch,outer,w*.5);
-      identify(batch,'exterior.aisles.north.paired');
-    }
+    bay(batch,outer,w,false,blind,paired,points===aisles[2]&&j===1);
     // Interior lights are the inward faces of the same bays.
     if(!blind)lancet(face(batch,...mid,angle+pi),0,2.2,.57,w*(paired?.371:.52),8.06,2,0x93613b);
     const roof=p=>[p[0],12.15,p[1]];

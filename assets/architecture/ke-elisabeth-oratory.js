@@ -235,9 +235,9 @@ export function oratory(batch,figure){
   id(batch,'west-return');
   // Turn the lining behind the narrow stair. The view past the top
   // step used to see the outer wall at z = 5.78 through a gap here.
-  right.box('skim',cream,0,7.77,.339,4.482,15.519,.423);
-  right.box(stone,ash,0,15.458,.567,4.492,.097,.227);
-  right.box(stone,chalk,0,15.541,.574,4.49,.085,.251);
+  // Meet the upper lining flush. Terminate the respond at the landing,
+  // below the expanse of plaster visible from the crossing.
+  right.box('skim',cream,0,7.75,.3485,4.482,15.506,.423);
   right.box(stone,cream,-2.154,11.77,.579,.168,7.298,.159);
   right.arch('skim',0x847b73,0,.087,.556,2.746,10.341,2.218,.186,chalk);
   right.arch('skim',0x50443c,0,.087,.611,2.217,9.923,2.313,.149,cream);
@@ -249,7 +249,8 @@ export function oratory(batch,figure){
     }
     const [x,,z]=right.point(sign*2.103,0,.623);
     turn(batch,x,z,[[0,.228],[.673,.293,ash],[.806,.217,chalk],[11.461,.215,cream],
-      [11.651,.242,chalk],[20.757,.21,cream]]);
+      [11.651,.242,chalk],[15.217,.21,cream],[15.321,.245,ash],
+      [15.39,.273,chalk],[15.452,.242,cream],[15.49,.003,chalk]]);
   }
   // The wall shaft beside the stair supports the octagonal brackets.
   for(const lo of [6.177,9.272]){

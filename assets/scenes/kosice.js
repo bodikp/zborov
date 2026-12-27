@@ -2,6 +2,7 @@
 import * as T from 'three';
 import {construction} from '../architecture/batch.js';
 import {sample} from '../architecture/resolve.js';
+import {archedShops} from '../architecture/arched-shops.js';
 import {buildFront,resolveFront} from '../architecture/townhouse.js';
 import {elevation,turn,wall,hip} from '../architecture/stonework.js';
 import {buildElisabeth,elisabeth} from '../architecture/ke-elisabeth.js';
@@ -64,12 +65,38 @@ function landscape(b){
       f.box('joinery',s>0?0x7f3024:0x464637,u,3.48,.48,2.72,.43,.32);
     }
   }
-  // Continuous borders along the two building lines, preserving the crossings.
-  for(const a of houses.filter(h=>!h.id.startsWith('ke-M'))){
-    const [[x,z],[X,Z]]=a.line,w=Math.hypot(X-x,Z-z);
-    const f=elevation(b,wall(x,z,Math.atan2(Z-z,X-x)));
-    f.box('paving',0xd3c6b1,w/2,.009,2.28,w,.026,4.58);
-    for(const v of [4.52,5.24])f.box('bandStone',0x766e65,w/2,.03,v,w,.019,.22);
+  // Join adjacent parcels on the same mitre line. Independent square
+  // ends used to overlap or leave dark triangles where a frontage turns.
+  const streets=houses.filter(h=>!h.id.startsWith('ke-M'));
+  const normals=new Map();
+  for(const {line} of streets){
+    const [[x,z],[X,Z]]=line,w=Math.hypot(X-x,Z-z);
+    for(const pt of line){
+      const key=pt.join(','),nx=(z-Z)/w,nz=(X-x)/w,prev=normals.get(key);
+      if(!prev)normals.set(key,{x:nx,z:nz});
+      else{
+        const k=1+nx*prev.x+nz*prev.z;
+        normals.set(key,{x:(nx+prev.x)/k,z:(nz+prev.z)/k,joined:true});
+      }
+    }
+  }
+  for(const {line} of streets){
+    const ends=line.map(p=>normals.get(p.join(',')));
+    const edge=(i,t,y)=>[line[i][0]+t*ends[i].x,y,line[i][1]+t*ends[i].z];
+    for(const [mat,tint,inside,outside,low,high] of [
+      ['paving',0xd3c6b1,-.01,4.57,-.004,.022],
+      ['bandStone',0x766e65,4.41,4.63,.02,.0395],
+      ['bandStone',0x766e65,5.13,5.35,-.002,.0395]
+    ]){
+      const cross=(i,j)=>[edge(i,inside,j),edge(i,outside,j)];
+      const [a,c]=cross(0,high),[d,e]=cross(1,high);
+      const [A,C]=cross(0,low),[D,E]=cross(1,low);
+      b.quad(mat,tint,a,c,e,d);
+      b.quad(mat,tint,a,d,D,A);
+      b.quad(mat,tint,c,C,E,e);
+      if(!ends[0].joined)b.quad(mat,tint,a,A,C,c);
+      if(!ends[1].joined)b.quad(mat,tint,d,e,E,D);
+    }
   }
   for(const [id,path] of Object.entries(lawns)){
     const points=path.map(([x,z])=>new T.Vector2(x,z));
@@ -187,6 +214,7 @@ function westernApproach(b){
 // Address-specific masonry on the shared frontage, measured along its chord.
 function streetFront(b,house){
   const a=buildFront(b,house),{width:w,ground:y,eave:h,trim}=a;
+  if(a.archedShops)archedShops(b,a);
   if(a.id==='ke-30'||a.id==='ke-32')streetEnd(b,a);
   const f=elevation(b,wall(a.x,a.z,a.angle)),u=w/2;
   if(a.id==='ke-28'){
@@ -235,17 +263,6 @@ function streetFront(b,house){
       f.box('bandStone',trim,u+t*1.807,v-.233,.437,.233,.411,.864);
     }
   }
-  if(a.id==='ke-36')for(const t of [-1,1]){
-    const x=u+t*w/4;
-    f.box('render',a.paint,x,2.038,.382,w*.483,4.076,.094);
-    f.arch('glass',0x312c2a,x,.09,.526,2.896,3.706,1.42,.135,0x76321d,false);
-    for(const side of [-1,1])f.box('joinery',0x652822,x+side*.669,1.28,.569,.094,2.54,.092);
-    f.box('joinery',0x823522,x,2.29,.575,2.994,.139,.146);
-    for(let i=-3;i<=3;i++){
-      const angle=i*Math.PI/8;
-      f.strip('joinery',0xa26e4c,[x,2.29],[x+1.411*Math.sin(angle),2.29+1.381*Math.cos(angle)],.562,.047);
-    }
-  }
 }
 
 export function compose({materials=true}={}){
@@ -260,7 +277,12 @@ export function compose({materials=true}={}){
     return g;
   }
   layer('Square',landscape);
-  layer('Hlavná',b=>houses.forEach(h=>streetFront(b,h)));
+  layer('Hlavná',b=>{
+    for(const h of houses){
+      b.part(h.id);
+      streetFront(b,h);
+    }
+  });
   layer('Alžbetina · context',westernApproach);
   layer('St Michael',buildMichael).userData.assetId=michaelId;
   layer('Urban Tower',urbanTower);

@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {Box3,Vector3,Raycaster} from 'three';
 import {compose,shots,square} from '../assets/scenes/kosice.js';
 import {elisabeth} from '../assets/architecture/ke-elisabeth.js';
+import {partAt} from '../assets/architecture/batch.js';
 import {resolveFront,types} from '../assets/architecture/townhouse.js';
 import {createRegistry} from '../packages/catalogue/registry.js';
 import {civicTile,civicFinishes,civicModels} from '../assets/materials/civic.js';
@@ -112,6 +113,16 @@ test('one 200 m scene has clear inspection cameras for the cathedral and all fro
       assert(hit?.distance>2,name);
       const subject=['market','east','palace'].includes(name)?'Hlavná':'St Elisabeth';
       assert.equal(hit.object.parent.name,subject,name);
+    }
+    const front=resolveFront(houses.find(h=>h.id==='ke-36'));
+    const {angle,width}=front,c=Math.cos(angle),s=Math.sin(angle);
+    // Three separate fanlights retain the parcel key. The left bay
+    // is farther from the centre than the two to the right.
+    for(const [t,glass] of [[.215,true],[.399,false],[.583,true],[.701,false],[.804,true]]){
+      const eye=new Vector3(front.x+c*t*width-3*s,2.632,front.z+s*t*width+3*c);
+      const [hit]=new Raycaster(eye,new Vector3(s,0,-c)).intersectObject(parts['Hlavná']);
+      assert.equal(partAt(hit),'ke-36');
+      assert.equal(hit.object.name.endsWith(' · glass'),glass,'Fanlight at '+t);
     }
     const neighbours=Object.values(parts).filter(p=>p!==parts.Square);
     for(const h of houses){
