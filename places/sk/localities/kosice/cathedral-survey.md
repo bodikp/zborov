@@ -33,6 +33,40 @@ Repeat the [footprint search](../../../../.agents/skills/research-evidence/refer
 
 Request these clips with point source ID, GPS time, return number, classification and the height reference intact. Examine the crossing finial, Žigmund dome and west projections separately in each strip. Check overlap on flat paving before combining returns. The three overlapping footprints do not establish three independent observations, usable tip returns or even the point density. We have the index only. The roof and street measurements still use MP-182 and MP-183.
 
+### Extent for a point request
+
+On 27 December 2026 the [GKÚ download page, MP-098](https://www.gku.sk/gku/produkty-sluzby/na-stiahnutie/zbgis.html#lls) described a 4 km² limit for classified point clips. The [MP-099 terrain export](https://zbgis.skgeodesy.sk/mapka/sk/teren/export) and its help page returned HTTP 503 on repeated requests. No points were downloaded. A single rectangle in EPSG 8353 covers both existing windows. Use E −262935 to −262665 and N −1239706 to −1239490, an area of 270 × 216 m or 0.05832 km². Specify the first cycle and Bpv. Keep the point attributes listed above.
+
+## Levels around the cathedral
+
+Run the same two grids with `--approaches`. The centre of each 4 m wide strip starts at an approximate projection of the building. West and east start at x = 16 and 73 with z = −9.5. North and south start at z = −25.4 and 11.9 with x = 38.6. Use the first two axes for the western entrance and the walk behind the choir. The other pair follows the transepts. Each band contains 12 grid centres. Count a low cell where the surface and ground differ by at most 0.25 m in absolute value. The entries give median terrain height in metres Bpv and the number of low cells. A low return can still include a kerb or step.
+
+| Outward distance | West | North | South | East |
+| --- | ---: | ---: | ---: | ---: |
+| 2–5 m | 207.62 (12) | 207.69 (11) | 207.66 (12) | 207.80 (8) |
+| 5–8 m | 207.62 (12) | 207.67 (12) | 207.17 (12) | 207.77 (12) |
+| 8–11 m | 207.66 (12) | 207.67 (4) | 206.76 (12) | 207.75 (12) |
+| 11–14 m | 207.62 (12) | 207.77 (12) | 206.72 (10) | 207.85 (7) |
+| 14–17 m | 207.59 (12) | 207.83 (2) | 206.73 (3) | — (0) |
+
+**The south forecourt drops about 0.90 m.** The surface medians for its first and third bands are 207.68 and 206.79 m. In the middle band the low terrain cells range from 206.80 to 207.58 m. The slope seen in this grid crosses [MP-180 way 917207771](https://www.openstreetmap.org/way/917207771), a strip of steps. A straight ramp through the grid medians would erase them.
+
+Compare the two mapped edges along the straight run. Take centres from 1 to 3 m north of the upper edge and the same distances south of the lower edge. Use the same low-cell test. The counts show retained and total cells. The last two columns are differences before rounding. DMR and DMP share an acquisition.
+
+| Local x, m | Upper, lower counts | Upper / lower DMR medians, m | DMR drop, m | DMP drop, m |
+| --- | --- | ---: | ---: | ---: |
+| 26–30 | 8/8, 4/8 | 207.65 / 206.76 | 0.89 | 0.89 |
+| 30–34 | 8/8, 8/8 | 207.64 / 206.77 | 0.87 | 0.85 |
+| 34–38 | 8/8, 8/8 | 207.65 / 206.78 | 0.87 | 0.89 |
+| 38–42 | 8/8, 8/8 | 207.68 / 206.76 | 0.92 | 0.91 |
+| 42–46 | 8/8, 8/8 | 207.70 / 206.77 | 0.93 | 0.94 |
+| 46–50 | 6/8, 8/8 | 207.76 / 206.79 | 0.97 | 0.99 |
+| 50–52 | 4/4, 4/4 | 207.79 / 206.81 | 0.98 | 0.98 |
+
+[Way 918269128](https://www.openstreetmap.org/way/918269128) crosses at x ≈ 45 and records five steps up, with no handrail. A 0.93 m rise divided equally would give 186 mm per riser at that crossing. A 1 m grid cannot resolve individual treads. Check the count at the central axis and around the bend independently. Nearby [way 49501243](https://www.openstreetmap.org/way/49501243) records six steps down with a handrail entering the garden from the west. Keep these two flights distinct.
+
+The [camera register](landmarks/ke-elisabeth/2026/registration.md) puts KE-WM-11119443 at x = 38.64, z = 17.13. Interpolation places the upper edge at z ≈ 17.00. KE-WM-73485574 at (34.72, 39.08) falls close to the western garden flight. Both stations are estimates. Check the projected step edges against the original photographs before changing either eye height. The model at 28a3740 uses a flat square with no level change between the two terraces. The steps immediately under the south gate belong to the porch itself.
+
 ## From the sections to the model
 
 | Feature | Cells | Median / maximum above local ground, m | Interpretation |

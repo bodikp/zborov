@@ -157,6 +157,49 @@ def street(x, z, height):
     print(f"All strips | {len(errors)} | {np.median(errors):.2f} / {np.percentile(errors,90):.2f}")
 
 
+def approaches(x, z, ground, height):
+    # The apron starts outside each projection. The east axis reaches
+    # the walkway behind the apse and has no door. All offsets are local.
+    paths = [('West', 16-x, z+9.5), ('North', -25.4-z, x-38.6),
+             ('South', z-11.9, x-38.6), ('East', x-73, z+9.5)]
+    print("Approach | distance | cells | low surface | DMR all median | DMR low min / median / max | DMP low median (m)")
+    for name, along, across in paths:
+        for start in [2, 5, 8, 11, 14]:
+            area = (np.abs(across) < 2) & (along >= start) & (along < start+3)
+            # Retain gaps due to buildings and vegetation in the denominator.
+            clear = area & (np.abs(height) <= .25)
+            if not area.any():
+                raise ValueError(f"No survey cells on the {name} approach")
+            values = ground[clear]
+            row = f"{name} | {start}–{start+3} | {area.sum()} | {len(values)} | {np.median(ground[area]):.2f}"
+            if len(values):
+                limits = ' / '.join(f'{v:.2f}' for v in np.percentile(values, [0, 50, 100]))
+                print(f"{row} | {limits} | {np.median(values+height[clear]):.2f}")
+            else:
+                print(f"{row} | — | —")
+
+    # MP-180 way 917207771. Stay away from the ends of the stair and
+    # from its risers. Use the two mapped edges separately. Read across
+    # the long, nearly straight reach, with 1 m clearance on each side.
+    print("South stair x | cells clear/total above and below | DMR medians | DMR drop | DMP drop (m)")
+    upper = np.interp(x, [24.01, 44.65, 52.73], [17.55, 16.77, 16.47])
+    lower = np.interp(x, [24.83, 45.17, 53.74], [19.15, 18.28, 17.91])
+    for left in range(26, 51, 4):
+        strip = (x >= left) & (x < min(left+4, 52))
+        counts, terrain, surface = [], [], []
+        for distance in (upper-z, z-lower):
+            mask = strip & (distance >= 1) & (distance < 3)
+            low = mask & (np.abs(height) <= .25)
+            if not low.any():
+                raise ValueError(f"No low cells at south stair x = {left}")
+            counts.append(f"{low.sum()}/{mask.sum()}")
+            terrain.append(np.median(ground[low]))
+            surface.append(np.median(ground[low]+height[low]))
+        print(f"{left}–{min(left+4, 52)} | {' and '.join(counts)} | "
+              f"{terrain[0]:.2f} / {terrain[1]:.2f} | "
+              f"{terrain[0]-terrain[1]:.2f} | {surface[0]-surface[1]:.2f}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("terrain")
@@ -165,9 +208,10 @@ def main():
     parser.add_argument("--chapel", action="store_true", help="Measure the chapel masking the south aisle")
     parser.add_argument("--canopy", action="append", nargs=2, type=float, metavar=("X", "Z"),
                         help="Check survey heights near a mapped tree or sightline in local metres")
+    parser.add_argument("--approaches", action="store_true", help="Read the grade of the four approach strips")
     parser.add_argument("--street", action="store_true", help="Check the separate Alžbetina window")
     args = parser.parse_args()
-    if args.street and (args.compare or args.chapel or args.canopy):
+    if args.street and (args.compare or args.chapel or args.canopy or args.approaches):
         parser.error("--street uses its own window and cannot be combined with square measurements")
     window = STREET if args.street else SQUARE
     ground = read(args.terrain, window)
@@ -175,6 +219,8 @@ def main():
     x, z = local_frame(window)
     if args.street:
         return street(x, z, height)
+    if args.approaches:
+        approaches(x, z, ground, height)
     if args.canopy:
         canopy(x, z, height, args.canopy)
     if args.chapel:
