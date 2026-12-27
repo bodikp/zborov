@@ -354,11 +354,24 @@ test('all 676 audit decisions map to sources, independent frames stay out of the
 });
 
 
-test('reserved whole frames remain separate from fitted and estimated cameras',()=>{
+test('the next cathedral checkpoint accounts for every earlier view and the twenty reserved photos',()=>{
+  const read=name=>readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/'+name+'.md',import.meta.url),'utf8');
+  const prior=read('acceptance');
+  const views=[...prior.matchAll(/^\| ([^| ]+) \| WebGL \|/gm)].map(m=>m[1]);
+  assert.equal(new Set(views).size,52);
+  checkReview(prior,views);
+  checkReview(read('checkpoint-18'),views);
+
   const audit=readFileSync(new URL('../evidence/collections/kosice/cathedral-audit.tsv',import.meta.url),'utf8');
   const ids=audit.trim().split('\n').slice(1).map(row=>row.split('\t'));
   assert.equal(new Set(ids.map(([id])=>id)).size,ids.length);
-  const reserved=new Set(ids.filter(row=>row[2]==='independent check').map(row=>row[0]));
-  assert(reserved.size>=10);
-  for(const {id} of cathedralViews())assert(!reserved.has(id),id);
+  const extra=readFileSync(new URL('../evidence/collections/kosice/cathedral-validation.tsv',import.meta.url),'utf8');
+  const reserved=[...ids.filter(row=>row[2]==='independent check').map(row=>row[0]),
+    ...extra.trim().split('\n').slice(1).map(row=>row.split('\t')[0])];
+  assert.equal(new Set(reserved).size,20);
+  for(const id of reserved)assert(!views.includes(id),id);
+  const verification=read('validation-18');
+  checkReview(verification,reserved);
+  for(const row of verification.split('\n').filter(row=>/^\| KE-.*? \| (WebGL|Cycles) \|/.test(row)))
+    assert(row.endsWith('| null | null |'),row);
 });

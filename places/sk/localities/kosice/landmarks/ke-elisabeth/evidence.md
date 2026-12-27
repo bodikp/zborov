@@ -123,7 +123,7 @@ These photographs stayed outside modelling and camera adjustment through revisio
 
 ## Further checks after round ten
 
-A separate reviewer reserved five additional interior and five additional exterior originals before this pass. The [second selection](../../../../../../evidence/collections/kosice/cathedral-validation.tsv) preserves the original audit as a historical record. These are disjoint frames. Some share a shoot with previously selected material. Keep both sets outside the model, camera controls, texture inputs and registration checks.
+A separate reviewer reserved five additional interior and five additional exterior originals before this pass. The [twenty-photo assessment](2026/reviews/validation-18.md) records what the reviewer could verify. The [second selection](../../../../../../evidence/collections/kosice/cathedral-validation.tsv) preserves the original audit as a historical record. These are disjoint frames. Some share a shoot with previously selected material. Keep both sets outside the model, camera controls, texture inputs and registration checks.
 
 | Source | Date | Camera | Observation and limits |
 | --- | --- | --- | --- |

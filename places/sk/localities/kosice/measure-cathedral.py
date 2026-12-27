@@ -104,16 +104,39 @@ def chapel(x, z, height):
           ~np.isfinite(model)).sum(), "high cells in the window including nearby crowns.")
 
 
+def canopy(x, z, height, centres):
+    # Survey surface near a mapped centre. A return can include neighbouring
+    # crowns, walls and paving. Never assign a tree height automatically.
+    for cx, cz in centres:
+        radius = np.hypot(x - cx, z - cz)
+        if (not np.isfinite([cx, cz]).all() or cx < x.min() or cx > x.max() or cz < z.min() or cz > z.max()
+                or np.min(radius) >= 1):
+            raise ValueError(f"Centre {cx}, {cz} outside survey")
+        print(f"Surface near ({cx:.2f}, {cz:.2f}) | cells | P10 / median / P90 / max (m)")
+        for distance in [1, 2, 3]:
+            mask = radius < distance
+            r, c = np.nonzero(mask)
+            if r.min() == 0 or c.min() == 0 or r.max() == x.shape[0]-1 or c.max() == x.shape[1]-1:
+                raise ValueError("Survey margin too small")
+            samples = height[mask]
+            values = " / ".join(f"{v:.2f}" for v in np.percentile(samples, [10, 50, 90, 100]))
+            print(f"r < {distance} m | {len(samples)} | {values}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("terrain")
     parser.add_argument("surface")
     parser.add_argument("--compare", action="store_true", help="Intersect current model over the survey grid")
     parser.add_argument("--chapel", action="store_true", help="Measure the chapel masking the south aisle")
+    parser.add_argument("--canopy", action="append", nargs=2, type=float, metavar=("X", "Z"),
+                        help="Check survey heights near a mapped tree or sightline in local metres")
     args = parser.parse_args()
     ground = read(args.terrain)
     height = read(args.surface) - ground
     x, z = local_frame()
+    if args.canopy:
+        canopy(x, z, height, args.canopy)
     if args.chapel:
         chapel(x, z, height)
     if args.compare:

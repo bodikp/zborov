@@ -110,3 +110,17 @@ Run the same terrain and surface command with **--chapel**. Use the two unchange
 | South | 31 | 23.328 | −1.808 | 0.030 | 0.100 | 0.181 |
 
 These are in-sample errors. The whole nave roof has 120 projected cells with 0.13 m median and 0.91 m P90. Error rises at the east hip (36 cells, 0.61 / 3.14 m), belfry roof (20, 2.43 / 6.24 m), north wing (20, 2.57 / 7.08 m), west portal (8, 2.49 / 6.69 m) and flanks (21, 1.83 / 4.38 m). The highest local return is 27.66 m, below the proposed roof and crosses. Verify their height with a measured section. Nineteen cells reach 8 m without a projection in the wider window. Check vegetation and eaves separately. The grid supports a high crown near (52.03, 64.25), with a maximum of 11.4 m within 2.35 m of this tree. Its precise outline and the 2026 leaf state remain unknown.
+
+## The tree at the southern chapel approach
+
+KE-WM-8540696 shows a low patch of foliage under the chapel lights on 28 June 2007. In the [new fit](landmarks/ke-elisabeth/2026/registration.md) a crown obscures the patterned roof. The mapped tree is easy to mistake for one of the three small trees near the portal. In the aa573b3 scene, a ray at (290, 40) in the full frame scaled to 315 pixels wide hits foliage at local (50.33, 7.21, 65.51). Its tree is at x = 52.03, z = 64.25 in [MP-180](plan.js). A ray at (260, 101) encounters the same crown at (49.49, 5.67, 64.71).
+
+Use the same two grid inputs as above and append `--canopy 52.03 64.25 --canopy 50.33 65.51 --canopy 42.37 31.56`. These are disks about tree or sightline positions. Each sample is DMP minus DMR at the same cell centre in 2021.
+
+| Position | Radius | Cells | P10 / median / P90 / maximum, m |
+| --- | ---: | ---: | ---: |
+| Mapped centre near the camera | 2 m | 13 | 0.04 / 5.94 / 11.22 / 11.42 |
+| Ray near the roof | 1 m | 4 | 3.72 / 6.36 / 9.59 / 10.79 |
+| One of the small trees near the porch | 2 m | 14 | 4.30 / 4.51 / 4.77 / 4.84 |
+
+For the 2025 check use `gdal_translate -srcwin 14720 10998 360 344 KOSICE_5-9.tif garden.tif`. The mapped centre projects near (152, 142) in that window of MP-181, on the northern edge of a broad crown. Several canopies adjoin. A vertical surface sample can include a neighbouring tree, an awning or the ground. Neither the grid nor the mosaic resolves branch clearance from a pedestrian eye in 2026. Retain the mapped centre. Keep the blocked belfry as an outstanding resemblance problem. A dated ground-level view along this approach would distinguish camera error from growth or pruning.

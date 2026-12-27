@@ -2,7 +2,71 @@
 
 [Model decision](brief.md) · [Measurements](../../../cameras.json) · [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-43591043) · [EXIF and duplicate audit](../../../../../../../evidence/collections/kosice/cathedral-audit.md) · [Roof grid](../../../cathedral-survey.md)
 
-## Current comparison set · 556abd8
+## Current comparison set · aa573b3
+
+[Forty fitted views](../../../cameras.json) and four estimates share the same [camera register](../../../register.mjs). The pose lists local east, height and south in metres, yaw clockwise from local north, pitch and vertical field in degrees, vertical shift in frame heights and roll in degrees. The 20 separate [validation photographs](reviews/validation-18.md) have no fitted station. Most inventory images lack enough evidence for a precise direction and position.
+
+| Fitted photographs | Fit marks | Separate checks | Fit below 1% | Checks below 2% | Both |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 20 exterior | 173 | 39 | 6 | 16 | 6 |
+| 20 interior | 200 | 48 | 15 | 14 | 12 |
+| 40 total | 373 | 87 | 21 | 30 | 18 |
+
+Count the two thresholds on unrounded mean pixel distances divided by uncropped width, separately per photograph. Every station has at least six fitting marks. Check pixels stay outside the objective. Changes to the physical interpretation of some points after seeing discrepancies make these diagnostic checks. The whole validation frames stayed outside this work. Compare the earlier decisions below before treating a lower number as a better camera.
+
+| Photograph | Fit + check marks | Round 10 fit / check % | Current fit / check % | Current pose |
+| --- | ---: | ---: | ---: | --- |
+| KE-WM-11372359 | 16 + 2 | 1.65 / 1.48 | 2.03 / 1.86 | `40.091 1.773 83.523 4.914 12.86 36.967 0.001 1.494` |
+| KE-WM-43591043 | 8 + 2 | 1.54 / 3.96 | 1.82 / 3.96 | `26.101 1.673 -8.831 85.236 11.699 68.538 0.052 -0.984` |
+| KE-WM-41185465 | 21 + 5 | 2.02 / 6.67 | 0.92 / 2.55 | `40.942 1.913 -7.641 184.759 27.961 65.131 -0.048 -1.626` |
+| KE-DSA-09 | 9 + 2 | 0.57 / 1.77 | 0.79 / 1.79 | `28.571 9.069 -8.071 82.457 -0.738 94.953 0.089 -0.161` |
+| KE-WM-11119311 | 15 + 2 | 0.91 / 0.96 | 0.87 / 0.95 | `53.373 1.761 -9.504 89.981 55.747 32.791 0.011 0.212` |
+| KE-DSA-34 | 17 + 2 | 1.05 / 1.92 | 0.98 / 1.14 | `63.091 10.925 -11.804 135.48 78.366 82.068 -0.035 45` |
+| KE-WM-8540696 | 11 + 2 | 0.83 / 0.55 | 1.52 / 2.59 | `48.107 1.613 75.761 -8.622 19.092 33.906 -0.038 1.598` |
+
+### Choir net and window heads
+
+KE-WM-11119311 and KE-DSA-34 now use eight further lateral junctions each. Both sides of four successive diamonds lie 1.04 m off the axis at x = 66.8 − 1.35(i + ½), with i from 0 to 3. The repeated intersections can alias by a half bay. The earlier marks on the new WM-11119311 station give 1.026 / 0.926%. The previous DSA-34 marks give 1.054 / 1.917%. At the southern head the observed check pixel (1245.9, 1365.8) stayed fixed. Its assumed x moved from 64.10 to 65.45 m to follow the opening. This exposed check and the 45° roll bound limit confidence in the high station.
+
+Two angled window heads had contradictory coordinates across photographs. Use x = 71.63 and z = −12.04 or −6.96 at height 21.38 m in place of x = 71 and z = −12.65 or −6.35. This brings WM-43591043, DSA-09 and DSA-34 into agreement with WM-11119311 on the object. It makes the first two views fit worse. The pulpit and far return still need independent depths.
+
+### South oratory
+
+KE-WM-41185465 now includes the twelve visible arch peaks across four levels in display orientation. Three retained checks on the cross and its feet plus the red cross and lower sill centre test different heights. A previous mark labelled stair edge at (1654.43, 951.49) falls on another arch. Against (38.35, 9.4, 3.46) it misses by 17.546% through the current lens. Reprojecting the entire earlier set gives 2.188 / 6.775%. The current 2.551% mean check error still exceeds the target.
+
+### South approach across St Michael’s Chapel
+
+Hold the [chapel footprint and roof planes](../../../cathedral-survey.md) fixed. Include four belfry and eave controls in KE-WM-8540696 and seven spanning both finials, east ridge, belfry cornice and base, eave and roundel in KE-WM-11372359. Neither passes both limits. The first had passed with the cathedral alone. A trial for the second reduced the fit to 1.32% with 3.07% check error at x = 34.90, z = 102.37 and 29.70° field, behind Hlavná 26. Reject that occluded view. A 21 mm Canon 350D lens suggests a 38.8° vertical seed. Use lateral and depth priors of 0.55 m and 2.55 m. The clear station retains 36.967°. Tree cover and the inferred belfry depth limit both solutions.
+
+### Crossing chandelier and near-vertical lens
+
+The lamp provides a depth test for KE-FM-335227. Compare the centre of the outer ring in full frames proportionally displayed at the widths below. These are rounded readings of a movable fitting. Treat shifts of a few pixels and partial overlap with the suspension as uncertain. The observations do not enter any camera fit.
+
+| View | Width | Approximate centre, px | Projection of (38.95, 5.57, −9.50) m, px | Distance / width |
+| --- | ---: | --- | --- | ---: |
+| KE-WM-43591043 | 275 | 148, 201 | 146.1, 200.0 | 0.78% |
+| KE-WM-41185472 | 420 | 236, 364 | 223.6, 357.1 | 3.38% |
+| KE-FM-335231 | 275 | 134, 225 | 132.5, 229.9 | 1.85% |
+| KE-DSA-07 | 275 | 135, 267 | 135.5, 273.8 | 2.49% |
+| KE-DSA-09 | 420 | 198, 435 | 208.8, 445.9 | 3.65% |
+| KE-FM-335227 | 275 | 132, 208 | 90.9, 206.3 | 14.96% |
+
+Hold the six lenses fixed. Minimising the sum of squared width-normalised distances on just the first four yields a trial near (38.84, 5.58, −9.61). Its centre in the last frame misses by 13.33%. Shifting the fixture alone to suit that overhead shot would break the longitudinal views. A second trial on FM-335227 with z seeded to −9.53 m and a 0.04 m prior scale brings the centre near (133.5, 204.5) at the cost of 2.97% fit and 5.97% check. Reject both.
+
+The ten fitted marks on FM-335227 are all near 23.4 m above the floor. They barely constrain a lateral optical offset. To test this, assume a principal point displaced horizontally by *d* pixels, subtract *d* from the observed abscissae, refit with the original starting pose and priors, then add *d* back to the model projection. Use the native 683 × 1024 frame. Keep the two organ tips and the chandelier out of the fit.
+
+| Assumed d, px | Fitted z, m | Fit % | Organ check % | Chandelier centre error % |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | −10.655 | 0.779 | 4.952 | 14.96 |
+| −8 | −10.229 | 0.780 | 4.926 | 9.88 |
+| −16 | −9.801 | 0.781 | 4.904 | 4.80 |
+| −20 | −9.586 | 0.782 | 4.893 | 2.27 |
+| −24 | −9.370 | 0.782 | 4.887 | 0.71 |
+| −32 | −8.937 | 0.782 | 4.892 | 5.58 |
+
+A physically different station can therefore give almost the same ceiling error. The sweep supplies no evidence for a particular crop or offset. The organ remains far outside tolerance. Retain the original lens and ring. Seek fixed lower-level marks on both transept walls or the original lens correction and crop data before revising them.
+
+## Round ten · 556abd8
 
 The 40 cameras have a fitted position, direction, vertical field, principal point shift and roll in the square’s local frame. The [register](../../../register.mjs) and the [full pixel record](../../../cameras.json) reproduce them. Four extra views have estimated stations only. The remaining inventory has no complete pose assignment. Geographic or EXIF tags alone cannot locate an eye inside the church.
 
@@ -86,7 +150,7 @@ Keep [ten more whole photographs](../../../../../../../evidence/collections/kosi
 | [KE-WM-93843435](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-93843435) | `exterior.west` | 7 | 2 | 0.54 | 0.08 | Yes |
 | [KE-WM-139698967](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-139698967) | `exterior.tower.sigismund` | 8 | 2 | 0.83 | 1.54 | Yes |
 
-## Measurement notes
+## Baseline measurement notes
 
 First mark the full photo in its display orientation. Convert proportional readings to source pixels without cropping, then refine a station with the shared lens model. The eight parameters are local east, height, south in metres, yaw clockwise from local north, pitch, vertical field in degrees, vertical shift in frame heights and roll in degrees. The solver uses a prior per parameter. The estimated pose is relative to the model and paving datum. A lens close to the limit needs independent support.
 
@@ -103,7 +167,7 @@ Hand measurements on complete photographs. Pixel readings were taken on oriented
 
 - KE-DSA-07 · Parish west view past the suspended Madonna. Source date unknown. Near-vertical pier edges and the high centre of the architecture in the frame suggest perspective correction. Use an explicit vertical shift prior, retain the full frame. Resolve gallery end rail, three loft arch peaks, case pinnacles and case passage. Reserve middle pipe rim and lower balustrade course. The pendant, hanging chandelier and benches change between visits.
 - KE-DSA-09 · Parish east view from above pew level. Date and elevated support unknown. The perspective resembles a corrected architectural photo. Use a provisional height with a shift prior. Resolve choir heads, altar wing corners and pulpit tip and rim. Reserve the altar base centre (partly hidden) and pulpit canopy underside. The pulpit underside misses visibly in height even when the opposite end agrees. Do not infer a visitor platform at the derived station.
-- KE-WM-11119311 · Olympus, 6.02 mm actual lens. Choir fan and glass heads from below. Fit four heads on the polygon, the fan centre and the first two model intersections. The two nearer axial joints stay out. Pairing intersections uses the approximate choir cell division. The actual diamond net has more repeated bosses than this study. Excluded the next head where the straight south wall starts from the final solve after a trial indicated a disagreement of about 9% of image width vertically on the far right. That discrepancy is a risk at the choir return, distinct from the reserved checks.
+- KE-WM-11119311 · Olympus, 6.02 mm actual lens. Choir fan and glass heads from below. Fit four heads on the polygon, the fan centre and the first two model intersections. The two nearer axial joints stay out. Pairing intersections uses the approximate choir cell division. At baseline, the diamond net in the photo had more repeated bosses than the study. Excluded the next head where the straight south wall starts from the final solve after a trial indicated a disagreement of about 9% of image width vertically on the far right. That discrepancy is a risk at the choir return, distinct from the reserved checks.
 - KE-WM-43587403 · Nikon D3100, 18 mm (27 mm equivalent). The photographed edges follow the projecting top and lower rails of the retable, using their actual moulding corners in the model. The two secondary finials and both corners of the free altar constrain pitch and depth. Reserve the two corners of the stone table behind it. Check the cloth overhang. The projected widths of the two tables disagree slightly. The banner is temporary.
 - KE-WM-43674207 · Nikon D3100, 22 mm (33 mm equivalent). Close gallery study. Use visible arch intrados approximately 14 cm below the centreline of the bevel, three peaks and projecting rail lips on both intermediate supports. The reserved two rail marks use the middle of the lower course and upper edge at centre. Distinct depths differ only by 27 cm. The solver cannot validate the recess. A trial assigning the dark arch behind to the west glass forced an elevated eye. With the nearer arcade fixed, the model glass apex projects about 10% of width too low. Identify the actual baffle and door before inferring a gallery depth from this crop.
 - KE-FM-335227 · Nikon Z 7 II, 14 mm. The nearly vertical shot uses a 103.8° vertical field and reaches the 89° pitch bound. The controls use the transverse bosses and alternating rib joints and bosses along the nave. Reserve the distant pair of organ tips. The ceiling agrees better than those tips. At this station the model chandelier should be higher and to the left in the image than the photographed pendant, which is aligned under the crossing. A trial including the far western glass also showed a discrepancy near the lower edge. Ultra-wide lens correction, camera tilt, repeated rib pattern and spacing of the nave bays should all be tested. Ignore the watermark.

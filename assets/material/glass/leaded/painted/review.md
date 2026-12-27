@@ -1,0 +1,18 @@
+---
+revision: "aa573b3"
+achieved:
+  accuracy: 1
+  realism: 1
+  coverage: 1
+comparisons: []
+---
+
+# Painted lancet glass · Shared finish
+
+[Brief](brief.md) · [Three support photographs](evidence.json) · [Independent checks at the choir](../../../../../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/further-rounds.md)
+
+The reviewer inspected the installation in rounds 14 and 16 in both WebGL and Cycles. In KE-WM-43591043 luminous margins and large pale fields alternate behind the lamp. In KE-WM-11119311 the centre reads red and gold with green shoulders. KE-DSA-34 separates opaque sectors from glazed returns. The correspondence remains partial. The heavy horizontal bars break up at grazing angles in WebGL. Denoising softens the lead in Cycles. The panel fields lack individual subjects and believable transmitted daylight.
+
+The three fitted photographs belong to St Elisabeth. They provide support for this shared recipe at one installation. The close-view rating still needs an independently measured pane, front and oblique detail, and a second installation. Keep the placement and iconography with the landmark.
+
+The [whole-model reviewer](../../../../../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/checkpoint-18.md#independent-decision) retained level 1 for each axis. Bright repeated panels do not reproduce the individual scenes, and the coloured borders fade on the returns. The approximate ordering of colours alone cannot establish close-view accuracy.
