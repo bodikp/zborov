@@ -1,4 +1,4 @@
-// Košice Old Town frame. See places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/brief.md.
+// Košice Old Town frame. See places/sk/localities/kosice/landmarks/ke-elisabeth/2026/brief.md.
 // First-cycle height grids and roof parts constrain the silhouette. Profiles,
 // openings and the nave section are a provisional photo-based interpretation.
 import {cathedralId,identify} from './ke-elisabeth-parts.js';

@@ -90,6 +90,7 @@ Each selectable model owns an ID, brief, assigned evidence and review. Presets a
 - [Clay roof tile · Pálená škridla](material/roof/tile/clay/brief.md) · `material.roof.tile.clay`
 - [Clover and grass texture · Ďatelina a trávy](material/tile/turf/clover/brief.md) · `material.tile.turf.clover`
 - [Clover meadow · Ďatelinová lúka](material/architecture/meadow/brief.md) · `material.architecture.meadow`
+- [Carved limestone · Vyrezávaný vápenec](material/masonry/limestone/carved/brief.md) · `material.masonry.limestone.carved`
 - [Coarse lime render texture · Hrubá omietka](material/tile/lime/render/brief.md) · `material.tile.lime.render`
 - [Compacted earth texture · Udupaná hlina](material/tile/earth/dirt/brief.md) · `material.tile.earth.dirt`
 - [Concrete curb texture · Cestný obrubník](material/tile/cast/kerb/brief.md) · `material.tile.cast.kerb`

@@ -9,7 +9,7 @@ target:
   coverage: 2
 ---
 
-# St Sophia · 1955
+# St Sophia · Kostol sv. Žofie · 1955
 
 [Inventory](../evidence.md) · [How to update](../../../../../landmarks.md) · Postwar exterior · village model
 

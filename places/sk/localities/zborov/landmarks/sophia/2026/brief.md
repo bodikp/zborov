@@ -9,7 +9,7 @@ target:
   coverage: 2
 ---
 
-# St Sophia · 2026
+# St Sophia · Kostol sv. Žofie · 2026
 
 [Inventory](../evidence.md) · [How to update](../../../../../landmarks.md) · Restored concert hall · existing model
 

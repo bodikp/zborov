@@ -9,7 +9,7 @@ target:
   coverage: 3
 ---
 
-# St Elisabeth · 2026 target
+# St Elisabeth · Dóm svätej Alžbety · 2026 target
 
 [Inventory](../evidence.md) · [Old Town](../../../periods/2026.md) · Lab study · provisional geometry
 

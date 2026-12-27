@@ -9,7 +9,7 @@ target:
   coverage: 2
 ---
 
-# Šerédy manor · 1955
+# Šerédy manor · Šerédyho kaštieľ · 1955
 
 [Inventory](../evidence.md) · [How to update](../../../../../landmarks.md) · Intact pre-fire exterior · village model
 

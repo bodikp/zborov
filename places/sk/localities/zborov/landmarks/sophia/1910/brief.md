@@ -9,7 +9,7 @@ target:
   coverage: 2
 ---
 
-# St Sophia · 1910
+# St Sophia · Kostol sv. Žofie · 1910
 
 [Inventory](../evidence.md) · [How to update](../../../../../landmarks.md) · Prewar church · isolated exterior study
 
