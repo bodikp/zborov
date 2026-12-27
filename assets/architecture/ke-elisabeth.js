@@ -2,7 +2,7 @@
 // First-cycle height grids and roof parts constrain the silhouette. Profiles,
 // openings and the nave section are a provisional photo-based interpretation.
 import {cathedralId,identify} from './ke-elisabeth-parts.js';
-import {moulding,ogee,piercedDiamond} from './gothic.js';
+import {moulding,ogee,piercedDiamond,romanHours} from './gothic.js';
 import {interior,pavementTint} from './ke-elisabeth-interior.js';
 import {elevation,turn,wall,hip} from './stonework.js';
 
@@ -198,8 +198,8 @@ function relief(batch,f){
     for(let j=-2;j<=2;j++){
       const a=u+j*w*.32;
       for(let k=0;k<4;k++){
-        const shade=[0x94877d,0xada083,0xb9af9c,0x8b7b70][(n+j+k+4)%4];
-        f.box(stone,shade,a,.738+k*.309,d+w*.788,.062,.305,.076);
+        const shade=[0x958d88,0xaba49b,0xb3ab9c,0x9f9384][(n+k)%4];
+        f.box(stone,shade,a,.738+k*.309,d+w*.814,.071,.305,.076);
       }
       f.box(stone,trim,a,.649,d+w*.939,.049,.139,.089);
       f.box(stone,base,a,y+h+.411,d+w*.773,.032,.726,.099);
@@ -265,13 +265,15 @@ function relief(batch,f){
       const arc=q=>[x+sign*(.525+.255*Math.cos(pi*q)),4.061+.273*Math.sin(pi*q)];
       moulding(f,stone,trim,arc,.583,.048,12);
       moulding(f,stone,pale,q=>[x+sign*.295*Math.sin(q*pi*.81),4.061+.737*q],.571,.048,14);
-      for(const [u,y] of [[.271,4.087],[.175,4.583]]){
+      for(const [u,y] of [[.271,4.087]]){
         const curl=t=>{
           const a=t*pi*1.85,r=.127-.096*t;
           return [x+sign*(u-r*Math.sin(a)),y+r*(Math.cos(a)-1)];
         };
         moulding(f,stone,pale,curl,.582,.034,11);
       }
+      moulding(f,stone,pale,q=>[x+sign*(.123+.118*Math.cos(q*pi)),4.514+.207*Math.sin(q*pi)],.589,.029,9);
+      f.quad(stone,pale,[x,4.73,.529],[x+sign*.165,4.716,.529],[x+sign*.152,4.918,.529],[x,4.973,.529]);
       for(let i=0;i<4;i++){
         const y=.852+i*.946;
         f.strip('metal',0x3a3331,[x+sign*.767,y],[x+sign*.044,y],.307,.035);
@@ -403,7 +405,7 @@ function portal(batch,f,kind){
   }
   const depth=south?-5.11:.04;
   const door=(x,w,h)=>{
-    f.arch('joinery',north?0x373130:0x41261b,x,.12,depth+.19,w,h,1.04,.13,trim);
+    f.arch('joinery',north?0x635650:0x41261b,x,.12,depth+.19,w,h,1.04,.13,trim);
     for(let i=-2;i<=2;i++)f.pane('joinery',0x291e18,x+i*w*.18,2.13,depth+.22,.022,3.95);
     if(!north)for(const y of [.7,2.4,3.63]){
       f.pane('metal',bronze,x,y,depth+.24,w,.087);
@@ -416,7 +418,9 @@ function portal(batch,f,kind){
   };
   if(!north)for(let j=0;j<4;j++)f.arch(stone,j%2?base:dark,0,.1,depth+.04*j,5.2-.31*j,7.97-.24*j,2.68-.14*j,.16,trim);
   if(north||south){
+    if(north)identify(batch,'exterior.transept.north.portal.doors');
     for(const side of [-1,1])door(side*1.03,1.56,4.88);
+    if(north)identify(batch,'exterior.transept.north.portal');
     if(south)niche(batch,f,0,2.42,depth+.48,1.56);
     f.box(stone,pale,0,1.28,depth+.35,.45,2.52,.46);
   }else{
@@ -451,6 +455,8 @@ function portal(batch,f,kind){
           f.box('bandStone',[0xe8dcc8,0xd9d1c7,0xefe3ce,0xe5d9c6][(2*j+i)%4],
             sign*(a+span*(i+.5)/3),y,.038,span/3-.007,.436,.091);
       }
+      f.box('bandStone',pale,sign*2.815,10.04,.157,.157,3.626,.162);
+      f.box('carvedStone',trim,sign*2.815,10.544,.241,.051,2.61,.067);
       for(let k=0;k<2;k++){
         const u=sign*(3.363-k*1.096);
         f.arch('bandStone',pale,u,8.316,.105,.995,3.384,.897,.088,pale);
@@ -527,35 +533,108 @@ function westBridges(batch,f){
   }
 }
 
+// Low dial and stair entrance facing Hlavná. In KE-DSA-02 the dial
+// sits on a cusped arcade and two slots pierce the pale wall below.
+// KE-WM-192136 shows the offset door and the foot of the corner shafts.
 function northClockBay(batch,x,z){
-  const f=face(batch,x,z-4.13,pi);
-  // A separate low dial on the north gable, well below the four crown dials.
-  f.box(stone,0xab9a83,0,6.094,.736,5.76,12.18,1.52);
-  for(const y of [.82,5.86,8.49,12.11])f.box(stone,base,0,y,.844,5.95,.202,1.576);
-  for(let i=-1;i<=1;i++){
-    const u=i*1.48;
-    f.arch(stone,0x857462,u,8.61,1.521,1.23,3.34,1.31,.101,trim);
-    f.box(stone,pale,u,9.68,1.618,.074,2.29,.121);
-    for(const s of [-1,1])f.ring(stone,trim,u+s*.24,10.82,1.684,.254,.051);
+  const f=face(batch,x,z-4.13,pi),key='exterior.tower.sigismund.north';
+  identify(batch,key);
+  f.box(stone,0xab9a83,0,5.409,.736,5.76,10.814,1.52);
+  f.box('bandStone',0xddd6ca,0,5.696,1.502,4.763,10.107,.047);
+  for(const y of [.54,5.86,10.72]){
+    f.box('bandStone',base,0,y,.844,5.95,.146,1.576);
+    f.box('bandStone',pale,0,y+.088,.89,5.943,.066,1.604);
+  }
+  identify(batch,key+'.entrance');
+  const door=-.976;
+  f.box('bandStone',base,door,1.488,1.573,1.213,2.488,.207);
+  f.box('joinery',0x372b23,door,1.392,1.686,.941,2.143,.037);
+  for(let j=-2;j<=2;j++)f.pane('joinery',0x4a372f,door+j*.181,1.387,1.713,.166,2.078);
+  f.box(stone,base,door,2.624,1.621,1.24,.211,.297);
+  for(const y of [.69,1.399,2.098])f.box('metal',bronze,door-.164,y,1.724,.61,.04,.036);
+  f.ring('metal',gold,door+.325,1.212,1.753,.053,.018,12);
+  for(let i=0;i<3;i++)f.box(stone,base,door,.071+i*.121,2.269-i*.225,1.421,.138,.697);
+  identify(batch,key+'.slits');
+  for(const s of [-1,1]){
+    const u=s*.444;
+    f.arch('bandStone',base,u,6.394,1.541,.744,3.367,.498,.058,pale);
+    f.arch('glass',0x263136,u,6.536,1.551,.404,3.093,.413,.042,base);
+    for(const t of [-1,1]){
+      f.quad(stone,pale,[u+t*.237,6.441,1.582],[u+t*.362,6.331,1.73],
+        [u+t*.362,9.18,1.73],[u+t*.237,9.18,1.582]);
+      moulding(f,'bandStone',pale,q=>[u+t*.342*(2*Math.cos(q*pi/3)-1),9.163+.622*Math.sin(q*pi/3)],1.682,.051,12);
+    }
+    f.box(stone,pale,u,6.352,1.628,.761,.101,.284);
+  }
+  identify(batch,key+'.buttresses');
+  for(const s of [-1,1]){
+    const u=s*2.54;
+    for(let j=0;j<22;j++){
+      const d=j<12?2.27:2.104,w=j<12?1.182:1.086;
+      f.box('bandStone',[0x877b6f,0x625e5c,0x847871,0xac9a87,0x675f5c][(2*j+s+1)%5],
+        u,.327+j*.47,d/2,w,.463,d);
+    }
+    for(const [y,d] of [[.59,2.371],[5.866,2.366],[10.699,2.192]]){
+      f.box('bandStone',base,u,y,d/2,1.278,.136,d);
+      f.box('bandStone',pale,u,y+.073,d/2,1.286,.061,d+.111);
+    }
+    f.arch('glass',glass,u,9.035,2.119,.38,.759,.239,.077,trim,false);
+    f.box('bandStone',base,u,11.76,1.133,1.058,1.974,1.742);
+    for(const t of [-1,1])f.arch('bandStone',pale,u+t*.216,10.884,2.016,.337,1.739,.326,.058,trim);
+    hood(batch,f,u,12.708,2.048,1.675);
+  }
+  identify(batch,key+'.dial');
+  const y=13.786,r=1.661;
+  f.box('bandStone',base,0,11.963,.763,4.322,2.446,1.498);
+  for(let j=-2;j<=2;j++){
+    const u=j*.781,h=1.381+.238*Math.abs(j)**2;
+    f.arch('bandStone',0xaaa294,u,10.886,1.537,.676,h,.469,.057,trim);
+    for(const s of [-1,1]){
+      const path=q=>[u+s*(.213+.139*Math.cos(q*pi)),10.434+h+.191*Math.sin(q*pi)];
+      moulding(f,'carvedStone',pale,path,1.629,.051,10);
+      f.box('bandStone',pale,u+s*.369,10.681+h*.5,1.597,.083,h-.364,.186);
+    }
+  }
+  for(let j=-9;j<=9;j++){
+    const u=.292*j;
+    ogee(f,'carvedStone',pale,u,10.384,1.702,.282,.207,.033);
+    f.ring('bandStone',trim,u,10.541,1.672,.121,.03,10);
   }
   for(const s of [-1,1]){
-    const tip=[0,17.043,1.5],foot=[s*2.94,12.16,1.5];
-    f.quad(stone,base,[0,12.16,1.5],foot,tip,tip);
-    f.quad(stone,base,foot,tip,[0,17.043,-.11],[s*2.94,12.16,-.11]);
-    f.strip(stone,pale,foot,tip,1.623,.226);
-    buttress(batch,f,s*2.804,11.89,2.591);
+    const path=t=>[s*2.054*(1-t*t*(3-2*t)),12.638+4.277*t];
+    for(let i=0;i<24;i++){
+      const a=path(i/24),b=path((i+1)/24);
+      f.quad(stone,pale,[...a,1.498],[...b,1.498],[0,b[1],1.498],[0,a[1],1.498]);
+      f.quad(stone,pale,[...a,1.498],[...b,1.498],[...b,-.138],[...a,-.138]);
+      if(i%2===1)f.ring('carvedStone',base,a[0]+s*.146,a[1]+.192,1.532,.104,.082,9);
+    }
+    moulding(f,'carvedStone',pale,path,1.54,.136,23,8);
+    moulding(f,'carvedStone',trim,path,1.694,.047,23);
   }
-  for(let i=0;i<32;i++){
-    const pt=k=>[1.18*Math.cos(k*pi/16),13.786+1.18*Math.sin(k*pi/16),1.566];
-    f.quad(stone,0xe8d9b6,[0,13.786,1.566],pt(i),pt(i+1),pt(i+1));
+  const [u,,v]=f.point(0,16.87,1.46);
+  finial(batch,u,v,16.716,.889);
+  for(let i=0;i<60;i++){
+    const pt=k=>[r*Math.cos(k*pi/30),y+r*Math.sin(k*pi/30),1.752];
+    f.quad('bandStone',0xeee9d9,[0,y,1.752],pt(i),pt(i+1),pt(i+1));
   }
-  f.ring(stone,trim,0,13.786,1.59,1.169,.139,32);
-  for(let j=0;j<12;j++){
-    const p=r=>[r*Math.sin(j*pi/6),13.786+r*Math.cos(j*pi/6)];
-    f.strip('metal',bronze,p(.75),p(1.062),1.609,.072);
+  f.ring('bandStone',base,0,y,1.711,r+.052,.182,60);
+  f.ring('metal',bronze,0,y,1.765,r*.607,.035,48);
+  for(let i=0;i<12;i++){
+    const edge=t=>{
+      const a=(i+t-.5)*pi/6,d=r-.158+.226*Math.sin(t*pi);
+      return [d*Math.sin(a),y+d*Math.cos(a)];
+    };
+    moulding(f,'carvedStone',pale,edge,1.818,.079,11);
   }
-  f.strip('metal',bronze,[0,13.786],[.09,14.686],1.643,.068);
-  f.strip('metal',bronze,[0,13.786],[-.59,13.513],1.643,.087);
+  romanHours(f,y,1.781,.973,0x32302c,true);
+  // Clock readings differ across photographs. Use the same display as
+  // the high clocks in the Lab, without inferring the time of capture.
+  for(const [dx,dy] of [[.236,1.134],[-.823,-.345]]){
+    f.strip('metal',bronze,[0,y],[dx,y+dy],1.858,.086);
+    f.strip('metal',gold,[0,y],[dx,y+dy],1.875,.031);
+    f.ring('metal',gold,dx*.695,y+dy*.695,1.886,.084,.028,12);
+  }
+  identify(batch,'exterior.tower.sigismund');
 }
 
 // The four lights above the northern entrance are much narrower than
@@ -623,7 +702,7 @@ function northWindow(batch,f){
       f.box('metal',0x534b45,u,y,.14,pitch,.018,.017);
       for(const s of [-1,1])f.box('metal',0x827660,u+s*.122,y,.14,.009,.437,.012);
       if(j%2===1){
-        f.ring('glass',0x68849d,u,y+.14,.149,.246,.076,24);
+        f.ring('glass',0x70899b,u,y+.14,.149,j===3?.219:.249,.044,24);
         f.ring('metal',0xa39a83,u,y+.14,.159,.272,.014,24);
         for(let k=0;k<8;k++){
           const a=k*pi/4;
@@ -662,7 +741,7 @@ function northGallery(batch,f){
   const key='exterior.transept.north.gallery',piece='carvedStone';
   identify(batch,key);
   for(const n of [-1,0,1]){
-    const u=n*3,foot=n?11.966:11.694,z=n?.819:.524;
+    const u=n*3,foot=n?11.966:11.694,z=n?.689:.497;
     const rail=(v,h,front,tint)=>f.box('bandStone',tint,u,foot+v,front/2,3.016,h,front);
     f.box(stone,0x574f44,u,foot+1.29,.111,3.011,2.367,.164);
     f.box(stone,0x282420,u,foot+1.937,z-.219,2.889,.822,.079);
@@ -673,8 +752,8 @@ function northGallery(batch,f){
     rail(.349,.048,z+.137,base);
     rail(1.352,.079,z+.214,trim);
     rail(1.423,.066,z+.122,base);
-    rail(1.476,.046,z+.19,pale);
-    rail(2.19,.124,z+.091,trim);
+    rail(1.436,.041,z+.161,pale);
+    rail(2.216,.079,z+.053,trim);
     rail(2.282,.067,z+.146,base);
     rail(2.351,.061,z+.198,pale);
     // Set the drip forward of the vine and bevel the underside to the
@@ -705,15 +784,15 @@ function northGallery(batch,f){
           const bud=q=>[x+t*(.543+.121*Math.cos(1.261*pi*q)),y+sign*(.244+.164*Math.sin(1.261*pi*q))];
           moulding(f,piece,pale,bud,z+.062,.042,10);
         }
-        const arc=t=>[x+sign*.65*Math.cos(t*pi/2),foot+1.512+.643*Math.sin(t*pi/2)];
-        moulding(f,piece,trim,arc,z,.077,14);
+        const arc=t=>[x+sign*.65*Math.cos(t*pi/2),foot+1.473+.722*Math.sin(t*pi/2)];
+        moulding(f,piece,trim,arc,z,.059,14);
         moulding(f,piece,pale,arc,z+.079,.028,14);
         const cusp=q=>[x+sign*(.49+.127*Math.cos(q*pi*1.222)),foot+1.589+.202*Math.sin(q*pi*1.222)];
         moulding(f,piece,pale,cusp,z+.04,.054,10);
-        const pendant=q=>[x+sign*(.289-.289*Math.cos(q*pi/2)),foot+1.697+.215*Math.sin(q*pi/2)];
+        const pendant=q=>[x+sign*(.289-.289*Math.cos(q*pi/2)),foot+1.705+.242*Math.sin(q*pi/2)];
         moulding(f,piece,trim,pendant,z+.029,.051,10);
         f.box('bandStone',trim,x+sign*.696,foot+1.296,z,.092,1.956,.248);
-        f.quad(piece,pale,[x,foot+1.854,z+.05],[x+.35*sign,foot+1.961,z+.05],
+        f.quad(piece,pale,[x,foot+1.938,z+.05],[x+.292*sign,foot+1.984,z+.05],
           [x+.165*sign,foot+2.133,z+.05],[x,foot+2.157,z+.05]);
       }
       for(let i=0;i<4;i++){
@@ -816,6 +895,14 @@ function front(batch,f,w,kind){
       identify(batch,frontId+'.buttresses');
       const x=4.27*side;
       buttress(batch,f,x,h+1.627,1.732);
+      // A second narrow margin at the foot screens the near statues.
+      for(const [lo,hi,d] of [[.116,.723,2.24],[.723,4.722,2.031],[4.722,9.311,1.887]]){
+        const u=side*3.984;
+        f.box('bandStone',pale,u,(lo+hi)/2,d/2,.326,hi-lo,d);
+        f.box('bandStone',trim,u,hi,d/2,.387,.104,d+.126);
+        if(lo<1)for(let j=0;j<Math.floor((hi-lo)/.433);j++)
+          f.box('bandStone',j%3?0x756f6b:0x908072,u,lo+.214+j*.433,d,.319,.427,.05);
+      }
       buttress(batch,f,4.966*side,h+.58,1.307);
       for(const t of [-1,1]){
         const a=x+t*.31;
@@ -997,17 +1084,7 @@ function tower(batch,north){
         dial.ring('metal',gold,0,46.6,.193,1.844,.056,48);
         const ink=0x252327;
         for(const r of [1.07,1.59,1.69])dial.ring('metal',ink,0,46.6,.208,r,.046,56);
-        const roman=['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
-        for(let n=0;n<12;n++){
-          const r=n*pi/6,tick=(t,x=0)=>[t*Math.sin(r)+x*Math.cos(r),46.6+t*Math.cos(r)-x*Math.sin(r)];
-          for(let j=0;j<roman[n].length;j++){
-            const letter=roman[n][j],u=(j-(roman[n].length-1)/2)*.156;
-            if(letter==='I')dial.strip('metal',ink,tick(1.15,u),tick(1.53,u),.215,.054);
-            else for(const sign of [-1,1])dial.strip('metal',ink,tick(1.15,u+(letter==='V'?0:-sign*.071)),
-              tick(1.53,u+sign*.071),.215,.042);
-            for(const t of [1.15,1.53])dial.strip('metal',ink,tick(t,u-.069),tick(t,u+.069),.216,.032);
-          }
-        }
+        romanHours(dial,46.6,.215,1,ink);
         for(const s of [-1,1]){
           dial.ring('metal',gold,s*1.28,45.26,.217,.177,.046,14);
           dial.strip('metal',gold,[s*1.66,45.7],[s*.927,44.92],.215,.057);
@@ -1119,12 +1196,23 @@ function rail(f,w,y,z,n,h){
   f.box('bandStone',pale,w/2,y,z,.115,h,.188);
 }
 
-function bay(batch,f,w,upper,blind=false){
+function bay(batch,f,w,upper,blind=false,paired=false){
   const y=upper?12.02:.04,h=upper?11.38:11.97;
   f.box(stone,pale,0,y+h/2,-.27,w+.02,h,.54);
   f.box(stone,base,0,y+.53,.025,w,1.06,.19);
   f.box(stone,trim,0,y+h-.14,.08,w,.3,.42);
   if(blind)blindBay(f,w,upper);
+  else if(paired){
+    const width=w*.371;
+    lancet(f,0,2.166,.08,width,8.043,2);
+    for(const t of [-1,1]){
+      const x=t*width*.5;
+      f.box('bandStone',pale,x*1.315,5.501,.213,.087,6.823,.177);
+      moulding(f,'carvedStone',pale,q=>[x*1.296*(2*Math.cos(q*pi/3)-1),8.889+1.867*Math.sin(q*pi/3)],.226,.061,12);
+      f.ring('bandStone',trim,x*.41,9.471,.282,width*.129,.047,18);
+      f.ring('bandStone',pale,x*.233,9.7,.281,width*.104,.041,14);
+    }
+  }
   else lancet(f,0,y+(upper?1.87:2.14),.08,Math.min(3.2,w*.57),upper?7.8:8.06,3);
   const top=upper?23.6:12.53;
   buttress(batch,f,w*.5,top,upper?.65:1.26,upper?12.02:.08);
@@ -1256,10 +1344,11 @@ function aisle(batch,points){
     const a=points[j-1],b=points[j],angle=Math.atan2(b[1]-a[1],b[0]-a[0]);
     const mid=a.map((v,i)=>(v+b[i])/2),w=Math.hypot(b[0]-a[0],b[1]-a[1]);
     const blind=points===aisles[3]&&(j===2||j===3);
-    identify(batch,blind?'exterior.aisles.north.blocked':'exterior.aisles');
-    bay(batch,face(batch,...mid,angle),w,false,blind);
+    const paired=points===aisles[2]||points===aisles[3]&&j===points.length-1;
+    identify(batch,blind?'exterior.aisles.north.blocked':paired?'exterior.aisles.north.paired':'exterior.aisles');
+    bay(batch,face(batch,...mid,angle),w,false,blind,paired);
     // Interior lights are the inward faces of the same bays.
-    if(!blind)lancet(face(batch,...mid,angle+pi),0,2.2,.57,w*.52,8.06,2,0x93613b);
+    if(!blind)lancet(face(batch,...mid,angle+pi),0,2.2,.57,w*(paired?.371:.52),8.06,2,0x93613b);
     const roof=p=>[p[0],12.15,p[1]];
     // The porch is narrower than the transept behind it. End both
     // adjoining roof sheets at the step in plan instead of carrying a
@@ -1332,8 +1421,33 @@ export function buildElisabeth(batch){
     for(const sign of [-1,1]){
       const length=Math.abs(transept+9.5);
       const f=face(batch,38.7+sign*5.5,transept,-sign*pi/2);
-      f.box(stone,pale,side*sign*(length-5.5)/2,17.69,-.2,length-5.45,11.4,.4);
-      for(const u of [2.7,7.81])lancet(f,side*sign*u,14.15,.08,2.61,7.62);
+      if(side===1){
+        f.box(stone,pale,side*sign*(length-5.5)/2,17.69,-.2,length-5.45,11.4,.4);
+        for(const u of [2.7,7.81])lancet(f,side*sign*u,14.15,.08,2.61,7.62);
+        continue;
+      }
+      // One opening on each side of the north arm, centred on the
+      // interior star. End the wall at the back of the 66 cm front.
+      // A doubled face here gave a black joint from the west.
+      const key='exterior.transept.north.clerestory.',u=-sign*(length-10.38);
+      identify(batch,key+(sign<0?'west':'east'));
+      f.box(stone,pale,-sign*(length-5.5+.66)/2,17.69,-.2,length-5.5-.66,11.4,.4);
+      f.box('bandStone',pale,sign*-.371,17.69,.073,.927,11.4,.214);
+      f.box('bandStone',base,u,14.656,.054,10.487,.122,.151);
+      f.box('bandStone',pale,u,22.921,.068,10.487,.186,.253);
+      if(sign<0){
+        f.arch('bandStone',0xc7bcad,u,14.701,.038,2.98,6.77,2.24,.075,base);
+        for(const s of [-1,1]){
+          const path=q=>[u+s*1.662*(2*Math.cos(q*pi/3)-1),19.238+2.911*Math.sin(q*pi/3)];
+          moulding(f,'bandStone',pale,path,.107,.066,14);
+          f.box('bandStone',pale,u+s*1.662,16.958,.091,.13,4.589,.156);
+        }
+      }else{
+        lancet(f,u,17.6,.086,2.98,3.87,3);
+        for(let i=-1;i<=1;i++)f.arch('bandStone',pale,u+.993*i,14.731,.111,.911,2.714,.76,.081,trim);
+      }
+      rail(face(batch,38.7+sign*5.5,-19.88,-sign*pi/2),10.401,23.72,.112,9,.857);
+
     }
   }
   identify(batch,'exterior.roof');

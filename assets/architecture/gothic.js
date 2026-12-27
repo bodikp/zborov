@@ -194,3 +194,20 @@ export function piercedDiamond(f,x,y,z,w,h,depth,colour=0xe1d5c2){
     a=b;
   }
 }
+
+// Clockwise Roman hours in an elevation frame. Some stone dials use
+// four strokes for the fourth hour. The scale multiplies all strokes.
+export function romanHours(f,y,z,scale,ink,fourStrokes=false){
+  const roman=['XII','I','II','III',fourStrokes?'IIII':'IV','V','VI','VII','VIII','IX','X','XI'];
+  for(let n=0;n<12;n++){
+    const r=n*Math.PI/6;
+    const p=(t,u)=>[scale*(t*Math.sin(r)+u*Math.cos(r)),y+scale*(t*Math.cos(r)-u*Math.sin(r))];
+    for(let j=0;j<roman[n].length;j++){
+      const letter=roman[n][j],u=(j-(roman[n].length-1)/2)*.156;
+      if(letter==='I')f.strip('metal',ink,p(1.15,u),p(1.53,u),z,.054*scale);
+      else for(const s of [-1,1])f.strip('metal',ink,p(1.15,u+(letter==='V'?0:-s*.071)),
+        p(1.53,u+s*.071),z,.042*scale);
+      for(const t of [1.15,1.53])f.strip('metal',ink,p(t,u-.069),p(t,u+.069),z+.001,.032*scale);
+    }
+  }
+}

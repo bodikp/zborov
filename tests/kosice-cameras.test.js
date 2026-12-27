@@ -165,7 +165,10 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
     }
     // The low north dial projects beyond the tower. The two stages on
     // each side of the west gable must remain open through the wall.
-    const [dial]=new Raycaster(new Vector3(20,13.786,-32),new Vector3(0,0,1)).intersectObject(church);
+    const clock=new Raycaster(new Vector3(20,13.786,-32),new Vector3(0,0,1)).intersectObject(church);
+    const dial=clock.find(hit=>hit.object.name.endsWith(' · bandStone'));
+    assert(clock[0].object.name.endsWith(' · metal'));
+    assert(dial.point.z-clock[0].point.z>.05&&dial.point.z-clock[0].point.z<.15);
     assert(dial.point.z < -27.4 && dial.point.z > -27.8);
     for(const y of [16.1,21.2])for(const s of [-1,1]){
       const through=new Raycaster(new Vector3(13,y,-9.5+s*6.53),new Vector3(1,0,0),0,4.5);
@@ -218,6 +221,24 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
     north('53024365',620,[
       [308,41,'window'],[310,200,'window.tracery'],[309,271,'gallery'],[254,277,'gallery.spouts']
     ]);
+    // A visibility check from the provisional KE-WM-41185513 eye,
+    // kept outside the set of fitted comparison cameras.
+    const oblique=new Vector3(54.892,1.748,-37.735);
+    for(const [u,depth] of [[-2.481,.594],[-2.077,.392],[0,.621],[2.077,.392],[2.481,.594]]){
+      const target=new Vector3(38.7-u,2.92,-25.4-depth);
+      const [hit]=new Raycaster(oblique,target.sub(oblique).normalize()).intersectObject(church);
+      assert.equal(partAt(hit),cathedralId+'.exterior.transept.north.'+(u<0?'buttresses':'portal.jambs'));
+    }
+    for(const [x,y,name] of [[20.976,1.4,'entrance'],[19.556,7.55,'slits'],[20,13.78,'dial']]){
+      const [hit]=new Raycaster(new Vector3(x,y,-35),new Vector3(0,0,1)).intersectObject(church);
+      assert.equal(partAt(hit),cathedralId+'.exterior.tower.sigismund.north.'+name);
+    }
+    // The blind upper bay is directly opposite the glazed east head.
+    for(const sign of [-1,1]){
+      const [hit]=new Raycaster(new Vector3(38.7+sign*9,18.23,-19.612),new Vector3(-sign,0,0)).intersectObject(church);
+      assert.equal(partAt(hit),cathedralId+'.exterior.transept.north.clerestory.'+(sign<0?'west':'east'));
+      assert.equal(hit.object.name.endsWith(' · glass'),sign>0);
+    }
     for(const name of ['exterior.roof.crossing-spire','exterior.roof.crossing-spire.lantern',
       'exterior.roof.crossing-spire.pinnacles','interior.crossing.chairs',
       'interior.crossing.chandelier','interior.crossing.chandelier.upper-crown',
