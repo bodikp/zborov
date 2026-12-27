@@ -308,7 +308,14 @@ function portal(batch,f,kind){
         f.box(stone,trim,u,11.26,.163,.104,.33,.23);
         for(const sign of [-1,1])f.strip(stone,trim,[u,11.4],[u+sign*.198,11.76],.29,.053);
       }
-      f.strip(stone,trim,[s*.29,9.65],[0,10.4],.34,.13);
+      // The finial grows from the crown, with crockets on the stem.
+      f.strip('carvedStone',trim,[s*.253,8.928],[0,9.343],.34,.108);
+      f.box('carvedStone',base,s*.047,9.434,.307,.104,1.233,.186);
+      for(let i=0;i<4;i++){
+        const y=9.081+i*.228;
+        f.strip('carvedStone',pale,[0,y],[s*.123,y+.093],.429,.082);
+        f.ring('carvedStone',trim,s*.119,y+.132,.448,.058,.053,10);
+      }
     }
     // The shields meet the frieze on a stone backing. Keep the grille
     // inside the porch, with the paired doors behind it.
@@ -584,7 +591,7 @@ function hood(batch,f,u,y,z,rise){
       f.ring('bandStone',trim,v+.128*sign,h+.191,z+.079,.059,.084,8);
     }
   }
-  f.arch('bandStone',dark,u,y+.084,z+.011,.481,rise*.568,.392,.072,trim);
+  for(const s of [-1,1])f.arch('bandStone',base,u+s*.148,y+.084,z+.011,.214,rise*.463,.314,.044,trim);
   const [x,,v]=f.point(u,y,z-.294);
   finial(batch,x,v,y+rise-.231,.738);
 }
