@@ -89,7 +89,7 @@ function cell(batch,x0,x1,z0,z1,kind,outerEdge){
     [top-.32,.34,gold,'metal'],[top,.22,ash]]);
 }
 
-function arcades(batch,southWall){
+function arcades(batch,southWall,northWall){
   // The outer southern aisle ends against the cut-back chevet. Follow
   // its actual wall segments, stopping inside the masonry on each turn.
   const returnAt=x=>{
@@ -97,6 +97,13 @@ function arcades(batch,southWall){
     if(i<=0)return -4.14;
     const [a,b]=southWall[i-1],[c,d]=southWall[i];
     return Math.max(-4.14,b+(x-a)*(d-b)/(c-a)-.72);
+  };
+  // The north wall recedes across a single bay. A step at x=49.9
+  // exposed the metal roof from the pulpit side in KE-FM-335234.
+  const northAt=x=>{
+    const i=northWall.findIndex(p=>p[0]<=x);
+    const [a,b]=northWall[i-1],[c,d]=northWall[i];
+    return b+(x-a)*(d-b)/(c-a)+.303;
   };
   const d=elevation(batch);
   const stations=[24,28.6,33.2,44.2,49.9,55.65,61.4];
@@ -187,9 +194,9 @@ function arcades(batch,southWall){
         cell(batch,left,right,z,axis+10.48,'aisle',returnAt);
         continue;
       }
-      const outer=side>0?(j<5?19.6:13.4):(j>4?11.55:15.3);
+      const outer=side>0?(j<5?19.6:13.4):15.3;
       cell(batch,left,right,z,axis+side*10.48,'aisle');
-      cell(batch,left,right,axis+side*10.48,axis+side*outer,'aisle');
+      cell(batch,left,right,axis+side*10.48,axis+side*outer,'aisle',side<0&&j>3?northAt:null);
     }
   }
 }
@@ -1006,13 +1013,13 @@ function benches(batch){
   }
 }
 
-export function interior(batch,southWall){
+export function interior(batch,southWall,northWall){
   const d=elevation(batch);
   identify(batch,'interior.nave.pavement');
   d.box('diagonalFlags',pavementTint,39,.02,axis,45,.07,30.98);
   d.box('diagonalFlags',pavementTint,38.6,.02,3.8,10.68,.07,5.16);
   identify(batch,'interior.nave.arcades');
-  arcades(batch,southWall);
+  arcades(batch,southWall,northWall);
   identify(batch,'interior.choir');
   sanctuary(batch);
   identify(batch,'interior.gallery.west');

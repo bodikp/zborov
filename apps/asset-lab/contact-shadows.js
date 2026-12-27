@@ -24,7 +24,7 @@ export function contactShadows(renderer){
       }`,
     fragmentShader:`
       varying vec2 screen;
-      uniform sampler2D surface, rangeMap;
+      uniform highp sampler2D surface, rangeMap;
       uniform mat4 inverseLens;
       uniform vec2 resolution;
 
@@ -46,6 +46,12 @@ export function contactShadows(renderer){
         vec3 dy=tangentAt(p,vec2(0.,1./resolution.y));
         vec3 n=normalize(cross(dx,dy));
         float scale=-2.*inverseLens[1][1]*p.z/resolution.y;
+        // One step of the 24-bit depth attachment, in metres. A distant
+        // sloping plane becomes a staircase when this is close to a pixel.
+        // Fade the effect before those steps become false vertical shadows.
+        float quantum=2.*abs(inverseLens[2][3])*p.z*p.z/16777215.;
+        float confidence=1.-smoothstep(.09,.46,quantum/scale);
+        if(confidence<=0.)return 1.;
         float radius=min(.91/scale,54.);
         if(radius<1.5)return 1.;
         float angle=1.5707963*mod(gl_FragCoord.x+2.*gl_FragCoord.y,4.);
@@ -60,10 +66,10 @@ export function contactShadows(renderer){
           if(any(lessThanEqual(q,vec2(0.)))||any(greaterThanEqual(q,vec2(1.))))continue;
           vec3 d=positionAt(q)-p;
           float dist=length(d);
-          float h=max(0.,(dot(n,d)-.0028)/max(dist,.0001)-.083);
+          float h=max(0.,(dot(n,d)-.0028-quantum*.55)/max(dist,.0001)-.083);
           sum+=h*(1.-smoothstep(.23,1.16,dist));
         }
-        return max(.29,exp(-3.18*sum/32.));
+        return mix(1.,max(.29,exp(-3.18*sum/32.)),confidence);
       }
       void main(){
         vec4 src=texture2D(surface,screen);

@@ -1063,26 +1063,50 @@ export function buildElisabeth(batch){
     tower(batch,s<0);
   }
   identify(batch,'exterior.roof.crossing-spire');
-  // The gridded returns bound the profile. A narrow octagonal crown
-  // stands over the open stage, with a separate ring of eight pinnacles.
-  turn(batch,38.7,-9.5,[[29.7,2.342],[32.62,2.396,bronze,'metal'],[33.14,2.017,base],
-    [33.34,2.079,bronze,'metal'],[33.461,0,dark,'metal']]);
+  // KE-WM-11314642 shows daylight behind the lower posts. The core,
+  // louvres above them and paired projecting tips read in both south
+  // views. Keep the narrow peak and the eight outer pins on the DMP frame.
+  const copper=0x53615d;
+  turn(batch,38.7,-9.5,[[29.7,2.342],[32.62,2.396,copper,'patinatedSheet'],[33.14,2.017,base],
+    [33.34,2.079,bronze,'metal'],[33.461,1.18,copper,'patinatedSheet'],
+    [35.396,1.126,0x354241,'patinatedSheet'],[36.292,1.577,copper,'patinatedSheet'],
+    [36.818,1.661,0x36403b,'patinatedSheet']]);
   turn(batch,38.7,-9.5,[[36.714,0],[36.714,2.186,bronze,'metal'],[37.11,2.096,base],
     [37.35,2.221,bronze,'metal'],[37.613,1.806,0x505b5b,'patinatedSheet'],
     [41.68,1.273,0x495352,'patinatedSheet'],[47.39,.082,0x685b59,'patinatedSheet'],[48,0,gold,'metal']]);
   for(let i=0;i<8;i++){
     const a=i*pi/4;
+    identify(batch,'exterior.roof.crossing-spire.lantern');
     const f=face(batch,38.7-1.816*Math.sin(a),-9.5+1.816*Math.cos(a),a);
+    // Rib the octagonal apron where the two roof valleys join.
+    f.box('metal',copper,0,31.335,.382,.086,2.452,.17);
+    for(const t of [-1,1])f.box('metal',bronze,.483*t,31.379,.38,.049,2.343,.087);
+    for(let j=0;j<7;j++){
+      const y=37.62+j*.267;
+      f.quad('patinatedSheet',copper,[-.643,y,-.113],[.643,y,-.113],[.643,y+.173,-.295],[-.643,y+.173,-.295]);
+      f.box('metal',0x66706a,0,y,-.112,1.285,.037,.055);
+    }
+    f.pane('metal',0x1c2426,0,38.474,-.302,1.312,1.961);
+    for(const y of [37.529,39.426]){
+      f.box('metal',copper,0,y,-.125,1.456,.087,.342);
+      f.box('metal',bronze,0,y-.067,-.114,1.438,.058,.39);
+    }
+    for(const y of [36.541,39.348]){
+      f.strip('metal',copper,[.682,y],[1.024,y+.121],.233,.094);
+      f.box('metal',bronze,.734,y,.362,.122,.117,.694);
+    }
     for(const s of [-1,1]){
       f.box('metal',bronze,s*.691,35,.018,.176,3.812,.336);
       f.strip('metal',bronze,[s*.659,33.412],[-s*.655,36.626],.043,.076);
     }
     ogee(f,'metal',0x453e37,0,35.481,.232,1.352,1.253,.091);
     f.ring('metal',dark,0,34.963,.13,.296,.092,13);
+    identify(batch,'exterior.roof.crossing-spire.pinnacles');
     const [x,,z]=f.point(.738,0,.058);
     turn(batch,x,z,[[36.929,.23],[37.816,.231,bronze,'metal'],[38.145,.293,base,'metal'],
       [39.85,.157,bronze,'metal'],[40.116,.181,base,'metal'],[42.14,.084,bronze,'metal'],
       [42.26,.121,gold,'metal'],[42.675,0,bronze,'metal']],6);
+    identify(batch,'exterior.roof.crossing-spire');
     for(let j=0;j<14;j++){
       const t=j/14,y=37.61+9.76*t;
       const path=v=>[38.7+(1.789-1.701*v)*Math.cos(a+pi/8),37.61+9.76*v,
@@ -1092,5 +1116,5 @@ export function buildElisabeth(batch){
       if(!(j%2))turn(batch,u[0],u[2],[[y,.122],[y+.196,.024,bronze,'metal']]);
     }
   }
-  interior(batch,aisles[1]);
+  interior(batch,aisles[1],aisles[3]);
 }
