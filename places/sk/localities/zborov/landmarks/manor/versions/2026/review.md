@@ -10,7 +10,7 @@ achieved:
 
 [Brief and decisions](brief.md) · [Evidence](evidence.json)
 
-**Shared finish pass based on `e1c9fe5`.** Inspected S21 and S22 at their registered poses in successive Cycles renders. The first roof looked pink. Reducing the reflected sky and raising roughness restored the red-brown slope. The tower field is quieter over the cuts. The dormer still sits differently and the windows need more recess depth. In S23 the inner surfaces remain dry and the threshold is too high. Ignore visitors and display content. See the [shared tests](../../../../../../../../docs/landmarks/surface-review.md).
+**Shared finish pass based on `e1c9fe5`.** Inspected S21 and S22 at their registered poses in successive Cycles renders. The first roof looked pink. Reducing the reflected sky and raising roughness restored the red-brown slope. The tower field is quieter over the cuts. The dormer still sits differently and the windows need more recess depth. In S23 the inner surfaces remain dry and the threshold is too high. Ignore visitors and display content. See the [shared tests](../../../../../../../../assets/materials/architectural-finishes/versions/base/surface-review.md).
 
 **Released finishes**
 
@@ -41,7 +41,7 @@ The saved tower control at local (−6.5, 15.15, 10.5) differs from the isolated
 | S21 | 4 px left, 14 px low | 4 px left, 4 px low |
 | S22 | 7 px left, 2 px low | 7 px left, 7 px high |
 
-Confirm whether the marked feature is the roof tip or an ornament before updating the control. No cameras were refitted. The [surface trial](../../../../../../../../docs/landmarks/surface-review.md) supports adapting existing roof, plaster and floor recipes. The vestibule still lacks a fitted second angle.
+Confirm whether the marked feature is the roof tip or an ornament before updating the control. No cameras were refitted. The [surface trial](../../../../../../../../assets/materials/architectural-finishes/versions/base/surface-review.md) supports adapting existing roof, plaster and floor recipes. The vestibule still lacks a fitted second angle.
 
 #### Compare
 

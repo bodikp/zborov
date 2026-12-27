@@ -42,7 +42,7 @@ if (district) {
   document.title='Bardejov district photos · Asset Lab';
   $('place').textContent='Bardejov district, Slovakia   /   Regional references';
   $('summary').textContent='Compare house shapes, finishes and street edges across villages. Dates describe the photographs. Choose a view set to study a feature.';
-  $('buildLink').href='https://github.com/bodikp/zborov/blob/main/bardejov/evidence/README.md';
+  $('buildLink').href='https://github.com/bodikp/zborov/blob/main/evidence/collections/bardejov-district/README.md';
   $('buildLink').textContent='Survey notes';
   $('surveyLink').href='bardejov-coverage.csv';
   $('surveyLink').download='bardejov-coverage.csv';

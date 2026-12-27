@@ -5,7 +5,7 @@ import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {scopedStudies, zborov, district, examples, kosice} from '../apps/asset-lab/study-scopes.js';
 import {listedScenes} from './reconstruction.mjs';
-import {districtPhotos} from '../bardejov/inventory.mjs';
+import {districtPhotos} from '../places/sk/districts/bardejov/inventory.mjs';
 import {kosicePhotos} from '../places/sk/localities/kosice/inventory.mjs';
 import {readCollections} from '../research/collections.mjs';
 import {readPairs} from '../research/find.mjs';

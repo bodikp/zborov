@@ -1,0 +1,21 @@
+{
+  "sources": [
+    {"id": "SJ-01", "use": "support", "notes": "Roofed enclosure, slender posts, raised base and figure mass", "limits": "One small, oblique background view. Exclude flood level, vehicles and passers-by."},
+    {"id": "SJ-05", "use": "support", "notes": "Two adjoining gable faces and a slender cross", "limits": "Ignore people, wires and the school roof behind. Only the upper case is unobscured."},
+    {"id": "SJ-06", "use": "context", "notes": "Street setting and roof silhouette", "limits": "Low light and traffic. Same event as SJ-01 and SJ-05."},
+    {"id": "SJ-07", "use": "support", "notes": "Monument identity and register cross-check", "limits": "Preserve both suffixes. Neither record dates the canopy or provides a measured orientation."},
+    {"id": "SJ-08", "use": "support", "notes": "Monument identity and register cross-check", "limits": "Preserve both suffixes. Neither record dates the canopy or provides a measured orientation."},
+    {"id": "SJ-02", "use": "support", "notes": "Position and identity", "limits": "The plan gives 1816 for the statue only. The node gives a position, not a survey."},
+    {"id": "SJ-03", "use": "support", "notes": "Position and identity", "limits": "The plan gives 1816 for the statue only. The node gives a position, not a survey."},
+    {"id": "SJ-04", "use": "context", "notes": "Board site 4 and the Kamenec approach", "limits": "Schematic placement only."},
+    {"id": "VH-UPN", "use": "context", "notes": "Board site 4 and the Kamenec approach", "limits": "Schematic placement only."},
+    {"id": "ML-SEAM", "use": "support", "notes": "Roof, base and post analogues", "limits": "Colours, species and exact materials remain provisional."},
+    {"id": "ML-SANDSTONE", "use": "support", "notes": "Roof, base and post analogues", "limits": "Colours, species and exact materials remain provisional."},
+    {"id": "ML-PAINTED", "use": "support", "notes": "Roof, base and post analogues", "limits": "Colours, species and exact materials remain provisional."},
+    {"id": "ML-CONCRETE", "use": "support", "notes": "Roof, base and post analogues", "limits": "Colours, species and exact materials remain provisional."},
+    {"id": "ML-LIMEWASH", "use": "support", "notes": "Roof, base and post analogues", "limits": "Colours, species and exact materials remain provisional."},
+    {"id": "ML-SMOOTH", "use": "support", "notes": "Roof, base and post analogues", "limits": "Colours, species and exact materials remain provisional."},
+    {"id": "ML-PLANED", "use": "support", "notes": "Roof, base and post analogues", "limits": "Colours, species and exact materials remain provisional."},
+    {"id": "ML-LAWN", "use": "support", "notes": "Roof, base and post analogues", "limits": "Colours, species and exact materials remain provisional."}
+  ]
+}

@@ -3,12 +3,11 @@ import assert from 'node:assert/strict';
 import {existsSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {cathedralViews} from '../places/sk/localities/kosice/register.mjs';
-import {readKosice} from '../places/sk/localities/kosice/inventory.mjs';
 import {readSources} from '../research/find.mjs';
 import {studies} from '../assets/scenes/heritage.js';
 import {registerLandmarks} from './landmark-register.mjs';
 
-const root = new URL('../docs/landmarks/', import.meta.url);
+const root = new URL('../places/sk/', import.meta.url);
 function read(path) {
   const file = new URL(path, root);
   const text = readFileSync(file, 'utf8');
@@ -46,7 +45,7 @@ export function inventory(text, site, sources, views, write = false) {
     const camera = view?.site !== site ? '—' : view.points?.length ? 'Fitted' : view.pose ? 'Estimated' : 'Unplaced';
     const link = url?.replaceAll('(', '%28').replaceAll(')', '%29');
     const label = link ? '[' + id + '](' + link + ')' : id;
-    const output = '| ' + label + ' | ' + source.date + ' | ' + camera + ' | ' + row.at(-1) + ' |';
+    const output = '| ' + label + ' | ' + (source.date==='Undated' && id.startsWith('KE-') ? '—' : source.date) + ' | ' + camera + ' | ' + row.at(-1) + ' |';
     if (!write) assert.equal(line, output, where + ' Refresh ' + id + ' with npm run check:evidence -- --write');
     records.set(id, {camera, type: source.type, year: view?.year ?? 2026});
     return output;
@@ -64,7 +63,7 @@ function timeRange(text) {
   return H * 3600 + M * 60 + S > h * 3600 + m * 60 + s;
 }
 
-export function checkVersion(text, path, records) {
+export function checkVersion(text, path, records, selection) {
   const used = new Map();
   const decisions = [];
   let section;
@@ -78,26 +77,26 @@ export function checkVersion(text, path, records) {
       assert.equal(row.length, 5, where + ' Document choice, confidence and verification');
       decisions.push({where, ids: row[1].split(/\s+/)});
     }
-    if (section !== 'Source selection' || row[0] === 'Sources') continue;
-    assert.equal(row.length, 4, where + ' Document feature and limits');
-    const [ids, role, feature, limits] = row;
+  }
+  for (const {id, use, partial, camera, notes, limits} of selection) {
+    const where = path + ' · ' + id;
+    const role = partial ? 'Partial' : use[0].toUpperCase() + use.slice(1);
+    assert(notes && limits, where + ' Document feature and limits');
+    assert(!partial || use === 'compare', where + ' Partial requires compare');
     assert(roles.includes(role), where + ' Unknown use ' + role);
     if (role === 'Partial') assert(/\b(ignore|exclude)\s+\w/i.test(limits), where + ' Specify what to ignore');
-    for (const id of ids.split(/\s+/)) {
-      const record = records.get(id);
-      assert(record, where + ' Missing inventory entry for ' + id);
-      if (role === 'Compare' || role === 'Partial') {
-        // A historical exposure may have separate poses for different models.
-        assert(path.endsWith('/'+(record.year??2026)+'.md') && record.camera === 'Fitted', where + ' No fitted camera for this state ' + id);
-      }
-      if (record.type === 'video' && positive.has(role)) {
-        assert(timeRange(feature + ' ' + limits), where + ' Give a valid video time range for ' + id);
-      }
-      const prior = used.get(id);
-      // A photo can constrain geometry and separately inform a material.
-      assert(!prior || (positive.has(prior) && positive.has(role)), where + ' Conflicting uses for ' + id);
-      used.set(id, role);
+    const record = records.get(id);
+    assert(record, where + ' Missing inventory entry for ' + id);
+    if (use === 'compare') {
+      assert.equal(camera, id, where + ' Missing camera');
+      assert(path.endsWith('/'+(record.year??2026)+'/brief.md') && record.camera === 'Fitted', where + ' No fitted camera for this state ' + id);
     }
+    if (record.type === 'video' && positive.has(role)) {
+      assert(timeRange(notes + ' ' + limits), where + ' Give a valid video time range for ' + id);
+    }
+    const prior = used.get(id);
+    assert(!prior || (positive.has(prior) && positive.has(role)), where + ' Conflicting uses for ' + id);
+    used.set(id, role);
   }
   const missing = [...records.keys()].filter(id => !used.has(id));
   assert(!missing.length, path + ' Unclassified sources ' + missing.join(' '));
@@ -111,14 +110,9 @@ export function checkVersion(text, path, records) {
 
 export function checkEvidence(write = false) {
   const sources = new Map(readSources().map(({en}) => [en.id, en]));
-  // Košice images retain native IDs alongside paired registers and new source collections.
-  for (const {id,date,sourceUrl} of readKosice().rows) {
-    assert(!sources.has(id), 'Repeated research ID ' + id);
-    sources.set(id, {type:'image',date:date || '—',links:[{url:sourceUrl}]});
-  }
   const views = new Map([...registerLandmarks(),...cathedralViews()].map(v => [v.id, v]));
   const summary = [];
-  const index = read('README.md');
+  const index = read('landmarks.md');
   const sites = [...index.matchAll(/\]\(([^)]+)\/evidence\.md\)/g)].map(m=>m[1]);
   for (const site of sites.sort()) {
     assert(index.includes('](' + site + '/evidence.md)'), 'Missing landmark index link for ' + site);
@@ -137,45 +131,23 @@ export function checkEvidence(write = false) {
     }
     const {text, records} = inventory(original, key, sources, local, write);
     if (write && original !== text) writeFileSync(new URL(path, root), text);
-    if (site.startsWith('../')) {
-      const versions=readdirSync(new URL(site+'/versions/',root)).sort();
-      assert(versions.length,site+' No versions');
-      for(const year of versions){
-        const dir=site+'/versions/'+year+'/';
-        const file=dir+'brief.md';
-        assert(text.includes('](versions/'+year+'/brief.md)'),path+' Missing state '+year);
-        assert(index.includes(']('+file+')'),'Missing index link to '+file);
-        const selection=JSON.parse(read(dir+'evidence.json')).sources;
-        const matched=new Set();
-        const rows=selection.map(({id,use,camera,partial,notes,limits})=>{
-          if(use==='compare'){
-            assert.equal(camera,id,file+' Missing camera for '+id);
-            matched.add(id);
-          }
-          const role=partial?'Partial':use[0].toUpperCase()+use.slice(1);
-          return '| '+[id,role,notes,limits].join(' | ')+' |';
-        });
-        if(matched.size){
-          const cameras=JSON.parse(read(dir+'cameras.json'));
-          assert.deepEqual(new Set(cameras.ids),matched);
-          assert(existsSync(new URL(dir+cameras.register,root)));
-        }
-        const brief=read(file).replace('## Source selection','## Source selection\n'+rows.join('\n'));
-        assert(read(dir+'review.md').includes('achieved:'));
-        const label=key+'/versions/'+year+'.md';
-        const count=checkVersion(brief,label,records);
-        summary.push(label+' · '+records.size+' sources classified · '+count+' decisions');
+    const versions = readdirSync(new URL(site+'/versions/',root)).sort();
+    assert(versions.length,site+' No versions');
+    for (const year of versions) {
+      const dir = site+'/versions/'+year+'/';
+      const file = dir+'brief.md';
+      assert(text.includes('](versions/'+year+'/brief.md)'),path+' Missing state '+year);
+      assert(index.includes(']('+file+')'),'Missing index link to '+file);
+      const selection = JSON.parse(read(dir+'evidence.json')).sources;
+      const count = checkVersion(read(file),file,records,selection);
+      const matched = new Set(selection.filter(s=>s.use==='compare').map(s=>s.camera));
+      if (matched.size) {
+        const cameras = JSON.parse(read(dir+'cameras.json'));
+        assert.deepEqual(new Set(cameras.ids),matched);
+        assert(existsSync(new URL(dir+cameras.register,root)));
       }
-      continue;
-    }
-    const versions = readdirSync(new URL(site + '/versions/', root)).filter(name => name.endsWith('.md')).sort();
-    assert(versions.length, site + ' No versions');
-    for (const version of versions) {
-      const file = site + '/versions/' + version;
-      assert(text.includes('](versions/' + version + ')'), path + ' Missing link to ' + version);
-      assert(index.includes('](' + file + ')'), 'Missing index link to ' + file);
-      const count = checkVersion(read(file), file, records);
-      summary.push(file + ' · ' + records.size + ' sources classified · ' + count + ' decisions');
+      assert(read(dir+'review.md').includes('achieved:'));
+      summary.push(key+'/versions/'+year+'/brief.md · '+records.size+' sources classified · '+count+' decisions');
     }
   }
   return summary;

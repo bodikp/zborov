@@ -2,7 +2,8 @@
 import {fileURLToPath} from 'node:url';
 import {readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
-import {validateImages} from '../../../../tools/build-images.mjs';
+import {validateImages} from '../../../../tools/image-records.mjs';
+import {imageBatches} from '../../../../research/collections.mjs';
 
 const root = import.meta.dirname;
 const evidence = root+'/../../../../evidence/collections/kosice';
@@ -27,12 +28,12 @@ function cathedralReview(ids){
 }
 
 export function readKosice() {
-  const files = readdirSync(evidence+'/images').filter(n=>n.endsWith('.json')).sort();
-  const collections = files.map(n=>JSON.parse(read('images/'+n)));
+  const batches = imageBatches('kosice');
+  const files = batches.map(batch=>batch.name);
+  const collections = batches.map(batch=>batch.rows);
   const rows = collections.flat();
   const ids = validateImages(rows);
-  const existing = readdirSync(evidence+'/../../images').filter(n=>n.endsWith('.json'))
-    .flatMap(n=>JSON.parse(read('../../images/'+n)));
+  const existing = imageBatches('zborov').flatMap(batch=>batch.rows);
   validateImages([...existing,...rows]);
   const sets = JSON.parse(read('sets.json'));
   const review=cathedralReview(ids);

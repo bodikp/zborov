@@ -12,7 +12,7 @@ target:
 
 # St Sophia · 1955
 
-[Inventory](../../evidence.md) · [How to update](../../../../../../../../docs/landmarks/README.md) · Postwar exterior · village model
+[Inventory](../../evidence.md) · [How to update](../../../../../../landmarks.md) · Postwar exterior · village model
 
 Check the non-modern branch of [heritage.js](../../../../../../../../packages/world/heritage.js) at `start(1)` through [valley.js](../../../../../../../../packages/world/valley.js). This is a damaged church beside a separate ruined residence. Their roof histories differ. Use the [1955 reconstruction notes](../../../../../../../../research/landmarks/rakoczi-manor.md#what-to-show-in-1955).
 

@@ -19,7 +19,7 @@ const { materialPhotos } = await import('./material-photos.mjs');
 await writeFile('dist/material-photos.js','export default '+JSON.stringify(materialPhotos())+';');
 (await import('./build-discovery.mjs')).buildDiscovery();
 const villagePhotos = (await import('./build-images.mjs')).buildImages();
-await copy('bardejov/evidence/coverage.csv','bardejov-coverage.csv');
+await copy('evidence/collections/bardejov-district/coverage.csv','bardejov-coverage.csv');
 const {packStudies}=await import('./study-plates.mjs');
 packStudies();
 packStudies(Object.keys((await import('../assets/scenes/property-studies.js')).studies),true);

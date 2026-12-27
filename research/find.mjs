@@ -1,5 +1,5 @@
 // One result per source, in the requested language. All checks are offline.
-import { collectionRecord, readCollections } from './collections.mjs'
+import { collectionRecord, imageSources, readCollections } from './collections.mjs'
 import { readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -94,8 +94,21 @@ export function readPairs(base = root) {
 
 export function readSources(base = root) {
   const pairs = readPairs(base)
-  const collections = readCollections(dirname(base), pairs.map(({en}) => en.id))
-  return pairs.concat(Array.from(collections.values(), source => ({en: collectionRecord(source)})))
+  const images = imageSources(dirname(base))
+  // An image can already be cited by the paired research register. Keep its
+  // historical date and citation, adding the inventory as a second locator.
+  for (const pair of pairs) {
+    const image = images.get(pair.en.id)
+    if (!image) continue
+    const {file, notes} = collectionRecord(image)
+    for (const row of [pair.en, pair.sk]) {
+      row.inventory = file
+      row.notes += ' · ' + notes
+    }
+    images.delete(pair.en.id)
+  }
+  const collections = readCollections(dirname(base), [...images.keys(), ...pairs.map(({en}) => en.id)])
+  return pairs.concat(Array.from([...collections.values(), ...images.values()], source => ({en: collectionRecord(source)})))
 }
 
 if (cli) {

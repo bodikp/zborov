@@ -1,7 +1,7 @@
 // Regional examples are deliberately separate from the local survey counts.
 import {familyViews} from '../../assets/scenes/house-row.js';
 import {familyById} from '../../assets/architecture/catalog.js';
-import {districtPhotos} from '../../bardejov/inventory.mjs';
+import {districtPhotos} from '../../places/sk/districts/bardejov/inventory.mjs';
 
 const notes={
   end:['BJ-WM-170563186 BJ-FM-191734',

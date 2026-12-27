@@ -1,0 +1,22 @@
+{
+  "id": "sk.zborov.rakoczi",
+  "version": "1910",
+  "kind": "landmark",
+  "entry": {
+    "path": "../../../../../../../../assets/scenes/heritage.js",
+    "export": "buildStudy"
+  },
+  "parameters": {
+    "current": {
+      "type": "study",
+      "id": "rakoczi"
+    },
+    "cpu": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "dependencies": [],
+  "modelKey": "rakoczi",
+  "era": "1910"
+}

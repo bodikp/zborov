@@ -1,0 +1,20 @@
+{
+  "places": [
+    "sk.kosice"
+  ],
+  "imageFiles": [
+    "commons-historical.json",
+    "commons.json",
+    "drawings.json",
+    "fortepan.json",
+    "freemap.json",
+    "galleries.json",
+    "hungaricana.json",
+    "imhd.json",
+    "interiors.json",
+    "panoramas.json",
+    "parish.json",
+    "tasr.json"
+  ],
+  "sources": []
+}

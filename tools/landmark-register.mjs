@@ -5,7 +5,7 @@ export function registerLandmarks(){
   const views=JSON.parse(read('assets/scenes/landmark-views.json'));
   const records=[];
   let site;
-  for(const line of read('docs/landmarks-2026.md').split('\n')){
+  for(const line of read('evidence/collections/zborov/cameras.md').split('\n')){
     if(line.startsWith('## ')){
       site=line.startsWith('## St Sophia')?'sophia':line.startsWith('## Šerédy')?'manor':
         line.startsWith('## St Margaret')?'margaret':line.startsWith('## St Anne')?'chapel':null;

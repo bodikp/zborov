@@ -1,10 +1,10 @@
 # Existing landmark tables
 
-These details apply to the [existing inventories](../../../../docs/landmarks/README.md) parsed by [the offline reader](../../../../tools/landmark-evidence.mjs). New version files use [the common record](../../world-building/references/deliverables.md) and [selected evidence](../../research-evidence/SKILL.md#selection-for-a-version). No new subject needs a duplicate historical table.
+These details apply to the [existing inventories](../../../../places/sk/landmarks.md) parsed by [the offline reader](../../../../tools/landmark-evidence.mjs). New version files use [the common record](../../world-building/references/deliverables.md) and [selected evidence](../../research-evidence/SKILL.md#selection-for-a-version). No new subject needs a duplicate historical table.
 
 The reader resolves the original research register and Košice image IDs. For a change within a legacy table, preserve the stable site key and revision history. Use `npm run check:evidence` for a read-only check. Inspect any generated diff before committing.
 
-Open the [inventory and every affected period file](../../../../docs/landmarks/README.md) before changing geometry, materials, furnishings or placement. Add new observations to the inventory as `| ID | Observation and limits |`. Run `npm run check:evidence -- --write` to refresh links, dates and camera labels. It preserves the observation and reports incomplete selections until all versions account for the ID. A dash means there is no camera record for this landmark. **Unplaced** means the study carries the record but lacks a pose.
+Open the [inventory and every affected period file](../../../../places/sk/landmarks.md) before changing geometry, materials, furnishings or placement. Add new observations to the inventory as `| ID | Observation and limits |`. Run `npm run check:evidence -- --write` to refresh links, dates and camera labels. It preserves the observation and reports incomplete selections until all versions account for the ID. A dash means there is no camera record for this landmark. **Unplaced** means the study carries the record but lacks a pose.
 
 The existing reader requires a disposition for every ID in the site's **curated inventory** per state. This inventory is a selection from the wider catalogue. Shared limits allow grouped IDs. A held-out test can be marked in the limits. The partial label corresponds to a scoped comparison in new selections.
 

@@ -1,0 +1,11 @@
+{
+  "places": [
+    "sk.bardejov-district"
+  ],
+  "imageFiles": [
+    "streets.json",
+    "district.json",
+    "validation.json"
+  ],
+  "sources": []
+}

@@ -1,6 +1,6 @@
 # Šerédy manor · evidence
 
-[Workflow](../../../../../../docs/landmarks/README.md) · [1955](versions/1955/brief.md) · [2026](versions/2026/brief.md)
+[Workflow](../../../../landmarks.md) · [1955](versions/1955/brief.md) · [2026](versions/2026/brief.md)
 
 **Kaštieľ Šerédiovcov** · `manor` · [site frame 0](../../../../../../packages/world/heritage.js). The village manor is distinct from the residence attached to [St Sophia](../sophia/evidence.md) and the hilltop castle. The exhibition covers the Makovica estate. Its objects do not establish how this house was furnished in 1955.
 

@@ -10,7 +10,7 @@ achieved:
 
 [Brief and decisions](brief.md) · [Evidence](evidence.json)
 
-**Shared finish pass based on `e1c9fe5`.** Compared R38 and every view from R46 through R57 by eye at the saved poses. The updated roof reads redder against the pale field in R38. R46, R56 and R57 show warmer vaults on the last pass, though the simulated galleries still have too much dark edging. R47, R48 and R49 retain a dry pier base and less floor speckle. The chairs and windows differ in R50, R51 and R55. R52, R53 and R54 still show a skewed platform edge, an overly regular memorial and missing local wall losses. Leave those losses unpainted until their date and position are secure. See the [shared tests](../../../../../../../../docs/landmarks/surface-review.md).
+**Shared finish pass based on `e1c9fe5`.** Compared R38 and every view from R46 through R57 by eye at the saved poses. The updated roof reads redder against the pale field in R38. R46, R56 and R57 show warmer vaults on the last pass, though the simulated galleries still have too much dark edging. R47, R48 and R49 retain a dry pier base and less floor speckle. The chairs and windows differ in R50, R51 and R55. R52, R53 and R54 still show a skewed platform edge, an overly regular memorial and missing local wall losses. Leave those losses unpainted until their date and position are secure. See the [shared tests](../../../../../../../../assets/materials/architectural-finishes/versions/base/surface-review.md).
 
 **Released finishes**
 
@@ -43,7 +43,7 @@ Start with a single side bay seen in R46, R48 and R56. The barrel and flat galle
 - At 485 px in R53 the lintel centre is 4 px left and 2 px high. The rear floor corner is 72 px left and 11 px low. Check the identity of the corner and the wide-angle crop.
 - At 485 px in R54 the medallion point is 1 px left and 3 px high. The adjacent 4.03 pier point is 86 px left and 51 px high. Preserve the three bay centres until the pier can be checked from the reverse view.
 
-The [surface trial](../../../../../../../../docs/landmarks/surface-review.md) favours short warm pavers, veined grey trim and quieter plaster in R47, R48, R50 and R53. R38 still needs a shaped metal edge. Dimensions, stone type and pigment remain provisional.
+The [surface trial](../../../../../../../../assets/materials/architectural-finishes/versions/base/surface-review.md) favours short warm pavers, veined grey trim and quieter plaster in R47, R48, R50 and R53. R38 still needs a shaped metal edge. Dimensions, stone type and pigment remain provisional.
 
 #### Compare
 

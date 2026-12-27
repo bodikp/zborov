@@ -24,10 +24,10 @@ Run `node places/sk/localities/kosice/register.mjs` for the mean pixel distances
 
 ## Check the surfaces and lighting
 
-The **2000+** label for St Margaret and St Anne gives the comparison era. The village uses its existing `2026` model slot. Each source keeps its actual date or dating limits. Use the [church brief](../../../../docs/landmarks/margaret/versions/2026.md#parity-brief) and [chapel brief](../../../../docs/landmarks/chapel/versions/2026.md#parity-brief) to pick the relevant features.
+The **2000+** label for St Margaret and St Anne gives the comparison era. The village uses its existing `2026` model slot. Each source keeps its actual date or dating limits. Use the [church brief](../../../../places/sk/localities/zborov/landmarks/margaret/versions/2026/brief.md#parity-brief) and [chapel brief](../../../../places/sk/localities/zborov/landmarks/chapel/versions/2026/brief.md#parity-brief) to pick the relevant features.
 
 - Compare [the church portal](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#M02) with [the north return](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#M03). In [M01](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#M01) check where the chapel obscures the tower. The blue sky and sun direction are estimates.
-- Inside St Margaret, check the [nave](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-153) and [vestibule](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-155) against the 2011 photos. The [chandelier](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-154) has an estimated camera. Read the [parity brief](../../../../docs/landmarks/margaret/versions/2026.md#parity-brief) first.
+- Inside St Margaret, check the [nave](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-153) and [vestibule](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-155) against the 2011 photos. The [chandelier](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-154) has an estimated camera. Read the [parity brief](../../../../places/sk/localities/zborov/landmarks/margaret/versions/2026/brief.md#parity-brief) first.
 - At St Anne, compare the [street fanlight](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-158), [east slab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-159) and [side lunette](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-ANNE-08). These 2012 photographs show a different paint scheme from the cream frieze and ochre trim in the municipal views.
 - Open [St Sophia from the road](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R38) and [the manor from the other side](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#S22). **Grounds** hides the approximate planting, lamps and low wall so you can see the whole façade. These objects are excluded from picking and the survey. Their positions and the weather are estimates.
 - Check [the nave](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R50) and [the manor stairs](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#S23). Toggle **Cycles lighting** with the camera held still. A precomputed diffuse map accounts for window light, warm fittings, surface colour bounce and occlusion. The moving camera still sees real geometry. The bake uses open portals. Changing the door panels leaves the diffuse light fixed.
@@ -53,7 +53,7 @@ The [Cycles study](../../../../tools/landmark-cycles.py) shares the registered c
 
 ## Coverage
 
-The [catalogue](../../../../docs/landmarks-2026.md) contains 115 entries across the four landmarks. All 115 can be opened here, with 75 saved viewpoints. They include alternate crops, construction photos, postcards, artwork and views of the former Rákóczi estate.
+The [catalogue](../../../../evidence/collections/zborov/cameras.md) contains 115 entries across the four landmarks. All 115 can be opened here, with 75 saved viewpoints. They include alternate crops, construction photos, postcards, artwork and views of the former Rákóczi estate.
 
 | Site | Records | Fitted | Estimated | Unplaced | Matched points |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -104,7 +104,7 @@ The readout averages the straight-line distance between each measured pixel and 
 | R52 | Sanctuary elevation | 4.90% |
 | R59 | Gallery looking down at stage and seating | 5.37% |
 
-Turn on **Points** in LM-153 and LM-155. Blue squares mark features kept out of the camera fit. The mean error at those points is 1.63% for the four nave checks and 0.30% for the three vestibule checks. The largest miss is at the partly hidden nave arch. The [first five rounds](../../../../docs/landmarks/parish-iterations.md) and [rounds 6–15](../../../../docs/landmarks/parish-rounds-6-15.md) record the separate resemblance and realism verdicts. The camera export keeps the reserved coordinates in `checks` when the registered dimensions are unchanged.
+Turn on **Points** in LM-153 and LM-155. Blue squares mark features kept out of the camera fit. The mean error at those points is 1.63% for the four nave checks and 0.30% for the three vestibule checks. The largest miss is at the partly hidden nave arch. The [first five rounds](../../../../places/sk/localities/zborov/landmarks/margaret/versions/2026/reviews/parish-iterations.md) and [rounds 6–15](../../../../places/sk/localities/zborov/landmarks/margaret/versions/2026/reviews/parish-rounds-6-15.md) record the separate resemblance and realism verdicts. The camera export keeps the reserved coordinates in `checks` when the registered dimensions are unchanged.
 
 R59 has the largest mean discrepancy, particularly at the seats and pier mouldings. In R54 the pier sits too close to the memorial in projection. In S23 check the depth of the entrance and the height of the landing against the door on the right. The model simplifies the exhibits and stair railings.
 
@@ -120,7 +120,7 @@ In the parish studies **Grounds** shows the neighbouring building at its survey 
 
 For Košice see the [cathedral register](#košice). The following placement and grid conventions describe Zborov.
 
-[landmark-register.mjs](../../../../tools/landmark-register.mjs) joins the four building tables in the [Zborov catalogue](../../../../docs/landmarks-2026.md) to [landmark-views.json](../../../../assets/scenes/landmark-views.json) by ID. Keep one row per record. Use a null pose for unplaced records. To promote an edited placement, copy its pose, aspect, width and points into the matching entry. Omit points for estimates. Keep the source date and credit in the catalogue.
+[landmark-register.mjs](../../../../tools/landmark-register.mjs) joins the four building tables in the [Zborov catalogue](../../../../evidence/collections/zborov/cameras.md) to [landmark-views.json](../../../../assets/scenes/landmark-views.json) by ID. Keep one row per record. Use a null pose for unplaced records. To promote an edited placement, copy its pose, aspect, width and points into the matching entry. Omit points for estimates. Keep the source date and credit in the catalogue.
 
 - Pose order is `[x, height, z, yaw, pitch, verticalFov, shift, roll]`. Horizontal position uses the building's local survey frame. Zero yaw looks toward negative Z and positive yaw turns toward positive X. Positive pitch looks up. Angles are degrees and shift is a fraction of image height.
 - Each control point is `[x, y, z, photoX, photoY]`. Image coordinates start at the top left at the registered width, with height equal to width divided by aspect. Use the full image bounds.

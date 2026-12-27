@@ -2,20 +2,19 @@ import {propertyStudies} from './discovery/properties.mjs';
 import {gableStudy} from './discovery/gable.mjs';
 import {compareStudies} from './discovery/review.mjs';
 // Compile URL records only. Neither a build nor a test requests external photos.
-import {mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
+import {mkdirSync, writeFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {buildPlan,checkSources,reviewInventory} from './discovery/survey.mjs';
 import {readPairs} from '../research/find.mjs';
 import {registerLandmarks} from './landmark-register.mjs';
-import {districtPhotos} from '../bardejov/inventory.mjs';
+import {districtPhotos} from '../places/sk/districts/bardejov/inventory.mjs';
 import {validateImages} from './image-records.mjs';
+import {imageBatches} from '../research/collections.mjs';
 export {validateImages};
 
-const directory = new URL('../evidence/images/', import.meta.url);
 export function readImages() {
   const collections = new Map();
-  const rows = readdirSync(directory).filter(name => name.endsWith('.json')).sort().flatMap(name => {
-    const batch = JSON.parse(readFileSync(new URL(name, directory), 'utf8'));
+  const rows = imageBatches('zborov').flatMap(({name,rows:batch}) => {
     for (const item of batch) collections.set(item.id,name.slice(0,-5));
     return batch;
   });

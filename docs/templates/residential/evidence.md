@@ -1,6 +1,6 @@
 # Residential plots · evidence for 2026
 
-[Fixed brief](versions/2026.md) · [Development photos](../../../bardejov/evidence/README.md) · [Material examples](../finishes.md) · [Planting examples](../garden.md) · [Review](review.md) · [Open the plots](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build/property)
+[Fixed brief](versions/2026.md) · [Development photos](../../../evidence/collections/bardejov-district/README.md) · [Material examples](../finishes.md) · [Planting examples](../garden.md) · [Review](review.md) · [Open the plots](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build/property)
 
 ## What belongs in the first release
 

@@ -6,6 +6,7 @@ import {records,resolveWorld,entryFile} from '../tools/reconstruction.mjs';
 import {walkLine,passage} from '../packages/world/villageWalk.js';
 import {villageOrigins} from '../packages/world/waypoints.js';
 import {placeInventories,placePages,localStudies} from '../tools/build-places.mjs';
+import {readSources} from '../research/find.mjs';
 import {readImages} from '../tools/build-images.mjs';
 
 test('each visit resolves the correct assets, stops and Lab view for the Kamenec walk',()=>{
@@ -38,4 +39,14 @@ test('version records lead to the implementation and its own selection and judgm
     for(const {id,version} of state.record.dependencies??[])assert(assets.has(id+'@'+version),id);
     for(const {asset,version} of state.record.instances??[])assert(assets.has(asset+'@'+version),asset);
   }
+});
+
+test('search joins image metadata to citations without splitting IDs or declaring new placements',()=>{
+  const rows=readSources().map(p=>p.en);
+  const index=new Map(rows.map(r=>[r.id,r]));
+  assert.equal(index.size,rows.length);
+  assert.match(index.get('M02').inventory,/collections\/zborov\/images/);
+  assert.match(index.get('KE-WM-43591043').file,/collections\/kosice\/images/);
+  assert.match(index.get('BJ-FM-191734').inventory,/collections\/bardejov-district\/images/);
+  assert.equal(index.get('ZB-STREET-SURVEY').type,'survey');
 });

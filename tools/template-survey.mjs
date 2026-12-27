@@ -1,7 +1,7 @@
 // Rebuild the district comparison from inventory IDs. No network or pixels.
 import {pathToFileURL} from 'node:url';
-import {districtPhotos} from '../bardejov/inventory.mjs';
-import transfer from '../bardejov/evidence/transfer.json' with {type:'json'};
+import {districtPhotos} from '../places/sk/districts/bardejov/inventory.mjs';
+import transfer from '../evidence/collections/bardejov-district/transfer.json' with {type:'json'};
 import {familyById} from '../assets/architecture/catalog.js';
 import {resolveHouse} from '../assets/architecture/resolve.js';
 import {construction} from '../assets/architecture/batch.js';

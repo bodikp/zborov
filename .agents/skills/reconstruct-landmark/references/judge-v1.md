@@ -11,7 +11,7 @@ Give a separate reviewer the exact text between the prompt markers below, follow
 - Live and offline render paths, resolution and ordinary lighting conditions
 - Previous renders, independent angles and any missing inputs
 
-Use the [parish run](../../../../docs/landmarks/parish-judgment.md) for the original handoff. The [later parish rounds](../../../../docs/landmarks/parish-rounds-6-15.md) show a rejected roof change. The [cathedral rounds](../../../../places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/reviews/rounds-2026.md) show how to divide a large comparison between interior and exterior reviewers. Revisit the shared threshold and one frame showing the surrounding block. Link the current decision from each affected state and flag changes made since the last independent review.
+Use the [parish run](../../../../places/sk/localities/zborov/landmarks/margaret/versions/2026/reviews/parish-judgment.md) for the original handoff. The [later parish rounds](../../../../places/sk/localities/zborov/landmarks/margaret/versions/2026/reviews/parish-rounds-6-15.md) show a rejected roof change. The [cathedral rounds](../../../../places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/reviews/rounds-2026.md) show how to divide a large comparison between interior and exterior reviewers. Revisit the shared threshold and one frame showing the surrounding block. Link the current decision from each affected state and flag changes made since the last independent review.
 
 ## Judge prompt v1
 

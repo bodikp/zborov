@@ -12,7 +12,7 @@ target:
 
 # St Sophia · 2026
 
-[Inventory](../../evidence.md) · [How to update](../../../../../../../../docs/landmarks/README.md) · Restored concert hall · existing model
+[Inventory](../../evidence.md) · [How to update](../../../../../../landmarks.md) · Restored concert hall · existing model
 
 Work from the completed exterior and restored hall. The façade in R38 predates the 2022 opening. Treat museum panels, chairs, the hanging painting and ceremonial fittings as a dated arrangement. The 2026 event supplies a check on what changed since the undated hall series.
 

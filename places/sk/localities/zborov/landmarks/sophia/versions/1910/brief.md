@@ -12,7 +12,7 @@ target:
 
 # St Sophia · 1910
 
-[Inventory](../../evidence.md) · [How to update](../../../../../../../../docs/landmarks/README.md) · Prewar church · isolated exterior study
+[Inventory](../../evidence.md) · [How to update](../../../../../../landmarks.md) · Prewar church · isolated exterior study
 
 Study the intact church with the adjoining Rákóczi residence before the fire and wartime damage. [1910 is a proposed date](../../../../../../../../research/methods/periods.md#1910). The two branches in [heritage.js](../../../../../../../../packages/world/heritage.js) describe other states. Do not silently repurpose 1955 or 2026.
 

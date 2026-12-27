@@ -6,7 +6,7 @@
 
 [Site layout](.agents/skills/world-building/references/site-layout.md) · [Files and scope](.agents/skills/world-building/references/deliverables.md) · [Slovakia](places/sk/README.md) · [Current visits](docs/worlds.md) · [Visual review](.agents/skills/review-reconstruction/SKILL.md) · [Build and publish](.agents/skills/publish-world/SKILL.md)
 
-[Zborov evidence](evidence/README.md) · [Košice Old Town](evidence/collections/kosice/README.md) · [Build both sites and review the module boundaries](.agents/skills/assemble-world/references/integration.md)
+[Zborov evidence](places/sk/localities/zborov/periods.md) · [Košice Old Town](evidence/collections/kosice/README.md) · [Build both sites and review the module boundaries](.agents/skills/assemble-world/references/integration.md)
 
 [Open the public Asset Lab](https://zborov-lab.bodikp.chatgpt.site/) to inspect procedural 3D assets, compare them with photographs and explore outdoor scenes. Use the workspace tabs to find the following studies.
 
@@ -29,7 +29,7 @@ Use [Zborov production](https://zborov-lab.bodikp.chatgpt.site/production.html#s
 
 ## Village and castle · Obec a hrad
 
-[Landmark evidence and decisions by period](docs/landmarks/README.md) · [2026 landmark image index and modelling notes](docs/landmarks-2026.md) · [Photo Lab guide and camera register](.agents/skills/calibrate-camera/references/photo-lab.md)
+[Landmark evidence and decisions by period](places/sk/landmarks.md) · [2026 landmark image index and modelling notes](evidence/collections/zborov/cameras.md) · [Photo Lab guide and camera register](.agents/skills/calibrate-camera/references/photo-lab.md)
 
 The [Zborov world](packages/world) and [Asset Lab](apps/asset-lab) share the [renderer](packages/renderer). [Local build and controls](.agents/skills/publish-world/references/checks.md#run-the-lab) · [Device comparisons](.agents/skills/publish-world/references/benchmark.md). Open **Map** for the 2026 plan. In **Scenes**, choose the 1955 village reconstruction or Makovica Castle in 1680 or 2026. The 1910 and 1950 farmsteads are illustrative compositions. **Open Zborov** goes to the separate visitor site.
 

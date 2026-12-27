@@ -26,7 +26,7 @@ The geographic focus is the historic centre. Results also include adjoining squa
 
 ## Browse locally
 
-The [local catalogue](../../../../.agents/skills/research-evidence/references/collections.md#maintaining-košice) opens on the nave and organ study. **Cathedral interior** covers all 233 entries. Example searches include `pulpit`, `crypt`, `Hlavna 28`, `Leninova`, `1940` and individual IDs. The [image records](../../../../evidence/collections/kosice/images) follow the [shared format](../../../../evidence/images/README.md). Košice and Zborov totals remain independent.
+The [local catalogue](../../../../.agents/skills/research-evidence/references/collections.md#maintaining-košice) opens on the nave and organ study. **Cathedral interior** covers all 233 entries. Example searches include `pulpit`, `crypt`, `Hlavna 28`, `Leninova`, `1940` and individual IDs. The [image records](../../../../evidence/collections/kosice/images) follow the [shared format](../../../../evidence/collections/zborov/README.md). Košice and Zborov totals remain independent.
 
 ## Modern coverage
 

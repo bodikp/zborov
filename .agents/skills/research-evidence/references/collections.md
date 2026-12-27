@@ -31,13 +31,13 @@ The table shape for existing data is illustrated below.
 
 ## Other inventories
 
-The [district inventory](../../../../bardejov/evidence/README.md) keeps a sample separate from Zborov. A village name can be a camera location or a comparison. Keep those uses distinct from direct evidence of an address. The [Košice register](../../../../evidence/collections/kosice/README.md) uses its own canonical KE IDs directly. Native IDs and source locators remain authoritative. An offline link check says nothing about image availability or accuracy.
+The [district inventory](../../../../evidence/collections/bardejov-district/README.md) keeps a sample separate from Zborov. A village name can be a camera location or a comparison. Keep those uses distinct from direct evidence of an address. The [Košice register](../../../../evidence/collections/kosice/README.md) uses its own canonical KE IDs directly. Native IDs and source locators remain authoritative. An offline link check says nothing about image availability or accuracy.
 
-For [the existing survey](../../../../evidence/survey/README.md), `npm run build:images` and `node --test tests/studies.test.js tests/survey.test.js` check inventories. See [survey plates](../../create-building-template/references/houses.md#reproduce-a-review) for rendering.
+For [the existing survey](../../../../evidence/surveys/zborov/README.md), `npm run build:images` and `node --test tests/studies.test.js tests/survey.test.js` check inventories. See [survey plates](../../create-building-template/references/houses.md#reproduce-a-review) for rendering.
 
 ### Maintaining the Zborov survey
 
-The [compiler](../../../../tools/discovery/survey.mjs) uses [local](../../../../evidence/survey/local.json) and [road](../../../../evidence/survey/road.json) observations keyed by canonical ID. Space-separated IDs can share a note when the same feature is visible. Reuse ZS, material and tree references. A `group` clusters related views for evaluation and makes no parcel claim. Move inspected context IDs out of [screening](../../../../evidence/survey/screening.json) when detailing them. Unseen additions stay pending. Keep uninspected pages and Street View derivatives outside this modern design sample.
+The [compiler](../../../../tools/discovery/survey.mjs) uses [local](../../../../evidence/surveys/zborov/local.json) and [road](../../../../evidence/surveys/zborov/road.json) observations keyed by canonical ID. Space-separated IDs can share a note when the same feature is visible. Reuse ZS, material and tree references. A `group` clusters related views for evaluation and makes no parcel claim. Move inspected context IDs out of [screening](../../../../evidence/surveys/zborov/screening.json) when detailing them. Unseen additions stay pending. Keep uninspected pages and Street View derivatives outside this modern design sample.
 
 Use `periods` for historical applicability. An empty list leaves it open. A modern reference assigned to the 2026 study still needs evidence of survival. The legacy [requirements](../../../../tools/discovery/requirements.mjs) use visible examples from at least two groups, parameters and a check. Re-establish a preset’s choices against eligible sources. Run `node --test tests/images.test.js tests/discovery.test.js tests/survey.test.js` and `node research/find.mjs --check` for survey changes.
 

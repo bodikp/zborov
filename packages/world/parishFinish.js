@@ -1,5 +1,5 @@
 // Contemporary work on the parish pair. +Z faces each street portal.
-// See docs/landmarks/{margaret,chapel}/versions/2026.md for source decisions.
+// See places/sk/localities/zborov/landmarks/{margaret,chapel}/versions/2026/brief.md for source decisions.
 import {parishInterior,finishFurnishings} from './parishInterior.js'
 import {Group} from 'three'
 import {painter,tint} from './villageCraft.js'

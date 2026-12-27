@@ -7,7 +7,7 @@ description: Use to research, model or refine a named church, chapel, manor, cas
 
 [World building](../world-building/SKILL.md) · [Shared work and releases](../world-building/SKILL.md#resume-or-share-work)
 
-Deliver one [asset version](../world-building/references/deliverables.md) per supported physical state, with one stable site identity across eras. Consult the [period index](../../../docs/landmarks/README.md), the affected inventory, previous decisions and reviews. Preserve historical findings and distinguish absent, unbuilt, unobserved and disputed. A later rendering technique alone does not create a new physical version.
+Deliver one [asset version](../world-building/references/deliverables.md) per supported physical state, with one stable site identity across eras. Consult the [period index](../../../places/sk/landmarks.md), the affected inventory, previous decisions and reviews. Preserve historical findings and distinguish absent, unbuilt, unobserved and disputed. A later rendering technique alone does not create a new physical version.
 
 ## Evidence and scope
 
@@ -29,4 +29,4 @@ Use [calibrated cameras](../calibrate-camera/SKILL.md) for designated photo matc
 
 Give a separate reviewer the brief and [Judge prompt v1](references/judge-v1.md), actual unmarked outputs and full references. Have them assess photographic realism before resemblance to the specified place and era. Record visible evidence per view and renderer including regressions. Keep a previous baseline and the next observation that could settle a dispute. Compare an aerial outline again when the roof changes.
 
-[Record achieved levels](../review-reconstruction/SKILL.md) and link any shared review from both affected subjects. Claim parity only within independently passed views, eras and outputs. Preserve the [rejected roof trial](../../../docs/landmarks/parish-rounds-6-15.md) as an example. [Publish changes](../publish-world/SKILL.md) with affected bakes and comparisons.
+[Record achieved levels](../review-reconstruction/SKILL.md) and link any shared review from both affected subjects. Claim parity only within independently passed views, eras and outputs. Preserve the [rejected roof trial](../../../places/sk/localities/zborov/landmarks/margaret/versions/2026/reviews/parish-rounds-6-15.md) as an example. [Publish changes](../publish-world/SKILL.md) with affected bakes and comparisons.

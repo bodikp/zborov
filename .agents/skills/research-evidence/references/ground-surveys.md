@@ -1,6 +1,6 @@
 # From a survey to a model decision
 
-[World building](../../world-building/SKILL.md) · [Source IDs and downloads](../../../../research/maps/README.md) · [Zborov](../../../../evidence/README.md) · [Košice](../../../../evidence/collections/kosice/README.md)
+[World building](../../world-building/SKILL.md) · [Source IDs and downloads](../../../../research/maps/README.md) · [Zborov](../../../../places/sk/localities/zborov/periods.md) · [Košice](../../../../evidence/collections/kosice/README.md)
 
 Start with a feature and an allowed error. For example, the position of a cathedral buttress needs much finer evidence than the balance of trees and roofs in a neighbourhood. Keep four questions separate. Does the source cover the place? What did it measure? Was the feature there in our period? How well does the model agree?
 
@@ -27,7 +27,7 @@ On 26 December 2026 we intersected **200 m squares** at the search centres below
 | [Lab block](../../../../scenes/locations/kosice/cathedral-square/2026/README.md), 21.258198, 48.720281 | 35 Košice · 10–26 April 2021 | 61 Košice | KOSICE_5-9 |
 | Village, 21.309299, 49.366253 | 37 Bardejov · 7 January–29 May 2022 | 62 Bardejov | BARDEJOV_2-3 and BARDEJOV_2-4 |
 
-The 2023–25 report MP-165 gives a 15 cm delivered pixel and the eastern campaign year 2025. Record the local flight date from MP-168 or provider metadata before asserting a particular day. The [Košice roof study](../../../../places/sk/localities/kosice/cathedral-survey.md) now includes a terrain and surface cut, four plane fits and the 2025 RGB sheet. Zborov already has [resampled terrain and aerial measurements](../../../../packages/world/SOURCES.md) and a [reproducible parish roof comparison](../../../../docs/landmarks/parish-survey.md).
+The 2023–25 report MP-165 gives a 15 cm delivered pixel and the eastern campaign year 2025. Record the local flight date from MP-168 or provider metadata before asserting a particular day. The [Košice roof study](../../../../places/sk/localities/kosice/cathedral-survey.md) now includes a terrain and surface cut, four plane fits and the 2025 RGB sheet. Zborov already has [resampled terrain and aerial measurements](../../../../packages/world/SOURCES.md) and a [reproducible parish roof comparison](../../../../places/sk/localities/zborov/landmarks/margaret/versions/2026/reviews/parish-survey.md).
 
 Download the three small index ZIPs from the [register](../../../../research/maps/README.md) to a working directory outside Git. With Python 3 and GDAL's osgeo bindings, run these commands from the repository root. The lookup uses each layer's own metric projection and keeps all intersecting sheets. Omit the half-width for point lookup. For large corridors split the area into smaller searches and inspect the combined footprints.
 

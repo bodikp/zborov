@@ -1,7 +1,7 @@
 // G21 and G22. No network, image files, camera fitting or runtime assignments.
-import screening from '../../evidence/survey/screening.json' with {type:'json'};
-import road from '../../evidence/survey/road.json' with {type:'json'};
-import local from '../../evidence/survey/local.json' with {type:'json'};
+import screening from '../../evidence/surveys/zborov/screening.json' with {type:'json'};
+import road from '../../evidence/surveys/zborov/road.json' with {type:'json'};
+import local from '../../evidence/surveys/zborov/local.json' with {type:'json'};
 import {families, planting} from '../../assets/architecture/catalog.js';
 import {photos} from '../../apps/asset-lab/photos.js';
 import {species} from '../../assets/vegetation/catalog.js';

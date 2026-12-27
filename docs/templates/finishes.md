@@ -1,6 +1,6 @@
 # Residential finishes · 2026
 
-[Shared material procedure](../../.agents/skills/create-material/SKILL.md) · [Catalogue](../../assets/materials/residential.js) · [Metric profiles](../../assets/materials/architecture.js) · [District inventory](../../bardejov/evidence/README.md) · [Review procedure](../../.agents/skills/create-building-template/SKILL.md)
+[Shared material procedure](../../.agents/skills/create-material/SKILL.md) · [Catalogue](../../assets/materials/residential.js) · [Metric profiles](../../assets/materials/architecture.js) · [District inventory](../../evidence/collections/bardejov-district/README.md) · [Review procedure](../../.agents/skills/create-building-template/SKILL.md)
 
 The residential brief fixes **37 choices in eight classes** for the first complete property. The shared implementation supplies them with 33 shared batch keys. The same concrete can face a base and a drive, and two PVC pigments share one set of maps. Changing a pigment leaves the material, relief and asset ID intact.
 

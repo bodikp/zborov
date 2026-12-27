@@ -1,0 +1,18 @@
+{
+  "places": [
+    "sk.zborov"
+  ],
+  "imageFiles": [
+    "castle.json",
+    "freemap.json",
+    "interiors.json",
+    "landmarks.json",
+    "materials.json",
+    "municipal.json",
+    "panoramax.json",
+    "streetview.json",
+    "trees.json",
+    "village.json"
+  ],
+  "sources": []
+}

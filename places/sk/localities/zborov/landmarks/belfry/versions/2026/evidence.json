@@ -1,0 +1,25 @@
+{
+  "sources": [
+    {"id": "G05", "use": "compare", "notes": "Splayed legs, two roofs and open upper stage", "limits": "Front view. Date of exposure unknown.", "camera": "G05"},
+    {"id": "BEL-01", "use": "compare", "notes": "Roadside elevation, shingle course and finial", "limits": "Ignore branches on the left and the hedge on the right. 2012. Position 49.369195 N 21.314340 E and bearing 96.73° are camera metadata.", "camera": "BEL-01", "partial": true},
+    {"id": "BEL-02", "use": "compare", "notes": "Oblique eaves and high cross", "limits": "Ignore tree cover, blacked-out joints and the obscured foot behind the tablets. Check the silhouette with the structure fixed.", "camera": "BEL-02", "partial": true},
+    {"id": "BEL-03", "use": "support", "notes": "Posts, path and ground contact", "limits": "People obscure parts of the bases."},
+    {"id": "BEL-07", "use": "support", "notes": "Posts, path and ground contact", "limits": "People obscure parts of the bases."},
+    {"id": "G04", "use": "support", "notes": "Red high cross in the visitor site", "limits": "Separate from the finial on the roof."},
+    {"id": "BEL-04", "use": "support", "notes": "Red high cross in the visitor site", "limits": "Separate from the finial on the roof."},
+    {"id": "G06", "use": "context", "notes": "Central cross and landscape", "limits": "Separate the foreground memorial from the belfry."},
+    {"id": "G07", "use": "context", "notes": "Central cross and landscape", "limits": "Separate the foreground memorial from the belfry."},
+    {"id": "G08", "use": "context", "notes": "Central cross and landscape", "limits": "Separate the foreground memorial from the belfry."},
+    {"id": "BEL-05", "use": "context", "notes": "Further views and maintenance", "limits": "Overlaps the individual files above. One camera reports 2060. Disregard that clock."},
+    {"id": "BEL-06", "use": "context", "notes": "Further views and maintenance", "limits": "Overlaps the individual files above. One camera reports 2060. Disregard that clock."},
+    {"id": "G01", "use": "exclude", "notes": "Earlier cemetery and earthworks", "limits": "Do not transplant temporary works into this view."},
+    {"id": "G02", "use": "exclude", "notes": "Earlier cemetery and earthworks", "limits": "Do not transplant temporary works into this view."},
+    {"id": "G03", "use": "exclude", "notes": "Earlier cemetery and earthworks", "limits": "Do not transplant temporary works into this view."},
+    {"id": "ML-SHAKE", "use": "support", "notes": "Shingle, timber and footing analogues", "limits": "Species, stain and stone are estimates."},
+    {"id": "ML-SILVER", "use": "support", "notes": "Shingle, timber and footing analogues", "limits": "Species, stain and stone are estimates."},
+    {"id": "ML-SANDSTONE", "use": "support", "notes": "Shingle, timber and footing analogues", "limits": "Species, stain and stone are estimates."},
+    {"id": "ML-CONCRETE", "use": "support", "notes": "Shingle, timber and footing analogues", "limits": "Species, stain and stone are estimates."},
+    {"id": "ML-FLAGSTONE", "use": "support", "notes": "Shingle, timber and footing analogues", "limits": "Species, stain and stone are estimates."},
+    {"id": "ML-LAWN", "use": "support", "notes": "Shingle, timber and footing analogues", "limits": "Species, stain and stone are estimates."}
+  ]
+}

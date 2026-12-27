@@ -12,6 +12,6 @@ The [wayside models](../../../../assets/architecture/wayside.js) also appear in 
 
 The four earlier 1955 and 2026 models share [construction code](../../../../packages/world/heritage.js). The [camera register](../../../../assets/scenes/landmark-views.json) describes the isolated 2026 models. An earlier photograph fitted to one of those buildings still needs a new check against the historical state. See [the period choices](../../../../research/methods/periods.md) and [the camera guide](photo-lab.md).
 
-See the [shared surface review](../../../../docs/landmarks/surface-review.md) for the material audit and authoring instructions. Each 2026 version records its own camera checks. All four 1955 exteriors are provisional. Open a **Study · 1955** entry in the Lab’s Production scene picker to check the older shells under live light.
+See the [shared surface review](../../../../assets/materials/architectural-finishes/versions/base/surface-review.md) for the material audit and authoring instructions. Each 2026 version records its own camera checks. All four 1955 exteriors are provisional. Open a **Study · 1955** entry in the Lab’s Production scene picker to check the older shells under live light.
 
-For St Margaret and St Anne, compare the [aerial roof checks](../../../../docs/landmarks/parish-survey.md) with the [street elevations](photo-lab.md#how-close-is-the-fit). The two checks measure different features.
+For St Margaret and St Anne, compare the [aerial roof checks](../../../../places/sk/localities/zborov/landmarks/margaret/versions/2026/reviews/parish-survey.md) with the [street elevations](photo-lab.md#how-close-is-the-fit). The two checks measure different features.

@@ -1,0 +1,22 @@
+{
+  "id": "sk.zborov.nepomuk",
+  "version": "2026",
+  "kind": "landmark",
+  "entry": {
+    "path": "../../../../../../../../assets/scenes/heritage.js",
+    "export": "buildStudy"
+  },
+  "parameters": {
+    "current": {
+      "type": "study",
+      "id": "nepomuk"
+    },
+    "cpu": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "dependencies": [],
+  "modelKey": "nepomuk",
+  "era": "2026"
+}

@@ -11,7 +11,7 @@ A family generates credible related buildings across a specified area and era. D
 
 ## Evidence for a family
 
-Identify geography and period. Explain selection, gaps, repeated photographers and what remains independent. Group the same property, visit or development together. Counts of photographs, visits, buildings and villages answer different questions. The [Bardejov sample](../../../bardejov/evidence/README.md) and [survey studies](../../../evidence/survey/README.md) distinguish observed form, construction detail and setting. Keep the district sample free of Google Street View imagery and derivatives.
+Identify geography and period. Explain selection, gaps, repeated photographers and what remains independent. Group the same property, visit or development together. Counts of photographs, visits, buildings and villages answer different questions. The [Bardejov sample](../../../evidence/collections/bardejov-district/README.md) and [survey studies](../../../evidence/surveys/zborov/README.md) distinguish observed form, construction detail and setting. Keep the district sample free of Google Street View imagery and derivatives.
 
 Assign [supporting and reserved evidence](../research-evidence/SKILL.md#selection-for-a-version). A regional precedent rarely establishes a particular address. Use pixel matches only for the same identified building and state with [calibrated views](../calibrate-camera/SKILL.md). Keep roof topology, footprint, orientation, circulation and opening pattern distinct from repairs and surface colour.
 

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {existsSync, readFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
-import {districtPhotos} from '../bardejov/inventory.mjs';
+import {districtPhotos} from '../places/sk/districts/bardejov/inventory.mjs';
 import {readImages,validateImages} from '../tools/build-images.mjs';
 import {buildPlaces,placeInventories,placePages,localStudies} from '../tools/build-places.mjs';
 import {studyRow,scopeTitle} from '../apps/asset-lab/study-scopes.js';
@@ -49,7 +49,7 @@ test('Košice studies link only screened records and leave model periods open',(
 
 test('town observations and survey instructions link back to the register',()=>{
   const research=new Set(readPairs().map(({en})=>en.id));
-  for (const file of ['.agents/skills/research-evidence/references/ground-surveys.md','evidence/README.md','evidence/collections/kosice/README.md',
+  for (const file of ['.agents/skills/research-evidence/references/ground-surveys.md','places/sk/localities/zborov/periods.md','evidence/collections/kosice/README.md',
                       'places/sk/localities/kosice/periods/1910.md','places/sk/localities/kosice/periods/2026.md']) {
     const text=read(file);
     for (const [id] of text.matchAll(/\b(?:MP-\d+|LM-KE\d+)\b/g))
@@ -65,7 +65,7 @@ test('district analogues retain village, provenance and survey use independent o
   const village=readImages();
   const unwrapped=[...rows,...city,...village].map(({collection,review,photoLab,...r})=>r);
   validateImages(unwrapped);
-  const covered=new Set(read('bardejov/evidence/coverage.csv').trim().split('\n').slice(1).map(line=>line.split(',')[0]));
+  const covered=new Set(read('evidence/collections/bardejov-district/coverage.csv').trim().split('\n').slice(1).map(line=>line.split(',')[0]));
   assert.equal(covered.size,86);
   assert(rows.length && sets.length);
   for (const r of rows) {
@@ -81,7 +81,7 @@ test('district analogues retain village, provenance and survey use independent o
 });
 
 test('district search totals stay separate from 2021 census stock and home counts',()=>{
-  const [header,...lines]=read('bardejov/evidence/coverage.csv').trim().split('\n');
+  const [header,...lines]=read('evidence/collections/bardejov-district/coverage.csv').trim().split('\n');
   const fields=header.split(',');
   const data=lines.map(line=>{
     const values=line.split(',');

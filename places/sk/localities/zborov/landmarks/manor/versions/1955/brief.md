@@ -12,7 +12,7 @@ target:
 
 # Šerédy manor · 1955
 
-[Inventory](../../evidence.md) · [How to update](../../../../../../../../docs/landmarks/README.md) · Intact pre-fire exterior · village model
+[Inventory](../../evidence.md) · [How to update](../../../../../../landmarks.md) · Intact pre-fire exterior · village model
 
 Check the non-modern branch of [heritage.js](../../../../../../../../packages/world/heritage.js) at `start(0)` through [valley.js](../../../../../../../../packages/world/valley.js). This is the forestry-era manor before the 1969 fire. The 1955 plate is the first retrieval priority.
 

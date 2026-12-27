@@ -12,7 +12,7 @@ target:
 
 # Šerédy manor · 2026
 
-[Inventory](../../evidence.md) · [How to update](../../../../../../../../docs/landmarks/README.md) · Restored manor and exhibition · existing model
+[Inventory](../../evidence.md) · [How to update](../../../../../../landmarks.md) · Restored manor and exhibition · existing model
 
 Use the completed exterior and occupied vestibule. LM-117 dates the restoration to 2023 and opening to August 2024. These precede the target year. Preserve a separate exhibition arrangement until changes through 2026 have been checked.
 
