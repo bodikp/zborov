@@ -1,0 +1,11 @@
+{
+  "id": "vegetation.grass.oatgrass",
+  "kind": "vegetation",
+  "entry": {
+    "path": "../../../ground/index.js",
+    "export": "buildPatch",
+    "key": "oatgrass"
+  },
+  "parameters": "patch",
+  "lab": "#grasses/oatgrass/patch"
+}

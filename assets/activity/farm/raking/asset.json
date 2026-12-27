@@ -1,0 +1,20 @@
+{
+  "id": "activity.farm.raking",
+  "aliases": [
+    "raking@1950"
+  ],
+  "kind": "activities",
+  "entry": {
+    "path": "../../../life/studies.js",
+    "export": "studies",
+    "key": "farmer"
+  },
+  "parameters": {},
+  "lab": "life.html#1950",
+  "children": [
+    {
+      "id": "farmer",
+      "asset": "person.rural.farmer"
+    }
+  ]
+}

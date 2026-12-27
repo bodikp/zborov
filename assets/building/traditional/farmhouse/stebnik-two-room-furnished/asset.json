@@ -1,0 +1,14 @@
+{
+  "id": "building.traditional.farmhouse.stebnik-two-room-furnished",
+  "aliases": [
+    "H6@base"
+  ],
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../household/catalog.js",
+    "export": "createAsset",
+    "key": "H6"
+  },
+  "parameters": "household",
+  "lab": "#houses/H6/exterior"
+}

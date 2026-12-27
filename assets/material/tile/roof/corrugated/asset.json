@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.roof.corrugated",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "corrugated"
+  },
+  "parameters": "tile",
+  "lab": "#materials/corrugated/sample",
+  "aliases": [
+    "surface-tiles/corrugated"
+  ]
+}

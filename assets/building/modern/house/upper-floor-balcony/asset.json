@@ -1,0 +1,14 @@
+{
+  "id": "building.modern.house.upper-floor-balcony",
+  "aliases": [
+    "g24-upper@2026"
+  ],
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/house.js",
+    "export": "buildHouse",
+    "key": "g24-upper"
+  },
+  "parameters": "regional",
+  "lab": "houses.html#frontage-upper"
+}

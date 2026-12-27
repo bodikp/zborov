@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.road.new",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "new"
+  },
+  "parameters": "tile",
+  "lab": "#materials/new/sample",
+  "aliases": [
+    "surface-tiles/new"
+  ]
+}

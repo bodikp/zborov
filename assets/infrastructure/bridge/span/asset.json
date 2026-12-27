@@ -1,0 +1,46 @@
+{
+  "id": "infrastructure.bridge.span",
+  "aliases": [
+    "crossings@base"
+  ],
+  "kind": "infrastructure",
+  "entry": {
+    "path": "../../../../packages/world/ford.js",
+    "export": "span"
+  },
+  "parameters": {
+    "u": {
+      "type": "number",
+      "unit": "m",
+      "required": true
+    },
+    "v": {
+      "type": "number",
+      "unit": "m",
+      "required": true
+    },
+    "c": {
+      "type": "number",
+      "unit": "m",
+      "required": true
+    },
+    "d": {
+      "type": "number",
+      "unit": "m",
+      "required": true
+    },
+    "w": {
+      "type": "number",
+      "unit": "m",
+      "required": true
+    },
+    "year": {
+      "type": "enum",
+      "choices": [
+        1955,
+        2026
+      ],
+      "required": true
+    }
+  }
+}

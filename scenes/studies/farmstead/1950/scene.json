@@ -12,22 +12,29 @@
   "extent": "36 × 40 m",
   "instances": [
     {
-      "id": "building-parts",
-      "asset": "building-parts",
-      "version": "base",
-      "transform": "assets/scenes/farm-plots.js#farmStudies.farm-1950"
-    },
-    {
-      "id": "surface-tiles",
-      "asset": "surface-tiles",
-      "version": "base",
-      "transform": "assets/scenes/farm-plots.js#farmStudies.farm-1950"
-    },
-    {
       "id": "ground-cover",
-      "asset": "ground-cover",
-      "version": "base",
+      "asset": "vegetation.ground.yard",
       "transform": "assets/scenes/farm-plots.js#farmStudies.farm-1950"
+    },
+    {
+      "id": "tree-apple",
+      "asset": "vegetation.tree.apple",
+      "transform": "assets/scenes/farm-plots.js#farmPlot"
+    },
+    {
+      "id": "tree-pear",
+      "asset": "vegetation.tree.pear",
+      "transform": "assets/scenes/farm-plots.js#farmPlot"
+    },
+    {
+      "id": "tree-cherry",
+      "asset": "vegetation.tree.cherry",
+      "transform": "assets/scenes/farm-plots.js#farmPlot"
+    },
+    {
+      "id": "tree-oak",
+      "asset": "vegetation.tree.oak",
+      "transform": "assets/scenes/farm-plots.js#farmPlot"
     }
   ],
   "environment": {

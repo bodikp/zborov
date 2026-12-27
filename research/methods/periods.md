@@ -4,7 +4,7 @@
 
 [Research index](../README.md) · [Reconstruction methods](README.md) · [Village evidence by year](../interiors/1900-1960.md)
 
-**Research proposal.** The [visitor world](../../places/sk/localities/zborov/periods.md) offers 1680, 1955 and 2026. The [1910 estate](../../places/sk/localities/zborov/landmarks/rakoczi/versions/1910/brief.md) is a separate study. The [farmstead comparison](../materials/study.md) uses 1910 and 1950. Keep the April 1684 inventory distinct from the 1680 castle.
+**Research proposal.** The [visitor world](../../places/sk/localities/zborov/periods.md) offers 1680, 1955 and 2026. The [1910 estate](../../places/sk/localities/zborov/landmarks/rakoczi/1910/brief.md) is a separate study. The [farmstead comparison](../materials/study.md) uses 1910 and 1950. Keep the April 1684 inventory distinct from the 1680 castle.
 
 Use **1910 and 1955** for the first village comparison. Reserve **April 1684** for the inhabited castle and its surroundings. Use **2026** for the modern comparison. These are proposed views. The evidence retains its own dates, including the years between them.
 

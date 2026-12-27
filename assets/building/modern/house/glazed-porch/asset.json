@@ -1,0 +1,14 @@
+{
+  "id": "building.modern.house.glazed-porch",
+  "aliases": [
+    "lobby@2026"
+  ],
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/house.js",
+    "export": "buildHouse",
+    "key": "lobby"
+  },
+  "parameters": "regional",
+  "lab": "houses.html#lobby"
+}

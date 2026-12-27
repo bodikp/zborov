@@ -1,0 +1,14 @@
+{
+  "id": "object.kitchen.jug",
+  "kind": "objects",
+  "entry": {
+    "path": "../../../household/catalog.js",
+    "export": "createAsset",
+    "key": "16"
+  },
+  "parameters": "household",
+  "lab": "#objects/16/model",
+  "aliases": [
+    "household/16"
+  ]
+}

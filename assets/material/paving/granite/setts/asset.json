@@ -1,0 +1,14 @@
+{
+  "id": "material.paving.granite.setts",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/civic.js",
+    "export": "civicTile",
+    "key": "graniteSetts"
+  },
+  "parameters": {},
+  "aliases": [
+    "graniteSetts",
+    "civic-finishes.paving.granite.setts"
+  ]
+}

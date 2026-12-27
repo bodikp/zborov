@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.turf.lawn",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "lawn"
+  },
+  "parameters": "tile",
+  "lab": "#materials/lawn/sample",
+  "aliases": [
+    "surface-tiles/lawn"
+  ]
+}

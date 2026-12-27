@@ -1,5 +1,5 @@
 # St John of Nepomuk · Sv. Ján Nepomucký
 
-[Source inventory](evidence.md) · [2026](versions/2026/brief.md)
+[Source inventory](evidence.md) · [2026](2026/brief.md)
 
 The physical state owns the selected evidence and judgments. Keep the model key stable when revising a fit.

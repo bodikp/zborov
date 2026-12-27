@@ -1,0 +1,41 @@
+{
+  "id": "animal.horse",
+  "aliases": [
+    "horse@base"
+  ],
+  "kind": "animals",
+  "entry": {
+    "path": "../../life/cast.js",
+    "export": "cast",
+    "key": "horse"
+  },
+  "parameters": {
+    "action": {
+      "type": "enum",
+      "default": "watch",
+      "choices": [
+        "watch",
+        "walk",
+        "graze"
+      ]
+    }
+  },
+  "frame": {
+    "units": "m",
+    "up": "+Y",
+    "forward": "+Z",
+    "ground": 0,
+    "height": 2.04
+  },
+  "anchors": [
+    "horse Pelvis",
+    "horse Head",
+    "horse L Finger0",
+    "horse R Finger0",
+    "horse L Toe0",
+    "horse R Toe0"
+  ],
+  "recipe": "../../../../life/cast.md",
+  "output": "assets/life/cast/horse.glb",
+  "lab": "#animals/horse/body"
+}

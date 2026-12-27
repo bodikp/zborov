@@ -1,0 +1,14 @@
+{
+  "id": "object.lighting.pendant-bulb",
+  "kind": "objects",
+  "entry": {
+    "path": "../../../household/catalog.js",
+    "export": "createAsset",
+    "key": "18"
+  },
+  "parameters": "household",
+  "lab": "#objects/18/model",
+  "aliases": [
+    "household/18"
+  ]
+}

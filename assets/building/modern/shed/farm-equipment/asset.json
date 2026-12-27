@@ -1,0 +1,14 @@
+{
+  "id": "building.modern.shed.farm-equipment",
+  "aliases": [
+    "equipment@2026"
+  ],
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/house.js",
+    "export": "buildHouse",
+    "key": "equipment"
+  },
+  "parameters": "regional",
+  "lab": "houses.html#equipment"
+}

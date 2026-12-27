@@ -1,0 +1,22 @@
+{
+  "id": "landmark.sk.zborov.makovica.1680",
+  "aliases": [
+    "sk.zborov.makovica@1680"
+  ],
+  "kind": "landmark",
+  "entry": {
+    "path": "../../../../../../../packages/world/fortress.js",
+    "export": "castle"
+  },
+  "parameters": "castle",
+  "frame": {
+    "units": "m",
+    "origin": "Makovica castle local frame",
+    "axes": "X, Y up, Z",
+    "datum": "packages/world/geography.js#level",
+    "transform": "packages/world/atlas.js#grid"
+  },
+  "assembly": "packages/world/render.js",
+  "state": "1680",
+  "lab": "world/?asset#castle-1680"
+}

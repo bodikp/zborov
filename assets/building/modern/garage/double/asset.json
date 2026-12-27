@@ -1,0 +1,14 @@
+{
+  "id": "building.modern.garage.double",
+  "aliases": [
+    "double@2026"
+  ],
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/house.js",
+    "export": "buildHouse",
+    "key": "double"
+  },
+  "parameters": "regional",
+  "lab": "houses.html#double"
+}

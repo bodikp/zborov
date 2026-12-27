@@ -12,75 +12,58 @@
   "extent": "Representative street cross-section",
   "instances": [
     {
-      "id": "surface-tiles",
-      "asset": "surface-tiles",
-      "version": "base",
-      "transform": "assets/scenes/streets.js#streetStudies.duklianska"
-    },
-    {
       "id": "ground-cover",
-      "asset": "ground-cover",
-      "version": "base",
+      "asset": "vegetation.ground.verge",
       "transform": "assets/scenes/streets.js#streetStudies.duklianska"
     },
     {
       "id": "trees-alder",
-      "asset": "tree-alder",
-      "version": "base",
+      "asset": "vegetation.tree.alder",
       "transform": "assets/scenes/streets.js#streetStudies.duklianska"
     },
     {
       "id": "trees-apple",
-      "asset": "tree-apple",
-      "version": "base",
+      "asset": "vegetation.tree.apple",
       "transform": "assets/scenes/streets.js#streetStudies.duklianska"
     },
     {
       "id": "trees-birch",
-      "asset": "tree-birch",
-      "version": "base",
+      "asset": "vegetation.tree.birch",
       "transform": "assets/scenes/streets.js#streetStudies.duklianska"
     },
     {
       "id": "trees-cherry",
-      "asset": "tree-cherry",
-      "version": "base",
+      "asset": "vegetation.tree.cherry",
       "transform": "assets/scenes/streets.js#streetStudies.duklianska"
     },
     {
       "id": "trees-fir",
-      "asset": "tree-fir",
-      "version": "base",
+      "asset": "vegetation.tree.fir",
       "transform": "assets/scenes/streets.js#streetStudies.duklianska"
     },
     {
       "id": "trees-hornbeam",
-      "asset": "tree-hornbeam",
-      "version": "base",
+      "asset": "vegetation.tree.hornbeam",
       "transform": "assets/scenes/streets.js#streetStudies.duklianska"
     },
     {
       "id": "trees-lime",
-      "asset": "tree-lime",
-      "version": "base",
+      "asset": "vegetation.tree.lime",
       "transform": "assets/scenes/streets.js#streetStudies.duklianska"
     },
     {
       "id": "trees-oak",
-      "asset": "tree-oak",
-      "version": "base",
+      "asset": "vegetation.tree.oak",
       "transform": "assets/scenes/streets.js#streetStudies.duklianska"
     },
     {
       "id": "trees-pear",
-      "asset": "tree-pear",
-      "version": "base",
+      "asset": "vegetation.tree.pear",
       "transform": "assets/scenes/streets.js#streetStudies.duklianska"
     },
     {
       "id": "trees-spruce",
-      "asset": "tree-spruce",
-      "version": "base",
+      "asset": "vegetation.tree.spruce",
       "transform": "assets/scenes/streets.js#streetStudies.duklianska"
     }
   ],

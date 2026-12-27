@@ -1,0 +1,14 @@
+{
+  "id": "object.textile.bedding",
+  "kind": "objects",
+  "entry": {
+    "path": "../../../household/catalog.js",
+    "export": "createAsset",
+    "key": "06"
+  },
+  "parameters": "household",
+  "lab": "#objects/06/model",
+  "aliases": [
+    "household/06"
+  ]
+}

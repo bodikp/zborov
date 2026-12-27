@@ -1,0 +1,13 @@
+{
+  "id": "material.wall.brick",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../materials/architecture.js",
+    "export": "finishMaps",
+    "key": "brick"
+  },
+  "parameters": "profile",
+  "aliases": [
+    "architectural-finishes/brick"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.lime.limewash",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "limewash"
+  },
+  "parameters": "tile",
+  "lab": "#materials/limewash/sample",
+  "aliases": [
+    "surface-tiles/limewash"
+  ]
+}

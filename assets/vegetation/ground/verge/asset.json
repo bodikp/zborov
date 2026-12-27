@@ -1,0 +1,11 @@
+{
+  "id": "vegetation.ground.verge",
+  "kind": "vegetation",
+  "entry": {
+    "path": "../../../ground/index.js",
+    "export": "buildPatch",
+    "key": "verge"
+  },
+  "parameters": "patch",
+  "lab": "#ground/verge/patch"
+}

@@ -26,7 +26,7 @@ target:
 
 Keep the four prototype residential forms and the existing equipment, single and double service IDs. Treat the upper storey as a choice. Retain the older upper-floor study as a reference. Minimise the exposed assumptions by using independently selected examples for the roof, base, wall, rail, boundary, vegetation and road. Dimensions in metres are working ranges for these examples, not field measurements.
 
-The [evidence](../../evidence.md) defines source scopes. The [review](../../versions/2026/reviews/history.md) records observed defects and release limits. The opt-in study has no placement ID on the village map.
+The [evidence](../../evidence.md) defines source scopes. The [review](reviews/history.md) records observed defects and release limits. The opt-in study has no placement ID on the village map.
 
 
 [Machine-readable selection](evidence.json) · [Model](catalogue.json) · [Review](review.md)

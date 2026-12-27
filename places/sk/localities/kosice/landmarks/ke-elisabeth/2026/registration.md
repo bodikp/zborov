@@ -1,0 +1,136 @@
+# St Elisabeth · 2026 camera registration
+
+[Model decision](brief.md) · [Measurements](../../../cameras.json) · [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-43591043) · [EXIF and duplicate audit](../../../../../../../evidence/collections/kosice/cathedral-audit.md) · [Roof grid](../../../cathedral-survey.md)
+
+## Baseline, 27 December 2026
+
+Forty full photographic frames, 20 inside and 20 outside. The earlier 13 remain. Six of the earlier ten estimates now have measured correspondences. Keep the frontal altar and shared stair landing as diagnostics, and the original two obliques as checks. Catalogue coordinates or a compass tag alone cannot supply a pose.
+
+Mean Euclidean error uses the displayed original width, including for portrait views. Re-run `node places/sk/localities/kosice/register.mjs` for current values and poses. In the baseline 18 fits are under 1%, 25 check means are under 2% and 16 satisfy both. All 336 fit marks are disjoint from the 86 check marks within each frame. The solver sees only the fit set. This does not make the checks blind. Calibrators inspected the frames and trial residuals. Clappers, relief contours and crowded edges are weaker controls than corners of permanent masonry. A small error on a nearly flat subject leaves focal length, depth and visibility in doubt.
+
+Keep [ten more whole photographs](../../../../../../../evidence/collections/kosice/cathedral-audit.tsv) away from model and camera fitting. The five per side are marked independent check. Their catalogue previews had been seen. Two files also had metadata read during selection. They are reserved for final comparison, independently of the two earlier checks. This split only applies to the present campaign.
+
+| Photo | Target under landmark.sk.kosice.ke-elisabeth | Fit marks | Checks | Fit % | Check % | Both targets |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| [KE-WM-192132](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-192132) | `exterior.transept.south` | 9 | 2 | 2.17 | 2.01 | Open |
+| [KE-WM-11372359](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11372359) | `exterior.transept.south` | 9 | 2 | 1.88 | 1.68 | Open |
+| [KE-WM-8189793](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-8189793) | `exterior.transept.south.portal` | 10 | 2 | 2.60 | 4.16 | Open |
+| [KE-WM-11119443](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11119443) | `exterior.transept.south` | 7 | 2 | 2.09 | 2.94 | Open |
+| [KE-WM-11314642](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11314642) | `exterior.west` | 10 | 2 | 2.85 | 2.13 | Open |
+| [KE-WM-11395408](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11395408) | `exterior.west` | 9 | 2 | 1.57 | 1.77 | Open |
+| [KE-WM-192136](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-192136) | `exterior.tower.sigismund` | 9 | 1 | 3.24 | 0.71 | Open |
+| [KE-WM-11083245](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11083245) | `exterior.transept.north.portal` | 8 | 2 | 1.29 | 0.51 | Open |
+| [KE-FM-335231](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-FM-335231) | `interior.gallery.west` | 8 | 2 | 0.94 | 6.87 | Open |
+| [KE-FM-335233](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-FM-335233) | `interior.gallery.west` | 8 | 2 | 0.49 | 0.86 | Yes |
+| [KE-WM-62898223](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-62898223) | `interior.gallery.west.organ` | 8 | 2 | 0.84 | 1.78 | Yes |
+| [KE-WM-43599052](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-43599052) | `interior.gallery.west.organ` | 8 | 2 | 0.71 | 0.70 | Yes |
+| [KE-WM-43591043](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-43591043) | `interior.choir` | 10 | 2 | 2.10 | 3.99 | Open |
+| [KE-WM-81303443](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-81303443) | `interior.crypt.tombs` | 9 | 3 | 2.49 | 6.31 | Open |
+| [KE-WM-11243155](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11243155) | `interior.crypt.tombs` | 9 | 3 | 2.15 | 3.92 | Open |
+| [KE-WM-57758781](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-57758781) | `interior.tower.sigismund.bells` | 8 | 2 | 2.60 | 2.98 | Open |
+| [KE-FM-335215](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-FM-335215) | `interior.tower.sigismund.bells` | 8 | 3 | 1.62 | 7.08 | Open |
+| [KE-WM-41185465](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-41185465) | `interior.gallery.south` | 9 | 4 | 2.02 | 6.67 | Open |
+| [KE-FM-335234](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-FM-335234) | `interior.nave.pulpit` | 10 | 3 | 1.17 | 1.86 | Open |
+| [KE-WM-131361300](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-131361300) | `interior.nave.pulpit` | 10 | 3 | 0.78 | 1.11 | Yes |
+| [KE-DSA-07](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-DSA-07) | `interior.gallery.west` | 8 | 2 | 0.98 | 1.06 | Yes |
+| [KE-DSA-09](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-DSA-09) | `interior.choir` | 9 | 2 | 0.57 | 1.77 | Yes |
+| [KE-WM-11119311](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11119311) | `interior.choir` | 7 | 2 | 0.91 | 0.96 | Yes |
+| [KE-WM-43587403](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-43587403) | `interior.choir.high-altar` | 8 | 2 | 0.80 | 1.92 | Yes |
+| [KE-WM-43674207](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-43674207) | `interior.gallery.west.organ` | 7 | 2 | 0.95 | 0.78 | Yes |
+| [KE-FM-335227](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-FM-335227) | `interior.crossing.vault` | 10 | 2 | 0.78 | 4.95 | Open |
+| [KE-WM-41185472](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-41185472) | `interior.gallery.west` | 11 | 2 | 1.39 | 1.90 | Open |
+| [KE-DSA-34](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-DSA-34) | `interior.choir` | 9 | 2 | 1.05 | 1.92 | Open |
+| [KE-WM-3915086](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-3915086) | `exterior.apse` | 8 | 2 | 2.25 | 3.37 | Open |
+| [KE-WM-8540696](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-8540696) | `exterior.transept.south` | 7 | 2 | 0.83 | 0.55 | Yes |
+| [KE-WM-10959273](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-10959273) | `exterior.transept.south` | 6 | 2 | 1.40 | 4.15 | Open |
+| [KE-WM-25282218](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-25282218) | `exterior.transept.south` | 7 | 2 | 0.68 | 1.57 | Yes |
+| [KE-WM-41185511](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-41185511) | `exterior.transept.north.portal` | 8 | 2 | 0.81 | 0.80 | Yes |
+| [KE-WM-53024365](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-53024365) | `exterior.transept.north.portal` | 8 | 2 | 0.48 | 1.32 | Yes |
+| [KE-WM-53530624](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-53530624) | `exterior.apse` | 8 | 2 | 1.53 | 1.79 | Open |
+| [KE-WM-54777435](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-54777435) | `exterior.apse` | 9 | 2 | 2.62 | 2.07 | Open |
+| [KE-WM-73485574](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-73485574) | `exterior.transept.south.portal` | 7 | 2 | 0.88 | 1.63 | Yes |
+| [KE-WM-80649081](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-80649081) | `exterior.apse` | 8 | 2 | 1.03 | 1.16 | Open |
+| [KE-WM-93843435](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-93843435) | `exterior.west` | 7 | 2 | 0.54 | 0.08 | Yes |
+| [KE-WM-139698967](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-139698967) | `exterior.tower.sigismund` | 8 | 2 | 0.83 | 1.54 | Yes |
+
+## Measurement notes
+
+First mark the full photo in its display orientation. Convert proportional readings to source pixels without cropping, then refine a station with the shared lens model. The eight parameters are local east, height, south in metres, yaw clockwise from local north, pitch, vertical field in degrees, vertical shift in frame heights and roll in degrees. The solver uses a prior per parameter. The estimated pose is relative to the model and paving datum. A lens close to the limit needs independent support.
+
+### Tombs, bells, oratory and pulpit
+
+- KE-WM-81303443 and KE-WM-11243155 use the three plinths and stone shoulders, reserving further shoulders and steps. The implied eyes are over 2 m above the crypt floor. The first lens fits near 81° against about 48° from EXIF. The side plinths look too broad. The wreaths differ between visits.
+- KE-WM-57758781 and KE-FM-335215 use the two bell mouths, crown centres and clapper knuckles. The ends of the clappers and a frame foot in the wide view are checks. A free fit placed the camera outside the room. Limit depth using the landing. Clapper position, yoke height and wall offsets remain uncertain. The wider fit gives 99° against about 77° from EXIF.
+- KE-WM-41185465 uses the ends of the cross, figure heads, panel edge and arch. Hold out the cross joint, two feet and a stair edge. The near frame at KE-WM-11314964 and reverse KE-WM-11355024 produced conflicting station or scale. No fit is claimed for them.
+- KE-FM-335234 and KE-WM-131361300 use basket and canopy corners, reserving base corners and the finial or underside. In the latter photograph the left edge is visible. The low-error camera puts a model pier across it. The former implies 56° versus 74° from EXIF.
+
+### Nave and choir
+
+Hand measurements on complete photographs. Pixel readings were taken on oriented proportional displays or details of the full image, mapped to original pixels rounded to 0.1 px. The last decimal reflects rescaling. Survey precision is unknown. Model XYZ metres use the existing cathedral frame. These are design checks of a partly inferred shell. The measured features and diagnostic discrepancies have been seen while choosing controls. Checks were not included in the solver.
+
+- KE-DSA-07 · Parish west view past the suspended Madonna. Source date unknown. Near-vertical pier edges and the high centre of the architecture in the frame suggest perspective correction. Use an explicit vertical shift prior, retain the full frame. Resolve gallery end rail, three loft arch peaks, case pinnacles and case passage. Reserve middle pipe rim and lower balustrade course. The pendant, hanging chandelier and benches change between visits.
+- KE-DSA-09 · Parish east view from above pew level. Date and elevated support unknown. The perspective resembles a corrected architectural photo. Use a provisional height with a shift prior. Resolve choir heads, altar wing corners and pulpit tip and rim. Reserve the altar base centre (partly hidden) and pulpit canopy underside. The pulpit underside misses visibly in height even when the opposite end agrees. Do not infer a visitor platform at the derived station.
+- KE-WM-11119311 · Olympus, 6.02 mm actual lens. Choir fan and glass heads from below. Fit four heads on the polygon, the fan centre and the first two model intersections. The two nearer axial joints stay out. Pairing intersections uses the approximate choir cell division. The actual diamond net has more repeated bosses than this study. Excluded the next head where the straight south wall starts from the final solve after a trial indicated a disagreement of about 9% of image width vertically on the far right. That discrepancy is a risk at the choir return, distinct from the reserved checks.
+- KE-WM-43587403 · Nikon D3100, 18 mm (27 mm equivalent). The photographed edges follow the projecting top and lower rails of the retable, using their actual moulding corners in the model. The two secondary finials and both corners of the free altar constrain pitch and depth. Reserve the two corners of the stone table behind it. Check the cloth overhang. The projected widths of the two tables disagree slightly. The banner is temporary.
+- KE-WM-43674207 · Nikon D3100, 22 mm (33 mm equivalent). Close gallery study. Use visible arch intrados approximately 14 cm below the centreline of the bevel, three peaks and projecting rail lips on both intermediate supports. The reserved two rail marks use the middle of the lower course and upper edge at centre. Distinct depths differ only by 27 cm. The solver cannot validate the recess. A trial assigning the dark arch behind to the west glass forced an elevated eye. With the nearer arcade fixed, the model glass apex projects about 10% of width too low. Identify the actual baffle and door before inferring a gallery depth from this crop.
+- KE-FM-335227 · Nikon Z 7 II, 14 mm. The nearly vertical shot uses a 103.8° vertical field and reaches the 89° pitch bound. The controls use the transverse bosses and alternating rib joints and bosses along the nave. Reserve the distant pair of organ tips. The ceiling agrees better than those tips. At this station the model chandelier should be higher and to the left in the image than the photographed pendant, which is aligned under the crossing. A trial including the far western glass also showed a discrepancy near the lower edge. Ultra-wide lens correction, camera tilt, repeated rib pattern and spacing of the nave bays should all be tested. Ignore the watermark.
+- KE-WM-41185472 · Nikon D90, 18 mm (27 mm equivalent), EXIF 6 right-top orientation applied before marking. Fit nave transverse ribs, case pinnacles, pipe rim, inner gallery posts and three visible arch intrados. Outer parapet returns are concealed by piers. Reserve the lower rail and dark west arch. Open doors and a bright lower transom count separately from the closed model. The two outer arch peaks disagree in opposite directions. The reference has a narrower arcade than the upper spires and ceiling suggest.
+- KE-DSA-34 · Parish image looking up with east to the left. It includes the retable at the edge. Use the same three choir head references as KE-WM-43591043, the next facet and the fan and net intersections. Reserve the next southern head and transverse nave intersection. The lower eye trial put the lens inside the retable so was rejected. An elevated station gives a plausible view of the ceiling but the source gives no height or camera support. The solution reaches the solver’s roll bound. The projected position of the retable and the south window reveal a substantial unmatched depth. Do not use this angle to set their dimensions.
+
+### Exterior
+
+The twelve additional views use native dimensions and the local square frame. I screened 23 originals including the earlier downloaded southern portal. Measurements were picked manually on full-aspect reductions up to 900 × 1200 and rescaled per axis to delivered pixels. The 267 × 336 elevated file and smaller landscape or portrait files were kept at native size. Reporting a decimal pixel after conversion does not imply subpixel accuracy. All original files are outside Git.
+
+Each solve uses the shared landmark engine with the existing short-exterior prior [1, 0.36, 1, 12, 12, 18, 0.045, 2]. Station, yaw, lens and shift seeds are local approximations. The original photos remain uncropped. Correspondences identify structural centre lines, corners and levels as represented by the provisional model. Deep mouldings may sit in front of a nominated wall datum. I screened alternatives and different physical anchors against their fit residuals and discarded bad initial interpretations. Two additional marks per accepted view were excluded from the numerical solve. I saw those marks when checking the pilot. Revisions to the three stations near street furniture followed ray intersections, preserving all source pixels and check assignments. The calibrator had seen these checks.
+
+The independent whole photographs WM-34069866, WM-61979660, WM-180760611, WM-80657205 and IM-74074 were excluded. The original of WM-34069866 was downloaded in the first batch and metadata inspected before reservation. I did not inspect its image or use it in fitting. The already reserved WM-130153898 also stays outside calibration.
+
+| Source | Fit count · mean px · % width | Check count · mean px · % width | Use and limits |
+| --- | --- | --- | --- |
+| KE-WM-3915086 | 8 · 23 · 2.25% | 2 · 35 · 3.37% | East light, far sill, pins, coping turns, foot. Reserve the southern return and plinth. Foreshortening and projecting masonry make the exact rear corner difficult to localise. |
+| KE-WM-8540696 | 7 · 5 · 0.83% | 2 · 3 · 0.55% | Chapel overlap against south porch, lower aisle heads and one clerestory. Reserve two lower parapet junctions. The chapel and bush obscure the right and lower sides. Compare earlier red cap shape separately from current colour. |
+| KE-WM-10959273 | 6 · 4 · 1.40% | 2 · 11 · 4.15% | Distant elevated view giving relative tower grouping, roof and overlap only. The original is 267 × 336. The lens is beyond the block and the source does not locate it precisely. Reserve the two tower cornices. Do not infer local dimensions or street depth. |
+| KE-WM-25282218 | 7 · 22 · 0.68% | 2 · 50 · 1.57% | Full southern elevation with distant roof termination. Reserve two lower parapet junctions. Earlier red cap and partial occlusion by plantings, pedestrians and lamps. The source location does not describe the apparent southern station. |
+| KE-WM-41185511 | 8 · 17 · 0.81% | 2 · 17 · 0.80% | Oblique north door profile, including both plinths and relief edges. Rotate the 3216 × 2136 source clockwise using EXIF 6. Reserve trumeau foot and relief divider. Local anchors span only half a metre of depth. EXIF implies 67.4° vertical before correction. |
+| KE-WM-53024365 | 8 · 19 · 0.48% | 2 · 53 · 1.32% | Frontal north door, outer plinths and stepped relief. Reserve trumeau foot and relief divider. The upper window is a separate challenge. Near-planar. EXIF implies 67.4° vertical before correction. |
+| KE-WM-53530624 | 8 · 13 · 1.53% | 2 · 15 · 1.79% | Apse pinnacles, sills and a higher transept light. Reserve two sections of coping. The 850 × 567 file cuts off most of the foreground. Check nave spacing before trusting apse depth. |
+| KE-WM-54777435 | 9 · 112 · 2.62% | 2 · 89 · 2.07% | Across the southeast return to the transept and crossing. Reserve the return foot and parapet. Lamp, people and a tree obscure the lower wall. The roof ridge terminal is displaced. EXIF suggests 41.8° before corrections, against a 53.2° fit. Treat absolute distance as unresolved. |
+| KE-WM-73485574 | 7 · 6 · 0.88% | 2 · 11 · 1.63% | Promoted estimate. Use the porch sill, base, opening, spire and an adjacent bay. Reserve top corners of the gate. Near-frontal view with strong vertical shift. Mask posts, foliage and visitors for calibration only. Inspect pendant depth separately. |
+| KE-WM-80649081 | 8 · 61 · 1.03% | 2 · 69 · 1.16% | Northeast view joining the covered lower bay to the gable, apse and upper clocks. Reserve the doorway lintel and upper relief. Vertical convergence looks corrected. File and catalogue dates differ by one day. The north upper aisle appears to have three blind arches. |
+| KE-WM-93843435 | 7 · 29 · 0.54% | 2 · 4 · 0.08% | Western gable and flanking bridges from Alžbetina. Reserve central doorway and upper sill. Outside the block. The two rows of shops continue past the model edge. EXIF implies 47.9° before correction. Street activity varies. |
+| KE-WM-139698967 | 8 · 31 · 0.83% | 2 · 57 · 1.54% | Northwest view jointly testing two gables and the projecting low clock. Reserve both lintels. Upper finial is cropped. EXIF implies 47.7° vertical before correction, against 60.0° fitted. Treat distance and lens shift together as uncertain. |
+
+The 12 stations all have a centre ray that reaches St Elisabeth before other geometry. Several sightlines cross the model’s own cornices and doorway returns. At first a model lamp obscured one near sill in WM-3915086 and WM-53530624 and an inferred railing crossed the jamb in WM-73485574. Retesting plausible stations cleared these foreground conflicts. The long Alžbetina and distant elevated stations are extrapolations. The 24 held-out checks sample fixed landmarks in the same photos and have no independent survey status.
+
+Seven of the twelve camera fits meet the desired fit and check error together. Nine have a check mean below 2%. The other three are WM-3915086, WM-54777435 and WM-10959273. The measured source rows are kept, including the disagreements. Three eastern angles constrain the same shell while exposing depth, height and local support errors. Distinguish date, crop and projection limits from model defects during the paired comparison.
+
+### Height diagnostics
+
+For a discrepancy check, hold the pose and the X,Z coordinates of a feature fixed and solve for the Y that reaches its source row. Screened landmarks that were left out of the final fit are model checks, separate from the two held-out marks. These inferred values depend on the model plan and camera fit. They are not surveyed dimensions.
+
+- South great window. WM-8540696, WM-25282218 and WM-73485574 suggest about 19.7, 20.1 and 20.5 m at the upper glass. The north views WM-53024365 and WM-80649081 suggest 19.9 and 20.2 m. The current opening peak is 22.24 m. Check nested stone returns before moving the outer framing. South clear porch intrados peaks give 8.45, 8.22 and 8.07 m compared with 9.55 m in the model.
+- Southeast end. Three angles suggest 18.4 to 19.3 m at the prominent left-centre opening versus a model glass peak of about 20.9 m. Test the wall directions and corners against independent roof or plan control.
+- The crossing finial projects low across seven views. A direct inversion would imply 52–60 m, in conflict with the 47.4 m maximum in the first-cycle grid. Keep the 48 m model height pending a camera and profile check. The northern tower clocks also project high against several obliques. Verify with a measured elevation.
+- Strong vertical shifts in some views may reflect perspective correction or lateral cropping. The working lens values do not establish a historical station or focal length. Existing geotags do not independently establish the correct wall or facing direction.
+
+## Changes through round five · 4c69f12
+
+The 40 fits still use the same measured pixels. The check marks were excluded from the least squares objectives. In the two rooms their 3D coordinates follow the changed objects. These checks assess a shared reconstruction and cannot serve as independent scale controls. The separate whole photographs remain unused. Both error columns show mean Euclidean distances in percent of full image width.
+
+| Camera | Previous fit / check | Revised fit / check | Revised camera in local metres, degrees and frame fraction |
+| --- | --- | --- | --- |
+| KE-FM-335233 | 0.49 / 0.86 | 0.47 / 1.07 | `39.256 1.738 -9.554 -89.905 -1.132 102.076 0.082 -0.181` |
+| KE-WM-81303443 | 2.49 / 6.31 | 0.65 / 0.87 | `45.071 -3.422 -19.593 94.136 -5.12 48.378 -0.001 -0.469` |
+| KE-WM-11243155 | 2.15 / 3.92 | 0.40 / 1.44 | `43.871 -3.424 -19.58 96.416 0.417 43.858 0.041 -0.612` |
+| KE-WM-57758781 | 2.60 / 2.98 | 1.66 / 2.49 | `19.909 36.183 -19.206 3.788 26.346 54.371 0.008 -0.281` |
+| KE-FM-335215 | 1.62 / 7.08 | 1.07 / 5.66 | `19.076 35.612 -18.732 26.181 15.425 83.607 -0.017 -0.962` |
+| KE-WM-131361300 | 0.78 / 1.11 | 0.96 / 1.65 | `46.498 1.715 -0.382 -6.737 16.954 51.22 0.004 0.859` |
+| KE-DSA-07 | 0.98 / 1.06 | 0.79 / 1.04 | `59.495 1.992 -9.502 -89.561 -3.227 72.451 0.349 0.143` |
+
+The two crypt frames use one arrangement. With fixed central depth and floor datum, a joint robust fit of front edges, gaps, heights, stagger and two poses gave side half widths of about 0.525 m, a 0.75 m centre, 2.255 m spacing and a 0.975 m forward stagger. Rounded heights are 1.21 and 1.765 m. The narrower lens in KE-WM-81303443 now agrees with the 47.92° EXIF estimate. The west wall at x = 42.9 m is a cutoff behind the wider camera. No observed corridor or stair locates it.
+
+For the bells, a joint fit to the two sets of marked lips and fittings with a soft L1 loss suggests radii 0.671 and 0.952 m. The centres lie either side of x = 20 m by 1.005 m, offset in depth by 0.236 m. Rounded profiles and knots determine the coordinates for both frames before the individual refits. The oblique view still disagrees at the far frame foot and its fitted field exceeds the 77.32° nominal estimate. Keep the resulting layout provisional. The near lens constrained the depth of the deck and window surrounds.
+
+For KE-WM-131361300 the lowest numerical residual hid the pulpit behind a foreground pier. A second station near the outer aisle with the same fit pixels clears the pier at a small cost in error. The inferred pier depth needs a plan. The WM and FM close views constrain the basket and separate canopy. They leave most of the stair return unseen.
+
+The west gallery marks lie close to one plane. In KE-DSA-07 the baseline station was west of the suspended oval, yet the photograph shows the entire oval. In KE-FM-335233 the lamp intruded across a clear vault. Test a view from the sanctuary steps for the former and the crossing for the latter. Refit the same organ controls with these stronger position priors. Neither station is surveyed. The foreground fittings gave qualitative placement information, separate from the measured gallery points. A wider lens and a different step could explain the same framing. KE-FM-335227 still leaves the chandelier off centre in the upward view and the pitch at its bound.

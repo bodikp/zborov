@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.road.paint",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "paint"
+  },
+  "parameters": "tile",
+  "lab": "#materials/paint/sample",
+  "aliases": [
+    "surface-tiles/paint"
+  ]
+}

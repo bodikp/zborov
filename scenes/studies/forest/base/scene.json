@@ -16,44 +16,37 @@
   "instances": [
     {
       "id": "trees-beech",
-      "asset": "tree-beech",
-      "version": "base",
+      "asset": "vegetation.tree.beech",
       "transform": "assets/scenes/landscapes.js#scenes.forest"
     },
     {
       "id": "trees-birch",
-      "asset": "tree-birch",
-      "version": "base",
+      "asset": "vegetation.tree.birch",
       "transform": "assets/scenes/landscapes.js#scenes.forest"
     },
     {
       "id": "trees-fir",
-      "asset": "tree-fir",
-      "version": "base",
+      "asset": "vegetation.tree.fir",
       "transform": "assets/scenes/landscapes.js#scenes.forest"
     },
     {
       "id": "trees-hornbeam",
-      "asset": "tree-hornbeam",
-      "version": "base",
+      "asset": "vegetation.tree.hornbeam",
       "transform": "assets/scenes/landscapes.js#scenes.forest"
     },
     {
       "id": "trees-oak",
-      "asset": "tree-oak",
-      "version": "base",
+      "asset": "vegetation.tree.oak",
       "transform": "assets/scenes/landscapes.js#scenes.forest"
     },
     {
       "id": "trees-spruce",
-      "asset": "tree-spruce",
-      "version": "base",
+      "asset": "vegetation.tree.spruce",
       "transform": "assets/scenes/landscapes.js#scenes.forest"
     },
     {
       "id": "ground-cover",
-      "asset": "ground-cover",
-      "version": "base",
+      "asset": "vegetation.ground.forest",
       "transform": "assets/scenes/landscapes.js#scenes.forest"
     }
   ],

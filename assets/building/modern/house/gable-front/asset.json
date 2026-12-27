@@ -1,0 +1,14 @@
+{
+  "id": "building.modern.house.gable-front",
+  "aliases": [
+    "gable-house@2026"
+  ],
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/house.js",
+    "export": "buildHouse",
+    "key": "g24-end"
+  },
+  "parameters": "regional",
+  "lab": "houses.html#frontage-end"
+}

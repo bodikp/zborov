@@ -1,0 +1,14 @@
+{
+  "id": "object.kitchen.plate",
+  "kind": "objects",
+  "entry": {
+    "path": "../../../household/catalog.js",
+    "export": "createAsset",
+    "key": "15"
+  },
+  "parameters": "household",
+  "lab": "#objects/15/model",
+  "aliases": [
+    "household/15"
+  ]
+}

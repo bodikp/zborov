@@ -1,0 +1,14 @@
+{
+  "id": "building.modern.house.narrow-loft-cottage",
+  "aliases": [
+    "loft@2026"
+  ],
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/house.js",
+    "export": "buildHouse",
+    "key": "loft"
+  },
+  "parameters": "regional",
+  "lab": "houses.html#loft"
+}

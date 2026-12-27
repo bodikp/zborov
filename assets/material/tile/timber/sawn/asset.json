@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.timber.sawn",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "sawn"
+  },
+  "parameters": "tile",
+  "lab": "#materials/sawn/sample",
+  "aliases": [
+    "surface-tiles/sawn"
+  ]
+}

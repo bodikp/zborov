@@ -1,0 +1,32 @@
+{
+  "id": "landmark.sk.zborov.footbridge.1955",
+  "aliases": [
+    "sk.zborov.footbridge@1955"
+  ],
+  "kind": "landmark",
+  "entry": {
+    "path": "../../../../../../../packages/world/valley.js",
+    "export": "settlement",
+    "key": "old-0"
+  },
+  "parameters": {},
+  "frame": {
+    "units": "m",
+    "crs": "EPSG:8353",
+    "axes": "u = E + 255840, v = −1167770 − N",
+    "datum": "places/sk/localities/zborov/survey.md",
+    "transform": "packages/world/atlas.js#at"
+  },
+  "anchors": [
+    [
+      125,
+      52
+    ],
+    [
+      154,
+      48
+    ]
+  ],
+  "state": "1955",
+  "lab": "production.html#river-walk-1955"
+}

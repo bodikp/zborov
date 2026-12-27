@@ -1,0 +1,14 @@
+{
+  "id": "object.kitchen.pot",
+  "kind": "objects",
+  "entry": {
+    "path": "../../../household/catalog.js",
+    "export": "createAsset",
+    "key": "11"
+  },
+  "parameters": "household",
+  "lab": "#objects/11/model",
+  "aliases": [
+    "household/11"
+  ]
+}

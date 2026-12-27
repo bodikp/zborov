@@ -1,0 +1,16 @@
+{
+  "id": "landmark.sk.zborov.nepomuk.2026",
+  "aliases": [
+    "sk.zborov.nepomuk@2026"
+  ],
+  "kind": "landmark",
+  "entry": {
+    "path": "../../../../../../../assets/scenes/heritage.js",
+    "export": "buildStudy",
+    "key": "nepomuk"
+  },
+  "parameters": {},
+  "state": "2026",
+  "lab": "heritage.html#nepomuk",
+  "assembly": "nepomuk"
+}

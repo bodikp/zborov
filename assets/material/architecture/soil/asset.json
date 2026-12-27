@@ -1,0 +1,13 @@
+{
+  "id": "material.architecture.soil",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../materials/architecture.js",
+    "export": "finishMaps",
+    "key": "soil"
+  },
+  "parameters": "profile",
+  "aliases": [
+    "architectural-finishes/soil"
+  ]
+}

@@ -14,8 +14,7 @@
   "instances": [
     {
       "id": "makovica",
-      "asset": "sk.zborov.makovica",
-      "version": "2026",
+      "asset": "landmark.sk.zborov.makovica.2026",
       "transform": "identity in castle coordinates"
     }
   ],

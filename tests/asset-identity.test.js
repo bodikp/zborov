@@ -13,39 +13,38 @@ import {reviewData} from '../tools/review-summary.mjs';
 const assets = checkAssets();
 const scenes = records('scene');
 const instances = key => new Map(scenes.get(key).record.instances.map(i=>[i.id,i]));
-const model = i => assets.get(i.asset+'@'+i.version).record;
+const model = i => assets.get(i.asset).record;
 
-test('building identity distinguishes a model, a version, a preset and a placed instance',()=>{
-  const {record:h,folder} = assets.get('H1@base');
-  assert.deepEqual(h.variants,['H1A','H1B','H1C']);
+test('building identity distinguishes a model, a preset and a placed instance',()=>{
+  const {record:h,folder} = assets.get('building.traditional.farmhouse.fricka-timber-furnished');
+  assert.deepEqual(Object.keys(h.presets),['H1A','H1B','H1C']);
   assert.equal(h.entry.key,'H1');
   assert.throws(()=>checkAsset({...h,entry:{...h.entry,key:null}}),/key/);
   assert.throws(()=>checkAsset({...h,parameters:{id:{choices:['H1','H2']}}}),/selector/);
-  assert.throws(()=>checkAsset({...h,variants:['H1A','H1A']}),/duplicate preset/);
+  assert.throws(()=>checkAsset({...h,version:'base'}),/obsolete asset version/);
   assert.throws(()=>checkAsset({...h,lab:'https://example.com'}),/local Lab/);
   const next = new Map(assets);
-  next.set('H1@1955',{record:{...h,version:'1955'},folder});
   checkBuildings(next);
   next.set('duplicate@base',{record:{...h,id:'duplicate'},folder});
   assert.throws(()=>checkBuildings(next),/registered by both/);
   next.delete('duplicate@base');
-  next.delete('H1@base');
+  next.delete('building.traditional.farmhouse.fricka-timber-furnished');
   assert.throws(()=>checkBuildings(next),/Missing building/);
 });
 
 test('each building has its own Lab row, including aliases and study-only models',()=>{
   const rows = reviewData().assets.filter(a=>a.kind==='Buildings');
   for (const f of families) {
-    const matches = rows.filter(a=>a.key===f.id && a.version===String(f.year));
+    const matches = rows.filter(a=>a.key===f.id && a.id.startsWith('building.'));
     assert.equal(matches.length,1,f.id);
     const [row] = matches;
     assert.equal(row.lab,'houses.html#'+f.id.replace(/^g24-/,'frontage-'));
-    const {parameters} = assets.get(row.id+'@'+row.version).record;
+    const {parameters} = assets.get(row.id).record;
     assert.equal(parameters.width.default,f.width);
     assert.equal(parameters.depth.default,f.depth);
   }
-  assert.equal(rows.find(a=>a.key==='garden').id,'garden-cottage');
-  assert.equal(assets.get('garden@base').record.kind,'vegetation');
+  assert.equal(rows.find(a=>a.key==='garden').id,'building.modern.house.garden-cottage');
+  assert([...assets.keys()].some(id=>id.startsWith('vegetation.shrub.')));
   for (const row of rows) {
     assert(row.title && row.sk && row.lab, row.id);
     if (row.lab.startsWith('square.html')) {
@@ -64,7 +63,7 @@ test('Košice frontages, furnished rooms and street lots resolve the selected mo
   for (const lot of studyLots) {
     const i = walk.get('lot/'+lot.k+'/'+lot.i);
     assert.equal(model(i).entry.key,lot.id);
-    assert.equal(i.overrides.style,lot.style);
+    assert.equal(i.parameters.style,lot.style);
   }
 });
 
@@ -74,7 +73,7 @@ test('each property refers to its own house, service building and driveway gate'
     const {home,aux,mechanism,pattern} = propertyPlan({...spec,id:'property/'+site});
     for (const h of [home,aux]) assert.equal(model(plots.get(h.id)).entry.key,h.template);
     const gate = plots.get(home.id+'/gate');
-    assert.equal(model(gate).id,'property-edge');
-    assert.deepEqual(gate.overrides,{pattern,mechanism});
+    assert.equal(model(gate).id,'infrastructure.gate.driveway');
+    assert.deepEqual(gate.parameters,{pattern,mechanism});
   }
 });

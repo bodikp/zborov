@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.road.repair",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "repair"
+  },
+  "parameters": "tile",
+  "lab": "#materials/repair/sample",
+  "aliases": [
+    "surface-tiles/repair"
+  ]
+}

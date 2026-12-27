@@ -13,8 +13,7 @@
   "instances": [
     {
       "id": "nepomuk",
-      "asset": "sk.zborov.nepomuk",
-      "version": "2026",
+      "asset": "landmark.sk.zborov.nepomuk.2026",
       "transform": "assets/scenes/heritage.js#studies.nepomuk"
     }
   ],

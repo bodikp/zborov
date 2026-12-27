@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.masonry.firedbrick",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "firedbrick"
+  },
+  "parameters": "tile",
+  "lab": "#materials/firedbrick/sample",
+  "aliases": [
+    "surface-tiles/firedbrick"
+  ]
+}

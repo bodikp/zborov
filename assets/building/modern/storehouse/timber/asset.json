@@ -1,0 +1,14 @@
+{
+  "id": "building.modern.storehouse.timber",
+  "aliases": [
+    "store@2026"
+  ],
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/house.js",
+    "export": "buildHouse",
+    "key": "store"
+  },
+  "parameters": "regional",
+  "lab": "houses.html#store"
+}

@@ -7,7 +7,8 @@ export function houseInput(registry,instance,{id,year,source,from=year,to}){
   const {width,depth,...parts}=parameters, values={};
   for(const [name,value] of Object.entries(parts)){
     if(value===model.parameters[name].default) continue;
-    values[name]=name==='roof'?{material:registry.get(value).entry.key}:value;
+    values[name]=name==='roof'?{material:registry.get(value).entry.key}:
+      name==='wall'?registry.get(value).entry.key:value;
   }
   if(Object.keys(values).length && !source) throw Error('A change needs a source');
   const changes=Object.keys(values).length?[{source,from,to,values}]:[];

@@ -1,0 +1,14 @@
+{
+  "id": "material.metal.sheet.patinated",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/civic.js",
+    "export": "civicTile",
+    "key": "patinatedSheet"
+  },
+  "parameters": {},
+  "aliases": [
+    "patinatedSheet",
+    "civic-finishes.metal.sheet.patinated"
+  ]
+}

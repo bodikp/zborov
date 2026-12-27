@@ -1,0 +1,14 @@
+{
+  "id": "object.furniture.bed",
+  "kind": "objects",
+  "entry": {
+    "path": "../../../household/catalog.js",
+    "export": "createAsset",
+    "key": "05"
+  },
+  "parameters": "household",
+  "lab": "#objects/05/model",
+  "aliases": [
+    "household/05"
+  ]
+}

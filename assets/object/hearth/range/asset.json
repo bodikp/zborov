@@ -1,0 +1,14 @@
+{
+  "id": "object.hearth.range",
+  "kind": "objects",
+  "entry": {
+    "path": "../../../household/catalog.js",
+    "export": "createAsset",
+    "key": "10"
+  },
+  "parameters": "household",
+  "lab": "#objects/10/model",
+  "aliases": [
+    "household/10"
+  ]
+}

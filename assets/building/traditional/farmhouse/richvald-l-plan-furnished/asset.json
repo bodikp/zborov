@@ -1,0 +1,14 @@
+{
+  "id": "building.traditional.farmhouse.richvald-l-plan-furnished",
+  "aliases": [
+    "H2@base"
+  ],
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../household/catalog.js",
+    "export": "createAsset",
+    "key": "H2"
+  },
+  "parameters": "household",
+  "lab": "#houses/H2/exterior"
+}

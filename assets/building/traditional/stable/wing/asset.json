@@ -1,0 +1,14 @@
+{
+  "id": "building.traditional.stable.wing",
+  "aliases": [
+    "byre@1955"
+  ],
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/house.js",
+    "export": "buildHouse",
+    "key": "byre"
+  },
+  "parameters": "regional",
+  "lab": "houses.html#byre"
+}

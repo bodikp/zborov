@@ -1,6 +1,6 @@
 # St Anne’s Chapel · Kaplnka sv. Anny
 
-[2000+ choices and checks](versions/2026/brief.md) · [1955 study](versions/1955/brief.md) · [Evidence workflow](../../../../landmarks.md)
+[2000+ choices and checks](2026/brief.md) · [1955 study](1955/brief.md) · [Evidence workflow](../../../../landmarks.md)
 
 The freestanding octagon in St Margaret’s churchyard has a street door, two high side windows and a low framed slab on the opposite wall. These features distinguish it from the parish church’s attached chapels. The neighbouring tower sometimes overlaps the small lantern. Read the roofline separately in each view.
 
@@ -63,7 +63,7 @@ The [English](../../../../../../research/README.md) and [Slovak](../../../../../
 | [MP-164](https://www.gku.sk/gku/produkty-sluzby/na-stiahnutie/zbgis.html#ortofoto) | — | — | National orthophoto catalogue. The [derived roof record](../../geo/roof25.json) for 51103425 is classified silver, RGB 157, 194, 194. See [imagery provenance](../../survey.md). |
 | [MP-165](https://www.gku.sk/files/gku/produkty-sluzby/zbgis/technicka_sprava_ortofotomozaika_sr_2023-2025.pdf) | 2023–25 | — | Orthophoto technical report for the 2023–25 cycle. |
 | [MP-166](https://www.gku.sk/files/gku/produkty-sluzby/na-stiahnutie/klad_ml_ortofoto_shp.zip) | — | — | Sheet index for locating the parish parcel. |
-| [MP-167](https://opendata.skgeodesy.sk/static/Ortofotomozaika_SR/3_cyklus_2023-2025/Ortofoto_2025_vychod_rgb_2.zip) | 2025 | — | Eastern Slovakia RGB archive. Checked BARDEJOV_2-3 at 15 cm for [roof edges](../margaret/versions/2026/reviews/parish-survey.md). Flight day unknown. |
+| [MP-167](https://opendata.skgeodesy.sk/static/Ortofotomozaika_SR/3_cyklus_2023-2025/Ortofoto_2025_vychod_rgb_2.zip) | 2025 | — | Eastern Slovakia RGB archive. Checked BARDEJOV_2-3 at 15 cm for [roof edges](../margaret/2026/reviews/parish-survey.md). Flight day unknown. |
 | [MP-168](https://opendata.skgeodesy.sk/static/Ortofotomozaika_SR/prehlady-lms/lms_datum_snimkovania_3.zip) | — | — | Flight footprints for establishing the exact capture day. |
 | [MP-094](https://www.gku.sk/files/gku/produkty-sluzby/na-stiahnutie/prehlad_lokalit_lls_1_cyklus.zip) | — | — | First LiDAR cycle coverage index. |
 | [MP-095](https://www.gku.sk/files/gku/produkty-sluzby/na-stiahnutie/prehlad_lokalit_lls_2_cyklus.zip) | — | — | Second LiDAR cycle coverage index. |

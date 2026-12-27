@@ -1,0 +1,11 @@
+{
+  "id": "person.cafe.pedestrian",
+  "kind": "people",
+  "entry": {
+    "path": "../../../life/people.js",
+    "export": "person",
+    "key": "pedestrian"
+  },
+  "parameters": {},
+  "lab": "life.html#2026"
+}

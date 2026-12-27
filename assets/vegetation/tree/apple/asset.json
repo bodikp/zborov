@@ -1,0 +1,14 @@
+{
+  "id": "vegetation.tree.apple",
+  "aliases": [
+    "tree-apple@base"
+  ],
+  "kind": "vegetation",
+  "entry": {
+    "path": "../../growth.js",
+    "export": "buildTree",
+    "key": "apple"
+  },
+  "parameters": "tree",
+  "lab": "#apple-medium/tree"
+}

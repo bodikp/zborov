@@ -1,0 +1,24 @@
+{
+  "id": "activity.hen.pecking",
+  "aliases": [
+    "pecking@1950"
+  ],
+  "kind": "activities",
+  "entry": {
+    "path": "../../../life/studies.js",
+    "export": "studies",
+    "key": "hen"
+  },
+  "parameters": {},
+  "lab": "life.html#1950",
+  "children": [
+    {
+      "id": "hen-brown",
+      "asset": "animal.hen.brown"
+    },
+    {
+      "id": "hen-white",
+      "asset": "animal.hen.white"
+    }
+  ]
+}

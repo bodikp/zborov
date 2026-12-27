@@ -1,0 +1,11 @@
+{
+  "id": "vegetation.grass.fescue",
+  "kind": "vegetation",
+  "entry": {
+    "path": "../../../ground/index.js",
+    "export": "buildPatch",
+    "key": "fescue"
+  },
+  "parameters": "patch",
+  "lab": "#grasses/fescue/patch"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "building.traditional.farmhouse.mokroluh-earthen-hall-furnished",
+  "aliases": [
+    "H5@base"
+  ],
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../household/catalog.js",
+    "export": "createAsset",
+    "key": "H5"
+  },
+  "parameters": "household",
+  "lab": "#houses/H5/exterior"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "building.traditional.farmhouse.dlha-luka-courtyard-furnished",
+  "aliases": [
+    "H4@base"
+  ],
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../household/catalog.js",
+    "export": "createAsset",
+    "key": "H4"
+  },
+  "parameters": "household",
+  "lab": "#houses/H4/exterior"
+}

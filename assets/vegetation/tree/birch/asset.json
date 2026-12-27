@@ -1,0 +1,14 @@
+{
+  "id": "vegetation.tree.birch",
+  "aliases": [
+    "tree-birch@base"
+  ],
+  "kind": "vegetation",
+  "entry": {
+    "path": "../../growth.js",
+    "export": "buildTree",
+    "key": "birch"
+  },
+  "parameters": "tree",
+  "lab": "#birch-medium/tree"
+}

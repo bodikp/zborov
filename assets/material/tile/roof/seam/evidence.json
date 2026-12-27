@@ -1,0 +1,8 @@
+{
+  "sources": [
+    {
+      "id": "ML-SEAM",
+      "use": "support"
+    }
+  ]
+}

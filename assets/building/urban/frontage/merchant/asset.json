@@ -1,0 +1,14 @@
+{
+  "id": "building.urban.frontage.merchant",
+  "aliases": [
+    "merchant@base"
+  ],
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/townhouse.js",
+    "export": "buildFront",
+    "key": "merchant"
+  },
+  "parameters": "frontage",
+  "lab": "square.html#market/ke-37"
+}

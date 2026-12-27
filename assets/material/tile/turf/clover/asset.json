@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.turf.clover",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "clover"
+  },
+  "parameters": "tile",
+  "lab": "#materials/clover/sample",
+  "aliases": [
+    "surface-tiles/clover"
+  ]
+}

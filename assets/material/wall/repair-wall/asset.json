@@ -1,0 +1,13 @@
+{
+  "id": "material.wall.repair-wall",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../materials/architecture.js",
+    "export": "finishMaps",
+    "key": "repairWall"
+  },
+  "parameters": "profile",
+  "aliases": [
+    "architectural-finishes/repairWall"
+  ]
+}

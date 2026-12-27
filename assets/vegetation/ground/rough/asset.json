@@ -1,0 +1,11 @@
+{
+  "id": "vegetation.ground.rough",
+  "kind": "vegetation",
+  "entry": {
+    "path": "../../../ground/index.js",
+    "export": "buildPatch",
+    "key": "rough"
+  },
+  "parameters": "patch",
+  "lab": "#ground/rough/patch"
+}

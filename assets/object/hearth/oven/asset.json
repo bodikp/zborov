@@ -1,0 +1,14 @@
+{
+  "id": "object.hearth.oven",
+  "kind": "objects",
+  "entry": {
+    "path": "../../../household/catalog.js",
+    "export": "createAsset",
+    "key": "09"
+  },
+  "parameters": "household",
+  "lab": "#objects/09/model",
+  "aliases": [
+    "household/09"
+  ]
+}

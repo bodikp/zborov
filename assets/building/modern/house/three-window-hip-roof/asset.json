@@ -1,0 +1,14 @@
+{
+  "id": "building.modern.house.three-window-hip-roof",
+  "aliases": [
+    "triple@2026"
+  ],
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/house.js",
+    "export": "buildHouse",
+    "key": "triple"
+  },
+  "parameters": "regional",
+  "lab": "houses.html#triple"
+}

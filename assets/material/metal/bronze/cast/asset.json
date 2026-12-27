@@ -1,0 +1,14 @@
+{
+  "id": "material.metal.bronze.cast",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/civic.js",
+    "export": "civicTile",
+    "key": "castBronze"
+  },
+  "parameters": {},
+  "aliases": [
+    "castBronze",
+    "civic-finishes.metal.bronze.cast"
+  ]
+}

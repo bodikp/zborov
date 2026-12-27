@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.roof.diamond",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "diamond"
+  },
+  "parameters": "tile",
+  "lab": "#materials/diamond/sample",
+  "aliases": [
+    "surface-tiles/diamond"
+  ]
+}

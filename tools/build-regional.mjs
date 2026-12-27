@@ -16,7 +16,8 @@ const register=new Map(readPairs().map(({en})=>[en.id,en]));
 const sources={},coverage={},models={};
 for (const {record:a} of records('asset').values()) {
   if (a.kind!=='buildings' || a.entry.export!=='buildHouse') continue;
-  (models[a.version]??={})[a.entry.key]={asset:a.id,version:a.version};
+  const {year}=families.find(f=>f.id===a.entry.key);
+  (models[year]??={})[a.entry.key]={asset:a.id};
 }
 for(const t of [...families,...planting]){
   assert(t.basis&&t.sources.length,t.id);
@@ -39,8 +40,8 @@ for(const year of [1955,2026]){
   // differs from the renderer key. Check the selected set in both directions.
   const village=resolveWorld('sk.zborov@'+year).scenes.find(s=>s.id==='sk.zborov.village');
   const declared=village.instances.filter(i=>i.model.kind==='buildings');
-  for(const {model,asset,version} of declared){
-    assert.deepEqual(models[year][model.entry.key],{asset,version},'Wrong building version '+asset);
+  for(const {model,asset} of declared){
+    assert.deepEqual(models[year][model.entry.key],{asset},'Wrong building '+asset);
   }
   assert.deepEqual(declared.map(i=>i.model.entry.key).sort(),
     [...new Set(architecture.map(h=>h.template))].sort(),'Village templates disagree with placements in '+year);

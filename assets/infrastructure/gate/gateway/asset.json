@@ -1,0 +1,32 @@
+{
+  "id": "infrastructure.gate.gateway",
+  "aliases": [
+    "gateway@base"
+  ],
+  "kind": "infrastructure",
+  "entry": {
+    "path": "../../../scenes/gate.js",
+    "export": "gateway"
+  },
+  "parameters": {
+    "width": {
+      "type": "number",
+      "required": true,
+      "unit": "m",
+      "min": 5,
+      "max": 14
+    },
+    "depth": {
+      "type": "number",
+      "required": true,
+      "unit": "m",
+      "min": 0.9,
+      "max": 3
+    },
+    "seed": {
+      "type": "integer",
+      "default": 17
+    }
+  },
+  "lab": "street-atlas.html#map"
+}

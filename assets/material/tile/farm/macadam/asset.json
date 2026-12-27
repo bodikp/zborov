@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.farm.macadam",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "macadam"
+  },
+  "parameters": "tile",
+  "lab": "#materials/macadam/sample",
+  "aliases": [
+    "surface-tiles/macadam"
+  ]
+}

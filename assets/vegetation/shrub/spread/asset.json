@@ -1,0 +1,11 @@
+{
+  "id": "vegetation.shrub.spread",
+  "kind": "vegetation",
+  "entry": {
+    "path": "../../garden.js",
+    "export": "gardenShrub",
+    "key": "spread"
+  },
+  "parameters": "shrub",
+  "lab": "discovery.html#build/property"
+}

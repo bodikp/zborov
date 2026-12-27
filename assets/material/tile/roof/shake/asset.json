@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.roof.shake",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "shake"
+  },
+  "parameters": "tile",
+  "lab": "#materials/shake/sample",
+  "aliases": [
+    "surface-tiles/shake"
+  ]
+}

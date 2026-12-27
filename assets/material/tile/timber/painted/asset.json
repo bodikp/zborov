@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.timber.painted",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "painted"
+  },
+  "parameters": "tile",
+  "lab": "#materials/painted/sample",
+  "aliases": [
+    "surface-tiles/painted"
+  ]
+}

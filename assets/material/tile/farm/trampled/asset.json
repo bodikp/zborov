@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.farm.trampled",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "trampled"
+  },
+  "parameters": "tile",
+  "lab": "#materials/trampled/sample",
+  "aliases": [
+    "surface-tiles/trampled"
+  ]
+}

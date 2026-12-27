@@ -1,3 +1,3 @@
 # Ground cover · Pôdny kryt
 
-- [base](versions/base/brief.md) · [Evidence](versions/base/evidence.json) · [Findings](versions/base/review.md)
+- [base](history/base/brief.md) · [Evidence](history/base/evidence.json) · [Findings](history/base/review.md)

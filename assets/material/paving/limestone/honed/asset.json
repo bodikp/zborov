@@ -1,0 +1,14 @@
+{
+  "id": "material.paving.limestone.honed",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/civic.js",
+    "export": "civicTile",
+    "key": "limestoneFlags"
+  },
+  "parameters": {},
+  "aliases": [
+    "limestoneFlags",
+    "civic-finishes.paving.limestone.honed"
+  ]
+}

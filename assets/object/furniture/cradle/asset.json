@@ -1,0 +1,14 @@
+{
+  "id": "object.furniture.cradle",
+  "kind": "objects",
+  "entry": {
+    "path": "../../../household/catalog.js",
+    "export": "createAsset",
+    "key": "07"
+  },
+  "parameters": "household",
+  "lab": "#objects/07/model",
+  "aliases": [
+    "household/07"
+  ]
+}

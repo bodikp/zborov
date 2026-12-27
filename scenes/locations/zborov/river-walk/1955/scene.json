@@ -12,24 +12,21 @@
   "instances": [
     {
       "id": "manor",
-      "asset": "sk.zborov.manor",
-      "version": "1955",
+      "asset": "landmark.sk.zborov.manor.1955",
       "transform": {
         "frame": "packages/world/heritage.js#frames[0]"
       }
     },
     {
       "id": "sophia",
-      "asset": "sk.zborov.sophia",
-      "version": "1955",
+      "asset": "landmark.sk.zborov.sophia.1955",
       "transform": {
         "frame": "packages/world/heritage.js#frames[1]"
       }
     },
     {
       "id": "footbridge",
-      "asset": "sk.zborov.footbridge",
-      "version": "1955",
+      "asset": "landmark.sk.zborov.footbridge.1955",
       "transform": {
         "frame": "packages/world/valley.js#old-0"
       }

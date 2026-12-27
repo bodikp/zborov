@@ -1,0 +1,11 @@
+{
+  "id": "vegetation.grass.canary",
+  "kind": "vegetation",
+  "entry": {
+    "path": "../../../ground/index.js",
+    "export": "buildPatch",
+    "key": "canary"
+  },
+  "parameters": "patch",
+  "lab": "#grasses/canary/patch"
+}

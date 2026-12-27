@@ -1,0 +1,11 @@
+{
+  "id": "vegetation.shrub.loose",
+  "kind": "vegetation",
+  "entry": {
+    "path": "../../garden.js",
+    "export": "gardenShrub",
+    "key": "loose"
+  },
+  "parameters": "shrub",
+  "lab": "discovery.html#build/property"
+}

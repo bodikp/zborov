@@ -63,7 +63,7 @@ function save(name){
 for (const {entries,views,id:category} of cast) for (const entry of entries) {
   const {id}=entry;
   if (looks && !entry.person) continue;
-  const dir='assets/'+category+'/'+id+'/versions/base/';
+  const dir='assets/'+(category==='people'?'person':'animal')+'/'+id+'/';
   const menu=sections({page:'library',category,id,entry,views,view:'body',sources:[],summary:()=>entry.en});
   assert(menu.evidence.some(v=>v.go?.endsWith?.(dir+'review.md')));
   assert(menu.evidence.some(v=>v.go==='assets/life/cast/credits.txt'));

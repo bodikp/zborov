@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.roof.beaver",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "beaver"
+  },
+  "parameters": "tile",
+  "lab": "#materials/beaver/sample",
+  "aliases": [
+    "surface-tiles/beaver"
+  ]
+}

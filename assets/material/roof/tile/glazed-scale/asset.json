@@ -1,0 +1,14 @@
+{
+  "id": "material.roof.tile.glazed-scale",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/civic.js",
+    "export": "civicTile",
+    "key": "glazedScale"
+  },
+  "parameters": {},
+  "aliases": [
+    "glazedScale",
+    "civic-finishes.roof.tile.glazed-scale"
+  ]
+}

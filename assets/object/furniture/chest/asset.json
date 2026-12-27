@@ -1,0 +1,14 @@
+{
+  "id": "object.furniture.chest",
+  "kind": "objects",
+  "entry": {
+    "path": "../../../household/catalog.js",
+    "export": "createAsset",
+    "key": "08"
+  },
+  "parameters": "household",
+  "lab": "#objects/08/model",
+  "aliases": [
+    "household/08"
+  ]
+}

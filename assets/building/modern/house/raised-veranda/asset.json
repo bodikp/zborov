@@ -1,0 +1,14 @@
+{
+  "id": "building.modern.house.raised-veranda",
+  "aliases": [
+    "veranda@2026"
+  ],
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/house.js",
+    "export": "buildHouse",
+    "key": "veranda"
+  },
+  "parameters": "regional",
+  "lab": "houses.html#veranda"
+}

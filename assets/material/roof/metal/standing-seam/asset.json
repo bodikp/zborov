@@ -1,0 +1,13 @@
+{
+  "id": "material.roof.metal.standing-seam",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/architecture.js",
+    "export": "finishMaps",
+    "key": "standing"
+  },
+  "parameters": "profile",
+  "aliases": [
+    "architectural-finishes/standing"
+  ]
+}

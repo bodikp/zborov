@@ -13,170 +13,171 @@
   "instances": [
     {
       "id": "property/cottage",
-      "asset": "gable-house",
-      "version": "2026",
+      "asset": "building.modern.house.gable-front",
       "transform": "assets/scenes/property-studies.js#examples.cottage home"
     },
     {
       "id": "property/cottage/service",
-      "asset": "single",
-      "version": "2026",
+      "asset": "building.modern.garage.single",
       "transform": "assets/scenes/property-studies.js#examples.cottage service"
     },
     {
       "id": "property/cottage/gate",
-      "asset": "property-edge",
-      "version": "2026",
+      "asset": "infrastructure.gate.driveway",
       "transform": "assets/scenes/property-studies.js#examples.cottage boundary",
-      "overrides": {
+      "parameters": {
         "pattern": "timber",
         "mechanism": "swing"
       }
     },
     {
       "id": "property/range",
-      "asset": "g24-eaves",
-      "version": "2026",
+      "asset": "building.modern.house.eaves-front",
       "transform": "assets/scenes/property-studies.js#examples.range home"
     },
     {
       "id": "property/range/service",
-      "asset": "equipment",
-      "version": "2026",
+      "asset": "building.modern.shed.farm-equipment",
       "transform": "assets/scenes/property-studies.js#examples.range service"
     },
     {
       "id": "property/range/gate",
-      "asset": "property-edge",
-      "version": "2026",
+      "asset": "infrastructure.gate.driveway",
       "transform": "assets/scenes/property-studies.js#examples.range boundary",
-      "overrides": {
+      "parameters": {
         "pattern": "wire",
         "mechanism": "swing"
       }
     },
     {
       "id": "property/villa",
-      "asset": "g24-hip",
-      "version": "2026",
+      "asset": "building.modern.house.hipped-garden",
       "transform": "assets/scenes/property-studies.js#examples.villa home"
     },
     {
       "id": "property/villa/service",
-      "asset": "single",
-      "version": "2026",
+      "asset": "building.modern.garage.single",
       "transform": "assets/scenes/property-studies.js#examples.villa service"
     },
     {
       "id": "property/villa/gate",
-      "asset": "property-edge",
-      "version": "2026",
+      "asset": "infrastructure.gate.driveway",
       "transform": "assets/scenes/property-studies.js#examples.villa boundary",
-      "overrides": {
+      "parameters": {
         "pattern": "iron",
         "mechanism": "slide"
       }
     },
     {
       "id": "property/returnWing",
-      "asset": "g24-projection",
-      "version": "2026",
+      "asset": "building.modern.house.cross-wing",
       "transform": "assets/scenes/property-studies.js#examples.returnWing home"
     },
     {
       "id": "property/returnWing/service",
-      "asset": "single",
-      "version": "2026",
+      "asset": "building.modern.garage.single",
       "transform": "assets/scenes/property-studies.js#examples.returnWing service"
     },
     {
       "id": "property/returnWing/gate",
-      "asset": "property-edge",
-      "version": "2026",
+      "asset": "infrastructure.gate.driveway",
       "transform": "assets/scenes/property-studies.js#examples.returnWing boundary",
-      "overrides": {
+      "parameters": {
         "pattern": "steel",
         "mechanism": "swing"
       }
     },
     {
       "id": "property/courtHouse",
-      "asset": "g24-eaves",
-      "version": "2026",
+      "asset": "building.modern.house.eaves-front",
       "transform": "assets/scenes/property-studies.js#examples.courtHouse home"
     },
     {
       "id": "property/courtHouse/service",
-      "asset": "single",
-      "version": "2026",
+      "asset": "building.modern.garage.single",
       "transform": "assets/scenes/property-studies.js#examples.courtHouse service"
     },
     {
       "id": "property/courtHouse/gate",
-      "asset": "property-edge",
-      "version": "2026",
+      "asset": "infrastructure.gate.driveway",
       "transform": "assets/scenes/property-studies.js#examples.courtHouse boundary",
-      "overrides": {
+      "parameters": {
         "pattern": "masonry",
         "mechanism": "swing"
       }
     },
     {
       "id": "property/pairHouse",
-      "asset": "gable-house",
-      "version": "2026",
+      "asset": "building.modern.house.gable-front",
       "transform": "assets/scenes/property-studies.js#examples.pairHouse home"
     },
     {
       "id": "property/pairHouse/service",
-      "asset": "double",
-      "version": "2026",
+      "asset": "building.modern.garage.double",
       "transform": "assets/scenes/property-studies.js#examples.pairHouse service"
     },
     {
       "id": "property/pairHouse/gate",
-      "asset": "property-edge",
-      "version": "2026",
+      "asset": "infrastructure.gate.driveway",
       "transform": "assets/scenes/property-studies.js#examples.pairHouse boundary",
-      "overrides": {
+      "parameters": {
         "pattern": "slat",
         "mechanism": "slide"
       }
     },
     {
-      "id": "garden",
-      "asset": "garden",
-      "version": "base",
+      "id": "garden/hedge",
+      "asset": "vegetation.shrub.hedge",
+      "transform": "assets/scenes/property-studies.js#assemble"
+    },
+    {
+      "id": "garden/bank",
+      "asset": "vegetation.shrub.bank",
+      "transform": "assets/scenes/property-studies.js#assemble"
+    },
+    {
+      "id": "garden/screen",
+      "asset": "vegetation.shrub.screen",
+      "transform": "assets/scenes/property-studies.js#assemble"
+    },
+    {
+      "id": "garden/loose",
+      "asset": "vegetation.shrub.loose",
+      "transform": "assets/scenes/property-studies.js#assemble"
+    },
+    {
+      "id": "garden/round",
+      "asset": "vegetation.shrub.round",
+      "transform": "assets/scenes/property-studies.js#assemble"
+    },
+    {
+      "id": "garden/spread",
+      "asset": "vegetation.shrub.spread",
       "transform": "assets/scenes/property-studies.js#assemble"
     },
     {
       "id": "trees-apple",
-      "asset": "tree-apple",
-      "version": "base",
+      "asset": "vegetation.tree.apple",
       "transform": "assets/scenes/property-studies.js#assemble"
     },
     {
       "id": "trees-cherry",
-      "asset": "tree-cherry",
-      "version": "base",
+      "asset": "vegetation.tree.cherry",
       "transform": "assets/scenes/property-studies.js#assemble"
     },
     {
       "id": "trees-hornbeam",
-      "asset": "tree-hornbeam",
-      "version": "base",
+      "asset": "vegetation.tree.hornbeam",
       "transform": "assets/scenes/property-studies.js#assemble"
     },
     {
       "id": "trees-lime",
-      "asset": "tree-lime",
-      "version": "base",
+      "asset": "vegetation.tree.lime",
       "transform": "assets/scenes/property-studies.js#assemble"
     },
     {
       "id": "trees-pear",
-      "asset": "tree-pear",
-      "version": "base",
+      "asset": "vegetation.tree.pear",
       "transform": "assets/scenes/property-studies.js#assemble"
     }
   ],

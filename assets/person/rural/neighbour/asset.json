@@ -1,0 +1,11 @@
+{
+  "id": "person.rural.neighbour",
+  "kind": "people",
+  "entry": {
+    "path": "../../../life/people.js",
+    "export": "person",
+    "key": "neighbour"
+  },
+  "parameters": {},
+  "lab": "life.html#1950"
+}

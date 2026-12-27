@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.masonry.cobble",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "cobble"
+  },
+  "parameters": "tile",
+  "lab": "#materials/cobble/sample",
+  "aliases": [
+    "surface-tiles/cobble"
+  ]
+}

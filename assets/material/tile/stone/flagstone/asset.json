@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.stone.flagstone",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "flagstone"
+  },
+  "parameters": "tile",
+  "lab": "#materials/flagstone/sample",
+  "aliases": [
+    "surface-tiles/flagstone"
+  ]
+}

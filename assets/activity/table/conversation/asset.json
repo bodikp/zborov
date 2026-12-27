@@ -1,0 +1,24 @@
+{
+  "id": "activity.table.conversation",
+  "aliases": [
+    "conversation@2026"
+  ],
+  "kind": "activities",
+  "entry": {
+    "path": "../../../life/studies.js",
+    "export": "studies",
+    "key": "guest"
+  },
+  "parameters": {},
+  "lab": "life.html#2026",
+  "children": [
+    {
+      "id": "guest",
+      "asset": "person.cafe.guest"
+    },
+    {
+      "id": "host",
+      "asset": "person.cafe.host"
+    }
+  ]
+}

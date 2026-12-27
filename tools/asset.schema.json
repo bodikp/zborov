@@ -1,44 +1,128 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Reconstruction asset version",
+  "title": "Independently selectable model",
   "type": "object",
-  "required": ["id", "version", "kind", "entry", "parameters", "dependencies"],
-  "$defs": {
-    "key": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
-    "reference": {
-      "type": "object",
-      "required": ["id", "version"],
-      "properties": {"id": {"$ref": "#/$defs/key"}, "version": {"$ref": "#/$defs/key"}}
-    }
-  },
+  "required": [
+    "id",
+    "kind",
+    "entry",
+    "parameters"
+  ],
   "properties": {
-    "id": {"$ref": "#/$defs/key"},
-    "version": {"$ref": "#/$defs/key"},
-    "kind": {"enum": ["activities", "animals", "buildings", "components", "infrastructure", "landmark", "materials", "objects", "people", "vegetation"]},
-    "entry": {
-      "type": "object",
-      "required": ["path"],
-      "properties": {
-        "path": {"type": "string", "minLength": 1},
-        "export": {"type": "string", "minLength": 1},
-        "key": {"$ref": "#/$defs/key", "description": "Fixed model selector within a shared implementation."}
-      }
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z0-9][a-z0-9-]*)+$"
     },
-    "parameters": {"type": "object"},
-    "dependencies": {"type": "array", "items": {"$ref": "#/$defs/reference"}, "uniqueItems": true},
-    "variants": {
-      "oneOf": [
-        {"type": "array", "items": {"$ref": "#/$defs/key"}, "uniqueItems": true},
-        {"type": "string", "minLength": 1}
+    "kind": {
+      "enum": [
+        "activities",
+        "animals",
+        "buildings",
+        "components",
+        "infrastructure",
+        "landmark",
+        "materials",
+        "objects",
+        "people",
+        "vegetation"
       ]
     },
-    "lab": {"type": "string", "pattern": "^([a-zA-Z0-9_-]+[.]html)?#[a-zA-Z0-9_/-]+$"}
-  },
-  "if": {"properties": {"kind": {"const": "buildings"}}},
-  "then": {
-    "properties": {
-      "entry": {"required": ["key", "export"]},
-      "parameters": {"propertyNames": {"not": {"enum": ["template", "type", "id"]}}}
-    }
+    "entry": {
+      "type": "object",
+      "required": [
+        "path",
+        "export"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "export": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        }
+      }
+    },
+    "parameters": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "asset",
+                  "boolean",
+                  "number",
+                  "integer",
+                  "string",
+                  "enum"
+                ]
+              },
+              "choices": {
+                "type": "array",
+                "minItems": 1
+              },
+              "unit": {
+                "type": "string"
+              },
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              },
+              "step": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        },
+        {
+          "enum": [
+            "tree",
+            "household",
+            "profile",
+            "regional",
+            "frontage",
+            "shrub",
+            "castle",
+            "tile",
+            "patch"
+          ]
+        }
+      ]
+    },
+    "presets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "children": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "asset"
+        ]
+      }
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "version": false
   }
 }
