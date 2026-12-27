@@ -9,7 +9,9 @@ Make the place recognisable in motion. Follow the ground, water and roads. Look 
 
 Let [local evidence](../research-evidence/SKILL.md) guide the geography and date. Use a common frame and height datum. Distinguish measured placement, plausible infill and documented absence. Choose the extent that serves the visit.
 
-Draw from [shared assets](../create-asset/SKILL.md) and [individual landmarks](../reconstruct-landmark/SKILL.md). Keep each exception with the place and era it describes. Test the joins from both sides. Preserve alignments and sightlines when simplifying distant surroundings.
+The settlement brings together [shared assets](../create-asset/SKILL.md) and [individual landmarks](../reconstruct-landmark/SKILL.md). Even a unique house can be a local asset built with shared components and finishes. The world preserves dated placements, relationships and exceptions so shared improvements reach compatible uses while observed details remain intact.
+
+The character of the place should hold from a single property to the whole settlement. Where comparable local statistics exist, they can help judge the overall pattern without determining any one address.
 
 A [Lab study](../world-building/references/scenes.md) is optional. For a visitor world, use the existing [world record and loader](references/worlds.md). The loader uses scene instances for placements. Those groups need no public study page. [Assess the visit](../review-reconstruction/SKILL.md#working-checks-and-final-review) in the actual visitor build.
 
