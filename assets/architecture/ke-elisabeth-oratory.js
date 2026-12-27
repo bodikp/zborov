@@ -59,10 +59,10 @@ function entrance(batch,g){
 function canopy(batch,g){
   id(batch,'canopy');
   const r=2.27;
-  // Continue the lining over the oratory and into the respond beside
-  // the stair. The upper lancet belongs to the transept end wall.
-  g.box('skim',cream,0,18.682,-.154,4.552,6.389,.257);
-  g.box('skim',cream,2.538,18.716,-.231,.613,6.51,.33);
+  // The upper screen returns across the full arm above the Calvary.
+  // A single lining meets the western respond under the star vault.
+  g.box('skim',cream,3.23,19.616,-.119,10.178,8.225,.236);
+  g.box(stone,chalk,3.23,15.525,.004,10.179,.15,.196);
   g.box('skim',cream,-2.233,11.875,-.321,.271,7.688,.472);
   // Recessed bay behind the Calvary with a front arch, two transverse
   // ribs and a slender inner light. Stop short of the external glazing.

@@ -9,6 +9,36 @@ const axis=-9.5,crown=23.71,spring=16.9,span=4.94;
 const lime=0xc1a175,stone=0xeee6da;
 export const choirCentre=i=>66.8-1.35*i;
 
+// KE-FM-335227. A short spoke ends on the inner octagon. The liernes
+// continue to a second ring and split again before the springers. Stations
+// follow the photographed junctions in plan, with height taken from the web.
+export function armStar(d,pt){
+  const rib=(a,b,r=.084)=>{
+    const path=t=>pt(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t);
+    vaultRib(d,path,r,Math.max(3,Math.ceil(14*Math.hypot(a[0]-b[0],a[1]-b[1]))),0xd9cbb9);
+  };
+  for(const s of [-1,1]){
+    rib([0,0],[s*.398,0]);
+    rib([0,0],[0,s*.358]);
+    for(const t of [-1,1]){
+      const axial=[s*.398,0],diagonal=[s*.242,t*.239],transverse=[0,t*.358];
+      const lower=[s*.632,t*.244],upper=[s*.244,t*.499];
+      rib([0,0],diagonal);
+      rib(axial,diagonal);
+      rib(diagonal,transverse);
+      rib(axial,lower);
+      rib(diagonal,lower);
+      rib(diagonal,upper);
+      rib(transverse,upper);
+      rib(lower,[s,0],.106);
+      rib(upper,[0,t],.106);
+      rib(lower,[s,t],.107);
+      rib(upper,[s,t],.107);
+    }
+  }
+  leafBoss(d,pt(0,0),.245,0x847360);
+}
+
 function mesh(d,pt,n,m){
   for(let i=0;i<n;i++)for(let j=0;j<m;j++){
     const a=(u,v)=>pt((i+u)/n,(j+v)/m);

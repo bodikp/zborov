@@ -2,7 +2,7 @@
 // nominal paving. See the 2026 decisions for the limits of each reconstruction.
 import {identify} from './ke-elisabeth-parts.js';
 import {moulding,ogee,paintedLancets,vaultRib} from './gothic.js';
-import {choirVault} from './ke-elisabeth-vaults.js';
+import {armStar,choirVault} from './ke-elisabeth-vaults.js';
 import {oratory,stairFront} from './ke-elisabeth-oratory.js';
 import {fittings} from './ke-elisabeth-fittings.js';
 import {turn,elevation,wall} from './stonework.js';
@@ -34,7 +34,8 @@ function rib(d,path,r){
 }
 
 function cell(batch,x0,x1,z0,z1,kind,outerEdge){
-  const d=kind==='arm'?elevation(batch,(u,y,v)=>[-v,y,u]):elevation(batch),low=kind==='aisle',cross=kind==='crossing';
+  const arm=kind==='arm';
+  const d=arm?elevation(batch,(u,y,v)=>[-v,y,u]):elevation(batch),low=kind==='aisle',cross=kind==='crossing';
   const bottom=low?8.21:15.22,top=low?11.88:23.71;
   const pt=(u,v)=>{
     const arch=t=>Math.cos(t*pi/2);
@@ -42,7 +43,7 @@ function cell(batch,x0,x1,z0,z1,kind,outerEdge){
     // Blend the two surfaces instead of intersecting two planar wedges
     // in the light path. Preserve the transverse arch at each end.
     const t=Math.abs(v),section=arch(v);
-    const y=bottom+(top-bottom)*(kind==='nave'?
+    const y=bottom+(top-bottom)*(kind==='nave'||arm?
       section+.807*(1-section)*Math.max(0,1-u*u)**.69*t**2.2:
       Math.max(section,arch(u)*(low?.93:cross?1:.63)));
     const x=(x0+x1+u*(x1-x0))/2;
@@ -51,13 +52,18 @@ function cell(batch,x0,x1,z0,z1,kind,outerEdge){
   };
   const line=(a,b,r)=>{
     const path=t=>pt(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t);
-    if(kind==='nave')vaultRib(d,path,r*.721,16,0xd3c6b7);
+    if(kind==='nave'||arm)vaultRib(d,path,r*.721,16,0xd3c6b7);
     else rib(d,path,r);
   };
-  const n=low?16:kind==='nave'?28:18;
+  const n=low?16:kind==='nave'||arm?28:18;
   for(let j=0;j<n;j++)for(let k=0;k<n;k++){
     const point=(a,b)=>pt((j+a)*2/n-1,(k+b)*2/n-1);
     d.quad('skim',low?0xe1c58d:ochre,point(0,0),point(1,0),point(1,1),point(0,1));
+  }
+  if(arm){
+    armStar(d,pt);
+    for(const s of [-1,1])line([s,-1],[s,1],.141);
+    return;
   }
   for(const s of [-1,1]){
     line([s,-1],[s,1],low?.115:.175);
@@ -70,7 +76,7 @@ function cell(batch,x0,x1,z0,z1,kind,outerEdge){
       line(corner,[0,0],.128);
       line(corner,mid,.099);
       line(mid,boss,.113);
-      if(cross||kind==='arm')line([s,0],mid,.114);
+      if(cross)line([s,0],mid,.114);
       if(cross)line([0,t],boss,.11);
     }
   }
@@ -101,31 +107,40 @@ function arcades(batch,southWall){
       identify(batch,cross?'interior.crossing.vault':'interior.nave.vault');
       if(side===1)cell(batch,left,right,axis-5.18,axis+5.18,cross?'crossing':'nave');
       if(cross){
-        identify(batch,side===1?'interior.transept.south':'interior.transept.north');
+        const arm='interior.transept.'+(side===1?'south':'north');
+        identify(batch,arm+'.vault.star');
         const z=axis+side*10.38;
         cell(batch,z-5.2,z+5.2,-right,-left,'arm');
         for(const x of [left,right]){
           const facing=x===left?-1:1;
-          const f=face(batch,x,z,facing*pi/2);
-          f.box('skim',chalk,0,17.81,0,10.42,11.8,.28);
+          // The ashlar shell returns 40 cm into each bay. Keep the lining,
+          // the raised sill and the tracery entirely inside that reveal.
+          const f=face(batch,x-facing*.418,z,facing*pi/2);
+          identify(batch,arm);
+          f.box('skim',0xe3dac8,0,17.81,-.089,10.42,11.8,.239);
+          identify(batch,arm+'.clerestory.'+(facing===1?'east':'west'));
+          transeptLight(f,side<0&&facing<0);
+          identify(batch,arm);
           // Use the same pier centres and cosine section as the two adjoining
           // aisle cells. Adjacent halves share a seam at the middle pier.
           for(const [start,end] of [[5.13,10.48],[10.48,15.3]]){
             const u=side*facing*((start+end)/2-10.38),r=(end-start)/2;
-            glass(f,u,14,2.53,7.25,3);
             for(const sign of [-1,1])for(let k=0;k<8;k++){
               const pt=t=>[u+sign*r*t,8.21+3.67*Math.cos(t*pi/2)];
               const a=pt(k/8),b=pt((k+1)/8);
-              const spring=p=>[p[0],p[1]-.16,.14];
-              f.quad('skim',chalk,spring(a),spring(b),[b[0],12.01,.14],[a[0],12.01,.14]);
+              const spring=p=>[p[0],p[1]-.16,.067];
+              f.quad('skim',chalk,spring(a),spring(b),[b[0],12.01,.067],[a[0],12.01,.067]);
               f.quad(stone,ash,spring(a),spring(b),[...b,0],[...a,0]);
               f.strip(stone,ash,spring(a),spring(b),.154,.177);
               f.strip(stone,chalk,a,b,.172,.082);
             }
           }
         }
-        const end=face(batch,38.7,side>0?5.7:-24.66,side>0?pi:0);
-        glass(end,0,13.95,4.71,8.1,4);
+        if(side<0){
+          const end=face(batch,38.7,-24.66,0);
+          end.box('skim',chalk,0,17.84,-.102,10.17,11.74,.201);
+          glass(end,0,13.95,4.71,8.1,4);
+        }
         continue;
       }
       identify(batch,side===1?'interior.aisle.south':'interior.aisle.north');
@@ -156,6 +171,33 @@ function arcades(batch,southWall){
       cell(batch,left,right,axis+side*10.48,axis+side*outer,'aisle');
     }
   }
+}
+
+// The short glazed heads light the transept above blind panels. The
+// northwest bay is blind even at the head in KE-FM-335227 and KE-DSA-07.
+function transeptLight(f,blind){
+  const w=2.98;
+  for(const y of [12.11,14.63]){
+    f.box(stone,ash,0,y,.071,10.38,.116,.109);
+    f.box(stone,chalk,0,y+.065,.084,10.38,.059,.142);
+  }
+  for(const sign of [-1,1]){
+    f.box(stone,ash,sign*(w+.137)/2,16.133,.111,.147,3.02,.246);
+    const u=sign*4.33;
+    f.strip('metal',bronze,[u,12.21],[u,12.774],.115,.058);
+    f.strip('metal',bronze,[u-.26,12.437],[u+.26,12.437],.115,.059);
+    for(let j=0;j<4;j++)f.ring('metal',bronze,u+.212*Math.cos(j*pi/2),
+      12.439+.212*Math.sin(j*pi/2),.124,.064,.047);
+  }
+  if(blind){
+    f.arch('skim',0xc1b18e,0,17.6,.108,w,3.87,2.24,.141,ash);
+  }else glass(f,0,17.6,w,3.87,3);
+  for(let i=-1;i<=1;i++){
+    const u=i*w/3;
+    f.arch('skim',0xcabda6,u,14.691,.064,w/3-.061,2.881,.71,.081,ash);
+    f.ring(stone,chalk,u,16.958,.121,.175,.057);
+  }
+  f.box(stone,chalk,0,17.56,.141,w+.25,.109,.275);
 }
 
 function glass(f,u,y,w,h,count){
