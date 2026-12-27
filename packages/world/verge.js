@@ -13,7 +13,7 @@ export function verge(P,strip,fence,tree,surface){
   const a=station(s,d),b=station(t,v)
   if(w>=2&&Math.abs(v-d)>w)P.part({kind:'drive',a:at(...a),b:at(...b)})
   strip(a,b,w,m,c,h)
-  P.part(null)
+  if(w>=2&&Math.abs(v-d)>w)P.part(null)
  }
  function box(s,d,w,h,l,m,c,y=h/2){frame(s,d);B(m,c,0,y,0,w,h,l)}
  const green=(s,d,h,i=0)=>tree(...station(s,d),h,Math.abs(Math.round(i)))
@@ -122,7 +122,11 @@ export function verge(P,strip,fence,tree,surface){
   }else path(s,5.18,end,depth,w)
  }
  P.zone(100)
+ // Preserve the baked strips for the original comparison. In the
+ // residential edition access is resolved from the actual gate and porch.
+ P.part({kind:'legacyWalk'})
  for(let [s,u,d]of [[509.58,511.1,14.9],[530,528.4,14.95],[550,550,16.2],[557.5,558,15.91],[581,582,15.2],[592,592,15.5],[647,646.5,14.39],[661,662,14.28]])path(s,5.17,u,d,1.15)
+ P.part(null)
  panel(484,505.25,9.47,0xcdaa79,1);panel(509,522.4,8.14,0xb99367,2);panel(645,658,8.36,0xa29f92,0)
  bed(484,503,7.26,3.7);bed(507,515,10.14,1.47);bed(644,650,11.1,2)
  for(let a of [[522.4,529,8.14,'wood'],[532.9,542,7.6,'wire'],[545,563,7.9,'wire'],[566,574,7.9,'wire'],[578,596,7.78,'wire'],[600,607,7.56,'iron'],[611,629,8.11,'wire'],[633,641,8.36,'wire'],[658,663,8.24,'iron'],[667,676,8.18,'wire'],[445,458,-7.66,'wire'],[505,513,-7.76,'wire'],[523,535,-7.7,'wire']])rail(...a)

@@ -536,7 +536,7 @@ async function linkTo(){
  if(date===2026&&place==='duklianska'){
    arrive(3)
    const params=new URLSearchParams(location.search)
-   Object.assign(E.street.options,{enabled:params.get('street')!=='off',scope:params.has('pilot')?'pilot':'street',mode:['gpu','meshlets','full'].includes(params.get('draw'))?params.get('draw'):'clusters'})
+   Object.assign(E.street.options,{enabled:params.get('street')!=='off',edition:params.get('street')==='g13'?'g13':'g36',scope:params.has('pilot')?'pilot':'street',mode:['gpu','meshlets','full'].includes(params.get('draw'))?params.get('draw'):'clusters'})
    await arrival(E,params.get('view')==='entry'?'entry':+params.get('sv')||27)
    history.replaceState(null,'',location.pathname+location.search+'#2026/duklianska')
    return

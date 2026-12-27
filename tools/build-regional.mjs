@@ -5,7 +5,9 @@ import {writeFileSync} from 'node:fs';
 import {records,resolveWorld} from './reconstruction.mjs';
 import {scene} from '../packages/world/setup.mjs';
 import {estates,settlement} from '../packages/world/valley.js';
-import {byId} from '../packages/world/duklianska.js';
+import tones from '../places/sk/localities/zborov/geo/roof25.json' with {type:'json'};
+import {nearest} from '../packages/world/streetRoute.js';
+import {streetBuildings as byId,properties} from '../packages/world/duklianska2026.js';
 import {sarisById} from '../packages/world/sariska.js';
 import {reviewCamera,renovations} from '../packages/world/regional.js';
 import {readPairs} from '../research/find.mjs';
@@ -95,9 +97,20 @@ for(const year of [1955,2026]){
   placements[year]=accepted.map(({id,x,z,w,d,a})=>{
     const h=built.get(id);
     const plot={id,x,z,w,d,a};
-    if(!h) {
+    if(!h||year===2026&&byId.has(id)) {
       const route=year===1955?'historical':byId.has(id)?'duklianska':sarisById.has(id)?'sariska':
         id==='1574826700'?'booth':frontage(id,x,z,a,w,d)?.s.length?'front':'fallback';
+      if(route==='duklianska'){
+        const [number,,u,v,,,angle,eave,rise]=byId.get(id);
+        const {s,side}=nearest(u,v);
+        const {house,height}=properties.get(id);
+        const asset=h&&models[year][h.template].asset;
+        const parameters=h&&{width:h.width,depth:h.depth,roof:finish.get(h.parts.material)};
+        if(h)registry.resolve({asset,parameters});
+        return {...plot,route,asset,parameters,tone:h?.tone,toneSource:h?.origin.tone,materialSource:h?.origin.material,number,station:s,side,angle,eave:+eave.toFixed(2),rise:+rise.toFixed(2),
+          roofColour:tones[id]?.[0],surveyHeight:height,template:house?.template,finishes:house?.finishes,
+          dimensionSource:house?.origin.width??'OSM/'+id};
+      }
       return {...plot,route};
     }
     const asset=models[year][h.template].asset;
@@ -125,7 +138,7 @@ for(const year of [1955,2026]){
   let homes=0;
   for(const h of architecture){
     const {id,template,camera:{eye,target}}=h;
-    assert(!byId.has(id)&&!sarisById.has(id));
+    assert(!sarisById.has(id));
     assert(h.entrance?.every(Number.isFinite),'Missing entrance '+id);
     assert([...eye,...target].every(Number.isFinite));
     if(!h.parts.service)homes++;
@@ -133,7 +146,7 @@ for(const year of [1955,2026]){
     const item=selected[template]??={count:0,examples:[]};
     item.count++;
     // Prefer a clear approach for the review camera. Keep distinct streets.
-    if(!reviewCamera(h,estates[year]))continue;
+    if(!byId.has(id)&&!reviewCamera(h,estates[year]))continue;
     const score=(h.street?2:0)+(h.planting?1:0)+(h.tag==='house'||h.tag==='detached'?2:0);
     item.examples.push({id,street:h.street,score,planting:h.planting,colour:h.origin.tone});
   }

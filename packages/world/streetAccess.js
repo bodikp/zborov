@@ -1,9 +1,11 @@
 // The old strips are receivers in the baked village lighting atlas. Keep
 // them intact in the survey and replace them only in the 2026 draw list.
 import * as T from 'three'
-import {at} from './atlas.js'
+import {at,grid} from './atlas.js'
 import {H} from './land.js'
 import {station,curbHeight} from './roads.js'
+import {nearest} from './streetRoute.js'
+import {properties,apron} from './duklianska2026.js'
 import {flights,houses} from './duklianska.js'
 
 export const accessZone=101
@@ -23,16 +25,21 @@ function threshold([lo,hi,d],width,offset=0){
  const a=station(lo,d),b=station(hi,d)
  return [-.5,.5].map(k=>mix(a,b,.5+(offset+k*width)/length(a,b)))
 }
+
+function houseFrameFor([,,x,z,w,d,a]){
+ const c=Math.cos(a),s=Math.sin(a)
+ return {point:(u,v)=>[x+u*c+v*s,z-u*s+v*c],w,d}
+}
 function houseFrame(n){
- const [,,x,z,w,d,a]=houses.find(q=>q[0]===n)
- const f=flights[n],c=Math.cos(a),s=Math.sin(a)
+ const {point,w,d}=houseFrameFor(houses.find(q=>q[0]===n))
+ const f=flights[n]
  const toe=f.start+(f.count-1)*f.going+f.length/2
- const point=(u,v)=>[x+u*c+v*s,z-u*s+v*c]
  return {point,toe,f,w,d}
 }
 // Plan sections are ordered in pairs, one point on each side. Adjacent
 // segments share their entire edge even at a turn or change of width.
-export function accessPlan(){
+export function accessPlan(residential=false){
+ if(residential)return currentAccess()
  const runs=[]
  function add(gate,sections,options={}){
    runs.push({s:mid(gate),gate,sections,material:'paving',color:0xb4afa4,...options})
@@ -76,6 +83,7 @@ export function accessPlan(){
      [point(9.68,1.84),point(10.57,2.55)],[point(end,1.32),point(end+1.36,1.32)],
      [point(end,0),point(end+1.36,0)]],{color:0xc7c2af,stairs:27,link:true})
  }
+
  for(const [s,t,d,w] of drives){
    const gate=upperGate(s),tracks=s===543||s===564
    for(const offset of tracks?[-.78,.78]:[0]){
@@ -87,9 +95,47 @@ export function accessPlan(){
  }
  return runs
 }
-
-// Match actual sidewalk vertices and their linear interpolation, including
-// the lowered curb. Other sections sample the terrain at sub-metre intervals.
+// Paths are inferences between the visible street openings and the actual
+// template stairs. Leave landlocked rear plots unresolved.
+function currentAccess(){
+ const runs=[]
+ function add(gate,width,sections,stairs){
+   const s=mid(gate),start=gate[2]>0?5.17:-3.52
+   runs.push({s,gate,stairs,material:'paving',color:0xb4afa4,
+     sections:[across(s,start,width),threshold(gate,width),...sections]})
+ }
+ for(const [s,t,d,w] of drives)add(upperGate(s),2.72,[across(s,10,2.72),across(t,d,w)])
+ const bay=gate=>[across(mid(gate),-7.52,3.4),across(mid(gate),-8.66,3.4)]
+ const parking=bay(gates.drive28)
+ add(gates.drive28,3.4,[...parking,across(mid(gates.drive28),-11.6,3.4)])
+ add(gates.drive29,3.4,[across(mid(gates.drive29),-6.76,3.4)])
+ for(const p of properties.values()){
+   if(!p.house||[3,33].includes(p.number))continue
+   const [x,z]=apron(p)
+   const [u,v]=grid(x,z),{s,side}=nearest(u,v)
+   const sign=Math.sign(side)
+   if(Math.abs(side)<(sign>0?5.9:4.6))continue
+   const n=p.number
+   const gate=({27:gates.garden27,28:gates.walk28,29:gates.walk29})[n]
+   // Paired properties have a side driveway. Join its centre line
+   // inside the boundary, avoiding a second crossing of the fence.
+   const drive=p.pair&&side>12&&drives.find(([t])=>Math.abs(t-s)<6)
+   const start=drive?.[0]??s
+   const edge=gate??[start-.65,start+.65,sign*(drive?8:sign>0?5.55:4.04)]
+   const [a,b]=station(s-.5),[c,d]=station(s+.5)
+   const end=[-.52,.52].map(k=>[u+k*(c-a),v+k*(d-b)])
+   if(n===28){
+     const walk=[across(mid(gate),-7.52,1.04),across(mid(gate),-8.66,1.04)]
+     add(gate,1.04,[...walk,across(s,-14.6,1.04),end],n)
+     runs.push({gate,s:mid(gate),material:'paving',color:0xb4afa4,link:true,
+       sections:[[parking[1][1],parking[0][1]],[walk[1][0],walk[0][0]]]})
+   }else if(drive){
+     runs.push({gate:edge,s:start,stairs:n,material:'paving',color:0xb4afa4,link:true,
+       sections:[across(start,10.6,1.04),end]})
+   }else add(edge,1.04,[end],n)
+ }
+ return runs
+}
 function sidewalk(s){
  const j=Math.floor(s)
  const sample=i=>{
@@ -98,16 +144,16 @@ function sidewalk(s){
  }
  return mix(sample(j),sample(j+1),s-j)
 }
-export function accessRecords(accept){
+export function accessRecords(accept,residential=true){
  const groups=new Map()
- for(const {s,sections,material,color,gate,link,stairs,offset=0} of accessPlan()){
+ for(const {s,sections,material,color,gate,link,stairs,offset=0} of accessPlan(residential)){
    if(!accept(100,s))continue
    if(!groups.has(material))groups.set(material,{positions:[],colors:[],quads:[]})
    const {positions,colors,quads}=groups.get(material)
    const rgb=new T.Color(color).toArray()
    const width=length(...sections[0]),acrossSteps=Math.ceil(width/.76)
    const positive=gate[2]>0
-   const foot=stairs===28?houses.find(q=>q[0]===28):null
+   const foot=!residential&&stairs===28?houses.find(q=>q[0]===stairs):null
    const level=foot&&H(...at(foot[2],foot[3]))+flights[28].rise
    const fractions=Array.from({length:acrossSteps+1},(_,i)=>i/acrossSteps)
    const start=s+offset-width/2
@@ -124,11 +170,11 @@ export function accessRecords(accept){
      const steps=Math.ceil(Math.max(length(a[0],b[0]),length(a[1],b[1]))/.76)
      for(let j=previous?1:0;j<=steps;j++){
        const row=fractions.map(t=>{
-         if(positive&&!previous)return sidewalk(start+t*width)
+         if(positive&&!previous&&!link)return sidewalk(start+t*width)
          const [x,z]=at(...mix(mix(...a,t),mix(...b,t),j/steps))
          let y=H(x,z)+.036
          if(!previous&&!link)y-=.016
-         if(foot&&k===sections.length-1)y+=(level-y)*j/steps
+         if(foot&&k===sections.length-1)y+=(Math.max(level,y)-y)*j/steps
          return [x,y,z]
        })
        if(previous)for(let i=1;i<row.length;i++){

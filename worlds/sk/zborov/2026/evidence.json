@@ -13,17 +13,27 @@
     {
       "id": "MP-167",
       "use": "support",
-      "limits": "Modern footprint and surface context. No registration of an entire walk."
+      "limits": "2025 eastern orthophoto. Derived roof colour and edge samples, canopy and visible ground cover. Occlusion and later changes remain possible."
     },
     {
       "id": "MP-098",
-      "use": "context",
-      "limits": "Terrain and castle placement. See the separate dated scene selections."
+      "use": "support",
+      "limits": "Ground and surface elevations. Roof and canopy heights require interpretation. Survey dates can differ from the visit."
     },
     {
       "id": "MK-P003",
       "use": "context",
       "limits": "Terrain and castle placement. See the separate dated scene selections."
+    },
+    {
+      "id": "AR-BJ01",
+      "use": "context",
+      "limits": "2021 municipal housing aggregates. No assignment to individual buildings."
+    },
+    {
+      "id": "ZB-STREET-SURVEY",
+      "use": "support",
+      "limits": "Duklianska route and surrounding mapped features. Property boundaries and inferred planting remain uncertain."
     }
   ]
 }

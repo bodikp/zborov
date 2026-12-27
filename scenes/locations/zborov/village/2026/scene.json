@@ -136,6 +136,26 @@
       "id": "nepomuk",
       "asset": "landmark.sk.zborov.nepomuk.2026",
       "transform": "packages/world/valley.js#estates by year and feature ID, with wayside anchors in assets/architecture/wayside.js"
+    },
+    {
+      "id": "buildings-g24-eaves",
+      "asset": "building.modern.house.eaves-front",
+      "transform": "packages/world/valley.js#estates[2026].architecture by template and building ID"
+    },
+    {
+      "id": "buildings-g24-end",
+      "asset": "building.modern.house.gable-front",
+      "transform": "packages/world/valley.js#estates[2026].architecture by template and building ID"
+    },
+    {
+      "id": "buildings-g24-hip",
+      "asset": "building.modern.house.hipped-garden",
+      "transform": "packages/world/valley.js#estates[2026].architecture by template and building ID"
+    },
+    {
+      "id": "buildings-g24-projection",
+      "asset": "building.modern.house.cross-wing",
+      "transform": "packages/world/valley.js#estates[2026].architecture by template and building ID"
     }
   ],
   "environment": {

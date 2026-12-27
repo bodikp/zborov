@@ -21,7 +21,7 @@ function extract(geometry,scope,gain=1){
    if(!v)continue
    const size=v.itemSize,array=new Float32Array(size*map.size)
    for(const [from,to] of map)for(let i=0;i<size;i++)
-     array[to*size+i]=v.array[from*size+i]/(name==='color'?gain:1)
+     array[to*size+i]=v.getComponent(from,i)/(name==='color'?gain:1)
    out.attributes[name]={array,itemSize:size}
  }
  out.index={array:Uint32Array.from(index)}
@@ -31,7 +31,7 @@ function surroundings(street){
  const result=[]
  for(const mesh of street.meshes){
    const [group,key]=mesh.name.split(' · ')
-   if(!['Duklianska','Farmsteads','Joinery','Crossings'].includes(group))continue
+   if(!['Duklianska','Farmsteads','Joinery','Crossings','Regional'].includes(group))continue
    const gain={wall:3.35,stone:1.62,oak:1.65,ceramic:2.68,metal:2.05,wood:1.25,slate:1.52}[key]||1
    const children=mesh.children.filter(o=>o.isMesh)
    for(const m of children.length?children:[mesh]){
