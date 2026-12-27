@@ -380,6 +380,8 @@ export function cathedralLights(){
   // Split the warm pool across the two crowns. The medallion is lit
   // from the side of the nave, clear of its gilded face.
   return [[38.95,6.96,-9.5,0xffddb1,26,12],[38.95,3.13,-9.5,0xffe2bd,2.4,7],[42,12,-6.1,0xe6f1ff,72,14],
+    // Local fill from the pair of western clerestory windows.
+    [26.3,15.86,-14.06,0xe6efff,41,10],[26.3,15.86,-4.94,0xe6efff,41,10],
     // Fill behind the entrance screen, as in the Cycles interior.
     [22.36,3.915,-9.5,0xffde86,2.84,5.75],
     [52.3,9.6,-6.3,0xffdfab,30,11],[61,8,-9.5,0xffebc3,71,10],

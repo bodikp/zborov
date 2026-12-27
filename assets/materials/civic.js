@@ -20,6 +20,7 @@ export const civicFinishes={
   bandStone:{id:'material.masonry.limestone.coursed',en:'Coursed pale limestone',sk:'Riadkové vápencové murivo',base:'sandstone',repeat:1.2,rough:1,bump:.64},
   carvedStone:{id:'material.masonry.limestone.carved',en:'Carved limestone',sk:'Vyrezávaný vápenec',base:'smooth',repeat:1.2,rough:.93,bump:.42},
   varnishedWood:{id:'material.timber.joinery.varnished',en:'Varnished timber',sk:'Lakované drevo',base:'smooth',repeat:1.2,rough:.51,bump:.28,size:512},
+  burnishedSheet:{id:'material.metal.sheet.burnished',en:'Burnished sheet metal',sk:'Leštený plech',base:'smooth',repeat:1.2,rough:.455,bump:.126,metal:.69,size:512},
   castBronze:{id:'material.metal.bronze.cast',en:'Cast bronze',sk:'Liaty bronz',base:'smooth',repeat:1.2,rough:.81,bump:.47,metal:.53},
   patinatedSheet:{id:'material.metal.sheet.patinated',en:'Oxidised sheet metal',sk:'Patinovaný plech',base:'seam',repeat:1.2,rough:.75,bump:.48},
   graniteSetts:{id:'material.paving.granite.setts',en:'Granite street setts',sk:'Žulová dlažba',base:'setts',repeat:1.2,rough:.94,bump:.8}
@@ -76,6 +77,16 @@ export function civicTile(key,n=256){
       normal[i+2]=pore?252:255;
       ormh[i]=pore?182:255;ormh[i+1]=144+37*late+16*fibre+33*rand(x,y);
       ormh[i+2]=129-4*late+3*fibre-(pore?17:0);
+    }else if(key==='burnishedSheet'){
+      // Fine longitudinal strokes and faint oxidation, without seams.
+      const fibre=Math.sin(2*Math.PI*(97*u+.186*Math.sin(2*Math.PI*3*v)));
+      const speck=rand(x+57,y),a=2*Math.PI*u,b=2*Math.PI*v;
+      const stain=Math.max(0,.58*Math.sin(3*a+Math.cos(b))+.45*Math.cos(a-2*b)-.65);
+      light=.942+.014*fibre+.025*(speck-.5)-.153*stain;
+      normal[i]=128+5*fibre+2*(speck-.5);normal[i+1]=128+2*(rand(y,x)-.5);
+      normal[i+2]=255;
+      ormh[i]=254;ormh[i+1]=139+21*speck+14*fibre+106*stain;
+      ormh[i+2]=130+1.5*fibre;
     }else if(key==='castBronze'){
       // Fine pits and broader uneven oxidation. The casting itself owns
       // raised bands and protected or burnished regions.

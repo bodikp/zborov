@@ -1,5 +1,6 @@
 // St Elisabeth, rebuilt state. All levels here are model parameters above
 // nominal paving. See the 2026 decisions for the limits of each reconstruction.
+import {fluePipe} from './organ-pipe.js';
 import {pewPlatform,pewRow} from './church-pew.js';
 import {identify} from './ke-elisabeth-parts.js';
 import {moulding,ogee,foilLight,floralBoss,piercedLozenge,openPinnacle,paintedLancets,vaultRib,fourLightHead} from './gothic.js';
@@ -575,13 +576,14 @@ function entranceScreen(batch){
     [2.768,2.839,.175,.184],[2.91,2.876,.119,.235],[2.995,2.942,.056,.308]])
     screen.box(oak,y===2.768?0x653822:wood,0,y,0,w,h,d);
   for(let j=-10;j<=10;j++)screen.box(oak,0x6f4028,j*.128,2.769,.099,.097,.103,.039);
+  screen.box(oak,wood,0,4.671,.002,.148,.178,.172);
   screen.arch('glazing',0xd2ccb9,0,3.006,0,2.598,1.687,1.624,0);
   for(const side of [-1,1]){
     const head=t=>[side*1.299*(2*Math.cos(t*pi/3)-1),3.069+1.624*Math.sin(t*pi/3)/.8660254];
     moulding(screen,oak,ebony,head,.006,.106,20);
     moulding(screen,oak,wood,head,.083,.051,20);
-    const [end,top]=head(.553);
-    const fork=t=>[end*t*t,3.023+(top-3.023)*t];
+    const [end,top]=head(.636);
+    const fork=t=>[end*t*t*t,3.023+(top-3.023)*t];
     moulding(screen,oak,wood,fork,.023,.066,16);
     screen.box(oak,ebony,side*1.299,3.048,.004,.184,.111,.186);
     for(let j=0;j<6;j++){
@@ -748,33 +750,31 @@ function gallery(batch){
     }
   }
   identify(batch,'interior.gallery.west.organ');
-  // Each pipe has an open rim, foot and mouth. The two outer ranks sit
-  // behind the projecting principal towers.
-  const pipe=(u,top,base,r,depth)=>{
-    const [x,,z]=f.point(u,0,depth),silver=0xb1a99d;
-    turn(batch,x,z,[[base,r*.26],[base+.31,r*.82,silver,'metal'],[base+.413,r,ash,'metal'],
-      [top-.051,r,silver,'metal'],[top,r*1.042,0xdfd9cb,'metal'],[top,r*.89,ash,'metal'],
-      [top-.093,r*.88,0x251b16,'metal'],[top-.093,0,ebony,'metal']],12);
-    f.pane('metal',0x2e2520,u,base+.517,depth+r+.004,r*1.09,r*.79);
-    f.box('metal',0xc9c2b4,u,base+.517-r*.47,depth+r,r*1.27,r*.21,.025);
-  };
+  // KE-WM-43599052 and KE-WM-62898223 resolve five large pipes per
+  // tower stage. Two groups of five smaller pipes flank each tower.
+  const organ='interior.gallery.west.organ';
   for(const s of [-1,1])for(let i=0;i<3;i++){
     const u=s*[1.52,2.98,4.21][i],w=[1.07,1.57,.81][i],top=[16.1,13.11,14.68][i];
     f.box('boards',ebony,u,(top+7.85)/2,-2.03,w+.14,top-7.85,1.84);
-    const n=i===1?5:3,pitch=w/(2*n+1);
+    const count=i===1?10:5,pitch=(w-.041)/count;
     // A projecting chest, pipe mouths and two principal ranks divided by
     // a pierced dark belt. Outer pipes step back towards the case.
     const base=i===0?9.08:8.97,depth=i===0?-.75:-.919;
     f.box('boards',wood,u,8.385,-.88,w+.124,1.236,.33);
-    for(let j=-n;j<=n;j++){
-      const p=u+j*pitch,di=depth-.143*(j/n)**2;
+    identify(batch,organ+'.pipes.'+(s>0?'north.':'south.')+['principal','flat','outer'][i]);
+    for(let j=0;j<count;j++){
+      const shift=j-(count-1)/2,p=u+shift*pitch,edge=Math.abs(shift)*2/(count-1);
+      const di=depth-.123*edge*edge,r=pitch*(.462-.053*edge);
+      const lip=base+.517+.092*edge;
       if(i===0){
-        pipe(p,12.51,base,pitch*.441,di);
-        pipe(p,top-.34-(j/n)**2*.781,12.591,pitch*.444,di);
-      }else pipe(p,top-.38-(j/n)**2*(i===1?1.26:.83),base,pitch*.434,di);
-      if(Math.abs(j)<n&&j%2===0)
-        ogee(f,'joinery',0xbe9357,p,base-.61,depth+.162,pitch*1.71,.461,.022);
+        fluePipe(f,p,base,12.506,di,r,lip);
+        fluePipe(f,p,12.596,top-.623-.233*(j%2===0),di,r,13.106);
+      }else{
+        const peak=i===1?top-.95-.531*(Math.abs((j%5)-2)/2)**2:top-.63-.321*edge;
+        fluePipe(f,p,base,peak,di,r,lip);
+      }
     }
+    identify(batch,organ);
     if(!i){
       for(const y of [12.32,12.615])f.box('joinery',ebony,u,y,-.61,w+.14,.096,.311);
       for(let j=-2;j<=2;j++)ogee(f,'joinery',wood,u+j*.211,12.32,-.445,.211,.276,.035);
@@ -820,18 +820,25 @@ function gallery(batch){
       f.ring('joinery',gold,x,14.18+.094*j,-.65,.052,.026,8);
     }
   }
-  for(let i=-4;i<=4;i++){
-    const u=i*.198,h=14.047-.125*Math.abs(i);
-    pipe(u,h,12.64,.087,-1.23);
-    f.strip('joinery',wood,[u-.099,h-.12],[u,h+.17],-.93,.045);
-    f.strip('joinery',wood,[u+.099,h-.12],[u,h+.17],-.93,.045);
-    f.ring('joinery',gold,u,h+.197,-.939,.042,.023,8);
+  identify(batch,organ+'.pipes.bridge');
+  for(let i=0;i<18;i++){
+    const u=(i-8.5)*.099;
+    fluePipe(f,u,12.641,14.047-(i%3===1?0:.074),-1.23,.046,12.926);
   }
+  identify(batch,organ+'.bridge');
+  for(let j=0;j<6;j++){
+    const u=(j-2.5)*.297;
+    f.box('joinery',wood,u-.147,13.298,-1.044,.024,1.376,.07);
+    for(const sign of [-1,1])f.strip('joinery',wood,[u+sign*.151,13.926],[u,14.149],-.97,.048);
+    floralBoss(f,'metal',0xb58c4b,u,14.164,-.962,.043,5);
+  }
+  f.box('joinery',wood,.893,13.298,-1.044,.024,1.376,.07);
   for(const s of [-1,1])for(let j=0;j<9;j++){
     const p=t=>[s*1.02*Math.cos(t*pi/2),10.98+1.56*Math.sin(t*pi/2)];
     f.strip('joinery',wood,p(j/9),p((j+1)/9),-.79,.188);
     f.strip('joinery',gold,p(j/9),p((j+1)/9),-.746,.051);
   }
+  identify(batch,organ);
   f.box('joinery',wood,0,12.63,-1.06,9.38,.17,.36);
   for(const s of [-1,1]){
     for(let j=0;j<4;j++){

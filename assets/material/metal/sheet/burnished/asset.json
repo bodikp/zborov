@@ -1,0 +1,14 @@
+{
+  "id": "material.metal.sheet.burnished",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/civic.js",
+    "export": "civicTile",
+    "key": "burnishedSheet"
+  },
+  "parameters": {},
+  "aliases": [
+    "burnishedSheet",
+    "civic-finishes.metal.sheet.burnished"
+  ]
+}
