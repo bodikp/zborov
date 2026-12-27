@@ -10,7 +10,7 @@ import {michaelId,buildMichael} from '../architecture/ke-michael.js';
 import {civicLibrary} from '../materials/civic.js';
 import {gardenTree} from '../vegetation/study-tree.js';
 import {shrub} from '../vegetation/shrubs.js';
-import {trees,lawns} from '../../places/sk/localities/kosice/plan.js';
+import {trees,lawns,alzbetina} from '../../places/sk/localities/kosice/plan.js';
 import {houses} from '../../places/sk/localities/kosice/fronts.js';
 
 export const square={id:'ke-square',en:'Cathedral square',sk:'Hlavné námestie',year:2026,centre:[44,0,-9],size:200};
@@ -131,82 +131,102 @@ function landscape(b){
   }
 }
 
-// The returns of 30 and 32 continue beyond the mapped Hlavná frontages.
-// Keep the inferred Alžbetina sections unnumbered and out of the survey.
+// Mapped kerb-side edges of the pedestrian area (MP-180, way 919283019).
+// The outer walls start at the ends of the modelled Hlavná returns.
+// The depth of each shop, floors, lamps and colour remain estimates.
 function streetEnd(b,a){
-  const s=a.returnWall,start=s>0?a.width:0,pt=wall(a.x,a.z,a.angle);
-  const edge=u=>{
-    const [x,,z]=pt(start,0,-a.depth-u);
-    return [x,z];
-  };
-  for(let j=0;j<2;j++){
-    const pair=[edge(j*11.43),edge((j+1)*11.43)];
-    buildFront(b,{type:s<0?'merchant':'plain',shop:true,bays:j?4:5,
-      trim:s<0?0xeee2cf:0xba7361,storey:s<0?3.63:4.12,
-      paint:s<0?[0xd5a57f,0xd6bd97][j]:[0xf2debd,0xefdcc8][j],
-      line:s>0?pair:pair.reverse(),ground:3.77,depth:7.6,seed:47+j+s*3});
-  }
-  const lane=elevation(b,(u,y,d)=>pt(start+s*d,y,-u));
-  lane.box('paving',0xcbbfae,a.depth+11.43,.013,1,22.86,.035,2.14);
-  lane.box('bandStone',0x8e8071,a.depth+11.43,.04,2.14,22.86,.027,.17);
-  for(const u of [8.29,26.2,41.2]){
-    const [x,,z]=lane.point(u,0,2.35);
-    turn(b,x,z,[[0,.177],[.211,.23,iron,'metal'],[.92,.137,iron,'metal'],[1.13,.099,iron,'metal'],
-      [4.812,.042,iron,'metal'],[4.99,.092,iron,'metal'],[5.18,.012,iron,'metal']],10);
-    lane.ring('metal',iron,u+.229,4.47,2.35,.239,.044,20);
-    lane.strip('metal',iron,[u,4.73],[u+.62,4.73],2.35,.066);
-    const [v,,w]=lane.point(u+.621,0,2.35);
-    turn(b,v,w,[[3.89,.022],[4.011,.165,iron,'metal'],[4.457,.248,0xebd4a9,'enamel'],
-      [4.497,.304,iron,'metal'],[4.661,.061,iron,'metal'],[4.749,.028,iron,'metal']],6);
-    for(const side of [-1,1])
-      lane.strip('metal',iron,[u+.621+.158*side,4.016],[u+.621+.238*side,4.468],2.507,.036);
+  const north=a.returnWall<0,pt=wall(a.x,a.z,a.angle);
+  const [x,,z]=pt(north?0:a.width,0,-a.depth);
+  const end=north?alzbetina.north[2]:alzbetina.south[4];
+  const spec=buildFront(b,{type:north?'merchant':'plain',shop:north,bays:north?8:2,
+    trim:north?0xeee2cf:0xba7361,storey:north?3.63:4.12,
+    paint:north?0xe2bd96:0xf2debd,
+    line:north?[end,[x,z]]:[[x,z],end],ground:3.77,depth:7.1,seed:north?44:50});
+  const f=elevation(b,wall(spec.x,spec.z,spec.angle));
+  f.box('paving',0xcbbfae,spec.width/2,.013,1,spec.width,.035,2.14);
+}
+
+// Hexagonal iron standard. The panes narrow towards the foot. A second
+// profile around the hinge supports the flared cover and top finial.
+function streetLamp(b,x,z){
+  const lip=0x575446;
+  turn(b,x,z,[[0,.186],[.09,.187,iron,'metal'],[.131,.201,lip,'metal'],
+    [.173,.156,iron,'metal'],[.352,.149,iron,'metal'],[.811,.111,iron,'metal'],
+    [1.024,.118,lip,'metal'],[1.058,.137,iron,'metal'],[1.119,.098,iron,'metal'],
+    [1.148,.076,lip,'metal'],[3.574,.052,iron,'metal'],[3.646,.094,lip,'metal'],
+    [3.808,.059,iron,'metal'],[3.913,.141,iron,'metal'],[3.999,.093,lip,'metal']],12);
+  turn(b,x,z,[[3.976,.106],[4.048,.282,iron,'metal'],[4.098,.284,lip,'metal'],
+    [4.915,.407,0xd8cba6,'enamel'],[4.972,.458,iron,'metal'],[5.028,.499,lip,'metal'],
+    [5.061,.399,iron,'metal'],[5.214,.127,iron,'metal'],[5.282,.083,lip,'metal'],
+    [5.353,.059,iron,'metal'],[5.391,.069,lip,'metal'],[5.536,.009,iron,'metal']],6);
+  for(let k=0;k<6;k++){
+    const a=(2*k+1)*Math.PI/6,f=elevation(b,wall(x,z,a));
+    f.strip('metal',iron,[.275,4.051],[.407,4.948],.024,.054);
+    f.strip('metal',iron,[.275,4.051],[.407,4.948],-.024,.054);
+    f.box('metal',iron,.116,.639,0,.036,.677,.029);
+    f.strip('metal',lip,[.087,3.811],[.241,4.08],.007,.035);
   }
 }
 
-// Context for three views whose stations are west of the study boundary.
-// Continue the two return walls on the same chords, then narrow the street.
-// Only the core square uses surveyed plots. These shops have no address IDs.
+// Beyond the 200 m square use the shared frontage families along both
+// measured edges of Alžbetina. These are context, with provisional uses.
 function westernApproach(b){
-  const d=elevation(b);
-  d.box('graniteSetts',0xb5a999,-77,-.14,26,42,.28,66);
-  for(const house of houses.filter(h=>['ke-30','ke-32'].includes(h.id))){
-    const a=resolveFront(house),s=a.returnWall,north=s<0;
-    const [x,,z]=wall(a.x,a.z,a.angle)(north?0:a.width,0,-a.depth-22.86);
-    const end=u=>[x-u,z+(north?.401:.274)*u];
-    const lengths=north?[0,12.6,26.68,39.85]:[0,16.4,35.28,46.55];
-    for(let j=0;j<3;j++){
-      const pair=[end(lengths[j]),end(lengths[j+1])];
-      const spec=buildFront(b,{type:north?(j?'plain':'merchant'):'plain',
-        line:north?pair.reverse():pair,shop:true,bays:north?[5,5,4][j]:[6,7,4][j],
-        depth:8.1,levels:north&&!j?2:3,seed:136+s*17+j,ground:north?3.69:4.18,
-        storey:north?3.646:4.13,trim:north?0xf4e7ca:0xb9685c,
-        paint:north?[0xdfb872,0xd1a381,0xf3e4cf][j]:[0xf5e7db,0xe7d0ac,0xd3b599][j]});
-      const pt=wall(spec.x,spec.z,spec.angle),f=elevation(b,pt),w=spec.width;
+  const d=elevation(b),key='sk.kosice.cathedral-square.alzbetina';
+  b.part(key+'.street');
+  d.box('graniteSetts',0xa39889,-78,-.14,26,44,.28,66);
+  for(const north of [true,false]){
+    const edge=north?alzbetina.north:alzbetina.south;
+    // Near end, far end, bays, levels, ground-floor shop, wall colour.
+    const rows=north?[
+      [2,3,4,2,true,0xcf996a],[3,4,2,2,true,0xe7c189],
+      [4,5,3,3,true,0xe3cdb1],[5,6,4,3,true,0xe8d4bc],[6,7,4,3,true,0xc48657]
+    ]:[
+      [5,6,12,3,false,0xf0ddbd],[6,7,2,3,true,0xd7aa7a],
+      [7,9,5,3,true,0xe3c8a6],[9,10,5,3,true,0xd5b797]
+    ];
+    for(const [start,end,bays,levels,shop,paint] of rows){
+      const side=north?'north':'south',type=north&&levels===2?'merchant':'plain';
+      b.part(key+'.'+side+'.frontage');
+      const spec=buildFront(b,{type,line:north?[edge[end],edge[start]]:[edge[start],edge[end]],
+        shop,bays,levels,depth:8.1,seed:136+start+(north?18:0),ground:north?3.69:4.18,
+        storey:north?3.646:4.13,trim:north?0xf4e7ca:0xb96b59,paint});
+      const f=elevation(b,wall(spec.x,spec.z,spec.angle)),w=spec.width;
       f.box('paving',0xb5a78f,w/2,.015,1,w,.036,2.12);
-      f.box('bandStone',0x766e5f,w/2,.033,2.09,w,.07,.153);
       if(!north)for(let i=0;i<=spec.bays;i++){
         const u=i*w/spec.bays;
         f.box('skim',spec.trim,u,spec.eave/2,.088,.176,spec.eave,.145);
         for(const y of [4.11,8.23,spec.eave-.32])
           f.box('skim',spec.trim,u,y,.149,.289,.217,.226);
       }
-      for(let i=0;i<2;i++){
+      if(!shop)continue;
+      for(let i=0;i<Math.ceil(w/8);i++){
         const u=w*(.247+.51*i);
         f.box('joinery',0x634534,u,3.14,.544,.066,.086,.969);
         for(const t of [-1,1])f.box('metal',iron,u,2.956,.641+t*.219,.034,.328,.033);
         f.box('boards',i?0x774837:0x405244,u,2.667,.64,.111,.517,.831);
       }
-      if(j===2)continue;
-      const u=w*(north?.57:.438),[lx,,lz]=pt(u,0,2.24);
-      turn(b,lx,lz,[[0,.175],[.17,.202,iron,'metal'],[.313,.154,iron,'metal'],
-        [1.14,.113,iron,'metal'],[1.21,.156,iron,'metal'],[1.264,.072,iron,'metal'],
-        [3.823,.052,iron,'metal'],[3.913,.132,iron,'metal'],[4.017,.072,iron,'metal'],
-        [4.134,.166,iron,'metal'],[4.816,.32,0xebd6a8,'enamel'],[4.884,.361,iron,'metal'],
-        [5.127,.079,iron,'metal'],[5.275,.016,iron,'metal']],6);
-      for(let k=0;k<6;k++){
-        const g=elevation(b,wall(lx,lz,k*Math.PI/3));
-        g.strip('metal',iron,[.144,4.103],[.286,4.873],.049,.069);
-      }
+    }
+  }
+  // Compare the same street furniture from all three registered stations.
+  // These provisional positions never enter the camera control sets.
+  for(const [side,locations] of [
+    ['north',[[-16.4,-5.38],[-37.4,2.19],[-55.5,8.06],[-73.44,14.67]]],
+    ['south',[[-16.08,8.67],[-36.86,17.25],[-56.35,23.92],[-74.88,30.39]]]
+  ]){
+    b.part(key+'.'+side+'.lamps');
+    for(const [x,z] of locations)streetLamp(b,x,z);
+  }
+  b.part(key+'.north.benches');
+  for(const [x,z] of [[-47.9,6.49],[-32.6,1.33]]){
+    const f=elevation(b,wall(x,z,-.35));
+    for(const y of [.466,.68,.83])for(const s of [-1,1]){
+      if(y===.466)f.box('boards',0xa26943,0,y,.147*s,1.953,.052,.28);
+      else f.box('boards',0xb47549,0,y+s*.035,-.285,1.953,.059,.056);
+    }
+    for(const s of [-1,1]){
+      f.box('metal',iron,.753*s,.442,-.277,.081,.882,.079);
+      f.box('metal',iron,.753*s,.214,.218,.077,.428,.084);
+      f.box('metal',iron,.753*s,.414,-.022,.082,.074,.553);
     }
   }
 }

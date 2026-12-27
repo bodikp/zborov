@@ -56,4 +56,9 @@ for name,obj in [('lines',lines),('lawns',lawns)]:
     for key,val in obj.items():
         print('  '+json.dumps(str(key))+':'+json.dumps(val,separators=(',',':'))+',')
     print('};')
+# Sides of Alžbetina out to the Bočná junction, from east to west.
+# Use the road area to preserve shared vertices and the return at no. 30.
+edge = ways[919283019]
+alzb = dict(way=919283019, north=edge[:8], south=edge[31:20:-1])
+print('export const alzbetina='+json.dumps(alzb,separators=(',',':'))+';')
 print('export const trees='+json.dumps(trees,separators=(',',':'))+';')

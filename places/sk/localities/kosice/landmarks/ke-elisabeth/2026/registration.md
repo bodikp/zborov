@@ -141,6 +141,14 @@ KE-WM-11118786 remains support. For the [two trials](reviews/porch-trials.json) 
 
 The first station requires an unsupported elevated viewpoint. At standing height the two shoulders project 75 and 83 pixels too far towards the centre at 1232 pixels wide. The separation between front and rear elements needs an oblique measurement. Keep the full frame and both failures outside the scored set. Neither solution establishes porch depth.
 
+### The Alžbetina camera and kerb · round 47
+
+The [pedestrian area](../../../plan.js) from MP-180, way 919283019, shares vertices with Alžbetina 4 and 6. Between (−64.41, 28.87) and (−71.46, 31.40) the southern edge passes within 5 cm of the round 42 station (−65.756, 29.313). At window height the rebuilt shop overlaps the camera. The mapped edge is a useful limit on possible positions. It does not locate individual lamps.
+
+For KE-WM-11395408 start at (−64, 1.65, 24.2), roughly 4.5 m inside the pedestrian area. Allow one metre along either plan axis in the position prior, as in the other short street fits. The street needs to clear the west stair and place the dominant lamp near the right edge. Estimate the lamp row from the three west photographs. Do not add movable objects as surveyed controls. Use the original ten fit pixels and two checks. Fit worsens from 1.315% to 1.429%. Check mean changes from 1.751% to 1.699%. The tight prior explains much of the improvement in [omission stability](stability.md). The lamp positions and absolute scale remain provisional.
+
+The [plan generator](../../../measure-block.py) retains both sides of the street out to Bočná. Use the longer wall chords for the shop templates. The short step of Hlavná 30 and the overlap at the two corner buildings are simplified. Storeys, bays, lamps and benches draw on KE-WM-11314642, KE-WM-11395408 and KE-WM-93843435. Paint and shop uses differ between visits. There is no confirmation of the 2026 tenants, kiosk or wiring.
+
 ### All camera positions and directions
 
 Choose a photograph to open its uncropped Lab comparison. Read the eye as east, height and south in metres. Direction gives clockwise bearing from local north and pitch above the horizon. These are model coordinates. The vertical field, shift and roll complete the projection. Open the camera editor for full precision. The estimates use no control marks and have no measured error.
@@ -156,7 +164,7 @@ The last column names each missed threshold using unrounded errors. A dash in bo
 | [KE-WM-8189793](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-8189793) | 24.60, 1.81, 40.19 | 18.99, 30.36 | 41.24 | -0.0095 | -0.06 | 10 + 2 | 0.913 | 4.871 | Check high |
 | [KE-WM-11119443](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11119443) | 38.64, 1.57, 17.13 | 0.22, 63.18 | 39.36 | 0.0029 | -0.31 | 7 + 2 | 1.735 | 3.438 | Both high |
 | [KE-WM-11314642](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11314642) | -76.91, 1.63, 23.54 | 70.85, 13.90 | 33.86 | 0.0195 | -1.36 | 11 + 2 | 1.736 | 2.104 | Both high |
-| [KE-WM-11395408](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11395408) | -65.76, 1.62, 29.31 | 62.95, 14.42 | 36.79 | 0.0160 | -1.12 | 10 + 2 | 1.315 | 1.751 | Fit high |
+| [KE-WM-11395408](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11395408) | -63.95, 1.62, 24.46 | 65.20, 14.76 | 37.76 | 0.0204 | -0.71 | 10 + 2 | 1.429 | 1.699 | Fit high |
 | [KE-WM-192136](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-192136) | -6.82, 1.78, -42.28 | 129.13, 3.33 | 76.06 | 0.4115 | 0.22 | 9 + 1 | 3.243 | 0.709 | Fit high |
 | [KE-WM-11083245](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11083245) | 39.04, 2.01, -34.44 | 180.03, 4.85 | 69.08 | 0.2375 | -0.01 | 8 + 2 | 0.676 | 1.386 | Within limits |
 | [KE-WM-3915086](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-3915086) | 89.47, 1.66, 12.55 | 301.80, 16.78 | 63.19 | 0.0136 | 2.17 | 8 + 2 | 1.668 | 1.289 | Fit high |

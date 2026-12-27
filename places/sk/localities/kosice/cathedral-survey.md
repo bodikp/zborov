@@ -185,7 +185,7 @@ Vertical disagreement falls in seven views. The close view KE-WM-73485574 is a c
 
 ### After the southern façade refit
 
-The [balustrade and four-light window](landmarks/ke-elisabeth/2026/registration.md#the-south-gallery-and-window) supply nearer reference planes for the southern photographs. Run the current crossing script to reproduce the table. The largest disagreement in the shifted view persists. The two west pictures use unchanged measures.
+The [balustrade and four-light window](landmarks/ke-elisabeth/2026/registration.md#the-south-gallery-and-window) supply nearer reference planes for the southern photographs. Run the current crossing script to reproduce the table. The largest disagreement in the shifted view persists. Both west pictures retain their pixels. The [revised street constraint](landmarks/ke-elisabeth/2026/registration.md#the-alžbetina-camera-and-kerb--round-47) in round 47 changes the inferred height for KE-WM-11395408 from 55.18 to 55.72 m.
 
 | Photograph | Source of tip | Pixel x, y | Other marks | Fit % | At 48 m, down px | At 55.2 m, down px | Implied m | Remaining right px |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -193,7 +193,7 @@ The [balustrade and four-light window](landmarks/ke-elisabeth/2026/registration.
 | KE-WM-11372359 | Omitted | 1374, 13 | 15 | 1.511 | 320.5 | 104.0 | 58.75 | 92.5 |
 | KE-WM-8189793 | Omitted | 470, 72 | 9 | 1.006 | 121.3 | 48.1 | 60.41 | -2.8 |
 | KE-WM-11314642 | Omitted | 1262, 618 | 10 | 1.882 | 276.3 | 39.2 | 56.41 | 7.1 |
-| KE-WM-11395408 | Omitted | 1218, 283 | 9 | 1.430 | 110.3 | -0.4 | 55.18 | -21.2 |
+| KE-WM-11395408 | Omitted | 1218, 283 | 9 | 1.479 | 117.1 | 7.7 | 55.72 | -28.9 |
 | KE-WM-10959273 | Additional | 113, 42 | 6 | 1.397 | 23.1 | -5.4 | 53.85 | -0.3 |
 | KE-WM-25282218 | Additional | 1520, 31 | 7 | 0.556 | 241.1 | -12.8 | 54.83 | 63.8 |
 | KE-WM-73485574 | Omitted | 277, 6 | 6 | 0.877 | 28.7 | -93.7 | 49.67 | 18.4 |

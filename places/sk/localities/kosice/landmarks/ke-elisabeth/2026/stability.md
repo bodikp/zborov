@@ -6,7 +6,7 @@ Across the current set, 19 of the 41 fitted views meet both the fit and separate
 
 ## Where to measure next
 
-- **The western approach needs depth control.** In KE-WM-11314642 the largest movement now follows removal of mark 8 at the tip of the crossing, a shift of 5.09 m. In KE-WM-11395408 it follows removal of mark 10 at Hlavná 32, a shift of 8.85 m that puts the tower door out of sight. Round 41 gave 19.30 m and 22.19 m. Survey an intermediate street corner and check the [spire profile](../../../cathedral-survey.md#tip-and-louvres-from-the-street).
+- **The western approach needs depth control.** In KE-WM-11314642 the largest movement now follows removal of mark 8 at the tip of the crossing, a shift of 5.09 m. In KE-WM-11395408 the [mapped street](registration.md#the-alžbetina-camera-and-kerb--round-47) rules out a station against a shop. Tightening the new station prior cuts the largest movement from 8.85 m to 0.22 m when dropping mark 10 at Hlavná 32. That mark still misses by 3.34% of width. Round 41 gave 19.30 m and 22.19 m. Survey an intermediate street corner and check the [spire profile](../../../cathedral-survey.md#tip-and-louvres-from-the-street).
 - **The close portal needs a section.** In KE-WM-11083245, leaving out mark 6 at the head of the stepped relief moves the eye 1.43 m and misses the discarded mark by 7.64% of image width. In KE-WM-53024365 and KE-WM-41185511 the largest shifts are 0.13 m and 0.16 m. Prefer these two when using the elevation to constrain proportions. Test projected depths separately.
 - **The other two sensitive fits within limits are KE-DSA-34 and KE-WM-73485574.** Verify the exposed south head behind the choir. Removing the new tip in KE-WM-73485574 changes the eye by 6.90 m and misses the tip by 14.65% of width. A small mean residual can coexist with uncertainty at the very top of a frame.
 - **Check the northwest tower against the original.** The omission error is 16.82% at mark 1 in KE-WM-192136. Its y = 55.60 m is below the model finial at 59 m. The [northwest tower check](#northwest-tower-check) identifies the cropped shaft and tests additional marks on this wall.
@@ -39,7 +39,7 @@ This gives 386 refits in 40 photographs. KE-WM-10959273 has exactly six controls
 | KE-WM-8189793 | 10 | 1.56 | 4.72 | 3 | 2.52 | 3 |
 | KE-WM-11119443 | 7 | 3.85 | 6.78 | 6 | 0.56 | 5 |
 | KE-WM-11314642 | 11 | 2.50 | 5.41 | 3 | 5.09 | 8 |
-| KE-WM-11395408 | 10 | 2.04 | 4.65 | 10 | 8.85 | 10 |
+| KE-WM-11395408 | 10 | 1.93 | 3.34 | 10 | 0.22 | 10 |
 | KE-WM-192136 | 9 | 6.17 | 16.82 | 1 | 2.27 | 8 |
 | KE-WM-11083245 | 8 | 1.76 | 7.64 | 6 | 1.43 | 6 |
 | KE-FM-335231 | 8 | 1.39 | 2.19 | 5 | 2.10 | 1 |

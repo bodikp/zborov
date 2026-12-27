@@ -253,6 +253,9 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
       const eye=new Vector3(...views.find(v=>v.id===id).pose.slice(0,3));
       for(const y of [15.28,16.71,20.54,22.03]){
         const dir=new Vector3(16,y,-9.5+6.53).sub(eye).normalize();
+        const north=new Vector3(16,y,-9.5-6.53).sub(eye).normalize();
+        const [tower]=new Raycaster(eye,north).intersectObject(group);
+        assert.equal(partAt(tower),cathedralId+'.exterior.tower.sigismund',id);
         const [wall,lining]=new Raycaster(eye,dir).intersectObject(group);
         assert.equal(partAt(wall),cathedralId+'.exterior.west.gallery.south.return',id);
         assert(wall.point.x>18&&wall.point.x<20,id);
@@ -403,6 +406,14 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
     const [opening]=new Raycaster(eye,barred).intersectObject(group,true);
     assert.equal(partAt(opening),cathedralId+'.exterior.tower.sigismund.west');
     assert(opening.object.name.endsWith(' · glass'));
+    // The closest standard belongs on the right, away from the two
+    // west gallery openings. Check its actual glass from the refit.
+    const lantern=new Vector3(-56.35,4.52,23.92);
+    const [lamp]=new Raycaster(eye,lantern.clone().sub(eye).normalize()).intersectObject(group,true);
+    assert.equal(partAt(lamp),'sk.kosice.cathedral-square.alzbetina.south.lamps');
+    assert(lamp.object.name.endsWith(' · enamel'));
+    const [x]=project(frontal.pose,lantern.toArray(),100,frontal.aspect,frontal.site);
+    assert(x>80&&x<88);
     // See glazing at both shoulders of the upper grille and between
     // the bars below it. Bars have to stand proud of the panes.
     for(const [y,z,finish] of [[6.64,-21.81,'glass'],[6.64,-20.81,'glass'],[6.63,-21.41,'metal'],
