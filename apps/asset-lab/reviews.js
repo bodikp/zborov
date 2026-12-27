@@ -1,3 +1,5 @@
+import {catalogue} from './packages/catalogue/usage.js';
+import {explorer} from './explorer.js';
 import {species} from './assets/vegetation/catalog.js';
 
 const repo = 'https://github.com/bodikp/zborov/blob/main/';
@@ -55,7 +57,7 @@ function details(cell, a, renderers) {
     const study = a.lab.startsWith('square.html') || a.lab.startsWith('discovery.html');
     link(links,study ? tr('Open study','Otvoriť štúdiu') : tr('Open model','Otvoriť model'),'./'+a.lab);
   }
-  if (a.key && a.key!==a.id) el(links,'span',tr('Template','Šablóna')+' · '+a.key);
+  if (a.key && a.key!==a.id) el(links,'span',tr('Builder key','Kľúč modelu')+' · '+a.key);
   if (a.variants?.length) el(links,'span',tr('Presets','Varianty')+' · '+a.variants.join(', '));
   const path = repo+a.dir+'/';
   link(links,tr('Review','Hodnotenie'),path+'review.md');
@@ -68,6 +70,7 @@ function details(cell, a, renderers) {
     el(list,'b',tr('Presets','Varianty'));
     for (const id of a.presets) link(list,id,'./#'+encodeURIComponent(id)+'/tree');
   }
+  catalogueUI.inspect(cell,a);
   if (!a.cameras.length) return;
   const table = el(cell,'table');
   el(table,'caption',tr('Camera scores · accuracy then realism','Skóre kamier · presnosť a realizmus'));
@@ -151,25 +154,30 @@ function group(kind, assets, renderers) {
   }
 }
 
-let data;
+let data,catalogueUI;
 function render() {
+  catalogueUI.clear();
   const {q,kind,location:place,status} = Object.fromEntries(new FormData(form));
   for (const [key,value] of Object.entries({q,kind,location:place,status,lang:sk?'sk':''})) {
     if (value) params.set(key,value);
     else params.delete(key);
   }
   history.replaceState(null,'',location.pathname+(params.size?'?'+params:''));
+  const search=normalize(q.trim());
+  const exact=data.assets.find(a=>[a.id,...(a.aliases??[])].some(id=>normalize(id)===search));
   const shown = data.assets.filter(a => {
+    if(exact && exact!==a)return false;
     if (kind && a.kind!==kind || place && a.location!==place) return false;
     if (status==='met' && !a.met || status==='below' && (a.met || a.levels.includes(null)) ||
         status==='open' && !a.levels.includes(null) || status==='matched' && !a.cameras.length) return false;
     const terms = [a.id,...(a.aliases??[]),a.key,a.title,a.sk,slovak[a.title],a.era,a.location,...a.presets,...(a.variants??[]),
-      ...a.cameras.flatMap(c=>[c.id,c.source])];
-    return normalize(terms.join(' ')).includes(normalize(q.trim()));
+      ...a.cameras.flatMap(c=>[c.id,c.source]),...catalogueUI.inputs.get(a.id)];
+    return normalize(terms.join(' ')).includes(search);
   });
   const cameras = shown.flatMap(a=>a.cameras);
   totals.replaceChildren();
   results.replaceChildren();
+  const found=catalogueUI.lookup(results,q.trim());
   for (const [title,value] of [
     [tr('Assets','Prvky'),shown.length],
     [tr('Goals met','Ciele splnené'),shown.filter(a=>a.met).length],
@@ -180,7 +188,7 @@ function render() {
     el(item,'b',value);
   }
   for (const [kind,assets] of Object.entries(Object.groupBy(shown,a=>a.kind))) group(kind,assets,data.renderers);
-  if (!shown.length) el(results,'p',tr('No matches. Try clearing the filters.','Nenašli sa žiadne výsledky. Skúste zrušiť filtre.'));
+  if (!shown.length && !found) el(results,'p',tr('No matches. Try clearing the filters.','Nenašli sa žiadne výsledky. Skúste zrušiť filtre.'));
 }
 function configure() {
   document.documentElement.lang = sk?'sk':'en';
@@ -192,7 +200,7 @@ function configure() {
   document.title = document.querySelector('h1').textContent+' · Zborov Lab';
   const q = form.elements.q;
   q.value = params.get('q') ?? '';
-  q.placeholder = tr('Search assets or IDs','Hľadať objekt alebo ID');
+  q.placeholder = compact.matches ? tr('Asset, preset or ID','Objekt, predvoľba alebo ID') : tr('Asset, preset, camera or building ID','Objekt, predvoľba, kamera alebo ID budovy');
   q.setAttribute('aria-label',q.placeholder);
   function options(key, title, values) {
     const select = form.elements[key];
@@ -212,7 +220,23 @@ function configure() {
   render();
 }
 try {
-  data = await (await fetch('./reviews.json')).json();
+  const [reviews,models,regional]=await Promise.all(['reviews','catalogue','regional'].map(async id=>{
+    const r=await fetch('./'+id+'.json');
+    if(!r.ok)throw Error(id+' '+r.status);
+    return r.json();
+  }));
+  data=reviews;
+  const api=catalogue(models,regional);
+  catalogueUI=explorer(api,data.assets,{tr,el,link,repo});
+  const target=params.get('open')??params.get('asset');
+  if(target){
+    const found=data.assets.find(a=>a.id===target||a.aliases?.includes(target));
+    if(found){
+      params.set('open',found.id);
+      if(!params.has('q'))params.set('q',found.id);
+    }else if(!params.has('q'))params.set('q',target.split('@')[0]);
+    params.delete('asset');
+  }
   configure();
   language.onclick = () => {sk=!sk; configure();};
   compact.addEventListener('change',render);
