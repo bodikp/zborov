@@ -5,7 +5,7 @@ import {families,familyById,planting} from '../assets/architecture/catalog.js';
 import {chooseFamily,resolveHouse,sample} from '../assets/architecture/resolve.js';
 import {construction} from '../assets/architecture/batch.js';
 import {elevation} from '../assets/architecture/stonework.js';
-import {piercedDiamond,romanHours} from '../assets/architecture/gothic.js';
+import {piercedDiamond,romanHours,floralBoss} from '../assets/architecture/gothic.js';
 import {buildHouse} from '../assets/architecture/house.js';
 import {finishLibrary} from '../assets/materials/architecture.js';
 import {shrub} from '../assets/vegetation/shrubs.js';
@@ -92,6 +92,20 @@ test('each shrub keeps its seeded volume and has a separate evidence trail',()=>
   for(const {id} of planting){
     assert.deepEqual(make('A',id),make('A',id));
     assert.notDeepEqual(make('A',id),make('B',id));
+  }
+});
+
+test('carved bosses follow the relief plane and project beyond the folded petals',()=>{
+  const batch=construction();
+  floralBoss(elevation(batch,(u,v,h)=>[3+u,2-h,4+v]),'metal',0xffdf86,0,0,.1,.12);
+  const group=batch.finish(new T.Group());
+  try{
+    const probe=x=>new T.Raycaster(new T.Vector3(3+x,1,4),new T.Vector3(0,1,0)).intersectObject(group);
+    const [centre]=probe(.004),[petal]=probe(.077);
+    assert(centre.point.y<petal.point.y&&petal.point.y<1.9);
+    assert.equal(probe(.125).length,0);
+  }finally{
+    for(const mesh of group.children){mesh.geometry.dispose();mesh.material.dispose()}
   }
 });
 

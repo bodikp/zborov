@@ -314,6 +314,17 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
       'interior.crossing.chandelier.lower-crown','interior.nave.pulpit.canopy.soffit']){
       assert(paths.has(cathedralId+'.'+name),name);
     }
+    // From the gap over the basket, the bird hangs below the central
+    // field, the bosses project below the inner band and the larger
+    // panels sit farther back. All share the existing soffit path.
+    const soffit=cathedralId+'.interior.nave.pulpit.canopy.soffit';
+    for(const [u,v,suffix,y] of [[.002,.019,'.medallion.dove',5.94],[.118,.117,'.medallion',6.02],
+      [.007,.64,'.bosses',6.05],[.098,.403,'.spandrels',6.16],[.128,.756,'.panels',6.27],[.095,1.34,'',6.24]]){
+      const origin=new Vector3(44+u,5.05,-13.7+v);
+      const [hit]=new Raycaster(origin,new Vector3(0,1,0)).intersectObject(church);
+      assert.equal(partAt(hit),soffit+suffix);
+      assert(Math.abs(hit.point.y-y)<.012,suffix);
+    }
     // At the turn of the south aisle the square vault previously broke
     // through the exterior. Check several points just below the cornice.
     const south=views.find(v=>v.id==='KE-WM-192132'),lens=new PerspectiveCamera();

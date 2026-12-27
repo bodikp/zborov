@@ -4,6 +4,7 @@ import {identify} from './ke-elisabeth-parts.js';
 import {moulding,ogee,openPinnacle,paintedLancets,vaultRib,fourLightHead} from './gothic.js';
 import {armStar,choirVault} from './ke-elisabeth-vaults.js';
 import {oratory,stairFront} from './ke-elisabeth-oratory.js';
+import {pulpit} from './ke-elisabeth-pulpit.js';
 import {fittings} from './ke-elisabeth-fittings.js';
 import {turn,elevation,wall} from './stonework.js';
 const bronze=0x70543b,stone='bandStone',chalk=0xe6e1d8,ash=0x9e948e,grey=0x817773,
@@ -728,152 +729,6 @@ function gallery(batch){
   }
 }
 
-function pulpit(batch){
-  const x=44,z=-13.7,d=elevation(batch),gold=0xb37532;
-  // Free-standing shafts under the pierced gallery. Leave the dark
-  // openings deep enough to read against the stone pier behind them.
-  turn(batch,x,z,[[.06,.88],[.21,.88,ash],[.313,.795,chalk],[.56,.48,grey],
-    [2.29,.306,ash],[2.52,1.123,chalk],[2.63,1.125,ash],[2.704,1.184,chalk],
-    [2.77,1.132,grey],[2.81,1.18,ash],[2.951,1.132,chalk],
-    [4.05,1.11,chalk],[4.114,1.18,ash],[4.177,1.128,chalk],
-    [4.22,1.21,ash],[4.289,1.23,chalk],[4.31,1.21,chalk]]);
-  for(let j=0;j<12;j++){
-    const a=(j+.5)*pi/6,sx=x-.897*Math.sin(a),sz=z+.897*Math.cos(a);
-    turn(batch,sx,sz,[[.22,.188],[.372,.19,ash],[.483,.14,chalk],[.573,.157,ash],
-      [.61,.093,chalk],[1.621,.085,0xccb68e],[1.67,.138,ash],[1.76,.165,chalk],
-      [1.85,.114,ash],[2.201,.085,chalk],[2.49,.18,chalk]],10);
-    const g=face(batch,x,z,j*pi/6);
-    ogee(g,'skim',chalk,0,1.752,.91,.46,.663,.073);
-    ogee(g,'skim',ash,0,1.751,.824,.389,.541,.047);
-    for(const side of [-1,1]){
-      const p=t=>[side*(.175+.078*Math.cos(t*pi)),1.914+.138*Math.sin(t*pi)];
-      moulding(g,'skim',0xd3c8b6,p,.957,.044,8);
-    }
-    g.ring('skim',0xd1ba99,0,2.443,1.019,.091,.033,9);
-  }
-  identify(batch,'interior.nave.pulpit.canopy');
-  turn(batch,x,z,[[6.2,.03],[6.33,1.57,wood,'boards'],[6.51,1.63,gold,'metal'],
-    [6.68,1.62,ebony,'boards'],[7.14,1.11,wood,'boards'],[7.47,.83,gold,'metal'],
-    [8.05,.78,wood,'boards'],[10.74,.08,ebony,'boards'],[11.04,0,gold,'metal']]);
-  // The octagonal coffer is visible in the frontal and oblique studies.
-  turn(batch,x,z,[[5.951,.026],[6.013,.161,gold,'metal'],[6.056,.246,wood,'joinery'],
-    [6.11,.259,gold,'metal'],[6.153,.354,0x552811,'joinery'],[6.211,.373,gold,'metal']],24);
-  // Eight lobed gilt reserves and a small pale bird under the central
-  // medallion. The axial coffer is visible from below in KE-FM-335234/5.
-  identify(batch,'interior.nave.pulpit.canopy.soffit');
-  for(let j=0;j<8;j++){
-    const a=j*pi/4;
-    const plane=elevation(batch,(r,u,h)=>[
-      x+r*Math.cos(a)-u*Math.sin(a),6.094+r*.091-h,z+r*Math.sin(a)+u*Math.cos(a)
-    ]);
-    const border=[[.31,0],[.477,.131],[.561,.097],[.706,.231],[.758,.16],
-      [.91,.256],[1.043,.189],[.97,.101],[1.182,.128],[1.264,.058],[1.15,0]];
-    for(const s of [-1,1])for(let i=1;i<border.length;i++){
-      const p=k=>[border[k][0],s*border[k][1],.014];
-      const mid=[.821,0,.04],q=p(i);
-      plane.quad('joinery',s<0?0xc08837:0x95551f,mid,p(i-1),q,q);
-      plane.strip('joinery',0x372519,p(i-1),q,.036,.036);
-    }
-    for(const s of [-1,1]){
-      plane.ring('metal',0x91542c,.637,s*.212,.049,.083,.035);
-      plane.strip('joinery',0x80502b,[.83,s*.33],[1.314,s*.54],.017,.047);
-      plane.strip('joinery',0xb77533,[1.302,s*.537],[1.302,0],.023,.043);
-      plane.ring('metal',0x955b22,1.293,s*.486,.053,.068,.04);
-      plane.ring('joinery',0x683818,1.469,s*.191,.003,.033,.032,8);
-    }
-    plane.ring('metal',0x805022,.521,0,.072,.107,.063,16);
-    plane.ring('joinery',0x273239,.521,0,.076,.054,.09,12);
-    plane.strip('joinery',0x553116,[.312,0],[.514,0],.078,.057);
-  }
-  const bird=elevation(batch,(u,v,h)=>[x+u,5.939-h,z+v]);
-  bird.ring('joinery',0x572e1e,0,0,.007,.149,.14,20);
-  bird.ring('metal',0xbb803e,0,0,.009,.193,.024,22);
-  bird.pane('joinery',0xe1c799,0,0,.02,.037,.163);
-  for(const s of [-1,1])for(let i=0;i<4;i++){
-    const w=s*(.134-.016*i),v=.074-i*.024;
-    bird.quad('joinery',0xe7d2aa,[0,.035,.026],[w,v,.029],[w,v-.027,.042],[0,-.036,.031]);
-  }
-  for(let j=0;j<8;j++){
-    const a=j*pi/4;
-    const f=face(batch,x-Math.sin(a),z+Math.cos(a),a);
-    identify(batch,'interior.nave.pulpit.basket');
-    f.arch('skim',0x988674,0,2.98,.09,.69,1,.38,.061,chalk);
-    figure(batch,f,0,3.01,.22,.78,chalk);
-    for(const side of [-1,1]){
-      figure(batch,f,.197*side,3.017,.192,.531,0xd8cfb9);
-      const scallop=t=>[side*.346*(2*Math.cos(t*pi/3)-1),3.556+.485*Math.sin(t*pi/3)/.866];
-      moulding(f,'skim',chalk,scallop,.221,.058,9);
-      for(let k=0;k<5;k++){
-        const [a,b]=scallop(k/5);
-        f.ring('skim',0xdfd2bf,a,b+.075,.248,.052,.027,9);
-      }
-    }
-    for(let k=-2;k<=2;k++){
-      ogee(f,'skim',0xd9c9af,.146*k,2.403,.054,.147,.207,.025);
-      f.ring('skim',chalk,k*.157,2.796,.106,.057,.02,9);
-    }
-    identify(batch,'interior.nave.pulpit.canopy');
-    for(let i=-4;i<=4;i++){
-      const u=i*.135;
-      ogee(f,'joinery',0xe2aa63,u,6.368,.475,.129,.17,.017);
-      f.ring('metal',0xc78f43,u,6.573,.507,.051,.019,8);
-      const [p,,q]=f.point(u,0,.478);
-      turn(batch,p,q,[[6.293,.006],[6.338,.032,gold,'metal'],[6.395,.011,wood,'joinery']],6);
-    }
-    for(let level=0;level<5;level++){
-      const y=7.31+level*.635,r=.854-level*.158;
-      for(let k=-1;k<=1;k++){
-        const u=k*.207*r;
-        ogee(f,'joinery',0xc8883d,u,y,r-.996,.213*r,.476,.024);
-        f.ring('metal',0xe7b458,u,y+.403,r-.962,.049,.017,8);
-      }
-      f.box('joinery',0x9b5925,0,y+.486,r-1,.661*r,.059,.137);
-    }
-    f.ring('joinery',gold,0,6.92,.41,.18,.046);
-    for(const s of [-1,1]){
-      identify(batch,'interior.nave.pulpit.basket');
-      f.box(stone,chalk,s*.389,3.52,.15,.074,1.37,.171);
-      identify(batch,'interior.nave.pulpit.canopy');
-      f.strip('joinery',gold,[s*.42,6.59],[0,7.15],.52,.033);
-      f.strip('joinery',wood,[s*.42,6.67],[0,9.42],.22,.051);
-    }
-    openPinnacle(f,0,6.634,.248,.132,1.804,2,ebony,0x956332);
-  }
-  for(let j=0;j<12;j++){
-    const a=j*pi/6,f=face(batch,x-1.51*Math.sin(a),z+1.51*Math.cos(a),a);
-    f.ring('joinery',gold,0,6.59,.044,.175,.041,10);
-    const [u,,v]=f.point(0,0,-.46);
-    turn(batch,u,v,[[6.94,.13],[7.6,.13,wood,'boards'],[8.07,.18,gold,'metal'],
-      [8.23,.126,wood,'joinery'],[8.96,.016,wood,'joinery']],5);
-    for(const s of [-1,1])f.strip('joinery',gold,[s*.33,6.68],[0,7.87],-.32,.051);
-  }
-  const f=face(batch,x,z,0);
-  identify(batch,'interior.nave.pulpit.stair');
-  for(const h of [2.81,3.88,3.99])f.strip(stone,chalk,[.66,h],[3.91,h-2.55],.56,.137);
-  for(let i=0;i<6;i++){
-    const x=1.05+.47*i,y=3.24-i*.369;
-    for(const [r,z] of [[.251,.5],[.291,.58]])
-      moulding(f,'skim',chalk,t=>[x+r*Math.cos(t*2*pi),y+r*Math.sin(t*2*pi)],z,.039,18);
-    for(let j=0;j<4;j++){
-      const a=pi*j/2;
-      f.ring('skim',0xd9ccb7,x+.13*Math.cos(a),y+.13*Math.sin(a),.612,.108,.033,11);
-    }
-  }
-  identify(batch,'interior.nave.pulpit.fence');
-  for(let i=-6;i<=9;i++){
-    const u=i*.228;
-    f.box('metal',ebony,u,.85,1.38,.031,1.58,.041);
-    f.ring('metal',ebony,u,1.34,1.408,.121,.027);
-    f.strip('metal',ebony,[u,1.51],[u,1.78],1.402,.059);
-  }
-  for(const y of [.34,1.16,1.52])f.box('metal',ebony,.34,y,1.38,3.66,.046,.049);
-  identify(batch,'interior.nave.pulpit.stair');
-  for(let i=0;i<13;i++){
-    d.box(stone,chalk,x+.8+i*.25,2.66-i*.196,z,.27,.23,.87);
-    d.box(stone,ash,x+.8+i*.25,3.24-i*.196,z+.42,.14,1.1,.17);
-  }
-}
-
 function southGallery(batch){
   const d=elevation(batch),x=38.6,z=3.91;
   oratory(batch,figure);
@@ -1079,7 +934,7 @@ export function interior(batch,southWall,northWall){
     if(j%3===0)f.ring('skim',j%2?0xf4efcc:0xccdd74,u*.33,.819+.21*v,.09,.088,.118,8);
   }
   identify(batch,'interior.nave.pulpit');
-  pulpit(batch);
+  pulpit(batch,figure);
   southShrine(batch);
   identify(batch,'interior.gallery.south');
   southGallery(batch);

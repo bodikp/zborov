@@ -16,6 +16,27 @@ export function moulding(f,m,c,path,z,r,steps=12,sides=6){
   }
 }
 
+// Shallow carved flower in any local relief plane. The petal shoulders
+// fall away from a central fold and return into the surrounding moulding.
+export function floralBoss(f,m,c,x,y,z,r,petals=7){
+  const step=2*Math.PI/petals;
+  const p=(j,w,h)=>[x+r*w*Math.cos(j*step),y+r*w*Math.sin(j*step),z+r*h];
+  for(let j=0;j<petals;j++){
+    const tip=p(j,1,.19),fold=p(j,.63,.54),root=p(j,.291,.36);
+    for(const s of [-1,1]){
+      const a=j+s*.5,b=p(a,.424,.105),d=p(j+s*.312,.861,.145);
+      f.quad(m,c,b,root,fold,d,.74);
+      f.quad(m,c,d,fold,tip,tip,.91);
+      const e=p(j,.928,0),g=p(j+s*.31,.814,0);
+      f.quad(m,c,d,tip,e,g,.77);
+      f.quad(m,c,b,d,g,p(a,.401,0),.65);
+    }
+    const crown=p(0,0,.748),a=p(j,.307,.522),b=p(j+1,.307,.522);
+    f.quad(m,c,root,a,b,p(j+1,.291,.36),.74);
+    f.quad(m,c,a,b,crown,crown);
+  }
+}
+
 // Pair of cusp arms joining at the head. Keep the background open.
 export function ogee(f,m,c,x,y,z,w,h,r){
   for(const side of [-1,1]){
