@@ -12,9 +12,24 @@ import {readPairs} from '../research/find.mjs';
 import {families,planting} from '../assets/architecture/catalog.js';
 import {frontage} from '../packages/world/frontage.js';
 
+import {at,grid} from '../packages/world/atlas.js';
+import {bridges} from '../packages/world/ford.js';
+import {planting as streetTrees} from '../packages/world/streetTrees.js';
+import {choose,layers} from '../packages/world/fabric.js';
+import {rooms} from '../packages/world/passage.js';
+import {createRegistry} from '../packages/catalogue/registry.js';
+
+const assets=records('asset'), registry=createRegistry([...assets.values()].map(a=>a.record));
+const finish=new Map(registry.list('material').filter(a=>a.entry.export==='finishMaps').map(a=>[a.entry.key,a.id]));
+const placements={},crossings={},castle={},crowns={};
+for (const year of [1680,1955,2026]) {
+  choose(year);
+  castle[year]={layers:Object.keys(layers).filter(k=>layers[k].visible),
+    rooms:layers.interiors.visible ? Object.keys(rooms) : []};
+}
 const register=new Map(readPairs().map(({en})=>[en.id,en]));
 const sources={},coverage={},models={};
-for (const {record:a} of records('asset').values()) {
+for (const {record:a} of assets.values()) {
   if (a.kind!=='buildings' || a.entry.export!=='buildHouse') continue;
   const {year}=families.find(f=>f.id===a.entry.key);
   (models[year]??={})[a.entry.key]={asset:a.id};
@@ -53,6 +68,39 @@ for(const year of [1955,2026]){
       year===2026&&frontage(id,x,z,a,w,d)?.s.length?'recorded front':'other use or unsuitable fit';
     excluded[reason]=(excluded[reason]??0)+1;
   }
+  // The accepted footprint and the oriented house can have different axes.
+  // Keep both. Never turn a roof colour sample into a material observation.
+  const built=new Map(architecture.map(h=>[h.id,h]));
+  placements[year]=accepted.map(({id,x,z,w,d,a})=>{
+    const h=built.get(id);
+    const plot={id,x,z,w,d,a};
+    if(!h) {
+      const route=year===1955?'historical':byId.has(id)?'duklianska':sarisById.has(id)?'sariska':
+        id==='1574826700'?'booth':frontage(id,x,z,a,w,d)?.s.length?'front':'fallback';
+      return {...plot,route};
+    }
+    const asset=models[year][h.template].asset;
+    const parameters={width:h.width,depth:h.depth,roof:finish.get(h.parts.material)};
+    registry.resolve({asset,parameters});
+    return {...plot,route:'regional',asset,parameters,materialSource:h.origin.material,
+      toneSource:h.origin.tone,tone:h.tone,planting:h.planting};
+  });
+  assert.equal(new Set(placements[year].map(p=>p.id)).size,accepted.length);
+  // The deck registry is authoritative even when a named landmark uses the same deck.
+  crossings[year]=bridges.filter(b=>b.year===year).map(({id,x,z,len,w,cos,sin})=>{
+    const [u,v]=grid(x-cos*len/2,z+sin*len/2),[c,d]=grid(x+cos*len/2,z-sin*len/2);
+    return {id,parameters:{u,v,c,d,w,year}};
+  });
+  if(year===2026){
+    // Species selection uses position and height only. The render batching index
+    // does not affect the selection. Pilot trees are also in the full street.
+    const roots=estates[year].groves.map(([u,v,h])=>{const [x,z]=at(u,v);return [x,0,z,h]});
+    for(const mode of ['pilot','street']) {
+      const count={};
+      for(const {kind} of streetTrees([roots],mode))count[kind]=(count[kind]??0)+1;
+      crowns[mode]=count;
+    }
+  }
   let homes=0;
   for(const h of architecture){
     const {id,template,camera:{eye,target}}=h;
@@ -83,4 +131,4 @@ for(const year of [1955,2026]){
   console.log('Regional',year,{total,assigned,homes,excluded,shrubs});
 }
 for(const id of renovations.keys())assert([1955,2026].some(y=>estates[y].architecture.some(h=>h.id===id)),'Unmatched renovation '+id);
-if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify({sources,coverage,models}));
+if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify({sources,coverage,models,placements,crossings,castle,crowns}));

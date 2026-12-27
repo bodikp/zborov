@@ -1,0 +1,230 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {relative,join} from 'node:path';
+import {Group} from 'three';
+import {records} from './reconstruction.mjs';
+import {frontmatter} from './check-reviews.mjs';
+import {catalogue} from '../packages/catalogue/usage.js';
+import {roomChildren} from '../packages/catalogue/bindings.js';
+import {createRegistry} from '../packages/catalogue/registry.js';
+import {roomStudy} from '../assets/household/households.js';
+import {createAsset,defaults,disposeAsset} from '../assets/household/catalog.js';
+import {makeTile} from '../assets/materials/tile.js';
+import {architecture} from '../assets/materials/architecture.js';
+import {civicFinishes} from '../assets/materials/civic.js';
+import {construction} from '../assets/architecture/batch.js';
+import {buildHouse} from '../assets/architecture/house.js';
+import {resolveHouse} from '../assets/architecture/resolve.js';
+import {buildFront,resolveFront} from '../assets/architecture/townhouse.js';
+import {houses} from '../places/sk/localities/kosice/fronts.js';
+import {studies,buildStudy} from '../assets/scenes/heritage.js';
+import {compose} from '../assets/scenes/kosice.js';
+import {examples,assemble} from '../assets/scenes/property-studies.js';
+import {specimen,sizes} from '../assets/vegetation/catalog.js';
+import {scenes,landscape} from '../assets/scenes/landscapes.js';
+import {covers,grasses} from '../assets/ground/catalog.js';
+import {streetSurface} from '../assets/scenes/street-surface.js';
+import {assemble as survey} from '../assets/scenes/survey.js';
+import {streetStudies,streetLayout} from '../assets/scenes/streets.js';
+import {farmStudies} from '../assets/scenes/farm-plots.js';
+import {buildFarm} from '../assets/scenes/farm.js';
+
+const read=path=>readFileSync(path,'utf8');
+export async function buildCatalogue(regional) {
+  const assets=records('asset'), sceneList=records('scene'), contexts=[],parts={},uses=[];
+  const models=[...assets.values()].map(({record:a,folder})=>{
+    const {id,aliases,entry:{key,export:builder},parameters,presets,presetLabels,children}=a;
+    const {scope,era}=frontmatter(read(join(folder,'brief.md')));
+    return {id,aliases,entry:{key,export:builder},parameters,presets,presetLabels,children,scope,era};
+  });
+  const api=createRegistry(models);
+  const selectors=new Map();
+  for(const {entry,id} of models){
+    if(!entry.key)continue;
+    const selector=entry.export+'/'+entry.key;
+    if(selectors.has(selector)) {
+      // Several historic states share one renderer selector.
+      assert(id.startsWith('landmark.'),selector);
+      selectors.set(selector,null);
+    }else selectors.set(selector,id);
+  }
+  function select(builder,key){
+    const id=selectors.get(builder+'/'+key);
+    assert(id,'No unique model for '+builder+'/'+key);
+    return id;
+  }
+  const parentScene=key=>'scene:'+key;
+  for(const [key,{folder,record:s}] of sceneList) {
+    const parent=parentScene(key);
+    contexts.push({id:parent,dir:relative('.',folder),href:s.lab?.href,title:s.lab?.title,worlds:[]});
+    for(const {asset,id,preset,parameters,transform,assembly} of s.instances)
+      uses.push({parent,asset,id,preset,parameters,transform,assembly,role:'scene'});
+  }
+  for(const [key,{folder,record:w}] of records('world')){
+    const id='world:'+key;
+    contexts.push({id,dir:relative('.',folder)});
+    for(const s of w.scenes)contexts.find(c=>c.id===parentScene(s.id+'@'+s.version)).worlds.push(id);
+  }
+
+  // Read actual batch names after the builders have culled empty faces.
+  function surfaces(parent,group,slot) {
+    const names=new Set();
+    group.traverse(o=>{if(o.isMesh)names.add(o.name.split(' · ').at(-1))});
+    for(const name of names){
+      const asset=selectors.get('finishMaps/'+name)??selectors.get('civicTile/'+name);
+      if(asset)uses.push({parent,asset,role:'surface',slot});
+    }
+  }
+  function batch(parent,build){
+    const b=construction(),group=new Group();
+    build(b);b.finish(group,null);surfaces(parent,group);disposeAsset(group);
+  }
+  function tile(parent,key){
+    // exterior() also supplies five private patterns with no standalone selector.
+    if(selectors.has('makeTile/'+key))uses.push({parent,asset:select('makeTile',key),role:'tile'});
+    else {
+      assert.equal(makeTile(key,{n:128}).id,key);
+      (parts[parent]??={}).pattern=key;
+    }
+  }
+  for(const [key,p] of Object.entries(architecture))tile(select('finishMaps',key),p.id);
+  for(const [key,p] of Object.entries(civicFinishes))tile(select('civicTile',key),p.base);
+  for(const {id,mix} of covers){
+    for(const i of new Set(mix))
+      uses.push({parent:select('buildPatch',id),asset:select('buildPatch',grasses[i].id),
+        role:'mix',weight:mix.filter(j=>j===i).length/mix.length});
+  }
+  for(const {entry,id} of models){
+    const {key}=entry;
+    if(entry.export==='buildHouse'){
+      const {width,depth}=api.resolve({asset:id}).parameters;
+      const house=resolveHouse({template:key,width,depth});
+      if(house.parts.study)uses.push({parent:id,asset:'component.architecture.frame',role:'component'});
+      batch(id,b=>buildHouse(b,house));
+    }
+    if(entry.export==='buildFront')batch(id,b=>buildFront(b,{type:key,line:[[0,0],[16,0]]}));
+    if(entry.export!=='createAsset')continue;
+    const palette='material.household.palette',names=new Set();
+    for(let variant=0;variant<3;variant++){
+      const root=createAsset(key,defaults(key,variant));
+      root.traverse(o=>{if(o.material?.name)names.add(o.material.name)});
+      disposeAsset(root);
+    }
+    const slots=api.parameters(palette).name.choices.filter(n=>names.has(n));
+    if(slots.length)uses.push({parent:id,role:'palette',asset:palette,slots});
+    if(!id.startsWith('building.'))continue;
+    for(const style of [0,1]){
+      const room=roomStudy(key,style);
+      const children=roomChildren(room,k=>select('createAsset',k));
+      // Each room layout has its own local support graph.
+      createRegistry([ ...models.filter(a=>a.id!==id), {...api.get(id),children} ]);
+      for(const child of children)uses.push({...child,parent:id,role:'room',style});
+      disposeAsset(room.root);
+    }
+  }
+  for(const s of studies){
+    const g=buildStudy(s,null);
+    const parent=s.id==='rakoczi'?parentScene('sk.zborov.rakoczi@1910'):select('buildStudy',s.id);
+    surfaces(parent,g);disposeAsset(g);
+  }
+  const square=parentScene('sk.kosice.cathedral-square@2026');
+  for(const h of houses){
+    const row=uses.find(u=>u.parent===square&&u.id===h.id);
+    assert.equal(row.asset,select('buildFront',h.type));
+    const a=resolveFront(h);
+    row.parameters=Object.fromEntries(Object.keys(api.parameters(row.asset)).map(k=>[k,a[k]??false]));
+    row.line=h.line;
+    api.resolve(row);
+  }
+  const composition=compose({materials:false});
+  for(const [slot,group] of Object.entries(composition.parts)) {
+    const owner=group.userData.assetId;
+    surfaces(owner??square,group,owner?undefined:slot);
+  }
+  // The four short side returns and two context landmarks are local details.
+  // The 28 named street fronts retain their own parcel lines above.
+  for(const [k,count] of [['merchant',1],['plain',3]])
+    uses.push({parent:square,asset:select('buildFront',k),role:'return',count});
+  composition.dispose();
+  const gables=parentScene('sk.bardejov-district.street-gables@2026');
+  for(const site of ['end','row','eaves','hip','projection','upper','snp','street','bridge']){
+    const {group}=survey(site,null);
+    surfaces(gables,group,site);
+    disposeAsset(group);
+  }
+  for(const form of ['hedge','bank','screen']){
+    const asset=select('gardenShrub',form);
+    parts[asset]={implementations:['gardenShrub','shrub']};
+    uses.push({parent:gables,asset,role:'shrub',slot:'shrub'});
+  }
+
+  const plots=parentScene('sk.bardejov-district.residential-plots@2026');
+  for(const site of Object.keys(examples)){
+    const {group,info:{plot,plants,trees}}=assemble(site,null,{},false);
+    for(const home of [plot.home,plot.aux]){
+      const i=uses.find(r=>r.parent===plots&&r.id===home.id);
+      assert.equal(i.asset,select('buildHouse',home.template));
+      for(const [slot,{key}] of Object.entries(home.palette))
+        uses.push({parent:plots,id:home.id,asset:select('finishMaps',key),role:'palette',slot});
+    }
+    for(const {id,form,width,depth,height} of plants)
+      uses.push({parent:plots,id,asset:select('gardenShrub',form),role:'garden',parameters:{width,depth,height}});
+    for(const [kind,v,x,z,height] of trees)
+      uses.push({parent:plots,id:site+'/'+kind,asset:select('buildTree',kind),preset:specimen(kind,'small',v).id,role:'tree',transform:{x,z,height}});
+    surfaces(plots,group,site);
+    disposeAsset(group);
+  }
+  for(const def of [...scenes,...streetStudies,...farmStudies]){
+    const name=(def.street?'street-':'')+def.id;
+    const key=[...sceneList].find(([,s])=>s.folder.endsWith(join('studies',name,'base')))?.[0] ??
+      (def.id==='bays'?'examples.construction-bays@base':'examples.farmstead@'+def.year);
+    const parent=parentScene(key);
+    const counts=new Map();
+    for(const {kind,form,variant} of landscape(def).entries){
+      const preset=specimen(kind,sizes[form],variant).id;
+      if(!counts.has(preset))counts.set(preset,{parent,asset:select('buildTree',kind),preset,role:'tree',count:0});
+      counts.get(preset).count++;
+    }
+    uses.push(...counts.values());
+    if(streetStudies.includes(def)){
+      const street=new Group();
+      await streetSurface(street,streetLayout(def),true);
+      for(const mesh of street.children){
+        const key=mesh.name.split(' · ').at(-1);
+        if(!['water','seal'].includes(key))tile(parent,key);
+      }
+      disposeAsset(street);
+    }
+    if(!farmStudies.includes(def))continue;
+    const root=new Group(),keys=new Set();
+    await buildFarm(root,def,true);
+    root.traverse(o=>{if(o.userData.finish)keys.add(o.userData.finish)});
+    for(const key of keys)tile(parent,key);
+    disposeAsset(root);
+  }
+  for(const [year,rows] of Object.entries(regional.placements))
+    for(const {id,planting} of rows)if(planting)
+      uses.push({parent:'world:sk.zborov@'+year,asset:select('gardenShrub',planting),role:'shrub',id,slot:'shrub'});
+  for(const [year,s] of Object.entries(regional.castle))parts['landmark.sk.zborov.makovica.'+year]=s;
+  for(const [year,spans] of Object.entries(regional.crossings))for(const {id,parameters} of spans){
+    const subject=models.find(m=>m.entry.export==='settlement'&&m.entry.key===id);
+    const parent=subject?.id??'world:sk.zborov@'+year;
+    uses.push({parent,id,asset:'infrastructure.bridge.span',role:'deck',parameters});
+  }
+  for(const [kind,count] of Object.entries(regional.crowns.street))
+    uses.push({parent:'world:sk.zborov@2026',asset:select('buildTree',kind),role:'street',count,preset:specimen(kind,'small').id});
+  for(const u of uses){
+    assert(assets.has(u.parent)||contexts.some(c=>c.id===u.parent),'Unknown owner '+u.parent);
+    if(u.parameters||u.preset)api.resolve(u);
+  }
+  const data={models,contexts,uses,parts};
+  catalogue(data,regional);
+  return data;
+}
+
+if(import.meta.main){
+  const regional=JSON.parse(read(process.argv[2]??'dist/regional.json'));
+  const data=await buildCatalogue(regional);
+  writeFileSync(process.argv[3]??'dist/catalogue.json',JSON.stringify(data));
+  console.log(data.models.length+' assets, '+data.contexts.length+' scenes and worlds, '+data.uses.length+' direct uses');
+}

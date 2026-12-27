@@ -33,6 +33,9 @@ await copy('packages/renderer/shot.js','renderer/shot.js');
 await copy('packages/renderer/navigation.js','renderer/navigation.js');
 await copy('packages/renderer/comparison.js','renderer/comparison.js');
 execFileSync(process.execPath,['../../tools/build-regional.mjs','../../dist/regional.json'],{cwd:'packages/world',stdio:'inherit'});
+execFileSync(process.execPath,['tools/catalogue.mjs'],{stdio:'inherit'});
+await copy('packages/catalogue/usage.js','packages/catalogue/usage.js');
+await copy('packages/catalogue/bindings.js','packages/catalogue/bindings.js');
 await copy('packages/renderer/g8-clusters.js','assets/scenes/g8-clusters.js');
 // Workers do not inherit the document import map. Use the identical local
 // Three.js module URL on both sides of the worker boundary.
