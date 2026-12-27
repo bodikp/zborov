@@ -1,7 +1,7 @@
 // The southern porch has its own gable in front of the higher transept.
 // See KE-WM-25282218, KE-WM-73485574 and the close view KE-WM-11119443.
 import {identify} from './ke-elisabeth-parts.js';
-import {turn} from './stonework.js';
+import {turn,wall,elevation} from './stonework.js';
 import {moulding,floralBoss,cuspedArch,drapedFigure,piercedDiamond,fourLightHead,vaultRib,leafBoss} from './gothic.js';
 
 const stone='carvedStone',pale=0xded4bf,base=0xa99883,trim=0xeee4cd,pi=Math.PI;
@@ -234,7 +234,7 @@ export function southPiers(batch,f){
 // The old barrel met the upper label, losing the band of pierced stone.
 const archPoint=(s,t,k=0)=>{
   const a=t*pi/2,u=Math.cos(a);
-  return [s*(2.74+.304*k)*u,5.453+(2.621+.76*k)*(.834*Math.sin(a)+.166*(1-u)**3)];
+  return [s*(2.74+.304*k)*u,5.453+(2.621+.76*k)*(.92*Math.sin(a)+.08*(1-u)**2)];
 };
 
 function porchVault(batch,f){
@@ -252,39 +252,54 @@ function porchVault(batch,f){
       };
       for(let i=0;i<16;i++)for(let j=0;j<6;j++){
         const a=pt(i,j),b=pt(i+1,j),c=pt(i+1,j+1),e=pt(i,j+1);
-        f.quad('skim',0xd1ad78,a,b,c,e);
+        f.quad('skim',0xc0a276,a,b,c,e,[.86-.18*i/16,.85-.18*i/16,.87-.18*i/16,.88-.18*i/16]);
       }
     }
+    // KE-WM-11118786. Two tiercerons from each springing cross the
+    // side arch independently. They meet points on the ridge ribs.
+    // Follow the web above even at the intersection with a diagonal.
+    const branch=(t,along)=>{
+      const u=Math.sin(t*pi/2),v=.682+.318*u;
+      const x=span*side*(along?v:u),d=half*sign*(along?u:v);
+      return [x,height(u)+.157*(1-v)*(1-u)-.024,z+d];
+    };
+    part(batch,'portal.vault.ribs');
+    for(const along of [false,true])vaultRib(f,t=>branch(t,along),.064,25,0xc3b8a2);
     const rib=t=>{
       const r=Math.sin(t*pi/2);
       return [side*r*span,height(r)+.157*(1-r)**2,z+sign*half*r];
     };
-    vaultRib(f,rib,.097,23,0xdbceba);
-    // Free ribs rise away from the pendant. They meet the diagonal
-    // ribs below their highest point, leaving a gap beside the stem.
+    vaultRib(f,rib,.079,27,0xc8bba5);
     const joint=rib(.32);
-    vaultRib(f,t=>[joint[0]*t,7.19+(joint[1]-7.19)*(.901*Math.sqrt(t*(2-t))+.099*t)+.262*Math.sin(t*pi),
-      z+(joint[2]-z)*t],.064,16,trim);
+    vaultRib(f,t=>[joint[0]*t,7.136+(joint[1]-7.136)*(.901*Math.sqrt(t*(2-t))+.099*t)+.152*Math.sin(t*pi),
+      z+(joint[2]-z)*t],.058,18,pale);
+    part(batch,'portal.vault');
   }
+  part(batch,'portal.vault.ribs');
   for(const side of [-1,1]){
-    vaultRib(f,t=>[span*side*t,8.231-.157*t,z],.054,8,pale);
-    vaultRib(f,t=>[0,8.231-.157*t,z+half*side*t],.054,8,pale);
+    // Fan from the suspended spring towards the four ridge junctions.
+    // The ridge behind it is a much thinner strip, set into the web.
     for(const [dx,dz] of [[0,side],[side,0]]){
-      vaultRib(f,t=>[dx*span*.794*t,7.19+.988*Math.sqrt(t*(2-t))-.097*t,
-        z+dz*half*.794*t],.071,18,trim);
+      vaultRib(f,t=>[dx*span*.996*t,8.232-.157*t,z+dz*half*.996*t],.035,10,0xb1a086);
+      vaultRib(f,t=>[dx*span*.682*t,7.136+.958*Math.sqrt(t*(2-t))-.052*t,
+        z+dz*half*.682*t],.068,24,pale);
+      leafBoss(f,[dx*span*.682,8.03,z+dz*half*.682],.091,base);
     }
   }
   part(batch,'portal.vault.pendant');
   const [x,,v]=f.point(0,0,z);
-  turn(batch,x,v,[[7.028,.08],[7.088,.148,base,stone],[7.13,.127,pale,stone],
-    [7.164,.204,trim,stone],[7.24,.185,base,stone],[7.263,.126,trim,stone],
-    [8.018,.127,pale,stone],[8.093,.162,base,stone],[8.193,.286,pale,stone],
+  turn(batch,x,v,[[6.869,.09],[6.918,.139,base,stone],[6.956,.123,pale,stone],
+    [7.002,.194,trim,stone],[7.063,.184,base,stone],[7.089,.118,trim,stone],
+    [8.018,.117,pale,stone],[8.093,.162,base,stone],[8.193,.286,pale,stone],
     [8.249,.29,trim,stone]],12);
-  leafBoss(f,[0,7.099,z],.148,pale);
-  for(let i=0;i<8;i++){
-    const a=i*pi/4;
-    turn(batch,x+.149*Math.cos(a),v+.149*Math.sin(a),
-      [[7.144,.034],[7.251,.048,pale,stone],[7.36,.019,trim,stone]],6);
+  leafBoss(f,[0,6.984,z],.151,pale);
+  for(let i=0;i<10;i++){
+    const a=i*pi/5;
+    turn(batch,x+.147*Math.cos(a),v+.147*Math.sin(a),
+      [[6.942,.021],[7.007,.044,pale,stone],[7.112,.019,trim,stone]],6);
+    const side=elevation(batch,wall(x,v,a));
+    floralBoss(side,stone,trim,0,6.928,.151,.078,6);
+    side.box(stone,pale,0,7.54,.119,.028,.849,.024);
   }
 }
 
@@ -320,10 +335,19 @@ function porchArch(batch,f){
       const [x,y]=bow(1);
       floralBoss(f,stone,trim,x,y,.409,.095,6);
     }
+    part(batch,'portal.arch.crockets');
     for(let j=0;j<10;j++){
-      const [x,y]=archPoint(s,.056+.094*j,1.078);
-      floralBoss(f,stone,pale,x+s*.037,y+.062,.297,.089,5);
+      const [x,y]=archPoint(s,.082+.091*j,1.06);
+      const dx=s*(.147-.009*j),dy=.048+.014*j;
+      const stem=t=>[x+t*dx,y+dy*t];
+      moulding(f,stone,base,stem,.432,.036,4);
+      for(const t of [-1,1]){
+        const leaf=q=>[x+dx*q+t*.061*Math.sin(pi*q),y+dy*q+.113*q*(1-q)-t*s*.046*q];
+        moulding(f,stone,pale,leaf,.47,.026,7);
+      }
+      floralBoss(f,stone,pale,x+dx,y+dy,.437,.077,5);
     }
+    part(batch,'portal.arch.cusps');
     moulding(f,stone,trim,t=>[s*.201*Math.sin(pi*t),8.135+.597*t],.404,.05,13);
     part(batch,'portal.arch');
   }
@@ -406,9 +430,12 @@ function innerDoors(batch,f){
     part(batch,'portal.doors.canopies');
     for(const side of [-1,1]){
       for(const [offset,r] of [[0,.068],[.172,.044],[.267,.056]]){
-        const path=t=>[u+side*(1.054+offset)*(1-t),5.985+(1.234+offset)*Math.sin(t*pi/2)+.286*t**3];
+        const path=t=>[u+side*(.654+offset)*(1-t*t),6.024+(1.143+offset)*Math.sin(t*pi/2)+.338*t**3];
         moulding(f,stone,pale,path,d+.112,r,19);
+        f.box(stone,pale,u+side*(.654+offset),5.691,d+.112,2*r,.665,2*r);
       }
+      // A lower blind head flanks the principal one.
+      if(side===sign)cuspedArch(f,u+side*1.123,5.873,d+.131,.668,.588,.064,3,base);
       const shoulder=[[side*1.056,4.183],[side*.797,4.521],[side*.526,4.646],[side*.341,4.993],[0,4.993]];
       for(let j=0;j<4;j++){
         const pt=i=>[u+shoulder[i][0],shoulder[i][1]];
@@ -429,6 +456,11 @@ function innerDoors(batch,f){
     floralBoss(f,stone,pale,u,6.723,d+.279,.163,6);
     for(const t of [-1,1])pinnacle(batch,f,u+t*.754,5.388,d+.14,1.447);
   }
+  for(const x of [-1.881,0,1.881]){
+    f.box(stone,base,x,6.276,d+.134,.139,2.611,.163);
+    pinnacle(batch,f,x,7.495,d+.179,.429);
+  }
+  cuspedArch(f,0,6.229,d+.303,.462,.366,.055,3,pale);
   part(batch,'portal.doors.trumeau');
   f.box(stone,pale,0,2.426,d+.216,.398,4.852,.48);
   f.box(stone,base,0,1.896,d+.487,.44,.138,.359);

@@ -387,6 +387,23 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
       southPart(sign*1.542,24.51,'gable.pinnacles');
     }
     southPart(.02,25.76,'gable.statue');
+    // Look straight up at the pendant and at each pair of tiercerons.
+    // A rib should project below its web with a clear field beside it.
+    const vault=(u,v)=>new Raycaster(new Vector3(38.6+u*2.74,3,9.265+v*2.635),
+      new Vector3(0,1,0)).intersectObject(church);
+    const vaultKey=cathedralId+'.exterior.transept.south.portal.vault';
+    const [boss]=vault(0,0);
+    assert.equal(partAt(boss),vaultKey+'.pendant');
+    assert(boss.point.y>6.7&&boss.point.y<6.8);
+    for(const side of [-1,1])for(const end of [-1,1]){
+      for(const [u,v] of [[.784,.32],[.32,.784]]){
+        const [rib,web]=vault(side*u,end*v);
+        assert.equal(partAt(rib),vaultKey+'.ribs');
+        assert.equal(partAt(web),vaultKey);
+        assert(web.point.y-rib.point.y>.1&&web.point.y-rib.point.y<.23);
+      }
+      assert.equal(partAt(vault(.44*side,.69*end)[0]),vaultKey);
+    }
     // A second, lower flight faces west. Check the actual door and
     // glazing, as a solid buttress could otherwise satisfy a path check.
     const westStair=cathedralId+'.exterior.tower.sigismund.west.stair';
