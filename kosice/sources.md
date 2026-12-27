@@ -39,6 +39,6 @@
 
 ## Use and attribution
 
-The register reports 2,202 source licence labels and 619 unverified records. The label is an index to the publisher’s terms. Check author, required credit, modifications, share-alike conditions, depicted artworks and separate venue terms before publishing derivatives. A public preview is insufficient permission to copy a photograph into a texture. Use the source page to confirm the version. [Fortepan](https://fortepan.hu/en/about-us/) identifies CC BY-SA 3.0. Freemap supplies the label per item. Commons licences vary across files.
+The register reports 2,202 source licence labels and 619 unverified records. The label is an index to the publisher’s terms. [Rights and permissions](../.agents/skills/research-evidence/SKILL.md#archives-and-testimony) · [Fortepan](https://fortepan.hu/en/about-us/) identifies CC BY-SA 3.0. Freemap supplies the label per item. Commons licences vary across files.
 
-Keep media outside the repository. Link evidence to the model only after confirming the subject and period, grouping repeat angles and recording what each view establishes. Preserve a held-out view from another visit. The Košice inspection tag does not change Zborov survey classifications.
+The Košice inspection tag is independent of Zborov survey classifications.

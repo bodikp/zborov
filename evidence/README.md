@@ -1,6 +1,6 @@
 # Zborov · evidence by period
 
-[Slovakia](../places/sk/README.md) · [Shared procedure](../.agents/skills/plan-reconstruction/SKILL.md) · [Research](../research/README.md) · [Photos](images/README.md) · [Street screening and village fit](survey/README.md) · [Landmarks](../docs/landmarks/README.md) · [Survey comparison](../.agents/skills/research-evidence/references/ground-surveys.md)
+[Slovakia](../places/sk/README.md) · [Shared procedure](../.agents/skills/world-building/SKILL.md) · [Research](../research/README.md) · [Photos](images/README.md) · [Street screening and village fit](survey/README.md) · [Landmarks](../docs/landmarks/README.md) · [Survey comparison](../.agents/skills/research-evidence/references/ground-surveys.md)
 
 Keep the village's established IDs and working files. Use [village history](../research/village/README.md) for names, estate records and event dates. Check terrain provenance and the village transform in [SOURCES](../packages/world/SOURCES.md) before measuring. The modern surface has already been resampled into the village frame.
 

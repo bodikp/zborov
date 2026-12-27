@@ -1,11 +1,13 @@
 ---
-name: build-world
+name: assemble-world
 description: Use for an end-to-end visitor world for a place and era, a walkable route or historical layer, geographic placements, terrain and collision, or integrating Lab work into the main site.
 ---
 
-# Build a world for a place and era
+# Assemble a visitor world for a place and era
 
-Deliver [a world record](../plan-reconstruction/references/deliverables.md) under `worlds/sk/<place>/<era>/` and the working visitor experience it describes. Choose a concrete use such as a return walk from the manor past St Sophia to Kamenec. Keep simple surroundings and a few close studies if they meet the [brief](../plan-reconstruction/SKILL.md#quality-goals). See [current visits](../../../docs/worlds.md). Avoid promising an entire settlement based on one block.
+[World building](../world-building/SKILL.md) · [Shared work and releases](../world-building/SKILL.md#resume-or-share-work) · [Site layout](../world-building/references/site-layout.md#main-visitor-site)
+
+Deliver [a world record](../world-building/references/deliverables.md) under `worlds/sk/<place>/<era>/` and the working visitor experience it describes. Choose a concrete use such as a return walk from the manor past St Sophia to Kamenec. Keep simple surroundings and a few close studies if they meet the [brief](../world-building/SKILL.md#quality-goals). See [current visits](../../../docs/worlds.md). Avoid promising an entire settlement based on one block.
 
 ## Place and time
 

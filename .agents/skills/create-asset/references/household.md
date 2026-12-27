@@ -2,7 +2,7 @@
 
 The [domestic study](../../../../docs/household.md) records what was tested, the evidence and visual limits.
 
-Use the [shared toolchain](../../build-world/references/integration.md) and Blender 4.3 with Cycles. Install dependencies with `npm ci`. Source geometry and receipts use Y up, metres. Render output stays under `exports/`.
+Use the [shared toolchain](../../assemble-world/references/integration.md) and Blender 4.3 with Cycles. Install dependencies with `npm ci`. Source geometry and receipts use Y up, metres. Render output stays under `exports/`.
 
 ```sh
 npm test

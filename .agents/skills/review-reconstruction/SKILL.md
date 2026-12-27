@@ -5,7 +5,9 @@ description: Use to judge accuracy, realism and coverage of any asset, landmark 
 
 # Review a reconstruction
 
-Deliver [review.md](assets/review.md) alongside the [brief and implementation](../plan-reconstruction/references/deliverables.md). Keep the target in the brief and the achieved result in the review. Read the brief first. Restate what counts, what is context, known exclusions, limits, required outputs and any unseen evidence. Resolve a contradictory scope before claiming parity. Keep scope fixed for that comparison.
+[World building](../world-building/SKILL.md) · [Shared work and releases](../world-building/SKILL.md#resume-or-share-work) · [Site layout](../world-building/references/site-layout.md#adding-content-and-reviewing-it)
+
+Deliver [review.md](assets/review.md) alongside the [brief and implementation](../world-building/references/deliverables.md). Keep the target in the brief and the achieved result in the review. Read the brief first. Restate what counts, what is context, known exclusions, limits, required outputs and any unseen evidence. Resolve a contradictory scope before claiming parity. Keep scope fixed for that comparison.
 
 ## Visual judgment
 
@@ -23,7 +25,7 @@ Use the following shared prompt or the applicable specialist prompt with the sam
 - [Template Judge v1](../create-building-template/references/judge-v1.md) adds construction, variation and transfer against examples held out of design.
 - [Life judge v1](../create-life/references/judge-v1.md) separates stills, actual playback, appearance and behaviour. Sampled frames leave normal-speed movement unverified.
 - [Materials](../create-material/SKILL.md), [components](../create-asset/SKILL.md) and [vegetation](../create-vegetation/SKILL.md) need the promised physical scale, a changed condition and a second use for transfer claims. Compare a shared default and an explicit override.
-- For a [scene](../compose-scene/SKILL.md) or [world](../build-world/SKILL.md) use the visit prompt below. A recording can establish visible issues. It cannot establish how controls feel.
+- For a [scene](../compose-scene/SKILL.md) or [world](../assemble-world/SKILL.md) use the visit prompt below. A recording can establish visible issues. It cannot establish how controls feel.
 
 ### Visit judge v1
 
@@ -31,7 +33,7 @@ Use the following shared prompt or the applicable specialist prompt with the sam
 
 ## What the review establishes
 
-Apply [A/R/C levels 1–3](../plan-reconstruction/SKILL.md#quality-goals) independently, with a reason for each. Use `null` for an unreviewed axis. When an observed failure falls below level 1, state the failure explicitly in the findings and explain why no level applies. Keep prior Pass, Partial, Fail and Unverified judgments per comparison as evidence. They have no automatic numeric conversion. An R2 goal can be met even when visible synthetic detail prevents a photographic pass.
+Apply [A/R/C levels 1–3](../world-building/SKILL.md#quality-goals) independently, with a reason for each. Use `null` for an unreviewed axis. When an observed failure falls below level 1, state the failure explicitly in the findings and explain why no level applies. Keep prior Pass, Partial, Fail and Unverified judgments per comparison as evidence. They have no automatic numeric conversion. An R2 goal can be met even when visible synthetic detail prevents a photographic pass.
 
 Report the actual place, distance, view, output, interval, parameter range or route. Keep separate findings for WebGL, Cycles and the visitor experience. An unobserved area cannot inherit a nearby success. Where results vary, name the limits and give separate scoped judgments. Never average scores. For mismatches check camera, crop, physical state, light and playback before blaming geometry. Retain disagreement and missing data. Technical checks can identify defects but cannot grant visual approval.
 

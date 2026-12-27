@@ -1,6 +1,6 @@
 # From a survey to a model decision
 
-[World building](../../plan-reconstruction/SKILL.md) · [Source IDs and downloads](../../../../research/maps/README.md) · [Zborov](../../../../evidence/README.md) · [Košice](../../../../kosice/evidence/README.md)
+[World building](../../world-building/SKILL.md) · [Source IDs and downloads](../../../../research/maps/README.md) · [Zborov](../../../../evidence/README.md) · [Košice](../../../../kosice/evidence/README.md)
 
 Start with a feature and an allowed error. For example, the position of a cathedral buttress needs much finer evidence than the balance of trees and roofs in a neighbourhood. Keep four questions separate. Does the source cover the place? What did it measure? Was the feature there in our period? How well does the model agree?
 

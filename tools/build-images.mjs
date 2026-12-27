@@ -44,5 +44,6 @@ export function buildImages() {
   writeFileSync('dist/survey.json',JSON.stringify({...plan,...gableStudy(),...propertyStudies()})+'\n');
   console.log('G22 screened',plan.screened,plan.counts);
   console.log('Photos:', rows.length, 'records,',rows.filter(r=>r.imageUrl).length,'direct image links');
+  return rows;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) buildImages();

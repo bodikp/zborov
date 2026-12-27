@@ -1,6 +1,6 @@
 # Existing source collections
 
-Use [the new collection format](../SKILL.md#source-collection) for new research. Existing catalogues keep their own IDs, links and consumers. Search them before assigning IDs, including dates and alternate languages. `node research/find.mjs` searches the older paired tables. Neither that script nor the Lab automatically imports new `sources.json` files.
+Use [the new collection format](../SKILL.md#source-collection) for new research. Existing catalogues keep their own IDs, links and consumers. Search them before assigning IDs, including dates and alternate languages. `node research/find.mjs` searches the paired tables and new `sources.json` records by ID, collection key (`--theme`), type or words. English-only entries remain English when searching in Slovak. Search legacy image inventories separately. The Lab uses an [explicit public selection](../../compose-scene/references/towns.md#adding-a-town-to-the-lab).
 
 ## Existing research index
 
@@ -34,6 +34,18 @@ The table shape for existing data is illustrated below.
 The [district inventory](../../../../bardejov/evidence/README.md) keeps a sample separate from Zborov. A village name can be a camera location or a comparison. Keep those uses distinct from direct evidence of an address. The [Košice register](../../../../kosice/evidence/README.md) uses its own canonical KE IDs directly. Native IDs and source locators remain authoritative. An offline link check says nothing about image availability or accuracy.
 
 For [the existing survey](../../../../evidence/survey/README.md), `npm run build:images` and `node --test tests/studies.test.js tests/survey.test.js` check inventories. See [survey plates](../../create-building-template/references/houses.md#reproduce-a-review) for rendering.
+
+### Maintaining the Zborov survey
+
+The [compiler](../../../../tools/discovery/survey.mjs) uses [local](../../../../evidence/survey/local.json) and [road](../../../../evidence/survey/road.json) observations keyed by canonical ID. Space-separated IDs can share a note when the same feature is visible. Reuse ZS, material and tree references. A `group` clusters related views for evaluation and makes no parcel claim. Move inspected context IDs out of [screening](../../../../evidence/survey/screening.json) when detailing them. Unseen additions stay pending. Keep uninspected pages and Street View derivatives outside this modern design sample.
+
+Use `periods` for historical applicability. An empty list leaves it open. A modern reference assigned to the 2026 study still needs evidence of survival. The legacy [requirements](../../../../tools/discovery/requirements.mjs) use visible examples from at least two groups, parameters and a check. Re-establish a preset’s choices against eligible sources. Run `node --test tests/images.test.js tests/discovery.test.js tests/survey.test.js` and `node research/find.mjs --check` for survey changes.
+
+### Maintaining Košice
+
+Use canonical KE IDs directly. Keep archive duplicates as aliases with references and identify actual crops via `cropOf`. Preserve original names, captions, dates and conflicting identifications. Use English tags for discovery. Mark inspection only after looking at the image. Retain individual copies in the ledger, grouped by exposure. Link subjects and periods locally. Register a separate publication where its text matters. Preserve an independent view from another visit.
+
+From the repository root, `node kosice/inventory.mjs` checks the inventory. Add `--html` for a local catalogue in `kosice/kosice.html`. If needed, serve that directory locally with `python3 -m http.server 8006 --bind 127.0.0.1 --directory kosice`. Publisher previews use the network.
 
 ## Example observation
 

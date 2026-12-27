@@ -5,6 +5,8 @@ description: Use for every Zborov repository change on shared main, including do
 
 # Integrate and publish Zborov
 
+[World building](../world-building/SKILL.md) · [Shared work and releases](../world-building/SKILL.md#resume-or-share-work) · [Site layout](../world-building/references/site-layout.md#adding-content-and-reviewing-it)
+
 Unless the user requests a different workflow, finish repository changes on shared `main` and redeploy the existing [public Asset Lab](https://zborov-lab.bodikp.chatgpt.site/). A discussion, read-only review or proposal alone needs no commit. The [visitor site](https://zborov.bodikp.chatgpt.site/) is a separate restricted deployment.
 
 ## Shared releases
@@ -16,6 +18,6 @@ Unless the user requests a different workflow, finish repository changes on shar
 
 ## Separate visitor release
 
-Only on request, use the existing restricted Site in a separate checkout. Read [archive boundaries and regression checks](../build-world/references/integration.md#full-release-inputs). Point `ZBOROV_ARCHIVE` at its authorized source and `REVISION` at the shared GitHub commit. Run `npm run build:zborov` and `node tools/check-immersive.mjs`. Keep `sync:world` out of deployment.
+Only on request, use the existing restricted Site in a separate checkout. Read [archive boundaries and regression checks](../assemble-world/references/integration.md#full-release-inputs). Point `ZBOROV_ARCHIVE` at its authorized source and `REVISION` at the shared GitHub commit. Run `npm run build:zborov` and `node tools/check-immersive.mjs`. Keep `sync:world` out of deployment.
 
 Verify revision and `archive: true` in `exports/site-zborov/revision.json`. Compare the media with the previous visitor release. Preserve the rest of the Site checkout, authorized inputs and restricted audience. Recheck the remote source and current Site version, publish the visitor output to that Site’s `dist/` and confirm the live revision. Never copy visitor archive inputs into the Lab.

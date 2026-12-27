@@ -1,8 +1,8 @@
 # Slovakia · Slovensko
 
-[How we work](../../.agents/skills/plan-reconstruction/SKILL.md) · [Current visits](../../docs/worlds.md) · [Research](../../research/README.md) · [Lab places](https://zborov-lab.bodikp.chatgpt.site/places.html)
+[World building](../../.agents/skills/world-building/SKILL.md) · [Add a town](../../.agents/skills/world-building/SKILL.md#add-a-town) · [Add an era](../../.agents/skills/world-building/SKILL.md#add-an-era) · [Current visits](../../docs/worlds.md) · [Research](../../research/README.md) · [Lab places](https://zborov-lab.bodikp.chatgpt.site/places.html)
 
-The [place and version layout](../../.agents/skills/plan-reconstruction/references/deliverables.md) describes the records for new work. The index below links existing collections and their consumers.
+The [place and version layout](../../.agents/skills/world-building/references/deliverables.md) describes the records for new work. The index below links existing collections and their consumers.
 
 ## Find a place
 

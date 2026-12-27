@@ -5,6 +5,8 @@ description: Use when locating a photograph, panorama or video frame in a model,
 
 # Calibrate a comparison view
 
+[World building](../world-building/SKILL.md) · [Shared work and releases](../world-building/SKILL.md#resume-or-share-work)
+
 The result is a reproducible view of one physical state and an honest account of its uncertainty. Calibrate the [selected comparisons](../research-evidence/SKILL.md#selection-for-a-version). A detail, another era or a scaffolded elevation can still supply useful supporting evidence. A matching screenshot alone cannot establish a camera.
 
 ## Camera record
@@ -14,6 +16,10 @@ Store `cameras.json` for the version or reference the existing [place register](
 - `unplaced` has a null pose. `estimated` stores an approximate position and lens without fitted controls. `fitted` has measured correspondences. An empty reserved set means there is no independent point check.
 - With the Zborov convention, `pose` is `[x,height,z,yaw,pitch,verticalFov,shift,roll]` in local metres and degrees, with vertical shift as a fraction of height. Zero yaw looks down negative Z, positive yaw toward positive X, positive pitch up. Define any other frame explicitly. Preserve the original solver’s conventions.
 - Points and reserved checks pair `[x,y,z,photoX,photoY]` in the declared local frame and pixels from the top left at the registered width. Store counts, mean Euclidean pixel error as a percentage of full width for each set separately, and any withheld coordinates absent from the runtime register in the review.
+
+## Interior checks
+
+Keep outer width and internal clear span separate. A measured plan and section, or spans along and across the room with a height control, help fix scale. Otherwise state relative dimensions. Check the shell with permanent points at several depths, including aisle axis, pier centres, springing and termination. Fit the reverse view independently with the shell held fixed. Reserve corners or arch peaks for checking. Report discrepancies in pixels and as a fraction of image width. Revisit lens assumptions before changing the building. Movable furniture is a poor structural control.
 
 ## Evidence of a usable fit
 

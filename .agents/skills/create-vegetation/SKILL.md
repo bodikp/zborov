@@ -5,7 +5,9 @@ description: Use for vegetation assets, species and cultivars, tree or grass gen
 
 # Create vegetation
 
-Deliver a reusable [specimen or habitat recipe](../plan-reconstruction/references/deliverables.md) under `assets/vegetation/`, retaining existing [tree](../../../assets/vegetation/catalog.js) and [ground](../../../assets/ground/catalog.js) implementations where applicable. Put the observed position, date, season, exclusions and local species choice in the placement. Keep the ecosystem, individual tree and rendering method independently editable.
+[World building](../world-building/SKILL.md) · [Shared work and releases](../world-building/SKILL.md#resume-or-share-work)
+
+Deliver a reusable [specimen or habitat recipe](../world-building/references/deliverables.md) under `assets/vegetation/`, retaining existing [tree](../../../assets/vegetation/catalog.js) and [ground](../../../assets/ground/catalog.js) implementations where applicable. Put the observed position, date, season, exclusions and local species choice in the placement. Keep the ecosystem, individual tree and rendering method independently editable.
 
 ## Evidence and controls
 

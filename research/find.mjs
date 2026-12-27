@@ -1,4 +1,5 @@
 // One result per source, in the requested language. All checks are offline.
+import { collectionRecord, readCollections } from './collections.mjs'
 import { readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -25,10 +26,10 @@ function fail(message) {
   process.exit(1)
 }
 
-function readRegister(lang, path, records) {
+function readRegister(base, lang, path, records) {
   const file = (lang === 'sk' ? 'research/sk/' : 'research/') + path
   const theme = path.split('/')[0]
-  const lines = readFileSync(join(root, lang === 'sk' ? 'sk' : '', path), 'utf8').split(/\r?\n/)
+  const lines = readFileSync(join(base, lang === 'sk' ? 'sk' : '', path), 'utf8').split(/\r?\n/)
   let section = ''
   for (const [index, line] of lines.entries()) {
     const where = file + ':' + (index + 1)
@@ -55,27 +56,29 @@ function readRegister(lang, path, records) {
   }
 }
 
-function pages(base) {
+function pages(base, english) {
   const files = new Set()
   for (const entry of readdirSync(base, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
     // Rendering stores model comparisons and bake data, outside the bilingual source registers.
-    if (!entry.isDirectory() || (base === root && ['sk', 'rendering'].includes(entry.name))) continue
+    if (!entry.isDirectory() || (english && ['sk', 'rendering'].includes(entry.name))) continue
     for (const name of readdirSync(join(base, entry.name)).sort()) {
       const path = entry.name + '/' + name
-      if (!name.endsWith('.md')) fail('Expected Markdown only in ' + path)
-      files.add(path)
+      if (name.endsWith('.md')) files.add(path)
     }
   }
   return files
 }
 
-export function readPairs() {
+export function readPairs(base = root) {
   const en = new Map(), sk = new Map()
-  const english = pages(root), slovak = pages(join(root, 'sk'))
+  const english = pages(base, true), slovak = pages(join(base, 'sk'))
   for (const path of new Set([...english, ...slovak])) {
+    // A new English note can use arbitrary prose and tables. Legacy registers
+    // explicitly link their translation and still require matching records.
+    if (!slovak.has(path) && !readFileSync(join(base, path), 'utf8').includes('](../sk/' + path + ')')) continue
     if (!english.has(path) || !slovak.has(path)) fail('Missing translation of ' + path)
-    readRegister('en', path, en)
-    readRegister('sk', path, sk)
+    readRegister(base, 'en', path, en)
+    readRegister(base, 'sk', path, sk)
   }
   if (!en.size) fail('No research records found.')
   for (const [key, a] of en) {
@@ -87,6 +90,12 @@ export function readPairs() {
   }
   for (const [key, b] of sk) if (!en.has(key)) fail(b.file + ' Missing English record for ' + b.id)
   return Array.from(en, ([key, record]) => ({ en: record, sk: sk.get(key) }))
+}
+
+export function readSources(base = root) {
+  const pairs = readPairs(base)
+  const collections = readCollections(dirname(base), pairs.map(({en}) => en.id))
+  return pairs.concat(Array.from(collections.values(), source => ({en: collectionRecord(source)})))
 }
 
 if (cli) {
@@ -109,30 +118,31 @@ if (cli) {
     else words.push(fold(arg))
   }
 
-  const pairs = readPairs()
+  const pairs = readSources()
   if (flags.has('--check')) {
     if (flags.has('--json') || words.length || Object.keys(filters).length) fail(usage)
     const urls = new Set(pairs.flatMap(({ en }) => en.links.map(l => l.url)))
     const count = new Set(pairs.map(({ en }) => en.theme)).size
+    const paired = pairs.filter(p => p.sk).length
     console.log(lang === 'sk'
-      ? 'Záznamy v oboch jazykoch: ' + pairs.length + ', rôzne adresy URL: ' + urls.size + ', témy: ' + count + '. Kontrola prešla.'
-      : pairs.length + ' records in both languages, ' + urls.size + ' distinct URLs, ' + count + ' themes. Offline checks passed.')
+      ? 'Záznamy: ' + pairs.length + ', v oboch jazykoch: ' + paired + ', rôzne adresy URL: ' + urls.size + ', témy: ' + count + '. Kontrola prešla.'
+      : pairs.length + ' records, ' + paired + ' in both languages, ' + urls.size + ' distinct URLs, ' + count + ' themes. Offline checks passed.')
   } else {
     const matches = pairs.filter(({ en, sk }) => {
       const names = [en.theme, themes[en.theme] ?? en.theme].map(fold)
-      const kinds = [en.type, types[en.type]].map(fold)
+      const kinds = [en.type, types[en.type] ?? en.type].map(fold)
       if (filters.theme && !names.includes(filters.theme)) return false
       if (filters.type && !kinds.includes(filters.type)) return false
       if (!words.length) return true
-      const fields = [en, sk].flatMap(r => [r.section, r.date, ...r.links.map(l => l.label), r.notes])
+      const fields = [en, sk].filter(Boolean).flatMap(r => [r.section, r.date, ...r.links.map(l => l.label), r.notes])
       const text = fold([en.id, ...names, ...kinds, ...fields, ...en.links.map(l => new URL(l.url).hostname)].join(' '))
       return words.every(w => text.includes(w) || (w.includes('://') && en.links.some(l => fold(l.url).includes(w))))
-    }).map(pair => pair[lang])
+    }).map(pair => pair[lang] ?? pair.en)
     if (flags.has('--json')) console.log(JSON.stringify(matches, null, 2))
     else {
       for (const r of matches) {
         const theme = lang === 'sk' ? themes[r.theme] ?? r.theme : r.theme
-        const type = lang === 'sk' ? types[r.type] : r.type
+        const type = lang === 'sk' ? types[r.type] ?? r.type : r.type
         console.log([r.id, theme, r.section, type, r.date].join(' · '))
         for (const l of r.links) console.log('  ' + l.label + '  ' + l.url)
         console.log('  ' + r.notes + '\n')

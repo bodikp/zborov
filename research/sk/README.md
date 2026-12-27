@@ -45,12 +45,12 @@ node research/find.mjs --lang sk --check
 node research/find.mjs --lang sk --json
 ```
 
-Vyhľadáva sa naraz v slovenčine aj angličtine. Každé ID sa vo výsledkoch zobrazí iba raz. Prepínač `--lang sk` zobrazí výsledky po slovensky. Predvolené nastavenie `--lang en` ich zobrazí po anglicky. Vyhľadávač nerozlišuje veľké a malé písmená ani diakritiku. Záznam musí obsahovať všetky hľadané výrazy. Slovné spojenie dajte do úvodzoviek. Skúste aj celú adresu URL alebo historické názvy Zboró, Makovicza a Bártfa.
+Vyhľadávanie zahŕňa dvojjazyčné tabuľky aj zbierky v súboroch `sources.json`. Záznamy bez slovenského prekladu sa zobrazia v pôvodnom znení. Samostatné výskumné poznámky nie sú súčasťou registra. Každé ID sa vo výsledkoch zobrazí iba raz. Prepínač `--lang sk` zobrazí výsledky po slovensky. Predvolené nastavenie `--lang en` ich zobrazí po anglicky. Vyhľadávač nerozlišuje veľké a malé písmená ani diakritiku. Záznam musí obsahovať všetky hľadané výrazy. Slovné spojenie dajte do úvodzoviek. Skúste aj celú adresu URL alebo historické názvy Zboró, Makovicza a Bártfa.
 
 Tému (`--theme`) možno zadať ako názov adresára alebo po slovensky. Témy sú `archívy`, `hrad`, `interiéry`, `pamiatky`, `mapy`, `metódy`, `ulice` a `obec`. Typ (`--type`) vyjadruje hlavné využitie prameňa. Pôdorys v súbore PDF má napríklad typ `plán`.
 
 Voľbu `--json` môžete pridať ku každému vyhľadávaniu. Bez filtrov vypíše celý register. Každý záznam obsahuje `id`, `theme`, `section`, `type`, `date`, `links` (názov a adresa), `notes` a `file`. Kódy tém a typov zostávajú v oboch jazykoch rovnaké. Pri prepájaní s modelom alebo iným registrom používajte ID. Viaceré fotografie na tej istej strane PDF alebo v galérii môžu mať rovnaký odkaz.
 
-Voľba `--check` skontroluje dvojice stránok, jedinečnosť ID, formát riadkov a odkazov aj zhodu ID, typov a adries medzi jazykmi. Dostupnosť stránok vydavateľov nekontroluje. Ak odkaz nefunguje, hľadajte podľa stránky vydavateľa, archívnej značky alebo čísla tlačenej strany.
+Voľba `--check` skontroluje jedinečnosť ID, formát záznamov a odkazov aj zhodu ID, typov a adries v dvojjazyčných tabuľkách. Dostupnosť stránok vydavateľov nekontroluje. Ak odkaz nefunguje, hľadajte podľa stránky vydavateľa, archívnej značky alebo čísla tlačenej strany.
 
 [Zbierky a formáty prameňov (po anglicky)](../../.agents/skills/research-evidence/references/collections.md)

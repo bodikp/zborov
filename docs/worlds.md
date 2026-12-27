@@ -1,8 +1,8 @@
 # Current visits and open work
 
-[World building](../.agents/skills/plan-reconstruction/SKILL.md) · [Slovakia](../places/sk/README.md) · [Lab](https://zborov-lab.bodikp.chatgpt.site/places.html)
+[World building](../.agents/skills/world-building/SKILL.md) · [Slovakia](../places/sk/README.md) · [Lab](https://zborov-lab.bodikp.chatgpt.site/places.html)
 
-**Start with the [manor → St Sophia → footbridge walk](../evidence/README.md#manor-to-footbridge).** It joins three recognisable stops in two periods. We know the collision model can make the trip. We still need someone to follow it continuously and judge whether the turns and destinations make sense in both directions.
+**First example · [manor → St Sophia → footbridge walk](../evidence/README.md#manor-to-footbridge).** It joins three recognisable stops in two periods. We know the collision model can make the trip. We still need someone to follow it continuously and judge whether the turns and destinations make sense in both directions.
 
 ## First visit in two periods
 
@@ -12,7 +12,7 @@ Open the [modern manor](https://zborov-lab.bodikp.chatgpt.site/production.html#m
 
 ## Other starting points
 
-These are selected entry points. The linked study holds the actual decision and history. The goal describes the next use to judge. Update this page when the visit changes, and leave individual rounds with their subject.
+These are selected entry points. The linked study holds the actual decision and history. The goal describes the next use to judge. Individual rounds remain with their subjects.
 
 | Visit and goal | What the existing work establishes | Next useful decision |
 | --- | --- | --- |
@@ -23,4 +23,4 @@ These are selected entry points. The linked study holds the actual decision and 
 | [Furnished yard](https://zborov-lab.bodikp.chatgpt.site/production.html#homestead) and [plots](https://zborov-lab.bodikp.chatgpt.site/production.html#property) · Overview | Removable compositions, with flight for the plot study. The [gable transfer review](templates/gable-house/review.md#g31--what-transferred) found only partial support for visible components. | Try one gate-to-step connection before adding interiors. Protect the inferred neighbouring shells. Find a fresh street and photographer for transfer. |
 | [Farmer](https://zborov-lab.bodikp.chatgpt.site/life.html#1950/farmer/side/16/solo), [hen](https://zborov-lab.bodikp.chatgpt.site/life.html#1950/hen/body/23/solo) and [guest](https://zborov-lab.bodikp.chatgpt.site/life.html#2026/guest/hands/278/solo) · Close studies | [Timed review](life-pilots.md#rounds-1115-from-0b7dffa) caught the farmer’s fast shoulder rebound. Still and movement realism remain below target for all three. These are illustrative Lab performances. | Watch the loaded draw around 0.81–1.04 s, then the side view and loop. Keep the work separate from any claim about a particular 1955 resident. |
 
-[Review a visit](../.agents/skills/review-reconstruction/SKILL.md#visit-judge-v1) · [Engine checks](../.agents/skills/build-world/references/integration.md#visit-checks)
+[Review a visit](../.agents/skills/review-reconstruction/SKILL.md#visit-judge-v1) · [Engine checks](../.agents/skills/assemble-world/references/integration.md#visit-checks)

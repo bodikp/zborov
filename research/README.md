@@ -47,12 +47,12 @@ node research/find.mjs --check
 node research/find.mjs --json
 ```
 
-Search covers both languages together and returns each ID once. Use `--lang sk` for Slovak results or `--lang en` for English (the default). Both the theme and type filters accept English codes or [Slovak names](sk/README.md#vyhľadávanie-a-export).
+Search covers paired source tables and indexed `sources.json` collections. Each ID occurs once. Free-form English notes can link these IDs and stay outside the index. A new collection uses its directory name as the theme. Sources without a Slovak version retain their original text in either language. Use `--lang sk` for Slovak results or `--lang en` for English (the default). Both the theme and type filters accept English codes or [Slovak names](sk/README.md#vyhľadávanie-a-export).
 
 Search ignores case and accents. All terms must match. Use quotes for a phrase. The theme is the directory name and the type is the primary use of the source. For instance a floor plan in a PDF is a `plan`. Search for the full URL to find a known link. Try historical spellings such as Zboró, Makovicza and Bártfa.
 
 `--json` can accompany any search. With no filters it writes the complete index to standard output. Each object contains `id`, `theme`, `section`, `type`, `date`, `links` (label and URL), `notes` and `file`. Theme and type codes are stable in both languages. Labels, section names, notes, date descriptions and file paths follow the selected language. Preserve the ID when joining against a model or an external index. Multiple photographs on the same PDF page or gallery can legitimately share a URL.
 
-`--check` validates row structure, unique IDs and link syntax. It also checks that every topic page has a counterpart and that both languages list the same IDs, source types and URLs per record in the same link order. It does not contact publishers. Some older links may expire, require a browser or redirect. Where a link fails, use the source page, archive reference or printed page to locate the item.
+`--check` validates row structure, unique IDs and link syntax. In paired tables it also compares IDs, source types and the ordered URLs in both languages. It does not contact publishers. Some older links may expire, require a browser or redirect. Where a link fails, use the source page, archive reference or printed page to locate the item.
 
 [Source formats and current collections](../.agents/skills/research-evidence/references/collections.md)

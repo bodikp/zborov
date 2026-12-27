@@ -5,7 +5,9 @@ description: Use for physical surface research, textures, UVs, PBR maps, materia
 
 # Create or improve a material
 
-A material describes a process and its response to light. A particular repair, colour or stain belongs to the dated surface that carries it. Deliver [the asset files](../plan-reconstruction/references/deliverables.md) for a new recipe, or update the owning recipe and its consumers for a refinement. Record its reference IDs, real dimensions, controls, bindings and fallback.
+[World building](../world-building/SKILL.md) · [Shared work and releases](../world-building/SKILL.md#resume-or-share-work)
+
+A material describes a process and its response to light. A particular repair, colour or stain belongs to the dated surface that carries it. Deliver [the asset files](../world-building/references/deliverables.md) for a new recipe, or update the owning recipe and its consumers for a refinement. Record its reference IDs, real dimensions, controls, bindings and fallback.
 
 ## Choose the right change
 

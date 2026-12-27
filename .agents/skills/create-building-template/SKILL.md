@@ -5,13 +5,21 @@ description: Use when surveying ordinary buildings, designing parameterized hous
 
 # Create a building template
 
-A family generates credible related buildings across a specified area and era. Deliver the [asset files](../plan-reconstruction/references/deliverables.md) under `assets/buildings/`, a range of parameters supported by evidence and a [Lab study](../compose-scene/SKILL.md) showing how the family fits a plot or street. The actual address, measured shell and period choices belong to the placement.
+[World building](../world-building/SKILL.md) · [Shared work and releases](../world-building/SKILL.md#resume-or-share-work)
+
+A family generates credible related buildings across a specified area and era. Deliver the [asset files](../world-building/references/deliverables.md) under `assets/buildings/`, a range of parameters supported by evidence and a [Lab study](../compose-scene/SKILL.md) showing how the family fits a plot or street. The actual address, measured shell and period choices belong to the placement.
 
 ## Evidence for a family
 
 Identify geography and period. Explain selection, gaps, repeated photographers and what remains independent. Group the same property, visit or development together. Counts of photographs, visits, buildings and villages answer different questions. The [Bardejov sample](../../../bardejov/evidence/README.md) and [survey studies](../../../evidence/survey/README.md) distinguish observed form, construction detail and setting. Keep the district sample free of Google Street View imagery and derivatives.
 
 Assign [supporting and reserved evidence](../research-evidence/SKILL.md#selection-for-a-version). A regional precedent rarely establishes a particular address. Use pixel matches only for the same identified building and state with [calibrated views](../calibrate-camera/SKILL.md). Keep roof topology, footprint, orientation, circulation and opening pattern distinct from repairs and surface colour.
+
+### Extending a sample
+
+Stratify a district by contrasting construction types, streets, slopes and renovations. Check sampling against census aggregates and contemporary boundaries. A census of survivors cannot establish historical stock, an individual address or combinations of traits that were never cross-tabulated. Rendered walls can hide different structural materials. Reserve whole streets or villages, ideally from different photographers.
+
+Preserve surveyed footprints, roofs and known exceptions. For unresolved features try compatible combinations of form, openings, roof, boundary and planting conditional on footprint, height, use, setback and period. Pool sparse groups. Keep a stable building and period seed, the distribution version and each inferred value. Replace estimates with observations as they arrive. Check joined paths in both directions and compare predictions against reserved streets before adopting a wider default.
 
 ## Design choices
 

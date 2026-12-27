@@ -9,6 +9,7 @@ Paths start at the repository root. These are authoring records. Runtime entry p
 | Source collection | `evidence/{collections,maps,surveys}/<collection>/` with `sources.json`, `README.md` and any redistributable `files/`. [Source format](../../research-evidence/SKILL.md) |
 | Thematic research | `research/<theme>/` for findings and citations. Existing paired tables have a [specific reader](../../research-evidence/references/collections.md). |
 | Geography | `places/sk/{regions,districts,localities,areas}/<key>/README.md` for identity, names, aliases, extent, participating places, dates, evidence and open questions. Use `places/sk/` for the country. |
+| Optional Lab listing | `places/sk/localities/<key>/lab.json` selects public photo IDs and existing study links. [Listing format](../../compose-scene/references/towns.md#adding-a-town-to-the-lab) |
 | Reusable asset | `assets/<kind>/<id>/versions/<state>/`. Kinds are `materials`, `components`, `buildings`, `objects`, `infrastructure`, `vegetation`, `people`, `animals` and `activities`. |
 | Unique landmark | `places/sk/localities/<key>/landmarks/<id>/versions/<state>/`. An area can own a crossing shared by two towns. Link it from both. |
 | Lab scene | `scenes/studies/<id>/<state>/` or `scenes/locations/<place>/<id>/<state>/` |
@@ -34,8 +35,14 @@ For assets and landmarks the subject directory above `versions/` owns shared `sr
 
 See [a gate, scene and world example](examples.md). Keep JSON small. A field can reference its canonical definition in an existing module or register when that definition already lives there. Specify how to resolve the reference. Use an empty array or object for a genuinely empty set.
 
+## Publication boundaries
+
+The repository is public. Authoring records must be safe to commit even if excluded from the Lab. Keep private or restricted sources, raw survey data, consent records, credentials and unlicensed media outside Git and both builds. Store ordinary trial renders, working Blender files and caches in ignored `exports/` or authorized external storage, separated by subject, state and revision. Keep a durable locator or reproduction recipe with the verdict.
+
+The [Lab file list](../../../../tools/lab-files.mjs) copies browser files at the app root, credited public photos and selected flat runtime folders. Nested `src/`, `versions/`, `files/`, internal notes and trial folders are outside this copy. Provide an explicit export for reviewed runtime resources. Review audience and rights before adding any public field, link, import or copied file. The [visitor builder](../../../../tools/build-zborov.py) bundles imports separately. Author changes in source. The Lab output is `dist/` and the visitor output is `exports/site-zborov/`.
+
 ## Existing work
 
-The [place index](../../../../places/sk/README.md) maps current owners. The existing [landmark records](../../../../docs/landmarks/README.md), [house studies](../../../../docs/templates/gable-house/evidence.md), [Life reviews](../../../../docs/life-pilots.md), [Lab recipes](../../../../assets/scenes) and [world data](../../../../packages/world) have live consumers. For an existing record keep a single authority. Retain runtime keys and deep links. When adopting these files for a subject, link existing implementations and switch affected readers together. Keep current evidence and review history reachable. Existing tools do not auto-discover these new directories.
+The [place index](../../../../places/sk/README.md) maps current owners. The existing [landmark records](../../../../docs/landmarks/README.md), [house studies](../../../../docs/templates/gable-house/evidence.md), [Life reviews](../../../../docs/life-pilots.md), [Lab recipes](../../../../assets/scenes) and [world data](../../../../packages/world) have live consumers. For an existing record keep a single authority. Retain runtime keys and deep links. When adopting these files for a subject, link existing implementations and switch affected readers together. Keep current evidence and review history reachable. The research index discovers source collections and the Lab discovers explicit locality listings. Model, scene and world records still need integration with their consumers.
 
 For example, `sk.zborov.st-margaret` can have a `modern` study with evidence from 2000 onward, an existing model key of `2026` and an earlier `1955` state. The 2026 visit can select the modern study without asserting that every chosen feature coexisted on one day.

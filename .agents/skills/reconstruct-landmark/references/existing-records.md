@@ -1,6 +1,6 @@
 # Existing landmark tables
 
-These details apply to the [existing inventories](../../../../docs/landmarks/README.md) parsed by [the offline reader](../../../../tools/landmark-evidence.mjs). New version files use [the common record](../../plan-reconstruction/references/deliverables.md) and [selected evidence](../../research-evidence/SKILL.md#selection-for-a-version). No new subject needs a duplicate historical table.
+These details apply to the [existing inventories](../../../../docs/landmarks/README.md) parsed by [the offline reader](../../../../tools/landmark-evidence.mjs). New version files use [the common record](../../world-building/references/deliverables.md) and [selected evidence](../../research-evidence/SKILL.md#selection-for-a-version). No new subject needs a duplicate historical table.
 
 The reader resolves the original research register and Košice image IDs. For a change within a legacy table, preserve the stable site key and revision history. Use `npm run check:evidence` for a read-only check. Inspect any generated diff before committing.
 

@@ -1,0 +1,44 @@
+# Lab and visitor site layout
+
+Keep the Lab useful for inspecting and comparing work. Give visitors a direct route into a particular place and era. A town, era, asset family or research round is content within those two sites. Give it a stable link and a way back to its parent.
+
+## Asset Lab
+
+Keep the [workspace header](../../../../apps/asset-lab/index.html) and [study navigation](../../../../apps/asset-lab/study-nav.js) consistent, including order, selected section, labels and the separate visitor link. Use the existing fonts, spacing, components and mobile drawers. A new study belongs under one primary section. Link to it from related views.
+
+| Section | Home for | Keep it manageable |
+| --- | --- | --- |
+| Assets | Shared materials, parts, templates, plants, people, animals and identifiable landmarks | Search and filter by family, subject and scope. One subject entry with state or parameter choices. Show its real consumer through the study bar. |
+| Scenes | Assembled interiors, plots, blocks, routes and controlled tests | Distinguish a real location from a synthetic study. Group variants and eras under the same study. Show the composition first. |
+| Places | Geographic entry to local collections and studies | One listing per place with both names, extent or area where relevant and available actions. Distinguish a district survey from a town. Use search and regional grouping as the directory grows. |
+| Map | Spatially registered features and routes | Identify the active place and era. Show only supported placements. Keep unplaced sources in Photos. The current map covers Zborov. |
+| Photos | Public source records, filters, sets and links to comparisons | Select one inventory at a time. Preserve the photo ID, filters and return link. Mark the distinction between a source, an estimated view and a fitted comparison. |
+| Benchmarks | Repeatable measurements and technical comparisons | Keep performance controls and diagnostics secondary to the model. Preserve old runs in the study record. |
+
+**Within a study**, keep the object or scene central. The library and search belong on the left, with settings and details on the right where the viewer supports them. Collapse side panels on narrow screens. Reuse the [study bar](../../../../apps/asset-lab/study-menu.js) for **3D**, **Photo Lab**, **Rendering**, **Evidence** and **Related tests**. Offer only actions backed by data. A new tool that needs its own canvas opens under the same workspace with the subject, place and era intact. Keep controls near what they affect.
+
+Preserve free camera and lens across compatible render modes. A fitted photo temporarily owns the comparison camera. Returning restores the free view. Label unmatched or partial regions and keep an unobstructed comparison available. One current result and its evidence should be easy to find. Keep intermediate attempts, agent prompts, scores, rejected options and work queues with the authoring records. Publish only reviewed, authorized references and purpose-made summaries.
+
+## Main visitor site
+
+Use the [visitor shell](../../../../apps/zborov/ui.html) and [language resources](../../../../apps/zborov/language). The principal view is the visit at the chosen place, era and stop. Keep loading and recovery clear. Preserve existing single-town entry links. When a second town is available, put the place chooser in the existing navigation and allow a direct link to bypass it.
+
+| Region | Contents |
+| --- | --- |
+| Header | Place identity and supported eras, with the main menu and language access. Scope the era choices to this place. Use a chooser if they outgrow the header. |
+| World view | The scene, movement and a small set of relevant actions. Keep the walking path, subject and horizon visible. Reveal nearby actions only where usable. |
+| Navigation and caption | Reset, viewpoints or map, route position, named stop, previous and next, and supported movement modes. A new landmark is a stop or discovery within a route. |
+| Context panel | Optional story, evidence, credits, limitations, layers and help. A supported photo match, atlas or gallery returns to the same visit. Keep authoring controls, experimental studies and performance tools in the Lab. |
+
+An era switch should retain a meaningful position and direction when supported. If the location became inaccessible or ceased to exist, explain the change and offer a valid nearby stop. Keep historical absence, estimated reconstruction and unavailable coverage distinct. Never send a visitor silently into another place or period.
+
+## Adding content and reviewing it
+
+| Change | Lab | Main site |
+| --- | --- | --- |
+| First photos for a town | [Selected listing](../../compose-scene/references/towns.md#adding-a-town-to-the-lab) under Places and Photos | No visitor entry until there is a working visit |
+| New era or changed landmark | Existing subject or study, scoped state and comparison views | Era choice or stop in a reviewed world |
+| Another street | Extend the local scene and linked map coverage | Extend a connected route, with a return path |
+| Shared improvement | Existing library entry and a second consumer | Only worlds that adopt the reviewed version |
+
+Review the affected journey in each site at desktop and phone widths, in Slovak and English for new public copy. Can a first-time user tell where and when they are, open the intended item, follow a supported action and return without losing context? Check an old deep link, a new direct link, Back and reload, keyboard focus and touch access. Inspect a sparse case with no photos or no world and a long place name. Report the first failure, tested device and actual scope in the [review](../../review-reconstruction/SKILL.md). Keep the [public Lab and restricted visitor releases](../../publish-world/SKILL.md) separate.

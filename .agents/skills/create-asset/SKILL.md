@@ -5,7 +5,9 @@ description: Use when creating or revising reusable objects, domestic furnishing
 
 # Create a reusable asset
 
-Deliver an editable object whose behaviour survives placement in a different scene. Use the [asset files and location](../plan-reconstruction/references/deliverables.md) for each physical state. Put the controls, units, valid combinations, dependencies and defaults in `asset.json`. Keep the [assigned sources](../research-evidence/SKILL.md) and known limits in the same version. An individual gate or surveyed bridge uses a reusable construction plus a local placement. A unique historic crossing can have its own [landmark](../reconstruct-landmark/SKILL.md) brief.
+[World building](../world-building/SKILL.md) · [Shared work and releases](../world-building/SKILL.md#resume-or-share-work)
+
+Deliver an editable object whose behaviour survives placement in a different scene. Use the [asset files and location](../world-building/references/deliverables.md) for each physical state. Put the controls, units, valid combinations, dependencies and defaults in `asset.json`. Keep the [assigned sources](../research-evidence/SKILL.md) and known limits in the same version. An individual gate or surveyed bridge uses a reusable construction plus a local placement. A unique historic crossing can have its own [landmark](../reconstruct-landmark/SKILL.md) brief.
 
 ## Engineering expectations
 
@@ -20,4 +22,4 @@ At overview distance check scale and silhouette. At street scale inspect the app
 
 Exercise a default, an override, a relevant boundary case and an additional consumer for shared changes. A fitted span must connect both banks. A reusable furnishing should remain credible across supported sizes and from its less flattering side. Compare any applicable [matched views](../calibrate-camera/SKILL.md). Describe visual and technical failures separately. Record the seed, tested range, consumers, costs and adoption limits in [review.md](../review-reconstruction/SKILL.md).
 
-The [household rendering reference](references/household.md) covers presets, construction checks, GLB, Cycles and baked light. Use the [specialist skill index](../plan-reconstruction/SKILL.md#where-a-change-belongs) for templates, life and vegetation. [Release repository changes](../publish-world/SKILL.md).
+The [household rendering reference](references/household.md) covers presets, construction checks, GLB, Cycles and baked light. Use the [specialist skill index](../world-building/SKILL.md#where-a-change-belongs) for templates, life and vegetation. [Release repository changes](../publish-world/SKILL.md).

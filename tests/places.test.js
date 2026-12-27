@@ -1,10 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {existsSync, readFileSync} from 'node:fs';
-import {readPairs} from '../research/find.mjs';
+import {existsSync, readFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {dirname, join} from 'node:path';
 import {districtPhotos} from '../bardejov/inventory.mjs';
 import {readImages,validateImages} from '../tools/build-images.mjs';
+import {buildPlaces,placeInventories,placePages} from '../tools/build-places.mjs';
 import {kosicePhotos} from '../kosice/inventory.mjs';
+import {readPairs, readSources} from '../research/find.mjs';
+import {copyLabFiles} from '../tools/lab-files.mjs';
 
 const root = new URL('../',import.meta.url);
 const read = file => readFileSync(new URL(file,root),'utf8');
@@ -13,10 +17,11 @@ test('Košice studies link only screened records and leave model periods open',(
   const {rows,sets}=kosicePhotos();
   const ids=new Map(rows.map(r=>[r.id,r]));
   assert(rows.every(r=>r.id.startsWith('KE-') && !r.review.periods.length && !r.photoLab));
-  const places=read('apps/asset-lab/places.html');
+  const inventories=placeInventories(readImages());
+  const places=placePages(inventories)['places.html'];
   const routes=[...places.matchAll(/href="photos\.html\?([^"]+)"/g)]
     .map(([,query])=>new URLSearchParams(query.replaceAll('&amp;','&')));
-  assert(routes.every(r=>['kosice','bardejov'].includes(r.get('town'))));
+  assert(routes.every(r=>inventories.some(p=>p.file && p.key===r.get('town'))));
   assert(routes.some(r=>r.get('town')==='bardejov'));
   const selected=sets.find(s=>s.name===routes.find(r=>r.get('town')==='kosice' && r.has('set'))?.get('set'));
   assert(selected?.ids.includes('KE-WM-43591043'));
@@ -82,4 +87,95 @@ test('district search totals stay separate from 2021 census stock and home count
     for(const key of ['freemap_500m','commons_jpg','new_drive_frames'])
       assert.equal(r[key]==='',excluded,r.municipality);
   }
+});
+
+function fixture(t) {
+  const base = mkdtempSync(join(tmpdir(),'zborov-place-'));
+  t.after(() => rmSync(base, {recursive:true, force:true}));
+  const put = (path, data) => {
+    const file = join(base,path);
+    mkdirSync(dirname(file), {recursive:true});
+    writeFileSync(file, typeof data === 'string' ? data : JSON.stringify(data));
+  };
+  return {base,put};
+}
+
+test('untranslated research, offline archives and local images coexist with checked bilingual tables', t => {
+  const {base,put} = fixture(t);
+  const table = '## Registers\n| P-1 | map | 1901 | [Map](https://example.org/) | edition 1 |';
+  put('research/maps/old.md', '[Slovenčina](../sk/maps/old.md)\n' + table);
+  put('research/sk/maps/old.md', table.replace('| map |','| mapa |'));
+  put('research/maps/notes.md', 'A new English study\n| Source | Finding |');
+  const original = {id:'AB-1',type:'text',date:null,source:'Archive B, box 7',places:['test'],subjects:['gate'],credit:'B',license:'Unknown'};
+  put('evidence/collections/test/sources.json', {sources:[original]});
+  put('evidence/surveys/test/sources.json', {sources:[{...original,id:'L-1',type:'lidar'}]});
+  put('evidence/maps/test/sources.json', {sources:[{...original,id:'M-1',type:'map'}]});
+  const search = () => readSources(join(base,'research'));
+  const records = search();
+  assert.deepEqual(records.map(r=>r.en.id),['P-1','AB-1','M-1','L-1']);
+  assert.ok(records[0].sk);
+  assert.equal(records[1].sk,undefined);
+  assert.deepEqual(records[1].en.links,[]);
+  assert.match(records[1].en.notes,/box 7/);
+  put('evidence/surveys/test/sources.json',{sources:[{...original,id:'p-1'}]});
+  assert.throws(search,/duplicate source ID/);
+  put('research/sk/maps/old.md',table.replace('| map |','| mapa |').replace('org','com'));
+  assert.throws(search,/URLs differ/);
+});
+
+test('a locality can stay research-only, publish a selection or offer a scene without photos', t => {
+  const {base,put} = fixture(t);
+  const name = {en:'Test & Town',sk:'Obec'};
+  const image = {id:'XT-1', type:'image', title:'Gate', source:'https://example.org/gate', date:null,
+    places:['sk.test'],subjects:['gate'],credit:'Archive',license:'Unknown',notes:'internal observation'};
+  const village = readImages();
+  const list = () => placeInventories(village,base);
+  put('places/sk/localities/test/README.md','A question.');
+  put('evidence/collections/gates/sources.json',{sources:[image,{...image,id:'XT-2'}]});
+  assert(!list().some(p=>p.key==='test'));
+  put('places/sk/localities/test/lab.json',{name,photos:['XT-1']});
+  put('places/sk/localities/study/lab.json',{name:{en:'Study',sk:'Štúdia'},links:{scene:'square.html#square'}});
+  const places = list();
+  const town = places.find(p=>p.key==='test');
+  assert.deepEqual(town.data.rows.map(r=>r.id),['XT-1']);
+  assert.deepEqual(town.data.rows[0].review,{use:'Pending',periods:[]});
+  assert(!JSON.stringify(town).includes('internal observation'));
+  const dist = join(base, 'dist');
+  put('dist/index.html', 'Lab');
+  assert.throws(() => buildPlaces(places,dist), /missing Lab page/);
+  put('dist/square.html','Square');
+  buildPlaces(places,dist);
+  const published = JSON.parse(readFileSync(join(dist, town.file)));
+  assert.deepEqual(published,town.data);
+  const pages = placePages(places);
+  assert.match(pages['photos.html'],/data-town="test".+data-file="places\/test.json"/);
+  assert.match(pages['places.html'],/Test &amp; Town \/ Obec/);
+  assert.match(pages['places.html'],/photos.html\?town=test/);
+  assert.match(pages['places.html'],/id="study".+square.html#square/);
+  assert.doesNotMatch(pages['photos.html'],/data-town="study"/);
+  put('places/sk/localities/test/lab.json',{name,photos:['UNKNOWN']});
+  assert.throws(list,/local image/);
+  put('places/sk/localities/test/lab.json',{name,links:{scene:'https://outside.example/' }});
+  assert.throws(list,/invalid Lab action/);
+  put('evidence/collections/gates/sources.json',{sources:[{...image,id:village[0].id}]});
+  assert.throws(list,/duplicate source ID/);
+});
+
+test('public Lab copy keeps runtime files and excludes nested sources, research and trials', t => {
+  const {base,put} = fixture(t);
+  const dest = join(base,'dist');
+  for (const d of ['architecture','ground','household','life','lighting','materials','scenes','vegetation'])
+    put('assets/'+d+'/runtime.js','export default 1');
+  put('apps/asset-lab/photos/materials/surface.jpg','authorized');
+  put('apps/asset-lab/photos/CREDITS.md','credits');
+  put('assets/scenes/landmark-views.json','[]');
+  const internal = ['needed.md','materials/brief.md','materials/evidence.json','materials/test/src/data.js',
+    'materials/test/versions/base/asset.json','scenes/review.md','life/reviews/1/portrait.png'];
+  for (const path of internal) put('assets/'+path,'internal');
+  put('apps/asset-lab/scratch.jpg','internal');
+  copyLabFiles(base,dest);
+  for (const path of ['assets/life/runtime.js','assets/scenes/landmark-views.json','photos/CREDITS.md','photos/materials/surface.jpg'])
+    assert(existsSync(join(dest,path)),path);
+  for (const path of internal) assert(!existsSync(join(dest,'assets',path)),path);
+  assert(!existsSync(join(dest,'scratch.jpg')));
 });

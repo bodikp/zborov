@@ -1,0 +1,27 @@
+// Public runtime files only. A new subject's src/, files/, versions/ and review
+// records need an explicit runtime export, even when nested below these roots.
+import {copyFileSync, lstatSync, mkdirSync, readdirSync} from 'node:fs';
+import {join} from 'node:path';
+
+const folders = [
+  ['apps/asset-lab', '', /\.(?:html|css|js|svg)$/],
+  ['apps/asset-lab/photos', 'photos', /^(?:CREDITS\.md|.+\.(?:jpg|png))$/],
+  ['apps/asset-lab/photos/materials', 'photos/materials', /\.(?:jpg|png)$/],
+  ...['architecture','ground','household','life','lighting','materials','scenes','vegetation']
+    .map(name => ['assets/' + name, 'assets/' + name, /\.js$/]),
+  ['assets/lighting', 'assets/lighting', /^(?:chapel|manor|margaret|sophia)\.png$/],
+  ['assets/life', 'assets/life', /^(?:1950\.png|2026\.png|credits\.txt)$/],
+  ['assets/scenes', 'assets/scenes', /^(?:landmark-views\.json|kloofendal-sky\.webp)$/]
+];
+
+export function copyLabFiles(root, dist) {
+  for (const [source, target, pattern] of folders) {
+    const folder = join(root, source);
+    if (lstatSync(folder).isSymbolicLink()) throw Error('Unexpected link ' + source);
+    mkdirSync(join(dist, target), {recursive:true});
+    for (const entry of readdirSync(folder, {withFileTypes:true})) {
+      if (entry.isFile() && pattern.test(entry.name))
+        copyFileSync(join(folder, entry.name), join(dist, target, entry.name));
+    }
+  }
+}

@@ -1,0 +1,94 @@
+---
+name: world-building
+description: Start here for Zborov and Slovakia repository work. Add a town, district, era or route, expand an existing world, research a place, improve a shared asset, choose quality goals, find records or coordinate changes across agents, the Lab and the visitor site.
+---
+
+# World building
+
+Start with the smallest outcome someone can use or verify. A new locality can start with a single research question. A first world can be a return walk along one street. A single altar can receive closer study than the surrounding town.
+
+[Add a town](#add-a-town) · [Add an era](#add-an-era) · [Expand a place](#expand-a-place) · [Improve a part](#improve-a-part) · [Resume or share work](#resume-or-share-work) · [Site layout](#where-work-appears) · [Goals](#quality-goals) · [Specialist skills](#where-a-change-belongs)
+
+## What to deliver
+
+Choose the relevant outcome. Each row can stand on its own. See [exact files and ownership](references/deliverables.md) and [a gate, scene and world](references/examples.md).
+
+| Outcome | Record | How to judge it |
+| --- | --- | --- |
+| Local knowledge | Indexed place note and links to source IDs. New collections have `sources.json` and `README.md`. | Another researcher can find the observation, date it, see its limits and identify the next decision. |
+| Browsable evidence | Optional [Lab listing](../compose-scene/references/towns.md#adding-a-town-to-the-lab) with selected public links. | Places and Photos open the intended records. Only supported actions appear. |
+| Reusable part or unique landmark | `asset.json` for a physical state, editable implementation and parameters. | Inspect the promised views, movement or range. Test a second use before claiming transfer. |
+| Lab study | `scene.json` and a working [composition](../compose-scene/SKILL.md). | Inspect the whole, the joins and the approaches in the actual renderer. |
+| Visitor experience | `world.json` for a place × era and a working [visit](../assemble-world/SKILL.md) on the main site or its local build. | Follow the promised route both ways. Check access, orientation, loading and period changes in the visitor engine. |
+
+Each model version, scene and world has a [brief](assets/brief.md), [selected evidence](../research-evidence/SKILL.md#selection-for-a-version) in `evidence.json` and a [review](../review-reconstruction/SKILL.md) in `review.md`. Include `cameras.json` for aligned comparisons. Existing studies can link equivalent records in place. Preserve the decision and its evidence once. State the use, scope, exclusions and goals in plain language. Leave the method and iteration count open.
+
+## Add a town
+
+1. **Establish identity.** Search the [Slovakia index](../../../places/sk/README.md), nearby surveys and aliases. Link `places/sk/localities/<key>/README.md` from the index. Use a stable, unique lowercase key. Record Slovak and English names, district, extent, source of identity, verified municipality code with issuing authority and date when available, and the first question. Date aliases, boundary changes, mergers and address renumbering. Distinguish a town from a district of the same name. [Kobyly](../../../places/sk/localities/kobyly/README.md) is a complete research-only start.
+2. **Establish what can be placed and when.** Cite existing IDs. Index new [photos, maps, LiDAR, text and film](../research-evidence/SKILL.md) once. Identify local periods, changes, contradictions and gaps. A district photograph may support a fence type while the plot remains unknown. For a public collection, [select the records](../compose-scene/references/towns.md#adding-a-town-to-the-lab) deliberately.
+3. **Give the first study a boundary.** Choose one era and a named route, block or site. For example, aim for accuracy 2, realism 2 and coverage 1 at street distance on a walk from a square to a bridge. Give distant surroundings their own simpler goal. Tie terrain, silhouettes and entrances to a common frame. Select shared materials, templates, vegetation and life where supported. Keep unique buildings at `places/sk/localities/<key>/landmarks/<id>/versions/<state>/`.
+4. **Make the block inspectable.** Put its record in `scenes/locations/<key>/<study>/<state>/`. Connect the actual scene to the Lab. Review sightlines, grade and contact together, compare selected photos manually and save the verdict. [Košice](../../../kosice/square.md) illustrates a bounded study.
+5. **When a visit is wanted**, create `worlds/sk/<key>/<era>/`. Select reviewed states, terrain, navigation and entry points. Wire the visitor loader and test the route independently. Link the working visit and limits from [current visits](../../../docs/worlds.md). [Zborov](../../../packages/world) shows an existing integration. Publication of the visitor site requires a request.
+
+## Add an era
+
+Choose a local date or justified interval. Cite what stood, changed, disappeared or remains unknown in the place note. A request for 1950 and evidence from 1955 need an explicit continuity argument. Zborov's dates give no default chronology for another town.
+
+- **One subject.** Keep its ID. Reuse an existing state where continuity is supported. Create a sibling `versions/<state>/` for a changed structure, use or layout. Assign evidence for that state. A modern photo can support a surviving wall while its new roof falls outside comparison. Select only useful views for fitting and reserve independent checks.
+- **One block.** Select the compatible states and dated placements. Recheck terrain, roads, boundaries, activity and sightlines. Keep a documented absence distinct from a missing model. Reuse an unchanged scene where supported.
+- **Another visit.** Give the new era its own world directory, brief, evidence, manifest and review. For example, a 1955 visit may reuse the bridge from a 1910 scene and omit a demolished building. Preserve the earlier route and test both visits, including switching where offered. Record gaps separately.
+
+A better interpretation of the same physical state is a Git revision. Keep the earlier review attached to the revision it judged.
+
+## Expand a place
+
+Connect an adjacent block on common survey controls. Test the join in both directions, including the return and a view across it. For a shared bridge keep one site identity and one record of the span, for example under `places/sk/areas/<key>/landmarks/<id>/`. Link it from both banks and date each approach. Let areas overlap. Keep one library and one Lab. Load detailed geometry and inventories by area as coverage grows.
+
+## Improve a part
+
+Use the narrowest supported scope, from a national recipe through district and town to an individual placement. Keep observations and overrides in local data. Reusable generators must behave consistently across streets, coordinates and cameras. Try an existing parameter before creating another recipe. Check a contrasting district before widening a regional default. Revisit only affected consumers and decisions.
+
+## Where work appears
+
+Follow the [Lab and main site layout](references/site-layout.md) when exposing work. Keep the Lab workspace in the order **Assets, Scenes, Places, Map, Photos, Benchmarks**. Give a town one listing in Places, a version its subject’s state selector, and a comparison its study bar. On the main site keep the visit central, with place and era in navigation, stops along a route and optional context in the existing panel. Preserve deep links. Add content inside this structure without adding a global tab or a separate site per place.
+
+## Resume or share work
+
+For repository changes, follow [shared releases](../publish-world/SKILL.md#shared-releases) from the start. Fetch and merge shared main, preserve others’ work and agree on IDs, frames, anchors and ownership at shared boundaries. The scene or world owner reviews the joins.
+
+Find the [place](../../../places/sk/README.md), [current study](../../../docs/worlds.md), latest review and changes since that revision. [Historical phase numbers](references/study-history.md) explain earlier work. Inspect the actual evidence and current result before editing. Keep a comparable baseline and an opposing view, second use or independent take. Name the first failure that matters to the goal.
+
+Record decisions and review with the change, including what was kept, rejected, enabled or left unverified and what would reopen it. Update a shared skill when the method changes. For repository edits, commit only the task, push and verify the full Lab deployment. A discussion or read-only review needs no release.
+
+## Quality goals
+
+Choose one value on each axis for the declared use. Different combinations are valid.
+
+| Axis | 1 | 2 | 3 |
+| --- | --- | --- | --- |
+| Accuracy | Plausible for this subject, place and period. Inference is visible in the record. | Evidence-based. Relevant sources support the defining traits and important uncertainties are explained. | Verified. Direct checks against sufficiently independent evidence support close agreement within scope. |
+| Realism | Recognizable at the intended scale, with visible simplifications. | Convincing in a high-quality game. Form, materials, light, contact and motion hold together. | Photorealistic. A reviewer inspecting the actual views or footage struggles to distinguish them from reality. |
+| Coverage | Selective. Named features, views, examples or stops. | Representative. Principal characteristics and typical variation across the scope. | Comprehensive. Substantially complete for the declared subject, area and uses, including important exceptions. |
+
+**Viewing** sets the review distance. Use `overview` for a skyline or aerial, `street` for walking or driving at human scale, `close` for detailed inspection or interaction. Specify the actual view, distance, motion or route that matters. A renderer preset only controls cost. Assign different goals to subareas or outputs in the brief when needed.
+
+**Geography** sets applicability. Use one or more named IDs for country, region, district, locality, area or site. An individual exception can refer to one asset or placement. Include a boundary, survey frame or route for spatial claims. Regions may overlap or change over time. Record the geography actually inspected separately in the review. A Slovakia-wide material can have a single local trial.
+
+Keep targets fixed during a comparison. [Record achieved levels](../review-reconstruction/SKILL.md) separately with reasons and the inspected extent. An unreviewed axis has no score. Never average axes or inherit a child’s rating for the scene. A revised brief can narrow the next task while preserving the previous verdict.
+
+## Where a change belongs
+
+| Outcome | Skill |
+| --- | --- |
+| Sources, inspections, spatial control or a new place | [Research evidence](../research-evidence/SKILL.md) |
+| A physical surface or a reusable part, prop or crossing | [Material](../create-material/SKILL.md) or [asset](../create-asset/SKILL.md) |
+| Repeatable buildings and plots or one identified structure | [Building template](../create-building-template/SKILL.md) or [landmark](../reconstruct-landmark/SKILL.md) |
+| Specimens and habitats, actors and actions | [Vegetation](../create-vegetation/SKILL.md) or [life](../create-life/SKILL.md) |
+| An aligned photograph or a visual verdict | [Camera](../calibrate-camera/SKILL.md) or [review](../review-reconstruction/SKILL.md) |
+| A Lab composition or a visit on the main site | [Scene](../compose-scene/SKILL.md) or [assemble a visitor world](../assemble-world/SKILL.md) |
+| Shared main, full Lab build, checks and deployment | [Publish](../publish-world/SKILL.md) |
+
+One owner per fact. A source can support several states. A state changes when physical fabric, use or layout changes. Git tracks refinements to our interpretation. A world selects versions appropriate to its place and era. Keep stable IDs, frame, anchors, period overrides and routes across improvements. For joint work agree on the interfaces and have the scene owner review the joins.
+
+Research and internal decisions are in English. Keep Slovak and English names for places and named landmarks, retaining original credits and historical aliases. Write text shown on the site in both languages. Keep private records, restricted data and third-party reference pixels outside Git and releases.

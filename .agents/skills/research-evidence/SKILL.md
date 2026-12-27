@@ -5,17 +5,27 @@ description: Use for finding, indexing or interpreting photographs, film, maps, 
 
 # Research evidence
 
+[World building](../world-building/SKILL.md) · [Shared work and releases](../world-building/SKILL.md#resume-or-share-work)
+
 The outcome is a traceable observation that can change a decision. Search existing IDs, alternate names, locations and nearby collections in the [place index](../../../places/sk/README.md) and [current registers](references/collections.md). Check identity and contrary evidence. A search hit is a lead. Inspect the original, follow a gallery to its actual frame and record the usable area, date basis, obstructions and any access limits.
 
 ## Source collection
 
-Use [one collection](../plan-reconstruction/references/deliverables.md#locations) per coherent body of evidence. Its `sources.json` contains a `sources` array. Each record carries a stable `id`, `type`, `source` (publisher URL or archive reference), `date` (with precision or null), `places` (IDs), `subjects` (IDs or terms), `credit` and `license` (state unknown rights explicitly). Use `title`, `aliases`, `tags`, `parent`, `locator` and `notes` when useful. Link related crops and alternate publications to the same exposure. Reuse existing catalogue IDs directly.
+Use [one collection](../world-building/references/deliverables.md#locations) per coherent body of evidence. Its `sources.json` contains a `sources` array. Each record carries a stable `id`, `type`, `source` (publisher URL or archive reference), `date` (with precision or null), `places` (IDs), `subjects` (IDs or terms), `credit` and `license` (state unknown rights explicitly). Use `title`, `aliases`, `tags`, `parent`, `locator` and `notes` when useful. Link related crops and alternate publications to the same exposure. Reuse existing catalogue IDs directly.
 
 The collection `README.md` records scope, findings, contradictions, selection limits and gaps. Research once in English. Keep Slovak and English place names, original credits and historical aliases. Provide both languages for published page text. Keep private household information, third-party photographs, scans, video and restricted downloads outside Git and both releases. A citation confers no texture or redistribution rights. Only store authorized redistributable resources in `files/`.
 
+A searchable collection lives one directory below `evidence/collections/`, `evidence/maps/` or `evidence/surveys/`. Use unique IDs (letters, digits, underscore and hyphen), a date string or `null`, and arrays for places and subjects. [Search](../../../research/find.mjs) includes these records. A note in `research/<theme>/` can contain ordinary English prose and tables. Cite the IDs there. Only a [separate selection](../compose-scene/references/towns.md#adding-a-town-to-the-lab) makes images available in the Lab.
+
+## Archives and testimony
+
+For an offline book or archive record the institution, collection, shelf mark, page or folio and, if available, catalogue URL. Record whether you examined the item or only found a catalogue lead. For an oral account retain provenance, permission for the intended use and the distinction between interview date and event date. Seek independent dating and mark unresolved memories accordingly. Store private identities, consent records and recordings only in authorized storage. Credit a public or anonymized source in the register as permitted.
+
+For derivative use check the author, required credit, modifications, share-alike terms, depicted works and venue restrictions at the publisher. Preserve conflicts and state what could resolve them. Two products from one survey flight share a dependency.
+
 ## Selection for a version
 
-In the owning `evidence.json` use `sources` rows with `id`, `use`, and optional `camera`, `locator`, `limits` and `notes`. Assign actual photos for the subject × state where available. Document missing angles or why the task has no applicable imagery. An example selection for the [parish brief](../plan-reconstruction/assets/brief.md) follows.
+In the owning `evidence.json` use `sources` rows with `id`, `use`, and optional `camera`, `locator`, `limits` and `notes`. Assign actual photos for the subject × state where available. Document missing angles or why the task has no applicable imagery. An example selection for the [parish brief](../world-building/assets/brief.md) follows.
 
 ```json
 {

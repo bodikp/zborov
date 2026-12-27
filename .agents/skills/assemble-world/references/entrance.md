@@ -1,6 +1,6 @@
 # A furnished entrance as a bounded study
 
-This was a proposal for the synthetic SNP street. The original goals, dimensions and performance limits below are examples for this experiment. Choose appropriate acceptance criteria for a new brief. See [the project history](../../plan-reconstruction/references/study-history.md).
+This was a proposal for the synthetic SNP street. The original goals, dimensions and performance limits below are examples for this experiment. Choose appropriate acceptance criteria for a new brief. See [the project history](../../world-building/references/study-history.md).
 
 **Start on the synthetic SNP street.** Walk from a worn grass path through the gate and across a real threshold into the front room. Inspect the table, turn back to the windows, leave by the same door and walk to the next house. Record this route once and replay it in every build. This tests the hardest join between the two systems and leaves the surveyed map intact.
 

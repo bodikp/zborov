@@ -8,10 +8,35 @@ Publish it through [Places](../../../../apps/asset-lab/places.html) and the [exi
 
 Reproduce [survey measurements](../../../../kosice/cathedral-survey.md) from local files with a local extraction script. Preserve the coordinate system, masks, sample counts, height datum and disagreements. Register photo controls and unused checks separately in native pixels. [Photo Lab](../../calibrate-camera/references/photo-lab.md#košice) uses the same camera controls, renderer conventions and export format across towns. Supply a town frame and scene adapter for new subjects. Check each optical axis against the composed scene before accepting the fit.
 
+For the Košice study use Node 24, Blender 4.3 and Cycles. Check `node --test tests/kosice-square.test.js`. For builds without native denoising supply `OIDN_LIBRARY` as in [the household study](../../create-asset/references/household.md). Use `npm run render:square -- south nave` for previews. Inspect the south gable, tower silhouette, street rhythms and both nave axes.
+
 Run `npm run render:square` for the eight Košice views whenever their inputs change. [The packer](../../../../tools/square-plates.mjs) checks the scene dependency signature and hashes for all eight views, first under `exports/square`, then in the previous Lab beside `ZBOROV_G7_CACHE`. A development build without plates can open Explore 3D. Preserve the full set for publication.
 
 ## Adding a town to the Lab
 
-Use unique photo prefixes and canonical IDs. Keep the town loader separate from Zborov's placement and screening logic. Validate across inventories, then publish URL metadata through the [Lab build](../../../../tools/build-lab.mjs). Use [Košice](../../../../kosice/inventory.mjs) as an example. Add the town to [Places](../../../../apps/asset-lab/places.html) and the [photo selector](../../../../apps/asset-lab/photos.html). Link the shared materials and studies. Only offer map, scene and fitted comparison actions when that town has real data for them. A thumbnail check, a survey use and a fitted camera are different stages.
+[Establish the locality](../../world-building/SKILL.md#add-a-town) first. A note alone has no public Lab entry. To expose reviewed metadata or an existing study, add `places/sk/localities/<key>/lab.json` beside the note. The key is a unique lowercase slug with optional hyphens. Keep both names, even if identical. This fictional example selects one photo.
 
-Run `node research/find.mjs --check`, `node kosice/inventory.mjs`, `npm run check:evidence` and the [applicable checks](../../publish-world/references/checks.md#technical-checks). Check the affected inventories and an old Zborov photo link before [publishing](../../publish-world/SKILL.md#shared-releases).
+```json
+{
+  "name": {"sk": "Príklad", "en": "Example"},
+  "photos": ["EX-01"]
+}
+```
+
+The ID resolves to an existing public photo or to an [indexed source](../../research-evidence/SKILL.md#source-collection), for example in `evidence/collections/example/sources.json` for key `example`.
+
+```json
+{
+  "sources": [
+    {"id":"EX-01","type":"image","title":"Severná brána / North gate","source":"https://example.org/photo/1","date":"1955","places":["sk.example"],"subjects":["gate"],"credit":"Example archive","license":"Unknown"}
+  ]
+}
+```
+
+Use a stable prefix and keep the original source title or bilingual caption. A new image needs a public HTTPS source and the locality key or `sk.<key>` in `places`. The public projection includes the ID, title, source link, host, date, credit, licence and optional authorized `thumbnailUrl`. Leave that URL out unless embedding is permitted. Authoring notes, other sources, camera claims and precise coordinates stay out of this projection. Reusing an existing public record preserves its publisher links. A town listing makes no new survey, era or pose claim.
+
+Optional `links` can supply `scene`, `map` or `compare` with working relative Lab URLs, for example `"links": {"scene":"square.html#square"}` for the existing Košice scene. A scene-only listing can omit `photos`. Omit unsupported actions. A new map or fitted view needs real registration, a town frame and the corresponding viewer integration before linking it.
+
+The [builder](../../../../tools/build-places.mjs) shares one list across [Places](../../../../apps/asset-lab/places.html), the [Photos selector](../../../../apps/asset-lab/photos.html) and the individual inventories. Zborov, Bardejov district and Košice retain their specialist adapters and existing URLs. New places use `places.html#<key>` and, with photos, `photos.html?town=<key>#<id>`. A full Lab build publishes only the selection. No editing a town list in the viewer or tests is necessary.
+
+Inspect the built listing and an individual record, return to the study and retry an old deep link. Check the [site layout](../../world-building/references/site-layout.md), `node research/find.mjs --check`, `node --test tests/places.test.js` and [applicable release checks](../../publish-world/references/checks.md#technical-checks).

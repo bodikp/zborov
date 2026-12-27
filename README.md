@@ -2,7 +2,9 @@
 
 [Explore Zborov](https://zborov.bodikp.chatgpt.site/) · [1955 village](https://zborov.bodikp.chatgpt.site/#1955/village-3) · [Asset Lab](https://zborov-lab.bodikp.chatgpt.site/)
 
-[Reconstruction skills](.agents/skills/plan-reconstruction/SKILL.md) · [Files and scope](.agents/skills/plan-reconstruction/references/deliverables.md) · [Slovakia](places/sk/README.md) · [Current visits](docs/worlds.md) · [Visual review](.agents/skills/review-reconstruction/SKILL.md) · [Build and publish](.agents/skills/publish-world/SKILL.md)
+**[World building](.agents/skills/world-building/SKILL.md)** · [Add a town](.agents/skills/world-building/SKILL.md#add-a-town) · [Add an era](.agents/skills/world-building/SKILL.md#add-an-era)
+
+[Site layout](.agents/skills/world-building/references/site-layout.md) · [Files and scope](.agents/skills/world-building/references/deliverables.md) · [Slovakia](places/sk/README.md) · [Current visits](docs/worlds.md) · [Visual review](.agents/skills/review-reconstruction/SKILL.md) · [Build and publish](.agents/skills/publish-world/SKILL.md)
 
 [G13 and G36 · Duklianska 2026](https://zborov-lab.bodikp.chatgpt.site/production.html#duklianska) · [Five-house pilot](https://zborov-lab.bodikp.chatgpt.site/production.html?pilot#duklianska) · [Rendering and testing](docs/duklianska-2026.md)
 
@@ -10,7 +12,7 @@
 
 [G7 · Street atlas / Atlas ulíc](https://zborov-lab.bodikp.chatgpt.site/g7.html) · [Coverage and reproduction / Pokrytie a reprodukcia](docs/g7.md) · [Photo sources / Fotografie](docs/g7-photos.md)
 
-[Zborov evidence](evidence/README.md) · [Košice Old Town](kosice/evidence/README.md) · [Build both sites and review the module boundaries](.agents/skills/build-world/references/integration.md)
+[Zborov evidence](evidence/README.md) · [Košice Old Town](kosice/evidence/README.md) · [Build both sites and review the module boundaries](.agents/skills/assemble-world/references/integration.md)
 
 [Open the public Asset Lab](https://zborov-lab.bodikp.chatgpt.site/) to inspect procedural 3D assets, compare them with photographs and explore outdoor scenes. Use the workspace tabs to find the following studies.
 
@@ -53,7 +55,7 @@ Six editable houses and twenty objects share the same catalogue, cameras and geo
 
 Šesť domov a dvadsať predmetov majú meniteľné rozmery. V nastaveniach prepnite na **SK**. Karta **Pramene** obsahuje odkazy a otvorené otázky. Všetkých 18 variantov domov používa pri otáčaní aj prechádzke osvetlenie z Cycles. Ťuknutím na označenie svetla ho môžete vypnúť. Tlačidlo **Cycles** otvorí samostatné zábery aj so zariadenými izbami.
 
-[Compare 12 rooms with museum photographs](https://zborov-lab.bodikp.chatgpt.site/rooms.html) · [Porovnať 12 izieb s fotografiami zo skanzenu](https://zborov-lab.bodikp.chatgpt.site/rooms.html?sk) · [World integration proposal / Návrh začlenenia do obce](.agents/skills/build-world/references/entrance.md)
+[Compare 12 rooms with museum photographs](https://zborov-lab.bodikp.chatgpt.site/rooms.html) · [Porovnať 12 izieb s fotografiami zo skanzenu](https://zborov-lab.bodikp.chatgpt.site/rooms.html?sk) · [World integration proposal / Návrh začlenenia do obce](.agents/skills/assemble-world/references/entrance.md)
 
 ## Lab materials · Povrchy
 

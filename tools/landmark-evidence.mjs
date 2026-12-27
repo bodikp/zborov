@@ -4,7 +4,7 @@ import {existsSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {cathedralViews} from '../kosice/register.mjs';
 import {readKosice} from '../kosice/inventory.mjs';
-import {readPairs} from '../research/find.mjs';
+import {readSources} from '../research/find.mjs';
 import {studies} from '../assets/scenes/heritage.js';
 import {registerLandmarks} from './landmark-register.mjs';
 
@@ -39,13 +39,14 @@ export function inventory(text, site, sources, views, write = false) {
     assert(source, where + ' Unknown research ID ' + id);
     assert(!records.has(id), where + ' Duplicate ' + id);
     const view = views.get(id);
-    const url = view?.site==='ke-elisabeth' ? view.source : view?.photo ?? source.links[0].url;
+    const url = view?.site==='ke-elisabeth' ? view.source : view?.photo ?? source.links[0]?.url;
     if (view) {
       assert(source.links.some(l => l.url === url), where + ' Photo URL differs from research for ' + id);
     }
     const camera = view?.site !== site ? '—' : view.points?.length ? 'Fitted' : view.pose ? 'Estimated' : 'Unplaced';
-    const link = url.replaceAll('(', '%28').replaceAll(')', '%29');
-    const output = '| [' + id + '](' + link + ') | ' + source.date + ' | ' + camera + ' | ' + row.at(-1) + ' |';
+    const link = url?.replaceAll('(', '%28').replaceAll(')', '%29');
+    const label = link ? '[' + id + '](' + link + ')' : id;
+    const output = '| ' + label + ' | ' + source.date + ' | ' + camera + ' | ' + row.at(-1) + ' |';
     if (!write) assert.equal(line, output, where + ' Refresh ' + id + ' with npm run check:evidence -- --write');
     records.set(id, {camera, type: source.type, year: view?.year ?? 2026});
     return output;
@@ -109,8 +110,8 @@ export function checkVersion(text, path, records) {
 }
 
 export function checkEvidence(write = false) {
-  const sources = new Map(readPairs().map(({en}) => [en.id, en]));
-  // Keep town image IDs canonical. The bilingual register owns non-image records.
+  const sources = new Map(readSources().map(({en}) => [en.id, en]));
+  // Košice images retain native IDs alongside paired registers and new source collections.
   for (const {id,date,sourceUrl} of readKosice().rows) {
     assert(!sources.has(id), 'Repeated research ID ' + id);
     sources.set(id, {type:'image',date:date || '—',links:[{url:sourceUrl}]});

@@ -1,23 +1,42 @@
 import {$, icon, fmt} from './ui.js';
 
 const params = new URLSearchParams(location.search);
-const hashTown = location.hash.startsWith('#KE-') ? 'kosice' : location.hash.startsWith('#BJ-') ? 'bardejov' : null;
-const town = hashTown || params.get('town');
-const kosice = town==='kosice', district = town==='bardejov';
-const curated = kosice || district;
-const inventory = curated ? town+'-images.json' : 'images.json';
+const tabs = [...document.querySelectorAll('.towns [data-town]')];
+const requested = tabs.find(a => a.dataset.town === params.get('town'));
+const byPrefix = tabs.find(a => a.dataset.prefix && location.hash.startsWith('#' + a.dataset.prefix));
+const selected = requested?.dataset.kind === 'local' ? requested : byPrefix ?? requested ?? tabs[0];
+const {town, kind, file:inventory} = selected.dataset;
+const subjects = kind === 'subjects', district = kind === 'district';
+const curated = kind !== 'survey';
 const viewSets = new Map();
 const membership = new Map();
-$(curated ? town : 'zborov').setAttribute('aria-current','page');
+selected.setAttribute('aria-current','page');
+// Keep a small set of direct links. A growing directory uses a single chooser.
+if (tabs.length > 3) {
+  const choose = document.createElement('select');
+  choose.setAttribute('aria-label','Photo inventory / Zbierka fotografií');
+  for (const tab of tabs) choose.add(new Option(tab.textContent, tab.href, false, tab === selected));
+  choose.onchange = () => location.assign(choose.value);
+  selected.parentElement.replaceChildren(choose);
+}
 if (curated) {
   if (params.get('town')!==town) {
     params.set('town',town);
     history.replaceState(null,'','?'+params+location.hash);
   }
   $('downloadJSON').href=inventory;
-  $('downloadJSON').download=inventory;
+  $('downloadJSON').download=inventory.split('/').at(-1);
   $('period').replaceChildren(new Option('All view sets',''));
   $('period').setAttribute('aria-label','View set');
+}
+if (kind === 'local') {
+  document.title = selected.textContent + ' · Asset Lab';
+  $('place').textContent = selected.textContent;
+  $('summary').textContent = 'Selected references / Vybrané zdroje';
+  $('buildLink').href = 'places.html#' + town;
+  $('buildLink').textContent = 'Places / Miesta';
+  $('surveyLink').hidden = true;
+  for (const id of ['period','use','collection','geo','tag']) $(id).hidden = true;
 }
 if (district) {
   document.title='Bardejov district photos · Asset Lab';
@@ -31,13 +50,13 @@ if (district) {
   $('collection').replaceChildren(new Option('All villages',''));
   $('collection').setAttribute('aria-label','Village');
 }
-if (kosice) {
+if (subjects) {
   document.title='Košice photos · Asset Lab';
   $('place').textContent='Košice, Slovakia   /   Staré Mesto';
   $('summary').textContent='Historic views, street fronts and interiors. Thumbnail checks establish the subject only.';
-  $('buildLink').href='places.html#kosice';
+  $('buildLink').href='places.html#'+town;
   $('buildLink').textContent='Town studies';
-  $('surveyLink').href='photos.html?town=kosice&subject=cathedral';
+  $('surveyLink').href=selected.getAttribute('href')+'&subject=cathedral';
   $('surveyLink').textContent='Cathedral interiors';
   $('use').replaceChildren(new Option('All review stages',''));
   $('use').setAttribute('aria-label','Review stage');
@@ -51,7 +70,7 @@ const names = {
   materials:'Materials', trees:'Tree references', municipal:'Municipal albums',
   freemap:'Freemap', panoramax:'Panoramax', streetview:'Street View'
 };
-const featured = district ? [] : kosice ? ['KE-WM-43591043','KE-FM-335233','KE-WM-198255029','KE-WM-48773863'] : [
+const featured = district || kind === 'local' ? [] : subjects ? ['KE-WM-43591043','KE-FM-335233','KE-WM-198255029','KE-WM-48773863'] : [
   'FM-399821','PX-06','ZS-08','RK-01','FM-399822','ZS-14','PX-09','FM-25726',
   'WM-201170909','com01','FM-399829','ZS-09','FM-38715','PX-07','LM-MARG-04',
   'FM-193241','ZS-07','BK-002','FM-458146','TREE-oak-tree','ML-PAVERS','FM-399835'
@@ -80,16 +99,16 @@ const surveyUse = {
   History:'Historical reference', Comparison:'Comparison only', Context:'Screened · other subjects',
   Index:'Gallery index', Unavailable:'Source unavailable', Excluded:'Outside this study', Pending:'Awaiting review', Thumbnail:'Thumbnail checked'
 };
-const periodName = y=>({1910:'1910s',1955:'1950s',2026:'Modern · 2026'})[y];
+const periodName = y=>({1910:'1910s',1955:'1950s',2026:'Modern · 2026'})[y] ?? String(y);
 const tagsFor = r=>[...new Set([...(r.tags || []), ...(r.review.tags || [])])];
 const filters = {
   use:r=>surveyUse[r.review.use], period:r=>r.review.periods.map(periodName),
-  collection:r=>names[r.collection] || r.collection,
+  collection:r=>kind === 'local' ? selected.textContent : names[r.collection] || r.collection,
   source:r=>r.source, era:r=>era(r.date), license:r=>r.license || 'Unverified',
   tag:tagsFor, geo:r=>r.location ? 'With coordinates' : 'Without coordinates'
 };
 if (curated) filters.period=r=>membership.get(r.id) || [];
-if (kosice) {
+if (subjects) {
   filters.collection=r=>r.tags.includes('interior') ?
     (r.tags.includes('cathedral')?'Cathedral interior':'Other interiors') : 'Other records';
   filters.era=r=>r.tags.find(t=>['2000+','historical','publication context','unresolved'].includes(t));
@@ -200,7 +219,7 @@ function openRecord(r) {
     return node('dd',value,$('metadata'));
   };
   field('Date',r.date || 'Undated');
-  field(kosice?'Review stage':'Survey use',filters.use(r));
+  if (kind !== 'local') field(subjects?'Review stage':'Survey use',filters.use(r));
   if (curated && filters.period(r).length) field('View sets',filters.period(r).join(' / '));
   if (r.review.periods.length) field('Model reference',filters.period(r).join(' · '));
   if (r.review.group) field('View group',r.review.group);
@@ -266,7 +285,7 @@ function init(data) {
   }
   if (curated) {
     if (district && params.has('village')) $('collection').value=params.get('village');
-    if (kosice && params.get('subject')==='cathedral') $('collection').value='Cathedral interior';
+    if (subjects && params.get('subject')==='cathedral') $('collection').value='Cathedral interior';
     if (viewSets.has(params.get('set'))) $('period').value=params.get('set');
     if (params.has('tag')) $('tag').value=params.get('tag');
   }

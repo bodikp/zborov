@@ -5,7 +5,9 @@ description: Use for composing or exposing a Lab street, interior, property, stu
 
 # Compose a Lab scene
 
-Deliver [a scene version](../plan-reconstruction/references/deliverables.md) that people can inspect as a whole. State the intended use, period, extent, viewing scale and goals. Distinguish a synthetic test, a regional example and an identified location. A house used to check a gate on SNP supplies no evidence for that address.
+[World building](../world-building/SKILL.md) · [Shared work and releases](../world-building/SKILL.md#resume-or-share-work) · [Site layout](../world-building/references/site-layout.md#asset-lab)
+
+Deliver [a scene version](../world-building/references/deliverables.md) that people can inspect as a whole. State the intended use, period, extent, viewing scale and goals. Distinguish a synthetic test, a regional example and an identified location. A house used to check a gate on SNP supplies no evidence for that address.
 
 ## Composition
 
@@ -21,4 +23,4 @@ The [Lab](../../../apps/asset-lab) owns the inspection UI. Reuse Places, existin
 - Street work should hold through the actual approach and return. Inspect loading, collision, wayfinding, sightlines, entrances and optional interactions at eye level. Use a moving view to spot changes hidden by stills.
 - Close work uses selected [photo alignments](../calibrate-camera/SKILL.md), reciprocal views and unmarked renders. A camera study does not establish walkability.
 
-[Record](../review-reconstruction/SKILL.md) what was actually seen, the first break, what to keep, reviewed extent and remaining limits. A convincing component can fail in context. Name the asset, placement, light or connection responsible where known. Check affected neighbours and other consumers. [Publishing a Lab study](../publish-world/SKILL.md) and [adopting it in a world](../build-world/SKILL.md) are separate decisions.
+[Record](../review-reconstruction/SKILL.md) what was actually seen, the first break, what to keep, reviewed extent and remaining limits. A convincing component can fail in context. Name the asset, placement, light or connection responsible where known. Check affected neighbours and other consumers. [Publishing a Lab study](../publish-world/SKILL.md) and [adopting it in a world](../assemble-world/SKILL.md) are separate decisions.

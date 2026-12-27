@@ -1,6 +1,6 @@
 # Earlier studies and provenance
 
-The [furnished street proposal](../../build-world/references/entrance.md) describes one early experiment. The G numbers below identify earlier work and its acceptance criteria. See [reconstruction goals](../SKILL.md#quality-goals) for current work.
+The [furnished street proposal](../../assemble-world/references/entrance.md) describes one early experiment. The G numbers below identify earlier work and its acceptance criteria. See [reconstruction goals](../SKILL.md#quality-goals) for current work.
 
 ## Roadmap
 

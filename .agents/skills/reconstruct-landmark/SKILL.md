@@ -5,11 +5,13 @@ description: Use to research, model or refine a named church, chapel, manor, cas
 
 # Reconstruct a landmark
 
-Deliver one [asset version](../plan-reconstruction/references/deliverables.md) per supported physical state, with one stable site identity across eras. Consult the [period index](../../../docs/landmarks/README.md), the affected inventory, previous decisions and reviews. Preserve historical findings and distinguish absent, unbuilt, unobserved and disputed. A later rendering technique alone does not create a new physical version.
+[World building](../world-building/SKILL.md) · [Shared work and releases](../world-building/SKILL.md#resume-or-share-work)
+
+Deliver one [asset version](../world-building/references/deliverables.md) per supported physical state, with one stable site identity across eras. Consult the [period index](../../../docs/landmarks/README.md), the affected inventory, previous decisions and reviews. Preserve historical findings and distinguish absent, unbuilt, unobserved and disputed. A later rendering technique alone does not create a new physical version.
 
 ## Evidence and scope
 
-Use a short [parity brief](../plan-reconstruction/assets/brief.md). Specify which buildings, surroundings, interiors and interactions count at the chosen [scale](../plan-reconstruction/SKILL.md#quality-goals), what is context and what to ignore. For St Margaret the chapel exterior, shared overlap and fixed crosses count. The boundary and roadside crucifix are context. Flash has no authority over ordinary daylight.
+Use a short [parity brief](../world-building/assets/brief.md). Specify which buildings, surroundings, interiors and interactions count at the chosen [scale](../world-building/SKILL.md#quality-goals), what is context and what to ignore. For St Margaret the chapel exterior, shared overlap and fixed crosses count. The boundary and roadside crucifix are context. Flash has no authority over ordinary daylight.
 
 Use `2000+` for a modern composite when justified. Preserve exact states where the question requires them, such as [Košice 2026](../../../docs/landmarks/ke-elisabeth/versions/2026.md). Identify repairs and discontinuities even within an era. Keep the capture dates and registered model keys. A composite makes no claim that every detail coexisted in one year.
 

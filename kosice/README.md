@@ -26,16 +26,7 @@ The geographic focus is the historic centre. Results also include adjoining squa
 
 ## Browse locally
 
-With the repository dependencies installed and Node 24, run from the **repository root**.
-
-```sh
-node kosice/inventory.mjs
-node kosice/inventory.mjs --html
-```
-
-Open the generated `kosice/kosice.html` in a browser. If local file viewing is restricted, run `python3 -m http.server 8006 --bind 127.0.0.1 --directory kosice` and open [the catalogue](http://127.0.0.1:8006/kosice.html). It opens on the nave and organ study. Select **Cathedral interior** for all 233 entries. Try `pulpit`, `crypt`, `Hlavna 28`, `Leninova`, `1940`, or an ID. The index works offline. Only following links or enabling publisher previews requests images.
-
-The arrays under `kosice/evidence/images/` use the [Zborov inventory format](../evidence/images/README.md). Keep Košice records here so Zborov and Košice totals remain independent in the shared Lab. The checker applies the same schema and also checks duplicate IDs and image URLs across projects. Keep IDs stable, add archive duplicates as aliases with references, and link actual crops using `cropOf`. Preserve original source names, captions and dates. Use the English tags for discovery. Add the inspection tag only after viewing the image. The view sets contain canonical IDs and reading notes. The HTML is generated locally. No photographs or rendered scans are in Git.
+The [local catalogue](../.agents/skills/research-evidence/references/collections.md#maintaining-košice) opens on the nave and organ study. **Cathedral interior** covers all 233 entries. Example searches include `pulpit`, `crypt`, `Hlavna 28`, `Leninova`, `1940` and individual IDs. The [image records](evidence/images) follow the [shared format](../evidence/images/README.md). Košice and Zborov totals remain independent.
 
 ## Modern coverage
 
