@@ -51,7 +51,9 @@ function finish(material,uniforms){
           vec2 uv=at+(normal.xy-nonPerturbedNormal.xy)*.38;
           vec3 incoming=textureLod(floorLight,uv,level).rgb;
           vec2 rim=smoothstep(vec2(0.),vec2(.045),min(at,1.-at));
-          float coverage=rim.x*rim.y*(1.-smoothstep(.5,.71,roughnessFactor));
+          // The mirror describes the central part of the glossy lobe.
+          // Keep the broader environment response on rougher surfaces.
+          float coverage=rim.x*rim.y*(1.-smoothstep(.15,.59,roughnessFactor));
           reflectedLight.indirectSpecular=mix(reflectedLight.indirectSpecular,
             incoming*f*(1.-.83*roughnessFactor),coverage);
         }

@@ -120,14 +120,16 @@ export function civicTile(key,n=256){
       const fleck=rand(x+7,y+11),pit=fleck<.011;
       const seam=Math.min(s,1-s),joint=seam<.007;
       const shoulder=seam<.023?(1-seam/.023)*(s>.5?1:-1):0;
-      base=tone<.09?0xa48264:tone<.29?0xd7ac74:tone<.54?0xedc371:tone<.79?0xe0b981:0xffe1ab;
+      // Keep grey and ochre alongside cream without an isolated band
+      // of very dark stones on each successive pass up a long aisle.
+      base=tone<.13?0xc1aa92:tone<.32?0xdcb882:tone<.57?0xf4ce88:tone<.79?0xe3c59a:0xffe6ba;
       light=(.98+.14*field-.064*vein+.076*(fleck-.5))*(joint?.66:pit?.8:1);
       const slope=shoulder*45;
       normal[i]=128+slope+(fleck-.5)*5;
       normal[i+1]=128+(edge(a)<edge(b)?slope:-slope)+3*field;
       normal[i+2]=255-slope*slope/128;
       ormh[i]=joint?157:pit?204:254;
-      ormh[i+1]=joint?241:pit?204:123+26*phase+14*field+11*vein+10*fleck;
+      ormh[i+1]=joint?241:pit?204:86+44*phase+14*field+11*vein+9*fleck;
       ormh[i+2]=joint?97:pit?115:132-16*Math.abs(shoulder)+3*field;
     }else if(key==='limestoneFlags'){
       // Retain the established 636 mm honed bond and its joint profile.
