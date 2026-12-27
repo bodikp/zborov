@@ -41,6 +41,8 @@ python3 tools/survey-coverage.py 21.309299 49.366253 --half-width 100 \
 
 GDAL 3.10.3 returned EPSG:8353 for the lot indexes and EPSG:5514 for the sheet index. The numbers can look almost identical. Use the proper Slovak transformation grids and independent controls for metric work. A default approximate transformation is sufficient only for locating data away from sheet boundaries. Check adjacent sheets when in doubt.
 
+For point data, take the matching lot from the LAS footprint index for that cycle. Run the same search against the extracted shapefile, for example `python3 tools/survey-coverage.py 21.258198 48.720281 --half-width 100 "$survey/LOT35_las.shp"` for MP-184. Intersect the actual survey window with every returned polygon. Check invalid rings on a working copy and compare the intersection areas before and after repair. Record filenames and overlaps. [Three files cover both Košice windows](../../../../places/sk/localities/kosice/cathedral-survey.md#first-cycle-point-files). Their footprints establish where to look. Verify density, duplicate returns, classes, dates and strip offsets in the points before measuring.
+
 ## First block around the cathedral
 
 For the existing block, resume from [what was measured](../../../../places/sk/localities/kosice/cathedral-survey.md) and [what is still missing](../../../../evidence/collections/kosice/README.md#acquire-next). The steps below describe how to start or repeat a survey.

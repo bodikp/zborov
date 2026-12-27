@@ -59,6 +59,7 @@ Niektoré odkazy vedú na archívy pokrývajúce veľkú časť Slovenska. Najpr
 | MP-181 | údaje | 2025 | [Východ 2025 RGB, archív č. 1, KOSICE_5-9](https://opendata.skgeodesy.sk/static/Ortofotomozaika_SR/3_cyklus_2023-2025/Ortofoto_2025_vychod_rgb_1.zip) | GKÚ Bratislava · Veľký archív. |
 | MP-182 | údaje | — | [Terén DMR 5.0, prvý cyklus](https://opendata.skgeodesy.sk/static/LLS/DMR5/DMR5_0_sjtsk03_bpv.zip) | GKÚ Bratislava · Veľký archív. |
 | MP-183 | údaje | — | [Povrch DMP 1.0, prvý cyklus](https://opendata.skgeodesy.sk/static/LLS/DMP1/DMP1_0_sjtsk03_bpv.zip) | GKÚ Bratislava · Veľký archív. |
+| MP-184 | údaje | — | [Pokrytie súbormi LAS podľa lokalít prvého cyklu](https://opendata.skgeodesy.sk/static/LLS/Footprints/1_cyklus/las_footprints_s-jtsk03_1_cyklus_shp.zip) | ÚGKK SR · S-JTSK03. V lokalite 35 sa pri dóme prekrývajú tri súbory. |
 | MP-168 | údaje | — | [Archív pokrytia leteckým snímkovaním](https://opendata.skgeodesy.sk/static/Ortofotomozaika_SR/prehlady-lms/lms_datum_snimkovania_3.zip) | opendata.skgeodesy.sk |
 | MP-163 | údaje | — | [Výrez údajov OpenStreetMap](https://api.openstreetmap.org/api/0.6/map?bbox=21.294,49.352,21.320,49.378) | api.openstreetmap.org |
 | MP-174 | licencia | — | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | opendatacommons.org |

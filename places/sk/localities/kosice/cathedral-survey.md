@@ -19,6 +19,20 @@ Run `python3 places/sk/localities/kosice/measure-cathedral.py /data/dmr5_jtsk03.
 
 Transform the [square origin](../../../../scenes/locations/kosice/cathedral-square/2026/README.md) and two 100 m offsets in GDAL. The resulting approximate basis is E = −262818.157 + 0.998794 x − 0.046627 z, N = −1239604.537 − 0.046616 x − 0.998827 z. Invert for every cell centre before selecting the local strips. Street checks independently west and east of the building each give a median surface minus terrain of 0.1 m on 28 cells, with median ground 207.6 and 207.8 m Bpv. This supports the subtraction. The differences do not establish a doorway datum.
 
+## First-cycle point files
+
+The [MP-184 index](../../../../research/maps/README.md) narrows a point request to three LAS files. On 27 December 2026 we read the ZIP directory and LOT35 group by range. Each extracted member passed its ZIP CRC check. The national archive was not checked in full. The layer `LOT35_las.shp` contains 269 entries in EPSG 8353. The SHA-256 hashes are `7648ed15204a36274f5b086885bb48a6be793939414f13f4a6e61a3e1e4d496b` for the SHP and `90843613c4b59cd4d0e6979a595920464fa9872612898eacac8ce0e6a8bb3509` for the DBF.
+
+| OBJECTID | LAS filename | Nearest footprint edge to square cut | Nearest edge to street cut |
+| ---: | --- | ---: | ---: |
+| 184 | `35_Kosice_21_517537_5396342_c_c.las` | 268 m | 455 m |
+| 224 | `35_Kosice_21_521574_5397306_a_c.las` | 70 m | 107 m |
+| 226 | `35_Kosice_21_521625_5395999_a_c.las` | 268 m | 408 m |
+
+Repeat the [footprint search](../../../../.agents/skills/research-evidence/references/ground-surveys.md) and intersect each match with both rectangles in [measure-cathedral.py](measure-cathedral.py). The 217 × 216 m square cut and 106 × 80 m [street cut](alzbetina.md) give the full 46,872 m² and 8,480 m² in **each** file. OGR reported a self-intersection in each polygon away from the site. Running `MakeValid()` in memory returned valid polygons with the same covered areas. The distances above measure the shortest distance from the cut to the repaired boundary.
+
+Request these clips with point source ID, GPS time, return number, classification and the height reference intact. Examine the crossing finial, Žigmund dome and west projections separately in each strip. Check overlap on flat paving before combining returns. The three overlapping footprints do not establish three independent observations, usable tip returns or even the point density. We have the index only. The roof and street measurements still use MP-182 and MP-183.
+
 ## From the sections to the model
 
 | Feature | Cells | Median / maximum above local ground, m | Interpretation |
@@ -249,3 +263,9 @@ Read the top, ball centre and foot vertically in the original Commons images. Co
 | KE-WM-8189793 | 375, 405, 412 | 879, 412 / 864, 429 | 0.53 / 2.84 | 11 |
 
 Use a provisional 3.09 m high iron cross and socket with a warm metal ball centred 0.67 m above the hip. The arms nearly disappear from the east. The two less foreshortened views suggest a north–south span of 1.24–1.55 m. Check the leaf and ray pattern from a closer elevation. The foot misses by hundreds of pixels in the first view. Resolve the hip geometry and camera against measured masonry before treating the cross as a control.
+
+## Roof outline after the skyline work
+
+At b090f85 compare the 595 × 475 pixel [MP-181 window](#horizontal-checks-and-limits) again. For an overhead view of the same scene use an orthographic camera looking vertically down from (53.78, 150, 20.09), with up vector (−0.04662, 0, −0.9988). Use an 89.25 × 71.25 m frame. This is an approximate plan comparison. The mosaic has visible roof lean, strongest on the higher fabric. Align the paving first and keep the projected roof edges separate.
+
+Both views show a dark centre at the junction of the ridges, an east hip beyond the change in roof width, a south projection between two lower roofs and the oblique chapel with a diamond pattern. The southern projection appears longer and more sharply divided near its end in the mosaic. The model has dark, almost plain lower roofs where the aerial shows much paler surfaces. East of the chapel the aerial has dense adjoining crowns over the green strip. The model leaves it largely open. Check acquisition season, growth and the road edges before adding trees. The two crosses are too small and the north tower too cropped to test the tips here. See the [LAS file index](#first-cycle-point-files) for the next height check.

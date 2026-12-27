@@ -4,6 +4,8 @@
 
 This selection covers the envelope, approaches, nave, side spaces, furnishings, crypt and bell chamber. See the [complete cathedral preview review](../../../../../../evidence/collections/kosice/cathedral-review.tsv). See the [block study](../../../../../../scenes/locations/kosice/cathedral-square/2026/README.md) for the context buildings and street edges. The full photo register remains in Košice. Bring an ID here when a particular question requires it. Dates in the parish row are events. Dates on postcards come from their catalogue. See the [photo measurements](../../cameras.json) and [roof survey](../../cathedral-survey.md). The [west stair and pulpit study](2026/west-stair-and-pulpit.md) connects the new photo assignments with the individual parts of the model.
 
+The [skyline and porch study](2026/skyline-and-porch.md) separates measured roof profiles, relative estimates and inspection cameras. The [western street](../../alzbetina.md) adds address photographs for the setting. Its uncalibrated frontages remain separate from the fitted cathedral comparisons.
+
 | Source | Date | Camera | Observation and limits |
 | --- | --- | --- | --- |
 | [LM-KE01](https://domsvalzbety.sk/historia/) | 1877–1896, 1906 | — | The parish describes the three to five aisle change and replacement vaults during the Steindl works. A crypt followed under the north aisle in 1906. No dimensions. |

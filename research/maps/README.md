@@ -59,6 +59,7 @@ Some links open archives covering much of Slovakia. Check file sizes and coverag
 | MP-181 | dataset | 2025 | [East 2025 RGB archive 1, KOSICE_5-9](https://opendata.skgeodesy.sk/static/Ortofotomozaika_SR/3_cyklus_2023-2025/Ortofoto_2025_vychod_rgb_1.zip) | GKÚ Bratislava · Large archive. |
 | MP-182 | dataset | — | [Terrain DMR 5.0, first cycle](https://opendata.skgeodesy.sk/static/LLS/DMR5/DMR5_0_sjtsk03_bpv.zip) | GKÚ Bratislava · Large archive. |
 | MP-183 | dataset | — | [Surface DMP 1.0, first cycle](https://opendata.skgeodesy.sk/static/LLS/DMP1/DMP1_0_sjtsk03_bpv.zip) | GKÚ Bratislava · Large archive. |
+| MP-184 | dataset | — | [First-cycle LAS footprints by lot](https://opendata.skgeodesy.sk/static/LLS/Footprints/1_cyklus/las_footprints_s-jtsk03_1_cyklus_shp.zip) | ÚGKK SR · S-JTSK03. Lot 35 indexes three overlapping files at the cathedral. |
 | MP-168 | dataset | — | [Flight footprint archive](https://opendata.skgeodesy.sk/static/Ortofotomozaika_SR/prehlady-lms/lms_datum_snimkovania_3.zip) | opendata.skgeodesy.sk |
 | MP-163 | dataset | — | [OpenStreetMap extract](https://api.openstreetmap.org/api/0.6/map?bbox=21.294,49.352,21.320,49.378) | api.openstreetmap.org |
 | MP-174 | licence | — | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | opendatacommons.org |
