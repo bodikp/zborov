@@ -542,6 +542,56 @@ function altar(batch,x,z,scale){
   f.box('metal',gold,0,2.91,1.26,.88,.111,.14);
 }
 
+function entranceScreen(batch){
+  identify(batch,'interior.gallery.west.vestibule.doors');
+  // The two glazed leaves and narrower sidelights share the timber sill.
+  // Keep the closed screen under the gallery, clear of the outer doors.
+  const screen=face(batch,23.86,axis,-pi/2),oak='varnishedWood';
+  screen.box(oak,wood,0,.121,0,2.822,.132,.189);
+  for(const u of [-1.35,-.814,0,.814,1.35]){
+    const jamb=Math.abs(u)>1;
+    screen.box(oak,ebony,u,1.39,0,jamb?.161:.079,2.662,.172);
+    screen.box(oak,wood,u,1.418,.094,jamb?.086:.058,2.557,.065);
+  }
+  for(const sign of [-1,1])for(const main of [true,false]){
+    const u=sign*(main?.407:1.052),w=main?.77:.443;
+    screen.box(oak,wood,u,.572,0,w,1.03,.091);
+    screen.pane(oak,0x673822,u,.553,.053,w-.169,.668);
+    for(const direction of [-1,1]){
+      screen.box(oak,0x542e1c,u+direction*(w-.141)/2,.553,.067,.045,.753,.056);
+      screen.box(oak,0x542e1c,u,.553+direction*.364,.068,w-.109,.05,.052);
+    }
+    screen.box(oak,ebony,u,1.089,0,w,.108,.139);
+    screen.pane('glazing',0x849292,u,1.858,.009,w,1.468);
+    if(main){
+      screen.box(oak,ebony,u,2.156,0,w,.047,.083);
+      screen.box(oak,wood,u,1.833,0,.033,1.423,.073);
+      screen.box('metal',bronze,sign*.108,1.204,.13,.038,.363,.043);
+      for(const h of [1.063,1.341])screen.box('metal',bronze,sign*.108,h,.079,.033,.034,.114);
+    }
+  }
+  identify(batch,'interior.gallery.west.vestibule.fanlight');
+  for(const [y,w,h,d] of [[2.551,2.837,.123,.197],[2.647,2.935,.073,.276],
+    [2.768,2.839,.175,.184],[2.91,2.876,.119,.235],[2.995,2.942,.056,.308]])
+    screen.box(oak,y===2.768?0x653822:wood,0,y,0,w,h,d);
+  for(let j=-10;j<=10;j++)screen.box(oak,0x6f4028,j*.128,2.769,.099,.097,.103,.039);
+  screen.arch('glazing',0xd2ccb9,0,3.006,0,2.598,1.687,1.624,0);
+  for(const side of [-1,1]){
+    const head=t=>[side*1.299*(2*Math.cos(t*pi/3)-1),3.069+1.624*Math.sin(t*pi/3)/.8660254];
+    moulding(screen,oak,ebony,head,.006,.106,20);
+    moulding(screen,oak,wood,head,.083,.051,20);
+    const [end,top]=head(.553);
+    const fork=t=>[end*t*t,3.023+(top-3.023)*t];
+    moulding(screen,oak,wood,fork,.023,.066,16);
+    screen.box(oak,ebony,side*1.299,3.048,.004,.184,.111,.186);
+    for(let j=0;j<6;j++){
+      const u=.14+j*.227;
+      const rise=1.624*Math.sqrt(1-((1+u/1.299)/2)**2)/.8660254;
+      screen.box('metal',bronze,side*u,3.036+rise/2,-.048,.016,.063+rise,.019);
+    }
+  }
+}
+
 function gallery(batch){
   const f=face(batch,24.8,axis,-pi/2),back=face(batch,17,axis,-pi/2);
   cell(batch,16.8,24,axis-5.24,axis+5.24,'nave');
@@ -562,17 +612,9 @@ function gallery(batch){
   }
   // Pale transom behind the fork in the dark, free-standing screen.
   back.arch('skim',0xe1d6bd,0,2.61,.23,2.46,2.9,1.91,.08,wood);
-  for(const side of [-1,1]){
-    back.box('joinery',0x967b5b,.31*side,3.87,.285,.036,2.12,.044);
-    const head=t=>[side*.925*(2*Math.cos(t*pi/3)-1),2.84+1.984*Math.sin(t*pi/3)];
-    moulding(f,'joinery',ebony,head,-1.78,.113,19);
-    f.box('joinery',ebony,side*.925,1.47,-1.78,.222,2.84,.217);
-    // End the Y at the inner edge of the arched screen.
-    const fork=t=>[side*.568*t*t,2.58+1.414*t];
-    moulding(f,'joinery',ebony,fork,-1.78,.077,16);
-  }
-  f.box('joinery',ebony,0,2.671,-1.78,1.92,.186,.179);
-  f.box('joinery',ebony,0,1.42,-1.78,.159,2.41,.151);
+  for(const side of [-1,1])back.box('joinery',0x967b5b,.31*side,3.87,.285,.036,2.12,.044);
+  entranceScreen(batch);
+  identify(batch,'interior.gallery.west');
   for(let i=-2;i<=2;i++)back.box('joinery',wood,i*.48,3.48,.32,.068,1.81,.1);
   back.box('joinery',wood,0,3.1,.32,2.69,.096,.096);
   for(const s of [-1,1])for(let j=0;j<10;j++){

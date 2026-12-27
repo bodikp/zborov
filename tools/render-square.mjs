@@ -58,7 +58,7 @@ group.traverse(o=>{
   const indices=g.index?new Uint32Array(g.index.array):Uint32Array.from({length:position.count},(_,i)=>i);
   groups.push({key:o.name.split(' · ').pop(),count:position.count,indices:indices.length,
     color:map(m.map),normal:map(m.normalMap),orm:map(m.roughnessMap),
-    metalness:m.metalness,roughness:m.roughness,bump:m.normalScale?.x});
+    opacity:m.opacity,metalness:m.metalness,roughness:m.roughness,bump:m.normalScale?.x});
   writeSync(f,a);writeSync(f,indices);
 });
 closeSync(f);
