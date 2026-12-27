@@ -139,7 +139,7 @@ The central cells along z ≈ −24.7 and −18.7 improve. Both outer edges exte
 
 In KE-WM-25282218 the crossing needle ends above the clock tower. The first model comparison reverses their order. In the more distant KE-WM-10959273 the clock remains higher and the gap is overstated. These two photographs already have fitted cameras. The extra observations were made after inspecting the outputs. They are diagnostic only and do not increase any camera or validation count.
 
-Run `node places/sk/localities/kosice/crossing-height.mjs`. For each of the six cameras that used the tip, omit it and refit from the original seed with at least six other marks. Use the unchanged control set for the other two. In each case project the current axis (38.70, height, −9.50) and solve for the height that matches the vertical pixel coordinate of the tip. Report the horizontal error separately, positive to the right. Five earlier fit marks used x = 38.60. The same axis is used for all eight diagnostics. No separate check mark or reserved frame enters this procedure.
+For the round 41 result use `node places/sk/localities/kosice/crossing-height.mjs` at fda5771. For each of the six cameras that used the tip, omit it and refit from the original seed with at least six other marks. Use the unchanged control set for the other two. In each case project the current axis (38.70, height, −9.50) and solve for the height that matches the vertical pixel coordinate of the tip. Report the horizontal error separately, positive to the right. Five earlier fit marks used x = 38.60. The same axis is used for all eight diagnostics. No separate check mark or reserved frame enters this procedure.
 
 | Photograph | Source of tip | Pixel x, y | Other marks | Fit % | At 48 m, down px | Implied m | Remaining right px |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -153,6 +153,48 @@ Run `node places/sk/localities/kosice/crossing-height.mjs`. For each of the six 
 | KE-WM-73485574 | Omitted | 276, 8 | 6 | 0.909 | 10.7 | 48.61 | 18.3 |
 
 Seven inferred heights fall between 53.85 and 59.43 m. The close portal photograph gives 48.61 m. Its camera relies on six remaining controls low in the image and a large off-centre shift. The two fits below 1% disagree by 6.05 m. Their remaining horizontal errors are 64 and 18 pixels. Lens, camera distance, axis location and the identification of the tip all matter. The 47.4 m return is the maximum at sampled cells and cannot constrain the entire thin shaft. Keep the model at 48 m during this comparison. A surveyed height or a measured relation between the outer pins, shoulder and finial would discriminate between the alternatives.
+
+## Tip and louvres from the street
+
+In the full photograph KE-WM-11314642 the finial ends at (1262, 618). The earlier point at (1262.8, 638) is near the crossbar. Read the top shaft in the other originals again, from the upper left with no crop. Keep the six new observations distinct from the two additional observations outside the fit. The latter were made after looking at previous renders. All eight inform the model. None is a reserved validation view.
+
+| Frame | Top y | Centre of ball y | Foot of gold cone y | Louvre head y | Louvre sill y |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| KE-WM-11314642 | 618 | 685 | 745 | 1078 | 1133 |
+| KE-WM-11395408 | 283 | 315 | 341 | 496 | 521 |
+| KE-WM-192132 | 41 | 93 | 140 | 405 | 455 |
+| KE-WM-11372359 | 13 | 80 | 139 | 470 | 529 |
+| KE-WM-25282218 | 31 | 102 | 164 | 519 | 578 |
+
+Take the ball about two metres down from the tip. The foot of the cone is another 1.7–1.9 m down. In the two west views the slats extend roughly 1.6 m vertically. Their nearest face is proud of the axis. Compare the slatted stage to the 41.48 m median within the 1.5–2 m ring. Use y = 40.31–42.07 m for the slatted drum, a narrower collar, ribbed taper and gold cone, ball at y ≈ 53.25 m, then a slender shaft and cross to 55.20 m. The crossbar appears broad from Alžbetina and almost end-on from the south. The position and count of crockets are approximate. This is a model choice. Only a survey or classified high points can establish the absolute height.
+
+Run `node places/sk/localities/kosice/crossing-height.mjs` after the [two street marks](landmarks/ke-elisabeth/2026/registration.md#crossing-from-the-west-and-south). Hold the solved camera fixed between the two height projections. Positive residuals fall below the tip. The rightmost error uses the height inferred from the image row. Neither separate check marks nor reserved photos enter the solve.
+
+| Photograph | Source of tip | Pixel x, y | Other marks | Fit % | At 48 m, down px | At 55.2 m, down px | Implied m | Remaining right px |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| KE-WM-192132 | Omitted | 1188, 41 | 8 | 1.225 | 210.1 | 10.6 | 55.59 | 39.5 |
+| KE-WM-11372359 | Omitted | 1374, 13 | 15 | 1.709 | 330.3 | 114.3 | 59.11 | 90.4 |
+| KE-WM-8189793 | Omitted | 470, 72 | 9 | 1.781 | 123.8 | 50.6 | 60.69 | -7.4 |
+| KE-WM-11314642 | Omitted | 1262, 618 | 10 | 1.882 | 276.3 | 39.2 | 56.41 | 7.1 |
+| KE-WM-11395408 | Omitted | 1218, 283 | 9 | 1.430 | 110.3 | -0.4 | 55.18 | -21.2 |
+| KE-WM-10959273 | Additional | 113, 42 | 6 | 1.397 | 23.1 | -5.4 | 53.85 | -0.3 |
+| KE-WM-25282218 | Additional | 1520, 31 | 7 | 0.684 | 235.9 | -18.9 | 54.66 | 64.1 |
+| KE-WM-73485574 | Omitted | 277, 6 | 6 | 0.909 | 12.7 | -113.2 | 48.72 | 17.3 |
+
+Vertical disagreement falls in seven views. The close view KE-WM-73485574 is a counterexample. With the tip omitted the new shaft projects 113 px too high against the old 13 px too low. Its large vertical shift and short distance make an unstable combination. The remaining horizontal errors in the broad views also preclude reading 55.20 m as a measurement.
+
+### Check against fixed grid cells
+
+Use the original MP-182 and MP-183 windows with `--compare`. The added disk report groups every cell centre strictly inside each radius around (38.70, −9.50), including adjacent roof. No point is excluded when a spout replaces a patch of roof. The counts and terrain datum are common to both models. Errors in metres, relative to DMP minus DMR.
+
+| Radius, m | Cells | Earlier median absolute / P90 | Revised median absolute / P90 |
+| ---: | ---: | ---: | ---: |
+| 1.5 | 7 | 2.21 / 2.91 | 1.12 / 1.78 |
+| 2 | 13 | 2.16 / 2.93 | 0.82 / 1.81 |
+| 2.5 | 19 | 2.21 / 5.33 | 1.20 / 5.23 |
+| 3 | 29 | 2.32 / 4.93 | 1.87 / 4.57 |
+
+Selecting the 16 highest hits belonging to the spire at each revision gives a different comparison. Median absolute error falls from 2.19 to 1.07 m, while P90 rises from 4.21 to 4.60 m. Near (40.20, −10.92) the upper spout projects 5.56 m above the observed height. Near (37.34, −7.79) the apron is 6.08 m too low. A one-metre surface can bridge projecting fittings. These are in-sample checks and cannot establish the details of an individual fitting.
 
 ## St Michael’s Chapel and the south sightlines
 

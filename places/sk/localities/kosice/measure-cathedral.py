@@ -159,6 +159,17 @@ def main():
                     continue
                 print(f"{name} | {r} | {ring.sum()} | {np.median(height[ring]):.2f} / "
                       f"{np.nanmedian(predicted[ring[m]]):.2f}")
+        # A new spout can change which part wins the vertical ray.
+        # Compare the same survey cells across revisions, including every
+        # neighbouring part. Fail if the roof has a hole inside the cut.
+        radius = np.hypot(x[m]-38.7, z[m]+9.5)
+        print("Crossing disk | cells | median bias / median absolute error / P90 (m)")
+        for r in (1.5, 2, 2.5, 3):
+            delta = (predicted-height[m])[radius < r]
+            if not np.isfinite(delta).all():
+                raise ValueError("Missing surface under crossing")
+            print(f"{r:g} | {len(delta)} | {np.median(delta):.2f} / "
+                  f"{np.median(abs(delta)):.2f} / {np.percentile(abs(delta),90):.2f}")
     print("Region | cells | ground median | relative P05 / median / P95 / max | peak x,z")
     for name, left, right, top, bottom in [
         ('Žigmund', 15, 25, -27, -17), ('Matthias', 16, 24, -1, 7),

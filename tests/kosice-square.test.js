@@ -147,8 +147,16 @@ test('one 200 m scene has clear inspection cameras for the cathedral and all fro
 test('grid sampler reports the same named roof and top height as a vertical ray',async()=>{
   const {roofSurface}=await import('../places/sk/localities/kosice/roof-surface.mjs');
   const {partAt}=await import('../assets/architecture/batch.js');
-  const pts=[[38.51,-9.3],[29,-11.6],[48.32,-7.5],[20.3,-21.7],[81,10]];
+  const pts=[[38.51,-9.3],[29,-11.6],[48.32,-7.5],[20.3,-21.7],[81,10],
+    [38.704,-9.497],[38.31,-9.8],[40.24,-9.93],[38.7,-9.18]];
   const hits=roofSurface(pts);
+  const spire='landmark.sk.kosice.ke-elisabeth.exterior.roof.crossing-spire';
+  assert.equal(hits[5].id,spire+'.needle.finial.cross');
+  assert(Math.abs(hits[5].y-55.2)<1e-4);
+  assert.equal(hits[6].id,spire+'.needle');
+  assert.equal(hits[7].id,spire+'.lantern.louvres');
+  assert.equal(hits[8].id,spire+'.needle.finial.cross');
+  assert(hits[8].y<54.9);
   const {parts,group,dispose}=compose({materials:false});
   group.updateMatrixWorld(true);
   try{

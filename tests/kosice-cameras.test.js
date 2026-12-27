@@ -70,8 +70,14 @@ test('the skyline test omits the tip, saved pose and all separate checks from ea
   assert.equal(rows.filter(v=>v.omitted).length,6);
   assert(rows.every(v=>v.marks>=6&&Number.isFinite(v.height)));
   const altered=views.map(v=>({...v,pose:[],checks:[[NaN]],points:v.points.map(p=>
-    p[1]===48&&p[2]===-9.5?[p[0],p[1]+5,p[2],p[3],p[4]]:p)}));
+    p[1]>42&&p[2]===-9.5?[p[0],p[1]+5,p[2],p[3],p[4]]:p)}));
   assert.deepEqual(crossingHeights(altered),rows);
+  const worse=rows.filter(p=>Math.abs(p.revised)>=Math.abs(p.vertical));
+  assert.deepEqual(worse.map(row=>row.id),['KE-WM-73485574']);
+  for(const id of ['KE-WM-11314642','KE-WM-11395408']){
+    const {points}=views.find(v=>v.id===id);
+    assert(points.some(([x,y,z])=>x===-6.93&&y===0&&z===-11.16));
+  }
   const doc=readFileSync(new URL('../places/sk/localities/kosice/cathedral-survey.md',import.meta.url),'utf8');
   assert(doc.includes(heightTable(rows)));
 });

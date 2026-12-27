@@ -5,6 +5,8 @@ import {fileURLToPath} from 'node:url';
 import {project,refine} from '../../../../apps/asset-lab/landmark-camera.js';
 import {registerCathedral,meanError} from './register.mjs';
 
+const previousTip=48,currentTip=55.2;
+
 // Additional observations in full, oriented frames. These are the upper
 // ends of the slender shafts, above the sloping roof and ball.
 const extra=new Map([
@@ -35,17 +37,18 @@ export function crossingHeights(views){
     }
     const height=(low+high)/2;
     rows.push({id,u,v,omitted:tips.length>0,marks:control.length,
-      fit:meanError({...trial,pose}),vertical:at(48)[1]-v,height,horizontal:at(height)[0]-u});
+      fit:meanError({...trial,pose}),vertical:at(previousTip)[1]-v,
+      revised:at(currentTip)[1]-v,height,horizontal:at(height)[0]-u});
   }
   return rows;
 }
 
 export function heightTable(rows){
-  const lines=['| Photograph | Source of tip | Pixel x, y | Other marks | Fit % | At 48 m, down px | Implied m | Remaining right px |',
-    '| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |'];
+  const lines=['| Photograph | Source of tip | Pixel x, y | Other marks | Fit % | At 48 m, down px | At 55.2 m, down px | Implied m | Remaining right px |',
+    '| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |'];
   for(const p of rows){
     lines.push('| '+[p.id,p.omitted?'Omitted':'Additional',p.u+', '+p.v,p.marks,
-      p.fit.toFixed(3),p.vertical.toFixed(1),p.height.toFixed(2),p.horizontal.toFixed(1)].join(' | ')+' |');
+      p.fit.toFixed(3),p.vertical.toFixed(1),p.revised.toFixed(1),p.height.toFixed(2),p.horizontal.toFixed(1)].join(' | ')+' |');
   }
   return lines.join('\n');
 }

@@ -6,10 +6,10 @@ Across the current set, 18 of the 41 fitted views meet both the fit and separate
 
 ## Where to measure next
 
-- **The western approach needs depth control.** In KE-WM-11314642 the largest movement follows removal of mark 1 at the 59 m tower tip. In KE-WM-11395408 it follows removal of mark 8 at the 48 m crossing spire. The 19.30 m and 22.19 m displacements make these unsuitable for locating a street camera to metre precision. Keep the [measured crossing height](../../../cathedral-survey.md#lantern-and-collar--4f383b6). Seek street corners at intermediate distances and an independent focal estimate.
+- **The western approach needs depth control.** In KE-WM-11314642 the largest movement now follows removal of mark 8 at the tip of the crossing, a shift of 5.09 m. In KE-WM-11395408 it follows removal of mark 10 at Hlavná 32, a shift of 8.85 m that puts the tower door out of sight. Round 41 gave 19.30 m and 22.19 m. Survey an intermediate street corner and check the [spire profile](../../../cathedral-survey.md#tip-and-louvres-from-the-street).
 - **The close portal needs a section.** In KE-WM-11083245, leaving out mark 6 at the head of the stepped relief moves the eye 1.43 m and misses the discarded mark by 7.64% of image width. In KE-WM-53024365 and KE-WM-41185511 the largest shifts are 0.13 m and 0.16 m. Prefer these two when using the elevation to constrain proportions. Test projected depths separately.
-- **The other two sensitive fits within limits are KE-DSA-34 and KE-WM-73485574.** Verify the exposed south head behind the choir and the apex of the crossing spire. A small mean residual can coexist with uncertainty at the very top of a frame.
-- **Check the northwest tower against the original.** The highest omission error is 16.82% at mark 1 in KE-WM-192136. Its y = 55.60 m is below the model finial at 59 m. The [northwest tower check](#northwest-tower-check) identifies the cropped shaft and tests additional marks on this wall.
+- **The other two sensitive fits within limits are KE-DSA-34 and KE-WM-73485574.** Verify the exposed south head behind the choir. Removing the new tip in KE-WM-73485574 changes the eye by 8.22 m and misses the tip by 17.59% of width. A small mean residual can coexist with uncertainty at the very top of a frame.
+- **Check the northwest tower against the original.** The omission error is 16.82% at mark 1 in KE-WM-192136. Its y = 55.60 m is below the model finial at 59 m. The [northwest tower check](#northwest-tower-check) identifies the cropped shaft and tests additional marks on this wall.
 
 ## Northwest tower check
 
@@ -30,16 +30,16 @@ The largest eye movement under deletion falls from 2.27 to 0.87 m. The mean fit 
 
 Run `node places/sk/localities/kosice/camera-stability.mjs` to reproduce the table. For each row remove one fit point, reset the solver to its original pose and prior, refit the remaining points and project the omitted one. Repeat for every point. Values show the mean and maximum prediction error divided by full oriented width, then the greatest three-dimensional eye movement from the complete fit. Each mark number uses one-based order in the points array and belongs to the maximum immediately to its left.
 
-This gives 384 refits in 40 photographs. KE-WM-10959273 has exactly six controls, the solver minimum. Its dashes mean the test is unavailable. Check points and reserved photos never enter this calculation. The registered sources, points and cameras are unchanged. These figures measure sensitivity to individual observations under the existing model. They give no statistical confidence interval and cannot detect a bias shared by all marks.
+This gives 386 refits in 40 photographs. KE-WM-10959273 has exactly six controls, the solver minimum. Its dashes mean the test is unavailable. Check points and reserved photos never enter this calculation. The registered sources, points and cameras are unchanged. These figures measure sensitivity to individual observations under the existing model. They give no statistical confidence interval and cannot detect a bias shared by all marks.
 
 | Photo | Fit marks | Mean omitted % | Largest % | Mark | Largest eye shift, m | Mark |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| KE-WM-192132 | 9 | 2.37 | 7.86 | 3 | 0.24 | 3 |
-| KE-WM-11372359 | 16 | 2.48 | 9.08 | 3 | 2.35 | 3 |
-| KE-WM-8189793 | 10 | 2.99 | 11.03 | 3 | 2.97 | 3 |
+| KE-WM-192132 | 9 | 1.55 | 3.39 | 8 | 0.20 | 3 |
+| KE-WM-11372359 | 16 | 2.15 | 4.09 | 3 | 2.68 | 3 |
+| KE-WM-8189793 | 10 | 2.37 | 5.02 | 3 | 2.82 | 3 |
 | KE-WM-11119443 | 7 | 4.14 | 5.36 | 5 | 0.43 | 1 |
-| KE-WM-11314642 | 10 | 3.93 | 12.71 | 8 | 19.30 | 1 |
-| KE-WM-11395408 | 9 | 2.43 | 8.46 | 8 | 22.19 | 8 |
+| KE-WM-11314642 | 11 | 2.50 | 5.41 | 3 | 5.09 | 8 |
+| KE-WM-11395408 | 10 | 2.04 | 4.65 | 10 | 8.85 | 10 |
 | KE-WM-192136 | 9 | 6.17 | 16.82 | 1 | 2.27 | 8 |
 | KE-WM-11083245 | 8 | 1.76 | 7.64 | 6 | 1.43 | 6 |
 | KE-FM-335231 | 8 | 1.39 | 2.19 | 5 | 2.10 | 1 |
@@ -70,7 +70,7 @@ This gives 384 refits in 40 photographs. KE-WM-10959273 has exactly six controls
 | KE-WM-53024365 | 8 | 1.10 | 1.42 | 8 | 0.13 | 8 |
 | KE-WM-53530624 | 8 | 2.22 | 6.16 | 8 | 1.28 | 8 |
 | KE-WM-54777435 | 9 | 2.72 | 8.09 | 8 | 0.81 | 7 |
-| KE-WM-73485574 | 7 | 1.82 | 3.32 | 1 | 1.20 | 1 |
+| KE-WM-73485574 | 7 | 5.33 | 17.59 | 1 | 8.22 | 1 |
 | KE-WM-80649081 | 8 | 1.49 | 2.22 | 5 | 0.19 | 6 |
 | KE-WM-93843435 | 7 | 0.73 | 1.36 | 4 | 0.03 | 5 |
 | KE-WM-139698967 | 8 | 1.15 | 2.16 | 2 | 0.23 | 2 |

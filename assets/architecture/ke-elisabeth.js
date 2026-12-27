@@ -1643,59 +1643,107 @@ export function buildElisabeth(batch){
     identify(batch,s<0?'exterior.tower.sigismund':'exterior.tower.matthias');
     tower(batch,s<0);
   }
-  identify(batch,'exterior.roof.crossing-spire');
-  // KE-WM-11314642 shows daylight behind the lower posts. The core,
-  // louvres above them and paired projecting tips read in both south
-  // views. Keep the narrow peak and the eight outer pins on the DMP frame.
-  const copper=0x53615d;
-  turn(batch,38.7,-9.5,[[29.7,2.342],[32.62,2.396,copper,'patinatedSheet'],[33.14,2.017,base],
-    [33.34,2.079,bronze,'metal'],[33.461,1.18,copper,'patinatedSheet'],
-    [35.396,1.126,0x354241,'patinatedSheet'],[36.292,1.577,copper,'patinatedSheet'],
-    [36.818,1.661,0x36403b,'patinatedSheet']]);
-  turn(batch,38.7,-9.5,[[36.714,0],[36.714,2.186,bronze,'metal'],[37.11,2.096,base],
-    [37.35,2.221,bronze,'metal'],[37.613,1.806,0x505b5b,'patinatedSheet'],
-    [41.68,1.273,0x495352,'patinatedSheet'],[47.39,.082,0x685b59,'patinatedSheet'],[48,0,gold,'metal']]);
-  for(let i=0;i<8;i++){
-    const a=i*pi/4;
-    identify(batch,'exterior.roof.crossing-spire.lantern');
-    const f=face(batch,38.7-1.816*Math.sin(a),-9.5+1.816*Math.cos(a),a);
-    // Rib the octagonal apron where the two roof valleys join.
-    f.box('metal',copper,0,31.335,.382,.086,2.452,.17);
-    for(const t of [-1,1])f.box('metal',bronze,.483*t,31.379,.38,.049,2.343,.087);
-    for(let j=0;j<7;j++){
-      const y=37.62+j*.267;
-      f.quad('patinatedSheet',copper,[-.643,y,-.113],[.643,y,-.113],[.643,y+.173,-.295],[-.643,y+.173,-.295]);
-      f.box('metal',0x66706a,0,y,-.112,1.285,.037,.055);
-    }
-    f.pane('metal',0x1c2426,0,38.474,-.302,1.312,1.961);
-    for(const y of [37.529,39.426]){
-      f.box('metal',copper,0,y,-.125,1.456,.087,.342);
-      f.box('metal',bronze,0,y-.067,-.114,1.438,.058,.39);
-    }
-    for(const y of [36.541,39.348]){
-      f.strip('metal',copper,[.682,y],[1.024,y+.121],.233,.094);
-      f.box('metal',bronze,.734,y,.362,.122,.117,.694);
-    }
-    for(const s of [-1,1]){
-      f.box('metal',bronze,s*.691,35,.018,.176,3.812,.336);
-      f.strip('metal',bronze,[s*.659,33.412],[-s*.655,36.626],.043,.076);
-    }
-    ogee(f,'metal',0x453e37,0,35.481,.232,1.352,1.253,.091);
-    f.ring('metal',dark,0,34.963,.13,.296,.092,13);
-    identify(batch,'exterior.roof.crossing-spire.pinnacles');
-    const [x,,z]=f.point(.738,0,.058);
-    turn(batch,x,z,[[36.929,.23],[37.816,.231,bronze,'metal'],[38.145,.293,base,'metal'],
-      [39.85,.157,bronze,'metal'],[40.116,.181,base,'metal'],[42.14,.084,bronze,'metal'],
-      [42.26,.121,gold,'metal'],[42.675,0,bronze,'metal']],6);
-    identify(batch,'exterior.roof.crossing-spire');
-    for(let j=0;j<14;j++){
-      const t=j/14,y=37.61+9.76*t;
-      const path=v=>[38.7+(1.789-1.701*v)*Math.cos(a+pi/8),37.61+9.76*v,
-        -9.5+(1.789-1.701*v)*Math.sin(a+pi/8)];
-      const u=path(t),v=path(t+1/14),w=pt=>[pt[0]+.062*Math.sin(a+pi/8),pt[1],pt[2]-.062*Math.cos(a+pi/8)];
-      batch.quad('metal',0x373335,u,v,w(v),w(u));
-      if(!(j%2))turn(batch,u[0],u[2],[[y,.122],[y+.196,.024,bronze,'metal']]);
+  crossingSpire(batch);
+  interior(batch,aisles[1],aisles[3]);
+}
+
+// The lower frame is open below the eight spouts. The slatted drum is
+// higher, immediately below the windowed collar. See cathedral-survey.md.
+function crossingSpire(batch){
+  const x=38.7,z=-9.5,copper=0x53615d,edge=0x394644,sheet='patinatedSheet';
+  const part=s=>identify(batch,'exterior.roof.crossing-spire'+s);
+  part('');
+  turn(batch,x,z,[[29.7,2.342],[32.62,2.396,copper,sheet],[33.14,2.017,base],
+    [33.34,2.079,bronze,'metal'],[33.461,1.18,copper,sheet],
+    [35.396,1.126,0x354241,sheet],[36.292,1.577,copper,sheet],
+    [36.818,1.661,0x36403b,sheet]]);
+  part('.lantern');
+  turn(batch,x,z,[[36.714,0],[36.714,2.186,bronze,'metal'],[37.11,2.096,base],
+    [37.35,2.221,bronze,'metal'],[37.613,1.806,copper,sheet],
+    [39.34,1.591,edge,sheet],[39.44,1.746,copper,'metal'],
+    [40.22,1.71,edge,sheet],[40.31,1.828,copper,'metal']]);
+  part('.lantern.louvres');
+  turn(batch,x,z,[[40.28,1.528],[41.99,1.528,0x172121,sheet],
+    [42.07,1.846,copper,'metal'],[42.23,1.548,edge,sheet]]);
+  part('.collar');
+  turn(batch,x,z,[[42.2,1.55],[42.54,1.25,copper,sheet],[43.91,1.186,0x394342,sheet],
+    [44.32,1.092,copper,sheet],[44.42,1.17,bronze,'metal'],[44.8,1.081,edge,sheet]]);
+  part('.needle');
+  turn(batch,x,z,[[44.78,1.082],[51.4,.239,edge,sheet],
+    [51.46,.322,bronze,'metal'],[51.55,.29,copper,'metal']]);
+  part('.needle.finial');
+  turn(batch,x,z,[[51.52,.24],[52.82,.069,base,'metal'],[52.9,.119,gold,'metal'],
+    [53.07,.073,bronze,'metal'],[53.15,.143,bronze,'metal'],[53.25,.195,gold,'metal'],
+    [53.37,.176,gold,'metal'],[53.47,.053,base,'metal'],[53.52,.036,copper,'metal']]);
+  // Crossbar visible from Alžbetina, almost edge on from the chapel.
+  part('.needle.finial.cross');
+  const cross=face(batch,x,z,pi/2);
+  cross.box('metal',edge,0,54.335,0,.047,1.73,.053);
+  cross.box('metal',edge,0,54.72,0,.848,.049,.051);
+  for(const s of [-1,1]){
+    cross.ring('metal',edge,0,54.72,s*.02,.136,.032,12);
+    for(const [u,y] of [[s*.291,54.72],[0,54.72+s*.28]]){
+      cross.box('metal',bronze,u,y,0,.103,.102,.069);
     }
   }
-  interior(batch,aisles[1],aisles[3]);
+  for(let i=0;i<8;i++){
+    const a=i*pi/4;
+    const panel=r=>face(batch,x-r*Math.sin(a),z+r*Math.cos(a),a);
+    const f=panel(1.816);
+    part('.lantern');
+    f.box('metal',copper,0,31.335,.382,.086,2.452,.17);
+    for(const t of [-1,1])f.box('metal',bronze,.483*t,31.379,.38,.049,2.343,.087);
+    f.box('metal',bronze,.691,35.05,.018,.176,3.832,.336);
+    for(const s of [-1,1])f.strip('metal',bronze,[s*.659,33.412],[-s*.655,36.626],.043,.076);
+    ogee(f,'metal',0x453e37,0,35.481,.232,1.352,1.253,.091);
+    f.ring('metal',dark,0,34.963,.13,.296,.092,13);
+    part('.pinnacles');
+    const [u,,v]=f.point(.778,0,.206);
+    turn(batch,u,v,[[35.82,.109],[36.72,.181,bronze,'metal'],[36.929,.23,copper,sheet],
+      [37.816,.218,bronze,'metal'],[38.145,.245,base,'metal'],[38.94,.104,copper,sheet],
+      [39.19,.131,bronze,'metal'],[39.574,.044,copper,sheet],[39.68,.093,gold,'metal'],
+      [39.93,0,bronze,'metal']],6);
+    const g=panel(1.539);
+    ogee(g,'metal',bronze,0,37.47,.165,1.23,1.412,.122);
+    for(const side of [-1,1]){
+      g.strip('metal',copper,[side*.45,39.606],[-side*.45,40.155],.097,.073);
+    }
+    g.ring('metal',base,0,39.88,.1,.189,.053,8);
+    part('.lantern.louvres');
+    g.box('metal',bronze,.647,41.18,.001,.102,1.846,.232);
+    for(let j=0;j<7;j++){
+      const y=40.345+j*.237;
+      g.quad(sheet,copper,[-.591,y,.124],[.591,y,.124],[.591,y+.19,-.096],[-.591,y+.19,-.096]);
+      g.box('metal',0x66706a,0,y,.124,1.182,.033,.052);
+    }
+    part('.lantern.spouts');
+    const s=panel(0);
+    for(const [h,r,length] of [[36.65,1.721,1.202],[41.981,1.442,.956]]){
+      s.box('metal',bronze,0,h,r+length*.5,.149,.111,length);
+      s.box('metal',copper,0,h-.041,r+.325,.108,.145,.71);
+      s.box('metal',edge,0,h-.041,r+length,.187,.146,.108);
+    }
+    part('.collar');
+    const q=panel(1.122);
+    q.pane('metal',edge,0,43.163,.071,.547,1.174);
+    ogee(q,'metal',copper,0,42.493,.107,.851,1.354,.079);
+    q.ring('metal',bronze,0,44.182,.014,.174,.054,10);
+    const [px,,pz]=q.point(.584,0,.266);
+    turn(batch,px,pz,[[42.085,.104],[42.9,.125,edge,sheet],[43.176,.069,bronze,'metal'],
+      [43.27,.135,copper,'metal'],[43.473,0,bronze,'metal']],6);
+    // Follow each arris of the sheet roof to the change of
+    // pitch below the gold cone. The small projecting tips are crockets.
+    part('.needle.ribs');
+    const angle=a+pi/8,cs=Math.cos(angle),sn=Math.sin(angle);
+    const pt=(t,d=0)=>{
+      const r=1.091-.843*t;
+      return [x+r*cs-d*sn,44.78+6.62*t,z+r*sn+d*cs];
+    };
+    batch.quad('metal',bronze,pt(0,-.037),pt(0,.037),pt(1,.037),pt(1,-.037));
+    for(let n=0;n<14;n++){
+      const t=(n+.33)/14,[X,y,Z]=pt(t);
+      turn(batch,X,Z,[[y,.061],[y+.104,.1,edge,'metal'],[y+.132,.081,copper,'metal'],
+        [y+.213,.026,bronze,'metal']],5);
+    }
+  }
 }
