@@ -75,15 +75,16 @@ function ribbons(f,y,depth,spread){
       f.quad('skim',j%2?0xffe6cc:0xa12c2d,q(0,0),q(.058,.036),q(.072,0),q(.05,-.036));
     }
     if(j%2)continue;
-    const len=.48+.731*Math.abs(Math.sin(j*3.61)),curl=.124*Math.sin(j+.3);
+    const len=.16+.43*Math.abs(Math.sin(j*3.61))+(Math.abs(u)>.39&&j%3===0?.32:0);
+    const curl=.074*Math.sin(j+.3);
     const point=(t,w)=>{
       const over=Math.min(1,t*2.5),drop=Math.max(0,t-.4)/.6;
       return [u+curl*Math.sin(t*5)+w*Math.cos(t*2+j*.24),
-        y+.162-.517*over**2-drop*len+.022*Math.sin(t*13+j),
+        y+.162-.32*over**2-drop*len+.022*Math.sin(t*13+j),
         v+(depth+.128-v)*Math.sin(over*pi/2)+drop*.054+.036*Math.sin(t*9+j)+w*Math.sin(t*2+j*.24)];
     };
     for(let k=0;k<16;k++)for(let i=0;i<3;i++){
-      const lo=(i-1.5)*.031,hi=lo+.031;
+      const lo=(i-1.5)*.025,hi=lo+.025;
       f.quad('skim',[0xa52221,0xfff4dc,0x2a6944][i],point(k/16,lo),point(k/16,hi),
         point((k+1)/16,hi),point((k+1)/16,lo));
     }
@@ -93,43 +94,68 @@ function ribbons(f,y,depth,spread){
 // Rákóczi crypt. The arms and inscriptions have no measured templates.
 function crypt(batch){
   const d=elevation(batch),floor=-5.1,z=-19.2;
-  d.box('limestoneFlags',0xf5dcb9,49,floor-.1,z,9,.2,9);
-  d.box('skim',pale,49,-.54,z,9,.2,9);
+  // The paired views constrain the three west ends and the broad arch.
+  // The west wall is a cutoff behind the wider lens. Its access is unknown.
+  d.box('limestoneFlags',0xd7bd9d,48.2,floor-.1,z,10.6,.2,9);
+  d.box('skim',pale,48.2,-.54,z,10.6,.2,9);
   for(const s of [-1,1]){
-    d.box('skim',pale,49,-2.8,z+s*4.42,9,4.62,.18);
-    d.box('skim',pale,49+4.4*s,-2.8,z,.19,4.62,9);
+    d.box('skim',0xcebfa4,48.2,-2.8,z+s*4.42,10.6,4.62,.18);
+    d.box('skim',0xc4b7a4,48.2+s*5.21,-2.8,z,.19,4.62,9);
   }
-  for(const s of [-1,1])for(const x of [44.7,49,53.32]){
-    turn(batch,x,z+s*1.44,[[floor,.185],[floor+.37,.187,pale],[floor+2.23,.13,0xbfb9a9],
-      [floor+2.44,.22,pale]]);
-  }
-  // Six contiguous groin vaults. Each arris reaches a post at the
-  // intersection of the two barrels. No vertical curtain between bays.
-  for(const x of [46.8,51.2])for(let i=-1;i<=1;i++){
-    const c=z+i*2.88;
-    const web=(u,v,drop=0)=>{
-      const arch=t=>Math.sqrt(Math.max(0,1-t*t))*(1-.17*Math.abs(t));
-      return [x+u*2.2,floor+2.23+1.862*Math.max(arch(u),arch(v))-drop,c+v*1.44];
-    };
-    for(let j=0;j<24;j++)for(let k=0;k<24;k++){
-      const u=j/12-1,v=k/12-1,q=1/12;
-      d.quad('skim',0xe0d8c7,web(u,v),web(u+q,v),web(u+q,v+q),web(u,v+q));
-    }
-    for(const s of [-1,1])for(const t of [-1,1])for(let j=0;j<16;j++){
-      const a=j/16,b=(j+1)/16;
-      for(const sign of [-1,1]){
-        const p=(k,r)=>[x+s*k*2.2+sign*r*.052,web(k,k,r?.019:.115)[1],c+t*k*1.44-sign*r*s*t*.067];
-        d.quad(stone,sign>0?0xb9ad96:0xd9cdb6,p(a,0),p(b,0),p(b,1),p(a,1));
+  const arch=48.37;
+  // A continuous splayed soffit with stone voussoirs on both faces.
+  for(const side of [-1,1]){
+    turn(batch,arch,z+side*2.595,[[floor,.166],[floor+.4,.164,pale],
+      [floor+.5,.123,0xbda993],[floor+2.18,.123,pale],[floor+2.25,.178,0xc8c1b6]]);
+    for(let j=0;j<24;j++){
+      const end=t=>[Math.cos(t*pi/48),Math.sin(t*pi/48)];
+      function p(t,r,u){
+        const [c,v]=end(t);
+        return [arch+u,floor+2.237+(1.15+r)*v,z+side*(2.45+r)*c];
       }
-      const rib=(k,r)=>web(s*(1-r*.032),t*k,.092);
-      d.quad(stone,0xb9af9c,rib(a,0),rib(a,1),rib(b,1),rib(b,0));
+      const tint=[0xb5ad9e,0xbdb5a7,0xb8aea0,0xbfb8ab][Math.floor(j/4)%4];
+      d.quad(stone,tint,p(j,0,-.235),p(j+1,0,-.235),p(j+1,0,.235),p(j,0,.235));
+      for(const u of [-.235,.235]){
+        d.quad(stone,tint,p(j,0,u),p(j+1,0,u),p(j+1,.253,u),p(j,.253,u));
+        d.quad(stone,0x807768,p(j,.25,u),p(j+1,.25,u),p(j+1,.25,0),p(j,.25,0));
+      }
     }
-    turn(batch,x,c,[[floor+3.87,.03],[floor+3.981,.158,bronze],[floor+4.11,.136,pale]]);
+  }
+  // Three adjoining webs spring from the back wall above the lids.
+  // Keep both visible passages free of freestanding shafts.
+  for(let i=-1;i<=1;i++){
+    const c=z+i*2.88;
+    const web=(u,v)=>{
+      const w=i*2.88+v*1.44;
+      const hood=1.186*Math.sqrt(Math.max(0,1-(w/2.57)**2))+.32+.56*Math.sin(pi*u);
+      const cell=1.968*Math.sqrt(Math.max(0,1-v*v))+.24*Math.sin(pi*u);
+      const rise=Math.max(hood*(1-u**3),cell*Math.min(1,.61+1.6*u));
+      return [arch+u*4.96,floor+2.035+rise,c+v*1.44];
+    };
+    for(let j=0;j<12;j++)for(let t=-12;t<12;t++){
+      const a=j/12,b=t/12,q=1/12;
+      d.quad(stone,0xd2c3ac,web(a,b),web(a+q,b),web(a+q,b+q),web(a,b+q));
+    }
+    for(const side of [-1,1])for(let j=0;j<20;j++){
+      function rib(t,r,h){
+        const u=t/20,pt=web(.995-u*.55,side*(1-u**1.33));
+        return [pt[0]+r*.08,pt[1]-h,pt[2]+r*side*.153];
+      }
+      for(const r of [-1,1])d.quad(stone,r>0?0xa39380:0xb9a790,
+        rib(j,r,.012),rib(j+1,r,.012),rib(j+1,0,.135),rib(j,0,.135));
+    }
+  }
+  // Adjoining cells share a corbel. Duplicate coplanar faces shadow
+  // one another in Cycles even when the live material looks sound.
+  for(const offset of [-4.32,-1.44,1.44,4.32]){
+    const g=elevation(batch,wall(53.32,z+offset,pi/2));
+    for(const [y,w,h] of [[1.61,.18,.83],[1.986,.244,.13],[2.087,.303,.083]])
+      g.box(stone,0xb6a996,0,floor+y,0,w,h,w*.79);
   }
   identify(batch,'interior.crypt.tombs');
   // The wider photograph catches the end of a warmer tomb at the right.
   // The long shield face is visible from the central aisle.
-  const side=elevation(batch,wall(47.61,z+3.44,pi));
+  const side=elevation(batch,wall(47.31,z+2.78,pi));
   for(const [y,w,h,depth] of [[.078,3.2,.156,1.61],[.231,2.96,.151,1.46],[.59,2.53,.32,1.14],
     [.943,2.83,.437,1.294],[1.188,3.01,.112,1.362],[1.32,2.931,.148,1.29],[1.484,2.832,.184,1.141]]){
     side.box(stone,0xc3a170,0,floor+y,0,w,h,depth);
@@ -141,38 +167,64 @@ function crypt(batch){
   }
   ribbons(side,floor+1.55,.59,1.16);
   for(let i=-1;i<=1;i++){
-    const x=i?51.07:51.49,c=z+i*2.32,f=elevation(batch,wall(x,c,pi/2)),h=i?1.44:1.73;
-    for(const [y,w,a] of [[.08,1.52,.16],[.25,1.43,.18],[.56,1.25,.53],[.84,1.33,.1],[.945,1.46,.11],
-      [(1+h)/2,1.38,h-1],[h,1.54,.14]])f.box(stone,pale,0,floor+y,0,w,a,w+1.23);
-    // Profiled barrel lids above the level shoulder course.
-    for(const s of [-1,1])for(let j=0;j<14;j++){
-      const p=(k,t)=>[s*.77*Math.cos(k*pi/28),floor+h+.064+.463*Math.sin(k*pi/28),t*1.38];
-      f.quad(stone,pale,p(j,-1),p(j+1,-1),p(j+1,1),p(j,1));
+    // The side chests are narrower and project further towards the viewer.
+    const radius=i?.525:.75,h=i?1.21:1.765,depth=i?1.245:1.375;
+    const x=50.115-(i?.975:0)+depth,c=z+i*2.255,f=elevation(batch,wall(x,c,pi/2));
+    const tiers=[[0,1],[.147,1],[.156,.95],[.177,.94],[.34,.94],[.377,.865],
+      [.448,.854],[.49,.81],[h*.555,.73],[h*.606,.732],[h*.637,.82],
+      [h*.659,.861],[h*.71,.963],[h*.86,.995],[h-.145,.991],
+      [h-.126,.941],[h-.106,.991],[h,.991]];
+    for(let j=1;j<tiers.length;j++){
+      const row=([y,r])=>[[1,1],[-1,1],[-1,-1],[1,-1]].map(([u,v])=>
+        [u*r*radius,floor+y,v*(depth+(r-1)*.75)]);
+      const lo=row(tiers[j-1]),hi=row(tiers[j]);
+      for(let t=0;t<4;t++)f.quad(stone,j%4===0?0xceb99c:0xd9c4aa,lo[t],lo[(t+1)%4],
+        hi[(t+1)%4],hi[t],j===2||j===12?.62:.92);
+    }
+    const lift=i?.238:.347;
+    for(const s of [-1,1])for(let j=0;j<18;j++){
+      const p=(k,t)=>[s*radius*.978*Math.cos(k*pi/36),floor+h+lift*Math.sin(k*pi/36),t*(depth-.017)];
+      f.quad(stone,0xbca889,p(j,-1),p(j+1,-1),p(j+1,1),p(j,1));
       for(const t of [-1,1]){
-        const ctr=[0,floor+h+.063,t*1.38];
+        const ctr=[0,floor+h,t*(depth-.017)];
         f.quad(stone,pale,ctr,p(j,t),p(j+1,t),p(j+1,t));
-        const rim=k=>[p(k,t)[0]*1.012,p(k,t)[1]+.009,t*1.382];
-        f.quad(stone,0xbab2a3,rim(j),rim(j+1),p(j+1,t*.968),p(j,t*.968));
+        const rim=k=>[p(k,t)[0]*1.01,p(k,t)[1]+.009,t*depth];
+        f.quad(stone,0xa69680,rim(j),rim(j+1),p(j+1,t*.968),p(j,t*.968));
       }
     }
-    f.ring(stone,0xc2b69e,0,floor+(h+1)/2,1.314,.21,.045,16);
-    if(!i)for(const s of [-1,1]){
-      const a=[0,floor+1.132],b=[s*.208,floor+1.28],c=[s*.208,floor+1.583];
-      f.quad(stone,0xb7a58a,[...a,1.338],[...b,1.338],[...c,1.338],[0,c[1],1.338]);
-      f.strip(stone,pale,a,b,1.35,.032);
-      f.strip(stone,pale,b,c,1.35,.032);
+    // Raised scroll and shield outlines only. No invented inscription.
+    const w=i?.157:.277,Y=floor+h*.815;
+    // Incised bands run right across the face and down the sides.
+    for(const y of [h*.698,h-.138,h-.074]){
+      f.box(stone,0xb29c83,0,floor+y,depth-.006,radius*1.986,.028,.049);
+      for(const side of [-1,1])f.box(stone,0xbca689,side*radius*.981,floor+y,0,.044,.028,depth*2);
+    }
+    for(const side of [-1,1]){
+      const edge=(t,r=1)=>[w*r*side*(1-t**3),Y+w*r*(.8-1.9*t)];
+      for(let j=0;j<9;j++){
+        const a=edge(j/9),b=edge((j+1)/9);
+        if(!i){
+          const r=j/9;
+          f.quad(stone,0xc2ac8f,[0,Y+w*(.8-1.9*r),depth+.021],[...a,depth+.021],
+            [...b,depth+.021],[0,Y+w*(.8-1.9*(j+1)/9),depth+.021]);
+        }
+        f.strip(stone,0xab9779,a,b,depth+.03,.031);
+        f.strip(stone,0xe6d7ba,edge(j/9,.91),edge((j+1)/9,.91),depth+.043,.021);
+      }
+      f.strip(stone,0xa99681,edge(0),[0,Y+w*.925],depth+.031,.034);
+      f.ring(stone,0xcbb499,side*w*.57,Y+w*.872,depth+.053,.081,.017,14);
     }
     if(!i)for(let j=0;j<32;j++){
       const a=j*tau/32;
-      const u=.52*Math.cos(a),y=floor+.614+.46*Math.sin(a);
+      const u=.446*Math.cos(a),y=floor+.492+.366*Math.sin(a);
       for(let k=0;k<5;k++){
         const b=a+k*tau/5;
-        const pt=(r,w)=>[u+r*Math.cos(b)+w*Math.sin(b),y+r*Math.sin(b)-w*Math.cos(b),1.51+.063*k/5];
+        const pt=(r,w)=>[u+r*Math.cos(b)+w*Math.sin(b),y+r*Math.sin(b)-w*Math.cos(b),1.612+.063*k/5];
         f.quad('joinery',k%2?0x364626:0x4e5633,pt(0,0),pt(.088,.041),pt(.142,0),pt(.071,-.052));
-        if(j%3===0)f.ring('skim',j%2?0xf9e4cc:0x9e1f21,u+.049*Math.cos(b),y+.05*Math.sin(b),1.599,.024,.046,8);
+        if(j%3===0)f.ring('skim',j%2?0xf9e4cc:0x9e1f21,u+.049*Math.cos(b),y+.05*Math.sin(b),1.674,.024,.046,8);
       }
     }
-    ribbons(f,floor+h+.51,1.38,.643);
+    ribbons(f,floor+h+lift,depth,radius*.89);
   }
 }
 
