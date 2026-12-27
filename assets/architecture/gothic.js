@@ -398,3 +398,24 @@ export function cuspedArch(f,x,y,z,width,rise,r,foils=3,colour=0xded4c1){
     }
   }
 }
+
+// A group of three or four lobes cut into a window head. Centre each
+// glass piece on one particular jewel in the shared 4 by 3 leaded tile.
+// The inner border is a lead came. The outer bevel returns into the wall.
+export function foilLight(f,x,y,z,r,lobes,rotation,jewel,stone=0xd6c9b5){
+  const segments=lobes*12,step=2*Math.PI/segments;
+  const span=i=>r*(.808+.192*Math.cos(i*step*lobes));
+  const point=(i,w,d)=>[x+w*Math.sin(i*step+rotation),y+w*Math.cos(i*step+rotation),z+d];
+  const centre=point(0,0,0);
+  for(let i=0;i<segments;i++){
+    const a=point(i,span(i),0),b=point(i+1,span(i+1),0);
+    const uv=([u,v])=>[(jewel%4+.5+.322*(u-x)/r)*.6,
+      (Math.floor(jewel/4)+.5+.322*(v-y)/r)*.8];
+    f.quad('leadedLight',0xffffff,centre,a,b,b,1,[uv(centre),uv(a),uv(b),uv(b)]);
+    for(const [width,depth,next,back,colour] of [[1,0,1.056,.035,0x5c514b],
+      [1.056,.035,1.136,.126,0xb2a395],[1.136,.126,1.264,.163,stone]]){
+      const p=(j,w,h)=>point(j,span(j)+(w-1)*r,h);
+      f.quad('carvedStone',colour,p(i,width,depth),p(i+1,width,depth),p(i+1,next,back),p(i,next,back));
+    }
+  }
+}

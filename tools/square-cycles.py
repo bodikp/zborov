@@ -40,7 +40,7 @@ def light_nave(scene, *args):
                (52.3, 6.3, 9.6, 263, warm, 1.25), (61.5, 9.5, 6.9, 335, warm, 1.25)]
     lights += [(48.2, 19.4, -2.54, 85, warm, .85),
                (50.6, 16.8, -2.82, 32, daylight, .64), (50.6, 21.6, -2.82, 32, daylight, .64), (38.6, -3.15, 5.83, 62, daylight, .36), (18, 22, 37.5, 400, daylight, .82),
-               (22, 23.8, 37.2, 340, warm, .72), (20, 9.5, 4, 245, warm, .94)]
+               (22, 23.8, 37.2, 340, warm, .72), (22.36, 9.5, 3.915, 46, warm, .32)]
     for i, (x, depth, height, energy, tint, radius) in enumerate(lights):
         lamp = bpy.data.lights.new('Reflected daylight', 'POINT')
         lamp.energy = energy

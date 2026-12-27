@@ -381,7 +381,7 @@ export function cathedralLights(){
   // from the side of the nave, clear of its gilded face.
   return [[38.95,6.96,-9.5,0xffddb1,26,12],[38.95,3.13,-9.5,0xffe2bd,2.4,7],[42,12,-6.1,0xe6f1ff,72,14],
     // Fill behind the entrance screen, as in the Cycles interior.
-    [20,4,-9.5,0xffe0ac,27,11],
+    [22.36,3.915,-9.5,0xffde86,2.84,5.75],
     [52.3,9.6,-6.3,0xffdfab,30,11],[61,8,-9.5,0xffebc3,71,10],
     [49,-2.4,-19,0xffd3a5,9,5],[18,37.5,-22,0xc7e2ff,12,5]]
     .map(([x,y,z,tint,power,range])=>{

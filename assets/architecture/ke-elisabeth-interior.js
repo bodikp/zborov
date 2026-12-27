@@ -2,7 +2,7 @@
 // nominal paving. See the 2026 decisions for the limits of each reconstruction.
 import {pewPlatform,pewRow} from './church-pew.js';
 import {identify} from './ke-elisabeth-parts.js';
-import {moulding,ogee,openPinnacle,paintedLancets,vaultRib,fourLightHead} from './gothic.js';
+import {moulding,ogee,foilLight,openPinnacle,paintedLancets,vaultRib,fourLightHead} from './gothic.js';
 import {armStar,choirVault} from './ke-elisabeth-vaults.js';
 import {oratory,stairFront} from './ke-elisabeth-oratory.js';
 import {northInterior} from './ke-elisabeth-north.js';
@@ -592,6 +592,40 @@ function entranceScreen(batch){
   }
 }
 
+function loftGlass(batch,back){
+  for(const upper of [true,false]){
+    identify(batch,'interior.gallery.west.windows.'+(upper?'upper':'lower'));
+    const sill=upper?16.44:7.42,w=upper?5.8:2.87,top=upper?23.38:12.89;
+    const h=top-sill,rise=w*.737;
+    back.arch('carvedStone',0xc1b7a7,0,sill,.075,w,h,rise,.108,ash);
+    for(const s of [-1,1])for(const k of [0,1]){
+      const head=t=>[s*(w/2+.183*k)*(2*Math.cos(t*pi/3)-1),
+        top-rise+(rise+.205*k)*Math.sin(t*pi/3)/.8660254];
+      moulding(back,'carvedStone',k?0xcac0b6:ash,head,.16+.09*k,k ? .093 : .101,16);
+    }
+    const count=upper?5:3,pitch=(w-.241)/count,light=upper?3.469:3.153;
+    for(let j=0;j<count;j++){
+      const u=(j-(count-1)/2)*pitch;
+      back.arch('leadedLight',0xffffff,u,sill,.107,pitch-.128,light,pitch*.76,.056,0xb3a99a);
+      if(j)back.box('carvedStone',chalk,u-pitch/2,sill+(light-.57)/2,.186,.114,light-.57,.224);
+      for(let i=1;i<6;i++)back.pane('metal',ebony,u,sill+.516*i,.123,pitch-.125,.023);
+    }
+    if(upper){
+      // A central quatrefoil with four trefoils at the cardinal points.
+      foilLight(back,0,21.59,.102,.608,4,pi/4,3);
+      for(let i=0;i<4;i++){
+        const a=i*pi/2;
+        foilLight(back,1.113*Math.sin(a),21.59+1.113*Math.cos(a),.102,.475,3,a,0);
+      }
+      for(const s of [-1,1])foilLight(back,s*1.18,20.44,.102,.456,4,pi/4,2);
+    }else{
+      foilLight(back,0,11.972,.098,.392,3,0,1);
+      foilLight(back,0,11.116,.098,.371,3,pi,1);
+      for(const s of [-1,1])foilLight(back,s*.648,11.568,.098,.371,4,0,0);
+    }
+  }
+}
+
 function gallery(batch){
   const f=face(batch,24.8,axis,-pi/2),back=face(batch,17,axis,-pi/2);
   cell(batch,16.8,24,axis-5.24,axis+5.24,'nave');
@@ -602,18 +636,25 @@ function gallery(batch){
   for(const s of [-1,1])elevation(batch).box('skim',chalk,20.5,15.46,axis+5.26*s,7.22,16,.28);
   // The upper glass sits behind the pipework. A pale section of the
   // west wall separates it from the small light seen through the case.
-  glass(back,0,16.44,5.8,6.94,5);
-  glass(back,0,7.42,2.46,4.93,3);
+  loftGlass(batch,back);
+  identify(batch,'interior.gallery.west.vestibule.cross');
+  // The cross hangs on the left when facing west. The north bay has
+  // no equivalent cross in either of the two independent visits.
+  back.box('joinery',ebony,-3.79,2.632,.16,.122,4.372,.13);
+  back.box('joinery',ebony,-3.79,3.8,.16,1.81,.126,.138);
+  identify(batch,'interior.gallery.west.vestibule.outer');
   back.arch('boards',ebony,0,.06,.19,3.7,6.72,2,.23,ash);
   for(const s of [-1,1]){
-    back.box('joinery',ebony,s*2.83,2.41,.16,.124,3.58,.13);
-    back.box('joinery',ebony,s*2.83,3.22,.16,1.35,.126,.138);
     for(let i=0;i<3;i++)back.box('joinery',wood,s*(.24+i*.484),1.43,.27,.064,2.68,.062);
   }
   // Pale transom behind the fork in the dark, free-standing screen.
-  back.arch('skim',0xe1d6bd,0,2.61,.23,2.46,2.9,1.91,.08,wood);
+  back.arch('skim',0x937e60,0,2.61,.23,2.46,2.9,1.91,.08,wood);
   for(const side of [-1,1])back.box('joinery',0x967b5b,.31*side,3.87,.285,.036,2.12,.044);
   entranceScreen(batch);
+  identify(batch,'interior.gallery.west.vestibule.lamp');
+  turn(batch,22.36,axis,[[3.68,.008],[3.71,.125,bronze,'metal'],[3.76,.086,bronze,'metal'],
+    [4.14,.121,0xffedb2,'skim'],[4.22,.17,bronze,'metal'],[4.29,.038,bronze,'metal'],
+    [4.31,.009,bronze,'metal'],[5.94,.009,ebony,'metal']],12);
   identify(batch,'interior.gallery.west');
   for(let i=-2;i<=2;i++)back.box('joinery',wood,i*.48,3.48,.32,.068,1.81,.1);
   back.box('joinery',wood,0,3.1,.32,2.69,.096,.096);
