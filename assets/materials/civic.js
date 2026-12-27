@@ -11,7 +11,7 @@ export const civicFinishes={
   // Larger fields break short repeats. Sizes and uses in scenes/locations/kosice/cathedral-square/2026/README.md.
   dressedCourse:{id:'material.masonry.sandstone.dressed',en:'Mixed dressed stone',sk:'Zmiešané kvádre',base:'sandstone',repeat:4.8,rough:.95,bump:.78,size:512},
   diamondSlate:{id:'material.roof.slate.diamond',en:'Diamond tile lattice',sk:'Kosoštvorcová mriežka',base:'beaver',repeat:4.8,rough:.67,bump:.8,size:512},
-  diagonalFlags:{id:'material.paving.stone.diagonal',en:'Polished diagonal paving',sk:'Leštená diagonálna dlažba',base:'smooth',repeat:3.48,rough:.63,bump:.25,size:1024},
+  diagonalFlags:{id:'material.paving.stone.diagonal',en:'Polished diagonal paving',sk:'Leštená diagonálna dlažba',base:'smooth',repeat:3.48,rough:.7,bump:.26,size:1024},
   limestoneFlags:{id:'material.paving.limestone.honed',en:'Honed limestone squares',sk:'Brúsená vápencová dlažba',base:'smooth',repeat:3.6,rough:.85,bump:.19,size:512},
   leadedLight:{id:'material.glass.leaded.coloured',en:'Leaded coloured glass',sk:'Farebná vitráž',base:'enamel',repeat:2.4,rough:.44,bump:.42,size:512,glow:.84},
   paintedLight:{id:'material.glass.leaded.painted',en:'Painted lancet glass',sk:'Maľovaná vitráž',base:'enamel',repeat:2.4,rough:.48,bump:.24,size:512,glow:2.51},
@@ -34,6 +34,12 @@ const recipes=createRegistry(civicModels);
 
 const fract=x=>x-Math.floor(x);
 const rand=(i,j)=>fract(Math.sin(17.11*i+85.31*j)*13037.7);
+function stoneNoise(x,y){
+  const a=Math.floor(x),b=Math.floor(y),smooth=t=>t*t*(3-2*t);
+  const u=smooth(x-a),v=smooth(y-b);
+  const row=j=>(1-u)*rand(a,j)+u*rand(a+1,j);
+  return (1-v)*row(b)+v*row(b+1)-.5;
+}
 export function civicTile(key,n=256){
   key=recipes.get(key).entry.key;
   const def=civicFinishes[key];
@@ -104,21 +110,25 @@ export function civicTile(key,n=256){
       const tone=rand(col+1,row+2),phase=rand(col,row+8);
       const x0=fract(a),y0=fract(b),s=edge(a)<edge(b)?x0:y0;
       // Pale calcite and warm rust tones change within each stone.
-      const cloud=Math.sin(5*x0+9*y0+13*phase)+.6*Math.sin(14*x0-11*y0+8*phase);
-      const bed=11*x0+18*y0+8*phase+1.3*cloud;
-      const vein=Math.pow(.5+.5*Math.cos(bed),14);
-      const fleck=rand(x+7,y+11),pit=fleck<.014;
-      const seam=Math.min(s,1-s),joint=seam<.005;
-      const shoulder=seam<.016?(1-seam/.016)*(s>.5?1:-1):0;
-      base=tone<.09?0xb59264:tone<.29?0xd7ac74:tone<.54?0xedc371:tone<.79?0xe0b981:0xffe1ab;
-      light=(.966+.048*cloud+.016*Math.sin(bed*5)-.067*vein+.066*(fleck-.5))*
-        (joint?.75:pit?.78:1);
-      const slope=shoulder*43+Math.sin(bed)*4+1.8*Math.sin(44*x0+14*y0);
-      normal[i]=128+slope;normal[i+1]=128+(edge(a)<edge(b)?slope:-slope);
+      // Different cuts through a bed must not share the same local ripple.
+      // Keep the variation in stone coordinates, continuous across each flag.
+      const theta=6.283185*phase;
+      const p=Math.cos(theta)*x0-Math.sin(theta)*y0;
+      const q=Math.sin(theta)*x0+Math.cos(theta)*y0;
+      const field=stoneNoise(p*3+col,q*3+row)+.56*stoneNoise(p*11+row,q*10+col);
+      const vein=Math.max(0,1-9*Math.abs(q+.16*field-tone));
+      const fleck=rand(x+7,y+11),pit=fleck<.011;
+      const seam=Math.min(s,1-s),joint=seam<.007;
+      const shoulder=seam<.023?(1-seam/.023)*(s>.5?1:-1):0;
+      base=tone<.09?0xa48264:tone<.29?0xd7ac74:tone<.54?0xedc371:tone<.79?0xe0b981:0xffe1ab;
+      light=(.98+.14*field-.064*vein+.076*(fleck-.5))*(joint?.66:pit?.8:1);
+      const slope=shoulder*45;
+      normal[i]=128+slope+(fleck-.5)*5;
+      normal[i+1]=128+(edge(a)<edge(b)?slope:-slope)+3*field;
       normal[i+2]=255-slope*slope/128;
-      ormh[i]=joint?184:pit?204:254;
-      ormh[i+1]=joint?239:pit?198:82+42*phase+14*cloud+26*vein+17*fleck;
-      ormh[i+2]=joint?98:pit?115:132-16*Math.abs(shoulder)+2*cloud;
+      ormh[i]=joint?157:pit?204:254;
+      ormh[i+1]=joint?241:pit?204:123+26*phase+14*field+11*vein+10*fleck;
+      ormh[i+2]=joint?97:pit?115:132-16*Math.abs(shoulder)+3*field;
     }else if(key==='limestoneFlags'){
       // Retain the established 636 mm honed bond and its joint profile.
       const a=(u+v)*4,b=(u-v)*4,col=wrap(Math.floor(a),4),row=wrap(Math.floor(b),4);
