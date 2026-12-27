@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
-import {Box3} from 'three';
+import {Box3,Raycaster,Vector3} from 'three';
+import {wall} from '../assets/architecture/stonework.js';
+import {edge} from '../assets/architecture/presov.js';
 import {compose,fronts,shots} from '../assets/scenes/presov.js';
 import {lines} from '../places/sk/localities/presov/lines.js';
 
@@ -106,4 +108,29 @@ test('Photo fittings reproduce the registered controls and independent point err
       assert.ok(Math.abs(error(r.checks)-r.checkPercent)<.0001);
     }
   }
+});
+
+test('Street entrances are clear of continuous plinths and misplaced cellar vents',()=>{
+  const {group,dispose}=compose({materials:false});
+  try{
+    group.updateMatrixWorld(true);
+    // Probe along the facade normal near the foot of the door and at both
+    // cap heights. The nearest face must be the door or its fitted grille.
+    const entrances=[
+      ['mikulas',wall(0,-2.95,-.096),wall(-9.7,-13.5,Math.PI),.28,[.43,1.06,1.61]],
+      ['palac',edge(...lines[86].line),wall(7.03,0),.31,[.34,.51]],
+      ['trojica',wall(-6.67,-68.49,-.361),wall(-10.6,18.125,Math.PI/2),.27,[.43,.99]]
+    ];
+    for(const [id,project,local,x,heights] of entrances){
+      const asset=group.children.find(o=>o.userData.assetId==='landmark.sk.presov.'+id);
+      for(const y of heights)for(const side of [-1,1]){
+        const point=d=>new Vector3(...project(...local(side*x,y,d)));
+        const start=point(3),direction=point(-1).sub(start).normalize();
+        const hit=new Raycaster(start,direction,0,4).intersectObject(asset,true)[0];
+        const detail=id+' door at '+side*x+', '+y;
+        assert.ok(hit,detail);
+        assert.match(hit.object.name,id==='palac'?/ · (joinery|boards|glass)$/:/ · boards$/,detail+' obstructed by '+hit.object.name);
+      }
+    }
+  }finally{dispose()}
 });

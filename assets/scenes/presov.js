@@ -20,7 +20,7 @@ export const shots={
   attic:{title:'Rákociho palác',label:'Renaissance parapet',eye:[30,1.68,-19.1],target:[48,6.9,-10],fov:48,ref:86568983},
   lantern:{title:'Svätá Trojica',label:'From the school',eye:[-14.9,1.68,-19.42],target:[-1.2,11,-43.2],fov:64,ref:186273092},
   west:{title:'Sv. Mikuláš',label:'West entrance',eye:[-42,1.7,2],target:[-23,7,-.6],fov:59,ref:131418389},
-  north:{title:'Sv. Mikuláš',label:'North aisle',eye:[-12,1.7,-32],target:[0,8,-15],fov:59,ref:165736058},
+  north:{title:'Sv. Mikuláš',label:'North aisle',eye:[-12,1.7,-32],target:[-3,8,-15],fov:62,ref:165736058},
   south:{title:'Rákociho palác',label:'Towards No. 84',eye:[44,1.67,14],target:[49,6,-9.7],fov:42,ref:110097374},
   portal:{title:'Rákociho palác',label:'Museum entrance',eye:[41,1.68,-10.3],target:[47.7,3.27,-12.87],fov:61,ref:64027609},
   flank:{title:'Svätá Trojica',label:'North end',eye:[17,1.7,-76],target:[2,9,-56],fov:67,ref:109479227},

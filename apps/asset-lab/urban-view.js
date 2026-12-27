@@ -6,7 +6,7 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
   const renderer=new T.WebGLRenderer({canvas,antialias:true});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
   renderer.toneMapping=T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure=1.16;
+  renderer.toneMappingExposure=sky?1.06:1.16;
   renderer.shadowMap.enabled=true;
   renderer.shadowMap.type=T.PCFShadowMap;
   renderer.shadowMap.autoUpdate=false;
@@ -35,16 +35,17 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
   }
   const sun=new T.DirectionalLight(0xfff0db,3.55);
   sun.castShadow=true;
-  sun.shadow.mapSize.set(2048,2048);
+  const size=sky?Math.min(4096,renderer.capabilities.maxTextureSize):2048;
+  sun.shadow.mapSize.set(size,size);
   Object.assign(sun.shadow.camera,{left:-145,right:145,bottom:-145,top:145,near:10,far:520});
   sun.shadow.camera.updateProjectionMatrix();
-  sun.shadow.normalBias=.11;
-  sun.shadow.bias=-.00018;
+  sun.shadow.normalBias=sky?.048:.11;
+  sun.shadow.bias=sky?-.000066:-.00018;
   sun.target.position.fromArray(centre);
   sun.position.copy(sun.target.position).add(new T.Vector3(...sunVector));
   const model=compose();
   model.group.updateMatrixWorld();
-  scene.add(...lights,sun,sun.target,new T.HemisphereLight(0xf7f7ff,0xcab8a2,1.84),model.group);
+  scene.add(...lights,sun,sun.target,new T.HemisphereLight(0xf7f7ff,0xcab8a2,sky?1.32:1.84),model.group);
   const controls=new OrbitControls(camera,canvas);
   controls.minDistance=.45;
   controls.maxDistance=310;
