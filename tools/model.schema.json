@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Independently selectable model",
+  "type": "object",
+  "required": ["id","kind","entry","parameters"],
+  "properties": {
+    "id": {"type":"string","pattern":"^[a-z][a-z0-9-]*(\\.[a-z0-9][a-z0-9-]*)+$"},
+    "kind": {"enum":["activities","animals","buildings","components","infrastructure","landmark","materials","objects","people","vegetation"]},
+    "entry": {"type":"object","required":["path","export"],"properties":{"path":{"type":"string"},"export":{"type":"string"},"key":{"type":"string"}}},
+    "parameters": {"type":"object","additionalProperties":{"type":"object","required":["type"],"properties":{"type":{"enum":["asset","boolean","number","integer","string","enum"]},"choices":{"type":"array","minItems":1},"unit":{"type":"string"},"min":{"type":"number"},"max":{"type":"number"},"step":{"type":"number","exclusiveMinimum":0}}}},
+    "presets": {"type":"object","additionalProperties":{"type":"object"}},
+    "children": {"type":"array","items":{"type":"object","required":["id","asset"]}},
+    "aliases": {"type":"array","items":{"type":"string"},"uniqueItems":true}
+  }
+}
