@@ -1,36 +1,107 @@
 // Furnishings wrap the nave axis. Detached studies below the north aisle and
 // in the tall tower use provisional levels. They do not imply a surveyed route.
 import {identify} from './ke-elisabeth-parts.js';
-import {ogee} from './gothic.js';
+import {moulding,ogee} from './gothic.js';
 import {turn,elevation,wall} from './stonework.js';
 
 const pi=Math.PI,tau=pi*2,gold=0xffc352,iron=0x343033,pale=0xe6d9be,
   stone='skim',metal='metal',bronze=0x78542e,axis=-9.5;
 
+// A lamp has a dark socket, a flared six-fold shade and a recessed pearl.
+// Keep the petal rim thin enough to see the underside in the zenith view.
+function shade(batch,x,z,y,r,warm){
+  const brass=0x53391f,milk=warm?0xd7b77c:0xd6cfbd;
+  turn(batch,x,z,[[y-r*1.29,.003],[y-r*1.11,.41*r,milk,stone],
+    [y-r*.77,.42*r,0xefe4ce,stone],[y-r*.29,.26*r,milk,stone],
+    [y-r*.25,.837*r,brass,metal],[y-r*.053,.933*r,bronze,metal],
+    [y+r*.21,.773*r,0x392719,metal],[y+r*.38,.274*r,bronze,metal],
+    [y+r*.69,.007,0xc0914c,metal]],12);
+  const rim=(i,w,h)=>{
+    const t=i*pi/6,k=i%2;
+    return [x+r*(w+.131*k)*Math.cos(t),y-r*(h+.172*k),z+r*(w+.131*k)*Math.sin(t)];
+  };
+  for(let i=0;i<12;i++){
+    const a=j=>rim(j,.596,.237),b=j=>rim(j,.765,.788),c=j=>rim(j,1.018,1.051);
+    batch.quad(stone,milk,a(i),b(i),b(i+1),a(i+1),.69);
+    batch.quad(stone,warm?0xc69b55:0xe3dfd6,b(i),c(i),c(i+1),b(i+1),.74);
+  }
+}
+
 function pendant(batch,x,y){
-  const d=elevation(batch);
-  turn(batch,x,axis,[[y-1.28,.001],[y-1.04,.2,gold,metal],[y-.68,.09,bronze,metal],
-    [y-.23,.3,gold,metal],[y+.33,.07,bronze,metal],[y+.62,.18,gold,metal],
-    [y+1,.018,bronze,metal],[23.7,.018,iron,metal]]);
-  for(const k of [0,1]){
-    const r=k?.796:1.537,h=y-k*.512;
-    for(let j=0;j<20;j++){
-      const a=j*tau/20,f=elevation(batch,wall(x,axis,a));
-      const p=t=>[x+Math.cos(a+t)*r,h,axis+Math.sin(a+t)*r];
-      const A=p(0),B=p(tau/20);
-      d.quad(metal,bronze,A,B,[B[0],h+.115,B[2]],[A[0],h+.115,A[2]]);
-      // Alternating cast scrolls join the lower circlet and outer lamps.
-      const point=t=>[t*r,h-.34+.34*t-.161*Math.sin(2*pi*t)];
-      for(let i=0;i<9;i++)f.strip(metal,j%2?gold:bronze,point(i/9),point((i+1)/9),0,.043);
-      f.ring(metal,bronze,.71*r,h+.043,.005,.16,.029,14);
-      f.ring(metal,gold,.44*r,h-.203,.005,.099,.022,11);
-      if(j%4===0)f.strip(metal,bronze,[0,y+1.3],[r,h],0,.026);
-      const [u,,v]=A;
-      turn(batch,u,v,[[h-.255,0],[h-.178,.046,bronze,metal],[h-.116,.023,gold,metal],
-        [h+.046,.085,bronze,metal],[h+.094,.115,gold,metal],[h+.158,.038,bronze,metal],
-        [h+.218,.061,pale,'skim'],[h+.302,.107,0xffefce,'skim'],
-        [h+.32,.094,0xfff4e1,'skim'],[h+.297,0,0xf6dc94,'skim']],10);
+  // KE-WM-43598855 from the nave and KE-FM-335227 from below. Six
+  // radial stays meet a scalloped hoop. A narrower crown hangs beneath.
+  const patina=0x442c20,brass=0xa67436,bead=0xd1984a;
+  const id=s=>identify(batch,'interior.crossing.chandelier.'+s);
+  turn(batch,x,axis,[[y-.296,.004],[y-.23,.125,bronze,metal],[y-.161,.168,brass,metal],
+    [y+.024,.162,patina,metal],[y+.066,.122,brass,metal],[y+.157,.038,bronze,metal],
+    [y+1.015,.033,brass,metal],[y+1.027,.175,patina,metal],[y+1.198,.125,brass,metal],
+    [y+1.344,.053,bronze,metal],[y+1.457,.022,0x722718,metal],[23.7,.018,iron,metal]],14);
+  const radial=a=>elevation(batch,wall(x,axis,a));
+  for(let i=0;i<6;i++){
+    const f=radial(i*pi/3);
+    moulding(f,metal,bronze,t=>[.108+1.071*t,y-.036],0,.024,2);
+    for(const h of [.3,.919])f.ring(metal,brass,h,y-.038,0,.034,.033,8);
+    // Tension links run over the seam, with the lower crown carried
+    // from the outer hoop. The chain and its collars share the same slope.
+    for(const [a,b] of [[[.06,y+1.163],[1.151,y+.036]],[[1.151,y+.003],[.634,y-.864]]]){
+      const point=t=>a.map((u,j)=>u+(b[j]-u)*t);
+      moulding(f,metal,patina,point,0,.012,2);
+      for(let j=1;j<11;j++){
+        const [u,h]=point(j/11),r=j%3?.017:.035;
+        f.ring(metal,j%3?bronze:brass,u,h,0,r,r*.86,6);
+      }
     }
+  }
+  for(const lower of [false,true]){
+    id(lower?'lower-crown':'upper-crown');
+    const h=lower?y-.829:y,r=lower?.705:1.335,sag=lower?.083:.173;
+    const radius=t=>r-sag*(1-Math.sin(pi*t));
+    for(let i=0;i<6;i++){
+      const a=i*pi/3;
+      const point=(t,v,offset)=>{
+        const w=radius(t)+offset,b=a+t*pi/3;
+        return [x+w*Math.cos(b),h+v,axis+w*Math.sin(b)];
+      };
+      for(let j=0;j<12;j++){
+        const p=(k,v,b=0)=>point((j+k)/12,v,b);
+        for(const sign of [-1,1]){
+          const v=.051*sign;
+          batch.quad(metal,brass,p(0,v),p(1,v),p(1,v,.023),p(0,v,.023));
+          batch.quad(metal,patina,p(0,v,.02),p(1,v,.02),p(1,v*1.33,.023),p(0,v*1.33,.023));
+          batch.quad(metal,j%2?bronze:brass,p(0,v),p(1,v),p(1,0,.01),p(0,0,.01));
+        }
+      }
+      // Two branches flank each stay on the upper crown. The lower
+      // crown has three amber drops per sector, evenly flanking the lobe.
+      for(const j of lower?[-1,0,1]:[-2,-1,1,2]){
+        const t=.5+j*.192,b=a+t*pi/3,f=radial(b);
+        const reach=lower?.857:1.601;
+        const arm=u=>[radius(t)+(reach-radius(t))*u,h+.027+.081*Math.sin(u*pi)];
+        moulding(f,metal,bronze,arm,0,.016,8);
+        f.ring(metal,brass,(radius(t)+reach)/2,h+.018,0,lower?.058:.083,.018,11);
+        const [u,,v]=f.point(reach,0,0);
+        shade(batch,u,v,h,.093,lower);
+        if(!lower&&Math.abs(j)===1){
+          const [p,,q]=f.point(1.435,0,0);
+          shade(batch,p,q,h+.015,.077,false);
+        }
+      }
+    }
+  }
+  id('finial');
+  turn(batch,x,axis,[[y-1.304,.004],[y-1.279,.062,pale,stone],[y-1.201,.074,pale,stone],
+    [y-1.129,.054,bronze,metal],[y-1.048,.147,brass,metal],[y-.979,.07,patina,metal],
+    [y-.939,.182,bronze,metal],[y-.896,.139,brass,metal],[y-.823,.056,patina,metal],
+    [y-.284,.018,brass,metal],[y-.206,.064,bronze,metal]],16);
+  for(let j=0;j<6;j++){
+    const f=radial((j+.5)*pi/3);
+    moulding(f,metal,bronze,t=>[.084+.627*t,y-.914+.085*t],0,.016,2);
+    f.ring(metal,brass,.269,y-.882,0,.063,.02,12);
+  }
+  for(let i=0;i<32;i++){
+    const p=(j,r,w)=>[x+r*Math.sin(j*pi/16),y-1.091-w,axis+r*Math.cos(j*pi/16)];
+    const tip=j=>p(j,j%2?.207:.181,j%2?.102:.069);
+    batch.quad(stone,0xf5dab0,p(i,.071,0),p(i+1,.071,0),tip(i+1),tip(i),.62);
   }
 }
 
