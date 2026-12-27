@@ -1,5 +1,5 @@
 ---
-revision: "b090f85"
+revision: "28a3740"
 achieved:
   accuracy: 1
   realism: 1
@@ -24,3 +24,5 @@ The [round 32 comparison](../../../../../places/sk/localities/kosice/landmarks/k
 The [round 41 review](../../../../../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/checkpoint-41.md#independent-decision) still shows a repeated sequence in the choir. The individual subjects, borders and response to daylight remain open. The north wall uses a separate [heraldic finish](../heraldic/brief.md) above the doors. Its four devices belong to a different installation.
 
 The [round 57 review](../../../../../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/checkpoint-57.md#independent-decision) retains the low scores. KE-WM-11119311 shows a different colour sequence and KE-DSA-34 has clearer diamond borders. At a grazing angle the repeated white fields dominate the model.
+
+The [round 70 decision](../../../../../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/checkpoint-70.md#independent-decision) gives 1 / 1 / 1. The eastward nave view still shows luminous windows behind the chandelier. Repeated painted fields, small figures and the light transmitted across the reveals remain unresolved.

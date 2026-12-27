@@ -1,9 +1,9 @@
 ---
-revision: "af2b3c8"
+revision: "28a3740"
 achieved:
   accuracy: 2
   realism: 1
-  coverage: 2
+  coverage: 1
 comparisons: []
 ---
 
@@ -24,3 +24,5 @@ At that revision there were no assigned photographs. Accuracy was open, realism 
 The warm diagonal squares keep fine joints through a broad reflection. The cluster of dark flags repeats across the larger plane. The exterior photographs leave this floor pattern and polish unverified, so accuracy stays open.
 
 Independent Codex review, General judge v1. I assessed the swatch alone, without assigning a site or date. I had seen related buildings and source notes. WebGL `civicLibrary`, tint `#ffffff`, seed 317. I compared one 2.4 m repeat from above and a 2 × 2 field under grazing light. Each view was 384 × 384. Coverage is selective. One plane cannot test edge details or placement.
+
+The [round 70 decision](../../../../../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/checkpoint-70.md#independent-decision) gives 2 / 1 / 1. The interior reviewer gives coverage 1, citing one installation. The 308 mm module and diagonal joints read in the opposing views. WebGL retains fine seams and loses highlights. Cycles spreads light across the aisle and softens the joints. Local wear and repairs need independent checks.

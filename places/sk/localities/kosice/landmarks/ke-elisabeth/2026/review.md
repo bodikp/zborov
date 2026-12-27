@@ -1,5 +1,5 @@
 ---
-revision: b090f85
+revision: 28a3740
 achieved:
   accuracy: 2
   realism: 1
@@ -91,9 +91,27 @@ comparisons:
 
 # St Elisabeth Cathedral · Dóm svätej Alžbety · 2026
 
-**St Elisabeth and its setting remain a 2026 Lab study.** [Brief](brief.md) · [Complete review](reviews/checkpoint-57.md) · [Validation](reviews/validation-57.md) · [Registration](registration.md)
+**St Elisabeth and its setting remain a 2026 Lab study.** [Brief](brief.md) · [Complete review](reviews/checkpoint-70.md) · [Validation](reviews/validation-70.md) · [Registration](registration.md)
 
-## Decision · b090f85
+## Decision · 28a3740
+
+Accuracy **2**, realism **1**, coverage **2** against a **3 / 3 / 3** target. See the [independent decision](reviews/checkpoint-70.md#independent-decision) for the whole model.
+
+The [nave study](nave-floor.md) adds shaped pews, smaller diagonal flags and a reflected view of the interior. The [west loft](west-gallery.md) gains a glazed vestibule, pierced rail, individual pipe mouths and winged figures. Both reviewers found partial resemblance in every fitted output. **None passes photographic realism.** The twenty reserved photographs give nineteen partial resemblances and one unverified subject per renderer. The available views cannot test the Three Kings altar.
+
+The interior reviewer gives coverage 1. The principal routes through the towers and crypt, altar states, changing contents, occupants and temporary works remain unresolved. The photographs span different years and some share a single visit.
+
+1. Check the [south stair](../../../cathedral-survey.md#stair-edges-in-the-photographs) against both mapped terraces. One passing camera misses the first edge by over 90 px. Verify the foreground handrail, lamp, tree and wall before moving the camera.
+2. Measure the west section and check the interrupted outer spires and glass heights from both ends of the aisle. Separate the triangular facets along the nearer ribs from the repaired terminal arch.
+3. Compare the timber, metal, paint and paving at walking distance under ordinary light. The rigid figures and repeated highlights remain visible even where the profiles agree.
+
+The [selection](evidence.json) covers 41 fitted photographs, 53 supporting photographs including four estimates, 20 separate validation photographs, four context records and eight other sources. The [twelve focused reviews](reviews/nave-rounds.md) cover 144 outputs before this inspection. The [pews](nave-floor.md) and [west gallery](west-gallery.md) add 33 and 25 part IDs respectively. All 188 earlier IDs and all 45 earlier view links remain.
+
+**18 of 41 cameras** meet both mean error limits, seven outside and eleven inside. The [camera register](registration.md) gives positions and directions based on 399 fitting marks and 90 separate checks. The [full street view](registration.md#testing-the-full-street-depth--round-52) gives 1.127% fit and 0.539% check. The [stability test](stability.md) shows why a passing mean cannot certify an eye position.
+
+[North wall](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-43743100) · [Pulpit](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-FM-335234) · [West approach](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11395408) · [Part hierarchy](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth) · [Nave](https://zborov-lab.bodikp.chatgpt.site/square.html#nave)
+
+## Previous checkpoint · b090f85
 
 Accuracy **2**, realism **1**, coverage **2** against a **3 / 3 / 3** target. See the [independent decision](reviews/checkpoint-57.md#independent-decision) for the whole model.
 

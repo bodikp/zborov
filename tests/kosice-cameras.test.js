@@ -870,7 +870,7 @@ test('each full cathedral checkpoint accounts for every earlier view and the twe
   for(const n of [18,25,32])checkReview(read('checkpoint-'+n),views);
   const current=[...views,'KE-WM-43743100'];
   assert.equal(new Set(current).size,53);
-  for(const n of [41,57])checkReview(read('checkpoint-'+n),current);
+  for(const n of [41,57,70])checkReview(read('checkpoint-'+n),current);
 
   const audit=readFileSync(new URL('../evidence/collections/kosice/cathedral-audit.tsv',import.meta.url),'utf8');
   const ids=audit.trim().split('\n').slice(1).map(row=>row.split('\t'));
@@ -880,7 +880,7 @@ test('each full cathedral checkpoint accounts for every earlier view and the twe
     ...extra.trim().split('\n').slice(1).map(row=>row.split('\t')[0])];
   assert.equal(new Set(reserved).size,20);
   for(const id of reserved)assert(!current.includes(id),id);
-  for(const n of [18,25,32,41,57]){
+  for(const n of [18,25,32,41,57,70]){
     const verification=read('validation-'+n);
     checkReview(verification,reserved);
     for(const row of verification.split('\n').filter(row=>/^\| KE-.*? \| (WebGL|Cycles) \|/.test(row)))
@@ -888,7 +888,7 @@ test('each full cathedral checkpoint accounts for every earlier view and the twe
   }
 });
 
-for(const [round,count] of [[32,40],[41,41],[57,41]])test('the round '+round+' review covers all plates and scores only fitted views',()=>{
+for(const [round,count] of [[32,40],[41,41],[57,41],[70,41]])test('the round '+round+' review covers all plates and scores only fitted views',()=>{
   const report=readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/checkpoint-'+round+'.md',import.meta.url),'utf8');
   const plates=report.split('## Production views')[1].split('## Additional and historical photographs')[0];
   const verdicts='(Pass|Fail|Partial|Unverified)';
