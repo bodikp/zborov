@@ -1,5 +1,5 @@
 ---
-revision: 4f383b6
+revision: 382f4ac
 achieved:
   accuracy: 2
   realism: 1
@@ -11,16 +11,16 @@ comparisons:
   - {camera: KE-WM-11372359, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-8189793, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-WM-8189793, renderer: cycles, accuracy: 2, realism: 1}
-  - {camera: KE-WM-11119443, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-11119443, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-11119443, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-11119443, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-11314642, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-WM-11314642, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-11395408, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-WM-11395408, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-192136, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-WM-192136, renderer: cycles, accuracy: 2, realism: 1}
-  - {camera: KE-WM-11083245, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-11083245, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-11083245, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-11083245, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-FM-335231, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-FM-335231, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-FM-335233, renderer: webgl, accuracy: 2, realism: 1}
@@ -69,10 +69,10 @@ comparisons:
   - {camera: KE-WM-10959273, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-25282218, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-WM-25282218, renderer: cycles, accuracy: 2, realism: 1}
-  - {camera: KE-WM-41185511, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-41185511, renderer: cycles, accuracy: 1, realism: 1}
-  - {camera: KE-WM-53024365, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-53024365, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-41185511, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-41185511, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-53024365, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-53024365, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-53530624, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-WM-53530624, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-54777435, renderer: webgl, accuracy: 2, realism: 1}
@@ -89,9 +89,25 @@ comparisons:
 
 # St Elisabeth Cathedral · Dóm svätej Alžbety · 2026
 
-**St Elisabeth and its setting remain a 2026 Lab study.** [Brief](brief.md) · [Complete review](reviews/checkpoint-25.md) · [Validation](reviews/validation-25.md) · [Registration](registration.md)
+**St Elisabeth and its setting remain a 2026 Lab study.** [Brief](brief.md) · [Complete review](reviews/checkpoint-32.md) · [Validation](reviews/validation-32.md) · [Registration](registration.md)
 
-## Decision · 4f383b6
+## Decision · 382f4ac
+
+Accuracy **2**, realism **1**, coverage **2** against a **3 / 3 / 3** target. See the [independent decision](reviews/checkpoint-32.md#independent-decision) for the whole model.
+
+The north gallery, four-light tracery and five figures now read together in the two frontal photographs and from the unchanged oblique camera. The standing figure and grille beside the south stair close a gap in the oratory. All 40 fitted photographs still show partial resemblance in each engine. **No matched output passes photographic realism.** The strongest giveaways include repeated masonry, flat figures and uniform glazing.
+
+In each renderer the 20 withheld photographs give 17 partial resemblances, two failures and one unverified subject. The entrance under the low north dial is distinct from the missing west stair turret. The pulpit canopy still lacks the carved scenes under its rim. The Three Kings altar has no comparable angle. The reviewers had prior exposure, and some photographs share a visit. The originals stayed out of modelling and fitting.
+
+The north plinths lost fluting, the low dial is harder to see from the northeast and the upper screen hides more of the passage in one estimate. The rooms and stairs still need measured connections. The three arches at Hlavná 36 now agree with both street photographs. Its sill and roof joint need work.
+
+The [selection](evidence.json) comprises 40 fitted photographs, 48 supporting photographs including four estimated cameras, 20 separate validation photographs and four context records. The [six focused reviews](reviews/north-rounds.md) record 74 judgments before this reinspection. The catalogue retains all 92 previous cathedral parts and adds 18.
+
+**18 of 40 cameras** meet both mean error limits, seven outside and eleven inside. We kept all 383 fitting marks and 87 checks. Revising the depth of the north portal improves the close fit on KE-WM-11083245 from 1.293% to 0.676% of the width. Its check error rises from 0.507% to 1.386%. The [sensitivity test](stability.md) shows that the fitted station can still shift by 1.43 m when one mark is dropped. The [north section](north-section.md) explains why the second oblique view remains outside the scored set.
+
+[North portal](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11083245) · [Full portal](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-53024365) · [Oblique comparison](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-41185511) · [Part hierarchy](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth) · [Hlavná](https://zborov-lab.bodikp.chatgpt.site/square.html#market)
+
+## Previous checkpoint · 4f383b6
 
 Accuracy **2**, realism **1**, coverage **2** against a **3 / 3 / 3** target. See the [independent decision](reviews/checkpoint-25.md#independent-decision) for the whole model.
 

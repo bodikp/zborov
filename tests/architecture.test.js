@@ -4,6 +4,8 @@ import * as T from 'three';
 import {families,familyById,planting} from '../assets/architecture/catalog.js';
 import {chooseFamily,resolveHouse,sample} from '../assets/architecture/resolve.js';
 import {construction} from '../assets/architecture/batch.js';
+import {elevation} from '../assets/architecture/stonework.js';
+import {piercedDiamond,romanHours} from '../assets/architecture/gothic.js';
 import {buildHouse} from '../assets/architecture/house.js';
 import {finishLibrary} from '../assets/materials/architecture.js';
 import {shrub} from '../assets/vegetation/shrubs.js';
@@ -91,4 +93,32 @@ test('each shrub keeps its seeded volume and has a separate evidence trail',()=>
     assert.deepEqual(make('A',id),make('A',id));
     assert.notDeepEqual(make('A',id),make('B',id));
   }
+});
+
+test('a pierced diamond leaves four open lobes through the carved surround',()=>{
+  const batch=construction();
+  piercedDiamond(elevation(batch),0,0,0,.9,.72,.19);
+  const group=batch.finish(new T.Group());
+  const hits=(x,y)=>new T.Raycaster(new T.Vector3(x,y,1),new T.Vector3(0,0,-1)).intersectObject(group);
+  assert.equal(hits(0,0).length,0);
+  for(const sign of [-1,1]){
+    assert.equal(hits(sign*.21,0).length,0);
+    assert.equal(hits(0,sign*.17).length,0);
+    // On each diagonal the cusp narrows the opening.
+    for(const t of [-1,1])assert(hits(sign*.16,t*.128).length>0);
+  }
+  for(const mesh of group.children){mesh.geometry.dispose();mesh.material.dispose()}
+});
+
+test('Roman dials can use either fourth hour without changing the rest of the clock',()=>{
+  function strokes(four){
+    const byHour=Array(12).fill(0);
+    romanHours({strip(m,c,[x,y],[u,v]){
+      if(Math.hypot(x-u,y-v)<.2)return; // Exclude the short serifs.
+      byHour[(12+Math.round(Math.atan2(x+u,y+v)*6/Math.PI))%12]++;
+    }},0,0,1,0,four);
+    return byHour;
+  }
+  for(const four of [false,true])
+    assert.deepEqual(strokes(four),[4,1,2,3,four?4:3,2,3,4,5,3,2,3]);
 });

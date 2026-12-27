@@ -1,5 +1,5 @@
 ---
-revision: "4f383b6"
+revision: "382f4ac"
 achieved:
   accuracy: 1
   realism: 1
@@ -18,3 +18,5 @@ The three fitted photographs belong to St Elisabeth. They provide support for th
 The [whole-model reviewer](../../../../../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/checkpoint-18.md#independent-decision) retained level 1 for each axis. Bright repeated panels do not reproduce the individual scenes, and the coloured borders fade on the returns. The approximate ordering of colours alone cannot establish close-view accuracy.
 
 The [round 25 reviewer](../../../../../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/checkpoint-25.md#independent-decision) found the same red and green ordering in KE-WM-11119311. The borders in KE-DSA-34 still fade and the repeated fields do not resolve individual scenes. Check leading width, contact with the stone and transmitted daylight in a second installation before raising the levels.
+
+The [round 32 comparison](../../../../../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/checkpoint-32.md#independent-decision) keeps all three levels at 1. KE-WM-11119311 shows the colour ordering reversing across the choir, while the model repeats the same strips. KE-DSA-34 loses the contrasting diamond borders, especially in Cycles. A second site and an eye-level detail are needed to verify the lead widths, edge contact and transmission.

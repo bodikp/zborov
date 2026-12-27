@@ -1,10 +1,10 @@
 # St Elisabeth · 2026 camera registration
 
-[Model decision](brief.md) · [Measurements](../../../cameras.json) · [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-43591043) · [EXIF and duplicate audit](../../../../../../../evidence/collections/kosice/cathedral-audit.md) · [Roof grid](../../../cathedral-survey.md)
+[Model decision](brief.md) · [Camera stability](stability.md) · [Measurements](../../../cameras.json) · [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-43591043) · [EXIF and duplicate audit](../../../../../../../evidence/collections/kosice/cathedral-audit.md) · [Roof grid](../../../cathedral-survey.md)
 
-## Current comparison set · round 28
+## Current comparison set · 382f4ac
 
-The [40 fits](../../../cameras.json) and [four estimated cameras](../../../register.mjs) use one metre frame. Columns in each pose give east, height, south, yaw clockwise from local north, pitch, vertical field, vertical shift in frame heights and roll. Angles are degrees. Keep all 20 [validation photographs](reviews/validation-25.md) separate from modelling and fitting. A fitted pose describes an image in this model, with no surveyed camera position implied.
+The [40 fits](../../../cameras.json) and [four estimated cameras](../../../register.mjs) use one metre frame. Columns in each pose give east, height, south, yaw clockwise from local north, pitch, vertical field, vertical shift in frame heights and roll. Angles are degrees. Keep all 20 [validation photographs](reviews/validation-32.md) separate from modelling and fitting. A fitted pose describes an image in this model, with no surveyed camera position implied.
 
 | Fit set | Fit marks | Separate checks | Fit < 1% | Checks < 2% | Both |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -12,7 +12,9 @@ The [40 fits](../../../cameras.json) and [four estimated cameras](../../../regis
 | 20 interior | 210 | 48 | 14 | 13 | 11 |
 | 40 total | 383 | 87 | 21 | 29 | 18 |
 
-Use the unrounded mean of Euclidean pixel errors divided by the full display-oriented width, separately per photograph and set. Run `node places/sk/localities/kosice/register.mjs` to list all fits. ### North entrance
+Use the unrounded mean of Euclidean pixel errors divided by the full display-oriented width, separately per photograph and set. Run `node places/sk/localities/kosice/register.mjs` to list all fits.
+
+### North entrance
 
 Round 28 keeps all native image measurements and all check coordinates. The former close view assigned an entire building section to the wall plane and put the centre 10 cm west of its neighbours. Both frontal views now share the inner corners of the jambs at x = 38.70 ± 1.81 m. The thresholds sit 23 cm in front of the main face at y = 0.12 m and the soffit ends 25 cm forward at y = 5.05 m. The outer plinths at 38.70 ± 3.063 m return 73 cm. Use 61 cm for the relief apex, 60 cm for the centre lintel and 70 cm for the projecting head of the scene. The 2015 oblique KE-WM-41185511 supplies the thresholds, plinths and relief depths. These are model coordinates and the head depth is inferred.
 
@@ -23,7 +25,7 @@ Round 28 keeps all native image measurements and all check coordinates. The form
 
 The two original checks in KE-WM-11083245 still refer to x = 38.60 on the former wall plane. They test the older section, with a systematic offset from the revised trumeau. Neither check entered refinement. The closer image retains a large vertical shift and little depth leverage. The projected figure positions offer a further visual check only, since their heights and spacing also depend on these photographs.
 
-KE-WM-41185513 gives an additional visibility test from the east. The twelve trial anchors yield 1.40% fit, three check marks 1.85%. The lower right plinth, upper stonework and oblique lens remain uncertain. Keep this image in supporting evidence. It has no scored camera. No validation photographs entered this work.
+KE-WM-41185513 gives an additional visibility test from the east. The twelve trial anchors yield 1.40% fit, three check marks 1.85%. The lower right plinth, upper stonework and oblique lens remain uncertain. Keep this image in supporting evidence. It has no scored camera. The [north section](north-section.md) records the marks and alternatives. Removing the sixth point from KE-WM-11083245 shifts the eye by 1.43 m in the [stability test](stability.md). No validation photographs entered this work.
 
 ### Round 25 · 4f383b6
 

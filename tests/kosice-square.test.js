@@ -5,6 +5,7 @@ import {Box3,Vector3,Raycaster} from 'three';
 import {compose,shots,square} from '../assets/scenes/kosice.js';
 import {elisabeth} from '../assets/architecture/ke-elisabeth.js';
 import {partAt} from '../assets/architecture/batch.js';
+import {archedShops} from '../assets/architecture/arched-shops.js';
 import {resolveFront,types} from '../assets/architecture/townhouse.js';
 import {createRegistry} from '../packages/catalogue/registry.js';
 import {civicTile,civicFinishes,civicModels} from '../assets/materials/civic.js';
@@ -50,6 +51,16 @@ test('the town supplies street lines and overrides without changing the reusable
   assert(!resolveFront({...spec,balcony:false}).balcony);
   assert(resolveFront(spec).balcony);
   assert.throws(()=>resolveFront({...spec,line:[[1,1],[1,1]]}));
+});
+
+test('arched shop bays stay within the named parcel and cannot overlap',()=>{
+  const selected=houses.map(resolveFront).filter(h=>h.archedShops);
+  assert.deepEqual(selected.map(h=>h.id),['ke-36']);
+  const [front]=selected;
+  assert.equal(front.shops,0);
+  for(const bays of [[[-.05,.15]],[[.98,.2]],[[.25,.2],[.4,.2]],[[.5,0]]]){
+    assert.throws(()=>archedShops({},{...front,archedShops:bays}),/Overlapping fanlights ke-36/);
+  }
 });
 
 test('the composed square resolves public keys, canonical IDs and previous exports',()=>{
