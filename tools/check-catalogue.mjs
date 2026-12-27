@@ -1,0 +1,44 @@
+// Cross-check a built Lab against the current source records and placement totals.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {catalogue} from '../packages/catalogue/usage.js';
+import {records} from './reconstruction.mjs';
+import {trees} from '../assets/vegetation/catalog.js';
+import {houses} from '../places/sk/localities/kosice/fronts.js';
+
+const read=file=>JSON.parse(readFileSync((process.argv[2]??'dist')+'/'+file+'.json'));
+const data=read('catalogue'),regional=read('regional'),api=catalogue(data,regional);
+const ids=items=>items.map(a=>a.id).sort();
+assert.deepEqual(ids(data.models),[...records('asset').keys()].sort());
+assert.deepEqual(ids(data.models),ids(read('reviews').assets));
+assert.equal(api.contexts.length,records('scene').size+records('world').size);
+assert.deepEqual(api.list('vegetation.tree').flatMap(a=>Object.keys(api.presets(a.id))).sort(),ids(trees));
+for(const m of data.models){
+  for(const row of api.dependencies(m.id))assert(api.usedBy(row.asset).includes(row));
+  for(const alias of m.aliases??[])assert.equal(api.get(alias).id,m.id);
+  api.containing(m.id);
+}
+for(const [year,{total,assigned,selected}] of Object.entries(regional.coverage)){
+  const rows=api.rows.filter(r=>r.year===year);
+  assert.equal(rows.length,total);
+  const actual=rows.filter(r=>r.asset);
+  assert.equal(actual.length,assigned);
+  for(const {id,asset,parameters} of actual){
+    api.resolve({asset,parameters});
+    for(const key of [asset,parameters.roof])
+      assert(api.usedBy(key).some(u=>u.id===id && u.parent==='world:sk.zborov@'+year));
+  }
+  for(const [key,{count}] of Object.entries(selected))
+    assert.equal(actual.filter(r=>api.get(r.asset).entry.key===key).length,count);
+}
+const byRole=role=>data.uses.filter(u=>u.role===role);
+const named=byRole('scene').filter(r=>r.line);
+assert.deepEqual(ids(named),ids(houses));
+const rooms=byRole('room');
+for(const r of rooms.filter(r=>r.on))
+  assert(rooms.some(s=>s.parent===r.parent&&s.style===r.style&&s.id===r.on));
+assert.equal(byRole('deck').length,Object.values(regional.crossings).flat().length);
+for(const [year,{rooms}] of Object.entries(regional.castle))
+  assert.deepEqual(api.parts('landmark.sk.zborov.makovica.'+year).rooms,rooms);
+console.log('Verified',data.models.length,'models,',api.rows.length,'footprints,',named.length,'named fronts,',
+  rooms.length,'room objects,',byRole('deck').length,'decks and',data.uses.length,'direct uses');
