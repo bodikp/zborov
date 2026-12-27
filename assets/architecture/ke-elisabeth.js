@@ -2,7 +2,8 @@
 // First-cycle height grids and roof parts constrain the silhouette. Profiles,
 // openings and the nave section are a provisional photo-based interpretation.
 import {cathedralId,identify} from './ke-elisabeth-parts.js';
-import {moulding,ogee,piercedDiamond,romanHours,fourLightHead} from './gothic.js';
+import {southGable} from './ke-elisabeth-south.js';
+import {moulding,ogee,piercedDiamond,romanHours,fourLightHead,drapedFigure} from './gothic.js';
 import {interior,pavementTint} from './ke-elisabeth-interior.js';
 import {elevation,turn,wall,hip} from './stonework.js';
 
@@ -58,51 +59,7 @@ function niche(batch,f,x,y,z,size){
 function relief(batch,f){
   const stone='carvedStone';
   identify(batch,'exterior.transept.north.portal.tympanum');
-  function drape(x,y,d,h,i,raised=false,statue=false){
-    const sign=i%2?1:-1,lean=(statue?.018:.047)*Math.sin(i*2.37),tint=statue?0xfff5de:[0xbaa998,0xb9aa99,0xac9e8f,0xc3b4a3][Math.abs(i)%4];
-    const point=(u,v,depth)=>[x+h*(u+lean*v),y+h*v,d+depth*h];
-    const at=(u,v)=>point(u,v,0).slice(0,2);
-    const [a,,b]=f.point(...point(lean*.25,.86,.035));
-    const size=statue?.79:.92;
-    turn(batch,a,b,[[.663,.067],[.781,.061],[.821,.047],[.841,.085],[.915,.099],[.961,.095],[1,.062],[1.012,0]]
-      .map(([v,r])=>[y+v*h,r*h*size,tint,stone]),12);
-    const relief=statue?.115:.094;
-    // The cloak returns into the recess. Faces, hair and fingers are
-    // approximate silhouettes, without an assigned individual likeness.
-    turn(batch,a,b,[[.014,.133],[.147,.114],[.52,.069],[.661,.098],[.751,.093],[.809,.036]]
-      .map(([v,r])=>[y+v*h,r*h,tint,stone]),9);
-    for(let j=-3;j<=3;j++){
-      const q=j*.022,tt=at(q,.927),bottom=at(q+.009*Math.sin(i+j),.928-.089*Math.abs(j/3));
-      f.strip(stone,base,tt,bottom,d+relief*h,.017*h);
-    }
-    for(const s of [-1,1]){
-      const eye=at(s*.029,.893);
-      f.strip(stone,base,[eye[0]-.014*h,eye[1]], [eye[0]+.014*h,eye[1]],d+(relief+.009)*h,.008*h);
-      f.quad(stone,tint,point(0,.906,relief),point(.018*s,.861,relief),point(0,.867,relief+.039),point(0,.867,relief+.039));
-    }
-    // The hem flares independently of the shoulders. Alternate raised folds
-    // cross the waist, then fall to the foot of the figure.
-    const pleat=(j,v,w,r)=>point(j*w*size+.031*Math.sin(3*v+i),v,
-      r*(1-j*j*.036)+(j%2?.018:-.016));
-    const levels=[[0,.041,.144],[.16,.043,.13],[.37,.032,.115],[.5,.031,.13],[.636,.041,.135],[.71,.043,.131],[.784,.021,.072]];
-    for(let k=1;k<levels.length;k++)for(let j=-4;j<4;j++){
-      const prev=levels[k-1],next=levels[k];
-      f.quad(stone,tint,pleat(j,...prev),pleat(j+1,...prev),pleat(j+1,...next),pleat(j,...next));
-    }
-    for(const s of [-1,1]){
-      for(let k=1;k<levels.length;k++){
-        const A=pleat(s*4,...levels[k-1]),B=pleat(s*4,...levels[k]);
-        f.quad(stone,tint,A,B,[B[0],B[1],d-.053],[A[0],A[1],d-.053]);
-      }
-      const elbow=at(s*(statue?.119:.186),statue?.527:.48+.21*(raised||s===sign));
-      const hand=statue?at(s*.041,s===sign?.563+.083*Math.sin(i):.404):
-        at(s*(raised?.31:.05),raised?.871:s===sign?.703+.112*Math.cos(i):.422);
-      const sleeve=(t,p,q)=>[p[0]*(1-t)+q[0]*t,p[1]*(1-t)+q[1]*t];
-      moulding(f,stone,tint,t=>sleeve(t,at(s*.103,.695),elbow),d+.114*h,.053*h,3);
-      moulding(f,stone,tint,t=>sleeve(t,elbow,hand),d+.135*h,.046*h,3);
-      f.ring(stone,tint,...hand,d+.169*h,.025*h,.053*h,7);
-    }
-  }
+  const drape=(...args)=>drapedFigure(batch,f,...args);
   // Close the recess behind the groups right down to the lintel.
   f.box(stone,base,0,6.25,.354,3.04,2.31,.37);
   f.arch(stone,0x877462,0,5.16,.57,2.77,2.28,1.26,.11,trim);
@@ -886,7 +843,11 @@ function front(batch,f,w,kind){
       }
     }
   }
-  const open=south?w:10.7;
+  if(south){
+    southGable(batch,f);
+    return;
+  }
+  const open=10.7;
   const top=[0,peak,.11];
   f.quad(stone,pale,[-open/2,h,.11],[open/2,h,.11],top,top);
   for(const side of [-1,1]){
@@ -1589,6 +1550,7 @@ export function buildElisabeth(batch){
     identify(batch,south?'exterior.transept.south':'exterior.transept.north');
     if(south){
       front(batch,face(batch,38.6,11.9,0),8.28,'south');
+      identify(batch,'exterior.transept.south');
       // High gable steps back 5.5 metres behind the roof of the porch.
       const f=face(batch,38.7,transept,0);
       f.box(stone,pale,0,11.69,-.31,11.06,23.38,.64);
@@ -1598,12 +1560,14 @@ export function buildElisabeth(batch){
         buttress(batch,f,s*5.08,24.04,.82);
         d.box(stone,pale,38.6+s*3.88,16.52,9.13,.48,13.1,5.51);
       }
+      identify(batch,'exterior.transept.south.portal.roof');
       hip(face(batch,38.6,9.13,pi/2),'glazedScale',0xffffff,0,0,5.57,8.51,22.97,6.86,5.57);
     }else front(batch,face(batch,38.7,transept,a),11,'north');
     for(const sign of [-1,1]){
       const length=Math.abs(transept+9.5);
       const f=face(batch,38.7+sign*5.5,transept,-sign*pi/2);
       if(side===1){
+        identify(batch,'exterior.transept.south.clerestory');
         f.box(stone,pale,side*sign*(length-5.5)/2,17.69,-.2,length-5.45,11.4,.4);
         for(const u of [2.7,7.81])lancet(f,side*sign*u,14.15,.08,2.61,7.62);
         continue;

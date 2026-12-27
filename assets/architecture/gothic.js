@@ -1,3 +1,5 @@
+import {turn} from './stonework.js';
+
 // Shared tracery in the local elevation frame. Paths use metres and can
 // continue around a lobe without leaving open mitres at each chord.
 export function moulding(f,m,c,path,z,r,steps=12,sides=6){
@@ -324,5 +326,75 @@ export function fourLightHead(f,x,y,z,w,h,pane,colour,rise=h*.542,order){
     moulding(f,edge,pale,q=>[x+s*w*.5*(2*Math.cos(q*pi/3)-1),spring+rise*Math.sin(q*pi/3)/.8660254],z+.09,.061,21);
     moulding(f,edge,pale,q=>[x+s*w*(.47-.47*q),spring+.398+1.279*q*q],z+.119,.056,14);
     moulding(f,edge,pale,q=>[x+s*w*(.269-.269*q*q),spring+.18+.901*q],z+.116,.05,10);
+  }
+}
+
+// Clothed figures on a carved panel or against a niche. Keep the local
+// elevation frame for the sleeve and hem as well as the turned core.
+export function drapedFigure(batch,f,x,y,d,h,i,raised=false,statue=false,base=0x97887a){
+  const stone='carvedStone';
+  const sign=i%2?1:-1,lean=(statue?.018:.047)*Math.sin(i*2.37),tint=statue?0xfff5de:[0xbaa998,0xb9aa99,0xac9e8f,0xc3b4a3][Math.abs(i)%4];
+  const point=(u,v,depth)=>[x+h*(u+lean*v),y+h*v,d+depth*h];
+  const at=(u,v)=>point(u,v,0).slice(0,2);
+  const [a,,b]=f.point(...point(lean*.25,.86,.035));
+  const size=statue?.79:.92;
+  turn(batch,a,b,[[.663,.067],[.781,.061],[.821,.047],[.841,.085],[.915,.099],[.961,.095],[1,.062],[1.012,0]]
+    .map(([v,r])=>[y+v*h,r*h*size,tint,stone]),12);
+  const relief=statue?.115:.094;
+  // The cloak returns into the recess. Faces, hair and fingers are
+  // approximate silhouettes, without an assigned individual likeness.
+  turn(batch,a,b,[[.014,.133],[.147,.114],[.52,.069],[.661,.098],[.751,.093],[.809,.036]]
+    .map(([v,r])=>[y+v*h,r*h,tint,stone]),9);
+  for(let j=-3;j<=3;j++){
+    const q=j*.022,tt=at(q,.927),bottom=at(q+.009*Math.sin(i+j),.928-.089*Math.abs(j/3));
+    f.strip(stone,base,tt,bottom,d+relief*h,.017*h);
+  }
+  for(const s of [-1,1]){
+    const eye=at(s*.029,.893);
+    f.strip(stone,base,[eye[0]-.014*h,eye[1]], [eye[0]+.014*h,eye[1]],d+(relief+.009)*h,.008*h);
+    f.quad(stone,tint,point(0,.906,relief),point(.018*s,.861,relief),point(0,.867,relief+.039),point(0,.867,relief+.039));
+  }
+  // The hem flares independently of the shoulders. Alternate raised folds
+  // cross the waist, then fall to the foot of the figure.
+  const pleat=(j,v,w,r)=>point(j*w*size+.031*Math.sin(3*v+i),v,
+    r*(1-j*j*.036)+(j%2?.018:-.016));
+  const levels=[[0,.041,.144],[.16,.043,.13],[.37,.032,.115],[.5,.031,.13],[.636,.041,.135],[.71,.043,.131],[.784,.021,.072]];
+  for(let k=1;k<levels.length;k++)for(let j=-4;j<4;j++){
+    const prev=levels[k-1],next=levels[k];
+    f.quad(stone,tint,pleat(j,...prev),pleat(j+1,...prev),pleat(j+1,...next),pleat(j,...next));
+  }
+  for(const s of [-1,1]){
+    for(let k=1;k<levels.length;k++){
+      const A=pleat(s*4,...levels[k-1]),B=pleat(s*4,...levels[k]);
+      f.quad(stone,tint,A,B,[B[0],B[1],d-.053],[A[0],A[1],d-.053]);
+    }
+    const elbow=at(s*(statue?.119:.186),statue?.527:.48+.21*(raised||s===sign));
+    const hand=statue?at(s*.041,s===sign?.563+.083*Math.sin(i):.404):
+      at(s*(raised?.31:.05),raised?.871:s===sign?.703+.112*Math.cos(i):.422);
+    const sleeve=(t,p,q)=>[p[0]*(1-t)+q[0]*t,p[1]*(1-t)+q[1]*t];
+    moulding(f,stone,tint,t=>sleeve(t,at(s*.103,.695),elbow),d+.114*h,.053*h,3);
+    moulding(f,stone,tint,t=>sleeve(t,elbow,hand),d+.135*h,.046*h,3);
+    f.ring(stone,tint,...hand,d+.169*h,.025*h,.053*h,7);
+  }
+}
+
+// A round or pointed blind arch with cusps below its outer rib. Form
+// the cusps as short returns with a nose at each join. The outer half
+// ellipse and the inner profile have the same springing line.
+export function cuspedArch(f,x,y,z,width,rise,r,foils=3,colour=0xded4c1){
+  const material='carvedStone',pi=Math.PI;
+  const at=(t,offset=0)=>{
+    const a=pi*t;
+    return [x+(.5*width-offset)*Math.cos(a),y+(rise-offset)*Math.sin(a)];
+  };
+  moulding(f,material,colour,t=>at(t),z,r,20);
+  const depth=Math.min(width*.115,rise*.196);
+  for(let j=0;j<foils;j++){
+    const lobe=t=>at((j+t)/foils,r*.69+depth*(1-Math.sin(pi*t)));
+    moulding(f,material,colour,lobe,z+r*.26,r*.63,8);
+    if(j){
+      const [u,v]=lobe(0);
+      f.box(material,colour,u,v,z+r*.26,r*1.476,r*1.477,r*1.382);
+    }
   }
 }
