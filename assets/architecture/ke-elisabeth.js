@@ -457,6 +457,24 @@ function front(batch,f,w,kind){
   finial(batch,x,z,peak,.39);
 }
 
+// A crocket is a leaf-shaped stone projection on the edge of a gable.
+function hood(batch,f,u,y,z,rise){
+  const w=.68;
+  for(const sign of [-1,1]){
+    f.quad('bandStone',base,[u+w*sign,y,z],[u,y+rise,z],[u,y+rise,z-.89],[u+w*sign,y,z-.89]);
+    f.quad(stone,pale,[u+w*sign,y,z],[u,y,z],[u,y+rise,z],[u,y+rise,z]);
+    f.strip('bandStone',trim,[u+w*sign,y],[u,y+rise],z+.051,.14);
+    for(let j=1;j<=4;j++){
+      const v=u+w*sign*(1-j/5),h=y+rise*j/5;
+      f.strip('bandStone',base,[v,h],[v+.142*sign,h+.181],z+.054,.104);
+      f.ring('bandStone',trim,v+.128*sign,h+.191,z+.079,.059,.084,8);
+    }
+  }
+  f.arch('bandStone',dark,u,y+.084,z+.011,.481,rise*.568,.392,.072,trim);
+  const [x,,v]=f.point(u,y,z-.294);
+  finial(batch,x,v,y+rise-.231,.738);
+}
+
 function tower(batch,north){
   const z=north?-21.8:3.1,x=20,d=elevation(batch),h=north?42:26,paint=north?0xc5b39b:0xb3a08a;
   // Offset stair turret visible beside the octagonal belfry from the west.
@@ -473,12 +491,28 @@ function tower(batch,north){
   for(let k=0;k<8;k++){
     const a=pi*k/4,f=face(batch,x-4.12*Math.sin(a),z+4.12*Math.cos(a),a);
     if(k%2===0){
-      if(!north||k===2||k===6)lancet(f,0,3.5,.03,north?1.28:1.72,6.9,2);
+      if(north&&k===2){
+        identify(batch,'exterior.tower.sigismund.west');
+        lancet(f,0,11.26,.031,1.532,5.77,2);
+        f.box('bandStone',base,0,10.946,.147,2.353,.284,.456);
+        for(const s of [-1,0,1]){
+          const u=3.566*s,depth=s?2.19:1.66;
+          for(const [lo,hi,w,d] of [[.065,1.31,1.62,depth+.425],[1.31,5.13,1.52,depth+.224],
+            [5.13,9.18,1.301,depth],[9.18,10.46,1.175,depth-.087]]){
+            f.box(stone,lo>5?paint:base,u,(lo+hi)*.5,d*.5,w,hi-lo,d);
+            f.box('bandStone',trim,u,hi,d*.5,w+.136,.143,d+.191);
+            f.box('bandStone',dark,u,hi-.166,d*.5,w+.052,.043,d+.091);
+          }
+          hood(batch,f,u,10.54,depth+.018,2.48);
+          if(s)hood(batch,f,u,17.083,.576,2.681);
+        }
+        identify(batch,'exterior.tower.sigismund');
+      }else if(!north||k===6)lancet(f,0,3.5,.03,north?1.28:1.72,6.9,2);
       const corner=north&&(k===2||k===4);
       for(const s of [-1,1])buttress(batch,f,s*3.61,corner?16.95:14.38,corner?2.03:.74);
       if(corner){
         for(const y of [1.03,4.97,8.84,14.78]){
-          if(k===2&&y>3&&y<11){
+          if(k===2&&y>11){
             for(const t of [-1,1])f.box(stone,base,t*2.588,y,.13,3.057,.187,.441);
           }else f.box(stone,base,0,y,.13,8.23,.187,.441);
         }
@@ -490,7 +524,18 @@ function tower(batch,north){
         f.box(stone,trim,0,18.43,.241,8.39,.164,.58);
       }
     }
-    if(north)lancet(f,0,20.4,.025,1.86,5.6,2);
+    if(north){
+      lancet(f,0,20.4,.025,1.492,5.27,2);
+      for(const y of [26.265,33.486,40.67]){
+        for(let j=-4;j<=4;j++){
+          const u=j*.369;
+          f.ring('bandStone',base,u,y,.156,.172,.057,12);
+          f.ring('bandStone',trim,u,y,.184,.112,.057,9);
+          f.box('bandStone',trim,u+.176,y+.083,.117,.097,.364,.236);
+        }
+        f.box('bandStone',trim,0,y+.228,.15,3.36,.117,.39);
+      }
+    }
     else{
       for(const s of [-1,1])lancet(f,s*.531,15.26,.025,.717,5.48,1);
       for(let j=0;j<6;j++)f.box(stone,base,0,21.17+j*.19,.211,2.87,.094,.21);
@@ -498,14 +543,35 @@ function tower(batch,north){
     }
     for(const s of [-1,1])f.box(stone,base,s*1.59,(h+14)/2,.03,.25,h-14,.43);
     if(north){
-      lancet(f,0,27.42,.05,1.71,5.57,2);
-      f.arch('boards',bronze,0,34.69,.06,1.88,5.83,1.17,.16,pale);
-      for(let j=0;j<12;j++)f.box('boards',0x78604b,0,35+j*.32,.12,1.85,.068,.17);
+      lancet(f,0,27.641,.05,1.461,5.222,2);
+      lancet(f,0,34.91,.023,1.412,5.176,2,0x293b42);
+      for(let j=0;j<12;j++)
+        f.box('boards',0x554637,0,35.061+j*.315,.152,1.374,.043,.09);
+      identify(batch,'exterior.tower.sigismund.clock');
+      // A recessed timber gallery under the sheet-metal cap. Its eight
+      // faces have paired arcades above gilt floral panels.
+      const drum=face(batch,x-4.205*Math.sin(a),z+4.205*Math.cos(a),a);
+      for(const side of [-1,1]){
+        const u=side*.839;
+        drum.arch('metal',0x171613,u,42.87,.051,1.452,.986,.381,.058,bronze,false);
+        drum.box('metal',0x302c27,u,42.52,.021,1.561,.657,.139);
+        for(let j=-3;j<=3;j++){
+          const a=.137*j;
+          for(const t of [-1,1]){
+            const y=42.51+t*.151*Math.cos(a*4.2);
+            drum.strip('metal',gold,[u,42.47],[u+a,y],.105,.054);
+            drum.ring('metal',gold,u+a,y,.116,.053,.036,8);
+          }
+        }
+        for(let i=0;i<6;i++)drum.ring('metal',gold,u+(i-2.5)*.24,43.824,.127,.116,.039,9);
+        drum.box('metal',bronze,side*1.639,43.41,.096,.15,.937,.214);
+      }
       if(k%2===0){
         // Lay each clock on a pitched dormer. Its lower edge rests on the
         // cornice and the hood follows the narrowing drum up to the lantern.
-        const clock=wall(x,z,a),pitch=.135,c=Math.cos(pitch),s=Math.sin(pitch);
-        const dial=elevation(batch,(u,y,d)=>clock(u,46.6+c*(y-46.6)+s*d,4.564-s*(y-46.6)+c*d));
+        const clock=wall(x,z,a),pitch=.314,c=Math.cos(pitch),s=Math.sin(pitch);
+        const dial=elevation(batch,(u,y,d)=>clock(u*.746,45.844+.746*(c*(y-46.6)+s*d),
+          3.731+.746*(-s*(y-46.6)+c*d)));
         const p=(j,r,d)=>[r*Math.cos(j*pi/24),46.6+r*Math.sin(j*pi/24),d];
         for(let i=0;i<48;i++){
           const centre=[0,46.6,.181];
@@ -513,7 +579,7 @@ function tower(batch,north){
           dial.quad('metal',0xede5d6,centre,p(i,1.74,.181),p(i+1,1.74,.181),p(i+1,1.74,.181));
           dial.quad('metal',0x242323,p(i,1.88,.18),p(i+1,1.88,.18),p(i+1,1.738,.18),p(i,1.738,.18));
           if(i<24){
-            const tip=p(i+.5,2.02+.32*Math.sin(i*pi/24)**4,.143);
+            const tip=p(i+.5,2.064+(i%2?.042:.237)+.211*Math.sin(i*pi/24)**4,.143);
             dial.quad('metal',gold,p(i,1.86,.159),tip,tip,p(i+1,1.86,.159));
           }
         }
@@ -539,18 +605,23 @@ function tower(batch,north){
         dial.strip('metal',gold,[0,46.6],[.3,47.94],.23,.096);
         dial.strip('metal',gold,[0,46.6],[-.83,46.25],.23,.111);
       }
-      f.ring('metal',gold,0,43.19,.46,.39,.059);
+      identify(batch,'exterior.tower.sigismund.cupola');
       for(const s of [-1,1]){
-        f.strip('metal',gold,[s*1.43,42.84],[s*1.43,44.04],.38,.071);
+
         if(k%2){
           // Paired gilded scrolls between dials, wrapped onto the dome.
-          const scroll=elevation(batch,(u,y,d)=>f.point(u,y,.01-(y-46.8)*.39-u*u/8+d));
+          const scroll=elevation(batch,(u,y,d)=>f.point(u,y,-.962-(y-46.8)*.348-u*u/6.49+d));
           scroll.ring('metal',gold,s*.61,47.02,.13,.58,.082,28);
           scroll.strip('metal',gold,[s*.68,46.47],[s*1.38,45.67],.14,.09);
           scroll.ring('metal',gold,s*1.14,45.54,.14,.29,.076,16);
           scroll.strip('metal',gold,[s*1,47.48],[0,48.43],.12,.087);
+          for(let j=0;j<15;j++){
+            const t=j/14;
+            scroll.ring('metal',gold,s*(.185+.881*Math.sin(pi*t)),45.25+2.621*t,.124,.087,.063,9);
+          }
         }
       }
+      identify(batch,'exterior.tower.sigismund');
     }else{
       for(const s of [-1,1]){
         f.arch('glass',0x2f3438,s*.66,23.32,.08,.83,2.07,.63,.13,pale);
@@ -573,9 +644,14 @@ function tower(batch,north){
     for(let i=0;i<8;i++)finial(batch,x+4.17*Math.cos((i+.5)*pi/4),z+4.17*Math.sin((i+.5)*pi/4),25.55,.68);
     return;
   }
-  const cap=[[42,4.69],[42.23,4.92],[42.61,4.67],[44.11,4.67],[44.39,4.85],[45.15,4.63],[45.85,4.4],[46.8,4.11],
-    [47.65,3.76],[48.23,3.41],[48.86,2.93],[49.29,2.25],[49.54,2.44],[50.13,2.17],[51.78,2.17],[52.02,2.49],
-    [52.45,1.93],[52.79,1.59],[53.25,1.36],[53.58,1.4],[53.99,1.18],[54.56,.53],[55.11,.78],[55.71,.52],[57.1,.045]];
+  identify(batch,'exterior.tower.sigismund.cupola');
+  // Median first-cycle returns at radii 2.5–3, 3–3.5, 3.5–4 and
+  // 4–4.5 m give 47, 46, 44.3 and 42.2 m above the terrain grid.
+  const cap=[[42,4.402],[42.23,4.391],[42.61,4.139],[43.929,4.132],[44.11,4.39],
+    [44.39,3.918],[44.72,3.682],[45.11,3.508],[45.85,3.245],[46.8,2.894],
+    [47.65,2.571],[48.433,2.327],[49.29,2.184],[49.54,2.373],[50.13,2.117],[51.78,2.117],[52.02,2.308],
+    [52.45,1.96],[52.79,1.697],[53.25,1.478],[53.58,1.412],[53.99,1.189],[54.56,.596],
+    [55.11,.736],[55.71,.614],[56.09,.352],[57.1,.045]];
   const gilded=new Set([42.23,44.39,49.54,52.02,53.58,55.71]);
   turn(batch,x,z,cap.map(([y,r])=>[y,r,gilded.has(y)?gold:0x302e2c,'metal']),32);
   for(let i=0;i<8;i++){
@@ -587,6 +663,11 @@ function tower(batch,north){
   }
   d.box('metal',gold,x,57.77,z,.16,2.95,.16);
   d.box('metal',gold,x,58.27,z,1.52,.13,.16);
+  const cross=face(batch,x,z,-pi/2);
+  for(const a of [1,3,4,5,7]){
+    const t=pi*a/4,l=a===4?.86:.687;
+    cross.strip('metal',gold,[0,58.27],[l*Math.sin(t),58.27+l*Math.cos(t)],.014,.096);
+  }
 }
 
 // The north choir includes blocked openings. The outer line survives,
