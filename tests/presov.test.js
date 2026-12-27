@@ -182,6 +182,8 @@ test('Hlavná 86 has seven attic vents, recessed bay lights and two different wa
     assert.equal(surface(4.914,2.274).key,'render');
     assert.equal(surface(9.47,2.55).key,'burnishedSheet');
     assert.equal(surface(9.324,3.38).key,'skim');
+    for(const x of [4.788,5.054])assert.equal(surface(x,3.29).key,'skim');
+    assert.ok(surface(7.03,1.84).z>-.095);
     assert.equal(surface(9.01,2.834).key,'render');
     // The grain runs along U. Check the final UVs after both local
     // transforms and the street's wall-weathering adapter.
@@ -193,5 +195,17 @@ test('Hlavná 86 has seven attic vents, recessed bay lights and two different wa
       assert.ok(hi.uv.x>lo.uv.x&&Math.abs(hi.uv.y-lo.uv.y)<1e-5);
       assert.equal(surface(7.03+s*1.36,.11).key,'carvedStone');
     }
+    const [n,p]=lines[84].line,mid=Math.hypot(p[0]-n[0],p[1]-n[1])/2;
+    const frame=edge(n,p),row=group.getObjectByName('Street fronts');
+    function touches84(x,y){
+      const from=new Vector3(...frame(x,y,1));
+      const d=new Vector3(...frame(x,y,0)).sub(from).normalize();
+      return new Raycaster(from,d,0,1.5).intersectObject(row,true).length>0;
+    }
+    for(const y of [10.52,11.04,11.74,13.8]){
+      assert.ok(!touches84(mid,y),'Blocked opening at No. 84, height '+y);
+      assert.ok(touches84(mid-.71,y)&&touches84(mid+.71,y));
+    }
+    assert.ok(touches84(mid,13.24));
   }finally{dispose()}
 });

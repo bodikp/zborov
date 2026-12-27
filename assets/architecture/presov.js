@@ -411,17 +411,31 @@ export function museumReturns(batch){
     r.box('joinery',0x693d2a,x,6.31,.101,.072,2.342,.056);
     for(let j=-2;j<=2;j++)r.box('joinery',0x633a26,x,6.311+j*.48,.11,1.471,.059,.05);
   }
-  r.box('render',chalk,4.33,11.767,-.22,8.66,6.45,.46);
-  r.box('skim',0x9b917f,4.33,11.044,.012,8.66,2.77,.104);
-  r.arch('boards',0x39312c,4.33,13.637,.039,.781,.339,.184,.059,0xe5d8c6,false);
-  for(let j=0;j<16;j++)for(const y of [9.91,11.143]){
-    const x=(j+.5)*.537;
-    r.arch('skim',0x70665c,x,y,.083,.336,.97,.17,.046,chalk,false);
-    r.box('carvedStone',0xd4c8b5,x-.259,y+.436,.154,.126,.836,.314);
-    r.box('carvedStone',0xf1dfc2,x-.259,y+.813,.179,.21,.087,.361);
+  // PO-WM-56824210 shows a full-height break interrupting both orders
+  // and a separate, much shorter vent above. Leave both open to the rear.
+  const mid=length/2;
+  const wallBlock=(x,w,lo,hi)=>r.box('render',chalk,x,(lo+hi)/2,-.22,w,hi-lo,.46);
+  wallBlock(mid,length,8.544,9.837);
+  wallBlock(mid,length,12.218,13.637);
+  wallBlock(mid,length,13.964,14.992);
+  for(const s of [-1,1]){
+    const width=mid-.308,x=mid+s*(mid-width/2);
+    wallBlock(x,width,9.837,12.218);
+    wallBlock(mid+s*(mid+.385)/2,mid-.385,13.637,13.964);
+    r.box('skim',0x9b917f,x,11.044,.012,width,2.343,.104);
+    r.box('bandStone',0xc9bda5,x,11.039,.056,width,.126,.32);
+    const pier=mid+s*(mid-.263);
+    r.box('carvedStone',0xb4a38c,pier,13.574,.036,.46,2.629,.12);
+    r.pane('skim',0x776f66,pier,13.574,.099,.351,2.562);
+    for(let j=0;j<12;j++)r.ring('skim',chalk,pier,12.477+j*.204,.106,.075,.029,8);
+    for(let j=0;j<8;j++)for(const y of [9.91,11.143]){
+      const u=x+(j-3.5)*width/8;
+      r.arch('skim',0x70665c,u,y,.083,.326,.97,.16,.046,chalk,false);
+      r.box('carvedStone',0xd4c8b5,u-.24,y+.436,.154,.126,.836,.314);
+      r.box('carvedStone',0xf1dfc2,u-.24,y+.813,.179,.21,.087,.361);
+    }
   }
-  for(const y of [9.837,11.039,12.234,14.979])r.box('bandStone',0xc9bda5,4.33,y,.056,8.72,.126,.32);
-
+  for(const y of [9.837,12.234,14.979])r.box('bandStone',0xc9bda5,mid,y,.056,length,.126,.32);
 }
 
 function belfry(b,z){

@@ -131,7 +131,7 @@ function upperWall(f,l,r,windows,seed){
 // The grille is wrought in long diamonds, with a small curled tie where
 // the rods cross. Clip the bars to the actual opening, including the fanlight.
 function lattice(f,x,y,z,w,h,round=false){
-  const half=w/2,step=half/2.5,slope=round?1.94:2.32;
+  const half=w/2,step=half/2.5,slope=round?2.47:2.32;
   const spring=h-(round?half:0),dy=step*slope;
   for(let i=-3;i*dy<h+dy*3;i++){
     for(const s of [-1,1]){
@@ -225,11 +225,13 @@ function oriel(b,x,seed){
     // Clipped hip. The drip follows the angled returns all the way to
     // the facade instead of leaving dark horizontal triangles at the corners.
     const bottom=([a,z])=>[x+a*1.166,8.79,z*1.28];
-    const ridge=a=>[x+Math.sign(a)*.526,9.059,.14];
-    const end=([a,z])=>z?ridge(a):[x+Math.sign(a)*.578,9.059,0];
+    // From PO-F the plane of the hip is visible over the drip even at
+    // pavement height. Allow for the line of sight rising towards the wall.
+    const ridge=a=>[x+Math.sign(a)*.526,9.297,.14];
+    const end=([a,z])=>z?ridge(a):[x+Math.sign(a)*.578,9.297,0];
     f.quad('metal',slate,bottom(outline[j]),bottom(outline[j+1]),end(outline[j+1]),end(outline[j]));
   }
-  f.quad('metal',slate,[x-.578,9.059,0],[x+.578,9.059,0],[x+.526,9.059,.14],[x-.526,9.059,.14]);
+  f.quad('metal',slate,[x-.578,9.297,0],[x+.578,9.297,0],[x+.526,9.297,.14],[x-.526,9.297,.14]);
 }
 
 // Three recesses per scallop. The outer two triplets are blind at No. 86.
@@ -244,6 +246,11 @@ export function attic(b,w,spans,main){
       [10.54,.301,pale],[10.607,.312,honey],[10.663,0,pale]]);
     f.pane(cut,0x9e5a51,w/2,10.243,.153,w-.03,.251);
     for(let i=0;i<spans*6;i++)f.box(cut,rose,(i+.5)*step/6,10.235,.202,.148,.285,.181);
+    // The lower edge carries small beads between the larger dentils.
+    for(let i=0;i<spans*8;i++){
+      const x=(i+.5)*step/8;
+      f.ring(cut,0xce9380,x,9.877,.076,.024,.039,8);
+    }
   }else f.box(cut,honey,w/2,10.397,.089,w,.443,.517);
   for(let j=0;j<spans;j++){
     for(let k=0;k<3;k++){
@@ -263,9 +270,15 @@ export function attic(b,w,spans,main){
       const wide=k===0,u=wide?step*j:x-step/6+.016,a=wide?.272:.129;
       f.box(cut,0xdac8ad,u,11.43,.061,a,1.676,.194);
       f.pane('skim',body,u,11.43,.164,a-.03,1.59);
-      for(let i=0;i<8;i++){
+      if(wide){
+        for(let i=0;i<4;i++){
+          const y=10.67+i*.386;
+          flourish(f,u,y,.17,.218,.284,paint);
+          leaf(f,u,y+.197,.172,.067,.166,paint);
+        }
+      }else for(let i=0;i<8;i++){
         const y=10.682+i*.185;
-        for(const s of [-1,1])leaf(f,u,y,.17,wide?.068:.029,.159,paint,s*a*.286);
+        for(const s of [-1,1])leaf(f,u,y,.17,.029,.159,paint,s*a*.286);
       }
       f.box(cut,honey,u,12.304,.083,a+.081,.144,.264);
       f.box(cut,pale,u,12.39,.098,a+.126,.043,.306);
@@ -276,7 +289,13 @@ export function attic(b,w,spans,main){
   course(f,w/2,w-.25,[[12.668,0],[12.72,.126,pale],[12.79,.128,main?rose:body],
     [13.019,.137,main?rose:body],[13.066,.185,main?rose:honey],[13.151,.205,main?rose:honey],[13.182,0,slate]]);
   for(let i=0;i<spans;i++){
-    const top=(u,z)=>[(i+u)*step,13.642+1.268*(1-Math.sqrt(Math.max(0,1-(2*u-1)**2))),z];
+    // GO Prešov's parapet detail shows paired sweeps meeting at a point,
+    // a small outlet at the low point and broad shoulders by the finials.
+    const top=(u,z)=>{
+      const p=Math.abs(2*u-1);
+      return [(i+u)*step,13.694+.158*p+.86*p*p+.329*p**4,z];
+    };
+    f.ring('metal',slate,(i+.5)*step,13.645,.061,.041,.037,10);
     for(let j=0;j<24;j++){
       const a=top(j/24,.021),d=top((j+1)/24,.021);
       f.quad('skim',0xbcae98,[a[0],13.085,.021],[d[0],13.085,.021],d,a,[.89,.89,.73,.73]);
@@ -286,7 +305,8 @@ export function attic(b,w,spans,main){
     for(const s of [-1,1]){
       const x=(i+.5+s*.191)*step;
       flourish(f,x,13.209,.038,.69,.419,paint);
-      leaf(f,x+s*.206,13.431,.036,.098,.365,paint,s*.21);
+      leaf(f,x+s*.206,13.431,.036,.098,.368,paint,s*.21);
+      flourish(f,x+s*.256,13.592,.04,.289,.238,paint);
     }
   }
   // No. 86 owns the post on the shared chord endpoint.
@@ -296,7 +316,8 @@ export function attic(b,w,spans,main){
     f.pane('skim',body,x,13.811,.179,.158,1.127);
     for(let j=0;j<8;j++)for(const s of [-1,1])leaf(f,x,13.294+.121*j,.183,.033,.122,paint,s*.055);
     for(const s of [-1,1]){
-      f.ring(cut,honey,x+.185*s,14.648,.135,.103,.091,14);
+      f.ring(cut,honey,x+.211*s,14.648,.135,.129,.105,14);
+      f.ring(cut,ochre,x+.211*s,14.648,.14,.066,.05,12);
       f.strip(cut,0xcdc1a8,[x+s*.146,13.301],[x+s*.243,14.646],.098,.075);
     }
     f.box(cut,0xc6b398,x,14.658,-.044,.367,.437,.465);
@@ -338,8 +359,28 @@ function enamel(f,x,y){
   }
   for(const s of [-1,1])for(const t of [-1,1])f.ring('metal',ochre,x+s*.186,y+t*.244,.044,.006,.004,8);
 }
+// The number pair survives in both the 2017 threshold and 2020 oblique.
+function address(f){
+  const strokes={8:'abcdefg',6:'acdefg',2:'abdeg',9:'abcdfg',5:'acdfg'};
+  const segments={a:[0,2,1,2],b:[1,2,1,1],c:[1,1,1,0],d:[1,0,0,0],
+    e:[0,0,0,1],f:[0,1,0,2],g:[0,1,1,1]};
+  for(const [i,str] of ['86','2985'].entries()){
+    const x=4.788+i*.266,y=3.29,w=.252,ink=i?0x243255:0xb32835;
+    f.box('skim',ink,x,y,.021,w,.186,.034);
+    f.pane('skim',0xfffcfa,x,y,.039,w-.023,.164);
+    for(const [j,digit] of [...str].entries()){
+      const step=i?.05:.064,u=x+(j-str.length/2+.16)*step;
+      const point=(p,q)=>[u+p*.68*step,y+(q-1)*.057];
+      for(const key of strokes[digit]){
+        const [a,b,c,d]=segments[key];
+        f.strip('skim',ink,point(a,b),point(c,d),.042,.01);
+      }
+    }
+  }
+}
 function signs(f){
   const x=9.47,y=2.55;
+  address(f);
   enamel(f,9.324,3.38);
   const pt=(i,z)=>[x+.572*Math.cos(tau*i/48),y+.339*Math.sin(tau*i/48),z];
   for(let i=0;i<48;i++){
@@ -435,8 +476,13 @@ function portal(f){
   for(const s of [-1,1])f.box(wood,0x8a2c1b,x+s*.346,.596,-.095,.048,.453,.035);
   f.pane(wood,0x692116,x,.597,-.109,.638,.414,[.7,.7,.82,.82]);
   f.box(wood,0x301d17,x,.839,-.105,.801,.043,.042);
-  f.box('metal',0x32251a,x-.458,1.885,-.093,.089,.312,.07);
-  f.box(bronze,0xd4a55e,x-.381,1.92,-.048,.184,.029,.05);
+  for(const s of [-1,1]){
+    f.box('metal',0x32251a,x+s*.446,1.885,-.064,.089,.312,.07);
+    f.box('metal',0x554232,x+s*.425,1.926,.012,.042,.053,.144);
+    f.box(bronze,0xbb8854,x+s*.384,1.926,.086,.145,.033,.037);
+  }
+  for(const y of [1.72,1.968])f.box('metal',0x28231f,x,y,-.071,.818,.039,.048);
+  f.pane('metal',0x1a1816,x,1.84,-.087,.699,.214);
   signs(f);
 }
 
