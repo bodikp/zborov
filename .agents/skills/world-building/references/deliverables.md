@@ -15,7 +15,20 @@ Paths start at the repository root. These are authoring records. Runtime entry p
 | Lab scene | `scenes/studies/<id>/<state>/` or `scenes/locations/<place>/<id>/<state>/` |
 | Visitor world | `worlds/sk/<place>/<era>/`. Each place and era has its own composition. |
 
-For assets and landmarks the subject directory above `versions/` owns shared `src/`, `files/` and a `README.md` indexing the identity, states and evidence collection IDs. Share code across states. A stable `base` state is enough for an unchanged recipe. Use lower-case stable keys, disambiguated across places. Keep source, subject, version, instance, shot and camera IDs distinct. Labels, list order and coordinates make poor IDs.
+For assets and landmarks the subject directory above `versions/` owns shared `src/`, `files/` and a `README.md` indexing the identity, states and evidence collection IDs. Share code across states. A stable `base` state is enough for an unchanged recipe. Prefer lower-case stable keys for new work and preserve existing case-sensitive runtime IDs such as `H1`. Keep source, subject, version, instance, shot and camera IDs distinct. Labels, list order and coordinates make poor IDs.
+
+## Asset identity
+
+Give each independently selectable model one stable ID. Use `id@version` for its brief, evidence and review. Share generators freely. A catalogue, a module, a collection of placements or an assembly test has no asset score. Keep a castle and its integral parts together when the castle is the model.
+
+| What changes | What to record |
+| --- | --- |
+| Which model | Separate identities such as `cart-barn`, `byre` and `single`. A shared builder selects a fixed model with `entry.key`. Reuse the runtime key as the ID when unambiguous. For example the cottage uses `garden-cottage` with key `garden` because vegetation already owns `garden`. |
+| Physical state of the same model | Keep the ID and add another version when the represented state needs separate evidence or review. A world can reuse a shared version. A code revision alone does not change the version. |
+| Width, finish, seed, pose or preset | Use the version’s parameter registry and optional named `variants`. For example `H1A` through `H1C` are selectable presets of `H1@base`. Identify which were inspected in the review. |
+| Where it appears | Select `asset` and `version` under a distinct scene instance ID. The 1955 village recipe uses `cart-barn@1955` for multiple placements including `H44`. That placement ID belongs to the village. |
+
+See the [asset schema](../../../../tools/asset.schema.json) and run `npm run check:assets` for IDs, dependencies, building catalogue coverage and scene and world links. The checks cannot decide which creative choices deserve their own identities.
 
 ## Files for an asset version or a world
 

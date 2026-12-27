@@ -1,0 +1,17 @@
+{
+  "sources": [
+    {
+      "id": "KE-WM-48773863",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-131443838",
+      "use": "support"
+    },
+    {
+      "id": "KE-FT-218081",
+      "use": "context",
+      "limits": "Historic appearance of no. 28 only."
+    }
+  ]
+}

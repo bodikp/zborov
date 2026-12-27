@@ -12,10 +12,184 @@
   "extent": "20 fictional plots",
   "instances": [
     {
-      "id": "household-houses",
-      "asset": "household-houses",
+      "id": "lot/1/-1",
+      "asset": "H3",
       "version": "base",
-      "transform": "assets/scenes/threshold.js"
+      "transform": "assets/scenes/threshold.js#studyLots by k and i",
+      "overrides": {
+        "style": 0
+      }
+    },
+    {
+      "id": "lot/1/1",
+      "asset": "H3",
+      "version": "base",
+      "transform": "assets/scenes/threshold.js#studyLots by k and i",
+      "overrides": {
+        "style": 1
+      }
+    },
+    {
+      "id": "lot/0/2",
+      "asset": "H2",
+      "version": "base",
+      "transform": "assets/scenes/threshold.js#studyLots by k and i",
+      "overrides": {
+        "style": 0
+      }
+    },
+    {
+      "id": "lot/0/3",
+      "asset": "H2",
+      "version": "base",
+      "transform": "assets/scenes/threshold.js#studyLots by k and i",
+      "overrides": {
+        "style": 1
+      }
+    },
+    {
+      "id": "lot/0/0",
+      "asset": "H1",
+      "version": "base",
+      "transform": "assets/scenes/threshold.js#studyLots by k and i",
+      "overrides": {
+        "style": 0
+      }
+    },
+    {
+      "id": "lot/1/0",
+      "asset": "H1",
+      "version": "base",
+      "transform": "assets/scenes/threshold.js#studyLots by k and i",
+      "overrides": {
+        "style": 1
+      }
+    },
+    {
+      "id": "lot/0/1",
+      "asset": "H4",
+      "version": "base",
+      "transform": "assets/scenes/threshold.js#studyLots by k and i",
+      "overrides": {
+        "style": 0
+      }
+    },
+    {
+      "id": "lot/1/-2",
+      "asset": "H4",
+      "version": "base",
+      "transform": "assets/scenes/threshold.js#studyLots by k and i",
+      "overrides": {
+        "style": 1
+      }
+    },
+    {
+      "id": "lot/0/-2",
+      "asset": "H5",
+      "version": "base",
+      "transform": "assets/scenes/threshold.js#studyLots by k and i",
+      "overrides": {
+        "style": 0
+      }
+    },
+    {
+      "id": "lot/1/2",
+      "asset": "H5",
+      "version": "base",
+      "transform": "assets/scenes/threshold.js#studyLots by k and i",
+      "overrides": {
+        "style": 1
+      }
+    },
+    {
+      "id": "lot/0/-1",
+      "asset": "H6",
+      "version": "base",
+      "transform": "assets/scenes/threshold.js#studyLots by k and i",
+      "overrides": {
+        "style": 0
+      }
+    },
+    {
+      "id": "lot/1/3",
+      "asset": "H6",
+      "version": "base",
+      "transform": "assets/scenes/threshold.js#studyLots by k and i",
+      "overrides": {
+        "style": 1
+      }
+    },
+    {
+      "id": "lot/0/4",
+      "asset": "H4",
+      "version": "base",
+      "transform": "assets/scenes/threshold.js#studyLots by k and i",
+      "overrides": {
+        "style": 1
+      }
+    },
+    {
+      "id": "lot/0/-3",
+      "asset": "H6",
+      "version": "base",
+      "transform": "assets/scenes/threshold.js#studyLots by k and i",
+      "overrides": {
+        "style": 1
+      }
+    },
+    {
+      "id": "lot/0/-4",
+      "asset": "H1",
+      "version": "base",
+      "transform": "assets/scenes/threshold.js#studyLots by k and i",
+      "overrides": {
+        "style": 1
+      }
+    },
+    {
+      "id": "lot/0/-5",
+      "asset": "H5",
+      "version": "base",
+      "transform": "assets/scenes/threshold.js#studyLots by k and i",
+      "overrides": {
+        "style": 1
+      }
+    },
+    {
+      "id": "lot/1/4",
+      "asset": "H1",
+      "version": "base",
+      "transform": "assets/scenes/threshold.js#studyLots by k and i",
+      "overrides": {
+        "style": 0
+      }
+    },
+    {
+      "id": "lot/1/-3",
+      "asset": "H4",
+      "version": "base",
+      "transform": "assets/scenes/threshold.js#studyLots by k and i",
+      "overrides": {
+        "style": 0
+      }
+    },
+    {
+      "id": "lot/1/-4",
+      "asset": "H6",
+      "version": "base",
+      "transform": "assets/scenes/threshold.js#studyLots by k and i",
+      "overrides": {
+        "style": 0
+      }
+    },
+    {
+      "id": "lot/1/-5",
+      "asset": "H5",
+      "version": "base",
+      "transform": "assets/scenes/threshold.js#studyLots by k and i",
+      "overrides": {
+        "style": 0
+      }
     },
     {
       "id": "household",

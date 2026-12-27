@@ -13,16 +13,22 @@
   "extent": "Street stations 7–678 m",
   "instances": [
     {
-      "id": "regional",
-      "asset": "regional",
-      "version": "2026",
-      "transform": "packages/world/duklianska.js#houses and packages/world/streetLayer.js#streetLayer"
+      "id": "building-parts",
+      "asset": "building-parts",
+      "version": "base",
+      "transform": "packages/world/streetFronts.js by way ID in the Houses edition"
     },
     {
       "id": "residential",
-      "asset": "residential-plot",
-      "version": "2026",
-      "transform": "packages/world/duklianska.js#houses and packages/world/streetLayer.js#streetLayer"
+      "asset": "residential",
+      "version": "base",
+      "transform": "packages/world/streetFronts.js by way ID in the Houses edition"
+    },
+    {
+      "id": "garden",
+      "asset": "garden",
+      "version": "base",
+      "transform": "packages/world/streetFronts.js by way ID in the Houses edition"
     },
     {
       "id": "trees-apple",
@@ -57,7 +63,8 @@
   ],
   "environment": {
     "light": "Study defaults from the viewer",
-    "ground": "packages/world/streetLayer.js#streetLayer"
+    "ground": "packages/world/streetLayer.js#streetLayer",
+    "buildings": "packages/world/duklianska.js#houses by way ID, with optional residential fittings"
   },
   "views": [
     {

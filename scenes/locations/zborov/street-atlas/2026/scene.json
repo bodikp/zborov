@@ -13,21 +13,16 @@
   "extent": "60 selected buildings, including a contiguous block",
   "instances": [
     {
-      "id": "regional",
-      "asset": "regional",
-      "version": "2026",
-      "transform": "tools/g7-register.mjs#register"
-    },
-    {
-      "id": "residential",
-      "asset": "residential-plot",
-      "version": "2026",
-      "transform": "tools/g7-register.mjs#register"
+      "id": "gates",
+      "asset": "gateway",
+      "version": "base",
+      "transform": "apps/asset-lab/g7-scene.js by record ID with fit.gate"
     }
   ],
   "environment": {
     "light": "Study defaults from the viewer",
-    "ground": "tools/g7-register.mjs#register"
+    "ground": "tools/g7-register.mjs#register",
+    "buildings": "tools/g7-register.mjs#register by surveyed address ID"
   },
   "views": [
     {

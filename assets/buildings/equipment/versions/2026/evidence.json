@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {
+      "id": "HH-01",
+      "use": "support"
+    },
+    {
+      "id": "IN-09",
+      "use": "support"
+    },
+    {
+      "id": "SV-029",
+      "use": "support"
+    },
+    {
+      "id": "BJ-WM-41338149",
+      "use": "support"
+    },
+    {
+      "id": "BJ-FM-24085",
+      "use": "support"
+    }
+  ]
+}

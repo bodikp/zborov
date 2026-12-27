@@ -7,7 +7,7 @@ achieved:
 comparisons: []
 ---
 
-# Gable-front houses · Domy so štítom do ulice · Review
+# Gable-front house · Dom so štítom do ulice · Review
 
 **Photo coverage** · 21 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons.
 

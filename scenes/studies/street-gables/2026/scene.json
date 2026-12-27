@@ -12,14 +12,32 @@
   "extent": "Five regional frontage variations",
   "instances": [
     {
-      "id": "gable-house",
-      "asset": "gable-house",
+      "id": "g24-eaves",
+      "asset": "g24-eaves",
       "version": "2026",
       "transform": "assets/scenes/survey.js#assemble"
     },
     {
-      "id": "regional",
-      "asset": "regional",
+      "id": "g24-hip",
+      "asset": "g24-hip",
+      "version": "2026",
+      "transform": "assets/scenes/survey.js#assemble"
+    },
+    {
+      "id": "g24-projection",
+      "asset": "g24-projection",
+      "version": "2026",
+      "transform": "assets/scenes/survey.js#assemble"
+    },
+    {
+      "id": "g24-upper",
+      "asset": "g24-upper",
+      "version": "2026",
+      "transform": "assets/scenes/survey.js#assemble"
+    },
+    {
+      "id": "gable-house",
+      "asset": "gable-house",
       "version": "2026",
       "transform": "assets/scenes/survey.js#assemble"
     }

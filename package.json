@@ -38,6 +38,7 @@
     "build:photo-lab": "node tools/build-photo-lab.mjs",
     "check:evidence": "node tools/landmark-evidence.mjs",
     "review:summary": "node tools/review-summary.mjs",
+    "check:assets": "node tools/check-assets.mjs",
     "check:reviews": "node tools/check-reviews.mjs",
     "check:templates": "node --test tests/templates.test.js tests/properties.test.js tests/garden.test.js tests/residential-materials.test.js && node tools/template-survey.mjs",
     "render:templates:live": "node tools/render-template-live.mjs",

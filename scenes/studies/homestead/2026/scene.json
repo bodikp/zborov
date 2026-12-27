@@ -12,10 +12,10 @@
   "extent": "H1, three fruit trees and a yard patch",
   "instances": [
     {
-      "id": "household-houses",
-      "asset": "household-houses",
+      "id": "H1",
+      "asset": "H1",
       "version": "base",
-      "transform": "assets/scenes/homestead.js#homestead relative to demo anchor"
+      "transform": "assets/scenes/homestead.js#homestead"
     },
     {
       "id": "household",

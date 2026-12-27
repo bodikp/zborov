@@ -1,5 +1,7 @@
 # Village houses and outbuildings · Dedinské domy a hospodárske budovy
 
-- [1955 · Houses, barns & stables](versions/1955/brief.md) · [Evidence](versions/1955/evidence.json) · [Findings](versions/1955/review.md)
+Historical group assessment. See [individual buildings](../../README.md#buildings) for current identities, evidence and scores.
 
-- [2026 · Houses, garages & sheds](versions/2026/brief.md) · [Evidence](versions/2026/evidence.json) · [Findings](versions/2026/review.md)
+- [1955 · Houses, barns & stables](history/1955/brief.md) · [Evidence](history/1955/evidence.json) · [Findings](history/1955/review.md)
+
+- [2026 · Houses, garages & sheds](history/2026/brief.md) · [Evidence](history/2026/evidence.json) · [Findings](history/2026/review.md)

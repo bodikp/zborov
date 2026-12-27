@@ -1,25 +1,154 @@
 {
   "sources": [
-    {"id": "BJ-FM-191734", "use": "support", "notes": "Repetition, openings, clip and roof variation", "limits": "One row per village, no measured frequency"},
-    {"id": "BJ-WM-69392685", "use": "support", "notes": "Repetition, openings, clip and roof variation", "limits": "One row per village, no measured frequency"},
-    {"id": "BJ-WM-41340949", "use": "support", "notes": "Repetition, openings, clip and roof variation", "limits": "One row per village, no measured frequency"},
-    {"id": "BJ-WM-170563186", "use": "support", "notes": "Sheet joints, contrasting upper wall, uneven wear", "limits": "Material and condition inferred"},
-    {"id": "BJ-WM-172386325", "use": "support", "notes": "Sheet joints, contrasting upper wall, uneven wear", "limits": "Material and condition inferred"},
-    {"id": "BJ-WM-170563189", "use": "support", "notes": "Tight pair, transom, belt and raised base", "limits": "Exclude motif, inscription and exact deterioration"},
-    {"id": "BJ-WM-41340950", "use": "support", "notes": "Vertical gable boards", "limits": "Exclude hidden structure and side walls"},
-    {"id": "BJ-WM-41320710", "use": "support", "notes": "Vertical gable boards", "limits": "Exclude hidden structure and side walls"},
-    {"id": "BJ-WM-16868215", "use": "support", "notes": "Paired tall openings", "limits": "Exclude stacked balconies from this family"},
-    {"id": "BJ-FM-738038", "use": "support", "notes": "Full second storey, clip and a guarded loft", "limits": "The front structure is a different building"},
-    {"id": "BJ-FM-142275", "use": "independent-check", "limits": "Withheld village or follow-up. See the transfer record for exposure history."},
-    {"id": "BJ-FM-142276", "use": "independent-check", "limits": "Withheld village or follow-up. See the transfer record for exposure history."},
-    {"id": "BJ-FM-142271", "use": "independent-check", "limits": "Withheld village or follow-up. See the transfer record for exposure history."},
-    {"id": "BJ-WM-41321860", "use": "independent-check", "limits": "Withheld village or follow-up. See the transfer record for exposure history."},
-    {"id": "BJ-WM-41321857", "use": "independent-check", "limits": "Withheld village or follow-up. See the transfer record for exposure history."},
-    {"id": "BJ-FM-56590", "use": "independent-check", "limits": "Withheld village or follow-up. See the transfer record for exposure history."},
-    {"id": "BJ-WM-41321871", "use": "independent-check", "limits": "Withheld village or follow-up. See the transfer record for exposure history."},
-    {"id": "BJ-WM-52669860", "use": "independent-check", "limits": "Withheld village or follow-up. See the transfer record for exposure history."},
-    {"id": "BJ-FM-399796", "use": "independent-check", "limits": "Withheld village or follow-up. See the transfer record for exposure history."},
-    {"id": "BJ-FM-199715", "use": "independent-check", "limits": "Withheld village or follow-up. See the transfer record for exposure history."},
-    {"id": "BJ-FM-743224", "use": "independent-check", "limits": "Withheld village or follow-up. See the transfer record for exposure history."}
+    {
+      "id": "BJ-FM-191734",
+      "use": "support",
+      "notes": "Repetition, openings, clip and roof variation",
+      "limits": "One row per village, no measured frequency"
+    },
+    {
+      "id": "BJ-WM-69392685",
+      "use": "support",
+      "notes": "Repetition, openings, clip and roof variation",
+      "limits": "One row per village, no measured frequency"
+    },
+    {
+      "id": "BJ-WM-41340949",
+      "use": "support",
+      "notes": "Repetition, openings, clip and roof variation",
+      "limits": "One row per village, no measured frequency"
+    },
+    {
+      "id": "BJ-WM-170563186",
+      "use": "support",
+      "notes": "Sheet joints, contrasting upper wall, uneven wear",
+      "limits": "Material and condition inferred"
+    },
+    {
+      "id": "BJ-WM-172386325",
+      "use": "support",
+      "notes": "Sheet joints, contrasting upper wall, uneven wear",
+      "limits": "Material and condition inferred"
+    },
+    {
+      "id": "BJ-WM-170563189",
+      "use": "support",
+      "notes": "Tight pair, transom, belt and raised base",
+      "limits": "Exclude motif, inscription and exact deterioration"
+    },
+    {
+      "id": "BJ-WM-41340950",
+      "use": "support",
+      "notes": "Vertical gable boards",
+      "limits": "Exclude hidden structure and side walls"
+    },
+    {
+      "id": "BJ-WM-41320710",
+      "use": "support",
+      "notes": "Vertical gable boards",
+      "limits": "Exclude hidden structure and side walls"
+    },
+    {
+      "id": "BJ-WM-16868215",
+      "use": "support",
+      "notes": "Paired tall openings",
+      "limits": "Exclude stacked balconies from this family"
+    },
+    {
+      "id": "BJ-FM-738038",
+      "use": "support",
+      "notes": "Full second storey, clip and a guarded loft",
+      "limits": "The front structure is a different building"
+    },
+    {
+      "id": "BJ-FM-142275",
+      "use": "independent-check",
+      "limits": "Withheld village or follow-up. See the transfer record for exposure history."
+    },
+    {
+      "id": "BJ-FM-142276",
+      "use": "independent-check",
+      "limits": "Withheld village or follow-up. See the transfer record for exposure history."
+    },
+    {
+      "id": "BJ-FM-142271",
+      "use": "independent-check",
+      "limits": "Withheld village or follow-up. See the transfer record for exposure history."
+    },
+    {
+      "id": "BJ-WM-41321860",
+      "use": "independent-check",
+      "limits": "Withheld village or follow-up. See the transfer record for exposure history."
+    },
+    {
+      "id": "BJ-WM-41321857",
+      "use": "independent-check",
+      "limits": "Withheld village or follow-up. See the transfer record for exposure history."
+    },
+    {
+      "id": "BJ-FM-56590",
+      "use": "independent-check",
+      "limits": "Withheld village or follow-up. See the transfer record for exposure history."
+    },
+    {
+      "id": "BJ-WM-41321871",
+      "use": "independent-check",
+      "limits": "Withheld village or follow-up. See the transfer record for exposure history."
+    },
+    {
+      "id": "BJ-WM-52669860",
+      "use": "independent-check",
+      "limits": "Withheld village or follow-up. See the transfer record for exposure history."
+    },
+    {
+      "id": "BJ-FM-399796",
+      "use": "independent-check",
+      "limits": "Withheld village or follow-up. See the transfer record for exposure history."
+    },
+    {
+      "id": "BJ-FM-199715",
+      "use": "independent-check",
+      "limits": "Withheld village or follow-up. See the transfer record for exposure history."
+    },
+    {
+      "id": "BJ-FM-743224",
+      "use": "independent-check",
+      "limits": "Withheld village or follow-up. See the transfer record for exposure history."
+    },
+    {
+      "id": "PX-13",
+      "use": "context",
+      "limits": "Generator precedent outside the frozen district comparison."
+    },
+    {
+      "id": "PX-14951de1",
+      "use": "context",
+      "limits": "Generator precedent outside the frozen district comparison."
+    },
+    {
+      "id": "PX-df813eef",
+      "use": "context",
+      "limits": "Generator precedent outside the frozen district comparison."
+    },
+    {
+      "id": "PX-409a6944",
+      "use": "context",
+      "limits": "Generator precedent outside the frozen district comparison."
+    },
+    {
+      "id": "MUN-6600",
+      "use": "context",
+      "limits": "Generator precedent outside the frozen district comparison."
+    },
+    {
+      "id": "ZS-14",
+      "use": "context",
+      "limits": "Generator precedent outside the frozen district comparison."
+    },
+    {
+      "id": "BJ-FM-523014",
+      "use": "context",
+      "limits": "Generator precedent outside the frozen district comparison."
+    }
   ]
 }

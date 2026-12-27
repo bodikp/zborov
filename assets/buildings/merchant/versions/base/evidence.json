@@ -1,0 +1,36 @@
+{
+  "sources": [
+    {
+      "id": "KE-WM-43626626",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-48787420",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-11395408",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-62880868",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-131204009",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-43630802",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-43673296",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-43627124",
+      "use": "support"
+    }
+  ]
+}

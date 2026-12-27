@@ -1,0 +1,44 @@
+{
+  "id": "single",
+  "version": "2026",
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/house.js",
+    "export": "buildHouse",
+    "key": "single"
+  },
+  "parameters": {
+    "width": {
+      "unit": "m",
+      "default": 4,
+      "min": 2.5,
+      "max": 60
+    },
+    "depth": {
+      "unit": "m",
+      "default": 6,
+      "min": 2.5,
+      "max": 60
+    },
+    "changes": "assets/architecture/resolve.js#resolveHouse accepts dated overrides for this template",
+    "plot": {
+      "family": "garage",
+      "doors": 1
+    }
+  },
+  "dependencies": [
+    {
+      "id": "building-parts",
+      "version": "base"
+    },
+    {
+      "id": "architectural-finishes",
+      "version": "base"
+    },
+    {
+      "id": "residential",
+      "version": "base"
+    }
+  ],
+  "lab": "houses.html#single"
+}

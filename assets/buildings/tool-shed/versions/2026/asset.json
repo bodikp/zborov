@@ -1,0 +1,36 @@
+{
+  "id": "tool-shed",
+  "version": "2026",
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/house.js",
+    "export": "buildHouse",
+    "key": "tool-shed"
+  },
+  "parameters": {
+    "width": {
+      "unit": "m",
+      "default": 3.5,
+      "min": 2.5,
+      "max": 60
+    },
+    "depth": {
+      "unit": "m",
+      "default": 5,
+      "min": 2.5,
+      "max": 60
+    },
+    "changes": "assets/architecture/resolve.js#resolveHouse accepts dated overrides for this template"
+  },
+  "dependencies": [
+    {
+      "id": "building-parts",
+      "version": "base"
+    },
+    {
+      "id": "architectural-finishes",
+      "version": "base"
+    }
+  ],
+  "lab": "houses.html#tool-shed"
+}

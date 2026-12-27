@@ -1,0 +1,43 @@
+{
+  "id": "g24-projection",
+  "version": "2026",
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/house.js",
+    "export": "buildHouse",
+    "key": "g24-projection"
+  },
+  "parameters": {
+    "width": {
+      "unit": "m",
+      "default": 14,
+      "min": 8,
+      "max": 60
+    },
+    "depth": {
+      "unit": "m",
+      "default": 9,
+      "min": 4,
+      "max": 60
+    },
+    "changes": "assets/architecture/resolve.js#resolveHouse accepts dated overrides for this template",
+    "plot": {
+      "family": "wing"
+    }
+  },
+  "dependencies": [
+    {
+      "id": "building-parts",
+      "version": "base"
+    },
+    {
+      "id": "architectural-finishes",
+      "version": "base"
+    },
+    {
+      "id": "residential",
+      "version": "base"
+    }
+  ],
+  "lab": "houses.html#frontage-projection"
+}

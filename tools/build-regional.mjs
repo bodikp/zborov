@@ -2,6 +2,7 @@
 // Run with packages/world as cwd for the terrain reader.
 import assert from 'node:assert/strict';
 import {writeFileSync} from 'node:fs';
+import {records,resolveWorld} from './reconstruction.mjs';
 import {scene} from '../packages/world/setup.mjs';
 import {estates,settlement} from '../packages/world/valley.js';
 import {byId} from '../packages/world/duklianska.js';
@@ -12,7 +13,11 @@ import {families,planting} from '../assets/architecture/catalog.js';
 import {frontage} from '../packages/world/frontage.js';
 
 const register=new Map(readPairs().map(({en})=>[en.id,en]));
-const sources={},coverage={};
+const sources={},coverage={},models={};
+for (const {record:a} of records('asset').values()) {
+  if (a.kind!=='buildings' || a.entry.export!=='buildHouse') continue;
+  (models[a.version]??={})[a.entry.key]={asset:a.id,version:a.version};
+}
 for(const t of [...families,...planting]){
   assert(t.basis&&t.sources.length,t.id);
   for(const key of t.sources){
@@ -30,6 +35,15 @@ const town=settlement(scene,{},{paint(){},clear(){}});
 for(const year of [1955,2026]){
   town.select(year);
   const {architecture,accepted}=estates[year];
+  // Resolve the actual world manifest, including templates whose asset ID
+  // differs from the renderer key. Check the selected set in both directions.
+  const village=resolveWorld('sk.zborov@'+year).scenes.find(s=>s.id==='sk.zborov.village');
+  const declared=village.instances.filter(i=>i.model.kind==='buildings');
+  for(const {model,asset,version} of declared){
+    assert.deepEqual(models[year][model.entry.key],{asset,version},'Wrong building version '+asset);
+  }
+  assert.deepEqual(declared.map(i=>i.model.entry.key).sort(),
+    [...new Set(architecture.map(h=>h.template))].sort(),'Village templates disagree with placements in '+year);
   const ids=new Set(architecture.map(h=>h.id));
   assert.equal(ids.size,architecture.length);
   const selected={},excluded={},shrubs={};
@@ -68,4 +82,4 @@ for(const year of [1955,2026]){
   console.log('Regional',year,{total,assigned,homes,excluded,shrubs});
 }
 for(const id of renovations.keys())assert([1955,2026].some(y=>estates[y].architecture.some(h=>h.id===id)),'Unmatched renovation '+id);
-if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify({sources,coverage}));
+if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify({sources,coverage,models}));

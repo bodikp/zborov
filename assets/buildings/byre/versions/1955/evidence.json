@@ -1,0 +1,16 @@
+{
+  "sources": [
+    {
+      "id": "YR-10",
+      "use": "support"
+    },
+    {
+      "id": "IN-01",
+      "use": "support"
+    },
+    {
+      "id": "HH-01",
+      "use": "support"
+    }
+  ]
+}

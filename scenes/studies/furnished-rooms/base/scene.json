@@ -12,10 +12,40 @@
   "extent": "Two room arrangements for each of six house studies",
   "instances": [
     {
-      "id": "household-houses",
-      "asset": "household-houses",
+      "id": "H1",
+      "asset": "H1",
       "version": "base",
-      "transform": "assets/household/households.js#roomStudy"
+      "transform": "assets/household/households.js#roomStudy by house ID and style"
+    },
+    {
+      "id": "H2",
+      "asset": "H2",
+      "version": "base",
+      "transform": "assets/household/households.js#roomStudy by house ID and style"
+    },
+    {
+      "id": "H3",
+      "asset": "H3",
+      "version": "base",
+      "transform": "assets/household/households.js#roomStudy by house ID and style"
+    },
+    {
+      "id": "H4",
+      "asset": "H4",
+      "version": "base",
+      "transform": "assets/household/households.js#roomStudy by house ID and style"
+    },
+    {
+      "id": "H5",
+      "asset": "H5",
+      "version": "base",
+      "transform": "assets/household/households.js#roomStudy by house ID and style"
+    },
+    {
+      "id": "H6",
+      "asset": "H6",
+      "version": "base",
+      "transform": "assets/household/households.js#roomStudy by house ID and style"
     },
     {
       "id": "household",

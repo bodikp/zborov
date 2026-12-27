@@ -1,0 +1,20 @@
+{
+  "sources": [
+    {
+      "id": "HH-01",
+      "use": "support"
+    },
+    {
+      "id": "BG-04",
+      "use": "support"
+    },
+    {
+      "id": "BK-052",
+      "use": "support"
+    },
+    {
+      "id": "BK-061",
+      "use": "support"
+    }
+  ]
+}

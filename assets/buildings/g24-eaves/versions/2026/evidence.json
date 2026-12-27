@@ -1,0 +1,36 @@
+{
+  "sources": [
+    {
+      "id": "G7-03",
+      "use": "support"
+    },
+    {
+      "id": "G7-03-2",
+      "use": "support"
+    },
+    {
+      "id": "PX-05",
+      "use": "support"
+    },
+    {
+      "id": "PX-e2df5910",
+      "use": "support"
+    },
+    {
+      "id": "MUN-6349",
+      "use": "support"
+    },
+    {
+      "id": "ZS-09",
+      "use": "support"
+    },
+    {
+      "id": "BJ-WM-172386346",
+      "use": "support"
+    },
+    {
+      "id": "G7-01",
+      "use": "support"
+    }
+  ]
+}

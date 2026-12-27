@@ -1,0 +1,32 @@
+{
+  "id": "plain",
+  "version": "base",
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/townhouse.js",
+    "export": "buildFront",
+    "key": "plain"
+  },
+  "parameters": {
+    "line": {
+      "type": "two ordered XZ points",
+      "unit": "m"
+    },
+    "depth": {
+      "unit": "m",
+      "default": 14,
+      "minExclusive": 1
+    },
+    "overrides": {
+      "type": "frontage spec",
+      "defaults": "resolveFront, types"
+    }
+  },
+  "dependencies": [
+    {
+      "id": "civic-finishes",
+      "version": "base"
+    }
+  ],
+  "lab": "square.html#palace/ke-30"
+}

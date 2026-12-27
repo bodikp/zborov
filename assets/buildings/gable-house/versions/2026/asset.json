@@ -4,26 +4,40 @@
   "kind": "buildings",
   "entry": {
     "path": "../../../../architecture/house.js",
-    "export": "buildHouse"
+    "export": "buildHouse",
+    "key": "g24-end"
   },
   "parameters": {
-    "template": {
-      "default": "g24-end"
+    "width": {
+      "unit": "m",
+      "default": 8,
+      "min": 4,
+      "max": 60
     },
-    "dimensions": "resolveHouse, width and depth in metres"
+    "depth": {
+      "unit": "m",
+      "default": 13,
+      "min": 4,
+      "max": 60
+    },
+    "changes": "assets/architecture/resolve.js#resolveHouse accepts dated overrides for this template",
+    "plot": {
+      "family": "end"
+    }
   },
   "dependencies": [
     {
-      "id": "regional",
-      "version": "2026"
+      "id": "building-parts",
+      "version": "base"
+    },
+    {
+      "id": "architectural-finishes",
+      "version": "base"
     },
     {
       "id": "residential",
       "version": "base"
-    },
-    {
-      "id": "garden",
-      "version": "base"
     }
-  ]
+  ],
+  "lab": "houses.html#frontage-end"
 }

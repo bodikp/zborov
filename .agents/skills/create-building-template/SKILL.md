@@ -9,6 +9,8 @@ description: Use when surveying ordinary buildings, designing parameterized hous
 
 A family generates credible related buildings across a specified area and era. Deliver the [asset files](../world-building/references/deliverables.md) under `assets/buildings/`, a range of parameters supported by evidence and a [Lab study](../compose-scene/SKILL.md) showing how the family fits a plot or street. The actual address, measured shell and period choices belong to the placement.
 
+Give each independently selectable building one [asset ID](../world-building/references/deliverables.md#asset-identity) and a fixed `entry.key`. A cart barn, stable and garage each need their own brief, selection and judgment even when one function builds all three. Keep width, roof finish and named presets within a version. Link the Lab route to that model or a representative address. Update the [catalogue check](../../../tools/check-assets.mjs) when introducing a builder. Check that the current scene recipes select its declared versions.
+
 ## Evidence for a family
 
 Identify geography and period. Explain selection, gaps, repeated photographers and what remains independent. Group the same property, visit or development together. Counts of photographs, visits, buildings and villages answer different questions. The [Bardejov sample](../../../evidence/collections/bardejov-district/README.md) and [survey studies](../../../evidence/surveys/zborov/README.md) distinguish observed form, construction detail and setting. Keep the district sample free of Google Street View imagery and derivatives.

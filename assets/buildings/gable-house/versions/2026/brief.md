@@ -10,7 +10,7 @@ target:
   coverage: 2
 ---
 
-# Gable-front houses · Domy so štítom do ulice
+# Gable-front house · Dom so štítom do ulice
 
 [Evidence](../../evidence.md) · [Template Judge v1](../../../../../.agents/skills/create-building-template/references/judge-v1.md) · [Review](reviews/history.md)
 

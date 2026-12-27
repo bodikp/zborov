@@ -13,18 +13,6 @@
   "extent": "Street stations 183–303 m",
   "instances": [
     {
-      "id": "regional",
-      "asset": "regional",
-      "version": "2026",
-      "transform": "packages/world/duklianska.js#houses and tools/g8-street.mjs#street"
-    },
-    {
-      "id": "residential",
-      "asset": "residential-plot",
-      "version": "2026",
-      "transform": "packages/world/duklianska.js#houses and tools/g8-street.mjs#street"
-    },
-    {
       "id": "trees-apple",
       "asset": "tree-apple",
       "version": "base",
@@ -51,7 +39,8 @@
   ],
   "environment": {
     "light": "Study defaults from the viewer",
-    "ground": "tools/g8-street.mjs#street"
+    "ground": "tools/g8-street.mjs#street",
+    "buildings": "packages/world/duklianska.js#houses by way ID in tools/g8-street.mjs#street"
   },
   "views": [
     {

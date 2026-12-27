@@ -121,17 +121,20 @@ keys.forEach((id,i)=>{
   $('views').append(b);buttons.set(id,b);
 });
 $('explore').onclick=()=>openModel(front);
-$('render').onclick=()=>{front=null;mode(false)};
+$('render').onclick=()=>{front=null;history.replaceState(null,'','#'+key);mode(false)};
 $('reset').onclick=()=>live.show(current());
 $('preview').onchange=()=>caption();
 $('prev').onclick=()=>select(keys[(keys.indexOf(key)+keys.length-1)%keys.length]);
 $('next').onclick=()=>select(keys[(keys.indexOf(key)+1)%keys.length]);
 function fromURL(){
-  const id=location.hash.slice(1);
-  if(keys.includes(id))select(id,false);
+  const [shot,id]=location.hash.slice(1).split('/');
+  select(keys.includes(shot)?shot:'square',false);
+  const house=all.find(h=>h.id===id);
+  if(house){
+    inspect(house.id);
+    openModel(house);
+  }
 }
-addEventListener('hashchange',fromURL);
-select(keys.includes(location.hash.slice(1))?location.hash.slice(1):'square',false);
 
 // Plan and comparison numbers both come from the same resolved parameters.
 function polygon(points,parent){
@@ -169,11 +172,14 @@ function inspect(id){
   if(!h.refs.length)$('houseRefs').textContent='Estimated frontage · no linked photograph';
   $('face').onclick=()=>{
     $('scene').scrollIntoView({block:'start'});
+    history.replaceState(null,'','#'+key+'/'+h.id);
     openModel(h);
   };
 }
 $('address').onchange=()=>inspect($('address').value);
 inspect('ke-34');
+addEventListener('hashchange',fromURL);
+fromURL();
 function swatches(){
   for(const [id,finish] of Object.entries(civicFinishes)){
     const figure=node('figure'),c=node('canvas');

@@ -16,12 +16,6 @@ const slovak = {
   'Bardejov district':'Okres Bardejov', shared:'spoločné', undated:'bez dátumu', base:'základ',
   'Pecking grain':'Zobanie zrna', 'Raking hay':'Hrabanie sena', 'Table conversation':'Rozhovor pri stole',
   'Bay horse':'Hnedák', Beagle:'Bígl', 'Dairy cow':'Dojnica', Hens:'Sliepky',
-  'Furnished village homes':'Zariadené vidiecke domy',
-  'Houses, barns & stables':'Domy, stodoly a maštale',
-  'Houses, garages & sheds':'Domy, garáže a kôlne',
-  'Gable-front houses':'Domy so štítom do ulice',
-  'Houses, gates & gardens':'Domy, brány a záhrady',
-  'Old town façades':'Fasády v starom meste',
   'Building parts':'Stavebné prvky',
   'Bridge spans':'Mosty', Gateway:'Brána', 'St Elisabeth':'Dóm sv. Alžbety',
   'Kamenec footbridge':'Lávka cez Kamenec', 'Rákóczi manor':'Rákociho kaštieľ',
@@ -48,38 +42,21 @@ function el(parent, tag, text, cls) {
 const link = (parent, text, url) => { el(parent,'a',text).href = url; };
 const complete = output => output.accuracy != null && output.realism != null;
 
-// Describe the reviewed set, including the overlap between household and exterior studies.
-const buildingNotes = {
-  'household-houses@base':[
-    'Six village homes with furnished rooms, from a timber farmhouse in Frička to a brick house in Zborov–Podhradie. Each has three exterior variants.',
-    'Šesť zariadených domov od drevenice vo Fričke po tehlový dom v Zborove–Podhradí. Každý má tri varianty exteriéru.'],
-  'regional@1955':[
-    'Eight exterior templates for village streets and farmyards. Six house types, a cart barn and a stable wing.',
-    'Osem typov exteriérov pre dedinské ulice a dvory. Šesť typov domov, stodola s vjazdom pre voz a krídlo s maštaľou.'],
-  'regional@2026':[
-    '29 exterior templates including veranda houses, houses with side wings, single and double garages, stores and tool sheds.',
-    '29 typov exteriérov vrátane domov s verandou či bočným krídlom, jednoduchých a dvojitých garáží, skladov a kôlní.'],
-  'gable-house@2026':[
-    'Detached and grouped houses with the roof gable facing the street. The review covers roof ends, windows, side entrances and wall finishes.',
-    'Samostatné domy aj rady domov so štítom do ulice. Hodnotenie zahŕňa štíty, okná, bočné vstupy a povrchy stien.'],
-  'residential-plot@2026':[
-    'Six plots from street to garden, including gates, driveways, steps, planting and access to garages or farm buildings.',
-    'Šesť pozemkov od ulice po záhradu vrátane brán, vjazdov, schodov, výsadby a prístupu ku garážam či hospodárskym budovám.'],
-  'townhouse@base':[
-    'Four façades tested on Hlavná in Košice. Merchant houses, balcony houses, palace fronts and plain façades with variations in shops and carriage entrances.',
-    'Štyri typy fasád na Hlavnej v Košiciach. Meštianske a nájomné domy, palácové a jednoduché priečelia s rôznymi výkladmi a prejazdmi.'],
-};
-const notes = a => buildingNotes[a.id+'@'+a.version] ?? [];
-
 function details(cell, a, renderers) {
-  if (notes(a).length) el(cell,'p',tr(...notes(a)),'description');
   const [assigned,matched,scored] = a.photos;
+  if (compact.matches && a.kind==='Buildings') el(cell,'p',label(a.location)+' · '+label(a.era),'photoCounts');
   if (compact.matches) el(cell,'p',tr(
     `Photos · ${assigned} assigned · ${matched} matched · ${scored} scored`,
     `Fotografie · priradené ${assigned} · s kamerou ${matched} · hodnotené ${scored}`
   ),'photoCounts');
   const links = el(cell,'div',null,'links');
   el(links,'strong',a.id+'@'+a.version);
+  if (a.lab) {
+    const study = a.lab.startsWith('square.html') || a.lab.startsWith('discovery.html');
+    link(links,study ? tr('Open study','Otvoriť štúdiu') : tr('Open model','Otvoriť model'),'./'+a.lab);
+  }
+  if (a.key && a.key!==a.id) el(links,'span',tr('Template','Šablóna')+' · '+a.key);
+  if (a.variants?.length) el(links,'span',tr('Presets','Varianty')+' · '+a.variants.join(', '));
   const path = repo+a.dir+'/';
   link(links,tr('Review','Hodnotenie'),path+'review.md');
   link(links,tr('Brief','Zadanie'),path+'brief.md');
@@ -139,13 +116,14 @@ function group(kind, assets, renderers) {
   for (const a of assets) {
     const body = el(table,'tbody'), row = el(body,'tr');
     const button = el(el(row,'td',null,'asset'),'button');
-    const name = el(button,'span',label(a.title));
+    const name = el(button,'span',sk && a.sk ? a.sk : label(a.title));
     const meta = [label(a.era),label(a.location)];
     if (a.cameras.length) meta.push(tr('Cameras','Kamery')+' '+a.cameras.length);
     if (a.presets.length) meta.push(tr('Presets','Varianty')+' '+a.presets.length);
-    if (compact.matches) el(name,'small',meta.join(' · '));
-    else {
-      if (meta.length>2) el(name,'small',meta[2]);
+    if (a.kind==='Buildings') el(name,'small',a.id+'@'+a.version);
+    else if (compact.matches) el(name,'small',meta.join(' · '));
+    else if (meta.length>2) el(name,'small',meta.slice(2).join(' · '));
+    if (!compact.matches) {
       el(row,'td',label(a.location),'place');
       el(row,'td',label(a.era));
       el(row,'td',a.photos.join(' · '));
@@ -185,7 +163,7 @@ function render() {
     if (kind && a.kind!==kind || place && a.location!==place) return false;
     if (status==='met' && !a.met || status==='below' && (a.met || a.levels.includes(null)) ||
         status==='open' && !a.levels.includes(null) || status==='matched' && !a.cameras.length) return false;
-    const terms = [a.id+'@'+a.version,a.title,slovak[a.title],a.era,a.location,...a.presets,...notes(a),
+    const terms = [a.id+'@'+a.version,a.key,a.title,a.sk,slovak[a.title],a.era,a.location,...a.presets,...(a.variants??[]),
       ...a.cameras.flatMap(c=>[c.id,c.source])];
     return normalize(terms.join(' ')).includes(normalize(q.trim()));
   });

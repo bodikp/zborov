@@ -46,7 +46,7 @@ small {display:block;font-size:12px;font-weight:450;color:#65746c}
 .extra td {overflow-wrap:anywhere}
 .extra th,.extra td {padding:6px}
 .mobile {display:none}
-.description,.photoCounts {margin:0 0 8px;max-width:72ch}
+.photoCounts {margin:0 0 8px;max-width:72ch}
 .axis,.start {border-left:1px solid #e0e7df}
 .overview>thead>tr:last-child th {font-size:12px;font-weight:500}
 .overview>tbody>tr:first-child:hover {background:#f7faf6}

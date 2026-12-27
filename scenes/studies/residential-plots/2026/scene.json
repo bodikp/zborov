@@ -12,10 +12,136 @@
   "extent": "Six unplaced plots",
   "instances": [
     {
-      "id": "residential",
-      "asset": "residential-plot",
+      "id": "property/cottage",
+      "asset": "gable-house",
       "version": "2026",
-      "transform": "assets/scenes/property-studies.js#assemble"
+      "transform": "assets/scenes/property-studies.js#examples.cottage home"
+    },
+    {
+      "id": "property/cottage/service",
+      "asset": "single",
+      "version": "2026",
+      "transform": "assets/scenes/property-studies.js#examples.cottage service"
+    },
+    {
+      "id": "property/cottage/gate",
+      "asset": "property-edge",
+      "version": "2026",
+      "transform": "assets/scenes/property-studies.js#examples.cottage boundary",
+      "overrides": {
+        "pattern": "timber",
+        "mechanism": "swing"
+      }
+    },
+    {
+      "id": "property/range",
+      "asset": "g24-eaves",
+      "version": "2026",
+      "transform": "assets/scenes/property-studies.js#examples.range home"
+    },
+    {
+      "id": "property/range/service",
+      "asset": "equipment",
+      "version": "2026",
+      "transform": "assets/scenes/property-studies.js#examples.range service"
+    },
+    {
+      "id": "property/range/gate",
+      "asset": "property-edge",
+      "version": "2026",
+      "transform": "assets/scenes/property-studies.js#examples.range boundary",
+      "overrides": {
+        "pattern": "wire",
+        "mechanism": "swing"
+      }
+    },
+    {
+      "id": "property/villa",
+      "asset": "g24-hip",
+      "version": "2026",
+      "transform": "assets/scenes/property-studies.js#examples.villa home"
+    },
+    {
+      "id": "property/villa/service",
+      "asset": "single",
+      "version": "2026",
+      "transform": "assets/scenes/property-studies.js#examples.villa service"
+    },
+    {
+      "id": "property/villa/gate",
+      "asset": "property-edge",
+      "version": "2026",
+      "transform": "assets/scenes/property-studies.js#examples.villa boundary",
+      "overrides": {
+        "pattern": "iron",
+        "mechanism": "slide"
+      }
+    },
+    {
+      "id": "property/returnWing",
+      "asset": "g24-projection",
+      "version": "2026",
+      "transform": "assets/scenes/property-studies.js#examples.returnWing home"
+    },
+    {
+      "id": "property/returnWing/service",
+      "asset": "single",
+      "version": "2026",
+      "transform": "assets/scenes/property-studies.js#examples.returnWing service"
+    },
+    {
+      "id": "property/returnWing/gate",
+      "asset": "property-edge",
+      "version": "2026",
+      "transform": "assets/scenes/property-studies.js#examples.returnWing boundary",
+      "overrides": {
+        "pattern": "steel",
+        "mechanism": "swing"
+      }
+    },
+    {
+      "id": "property/courtHouse",
+      "asset": "g24-eaves",
+      "version": "2026",
+      "transform": "assets/scenes/property-studies.js#examples.courtHouse home"
+    },
+    {
+      "id": "property/courtHouse/service",
+      "asset": "single",
+      "version": "2026",
+      "transform": "assets/scenes/property-studies.js#examples.courtHouse service"
+    },
+    {
+      "id": "property/courtHouse/gate",
+      "asset": "property-edge",
+      "version": "2026",
+      "transform": "assets/scenes/property-studies.js#examples.courtHouse boundary",
+      "overrides": {
+        "pattern": "masonry",
+        "mechanism": "swing"
+      }
+    },
+    {
+      "id": "property/pairHouse",
+      "asset": "gable-house",
+      "version": "2026",
+      "transform": "assets/scenes/property-studies.js#examples.pairHouse home"
+    },
+    {
+      "id": "property/pairHouse/service",
+      "asset": "double",
+      "version": "2026",
+      "transform": "assets/scenes/property-studies.js#examples.pairHouse service"
+    },
+    {
+      "id": "property/pairHouse/gate",
+      "asset": "property-edge",
+      "version": "2026",
+      "transform": "assets/scenes/property-studies.js#examples.pairHouse boundary",
+      "overrides": {
+        "pattern": "slat",
+        "mechanism": "slide"
+      }
     },
     {
       "id": "garden",

@@ -1,0 +1,20 @@
+{
+  "sources": [
+    {
+      "id": "PX-a7284b47",
+      "use": "support"
+    },
+    {
+      "id": "PX-b9c4285c",
+      "use": "support"
+    },
+    {
+      "id": "PX-de52b8c9",
+      "use": "support"
+    },
+    {
+      "id": "BJ-WM-172539927",
+      "use": "support"
+    }
+  ]
+}

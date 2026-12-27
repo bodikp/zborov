@@ -17,7 +17,7 @@ Deliver [review.md](assets/review.md) alongside the [brief and implementation](.
 
 ## Asset review record
 
-One reviewer owns the decision for each asset version. Keep its current scores in the YAML frontmatter of a single `review.md` beside `asset.json`. Keep all findings, limitations, inspection conditions, prior decisions and supporting links in the Markdown body. Do not create a second score file. For example, two outputs from the same camera can differ.
+One reviewer owns the decision for each [asset version](../world-building/references/deliverables.md#asset-identity). Check that the selected implementation and evidence identify that model. Record presets sampled. When splitting a catalogue, retain its old judgment as history and assess each model separately. Leave scores null until inspection. Keep its current scores in the YAML frontmatter of a single `review.md` beside `asset.json`. Keep all findings, limitations, inspection conditions, prior decisions and supporting links in the Markdown body. Do not create a second score file. For example, two outputs from the same camera can differ.
 
 ```yaml
 ---

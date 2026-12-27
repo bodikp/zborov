@@ -13,10 +13,52 @@
   "extent": "Village centre, main crossing, surrounding streets and valley sightlines",
   "instances": [
     {
-      "id": "regional",
-      "asset": "regional",
+      "id": "buildings-byre",
+      "asset": "byre",
       "version": "1955",
-      "transform": "packages/world/valley.js#estates by year and feature ID, with wayside anchors in assets/architecture/wayside.js"
+      "transform": "packages/world/valley.js#estates[1955].architecture by template and building ID"
+    },
+    {
+      "id": "buildings-cart-barn",
+      "asset": "cart-barn",
+      "version": "1955",
+      "transform": "packages/world/valley.js#estates[1955].architecture by template and building ID"
+    },
+    {
+      "id": "buildings-dlha",
+      "asset": "dlha",
+      "version": "1955",
+      "transform": "packages/world/valley.js#estates[1955].architecture by template and building ID"
+    },
+    {
+      "id": "buildings-fricka",
+      "asset": "fricka",
+      "version": "1955",
+      "transform": "packages/world/valley.js#estates[1955].architecture by template and building ID"
+    },
+    {
+      "id": "buildings-mokroluh",
+      "asset": "mokroluh",
+      "version": "1955",
+      "transform": "packages/world/valley.js#estates[1955].architecture by template and building ID"
+    },
+    {
+      "id": "buildings-podhradie",
+      "asset": "podhradie",
+      "version": "1955",
+      "transform": "packages/world/valley.js#estates[1955].architecture by template and building ID"
+    },
+    {
+      "id": "buildings-richvald",
+      "asset": "richvald",
+      "version": "1955",
+      "transform": "packages/world/valley.js#estates[1955].architecture by template and building ID"
+    },
+    {
+      "id": "buildings-stebnik",
+      "asset": "stebnik",
+      "version": "1955",
+      "transform": "packages/world/valley.js#estates[1955].architecture by template and building ID"
     },
     {
       "id": "crossings",

@@ -1,5 +1,6 @@
-import { globSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, sep } from 'node:path';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { relative, sep } from 'node:path';
+import { checkAssets } from './check-assets.mjs';
 import { checkReview, frontmatter } from './check-reviews.mjs';
 import { readSources } from '../research/find.mjs';
 import { sizes, species, trees, variants } from '../assets/vegetation/catalog.js';
@@ -42,12 +43,12 @@ export function photoCounts(sources, types, rows) {
   return [assigned.size, matched.size, done.length];
 }
 
-function loadAsset(file, types) {
-  const dir = dirname(file).split(sep).join('/');
-  const asset = json(file);
+function loadAsset({record:asset, folder}, types) {
+  const dir = relative('.',folder).split(sep).join('/');
   const brief = text(dir + '/brief.md');
   const {scope, era, target} = frontmatter(brief);
-  const title = brief.match(/^# (.+)/m)?.[1].split(' · ')[0] ?? asset.id;
+  const [title,translation] = (brief.match(/^# (.+)/m)?.[1] ?? asset.id).split(' · ');
+  const sk = asset.kind==='buildings' || asset.id==='property-edge' ? translation : undefined;
   const {revision, achieved, comparisons} = checkReview(dir + '/review.md');
   const {sources} = json(dir + '/evidence.json');
   const photos = photoCounts(sources, types, comparisons);
@@ -68,6 +69,7 @@ function loadAsset(file, types) {
   }));
   const presets = asset.kind === 'vegetation' && asset.entry.export === 'buildTree' ? asset.variants : [];
   return {id:asset.id, dir, kind, location, title, era, version:asset.version, revision,
+    sk, lab:asset.lab, key:asset.entry.key, variants:asset.kind==='buildings' && Array.isArray(asset.variants) ? asset.variants : undefined,
     goals, levels, met, photos, cameras, presets};
 }
 
@@ -90,8 +92,7 @@ function cameraPath(register, id) {
 
 export function reviewData() {
   const types = new Map(readSources().map(({en}) => [en.id, en.type]));
-  const assets = globSync(['assets/**/asset.json', 'places/**/asset.json']).sort()
-    .map(file => loadAsset(file, types))
+  const assets = [...checkAssets().values()].map(state => loadAsset(state,types))
     .sort((a, b) => compare(a.kind,b.kind) || compare(a.location,b.location) ||
       compare(a.title,b.title) || compare(a.version,b.version));
 
@@ -122,14 +123,15 @@ export function summary() {
     '| R · Realism | Recognizable | Convincing in a game | Photorealistic |',
     '| C · Coverage | Selective | Representative | Comprehensive |', '',
     '🟢 Meets or exceeds goal · 🟠 One level below · 🔴 Two levels below · ⚪ Unscored', '',
-    'Open an asset for the review, its era for the brief, or the photo count for all evidence. **Photos** lists assigned · matched · scored image and panorama IDs. Each ID counts once per version. A scored photo requires both scores for each designated camera in at least one renderer. Context, pending and excluded sources stay separate.', '',
+    'Open an asset for the review, its era for the brief, or the photo count for all evidence. Linked IDs open the model or its study in the Lab. **Photos** lists assigned · matched · scored image and panorama IDs. Each ID counts once per version. A scored photo requires both scores for each designated camera in at least one renderer. Context, pending and excluded sources stay separate.', '',
     'The [tree catalogue](assets/vegetation/trees/README.md) lists **' + trees.length + ' presets** across ' + Object.keys(species).length + ' species assets, ' + sizes.length + ' sizes and ' + variants.length + ' growth forms. Each species has one review identifying the presets inspected.', '',
   ];
   for (const [kind, items] of Object.entries(groups)) {
     lines.push('## ' + kind, '', '| Location | Asset | Era | Photos | Accuracy | A target | Realism | R target | Coverage | C target |',
       '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |');
     for (const a of items) {
-      lines.push(table([a.location, link(a.title, a.dir + '/review.md'), link(a.era, a.dir + '/brief.md'),
+      const model = a.lab ? '<br>' + link('`'+a.id+'@'+a.version+'`',lab+a.lab) : '';
+      lines.push(table([a.location, link(a.title, a.dir + '/review.md')+model, link(a.era, a.dir + '/brief.md'),
         link(a.photos.join(' · '), a.dir + '/evidence.json'),
         ...a.levels.flatMap((v,i) => [mark(v,a.goals[i]), a.goals[i]])]));
     }

@@ -1,0 +1,44 @@
+{
+  "sources": [
+    {
+      "id": "KE-WM-48788014",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-44139084",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-62880153",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-44141739",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-198134030",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-43630802",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-48788481",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-43828408",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-44155257",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-48732318",
+      "use": "support"
+    }
+  ]
+}
