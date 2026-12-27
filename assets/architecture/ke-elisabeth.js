@@ -5,7 +5,9 @@ import {cathedralId,identify} from './ke-elisabeth-parts.js';
 import {southGable,southWindow,southGallery,southPiers,southPortal} from './ke-elisabeth-south.js';
 import {moulding,cuspedLight,ogee,piercedDiamond,romanHours,fourLightHead,drapedFigure} from './gothic.js';
 import {upperBay,southReturn,choirFacet,southLantern} from './ke-elisabeth-choir.js';
-import {westWindow,westGable} from './ke-elisabeth-west.js';
+import {westWindow,westGable,northGable,westPortal} from './ke-elisabeth-west.js';
+import {southSteps} from './ke-elisabeth-steps.js';
+import {belfry,arcade} from './ke-elisabeth-belfry.js';
 import {matthiasTower} from './ke-elisabeth-matthias.js';
 import {southAisleBay,southAislePier} from './ke-elisabeth-bays.js';
 import {interior,pavementTint} from './ke-elisabeth-interior.js';
@@ -256,43 +258,19 @@ function portal(batch,f,kind){
     southPortal(batch,f);
     return;
   }
-  const north=kind==='north',depth=.04;
-  const door=(x,w,h)=>{
-    f.arch('joinery',north?0x635650:0x41261b,x,.12,depth+.19,w,h,1.04,.13,trim);
-    for(let i=-2;i<=2;i++)f.pane('joinery',0x291e18,x+i*w*.18,2.13,depth+.22,.022,3.95);
-    if(!north)for(const y of [.7,2.4,3.63]){
-      f.pane('metal',bronze,x,y,depth+.24,w,.087);
-      for(const s of [-1,1])f.ring('metal',bronze,x+s*w*.28,y,depth+.25,.134,.054,9);
-    }
-    if(!north)for(let i=-2;i<=2;i++){
-      const u=i*w*.18;
-      f.ring(stone,trim,x+u,h-.24-.7*(u*2/w)**2,depth+.32,.13,.068,9);
-    }
-  };
-  if(!north)for(let j=0;j<4;j++)f.arch(stone,j%2?base:dark,0,.1,depth+.04*j,5.2-.31*j,7.97-.24*j,2.68-.14*j,.16,trim);
-  if(north){
-    identify(batch,'exterior.transept.north.portal.doors');
-    for(const side of [-1,1])door(side*1.03,1.56,4.88);
-    identify(batch,'exterior.transept.north.portal');
-    f.box(stone,pale,0,1.28,depth+.35,.45,2.52,.46);
-  }else{
-    door(0,2.5,5.16);
-    for(const side of [-1,1]){
-      const x=side*6.41;
-      f.arch(stone,dark,x,.1,.11,2.41,6.86,1.88,.17,pale);
-      door(x,1.84,4.91);
-      lancet(f,x,7.9,.1,1.79,4.62,2);
-    }
+  if(kind==='west'){
+    westPortal(batch,f);
+    for(const s of [-1,1])lancet(f,s*6.41,7.9,.1,1.79,4.62,2);
     lancet(f,0,8.69,.12,1.64,3.93,2);
-  }
-  for(const side of [-1,1]){
-    if(!north)for(let i=0;i<3;i++){
-      const u=side*(2.15+.36*i);
-      f.box(stone,i%2?pale:base,u,3.47,depth+.17,.19,6.94,.73-i*.09);
-      if(!north)niche(batch,f,u,2.36,depth+.57,1.28);
+  }else{
+    identify(batch,'exterior.transept.north.portal.doors');
+    for(const s of [-1,1]){
+      const x=s*1.03;
+      f.arch('joinery',0x635650,x,.12,.23,1.56,4.88,1.04,.13,trim);
+      for(let i=-2;i<=2;i++)f.pane('joinery',0x291e18,x+i*1.56*.18,2.13,.26,.022,3.95);
     }
-  }
-  if(north){
+    identify(batch,'exterior.transept.north.portal');
+    f.box(stone,pale,0,1.28,.39,.45,2.52,.46);
     relief(batch,f);
     identify(batch,'exterior.transept.north.portal.surround');
     f.box('carvedStone',base,0,1.112,.431,.421,2.13,.464);
@@ -321,8 +299,6 @@ function portal(batch,f,kind){
       }
     }
   }
-  if(!north)for(let row=0;row<2;row++)for(let i=row-3;i<=3-row;i++)
-    niche(batch,f,i*.48,5.26+row*.68,depth+.32,.55);
   for(let i=0;i<3;i++)f.box(stone,base,0,.045+i*.038,.59,6.8-i*.45,.088,2.2-i*.48);
 }
 
@@ -414,19 +390,6 @@ function westBridges(batch,f){
     f.box('carvedStone',base,u,23.984,.265,.133,1.666,.219);
   }
   identify(batch,'exterior.west');
-  f.arch(stone,base,0,6.76,.385,1.494,3.19,1.16,.186,trim);
-  f.arch(stone,dark,0,6.94,.431,1.08,2.78,1.09,.112,base);
-  niche(batch,f,0,7.094,.713,1.52);
-  for(const s of [-1,1]){
-    for(const u of [1.03,2.45]){
-      f.box(stone,pale,s*u,6.13,.459,.202,u>2?3.88:5.972,.418);
-      const [x,,z]=f.point(s*u,0,.441);
-      finial(batch,x,z,u>2?8:9.12,.681);
-    }
-    f.strip(stone,trim,[s*1.012,8.92],[0,10.51],.656,.139);
-    f.strip(stone,pale,[s*2.4,6.58],[s*.784,7.28],.672,.149);
-    for(let i=0;i<9;i++)f.ring(stone,trim,s*(.84+i*.18),7.356-i*.08,.689,.096,.072,9);
-  }
 }
 
 // Low dial and stair entrance facing Hlavná. In KE-DSA-02 the dial
@@ -731,14 +694,18 @@ function northGallery(batch,f){
 
 function front(batch,f,w,kind){
   const south=kind==='south',west=kind==='west';
-  const peak=34,ledge=west?13.1:12,sill=west?15.6:14;
+  const ledge=west?13.1:12,sill=west?15.6:14;
   const h=south?23:23.4;
   if(west){
     f.box(stone,pale,0,ledge/2,-.33,w,ledge,.66);
     westWindow(batch,f);
     westBridges(batch,f);
   }else f.box(stone,pale,0,(h+(south?10:0))/2,-.33,w,h-(south?10:0),.66);
-  if(!south)f.box(stone,base,0,.52,.05,w,1.04,.29);
+  if(west){
+    // Stop the plinth at all three thresholds.
+    for(const s of [-1,1])for(const [a,b] of [[1.23,5.59],[7.23,w/2]])
+      f.box(stone,base,s*(a+b)/2,.52,.05,b-a,1.04,.29);
+  }else if(!south)f.box(stone,base,0,.52,.05,w,1.04,.29);
   const frontId=west?'exterior.west':'exterior.transept.'+kind;
   identify(batch,frontId+'.portal');
   portal(batch,f,kind);
@@ -757,8 +724,7 @@ function front(batch,f,w,kind){
     identify(batch,frontId);
   }else westGable(batch,f);
   const open=10.7;
-  const top=[0,peak,.11];
-  if(!west)f.quad(stone,pale,[-open/2,h,.11],[open/2,h,.11],top,top);
+  if(!west)northGable(batch,f);
   for(const side of [-1,1]){
     const x=side*(open/2-.94);
     if(kind==='north'){
@@ -773,6 +739,19 @@ function front(batch,f,w,kind){
         if(lo<1)for(let j=0;j<Math.floor((hi-lo)/.433);j++){
           f.box('bandStone',j%3?0x736c68:0x958980,u-side*.156,lo+.214+j*.433,d*.5,.043,.427,d-.004);
           f.box('bandStone',j%3?0x756f6b:0x908072,u,lo+.214+j*.433,d,.319,.427,.05);
+        }
+      }
+      // The outer shoulders recede above the portal, leaving a cluster
+      // of separate shafts visible from the side (KE-WM-41185511).
+      for(const [lo,hi,d] of [[.09,1.26,1.834],[1.26,5.83,1.635],[5.83,9.37,1.39],[9.37,13.02,1.156]]){
+        const u=side*4.851;
+        f.box('bandStone',pale,u,(lo+hi)/2,d/2,.629,hi-lo,d);
+        f.box('bandStone',base,u,hi,d/2,.717,.133,d+.124);
+        f.box('bandStone',trim,u,hi+.098,d/2,.762,.085,d+.211);
+        for(const offset of [-.243,0,.243]){
+          const [a,,b]=f.point(u+offset,0,d);
+          turn(batch,a,b,[[lo,.127],[lo+.19,.122,base],[lo+.268,.085,trim],
+            [hi-.217,.085,pale],[hi-.161,.13,base],[hi,.13,trim]]);
         }
       }
       buttress(batch,f,4.966*side,h+.58,.934);
@@ -795,37 +774,7 @@ function front(batch,f,w,kind){
       finial(batch,a,b,23.48+.44*j,.8);
     }
     for(const y of [ledge-.76,sill+.24,20.53])niche(batch,f,x,y,1.21,.97);
-    if(west)continue;
-    f.strip(stone,base,[side*open/2,h],[0,peak],.28,.39);
-    f.strip(stone,trim,[side*open/2,h],[0,peak],.46,.137);
-    f.strip(stone,trim,[side*open*.442,h],[0,peak-.93],.34,.118);
-    for(let j=0;j<4;j++){
-      const u=side*open*(.145+.069*j),height=(peak-h)*(.62-j*.133);
-      f.box(stone,pale,u,h+height/2,.41,.096,height,.194);
-      f.ring(stone,trim,u,h+height,.41,.115,.074,8);
-    }
-    for(let j=1;j<=8;j++){
-      const x=side*open*j/18,y=peak-(peak-h)*j/9;
-      f.box(stone,trim,x,y,.36,.18,.67,.21);
-      f.box(stone,pale,x,y+.12,.36,.39,.16,.29);
-    }
   }
-  if(west)return;
-  // The north gable retains the five narrow lancets.
-  for(let i=-2;i<=2;i++){
-    const rise=(peak-h)*(.36-.066*Math.abs(i)),x=i*open*.126;
-    f.arch('glass',dark,x,h+.16,.24,open*.104,rise,.72,.13,trim);
-    f.box(stone,pale,x,h+rise*.42,.345,.092,rise*.72,.145);
-    for(const s of [-1,1])f.ring(stone,trim,x+s*.023*open,h+rise-.54,.38,.02*open,.071,9);
-  }
-  for(const [i,t] of [[-1,.45],[1,.45],[0,.665]]){
-    const x=i*open*.101,y=h+t*(peak-h),r=open*.092;
-    f.ring(stone,dark,x,y,.27,r*.52,r);
-    f.ring(stone,trim,x,y,.33,r,.14,22);
-    for(let j=0;j<3;j++)f.ring(stone,pale,x+Math.sin(j*2*pi/3)*r*.49,y+Math.cos(j*2*pi/3)*r*.49,.35,r*.4,.086);
-  }
-  const [x,,z]=f.point(0,0,.1);
-  finial(batch,x,z,peak,.39);
 }
 
 // A crocket is a leaf-shaped stone projection on the edge of a gable.
@@ -985,16 +934,19 @@ function westButtresses(batch,f){
 
 function sigismundTower(batch){
   identify(batch,'exterior.tower.sigismund');
-  const z=-21.8,x=20,d=elevation(batch),h=42,paint=0xc5b39b;
+  const z=-21.8,x=20,d=elevation(batch),paint=0xc5b39b;
   // Offset stair turret visible beside the octagonal belfry from the west.
   northClockBay(batch,x,z);
-  turn(batch,x-3.66,z-3.46,[[0,1.02],[1.12,1.04,base],[41.5,.85,paint],[42,.99,trim],
-    [43.63,.94,bronze,'metal'],[44.72,.14,bronze,'metal'],[45,.04,gold,'metal']]);
-  for(const y of [7,14,20,27,33.8,40.88,42.5,43.5])
-    turn(batch,x-3.66,z-3.46,[[y-.14,.99],[y+.01,1.1,y>42?gold:base],[y+.13,.91,trim]]);
-
   d.box(stone,paint,x,9.5,z,8.15,19,8.15);
-  turn(batch,x,z,[[19,4.45],[h,4.45,paint,stone]],8);
+  belfry(batch,x,z);
+  const cap=[[43.91,4.83],[44.05,4.83,gold],[44.28,4.31],[44.71,3.94],
+    [45.24,3.67],[46.08,3.42],[46.88,3.18],[47.54,2.85],[48.1,2.45],
+    [48.54,1.99],[48.8,1.77],[49.08,2.08,gold],[49.26,2.14],[50.07,2.14],[50.14,2.23,gold]];
+  const radius=y=>{
+    const i=cap.findIndex(([h])=>h>=y);
+    const [lo,r]=cap[i-1],[hi,R]=cap[i];
+    return r+(R-r)*(y-lo)/(hi-lo);
+  };
   for(let k=0;k<8;k++){
     const a=pi*k/4,f=face(batch,x-4.12*Math.sin(a),z+4.12*Math.cos(a),a);
     if(k%2===0){
@@ -1022,28 +974,13 @@ function sigismundTower(batch){
         f.box(stone,trim,0,18.43,.241,8.39,.164,.58);
       }
     }
-    lancet(f,0,20.4,.025,1.492,5.27,2);
-    for(const y of [26.265,33.486,40.67]){
-      for(let j=-4;j<=4;j++){
-        const u=j*.369;
-        f.ring('bandStone',base,u,y,.156,.172,.057,12);
-        f.ring('bandStone',trim,u,y,.184,.112,.057,9);
-        f.box('bandStone',trim,u+.176,y+.083,.117,.097,.364,.236);
-      }
-      f.box('bandStone',trim,0,y+.228,.15,3.36,.117,.39);
-    }
-    for(const s of [-1,1])f.box(stone,base,s*1.59,(h+14)/2,.03,.25,h-14,.43);
-    lancet(f,0,27.641,.05,1.461,5.222,2);
-    lancet(f,0,34.91,.023,1.412,5.176,2,0x293b42);
-    for(let j=0;j<12;j++)
-      f.box('boards',0x554637,0,35.061+j*.315,.152,1.374,.043,.09);
     identify(batch,'exterior.tower.sigismund.clock');
     // A recessed timber gallery under the sheet-metal cap. Its eight
     // faces have paired arcades above gilt floral panels.
     const drum=face(batch,x-4.205*Math.sin(a),z+4.205*Math.cos(a),a);
     for(const side of [-1,1]){
       const u=side*.839;
-      drum.arch('metal',0x171613,u,42.87,.051,1.452,.986,.381,.058,bronze,false);
+      arcade(drum,u,42.83,43.92,.839,.24);
       drum.box('metal',0x302c27,u,42.52,.021,1.561,.657,.139);
       for(let j=-3;j<=3;j++){
         const a=.137*j;
@@ -1061,7 +998,7 @@ function sigismundTower(batch){
       // cornice and the hood follows the narrowing drum up to the lantern.
       const clock=wall(x,z,a),pitch=.261,c=Math.cos(pitch),s=Math.sin(pitch);
       const dial=elevation(batch,(u,y,d)=>clock(u*.746,45.844+.746*(c*(y-46.6)+s*d),
-        3.862+.746*(-s*(y-46.6)+c*d)));
+        3.787+.746*(-s*(y-46.6)+c*d)));
       const p=(j,r,d)=>[r*Math.cos(j*pi/24),46.6+r*Math.sin(j*pi/24),d];
       for(let i=0;i<48;i++){
         const centre=[0,46.6,.181];
@@ -1089,7 +1026,7 @@ function sigismundTower(batch){
     for(const s of [-1,1]){
       if(k%2){
         // Paired gilded scrolls between dials, wrapped onto the dome.
-        const scroll=elevation(batch,(u,y,d)=>f.point(u,y,-.962-(y-46.8)*.348-u*u/6.49+d));
+        const scroll=elevation(batch,(u,y,d)=>f.point(u,y,Math.sqrt(radius(y)**2-u*u)-4.21+d));
         scroll.ring('metal',gold,s*.61,47.02,.13,.58,.082,28);
         scroll.strip('metal',gold,[s*.68,46.47],[s*1.38,45.67],.14,.09);
         scroll.ring('metal',gold,s*1.14,45.54,.14,.29,.076,16);
@@ -1102,27 +1039,41 @@ function sigismundTower(batch){
     }
     identify(batch,'exterior.tower.sigismund');
   }
-  for(const y of [18.94,26.73,33.8,41.03,41.87])
-    turn(batch,x,z,[[y-.22,4.48],[y,4.78,base],[y+.16,4.78,pale],[y+.32,4.42,trim]]);
   identify(batch,'exterior.tower.sigismund.cupola');
   // Median first-cycle returns at radii 2.5–3, 3–3.5, 3.5–4 and
   // 4–4.5 m give 47, 46, 44.3 and 42.2 m above the terrain grid.
-  const cap=[[42,4.402],[42.23,4.391],[42.61,4.139],[43.929,4.132],[44.11,4.39],
-    [44.39,3.918],[44.72,3.682],[45.11,3.508],[45.85,3.245],[46.8,2.894],
-    [47.65,2.571],[48.433,2.327],[49.29,2.184],[49.54,2.373],[50.13,2.117],[51.78,2.117],[52.02,2.308],
-    [52.45,1.96],[52.79,1.697],[53.25,1.478],[53.58,1.412],[53.99,1.189],[54.56,.596],
-    [55.11,.736],[55.71,.614],[56.09,.352],[57.1,.045]];
-  const gilded=new Set([42.23,44.39,49.54,52.02,53.58,55.71]);
-  turn(batch,x,z,cap.map(([y,r])=>[y,r,gilded.has(y)?gold:0x302e2c,'metal']),32);
+  const skin=(profile,n=8)=>turn(batch,x,z,profile.map(([y,r,c])=>[y,r,c||0x302e2c,'metal']),n);
+  skin([[42,4.42],[42.26,4.61,gold],[42.85,4.53],[42.89,4.62,gold],[42.89,0]]);
+  // Flared eaves and a short concave skirt below the curved clock hoods.
+  skin([[43.91,0],...cap,[50.14,0]],32);
+  const hood=[[51.77,2.55],[51.93,2.55,gold],[52.08,2.23],[52.52,2.07],[53.37,1.76],
+    [53.83,1.51],[54.17,1.12],[54.34,.59],[54.49,.35,gold]];
+  skin([[51.77,0],...hood]);
+  skin([[54.48,.35],[54.88,.2],[55.04,.39,gold],[55.17,.354],[55.54,.63,gold],
+    [55.84,.68,gold],[56.21,.55,gold],[56.5,.228,gold],[56.67,.099]],16);
   for(let i=0;i<8;i++){
     const a=i*pi/4;
-    const f=face(batch,x-2.175*Math.sin(a),z+2.175*Math.cos(a),a);
-    f.arch('glass',0x181b19,0,50.18,.05,1.08,1.48,.55,.082,gold,false);
+    const f=face(batch,x-2.116*Math.sin(a),z+2.116*Math.cos(a),a);
+    arcade(f,0,50.12,51.8,.878,.31);
+    for(const s of [-1,1]){
+      f.ring('metal',gold,s*.179,49.66,.045,.147,.068);
+      f.strip('metal',gold,[s*.52,49.52],[0,49.9],.046,.081);
+    }
+    const dormer=elevation(batch,(u,y,d)=>f.point(u,y,d-.28-(y-53)*.38));
+    if(i%2===0){
+      dormer.arch('metal',bronze,0,52.11,0,1.03,1.535,.425,.085,gold,false);
+      dormer.ring('metal',gold,0,52.987,.047,.37,.076,24);
+    }else for(const s of [-1,1]){
+      dormer.strip('metal',gold,[s*.51,52.31],[s*.46,53.42],.012,.088);
+      dormer.strip('metal',gold,[s*.46,53.42],[0,53.12],.012,.088);
+      dormer.strip('metal',gold,[s*.51,52.31],[0,52.52],.012,.088);
+    }
     const at=([y,r],s)=>[x+(r+.045)*Math.cos(a+pi/8+s),y,z+(r+.045)*Math.sin(a+pi/8+s)];
-    for(let j=1;j<cap.length;j++)batch.quad('metal',gold,at(cap[j-1],-.019),at(cap[j],-.019),at(cap[j],.019),at(cap[j-1],.019));
+    for(const rows of [cap,hood])for(let j=1;j<rows.length;j++)
+      batch.quad('metal',gold,at(rows[j-1],-.019),at(rows[j],-.019),at(rows[j],.019),at(rows[j-1],.019));
   }
-  d.box('metal',gold,x,57.77,z,.16,2.95,.16);
-  d.box('metal',gold,x,58.27,z,1.52,.13,.16);
+  d.box('metal',gold,x,57.77,z,.092,2.95,.092);
+  d.box('metal',gold,x,58.27,z,1.75,.084,.093);
   const cross=face(batch,x,z,-pi/2);
   for(const a of [1,3,4,5,7]){
     const t=pi*a/4,l=a===4?.86:.687;
@@ -1275,28 +1226,6 @@ function turret(batch,x,z,south){
   }
 }
 
-function terrace(batch){
-  // The break in the rail faces the southern steps. These levels and the
-  // return at the foot of the apse are inferred from two oblique views.
-  const d=elevation(batch);
-  for(let i=0;i<3;i++){
-    d.box('limestoneFlags',0xaea495,67.87,.055+i*.137,1.692,16.62-i*.42,.141,7.281-i*.57);
-  }
-  const f=face(batch,75.64,1.604,-pi/2);
-  for(let j=0;j<2;j++){
-    const g=face(batch,75.64,-.008+j*3.067,-pi/2);
-    rail(g,3.067,.863,0,7,.665);
-    g.box('bandStone',base,0,.355,0,3.067,.36,.364);
-  }
-  for(let j=-1;j<=1;j++){
-    const u=j*3.067+.078;
-    f.box(stone,pale,u,.621,0,.517,1.18,.56);
-    f.box('bandStone',trim,u,1.204,0,.57,.159,.615);
-    const [x,,z]=f.point(u,0,0);
-    turn(batch,x,z,[[1.275,.389],[1.66,.089,pale],[1.712,0,trim]],4);
-  }
-}
-
 // The three views constrain the relative height above the hip. The cross
 // turns almost edge-on from the east. See cathedral-survey.md.
 function apseFinial(batch,[x,y,z]){
@@ -1340,7 +1269,7 @@ function churchEnd(batch){
   identify(batch,'exterior.apse.stair-turrets');
   for(const dz of [-r,r])turret(batch,x,z+dz,dz>0);
   identify(batch,'exterior.apse.terrace');
-  terrace(batch);
+  southSteps(batch);
 }
 // Reduced from MP-180 parts 972295261, 267, 273, 281 and 972572160.
 // Clockwise in the horizontal plane as seen from below. The outward normal
@@ -1414,6 +1343,15 @@ function steepRoof(f,length){
       const corners=[[t*lo,left,s*lo],[a,left,s*lo],[a,right,s*hi],[t*hi,right,s*hi]];
       f.quad('glazedScale',0xffffff,...(s*t<0?corners.reverse():corners));
     };
+    // Folded valley flashing and the roll along the ridge. Start the
+    // roll outside the crossing drum and return the eaves under the tiles.
+    const edge=(v,dy,offset)=>[t*(v+offset),33.25-1.94*v+dy,s*(v-offset)];
+    f.quad('metal',bronze,edge(1.53,.089,0),edge(5,.089,0),
+      edge(5,.24,.106),edge(1.53,.24,.106));
+    for(let i=0;i<5;i++){
+      const p=(u,j)=>[u,33.143+.231*Math.cos(j*pi/7),s*.224*Math.sin(j*pi/7)];
+      f.quad('glazedScale',0xffffff,p(t*2.18,i),p(a,i),p(a,i+1),p(t*2.18,i+1));
+    }
     course(5,0,23.55,33.25);
     course(5.71,5,23.34,23.55);
     f.box('metal',bronze,(a+t*5.64)/2,23.31,s*5.69,length/2-5.64,.14,.13);

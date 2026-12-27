@@ -229,6 +229,20 @@ test('grid sampler reports the same named roof and top height as a vertical ray'
   const {parts,group,dispose}=compose({materials:false});
   group.updateMatrixWorld(true);
   try{
+    // The square must not bury the cathedral steps. Sample the run
+    // outside the porch and the diagonal flight beyond the choir.
+    for(const [x,z,X,Z] of [[44.65,16.77,45.17,18.28],[58.875,9.84,59.81,11.175]]){
+      for(let i=0;i<=5;i++){
+        const t=(i-.5)/4;
+        const ray=new Raycaster(new Vector3(x+(X-x)*t,.6,z+(Z-z)*t),new Vector3(0,-1,0));
+        const [hit]=ray.intersectObjects([parts.Square,parts['St Elisabeth']]);
+        assert(hit&&Math.abs(hit.point.y+i*.18)<1e-4,'south stair level '+i);
+      }
+    }
+    const westFace=(y,z)=>new Raycaster(new Vector3(12,y,z),new Vector3(1,0,0))
+      .intersectObject(parts['St Elisabeth'])[0].point.x;
+    for(const y of [21.5,29.3,35.7])
+      assert(westFace(y,-21.46)-westFace(y,-20.42)>.36,'belfry reveal at '+y);
     for(const [i,[x,z]] of pts.entries()){
       const [hit]=new Raycaster(new Vector3(x,80,z),new Vector3(0,-1,0)).intersectObject(parts['St Elisabeth']);
       if(!hit){assert.equal(hits[i],null);continue}

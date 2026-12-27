@@ -5,6 +5,7 @@ import {sample} from '../architecture/resolve.js';
 import {archedShops} from '../architecture/arched-shops.js';
 import {frontage,bed,plantTrees} from './urban.js';
 import {elevation,turn,wall,hip} from '../architecture/stonework.js';
+import {pavingCut,landingEdges} from '../architecture/ke-elisabeth-steps.js';
 import {buildElisabeth,elisabeth} from '../architecture/ke-elisabeth.js';
 import {michaelId,buildMichael} from '../architecture/ke-michael.js';
 import {civicLibrary} from '../materials/civic.js';
@@ -43,9 +44,13 @@ function urbanTower(b){
 }
 
 function landscape(b){
-  const d=elevation(b);
   // Keep the paving slab above the crypt crown. Its top stays at y = 0.
-  d.box('graniteSetts',0xb5a999,44,-.14,-9,200,.28,200);
+  const square=[[-56,-109],[144,-109],[144,91],[-56,91]];
+  const loop=pts=>pts.map(([x,z])=>new T.Vector2(x,z));
+  const points=[...square,...pavingCut].map(([x,z])=>[x,0,z]);
+  for(const [i,j,k] of T.ShapeUtils.triangulateShape(loop(square),[loop(pavingCut)]))
+    b.quad('graniteSetts',0xb5a999,points[i],points[k],points[j],points[j]);
+  landingEdges(b);
   // Extend the street paving around the exposed corners of Alžbetina.
   for(const h of houses.filter(h=>['ke-30','ke-32'].includes(h.id))){
     const [[x,z],[X,Z]]=h.line,a=Math.atan2(Z-z,X-x),s=h.returnWall;
@@ -122,8 +127,9 @@ function landscape(b){
     turn(b,x,z,[[0,.23],[.42,.24,iron,'metal'],[.68,.12,iron,'metal'],[4.3,.059,iron,'metal'],
       [4.55,.24,iron,'metal'],[5.08,.33,0xecdfbb,'enamel'],[5.37,.015,iron,'metal']],6);
   }
-  for(const [x,z] of [[31,23],[36,19],[71,13],[9,-65],[14,-68],[26,-78]]){
-    const f=elevation(b,wall(x,z,-.34));
+  for(const [x,z] of [[31,22],[36,20],[71,13],[9,-65],[14,-68],[26,-78]]){
+    const point=wall(x,z,-.34);
+    const f=elevation(b,(u,y,d)=>point(u,y-(z>0?.9:0),d));
     for(let i=0;i<4;i++)f.box('boards',0x926241,0,.51,i*.12,2.26,.075,.1);
     for(const u of [-.84,.84])f.box('metal',iron,u,.26,.15,.11,.52,.47);
   }
