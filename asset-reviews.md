@@ -2,7 +2,7 @@
 
 [Explore in the Lab](https://zborov-lab.bodikp.chatgpt.site/reviews.html)
 
-**255 assets** · **58 meet all goals** · **81 of 84 matched cameras scored** (81 WebGL, 54 Cycles)
+**255 assets** · **58 meet all goals** · **84 of 84 matched cameras scored** (84 WebGL, 57 Cycles)
 
 [Activities](#activities) · [Animals](#animals) · [Buildings](#buildings) · [Components](#components) · [Infrastructure](#infrastructure) · [Landmarks](#landmarks) · [Materials](#materials) · [Objects](#objects) · [People](#people) · [Vegetation](#vegetation) · [Camera scores](#camera-scores)
 
@@ -109,9 +109,9 @@ The [tree catalogue](assets/vegetation/trees/README.md) lists **108 presets** ac
 | Location | Asset | Era | Photos | Accuracy | A target | Realism | R target | Coverage | C target |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Košice | [St Elisabeth](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/review.md)<br>[`landmark.sk.kosice.ke-elisabeth`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth) | [2026](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/brief.md) | [95 · 40 · 40](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 🟠 2 | 3 | 🔴 1 | 3 | 🟠 2 | 3 |
-| sk.presov | [Evanjelický chrám Svätej Trojice](places/sk/localities/presov/landmarks/trojica/2026/review.md)<br>[`landmark.sk.presov.trojica`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.presov.trojica) | [2026](places/sk/localities/presov/landmarks/trojica/2026/brief.md) | [5 · 1 · 0](places/sk/localities/presov/landmarks/trojica/2026/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
-| sk.presov | [Konkatedrála sv. Mikuláša](places/sk/localities/presov/landmarks/mikulas/2026/review.md)<br>[`landmark.sk.presov.mikulas`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.presov.mikulas) | [2026](places/sk/localities/presov/landmarks/mikulas/2026/brief.md) | [11 · 1 · 0](places/sk/localities/presov/landmarks/mikulas/2026/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
-| sk.presov | [Rákociho palác](places/sk/localities/presov/landmarks/palac/2026/review.md)<br>[`landmark.sk.presov.palac`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.presov.palac) | [2026](places/sk/localities/presov/landmarks/palac/2026/brief.md) | [4 · 1 · 0](places/sk/localities/presov/landmarks/palac/2026/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
+| sk.presov | [Evanjelický chrám Svätej Trojice](places/sk/localities/presov/landmarks/trojica/2026/review.md)<br>[`landmark.sk.presov.trojica`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.presov.trojica) | [2026](places/sk/localities/presov/landmarks/trojica/2026/brief.md) | [8 · 1 · 1](places/sk/localities/presov/landmarks/trojica/2026/evidence.json) | 🟠 2 | 3 | 🔴 1 | 3 | 🟠 2 | 3 |
+| sk.presov | [Konkatedrála sv. Mikuláša](places/sk/localities/presov/landmarks/mikulas/2026/review.md)<br>[`landmark.sk.presov.mikulas`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.presov.mikulas) | [2026](places/sk/localities/presov/landmarks/mikulas/2026/brief.md) | [13 · 1 · 1](places/sk/localities/presov/landmarks/mikulas/2026/evidence.json) | 🟠 2 | 3 | 🔴 1 | 3 | 🟠 2 | 3 |
+| sk.presov | [Rákociho palác](places/sk/localities/presov/landmarks/palac/2026/review.md)<br>[`landmark.sk.presov.palac`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.presov.palac) | [2026](places/sk/localities/presov/landmarks/palac/2026/brief.md) | [6 · 1 · 1](places/sk/localities/presov/landmarks/palac/2026/evidence.json) | 🟠 2 | 3 | 🔴 1 | 3 | 🟠 2 | 3 |
 | Zborov | [Kamenec footbridge](places/sk/localities/zborov/landmarks/footbridge/1955/review.md)<br>[`landmark.sk.zborov.footbridge.1955`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.zborov.footbridge.1955) | [1955](places/sk/localities/zborov/landmarks/footbridge/1955/brief.md) | [0 · 0 · 0](places/sk/localities/zborov/landmarks/footbridge/1955/evidence.json) | 🟢 1 | 1 | 🟠 1 | 2 | 🟢 2 | 1 |
 | Zborov | [Kamenec footbridge](places/sk/localities/zborov/landmarks/footbridge/2026/review.md)<br>[`landmark.sk.zborov.footbridge.2026`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.zborov.footbridge.2026) | [2026](places/sk/localities/zborov/landmarks/footbridge/2026/brief.md) | [0 · 0 · 0](places/sk/localities/zborov/landmarks/footbridge/2026/evidence.json) | 🟢 2 | 2 | 🟠 1 | 2 | 🟢 2 | 1 |
 | Zborov | [Makovica Castle](places/sk/localities/zborov/landmarks/makovica/1680/review.md)<br>[`landmark.sk.zborov.makovica.1680`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.zborov.makovica.1680) | [1680](places/sk/localities/zborov/landmarks/makovica/1680/brief.md) | [0 · 0 · 0](places/sk/localities/zborov/landmarks/makovica/1680/evidence.json) | 🟢 2 | 2 | 🟠 1 | 2 | 🟢 2 | 2 |
@@ -378,19 +378,19 @@ Open a camera in the Lab or follow the source ID to its evidence selection. Each
 
 | Camera | Source | WebGL A · R | Cycles A · R |
 | --- | --- | --- | --- |
-| PO-T | [PO-WM-109479227](places/sk/localities/presov/landmarks/trojica/2026/evidence.json) | — · — | — · — |
+| PO-T | [PO-WM-109479227](places/sk/localities/presov/landmarks/trojica/2026/evidence.json) | 2 · 1 | 2 · 1 |
 
 ### Konkatedrála sv. Mikuláša · sk.presov · 2026
 
 | Camera | Source | WebGL A · R | Cycles A · R |
 | --- | --- | --- | --- |
-| PO-S | [PO-WM-62103685](places/sk/localities/presov/landmarks/mikulas/2026/evidence.json) | — · — | — · — |
+| PO-S | [PO-WM-62103685](places/sk/localities/presov/landmarks/mikulas/2026/evidence.json) | 2 · 1 | 2 · 1 |
 
 ### Rákociho palác · sk.presov · 2026
 
 | Camera | Source | WebGL A · R | Cycles A · R |
 | --- | --- | --- | --- |
-| PO-B | [PO-WM-86568983](places/sk/localities/presov/landmarks/palac/2026/evidence.json) | — · — | — · — |
+| PO-B | [PO-WM-86568983](places/sk/localities/presov/landmarks/palac/2026/evidence.json) | 2 · 1 | 2 · 2 |
 
 ### Rákóczi manor · Zborov · 1910
 
