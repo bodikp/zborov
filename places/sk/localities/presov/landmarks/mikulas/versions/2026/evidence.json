@@ -1,0 +1,50 @@
+{
+  "sources": [
+    {
+      "id": "PO-WM-186115445",
+      "use": "support",
+      "notes": "South side, tower, garden paths and benches. Bare trees still hide some of the silhouette. Same session as 186115449 and 186115450. Compare the direction of 52660574.",
+      "limits": "March 2026 shows only part of the tower base. May 2025 scaffolding cannot establish conditions after repairs. The unobscured west threshold, roof junctions and north doors need direct checks."
+    },
+    {
+      "id": "PO-WM-186115449",
+      "use": "support",
+      "notes": "Clock and pinnacles. Use the upper silhouette, the base is obscured. Same visit as 186115445.",
+      "limits": "No present-day condition claim from an earlier capture."
+    },
+    {
+      "id": "PO-WM-186115450",
+      "use": "support",
+      "notes": "School facade and relation to the adjacent churches. Trees obscure part of the tower. Same visit as 186115445.",
+      "limits": "No present-day condition claim from an earlier capture."
+    },
+    {
+      "id": "PO-WM-116626982",
+      "use": "support",
+      "notes": "East end and roof breaks with both churches in the same frame. Foliage obscures several buttresses.",
+      "limits": "No present-day condition claim from an earlier capture."
+    },
+    {
+      "id": "PO-WM-165736058",
+      "use": "support",
+      "notes": "Passage between the churches, May 2025. Scaffolding on the cathedral. Use the gap and relative massing.",
+      "limits": "No present-day condition claim from an earlier capture."
+    },
+    {
+      "id": "PO-WM-11878102",
+      "use": "independent-check",
+      "notes": "Different photographer. Exclude from all fits and check only stable fabric.",
+      "limits": "No present-day condition claim from an earlier capture."
+    },
+    {
+      "id": "PO-OSM-HLAVNA",
+      "use": "support",
+      "notes": "Approximate placement and footprint. No height control."
+    },
+    {
+      "id": "PO-GO-MIKULAS",
+      "use": "context",
+      "notes": "Identification and chronology only."
+    }
+  ]
+}

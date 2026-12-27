@@ -1,0 +1,44 @@
+{
+  "sources": [
+    {
+      "id": "PO-WM-186273092",
+      "use": "support",
+      "notes": "School-side entrance, upper half-round windows, choir and open roof lantern. Same visit as 186115445.",
+      "limits": "The school obscures part of the western elevation in March 2026. Use earlier views for the opposite side. The north return, hidden junctions, joinery and lantern hardware need verification."
+    },
+    {
+      "id": "PO-WM-109479227",
+      "use": "support",
+      "notes": "Stepped east wall, vestry and eaves from the street. Trolley wires cross roof.",
+      "limits": "No present-day condition claim from an earlier capture."
+    },
+    {
+      "id": "PO-WM-165736058",
+      "use": "support",
+      "notes": "Passage between the churches, May 2025. Scaffolding on the cathedral. Use the gap and relative massing.",
+      "limits": "No present-day condition claim from an earlier capture."
+    },
+    {
+      "id": "PO-WM-116626982",
+      "use": "support",
+      "notes": "East end and roof breaks with both churches in the same frame. Foliage obscures several buttresses.",
+      "limits": "No present-day condition claim from an earlier capture."
+    },
+    {
+      "id": "PO-WM-54553123",
+      "use": "independent-check",
+      "notes": "Different photographer. Exclude from all fits and check only stable fabric.",
+      "limits": "No present-day condition claim from an earlier capture."
+    },
+    {
+      "id": "PO-OSM-HLAVNA",
+      "use": "support",
+      "notes": "Approximate placement and footprint. No height control."
+    },
+    {
+      "id": "PO-GO-TROJICA",
+      "use": "context",
+      "notes": "Identification and chronology only."
+    }
+  ]
+}

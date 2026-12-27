@@ -1,0 +1,16 @@
+#views button{padding:8px 10px;gap:11px}
+#views button span{font-weight:400;font-size:13px}
+#views button small{min-width:1.4em}
+#views button strong{display:block;font-size:14px;font-weight:650}
+#views img{width:58px}
+#reference{font-size:14px}
+#number{margin-top:12px}
+#title{line-height:1.14}
+@media(max-width:640px){
+  #views button{padding:7px 5px;gap:7px}
+  #views img{width:39px}
+  #views button span{font-size:11px}
+  #views button strong{font-size:12px}
+  #title{font-size:26px}
+  #number{font-size:10px}
+}

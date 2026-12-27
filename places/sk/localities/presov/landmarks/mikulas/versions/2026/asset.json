@@ -1,0 +1,19 @@
+{
+  "id": "landmark.sk.presov.mikulas",
+  "version": "2026",
+  "kind": "landmark",
+  "entry": {
+    "path": "../../../../../../../../assets/architecture/presov.js",
+    "export": "buildMikulas"
+  },
+  "parameters": {},
+  "dependencies": [
+    {
+      "id": "civic-finishes",
+      "version": "base"
+    }
+  ],
+  "modelKey": "po-mikulas",
+  "era": "2026",
+  "lab": "presov.html#mikulas"
+}

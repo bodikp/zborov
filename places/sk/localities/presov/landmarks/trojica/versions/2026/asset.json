@@ -1,0 +1,19 @@
+{
+  "id": "landmark.sk.presov.trojica",
+  "version": "2026",
+  "kind": "landmark",
+  "entry": {
+    "path": "../../../../../../../../assets/architecture/presov.js",
+    "export": "buildTrojica"
+  },
+  "parameters": {},
+  "dependencies": [
+    {
+      "id": "civic-finishes",
+      "version": "base"
+    }
+  ],
+  "modelKey": "po-trojica",
+  "era": "2026",
+  "lab": "presov.html#trojica"
+}

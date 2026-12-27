@@ -1,0 +1,292 @@
+{
+  "id": "sk.presov.hlavna",
+  "place": "presov",
+  "version": "2026",
+  "frame": {
+    "origin": [
+      21.239916,
+      48.99802
+    ],
+    "datum": "WGS84 lon/lat, assumed street level = 0",
+    "axes": "east, up, south",
+    "units": "m"
+  },
+  "extent": {
+    "corners": [
+      [
+        -83.7,
+        -50.31
+      ],
+      [
+        25.93,
+        -99.11
+      ],
+      [
+        107.28,
+        83.59
+      ],
+      [
+        -2.35,
+        132.4
+      ]
+    ],
+    "width": 120,
+    "length": 200,
+    "bearing": 24
+  },
+  "entry": "assets/scenes/presov.js#compose",
+  "instances": [
+    {
+      "id": "po-81",
+      "asset": "merchant",
+      "version": "base",
+      "transform": "assets/scenes/presov.js#fronts by ID"
+    },
+    {
+      "id": "po-83",
+      "asset": "plain",
+      "version": "base",
+      "transform": "assets/scenes/presov.js#fronts by ID"
+    },
+    {
+      "id": "po-85",
+      "asset": "merchant",
+      "version": "base",
+      "transform": "assets/scenes/presov.js#fronts by ID"
+    },
+    {
+      "id": "po-87",
+      "asset": "tenement",
+      "version": "base",
+      "transform": "assets/scenes/presov.js#fronts by ID"
+    },
+    {
+      "id": "po-90",
+      "asset": "merchant",
+      "version": "base",
+      "transform": "assets/scenes/presov.js#fronts by ID"
+    },
+    {
+      "id": "po-88",
+      "asset": "plain",
+      "version": "base",
+      "transform": "assets/scenes/presov.js#fronts by ID"
+    },
+    {
+      "id": "po-84",
+      "asset": "merchant",
+      "version": "base",
+      "transform": "assets/scenes/presov.js#fronts by ID"
+    },
+    {
+      "id": "po-82",
+      "asset": "merchant",
+      "version": "base",
+      "transform": "assets/scenes/presov.js#fronts by ID"
+    },
+    {
+      "id": "po-98",
+      "asset": "merchant",
+      "version": "base",
+      "transform": "assets/scenes/presov.js#fronts by ID"
+    },
+    {
+      "id": "po-96",
+      "asset": "plain",
+      "version": "base",
+      "transform": "assets/scenes/presov.js#fronts by ID"
+    },
+    {
+      "id": "po-94",
+      "asset": "tenement",
+      "version": "base",
+      "transform": "assets/scenes/presov.js#fronts by ID"
+    },
+    {
+      "id": "po-92",
+      "asset": "merchant",
+      "version": "base",
+      "transform": "assets/scenes/presov.js#fronts by ID"
+    },
+    {
+      "id": "po-80A",
+      "asset": "merchant",
+      "version": "base",
+      "transform": "assets/scenes/presov.js#fronts by ID"
+    },
+    {
+      "id": "po-80",
+      "asset": "plain",
+      "version": "base",
+      "transform": "assets/scenes/presov.js#fronts by ID"
+    },
+    {
+      "id": "po-78",
+      "asset": "tenement",
+      "version": "base",
+      "transform": "assets/scenes/presov.js#fronts by ID"
+    },
+    {
+      "id": "po-76",
+      "asset": "merchant",
+      "version": "base",
+      "transform": "assets/scenes/presov.js#fronts by ID"
+    },
+    {
+      "id": "po-74",
+      "asset": "merchant",
+      "version": "base",
+      "transform": "assets/scenes/presov.js#fronts by ID"
+    },
+    {
+      "id": "po-72",
+      "asset": "plain",
+      "version": "base",
+      "transform": "assets/scenes/presov.js#fronts by ID"
+    },
+    {
+      "id": "po-70",
+      "asset": "tenement",
+      "version": "base",
+      "transform": "assets/scenes/presov.js#fronts by ID"
+    },
+    {
+      "id": "po-93",
+      "asset": "merchant",
+      "version": "base",
+      "transform": "assets/scenes/presov.js#fronts by ID"
+    },
+    {
+      "id": "po-91",
+      "asset": "plain",
+      "version": "base",
+      "transform": "assets/scenes/presov.js#fronts by ID"
+    },
+    {
+      "id": "po-79",
+      "asset": "merchant",
+      "version": "base",
+      "transform": "assets/scenes/presov.js#fronts by ID"
+    },
+    {
+      "id": "po-77",
+      "asset": "plain",
+      "version": "base",
+      "transform": "assets/scenes/presov.js#fronts by ID"
+    },
+    {
+      "id": "po-75",
+      "asset": "tenement",
+      "version": "base",
+      "transform": "assets/scenes/presov.js#fronts by ID"
+    },
+    {
+      "id": "po-73",
+      "asset": "merchant",
+      "version": "base",
+      "transform": "assets/scenes/presov.js#fronts by ID"
+    },
+    {
+      "id": "po-71",
+      "asset": "merchant",
+      "version": "base",
+      "transform": "assets/scenes/presov.js#fronts by ID"
+    },
+    {
+      "id": "po-69",
+      "asset": "plain",
+      "version": "base",
+      "transform": "assets/scenes/presov.js#fronts by ID"
+    },
+    {
+      "id": "po-139",
+      "asset": "plain",
+      "version": "base",
+      "transform": "assets/scenes/presov.js#fronts by ID"
+    },
+    {
+      "id": "po-mikulas",
+      "asset": "landmark.sk.presov.mikulas",
+      "version": "2026",
+      "transform": "Identity in the Hlavná frame"
+    },
+    {
+      "id": "po-palac",
+      "asset": "landmark.sk.presov.palac",
+      "version": "2026",
+      "transform": "Identity in the Hlavná frame"
+    },
+    {
+      "id": "po-trojica",
+      "asset": "landmark.sk.presov.trojica",
+      "version": "2026",
+      "transform": "Identity in the Hlavná frame"
+    }
+  ],
+  "environment": {
+    "ground": "Flat street datum. PO-OSM-HLAVNA for plan reference.",
+    "light": "Daylight. WebGL has an additional afternoon setting.",
+    "context": "30 mapped tree positions with deterministic planting variants. Approximate roofs, street and park."
+  },
+  "views": [
+    {
+      "id": "overview",
+      "definition": "assets/scenes/presov.js#shots.overview"
+    },
+    {
+      "id": "mikulas",
+      "definition": "assets/scenes/presov.js#shots.mikulas"
+    },
+    {
+      "id": "palac",
+      "definition": "assets/scenes/presov.js#shots.palac"
+    },
+    {
+      "id": "trojica",
+      "definition": "assets/scenes/presov.js#shots.trojica"
+    },
+    {
+      "id": "choir",
+      "definition": "assets/scenes/presov.js#shots.choir"
+    },
+    {
+      "id": "attic",
+      "definition": "assets/scenes/presov.js#shots.attic"
+    },
+    {
+      "id": "lantern",
+      "definition": "assets/scenes/presov.js#shots.lantern"
+    },
+    {
+      "id": "west",
+      "definition": "assets/scenes/presov.js#shots.west"
+    },
+    {
+      "id": "north",
+      "definition": "assets/scenes/presov.js#shots.north"
+    },
+    {
+      "id": "south",
+      "definition": "assets/scenes/presov.js#shots.south"
+    },
+    {
+      "id": "portal",
+      "definition": "assets/scenes/presov.js#shots.portal"
+    },
+    {
+      "id": "flank",
+      "definition": "assets/scenes/presov.js#shots.flank"
+    },
+    {
+      "id": "passage",
+      "definition": "assets/scenes/presov.js#shots.passage"
+    }
+  ],
+  "lab": {
+    "title": {
+      "en": "Hlavná street",
+      "sk": "Hlavná ulica"
+    },
+    "href": "presov.html#overview"
+  }
+}

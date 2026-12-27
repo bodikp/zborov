@@ -1,0 +1,38 @@
+{
+  "sources": [
+    {
+      "id": "PO-WM-64027609",
+      "use": "support",
+      "notes": "Near frontal elevation, bright overcast light. Check 2012 opening pattern against later views.",
+      "limits": "The latest inspected museum views are from 2021. The older facade constrains form only. A dated 2026 photo could change the finish, signage and ground-floor openings. Hidden roof and rear courtyard are outside this street-front brief."
+    },
+    {
+      "id": "PO-WM-86568983",
+      "use": "support",
+      "notes": "Parapet and oriels, oblique. Deep shadow on the ground floor.",
+      "limits": "No present-day condition claim from an earlier capture."
+    },
+    {
+      "id": "PO-WM-110097374",
+      "use": "support",
+      "notes": "Museum frontage seen from the south. Clipped crowns hide the lower wall.",
+      "limits": "No present-day condition claim from an earlier capture."
+    },
+    {
+      "id": "PO-WM-53347076",
+      "use": "independent-check",
+      "notes": "Different photographer. Exclude from all fits and check only stable fabric.",
+      "limits": "No present-day condition claim from an earlier capture."
+    },
+    {
+      "id": "PO-OSM-HLAVNA",
+      "use": "support",
+      "notes": "Approximate placement and footprint. No height control."
+    },
+    {
+      "id": "PO-GO-PALAC",
+      "use": "context",
+      "notes": "Identification and chronology only."
+    }
+  ]
+}
