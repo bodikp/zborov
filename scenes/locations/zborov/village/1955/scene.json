@@ -14,56 +14,47 @@
   "instances": [
     {
       "id": "buildings-byre",
-      "asset": "byre",
-      "version": "1955",
+      "asset": "building.traditional.stable.wing",
       "transform": "packages/world/valley.js#estates[1955].architecture by template and building ID"
     },
     {
       "id": "buildings-cart-barn",
-      "asset": "cart-barn",
-      "version": "1955",
+      "asset": "building.traditional.barn.cart",
       "transform": "packages/world/valley.js#estates[1955].architecture by template and building ID"
     },
     {
       "id": "buildings-dlha",
-      "asset": "dlha",
-      "version": "1955",
+      "asset": "building.traditional.house.dlha-luka-courtyard",
       "transform": "packages/world/valley.js#estates[1955].architecture by template and building ID"
     },
     {
       "id": "buildings-fricka",
-      "asset": "fricka",
-      "version": "1955",
+      "asset": "building.traditional.house.fricka-gable",
       "transform": "packages/world/valley.js#estates[1955].architecture by template and building ID"
     },
     {
       "id": "buildings-mokroluh",
-      "asset": "mokroluh",
-      "version": "1955",
+      "asset": "building.traditional.house.mokroluh-hall",
       "transform": "packages/world/valley.js#estates[1955].architecture by template and building ID"
     },
     {
       "id": "buildings-podhradie",
-      "asset": "podhradie",
-      "version": "1955",
+      "asset": "building.traditional.house.podhradie-porch",
       "transform": "packages/world/valley.js#estates[1955].architecture by template and building ID"
     },
     {
       "id": "buildings-richvald",
-      "asset": "richvald",
-      "version": "1955",
+      "asset": "building.traditional.house.richvald-passage",
       "transform": "packages/world/valley.js#estates[1955].architecture by template and building ID"
     },
     {
       "id": "buildings-stebnik",
-      "asset": "stebnik",
-      "version": "1955",
+      "asset": "building.traditional.house.stebnik-infilled",
       "transform": "packages/world/valley.js#estates[1955].architecture by template and building ID"
     },
     {
       "id": "crossings",
-      "asset": "crossings",
-      "version": "base",
+      "asset": "infrastructure.bridge.span",
       "transform": "packages/world/valley.js#estates by year and feature ID, with wayside anchors in assets/architecture/wayside.js"
     }
   ],

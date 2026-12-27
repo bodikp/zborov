@@ -1,0 +1,13 @@
+{
+  "id": "material.architecture.paving",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../materials/architecture.js",
+    "export": "finishMaps",
+    "key": "paving"
+  },
+  "parameters": "profile",
+  "aliases": [
+    "architectural-finishes/paving"
+  ]
+}

@@ -137,7 +137,7 @@ function select(){
   $('examples').replaceChildren();
   const record=data?.models?.[year]?.[id];
   if(record){
-    const key=record.asset+'@'+record.version;
+    const key=record.asset;
     link('examples','reviews.html?kind=Buildings&q='+encodeURIComponent(key)+'&open='+encodeURIComponent(key),'Review · '+key);
   }
   if(year===2026)link('examples','discovery.html#build/property','Explore complete residential plots');

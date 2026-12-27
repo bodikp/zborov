@@ -13,8 +13,17 @@
   "instances": [
     {
       "id": "conversation",
-      "asset": "conversation",
-      "version": "2026",
+      "asset": "activity.table.conversation",
+      "transform": "assets/life/settings.js#setting"
+    },
+    {
+      "id": "cafe",
+      "asset": "building.traditional.farmhouse.podhradie-brick-furnished",
+      "transform": "assets/life/settings.js#setting"
+    },
+    {
+      "id": "walker",
+      "asset": "person.cafe.pedestrian",
       "transform": "assets/life/settings.js#setting"
     }
   ],

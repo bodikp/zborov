@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.masonry.rubble",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "rubble"
+  },
+  "parameters": "tile",
+  "lab": "#materials/rubble/sample",
+  "aliases": [
+    "surface-tiles/rubble"
+  ]
+}

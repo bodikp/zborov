@@ -1,0 +1,12 @@
+{
+  "id": "component.architecture.frame",
+  "aliases": [
+    "building-parts@base"
+  ],
+  "kind": "components",
+  "entry": {
+    "path": "../../../architecture/components.js",
+    "export": "frame"
+  },
+  "parameters": {}
+}

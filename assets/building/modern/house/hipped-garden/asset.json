@@ -1,0 +1,14 @@
+{
+  "id": "building.modern.house.hipped-garden",
+  "aliases": [
+    "g24-hip@2026"
+  ],
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/house.js",
+    "export": "buildHouse",
+    "key": "g24-hip"
+  },
+  "parameters": "regional",
+  "lab": "houses.html#frontage-hip"
+}

@@ -50,7 +50,7 @@ function details(cell, a, renderers) {
     `Fotografie · priradené ${assigned} · s kamerou ${matched} · hodnotené ${scored}`
   ),'photoCounts');
   const links = el(cell,'div',null,'links');
-  el(links,'strong',a.id+'@'+a.version);
+  el(links,'strong',a.id);
   if (a.lab) {
     const study = a.lab.startsWith('square.html') || a.lab.startsWith('discovery.html');
     link(links,study ? tr('Open study','Otvoriť štúdiu') : tr('Open model','Otvoriť model'),'./'+a.lab);
@@ -120,7 +120,7 @@ function group(kind, assets, renderers) {
     const meta = [label(a.era),label(a.location)];
     if (a.cameras.length) meta.push(tr('Cameras','Kamery')+' '+a.cameras.length);
     if (a.presets.length) meta.push(tr('Presets','Varianty')+' '+a.presets.length);
-    if (a.kind==='Buildings') el(name,'small',a.id+'@'+a.version);
+    if (a.kind==='Buildings') el(name,'small',a.id);
     else if (compact.matches) el(name,'small',meta.join(' · '));
     else if (meta.length>2) el(name,'small',meta.slice(2).join(' · '));
     if (!compact.matches) {
@@ -135,7 +135,7 @@ function group(kind, assets, renderers) {
     });
     a.goals.forEach((value,i) => el(row,'td',value,i===0?'target start':'target'));
     const more = el(body,'tr');
-    more.id = a.id+'@'+a.version;
+    more.id = a.id;
     more.hidden = params.get('open') !== more.id;
     const cell = el(more,'td',null,'extra');
     cell.colSpan = row.cells.length;
@@ -163,7 +163,7 @@ function render() {
     if (kind && a.kind!==kind || place && a.location!==place) return false;
     if (status==='met' && !a.met || status==='below' && (a.met || a.levels.includes(null)) ||
         status==='open' && !a.levels.includes(null) || status==='matched' && !a.cameras.length) return false;
-    const terms = [a.id+'@'+a.version,a.key,a.title,a.sk,slovak[a.title],a.era,a.location,...a.presets,...(a.variants??[]),
+    const terms = [a.id,...(a.aliases??[]),a.key,a.title,a.sk,slovak[a.title],a.era,a.location,...a.presets,...(a.variants??[]),
       ...a.cameras.flatMap(c=>[c.id,c.source])];
     return normalize(terms.join(' ')).includes(normalize(q.trim()));
   });
@@ -171,7 +171,7 @@ function render() {
   totals.replaceChildren();
   results.replaceChildren();
   for (const [title,value] of [
-    [tr('Versions','Verzie'),shown.length],
+    [tr('Assets','Prvky'),shown.length],
     [tr('Goals met','Ciele splnené'),shown.filter(a=>a.met).length],
     [tr('Cameras scored','Hodnotené kamery'),!cameras.length ? null : cameras.filter(c=>c.outputs.some(complete)).length+' / '+cameras.length],
   ]) {

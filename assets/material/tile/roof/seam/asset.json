@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.roof.seam",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "seam"
+  },
+  "parameters": "tile",
+  "lab": "#materials/seam/sample",
+  "aliases": [
+    "surface-tiles/seam"
+  ]
+}

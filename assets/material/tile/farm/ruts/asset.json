@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.farm.ruts",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "ruts"
+  },
+  "parameters": "tile",
+  "lab": "#materials/ruts/sample",
+  "aliases": [
+    "surface-tiles/ruts"
+  ]
+}

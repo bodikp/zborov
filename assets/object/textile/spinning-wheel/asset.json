@@ -1,0 +1,14 @@
+{
+  "id": "object.textile.spinning-wheel",
+  "kind": "objects",
+  "entry": {
+    "path": "../../../household/catalog.js",
+    "export": "createAsset",
+    "key": "19"
+  },
+  "parameters": "household",
+  "lab": "#objects/19/model",
+  "aliases": [
+    "household/19"
+  ]
+}

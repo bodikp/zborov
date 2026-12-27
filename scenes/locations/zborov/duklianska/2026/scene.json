@@ -14,51 +14,28 @@
   "instances": [
     {
       "id": "building-parts",
-      "asset": "building-parts",
-      "version": "base",
-      "transform": "packages/world/streetFronts.js by way ID in the Houses edition"
-    },
-    {
-      "id": "residential",
-      "asset": "residential",
-      "version": "base",
-      "transform": "packages/world/streetFronts.js by way ID in the Houses edition"
-    },
-    {
-      "id": "garden",
-      "asset": "garden",
-      "version": "base",
+      "asset": "component.architecture.frame",
       "transform": "packages/world/streetFronts.js by way ID in the Houses edition"
     },
     {
       "id": "trees-apple",
-      "asset": "tree-apple",
-      "version": "base",
+      "asset": "vegetation.tree.apple",
       "transform": "packages/world/streetTrees.js#planting by root layer and index"
     },
     {
       "id": "trees-birch",
-      "asset": "tree-birch",
-      "version": "base",
+      "asset": "vegetation.tree.birch",
       "transform": "packages/world/streetTrees.js#planting by root layer and index"
     },
     {
       "id": "trees-cherry",
-      "asset": "tree-cherry",
-      "version": "base",
+      "asset": "vegetation.tree.cherry",
       "transform": "packages/world/streetTrees.js#planting by root layer and index"
     },
     {
       "id": "trees-pear",
-      "asset": "tree-pear",
-      "version": "base",
+      "asset": "vegetation.tree.pear",
       "transform": "packages/world/streetTrees.js#planting by root layer and index"
-    },
-    {
-      "id": "surface-tiles",
-      "asset": "surface-tiles",
-      "version": "base",
-      "transform": "packages/world/duklianska.js#houses and packages/world/streetLayer.js#streetLayer"
     }
   ],
   "environment": {

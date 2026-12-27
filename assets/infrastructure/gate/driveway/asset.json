@@ -1,0 +1,34 @@
+{
+  "id": "infrastructure.gate.driveway",
+  "aliases": [
+    "property-edge@2026"
+  ],
+  "kind": "infrastructure",
+  "entry": {
+    "path": "../../../scenes/property-edge.js",
+    "export": "buildEdge"
+  },
+  "parameters": {
+    "mechanism": {
+      "type": "enum",
+      "default": "swing",
+      "choices": [
+        "swing",
+        "slide"
+      ]
+    },
+    "pattern": {
+      "type": "enum",
+      "default": "timber",
+      "choices": [
+        "wire",
+        "steel",
+        "iron",
+        "timber",
+        "slat",
+        "masonry"
+      ]
+    }
+  },
+  "lab": "discovery.html#build/property"
+}

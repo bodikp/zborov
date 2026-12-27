@@ -14,152 +14,127 @@
   "instances": [
     {
       "id": "buildings-basement",
-      "asset": "basement",
-      "version": "2026",
+      "asset": "building.modern.house.raised-two-storey",
       "transform": "packages/world/valley.js#estates[2026].architecture by template and building ID"
     },
     {
       "id": "buildings-corner",
-      "asset": "corner",
-      "version": "2026",
+      "asset": "building.modern.house.corner-entry",
       "transform": "packages/world/valley.js#estates[2026].architecture by template and building ID"
     },
     {
       "id": "buildings-equipment",
-      "asset": "equipment",
-      "version": "2026",
+      "asset": "building.modern.shed.farm-equipment",
       "transform": "packages/world/valley.js#estates[2026].architecture by template and building ID"
     },
     {
       "id": "buildings-gallery",
-      "asset": "gallery",
-      "version": "2026",
+      "asset": "building.modern.house.gallery",
       "transform": "packages/world/valley.js#estates[2026].architecture by template and building ID"
     },
     {
       "id": "buildings-garden",
-      "asset": "garden-cottage",
-      "version": "2026",
+      "asset": "building.modern.house.garden-cottage",
       "transform": "packages/world/valley.js#estates[2026].architecture by template and building ID"
     },
     {
       "id": "buildings-ironwork",
-      "asset": "ironwork",
-      "version": "2026",
+      "asset": "building.modern.house.gable-balcony",
       "transform": "packages/world/valley.js#estates[2026].architecture by template and building ID"
     },
     {
       "id": "buildings-lobby",
-      "asset": "lobby",
-      "version": "2026",
+      "asset": "building.modern.house.glazed-porch",
       "transform": "packages/world/valley.js#estates[2026].architecture by template and building ID"
     },
     {
       "id": "buildings-loft",
-      "asset": "loft",
-      "version": "2026",
+      "asset": "building.modern.house.narrow-loft-cottage",
       "transform": "packages/world/valley.js#estates[2026].architecture by template and building ID"
     },
     {
       "id": "buildings-long-wing",
-      "asset": "long-wing",
-      "version": "2026",
+      "asset": "building.modern.house.five-window-longhouse",
       "transform": "packages/world/valley.js#estates[2026].architecture by template and building ID"
     },
     {
       "id": "buildings-motor-house",
-      "asset": "motor-house",
-      "version": "2026",
+      "asset": "building.modern.house.balcony-over-garage",
       "transform": "packages/world/valley.js#estates[2026].architecture by template and building ID"
     },
     {
       "id": "buildings-paired",
-      "asset": "paired",
-      "version": "2026",
+      "asset": "building.modern.house.paired-window-cottage",
       "transform": "packages/world/valley.js#estates[2026].architecture by template and building ID"
     },
     {
       "id": "buildings-planters",
-      "asset": "planters",
-      "version": "2026",
+      "asset": "building.modern.house.window-box",
       "transform": "packages/world/valley.js#estates[2026].architecture by template and building ID"
     },
     {
       "id": "buildings-raised-bay",
-      "asset": "raised-bay",
-      "version": "2026",
+      "asset": "building.modern.house.high-bay-windows",
       "transform": "packages/world/valley.js#estates[2026].architecture by template and building ID"
     },
     {
       "id": "buildings-return",
-      "asset": "return",
-      "version": "2026",
+      "asset": "building.modern.house.entrance-bay",
       "transform": "packages/world/valley.js#estates[2026].architecture by template and building ID"
     },
     {
       "id": "buildings-shutters",
-      "asset": "shutters",
-      "version": "2026",
+      "asset": "building.modern.house.shuttered-wing",
       "transform": "packages/world/valley.js#estates[2026].architecture by template and building ID"
     },
     {
       "id": "buildings-single",
-      "asset": "single",
-      "version": "2026",
+      "asset": "building.modern.garage.single",
       "transform": "packages/world/valley.js#estates[2026].architecture by template and building ID"
     },
     {
       "id": "buildings-store",
-      "asset": "store",
-      "version": "2026",
+      "asset": "building.modern.storehouse.timber",
       "transform": "packages/world/valley.js#estates[2026].architecture by template and building ID"
     },
     {
       "id": "buildings-tall-end",
-      "asset": "tall-end",
-      "version": "2026",
+      "asset": "building.modern.house.four-window-gable",
       "transform": "packages/world/valley.js#estates[2026].architecture by template and building ID"
     },
     {
       "id": "buildings-tool-shed",
-      "asset": "tool-shed",
-      "version": "2026",
+      "asset": "building.modern.shed.tools",
       "transform": "packages/world/valley.js#estates[2026].architecture by template and building ID"
     },
     {
       "id": "buildings-triple",
-      "asset": "triple",
-      "version": "2026",
+      "asset": "building.modern.house.three-window-hip-roof",
       "transform": "packages/world/valley.js#estates[2026].architecture by template and building ID"
     },
     {
       "id": "buildings-veranda",
-      "asset": "veranda",
-      "version": "2026",
+      "asset": "building.modern.house.raised-veranda",
       "transform": "packages/world/valley.js#estates[2026].architecture by template and building ID"
     },
     {
       "id": "buildings-workshop",
-      "asset": "workshop",
-      "version": "2026",
+      "asset": "building.modern.house.built-in-garage",
       "transform": "packages/world/valley.js#estates[2026].architecture by template and building ID"
     },
     {
       "id": "crossings",
-      "asset": "crossings",
-      "version": "base",
+      "asset": "infrastructure.bridge.span",
       "transform": "packages/world/valley.js#estates by year and feature ID, with wayside anchors in assets/architecture/wayside.js"
     },
     {
       "id": "belfry",
-      "asset": "sk.zborov.belfry",
-      "version": "2026",
+      "asset": "landmark.sk.zborov.belfry.2026",
       "transform": "packages/world/valley.js#estates by year and feature ID, with wayside anchors in assets/architecture/wayside.js"
     },
     {
       "id": "nepomuk",
-      "asset": "sk.zborov.nepomuk",
-      "version": "2026",
+      "asset": "landmark.sk.zborov.nepomuk.2026",
       "transform": "packages/world/valley.js#estates by year and feature ID, with wayside anchors in assets/architecture/wayside.js"
     }
   ],

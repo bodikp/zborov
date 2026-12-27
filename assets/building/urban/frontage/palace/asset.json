@@ -1,0 +1,14 @@
+{
+  "id": "building.urban.frontage.palace",
+  "aliases": [
+    "palace@base"
+  ],
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/townhouse.js",
+    "export": "buildFront",
+    "key": "palace"
+  },
+  "parameters": "frontage",
+  "lab": "square.html#palace/ke-28"
+}

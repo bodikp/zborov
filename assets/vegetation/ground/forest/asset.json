@@ -1,0 +1,11 @@
+{
+  "id": "vegetation.ground.forest",
+  "kind": "vegetation",
+  "entry": {
+    "path": "../../../ground/index.js",
+    "export": "buildPatch",
+    "key": "forest"
+  },
+  "parameters": "patch",
+  "lab": "#ground/forest/patch"
+}

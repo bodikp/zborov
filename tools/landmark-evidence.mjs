@@ -131,12 +131,12 @@ export function checkEvidence(write = false) {
     }
     const {text, records} = inventory(original, key, sources, local, write);
     if (write && original !== text) writeFileSync(new URL(path, root), text);
-    const versions = readdirSync(new URL(site+'/versions/',root)).sort();
+    const versions = readdirSync(new URL(site+'/',root)).filter(year=>/^[0-9]{4}$/.test(year)).sort();
     assert(versions.length,site+' No versions');
     for (const year of versions) {
-      const dir = site+'/versions/'+year+'/';
+      const dir = site+'/'+year+'/';
       const file = dir+'brief.md';
-      assert(text.includes('](versions/'+year+'/brief.md)'),path+' Missing state '+year);
+      assert(text.includes(']('+year+'/brief.md)'),path+' Missing state '+year);
       assert(index.includes(']('+file+')'),'Missing index link to '+file);
       const selection = JSON.parse(read(dir+'evidence.json')).sources;
       const count = checkVersion(read(file),file,records,selection);
@@ -147,7 +147,7 @@ export function checkEvidence(write = false) {
         assert(existsSync(new URL(dir+cameras.register,root)));
       }
       assert(read(dir+'review.md').includes('achieved:'));
-      summary.push(key+'/versions/'+year+'/brief.md · '+records.size+' sources classified · '+count+' decisions');
+      summary.push(key+'/'+year+'/brief.md · '+records.size+' sources classified · '+count+' decisions');
     }
   }
   return summary;

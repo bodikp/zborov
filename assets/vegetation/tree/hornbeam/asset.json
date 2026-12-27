@@ -1,0 +1,14 @@
+{
+  "id": "vegetation.tree.hornbeam",
+  "aliases": [
+    "tree-hornbeam@base"
+  ],
+  "kind": "vegetation",
+  "entry": {
+    "path": "../../growth.js",
+    "export": "buildTree",
+    "key": "hornbeam"
+  },
+  "parameters": "tree",
+  "lab": "#hornbeam-medium/tree"
+}

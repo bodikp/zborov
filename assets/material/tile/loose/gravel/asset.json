@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.loose.gravel",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "gravel"
+  },
+  "parameters": "tile",
+  "lab": "#materials/gravel/sample",
+  "aliases": [
+    "surface-tiles/gravel"
+  ]
+}

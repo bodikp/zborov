@@ -1,0 +1,14 @@
+{
+  "id": "building.modern.shed.tools",
+  "aliases": [
+    "tool-shed@2026"
+  ],
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/house.js",
+    "export": "buildHouse",
+    "key": "tool-shed"
+  },
+  "parameters": "regional",
+  "lab": "houses.html#tool-shed"
+}

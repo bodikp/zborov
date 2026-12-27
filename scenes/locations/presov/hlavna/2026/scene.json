@@ -38,188 +38,157 @@
   "instances": [
     {
       "id": "po-81",
-      "asset": "merchant",
-      "version": "base",
+      "asset": "building.urban.frontage.merchant",
       "transform": "assets/scenes/presov.js#fronts by ID"
     },
     {
       "id": "po-83",
-      "asset": "plain",
-      "version": "base",
+      "asset": "building.urban.frontage.plain",
       "transform": "assets/scenes/presov.js#fronts by ID"
     },
     {
       "id": "po-85",
-      "asset": "merchant",
-      "version": "base",
+      "asset": "building.urban.frontage.merchant",
       "transform": "assets/scenes/presov.js#fronts by ID"
     },
     {
       "id": "po-87",
-      "asset": "tenement",
-      "version": "base",
+      "asset": "building.urban.frontage.tenement",
       "transform": "assets/scenes/presov.js#fronts by ID"
     },
     {
       "id": "po-90",
-      "asset": "merchant",
-      "version": "base",
+      "asset": "building.urban.frontage.merchant",
       "transform": "assets/scenes/presov.js#fronts by ID"
     },
     {
       "id": "po-88",
-      "asset": "plain",
-      "version": "base",
+      "asset": "building.urban.frontage.plain",
       "transform": "assets/scenes/presov.js#fronts by ID"
     },
     {
       "id": "po-84",
-      "asset": "merchant",
-      "version": "base",
+      "asset": "building.urban.frontage.merchant",
       "transform": "assets/scenes/presov.js#fronts by ID"
     },
     {
       "id": "po-82",
-      "asset": "merchant",
-      "version": "base",
+      "asset": "building.urban.frontage.merchant",
       "transform": "assets/scenes/presov.js#fronts by ID"
     },
     {
       "id": "po-98",
-      "asset": "merchant",
-      "version": "base",
+      "asset": "building.urban.frontage.merchant",
       "transform": "assets/scenes/presov.js#fronts by ID"
     },
     {
       "id": "po-96",
-      "asset": "plain",
-      "version": "base",
+      "asset": "building.urban.frontage.plain",
       "transform": "assets/scenes/presov.js#fronts by ID"
     },
     {
       "id": "po-94",
-      "asset": "tenement",
-      "version": "base",
+      "asset": "building.urban.frontage.tenement",
       "transform": "assets/scenes/presov.js#fronts by ID"
     },
     {
       "id": "po-92",
-      "asset": "merchant",
-      "version": "base",
+      "asset": "building.urban.frontage.merchant",
       "transform": "assets/scenes/presov.js#fronts by ID"
     },
     {
       "id": "po-80A",
-      "asset": "merchant",
-      "version": "base",
+      "asset": "building.urban.frontage.merchant",
       "transform": "assets/scenes/presov.js#fronts by ID"
     },
     {
       "id": "po-80",
-      "asset": "plain",
-      "version": "base",
+      "asset": "building.urban.frontage.plain",
       "transform": "assets/scenes/presov.js#fronts by ID"
     },
     {
       "id": "po-78",
-      "asset": "tenement",
-      "version": "base",
+      "asset": "building.urban.frontage.tenement",
       "transform": "assets/scenes/presov.js#fronts by ID"
     },
     {
       "id": "po-76",
-      "asset": "merchant",
-      "version": "base",
+      "asset": "building.urban.frontage.merchant",
       "transform": "assets/scenes/presov.js#fronts by ID"
     },
     {
       "id": "po-74",
-      "asset": "merchant",
-      "version": "base",
+      "asset": "building.urban.frontage.merchant",
       "transform": "assets/scenes/presov.js#fronts by ID"
     },
     {
       "id": "po-72",
-      "asset": "plain",
-      "version": "base",
+      "asset": "building.urban.frontage.plain",
       "transform": "assets/scenes/presov.js#fronts by ID"
     },
     {
       "id": "po-70",
-      "asset": "tenement",
-      "version": "base",
+      "asset": "building.urban.frontage.tenement",
       "transform": "assets/scenes/presov.js#fronts by ID"
     },
     {
       "id": "po-93",
-      "asset": "merchant",
-      "version": "base",
+      "asset": "building.urban.frontage.merchant",
       "transform": "assets/scenes/presov.js#fronts by ID"
     },
     {
       "id": "po-91",
-      "asset": "plain",
-      "version": "base",
+      "asset": "building.urban.frontage.plain",
       "transform": "assets/scenes/presov.js#fronts by ID"
     },
     {
       "id": "po-79",
-      "asset": "merchant",
-      "version": "base",
+      "asset": "building.urban.frontage.merchant",
       "transform": "assets/scenes/presov.js#fronts by ID"
     },
     {
       "id": "po-77",
-      "asset": "plain",
-      "version": "base",
+      "asset": "building.urban.frontage.plain",
       "transform": "assets/scenes/presov.js#fronts by ID"
     },
     {
       "id": "po-75",
-      "asset": "tenement",
-      "version": "base",
+      "asset": "building.urban.frontage.tenement",
       "transform": "assets/scenes/presov.js#fronts by ID"
     },
     {
       "id": "po-73",
-      "asset": "merchant",
-      "version": "base",
+      "asset": "building.urban.frontage.merchant",
       "transform": "assets/scenes/presov.js#fronts by ID"
     },
     {
       "id": "po-71",
-      "asset": "merchant",
-      "version": "base",
+      "asset": "building.urban.frontage.merchant",
       "transform": "assets/scenes/presov.js#fronts by ID"
     },
     {
       "id": "po-69",
-      "asset": "plain",
-      "version": "base",
+      "asset": "building.urban.frontage.plain",
       "transform": "assets/scenes/presov.js#fronts by ID"
     },
     {
       "id": "po-139",
-      "asset": "plain",
-      "version": "base",
+      "asset": "building.urban.frontage.plain",
       "transform": "assets/scenes/presov.js#fronts by ID"
     },
     {
       "id": "po-mikulas",
       "asset": "landmark.sk.presov.mikulas",
-      "version": "2026",
       "transform": "Identity in the Hlavná frame"
     },
     {
       "id": "po-palac",
       "asset": "landmark.sk.presov.palac",
-      "version": "2026",
       "transform": "Identity in the Hlavná frame"
     },
     {
       "id": "po-trojica",
       "asset": "landmark.sk.presov.trojica",
-      "version": "2026",
       "transform": "Identity in the Hlavná frame"
     }
   ],

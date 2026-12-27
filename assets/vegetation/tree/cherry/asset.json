@@ -1,0 +1,14 @@
+{
+  "id": "vegetation.tree.cherry",
+  "aliases": [
+    "tree-cherry@base"
+  ],
+  "kind": "vegetation",
+  "entry": {
+    "path": "../../growth.js",
+    "export": "buildTree",
+    "key": "cherry"
+  },
+  "parameters": "tree",
+  "lab": "#cherry-medium/tree"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "material.architecture.bank",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../materials/architecture.js",
+    "export": "finishMaps",
+    "key": "bank"
+  },
+  "parameters": "profile",
+  "aliases": [
+    "architectural-finishes/bank"
+  ]
+}

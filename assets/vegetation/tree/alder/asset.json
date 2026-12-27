@@ -1,0 +1,14 @@
+{
+  "id": "vegetation.tree.alder",
+  "aliases": [
+    "tree-alder@base"
+  ],
+  "kind": "vegetation",
+  "entry": {
+    "path": "../../growth.js",
+    "export": "buildTree",
+    "key": "alder"
+  },
+  "parameters": "tree",
+  "lab": "#alder-medium/tree"
+}

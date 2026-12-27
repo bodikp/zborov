@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.cast.kerb",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "kerb"
+  },
+  "parameters": "tile",
+  "lab": "#materials/kerb/sample",
+  "aliases": [
+    "surface-tiles/kerb"
+  ]
+}

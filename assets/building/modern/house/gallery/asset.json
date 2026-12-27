@@ -1,0 +1,14 @@
+{
+  "id": "building.modern.house.gallery",
+  "aliases": [
+    "gallery@2026"
+  ],
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/house.js",
+    "export": "buildHouse",
+    "key": "gallery"
+  },
+  "parameters": "regional",
+  "lab": "houses.html#gallery"
+}

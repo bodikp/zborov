@@ -1,0 +1,22 @@
+{
+  "id": "landmark.sk.zborov.makovica.1955",
+  "aliases": [
+    "sk.zborov.makovica@1955"
+  ],
+  "kind": "landmark",
+  "entry": {
+    "path": "../../../../../../../packages/world/ruin.js",
+    "export": "makeCastle"
+  },
+  "parameters": "castle",
+  "frame": {
+    "units": "m",
+    "origin": "Makovica castle local frame",
+    "axes": "X, Y up, Z",
+    "datum": "packages/world/geography.js#level",
+    "transform": "packages/world/atlas.js#grid"
+  },
+  "assembly": "packages/world/render.js",
+  "state": "1955",
+  "lab": "production.html#river-walk-1955"
+}

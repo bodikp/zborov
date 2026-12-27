@@ -1,0 +1,11 @@
+{
+  "id": "vegetation.ground.bank",
+  "kind": "vegetation",
+  "entry": {
+    "path": "../../../ground/index.js",
+    "export": "buildPatch",
+    "key": "bank"
+  },
+  "parameters": "patch",
+  "lab": "#ground/bank/patch"
+}

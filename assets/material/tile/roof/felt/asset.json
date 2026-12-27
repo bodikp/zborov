@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.roof.felt",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "felt"
+  },
+  "parameters": "tile",
+  "lab": "#materials/felt/sample",
+  "aliases": [
+    "surface-tiles/felt"
+  ]
+}

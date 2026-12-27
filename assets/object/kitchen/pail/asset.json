@@ -1,0 +1,14 @@
+{
+  "id": "object.kitchen.pail",
+  "kind": "objects",
+  "entry": {
+    "path": "../../../household/catalog.js",
+    "export": "createAsset",
+    "key": "12"
+  },
+  "parameters": "household",
+  "lab": "#objects/12/model",
+  "aliases": [
+    "household/12"
+  ]
+}

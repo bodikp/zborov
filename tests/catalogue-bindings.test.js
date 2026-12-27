@@ -14,7 +14,7 @@ import {Scene} from 'three';
 test('regional controls reach the same resolver as the village and Lab',()=>{
   const finish=key=>'material.roof.'+key;
   const builds=families.map(f=>({id:'building.sample.'+f.id,entry:{export:'buildHouse',key:f.id},...regionalControls(f.id,finish)}));
-  const api=createRegistry([...builds,...coverings.map(key=>({id:finish(key),entry:{key},...profileControls(key)}))]);
+  const api=createRegistry([...builds,...[...coverings,'render','roughcast','skim'].map(key=>({id:finish(key),entry:{key},...profileControls(key)}))]);
   for (const model of families) for(const key of coverings){
     const instance={asset:'building.sample.'+model.id,parameters:{roof:finish(key)}};
     const [spec,options]=houseInput(api,instance,{id:'sample',year:model.year,source:'test'});

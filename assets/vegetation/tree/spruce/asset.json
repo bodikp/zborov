@@ -1,0 +1,14 @@
+{
+  "id": "vegetation.tree.spruce",
+  "aliases": [
+    "tree-spruce@base"
+  ],
+  "kind": "vegetation",
+  "entry": {
+    "path": "../../growth.js",
+    "export": "buildTree",
+    "key": "spruce"
+  },
+  "parameters": "tree",
+  "lab": "#spruce-medium/tree"
+}

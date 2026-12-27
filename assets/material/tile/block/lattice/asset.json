@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.block.lattice",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "lattice"
+  },
+  "parameters": "tile",
+  "lab": "#materials/lattice/sample",
+  "aliases": [
+    "surface-tiles/lattice"
+  ]
+}

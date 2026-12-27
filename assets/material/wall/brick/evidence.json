@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {
+      "id": "ML-FIREDBRICK",
+      "use": "support"
+    },
+    {
+      "id": "BJ-FM-24085",
+      "use": "support"
+    }
+  ]
+}

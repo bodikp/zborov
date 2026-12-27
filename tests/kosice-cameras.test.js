@@ -257,7 +257,7 @@ function checkReview(round,ids){
 }
 
 test('both judgments survive for every camera and renderer of the two original reviews',()=>{
-  const report=readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/reviews/review-2026.md',import.meta.url),'utf8');
+  const report=readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/review-2026.md',import.meta.url),'utf8');
   const ids=[...Object.keys(shots),...firstStudies];
   const phases=report.split(/^## Phase \d+ · /m).slice(1);
   assert.equal(phases.length,2);
@@ -265,7 +265,7 @@ test('both judgments survive for every camera and renderer of the two original r
 });
 
 test('five prior cathedral rounds compare both renderers and end with all 23 original studies',()=>{
-  const report=readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/reviews/rounds-2026.md',import.meta.url),'utf8');
+  const report=readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/rounds-2026.md',import.meta.url),'utf8');
   const rounds=report.split(/^## Round \d+ · /m).slice(1);
   const views=[...firstStudies,...Object.keys(addedAngles)];
   const focus=[
@@ -288,6 +288,6 @@ test('all 676 audit decisions map to sources, independent frames stay out of the
   const check=new Set(audit.filter(r=>r[2]==='independent check').map(r=>r[0]));
   assert.equal(check.size,10);
   for(const {id} of views)assert(!check.has(id),id);
-  const assigned=JSON.parse(readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json',import.meta.url)));
+  const assigned=JSON.parse(readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json',import.meta.url)));
   assert.deepEqual(new Set(assigned.sources.filter(s=>s.use==='compare').map(s=>s.camera)),new Set(views.map(v=>v.id)));
 });

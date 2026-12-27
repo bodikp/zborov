@@ -1,0 +1,14 @@
+{
+  "id": "building.modern.house.gable-balcony",
+  "aliases": [
+    "ironwork@2026"
+  ],
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/house.js",
+    "export": "buildHouse",
+    "key": "ironwork"
+  },
+  "parameters": "regional",
+  "lab": "houses.html#ironwork"
+}

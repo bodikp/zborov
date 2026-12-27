@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.masonry.handbrick",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "handbrick"
+  },
+  "parameters": "tile",
+  "lab": "#materials/handbrick/sample",
+  "aliases": [
+    "surface-tiles/handbrick"
+  ]
+}

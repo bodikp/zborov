@@ -16,80 +16,67 @@
   "instances": [
     {
       "id": "trees-alder",
-      "asset": "tree-alder",
-      "version": "base",
+      "asset": "vegetation.tree.alder",
       "transform": "assets/scenes/landscapes.js#scenes.grove"
     },
     {
       "id": "trees-apple",
-      "asset": "tree-apple",
-      "version": "base",
+      "asset": "vegetation.tree.apple",
       "transform": "assets/scenes/landscapes.js#scenes.grove"
     },
     {
       "id": "trees-beech",
-      "asset": "tree-beech",
-      "version": "base",
+      "asset": "vegetation.tree.beech",
       "transform": "assets/scenes/landscapes.js#scenes.grove"
     },
     {
       "id": "trees-birch",
-      "asset": "tree-birch",
-      "version": "base",
+      "asset": "vegetation.tree.birch",
       "transform": "assets/scenes/landscapes.js#scenes.grove"
     },
     {
       "id": "trees-cherry",
-      "asset": "tree-cherry",
-      "version": "base",
+      "asset": "vegetation.tree.cherry",
       "transform": "assets/scenes/landscapes.js#scenes.grove"
     },
     {
       "id": "trees-fir",
-      "asset": "tree-fir",
-      "version": "base",
+      "asset": "vegetation.tree.fir",
       "transform": "assets/scenes/landscapes.js#scenes.grove"
     },
     {
       "id": "trees-hornbeam",
-      "asset": "tree-hornbeam",
-      "version": "base",
+      "asset": "vegetation.tree.hornbeam",
       "transform": "assets/scenes/landscapes.js#scenes.grove"
     },
     {
       "id": "trees-lime",
-      "asset": "tree-lime",
-      "version": "base",
+      "asset": "vegetation.tree.lime",
       "transform": "assets/scenes/landscapes.js#scenes.grove"
     },
     {
       "id": "trees-oak",
-      "asset": "tree-oak",
-      "version": "base",
+      "asset": "vegetation.tree.oak",
       "transform": "assets/scenes/landscapes.js#scenes.grove"
     },
     {
       "id": "trees-pear",
-      "asset": "tree-pear",
-      "version": "base",
+      "asset": "vegetation.tree.pear",
       "transform": "assets/scenes/landscapes.js#scenes.grove"
     },
     {
       "id": "trees-spruce",
-      "asset": "tree-spruce",
-      "version": "base",
+      "asset": "vegetation.tree.spruce",
       "transform": "assets/scenes/landscapes.js#scenes.grove"
     },
     {
       "id": "trees-willow",
-      "asset": "tree-willow",
-      "version": "base",
+      "asset": "vegetation.tree.willow",
       "transform": "assets/scenes/landscapes.js#scenes.grove"
     },
     {
       "id": "ground-cover",
-      "asset": "ground-cover",
-      "version": "base",
+      "asset": "vegetation.ground.rough",
       "transform": "assets/scenes/landscapes.js#scenes.grove"
     }
   ],

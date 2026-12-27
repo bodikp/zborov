@@ -14,8 +14,7 @@
   "instances": [
     {
       "id": "gates",
-      "asset": "gateway",
-      "version": "base",
+      "asset": "infrastructure.gate.gateway",
       "transform": "apps/asset-lab/g7-scene.js by record ID with fit.gate"
     }
   ],

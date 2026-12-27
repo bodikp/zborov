@@ -6,29 +6,29 @@ The [landmark skill](../../.agents/skills/reconstruct-landmark/SKILL.md) covers 
 
 | Landmark | Inventory | Present study | Historical comparison |
 | --- | --- | --- | --- |
-| St Elisabeth Cathedral · Dóm svätej Alžbety | [Structure and interior](localities/kosice/landmarks/ke-elisabeth/evidence.md) | [2026](localities/kosice/landmarks/ke-elisabeth/versions/2026/brief.md) | [Around 1910](localities/kosice/landmarks/ke-elisabeth/versions/1910/brief.md) |
+| St Elisabeth Cathedral · Dóm svätej Alžbety | [Structure and interior](localities/kosice/landmarks/ke-elisabeth/evidence.md) | [2026](localities/kosice/landmarks/ke-elisabeth/2026/brief.md) | [Around 1910](localities/kosice/landmarks/ke-elisabeth/1910/brief.md) |
 
-The [first Lab scene](../../scenes/locations/kosice/cathedral-square/2026/README.md) includes a provisional 2026 cathedral shell and nave. The [Košice survey](localities/kosice/cathedral-survey.md) now supports the roof section. [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice) has 13 fitted and ten estimated cameras. See [five further rounds of review](localities/kosice/landmarks/ke-elisabeth/versions/2026/reviews/rounds-2026.md). There is no visitor model. The earlier period remains a research study.
+The [first Lab scene](../../scenes/locations/kosice/cathedral-square/2026/README.md) includes a provisional 2026 cathedral shell and nave. The [Košice survey](localities/kosice/cathedral-survey.md) now supports the roof section. [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice) has 13 fitted and ten estimated cameras. See [five further rounds of review](localities/kosice/landmarks/ke-elisabeth/2026/reviews/rounds-2026.md). There is no visitor model. The earlier period remains a research study.
 
 ## Zborov
 
 | Landmark | Inventory | Village models | Isolated study |
 | --- | --- | --- | --- |
-| St Sophia · Kostol sv. Žofie | [Church and adjoining estate](localities/zborov/landmarks/sophia/evidence.md) | [1955](localities/zborov/landmarks/sophia/versions/1955/brief.md) · [2026](localities/zborov/landmarks/sophia/versions/2026/brief.md) | [1910](localities/zborov/landmarks/sophia/versions/1910/brief.md) |
-| Šerédy manor · Kaštieľ Šerédiovcov | [Manor and exhibition](localities/zborov/landmarks/manor/evidence.md) | [1955](localities/zborov/landmarks/manor/versions/1955/brief.md) · [2026](localities/zborov/landmarks/manor/versions/2026/brief.md) | — |
-| St Margaret · Kostol sv. Margity Antiochijskej | [Parish church](localities/zborov/landmarks/margaret/evidence.md) | [1955](localities/zborov/landmarks/margaret/versions/1955/brief.md) · [2000+](localities/zborov/landmarks/margaret/versions/2026/brief.md) | — |
-| St Anne · Kaplnka sv. Anny | [Chapel](localities/zborov/landmarks/chapel/evidence.md) | [1955](localities/zborov/landmarks/chapel/versions/1955/brief.md) · [2000+](localities/zborov/landmarks/chapel/versions/2026/brief.md) | — |
-| Rákóczi manor · Rákociho kaštieľ | [Sources](localities/zborov/landmarks/rakoczi/evidence.md) | — | [1910](localities/zborov/landmarks/rakoczi/versions/1910/brief.md) |
-| Timber belfry · Drevená zvonica | [Sources](localities/zborov/landmarks/belfry/evidence.md) | [2026](localities/zborov/landmarks/belfry/versions/2026/brief.md) | — |
-| St John of Nepomuk · Sv. Ján Nepomucký | [Sources](localities/zborov/landmarks/nepomuk/evidence.md) | [2026](localities/zborov/landmarks/nepomuk/versions/2026/brief.md) | — |
+| St Sophia · Kostol sv. Žofie | [Church and adjoining estate](localities/zborov/landmarks/sophia/evidence.md) | [1955](localities/zborov/landmarks/sophia/1955/brief.md) · [2026](localities/zborov/landmarks/sophia/2026/brief.md) | [1910](localities/zborov/landmarks/sophia/1910/brief.md) |
+| Šerédy manor · Kaštieľ Šerédiovcov | [Manor and exhibition](localities/zborov/landmarks/manor/evidence.md) | [1955](localities/zborov/landmarks/manor/1955/brief.md) · [2026](localities/zborov/landmarks/manor/2026/brief.md) | — |
+| St Margaret · Kostol sv. Margity Antiochijskej | [Parish church](localities/zborov/landmarks/margaret/evidence.md) | [1955](localities/zborov/landmarks/margaret/1955/brief.md) · [2000+](localities/zborov/landmarks/margaret/2026/brief.md) | — |
+| St Anne · Kaplnka sv. Anny | [Chapel](localities/zborov/landmarks/chapel/evidence.md) | [1955](localities/zborov/landmarks/chapel/1955/brief.md) · [2000+](localities/zborov/landmarks/chapel/2026/brief.md) | — |
+| Rákóczi manor · Rákociho kaštieľ | [Sources](localities/zborov/landmarks/rakoczi/evidence.md) | — | [1910](localities/zborov/landmarks/rakoczi/1910/brief.md) |
+| Timber belfry · Drevená zvonica | [Sources](localities/zborov/landmarks/belfry/evidence.md) | [2026](localities/zborov/landmarks/belfry/2026/brief.md) | — |
+| St John of Nepomuk · Sv. Ján Nepomucký | [Sources](localities/zborov/landmarks/nepomuk/evidence.md) | [2026](localities/zborov/landmarks/nepomuk/2026/brief.md) | — |
 
-The [Kamenec footbridge](localities/zborov/landmarks/footbridge/README.md) has separate crossing records for [1955](localities/zborov/landmarks/footbridge/versions/1955/brief.md) and [2026](localities/zborov/landmarks/footbridge/versions/2026/brief.md). Its alignment comes from the two walking routes. Deck details remain provisional.
+The [Kamenec footbridge](localities/zborov/landmarks/footbridge/README.md) has separate crossing records for [1955](localities/zborov/landmarks/footbridge/1955/brief.md) and [2026](localities/zborov/landmarks/footbridge/2026/brief.md). Its alignment comes from the two walking routes. Deck details remain provisional.
 
 [Makovica · Zborovský hrad](localities/zborov/landmarks/makovica/README.md) has three separate states for 1680, 1955 and 2026.
 
 ## Period coverage
 
-These placements and studies refer to Zborov. The columns identify model slots. St Margaret and St Anne use the modern slot for a **2000+** reconstruction. Their [baseline review](localities/zborov/landmarks/margaret/versions/2026/reviews/parish-judgment.md), [rounds 1–5](localities/zborov/landmarks/margaret/versions/2026/reviews/parish-iterations.md) and [rounds 6–15](localities/zborov/landmarks/margaret/versions/2026/reviews/parish-rounds-6-15.md) identify the observations used for each part and the independent verdicts.
+These placements and studies refer to Zborov. The columns identify model slots. St Margaret and St Anne use the modern slot for a **2000+** reconstruction. Their [baseline review](localities/zborov/landmarks/margaret/2026/reviews/parish-judgment.md), [rounds 1–5](localities/zborov/landmarks/margaret/2026/reviews/parish-iterations.md) and [rounds 6–15](localities/zborov/landmarks/margaret/2026/reviews/parish-rounds-6-15.md) identify the observations used for each part and the independent verdicts.
 
 The mid-century village is **1955**. A missing model can mean that the structure was absent, that research remains open, or that a separate exterior still needs building. Keep these cases distinct.
 
@@ -48,4 +48,4 @@ The [period rationale](../../research/methods/periods.md) and [clearance account
 
 ## Reading the records
 
-The first reviews reconstructed earlier choices from code, camera fits and comparisons. New sources are candidates for verification. Their inclusion does not establish what an earlier modeller saw. The [1910 estate model](localities/zborov/landmarks/rakoczi/versions/1910/brief.md) is an isolated reconstruction. [Košice around 1910](localities/kosice/landmarks/ke-elisabeth/versions/1910/brief.md) remains a research question.
+The first reviews reconstructed earlier choices from code, camera fits and comparisons. New sources are candidates for verification. Their inclusion does not establish what an earlier modeller saw. The [1910 estate model](localities/zborov/landmarks/rakoczi/1910/brief.md) is an isolated reconstruction. [Košice around 1910](localities/kosice/landmarks/ke-elisabeth/1910/brief.md) remains a research question.

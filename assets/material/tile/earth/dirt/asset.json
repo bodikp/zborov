@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.earth.dirt",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "dirt"
+  },
+  "parameters": "tile",
+  "lab": "#materials/dirt/sample",
+  "aliases": [
+    "surface-tiles/dirt"
+  ]
+}

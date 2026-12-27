@@ -29,7 +29,7 @@ test('frontmatter distinguishes missing scores, malformed YAML and duplicates', 
   ]) assert.throws(() => parseReview(example.replace(from, to)), Error, to);
 });
 
-test('camera IDs belong to this version and source, with separate outputs per fit', t => {
+test('camera IDs belong to this asset and source, with separate outputs per fit', t => {
   const dir = mkdtempSync(join(tmpdir(), 'asset-review-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const put = (name, value) => writeFileSync(join(dir,name), JSON.stringify(value));
@@ -38,19 +38,19 @@ test('camera IDs belong to this version and source, with separate outputs per fi
     writeFileSync(file,text);
     return checkReview(file);
   };
-  put('asset.json', {version:'base'});
+  put('asset.json', {id:'landmark.example'});
   put('evidence.json', {sources:[{id:'article',use:'support'}]});
   const empty = example.replace(/comparisons:[\s\S]*?\n---/, 'comparisons: []\n---');
   check(empty);
   assert.throws(() => check(example), /no compare assignment/);
   put('evidence.json', {sources:[{id:'photo',use:'compare',camera:'front'}]});
-  const front = {status:'fitted',version:'base',source:'photo'};
+  const front = {status:'fitted',asset:'landmark.example',source:'photo'};
   put('cameras.json',{front});
   check(example);
   assert.throws(() => check(empty), /missing comparison/);
-  for (const wrong of [{status:'estimated'},{version:'other'},{source:'elsewhere'}]) {
+  for (const wrong of [{status:'estimated'},{asset:'landmark.other'},{source:'elsewhere'}]) {
     put('cameras.json',{front:{...front,...wrong}});
-    assert.throws(() => check(example), /camera|another version/);
+    assert.throws(() => check(example), /camera|another asset/);
   }
   put('register.json', {front});
   put('cameras.json', {ids:['front'], register:'register.json'});

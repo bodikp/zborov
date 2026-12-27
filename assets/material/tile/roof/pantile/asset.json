@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.roof.pantile",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "pantile"
+  },
+  "parameters": "tile",
+  "lab": "#materials/pantile/sample",
+  "aliases": [
+    "surface-tiles/pantile"
+  ]
+}

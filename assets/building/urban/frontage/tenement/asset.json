@@ -1,0 +1,14 @@
+{
+  "id": "building.urban.frontage.tenement",
+  "aliases": [
+    "tenement@base"
+  ],
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/townhouse.js",
+    "export": "buildFront",
+    "key": "tenement"
+  },
+  "parameters": "frontage",
+  "lab": "square.html#east/ke-34"
+}

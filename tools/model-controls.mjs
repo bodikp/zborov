@@ -37,7 +37,7 @@ export function regionalControls(key, finishId) {
   };
   if(!p.service) parameters.chimney=flag(true);
   if(p.study) Object.assign(parameters,{
-    pitch:number(p.pitch,.4,1.1),wall:choice(['render','roughcast','skim'],p.wall)
+    pitch:number(p.pitch,.4,1.1),wall:{type:'asset',choices:['render','roughcast','skim'].map(finishId),default:finishId(p.wall)}
   });
   if(p.study==='end') Object.assign(parameters,{
     clip:number(p.clip??0,0,.45),loft:choice(['blank','bare','window','vents','rail','twin'],p.loft),
@@ -56,10 +56,64 @@ export function regionalControls(key, finishId) {
 }
 
 export function profileControls(key) {
-  const profile=architecture[key];
-  return {parameters:{wear:number(profile.wear,0,1),wet:number(0,0,1),seed:seed(117)}};
+  const p=architecture[key];
+  return {parameters:{
+    wear:number(p.wear,0,1),wet:number(0,0,1),seed:seed(117),
+    contrast:number(p.contrast,0,3),bump:number(p.bump,0,3),
+    metalness:number(p.metalness??(key==='standing'?.36:0),0,1),
+    roughnessFloor:number(p.roughnessFloor??0,0,1),
+    roughness:number(p.roughness??({clay:.52,standing:.85,joinery:.76,flags:.74}[key]??1),0,1),
+    gain:number(p.gain??1.19,0,3),ao:number(p.ao??(key==='flags'?.07:.54),0,1)
+  }};
 }
 
 export function castleControls(year) {
   return {parameters:String(year)==='1680'?{bare:flag(false),people:flag(true),cut:flag(false)}:{}};
+}
+
+import {types} from '../assets/architecture/townhouse.js';
+import {gardenForms} from '../assets/vegetation/garden.js';
+import {finishes} from '../assets/materials/catalog.js';
+
+function frontageControls(key) {
+  const model=types[key];
+  return {parameters:{
+    depth:number(14,1.01,60,'m'),levels:{type:'integer',min:2,default:model.levels},
+    bays:{type:'integer',min:1,default:model.bays},pitch:number(model.pitch,0,85,'°'),
+    storey:number(model.storey,1,12,'m'),ground:number(model.ground,1,12,'m'),
+    shop:flag(!!model.shop),balcony:flag(!!model.balcony)
+  }};
+}
+
+function shrubControls(key) {
+  const f=gardenForms.find(form=>form.id===key);
+  return {parameters:{width:number(f.width,.2,60,'m'),height:number(f.height,.2,7,'m'),
+    depth:number(f.depth,.2,5,'m'),...(key==='bank'?{flowers:flag(true)}:{})}};
+}
+
+export function expandControls(states) {
+  const ids = new Map();
+  for (const {record:a} of states.values()) if(a.entry.key)
+    ids.set(a.entry.export+'/'+a.entry.key,a.id);
+  const lookup=(builder,key)=>{
+    const id=ids.get(builder+'/'+key);
+    if(!id) throw Error('No registered '+builder+' selection for '+key);
+    return id;
+  };
+  const builders={
+    tree:treeControls,household:householdControls,profile:profileControls,
+    regional:key=>regionalControls(key,k=>lookup('finishMaps',k)),
+    frontage:frontageControls,shrub:shrubControls,
+    castle:(_,m)=>castleControls(m.state),
+    tile:key=>({parameters:{n:choice([128,256,512,1024,2048],1024),seed:seed(17),
+      wear:number(.65,0,1),wet:number(0,0,1),width:number(.5,0,1),
+      partner:{type:'asset',choices:finishes.filter(f=>f.id!==key).map(f=>lookup('makeTile',f.id))}}}),
+    patch:()=>({parameters:{seed:seed(17),density:number(1,0,2),moisture:number(.5,0,1),cut:number(1,0,2)}})
+  };
+  for (const {record:a} of states.values()) {
+    if(typeof a.parameters!=='string') continue;
+    if(!Object.hasOwn(builders,a.parameters)) throw Error('Unknown control register on '+a.id);
+    Object.assign(a,builders[a.parameters](a.entry.key,a));
+  }
+  return states;
 }

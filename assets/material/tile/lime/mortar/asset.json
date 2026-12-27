@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.lime.mortar",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "mortar"
+  },
+  "parameters": "tile",
+  "lab": "#materials/mortar/sample",
+  "aliases": [
+    "surface-tiles/mortar"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.farm.yard",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "yard"
+  },
+  "parameters": "tile",
+  "lab": "#materials/yard/sample",
+  "aliases": [
+    "surface-tiles/yard"
+  ]
+}

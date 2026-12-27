@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.lime.spall",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "spall"
+  },
+  "parameters": "tile",
+  "lab": "#materials/spall/sample",
+  "aliases": [
+    "surface-tiles/spall"
+  ]
+}

@@ -3,6 +3,7 @@
 import {existsSync, readFileSync, readdirSync} from 'node:fs';
 import {join, dirname, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {expandControls} from './model-controls.mjs';
 const repo=fileURLToPath(new URL('..',import.meta.url));
 const json=file=>JSON.parse(readFileSync(file,'utf8'));
 function* files(folder,name) {
@@ -17,11 +18,11 @@ export function records(kind,base=repo) {
   const roots={asset:['assets','places'],scene:['scenes'],world:['worlds']}[kind];
   const result=new Map();
   for(const root of roots)for(const path of files(join(base,root),kind+'.json')){
-    const record=json(path), key=record.id+'@'+(record.version??record.era);
+    const record=json(path), key=kind==='asset'?record.id:record.id+'@'+(record.version??record.era);
     if(result.has(key))throw Error('Duplicate '+key);
     result.set(key,{record,folder:dirname(path)});
   }
-  return result;
+  return kind==='asset'?expandControls(result):result;
 }
 
 export function resolveWorld(key,base=repo) {
@@ -29,13 +30,14 @@ export function resolveWorld(key,base=repo) {
   if(!world)throw Error('Unknown world '+key);
   const scenes=records('scene',base),assets=records('asset',base);
   const requireState=(index,id,version)=>{
-    const state=index.get(id+'@'+version);
-    if(!state)throw Error(key+' missing '+id+'@'+version);
+    const ref=version==null?id:id+'@'+version;
+    const state=index.get(ref);
+    if(!state)throw Error(key+' missing '+ref);
     return state.record;
   };
   return {...world, scenes:world.scenes.map(({id,version,transform})=>{
     const scene=requireState(scenes,id,version);
-    return {...scene,transform,instances:scene.instances.map(i=>({...i,model:requireState(assets,i.asset,i.version)}))};
+    return {...scene,transform,instances:scene.instances.map(i=>({...i,model:requireState(assets,i.asset)}))};
   })};
 }
 

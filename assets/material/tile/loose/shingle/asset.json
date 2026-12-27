@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.loose.shingle",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "shingle"
+  },
+  "parameters": "tile",
+  "lab": "#materials/shingle/sample",
+  "aliases": [
+    "surface-tiles/shingle"
+  ]
+}

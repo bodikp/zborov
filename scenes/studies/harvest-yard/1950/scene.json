@@ -13,14 +13,22 @@
   "instances": [
     {
       "id": "raking",
-      "asset": "raking",
-      "version": "1950",
+      "asset": "activity.farm.raking",
       "transform": "assets/life/settings.js#setting"
     },
     {
       "id": "pecking",
-      "asset": "pecking",
-      "version": "1950",
+      "asset": "activity.hen.pecking",
+      "transform": "assets/life/settings.js#setting"
+    },
+    {
+      "id": "farmhouse",
+      "asset": "building.traditional.farmhouse.fricka-timber-furnished",
+      "transform": "assets/life/settings.js#setting"
+    },
+    {
+      "id": "walker",
+      "asset": "person.rural.neighbour",
       "transform": "assets/life/settings.js#setting"
     }
   ],

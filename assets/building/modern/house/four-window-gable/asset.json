@@ -1,0 +1,14 @@
+{
+  "id": "building.modern.house.four-window-gable",
+  "aliases": [
+    "tall-end@2026"
+  ],
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/house.js",
+    "export": "buildHouse",
+    "key": "tall-end"
+  },
+  "parameters": "regional",
+  "lab": "houses.html#tall-end"
+}

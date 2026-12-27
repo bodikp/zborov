@@ -1,0 +1,16 @@
+{
+  "id": "landmark.sk.zborov.rakoczi.1910",
+  "aliases": [
+    "sk.zborov.rakoczi@1910"
+  ],
+  "kind": "landmark",
+  "entry": {
+    "path": "../../../../../../../assets/scenes/heritage.js",
+    "export": "buildStudy",
+    "key": "rakoczi"
+  },
+  "parameters": {},
+  "state": "1910",
+  "lab": "heritage.html#rakoczi",
+  "assembly": "rakoczi"
+}

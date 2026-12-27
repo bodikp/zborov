@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.farm.twin",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "twin"
+  },
+  "parameters": "tile",
+  "lab": "#materials/twin/sample",
+  "aliases": [
+    "surface-tiles/twin"
+  ]
+}

@@ -34,10 +34,10 @@ test('each specimen belongs to one species with its own references and review', 
   const assets = records('asset');
   const ids = [];
   for (const key of Object.keys(species)) {
-    const {record,folder} = assets.get('tree-'+key+'@base');
-    assert.deepEqual(record.parameters.kind.choices,[key]);
-    assert.deepEqual(record.variants,trees.filter(t=>t.kind===key).map(t=>t.id));
-    ids.push(...record.variants);
+    const {record,folder} = assets.get('vegetation.tree.'+key);
+    assert.deepEqual(record.entry.key,key);
+    assert.deepEqual(Object.keys(record.presets),trees.filter(t=>t.kind===key).map(t=>t.id));
+    ids.push(...Object.keys(record.presets));
     const {sources} = JSON.parse(readFileSync(join(folder,'evidence.json')));
     for (const part of ['tree','leaf','bark']) assert(sources.some(s=>s.id==='TREE-'+key+'-'+part));
   }
@@ -58,8 +58,8 @@ test('landscape and street studies declare exactly the species in their planting
   for (const def of [...scenes,...streetStudies]) {
     const key = (def.street?'street-':'')+def.id;
     const study = studies.find(s=>s.folder.endsWith(join('studies',key,'base')));
-    const declared = study.record.instances.filter(i=>i.asset.startsWith('tree-')).map(i=>i.asset);
-    const actual = new Set(landscape(def).entries.map(t=>'tree-'+t.kind));
+    const declared = study.record.instances.filter(i=>i.asset.startsWith('vegetation.tree.')).map(i=>i.asset);
+    const actual = new Set(landscape(def).entries.map(t=>'vegetation.tree.'+t.kind));
     assert.deepEqual(declared.sort(),[...actual].sort(),key);
   }
 });

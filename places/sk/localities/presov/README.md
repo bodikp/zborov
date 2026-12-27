@@ -4,7 +4,7 @@ Slovakia · Prešov district SK0417 · city SK0417524140 (PO-SODB-2021). Use `pr
 
 ## Hlavná · 2026 study
 
-[Street scene](../../../../scenes/locations/presov/hlavna/2026/scene.json) · [Lab](https://zborov-lab.bodikp.chatgpt.site/presov.html#overview) · [St Nicholas](landmarks/mikulas/versions/2026/brief.md) · [Rákociho palác](landmarks/palac/versions/2026/brief.md) · [Svätá Trojica](landmarks/trojica/versions/2026/brief.md)
+[Street scene](../../../../scenes/locations/presov/hlavna/2026/scene.json) · [Lab](https://zborov-lab.bodikp.chatgpt.site/presov.html#overview) · [St Nicholas](landmarks/mikulas/2026/brief.md) · [Rákociho palác](landmarks/palac/2026/brief.md) · [Svätá Trojica](landmarks/trojica/2026/brief.md)
 
 Public exteriors in a 200 × 120 m strip. On the local east/south plane rotate the cross-street and down-street axes 24° anticlockwise. Their bounds are −56 to 64 m across and −80 to 120 m along. Outer context may continue past the study edges. The design stations are A in Južný park, B across from the palace and C on the eastern pavement by the passage. The Lab shows estimated views, with separate evidence decisions at each landmark. The visitor world and interiors are excluded.
 

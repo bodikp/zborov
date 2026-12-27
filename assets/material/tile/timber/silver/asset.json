@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.timber.silver",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "silver"
+  },
+  "parameters": "tile",
+  "lab": "#materials/silver/sample",
+  "aliases": [
+    "surface-tiles/silver"
+  ]
+}

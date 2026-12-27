@@ -1,0 +1,14 @@
+{
+  "id": "object.textile.tablecloth",
+  "kind": "objects",
+  "entry": {
+    "path": "../../../household/catalog.js",
+    "export": "createAsset",
+    "key": "04"
+  },
+  "parameters": "household",
+  "lab": "#objects/04/model",
+  "aliases": [
+    "household/04"
+  ]
+}

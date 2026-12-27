@@ -1,0 +1,14 @@
+{
+  "id": "building.traditional.farmhouse.podhradie-brick-furnished",
+  "aliases": [
+    "H3@base"
+  ],
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../household/catalog.js",
+    "export": "createAsset",
+    "key": "H3"
+  },
+  "parameters": "household",
+  "lab": "#houses/H3/exterior"
+}

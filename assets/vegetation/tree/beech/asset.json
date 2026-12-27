@@ -1,0 +1,14 @@
+{
+  "id": "vegetation.tree.beech",
+  "aliases": [
+    "tree-beech@base"
+  ],
+  "kind": "vegetation",
+  "entry": {
+    "path": "../../growth.js",
+    "export": "buildTree",
+    "key": "beech"
+  },
+  "parameters": "tree",
+  "lab": "#beech-medium/tree"
+}

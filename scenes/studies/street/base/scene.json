@@ -16,44 +16,37 @@
   "instances": [
     {
       "id": "trees-apple",
-      "asset": "tree-apple",
-      "version": "base",
+      "asset": "vegetation.tree.apple",
       "transform": "assets/scenes/landscapes.js#scenes.street"
     },
     {
       "id": "trees-birch",
-      "asset": "tree-birch",
-      "version": "base",
+      "asset": "vegetation.tree.birch",
       "transform": "assets/scenes/landscapes.js#scenes.street"
     },
     {
       "id": "trees-cherry",
-      "asset": "tree-cherry",
-      "version": "base",
+      "asset": "vegetation.tree.cherry",
       "transform": "assets/scenes/landscapes.js#scenes.street"
     },
     {
       "id": "trees-hornbeam",
-      "asset": "tree-hornbeam",
-      "version": "base",
+      "asset": "vegetation.tree.hornbeam",
       "transform": "assets/scenes/landscapes.js#scenes.street"
     },
     {
       "id": "trees-lime",
-      "asset": "tree-lime",
-      "version": "base",
+      "asset": "vegetation.tree.lime",
       "transform": "assets/scenes/landscapes.js#scenes.street"
     },
     {
       "id": "trees-pear",
-      "asset": "tree-pear",
-      "version": "base",
+      "asset": "vegetation.tree.pear",
       "transform": "assets/scenes/landscapes.js#scenes.street"
     },
     {
       "id": "ground-cover",
-      "asset": "ground-cover",
-      "version": "base",
+      "asset": "vegetation.ground.verge",
       "transform": "assets/scenes/landscapes.js#scenes.street"
     }
   ],

@@ -52,13 +52,13 @@ test('the town supplies street lines and overrides without changing the reusable
 });
 
 test('the composed square resolves public keys, canonical IDs and previous exports',()=>{
-  const cathedral=JSON.parse(readFileSync('places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/asset.json'));
+  const cathedral=JSON.parse(readFileSync('places/sk/localities/kosice/landmarks/ke-elisabeth/2026/asset.json'));
   const registry=createRegistry([cathedral,...civicModels]);
   const scene=JSON.parse(readFileSync('scenes/locations/kosice/cathedral-square/2026/scene.json'));
   assert.equal(registry.get('ke-elisabeth').id,elisabeth.assetId);
   assert.equal(registry.get('sk.kosice.ke-elisabeth@2026').id,elisabeth.assetId);
   assert.equal(registry.get('sk.kosice.ke-elisabeth').id,elisabeth.assetId);
-  assert(scene.instances.some(i=>i.asset===elisabeth.assetId&&i.version===cathedral.version));
+  assert(scene.instances.some(i=>i.asset===elisabeth.assetId&&!('version' in i)));
   assert.equal(registry.list('material.paving').length,3);
   for(const [key,finish] of Object.entries(civicFinishes)){
     assert.equal(registry.get(key).id,finish.id);

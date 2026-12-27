@@ -1,0 +1,15 @@
+{
+  "id": "landmark.sk.zborov.chapel.1955",
+  "aliases": [
+    "sk.zborov.chapel@1955"
+  ],
+  "kind": "landmark",
+  "entry": {
+    "path": "../../../../../../../packages/world/heritage.js",
+    "export": "landmarks",
+    "key": "chapel"
+  },
+  "parameters": {},
+  "state": "1955",
+  "lab": "production.html#river-walk-1955"
+}

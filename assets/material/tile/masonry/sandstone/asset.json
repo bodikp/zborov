@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.masonry.sandstone",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "sandstone"
+  },
+  "parameters": "tile",
+  "lab": "#materials/sandstone/sample",
+  "aliases": [
+    "surface-tiles/sandstone"
+  ]
+}

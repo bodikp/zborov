@@ -1,0 +1,14 @@
+{
+  "id": "material.tile.lime.stucco",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/tile.js",
+    "export": "makeTile",
+    "key": "stucco"
+  },
+  "parameters": "tile",
+  "lab": "#materials/stucco/sample",
+  "aliases": [
+    "surface-tiles/stucco"
+  ]
+}

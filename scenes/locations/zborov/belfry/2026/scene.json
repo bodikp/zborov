@@ -13,8 +13,7 @@
   "instances": [
     {
       "id": "belfry",
-      "asset": "sk.zborov.belfry",
-      "version": "2026",
+      "asset": "landmark.sk.zborov.belfry.2026",
       "transform": "assets/scenes/heritage.js#studies.belfry"
     }
   ],

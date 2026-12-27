@@ -1,0 +1,14 @@
+{
+  "id": "vegetation.tree.fir",
+  "aliases": [
+    "tree-fir@base"
+  ],
+  "kind": "vegetation",
+  "entry": {
+    "path": "../../growth.js",
+    "export": "buildTree",
+    "key": "fir"
+  },
+  "parameters": "tree",
+  "lab": "#fir-medium/tree"
+}
