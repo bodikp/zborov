@@ -20,6 +20,7 @@ import {houses} from '../places/sk/localities/kosice/fronts.js';
 import {studies,buildStudy} from '../assets/scenes/heritage.js';
 import {compose} from '../assets/scenes/kosice.js';
 import {fronts as presovFronts,compose as presovScene} from '../assets/scenes/presov.js';
+import {cathedralViews} from '../places/sk/localities/kosice/register.mjs';
 import {examples,assemble} from '../assets/scenes/property-studies.js';
 import {specimen,sizes} from '../assets/vegetation/catalog.js';
 import {scenes,landscape} from '../assets/scenes/landscapes.js';
@@ -69,12 +70,26 @@ export async function buildCatalogue(regional) {
 
   // Read actual batch names after the builders have culled empty faces.
   function surfaces(parent,group,slot) {
-    const names=new Set();
-    group.traverse(o=>{if(o.isMesh)names.add(o.name.split(' · ').at(-1))});
-    for(const name of names){
+    const finishes=new Set(),byPart=new Map();
+    group.traverse(o=>{
+      if(!o.isMesh)return;
+      const name=o.name.split(' · ').at(-1);
       const asset=selectors.get('finishMaps/'+name)??selectors.get('civicTile/'+name);
-      if(asset)uses.push({parent,asset,role:'surface',slot});
-    }
+      if(asset)finishes.add(asset);
+      if(parent.startsWith('scene:'))return; // Parcel IDs belong to instances, not model parts.
+      // Integral parts are triangle ranges in shared batches. Count the
+      // material once for this model and retain the finer selection here.
+      for(const {id} of o.geometry.userData.parts??[]){
+        assert(id.startsWith(parent+'.'),id+' outside '+parent);
+        if(!byPart.has(id))byPart.set(id,{materials:new Set(),basic:new Set()});
+        const part=byPart.get(id);
+        if(asset)part.materials.add(asset);
+        else part.basic.add(name);
+      }
+    });
+    for(const asset of finishes)uses.push({parent,asset,role:'surface',slot});
+    if(byPart.size)(parts[parent]??={}).components=[...byPart.keys()].sort().map(id=>
+      ({id,materials:[...byPart.get(id).materials].sort(),basic:[...byPart.get(id).basic].sort(),views:[]}));
   }
   function batch(parent,build){
     const b=construction(),group=new Group();
@@ -147,10 +162,16 @@ export async function buildCatalogue(regional) {
   const square=parentScene('sk.kosice.cathedral-square@2026');
   urbanScene(square,houses,compose);
   urbanScene(parentScene('sk.presov.hlavna@2026'),presovFronts,presovScene);
-  // The four short side returns and two context landmarks are local details.
-  // The 28 named street fronts retain their own parcel lines above.
-  for(const [k,count] of [['merchant',1],['plain',3]])
-    uses.push({parent:square,asset:select('buildFront',k),role:'return',count});
+  for(const {id,assetId,partId,points} of cathedralViews()){
+    const part=parts[assetId].components.find(p=>p.id===partId);
+    assert(part,'Missing model part for '+id+' · '+partId);
+    part.views.push({id,fitted:!!points,href:'landmarks.html?town=kosice#'+id});
+  }
+  // Four short returns at 30 and 32, then six inferred approach fronts.
+  // None is an additional surveyed address among the 28 named plots.
+  for(const [slot,merchant,plain] of [['Hlavná',2,2],['Alžbetina',1,5]])
+    for(const [k,count] of [['merchant',merchant],['plain',plain]])
+      uses.push({parent:square,asset:select('buildFront',k),role:'return',slot,count});
   const gables=parentScene('sk.bardejov-district.street-gables@2026');
   for(const site of ['end','row','eaves','hip','projection','upper','snp','street','bridge']){
     const {group}=survey(site,null);
@@ -210,6 +231,8 @@ export async function buildCatalogue(regional) {
   for(const [year,rows] of Object.entries(regional.placements))
     for(const {id,planting} of rows)if(planting)
       uses.push({parent:'world:sk.zborov@'+year,asset:select('gardenShrub',planting),role:'shrub',id,slot:'shrub'});
+  for(const [parent,recipes] of Object.entries(regional.landmarkSurfaces))
+    for(const recipe of recipes)uses.push({parent,role:'surface',...recipe});
   for(const [year,s] of Object.entries(regional.castle))parts['landmark.sk.zborov.makovica.'+year]=s;
   for(const [year,spans] of Object.entries(regional.crossings))for(const {id,parameters} of spans){
     const subject=models.find(m=>m.entry.export==='settlement'&&m.entry.key===id);

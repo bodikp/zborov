@@ -9,7 +9,7 @@ target:
   coverage: 1
 ---
 
-# Kamenec footbridge · 1955
+# Kamenec footbridge · Lávka cez Kamenec · 1955
 
 Check the walk across the bank, the continuous deck and the rail ends. The two anchors are walking stations in the village grid. Treat the timber crossing as a conjectural 1955 placement.
 

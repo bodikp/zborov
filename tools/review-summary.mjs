@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import { relative, sep } from 'node:path';
+import { relative, sep, resolve } from 'node:path';
 import { checkAssets } from './check-assets.mjs';
 import { checkReview, frontmatter } from './check-reviews.mjs';
 import { readSources } from '../research/find.mjs';
@@ -63,7 +63,7 @@ function loadAsset({record:asset, folder}, types) {
   const levels = axes.map(axis => achieved[axis]);
   const met = levels.every((level, i) => level != null && level >= goals[i]);
   const cameras = [...views].sort(([x],[y]) => compare(x,y)).map(([id, source]) => ({
-    id, source, url: cameraPath(register, id),
+    id, source, url: cameraPath(dir, register, id),
     outputs: comparisons.filter(row => row.camera === id).map(({renderer, accuracy, realism}) =>
       ({renderer, accuracy, realism})),
   }));
@@ -81,9 +81,9 @@ export function mark(level, goal) {
 
 const lab = 'https://zborov-lab.bodikp.chatgpt.site/';
 
-function cameraPath(register, id) {
+function cameraPath(dir, register, id) {
   const key = encodeURIComponent(id);
-  const path = register.register ?? '';
+  const path = register.register ? resolve(dir, register.register).split(sep).join('/') : '';
   if (path.endsWith('/scenes/heritage.js')) return 'heritage.html#' + register.subject + '/' + key;
   if (path.endsWith('/kosice/register.mjs')) return 'landmarks.html?town=kosice#' + key;
   if (path.endsWith('/landmark-register.mjs')) return 'landmarks.html#' + key;
@@ -123,14 +123,14 @@ export function summary() {
     '| R · Realism | Recognizable | Convincing in a game | Photorealistic |',
     '| C · Coverage | Selective | Representative | Comprehensive |', '',
     '🟢 Meets or exceeds goal · 🟠 One level below · 🔴 Two levels below · ⚪ Unscored', '',
-    'Open an asset for the review, its era for the brief, or the photo count for all evidence. Linked IDs open the model or its study in the Lab. **Photos** lists assigned · matched · scored image and panorama IDs. Each ID counts once per asset. A scored photo requires both scores for each designated camera in at least one renderer. Context, pending and excluded sources stay separate.', '',
+    'Open an asset for the review, its era for the brief, or the photo count for all evidence. Linked IDs open the asset controls, studies and uses in the Lab. **Photos** lists assigned · matched · scored image and panorama IDs. Each ID counts once per asset. A scored photo requires both scores for each designated camera in at least one renderer. Context, pending and excluded sources stay separate.', '',
     'The [tree catalogue](assets/vegetation/trees/README.md) lists **' + trees.length + ' presets** across ' + Object.keys(species).length + ' species assets, ' + sizes.length + ' sizes and ' + variants.length + ' growth forms. Each species has one review identifying the presets inspected.', '',
   ];
   for (const [kind, items] of Object.entries(groups)) {
     lines.push('## ' + kind, '', '| Location | Asset | Era | Photos | Accuracy | A target | Realism | R target | Coverage | C target |',
       '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |');
     for (const a of items) {
-      const model = '<br>' + link('`'+a.id+'`', lab + (a.lab ?? 'reviews.html?asset='+a.id));
+      const model = '<br>' + link('`'+a.id+'`', lab + 'reviews.html?open='+a.id);
       lines.push(table([a.location, link(a.title, a.dir + '/review.md')+model, link(a.era, a.dir + '/brief.md'),
         link(a.photos.join(' · '), a.dir + '/evidence.json'),
         ...a.levels.flatMap((v,i) => [mark(v,a.goals[i]), a.goals[i]])]));

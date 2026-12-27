@@ -15,6 +15,7 @@ export const civicFinishes={
   leadedLight:{id:'material.glass.leaded.coloured',en:'Leaded coloured glass',sk:'Farebná vitráž',base:'enamel',repeat:2.4,rough:.44,bump:.42,size:512,glow:.84},
   glazedScale:{id:'material.roof.tile.glazed-scale',en:'Glazed scale tiles',sk:'Glazovaná bobrovka',base:'beaver',repeat:4.8,rough:.59,bump:.85,size:512},
   bandStone:{id:'material.masonry.limestone.coursed',en:'Coursed pale limestone',sk:'Riadkové vápencové murivo',base:'sandstone',repeat:1.2,rough:1,bump:.64},
+  carvedStone:{id:'material.masonry.limestone.carved',en:'Carved limestone',sk:'Vyrezávaný vápenec',base:'smooth',repeat:1.2,rough:.93,bump:.42},
   castBronze:{id:'material.metal.bronze.cast',en:'Cast bronze',sk:'Liaty bronz',base:'smooth',repeat:1.2,rough:.81,bump:.47,metal:.53},
   patinatedSheet:{id:'material.metal.sheet.patinated',en:'Oxidised sheet metal',sk:'Patinovaný plech',base:'seam',repeat:1.2,rough:.75,bump:.48},
   graniteSetts:{id:'material.paving.granite.setts',en:'Granite street setts',sk:'Žulová dlažba',base:'setts',repeat:1.2,rough:.94,bump:.8}
@@ -44,7 +45,14 @@ export function civicTile(key,n=256){
     const u=x/n,v=y/n,i=(x+n*y)*4;
     const grain=.91+rand(x,y)*.14;
     let base=0xffffff,light=grain;
-    if(key==='castBronze'){
+    if(key==='carvedStone'){
+      // A single carved block has fine pits and tool marks, without bed joints.
+      const pit=rand(x+24,y)<.016,mark=Math.sin(Math.PI*2*(17*u-9*v)+2*Math.sin(12*Math.PI*v));
+      base=0xefe9df;
+      light=(pit?.69:.97+.017*mark+.022*Math.sin(2*Math.PI*(3*u+v)))*grain;
+      normal[i]=124+11*rand(x,y)+(pit?37:0);normal[i+1]=126+5*mark;normal[i+2]=pit?247:254;
+      ormh[i]=pit?164:254;ormh[i+1]=225+26*rand(y,x);ormh[i+2]=pit?86:126+4*mark;
+    }else if(key==='castBronze'){
       // Fine pits and broader uneven oxidation. The casting itself owns
       // raised bands and protected or burnished regions.
       const a=2*Math.PI*u,b=2*Math.PI*v,noise=rand(x+47,y);
@@ -100,11 +108,15 @@ export function civicTile(key,n=256){
       const row=Math.floor(v*24),a=u*24+(row%2)*.5;
       const f=fract(a)-.5,curve=.32*Math.sqrt(1-4*f*f);
       const j=Math.floor(v*24+curve),k=Math.floor(u*24+(j%2)*.5);
-      const d=Math.abs((k+.5-.5*(j%2))%12-6)+Math.abs((j+.5)%12-6);
+      // White cross, dotted sill and paired chevrons repeat every 12 tiles.
+      const col=wrap(k,12),line=wrap(j,24),arm=Math.abs(col-6);
+      const cross=(arm===0&&line>=9&&line<=13)||(arm<=1&&line===11);
+      const chevron=Math.min(Math.abs(line-1-arm),Math.abs(line-16-arm));
+      const dot=(line===8||line===14)&&col%3===0;
       const sample=rand(k%24,j%24);
       const band=Math.abs((k+.5-.5*(j%2))%8-4)+Math.abs((j+.5)%8-4);
       base=key==='diamondSlate'?(Math.abs(band-4)<.64?0xd7b25c:sample<.52?0x463639:0x392c30):
-        glaze[d<1.35?5:d<3?4:d<4?3:d<5.25?4:sample<.14?4:Math.floor(sample*3)];
+        glaze[cross||dot?5:chevron===0?3:chevron===1||line===23?4:sample<.046?4:Math.floor(sample*3)];
       const t=fract(v*24+curve),rim=t>.90||Math.abs(f)>.46;
       light*=(.84+.21*sample)*(rim?.52:.85+.15*t);
       normal[i]=128+18*f;normal[i+1]=rim?63:137;normal[i+2]=rim?237:254;

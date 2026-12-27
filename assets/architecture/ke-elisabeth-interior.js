@@ -172,8 +172,8 @@ function sanctuary(batch){
     const [a,b]=points[i-1],[x,z]=points[i],w=Math.hypot(a-x,b-z);
     const f=face(batch,(a+x)/2,(b+z)/2,Math.atan2(z-b,x-a));
     f.box('skim',chalk,0,11.68,0,w+.16,23.36,.18);
-    for(const y of [1.34,5.77,22.11])f.box(stone,ash,0,y,.13,w+.13,.18,.28);
-    glass(f,0,7.26,w*.71,14.12,3);
+    for(const y of [1.34,4.31,22.11])f.box(stone,ash,0,y,.13,w+.13,.18,.28);
+    glass(f,0,4.6,w*.639,16.78,3);
     turn(batch,a,b,[[.06,.26],[.5,.32,ash],[16,.2,chalk],[22.4,.17,ash]]);
     if(i===1||i===7)continue;
     const fan=(u,t)=>[66.8+(a+(x-a)*u-66.8)*t,23.71-1.45*t*t,

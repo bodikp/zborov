@@ -9,7 +9,7 @@ target:
   coverage: 2
 ---
 
-# Makovica · 1955
+# Makovica · Makovica · 1955
 
 Represent the earlier ruin and overgrowth without present repairs or occupied rooms. Judge the skyline and approach from the valley. [Sources and states](../README.md)
 

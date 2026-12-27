@@ -1,0 +1,14 @@
+{
+  "id": "material.masonry.limestone.carved",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../../materials/civic.js",
+    "export": "civicTile",
+    "key": "carvedStone"
+  },
+  "parameters": {},
+  "aliases": [
+    "carvedStone",
+    "civic-finishes.masonry.limestone.carved"
+  ]
+}

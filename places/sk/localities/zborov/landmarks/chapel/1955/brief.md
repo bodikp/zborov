@@ -9,7 +9,7 @@ target:
   coverage: 2
 ---
 
-# St Anne’s Chapel · 1955 exterior study
+# St Anne’s Chapel · Kaplnka sv. Anny · 1955 exterior study
 
 [Inventory](../evidence.md) · [2000+](../2026/brief.md) · [Method](../../../../../landmarks.md)
 

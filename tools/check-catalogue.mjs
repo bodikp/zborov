@@ -5,6 +5,9 @@ import {catalogue} from '../packages/catalogue/usage.js';
 import {records} from './reconstruction.mjs';
 import {trees} from '../assets/vegetation/catalog.js';
 import {houses} from '../places/sk/localities/kosice/fronts.js';
+import {fronts as presovFronts} from '../assets/scenes/presov.js';
+import {cathedralViews} from '../places/sk/localities/kosice/register.mjs';
+import {cathedralId} from '../assets/architecture/ke-elisabeth-parts.js';
 
 const read=file=>JSON.parse(readFileSync((process.argv[2]??'dist')+'/'+file+'.json'));
 const data=read('catalogue'),regional=read('regional'),api=catalogue(data,regional);
@@ -33,7 +36,25 @@ for(const [year,{total,assigned,selected}] of Object.entries(regional.coverage))
 }
 const byRole=role=>data.uses.filter(u=>u.role===role);
 const named=byRole('scene').filter(r=>r.line);
-assert.deepEqual(ids(named),ids(houses));
+assert.deepEqual(ids(named),ids([...houses,...presovFronts]));
+const components=api.parts(cathedralId).components;
+assert.equal(new Set(ids(components)).size,components.length);
+const views=cathedralViews();
+assert.deepEqual(ids(components.flatMap(p=>p.views)),ids(views));
+for(const part of components){
+  assert(part.id.startsWith(cathedralId+'.')&&(part.materials.length||part.basic.length),part.id);
+  for(const name of part.basic)assert(['metal','glass'].includes(name),name);
+  for(const id of part.materials)assert(api.usedBy(id).some(u=>u.parent===cathedralId),id);
+  for(const {id,fitted,href} of part.views){
+    const v=views.find(v=>v.id===id);
+    assert.equal(part.id,v.partId);
+    assert.equal(fitted,!!v.points);
+    assert.equal(href,'landmarks.html?town=kosice#'+id);
+  }
+}
+for(const [suffix,asset] of [['interior.tower.sigismund.bells','material.metal.bronze.cast'],
+    ['exterior.transept.north.portal.tympanum','material.masonry.limestone.carved']])
+  assert(components.find(p=>p.id===cathedralId+'.'+suffix).materials.includes(asset),suffix);
 const rooms=byRole('room');
 for(const r of rooms.filter(r=>r.on))
   assert(rooms.some(s=>s.parent===r.parent&&s.style===r.style&&s.id===r.on));

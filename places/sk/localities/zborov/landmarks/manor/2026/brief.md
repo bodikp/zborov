@@ -9,7 +9,7 @@ target:
   coverage: 2
 ---
 
-# Šerédy manor · 2026
+# Šerédy manor · Šerédyho kaštieľ · 2026
 
 [Inventory](../evidence.md) · [How to update](../../../../../landmarks.md) · Restored manor and exhibition · existing model
 

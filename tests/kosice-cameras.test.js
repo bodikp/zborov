@@ -88,6 +88,26 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
       assert(paths.has(partAt(hit)),v.id);
       assert(hit.distance>2,v.id);
     }
+    // A short run of additional shops and paving covers cameras outside
+    // the core. These stations still look through to the west façade.
+    const west=views.filter(v=>v.pose[0]<-56);
+    assert(west.length>=3);
+    for(const v of west){
+      const station=new Vector3(...v.pose.slice(0,3));
+      const [hit]=new Raycaster(station,new Vector3(0,-1,0)).intersectObject(group,true);
+      assert.equal(hit?.object.parent,parts['Alžbetina · context'],v.id);
+      assert(Math.abs(hit.point.y)<.08,v.id);
+    }
+    // The north clerestory has three blind arches. On the opposite
+    // elevation, a sightline at the same level reaches the glass.
+    for(const x of [47.067,52.8,58.533]){
+      for(const sign of [-1,1]){
+        const p=new Vector3(x,17,-9.5+sign*6.4);
+        const [hit]=new Raycaster(p,new Vector3(0,0,-sign)).intersectObject(church);
+        const suffix=sign<0?'clerestory.north.blind':'clerestory';
+        assert.equal(partAt(hit),cathedralId+'.exterior.nave.'+suffix);
+      }
+    }
     // The low north dial projects beyond the tower. The two stages on
     // each side of the west gable must remain open through the wall.
     const [dial]=new Raycaster(new Vector3(20,13.786,-32),new Vector3(0,0,1)).intersectObject(church);
@@ -109,6 +129,7 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
     for(const x of [28,53])for(const sign of [-1,1])for(const run of [1,2,3,4]){
       const p=new Vector3(x,65,-9.5+sign*run);
       const [hit]=new Raycaster(p,new Vector3(0,-1,0)).intersectObject(parts['St Elisabeth'],true);
+      assert(hit.face.normal.y>0,'main roof slopes must face up on both sides of each valley');
       const intercept=x<33&&sign===1?33.66:33.2;
       assert(Math.abs(hit.point.y-(intercept-1.94*run))<.5);
     }
@@ -290,4 +311,14 @@ test('all 676 audit decisions map to sources, independent frames stay out of the
   for(const {id} of views)assert(!check.has(id),id);
   const assigned=JSON.parse(readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json',import.meta.url)));
   assert.deepEqual(new Set(assigned.sources.filter(s=>s.use==='compare').map(s=>s.camera)),new Set(views.map(v=>v.id)));
+});
+
+
+test('reserved whole frames remain separate from fitted and estimated cameras',()=>{
+  const audit=readFileSync(new URL('../evidence/collections/kosice/cathedral-audit.tsv',import.meta.url),'utf8');
+  const ids=audit.trim().split('\n').slice(1).map(row=>row.split('\t'));
+  assert.equal(new Set(ids.map(([id])=>id)).size,ids.length);
+  const reserved=new Set(ids.filter(row=>row[2]==='independent check').map(row=>row[0]));
+  assert(reserved.size>=10);
+  for(const {id} of cathedralViews())assert(!reserved.has(id),id);
 });

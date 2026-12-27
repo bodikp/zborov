@@ -49,6 +49,8 @@ Connect an adjacent block on common survey controls. Test the join in both direc
 
 Use the narrowest supported scope, from a national recipe through district and town to an individual placement. Keep observations and overrides in local data. Reusable generators must behave consistently across streets, coordinates and cameras. Try an existing parameter before creating another recipe. Check a contrasting district before widening a regional default. Revisit only affected consumers and decisions.
 
+Keep integral geometry under the registered model ID. Name parts by physical relationships, as in `landmark.sk.kosice.ke-elisabeth.interior.gallery.west.organ`. Keep the camera, date, language, renderer and current material out of that path. Use a shared ID such as `material.metal.bronze.cast` for the finish. Preserve older links through aliases. Carry the same part ID from the mesh to the photo register and any survey checks. After building the Lab, run `npm run inspect:asset -- landmark.sk.kosice.ke-elisabeth.interior.gallery` or search the catalogue for that branch to inspect the recorded finishes and fitted or estimated views. Integral parts share the landmark’s overall review.
+
 ## Where work appears
 
 Name every study for its subject, scope and applicable era. A street atlas belongs under Zborov in 2026. A close comparison of Duklianska 26–30 has a narrower extent. A regional house sample belongs under its district. A fictional street has its own design scope even when its references come from a real village. Keep project numbers out of titles, navigation, routes and instructions. Preserve stable source IDs in citations.

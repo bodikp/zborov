@@ -9,7 +9,7 @@ target:
   coverage: 1
 ---
 
-# Kamenec footbridge · 2026
+# Kamenec footbridge · Lávka cez Kamenec · 2026
 
 Check the walk across the bank, the continuous deck and the rail ends. The two anchors are walking stations in the village grid. Inspect the surveyed span and the approach separately. Deck materials are inferred.
 

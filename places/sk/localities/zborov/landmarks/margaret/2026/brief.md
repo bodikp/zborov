@@ -9,7 +9,7 @@ target:
   coverage: 2
 ---
 
-# St Margaret · 2000+
+# St Margaret · Kostol sv. Margity · 2000+
 
 [Inventory](../evidence.md) · [How to update](../../../../../landmarks.md) · Parish church and churchyard
 

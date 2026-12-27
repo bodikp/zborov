@@ -2,7 +2,7 @@
 import * as T from 'three';
 import {construction} from '../architecture/batch.js';
 import {sample} from '../architecture/resolve.js';
-import {buildFront} from '../architecture/townhouse.js';
+import {buildFront,resolveFront} from '../architecture/townhouse.js';
 import {elevation,turn,wall,hip} from '../architecture/stonework.js';
 import {buildElisabeth,elisabeth} from '../architecture/ke-elisabeth.js';
 import {civicLibrary} from '../materials/civic.js';
@@ -185,8 +185,9 @@ function streetEnd(b,a){
   };
   for(let j=0;j<2;j++){
     const pair=[edge(j*11.43),edge((j+1)*11.43)];
-    buildFront(b,{type:j===0&&s<0?'merchant':'plain',shop:true,bays:j?4:5,
-      paint:s<0?[0xd5a57f,0xd6bd97][j]:[0xf2debd,0xc2aa91][j],
+    buildFront(b,{type:s<0?'merchant':'plain',shop:true,bays:j?4:5,
+      trim:s<0?0xeee2cf:0xba7361,storey:s<0?3.63:4.12,
+      paint:s<0?[0xd5a57f,0xd6bd97][j]:[0xf2debd,0xefdcc8][j],
       line:s>0?pair:pair.reverse(),ground:3.77,depth:7.6,seed:47+j+s*3});
   }
   const lane=elevation(b,(u,y,d)=>pt(start+s*d,y,-u));
@@ -203,6 +204,54 @@ function streetEnd(b,a){
       [4.497,.304,iron,'metal'],[4.661,.061,iron,'metal'],[4.749,.028,iron,'metal']],6);
     for(const side of [-1,1])
       lane.strip('metal',iron,[u+.621+.158*side,4.016],[u+.621+.238*side,4.468],2.507,.036);
+  }
+}
+
+// Context for three views whose stations are west of the study boundary.
+// Continue the two return walls on the same chords, then narrow the street.
+// Only the core square uses surveyed plots. These shops have no address IDs.
+function westernApproach(b){
+  const d=elevation(b);
+  d.box('graniteSetts',0xb5a999,-77,-.14,26,42,.28,66);
+  for(const house of houses.filter(h=>['ke-30','ke-32'].includes(h.id))){
+    const a=resolveFront(house),s=a.returnWall,north=s<0;
+    const [x,,z]=wall(a.x,a.z,a.angle)(north?0:a.width,0,-a.depth-22.86);
+    const end=u=>[x-u,z+(north?.401:.274)*u];
+    const lengths=north?[0,12.6,26.68,39.85]:[0,16.4,35.28,46.55];
+    for(let j=0;j<3;j++){
+      const pair=[end(lengths[j]),end(lengths[j+1])];
+      const spec=buildFront(b,{type:north?(j?'plain':'merchant'):'plain',
+        line:north?pair.reverse():pair,shop:true,bays:north?[5,5,4][j]:[6,7,4][j],
+        depth:8.1,levels:north&&!j?2:3,seed:136+s*17+j,ground:north?3.69:4.18,
+        storey:north?3.646:4.13,trim:north?0xf4e7ca:0xb9685c,
+        paint:north?[0xdfb872,0xd1a381,0xf3e4cf][j]:[0xf5e7db,0xe7d0ac,0xd3b599][j]});
+      const pt=wall(spec.x,spec.z,spec.angle),f=elevation(b,pt),w=spec.width;
+      f.box('paving',0xb5a78f,w/2,.015,1,w,.036,2.12);
+      f.box('bandStone',0x766e5f,w/2,.033,2.09,w,.07,.153);
+      if(!north)for(let i=0;i<=spec.bays;i++){
+        const u=i*w/spec.bays;
+        f.box('skim',spec.trim,u,spec.eave/2,.088,.176,spec.eave,.145);
+        for(const y of [4.11,8.23,spec.eave-.32])
+          f.box('skim',spec.trim,u,y,.149,.289,.217,.226);
+      }
+      for(let i=0;i<2;i++){
+        const u=w*(.247+.51*i);
+        f.box('joinery',0x634534,u,3.14,.544,.066,.086,.969);
+        for(const t of [-1,1])f.box('metal',iron,u,2.956,.641+t*.219,.034,.328,.033);
+        f.box('boards',i?0x774837:0x405244,u,2.667,.64,.111,.517,.831);
+      }
+      if(j===2)continue;
+      const u=w*(north?.57:.438),[lx,,lz]=pt(u,0,2.24);
+      turn(b,lx,lz,[[0,.175],[.17,.202,iron,'metal'],[.313,.154,iron,'metal'],
+        [1.14,.113,iron,'metal'],[1.21,.156,iron,'metal'],[1.264,.072,iron,'metal'],
+        [3.823,.052,iron,'metal'],[3.913,.132,iron,'metal'],[4.017,.072,iron,'metal'],
+        [4.134,.166,iron,'metal'],[4.816,.32,0xebd6a8,'enamel'],[4.884,.361,iron,'metal'],
+        [5.127,.079,iron,'metal'],[5.275,.016,iron,'metal']],6);
+      for(let k=0;k<6;k++){
+        const g=elevation(b,wall(lx,lz,k*Math.PI/3));
+        g.strip('metal',iron,[.144,4.103],[.286,4.873],.049,.069);
+      }
+    }
   }
 }
 
@@ -283,6 +332,7 @@ export function compose({materials=true}={}){
   }
   layer('Square',landscape);
   layer('Hlavná',b=>houses.forEach(h=>streetFront(b,h)));
+  layer('Alžbetina · context',westernApproach);
   layer('St Michael',chapel);
   layer('Urban Tower',urbanTower);
   layer('St Elisabeth',buildElisabeth).userData.assetId=elisabeth.assetId;

@@ -1,5 +1,5 @@
 ---
-revision: c8992f6
+revision: 556abd8
 achieved:
   accuracy: 2
   realism: 1
@@ -11,8 +11,8 @@ comparisons:
   - {camera: KE-WM-11372359, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-8189793, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-WM-8189793, renderer: cycles, accuracy: 2, realism: 1}
-  - {camera: KE-WM-11119443, renderer: webgl, accuracy: 2, realism: 1}
-  - {camera: KE-WM-11119443, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-11119443, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: KE-WM-11119443, renderer: cycles, accuracy: 1, realism: 1}
   - {camera: KE-WM-11314642, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-WM-11314642, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-11395408, renderer: webgl, accuracy: 1, realism: 1}
@@ -31,30 +31,30 @@ comparisons:
   - {camera: KE-WM-43599052, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-43591043, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-WM-43591043, renderer: cycles, accuracy: 2, realism: 1}
-  - {camera: KE-WM-81303443, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-81303443, renderer: cycles, accuracy: 1, realism: 1}
-  - {camera: KE-WM-11243155, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-11243155, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-81303443, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-81303443, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-11243155, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-11243155, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-57758781, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-WM-57758781, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-FM-335215, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-FM-335215, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-41185465, renderer: webgl, accuracy: 1, realism: 1}
   - {camera: KE-WM-41185465, renderer: cycles, accuracy: 1, realism: 1}
-  - {camera: KE-FM-335234, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-FM-335234, renderer: cycles, accuracy: 1, realism: 1}
-  - {camera: KE-WM-131361300, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-131361300, renderer: cycles, accuracy: 1, realism: 1}
-  - {camera: KE-DSA-07, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-DSA-07, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-FM-335234, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-FM-335234, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-131361300, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-131361300, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-DSA-07, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-DSA-07, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-DSA-09, renderer: webgl, accuracy: 1, realism: 1}
   - {camera: KE-DSA-09, renderer: cycles, accuracy: 1, realism: 1}
   - {camera: KE-WM-11119311, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-WM-11119311, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-43587403, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-WM-43587403, renderer: cycles, accuracy: 2, realism: 1}
-  - {camera: KE-WM-43674207, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-43674207, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-43674207, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-43674207, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-FM-335227, renderer: webgl, accuracy: 1, realism: 1}
   - {camera: KE-FM-335227, renderer: cycles, accuracy: 1, realism: 1}
   - {camera: KE-WM-41185472, renderer: webgl, accuracy: 2, realism: 1}
@@ -77,10 +77,10 @@ comparisons:
   - {camera: KE-WM-53530624, renderer: cycles, accuracy: 1, realism: 1}
   - {camera: KE-WM-54777435, renderer: webgl, accuracy: 1, realism: 1}
   - {camera: KE-WM-54777435, renderer: cycles, accuracy: 1, realism: 1}
-  - {camera: KE-WM-73485574, renderer: webgl, accuracy: 2, realism: 1}
-  - {camera: KE-WM-73485574, renderer: cycles, accuracy: 2, realism: 1}
-  - {camera: KE-WM-80649081, renderer: webgl, accuracy: 1, realism: 1}
-  - {camera: KE-WM-80649081, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-73485574, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: KE-WM-73485574, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-80649081, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-80649081, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-93843435, renderer: webgl, accuracy: 1, realism: 1}
   - {camera: KE-WM-93843435, renderer: cycles, accuracy: 1, realism: 1}
   - {camera: KE-WM-139698967, renderer: webgl, accuracy: 1, realism: 1}
@@ -89,9 +89,31 @@ comparisons:
 
 # St Elisabeth Cathedral · Dóm svätej Alžbety · 2026
 
-**Hold for reconstruction.** [Reconstruction rounds](reviews/extended-rounds.md) · [Expanded baseline](reviews/baseline-40.md) · [Measurements](registration.md) · [Decisions](brief.md). The 2026 selection includes 85 distinct assigned photographic IDs and 40 fitted cameras. Each renderer has 40 inspected comparisons, 27 partial resemblances and 13 failures. All 80 matched outputs fail photographic realism. Eight free views and four estimates remain supplementary.
+**Hold for reconstruction.** [Parity brief and decisions](brief.md) · [Camera measurements](registration.md) · [Full baseline](reviews/baseline-40.md) · [Ten rounds](reviews/extended-rounds.md) · [Independent validation](reviews/validation.md)
 
-Two independent reviewers found evidence for the major volumes, plan, roof profiles, portal grouping, principal axes and organ. These support accuracy 2 despite conflicting east openings, approach geometry and interior sightlines. Synthetic stone, carved figures, glass, joinery and light constrain realism to 1. The review covers representative interiors, exteriors, the lower and upper rooms and surrounding square. Unknown access, incomplete altars, missing movable contents, works and passer-by evidence keep coverage at 2. The whole target is 3 on all three axes. The review is specific to the named build. Later changes require reinspection.
+## Round ten · 556abd8
+
+The same two reviewers judged every fitted camera in both engines at all three checkpoints. The counts below apply separately to each renderer. No fitted view passed either photographic test. The score for each camera and renderer reflects its visible evidence, independent of the fit residual.
+
+| Checkpoint | Fitted per engine | Partial resemblance | Failed resemblance | Failed realism |
+| --- | ---: | ---: | ---: | ---: |
+| Baseline · c8992f6 | 40 | 27 | 13 | 40 |
+| Round five · 4c69f12 | 40 | 33 | 7 | 40 |
+| Round ten · 556abd8 | 40 | 36 | 4 | 40 |
+
+The 85 assigned photographs comprise 40 fits and 45 supports. The four estimated views are drawn from those supports. Four historical context photographs and ten additional validation photographs are separate. In each engine the latter yielded five partial resemblances, four failures and one unverified view. Nine failed realism. No available view established the Three Kings altar. The ten extra sources remained outside the fitting and modelling process for this comparison.
+
+The north blind bays and both west approaches gained the three partial verdicts since round five. The remaining failures are the split stair screen, high view across the pews, crossing lamp and choir vault. The lamp hides less of the organ. New dark slots intrude beside the choir and the upper wall is too bare. The modelling and camera changes need separate tests before accepting the new overlap. The west approach outside the study boundary is inferred.
+
+## Earlier checkpoint · 4c69f12
+
+**Hold for reconstruction.** [Full baseline](reviews/baseline-40.md) · [Five rounds and full checkpoint](reviews/extended-rounds.md) · [Registration and station changes](registration.md) · [Decisions](brief.md)
+
+Two reviewers assessed the whole scope between them. Each renderer has 33 partial resemblances and seven failures across 40 fitted views, compared with 27 and 13 in the baseline. Both renderers still fail photographic realism on every fitted view. The 85 assigned photos include additional support and checks. The four estimated cameras and eight free views are reported separately.
+
+Recognisable volumes, axes, room groups and the improved crypt, pulpit and organ support accuracy 2. At close range, the exterior reviewer finds details closer to level 1. Flat carving, repetitive surfaces and unrealistic lighting hold realism at 1. Representative coverage reaches 2. Access, furnishing depth, temporary states, people and parts of the approaches are unresolved. The target remains 3 on all three axes. These scores apply to the named revision. Later geometry requires reinspection.
+
+The next tests are the blind north openings, southeast supports, dome, roof courses, north portal and western approaches. Recheck the west gallery lamp and compare both roof slopes in WebGL.
 
 ## Previous decision · 1561af3
 

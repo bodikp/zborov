@@ -9,7 +9,7 @@ target:
   coverage: 3
 ---
 
-# St Elisabeth · 2026 target
+# St Elisabeth · Dóm svätej Alžbety · 2026 target
 
 [Inventory](../evidence.md) · [Old Town](../../../periods/2026.md) · Lab study · provisional geometry
 
@@ -60,6 +60,10 @@ The selection records each use and its limits. Only the listed comparison camera
 | Approach and apse | KE-WM-3915086 KE-WM-80649081 KE-WM-139698967 KE-WM-10959273 | Keep the measured roof levels while testing projections. | Strong roof evidence, weak ground corners. | Revisit blind bays and the raised terrace from the north and east. |
 | Crypt and bells | KE-WM-81303443 KE-WM-11243155 KE-WM-57758781 KE-FM-335215 | Stagger the tomb ends and divide the bells by profile, relief band and suspension. | Pairs constrain the arrangement better than the room scale. | Test the fourth chest, west arch, ropes and frame foot against independent sections. |
 | Nave sightlines | KE-DSA-07 KE-DSA-09 KE-FM-335227 KE-FM-335231 KE-FM-335233 KE-WM-43674207 KE-WM-131361300 KE-FM-335234 | Join the ridges along four valleys. Place the chandelier near the crossing, the oval farther east and short pews beside the pulpit. | The order repeats across photographs. Depth and seating are provisional. | Check the low rail, the plate behind the stair, upper case and lamps from both directions. |
+| Choir openings | KE-WM-80649081 KE-WM-3915086 KE-WM-53530624 KE-WM-54777435 KE-WM-11119311 | Three blind upper bays and two lower panels each with one vent on the north. Continue the stepped glazed east end above a terrace. | Clear opening sequence, uncertain sills and stair turrets. | Recheck the corner from the south and project the east rail from a surveyed point. |
+| Cap and crossing | MP-182 MP-183 KE-DSA-18 KE-DSA-20 KE-WM-192136 KE-WM-11314642 KE-WM-25282218 | Profile the cap from half-metre radial groups, seat the dials, open the crossing lantern and keep the reported tower heights. | Medium for cap, weak for thin projections. | Check both dials on each corner and the crossing against classified returns. |
+| Portal details | KE-WM-11083245 KE-WM-41185511 KE-WM-53024365 KE-WM-11119443 KE-WM-73485574 | Separate coursed masonry from the sculptural reliefs and model the south pendant, shields and crest. | Arrangement clear. Figures and crests approximated. | Test under raking light, including plinths, angels, ironwork and carved returns. |
+| Alžbetina | KE-WM-93843435 KE-WM-11395408 KE-WM-11314642 | Continue the street to the west of the 200 m block for the three long views. | Unnumbered context inferred from the two visible rows. | Confirm wall lines, shop bays and ground profiles against the cadastral plan. |
 
 ## Review
 

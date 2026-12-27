@@ -48,6 +48,8 @@ test('each specimen belongs to one species with its own references and review', 
   for (const a of summary) {
     for (const c of a.cameras) {
       assert(c.source && c.id);
+      if (a.id==='landmark.sk.kosice.ke-elisabeth')
+        assert.equal(c.url,'landmarks.html?town=kosice#'+c.id);
       assert(!c.url || /^[\w-]+\.html[?#]/.test(c.url));
     }
   }
