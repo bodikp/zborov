@@ -60,13 +60,20 @@ def compare(x, z, height):
     parts = np.array([hit["id"] if hit else "" for hit in hits])
     error = predicted - height[m]
     print("Projected part | cells | median bias / median absolute error / P90 absolute error (m)")
-    for part in sorted(set(parts) - {""}):
-        delta = error[parts == part]
+    groups = {part: parts == part for part in sorted(set(parts) - {""})}
+    # Compare like with like when part IDs split into finer assemblies.
+    for suffix in (".tower.sigismund", ".roof.crossing-spire"):
+        groups[suffix + " (subtree)"] = np.array([suffix in name for name in parts])
+    for part, cells in groups.items():
+        delta = error[cells]
+        if not len(delta):
+            continue
         print(f"{part} | {len(delta)} | {np.median(delta):.2f} / "
               f"{np.median(abs(delta)):.2f} / {np.percentile(abs(delta),90):.2f}")
     high = height[m] >= 8
     print("DMP >= 8 m without model", (high & np.isnan(predicted)).sum(),
           "model >= 8 m with low DMP", ((predicted >= 8) & ~high).sum())
+    return predicted, m
 
 
 def main():
@@ -79,7 +86,16 @@ def main():
     height = read(args.surface) - ground
     x, z = local_frame()
     if args.compare:
-        compare(x, z, height)
+        predicted, m = compare(x, z, height)
+        print("Tower | inner radius (m) | cells | DMP minus DMR median and model median (m)")
+        for name, cx, cz in [("Žigmund", 20, -21.8), ("Crossing", 38.7, -9.5)]:
+            radius = np.hypot(x-cx, z-cz)
+            for r in np.arange(0, 5, .5):
+                ring = (radius >= r) & (radius < r + .5)
+                if not ring.any():
+                    continue
+                print(f"{name} | {r} | {ring.sum()} | {np.median(height[ring]):.2f} / "
+                      f"{np.nanmedian(predicted[ring[m]]):.2f}")
     print("Region | cells | ground median | relative P05 / median / P95 / max | peak x,z")
     for name, left, right, top, bottom in [
         ('Žigmund', 15, 25, -27, -17), ('Matthias', 16, 24, -1, 7),

@@ -100,11 +100,15 @@ export function civicTile(key,n=256){
       const row=Math.floor(v*24),a=u*24+(row%2)*.5;
       const f=fract(a)-.5,curve=.32*Math.sqrt(1-4*f*f);
       const j=Math.floor(v*24+curve),k=Math.floor(u*24+(j%2)*.5);
-      const d=Math.abs((k+.5-.5*(j%2))%12-6)+Math.abs((j+.5)%12-6);
+      // White cross, dotted sill and paired chevrons repeat every 12 tiles.
+      const col=wrap(k,12),line=wrap(j,24),arm=Math.abs(col-6);
+      const cross=(arm===0&&line>=9&&line<=13)||(arm<=1&&line===11);
+      const chevron=Math.min(Math.abs(line-1-arm),Math.abs(line-16-arm));
+      const dot=(line===8||line===14)&&col%3===0;
       const sample=rand(k%24,j%24);
       const band=Math.abs((k+.5-.5*(j%2))%8-4)+Math.abs((j+.5)%8-4);
       base=key==='diamondSlate'?(Math.abs(band-4)<.64?0xd7b25c:sample<.52?0x463639:0x392c30):
-        glaze[d<1.35?5:d<3?4:d<4?3:d<5.25?4:sample<.14?4:Math.floor(sample*3)];
+        glaze[cross||dot?5:chevron===0?3:chevron===1||line===23?4:sample<.046?4:Math.floor(sample*3)];
       const t=fract(v*24+curve),rim=t>.90||Math.abs(f)>.46;
       light*=(.84+.21*sample)*(rim?.52:.85+.15*t);
       normal[i]=128+18*f;normal[i+1]=rim?63:137;normal[i+2]=rim?237:254;
