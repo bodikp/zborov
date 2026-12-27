@@ -521,7 +521,7 @@ for(const id of kosice?records.map(r=>r.id):['R38','R50','R54','S21','S22','S23'
   const b=document.createElement('button');b.textContent=kosice?id.slice(3):id;b.dataset.id=id;b.title=byId.get(id).title;
   b.onclick=()=>openView(id);$('shortcuts').append(b);
 }
-try{render=kosice?cathedralStudy($('view')):study($('view'),()=>{if(current){caption($('state').textContent);requestDraw()}})}catch(error){
+try{render=kosice?cathedralStudy($('view'),()=>{if(current)requestDraw()}):study($('view'),()=>{if(current){caption($('state').textContent);requestDraw()}})}catch(error){
   console.error(error);$('addPoint').disabled=true;
 }
 // A shared angle never writes to browser storage or includes a local image.

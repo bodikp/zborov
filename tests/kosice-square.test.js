@@ -11,7 +11,8 @@ import {createRegistry} from '../packages/catalogue/registry.js';
 import {civicTile,civicFinishes,civicModels} from '../assets/materials/civic.js';
 import {frontageView} from '../apps/asset-lab/square-camera.js';
 import {houses} from '../places/sk/localities/kosice/fronts.js';
-import {lines,trees} from '../places/sk/localities/kosice/plan.js';
+import {cathedralPlan} from '../apps/asset-lab/cathedral-study.js';
+import {lines,trees,alzbetina} from '../places/sk/localities/kosice/plan.js';
 import {listedScenes} from '../tools/reconstruction.mjs';
 import {kosicePhotos} from '../places/sk/localities/kosice/inventory.mjs';
 
@@ -51,6 +52,16 @@ test('the town supplies street lines and overrides without changing the reusable
   assert(!resolveFront({...spec,balcony:false}).balcony);
   assert(resolveFront(spec).balcony);
   assert.throws(()=>resolveFront({...spec,line:[[1,1],[1,1]]}));
+});
+
+test('the Photo Lab shows both mapped street edges beside the three western stations',()=>{
+  const {buildings}=cathedralPlan();
+  assert.equal(alzbetina.way,919283019);
+  const matches=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])<1e-5;
+  for(const [side,a,b] of [['south',7,9],['south',5,6],['north',5,4],['north',7,6]]){
+    const edge=alzbetina[side];
+    assert(buildings.some(([u,v])=>matches(u,edge[a])&&matches(v,edge[b])));
+  }
 });
 
 test('arched shop bays stay within the named parcel and cannot overlap',()=>{

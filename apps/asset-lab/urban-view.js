@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {urbanSky} from './urban-sky.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 // All cameras share this one set of meshes. Update the static shadow map
 // only when a layer changes. An idle study has no animation loop.
@@ -14,25 +15,13 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(48,4/3,.075,800);
   scene.background=new T.Color(0xc9d8df);
   let backdrop,disposed=false;
-  if(sky){
-    // The cloud strip supplied by the Lab covers the upper hemisphere.
-    // Add a neutral ground return before Three builds its reflection map.
-    const dome=document.createElement('canvas');
-    dome.width=1024;dome.height=512;
-    const ctx=dome.getContext('2d'),image=new Image();
-    image.onload=()=>{
-      if(disposed)return;
-      ctx.fillStyle='#919689';ctx.fillRect(0,0,1024,512);
-      ctx.drawImage(image,0,0,1024,256);
-      backdrop=new T.CanvasTexture(dome);
-      backdrop.mapping=T.EquirectangularReflectionMapping;
-      backdrop.colorSpace=T.SRGBColorSpace;
-      scene.background=scene.environment=backdrop;
-      scene.environmentIntensity=.28;
-      draw();
-    };
-    image.src='assets/scenes/kloofendal-sky.webp';
-  }
+  const ready=sky?urbanSky().then(texture=>{
+    if(!texture)return;
+    if(disposed){texture.dispose();return}
+    scene.background=scene.environment=backdrop=texture;
+    scene.environmentIntensity=.28;
+    draw();
+  }):Promise.resolve();
   const sun=new T.DirectionalLight(0xfff0db,3.55);
   sun.castShadow=true;
   const size=sky?Math.min(4096,renderer.capabilities.maxTextureSize):2048;
@@ -85,7 +74,7 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
   observer.observe(canvas);
   canvas.addEventListener('webglcontextlost',onLoss,{once:true});
   return {
-    parts:model.parts,
+    parts:model.parts,ready,
     daylight(afternoon){
       sun.position.copy(sun.target.position).add(new T.Vector3(...(afternoon?[-154,125,103]:sunVector)));
       updateLayers();

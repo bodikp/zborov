@@ -1,8 +1,10 @@
 // Adapter for the shared Photo Lab. The camera, picks and exported coordinates
 // stay in the square's local metre frame. No parish grade or light maps apply.
 import * as T from 'three';
+import {urbanSky} from './urban-sky.js';
+import {cathedralDaylight} from './cathedral-daylight.js';
 import {contactShadows} from './contact-shadows.js';
-import {cathedralLights,compose} from '../../assets/scenes/kosice.js';
+import {cathedralLights,compose,returnFront,westernFronts} from '../../assets/scenes/kosice.js';
 import {houses} from '../../places/sk/localities/kosice/fronts.js';
 import {resolveFront} from '../../assets/architecture/townhouse.js';
 import {chapelFrame} from '../../assets/architecture/ke-michael.js';
@@ -21,7 +23,8 @@ export function cathedralPlan(){
       return [x,z];
     });
   };
-  const buildings=houses.map(spec=>{
+  const returns=houses.filter(h=>h.id==='ke-30'||h.id==='ke-32').map(h=>returnFront(resolveFront(h)));
+  const buildings=[...houses,...returns,...westernFronts()].map(spec=>{
     const {x,z,angle,width,depth}=resolveFront(spec);
     return footprint(wall(x,z,angle),0,0,width,depth);
   });
@@ -30,7 +33,7 @@ export function cathedralPlan(){
   return {roads:[],buildings};
 }
 
-export function cathedralStudy(canvas){
+export function cathedralStudy(canvas,redraw=()=>{}){
   const context=canvas.getContext('webgl2',{antialias:true,alpha:false,preserveDrawingBuffer:true});
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(48,1,.055,460);
   const sun=new T.DirectionalLight(0xfff0db,3.55);
@@ -55,9 +58,12 @@ export function cathedralStudy(canvas){
   const subject=parts['St Elisabeth'];
   group.updateMatrixWorld(true);
   scene.background=new T.Color(0xc9d8df);
-  scene.add(...(context?cathedralLights():[]),group,sun,sun.target,new T.HemisphereLight(0xf7f7ff,0xcab8a2,1.84));
+  const ambient=new T.HemisphereLight(0xf7f7ff,0xcab8a2,1.84);
+  const neutral=scene.background;
+  if(context)cathedralDaylight(subject);
+  scene.add(...(context?cathedralLights():[]),group,sun,sun.target,ambient);
   const display=(context&&contactShadows(renderer))||renderer;
-  let previous;
+  let previous,sky;
   const draw=(index,pose,aspect,inside,width,closed,grounds)=>{
     const surrounding=!!context&&grounds&&!inside;
     if(previous!==surrounding){
@@ -65,10 +71,22 @@ export function cathedralStudy(canvas){
       previous=surrounding;
       if(context)renderer.shadowMap.needsUpdate=true;
     }
+    // Keep the enclosed rooms on their existing local fill.
+    if(context){
+      const outside=sky&&!inside;
+      scene.background=outside?sky:neutral;
+      scene.environment=outside?sky:null;
+      scene.environmentIntensity=.28;
+      ambient.intensity=outside?1.32:1.84;
+      renderer.toneMappingExposure=outside?1.06:1.16;
+    }
     place(camera,index,pose,aspect);
     renderer.setSize(width,Math.round(width/aspect),false);
     display.render(scene,camera);
   };
+  draw.ready=context?urbanSky().then(texture=>{
+    if(texture){sky=texture;redraw()}
+  }):Promise.resolve();
   draw.cpu=!context;
   draw.baked=()=>false;
   draw.pick=(index,x,y)=>{

@@ -134,14 +134,18 @@ function landscape(b){
 // Mapped kerb-side edges of the pedestrian area (MP-180, way 919283019).
 // The outer walls start at the ends of the modelled Hlavná returns.
 // The depth of each shop, floors, lamps and colour remain estimates.
-function streetEnd(b,a){
+export function returnFront(a){
   const north=a.returnWall<0,pt=wall(a.x,a.z,a.angle);
   const [x,,z]=pt(north?0:a.width,0,-a.depth);
   const end=north?alzbetina.north[2]:alzbetina.south[4];
-  const spec=buildFront(b,{type:north?'merchant':'plain',shop:north,bays:north?8:2,
+  return {type:north?'merchant':'plain',shop:north,bays:north?8:2,
     trim:north?0xeee2cf:0xba7361,storey:north?3.63:4.12,
     paint:north?0xe2bd96:0xf2debd,
-    line:north?[end,[x,z]]:[[x,z],end],ground:3.77,depth:7.1,seed:north?44:50});
+    line:north?[end,[x,z]]:[[x,z],end],ground:3.77,depth:7.1,seed:north?44:50};
+}
+
+function streetEnd(b,a){
+  const spec=buildFront(b,returnFront(a));
   const f=elevation(b,wall(spec.x,spec.z,spec.angle));
   f.box('paving',0xcbbfae,spec.width/2,.013,1,spec.width,.035,2.14);
 }
@@ -168,12 +172,8 @@ function streetLamp(b,x,z){
   }
 }
 
-// Beyond the 200 m square use the shared frontage families along both
-// measured edges of Alžbetina. These are context, with provisional uses.
-function westernApproach(b){
-  const d=elevation(b),key='sk.kosice.cathedral-square.alzbetina';
-  b.part(key+'.street');
-  d.box('graniteSetts',0xa39889,-78,-.14,26,44,.28,66);
+// Use the same lines and depths to draw the Photo Lab station plan.
+export function* westernFronts(){
   for(const north of [true,false]){
     const edge=north?alzbetina.north:alzbetina.south;
     // Near end, far end, bays, levels, ground-floor shop, wall colour.
@@ -186,25 +186,37 @@ function westernApproach(b){
     ];
     for(const [start,end,bays,levels,shop,paint] of rows){
       const side=north?'north':'south',type=north&&levels===2?'merchant':'plain';
-      b.part(key+'.'+side+'.frontage');
-      const spec=buildFront(b,{type,line:north?[edge[end],edge[start]]:[edge[start],edge[end]],
+      yield {side,type,line:north?[edge[end],edge[start]]:[edge[start],edge[end]],
         shop,bays,levels,depth:8.1,seed:136+start+(north?18:0),ground:north?3.69:4.18,
-        storey:north?3.646:4.13,trim:north?0xf4e7ca:0xb96b59,paint});
-      const f=elevation(b,wall(spec.x,spec.z,spec.angle)),w=spec.width;
-      f.box('paving',0xb5a78f,w/2,.015,1,w,.036,2.12);
-      if(!north)for(let i=0;i<=spec.bays;i++){
-        const u=i*w/spec.bays;
-        f.box('skim',spec.trim,u,spec.eave/2,.088,.176,spec.eave,.145);
-        for(const y of [4.11,8.23,spec.eave-.32])
-          f.box('skim',spec.trim,u,y,.149,.289,.217,.226);
-      }
-      if(!shop)continue;
-      for(let i=0;i<Math.ceil(w/8);i++){
-        const u=w*(.247+.51*i);
-        f.box('joinery',0x634534,u,3.14,.544,.066,.086,.969);
-        for(const t of [-1,1])f.box('metal',iron,u,2.956,.641+t*.219,.034,.328,.033);
-        f.box('boards',i?0x774837:0x405244,u,2.667,.64,.111,.517,.831);
-      }
+        storey:north?3.646:4.13,trim:north?0xf4e7ca:0xb96b59,paint};
+    }
+  }
+}
+
+// Beyond the 200 m square use the shared frontage families along both
+// measured edges of Alžbetina. These are context, with provisional uses.
+function westernApproach(b){
+  const d=elevation(b),key='sk.kosice.cathedral-square.alzbetina';
+  b.part(key+'.street');
+  d.box('graniteSetts',0xa39889,-78,-.14,26,44,.28,66);
+  for(const row of westernFronts()){
+    const {side,shop}=row;
+    b.part(key+'.'+side+'.frontage');
+    const spec=buildFront(b,row);
+    const f=elevation(b,wall(spec.x,spec.z,spec.angle)),w=spec.width;
+    f.box('paving',0xb5a78f,w/2,.015,1,w,.036,2.12);
+    if(side==='south')for(let i=0;i<=spec.bays;i++){
+      const u=i*w/spec.bays;
+      f.box('skim',spec.trim,u,spec.eave/2,.088,.176,spec.eave,.145);
+      for(const y of [4.11,8.23,spec.eave-.32])
+        f.box('skim',spec.trim,u,y,.149,.289,.217,.226);
+    }
+    if(!shop)continue;
+    for(let i=0;i<Math.ceil(w/8);i++){
+      const u=w*(.247+.51*i);
+      f.box('joinery',0x634534,u,3.14,.544,.066,.086,.969);
+      for(const t of [-1,1])f.box('metal',iron,u,2.956,.641+t*.219,.034,.328,.033);
+      f.box('boards',i?0x774837:0x405244,u,2.667,.64,.111,.517,.831);
     }
   }
   // Compare the same street furniture from all three registered stations.
