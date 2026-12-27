@@ -3,9 +3,10 @@
 // openings and the nave section are a provisional photo-based interpretation.
 import {cathedralId,identify} from './ke-elisabeth-parts.js';
 import {southGable,southWindow,southGallery,southPiers,southPortal} from './ke-elisabeth-south.js';
-import {moulding,cuspedLight,ogee,piercedDiamond,romanHours,fourLightHead,drapedFigure} from './gothic.js';
+import {moulding,floralBoss,cuspedLight,ogee,piercedDiamond,romanHours,fourLightHead,drapedFigure} from './gothic.js';
 import {upperBay,southReturn,choirFacet,southLantern} from './ke-elisabeth-choir.js';
 import {westWindow,westGable,northGable,westPortal} from './ke-elisabeth-west.js';
+import {jambFigure,doorStraps} from './ke-elisabeth-jambs.js';
 import {southSteps} from './ke-elisabeth-steps.js';
 import {belfry,arcade} from './ke-elisabeth-belfry.js';
 import {matthiasTower} from './ke-elisabeth-matthias.js';
@@ -53,11 +54,18 @@ function lancet(f,x,y,z,w,h,count=3,light=glass){
 // heads, mantles and canopies without claiming to reconstruct the iconography.
 function niche(batch,f,x,y,z,size){
   const [u,,v]=f.point(x,0,z);
-  const profile=[[0,.19],[.09,.21,base],[.16,.15,pale],[.38,.12,trim],[.6,.16,pale],
-    [.69,.072,base],[.79,.096,trim],[.87,.083,trim],[.92,.01,base]];
-  turn(batch,u,v,profile.map(([h,r,c])=>[y+h*size,r*size,c]),7);
-  f.box(stone,pale,x,y+.99*size,z,.43*size,.074*size,.46*size);
-  finial(batch,u,v,y+size,.25*size);
+  // Set the drapery on a projecting polygonal corbel. The opposing
+  // figures turn their forearms in different directions.
+  turn(batch,u,v,[[-.21,.087],[-.105,.203],[-.041,.228],[0,.204]]
+    .map(([h,r])=>[y+h*size,r*size,pale,'carvedStone']),8);
+  drapedFigure(batch,f,x,y,z,size*.93,Math.round(y)+(x<0?1:0),false,true);
+  for(const side of [-1,1]){
+    const arch=t=>[x+side*.206*size*(2*Math.cos(t*pi/3)-1),y+size*(.892+.263*Math.sin(t*pi/3))];
+    moulding(f,'carvedStone',trim,arch,z+.167*size,.034*size);
+    floralBoss(f,'carvedStone',pale,x+side*.178*size,y+.921*size,z+.186*size,size*.057,5);
+  }
+  turn(batch,u,v,[[1,.249],[1.088,.284],[1.127,.243],[1.487,.039],[1.546,.081],[1.642,0]]
+    .map(([h,r])=>[y+h*size,r*size,trim,'carvedStone']),6);
 }
 
 // Carve the north portal as two narrative registers inside a stepped surround.
@@ -167,7 +175,7 @@ function relief(batch,f){
       f.box(stone,trim,a,.649,d+w*.939,.049,.139,.089);
       f.box(stone,base,a,y+h+.411,d+w*.773,.032,.726,.099);
     }
-    drape(u,y,d+.018,h,i+2,false,true);
+    jambFigure(f,u,y,d+.018,h,i);
     for(let j=-1;j<=1;j++){
       const a=u+j*.124,b=y+h+.072;
       f.arch(stone,base,a,b,d+.171,.12,.421,.141,.031,trim);
@@ -237,19 +245,8 @@ function relief(batch,f){
       }
       moulding(f,stone,pale,q=>[x+sign*(.123+.118*Math.cos(q*pi)),4.514+.207*Math.sin(q*pi)],.589,.029,9);
       f.quad(stone,pale,[x,4.73,.529],[x+sign*.165,4.716,.529],[x+sign*.152,4.918,.529],[x,4.973,.529]);
-      for(let i=0;i<4;i++){
-        const y=.852+i*.946;
-        f.strip('metal',0x3a3331,[x+sign*.767,y],[x+sign*.044,y],.307,.035);
-        for(const s of [-1,1]){
-          const curl=t=>{
-            const a=t*pi*2.36,r=.236-.176*t;
-            return [x+sign*(.377+r*Math.sin(a)),y+s*(.232-r*Math.cos(a))];
-          };
-          moulding(f,'metal',0x362e2b,curl,.311,.011,17,4);
-          for(let j=0;j<5;j++)f.ring('metal',0x584c45,...curl(.064*j),.331,.017,.014,6);
-        }
-      }
     }
+    doorStraps(f,side);
   }
 }
 
@@ -688,6 +685,14 @@ function northGallery(batch,f){
         skin([.179,.204,d],[.302,.149,d+.023],[.248,-.137,d+.098],[.184,.01,d+.164],j%2?base:pale);
       }
       f.box(piece,0x51473c,...p(.162,.163,1.696),.088,.075,.078);
+      const [ex,ey,ez]=p(.162,.163,1.696);
+      f.ring(piece,base,ex,ey,ez+.046,.047,.025,12);
+      f.ring(piece,trim,ex,ey,ez+.051,.023,.038,9);
+      skin([.118,.036,1.881],[.046,.046,1.945],[.05,.106,1.931],[.149,.129,1.842],base);
+      for(let j=0;j<3;j++){
+        const d=1.708+.055*j,w=.142-.027*j,tip=[w,-.122,d+.009];
+        skin([w+.017,-.023,d],[w-.016,-.025,d+.026],tip,tip,trim);
+      }
     }
   }
 }
@@ -748,6 +753,13 @@ function front(batch,f,w,kind){
         f.box('bandStone',pale,u,(lo+hi)/2,d/2,.629,hi-lo,d);
         f.box('bandStone',base,u,hi,d/2,.717,.133,d+.124);
         f.box('bandStone',trim,u,hi+.098,d/2,.762,.085,d+.211);
+        if(lo<5){
+          // The shafts die into a broad masonry shoulder above the
+          // darker courses, clear of the paired statues at the doors.
+          for(const [v,w,c] of [[lo+.13,.777,base],[lo+.253,.737,pale],[hi-.133,.694,base]])
+            f.box('bandStone',c,u,v,d/2,w,.122,d+.11);
+          continue;
+        }
         for(const offset of [-.243,0,.243]){
           const [a,,b]=f.point(u+offset,0,d);
           turn(batch,a,b,[[lo,.127],[lo+.19,.122,base],[lo+.268,.085,trim],

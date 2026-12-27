@@ -310,7 +310,15 @@ function porchVault(batch,f){
     [7.002,.148,trim,stone],[7.063,.13,base,stone],[7.089,.087,trim,stone],
     [7.445,.067,trim,stone],[8.018,.102,pale,stone],[8.093,.162,base,stone],[8.193,.286,pale,stone],
     [8.249,.29,trim,stone]],12);
-  leafBoss(f,[0,6.984,z],.151,pale);
+  leafBoss(f,[0,6.984,z],.176,pale);
+  // Return the leaves around the pendant so the lower edge reads
+  // against the dark vault when approaching from the square.
+  for(let i=0;i<8;i++){
+    const side=elevation(batch,wall(x,v,i*pi/4));
+    const curl=t=>[.061*Math.sin(t*pi),7.012+.271*t,.102+.087*Math.sin(pi*t)];
+    vaultRib(side,curl,.032,10,pale);
+    leafBoss(side,curl(.62),.059,trim);
+  }
   for(let i=0;i<10;i++){
     const a=i*pi/5;
     turn(batch,x+.109*Math.cos(a),v+.109*Math.sin(a),

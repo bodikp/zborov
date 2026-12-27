@@ -8,6 +8,7 @@ import {elevation,turn,wall,hip} from '../architecture/stonework.js';
 import {pavingCut,landingEdges} from '../architecture/ke-elisabeth-steps.js';
 import {buildElisabeth,elisabeth} from '../architecture/ke-elisabeth.js';
 import {michaelId,buildMichael} from '../architecture/ke-michael.js';
+import {cathedralStone} from '../materials/kosice.js';
 import {civicLibrary} from '../materials/civic.js';
 import {trees,lawns,alzbetina} from '../../places/sk/localities/kosice/plan.js';
 import {houses,westShops} from '../../places/sk/localities/kosice/fronts.js';
@@ -37,10 +38,37 @@ function urbanTower(b){
       g.box('bandStone',stone,i*3.33,1.56,1.92,.58,3.12,.66);
       g.box('bandStone',0xc5b191,i*3.33,3.06,1.92,.87,.22,.83);
     }
+    // Curved masonry between the arcade piers. Leave the passage
+    // open to the memorial stones on the inner face of the tower.
+    for(let bay=0;bay<4;bay++){
+      const u=(bay-1.5)*3.33;
+      const arch=(i,d)=>[u+1.377*Math.cos(i*Math.PI/18),2.157+.874*Math.sin(i*Math.PI/18),d];
+      for(let i=0;i<18;i++){
+        for(const d of [1.581,2.25]){
+          const a=arch(i,d),c=arch(i+1,d);
+          g.quad('skim',0xe4ddc8,a,c,[c[0],3.21,d],[a[0],3.21,d]);
+        }
+        g.quad('bandStone',stone,arch(i,1.581),arch(i,2.25),arch(i+1,2.25),arch(i+1,1.581));
+      }
+      if(Math.abs(u)<5){
+        g.box('bandStone',0x867466,u,1.12,.051,1.42,2.12,.19);
+        g.box('carvedStone',0xbaab91,u,1.12,.149,1.23,1.96,.088);
+        g.ring('carvedStone',0x726557,u,1.49,.201,.337,.054,20);
+        for(let k=0;k<5;k++)g.box('carvedStone',0xa89580,u,.49+.093*k,.201,.73+.082*Math.sin(k),.033,.031);
+      }
+    }
+    for(let k=0;k<13;k++){
+      const y=23.32+k*.206;
+      g.quad('boards',0x4f4134,[-.895,y,.145],[.895,y,.145],[.895,y+.179,.072],[-.895,y+.179,.072]);
+    }
+    for(const s of [-1,1])g.box('bandStone',stone,s*.998,24.591,.083,.126,2.894,.244);
+    g.box('bandStone',0xab9676,0,23.094,.112,2.329,.165,.424);
     g.quad('clay',roof,[-7.14,3.23,2.61],[7.14,3.23,2.61],[5.69,5,.01],[-5.69,5,.01]);
     g.box('skim',0xe4ddc8,0,3.19,1.87,14.2,.39,.73);
   }
   f.box('metal',iron,0,44,0,.15,2.33,.15);
+  turn(b,39.65,-51.23,[[44,.13],[44.27,.32,0xb8883d,'metal'],[44.55,.115,0xdab45a,'metal']],12);
+  f.box('metal',iron,0,44.936,0,.819,.067,.07);
 }
 
 function landscape(b){
@@ -121,17 +149,26 @@ function landscape(b){
     const x=i<5?42+i*3.85:17+(i-5)*2,z=i<5?48+i*1.7:-74+(i-5)*1.7;
     bed(b,wall(x,z,.38),'ke-bed-'+i,i%3?'hedge':'bank');
   }
+  // The north threshold and the western approach are lit by
+  // individual iron lanterns, clear of the processional axis.
+  for(const [x,z] of [[29.72,-30.98],[46.94,-30.1],[10.61,-15.49],[10.5,-3.34]])
+    streetLamp(b,x,z);
   for(let j=0;j<2;j++)for(let i=0;i<8;i++){
     const z=-91+i*23,x=(j?78:2)+z*.368;
     if((!j&&i===4)||(j&&i===3))continue;
-    turn(b,x,z,[[0,.23],[.42,.24,iron,'metal'],[.68,.12,iron,'metal'],[4.3,.059,iron,'metal'],
-      [4.55,.24,iron,'metal'],[5.08,.33,0xecdfbb,'enamel'],[5.37,.015,iron,'metal']],6);
+    streetLamp(b,x,z);
   }
   for(const [x,z] of [[31,22],[36,20],[71,13],[9,-65],[14,-68],[26,-78]]){
     const point=wall(x,z,-.34);
     const f=elevation(b,(u,y,d)=>point(u,y-(z>0?.9:0),d));
     for(let i=0;i<4;i++)f.box('boards',0x926241,0,.51,i*.12,2.26,.075,.1);
-    for(const u of [-.84,.84])f.box('metal',iron,u,.26,.15,.11,.52,.47);
+    for(let i=0;i<3;i++)f.box('boards',0x855033,0,.681+i*.123,.401+i*.03,2.26,.101,.054);
+    for(const u of [-.84,.84]){
+      f.box('metal',iron,u,.26,.15,.11,.52,.47);
+      f.box('metal',iron,u,.731,.477,.052,.495,.056);
+      f.box('metal',iron,u,.687,.172,.069,.065,.521);
+      f.box('metal',iron,u,.601,-.052,.054,.189,.054);
+    }
   }
 }
 
@@ -247,6 +284,15 @@ function westernApproach(b){
           shop:false,levels:2,bays:5,depth:6.5,paint:sign>0?0xe4cfac:0xcbbea4},part+'.return.'+(sign>0?'right':'left'));
       }
     }
+    // Project the rainwater goods past the cornices. The lane has a
+    // continuous drip edge but separate drops at the parcel boundaries.
+    f.box('metal',0x62564d,w/2,spec.eave+.012,.395,w,.129,.174);
+    const pipe=Math.min(.279,w*.046);
+    f.box('metal',0x6a6158,pipe,spec.eave*.5,.189,.102,spec.eave,.102);
+    for(let y=.39;y<spec.eave;y+=1.934)
+      f.box('metal',iron,pipe,y,.164,.143,.047,.193);
+    f.box('metal',0x574e46,pipe,spec.eave-.089,.274,.144,.212,.369);
+    f.box('metal',iron,pipe,.131,.255,.135,.143,.219);
     if(!shop)for(let i=0;i<=spec.bays;i++){
       const u=i*w/spec.bays;
       f.box('skim',spec.trim,u,spec.eave/2,.088,.176,spec.eave,.145);
@@ -259,6 +305,12 @@ function westernApproach(b){
       f.box('joinery',0x634534,u,3.14,.544,.066,.086,.969);
       for(const t of [-1,1])f.box('metal',iron,u,2.956,.641+t*.219,.034,.328,.033);
       f.box('boards',i?0x774837:0x405244,u,2.667,.64,.111,.517,.831);
+      for(const y of [2.407,2.921])f.box('metal',0xb19b6c,u,y,.64,.137,.045,.873);
+      for(const t of [-1,1]){
+        const sign=elevation(b,(a,y,d)=>f.point(u+t*d,y,.64+a));
+        sign.ring('metal',0xcda260,0,2.667,.062,.177,.021,20);
+        sign.ring('metal',0xcda260,0,2.667,.063,.092,.041,6);
+      }
     }
   }
   b.part(key+'.street.crossing');
@@ -364,9 +416,21 @@ export function compose({materials=true,placed}={}){
   layer('St Michael',buildMichael).userData.assetId=michaelId;
   layer('Urban Tower',urbanTower);
   layer('St Elisabeth',buildElisabeth).userData.assetId=elisabeth.assetId;
+  cathedralStone(parts['St Elisabeth']);
   const park=new T.Group();group.add(park);parts.Trees=park;
   // Reuse three crowns across the mapped positions. Sizes and species are illustrative.
   plantTrees(park,trees,.1,i=>(i>=26?3.5:6.4)+sample(i,'street')*3.3,placed);
+  // Dark foliage in the small island beside the chapel (KE-WM-192132).
+  // These clones share the original branch and leaf buffers.
+  park.children.forEach((tree,i)=>{
+    const [x,z]=trees[i];
+    if(x<39||x>43||z<30||z>33)return;
+    tree.traverse(o=>{
+      if(o.name!=='Leaves')return;
+      o.material=o.material.clone();
+      o.material.color.set(0x75414a);
+    });
+  });
   return {group,parts,dispose(){
     library?.dispose();
     group.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});

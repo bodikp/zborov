@@ -164,7 +164,7 @@ function cap(batch){
   // The four small hoods sit on the flaring lower pitch. The survey
   // constrains the peak but does not resolve the break in slope.
   const roof=[[26,3.78],[26.08,4.214,0x493f38,'metal'],[26.2,4.21,0x615856,'metal'],
-    [27.95,2.648,0x655f5e,'clay'],[32.975,.087,0x565353,'clay']];
+    [27.95,2.648,0x99583f,'clay'],[32.975,.087,0x934831,'clay']];
   courses(batch,roof);
   for(let i=0;i<8;i++){
     const [X,Z]=section(i,1);

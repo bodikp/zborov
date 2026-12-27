@@ -19,6 +19,21 @@ def light_nave(scene, *args):
         scene.render.resolution_y = round(scene.render.resolution_x / spec['aspect'])
         from cycles_common import use_view
         use_view(scene.camera, spec, spec['aspect'])
+    # Afternoon sun along Alžbetina. The visible sky keeps its
+    # photographic exposure while the diffuse hemisphere fills recesses.
+    if not bpy.data.objects.get('Clerestory 0'):
+        from mathutils import Vector
+        sun = bpy.data.objects['Late morning']
+        sun.rotation_euler = Vector((.84, .44, -.86)).to_track_quat('-Z', 'Y').to_euler()
+        sun.data.energy = 4.25
+        sun.data.angle = .029
+        graph = scene.world.node_tree
+        light = graph.nodes.new('ShaderNodeLightPath')
+        strength = graph.nodes.new('ShaderNodeMapRange')
+        strength.inputs['To Min'].default_value = 2.05
+        strength.inputs['To Max'].default_value = 1.04
+        graph.links.new(light.outputs['Is Camera Ray'], strength.inputs[0])
+        graph.links.new(strength.outputs[0], graph.nodes['Background'].inputs['Strength'])
     if bpy.data.objects.get('Clerestory 0'):
         return
     # The coloured panes have an opaque exterior. Supply approximate

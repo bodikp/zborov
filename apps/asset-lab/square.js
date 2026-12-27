@@ -21,7 +21,7 @@ const notes={
   organ:'Looking west, the pulpit changes sides. Check the three openings below the gallery against two photographs from the same 2021 visit.'
 };
 const keys=Object.keys(shots),buttons=new Map(),unavailable=new Set();
-let key='square',live,busy=false,front=null,records;
+let key='square',live,walk,busy=false,front=null,records;
 const photoLink=id=>{
   const link=node('a',id+' ↗');
   link.href='photos.html?town=kosice#'+id;
@@ -66,6 +66,7 @@ function status(message=''){
   $('status').hidden=!message;
 }
 function mode(isLive){
+  walk?.pause();
   $('model').hidden=$('liveTools').hidden=!isLive;
   $('still').hidden=isLive||unavailable.has(key);
   $('render').disabled=unavailable.has(key);
@@ -87,8 +88,17 @@ async function openModel(house=null){
   try{
     if(!live){
       status('Building the square…');
-      const {viewer}=await import('./square-live.js');
+      const [{viewer},{walkControls}]=await Promise.all([import('./square-live.js'),import('./kosice-walk.js')]);
       live=viewer($('model'),$('layers'),failed);
+      walk=walkControls($('walk'),pose=>{
+        live.pose(pose);
+        if($('viewTitle').textContent==='Cathedral walk')return;
+        $('viewTitle').textContent='Cathedral walk';
+        $('observation').textContent='Alžbetina to the west front, around the choir and back through the south square.';
+        $('references').replaceChildren();
+        $('compare').href='landmarks.html?town=kosice';
+        for(const button of buttons.values())button.setAttribute('aria-pressed','false');
+      });
     }
     front=house;
     mode(true);
@@ -122,7 +132,9 @@ keys.forEach((id,i)=>{
 });
 $('explore').onclick=()=>openModel(front);
 $('render').onclick=()=>{front=null;history.replaceState(null,'','#'+key);mode(false)};
-$('reset').onclick=()=>live.show(current());
+$('reset').onclick=()=>mode(true);
+$('model').addEventListener('pointerdown',()=>walk?.pause());
+$('model').addEventListener('wheel',()=>walk?.pause(),{passive:true});
 $('preview').onchange=()=>caption();
 $('prev').onclick=()=>select(keys[(keys.indexOf(key)+keys.length-1)%keys.length]);
 $('next').onclick=()=>select(keys[(keys.indexOf(key)+1)%keys.length]);

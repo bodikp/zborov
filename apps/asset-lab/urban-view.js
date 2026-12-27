@@ -14,12 +14,13 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
   renderer.shadowMap.needsUpdate=true;
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(48,4/3,.075,800);
   scene.background=new T.Color(0xc9d8df);
+  if(sky)scene.fog=new T.FogExp2(0xcdd6db,.00235);
   let backdrop,disposed=false;
   const ready=sky?urbanSky().then(texture=>{
     if(!texture)return;
     if(disposed){texture.dispose();return}
     scene.background=scene.environment=backdrop=texture;
-    scene.environmentIntensity=.28;
+    scene.environmentIntensity=.39;
     draw();
   }):Promise.resolve();
   const sun=new T.DirectionalLight(0xfff0db,3.55);
@@ -34,18 +35,36 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
   sun.position.copy(sun.target.position).add(new T.Vector3(...sunVector));
   const model=compose();
   model.group.updateMatrixWorld();
-  scene.add(...lights,sun,sun.target,new T.HemisphereLight(0xf7f7ff,0xcab8a2,sky?1.32:1.84),model.group);
+  scene.add(...lights,sun,sun.target,new T.HemisphereLight(0xf7f7ff,0xcab8a2,sky?1.64:1.84),model.group);
   const controls=new OrbitControls(camera,canvas);
   controls.minDistance=.45;
   controls.maxDistance=310;
-  controls.maxPolarAngle=Math.PI*.63;
+  controls.maxPolarAngle=Math.PI*(sky?.935:.63);
+  function pose(view){
+    camera.position.fromArray(view.eye);
+    camera.fov=view.fov;
+    camera.updateProjectionMatrix();
+    controls.target.fromArray(view.target);
+    controls.update();
+    draw();
+  }
   const effect=postprocess?.(renderer),display=effect||renderer;
-  let frame;
+  // Keep at most one submitted walk frame in flight. A software WebGL
+  // backend can otherwise queue seconds of old poses behind a pause.
+  const gl=renderer.getContext();
+  let frame,fence;
   function draw(){
     if(canvas.hidden||frame)return;
     frame=requestAnimationFrame(()=>{
       frame=null;
-      if(!canvas.hidden)display.render(scene,camera);
+      if(canvas.hidden||disposed)return;
+      if(fence){
+        if(gl.clientWaitSync(fence,0,0)===gl.TIMEOUT_EXPIRED){draw();return}
+        gl.deleteSync(fence);
+        fence=null;
+      }
+      display.render(scene,camera);
+      if(sky)fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
     });
   }
   function resize(){
@@ -79,19 +98,19 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
       sun.position.copy(sun.target.position).add(new T.Vector3(...(afternoon?[-154,125,103]:sunVector)));
       updateLayers();
     },
+    pose,
     show(view){
       for(const [part,input] of switches)if(!part.visible){
         part.visible=input.checked=true;
         renderer.shadowMap.needsUpdate=true;
       }
-      camera.position.fromArray(view.eye);
-      camera.fov=view.fov;
-      controls.target.fromArray(view.target);
-      controls.update();resize();draw();
+      pose(view);
+      resize();
     },
     dispose(){
       disposed=true;
       if(frame)cancelAnimationFrame(frame);
+      if(fence)gl.deleteSync(fence);
       observer.disconnect();controls.dispose();
       canvas.removeEventListener('webglcontextlost',onLoss);
       effect?.dispose();backdrop?.dispose();model.dispose();renderer.dispose();layers.replaceChildren();
