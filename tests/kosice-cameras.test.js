@@ -198,7 +198,7 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
     assert(pavingVertices>20,'Missing choir and nave paving');
     assert.equal(tints.size,1,'Continuous tiles should keep one tint across the arcade');
     for(const v of cathedralViews())assert(paths.has(v.partId),v.id+' · '+v.partId);
-    for(const [name,count] of [['north-section',18],['west-stair-and-pulpit',32]]){
+    for(const [name,count] of [['north-section',18],['west-stair-and-pulpit',32],['west-gallery',25]]){
       const guide=readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/'+name+'.md',import.meta.url),'utf8');
       const links=[...guide.matchAll(/\[`([a-z.-]+)`\]\(([^)]+)\)/g)];
       assert.equal(new Set(links.map(m=>m[1])).size,count);
@@ -940,4 +940,26 @@ test('the nave reflection preserves shifted framing and clips geometry under the
     assert(reflected.z>-1&&reflected.z<1,id);
     assert(cap.clone().setY(-.12).project(mirror).z<-1,id);
   }
+});
+
+test('independent nave and gallery inspections cover every view in both renderers',()=>{
+  const report=readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/nave-rounds.md',import.meta.url),'utf8');
+  const rounds=report.split(/^## (?:5[89]|6[0-9]) · /m).slice(1);
+  assert.equal(rounds.length,12);
+  const aisle=['KE-FM-335233','KE-WM-43591043','KE-FM-335231','KE-DSA-09','nave','organ'];
+  const loft=['KE-FM-335233','KE-WM-41185472','KE-WM-62898223','KE-WM-43599052','KE-FM-335231','organ'];
+  const fits=new Set(views.map(v=>v.id));
+  let scored=0;
+  for(const [i,round] of rounds.entries()){
+    checkReview(round,i<6?aisle:loft);
+    for(const line of round.split('\n')){
+      const [,id,output,,,,,accuracy,realism]=line.split('|').map(x=>x.trim());
+      if(!['WebGL','Cycles'].includes(output))continue;
+      if(fits.has(id)){
+        assert([accuracy,realism].every(n=>['1','2','3'].includes(n)),id);
+        scored++;
+      }else assert.deepEqual([accuracy,realism],['null','null'],id);
+    }
+  }
+  assert.equal(scored,108);
 });

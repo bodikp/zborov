@@ -26,3 +26,11 @@ At 385b148 the [reusable construction](../../../../../../../assets/architecture/
 ## The paving
 
 The [polished paving](../../../../../../../assets/material/paving/stone/diagonal/brief.md) uses eight diagonals per 3.48 m repeat. Keep the room coordinates across the nave, side aisles and choir. The field varies stone colour, surface roughness, small pits and worn joints across 128 stones. The warm tint and distribution of tones reflect the photographs only approximately. The adjoining honed limestone retains its 636 mm module. Test the narrow reflected streaks on the aisle against both ends of the church and examine joint visibility through the nearest patch of reflected light.
+
+## Light and contact
+
+The [twelve focused reviews](reviews/nave-rounds.md) compare each change in WebGL and Cycles. The pew feet now bear on the raised sill, with a stepped cap and inset panels above. Test the dark foreground in both free views and the central break in KE-FM-335233. The small loose chairs, sharp local wear and carved foliage are still simplified or absent.
+
+In the live scene [a second camera](../../../../../../../apps/asset-lab/polished-floor.js) reflects the lit geometry across the top of the flags. The camera shares the lens shift and roll of the viewer. A clipping plane excludes everything below the receiver. The view is reduced to 60% on each axis with a longest side of 512 px. Surface normals, viewing angle and local roughness alter the reflection. The reflection uses no reference pixels. It costs an additional scene draw for cameras in the nave volume, with a mipmapped half-float target. On WebGL devices without floating-point render targets this and the contact pass are skipped. The software fallback has no reflected scene. Cycles traces the same geometry and uses its own lighting. Check the closure and light at the [west entrance](west-gallery.md) in each engine.
+
+The repeated dark bands and mottled surface improved. A longer glint still loses joints toward the east in Cycles. Colour and width are inferred under changing illumination. The first physical checks should cover an uninterrupted diagonal at the break, the outermost edge of each plinth and the threshold level relative to the aisle.

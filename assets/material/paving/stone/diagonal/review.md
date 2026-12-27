@@ -1,15 +1,19 @@
 ---
-revision: "8170c39"
+revision: "af2b3c8"
 achieved:
   accuracy: 2
   realism: 1
-  coverage: 1
+  coverage: 2
 comparisons: []
 ---
 
 # Polished diagonal paving · Civic finish review
 
 [Brief](brief.md) · [Evidence](evidence.json)
+
+The [round 63 assessment](../../../../../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/reviews/nave-rounds.md) gives representative coverage at one site. The reviewer considered both ends of the aisle, the break in the pews and one diffuse lateral angle. The round 62 reviewer gave coverage 1 for the same installation. Retain both opinions. Changes to the tone distribution reduce the repeated line of dark stones. WebGL recovers a warmer reflection. The broad Cycles highlight still erases joints towards the east. The gallery and its light changed again after this assessment.
+
+## First floor study · 8170c39
 
 At 8170c39 the independent interior reviewer examined twelve WebGL and Cycles outputs and four supporting photographs for [the 2026 floor](../../../../../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/nave-floor.md). The new 308 mm size fits the opposing views better. WebGL shows more natural joint width. In Cycles the aisle loses seams through the highlight. A regular spotted pattern remains even at 24 samples in KE-FM-335233. The photos support a single installation and the two westward FM views share one visit. Prior exposure to the scene limits independence. The material has no fitted cameras of its own.
 
