@@ -1,7 +1,7 @@
 // St Elisabeth, rebuilt state. All levels here are model parameters above
 // nominal paving. See the 2026 decisions for the limits of each reconstruction.
 import {identify} from './ke-elisabeth-parts.js';
-import {moulding,ogee,openPinnacle,paintedLancets,vaultRib} from './gothic.js';
+import {moulding,ogee,openPinnacle,paintedLancets,vaultRib,fourLightHead} from './gothic.js';
 import {armStar,choirVault} from './ke-elisabeth-vaults.js';
 import {oratory,stairFront} from './ke-elisabeth-oratory.js';
 import {fittings} from './ke-elisabeth-fittings.js';
@@ -128,9 +128,12 @@ function arcades(batch,southWall,northWall){
           // the raised sill and the tracery entirely inside that reveal.
           const f=face(batch,x-facing*.418,z,facing*pi/2);
           identify(batch,arm);
-          f.box('skim',0xe3dac8,0,17.81,-.089,10.42,11.8,.239);
+          // Respect the depth of the recessed four-light east head.
+          // An uncut thick lining would cover the outside glass.
+          const four=side<0&&facing>0;
+          f.box('skim',0xe3dac8,0,17.81,four?-.013:-.089,10.42,11.8,four?.081:.239);
           identify(batch,arm+'.clerestory.'+(facing===1?'east':'west'));
-          transeptLight(f,side<0&&facing<0);
+          transeptLight(f,side<0&&facing<0,four);
           identify(batch,arm);
           // Use the same pier centres and cosine section as the two adjoining
           // aisle cells. Adjacent halves share a seam at the middle pier.
@@ -203,7 +206,7 @@ function arcades(batch,southWall,northWall){
 
 // The short glazed heads light the transept above blind panels. The
 // northwest bay is blind even at the head in KE-FM-335227 and KE-DSA-07.
-function transeptLight(f,blind){
+function transeptLight(f,blind,four){
   const w=2.98;
   for(const y of [12.11,14.63]){
     f.box(stone,ash,0,y,.071,10.38,.116,.109);
@@ -219,7 +222,8 @@ function transeptLight(f,blind){
   }
   if(blind){
     f.arch('skim',0xc1b18e,0,17.6,.108,w,3.87,2.24,.141,ash);
-  }else glass(f,0,17.6,w,3.87,3);
+  }else if(four)fourLightHead(f,0,17.6,.093,w,3.87,'leadedLight',0xffffff);
+  else glass(f,0,17.6,w,3.87,3);
   for(let i=-1;i<=1;i++){
     const u=i*w/3;
     f.arch('skim',0xcabda6,u,14.691,.064,w/3-.061,2.881,.71,.081,ash);

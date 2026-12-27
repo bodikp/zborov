@@ -2,7 +2,7 @@
 // First-cycle height grids and roof parts constrain the silhouette. Profiles,
 // openings and the nave section are a provisional photo-based interpretation.
 import {cathedralId,identify} from './ke-elisabeth-parts.js';
-import {moulding,ogee,piercedDiamond,romanHours} from './gothic.js';
+import {moulding,ogee,piercedDiamond,romanHours,fourLightHead} from './gothic.js';
 import {interior,pavementTint} from './ke-elisabeth-interior.js';
 import {elevation,turn,wall,hip} from './stonework.js';
 
@@ -898,10 +898,12 @@ function front(batch,f,w,kind){
       // A second narrow margin at the foot screens the near statues.
       for(const [lo,hi,d] of [[.116,.723,2.24],[.723,4.722,2.031],[4.722,9.311,1.887]]){
         const u=side*3.984;
-        f.box('bandStone',pale,u,(lo+hi)/2,d/2,.326,hi-lo,d);
+        f.box('bandStone',lo<1?base:pale,u,(lo+hi)/2,d/2,.326,hi-lo,d);
         f.box('bandStone',trim,u,hi,d/2,.387,.104,d+.126);
-        if(lo<1)for(let j=0;j<Math.floor((hi-lo)/.433);j++)
+        if(lo<1)for(let j=0;j<Math.floor((hi-lo)/.433);j++){
+          f.box('bandStone',j%3?0x736c68:0x958980,u-side*.156,lo+.214+j*.433,d*.5,.043,.427,d-.004);
           f.box('bandStone',j%3?0x756f6b:0x908072,u,lo+.214+j*.433,d,.319,.427,.05);
+        }
       }
       buttress(batch,f,4.966*side,h+.58,1.307);
       for(const t of [-1,1]){
@@ -1196,6 +1198,55 @@ function rail(f,w,y,z,n,h){
   f.box('bandStone',pale,w/2,y,z,.115,h,.188);
 }
 
+// A recessed stone return surrounds a single four-light window. The
+// interior and exterior share a sill, a centre and the same traceries.
+function eastReturn(f,u){
+  const y=17.6,top=21.47,r=1.49,spring=19.372,lo=11.99,hi=23.39;
+  f.box(stone,pale,u,(lo+y)/2,-.2,9.74,y-lo,.4);
+  for(const s of [-1,1]){
+    const outer=s>0?4.86:4.88;
+    f.box(stone,pale,u+s*(outer+1.804)/2,(y+hi)/2,-.2,outer-1.804,hi-y,.4);
+    const profile=(t,d)=>[u+s*(r+d)*(2*Math.cos(t*pi/3)-1),
+      spring+(top-spring+d*1.177)*Math.sin(t*pi/3)/.8660254];
+    for(const [a,b,z,v] of [[0,.076,-.271,-.21],[.076,.181,-.21,-.19],[.181,.233,-.19,-.059],[.233,.316,-.059,0]]){
+      f.quad('bandStone',pale,[u+s*(r+a),y,z],[u+s*(r+b),y,v],
+        [u+s*(r+b),spring,v],[u+s*(r+a),spring,z]);
+      for(let j=0;j<18;j++){
+        const A=profile(j/18,a),B=profile(j/18,b),C=profile((j+1)/18,b),D=profile((j+1)/18,a);
+        f.quad('bandStone',pale,[...A,z],[...B,v],[...C,v],[...D,z]);
+        if(v===0)f.quad(stone,pale,[...B,v],[...C,v],[C[0],hi,0],[B[0],hi,0]);
+      }
+    }
+    moulding(f,'bandStone',pale,q=>profile(q,.174),-.143,.043,18);
+    f.box('bandStone',pale,u+s*1.664,(spring+y)/2,-.142,.083,spring-y,.09);
+  }
+  fourLightHead(f,u,y,-.266,2*r,top-y,'glass',0x536479);
+  f.box('bandStone',trim,u,17.532,-.054,3.681,.156,.508);
+}
+
+// Thin crockets rise between the two northern lights above the street.
+function northAislePier(batch,f,x){
+  identify(batch,'exterior.aisles.north.paired.pier');
+  for(const [lo,hi,d,w,c] of [[.093,4.03,1.67,1.027,base],[4.03,6.353,1.531,.866,pale],[6.353,10.34,1.354,.755,trim]]){
+    f.box('bandStone',c,x,(lo+hi)/2,d/2,w,hi-lo,d);
+    f.box('bandStone',pale,x,hi,d/2,w+.121,.118,d+.158);
+    f.box('bandStone',base,x,hi+.106,d/2,w+.075,.063,d+.132);
+  }
+  for(const s of [-1,1]){
+    f.box('carvedStone',pale,x+s*.276,8.463,1.372,.072,3.922,.135);
+    moulding(f,'carvedStone',pale,q=>[x+s*.284*(2*Math.cos(q*pi/3)-1),9.417+1.012*Math.sin(q*pi/3)],1.413,.048,12);
+    for(let j=0;j<9;j++){
+      const a=x+s*(.431-.049*j),y=9.925+.258*j;
+      f.strip('carvedStone',pale,[a,y],[a+s*.121,y+.142],1.366,.052);
+      f.ring('carvedStone',base,a+s*.114,y+.16,1.39,.071,.058,9);
+    }
+  }
+  const [u,,v]=f.point(x,0,1.143);
+  turn(batch,u,v,[[10.39,.31],[10.634,.269,pale],[11.654,.233,trim],
+    [11.721,.311,base],[11.899,.217,pale],[13.37,.141,trim]],8);
+  finial(batch,u,v,13.368,.896);
+}
+
 function bay(batch,f,w,upper,blind=false,paired=false){
   const y=upper?12.02:.04,h=upper?11.38:11.97;
   f.box(stone,pale,0,y+h/2,-.27,w+.02,h,.54);
@@ -1346,7 +1397,12 @@ function aisle(batch,points){
     const blind=points===aisles[3]&&(j===2||j===3);
     const paired=points===aisles[2]||points===aisles[3]&&j===points.length-1;
     identify(batch,blind?'exterior.aisles.north.blocked':paired?'exterior.aisles.north.paired':'exterior.aisles');
-    bay(batch,face(batch,...mid,angle),w,false,blind,paired);
+    const outer=face(batch,...mid,angle);
+    bay(batch,outer,w,false,blind,paired);
+    if(points===aisles[2]&&j===1){
+      northAislePier(batch,outer,w*.5);
+      identify(batch,'exterior.aisles.north.paired');
+    }
     // Interior lights are the inward faces of the same bays.
     if(!blind)lancet(face(batch,...mid,angle+pi),0,2.2,.57,w*(paired?.371:.52),8.06,2,0x93613b);
     const roof=p=>[p[0],12.15,p[1]];
@@ -1431,20 +1487,20 @@ export function buildElisabeth(batch){
       // A doubled face here gave a black joint from the west.
       const key='exterior.transept.north.clerestory.',u=-sign*(length-10.38);
       identify(batch,key+(sign<0?'west':'east'));
-      f.box(stone,pale,-sign*(length-5.5+.66)/2,17.69,-.2,length-5.5-.66,11.4,.4);
+      if(sign<0)f.box(stone,pale,-sign*(length-5.5+.66)/2,17.69,-.2,length-5.5-.66,11.4,.4);
       f.box('bandStone',pale,sign*-.371,17.69,.073,.927,11.4,.214);
       f.box('bandStone',base,u,14.656,.054,10.487,.122,.151);
       f.box('bandStone',pale,u,22.921,.068,10.487,.186,.253);
       if(sign<0){
-        f.arch('bandStone',0xc7bcad,u,14.701,.038,2.98,6.77,2.24,.075,base);
+        f.arch('bandStone',0xa89f91,u,14.701,.038,2.98,6.77,2.24,.075,base);
         for(const s of [-1,1]){
           const path=q=>[u+s*1.662*(2*Math.cos(q*pi/3)-1),19.238+2.911*Math.sin(q*pi/3)];
-          moulding(f,'bandStone',pale,path,.107,.066,14);
+          moulding(f,'bandStone',base,path,.084,.112,14);
+          moulding(f,'bandStone',pale,path,.193,.047,14);
           f.box('bandStone',pale,u+s*1.662,16.958,.091,.13,4.589,.156);
         }
       }else{
-        lancet(f,u,17.6,.086,2.98,3.87,3);
-        for(let i=-1;i<=1;i++)f.arch('bandStone',pale,u+.993*i,14.731,.111,.911,2.714,.76,.081,trim);
+        eastReturn(f,u);
       }
       rail(face(batch,38.7+sign*5.5,-19.88,-sign*pi/2),10.401,23.72,.112,9,.857);
 

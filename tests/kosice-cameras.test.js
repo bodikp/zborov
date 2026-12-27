@@ -245,6 +245,17 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
       assert.equal(partAt(hit),cathedralId+'.exterior.transept.north.clerestory.'+(sign<0?'west':'east'));
       assert.equal(hit.object.name.endsWith(' · glass'),sign>0);
     }
+    // Look between the bars on both faces. The glazing sits behind
+    // the jamb and in front of the interior lining at all four lights.
+    for(const i of [-1.5,-.5,.5,1.5]){
+      const z=-19.88+i*.745;
+      for(const sign of [-1,1]){
+        const [hit]=new Raycaster(new Vector3(44+sign,18.36,z),new Vector3(-sign,0,0)).intersectObject(church);
+        assert.equal(partAt(hit),cathedralId+(sign>0?'.exterior.':'.interior.')+'transept.north.clerestory.east');
+        assert(hit.object.name.endsWith(sign>0?' · glass':' · leadedLight'));
+        assert(hit.point.x<44.1&&hit.point.x>43.60);
+      }
+    }
     for(const name of ['exterior.roof.crossing-spire','exterior.roof.crossing-spire.lantern',
       'exterior.roof.crossing-spire.pinnacles','interior.crossing.chairs',
       'interior.crossing.chandelier','interior.crossing.chandelier.upper-crown',

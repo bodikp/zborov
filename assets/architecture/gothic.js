@@ -211,3 +211,36 @@ export function romanHours(f,y,z,scale,ink,fourStrokes=false){
     }
   }
 }
+
+// Four lancets below a net of lozenges. The two faces follow the same
+// profile and pitch. The backing material changes with the viewing side.
+export function fourLightHead(f,x,y,z,w,h,pane,colour){
+  const edge='carvedStone',pale=0xe6dcc9,shade=0xa79c8c,pi=Math.PI;
+  const rise=h*.542,spring=y+h-rise,pitch=w/4;
+  f.arch(pane,colour,x,y,z,w,h,rise);
+  for(let i=0;i<4;i++){
+    const u=x+(i-1.5)*pitch,b=spring+(i===0||i===3?.064:-.107);
+    if(i){
+      f.box(edge,shade,u-pitch/2,(spring+y)/2,z+.036,.107,spring-y,.156);
+      f.box(edge,pale,u-pitch/2,(spring+y)/2,z+.141,.064,spring-y,.067);
+    }
+    for(let j=1;j<6;j++)f.pane('metal',0x514a42,u,y+j*.305,z+.019,pitch-.065,.017);
+    for(const sign of [-1,1]){
+      const arc=t=>[u+sign*pitch*(Math.cos(t*pi/3)-.5),b+.573*Math.sin(t*pi/3)];
+      moulding(f,edge,pale,arc,z+.092,.058,12);
+      const lobe=q=>[u+sign*(.176+.139*Math.cos(q*pi*1.056)),b+.172*Math.sin(q*pi*1.056)];
+      moulding(f,edge,pale,lobe,z+.066,.037,9);
+      f.pane('metal',0x77716a,u+sign*.111,y+.841,z+.018,.012,1.673);
+    }
+  }
+  for(const [u,v,a,b] of [[0,.854,.791,.837],[0,.61,.72,.76],
+    [-.287,.568,.751,.801],[.287,.568,.751,.801],[-.157,.746,.872,.773],[.157,.746,.872,.773],
+    [-.16,.52,.648,.597],[.16,.52,.648,.597]]){
+    piercedDiamond(f,x+w*u,y+h*(1-rise/h+v*rise/h)-.097,z+.017,a,b,.116);
+  }
+  for(const s of [-1,1]){
+    moulding(f,edge,pale,q=>[x+s*w*.5*(2*Math.cos(q*pi/3)-1),spring+rise*Math.sin(q*pi/3)/.8660254],z+.09,.061,21);
+    moulding(f,edge,pale,q=>[x+s*w*(.47-.47*q),spring+.398+1.279*q*q],z+.119,.056,14);
+    moulding(f,edge,pale,q=>[x+s*w*(.269-.269*q*q),spring+.18+.901*q],z+.116,.05,10);
+  }
+}
