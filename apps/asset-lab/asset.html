@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
+  <title>Asset library · Zborov Lab</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="study-nav.css">
+  <link rel="stylesheet" href="asset.css">
+</head>
+<body>
+  <header class="studyNav" data-section="assets">
+    <a href="./" class="brand"><img src="mark.svg" width="32" height="32" alt="">Zborov Lab</a>
+    <button id="lang" type="button">SK</button>
+  </header>
+  <script type="module" src="study-nav.js"></script>
+  <main>
+    <aside id="library">
+      <form id="filters" role="search">
+        <div class="line">
+          <h2 data-sk="Knižnica">Library</h2><span id="count"></span>
+          <button type="reset" data-sk="Zrušiť">Clear</button>
+        </div>
+        <input name="q" id="search" type="search" autocomplete="off">
+        <div class="line"><select name="kind"></select><select name="location"></select></div>
+      </form>
+      <nav id="list" aria-label="Assets"></nav>
+      <a id="reviews" href="reviews.html" data-sk="Všetky hodnotenia ↗">All reviews ↗</a>
+    </aside>
+    <section id="detail">
+      <button id="browse" aria-controls="library" aria-expanded="false" data-sk="Prehľadávať knižnicu">Browse library</button>
+      <div id="heading"></div>
+      <div id="workspace">
+        <section id="viewer">
+          <div id="stage"></div>
+          <div class="toolbar" id="views"></div>
+          <div class="toolbar" id="tools"></div>
+          <div id="message" role="status"></div>
+        </section>
+        <aside id="inspector"><div id="tabs"></div><div id="panel"></div></aside>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="asset.js"></script>
+</body>
+</html>

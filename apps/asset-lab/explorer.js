@@ -24,7 +24,7 @@ const routes={
 };
 const builders=['buildTree','buildPatch','buildHouse','createAsset','buildFront','finishMaps','makeTile','civicTile','surface','gardenShrub'];
 const pretty=k=>k.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/^./,c=>c.toUpperCase());
-export function explorer(api,assets,{tr,el,link,repo}){
+export function explorer(api,assets,{tr,el,link,repo,assetURL}){
   const index=new Map(assets.map(a=>[a.id,a]));
   const ctx=new Map(api.contexts.map(c=>[c.id,c]));
   const name=id=>{
@@ -45,7 +45,8 @@ export function explorer(api,assets,{tr,el,link,repo}){
   };
   function url(id){
     const c=ctx.get(id);
-    if(c)return c.href??repo+c.dir+'/'+(id.startsWith('world:')?'world':'scene')+'.json';
+    if(c)return c.href?.startsWith('#')?'./'+c.href:c.href??repo+c.dir+'/'+(id.startsWith('world:')?'world':'scene')+'.json';
+    if(assetURL)return assetURL(id);
     return '?open='+encodeURIComponent(id)+'&q='+encodeURIComponent(id)+tr('','&lang=sk');
   }
   const text=k=>tr(pretty(String(k)),controls[k]??pretty(String(k)));
@@ -76,7 +77,7 @@ export function explorer(api,assets,{tr,el,link,repo}){
         const {role,id:local,slot,preset,slots,style,on,weight}=item;
         const label=[slot,style==null?null:tr('Layout ','Zostava ')+(style+1),local,preset,slots?.join(', '),
           on?'→ '+on:null,weight?Math.round(100*weight)+'%':null,item.count?'× '+item.count:null].filter(Boolean).join(' · ');
-        if(role==='footprint'||role==='roof'&&item.parent.startsWith('world:'))link(list,label,'?q='+encodeURIComponent(local)+tr('','&lang=sk'));
+        if(role==='footprint'||role==='roof'&&item.parent.startsWith('world:'))link(list,label,'reviews.html?q='+encodeURIComponent(local)+tr('','&lang=sk'));
         else el(list,'span',label);
       }
     }
@@ -124,7 +125,7 @@ export function explorer(api,assets,{tr,el,link,repo}){
         el(d,'summary',key).title=id;
         if(part){
           const links=el(d,'div',null,'links');
-          link(links,id,'?open='+encodeURIComponent(owner)+'&q='+encodeURIComponent(id)+tr('','&lang=sk'));
+          link(links,id,'reviews.html?open='+encodeURIComponent(owner)+'&q='+encodeURIComponent(id)+tr('','&lang=sk'));
           for(const mat of part.materials)link(links,name(mat),url(mat));
           const basic={metal:['Metal','Kov'],glass:['Glass','Sklo']};
           for(const key of part.basic)el(links,'span',tr('Basic finish · ','Základný povrch · ')+
@@ -136,10 +137,7 @@ export function explorer(api,assets,{tr,el,link,repo}){
     }
     branch(root,owner,tree.children);
   }
-  function inspect(cell,a){
-    const model=api.get(a.id), {parameters:defs,entry:{export:builder,key}}=model;
-    const presets=api.presets(a.id),presetIds=Object.keys(presets);
-    const active=builders.includes(builder),body=el(cell,'div',null,'inspect');
+  function trace(body,a){
     const info=el(body,'div',null,'trace');
     link(info,tr('Asset record','Záznam objektu'),repo+a.dir+'/asset.json');
     const parts=api.parts(a.id);
@@ -159,6 +157,12 @@ export function explorer(api,assets,{tr,el,link,repo}){
       const row=el(info,'div',null,'links worlds');
       for(const id of worlds.sort())link(row,name(id),url(id));
     }
+  }
+  function inspect(cell,a){
+    const model=api.get(a.id), {parameters:defs,entry:{export:builder,key}}=model;
+    const presets=api.presets(a.id),presetIds=Object.keys(presets);
+    const active=builders.includes(builder),body=el(cell,'div',null,'inspect');
+    trace(body,a);
     if(!active&&!Object.keys(defs).length)return;
     const area=el(body,'div',null,'workbench');
     const action=el(area,'div',null,'links');
@@ -175,11 +179,11 @@ export function explorer(api,assets,{tr,el,link,repo}){
     el(instance,'summary',tr('Selected settings · JSON','Vybrané nastavenia · JSON'));
     const snippet=el(instance,'pre');
     const describe=()=>{snippet.textContent=JSON.stringify(selection(),null,2)};
-    function redraw(){
+    async function redraw(){
       describe();
       if(!preview)return;
       try{
-        preview.show(api,selection());
+        await preview.show(api,selection());
         message.textContent=tr('Drag to orbit · Scroll to zoom · Temporary settings','Ťahaním otočíte · Kolieskom priblížite · Dočasné nastavenia');
       }catch(error){message.textContent=error.message;console.error(error)}
     }
@@ -218,54 +222,60 @@ export function explorer(api,assets,{tr,el,link,repo}){
       populate();mount?.update();redraw();
     };
     function populate(){
-      choices.replaceChildren();
-      function field(label){const row=el(choices,'label');el(row,'span',label);return row}
-      if(presetIds.length){
-        const picker=el(field(tr('Preset','Predvoľba')),'select');
-        picker.name='preset';
-        for(const [i,id] of presetIds.entries()){
-          const hint=tr(model.presetLabels?.[i],null);
-          picker.add(new Option(id+(hint?' · '+hint:''),id));
-        }
-        picker.value=preset;
-        picker.onchange=()=>reset(picker.value);
-      }
-      const current=active||mount?api.resolve(selection()).parameters:{};
-      for(const [k,d] of Object.entries(defs)){
-        const v=current[k]??d.default;
-        const title=tr(d.en,d.sk)??text(k);
-        const row=field(title+(d.unit?' · '+d.unit:''));
-        const opts=d.choices??(d.type==='boolean'?[false,true]:null);
-        if(!active&&!mount){
-          const desc=opts?.join(' / ')??([d.min,d.max].filter(n=>n!=null).join(' – ')||d.type);
-          el(row,'small',[desc,d.default==null?'':tr('Default ','Predvolené ')+d.default].filter(Boolean).join(' · '));
-          continue;
-        }
-        let input;
-        const format=o=>d.type==='asset'?name(o):typeof o==='boolean'?(o?tr('Yes','Áno'):tr('No','Nie')):text(o);
-        if(opts){
-          input=el(row,'select');
-          if(d.default===undefined&&!d.required)input.add(new Option('—',''));
-          for(const o of opts)input.add(new Option(format(o),o));
-        }else{
-          input=el(row,'input');
-          input.type=d.type==='string'?'text':'number';
-          if(input.type==='number'){
-            input.step=d.step??(d.type==='integer'?1:'any');
-            for(const attr of ['min','max'])if(d[attr]!=null)input[attr]=d[attr];
-            input.title=[d.min,d.max].join(' – ');
-          }
-        }
-        input.name=k;input.value=v??'';
-        input.onchange=()=>{
-          if(!input.checkValidity()||(!opts&&!input.value)){input.reportValidity();return}
-          if(opts&&input.value==='')delete overrides[k];
-          else overrides[k]=opts?opts.find(o=>String(o)===input.value):input.type==='number'?input.valueAsNumber:input.value;
-          mount?.update();redraw();
-        };
-      }
+      settings(choices,a,selection(),active||mount,reset,()=>{mount?.update();redraw()});
     }
     populate();describe();
   }
-  return {inputs,inspect,lookup,clear};
+  function settings(choices,a,state,editable,reset,changed){
+    const model=api.get(a.id),defs=model.parameters,presetIds=Object.keys(api.presets(a.id));
+    const {parameters:overrides,preset}=state;
+    choices.replaceChildren();
+    function field(label){const row=el(choices,'label');el(row,'span',label);return row}
+    if(presetIds.length){
+      const picker=el(field(tr('Preset','Predvoľba')),'select');
+      picker.name='preset';
+      for(const [i,id] of presetIds.entries()){
+        const hint=tr(model.presetLabels?.[i],null);
+        picker.add(new Option(id+(hint?' · '+hint:''),id));
+      }
+      picker.value=preset;
+      picker.onchange=()=>reset(picker.value);
+    }
+    const current=editable?api.resolve(state).parameters:{};
+    for(const [k,d] of Object.entries(defs)){
+      const v=current[k]??d.default;
+      const title=tr(d.en,d.sk)??text(k);
+      const row=field(title+(d.unit?' · '+d.unit:''));
+      const opts=d.choices??(d.type==='boolean'?[false,true]:null);
+      if(!editable){
+        const desc=opts?.join(' / ')??([d.min,d.max].filter(n=>n!=null).join(' – ')||d.type);
+        el(row,'small',[desc,d.default==null?'':tr('Default ','Predvolené ')+d.default].filter(Boolean).join(' · '));
+        continue;
+      }
+      let input;
+      const format=o=>d.type==='asset'?name(o):typeof o==='boolean'?(o?tr('Yes','Áno'):tr('No','Nie')):text(o);
+      if(opts){
+        input=el(row,'select');
+        if(d.default===undefined&&!d.required)input.add(new Option('—',''));
+        for(const o of opts)input.add(new Option(format(o),o));
+      }else{
+        input=el(row,'input');
+        input.type=d.type==='string'?'text':'number';
+        if(input.type==='number'){
+          input.step=d.step??(d.type==='integer'?1:'any');
+          for(const attr of ['min','max'])if(d[attr]!=null)input[attr]=d[attr];
+          input.title=[d.min,d.max].join(' – ');
+        }
+      }
+      input.name=k;input.value=v??'';
+      if(assetURL&&d.type==='asset'&&v)link(row,name(v)+' ↗',assetURL(v));
+      input.onchange=()=>{
+        if(!input.checkValidity()||(!opts&&!input.value)){input.reportValidity();return}
+        if(opts&&input.value==='')delete overrides[k];
+        else overrides[k]=opts?opts.find(o=>String(o)===input.value):input.type==='number'?input.valueAsNumber:input.value;
+        changed();
+      };
+    }
+  }
+  return {inputs,inspect,lookup,clear,trace,settings};
 }

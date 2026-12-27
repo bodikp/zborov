@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {relative,join,dirname} from 'node:path';
 import {Group} from 'three';
-import {records} from './reconstruction.mjs';
+import {records,entryFile} from './reconstruction.mjs';
 import {reviewData} from './review-summary.mjs';
 import {catalogue} from '../packages/catalogue/usage.js';
 import {roomChildren} from '../packages/catalogue/bindings.js';
@@ -37,7 +37,9 @@ export async function buildCatalogue(regional, index=reviewData({drafts:true})) 
   const models=[...assets.values()].map(({record:a,folder})=>{
     const {id,aliases,entry:{key,year,export:builder},parameters,presets,presetLabels,children}=a;
     const {scope,era}=info.get(id);
-    return {id,aliases,entry:{key,year,export:builder},parameters,presets,presetLabels,children,scope,era};
+    const module=relative('.',entryFile({record:a,folder})).replaceAll('\\','/');
+    const civic=a.kind==='landmark' && /^assets\/architecture\/[a-z0-9-]+\.js$/.test(module);
+    return {id,aliases,entry:{key,year,export:builder,...(civic?{module}:{})},parameters,presets,presetLabels,children,scope,era};
   });
   const api=createRegistry(models);
   const selectors=new Map();

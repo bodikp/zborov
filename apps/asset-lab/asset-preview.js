@@ -21,10 +21,40 @@ import {createAsset} from './assets/household/catalog.js';
 import {furnish} from './assets/household/households.js';
 import {surface,enableTextures} from './assets/household/surfaces.js';
 
-function subject(api,selection){
+export const standardBuilders=['buildTree','buildPatch','buildHouse','createAsset','buildFront',
+  'finishMaps','makeTile','civicTile','surface','gardenShrub','cast'];
+export const supports=({entry})=>!!entry.module || standardBuilders.includes(entry.export);
+
+async function subject(api,selection,context){
+  const {view}=context;
   const {asset,parameters:p}=api.resolve(selection);
   const {entry:{export:builder,key},era}=api.get(asset);
   const root=new T.Group();
+  const entry=api.get(asset).entry;
+  if(entry.module){
+    const mod=await import('./'+entry.module);
+    const b=construction(),lib=civicLibrary();
+    const draw=mod[builder];
+    if(typeof draw!=='function')throw Error('Missing model builder '+builder);
+    const {weathered}=await import('./assets/architecture/wall-weathering.js');
+    const aged=entry.module.endsWith('/presov.js');
+    draw(aged?weathered(b):b);
+    b.finish(root,lib.regular,{label:key});
+    lib.apply(root);
+    if(aged)for(const mesh of root.children)if(mesh.name.endsWith(' · glass')){
+      mesh.material.roughness=.154;
+      mesh.material.metalness=.23;
+    }
+    return {root,dispose:()=>lib.dispose()};
+  }
+  if(builder==='cast'){
+    const {loadCast}=await import('./cast-view.js');
+    const {cast}=await import('./assets/life/cast.js');
+    const entry=cast.flatMap(f=>f.entries).find(e=>e.id===key);
+    const body=await loadCast({...context,entry,options:p});
+    body.setup(view==='model'?'body':view);
+    return body;
+  }
   if(builder==='buildTree'){
     const tree=buildTree(key,p.size,createMaterials(key),variants.indexOf(p.shape));
     const g=tree.leaves.geometry,{position,uv}=g.attributes;
@@ -54,6 +84,7 @@ function subject(api,selection){
     if(lib.regular)lib.apply(root);
     return {root,dispose:()=>lib.dispose()};
   }
+  if(!['makeTile','civicTile','finishMaps','surface'].includes(builder))throw Error('Unsupported model '+builder);
   const wall=builder!=='makeTile',plane=new T.PlaneGeometry(1.2,1.2);
   plane.userData.metric=true;
   const material=builder==='surface'?(enableTextures(),surface(p.name)):new T.MeshStandardMaterial({side:T.DoubleSide});
@@ -88,10 +119,17 @@ export function prepare(container){
   const sun=new T.DirectionalLight(0xfff2d2,2.6);
   sun.position.set(-4,7,5);
   scene.add(sun,new T.HemisphereLight(0xd5ebff,0xf6ebd2,1.85));
-  let frameId;
+  let frameId,current,tick,sequence=0,closed=false;
   const render=()=>{
-    if(frameId!=null)return;
-    frameId=requestAnimationFrame(()=>{frameId=null;renderer.render(scene,camera)});
+    if(closed||frameId!=null)return;
+    frameId=requestAnimationFrame(now=>{
+      frameId=null;
+      if(current?.draw){
+        current.draw(Math.min(.06,(now-(tick??now))/1000));
+        tick=now;
+        if(current.playing)render();
+      }else renderer.render(scene,camera);
+    });
   };
   controls.addEventListener('change',render);
   function resize(){
@@ -105,11 +143,11 @@ export function prepare(container){
   }
   const observer=new ResizeObserver(resize);
   observer.observe(container);
-  let current;
-  function clear(){
-    if(!current)return;
-    current.root.removeFromParent();
-    current.root.traverse(o=>{
+  function release(model){
+    if(!model)return;
+    if(model.draw){model.dispose();return}
+    model.root.removeFromParent();
+    model.root.traverse(o=>{
       o.geometry?.dispose();
       if(o.isInstancedMesh)o.dispose();
       if(o.material)for(const m of [o.material].flat()){
@@ -117,15 +155,25 @@ export function prepare(container){
         m.dispose();
       }
     });
-    current.dispose?.();
-    current=null;
+    model.dispose?.();
   }
-  function show(api,selection){
-    const next=subject(api,selection);
-    clear();
+  async function show(api,selection,view='model'){
+    const token=++sequence;
+    const nav={set(){},orbit:controls};
+    const next=await subject(api,selection,{scene,camera,renderer,nav,notify:render,view});
+    if(closed||token!==sequence){release(next);return}
+    release(current);
     current=next;
+    tick=null;
+    camera.fov=36;
+    camera.near=.01;camera.far=1000;
+    controls.minDistance=.01;controls.maxDistance=2000;
     scene.add(next.root);
     resize();
+    if(next.frame){
+      next.start?.();next.frame();controls.saveState();render();
+      return next;
+    }
     const box=new T.Box3().setFromObject(next.root);
     if(box.isEmpty())throw Error('Empty model');
     const size=box.getSize(new T.Vector3()),target=box.getCenter(new T.Vector3());
@@ -148,8 +196,9 @@ export function prepare(container){
     camera.updateProjectionMatrix();
     controls.minDistance=scale*.04;controls.maxDistance=d*4;
     controls.update();controls.saveState();render();
+    return next;
   }
   return {show,reset:()=>controls.reset(),dispose(){
-    observer.disconnect();cancelAnimationFrame(frameId);controls.dispose();clear();canvas.remove();
+    closed=true;observer.disconnect();cancelAnimationFrame(frameId);controls.dispose();release(current);canvas.remove();
   }};
 }

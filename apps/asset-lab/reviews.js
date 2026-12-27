@@ -1,6 +1,6 @@
 import {catalogue} from './packages/catalogue/usage.js';
 import {explorer} from './explorer.js';
-import {species} from './assets/vegetation/catalog.js';
+import {slovak} from './asset-labels.js';
 
 const repo = 'https://github.com/bodikp/zborov/blob/main/';
 const form = document.querySelector('#filters');
@@ -11,26 +11,6 @@ const params = new URLSearchParams(location.search);
 const language = document.querySelector('#lang');
 let sk = params.get('lang') === 'sk';
 const tr = (en, slovak) => sk ? slovak : en;
-const slovak = {
-  Activities:'Činnosti', Animals:'Zvieratá', Buildings:'Budovy', Components:'Stavebné prvky',
-  Infrastructure:'Infraštruktúra', Landmarks:'Pamiatky', Materials:'Materiály', Objects:'Predmety',
-  People:'Ľudia', Vegetation:'Vegetácia', Examples:'Príklady', Slovakia:'Slovensko',
-  'Bardejov district':'Okres Bardejov', shared:'spoločné', undated:'bez dátumu', base:'základ',
-  'Pecking grain':'Zobanie zrna', 'Raking hay':'Hrabanie sena', 'Table conversation':'Rozhovor pri stole',
-  'Bay horse':'Hnedák', Beagle:'Bígl', 'Dairy cow':'Dojnica', Hens:'Sliepky',
-  'Building parts':'Stavebné prvky',
-  'Bridge spans':'Mosty', Gateway:'Brána', 'St Elisabeth':'Dóm sv. Alžbety',
-  'Kamenec footbridge':'Lávka cez Kamenec', 'Rákóczi manor':'Rákociho kaštieľ',
-  'Šerédy manor':'Šerédyho kaštieľ', 'St Anne’s Chapel':'Kaplnka sv. Anny',
-  'St John of Nepomuk':'Sv. Ján Nepomucký', 'St Margaret':'Kostol sv. Margity',
-  'St Sophia':'Kostol sv. Žofie', 'Timber belfry':'Drevená zvonica',
-  'Residential finishes':'Povrchy domov', 'Civic finishes':'Mestské povrchy',
-  'Household surfaces':'Materiály domácnosti', 'Surface tiles':'Povrchy',
-  'Architectural finishes':'Architektonické povrchy', 'Household objects':'Predmety domácnosti',
-  Adults:'Dospelí', Child:'Dieťa', Man:'Muž', Woman:'Žena',
-  'Garden planting':'Záhradná výsadba', 'Ground cover':'Pôdny kryt',
-  ...Object.fromEntries(Object.values(species).map(s => [s.en,s.sk])),
-};
 const label = key => sk ? slovak[key] ?? key : key;
 const normalize = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 const axes = () => [tr('Accuracy','Presnosť'),tr('Realism','Realizmus'),tr('Coverage','Pokrytie')];
@@ -53,6 +33,7 @@ function details(cell, a, renderers) {
   ),'photoCounts');
   const links = el(cell,'div',null,'links');
   el(links,'strong',a.id);
+  link(links,tr('Asset page','Stránka objektu'),'asset.html?id='+encodeURIComponent(a.id)+tr('','&lang=sk'));
   if (a.lab) {
     const study = ['Components','Infrastructure'].includes(a.kind) || a.lab.startsWith('square.html') || a.lab.startsWith('discovery.html');
     link(links,study ? tr('Open study','Otvoriť štúdiu') : tr('Open model','Otvoriť model'),'./'+a.lab);

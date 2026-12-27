@@ -244,6 +244,13 @@ export async function loadCast({entry,options,scene,camera,nav,renderer,notify,c
       sky.intensity = 1.85;
       rim.intensity = 1.9;
     },
+    // The library owns its own controls and needs no hidden study DOM.
+    start() {
+      ui={speed:1,update(){}};
+      apply(true);
+      scene.add(root);
+    },
+    toggle(){playing=!playing;notify()},
     mount(panel) {
       ui = controls(panel,entry,options,restart=>{apply(restart);changed()},()=>{
         playing = !playing;
