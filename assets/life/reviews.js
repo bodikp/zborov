@@ -1,6 +1,7 @@
 // Life judge v1. See assets/activities/reviews/pilots.md for scope, first pass and recheck.
 // Verdict order is still realism, appearance evidence, motion realism, action evidence.
-export const inputs='1b779df2716cb4e2acfaec861ad2355c37b26996cc46bfe377ef5b61bd2dd821'
+// Rechecked in 72ff97e. Only the review tool's YAML dependency changed the lockfile.
+export const inputs='c69c4fe0e16604174aeb506d080d532fa7bdd201fc50f8f6e3040ada759a4c8b'
 export const reviews={
  farmer:{
   sources:['RB14','CMU80'],frame:16,
