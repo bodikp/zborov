@@ -9,6 +9,8 @@ description: Use for every Zborov repository change on shared main, including do
 
 Unless the user requests a different workflow, finish repository changes on shared `main` and redeploy the existing [public Asset Lab](https://zborov-lab.bodikp.chatgpt.site/). A discussion, read-only review or proposal alone needs no commit. The [visitor site](https://zborov.bodikp.chatgpt.site/) is a separate restricted deployment.
 
+Publish at the task handoff. Keep working samples, focused review rounds and diagnostic renders local during development. Preserve the complete verified galleries at release.
+
 ## Shared releases
 
 - Fetch `origin/main` and merge it into `main`. Preserve other contributors’ work. Check changes since the reviewed baseline. Run [applicable checks](references/checks.md), review the staged diff, commit only this task and push to `origin/main`. If main advances, merge, recheck affected work and retry. Never force-push.

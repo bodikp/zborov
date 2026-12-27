@@ -9,6 +9,8 @@ description: Use for composing or exposing a Lab street, interior, property, stu
 
 Deliver [a working composition](../world-building/references/deliverables.md#files-for-a-lab-scene) for testing or showing assets together. A scene has no quality target, formal review or score. Distinguish a synthetic test, a regional example and an identified location. A house used to check a gate on SNP supplies no evidence for that address.
 
+Use [settlement reconstruction](../reconstruct-settlement/SKILL.md) for the underlying village or street. A [landmark](../reconstruct-landmark/SKILL.md) can stand alone. Compose a separate scene when the relationship between assets matters. Follow the [shared page design](../world-building/references/site-layout.md#landmark-and-scene-pages). Link back to the landmark and reuse its model, evidence and cameras. Keep temporary fixtures and diagnostic views local.
+
 ## Composition
 
 In `scene.json` select canonical asset IDs, placements, optional presets, sparse parameters, environment and reproducible views. Use one local frame, datum, scale, stable instance IDs and deterministic seeds. Cite the asset, place or world record for a real setup and identify estimated surroundings. Transfer only supported choices between periods. Reference the reusable generator for a recurring feature and the local record for exceptions.

@@ -19,11 +19,22 @@ Keep the [workspace header](../../../../apps/asset-lab/index.html) and [study na
 
 For example, **Zborov · 2026** includes the atlas, the full Duklianska street and a close study of Nos. 26–30. **Bardejov district · 2026** contains the regional gable and plot demonstrations. The twenty-household SNP walk belongs under **Fictional studies**. Project phase numbers, filenames and test run IDs are unsuitable labels. Existing bookmarks can remain as aliases. A source ID belongs in a citation or a photo search.
 
-**Within a study**, keep the object or scene central. The library and search belong on the left, with settings and details on the right where the viewer supports them. Collapse side panels on narrow screens. Reuse the [study bar](../../../../apps/asset-lab/study-menu.js) for **3D**, **Photo Lab**, **Rendering**, **Evidence** and **Related tests**. Offer only actions backed by data. A new tool that needs its own canvas opens under the same workspace with the subject, place and era intact. Keep controls near what they affect.
+**In existing study tools**, keep the object or scene central. The library and search belong on the left, with settings and details on the right where the viewer supports them. Collapse side panels on narrow screens. Reuse the [study bar](../../../../apps/asset-lab/study-menu.js) for **3D**, **Photo Lab**, **Rendering**, **Evidence** and **Related tests**. Offer only actions backed by data. A new tool that needs its own canvas opens under the same workspace with the subject, place and era intact. Keep controls near what they affect.
 
 Preserve free camera and lens across compatible render modes. A fitted photo temporarily owns the comparison camera. Returning restores the free view. Label unmatched or partial regions and keep an unobstructed comparison available. One current result and its evidence should be easy to find. Link the [review summary](../../../../asset-reviews.md) from the asset library. Show achieved and target levels in separate columns. Keep the source reviews, intermediate attempts, agent prompts, rejected options and work queues with the authoring records. Publish only reviewed, authorized references and purpose-made summaries.
 
 Keep [asset reviews](https://zborov-lab.bodikp.chatgpt.site/reviews.html) compact. One row per reviewed asset, with a descriptive name, scope and era, assigned, matched and scored photo counts, and separate achieved and target columns. Expand the row for a canonical ID, presets, parameters, preview, actual dependencies, placements, review, evidence and camera scores. Keep historical bundles reachable from the appropriate scope. Preserve existing study routes and previous unambiguous links.
+
+## Landmark and scene pages
+
+Use one shared Lab. The design for landmark work is **one page per landmark**, with place, state or era and a stable link. A separate **scene page** is optional. These are responsibilities for the shared interface. Existing studies can still open a scene or the older camera editor. Preserve those links and defer interface migration to Lab work. A modelling task needs no new page implementation.
+
+- **Explore 3D** opens the landmark on its own with a few named views. Offer interiors and finished renders where supported. Show the current state and how to return to the surrounding scene when relevant.
+- **Compare photos** stays on that subject. Use the existing camera matches, descriptive view names and source dates, credits and links. Let the user compare side by side, wipe or overlay and include context when it matters. Distinguish estimates from fits. Restore the exploration pose afterwards.
+- Summarize the current assessment and uncertainties. Link to sources, components and materials in the shared libraries. Link to scenes that actually use this state. Keep long lists of IDs, calibration, point editing, camera import and export in advanced tools. Keep test passes, round logs and experiments outside the public build.
+- Give a **scene** its own page when the composition is worth exploring. Show the place, scale, approaches, layers and neighbouring assets together. Link each named landmark back to its page. Reuse the same model, placements and comparisons. A landmark may appear in several scenes or none.
+
+For example, Prešov's Hlavná is one scene containing St Nicholas, Rákociho palác and Holy Trinity. Each building has its own evidence and decision. Košice's Cathedral square includes St Elisabeth and St Michael's Chapel. The street fronts and planting belong in the scene. A named building should open directly even when several currently share a scene link.
 
 ## Main visitor site
 
@@ -43,7 +54,7 @@ An era switch should retain a meaningful position and direction when supported. 
 | Change | Lab | Main site |
 | --- | --- | --- |
 | First photos for a town | [Selected listing](../../compose-scene/references/towns.md#adding-a-town-to-the-lab) under Places and Photos | No visitor entry until there is a working visit |
-| New era or changed landmark | Existing subject or study, scoped state and comparison views | Era choice or stop in a reviewed world |
+| New era or changed landmark | [Landmark page](#landmark-and-scene-pages), state selection and comparison views | Era choice or stop in a reviewed world |
 | Another street | Extend the local scene and linked map coverage | Extend a connected route, with a return path |
 | Shared improvement | Existing library entry and a second consumer | Only worlds that adopt the reviewed asset |
 

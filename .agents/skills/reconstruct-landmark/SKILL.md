@@ -1,32 +1,39 @@
 ---
 name: reconstruct-landmark
-description: Use to research, model or refine a named church, chapel, manor, castle, monument, bridge or other unique site in a specific historical state, including interiors and independent photo comparisons.
+description: Research, model or refine an identified structure or complex in a dated state. Use for architecture, fittings, interiors, sculpture, finishes, lighting, local experiments and final landmark comparisons.
 ---
 
 # Reconstruct a landmark
 
-[World building](../world-building/SKILL.md) · [Shared work and releases](../world-building/SKILL.md#resume-or-share-work)
+[World building](../world-building/SKILL.md) · [Village or town](../reconstruct-settlement/SKILL.md) · [Modelling techniques](references/rendering.md) · [Review](../review-reconstruction/SKILL.md)
 
-Deliver one [asset](../world-building/references/deliverables.md) per supported physical state, with one stable site identity across eras. Consult the [period index](../../../places/sk/landmarks.md), the affected inventory, previous decisions and reviews. Preserve historical findings and distinguish absent, unbuilt, unobserved and disputed. A later rendering technique alone does not create a new physical version.
+Take responsibility for the actual building. Keep its placement and interfaces consistent with the surrounding settlement. A church, its own chapels and its furnishings can be one subject. A street containing three identifiable buildings can exercise three separate landmark decisions.
 
 ## Evidence and scope
 
-Use a short [parity brief](../world-building/assets/brief.md). Specify which buildings, surroundings, interiors and interactions count at the chosen [scale](../world-building/SKILL.md#quality-goals), what is context and what to ignore. For St Margaret the chapel exterior, shared overlap and fixed crosses count. The boundary and roadside crucifix are context. Flash has no authority over ordinary daylight.
+Read the [place and period](../../../places/sk/landmarks.md), [brief](../world-building/assets/brief.md), current decision, open findings and changes since the reviewed revision. Look at the sources and the current model. Keep the brief short. Specify the date, use, viewing distance, required outputs, intended coverage and any genuine exclusions. Preserve the whole requested scope through local experiments. Missing evidence stays an uncertainty.
 
-Use `2000+` for a modern composite when justified. Preserve exact states where the question requires them, such as [Košice 2026](../../../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/brief.md). Identify repairs and discontinuities even within an era. Keep the capture dates and registered model keys. A composite makes no claim that every detail coexisted in one year.
-
-Assign a bounded [evidence selection](../research-evidence/SKILL.md#selection-for-an-asset-or-world) to each physical state. Consider survey plans, obliques, opposing interiors, roof views, video and work in progress. Use limits for scaffolding, obscured features or replaced fabric. Name what would disprove important choices. Reserve independent controls where possible. [Existing period tables](references/existing-records.md) have specific reader requirements.
+Use the existing [asset and state records](../world-building/references/deliverables.md) and [evidence selection](../research-evidence/SKILL.md#selection-for-an-asset-or-world). Date repairs, removals and restorations. A 2000+ composite needs a continuity argument. A 2004 photograph can test surviving stonework in Košice 2026 while leaving a replacement roof unresolved. Respect [legacy inventories](references/existing-records.md). Look for another source when it could distinguish competing interpretations. Reserve independent checks where possible.
 
 ## Model and materials
 
-Preserve surveyed positions, relative volumes, detached neighbours, roof breaks, ground contacts, sightlines, thresholds and accessible routes. Check scale in plan and section. Model silhouette, occlusion, cast shadow and parallax with geometry. Reconcile interior windows, doors, vaults and fittings with the external shell. Check opposite views and the undersides and supports of furnishings. Keep unseen ornament provisional.
+**Break the subject down informally.** Read the elevation, section or room as assemblies. Look for the features that make this one different. Count visible openings and divisions, find blind bays, follow levels and trace how the pieces connect. Use a sketch, scratch notes or existing part names as useful. Keep existing identifiers stable. Decomposition requires no extra IDs, catalogue entries, schemas, JSON or per-part scores.
 
-Use [components](../create-asset/SKILL.md) and [shared materials](../create-material/SKILL.md). Let period records own tint, grade, repair and site wear. Check coat continuity, sheltered returns, edge thickness and the origin of runoff. Compare an unchanged period and another affected consumer. See [parish construction and rendering](references/rendering.md).
+**Choose the highest-impact discrepancy you can investigate.** A small camera error can coexist with the wrong windows. A convincing outline can hide an opaque shell. Look separately at structure, materials and lighting. Choose among the [techniques and worked examples](references/rendering.md), combine them or try another method. The builder decides how to solve the problem.
+
+- Work in substantial batches. Spend most effort making the model better. A representative bay, hinge, sculpture or surface under changing light can resolve a question before it spreads across a building. Check where it meets its neighbours and how it looks at the promised distance.
+- Share [components](../create-asset/SKILL.md) and [materials](../create-material/SKILL.md) across places. Keep measured variations with the building. Reconcile through-openings, thickness, floors and supports from both sides where visible. Test silhouettes, contact, shadow and movement around the object.
+- Inspect selectively when the result can change a decision. Use quick local renders freely. Compare the changed feature with its source and a revealing angle or condition. Batch related fixes before requesting a reviewer. A routine edit needs no review round.
+- If the same defect persists, reconsider the representation, evidence or diagnosis. Rebuild a generic part, try a different material or light model, reject a regression or seek a missing section. Continue useful work elsewhere when one question is blocked. Carry consequential discrepancies forward until resolved or explicitly left open.
+
+See [techniques from Edinburgh](references/rendering.md#from-edinburgh-to-slovakia), [Košice after 70 rounds](../../../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/retrospective.md) and [three Prešov exteriors](../../../places/sk/localities/presov/README.md#focused-landmark-work).
 
 ## Independent review
 
-Use [calibrated cameras](../calibrate-camera/SKILL.md) for designated photo matches. Manually compare each selected view at the correct aspect, crop, door state and surrounding context, respecting visibility limits. An uninspected pair stays unreviewed. Check another angle, ordinary light and the approach. A tower can fit its control points while the chapel hides the wrong wing.
+Use [Landmark judge v2](references/judge-v2.md) for a focused critique or final assessment. Keep [round evidence](../review-reconstruction/SKILL.md#working-checks-and-final-review) proportionate to the inspected scope. Local findings guide the next batch. They cannot settle the whole brief.
 
-Give a separate reviewer the brief and [Judge prompt v1](references/judge-v1.md), actual unmarked outputs and full references. Have them assess photographic realism before resemblance to the specified place and era. Record visible evidence per view and renderer including regressions. Include [camera and renderer scores](../review-reconstruction/SKILL.md#asset-review-record) alongside the overall decision. Judge these separately from the photographic verdicts. Keep a previous baseline and the next observation that could settle a dispute. Compare an aerial outline again when the roof changes.
+Reserve exhaustive review for the final package or an explicitly requested audit. Freeze the candidate. Have an independent reviewer inspect **every photograph required by the brief**, including supporting and reserved views for their stated purposes, and every required camera and renderer pair. Account for missing evidence. Reconcile interior and exterior findings at shared openings. Keep one [current decision](../review-reconstruction/SKILL.md#asset-review-record) per state. Claim parity only where independent results support it.
 
-[Record one set of achieved levels](../review-reconstruction/SKILL.md) for the entire landmark asset. Even when different reviewers inspect the interior, exterior or castle wards, bring their findings together in one decision. Link shared observations from each affected asset. Claim parity only within independently passed views, eras and outputs. Preserve the [rejected roof trial](../../../places/sk/localities/zborov/landmarks/margaret/2026/reviews/parish-rounds-6-15.md) as an example. [Publish changes](../publish-world/SKILL.md) with affected bakes and comparisons.
+## Lab handoff
+
+For Lab work follow the [landmark page design](../world-building/references/site-layout.md#landmark-and-scene-pages). Use the shared viewer and existing data. A surrounding [scene](../compose-scene/SKILL.md) is optional. Keep experimental renders, tools and working notes outside the public build. [Release](../publish-world/SKILL.md) the agreed result.

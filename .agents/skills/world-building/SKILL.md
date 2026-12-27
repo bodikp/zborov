@@ -7,7 +7,7 @@ description: Start here for Zborov and Slovakia repository work. Add a town, dis
 
 Start with the smallest outcome someone can use or verify. A new locality can start with a single research question. A first world can be a return walk along one street. A single altar can receive closer study than the surrounding town.
 
-[Add a town](#add-a-town) · [Add an era](#add-an-era) · [Expand a place](#expand-a-place) · [Improve a part](#improve-a-part) · [Resume or share work](#resume-or-share-work) · [Site layout](#where-work-appears) · [Goals](#quality-goals) · [Specialist skills](#where-a-change-belongs)
+[Landmark](../reconstruct-landmark/SKILL.md) · [Village or town](../reconstruct-settlement/SKILL.md) · [Add a town](#add-a-town) · [Add an era](#add-an-era) · [Expand a place](#expand-a-place) · [Improve a part](#improve-a-part) · [Resume or share work](#resume-or-share-work) · [Site layout](#where-work-appears) · [Goals](#quality-goals) · [Specialist skills](#where-a-change-belongs)
 
 ## What to deliver
 
@@ -27,8 +27,8 @@ Only **assets** and **worlds for a place and era** have a [brief](assets/brief.m
 
 1. **Establish identity.** Search the [Slovakia index](../../../places/sk/README.md), nearby surveys and aliases. Link `places/sk/localities/<key>/README.md` from the index. Use a stable, unique lowercase key. Record Slovak and English names, district, extent, source of identity, verified municipality code with issuing authority and date when available, and the first question. Date aliases, boundary changes, mergers and address renumbering. Distinguish a town from a district of the same name. [Kobyly](../../../places/sk/localities/kobyly/README.md) is a complete research-only start.
 2. **Establish what can be placed and when.** Cite existing IDs. Index new [photos, maps, LiDAR, text and film](../research-evidence/SKILL.md) once. Identify local periods, changes, contradictions and gaps. A district photograph may support a fence type while the plot remains unknown. For a public collection, [select the records](../compose-scene/references/towns.md#adding-a-town-to-the-lab) deliberately.
-3. **Choose assets for a first study.** Pick an era and a route, block or site. Tie terrain, silhouettes and entrances to a common frame. Select shared materials, templates, vegetation and life where supported. Keep unique buildings at `places/sk/localities/<key>/landmarks/<id>/<state>/`. Give each independently judged state a canonical asset ID, brief, evidence and review.
-4. **Make the block inspectable.** Put its composition in `scenes/locations/<key>/<study>/<state>/scene.json` and connect it to the Lab. Test sightlines, grade and contact. Record findings about a model in that asset’s review. [Košice](../../../scenes/locations/kosice/cathedral-square/2026/README.md) illustrates a bounded study.
+3. **Choose the scale.** Use [landmark reconstruction](../reconstruct-landmark/SKILL.md) for an identified building or complex. Keep its dated records under `places/sk/localities/<key>/landmarks/` when it belongs to that locality. Use [settlement reconstruction](../reconstruct-settlement/SKILL.md) for a village, street, square or district. A place can need both. Share the survey frame, date, material library and assets.
+4. **For a Lab study**, give the landmark its own [page](references/site-layout.md#landmark-and-scene-pages). Where the surroundings warrant a separate study, [compose a scene](../compose-scene/SKILL.md) using the same assets. [Košice](../../../scenes/locations/kosice/cathedral-square/2026/README.md) illustrates a bounded block.
 5. **When a visit is wanted**, create `worlds/sk/<key>/<era>/`. Choose dated placements, terrain, navigation and entry points. A first world could target A2/R2/C1 at street distance from a square to a bridge. Wire the visitor loader, compare selected historical views and walk both ways. Link the visit and limits from [current visits](../../../worlds/README.md). [Zborov](../../../packages/world) shows an existing integration. Visitor publication requires a request.
 
 ## Add an era
@@ -49,13 +49,13 @@ Connect an adjacent block on common survey controls. Test the join in both direc
 
 Use the narrowest supported scope, from a national recipe through district and town to an individual placement. Keep observations and overrides in local data. Reusable generators must behave consistently across streets, coordinates and cameras. Try an existing parameter before creating another recipe. Check a contrasting district before widening a regional default. Revisit only affected consumers and decisions.
 
-Keep integral geometry under the registered model ID. Name parts by physical relationships, as in `landmark.sk.kosice.ke-elisabeth.interior.gallery.west.organ`. Keep the camera, date, language, renderer and current material out of that path. Use a shared ID such as `material.metal.bronze.cast` for the finish. Preserve older links through aliases. Carry the same part ID from the mesh to the photo register and any survey checks. After building the Lab, run `npm run inspect:asset -- landmark.sk.kosice.ke-elisabeth.interior.gallery` or search the catalogue for that branch to inspect the recorded finishes and fitted or estimated views. Integral parts share the landmark’s overall review.
+Keep integral geometry under the registered model ID. Break work down informally. Preserve existing links where parts already have names, as in `landmark.sk.kosice.ke-elisabeth.interior.gallery.west.organ`. Keep the camera, date, language, renderer and current material out of that path. Use a shared ID such as `material.metal.bronze.cast` for the finish. Preserve older links through aliases. Reuse existing part IDs across the mesh, photos and surveys. Working on a detail needs no new record. After building the Lab, run `npm run inspect:asset -- landmark.sk.kosice.ke-elisabeth.interior.gallery` or search the catalogue for that branch to inspect the recorded finishes and fitted or estimated views. Integral parts share the landmark’s overall review.
 
 ## Where work appears
 
 Name every study for its subject, scope and applicable era. A street atlas belongs under Zborov in 2026. A close comparison of Duklianska 26–30 has a narrower extent. A regional house sample belongs under its district. A fictional street has its own design scope even when its references come from a real village. Keep project numbers out of titles, navigation, routes and instructions. Preserve stable source IDs in citations.
 
-Follow the [Lab and main site layout](references/site-layout.md) when exposing work. Keep the Lab workspace in the order **Assets, Scenes, Places, Map, Photos, Benchmarks**. Give a town one listing in Places, a model its subject’s state or preset selector, and a comparison its study bar. On the main site keep the visit central, with place and era in navigation, stops along a route and optional context in the existing panel. Preserve deep links. Add content inside this structure without adding a global tab or a separate site per place.
+Follow the [Lab and main site layout](references/site-layout.md) when exposing work. Keep the Lab workspace in the order **Assets, Scenes, Places, Map, Photos, Benchmarks**. Give a town one listing in Places, a landmark its own [page](references/site-layout.md#landmark-and-scene-pages) and a model its state or preset selector. On the main site keep the visit central, with place and era in navigation, stops along a route and optional context in the existing panel. Preserve deep links. Add content inside this structure without adding a global tab or a separate site per place.
 
 ## Resume or share work
 
@@ -63,7 +63,7 @@ For repository changes, follow [shared releases](../publish-world/SKILL.md#share
 
 Find the [place](../../../places/sk/README.md), [current study](../../../worlds/README.md), latest review and changes since that revision. [Worked examples](references/study-history.md) show how evidence and reviews connect. Inspect the actual evidence and current result before editing. Keep a comparable baseline and an opposing view, second use or independent take. Name the first failure that matters to the goal.
 
-Record decisions and review with the change, including what was kept, rejected, enabled or left unverified and what would reopen it. Update a shared skill when the method changes. For repository edits, commit only the task, push and verify the full Lab deployment. A discussion or read-only review needs no release.
+Use [selective checks](../review-reconstruction/SKILL.md#working-checks-and-final-review) while building. Release once at task handoff. Record decisions and review with the change, including what was kept, rejected, enabled or left unverified and what would reopen it. Update a shared skill when the method changes. For repository edits, commit only the task, push and verify the full Lab deployment. A discussion or read-only review needs no release.
 
 ## Quality goals
 
@@ -90,6 +90,7 @@ Keep targets fixed during a comparison. [Record achieved levels](../review-recon
 | --- | --- |
 | Sources, inspections, spatial control or a new place | [Research evidence](../research-evidence/SKILL.md) |
 | A physical surface or a reusable part, prop or crossing | [Material](../create-material/SKILL.md) or [asset](../create-asset/SKILL.md) |
+| Village, street, urban block or district | [Reconstruct a settlement](../reconstruct-settlement/SKILL.md) |
 | Repeatable buildings and plots or one identified structure | [Building template](../create-building-template/SKILL.md) or [landmark](../reconstruct-landmark/SKILL.md) |
 | Specimens and habitats, actors and actions | [Vegetation](../create-vegetation/SKILL.md) or [life](../create-life/SKILL.md) |
 | An aligned photograph or a visual verdict | [Camera](../calibrate-camera/SKILL.md) or [review](../review-reconstruction/SKILL.md) |

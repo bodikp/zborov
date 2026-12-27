@@ -56,6 +56,20 @@ These were focused revisions. Only the latest gallery has all 17 cameras in both
 
 Run `npm run render:presov` for the complete Cycles gallery or append `-- palac attic` for independent draft images. The review set used `WIDTH=696 SAMPLES=4`, with Open Image Denoise. To recreate the alternate sun after the full render, use the same environment with `blender -b -t 3 --python-exit-code 1 -P tools/presov-afternoon.py`. Run `npm run build` for the Lab. With the gallery absent the same scene opens in WebGL. Run `npm run check:lab` with the full gallery for release.
 
+## Focused landmark work
+
+[Landmark workflow](../../../../.agents/skills/reconstruct-landmark/SKILL.md) · [Settlement workflow](../../../../.agents/skills/reconstruct-settlement/SKILL.md)
+
+A focused builder check at [c37aaad](https://github.com/bodikp/zborov/commit/c37aaad) compared the three fitted Cycles views with the credited [Commons previews](../../../../evidence/collections/presov/README.md). The existing exterior decisions at e30b79a stand. These previews support checks of visible proportions. Close workmanship and current condition remain open.
+
+- **[St Nicholas](landmarks/mikulas/2026/review.md) · [PO-S](https://zborov-lab.bodikp.chatgpt.site/presov.html#PO-S).** The entrance is nearly centred on the photograph's portal axis. The tower tip projects about 17 px right and the ridge turret about 24 px left (fit marks 1 and 6). Check their separation and roof junction from the east before changing either height. Preserve the blind bay and five-light entrance. Try one adjacent window and the roof edge in both lights at street and approach distances to separate repeated glazing from tile aliasing.
+- **[Rákociho palác](landmarks/palac/2026/review.md) · [PO-B](https://zborov-lab.bodikp.chatgpt.site/presov.html#PO-B).** The two crest ends project about 2 and 20 px low from left to right (fit marks 1 and 2). The middle check is about 12 px low (check 3). Compare camera roll against neighbouring verticals and the crest against a second oblique before tilting the parapet. Inspect a single projecting window, its glazed return and the shadow under its support before repeating a change. The shadowed doorway needs its own source.
+- **[Holy Trinity](landmarks/trojica/2026/review.md) · [PO-T](https://zborov-lab.bodikp.chatgpt.site/presov.html#PO-T).** The two marks on the left end wall project about 12 px left, while the vestry window projects 9 px right (checks 1, 2 and 5). Test the angled return and vestry depth together against another side. Keep the corrected two vestry return windows and three main pairs visible in the check. PO-WM-54553123 informed that repair and is now supporting evidence. The school-side entrance is hidden in PO-T.
+
+Offsets are projected minus observed, in the [registered image sizes](#camera-measurements). Reproduce them with `residuals` in [refit.py](refit.py) using the stored pose, points or checks, width and height. They describe the current projection. Camera bounds, feature identification and the assumed wall planes limit any inference about dimensions.
+
+Keep findings with the building they concern. Use the [Hlavná scene](../../../../scenes/locations/presov/hlavna/2026/scene.json) to test shared ground, the passage between the churches and the joins at Nos. 84 and 88. The local repair ceiling above applies to this study only.
+
 ## Earlier plan screen
 
 PO-OSM-HLAVNA is a live [OpenStreetMap](https://www.openstreetmap.org/copyright) extract © OpenStreetMap contributors, ODbL 1.0. Approximate east and south in metres as 73173 × (longitude − 21.239916) and 111210 × (48.998020 − latitude). Count building ways whose lines meet the closed square bounded by ±100 m on both axes, including partial edges. Ignore relations. Of 58 ways, 49 carry addr:streetnumber, 11 building:levels and none height. There are 33 individual natural=tree nodes in the square. Counts describe mapping coverage only. They do not give the number of street fronts, tree condition or surveyed heights.

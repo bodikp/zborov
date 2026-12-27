@@ -9,6 +9,8 @@ description: Use when creating or revising reusable objects, domestic furnishing
 
 Deliver an editable object whose behaviour survives placement in a different scene. Use the [asset files and location](../world-building/references/deliverables.md) for each physical state. Put the controls, units, valid combinations, dependencies and defaults in `asset.json`. Keep the [assigned sources](../research-evidence/SKILL.md) and known limits in the same asset directory. An individual gate or surveyed bridge uses a reusable construction plus a local placement. A unique historic crossing can have its own [landmark](../reconstruct-landmark/SKILL.md) brief.
 
+An integral detail can be explored within its parent. Try its profile, joints and shadow in isolation and in place before repeating it. Use [working checks](../review-reconstruction/SKILL.md#working-checks-and-final-review). Promote a part to a separate asset only when it warrants independent selection and review.
+
 ## Engineering expectations
 
 - Use metres, Y up, a known origin, named attachment axes and anchors. A fence has endpoints and openings. A bridge has approach elevations, deck edges, supports and clearance. A prop has a base, support or grip. Geometry, collision and interaction should agree at the same resolved dimensions.

@@ -55,7 +55,7 @@ Keep three facts distinct when reporting photos.
 | Camera-matched | A fitted camera resolves for that subject and state. Label estimates separately. |
 | Compared | A reviewer inspected the source and actual output together and recorded the result and limits for that use. An intended `compare` row or inherited fit alone cannot establish this. |
 
-Choose views for information, diversity and risk, including inconvenient angles. No photo quota or blanket calibration requirement. Record the sampling basis and omissions. For an explicit exhaustive audit keep an observation or gap per candidate, as in the [cathedral survey](../../../evidence/collections/kosice/cathedral-review.tsv).
+Choose views for information, diversity and risk, including inconvenient angles. No photo quota or blanket calibration requirement. Record the sampling basis and omissions. During modelling, select sources that distinguish competing interpretations. For final review cover every reference required by the brief, even if only a few have cameras. For an explicit exhaustive audit keep an observation or gap per candidate, as in the [cathedral survey](../../../evidence/collections/kosice/cathedral-review.tsv).
 
 ## How to evaluate evidence
 

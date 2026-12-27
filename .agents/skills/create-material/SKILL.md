@@ -17,6 +17,10 @@ Keep the construction scale, pigment, relief, roughness, wetness, wear and seed 
 
 For mineral surfaces, maintain a continuous coat origin across subdivisions and reveals. Anchor splash to the ground and runoff to actual sills. Use exposure and shelter. Record position, extent, era and confidence for a persistent mark. Keep camera effects, shadows and site damage out of shared tiles. See [the four-building trial](../../../assets/materials/architectural-finishes/history/base/surface-review.md) and [residential evidence](../../../assets/materials/residential/evidence.md).
 
+## Test a surface in use
+
+Try a local sample on a representative edge, return or joint before propagating the finish. Compare diffuse and raking light or vary roughness while holding the colour fixed. Check both close up and at street distance. If a defect follows the silhouette, investigate geometry. If it moves with the light, inspect normals, roughness, shadows and reflections. Use [selective working checks](../review-reconstruction/SKILL.md#working-checks-and-final-review). A material experiment needs no new library entry or Lab controls.
+
 ## What earns the rating
 
 - Accuracy concerns the supported material process, units, grain, condition and location. A plausible plaster analogy leaves the exact church pigment unknown.
