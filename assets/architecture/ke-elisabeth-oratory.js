@@ -62,7 +62,12 @@ function canopy(batch,g){
   // The upper screen returns across the full arm above the Calvary.
   // A single lining meets the western respond under the star vault.
   g.box('skim',cream,3.23,19.616,-.119,10.178,8.225,.236);
-  g.box(stone,chalk,3.23,15.525,.004,10.179,.15,.196);
+  // Turn behind the upper winders. The opening is narrower than the arm.
+  g.box('skim',cream,3.291,15.554,-1.601,2.641,.14,3.115);
+  for(const s of [-1,1]){
+    g.box(stone,chalk,3.286+s*1.205,15.769,-.037,.132,.609,.173);
+    moulding(g,stone,chalk,t=>[3.286+s*1.205*Math.cos(t*pi/2),16.073+1.439*Math.sin(t*pi/2)],.026,.095,14);
+  }
   g.box('skim',cream,-2.233,11.875,-.321,.271,7.688,.472);
   // Recessed bay behind the Calvary with a front arch, two transverse
   // ribs and a slender inner light. Stop short of the external glazing.
@@ -151,7 +156,7 @@ export function oratory(batch,figure){
   d.box(stone,cream,41.969,7.48,3.91,3.731,.46,3.111);
   d.box(stone,cream,38.6,7.48,5.27,3.376,.46,.391);
   const back=face(batch,38.7,5.474);
-  back.box('skim',0xb5a184,0,7.003,0,6.802,13.96,.259);
+  back.box('skim',0xb5a184,0,7.936,0,6.802,15.826,.259);
   const right=face(batch,35.071,2.881);
   id(batch,'west-return');
   right.box('skim',cream,0,11.646,0,4.426,23.147,.403);

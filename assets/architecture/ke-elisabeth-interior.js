@@ -1,7 +1,7 @@
 // St Elisabeth, rebuilt state. All levels here are model parameters above
 // nominal paving. See the 2026 decisions for the limits of each reconstruction.
 import {identify} from './ke-elisabeth-parts.js';
-import {moulding,ogee,paintedLancets,vaultRib} from './gothic.js';
+import {moulding,ogee,openPinnacle,paintedLancets,vaultRib} from './gothic.js';
 import {armStar,choirVault} from './ke-elisabeth-vaults.js';
 import {oratory,stairFront} from './ke-elisabeth-oratory.js';
 import {fittings} from './ke-elisabeth-fittings.js';
@@ -130,7 +130,8 @@ function arcades(batch,southWall){
               const a=pt(k/8),b=pt((k+1)/8);
               const spring=p=>[p[0],p[1]-.16,.067];
               f.quad('skim',chalk,spring(a),spring(b),[b[0],12.01,.067],[a[0],12.01,.067]);
-              f.quad(stone,ash,spring(a),spring(b),[...b,0],[...a,0]);
+              // Return over the full reveal to the adjoining low web.
+              f.quad(stone,ash,spring(a),spring(b),[...b,-.489],[...a,-.489]);
               f.strip(stone,ash,spring(a),spring(b),.154,.177);
               f.strip(stone,chalk,a,b,.172,.082);
             }
@@ -309,6 +310,83 @@ function figure(batch,f,u,y,z,h,c){
     f.strip('joinery',gold,elbow,hand,z+h*.09,h*.047);
   }
   f.ring('metal',gold,u,y+h*.906,z-.02,h*.104,h*.015,12);
+}
+
+// Paired scenes, a central group on clouds and an open crown are visible
+// beside the SE crossing pier in KE-WM-43591043 and KE-DSA-09. Retain
+// relief and colour masses without assigning names to the smaller figures.
+function southShrine(batch){
+  const f=face(batch,43.01,-3.969,pi/2),oak=0x42211a,brass=0xb88537,gilt=0xe0a341;
+  const id='interior.crossing.south-shrine';
+  identify(batch,id);
+  f.box('boards',oak,0,1.26,.273,2.62,2.41,.755);
+  for(const y of [.147,.818,1.119,1.371,2.204,2.339]){
+    f.box('joinery',brass,0,y,.294,y>1.2?2.84:2.63,.068,.941);
+    f.box('joinery',oak,0,y-.083,.29,y>1.2?2.78:2.59,.1,.902);
+  }
+  f.box('skim',0x157468,0,1.016,.441,2.794,.21,1.038);
+  for(let i=-1;i<=1;i++){
+    const u=i*.85;
+    f.box('joinery',brass,u,.547,.645,.733,.574,.173);
+    f.box('joinery',oak,u,.547,.713,.625,.437,.057);
+    f.ring('metal',gilt,u,.547,.755,.161,.027);
+    f.strip('metal',brass,[u-.173,.547],[u+.173,.547],.758,.041);
+    f.strip('metal',brass,[u,.378],[u,.716],.762,.041);
+    f.box('joinery',brass,u,1.794,.646,.799,.712,.112);
+    f.box('joinery',i?oak:0x771a20,u,1.794,.687,.684,.622,.091);
+    for(let j=-2;j<=2;j++)ogee(f,'metal',gilt,u+.125*j,1.53,.743,.112,.495,.016);
+  }
+  identify(batch,id+'.retable');
+  f.box('joinery',oak,0,4.238,.004,1.282,3.997,.407);
+  f.arch('joinery',0x79522b,0,2.368,.217,1.093,3.587,1.019,0);
+  for(const s of [-1,1]){
+    const u=.987*s;
+    f.box('joinery',oak,u,3.362,-.022,.727,2.13,.275);
+    for(let j=0;j<2;j++){
+      const y=2.397+j*.954;
+      f.box('joinery',brass,u,y+.451,.093,.685,.9,.105);
+      f.pane('skim',j?0x3e5155:0x424532,u,y+.451,.153,.562,.796);
+      f.pane('skim',j?0x4b4d3e:0x30241e,u,y+.173,.166,.562,.235);
+      for(let k=-1;k<=1;k++){
+        ogee(f,'metal',gilt,u+.18*k,y+.67,.177,.185,.179,.019);
+        f.ring('metal',brass,u+.18*k,y+.743,.181,.069,.021);
+        if(j)figure(batch,f,u+k*.132,y+.121,.178,.301+.075*(k+1),k===0?0xc6b895:0x866954);
+      }
+    }
+    for(const [q,h] of [[1.361,5.07],[.613,6.391]]){
+      f.box('joinery',oak,q*s,1.151+h/2,.193,.117,h-2.302,.212);
+      f.box('metal',brass,q*s,1.151+h/2,.302,.04,h-2.302,.063);
+      for(let k=0;k<7;k++)f.box('metal',gilt,q*s,2.371+(h-2.512)*k/6,.192,.154,.037,.256);
+      openPinnacle(f,q*s,h-.122,.193,.095,.878,1,oak,brass);
+    }
+    for(let j=0;j<4;j++)ogee(f,'joinery',gilt,s*(.732+j*.175),4.415,.173,.171,.224,.024);
+    const [x,,z]=f.point(s*.943,0,.986);
+    turn(batch,x,z,[[.172,.184],[.304,.142,brass,'metal'],[.42,.057,oak,'metal'],
+      [1.992,.028,gilt,'metal'],[2.139,.106,brass,'metal'],[2.173,.03,gilt,'metal'],
+      [2.654,.028,0xf6e0b1,'skim']],10);
+  }
+  for(let j=-2;j<=2;j++){
+    const u=j*.196,y=4.095+.029*j*j;
+    f.ring('joinery',0x888377,u,y,.256,.132,.202,14);
+    f.ring('joinery',0xb8b1a3,u,y,.271,.149,.033,16);
+    figure(batch,f,u,2.548+Math.abs(j)*.093,.264,.418+.061*(j+2),j%2?0x874431:0xaf8260);
+  }
+  figure(batch,f,0,3.167,.294,.896,0xe0d5b6);
+  for(const s of [-1,1])figure(batch,f,s*.344,3.198,.317,.741,0x24201f);
+  figure(batch,f,0,4.201,.327,1.191,0x6e171b);
+  f.ring('metal',gilt,0,5.297,.272,.221,.028,21);
+  for(const s of [-1,1]){
+    f.strip('joinery',0xdccbab,[0,4.99],[s*.397,5.041],.346,.119);
+    f.strip('joinery',0xcf995c,[s*.379,5.041],[s*.487,5.152],.358,.059);
+  }
+  f.strip('joinery',0xf1dfc8,[-.119,4.62],[.081,5.126],.471,.154);
+  identify(batch,id+'.canopy');
+  ogee(f,'joinery',brass,0,5.492,.391,1.207,.65,.068);
+  for(const s of [-1,1]){
+    openPinnacle(f,.369*s,6.109,.103,.151,1.385,2,oak,brass);
+    for(let j=0;j<4;j++)f.ring('metal',gilt,s*(.531-j*.128),5.677+j*.11,.418,.061,.023);
+  }
+  openPinnacle(f,0,6.127,.051,.258,3.39,3,oak,brass);
 }
 
 function altar(batch,x,z,scale){
@@ -895,6 +973,7 @@ export function interior(batch,southWall){
   }
   identify(batch,'interior.nave.pulpit');
   pulpit(batch);
+  southShrine(batch);
   identify(batch,'interior.gallery.south');
   southGallery(batch);
   identify(batch,'interior.nave.pews');
