@@ -19,6 +19,7 @@ import {buildFront,resolveFront} from '../assets/architecture/townhouse.js';
 import {houses} from '../places/sk/localities/kosice/fronts.js';
 import {studies,buildStudy} from '../assets/scenes/heritage.js';
 import {compose} from '../assets/scenes/kosice.js';
+import {fronts as presovFronts,compose as presovScene} from '../assets/scenes/presov.js';
 import {examples,assemble} from '../assets/scenes/property-studies.js';
 import {specimen,sizes} from '../assets/vegetation/catalog.js';
 import {scenes,landscape} from '../assets/scenes/landscapes.js';
@@ -127,25 +128,29 @@ export async function buildCatalogue(regional) {
     const parent=s.id==='rakoczi'?parentScene('sk.zborov.rakoczi@1910'):select('buildStudy',s.id);
     surfaces(parent,g);disposeAsset(g);
   }
+  function urbanScene(square,fronts,make){
+    for(const h of fronts){
+      const row=uses.find(u=>u.parent===square&&u.id===h.id);
+      assert.equal(row.asset,select('buildFront',h.type));
+      const a=resolveFront(h);
+      row.parameters=Object.fromEntries(Object.keys(api.parameters(row.asset)).map(k=>[k,a[k]??false]));
+      row.line=h.line;
+      api.resolve(row);
+    }
+    const composition=make({materials:false});
+    for(const [slot,group] of Object.entries(composition.parts)) {
+      const owner=group.userData.assetId;
+      surfaces(owner??square,group,owner?undefined:slot);
+    }
+    composition.dispose();
+  }
   const square=parentScene('sk.kosice.cathedral-square@2026');
-  for(const h of houses){
-    const row=uses.find(u=>u.parent===square&&u.id===h.id);
-    assert.equal(row.asset,select('buildFront',h.type));
-    const a=resolveFront(h);
-    row.parameters=Object.fromEntries(Object.keys(api.parameters(row.asset)).map(k=>[k,a[k]??false]));
-    row.line=h.line;
-    api.resolve(row);
-  }
-  const composition=compose({materials:false});
-  for(const [slot,group] of Object.entries(composition.parts)) {
-    const owner=group.userData.assetId;
-    surfaces(owner??square,group,owner?undefined:slot);
-  }
+  urbanScene(square,houses,compose);
+  urbanScene(parentScene('sk.presov.hlavna@2026'),presovFronts,presovScene);
   // The four short side returns and two context landmarks are local details.
   // The 28 named street fronts retain their own parcel lines above.
   for(const [k,count] of [['merchant',1],['plain',3]])
     uses.push({parent:square,asset:select('buildFront',k),role:'return',count});
-  composition.dispose();
   const gables=parentScene('sk.bardejov-district.street-gables@2026');
   for(const site of ['end','row','eaves','hip','projection','upper','snp','street','bridge']){
     const {group}=survey(site,null);

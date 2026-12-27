@@ -45,6 +45,36 @@
       "id": "PO-GO-MIKULAS",
       "use": "context",
       "notes": "Identification and chronology only."
+    },
+    {
+      "id": "PO-WM-186115446",
+      "use": "support",
+      "notes": "South entrance and aisle in March 2026. The park lamp hides the stair.",
+      "limits": "South and tower fabric only. No control on the west threshold or north door."
+    },
+    {
+      "id": "PO-WM-131418390",
+      "use": "support",
+      "notes": "Full height of projected southern bay, buttresses and tower. Trees cover the eastern chapels.",
+      "limits": "South and tower fabric only. No control on the west threshold or north door."
+    },
+    {
+      "id": "PO-WM-153985168",
+      "use": "support",
+      "notes": "Four tall lights over the oculus, arched door and shallow steps on the south side. Seasonal greenery on jambs.",
+      "limits": "South and tower fabric only. No control on the west threshold or north door."
+    },
+    {
+      "id": "PO-WM-131418389",
+      "use": "support",
+      "notes": "South return of west tower, small stair, clock gallery and stone strips. West face is out of frame.",
+      "limits": "South and tower fabric only. No control on the west threshold or north door."
+    },
+    {
+      "id": "PO-WM-62103685",
+      "use": "support",
+      "notes": "Southern entrance, ridge turret and silhouette of the choir from the park before recent maintenance.",
+      "limits": "South and tower fabric only. No control on the west threshold or north door."
     }
   ]
 }

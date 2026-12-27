@@ -484,6 +484,96 @@
       "credit": "GO Prešov",
       "license": "Reuse terms not checked",
       "notes": "Renaissance church. The source describes a former connection with the college. Avoid inferring earlier buildings from the current street gap."
+    },
+    {
+      "id": "PO-WM-186115446",
+      "type": "image",
+      "title": "Konkatedrála sv. Mikuláša. Prešov 26 Slovakia 2.jpg",
+      "source": "https://commons.wikimedia.org/?curid=186115446",
+      "date": "2026-03-14",
+      "places": [
+        "sk.presov"
+      ],
+      "subjects": [
+        "Hlavná",
+        "St Nicholas"
+      ],
+      "credit": "Jozef Kotulič",
+      "license": "CC BY 4.0",
+      "notes": "South entrance and aisle in March 2026. The park lamp hides the stair.",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Konkatedr%C3%A1la_sv._Mikul%C3%A1%C5%A1a._Pre%C5%A1ov_26_Slovakia_2.jpg/330px-Konkatedr%C3%A1la_sv._Mikul%C3%A1%C5%A1a._Pre%C5%A1ov_26_Slovakia_2.jpg"
+    },
+    {
+      "id": "PO-WM-131418390",
+      "type": "image",
+      "title": "1. máj Socha anjela a konkatedrála. Hlavná ulica Prešov 23 Slovakia 55.jpg",
+      "source": "https://commons.wikimedia.org/?curid=131418390",
+      "date": "2023-05-01",
+      "places": [
+        "sk.presov"
+      ],
+      "subjects": [
+        "Hlavná",
+        "St Nicholas"
+      ],
+      "credit": "Ing. Mgr.Jozef Kotulič",
+      "license": "CC BY-SA 4.0",
+      "notes": "Full height of projected southern bay, buttresses and tower. Trees cover the eastern chapels.",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/1._m%C3%A1j_Socha_anjela_a_konkatedr%C3%A1la._Hlavn%C3%A1_ulica_Pre%C5%A1ov_23_Slovakia_55.jpg/330px-1._m%C3%A1j_Socha_anjela_a_konkatedr%C3%A1la._Hlavn%C3%A1_ulica_Pre%C5%A1ov_23_Slovakia_55.jpg"
+    },
+    {
+      "id": "PO-WM-153985168",
+      "type": "image",
+      "title": "Konkatedrála sv. Mikuláša, Prešov 24 Slovakia 3.jpg",
+      "source": "https://commons.wikimedia.org/?curid=153985168",
+      "date": "2024-10-16",
+      "places": [
+        "sk.presov"
+      ],
+      "subjects": [
+        "Hlavná",
+        "St Nicholas"
+      ],
+      "credit": "Jozef Kotulič",
+      "license": "CC BY 4.0",
+      "notes": "Four tall lights over the oculus, arched door and shallow steps on the south side. Seasonal greenery on jambs.",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Konkatedr%C3%A1la_sv._Mikul%C3%A1%C5%A1a%2C_Pre%C5%A1ov_24_Slovakia_3.jpg/330px-Konkatedr%C3%A1la_sv._Mikul%C3%A1%C5%A1a%2C_Pre%C5%A1ov_24_Slovakia_3.jpg"
+    },
+    {
+      "id": "PO-WM-131418389",
+      "type": "image",
+      "title": "1. máj Konkatedrála. Hlavná ulica Prešov 23 Slovakia 57.jpg",
+      "source": "https://commons.wikimedia.org/?curid=131418389",
+      "date": "2023-05-01",
+      "places": [
+        "sk.presov"
+      ],
+      "subjects": [
+        "Hlavná",
+        "St Nicholas"
+      ],
+      "credit": "Ing. Mgr.Jozef Kotulič",
+      "license": "CC BY-SA 4.0",
+      "notes": "South return of west tower, small stair, clock gallery and stone strips. West face is out of frame.",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/1._m%C3%A1j_Konkatedr%C3%A1la._Hlavn%C3%A1_ulica_Pre%C5%A1ov_23_Slovakia_57.jpg/330px-1._m%C3%A1j_Konkatedr%C3%A1la._Hlavn%C3%A1_ulica_Pre%C5%A1ov_23_Slovakia_57.jpg"
+    },
+    {
+      "id": "PO-WM-62103685",
+      "type": "image",
+      "title": "Prešov, konkatedrála sv. Mikuláša (1).jpg",
+      "source": "https://commons.wikimedia.org/?curid=62103685",
+      "date": "2017-08-12",
+      "places": [
+        "sk.presov"
+      ],
+      "subjects": [
+        "Hlavná",
+        "St Nicholas"
+      ],
+      "credit": "Palickap",
+      "license": "CC BY-SA 4.0",
+      "notes": "Southern entrance, ridge turret and silhouette of the choir from the park before recent maintenance.",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Pre%C5%A1ov%2C_konkatedr%C3%A1la_sv._Mikul%C3%A1%C5%A1a_%281%29.jpg/330px-Pre%C5%A1ov%2C_konkatedr%C3%A1la_sv._Mikul%C3%A1%C5%A1a_%281%29.jpg"
     }
   ]
 }

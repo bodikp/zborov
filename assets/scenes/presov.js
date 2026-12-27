@@ -2,9 +2,10 @@
 import * as T from 'three';
 import {construction} from '../architecture/batch.js';
 import {buildFront} from '../architecture/townhouse.js';
-import {buildMikulas,buildPalac,buildTrojica,edge} from '../architecture/presov.js';
+import {buildMikulas,buildPalac,buildTrojica,edge,museumReturns} from '../architecture/presov.js';
 import {elevation,turn,wall} from '../architecture/stonework.js';
 import {civicLibrary} from '../materials/civic.js';
+import {shrub} from '../vegetation/shrubs.js';
 import {gardenTree} from '../vegetation/study-tree.js';
 import {trees,promenade} from '../../places/sk/localities/presov/plan.js';
 import {lines} from '../../places/sk/localities/presov/lines.js';
@@ -14,15 +15,16 @@ export const shots={
   mikulas:{title:'Sv. Mikuláš',label:'A · From the park',eye:[25.2,1.68,68.8],target:[-5,26,2],fov:54,ref:186115445},
   palac:{title:'Rákociho palác',label:'B · Across Hlavná',eye:[31.6,1.68,-4],target:[48.3,6.56,-11.3],fov:48,ref:64027609},
   trojica:{title:'Svätá Trojica',label:'C · Looking north',eye:[37,1.68,-20.5],target:[4,12,-47],fov:49,ref:109479227},
+  doorway:{title:'Sv. Mikuláš',label:'South entrance',eye:[-2.8,1.7,34.6],target:[-3.53,7.92,15],fov:54,ref:153985168},
   choir:{title:'Sv. Mikuláš',label:'Eastern chapels',eye:[54,1.68,25],target:[0,17,-4],fov:57,ref:116626982},
   attic:{title:'Rákociho palác',label:'Renaissance parapet',eye:[30,1.68,-19.1],target:[48,6.9,-10],fov:48,ref:86568983},
-  lantern:{title:'Svätá Trojica',label:'From the school',eye:[-29,1.68,-19],target:[1,12,-44],fov:52,ref:186273092},
-  west:{title:'Sv. Mikuláš',label:'West entrance',eye:[-42,1.7,2],target:[-23,7,-.6],fov:53,ref:186115449},
-  north:{title:'Sv. Mikuláš',label:'North aisle',eye:[-22,1.7,-32],target:[-2,8,-14],fov:59,ref:165736058},
+  lantern:{title:'Svätá Trojica',label:'From the school',eye:[-14.9,1.68,-19.42],target:[-1.2,11,-43.2],fov:64,ref:186273092},
+  west:{title:'Sv. Mikuláš',label:'West entrance',eye:[-42,1.7,2],target:[-23,7,-.6],fov:59,ref:131418389},
+  north:{title:'Sv. Mikuláš',label:'North aisle',eye:[-12,1.7,-32],target:[0,8,-15],fov:59,ref:165736058},
   south:{title:'Rákociho palác',label:'Towards No. 84',eye:[44,1.67,14],target:[49,6,-9.7],fov:42,ref:110097374},
   portal:{title:'Rákociho palác',label:'Museum entrance',eye:[41,1.68,-10.3],target:[47.7,3.27,-12.87],fov:61,ref:64027609},
-  flank:{title:'Svätá Trojica',label:'North end',eye:[9,1.7,-83],target:[-.5,8,-60],fov:58,ref:109479227},
-  passage:{title:'Medzi kostolmi',label:'Between the churches',eye:[35,1.7,-22],target:[-4,12,-24],fov:66,ref:165736058},
+  flank:{title:'Svätá Trojica',label:'North end',eye:[17,1.7,-76],target:[2,9,-56],fov:67,ref:109479227},
+  passage:{title:'Medzi kostolmi',label:'Between the churches',eye:[36,1.7,-20.8],target:[-4,15,-24],fov:77,ref:165736058},
 };
 
 // One facade per designated street chord, infill beyond it kept at lower detail.
@@ -34,7 +36,8 @@ function front(number,line,type,bays,paint,options={}){
 }
 for(const [n,t,b,c] of [[81,'merchant',5,4],[83,'plain',3,2],[85,'merchant',3,3],[87,'tenement',3,1],
   [90,'merchant',5,0],[88,'plain',3,6],[84,'merchant',3,5],[82,'merchant',3,4]])
-  front(n,lines[n].line,t,b,tint[c],{ground:n>87?4.75:4.12});
+  front(n,lines[n].line,t,b,n===88?0xe8ddc3:n===84?0xefe8d7:tint[c],
+    n===88?{levels:2,ground:4.68,storey:4.93}:{ground:n>87?4.75:4.12});
 function row(ids,points,east){
   ids.forEach((n,i)=>{
     const line=points.slice(i,i+2),w=Math.hypot(line[1][0]-line[0][0],line[1][1]-line[0][1]);
@@ -86,19 +89,39 @@ function street(b){
     f.box('bandStone',0x8d8175,w/2,.04,4.27,w,.045,.21);
   }
   garden(b);
-  const road=[[10.8,-77],[32,-21],[40,2],[50.5,30],[53,38],[83,108]];
+  const gardenEdge=wall(-2.45,25.3,-.414);
+  for(const u of [7,9.4,11.8,14.2,16.6,19,21.4,23.8,26.2]){
+    shrub(b,(x,y,z)=>gardenEdge(x+u,y,z+11.2),'po-bed-'+u,'bank');
+  }
+  for(const [x,z] of [[57.6,22.6],[58.6,24.8],[59.6,27],[60.6,29.2],[61.6,31.4],[62.6,33.6]]){
+    shrub(b,wall(x,z,1.17),'po-border-'+z,'hedge');
+  }
+  const path=[[-48,-62],[-43,-31],[-35,0],[-24,20],[7,62],[35,103]];
+  for(let i=1;i<path.length;i++){
+    const {f,w}=segment(b,path[i-1],path[i]);
+    f.box('limestoneFlags',0xc7bca9,w/2,.009,0,w,.026,3.17);
+    for(const s of [-1,1])f.box('bandStone',0x746b5f,w/2,.019,s*1.7,w,.01,.16);
+  }
+  for(const [x,z] of [[-19.9,19.1],[1.73,26.5],[18.4,31.1],[26.1,34.5],[28.5,34.98]]){
+    turn(b,x,z,[[0,.265],[.23,.25,0x544c44],[.26,.17,iron],[.84,.123,iron],[.93,.159,iron],[1.02,0,iron]]);
+  }
+  // Continue the context across the horizon. No addresses or detailed
+  // placement claims are made beyond the 120 × 200 m pavement.
+  d.box('graniteSetts',0xa99b8a,4,-.33,20,315,.54,395);
+  const road=[[-11.7,-136],[10.8,-77],[32,-21],[40,2],[50.5,30],[53,38],[83,108],[104,158]];
   for(let i=1;i<road.length;i++){
     const {f,w}=segment(b,road[i-1],road[i]),y=.016+i*.002;
-    f.box('skim',0x5c5a57,w/2,y,0,w+.42,.025,7.94);
+    f.box('asphalt',0x777675,w/2,y,0,w+.42,.025,7.94);
     for(const s of [-1,1]){
       f.box('bandStone',0xa99d88,w/2,.048,4*s,w,.1,.24);
       f.box('skim',0xe7e0ce,w/2,.04,3.49*s,w,.014,.11);
-      f.box('metal',iron,w/2,5.94,s*.42,w,.033,.032);
+      for(const pair of [-1,1])f.box('metal',iron,w/2,5.94,s*1.57+pair*.37,w,.027,.032);
+      f.box('bandStone',0x988b80,w/2,.033,4.94*s,w,.046,.225);
     }
-    if(i===3)for(let j=0;j<13;j++)f.box('skim',0xe7e4d9,w*.58,.047,(j-6)*.51,3.64,.014,.29);
+    if(i===4)for(let j=0;j<13;j++)f.box('skim',0xe7e4d9,w*.58,.047,(j-6)*.51,3.64,.014,.29);
     const n=Math.ceil(w/22);
     for(let j=0;j<n;j++){
-      const u=(j+.18)*w/n;
+      const u=(j+(i===3?.55:.24))*w/n;
       f.box('metal',iron,u,6.06,0,.029,.032,10.34);
       for(const s of [-1,1]){
         const z=s*5.1;
@@ -122,7 +145,30 @@ export function compose({materials=true}={}){
     group.add(g);parts[name]=g;
   }
   layer('Hlavná',street);
-  layer('Street fronts',b=>fronts.forEach(h=>{b.part(h.id);buildFront(b,h)}));
+  layer('Street fronts',b=>{
+    for(const h of fronts){b.part(h.id);buildFront(b,h)}
+    b.part('po-museum-returns');museumReturns(b);
+    b.part('po-backdrop');
+    for(const [line,bays] of [
+      [[[-14.6,-121.7],[.53,-80.3]],12],
+      [[[.53,-80.3],[-29,-69.5]],8],
+      [[[-56.2,-37.1],[-54.6,-28.58]],3],
+      [[[-73.5,-35],[-75.9,-51]],5],
+      [[[2.6,-125.3],[17.6,-87.2]],11],
+      [[[94.7,91.7],[110,131]],11],
+    ]){
+      const a=elevation(b,edge(...line)),w=Math.hypot(line[1][0]-line[0][0],line[1][1]-line[0][1]);
+      a.box('render',0xe6c99d,w/2,5.72,-3.9,w,11.44,7.8);
+      for(const y of [.5,4.22,7.64,10.95,11.3])a.box('bandStone',0xd8c9a9,w/2,y,0,w,.17,.42);
+      for(let j=0;j<bays;j++)for(const y of [2.54,5.86,9.3]){
+        const u=(j+.5)*w/bays;
+        a.pane('glass',0x584d42,u,y,.04,1.2,1.9);
+        a.box('bandStone',0xeedcbd,u,y-1,.04,1.59,.12,.28);
+        a.box('joinery',0xc8aa83,u,y,.07,.06,1.92,.09);
+      }
+      a.box('clay',0x984c38,w/2,11.68,-3.89,w+.24,.66,8.14);
+    }
+  });
   layer('Sv. Mikuláš',buildMikulas,'mikulas');
   layer('Rákociho palác',buildPalac,'palac');
   layer('Svätá Trojica',buildTrojica,'trojica');
@@ -131,7 +177,7 @@ export function compose({materials=true}={}){
   trees.forEach(([x,z],i)=>{
     const tree=kinds[i%3].clone();
     tree.position.set(x,.08,z);tree.rotation.y=i*2.39996;
-    tree.scale.multiplyScalar(5.7+(i*47%11)*.38);
+    tree.scale.multiplyScalar(i===0?3.82:6.67+(i*47%11)*.43);
     park.add(tree);
   });
   return {group,parts,dispose(){

@@ -2,7 +2,7 @@ import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 // All cameras share this one set of meshes. Update the static shadow map
 // only when a layer changes. An idle study has no animation loop.
-export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVector=[143,189,132]}){
+export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVector=[143,189,132],sky=false}){
   const renderer=new T.WebGLRenderer({canvas,antialias:true});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
   renderer.toneMapping=T.ACESFilmicToneMapping;
@@ -10,8 +10,19 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
   renderer.shadowMap.enabled=true;
   renderer.shadowMap.type=T.PCFShadowMap;
   renderer.shadowMap.autoUpdate=false;
+  renderer.shadowMap.needsUpdate=true;
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(48,4/3,.075,800);
   scene.background=new T.Color(0xc9d8df);
+  let backdrop;
+  if(sky){
+    backdrop=new T.TextureLoader().load('assets/scenes/kloofendal-sky.webp',texture=>{
+      texture.mapping=T.EquirectangularReflectionMapping;
+      texture.colorSpace=T.SRGBColorSpace;
+      scene.background=texture;
+      scene.environment=texture;scene.environmentIntensity=.28;
+      draw();
+    });
+  }
   const sun=new T.DirectionalLight(0xfff0db,3.55);
   sun.castShadow=true;
   sun.shadow.mapSize.set(2048,2048);
@@ -68,16 +79,19 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
       updateLayers();
     },
     show(view){
-      for(const [part,input] of switches)part.visible=input.checked=true;
+      for(const [part,input] of switches)if(!part.visible){
+        part.visible=input.checked=true;
+        renderer.shadowMap.needsUpdate=true;
+      }
       camera.position.fromArray(view.eye);
       camera.fov=view.fov;
       controls.target.fromArray(view.target);
-      controls.update();resize();updateLayers();
+      controls.update();resize();draw();
     },
     dispose(){
       observer.disconnect();controls.dispose();
       canvas.removeEventListener('webglcontextlost',onLoss);
-      model.dispose();renderer.dispose();layers.replaceChildren();
+      backdrop?.dispose();model.dispose();renderer.dispose();layers.replaceChildren();
     }
   };
 }
