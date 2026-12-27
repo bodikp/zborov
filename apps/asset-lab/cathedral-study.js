@@ -3,7 +3,7 @@
 import * as T from 'three';
 import {urbanSky} from './urban-sky.js';
 import {cathedralDaylight} from './cathedral-daylight.js';
-import {contactShadows} from './contact-shadows.js';
+import {cathedralDisplay} from './polished-floor.js';
 import {cathedralLights,compose,returnFront,westernFronts} from '../../assets/scenes/kosice.js';
 import {houses} from '../../places/sk/localities/kosice/fronts.js';
 import {resolveFront} from '../../assets/architecture/townhouse.js';
@@ -62,7 +62,7 @@ export function cathedralStudy(canvas,redraw=()=>{}){
   const neutral=scene.background;
   if(context)cathedralDaylight(subject);
   scene.add(...(context?cathedralLights():[]),group,sun,sun.target,ambient);
-  const display=(context&&contactShadows(renderer))||renderer;
+  const display=(context&&cathedralDisplay(renderer))||renderer;
   let previous,sky;
   const draw=(index,pose,aspect,inside,width,closed,grounds)=>{
     const surrounding=!!context&&grounds&&!inside;

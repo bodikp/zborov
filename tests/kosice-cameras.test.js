@@ -884,3 +884,28 @@ for(const [round,count] of [[32,40],[41,41],[57,41]])test('the round '+round+' r
     for(const {id} of reviewed)assert(rows.includes(id),id);
   }
 });
+
+test('the nave reflection preserves shifted framing and clips geometry under the flags',async()=>{
+  const {reflectView}=await import('../apps/asset-lab/polished-floor.js');
+  const y=.055;
+  for(const id of ['KE-FM-335231','KE-FM-335233','KE-WM-43591043','KE-DSA-09']){
+    const v=views.find(v=>v.id===id),lens=new PerspectiveCamera(48,1,.055,460);
+    place(lens,v.site,v.pose,v.aspect);
+    const projection=lens.projectionMatrix.clone();
+    const mirror=new PerspectiveCamera();
+    assert(reflectView(lens,mirror,y),id);
+    assert.deepEqual(lens.projectionMatrix,projection);
+    assert(Math.abs(mirror.position.y+lens.position.y-2*y)<1e-6);
+    // Project a cap and its reflected position through the two cameras.
+    // Reflection reverses the horizontal coordinate around the shifted
+    // optical centre. The vertical image coordinate must be unchanged.
+    const x=lens.position.x<39?48:32;
+    const cap=new Vector3(x,1.13,-10.8);
+    const reflected=cap.clone().project(mirror);
+    const virtual=cap.clone().setY(2*y-cap.y).project(lens);
+    assert(Math.abs(reflected.x+virtual.x+2*projection.elements[8])<1e-6,id);
+    assert(Math.abs(reflected.y-virtual.y)<1e-6,id);
+    assert(reflected.z>-1&&reflected.z<1,id);
+    assert(cap.clone().setY(-.12).project(mirror).z<-1,id);
+  }
+});
