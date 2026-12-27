@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
 import {Box3,Raycaster,Vector3} from 'three';
+import {applyView} from '../packages/renderer/shot.js';
 import {wall} from '../assets/architecture/stonework.js';
 import {edge} from '../assets/architecture/presov.js';
 import {compose,fronts,shots} from '../assets/scenes/presov.js';
@@ -95,9 +96,12 @@ test('Photo fittings reproduce the registered controls and independent point err
       assert.equal(r.checkCount,r.checks.length);
       assert.equal(r.width/r.height,r.aspect);
       const camera=new PerspectiveCamera(v.fov,r.aspect,.075,800);
-      camera.position.fromArray(v.eye);
-      camera.lookAt(...v.target);
-      camera.updateMatrixWorld();
+      applyView(camera,v,r.width,r.height);
+      assert.deepEqual([v.shift,v.roll],r.pose.slice(6));
+      assert.equal(scene.views.find(row=>row.id===name)?.definition,dir+'cameras.json#'+name);
+      const crop=v.fit.cropY;
+      assert.equal(crop?.scale??1,r.original[1]/r.crop[3]);
+      assert.equal(crop?.top??0,r.crop[1]/r.crop[3]);
       function error(rows){
         let total=0;
         for(const [x,y,z,u,w] of rows){
@@ -132,8 +136,47 @@ test('Street entrances are clear of continuous plinths and misplaced cellar vent
         const hit=new Raycaster(start,direction,0,4).intersectObject(asset,true)[0];
         const detail=id+' door at '+side*x+', '+y;
         assert.ok(hit,detail);
-        assert.match(hit.object.name,id==='palac'?/ · (joinery|boards|glass)$/:/ · boards$/,detail+' obstructed by '+hit.object.name);
+        assert.match(hit.object.name,id==='palac'?/ · varnishedWood$/:/ · boards$/,detail+' obstructed by '+hit.object.name);
       }
     }
+  }finally{dispose()}
+});
+
+test('Hlavná 86 has seven attic vents, recessed bay lights and two different wall signs',()=>{
+  const {group,dispose}=compose({materials:false});
+  try{
+    group.updateMatrixWorld(true);
+    const palace=group.children.find(o=>o.userData.assetId==='landmark.sk.presov.palac');
+    const [a,b]=lines[86].line,project=edge(a,b);
+    const width=Math.hypot(b[0]-a[0],b[1]-a[1]);
+    function surface(x,y){
+      const from=new Vector3(...project(x,y,3));
+      const d=new Vector3(...project(x,y,-1)).sub(from).normalize();
+      const hit=new Raycaster(from,d,0,4).intersectObject(palace,true)[0];
+      assert.ok(hit,'Open surface at '+x+', '+y);
+      return {key:hit.object.name.split(' · ').at(-1),z:3-hit.distance};
+    }
+    for(let i=0;i<9;i++){
+      const mid=(i+.5)*width/9;
+      assert.equal(surface(mid,11.64).key,i===0||i===8?'skim':'boards');
+      for(const side of [-1,1])assert.equal(surface(mid+side*.612,11.64).key,'skim');
+    }
+    for(const x of [2.12,11.08,15.76]){
+      for(const side of [-1,1]){
+        const glass=surface(x+side*.334,6.3);
+        assert.equal(glass.key,'glass');
+        assert.ok(glass.z>.65&&glass.z<.72);
+        assert.ok(surface(x+side*.085,6.3).z-glass.z>.1);
+      }
+    }
+    for(const x of [6.013,6.699,7.385,13.04,13.723]){
+      const glass=surface(x,6.3);
+      assert.equal(glass.key,'glass');
+      assert.ok(glass.z<-.10);
+    }
+    for(const y of [2.062,2.481])assert.equal(surface(4.914,y).key,'castBronze');
+    assert.equal(surface(4.914,2.274).key,'render');
+    assert.equal(surface(9.47,2.55).key,'castBronze');
+    assert.equal(surface(9.01,2.834).key,'render');
   }finally{dispose()}
 });

@@ -403,7 +403,7 @@
       ],
       "credit": "GO Prešov",
       "license": "Reuse terms not checked",
-      "notes": "See the account of the decorated parapet and twentieth-century restoration. Check against dated photos before using it in an earlier view."
+      "notes": "See the account of the decorated parapet and twentieth-century restoration. Check against dated photos before using it in an earlier view. The close view IMG_7765_2 shows the alternating width of the decorated pilasters and the tiny arched vents. IMG_0167_2 shows the garden strip, pavement and raised museum approach. Capture dates unverified."
     },
     {
       "id": "PO-OSM-HLAVNA",
@@ -699,6 +699,166 @@
       "credit": "Slovak Wikipedia contributors",
       "license": "CC BY-SA 4.0",
       "notes": "Published scale check only. The introductory paragraph gives 54.7 m length, 34.45 m width, 16 m internal nave height and a 71 m tower. Measurement endpoints unspecified."
+    },
+    {
+      "id": "PO-WM-21622803",
+      "type": "image",
+      "title": "Presov12Slovakia209.JPG",
+      "source": "https://commons.wikimedia.org/?curid=21622803",
+      "date": "2012-09-23",
+      "places": [
+        "sk.presov"
+      ],
+      "subjects": [
+        "Hlavná",
+        "Rákociho palác"
+      ],
+      "credit": "Ing.Mgr. Jozef Kotulič",
+      "license": "CC BY-SA 3.0",
+      "notes": "Nine scallops over triplets of recesses. Seven vents occupy the middle recesses of the seven inner triplets. Two front lights on each projecting bay.",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Presov12Slovakia209.JPG/500px-Presov12Slovakia209.JPG"
+    },
+    {
+      "id": "PO-WM-64025527",
+      "type": "image",
+      "title": "Prešov 770 Slovakia2.jpg",
+      "source": "https://commons.wikimedia.org/?curid=64025527",
+      "date": "2017-11-12",
+      "places": [
+        "sk.presov"
+      ],
+      "subjects": [
+        "Hlavná",
+        "Rákociho palác"
+      ],
+      "credit": "Ing.Mgr. Jozef Kotulič",
+      "license": "CC BY-SA 4.0",
+      "notes": "Portal and adjoining wall. Narrow arched glazing with a diamond grille, studs, low risers, two stacked plaques and one oval sign. The portrait also shows a standee and temporary banner.",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Pre%C5%A1ov_770_Slovakia2.jpg/500px-Pre%C5%A1ov_770_Slovakia2.jpg"
+    },
+    {
+      "id": "PO-WM-29987881",
+      "type": "image",
+      "title": "Presov13Slovakia761.JPG",
+      "source": "https://commons.wikimedia.org/?curid=29987881",
+      "date": "2013-12-01",
+      "places": [
+        "sk.presov"
+      ],
+      "subjects": [
+        "Hlavná",
+        "Rákociho palác"
+      ],
+      "credit": "Jozef Kotulič",
+      "license": "CC BY-SA 3.0",
+      "notes": "The support fans out in shallow flutes from a single pendant. Tall diamonds and curled ties on the ground-floor grilles. The sculpture obscures the right edge.",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Presov13Slovakia761.JPG/500px-Presov13Slovakia761.JPG"
+    },
+    {
+      "id": "PO-WM-11458117",
+      "type": "image",
+      "title": "Presov10Slovakia474.JPG",
+      "source": "https://commons.wikimedia.org/?curid=11458117",
+      "date": "2010-09-12",
+      "places": [
+        "sk.presov"
+      ],
+      "subjects": [
+        "Hlavná",
+        "Rákociho palác"
+      ],
+      "credit": "Ing.Mgr. Jozef Kotulič",
+      "license": "CC BY-SA 3.0",
+      "notes": "Oval bronze MÚZEUM sign with a shield and a streak on the plaster below it.",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Presov10Slovakia474.JPG/500px-Presov10Slovakia474.JPG"
+    },
+    {
+      "id": "PO-WM-11490124",
+      "type": "image",
+      "title": "Presov10Slovakia520.JPG",
+      "source": "https://commons.wikimedia.org/?curid=11490124",
+      "date": "2010-09-12",
+      "places": [
+        "sk.presov"
+      ],
+      "subjects": [
+        "Hlavná",
+        "Rákociho palác"
+      ],
+      "credit": "Doko Ing. Mgr. Jozef Kotulič",
+      "license": "CC BY-SA 3.0",
+      "notes": "Two rectangular plaques each with a crest and a raised title.",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Presov10Slovakia520.JPG/500px-Presov10Slovakia520.JPG"
+    },
+    {
+      "id": "PO-WM-56936849",
+      "type": "image",
+      "title": "Hlavná Prešov 17 Slovakia2.jpg",
+      "source": "https://commons.wikimedia.org/?curid=56936849",
+      "date": "2017-03-09",
+      "places": [
+        "sk.presov"
+      ],
+      "subjects": [
+        "Hlavná",
+        "Rákociho palác"
+      ],
+      "credit": "Ing.Mgr. Jozef Kotulič",
+      "license": "CC BY-SA 4.0",
+      "notes": "Jamb profile, rows of dark studs, paired plaques and basement vent. Standee hides part of the base.",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Hlavn%C3%A1_Pre%C5%A1ov_17_Slovakia2.jpg/500px-Hlavn%C3%A1_Pre%C5%A1ov_17_Slovakia2.jpg"
+    },
+    {
+      "id": "PO-WM-56824210",
+      "type": "image",
+      "title": "Hlavná Prešov 17 Slovakia.jpg",
+      "source": "https://commons.wikimedia.org/?curid=56824210",
+      "date": "2017-03-04",
+      "places": [
+        "sk.presov"
+      ],
+      "subjects": [
+        "Hlavná",
+        "Rákociho palác"
+      ],
+      "credit": "Ing.Mgr. Jozef Kotulič",
+      "license": "CC BY-SA 4.0",
+      "notes": "Side view of the stepped arcade at No. 84, planted verge, pollarded trees and adjoining bay. Earlier ground-floor state.",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Hlavn%C3%A1_Pre%C5%A1ov_17_Slovakia.jpg/500px-Hlavn%C3%A1_Pre%C5%A1ov_17_Slovakia.jpg"
+    },
+    {
+      "id": "PO-WM-21528514",
+      "type": "image",
+      "title": "Presov12Slovakia156.JPG",
+      "source": "https://commons.wikimedia.org/?curid=21528514",
+      "date": "2012-09-16",
+      "places": [
+        "sk.presov"
+      ],
+      "subjects": [
+        "Hlavná",
+        "Rákociho palác"
+      ],
+      "credit": "Ing.Mgr. Jozef Kotulič",
+      "license": "CC BY-SA 3.0",
+      "notes": "Same capture time as 64027609. Wider framing includes the street planting, steps and continuous silhouette at No. 88.",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Presov12Slovakia156.JPG/500px-Presov12Slovakia156.JPG"
+    },
+    {
+      "id": "PO-KM-RESEARCH",
+      "type": "web",
+      "title": "Obnova hlavnej uličnej fasády Rákociho paláca · I. etapa · Reštaurátorský výskum",
+      "source": "https://tripolitana.sk/wp-content/uploads/2021/10/priecelie_rakoci.pdf",
+      "date": "2021-09-09",
+      "places": [
+        "sk.presov"
+      ],
+      "subjects": [
+        "Rákociho palác"
+      ],
+      "credit": "Krajské múzeum v Prešove",
+      "license": "Reuse terms not checked",
+      "notes": "Pages 1–2 list the portal, stone surrounds, bay supports, sgraffito and parapet as restoration research subjects. A call for bids provides no measured section or confirmation of completed work."
     }
   ]
 }

@@ -40,7 +40,7 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
   controls.maxDistance=310;
   controls.maxPolarAngle=Math.PI*.63;
   const effect=postprocess?.(renderer),display=effect||renderer;
-  let frame;
+  let frame,shift=0;
   function draw(){
     if(canvas.hidden||frame)return;
     frame=requestAnimationFrame(()=>{
@@ -52,7 +52,9 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
     const {clientWidth:w,clientHeight:h}=canvas;
     if(!w||!h)return;
     renderer.setSize(w,h,false);
+    camera.clearViewOffset();
     camera.aspect=w/h;
+    if(shift)camera.setViewOffset(w,h,0,-h*shift,w,h);
     camera.updateProjectionMatrix();
     draw();
   }
@@ -87,6 +89,14 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
       camera.position.fromArray(view.eye);
       camera.fov=view.fov;
       controls.target.fromArray(view.target);
+      shift=view.shift??0;
+      camera.up.set(0,1,0);
+      if(view.roll){
+        // Preserve the registered horizon when OrbitControls calls lookAt.
+        camera.lookAt(controls.target);
+        camera.rotateZ(view.roll*Math.PI/180);
+        camera.up.applyQuaternion(camera.quaternion);
+      }
       controls.update();resize();draw();
     },
     dispose(){

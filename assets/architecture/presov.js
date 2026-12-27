@@ -349,24 +349,42 @@ export function museumReturns(batch){
   const b=local(batch,edge(...lines[88].line)),w=Math.hypot(...lines[88].line[0].map((x,i)=>x-lines[88].line[1][i]));
   const f=elevation(b);
   attic(b,w,4,false);
+  for(const x of [1.41,3.77]){
+    casement(f,x,1.44,1.167,1.92,.042,0xd6c4ac);
+    for(let j=-3;j<=3;j++)f.box('metal',iron,x+j*.162,2.42,.204,.021,1.89,.027);
+  }
+  // The arch at 88 is the only doorway on this short frontage.
   f.arch('boards',0x37271e,w*.81,.09,.29,2.08,3.77,1.02,.172,0xd4c09c,false);
   for(let j=-5;j<=5;j++)f.box('joinery',0x73603c,w*.81+j*.18,1.46,.36,.037,2.73,.071);
   f.box('joinery',0xb58a5d,w*.81,2.7,.34,2.05,.096,.115);
-  for(let j=0;j<8;j++){
-    const x=(j+.5)*w/8;
-    f.box('bandStone',0x977456,x,9.47,.176,.31,.82,.51);
-    for(let k=0;k<4;k++)f.box('bandStone',0xc5aa7e,x,9.57+.15*k,.137+k*.041,.39+.09*k,.151,.46+.072*k);
-    for(const sign of [-1,1])f.strip('skim',0x956f4e,[x,9.24],[x+sign*.32,9.06],.454,.065);
+  // Open segmental arches with a tapered bracket under each spring.
+  for(let j=0;j<=6;j++){
+    const x=j*w/6;
+    for(let k=0;k<5;k++){
+      const d=.124+.057*k;
+      f.box('carvedStone',0xd6c2a2,x,9.192+.119*k,d,.162+.041*k,.128,d*2);
+    }
+    if(j<6){
+      const p=t=>[x+w/6*t,9.74+.29*Math.sin(t*pi),.724];
+      for(let i=0;i<12;i++){
+        const a=p(i/12),q=p((i+1)/12);
+        f.quad('carvedStone',0xb49b77,a,q,[q[0],q[1],0],[a[0],a[1],0]);
+        f.quad('carvedStone',0xe7d8b8,a,q,[q[0],10.24,.724],[a[0],10.24,.724]);
+      }
+    }
   }
-  f.box('bandStone',0xd2b490,w/2,10.24,.125,w,.54,.55);
+  f.box('bandStone',0xd2b490,w/2,10.241,.33,w,.354,.8);
   const r=elevation(batch,edge(...lines[84].line));
-  r.box('render',chalk,4.33,11.1,-.22,8.66,5.12,.46);
-  for(let j=0;j<16;j++)for(const y of [9.58,10.78]){
+  r.box('render',chalk,4.33,11.767,-.22,8.66,6.45,.46);
+  r.box('skim',0x9b917f,4.33,11.044,.012,8.66,2.77,.104);
+  r.arch('boards',0x39312c,4.33,13.637,.039,.781,.339,.184,.059,0xe5d8c6,false);
+  for(let j=0;j<16;j++)for(const y of [9.91,11.143]){
     const x=(j+.5)*.537;
-    r.arch('skim',0x907d69,x,y,.08,.336,.94,.17,.046,chalk,false);
-    r.box('bandStone',0xede3cb,x-.252,y+.38,.111,.081,.82,.21);
+    r.arch('skim',0x70665c,x,y,.083,.336,.97,.17,.046,chalk,false);
+    r.box('carvedStone',0xd4c8b5,x-.259,y+.436,.154,.126,.836,.314);
+    r.box('carvedStone',0xf1dfc2,x-.259,y+.813,.179,.21,.087,.361);
   }
-  for(const y of [9.5,10.66,11.91,13.59])r.box('bandStone',0xc9bda5,4.33,y,.056,8.72,.126,.32);
+  for(const y of [9.837,11.039,12.234,14.979])r.box('bandStone',0xc9bda5,4.33,y,.056,8.72,.126,.32);
 
 }
 

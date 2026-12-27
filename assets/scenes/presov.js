@@ -36,7 +36,8 @@ function front(number,line,type,bays,paint,options={}){
 for(const [n,t,b,c] of [[81,'merchant',5,4],[83,'plain',3,2],[85,'merchant',3,3],[87,'tenement',3,1],
   [90,'merchant',5,0],[88,'plain',3,6],[84,'merchant',3,5],[82,'merchant',3,4]])
   front(n,lines[n].line,t,b,n===88?0xe8ddc3:n===84?0xefe8d7:tint[c],
-    n===88?{levels:2,ground:4.68,storey:4.93}:{ground:n>87?4.75:4.12});
+    n===88?{levels:2,ground:4.46,storey:4.72,shops:0}:
+    n===84?{ground:4.06,storey:4.69,shops:3,shopSigns:0x938674}:{ground:n>87?4.75:4.12});
 function row(ids,points,east){
   ids.forEach((n,i)=>{
     const line=points.slice(i,i+2),w=Math.hypot(line[1][0]-line[0][0],line[1][1]-line[0][1]);

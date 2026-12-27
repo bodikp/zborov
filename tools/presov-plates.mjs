@@ -8,13 +8,20 @@ export const shots={...estimates};
 const registers=['mikulas','palac','trojica'].map(id=>'places/sk/localities/presov/landmarks/'+id+'/2026/cameras.json');
 for(const file of registers){
   for(const [id,view] of Object.entries(JSON.parse(readFileSync(file)))){
-    const {source,pose,asset,capture}=view;
-    if(view.status!=='fitted'||view.aspect!==4/3||pose[6]||pose[7])throw Error('Unsupported projection for '+id);
-    const [x,h,z,yaw,pitch,fov]=pose,r=Math.PI/180;
+    const {source,pose,asset,capture,original,crop}=view;
+    if(view.status!=='fitted'||view.aspect!==4/3||!pose.every(Number.isFinite))
+      throw Error('Unsupported projection for '+id);
+    // The comparison slider and both renderers display the same 4:3 frame.
+    // Handle a full-width vertical crop without publishing reference pixels.
+    const [left,top,width,height]=crop;
+    if(left!==0||width!==original[0]||top<0||height<=0||top+height>original[1])
+      throw Error('Unsupported source crop for '+id);
+    const cropY=height===original[1]?null:{top:top/height,scale:original[1]/height};
+    const [x,h,z,yaw,pitch,fov,shift,roll]=pose,r=Math.PI/180;
     const length=20*Math.cos(pitch*r);
     shots[id]={title:estimates[asset.split('.').at(-1)].title,label:'Photo fit · '+capture,
       eye:[x,h,z],target:[x+length*Math.sin(yaw*r),h+20*Math.sin(pitch*r),z-length*Math.cos(yaw*r)],
-      fov,ref:Number(source.split('-').at(-1)),fit:{error:view.fitPercent,check:view.checkPercent,mask:view.mask}};
+      fov,shift,roll,ref:Number(source.split('-').at(-1)),fit:{cropY,error:view.fitPercent,check:view.checkPercent,mask:view.mask}};
   }
 }
 export function writeViews(dir){

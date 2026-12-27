@@ -123,6 +123,18 @@
       "definition": "places/sk/localities/presov/landmarks/palac/2026/cameras.json#PO-B"
     },
     {
+      "id": "PO-A",
+      "definition": "places/sk/localities/presov/landmarks/palac/2026/cameras.json#PO-A"
+    },
+    {
+      "id": "PO-F",
+      "definition": "places/sk/localities/presov/landmarks/palac/2026/cameras.json#PO-F"
+    },
+    {
+      "id": "PO-D",
+      "definition": "places/sk/localities/presov/landmarks/palac/2026/cameras.json#PO-D"
+    },
+    {
       "id": "PO-T",
       "definition": "places/sk/localities/presov/landmarks/trojica/2026/cameras.json#PO-T"
     },

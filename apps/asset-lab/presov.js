@@ -119,6 +119,12 @@ async function compare(){
       throw Error('Unavailable');
     const image=new Image();
     image.alt=photo.title;
+    const crop=view.fit.cropY;
+    if(crop){
+      image.style.position='absolute';
+      image.style.height=(100*crop.scale)+'%';
+      image.style.top=(-100*crop.top)+'%';
+    }
     image.referrerPolicy='no-referrer';
     image.src=photo.thumbnailUrl;
     try{await image.decode()}

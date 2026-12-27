@@ -263,7 +263,7 @@ export function attic(b,w,spans,main){
       flourish(f,u,12.441,.109,a+.172,.215,paint);
     }
   }
-  f.box(cut,honey,w-.075,11.48,.045,.176,1.84,.227);
+  if(main)f.box(cut,honey,w-.075,11.48,.045,.176,1.84,.227);
   course(f,w/2,w-.25,[[12.668,0],[12.72,.126,pale],[12.79,.128,main?rose:body],
     [13.019,.137,main?rose:body],[13.066,.185,main?rose:honey],[13.151,.205,main?rose:honey],[13.182,0,slate]]);
   for(let i=0;i<spans;i++){
@@ -280,7 +280,8 @@ export function attic(b,w,spans,main){
       leaf(f,x+s*.206,13.431,.036,.098,.365,paint,s*.21);
     }
   }
-  for(let i=0;i<=spans;i++){
+  // No. 86 owns the post on the shared chord endpoint.
+  for(let i=0;i<(main?spans+1:spans);i++){
     const x=i*step;
     f.box(cut,0xbda98e,x,13.804,.026,.267,1.364,.298);
     f.pane('skim',body,x,13.811,.179,.158,1.127);

@@ -9,7 +9,7 @@
     {
       "id": "PO-WM-86568983",
       "use": "compare",
-      "notes": "Parapet and oriels, oblique. Deep shadow on the ground floor.",
+      "notes": "North oblique in direct sun. Fit permanent outlines. The red band changes at No. 88. A modelled street fixture crosses the centre bay.",
       "limits": "No. 86 and joins with Nos. 84 and 88. Exclude light poles, wires, shadowed road and obscured doorway. Entrance in deep shadow. Model closed.",
       "camera": "PO-B"
     },
@@ -21,9 +21,10 @@
     },
     {
       "id": "PO-WM-53347076",
-      "use": "support",
-      "notes": "Reserved through review of 7794981. The review exposed discrepancies used to inform the next revision. Exclude from final independent checks.",
-      "limits": "No present-day condition claim from an earlier capture."
+      "use": "compare",
+      "notes": "Southern oblique. A former reserve used in repairs after 7794981. Compare bay depth and joins, allowing for the tree and flag. Test the 2007 arrangement of No. 84 separately.",
+      "limits": "No present-day condition claim from an earlier capture.",
+      "camera": "PO-A"
     },
     {
       "id": "PO-OSM-HLAVNA",
@@ -32,8 +33,8 @@
     },
     {
       "id": "PO-GO-PALAC",
-      "use": "context",
-      "notes": "Identification and chronology only."
+      "use": "support",
+      "notes": "Undated photos show mirrored stems on the sgraffito and a break in the planting at No. 88."
     },
     {
       "id": "PO-WM-1186142",
@@ -46,6 +47,61 @@
       "use": "independent-check",
       "notes": "Oblique looking towards the museum in 2017. Clipped trees obscure the wall base and the ground floor. Check the roof edge and the 84 return.",
       "limits": "No present-day condition claim from an earlier capture."
+    },
+    {
+      "id": "PO-WM-21622803",
+      "use": "compare",
+      "camera": "PO-F",
+      "notes": "Nine scallops over triplets of recesses. Seven vents occupy the middle recesses of the seven inner triplets. Two front lights on each projecting bay.",
+      "limits": "Same photographer as PO-B. Compare durable construction only. Does not establish 2026 condition or scale."
+    },
+    {
+      "id": "PO-WM-64025527",
+      "use": "compare",
+      "camera": "PO-D",
+      "notes": "Portal and adjoining wall. Narrow arched glazing with a diamond grille, studs, low risers, two stacked plaques and one oval sign. The portrait also shows a standee and temporary banner.",
+      "limits": "Same photographer as PO-B. Compare durable construction only. Does not establish 2026 condition or scale."
+    },
+    {
+      "id": "PO-WM-29987881",
+      "use": "support",
+      "notes": "The support fans out in shallow flutes from a single pendant. Tall diamonds and curled ties on the ground-floor grilles. The sculpture obscures the right edge.",
+      "limits": "Same photographer as PO-B. Compare durable construction only. Does not establish 2026 condition or scale."
+    },
+    {
+      "id": "PO-WM-11458117",
+      "use": "support",
+      "notes": "Oval bronze MÚZEUM sign with a shield and a streak on the plaster below it.",
+      "limits": "Same photographer as PO-B. Compare durable construction only. Does not establish 2026 condition or scale."
+    },
+    {
+      "id": "PO-WM-11490124",
+      "use": "support",
+      "notes": "Two rectangular plaques each with a crest and a raised title.",
+      "limits": "Same photographer as PO-B. Compare durable construction only. Does not establish 2026 condition or scale."
+    },
+    {
+      "id": "PO-WM-56936849",
+      "use": "support",
+      "notes": "Jamb profile, rows of dark studs, paired plaques and basement vent. Standee hides part of the base.",
+      "limits": "Same photographer as PO-B. Compare durable construction only. Does not establish 2026 condition or scale."
+    },
+    {
+      "id": "PO-WM-56824210",
+      "use": "support",
+      "notes": "Side view of the stepped arcade at No. 84, planted verge, pollarded trees and adjoining bay. Earlier ground-floor state.",
+      "limits": "Same photographer as PO-B. Compare durable construction only. Does not establish 2026 condition or scale."
+    },
+    {
+      "id": "PO-WM-21528514",
+      "use": "support",
+      "notes": "Same capture time as 64027609. Wider framing includes the street planting, steps and continuous silhouette at No. 88.",
+      "limits": "Same photographer as PO-B. Compare durable construction only. Does not establish 2026 condition or scale."
+    },
+    {
+      "id": "PO-KM-RESEARCH",
+      "use": "context",
+      "notes": "2021 restoration research tender. The state of later work is unverified."
     }
   ]
 }
