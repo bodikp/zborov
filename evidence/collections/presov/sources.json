@@ -536,7 +536,7 @@
       ],
       "credit": "Jozef Kotulič",
       "license": "CC BY 4.0",
-      "notes": "Four tall lights over the oculus, arched door and shallow steps on the south side. Seasonal greenery on jambs.",
+      "notes": "Five tall lights between four mullions and the jambs above the oculus, arched door and shallow steps on the south side. Seasonal greenery on jambs.",
       "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Konkatedr%C3%A1la_sv._Mikul%C3%A1%C5%A1a%2C_Pre%C5%A1ov_24_Slovakia_3.jpg/330px-Konkatedr%C3%A1la_sv._Mikul%C3%A1%C5%A1a%2C_Pre%C5%A1ov_24_Slovakia_3.jpg"
     },
     {
@@ -574,6 +574,131 @@
       "license": "CC BY-SA 4.0",
       "notes": "Southern entrance, ridge turret and silhouette of the choir from the park before recent maintenance.",
       "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Pre%C5%A1ov%2C_konkatedr%C3%A1la_sv._Mikul%C3%A1%C5%A1a_%281%29.jpg/330px-Pre%C5%A1ov%2C_konkatedr%C3%A1la_sv._Mikul%C3%A1%C5%A1a_%281%29.jpg"
+    },
+    {
+      "id": "PO-WM-153985169",
+      "type": "image",
+      "title": "Konkatedrála sv. Mikuláša, Prešov 24 Slovakia 2.jpg",
+      "source": "https://commons.wikimedia.org/?curid=153985169",
+      "date": "2024-10-16",
+      "places": [
+        "sk.presov"
+      ],
+      "subjects": [
+        "Hlavná",
+        "St Nicholas"
+      ],
+      "credit": "Jozef Kotulič",
+      "license": "CC BY 4.0",
+      "notes": "Close-up of the south portal tracery. Five glazed lights, four mullions and a raised central head.",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Konkatedr%C3%A1la_sv._Mikul%C3%A1%C5%A1a%2C_Pre%C5%A1ov_24_Slovakia_2.jpg/330px-Konkatedr%C3%A1la_sv._Mikul%C3%A1%C5%A1a%2C_Pre%C5%A1ov_24_Slovakia_2.jpg"
+    },
+    {
+      "id": "PO-WM-1038445",
+      "type": "image",
+      "title": "Eperjes - Church.jpg",
+      "source": "https://commons.wikimedia.org/?curid=1038445",
+      "date": null,
+      "places": [
+        "sk.presov"
+      ],
+      "subjects": [
+        "Hlavná",
+        "Holy Trinity",
+        "St Nicholas"
+      ],
+      "credit": "Civertan",
+      "license": "CC BY-SA 3.0",
+      "notes": "Aerial over both churches, school and passage. Compare relative positions, roof joins and silhouette. Uploaded August 2006. Capture date uncertain and roof colours have changed.",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Eperjes_-_Church.jpg/330px-Eperjes_-_Church.jpg"
+    },
+    {
+      "id": "PO-WM-1186142",
+      "type": "image",
+      "title": "Prešov4.JPG",
+      "source": "https://commons.wikimedia.org/?curid=1186142",
+      "date": "2006-07-06",
+      "places": [
+        "sk.presov"
+      ],
+      "subjects": [
+        "Hlavná",
+        "Rákociho palác"
+      ],
+      "credit": "Szeder László",
+      "license": "CC BY-SA 3.0",
+      "notes": "Museum and adjoining street fronts from a different photographer in 2006. Inspect the permanent window groups and skyline only.",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Pre%C5%A1ov4.JPG/330px-Pre%C5%A1ov4.JPG"
+    },
+    {
+      "id": "PO-WM-62079194",
+      "type": "image",
+      "title": "Prešov, Hlavná (6).jpg",
+      "source": "https://commons.wikimedia.org/?curid=62079194",
+      "date": "2017-08-12",
+      "places": [
+        "sk.presov"
+      ],
+      "subjects": [
+        "Hlavná",
+        "Rákociho palác"
+      ],
+      "credit": "Palickap",
+      "license": "CC BY-SA 4.0",
+      "notes": "Oblique looking towards the museum in 2017. Clipped trees obscure the wall base and the ground floor. Check the roof edge and the 84 return.",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Pre%C5%A1ov%2C_Hlavn%C3%A1_%286%29.jpg/330px-Pre%C5%A1ov%2C_Hlavn%C3%A1_%286%29.jpg"
+    },
+    {
+      "id": "PO-WM-8532751",
+      "type": "image",
+      "title": "Presov Slovakia 2007.JPG",
+      "source": "https://commons.wikimedia.org/?curid=8532751",
+      "date": "2009-11-21",
+      "places": [
+        "sk.presov"
+      ],
+      "subjects": [
+        "Hlavná",
+        "Holy Trinity"
+      ],
+      "credit": "Ing.Mgr. Jozef Kotulič",
+      "license": "CC BY 3.0",
+      "notes": "Detail of the church doorway, pilasters and broken curved pediment in 2009. Verify its state and location before projecting it onto another elevation.",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Presov_Slovakia_2007.JPG/330px-Presov_Slovakia_2007.JPG"
+    },
+    {
+      "id": "PO-WM-7098970",
+      "type": "image",
+      "title": "Presov Slovakia 1169.JPG",
+      "source": "https://commons.wikimedia.org/?curid=7098970",
+      "date": "2009-06-22",
+      "places": [
+        "sk.presov"
+      ],
+      "subjects": [
+        "Hlavná",
+        "Holy Trinity"
+      ],
+      "credit": "Ing.Mgr. Jozef Kotulič",
+      "license": "CC BY 3.0",
+      "notes": "Open lantern above the choir, crown and pole. Historic condition only.",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Presov_Slovakia_1169.JPG/330px-Presov_Slovakia_1169.JPG"
+    },
+    {
+      "id": "PO-WIKI-MIKULAS",
+      "type": "web",
+      "title": "Konkatedrála svätého Mikuláša",
+      "source": "https://sk.wikipedia.org/w/index.php?oldid=8425409",
+      "date": null,
+      "places": [
+        "sk.presov"
+      ],
+      "subjects": [
+        "St Nicholas"
+      ],
+      "credit": "Slovak Wikipedia contributors",
+      "license": "CC BY-SA 4.0",
+      "notes": "Published scale check only. The introductory paragraph gives 54.7 m length, 34.45 m width, 16 m internal nave height and a 71 m tower. Measurement endpoints unspecified."
     }
   ]
 }

@@ -61,7 +61,7 @@
     {
       "id": "PO-WM-153985168",
       "use": "support",
-      "notes": "Four tall lights over the oculus, arched door and shallow steps on the south side. Seasonal greenery on jambs.",
+      "notes": "Five tall lights between four mullions and the jambs above the oculus, arched door and shallow steps on the south side. Seasonal greenery on jambs.",
       "limits": "South and tower fabric only. No control on the west threshold or north door."
     },
     {
@@ -76,6 +76,23 @@
       "notes": "Southern entrance, ridge turret and silhouette of the choir from the park before recent maintenance.",
       "limits": "South elevation and visible roof only. Café umbrellas, vegetation and sculpture obscure the lower courses. Use permanent fabric from 2017. Southern leaves closed. West and north entrances unseen.",
       "camera": "PO-S"
+    },
+    {
+      "id": "PO-WM-153985169",
+      "use": "support",
+      "notes": "Close-up of the south portal tracery. Five glazed lights, four mullions and a raised central head.",
+      "limits": "No present-day condition claim from an earlier capture."
+    },
+    {
+      "id": "PO-WM-1038445",
+      "use": "independent-check",
+      "notes": "Aerial over both churches, school and passage. Compare relative positions, roof joins and silhouette. Uploaded August 2006. Capture date uncertain and roof colours have changed.",
+      "limits": "No present-day condition claim from an earlier capture."
+    },
+    {
+      "id": "PO-WIKI-MIKULAS",
+      "use": "support",
+      "notes": "Secondary dimensions for the gross envelope. No independent ground or height control."
     }
   ]
 }

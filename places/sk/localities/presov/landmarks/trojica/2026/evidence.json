@@ -27,8 +27,8 @@
     },
     {
       "id": "PO-WM-54553123",
-      "use": "independent-check",
-      "notes": "Different photographer. Exclude from all fits and check only stable fabric.",
+      "use": "support",
+      "notes": "Reserved through review of 7794981. The review exposed discrepancies used to inform the next revision. Exclude from final independent checks.",
       "limits": "No present-day condition claim from an earlier capture."
     },
     {
@@ -40,6 +40,24 @@
       "id": "PO-GO-TROJICA",
       "use": "context",
       "notes": "Identification and chronology only."
+    },
+    {
+      "id": "PO-WM-1038445",
+      "use": "independent-check",
+      "notes": "Aerial over both churches, school and passage. Compare relative positions, roof joins and silhouette. Uploaded August 2006. Capture date uncertain and roof colours have changed.",
+      "limits": "No present-day condition claim from an earlier capture."
+    },
+    {
+      "id": "PO-WM-8532751",
+      "use": "support",
+      "notes": "Detail of the church doorway, pilasters and broken curved pediment in 2009. Verify its state and location before projecting it onto another elevation.",
+      "limits": "No present-day condition claim from an earlier capture."
+    },
+    {
+      "id": "PO-WM-7098970",
+      "use": "support",
+      "notes": "Open lantern above the choir, crown and pole. Historic condition only.",
+      "limits": "No present-day condition claim from an earlier capture."
     }
   ]
 }

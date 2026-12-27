@@ -144,8 +144,8 @@ function street(b){
   }
 }
 
-// Broad wall panels share a vertical wash. Split the planes so runoff near
-// arrises and splashback at the foot survive either renderer's interpolation.
+// Broad wall panels share a vertical wash. Split the planes so uneven drying
+// and splashback at the foot survive either renderer's interpolation.
 function weathered(batch){
   function quad(m,c,a,b,d,e,s){
     const width=Math.hypot(b[0]-a[0],b[2]-a[2]),h=e[1]-a[1];
@@ -155,10 +155,9 @@ function weathered(batch){
     const n=Math.ceil(width/.245);
     function sample(i,y){
       const u=i/n,x=a[0]+(b[0]-a[0])*u,z=a[2]+(b[2]-a[2])*u,v=a[1]+y;
-      const edge=Math.min(u,1-u)*width,wet=.5+.25*Math.sin(x*3+z*9)+.25*Math.cos(x*11-z*13);
-      const tone=.949+.024*Math.sin(1.9*x+2.5*z+.87*y)+.031*Math.cos(z-x+y*.26)
-        -(.23+.16*wet)*Math.exp(-v*2.56)-.12*Math.exp(-edge*4)
-        -(.17+.14*wet)*Math.exp((y-h)*(2.31-wet))-.078*wet*wet;
+      const wet=.5+.25*Math.sin(x*3+z*9)+.25*Math.cos(x*11-z*13);
+      const tone=.949+.024*Math.sin(1.9*x+2.5*z+.87*v)+.031*Math.cos(z-x+v*.26)
+        -(.23+.16*wet)*Math.exp(-v*2.56)-.078*wet*wet;
       return {p:[x,v,z],tone};
     }
     const heights=[0,.13,.38];

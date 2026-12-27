@@ -23,34 +23,34 @@
     "doors": "School-side door invisible.",
     "lens": "Rectilinear, centred, no distortion or roll correction. Full image rounded to the registered pixel dimensions.",
     "pose": [
-      38.1584252,
+      39.3803512,
       1.92,
-      -9.0269958,
-      -35.4017118,
-      16.5504637,
-      49.7745035,
+      -7.1571988,
+      -35.2015002,
+      15.8230322,
+      47.6719283,
       0,
       0
     ],
     "points": [
       [
-        3.50245,
-        31.31,
-        -41.54633,
+        2.90199,
+        32.16,
+        -43.13676,
         184.0,
         65.0
       ],
       [
-        3.50245,
+        2.90199,
         23.99,
-        -41.54633,
+        -43.13676,
         183.0,
         119.0
       ],
       [
-        3.50245,
+        4.09231,
         20.14,
-        -41.54633,
+        -39.98397,
         178.0,
         148.0
       ],
@@ -150,7 +150,7 @@
     ],
     "fitCount": 10,
     "checkCount": 6,
-    "fitPercent": 1.7692,
-    "checkPercent": 2.1994
+    "fitPercent": 1.8493,
+    "checkPercent": 2.0824
   }
 }

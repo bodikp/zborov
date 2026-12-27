@@ -21,8 +21,8 @@
     },
     {
       "id": "PO-WM-53347076",
-      "use": "independent-check",
-      "notes": "Different photographer. Exclude from all fits and check only stable fabric.",
+      "use": "support",
+      "notes": "Reserved through review of 7794981. The review exposed discrepancies used to inform the next revision. Exclude from final independent checks.",
       "limits": "No present-day condition claim from an earlier capture."
     },
     {
@@ -34,6 +34,18 @@
       "id": "PO-GO-PALAC",
       "use": "context",
       "notes": "Identification and chronology only."
+    },
+    {
+      "id": "PO-WM-1186142",
+      "use": "independent-check",
+      "notes": "Museum and adjoining street fronts from a different photographer in 2006. Inspect the permanent window groups and skyline only.",
+      "limits": "No present-day condition claim from an earlier capture."
+    },
+    {
+      "id": "PO-WM-62079194",
+      "use": "independent-check",
+      "notes": "Oblique looking towards the museum in 2017. Clipped trees obscure the wall base and the ground floor. Check the roof edge and the 84 return.",
+      "limits": "No present-day condition claim from an earlier capture."
     }
   ]
 }
