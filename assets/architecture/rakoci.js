@@ -23,10 +23,14 @@ function course(f,x,w,profile,m=cut){
 function arch(f,m,c,x,y,h,r,z,R,d,n=20){
   for(const sign of [-1,1]){
     const a=x+sign*r,b=x+sign*R;
-    f.quad(m,c,[a,y,z],[b,y,d],[b,h,d],[a,h,z],.82);
+    const grain=m===wood?[[y,a],[y,b],[h,b],[h,a]]:null;
+    f.quad(m,c,[a,y,z],[b,y,d],[b,h,d],[a,h,z],.82,grain);
   }
   const pt=(i,r,z)=>[x+r*Math.cos(pi*i/n),h+r*Math.sin(pi*i/n),z];
-  for(let i=0;i<n;i++)f.quad(m,c,pt(i,r,z),pt(i,R,d),pt(i+1,R,d),pt(i+1,r,z));
+  for(let i=0;i<n;i++){
+    const q=[pt(i,r,z),pt(i,R,d),pt(i+1,R,d),pt(i+1,r,z)];
+    f.quad(m,c,...q,1,m===wood?q.map(([u,v])=>[v,u]):null);
+  }
 }
 function shoulder(f,c,x,h,r,top){
   const pt=t=>[x+r*Math.cos(pi*t/20),h+r*Math.sin(pi*t/20),0];
@@ -128,10 +132,30 @@ function upperWall(f,l,r,windows,seed){
   frieze(f,l,r);
 }
 
+// A raised stroke with two angled faces. The arris catches light even
+// when the flat band below it faces the shaded side of the street.
+function forged(f,m,c,a,b,z,width,depth){
+  const dx=b[0]-a[0],dy=b[1]-a[1],k=width/(2*Math.hypot(dx,dy));
+  const edge=(p,i)=>[p[0]-i*dy*k,p[1]+i*dx*k,z+depth*(1-i*i)];
+  for(const i of [-1,0])
+    f.quad(m,c,edge(a,i),edge(b,i),edge(b,i+1),edge(a,i+1));
+}
+
+// Domed nail heads with a broad washer and a smaller hammered crown.
+function nail(f,x,y,z,r){
+  const pt=(j,k,d)=>[x+r*k*Math.cos(tau*j/10),y+r*k*Math.sin(tau*j/10),z+r*d];
+  for(let j=0;j<10;j++){
+    const band=(a,b,h,t,c)=>f.quad('metal',c,pt(j,a,h),pt(j+1,a,h),pt(j+1,b,t),pt(j,b,t));
+    band(1,.74,0,.22,0x513e32);
+    band(.74,.49,.22,.68,0x946f52);
+    band(.49,0,.68,.79,0xa58060);
+  }
+}
+
 // The grille is wrought in long diamonds, with a small curled tie where
 // the rods cross. Clip the bars to the actual opening, including the fanlight.
 function lattice(f,x,y,z,w,h,round=false){
-  const half=w/2,step=half/2.5,slope=round?2.47:2.32;
+  const half=w/2,step=half/(round?2:2.5),slope=round?3.04:3.48;
   const spring=h-(round?half:0),dy=step*slope;
   for(let i=-3;i*dy<h+dy*3;i++){
     for(const s of [-1,1]){
@@ -144,13 +168,18 @@ function lattice(f,x,y,z,w,h,round=false){
       }
       if(hi-lo<.002)continue;
       const p=t=>[x+s*t,y+a+t*slope];
-      f.strip('metal',0x231e1b,p(lo),p(hi),z+s*.002,.016);
+      forged(f,'metal',round?0x958e86:0x50483f,p(lo),p(hi),z+s*.005,.016,.009);
     }
     for(let j=-2;j<=2;j++){
       const v=(i+(j%2?.5:0))*dy;
       if(v<.09||v>spring-.05)continue;
       const u=x+j*step*.5;
-      for(const sign of [-1,1])f.ring('metal',0x484137,u+sign*.022,y+v,z+.007,.021,.008,8);
+      f.box('metal',0x968571,u,y+v,z+.012,.022,.037,.018);
+      for(const side of [-1,1]){
+        const curl=t=>[u+side*(.032+.029*Math.cos(t)),y+v+.032*Math.sin(t)];
+        for(let k=0;k<9;k++)
+          forged(f,'metal',0xaba292,curl(pi+k*.55),curl(pi+(k+1)*.55),z+.016,.009,.005);
+      }
     }
   }
 }
@@ -177,15 +206,17 @@ function lower(f,x,n){
 function support(b,x,outline){
   const f=elevation(b);
   const profile=[
-    [3.60,.046],[3.67,.076],[3.77,.204],[3.865,.425],[3.93,.65],
+    [3.60,.046],[3.67,.076],[3.745,.19],[3.856,.39],[3.938,.63],
     [3.96,.84],[4.00,.946],[4.06,.989],[4.15,1],[4.22,1.01]
   ];
   for(let j=0;j<3;j++){
     const [u,v]=outline[j], [r,s]=outline[j+1],count=j===1?13:7;
     function pt(i,k){
       const t=i/(count*6),[y,h]=profile[k],wave=Math.sin(pi*i/6)**2;
-      const scale=h*(1+wave*.036);
-      return [x+(u+(r-u)*t)*scale,y-.048*wave*Math.sin(pi*k/9),.041+(v+(s-v)*t-.041)*scale];
+      // The flute rounds into the underside, then dies away under the lip.
+      const shoulder=Math.sin(pi*k/9);
+      const scale=h*(1+wave*shoulder*.05);
+      return [x+(u+(r-u)*t)*scale,y-.044*wave*shoulder,.041+(v+(s-v)*t-.041)*scale];
     }
     const tone=(i,k)=>(.62+.38*Math.sin(pi*i/6))*(.47+.055*k);
     for(let i=0;i<count*6;i++)for(let k=0;k<profile.length-1;k++){
@@ -194,10 +225,16 @@ function support(b,x,outline){
         [tone(a,k),tone(a+1,k),tone(a+1,k+1),tone(a,k+1)]);
     }
   }
-  for(let i=0;i<14;i++){
-    const point=(j,y,r)=>[x+r*Math.cos(pi*j/14),y,.023+r*Math.sin(pi*j/14)];
-    f.quad(cut,ochre,point(i,3.568,.042),point(i+1,3.568,.042),point(i+1,3.648,.093),point(i,3.648,.093));
-  }
+  // Turned collar and undercut bead under the fan (29987881).
+  const bead=[[3.555,0],[3.563,.054],[3.577,.082],[3.59,.086],
+    [3.603,.069],[3.625,.094],[3.638,.096],[3.652,.072]];
+  const point=(i,k)=>{
+    const [y,r]=bead[k],a=pi*i/24;
+    return [x+r*Math.cos(a),y,.023+r*Math.sin(a)];
+  };
+  for(let i=0;i<24;i++)for(let k=1;k<bead.length;k++)
+    f.quad(cut,k===4?ochre:honey,point(i,k-1),point(i,k),point(i+1,k),point(i+1,k-1));
+
 }
 
 function oriel(b,x,seed){
@@ -385,14 +422,17 @@ function signs(f){
   const pt=(i,z)=>[x+.572*Math.cos(tau*i/48),y+.339*Math.sin(tau*i/48),z];
   for(let i=0;i<48;i++){
     const q=pt(i+1,.081);
-    f.quad('burnishedSheet',0xe7a362,[x,y,.081],pt(i,.081),q,q);
+    f.quad('burnishedSheet',0xcb8958,[x,y,.081],pt(i,.081),q,q);
+    const lip=j=>[x+.555*Math.cos(tau*j/48),y+.322*Math.sin(tau*j/48),.094];
+    f.quad(bronze,0xf0be86,pt(i,.081),q,lip(i+1),lip(i));
     f.quad(bronze,0x84623c,pt(i,.008),pt(i+1,.008),q,pt(i,.081));
   }
-  shield(f,x,y+.214,.091,.193);
+  f.box(bronze,0x775033,x,y+.231,.104,.218,.17,.046);
+  shield(f,x,y+.231,.129,.214);
   for(const [i,ch] of [...'MÚZEUM'].entries()){
     const p=(a,k)=>[x+(i-2.5)*.144+(a[k]-.5)*.098,y-.142+a[k+1]*.153];
     for(const a of letters[ch])for(let j=2;j<a.length;j+=2)
-      f.strip(bronze,0x46301c,p(a,j-2),p(a,j),.095,.021);
+      forged(f,bronze,0x573f30,p(a,j-2),p(a,j),.081,.026,.029);
   }
   for(const [i,v] of [2.062,2.481].entries()){
     const u=4.914;
@@ -405,7 +445,37 @@ function signs(f){
   }
   f.box('metal',0x7f776e,8.65,1.261,.044,.162,.223,.078);
   f.pane('skim',pale,8.65,1.258,.087,.127,.18);
-  f.ring('metal',soot,8.65,1.24,.097,.034,.019);
+  for(let i=0;i<5;i++)f.box('metal',slate,8.65,1.29+i*.009,.089,.078,.004,.005);
+  f.box('metal',0x9a958a,8.65,1.221,.091,.104,.045,.009);
+  f.ring('metal',soot,8.676,1.222,.099,.013,.007);
+  for(const i of [-1,1])for(const j of [-1,1])nail(f,8.65+i*.054,1.258+j*.077,.087,.005);
+}
+// Worn noses of the three threshold slabs. The chipped edge and staining
+// are inferred from the doorway photograph, not individual surveyed chips.
+function tread(f,x,w,back,front,bottom,top,c){
+  const n=Math.ceil(w/.043);
+  const profile=[[bottom,front-.02,.55],[bottom+.027,front-.02,.84],
+    [top-.045,front-.02,1],[top-.032,front,.7],[top-.013,front,1],
+    [top,front-.018,1],[top,front-.11,1],[top,back,1]];
+  const section=i=>{
+    const u=x+w*(i/n-.5),noise=Math.sin(u*173)*Math.cos(u*51);
+    const loss=.015*Math.max(0,noise)**2;
+    return profile.map(([y,z,t],j)=>{
+      const edge=j>=3&&j<=5;
+      return {p:[u,y-(edge?loss*.54:0),z-(edge?loss:0)],
+        shade:t*(.89+.11*noise-(edge?loss*13:0))};
+    });
+  };
+  let left=section(0);
+  for(let i=1;i<=n;i++){
+    const right=section(i);
+    for(let j=1;j<profile.length;j++){
+      const q=[left[j-1],right[j-1],right[j],left[j]];
+      f.quad(cut,c,...q.map(v=>v.p),q.map(v=>v.shade));
+    }
+    left=right;
+  }
+  f.box(cut,c,x,(bottom+top-.01)/2,(front+back-.023)/2,w,top-bottom-.01,front-back-.023);
 }
 function portal(f){
   const x=centre,h=spring;
@@ -437,38 +507,43 @@ function portal(f){
     }
   }
   // Two worn stone treads with a joint in the lower one.
-  for(const s of [-1,1]){
-    f.box(cut,s<0?0xc8bda8:0xbeb49f,x+s*.861,.109,.568,1.714,.161,.458);
-    f.box(cut,0xd6cec1,x+s*.861,.182,.775,1.713,.033,.071);
-  }
-  f.box(cut,0xd2cbbf,x,.257,.094,2.537,.156,.542);
-  f.box(cut,0xe0dbce,x,.317,.371,2.53,.037,.064);
+  for(const s of [-1,1])
+    tread(f,x+s*.861,1.714,.339,.81,.028,.199,s<0?0xded4bf:0xccc3ae);
+  tread(f,x,2.537,-.177,.403,.199,.336,0xe3dcd0);
   for(const s of [-1,1])f.box(cut,0xb8a98d,x+s*1.49,.113,.197,.44,.159,.308);
   // Dark boarded door with an inset arched light, narrow rails and studs.
   f.arch(wood,0x713427,x,.316,-.179,2.426,3.637,1.203,0,0,false);
+  // The vertical boarding continues above the curved frame.
+  for(const s of [-1,1])for(let i=0;i<4;i++){
+    const a=x+s*(.002+i*.095),b=a+s*.095;
+    const top=u=>h+Math.sqrt(1.2**2-(u-x)**2);
+    f.quad(wood,0x75291e,[a,3.12,-.156],[b,3.12,-.156],[b,top(b),-.156],[a,top(a),-.156],
+      1,[[3.12,a],[3.12,b],[top(b),b],[top(a),a]]);
+  }
   for(const s of [-1,1])for(let i=0;i<4;i++){
     const u=.479+i*.196;
     // Clip each board to the curve of the arch. Square ends give a
     // staircase of pale gaps above the two outer studs in raking light.
     const a=x+s*u-.096,b=x+s*u+.096;
     const top=p=>h+Math.sqrt(1.20**2-(p-x)**2);
-    const dye=[0x862c23,0x712d21,0x65271e,0x622820][i];
+    const dye=[0xb43728,0x94312a,0x732727,0x662627][i];
     f.quad(wood,dye,[a,.306,-.134],[b,.306,-.134],[b,top(b),-.134],[a,top(a),-.134],
       [.64,.75,.88,.71],[[.306,a],[.306,b],[top(b),b],[top(a),a]]);
-    for(const y of [.619,1.087,2.692]){
-      f.ring('metal',0x2c201a,x+s*u,y,-.114,.028,.022,10);
-      f.ring('metal',0x926440,x+s*u-.004,y+.004,-.11,.016,.007,10);
-    }
+    const rows=i===0?[.626,.93,1.23,1.535,2.13,2.43,2.72]:[1.014,2.72];
+    for(const y of rows)nail(f,x+s*(i?u:.521),y,-.132,.031);
   }
+  for(const s of [-1,1])nail(f,x+s*.196,.715,-.109,.034);
+  // Continuous curved timber behind the nail heads in the fan.
+  arch(f,wood,0x95251e,x,.318,h-.003,.46,-.132,.685,-.132,32);
   for(const r of [.378,.428,.681,.749]){
     arch(f,wood,r<.5?0x9e3a26:0x58261e,x,.318,h-.003,r,-.10,r+.036,-.099);
     arch(f,wood,0x7b3220,x,.318,h-.003,r+.036,-.099,r+.048,-.139);
   }
-  for(let i=0;i<7;i++){
+  for(let i=1;i<6;i++){
     const a=i*pi/6;
-    f.ring('metal',0x46251b,x+.563*Math.cos(a),h+.563*Math.sin(a),-.112,.027,.026,12);
+    nail(f,x+.521*Math.cos(a),h+.521*Math.sin(a),-.132,.032);
   }
-  f.arch('glass',0x232625,x,.855,-.133,.738,2.279,.369,0,0,false);
+  f.arch('glass',0x3e464a,x,.855,-.133,.738,2.279,.369,0,0,false);
   lattice(f,x,.863,-.102,.728,2.249,true);
   f.box(wood,0x722618,x,.59,-.138,.782,.535,.043);
   f.box(wood,0x511812,x,.359,-.105,.776,.063,.04);

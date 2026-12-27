@@ -184,6 +184,21 @@ test('Hlavná 86 has seven attic vents, recessed bay lights and two different wa
     assert.equal(surface(9.324,3.38).key,'skim');
     for(const x of [4.788,5.054])assert.equal(surface(x,3.29).key,'skim');
     assert.ok(surface(7.03,1.84).z>-.095);
+    // Check the glass between the diamonds and the relief of a central tie.
+    const tie=surface(7.03, .863+.182*3.04),pane=surface(7.03,1.28);
+    assert.equal(tie.key,'metal');
+    assert.equal(pane.key,'glass');
+    assert.ok(tie.z-pane.z>.04);
+    const stud=surface(7.03+.521,2.43);
+    assert.equal(stud.key,'metal');
+    assert.ok(stud.z-surface(7.03+.521,2.36).z>.016);
+    for(const dx of [.55,.876]){
+      const a=surface(7.03+dx,1.4),b=surface(7.03+dx,2.26);
+      assert.ok(b.uv.x>a.uv.x&&Math.abs(a.uv.y-b.uv.y)<1e-5);
+    }
+    // The lower nosing projects past its riser and the top step sits behind it.
+    assert.ok(surface(7.25,.18).z>surface(7.25,.10).z+.007);
+    assert.ok(surface(7.25,.18).z>surface(7.25,.31).z+.38);
     assert.equal(surface(9.01,2.834).key,'render');
     // The grain runs along U. Check the final UVs after both local
     // transforms and the street's wall-weathering adapter.
