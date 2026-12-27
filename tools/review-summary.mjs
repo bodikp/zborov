@@ -123,14 +123,14 @@ export function summary() {
     '| R · Realism | Recognizable | Convincing in a game | Photorealistic |',
     '| C · Coverage | Selective | Representative | Comprehensive |', '',
     '🟢 Meets or exceeds goal · 🟠 One level below · 🔴 Two levels below · ⚪ Unscored', '',
-    'Open an asset for the review, its era for the brief, or the photo count for all evidence. Linked IDs open the model or its study in the Lab. **Photos** lists assigned · matched · scored image and panorama IDs. Each ID counts once per asset. A scored photo requires both scores for each designated camera in at least one renderer. Context, pending and excluded sources stay separate.', '',
+    'Open an asset for the review, its era for the brief, or the photo count for all evidence. Linked IDs open the asset controls, studies and uses in the Lab. **Photos** lists assigned · matched · scored image and panorama IDs. Each ID counts once per asset. A scored photo requires both scores for each designated camera in at least one renderer. Context, pending and excluded sources stay separate.', '',
     'The [tree catalogue](assets/vegetation/trees/README.md) lists **' + trees.length + ' presets** across ' + Object.keys(species).length + ' species assets, ' + sizes.length + ' sizes and ' + variants.length + ' growth forms. Each species has one review identifying the presets inspected.', '',
   ];
   for (const [kind, items] of Object.entries(groups)) {
     lines.push('## ' + kind, '', '| Location | Asset | Era | Photos | Accuracy | A target | Realism | R target | Coverage | C target |',
       '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |');
     for (const a of items) {
-      const model = '<br>' + link('`'+a.id+'`', lab + (a.lab ?? 'reviews.html?asset='+a.id));
+      const model = '<br>' + link('`'+a.id+'`', lab + 'reviews.html?open='+a.id);
       lines.push(table([a.location, link(a.title, a.dir + '/review.md')+model, link(a.era, a.dir + '/brief.md'),
         link(a.photos.join(' · '), a.dir + '/evidence.json'),
         ...a.levels.flatMap((v,i) => [mark(v,a.goals[i]), a.goals[i]])]));

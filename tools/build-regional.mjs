@@ -12,6 +12,9 @@ import {readPairs} from '../research/find.mjs';
 import {families,planting} from '../assets/architecture/catalog.js';
 import {frontage} from '../packages/world/frontage.js';
 
+import {Group} from 'three';
+import {landmarks,landmarkIds} from '../packages/world/heritage.js';
+import {applyLandmarkFinish} from '../assets/materials/architecture.js';
 import {at,grid} from '../packages/world/atlas.js';
 import {bridges} from '../packages/world/ford.js';
 import {planting as streetTrees} from '../packages/world/streetTrees.js';
@@ -21,7 +24,7 @@ import {createRegistry} from '../packages/catalogue/registry.js';
 
 const assets=records('asset'), registry=createRegistry([...assets.values()].map(a=>a.record));
 const finish=new Map(registry.list('material').filter(a=>a.entry.export==='finishMaps').map(a=>[a.entry.key,a.id]));
-const placements={},crossings={},castle={},crowns={};
+const placements={},crossings={},castle={},crowns={},landmarkSurfaces={};
 for (const year of [1680,1955,2026]) {
   choose(year);
   castle[year]={layers:Object.keys(layers).filter(k=>layers[k].visible),
@@ -50,6 +53,24 @@ for(const [id,changes] of renovations){
 const town=settlement(scene,{},{paint(){},clear(){}});
 for(const year of [1955,2026]){
   town.select(year);
+  // Use separate study groups so that the chapel's materials belong to the chapel.
+  // The recorder receives the finish key with the very same per-mesh options.
+  const groups=landmarkIds.map(()=>new Group());
+  landmarks({},groups,[],year===2026,true);
+  for(const [i,g] of groups.entries()){
+    const id='landmark.sk.zborov.'+landmarkIds[i]+'.'+year,selection=new Map();
+    const recorder={apply(mesh,name,parameters){
+      const slot=mesh.name.split(' · ').at(-1);
+      selection.set(slot,{asset:finish.get(name),slot,parameters});
+    }};
+    g.traverse(mesh=>{
+      if(!mesh.isMesh)return;
+      if(year===2026||mesh.geometry.userData.plaster||mesh.name.endsWith(' · metal'))
+        applyLandmarkFinish(recorder,mesh,i,year);
+      mesh.geometry.dispose();
+    });
+    landmarkSurfaces[id]=[...selection.values()];
+  }
   const {architecture,accepted}=estates[year];
   // Resolve the actual world manifest, including templates whose asset ID
   // differs from the renderer key. Check the selected set in both directions.
@@ -131,4 +152,4 @@ for(const year of [1955,2026]){
   console.log('Regional',year,{total,assigned,homes,excluded,shrubs});
 }
 for(const id of renovations.keys())assert([1955,2026].some(y=>estates[y].architecture.some(h=>h.id===id)),'Unmatched renovation '+id);
-if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify({sources,coverage,models,placements,crossings,castle,crowns}));
+if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify({sources,coverage,models,placements,crossings,castle,crowns,landmarkSurfaces}));

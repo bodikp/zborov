@@ -205,6 +205,8 @@ export async function buildCatalogue(regional) {
   for(const [year,rows] of Object.entries(regional.placements))
     for(const {id,planting} of rows)if(planting)
       uses.push({parent:'world:sk.zborov@'+year,asset:select('gardenShrub',planting),role:'shrub',id,slot:'shrub'});
+  for(const [parent,recipes] of Object.entries(regional.landmarkSurfaces))
+    for(const recipe of recipes)uses.push({parent,role:'surface',...recipe});
   for(const [year,s] of Object.entries(regional.castle))parts['landmark.sk.zborov.makovica.'+year]=s;
   for(const [year,spans] of Object.entries(regional.crossings))for(const {id,parameters} of spans){
     const subject=models.find(m=>m.entry.export==='settlement'&&m.entry.key===id);
