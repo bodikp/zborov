@@ -1,8 +1,8 @@
 # Zborov a okolie v historických prameňoch
 
-[English](../README.md) · **Slovenčina** · [Použitie prameňov pri tvorbe modelu (po anglicky)](../../docs/world-building.md#2-inspect-and-register-evidence)
+[English](../README.md) · **Slovenčina** · [Použitie prameňov pri tvorbe modelu (po anglicky)](../../.agents/skills/research-evidence/SKILL.md)
 
-Verejne dostupné pramene k dejinám Zborova, okresu Bardejov a Košíc aj podklady na porovnanie s ďalšími oblasťami. [Prehľad lokalít na Slovensku](../../places/sk/README.md) uvádza miestne zbierky aj [pravidlá zápisu](../../places/sk/README.md#source-records). Fotografie z Košíc hľadajte v [miestnej zbierke](../../kosice/README.md). Pri každom zázname nájdete pôvodné odkazy, poznámky a stále ID, ktoré je v oboch jazykoch rovnaké. Fotografie, skeny, videá a ďalšie súbory zostávajú u vydavateľov.
+Verejne dostupné pramene k dejinám Zborova, okresu Bardejov a Košíc aj podklady na porovnanie s ďalšími oblasťami. [Prehľad lokalít na Slovensku](../../places/sk/README.md) uvádza miestne zbierky aj [pravidlá zápisu](../../.agents/skills/research-evidence/SKILL.md#source-collection). Fotografie z Košíc hľadajte v [miestnej zbierke](../../kosice/README.md). Pri každom zázname nájdete pôvodné odkazy, poznámky a stále ID, ktoré je v oboch jazykoch rovnaké. Fotografie, skeny, videá a ďalšie súbory zostávajú u vydavateľov.
 
 [Fotografie v Laboratóriu](https://zborov-lab.bodikp.chatgpt.site/photos.html) · [Register fotografií v angličtine](../../evidence/images/README.md)
 
@@ -53,21 +53,4 @@ Voľbu `--json` môžete pridať ku každému vyhľadávaniu. Bez filtrov vypí�
 
 Voľba `--check` skontroluje dvojice stránok, jedinečnosť ID, formát riadkov a odkazov aj zhodu ID, typov a adries medzi jazykmi. Dostupnosť stránok vydavateľov nekontroluje. Ak odkaz nefunguje, hľadajte podľa stránky vydavateľa, archívnej značky alebo čísla tlačenej strany.
 
-## Ako pridať prameň
-
-Upravte zodpovedajúce súbory v `research/sk/<téma>/` a `research/<téma>/`. Novú tému pridajte do oboch prehľadov, vytvorte v oboch adresároch `README.md` a prepojte obe verzie. V každom tematickom adresári sa prehľadávajú všetky súbory Markdown. Pod nadpisom druhej úrovne použite päť stĺpcov. Ukážka používa ilustračné adresy.
-
-```md
-## Pôdorysy domov
-
-| ID | Typ | Dátum | Zdroj | Autorstvo a poznámky |
-| --- | --- | --- | --- | --- |
-| EX-01 | plán | Stavba z roku 1922 | [Pôdorys domu](https://example.org/plan) · [Obrázok 2](https://example.org/survey.pdf#page=4) | Uveďte múzeum, rok zamerania, číslo obrázka a neskoršie úpravy. |
-```
-
-- Každému prameňu vyhraďte jeden riadok s jedinečným ID. V oboch jazykoch zachovajte rovnaké ID, zodpovedajúci typ a rovnaké adresy URL v rovnakom poradí. Preložte názvy odkazov, vysvetlenia a poznámky. Zachovajte pôvodné názvy diel a mená autorov.
-- Používajte typy `snímka`, `mapa`, `článok`, `panoráma`, `PDF`, `dokument`, `katalóg`, `údaje`, `plán`, `galéria`, `materiál`, `video` a `licencia`. Ďalšie odkazy v riadku oddeľte znakom ` · ` s medzerami. V bunkách nepoužívajte zvislú čiaru.
-- Popri stránke vydavateľa pridajte podľa potreby priamy odkaz na fotografiu, stranu PDF, polohu na mape alebo čas vo videu. Pôvodnú adresu ponechajte aj po pridaní funkčnej náhrady.
-- Rozlišujte dátum stavby, snímky, vydania a spomienky. Pri neznámom dátume použite `Bez dátumu`. Uveďte autora, miesto, dôležitý detail a mieru neistoty. Označte múzejné expozície a príklady z iných obcí.
-- Pridávajte iba verejné odkazy a stručné vlastné poznámky. Osobné záznamy a rodinné väzby uchovávajte v súkromí. Pred použitím materiálov overte podmienky u vydavateľa.
-- Spustite `node research/find.mjs --lang sk --check` a vyhľadajte nové ID v oboch jazykoch.
+[Zbierky a formáty prameňov (po anglicky)](../../.agents/skills/research-evidence/references/collections.md)

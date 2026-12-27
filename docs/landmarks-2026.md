@@ -1,12 +1,10 @@
 # Zborov · modern landmark references
 
-These four tables supply the [Photo Lab reader](../tools/landmark-register.mjs). Preserve the site headings and row format. For the full evidence, selected physical states and latest reviews, use the [landmark index](landmarks/README.md).
+These four tables supply the [Photo Lab reader](../tools/landmark-register.mjs). For the full evidence, selected physical states and latest reviews, use the [landmark index](landmarks/README.md).
 
 115 image records from the [village catalogue](https://github.com/bodikp/zborov/blob/main/research/village/images.md), [landmark sources](https://github.com/bodikp/zborov/tree/main/research/landmarks) and Rákóczi study. Includes related historical context. Several records may show the same photograph. Links retain the original credits. Confirm dates and reuse rights before making textures.
 
-The [Photo Lab guide](photo-lab.md) covers records for all four buildings, including camera positions, directions and control points. The four village views in `assets/scenes/landmarks.js` use `packages/world/heritage.js` and `insideVillage.js`. The two restored buildings also use `landmarkFinish.js`. Makovica has a separate castle scene. The immersive atlas points to comparison 118 for Sophia, 93 for the manor and 117 for the parish and chapel together.
-
-For each site capture a dated frontal view, both obliques, rear and a close view of the entrance, sill and wall base. Compare the same camera in overcast and grazing light. Check for floating trim, repeating stains and distant shimmer. Keep roof footprints, entrances and the 1955 model stable.
+The [Photo Lab guide](../.agents/skills/calibrate-camera/references/photo-lab.md) covers records for all four buildings, including camera positions, directions and control points. The four village views in `assets/scenes/landmarks.js` use `packages/world/heritage.js` and `insideVillage.js`. The two restored buildings also use `landmarkFinish.js`. Makovica has a separate castle scene. The immersive atlas points to comparison 118 for Sophia, 93 for the manor and 117 for the parish and chapel together.
 
 ## St Sophia and estate context
 

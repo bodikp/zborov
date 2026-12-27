@@ -1,0 +1,41 @@
+# Files and ownership
+
+Paths start at the repository root. These are authoring records. Runtime entry points still need wiring to the existing catalogue, loader or world. A manifest by itself does not enable a placement.
+
+## Locations
+
+| Owner | Home for new work |
+| --- | --- |
+| Source collection | `evidence/{collections,maps,surveys}/<collection>/` with `sources.json`, `README.md` and any redistributable `files/`. [Source format](../../research-evidence/SKILL.md) |
+| Thematic research | `research/<theme>/` for findings and citations. Existing paired tables have a [specific reader](../../research-evidence/references/collections.md). |
+| Geography | `places/sk/{regions,districts,localities,areas}/<key>/README.md` for identity, names, aliases, extent, participating places, dates, evidence and open questions. Use `places/sk/` for the country. |
+| Reusable asset | `assets/<kind>/<id>/versions/<state>/`. Kinds are `materials`, `components`, `buildings`, `objects`, `infrastructure`, `vegetation`, `people`, `animals` and `activities`. |
+| Unique landmark | `places/sk/localities/<key>/landmarks/<id>/versions/<state>/`. An area can own a crossing shared by two towns. Link it from both. |
+| Lab scene | `scenes/studies/<id>/<state>/` or `scenes/locations/<place>/<id>/<state>/` |
+| Visitor world | `worlds/sk/<place>/<era>/`. Each place and era has its own composition. |
+
+For assets and landmarks the subject directory above `versions/` owns shared `src/`, `files/` and a `README.md` indexing the identity, states and evidence collection IDs. Share code across states. A stable `base` state is enough for an unchanged recipe. Use lower-case stable keys, disambiguated across places. Keep source, subject, version, instance, shot and camera IDs distinct. Labels, list order and coordinates make poor IDs.
+
+## Common files in a version, scene or world
+
+- **[brief.md](../assets/brief.md)** has YAML fields `id`, `version`, `era`, `scope` (one geographic ID or a list), `viewing` and `target` with numeric `accuracy`, `realism` and `coverage` from [the scale](../SKILL.md#quality-goals). State the intended use and limits in unrestricted prose. Keep decisions with the brief, citing source IDs, dates, confidence and alternatives for material choices. A brief can cover a group of variants.
+- **evidence.json** assigns the [selected evidence](../../research-evidence/SKILL.md#selection-for-a-version) to this version. Include its own placement evidence for a scene or world. Reference dependencies for inherited decisions. A source-free experiment can use `{"sources":[],"gap":"Fictional fit test"}`. Give the actual reason for any gap.
+- **[review.md](../../review-reconstruction/assets/review.md)** records achieved levels and the actual findings for a named revision. Keep earlier trials and disagreements accessible. Reference retained renders, clips and measurements under `reviews/<revision>/` or by a durable authorized location and reproduction recipe. Never require a private reference to be published.
+- **cameras.json** accompanies aligned comparisons. Use [the camera record](../../calibrate-camera/SKILL.md) or a reference to a single existing register and its stable view IDs. Ordinary design cameras stay in the scene.
+- **One manifest** from the table below gives the implementation. A research-only record needs no model, empty directories or rating.
+
+## What the manifest supplies
+
+| File | Contents |
+| --- | --- |
+| `asset.json` | `id`, `version`, `kind`, `entry` (relative generator or model path, with export if needed), `parameters` (per named control, type, unit where physical, default and bounds or choices), `dependencies` (asset IDs and states). Include frame, anchors, seed, outputs and fallbacks as applicable. Editable sources in `src/` and runtime resources in `files/` may be shared or referenced by path. For ignored or licensed files keep the source, rights, revision and build recipe. |
+| `scene.json` | `id`, `version`, `frame` (origin, units, axes and datum), `instances` (instance ID, asset ID and version, transform and sparse overrides), `environment` (light, time, ground and seed where used), `views` (stable camera or route IDs and definitions). Supply a local extent and placement sources for a real place. A deterministic placement recipe with stable generated IDs can stand in for repeated instances. |
+| `world.json` | `id`, `place`, `era`, `extent` (boundary or named footprint), `frame`, `terrain` (source and datum), `scenes` (IDs, states and transforms), `routes` (entries, stops, permitted actions and limits), `defaults` (applicable regional and era choices). Link local overrides, navigation, collision, fallbacks and the visitor entry point. Reference the same resolved assets as the Lab. |
+
+See [a gate, scene and world example](examples.md). Keep JSON small. A field can reference its canonical definition in an existing module or register when that definition already lives there. Specify how to resolve the reference. Use an empty array or object for a genuinely empty set.
+
+## Existing work
+
+The [place index](../../../../places/sk/README.md) maps current owners. The existing [landmark records](../../../../docs/landmarks/README.md), [house studies](../../../../docs/templates/gable-house/evidence.md), [Life reviews](../../../../docs/life-pilots.md), [Lab recipes](../../../../assets/scenes) and [world data](../../../../packages/world) have live consumers. For an existing record keep a single authority. Retain runtime keys and deep links. When adopting these files for a subject, link existing implementations and switch affected readers together. Keep current evidence and review history reachable. Existing tools do not auto-discover these new directories.
+
+For example, `sk.zborov.st-margaret` can have a `modern` study with evidence from 2000 onward, an existing model key of `2026` and an earlier `1955` state. The 2026 visit can select the modern study without asserting that every chosen feature coexisted on one day.

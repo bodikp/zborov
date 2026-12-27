@@ -32,17 +32,13 @@ Run `node tools/compare-frames.mjs`. Both inputs are sampled on a common 480-pix
 
 ## Reproduction and coverage
 
-Run `npm ci` and install Blender on the command path. From the repository root, run `npm run render:pilots` to build all four. Use `npm run render:pilots -- sophia` for one. Files go to `exports/pilots/<id>.blend`, `.json` and `.jpg`. Select **Catalogue camera** or **Review camera** in Blender. Use the aspect ratio in the corresponding JSON when changing cameras. The source digest covers the prepared input buffers and adapter code. The JPEG digest identifies the specific render.
-
-The same driver accepts the 13 named world presets, 26 × 3 household catalogue forms, 12 furnished room keys and Duklianska. Use `--camera=path/to/view.json` with a single ID to supply a perspective `zborov/1` view in metres, with Y up. Pass the inner `view` object from a pilot JSON as a starting point. Furnished rooms require an explicit unobstructed second position. `WIDTH` and `SAMPLES` set output quality. The width must give an integral height at the requested aspect. Use `--prepared` only with matching intermediate scene files. Run exports serially because the adapters share scratch paths.
+The [packed scene exporter](../../.agents/skills/compose-scene/references/rendering.md#packed-blender-scenes) supports 13 named world presets, 26 × 3 household forms, 12 room keys and Duklianska.
 
 Those inputs describe export capability. Only the four rows above have been checked by reopening a packed file and rendering a second camera here. Other Lab experiments, including the illustrative 1910 and 1950 farmsteads, still need dedicated validation. The farmsteads carry the free pose through a year switch. The 1955 mapped village has a separate route. Existing G7 paired views and G8 station views retain their own exporters and credit records.
 
-To publish new review frames, inspect the outputs, copy the matching JPEG and JSON into `research/rendering/pilots/`, capture the corresponding browser frames, then rebuild and run `npm run check:pilots`. Keep packed scenes and authoring inputs outside the public site. The site does not run Blender on demand.
-
 ## Movement and geometry regression
 
-For the local check use `npm run build` then [`npm run check:visit`](../../docs/architecture.md#regression-checks) with Python Playwright and Chromium. For two separately hosted local builds, build both without an archive. Serve `dist/` and `exports/site-zborov/` independently on loopback ports 4198 and 4199. Run `python3 tools/check-replay.py` with Playwright and Chromium installed. Optional arguments are the two base URLs, each ending in a slash. Only the explicit `?replay=routes` diagnostic runs the scripted movement.
+[Visit replay and separate local builds](../../.agents/skills/build-world/references/integration.md#comparing-two-separate-builds)
 
 The test uses the same 4∶3 lens and 2026 scene with a 36 by −12 pixel turn and 45 forward steps at 60 Hz. It checks both endpoints, camera quaternion, full projection matrix, flight or grounded state, visible mesh and instance counts, triangle totals and a sample of vertex positions and transforms. In the original test the two builds agreed at every recorded step. The yard flight had 2,161 meshes and 68,582 instances. The main crossing walk had 588 meshes and 57,411 instances. The counts are historical measurements. The current check compares both builds and requires the yard to add visible geometry. This is a deterministic movement check, separate from the opt-in 60-second performance test.
 
@@ -54,8 +50,8 @@ The [daylight register](daylight.json) records the reviewed 30 existing Cycles P
 
 In the Frička workshop switch from exterior A to Walk, then select the suggested variant B for the first furnished room. The browser test switched between baked and live light, moved through that room and retained the correct bake in WebGL and software. Plans use live light with the roof removed. The remaining studies use live navigation or fixed reference images unless a bake is explicitly offered.
 
-Run `npm run check:plates` and `npm run check:daylight` against the full release inputs. The latter changes a surface property for each preset, requires rejection, restores the surface, renders the real light map and checks for a nonblank change. After regenerating and reviewing a complete new bake set, inspect the output of `node tools/daylight-cache.mjs` before replacing the register. Packaging never refreshes this baseline automatically.
+[Checks and daylight register updates](../../.agents/skills/create-asset/references/household.md#reviewed-daylight-register)
 
 ## Evidence and credits
 
-See [house and interior evidence](../interiors/skanzen.md), [landmark modelling](../../docs/landmarks-2026.md), [Photo Lab registration](../../docs/photo-lab.md), [terrain and survey sources](../../packages/world/SOURCES.md), [Street Atlas](../../docs/g7-photos.md) and [Duklianska](../../docs/g8.md). The comparison images are renders of project geometry. They introduce no new source photographs or additional historical claims.
+See [house and interior evidence](../interiors/skanzen.md), [landmark modelling](../../docs/landmarks-2026.md), [Photo Lab registration](../../.agents/skills/calibrate-camera/references/photo-lab.md), [terrain and survey sources](../../packages/world/SOURCES.md), [Street Atlas](../../docs/g7-photos.md) and [Duklianska](../../docs/g8.md). The comparison images are renders of project geometry. They introduce no new source photographs or additional historical claims.

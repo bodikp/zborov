@@ -1,0 +1,24 @@
+---
+name: calibrate-camera
+description: Use when locating a photograph, panorama or video frame in a model, registering controls, fitting or diagnosing a camera, or producing reproducible photo versus WebGL or Cycles comparisons.
+---
+
+# Calibrate a comparison view
+
+The result is a reproducible view of one physical state and an honest account of its uncertainty. Calibrate the [selected comparisons](../research-evidence/SKILL.md#selection-for-a-version). A detail, another era or a scaffolded elevation can still supply useful supporting evidence. A matching screenshot alone cannot establish a camera.
+
+## Camera record
+
+Store `cameras.json` for the version or reference the existing [place register](references/photo-lab.md#maintain-the-register) by stable ID. For a new register key entries by camera ID. Include `source`, `version`, `frame` (named coordinate system and units), `width`, `aspect`, `status`, `pose` and, for a fit, `points` and `checks`. Record original dimensions, crop bounds, mask, shot time, lens corrections, door state and neighbours where relevant. Recheck a new crop even when aspect is unchanged.
+
+- `unplaced` has a null pose. `estimated` stores an approximate position and lens without fitted controls. `fitted` has measured correspondences. An empty reserved set means there is no independent point check.
+- With the Zborov convention, `pose` is `[x,height,z,yaw,pitch,verticalFov,shift,roll]` in local metres and degrees, with vertical shift as a fraction of height. Zero yaw looks down negative Z, positive yaw toward positive X, positive pitch up. Define any other frame explicitly. Preserve the original solver’s conventions.
+- Points and reserved checks pair `[x,y,z,photoX,photoY]` in the declared local frame and pixels from the top left at the registered width. Store counts, mean Euclidean pixel error as a percentage of full width for each set separately, and any withheld coordinates absent from the runtime register in the review.
+
+## Evidence of a usable fit
+
+Use a consistent shell, survey anchors, horizon and converging lines. The [Photo Lab controls](references/photo-lab.md#match-a-photograph) support placing, aiming, pairing points and fitting. For this solver seek six or more permanent features distributed across depth, height and image area. Keep some marks out of the fit. Confirm plausible eye height and station in plan and section. Reject a photographer in the wall or underground. Inspect residual direction and an opposing angle with geometry fixed.
+
+Export accepted values from the browser. See [Košice](references/photo-lab.md#košice) for refitted native measurements and [heritage studies](references/heritage.md) for Rákóczi, the belfry and St John. Tie the view to the exact state used. Preserve stable links when moving between towns.
+
+Manually inspect unmarked output, full source, side-by-side, wipe and overlay where relevant. Compare at the same resolution, aspect, lens, visible context, lighting assumptions and door state across iterations. Keep separate [matched offline outputs](references/photo-lab.md#render-matched-views). M02 fits the tower closely yet misplaces the neighbouring chapel. Report that discrepancy even with low residuals. Keep the [visual judgment](../review-reconstruction/SKILL.md) separate from calibration and [publish accepted changes](../publish-world/SKILL.md).

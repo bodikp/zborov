@@ -2,7 +2,7 @@
 
 [Slovenčina](../sk/interiors/household.md) · [Interiors](README.md) · [Asset Lab](https://zborov-lab.bodikp.chatgpt.site/#houses/H1/exterior)
 
-[Compare twelve households](https://zborov-lab.bodikp.chatgpt.site/rooms.html) · [Village integration proposal](../../docs/world-integration.md)
+[Compare twelve households](https://zborov-lab.bodikp.chatgpt.site/rooms.html) · [Village integration proposal](../../.agents/skills/build-world/references/entrance.md)
 
 The [Frička frames BK-020 through BK-023](skanzen.md#frička) show the furnished house at the open-air museum. Malcov BK-039 through BK-041 help compare the windows, beds and stove. The photographs document museum displays in July 2010. Room arrangements at Richvald, Podhradie, Dlhá Lúka, Mokroluh and Stebník are proposals. The register stores links only.
 

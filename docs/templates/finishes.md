@@ -1,6 +1,6 @@
 # Residential finishes · 2026
 
-[Shared material procedure](../materials.md) · [Catalogue](../../assets/materials/residential.js) · [Metric profiles](../../assets/materials/architecture.js) · [District inventory](../../bardejov/evidence/README.md) · [Review procedure](modelling.md)
+[Shared material procedure](../../.agents/skills/create-material/SKILL.md) · [Catalogue](../../assets/materials/residential.js) · [Metric profiles](../../assets/materials/architecture.js) · [District inventory](../../bardejov/evidence/README.md) · [Review procedure](../../.agents/skills/create-building-template/SKILL.md)
 
 G33 fixes **37 choices in eight classes** for the first complete property. G35 implements them with 33 shared batch keys. The same concrete can face a base and a drive, and two PVC pigments share one set of maps. Changing a pigment leaves the material, relief and asset ID intact.
 
@@ -32,12 +32,6 @@ These **Support** images were inspected at review size from the [inventory](http
 
 The mosaic, ceramic facing, grass grid, pressed and concrete roof products, PVC and zinc are selectable prototypes. Establish product identity independently before calling any one of these an observed finish.
 
-## Bind and verify
+[Bindings and checks](../../.agents/skills/create-material/references/recipes.md#bind-and-verify)
 
-Resolve a choice on the component, for example `const {key,color}=residentialFinish('wall','brick')`. Pass `key` and `color` to the existing batch. A third argument such as `{color:0xb79f82}` sets a different sRGB tint. Keep an observed pigment's source with the placement. The brick tint affects both clay and mortar.
-
-The 1.2 m metric maps supply surface relief to both renderers. New profiles reuse the existing tile fields. The brick uses the 240 × 75 mm pitch and its height channel to separate joints from faces. The interlocking roof uses the 240 × 300 mm pan profile with a rougher concrete response. The mosaic attenuates 3 mm flecks on coarser maps. The galvanized finish varies roughness across grains at about 20 mm spacing. Oxidation varies across several scales. These settings are illustrative. Use geometry for raised seams, individual laps, ground transitions and open grid pockets where visible.
-
-Run `node --test tests/residential-materials.test.js tests/materials.test.js tests/mineral.test.js`. The material tests exercise every choice through the production batch, including map sharing, linear data channels, repeat scale, seed variation, pigment separation and wet relief. At base revision `70082d6` with G35 changes, requesting every option at once used 6,488,064 source texture bytes at 128² and 35,389,440 at full resolution, excluding mipmaps. A scene requests only the profiles it uses.
-
-**Decision** — Keep the palette available to property studies. Assess appearance in complete WebGL and Cycles views under the [template review](modelling.md#template-judge-v1). Technical tests alone leave photographic accuracy and automatic placement unverified.
+**Decision** — Keep the palette available to property studies. Assess appearance in complete WebGL and Cycles views under the [template review](../../.agents/skills/create-building-template/references/judge-v1.md). Technical tests alone leave photographic accuracy and automatic placement unverified.

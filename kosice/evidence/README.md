@@ -1,10 +1,10 @@
 # Košice · Old Town evidence
 
-[Slovakia](../../places/sk/README.md) · [Shared procedure](../../docs/world-building.md) · [Photo coverage](../README.md) · [Around 1910](../periods/1910.md) · [2026](../periods/2026.md) · [Cathedral](../../docs/landmarks/ke-elisabeth/evidence.md) · [Survey measurements](../../docs/ground-surveys.md)
+[Slovakia](../../places/sk/README.md) · [Shared procedure](../../.agents/skills/plan-reconstruction/SKILL.md) · [Photo coverage](../README.md) · [Around 1910](../periods/1910.md) · [2026](../periods/2026.md) · [Cathedral](../../docs/landmarks/ke-elisabeth/evidence.md) · [Survey measurements](../../.agents/skills/research-evidence/references/ground-surveys.md)
 
 [Cathedral review](cathedral-review.tsv) · [Search observations in the Lab](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=kosice&set=Cathedral+%C2%B7+all+reviewed) · [Model comparisons](../../docs/landmarks/ke-elisabeth/versions/2026.md#review)
 
-Use the canonical image IDs from [this collection](images) directly. Keep observations in the local study and link them from the applicable period or landmark. Use [paired research records](../../research/README.md) for separate publications and survey products. See the [collection rules](../../places/sk/README.md#source-records).
+Use the canonical image IDs from [this collection](images) directly. Keep observations in the local study and link them from the applicable period or landmark. Use [the research index](../../research/README.md) for separate publications and survey products. See the [collection rules](../../.agents/skills/research-evidence/SKILL.md#source-collection).
 
 The 676 candidates combine cathedral tags, matching titles, selected sets and landmark citations. They include 433 modern records, 212 historical subjects, 22 publication-only records and nine unresolved dates. Each row records the ID, catalogue date, subject, pixel dimensions of the available image and a visual observation. The dimensions describe the input file. Reviewers used labelled contact sheets with selected enlargements. A panorama poster covers only its displayed direction. Keep each printed copy and scan in the ledger, even where several represent one exposure. Correct identification tags without deleting the evidence. KE-WM-2960506 stays in the review as a different church.
 

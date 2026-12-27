@@ -6,7 +6,7 @@
 
 ## How to read these checks
 
-The baseline is d0909fc. Shared updates through 0b7dffa left that scene intact. The short brief still covers the entire cathedral and its surroundings. Two reviewers used [judge v1](../modelling.md#judge-prompt-v1), one for the exterior and surroundings and one for the interior. They received unannotated renders and the scope, sources and limits. They had access to the baseline and continued across rounds, so later judgments include prior exposure. KE-WM-130153898 and KE-WM-41185467 remained outside the fit. Their later use checks for regressions.
+The baseline is d0909fc. Shared updates through 0b7dffa left that scene intact. The short brief still covers the entire cathedral and its surroundings. Two reviewers used [judge v1](../../../.agents/skills/reconstruct-landmark/references/judge-v1.md), one for the exterior and surroundings and one for the interior. They received unannotated renders and the scope, sources and limits. They had access to the baseline and continued across rounds, so later judgments include prior exposure. KE-WM-130153898 and KE-WM-41185467 remained outside the fit. Their later use checks for regressions.
 
 Rounds 1–4 focus on changed features. Each uses full-aspect views 560 px wide in WebGL and in Cycles at four samples. Round 5 checks all 23 photo views and eight square cameras. WebGL captures the live renderers offline at 768 px wide. Cycles uses 704 px at six samples for photo views and 1280 × 960 at 14 samples for the square. These match the baseline settings. Fine ornament can disappear at the smaller draft size. Each output receives separate judgments for photographic realism and resemblance. The tables retain the reviewers’ findings in condensed form.
 

@@ -4,11 +4,11 @@ Start with the [current visit](../docs/worlds.md) and the [G36 street review](..
 
 For **G33–35**, start with the [2026 residential library](../docs/templates/residential/evidence.md), [finish choices](../docs/templates/finishes.md) and [garden forms](../docs/templates/garden.md). Check the [review](../docs/templates/residential/review.md) before duplicating a part. Evidence is particularly useful for garage roof junctions, covered entries, boundary returns and the continuity of a garden from the street to the side door.
 
-For **G24 and G25**, use the [2026 design studies](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build) and its [source](../tools/discovery/requirements.mjs). All 21 items have prototypes. The [photo review](../tools/discovery/review.mjs) lists remaining gaps. Prioritise independent views of ground floors, roof openings and changes of cladding before adding more house families. The [SNP study](https://zborov-lab.bodikp.chatgpt.site/discovery.html#snp) checks one property from three angles. The [shared procedure](../docs/world-building.md#survey-ordinary-streets-before-designing-a-family) separates this evidence from the earlier Street View references below.
+For **G24 and G25**, use the [2026 design studies](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build) and its [source](../tools/discovery/requirements.mjs). All 21 items have prototypes. The [photo review](../tools/discovery/review.mjs) lists remaining gaps. Prioritise independent views of ground floors, roof openings and changes of cladding before adding more house families. The [SNP study](https://zborov-lab.bodikp.chatgpt.site/discovery.html#snp) checks one property from three angles. The [shared procedure](../.agents/skills/create-building-template/SKILL.md#evidence-for-a-family) separates this evidence from the earlier Street View references below.
 
 For the earlier Duklianska pilot, start with **V1, V2 and F1** on the 2026 street. Build the assets as reusable recipes and inspect them in the Lab. The street integration can proceed with existing substitutes. A period in this list describes the intended use of a variant. Each placement still needs its own evidence.
 
-The [regional house studies](architecture/catalog.js) now cover common openings, entry stairs, rails, garage doors and several roof and wall finishes. [Shrub studies](vegetation/shrubs.js) provide a clipped hedge, flowering bank and upright screen. Extend those components for V1 and H1–H2. We still need evidence for species, gate breaks, construction details and weathering. Follow the [shared procedure](../docs/world-building.md#regional-houses-in-practice).
+The [regional house studies](architecture/catalog.js) now cover common openings, entry stairs, rails, garage doors and several roof and wall finishes. [Shrub studies](vegetation/shrubs.js) provide a clipped hedge, flowering bank and upright screen. Extend those components for V1 and H1–H2. We still need evidence for species, gate breaks, construction details and weathering. Follow the [shared procedure](../.agents/skills/create-building-template/SKILL.md).
 
 ## Modern village · May 2026
 
@@ -37,4 +37,4 @@ The [street register](../research/streets/README.md) gives dated external views.
 
 ## Handoff and acceptance
 
-Follow [Build and connect the asset](../docs/world-building.md#4-build-and-connect-the-asset) and [Verify and record the result](../docs/world-building.md#5-verify-and-record-the-result) for the common geometry, material, evidence and test requirements.
+Follow [Build and connect the asset](../.agents/skills/create-asset/SKILL.md) and [Verify and record the result](../.agents/skills/review-reconstruction/SKILL.md) for the common geometry, material, evidence and test requirements.

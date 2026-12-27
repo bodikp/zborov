@@ -1,8 +1,8 @@
 # Vegetation in motion
 
-[Visit goals](world-building.md#choose-a-goal) · [Garden evidence](templates/garden.md) · [Vegetation catalogue](../README.md#vegetation-catalog)
+[Visit goals](../../plan-reconstruction/SKILL.md#quality-goals) · [Garden evidence](../../../../docs/templates/garden.md) · [Vegetation catalogue](../../../../README.md#vegetation-catalog)
 
-For a named place, record the observed footprint, season and any species evidence in the [local study](../places/sk/README.md#where-artifacts-belong). Keep growth and rendering reusable. Revisit the same approach and retreat in the assembled scene to check what changed in motion.
+For a named place, record the observed footprint, season and any species evidence in the [local study](../../plan-reconstruction/references/deliverables.md). Keep growth and rendering reusable. Revisit the same approach and retreat in the assembled scene to check what changed in motion.
 
 ## One tree from the far gate to the leaf
 

@@ -2,11 +2,11 @@
 
 [Slovakia](../../places/sk/README.md) · [Example of reusing the district survey in Kobyly](../../places/sk/localities/kobyly/README.md)
 
-[Open the district photos](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=bardejov) · [Coverage by municipality](coverage.csv) · [House workflow](../../docs/world-building.md#regional-houses-in-practice) · [Original Zborov survey](../../evidence/images/README.md)
+[Open the district photos](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=bardejov) · [Coverage by municipality](coverage.csv) · [House workflow](../../.agents/skills/create-building-template/SKILL.md) · [Original Zborov survey](../../evidence/images/README.md)
 
 ## District survey · 26 December 2026
 
-[See the five houses](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build/row) · [Try the settings](https://zborov-lab.bodikp.chatgpt.site/houses.html#g24-end) · [Workflow](../../docs/templates/modelling.md) · [Independent review](../../docs/templates/gable-house/review.md)
+[See the five houses](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build/row) · [Try the settings](https://zborov-lab.bodikp.chatgpt.site/houses.html#g24-end) · [Workflow](../../.agents/skills/create-building-template/SKILL.md) · [Independent review](../../docs/templates/gable-house/review.md)
 
 **379 selected photographs in 68 of 84 comparison villages** include 176 Form views across 52 villages, 163 Detail views and 40 Setting views. The sources are 199 Wikimedia Commons, 128 Freemap and 52 Panoramax. Of these, 189 have a camera location or geotag. No claim of a photographed house at that point follows. The date belongs to the photograph.
 
@@ -85,4 +85,4 @@ Use the 2021 census [AR-BJ01](../../research/archives/README.md#bardejov-distric
 
 The coverage CSV joins municipality codes to 2021 SODB housing tables 02, 03, 06 and 11 for SK0411. Age columns partition the census total including unknowns. The three structural columns are selected categories. The renovation count combines 2010–15 and 2016 onward. Search totals are a dated snapshot. Village labels and boundary relations come from [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL, retrieved with [Overpass](https://overpass-api.de/) using administrative level 8, the village label nodes and the territory codes. Source URLs are leads. Check authorship and licence at the publisher for any reuse.
 
-Use the existing Photos filters for village, use, view set, source, date and tag. The [district inventory validator](../inventory.mjs) checks the links and groups offline. Before using a photo in a model, record the specific claim in both [research languages](../../research/README.md#add-a-source), resolve the district ID in the model's evidence checks and follow the [shared procedure](../../docs/world-building.md#regional-houses-in-practice). Keep third-party pixels out of Git. No Google Street View links or derivatives enter this sample.
+Use the existing Photos filters for village, use, view set, source, date and tag. The [district inventory validator](../inventory.mjs) checks the links and groups offline. Before using a photo in a model, record the specific claim in the [selected evidence](../../.agents/skills/research-evidence/references/collections.md), resolve the district ID in the model's evidence checks and follow the [shared procedure](../../.agents/skills/create-building-template/SKILL.md). Keep third-party pixels out of Git. No Google Street View links or derivatives enter this sample.

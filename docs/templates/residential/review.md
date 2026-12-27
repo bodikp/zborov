@@ -1,6 +1,6 @@
 # Residential plots · 2026 review
 
-[Fixed brief](versions/2026.md) · [Evidence and dimensions](evidence.md) · [Judge and reproduction](../modelling.md#template-judge-v1) · [Open gallery](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build/property) · [Change a design](https://zborov-lab.bodikp.chatgpt.site/production.html#property)
+[Fixed brief](versions/2026.md) · [Evidence and dimensions](evidence.md) · [Judge and reproduction](../../../.agents/skills/create-building-template/references/judge-v1.md) · [Open gallery](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build/property) · [Change a design](https://zborov-lab.bodikp.chatgpt.site/production.html#property)
 
 **Decision · Lab study. Hold automatic use in Zborov.** The library can build and inspect a house, connected access, roadside and garden as one property. It provides no fitted property boundary, assignment or distribution for the village. Keep G24 studies out of automatic family selection. The existing service selector is unchanged. All views are in daylight. The only period assessed is 2026.
 

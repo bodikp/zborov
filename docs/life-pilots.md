@@ -1,12 +1,8 @@
-# Reviewing people and animals
+# Village life · pilot evidence and review history
 
-[World building](world-building.md) · [Pilot briefs](#pilot-briefs) · [Review procedure](#procedure) · [Playback instructions](#replaying-the-review) · [Rounds 11–15](#rounds-1115-from-0b7dffa) · [Published findings](../assets/life/reviews.js)
+[Life skill](../.agents/skills/create-life/SKILL.md) · [Life judge v1](../.agents/skills/create-life/references/judge-v1.md) · [Capture and playback](../.agents/skills/create-life/references/playback.md) · [Published findings](../assets/life/reviews.js)
 
 **Current decision for the three pilots.** Keep them as Lab studies. The last independent review found visible giveaways in both stills and motion. For the farmer, examine the shoulder recoil during the loaded draw. For the hen, watch the legs under the moving breast. For the guest, watch the fingertips as they pass the cup. The [timed review](#timed-playback-and-coverage) states which frames were actually inspected.
-
-Keep the subject in its existing Lab scene. Register its role, body or species, clothing or coat, action, prop and placement separately. One camera **and one time** identify a still. Retain stills that fail even when the movement reads well. Use [landmark review](landmarks/modelling.md) for evidence scope and independent views.
-
-Set the [visit goal](world-building.md#choose-a-goal) in the brief. An overview can omit activity. On a walk, specify the spectator position, required action and what happens if the rig is unavailable. Check the path with and without the actor. A placement change reopens the affected contacts and sightlines. A new motion or close appearance claim requires the corresponding independent review below. The illustrative 1950 action supplies no local evidence of a person in the 1955 village.
 
 ## Pilot briefs
 
@@ -21,41 +17,6 @@ These are fictional vignettes. Judge at yard or table distance, then at arm's le
 ## Evidence register
 
 [Production credits and rights](../assets/life/credits.txt) cover the reusable assets. **RB14**, **RB05**, **RB-B** refer to the pinned Rocketbox Male_Adult_14, Female_Adult_05 and Bird_Chicken_Brown_01 respectively. Use the original preview and mesh as **Support** for transferred appearance only. RB05's table clip supports the authored gesture. **CMU80** is [80_34](../tools/life-motion.mjs), leaf raking, **Partial** for the path of a two-handed tool. The hen performance is hand animated. None of these sources independently establishes photographic realism, local dress or task accuracy.
-
-For a new subject, link its brief and review from here. Keep reusable rig and clip choices with the subject, dated placement with the [local study](../places/sk/README.md#where-artifacts-belong), and the on-screen summary with the asset. For new observations use the [source rules](../places/sk/README.md#source-records). Classify each feature as Compare, Partial, Support, Context, Exclude or Pending. Record parent ID, licence, take, visible interval, frame rate, cuts and viewpoint. Adjacent frames from a take count once. Reserve a second angle or take. Keep private and third-party reference media out of Git and the public Lab.
-
-## Procedure
-
-1. Save the base revision, brief and a baseline first. Use [the registered views](../assets/life/studies.js) for lens target, frame rate, cycle interval and named eyes. Hold the side view out of fitting. Fix renderer, aspect, lighting, resolution and time before comparing revisions. Use the same action and props in isolation and in the scene.
-2. Open the subject on the existing Life page. Pause, select a camera, step or scrub. The address records the preset, frame and isolation. Orbit is temporary. **Reframe** restores the preset. In **Review** save the unmarked canvas or wipe against a local baseline of the same aspect. Keep the reference's source ID and scope with the review.
-3. Inspect face or head, garment or feather detail, full figure, back, load and contact. Render the unaltered action twice. Review at normal speed first, then quarter speed and frame step. Include transitions and natural spectator height. Record any missing views or footage. Keep offline shading and live renderer results separate.
-4. Use a separate reviewer with the following prompt. Provide the brief and unannotated current frames first, references second, baseline and automated diagnostics last. Keep the builder's verdict out of the handoff. Log prior exposure. Preserve previous results. A new rig reopens all affected stills and motion, a clothing edit reopens the stressed poses and a placement edit reopens contacts. Only claim parity for independently passed views and actions.
-
-### Life judge v1
-
-> Restate the intended subjects, periods, distances, exclusions and unknowns. Flag gaps. Do not change the assets or fit.
->
-> 1. Inspect the current stills at viewing size and native resolution. Would the subject pass for a photograph? Name the first giveaway or strongest support, including a face or head, material boundary and load-bearing contact.
-> 2. Watch the normal-speed clips before scrubbing. Would the action pass for real footage? Identify the first revealing timestamp, weight transfer, contact, release and loop boundary. Separate authored motion from playback issues. Mark motion realism Unverified if you cannot watch the performance. Describe any sampled frames as such.
-> 3. Judge appearance against the specified role, species, time and place. Separately judge behaviour, load, timing and tool use against available sources. Identify unknowns. Asset previews establish transfer only.
-> 4. Inspect the reserved angle. Read the baseline and diagnostics last. Give one row per output or interval, with the first clue, regression, and up to three fixes with second views or times that could disprove them. Never infer realism from passing tests.
-
-Use **Pass** for convincing appearance or direct agreement within scope, **Partial** for credible details with visible defects or limited agreement, **Fail** for a visible giveaway at viewing size or a defining contradiction, **Unverified** for missing output or insufficient support. Keep four independent verdicts. No averaging.
-
-## Capture and verify
-
-Use the [release cache or conversions](../README.md#rebuild-the-people-and-hens) and build the Lab. The optional capture script uses Python with Playwright, Chromium and FFmpeg on the local build. It drives the same frame control as the viewer, captures the canvas without labels, and writes a camera and frame manifest. Use an output directory outside the build and Git. With no stride option it captures every frame. The MP4 repeats the sampled cycle twice at its original duration. Use the isolated view for a neutral sky and only the subject, contact surfaces and props.
-
-```sh
-npm run check:life
-python3 tools/capture-life.py hen /tmp/review --view contact --frame 30 --width 960 --height 600
-python3 tools/capture-life.py farmer /tmp/review --view hands --frame 16 --solo --width 960 --height 600
-python3 tools/capture-life.py guest /tmp/review --solo --motion --stride 2 --width 448 --height 280
-```
-
-Keep the clip beside its camera and frame manifest. Follow [Replaying the review](#replaying-the-review) to distinguish playback gaps, sampled frames and a performance watched in real time. Record any missed intervals before drawing a conclusion about motion.
-
-The source-only tests may skip absent media. The release check requires the licensed rigs, texture inputs, evidence keys, four verdicts and a valid review frame. It prints a digest covering the viewer, rig logic, views, shared materials, dependency lock and packed inputs. When it changes, inspect the diff, repeat affected captures and record the review before changing the digest in [reviews.js](../assets/life/reviews.js). Preserve gaps as Unverified. The digest identifies the checked inputs. It cannot judge the images.
 
 ## Pilot run on e2bcaa8 plus the Life changes
 
@@ -134,16 +95,6 @@ The same independent reviewer returned with prior knowledge of rounds 1–5. The
 | 8 · 9 stills | Replace the straight fringe strips on RB05 with swept locks fitted to the head and move the ends through the lean. | The part and back have more coverage. The first version left strong bands along the part. |
 | 9 · 14 stills | Curl the ends of the farmer's fingers toward the wood, oppose both thumbs, shade the grip and release the guest's fingers in stages. | [Palm side](https://zborov-lab.bodikp.chatgpt.site/life.html#1950/farmer/reverse/16/solo) still suggests a gap at the thumb. Check the guest's low hand as the elbow withdraws at f349. |
 | 10 · 26 stills | Drive oblique folds in both sleeves from each elbow angle. Lower the guest's stacked hands toward the lap at rest, soften the hair part and limit eye rotation. | Compare [rest](https://zborov-lab.bodikp.chatgpt.site/life.html#2026/guest/hands/0/solo) and [lean](https://zborov-lab.bodikp.chatgpt.site/life.html#2026/guest/hands/54/solo). Inspect the outside of the work shirt on the reverse lift. |
-
-### Replaying the review
-
-Build the Lab with its licensed inputs. Use the capture command for each of `hen`, `farmer` and `guest`. The optional `--mesa` selects ANGLE EGL on the Linux review host. The MP4 and its matching JSON stay together. Use fresh output folders for each playback.
-
-```sh
-python3 tools/capture-life.py hen /tmp/life --mesa --motion --solo --width 800 --height 500
-python3 tools/play-life.py /tmp/life/hen-body-solo.mp4 /tmp/life/normal
-python3 tools/play-life.py /tmp/life/hen-body-solo.mp4 /tmp/life/slow --rate .25 --start .6 --end 4.2
-```
 
 The reviewer used a local version of the player above. Chromium plays the video against the browser clock. Its video frame callback records the presentation time, expected display time, media time and the visible frame. Read each sheet left to right, top to bottom, with the zero-based source indices in `timing.json`. A missing callback can occur even when the browser reports no dropped frames. Preserve the first log, replay without competing renders and inspect any missing indices directly in the source clip. Compare normal speed, slow replay, the repeated-cycle boundary and selected details at native size. Record the actual coverage and limitations. A timing log alone gives no visual verdict.
 

@@ -51,14 +51,4 @@ The Lab runs the village engine with the same terrain, lighting controls, moveme
 
 No new photographic observation enters the inventory. [Review and limits](templates/residential/review.md#g36--duklianska) apply to this experiment. The G35 property studies and their Cycles cameras remain separate.
 
-### Measuring the street
-
-**Compare G13 & G36** measures 12 identical stations looking left and right in each edition, reversing the order on the return. It excludes setup, reports browser frame intervals, and restores the camera on completion or cancellation. Turn on **Live stats** to see the current device profile. Use **Benchmark walk** for continuous motion, including the startup pass. These tests address different questions. A jump of 61 m exercises loading quite differently from taking a step.
-
-After a Lab build, `npm run render:street` captures the village engine offline using Chromium and SwiftShader. Add `-- --shadows` for the second visual check with sun shadows, finish detail and reflections. Add `-- --measure` for 24 matched views per edition at 640 × 400 with default software effects. It forces each WebGL draw to complete by reading one pixel. JPEG encoding is outside the measurement. Chromium and Playwright are optional render worker dependencies. The output lives under `exports/street-live` and `exports/street-sun`.
-
-## Checks and deployment
-
-Run `npm run build`, then `npm run check:street`, `npm run check:world` and `npm test`. Terrain and street views come from the public Lab build. Follow [visit checks](worlds.md#run-the-checks) for changes shared with the visitor engine. The street check exercises both extents, both walking directions, year changes and Three.js meshlet construction on the CPU. It does not validate GPU throughput. To reuse a release's complete G7 images, set `ZBOROV_G7_CACHE` to its absolute world directory. The packer checks the register, pair identities and image dimensions. Regenerate changed source material or cameras before publishing.
-
-**Benchmark walk** samples identical positions on the way out and back, with a first pass and three warm passes. The report includes buffer size, p95 frame interval, worst interval and stalls over 50 ms. Panel memory estimates cover the parent and dynamic buffers, a 6 MiB child-page budget including pending work, and decoded finish maps. They exclude the rest of the village, browser overhead and GPU driver allocations. Compare only matching modes, buffer sizes and hardware. A 33.3 ms p95 on each warm pass at 1280 × 720 on the target iPad remains a device test.
+[Measurement and regression reference](../.agents/skills/publish-world/references/checks.md#duklianska)

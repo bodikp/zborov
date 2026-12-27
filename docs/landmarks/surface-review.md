@@ -1,6 +1,6 @@
 # Shared architectural finishes
 
-Use [Shared materials](../materials.md) for the current procedure. This record explains the landmark experiments and the [mineral coat implementation](#use-on-another-building).
+Use [Shared materials](../../.agents/skills/create-material/SKILL.md) for the current procedure. This record explains the landmark experiments and the [mineral coat implementation](../../.agents/skills/create-material/references/recipes.md#use-on-another-building).
 
 [St Sophia comparisons](sophia/versions/2026.md#review) · [Šerédy manor comparisons](manor/versions/2026.md#review) · [Material catalogue](../../assets/materials/catalog.js)
 
@@ -15,23 +15,7 @@ The review began on `e1c9fe5`. The [catalogue](../../assets/materials/catalog.js
 | Cut stone and paving | `ashlar`, `flags` and the existing role-based floor shader | Resolve joint spacing and contact before raising contrast. Fade fine aggregate at distance. |
 | Wood and ground | `joinery` and `turf` | Check board direction, planting and period evidence independently. |
 
-## Use on another building
-
-1. Build the wall from independent quads using [the painter](../../packages/world/villageCraft.js). Set the frame first. Give each building and period its own coat. Share that object between the shell and any separate trim painter so their marks and coordinate origin agree.
-2. Record only outward, rain-exposed faces. The block side order is +Z, +X, −Z, −X in the rotated block frame. A single `facade` face also opts in. Leave rooms, sheltered returns and unverified faces dry. Model a change in local grade with a separate coat origin. The present system uses a level datum per range.
-3. Register an actual sill at its lower edge in the wall plane. The renderer matches ends within 45 mm of a face and fades runoff over 1.25 m. For a visible persistent deposit use a small mark with a source ID, a point from `p.xyz`, horizontal radius, vertical radius and amount. Never transfer marks automatically across periods.
-4. Normalize the painter’s texture gain with `pigment(mesh)` once, then call `library.apply(mesh, 'skim', options)` on the wall. Share one [finish library](../../assets/materials/architecture.js) across the scene. Install daylight after the finish and dispose the library with the scene. Existing landmarks use `applyLandmarkFinish` for the same path in the Lab and visitor builds.
-
-```js
-// Illustrative 6 m wall with a sheltered rear. Y is the height above grade.
-const coat = {origin:p.xyz(0,0,0), grain:.8, roll:.007, splash:.24, runoff:.12, sills:[]}
-p.coat(coat)
-p.block('wall',0xeee6d0,0,1.8,0,6,3.6,.4,0,true,1,[0])
-// Only add this when the model includes the corresponding physical sill.
-p.sill(0,2.3,.2,2)
-```
-
-Tile options are `seed`, `wear`, `wet`, `contrast` and `roughnessFloor`. Each distinct combination allocates maps. The roughness floor applies to the packed map before the material multiplier. Adjust `bump`, `gain`, `ao`, `roughness` and `metalness` without duplicating textures. Keep variants bounded for large scenes. Test the actual target GPU before expanding to the whole village. The four additional vertex attributes cost 64 bytes per plaster vertex. The sill and mark arrays consume shader uniforms, so split unusually large facade batches before exceeding device limits.
+[Coat and painter example](../../.agents/skills/create-material/references/recipes.md#use-on-another-building)
 
 ## Visual and geometry checks
 

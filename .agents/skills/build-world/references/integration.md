@@ -9,8 +9,8 @@ Keep each distribution separate, including on the hosting service.
 | npm run build:zborov | exports/site-zborov/ | Interactive Makovica, village and historical controls |
 | npm run build:all | Both paths | Independent deployable roots |
 
-Use the [repository layout](../places/sk/README.md) for places, records and generated files. Follow the [shared workflow](world-building.md#how-to-contribute) for review and release.
-Use `npm run serve` for the Lab and `python3 -m http.server 8001 --directory exports/site-zborov`
+See [file ownership](../../plan-reconstruction/references/deliverables.md), [review](../../review-reconstruction/SKILL.md) and [the release skill](../../publish-world/SKILL.md).
+Use `npm run serve` for the Lab and `python3 -m http.server 4199 --directory exports/site-zborov`
 for the immersive site on a local machine. Check `revision.json` in each root.
 
 ## Ownership
@@ -57,13 +57,13 @@ The restricted Site's `src` and `dist/media` supply the archive inputs. The
 archived build checks daylight charts against the staged village including
 the cemetery. The Lab uses separate Cycles caches. Its packer validates
 recipes and signatures. A fast local build can omit generated media.
-See [Shared releases](world-building.md#shared-releases) for both release paths.
+See [Shared releases](../../publish-world/SKILL.md#shared-releases) for both release paths.
 
 ## Regression checks
 
 After `npm run build`, use **`npm run check:visit`** with Python Playwright and Chromium. It assembles the visitor model from the current checkout in a temporary directory, ignoring `ZBOROV_ARCHIVE` and preserving `exports/site-zborov/`. It checks scene switching with Three.js, then opens the built Lab and the temporary visitor entry point in separate Chromium contexts with local files. No server, account or publication is needed.
 
-The [replay](../tools/check-replay.py) compares the furnished yard flight and main crossing walk in 2026. It checks movement, projection, mode and sampled scene geometry. A change in either entry point can break the comparison. Rebuild the Lab before diagnosing a difference. The replay covers neither an entire street nor the restricted archive. Use [the visit checks](#visit-checks) for the route, then inspect it on device.
+The [replay](../../../../tools/check-replay.py) compares the furnished yard flight and main crossing walk in 2026. It checks movement, projection, mode and sampled scene geometry. A change in either entry point can break the comparison. Rebuild the Lab before diagnosing a difference. The replay covers neither an entire street nor the restricted archive. Use [the visit checks](#visit-checks) for the route, then inspect it on device.
 
 Run `node tools/check-immersive.mjs` after each immersive build to construct the
 scene with canvas stand-ins and cycle 1680, 1955, 2026 and 1680. This checks
@@ -80,16 +80,20 @@ and comparison media on the target browser before accepting visual parity.
 
 ### Visit checks
 
-Use Node 24, Python 3 and `npm ci` at the repository root. A local world check can use the public source alone. Generated galleries and archival inputs have [separate release requirements](world-building.md#shared-releases).
+Use Node 24, Python 3 and `npm ci` at the repository root. A local world check can use the public source alone. Generated galleries and archival inputs have [separate release requirements](../../publish-world/SKILL.md#shared-releases).
 
 | Question | Command | Limits |
 | --- | --- | --- |
 | Do the stops still lie on both paths? | `node --test tests/world.test.js` | Checks station positions, the survey map and links. |
-| Can the player traverse the geometry? | `npm run check:world` | Includes both directions of the [village routes](../packages/world/checks/village-walk.mjs), spans, sidewalks, room paths and the 2026 road audit. This uses the player and collision model without a browser. |
+| Can the player traverse the geometry? | `npm run check:world` | Includes both directions of the [village routes](../../../../packages/world/checks/village-walk.mjs), spans, sidewalks, room paths and the 2026 road audit. This uses the player and collision model without a browser. |
 | Do both entry points still agree? | `npm run build` then `npm run check:visit` | Requires Python Playwright and Chromium. [Visit replay](#regression-checks) checks scene construction across periods, then two short 2026 motions in Chromium. |
-| Did the street edition break a connection? | `npm run check:street` after the Lab build | CPU check of routes and fitted parts. Use [G36](duklianska-2026.md) to inspect the rendered result. |
+| Did the street edition break a connection? | `npm run check:street` after the Lab build | CPU check of routes and fitted parts. Use [G36](../../../../docs/duklianska-2026.md) to inspect the rendered result. |
 | Does the Košice composition still hold? | `node --test tests/kosice-square.test.js tests/kosice-cameras.test.js` | Checks camera sightlines, coverage and nave clearance. A clear ray cannot prove a person can get through a door. |
 
 ### What the review caught
 
 The Lab and visitor used the same engine but initialized the furnished yard at different times. The early Lab replay contained an empty group. Both cameras still moved. The corrected replay checks that the yard adds visible geometry and that both builds agree. The street audit also used terrain from a potentially older visitor export. It now takes the public terrain and views from the same Lab build. These are regression checks, independent of any photo judgment.
+
+## Comparing two separate builds
+
+For the local check use `npm run build` then [`npm run check:visit`](integration.md#regression-checks) with Python Playwright and Chromium. For two separately hosted local builds, build both without an archive. Serve `dist/` and `exports/site-zborov/` independently on loopback ports 4198 and 4199. Run `python3 tools/check-replay.py` with Playwright and Chromium installed. Optional arguments are the two base URLs, each ending in a slash. Only the explicit `?replay=routes` diagnostic runs the scripted movement.

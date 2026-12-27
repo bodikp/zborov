@@ -24,7 +24,7 @@ for(const name of ['rake.json','fields.webp','LICENSE.txt'])include(folder+'/'+n
 const actual=hash.digest('hex')
 console.log('Life review inputs',actual)
 assert.equal(inputs,actual,'Review inputs changed. Recheck the affected poses and actions, then record the new review.')
-const evidence=readFileSync('docs/life.md','utf8')
+const evidence=readFileSync('docs/life-pilots.md','utf8')
 for(const [key,study] of Object.entries(studies)){
  const review=reviews[key]
  assert.ok(review?.note&&study.source&&review.sources?.length,'Incomplete review for '+key)

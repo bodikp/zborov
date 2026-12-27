@@ -4,7 +4,7 @@
 
 The JSON arrays in this directory are the editable inventory. The Lab build combines them into one array at `images.json`, adds a collection from each filename and links matched landmark IDs to the existing 3D comparison. Records describe sources. A crop, a gallery or a requested Street View direction can have its own ID. Counts do not measure unique photographs, buildings or permission to reuse.
 
-The [survey procedure](../../docs/world-building.md#survey-ordinary-streets-before-designing-a-family) explains how to record screening, observations and view groups. The build adds a `review` field to each record. Filter Photos by **survey use** and **model period** separately from source date. Newly registered records await review. The [2026 build list](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build) links the selected examples back to the same inventory.
+The [survey procedure](../../.agents/skills/create-building-template/SKILL.md#evidence-for-a-family) explains how to record screening, observations and view groups. The build adds a `review` field to each record. Filter Photos by **survey use** and **model period** separately from source date. Newly registered records await review. The [2026 build list](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build) links the selected examples back to the same inventory.
 
 ## Finding useful photographs
 
@@ -29,11 +29,4 @@ The [survey procedure](../../docs/world-building.md#survey-ordinary-streets-befo
 
 The Commons pass covered the [district-specific village category](https://commons.wikimedia.org/wiki/Category:Zborov,_Bardejov_District), its castle, church and synagogue categories, a 2.5 km geosearch and files already used by the project. A name match alone is unreliable. Exclude Zborov nad Bystricou and the former Galician Zborów. The inventory remains open to additions. Unindexed collections and restricted sources may contain further material.
 
-## Updating records
-
-1. Add an English object to one collection, retaining proper names, author credits and original URLs. Keep the public publisher page and direct image link separate where available. Never commit third-party image files, tokens or private household material.
-2. Only `id`, `title`, `source` and `sourceUrl` are required. Retain existing IDs. Prefer a stable publisher ID for new records. A reference can have several citations in `references` as objects with `label` and `url`. Reuse a record via `aliases` for duplicate IDs and use `cropOf` for a related detail.
-3. Add `date`, `imageUrl`, `thumbnailUrl`, `credit`, `license`, `tags` and `notes` when supported. Omit unknown values. Prefer ISO capture dates when known. Keep uncertain dates and original context explicit. Missing licences are unverified. The Lab only requests previews for items with a supported rights label and a thumbnail URL. Consult the publisher for attribution, restrictions and the original rights statement.
-4. Optional `location` has numeric WGS84 `lat`, `lon`, a `kind` of `geotag`, `camera` or `requested viewpoint`, and optional `heading` in degrees clockwise from north. Leave unlocated scans unplaced.
-5. When using an observation in the model, document the claim and uncertainty in the [bilingual research register](../../research/README.md#add-a-source) under the same ID. Follow the [landmark evidence procedure](../../docs/world-building.md#landmark-evidence) for landmark decisions.
-6. Run `npm run build:images`, `node --test tests/images.test.js` and `node research/find.mjs --check`. Offline checks validate shape, links, identifiers, crop parents and research coverage. Check remote availability separately. A working URL can change or expire.
+[Catalogue fields and collection formats](../../.agents/skills/research-evidence/references/collections.md#zborov-photo-inventory)
