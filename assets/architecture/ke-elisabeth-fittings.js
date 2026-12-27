@@ -1,6 +1,7 @@
 // Furnishings wrap the nave axis. Detached studies below the north aisle and
 // in the tall tower use provisional levels. They do not imply a surveyed route.
 import {identify} from './ke-elisabeth-parts.js';
+import {ogee} from './gothic.js';
 import {turn,elevation,wall} from './stonework.js';
 
 const pi=Math.PI,tau=pi*2,gold=0xffc352,iron=0x343033,pale=0xe6d9be,
@@ -12,7 +13,7 @@ function pendant(batch,x,y){
     [y-.23,.3,gold,metal],[y+.33,.07,bronze,metal],[y+.62,.18,gold,metal],
     [y+1,.018,bronze,metal],[23.7,.018,iron,metal]]);
   for(const k of [0,1]){
-    const r=k?.87:1.739,h=y-k*.415;
+    const r=k?.796:1.537,h=y-k*.512;
     for(let j=0;j<20;j++){
       const a=j*tau/20,f=elevation(batch,wall(x,axis,a));
       const p=t=>[x+Math.cos(a+t)*r,h,axis+Math.sin(a+t)*r];
@@ -353,7 +354,74 @@ function belfry(batch){
   }
 }
 
+// Stone sacrament house north of the chancel steps. The pierced metal
+// doors, broad corbel and tall clustered canopy are visible from the nave.
+// Station and hidden return follow WM-43587403, WM-43591043 and DSA-09.
+function sacramentHouse(batch){
+  const x=53.31,z=-13.754,cut='carvedStone',brass='castBronze';
+  const grey=0x95897d,cream=0xe2d9c9,light=0xf2ebda;
+  identify(batch,'interior.choir.sacrament-house.pedestal');
+  turn(batch,x,z,[[.053,.975],[.263,.975,cream,cut],[.446,.842,grey,cut],
+    [.519,.84,cream,cut],[.619,.695,light,cut],[2.811,.65,cream,cut],
+    [3.037,.754,grey,cut],[3.143,.882,cream,cut],[3.186,.92,grey,cut],
+    [3.289,1.011,light,cut],[3.364,1.027,light,cut],[3.497,.879,grey,cut]],8);
+  for(let k=0;k<8;k++){
+    const a=k*pi/4,f=elevation(batch,wall(x,z,a));
+    const at=(u,r)=>f.point(u,0,r);
+    const stem=(u,r,profile)=>{
+      const [p,,q]=at(u,r);
+      turn(batch,p,q,profile.map(([y,b,c])=>[y,b,c,cut]),8);
+    };
+    f.arch('skim',0x928982,0,.517,.612,.361,2.094,.647,.041,cream);
+    f.arch('skim',0xc8bca9,0,.574,.632,.222,1.919,.427,.037,light);
+    stem(.286,.665,[[.271,.162],[.595,.147,cream],[.876,.091,grey],[2.344,.099,light],
+      [2.568,.154,cream],[2.774,.095,grey],[2.947,.138,cream],[3.188,.134,light]]);
+    for(const s of [-1,1])for(let j=0;j<3;j++){
+      const dx=.138*j-.321;
+      f.ring(cut,light,dx,3.07+s*.011,.769,.073,.041,12);
+      f.strip(cut,cream,[dx,3.013],[dx+s*.083,2.87],.744,.044);
+    }
+  }
+  identify(batch,'interior.choir.sacrament-house.grille');
+  turn(batch,x,z,[[3.272,.75],[5.019,.75,0x71502b,brass],[5.061,.851,cream,cut],
+    [5.224,.9,grey,cut],[5.284,.957,light,cut]],8);
+  for(let k=0;k<8;k++){
+    const a=k*pi/4,f=elevation(batch,wall(x,z,a));
+    f.box(brass,0x62441c,0,4.249,.707,.563,1.579,.061);
+    for(let j=-2;j<=2;j++)for(let h=0;h<10;h++){
+      const u=j*.094,y=3.564+h*.149;
+      f.ring(brass,gold,u,y,.748,.048,.021,8);
+      for(const sign of [-1,1])f.strip(brass,gold,[u,y+.037],[u+sign*.049,y+.112],.751,.016);
+    }
+    f.box(cut,cream,.315,4.213,.731,.119,1.71,.171);
+    f.box(cut,light,.315,4.196,.849,.072,1.731,.074);
+    ogee(f,cut,light,0,4.931,.89,.682,.687,.054);
+    f.ring(cut,grey,0,5.201,.91,.146,.045);
+  }
+  identify(batch,'interior.choir.sacrament-house.canopy');
+  for(let tier=0;tier<3;tier++){
+    const base=5.239+tier*1.55,r=.818-.19*tier;
+    turn(batch,x,z,[[base,r*.53],[base+1.442,r*.399,cream,cut],[base+1.501,r*.88,grey,cut],
+      [base+1.596,r*.854,light,cut]],8);
+    for(let k=0;k<8;k++){
+      const a=k*pi/4,f=elevation(batch,wall(x,z,a));
+      const [u,,v]=f.point(0,0,r);
+      turn(batch,u,v,[[base,.103],[base+1.178,.084,light,cut],[base+1.236,.135,grey,cut],
+        [base+1.332,.148,cream,cut],[base+2.107,.011,light,cut]],7);
+      const side=elevation(batch,wall(x,z,a+pi/8));
+      ogee(side,cut,light,0,base+.846,r*.929,.76*r,.538,.047);
+      for(const sign of [-1,1]){
+        side.strip(cut,cream,[sign*r*.37,base+1.142],[0,base+1.991],r*.907,.054);
+        for(let j=0;j<4;j++)side.box(cut,light,sign*r*(.365-j*.091),base+1.2+.193*j,r*.923,.123,.088,.103);
+      }
+    }
+  }
+  turn(batch,x,z,[[9.86,.326],[10.13,.295,light,cut],[11.96,.03,cream,cut],
+    [12.038,.097,light,cut],[12.217,.01,light,cut]]);
+}
+
 export function fittings(batch){
+  sacramentHouse(batch);
   identify(batch,'interior.crossing.chandelier');
   pendant(batch,38.95,5.57);
   identify(batch,'interior.nave.medallion');

@@ -2,7 +2,7 @@
 // Change their ordering and colour by installation. Folded bands describe
 // the distribution of colour at distance, without assigning a figure.
 const fract=x=>x-Math.floor(x);
-const ruby=0xbd1028,blue=0x193b98,teal=0x007569,gold=0xf9b31a,
+const ruby=0xa00419,blue=0x193b98,teal=0x009364,gold=0xf9b31a,
   white=0xfff9df,ivory=0xffdf95,violet=0x702486;
 
 // Sample one leading pattern. Distances are fractions of the light width.
@@ -18,7 +18,7 @@ export function glassField(u,v){
   }else if(i<3){
     // Cusped, gold-framed baldachin. Small roundels and a radiating
     // border share the vertical centre of the light.
-    const roof=1.538-d*(1.12+.23*Math.cos(7*d)),r=Math.hypot(x,y-1.753);
+    const roof=(i===1?1.157:1.538)-d*(1.12+.23*Math.cos(7*d)),r=Math.hypot(x,y-1.753);
     const crown=i===1?teal:i===2?gold:ruby;
     tint=y>roof?crown:i===2?white:ruby;
     if(y>roof){
@@ -27,6 +27,7 @@ export function glassField(u,v){
       if(r<.167)tint=r<.11?white:gold;
       line(.167-r);line(.11-r);
     }else{
+      if(i===1&&y>1.03)tint=teal;
       const branch=abs(y-.804);
       if(d<.046||(branch<.045&&d<.197))tint=gold;
       if(d<.06||branch<.06){

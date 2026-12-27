@@ -23,7 +23,7 @@ def light_nave(scene, *args):
         return
     # The coloured panes have an opaque exterior. Supply approximate
     # inward radiance and local fill without opening the roof to the sky.
-    for finish, strength in [('leadedLight', 1.1), ('paintedLight', 3.85)]:
+    for finish, strength in [('leadedLight', 1.1), ('paintedLight', 2.95)]:
         glass = bpy.data.materials.get(finish)
         if not glass:
             continue
@@ -32,7 +32,7 @@ def light_nave(scene, *args):
         tree.links.new(bs.inputs['Base Color'].links[0].from_socket, bs.inputs.get('Emission Color') or bs.inputs['Emission'])
         bs.inputs['Emission Strength'].default_value = strength
     daylight, warm = (.91, .96, 1.), (1., .74, .47)
-    lights = [(x, 9.5 + (-1 if i % 2 else 1)*3.8, 12.7, 485, daylight, 2.2)
+    lights = [(x, 9.5 + (-1 if i % 2 else 1)*3.8, 12.7, 554, daylight, 2.2)
               for i, x in enumerate([21, 28, 34, 42, 48, 55, 62, 69])]
     lights += [(x, 9.5, 6.9, 335, warm, 1.25) for x in [38.95, 52.3, 61.5]]
     lights += [(48.2, 19.4, -2.54, 85, warm, .85),
@@ -49,9 +49,9 @@ def light_nave(scene, *args):
     # The shell is still opaque. Approximate broad inward daylight from
     # the lit clerestory bays. Keep the three blind north panels dark.
     from mathutils import Vector
-    openings = [(x, 4.85, 17.6, 870, 2.38, 5.92) for x in (26.3, 30.9, 47.067, 52.8, 58.533)]
-    openings += [(x, 14.15, 17.6, 480, 2.38, 5.92) for x in (26.3, 30.9)]
-    openings += [(x, y, 13.6, 448, 1.59, 9.7)
+    openings = [(x, 5.04, 16.8, 318, 2.13, 4.31) for x in (26.3, 30.9, 47.067, 52.8, 58.533)]
+    openings += [(x, 13.96, 16.8, 245, 2.13, 4.31) for x in (26.3, 30.9)]
+    openings += [(x, y, 13.6, 209, 1.38, 8.72)
                  for x, y in [(71.28, 11.79), (72.22, 9.5), (71.28, 7.21), (68.42, 5.81), (65.45, 5.1)]]
     for i, (x, y, z, power, width, height) in enumerate(openings):
         lamp = bpy.data.lights.new('High window', 'AREA')

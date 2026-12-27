@@ -48,22 +48,22 @@ export function contactShadows(renderer){
         float scale=-2.*inverseLens[1][1]*p.z/resolution.y;
         float radius=min(.91/scale,54.);
         if(radius<1.5)return 1.;
-        float angle=6.2831853*fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))));
+        float angle=1.5707963*mod(gl_FragCoord.x+2.*gl_FragCoord.y,4.);
         vec2 stepDir=vec2(cos(angle),sin(angle));
         mat2 rotateStep=mat2(-.737369,.67549,-.67549,-.737369);
         float sum=0.;
-        for(int i=0;i<20;i++){
-          float f=(float(i)+.5)/20.;
+        for(int i=0;i<32;i++){
+          float f=(float(i)+.5)/32.;
           vec2 offset=floor(stepDir*(1.15+f*f*radius)+.5);
           stepDir=rotateStep*stepDir;
           vec2 q=screen+offset/resolution;
           if(any(lessThanEqual(q,vec2(0.)))||any(greaterThanEqual(q,vec2(1.))))continue;
           vec3 d=positionAt(q)-p;
           float dist=length(d);
-          float h=max(0.,(dot(n,d)-.0015)/max(dist,.0001)-.065);
+          float h=max(0.,(dot(n,d)-.0028)/max(dist,.0001)-.083);
           sum+=h*(1.-smoothstep(.23,1.16,dist));
         }
-        return max(.29,exp(-3.85*sum/20.));
+        return max(.29,exp(-3.18*sum/32.));
       }
       void main(){
         vec4 src=texture2D(surface,screen);

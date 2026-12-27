@@ -1,7 +1,7 @@
 // St Elisabeth, rebuilt state. All levels here are model parameters above
 // nominal paving. See the 2026 decisions for the limits of each reconstruction.
 import {identify} from './ke-elisabeth-parts.js';
-import {moulding,ogee,paintedLancets} from './gothic.js';
+import {moulding,ogee,paintedLancets,vaultRib} from './gothic.js';
 import {choirVault} from './ke-elisabeth-vaults.js';
 import {oratory,stairFront} from './ke-elisabeth-oratory.js';
 import {fittings} from './ke-elisabeth-fittings.js';
@@ -37,13 +37,23 @@ function cell(batch,x0,x1,z0,z1,kind,outerEdge){
   const bottom=low?8.21:15.22,top=low?11.88:23.71;
   const pt=(u,v)=>{
     const arch=t=>Math.cos(t*pi/2);
-    const y=bottom+(top-bottom)*Math.max(arch(v),arch(u)*(low?.93:cross?1:.63));
+    // In the nave a high formeret rises around each clerestory light.
+    // Blend the two surfaces instead of intersecting two planar wedges
+    // in the light path. Preserve the transverse arch at each end.
+    const t=Math.abs(v),section=arch(v);
+    const y=bottom+(top-bottom)*(kind==='nave'?
+      section+.807*(1-section)*Math.max(0,1-u*u)**.69*t**2.2:
+      Math.max(section,arch(u)*(low?.93:cross?1:.63)));
     const x=(x0+x1+u*(x1-x0))/2;
     const furthest=outerEdge?outerEdge(x):z1;
     return [x,y,z0+(furthest-z0)*(1+v)/2];
   };
-  const line=(a,b,r)=>rib(d,t=>pt(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t),r);
-  const n=low?16:18;
+  const line=(a,b,r)=>{
+    const path=t=>pt(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t);
+    if(kind==='nave')vaultRib(d,path,r*.721,16,0xd3c6b7);
+    else rib(d,path,r);
+  };
+  const n=low?16:kind==='nave'?28:18;
   for(let j=0;j<n;j++)for(let k=0;k<n;k++){
     const point=(a,b)=>pt((j+a)*2/n-1,(k+b)*2/n-1);
     d.quad('skim',low?0xe1c58d:ochre,point(0,0),point(1,0),point(1,1),point(0,1));
@@ -184,7 +194,9 @@ function sanctuary(batch){
         // KE-WM-11119311 and KE-WM-43591043. The middle three lights
         // have red heads. The flanking groups have a turquoise band.
         identify(batch,'interior.choir.window.'+['north','axial','south','return','flank'][i-3]);
-        const order=[0,1,2].map(j=>[6,6,5,4,6,3,4,6,5,6,3+(j+i)%3,2,i===4?0:1]);
+        const order=[0,1,2].map(j=>i>5?
+          [6,6,6,6,6,6,6,6,6,6,6,6,6]:
+          [6,6,5,4,6,3,4,6,5,6,3+(j+i)%3,2,i===4?0:1]);
         paintedLancets(f,u,4.6,.145,m,h,order);
         identify(batch,'interior.choir');
       }
@@ -691,10 +703,13 @@ function southGallery(batch){
       for(const [A,B] of [[a,b],[b,c],[c,e],[e,a]])d.quad(tread,grey,A,B,below(B),below(A));
     }
     for(const s of [-1,1])for(const t of [-1,1]){
-      const a=[x,y+.006,z+t*.23],b=seam(s,t,y+.006);
-      d.quad('metal',lip,a,b,[b[0],b[1],b[2]+t*.039],[x,a[1],a[2]+t*.039]);
+      const a=[x,y+.006,z+t*.267],b=seam(s,0,y+.006);
+      d.quad('metal',lip,a,b,[b[0],b[1],b[2]+t*.037],[x,a[1],a[2]+t*.037]);
     }
   }
+  // The straight bronze strip crosses the centre of each shared tread
+  // between the two posts. Keep both flights accessible on either side.
+  for(let i=0;i<=4;i++)d.box('metal',lip,x,1.92*i+.074,z,.715,.008,.039);
   // The rear return appears behind the common landing in KE-WM-11314964.
   {
     const rail=face(batch,x,z+1.073,pi);
@@ -703,16 +718,16 @@ function southGallery(batch){
       for(const h of [y+.065,y+1.84])rail.box(stone,ash,0,h,0,3.98,.173,.21);
       for(let k=-2;k<=2;k++){
         const u=k*.782;
-        rail.box(tread,chalk,u+.391,y+.912,0,.133,1.74,.193);
+        rail.box(tread,ash,u+.391,y+.912,0,.133,1.74,.193);
         for(const s of [-1,1]){
-          rail.strip(tread,chalk,[u+.38*s,y+1.36],[u,y+1.69],.087,.147);
+          rail.strip(tread,ash,[u+.38*s,y+1.36],[u,y+1.69],.087,.147);
           rail.strip(tread,ash,[u+.38*s,y+.407],[u,y+.17],.079,.123);
           rail.quad(tread,ash,[u+.38*s,y+1.36,-.113],[u,y+1.69,-.113],
             [u,y+1.69,.113],[u+.38*s,y+1.36,.113]);
         }
       }
     }
-    rail.box(tread,chalk,-1.955,3.92,0,.133,7.67,.193);
+    rail.box(tread,ash,-1.955,3.92,0,.133,7.67,.193);
   }
   for(const side of [-1,1]){
     const u=x+side*.99;
@@ -777,7 +792,7 @@ function benches(batch){
 export function interior(batch,southWall){
   const d=elevation(batch);
   identify(batch,'interior.nave.pavement');
-  d.box('diagonalFlags',0xffffff,39,.02,axis,45,.07,30.98);
+  d.box('diagonalFlags',0xba9a76,39,.02,axis,45,.07,30.98);
   d.box('diagonalFlags',0xffffff,38.6,.02,3.8,10.68,.07,5.16);
   identify(batch,'interior.nave.arcades');
   arcades(batch,southWall);
@@ -794,7 +809,9 @@ export function interior(batch,southWall){
   identify(batch,'interior.choir.presbytery');
   // A small platform and reading desk stand forward of the retable.
   d.box(stone,ash,57.6,.158,axis,3.7,.24,8.73);
-  d.box('skim',0x763a33,57.6,.287,axis,3.6,.019,8.41);
+  d.box('skim',0x70312d,57.6,.287,axis,3.6,.019,8.41);
+  d.box('skim',0x752d2a,63.28,.359,axis,8.246,.016,8.791);
+  for(const s of [-1,1])d.box('skim',0x965d48,63.28,.372,axis+s*4.23,8.224,.017,.067);
   for(const s of [-1,1]){
     const f=face(batch,57.6,axis,pi/2);
     for(let j=0;j<12;j++){

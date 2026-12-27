@@ -1,7 +1,7 @@
 // St Michael, south of the cathedral. MP-180 way 25720528. Distances
 // along and across the nave from the middle of the west porch, in metres.
 import {elevation,wall,hip} from './stonework.js';
-import {moulding} from './gothic.js';
+import {moulding,ogee} from './gothic.js';
 
 export const michaelId='landmark.sk.kosice.ke-michael';
 export const chapelFrame=wall(50.12,34.28,-.206);
@@ -95,7 +95,17 @@ function west(batch){
     g.ring(ashlar,grey,.614*Math.cos(a),10.35+.614*Math.sin(a),.208,.237,.057);
   }
   for(const [r,w] of [[1.013,.165],[1.185,.11]])g.ring(ashlar,stone,0,10.35,.251,r,w,32);
-  g.arch('glass',iron,0,15.451,1.457,1.399,3.473,1.12,.209,stone);
+  // The two glazed shoulders run down to the gable cornice.
+  for(const s of [-1,1]){
+    const a=[s*1.617,15.312,1.437],b=[s*3.631,15.312,1.437],c=[s*1.617,18.64,1.437];
+    g.quad('glass',0x343c43,a,b,c,c);
+    g.strip(ashlar,edge,b,c,1.493,.142);
+    for(let k=0;k<4;k++){
+      const x=s*(1.79+k*.457),h=2.94-k*.771;
+      g.box(ashlar,stone,x,15.31+.5*h,1.495,.096,h,.124);
+    }
+  }
+  g.arch('glass',iron,0,15.194,1.457,1.627,4.339,1.34,.209,stone);
   g.box(ashlar,stone,0,16.767,1.525,.168,2.595,.16);
 }
 
@@ -109,7 +119,12 @@ function turret(batch,f){
       Math.sin(a)*x+Math.cos(a)*(d+r)));
     g.arch('glass',iron,0,21.096,.05,1.444,4.258,1.28,.218,grey);
     g.box(ashlar,stone,0,22.617,.177,.145,3.114,.17);
-    for(let j=0;j<10;j++)g.box('joinery',0x473c33,0,21.193+j*.298,.128,1.408,.113,.088);
+    for(const t of [-1,1]){
+      g.arch('glass',0x283340,t*.326,21.173,.127,.619,3.116,.764,.082,edge);
+      ogee(g,ashlar,edge,t*.326,23.461,.251,.626,.723,.054);
+      for(let j=1;j<=4;j++)g.box('metal',iron,t*.335,21.153+j*.537,.211,.548,.026,.035);
+    }
+    g.ring(ashlar,edge,0,24.628,.159,.287,.094,18);
     for(const s of [-1,1]){
       const x=1.575*s;
       g.box(ashlar,stone,x,23.396,.086,.293,5.372,.233);

@@ -179,6 +179,9 @@ test('the surveyed chapel has a separate identity, transverse turret and paired 
   assert(belfry.y>29&&belfry.y<30);
   for(const [i,hit] of roof.entries()){
     assert.equal(hit.id,michaelId+'.exterior.roof.nave');
-    assert(Math.abs(hit.y-(23.35-1.8*Math.abs(samples[i+1][1])))<.005);
+    const v=samples[i+1][1];
+    // The vertical ray at the centre hits the 120 mm metal ridge capping.
+    const height=v===0?23.41:23.35-1.8*Math.abs(v);
+    assert(Math.abs(hit.y-height)<.005);
   }
 });

@@ -27,7 +27,7 @@ function mesh(d,pt,n,m){
 function birds(d,fan){
   for(const side of [-1,1]){
     const point=(x,y)=>{
-      const p=fan(.5+side*(.245+x*.565),.26+y*.145);
+      const p=fan(.5+side*(.245+x*.565),.359+y*.136);
       return [p[0],p[1]-.026,p[2]];
     };
     const strip=(path,r)=>{

@@ -86,7 +86,7 @@ function canopy(batch,g){
       for(const s of [-1,1])g.quad(stone,s===1?chalk:cream,edge(p,s),edge(p,0),edge(q,0),edge(q,s));
     }
   }
-  g.box('skim',cream,0,11.53,-3.41,4.6,7.69,.14);
+  g.box('skim',cream,0,11.53,-3.17,4.6,7.69,.14);
   paintedLancets(g,0,8.22,-2.922,1.59,4.981,[[6,3,2],[6,5,2]]);
 }
 

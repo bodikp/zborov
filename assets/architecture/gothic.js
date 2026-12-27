@@ -112,7 +112,7 @@ export function paintedLancets(f,x,y,z,w,h,order){
     const u=x+(i-(order.length-1)/2)*pitch;
     for(const [j,index] of fields.entries()){
       paintedPanel(f,index,u,y+j*course,z,pitch,course);
-      for(const t of [0,.5])f.box('metal',0x302722,u,y+(j+t)*course,z+.016,pitch,t?.017:.031,.027);
+      for(const t of [0,.5])f.box('metal',0x302722,u,y+(j+t)*course,z+.016,pitch,t?.011:.022,.027);
     }
     if(i){
       const middle=u-pitch/2;
