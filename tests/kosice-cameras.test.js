@@ -196,6 +196,12 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
     ]);
     sightlines('FM-335234',640,[[595,386,'aisle.north']]);
     sightlines('WM-41185465',240,[[22,282,'gallery.south.entrance'],[19,41,'transept.south']]);
+    // The upper stair opening once exposed dressed exterior stone
+    // through the wall. Also guard the figure and grille on the return.
+    sightlines('WM-41185465',347,[
+      [232,88,'gallery.south.canopy'],[239,72,'gallery.south.canopy'],
+      [292,224,'gallery.south.west-return.statue'],[303,319,'gallery.south.west-return.screen']
+    ]);
     sightlines('DSA-09',316,[
       [11,265,'nave.arcades'],[253,228,'nave.arcades'],[225,313,'crossing.south-shrine.retable']
     ]);

@@ -64,6 +64,8 @@ function canopy(batch,g){
   g.box('skim',cream,3.23,19.616,-.119,10.178,8.225,.236);
   // Turn behind the upper winders. The opening is narrower than the arm.
   g.box('skim',cream,3.291,15.554,-1.601,2.641,.14,3.115);
+  g.box('skim',cream,4.652,15.57,-1.624,.169,.191,3.184);
+  g.box('skim',cream,4.621,11.654,-1.614,.166,7.768,3.18);
   for(const s of [-1,1]){
     g.box(stone,chalk,3.286+s*1.205,15.769,-.037,.132,.609,.173);
     moulding(g,stone,chalk,t=>[3.286+s*1.205*Math.cos(t*pi/2),16.073+1.439*Math.sin(t*pi/2)],.026,.095,14);
@@ -151,6 +153,78 @@ function calvary(batch,g,figure){
     [11.512,.136,ivory,brass],[11.631,.128,wood,brass],[11.678,.015,wood,brass]],11);
 }
 
+// Pale robed figure beneath a hanging canopy on the western respond.
+// The narrow crop in KE-WM-41185465 shows a staff and a dark pierced
+// fitting beneath the bracket. The identity and the rear are unresolved.
+function westStatue(batch){
+  id(batch,'west-return.statue');
+  const x=36.829,z=2.046,f=face(batch,x,z),y=6.502,h=2.322;
+  const body=(profile,m=stone,n=13)=>turn(batch,x,z,profile.map(([v,r,c])=>[y+v*h,r*h,c,m]),n);
+  body([[-.154,.031],[-.119,.083,ash],[-.085,.114,cream],[-.061,.126,ash],
+    [-.039,.105,cream],[-.032,.139,chalk],[0,.142,cream]],stone,8);
+  body([[0,.084],[.136,.113,cream],[.454,.061,cream],[.618,.096,chalk],
+    [.738,.083,cream],[.829,.043,cream],[.853,.037,ash],[.874,.065,cream],
+    [.928,.071,chalk],[.977,.061,cream],[1,.021,chalk],[1.004,0,cream]]);
+  for(let i=0;i<17;i++){
+    const a=i*2*pi/17,c=Math.cos(a),s=Math.sin(a);
+    const [u,,v]=f.point(.139*c,0,.139*s-.019);
+    turn(batch,u,v,[[y+1.977,.022],[y+2.093,.055,ash,stone],[y+2.208,.052,cream,stone],
+      [y+2.262,.02,chalk,stone]],6);
+  }
+  // One shoulder wraps over the folded arm. Vary the height and sweep
+  // of each ridge in the mantle around the free leg.
+  const pleat=(j,t)=>{
+    const a=j*pi/12+.732*t+.113*Math.sin(t*6+j*pi/4);
+    const r=.287-.131*t+.047*Math.cos(t*2*pi)+(j%2?.051:-.023);
+    return [r*Math.cos(a)-.068*(1-t),y+.107+.142*Math.sin(j*pi/6)*(1-t)+1.654*t,
+      r*Math.sin(a)+.061*t];
+  };
+  for(let j=0;j<24;j++)for(let k=0;k<8;k++){
+    const p=(a,b)=>pleat(j+a,(k+b)/8);
+    f.quad(stone,j%5?cream:chalk,p(0,0),p(1,0),p(1,1),p(0,1));
+  }
+  for(const s of [-1,1]){
+    const a=[s*.183,8.188],b=[s*.317,7.759],c=s>0?[.014,7.813]:[-.455,7.44];
+    const mix=(a,b)=>q=>[a[0]+q*(b[0]-a[0]),a[1]+q*(b[1]-a[1])];
+    moulding(f,stone,cream,mix(a,b),.131,.127,5,8);
+    moulding(f,stone,chalk,mix(b,c),.19,.102,5,8);
+    f.ring(stone,cream,...c,.256,.054,.081,10);
+  }
+  f.strip('metal',0x937533,[-.242,7.191],[-.672,7.803],.235,.041);
+  f.ring('metal',gold,-.666,7.799,.239,.046,.032,12);
+  for(let i=0;i<8;i++){
+    const a=i*pi/4,g=face(batch,x-.275*Math.sin(a),z+.275*Math.cos(a),a);
+    g.box(stone,cream,0,9.464,.002,.24,.445,.087);
+    g.arch(stone,ash,0,9.296,.061,.126,.341,.136,.027,cream);
+    for(const t of [-1,1]){
+      moulding(g,stone,chalk,q=>[t*.114*q,9.397-.255*q*q],.072,.032,5);
+      g.box(stone,cream,t*.109,9.288,.047,.041,.437,.096);
+    }
+    g.box(stone,ash,0,9.708,0,.27,.061,.186);
+    g.box(stone,cream,0,9.762,.002,.293,.058,.239);
+    g.ring(stone,cream,.111,9.058,.095,.042,.047,8);
+  }
+  id(batch,'west-return.screen');
+  const iron=0x292120;
+  for(let i=-2;i<=2;i++){
+    const u=i*.144;
+    f.box('metal',iron,u,2.291,.021,.041,4.523,.061);
+    for(const t of [-1,1])moulding(f,'metal',iron,
+      q=>[u*(1-q)+t*.087*Math.sin(q*pi),4.549+1.59*q],.034,.021,12);
+    for(let j=0;j<6;j++){
+      const v=1.028+j*.571;
+      f.ring('metal',iron,u,v,.051,.084,.023,9);
+      f.ring('metal',gold,u,v+.115,.059,.024,.017,8);
+    }
+  }
+  for(const height of [.591,3.631,4.489,4.703,5.388]){
+    const w=height<4.7?.811:height<5?.662:.398;
+    f.box('metal',iron,0,height,.041,w,.079,.182);
+    for(let j=-3;j<=3;j++)
+      f.ring('metal',gold,w*j*.133,height+.054,.135,.019,.022,8);
+  }
+}
+
 export function oratory(batch,figure){
   const d=elevation(batch),g=face(batch,41.93,2.32);
   d.box(stone,cream,41.969,7.48,3.91,3.731,.46,3.111);
@@ -159,19 +233,30 @@ export function oratory(batch,figure){
   back.box('skim',0xb5a184,0,7.936,0,6.802,15.826,.259);
   const right=face(batch,35.071,2.881);
   id(batch,'west-return');
-  right.box('skim',cream,0,11.646,0,4.426,23.147,.403);
-  right.arch('skim',0x847b73,0,.087,.215,2.746,10.341,2.218,.186,chalk);
-  right.arch('skim',0x50443c,0,.087,.25,2.217,9.923,2.313,.149,cream);
+  // Turn the lining behind the narrow stair. The view past the top
+  // step used to see the outer wall at z = 5.78 through a gap here.
+  right.box('skim',cream,0,7.77,.339,4.482,15.519,.423);
+  right.box(stone,ash,0,15.458,.567,4.492,.097,.227);
+  right.box(stone,chalk,0,15.541,.574,4.49,.085,.251);
+  right.box(stone,cream,-2.154,11.77,.579,.168,7.298,.159);
+  right.arch('skim',0x847b73,0,.087,.556,2.746,10.341,2.218,.186,chalk);
+  right.arch('skim',0x50443c,0,.087,.611,2.217,9.923,2.313,.149,cream);
   for(const sign of [-1,1]){
-    for(const [r,z] of [[1.695,.276],[1.852,.234],[1.992,.192]]){
+    for(const [r,z] of [[1.695,.629],[1.852,.589],[1.992,.553]]){
       const x=sign*r;
       right.box(stone,chalk,x,4.14,z,.128,8.21,.211);
       moulding(right,stone,chalk,t=>[x*(2*Math.cos(t*pi/3)-1),8.211+r*1.53*Math.sin(t*pi/3)],z,.081,20);
     }
-    const [x,,z]=right.point(sign*2.103,0,.274);
+    const [x,,z]=right.point(sign*2.103,0,.623);
     turn(batch,x,z,[[0,.228],[.673,.293,ash],[.806,.217,chalk],[11.461,.215,cream],
       [11.651,.242,chalk],[20.757,.21,cream]]);
   }
+  // The wall shaft beside the stair supports the octagonal brackets.
+  for(const lo of [6.177,9.272]){
+    const hi=lo<8?6.493:9.76;
+    right.box(stone,ash,-1.757,(lo+hi)/2,.666,.466,hi-lo,.541);
+  }
+  westStatue(batch);
   entrance(batch,g);
   canopy(batch,g);
   parapet(batch,g);
@@ -218,8 +303,15 @@ export function stairFront(batch){
       const red=0x832d1c;
       f.box('skim',red,0,1.454,.135,.049,.623,.026);
       f.box('skim',red,0,1.527,.135,.496,.049,.026);
-      for(const [x,y] of [[0,1.757],[0,1.211],[-.228,1.527],[.228,1.527],[0,1.527]])
-        f.ring('skim',red,x,y,.152,.041,.044,9);
+      for(const [x,y] of [[0,1.757],[0,1.211],[-.228,1.527],[.228,1.527],[0,1.527]]){
+        for(let j=0;j<4;j++){
+          const a=j*pi/2;
+          f.ring('skim',red,x+.03*Math.cos(a),y+.03*Math.sin(a),.152,.023,.024,9);
+        }
+        f.ring('skim',gold,x,y,.159,.021,.016,9);
+      }
+      f.box('metal',dark,0,.913,.162,.034,.551,.056);
+      f.ring('metal',ash,0,1.129,.18,.052,.024,9);
     }
     // Small pinnacles end each gable. No rail crosses the open heads.
     const [x,,z]=f.point(0,0,.141),h=10.282-offset;
