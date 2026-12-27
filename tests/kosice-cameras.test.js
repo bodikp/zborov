@@ -963,3 +963,29 @@ test('independent nave and gallery inspections cover every view in both renderer
   }
   assert.equal(scored,108);
 });
+
+test('south approach reproduces the round 70 discrepancy without touching the current fits',async()=>{
+  const {checkApproach}=await import('../places/sk/localities/kosice/south-approach.mjs');
+  // Freeze these historical rays only. Further fits may correct the discrepancy.
+  const old={
+    'KE-WM-25282218':[30.76492,1.69217,54.95846,7.09714,11.60913,42.71741,.18417,.45737],
+    'KE-WM-73485574':[34.72079,1.51884,39.07883,5.82072,7.08618,56.88528,.29283,-2.01573]
+  };
+  const records=views.filter(v=>old[v.id]).map(v=>({...v,pose:old[v.id]}));
+  const originals=structuredClone(records);
+  const rows=checkApproach(records);
+  assert.equal(rows.length,6);
+  for(const {id,column,seen,rows:predicted,offset} of rows){
+    const {points,checks,height}=views.find(v=>v.id===id);
+    assert(seen.every(y=>y>=0&&y<height));
+    assert([...points,...checks].every(p=>p[3]!==column||!seen.includes(p[4])));
+    assert(predicted.every((y,i)=>Number.isFinite(y)&&(!i||y>predicted[i-1])));
+    if(id==='KE-WM-73485574')assert(offset<0&&offset>-7);
+    else{
+      assert.equal(id,'KE-WM-25282218');
+      assert.equal(seen.length,5);
+      assert(predicted[0]>height&&offset>90&&offset<100);
+    }
+  }
+  assert.deepEqual(records,originals);
+});

@@ -65,7 +65,24 @@ Compare the two mapped edges along the straight run. Take centres from 1 to 3 m 
 
 [Way 918269128](https://www.openstreetmap.org/way/918269128) crosses at x ≈ 45 and records five steps up, with no handrail. A 0.93 m rise divided equally would give 186 mm per riser at that crossing. A 1 m grid cannot resolve individual treads. Check the count at the central axis and around the bend independently. Nearby [way 49501243](https://www.openstreetmap.org/way/49501243) records six steps down with a handrail entering the garden from the west. Keep these two flights distinct.
 
-The [camera register](landmarks/ke-elisabeth/2026/registration.md) puts KE-WM-11119443 at x = 38.64, z = 17.13. Interpolation places the upper edge at z ≈ 17.00. KE-WM-73485574 at (34.72, 39.08) falls close to the western garden flight. Both stations are estimates. Check the projected step edges against the original photographs before changing either eye height. The model at 28a3740 uses a flat square with no level change between the two terraces. The steps immediately under the south gate belong to the porch itself.
+The [camera register](landmarks/ke-elisabeth/2026/registration.md) puts KE-WM-11119443 at x = 38.64, z = 17.13. Interpolation places the upper edge at z ≈ 17.00. KE-WM-73485574 at (34.72, 39.08) falls close to the western garden flight. Both stations are estimates. The following comparison keeps both stations fixed. The model at 28a3740 uses a flat square with no level change between the two terraces. The steps immediately under the south gate belong to the porch itself.
+
+### Stair edges in the photographs
+
+Use `node places/sk/localities/kosice/south-approach.mjs` with the round 70 [register](landmarks/ke-elisabeth/2026/registration.md). The [projection script](south-approach.mjs) takes the first two nearly straight segments of both mapped edges, the five steps from MP-180 and a nominal 0.90 m drop. It places the first nosing on the upper edge at y = 0 and the fifth at y = −0.72 m on the lower edge, with four equal goings between them. The implied lower landing lies one riser below the fifth. A landing width or a different number of steps elsewhere would change this interpretation.
+
+I read successive bright edges from the top down in the two uncropped images. These are additional observations at the existing stations, outside the camera controls. Compare vertical rows at the stated image columns. Positive offsets mean that the projection is lower in the image. The last column compares mean spacing between the visible edges. Some bright strips are several pixels thick. Accuracy to individual pixels is uncertain.
+
+| Photograph | Column | Observed rows | Projected rows | First offset, px | Observed / projected spacing, px |
+| --- | ---: | --- | --- | ---: | ---: |
+| KE-WM-73485574 | 160 | 986, 994 | 980.0, 989.4 | -6.0 | 8.0 / 9.4 |
+| KE-WM-73485574 | 316 | 979, 987, 996 | 973.0, 982.1, 991.6 | -6.0 | 8.5 / 9.3 |
+| KE-WM-73485574 | 422 | 973, 981, 990, 998 | 968.2, 977.2, 986.5, 996.2 | -4.8 | 8.3 / 9.3 |
+| KE-WM-25282218 | 1980 | 2226, 2238, 2250, 2261, 2273 | 2319.2, 2335.2, 2351.6, 2368.3, 2385.5 | 93.2 | 11.8 / 16.6 |
+| KE-WM-25282218 | 2100 | 2224, 2236, 2248, 2259, 2271 | 2319.2, 2335.1, 2351.4, 2368.1, 2385.1 | 95.2 | 11.8 / 16.5 |
+| KE-WM-25282218 | 2200 | 2222, 2234, 2246, 2257, 2269 | 2319.3, 2335.1, 2351.3, 2367.8, 2384.7 | 97.3 | 11.8 / 16.4 |
+
+In [KE-WM-73485574](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-73485574) the upper edge projects 5–6 pixels high. The lower part of the flight runs out of frame. In [KE-WM-25282218](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-25282218) five edges are visible between the fence post and foliage. The predicted first row is already below the last row of the 2304 px image. The 93–97 px discrepancy exceeds 2.9% of image width even though both photographs meet the two mean camera thresholds. The second photograph has no fitting or check marks at ground level. Retain the discrepancy. Verify the camera height, field of view, vertical correction and dates of paving changes against features at several depths before moving the stair.
 
 ## From the sections to the model
 
