@@ -10,7 +10,7 @@ Mean Euclidean error uses the displayed original width, including for portrait v
 
 Keep [ten more whole photographs](../../../../../../../../evidence/collections/kosice/cathedral-audit.tsv) away from model and camera fitting. The five per side are marked independent check. Their catalogue previews had been seen. Two files also had metadata read during selection. They are reserved for final comparison, independently of the two earlier checks. This split only applies to the present campaign.
 
-| Photo | Target under sk.kosice.ke-elisabeth | Fit marks | Checks | Fit % | Check % | Both targets |
+| Photo | Target under landmark.sk.kosice.ke-elisabeth | Fit marks | Checks | Fit % | Check % | Both targets |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | [KE-WM-192132](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-192132) | `exterior.transept.south` | 9 | 2 | 2.17 | 2.01 | Open |
 | [KE-WM-11372359](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11372359) | `exterior.transept.south` | 9 | 2 | 1.88 | 1.68 | Open |
@@ -112,3 +112,25 @@ For a discrepancy check, hold the pose and the X,Z coordinates of a feature fixe
 - Southeast end. Three angles suggest 18.4 to 19.3 m at the prominent left-centre opening versus a model glass peak of about 20.9 m. Test the wall directions and corners against independent roof or plan control.
 - The crossing finial projects low across seven views. A direct inversion would imply 52–60 m, in conflict with the 47.4 m maximum in the first-cycle grid. Keep the 48 m model height pending a camera and profile check. The northern tower clocks also project high against several obliques. Verify with a measured elevation.
 - Strong vertical shifts in some views may reflect perspective correction or lateral cropping. The working lens values do not establish a historical station or focal length. Existing geotags do not independently establish the correct wall or facing direction.
+
+## Changes through round five · 4c69f12
+
+The 40 fits still use the same measured pixels. The check marks were excluded from the least squares objectives. In the two rooms their 3D coordinates follow the changed objects. These checks assess a shared reconstruction and cannot serve as independent scale controls. The separate whole photographs remain unused. Both error columns show mean Euclidean distances in percent of full image width.
+
+| Camera | Previous fit / check | Revised fit / check | Revised camera in local metres, degrees and frame fraction |
+| --- | --- | --- | --- |
+| KE-FM-335233 | 0.49 / 0.86 | 0.47 / 1.07 | `39.256 1.738 -9.554 -89.905 -1.132 102.076 0.082 -0.181` |
+| KE-WM-81303443 | 2.49 / 6.31 | 0.65 / 0.87 | `45.071 -3.422 -19.593 94.136 -5.12 48.378 -0.001 -0.469` |
+| KE-WM-11243155 | 2.15 / 3.92 | 0.40 / 1.44 | `43.871 -3.424 -19.58 96.416 0.417 43.858 0.041 -0.612` |
+| KE-WM-57758781 | 2.60 / 2.98 | 1.66 / 2.49 | `19.909 36.183 -19.206 3.788 26.346 54.371 0.008 -0.281` |
+| KE-FM-335215 | 1.62 / 7.08 | 1.07 / 5.66 | `19.076 35.612 -18.732 26.181 15.425 83.607 -0.017 -0.962` |
+| KE-WM-131361300 | 0.78 / 1.11 | 0.96 / 1.65 | `46.498 1.715 -0.382 -6.737 16.954 51.22 0.004 0.859` |
+| KE-DSA-07 | 0.98 / 1.06 | 0.79 / 1.04 | `59.495 1.992 -9.502 -89.561 -3.227 72.451 0.349 0.143` |
+
+The two crypt frames use one arrangement. With fixed central depth and floor datum, a joint robust fit of front edges, gaps, heights, stagger and two poses gave side half widths of about 0.525 m, a 0.75 m centre, 2.255 m spacing and a 0.975 m forward stagger. Rounded heights are 1.21 and 1.765 m. The narrower lens in KE-WM-81303443 now agrees with the 47.92° EXIF estimate. The west wall at x = 42.9 m is a cutoff behind the wider camera. No observed corridor or stair locates it.
+
+For the bells, a joint fit to the two sets of marked lips and fittings with a soft L1 loss suggests radii 0.671 and 0.952 m. The centres lie either side of x = 20 m by 1.005 m, offset in depth by 0.236 m. Rounded profiles and knots determine the coordinates for both frames before the individual refits. The oblique view still disagrees at the far frame foot and its fitted field exceeds the 77.32° nominal estimate. Keep the resulting layout provisional. The near lens constrained the depth of the deck and window surrounds.
+
+For KE-WM-131361300 the lowest numerical residual hid the pulpit behind a foreground pier. A second station near the outer aisle with the same fit pixels clears the pier at a small cost in error. The inferred pier depth needs a plan. The WM and FM close views constrain the basket and separate canopy. They leave most of the stair return unseen.
+
+The west gallery marks lie close to one plane. In KE-DSA-07 the baseline station was west of the suspended oval, yet the photograph shows the entire oval. In KE-FM-335233 the lamp intruded across a clear vault. Test a view from the sanctuary steps for the former and the crossing for the latter. Refit the same organ controls with these stronger position priors. Neither station is surveyed. The foreground fittings gave qualitative placement information, separate from the measured gallery points. A wider lens and a different step could explain the same framing. KE-FM-335227 still leaves the chandelier off centre in the upward view and the pitch at its bound.

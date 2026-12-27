@@ -1,5 +1,5 @@
 ---
-id: sk.kosice.ke-elisabeth
+id: landmark.sk.kosice.ke-elisabeth
 version: 2026
 era: "2026"
 scope: sk.kosice.ke-elisabeth
@@ -59,6 +59,8 @@ The selection records each use and its limits. Only the listed comparison camera
 | Crypt, bells and stair | KE-WM-81303443 KE-WM-11243155 KE-WM-57758781 KE-FM-335215 KE-WM-41185465 | Keep each pair in one room, with independent lenses. | Relative structures visible. Doorway levels and access remain unknown. | Check shield clearance, bell support and the oratory screen. |
 | Upper vault and loft | KE-FM-335227 KE-DSA-34 KE-WM-11119311 KE-WM-41185472 KE-WM-43674207 | Register the vault and organ from opposing and steep views. | Rib intersections are partly ambiguous. | Two limiting angles require an independent station or a wider lens model. |
 | Approach and apse | KE-WM-3915086 KE-WM-80649081 KE-WM-139698967 KE-WM-10959273 | Keep the measured roof levels while testing projections. | Strong roof evidence, weak ground corners. | Revisit blind bays and the raised terrace from the north and east. |
+| Crypt and bells | KE-WM-81303443 KE-WM-11243155 KE-WM-57758781 KE-FM-335215 | Stagger the tomb ends and divide the bells by profile, relief band and suspension. | Pairs constrain the arrangement better than the room scale. | Test the fourth chest, west arch, ropes and frame foot against independent sections. |
+| Nave sightlines | KE-DSA-07 KE-DSA-09 KE-FM-335227 KE-FM-335231 KE-FM-335233 KE-WM-43674207 KE-WM-131361300 KE-FM-335234 | Join the ridges along four valleys. Place the chandelier near the crossing, the oval farther east and short pews beside the pulpit. | The order repeats across photographs. Depth and seating are provisional. | Check the low rail, the plate behind the stair, upper case and lamps from both directions. |
 
 ## Review
 

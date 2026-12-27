@@ -1,16 +1,17 @@
 {
-  "id": "sk.kosice.ke-elisabeth",
+  "id": "landmark.sk.kosice.ke-elisabeth",
+  "aliases": [
+    "sk.kosice.ke-elisabeth",
+    "sk.kosice.ke-elisabeth@2026",
+    "ke-elisabeth"
+  ],
   "version": "2026",
   "kind": "landmark",
   "entry": {
     "path": "../../../../../../../../assets/architecture/ke-elisabeth.js",
     "export": "buildElisabeth"
   },
-  "parameters": {
-    "batch": {
-      "type": "construction batch"
-    }
-  },
+  "parameters": {},
   "dependencies": [
     {
       "id": "civic-finishes",

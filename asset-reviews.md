@@ -107,7 +107,7 @@ The [tree catalogue](assets/vegetation/trees/README.md) lists **108 presets** ac
 
 | Location | Asset | Era | Photos | Accuracy | A target | Realism | R target | Coverage | C target |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Košice | [St Elisabeth](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/review.md) | [2026](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/brief.md) | [85 · 40 · 40](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | 🟠 2 | 3 | 🔴 1 | 3 | 🟠 2 | 3 |
+| sk.kosice.ke-elisabeth | [St Elisabeth](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/review.md) | [2026](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/brief.md) | [85 · 40 · 40](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | 🟠 2 | 3 | 🔴 1 | 3 | 🟠 2 | 3 |
 | Zborov | [Kamenec footbridge](places/sk/localities/zborov/landmarks/footbridge/versions/1955/review.md) | [1955](places/sk/localities/zborov/landmarks/footbridge/versions/1955/brief.md) | [0 · 0 · 0](places/sk/localities/zborov/landmarks/footbridge/versions/1955/evidence.json) | 🟢 1 | 1 | 🟠 1 | 2 | 🟢 2 | 1 |
 | Zborov | [Kamenec footbridge](places/sk/localities/zborov/landmarks/footbridge/versions/2026/review.md) | [2026](places/sk/localities/zborov/landmarks/footbridge/versions/2026/brief.md) | [0 · 0 · 0](places/sk/localities/zborov/landmarks/footbridge/versions/2026/evidence.json) | 🟢 2 | 2 | 🟠 1 | 2 | 🟢 2 | 1 |
 | Zborov | [Makovica](places/sk/localities/zborov/landmarks/makovica/versions/1680/review.md) | [1680](places/sk/localities/zborov/landmarks/makovica/versions/1680/brief.md) | [0 · 0 · 0](places/sk/localities/zborov/landmarks/makovica/versions/1680/evidence.json) | 🟢 2 | 2 | 🟠 1 | 2 | 🟢 2 | 2 |
@@ -131,7 +131,7 @@ The [tree catalogue](assets/vegetation/trees/README.md) lists **108 presets** ac
 | Location | Asset | Era | Photos | Accuracy | A target | Realism | R target | Coverage | C target |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Bardejov district | [Residential finishes](assets/materials/residential/versions/base/review.md) | [shared](assets/materials/residential/versions/base/brief.md) | [8 · 0 · 0](assets/materials/residential/versions/base/evidence.json) | 🟢 2 | 2 | 🟢 2 | 2 | 🟢 2 | 1 |
-| Slovakia | [Civic finishes](assets/materials/civic-finishes/versions/base/review.md) | [shared](assets/materials/civic-finishes/versions/base/brief.md) | [3 · 0 · 0](assets/materials/civic-finishes/versions/base/evidence.json) | 🟠 1 | 2 | 🟠 1 | 2 | 🟢 2 | 1 |
+| Slovakia | [Civic finishes](assets/materials/civic-finishes/versions/base/review.md) | [shared](assets/materials/civic-finishes/versions/base/brief.md) | [5 · 0 · 0](assets/materials/civic-finishes/versions/base/evidence.json) | 🟠 1 | 2 | 🟠 1 | 2 | 🟢 2 | 1 |
 | Slovakia | [Household surfaces](assets/materials/household-surfaces/versions/base/review.md) | [shared](assets/materials/household-surfaces/versions/base/brief.md) | [0 · 0 · 0](assets/materials/household-surfaces/versions/base/evidence.json) | 🟠 1 | 2 | 🟢 2 | 2 | 🟢 1 | 1 |
 | Slovakia | [Surface tiles](assets/materials/surface-tiles/versions/base/review.md) | [shared](assets/materials/surface-tiles/versions/base/brief.md) | [62 · 0 · 0](assets/materials/surface-tiles/versions/base/evidence.json) | 🟠 1 | 2 | 🟠 1 | 2 | 🟢 2 | 1 |
 | Zborov | [Architectural finishes](assets/materials/architectural-finishes/versions/base/review.md) | [base](assets/materials/architectural-finishes/versions/base/brief.md) | [5 · 0 · 0](assets/materials/architectural-finishes/versions/base/evidence.json) | 🟠 1 | 2 | 🟠 1 | 2 | 🟢 1 | 1 |
@@ -175,7 +175,7 @@ The [tree catalogue](assets/vegetation/trees/README.md) lists **108 presets** ac
 
 Open a camera in the Lab or follow the source ID to its evidence selection. Each pair shows **accuracy · realism**. A dash indicates no score. Estimated views and fits for other historical states are outside the comparisons. The whole-asset decision is independent of these scores.
 
-### St Elisabeth · Košice · 2026
+### St Elisabeth · sk.kosice.ke-elisabeth · 2026
 
 | Camera | Source | WebGL A · R | Cycles A · R |
 | --- | --- | --- | --- |

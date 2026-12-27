@@ -89,7 +89,7 @@ comparisons:
 
 # St Elisabeth Cathedral · Dóm svätej Alžbety · 2026
 
-**Hold for reconstruction.** [Expanded baseline](reviews/baseline-40.md) · [Measurements](registration.md) · [Decisions](brief.md). The 2026 selection includes 85 distinct assigned photographic IDs and 40 fitted cameras. Each renderer has 40 inspected comparisons, 27 partial resemblances and 13 failures. All 80 matched outputs fail photographic realism. Eight free views and four estimates remain supplementary.
+**Hold for reconstruction.** [Reconstruction rounds](reviews/extended-rounds.md) · [Expanded baseline](reviews/baseline-40.md) · [Measurements](registration.md) · [Decisions](brief.md). The 2026 selection includes 85 distinct assigned photographic IDs and 40 fitted cameras. Each renderer has 40 inspected comparisons, 27 partial resemblances and 13 failures. All 80 matched outputs fail photographic realism. Eight free views and four estimates remain supplementary.
 
 Two independent reviewers found evidence for the major volumes, plan, roof profiles, portal grouping, principal axes and organ. These support accuracy 2 despite conflicting east openings, approach geometry and interior sightlines. Synthetic stone, carved figures, glass, joinery and light constrain realism to 1. The review covers representative interiors, exteriors, the lower and upper rooms and surrounding square. Unknown access, incomplete altars, missing movable contents, works and passer-by evidence keep coverage at 2. The whole target is 3 on all three axes. The review is specific to the named build. Later changes require reinspection.
 

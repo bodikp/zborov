@@ -77,6 +77,7 @@ if (revision) {
   const source = 'https://github.com/bodikp/zborov/commit/' + revision;
   await writeFile('dist/revision.json', JSON.stringify({ revision, source }, null, 2) + '\n');
 }
+await copy('packages/catalogue/registry.js','packages/catalogue/registry.js');
 await copy('packages/world/life.js','packages/world/life.js');
 await (await import('./life-textures.mjs')).packLife();
 for(const file of ['loaders/GLTFLoader.js','utils/BufferGeometryUtils.js','utils/SkeletonUtils.js'])

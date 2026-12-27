@@ -1,5 +1,6 @@
 // Additional metric finishes for urban and ecclesiastical architecture.
 // Keep asset-specific pigment in the geometry, except for the glazed mosaic.
+import {createRegistry} from '../../packages/catalogue/registry.js';
 import {makeTile} from './tile.js';
 import {span} from './catalog.js';
 import {surfaceMaps} from './mesh.js';
@@ -7,20 +8,29 @@ import {finishLibrary} from './architecture.js';
 
 export const civicFinishes={
   // Larger fields break short repeats. Sizes and uses in scenes/locations/kosice/cathedral-square/2026/README.md.
-  dressedCourse:{id:'civic-finishes.masonry.sandstone.dressed',en:'Mixed dressed stone',sk:'Zmiešané kvádre',base:'sandstone',repeat:4.8,rough:.95,bump:.78,size:512},
-  diamondSlate:{id:'civic-finishes.roof.slate.diamond',en:'Diamond tile lattice',sk:'Kosoštvorcová mriežka',base:'beaver',repeat:4.8,rough:.67,bump:.8,size:512},
-  diagonalFlags:{id:'civic-finishes.paving.stone.diagonal',en:'Polished diagonal paving',sk:'Leštená diagonálna dlažba',base:'smooth',repeat:2.4,rough:.69,bump:.24,size:512},
-  limestoneFlags:{id:'civic-finishes.paving.limestone.honed',en:'Honed limestone squares',sk:'Brúsená vápencová dlažba',base:'smooth',repeat:3.6,rough:.85,bump:.19,size:512},
-  leadedLight:{id:'civic-finishes.glass.leaded.coloured',en:'Leaded coloured glass',sk:'Farebná vitráž',base:'enamel',repeat:2.4,rough:.44,bump:.42,size:512,glow:.84},
-  glazedScale:{id:'civic-finishes.roof.tile.glazed-scale',en:'Glazed scale tiles',sk:'Glazovaná bobrovka',base:'beaver',repeat:4.8,rough:.59,bump:.85,size:512},
-  bandStone:{id:'civic-finishes.masonry.limestone.coursed',en:'Coursed pale limestone',sk:'Riadkové vápencové murivo',base:'sandstone',repeat:1.2,rough:1,bump:.64},
-  castBronze:{id:'civic-finishes.metal.bronze.cast',en:'Cast bronze',sk:'Liaty bronz',base:'smooth',repeat:1.2,rough:.81,bump:.47,metal:.53},
-  patinatedSheet:{id:'civic-finishes.metal.sheet.patinated',en:'Oxidised sheet metal',sk:'Patinovaný plech',base:'seam',repeat:1.2,rough:.75,bump:.48},
-  graniteSetts:{id:'civic-finishes.paving.granite.setts',en:'Granite street setts',sk:'Žulová dlažba',base:'setts',repeat:1.2,rough:.94,bump:.8}
+  dressedCourse:{id:'material.masonry.sandstone.dressed',en:'Mixed dressed stone',sk:'Zmiešané kvádre',base:'sandstone',repeat:4.8,rough:.95,bump:.78,size:512},
+  diamondSlate:{id:'material.roof.slate.diamond',en:'Diamond tile lattice',sk:'Kosoštvorcová mriežka',base:'beaver',repeat:4.8,rough:.67,bump:.8,size:512},
+  diagonalFlags:{id:'material.paving.stone.diagonal',en:'Polished diagonal paving',sk:'Leštená diagonálna dlažba',base:'smooth',repeat:2.4,rough:.69,bump:.24,size:512},
+  limestoneFlags:{id:'material.paving.limestone.honed',en:'Honed limestone squares',sk:'Brúsená vápencová dlažba',base:'smooth',repeat:3.6,rough:.85,bump:.19,size:512},
+  leadedLight:{id:'material.glass.leaded.coloured',en:'Leaded coloured glass',sk:'Farebná vitráž',base:'enamel',repeat:2.4,rough:.44,bump:.42,size:512,glow:.84},
+  glazedScale:{id:'material.roof.tile.glazed-scale',en:'Glazed scale tiles',sk:'Glazovaná bobrovka',base:'beaver',repeat:4.8,rough:.59,bump:.85,size:512},
+  bandStone:{id:'material.masonry.limestone.coursed',en:'Coursed pale limestone',sk:'Riadkové vápencové murivo',base:'sandstone',repeat:1.2,rough:1,bump:.64},
+  castBronze:{id:'material.metal.bronze.cast',en:'Cast bronze',sk:'Liaty bronz',base:'smooth',repeat:1.2,rough:.81,bump:.47,metal:.53},
+  patinatedSheet:{id:'material.metal.sheet.patinated',en:'Oxidised sheet metal',sk:'Patinovaný plech',base:'seam',repeat:1.2,rough:.75,bump:.48},
+  graniteSetts:{id:'material.paving.granite.setts',en:'Granite street setts',sk:'Žulová dlažba',base:'setts',repeat:1.2,rough:.94,bump:.8}
 };
+// A material can be selected by its shared name. Older exports and the
+// short batch keys resolve to the same recipe, maps and repeat length.
+export const civicModels=Object.entries(civicFinishes).map(([key,{id}])=>({
+  id,kind:'materials',aliases:[key,id.replace(/^material\./,'civic-finishes.')],
+  entry:{path:'assets/materials/civic.js',export:'civicTile',key},parameters:{}
+}));
+const recipes=createRegistry(civicModels);
+
 const fract=x=>x-Math.floor(x);
 const rand=(i,j)=>fract(Math.sin(17.11*i+85.31*j)*13037.7);
 export function civicTile(key,n=256){
+  key=recipes.get(key).entry.key;
   const def=civicFinishes[key];
   const tile=makeTile(def.base,{n,wear:.21,seed:317});
   const {rgb,ormh,normal}=tile;

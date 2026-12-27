@@ -5,7 +5,8 @@ import {Box3,Vector3,Raycaster} from 'three';
 import {compose,shots,square} from '../assets/scenes/kosice.js';
 import {elisabeth} from '../assets/architecture/ke-elisabeth.js';
 import {resolveFront,types} from '../assets/architecture/townhouse.js';
-import {civicTile,civicFinishes} from '../assets/materials/civic.js';
+import {createRegistry} from '../packages/catalogue/registry.js';
+import {civicTile,civicFinishes,civicModels} from '../assets/materials/civic.js';
 import {frontageView} from '../apps/asset-lab/square-camera.js';
 import {houses} from '../places/sk/localities/kosice/fronts.js';
 import {lines,trees} from '../places/sk/localities/kosice/plan.js';
@@ -50,13 +51,29 @@ test('the town supplies street lines and overrides without changing the reusable
   assert.throws(()=>resolveFront({...spec,line:[[1,1],[1,1]]}));
 });
 
+test('the composed square resolves public keys, canonical IDs and previous exports',()=>{
+  const cathedral=JSON.parse(readFileSync('places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/asset.json'));
+  const registry=createRegistry([cathedral,...civicModels]);
+  const scene=JSON.parse(readFileSync('scenes/locations/kosice/cathedral-square/2026/scene.json'));
+  assert.equal(registry.get('ke-elisabeth').id,elisabeth.assetId);
+  assert.equal(registry.get('sk.kosice.ke-elisabeth@2026').id,elisabeth.assetId);
+  assert.equal(registry.get('sk.kosice.ke-elisabeth').id,elisabeth.assetId);
+  assert(scene.instances.some(i=>i.asset===elisabeth.assetId&&i.version===cathedral.version));
+  assert.equal(registry.list('material.paving').length,3);
+  for(const [key,finish] of Object.entries(civicFinishes)){
+    assert.equal(registry.get(key).id,finish.id);
+    const legacy=finish.id.replace('material.','civic-finishes.');
+    assert.equal(registry.get(legacy).entry.key,key);
+  }
+});
+
 test('civic recipes produce repeatable base, normal and packed maps',()=>{
   const ids=Object.values(civicFinishes).map(f=>f.id);
   assert.equal(new Set(ids).size,ids.length);
-  assert(ids.every(id=>/^civic-finishes\.[a-z]+\.[a-z]+\.[a-z-]+$/.test(id)));
+  assert(ids.every(id=>/^material\.[a-z]+\.[a-z]+\.[a-z-]+$/.test(id)));
   for(const [id,{repeat}] of Object.entries(civicFinishes)){
     assert(repeat>0);
-    const a=civicTile(id,256),b=civicTile(id,256);
+    const a=civicTile(id,256),b=civicTile(civicFinishes[id].id,256);
     for(const channel of ['rgb','normal','ormh']){
       assert.equal(a[channel].length,256*256*4);
       assert.deepEqual(a[channel],b[channel]);

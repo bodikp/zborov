@@ -193,7 +193,7 @@
     },
     {
       "id": "cathedral",
-      "asset": "sk.kosice.ke-elisabeth",
+      "asset": "landmark.sk.kosice.ke-elisabeth",
       "version": "2026",
       "transform": "identity"
     },

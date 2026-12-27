@@ -75,7 +75,7 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
         const next=runs[i+1]?.first??g.index.count/3;
         assert(next>run.first&&Number.isInteger(next));
         assert.equal(partAt({object,faceIndex:next-1}),run.id);
-        assert.match(run.id,/^sk\.kosice\.ke-elisabeth\.(interior|exterior)(\.[a-z][a-z-]*)+$/);
+        assert.match(run.id,/^landmark\.sk\.kosice\.ke-elisabeth\.(interior|exterior)(\.[a-z][a-z-]*)+$/);
         paths.add(run.id);
       }
     }

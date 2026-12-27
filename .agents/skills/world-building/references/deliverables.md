@@ -26,9 +26,9 @@ Use one stable, hierarchical ID per independently selected and reviewed model. T
 
 ### Semantic part IDs
 
-Give new IDs a semantic hierarchy. Start a local landmark with its country, locality and enduring identity, such as `sk.kosice.ke-elisabeth`. Extend it from space to assembly to detail, such as `sk.kosice.ke-elisabeth.interior.gallery.west.organ`. Keep an integral part under the same asset review. Record the subject a camera tests separately from the part its centre ray hits. Both are useful when a pier blocks a pulpit.
+Give new IDs a semantic hierarchy. Use the registered asset as the root. For example, `landmark.sk.kosice.ke-elisabeth` names one model within the geographic scope `sk.kosice.ke-elisabeth`. Extend it from space to assembly to detail, such as `landmark.sk.kosice.ke-elisabeth.interior.gallery.west.organ`. Keep an integral part under the same asset review. Record the subject a camera tests separately from the part its centre ray hits. Both are useful when a pier blocks a pulpit.
 
-Keep shared recipes outside town paths. For example `civic-finishes.glass.leaded.coloured` belongs to the shared finish library across towns. Preserve public model keys, source IDs, camera links and existing catalogue IDs. Keep physical versions, coordinates, translations, material slots and mesh order out of the hierarchy. Check the generated geometry and exports when changing a path. See the [cathedral example](../../../../places/sk/localities/kosice/landmarks/ke-elisabeth/README.md).
+Keep shared recipes outside town paths. For example `material.glass.leaded.coloured` belongs to the shared finish library across towns. Preserve public model keys, source IDs, camera links and existing catalogue IDs. Keep coordinates, translations, material slots and mesh order out of part paths. Check the generated geometry and exports when changing a path. See the [cathedral example](../../../../places/sk/localities/kosice/landmarks/ke-elisabeth/README.md).
 
 See the [asset schema](../../../../tools/asset.schema.json) and run `npm run check:assets` for IDs, dependencies, building catalogue coverage and scene and world links. The checks cannot decide which creative choices deserve their own identities.
 
