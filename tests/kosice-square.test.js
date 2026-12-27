@@ -342,6 +342,14 @@ test('carved cheeks turn in above their plinths and leave the nave aisle clear',
         assert.equal(end.object.material.userData.finishId,timber);
         assert(end.distance>1.2&&end.distance<1.25);
       }
+      // Bypass the stepped trim on the aisle side. Directly below
+      // the inner edge, the foot must bed into the decking.
+      const up=new Raycaster(new Vector3(-.06,0,1.302*sign),new Vector3(0,1,0));
+      const contacts=up.intersectObject(group);
+      const board=contacts.findLast(hit=>partAt(hit)==='pews');
+      const foot=contacts.find(hit=>partAt(hit)===bank+'.cheeks');
+      assert(board&&foot&&board.distance>=foot.distance);
+      assert(board.distance-foot.distance<.012);
       assert.equal(first(.1,1,sign),undefined);
       assert.equal(first(.39,.42,sign),undefined);
       assert.equal(partAt(first(-.295,1.12,sign)),bank+'.backs');

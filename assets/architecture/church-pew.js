@@ -22,8 +22,8 @@ function leaf(d,points){
     const dx=q[0]-p[0],dy=q[1]-p[1],r=w*.5/Math.hypot(dx,dy);
     const row=[[x-dy*r,y+dx*r,.028],[x,y,.034+.26*w],[x+dy*r,y-dx*r,.028]];
     if(prev){
-      d.quad(finish,0x53392c,prev[0],prev[1],row[1],row[0],.96);
-      d.quad(finish,0x694836,prev[1],prev[2],row[2],row[1],.94);
+      d.quad(finish,0x674633,prev[0],prev[1],row[1],row[0],.96);
+      d.quad(finish,0x81583c,prev[1],prev[2],row[2],row[1],.94);
     }
     prev=row;
   }
@@ -52,6 +52,10 @@ function cheek(d,tint){
     [-.108,.698,.059],[-.049,.664,.052],[-.036,.628,.039],[-.085,.598,.014]]);
   leaf(d,[[.155,.49,.01],[.195,.565,.065],[.189,.65,.049],[.15,.697,.06],[.094,.693,.01]]);
   leaf(d,[[-.22,.605,.011],[-.22,.74,.046],[-.189,.84,.052],[-.173,.933,.055],[-.213,1.027,.015]]);
+  leaf(d,[[-.132,.435,.016],[-.184,.486,.049],[-.199,.542,.045],[-.148,.564,.011]]);
+  leaf(d,[[-.09,.762,.012],[-.065,.798,.042],[-.102,.841,.052],[-.144,.834,.014]]);
+  leaf(d,[[.019,.48,.015],[.088,.473,.04],[.153,.496,.047],[.158,.535,.014]]);
+  leaf(d,[[-.08,.54,.01],[-.107,.582,.058],[-.067,.639,.045],[-.027,.658,.016]]);
   leaf(d,[[-.082,.212,.014],[.01,.269,.047],[.114,.29,.059],[.139,.341,.012]]);
 }
 
@@ -60,11 +64,63 @@ function cheek(d,tint){
 export function pewPlatform(batch,left,right,z,side,depth){
   const d=elevation(batch),x=(left+right)/2,w=right-left;
   d.box(finish,dark,x,.096,z+side*depth/2,w,.082,depth);
-  for(let i=0;i<4;i++)d.box(finish,i===2?0x664431:0x473126,x,.138+i*.002,
-    z+side*depth*(i+.5)/4,w-.036,.013,depth/4-.003);
+  for(let i=0;i<4;i++){
+    const a=z+side*depth*i/4,b=a+side*(depth/4-.003),y=.138+i*.002;
+    const face=y+.0065;
+    const outline=[[left+.018,a],[right-.018,a],[right-.018,b],[left+.018,b]];
+    for(let j=0;j<4;j++){
+      const [u,v]=outline[j],[s,t]=outline[(j+1)%4];
+      d.quad(finish,dark,[u,.13,v],[s,.13,t],[s,face,t],[u,face,v]);
+    }
+    // Boards remain dark below the seats. Exposed strips between rows
+    // take most foot traffic and lose part of the stain.
+    const steps=Math.round(w/1.1)*6;
+    for(let j=0;j<steps;j++){
+      const u=left+.018+(w-.036)*j/steps,v=u+(w-.036)/steps;
+      const scuff=t=>.58+.22*Math.cos(2*Math.PI*(t-left)/1.1)+.13*Math.sin(7*t+i);
+      d.quad(finish,i===0?0x956747:0x664431,[u,face,a],[v,face,a],[v,face,b],[u,face,b],
+        [scuff(u),scuff(v),scuff(v),scuff(u)]);
+    }
+  }
   for(const [height,h,width,colour] of [[.077,.041,.094,dark],[.105,.015,.105,edge],
     [.124,.025,.09,0x423027],[.143,.013,.08,edge],[.159,.019,.064,dark]])
     d.box(finish,colour,x,height,z+side*.026,w+.012,h,width);
+}
+
+// The eased edge of the rail changes from a matte flat to a polished
+// extremity. Run grain along its length and concentrate handling at ends.
+function capping(d,x,z,r,tint){
+  const section=[[-.074,1.092],[-.082,1.101],[-.081,1.114],[-.076,1.124],
+    [-.065,1.129],[-.052,1.131],[.055,1.131],[.068,1.129],[.076,1.124],
+    [.081,1.113],[.081,1.105],[.075,1.097],[.067,1.092]];
+  const point=(i,t)=>[x-.296+section[i][0],section[i][1],z+t];
+  let length=0;
+  const half=r+.039,count=Math.ceil(half*8);
+  for(let i=0;i<section.length-1;i++){
+    const j=i+1;
+    const face=Math.hypot(section[i][0]-section[j][0],section[i][1]-section[j][1]);
+    const wear=t=>{
+      const contact=Math.max(0,1-(half-Math.abs(t))/.51);
+      return .79+.37*contact+.11*Math.sin(15*t+4*x)+.063*Math.sin(7*x+22*t);
+    };
+    const worn=i===3||i===8||i===9;
+    for(let k=0;k<count;k++){
+      const a=half*(2*k/count-1),b=half*(2*(k+1)/count-1);
+      const u=z+a,v=z+b;
+      d.quad(finish,worn?rubbed:i===5?tint:edge,
+        point(i,a),point(i,b),point(j,b),point(j,a),
+        worn?[wear(a),wear(b),wear(b),wear(a)]:1,
+        [[u,x+length],[v,x+length],[v,x+length+face],[u,x+length+face]]);
+    }
+    length+=face;
+  }
+  const last=section.length-1;
+  for(const end of [-half,half]){
+    for(let i=0;i<last/2;i++){
+      const corner=point(last-i,end),b=last-i-1===i+1?corner:point(last-i-1,end);
+      d.quad(finish,tint,point(i,end),point(i+1,end),b,corner);
+    }
+  }
 }
 
 export function pewRow(batch,x,z,r,part,tint){
@@ -100,14 +156,12 @@ export function pewRow(batch,x,z,r,part,tint){
     }
   }
   d.box(finish,tint,x-.286,1.067,z,.124,.067,2*r+.038);
-  d.box(finish,edge,x-.296,1.102,z,.157,.029,2*r+.057);
-  d.box(finish,rubbed,x-.296,1.119,z,.145,.009,2*r+.045);
-  d.box(finish,tint,x-.296,1.127,z,.122,.008,2*r+.032);
+  capping(d,x,z,r,tint);
   part('cheeks');
   for(const s of [-1,1]){
     const c=elevation(batch,(u,y,v)=>[x+u,y,z+s*(r+v)]);
     cheek(c,tint);
-    c.box(finish,dark,-.013,.184,0,.597,.072,.076);
+    c.box(finish,dark,-.013,.179,0,.597,.086,.076);
     c.box(finish,edge,-.012,.224,0,.588,.018,.088);
   }
 }
