@@ -25,9 +25,9 @@ For an offline book or archive record the institution, collection, shelf mark, p
 
 For derivative use check the author, required credit, modifications, share-alike terms, depicted works and venue restrictions at the publisher. Preserve conflicts and state what could resolve them. Two products from one survey flight share a dependency.
 
-## Selection for a version
+## Selection for an asset or world
 
-Assign sources in the asset version’s or world’s `evidence.json`. Include relevant photos, prose, maps, measurements and footage. For an asset select evidence of its physical state, appearance or behaviour. For a world select evidence of the dated layout, activity and relationships between placements. Refer to inherited landmark matches by asset, version and camera ID. A Lab scene can display these sources without its own selection.
+Assign sources in the asset’s or world’s `evidence.json`. Include relevant photos, prose, maps, measurements and footage. For an asset select evidence of its physical state, appearance or behaviour. For a world select evidence of the dated layout, activity and relationships between placements. Refer to inherited landmark matches by asset, placement and camera ID. A Lab scene can display these sources without its own selection.
 
 Use `sources` rows with `id`, `use`, and optional `camera`, `locator`, `limits` and `notes`. Document missing angles or why the task has no applicable imagery. An example selection for the [parish brief](../world-building/assets/brief.md) follows.
 
@@ -51,7 +51,7 @@ Keep three facts distinct when reporting photos.
 
 | Term | What establishes it |
 | --- | --- |
-| Assigned | The version or world selects the source for a stated use. It can remain unplaced. |
+| Assigned | The asset or world selects the source for a stated use. It can remain unplaced. |
 | Camera-matched | A fitted camera resolves for that subject and state. Label estimates separately. |
 | Compared | A reviewer inspected the source and actual output together and recorded the result and limits for that use. An intended `compare` row or inherited fit alone cannot establish this. |
 

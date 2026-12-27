@@ -11,7 +11,8 @@ import {residuals} from '../apps/asset-lab/landmark-camera.js';
 test('legacy village presets keep their IDs, order and numeric aliases',()=>{
   assert.deepEqual(landmarks.slice(0,6).map(r=>r.id),
     ['village','square','bridge','castle','castle-1680','village-1955']);
-  assert.equal(landmarks.length,13);
+  assert.equal(lookup('castle-1955'),13);
+  assert.equal(landmarks[lookup('castle-1955')].year,1955);
   landmarks.forEach(({id},i)=>{
     assert.equal(lookup(id),i);
     assert.equal(lookup(String(i)),i);

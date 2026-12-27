@@ -7,7 +7,7 @@ description: Use for people, animals, clothing, rigs, gestures, animations, task
 
 [World building](../world-building/SKILL.md) · [Shared work and releases](../world-building/SKILL.md#resume-or-share-work)
 
-Deliver [asset versions](../world-building/references/deliverables.md) for reusable people, animals or activities. Separate role, body or species, clothes or coat, rig, action and props from dated local placement. A fictional 1950 farmer supplies no evidence about an identified resident in 1955. Preserve source rights and attribution for licensed production inputs. See the [pilot briefs and findings](../../../assets/activities/reviews/pilots.md).
+Deliver [assets](../world-building/references/deliverables.md) for reusable people, animals or activities. Separate role, body or species, clothes or coat, rig, action and props from dated local placement. A fictional 1950 farmer supplies no evidence about an identified resident in 1955. Preserve source rights and attribution for licensed production inputs. See the [pilot briefs and findings](../../../assets/activities/reviews/pilots.md).
 
 ## What the asset must express
 

@@ -7,9 +7,9 @@
   "entry": {
     "path": "../../../../../../../packages/world/heritage.js",
     "export": "landmarks",
-    "key": "sophia"
+    "key": "sophia",
+    "year": 1955
   },
   "parameters": {},
-  "state": "1955",
-  "lab": "production.html#river-walk-1955"
+  "lab": "production.html#sophia-1955"
 }

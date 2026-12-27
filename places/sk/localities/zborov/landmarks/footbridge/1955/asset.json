@@ -7,7 +7,8 @@
   "entry": {
     "path": "../../../../../../../packages/world/valley.js",
     "export": "settlement",
-    "key": "old-0"
+    "key": "old-0",
+    "year": 1955
   },
   "parameters": {},
   "frame": {
@@ -27,6 +28,5 @@
       48
     ]
   ],
-  "state": "1955",
-  "lab": "production.html#river-walk-1955"
+  "lab": "production.html#footbridge-1955"
 }

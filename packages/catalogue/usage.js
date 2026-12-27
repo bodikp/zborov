@@ -2,9 +2,9 @@
 // separate from the defaults and selections that create dependency edges.
 import {createRegistry} from './registry.js';
 
-export function catalogue({models,contexts,uses,parts},regional={}) {
+export function catalogue({models,contexts,uses,parts={}},regional={}) {
   const rows=Object.entries(regional.placements??{}).flatMap(([year,plots])=>
-    plots.map(p=>({...p,parent:'world:sk.zborov@'+year,year})));
+    plots.map(p=>({...p,parent:'world:'+regional.place+'@'+year,year})));
   const selections=[];
   for(const {asset,parent,id,parameters} of rows)if(asset){
     selections.push({parent,asset,id,parameters,role:'footprint'},
@@ -13,8 +13,11 @@ export function catalogue({models,contexts,uses,parts},regional={}) {
   const api=createRegistry(models,[...uses,...selections]);
   const contextsById=new Map(contexts.map(c=>[c.id,c]));
   const occurrences=new Map();
-  for(const entry of uses){
-    if(!contextsById.has(entry.parent))continue;
+  for(const entry of [...uses,...selections]){
+    if(!contextsById.has(entry.parent)){
+      api.get(entry.parent);
+      continue;
+    }
     if(!occurrences.has(entry.parent))occurrences.set(entry.parent,[]);
     occurrences.get(entry.parent).push(entry);
   }

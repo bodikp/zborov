@@ -6,7 +6,8 @@
   "kind": "landmark",
   "entry": {
     "path": "../../../../../../../packages/world/ruin.js",
-    "export": "makeCastle"
+    "export": "makeCastle",
+    "year": 1955
   },
   "parameters": "castle",
   "frame": {
@@ -17,6 +18,5 @@
     "transform": "packages/world/atlas.js#grid"
   },
   "assembly": "packages/world/render.js",
-  "state": "1955",
-  "lab": "production.html#river-walk-1955"
+  "lab": "world/?asset#castle-1955"
 }

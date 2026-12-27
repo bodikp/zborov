@@ -17,25 +17,25 @@ Choose the relevant outcome. Each row can stand on its own. See [exact files and
 | --- | --- | --- |
 | Local knowledge | Indexed place note and links to source IDs. New collections have `sources.json` and `README.md`. | Another researcher can find the observation, date it, see its limits and identify the next decision. |
 | Browsable evidence | Optional [Lab listing](../compose-scene/references/towns.md#adding-a-town-to-the-lab) with selected public links. | Places and Photos open the intended records. Only supported actions appear. |
-| Asset × version | `asset.json`, editable implementation and parameters. Includes materials, templates, life and landmarks. | Review the whole version against its assigned evidence. Test a second use before claiming transfer. |
+| Asset | `asset.json`, editable implementation and parameters. Includes materials, templates, life and landmarks. | Review the whole asset against its assigned evidence. Test a second use before claiming transfer. |
 | Lab study | `scene.json` and a working [composition](../compose-scene/SKILL.md). | Exercise assets together. A scene has no review or score. |
 | World × era | `world.json` and a working [visit](../assemble-world/SKILL.md) for that place and era. | Compare the assembled visit to historical evidence. Check spatial relationships, coherence and access in the visitor engine. |
 
-Only **asset versions** and **worlds for a place and era** have a [brief](assets/brief.md), [assigned evidence](../research-evidence/SKILL.md#selection-for-a-version) in `evidence.json` and a [review](../review-reconstruction/SKILL.md) in `review.md`. Select useful photos for [camera matching](../calibrate-camera/SKILL.md). A world inherits all compatible landmark matches and can add views of its own. Record which comparisons a reviewer actually made.
+Only **assets** and **worlds for a place and era** have a [brief](assets/brief.md), [assigned evidence](../research-evidence/SKILL.md#selection-for-an-asset-or-world) in `evidence.json` and a [review](../review-reconstruction/SKILL.md) in `review.md`. Select useful photos for [camera matching](../calibrate-camera/SKILL.md). A world inherits all compatible landmark matches and can add views of its own. Record which comparisons a reviewer actually made.
 
 ## Add a town
 
 1. **Establish identity.** Search the [Slovakia index](../../../places/sk/README.md), nearby surveys and aliases. Link `places/sk/localities/<key>/README.md` from the index. Use a stable, unique lowercase key. Record Slovak and English names, district, extent, source of identity, verified municipality code with issuing authority and date when available, and the first question. Date aliases, boundary changes, mergers and address renumbering. Distinguish a town from a district of the same name. [Kobyly](../../../places/sk/localities/kobyly/README.md) is a complete research-only start.
 2. **Establish what can be placed and when.** Cite existing IDs. Index new [photos, maps, LiDAR, text and film](../research-evidence/SKILL.md) once. Identify local periods, changes, contradictions and gaps. A district photograph may support a fence type while the plot remains unknown. For a public collection, [select the records](../compose-scene/references/towns.md#adding-a-town-to-the-lab) deliberately.
-3. **Choose assets for a first study.** Pick an era and a route, block or site. Tie terrain, silhouettes and entrances to a common frame. Select shared materials, templates, vegetation and life where supported. Keep unique buildings at `places/sk/localities/<key>/landmarks/<id>/versions/<state>/`. Give each new version its own brief and evidence.
-4. **Make the block inspectable.** Put its composition in `scenes/locations/<key>/<study>/<state>/scene.json` and connect it to the Lab. Test sightlines, grade and contact. Record findings about a model in that asset version’s review. [Košice](../../../scenes/locations/kosice/cathedral-square/2026/README.md) illustrates a bounded study.
+3. **Choose assets for a first study.** Pick an era and a route, block or site. Tie terrain, silhouettes and entrances to a common frame. Select shared materials, templates, vegetation and life where supported. Keep unique buildings at `places/sk/localities/<key>/landmarks/<id>/<state>/`. Give each independently judged state a canonical asset ID, brief, evidence and review.
+4. **Make the block inspectable.** Put its composition in `scenes/locations/<key>/<study>/<state>/scene.json` and connect it to the Lab. Test sightlines, grade and contact. Record findings about a model in that asset’s review. [Košice](../../../scenes/locations/kosice/cathedral-square/2026/README.md) illustrates a bounded study.
 5. **When a visit is wanted**, create `worlds/sk/<key>/<era>/`. Choose dated placements, terrain, navigation and entry points. A first world could target A2/R2/C1 at street distance from a square to a bridge. Wire the visitor loader, compare selected historical views and walk both ways. Link the visit and limits from [current visits](../../../worlds/README.md). [Zborov](../../../packages/world) shows an existing integration. Visitor publication requires a request.
 
 ## Add an era
 
 Choose a local date or justified interval. Cite what stood, changed, disappeared or remains unknown in the place note. A request for 1950 and evidence from 1955 need an explicit continuity argument. Zborov's dates give no default chronology for another town.
 
-- **One subject.** Keep its ID. Reuse an existing state where continuity is supported. Create a sibling `versions/<state>/` for a changed structure, use or layout. Assign evidence for that state. A modern photo can support a surviving wall while its new roof falls outside comparison. Select only useful views for fitting and reserve independent checks.
+- **One subject.** Keep the site identity. Reuse the same asset ID if the evidence and review apply across eras. When a different structure or layout needs its own judgment, give it a sibling directory and a distinct asset ID, as with the [Makovica states](../../../places/sk/localities/zborov/landmarks/makovica/README.md). A configurable finish or size is a placement parameter. Assign evidence for that state. A modern photo can support a surviving wall while its new roof falls outside comparison. Select only useful views for fitting and reserve independent checks.
 - **One block.** Select the compatible states and dated placements. Recheck terrain, roads, boundaries, activity and sightlines. Keep a documented absence distinct from a missing model. Reuse an unchanged scene where supported.
 - **Another visit.** Give the new era its own world directory, brief, evidence, manifest and review. For example, a 1955 visit may reuse the bridge from a 1910 scene and omit a demolished building. Preserve the earlier route and test both visits, including switching where offered. Record gaps separately.
 
@@ -55,7 +55,7 @@ Keep integral geometry under the registered model ID. Name parts by physical rel
 
 Name every study for its subject, scope and applicable era. A street atlas belongs under Zborov in 2026. A close comparison of Duklianska 26–30 has a narrower extent. A regional house sample belongs under its district. A fictional street has its own design scope even when its references come from a real village. Keep project numbers out of titles, navigation, routes and instructions. Preserve stable source IDs in citations.
 
-Follow the [Lab and main site layout](references/site-layout.md) when exposing work. Keep the Lab workspace in the order **Assets, Scenes, Places, Map, Photos, Benchmarks**. Give a town one listing in Places, a version its subject’s state selector, and a comparison its study bar. On the main site keep the visit central, with place and era in navigation, stops along a route and optional context in the existing panel. Preserve deep links. Add content inside this structure without adding a global tab or a separate site per place.
+Follow the [Lab and main site layout](references/site-layout.md) when exposing work. Keep the Lab workspace in the order **Assets, Scenes, Places, Map, Photos, Benchmarks**. Give a town one listing in Places, a model its subject’s state or preset selector, and a comparison its study bar. On the main site keep the visit central, with place and era in navigation, stops along a route and optional context in the existing panel. Preserve deep links. Add content inside this structure without adding a global tab or a separate site per place.
 
 ## Resume or share work
 
@@ -69,7 +69,7 @@ Record decisions and review with the change, including what was kept, rejected, 
 
 Choose one target on each axis for the declared use. Describe priorities, exceptions and exclusions in prose.
 
-- **Asset × version.** One review and one set of achieved levels cover the whole version, even for a castle. Findings can identify a particular wall, room, camera, action or variant. They inform the single decision.
+- **Asset.** One review and one set of achieved levels cover the whole asset, even for a castle. Findings can identify a particular wall, room, camera, action or variant. They inform the single decision.
 - **World × era.** Review what the assembled world adds. The reviewer can break down findings by street, approach, district or any useful distinction in prose. No predefined review areas are required. Leave overall levels open where the inspection supports only a local conclusion.
 
 | Axis | 1 | 2 | 3 |
@@ -96,6 +96,6 @@ Keep targets fixed during a comparison. [Record achieved levels](../review-recon
 | A Lab composition or a visit on the main site | [Scene](../compose-scene/SKILL.md) or [assemble a visitor world](../assemble-world/SKILL.md) |
 | Shared main, full Lab build, checks and deployment | [Publish](../publish-world/SKILL.md) |
 
-One owner per fact. A source can support several states. A state changes when physical fabric, use or layout changes. Git tracks refinements to our interpretation. A world selects versions appropriate to its place and era. Keep stable IDs, frame, anchors, period overrides and routes across improvements. Test joins wherever assets meet.
+One owner per fact. A source can support several states. A state changes when physical fabric, use or layout changes. Git tracks refinements to our interpretation. A world selects assets appropriate to its place and era. Keep stable IDs, frame, anchors, period overrides and routes across improvements. Test joins wherever assets meet.
 
 Research and internal decisions are in English. Keep Slovak and English names for places and named landmarks, retaining original credits and historical aliases. Write text shown on the site in both languages. Keep private records, restricted data and third-party reference pixels outside Git and releases.

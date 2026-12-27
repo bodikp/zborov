@@ -11,9 +11,9 @@ Deliver [a working composition](../world-building/references/deliverables.md#fil
 
 ## Composition
 
-In `scene.json` select asset IDs and physical versions, placements, sparse overrides, environment and reproducible views. Use one local frame, datum, scale, stable instance IDs and deterministic seeds. Cite the asset, place or world record for a real setup and identify estimated surroundings. Transfer only supported choices between periods. Reference the reusable generator for a recurring feature and the local record for exceptions.
+In `scene.json` select canonical asset IDs, placements, optional presets, sparse parameters, environment and reproducible views. Use one local frame, datum, scale, stable instance IDs and deterministic seeds. Cite the asset, place or world record for a real setup and identify estimated surroundings. Transfer only supported choices between periods. Reference the reusable generator for a recurring feature and the local record for exceptions.
 
-For repeated placements, cite the deterministic recipe, stable placement IDs and each [model and version](../world-building/references/deliverables.md#asset-identity) it selects. Check the declarations against actual output. For individually surveyed geometry cite the address register and declare only the reusable models actually used.
+For repeated placements, cite the deterministic recipe, stable placement IDs and each [model ID](../world-building/references/deliverables.md#asset-identity) it selects. Check the declarations against actual output. For individually surveyed geometry cite the address register and declare only the reusable models actually used.
 
 The scene owns the joins. Use shared stations for walk, curb, drive and gate. Resolve doorstep, threshold, floor, furniture and a hand on a latch against common anchors. Sea, river, bridge and terrain need their own support surfaces. Preserve a useful route with optional planting and actors removed. A new component can improve independently while existing anchors and period overrides remain valid.
 
@@ -25,4 +25,4 @@ The [Lab](../../../apps/asset-lab) owns the inspection UI. Reuse Places, existin
 - Street work should hold through the actual approach and return. Inspect loading, collision, wayfinding, sightlines, entrances and optional interactions at eye level. Use a moving view to spot changes hidden by stills.
 - Close work uses selected [photo alignments](../calibrate-camera/SKILL.md), reciprocal views and unmarked renders. A camera study does not establish walkability.
 
-Fix setup errors here. [Record asset findings](../review-reconstruction/SKILL.md) with the version being tested, citing the scene and view. Verify a historical placement or route in the [assembled world](../assemble-world/SKILL.md) before judging that visit. [Publishing a Lab study](../publish-world/SKILL.md) makes no claim about the visitor build.
+Fix setup errors here. [Record asset findings](../review-reconstruction/SKILL.md) with the asset being tested, citing the scene and view. Verify a historical placement or route in the [assembled world](../assemble-world/SKILL.md) before judging that visit. [Publishing a Lab study](../publish-world/SKILL.md) makes no claim about the visitor build.

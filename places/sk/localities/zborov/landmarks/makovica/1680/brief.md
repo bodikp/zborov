@@ -9,7 +9,7 @@ target:
   coverage: 2
 ---
 
-# Makovica · Makovica · 1680
+# Makovica Castle · Zborovský hrad · 1680
 
 Reconstruct a defensible route through the approach, gates, wards and rooms. Show the existing interpretation of lost roofs and fittings. Preserve the cutaway and bare inspection modes. [Sources and states](../README.md)
 

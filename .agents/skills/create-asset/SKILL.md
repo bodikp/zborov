@@ -7,7 +7,7 @@ description: Use when creating or revising reusable objects, domestic furnishing
 
 [World building](../world-building/SKILL.md) · [Shared work and releases](../world-building/SKILL.md#resume-or-share-work)
 
-Deliver an editable object whose behaviour survives placement in a different scene. Use the [asset files and location](../world-building/references/deliverables.md) for each physical state. Put the controls, units, valid combinations, dependencies and defaults in `asset.json`. Keep the [assigned sources](../research-evidence/SKILL.md) and known limits in the same version. An individual gate or surveyed bridge uses a reusable construction plus a local placement. A unique historic crossing can have its own [landmark](../reconstruct-landmark/SKILL.md) brief.
+Deliver an editable object whose behaviour survives placement in a different scene. Use the [asset files and location](../world-building/references/deliverables.md) for each physical state. Put the controls, units, valid combinations, dependencies and defaults in `asset.json`. Keep the [assigned sources](../research-evidence/SKILL.md) and known limits in the same asset directory. An individual gate or surveyed bridge uses a reusable construction plus a local placement. A unique historic crossing can have its own [landmark](../reconstruct-landmark/SKILL.md) brief.
 
 ## Engineering expectations
 

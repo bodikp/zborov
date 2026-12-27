@@ -63,7 +63,7 @@ async function start(){
   // it if the user returns to the same place and period.
   let orbitKey;
   const currentPose=()=>orbitKey===key()?view?.pose():null;
-  const name=p=>subjects[p.id]?.name || ({'castle-1680':'Castle · 1680','village-1955':'Village · 1955'}[p.id]||p.label);
+  const name=p=>subjects[p.id]?.name || ({'castle-1680':'Castle · 1680','castle-1955':'Castle · 1955','village-1955':'Village · 1955'}[p.id]||p.label);
   const cameraFor=(id,site)=>cameras.find(c=>c.id===id&&c.site===site);
   const address=f=>f.address||f.type+' '+f.id;
 

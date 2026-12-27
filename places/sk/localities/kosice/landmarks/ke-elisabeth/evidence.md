@@ -103,3 +103,20 @@ This selection covers the envelope, approaches, nave, side spaces, furnishings, 
 | [KE-WM-54777435](https://commons.wikimedia.org/wiki/File:D%C3%B3m_sv%C3%A4tej_Al%C5%BEbety_-_panoramio.jpg) | 2011-09-17 | Fitted | Across the southeast return to the transept and crossing. |
 | [KE-WM-80649081](https://commons.wikimedia.org/wiki/File:St_Elisabeth_Cathedral_Kosice.jpeg) | 2019-06-09 | Fitted | Northeast view joining the covered lower bay to the gable, apse and upper clocks. |
 | [KE-WM-139698967](https://commons.wikimedia.org/wiki/File:St._Elisabeth_Cathedral.jpg) | 2018-06-24 | Fitted | Northwest view jointly testing two gables and the projecting low clock. |
+
+## Independent checks for 2026
+
+These photographs stayed outside modelling and camera adjustment through revision 556abd8. The [validation review](2026/reviews/validation.md) records earlier exposure, sightline limits and differences. Any later reconstruction that uses these findings needs fresh independent checks.
+
+| Source | Date | Camera | Observation and limits |
+| --- | --- | --- | --- |
+| [KE-IM-74074](https://imhd.sk/ke/galeria-media/1841/Star%C3%A9-Mesto/74074/D%C3%B3m-sv-Al%C5%BEbety) | 2009-09-19 | — | Alžbetina street and west front. No camera date. Earlier red cap, people, car and open doors cannot determine their 2026 state. |
+| [KE-WM-61979660](https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_Ansicht-2.jpg) | 2017-06-23 | — | West tower foot and narrow stepped access. The main opening and fair stalls may change. |
+| [KE-WM-80657205](https://commons.wikimedia.org/wiki/File:Elisabeth_Cathedral_Kosice_Portal.jpeg) | 2019-06-09 | — | Closed north doors, relief, plaque, stone and straps. Camera records 8 June. Keep both dates. |
+| [KE-WM-34069866](https://commons.wikimedia.org/wiki/File:D%C3%B3m_sv%C3%A4tej_Al%C5%BEbety_-_Ko%C5%A1ice.jpg) | 2014-06-25 | — | Southeast apse, terrace and square. Tree and umbrellas hide some plinths. |
+| [KE-WM-180760611](https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_Hlavn%C3%A1_%28Main_Street%29_-_Hlavn%C3%A9_n%C3%A1mestie_%28Main_Square%29_-_Cathedral_of_Saint_Elisabeth,_seen_from_the_east,_the_west_end_of_Mill_street_%28December_2025%29.jpg) | 2025-12-18 | — | East approach in low sunlight. Use the visible skyline and streetscape. Backlight limits comparison of stone and glass. |
+| [KE-WM-131360532](https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_D%C3%B3m_sv._Al%C5%BEbety_-_kazate%C4%BEnica_-a.jpg) | 2023-04-26 | — | Canopy underside and tiers. The pier hides one side. |
+| [KE-WM-131363182](https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_D%C3%B3m_sv._Al%C5%BEbety_-_Olt%C3%A1r_Troch_kr%C3%A1%C4%BEov_-1.jpg) | 2023-04-26 | — | Three Kings altar, its window and enclosures. Same camera and visit as the canopy, eight minutes later. |
+| [KE-WM-41185466](https://commons.wikimedia.org/wiki/File:Detail_int_8.JPG) | 2015-04-30 | — | EXIF orientation 8. Organ bridge, opening and rail. The visible glazing depends on height. |
+| [KE-WM-4250905](https://commons.wikimedia.org/wiki/File:St._Elisabeth_Cathedral_3.jpg) | 2008-05-19 | — | Open retable, stone tabernacle and iron rail. Digitisation date only. Fixtures and banners may change. |
+| [KE-WM-53025459](https://commons.wikimedia.org/wiki/File:Kosice_26.jpg) | 2016-07-15 | — | Right pier shrine and sightline to the sanctuary. The congregation masks the lower choir. |

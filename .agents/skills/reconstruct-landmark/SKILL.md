@@ -7,7 +7,7 @@ description: Use to research, model or refine a named church, chapel, manor, cas
 
 [World building](../world-building/SKILL.md) · [Shared work and releases](../world-building/SKILL.md#resume-or-share-work)
 
-Deliver one [asset version](../world-building/references/deliverables.md) per supported physical state, with one stable site identity across eras. Consult the [period index](../../../places/sk/landmarks.md), the affected inventory, previous decisions and reviews. Preserve historical findings and distinguish absent, unbuilt, unobserved and disputed. A later rendering technique alone does not create a new physical version.
+Deliver one [asset](../world-building/references/deliverables.md) per supported physical state, with one stable site identity across eras. Consult the [period index](../../../places/sk/landmarks.md), the affected inventory, previous decisions and reviews. Preserve historical findings and distinguish absent, unbuilt, unobserved and disputed. A later rendering technique alone does not create a new physical version.
 
 ## Evidence and scope
 
@@ -15,7 +15,7 @@ Use a short [parity brief](../world-building/assets/brief.md). Specify which bui
 
 Use `2000+` for a modern composite when justified. Preserve exact states where the question requires them, such as [Košice 2026](../../../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/brief.md). Identify repairs and discontinuities even within an era. Keep the capture dates and registered model keys. A composite makes no claim that every detail coexisted in one year.
 
-Assign a bounded [evidence selection](../research-evidence/SKILL.md#selection-for-a-version) to each version. Consider survey plans, obliques, opposing interiors, roof views, video and work in progress. Use limits for scaffolding, obscured features or replaced fabric. Name what would disprove important choices. Reserve independent controls where possible. [Existing period tables](references/existing-records.md) have specific reader requirements.
+Assign a bounded [evidence selection](../research-evidence/SKILL.md#selection-for-an-asset-or-world) to each physical state. Consider survey plans, obliques, opposing interiors, roof views, video and work in progress. Use limits for scaffolding, obscured features or replaced fabric. Name what would disprove important choices. Reserve independent controls where possible. [Existing period tables](references/existing-records.md) have specific reader requirements.
 
 ## Model and materials
 
@@ -29,4 +29,4 @@ Use [calibrated cameras](../calibrate-camera/SKILL.md) for designated photo matc
 
 Give a separate reviewer the brief and [Judge prompt v1](references/judge-v1.md), actual unmarked outputs and full references. Have them assess photographic realism before resemblance to the specified place and era. Record visible evidence per view and renderer including regressions. Include [camera and renderer scores](../review-reconstruction/SKILL.md#asset-review-record) alongside the overall decision. Judge these separately from the photographic verdicts. Keep a previous baseline and the next observation that could settle a dispute. Compare an aerial outline again when the roof changes.
 
-[Record one set of achieved levels](../review-reconstruction/SKILL.md) for the entire landmark version. Even when different reviewers inspect the interior, exterior or castle wards, bring their findings together in one decision. Link shared observations from each affected asset. Claim parity only within independently passed views, eras and outputs. Preserve the [rejected roof trial](../../../places/sk/localities/zborov/landmarks/margaret/2026/reviews/parish-rounds-6-15.md) as an example. [Publish changes](../publish-world/SKILL.md) with affected bakes and comparisons.
+[Record one set of achieved levels](../review-reconstruction/SKILL.md) for the entire landmark asset. Even when different reviewers inspect the interior, exterior or castle wards, bring their findings together in one decision. Link shared observations from each affected asset. Claim parity only within independently passed views, eras and outputs. Preserve the [rejected roof trial](../../../places/sk/localities/zborov/landmarks/margaret/2026/reviews/parish-rounds-6-15.md) as an example. [Publish changes](../publish-world/SKILL.md) with affected bakes and comparisons.

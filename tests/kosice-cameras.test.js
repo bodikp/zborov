@@ -310,6 +310,7 @@ test('all 676 audit decisions map to sources, independent frames stay out of the
   assert.equal(check.size,10);
   for(const {id} of views)assert(!check.has(id),id);
   const assigned=JSON.parse(readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json',import.meta.url)));
+  assert.deepEqual(new Set(assigned.sources.filter(s=>s.use==='independent-check').map(s=>s.id)),check);
   assert.deepEqual(new Set(assigned.sources.filter(s=>s.use==='compare').map(s=>s.camera)),new Set(views.map(v=>v.id)));
 });
 

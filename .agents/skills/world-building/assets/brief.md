@@ -1,6 +1,5 @@
 ---
-id: sk.zborov.margaret
-version: modern
+id: landmark.sk.zborov.margaret.2026
 era: "2000+"
 scope: sk.zborov.margaret
 viewing: close

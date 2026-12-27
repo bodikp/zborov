@@ -16,7 +16,9 @@ function read(path) {
   }
   return text;
 }
-const roles = ['Compare', 'Partial', 'Support', 'Context', 'Exclude', 'Pending'];
+const roles = ['Compare', 'Partial', 'Support', 'Context', 'Exclude', 'Pending', 'Independent-check'];
+// Withheld images can challenge a version. They cannot justify its model
+// decisions or enter the same version's comparisons under another role.
 const positive = new Set(['Compare', 'Partial', 'Support']);
 
 function cells(line, where) {

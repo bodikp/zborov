@@ -54,7 +54,7 @@ function details(cell, a, renderers) {
   const links = el(cell,'div',null,'links');
   el(links,'strong',a.id);
   if (a.lab) {
-    const study = a.lab.startsWith('square.html') || a.lab.startsWith('discovery.html');
+    const study = ['Components','Infrastructure'].includes(a.kind) || a.lab.startsWith('square.html') || a.lab.startsWith('discovery.html');
     link(links,study ? tr('Open study','Otvoriť štúdiu') : tr('Open model','Otvoriť model'),'./'+a.lab);
   }
   if (a.key && a.key!==a.id) el(links,'span',tr('Builder key','Kľúč modelu')+' · '+a.key);

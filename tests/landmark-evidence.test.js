@@ -48,10 +48,12 @@ const check = (study, path = 'sophia/2026/brief.md', data = records) => {
 
 test('skipped sources, conflicting evidence and unjustified decisions fail closed', () => {
   assert.equal(check(text), 1);
+  assert.equal(check(text.replace('Pending','Independent-check')), 1);
+  assert.throws(() => check(text.replace('| LM-176 | Pending','| R36 | Independent-check')), /Conflicting uses/);
   assert.throws(() => check(text.replace(/\| LM-176 .*?\n/, '')), /Unclassified sources LM-176/);
   assert.throws(() => check(text.replace('LM-176', 'A80')), /Missing inventory entry/);
   assert.throws(() => check(text.replace('LM-176', 'R36')), /Conflicting uses/);
-  for (const role of ['Context', 'Exclude', 'Pending']) {
+  for (const role of ['Context', 'Exclude', 'Pending', 'Independent-check']) {
     assert.throws(() => check(text.replace('Partial', role)), /Decision lacks selected evidence/);
   }
   assert.throws(() => check(text.split('## Review')[0]), /Missing review/);

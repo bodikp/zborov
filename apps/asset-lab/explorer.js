@@ -31,8 +31,17 @@ export function explorer(api,assets,{tr,el,link,repo}){
     const a=index.get(id);
     if(a)return tr(a.title,a.sk??a.title);
     const c=ctx.get(id);
-    if(c?.title)return tr(c.title.en,c.title.sk);
-    return id.replace('world:sk.zborov@',tr('Zborov · world · ','Zborov · svet · ')).replace(/^scene:/,'');
+    if(!c)return id;
+    const [scope,era]=id.slice(id.indexOf(':')+1).split('@');
+    const subject=scope.split('.').at(-1);
+    const titles={castle:['Makovica Castle','Zborovský hrad'],parish:['Parish grounds','Farský areál'],
+      village:['Zborov village','Obec Zborov'],belfry:['Timber belfry','Drevená zvonica'],
+      rakoczi:['Rákóczi manor and St Sophia','Rákociho kaštieľ a Kostol sv. Žofie'],
+      nepomuk:['St John of Nepomuk','Sv. Ján Nepomucký'],homestead:['Farmyard','Gazdovský dvor'],
+      'furnished-rooms':['Furnished rooms','Zariadené izby']};
+    const title=id.startsWith('world:')?pretty(subject)+tr(' · world',' · svet'):
+      c.title?tr(c.title.en,c.title.sk):titles[subject]?tr(...titles[subject]):pretty(subject.replaceAll('-',' '));
+    return [title,era==='base'||title.includes(era)?null:era].filter(Boolean).join(' · ');
   };
   function url(id){
     const c=ctx.get(id);

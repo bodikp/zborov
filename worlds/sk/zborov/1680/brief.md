@@ -1,6 +1,5 @@
 ---
 id: sk.zborov
-version: 1680
 era: "1680"
 scope: sk.zborov
 viewing: street

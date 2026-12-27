@@ -29,13 +29,14 @@ const links = [
   ['landmarks','St John of Nepomuk','Sv. Ján Nepomucký · Hlavná','heritage.html#nepomuk','yard','Landmarks','shrine bridge',2026],
   ['landmarks','Photo Lab','Landmark records · Camera editor','landmarks.html','photo','References','cameras editor'],
   ['landmarks','Makovica Castle','Zborovský hrad · ruins','world/?asset#castle','forest','Landmarks','castle 2026',2026],
+  ['landmarks','Makovica Castle · 1955','Zborovský hrad · earlier ruin','world/?asset#castle-1955','forest','Landmarks','castle',1955],
   ['landmarks','Makovica Castle · 1680','Historical reconstruction','world/?asset#castle-1680','forest','Landmarks','castle',1680],
   ...Object.entries(subjects).map(([id,site])=>[
     'landmarks',site.name,'Approximate exterior · Village scene','production.html#'+id+'-1955','yard','Landmarks',id,1955,
   ]),
   ...landmarks.map(({id,label,title,year,kind})=>[
     'scenes', subjects[id]?.name || ({village:'Village overview','village-1955':'Village · 1955',
-      castle:'Castle · 2026','castle-1680':'Castle · 1680'}[id] || label),
+      castle:'Castle · 2026','castle-1955':'Castle · 1955','castle-1680':'Castle · 1680'}[id] || label),
     kind==='demo' ? 'Fictional placement' : title+' · '+year, 'world/?scene#'+id,
     kind==='castle'?'forest':kind==='demo'?'yard':'map', kind==='castle'?'Castle':kind==='demo'?'Integration tests':village,
     [id,'geometry production walk fly',kind==='demo'?'lab yard':''].join(' '),year,subjects[id]?.camera,id,

@@ -23,6 +23,8 @@ For example, **Zborov · 2026** includes the atlas, the full Duklianska street a
 
 Preserve free camera and lens across compatible render modes. A fitted photo temporarily owns the comparison camera. Returning restores the free view. Label unmatched or partial regions and keep an unobstructed comparison available. One current result and its evidence should be easy to find. Link the [review summary](../../../../asset-reviews.md) from the asset library. Show achieved and target levels in separate columns. Keep the source reviews, intermediate attempts, agent prompts, rejected options and work queues with the authoring records. Publish only reviewed, authorized references and purpose-made summaries.
 
+Keep [asset reviews](https://zborov-lab.bodikp.chatgpt.site/reviews.html) compact. One row per reviewed asset, with a descriptive name, scope and era, assigned, matched and scored photo counts, and separate achieved and target columns. Expand the row for a canonical ID, presets, parameters, preview, actual dependencies, placements, review, evidence and camera scores. Keep historical bundles reachable from the appropriate scope. Preserve existing study routes and previous unambiguous links.
+
 ## Main visitor site
 
 Use the [visitor shell](../../../../apps/visitor/ui.html) and [language resources](../../../../apps/visitor/language). The principal view is the visit at the chosen place, era and stop. Keep loading and recovery clear. Preserve existing single-town entry links. When a second town is available, put the place chooser in the existing navigation and allow a direct link to bypass it.
@@ -43,6 +45,6 @@ An era switch should retain a meaningful position and direction when supported. 
 | First photos for a town | [Selected listing](../../compose-scene/references/towns.md#adding-a-town-to-the-lab) under Places and Photos | No visitor entry until there is a working visit |
 | New era or changed landmark | Existing subject or study, scoped state and comparison views | Era choice or stop in a reviewed world |
 | Another street | Extend the local scene and linked map coverage | Extend a connected route, with a return path |
-| Shared improvement | Existing library entry and a second consumer | Only worlds that adopt the reviewed version |
+| Shared improvement | Existing library entry and a second consumer | Only worlds that adopt the reviewed asset |
 
 Check the affected journey in each site at desktop and phone widths, in Slovak and English for new public copy. Can a first-time user tell where and when they are, open the intended item, follow a supported action and return without losing context? Check an old deep link, a new direct link, Back and reload, keyboard focus and touch access. Inspect a sparse case with no photos or no world and a long place name. Report the first failure, tested device and actual scope with the change. Record reconstruction findings with the [asset or world](../../review-reconstruction/SKILL.md). Keep the [public Lab and restricted visitor releases](../../publish-world/SKILL.md) separate.

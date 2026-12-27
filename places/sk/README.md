@@ -2,7 +2,7 @@
 
 [World building](../../.agents/skills/world-building/SKILL.md) · [Add a town](../../.agents/skills/world-building/SKILL.md#add-a-town) · [Add an era](../../.agents/skills/world-building/SKILL.md#add-an-era) · [Current visits](../../worlds/README.md) · [Research](../../research/README.md) · [Lab places](https://zborov-lab.bodikp.chatgpt.site/places.html)
 
-The [place and version layout](../../.agents/skills/world-building/references/deliverables.md) describes the records for new work. The index links each place to its records. Browse the [shared library](../../assets/README.md), [scenes](../../scenes/README.md) and [visitor worlds](../../worlds/README.md).
+The [place and asset layout](../../.agents/skills/world-building/references/deliverables.md) describes the records for new work. The index links each place to its records. Browse the [shared library](../../assets/README.md), [scenes](../../scenes/README.md) and [visitor worlds](../../worlds/README.md).
 
 ## Find a place
 

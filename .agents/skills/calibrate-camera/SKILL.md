@@ -7,11 +7,11 @@ description: Use when locating a photograph, panorama or video frame in a model,
 
 [World building](../world-building/SKILL.md) · [Shared work and releases](../world-building/SKILL.md#resume-or-share-work)
 
-The result is a reproducible view of one physical state and an honest account of its uncertainty. Calibrate the [selected comparisons](../research-evidence/SKILL.md#selection-for-a-version). A detail, another era or a scaffolded elevation can still supply useful supporting evidence. A matching screenshot alone cannot establish a camera.
+The result is a reproducible view of one physical state and an honest account of its uncertainty. Calibrate the [selected comparisons](../research-evidence/SKILL.md#selection-for-an-asset-or-world). A detail, another era or a scaffolded elevation can still supply useful supporting evidence. A matching screenshot alone cannot establish a camera.
 
 ## Camera record
 
-Store `cameras.json` for the version or reference the existing [place register](references/photo-lab.md#maintain-the-register) by stable ID. For a new register key entries by camera ID. Include `source`, `version`, `frame` (named coordinate system and units), `width`, `aspect`, `status`, `pose` and, for a fit, `points` and `checks`. Record original dimensions, crop bounds, mask, shot time, lens corrections, door state and neighbours where relevant. Recheck a new crop even when aspect is unchanged.
+Store `cameras.json` for the asset or reference the existing [place register](references/photo-lab.md#maintain-the-register) by stable ID. For a new register key entries by camera ID. Include `source`, `asset` (canonical ID), `frame` (named coordinate system and units), `width`, `aspect`, `status`, `pose` and, for a fit, `points` and `checks`. Record original dimensions, crop bounds, mask, shot time, lens corrections, door state and neighbours where relevant. Recheck a new crop even when aspect is unchanged.
 
 - `unplaced` has a null pose. `estimated` stores an approximate position and lens without fitted controls. `fitted` has measured correspondences. An empty reserved set means there is no independent point check.
 - With the Zborov convention, `pose` is `[x,height,z,yaw,pitch,verticalFov,shift,roll]` in local metres and degrees, with vertical shift as a fraction of height. Zero yaw looks down negative Z, positive yaw toward positive X, positive pitch up. Define any other frame explicitly. Preserve the original solver’s conventions.
@@ -19,7 +19,7 @@ Store `cameras.json` for the version or reference the existing [place register](
 
 ## Transfer a landmark camera to a world
 
-For every placed landmark, resolve all camera matches for its compatible physical state. Key the view by asset version, placement and camera ID. Preserve the source, date limits, crop, mask, lens, roll, aspect and reserved checks. Keep one canonical fit. Store additional world views such as a street panorama with the world.
+For every placed landmark, resolve all camera matches for its compatible physical state. Key the view by asset, placement and camera ID. Preserve the source, date limits, crop, mask, lens, roll, aspect and reserved checks. Keep one canonical fit. Store additional world views such as a street panorama with the world.
 
 Map the eye, orientation and controls from the registered frame through the actual placement into the visitor frame. Apply a shared survey transform only once. Verify the projection against fixed landmarks. Flag an unsupported state, missing transform or obstructed view explicitly. Keep the original fit intact while diagnosing the discrepancy.
 

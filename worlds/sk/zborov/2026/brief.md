@@ -1,6 +1,5 @@
 ---
 id: sk.zborov
-version: 2026
 era: "2026"
 scope: sk.zborov
 viewing: street

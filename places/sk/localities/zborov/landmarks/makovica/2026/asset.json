@@ -6,7 +6,8 @@
   "kind": "landmark",
   "entry": {
     "path": "../../../../../../../packages/world/ruin.js",
-    "export": "makeCastle"
+    "export": "makeCastle",
+    "year": 2026
   },
   "parameters": "castle",
   "frame": {
@@ -17,6 +18,5 @@
     "transform": "packages/world/atlas.js#grid"
   },
   "assembly": "packages/world/render.js",
-  "state": "2026",
   "lab": "world/?asset#castle"
 }

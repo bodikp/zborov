@@ -7,7 +7,8 @@
   "entry": {
     "path": "../../../../../../../packages/world/valley.js",
     "export": "settlement",
-    "key": "277881848"
+    "key": "277881848",
+    "year": 2026
   },
   "parameters": {},
   "frame": {
@@ -27,6 +28,5 @@
       48.6
     ]
   ],
-  "state": "2026",
-  "lab": "production.html#river-walk-2026"
+  "lab": "production.html#footbridge"
 }

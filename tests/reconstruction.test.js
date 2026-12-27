@@ -20,7 +20,7 @@ test('each visit resolves the correct assets, stops and Lab view for the Kamenec
     assert.deepEqual(walk.views[0].path,line);
     assert.deepEqual(walk.instances.map(i=>i.id),['manor','sophia','footbridge']);
     walk.instances.forEach(({model},i)=>{
-      assert.equal(model.state,String(year));
+      assert.equal(model.entry.year,year);
       const [u,v]=villageOrigins[i][1];
       assert(line.some(p=>p[0]===u&&p[1]===v));
     });
@@ -78,7 +78,7 @@ test('visitor controls and route stations stay in their own place and era',()=>{
   for(const {year} of eras){
     const world=resolveWorld('sk.zborov@'+year);
     const castle=world.scenes.find(s=>s.id==='sk.zborov.castle');
-    assert.equal(castle.instances[0].model.state,String(year));
+    assert.equal(castle.instances[0].model.entry.year,year);
     assert.equal(world.scenes.some(s=>s.id==='sk.zborov.parish'),year!==1680);
     assert.equal(world.scenes.some(s=>s.id==='sk.zborov.duklianska'),year===2026);
     assert(world.scenes.every(s=>s.transform));
