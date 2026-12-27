@@ -275,29 +275,44 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
     }
   }
   const treeData=[[],[],[]]
-  function tree(x,z,h,i){
+  // A baked tree base owns fixed chart slots even if new building clearance
+  // excludes the tree. Newly exposed sites receive dynamic light instead.
+  const baked=currentStreet&&globalThis.assets?.['valley-gi.lut']
+  const receivers=[],extraRoots=[],original=baked&&spatial([...noBuild,...roads])
+  if(original)for(const [id,x,z,w,d,a] of modern.b)original.add({id,x,z,w,d,a})
+  function tree(x,z,h,i,clearance=0){
    if(now&&maps.study&&!maps.study.include(x,z))return
    if(now&&x>447&&x<583&&z> -50&&z<65&&z> -44-(x-510)*.38&&z<51-(x-453)*.26)return
-   if(now&&x>207&&collides({x,z,w:1.74,d:1.74,a:0}))return
+   const span=Math.max(clearance,now&&x>207?1.74:0),root={x,z,w:span,d:span,a:0}
+   const omitted=!!span&&collides(root)
+   if(original){
+     if(!span||!original.hit(root,overlaps))receivers.push([x,z,h,omitted])
+     else if(!omitted)extraRoots.push([x,z,h])
+   }
+   if(omitted)return
    const [u,v]=at(x,z)
    treeData[i%3].push([u,H(u,v)-.31,v,h])
    groves.push([x,z,h])
   }
   if(now){detailStreet(maps,local,fences,tree);tree(43.3,10.2,12.6,1);tree(36.5,9.35,8.41,2);tree(45,15.3,11,0);tree(37.3,13.6,9.2,1);tree(31.6,12.1,7.3,0);tree(34.6,6.74,7.95,2);tree(46.62,-7.2,4.1,0);tree(38.71,-7.72,4.72,0)}
   let fixed=[[-37,137,12],[-32,187,13],[4,195,16],[46,145,12],[57,185,11],[84,36,9],[16,-30,11],[27,-55,9],[112,-320,9],[56,-328,11],[131,-323,9],[26,121,9],[78,107,13],[87,129,8]]
-  for(let [x,z,h]of fixed)if(!collides({x,z,w:2,d:2,a:0}))tree(x,z,h,groves.length)
+  for(let [x,z,h]of fixed)tree(x,z,h,groves.length,2)
   for(let i=0;i<(now?canopy.length:2000);i+=now?3:1){
     let [x,z,h]=now?canopy[i]:[hash(i,41)*936-467,hash(i,443)*1376-608,4.4+hash(291,i)*9]
     if(x>-41&&x<128&&z>-54&&z<220||x>39&&x<119&&z>-380&&z< -310)continue
     if(now&&x>441&&Math.abs(.46*(x-512)+.888*(z+90))<58)continue
     if(now&&x>238&&x<446&&z>-93&&z<120)continue
-    if((!now&&noise(x*.014,z*.014)<.44)||collides({x,z,w:4.45,d:4.45,a:0}))continue
+    if(!now&&noise(x*.014,z*.014)<.44)continue
     if(channel.some(([a,b])=>abs(x-a)<9&&abs(z-b)<9))continue
-    tree(x,z,h,i)
+    tree(x,z,h,i,4.45)
   }
   if(now){
    const bed=painter(maps,local,[],'Plantings')
-   understory(bed,groves,at,H,hash);bed.finish()
+   understory(bed,original?receivers:groves,at,H,hash);bed.finish()
+   if(extraRoots.length){
+     const fresh=painter(maps,group(local),[],'Plantings')
+     understory(fresh,extraRoots,at,H,hash);fresh.finish()
+   }
   }
   for(let [j,trees]of treeData.entries()){
     const mat=new T.MeshLambertMaterial({map:maps['tree'+j]||null,alphaTest:.38,side:T.DoubleSide})

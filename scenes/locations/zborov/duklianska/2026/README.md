@@ -19,6 +19,12 @@ Dom smútku uses the mapped polygon and shared façade components. Its low roof 
 
 The [paths](../../../../../packages/world/streetAccess.js) reach 27 template stair aprons. The short connection behind the gates at No. 28 shares both paving edges. Access to the rear plots at 3 and 33 is unresolved. Existing roadside fences, outbuildings, planted beds and tree positions provide context. Their property boundaries and individual gate alignments still need review. No claim of independent verification is made for these details.
 
+## Two visual checks
+
+Run `node tools/review-duklianska.mjs exports/site-zborov/media/survey exports/roofs.html` with the licensed visitor tiles available locally. The sheet projects the actual roof faces over all 30 registered crops, north up at one scale. Check outline, orientation, extensions, shared walls and placement against the surrounding road. The projected principal roofs at 6 and 23 follow the visible extent closely. No. 26 lacks a side return, No. 4 underfills the back of the roof, and the edges at 27 and 29 remain offset. The hall outline follows the map but the roof is simplified. These observations are qualitative. The compressed tiles cannot replace the full-resolution edge audit.
+
+Use ground-level views for visual plausibility, material scale, contact with terrain and walkability. Without a corresponding dated photograph those views cannot verify the façade.
+
 ## Rendering
 
 The village batches the replacement buildings with the other regional templates and uses their new envelopes for collision. Street panels and foliage retain separate detail controls. The panel counters exclude the regional batches, which use ordinary spatial draws. The old building code supplies archived lighting slots, the frozen comparison studies and the audit reference. The [atlas check](../../../../../packages/world/checks/atlas26.mjs) reproduces the scanned reference and checks the replacement geometry separately. Earlier edge scores and [historical review](../../../../../assets/buildings/residential-plot/history/2026/reviews/history.md#duklianska) describe the prior geometry only.
