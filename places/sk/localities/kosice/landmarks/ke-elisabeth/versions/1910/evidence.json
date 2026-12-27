@@ -86,6 +86,16 @@
     {"id": "KE-WM-11355037", "use": "context", "notes": "Vault, stair, crypt and street comparisons", "limits": "Verify historical evidence separately."},
     {"id": "KE-WM-54777718", "use": "context", "notes": "Vault, stair, crypt and street comparisons", "limits": "Verify historical evidence separately."},
     {"id": "KE-WM-93843435", "use": "context", "notes": "Vault, stair, crypt and street comparisons", "limits": "Verify historical evidence separately."},
-    {"id": "KE-WM-11371973", "use": "context", "notes": "Vault, stair, crypt and street comparisons", "limits": "Verify historical evidence separately."}
+    {"id": "KE-WM-11371973", "use": "context", "notes": "Vault, stair, crypt and street comparisons", "limits": "Verify historical evidence separately."},
+    {"id": "KE-WM-41185472", "use": "context", "notes": "West · organ behind chandelier", "limits": "Later record. No evidence for the appearance of this feature in 1910 without a dated comparison."},
+    {"id": "KE-WM-3915086", "use": "context", "notes": "Southeast · transept and end wall", "limits": "Later record. No evidence for the appearance of this feature in 1910 without a dated comparison."},
+    {"id": "KE-WM-8540696", "use": "context", "notes": "South · chapel in foreground", "limits": "Later record. No evidence for the appearance of this feature in 1910 without a dated comparison."},
+    {"id": "KE-WM-25282218", "use": "context", "notes": "South · full transept and crossing", "limits": "Later record. No evidence for the appearance of this feature in 1910 without a dated comparison."},
+    {"id": "KE-WM-41185511", "use": "context", "notes": "North · oblique portal steps", "limits": "Later record. No evidence for the appearance of this feature in 1910 without a dated comparison."},
+    {"id": "KE-WM-53024365", "use": "context", "notes": "North · portal and tracery", "limits": "Later record. No evidence for the appearance of this feature in 1910 without a dated comparison."},
+    {"id": "KE-WM-53530624", "use": "context", "notes": "Southeast · apse and lower transept", "limits": "Later record. No evidence for the appearance of this feature in 1910 without a dated comparison."},
+    {"id": "KE-WM-54777435", "use": "context", "notes": "Southeast · apse, crossing and transept", "limits": "Later record. No evidence for the appearance of this feature in 1910 without a dated comparison."},
+    {"id": "KE-WM-80649081", "use": "context", "notes": "Northeast · spire, transept and tower", "limits": "Later record. No evidence for the appearance of this feature in 1910 without a dated comparison."},
+    {"id": "KE-WM-139698967", "use": "context", "notes": "Northwest · projecting clock bay", "limits": "Later record. No evidence for the appearance of this feature in 1910 without a dated comparison."}
   ]
 }

@@ -17,7 +17,25 @@ const defaults='Drag the model to aim. Scroll to zoom. Use Points to inspect the
 const storage=kosice?'kosice:view-register:1':'zborov:view-register:1';
 if(kosice){
   document.title='Photo Lab · Košice 2026';
-  $('site').replaceChildren(new Option('St Elisabeth',cathedral));
+  const root=records[0].assetId;
+  const site=$('site');
+  site.setAttribute('aria-label','Cathedral part');
+  site.replaceChildren(new Option('St Elisabeth',cathedral));
+  // Every intermediate path is a useful selection, e.g. both galleries
+  // or just the organ within the west gallery.
+  const prefixes=new Set();
+  for(const {partId} of records){
+    let id=partId;
+    while(id.startsWith(root+'.')){
+      prefixes.add(id);
+      id=id.slice(0,id.lastIndexOf('.'));
+    }
+  }
+  for(const id of [...prefixes].sort()){
+    const path=id.slice(root.length+1).split('.');
+    const label=path.map(k=>k[0].toUpperCase()+k.slice(1).replaceAll('-',' ')).join(' / ');
+    site.add(new Option(label,id));
+  }
   $('town').textContent='Zborov';
   $('town').href=location.pathname;
   if(location.protocol==='file:')$('town').href=location.href.split(/[?#]/)[0];
@@ -69,8 +87,13 @@ function editable(r){
 }
 function list(){
   const site=$('site').value,filter=$('filter').value;
-  const selected=records.filter(r=>(!site||r.site===site)&&
+  const selected=records.filter(r=>(!site||r.site===site||
+    (kosice&&(r.partId===site||r.partId.startsWith(site+'.'))))&&
     (!filter||status(r)===filter||(filter==='Saved'&&saved[r.id])||filter===(r.interior?'Interior':'Exterior')));
+  if(kosice){
+    const keys=new Set(selected.map(v=>v.id));
+    for(const b of $('shortcuts').children)b.hidden=!keys.has(b.dataset.id);
+  }
   $('count').textContent=selected.length+' / '+records.length;
   $('list').replaceChildren(...selected.map(r=>new Option(r.id+' · '+r.title,r.id)));
   if(!selected.length)$('list').add(new Option('No matches',''));
@@ -90,7 +113,7 @@ function openView(id){
   if(!kosice)window.updateStudy?.({page:'landmarks',id:item.site,title:subjects[item.site].name+' · '+id,station:id,
     choose:openView,from,active:'photos'});
   if(![...$('list').options].some(o=>o.value===id)){
-    $('site').value='';$('filter').value='';list();
+    $('site').value=kosice?cathedral:'';$('filter').value='';list();
   }
   $('list').value=id;
   if(!kosice)document.title='Photo Lab · Zborov '+item.reviewEra;
@@ -105,6 +128,8 @@ function openView(id){
   if(!kosice&&(index>=2||previousIndex>=2))$('grounds').checked=index<2||index===2&&!item.interior;
   $('siteName').textContent=subjects[item.site].name+'  /  '+item.id+'  /  '+(item.interior?'Interior':'Exterior');
   if(kosice){
+    $('partId').hidden=false;
+    $('partId').textContent=item.partId;
     const {pose:[x,,z,yaw],interior}=item;
     const approach=interior?(yaw<0?'organ':'nave'):x<0?'west':z>0?'south':'square';
     const base=location.protocol==='file:'?'https://zborov-lab.bodikp.chatgpt.site/':'./';
@@ -409,10 +434,11 @@ $('reference').onpointerdown=e=>{
 };
 $('model').onpointerdown=e=>{
   if(picking){
-    const xyz=render.pick(index,...unit(e,$('model')));
+    const hit=render.pick(index,...unit(e,$('model')));
+    const xyz=kosice?hit?.xyz:hit;
     if(!xyz){message('Choose a point on the building.');return}
     picking=xyz;$('reference').style.pointerEvents='auto';
-    message('Now click the same corner in the photo on the left.');return;
+    message((hit.partId?hit.partId+' · ':'')+'Now click the same corner in the photo on the left.');return;
   }
   $('model').setPointerCapture(e.pointerId);
   drag=[e.clientX,e.clientY,current.pose[3],current.pose[4]];

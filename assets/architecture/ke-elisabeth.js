@@ -1,10 +1,11 @@
 // Košice Old Town frame. See places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/brief.md.
 // First-cycle height grids and roof parts constrain the silhouette. Profiles,
 // openings and the nave section are a provisional photo-based interpretation.
+import {cathedralId,identify} from './ke-elisabeth-parts.js';
 import {interior} from './ke-elisabeth-interior.js';
 import {elevation,turn,wall,hip} from './stonework.js';
 
-export const elisabeth={id:'ke-elisabeth',en:'St Elisabeth Cathedral',sk:'Dóm svätej Alžbety',
+export const elisabeth={id:'ke-elisabeth',assetId:cathedralId,en:'St Elisabeth Cathedral',sk:'Dóm svätej Alžbety',
   year:2026,way:22895889,anchors:{west:[16,0,-9.5],crossing:[38.7,0,-9.5],
     tower:[20,59,-21.8],altar:[64,0,-9.5]},inventory:'places/sk/localities/kosice/landmarks/ke-elisabeth/evidence.md'};
 const stone='dressedCourse',pale=0xd4c8b4,trim=0xe8dec6,base=0x97887a,dark=0x665749,
@@ -385,7 +386,10 @@ function front(batch,f,w,kind){
     westBridges(batch,f);
   }else f.box(stone,pale,0,(h+(south?10:0))/2,-.33,w,h-(south?10:0),.66);
   if(!south)f.box(stone,base,0,.52,.05,w,1.04,.29);
+  const frontId=west?'exterior.west':'exterior.transept.'+kind;
+  identify(batch,frontId+'.portal');
   portal(batch,f,kind);
+  identify(batch,frontId);
   for(const y of [ledge,sill-.17,h-.39,h])f.box(stone,trim,0,y,.13,w,.22,.57);
   lancet(f,0,sill,.13,span,22.24-sill,west?5:4);
   const count=west?7:south?4:6;
@@ -656,9 +660,11 @@ function steepRoof(f,length){
 
 export function buildElisabeth(batch){
   const d=elevation(batch);
+  identify(batch,'exterior.aisles');
   for(const chain of aisles)aisle(batch,chain);
   for(const side of [-1,1]){
     const a=side===1?0:pi;
+    identify(batch,'exterior.nave.clerestory');
     for(const [l,r,count] of [[24,33.2,2],[44.2,61.4,3]]){
       const w=(r-l)/count;
       for(let j=0;j<count;j++){
@@ -668,6 +674,7 @@ export function buildElisabeth(batch){
       }
     }
     const south=side===1,transept=south?6.41:-25.4;
+    identify(batch,south?'exterior.transept.south':'exterior.transept.north');
     if(south){
       front(batch,face(batch,38.6,11.9,0),8.28,'south');
       // High gable steps back 5.5 metres behind the roof of the porch.
@@ -688,11 +695,18 @@ export function buildElisabeth(batch){
       for(const u of [2.7,7.81])lancet(f,side*sign*u,14.15,.08,2.61,7.62);
     }
   }
+  identify(batch,'exterior.roof');
   steepRoof(face(batch,38.7,-9.5,0),45.6);
   steepRoof(face(batch,38.7,-9.5,pi/2),31.84);
+  identify(batch,'exterior.west');
   front(batch,face(batch,16,-9.5,pi/2),15.6,'west');
+  identify(batch,'exterior.apse');
   churchEnd(batch);
-  for(const s of [-1,1])tower(batch,s<0);
+  for(const s of [-1,1]){
+    identify(batch,s<0?'exterior.tower.sigismund':'exterior.tower.matthias');
+    tower(batch,s<0);
+  }
+  identify(batch,'exterior.roof.crossing-spire');
   turn(batch,38.7,-9.5,[[29.7,1.92],[32.62,2,bronze,'metal'],[33,1.55,base],
     [36.92,1.3,bronze,'metal'],[37.22,1.67,base],[37.47,1.66,bronze,'metal'],
     [37.88,1.26,0x8c968d,'patinatedSheet'],[47.39,.06,0x908481,'patinatedSheet'],[48,0,gold,'metal']]);

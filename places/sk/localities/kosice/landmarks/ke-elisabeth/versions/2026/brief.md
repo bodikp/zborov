@@ -7,7 +7,7 @@ viewing: close
 target:
   accuracy: 3
   realism: 3
-  coverage: 2
+  coverage: 3
 ---
 
 # St Elisabeth · 2026 target
@@ -20,7 +20,7 @@ Judge the whole cathedral and its setting as they would appear in 2026, inside a
 
 ## Source selection
 
-[Selection](evidence.json) · [Review](review.md) · [Matched views](cameras.json) · [Model](asset.json)
+[Selection](evidence.json) · [Review](review.md) · [Matched views](cameras.json) · [Fit quality](registration.md) · [Model](asset.json)
 
 The selection records each use and its limits. Only the listed comparison cameras support overlay. The targets above guide the next review.
 
@@ -56,6 +56,9 @@ The selection records each use and its limits. Only the listed comparison camera
 | Rooms and stair | KE-WM-11243155 KE-WM-81312446 KE-WM-81303443 KE-WM-41185465 KE-WM-11314964 KE-WM-57758781 KE-FM-335215 | Place a fourth warm tomb to the right of the trio. Join treads to a pierced stair screen. Brace the two main bells. | Fourth tomb visible in part. Positions and vertical levels inferred. | Keep the crypt gate and access route unresolved. Check stair turns and bell suspension in obliques. |
 | West approach and dial | KE-WM-192136 KE-WM-41185517 KE-WM-11314642 KE-WM-43569501 KE-WM-93843435 | Open the stacked side bays beside the west gable. Add a separate low dial on the north face, the tall portal niche and the street walls. | Positions relative to the tower supported. Projections and western street extensions approximate. | Compare corner against axial views without moving registered stations. |
 | Stair and lower floor | KE-WM-11314964 KE-WM-41185465 KE-WM-81303443 KE-WM-11243155 | Narrow the metal edges and return the pierced screen above the landing. Use quieter limestone squares below ground. | The upper screen is visible. The continuation and tile dimensions are inferred. | Compare the landing in plan with the view from the nave. Check paving in both crypt views. |
+| Crypt, bells and stair | KE-WM-81303443 KE-WM-11243155 KE-WM-57758781 KE-FM-335215 KE-WM-41185465 | Keep each pair in one room, with independent lenses. | Relative structures visible. Doorway levels and access remain unknown. | Check shield clearance, bell support and the oratory screen. |
+| Upper vault and loft | KE-FM-335227 KE-DSA-34 KE-WM-11119311 KE-WM-41185472 KE-WM-43674207 | Register the vault and organ from opposing and steep views. | Rib intersections are partly ambiguous. | Two limiting angles require an independent station or a wider lens model. |
+| Approach and apse | KE-WM-3915086 KE-WM-80649081 KE-WM-139698967 KE-WM-10959273 | Keep the measured roof levels while testing projections. | Strong roof evidence, weak ground corners. | Revisit blind bays and the raised terrace from the north and east. |
 
 ## Review
 

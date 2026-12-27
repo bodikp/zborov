@@ -1,0 +1,677 @@
+id	era	use	check	date_limit
+KE-DSA-02	publication context	geometry	Low dial beside projecting north bay	Exposure year unverified
+KE-DSA-05	publication context	geometry	Lantern, tower and short buttresses	Exposure year unverified
+KE-DSA-06	publication context	geometry	Pulpit soffit and rising rail by arches	Exposure year unverified
+KE-DSA-07	publication context	geometry	West axis, suspended oval and pulpit	Exposure year unverified
+KE-DSA-09	publication context	geometry	Elevated side view, pews and aisle depth	Exposure year unverified
+KE-DSA-11	publication context	geometry	Lateral altar, stalls and hanging lamp	Exposure year unverified
+KE-DSA-14	publication context	geometry	Pointed window with circular tracery	Exposure year unverified
+KE-DSA-18	publication context	detail	Dial numerals and gilded curls	Exposure year unverified
+KE-DSA-20	publication context	detail	Clock housings above contrasting courses	Exposure year unverified
+KE-DSA-21	publication context	geometry	Frontal western portals under grey cap	Exposure year unverified
+KE-DSA-22	publication context	geometry	Tree hides lower gable and portal	Exposure year unverified
+KE-DSA-23	publication context	geometry	Chapel depth before portal and short tower	Exposure year unverified
+KE-DSA-24	publication context	detail	Gold folds and book, crop only	Exposure year unverified
+KE-DSA-25	publication context	detail	Tub panel, compare KE-WM-26835081	Exposure year unverified
+KE-DSA-26	publication context	geometry	Twin spires and split ranks, base cut	Exposure year unverified
+KE-DSA-29	publication context	geometry	Vault ring above several chancel windows	Exposure year unverified
+KE-DSA-30	publication context	detail	Isolated open wings, no room context	Exposure year unverified
+KE-DSA-31	publication context	detail	Passion state, separate from open wings	Exposure year unverified
+KE-DSA-32	publication context	detail	Advent state, separate from open wings	Exposure year unverified
+KE-DSA-33	publication context	geometry	Elevated wing angle against stained windows	Exposure year unverified
+KE-DSA-34	publication context	geometry	Rib net from chancel to crossing	Exposure year unverified
+KE-DSA-37	publication context	geometry	Roof and sky in paired bridge slots	Exposure year unverified
+KE-FM-335213	2000+	geometry	Traceried side lights and plank floor	—
+KE-FM-335215	2000+	geometry	Braces and floor converge, wide lens	—
+KE-FM-335218	2000+	geometry	Small bell and open arcade, separate level possible	—
+KE-FM-335227	2000+	geometry	Chandelier and four vault junctions	—
+KE-FM-335228	2000+	geometry	Statue altar and chancel, portrait in front	—
+KE-FM-335229	2000+	geometry	Runner ends before steps, partial chairs	—
+KE-FM-335230	2000+	geometry	Closer table hides step profile	—
+KE-FM-335231	2000+	geometry	Opposing nave, pulpit depth conflict	—
+KE-FM-335232	2000+	context	Loose seats and visitors before blocked altar	—
+KE-FM-335233	2000+	geometry	Gallery with near floor, same visit as KE-FM-335231	—
+KE-FM-335234	2000+	geometry	Frontal pulpit to mural and pier	—
+KE-FM-335235	2000+	detail	Pulpit supports behind iron fence	—
+KE-FM-335236	2000+	geometry	Side altar under arch, green cloth	—
+KE-FM-335238	2000+	geometry	Screen, inscription and vault intersection	—
+KE-FT-101116	historical	period view	Stereo pair, see KE-FT-101128 composition	Historical chronology only
+KE-FT-101128	historical	period view	Earlier portal shadow and projecting chapel	Historical chronology only
+KE-FT-107685	historical	period view	Group before chapel sides and choir	Historical chronology only
+KE-FT-107704	historical	context	Marchers obscure open doorway	Historical chronology only
+KE-FT-114563	historical	period view	Parked cars line western approach	Historical chronology only
+KE-FT-114564	historical	context	Temporary gateway over tram track	Historical chronology only
+KE-FT-114566	historical	context	Banner above distant tower	Historical chronology only
+KE-FT-114567	historical	context	Same gateway from street centre	Historical chronology only
+KE-FT-114568	historical	context	Parade and haze obscure west end	Historical chronology only
+KE-FT-11509	historical	period view	Garden path and chapel flank	Historical chronology only
+KE-FT-11566	historical	period view	Tram before tall apse and chapel	Historical chronology only
+KE-FT-11569	historical	period view	Urban Tower before ring arcade	Historical chronology only
+KE-FT-115793	historical	period view	Chapel overlap and tramway	Historical chronology only
+KE-FT-120416	historical	period view	Tram rail before south frontage	Historical chronology only
+KE-FT-120616	historical	period view	Earlier vault and central grouping	Historical chronology only
+KE-FT-124059	historical	context	Pool and clipped pattern, small background	Historical chronology only
+KE-FT-129248	historical	period view	Wet roadway and darker Urban Tower	Historical chronology only
+KE-FT-131517	historical	period view	West portal open, crowd at threshold	Historical chronology only
+KE-FT-140520	historical	context	Pedestrians and sign frame side elevation	Historical chronology only
+KE-FT-146211	historical	period view	West tower behind pedestrian, dark street	Historical chronology only
+KE-FT-148205	historical	context	Distant crossing, car at right	Historical chronology only
+KE-FT-160614	historical	period view	Monument shaft splits two towers	Historical chronology only
+KE-FT-160615	historical	period view	Pedestrians beside rails and south elevation	Historical chronology only
+KE-FT-170563	historical	context	Thick haze, silhouettes only	Historical chronology only
+KE-FT-170564	historical	context	Projecting sign and pedestrian approach	Historical chronology only
+KE-FT-193896	historical	period view	Cars before wintry branches and tower	Historical chronology only
+KE-FT-196341	historical	context	Junction and overhead wires	Historical chronology only
+KE-FT-196749	historical	period view	Paired relief doors, one open	Historical chronology only
+KE-FT-196752	historical	period view	Street directly aligned on western entry	Historical chronology only
+KE-FT-196753	historical	context	Similar skyline, nearer roof interruptions	Historical chronology only
+KE-FT-196755	historical	period view	Tree screens lower piers and entrance	Historical chronology only
+KE-FT-196756	historical	period view	Wreaths in front of plaque	Historical chronology only
+KE-FT-205078	historical	period view	Short right street with cut gable corner	Historical chronology only
+KE-FT-210171	historical	period view	Wide road and earlier Urban Tower	Historical chronology only
+KE-FT-210177	historical	context	Ward block masks much of frontage	Historical chronology only
+KE-FT-210179	historical	period view	Tram crosses before two towers	Historical chronology only
+KE-FT-218082	historical	period view	Narrow return on same tower axis	Historical chronology only
+KE-FT-221808	historical	context	Night entrance light washes door details	Historical chronology only
+KE-FT-221837	historical	context	Four figures under tall monument	Historical chronology only
+KE-FT-221839	historical	context	Gate group under trees	Historical chronology only
+KE-FT-224279	historical	context	Foreground children, little façade visible	Historical chronology only
+KE-FT-225340	historical	period view	Tree over entrance, portal partly clear	Historical chronology only
+KE-FT-229102	historical	context	Temporary assembly with distant crossing	Historical chronology only
+KE-FT-229105	historical	context	Same event as KE-FT-229102, composition shifted	Historical chronology only
+KE-FT-235975	historical	period view	Street lamp above side gable	Historical chronology only
+KE-FT-24185	historical	period view	Full tower mass and adjoining gables	Historical chronology only
+KE-FT-24186	historical	period view	South façade with leafless trees	Historical chronology only
+KE-FT-24187	historical	period view	Stacked openings framed by pointed arch	Historical chronology only
+KE-FT-25529	historical	period view	Monument masks crossing, compare KE-WM-49509040	Historical chronology only
+KE-FT-25530	historical	context	Tower peaks above crowded roofscape	Historical chronology only
+KE-FT-265717	historical	context	Wall corner before narrow street	Historical chronology only
+KE-FT-27305	historical	period view	Stereo image behind Urban Tower	Historical chronology only
+KE-FT-278202	historical	context	Bus route and poles, distant tower	Historical chronology only
+KE-FT-28478	historical	repeat	Same sign and framing as KE-WM-49590243 (1935 or 1940)	Historical chronology only
+KE-FT-28480	historical	context	Distant layered roofs and spires	Historical chronology only
+KE-FT-287897	historical	period view	Northwest tower in coloured archival view	Historical chronology only
+KE-FT-287898	historical	context	Historic storefront and lane, cathedral clipped	Historical chronology only
+KE-FT-301765	historical	period view	West street alignment, truck obscures door	Historical chronology only
+KE-FT-301766	historical	context	Tracks divide before two tall trees	Historical chronology only
+KE-FT-302580	historical	period view	Colour street and parking layout	Historical chronology only
+KE-FT-302977	historical	period view	End tower wall beside trolley lane	Historical chronology only
+KE-FT-310795	historical	context	Uniformed portrait, cropped backdrop	Historical chronology only
+KE-FT-311156	historical	context	Wide paved forecourt and rails	Historical chronology only
+KE-FT-311157	historical	context	Statue against distant crossing silhouette	Historical chronology only
+KE-FT-311543	historical	period view	Tractor beside short cap and dial	Historical chronology only
+KE-FT-32650	historical	period view	Fountain foreground, tower centre	Historical chronology only
+KE-FT-40472	historical	context	Cars hide individual thresholds	Historical chronology only
+KE-FT-40938	historical	period view	Entire west gable from narrow street	Historical chronology only
+KE-FT-40939	historical	period view	High church overlap, dense tree canopy	Historical chronology only
+KE-FT-51510	historical	context	Fountain jets above planted bed	Historical chronology only
+KE-FT-51511	historical	period view	Shadow at storefront on right	Historical chronology only
+KE-FT-51523	historical	context	Retail lane, top of tower only	Historical chronology only
+KE-FT-51524	historical	period view	Trams overhead, posts on approach	Historical chronology only
+KE-FT-51525	historical	context	Group portrait before massive support	Historical chronology only
+KE-FT-54142	historical	period view	Chapel end beside choir, uneven light	Historical chronology only
+KE-FT-54143	historical	period view	Wires and pennant cross chapel outline	Historical chronology only
+KE-FT-57286	historical	period view	Tower framed by shopping lane	Historical chronology only
+KE-FT-61349	historical	period view	Partly screened tower behind road	Historical chronology only
+KE-FT-61352	historical	period view	Child to porch scale, branch masks cornice	Historical chronology only
+KE-FT-61353	historical	period view	White car crosses partly obscured portal	Historical chronology only
+KE-FT-61354	historical	period view	Old shopping street, skyline only	Historical chronology only
+KE-FT-61355	historical	period view	Vehicle queue toward tall tower	Historical chronology only
+KE-FT-61358	historical	period view	Street corner below early low dial	Historical chronology only
+KE-FT-61359	historical	period view	Two towers against shop row	Historical chronology only
+KE-FT-71210	historical	context	Portrait at monument, tower behind	Historical chronology only
+KE-FT-71235	historical	period view	Chapel hides lower bays, portrait foreground	Historical chronology only
+KE-FT-71236	historical	context	Similar monument partly masks chapel	Historical chronology only
+KE-FT-71242	historical	period view	Long approach on curved transit line	Historical chronology only
+KE-FT-74972	historical	period view	Cars flank both sides, wire crossing	Historical chronology only
+KE-FT-92399	historical	period view	Wet cobbles, haze masks details	Historical chronology only
+KE-FT-92405	historical	period view	Storefront return axis in rain	Historical chronology only
+KE-FT-94394	historical	period view	Street nearly empty, exposure undated	Historical chronology only
+KE-FT-95067	historical	period view	Early tower face at corner of open street	Historical chronology only
+KE-FT-95980	historical	context	Ceremony behind railing in front of plaque	Historical chronology only
+KE-FT-96071	historical	period view	Stereo pair looking toward transept	Historical chronology only
+KE-HU-1208998	historical	period view	Many wreaths hide foot of inscription	Historical chronology only
+KE-HU-1235519	historical	montage	Street and winged shrine separate	Historical chronology only
+KE-HU-1235520	historical	montage	Three panels, aisle separate from exterior	Historical chronology only
+KE-HU-1235680	historical	period view	Flare across choir lights, high viewpoint	Historical chronology only
+KE-HU-1235681	historical	period view	Reverse arcade and organ, furnishings differ	Historical chronology only
+KE-HU-1235682	historical	period view	Centre aisle and high clerestory, compare KE-HU-1235683	Historical chronology only
+KE-HU-1235683	historical	repeat	Compare KE-HU-1376047, identical chancel axis	Historical chronology only
+KE-HU-1235828	historical	montage	Two views, aisle at right	Historical chronology only
+KE-HU-1235829	historical	montage	Sanctuary and west approach in separate frames	Historical chronology only
+KE-HU-1235830	historical	repeat	Similar two panels to KE-HU-1235519	Historical chronology only
+KE-HU-1235831	historical	montage	Tower and obscured lamp different panels	Historical chronology only
+KE-HU-1235835	historical	repeat	Tinted montage as KE-HU-1235520	Historical chronology only
+KE-HU-1235907	historical	montage	Three subjects, small chapel separate	Historical chronology only
+KE-HU-1371864	historical	repeat	Same composition as KE-HU-1376052	Historical chronology only
+KE-HU-1376041	historical	repeat	Same curtains and posing as KE-WM-20764399	Historical chronology only
+KE-HU-1376045	historical	period view	Nave toward chancel, left side well exposed	Historical chronology only
+KE-HU-1376047	historical	period view	Straight on shrine and left tabernacle	Historical chronology only
+KE-HU-1376048	historical	period view	Early pulpit against lateral arch	Historical chronology only
+KE-HU-1376052	historical	period view	Bronze altar beside tabernacle, catalogue date	Historical chronology only
+KE-HU-1376053	historical	period view	Central tomb and visitors under ribs	Historical chronology only
+KE-HU-1376061	historical	period view	Plaque beside relief-framed paired portal	Historical chronology only
+KE-HU-1376065	historical	repeat	Same wreaths and glare as KE-HU-1208998	Historical chronology only
+KE-HU-1376069	historical	period view	Iron gate beside chapel, date open	Historical chronology only
+KE-HU-1377996	historical	montage	Three panels, church paired with civic site	Historical chronology only
+KE-HU-1378100	historical	period view	Elevated chapel and porch gap	Historical chronology only
+KE-HU-1387956	historical	montage	Nine separate images, tiny crypt inset	Historical chronology only
+KE-HU-1416843	historical	period view	Pale distant towers, little depth detail	Historical chronology only
+KE-HU-1416925	historical	montage	Nine tiny panels, exterior and crypt separate	Historical chronology only
+KE-HU-1416963	historical	repeat	Same three panels as KE-HU-1377996	Historical chronology only
+KE-HU-1416987	historical	repeat	Nine panels as KE-HU-1416925	Historical chronology only
+KE-HU-1417147	historical	montage	Nine close views, multiple cameras	Historical chronology only
+KE-HU-1417167	historical	repeat	Same grouping and graphics as KE-FT-120616	Historical chronology only
+KE-HU-1417169	historical	period view	Detached tower, trees hide low wall	Historical chronology only
+KE-HU-1417175	historical	repeat	Same cart at right as KE-HU-1417178	Historical chronology only
+KE-HU-1417176	historical	period view	Early patterned flank with tower	Historical chronology only
+KE-HU-1417178	historical	period view	Compare broad road to KE-HU-1417175	Historical chronology only
+KE-HU-1417200	historical	period view	Low tower view against bright sky	Historical chronology only
+KE-HU-1417221	historical	repeat	Same south elevation as KE-WM-52660878	Historical chronology only
+KE-HU-1417225	historical	period view	Chandelier directly across altar centre	Historical chronology only
+KE-HU-1417234	historical	period view	Close composition to other pulpit cards	Historical chronology only
+KE-HU-1417235	historical	period view	Paired doors closed before stepped recess	Historical chronology only
+KE-HU-1417237	historical	period view	Smaller altar by corner window	Historical chronology only
+KE-HU-1417239	historical	period view	Coloured aisle to shrine, right arch cuts	Historical chronology only
+KE-HU-1417258	historical	period view	Compare same composition as KE-WM-47279866	Historical chronology only
+KE-HU-1417259	historical	period view	Western portals, cap silhouette	Historical chronology only
+KE-HU-1417260	historical	period view	Both towers rise behind tree	Historical chronology only
+KE-HU-1482268	historical	period view	Elevated garden beside older tower	Historical chronology only
+KE-IM-134351	historical	context	Garden before distant chapel façade	Historical chronology only
+KE-IM-147508	historical	period view	Tram at corner, cap overexposed	Historical chronology only
+KE-IM-244841	historical	period view	Spring paving works and street furniture	Historical chronology only
+KE-IM-38786	2000+	context	Snow hides low skyline	—
+KE-IM-74056	2000+	context	Lamp flare hides roof joint	—
+KE-IM-74060	2000+	context	Floodlighting isolates upper silhouette	—
+KE-IM-74064	2000+	context	Chapel roof meets gable behind shield	—
+KE-IM-74068	2000+	geometry	Short tower lost in glare, clear cornices	—
+KE-IM-74074	2000+	independent check	Withheld from modelling and calibration in this round	—
+KE-IM-74111	2000+	context	Downward street width and corner roofs	—
+KE-IM-74112	2000+	context	Street through netting, same tower visit	—
+KE-IM-74113	2000+	context	Theatre and garden axis, no cathedral face	—
+KE-IM-74114	2000+	context	Dark masonry of Urban Tower from above	—
+KE-IM-74115	2000+	geometry	Spire at tile intersection from elevated view	—
+KE-IM-74119	2000+	context	Looking along Alžbetina, foreground clipped	—
+KE-IM-99536	2000+	context	Overhead lines and vehicles mask flank	—
+KE-IM-99541	2000+	geometry	Long street axis over vehicles and wires	—
+KE-IM-99561	2000+	geometry	Bare tree at left, pole hides doorway	—
+KE-PANO-MI	2000+	panorama	Garden and portal in different directions	—
+KE-PANO-RO	2000+	panorama	High view across spire, depth distorted	—
+KE-PANO-UR	2000+	panorama	Distorted street sweep at tower	—
+KE-PANO-ZV	2000+	panorama	Distorted tower windows, source sphere needed	—
+KE-TA-1449231324770	historical	context	Temporary works on neighbouring tower	Historical chronology only
+KE-TA-1496221919898	historical	period view	Soft tower silhouette, details unresolved	Historical chronology only
+KE-WM-1005237	2000+	geometry	West roundel projects above trees	—
+KE-WM-106495017	2000+	context	Foliage and spray hide lower spire	—
+KE-WM-10916088	2000+	geometry	Pinnacles above lower bays, steep angle	EXIF original 2010-07-01 differs from catalogue
+KE-WM-10959249	2000+	geometry	High longitudinal view, narrow crop	—
+KE-WM-10959273	2000+	geometry	Elevated overlap, small relative scale	—
+KE-WM-10969948	2000+	detail	Tiny panel detail without surround	—
+KE-WM-10969959	2000+	other medium	Tiny panel chart, no station	—
+KE-WM-10969986	2000+	detail	Cropped figure group, scale unknown	—
+KE-WM-11083245	2000+	geometry	Frontal closed portal, low contrast	EXIF original 2010-07-21 differs from catalogue
+KE-WM-11083270	2000+	geometry	Tabernacle against shrine pier and lights	—
+KE-WM-11083472	2000+	detail	Detached carving, mounting unknown	—
+KE-WM-11083559	2000+	detail	Wreaths in plaque niche vary	—
+KE-WM-11118762	2000+	detail	Two registers of figures, no wall ties	EXIF original 2010-08-05 differs from catalogue
+KE-WM-11118773	2000+	geometry	Niche and dark opening beneath upper bay	EXIF original 2010-08-05 differs from catalogue
+KE-WM-11118786	2000+	geometry	Rib junction under pendant, leaves hidden	EXIF original 2010-08-05 differs from catalogue
+KE-WM-11119049	2000+	detail	Font beside picture, room unlocated	—
+KE-WM-11119092	2000+	detail	Figure before pier mural, upper rib hidden	EXIF original 2010-08-05 differs from catalogue
+KE-WM-11119130	2000+	detail	Painted wings at glazing, foreground flowers	—
+KE-WM-11119158	2000+	geometry	Organ below upper glass, blown opening	EXIF original 2010-08-05 differs from catalogue
+KE-WM-11119193	2000+	detail	Cross and lower portrait, glare at left	—
+KE-WM-11119202	2000+	detail	Red curtains below oval, no room depth	—
+KE-WM-11119222	2000+	detail	Arms and crest, seat may move	—
+KE-WM-11119253	historical	other medium	Older painted scene, no building context	Historical chronology only
+KE-WM-11119281	2000+	detail	Box gallery over arcade, side crop	—
+KE-WM-11119311	2000+	geometry	Rib fan to net at three choir windows	EXIF original 2010-08-05 differs from catalogue
+KE-WM-11119335	2000+	detail	Soffit with stair, soft focus	EXIF original 2010-07-21 differs from catalogue
+KE-WM-11119364	2000+	geometry	Mural under glow, side arches visible	—
+KE-WM-11119391	2000+	detail	Flanking figures against glare	—
+KE-WM-11119401	2000+	geometry	Three plaques wrap corner, flowers movable	—
+KE-WM-11119418	2000+	detail	Star leaf and head, tight crop	—
+KE-WM-11119443	2000+	geometry	Steep vertical, arch to window	EXIF original 2010-08-05 differs from catalogue
+KE-WM-11119455	2000+	detail	Sill projection and paired carving	—
+KE-WM-11119462	2000+	detail	Standing statue and child, side depth	—
+KE-WM-11119484	2000+	geometry	Tall light and steep buttress profile	EXIF original 2010-08-05 differs from catalogue
+KE-WM-11119496	2000+	geometry	Gate pier next to rising steps	EXIF original 2010-08-05 differs from catalogue
+KE-WM-11119510	2000+	detail	Seated figures seen from porch return	—
+KE-WM-11119604	2000+	detail	Relative paving and inlay alignment, no scale	—
+KE-WM-11119658	2000+	detail	Tall recessed carving, top cut	—
+KE-WM-11243155	2000+	geometry	Partial fourth lid, open central span	EXIF original 2010-08-19 differs from catalogue
+KE-WM-113106858	2000+	geometry	Fountain roughly aligned with chapel flank	—
+KE-WM-113106873	2000+	geometry	High skyline alignment, foreground slope cut	—
+KE-WM-11314642	2000+	geometry	Both corners visible, foreground cut	EXIF original 2010-08-10 differs from catalogue
+KE-WM-11314727	2000+	detail	Tile rosettes and double cross, no pitch	EXIF original 2010-08-08 differs from catalogue
+KE-WM-11314964	2000+	geometry	Two flights looking down, tread edges	EXIF original 2010-08-19 differs from catalogue
+KE-WM-11315009	2000+	detail	Spiral shaft, no confirmed landing	—
+KE-WM-11315053	2000+	detail	Timber braces and receptacle, room unlocated	—
+KE-WM-11355024	2000+	detail	Rear of three figures, route hidden	EXIF original 2010-08-19 differs from catalogue
+KE-WM-11355037	2000+	detail	Stair lacks endpoint and orientation	EXIF original 2010-08-19 differs from catalogue
+KE-WM-11355638	historical	other medium	Older lower side roof and square	Historical chronology only
+KE-WM-11371973	2000+	repeat	Same composition as KE-WM-11395408, catalogue dates differ	—
+KE-WM-11372359	2000+	geometry	Chapel overlap, red cap and dark lamp	—
+KE-WM-11395408	2000+	geometry	Right lamp and kiosk before missing street rows (same exposure as KE-WM-11371973)	EXIF original 2010-05-08 differs from catalogue
+KE-WM-115296103	historical	period view	Tinted western street, tower truncation	Historical chronology only
+KE-WM-1212424	2000+	context	Illuminated slope, no useful colour	—
+KE-WM-1212436	2000+	context	Dark bay hides gable depth	—
+KE-WM-1212459	2000+	context	Lamp flare at return	—
+KE-WM-1214387	2000+	geometry	White flank in front of short tower	—
+KE-WM-123894584	2000+	context	Cars and pedestrians hide western thresholds	—
+KE-WM-12849298	historical	other medium	Printed side elevation through trees	Historical chronology only
+KE-WM-12849405	historical	other medium	Keyed asymmetric side bays, rebuild in progress	Historical chronology only
+KE-WM-130039235	2000+	context	Temporary banner against pier	—
+KE-WM-130039725	2000+	detail	Small hatch, room unlocated	—
+KE-WM-130040219	2000+	detail	Lintel and hinges, room unlocated	—
+KE-WM-130153898	2000+	prior check	Chapel overlap reserved in prior campaign	—
+KE-WM-131201067	2000+	detail	Rectangular mural below sill, partial trim	—
+KE-WM-131201970	2000+	detail	Two inscription panels, mounting site hidden	—
+KE-WM-131202490	2000+	geometry	White Urban Tower post-restoration	—
+KE-WM-131237760	2000+	detail	Low clock and pointed blind panels	—
+KE-WM-131333389	2000+	detail	Full taper of portrait relief at pier	—
+KE-WM-131359217	2000+	detail	Oval frame, wall partly visible	—
+KE-WM-131360532	2000+	independent check	Withheld from modelling and calibration in this round	—
+KE-WM-131361300	2000+	geometry	Side of canopy against far opening	—
+KE-WM-131362036	2000+	detail	Altar flank pier, compare KE-WM-11119092	—
+KE-WM-131363182	2000+	independent check	Withheld from modelling and calibration in this round	—
+KE-WM-131617370	2000+	geometry	Side shrine frontal, barrier at foot	—
+KE-WM-139697955	2000+	geometry	Dark chapel flank and pale transept	—
+KE-WM-139698967	2000+	geometry	Clear tower projection, tree at left	—
+KE-WM-141653220	2000+	detail	Upward shield bearer under deep canopy	—
+KE-WM-142794780	2000+	geometry	Red seating under panelled window	—
+KE-WM-142796035	2000+	detail	Panel below sill, flowers at right	—
+KE-WM-15149280	2000+	detail	Oblique spout, deep shadow	—
+KE-WM-15232358	2000+	detail	Single panel, uncertain portal position	—
+KE-WM-15342114	2000+	geometry	Congregation and pulpit floor overlap	—
+KE-WM-156981001	2000+	geometry	Twilight checks width, hides fine profiles	—
+KE-WM-15884600	2000+	detail	Crowned statue screened by spike tips	—
+KE-WM-16972505	historical	other medium	Chapel flank overlap before restoration	Historical chronology only
+KE-WM-17595279	2000+	context	Fountain obscures tower root	—
+KE-WM-17792392	historical	period view	Early lantern stage, check date of metalwork	Historical chronology only
+KE-WM-180760595	2000+	context	Winter tree cover at both towers	—
+KE-WM-180760599	2000+	context	Blue temporary hoarding at white arcade	—
+KE-WM-180760603	2000+	geometry	Deep slot and masonry steps below projecting tower	—
+KE-WM-180760604	2000+	geometry	Low side bays, uncertain haze colour	—
+KE-WM-180760608	2000+	context	Festive wreath, temporary placement	—
+KE-WM-180760611	2000+	independent check	Withheld from modelling and calibration in this round	—
+KE-WM-19084259	historical	other medium	Historical tower drawing, uncertain date	Historical chronology only
+KE-WM-19084266	historical	period view	Tinted chapel bed, compare KE-WM-52660931	Historical chronology only
+KE-WM-192132	2000+	geometry	Prior red cap, tree masks door	—
+KE-WM-192136	2000+	geometry	Early low clock, tree masks side	—
+KE-WM-192143	2000+	geometry	Oval beside shrine, older arrangement	—
+KE-WM-192154	2000+	detail	Gold scrolls, small paired cupola	—
+KE-WM-192168	2000+	geometry	Chandelier before oval, sides dark	—
+KE-WM-198025179	2000+	geometry	West approach obscured below roundel	—
+KE-WM-20118300	historical	repeat	Bordered variant of KE-WM-33279060	Historical chronology only
+KE-WM-20759245	2000+	geometry	Paired doors to lower railing, highlights clipped	—
+KE-WM-20764399	historical	period view	Tinted pulpit, compare KE-HU-1376041	Historical chronology only
+KE-WM-23230882	historical	other medium	Printed text page, no view	Historical chronology only
+KE-WM-23233798	historical	other medium	Older vault plan predates rebuilding	Historical chronology only
+KE-WM-23233800	historical	other medium	Diamond pier section, earlier rib grid	Historical chronology only
+KE-WM-23233801	historical	other medium	Lobed pier section, earlier rib grid	Historical chronology only
+KE-WM-23233812	historical	other medium	Engaged pier with dashed rib lines	Historical chronology only
+KE-WM-23233815	historical	other medium	Proposed gable with truncated towers	Historical chronology only
+KE-WM-23233817	historical	other medium	Recessed corner with projecting tips	Historical chronology only
+KE-WM-23233819	historical	other medium	Short diagonal moulded return	Historical chronology only
+KE-WM-23233820	historical	other medium	Three projected profiles on straight run	Historical chronology only
+KE-WM-23233823	historical	other medium	Two angular tips and curved recesses	Historical chronology only
+KE-WM-23233827	historical	other medium	Sweep and narrow lobed profile	Historical chronology only
+KE-WM-23233835	historical	other medium	Older choir buttresses, steps omitted	Historical chronology only
+KE-WM-23233848	historical	other medium	Pre-rebuild north portal plate	Historical chronology only
+KE-WM-236736	unresolved	geometry	Earlier red cap on western approach	Exposure year unverified
+KE-WM-24062649	2000+	context	Floodlights change stone colour	—
+KE-WM-24425699	2000+	context	Red and blue wash, hue unusable	—
+KE-WM-2484081	2000+	context	Foreground wall masks lower dial	—
+KE-WM-2484085	2000+	context	Exposed footing, date of masonry unknown	—
+KE-WM-2484090	2000+	geometry	Wrapped scaffolding hides short tower	—
+KE-WM-2484091	2000+	geometry	Scaffold covers corner, portal visible	—
+KE-WM-2484093	2000+	detail	Rounded corner shaft under cap	—
+KE-WM-2484096	2000+	detail	Frontal beast below pierced stone	—
+KE-WM-2484099	2000+	geometry	Parapet and pointed arches before turret	—
+KE-WM-2484105	2000+	context	Excavation against bollards, no level datum	—
+KE-WM-2484110	2000+	geometry	Lower stepped supports, truncated cap	—
+KE-WM-2484113	2000+	geometry	Wider repeat of KE-WM-2484110	—
+KE-WM-2484556	2000+	context	Crosswalk alignment, cars mask bases	—
+KE-WM-25282218	2000+	geometry	Porch depth weak in near frontal view	—
+KE-WM-258311	unresolved	context	Tram and plaza, crowns interrupt wall	Exposure year unverified
+KE-WM-258317	2000+	geometry	Red cap above paired towers and side rows	—
+KE-WM-258318	2000+	geometry	Prior red cap, lamp at door axis	—
+KE-WM-258320	2000+	context	Early red cap behind chapel	—
+KE-WM-26243508	2000+	detail	Single thin panel, limited context	—
+KE-WM-26829530	historical	other medium	Stylised western street and figures	Historical chronology only
+KE-WM-26835025	2000+	detail	Metal bust beside doorway, plinth cut	—
+KE-WM-26835081	2000+	detail	Check tub motif, edge cropped	—
+KE-WM-27300315	2000+	geometry	Stepped returns with open sky	—
+KE-WM-28461369	unresolved	geometry	Deep south porch, door in shadow	Exposure year unverified
+KE-WM-28461377	unresolved	geometry	Red cap with gable base behind tree	Exposure year unverified
+KE-WM-2957809	2000+	detail	Strap relief and return, monochrome	—
+KE-WM-2958777	2000+	context	Visitors and flash of light hide lower altar	—
+KE-WM-2958930	2000+	context	Bright slope, foreground black	—
+KE-WM-2960327	2000+	geometry	Rib ends in relief against spire	—
+KE-WM-2960371	2000+	geometry	Deep gable before shadowed tower	—
+KE-WM-2960506	2000+	exclude	Different church behind similar nave	—
+KE-WM-2960512	2000+	context	Foreshortening, distant clock partly visible	—
+KE-WM-2960523	2000+	context	Spray in front of tree-lined tower axis	—
+KE-WM-30690140	historical	period view	Portal blocked by group in coats	Historical chronology only
+KE-WM-33061065	2000+	geometry	Tower projection across bare trees	—
+KE-WM-33279060	historical	period view	Coloured garden composition, see KE-WM-443244	Historical chronology only
+KE-WM-34069866	2000+	independent check	Withheld from modelling and calibration in this round	—
+KE-WM-35622615	unresolved	detail	Frontal relief and shaft, canopy clipped	Exposure year unverified
+KE-WM-35723312	2000+	geometry	Red cap, deep sky gaps beside gable	—
+KE-WM-35723313	2000+	geometry	Two visitors block lower door centre	—
+KE-WM-35723314	2000+	detail	Relief at icon panel, see KE-WM-15232358	—
+KE-WM-35723317	2000+	detail	Central relief, no base context	—
+KE-WM-35723319	2000+	detail	Central relief bands, tip cropped	—
+KE-WM-35723322	2000+	detail	Heads and finial profile, door clipped	—
+KE-WM-35723324	2000+	detail	Head below pierced sill	—
+KE-WM-35775140	2000+	context	Edge stretch compresses separation	—
+KE-WM-35776136	2000+	context	Wide angle, old Urban Tower finish	—
+KE-WM-35777119	2000+	context	Wide angle, old Urban Tower alignment	—
+KE-WM-3602745	2000+	geometry	Dark Urban Tower between cathedral and square	—
+KE-WM-3602755	2000+	geometry	Oblique overlap with leafless trees	—
+KE-WM-37441356	historical	other medium	Tower profile, earlier building phase	Historical chronology only
+KE-WM-37458514	2000+	detail	Ribbon date relief, no position	—
+KE-WM-37458556	2000+	detail	Paired bands, outer corners clipped	—
+KE-WM-37458653	2000+	detail	Figure crest, highlights clipped	—
+KE-WM-37462357	2000+	detail	Lion supporters, monochrome	—
+KE-WM-37462498	2000+	detail	Plume and scrolls, no context	—
+KE-WM-37462567	2000+	detail	Shadow hides shield flank	—
+KE-WM-37462674	2000+	detail	Incised lines too faint to resolve	—
+KE-WM-37462862	2000+	detail	Three shields in row, cropped capitals	—
+KE-WM-37462949	2000+	detail	Quartered shield, panel context in KE-WM-37462862	—
+KE-WM-37463005	2000+	detail	Crown over red bars, see KE-WM-37462862	—
+KE-WM-37463043	2000+	detail	Blue with gold bands, see KE-WM-37462862	—
+KE-WM-37463126	2000+	detail	Three smaller shields, mullion gaps	—
+KE-WM-37463200	2000+	detail	Antler design at right of KE-WM-37463126	—
+KE-WM-37463238	2000+	detail	Crescent design at left of KE-WM-37463126	—
+KE-WM-37463269	2000+	detail	Chevron design centred in KE-WM-37463126	—
+KE-WM-37792695	2000+	detail	Dark silhouette, blue border	—
+KE-WM-37792780	2000+	detail	Star and band, blue border	—
+KE-WM-37792807	2000+	detail	Checker design, blue border	—
+KE-WM-37792821	2000+	detail	Eagle over bars, blue border	—
+KE-WM-37792857	2000+	detail	Dark bird on blue, red border	—
+KE-WM-37792882	2000+	detail	Castle beside animal, red border	—
+KE-WM-37792921	2000+	detail	Crown and red bars, red border	—
+KE-WM-37792955	2000+	detail	Bird above two bands, red border	—
+KE-WM-37793029	2000+	detail	Three leaping animals, blue border	—
+KE-WM-37793048	2000+	detail	Fleur-de-lis band, blue border	—
+KE-WM-37793097	2000+	detail	Star and crescent over lion, blue border	—
+KE-WM-37793113	2000+	detail	Three heads, blue border	—
+KE-WM-37793139	2000+	detail	Light lion with raised paw, red border	—
+KE-WM-37793193	2000+	detail	Eagle crest on bars, red border	—
+KE-WM-37793255	2000+	detail	White eagle on black, blue border	—
+KE-WM-37793268	2000+	detail	Dark eagle on yellow, blue border	—
+KE-WM-37793318	2000+	detail	Painted quadrants, soft heraldic detail	—
+KE-WM-37793341	2000+	detail	Band and bird colours, no location	—
+KE-WM-37795872	2000+	detail	Bird above wheel, placement absent	—
+KE-WM-38402403	2000+	detail	Crown and bird, no mounting context	—
+KE-WM-38402441	2000+	detail	Cross and crown, monochrome	—
+KE-WM-38402512	2000+	detail	Worn lower field, colour unavailable	—
+KE-WM-38402552	2000+	detail	Paired figure field, lettering faint	—
+KE-WM-38402623	2000+	detail	Mitre and wheels, relief only	—
+KE-WM-38402646	2000+	detail	Crown above banded shield, no location	—
+KE-WM-38402708	2000+	detail	Drapes hide crown, inscription faint	—
+KE-WM-38402729	2000+	detail	Split figure field, monochrome	—
+KE-WM-38402788	2000+	detail	Composite shield, uncertain setting	—
+KE-WM-38402856	2000+	detail	Hooded shield holder, monochrome	—
+KE-WM-38403047	2000+	detail	Four red-bordered lights each with crest	—
+KE-WM-38403095	2000+	detail	Four blue-bordered lights, right side shaded	—
+KE-WM-38403158	2000+	detail	Four crests in row, clear upper tracery	—
+KE-WM-38403488	2000+	detail	Blue shield under red drapery	—
+KE-WM-38403542	2000+	detail	Double shield with repeated diamond bands	—
+KE-WM-38403576	2000+	detail	Central emblem related to KE-WM-38403542	—
+KE-WM-38403670	2000+	detail	Four figures above shields, compare KE-WM-95615277	—
+KE-WM-38403748	2000+	detail	Only two central red-bordered shields	—
+KE-WM-38403778	2000+	detail	Two central eagles, two plain outer lights	—
+KE-WM-38403820	2000+	detail	Bands and partial numerals, tight crop	—
+KE-WM-38406156	2000+	detail	Worn round relief, location unknown	—
+KE-WM-3915086	2000+	geometry	Barrier end and roof return visible	—
+KE-WM-40352354	2000+	context	Haze, festive scrolls over bays	—
+KE-WM-4036773	2000+	geometry	Tighter repeat of KE-WM-3915086	—
+KE-WM-41185455	2000+	detail	Mural crop, independent of lighting	—
+KE-WM-41185456	2000+	detail	Spiral finial, no support visible	—
+KE-WM-41185457	2000+	geometry	Canopy and rail against painted wall, portrait orientation	—
+KE-WM-41185460	2000+	geometry	Arcade, stone canopy and chancel, front rail	—
+KE-WM-41185461	2000+	detail	Single faded figure within shaft frame	—
+KE-WM-41185462	2000+	geometry	Whole pointed arch behind crucifix	—
+KE-WM-41185465	2000+	geometry	Gallery elevation, portrait orientation	—
+KE-WM-41185466	2000+	independent check	Withheld from modelling and calibration in this round	—
+KE-WM-41185467	2000+	prior check	Pulpit reversal reserved in prior campaign	—
+KE-WM-41185471	2000+	geometry	Organ, gallery and lower portal axis	—
+KE-WM-41185472	2000+	geometry	Vault and organ axis, lamp overlap	—
+KE-WM-41185473	2000+	detail	Pew ends and tile directions, seats movable	—
+KE-WM-41185474	2000+	detail	Open seat and partition, different finish	—
+KE-WM-41185476	2000+	geometry	Shrine, windows and stalls without aisle	—
+KE-WM-41185480	2000+	geometry	Shrine between chancel and side lights	—
+KE-WM-41185482	2000+	geometry	Side altar with font and paired lights	—
+KE-WM-41185483	2000+	geometry	Winged altar beside stone shaft under ribs	—
+KE-WM-41185485	2000+	geometry	Spire of shrine reaches neighbouring arch	—
+KE-WM-41185486	2000+	geometry	Dark crucifix altar next to vaulted opening	—
+KE-WM-41185487	2000+	geometry	Narrow gilt shrine between window and inscription	—
+KE-WM-41185489	2000+	geometry	Tall statue shrine against arcade, screen at left	—
+KE-WM-41185490	2000+	detail	Check crown and paired supports	—
+KE-WM-41185491	2000+	detail	Dark painting over stone shelf, small cross	—
+KE-WM-41185492	2000+	geometry	Heraldic post and rail against steps	—
+KE-WM-41185493	2000+	detail	Label on gate, route beyond steps unseen	—
+KE-WM-41185494	2000+	detail	Check underside against battlements	—
+KE-WM-41185496	2000+	detail	Reliquary case, position unverified	—
+KE-WM-41185497	2000+	detail	Two spouts bracket carved central panels	—
+KE-WM-41185498	2000+	detail	Single projecting figure before tracery	—
+KE-WM-41185499	2000+	detail	Spout under stacked openwork	—
+KE-WM-41185500	2000+	detail	Spire tips behind parapet, base masked	—
+KE-WM-41185501	2000+	detail	Chain across inscription, compare KE-WM-11083559	—
+KE-WM-41185503	2000+	detail	Same opening as KE-WM-11119418, chained	—
+KE-WM-41185505	2000+	geometry	Twin lancets at projecting corner	—
+KE-WM-41185506	2000+	detail	Two niches flanking corner, ends clipped	—
+KE-WM-41185507	2000+	geometry	Lower paired light under upper window, façade cut at left	—
+KE-WM-41185508	2000+	geometry	Adjacent angle includes paired bridge arches	—
+KE-WM-41185509	2000+	detail	Small slot, banding and ledges	—
+KE-WM-41185511	2000+	geometry	Tall entrance bay to window sill	—
+KE-WM-41185513	2000+	geometry	Projecting north gable and tall shaft	—
+KE-WM-41185514	2000+	context	Roof profile above black foreground	—
+KE-WM-41185515	2000+	context	Night lane, lower masonry in shade	—
+KE-WM-41185516	2000+	context	Blue wash, corner blocked	—
+KE-WM-41185517	2000+	geometry	Compare sky and tiles in bridge openings	—
+KE-WM-42334455	2000+	geometry	Closed leaves and niches, stepped outer face	—
+KE-WM-42334457	2000+	detail	Full figure and labelled plinth, crown	—
+KE-WM-42334458	2000+	detail	Full figure, clasp and sword	—
+KE-WM-42334459	2000+	detail	Draped sceptre and plinth	—
+KE-WM-42334460	2000+	detail	Central figure and open leaf edge	—
+KE-WM-42334461	2000+	detail	Robed figure with shield	—
+KE-WM-4250871	2000+	detail	Lateral altar, dark access obscured	—
+KE-WM-4250888	2000+	geometry	Steep upward gallery overlap, base hidden	—
+KE-WM-4250905	2000+	independent check	Withheld from modelling and calibration in this round	—
+KE-WM-4293789	2000+	context	Spruce masks tower base	—
+KE-WM-4293850	2000+	detail	Vertical overlap of spire and crown	—
+KE-WM-4293891	2000+	context	Crest on plinth against chapel, seasonal planting	—
+KE-WM-4331801	2000+	geometry	Narrow street ends before gable, early cap	—
+KE-WM-4331809	2000+	geometry	Wider wires and vehicles in foreground	—
+KE-WM-4331834	2000+	geometry	Tower projection above pedestrians, early cap	—
+KE-WM-4331855	2000+	geometry	Earlier red cap, trees by tall tower	—
+KE-WM-43503388	2000+	context	Compare roof overlap, garden bed variable	—
+KE-WM-43569501	2000+	geometry	Grey cap, near bronze figure at left	—
+KE-WM-43587403	2000+	geometry	Table and shrine with tabernacle at left	—
+KE-WM-43587730	2000+	geometry	Three arch peaks under small balcony	—
+KE-WM-43591043	2000+	geometry	East axis, pulpit reverse sightline	—
+KE-WM-43592595	2000+	geometry	Open door and narrow window above niche	—
+KE-WM-43596570	2000+	geometry	Oval relative to vault and chancel glass	—
+KE-WM-43598855	2000+	detail	Hoop overlaps rib junction	—
+KE-WM-43599052	2000+	geometry	Pipe rank and upper windows, rail cut	—
+KE-WM-43621679	2000+	detail	Upper cross and lantern, base hidden	—
+KE-WM-43629211	2000+	detail	Upper courses and damp base, wreaths vary	—
+KE-WM-43647808	2000+	detail	Curved frame beside dark leaf	—
+KE-WM-43671266	2000+	geometry	Oblique statue shrine and neighbouring niche	—
+KE-WM-43674207	2000+	geometry	Arch soffits behind rail, top clipped	—
+KE-WM-43679432	2000+	detail	Statue beside steps, portable base possible	—
+KE-WM-43686160	2000+	geometry	Layered reliefs against banded outer walls	—
+KE-WM-43729785	unresolved	context	Night tower glow, date uncertain	Exposure year unverified
+KE-WM-43743100	2000+	geometry	Full window, mural, doors and lateral arches	—
+KE-WM-43791760	2000+	geometry	Tall light and flanking pinnacles	—
+KE-WM-43840734	2000+	geometry	Paired doors below upper niches	—
+KE-WM-443244	historical	repeat	Same plaza scene as KE-WM-33279060, colour differs	Historical chronology only
+KE-WM-47279866	historical	period view	Small west scene beside handwriting	Historical chronology only
+KE-WM-47279868	historical	period view	Shield tomb detail before later ribbons	Historical chronology only
+KE-WM-47279869	historical	period view	Early side view in circular mask	Historical chronology only
+KE-WM-47279870	historical	montage	Floral montage, each inset separate	Historical chronology only
+KE-WM-4761651	2000+	geometry	Gap between two portals, stable high marks	—
+KE-WM-47842715	2000+	context	Tower in darkness, outline uncertain	—
+KE-WM-4785504	2000+	context	Display tram interrupts long approach	—
+KE-WM-4785514	2000+	context	Shield overlap with tiled roof	—
+KE-WM-4785517	2000+	context	Nearer repeat of KE-WM-4785514, changed foliage overlap	—
+KE-WM-4785533	2000+	context	Fountain hides aisle, aim along towers	—
+KE-WM-4841396	historical	period view	Raised garden axis, old paths	Historical chronology only
+KE-WM-49230639	historical	repeat	Same visitors and path as KE-FT-11509	Historical chronology only
+KE-WM-49231043	historical	repeat	Same tram and pedestrian as KE-FT-11566	Historical chronology only
+KE-WM-49231160	historical	repeat	Same square foreground as KE-FT-11569	Historical chronology only
+KE-WM-49480757	historical	repeat	Same edge foliage as KE-FT-24185	Historical chronology only
+KE-WM-49480839	historical	repeat	Same stair crop as KE-FT-24187	Historical chronology only
+KE-WM-49480840	historical	repeat	Same framing and branch pattern as KE-FT-24186	Historical chronology only
+KE-WM-49509040	historical	repeat	Compare KE-FT-25529 framing and clouds	Historical chronology only
+KE-WM-49509059	historical	repeat	Same roof crop as KE-FT-25530	Historical chronology only
+KE-WM-49533037	historical	period view	Early park lamps aligned with Urban Tower	Historical chronology only
+KE-WM-49590243	historical	period view	Shop sign at left, see KE-FT-28478 (1935 or 1940)	Historical chronology only
+KE-WM-49590267	historical	repeat	Same clouds and roofline as KE-FT-28480	Historical chronology only
+KE-WM-4962055	historical	other medium	Stamp, overprint obscures silhouette	Historical chronology only
+KE-WM-49670194	historical	repeat	Same jets and tree as KE-FT-32650	Historical chronology only
+KE-WM-49742113	historical	repeat	Same pedestrians and roofs as KE-FT-40938	Historical chronology only
+KE-WM-49742149	historical	repeat	Same crop family as KE-FT-40939	Historical chronology only
+KE-WM-51350048	2000+	geometry	Full side shrine visible before far arcade	—
+KE-WM-51350737	2000+	detail	Standing relief on projecting base	—
+KE-WM-52660865	historical	period view	Early square and detached tower, tinted	Historical chronology only
+KE-WM-52660871	historical	period view	Vertical garden over central fountain	Historical chronology only
+KE-WM-52660878	historical	period view	South porch and patterned roof, compare KE-HU-1417221	Historical chronology only
+KE-WM-52660891	historical	period view	Compare crowd against KE-WM-115296103	Historical chronology only
+KE-WM-52660927	historical	period view	Monument between two towers	Historical chronology only
+KE-WM-52660931	historical	period view	Chapel above formal beds, tiled roof	Historical chronology only
+KE-WM-53024354	2000+	context	Fountain spray before clock and crossing	—
+KE-WM-53024356	2000+	geometry	Clear paired doors with end tower	—
+KE-WM-53024357	2000+	detail	Carved recess fills frame	—
+KE-WM-53024358	2000+	geometry	Converging verticals to glazed arch	—
+KE-WM-53024359	2000+	detail	Central white figure between doors	—
+KE-WM-53024360	2000+	detail	Skyline finial, little depth	—
+KE-WM-53024361	2000+	detail	Paired door straps and figures, frontal	—
+KE-WM-53024364	2000+	detail	Same group as KE-WM-53024361, threshold cut	—
+KE-WM-53024365	2000+	geometry	Stepped relief extends to sill and wings	—
+KE-WM-53024370	2000+	geometry	Dark crossing lantern, two slopes visible	—
+KE-WM-53025450	2000+	geometry	Roof facets and pinnacles, no base	—
+KE-WM-53025451	2000+	geometry	Clock behind spire, diagonal tiles visible	—
+KE-WM-53025454	2000+	detail	Two adjacent dial housings and corner dome	—
+KE-WM-53025455	2000+	geometry	North gable in shadow, tower exposed	—
+KE-WM-53025457	2000+	detail	Count wings and niches, top clipped	—
+KE-WM-53025458	2000+	geometry	Chancel ribs against tower-like tabernacle	—
+KE-WM-53025459	2000+	independent check	Withheld from modelling and calibration in this round	—
+KE-WM-53025462	2000+	detail	Interior pair beneath gilt vines, unlocated	—
+KE-WM-53025463	2000+	detail	Lower pair surrounded by four scenes	—
+KE-WM-53025465	2000+	geometry	Winged panels beneath arched superstructure	—
+KE-WM-53025467	2000+	geometry	Compare KE-WM-43743100, diagonal glare	—
+KE-WM-53025468	2000+	geometry	Planters mask lower jambs	—
+KE-WM-53025469	2000+	geometry	Cafe covers lower buttress	—
+KE-WM-53025470	2000+	geometry	Adjacent framing to KE-WM-53025468	—
+KE-WM-53025496	2000+	geometry	Faceted neck and short side projections	—
+KE-WM-53083926	2000+	context	Trees interrupt procession axis	—
+KE-WM-53083927	2000+	context	Nearer crop than KE-WM-53083926	—
+KE-WM-53083929	2000+	context	Warm floodlight, base faint	—
+KE-WM-53083930	2000+	context	Tighter landmark grouping, same visit	—
+KE-WM-53530612	2000+	context	Leaf canopy masks gabled base	—
+KE-WM-53530624	2000+	geometry	Turret and two window levels intersect	—
+KE-WM-53531479	unresolved	geometry	Stepped paired portal below pointed gable	Exposure year unverified
+KE-WM-54295899	2000+	context	Portal in low light on wet street	—
+KE-WM-54320644	2000+	geometry	Paired doors from side, colour cast	—
+KE-WM-54320666	2000+	detail	Relief depth from below, purple cast	—
+KE-WM-54460901	2000+	detail	Tiered curves, crest clipped	—
+KE-WM-54460915	2000+	geometry	Recess from below, door feet clipped	—
+KE-WM-54460921	2000+	detail	Paired portal statues and feet visible	—
+KE-WM-54460934	2000+	geometry	Lamp bases and outer buttress visible	—
+KE-WM-54461165	2000+	geometry	Low fence and chapel return beside portal	—
+KE-WM-54464855	unresolved	context	Apse seen past flag and dark foreground	Exposure year unverified
+KE-WM-54777435	2000+	geometry	Trace below pinnacles past lamp	—
+KE-WM-54777718	2000+	geometry	Red roof and wrapped doorway, date-limited	—
+KE-WM-56577812	2000+	geometry	Grey roof in front of dial, foreground low bay	—
+KE-WM-56577813	2000+	geometry	Whole gable face, little perspective	—
+KE-WM-56577814	2000+	geometry	Parapet and pointed cap rise behind gable	—
+KE-WM-56577815	2000+	detail	Red lozenges against single dial	—
+KE-WM-57062915	2000+	context	Glare at left, corner outline only	—
+KE-WM-57105590	2000+	geometry	Grey cap after works, lower dial and entry	—
+KE-WM-57105597	2000+	geometry	Wider post-works face behind tree	—
+KE-WM-57758781	2000+	geometry	Two mouths and yokes in same frame	—
+KE-WM-57760237	2000+	geometry	Both bridge slots reveal sky	—
+KE-WM-58693772	2000+	context	Two-tone temporary wash	—
+KE-WM-59066376	2000+	context	Red light, no surface colour	—
+KE-WM-61837494	2000+	detail	Horizontal inscription, no scale	—
+KE-WM-61837914	2000+	detail	Tall plaque beneath worn shield	—
+KE-WM-61979659	2000+	geometry	White work panels at base, chapel overlap	—
+KE-WM-61979660	2000+	independent check	Withheld from modelling and calibration in this round	—
+KE-WM-62262737	2000+	context	Nearer lighting repeat, arch silhouette	—
+KE-WM-62433534	2000+	geometry	Carpet added beside inscription, compare KE-WM-41185487	—
+KE-WM-62784558	2000+	detail	Near bell occludes second yoke	—
+KE-WM-62785083	2000+	detail	Head partly buried by beam	—
+KE-WM-62785296	2000+	detail	Opening identifies support side only	—
+KE-WM-62832208	2000+	geometry	Portrait and carpet below windows, compare KE-WM-41185482	—
+KE-WM-62832582	2000+	detail	Blue triptych below partial light	—
+KE-WM-62833428	2000+	geometry	Table before winged relief, chancel behind	—
+KE-WM-62834174	2000+	geometry	Oblique return of KE-WM-41185489, green cloth	—
+KE-WM-62875380	2000+	detail	Votive tablets beside door, labels small	—
+KE-WM-62894954	2000+	geometry	Shrine left of carved support and glazing	—
+KE-WM-62898223	2000+	geometry	Organ bottom apparent, foreground cropped	—
+KE-WM-62900788	2000+	detail	Narrow chapel recess with framed group	—
+KE-WM-62967360	2000+	geometry	Curved table and ribs behind open panels	—
+KE-WM-64118188	2000+	geometry	Foreshortened brackets need opposite face	—
+KE-WM-64118191	2000+	geometry	Tile slopes either side of stepped gable	—
+KE-WM-64118197	2000+	detail	Banded and cross shields together	—
+KE-WM-64118200	2000+	geometry	Grey cap with base clipped, magnetic reading contradicts direction	—
+KE-WM-64118203	2000+	context	Warm cap colour, compare same-day KE-WM-64118200	—
+KE-WM-64118204	2000+	geometry	Gap between pierced crown and main tower	—
+KE-WM-64118206	2000+	detail	Hinges and five figures, feet cut	—
+KE-WM-6566630	historical	period view	Light canopy below square tower	Historical chronology only
+KE-WM-6576744	2000+	geometry	Oblique tomb gap, early vase	—
+KE-WM-6768680	historical	other medium	Town drawing, schematic walled block	Historical chronology only
+KE-WM-68177124	2000+	geometry	Taller crest and flanking shaft visible	—
+KE-WM-68185331	2000+	geometry	Dark spired shrine between opposing arches	—
+KE-WM-68927919	2000+	other medium	Carved representation, no dimensional control	—
+KE-WM-6904049	historical	period view	Sepia street, cart at right	Historical chronology only
+KE-WM-6910505	historical	other medium	Twin-spire design unlike built state	Historical chronology only
+KE-WM-70147617	2000+	context	Chancel lit, dark pews and low aisle	—
+KE-WM-72616477	historical	other medium	Lithograph predates major rebuild	Historical chronology only
+KE-WM-72762333	2000+	context	Moonlit square, dark tree cover	—
+KE-WM-7322789	historical	other medium	Symmetric tall spires unlike built state	Historical chronology only
+KE-WM-7322853	historical	other medium	Historic elevation, truncated broad tower	Historical chronology only
+KE-WM-7322929	2000+	other medium	Illustrated screen lacks reliable scale	—
+KE-WM-73485574	2000+	geometry	Whole south bay, lower right blocked	—
+KE-WM-73485611	2000+	context	Ordinary fountain alignment, moving water	—
+KE-WM-7368335	historical	context	Tram blocks lower city, tips visible	Historical chronology only
+KE-WM-73712384	2000+	detail	Shield bearer close crop	—
+KE-WM-73712395	2000+	detail	Bearded figure cropped at chest	—
+KE-WM-73712464	2000+	detail	Crowned head, lower body cut	—
+KE-WM-7700014	historical	other medium	Painted plaza before rebuilding	Historical chronology only
+KE-WM-7898660	unresolved	context	Roof light around chancel, date unknown	Exposure year unverified
+KE-WM-80649081	2000+	geometry	End buttresses, spire and tower in one view	EXIF original 2019-06-08 differs from catalogue
+KE-WM-80657205	2000+	independent check	Withheld from modelling and calibration in this round	—
+KE-WM-80657295	2000+	detail	Relief and door head trim	—
+KE-WM-80657359	2000+	detail	Upper relief crop, same date as KE-WM-80657295	—
+KE-WM-80657419	2000+	detail	Lower relief crop, same date as KE-WM-80657295	—
+KE-WM-80657521	2000+	geometry	Tall tower, narrow crop hides street	—
+KE-WM-80918709	2000+	detail	Corner cupola and both dials	—
+KE-WM-81303443	2000+	geometry	Arch over three clear tombs	—
+KE-WM-81312446	2000+	detail	Warmer shield tomb, lateral position open	—
+KE-WM-81480719	2000+	detail	Fabric differs from KE-WM-11119222	—
+KE-WM-81651283	2000+	context	Tree growth masks roof edges	—
+KE-WM-81651288	2000+	geometry	Lantern slats and flanking battlements	—
+KE-WM-8189793	2000+	geometry	Red cap earlier, see both parapets	—
+KE-WM-82595370	2000+	geometry	Street alignment and lamp against tower	—
+KE-WM-82595373	2000+	geometry	Two shop rows converge at tower edge	—
+KE-WM-82658970	2000+	detail	Gold grille silhouetted at glass	—
+KE-WM-82658971	2000+	geometry	Reverse sightline under hanging rays	—
+KE-WM-82658972	2000+	detail	Spoke pattern from below, height unknown	—
+KE-WM-8359881	2000+	geometry	Tower juxtaposition, temporary fence at bottom	—
+KE-WM-852752	historical	other medium	Check edition before using vault grid	Historical chronology only
+KE-WM-8540696	2000+	geometry	Chapel masks flank beneath red cap	—
+KE-WM-88964298	2000+	geometry	Garden path and roof lattice overlap	—
+KE-WM-93843435	2000+	geometry	Shop rhythm, long street depth	—
+KE-WM-95265658	2000+	geometry	Strong convergence, side pavement visible	—
+KE-WM-95614690	2000+	geometry	Loose chairs before shrine, movable	—
+KE-WM-95615277	2000+	detail	Whole four-light panel, compare KE-WM-38403670	—
+KE-WM-98108440	2000+	panorama	Wide skyline sweep above theatre	—
+KE-WM-99516976	2000+	context	Projected pattern changes apparent masonry	—
+KE-WM-99548118	2000+	context	Downward street corner, precise spot unknown	—
+KE-WM-99548774	2000+	context	Downward paving view, camera height uncertain	—

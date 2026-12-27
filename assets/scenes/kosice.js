@@ -4,7 +4,7 @@ import {construction} from '../architecture/batch.js';
 import {sample} from '../architecture/resolve.js';
 import {buildFront} from '../architecture/townhouse.js';
 import {elevation,turn,wall,hip} from '../architecture/stonework.js';
-import {buildElisabeth} from '../architecture/ke-elisabeth.js';
+import {buildElisabeth,elisabeth} from '../architecture/ke-elisabeth.js';
 import {civicLibrary} from '../materials/civic.js';
 import {gardenTree} from '../vegetation/study-tree.js';
 import {shrub} from '../vegetation/shrubs.js';
@@ -285,7 +285,7 @@ export function compose({materials=true}={}){
   layer('Hlavná',b=>houses.forEach(h=>streetFront(b,h)));
   layer('St Michael',chapel);
   layer('Urban Tower',urbanTower);
-  layer('St Elisabeth',buildElisabeth);
+  layer('St Elisabeth',buildElisabeth).userData.assetId=elisabeth.assetId;
   const park=new T.Group();group.add(park);parts.Trees=park;
   // Reuse three crowns across the mapped positions. Sizes and species are illustrative.
   const kinds=['lime','oak','lime'].map((kind,i)=>gardenTree(kind,i,0,0,1));

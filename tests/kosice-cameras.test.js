@@ -4,11 +4,20 @@ import assert from 'node:assert/strict';
 import {PerspectiveCamera,Vector3,Raycaster} from 'three';
 import {kosicePhotos,readKosice} from '../places/sk/localities/kosice/inventory.mjs';
 import {cathedralViews,registerCathedral,meanError} from '../places/sk/localities/kosice/register.mjs';
+import {partAt} from '../assets/architecture/batch.js';
+import {cathedralId} from '../assets/architecture/ke-elisabeth-parts.js';
 import {compose,shots} from '../assets/scenes/kosice.js';
 import {cameraRecord,place} from '../apps/asset-lab/landmark-view.js';
 import {cathedral,clamp,siteIndex,project,refine} from '../apps/asset-lab/landmark-camera.js';
 
 const views=registerCathedral();
+// Freeze the two historic comparison manifests. Later cameras cannot be
+// counted as inspected by a review made before they were measured.
+const firstStudies=[
+  'WM-192132','WM-11372359','WM-8189793','WM-11119443','WM-11314642','WM-11395408',
+  'WM-192136','WM-11083245','FM-335231','FM-335233','WM-62898223','WM-43599052',
+  'WM-43591043','WM-130153898','WM-41185467','WM-81303443','FM-335215','FM-335230','WM-11314964'
+].map(k=>'KE-'+k);
 const addedAngles={
   'KE-WM-73485574':[648,1000],
   'KE-WM-41185465':[2136,3216], // Portrait once the browser applies EXIF orientation.
@@ -18,8 +27,8 @@ const addedAngles={
 test('cathedral camera measurements and independent marks use the uncropped image and metre frame',()=>{
   const {sets,ids}=readKosice();
   assert.deepEqual(sets.find(s=>s.name==='Cathedral · camera studies').ids,views.map(v=>v.id));
-  assert(views.filter(v=>v.interior).length>=5);
-  assert(views.filter(v=>!v.interior).length>=8);
+  assert(views.filter(v=>v.interior).length>=20);
+  assert(views.filter(v=>!v.interior).length>=20);
   const camera=new PerspectiveCamera();
   for(const v of views){
     const {id,site,points,checks,width,height,aspect,pose}=v;
@@ -34,6 +43,10 @@ test('cathedral camera measurements and independent marks use the uncropped imag
     const record=cameraRecord(v,v,'Fitted');
     assert.deepEqual(record.camera.eye,pose.slice(0,3));
     assert.equal(record.grid.frame,'ke-square');
+    assert.equal(record.assetId,cathedralId);
+    assert.equal(record.partId,v.partId);
+    assert.equal(cameraRecord(v,{pose,aspect,width},'User').partId,v.partId);
+    assert(v.partId.startsWith(cathedralId+(v.interior?'.interior.':'.exterior.')),id);
     assert.equal(record.grid.epsg,undefined);
     assert.equal(view.aspect,width/height);
     const used=new Set();
@@ -53,14 +66,28 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
   const {group,parts,dispose}=compose({materials:false});
   group.updateMatrixWorld(true);
   try{
+    const church=parts['St Elisabeth'],paths=new Set();
+    assert.equal(church.userData.assetId,cathedralId);
+    for(const object of church.children){
+      const g=object.geometry,runs=g.userData.parts;
+      assert.equal(runs?.[0]?.first,0,object.name);
+      for(const [i,run] of runs.entries()){
+        const next=runs[i+1]?.first??g.index.count/3;
+        assert(next>run.first&&Number.isInteger(next));
+        assert.equal(partAt({object,faceIndex:next-1}),run.id);
+        assert.match(run.id,/^sk\.kosice\.ke-elisabeth\.(interior|exterior)(\.[a-z][a-z-]*)+$/);
+        paths.add(run.id);
+      }
+    }
+    for(const v of cathedralViews())assert(paths.has(v.partId),v.id+' · '+v.partId);
     for(const v of views){
       const {eye,target}=cameraRecord(v,v,'Fitted').camera;
       const p=new Vector3(...eye);
       const [hit]=new Raycaster(p,new Vector3(...target).sub(p).normalize()).intersectObject(group,true);
-      assert.equal(hit?.object.parent,parts['St Elisabeth'],v.id);
+      assert(hit?.object.parent===church,v.id);
+      assert(paths.has(partAt(hit)),v.id);
       assert(hit.distance>2,v.id);
     }
-    const church=parts['St Elisabeth'];
     // The low north dial projects beyond the tower. The two stages on
     // each side of the west gable must remain open through the wall.
     const [dial]=new Raycaster(new Vector3(20,13.786,-32),new Vector3(0,0,1)).intersectObject(church);
@@ -148,13 +175,13 @@ test('estimated studies use real inventory IDs, independent poses and the same v
   const {ids}=readKosice(),all=cathedralViews(),unfitted=all.filter(v=>!v.points);
   assert.equal(new Set(all.map(v=>v.id)).size,all.length);
   assert.deepEqual(all.filter(v=>v.points),views);
-  for(const id of ['KE-WM-41185467','KE-WM-130153898','KE-WM-81303443','KE-FM-335215','KE-FM-335230','KE-WM-11314964'])
+  for(const id of ['KE-WM-41185467','KE-WM-130153898','KE-WM-11314964'])
     assert(unfitted.some(v=>v.id===id),id);
   for(const [id,[width,height]] of Object.entries(addedAngles)){
-    const study=unfitted.find(v=>v.id===id);
+    const study=views.find(v=>v.id===id);
     assert(study,id);
     assert.equal(study.aspect,width/height,id);
-    assert.equal(study.checks,undefined,id);
+    assert(study.checks.length>=2,id);
   }
   const {group,parts,dispose}=compose({materials:false});
   group.updateMatrixWorld(true);
@@ -177,7 +204,7 @@ test('estimated studies use real inventory IDs, independent poses and the same v
     const down=new Vector3(0,-1,0);
     const church=parts['St Elisabeth'];
     for(const id of ['KE-WM-11243155','KE-WM-81303443']){
-      const eye=unfitted.find(v=>v.id===id).pose;
+      const eye=views.find(v=>v.id===id).pose;
       const [floor]=new Raycaster(new Vector3(...eye),down).intersectObject(church);
       assert(floor.object.name.endsWith('limestoneFlags'),id);
       assert(Math.abs(floor.point.y+5.1)<.01,id);
@@ -188,7 +215,7 @@ test('estimated studies use real inventory IDs, independent poses and the same v
       const [step]=new Raycaster(new Vector3(38.6+dx,y+.08,3.91),down,0,.1).intersectObject(church);
       assert(step&&Math.abs(step.point.y-y)<.01,'Missing landing '+j);
     }
-    const crypt=unfitted.find(v=>v.id==='KE-WM-81303443');
+    const crypt=views.find(v=>v.id==='KE-WM-81303443');
     assert(crypt.pose[1]<0);
     assert(clamp(crypt.pose[1],1)>0,'preserve village limits');
     for(const direction of [-1,1]){
@@ -231,16 +258,16 @@ function checkReview(round,ids){
 
 test('both judgments survive for every camera and renderer of the two original reviews',()=>{
   const report=readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/reviews/review-2026.md',import.meta.url),'utf8');
-  const ids=[...Object.keys(shots),...cathedralViews().map(v=>v.id).filter(id=>!(id in addedAngles))];
+  const ids=[...Object.keys(shots),...firstStudies];
   const phases=report.split(/^## Phase \d+ · /m).slice(1);
   assert.equal(phases.length,2);
   for(const phase of phases)checkReview(phase,ids);
 });
 
-test('five cathedral rounds compare both renderers, ending with every current camera',()=>{
+test('five prior cathedral rounds compare both renderers and end with all 23 original studies',()=>{
   const report=readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/reviews/rounds-2026.md',import.meta.url),'utf8');
   const rounds=report.split(/^## Round \d+ · /m).slice(1);
-  const views=cathedralViews().map(v=>v.id);
+  const views=[...firstStudies,...Object.keys(addedAngles)];
   const focus=[
     ['WM-192136','WM-11372359','WM-130153898','WM-11314642'],
     ['WM-11083245','WM-11119443','WM-8189793','WM-192136','WM-11314642'],
@@ -251,4 +278,16 @@ test('five cathedral rounds compare both renderers, ending with every current ca
   assert.equal(rounds.length,5);
   focus.forEach((keys,i)=>checkReview(rounds[i],keys.map(key=>'KE-'+key)));
   checkReview(rounds[4],[...Object.keys(shots),...views]);
+});
+
+test('all 676 audit decisions map to sources, independent frames stay out of the solver',()=>{
+  const register=readKosice();
+  const audit=readFileSync(new URL('../evidence/collections/kosice/cathedral-audit.tsv',import.meta.url),'utf8')
+    .trim().split('\n').slice(1).map(row=>row.split('\t'));
+  assert.deepEqual(audit.map(([id])=>id),[...register.review.keys()]);
+  const check=new Set(audit.filter(r=>r[2]==='independent check').map(r=>r[0]));
+  assert.equal(check.size,10);
+  for(const {id} of views)assert(!check.has(id),id);
+  const assigned=JSON.parse(readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json',import.meta.url)));
+  assert.deepEqual(new Set(assigned.sources.filter(s=>s.use==='compare').map(s=>s.camera)),new Set(views.map(v=>v.id)));
 });

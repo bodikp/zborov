@@ -1,5 +1,6 @@
 // St Elisabeth, rebuilt state. All levels here are model parameters above
 // nominal paving. See the 2026 decisions for the limits of each reconstruction.
+import {identify} from './ke-elisabeth-parts.js';
 import {fittings} from './ke-elisabeth-fittings.js';
 import {turn,elevation,wall} from './stonework.js';
 const bronze=0x70543b,stone='bandStone',chalk=0xe6e1d8,ash=0x9e948e,grey=0x817773,
@@ -76,14 +77,17 @@ function arcades(batch,southWall){
   const d=elevation(batch);
   const stations=[24,28.6,33.2,44.2,49.9,55.65,61.4];
   for(const side of [-1,1]){
+    identify(batch,'interior.nave.arcades');
     for(const x of stations){
       pier(batch,x,axis+side*5.14,true);
       if(side<0||x<61.4)pier(batch,x,axis+side*10.48,false);
     }
     for(let j=1;j<stations.length;j++){
       const left=stations[j-1],right=stations[j],cross=j===3;
+      identify(batch,cross?'interior.crossing.vault':'interior.nave.vault');
       if(side===1)cell(batch,left,right,axis-5.18,axis+5.18,cross?'crossing':'nave');
       if(cross){
+        identify(batch,side===1?'interior.transept.south':'interior.transept.north');
         const z=axis+side*10.38;
         cell(batch,z-5.2,z+5.2,-right,-left,'arm');
         for(const x of [left,right]){
@@ -110,6 +114,7 @@ function arcades(batch,southWall){
         glass(end,0,13.95,4.71,8.1,4);
         continue;
       }
+      identify(batch,side===1?'interior.aisle.south':'interior.aisle.north');
       const z=axis+side*5.13;
       d.box('skim',chalk,(left+right)/2,17.96,z-side*.153,right-left,11.5,.113);
       d.box(stone,ash,(left+right)/2,12.58,z-side*.24,right-left,.135,.191);
@@ -356,6 +361,7 @@ function gallery(batch){
       f.strip(stone,chalk,[u+sign*.317,7.19+t*.127],[u+sign*.199,7.19],z,.081);
     }
   }
+  identify(batch,'interior.gallery.west.organ');
   // Each pipe has an open rim, foot and mouth. The two outer ranks sit
   // behind the projecting principal towers.
   const pipe=(u,top,base,r,depth)=>{
@@ -494,6 +500,7 @@ function southGallery(batch){
     g.ring(stone,chalk,i*.74,8.21,.17,.359,.09,14);
     g.box(stone,ash,i*.74+.347,8.24,.132,.095,1.024,.158);
   }
+  identify(batch,'interior.gallery.south.calvary');
   g.box('joinery',ebony,0,10.64,.071,.147,3.84,.176);
   g.box('joinery',ebony,0,11.67,.071,2.41,.153,.171);
   figure(batch,g,0,9.76,.18,2.11,0xd1b287);
@@ -502,6 +509,7 @@ function southGallery(batch){
     figure(batch,g,s*1.181,8.64,.225,1.75,s<0?0x692419:gold);
   }
 
+  identify(batch,'interior.gallery.south.stair');
   // The narrower screen visible above the oratory. Only the visible
   // winding steps are inferred here. Its upper destination is unknown.
   const stair=face(batch,x+.81,z,pi);
@@ -623,13 +631,22 @@ function benches(batch){
 
 export function interior(batch,southWall){
   const d=elevation(batch);
+  identify(batch,'interior.nave.pavement');
   d.box('diagonalFlags',0xffffff,39,.02,axis,45,.07,30.98);
   d.box('diagonalFlags',0xffffff,38.6,.02,3.8,10.68,.07,5.16);
+  identify(batch,'interior.nave.arcades');
   arcades(batch,southWall);
+  identify(batch,'interior.choir');
   sanctuary(batch);
+  identify(batch,'interior.gallery.west');
   gallery(batch);
+  identify(batch,'interior.choir.high-altar');
   altar(batch,65,axis,1);
-  for(const s of [-1,1])altar(batch,54.74,axis+7.76*s,.51);
+  for(const s of [-1,1]){
+    identify(batch,s<0?'interior.aisle.north.altar':'interior.aisle.south.altar');
+    altar(batch,54.74,axis+7.76*s,.51);
+  }
+  identify(batch,'interior.choir.presbytery');
   // A small platform and reading desk stand forward of the retable.
   d.box(stone,ash,57.6,.158,axis,3.7,.24,8.73);
   d.box('skim',0x763a33,57.6,.287,axis,3.6,.019,8.41);
@@ -671,8 +688,11 @@ export function interior(batch,southWall){
     f.strip('joinery',0x48682c,[0,.32],[u*.48,.62+.32*v],.08*j/17,.103);
     if(j%3===0)f.ring('skim',j%2?0xf4efcc:0xccdd74,u*.33,.819+.21*v,.09,.088,.118,8);
   }
+  identify(batch,'interior.nave.pulpit');
   pulpit(batch);
+  identify(batch,'interior.gallery.south');
   southGallery(batch);
+  identify(batch,'interior.nave.pews');
   benches(batch);
   fittings(batch);
 }

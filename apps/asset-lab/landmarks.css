@@ -84,3 +84,5 @@ summary{cursor:pointer;color:var(--ink);padding:5px 0}
 
 .studyNav ~ .photoBar .wordmark { display:none }
 .studyNav ~ .photoBar span { border:0; padding:0 }
+
+#partId{font-size:11px;overflow-wrap:anywhere;user-select:all}

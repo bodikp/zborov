@@ -59,3 +59,27 @@ Compared the same MP-181 aerial window with the recomposed square. The projectin
 ## Third study · roof check
 
 Reopened the same 595 × 475 window of MP-181 against the updated overhead render. The chapel roof runs obliquely across the lower right with a dark lattice and a projection at the west end. The main church has much lighter lower roofs and a narrower patterned porch returning to the transept. The model still renders the lower roofs too dark. The new lantern profile and dial housings require a street view. The aerial crop clips the north tower. No new height inference or change to the ridge fit follows from this comparison.
+
+## Check the built surface
+
+Add `--compare` to the command above. The [model sampler](roof-surface.mjs) projects the actual exterior triangles onto the same local x,z cell centres and takes the top intersection. It groups samples under the part IDs used for picking and camera subjects. No interpolation or registration shift is applied. Bias is model minus DMP above terrain. Units are metres. The December 27 baseline used the two cuts identified above.
+
+| Part | Centres | Median bias | Median absolute error | 90th percentile absolute error |
+| --- | ---: | ---: | ---: | ---: |
+| `aisles` | 641 | -0.59 | 0.73 | 8.07 |
+| `apse` | 141 | 0.01 | 0.37 | 1.76 |
+| `nave.clerestory` | 15 | 0.31 | 0.98 | 4.87 |
+| `roof` | 725 | -0.10 | 0.23 | 1.18 |
+| `roof.crossing-spire` | 12 | -4.59 | 4.59 | 8.36 |
+| `tower.matthias` | 81 | -0.59 | 0.59 | 9.77 |
+| `tower.sigismund` | 104 | 2.38 | 3.74 | 14.37 |
+| `transept.north` | 10 | -0.76 | 3.81 | 11.17 |
+| `transept.north.portal` | 11 | -12.12 | 12.12 | 21.30 |
+| `transept.south` | 55 | -0.73 | 0.89 | 4.63 |
+| `transept.south.portal` | 5 | -9.77 | 9.77 | 17.59 |
+| `west` | 13 | 3.16 | 4.93 | 14.93 |
+| `west.portal` | 8 | -6.64 | 6.64 | 13.34 |
+
+The search rectangle is x from 12 to 76 and z from −30 to 15. Of the grid centres at least 8 m above terrain, 156 do not meet cathedral geometry. Six samples of model surfaces 8 m or higher fall above lower grid values. Other buildings, trees, eaves and interpolation mix at this scale. The grid informed the original roof planes, so those residuals measure consistency. They cannot validate the model independently.
+
+The main roof and apse agree best. Look closer at Žigmund’s dome and the break from the tower into the west front. Compare the twelve crossing cells individually before changing the finial height. Their negative bias can also arise from a slender taper, a shifted axis or an interpolated spire. Mixed cells around projecting doors and buttresses are unsuitable for setting the portal height. Use opposing photographs for mouldings and accept any revision only after checking neighbouring parts and the aerial outline.

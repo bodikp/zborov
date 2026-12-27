@@ -19,7 +19,7 @@ This selection covers the envelope, approaches, nave, side spaces, furnishings, 
 | [LM-KE02](https://sk.wikipedia.org/wiki/D%C3%B3m_sv%C3%A4tej_Al%C5%BEbety) | — | — | Exterior dimensions, nave and tower heights are secondary estimates. No sections or floor datums. |
 | [KE-WM-192132](https://commons.wikimedia.org/wiki/File:Kosice_-_St._Elisabeth_Cathedral_1.JPG) | 2004-08 | Fitted | South elevation, stacked windows, projecting transept and darker stone around the south-west tower. |
 | [KE-WM-192154](https://commons.wikimedia.org/wiki/File:Kosice_-_St._Elisabeth_Cathedral_-_North_tower.JPG) | 2004-08 | — | Dark bulb, gilded ribs, lantern and cross. The crop omits the stone shaft. |
-| [KE-WM-10959273](https://commons.wikimedia.org/wiki/File:Pohlad_od_juhu_Dom_-_Kosice.jpg) | 2010-07-12 | — | Elevated southern angle separates the red patterned roof, crossing spire, chapel and chevet. |
+| [KE-WM-10959273](https://commons.wikimedia.org/wiki/File:Pohlad_od_juhu_Dom_-_Kosice.jpg) | 2010-07-12 | Fitted | Elevated southern angle separates the red patterned roof, crossing spire, chapel and chevet. |
 | [KE-WM-11083245](https://commons.wikimedia.org/wiki/File:SevernyPortal.jpg) | 2010-07-31 | Fitted | Paired north doors under a deep moulded arch. Carving and individual figures unresolved. |
 | [KE-WM-11119443](https://commons.wikimedia.org/wiki/File:Ju%C5%BEn%C3%BD%C5%A0t%C3%ADt.jpg) | 2010-07-31 | Fitted | South transept gable, openwork parapet and large window. Upward perspective. |
 | [KE-WM-11314727](https://commons.wikimedia.org/wiki/File:Glazovan%C3%A1%C5%A0krid%C4%BEaKo%C5%A1ice.jpg) | 2010-08-20 | — | Scalloped courses, ochre lozenges and pale infill on a multicoloured glazed roof. No tile dimensions. |
@@ -32,9 +32,9 @@ This selection covers the envelope, approaches, nave, side spaces, furnishings, 
 | [KE-WM-11119484](https://commons.wikimedia.org/wiki/File:DetailSv%C3%A4tyne.jpg) | 2010-07-31 | — | Tall chancel window, narrow service turret and projecting buttress. |
 | [KE-WM-11314964](https://commons.wikimedia.org/wiki/File:Zdru%C5%BEen%C3%A9Schody.jpg) | 2010-08-20 | Estimated | Paired stair detail. Stone treads, central joint and perforated parapet visible in the detail. The full flight is outside the frame. |
 | [KE-WM-11355024](https://commons.wikimedia.org/wiki/File:Poh%C4%BEadzKr%C3%A1%C4%BEovsk%C3%A9hoOrat%C3%B3ria.jpg) | 2010-08-20 | — | Oratory looks across the church from behind the rood group. The lower stair is hidden. |
-| [KE-WM-11119311](https://commons.wikimedia.org/wiki/File:KlenbaSv%C3%A4tyne.jpg) | 2010-07-31 | — | Sanctuary lozenges extend into ribs radiating above the east lights. |
+| [KE-WM-11119311](https://commons.wikimedia.org/wiki/File:KlenbaSv%C3%A4tyne.jpg) | 2010-07-31 | Fitted | Sanctuary lozenges extend into ribs radiating above the east lights. |
 | [KE-WM-11119092](https://commons.wikimedia.org/wiki/File:Ju%C5%BEn%C3%A9Lode.jpg) | 2010-07-31 | — | Pier statue and mural. Only a fragment of rib is visible at top left. |
-| [KE-WM-131361300](https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_D%C3%B3m_sv._Al%C5%BEbety_-_kazate%C4%BEnica_-1.jpg) | 2023-04-26 | — | Pale carved pulpit basket below a tall timber canopy. |
+| [KE-WM-131361300](https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_D%C3%B3m_sv._Al%C5%BEbety_-_kazate%C4%BEnica_-1.jpg) | 2023-04-26 | Fitted | Pale carved pulpit basket below a tall timber canopy. |
 | [KE-WM-82658971](https://commons.wikimedia.org/wiki/File:Interi%C3%A9r_kostola.1.jpg) | 2019-09-23 | — | Crossing boss and intersecting ribs. Ignore suspended ornaments for the fit. |
 | [KE-WM-43598855](https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_D%C3%B3m_sv%C3%A4tej_Al%C5%BEbety_-_interi%C3%A9r_%285%29.jpg) | 2015-09-23 | — | A chandelier masks much of the web. Warm fields between grey ribs. |
 | [KE-WM-43599052](https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_D%C3%B3m_sv%C3%A4tej_Al%C5%BEbety_-_interi%C3%A9r_%286%29.jpg) | 2015-09-23 | Fitted | Low view into the organ case. A central arch separates the pipes. |
@@ -43,26 +43,26 @@ This selection covers the envelope, approaches, nave, side spaces, furnishings, 
 | [KE-WM-8189793](https://commons.wikimedia.org/wiki/File:Cathedralkosice.JPG) | 2002 | Fitted | Oblique separates the south porch from the high transept behind. |
 | [KE-WM-11372359](https://commons.wikimedia.org/wiki/File:D%C3%B3m_a_Kostol_sv%C3%A4t%C3%A9ho_Michala.JPG) | 2010-05-23 | Fitted | Chapel east of the porch in projection. Tree hides the base. |
 | [KE-WM-11395408](https://commons.wikimedia.org/wiki/File:D%C3%B3m_sv%C3%A4tej_Al%C5%BEbety_changed.jpg) | 2010-09-06 | Fitted | Second western view with cropped south tower. Street furniture obscures doors. |
-| [KE-FM-335234](https://www.freemap.sk/#map=17/48.720329/21.258204&layers=X~I&show=gallery-viewer/335234) | 2021-09-01 | — | Pulpit steps and canopy. Distinct from the paired royal stair. |
+| [KE-FM-335234](https://www.freemap.sk/#map=17/48.720329/21.258204&layers=X~I&show=gallery-viewer/335234) | 2021-09-01 | Fitted | Pulpit steps and canopy. Distinct from the paired royal stair. |
 | [MP-166](https://www.gku.sk/files/gku/produkty-sluzby/na-stiahnutie/klad_ml_ortofoto_shp.zip) | — | — | Sheet extent for registration. |
 | [MP-181](https://opendata.skgeodesy.sk/static/Ortofotomozaika_SR/3_cyklus_2023-2025/Ortofoto_2025_vychod_rgb_1.zip) | 2025 | — | KOSICE_5-9 RGB. Roof junctions and shadows, with relief displacement. |
 | [MP-182](https://opendata.skgeodesy.sk/static/LLS/DMR5/DMR5_0_sjtsk03_bpv.zip) | — | — | 1 m bare-earth grid. Values under the church interpolate the ground. |
 | [MP-183](https://opendata.skgeodesy.sk/static/LLS/DMP1/DMP1_0_sjtsk03_bpv.zip) | — | — | 1 m first-surface grid. Differencing against MP-182 gives the roof profile, with mixed cells at edges. |
-| [KE-DSA-07](https://domsvalzbety.sk/galeria/) | — | — | North pulpit, hanging oval, warm diagonal floor, dark pews and red seats. Check against the Freemap visit. |
-| [KE-DSA-09](https://domsvalzbety.sk/galeria/) | — | — | Elevated eastward view separates the suspended lights from the altar and side furnishings. |
+| [KE-DSA-07](https://domsvalzbety.sk/galeria/) | — | Fitted | North pulpit, hanging oval, warm diagonal floor, dark pews and red seats. Check against the Freemap visit. |
+| [KE-DSA-09](https://domsvalzbety.sk/galeria/) | — | Fitted | Elevated eastward view separates the suspended lights from the altar and side furnishings. A railed floor opening appears near the sanctuary. Date, destination and any connection to the crypt are unknown. |
 | [KE-DSA-26](https://domsvalzbety.sk/galeria/) | — | — | Timber spires flank the open centre, gilded fretwork projects beyond the pipe ranks. |
 | [KE-DSA-30](https://domsvalzbety.sk/galeria/) | — | — | Open altar wings. Two by three painted scenes on each side of three central figures. |
 | [KE-FM-335230](https://www.freemap.sk/#map=17/48.720337/21.25816&layers=X~I&show=gallery-viewer/335230) | 2021-09-01 | Estimated | Sanctuary steps, free-standing table, gold filigree and narrow windows behind the retable. |
-| [KE-WM-43587403](https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_D%C3%B3m_sv%C3%A4tej_Al%C5%BEbety_-_interi%C3%A9r_%281%29.jpg) | 2015-09-23 | — | Oblique view of the altar table, back panels and left tabernacle. Check dated hangings separately. |
-| [KE-WM-43674207](https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_D%C3%B3m_sv%C3%A4tej_Al%C5%BEbety_-_interi%C3%A9r_%289%29.jpg) | 2015-09-23 | — | Pier statues, small finials and pointed gables under the gallery parapet. |
+| [KE-WM-43587403](https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_D%C3%B3m_sv%C3%A4tej_Al%C5%BEbety_-_interi%C3%A9r_%281%29.jpg) | 2015-09-23 | Fitted | Oblique view of the altar table, back panels and left tabernacle. Check dated hangings separately. |
+| [KE-WM-43674207](https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_D%C3%B3m_sv%C3%A4tej_Al%C5%BEbety_-_interi%C3%A9r_%289%29.jpg) | 2015-09-23 | Fitted | Pier statues, small finials and pointed gables under the gallery parapet. |
 | [KE-WM-41185457](https://commons.wikimedia.org/wiki/File:Detail_int_3.JPG) | 2015-04-30 | — | Open stair and pointed panels on the pulpit basket. Timber sounding board projects beyond it. |
 | [KE-FM-335235](https://www.freemap.sk/#map=17/48.720314/21.258148&layers=X~I&show=gallery-viewer/335235) | 2021-09-01 | — | Pale carved stair above dark pointed railings. Check the support separately from the canopy. |
 | [KE-WM-192143](https://commons.wikimedia.org/wiki/File:Kosice_-_St._Elisabeth_Cathedral_-_Altar.JPG) | 2004-08 | — | Radiant oval hangs in front of the altar in projection. Its depth needs a side view. |
 | [KE-WM-192168](https://commons.wikimedia.org/wiki/File:Kosice_-_St._Elisabeth_Cathedral_inside.JPG) | 2004-08 | — | Suspended chandelier with metal rim and many small pendants, warmer than the wall. |
-| [KE-WM-81303443](https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_R%C3%A1kocziho_krypta.jpg) | 2019-07-18 | Estimated | Three principal sarcophagi under a low ribbed vault. Many ribboned wreaths. No floor datum. |
-| [KE-WM-11243155](https://commons.wikimedia.org/wiki/File:R%C3%A1kociKrypta.jpg) | 2010-08-20 | Estimated | The right edge catches a fourth, warmer tomb beside the three central tombs and a different wreath arrangement. |
+| [KE-WM-81303443](https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_R%C3%A1kocziho_krypta.jpg) | 2019-07-18 | Fitted | Three principal sarcophagi under a low ribbed vault. Many ribboned wreaths. No floor datum. |
+| [KE-WM-11243155](https://commons.wikimedia.org/wiki/File:R%C3%A1kociKrypta.jpg) | 2010-08-20 | Fitted | The right edge catches a fourth, warmer tomb beside the three central tombs and a different wreath arrangement. |
 | [KE-WM-11119496](https://commons.wikimedia.org/wiki/File:VstupDoHrobky.jpg) | 2010-07-31 | — | Railing by a stair beside the choir. Insufficient evidence to join the crypt. |
-| [KE-FM-335215](https://www.freemap.sk/#map=17/48.720387/21.257877&layers=X~I&show=gallery-viewer/335215) | 2021-09-01 | Estimated | Pair of bells in a metal frame with a dark deck and bright openings behind. |
+| [KE-FM-335215](https://www.freemap.sk/#map=17/48.720387/21.257877&layers=X~I&show=gallery-viewer/335215) | 2021-09-01 | Fitted | Pair of bells in a metal frame with a dark deck and bright openings behind. |
 | [KE-FM-335213](https://www.freemap.sk/#map=17/48.72039/21.257952&layers=X~I&show=gallery-viewer/335213) | 2021-09-01 | — | Timber posts, worn floor and lancets. The relative levels of the two tower rooms remain unknown. |
 | [KE-WM-1005237](https://commons.wikimedia.org/wiki/File:Kaplnka_sv._Michala.jpg) | 2006-07-26 | — | Chapel façade and lower buttresses. Steep dark tiled roof below the tower. |
 | [KE-WM-198025179](https://commons.wikimedia.org/wiki/File:Kostol_sv%C3%A4t%C3%A9ho_Michala,_from_the_west,_Ko%C5%A1ice,_2026.jpg) | 2026-08-22 | — | West chapel gable, rose window and narrow bell stage. |
@@ -82,14 +82,24 @@ This selection covers the envelope, approaches, nave, side spaces, furnishings, 
 | [KE-WM-64118203](https://commons.wikimedia.org/wiki/File:Architectural_Detail_-_Old_Town_-_Kosice_-_Slovakia_-_06_%2835753919584%29.jpg) | 2017-08-14 | — | The cap reads brown in warm light on the same date as KE-WM-64118200. Separate lighting from evidence of repairs. |
 | [KE-WM-41185517](https://commons.wikimedia.org/wiki/File:Predna_strana.JPG) | 2015-04-30 | — | Stacked narrow openings flank the western gable. The dark doorway is open. |
 | [KE-WM-64118206](https://commons.wikimedia.org/wiki/File:Doorway_of_St._Elisabeth_Cathedral_-_Old_Town_-_Kosice_-_Slovakia_%2836169940950%29.jpg) | 2017-08-14 | — | Paired cusped openings, five figures and scrolling ironwork across the northern doors. |
-| [KE-WM-73485574](https://commons.wikimedia.org/wiki/File:Detail_of_the_St_Elisabeth_cathedral_in_Kosice_2018-05.jpg) | 2018-05-23 | Estimated | Deep south porch with a dark grille, two inner doorways and a hanging boss. |
-| [KE-WM-57758781](https://commons.wikimedia.org/wiki/File:Zvony_v_D%C3%B3me_sv._Al%C5%BEbety_-_panoramio.jpg) | 2014-05-01 | Estimated | Two bells with long clappers hang between braced metal posts below timber beams. No section or surveyed position. |
-| [KE-DSA-34](https://domsvalzbety.sk/galeria/) | — | — | Ribbed choir end adjoins a diamond lattice. The view looks straight up. |
-| [KE-FM-335227](https://www.freemap.sk/#map=17/48.720352/21.258133&layers=X~I&show=gallery-viewer/335227) | 2021-09-01 | — | Star ribs spread into the transepts. A large chandelier hides the centre. |
-| [KE-WM-41185465](https://commons.wikimedia.org/wiki/File:Detail_int6.JPG) | 2015-04-30 | Estimated | A tall pierced stair rises to the right of the gallery with the crucifix. |
+| [KE-WM-73485574](https://commons.wikimedia.org/wiki/File:Detail_of_the_St_Elisabeth_cathedral_in_Kosice_2018-05.jpg) | 2018-05-23 | Fitted | Deep south porch with a dark grille, two inner doorways and a hanging boss. |
+| [KE-WM-57758781](https://commons.wikimedia.org/wiki/File:Zvony_v_D%C3%B3me_sv._Al%C5%BEbety_-_panoramio.jpg) | 2014-05-01 | Fitted | Two bells with long clappers hang between braced metal posts below timber beams. No section or surveyed position. |
+| [KE-DSA-34](https://domsvalzbety.sk/galeria/) | — | Fitted | Ribbed choir end adjoins a diamond lattice. The view looks straight up. |
+| [KE-FM-335227](https://www.freemap.sk/#map=17/48.720352/21.258133&layers=X~I&show=gallery-viewer/335227) | 2021-09-01 | Fitted | Star ribs spread into the transepts. A large chandelier hides the centre. |
+| [KE-WM-41185465](https://commons.wikimedia.org/wiki/File:Detail_int6.JPG) | 2015-04-30 | Fitted | A tall pierced stair rises to the right of the gallery with the crucifix. |
 | [KE-WM-81312446](https://commons.wikimedia.org/wiki/File:Ko%C5%A1ice_-_R%C3%A1kocziho_krypta_-_Mikl%C3%B3s_Bercs%C3%A9nyi.jpg) | 2019-07-18 | — | Warmer sarcophagus above two steps. A shield and ribbons cover the long face. |
 | [KE-WM-41185493](https://commons.wikimedia.org/wiki/File:R%C3%A1kocyihokrypta2.JPG) | 2015-04-30 | — | Floral gate labelled for the Rákóczi crypt. The full access route is outside the frame. |
 | [KE-WM-11355037](https://commons.wikimedia.org/wiki/File:Pr%C3%ADstupDoKrypty.jpg) | 2010-08-20 | — | A stone post and wall recess border a worn flight. No surveyed height or connection. |
 | [KE-WM-54777718](https://commons.wikimedia.org/wiki/File:Katedrala_Sv._Elizabete_-_panoramio.jpg) | 2011-09-17 | — | Warm red short cap and temporary western scaffolding. No record of the end of works. |
-| [KE-WM-93843435](https://commons.wikimedia.org/wiki/File:View_of_St._Elizabeth%27s_Cathedral_from_Alzbetina_street.jpg) | 2020-01-08 | — | Shopfronts frame a long approach. Check the street wall independently of changing signs. |
+| [KE-WM-93843435](https://commons.wikimedia.org/wiki/File:View_of_St._Elizabeth%27s_Cathedral_from_Alzbetina_street.jpg) | 2020-01-08 | Fitted | Shopfronts frame a long approach. Check the street wall independently of changing signs. |
 | [KE-WM-11371973](https://commons.wikimedia.org/wiki/File:D%C3%B3m_sv%C3%A4tej_Al%C5%BEbety.jpg) | 2010-05-08 | — | Matches the group of visitors, cloud pattern and kiosk in KE-WM-11395408. Treat as one view. |
+| [KE-WM-41185472](https://commons.wikimedia.org/wiki/File:Interier_pohl_2.JPG) | 2015-04-30 | Fitted | The nave shows the case pinnacles, rail and rib joints above the chandelier. Apply clockwise EXIF rotation. |
+| [KE-WM-3915086](https://commons.wikimedia.org/wiki/File:Kosice_-_St._Elisabeth_Cathedral.jpg) | 2007-04-20 | Fitted | East light, far sill, pins, coping turns, foot. |
+| [KE-WM-8540696](https://commons.wikimedia.org/wiki/File:St._Elizabeth%27s_Cathedral.jpg) | 2007-06-28 | Fitted | Chapel overlap against south porch, lower aisle heads and one clerestory. |
+| [KE-WM-25282218](https://commons.wikimedia.org/wiki/File:D%C3%B3m_sv%C3%A4tej_Al%C5%BEbety_-_z_juhu_%281%29.JPG) | 2011-08-23 | Fitted | Full southern elevation with distant roof termination. |
+| [KE-WM-41185511](https://commons.wikimedia.org/wiki/File:Exterier_pohl1.JPG) | 2015-04-30 | Fitted | Oblique north door profile, including both plinths and relief edges. |
+| [KE-WM-53024365](https://commons.wikimedia.org/wiki/File:Kosice_14.jpg) | 2016-07-14 | Fitted | Frontal north door, outer plinths and stepped relief. |
+| [KE-WM-53530624](https://commons.wikimedia.org/wiki/File:Kosice_%28Kassa%29_-_St.Elizabeth_Cathedral_-_panoramio.jpg) | 2010-08-20 | Fitted | Apse pinnacles, sills and a higher transept light. |
+| [KE-WM-54777435](https://commons.wikimedia.org/wiki/File:D%C3%B3m_sv%C3%A4tej_Al%C5%BEbety_-_panoramio.jpg) | 2011-09-17 | Fitted | Across the southeast return to the transept and crossing. |
+| [KE-WM-80649081](https://commons.wikimedia.org/wiki/File:St_Elisabeth_Cathedral_Kosice.jpeg) | 2019-06-09 | Fitted | Northeast view joining the covered lower bay to the gable, apse and upper clocks. |
+| [KE-WM-139698967](https://commons.wikimedia.org/wiki/File:St._Elisabeth_Cathedral.jpg) | 2018-06-24 | Fitted | Northwest view jointly testing two gables and the projecting low clock. |

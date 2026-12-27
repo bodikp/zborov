@@ -102,6 +102,7 @@ test('honed squares keep the diagonal bond with larger slabs and a quieter colou
     const [a,b]=group.children;
     assert(a.material.map&&a.material.normalMap);
     assert.equal(a.material.map,b.material.map);
+    assert.equal(a.material.userData.finishId,"civic-finishes.paving.limestone.honed");
     assert.equal(a.material.normalMap,b.material.normalMap);
     assert.equal(a.material.roughness,rough);
     assert(Math.abs(a.geometry.attributes.uv.getX(1)-1.2/repeat)<1e-6);

@@ -7,6 +7,10 @@ import {architecture} from '../materials/architecture.js';
 export function construction(){
   const groups=new Map(),pigment=new T.Color(),cache=new Map();
   const a=new T.Vector3(),b=a.clone(),n=a.clone(),u=a.clone(),v=a.clone();
+  // A part can span materials. Store runs in triangle units, matching
+  // Raycaster.faceIndex, without splitting meshes or adding draw calls.
+  let partId;
+  function part(id){partId=id}
   function quad(name,c,A,B,C,D,shade=1,along=null){
     a.fromArray(A);b.fromArray(B).sub(a);n.fromArray(D).sub(a);
     n.crossVectors(b,n);
@@ -19,6 +23,9 @@ export function construction(){
     let batch=groups.get(name);
     if(!batch)groups.set(name,batch={positions:[],colors:[],uv:[],indices:[]});
     const {positions,colors,uv,indices}=batch,i=positions.length/3;
+    if(partId&&batch.parts?.at(-1)?.id!==partId){
+      (batch.parts??=[]).push({first:indices.length/3,id:partId});
+    }
     let rgb=c;
     if(!Array.isArray(c)){
       if(!cache.has(c))cache.set(c,pigment.set(c).toArray());
@@ -43,6 +50,7 @@ export function construction(){
       g.setAttribute('color',new T.Uint8BufferAttribute(b.colors,3,true));
       g.setAttribute('uv',new T.Float32BufferAttribute(b.uv,2));
       g.userData.metric=true;
+      if(b.parts)g.userData.parts=b.parts;
       g.setIndex(b.indices);g.computeVertexNormals();g.computeBoundingSphere();
       const m=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,
         roughness:name==='glass'?.23:name==='metal'?.55:.92,metalness:name==='metal'?.2:0});
@@ -59,10 +67,16 @@ export function construction(){
       if(library&&Object.hasOwn(architecture,name))library.apply(mesh,name);
       group.add(mesh);
     }
-    groups.clear();
+    groups.clear();partId=undefined;
     return group;
   }
-  return {quad,finish};
+  return {quad,finish,part};
+}
+
+export function partAt({object,faceIndex}){
+  const g=object.geometry;
+  if(!Number.isInteger(faceIndex)||faceIndex<0||faceIndex>=g.index?.count/3)return;
+  return g.userData.parts?.findLast(run=>run.first<=faceIndex)?.id;
 }
 
 // Attach parts in the coordinate system of a wall, +z pointing outdoors.

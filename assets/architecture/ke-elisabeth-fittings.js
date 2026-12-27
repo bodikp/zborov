@@ -1,5 +1,6 @@
 // Furnishings wrap the nave axis. Detached studies below the north aisle and
 // in the tall tower use provisional levels. They do not imply a surveyed route.
+import {identify} from './ke-elisabeth-parts.js';
 import {turn,elevation,wall} from './stonework.js';
 
 const pi=Math.PI,tau=pi*2,gold=0xffc352,iron=0x343033,pale=0xe6d9be,
@@ -125,6 +126,7 @@ function crypt(batch){
     }
     turn(batch,x,c,[[floor+3.87,.03],[floor+3.981,.158,bronze],[floor+4.11,.136,pale]]);
   }
+  identify(batch,'interior.crypt.tombs');
   // The wider photograph catches the end of a warmer tomb at the right.
   // The long shield face is visible from the central aisle.
   const side=elevation(batch,wall(47.61,z+3.44,pi));
@@ -214,6 +216,7 @@ function belfry(batch){
   }
   for(const s of [-1,1])for(const h of [34.76,38.9,39.48])
     d.box(metal,iron,x+s*2.596,h,z,.146,.18,3.35);
+  identify(batch,'interior.tower.sigismund.bells');
   for(const s of [-1,1]){
     const u=x+s*1.16,h=s>0?36.87:37.74,r=s>0?.92:.68;
     d.box('boards',0x654530,u,h+1.72,z,.35,.38,3.84);
@@ -236,8 +239,12 @@ function belfry(batch){
 }
 
 export function fittings(batch){
+  identify(batch,'interior.crossing.chandelier');
   pendant(batch,40.79,6.41);
+  identify(batch,'interior.nave.medallion');
   medallion(batch);
+  identify(batch,'interior.crypt');
   crypt(batch);
+  identify(batch,'interior.tower.sigismund');
   belfry(batch);
 }

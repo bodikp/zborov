@@ -2,7 +2,7 @@
 
 [Explore in the Lab](https://zborov-lab.bodikp.chatgpt.site/reviews.html)
 
-**101 versions** · **16 meet all goals** · **54 of 54 matched cameras scored** (54 WebGL, 27 Cycles)
+**101 versions** · **16 meet all goals** · **54 of 81 matched cameras scored** (54 WebGL, 27 Cycles)
 
 [Activities](#activities) · [Animals](#animals) · [Buildings](#buildings) · [Components](#components) · [Infrastructure](#infrastructure) · [Landmarks](#landmarks) · [Materials](#materials) · [Objects](#objects) · [People](#people) · [Vegetation](#vegetation) · [Camera scores](#camera-scores)
 
@@ -107,7 +107,7 @@ The [tree catalogue](assets/vegetation/trees/README.md) lists **108 presets** ac
 
 | Location | Asset | Era | Photos | Accuracy | A target | Realism | R target | Coverage | C target |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Košice | [St Elisabeth](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/review.md) | [2026](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/brief.md) | [75 · 13 · 13](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | 🟠 2 | 3 | 🔴 1 | 3 | 🟢 2 | 2 |
+| Košice | [St Elisabeth](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/review.md) | [2026](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/brief.md) | [85 · 40 · 13](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | 🟠 2 | 3 | 🔴 1 | 3 | 🟠 2 | 3 |
 | Zborov | [Kamenec footbridge](places/sk/localities/zborov/landmarks/footbridge/versions/1955/review.md) | [1955](places/sk/localities/zborov/landmarks/footbridge/versions/1955/brief.md) | [0 · 0 · 0](places/sk/localities/zborov/landmarks/footbridge/versions/1955/evidence.json) | 🟢 1 | 1 | 🟠 1 | 2 | 🟢 2 | 1 |
 | Zborov | [Kamenec footbridge](places/sk/localities/zborov/landmarks/footbridge/versions/2026/review.md) | [2026](places/sk/localities/zborov/landmarks/footbridge/versions/2026/brief.md) | [0 · 0 · 0](places/sk/localities/zborov/landmarks/footbridge/versions/2026/evidence.json) | 🟢 2 | 2 | 🟠 1 | 2 | 🟢 2 | 1 |
 | Zborov | [Makovica](places/sk/localities/zborov/landmarks/makovica/versions/1680/review.md) | [1680](places/sk/localities/zborov/landmarks/makovica/versions/1680/brief.md) | [0 · 0 · 0](places/sk/localities/zborov/landmarks/makovica/versions/1680/evidence.json) | 🟢 2 | 2 | 🟠 1 | 2 | 🟢 2 | 2 |
@@ -179,19 +179,46 @@ Open a camera in the Lab or follow the source ID to its evidence selection. Each
 
 | Camera | Source | WebGL A · R | Cycles A · R |
 | --- | --- | --- | --- |
+| [KE-DSA-07](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-DSA-07) | [KE-DSA-07](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | — · — | — · — |
+| [KE-DSA-09](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-DSA-09) | [KE-DSA-09](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | — · — | — · — |
+| [KE-DSA-34](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-DSA-34) | [KE-DSA-34](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | — · — | — · — |
+| [KE-FM-335215](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-FM-335215) | [KE-FM-335215](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | — · — | — · — |
+| [KE-FM-335227](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-FM-335227) | [KE-FM-335227](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | — · — | — · — |
 | [KE-FM-335231](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-FM-335231) | [KE-FM-335231](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | 2 · 1 | 2 · 1 |
 | [KE-FM-335233](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-FM-335233) | [KE-FM-335233](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-FM-335234](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-FM-335234) | [KE-FM-335234](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | — · — | — · — |
 | [KE-WM-192132](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-192132) | [KE-WM-192132](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | 2 · 1 | 2 · 1 |
 | [KE-WM-192136](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-192136) | [KE-WM-192136](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | 1 · 1 | 1 · 1 |
+| [KE-WM-3915086](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-3915086) | [KE-WM-3915086](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | — · — | — · — |
 | [KE-WM-8189793](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-8189793) | [KE-WM-8189793](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-8540696](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-8540696) | [KE-WM-8540696](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | — · — | — · — |
+| [KE-WM-10959273](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-10959273) | [KE-WM-10959273](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | — · — | — · — |
 | [KE-WM-11083245](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11083245) | [KE-WM-11083245](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-11119311](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11119311) | [KE-WM-11119311](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | — · — | — · — |
 | [KE-WM-11119443](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11119443) | [KE-WM-11119443](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-11243155](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11243155) | [KE-WM-11243155](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | — · — | — · — |
 | [KE-WM-11314642](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11314642) | [KE-WM-11314642](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | 2 · 1 | 2 · 1 |
 | [KE-WM-11372359](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11372359) | [KE-WM-11372359](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | 2 · 1 | 2 · 1 |
 | [KE-WM-11395408](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11395408) | [KE-WM-11395408](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | 1 · 1 | 1 · 1 |
+| [KE-WM-25282218](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-25282218) | [KE-WM-25282218](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | — · — | — · — |
+| [KE-WM-41185465](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-41185465) | [KE-WM-41185465](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | — · — | — · — |
+| [KE-WM-41185472](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-41185472) | [KE-WM-41185472](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | — · — | — · — |
+| [KE-WM-41185511](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-41185511) | [KE-WM-41185511](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | — · — | — · — |
+| [KE-WM-43587403](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-43587403) | [KE-WM-43587403](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | — · — | — · — |
 | [KE-WM-43591043](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-43591043) | [KE-WM-43591043](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | 2 · 1 | 2 · 1 |
 | [KE-WM-43599052](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-43599052) | [KE-WM-43599052](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-43674207](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-43674207) | [KE-WM-43674207](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | — · — | — · — |
+| [KE-WM-53024365](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-53024365) | [KE-WM-53024365](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | — · — | — · — |
+| [KE-WM-53530624](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-53530624) | [KE-WM-53530624](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | — · — | — · — |
+| [KE-WM-54777435](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-54777435) | [KE-WM-54777435](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | — · — | — · — |
+| [KE-WM-57758781](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-57758781) | [KE-WM-57758781](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | — · — | — · — |
 | [KE-WM-62898223](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-62898223) | [KE-WM-62898223](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-73485574](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-73485574) | [KE-WM-73485574](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | — · — | — · — |
+| [KE-WM-80649081](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-80649081) | [KE-WM-80649081](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | — · — | — · — |
+| [KE-WM-81303443](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-81303443) | [KE-WM-81303443](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | — · — | — · — |
+| [KE-WM-93843435](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-93843435) | [KE-WM-93843435](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | — · — | — · — |
+| [KE-WM-131361300](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-131361300) | [KE-WM-131361300](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | — · — | — · — |
+| [KE-WM-139698967](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-139698967) | [KE-WM-139698967](places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/evidence.json) | — · — | — · — |
 
 ### Rákóczi manor · Zborov · 1910
 

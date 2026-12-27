@@ -51,6 +51,9 @@ test('the town supplies street lines and overrides without changing the reusable
 });
 
 test('civic recipes produce repeatable base, normal and packed maps',()=>{
+  const ids=Object.values(civicFinishes).map(f=>f.id);
+  assert.equal(new Set(ids).size,ids.length);
+  assert(ids.every(id=>/^civic-finishes\.[a-z]+\.[a-z]+\.[a-z-]+$/.test(id)));
   for(const [id,{repeat}] of Object.entries(civicFinishes)){
     assert(repeat>0);
     const a=civicTile(id,256),b=civicTile(id,256);
@@ -94,6 +97,23 @@ test('one 200 m scene has clear inspection cameras for the cathedral and all fro
       const {hit,aim}=cast(frontageView(resolveFront(h),neighbours));
       assert.equal(hit?.object.parent.name,'Hlavná',h.id);
       assert(Math.abs(aim-hit.distance)<1.55,h.id+' obstructed');
+    }
+  }finally{dispose()}
+});
+
+test('grid sampler reports the same named roof and top height as a vertical ray',async()=>{
+  const {roofSurface}=await import('../places/sk/localities/kosice/roof-surface.mjs');
+  const {partAt}=await import('../assets/architecture/batch.js');
+  const pts=[[38.51,-9.3],[29,-11.6],[48.32,-7.5],[20.3,-21.7],[81,10]];
+  const hits=roofSurface(pts);
+  const {parts,group,dispose}=compose({materials:false});
+  group.updateMatrixWorld(true);
+  try{
+    for(const [i,[x,z]] of pts.entries()){
+      const [hit]=new Raycaster(new Vector3(x,80,z),new Vector3(0,-1,0)).intersectObject(parts['St Elisabeth']);
+      if(!hit){assert.equal(hits[i],null);continue}
+      assert.equal(hits[i].id,partAt(hit));
+      assert(Math.abs(hits[i].y-hit.point.y)<1e-5);
     }
   }finally{dispose()}
 });

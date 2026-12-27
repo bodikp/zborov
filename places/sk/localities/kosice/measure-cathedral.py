@@ -1,5 +1,8 @@
 """Read matching 1 m EPSG:8353/Bpv DMR and DMP windows. No resampling."""
 import argparse
+import json
+from pathlib import Path
+import subprocess
 from hashlib import sha256
 import numpy as np
 from osgeo import gdal, osr
@@ -47,14 +50,36 @@ def local_frame():
     return np.einsum('ij,jkl->ikl', np.linalg.inv(basis), [east-origin[0], north-origin[1]])
 
 
+def compare(x, z, height):
+    # The extra margin also tests for high cells outside the projected model.
+    m = (x >= 12) & (x < 76) & (z >= -30) & (z < 15)
+    points = np.column_stack([x[m], z[m]])
+    cmd = ["node", str(Path(__file__).with_name("roof-surface.mjs"))]
+    hits = json.loads(subprocess.check_output(cmd, text=True, input=json.dumps(points.tolist())))
+    predicted = np.array([hit["y"] if hit else np.nan for hit in hits])
+    parts = np.array([hit["id"] if hit else "" for hit in hits])
+    error = predicted - height[m]
+    print("Projected part | cells | median bias / median absolute error / P90 absolute error (m)")
+    for part in sorted(set(parts) - {""}):
+        delta = error[parts == part]
+        print(f"{part} | {len(delta)} | {np.median(delta):.2f} / "
+              f"{np.median(abs(delta)):.2f} / {np.percentile(abs(delta),90):.2f}")
+    high = height[m] >= 8
+    print("DMP >= 8 m without model", (high & np.isnan(predicted)).sum(),
+          "model >= 8 m with low DMP", ((predicted >= 8) & ~high).sum())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("terrain")
     parser.add_argument("surface")
+    parser.add_argument("--compare", action="store_true", help="Intersect current model over the survey grid")
     args = parser.parse_args()
     ground = read(args.terrain)
     height = read(args.surface) - ground
     x, z = local_frame()
+    if args.compare:
+        compare(x, z, height)
     print("Region | cells | ground median | relative P05 / median / P95 / max | peak x,z")
     for name, left, right, top, bottom in [
         ('Žigmund', 15, 25, -27, -17), ('Matthias', 16, 24, -1, 7),

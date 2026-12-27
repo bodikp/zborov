@@ -28,6 +28,12 @@ Give each independently selectable model one stable ID. Use `id@version` for its
 | Width, finish, seed, pose or preset | Use the version’s parameter registry and optional named `variants`. For example `H1A` through `H1C` are selectable presets of `H1@base`. Identify which were inspected in the review. |
 | Where it appears | Select `asset` and `version` under a distinct scene instance ID. The 1955 village recipe uses `cart-barn@1955` for multiple placements including `H44`. That placement ID belongs to the village. |
 
+### Semantic part IDs
+
+Give new IDs a semantic hierarchy. Start a local landmark with its country, locality and enduring identity, such as `sk.kosice.ke-elisabeth`. Extend it from space to assembly to detail, such as `sk.kosice.ke-elisabeth.interior.gallery.west.organ`. Keep an integral part under the same asset review. Record the subject a camera tests separately from the part its centre ray hits. Both are useful when a pier blocks a pulpit.
+
+Keep shared recipes outside town paths. For example `civic-finishes.glass.leaded.coloured` belongs to the shared finish library across towns. Preserve public model keys, source IDs, camera links and existing catalogue IDs. Keep physical versions, coordinates, translations, material slots and mesh order out of the hierarchy. Check the generated geometry and exports when changing a path. See the [cathedral example](../../../../places/sk/localities/kosice/landmarks/ke-elisabeth/README.md).
+
 See the [asset schema](../../../../tools/asset.schema.json) and run `npm run check:assets` for IDs, dependencies, building catalogue coverage and scene and world links. The checks cannot decide which creative choices deserve their own identities.
 
 ## Files for an asset version or a world

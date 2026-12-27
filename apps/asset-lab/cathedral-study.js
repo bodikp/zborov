@@ -5,6 +5,7 @@ import {cathedralLights,compose} from '../../assets/scenes/kosice.js';
 import {houses} from '../../places/sk/localities/kosice/fronts.js';
 import {resolveFront} from '../../assets/architecture/townhouse.js';
 import {wall} from '../../assets/architecture/stonework.js';
+import {partAt} from '../../assets/architecture/batch.js';
 import {place} from './landmark-view.js';
 import {softwareRenderer} from './software.js';
 
@@ -71,7 +72,8 @@ export function cathedralStudy(canvas){
     const ray=new T.Raycaster();
     ray.setFromCamera({x:x*2-1,y:1-2*y},camera);
     const [hit]=ray.intersectObjects(group.children.filter(c=>c.visible),true);
-    return hit?.object.parent===subject?hit.point.toArray().map(v=>+v.toFixed(4)):null;
+    if(hit?.object.parent!==subject)return null;
+    return {xyz:hit.point.toArray().map(v=>+v.toFixed(4)),partId:partAt(hit)};
   };
   return draw;
 }

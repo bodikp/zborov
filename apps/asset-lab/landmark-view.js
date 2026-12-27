@@ -36,7 +36,8 @@ export function cameraRecord(source,row,kind){
   for(const key of ['eye','target'])camera[key]=camera[key].map(n=>+n.toFixed(7));
   // Withheld observations describe the registered frame, never a replacement crop.
   const checks=row.aspect===source.aspect&&row.width===source.width?source.checks:undefined;
-  return {...row,checks,reviewEra:source.reviewEra,closed:row.closed??defaultClosed(source),site:source.site,kind,source:source.source,camera,
+  return {...row,...(source.assetId?{assetId:source.assetId,partId:source.partId}:{}),
+    checks,reviewEra:source.reviewEra,closed:row.closed??defaultClosed(source),site:source.site,kind,source:source.source,camera,
     grid:i===cathedral?{frame:'ke-square',x,z,heightAboveSite:y,bearing:+bearing(i,yaw).toFixed(5)}:
       {epsg:8353,east:+(u-255840).toFixed(5),north:+(-1167770-v).toFixed(5),
       heightAboveSite:y,bearing:+bearing(i,yaw).toFixed(5)}};
