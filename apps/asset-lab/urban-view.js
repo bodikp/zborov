@@ -107,7 +107,23 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
       sun.position.copy(sun.target.position).add(new T.Vector3(...(afternoon?[-154,125,103]:sunVector)));
       updateLayers();
     },
+    // For a street walk update the eye and bearing without orbiting,
+    // resizing the drawing buffer or rebuilding shadows on every step.
+    stand(view){
+      controls.enabled=false;
+      if(shift||camera.fov!==view.fov){
+        shift=0;
+        camera.clearViewOffset();
+        camera.fov=view.fov;
+        camera.updateProjectionMatrix();
+      }
+      camera.position.fromArray(view.eye);
+      camera.up.set(0,1,0);
+      camera.lookAt(...view.target);
+      draw();
+    },
     show(view){
+      controls.enabled=true;
       for(const [part,input] of switches)if(!part.visible){
         part.visible=input.checked=true;
         refreshProbe=true;

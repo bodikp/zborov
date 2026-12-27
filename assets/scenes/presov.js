@@ -1,4 +1,5 @@
 // Prešov, Hlavná. Y up, +X east, +Z south. See places/sk/localities/presov.
+import {publicSpace} from './hlavna.js';
 import * as T from 'three';
 import {construction} from '../architecture/batch.js';
 import {frontage,bed,plantTrees} from './urban.js';
@@ -53,6 +54,24 @@ row([93,91],[[-60.5,-61.2],[-57.7,-44.8],[-56.2,-37.1]],false);
 row([79,77,75,73,71,69],[lines[81].line[0],[-35.7,26.7],[-25.3,43.8],[-5.8,71.8],[4.8,88.4],[11.3,98],[16.1,104]],false);
 front(139,[[-31,-36.1],[-15.8,-39.1]],'plain',5,0xe4c492,{depth:26.22,storey:4.17});
 
+// PO-WM-110097374 looks across the crossing to the pink house and the
+// ochre carriage arch. Keep the arcade open along the full depth.
+const localFronts={
+  82:{paint:0xde8f82,trim:0xfff3dc,shops:3,joinery:0x60473b,doorFrame:0x463f38},
+  '80A':{paint:0xe6bb7c,levels:3,ground:4.82,storey:3.57,shops:2,shop:true,
+    passage:{from:11.54,to:11.54,span:5.42,spring:2.58,rise:1.71,shopEnd:8.64}},
+  81:{awning:0x516953,joinery:0x48463b,shopSigns:0x39554e},
+  85:{awning:0x935737,shopSigns:0x684134,doorFrame:0x523221},
+  87:{sheet:true,roof:0x715047,joinery:0x584639},
+  79:{joinery:0x584738,shopSigns:0x3d4548,awning:0xb7a77a},
+  75:{awning:0x955636,shopSigns:0x65412e},
+  90:{joinery:0x635548,shopSigns:0x4c4439},
+  94:{awning:0x495743,joinery:0x383631},
+  78:{trim:0xe6d3af},
+  72:{roof:0x645b55,sheet:true,shop:true}
+};
+for(const h of fronts)Object.assign(h,localFronts[h.id.slice(3)]);
+
 const iron=0x393c36;
 function segment(b,a,q){
   return {f:elevation(b,edge(a,q)),w:Math.hypot(q[0]-a[0],q[1]-a[1])};
@@ -93,11 +112,16 @@ function street(b){
   // PO-WM-53347076 and 21528514 show a break in the bed by the
   // entrance to No. 88. Keep the two approaches to the museum clear.
   const front=edge(...lines[86].line),side=elevation(b,front);
+  publicSpace(b,front,trees);
   side.box('paving',0x9f7464,8.7,.046,1.93,17.4,.019,3.81);
   for(const z of [.28,3.64])side.box('graniteSetts',0x908575,8.7,.059,z,17.4,.013,.232);
   for(const [i,u] of [1.49,3.63,10.54,12.68,14.82,16.96,19.1,21.24,23.38].entries()){
     side.box('bank',0x574632,u,.056,5.06,2.14,.106,1.28);
-    for(const s of [-1,1])side.box('carvedStone',0x989484,u,.094,5.06+s*.661,2.14,.129,.076);
+    for(const s of [-1,1]){
+      side.box('carvedStone',0x989484,u,.094,5.06+s*.661,2.14,.129,.076);
+      for(let j=-1;j<=1;j++)
+        side.box('carvedStone',j===0?0xb1a58e:0x9c958a,u+j*.713,.152,5.06+s*.661,.703,.035,.095);
+    }
     // The verge in 110097374 is a continuous mass with irregular shoots.
     // Stagger two narrow rows inside the kerb, keeping the entry breaks.
     for(const s of [-1,1]){
@@ -141,12 +165,25 @@ function street(b){
     const {f,w}=segment(b,road[i-1],road[i]),y=.016+i*.002;
     f.box('asphalt',0x777675,w/2,y,0,w+.42,.025,7.94);
     for(const s of [-1,1]){
-      f.box('bandStone',0xa99d88,w/2,.048,4*s,w,.1,.24);
+      if(i===4){
+        for(const [a,b] of [[0,w*.58-1.82],[w*.58+1.82,w]])
+          f.box('bandStone',0xa99d88,(a+b)/2,.048,4*s,b-a,.1,.24);
+        f.box('bandStone',0xa99d88,w*.58,.021,4*s,3.64,.055,.24);
+      }else f.box('bandStone',0xa99d88,w/2,.048,4*s,w,.1,.24);
       f.box('skim',0xe7e0ce,w/2,.04,3.49*s,w,.014,.11);
       for(const pair of [-1,1])f.box('metal',iron,w/2,5.94,s*1.57+pair*.37,w,.027,.032);
       f.box('bandStone',0x988b80,w/2,.033,4.94*s,w,.046,.225);
     }
-    if(i===4)for(let j=0;j<13;j++)f.box('skim',0xe7e4d9,w*.58,.047,(j-6)*.51,3.64,.014,.29);
+    if(i===4){
+      for(let j=0;j<13;j++)f.box('skim',0xe7e4d9,w*.58,.047,(j-6)*.51,3.64,.014,.29);
+      for(const s of [-1,1]){
+        // The crossing meets the two footways on dropped kerbs.
+        const x=w*.58;
+        f.box('graniteSetts',0x999183,x,.025,s*4.49,3.56,.069,.77);
+        for(let j=-8;j<=8;j++)
+          f.box('bandStone',0xd1bc93,x+.187*j,.063,s*4.43,.093,.013,.47);
+      }
+    }
     const n=Math.ceil(w/22);
     for(let j=0;j<n;j++){
       const u=(j+(i===3?.937:.24))*w/n;
@@ -155,6 +192,12 @@ function street(b){
         const z=s*5.1;
         f.box('metal',iron,u,3.21,z,.143,6.42,.143);
         f.box('metal',iron,u,.72,z,.264,1.44,.264);
+        for(const [y,w,h] of [[.14,.344,.22],[.32,.317,.063],[1.41,.292,.073],[1.51,.208,.134],[5.48,.208,.069],[6.07,.222,.118],[6.41,.174,.13]])
+          f.box('metal',0x41504c,u,y,z,w,h,w);
+        for(const side of [-1,1]){
+          const p=t=>[u+side*(.15+.086*t),5.305+.546*t];
+          f.strip('metal',iron,p(0),p(1),z,.034);
+        }
         f.box('metal',iron,u,5.85,z-s*.51,.091,.09,1.15);
         f.box('glass',0xf6e6bd,u,5.59,z-s*1.08,.34,.53,.34);
         f.box('metal',iron,u,5.83,z-s*1.08,.48,.13,.48);
@@ -186,7 +229,21 @@ export function compose({materials=true,placed}={}){
   }
   layer('Hlavná',street);
   layer('Street fronts',b=>{
-    for(const h of fronts){b.part(h.id);frontage(b,h)}
+    for(const h of fronts){
+      b.part(h.id);
+      const a=frontage(b,h);
+      if(h.id==='po-82'){
+        const {f,w}=segment(b,...h.line);
+        for(let i=0;i<3;i++){
+          const u=w*(i+.5)/3;
+          for(const side of [-1,1]){
+            f.strip('skim',a.trim,[u+side*.96,6.94],[u,7.52],.235,.143);
+            f.box('skim',a.trim,u+side*.79,6.8,.18,.142,.37,.215);
+          }
+          f.box('carvedStone',a.trim,u,7.428,.224,.197,.29,.227);
+        }
+      }
+    }
     b.part('po-museum-returns');museumReturns(b);
     b.part('po-backdrop');
     for(const [line,bays] of [

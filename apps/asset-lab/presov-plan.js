@@ -1,3 +1,4 @@
+import {distance,walkAt} from './presov-walk.js';
 import {fronts} from './assets/scenes/presov.js';
 import {lines} from './places/sk/localities/presov/lines.js';
 import {trees} from './places/sk/localities/presov/plan.js';
@@ -48,10 +49,15 @@ export function plan(svg,shots){
   make(svg,'path',{d:'M76 -68v-12m-3 4 3-5 3 5M-72 72v3h25v-3',fill:'none',stroke:'#2d453b','stroke-width':1});
   make(svg,'text',{x:76,y:-85,fill:'#2d453b'},'N');
   make(svg,'text',{x:-59.5,y:82,fill:'#2d453b'},'25 m');
+  const route=make(svg,'polyline',{points:Array.from({length:Math.ceil(distance)+1},(_,i)=>{
+    const [x,,z]=walkAt(i).eye;
+    return [x,z].join(',');
+  }).join(' '),fill:'none',stroke:'#bc5024','stroke-width':1.35,'stroke-dasharray':'3 1.3','pointer-events':'none'});
   const marker=make(svg,'g',{'pointer-events':'none'});
   make(marker,'path',{d:'M0 0 -6 -15 6 -15Z',fill:'#c55225',opacity:'.6'});
   make(marker,'circle',{cx:0,cy:0,r:3.3,stroke:'white','stroke-width':1,fill:'#bd4617'});
   return (key,view)=>{
+    route.style.display=key==='walk'?'':'none';
     const [x,,z]=view.eye,[tx,,tz]=view.target;
     marker.setAttribute('transform','translate('+x+' '+z+') rotate('+Math.atan2(tx-x,z-tz)*180/Math.PI+')');
     marker.style.display=key==='overview'?'none':'';

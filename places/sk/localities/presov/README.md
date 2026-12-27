@@ -4,11 +4,19 @@ Slovakia · Prešov district SK0417 · city SK0417524140 (PO-SODB-2021). Use `pr
 
 ## Hlavná · 2026 study
 
-[Street scene](../../../../scenes/locations/presov/hlavna/2026/scene.json) · [Lab](https://zborov-lab.bodikp.chatgpt.site/presov.html#overview) · [St Nicholas](landmarks/mikulas/2026/brief.md) · [Rákociho palác](landmarks/palac/2026/brief.md) · [Svätá Trojica](landmarks/trojica/2026/brief.md)
+Reconstruct both street fronts and the central public space for a continuous pedestrian visit from Južný park to the two churches and the museum. Aim for level 3 accuracy, realism and coverage at each landmark, from the skyline down to the public thresholds. Aim for at least level 2 across the surrounding streetscape, including paving, landscaping and street furniture.
+
+[Walk Hlavná](https://zborov-lab.bodikp.chatgpt.site/presov.html#walk) · [Street scene](../../../../scenes/locations/presov/hlavna/2026/scene.json) · [Lab](https://zborov-lab.bodikp.chatgpt.site/presov.html#overview) · [St Nicholas](landmarks/mikulas/2026/brief.md) · [Rákociho palác](landmarks/palac/2026/brief.md) · [Svätá Trojica](landmarks/trojica/2026/brief.md)
 
 Public exteriors in a 200 × 120 m strip. On the local east/south plane rotate the cross-street and down-street axes 24° anticlockwise. Their bounds are −56 to 64 m across and −80 to 120 m along. Outer context may continue past the study edges. The design stations are A in Južný park, B across from the palace and C on the eastern pavement by the passage. The 20 gallery stations include six fitted photographs and fourteen estimates. Eight additional 3D views face individual house fronts. The visitor world and interiors are excluded.
 
 Use `python3 measure-fronts.py LOCAL.osm` with the PO-OSM-HLAVNA XML extract to reproduce [nine street chords](lines.js). [Garden path, corners and 30 tree positions](plan.js) share this origin. Reuse Košice's townhouse library at 81, 83, 85, 87 and 82, 84, 88, 90. Number 86 has its own model. Other fronts, the school and the fountain basin are context. Paint, species, heights, party wall returns and lighting are provisional. The plaza is level. Trees use a summer canopy. Temporary scaffolding is omitted.
+
+### On foot
+
+The [293 m walk](../../../../apps/asset-lab/presov-walk.js) follows nine stops. It crosses the square to the south porch of St Nicholas, turns past the west tower, visits the school side of Holy Trinity and returns between the churches. Look across to the palace before using the crossing to reach the museum side. The path and sightlines are a proposed visit. Distances refer to the model.
+
+The curved paving and plinth details follow PO-WM-186273092 and 109479227. The pink frontage, neighbouring carriage arch and clipped trees are interpretations of 110097374. The exact parcel breaks beyond the nine mapped chords, lamp positions, tree shapes, kerb levels and verge widths remain approximate. The park sculpture and temporary stalls are absent. The published landmark scores apply to the revisions in the linked decisions.
 
 ## Scale and limits
 
@@ -45,7 +53,7 @@ From the repository root run `python3 places/sk/localities/presov/refit.py` with
 
 [St Nicholas decision](landmarks/mikulas/2026/review.md) · [Palace decision](landmarks/palac/2026/review.md) · [Holy Trinity decision](landmarks/trojica/2026/review.md)
 
-The target is level 3 separately for accuracy, realism and coverage at street distance. Forty review and repair rounds per building is the ceiling. Keep the best tested change and pause a repeated failure when two attempts have not resolved it or new evidence is required. The scene itself has no joint score. Six of the twelve intended camera matches are fitted. Three more are open for each church. An estimated approach is useful for inspection and carries no camera score.
+The scene itself has no joint score. Six of the twelve intended camera matches are fitted. Three more are open for each church. An estimated approach is useful for inspection and carries no camera score.
 
 | Revision | Inspection |
 | --- | --- |

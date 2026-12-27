@@ -87,6 +87,23 @@ function flourish(f,x,y,z,w,h,c){
   }
 }
 
+// The sgraffito has a continuous stem across the sills. Each pair of
+// shoots hooks back into the next one, including on the folded returns.
+function vine(f,u,dx,phase){
+  const stem=t=>[u+dx*(t-.5),5.351+.071*Math.sin(t*tau)*phase];
+  const c=0xede2c7;
+  for(let j=0;j<18;j++)f.strip('skim',c,stem(j/18),stem((j+1)/18),.081,.019);
+  for(const s of [-1,1]){
+    const sign=s*phase,x=u+.25*s*dx,y=5.35+.032*sign;
+    const p=i=>{
+      const t=i/20,a=t*1.76*tau,r=1-t*.84;
+      return [x+s*.173*dx*r*Math.cos(a),y+sign*.088*r*Math.sin(a)];
+    };
+    for(let j=0;j<20;j++)f.strip('skim',c,p(j),p(j+1),.082,.012);
+    leaf(f,u,5.35,.082,.038,.102*sign,pale,-s*.098*dx);
+    leaf(f,u+.022*s*dx,5.345,.082,.024,.084*sign,c,s*.042*dx);
+  }
+}
 function frieze(f,l,r){
   const w=r-l,x=(l+r)/2,n=Math.max(1,Math.round(w/.59)),dx=w/n;
   course(f,x,w,[[5.06,0],[5.1,.085,honey],[5.14,.112,pale],[5.19,.112,honey],[5.21,.072,pale]]);
@@ -94,8 +111,7 @@ function frieze(f,l,r){
   f.pane('skim',0x928779,x,5.355,.074,w+2*.074*(f.mitre??0),.31);
   for(let i=0;i<n;i++){
     const u=l+dx*(i+.5);
-    flourish(f,u,5.235,.08,dx*.91,.242,0xe4d9be);
-    leaf(f,u,5.408,.08,.07,.082,pale);
+    vine(f,u,dx,i%2?-1:1);
   }
   course(f,x,w,[[5.50,.075],[5.54,.117,pale],[5.62,.154,honey],[5.67,.169,pale],[5.70,.185,slate],[5.71,0,slate]]);
   course(f,x,w,[[7.86,0],[7.93,.088,honey],[8.01,.091,pale],[8.04,.132,honey],[8.11,.158,pale],[8.14,.16,slate],[8.15,0,slate]]);
@@ -116,7 +132,11 @@ function upper(f,x,seed){
   f.arch('glass',colour(3),x,h-.035,-.124,2*r-.042,r+.015,r-.022,0,0,false);
   for(let i=0;i<4;i++){
     const low=y+(h-y)*i/4,high=y+(h-y)*(i+1)/4;
-    const p=(s,v)=>[x+s*(r-.024),v,-.123+.0035*s*Math.sin(seed*12+i)];
+    const p=(s,v)=>[x+s*(r-.024),v,-.126+.005*s*Math.sin(seed*12+i)];
+    for(const side of [-1,1]){
+      f.box(wood,0x554338,x+side*(r-.033),(low+high)/2,-.108,.023,high-low,.031);
+      f.box(wood,0x9b805a,x+side*(r-.05),(low+high)/2,-.11,.009,high-low,.014);
+    }
     f.quad('glass',colour(Math.floor(i/2)),p(-1,low),p(1,low),p(1,high),p(-1,high),[.77,.92,1,.95]);
     if(i)f.box(wood,0x3d3430,x,low,-.098,r*2,.036,.045);
   }
