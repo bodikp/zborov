@@ -27,7 +27,7 @@ test('Lab links to the plan and the import map covers the entire viewer bundle',
  assert(page.includes('href="./world/index.html"'));
  assert(view.includes('href="../index.html"'));
  const imports=JSON.parse(view.match(/<script type="importmap">(.+?)<\/script>/)[1]).imports;
- const result=await build({entryPoints:['apps/asset-lab/world/viewer.js'],bundle:true,format:'esm',external:['three'],write:false,metafile:true});
+ const result=await build({entryPoints:['apps/asset-lab/world/viewer.js','apps/asset-lab/review-world.js'],outdir:'dist',bundle:true,format:'esm',external:['three'],write:false,metafile:true});
  for(const mod of Object.values(result.metafile.outputs)[0].imports)
    assert(imports[mod.path] && resolve(dirname('dist/world/index.html'),imports[mod.path]).startsWith(resolve('dist/vendor')+'/'));
 });
