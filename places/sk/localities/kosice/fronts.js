@@ -5,8 +5,8 @@ import {lines} from './plan.js';
 const fronts={
   26:['tenement',9,0xbcd2c3,[48788014],{awning:0x7a422c,depth:5.7}],
   28:['palace',13,0xe4baaa,[48773863,131443838],{balcony:true,depth:15,roof:0x785240}],
-  30:['plain',4,0xefe6cf,[48788195],{returnWall:1,depth:26,ground:3.65}],
-  32:['merchant',3,0xe0cfa3,[48787420,11395408],{returnWall:-1,depth:25}],
+  30:['plain',5,0xefe6cf,[48788195],{returnWall:1,depth:26,ground:4.57,storey:5.17,pitch:27}],
+  32:['merchant',3,0xe0cfa3,[48787420,11395408],{returnWall:-1,depth:25,ground:4.46,storey:4.99,pitch:22}],
   34:['tenement',4,0xd7c7b0,[44141739,198134030],{roof:0x897467,sheet:true}],
   36:['tenement',3,0xe2ae4d,[43630802,198134030],{balcony:false,ground:4.09,
     shops:0,accent:0xc18848,archedShops:[[.215,.221],[.583,.191],[.804,.19]]}],

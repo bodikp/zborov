@@ -42,3 +42,7 @@ Trim 0.75 m at each end and select roof depths from 1 m up to 4.5 m behind each 
 | All | 439 | | | 2.73 / 4.53 | 0.26 / 0.47 |
 
 The 14 cells over No. 5 mix gable and roof. Their 11.41 m intercept cannot be assigned directly to the eave. Model the eave at 8.83 m and raise the gable separately. No. 6 retains a large high-end residual. No. 11 has a measured slope but few visual constraints here. Verify the rear slopes, courtyards and party walls before treating these frontages as full building reconstructions.
+
+### The two corners of Hlavná
+
+Compare KE-WM-48788195 with KE-WM-48787420. No. 30 has three storeys, including a ground floor with a central doorway and a pair of windows at the south. No. 32 is lower and has a shop wrapping the corner. Measure the initial segments of the two MP-180 edges from the square, north vertices 0 to 1 and south 0 to 1. Keep the cells at least one metre from the ends. On the original 217 × 216 m grid the median heights at depths of 0–1, 1–2, 2–3 and 3–4 m are 10.40, 10.76, 11.13 and 11.67 m at No. 32, and 16.03, 16.85, 17.64 and 18.51 m at No. 30. The No. 30 cut also spans part of the wall offset. Use eaves at 10.07 and 15.53 m to meet the longer returns. The first block still needs the correct roof turn, window spacing, entrance and corner shop. See the [full-depth registration](landmarks/ke-elisabeth/2026/registration.md#testing-the-full-street-depth--round-52).

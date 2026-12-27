@@ -8,9 +8,9 @@ The [41 fits](../../../cameras.json) and [four estimated cameras](../../../regis
 
 | Fit set | Fit marks | Separate checks | Fit < 1% | Checks < 2% | Both |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 20 exterior | 175 | 39 | 9 | 15 | 8 |
+| 20 exterior | 182 | 39 | 8 | 15 | 7 |
 | 21 interior | 217 | 51 | 15 | 13 | 11 |
-| 41 total | 392 | 90 | 24 | 28 | 19 |
+| 41 total | 399 | 90 | 23 | 28 | 18 |
 
 Use the unrounded mean of Euclidean pixel errors divided by the full display-oriented width, separately per photograph and set. Run `node places/sk/localities/kosice/register.mjs` to list all fits.
 
@@ -149,6 +149,22 @@ For KE-WM-11395408 start at (−64, 1.65, 24.2), roughly 4.5 m inside the pedest
 
 The [plan generator](../../../measure-block.py) retains both sides of the street out to Bočná. Use the longer wall chords for the shop templates. The short step of Hlavná 30 and the overlap at the two corner buildings are simplified. Storeys, bays, lamps and benches draw on KE-WM-11314642, KE-WM-11395408 and KE-WM-93843435. Paint and shop uses differ between visits. There is no confirmation of the 2026 tenants, kiosk or wiring.
 
+### Testing the full street depth · round 52
+
+KE-WM-93843435 was within both limits at (−79.00, 1.65, 29.01). All seven controls and both checks were on the cathedral. At the [surveyed shopfronts](../../../alzbetina.md) the old pose places the eastern corner of No. 4 about 1,098 pixels too far left in the 5,343 pixel frame. It shows nearly all of No. 4 and some of No. 6 while the photograph shows only the edge of the ochre shop. Refit with the same seed and a broader 11 m plan prior as in KE-WM-11314642. Preserve the old marks and both checks. Append these seven reference points in order, at full resolution.
+
+| Mark | Feature | x, y, z m | Pixel column, row |
+| --- | --- | --- | --- |
+| 8 | No. 3, east end below cornice | −52.79, 13.73, 5.24 | 1181, 1191 |
+| 9 | No. 3, east foot | −52.79, 0, 5.24 | 1172, 3099 |
+| 10 | No. 3, west foot | −62.41, 0, 8.83 | 395, 3231 |
+| 11 | No. 4, east roof edge | −58.40, 8.72, 26.47 | 5030, 1068 |
+| 12 | No. 3, west end below cornice | −62.41, 13.73, 8.83 | 411, 205 |
+| 13 | Hlavná 32, south foot | −6.93, 0, −11.16 | 2117, 2946 |
+| 14 | Hlavná 30, north foot | −0.81, 0, 5.24 | 3111, 2942 |
+
+The first four rough preview readings gave about 1.01% fit. They were superseded by the native marks. With the five near marks fit was 1.147%, with all seven 1.127%. The original checks rise from 0.077% to 0.539%. The old fit was 0.536%. **The full-depth solve misses the fit threshold.** Even now the ochre corner projects 141 px left. Dropping it moves the eye by 1.43 m and misses that corner by 8.04%. The edge of the cornice projects beyond the wall. Ground contacts are partly masked by downpipes and pedestrians. The terrain at Nos. 3 and 4 is about 0.2 m higher than the cathedral threshold in the first-cycle grid. Retain the common zero plane until a continuous street profile can replace it. Do not use the two central check points as a claim of accuracy at the edges.
+
 ### All camera positions and directions
 
 Choose a photograph to open its uncropped Lab comparison. Read the eye as east, height and south in metres. Direction gives clockwise bearing from local north and pitch above the horizon. These are model coordinates. The vertical field, shift and roll complete the projection. Open the camera editor for full precision. The estimates use no control marks and have no measured error.
@@ -177,7 +193,7 @@ The last column names each missed threshold using unrounded errors. A dash in bo
 | [KE-WM-54777435](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-54777435) | 91.16, 1.72, 25.56 | 315.62, 19.36 | 53.58 | 0.0080 | 1.24 | 9 + 2 | 2.186 | 1.963 | Fit high |
 | [KE-WM-73485574](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-73485574) | 34.72, 1.52, 39.08 | 5.82, 7.09 | 56.89 | 0.2928 | -2.02 | 7 + 2 | 0.933 | 1.524 | Within limits |
 | [KE-WM-80649081](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-80649081) | 68.07, 1.67, -47.21 | 209.07, 1.17 | 72.53 | 0.3539 | 0.99 | 8 + 2 | 1.025 | 1.164 | Fit high |
-| [KE-WM-93843435](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-93843435) | -79.00, 1.65, 29.01 | 67.99, 3.73 | 40.38 | 0.2320 | -0.44 | 7 + 2 | 0.536 | 0.077 | Within limits |
+| [KE-WM-93843435](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-93843435) | -77.15, 1.80, 24.27 | 70.17, 2.86 | 42.85 | 0.2444 | -0.17 | 14 + 2 | 1.127 | 0.539 | Fit high |
 | [KE-WM-139698967](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-139698967) | -9.88, 1.67, -48.40 | 133.02, 13.89 | 60.00 | 0.2048 | 0.76 | 8 + 2 | 0.826 | 1.541 | Within limits |
 | [KE-WM-130153898](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-130153898) | 42.00, 1.62, 75.00 | 4.50, 14.00 | 43.00 | 0.0000 | 0.00 | — | — | — | Estimate |
 
