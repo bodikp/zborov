@@ -1357,6 +1357,35 @@ function terrace(batch){
   }
 }
 
+// The three views constrain the relative height above the hip. The cross
+// turns almost edge-on from the east. See cathedral-survey.md.
+function apseFinial(batch,[x,y,z]){
+  const metal='metal',iron=0x382f2b,f=face(batch,x,z,pi/2);
+  const part=name=>identify(batch,'exterior.apse.roof.finial.'+name);
+  const profile=rows=>turn(batch,x,z,rows.map(([h,r,c])=>[y+h,r,c,metal]),12);
+  part('socket');
+  profile([[-.42,.39],[.02,.102,bronze],[.12,.17,bronze],[.19,.109,0x958062],[.36,.06,bronze]]);
+  part('ball');
+  profile(Array.from({length:11},(_,i)=>[.669-.334*Math.cos(i*pi/10),.316*Math.sin(i*pi/10),0xbb8649]));
+  part('cross');
+  profile([[.928,.076],[1.02,.105,bronze],[1.059,.058,bronze],[1.64,.043,iron],[1.69,.082,bronze],
+    [1.75,.053,iron],[2.914,.049,iron],[3.02,.084,bronze],[3.087,0,iron]]);
+  const h=y+2.283;
+  f.box(metal,iron,0,h,0,1.391,.105,.079);
+  for(const sign of [-1,1]){
+    f.ring(metal,iron,sign*.104,y+1.201,0,.115,.032);
+    f.box(metal,iron,sign*.598,h,0,.109,.201,.077);
+    for(const d of [-1,1]){
+      f.ring(metal,iron,sign*.163,h+d*.159,0,.106,.038);
+      for(let i=1;i<6;i++){
+        const a=i*pi/12,r=i%2?.373:.296;
+        f.strip(metal,bronze,[0,h],[sign*r*Math.cos(a),h+d*r*Math.sin(a)],0,.018);
+      }
+    }
+  }
+  for(const t of [1.91,2.726,2.919])f.box(metal,iron,0,y+t,0,.186,.092,.08);
+}
+
 function churchEnd(batch){
   const x=61.4,z=-9.5,r=5.5,d=elevation(batch);
   const points=[[x,z+5.5],[67,z+5.5],[71,z+4.06],[73.4,z+1.77],[73.4,z-1.77],[71,z-4.06],[67,z-5.5],[x,z-5.5]];
@@ -1377,6 +1406,7 @@ function churchEnd(batch){
     if(i<points.length-1)apsePier(batch,face(batch,bx,bz,Math.atan2(bz-az,bx-ax)));
     d.quad('glazedScale',0xffffff,[ax,23.35,az],[bx,23.35,bz],i===7?hipEnd:peak,i===1?hipEnd:peak);
   }
+  apseFinial(batch,peak);
   identify(batch,'exterior.apse.stair-turrets');
   for(const dz of [-r,r])turret(batch,x,z+dz);
   identify(batch,'exterior.apse.terrace');

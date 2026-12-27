@@ -237,3 +237,15 @@ Use the same two grid inputs as above and append `--canopy 52.03 64.25 --canopy 
 | One of the small trees near the porch | 2 m | 14 | 4.30 / 4.51 / 4.77 / 4.84 |
 
 For the 2025 check use `gdal_translate -srcwin 14720 10998 360 344 KOSICE_5-9.tif garden.tif`. The mapped centre projects near (152, 142) in that window of MP-181, on the northern edge of a broad crown. Several canopies adjoin. A vertical surface sample can include a neighbouring tree, an awning or the ground. Neither the grid nor the mosaic resolves branch clearance from a pedestrian eye in 2026. Retain the mapped centre. Keep the blocked belfry as an outstanding resemblance problem. A dated ground-level view along this approach would distinguish camera error from growth or pruning.
+
+## Cross on the eastern hip
+
+Read the top, ball centre and foot vertically in the original Commons images. Compare the differences from the foot with the projected height of a pole at (66.6, 33.25, −9.5) in each [registered view](landmarks/ke-elisabeth/2026/registration.md). Solve for the height where the projected change of y matches the observed difference, keeping the pose fixed. These readings informed the model and cannot serve as independent checks.
+
+| Photo | Top, ball, foot y (px) | Observed / projected foot (x, y) | Ball / top above ridge (m) | Arm span (px) |
+| --- | --- | --- | --- | --- |
+| KE-WM-54777435 | 400, 537, 574 | 2932, 574 / 2607, 646 | 0.70 / 3.34 | 58 |
+| KE-WM-80649081 | 835, 1039, 1100 | 1404, 1100 / 1494, 1058 | 0.69 / 3.02 | 13 |
+| KE-WM-8189793 | 375, 405, 412 | 879, 412 / 864, 429 | 0.53 / 2.84 | 11 |
+
+Use a provisional 3.09 m high iron cross and socket with a warm metal ball centred 0.67 m above the hip. The arms nearly disappear from the east. The two less foreshortened views suggest a north–south span of 1.24–1.55 m. Check the leaf and ray pattern from a closer elevation. The foot misses by hundreds of pixels in the first view. Resolve the hip geometry and camera against measured masonry before treating the cross as a control.

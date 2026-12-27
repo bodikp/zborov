@@ -368,6 +368,11 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
       const [hit]=new Raycaster(new Vector3(x,y,-35),new Vector3(0,0,1)).intersectObject(church);
       assert.equal(partAt(hit),cathedralId+'.exterior.tower.sigismund.north.'+name);
     }
+    // The ball, arm and tip are separate from the crossing lantern.
+    for(const [h,dz,name] of [[.11,0,'socket'],[.67,.2,'ball'],[2.28,-.55,'cross'],[3.01,0,'cross']]){
+      const [hit]=new Raycaster(new Vector3(78,33.25+h,-9.5+dz),new Vector3(-1,0,0)).intersectObject(church);
+      assert.equal(partAt(hit),cathedralId+'.exterior.apse.roof.finial.'+name);
+    }
     // The south screen used to float above a bare wall. A horizontal
     // ray must find each shaft and its upper stages must step back.
     const southPart=(u,y,name)=>{
