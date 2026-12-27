@@ -198,6 +198,26 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
     ]);
     sightlines('DSA-07',265,[[58,279,'crossing.south-shrine.retable.reverse']]);
     sightlines('WM-43591043',310,[[285,314,'crossing.south-shrine']]);
+    // The paired figures and middle trumeau should align at chest height
+    // in the close study. A single lintel joins both shallow arches.
+    const north=(id,width,marks)=>{
+      const view=views.find(v=>v.id==='KE-WM-'+id);
+      place(probe,cathedral,view.pose,view.aspect);
+      probe.updateMatrixWorld();
+      assert(meanError(view)<1&&meanError(view,view.checks)<2);
+      for(const [x,y,suffix] of marks){
+        ray.setFromCamera({x:2*x/width-1,y:1-2*y*view.aspect/width},probe);
+        const [hit]=ray.intersectObject(church);
+        assert.equal(partAt(hit),cathedralId+'.exterior.transept.north.'+suffix,id+' at '+x+', '+y);
+      }
+    };
+    north('11083245',510,[
+      ...[130,156,277,392,423].map(x=>[x,482,'portal.jambs']),
+      [275,365,'portal.doors'],[153,268,'portal.panels'],[252,311,'portal.tympanum']
+    ]);
+    north('53024365',620,[
+      [308,41,'window'],[310,200,'window.tracery'],[309,271,'gallery'],[254,277,'gallery.spouts']
+    ]);
     for(const name of ['exterior.roof.crossing-spire','exterior.roof.crossing-spire.lantern',
       'exterior.roof.crossing-spire.pinnacles','interior.crossing.chairs',
       'interior.crossing.chandelier','interior.crossing.chandelier.upper-crown',
