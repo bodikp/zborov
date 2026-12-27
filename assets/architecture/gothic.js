@@ -172,3 +172,25 @@ export function openPinnacle(f,x,y,z,r,h,stages=2,wood=0x492921,gilt=0xc39043){
   }
   f.box('metal',gilt,x,y+h*.97,z,r*.304,r*.316,r*.304);
 }
+
+// Four circular lobes carved through a diamond. The observer sees a small
+// bevel in front, a recessed cove and the inner cut of the opening. Radial
+// samples hit all four cusps and all four corners without closing the holes.
+export function piercedDiamond(f,x,y,z,w,h,depth,colour=0xe1d5c2){
+  const ring=t=>{
+    const a=t*Math.PI/16,u=Math.cos(a),v=Math.sin(a);
+    const outer=1/(Math.abs(u)+Math.abs(v)),inner=.637*Math.max(Math.abs(u),Math.abs(v));
+    return [[outer,0],[inner+.035,0],[inner,.12],[inner,.71],[inner+.093,.91],
+      [inner+.114,.88],[inner+.151,.97],[outer,1]].map(([r,b])=>
+        [x+u*w*r/2,y+v*h*r/2,z+depth*b]);
+  };
+  let a=ring(0);
+  for(let i=1;i<=32;i++){
+    const b=ring(i);
+    for(let j=1;j<b.length;j++){
+      const tone=[.71,.6,.57,.88,.68,.96,1][j-1];
+      f.quad('carvedStone',colour,a[j-1],a[j],b[j],b[j-1],tone);
+    }
+    a=b;
+  }
+}

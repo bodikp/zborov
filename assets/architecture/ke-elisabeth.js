@@ -2,7 +2,7 @@
 // First-cycle height grids and roof parts constrain the silhouette. Profiles,
 // openings and the nave section are a provisional photo-based interpretation.
 import {cathedralId,identify} from './ke-elisabeth-parts.js';
-import {moulding,ogee} from './gothic.js';
+import {moulding,ogee,piercedDiamond} from './gothic.js';
 import {interior,pavementTint} from './ke-elisabeth-interior.js';
 import {elevation,turn,wall,hip} from './stonework.js';
 
@@ -489,6 +489,165 @@ function northClockBay(batch,x,z){
   f.strip('metal',bronze,[0,13.786],[-.59,13.513],1.643,.087);
 }
 
+// The four lights above the northern entrance are much narrower than
+// the door assembly. KE-WM-53024365 gives the front and KE-DSA-02 the
+// return. A short central gallery drops below the outer pairs.
+function northWindow(batch,f){
+  const key='exterior.transept.north';
+  identify(batch,key+'.window');
+  const half=1.46,spring=17.56,sill=14.49,peak=19.95;
+  // Courses alternate at the buttresses. The shallower facing leaves
+  // the jambs proud of the coloured glass.
+  for(const s of [-1,1]){
+    for(let i=0;i<4;i++){
+      const u=s*(.541+i*1.082);
+      for(let j=0;j<14;j++){
+        const y=14.651+.521*j;
+        if(i<2&&(i===0?y<21.02:y<19.47))continue;
+        f.box(stone,[0xaaa295,0xa8a299,0x9a958e,0xb2a89b][(i+3*j+(s+1))%4],u,y,.048,1.071,.512,.116);
+      }
+      f.arch('bandStone',0xa59483,u,21.65,.125,.966,.934,.636,.12,pale);
+      const arch=(v,w,y,h)=>{
+        for(const t of [-1,1]){
+          const cusp=q=>[v+t*w*(.244+.207*Math.cos(q*pi*1.21)),y+h*.396*Math.sin(q*pi*1.21)];
+          moulding(f,'carvedStone',trim,cusp,.258,.05,9);
+          moulding(f,'carvedStone',pale,q=>[v+t*w*(Math.cos(q*pi/3)-.5),y+.97*h*Math.sin(q*pi/3)],.197,.067,10);
+        }
+      };
+      arch(u,.976,21.818,.853);
+      if(i>1){
+        for(const t of [-1,1]){
+          f.box('bandStone',pale,u,17.93+t*.1,.216,1.081,.095,.219);
+          moulding(f,'carvedStone',trim,q=>[u+t*(.258+.25*Math.cos(q*pi*1.161)),17.484+.243*Math.sin(q*pi*1.161)],.27,.051,9);
+        }
+      }
+      const height=i===0?1.66:7.77;
+      f.box('bandStone',base,s*(i+1)*1.082,22.568-height/2,.207,.119,height,.181);
+    }
+    for(let i=0;i<5;i++){
+      const [extend,r,d,shade]=[[.036,.082,.202,base],[.166,.114,.211,trim],[.325,.077,.254,base],
+        [.398,.082,.325,pale],[.51,.069,.42,trim]][i];
+      const curve=t=>[s*(half+extend)*(2*Math.cos(t*pi/3)-1),
+        spring+(peak-spring+extend*1.56)*Math.sin(t*pi/3)/.8660254];
+      moulding(f,'carvedStone',shade,curve,d,r,22,8);
+      for(let j=0;j<6;j++){
+        const height=(spring-sill)/6;
+        f.box('bandStone',j%3?0x877b6f:base,s*(half+extend),sill+height*(j+.5),d,2*r,height-.008,2*r);
+      }
+    }
+    // Alternating ashlar and little crocketed caps beside the reveals.
+    f.box('bandStone',base,s*2.16,18.287,.213,.138,6.54,.211);
+
+  }
+  f.arch('glass',0x637184,0,sill,.126,2*half,peak-sill,peak-spring);
+  f.box(stone,pale,0,sill,.218,3.68,.2,.476);
+  identify(batch,key+'.window.tracery');
+  const pitch=half/2;
+  for(let i=0;i<4;i++){
+    const u=(i-1.5)*pitch,top=spring+.326*(i===0||i===3);
+    for(let j=0;j<7;j++){
+      const y=sill+.271+.43*j;
+      f.box('metal',0x342f29,u,y,.163,pitch,.023,.041);
+      for(const s of [-1,1])f.box('metal',0x827660,u+s*.122,y,.157,.009,.437,.018);
+      if(j%2===1){
+        f.ring('metal',0x927c62,u,y+.14,.179,.264,.028,20);
+        const p=t=>[u+.21*Math.cos(t),y+.14+.21*Math.sin(t)];
+        for(let j=0;j<12;j+=2)f.strip('metal',0x776661,p(j*pi/6),p((j+5)*pi/6),.169,.019);
+      }
+    }
+    for(const s of [-1,1]){
+      const curve=t=>[u+s*pitch*(Math.cos(t*pi/3)-.5),top-.337+.641*Math.sin(t*pi/3)/.8660254];
+      moulding(f,'carvedStone',trim,curve,.275,.057,10);
+      moulding(f,'carvedStone',pale,t=>[u+s*(.183+.143*Math.cos(t*pi*.927)),top-.394+.206*Math.sin(t*pi*.927)],.243,.036,10);
+    }
+    if(i===0)continue;
+    f.box('carvedStone',base,u-pitch/2,(spring+sill)/2,.216,.136,spring-sill,.191);
+    f.box('carvedStone',trim,u-pitch/2,(spring+sill)/2,.338,.081,spring-sill,.075);
+  }
+  for(const [x,y,w,h] of [[0,19.53,.83,.718],[-.91,18.699,.826,1],[.91,18.699,.826,1],
+    [0,18.74,.662,.726],[-.57,18.207,.708,.843],[.57,18.207,.708,.843]]){
+    piercedDiamond(f,x,y,.158,w,h,.19);
+  }
+  for(const s of [-1,1]){
+    moulding(f,'carvedStone',pale,t=>[s*1.348*t,19.023-1.137*t+.48*t*t],.311,.059,12);
+    moulding(f,'carvedStone',trim,t=>[s*.769*t,19.941-.682*t*t],.273,.05,9);
+    moulding(f,'carvedStone',pale,t=>[s*.74*(1-t),17.677+.405*t*t],.286,.051,9);
+  }
+}
+
+function northGallery(batch,f){
+  const key='exterior.transept.north.gallery';
+  identify(batch,key);
+  const piece='carvedStone';
+  for(const n of [-1,0,1]){
+    const u=n*3,foot=n?11.895:11.794,d=n?.66:.359;
+    const slab=(v,h,extra,tint)=>f.box('bandStone',tint,u,foot+v,d/2,3.026,h,d+extra);
+    // Deep shadow at the wall behind the pierced screen. Hold the
+    // tread back from the drip and separate the two horizontal rails.
+    f.box(stone,0x433733,u,foot+1.287,.11,3.031,2.344,.165);
+    f.box(stone,0x2c2927,u,foot+1.959,d-.139,2.876,.816,.091);
+    f.box(stone,0x49423b,u,foot+1.044,d-.217,2.89,1.079,.092);
+    slab(.064,.109,.352,base);
+    slab(.16,.082,.632,pale);
+    slab(.347,.206,.343,base);
+    slab(.456,.094,.572,trim);
+    slab(1.453,.094,.239,pale);
+    slab(1.554,.058,.257,base);
+    slab(2.331,.174,.472,pale);
+    for(const s of [-1,1]){
+      const x=u+s*.746,z=d+.267;
+      piercedDiamond(f,x,foot+.965,z-.087,1.35,1.078,.202);
+      for(const sign of [-1,1]){
+        const y=foot+.963;
+        // Run each sweeping branch into a corner of the next panel.
+        const branch=t=>[x-.657+1.314*t,y+sign*.464*(Math.sin(t*pi/2)-Math.cos(t*pi/2))];
+        moulding(f,piece,trim,branch,z+.108,.061,14);
+        for(const t of [-1,1]){
+          const bud=q=>[x+t*(.516+.126*Math.cos(pi*q)),y+sign*(.413-.158*Math.sin(pi*q))];
+          moulding(f,piece,pale,bud,z+.037,.041,7);
+        }
+        const arc=t=>[x+sign*.632*(1-t),foot+1.613+.598*Math.sqrt(t*(2-t))];
+        moulding(f,piece,pale,arc,z,.085,10);
+        moulding(f,piece,trim,t=>[x+sign*(.443+.193*Math.cos(t*pi*.993)),foot+1.671+.301*Math.sin(t*pi*.993)],z+.031,.053,8);
+        f.box('bandStone',trim,x+sign*.681,foot+1.377,z,.119,1.879,.315);
+      }
+      for(let i=0;i<4;i++){
+        const a=x+(i-1.5)*.355;
+        f.box(piece,trim,a,foot+2.464,z-.138,.188,.248,.218);
+        f.box(piece,pale,a,foot+2.602,z-.135,.242,.066,.281);
+        f.box(piece,trim,a,foot+2.354,z-.091,.359,.067,.298);
+        for(const t of [-1,1]){
+          const k=a+t*.081,b=foot+.276;
+          f.quad(piece,pale,[k,b-.1,z],[k+t*.109,b+.035,z+.041],
+            [k+t*.04,b+.108,z+.075],[k,b,z+.126]);
+        }
+      }
+    }
+  }
+  identify(batch,key+'.spouts');
+  for(const s of [-1,1]){
+    const u=s*1.51;
+    f.box('bandStone',pale,u,13.18,.62,.377,2.21,.682);
+    for(const t of [-1,1])
+      f.box('carvedStone',trim,u+t*.131,12.998,.98,.086,1.92,.084);
+    f.box('bandStone',trim,u,12.698,.77,.298,1.468,.411);
+    f.box('carvedStone',base,u,12.179,1.071,.319,.222,1.243);
+    for(const sign of [-1,1]){
+      const arc=t=>[u+sign*(.201-.103*t),12.295+.124*Math.sin(t*pi)];
+      moulding(f,piece,pale,arc,1.643,.097,7);
+      f.box(piece,pale,u+sign*.136,12.22,1.397,.087,.171,.816);
+    }
+    for(const t of [-1,1]){
+      const p=(v,h,b)=>[u+t*v,12.06+h,b];
+      f.quad(piece,0xa3927b,p(.18,.045,.936),p(.266,.264,1.335),p(.227,.212,1.682),p(.141,.006,1.765));
+      f.quad(piece,pale,p(.037,.294,1.358),p(.218,.369,1.443),p(.183,.217,1.824),p(.051,.158,1.826));
+      f.box(piece,0x827567,u+.119*t,12.318,1.731,.099,.076,.071);
+    }
+    f.box(piece,0x534839,u,12.171,1.743,.178,.106,.079);
+    f.box(piece,pale,u,12.032,1.6,.29,.119,.324);
+  }
+}
+
 function front(batch,f,w,kind){
   const south=kind==='south',west=kind==='west';
   const e=w/2,peak=south?30:34,ledge=west?13.1:12,sill=west?15.6:14,span=south?3.4:west?4.44:5.4;
@@ -503,8 +662,12 @@ function front(batch,f,w,kind){
   identify(batch,frontId+'.portal');
   portal(batch,f,kind);
   identify(batch,frontId);
-  for(const y of [ledge,sill-.17,h-.39,h])f.box(stone,trim,0,y,.13,w,.22,.57);
-  lancet(f,0,sill,.13,span,(south?20.65:22.24)-sill,west?5:4);
+  for(const y of (kind==='north'?[h-.39,h]:[ledge,sill-.17,h-.39,h]))f.box(stone,trim,0,y,.13,w,.22,.57);
+  if(kind==='north'){
+    northWindow(batch,f);
+    northGallery(batch,f);
+    identify(batch,frontId);
+  }else lancet(f,0,sill,.13,span,(south?20.65:22.24)-sill,west?5:4);
   if(south){
     for(const s of [-1,1]){
       const path=t=>[s*1.896*(2*Math.cos(t*pi/3)-1),18.178+3.025*Math.sin(t*pi/3)];
@@ -513,7 +676,7 @@ function front(batch,f,w,kind){
     }
     for(let j=-2;j<=2;j++)ogee(f,'bandStone',trim,j*.915,21.632,.254,.913,.796,.071);
   }
-  const count=west?7:south?4:6;
+  const count=west?7:south?4:0;
   for(let i=0;i<count;i++){
     const pitch=(south?6.16:9.16)/count,u=(i+.5-count/2)*pitch,y=(ledge+sill)/2;
     f.ring(stone,base,u,y,.33,pitch*.47,.14);

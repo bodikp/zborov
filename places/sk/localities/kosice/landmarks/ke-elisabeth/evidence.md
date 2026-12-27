@@ -103,6 +103,9 @@ This selection covers the envelope, approaches, nave, side spaces, furnishings, 
 | [KE-WM-54777435](https://commons.wikimedia.org/wiki/File:D%C3%B3m_sv%C3%A4tej_Al%C5%BEbety_-_panoramio.jpg) | 2011-09-17 | Fitted | Across the southeast return to the transept and crossing. |
 | [KE-WM-80649081](https://commons.wikimedia.org/wiki/File:St_Elisabeth_Cathedral_Kosice.jpeg) | 2019-06-09 | Fitted | Northeast view joining the covered lower bay to the gable, apse and upper clocks. |
 | [KE-WM-139698967](https://commons.wikimedia.org/wiki/File:St._Elisabeth_Cathedral.jpg) | 2018-06-24 | Fitted | Northwest view jointly testing two gables and the projecting low clock. |
+| [KE-DSA-02](https://domsvalzbety.sk/galeria/) | — | — | Angled view across four high lights, a two-level gallery and a stone arch on the upper western return. The two lower aisle lancets differ from the slits immediately under the dial. A 2024 gallery credit does not date the exposure. |
+| [KE-WM-41185513](https://commons.wikimedia.org/wiki/File:Lava_strana.JPG) | 2015-04-30 | — | Same visit as KE-WM-41185511, seen from the opposite side. The balcony projects in front of the glazed head. The lip steps back in the middle. The oblique establishes depth order better than dimensions. |
+| [KE-WM-53025455](https://commons.wikimedia.org/wiki/File:Kosice_23.jpg) | 2016-07-15 | — | A four-light window under a stepped tracery pattern. The eastern transept return shows glass. The clock tower is sunlit while the lower relief lies in shadow. |
 
 ## Independent checks for 2026
 
