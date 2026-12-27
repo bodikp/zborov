@@ -1,0 +1,16 @@
+{
+  "id": "landmark.sk.presov.palac",
+  "kind": "landmark",
+  "entry": {
+    "path": "../../../../../../../assets/architecture/presov.js",
+    "export": "buildPalac",
+    "key": "po-palac"
+  },
+  "parameters": {},
+  "lab": "presov.html#palac",
+  "state": "2026",
+  "aliases": [
+    "po-palac",
+    "sk.presov.palac"
+  ]
+}

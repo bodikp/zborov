@@ -5,6 +5,7 @@ import {catalogue} from '../packages/catalogue/usage.js';
 import {records} from './reconstruction.mjs';
 import {trees} from '../assets/vegetation/catalog.js';
 import {houses} from '../places/sk/localities/kosice/fronts.js';
+import {fronts as presovFronts} from '../assets/scenes/presov.js';
 import {cathedralViews} from '../places/sk/localities/kosice/register.mjs';
 import {cathedralId} from '../assets/architecture/ke-elisabeth-parts.js';
 
@@ -36,7 +37,7 @@ for(const [year,{total,assigned,selected}] of Object.entries(regional.coverage))
 }
 const byRole=role=>data.uses.filter(u=>u.role===role);
 const named=byRole('scene').filter(r=>r.line);
-assert.deepEqual(ids(named),ids(houses));
+assert.deepEqual(ids(named),ids([...houses,...presovFronts]));
 const components=api.parts(cathedralId).components;
 assert.equal(new Set(ids(components)).size,components.length);
 const views=cathedralViews();

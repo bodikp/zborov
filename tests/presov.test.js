@@ -1,0 +1,136 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {readFileSync} from 'node:fs';
+import {Box3,Raycaster,Vector3} from 'three';
+import {wall} from '../assets/architecture/stonework.js';
+import {edge} from '../assets/architecture/presov.js';
+import {compose,fronts,shots} from '../assets/scenes/presov.js';
+import {lines} from '../places/sk/localities/presov/lines.js';
+
+const data=path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url)));
+const scene=data('scenes/locations/presov/hlavna/2026/scene.json');
+const place='places/sk/localities/presov/';
+const landmarks=['mikulas','palac','trojica'];
+
+test('Hlavná uses its own parcel lines and the shared townhouse builders',()=>{
+  const ids=new Map(scene.instances.map(a=>[a.id,a.asset]));
+  assert.equal(ids.size,scene.instances.length);
+  assert.equal(fronts.length,28);
+  for(const h of fronts){
+    assert.equal(ids.get(h.id),'building.urban.frontage.'+h.type);
+    assert.ok(h.line.flat().every(Number.isFinite));
+  }
+  for(const n of [81,82,83,84,85,87,88,90]){
+    assert.deepEqual(fronts.find(h=>h.id==='po-'+n).line,lines[n].line);
+  }
+  assert.ok(!fronts.some(h=>h.id==='po-86'));
+  for(const [a,b] of [[88,86],[86,84]]){
+    const [u,v]=lines[a].line[1], [x,z]=lines[b].line[0];
+    assert.ok(Math.hypot(x-u,z-v)<1,'check junction at '+a);
+  }
+});
+
+test('Street stations link to local photographs and have individual landmark checks',()=>{
+  const ids=new Set(data(place+'lab.json').photos);
+  for(const [id,shot] of Object.entries(shots)){
+    assert.ok([...shot.eye,...shot.target,shot.fov].every(Number.isFinite));
+    assert.ok(0<shot.fov&&shot.fov<120);
+    assert.ok(ids.has('PO-WM-'+shot.ref),id);
+  }
+  for(const id of landmarks){
+    const views=Object.values(shots).filter(s=>s.title===shots[id].title||(id==='trojica'&&s===shots.passage));
+    assert.ok(new Set(views.map(s=>s.eye.join(','))).size>=4);
+    const {sources}=data(place+'landmarks/'+id+'/2026/evidence.json');
+    const controls=sources.filter(s=>s.use==='independent-check');
+    assert.ok(controls.some(s=>ids.has(s.id)));
+    for(const s of controls)assert.ok(!views.some(v=>'PO-WM-'+v.ref===s.id));
+  }
+});
+
+test('Presov layers have finite surfaces, contact with street and separate identities',()=>{
+  const {group,parts,dispose}=compose({materials:false});
+  try{
+    assert.equal(group.children.length,6);
+    assert.equal(parts.Trees.children.length,30);
+    const geometries=new Set();
+    group.traverse(o=>{
+      if(!o.isMesh||geometries.has(o.geometry))return;
+      geometries.add(o.geometry);
+      for(const name of ['position','normal','uv']){
+        const attr=o.geometry.attributes[name];
+        if(attr)assert.ok(attr.array.every(Number.isFinite),o.name+' '+name);
+      }
+    });
+    const bounds=new Map();
+    for(const id of landmarks){
+      const key='landmark.sk.presov.'+id;
+      const layer=group.children.find(o=>o.userData.assetId===key);
+      assert.ok(layer&&scene.instances.some(i=>i.asset===key));
+      const box=new Box3().setFromObject(layer);
+      assert.ok(box.min.y<=.2&&box.min.y>=-.5&&box.max.y>12);
+      for(const other of bounds.values())assert.ok(!other.intersectsBox(box));
+      bounds.set(id,box);
+    }
+    assert.ok(bounds.get('mikulas').max.y>bounds.get('trojica').max.y);
+  }finally{dispose()}
+});
+
+test('Photo fittings reproduce the registered controls and independent point errors',async()=>{
+  const {shots:views}=await import('../tools/presov-plates.mjs');
+  const {PerspectiveCamera,Vector3}=await import('three');
+  for(const id of landmarks){
+    const dir=place+'landmarks/'+id+'/2026/';
+    const sources=data(dir+'evidence.json').sources;
+    const registers=Object.entries(data(dir+'cameras.json'));
+    assert.ok(registers.length>0);
+    for(const [name,r] of registers){
+      const v=views[name];
+      assert.equal(r.asset,'landmark.sk.presov.'+id);
+      assert.ok(sources.some(s=>s.id===r.source&&s.camera===name&&s.use==='compare'));
+      assert.ok(r.points.length>=6&&r.checks.length>=3);
+      assert.equal(r.fitCount,r.points.length);
+      assert.equal(r.checkCount,r.checks.length);
+      assert.equal(r.width/r.height,r.aspect);
+      const camera=new PerspectiveCamera(v.fov,r.aspect,.075,800);
+      camera.position.fromArray(v.eye);
+      camera.lookAt(...v.target);
+      camera.updateMatrixWorld();
+      function error(rows){
+        let total=0;
+        for(const [x,y,z,u,w] of rows){
+          const p=new Vector3(x,y,z).project(camera);
+          assert.ok(p.z<1&&p.z>-1);
+          total+=Math.hypot((1+p.x)*r.width/2-u,(1-p.y)*r.height/2-w);
+        }
+        return total*100/(r.width*rows.length);
+      }
+      assert.ok(Math.abs(error(r.points)-r.fitPercent)<.0001);
+      assert.ok(Math.abs(error(r.checks)-r.checkPercent)<.0001);
+    }
+  }
+});
+
+test('Street entrances are clear of continuous plinths and misplaced cellar vents',()=>{
+  const {group,dispose}=compose({materials:false});
+  try{
+    group.updateMatrixWorld(true);
+    // Probe along the facade normal near the foot of the door and at both
+    // cap heights. The nearest face must be the door or its fitted grille.
+    const entrances=[
+      ['mikulas',wall(0,-2.95,-.096),wall(-9.7,-13.5,Math.PI),.28,[.43,1.06,1.61]],
+      ['palac',edge(...lines[86].line),wall(7.03,0),.31,[.34,.51]],
+      ['trojica',wall(-6.67,-68.49,-.361),wall(-10.6,18.125,Math.PI/2),.27,[.43,.99]]
+    ];
+    for(const [id,project,local,x,heights] of entrances){
+      const asset=group.children.find(o=>o.userData.assetId==='landmark.sk.presov.'+id);
+      for(const y of heights)for(const side of [-1,1]){
+        const point=d=>new Vector3(...project(...local(side*x,y,d)));
+        const start=point(3),direction=point(-1).sub(start).normalize();
+        const hit=new Raycaster(start,direction,0,4).intersectObject(asset,true)[0];
+        const detail=id+' door at '+side*x+', '+y;
+        assert.ok(hit,detail);
+        assert.match(hit.object.name,id==='palac'?/ · (joinery|boards|glass)$/:/ · boards$/,detail+' obstructed by '+hit.object.name);
+      }
+    }
+  }finally{dispose()}
+});

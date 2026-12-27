@@ -19,6 +19,7 @@ import {buildFront,resolveFront} from '../assets/architecture/townhouse.js';
 import {houses} from '../places/sk/localities/kosice/fronts.js';
 import {studies,buildStudy} from '../assets/scenes/heritage.js';
 import {compose} from '../assets/scenes/kosice.js';
+import {fronts as presovFronts,compose as presovScene} from '../assets/scenes/presov.js';
 import {cathedralViews} from '../places/sk/localities/kosice/register.mjs';
 import {examples,assemble} from '../assets/scenes/property-studies.js';
 import {specimen,sizes} from '../assets/vegetation/catalog.js';
@@ -78,6 +79,7 @@ export async function buildCatalogue(regional) {
       const name=o.name.split(' · ').at(-1);
       const asset=selectors.get('finishMaps/'+name)??selectors.get('civicTile/'+name);
       if(asset)finishes.add(asset);
+      if(parent.startsWith('scene:'))return; // Parcel IDs belong to instances, not model parts.
       // Integral parts are triangle ranges in shared batches. Count the
       // material once for this model and retain the finer selection here.
       for(const {id} of o.geometry.userData.parts??[]){
@@ -144,20 +146,25 @@ export async function buildCatalogue(regional) {
     const parent=s.id==='rakoczi'?parentScene('sk.zborov.rakoczi@1910'):select('buildStudy',s.id);
     surfaces(parent,g);disposeAsset(g);
   }
+  function urbanScene(square,fronts,make){
+    for(const h of fronts){
+      const row=uses.find(u=>u.parent===square&&u.id===h.id);
+      assert.equal(row.asset,select('buildFront',h.type));
+      const a=resolveFront(h);
+      row.parameters=Object.fromEntries(Object.keys(api.parameters(row.asset)).map(k=>[k,a[k]??false]));
+      row.line=h.line;
+      api.resolve(row);
+    }
+    const composition=make({materials:false});
+    for(const [slot,group] of Object.entries(composition.parts)) {
+      const owner=group.userData.assetId;
+      surfaces(owner??square,group,owner?undefined:slot);
+    }
+    composition.dispose();
+  }
   const square=parentScene('sk.kosice.cathedral-square@2026');
-  for(const h of houses){
-    const row=uses.find(u=>u.parent===square&&u.id===h.id);
-    assert.equal(row.asset,select('buildFront',h.type));
-    const a=resolveFront(h);
-    row.parameters=Object.fromEntries(Object.keys(api.parameters(row.asset)).map(k=>[k,a[k]??false]));
-    row.line=h.line;
-    api.resolve(row);
-  }
-  const composition=compose({materials:false});
-  for(const [slot,group] of Object.entries(composition.parts)) {
-    const owner=group.userData.assetId;
-    surfaces(owner??square,group,owner?undefined:slot);
-  }
+  urbanScene(square,houses,compose);
+  urbanScene(parentScene('sk.presov.hlavna@2026'),presovFronts,presovScene);
   for(const {id,assetId,partId,points} of cathedralViews()){
     const part=parts[assetId].components.find(p=>p.id===partId);
     assert(part,'Missing model part for '+id+' · '+partId);
@@ -168,7 +175,6 @@ export async function buildCatalogue(regional) {
   for(const [slot,merchant,plain] of [['Hlavná',2,2],['Alžbetina',1,5]])
     for(const [k,count] of [['merchant',merchant],['plain',plain]])
       uses.push({parent:square,asset:select('buildFront',k),role:'return',slot,count});
-  composition.dispose();
   const gables=parentScene('sk.bardejov-district.street-gables@2026');
   for(const site of ['end','row','eaves','hip','projection','upper','snp','street','bridge']){
     const {group}=survey(site,null);

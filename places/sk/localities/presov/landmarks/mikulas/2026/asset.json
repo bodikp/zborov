@@ -1,0 +1,16 @@
+{
+  "id": "landmark.sk.presov.mikulas",
+  "kind": "landmark",
+  "entry": {
+    "path": "../../../../../../../assets/architecture/presov.js",
+    "export": "buildMikulas",
+    "key": "po-mikulas"
+  },
+  "parameters": {},
+  "lab": "presov.html#mikulas",
+  "state": "2026",
+  "aliases": [
+    "po-mikulas",
+    "sk.presov.mikulas"
+  ]
+}

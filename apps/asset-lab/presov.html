@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hlavná · Prešov · Asset Lab</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="photo-explorer.css">
+  <link rel="stylesheet" href="study-nav.css">
+  <link rel="stylesheet" href="square.css">
+  <link rel="stylesheet" href="presov.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
+  <script type="module" src="study-nav.js"></script>
+  <script type="module" src="presov.js"></script>
+</head>
+<body>
+  <header class="studyNav" data-section="scenes"><a href="./" class="brand"><img src="mark.svg" width="32" height="32" alt="">Asset Lab</a></header>
+  <main>
+    <div class="intro">
+      <div>
+        <div class="eyebrow"><a href="places.html#presov">Prešov</a> &nbsp; / &nbsp; 2026 exterior study</div>
+        <h1>Hlavná</h1>
+      </div>
+      <div class="actions">
+        <a href="photos.html?town=presov">Photo inventory</a>
+        <a href="https://www.openstreetmap.org/#map=19/48.9979/21.2401">OpenStreetMap</a>
+      </div>
+    </div>
+    <div class="workbench">
+      <section>
+        <figure>
+          <div class="window">
+            <img id="still" width="880" height="660" alt="Hlavná model" hidden>
+            <canvas id="model" aria-label="Drag to orbit Hlavná" hidden></canvas>
+            <div id="comparison" hidden></div>
+            <span id="status" role="status" hidden></span>
+            <div class="switch">
+              <button type="button" id="render" aria-pressed="true">Render</button>
+              <button type="button" id="explore" aria-pressed="false">Explore 3D</button>
+            </div>
+          </div>
+          <div id="photoTools" hidden>
+            <label><input type="checkbox" id="compare">Compare with a Wikimedia Commons photo</label>
+            <div id="wipe" hidden>
+              <label>Photo <input type="range" min="0" max="100" value="50" id="split" aria-label="Photo coverage in percent"> Model</label>
+              <a id="credit"></a>
+            </div>
+            <div id="photoState" role="status"></div>
+          </div>
+          <div id="liveTools" hidden>
+            <div class="actions">
+              <button type="button" class="pill" id="reset">Reset view</button>
+              <label><input type="checkbox" id="afternoon">Afternoon sun</label>
+              <span>Drag to orbit · Pinch or scroll to zoom</span>
+            </div>
+            <div id="layers"></div>
+          </div>
+          <figcaption>
+            <div><div id="number" class="eyebrow"></div><h2 id="title"></h2>
+              <a id="reference">Related photograph</a>
+              <p class="caution" id="metrics" hidden></p>
+            </div>
+            <div class="steps">
+              <button id="back" aria-label="Previous view">←</button>
+              <button id="next" aria-label="Next view">→</button>
+            </div>
+          </figcaption>
+        </figure>
+        <div class="frontagePlan">
+          <div>
+            <div class="eyebrow">Street plan · 2.4 ha</div>
+            <h2>Along Hlavná</h2>
+            <p>Follow the approach from Južný park to the two churches. The orange marker shows the starting point for the selected street view.</p>
+            <nav aria-label="Landmarks">
+              <a href="#mikulas">A · Sv. Mikuláš</a>
+              <a href="#palac">B · Rákociho palác</a>
+              <a href="#trojica">C · Svätá Trojica</a>
+            </nav>
+            <h3>Explore a frontage in 3D</h3>
+            <p>Eight townhouses use the Košice building types along mapped Prešov street lines. Their roofs, colours and shopfronts are provisional.</p>
+            <nav id="addresses" aria-label="Hlavná house numbers"></nav>
+            <a href="#overview">Back to the roof view ↑</a>
+          </div>
+          <svg id="plan" aria-label="Street plan with landmark and house links" viewBox="-91 -106 207 246"></svg>
+        </div>
+      </section>
+      <aside>
+        <h3 class="eyebrow">Južný park to Trojica</h3>
+        <select id="filter" aria-label="Filter Hlavná views">
+          <option value="all">All views</option>
+          <option value="mikulas">Sv. Mikuláš</option>
+          <option value="palac">Rákociho palác</option>
+          <option value="trojica">Svätá Trojica</option>
+          <option value="fit">Photo comparisons</option>
+        </select>
+        <div id="views"></div>
+        <p class="caution">A 200 × 120 m study of three public exteriors. Heights and street details are estimates. Three views use fitted cameras from earlier photographs. All other viewpoints are approximate.</p>
+        <p class="credit">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL 1.0</p>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

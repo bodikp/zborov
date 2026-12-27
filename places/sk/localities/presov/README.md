@@ -1,0 +1,71 @@
+# Prešov
+
+Slovakia · Prešov district SK0417 · city SK0417524140 (PO-SODB-2021). Use `presov` for Lab links and `sk.presov` for evidence. Eperjes appears on the historical material. [Source notes](../../../../evidence/collections/presov/README.md) · [Photo selection](lab.json)
+
+## Hlavná · 2026 study
+
+[Street scene](../../../../scenes/locations/presov/hlavna/2026/scene.json) · [Lab](https://zborov-lab.bodikp.chatgpt.site/presov.html#overview) · [St Nicholas](landmarks/mikulas/2026/brief.md) · [Rákociho palác](landmarks/palac/2026/brief.md) · [Svätá Trojica](landmarks/trojica/2026/brief.md)
+
+Public exteriors in a 200 × 120 m strip. On the local east/south plane rotate the cross-street and down-street axes 24° anticlockwise. Their bounds are −56 to 64 m across and −80 to 120 m along. Outer context may continue past the study edges. The design stations are A in Južný park, B across from the palace and C on the eastern pavement by the passage. The 17 gallery stations include three fitted photographs and fourteen estimates. Eight additional 3D views face individual house fronts. The visitor world and interiors are excluded.
+
+Use `python3 measure-fronts.py LOCAL.osm` with the PO-OSM-HLAVNA XML extract to reproduce [nine street chords](lines.js). [Garden path, corners and 30 tree positions](plan.js) share this origin. Reuse Košice's townhouse library at 81, 83, 85, 87 and 82, 84, 88, 90. Number 86 has its own model. Other fronts, the school and the fountain basin are context. Paint, species, heights, party wall returns and lighting are provisional. The plaza is level. Trees use a summer canopy. Temporary scaffolding is omitted.
+
+## Scale and limits
+
+The model centres on 48.998020° N, 21.239916° E. East, up and south are positive. X and Z extents below follow the individual building axes, including projections. Vertical extents include finials. The measurements are from the assembled meshes on the level plaza.
+
+| Model | Local X × Z | Maximum height | External check |
+| --- | --- | --- | --- |
+| St Nicholas | 54.36 × 35.12 m | 71.22 m | PO-WIKI-MIKULAS gives 54.7 × 34.45 m and 71 m. The model differs by −0.34, +0.67 and +0.22 m respectively. Endpoints may differ. |
+| Palace frontage | 18.02 × 11.15 m | 14.20 m | PO-OSM-HLAVNA gives a street chord of 17.41 m. The model extends past it at the cornice. Rear court excluded. |
+| Holy Trinity | 22.93 × 39.06 m | 32.52 m | The footprint and early aerial support placement. No direct vertical control. |
+
+The eight house footprints each use 10 m of depth. The closest corner to the study boundary is at No. 81, about 1.2 m inside it. The plan shows proxy outlines, including the old school, alongside the street chords. The fountain is represented by a basin. Planting, paving, wires, lighting, adjoining shop fronts and the two ends of the street need a dated field check.
+
+## Camera measurements
+
+The slider in each fitted Lab view requests the attributed Commons preview only when selected. Use the permanent building fabric within the recorded mask. Dates identify the source photographs. The model represents 2026.
+
+| Camera | Image and capture | Fitted marks, mean / worst | Separate marks, mean / worst | Register |
+| --- | --- | --- | --- | --- |
+| [PO-S](https://zborov-lab.bodikp.chatgpt.site/presov.html#PO-S) | [62103685](https://commons.wikimedia.org/?curid=62103685) · 2017 | 9 · 1.64% / 4.00% | 5 · 1.41% / 2.23% | [St Nicholas](landmarks/mikulas/2026/cameras.json) |
+| [PO-B](https://zborov-lab.bodikp.chatgpt.site/presov.html#PO-B) | [86568983](https://commons.wikimedia.org/?curid=86568983) · 2020 | 9 · 2.07% / 4.39% | 6 · 2.39% / 3.28% | [Palace](landmarks/palac/2026/cameras.json) |
+| [PO-T](https://zborov-lab.bodikp.chatgpt.site/presov.html#PO-T) | [109479227](https://commons.wikimedia.org/?curid=109479227) · 2021 | 10 · 1.85% / 3.14% | 6 · 2.08% / 2.74% | [Holy Trinity](landmarks/trojica/2026/cameras.json) |
+
+Each row in a register holds east, elevation and south coordinates, then image pixels measured from the top left. Marked whole previews use 500 × 375 pixels except PO-S, whose 330 × 247 marks were scaled to 660 × 495. The registrations use centred rectilinear perspective, no distortion and zero roll. The six free parameters are position, yaw, pitch and vertical field of view. Minimize the sum of squared pixel errors on the fit marks alone. Report Euclidean distances as percentages of image width. Separate marks share the same picture and model. Independent evidence is listed separately at each asset.
+
+The eye heights reach the search bounds at 1.40, 2.00 and 1.92 m respectively. The palace fit also reaches the 9 m easting limit. A near-frontal candidate for 64027609 placed the camera inside St Nicholas and was rejected. The PO-T fit was repeated after the lantern correction, retaining the same image marks. Projection errors cannot certify a measured location, camera, building height or present condition.
+
+From the repository root run `python3 places/sk/localities/presov/refit.py` with NumPy and SciPy to reproduce the bounded least squares fits. `node tests/presov.test.js` checks the stored coordinates in the actual renderer projection, the two independent error calculations, finite geometry, threshold clearance, footprint separation, and the assignments of the shared house types.
+
+## Review and rendering
+
+[St Nicholas decision](landmarks/mikulas/2026/review.md) · [Palace decision](landmarks/palac/2026/review.md) · [Holy Trinity decision](landmarks/trojica/2026/review.md)
+
+The target is level 3 separately for accuracy, realism and coverage at street distance. Forty review and repair rounds per building is the ceiling. Keep the best tested change and pause a repeated failure when two attempts have not resolved it or new evidence is required. The scene itself has no joint score. The initial twelve desired photographic comparisons still need nine more suitable camera matches. An estimated approach is useful for inspection and carries no camera score.
+
+| Revision | Inspection |
+| --- | --- |
+| [ada988d](https://github.com/bodikp/zborov/commit/ada988d) | Baseline. Eight draft Cycles views at 512 × 384 and live examples at 640 × 480. One separate reviewer covered all three. |
+| [9c20338](https://github.com/bodikp/zborov/commit/9c20338) | First repairs. Selected Cycles images at 800 × 600 and WebGL at 640 × 480. Builder checks. |
+| [7794981](https://github.com/bodikp/zborov/commit/7794981) | Registration and detail pass. Cycles at 720 × 540, WebGL at 640 × 480. A separate Landmark judge v1 reviewer per asset. |
+| [4d2f124](https://github.com/bodikp/zborov/commit/4d2f124) | Revised openings, ornament and roof details. 696 × 522. Repeat review of unmarked frames including the opposite sun in Cycles. Superseded during review after threshold intersections came to light. |
+| [e30b79a](https://github.com/bodikp/zborov/commit/e30b79a) | Fourth repair pass. Same full-frame 696 × 522 for both engines, including the north entrance and palace doorstep. North framing now includes the complete porch. |
+
+These were focused revisions. Only the latest gallery has all 17 cameras in both engines and light directions. Earlier comparisons have narrower coverage. The first independent inspection at 7794981 started with unmarked images before sources and earlier outputs. Subsequent passes use returning reviewers with prior exposure. Test the whole exterior at 5–100 m. The overview is a context check. The geometry, doors, crop and viewpoint stay fixed for changed light within a given revision.
+
+Run `npm run render:presov` for the complete Cycles gallery or append `-- palac attic` for independent draft images. The review set used `WIDTH=696 SAMPLES=4`, with Open Image Denoise. To recreate the alternate sun after the full render, use the same environment with `blender -b -t 3 --python-exit-code 1 -P tools/presov-afternoon.py`. Run `npm run build` for the Lab. With the gallery absent the same scene opens in WebGL. Run `npm run check:lab` with the full gallery for release.
+
+## Earlier plan screen
+
+PO-OSM-HLAVNA is a live [OpenStreetMap](https://www.openstreetmap.org/copyright) extract © OpenStreetMap contributors, ODbL 1.0. Approximate east and south in metres as 73173 × (longitude − 21.239916) and 111210 × (48.998020 − latitude). Count building ways whose lines meet the closed square bounded by ±100 m on both axes, including partial edges. Ignore relations. Of 58 ways, 49 carry addr:streetnumber, 11 building:levels and none height. There are 33 individual natural=tree nodes in the square. Counts describe mapping coverage only. They do not give the number of street fronts, tree condition or surveyed heights.
+
+Cross-check ways 82143241 (cathedral), 82143364 (Holy Trinity), 82142689 (old school), 82143084 (museum with palace node 7911459266) and the fountain at node 385154560. Reconcile party walls, entrances, bearings and thresholds before extracting a local plan.
+
+## Survey leads
+
+[Map register](../../../../research/maps/README.md) · [Coverage script](../../../../tools/survey-coverage.py)
+
+The index check at this centre with 100 m half-width returned first-cycle lot 35 Košice (MP-094, MP-096), second-cycle boundary 59 Prešov (MP-095) and orthophoto sheet PRESOV_5-4 (MP-166). The lot 35 collection interval is 10–26 April 2021. Confirm second-cycle availability separately. Verify acquisition over this block within the 2025 eastern mosaic. The local export service returned HTTP 503. The country archives were too large to extract on this machine. No local raster observations or surveyed heights were used.
+
+Request matching terrain DMR 5.0 and surface DMP 1.0, 1 m, S-JTSK03 / Bpv (MP-098, MP-099, MP-182, MP-183) with a buffer. Register the orthophoto separately. Check pavement, thresholds, roof zones and tree masks before using surface minus terrain. Hold out controls for independent error checks. Record the local transform and residuals here. Keep source downloads out of the checkout and release.

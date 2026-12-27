@@ -1,0 +1,16 @@
+{
+  "id": "landmark.sk.presov.trojica",
+  "kind": "landmark",
+  "entry": {
+    "path": "../../../../../../../assets/architecture/presov.js",
+    "export": "buildTrojica",
+    "key": "po-trojica"
+  },
+  "parameters": {},
+  "lab": "presov.html#trojica",
+  "state": "2026",
+  "aliases": [
+    "po-trojica",
+    "sk.presov.trojica"
+  ]
+}

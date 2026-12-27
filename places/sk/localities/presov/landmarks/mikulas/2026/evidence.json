@@ -1,0 +1,98 @@
+{
+  "sources": [
+    {
+      "id": "PO-WM-186115445",
+      "use": "support",
+      "notes": "South side, tower, garden paths and benches. Bare trees still hide some of the silhouette. Same session as 186115449 and 186115450. Compare the direction of 52660574.",
+      "limits": "March 2026 shows only part of the tower base. May 2025 scaffolding cannot establish conditions after repairs. The unobscured west threshold, roof junctions and north doors need direct checks."
+    },
+    {
+      "id": "PO-WM-186115449",
+      "use": "support",
+      "notes": "Clock and pinnacles. Use the upper silhouette, the base is obscured. Same visit as 186115445.",
+      "limits": "No present-day condition claim from an earlier capture."
+    },
+    {
+      "id": "PO-WM-186115450",
+      "use": "support",
+      "notes": "School facade and relation to the adjacent churches. Trees obscure part of the tower. Same visit as 186115445.",
+      "limits": "No present-day condition claim from an earlier capture."
+    },
+    {
+      "id": "PO-WM-116626982",
+      "use": "support",
+      "notes": "East end and roof breaks with both churches in the same frame. Foliage obscures several buttresses.",
+      "limits": "No present-day condition claim from an earlier capture."
+    },
+    {
+      "id": "PO-WM-165736058",
+      "use": "support",
+      "notes": "Passage between the churches, May 2025. Scaffolding on the cathedral. Use the gap and relative massing.",
+      "limits": "No present-day condition claim from an earlier capture."
+    },
+    {
+      "id": "PO-WM-11878102",
+      "use": "independent-check",
+      "notes": "Different photographer. Exclude from all fits and check only stable fabric.",
+      "limits": "No present-day condition claim from an earlier capture."
+    },
+    {
+      "id": "PO-OSM-HLAVNA",
+      "use": "support",
+      "notes": "Approximate placement and footprint. No height control."
+    },
+    {
+      "id": "PO-GO-MIKULAS",
+      "use": "context",
+      "notes": "Identification and chronology only."
+    },
+    {
+      "id": "PO-WM-186115446",
+      "use": "support",
+      "notes": "South entrance and aisle in March 2026. The park lamp hides the stair.",
+      "limits": "South and tower fabric only. No control on the west threshold or north door."
+    },
+    {
+      "id": "PO-WM-131418390",
+      "use": "support",
+      "notes": "Full height of projected southern bay, buttresses and tower. Trees cover the eastern chapels.",
+      "limits": "South and tower fabric only. No control on the west threshold or north door."
+    },
+    {
+      "id": "PO-WM-153985168",
+      "use": "support",
+      "notes": "Five tall lights between four mullions and the jambs above the oculus, arched door and shallow steps on the south side. Seasonal greenery on jambs.",
+      "limits": "South and tower fabric only. No control on the west threshold or north door."
+    },
+    {
+      "id": "PO-WM-131418389",
+      "use": "support",
+      "notes": "South return of west tower, small stair, clock gallery and stone strips. West face is out of frame.",
+      "limits": "South and tower fabric only. No control on the west threshold or north door."
+    },
+    {
+      "id": "PO-WM-62103685",
+      "use": "compare",
+      "notes": "Southern entrance, ridge turret and silhouette of the choir from the park before recent maintenance.",
+      "limits": "South elevation and visible roof only. Café umbrellas, vegetation and sculpture obscure the lower courses. Use permanent fabric from 2017. Southern leaves closed. West and north entrances unseen.",
+      "camera": "PO-S"
+    },
+    {
+      "id": "PO-WM-153985169",
+      "use": "support",
+      "notes": "Close-up of the south portal tracery. Five glazed lights, four mullions and a raised central head.",
+      "limits": "No present-day condition claim from an earlier capture."
+    },
+    {
+      "id": "PO-WM-1038445",
+      "use": "independent-check",
+      "notes": "Aerial over both churches, school and passage. Compare relative positions, roof joins and silhouette. Uploaded August 2006. Capture date uncertain and roof colours have changed.",
+      "limits": "No present-day condition claim from an earlier capture."
+    },
+    {
+      "id": "PO-WIKI-MIKULAS",
+      "use": "support",
+      "notes": "Secondary dimensions for the gross envelope. No independent ground or height control."
+    }
+  ]
+}

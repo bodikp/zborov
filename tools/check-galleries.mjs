@@ -12,6 +12,7 @@ import {studies as properties} from '../assets/scenes/property-studies.js';
 import {shots} from '../assets/scenes/kosice.js';
 import {inputs} from './study-plates.mjs';
 import {squareSignature} from './square-plates.mjs';
+import {shots as hlavna,presovSignature} from './presov-plates.mjs';
 
 assert(!process.env.FROM_EXPORTS, 'Unset FROM_EXPORTS to check the light maps in dist/');
 const json=async file=>JSON.parse(await readFile('dist/'+file,'utf8'));
@@ -24,7 +25,8 @@ async function image(file,expected){
 }
 
 for(const [folder,register,signature] of [
-  ['survey',studies,inputs()],['properties',properties,inputs(true)],['square',shots,squareSignature()]
+  ['survey',studies,inputs()],['properties',properties,inputs(true)],['square',shots,squareSignature()],
+  ['presov',hlavna,presovSignature()]
 ]){
   const index=await json(folder+'/index.json');
   assert.equal(index.signature,signature,'Stale '+folder+' inputs');
