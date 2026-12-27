@@ -216,6 +216,38 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
       assert(paths.has(partAt(hit)),v.id);
       assert(hit.distance>2,v.id);
     }
+    // Both leaves reach the sill. The transom is a transparent pane, with
+    // physical returns behind it. Keep the door and glass independently selectable.
+    const gallery=cathedralId+'.interior.gallery.west';
+    const fromAisle=(u,y)=>new Raycaster(new Vector3(26,y,-9.5-u),new Vector3(-1,0,0))
+      .intersectObject(church);
+    for(const u of [-.35,.35]){
+      for(const y of [.061,.596])assert.equal(partAt(fromAisle(u,y)[0]),gallery+'.vestibule.doors');
+      const [pane,back]=fromAisle(u,3.42);
+      assert.equal(partAt(pane),gallery+'.vestibule.fanlight');
+      assert.equal(pane.object.material.opacity,.17);
+      assert(back.point.x<23.68);
+    }
+    assert.equal(partAt(fromAisle(-3.79,3.93)[0]),gallery+'.vestibule.cross');
+    assert.notEqual(partAt(fromAisle(3.79,3.93)[0]),gallery+'.vestibule.cross');
+    for(const [key,h,x] of [['upper',20.758,18.95],['lower',11.531,18.55]]){
+      const [light]=fromAisle(.05,h);
+      assert.equal(partAt(light),gallery+'.windows.'+key);
+      assert(Math.abs(light.point.x-x)<.01);
+      assert(light.object.name.endsWith(' · leadedLight'));
+    }
+    // Each mouth has a single recessed pane. Count from semantic parts
+    // without depending on the tessellation of the bent metal.
+    const metal=church.children.find(o=>o.name.endsWith(' · metal')).geometry;
+    const runs=metal.userData.parts;
+    const mouths=path=>runs.reduce((n,p,i)=>p.id===gallery+'.organ.pipes.'+path?
+      n+((runs[i+1]?.first??metal.index.count/3)-p.first)/2:n,0);
+    assert.equal(mouths('bridge'),18);
+    for(const side of ['north','south']){
+      for(const [which,count] of [['principal',10],['flat',10],['outer',5]])
+        assert.equal(mouths(side+'.'+which),count);
+      assert(paths.has(gallery+'.organ.'+side+'.angels'));
+    }
     // A short run of additional shops and paving covers cameras outside
     // the core. These stations still look through to the west façade.
     const west=views.filter(v=>v.pose[0]<-56);
@@ -309,7 +341,7 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
       [292,224,'gallery.south.west-return.statue'],[303,319,'gallery.south.west-return.screen']
     ]);
     sightlines('DSA-09',316,[
-      [11,265,'nave.arcades'],[253,228,'nave.arcades'],[225,313,'crossing.south-shrine.retable']
+      [11,265,'nave.arcades'],[11,380,'nave.arcades'],[253,228,'nave.arcades'],[225,313,'crossing.south-shrine.retable']
     ]);
     sightlines('DSA-07',265,[[58,279,'crossing.south-shrine.retable.reverse']]);
     sightlines('WM-43591043',310,[[285,314,'crossing.south-shrine']]);

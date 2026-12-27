@@ -602,8 +602,8 @@ function loftGlass(batch){
     // portal relief. Both inward faces and the returns are provisional.
     const sill=upper?15.6:7.42,w=upper?4.44:2.87,top=upper?22.24:12.36;
     const x=upper?18.85:18.45,back=face(batch,x,axis,-pi/2);
-    const depth=x-16.95,low=upper?14.3:6.55,high=upper?23.38:14.3;
-    back.box('skim',0xd4d0c7,0,(low+high)/2,-depth/2,8.67,high-low,depth);
+    const depth=x-16.95,low=upper?14.3:6.55,high=upper?23.76:14.3;
+    back.box('skim',0xd4d0c7,0,(low+high)/2,-depth/2,10.47,high-low,depth);
     const h=top-sill,rise=w*.737;
     back.arch('carvedStone',0xc1b7a7,0,sill,.075,w,h,rise,.108,ash);
     for(const s of [-1,1])for(const k of [0,1]){
@@ -643,11 +643,12 @@ function organShoulder(batch,f,u,side,base){
   // The attributes, gestures and colours of individual angels are unresolved.
   identify(batch,id+'.angels');
   for(let j=-1;j<=1;j++){
-    const v=u+j*.482,z=-.797-.05*j*side,h=.713+.048*(1-j*j);
+    const green=side>0&&j===-1;
+    const v=u+j*.482,z=-.797-.05*j*side,h=green?.884:.713+.048*(1-j*j);
     f.box('varnishedWood',wood,v,base+.044,z,.23,.104,.228);
-    figure(batch,f,v,base+.096,z,h,[0x868278,0xa6a7a2,0x687b79][1+side*j]);
+    figure(batch,f,v,base+.096,z,h,green?0x659084:[0xa39a87,0xa6a7a2,0x827975][1+side*j]);
     for(const s of [-1,1]){
-      const d=s*j*side;
+      const d=green?-s*1.63:s*j*side;
       const p=(a,b,c)=>[v+s*h*a,base+.096+h*b,z+h*c];
       for(let i=0;i<5;i++){
         const q=i/5,tip=p(.172+.123*q,.625+.42*q+.091*d,-.083);
@@ -657,7 +658,7 @@ function organShoulder(batch,f,u,side,base){
         f.quad('joinery',0xa58351,tip,b,a,a);
       }
     }
-    const arm=side*(j||1);
+    const arm=green?1:side*(j||1);
     f.strip('joinery',0xbaa48d,[v,base+h*.798],[v+arm*h*.154,base+h*.938],z+.066,h*.053);
     f.strip('metal',0xb48533,[v,base+h*.973],[v+arm*h*.284,base+h*(.949+.113*j)],z+.103,h*.027);
   }
@@ -679,7 +680,9 @@ function organShoulder(batch,f,u,side,base){
 
 function gallery(batch){
   const f=face(batch,24.8,axis,-pi/2),back=face(batch,17,axis,-pi/2);
-  cell(batch,16.8,24,axis-5.24,axis+5.24,'nave');
+  // Spring the westernmost vault and every diagonal at the inner
+  // face of the loft. Earlier the thicker wall cut the ribs mid-span.
+  cell(batch,18.85,24,axis-5.24,axis+5.24,'nave');
   // Stop the gallery lining at the nave walls. Beyond these walls the
   // upper bridge bays are open to the roofs on either side.
   back.box('skim',chalk,0,11.8,-.16,10.47,23.6,.27);
@@ -753,7 +756,9 @@ function gallery(batch){
   }
   for(const u of [-5.23,-1.745,1.745,5.23]){
     turn(batch,24.71,axis-u,[[.06,.42],[.63,.39,ash],[3.38,.31,chalk],[3.7,.45,ash],[6.7,.26,chalk]]);
-    f.box(stone,chalk,u,7.46,.09,.27,2.61,.39);
+    // Carry the upper post on the pier centre below it. Moving the
+    // cap onto the outer moulding obstructs the view from KE-DSA-09.
+    f.box(stone,chalk,u,7.46,-.09,.27,2.61,.293);
     figure(batch,f,u,2.94,.47,1.19,wood);
   }
   identify(batch,'interior.gallery.west.parapet');
@@ -766,7 +771,7 @@ function gallery(batch){
   // Inner and outer pairs differ in pitch in KE-WM-62898223. The
   // intermediate crosses fall in line with the centre of each arch.
   for(const sign of [-1,1]){
-    for(const [offset,r] of [[.564,.554],[1.498,.422],[2.378,.493],[3.118,.306],[3.974,.554],[4.881,.377]]){
+    for(const [offset,r] of [[.537,.538],[1.498,.461],[2.362,.43],[3.022,.419],[3.959,.478],[4.853,.409]]){
       const u=sign*offset;
       piercedLozenge(f,u,7.199,.106,r,.506,.183);
       for(const side of [-1,1])for(const t of [-1,1]){
@@ -789,13 +794,13 @@ function gallery(batch){
       floralBoss(f,'carvedStone',0xd3cbbf,u+side*r*.823,6.729+.182*j,.383,r*.64,5);
     if(shaft){
       // Fluted rectangular shafts carry square, not conical terminals.
-      f.box('carvedStone',chalk,u,8.338,.153,.32,.834,.326);
+      f.box('carvedStone',chalk,u,8.338,-.09,.32,.834,.312);
       for(const side of [-1,1])for(let j=0;j<4;j++)
-        f.box('carvedStone',0xded3c6,u+side*.151,7.879+.201*j,.34,.075,.086,.126);
+        f.box('carvedStone',0xded3c6,u+side*.151,7.879+.201*j,.069,.075,.086,.086);
       for(const [y,w,h] of [[8.658,.413,.104],[8.761,.482,.102],[8.833,.416,.052]])
-        f.box('carvedStone',chalk,u,y,.164,w,h,w);
+        f.box('carvedStone',chalk,u,y,-.09,w,h,w*.735);
       for(const side of [-1,1])for(const t of [-1,1])
-        f.box('carvedStone',chalk,u+side*.171,8.929,.164+t*.171,.121,.14,.121);
+        f.box('carvedStone',chalk,u+side*.171,8.929,-.09+t*.115,.121,.14,.098);
     }
   }
   identify(batch,'interior.gallery.west.organ');
@@ -819,7 +824,9 @@ function gallery(batch){
         fluePipe(f,p,base,12.506,di,r,lip);
         fluePipe(f,p,12.596,top-.623-.233*(j%2===0),di,r,13.106);
       }else{
-        const peak=i===1?top-.48-.37*(Math.abs((j%5)-2)/2)**2:top-.63-.321*edge;
+        // The short outer rank stops beneath the same ledge as the
+        // narrow middle field. A carved face fills the spire above.
+        const peak=i===1?top-.48-.37*(Math.abs((j%5)-2)/2)**2:12.445-.116*edge;
         fluePipe(f,p,base,peak,di,r,lip);
       }
     }
@@ -832,6 +839,17 @@ function gallery(batch){
     if(i===1)organShoulder(batch,f,u,s,top+.048);
     else{
       identify(batch,organ+'.'+(s>0?'north':'south')+'.pinnacles');
+      if(i===2){
+        const walnut='varnishedWood';
+        f.box(walnut,wood,u,13.298,-.724,w,1.57,.183);
+        f.box(walnut,ebony,u,12.511,-.715,w+.14,.084,.29);
+        for(let j=-1;j<=1;j++){
+          ogee(f,walnut,0xb28a53,u+.235*j,12.247,-.648,.235,.217,.026);
+          ogee(f,walnut,0x8e693d,u+.235*j,12.631,-.586,.209,.397,.032);
+        }
+        f.ring(walnut,0x96643b,u,13.312,-.578,.286,.042,18);
+        floralBoss(f,walnut,0xb89261,u,13.312,-.522,.207,7);
+      }
       const peak=i===0?19.6:17.303;
       const colour=0x775333;
       openPinnacle(f,u,top-.057,-.83,w*.334,peak-top+.057,3,ebony,colour);
