@@ -105,7 +105,7 @@ export function explorer(api,assets,{tr,el,link,repo}){
     const focus=rows.find(p=>p.views.some(v=>v.id.toLowerCase()===q))?.id??q;
     const selected=id=>focus===id||focus.startsWith(id+'.');
     const root=el(node,'details',null,'connections model-parts');
-    root.open=focus.startsWith(owner+'.');
+    root.open=focus===owner||focus.startsWith(owner+'.');
     el(root,'summary',tr('Model parts','Časti modelu')+' · '+rows.length);
     function branch(parent,path,children){
       for(const [key,entry] of children){
