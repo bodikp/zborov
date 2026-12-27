@@ -19,7 +19,7 @@ Judge the whole cathedral and its setting as they would appear in 2026, inside a
 
 ## Source selection
 
-[Selection](evidence.json) · [Review](review.md) · [Matched views](cameras.json) · [Fit quality](registration.md) · [North section](north-section.md) · [West stair and pulpit](west-stair-and-pulpit.md) · [Skyline and porch](skyline-and-porch.md) · [Nave floor](nave-floor.md) · [West gallery](west-gallery.md) · [Model](asset.json)
+[Selection](evidence.json) · [Review](review.md) · [Matched views](cameras.json) · [Fit quality](registration.md) · [North section](north-section.md) · [West stair and pulpit](west-stair-and-pulpit.md) · [Skyline and porch](skyline-and-porch.md) · [Nave floor](nave-floor.md) · [West gallery](west-gallery.md) · [South and west elevations](south-and-west.md) · [Model](asset.json)
 
 The selection records each use and its limits. Only the listed comparison cameras support overlay. The targets above guide the next review.
 
@@ -76,6 +76,9 @@ The selection records each use and its limits. Only the listed comparison camera
 | Oratory and stair front | KE-WM-41185465 KE-WM-11314964 KE-WM-11355024 | Model the statue and ironwork beside the faceted stair. Return the aisle roof at the transept. | Multiple sides, no measured section. | Verify landing strips, upper destination and inscription. |
 | Chancel fittings | KE-WM-43587403 KE-WM-43591043 KE-DSA-09 | Place the clustered stone sacrament house on the north of the chancel steps. | Clear in two scales. | Check the height and hidden return from the north aisle. |
 | South overlap | MP-180 MP-182 MP-183 KE-WM-8540696 KE-WM-11372359 KE-WM-10959273 | Use the measured chapel axis and ridge. Fit both buildings in the two street views. | Strong on the nave pitches. | Check the belfry and western porch, where the grid misses narrow details. |
+| Matthias Tower | MP-180 MP-182 MP-183 KE-WM-10916088 KE-WM-27300315 KE-WM-56577812 KE-WM-57760237 KE-WM-25282218 | Recess the two openings, divide the south light with a transom and step the supports up to an octagonal gallery. | Clear on the visible faces and tip height. | Measure the gallery setback and roof break. |
+| South aisle | MP-180 KE-WM-192132 KE-WM-11372359 KE-WM-8189793 KE-WM-25282218 KE-WM-53530624 KE-WM-54777435 | Raise the sills, close the short western return and follow the southeast folds. | Strong on the window sequence. | The [sill check](south-and-west.md) shows residual horizontal displacement. |
+| West gable and window | KE-WM-11314642 KE-WM-11395408 KE-WM-57760237 KE-WM-43599052 KE-WM-62898223 | Pair two high and two low blind arches below three roundels. Carry four glazed lights through to the loft. | Strong on counts and arrangement. | Confirm the depth of the reveal and space behind the rail. |
 
 ## Review
 

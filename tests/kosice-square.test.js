@@ -238,6 +238,46 @@ test('grid sampler reports the same named roof and top height as a vertical ray'
   }finally{dispose()}
 });
 
+test('Matthias has a south transom, a continuous west opening and a recessed gallery',async()=>{
+  const {construction}=await import('../assets/architecture/batch.js');
+  const {matthiasTower}=await import('../assets/architecture/ke-elisabeth-matthias.js');
+  const {partId}=await import('../assets/architecture/ke-elisabeth-parts.js');
+  const {Group}=await import('three');
+  const batch=construction();
+  matthiasTower(batch);
+  const tower=batch.finish(new Group()),bounds=new Box3().setFromObject(tower);
+  const south=(x,y)=>new Raycaster(new Vector3(x,y,12),new Vector3(0,0,-1)).intersectObject(tower)[0];
+  const west=(z,y)=>new Raycaster(new Vector3(9,y,z),new Vector3(1,0,0)).intersectObject(tower)[0];
+  try{
+    // Include the seams. A second translation of the cap ridges once
+    // sent them across the nave while leaving the peak at the right height.
+    assert.equal(bounds.max.y,34.5);
+    assert(bounds.min.x>13&&bounds.max.x<25&&bounds.min.z>-2&&bounds.max.z<10);
+    for(const y of [14.17,16.25]){
+      const pane=south(20.32,y);
+      assert.match(pane.object.name,/ · glass$/);
+      assert(Math.abs(pane.point.z-6.66)<.01);
+      assert.match(south(20.04,y).object.name,/ · carvedStone$/);
+    }
+    assert.match(south(20.32,15.46).object.name,/ · carvedStone$/);
+    assert.match(west(3.42,15.46).object.name,/ · glass$/);
+    const shield=south(20.04,23.45),opening=south(21.43,23.45);
+    assert.equal(partAt(shield),partId('exterior.tower.matthias.gallery'));
+    assert.equal(partAt(opening),partAt(shield));
+    assert(shield.point.z-opening.point.z>1);
+    assert.match(opening.object.name,/ · dressedCourse$/);
+    let depth=10;
+    for(const y of [2.14,8.38,13.57,20.17]){
+      const toe=south(17.284,y);
+      assert.equal(partAt(toe),partId('exterior.tower.matthias.buttresses'));
+      assert(toe.point.z<depth&&toe.point.z>7.24);
+      depth=toe.point.z;
+    }
+  }finally{
+    for(const m of tower.children){m.geometry.dispose();m.material.dispose()}
+  }
+});
+
 test('painted lights start at the jamb on both flanks and preserve the choice of panel',async()=>{
   const {construction}=await import('../assets/architecture/batch.js');
   const {paintedPanel}=await import('../assets/architecture/gothic.js');

@@ -3,6 +3,7 @@
 import {fluePipe} from './organ-pipe.js';
 import {pewPlatform,pewRow} from './church-pew.js';
 import {identify} from './ke-elisabeth-parts.js';
+import {upperWestLight} from './ke-elisabeth-bays.js';
 import {moulding,ogee,foilLight,floralBoss,piercedLozenge,openPinnacle,paintedLancets,vaultRib,fourLightHead} from './gothic.js';
 import {armStar,choirVault} from './ke-elisabeth-vaults.js';
 import {oratory,stairFront} from './ke-elisabeth-oratory.js';
@@ -600,7 +601,7 @@ function loftGlass(batch){
     // Carry the exterior west lancet levels through to the loft.
     // The lower screen has no demonstrated daylight path through the
     // portal relief. Both inward faces and the returns are provisional.
-    const sill=upper?15.6:7.42,w=upper?4.44:2.87,top=upper?22.24:12.36;
+    const {sill,span:w,head:top,lights:count}=upper?upperWestLight:{sill:7.42,span:2.87,head:12.36,lights:3};
     const x=upper?18.85:18.45,back=face(batch,x,axis,-pi/2);
     const depth=x-16.95,low=upper?14.3:6.55,high=upper?23.76:14.3;
     back.box('skim',0xd4d0c7,0,(low+high)/2,-depth/2,10.47,high-low,depth);
@@ -611,7 +612,7 @@ function loftGlass(batch){
         top-rise+(rise+.205*k)*Math.sin(t*pi/3)/.8660254];
       moulding(back,'carvedStone',k?0xcac0b6:ash,head,.16+.09*k,k ? .093 : .101,16);
     }
-    const count=upper?5:3,pitch=(w-.241)/count,light=upper?3.674:2.937;
+    const pitch=(w-.241)/count,light=upper?3.674:2.937;
     for(let j=0;j<count;j++){
       const u=(j-(count-1)/2)*pitch;
       back.arch('leadedLight',0xffffff,u,sill,.107,pitch-.128,light,pitch*.76,.056,0xb3a99a);
@@ -620,12 +621,7 @@ function loftGlass(batch){
     }
     if(upper){
       // A central quatrefoil with four trefoils at the cardinal points.
-      foilLight(back,0,20.758,.102,.539,4,pi/4,3);
-      for(let i=0;i<4;i++){
-        const a=i*pi/2;
-        foilLight(back,1.024*Math.sin(a),20.758+1.024*Math.cos(a),.102,.404,3,a,0);
-      }
-      for(const s of [-1,1])foilLight(back,s*1.005,19.732,.102,.407,4,pi/4,2);
+      for(const [u,y,r,n,a,jewel] of upperWestLight.foils)foilLight(back,u,y,.102,r,n,a,jewel);
     }else{
       foilLight(back,0,11.531,.098,.382,3,0,1);
       foilLight(back,0,10.728,.098,.359,3,pi,1);

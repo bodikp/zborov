@@ -93,6 +93,8 @@ comparisons:
 
 **St Elisabeth and its setting remain a 2026 Lab study.** [Brief](brief.md) · [Complete review](reviews/checkpoint-70.md) · [Validation](reviews/validation-70.md) · [Registration](registration.md) · [Retrospective](retrospective.md)
 
+The [south and west elevation study](south-and-west.md) records subsequent geometry changes and a fixed-camera check. The scores below predate this work.
+
 ## Decision · 28a3740
 
 Accuracy **2**, realism **1**, coverage **2** against a **3 / 3 / 3** target. See the [independent decision](reviews/checkpoint-70.md#independent-decision) for the whole model.
