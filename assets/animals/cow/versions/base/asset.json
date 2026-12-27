@@ -34,7 +34,7 @@
     "cow L Toe0",
     "cow R Toe0"
   ],
-  "recipe": "../../../../../docs/cast.md",
+  "recipe": "../../../../life/cast.md",
   "output": "assets/life/cast/cow.glb",
   "lab": "#animals/cow/body"
 }

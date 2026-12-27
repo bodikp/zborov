@@ -34,7 +34,7 @@
     "beagle L Toe0",
     "beagle R Toe0"
   ],
-  "recipe": "../../../../../docs/cast.md",
+  "recipe": "../../../../life/cast.md",
   "output": "assets/life/cast/dog.glb",
   "lab": "#animals/dog/body"
 }

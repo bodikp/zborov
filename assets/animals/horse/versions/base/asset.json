@@ -34,7 +34,7 @@
     "horse L Toe0",
     "horse R Toe0"
   ],
-  "recipe": "../../../../../docs/cast.md",
+  "recipe": "../../../../life/cast.md",
   "output": "assets/life/cast/horse.glb",
   "lab": "#animals/horse/body"
 }

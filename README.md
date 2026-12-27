@@ -100,7 +100,7 @@ The [36 reference images and their credits](apps/asset-lab/photos/CREDITS.md) co
 
 ## People and animals · Ľudia a zvieratá
 
-Open **Assets → People** or **Assets → Animals**. Each subject has one viewer. Choose a face, hairstyle, hair colour, outfit and movement for a person, or a movement for an animal. Pause, scrub and export an animated GLB. See the [asset recipes and reviews](docs/cast.md).
+Open **Assets → People** or **Assets → Animals**. Each subject has one viewer. Choose a face, hairstyle, hair colour, outfit and movement for a person, or a movement for an animal. Pause, scrub and export an animated GLB. See the [asset recipes and reviews](assets/life/cast.md).
 
 ## Village life · Život v obci
 

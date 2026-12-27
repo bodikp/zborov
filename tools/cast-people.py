@@ -1,4 +1,4 @@
-"""Bake modular clothed hm08 actors. See docs/cast.md for inputs and rebuild."""
+"""Bake modular clothed hm08 actors. See assets/life/cast.md for inputs and rebuild."""
 import io
 import json
 import os

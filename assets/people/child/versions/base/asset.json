@@ -74,7 +74,7 @@
     "LeftHand",
     "RightHand"
   ],
-  "recipe": "../../../../../docs/cast.md",
+  "recipe": "../../../../life/cast.md",
   "output": "assets/life/cast/child.glb",
   "lab": "#people/child/body"
 }

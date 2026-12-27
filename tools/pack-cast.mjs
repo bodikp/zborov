@@ -17,5 +17,5 @@ export async function packCast() {
     console.log('Cast · three modular people and three animals');
     return;
   }
-  console.warn('Cast assets unavailable. See docs/cast.md.');
+  console.warn('Cast assets unavailable. See assets/life/cast.md.');
 }

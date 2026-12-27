@@ -8,7 +8,7 @@ achieved:
 
 # Dairy cow · Base
 
-[Brief](brief.md) · [Evidence](evidence.json) · [Recipe](../../../../../docs/cast.md)
+[Brief](brief.md) · [Evidence](evidence.json) · [Recipe](../../../../life/cast.md)
 
 Retain for isolated Lab use and fitting. The close photographic goal remains open. No resident, village, era or route has been evaluated. Coverage is selective because only a subset of the combinations and loading conditions received visual inspection.
 

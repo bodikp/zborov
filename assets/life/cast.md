@@ -4,12 +4,12 @@ Each body and species has a single searchable entry in **Assets**. Open a subjec
 
 | Asset record | URL fragment | Choices |
 | --- | --- | --- |
-| [Man](../assets/people/man/README.md) | `#people/man/body` | 3 faces, 3 hairstyles, 4 colours, 4 outfits |
-| [Woman](../assets/people/woman/README.md) | `#people/woman/face` | 3 faces, 4 hairstyles, 4 colours, 3 outfits |
-| [Child](../assets/people/child/README.md) | `#people/child/body` | 3 faces, 4 hairstyles, 4 colours, 4 outfits |
-| [Beagle](../assets/animals/dog/README.md) | `#animals/dog/body` | Watch, walk, sniff |
-| [Dairy cow](../assets/animals/cow/README.md) | `#animals/cow/body` | Watch, walk, graze |
-| [Bay horse](../assets/animals/horse/README.md) | `#animals/horse/body` | Watch, walk, graze |
+| [Man](../people/man/README.md) | `#people/man/body` | 3 faces, 3 hairstyles, 4 colours, 4 outfits |
+| [Woman](../people/woman/README.md) | `#people/woman/face` | 3 faces, 4 hairstyles, 4 colours, 3 outfits |
+| [Child](../people/child/README.md) | `#people/child/body` | 3 faces, 4 hairstyles, 4 colours, 4 outfits |
+| [Beagle](../animals/dog/README.md) | `#animals/dog/body` | Watch, walk, sniff |
+| [Dairy cow](../animals/cow/README.md) | `#animals/cow/body` | Watch, walk, graze |
+| [Bay horse](../animals/horse/README.md) | `#animals/horse/body` | Watch, walk, graze |
 
 Choose a motion, scrub to pause on a pose, or play at quarter, half, normal or 1.5× speed. Reduced-motion preference starts playback paused. The page remembers a separate look per subject during the session. Copy the address to save the view, selected parts and action. For example, `#people/man/face/round/short02/chestnut/male_worksuit01/wave` restores the round face, short crop, chestnut colour, overalls and wave. Time and playback speed are temporary.
 
@@ -17,7 +17,7 @@ Choose a motion, scrub to pause on a pose, or play at quarter, half, normal or 1
 
 ## Implementation and timing
 
-[Registry](../assets/life/cast.js) · [Viewer](../apps/asset-lab/cast-view.js) · [Source IDs](../evidence/collections/life/sources.json) · [Credits](../assets/life/cast-credits.txt)
+[Registry](cast.js) · [Viewer](../../apps/asset-lab/cast-view.js) · [Source IDs](../../evidence/collections/life/sources.json) · [Credits](cast-credits.txt)
 
 Use metres, +Y up, +Z forward, ground at zero. Human clips use the MPFB CMU skeleton with body-specific rest joints, sole height from the selected shoes and no forward locomotion. Treat the pelvis as a moving root. A world placement needs its own path, phase and contacts. Each selection starts a new loop at zero. Scrubbing retains the current action and changes to the look preserve its phase.
 
