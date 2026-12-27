@@ -1,6 +1,7 @@
 // St Elisabeth, rebuilt state. All levels here are model parameters above
 // nominal paving. See the 2026 decisions for the limits of each reconstruction.
 import {identify} from './ke-elisabeth-parts.js';
+import {moulding,ogee} from './gothic.js';
 import {fittings} from './ke-elisabeth-fittings.js';
 import {turn,elevation,wall} from './stonework.js';
 const bronze=0x70543b,stone='bandStone',chalk=0xe6e1d8,ash=0x9e948e,grey=0x817773,
@@ -308,7 +309,14 @@ function gallery(batch){
     back.box('joinery',ebony,s*2.83,3.22,.16,1.35,.126,.138);
     for(let i=0;i<3;i++)back.box('joinery',wood,s*(.24+i*.484),1.43,.27,.064,2.68,.062);
   }
-  back.arch('leadedLight',0xffffff,0,2.61,.23,2.46,2.9,1.91,.08,wood);
+  // Pale transom behind the fork in the dark, free-standing screen.
+  back.arch('skim',0xe1d6bd,0,2.61,.23,2.46,2.9,1.91,.08,wood);
+  for(const side of [-1,1]){
+    back.box('joinery',0x967b5b,.31*side,3.87,.285,.036,2.12,.044);
+    const fork=t=>[side*.78*t*t,2.58+1.61*t];
+    moulding(f,'joinery',ebony,fork,-1.78,.077,16);
+  }
+  f.box('joinery',ebony,0,1.42,-1.78,.159,2.41,.151);
   for(let i=-2;i<=2;i++)back.box('joinery',wood,i*.48,3.48,.32,.068,1.81,.1);
   back.box('joinery',wood,0,3.1,.32,2.69,.096,.096);
   for(const s of [-1,1])for(let j=0;j<10;j++){
@@ -325,6 +333,20 @@ function gallery(batch){
       f.quad(stone,chalk,[...a,0],[...b,0],[b[0],6.03,0],[a[0],6.03,0]);
       f.quad(stone,ash,[...a,0],[...b,0],[...b,-1.32],[...a,-1.32]);
       for(const k of [0,1])f.strip(stone,k?ash:chalk,a,b,.08*k,.26-k*.14);
+      // Return an ochre web over the passage, between successive arch ribs.
+      for(let n=0;n<4;n++){
+        const lift=k=>Math.sin(pi*k/4)*.24;
+        const P=(pt,k)=>[pt[0],pt[1]-.079+lift(k),-1.31-k*1.53];
+        f.quad('skim',0xd8b47b,P(a,n),P(a,n+1),P(b,n+1),P(b,n));
+      }
+    }
+  }
+  for(let i=-1;i<=1;i++)for(const side of [-1,1]){
+    for(const [wide,rise,z,r] of [[1.42,2.51,-1.82,.072],[1.41,2.55,-4.42,.065],
+      [1.48,2.64,.159,.052],[1.59,2.77,.109,.049],[1.685,2.91,.055,.039]]){
+      const path=t=>[i*3.49+side*wide*(2*Math.cos(t*pi/3)-1),3.25+rise*Math.sin(t*pi/3)/.866];
+      moulding(f,'skim',wide<1.5?0xbfb6ac:0xe7d9c0,path,z,r,16);
+      if(z<0)f.box('skim',ash,i*3.49+side*wide,1.64,z,.15,3.26,.147);
     }
   }
   // Three pointed hoods run into the lower tracery course of the rail.
@@ -346,19 +368,26 @@ function gallery(batch){
     turn(batch,24.95,axis-u,[[7.86,.182],[8.13,.212,ash],[8.23,.158,chalk],[8.59,.139,chalk],
       [8.74,.21,ash],[9.22,.029,chalk]]);
   }
-  for(const y of [6.54,7.86])f.box(stone,chalk,0,y,.11,10.51,.17,.32);
+  identify(batch,'interior.gallery.west.parapet');
+  for(const y of [6.54,7.86]){
+    f.box(stone,chalk,0,y,.11,10.51,.17,.32);
+    f.box('skim',0xd3c7b2,0,y+.072,.189,10.51,.071,.34);
+  }
+  f.box('skim',0xe3dac7,0,6.913,-.147,10.36,.711,.093);
+  // The intersecting arcs form a sequence of open trefoils over a
+  // continuous lower panel. Each adjacent pair shares a springing point.
   for(let i=-4;i<=4;i++){
     const u=i*1.15;
     for(const sign of [-1,1])for(const t of [-1,1]){
-      const a=[u+sign*.579,7.19],b=[u,7.19+t*.572],z=.244;
-      f.strip(stone,chalk,a,b,z,.132);
-      f.quad(stone,ash,[...a,.013],[...b,.013],[...b,z],[...a,z]);
-      // Cut-back lobes inside each diamond leave the passage visible.
-      for(let j=0;j<7;j++){
-        const edge=k=>[u+sign*(.127+.19*Math.cos(k*pi/2)),7.19+t*(.127+.19*Math.sin(k*pi/2))];
-        f.strip(stone,chalk,edge(j/7),edge((j+1)/7),z,.083);
-      }
-      f.strip(stone,chalk,[u+sign*.317,7.19+t*.127],[u+sign*.199,7.19],z,.081);
+      const path=a=>[u+sign*.577*Math.sin(pi*a/2),7.19+t*.568*Math.cos(pi*a/2)];
+      moulding(f,'skim',0xb0a598,path,.12,.108,11);
+      moulding(f,'skim',0xe4d8bd,path,.212,.073,11);
+      const curl=a=>[u+sign*(.103+.17*Math.cos(pi*a*.72)),7.19+t*(.174+.17*Math.sin(pi*a*.72))];
+      moulding(f,'skim',0xd7cbb4,curl,.201,.052,8);
+    }
+    for(const sign of [-1,1]){
+      const path=t=>[u+sign*.572*t,7.19+.403*Math.cos(pi*t/2)];
+      moulding(f,'skim',0xd8d0c2,path,.192,.042,7);
     }
   }
   identify(batch,'interior.gallery.west.organ');
@@ -376,8 +405,28 @@ function gallery(batch){
     const u=s*[1.52,2.98,4.21][i],w=[1.07,1.57,.81][i],top=[16.1,13.11,14.68][i];
     f.box('boards',ebony,u,(top+7.85)/2,-2.03,w+.14,top-7.85,1.84);
     const n=i===1?5:3,pitch=w/(2*n+1);
-    for(let j=-n;j<=n;j++)
-      pipe(u+j*pitch,top-.38-(j/n)**2*(i===1?1.26:.83),8.62,pitch*.46,-.99+(i===0?.114:0));
+    // A projecting chest, pipe mouths and two principal ranks divided by
+    // a pierced dark belt. Outer pipes step back towards the case.
+    const base=i===0?9.08:8.97,depth=i===0?-.75:-.919;
+    f.box('boards',wood,u,8.385,-.88,w+.124,1.236,.33);
+    for(let j=-n;j<=n;j++){
+      const p=u+j*pitch,di=depth-.143*(j/n)**2;
+      if(i===0){
+        pipe(p,12.51,base,pitch*.441,di);
+        pipe(p,top-.34-(j/n)**2*.781,12.591,pitch*.444,di);
+      }else pipe(p,top-.38-(j/n)**2*(i===1?1.26:.83),base,pitch*.434,di);
+      if(Math.abs(j)<n&&j%2===0)
+        ogee(f,'joinery',0xbe9357,p,base-.61,depth+.162,pitch*1.71,.461,.022);
+    }
+    if(!i){
+      for(const y of [12.32,12.615])f.box('joinery',ebony,u,y,-.61,w+.14,.096,.311);
+      for(let j=-2;j<=2;j++)ogee(f,'joinery',wood,u+j*.211,12.32,-.445,.211,.276,.035);
+    }
+    for(let j=-2;j<=2;j++){
+      const h=top-1.482+(1-(j/2)**2)*.567;
+      ogee(f,'joinery',wood,u+j*w*.181,h,depth+.224,w*.191,.403,.041);
+      f.ring('joinery',0xc4a362,u+j*w*.181,h+.357,depth+.227,.061,.018,9);
+    }
     for(const h of [8.63,top-.22])f.box('joinery',wood,u,h,-.854,w+.15,.141,.277);
     for(let j=-2;j<=2;j++)f.arch('joinery',ebony,u+j*w*.172,top-.114,-.91,
       w*.141,(i===0?1.6:.92)*(1-.35*Math.abs(j)),.215,.034,gold);
@@ -395,7 +444,16 @@ function gallery(batch){
       }
       for(let j=0;j<7;j++)f.box('joinery',wood,u+t*w*.46*(1-j/7),top-.3+j*(peak-top)/7,-.8,.146,.14,.29);
     }
-    f.ring('joinery',gold,u,top-.42,-.78,.37*w,.069);
+    for(const side of [-1,1]){
+      const arch=t=>[u+side*w*.464*(2*Math.cos(t*pi/3)-1),top-1.28+1.39*Math.sin(t*pi/3)/.866];
+      moulding(f,'joinery',0x56341d,arch,-.505,.073,12);
+      moulding(f,'joinery',0xbd9250,arch,-.431,.024,12);
+      for(let j=1;j<8;j++){
+        const [x,y]=arch(j/9);
+        f.strip('joinery',0x724218,[x,y],[x+side*.081,y+.134],-.465,.049);
+        f.ring('joinery',0xc19b55,x+side*.075,y+.133,-.45,.042,.019,7);
+      }
+    }
   }
   for(const u of [-1.22,1.22]){
     f.box('joinery',ebony,u,10.36,-2.54,.69,4.73,3.17);
