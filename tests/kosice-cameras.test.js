@@ -268,6 +268,26 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
         assert.equal(partAt(hit),cathedralId+'.exterior.nave.'+suffix);
       }
     }
+    // The narrow window belongs to the projecting south porch. The
+    // main transept light sits farther out, over the centre of the vault.
+    for(const sign of [-1,1]){
+      const sideAt=z=>new Raycaster(new Vector3(38+sign*8,17.28,z),new Vector3(-sign,0,0))
+        .intersectObject(church)[0];
+      const porch=sideAt(9.47),arm=sideAt(1.205);
+      for(const pane of [porch,arm]){
+        assert.equal(partAt(pane),cathedralId+'.exterior.transept.south.clerestory');
+        assert.match(pane.object.name,/ · glass$/);
+      }
+      assert(sign*(arm.point.x-porch.point.x)>1.4);
+      assert.match(sideAt(3.71).object.name,/ · dressedCourse$/);
+    }
+    // Solid western half beside the stair. The dividing buttress
+    // projects as far south as the one on the first turn of the apse.
+    const choirFace=(x,y)=>new Raycaster(new Vector3(x,y,0),new Vector3(0,0,-1))
+      .intersectObject(church)[0];
+    assert.match(choirFace(62.98,13).object.name,/ · dressedCourse$/);
+    assert.match(choirFace(65.33,13).object.name,/ · glass$/);
+    for(const x of [63.75,67.06])assert(Math.abs(choirFace(x,2).point.z+1.95)<.12);
     // West elevation in KE-WM-57760237. Four lights alternate with
     // three mullions. The four arches above them have masonry behind.
     const atWestFront=(u,y)=>new Raycaster(new Vector3(12,y,-9.5+u),new Vector3(1,0,0),0,6)

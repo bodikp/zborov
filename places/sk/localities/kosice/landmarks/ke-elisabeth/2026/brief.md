@@ -79,6 +79,7 @@ The selection records each use and its limits. Only the listed comparison camera
 | Matthias Tower | MP-180 MP-182 MP-183 KE-WM-10916088 KE-WM-27300315 KE-WM-56577812 KE-WM-57760237 KE-WM-25282218 | Recess the two openings, divide the south light with a transom and step the supports up to an octagonal gallery. | Clear on the visible faces and tip height. | Measure the gallery setback and roof break. |
 | South aisle | MP-180 KE-WM-192132 KE-WM-11372359 KE-WM-8189793 KE-WM-25282218 KE-WM-53530624 KE-WM-54777435 | Raise the sills, close the short western return and follow the southeast folds. | Strong on the window sequence. | The [sill check](south-and-west.md) shows residual horizontal displacement. |
 | West gable and window | KE-WM-11314642 KE-WM-11395408 KE-WM-57760237 KE-WM-43599052 KE-WM-62898223 | Pair two high and two low blind arches below three roundels. Carry four glazed lights through to the loft. | Strong on counts and arrangement. | Confirm the depth of the reveal and space behind the rail. |
+| South transept and apse | MP-180 KE-WM-8189793 KE-WM-3915086 KE-WM-54777435 KE-WM-53530624 | Centre one high window on the arm and one on the projecting porch. Split the straight choir wall beside the stair, then turn the buttresses toward mapped tips. | Strong on setbacks and opening count. Heights and depth of the stair lantern are estimates. | Check the arch crowns against a measured exterior section and resolve the lower infill visible from inside. |
 
 ## Review
 
