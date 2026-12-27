@@ -159,6 +159,16 @@ test('one 200 m scene has clear inspection cameras for the cathedral and all fro
         assert(!hit,id+' closed by '+(hit&&partAt(hit))+' at '+y);
       }
     }
+    // First sash to the left when looking back through Bočná.
+    // The plain wall of No. 10 used to clip its glass.
+    const south=[...westernFronts()].find(row=>row.address==='house-8');
+    const {angle:theta,x:x0,z:z0}=resolveFront(south);
+    const sidePoint=(u,d)=>new Vector3(x0+u*Math.cos(theta)+d*Math.sin(theta),
+      2.01,z0+u*Math.sin(theta)-d*Math.cos(theta));
+    const sideRay=new Raycaster(sidePoint(16.03,12.801),new Vector3(Math.cos(theta),0,Math.sin(theta)));
+    const [sash]=sideRay.intersectObject(passage,true);
+    assert.equal(partAt(sash),'sk.kosice.cathedral-square.alzbetina.bocna.returns');
+    assert(sash.object.name.endsWith(' · glass'),sash.object.name);
     // The roadway used to stop as a rectangle in front of the arch.
     const crossing=alzbetina.crossing;
     for(let j=1;j<crossing.length;j++){

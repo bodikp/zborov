@@ -233,7 +233,11 @@ function westernApproach(b){
       // Approximate the two visible flanks beyond the far mouth.
       b.part(key+'.'+spec.passage.street+'.returns');
       for(const sign of [-1,1]){
-        const a=f.point(to+sign*3.02,0,-depth),c=f.point(end+sign*3.02,0,-23.08);
+        // The edge of No. 10 crosses the west return at a shallow
+        // angle. Follow that party wall to avoid filling its windows.
+        const west=side==='south'&&sign===1;
+        const a=f.point(west?18.37:to+sign*3.02,0,-depth);
+        const c=f.point(west?18.86:end+sign*3.02,0,-23.08);
         const line=[a,c].map(([x,,z])=>[x,z]);
         buildFront(b,{type:'merchant',line:sign>0?line.reverse():line,
           shop:false,levels:2,bays:5,depth:6.5,paint:sign>0?0xe4cfac:0xcbbea4});

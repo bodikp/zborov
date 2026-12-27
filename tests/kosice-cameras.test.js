@@ -413,6 +413,11 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
       }
       assert.equal(partAt(vault(.44*side,.69*end)[0]),vaultKey);
     }
+    // The steep pair reaches the porch arch on either side of centre.
+    for(const s of [-1,1]){
+      const [rib]=vault(s*.326*.59**2,.59);
+      assert.equal(partAt(rib),vaultKey+'.ribs.front');
+    }
     // A second, lower flight faces west. Check the actual door and
     // glazing, as a solid buttress could otherwise satisfy a path check.
     const westStair=cathedralId+'.exterior.tower.sigismund.west.stair';

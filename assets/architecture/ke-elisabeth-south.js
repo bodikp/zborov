@@ -234,7 +234,10 @@ export function southPiers(batch,f){
 // The old barrel met the upper label, losing the band of pierced stone.
 const archPoint=(s,t,k=0)=>{
   const a=t*pi/2,u=Math.cos(a);
-  return [s*(2.74+.304*k)*u,5.453+(2.621+.76*k)*(.92*Math.sin(a)+.08*(1-u)**2)];
+  // The label turns more sharply than the soffit at the crest.
+  const lift=.92*Math.sin(a)+.08*(1-u)**2;
+  const shoulder=.116*k*(Math.sin(a)-(1-u)**10);
+  return [s*(2.74+.304*k)*u,5.453+(2.621+.76*k)*(lift-shoulder)];
 };
 
 function porchVault(batch,f){
@@ -286,20 +289,35 @@ function porchVault(batch,f){
       leafBoss(f,[dx*span*.682,8.03,z+dz*half*.682],.091,base);
     }
   }
+  // The front pair rises past the cross ribs into the inner arch.
+  // Square the lateral displacement so the ribs leave the neck almost
+  // together and separate rapidly towards the front (KE-WM-11118786).
+  part(batch,'portal.vault.ribs.front');
+  const rise=height(.326)-7.09;
+  for(const s of [-1,1]){
+    const front=t=>[s*span*.326*t*t,7.09+rise*t*(2-t),z+half*t];
+    vaultRib(f,front,.082,29,trim);
+    const flute=t=>{
+      const [u,y,v]=front(t);
+      return [u+s*.068,y-.036,v];
+    };
+    vaultRib(f,flute,.031,29,pale);
+    leafBoss(f,front(.724),.082,trim);
+  }
   part(batch,'portal.vault.pendant');
   const [x,,v]=f.point(0,0,z);
-  turn(batch,x,v,[[6.869,.09],[6.918,.139,base,stone],[6.956,.123,pale,stone],
-    [7.002,.194,trim,stone],[7.063,.184,base,stone],[7.089,.118,trim,stone],
-    [8.018,.117,pale,stone],[8.093,.162,base,stone],[8.193,.286,pale,stone],
+  turn(batch,x,v,[[6.869,.046],[6.918,.097,base,stone],[6.956,.093,pale,stone],
+    [7.002,.148,trim,stone],[7.063,.13,base,stone],[7.089,.087,trim,stone],
+    [7.445,.067,trim,stone],[8.018,.102,pale,stone],[8.093,.162,base,stone],[8.193,.286,pale,stone],
     [8.249,.29,trim,stone]],12);
   leafBoss(f,[0,6.984,z],.151,pale);
   for(let i=0;i<10;i++){
     const a=i*pi/5;
-    turn(batch,x+.147*Math.cos(a),v+.147*Math.sin(a),
+    turn(batch,x+.109*Math.cos(a),v+.109*Math.sin(a),
       [[6.942,.021],[7.007,.044,pale,stone],[7.112,.019,trim,stone]],6);
     const side=elevation(batch,wall(x,v,a));
-    floralBoss(side,stone,trim,0,6.928,.151,.078,6);
-    side.box(stone,pale,0,7.54,.119,.028,.849,.024);
+    floralBoss(side,stone,trim,0,6.928,.109,.057,6);
+    if(!(i%2))vaultRib(side,t=>[0,7.09+t*.92,.076+.027*t*t],.019,9,trim);
   }
 }
 
@@ -337,10 +355,12 @@ function porchArch(batch,f){
     }
     part(batch,'portal.arch.crockets');
     for(let j=0;j<10;j++){
-      const [x,y]=archPoint(s,.082+.091*j,1.06);
+      const [x,y]=archPoint(s,.082+.091*j,.963);
       const dx=s*(.147-.009*j),dy=.048+.014*j;
       const stem=t=>[x+t*dx,y+dy*t];
-      moulding(f,stone,base,stem,.432,.036,4);
+      // The carved root straddles the outer roll and both leaf stems.
+      f.box(stone,pale,x,y,.412,.093,.118,.132);
+      moulding(f,stone,pale,stem,.437,.047,4);
       for(const t of [-1,1]){
         const leaf=q=>[x+dx*q+t*.061*Math.sin(pi*q),y+dy*q+.113*q*(1-q)-t*s*.046*q];
         moulding(f,stone,pale,leaf,.47,.026,7);
@@ -384,9 +404,15 @@ function shield(f,side){
 
 function gate(batch,f){
   part(batch,'portal.grille');
-  const metal='metal',iron=0x393c3b;
+  const metal='metal',iron=0x45443e;
   for(let j=-17;j<=17;j++){
     const u=j*.1498,h=2.476+.029*(j%2);
+    const head=2.623+.23*Math.cos(u*3.17)**2+.14*Math.cos(u*1.57)**4;
+    f.box(metal,iron,u,(2.53+head)/2,-1.042,.028,head-2.53,.041);
+    if(!(j%2)){
+      f.ring(metal,0x88745b,u,head-.077,-1.015,.059,.019,9);
+      f.box(metal,0xac9062,u,head,-1.037,.056,.069,.063);
+    }
     f.box(metal,iron,u,.122+h/2,-1.042,.027,h,.036);
     if(!(j%2))f.ring(metal,0x625b50,u,2.363,-1,.099,.02,13);
     if(j%3===0)f.box(metal,0x7b6956,u,2.645,-1.042,.055,.092,.054);
