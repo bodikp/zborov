@@ -2,7 +2,7 @@
 // First-cycle height grids and roof parts constrain the silhouette. Profiles,
 // openings and the nave section are a provisional photo-based interpretation.
 import {cathedralId,identify} from './ke-elisabeth-parts.js';
-import {southGable} from './ke-elisabeth-south.js';
+import {southGable,southWindow,southGallery,southPiers} from './ke-elisabeth-south.js';
 import {moulding,ogee,piercedDiamond,romanHours,fourLightHead,drapedFigure} from './gothic.js';
 import {interior,pavementTint} from './ke-elisabeth-interior.js';
 import {elevation,turn,wall,hip} from './stonework.js';
@@ -326,9 +326,9 @@ function portal(batch,f,kind){
       }
       for(let j=1;j<=6;j++){
         const u=s*j*.435;
-        f.ring(stone,base,u,11.56,.18,.214,.061,12);
-        f.box(stone,trim,u,11.26,.163,.104,.33,.23);
-        for(const sign of [-1,1])f.strip(stone,trim,[u,11.4],[u+sign*.198,11.76],.29,.053);
+        f.ring(stone,base,u,10.884,.18,.178,.061,12);
+        f.box(stone,trim,u,10.729,.163,.083,.182,.23);
+        for(const sign of [-1,1])f.strip(stone,trim,[u,10.791],[u+sign*.198,11.019],.29,.053);
       }
       // The finial grows from the crown, with crockets on the stem.
       f.strip('carvedStone',trim,[s*.253,8.928],[0,9.343],.34,.108);
@@ -792,7 +792,7 @@ function northGallery(batch,f){
 
 function front(batch,f,w,kind){
   const south=kind==='south',west=kind==='west';
-  const e=w/2,peak=south?30:34,ledge=west?13.1:12,sill=west?15.6:14,span=south?3.4:west?4.44:5.4;
+  const peak=34,ledge=west?13.1:12,sill=west?15.6:14,span=4.44;
   const h=south?23:23.4;
   if(west){
     f.box(stone,pale,0,ledge/2,-.33,w,ledge,.66);
@@ -804,48 +804,26 @@ function front(batch,f,w,kind){
   identify(batch,frontId+'.portal');
   portal(batch,f,kind);
   identify(batch,frontId);
-  for(const y of (kind==='north'?[h-.39,h]:[ledge,sill-.17,h-.39,h]))f.box(stone,trim,0,y,.13,w,.22,.57);
+  if(south){
+    southGable(batch,f);
+    southWindow(batch,f);
+    southGallery(batch,f);
+    southPiers(batch,f);
+    return;
+  }
+  for(const y of (west?[ledge,sill-.17,h-.39,h]:[h-.39,h]))f.box(stone,trim,0,y,.13,w,.22,.57);
   if(kind==='north'){
     northWindow(batch,f);
     northGallery(batch,f);
     identify(batch,frontId);
-  }else lancet(f,0,sill,.13,span,(south?20.65:22.24)-sill,west?5:4);
-  if(south){
-    for(const s of [-1,1]){
-      const path=t=>[s*1.896*(2*Math.cos(t*pi/3)-1),18.178+3.025*Math.sin(t*pi/3)];
-      moulding(f,'bandStone',trim,path,.371,.146,21);
-      f.box('bandStone',trim,s*1.892,16.092,.371,.245,4.234,.264);
-    }
-    for(let j=-2;j<=2;j++)ogee(f,'bandStone',trim,j*.915,21.632,.254,.913,.796,.071);
-  }
-  const count=west?7:south?4:0;
+  }else lancet(f,0,sill,.13,span,22.24-sill,5);
+  const count=west?7:0;
   for(let i=0;i<count;i++){
-    const pitch=(south?6.16:9.16)/count,u=(i+.5-count/2)*pitch,y=(ledge+sill)/2;
+    const pitch=9.16/count,u=(i+.5-count/2)*pitch,y=(ledge+sill)/2;
     f.ring(stone,base,u,y,.33,pitch*.47,.14);
     for(let j=0;j<4;j++)f.ring(stone,trim,u+pitch*.24*Math.cos(j*pi/2),
       y+pitch*.24*Math.sin(j*pi/2),.39,pitch*.195,.072,10);
     f.box(stone,pale,u-pitch/2,y,.33,.13,sill-ledge,.33);
-  }
-  if(south){
-    for(let i=-7;i<=7;i++)f.box(stone,trim,i*.408,sill+.081,.378,.21,.292,.224);
-    for(let i=-1;i<=2;i++){
-      const u=(i-.5)*1.54;
-      ogee(f,'bandStone',trim,u,ledge+.946,.621,1.372,.732,.063);
-      for(const t of [-1,1]){
-        f.ring('bandStone',trim,u+t*.33,ledge+1.219,.613,.226,.064,17);
-        f.box('bandStone',pale,u+t*.692,ledge+.789,.557,.111,1.597,.164);
-      }
-      for(const s of [-1,1])for(let j=0;j<8;j++){
-        const p=t=>[u+s*.704*(2*Math.cos(t*pi/3)-1),ledge+.863+.881*Math.sin(t*pi/3)/.866];
-        const a=p(j/8),b=p((j+1)/8);
-        f.quad(stone,base,[...a,.12],[...b,.12],[...b,.56],[...a,.56]);
-        f.strip(stone,trim,a,b,.56,.1);
-      }
-    }
-  }
-  if(south){
-    southGable(batch,f);
-    return;
   }
   const open=10.7;
   const top=[0,peak,.11];

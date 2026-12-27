@@ -168,7 +168,7 @@ In the full photograph KE-WM-11314642 the finial ends at (1262, 618). The earlie
 
 Take the ball about two metres down from the tip. The foot of the cone is another 1.7–1.9 m down. In the two west views the slats extend roughly 1.6 m vertically. Their nearest face is proud of the axis. Compare the slatted stage to the 41.48 m median within the 1.5–2 m ring. Use y = 40.31–42.07 m for the slatted drum, a narrower collar, ribbed taper and gold cone, ball at y ≈ 53.25 m, then a slender shaft and cross to 55.20 m. The crossbar appears broad from Alžbetina and almost end-on from the south. The position and count of crockets are approximate. This is a model choice. Only a survey or classified high points can establish the absolute height.
 
-Run `node places/sk/localities/kosice/crossing-height.mjs` after the [two street marks](landmarks/ke-elisabeth/2026/registration.md#crossing-from-the-west-and-south). Hold the solved camera fixed between the two height projections. Positive residuals fall below the tip. The rightmost error uses the height inferred from the image row. Neither separate check marks nor reserved photos enter the solve.
+For the results below, run `node places/sk/localities/kosice/crossing-height.mjs` at 8a465c3 after the [two street marks](landmarks/ke-elisabeth/2026/registration.md#crossing-from-the-west-and-south). Hold the solved camera fixed between the two height projections. Positive residuals fall below the tip. The rightmost error uses the height inferred from the image row. Neither separate check marks nor reserved photos enter the solve.
 
 | Photograph | Source of tip | Pixel x, y | Other marks | Fit % | At 48 m, down px | At 55.2 m, down px | Implied m | Remaining right px |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -182,6 +182,21 @@ Run `node places/sk/localities/kosice/crossing-height.mjs` after the [two street
 | KE-WM-73485574 | Omitted | 277, 6 | 6 | 0.909 | 12.7 | -113.2 | 48.72 | 17.3 |
 
 Vertical disagreement falls in seven views. The close view KE-WM-73485574 is a counterexample. With the tip omitted the new shaft projects 113 px too high against the old 13 px too low. Its large vertical shift and short distance make an unstable combination. The remaining horizontal errors in the broad views also preclude reading 55.20 m as a measurement.
+
+### After the southern façade refit
+
+The [balustrade and four-light window](landmarks/ke-elisabeth/2026/registration.md#the-south-gallery-and-window) supply nearer reference planes for the southern photographs. Run the current crossing script to reproduce the table. The largest disagreement in the shifted view persists. The two west pictures use unchanged measures.
+
+| Photograph | Source of tip | Pixel x, y | Other marks | Fit % | At 48 m, down px | At 55.2 m, down px | Implied m | Remaining right px |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| KE-WM-192132 | Omitted | 1188, 41 | 8 | 0.429 | 207.0 | 8.1 | 55.50 | 36.4 |
+| KE-WM-11372359 | Omitted | 1374, 13 | 15 | 1.511 | 320.5 | 104.0 | 58.75 | 92.5 |
+| KE-WM-8189793 | Omitted | 470, 72 | 9 | 1.006 | 121.3 | 48.1 | 60.41 | -2.8 |
+| KE-WM-11314642 | Omitted | 1262, 618 | 10 | 1.882 | 276.3 | 39.2 | 56.41 | 7.1 |
+| KE-WM-11395408 | Omitted | 1218, 283 | 9 | 1.430 | 110.3 | -0.4 | 55.18 | -21.2 |
+| KE-WM-10959273 | Additional | 113, 42 | 6 | 1.397 | 23.1 | -5.4 | 53.85 | -0.3 |
+| KE-WM-25282218 | Additional | 1520, 31 | 7 | 0.556 | 241.1 | -12.8 | 54.83 | 63.8 |
+| KE-WM-73485574 | Omitted | 277, 6 | 6 | 0.877 | 28.7 | -93.7 | 49.67 | 18.4 |
 
 ### Check against fixed grid cells
 

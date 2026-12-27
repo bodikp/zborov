@@ -337,6 +337,25 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
       const [hit]=new Raycaster(new Vector3(x,y,-35),new Vector3(0,0,1)).intersectObject(church);
       assert.equal(partAt(hit),cathedralId+'.exterior.tower.sigismund.north.'+name);
     }
+    // The south screen used to float above a bare wall. A horizontal
+    // ray must find each shaft and its upper stages must step back.
+    const southPart=(u,y,name)=>{
+      const [hit]=new Raycaster(new Vector3(38.6+u,y,15),new Vector3(0,0,-1)).intersectObject(church);
+      assert.equal(partAt(hit),cathedralId+'.exterior.transept.south.'+name);
+      return hit.point.z-11.9;
+    };
+    for(const sign of [-1,1]){
+      const depths=[8.878,14.37,18.25,21.98].map(y=>southPart(sign*3.383,y,'buttresses'));
+      assert(depths.every((d,i)=>d>.71&&(!i||d<depths[i-1])));
+      assert(southPart(sign*3.946,14.25,'buttresses')>.55);
+      assert(southPart(sign*1.54,12.29,'gallery')>.62);
+      southPart(sign*1.412,13.961,'gallery.parapet');
+      const glass=southPart(sign*.264,17.3,'window.glass');
+      assert(southPart(sign*.021,17.92,'window.tracery')>glass+.1);
+      southPart(sign*1.03,23.319,'gable.tracery');
+      southPart(sign*1.542,24.51,'gable.pinnacles');
+    }
+    southPart(.02,25.76,'gable.statue');
     // A second, lower flight faces west. Check the actual door and
     // glazing, as a solid buttress could otherwise satisfy a path check.
     const westStair=cathedralId+'.exterior.tower.sigismund.west.stair';

@@ -8,9 +8,9 @@ The [41 fits](../../../cameras.json) and [four estimated cameras](../../../regis
 
 | Fit set | Fit marks | Separate checks | Fit < 1% | Checks < 2% | Both |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 20 exterior | 175 | 39 | 7 | 16 | 7 |
+| 20 exterior | 175 | 39 | 9 | 15 | 8 |
 | 21 interior | 217 | 51 | 15 | 13 | 11 |
-| 41 total | 392 | 90 | 22 | 29 | 18 |
+| 41 total | 392 | 90 | 24 | 28 | 19 |
 
 Use the unrounded mean of Euclidean pixel errors divided by the full display-oriented width, separately per photograph and set. Run `node places/sk/localities/kosice/register.mjs` to list all fits.
 
@@ -29,7 +29,32 @@ Round 42 uses the [upper end of the cross](../../../cathedral-survey.md#tip-and-
 
 Before adding the street corner, the long view KE-WM-11395408 solved at (−70.60, 1.65, 21.91), with 1.214% fit and 1.983% check. A ray to the visible tower door at (14.05, 1.433, −23.09) struck Hlavná 32. Adding the corner gives the less precise fit below, with both door and barred window visible. The upper yellow corner and the other side of the street were tried separately. Their height assumptions worsened the fit. Check errors were visible during diagnosis. Neither check entered the optimiser.
 
-In KE-WM-73485574 the station moves 8.6 m and the fitted vertical field expands from 46.86° to 58.73°. The camera passes the two numerical limits but remains [unstable](stability.md). EXIF gives 22 mm on a Canon EOS 500D. The crop and vertical correction are uncertain. Keep the close view for the porch and test the roof in less shifted frames.
+In round 42 the station in KE-WM-73485574 moves 8.6 m and the fitted vertical field expands from 46.86° to 58.73°. The camera passes the two numerical limits but remains [unstable](stability.md). EXIF gives 22 mm on a Canon EOS 500D. The crop and vertical correction are uncertain. Keep the close view for the porch and test the roof in less shifted frames.
+
+### The south gallery and window
+
+The lower ledge in KE-WM-192132, KE-WM-11372359 and KE-WM-8189793 ends at the balustrade between the shafts. The old model used the outer corners of the full wall for these three pairs of marks. The steep close view KE-WM-11119443 had a narrower span but shared the old height and plane. Retain all original pixel coordinates. Update the corresponding model locations for the four components below. No check coordinates, lens priors or camera seeds changed.
+
+| Feature | East relative to x = 38.60 m | Height | South |
+| --- | ---: | ---: | ---: |
+| Finial | 0 | 30.32 | 12.201 |
+| Top of glass | 0 | 20.44 | 11.99 |
+| Four-light sill | ±1.44 or centre | 14.00 | 12.09 |
+| Underside of gallery | ±3.08 | 11.14 | 12.54 |
+
+For the gallery corners take (1120, 1312) and (1424, 1306.7) in KE-WM-192132. Intersect the round 42 rays with the plane 0.681 m ahead of the main face. The centre row at 1310 suggests 10.96 m elevation. The corresponding middle rows 1469 and 625 in KE-WM-11372359 and KE-WM-8189793 give 11.08 and 11.06 m. A shift of a few tenths in depth matters much more in KE-WM-11119443. Its lower edge implies only 10.05 m on that plane. The adopted section approximates the three broader angles. Count the four openings, each 1.54 m wide in the model. Width and depth need direct measurement.
+
+| Photograph | Round 42 fit / check % | Round 44 fit / check % |
+| --- | ---: | ---: |
+| KE-WM-192132 | 1.195 / 1.584 | 0.490 / 1.507 |
+| KE-WM-11372359 | 1.694 / 1.807 | 1.474 / 1.796 |
+| KE-WM-8189793 | 1.581 / 4.229 | 0.913 / 4.871 |
+| KE-WM-11119443 | 2.254 / 1.552 | 1.735 / 3.438 |
+| KE-WM-8540696 | 1.516 / 2.586 | 1.454 / 2.593 |
+| KE-WM-25282218 | 0.684 / 1.572 | 0.556 / 1.614 |
+| KE-WM-73485574 | 0.994 / 1.538 | 0.933 / 1.524 |
+
+All seven mean fits improve. KE-WM-192132 now meets both limits. KE-WM-8189793 meets the fit threshold but the separate error rises to 4.87%. The close photograph KE-WM-11119443 loses the check threshold. Its sharp tilt makes it particularly sensitive to the difference between the underside, the pierced front and the window plane. Recheck the lateral returns and expose the original resolution before adopting a surveyed depth. The [crossing comparison](../../../cathedral-survey.md#after-the-southern-façade-refit) remains open.
 
 ### North entrance
 
@@ -115,23 +140,23 @@ The last column names each missed threshold using unrounded errors. A dash in bo
 
 | Photograph | Eye, m | Bearing, pitch ° | Field ° | Shift | Roll ° | Marks + checks | Fit % | Check % | Fit status |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| [KE-WM-192132](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-192132) | 35.92, 1.69, 66.11 | 3.20, 16.84 | 38.26 | 0.0046 | -1.20 | 9 + 2 | 1.195 | 1.584 | Fit high |
-| [KE-WM-11372359](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11372359) | 40.06, 1.77, 83.85 | 4.91, 12.56 | 36.77 | 0.0076 | 1.33 | 16 + 2 | 1.694 | 1.807 | Fit high |
-| [KE-WM-8189793](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-8189793) | 24.02, 1.84, 40.39 | 19.57, 29.83 | 41.06 | -0.0015 | -0.20 | 10 + 2 | 1.581 | 4.229 | Both high |
-| [KE-WM-11119443](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11119443) | 38.62, 1.55, 16.70 | 0.48, 64.48 | 37.27 | 0.0017 | -0.36 | 7 + 2 | 2.254 | 1.552 | Fit high |
+| [KE-WM-192132](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-192132) | 35.94, 1.68, 66.06 | 3.19, 16.90 | 38.38 | 0.0014 | -1.33 | 9 + 2 | 0.490 | 1.507 | Within limits |
+| [KE-WM-11372359](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11372359) | 40.00, 1.78, 84.46 | 4.84, 12.38 | 36.57 | 0.0060 | 1.21 | 16 + 2 | 1.474 | 1.796 | Fit high |
+| [KE-WM-8189793](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-8189793) | 24.60, 1.81, 40.19 | 18.99, 30.36 | 41.24 | -0.0095 | -0.06 | 10 + 2 | 0.913 | 4.871 | Check high |
+| [KE-WM-11119443](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11119443) | 38.64, 1.57, 17.13 | 0.22, 63.18 | 39.36 | 0.0029 | -0.31 | 7 + 2 | 1.735 | 3.438 | Both high |
 | [KE-WM-11314642](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11314642) | -76.91, 1.63, 23.54 | 70.85, 13.90 | 33.86 | 0.0195 | -1.36 | 11 + 2 | 1.736 | 2.104 | Both high |
 | [KE-WM-11395408](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11395408) | -65.76, 1.62, 29.31 | 62.95, 14.42 | 36.79 | 0.0160 | -1.12 | 10 + 2 | 1.315 | 1.751 | Fit high |
 | [KE-WM-192136](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-192136) | -6.82, 1.78, -42.28 | 129.13, 3.33 | 76.06 | 0.4115 | 0.22 | 9 + 1 | 3.243 | 0.709 | Fit high |
 | [KE-WM-11083245](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11083245) | 39.04, 2.01, -34.44 | 180.03, 4.85 | 69.08 | 0.2375 | -0.01 | 8 + 2 | 0.676 | 1.386 | Within limits |
 | [KE-WM-3915086](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-3915086) | 89.47, 1.66, 12.55 | 301.80, 16.78 | 63.19 | 0.0136 | 2.17 | 8 + 2 | 1.668 | 1.289 | Fit high |
-| [KE-WM-8540696](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-8540696) | 48.11, 1.61, 75.76 | 351.38, 19.09 | 33.91 | -0.0382 | 1.60 | 11 + 2 | 1.516 | 2.586 | Both high |
+| [KE-WM-8540696](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-8540696) | 48.12, 1.61, 75.73 | -8.64, 19.10 | 33.92 | -0.0378 | 1.60 | 11 + 2 | 1.454 | 2.593 | Both high |
 | [KE-WM-10959273](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-10959273) | 192.96, 44.00, 245.03 | 329.69, -4.29 | 16.39 | 0.0004 | -1.01 | 6 + 2 | 1.397 | 4.152 | Both high |
-| [KE-WM-25282218](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-25282218) | 30.76, 1.69, 54.91 | 7.09, 11.54 | 42.65 | 0.1853 | 0.44 | 7 + 2 | 0.684 | 1.572 | Within limits |
+| [KE-WM-25282218](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-25282218) | 30.76, 1.69, 54.96 | 7.10, 11.61 | 42.72 | 0.1842 | 0.46 | 7 + 2 | 0.556 | 1.614 | Within limits |
 | [KE-WM-41185511](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-41185511) | 35.07, 1.63, -41.87 | 171.20, 14.04 | 65.70 | -0.0117 | -0.24 | 8 + 2 | 0.806 | 0.803 | Within limits |
 | [KE-WM-53024365](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-53024365) | 38.72, 1.62, -40.03 | 180.19, 20.93 | 70.88 | 0.0282 | -0.01 | 8 + 2 | 0.790 | 0.893 | Within limits |
 | [KE-WM-53530624](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-53530624) | 90.51, 1.63, 14.87 | 298.90, 25.71 | 43.37 | -0.0102 | -0.34 | 8 + 2 | 1.471 | 1.661 | Fit high |
 | [KE-WM-54777435](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-54777435) | 91.16, 1.72, 25.56 | 315.62, 19.36 | 53.58 | 0.0080 | 1.24 | 9 + 2 | 2.186 | 1.963 | Fit high |
-| [KE-WM-73485574](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-73485574) | 34.73, 1.56, 37.78 | 6.09, 6.13 | 58.73 | 0.3105 | -1.91 | 7 + 2 | 0.994 | 1.538 | Within limits |
+| [KE-WM-73485574](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-73485574) | 34.72, 1.52, 39.08 | 5.82, 7.09 | 56.89 | 0.2928 | -2.02 | 7 + 2 | 0.933 | 1.524 | Within limits |
 | [KE-WM-80649081](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-80649081) | 68.07, 1.67, -47.21 | 209.07, 1.17 | 72.53 | 0.3539 | 0.99 | 8 + 2 | 1.025 | 1.164 | Fit high |
 | [KE-WM-93843435](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-93843435) | -79.00, 1.65, 29.01 | 67.99, 3.73 | 40.38 | 0.2320 | -0.44 | 7 + 2 | 0.536 | 0.077 | Within limits |
 | [KE-WM-139698967](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-139698967) | -9.88, 1.67, -48.40 | 133.02, 13.89 | 60.00 | 0.2048 | 0.76 | 8 + 2 | 0.826 | 1.541 | Within limits |

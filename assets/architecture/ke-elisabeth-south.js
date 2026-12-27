@@ -2,7 +2,7 @@
 // See KE-WM-25282218, KE-WM-73485574 and the close view KE-WM-11119443.
 import {identify} from './ke-elisabeth-parts.js';
 import {turn} from './stonework.js';
-import {moulding,floralBoss,cuspedArch,drapedFigure} from './gothic.js';
+import {moulding,floralBoss,cuspedArch,drapedFigure,piercedDiamond,fourLightHead} from './gothic.js';
 
 const stone='carvedStone',pale=0xded4bf,base=0xa99883,trim=0xeee4cd,pi=Math.PI;
 const part=(b,s)=>identify(b,'exterior.transept.south.'+s);
@@ -104,4 +104,128 @@ export function southGable(batch,f){
   turn(batch,x,z,[[26.384,.138],[26.492,.325,base,stone],[26.632,.308,trim,stone],
     [26.882,.201,pale,stone],[27.293,.078,base,stone]],6);
   floralBoss(f,stone,trim,0,26.668,.779,.182);
+}
+
+// KE-WM-73485574 resolves six blind heads below the coping and two
+// stacked niches at either side. The four glass lights sit inside a
+// separate stepped recess. Keep the glass and grille behind the stone.
+export function southWindow(batch,f){
+  const half=1.44,head=20.44,sill=14,spring=18.241;
+  part(batch,'window');
+  for(const s of [-1,1]){
+    f.box('bandStone',0xcabfb1,s*2.316,18.303,.035,1.653,8.582,.054);
+    for(const [w,d,r,c] of [[half,.162,.086,base],[1.517,.239,.061,pale],[1.619,.283,.058,base],
+      [1.714,.339,.066,trim],[1.884,.363,.09,pale],[2.027,.283,.073,base]]){
+      const a=t=>[s*w*(2*Math.cos(t*pi/3)-1),spring+(head-spring+1.334*(w-half))*Math.sin(t*pi/3)/.8660254];
+      moulding(f,stone,c,a,d,r,22,7);
+      f.box('bandStone',c,s*w,(sill+spring)*.5,d,2*r,spring-sill,r*1.86);
+    }
+    for(let j=0;j<3;j++){
+      const lo=[14,16.756,18.845][j],hi=[16.756,18.845,22.64][j];
+      const u=s*2.568;
+      const w=.927;
+      if(j<2){
+        f.box(stone,base,u,hi,.137,1.047,.121,.248);
+        f.box(stone,trim,u,hi-.091,.249,1.049,.052,.191);
+        cuspedArch(f,u,hi-.721,.172,w,.536,.051);
+      }
+      f.box('bandStone',pale,u-s*.483,(hi+lo)*.5,.114,.091,hi-lo,.224);
+    }
+  }
+  // Paired blind spandrels emerge above the stone arch. A narrow
+  // middle mullion meets the keystone behind the centre of the gable.
+  for(let j=-3;j<=3;j++){
+    const x=j*1.031;
+    const y=[21.131,20.56,18.835,18.841][Math.abs(j)];
+    f.box('bandStone',pale,x,(y+22.174)/2,.132,.083,22.174-y,.179);
+    if(j<3){
+      cuspedArch(f,x+.5155,21.781,.218,.987,.601,.047,3,trim);
+      f.box(stone,pale,x+.5155,22.452,.103,.995,.093,.219);
+    }
+  }
+  f.box(stone,pale,0,13.987,.11,3.23,.114,.31);
+  part(batch,'window.tracery');
+  fourLightHead(f,0,sill,.09,half*2,head-sill,'glass',0x4c5563,head-spring);
+  part(batch,'window.glass');
+  // Muted outer faces behind horizontal saddle bars. The upper lights
+  // and the narrow border can be seen in KE-WM-25282218.
+  for(let i=0;i<4;i++){
+    const u=(i-1.5)*.72;
+    const colours=[0x52535c,0x596470,0x535969,0x495158];
+    for(let j=0;j<5;j++){
+      const h=sill+.443+j*.842;
+      f.pane('glass',colours[(i+j)%4],u,h,.098,.623,.819);
+      for(const s of [-1,1])f.pane('metal',0x918677,u+s*.265,h,.103,.017,.842);
+      for(const r of [.224,.179]){
+        f.ring('glass',r>.2?0x857c74:0x737182,u,h,.104,r,.024,16);
+      }
+      for(let a=0;a<6;a++){
+        f.ring('glass',a%2?0x918879:0x656c7d,u+.117*Math.cos(a*pi/3),
+          h+.117*Math.sin(a*pi/3),.11,.081,.03,7);
+      }
+      f.pane('metal',0x403e3f,u,h+.419,.153,.654,.026);
+    }
+  }
+}
+
+// A projecting balustrade with four openings. Above each quatrefoil
+// is a separate recessed trefoil with a shared stone post on each side.
+export function southGallery(batch,f){
+  const width=6.16,step=width/4;
+  part(batch,'gallery');
+  f.box('bandStone',0x9f9081,0,12.23,.038,width,2.442,.071);
+  f.box('bandStone',base,0,11.178,.296,width+.116,.163,.682);
+  f.box('bandStone',pale,0,11.311,.319,width+.176,.128,.732);
+  f.box(stone,pale,0,12.56,.483,width,.118,.293);
+  f.box(stone,pale,0,13.514,.38,width+.116,.147,.615);
+  f.box(stone,trim,0,13.639,.358,width+.198,.116,.773);
+  for(let i=-2;i<=2;i++){
+    const u=i*step;
+    f.box(stone,base,u,12.382,.419,.148,2.184,.312);
+    f.box(stone,trim,u,12.391,.592,.078,2.145,.112);
+    f.box(stone,pale,u,11.064,.582,.193,.224,.189);
+    floralBoss(f,stone,trim,u,11.105,.683,.127,6);
+    if(i===2)continue;
+    const x=u+step/2;
+    part(batch,'gallery.tracery');
+    piercedDiamond(f,x,11.936,.392,1.319,1.197,.239,pale);
+    for(const s of [-1,1]){
+      const arc=t=>[x+s*.672*Math.sin(t*pi),11.361+1.184*t];
+      moulding(f,stone,trim,arc,.571,.066,17);
+    }
+    cuspedArch(f,x,12.645,.542,1.445,.749,.069,3,pale);
+    cuspedArch(f,x,12.63,.404,1.204,.615,.054,3,base);
+    part(batch,'gallery');
+  }
+  part(batch,'gallery.parapet');
+  for(let j=-6;j<=6;j++){
+    const u=j*.471;
+    f.box(stone,pale,u,13.836,.384,.234,.312,.273);
+    f.box(stone,trim,u,14.009,.402,.267,.071,.298);
+    for(const s of [-1,1])f.box(stone,base,u+s*.082,13.836,.524,.027,.238,.028);
+  }
+}
+
+// Two successive shafts and crocketed heads on each side of the window.
+// The porch jambs below are separate and stay in their established frame.
+export function southPiers(batch,f){
+  part(batch,'buttresses');
+  for(const s of [-1,1]){
+    for(const [u,d,top] of [[3.384,.884,24.83],[3.943,.517,23.741]]){
+      const x=s*u;
+      for(const [lo,hi,depth] of [[.061,1.089,d+.286],[1.089,10.637,d],
+        [10.637,16.78,d-.039],[16.78,20.558,d-.179],[20.558,top,d-.233]]){
+        const h=hi-lo;
+        f.box('bandStone',lo<1?base:pale,x,(lo+hi)*.5,depth*.5,.552,h,depth);
+        f.box(stone,trim,x,hi,depth*.5,.668,.127,depth+.137);
+        if(lo<1)continue;
+        const r=depth+.052;
+        for(const t of [-1,1])f.box(stone,trim,x+t*.23,(lo+hi)*.5,r,.073,h,.132);
+        f.box('bandStone',0xd3c9b5,x,(lo+hi)*.5,r,.348,h-.151,.128);
+        cuspedArch(f,x,hi-.574,r+.102,.437,.425,.054);
+        for(const t of [-1,1])f.box(stone,trim,x+t*.187,(lo+hi-.564)*.5,r+.102,.063,h-.574,.09);
+      }
+      floralBoss(f,stone,trim,x,20.623,d-.106,.144,7);
+    }
+  }
 }
