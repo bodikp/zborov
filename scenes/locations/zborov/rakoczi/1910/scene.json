@@ -1,0 +1,37 @@
+{
+  "id": "sk.zborov.rakoczi",
+  "place": "zborov",
+  "version": "1910",
+  "entry": "assets/scenes/heritage.js#buildStudy",
+  "frame": {
+    "units": "m",
+    "axes": "Y up",
+    "origin": "assets/scenes/heritage.js#studies.rakoczi",
+    "datum": "local study"
+  },
+  "extent": "Isolated rakoczi study",
+  "instances": [
+    {
+      "id": "rakoczi",
+      "asset": "sk.zborov.rakoczi",
+      "version": "1910",
+      "transform": "assets/scenes/heritage.js#studies.rakoczi"
+    },
+    {
+      "id": "sophia",
+      "asset": "sk.zborov.sophia",
+      "version": "1910",
+      "transform": "assets/scenes/heritage.js#studies.rakoczi"
+    }
+  ],
+  "environment": {
+    "light": "Study defaults from the viewer",
+    "ground": "assets/scenes/heritage.js#buildStudy"
+  },
+  "views": [
+    {
+      "id": "study",
+      "definition": "assets/scenes/heritage.js#studies.rakoczi.overview and views"
+    }
+  ]
+}

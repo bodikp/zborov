@@ -43,12 +43,12 @@ export function listedScenes(base=repo){
   const rows=[];
   for(const {record:{lab,id,version,place},folder} of records('scene',base).values()){
     if(!lab)continue;
-    const {title,href}=lab;
+    const {title,href,detail,order}=lab;
     if(!title?.en?.trim() || !title.sk?.trim() || !/^[\w-]+\.html(?:[?#][^\s]*)?$/.test(href))
       throw Error('Invalid Lab scene in '+folder);
-    rows.push({key:place??id.split('.')[1],title:title.en,sk:title.sk,href,year:version});
+    rows.push({key:place??id.split('.')[1],title:title.en,sk:title.sk,href,detail,order,year:version==='base'?null:version});
   }
-  return rows;
+  return rows.sort((a,b)=>(a.order??Infinity)-(b.order??Infinity));
 }
 
 export function entryFile({folder,record}){

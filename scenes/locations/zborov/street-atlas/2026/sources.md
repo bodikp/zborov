@@ -1,6 +1,6 @@
 # Property photographs · Zborov, okres Bardejov
 
-[Street register](../../../../../research/streets/README.md) · [Register ulíc](../../../../../research/sk/streets/README.md) · [Lab studies](../../../../../docs/street-materials.md)
+[Street register](../../../../../research/streets/README.md) · [Register ulíc](../../../../../research/sk/streets/README.md) · [Lab studies](../../../../../assets/materials/surface-tiles/evidence.md)
 
 ## Photographic references · Fotografické podklady
 

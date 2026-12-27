@@ -1,0 +1,62 @@
+{
+  "id": "regional",
+  "version": "2026",
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/house.js",
+    "export": "buildHouse"
+  },
+  "parameters": {
+    "template": {
+      "choices": [
+        "veranda",
+        "return",
+        "long-wing",
+        "corner",
+        "triple",
+        "loft",
+        "garden",
+        "shutters",
+        "lobby",
+        "paired",
+        "planters",
+        "tall-end",
+        "workshop",
+        "raised-bay",
+        "gallery",
+        "motor-house",
+        "basement",
+        "ironwork",
+        "terraces",
+        "single",
+        "double",
+        "store",
+        "tool-shed",
+        "equipment",
+        "g24-end",
+        "g24-eaves",
+        "g24-hip",
+        "g24-projection",
+        "g24-upper"
+      ]
+    },
+    "width": {
+      "unit": "m"
+    },
+    "depth": {
+      "unit": "m"
+    },
+    "resolve": "assets/architecture/resolve.js#resolveHouse with id, year and dated changes"
+  },
+  "dependencies": [
+    {
+      "id": "building-parts",
+      "version": "base"
+    },
+    {
+      "id": "architectural-finishes",
+      "version": "base"
+    }
+  ],
+  "variants": "assets/architecture/catalog.js#families filtered by year"
+}

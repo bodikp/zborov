@@ -13,7 +13,7 @@ Deliver a reusable [specimen or habitat recipe](../world-building/references/del
 
 Separate suitability for a region from observed abundance and a specific planting. Use [botanical sources](../../../apps/asset-lab/photos/CREDITS.md) and [selected evidence](../research-evidence/SKILL.md) for habit, age, bark, leaf arrangement, branching and seasonal state. A crown on an orthophoto can support location and approximate size while leaving the species open. Record variants and counterexamples.
 
-Expose meaningful ranges for dimensions, habit, seed, density, cut height or moisture. Preserve roots, crown envelope, scaffold and seed across viewing distances. Keep near and far representations tied to the same specimen. Share [surface recipes](../create-material/SKILL.md) where suitable, preserving wind deformation, cutout and shadow behaviour. Anchor plants to terrain and respect paths, gates, crops, walls and drainage. See [garden observations](../../../docs/templates/garden.md).
+Expose meaningful ranges for dimensions, habit, seed, density, cut height or moisture. Preserve roots, crown envelope, scaffold and seed across viewing distances. Keep near and far representations tied to the same specimen. Share [surface recipes](../create-material/SKILL.md) where suitable, preserving wind deformation, cutout and shadow behaviour. Anchor plants to terrain and respect paths, gates, crops, walls and drainage. See [garden observations](../../../assets/vegetation/garden/evidence.md).
 
 ## Review
 

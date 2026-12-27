@@ -1,0 +1,170 @@
+{
+  "id": "sk.bardejov-district.street-gables",
+  "place": "bardejov",
+  "version": "2026",
+  "entry": "assets/scenes/survey.js#assemble",
+  "frame": {
+    "units": "m",
+    "origin": "local origin of assets/scenes/survey.js#assemble",
+    "axes": "X across, Y up, Z depth",
+    "datum": "local ground"
+  },
+  "extent": "Five regional frontage variations",
+  "instances": [
+    {
+      "id": "gable-house",
+      "asset": "gable-house",
+      "version": "2026",
+      "transform": "assets/scenes/survey.js#assemble"
+    },
+    {
+      "id": "regional",
+      "asset": "regional",
+      "version": "2026",
+      "transform": "assets/scenes/survey.js#assemble"
+    }
+  ],
+  "environment": {
+    "light": "Study defaults from the viewer",
+    "ground": "assets/scenes/survey.js#assemble"
+  },
+  "views": [
+    {
+      "id": "street",
+      "definition": "assets/scenes/survey.js#studies.street"
+    },
+    {
+      "id": "yard",
+      "definition": "assets/scenes/survey.js#studies.yard"
+    },
+    {
+      "id": "porch",
+      "definition": "assets/scenes/survey.js#studies.porch"
+    },
+    {
+      "id": "end",
+      "definition": "assets/scenes/survey.js#studies.end"
+    },
+    {
+      "id": "front",
+      "definition": "assets/scenes/survey.js#studies.front"
+    },
+    {
+      "id": "return",
+      "definition": "assets/scenes/survey.js#studies.return"
+    },
+    {
+      "id": "eave",
+      "definition": "assets/scenes/survey.js#studies.eave"
+    },
+    {
+      "id": "ridge",
+      "definition": "assets/scenes/survey.js#studies.ridge"
+    },
+    {
+      "id": "row",
+      "definition": "assets/scenes/survey.js#studies.row"
+    },
+    {
+      "id": "reverse",
+      "definition": "assets/scenes/survey.js#studies.reverse"
+    },
+    {
+      "id": "pair",
+      "definition": "assets/scenes/survey.js#studies.pair"
+    },
+    {
+      "id": "lights",
+      "definition": "assets/scenes/survey.js#studies.lights"
+    },
+    {
+      "id": "eaves",
+      "definition": "assets/scenes/survey.js#studies.eaves"
+    },
+    {
+      "id": "hip",
+      "definition": "assets/scenes/survey.js#studies.hip"
+    },
+    {
+      "id": "projection",
+      "definition": "assets/scenes/survey.js#studies.projection"
+    },
+    {
+      "id": "upper",
+      "definition": "assets/scenes/survey.js#studies.upper"
+    },
+    {
+      "id": "base",
+      "definition": "assets/scenes/survey.js#studies.base"
+    },
+    {
+      "id": "metal",
+      "definition": "assets/scenes/survey.js#studies.metal"
+    },
+    {
+      "id": "roof",
+      "definition": "assets/scenes/survey.js#studies.roof"
+    },
+    {
+      "id": "render",
+      "definition": "assets/scenes/survey.js#studies.render"
+    },
+    {
+      "id": "walk",
+      "definition": "assets/scenes/survey.js#studies.walk"
+    },
+    {
+      "id": "road",
+      "definition": "assets/scenes/survey.js#studies.road"
+    },
+    {
+      "id": "ground",
+      "definition": "assets/scenes/survey.js#studies.ground"
+    },
+    {
+      "id": "joinery",
+      "definition": "assets/scenes/survey.js#studies.joinery"
+    },
+    {
+      "id": "loft",
+      "definition": "assets/scenes/survey.js#studies.loft"
+    },
+    {
+      "id": "windows",
+      "definition": "assets/scenes/survey.js#studies.windows"
+    },
+    {
+      "id": "access",
+      "definition": "assets/scenes/survey.js#studies.access"
+    },
+    {
+      "id": "fence",
+      "definition": "assets/scenes/survey.js#studies.fence"
+    },
+    {
+      "id": "apron",
+      "definition": "assets/scenes/survey.js#studies.apron"
+    },
+    {
+      "id": "planting",
+      "definition": "assets/scenes/survey.js#studies.planting"
+    },
+    {
+      "id": "roadside",
+      "definition": "assets/scenes/survey.js#studies.roadside"
+    },
+    {
+      "id": "water",
+      "definition": "assets/scenes/survey.js#studies.water"
+    }
+  ],
+  "lab": {
+    "title": {
+      "en": "Street gables",
+      "sk": "Uličné štíty"
+    },
+    "detail": "Five variations · Regional examples",
+    "href": "discovery.html#build/row",
+    "order": 3
+  }
+}

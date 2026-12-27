@@ -1,0 +1,59 @@
+{
+  "id": "sk.zborov.duklianska-26-30",
+  "place": "zborov",
+  "version": "2026",
+  "entry": "tools/g8-street.mjs#street",
+  "frame": {
+    "units": "m",
+    "crs": "EPSG:8353",
+    "axes": "u = E + 255840, v = −1167770 − N",
+    "datum": "packages/world/SOURCES.md",
+    "transform": "packages/world/atlas.js#at"
+  },
+  "extent": "Street stations 183–303 m",
+  "instances": [
+    {
+      "id": "regional",
+      "asset": "regional",
+      "version": "2026",
+      "transform": "packages/world/duklianska.js#houses and tools/g8-street.mjs#street"
+    },
+    {
+      "id": "residential",
+      "asset": "residential",
+      "version": "2026",
+      "transform": "packages/world/duklianska.js#houses and tools/g8-street.mjs#street"
+    },
+    {
+      "id": "trees",
+      "asset": "trees",
+      "version": "base",
+      "transform": "packages/world/duklianska.js#houses and tools/g8-street.mjs#street"
+    },
+    {
+      "id": "surface-tiles",
+      "asset": "surface-tiles",
+      "version": "base",
+      "transform": "packages/world/duklianska.js#houses and tools/g8-street.mjs#street"
+    }
+  ],
+  "environment": {
+    "light": "Study defaults from the viewer",
+    "ground": "tools/g8-street.mjs#street"
+  },
+  "views": [
+    {
+      "id": "study",
+      "definition": "tools/g8-street.mjs#views"
+    }
+  ],
+  "lab": {
+    "title": {
+      "en": "Duklianska · 26–30",
+      "sk": "Domy 26–30"
+    },
+    "detail": "Seven cameras · Live 3D & Cycles",
+    "href": "duklianska.html",
+    "order": 2
+  }
+}

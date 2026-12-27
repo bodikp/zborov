@@ -1,0 +1,59 @@
+{
+  "id": "sk.zborov.duklianska",
+  "place": "zborov",
+  "version": "2026",
+  "entry": "packages/world/streetLayer.js#streetLayer",
+  "frame": {
+    "units": "m",
+    "crs": "EPSG:8353",
+    "axes": "u = E + 255840, v = −1167770 − N",
+    "datum": "packages/world/SOURCES.md",
+    "transform": "packages/world/atlas.js#at"
+  },
+  "extent": "Street stations 7–678 m",
+  "instances": [
+    {
+      "id": "regional",
+      "asset": "regional",
+      "version": "2026",
+      "transform": "packages/world/duklianska.js#houses and packages/world/streetLayer.js#streetLayer"
+    },
+    {
+      "id": "residential",
+      "asset": "residential",
+      "version": "2026",
+      "transform": "packages/world/duklianska.js#houses and packages/world/streetLayer.js#streetLayer"
+    },
+    {
+      "id": "trees",
+      "asset": "trees",
+      "version": "base",
+      "transform": "packages/world/duklianska.js#houses and packages/world/streetLayer.js#streetLayer"
+    },
+    {
+      "id": "surface-tiles",
+      "asset": "surface-tiles",
+      "version": "base",
+      "transform": "packages/world/duklianska.js#houses and packages/world/streetLayer.js#streetLayer"
+    }
+  ],
+  "environment": {
+    "light": "Study defaults from the viewer",
+    "ground": "packages/world/streetLayer.js#streetLayer"
+  },
+  "views": [
+    {
+      "id": "study",
+      "definition": "packages/world/streetTour.js#getViews"
+    }
+  ],
+  "lab": {
+    "title": {
+      "en": "Duklianska · Whole street",
+      "sk": "Celá ulica"
+    },
+    "detail": "30 buildings · Walk both sides",
+    "href": "production.html#duklianska",
+    "order": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "sources": [
+    {
+      "id": "RB05",
+      "use": "context",
+      "limits": "Pose and scale only."
+    },
+    {
+      "id": "RB08",
+      "use": "context",
+      "limits": "Pose and scale only."
+    },
+    {
+      "id": "RB07",
+      "use": "context",
+      "limits": "Pose and scale only."
+    }
+  ]
+}

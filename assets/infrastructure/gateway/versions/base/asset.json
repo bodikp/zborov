@@ -1,0 +1,24 @@
+{
+  "id": "gateway",
+  "version": "base",
+  "kind": "infrastructure",
+  "entry": {
+    "path": "../../../../scenes/gate.js",
+    "export": "gateway"
+  },
+  "parameters": {
+    "width": {
+      "unit": "m",
+      "min": 5,
+      "max": 14
+    },
+    "depth": {
+      "unit": "m",
+      "min": 0.9,
+      "max": 3
+    },
+    "seed": "integer",
+    "grade": "height function, metres, default level"
+  },
+  "dependencies": []
+}

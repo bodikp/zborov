@@ -1,0 +1,20 @@
+{
+  "id": "residential",
+  "version": "base",
+  "kind": "materials",
+  "entry": {
+    "path": "../../../residential.js",
+    "export": "residentialFinish"
+  },
+  "parameters": {
+    "group": "surface group",
+    "id": "finish key",
+    "color": "optional pigment"
+  },
+  "dependencies": [
+    {
+      "id": "surface-tiles",
+      "version": "base"
+    }
+  ]
+}

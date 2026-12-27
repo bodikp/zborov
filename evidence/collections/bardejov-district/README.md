@@ -6,7 +6,7 @@
 
 ## District survey · 26 December 2026
 
-[See the five houses](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build/row) · [Try the settings](https://zborov-lab.bodikp.chatgpt.site/houses.html#g24-end) · [Workflow](../../../.agents/skills/create-building-template/SKILL.md) · [Independent review](../../../docs/templates/gable-house/review.md)
+[See the five houses](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build/row) · [Try the settings](https://zborov-lab.bodikp.chatgpt.site/houses.html#g24-end) · [Workflow](../../../.agents/skills/create-building-template/SKILL.md) · [Independent review](../../../assets/buildings/gable-house/versions/2026/reviews/history.md)
 
 **379 selected photographs in 68 of 84 comparison villages** include 176 Form views across 52 villages, 163 Detail views and 40 Setting views. The sources are 199 Wikimedia Commons, 128 Freemap and 52 Panoramax. Of these, 189 have a camera location or geotag. No claim of a photographed house at that point follows. The date belongs to the photograph.
 
@@ -34,7 +34,7 @@ After freezing the third model, we searched all 19 remaining villages with a 1.2
 
 | Search tag | Photos | Villages | Decision |
 | --- | ---: | ---: | --- |
-| gable | 115 | 40 | Start with the [street gable](../../../docs/templates/gable-house/versions/2026.md). The 48 clipped-gable views in 27 villages warrant a roof control. |
+| gable | 115 | 40 | Start with the [street gable](../../../assets/buildings/gable-house/versions/2026/brief.md). The 48 clipped-gable views in 27 villages warrant a roof control. |
 | upper floor | 52 | 28 | Retain a storey count where the same shell continues. Check recessed galleries and corner balconies separately from a small rail. |
 | hip | 38 | 22 | Compare the existing garden hip with wider fronts, multi-window bays and partially exposed lower floors. |
 | eaves | 24 | 17 | Separate an eaves-facing home from the long side of an end-facing one. Verify party walls and the entrance before choosing a row. |

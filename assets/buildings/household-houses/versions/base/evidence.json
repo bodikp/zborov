@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {"id": "BG-01", "use": "support"},
+    {"id": "IN-13", "use": "support"},
+    {"id": "BK-006", "use": "support"},
+    {"id": "BK-013", "use": "support"},
+    {"id": "BK-016", "use": "support"},
+    {"id": "BK-020", "use": "support"},
+    {"id": "BK-022", "use": "support"},
+    {"id": "BK-026", "use": "support"},
+    {"id": "HH-01", "use": "support"},
+    {"id": "BG-04", "use": "support"},
+    {"id": "BK-052", "use": "support"},
+    {"id": "BK-061", "use": "support"},
+    {"id": "YR-08", "use": "support"},
+    {"id": "IN-01", "use": "support"},
+    {"id": "YR-10", "use": "support"},
+    {"id": "YR-07", "use": "support"},
+    {"id": "IN-07", "use": "support"},
+    {"id": "IN-08", "use": "support"},
+    {"id": "IN-09", "use": "support"},
+    {"id": "YR-16", "use": "support"}
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "regional",
+  "version": "1955",
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/house.js",
+    "export": "buildHouse"
+  },
+  "parameters": {
+    "template": {
+      "choices": [
+        "fricka",
+        "richvald",
+        "podhradie",
+        "dlha",
+        "mokroluh",
+        "stebnik",
+        "cart-barn",
+        "byre"
+      ]
+    },
+    "width": {
+      "unit": "m"
+    },
+    "depth": {
+      "unit": "m"
+    },
+    "resolve": "assets/architecture/resolve.js#resolveHouse with id, year and dated changes"
+  },
+  "dependencies": [
+    {
+      "id": "building-parts",
+      "version": "base"
+    },
+    {
+      "id": "architectural-finishes",
+      "version": "base"
+    }
+  ],
+  "variants": "assets/architecture/catalog.js#families filtered by year"
+}

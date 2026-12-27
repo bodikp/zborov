@@ -29,7 +29,7 @@ npm run prepare:world -- 4
 npm run render:world
 ```
 
-Choose 0 for the village, 1 for the square, 2 for Hlavná bridge, 3 for the castle today, 4 for the 1680 castle, or 5 for the 1955 village. The export replaces the intermediate mesh in `exports/world`. Each PNG is named by view. Set WIDTH and SAMPLES for larger renders. For object and room recipes see [household rendering](../../../../docs/household.md).
+Choose 0 for the village, 1 for the square, 2 for Hlavná bridge, 3 for the castle today, 4 for the 1680 castle, or 5 for the 1955 village. The export replaces the intermediate mesh in `exports/world`. Each PNG is named by view. Set WIDTH and SAMPLES for larger renders. For object and room recipes see [household rendering](../../../../assets/objects/household/evidence.md).
 
 ## What is shared
 

@@ -28,7 +28,7 @@ test('district development and transfer are disjoint by village, photo and model
   const reserved=new Set(transfer.reserved);
   assert.deepEqual(ids(testFrames),ids(validation));
   assert.deepEqual(ids(validation),ids(transfer.tests));
-  const review=readFileSync(new URL('../docs/templates/gable-house/review.md',import.meta.url),'utf8');
+  const review=readFileSync(new URL('../assets/buildings/gable-house/versions/2026/reviews/history.md',import.meta.url),'utf8');
   for(const {id} of validation)assert(review.includes(id),id+' missing from the review');
   const wave=new Set(transfer.followUp.ids);
   assert.deepEqual(new Set(districtPhotos().sets.find(s=>s.name==='Reserved villages · follow-up').ids),wave);
@@ -48,8 +48,8 @@ test('district development and transfer are disjoint by village, photo and model
     }
   }
   assert.equal(new Set(references).size,10);
-  for(const page of ['evidence.md','versions/2026.md']){
-    const source=readFileSync(new URL('../docs/templates/gable-house/'+page,import.meta.url),'utf8');
+  for(const page of ['evidence.md','versions/2026/brief.md']){
+    const source=readFileSync(new URL('../assets/buildings/gable-house/'+page,import.meta.url),'utf8');
     assert.deepEqual(new Set(source.match(/BJ-(?:WM|FM|PX)-[a-z0-9]+/g)),new Set(references));
   }
   for(const tag of ['gable','eaves','hip','cross wing','upper floor'])

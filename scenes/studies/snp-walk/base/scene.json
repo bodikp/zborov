@@ -1,0 +1,52 @@
+{
+  "id": "examples.snp-walk",
+  "place": "examples",
+  "version": "base",
+  "entry": "assets/scenes/threshold.js",
+  "frame": {
+    "units": "m",
+    "origin": "local origin of assets/scenes/threshold.js",
+    "axes": "X across, Y up, Z depth",
+    "datum": "local ground"
+  },
+  "extent": "20 fictional plots",
+  "instances": [
+    {
+      "id": "household-houses",
+      "asset": "household-houses",
+      "version": "base",
+      "transform": "assets/scenes/threshold.js"
+    },
+    {
+      "id": "household",
+      "asset": "household",
+      "version": "base",
+      "transform": "assets/scenes/threshold.js"
+    },
+    {
+      "id": "gate",
+      "asset": "gateway",
+      "version": "base",
+      "transform": "assets/scenes/threshold.js#threshold"
+    }
+  ],
+  "environment": {
+    "light": "Study defaults from the viewer",
+    "ground": "assets/scenes/threshold.js"
+  },
+  "views": [
+    {
+      "id": "study",
+      "definition": "street-atlas.html#walk/0 through walk/19"
+    }
+  ],
+  "lab": {
+    "title": {
+      "en": "SNP · Gate to kitchen",
+      "sk": "Od brány do kuchyne"
+    },
+    "detail": "20 fictional plots",
+    "href": "street-atlas.html#walk/0",
+    "order": 5
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "landscapes.orchard",
+  "place": "landscapes",
+  "version": "base",
+  "entry": "assets/scenes/landscapes.js#landscape",
+  "frame": {
+    "units": "m",
+    "origin": "local origin of assets/scenes/landscapes.js#landscape",
+    "axes": "X across, Y up, Z depth",
+    "datum": "local ground"
+  },
+  "extent": {
+    "width": 80,
+    "length": 80
+  },
+  "instances": [
+    {
+      "id": "trees",
+      "asset": "trees",
+      "version": "base",
+      "transform": "assets/scenes/landscapes.js#scenes.orchard"
+    },
+    {
+      "id": "ground-cover",
+      "asset": "ground-cover",
+      "version": "base",
+      "transform": "assets/scenes/landscapes.js#scenes.orchard"
+    }
+  ],
+  "environment": {
+    "ground": "meadow",
+    "light": "Lab daylight"
+  },
+  "views": [
+    {
+      "id": "start",
+      "eye": [
+        0.7,
+        4.5,
+        36
+      ],
+      "target": [
+        0,
+        2,
+        7
+      ]
+    },
+    {
+      "id": "overview",
+      "definition": "Lab landscape viewer overview"
+    }
+  ]
+}

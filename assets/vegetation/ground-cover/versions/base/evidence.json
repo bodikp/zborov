@@ -1,0 +1,9 @@
+{
+  "sources": [
+    {"id": "ML-GRASS", "use": "support"},
+    {"id": "ML-LAWN", "use": "support"},
+    {"id": "ML-BANK", "use": "support"},
+    {"id": "ML-CLOVER", "use": "support"},
+    {"id": "ML-HAY", "use": "support"}
+  ]
+}

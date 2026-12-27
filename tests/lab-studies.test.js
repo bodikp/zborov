@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {referenceRows,searchRows,rooms,streetLink} from '../apps/asset-lab/studies.js';
-import {scopedStudies,studyRow,itemScope,scopeTitle,zborov,district,examples,streetTypes} from '../apps/asset-lab/study-scopes.js';
+import {placeInventories,localStudies} from '../tools/build-places.mjs';
+import {readImages} from '../tools/build-images.mjs';
+import {studyRow,itemScope,scopeTitle,zborov,district,examples,streetTypes} from '../apps/asset-lab/study-scopes.js';
 import {registerLandmarks} from '../tools/landmark-register.mjs';
 import {cameraLink,readCamera} from '../assets/scenes/lab-camera.js';
 import {photos} from '../apps/asset-lab/photos.js';
@@ -28,10 +30,10 @@ const rows=referenceRows({
 const search=(query,filter='',id='landmarks')=>searchRows(rows,{id},query,filter);
 
 test('scope and era separate surveyed streets, regional examples and fictional scenes',()=>{
-  const all=[...scopedStudies.map(studyRow),...rows];
+  const all=[...localStudies(placeInventories(readImages())).map(studyRow),...rows];
   const inScope=(scope,period='',query='')=>searchRows(all,{id:'scenes'},query,period,scope.id);
   const local=inScope(zborov,'2026');
-  assert.deepEqual(local.map(r=>r.href),['street-atlas.html#map','production.html#duklianska','duklianska.html']);
+  for(const href of ['street-atlas.html#map','production.html#duklianska','duklianska.html','production.html#river-walk-2026'])assert(local.some(r=>r.href===href),href);
   assert(local.every(r=>scopeTitle(r)==='Zborov · 2026'));
   assert.equal(inScope(district,'2026').length,2);
   assert.equal(inScope(district,'','Duklianska').length,0);

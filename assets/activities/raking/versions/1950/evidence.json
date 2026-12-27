@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {
+      "id": "RB14",
+      "use": "support"
+    },
+    {
+      "id": "CMU80",
+      "use": "support"
+    }
+  ]
+}

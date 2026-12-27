@@ -1,6 +1,6 @@
 # Household assets and Cycles inputs
 
-The [domestic study](../../../../docs/household.md) records what was tested, the evidence and visual limits.
+The [domestic study](../../../../assets/objects/household/evidence.md) records what was tested, the evidence and visual limits.
 
 Use the [shared toolchain](../../assemble-world/references/integration.md) and Blender 4.3 with Cycles. Install dependencies with `npm ci`. Source geometry and receipts use Y up, metres. Render output stays under `exports/`.
 

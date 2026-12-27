@@ -1,0 +1,40 @@
+{
+  "id": "examples.cafe-terrace",
+  "place": "examples",
+  "version": "2026",
+  "entry": "assets/life/settings.js#setting",
+  "frame": {
+    "units": "m",
+    "origin": "local origin of assets/life/settings.js#setting",
+    "axes": "X across, Y up, Z depth",
+    "datum": "local ground"
+  },
+  "extent": "Table group and path",
+  "instances": [
+    {
+      "id": "conversation",
+      "asset": "conversation",
+      "version": "2026",
+      "transform": "assets/life/settings.js#setting"
+    }
+  ],
+  "environment": {
+    "light": "Study defaults from the viewer",
+    "ground": "assets/life/settings.js#setting"
+  },
+  "views": [
+    {
+      "id": "study",
+      "definition": "assets/life/studies.js#scenes.2026"
+    }
+  ],
+  "lab": {
+    "title": {
+      "en": "Café terrace",
+      "sk": "Terasa kaviarne"
+    },
+    "detail": "Conversation and walking",
+    "href": "life.html#2026",
+    "order": 7
+  }
+}

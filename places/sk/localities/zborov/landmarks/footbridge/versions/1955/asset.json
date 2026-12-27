@@ -16,7 +16,12 @@
       "default": "old-0"
     }
   },
-  "dependencies": [],
+  "dependencies": [
+    {
+      "id": "crossings",
+      "version": "base"
+    }
+  ],
   "frame": {
     "units": "m",
     "crs": "EPSG:8353",

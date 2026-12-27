@@ -1,0 +1,96 @@
+{
+  "id": "sk.bardejov-district.residential-plots",
+  "place": "bardejov",
+  "version": "2026",
+  "entry": "assets/scenes/property-studies.js#assemble",
+  "frame": {
+    "units": "m",
+    "origin": "local origin of assets/scenes/property-studies.js#assemble",
+    "axes": "X across, Y up, Z depth",
+    "datum": "local ground"
+  },
+  "extent": "Six unplaced plots",
+  "instances": [
+    {
+      "id": "residential",
+      "asset": "residential",
+      "version": "2026",
+      "transform": "assets/scenes/property-studies.js#assemble"
+    },
+    {
+      "id": "garden",
+      "asset": "garden",
+      "version": "base",
+      "transform": "assets/scenes/property-studies.js#assemble"
+    },
+    {
+      "id": "trees",
+      "asset": "trees",
+      "version": "base",
+      "transform": "assets/scenes/property-studies.js#assemble"
+    }
+  ],
+  "environment": {
+    "light": "Study defaults from the viewer",
+    "ground": "assets/scenes/property-studies.js#assemble"
+  },
+  "views": [
+    {
+      "id": "property",
+      "definition": "assets/scenes/property-studies.js#studies.property"
+    },
+    {
+      "id": "track",
+      "definition": "assets/scenes/property-studies.js#studies.track"
+    },
+    {
+      "id": "landing",
+      "definition": "assets/scenes/property-studies.js#studies.landing"
+    },
+    {
+      "id": "plot",
+      "definition": "assets/scenes/property-studies.js#studies.plot"
+    },
+    {
+      "id": "longHouse",
+      "definition": "assets/scenes/property-studies.js#studies.longHouse"
+    },
+    {
+      "id": "barn",
+      "definition": "assets/scenes/property-studies.js#studies.barn"
+    },
+    {
+      "id": "hipRoof",
+      "definition": "assets/scenes/property-studies.js#studies.hipRoof"
+    },
+    {
+      "id": "crossRoof",
+      "definition": "assets/scenes/property-studies.js#studies.crossRoof"
+    },
+    {
+      "id": "culvert",
+      "definition": "assets/scenes/property-studies.js#studies.culvert"
+    },
+    {
+      "id": "sideGarage",
+      "definition": "assets/scenes/property-studies.js#studies.sideGarage"
+    },
+    {
+      "id": "garagePair",
+      "definition": "assets/scenes/property-studies.js#studies.garagePair"
+    },
+    {
+      "id": "upperEnd",
+      "definition": "assets/scenes/property-studies.js#studies.upperEnd"
+    }
+  ],
+  "lab": {
+    "title": {
+      "en": "Residential plots",
+      "sk": "Obytné pozemky"
+    },
+    "detail": "Six example plots · No fixed address",
+    "href": "discovery.html#build/property",
+    "order": 4
+  }
+}

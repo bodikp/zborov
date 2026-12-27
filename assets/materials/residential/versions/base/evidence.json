@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {"id": "BJ-FM-200631", "use": "support"},
+    {"id": "BJ-FM-24085", "use": "support"},
+    {"id": "BJ-FM-523032", "use": "support"},
+    {"id": "BJ-FM-738364", "use": "support"},
+    {"id": "BJ-WM-16899638", "use": "support"},
+    {"id": "BJ-WM-170563189", "use": "support"},
+    {"id": "BJ-WM-173535271", "use": "support"},
+    {"id": "BJ-WM-41340955", "use": "support"}
+  ]
+}

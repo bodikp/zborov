@@ -1,0 +1,53 @@
+{
+  "id": "landscapes.river",
+  "place": "landscapes",
+  "version": "base",
+  "entry": "assets/scenes/landscapes.js#landscape",
+  "frame": {
+    "units": "m",
+    "origin": "local origin of assets/scenes/landscapes.js#landscape",
+    "axes": "X across, Y up, Z depth",
+    "datum": "local ground"
+  },
+  "extent": {
+    "width": 150,
+    "length": 400
+  },
+  "instances": [
+    {
+      "id": "trees",
+      "asset": "trees",
+      "version": "base",
+      "transform": "assets/scenes/landscapes.js#scenes.river"
+    },
+    {
+      "id": "ground-cover",
+      "asset": "ground-cover",
+      "version": "base",
+      "transform": "assets/scenes/landscapes.js#scenes.river"
+    }
+  ],
+  "environment": {
+    "ground": "bank",
+    "light": "Lab daylight"
+  },
+  "views": [
+    {
+      "id": "start",
+      "eye": [
+        13,
+        6,
+        25
+      ],
+      "target": [
+        0,
+        1.8,
+        -2
+      ]
+    },
+    {
+      "id": "overview",
+      "definition": "Lab landscape viewer overview"
+    }
+  ]
+}

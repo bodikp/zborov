@@ -1,0 +1,31 @@
+{
+  "id": "sk.zborov.belfry",
+  "place": "zborov",
+  "version": "2026",
+  "entry": "assets/scenes/heritage.js#buildStudy",
+  "frame": {
+    "units": "m",
+    "axes": "Y up",
+    "origin": "assets/scenes/heritage.js#studies.belfry",
+    "datum": "local study"
+  },
+  "extent": "Isolated belfry study",
+  "instances": [
+    {
+      "id": "belfry",
+      "asset": "sk.zborov.belfry",
+      "version": "2026",
+      "transform": "assets/scenes/heritage.js#studies.belfry"
+    }
+  ],
+  "environment": {
+    "light": "Study defaults from the viewer",
+    "ground": "assets/scenes/heritage.js#buildStudy"
+  },
+  "views": [
+    {
+      "id": "study",
+      "definition": "assets/scenes/heritage.js#studies.belfry.overview and views"
+    }
+  ]
+}

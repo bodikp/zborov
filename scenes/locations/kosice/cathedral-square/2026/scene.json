@@ -34,6 +34,12 @@
       "asset": "townhouse",
       "version": "base",
       "transform": "places/sk/localities/kosice/fronts.js#houses by id, line and overrides"
+    },
+    {
+      "id": "trees",
+      "asset": "trees",
+      "version": "base",
+      "transform": "places/sk/localities/kosice/plan.js#trees, crown proxies via assets/vegetation/study-tree.js#gardenTree"
     }
   ],
   "environment": {

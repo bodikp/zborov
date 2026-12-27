@@ -1,0 +1,55 @@
+{
+  "id": "sk.zborov.street-types.street-duklianska",
+  "place": "types",
+  "version": "base",
+  "entry": "assets/scenes/streets.js#streetLayout",
+  "frame": {
+    "units": "m",
+    "origin": "local origin of assets/scenes/streets.js#streetLayout",
+    "axes": "X across, Y up, Z depth",
+    "datum": "local ground"
+  },
+  "extent": "Representative street cross-section",
+  "instances": [
+    {
+      "id": "surface-tiles",
+      "asset": "surface-tiles",
+      "version": "base",
+      "transform": "assets/scenes/streets.js#streetStudies.duklianska"
+    },
+    {
+      "id": "ground-cover",
+      "asset": "ground-cover",
+      "version": "base",
+      "transform": "assets/scenes/streets.js#streetStudies.duklianska"
+    },
+    {
+      "id": "trees",
+      "asset": "trees",
+      "version": "base",
+      "transform": "assets/scenes/streets.js#streetStudies.duklianska"
+    }
+  ],
+  "environment": {
+    "seed": 790,
+    "light": "Lab daylight",
+    "ground": [
+      "shoulder",
+      "walk"
+    ]
+  },
+  "views": [
+    {
+      "id": "start",
+      "definition": "assets/scenes/streets.js#streetStudies.duklianska.start"
+    },
+    {
+      "id": "close",
+      "definition": "assets/scenes/streets.js#streetStudies.duklianska.close"
+    },
+    {
+      "id": "walk",
+      "definition": "assets/scenes/streets.js#streetStudies.duklianska.walk"
+    }
+  ]
+}

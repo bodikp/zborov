@@ -1,6 +1,6 @@
 // 2026 component finishes. Keep choices scoped to the part, pigment on the
 // vertices, and the metric material key shared across buildings. The regional
-// examples and limits of each interpretation are in docs/templates/finishes.md.
+// examples and limits of each interpretation are in assets/materials/residential/evidence.md.
 import {span} from './catalog.js';
 import {hash,mod,noise,step} from './fields.js';
 import {random} from '../ground/catalog.js';

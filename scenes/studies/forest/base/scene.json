@@ -1,0 +1,53 @@
+{
+  "id": "landscapes.forest",
+  "place": "landscapes",
+  "version": "base",
+  "entry": "assets/scenes/landscapes.js#landscape",
+  "frame": {
+    "units": "m",
+    "origin": "local origin of assets/scenes/landscapes.js#landscape",
+    "axes": "X across, Y up, Z depth",
+    "datum": "local ground"
+  },
+  "extent": {
+    "width": 500,
+    "length": 500
+  },
+  "instances": [
+    {
+      "id": "trees",
+      "asset": "trees",
+      "version": "base",
+      "transform": "assets/scenes/landscapes.js#scenes.forest"
+    },
+    {
+      "id": "ground-cover",
+      "asset": "ground-cover",
+      "version": "base",
+      "transform": "assets/scenes/landscapes.js#scenes.forest"
+    }
+  ],
+  "environment": {
+    "ground": "forest",
+    "light": "Lab daylight"
+  },
+  "views": [
+    {
+      "id": "start",
+      "eye": [
+        15,
+        19,
+        80
+      ],
+      "target": [
+        -8,
+        17,
+        -27
+      ]
+    },
+    {
+      "id": "overview",
+      "definition": "Lab landscape viewer overview"
+    }
+  ]
+}

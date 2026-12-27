@@ -189,10 +189,10 @@ function showStudy(id,photo){
           <a href="photos.html#${item.photo}">${item.photo} · photo record</a></div>`:
         `<p class="smallNote">${esc(item.inputs)}</p>
         ${property?`<div class="sourceLink"><a href="production.html?view=${key}#property">Adjust in village renderer</a>
-          <a href="https://github.com/bodikp/zborov/blob/main/docs/templates/residential/review.md">Review</a></div>`:''}
+          <a href="https://github.com/bodikp/zborov/blob/main/assets/buildings/residential/versions/2026/reviews/history.md">Review</a></div>`:''}
         ${item.kind==='House'?`<a class="action" href="houses.html#frontage-${district?'end':key}">Adjust this template →</a>`:''}
         ${district?`<div class="sourceLink"><a href="photos.html?town=bardejov&amp;set=Street+gable+%C2%B7+2026">Ten district references</a>
-          <a href="https://github.com/bodikp/zborov/blob/main/docs/templates/gable-house/review.md">Review and limits</a></div>`:''}
+          <a href="https://github.com/bodikp/zborov/blob/main/assets/buildings/gable-house/versions/2026/reviews/history.md">Review and limits</a></div>`:''}
         ${other?`<a class="action" href="#snp/${other}">See it at SNP →</a>`:''}`}
       <a class="back" href="#build">← All studies</a>
     </section></article>

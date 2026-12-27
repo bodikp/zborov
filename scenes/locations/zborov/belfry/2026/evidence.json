@@ -1,0 +1,9 @@
+{
+  "sources": [
+    {
+      "id": "BEL-01",
+      "use": "context",
+      "limits": "Subject arrangement only."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "sources": [
+    {
+      "id": "ZB-STREET-SURVEY",
+      "use": "support"
+    },
+    {
+      "id": "SV-023",
+      "use": "support",
+      "limits": "Camera anchors for nos. 26–30. Neighbouring buildings may be obscured."
+    },
+    {
+      "id": "SV-025",
+      "use": "support",
+      "limits": "Camera anchors for nos. 26–30. Neighbouring buildings may be obscured."
+    },
+    {
+      "id": "SV-026",
+      "use": "support",
+      "limits": "Camera anchors for nos. 26–30. Neighbouring buildings may be obscured."
+    },
+    {
+      "id": "SV-027",
+      "use": "support",
+      "limits": "Camera anchors for nos. 26–30. Neighbouring buildings may be obscured."
+    },
+    {
+      "id": "SV-028",
+      "use": "support",
+      "limits": "Camera anchors for nos. 26–30. Neighbouring buildings may be obscured."
+    },
+    {
+      "id": "SV-029",
+      "use": "support",
+      "limits": "Camera anchors for nos. 26–30. Neighbouring buildings may be obscured."
+    },
+    {
+      "id": "SV-030",
+      "use": "support",
+      "limits": "Camera anchors for nos. 26–30. Neighbouring buildings may be obscured."
+    }
+  ]
+}

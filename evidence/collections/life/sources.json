@@ -1,0 +1,108 @@
+{
+  "sources": [
+    {
+      "id": "RB14",
+      "type": "rig",
+      "source": "https://github.com/microsoft/Microsoft-Rocketbox",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "Male_Adult_14"
+      ],
+      "credit": "Microsoft Rocketbox",
+      "license": "MIT",
+      "locator": "0943055db6ec570bcef9f2c8b41c9e5467c808f9 · Male_Adult_14"
+    },
+    {
+      "id": "RB05",
+      "type": "rig",
+      "source": "https://github.com/microsoft/Microsoft-Rocketbox",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "Female_Adult_05"
+      ],
+      "credit": "Microsoft Rocketbox",
+      "license": "MIT",
+      "locator": "0943055db6ec570bcef9f2c8b41c9e5467c808f9 · Female_Adult_05"
+    },
+    {
+      "id": "RB-B",
+      "type": "rig",
+      "source": "https://github.com/microsoft/Microsoft-Rocketbox",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "Bird_Chicken_Brown_01"
+      ],
+      "credit": "Microsoft Rocketbox",
+      "license": "MIT",
+      "locator": "0943055db6ec570bcef9f2c8b41c9e5467c808f9 · Bird_Chicken_Brown_01"
+    },
+    {
+      "id": "RB-W",
+      "type": "rig",
+      "source": "https://github.com/microsoft/Microsoft-Rocketbox",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "Bird_Chicken_White_01"
+      ],
+      "credit": "Microsoft Rocketbox",
+      "license": "MIT",
+      "locator": "0943055db6ec570bcef9f2c8b41c9e5467c808f9 · Bird_Chicken_White_01"
+    },
+    {
+      "id": "RB08",
+      "type": "rig",
+      "source": "https://github.com/microsoft/Microsoft-Rocketbox",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "Male_Adult_08"
+      ],
+      "credit": "Microsoft Rocketbox",
+      "license": "MIT",
+      "locator": "0943055db6ec570bcef9f2c8b41c9e5467c808f9 · Male_Adult_08"
+    },
+    {
+      "id": "RB07",
+      "type": "rig",
+      "source": "https://github.com/microsoft/Microsoft-Rocketbox",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "Male_Adult_07"
+      ],
+      "credit": "Microsoft Rocketbox",
+      "license": "MIT",
+      "locator": "0943055db6ec570bcef9f2c8b41c9e5467c808f9 · Male_Adult_07"
+    },
+    {
+      "id": "RB15",
+      "type": "rig",
+      "source": "https://github.com/microsoft/Microsoft-Rocketbox",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "Female_Adult_15"
+      ],
+      "credit": "Microsoft Rocketbox",
+      "license": "MIT",
+      "locator": "0943055db6ec570bcef9f2c8b41c9e5467c808f9 · Female_Adult_15"
+    },
+    {
+      "id": "CMU80",
+      "type": "motion",
+      "source": "https://github.com/una-dinosauria/cmu-mocap",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "80_34 leaf raking"
+      ],
+      "credit": "CMU Motion Capture Database, Bruce Hahne conversion",
+      "license": "See original CMU terms and assets/life/credits.txt",
+      "locator": "80_34 leaf raking"
+    }
+  ]
+}

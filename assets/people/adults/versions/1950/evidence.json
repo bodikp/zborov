@@ -1,0 +1,14 @@
+{
+  "sources": [
+    {
+      "id": "RB14",
+      "use": "support",
+      "limits": "Transferred rig appearance only."
+    },
+    {
+      "id": "RB15",
+      "use": "support",
+      "limits": "Transferred rig appearance only."
+    }
+  ]
+}

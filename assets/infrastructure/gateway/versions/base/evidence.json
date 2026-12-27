@@ -1,0 +1,19 @@
+{
+  "sources": [
+    {
+      "id": "G7-01",
+      "use": "support",
+      "limits": "Local style analogues."
+    },
+    {
+      "id": "G7-02",
+      "use": "support",
+      "limits": "Local style analogues."
+    },
+    {
+      "id": "G7-03",
+      "use": "support",
+      "limits": "Local style analogues."
+    }
+  ]
+}

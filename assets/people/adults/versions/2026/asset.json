@@ -1,0 +1,14 @@
+{
+  "id": "adults",
+  "version": "2026",
+  "kind": "people",
+  "entry": {
+    "path": "../../../../life/people.js",
+    "export": "person"
+  },
+  "parameters": {
+    "rig": "assets/life/credits.txt and tools/check-life.mjs",
+    "phase": "controlled by the scene"
+  },
+  "dependencies": []
+}

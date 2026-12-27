@@ -1,0 +1,32 @@
+{
+  "id": "household-houses",
+  "version": "base",
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../household/catalog.js",
+    "export": "createAsset"
+  },
+  "parameters": {
+    "id": {
+      "choices": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5",
+        "H6"
+      ]
+    },
+    "parameters": "study(id).params and defaults(id, variant, seed)",
+    "seed": {
+      "default": 107
+    }
+  },
+  "dependencies": [
+    {
+      "id": "household",
+      "version": "base"
+    }
+  ],
+  "variants": "assets/household/evidence.js#evidence keyed by id, sources resolve through the sources export"
+}

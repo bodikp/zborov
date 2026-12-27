@@ -1,0 +1,47 @@
+{
+  "id": "sk.zborov.street-atlas",
+  "place": "zborov",
+  "version": "2026",
+  "entry": "tools/g7-register.mjs#register",
+  "frame": {
+    "units": "m",
+    "crs": "EPSG:8353",
+    "axes": "u = E + 255840, v = −1167770 − N",
+    "datum": "packages/world/SOURCES.md",
+    "transform": "packages/world/atlas.js#at"
+  },
+  "extent": "60 selected buildings, including a contiguous block",
+  "instances": [
+    {
+      "id": "regional",
+      "asset": "regional",
+      "version": "2026",
+      "transform": "tools/g7-register.mjs#register"
+    },
+    {
+      "id": "residential",
+      "asset": "residential",
+      "version": "2026",
+      "transform": "tools/g7-register.mjs#register"
+    }
+  ],
+  "environment": {
+    "light": "Study defaults from the viewer",
+    "ground": "tools/g7-register.mjs#register"
+  },
+  "views": [
+    {
+      "id": "study",
+      "definition": "tools/render-g7.mjs#pairs and street-atlas.html#map"
+    }
+  ],
+  "lab": {
+    "title": {
+      "en": "Street atlas",
+      "sk": "Atlas ulíc"
+    },
+    "detail": "60 surveyed buildings",
+    "href": "street-atlas.html#map",
+    "order": 0
+  }
+}

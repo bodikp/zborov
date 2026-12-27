@@ -3,7 +3,7 @@
 import {existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {scopedStudies, zborov, district, examples, kosice} from '../apps/asset-lab/study-scopes.js';
+import {placeScopes, zborov, district, examples} from '../apps/asset-lab/study-scopes.js';
 import {listedScenes} from './reconstruction.mjs';
 import {districtPhotos} from '../places/sk/districts/bardejov/inventory.mjs';
 import {kosicePhotos} from '../places/sk/localities/kosice/inventory.mjs';
@@ -73,7 +73,10 @@ export function placeInventories(zborov, base = root) {
     places.push({key, name:name.en === name.sk ? name.en : name.en + ' / ' + name.sk,
       kind:'local', links, era, studies:scenes, file:rows.length ? 'places/' + key + '.json' : null, data:{rows}});
   }
-  for(const {key,...study} of listedScenes(base)){
+  const listings = listedScenes(base);
+  if (listings.some(s=>s.key==='examples'))
+    places.push({key:'examples',kind:'studies',name:examples.name});
+  for(const {key,order,...study} of listings){
     const owner=places.find(p=>p.key===key);
     if(!owner)throw Error('No Lab scope for '+key);
     (owner.studies??=[]).push(study);
@@ -83,9 +86,9 @@ export function placeInventories(zborov, base = root) {
 
 export function localStudies(places) {
   return places.filter(p => p.studies?.length || p.links?.scene).flatMap(p => {
-    const scope = p.key==='kosice' ? kosice : {id:'sk.' + p.key, name:p.name};
+    const scope = placeScopes.get(p.key) ?? {id:'sk.' + p.key, name:p.name};
     const scenes = p.links?.scene ? [{title:'Local study', sk:'Miestna štúdia', year:p.era, href:p.links.scene}] : p.studies;
-    return scenes.map(s => ({...s, scope, group:p.key==='kosice'?'Streets':'Local studies', detail:s.sk}));
+    return scenes.map(s => ({...s, scope, group:p.kind==='local'?'Local studies':undefined, detail:s.detail??s.sk}));
   });
 }
 
@@ -113,8 +116,7 @@ export function placePages(places, source = join(root, 'apps/asset-lab')) {
     if (!template.includes(marker)) throw Error('Missing place list in ' + name);
     return template.replace(marker, () => content);
   };
-  const builtIn = scope => studyLinks([...scopedStudies.filter(s=>s.scope===scope),
-    ...(places.find(p=>'sk.'+p.key===scope.id)?.studies??[])]);
+  const builtIn = scope => studyLinks(places.find(p=>placeScopes.get(p.key)===scope)?.studies??[]);
   return {
     'photos.html': page('photos.html', '<!-- photo inventories -->', selector),
     'places.html': page('places.html', '<!-- local studies -->', cards)

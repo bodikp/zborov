@@ -16,7 +16,12 @@
       "default": "277881848"
     }
   },
-  "dependencies": [],
+  "dependencies": [
+    {
+      "id": "crossings",
+      "version": "base"
+    }
+  ],
   "frame": {
     "units": "m",
     "crs": "EPSG:8353",

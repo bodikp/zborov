@@ -6,10 +6,10 @@
 | --- | --- | --- |
 | Tile structure or physical relief | [Catalogue](../../../../assets/materials/catalog.js), [generator](../../../../assets/materials/tile.js) and [map adapter](../../../../assets/materials/mesh.js) | Same tile on two shapes, including a joint or corner |
 | Finish response on architecture | [Profiles and bindings](../../../../assets/materials/architecture.js), [mineral coats](../../../../assets/materials/mineral.js) | An inherited finish and an explicit override, exposed and sheltered |
-| A residential component choice | [Finish options](../../../../assets/materials/residential.js) and [evidence](../../../../docs/templates/finishes.md) | A plot and a [fitted façade](../../../../scenes/locations/zborov/duklianska/2026/README.md#residential-details-on-the-whole-street) |
+| A residential component choice | [Finish options](../../../../assets/materials/residential.js) and [evidence](../../../../assets/materials/residential/evidence.md) | A plot and a [fitted façade](../../../../scenes/locations/zborov/duklianska/2026/README.md#residential-details-on-the-whole-street) |
 | Stone, leaded light or patina in Košice | [Civic library](../../../../assets/materials/civic.js) | Check the recipe’s own repeat and the binding on the cathedral or frontage |
 | Paint, splash, contact or repair at a named site | Dated placement, part or [landmark](../../reconstruct-landmark/SKILL.md#model-and-materials) | Adjacent face and another period without the mark |
-| Cloth, furniture, vegetation or a moving surface | [Household surfaces](../../../../assets/household/surfaces.js), [Life](../../../../docs/life-pilots.md), [vegetation](../../create-vegetation/references/vegetation-lod.md) | Inspect the native shader at a second pose or distance. Preserve deformation and cutouts. |
+| Cloth, furniture, vegetation or a moving surface | [Household surfaces](../../../../assets/household/surfaces.js), [Life](../../../../assets/activities/reviews/pilots.md), [vegetation](../../create-vegetation/references/vegetation-lod.md) | Inspect the native shader at a second pose or distance. Preserve deformation and cutouts. |
 
 For an **overview**, choose a supported existing finish. Check colour grouping and roof direction at the intended distance. For **street** viewing, add base contact, approaches, transitions and repetition in motion. For a **close study**, resolve the physical detail and compare against the selected sources in each applicable output. Only the feature under review needs this closer treatment.
 

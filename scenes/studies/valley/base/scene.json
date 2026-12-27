@@ -1,0 +1,53 @@
+{
+  "id": "landscapes.valley",
+  "place": "landscapes",
+  "version": "base",
+  "entry": "assets/scenes/landscapes.js#landscape",
+  "frame": {
+    "units": "m",
+    "origin": "local origin of assets/scenes/landscapes.js#landscape",
+    "axes": "X across, Y up, Z depth",
+    "datum": "local ground"
+  },
+  "extent": {
+    "width": 2000,
+    "length": 2000
+  },
+  "instances": [
+    {
+      "id": "trees",
+      "asset": "trees",
+      "version": "base",
+      "transform": "assets/scenes/landscapes.js#scenes.valley"
+    },
+    {
+      "id": "ground-cover",
+      "asset": "ground-cover",
+      "version": "base",
+      "transform": "assets/scenes/landscapes.js#scenes.valley"
+    }
+  ],
+  "environment": {
+    "ground": "meadow",
+    "light": "Lab daylight"
+  },
+  "views": [
+    {
+      "id": "start",
+      "eye": [
+        90,
+        180,
+        465
+      ],
+      "target": [
+        0,
+        30,
+        -60
+      ]
+    },
+    {
+      "id": "overview",
+      "definition": "Lab landscape viewer overview"
+    }
+  ]
+}

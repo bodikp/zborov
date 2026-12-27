@@ -1,0 +1,9 @@
+{
+  "sources": [
+    {
+      "id": "G7-01",
+      "use": "context",
+      "limits": "Frontage precedent only."
+    }
+  ]
+}

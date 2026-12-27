@@ -1,0 +1,55 @@
+{
+  "id": "sk.zborov.street-types.street-snp",
+  "place": "types",
+  "version": "base",
+  "entry": "assets/scenes/streets.js#streetLayout",
+  "frame": {
+    "units": "m",
+    "origin": "local origin of assets/scenes/streets.js#streetLayout",
+    "axes": "X across, Y up, Z depth",
+    "datum": "local ground"
+  },
+  "extent": "Representative street cross-section",
+  "instances": [
+    {
+      "id": "surface-tiles",
+      "asset": "surface-tiles",
+      "version": "base",
+      "transform": "assets/scenes/streets.js#streetStudies.snp"
+    },
+    {
+      "id": "ground-cover",
+      "asset": "ground-cover",
+      "version": "base",
+      "transform": "assets/scenes/streets.js#streetStudies.snp"
+    },
+    {
+      "id": "trees",
+      "asset": "trees",
+      "version": "base",
+      "transform": "assets/scenes/streets.js#streetStudies.snp"
+    }
+  ],
+  "environment": {
+    "seed": 231,
+    "light": "Lab daylight",
+    "ground": [
+      "verge",
+      "track"
+    ]
+  },
+  "views": [
+    {
+      "id": "start",
+      "definition": "assets/scenes/streets.js#streetStudies.snp.start"
+    },
+    {
+      "id": "close",
+      "definition": "assets/scenes/streets.js#streetStudies.snp.close"
+    },
+    {
+      "id": "walk",
+      "definition": "assets/scenes/streets.js#streetStudies.snp.walk"
+    }
+  ]
+}

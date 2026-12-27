@@ -52,3 +52,6 @@ For several subjects or periods use `studies` in the same listing. Give each ent
 The [builder](../../../../tools/build-places.mjs) shares one list across Scenes, [Places](../../../../apps/asset-lab/places.html), the [Photos selector](../../../../apps/asset-lab/photos.html) and the individual inventories. Zborov, Bardejov district and Košice retain their specialist adapters and existing URLs. New places use `places.html#<key>` and, with photos, `photos.html?town=<key>#<id>`. A full Lab build publishes only the selection. No editing a town list in the viewer or tests is necessary.
 
 Inspect the built listing and an individual record, return to the study and retry an old deep link. Check the [site layout](../../world-building/references/site-layout.md), `node research/find.mjs --check`, `node --test tests/places.test.js` and [applicable release checks](../../publish-world/references/checks.md#technical-checks).
+
+
+For an authored scene, set `place` to its listing key and supply `lab.title.en`, `lab.title.sk` and `lab.href` in [scene.json](../../../../scenes/locations/zborov/river-walk/2026/scene.json). An optional detail and order describe the public card. Its year follows the version. The same listing appears in Places and Scenes. Keep this URL in one record. Lab examples use the examples scope, and Bardejov regional studies use the bardejov district key.

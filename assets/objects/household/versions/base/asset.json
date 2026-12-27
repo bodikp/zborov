@@ -1,0 +1,46 @@
+{
+  "id": "household",
+  "version": "base",
+  "kind": "objects",
+  "entry": {
+    "path": "../../../../household/catalog.js",
+    "export": "createAsset"
+  },
+  "parameters": {
+    "id": {
+      "choices": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20"
+      ]
+    },
+    "parameters": "study(id).params and defaults(id, variant, seed)",
+    "seed": {
+      "default": 107
+    }
+  },
+  "dependencies": [
+    {
+      "id": "household-surfaces",
+      "version": "base"
+    }
+  ],
+  "variants": "assets/household/evidence.js#evidence keyed by id, sources resolve through the sources export"
+}

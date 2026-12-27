@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "id": "RB14",
+      "use": "context",
+      "limits": "Pose and scale only."
+    },
+    {
+      "id": "RB15",
+      "use": "context",
+      "limits": "Pose and scale only."
+    },
+    {
+      "id": "RB-B",
+      "use": "context",
+      "limits": "Pose and scale only."
+    },
+    {
+      "id": "RB-W",
+      "use": "context",
+      "limits": "Pose and scale only."
+    },
+    {
+      "id": "CMU80",
+      "use": "context",
+      "limits": "Pose and scale only."
+    }
+  ]
+}

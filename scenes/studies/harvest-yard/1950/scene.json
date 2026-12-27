@@ -1,0 +1,46 @@
+{
+  "id": "examples.harvest-yard",
+  "place": "examples",
+  "version": "1950",
+  "entry": "assets/life/settings.js#setting",
+  "frame": {
+    "units": "m",
+    "origin": "local origin of assets/life/settings.js#setting",
+    "axes": "X across, Y up, Z depth",
+    "datum": "local ground"
+  },
+  "extent": "Yard work area",
+  "instances": [
+    {
+      "id": "raking",
+      "asset": "raking",
+      "version": "1950",
+      "transform": "assets/life/settings.js#setting"
+    },
+    {
+      "id": "pecking",
+      "asset": "pecking",
+      "version": "1950",
+      "transform": "assets/life/settings.js#setting"
+    }
+  ],
+  "environment": {
+    "light": "Study defaults from the viewer",
+    "ground": "assets/life/settings.js#setting"
+  },
+  "views": [
+    {
+      "id": "study",
+      "definition": "assets/life/studies.js#scenes.1950"
+    }
+  ],
+  "lab": {
+    "title": {
+      "en": "Harvest yard",
+      "sk": "Dvor počas žatvy"
+    },
+    "detail": "Raking hay and feeding hens",
+    "href": "life.html#1950",
+    "order": 6
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "building-parts",
+  "version": "base",
+  "kind": "components",
+  "entry": {
+    "path": "../../../../architecture/components.js",
+    "export": "frame"
+  },
+  "parameters": {
+    "point": "local to scene transformation in metres",
+    "helpers": "facade, roof, dormer, downpipe, balustrade in entry module"
+  },
+  "dependencies": [
+    {
+      "id": "architectural-finishes",
+      "version": "base"
+    }
+  ]
+}

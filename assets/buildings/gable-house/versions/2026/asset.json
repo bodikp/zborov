@@ -1,0 +1,29 @@
+{
+  "id": "gable-house",
+  "version": "2026",
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/house.js",
+    "export": "buildHouse"
+  },
+  "parameters": {
+    "template": {
+      "default": "g24-end"
+    },
+    "dimensions": "resolveHouse, width and depth in metres"
+  },
+  "dependencies": [
+    {
+      "id": "regional",
+      "version": "2026"
+    },
+    {
+      "id": "residential",
+      "version": "base"
+    },
+    {
+      "id": "garden",
+      "version": "base"
+    }
+  ]
+}

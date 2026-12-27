@@ -87,12 +87,12 @@ function publishedStudies(add,lots,sv){
     add(id,'Listing study',label,listings[i],text[i].slice(3).replaceAll('**',''),{
       links:links(sources),lot,date:'Capture unknown',credit:'Zborov listing notes · publisher links may expire'});
   });
-  const refs=links(read('docs/street-materials.md')).filter(v=>v.url.startsWith('https://www.google.com/maps/'));
+  const refs=links(read('assets/materials/surface-tiles/evidence.md')).filter(v=>v.url.startsWith('https://www.google.com/maps/'));
   check(refs.length===roads.length,'Street material sources changed');
   refs.forEach(({label,url},i)=>{
     const query=new URL(url).searchParams;
     const v=check(sv.find(t=>t.pano===query.get('pano')),'Missing road panorama '+label);
-    const raw=read('docs/street-materials.md').split(']('+url+')')[1].split('.')[0];
+    const raw=read('assets/materials/surface-tiles/evidence.md').split(']('+url+')')[1].split('.')[0];
     add('EDGE-'+two(i),'Street note',label,roads[i],label+raw+'.',{
       street:v.street,date:v.date,links:[{label:'Street View · '+query.get('heading')+'°',url}],
       credit:'Earlier street study · camera shared with '+v.id+' · different heading'});

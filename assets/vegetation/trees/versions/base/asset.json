@@ -1,0 +1,44 @@
+{
+  "id": "trees",
+  "version": "base",
+  "kind": "vegetation",
+  "entry": {
+    "path": "../../../growth.js",
+    "export": "buildTree"
+  },
+  "parameters": {
+    "kind": {
+      "choices": [
+        "oak",
+        "birch",
+        "spruce",
+        "beech",
+        "fir",
+        "lime",
+        "hornbeam",
+        "alder",
+        "willow",
+        "apple",
+        "cherry",
+        "pear"
+      ]
+    },
+    "size": {
+      "choices": [
+        "small",
+        "medium",
+        "large"
+      ]
+    },
+    "variant": {
+      "default": 0,
+      "choices": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "dependencies": [],
+  "variants": "assets/vegetation/catalog.js#trees"
+}

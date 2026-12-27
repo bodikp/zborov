@@ -1,0 +1,45 @@
+{
+  "sources": [
+    {
+      "id": "ZB-STREET-SURVEY",
+      "use": "support"
+    },
+    {
+      "id": "SV-025",
+      "use": "support"
+    },
+    {
+      "id": "SV-026",
+      "use": "support"
+    },
+    {
+      "id": "SV-027",
+      "use": "support"
+    },
+    {
+      "id": "G7-01",
+      "use": "context",
+      "limits": "See sources.md for address confidence."
+    },
+    {
+      "id": "G7-02",
+      "use": "context",
+      "limits": "See sources.md for address confidence."
+    },
+    {
+      "id": "G7-03",
+      "use": "context",
+      "limits": "See sources.md for address confidence."
+    },
+    {
+      "id": "G7-04",
+      "use": "context",
+      "limits": "See sources.md for address confidence."
+    },
+    {
+      "id": "G7-05",
+      "use": "context",
+      "limits": "See sources.md for address confidence."
+    }
+  ]
+}

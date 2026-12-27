@@ -1,0 +1,37 @@
+{
+  "id": "examples.furnished-rooms",
+  "place": "examples",
+  "version": "base",
+  "entry": "assets/household/households.js#roomStudy",
+  "frame": {
+    "units": "m",
+    "origin": "local origin of assets/household/households.js#roomStudy",
+    "axes": "X across, Y up, Z depth",
+    "datum": "local ground"
+  },
+  "extent": "Two room arrangements for each of six house studies",
+  "instances": [
+    {
+      "id": "household-houses",
+      "asset": "household-houses",
+      "version": "base",
+      "transform": "assets/household/households.js#roomStudy"
+    },
+    {
+      "id": "household",
+      "asset": "household",
+      "version": "base",
+      "transform": "assets/household/households.js#roomStudy"
+    }
+  ],
+  "environment": {
+    "light": "Study defaults from the viewer",
+    "ground": "assets/household/households.js#roomStudy"
+  },
+  "views": [
+    {
+      "id": "study",
+      "definition": "assets/household/households.js#roomName"
+    }
+  ]
+}

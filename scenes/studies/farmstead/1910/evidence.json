@@ -1,0 +1,39 @@
+{
+  "sources": [
+    {
+      "id": "MF-GRANARY",
+      "use": "context",
+      "limits": "Farm construction and equipment analogues."
+    },
+    {
+      "id": "MF-BARN",
+      "use": "context",
+      "limits": "Farm construction and equipment analogues."
+    },
+    {
+      "id": "MF-GATEWAY",
+      "use": "context",
+      "limits": "Farm construction and equipment analogues."
+    },
+    {
+      "id": "MF-HAYSTACK",
+      "use": "context",
+      "limits": "Farm construction and equipment analogues."
+    },
+    {
+      "id": "MF-WELL",
+      "use": "context",
+      "limits": "Farm construction and equipment analogues."
+    },
+    {
+      "id": "MF-CART",
+      "use": "context",
+      "limits": "Farm construction and equipment analogues."
+    },
+    {
+      "id": "MF-WOODPILE",
+      "use": "context",
+      "limits": "Farm construction and equipment analogues."
+    }
+  ]
+}

@@ -15,7 +15,7 @@ Inspect the [Materials Lab](https://zborov-lab.bodikp.chatgpt.site/materials.htm
 
 Keep the construction scale, pigment, relief, roughness, wetness, wear and seed independently controllable when meaningful. Separate sRGB colour from linear data and baked illumination. Preserve directional grain, roofing seams and real joint widths. Reuse maps and dispose resources with their scene. Rebuild affected light maps and offline views.
 
-For mineral surfaces, maintain a continuous coat origin across subdivisions and reveals. Anchor splash to the ground and runoff to actual sills. Use exposure and shelter. Record position, extent, era and confidence for a persistent mark. Keep camera effects, shadows and site damage out of shared tiles. See [the four-building trial](../../../assets/materials/architectural-finishes/versions/base/surface-review.md) and [residential evidence](../../../docs/templates/finishes.md).
+For mineral surfaces, maintain a continuous coat origin across subdivisions and reveals. Anchor splash to the ground and runoff to actual sills. Use exposure and shelter. Record position, extent, era and confidence for a persistent mark. Keep camera effects, shadows and site damage out of shared tiles. See [the four-building trial](../../../assets/materials/architectural-finishes/versions/base/surface-review.md) and [residential evidence](../../../assets/materials/residential/evidence.md).
 
 ## What earns the rating
 

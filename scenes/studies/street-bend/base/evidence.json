@@ -1,0 +1,9 @@
+{
+  "sources": [
+    {
+      "id": "ZB-STREET-SURVEY",
+      "use": "context",
+      "limits": "Reference panorama in streetStudies."
+    }
+  ]
+}

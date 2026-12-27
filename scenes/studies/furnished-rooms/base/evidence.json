@@ -1,0 +1,19 @@
+{
+  "sources": [
+    {
+      "id": "HH-01",
+      "use": "context",
+      "limits": "Room scale and use."
+    },
+    {
+      "id": "IN-13",
+      "use": "context",
+      "limits": "Room scale and use."
+    },
+    {
+      "id": "BK-006",
+      "use": "context",
+      "limits": "Room scale and use."
+    }
+  ]
+}

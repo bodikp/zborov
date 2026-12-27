@@ -1,0 +1,19 @@
+{
+  "sources": [
+    {
+      "id": "HH-01",
+      "use": "support",
+      "limits": "Appearance of equipment and rooms only."
+    },
+    {
+      "id": "HH-02",
+      "use": "support",
+      "limits": "Appearance of equipment and rooms only."
+    },
+    {
+      "id": "BG-01",
+      "use": "support",
+      "limits": "Appearance of equipment and rooms only."
+    }
+  ]
+}

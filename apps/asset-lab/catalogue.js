@@ -1,4 +1,4 @@
-import {zborov, kosice, examples, itemScope, scopedStudies, studyRow, scopeTitle} from './study-scopes.js';
+import {zborov, kosice, examples, itemScope, studyRow, scopeTitle} from './study-scopes.js';
 import {studies as life} from './assets/life/studies.js';
 import {referenceRows,searchRows,studyIndex,tests} from './studies.js';
 import {landmarks} from './assets/scenes/landmarks.js';
@@ -52,7 +52,7 @@ function heading(parent, text) {
   parent.append(h);
 }
 export function library(registry, choose, openTest) {
-  const rows = [...scopedStudies.map(studyRow), ...registry.flatMap(cat => cat.entries.map(item => ({
+  const rows = [...registry.flatMap(cat => cat.entries.map(item => ({
     category:cat.id, item, key:item.id,
     scope:itemScope(cat.id,item),
     title:({duklianska:'Duklianska · Sidewalk',snp:'SNP · Grass verges'}[item.id]||item.sk),

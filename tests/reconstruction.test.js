@@ -31,10 +31,13 @@ test('each visit resolves the correct assets, stops and Lab view for the Kamenec
 
 test('version records lead to the implementation and its own selection and judgment',()=>{
   const assets=records('asset');
+  const sources=new Set(readSources().map(({en})=>en.id));
   for(const type of ['asset','scene','world'])for(const state of records(type).values()){
     for(const file of ['brief.md','review.md','evidence.json'])assert(existsSync(join(state.folder,file)),join(state.folder,file));
     const evidence=JSON.parse(readFileSync(join(state.folder,'evidence.json')));
     assert(evidence.sources.length||evidence.gap,state.record.id);
+    for(const source of evidence.sources)assert(sources.has(source.id),state.record.id+' '+source.id);
+    if(type==='scene'&&state.record.entry)assert(existsSync(new URL('../'+state.record.entry.split('#')[0],import.meta.url)),state.record.id);
     if(type==='asset')entryFile(state);
     for(const {id,version} of state.record.dependencies??[])assert(assets.has(id+'@'+version),id);
     for(const {asset,version} of state.record.instances??[])assert(assets.has(asset+'@'+version),asset);
