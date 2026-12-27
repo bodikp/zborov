@@ -26,7 +26,7 @@ The [original review](https://github.com/bodikp/zborov/blob/7557d76/docs/landmar
 
 ## Points reserved from the fit
 
-The units below follow the [camera register](../../../../../../../../.agents/skills/calibrate-camera/references/photo-lab.md#maintain-the-register). Each tuple gives model coordinates followed by reference pixels at 960 pixels wide. These checks use the same capture as the controls. They test projection within a photograph and cannot confirm a different visit.
+The units below follow the [camera register](../../../../../../../../.agents/skills/research-evidence/references/photo-lab.md#maintain-the-register). Each tuple gives model coordinates followed by reference pixels at 960 pixels wide. These checks use the same capture as the controls. They test projection within a photograph and cannot confirm a different visit.
 
 | View | Fitted points | Reserved points | Observation |
 | --- | --- | --- | --- |

@@ -50,7 +50,7 @@ for (const m of Object.values(materials)) {
 }
 ```
 
-Coordinates are Y-up in metres. Roots start at the origin. Tree generators, ground recipes and seeded placements live in separate modules under [assets](../../../../assets). The lab owns rendering, input, comparison, telemetry and export. Add discoverable entries in the [Lab catalogue](../../../../apps/asset-lab/catalogue.js). Keep reusable construction in the [owning family](../../world-building/SKILL.md#where-a-change-belongs) and handle viewing and cleanup in the relevant viewer. [Landscapes](../../../../assets/scenes/landscapes.js) is one example of a scene recipe.
+Coordinates are Y-up in metres. Roots start at the origin. Tree generators, ground recipes and seeded placements live in separate modules under [assets](../../../../assets). The lab owns rendering, input, comparison, telemetry and export. Add discoverable entries in the [Lab catalogue](../../../../apps/asset-lab/catalogue.js). Keep reusable construction in the [owning family](../SKILL.md#optional-techniques) and handle viewing and cleanup in the relevant viewer. [Landscapes](../../../../assets/scenes/landscapes.js) is one example of a scene recipe.
 
 ```sh
 npm test

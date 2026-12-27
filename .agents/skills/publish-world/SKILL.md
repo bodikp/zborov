@@ -1,25 +1,16 @@
 ---
 name: publish-world
-description: Use for every Zborov repository change on shared main, including documentation or skill updates, Git integration, release verification and Lab redeployment. Also use for an explicitly requested visitor-site release.
+description: Integrate repository changes on shared main and verify and redeploy the existing Asset Lab. Publish the separate visitor site only on request.
 ---
 
-# Integrate and publish Zborov
-
-[World building](../world-building/SKILL.md) · [Shared work and releases](../world-building/SKILL.md#resume-or-share-work) · [Site layout](../world-building/references/site-layout.md#adding-content-and-reviewing-it)
-
-Unless the user requests a different workflow, finish repository changes on shared `main` and redeploy the existing [public Asset Lab](https://zborov-lab.bodikp.chatgpt.site/). A discussion, read-only review or proposal alone needs no commit. The [visitor site](https://zborov.bodikp.chatgpt.site/) is a separate restricted deployment.
-
-Publish at the task handoff. Keep working samples, focused review rounds and diagnostic renders local during development. Preserve the complete verified galleries at release.
+# Integrate and publish
 
 ## Shared releases
 
-- Fetch `origin/main` and merge it into `main`. Preserve other contributors’ work. Check changes since the reviewed baseline. Run [applicable checks](references/checks.md), review the staged diff, commit only this task and push to `origin/main`. If main advances, merge, recheck affected work and retry. Never force-push.
-- Prepare matching [full media inputs](references/checks.md#full-lab-media). From the pushed checkout run `npm run build -- "$(git rev-parse HEAD)"` then `npm run check:lab`. Verify `dist/revision.json`, gallery completeness, deep links and changed study actions. A quick local build can omit media. Restore the complete sets before publishing.
-- Compare GitHub main, the latest existing Site version and [live revision](https://zborov-lab.bodikp.chatgpt.site/revision.json) immediately before publishing. A newer deployment containing the change should stand. Integrate and rebuild if the source has advanced. Update only the verified `dist/` in the existing Lab checkout. Preserve its identity, hosting configuration and audience. Keep credentials, Site metadata, private sources and archives outside the repository.
-- Verify the live revision after publication. Report the Git commit, actual published URL, verification, scope and remaining uncertainty. Distinguish a saved version from a live deployment. For a requested rollback rebuild the selected revision with its matching media.
+For repository changes, including skills and documentation, fetch and integrate shared main before editing. Preserve other contributors’ work. Keep experiments local. At handoff run the [applicable checks](references/checks.md), review the diff, commit only this task and push to main. Merge and recheck if main advances. Never force-push. Discussion alone needs no release.
+
+Follow the [release procedure](references/release.md) to build and redeploy the existing [Asset Lab](https://zborov-lab.bodikp.chatgpt.site/) once per delivery. Keep complete approved media, identity and audience. Compare GitHub, Site and live revisions before publishing. Verify the deployed revision afterwards. Report the commit, live URL, checks and any gaps.
 
 ## Separate visitor release
 
-Only on request, use the existing restricted Site in a separate checkout. Read [archive boundaries and regression checks](../assemble-world/references/integration.md#full-release-inputs). Point `ZBOROV_ARCHIVE` at its authorized source and `REVISION` at the shared GitHub commit. Run `npm run build:zborov` and `node tools/check-immersive.mjs`. Keep `sync:world` out of deployment.
-
-Verify revision and `archive: true` in `exports/site-zborov/revision.json`. Compare the media with the previous visitor release. Preserve the rest of the Site checkout, authorized inputs and restricted audience. Recheck the remote source and current Site version, publish the visitor output to that Site’s `dist/` and confirm the live revision. Never copy visitor archive inputs into the Lab.
+Publish the restricted [visitor site](https://zborov.bodikp.chatgpt.site/) only on explicit request. Follow [visitor release checks](references/release.md#separate-visitor-release) in its own checkout. Keep credentials, private material and archives out of Git and the Lab.

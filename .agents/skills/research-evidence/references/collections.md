@@ -1,6 +1,6 @@
 # Existing source collections
 
-Use [the new collection format](../SKILL.md#source-collection) for new research. Existing catalogues keep their own IDs, links and consumers. Search them before assigning IDs, including dates and alternate languages. `node research/find.mjs` searches the paired tables and new `sources.json` records by ID, collection key (`--theme`), type or words. English-only entries remain English when searching in Slovak. Search legacy image inventories separately. The Lab uses an [explicit public selection](../../compose-scene/references/towns.md#adding-a-town-to-the-lab).
+Use [the new collection format](records.md#source-collection) for new research. Existing catalogues keep their own IDs, links and consumers. Search them before assigning IDs, including dates and alternate languages. `node research/find.mjs` searches the paired tables and new `sources.json` records by ID, collection key (`--theme`), type or words. English-only entries remain English when searching in Slovak. Search legacy image inventories separately. The Lab uses an [explicit public selection](../../world-building/references/towns.md#adding-a-town-to-the-lab).
 
 ## Existing research index
 
@@ -33,7 +33,7 @@ The table shape for existing data is illustrated below.
 
 The [district inventory](../../../../evidence/collections/bardejov-district/README.md) keeps a sample separate from Zborov. A village name can be a camera location or a comparison. Keep those uses distinct from direct evidence of an address. The [Košice register](../../../../evidence/collections/kosice/README.md) uses its own canonical KE IDs directly. Native IDs and source locators remain authoritative. An offline link check says nothing about image availability or accuracy.
 
-For [the existing survey](../../../../evidence/surveys/zborov/README.md), `npm run build:images` and `node --test tests/studies.test.js tests/survey.test.js` check inventories. See [survey plates](../../create-building-template/references/houses.md#reproduce-a-review) for rendering.
+For [the existing survey](../../../../evidence/surveys/zborov/README.md), `npm run build:images` and `node --test tests/studies.test.js tests/survey.test.js` check inventories. See [survey plates](../../create-asset/references/houses.md#reproduce-a-review) for rendering.
 
 ### Maintaining the Zborov survey
 

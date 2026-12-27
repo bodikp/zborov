@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidence selected for a subject",
+  "type": "object",
+  "required": ["sources"],
+  "properties": {
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "use"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "use": {"type": "string", "minLength": 1},
+          "camera": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "gap": {"type": "string", "minLength": 1}
+  },
+  "anyOf": [
+    {"properties": {"sources": {"minItems": 1}}},
+    {"required": ["gap"]}
+  ]
+}

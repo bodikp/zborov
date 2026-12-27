@@ -10,6 +10,6 @@ Benchmark 2 keeps the same camera routes, timing, resolutions and detail thresho
 
 The overlay refreshes about four times per second. FPS covers the latest half second. Max is the longest interval in the current pass. Draw calls, triangles, tree representations and blades come from the latest frame. The switch counts accumulate for the pass.
 
-[Compare LOD in the orchard](https://zborov-lab.bodikp.chatgpt.site/#lod) to isolate visible changes with the same movement and wind off. A is automatic. B holds tree detail fixed. C locks the choice of front or side image. D freezes the grass layout. These are diagnostic controls. See the [vegetation experiments](../../create-vegetation/references/vegetation-lod.md) for measurements, limitations and next steps.
+[Compare LOD in the orchard](https://zborov-lab.bodikp.chatgpt.site/#lod) to isolate visible changes with the same movement and wind off. A is automatic. B holds tree detail fixed. C locks the choice of front or side image. D freezes the grass layout. These are diagnostic controls. See the [vegetation experiments](../../create-asset/references/vegetation-lod.md) for measurements, limitations and next steps.
 
 Use **Copy results**, or expand **View report** to select the text manually. The app never uploads benchmark results. Note the exact device model, browser and power mode when comparing runs. For consistent comparisons, keep orientation and power settings the same.

@@ -33,7 +33,7 @@ Use projected size, doorway visibility and arrival time to schedule work. Prefet
 
 ### 3. Fit the surveyed 2026 map
 
-The current audit has 1,718 building features, 244 road features and 13 crossings. Of those, 299 buildings, 83 roads and one crossing need review. A mapped building may be a shed, service building or modern dwelling. Keep unmatched buildings as their existing shells. Prioritize the western footbridge and the uncertain roofs and footprints listed in [the survey notes](../../compose-scene/references/rendering.md).
+The current audit has 1,718 building features, 244 road features and 13 crossings. Of those, 299 buildings, 83 roads and one crossing need review. A mapped building may be a shed, service building or modern dwelling. Keep unmatched buildings as their existing shells. Prioritize the western footbridge and the uncertain roofs and footprints listed in [the survey notes](../../world-building/references/scene-rendering.md).
 
 Start with **one verified block**, then a representative 50-building sample, then the village. Index each placement by stable world feature ID and time interval. Store survey geometry separately from the proposed shell, fitting residuals, gate, household preset, seed and per-instance edits. Keep the source IDs and confidence for footprint, use, roof, façade and interior separate. Protect measured geometry with a regression diff on every release. Keep the previous representation behind a switch until review passes.
 

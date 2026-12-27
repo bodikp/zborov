@@ -1,27 +1,16 @@
 ---
 name: reconstruct-settlement
-description: Reconstruct villages, town centres, streets, squares, routes and districts for an era. Use for spatial relationships, terrain, plots, buildings, landscape and continuity between places.
+description: Reconstruct a village, street, district or town and assemble a visitor world for a place and era. Use for terrain, dated placements, routes, navigation and access.
 ---
 
 # Reconstruct a settlement
 
-[World building](../world-building/SKILL.md) · [Evidence](../research-evidence/SKILL.md) · [Individual landmark](../reconstruct-landmark/SKILL.md)
+Make the place recognisable in motion. Follow the ground, water and roads. Look down a lane, cross a threshold, turn the corner and return by another route. Consider what becomes visible, how buildings meet their neighbours and where daily life takes place.
 
-Choose an extent and a use that the evidence can support. A hamlet along a stream, both sides of a market street or the approaches to a church can each be a useful study. Keep the locality's existing notes, source collection, dated placements and shared assets. Work at the scale where the uncertainty lies.
+Let [local evidence](../research-evidence/SKILL.md) guide the geography and date. Use a common frame and height datum. Distinguish measured placement, plausible infill and documented absence. Choose the extent that serves the visit.
 
-## Establish the place
+Draw from [shared assets](../create-asset/SKILL.md) and [individual landmarks](../reconstruct-landmark/SKILL.md). Keep each exception with the place and era it describes. Test the joins from both sides. Preserve alignments and sightlines when simplifying distant surroundings.
 
-Use a common metric frame and height datum. Compare dated maps, parcel lines, aerials and obliques. Test [terrain and surface measurements](../research-evidence/references/ground-surveys.md) against street sections, thresholds and roof breaks. Mask vegetation and use separate surfaces for decks, underpasses, retaining walls and stairs where needed. Keep present survey data distinct from historical claims.
+A [Lab study](../world-building/references/scenes.md) is optional. For a visitor world, use the existing [world record and loader](references/worlds.md). The loader uses scene instances for placements. Those groups need no public study page. [Assess the visit](../review-reconstruction/SKILL.md#working-checks-and-final-review) in the actual visitor build.
 
-- **Village.** Follow slopes, watercourses, lanes, crossings and paths. Inspect the spaces between houses, fences, gates, yards, outbuildings, orchards and fields. Check plot depth and the views back from both ends of a lane.
-- **Town.** Follow the building line around corners. Check frontage widths, party walls, entrances, passages, roof steps, paving and sightlines between landmarks. Test what hides or reveals a tower as the observer walks. Compare the return as well as the postcard view.
-
-Choose [building families](../create-building-template/SKILL.md), materials, plants and activities from shared libraries. Keep local exceptions and dates with the placement. Use estimates where evidence runs out and identify them honestly. Give a named site its own [landmark work](../reconstruct-landmark/SKILL.md). Check that its frame, entrances and ground contacts survive assembly.
-
-## Test the relationships
-
-Try a representative plot or junction before extending a pattern. Inspect a useful segment in both directions after a coherent batch. If the roofline fits yet the passage is blocked, check grade, depth and neighbours before reshaping the church. Use the [modelling techniques](../reconstruct-landmark/references/rendering.md) selectively. Detail distant buildings to the intended view. Preserve skyline and occlusion when simplifying.
-
-In [Košice](../../../scenes/locations/kosice/cathedral-square/2026/README.md), the south approach connects a terrace, chapel and cathedral. In [Prešov](../../../places/sk/localities/presov/README.md#focused-landmark-work), check the passage between the churches and the palace joins with Nos. 84 and 88. Reuse the same frontage construction where evidence supports it.
-
-An optional [Lab scene](../compose-scene/SKILL.md) shows these relationships. Link to individual landmark pages. Keep local findings with the relevant asset or place. A [visitor world](../assemble-world/SKILL.md) adds navigation, access and a dated whole-visit review. A scene has no separate score.
+[Village and town examples](references/streets.md) · [Visitor integration](references/integration.md) · [Entrances and routes](references/entrance.md) · [World records](../world-building/references/deliverables.md#what-the-manifest-supplies)

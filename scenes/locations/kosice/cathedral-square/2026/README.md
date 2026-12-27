@@ -37,7 +37,7 @@ We reviewed the [22 house images](https://zborov-lab.bodikp.chatgpt.site/photos.
 
 **Retain this placement only.** The [street record](../../../../../places/sk/localities/kosice/fronts.js) disables the standard shop bays for `ke-36`. The arched infill takes centres 0.215, 0.583 and 0.804 across the frontage and spans 0.221, 0.191 and 0.190 of its width. These are estimates from two visits to the same property. Keep the existing tenement defaults everywhere else. The [opening tests](../../../../../tests/kosice-square.test.js) check which surfaces the rays meet and reject overlap or openings outside the parcel.
 
-The following assessment uses [Template Judge v1](../../../../../.agents/skills/create-building-template/references/judge-v1.md) on the [market view](https://zborov-lab.bodikp.chatgpt.site/square.html#market).
+The following assessment uses [Template Judge v1](../../../../../.agents/skills/create-asset/references/template-judge-v1.md) on the [market view](https://zborov-lab.bodikp.chatgpt.site/square.html#market).
 
 One adoption of `building.urban.frontage.tenement` at 382f4ac. I judged the unmarked market frames separately at viewing size, inspected details, checked the address photos and compared earlier outputs last. I knew the earlier market views and evidence from the square reviews. All three outputs use the same angle.
 
@@ -74,7 +74,7 @@ The closest odd satellite window is 11 × 11 cells, 220 m across. Run `python3 t
 
 ## Reproduce
 
-[Rendering setup and comparison views](../../../../../.agents/skills/compose-scene/references/towns.md#compose-a-town-study-in-the-lab) · Release views are 1280 × 960, 14 samples, rendered from one geometry export. In Cycles twelve window area lights, eight high lights, four warm fills and seven local lights approximate the unresolved openings and interiors. WebGL uses a sky, sun and seven local lights. Its optional contact shadows use scene depth at up to three million pixels with a direct render fallback. Do not infer historic lighting from either.
+[Rendering setup and comparison views](../../../../../.agents/skills/world-building/references/towns.md#compose-a-town-study-in-the-lab) · Release views are 1280 × 960, 14 samples, rendered from one geometry export. In Cycles twelve window area lights, eight high lights, four warm fills and seven local lights approximate the unresolved openings and interiors. WebGL uses a sky, sun and seven local lights. Its optional contact shadows use scene depth at up to three million pixels with a direct render fallback. Do not infer historic lighting from either.
 
 At the distant elevated station KE-WM-10959273, the 24-bit depth increments are large enough to make a flat slope look stepped in the [WebGL contact shadow pass](../../../../../apps/asset-lab/contact-shadows.js). Compare the 640 × 805 JPEGs from rounds 18 and 25. In the two flat wall rectangles (x, y, width, height) = (534, 752, 81, 27) and (561, 646, 32, 15), take mean 8-bit luminance per column. The ranges were 10.52 and 12.33. A higher precision sampler alone produced the same values. Fading occlusion as the depth step approaches half a pixel in world units reduced them to 0.93 and 0.73. This checks the banding on these surfaces. Examine the rest of the architecture in the comparison set.
 

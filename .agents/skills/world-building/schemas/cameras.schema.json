@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Camera measurements or a link to a shared register",
+  "type": "object",
+  "if": {"anyOf": [{"required": ["register"]}, {"required": ["ids"]}]},
+  "then": {
+    "required": ["register", "ids"],
+    "properties": {
+      "register": {"type": "string", "minLength": 1},
+      "ids": {"type": "array", "items": {"type": "string", "minLength": 1}}
+    }
+  },
+  "else": {
+    "additionalProperties": {
+      "type": "object",
+      "properties": {
+        "asset": {"type": "string"},
+        "source": {"type": "string"},
+        "status": {"type": "string"},
+        "width": {"type": "number", "exclusiveMinimum": 0},
+        "height": {"type": "number", "exclusiveMinimum": 0}
+      }
+    }
+  }
+}

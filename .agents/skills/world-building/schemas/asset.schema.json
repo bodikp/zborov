@@ -86,19 +86,7 @@
             }
           }
         },
-        {
-          "enum": [
-            "tree",
-            "household",
-            "profile",
-            "regional",
-            "frontage",
-            "shrub",
-            "castle",
-            "tile",
-            "patch"
-          ]
-        }
+        {"type": "string", "minLength": 1, "description": "Named register resolved by tools/model-controls.mjs."}
       ]
     },
     "presets": {

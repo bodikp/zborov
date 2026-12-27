@@ -98,4 +98,4 @@ The Lab and visitor used the same engine but initialized the furnished yard at d
 
 ## Comparing two separate builds
 
-For the local check use `npm run build` then [`npm run check:visit`](integration.md#regression-checks) with Python Playwright and Chromium. For two separately hosted local builds, build both without an archive. Serve `dist/` and `exports/site-zborov/` independently on loopback ports 4198 and 4199. Run `python3 tools/check-replay.py` with Playwright and Chromium installed. Optional arguments are the two base URLs, each ending in a slash. Only the explicit `?replay=routes` diagnostic runs the scripted movement.
+For the local check use `npm run build` then [`npm run check:visit`](#regression-checks) with Python Playwright and Chromium. For two separately hosted local builds, build both without an archive. Serve `dist/` and `exports/site-zborov/` independently on loopback ports 4198 and 4199. Run `python3 tools/check-replay.py` with Playwright and Chromium installed. Optional arguments are the two base URLs, each ending in a slash. Only the explicit `?replay=routes` diagnostic runs the scripted movement.

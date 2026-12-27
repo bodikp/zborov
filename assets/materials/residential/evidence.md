@@ -1,6 +1,6 @@
 # Residential finishes · 2026
 
-[Shared material procedure](../../../.agents/skills/create-material/SKILL.md) · [Catalogue](../residential.js) · [Metric profiles](../architecture.js) · [District inventory](../../../evidence/collections/bardejov-district/README.md) · [Review procedure](../../../.agents/skills/create-building-template/SKILL.md)
+[Shared material procedure](../../../.agents/skills/create-asset/references/materials.md) · [Catalogue](../residential.js) · [Metric profiles](../architecture.js) · [District inventory](../../../evidence/collections/bardejov-district/README.md) · [Review procedure](../../../.agents/skills/create-asset/references/buildings.md)
 
 The residential brief fixes **37 choices in eight classes** for the first complete property. The shared implementation supplies them with 33 shared batch keys. The same concrete can face a base and a drive, and two PVC pigments share one set of maps. Changing a pigment leaves the material, relief and asset ID intact.
 
@@ -32,6 +32,6 @@ These **Support** images were inspected at review size from the [inventory](http
 
 The mosaic, ceramic facing, grass grid, pressed and concrete roof products, PVC and zinc are selectable prototypes. Establish product identity independently before calling any one of these an observed finish.
 
-[Bindings and checks](../../../.agents/skills/create-material/references/recipes.md#bind-and-verify)
+[Bindings and checks](../../../.agents/skills/create-asset/references/recipes.md#bind-and-verify)
 
-**Decision** — Keep the palette available to property studies. Assess appearance in complete WebGL and Cycles views under the [template review](../../../.agents/skills/create-building-template/references/judge-v1.md). Technical tests alone leave photographic accuracy and automatic placement unverified.
+**Decision** — Keep the palette available to property studies. Assess appearance in complete WebGL and Cycles views under the [template review](../../../.agents/skills/create-asset/references/template-judge-v1.md). Technical tests alone leave photographic accuracy and automatic placement unverified.

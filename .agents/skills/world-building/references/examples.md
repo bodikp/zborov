@@ -21,7 +21,7 @@ A reusable gate in `assets/infrastructure/gate/timber/asset.json` shares a finis
 }
 ```
 
-The gate’s `evidence.json` can cite joinery descriptions, detail photographs and a measured drawing. None requires a camera fit. The two hinge settings below contribute to one gate review. For a landmark with direct comparisons see the [parish selection](../../research-evidence/SKILL.md#selection-for-an-asset-or-world).
+The gate’s `evidence.json` can cite joinery descriptions, detail photographs and a measured drawing. None requires a camera fit. The two hinge settings below contribute to one gate review. For a landmark with direct comparisons see the [parish selection](../../research-evidence/references/records.md#selection-for-an-asset-or-world).
 
 ## Scene
 

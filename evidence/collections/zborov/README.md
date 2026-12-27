@@ -4,7 +4,7 @@
 
 The JSON arrays under [images](images), listed in [sources.json](sources.json), are the editable inventory. The Lab build combines them into one array at `images.json`, adds a collection from each filename and links matched landmark IDs to the existing 3D comparison. Records describe sources. A crop, a gallery or a requested Street View direction can have its own ID. Counts do not measure unique photographs, buildings or permission to reuse.
 
-The [survey procedure](../../../.agents/skills/create-building-template/SKILL.md#evidence-for-a-family) explains how to record screening, observations and view groups. The build adds a `review` field to each record. Filter Photos by **survey use** and **model period** separately from source date. Newly registered records await review. The [2026 build list](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build) links the selected examples back to the same inventory.
+The [survey procedure](../../../.agents/skills/create-asset/references/buildings.md#evidence-for-a-family) explains how to record screening, observations and view groups. The build adds a `review` field to each record. Filter Photos by **survey use** and **model period** separately from source date. Newly registered records await review. The [2026 build list](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build) links the selected examples back to the same inventory.
 
 ## Finding useful photographs
 

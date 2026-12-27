@@ -39,6 +39,7 @@
     "build:photo-lab": "node tools/build-photo-lab.mjs",
     "check:evidence": "node tools/landmark-evidence.mjs",
     "review:summary": "node tools/review-summary.mjs",
+    "check:records": "node research/find.mjs --check && npm run check:assets && npm run check:evidence && npm run check:reviews && node --test tests/reconstruction.test.js tests/places.test.js",
     "check:assets": "node tools/check-assets.mjs",
     "check:catalogue": "node tools/check-catalogue.mjs",
     "inspect:asset": "node tools/inspect-asset.mjs",

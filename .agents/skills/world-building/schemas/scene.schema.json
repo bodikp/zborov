@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Composition of asset instances",
+  "type": "object",
+  "required": ["id", "version", "entry", "instances"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "minLength": 1},
+    "entry": {"type": "string", "minLength": 1},
+    "instances": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "asset", "transform"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "asset": {"type": "string", "minLength": 1},
+          "transform": {"type": ["string", "object", "array"]}
+        }
+      }
+    }
+  }
+}

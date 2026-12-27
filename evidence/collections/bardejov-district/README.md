@@ -2,11 +2,11 @@
 
 [Slovakia](../../../places/sk/README.md) · [Example of reusing the district survey in Kobyly](../../../places/sk/localities/kobyly/README.md)
 
-[Open the district photos](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=bardejov) · [Coverage by municipality](coverage.csv) · [House workflow](../../../.agents/skills/create-building-template/SKILL.md) · [Original Zborov survey](../zborov/README.md)
+[Open the district photos](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=bardejov) · [Coverage by municipality](coverage.csv) · [House workflow](../../../.agents/skills/create-asset/references/buildings.md) · [Original Zborov survey](../zborov/README.md)
 
 ## District survey · 26 December 2026
 
-[See the five houses](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build/row) · [Try the settings](https://zborov-lab.bodikp.chatgpt.site/houses.html#g24-end) · [Workflow](../../../.agents/skills/create-building-template/SKILL.md) · [Independent review](../../../assets/building/modern/house/gable-front/reviews/history.md)
+[See the five houses](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build/row) · [Try the settings](https://zborov-lab.bodikp.chatgpt.site/houses.html#g24-end) · [Workflow](../../../.agents/skills/create-asset/references/buildings.md) · [Independent review](../../../assets/building/modern/house/gable-front/reviews/history.md)
 
 **379 selected photographs in 68 of 84 comparison villages** include 176 Form views across 52 villages, 163 Detail views and 40 Setting views. The sources are 199 Wikimedia Commons, 128 Freemap and 52 Panoramax. Of these, 189 have a camera location or geotag. No claim of a photographed house at that point follows. The date belongs to the photograph.
 
@@ -30,7 +30,7 @@ After freezing the third model, we searched all 19 remaining villages with a 1.2
 
 ### Which parts recur
 
-[Template review](../../../.agents/skills/create-building-template/SKILL.md#review-and-adoption) · The table uses **Form** records in the development set. A photo may contribute to multiple rows. A roof can belong to a secondary structure. Use the tags to find photographs for a brief.
+[Template review](../../../.agents/skills/create-asset/references/buildings.md#review-and-adoption) · The table uses **Form** records in the development set. A photo may contribute to multiple rows. A roof can belong to a secondary structure. Use the tags to find photographs for a brief.
 
 | Search tag | Photos | Villages | Decision |
 | --- | ---: | ---: | --- |
@@ -77,10 +77,10 @@ Andrejová, Hrabské, Hutka, Lipová and Stebník had no hits in those three pas
 
 The 2021 census [AR-BJ01](../../../research/archives/README.md#bardejov-district) provides a check on sampling. The 85 villages including Zborov contain 12,068 census structures, of which 10,969 were classified as family houses. Across **all** 12,068, 6,398 date from 1946–1980 and 5,582 had a last renovation in 2010 or later. These are separate distributions. The tables do not cross-tabulate house type, era, structural material and renovation for an individual property. They count surviving stock in 2021. They cannot reconstruct a 1955 village.
 
-Cigeľka (69/129 timber) and Livov (28/59 timber) contrast with Kľušov (266/293 brick or block masonry) and Chmeľová (99/165 combined stone and brick). Zborov has 87/709 wooden structures. Rendered façades can conceal any of these. The [five Zborov house forms](../../../tools/discovery/requirements.mjs) are candidates for comparison. These examples have already informed the survey. Side streets, slopes, renovation states and fresh views from other photographers remain gaps. See [extending a sample](../../../.agents/skills/create-building-template/SKILL.md#extending-a-sample).
+Cigeľka (69/129 timber) and Livov (28/59 timber) contrast with Kľušov (266/293 brick or block masonry) and Chmeľová (99/165 combined stone and brick). Zborov has 87/709 wooden structures. Rendered façades can conceal any of these. The [five Zborov house forms](../../../tools/discovery/requirements.mjs) are candidates for comparison. These examples have already informed the survey. Side streets, slopes, renovation states and fresh views from other photographers remain gaps. See [extending a sample](../../../.agents/skills/create-asset/references/buildings.md#extending-a-sample).
 
 ### Reusing the evidence
 
 The coverage CSV joins municipality codes to 2021 SODB housing tables 02, 03, 06 and 11 for SK0411. Age columns partition the census total including unknowns. The three structural columns are selected categories. The renovation count combines 2010–15 and 2016 onward. Search totals are a dated snapshot. Village labels and boundary relations come from [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL, retrieved with [Overpass](https://overpass-api.de/) using administrative level 8, the village label nodes and the territory codes. Source URLs are leads. Check authorship and licence at the publisher for any reuse.
 
-[Photos](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=bardejov) has village, use, view set, source, date and tag filters. The [district inventory](../../../places/sk/districts/bardejov/inventory.mjs) checks links and groups offline. The sample excludes Google Street View links and derivatives. [Assign evidence to a model](../../../.agents/skills/research-evidence/SKILL.md#selection-for-a-version).
+[Photos](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=bardejov) has village, use, view set, source, date and tag filters. The [district inventory](../../../places/sk/districts/bardejov/inventory.mjs) checks links and groups offline. The sample excludes Google Street View links and derivatives. [Assign evidence to a model](../../../.agents/skills/research-evidence/references/records.md#selection-for-an-asset-or-world).

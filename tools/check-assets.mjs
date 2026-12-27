@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 import {records, entryFile} from './reconstruction.mjs';
 import {frontmatter} from './check-reviews.mjs';
-import schema from './asset.schema.json' with {type:'json'};
+import schema from '../.agents/skills/world-building/schemas/asset.schema.json' with {type:'json'};
 import {families} from '../assets/architecture/catalog.js';
 import {types} from '../assets/architecture/townhouse.js';
 import {subjects} from '../assets/household/recipes.js';

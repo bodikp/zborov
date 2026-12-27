@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Source collection",
+  "type": "object",
+  "required": ["sources"],
+  "properties": {
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "source", "date", "places", "subjects", "credit", "license"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+          "type": {"type": "string", "minLength": 1},
+          "source": {"type": "string", "minLength": 1},
+          "date": {"type": ["string", "null"], "minLength": 1},
+          "places": {"type": "array", "items": {"type": "string"}},
+          "subjects": {"type": "array", "items": {"type": "string"}},
+          "credit": {"type": "string", "minLength": 1},
+          "license": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "imageFiles": {"type": "array", "items": {"type": "string"}}
+  }
+}

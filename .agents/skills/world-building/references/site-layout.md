@@ -15,7 +15,7 @@ Keep the [workspace header](../../../../apps/asset-lab/index.html) and [study na
 | Photos | Public source records, filters, sets and links to comparisons | Select one inventory at a time. Preserve the photo ID, filters and return link. Mark the distinction between a source, an estimated view and a fitted comparison. |
 | Benchmarks | Repeatable measurements and technical comparisons | Keep performance controls and diagnostics secondary to the model. Preserve old runs in the study record. |
 
-**Scope is visible in the interface.** Every scene and landmark appears beneath its place or study scope and applicable era. Give it a plain subject title and the narrowest supported extent. Include that scope in filtering, search, the place listing and the destination view. Reuse the [study scopes](../../../../apps/asset-lab/study-scopes.js) for built-in studies or the [locality listing](../../compose-scene/references/towns.md#adding-a-town-to-the-lab) for a new place. Keep the place and year visible when a user enters via a deep link. A district reference, unplaced street type, synthetic landscape and fictional performance must be distinguishable from a surveyed address. Scope a benchmark to its scene or to the device capability being tested.
+**Scope is visible in the interface.** Every scene and landmark appears beneath its place or study scope and applicable era. Give it a plain subject title and the narrowest supported extent. Include that scope in filtering, search, the place listing and the destination view. Reuse the [study scopes](../../../../apps/asset-lab/study-scopes.js) for built-in studies or the [locality listing](towns.md#adding-a-town-to-the-lab) for a new place. Keep the place and year visible when a user enters via a deep link. A district reference, unplaced street type, synthetic landscape and fictional performance must be distinguishable from a surveyed address. Scope a benchmark to its scene or to the device capability being tested.
 
 For example, **Zborov · 2026** includes the atlas, the full Duklianska street and a close study of Nos. 26–30. **Bardejov district · 2026** contains the regional gable and plot demonstrations. The twenty-household SNP walk belongs under **Fictional studies**. Project phase numbers, filenames and test run IDs are unsuitable labels. Existing bookmarks can remain as aliases. A source ID belongs in a citation or a photo search.
 
@@ -61,7 +61,7 @@ An era switch should retain a meaningful position and direction when supported. 
 
 | Change | Lab | Main site |
 | --- | --- | --- |
-| First photos for a town | [Selected listing](../../compose-scene/references/towns.md#adding-a-town-to-the-lab) under Places and Photos | No visitor entry until there is a working visit |
+| First photos for a town | [Selected listing](towns.md#adding-a-town-to-the-lab) under Places and Photos | No visitor entry until there is a working visit |
 | New era or changed landmark | [Landmark page](#landmark-and-scene-pages), state selection and comparison views | Era choice or stop in a reviewed world |
 | Another street | Extend the local scene and linked map coverage | Extend a connected route, with a return path |
 | Shared improvement | Existing library entry and a second consumer | Only worlds that adopt the reviewed asset |

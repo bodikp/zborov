@@ -10,7 +10,7 @@
 
 ## First visit in two periods
 
-Open the [modern manor](https://zborov-lab.bodikp.chatgpt.site/production.html#manor) and the [1955 village](https://zborov-lab.bodikp.chatgpt.site/production.html#village-1955). Use the [local brief and findings](../places/sk/localities/zborov/periods.md#manor-to-footbridge). If the bank is hard to find on the return, work on that approach first. If the only concern is a repeating plaster pattern, leave it with the [material owner](../.agents/skills/create-material/SKILL.md) and extend the route.
+Open the [modern manor](https://zborov-lab.bodikp.chatgpt.site/production.html#manor) and the [1955 village](https://zborov-lab.bodikp.chatgpt.site/production.html#village-1955). Use the [local brief and findings](../places/sk/localities/zborov/periods.md#manor-to-footbridge). If the bank is hard to find on the return, work on that approach first. If the only concern is a repeating plaster pattern, leave it with the [material owner](../.agents/skills/create-asset/references/materials.md) and extend the route.
 
 > Walk the earlier route back from Kamenec. Describe the first place where you lose the path, if any. Check the same turn in the modern village before changing either year.
 
@@ -27,4 +27,4 @@ These are selected entry points. The linked study holds the actual decision and 
 | [Furnished yard](https://zborov-lab.bodikp.chatgpt.site/production.html#homestead) and [plots](https://zborov-lab.bodikp.chatgpt.site/production.html#property) · Overview | Removable compositions, with flight for the plot study. The [gable transfer review](../assets/building/modern/house/gable-front/reviews/history.md#what-transferred) found only partial support for visible components. | Try one gate-to-step connection before adding interiors. Protect the inferred neighbouring shells. Find a fresh street and photographer for transfer. |
 | [Farmer](https://zborov-lab.bodikp.chatgpt.site/life.html#1950/farmer/side/16/solo), [hen](https://zborov-lab.bodikp.chatgpt.site/life.html#1950/hen/body/23/solo) and [guest](https://zborov-lab.bodikp.chatgpt.site/life.html#2026/guest/hands/278/solo) · Close studies | [Timed review](../assets/activities/reviews/pilots.md#rounds-1115-from-0b7dffa) caught the farmer’s fast shoulder rebound. Still and movement realism remain below target for all three. These are illustrative Lab performances. | Watch the loaded draw around 0.81–1.04 s, then the side view and loop. Keep the work separate from any claim about a particular 1955 resident. |
 
-[Review a visit](../.agents/skills/review-reconstruction/SKILL.md#visit-judge-v2) · [Engine checks](../.agents/skills/assemble-world/references/integration.md#visit-checks)
+[Review a visit](../.agents/skills/review-reconstruction/references/assessment.md#visit-judge-v2) · [Engine checks](../.agents/skills/reconstruct-settlement/references/integration.md#visit-checks)

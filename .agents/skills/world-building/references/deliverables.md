@@ -1,19 +1,48 @@
 # Files and ownership
 
-Paths start at the repository root. These are authoring records. Runtime entry points still need wiring to the existing catalogue, loader or world. A manifest by itself does not enable a placement.
+Use the record for the work you are delivering. Keep source material, a reusable model and its placement separate. A research note or an experiment can stand alone. The [examples](examples.md) show a gate used twice in one visit.
 
 ## Locations
 
 | Owner | Home for new work |
 | --- | --- |
-| Source collection | `evidence/{collections,maps,surveys}/<collection>/` with `sources.json`, `README.md` and any redistributable `files/`. [Source format](../../research-evidence/SKILL.md) |
+| Source collection | `evidence/{collections,maps,surveys}/<collection>/` with `sources.json`, `README.md` and any redistributable `files/`. [Source format](../../research-evidence/references/records.md#source-collection) |
 | Thematic research | `research/<theme>/` for findings and citations. Existing paired tables have a [specific reader](../../research-evidence/references/collections.md). |
 | Geography | `places/sk/{regions,districts,localities,areas}/<key>/README.md` for identity, names, aliases, extent, participating places, dates, evidence and open questions. Use `places/sk/` for the country. |
-| Optional Lab listing | `places/sk/localities/<key>/lab.json` selects public photo IDs and existing study links. [Listing format](../../compose-scene/references/towns.md#adding-a-town-to-the-lab) |
+| Optional Lab listing | `places/sk/localities/<key>/lab.json` selects public photo IDs and existing study links. [Listing format](towns.md#adding-a-town-to-the-lab) |
 | Reusable asset | `assets/<dotted/id/as/path>/`. Kinds are `materials`, `components`, `buildings`, `objects`, `infrastructure`, `vegetation`, `people`, `animals` and `activities`. |
 | Unique landmark | `places/sk/localities/<key>/landmarks/<subject>/<state-if-distinct>/`. An area can own a crossing shared by two towns. Link it from both. |
 | Lab scene | `scenes/studies/<id>/<state>/` or `scenes/locations/<place>/<id>/<state>/` |
 | Visitor world | `worlds/sk/<place>/<era>/`. Each place and era has its own composition. |
+
+## What the manifest supplies
+
+Each [schema](../schemas/) describes an existing file. Use the required fields as a minimum for that record. Additional properties are welcome. Leave private implementation details in code. Keep a fact in the register or generator that already knows it. Derived Lab data belongs in the build.
+
+| File | Use |
+| --- | --- |
+| [sources.json](../schemas/sources.schema.json) | Cite an original item once with its provenance and rights. Existing image inventories retain their own formats. |
+| [evidence.json](../schemas/evidence.schema.json) | Select source IDs and uses for a subject. Explain an empty selection with a gap. Applies to selections only, including older scene selections. The [Zborov terrain grid](../../../../places/sk/localities/zborov/geo/evidence.json) has a different format. |
+| [asset.json](../schemas/asset.schema.json) | Resolve a shared model or landmark, its implementation and controls. Use `{}` for fixed parameters. A named register resolves in [model-controls.mjs](../../../../tools/model-controls.mjs). |
+| [cameras.json](../schemas/cameras.schema.json) | Optional [measurements](../../research-evidence/references/cameras.md) keyed by camera ID or a link to a register with selected IDs. Reuse a landmark's matches in a world. |
+| [scene.json](../schemas/scene.schema.json) | Resolve instances and their transforms for a test or placement group. Supply frame, environment and views where needed. |
+| [world.json](../schemas/world.schema.json) | Identify a place and era, its scene references, routes and defaults. Reference terrain, extent, local frame and access appropriate to the visit. |
+
+Use a Draft 2020-12 validator for individual files. Run `npm run check:records` for the repository's existing source, asset, evidence, review and linkage checks at handoff. Cross-file checks cover facts a schema alone cannot verify, such as whether a source exists or a camera belongs to an asset.
+
+## Files for an asset or a world
+
+For a finished, reviewed subject keep its manifest beside the following records.
+
+- [brief.md](../assets/brief.md) describes what someone should experience, its scope, era, viewing distance and [target](quality.md#quality-goals). Keep it short.
+- [evidence.json](../../research-evidence/references/records.md#selection-for-an-asset-or-world) cites the selected evidence. Keep detailed findings and uncertainties in linked notes.
+- [review.md](../../review-reconstruction/assets/review.md) summarizes the [current decision](../../review-reconstruction/references/assessment.md) and links earlier trials. Scope findings to the revision actually inspected.
+
+The Lab can show a draft while these records are incomplete. Keep working notes local. Never manufacture a source, camera or score for a draft.
+
+## Files for a Lab scene
+
+A [test composition](scenes.md) can use `scene.json` alone. No brief, selection, camera register or score is needed. Attribute findings to the asset or visit. The [world reader](../../../../tools/reconstruction.mjs) also uses scene records for groups of placements. That does not require building a public test page.
 
 ## Asset identity
 
@@ -26,44 +55,13 @@ Use one stable, hierarchical ID per independently selected and reviewed model. T
 
 ### Look up a model
 
-Use the [Lab catalogue](https://zborov-lab.bodikp.chatgpt.site/reviews.html) or inspect the built records locally. The catalogue is derived from the manifests and actual generators. Changes live in the owning files. The generated files stay in `dist/`.
-
-- `npm run inspect:asset -- building.modern.garage.single` shows controls, eligible roof IDs, selected surfaces and placements. `npm run inspect:asset -- building.modern` lists that branch.
-- `npm run inspect:asset -- vegetation.tree.oak oak-medium-b` resolves a named preset. The preset is scoped to the asset. A seed or a shape change is an instance setting.
-- `npm run inspect:asset -- 50952066 2026` shows a footprint, fitted dimensions, selected roof and provenance of the material and colour. A footprint can instead identify a local or fallback builder. Preserve that distinction.
-- `npm run inspect:asset -- landmark.sk.zborov.makovica.1680` lists local layers and rooms. A private detail stays local until it becomes independently selectable. For a furnished house the generated room occurrences also preserve each support, local ID, transform and layout.
-
-Use the [control registers](../../../../tools/model-controls.mjs) for a repeated generator. Give a new register one name in the [schema](../../../../tools/asset.schema.json). If a builder selects children or surfaces procedurally, extend the [usage reader](../../../../tools/catalogue.mjs) to report the resolved choices. Include a route from the asset to the actual study or live preview. A compatible option alone is no evidence of use. Rebuild and run `npm run check:catalogue` to check the joins. Verify a real use visually. Keep a prior ID as an alias only if it still has exactly one meaning. An old group review remains historical and supplies no score to a new subject.
+Search the [Lab catalogue](https://zborov-lab.bodikp.chatgpt.site/reviews.html) or use `npm run inspect:asset -- building.modern.garage.single` after building. Try `vegetation.tree.oak oak-medium-b` for a preset or `50952066 2026` for a placement. Report actual choices made by generators through the [usage reader](../../../../tools/catalogue.mjs). Run `npm run check:catalogue` after changing those joins. Lab views inherit [defaults](../../../../apps/asset-lab/views.json). List only additional supported views on the asset.
 
 ### Semantic part IDs
 
 Decomposition is a way to study the subject. Use ordinary names, sketches or existing paths. It needs no new IDs, schemas or records. Preserve the existing semantic hierarchy, rooted at the registered asset. For example, `landmark.sk.kosice.ke-elisabeth` names one model within the geographic scope `sk.kosice.ke-elisabeth`. Existing paths can run from space to assembly to detail, such as `landmark.sk.kosice.ke-elisabeth.interior.gallery.west.organ`. Keep an integral part under the same asset review. Record the subject a camera tests separately from the part its centre ray hits. Both are useful when a pier blocks a pulpit.
 
 Keep shared recipes outside town paths. For example `material.glass.leaded.coloured` belongs to the shared finish library across towns. Preserve public model keys, source IDs, camera links and existing catalogue IDs. Keep coordinates, translations, material slots and mesh order out of part paths. Check the generated geometry and exports when changing a path. See the [cathedral example](../../../../places/sk/localities/kosice/landmarks/ke-elisabeth/README.md).
-
-See the [asset schema](../../../../tools/asset.schema.json) and run `npm run check:assets` for IDs, dependencies, building catalogue coverage and scene and world links. The checks cannot decide which creative choices deserve their own identities.
-
-## Files for an asset or a world
-
-- **[brief.md](../assets/brief.md)** has YAML fields `id`, `era`, `scope` (one geographic ID or a list), `viewing` and `target` with numeric `accuracy`, `realism` and `coverage` from [the scale](../SKILL.md#quality-goals). State the intended use and limits in unrestricted prose. Keep the brief short. Link detailed reasoning, dated sources, confidence and alternatives from the relevant evidence or working notes. A brief can cover a group of variants.
-- **evidence.json** assigns [selected evidence](../../research-evidence/SKILL.md#selection-for-an-asset-or-world) to the asset or world. Select sources for the asset’s appearance and behaviour or the world’s dated placements and relationships. Cite existing IDs. Explain any gap, for example `{"sources":[],"gap":"No dated accounts of this crossing located yet."}`.
-- **[review.md](../../review-reconstruction/assets/review.md)** holds one decision per asset or place and era at a named revision. For an asset keep the overall decision and [per-camera renderer scores](../../review-reconstruction/SKILL.md#asset-review-record) together in the one file. A world reviewer can add local ratings in the prose. Summarize the latest decision. Link earlier trials and disagreements in [round notes](../../review-reconstruction/SKILL.md#working-checks-and-final-review). Cite outputs by an authorized location or a reproduction recipe. Never require a private reference to be published.
-- **cameras.json** is optional. Store [camera matches](../../calibrate-camera/SKILL.md) or reference one existing register and stable view IDs. In a world store only additional matches. Derive inherited landmark cameras from the asset and placement.
-- **asset.json** or **world.json** describes the implementation below. A research-only record needs no model, empty directories or rating.
-
-## Files for a Lab scene
-
-Deliver **scene.json**. An optional `README.md` can explain how to use the test and cite sources for the setup. A scene needs no brief, evidence selection, camera register or review. Its design views live in the manifest. Refer to actual matches by owner and camera ID. Keep older scene notes and evidence accessible for provenance. Exclude legacy scene targets and verdicts from scorecards.
-
-## What the manifest supplies
-
-| File | Contents |
-| --- | --- |
-| `asset.json` | `id`, `kind`, `entry` (relative path, export and optional fixed key or year), `parameters` (named register or inline controls with types, units, defaults, bounds or choices), `children` (when composing assets). Include frame, anchors, seed, outputs and fallbacks as applicable. Editable sources in `src/` and runtime resources in `files/` may be shared or referenced by path. For ignored or licensed files keep the source, rights, revision and build recipe. |
-| `scene.json` | `id`, `version`, `entry` (repository path and export), `frame` (origin, units, axes and datum), `instances` (instance ID, asset ID, transform, optional preset and sparse parameters), `environment` (light, time, ground and seed where used), `views` (stable camera or route IDs and definitions). Supply a local extent for a real place. A deterministic placement recipe with stable generated IDs can stand in for repeated instances. |
-| `world.json` | `id`, `place`, `era`, `extent` (boundary or named footprint), `frame`, `terrain` (source and datum), `scenes` (IDs, states and transforms resolving the placed assets), `routes` (entries, stops, permitted actions and limits), `defaults` (applicable regional and era choices). Link local overrides, navigation, collision, fallbacks and the visitor entry point. Keep the reviewer’s geographic breakdown out of the manifest. |
-
-See [a gate, scene and world example](examples.md). Keep JSON small. A field can reference its canonical definition in an existing module or register when that definition already lives there. Specify how to resolve the reference. Use an empty array or object for a genuinely empty set.
 
 ## Publication boundaries
 

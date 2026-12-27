@@ -33,11 +33,11 @@ Errors are mean Euclidean distance divided by image width, evaluated with the or
 
 - Use [the camera register](../../../../../../../../assets/scenes/landmark-views.json) at the original aspect, 720 pixels wide. The nine ordinary views retain their previous poses. Add `M02-near` for the secondary station. LM-154 is estimated. The nave checks remain at 1.63% across four held-out marks and the vestibule checks at 0.30% across three. See the [individual measurements](parish-judgment.md#points-reserved-from-the-fit).
 - In WebGL use **Cycles lighting**. The chapel draft used 12 samples and the two interior drafts used 9 and 12. Both final bakes use 64 samples with open portals. Visible doors close in LM-155 and all three isolated chapel views. The church exteriors include St Anne. Keep other grounds out. No source photograph is mapped onto a building.
-- For [matched Cycles views](../../../../../../../../.agents/skills/calibrate-camera/references/photo-lab.md#render-matched-views) use Blender 4.3.2, Open Image Denoise and `WIDTH=720 SAMPLES=18 PASSES=1 npm run render:landmark`. Repeat with `-- M02-near` for the alternative. Compare each daylight output separately against the actual photos from the [church](../../evidence.md) and [chapel](../../../chapel/evidence.md) inventories.
+- For [matched Cycles views](../../../../../../../../.agents/skills/research-evidence/references/photo-lab.md#render-matched-views) use Blender 4.3.2, Open Image Denoise and `WIDTH=720 SAMPLES=18 PASSES=1 npm run render:landmark`. Repeat with `-- M02-near` for the alternative. Compare each daylight output separately against the actual photos from the [church](../../evidence.md) and [chapel](../../../chapel/evidence.md) inventories.
 
 ## Final judgments
 
-The independent reviewer assessed each render at viewing size and at 720 px wide, compared it with the reference, then checked the previous output. Live means the Photo Lab WebGL model. The [fitted errors](../../../../../../../../.agents/skills/calibrate-camera/references/photo-lab.md#how-close-is-the-fit) apply to both outputs. M02-near is a second view of the same photograph. It is excluded from the totals.
+The independent reviewer assessed each render at viewing size and at 720 px wide, compared it with the reference, then checked the previous output. Live means the Photo Lab WebGL model. The [fitted errors](../../../../../../../../.agents/skills/research-evidence/references/photo-lab.md#how-close-is-the-fit) apply to both outputs. M02-near is a second view of the same photograph. It is excluded from the totals.
 
 | Nine reference views | Realism before | Realism after | Resemblance after |
 | --- | --- | --- | --- |

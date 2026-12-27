@@ -2,11 +2,11 @@
 
 ## Compose a town study in the Lab
 
-For a [settlement](../../reconstruct-settlement/SKILL.md) with a [separate scene page](../../world-building/references/site-layout.md#landmark-and-scene-pages), use [Cathedral square](../../../../scenes/locations/kosice/cathedral-square/2026/README.md) as a worked example of a first block. Put the bounded plan, stable local IDs, address overrides, dates, source IDs and exceptions in the town folder. Use the [shared frontage templates](../../../../assets/architecture/townhouse.js) and [metric finishes](../../../../assets/materials/civic.js) for repeatable features. Put a unique landmark alongside its peers. Give the [scene](../../../../assets/scenes/kosice.js) one local frame, a ground datum and explicit limits. Show the whole composition before isolating a layer. Label estimated surroundings and distinguish a neighbouring reference from a direct match.
+For a [settlement](../../reconstruct-settlement/SKILL.md) with a [separate scene page](site-layout.md#landmark-and-scene-pages), use [Cathedral square](../../../../scenes/locations/kosice/cathedral-square/2026/README.md) as a worked example of a first block. Put the bounded plan, stable local IDs, address overrides, dates, source IDs and exceptions in the town folder. Use the [shared frontage templates](../../../../assets/architecture/townhouse.js) and [metric finishes](../../../../assets/materials/civic.js) for repeatable features. Put a unique landmark alongside its peers. Give the [scene](../../../../assets/scenes/kosice.js) one local frame, a ground datum and explicit limits. Show the whole composition before isolating a layer. Label estimated surroundings and distinguish a neighbouring reference from a direct match.
 
 For a requested Lab scene, publish it through [Places](../../../../apps/asset-lab/places.html) and the [existing Lab catalogue](../../../../apps/asset-lab/catalogue.js). Use the same resolved assets, camera coordinates, aspect and vertical field of view for the live model and the offline renders. Choose useful scene views, such as a roof view, opposing approaches or an ordinary street. The landmark owns its interior views. Link the comparison photographs, record which are held out and keep uncalibrated study cameras out of the photographic register. Test sightlines against adjacent walls and trees as well as the target.
 
-Reproduce [survey measurements](../../../../places/sk/localities/kosice/cathedral-survey.md) from local files with a local extraction script. Preserve the coordinate system, masks, sample counts, height datum and disagreements. Register photo controls and unused checks separately in native pixels. [Photo Lab](../../calibrate-camera/references/photo-lab.md#košice) uses the same camera controls, renderer conventions and export format across towns. Reuse the town frame and existing adapter where available. Check each optical axis against the composed scene before accepting the fit.
+Reproduce [survey measurements](../../../../places/sk/localities/kosice/cathedral-survey.md) from local files with a local extraction script. Preserve the coordinate system, masks, sample counts, height datum and disagreements. Register photo controls and unused checks separately in native pixels. [Photo Lab](../../research-evidence/references/photo-lab.md#košice) uses the same camera controls, renderer conventions and export format across towns. Reuse the town frame and existing adapter where available. Check each optical axis against the composed scene before accepting the fit.
 
 For the Košice study use Node 24, Blender 4.3 and Cycles. Check `node --test tests/kosice-square.test.js`. For builds without native denoising supply `OIDN_LIBRARY` as in [the household study](../../create-asset/references/household.md). Use `npm run render:square -- south nave` for previews. Inspect the south gable, tower silhouette, street rhythms and both nave axes.
 
@@ -14,7 +14,7 @@ For release, run `npm run render:square` for the eight Košice views when their 
 
 ## Adding a town to the Lab
 
-[Establish the locality](../../world-building/SKILL.md#add-a-town) first. A note alone has no public Lab entry. To expose reviewed metadata or an existing study, add `places/sk/localities/<key>/lab.json` beside the note. The key is a unique lowercase slug with optional hyphens. Keep both names, even if identical. This fictional example selects one photo.
+[Establish the locality](places.md#add-a-town) first. A note alone has no public Lab entry. To expose reviewed metadata or an existing study, add `places/sk/localities/<key>/lab.json` beside the note. The key is a unique lowercase slug with optional hyphens. Keep both names, even if identical. This fictional example selects one photo.
 
 ```json
 {
@@ -23,7 +23,7 @@ For release, run `npm run render:square` for the eight Košice views when their 
 }
 ```
 
-The ID resolves to an existing public photo or to an [indexed source](../../research-evidence/SKILL.md#source-collection), for example in `evidence/collections/example/sources.json` for key `example`.
+The ID resolves to an existing public photo or to an [indexed source](../../research-evidence/references/records.md#source-collection), for example in `evidence/collections/example/sources.json` for key `example`.
 
 ```json
 {
@@ -51,7 +51,7 @@ For several subjects or periods use `studies` in the same listing. Give each ent
 
 The [builder](../../../../tools/build-places.mjs) shares one list across Scenes, [Places](../../../../apps/asset-lab/places.html), the [Photos selector](../../../../apps/asset-lab/photos.html) and the individual inventories. Zborov, Bardejov district and Košice retain their specialist adapters and existing URLs. New places use `places.html#<key>` and, with photos, `photos.html?town=<key>#<id>`. A full Lab build publishes only the selection. No editing a town list in the viewer or tests is necessary.
 
-Inspect the built listing and an individual record, return to the study and retry an old deep link. Check the [site layout](../../world-building/references/site-layout.md), `node research/find.mjs --check`, `node --test tests/places.test.js` and [applicable release checks](../../publish-world/references/checks.md#technical-checks).
+Inspect the built listing and an individual record, return to the study and retry an old deep link. Check the [site layout](site-layout.md), `node research/find.mjs --check`, `node --test tests/places.test.js` and [applicable release checks](../../publish-world/references/checks.md#technical-checks).
 
 
 For an authored scene the locality listing can contain the two names alone. Set `place` to its listing key and supply `lab.title.en`, `lab.title.sk` and `lab.href` in [scene.json](../../../../scenes/locations/zborov/river-walk/2026/scene.json). An optional detail and order describe the public card. Its year follows the version. The same listing appears in Places and Scenes. Keep this URL in one record. Lab examples use the examples scope, and Bardejov regional studies use the bardejov district key.

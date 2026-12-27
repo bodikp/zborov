@@ -1,6 +1,6 @@
 # Street materials and full-scale studies
 
-For current work use the [shared material procedure](../../../.agents/skills/create-material/SKILL.md). This note records the early street experiments.
+For current work use the [shared material procedure](../../../.agents/skills/create-asset/references/materials.md). This note records the early street experiments.
 
 Use **Assets → Materials** in the Lab to inspect the first 24 bilingual surfaces, then **Scenes** to walk the three 104 × 136 m studies. The map is procedural. The public village, historical layers and survey measurements are untouched.
 
@@ -16,4 +16,4 @@ The references establish the type of roadside and its orientation. Open each fro
 | [545](https://zborov-lab.bodikp.chatgpt.site/#scenes/bend/orbit) | [Road 545](https://www.google.com/maps/@?api=1&map_action=pano&pano=kiZCY5PCWq9WNLv_PgJwrg&heading=146&pitch=-12) has a rail beside the stream on the left and paving on the right. | Continuous edge lines on a curve, no walk along the bank, concrete on the house side |
 | [Duklianska](https://zborov-lab.bodikp.chatgpt.site/#scenes/duklianska/walk) | [Duklianska 27](https://www.google.com/maps/@?api=1&map_action=pano&pano=Ckr891HYGVaGqsPPt15j5w&heading=48&pitch=-12) has raised blocks against the fence and paired solid and dashed markings. | Unbroken 1.14 m block surface behind a 150 mm curb, grass and gravel opposite |
 
-[Street surface recipes and lighting](../../../.agents/skills/create-material/references/recipes.md#street-surfaces)
+[Street surface recipes and lighting](../../../.agents/skills/create-asset/references/recipes.md#street-surfaces)
