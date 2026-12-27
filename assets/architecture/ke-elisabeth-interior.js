@@ -9,6 +9,7 @@ import {turn,elevation,wall} from './stonework.js';
 const bronze=0x70543b,stone='bandStone',chalk=0xe6e1d8,ash=0x9e948e,grey=0x817773,
   ochre=0xe7b65d,wood=0x503021,ebony=0x291e1b,gold=0xf6b846,pi=Math.PI;
 const axis=-9.5;
+export const pavementTint=0xba9a76;
 const face=(b,x,z,a)=>elevation(b,wall(x,z,a));
 
 function pier(batch,x,z,high){
@@ -238,8 +239,8 @@ function sanctuary(batch){
     }
   }
   identify(batch,'interior.choir');
-  d.box('diagonalFlags',0xffffff,65.7,.02,axis,8.6,.08,9.97);
-  d.box('diagonalFlags',0xffffff,71,.02,axis,3.8,.08,5.23);
+  d.box('diagonalFlags',pavementTint,65.7,.02,axis,8.6,.08,9.97);
+  d.box('diagonalFlags',pavementTint,71,.02,axis,3.8,.08,5.23);
   for(let i=0;i<3;i++)d.box(stone,chalk,59.23+.33*i,.09+i*.103,axis,2.8,.14,9.88);
   d.box(stone,ash,64,.22,axis,7.5,.26,9.7);
 }
@@ -760,8 +761,8 @@ function southGallery(batch){
 function benches(batch){
   const d=elevation(batch);
   for(const side of [-1,1])for(const x of [26.9,28,29.1,30.2,31.3,32.4,33.5,34.6,35.7,43.67,44.77,45.87,46.97,48.07,49.17,50.27,51.37,52.47,53.57]){
-    // On the pulpit side stop before the fence, preserving the aisle.
-    const cut=side===-1&&x>43&&x<47.5?1.31:0;
+    // Clear the pulpit fence and the projecting base of the sacrament house.
+    const cut=side===-1&&((x>43&&x<47.5)||x>52)?1.31:0;
     const z=axis+side*(2.65-cut/2),r=1.24-cut/2;
     d.box('boards',wood,x,.54,z,.46,.092,2*r);
     d.box('skim',0x981920,x,.622,z,.448,.073,2*r-.14);
@@ -792,8 +793,8 @@ function benches(batch){
 export function interior(batch,southWall){
   const d=elevation(batch);
   identify(batch,'interior.nave.pavement');
-  d.box('diagonalFlags',0xba9a76,39,.02,axis,45,.07,30.98);
-  d.box('diagonalFlags',0xffffff,38.6,.02,3.8,10.68,.07,5.16);
+  d.box('diagonalFlags',pavementTint,39,.02,axis,45,.07,30.98);
+  d.box('diagonalFlags',pavementTint,38.6,.02,3.8,10.68,.07,5.16);
   identify(batch,'interior.nave.arcades');
   arcades(batch,southWall);
   identify(batch,'interior.choir');

@@ -68,10 +68,20 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
   try{
     const church=parts['St Elisabeth'],paths=new Set();
     assert.equal(church.userData.assetId,cathedralId);
+    const tints=new Set();
+    let pavingVertices=0;
     for(const object of church.children){
       const g=object.geometry,runs=g.userData.parts;
       for(const [name,attribute] of Object.entries(g.attributes))
         assert.ok(attribute.array.every(Number.isFinite),object.name+" "+name);
+      if(object.name.endsWith(' · diagonalFlags')){
+        const {normal,position,color}=g.attributes;
+        for(let i=0;i<position.count;i++){
+          if(Math.abs(normal.getY(i))<.999||position.getY(i)<.05)continue;
+          tints.add([color.getX(i),color.getY(i),color.getZ(i)].join(','));
+          pavingVertices++;
+        }
+      }
       g.computeBoundingSphere();
       assert.ok(Number.isFinite(g.boundingSphere.radius),object.name);
       assert.equal(runs?.[0]?.first,0,object.name);
@@ -83,6 +93,8 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
         paths.add(run.id);
       }
     }
+    assert(pavingVertices>20,'Missing choir and nave paving');
+    assert.equal(tints.size,1,'Continuous tiles should keep one tint across the arcade');
     for(const v of cathedralViews())assert(paths.has(v.partId),v.id+' · '+v.partId);
     for(const v of views){
       const {eye,target}=cameraRecord(v,v,'Fitted').camera;

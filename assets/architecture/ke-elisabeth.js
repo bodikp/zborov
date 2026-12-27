@@ -3,7 +3,7 @@
 // openings and the nave section are a provisional photo-based interpretation.
 import {cathedralId,identify} from './ke-elisabeth-parts.js';
 import {moulding,ogee} from './gothic.js';
-import {interior} from './ke-elisabeth-interior.js';
+import {interior,pavementTint} from './ke-elisabeth-interior.js';
 import {elevation,turn,wall,hip} from './stonework.js';
 
 export const elisabeth={id:'ke-elisabeth',assetId:cathedralId,en:'St Elisabeth Cathedral',sk:'Dóm svätej Alžbety',
@@ -985,7 +985,7 @@ function aisle(batch,points){
       else d.quad('standing',0x61504a,stop(a),bend(b),inner(b),inner([inside]));
     }else d.quad('standing',0x61504a,roof(a),roof(b),inner(b),inner(a));
     const floor=p=>[p[0],.06,p[1]],back=p=>[p[0],.06,edge];
-    d.quad('diagonalFlags',0xffffff,floor(a),floor(b),back(b),back(a));
+    d.quad('diagonalFlags',pavementTint,floor(a),floor(b),back(b),back(a));
   }
 }
 
