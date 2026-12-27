@@ -138,3 +138,30 @@ test('grid sampler reports the same named roof and top height as a vertical ray'
     }
   }finally{dispose()}
 });
+
+test('painted lights start at the jamb on both flanks and preserve the choice of panel',async()=>{
+  const {construction}=await import('../assets/architecture/batch.js');
+  const {paintedPanel}=await import('../assets/architecture/gothic.js');
+  const {wall,elevation}=await import('../assets/architecture/stonework.js');
+  const {Group}=await import('three');
+  const {span}=await import('../assets/materials/catalog.js');
+  const batch=construction();
+  for(const angle of [0,Math.PI,-1.16,2.71])
+    for(let k=0;k<8;k++)paintedPanel(elevation(batch,wall(72.8,-9.5,angle)),k,0,8,.145,.69,1.13);
+  const group=batch.finish(new Group());
+  assert.equal(group.children.length,1);
+  const [{geometry,material}]=group.children;
+  const uv=geometry.attributes.uv;
+  assert.equal(uv.count,128);
+  const scale=span/1000/civicFinishes.paintedLight.repeat;
+  for(let i=0;i<uv.count;i++){
+    const u=uv.getX(i)*scale,v=uv.getY(i)*scale;
+    assert.equal(Math.floor(u*4)+4*Math.floor(v*2),Math.floor(i/4)%8);
+    if(i%4===2){
+      assert(u>uv.getX(i-2)*scale);
+      assert(v>uv.getY(i-2)*scale);
+    }
+  }
+  geometry.dispose();
+  material.dispose();
+});

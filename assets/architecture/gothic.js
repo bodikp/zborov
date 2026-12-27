@@ -93,3 +93,44 @@ export function cuspedLight(f,x,y,w,h,depth,colour=0xe3d9c2){
     }
   }
 }
+
+// Centre a panel at the two jambs in elevation space. Leave a small
+// gutter against filtering bleed from adjacent patterns in the same tile.
+// Quarter-turns in plan and reversed walls do not flip the leading.
+export function paintedPanel(f,index,x,y,z,w,h){
+  const a=(index%4)*.6+.007,b=Math.floor(index/4)*1.2+.007;
+  f.quad('paintedLight',0xffffff,[x-w/2,y,z],[x+w/2,y,z],[x+w/2,y+h,z],[x-w/2,y+h,z],1,
+    [[a,b],[a+.586,b],[a+.586,b+1.186],[a,b+1.186]]);
+}
+
+export function paintedLancets(f,x,y,z,w,h,order){
+  const height=h-w*.8,pitch=w/order.length,course=height/order[0].length;
+  // Openings are divided by actual mullions and armatures. Only the
+  // backs of the irregular triangular spaces retain lozenge glazing.
+  f.arch('leadedLight',0xd0c1a1,x,y,z-.038,w,h,w*.8,.113,0xbdb1a8);
+  for(const [i,fields] of order.entries()){
+    const u=x+(i-(order.length-1)/2)*pitch;
+    for(const [j,index] of fields.entries()){
+      paintedPanel(f,index,u,y+j*course,z,pitch,course);
+      for(const t of [0,.5])f.box('metal',0x302722,u,y+(j+t)*course,z+.016,pitch,t?.017:.031,.027);
+    }
+    if(i){
+      const middle=u-pitch/2;
+      f.box('carvedStone',0xddcdb9,middle,y+height/2,z+.041,.089,height,.215);
+      f.box('carvedStone',0xf1e8d7,middle,y+height/2,z+.159,.044,height,.056);
+    }
+    for(const s of [-1,1]){
+      moulding(f,'carvedStone',0xe2d2bc,t=>[u+s*pitch*(Math.cos(t*Math.PI/3)-.5),
+        y+height+.72*pitch*Math.sin(t*Math.PI/3)],z+.087,.052,8);
+    }
+  }
+  // The head has three quatrefoils, a pair side by side and one above.
+  for(const [u,v] of [[-.206,.265],[.206,.265],[0,.526]]){
+    const mid=x+u*w,level=y+height+v*w;
+    paintedPanel(f,7,mid,level-.161*w,z+.033,.32*w,.322*w);
+    for(const [r,b] of [[.116,.036],[.154,.051]])moulding(f,'carvedStone',0xd7c7b6,t=>{
+      const a=t*2*Math.PI,k=w*(r+.024*Math.cos(a*4));
+      return [mid+k*Math.sin(a),level+k*Math.cos(a)];
+    },z+.102,b,32);
+  }
+}

@@ -23,14 +23,16 @@ def light_nave(scene, *args):
         return
     # The coloured panes have an opaque exterior. Supply approximate
     # inward radiance and local fill without opening the roof to the sky.
-    glass = bpy.data.materials.get('leadedLight')
-    if glass:
+    for finish, strength in [('leadedLight', 1.1), ('paintedLight', 3.85)]:
+        glass = bpy.data.materials.get(finish)
+        if not glass:
+            continue
         tree = glass.node_tree
         bs = tree.nodes.get('Principled BSDF')
         tree.links.new(bs.inputs['Base Color'].links[0].from_socket, bs.inputs.get('Emission Color') or bs.inputs['Emission'])
-        bs.inputs['Emission Strength'].default_value = 1.1
+        bs.inputs['Emission Strength'].default_value = strength
     daylight, warm = (.91, .96, 1.), (1., .74, .47)
-    lights = [(x, 9.5 + (-1 if i % 2 else 1)*3.8, 12.7, 1120, daylight, 2.2)
+    lights = [(x, 9.5 + (-1 if i % 2 else 1)*3.8, 12.7, 485, daylight, 2.2)
               for i, x in enumerate([21, 28, 34, 42, 48, 55, 62, 69])]
     lights += [(x, 9.5, 6.9, 335, warm, 1.25) for x in [38.95, 52.3, 61.5]]
     lights += [(48.2, 19.4, -2.54, 85, warm, .85),
@@ -44,6 +46,23 @@ def light_nave(scene, *args):
         obj = bpy.data.objects.new('Clerestory '+str(i), lamp)
         scene.collection.objects.link(obj)
         obj.location = (x, depth, height)
+    # The shell is still opaque. Approximate broad inward daylight from
+    # the lit clerestory bays. Keep the three blind north panels dark.
+    from mathutils import Vector
+    openings = [(x, 4.85, 17.6, 870, 2.38, 5.92) for x in (26.3, 30.9, 47.067, 52.8, 58.533)]
+    openings += [(x, 14.15, 17.6, 480, 2.38, 5.92) for x in (26.3, 30.9)]
+    openings += [(x, y, 13.6, 448, 1.59, 9.7)
+                 for x, y in [(71.28, 11.79), (72.22, 9.5), (71.28, 7.21), (68.42, 5.81), (65.45, 5.1)]]
+    for i, (x, y, z, power, width, height) in enumerate(openings):
+        lamp = bpy.data.lights.new('High window', 'AREA')
+        lamp.shape = 'RECTANGLE'
+        lamp.size, lamp.size_y = width, height
+        lamp.energy, lamp.color = power, daylight
+        obj = bpy.data.objects.new('Window '+str(i), lamp)
+        scene.collection.objects.link(obj)
+        obj.location = (x, y, z)
+        target = Vector((x if x < 62 else 64, 9.5, z - 1.6))
+        obj.rotation_euler = (target - obj.location).to_track_quat('-Z', 'Y').to_euler()
     scene.render.image_settings.quality = 94
 
 bpy.app.handlers.render_init.append(light_nave)

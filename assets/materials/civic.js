@@ -1,5 +1,6 @@
 // Additional metric finishes for urban and ecclesiastical architecture.
 // Keep asset-specific pigment in the geometry, except for the glazed mosaic.
+import {glassField} from './painted-glass.js';
 import {createRegistry} from '../../packages/catalogue/registry.js';
 import {makeTile} from './tile.js';
 import {span} from './catalog.js';
@@ -13,6 +14,7 @@ export const civicFinishes={
   diagonalFlags:{id:'material.paving.stone.diagonal',en:'Polished diagonal paving',sk:'Leštená diagonálna dlažba',base:'smooth',repeat:2.4,rough:.69,bump:.24,size:512},
   limestoneFlags:{id:'material.paving.limestone.honed',en:'Honed limestone squares',sk:'Brúsená vápencová dlažba',base:'smooth',repeat:3.6,rough:.85,bump:.19,size:512},
   leadedLight:{id:'material.glass.leaded.coloured',en:'Leaded coloured glass',sk:'Farebná vitráž',base:'enamel',repeat:2.4,rough:.44,bump:.42,size:512,glow:.84},
+  paintedLight:{id:'material.glass.leaded.painted',en:'Painted lancet glass',sk:'Maľovaná vitráž',base:'enamel',repeat:2.4,rough:.48,bump:.24,size:512,glow:2.51},
   glazedScale:{id:'material.roof.tile.glazed-scale',en:'Glazed scale tiles',sk:'Glazovaná bobrovka',base:'beaver',repeat:4.8,rough:.59,bump:.85,size:512},
   bandStone:{id:'material.masonry.limestone.coursed',en:'Coursed pale limestone',sk:'Riadkové vápencové murivo',base:'sandstone',repeat:1.2,rough:1,bump:.64},
   carvedStone:{id:'material.masonry.limestone.carved',en:'Carved limestone',sk:'Vyrezávaný vápenec',base:'smooth',repeat:1.2,rough:.93,bump:.42},
@@ -91,6 +93,12 @@ export function civicTile(key,n=256){
       const slope=seam<.024?(fract(edge(a)<edge(b)?a:b)>.5?36:-36):0;
       normal[i]=128+slope;normal[i+1]=128+(edge(a)<edge(b)?slope:-slope);normal[i+2]=slope?245:254;
       ormh[i]=joint?152:254;ormh[i+1]=joint?251:112+tone*48+7*rand(x,y);ormh[i+2]=joint?92:133;
+    }else if(key==='paintedLight'){
+      const field=glassField(u,v),lead=field.edge<.009;
+      base=lead?0x211d25:field.tint;
+      light*=.96+.096*Math.sin(2*Math.PI*(7*u+26*v)+1.15*Math.sin(22*u))+.029*rand(x,y);
+      normal[i]=120+16*rand(x,y);normal[i+1]=lead?101:118+20*rand(y,x);normal[i+2]=lead?247:254;
+      ormh[i]=lead?185:255;ormh[i+1]=lead?226:101+42*rand(x,y);ormh[i+2]=lead?176:129;
     }else if(key==='leadedLight'){
       // Alternating rose and lozenge medallions under a lead lattice.
       const a=u*4,b=v*3,dx=fract(a)-.5,dy=fract(b)-.5,r=Math.hypot(dx,dy);

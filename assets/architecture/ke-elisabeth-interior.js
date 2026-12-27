@@ -1,7 +1,7 @@
 // St Elisabeth, rebuilt state. All levels here are model parameters above
 // nominal paving. See the 2026 decisions for the limits of each reconstruction.
 import {identify} from './ke-elisabeth-parts.js';
-import {moulding,ogee} from './gothic.js';
+import {moulding,ogee,paintedLancets} from './gothic.js';
 import {choirVault} from './ke-elisabeth-vaults.js';
 import {oratory,stairFront} from './ke-elisabeth-oratory.js';
 import {fittings} from './ke-elisabeth-fittings.js';
@@ -180,7 +180,14 @@ function sanctuary(batch){
     // half of the south wall is blind, as are both northern returns.
     const light=(u,width,open)=>{
       const h=16.78,m=width*.664;
-      if(open)glass(f,u,4.6,m,h,3);
+      if(open){
+        // KE-WM-11119311 and KE-WM-43591043. The middle three lights
+        // have red heads. The flanking groups have a turquoise band.
+        identify(batch,'interior.choir.window.'+['north','axial','south','return','flank'][i-3]);
+        const order=[0,1,2].map(j=>[6,6,5,4,6,3,4,6,5,6,3+(j+i)%3,2,i===4?0:1]);
+        paintedLancets(f,u,4.6,.145,m,h,order);
+        identify(batch,'interior.choir');
+      }
       else f.arch('skim',0xd6d2c9,u,4.6,.109,m,h,m*.82,.127,ash);
       for(const sign of [-1,1]){
         const x=u+sign*m*.5;

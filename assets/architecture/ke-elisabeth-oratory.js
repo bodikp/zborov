@@ -2,7 +2,7 @@
 // and cross positions are provisional reconstructions from KE-WM-41185465.
 // KE-WM-11355024 also shows the shafts, backs and two timber props.
 import {elevation,wall,turn} from './stonework.js';
-import {moulding,cuspedLight} from './gothic.js';
+import {moulding,cuspedLight,paintedLancets} from './gothic.js';
 import {identify} from './ke-elisabeth-parts.js';
 
 const stone='carvedStone',chalk=0xf2ead8,cream=0xdecfb7,ash=0xa89984,wood=0x48291c,
@@ -87,8 +87,7 @@ function canopy(batch,g){
     }
   }
   g.box('skim',cream,0,11.53,-3.41,4.6,7.69,.14);
-  g.arch('leadedLight',0xfff0c9,0,8.32,-3.318,1.59,4.215,.97,.1,cream);
-  g.box(stone,chalk,0,10.078,-3.288,.062,3.57,.084);
+  paintedLancets(g,0,8.22,-2.922,1.59,4.981,[[6,3,2],[6,5,2]]);
 }
 
 function parapet(batch,g){

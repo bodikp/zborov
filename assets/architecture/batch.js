@@ -11,7 +11,7 @@ export function construction(){
   // Raycaster.faceIndex, without splitting meshes or adding draw calls.
   let partId;
   function part(id){partId=id}
-  function quad(name,c,A,B,C,D,shade=1,along=null){
+  function quad(name,c,A,B,C,D,shade=1,along=null,metric=null){
     a.fromArray(A);b.fromArray(B).sub(a);n.fromArray(D).sub(a);
     n.crossVectors(b,n);
     if(n.lengthSq()<1e-13)return;
@@ -37,7 +37,10 @@ export function construction(){
       const f=Array.isArray(shade)?shade[k]:k<2?shade:1;
       for(let j=0;j<3;j++)colors.push(Math.min(255,Math.round(rgb[j]*f*255)));
       b.fromArray(point);
-      uv.push(b.dot(u)*1000/span,b.dot(v)*1000/span);
+      // Optional measured panel coordinates in metres, used where a
+      // repeating field must start at the jamb, independent of azimuth.
+      if(metric)uv.push(metric[k][0]*1000/span,metric[k][1]*1000/span);
+      else uv.push(b.dot(u)*1000/span,b.dot(v)*1000/span);
       k++;
     }
     indices.push(i,i+1,i+2);
@@ -81,7 +84,7 @@ export function partAt({object,faceIndex}){
 
 // Attach parts in the coordinate system of a wall, +z pointing outdoors.
 export function toolsFor(batch,point){
-  const quad=(m,c,A,B,C,D,s)=>batch.quad(m,c,point(...A),point(...B),point(...C),point(...D),s);
+  const quad=(m,c,A,B,C,D,s,metric)=>batch.quad(m,c,point(...A),point(...B),point(...C),point(...D),s,null,metric);
   const pane=(m,c,x,y,z,w,h,s)=>quad(m,c,[x-w/2,y-h/2,z],[x+w/2,y-h/2,z],
     [x+w/2,y+h/2,z],[x-w/2,y+h/2,z],s);
   function box(m,c,x,y,z,w,h,d){

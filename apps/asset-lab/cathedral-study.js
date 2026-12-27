@@ -1,6 +1,7 @@
 // Adapter for the shared Photo Lab. The camera, picks and exported coordinates
 // stay in the square's local metre frame. No parish grade or light maps apply.
 import * as T from 'three';
+import {contactShadows} from './contact-shadows.js';
 import {cathedralLights,compose} from '../../assets/scenes/kosice.js';
 import {houses} from '../../places/sk/localities/kosice/fronts.js';
 import {resolveFront} from '../../assets/architecture/townhouse.js';
@@ -54,6 +55,7 @@ export function cathedralStudy(canvas){
   group.updateMatrixWorld(true);
   scene.background=new T.Color(0xc9d8df);
   scene.add(...(context?cathedralLights():[]),group,sun,sun.target,new T.HemisphereLight(0xf7f7ff,0xcab8a2,1.84));
+  const display=(context&&contactShadows(renderer))||renderer;
   let previous;
   const draw=(index,pose,aspect,inside,width,closed,grounds)=>{
     const surrounding=!!context&&grounds&&!inside;
@@ -64,7 +66,7 @@ export function cathedralStudy(canvas){
     }
     place(camera,index,pose,aspect);
     renderer.setSize(width,Math.round(width/aspect),false);
-    renderer.render(scene,camera);
+    display.render(scene,camera);
   };
   draw.cpu=!context;
   draw.baked=()=>false;

@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {contactShadows} from './contact-shadows.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {frontageView} from './square-camera.js';
 import {cathedralLights,compose,square} from './assets/scenes/kosice.js';
@@ -32,12 +33,13 @@ export function viewer(canvas,layers,onLoss){
   controls.minDistance=.45;
   controls.maxDistance=310;
   controls.maxPolarAngle=Math.PI*.63;
+  const contact=contactShadows(renderer),display=contact||renderer;
   let frame;
   function draw(){
     if(canvas.hidden||frame)return;
     frame=requestAnimationFrame(()=>{
       frame=null;
-      if(!canvas.hidden)renderer.render(scene,camera);
+      if(!canvas.hidden)display.render(scene,camera);
     });
   }
   function resize(){
@@ -77,7 +79,7 @@ export function viewer(canvas,layers,onLoss){
     dispose(){
       observer.disconnect();controls.dispose();
       canvas.removeEventListener('webglcontextlost',onLoss);
-      model.dispose();renderer.dispose();layers.replaceChildren();
+      contact?.dispose();model.dispose();renderer.dispose();layers.replaceChildren();
     }
   };
 }
