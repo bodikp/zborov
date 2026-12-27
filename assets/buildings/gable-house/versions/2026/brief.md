@@ -10,7 +10,7 @@ target:
   coverage: 2
 ---
 
-# Street gable · 2026 exterior
+# Gable-front houses · Domy so štítom do ulice
 
 [Evidence](../../evidence.md) · [Template Judge v1](../../../../../.agents/skills/create-building-template/references/judge-v1.md) · [Review](reviews/history.md)
 

@@ -19,12 +19,12 @@ Families share a brief where they use the same generator and evidence policy. Ea
 
 ## Buildings
 
-- [Street gable · 2026 exterior](buildings/gable-house/versions/2026/brief.md)
-- [Household houses · Domy · base](buildings/household-houses/versions/base/brief.md)
-- [Regional building families · Regionálne stavby · 1955](buildings/regional/versions/1955/brief.md)
-- [Regional building families · Regionálne stavby · 2026](buildings/regional/versions/2026/brief.md)
-- [Residential property · 2026](buildings/residential-plot/versions/2026/brief.md)
-- [Townhouse fronts · Meštianske domy · base](buildings/townhouse/versions/base/brief.md)
+- [Gable-front houses · Domy so štítom do ulice · 2026](buildings/gable-house/versions/2026/brief.md)
+- [Furnished village homes · Zariadené vidiecke domy · base](buildings/household-houses/versions/base/brief.md)
+- [Houses, barns & stables · Domy, stodoly a maštale · 1955](buildings/regional/versions/1955/brief.md)
+- [Houses, garages & sheds · Domy, garáže a kôlne · 2026](buildings/regional/versions/2026/brief.md)
+- [Houses, gates & gardens · Domy, brány a záhrady · 2026](buildings/residential-plot/versions/2026/brief.md)
+- [Old town façades · Fasády v starom meste · base](buildings/townhouse/versions/base/brief.md)
 
 ## Components
 

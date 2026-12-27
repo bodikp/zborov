@@ -10,8 +10,8 @@ target:
   coverage: 1
 ---
 
-# Household houses · Domy
+# Furnished village homes · Zariadené vidiecke domy
 
-Inspect the three catalogue variations, scale and contacts in the furnished room. Keep provenance for each object and house distinct. The surviving house date and the furnishing date may differ.
+Inspect the three exterior variants of each of the six houses and check scale and contacts in their furnished rooms. Keep provenance for each object and house distinct. The surviving house date and the furnishing date may differ.
 
 [Selection](evidence.json) · [Implementation](asset.json) · [Review](review.md)

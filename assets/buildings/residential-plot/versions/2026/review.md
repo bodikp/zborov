@@ -7,7 +7,7 @@ achieved:
 comparisons: []
 ---
 
-# Residential plot · Obytný pozemok · Review
+# Houses, gates & gardens · Domy, brány a záhrady · Review
 
 **Photo coverage** · 23 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons.
 

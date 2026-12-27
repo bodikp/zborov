@@ -17,23 +17,24 @@
   <main>
     <div class="heading">
       <h1 data-sk="Hodnotenia objektov">Asset reviews</h1>
-      <a href="https://github.com/bodikp/zborov/blob/main/asset-reviews.md" data-sk="Prehľad na GitHube">View on GitHub</a>
+      <a href="https://github.com/bodikp/zborov/blob/main/asset-reviews.md" data-sk="GitHub">GitHub</a>
     </div>
     <form id="filters" role="search">
       <input name="q" type="search" placeholder="Asset, preset or camera ID" aria-label="Search">
       <select name="kind"></select>
       <select name="location"></select>
       <select name="status"></select>
-      <button type="reset" data-sk="Zrušiť filtre">Clear filters</button>
+      <button type="reset" data-sk="Zrušiť">Clear</button>
     </form>
     <div id="totals" role="status"></div>
     <div class="key">
+      <div class="mobile axisKey" data-sk="Pr · Presnosť　R · Realizmus　Po · Pokrytie">A · Accuracy　R · Realism　C · Coverage</div>
       <span class="met" data-sk="Cieľ splnený">Target met</span>
       <span class="near" data-sk="O stupeň nižšie">One below</span>
       <span class="far" data-sk="O dva stupne nižšie">Two below</span>
       <span data-sk="— Bez hodnotenia">— Unscored</span>
       <details>
-        <summary data-sk="Ako čítať hodnotenia">How to read the scores</summary>
+        <summary data-sk="Stupnica">Scale</summary>
         <p data-sk="Každá os má tri stupne. Cieľ vychádza zo zadania danej verzie. Kliknutím na názov otvoríte hodnotenie, zdroje a dostupné pohľady.">All three axes use levels 1 to 3. Each target comes from the version brief. Select a name for the review, sources and available views.</p>
         <ol>
           <li data-sk="Presnosť · vierohodná, doložená, overená">Accuracy · plausible, evidence-based, verified</li>

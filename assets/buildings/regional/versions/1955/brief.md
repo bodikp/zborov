@@ -10,7 +10,7 @@ target:
   coverage: 1
 ---
 
-# Regional building families · Regionálne stavby
+# Houses, barns & stables · Domy, stodoly a maštale
 
 Use the 1955 family subset for dwellings and service buildings. Each family retains its own sources and dimensions. Check frontage rhythm, roof direction, service access and clearance across the fitted range.
 

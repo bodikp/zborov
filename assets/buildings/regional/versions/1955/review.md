@@ -7,7 +7,7 @@ achieved:
 comparisons: []
 ---
 
-# Regional building families · Regionálne stavby · Review
+# Houses, barns & stables · Domy, stodoly a maštale · Review
 
 **Photo coverage** · 2 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons.
 

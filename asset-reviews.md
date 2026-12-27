@@ -41,12 +41,12 @@ The [tree catalogue](assets/vegetation/trees/README.md) lists **108 presets** ac
 
 | Location | Asset | Era | Photos | Accuracy | A target | Realism | R target | Coverage | C target |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Bardejov district | [Household houses](assets/buildings/household-houses/versions/base/review.md) | [shared](assets/buildings/household-houses/versions/base/brief.md) | [8 · 0 · 0](assets/buildings/household-houses/versions/base/evidence.json) | 🟢 2 | 2 | 🟢 2 | 2 | 🟢 2 | 1 |
-| Bardejov district | [Regional building families](assets/buildings/regional/versions/1955/review.md) | [1955](assets/buildings/regional/versions/1955/brief.md) | [2 · 0 · 0](assets/buildings/regional/versions/1955/evidence.json) | 🟠 1 | 2 | 🟠 1 | 2 | 🟢 2 | 1 |
-| Bardejov district | [Regional building families](assets/buildings/regional/versions/2026/review.md) | [2026](assets/buildings/regional/versions/2026/brief.md) | [60 · 0 · 0](assets/buildings/regional/versions/2026/evidence.json) | 🟠 1 | 2 | 🟠 1 | 2 | 🟢 2 | 1 |
-| Bardejov district | [Residential property](assets/buildings/residential-plot/versions/2026/review.md) | [2026](assets/buildings/residential-plot/versions/2026/brief.md) | [23 · 0 · 0](assets/buildings/residential-plot/versions/2026/evidence.json) | 🟢 2 | 2 | 🟠 2 | 3 | 🟢 2 | 2 |
-| Bardejov district | [Street gable](assets/buildings/gable-house/versions/2026/review.md) | [2026](assets/buildings/gable-house/versions/2026/brief.md) | [21 · 0 · 0](assets/buildings/gable-house/versions/2026/evidence.json) | 🟢 2 | 2 | 🟠 2 | 3 | 🟢 2 | 2 |
-| Slovakia | [Townhouse fronts](assets/buildings/townhouse/versions/base/review.md) | [shared](assets/buildings/townhouse/versions/base/brief.md) | [23 · 0 · 0](assets/buildings/townhouse/versions/base/evidence.json) | 🟢 2 | 2 | 🟠 1 | 2 | 🟢 2 | 1 |
+| Bardejov district | [Furnished village homes](assets/buildings/household-houses/versions/base/review.md) | [shared](assets/buildings/household-houses/versions/base/brief.md) | [8 · 0 · 0](assets/buildings/household-houses/versions/base/evidence.json) | 🟢 2 | 2 | 🟢 2 | 2 | 🟢 2 | 1 |
+| Bardejov district | [Gable-front houses](assets/buildings/gable-house/versions/2026/review.md) | [2026](assets/buildings/gable-house/versions/2026/brief.md) | [21 · 0 · 0](assets/buildings/gable-house/versions/2026/evidence.json) | 🟢 2 | 2 | 🟠 2 | 3 | 🟢 2 | 2 |
+| Bardejov district | [Houses, barns & stables](assets/buildings/regional/versions/1955/review.md) | [1955](assets/buildings/regional/versions/1955/brief.md) | [2 · 0 · 0](assets/buildings/regional/versions/1955/evidence.json) | 🟠 1 | 2 | 🟠 1 | 2 | 🟢 2 | 1 |
+| Bardejov district | [Houses, garages & sheds](assets/buildings/regional/versions/2026/review.md) | [2026](assets/buildings/regional/versions/2026/brief.md) | [60 · 0 · 0](assets/buildings/regional/versions/2026/evidence.json) | 🟠 1 | 2 | 🟠 1 | 2 | 🟢 2 | 1 |
+| Bardejov district | [Houses, gates & gardens](assets/buildings/residential-plot/versions/2026/review.md) | [2026](assets/buildings/residential-plot/versions/2026/brief.md) | [23 · 0 · 0](assets/buildings/residential-plot/versions/2026/evidence.json) | 🟢 2 | 2 | 🟠 2 | 3 | 🟢 2 | 2 |
+| Slovakia | [Old town façades](assets/buildings/townhouse/versions/base/review.md) | [shared](assets/buildings/townhouse/versions/base/brief.md) | [23 · 0 · 0](assets/buildings/townhouse/versions/base/evidence.json) | 🟢 2 | 2 | 🟠 1 | 2 | 🟢 2 | 1 |
 
 ## Components
 

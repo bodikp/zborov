@@ -7,7 +7,7 @@ achieved:
 comparisons: []
 ---
 
-# Household houses · Domy · Review
+# Furnished village homes · Zariadené vidiecke domy · Review
 
 **Photo coverage** · 8 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons.
 

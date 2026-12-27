@@ -10,7 +10,7 @@ target:
   coverage: 2
 ---
 
-# Residential property · 2026
+# Houses, gates & gardens · Domy, brány a záhrady
 
 ## Parity brief
 
