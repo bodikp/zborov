@@ -1,5 +1,5 @@
 ---
-revision: 1561af3
+revision: c8992f6
 achieved:
   accuracy: 2
   realism: 1
@@ -19,8 +19,8 @@ comparisons:
   - {camera: KE-WM-11395408, renderer: cycles, accuracy: 1, realism: 1}
   - {camera: KE-WM-192136, renderer: webgl, accuracy: 1, realism: 1}
   - {camera: KE-WM-192136, renderer: cycles, accuracy: 1, realism: 1}
-  - {camera: KE-WM-11083245, renderer: webgl, accuracy: 2, realism: 1}
-  - {camera: KE-WM-11083245, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-11083245, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: KE-WM-11083245, renderer: cycles, accuracy: 1, realism: 1}
   - {camera: KE-FM-335231, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-FM-335231, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-FM-335233, renderer: webgl, accuracy: 2, realism: 1}
@@ -31,65 +31,67 @@ comparisons:
   - {camera: KE-WM-43599052, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: KE-WM-43591043, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: KE-WM-43591043, renderer: cycles, accuracy: 2, realism: 1}
-  - {camera: KE-WM-81303443, renderer: webgl, accuracy: null, realism: null}
-  - {camera: KE-WM-81303443, renderer: cycles, accuracy: null, realism: null}
-  - {camera: KE-WM-11243155, renderer: webgl, accuracy: null, realism: null}
-  - {camera: KE-WM-11243155, renderer: cycles, accuracy: null, realism: null}
-  - {camera: KE-WM-57758781, renderer: webgl, accuracy: null, realism: null}
-  - {camera: KE-WM-57758781, renderer: cycles, accuracy: null, realism: null}
-  - {camera: KE-FM-335215, renderer: webgl, accuracy: null, realism: null}
-  - {camera: KE-FM-335215, renderer: cycles, accuracy: null, realism: null}
-  - {camera: KE-WM-41185465, renderer: webgl, accuracy: null, realism: null}
-  - {camera: KE-WM-41185465, renderer: cycles, accuracy: null, realism: null}
-  - {camera: KE-FM-335234, renderer: webgl, accuracy: null, realism: null}
-  - {camera: KE-FM-335234, renderer: cycles, accuracy: null, realism: null}
-  - {camera: KE-WM-131361300, renderer: webgl, accuracy: null, realism: null}
-  - {camera: KE-WM-131361300, renderer: cycles, accuracy: null, realism: null}
-  - {camera: KE-DSA-07, renderer: webgl, accuracy: null, realism: null}
-  - {camera: KE-DSA-07, renderer: cycles, accuracy: null, realism: null}
-  - {camera: KE-DSA-09, renderer: webgl, accuracy: null, realism: null}
-  - {camera: KE-DSA-09, renderer: cycles, accuracy: null, realism: null}
-  - {camera: KE-WM-11119311, renderer: webgl, accuracy: null, realism: null}
-  - {camera: KE-WM-11119311, renderer: cycles, accuracy: null, realism: null}
-  - {camera: KE-WM-43587403, renderer: webgl, accuracy: null, realism: null}
-  - {camera: KE-WM-43587403, renderer: cycles, accuracy: null, realism: null}
-  - {camera: KE-WM-43674207, renderer: webgl, accuracy: null, realism: null}
-  - {camera: KE-WM-43674207, renderer: cycles, accuracy: null, realism: null}
-  - {camera: KE-FM-335227, renderer: webgl, accuracy: null, realism: null}
-  - {camera: KE-FM-335227, renderer: cycles, accuracy: null, realism: null}
-  - {camera: KE-WM-41185472, renderer: webgl, accuracy: null, realism: null}
-  - {camera: KE-WM-41185472, renderer: cycles, accuracy: null, realism: null}
-  - {camera: KE-DSA-34, renderer: webgl, accuracy: null, realism: null}
-  - {camera: KE-DSA-34, renderer: cycles, accuracy: null, realism: null}
-  - {camera: KE-WM-3915086, renderer: webgl, accuracy: null, realism: null}
-  - {camera: KE-WM-3915086, renderer: cycles, accuracy: null, realism: null}
-  - {camera: KE-WM-8540696, renderer: webgl, accuracy: null, realism: null}
-  - {camera: KE-WM-8540696, renderer: cycles, accuracy: null, realism: null}
-  - {camera: KE-WM-10959273, renderer: webgl, accuracy: null, realism: null}
-  - {camera: KE-WM-10959273, renderer: cycles, accuracy: null, realism: null}
-  - {camera: KE-WM-25282218, renderer: webgl, accuracy: null, realism: null}
-  - {camera: KE-WM-25282218, renderer: cycles, accuracy: null, realism: null}
-  - {camera: KE-WM-41185511, renderer: webgl, accuracy: null, realism: null}
-  - {camera: KE-WM-41185511, renderer: cycles, accuracy: null, realism: null}
-  - {camera: KE-WM-53024365, renderer: webgl, accuracy: null, realism: null}
-  - {camera: KE-WM-53024365, renderer: cycles, accuracy: null, realism: null}
-  - {camera: KE-WM-53530624, renderer: webgl, accuracy: null, realism: null}
-  - {camera: KE-WM-53530624, renderer: cycles, accuracy: null, realism: null}
-  - {camera: KE-WM-54777435, renderer: webgl, accuracy: null, realism: null}
-  - {camera: KE-WM-54777435, renderer: cycles, accuracy: null, realism: null}
-  - {camera: KE-WM-73485574, renderer: webgl, accuracy: null, realism: null}
-  - {camera: KE-WM-73485574, renderer: cycles, accuracy: null, realism: null}
-  - {camera: KE-WM-80649081, renderer: webgl, accuracy: null, realism: null}
-  - {camera: KE-WM-80649081, renderer: cycles, accuracy: null, realism: null}
-  - {camera: KE-WM-93843435, renderer: webgl, accuracy: null, realism: null}
-  - {camera: KE-WM-93843435, renderer: cycles, accuracy: null, realism: null}
-  - {camera: KE-WM-139698967, renderer: webgl, accuracy: null, realism: null}
-  - {camera: KE-WM-139698967, renderer: cycles, accuracy: null, realism: null}
+  - {camera: KE-WM-81303443, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: KE-WM-81303443, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-11243155, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: KE-WM-11243155, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-57758781, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-57758781, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-FM-335215, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-FM-335215, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-41185465, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: KE-WM-41185465, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-FM-335234, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: KE-FM-335234, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-131361300, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: KE-WM-131361300, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-DSA-07, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: KE-DSA-07, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-DSA-09, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: KE-DSA-09, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-11119311, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-11119311, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-43587403, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-43587403, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-43674207, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: KE-WM-43674207, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-FM-335227, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: KE-FM-335227, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-41185472, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-41185472, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-DSA-34, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: KE-DSA-34, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-3915086, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: KE-WM-3915086, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-8540696, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-8540696, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-10959273, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: KE-WM-10959273, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-25282218, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-25282218, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-41185511, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: KE-WM-41185511, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-53024365, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: KE-WM-53024365, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-53530624, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: KE-WM-53530624, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-54777435, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: KE-WM-54777435, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-73485574, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: KE-WM-73485574, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: KE-WM-80649081, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: KE-WM-80649081, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-93843435, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: KE-WM-93843435, renderer: cycles, accuracy: 1, realism: 1}
+  - {camera: KE-WM-139698967, renderer: webgl, accuracy: 1, realism: 1}
+  - {camera: KE-WM-139698967, renderer: cycles, accuracy: 1, realism: 1}
 ---
 
 # St Elisabeth Cathedral · Dóm svätej Alžbety · 2026
 
-**Extended review pending** · [Register and controls](registration.md). The last complete decision covers the prior model and 13 fitted views. Leave the 27 additional comparisons unrated until both actual outputs have been inspected.
+**Hold for reconstruction.** [Expanded baseline](reviews/baseline-40.md) · [Measurements](registration.md) · [Decisions](brief.md). The 2026 selection includes 85 distinct assigned photographic IDs and 40 fitted cameras. Each renderer has 40 inspected comparisons, 27 partial resemblances and 13 failures. All 80 matched outputs fail photographic realism. Eight free views and four estimates remain supplementary.
+
+Two independent reviewers found evidence for the major volumes, plan, roof profiles, portal grouping, principal axes and organ. These support accuracy 2 despite conflicting east openings, approach geometry and interior sightlines. Synthetic stone, carved figures, glass, joinery and light constrain realism to 1. The review covers representative interiors, exteriors, the lower and upper rooms and surrounding square. Unknown access, incomplete altars, missing movable contents, works and passer-by evidence keep coverage at 2. The whole target is 3 on all three axes. The review is specific to the named build. Later changes require reinspection.
 
 ## Previous decision · 1561af3
 
