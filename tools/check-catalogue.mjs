@@ -42,9 +42,13 @@ const components=api.parts(cathedralId).components;
 assert.equal(new Set(ids(components)).size,components.length);
 const views=cathedralViews();
 assert.deepEqual(ids(components.flatMap(p=>p.views)),ids(views));
+// The transparent batch in batch.js is distinct from opaque glass.
+const glazedScreens=['doors','fanlight'].map(key=>cathedralId+'.interior.gallery.west.vestibule.'+key);
+assert.deepEqual(ids(components.filter(p=>p.basic.includes('glazing'))),glazedScreens);
 for(const part of components){
   assert(part.id.startsWith(cathedralId+'.')&&(part.materials.length||part.basic.length),part.id);
-  for(const name of part.basic)assert(['metal','glass'].includes(name),name);
+  for(const name of part.basic)assert(['metal','glass','glazing'].includes(name),name);
+  if(glazedScreens.includes(part.id))assert(part.materials.includes('material.timber.joinery.varnished'),part.id);
   for(const id of part.materials)assert(api.usedBy(id).some(u=>u.parent===cathedralId),id);
   for(const {id,fitted,href} of part.views){
     const v=views.find(v=>v.id===id);
@@ -54,6 +58,8 @@ for(const part of components){
   }
 }
 for(const [suffix,asset] of [['interior.tower.sigismund.bells','material.metal.bronze.cast'],
+    ['interior.gallery.west.organ.pipes.north.principal','material.metal.sheet.burnished'],
+    ['interior.nave.pews.south.east.cheeks','material.timber.joinery.varnished'],
     ['exterior.transept.north.portal.tympanum','material.masonry.limestone.carved']])
   assert(components.find(p=>p.id===cathedralId+'.'+suffix).materials.includes(asset),suffix);
 const rooms=byRole('room');
