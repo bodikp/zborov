@@ -25,8 +25,8 @@ export function studyRow({scope, year, title, sk, detail, href, group}) {
   return {category:'scenes', scope, year, title, detail, href,
     symbol:life || regional ? 'yard' : 'street',
     group:group ?? (life ? 'Village life' : regional ? 'Construction & farmsteads' : 'Streets'),
-    aliases:sk, photos:regional || scope.id === zborov.id,
-    cycles:regional || href === 'duklianska.html' || href === 'street-atlas.html#map'};
+    aliases:sk, photos:regional || scope.id === zborov.id || scope.id === kosice.id,
+    cycles:regional || href.startsWith('square.html#') || href === 'duklianska.html' || href === 'street-atlas.html#map'};
 }
 
 export function itemScope(category, item) {

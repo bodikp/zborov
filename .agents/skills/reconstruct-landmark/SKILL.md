@@ -13,7 +13,7 @@ Deliver one [asset version](../world-building/references/deliverables.md) per su
 
 Use a short [parity brief](../world-building/assets/brief.md). Specify which buildings, surroundings, interiors and interactions count at the chosen [scale](../world-building/SKILL.md#quality-goals), what is context and what to ignore. For St Margaret the chapel exterior, shared overlap and fixed crosses count. The boundary and roadside crucifix are context. Flash has no authority over ordinary daylight.
 
-Use `2000+` for a modern composite when justified. Preserve exact states where the question requires them, such as [Košice 2026](../../../docs/landmarks/ke-elisabeth/versions/2026.md). Identify repairs and discontinuities even within an era. Keep the capture dates and registered model keys. A composite makes no claim that every detail coexisted in one year.
+Use `2000+` for a modern composite when justified. Preserve exact states where the question requires them, such as [Košice 2026](../../../places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/brief.md). Identify repairs and discontinuities even within an era. Keep the capture dates and registered model keys. A composite makes no claim that every detail coexisted in one year.
 
 Assign a bounded [evidence selection](../research-evidence/SKILL.md#selection-for-a-version) to each version. Consider survey plans, obliques, opposing interiors, roof views, video and work in progress. Use limits for scaffolding, obscured features or replaced fabric. Name what would disprove important choices. Reserve independent controls where possible. [Existing period tables](references/existing-records.md) have specific reader requirements.
 

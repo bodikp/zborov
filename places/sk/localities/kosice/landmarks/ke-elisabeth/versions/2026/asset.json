@@ -1,0 +1,22 @@
+{
+  "id": "sk.kosice.ke-elisabeth",
+  "version": "2026",
+  "kind": "landmark",
+  "entry": {
+    "path": "../../../../../../../../assets/architecture/ke-elisabeth.js",
+    "export": "buildElisabeth"
+  },
+  "parameters": {
+    "batch": {
+      "type": "construction batch"
+    }
+  },
+  "dependencies": [
+    {
+      "id": "civic-finishes",
+      "version": "base"
+    }
+  ],
+  "modelKey": "ke-elisabeth",
+  "era": "2026"
+}

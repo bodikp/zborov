@@ -15,7 +15,6 @@ export const monuments = {
 const village='Village', streets='Streets', farms='Construction & farmsteads';
 const sceneGroup = item => item.study ? farms : item.street ? streets : 'Landscapes';
 const links = [
-  ['scenes','Cathedral square','200 m · Live 3D & Cycles','square.html#square','street',streets,'Dóm svätej Alžbety Staré Mesto Hlavná',2026],
   ['landmarks','St Elisabeth Cathedral','Košice · Exterior and nave','square.html#south','yard','Landmarks','Dóm svätej Alžbety tower organ',2026],
   ['houses','Hlavná · Košice','Street fronts · Four templates','square.html#market','street',streets,'townhouse shops balcony palace',2026],
   ['materials','Street and cathedral','Košice · Four shared finishes','square.html#finishes','yard','Materials','glazed tile limestone granite patina',2026],

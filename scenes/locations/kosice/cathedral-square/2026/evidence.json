@@ -1,0 +1,20 @@
+{
+  "sources": [
+    {
+      "id": "MP-180",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-130153898",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-131202490",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-11395408",
+      "use": "support"
+    }
+  ]
+}

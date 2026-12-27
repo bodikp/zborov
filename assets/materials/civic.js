@@ -6,7 +6,7 @@ import {surfaceMaps} from './mesh.js';
 import {finishLibrary} from './architecture.js';
 
 export const civicFinishes={
-  // Larger fields break short repeats. Sizes and uses in kosice/square.md.
+  // Larger fields break short repeats. Sizes and uses in scenes/locations/kosice/cathedral-square/2026/README.md.
   dressedCourse:{en:'Mixed dressed stone',sk:'Zmiešané kvádre',base:'sandstone',repeat:4.8,rough:.95,bump:.78,size:512},
   diamondSlate:{en:'Diamond tile lattice',sk:'Kosoštvorcová mriežka',base:'beaver',repeat:4.8,rough:.67,bump:.8,size:512},
   diagonalFlags:{en:'Polished diagonal paving',sk:'Leštená diagonálna dlažba',base:'smooth',repeat:2.4,rough:.69,bump:.24,size:512},

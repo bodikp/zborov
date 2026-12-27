@@ -1,6 +1,6 @@
 # From a survey to a model decision
 
-[World building](../../world-building/SKILL.md) · [Source IDs and downloads](../../../../research/maps/README.md) · [Zborov](../../../../evidence/README.md) · [Košice](../../../../kosice/evidence/README.md)
+[World building](../../world-building/SKILL.md) · [Source IDs and downloads](../../../../research/maps/README.md) · [Zborov](../../../../evidence/README.md) · [Košice](../../../../evidence/collections/kosice/README.md)
 
 Start with a feature and an allowed error. For example, the position of a cathedral buttress needs much finer evidence than the balance of trees and roofs in a neighbourhood. Keep four questions separate. Does the source cover the place? What did it measure? Was the feature there in our period? How well does the model agree?
 
@@ -24,10 +24,10 @@ On 26 December 2026 we intersected **200 m squares** at the search centres below
 | Research window, longitude and latitude | First-cycle lot and scanning interval | Second-cycle index | Orthophoto sheets |
 | --- | --- | --- | --- |
 | Original cathedral search, 21.2576, 48.7202 | 35 Košice · 10–26 April 2021 | 61 Košice | KOSICE_5-9 |
-| [Lab block](../../../../kosice/square.md), 21.258198, 48.720281 | 35 Košice · 10–26 April 2021 | 61 Košice | KOSICE_5-9 |
+| [Lab block](../../../../scenes/locations/kosice/cathedral-square/2026/README.md), 21.258198, 48.720281 | 35 Košice · 10–26 April 2021 | 61 Košice | KOSICE_5-9 |
 | Village, 21.309299, 49.366253 | 37 Bardejov · 7 January–29 May 2022 | 62 Bardejov | BARDEJOV_2-3 and BARDEJOV_2-4 |
 
-The 2023–25 report MP-165 gives a 15 cm delivered pixel and the eastern campaign year 2025. Record the local flight date from MP-168 or provider metadata before asserting a particular day. The [Košice roof study](../../../../kosice/cathedral-survey.md) now includes a terrain and surface cut, four plane fits and the 2025 RGB sheet. Zborov already has [resampled terrain and aerial measurements](../../../../packages/world/SOURCES.md) and a [reproducible parish roof comparison](../../../../docs/landmarks/parish-survey.md).
+The 2023–25 report MP-165 gives a 15 cm delivered pixel and the eastern campaign year 2025. Record the local flight date from MP-168 or provider metadata before asserting a particular day. The [Košice roof study](../../../../places/sk/localities/kosice/cathedral-survey.md) now includes a terrain and surface cut, four plane fits and the 2025 RGB sheet. Zborov already has [resampled terrain and aerial measurements](../../../../packages/world/SOURCES.md) and a [reproducible parish roof comparison](../../../../docs/landmarks/parish-survey.md).
 
 Download the three small index ZIPs from the [register](../../../../research/maps/README.md) to a working directory outside Git. With Python 3 and GDAL's osgeo bindings, run these commands from the repository root. The lookup uses each layer's own metric projection and keeps all intersecting sheets. Omit the half-width for point lookup. For large corridors split the area into smaller searches and inspect the combined footprints.
 
@@ -43,20 +43,20 @@ GDAL 3.10.3 returned EPSG:8353 for the lot indexes and EPSG:5514 for the sheet i
 
 ## First block around the cathedral
 
-For the existing block, resume from [what was measured](../../../../kosice/cathedral-survey.md) and [what is still missing](../../../../kosice/evidence/README.md#acquire-next). The steps below describe how to start or repeat a survey.
+For the existing block, resume from [what was measured](../../../../places/sk/localities/kosice/cathedral-survey.md) and [what is still missing](../../../../evidence/collections/kosice/README.md#acquire-next). The steps below describe how to start or repeat a survey.
 
 1. **Acquire a small common extent.** In [MAPKA terrain export](https://zbgis.skgeodesy.sk/mapka/sk/teren/export) choose matching first-cycle products DMR 5.0, DMP 1.0 and classified points where available. Use the square plus a margin for interpolation. Request the same block of sheet KOSICE_5-9 (MP-164). Keep source data, world files and licences together outside both Git and the Lab. Record hashes, lot, product version, capture interval, cell size, point classes, no-data, horizontal and vertical CRS, units and permitted derivative use.
 2. **Establish a frame.** Inspect headers with `gdalinfo` and a point-cloud reader. For S-JTSK03 east/north and Bpv height keep EPSG:8353 and the Bpv vertical reference explicit. Do not mix ellipsoidal heights with Bpv. Transform the orthophoto from its actual CRS. Fit stable ground controls distributed around the square. Reserve others on each side. Record origin, axes, rotation, vertical zero, transform pipeline and residuals. For a new metre frame one option is x = E − E₀, y = H − H₀, z = N₀ − N. Zborov already uses [its own transform](../../../../packages/world/atlas.js).
 3. **Build the ground first.** Align DMR and DMP on the same extent, pixel centres, spacing, date basis and datum. Resample once, retain masks, and leave voids unknown. Plot ground profiles across the entrances and along Hlavná. Compare clear paving with ground-class points, door thresholds and steps. Record local slope and uncertainty. Do not flatten the whole square to one entrance.
 4. **Test the shell.** Calculate DMP minus DMR on jointly valid cells. Check near-zero differences on clear ground. Flag negative values and edge spikes. Separate roofs, trees, crosses and scaffolding using returns and the orthophoto. Fit each pitched plane to consistent roof returns, report count, spread and residuals, intersect planes for the ridge and compare eaves with ground sections. Avoid taking a single maximum as tower or ridge height. Keep the wall footprint separate from the overhang.
 5. **Check independently.** Reserve a street elevation, independent returns and aerial control points. Report horizontal and vertical error in metres, roof overlap, masked area and named discrepancies. Compare residuals with the tolerance declared for the feature and the uncertainty of the source. Stop at an approximate envelope when the evidence cannot support finer work. Record failures. Where a product derives from the same scan, count one survey.
-6. **Join the interior cautiously.** Use a measured post-1896 plan and section, or controlled interior survey. Tie doors and identifiable windows to the exterior, solve both nave directions and test a third angle. Compare floor, springing, vault crown and roof independently. Airborne roof height cannot supply the vault thickness, organ loft floor or crypt depth. Keep missing dimensions open in the [period file](../../../../docs/landmarks/ke-elisabeth/versions/2026.md).
+6. **Join the interior cautiously.** Use a measured post-1896 plan and section, or controlled interior survey. Tie doors and identifiable windows to the exterior, solve both nave directions and test a third angle. Compare floor, springing, vault crown and roof independently. Airborne roof height cannot supply the vault thickness, organ loft floor or crypt depth. Keep missing dimensions open in the [period file](../../../../places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/brief.md).
 
 For a historical sheet, keep the original unwarped scan reference, scale and legend. Start with a similarity transform. Move to affine only when the sheet and held-out residuals justify it. Use surviving ground corners, never a moved fountain or a rebuilt spire. Store control pairs, held-out distances, local distortion and a confidence band. Resolve changes by dated records. A 1950s mosaic may combine several flight years. Modern grade, rail lines or flood defences need explicit continuity evidence before being carried backwards.
 
 ## A satellite check we can repeat
 
-Both towns fall on Sentinel-2 tile 34UEV. The cathedral counts below use the original search centre. The [block record](../../../../kosice/square.md) gives a smaller sample at the model centre. We sampled the same two summer scenes at both centres. These are **pixel counts in the Level-2A scene classification**, a coarse check on how much vegetation a neighbourhood should suggest. The counts do not measure canopy area, individual trees or change in land use.
+Both towns fall on Sentinel-2 tile 34UEV. The cathedral counts below use the original search centre. The [block record](../../../../scenes/locations/kosice/cathedral-square/2026/README.md) gives a smaller sample at the model centre. We sampled the same two summer scenes at both centres. These are **pixel counts in the Level-2A scene classification**, a coarse check on how much vegetation a neighbourhood should suggest. The counts do not measure canopy area, individual trees or change in land use.
 
 | Centre | Scene | Top-left column, row | Class 4 vegetation | Class 5 non-vegetated | Class 2 dark or shadow | Class 4 share of all 2,601 cells |
 | --- | --- | --- | ---: | ---: | ---: | ---: |

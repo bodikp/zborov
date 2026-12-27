@@ -1,0 +1,101 @@
+{
+  "sources": [
+    {
+      "id": "KE-WM-11371973",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-11395408",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-131204009",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-131443838",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-198134030",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-43569501",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-43626626",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-43627124",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-43630802",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-43673296",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-43828408",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-44139084",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-44141739",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-44155257",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-48732318",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-48773863",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-48787420",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-48788014",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-48788195",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-48788481",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-62880153",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-62880868",
+      "use": "support"
+    },
+    {
+      "id": "KE-WM-93843435",
+      "use": "support"
+    },
+    {
+      "id": "KE-FT-218081",
+      "use": "context",
+      "limits": "Historic appearance of no. 28 only."
+    }
+  ]
+}

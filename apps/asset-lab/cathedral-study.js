@@ -2,7 +2,7 @@
 // stay in the square's local metre frame. No parish grade or light maps apply.
 import * as T from 'three';
 import {cathedralLights,compose} from '../../assets/scenes/kosice.js';
-import {houses} from '../../kosice/fronts.js';
+import {houses} from '../../places/sk/localities/kosice/fronts.js';
 import {resolveFront} from '../../assets/architecture/townhouse.js';
 import {wall} from '../../assets/architecture/stonework.js';
 import {place} from './landmark-view.js';

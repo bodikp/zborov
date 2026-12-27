@@ -7,7 +7,7 @@ import {districtPhotos} from '../bardejov/inventory.mjs';
 import {readImages,validateImages} from '../tools/build-images.mjs';
 import {buildPlaces,placeInventories,placePages,localStudies} from '../tools/build-places.mjs';
 import {studyRow,scopeTitle} from '../apps/asset-lab/study-scopes.js';
-import {kosicePhotos} from '../kosice/inventory.mjs';
+import {kosicePhotos} from '../places/sk/localities/kosice/inventory.mjs';
 import {readPairs, readSources} from '../research/find.mjs';
 import {copyLabFiles} from '../tools/lab-files.mjs';
 
@@ -49,8 +49,8 @@ test('Košice studies link only screened records and leave model periods open',(
 
 test('town observations and survey instructions link back to the register',()=>{
   const research=new Set(readPairs().map(({en})=>en.id));
-  for (const file of ['.agents/skills/research-evidence/references/ground-surveys.md','evidence/README.md','kosice/evidence/README.md',
-                      'kosice/periods/1910.md','kosice/periods/2026.md']) {
+  for (const file of ['.agents/skills/research-evidence/references/ground-surveys.md','evidence/README.md','evidence/collections/kosice/README.md',
+                      'places/sk/localities/kosice/periods/1910.md','places/sk/localities/kosice/periods/2026.md']) {
     const text=read(file);
     for (const [id] of text.matchAll(/\b(?:MP-\d+|LM-KE\d+)\b/g))
       assert(research.has(id),file+' cites '+id);

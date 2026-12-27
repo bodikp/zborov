@@ -6,7 +6,7 @@
 
 [Site layout](.agents/skills/world-building/references/site-layout.md) · [Files and scope](.agents/skills/world-building/references/deliverables.md) · [Slovakia](places/sk/README.md) · [Current visits](docs/worlds.md) · [Visual review](.agents/skills/review-reconstruction/SKILL.md) · [Build and publish](.agents/skills/publish-world/SKILL.md)
 
-[Zborov evidence](evidence/README.md) · [Košice Old Town](kosice/evidence/README.md) · [Build both sites and review the module boundaries](.agents/skills/assemble-world/references/integration.md)
+[Zborov evidence](evidence/README.md) · [Košice Old Town](evidence/collections/kosice/README.md) · [Build both sites and review the module boundaries](.agents/skills/assemble-world/references/integration.md)
 
 [Open the public Asset Lab](https://zborov-lab.bodikp.chatgpt.site/) to inspect procedural 3D assets, compare them with photographs and explore outdoor scenes. Use the workspace tabs to find the following studies.
 
@@ -15,7 +15,7 @@
 | Places | [Shared studies and town evidence](https://zborov-lab.bodikp.chatgpt.site/places.html) for Zborov and Košice. |
 | Photos | [Zborov](https://zborov-lab.bodikp.chatgpt.site/photos.html), [Bardejov district](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=bardejov) or [Košice](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=kosice). Search the selected inventory by ID, period or subject. |
 | Assets | [Landmarks](https://zborov-lab.bodikp.chatgpt.site/#landmarks/sophia/orbit), houses, objects, vegetation, ground and materials. Search by English or Slovak name. Use the filters for camera registrations, photo references and baked lighting. |
-| Scenes | [Košice · Cathedral square](https://zborov-lab.bodikp.chatgpt.site/square.html#square) with [street and landmark evidence](kosice/square.md). [Village locations](https://zborov-lab.bodikp.chatgpt.site/world/?scene#sophia), castle, streets, construction bays, farmsteads, landscapes and integration tests. Filter by scope and era. [Zborov street studies](places/sk/localities/zborov/README.md) cover the street atlas, the whole of Duklianska and a five-house comparison. Fictional walks are separate. |
+| Scenes | [Košice · Cathedral square](https://zborov-lab.bodikp.chatgpt.site/square.html#square) with [street and landmark evidence](scenes/locations/kosice/cathedral-square/2026/README.md). [Village locations](https://zborov-lab.bodikp.chatgpt.site/world/?scene#sophia), castle, streets, construction bays, farmsteads, landscapes and integration tests. Filter by scope and era. [Zborov street studies](places/sk/localities/zborov/README.md) cover the street atlas, the whole of Duklianska and a five-house comparison. Fictional walks are separate. |
 | Map | [North-up plan](https://zborov-lab.bodikp.chatgpt.site/world/), 3D and [Review](https://zborov-lab.bodikp.chatgpt.site/world/#review/sophia/R38). Search by location, survey feature ID, street address or registered camera. The plan and review work without WebGL 2. |
 | Benchmarks | [Choose a test](https://zborov-lab.bodikp.chatgpt.site/#benchmarks). Device baseline, orchard detail and canopy walk have dedicated plans. The current-view test uses Live stats. The street entries lead to their original tools. |
 

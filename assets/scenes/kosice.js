@@ -8,8 +8,8 @@ import {buildElisabeth} from '../architecture/ke-elisabeth.js';
 import {civicLibrary} from '../materials/civic.js';
 import {gardenTree} from '../vegetation/study-tree.js';
 import {shrub} from '../vegetation/shrubs.js';
-import {trees,lawns} from '../../kosice/plan.js';
-import {houses} from '../../kosice/fronts.js';
+import {trees,lawns} from '../../places/sk/localities/kosice/plan.js';
+import {houses} from '../../places/sk/localities/kosice/fronts.js';
 
 export const square={id:'ke-square',en:'Cathedral square',sk:'Hlavné námestie',year:2026,centre:[44,0,-9],size:200};
 export const shots={

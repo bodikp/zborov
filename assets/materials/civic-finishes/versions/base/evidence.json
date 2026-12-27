@@ -1,0 +1,19 @@
+{
+  "sources": [
+    {
+      "id": "KE-WM-192132",
+      "use": "support",
+      "limits": "Appearance and surface distribution only. No measured reflectance."
+    },
+    {
+      "id": "KE-WM-130153898",
+      "use": "support",
+      "limits": "Appearance and surface distribution only. No measured reflectance."
+    },
+    {
+      "id": "KE-WM-131202490",
+      "use": "support",
+      "limits": "Appearance and surface distribution only. No measured reflectance."
+    }
+  ]
+}

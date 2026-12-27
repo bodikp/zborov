@@ -7,9 +7,10 @@ import {elisabeth} from '../assets/architecture/ke-elisabeth.js';
 import {resolveFront,types} from '../assets/architecture/townhouse.js';
 import {civicTile,civicFinishes} from '../assets/materials/civic.js';
 import {frontageView} from '../apps/asset-lab/square-camera.js';
-import {houses} from '../kosice/fronts.js';
-import {lines,trees} from '../kosice/plan.js';
-import {kosicePhotos} from '../kosice/inventory.mjs';
+import {houses} from '../places/sk/localities/kosice/fronts.js';
+import {lines,trees} from '../places/sk/localities/kosice/plan.js';
+import {listedScenes} from '../tools/reconstruction.mjs';
+import {kosicePhotos} from '../places/sk/localities/kosice/inventory.mjs';
 
 test('Košice uses canonical reviewed photos, including the two nave directions',()=>{
   const {rows,sets}=kosicePhotos();
@@ -27,7 +28,7 @@ test('Košice uses canonical reviewed photos, including the two nave directions'
   assert(shots.organ.eye[0]>shots.organ.target[0]);
   for(const file of ['places.html','catalogue.js']){
     const text=readFileSync(new URL('../apps/asset-lab/'+file,import.meta.url),'utf8');
-    assert(text.includes('square.html#square'));
+    assert.equal(listedScenes().filter(s=>s.key==='kosice'&&s.href==='square.html#square').length,1);
     for(const [,key] of text.matchAll(/square\.html#(\w+)/g))
       assert(Object.hasOwn(shots,key)||key==='finishes',key);
   }

@@ -2,8 +2,8 @@ import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {PerspectiveCamera,Vector3,Raycaster} from 'three';
-import {kosicePhotos,readKosice} from '../kosice/inventory.mjs';
-import {cathedralViews,registerCathedral,meanError} from '../kosice/register.mjs';
+import {kosicePhotos,readKosice} from '../places/sk/localities/kosice/inventory.mjs';
+import {cathedralViews,registerCathedral,meanError} from '../places/sk/localities/kosice/register.mjs';
 import {compose,shots} from '../assets/scenes/kosice.js';
 import {cameraRecord,place} from '../apps/asset-lab/landmark-view.js';
 import {cathedral,clamp,siteIndex,project,refine} from '../apps/asset-lab/landmark-camera.js';
@@ -129,7 +129,7 @@ test('cathedral coverage includes every tagged, named, selected and cited refere
     if(!s.name.startsWith('Cathedral · ')||s.name==='Cathedral · all reviewed')continue;
     for(const id of s.ids)expected.add(id);
   }
-  const inventory=readFileSync(new URL('../docs/landmarks/ke-elisabeth/evidence.md',import.meta.url),'utf8');
+  const inventory=readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/evidence.md',import.meta.url),'utf8');
   for(const [,id] of inventory.matchAll(/\[(KE-[A-Z]+-\w+)\]/g))expected.add(id);
   assert.deepEqual(new Set(review.keys()),expected);
   const published=kosicePhotos();
@@ -230,7 +230,7 @@ function checkReview(round,ids){
 }
 
 test('both judgments survive for every camera and renderer of the two original reviews',()=>{
-  const report=readFileSync(new URL('../docs/landmarks/ke-elisabeth/review-2026.md',import.meta.url),'utf8');
+  const report=readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/reviews/review-2026.md',import.meta.url),'utf8');
   const ids=[...Object.keys(shots),...cathedralViews().map(v=>v.id).filter(id=>!(id in addedAngles))];
   const phases=report.split(/^## Phase \d+ · /m).slice(1);
   assert.equal(phases.length,2);
@@ -238,7 +238,7 @@ test('both judgments survive for every camera and renderer of the two original r
 });
 
 test('five cathedral rounds compare both renderers, ending with every current camera',()=>{
-  const report=readFileSync(new URL('../docs/landmarks/ke-elisabeth/rounds-2026.md',import.meta.url),'utf8');
+  const report=readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/reviews/rounds-2026.md',import.meta.url),'utf8');
   const rounds=report.split(/^## Round \d+ · /m).slice(1);
   const views=cathedralViews().map(v=>v.id);
   const focus=[

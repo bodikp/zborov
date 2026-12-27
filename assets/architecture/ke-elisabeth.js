@@ -1,4 +1,4 @@
-// Košice Old Town frame. See docs/landmarks/ke-elisabeth/versions/2026.md.
+// Košice Old Town frame. See places/sk/localities/kosice/landmarks/ke-elisabeth/versions/2026/brief.md.
 // First-cycle height grids and roof parts constrain the silhouette. Profiles,
 // openings and the nave section are a provisional photo-based interpretation.
 import {interior} from './ke-elisabeth-interior.js';
@@ -6,7 +6,7 @@ import {elevation,turn,wall,hip} from './stonework.js';
 
 export const elisabeth={id:'ke-elisabeth',en:'St Elisabeth Cathedral',sk:'Dóm svätej Alžbety',
   year:2026,way:22895889,anchors:{west:[16,0,-9.5],crossing:[38.7,0,-9.5],
-    tower:[20,59,-21.8],altar:[64,0,-9.5]},inventory:'docs/landmarks/ke-elisabeth/evidence.md'};
+    tower:[20,59,-21.8],altar:[64,0,-9.5]},inventory:'places/sk/localities/kosice/landmarks/ke-elisabeth/evidence.md'};
 const stone='dressedCourse',pale=0xd4c8b4,trim=0xe8dec6,base=0x97887a,dark=0x665749,
   glass=0x293b42,bronze=0x413933,gold=0xdca843,pi=Math.PI;
 const face=(b,x,z,a)=>elevation(b,wall(x,z,a));

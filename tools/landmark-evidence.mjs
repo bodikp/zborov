@@ -2,8 +2,8 @@
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {cathedralViews} from '../kosice/register.mjs';
-import {readKosice} from '../kosice/inventory.mjs';
+import {cathedralViews} from '../places/sk/localities/kosice/register.mjs';
+import {readKosice} from '../places/sk/localities/kosice/inventory.mjs';
 import {readSources} from '../research/find.mjs';
 import {studies} from '../assets/scenes/heritage.js';
 import {registerLandmarks} from './landmark-register.mjs';

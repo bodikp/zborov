@@ -1,5 +1,5 @@
 // Standalone review copy. Only the selected source photograph needs a network.
-import {cathedralViews} from '../kosice/register.mjs';
+import {cathedralViews} from '../places/sk/localities/kosice/register.mjs';
 import {build} from 'esbuild';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';

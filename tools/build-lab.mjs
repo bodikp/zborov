@@ -23,7 +23,7 @@ await copy('bardejov/evidence/coverage.csv','bardejov-coverage.csv');
 const {packStudies}=await import('./study-plates.mjs');
 packStudies();
 packStudies(Object.keys((await import('../assets/scenes/property-studies.js')).studies),true);
-for(const name of ['fronts','plan'])await copy('kosice/'+name+'.js','kosice/'+name+'.js');
+for(const name of ['fronts','plan'])await copy('places/sk/localities/kosice/'+name+'.js','places/sk/localities/kosice/'+name+'.js');
 (await import('./square-plates.mjs')).packSquare();
 await copy('packages/renderer/diagnostics.js','renderer/diagnostics.js');
 await copy('packages/renderer/runtime.js','renderer/runtime.js');

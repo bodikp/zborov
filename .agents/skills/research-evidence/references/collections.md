@@ -31,7 +31,7 @@ The table shape for existing data is illustrated below.
 
 ## Other inventories
 
-The [district inventory](../../../../bardejov/evidence/README.md) keeps a sample separate from Zborov. A village name can be a camera location or a comparison. Keep those uses distinct from direct evidence of an address. The [Košice register](../../../../kosice/evidence/README.md) uses its own canonical KE IDs directly. Native IDs and source locators remain authoritative. An offline link check says nothing about image availability or accuracy.
+The [district inventory](../../../../bardejov/evidence/README.md) keeps a sample separate from Zborov. A village name can be a camera location or a comparison. Keep those uses distinct from direct evidence of an address. The [Košice register](../../../../evidence/collections/kosice/README.md) uses its own canonical KE IDs directly. Native IDs and source locators remain authoritative. An offline link check says nothing about image availability or accuracy.
 
 For [the existing survey](../../../../evidence/survey/README.md), `npm run build:images` and `node --test tests/studies.test.js tests/survey.test.js` check inventories. See [survey plates](../../create-building-template/references/houses.md#reproduce-a-review) for rendering.
 
@@ -45,7 +45,7 @@ Use `periods` for historical applicability. An empty list leaves it open. A mode
 
 Use canonical KE IDs directly. Keep archive duplicates as aliases with references and identify actual crops via `cropOf`. Preserve original names, captions, dates and conflicting identifications. Use English tags for discovery. Mark inspection only after looking at the image. Retain individual copies in the ledger, grouped by exposure. Link subjects and periods locally. Register a separate publication where its text matters. Preserve an independent view from another visit.
 
-From the repository root, `node kosice/inventory.mjs` checks the inventory. Add `--html` for a local catalogue in `kosice/kosice.html`. If needed, serve that directory locally with `python3 -m http.server 8006 --bind 127.0.0.1 --directory kosice`. Publisher previews use the network.
+From the repository root, `node places/sk/localities/kosice/inventory.mjs` checks the inventory. Add `--html` for a local catalogue in `places/sk/localities/kosice/kosice.html`. If needed, serve that directory locally with `python3 -m http.server 8006 --bind 127.0.0.1 --directory kosice`. Publisher previews use the network.
 
 ## Example observation
 

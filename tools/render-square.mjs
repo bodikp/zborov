@@ -12,7 +12,7 @@ let selection=shots;
 if(registered){
   request.shift();
   process.env.SQUARE_REGISTERED='1';
-  const {cathedralViews}=await import('../kosice/register.mjs');
+  const {cathedralViews}=await import('../places/sk/localities/kosice/register.mjs');
   const {cameraRecord}=await import('../apps/asset-lab/landmark-view.js');
   selection=Object.fromEntries(cathedralViews().map(v=>[v.id,cameraRecord(v,v,v.points?'Fitted':'Estimated').camera]));
 }

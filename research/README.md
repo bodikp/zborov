@@ -2,7 +2,7 @@
 
 **English** · [Slovenčina](sk/README.md) · [Using sources in a model](../.agents/skills/research-evidence/SKILL.md)
 
-Public sources for Zborov, Bardejov district, Košice and wider comparisons. See the [Slovakia index](../places/sk/README.md) for local inventories and [which records to add here](../.agents/skills/research-evidence/SKILL.md#source-collection). Search Košice photographs in the [local collection](../kosice/README.md). Each record keeps the original links, their context and a stable ID. Photographs, scans, videos and other source files stay with their publishers.
+Public sources for Zborov, Bardejov district, Košice and wider comparisons. See the [Slovakia index](../places/sk/README.md) for local inventories and [which records to add here](../.agents/skills/research-evidence/SKILL.md#source-collection). Search Košice photographs in the [local collection](../places/sk/localities/kosice/README.md). Each record keeps the original links, their context and a stable ID. Photographs, scans, videos and other source files stay with their publishers.
 
 [Browse Photos in Lab](https://zborov-lab.bodikp.chatgpt.site/photos.html) · [Photo inventory and editing guide](../evidence/images/README.md)
 

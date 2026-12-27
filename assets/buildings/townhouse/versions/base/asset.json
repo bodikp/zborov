@@ -1,0 +1,33 @@
+{
+  "id": "townhouse",
+  "version": "base",
+  "kind": "buildings",
+  "entry": {
+    "path": "../../../../architecture/townhouse.js",
+    "export": "buildFront"
+  },
+  "parameters": {
+    "type": {
+      "choices": [
+        "merchant",
+        "tenement",
+        "palace",
+        "plain"
+      ]
+    },
+    "line": {
+      "type": "two ordered XZ points",
+      "unit": "m"
+    },
+    "depth": {
+      "unit": "m",
+      "default": 14,
+      "minExclusive": 1
+    },
+    "overrides": {
+      "type": "frontage spec",
+      "defaults": "resolveFront, types"
+    }
+  },
+  "dependencies": []
+}

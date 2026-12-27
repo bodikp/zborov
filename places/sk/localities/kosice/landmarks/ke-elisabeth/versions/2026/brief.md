@@ -1,0 +1,62 @@
+---
+id: sk.kosice.ke-elisabeth
+version: 2026
+era: "2026"
+scope: sk.kosice.ke-elisabeth
+viewing: close
+target:
+  accuracy: 3
+  realism: 3
+  coverage: 2
+---
+
+# St Elisabeth · 2026 target
+
+[Inventory](../../evidence.md) · [Old Town](../../../../periods/2026.md) · Lab study · provisional geometry
+
+## Parity brief
+
+Judge the whole cathedral and its setting as they would appear in 2026, inside and out. Check every reference, including the crypt, towers, furnishings, people and temporary works. Record differences, uncertainty and missing views. Judge photographic realism and resemblance separately.
+
+## Source selection
+
+[Selection](evidence.json) · [Review](review.md) · [Matched views](cameras.json) · [Model](asset.json)
+
+The selection records each use and its limits. Only the listed comparison cameras support overlay. The targets above guide the next review.
+
+
+## Decisions
+
+| Feature | Sources | Model choice | Confidence and reason | Verification or gap |
+| --- | --- | --- | --- | --- |
+| Floor plan | LM-KE01 | Work in the rebuilt five-aisle state. Keep the crypt as a separate space below the north aisle. | Strong chronology, unknown levels and lateral spacing | Check a dated measured section before cutting the floor or connecting stairs. |
+| Main axis | KE-WM-43591043 KE-FM-335231 KE-FM-335233 | Use one nave shell for both directions. Mark the pulpit on the left facing the altar, the three gallery arches behind. | Moderate for relationships repeated across visits, low for scale | Measure clear pier spacing and one independent height. Reserve the oblique view for reprojection. |
+| Movable objects | KE-WM-43591043 KE-FM-335231 | Use dark pew rows to indicate scale. Leave pews, lights and signs out of the geometric fit. | Layouts sampled years before the target | Obtain a contemporary walk-through before fixing the 2026 arrangement. |
+| Envelope | MP-180 LM-KE02 KE-WM-192132 KE-WM-10959273 | Use a cruciform shell with staggered west towers, lower aisles, a polygonal east end and a crossing spire. | Moderate for relative form. Low for exact levels. | Check roof planes against classified returns and a measured section. |
+| Pattern and silhouette | KE-WM-192154 KE-WM-11314727 KE-WM-11119443 | Model the dark and gold lantern, gable tracery and patterned courses as separate components. | Moderate for motif. Repeat size inferred. | Check silhouette and material scale at street level. |
+| Entry | KE-WM-11083245 KE-WM-11314642 | Keep paired doors to the north. Recheck the other entrances separately. | Moderate for portal type, low for depth | Obtain rectified elevations. |
+| Section | MP-096 MP-166 MP-181 MP-182 MP-183 MP-180 LM-KE02 | Set the ridge at 33.25 m from the four slope fits and crossing tip to 48 m. Separate porch, transept and lower lateral chapels. | Good for broad slopes, low for small peaks and thickness. | Check the 36 m definition against a modern measured plan. |
+| Portals | KE-WM-11118762 KE-WM-11118773 KE-WM-11118786 KE-WM-11083245 KE-WM-8189793 KE-WM-11395408 | North stepped relief, west three entrances and south recessed porch with pendant. | Strong on grouping, inferred framing and figure masses. | Check door depth and surrounds from lateral shots. |
+| Roof perimeter | KE-WM-10916088 KE-WM-11119484 KE-WM-192136 KE-WM-11372359 | Set clocks on the dark cap, articulate the lower tower and sanctuary supports. | Moderate for rhythm. | Verify selected tiers and weathering. |
+| Vaults | KE-WM-11119311 KE-DSA-34 KE-FM-335227 KE-WM-82658971 KE-WM-43598855 | Lower aisle bays, crossing star and east net with radial end. | Pattern evidence, conjectural web sections. | Find post-1896 survey. |
+| Fittings | KE-WM-43591043 KE-WM-43599052 KE-WM-62898223 KE-WM-131361300 KE-FM-335234 | Open organ centre, twin spires, winged altar and pale pulpit with separate canopy. | Good for placement, conjectural carvings. | Check case recess against the two gallery close-ups. |
+| Southern gallery | LM-KE02 KE-WM-11314964 KE-WM-11355024 | Sketch paired flights and landing in the southern arm. | Low for dimensions and exact position. | No walkable access or continuation to attic. |
+| Short tower roof | KE-WM-192132 KE-WM-11372359 KE-WM-54777718 KE-WM-57105590 KE-WM-43569501 KE-WM-64118200 KE-WM-64118203 KE-DSA-23 | Use a cool grey cap above a lighter stone upper stage. | The 2013 and 2015 views favour grey. The two 2017 views differ in light. The material and date of work are uncertain. | Keep the red discrepancy visible against 2004 and 2010. Seek a dated 2026 roof detail. |
+| Clock and gable | KE-DSA-18 KE-DSA-20 KE-DSA-37 KE-WM-64118197 | Seat the dials against the slope of the cap. Model the gilded crest, hour marks, lantern, gable ribs and roof courses. | High for motifs, inferred scale. | Check the fine shields and lantern in a nearer elevation. |
+| Surface and relief | KE-WM-180760604 KE-WM-10916088 KE-WM-11314727 KE-WM-11119443 KE-WM-11083245 | Vary the masonry by course, deepen mouldings, break up the tiles and add carved bands. | Moderate for pattern, low for material response. | Check joint scale on a second building and on the dark tower. |
+| Floor and fittings | KE-DSA-07 KE-DSA-09 KE-WM-192143 KE-WM-192168 KE-FM-335231 KE-WM-43591043 | Diagonal paving, chair pads, hanging oval, bronze chandelier and pendants. | Repeated motifs, estimated depths. | Check floor sheen and position along both axes. |
+| Screens and stair | KE-DSA-26 KE-WM-43674207 KE-WM-41185457 KE-FM-335235 | Deepen organ recess, articulate pipes, stair and canopy. | Moderate for silhouettes. | Check the canopy underside separately from the pulpit rim. |
+| Chancel | KE-DSA-30 KE-DSA-31 KE-DSA-32 KE-FM-335230 KE-WM-43587403 | Open festive wings, three carved silhouettes, pierced crown and luminous glass. Record the Passion and Advent states separately. | Panel count well supported. Artwork and light transmission approximate. | Check against the eastward nave and close altar. |
+| Lower and upper rooms | KE-WM-41185492 KE-WM-81303443 KE-WM-11243155 KE-WM-11119496 KE-FM-335215 KE-FM-335213 | Place the tomb group below the north aisle and bell frame in the tall tower. | Interior studies only. Room levels and access unknown. | Check a measured section before joining floors. |
+| Chapel | KE-DSA-23 KE-WM-1005237 KE-WM-198025179 KE-WM-11372359 | Carry the patterned roof behind the west gable of St Michael’s. Return the arch into the wall and open the side of the belfry visually. | Moderate for contrast. | Compare overlap against the reserved view. |
+| Door ironwork and sculpture | KE-WM-11083245 KE-WM-64118206 KE-WM-11118762 KE-WM-73485574 KE-WM-11119443 | Connect stepped panels to two scenes above cusped northern doors. Place the south grille inside the porch. | Clear grouping and outline. Relief poses and gate state estimated. | Check the lower northern register and south boss separately. |
+| Clock seating | KE-DSA-18 KE-DSA-20 KE-WM-192136 KE-WM-192154 | Use a shallow rake and stepped cornice under each clock. | Oblique, no measured angle. | Retain visible dials from below without a projecting drum. |
+| Interior joins | KE-FM-335227 KE-DSA-34 KE-WM-43591043 KE-FM-335233 | Join transept arches to the actual aisle web. Return the plaster up to the high lights. Separate the chandelier from the oval in depth. | Pattern visible. Spring heights and lamp suspension inferred. | Check both sightlines for breaks, lighting and occlusion. |
+| West loft | KE-DSA-26 KE-WM-43674207 KE-WM-43599052 KE-WM-62898223 | Raise the sill of the upper light, extend the lower window and lower the central pipe heads. Add cusped parapet and raised gallery gables. | Relative occlusion only. | Check the narrow arc of glass independently from case colour. |
+| Rooms and stair | KE-WM-11243155 KE-WM-81312446 KE-WM-81303443 KE-WM-41185465 KE-WM-11314964 KE-WM-57758781 KE-FM-335215 | Place a fourth warm tomb to the right of the trio. Join treads to a pierced stair screen. Brace the two main bells. | Fourth tomb visible in part. Positions and vertical levels inferred. | Keep the crypt gate and access route unresolved. Check stair turns and bell suspension in obliques. |
+| West approach and dial | KE-WM-192136 KE-WM-41185517 KE-WM-11314642 KE-WM-43569501 KE-WM-93843435 | Open the stacked side bays beside the west gable. Add a separate low dial on the north face, the tall portal niche and the street walls. | Positions relative to the tower supported. Projections and western street extensions approximate. | Compare corner against axial views without moving registered stations. |
+| Stair and lower floor | KE-WM-11314964 KE-WM-41185465 KE-WM-81303443 KE-WM-11243155 | Narrow the metal edges and return the pierced screen above the landing. Use quieter limestone squares below ground. | The upper screen is visible. The continuation and tile dimensions are inferred. | Compare the landing in plan with the view from the nave. Check paving in both crypt views. |
+
+## Review
+
+[Findings, limitations and review history](review.md)

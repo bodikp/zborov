@@ -1,4 +1,4 @@
-import {cathedralViews} from '../kosice/register.mjs';
+import {cathedralViews} from '../places/sk/localities/kosice/register.mjs';
 import {build} from 'esbuild';
 import {cp, mkdir, writeFile, readFile, rm} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';

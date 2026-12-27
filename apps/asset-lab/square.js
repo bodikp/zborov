@@ -1,8 +1,8 @@
 import {shots} from './assets/scenes/kosice.js';
 import {resolveFront,types} from './assets/architecture/townhouse.js';
 import {civicFinishes,civicTile} from './assets/materials/civic.js';
-import {lawns} from './kosice/plan.js';
-import {houses} from './kosice/fronts.js';
+import {lawns} from './places/sk/localities/kosice/plan.js';
+import {houses} from './places/sk/localities/kosice/fronts.js';
 
 const $=id=>document.getElementById(id);
 const node=(tag,text)=>{
