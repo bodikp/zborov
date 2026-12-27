@@ -3,6 +3,7 @@
 import {identify} from './ke-elisabeth-parts.js';
 import {moulding,ogee} from './gothic.js';
 import {choirVault} from './ke-elisabeth-vaults.js';
+import {oratory,stairFront} from './ke-elisabeth-oratory.js';
 import {fittings} from './ke-elisabeth-fittings.js';
 import {turn,elevation,wall} from './stonework.js';
 const bronze=0x70543b,stone='bandStone',chalk=0xe6e1d8,ash=0x9e948e,grey=0x817773,
@@ -657,56 +658,12 @@ function pulpit(batch){
 
 function southGallery(batch){
   const d=elevation(batch),x=38.6,z=3.91;
-  for(const s of [-1,1])d.box(stone,chalk,x+s*3.56,7.48,z,3.09,.46,3.11);
-  for(const s of [-1,1])d.box(stone,chalk,x,7.48,z+s*1.28,4.04,.46,.55);
-  for(let i=-4;i<=1;i++)face(batch,x+i*1.09,2.33,pi).ring(stone,ash,0,8.22,0,.51,.11);
-  d.box(stone,chalk,x,8.76,2.34,10.22,.12,.32);
-  // The stair sits beside the oratory. Keep its opening clear of the
-  // gallery slab and distinguish the crucifix from the stair handrail.
-  const g=face(batch,x+3.33,2.32,pi);
-  g.box('skim',chalk,0,5.68,0,3.75,3.64,.27);
-  g.arch('boards',ebony,0,.14,.18,3.49,4.6,1.26,.17,ash,false);
-  g.box('joinery',wood,0,1.38,.3,3.38,2.44,.24);
-  for(let i=-2;i<=2;i++)g.box('joinery',ebony,i*.687,1.37,.432,.51,2.18,.034);
-  g.pane('skim',0xad8b59,0,6.3,.16,3.54,1.59);
-  g.pane('skim',0xdcc596,0,6.3,.18,3.39,1.44);
-  // Bound the inscription panel without inventing lettering.
-  for(const s of [-1,1]){
-    g.box('skim',chalk,0,6.29+s*.859,.203,3.617,.079,.133);
-    g.box('skim',chalk,s*1.826,6.29,.203,.078,1.814,.139);
-  }
-  for(let i=-2;i<=2;i++){
-    g.ring(stone,chalk,i*.74,8.21,.17,.359,.09,14);
-    g.box(stone,ash,i*.74+.347,8.24,.132,.095,1.024,.158);
-  }
-  identify(batch,'interior.gallery.south.calvary');
-  g.box('joinery',ebony,0,10.64,.071,.147,3.84,.176);
-  g.box('joinery',ebony,0,11.67,.071,2.41,.153,.171);
-  figure(batch,g,0,9.76,.18,2.11,0xd1b287);
-  for(const s of [-1,1]){
-    g.strip('joinery',0xb49369,[0,11.19],[s*.991,11.71],.313,.12);
-    figure(batch,g,s*1.181,8.64,.225,1.75,s<0?0x692419:gold);
-  }
-
-  identify(batch,'interior.gallery.south.stair');
-  // The narrower screen visible above the oratory. Only the visible
-  // winding steps are inferred here. Its upper destination is unknown.
-  const stair=face(batch,x+.81,z,pi);
-  turn(batch,x+.81,z,[[7.64,.14],[14.59,.142,chalk]]);
-  for(let k=0;k<8;k++){
-    const a=k*pi/4,f=face(batch,x+.81-Math.sin(a)*1.083,z+Math.cos(a)*1.083,a);
-    f.box(stone,chalk,.454,11.073,0,.119,6.873,.229);
-    for(let j=0;j<4;j++){
-      const y=7.73+1.623*j+k*.023;
-      f.box(stone,ash,0,y,0,1.004,.121,.232);
-      for(const s of [-1,1]){
-        f.strip(stone,chalk,[s*.416,y+1.112],[0,y+1.611],.083,.151);
-        f.strip(stone,chalk,[s*.413,y+.43],[0,y+.056],.083,.113);
-      }
-      f.ring(stone,ash,0,y+1.318,.091,.142,.065,8);
-    }
-  }
-  for(let j=0;j<39;j++){
+  oratory(batch,figure);
+  stairFront(batch);
+  identify(batch,'interior.gallery.south.stair.upper');
+  const stair=face(batch,39.15,z,pi);
+  turn(batch,39.15,z,[[7.64,.14],[15.4,.142,chalk]]);
+  for(let j=0;j<45;j++){
     const y=7.75+j*.17,p=(a,r,h)=>[Math.cos(a*pi/6)*r,y+h,Math.sin(a*pi/6)*r];
     stair.quad('skim',chalk,p(j,.134,0),p(j,1.059,0),p(j+1,1.059,0),p(j+1,.134,0));
     stair.quad('skim',ash,p(j,.134,-.17),p(j,1.059,-.17),p(j,1.059,0),p(j,.134,0));
@@ -714,6 +671,7 @@ function southGallery(batch){
   }
   // One plan edge for both sides of each joint. The centre narrows into
   // the winders at the two posts. Five common landings include the top.
+  identify(batch,'interior.gallery.south.stair');
   const seam=(s,j,y)=>[x+s*[.32,.427,.49][Math.abs(j)],y,z+[0,.481,.866][Math.abs(j)]*Math.sign(j)];
   const tread='skim',limestone=0xc3b8a8,lip=0x83654e;
   for(let i=0;i<=4;i++){
@@ -730,12 +688,11 @@ function southGallery(batch){
       d.quad('metal',lip,a,b,[b[0],b[1],b[2]+t*.039],[x,a[1],a[2]+t*.039]);
     }
   }
-  // Pierced stone screen, six thin posts and a continuous sill per tier.
-  for(const side of [-1,1]){
-    const rail=face(batch,x,z+side*1.073,pi);
+  // The rear return appears behind the common landing in KE-WM-11314964.
+  {
+    const rail=face(batch,x,z+1.073,pi);
     for(let j=0;j<4;j++){
       const y=1.92*j;
-      if(side<0&&j===0)continue;
       for(const h of [y+.065,y+1.84])rail.box(stone,ash,0,h,0,3.98,.173,.21);
       for(let k=-2;k<=2;k++){
         const u=k*.782;
@@ -768,7 +725,7 @@ function southGallery(batch){
       // the six cut-back vertices beside the common landing.
       const nose=(r,t)=>p(0,r,.005).map((a,j)=>a+(p(1,r,.005)[j]-a)*t);
       d.quad('metal',lip,nose(.182,0),nose(1,0),nose(1,.049),nose(.182,.19));
-      if(i%12>=2&&i%12<10){
+      if(i%12>=2&&i%12<7){
         const [b,,c]=p(0,.95);
         turn(batch,b,c,[[y,.057],[y+.94,.057,chalk,tread]],6);
         for(const h of [.813,.94])d.quad(tread,ash,p(0,.91,h),p(0,1,h),p(1,1,h+.16),p(1,.91,h+.16));

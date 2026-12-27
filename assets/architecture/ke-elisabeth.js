@@ -972,7 +972,18 @@ function aisle(batch,points){
     // Interior lights are the inward faces of the same bays.
     if(!blind)lancet(face(batch,...mid,angle+pi),0,2.2,.57,w*.52,8.06,2,0x93613b);
     const roof=p=>[p[0],12.15,p[1]];
-    d.quad('standing',0x61504a,roof(a),roof(b),inner(b),inner(a));
+    // The porch is narrower than the transept behind it. End both
+    // adjoining roof sheets at the step in plan instead of carrying a
+    // strip of standing seam through the oratory vault.
+    const atReturn=(p,z)=>[p[0],12.15+2.1*(p[1]-z)/(p[1]-edge),z];
+    if((points===aisles[0]&&j===points.length-1)||(points===aisles[1]&&j===1)){
+      const inside=points===aisles[0]?33.388:44.012;
+      const bend=p=>atReturn(p,6.405);
+      const stop=p=>[inside,bend(p)[1],6.405];
+      d.quad('standing',0x61504a,roof(a),roof(b),bend(b),bend(a));
+      if(points===aisles[0])d.quad('standing',0x61504a,bend(a),stop(b),inner([inside]),inner(a));
+      else d.quad('standing',0x61504a,stop(a),bend(b),inner(b),inner([inside]));
+    }else d.quad('standing',0x61504a,roof(a),roof(b),inner(b),inner(a));
     const floor=p=>[p[0],.06,p[1]],back=p=>[p[0],.06,edge];
     d.quad('diagonalFlags',0xffffff,floor(a),floor(b),back(b),back(a));
   }

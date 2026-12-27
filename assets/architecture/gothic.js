@@ -69,3 +69,27 @@ export function leafBoss(d,[x,y,z],r=.214,colour=0xe5dbcb){
     }
   }
 }
+
+// Cut a cusped opening through both sides of a stone slab. Each ring
+// follows the same radial stations from a point below the cusps. A
+// rectangular surround lets adjoining panels meet along a common edge.
+export function cuspedLight(f,x,y,w,h,depth,colour=0xe3d9c2){
+  const path=[[0,1],[.18,.959],[.3,.914],[.332,.868],[.314,.825],[.215,.79],
+    [.492,.79],[.674,.762],[.79,.716],[.81,.663],[.81,0],[0,0]];
+  const outer=[[0,1.138],[.216,1.138],[.43,1.138],[.65,1.138],[.86,1.138],[1,1.138],
+    [1,.978],[1,.857],[1,.765],[1,.66],[1,-.062],[0,-.062]];
+  for(const s of [-1,1]){
+    const at=(i,a,z)=>{
+      const [u,v]=path[i],[p,q]=outer[i];
+      return [x+s*w*.5*(u+a*(p-u)),y+h*(v+a*(q-v)),z];
+    };
+    const levels=[[-depth*.5,1],[-depth*.5,.19],[-depth*.26,0],
+      [depth*.21,0],[depth*.39,.15],[depth*.36,.27],[depth*.53,.42],[depth*.53,.54],[depth*.46,.71],[depth*.46,1]];
+    for(let i=1;i<path.length;i++)for(let j=1;j<levels.length;j++){
+      const [a,b]=levels[j-1],[c,d]=levels[j];
+      const shade=[.71,.54,.4,.74,.5,.91,1,.8,.97][j-1];
+      f.quad('carvedStone',colour,at(i-1,b,a),at(i,b,a),at(i,d,c),at(i-1,d,c),
+        [shade,shade,shade,shade]);
+    }
+  }
+}

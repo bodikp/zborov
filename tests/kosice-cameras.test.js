@@ -129,6 +129,19 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
       ray.setFromCamera({x:2*x/704-1,y:1-2*y/528},lens);
       assert.match(ray.intersectObject(church)[0].object.name,/dressedCourse|bandStone/);
     }
+    // The sloping aisle roof used to enter the oratory bay. The upper
+    // doorway should see the recessed tympanum, and a ray through the
+    // open stair screen should reach the back lining beyond the winders.
+    const stair=views.find(v=>v.id==='KE-WM-41185465');
+    place(lens,cathedral,stair.pose,stair.aspect);
+    for(const [x,y,suffix] of [[91,98,'.canopy'],[110,375,'.entrance'],
+      [288,338,'.stair.screen'],[151,154,'.calvary'],[260,423,'']]){
+      const ray=new Raycaster();
+      ray.setFromCamera({x:2*x/369-1,y:1-2*y*stair.aspect/369},lens);
+      const [hit]=ray.intersectObject(church);
+      assert.equal(partAt(hit),cathedralId+'.interior.gallery.south'+suffix);
+      if(!suffix)assert(hit.point.z>5);
+    }
     // Sample both directions clear of the crossing, turrets and eaves.
     for(const x of [28,53])for(const sign of [-1,1])for(const run of [1,2,3,4]){
       const p=new Vector3(x,65,-9.5+sign*run);
