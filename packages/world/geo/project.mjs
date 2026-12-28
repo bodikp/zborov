@@ -24,6 +24,10 @@ let e=estates[2026]
 assert.equal(e.reduced,0)
 assert.equal(e.accepted.length,new Set(e.accepted.map(r=>r.id)).size)
 assert.equal(e.accepted.length,1714)
+for(const {id,coveredBy} of e.accepted)if(coveredBy){
+ assert(!poses[id]&&poses[coveredBy]?.faces.length,id)
+ poses[id]={coveredBy}
+}
 const decks=bridges.filter(o=>o.year===2026).map(b=>[b.id,b.len,b.w,b.y,b.rise])
 assert.equal(decks.length,13)
 const plots=e.fences.filter(o=>o.plot!==undefined)

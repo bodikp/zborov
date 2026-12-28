@@ -158,7 +158,7 @@ test('every Duklianska survey way resolves from the raw lot, with no intersectin
  assert.equal(lots.filter(p=>p.height).length,15)
  assert.equal(homes.filter(p=>p.pair).length,14)
  const templates=homes.filter(p=>p.house.template)
- assert.equal(templates.length,27)
+ assert.equal(templates.length,23)
  assert.equal(new Set(templates.map(p=>p.house.template)).size,4)
  const corners=p=>p.house?[[1,1],[1,-1],[-1,-1],[-1,1]].map(([i,j])=>lotPoint(p,i*p.w/2,j*p.d/2)):p.ring
  for(const p of homes){
@@ -201,8 +201,8 @@ test('the surveyed pair shares a ridge and only the blue wall has a visible entr
 test('current paths reach the entrance apron and both No. 28 gates are connected',()=>{
  const runs=accessPlan(true)
  const entries=runs.filter(r=>r.stairs)
- assert.equal(entries.length,properties.size-1)
- assert.deepEqual(new Set(entries.map(r=>r.stairs)),new Set([...properties.values()].filter(p=>p.number!==2).map(p=>p.number)))
+ assert.equal(entries.length,properties.size-2)
+ assert.deepEqual(new Set(entries.map(r=>r.stairs)),new Set([...properties.values()].filter(p=>![2,8].includes(p.number)).map(p=>p.number)))
  for(const r of entries){
    const p=[...properties.values()].find(p=>p.number===r.stairs)
    const [x,z]=p.entry??grid(...apron(p)),[[a,b],[c,d]]=r.sections.at(-1)
@@ -212,5 +212,45 @@ test('current paths reach the entrance apron and both No. 28 gates are connected
  for(const [i,gate] of [gates.drive28,gates.walk28].entries()){
    const path=runs.find(r=>!r.link&&r.gate===gate)
    assert(link.sections[i].every(v=>path.sections.flat().includes(v)))
+ }
+})
+
+test('side flights connect the exposed gable to a clear paved route',()=>{
+ const runs=accessPlan(true)
+ const quads=r=>r.sections.slice(1).map((end,i)=>[...r.sections[i],...end.toReversed()])
+ // Separating axes of the convex paving strips and the fitted walls.
+ function separate(a,b){
+   return [a,b].some(poly=>poly.some(([x,z],i)=>{
+     const [u,v]=poly[(i+1)%poly.length]
+     const span=ring=>ring.map(([s,t])=>s*(v-z)-t*(u-x))
+     const p=span(a),q=span(b)
+     return Math.max(...p)<=Math.min(...q)+1e-6||Math.max(...q)<=Math.min(...p)+1e-6
+   }))
+ }
+ const homes=[...properties.values()].filter(p=>p.house)
+ for(const p of homes.filter(p=>p.layout)){
+   assert(!p.house.template)
+   for(const id of p.layout.views)assert(frames.some(f=>f.id===id&&f.source==='Panoramax'),id)
+   const {entrance}=construct(p)
+   if(!p.layout.side)continue
+   const {steps,sign}=p.layout.side
+   assert(Math.abs(entrance.point[1]-steps*.16)<1e-6)
+   const [x,z]=apron(p)
+   assert(Math.hypot(x-entrance.apron[0],z-entrance.apron[2])<1e-6)
+   const run=runs.find(r=>r.stairs===p.number)
+   const [a,b]=run.sections.at(-1)
+   assert(Math.abs((a[0]-b[0])*Math.cos(p.a)-(a[1]-b[1])*Math.sin(p.a))<1e-6)
+   if(p.pair){
+     const q=properties.get(p.pair)
+     assert(sign*((p.x-q.x)*Math.cos(p.a)-(p.z-q.z)*Math.sin(p.a))>0)
+   }
+   for(const strip of quads(run)){
+     for(const q of homes){
+       const wall=[[1,1],[-1,1],[-1,-1],[1,-1]].map(([i,j])=>lotPoint(q,i*q.w/2,j*q.d/2))
+       assert(separate(strip,wall),'wall '+q.number+' crosses path '+p.number)
+     }
+     for(const r of runs)if(r!==run)
+       assert(quads(r).every(q=>separate(strip,q)),'overlapping approaches at '+p.number)
+   }
  }
 })

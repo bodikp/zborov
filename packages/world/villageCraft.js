@@ -238,6 +238,7 @@ export function painter(maps,group,bodies,tag){
   g.clear()
  }
  function prism(points,y,y2){
+  if(archived)return
   const ring=points.map(([u,v])=>{const [x,,z]=xyz(u,0,v);return [x,z]})
   bodies.push({ring,y:y0+y,y2:y0+y2})
  }

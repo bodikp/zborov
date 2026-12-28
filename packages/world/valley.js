@@ -14,7 +14,7 @@ import {frontage,sidewalks} from './frontage.js'
 import {sarHouse,sarisById} from './sariska.js'
 import canopy from '../../places/sk/localities/zborov/geo/tree25.json' with {type:'json'}
 import {propertyPose} from './streetRoute.js'
-import {properties,construct,lotPoint,streetBuildings} from './duklianska2026.js'
+import {properties,construct,lotPoint,streetBuildings,coveredBy} from './duklianska2026.js'
 import {byId,renderHouse} from './duklianska.js'
 import {roadField} from './roads.js'
 import {obstructs} from './streetAccess.js'
@@ -181,6 +181,7 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
     }
     w=p.w;d=p.d
     if(!fronts[id]&&joinedRoofs.get(id)?.main)p.attachedTo=joinedRoofs.get(id).main.id
+    if(currentStreet&&coveredBy.has(id))p.coveredBy=coveredBy.get(id)
     accepted.push({...p,id})
     const [X,Z]=at(x,z),floor=H(X,Z),b=building.block
     let barn=now?ht<3.5:seed>.84
@@ -266,7 +267,12 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
       e=common?.e??fit.e
       rise=common?.rise??fit.rise
       const variant=maps.study?.variant(id)
-      const skin=fitted(building,fine,{...p,id},e,rise,variant?.wall??face,tone,sample==='red'?'ceramic':sample?'metal':tile?'tile':'slate',barn,wood,detail,seed,r=>!collides(r),variant,regional,roofTones[sample],false,currentStreet?ridges[id]:undefined,common,assembly?.stacks)
+      const draw=builder=>fitted(building,fine,{...p,id},e,rise,variant?.wall??face,tone,sample==='red'?'ceramic':sample?'metal':tile?'tile':'slate',barn,wood,detail,seed,r=>!collides(r),variant,builder,roofTones[sample],false,currentStreet?ridges[id]:undefined,common,assembly?.stacks)
+      if(p.coveredBy){
+        building.reserve(()=>fine.reserve(()=>draw(null)))
+        continue
+      }
+      const skin=draw(regional)
       if(assembly&&!common)assembly.house=skin.house
       continue
     }

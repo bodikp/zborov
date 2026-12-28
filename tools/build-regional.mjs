@@ -102,17 +102,21 @@ for(const year of [1955,2026]){
   }
   const recorded=(id,x,z,a,w,d)=>year===2026&&
     (fronts[id]?.views.length||frontage(id,x,z,a,w,d)?.s.length);
-  for(const {id,x,z,a,w,d,attachedTo} of accepted)if(!ids.has(id)){
-    const reason=attachedTo?'attached wing':year===2026&&(byId.has(id)||sarisById.has(id)||id==='1574826700')?'individual':
+  for(const {id,x,z,a,w,d,attachedTo,coveredBy} of accepted)if(!ids.has(id)){
+    const reason=coveredBy?'under shared roof':attachedTo?'attached wing':year===2026&&(byId.has(id)||sarisById.has(id)||id==='1574826700')?'individual':
       recorded(id,x,z,a,w,d)?'recorded front':links.has(id)?'fitted front':'other use or unsuitable fit';
     excluded[reason]=(excluded[reason]??0)+1;
   }
   // The accepted footprint and the oriented house can have different axes.
   // Keep both. Never turn a roof colour sample into a material observation.
   const built=new Map(architecture.map(h=>[h.id,h]));
-  placements[year]=accepted.map(({id,x,z,w,d,a,attachedTo})=>{
+  placements[year]=accepted.map(({id,x,z,w,d,a,attachedTo,coveredBy})=>{
     const h=built.get(id);
     const plot={id,x,z,w,d,a,yard:yards.get(id),...(links.has(id)?{approaches:links.get(id)}:{})};
+    if(coveredBy){
+      assert(year===2026&&properties.get(coveredBy)?.layout.parts.includes(id)&&!h&&!links.has(id),id)
+      return {...plot,route:'part',coveredBy}
+    }
     if(attachedTo){
       assert(year===2026&&built.has(attachedTo)&&!h&&!links.has(id),id);
       return {...plot,route:'wing',attachedTo};
@@ -127,7 +131,7 @@ for(const year of [1955,2026]){
         const asset=h&&models[year][h.template].asset;
         const parameters=h&&{width:h.width,depth:h.depth,roof:finish.get(h.parts.material)};
         if(h)registry.resolve({asset,parameters});
-        return {...plot,route,asset,parameters,...(layout?{views:layout.views,approaches:layout.door==null?0:1}:{}),tone:house?.tone,toneSource:house?.origin.tone,materialSource:h?.origin.material,number,station:s,side,angle,eave:+eave.toFixed(2),rise:+rise.toFixed(2),
+        return {...plot,route,asset,parameters,...(layout?{views:layout.views,approaches:layout.side||layout.door!=null?1:0}:{}),tone:house?.tone,toneSource:house?.origin.tone,materialSource:h?.origin.material,number,station:s,side,angle,eave:+eave.toFixed(2),rise:+rise.toFixed(2),
           roofColour:tones[id]?.[0],surveyHeight:height,template:house?.template,finishes:house?.finishes,
           dimensionSource:house?.origin.width??'OSM/'+id};
       }

@@ -86,3 +86,15 @@ The [wall layouts](geo/fronts24.json) assign the darker stretch to the unnumbere
 The [Panoramax sequence](../../../../evidence/collections/zborov/images/panoramax.json) by czecko on 24 August 2024 (CC BY-SA 4.0) shows the row immediately before the darker wall at the junction. PX-963097d3 and PX-07 show two windows above a blue plinth in a pale, unfinished wall beside the tree. The blue stretch has a narrow opening, a recessed door and two wider windows. PX-194c343d shows the transition into the darker wall. The position of the colour change relative to the mapped division is approximate. The tree hides the outer end. Neither a second street door nor an internal connection can be established.
 
 The [paired building layouts](../../../../packages/world/duklianska2026.js) retain the registered party wall. The 2025 overhead view supports a long parallel ridge, with three likely chimney positions near it. The common ridge uses the higher estimate of 6.59 m above the entrance datum, 0.23 m above the separate estimate for number 2. The visible seams suggest sheet roofing. The exact finish, subsequent repairs and rear openings remain uncertain.
+
+## Duklianska 4, 6, 7 and 8
+
+The [Panoramax inventory](../../../../evidence/collections/zborov/images/panoramax.json) includes the approach to the junction on 24 August 2024 by czecko (CC BY-SA 4.0). The order of the bridge, paired houses, open space, yard and lower row ties the views to the 2025 overhead survey. The mapped numbers are inferred from that sequence. The registered photographs show only the road-facing portion of each property.
+
+| Number | Street observations | Interpretation in the 2026 world |
+| --- | --- | --- |
+| 4 | PX-10e4c365, PX-6a6d6efd and PX-01a205b8 show pale horizontal cladding, a dark gable, two windows, a red-brown base and two stacks. | Extend the roof toward the tree. The side entrance and steps behind the low structure are inferred. The small projecting cover is unresolved. |
+| 6 | PX-4c3e6028, PX-df813eef, PX-06 and PX-10e4c365 show a red roof, a small high window, a tree and a long wall beside the wire fence. | The later MP-167 crop shows a dark blue-grey roof and a large hard surface on the west. Use the later colour sample and a ridge toward the rear. The tree obscures parts of the earlier wall. The reason for the change and the exact yard entrance are unknown. |
+| 7 and 8 | PX-e3f7f6e4, PX-05 and PX-1778815e show a blank end, shutters, peach and ochre walls, a raised base, one window storey and a small projecting cover at the end. | The rear roof edge extends beyond the shared mapped wall. Keep the front wall and extend the fitted depth to 9.55 m. The common peak uses the higher 8.19 m estimate, 0.15 m above the lower one. The canopy informs a possible side stair at 7. Access at 8 is unknown. |
+
+The [layouts](../../../../packages/world/duklianska2026.js) interpret the visible openings using fractional wall positions. Roof colour, seam treatment, stack count, plaster, shutter position and side paths are separate judgments. The camera sequence cannot establish the rear windows or verify the current condition of the buildings.
