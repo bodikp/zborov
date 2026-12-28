@@ -251,8 +251,11 @@ export async function buildCatalogue(regional, index=reviewData({drafts:true})) 
     for(const {id,planting,yard=[]} of rows){
       const parent='world:sk.zborov@'+year;
       if(planting)uses.push({parent,asset:select('gardenShrub',planting),role:'shrub',id,slot:'shrub'});
-      for(const [i,{form}] of yard.entries())
+      for(const [i,{form}] of yard.entries()){
+        // Kitchen beds are drawn by kitchenRow, outside the gardenShrub catalogue.
+        if(form==='kitchen')continue;
         uses.push({parent,asset:select('gardenShrub',form),role:'shrub',id,slot:'yard-'+i});
+      }
     }
   for(const [parent,recipes] of Object.entries(regional.landmarkSurfaces))
     for(const recipe of recipes)uses.push({parent,role:'surface',...recipe});
