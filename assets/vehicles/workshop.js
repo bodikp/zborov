@@ -62,11 +62,30 @@ export function buildVehicle(key,moving=false){
       // Roof camber in both directions and a rising belt near the tail.
       if(!bus&&!truck&&!tractor){
         const crown=Math.max(0,(y-H*.66)/(H*.34));
-        const h=classic?.119:van?.041:key==='octavia'?.101:.068;
+        const h=classic?.119:van?.041:key==='octavia'?.063:.068;
         const end=Math.min(1,Math.abs((x+.23)/(.392*L)));
         pos.setY(i,y-h*crown*(.61*end**3+.39*(z/w)**4));
         z*=1-(classic?.061:.029)*crown*end;
         pos.setZ(i,z);
+      }
+      if(key==='octavia'){
+        // Carry the front and rear skins, light housings and trim round
+        // the same stamped corner. Leave the wheels and side glass alone.
+        const end=Math.max(0,(Math.abs(x)-l+.47)/.47);
+        if(end>0){
+          const q=Math.abs(z)/.843;
+          const setBack=(x>0?.176:.139)*q**4;
+          const tuck=x>0?.148*Math.max(0,(.4-y)/.24)**2+.064*Math.max(0,(y-.51)/.37)**2
+            :.092*Math.max(0,(.39-y)/.24)**2;
+          const sign=Math.sign(x);
+          const amount=(setBack+tuck)*end**1.36;
+          pos.setX(i,x-sign*amount);
+          const n=V([norm.getX(i),norm.getY(i),norm.getZ(i)]);
+          n.x/=Math.max(.23,1-amount*1.36/(end*.47));
+          n.z+=n.x*sign*Math.sign(z)*4*setBack*end**1.36/Math.max(.01,Math.abs(z));
+          norm.setXYZ(i,...n.normalize().toArray());
+        }
+        continue;
       }
       if(bus||truck||tractor){
         const rake=Math.min(1,Math.max(0,(y-H*.59)/(.41*H)));
@@ -732,14 +751,14 @@ export function buildVehicle(key,moving=false){
     }[key];
     const hood=l-L*nose,back=-l+stern,roofF=hood-rake,roofB=back+lean,highZ=d*taper;
     const belt=sprinter?H-.51:H-.078;
-    const inset=x=>.094*(Math.max(0,Math.abs(x)-l+.324)/.324)**2;
+    const inset=x=>(estate?.049:.094)*(Math.max(0,Math.abs(x)-l+.324)/.324)**2;
     function shoulder(x,y){
       const v=Math.min(1,Math.max(0,(y-y0)/(waist-y0)));
       const ridge=estate?.021*Math.exp(-((v-.831)**2)*650)-.016*Math.exp(-((v-.463)**2)*38)
         :(suv?.024:.012)*Math.exp(-((v-.815)**2)*280);
       return d-inset(x)+ridge+(classic?.069:van?.024:.039)*Math.sin(pi*v)-.059*(1-v)**4;
     }
-    const lower=x=>Math.max(y0,...[f,b].map(v=>Math.abs(x-v)<r+.041?r+Math.sqrt((r+.041)**2-(x-v)**2):y0));
+    const lower=x=>Math.max(y0+(estate?.069*Math.max(0,(Math.abs(x)-1.841)/.489):0),...[f,b].map(v=>Math.abs(x-v)<r+.041?r+Math.sqrt((r+.041)**2-(x-v)**2):y0));
     const crown=classic?.089:van?.04:.056;
     function skin(s,x0,x1,top){
       surface(paint,Math.ceil(45*(x1-x0)),18,(u,v)=>{
@@ -795,7 +814,7 @@ export function buildVehicle(key,moving=false){
       }
       // Quarter panels follow both wheel openings and taper into the fascias.
       for(const [start,end,ax] of [[-l,tail,b],[head,l,f]]){
-        const top=u=>waist-.116*(Math.max(0,Math.abs(u)-l+.521)/.521)**2;
+        const top=u=>waist-(estate&&u<0?.047:.116)*(Math.max(0,Math.abs(u)-l+.521)/.521)**2;
         skin(s,start,end,top);
         // Rolled lip, dark liner and the return into the wheel well.
         surface(black,44,2,(u,v)=>[ax+(r+.04)*Math.cos(pi*u),r+(r+.04)*Math.sin(pi*u),s*(d+.018-.239*v)]);
@@ -854,7 +873,8 @@ export function buildVehicle(key,moving=false){
       if(estate){
         for(const x of [roofB+.18,roofF-.164])
           box(x,H-.004,s*.595,.165,.047,.044,black,.021);
-        rod([roofB+.17,H+.008,s*.595],[roofF-.147,H+.008,s*.595],.019,steel);
+        const rail=u=>[roofB+.17+u*(roofF-roofB-.317),H+.009-.023*(2*u-1)**2,s*.595];
+        for(let i=0;i<14;i++)rod(rail(i/14),rail((i+1)/14),.017,steel);
       }else if(suv)rod([roofB+.17,H,s*.595],[roofF-.147,H,s*.595],.018,bright);
       if(classic){
         for(const a of [b,f]){
@@ -883,16 +903,26 @@ export function buildVehicle(key,moving=false){
     }
     {
       const span=roofF-roofB;
-      surface(paint,28,28,(u,v)=>{
-        const z=2*v-1;
-        return [roofB+span*u+.078*(2*u-1)*(1-z*z),H-crown*(.59*z**4+.41*(2*u-1)**4),z*(highZ+.033)];
-      });
-      for(const s of sides){
-        rod([roofB,H-.048,s*highZ],[roofF,H-.048,s*highZ],.044,paint);
-        rod([roofB+.05,H-.016,s*(highZ-.023)],[roofF-.05,H-.016,s*(highZ-.023)],.009,black);
+      if(estate){
+        part(coachwork('octavia_roof'),paint);
+        for(const s of sides){
+          surface(paint,36,7,(u,v)=>{
+            const x=roofB+u*span;
+            return [x,1.35+.08*v-.016*(u*2-1)**4,s*(highZ+.014+.008*Math.sin(pi*v))];
+          });
+          rod([roofB,1.353,s*highZ],[roofF,1.353,s*highZ],.011,black);
+        }
+      }else{
+        surface(paint,28,28,(u,v)=>{
+          const z=2*v-1;
+          return [roofB+span*u+.078*(2*u-1)*(1-z*z),H-crown*(.59*z**4+.41*(2*u-1)**4),z*(highZ+.033)];
+        });
+        for(const s of sides){
+          rod([roofB,H-.048,s*highZ],[roofF,H-.048,s*highZ],.044,paint);
+          rod([roofB+.05,H-.016,s*(highZ-.023)],[roofF-.05,H-.016,s*(highZ-.023)],.009,black);
+        }
+        for(const x of [roofB,roofF])box(x,H-.051,0,.176,.085,highZ*2,paint,.042);
       }
-      for(const x of [roofB,roofF])box(x,H-.051,0,.176,.085,highZ*2,paint,.042);
-      if(estate)box(roofB-.028,H-.041,0,.262,.071,highZ*2,paint,.033);
       if(type==='hatch')box(roofB+.019,H-.025,0,.25,.051,highZ*2,paint,.025);
       action('Hatch','z',-1.225,roofB,H-.067,0);
       surface(sprinter?paint:glass,24,12,(u,v)=>{
@@ -910,11 +940,22 @@ export function buildVehicle(key,moving=false){
             waist+(H-.057-waist)*u,s*(d+(highZ-d)*u-.103*(1-v)**2+.021*Math.sin(pi*v))]);
         }else rod([back,waist,s*d],[roofB,H-.063,s*highZ],.071,paint);
       }
-      surface(paint,16,18,(u,v)=>{
-        const z=v*2-1;
-        return [-l+u*stern,waist-.116*(1-u)**3+.032*(1-z*z),z*(d-inset(-l+u*stern))];
-      });
-      box(-l+.055,(waist+y0-.116)/2,0,.123,waist-y0-.116,2*d-.164,paint,.06);
+      if(estate){
+        surface(paint,26,24,(u,v)=>{
+          const t=2*v-1;
+          return [-l+u*stern,.89+.048*u+.018*(1-t*t),t*(d-inset(-l+u*stern))];
+        });
+        surface(paint,44,24,(u,v)=>{
+          const t=2*u-1;
+          return [-l+.006+.027*(1-v)**3,.294+(.596+.018*(1-t*t))*v,t*.815];
+        });
+      }else{
+        surface(paint,16,18,(u,v)=>{
+          const z=v*2-1;
+          return [-l+u*stern,waist-.116*(1-u)**3+.032*(1-z*z),z*(d-inset(-l+u*stern))];
+        });
+        box(-l+.055,(waist+y0-.116)/2,0,.123,waist-y0-.116,2*d-.164,paint,.06);
+      }
       if(!classic){
         box(-l-.014,waist-.229,0,.024,.148,.594,black,.011);
         box(-l-.031,waist-.226,0,.017,.111,.519,canvas);
@@ -976,6 +1017,19 @@ export function buildVehicle(key,moving=false){
     for(const x of [head-.668,tail+.186])for(const s of sides)chair(x,y0+.296,s*Math.min(w*.49,w-.462),.394);
     steering(head-.231,waist-.037,-w*.49);
     if(estate){
+      for(const s of sides){
+        // Close the gap where the side pressing rolls into each end panel.
+        for(const end of sides){
+          surface(paint,24,12,(u,v)=>{
+            const h=.228+v*(end>0?.59:.646);
+            const outer=shoulder(end*l,h);
+            const inside=end>0?.788:.801;
+            return [end*(l-.006*Math.sin(pi*u)),h,s*(inside+(outer-inside)*u)];
+          });
+        }
+        surface(paint,24,8,(u,v)=>[l-.217*u,.211+.572*v,s*(.813+.026*u)]);
+        surface(paint,20,9,(u,v)=>[l-.095*u,.571+.092*v,s*(.394+.42*u)]);
+      }
       box(hood-.192,.818,-.443,.239,.164,.415,black,.076);
       box(hood-.249,.798,0,.157,.26,.325,steel,.048);
       box(hood-.332,.779,0,.014,.133,.237,black,.006);
@@ -995,7 +1049,7 @@ export function buildVehicle(key,moving=false){
         }else{
           const x=l-.008;
           if(key==='octavia'){
-            const optic=(u,v)=>[l+.018-.239*u**3,.628+.065*u+v*(.161-.054*u),s*(.373+.442*u-.034*(1-v))];
+            const optic=(u,v)=>[l+.019-.031*u*u,.617+.061*u+v*(.166-.021*u),s*(.39+.442*u-.048*(1-v))];
             surface(black,26,4,optic);
             for(const v of [0,1])for(let j=0;j<16;j++)rod(optic(j/16,v),optic((j+1)/16,v),.007,bright);
             for(const u of [.26,.56]){
@@ -1004,8 +1058,8 @@ export function buildVehicle(key,moving=false){
               oval(x+.022,Y,z,.013,.037,.036,glass);
             }
             surface(glass,26,5,(u,v)=>{const p=optic(u,v);p[0]+=.04;return p});
-            box(l-.03,.341,s*.562,.092,.131,.344,black,.038);
-            box(l+.015,.353,s*.541,.027,.062,.192,lamp,.019);
+            surface(black,24,8,(u,v)=>[l+.027,.288+v*.138,s*(.361+.401*u-.031*v)]);
+            box(l+.041,.352,s*.55,.022,.047,.229,lamp,.009);
           }else if(!truck&&!bus){
             const rise=key==='fabia'?.076:key==='octavia'?.033:.048;
             const tall=van?.108:key==='golf'||type==='suv'?.083:.062;
@@ -1036,20 +1090,18 @@ export function buildVehicle(key,moving=false){
       if(key==='octavia'){
         // Recess the lamp into a painted return. Keep the clear strip
         // on the same curved backing as the red outer lens.
-        const tail=(u,v,h=0)=>[-l+.036+.041*u*u-h,
-          .704+.036*u+v*(.174-.016*u),s*(.448+.363*u)];
-        surface(paint,24,8,(u,v)=>[-l+.023+.184*v,.703+.158*u,s*(.399+.41*u)]);
-        surface(paint,24,8,(u,v)=>[-l+.032+.238*v,.863-.058*u+.066*v,s*(.396+.413*u)]);
-        surface(red,26,10,(u,v)=>tail(u,v,.051));
+        const tail=(u,v,h=0)=>[-l-.009-h,.676+.036*u+v*(.188-.017*u),s*(.434+.396*u)];
+        surface(red,26,10,(u,v)=>tail(u,v,.016));
         for(const q of [0,1]){
-          surface(red,26,4,(u,v)=>tail(u,q,.052-.123*v));
-          surface(red,12,4,(u,v)=>tail(q,u,.052-.154*v));
+          surface(red,26,4,(u,v)=>tail(u,q,.016-.069*v));
+          surface(red,12,4,(u,v)=>tail(q,u,.016-(q?.154:.054)*v));
         }
-        surface(black,16,3,(u,v)=>tail(u*.643,.234+.552*v,.055));
-        surface(lamp,16,3,(u,v)=>tail(u*.59,.364+.261*v,.059));
-        box(-l+.034,.322,s*.738,.107,.167,.097,paint,.038);
-        if(s<0)box(-l+.022,.297,0,.143,.137,W-.242,black,.063);
-        else{
+        surface(black,16,3,(u,v)=>tail(u*.67,.214+.589*v,.018));
+        surface(lamp,16,3,(u,v)=>tail(u*.633,.327+.336*v,.023));
+        if(s<0){
+          surface(paint,44,16,(u,v)=>[-l-.011-.027*Math.sin(pi*v),.21+.273*v,(u*2-1)*.839]);
+          surface(black,44,6,(u,v)=>[-l-.061,.216+.068*v,(u*2-1)*.812]);
+        }else{
           box(l+.033,.511,0,.023,.131,.54,black,.01);
           box(l+.046,.511,0,.014,.107,.511,canvas);
         }

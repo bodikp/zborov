@@ -76,7 +76,11 @@ for u in [0,.022,.12,.38,.68,.87,.964,.996,1]:
     rows.append(row)
 grid('octavia_bonnet',rows,(.55,.612,.672),gauge=.009)
 # Continuous fascia, rounded bumper corners and a shallow waist under the light units.
-grid('octavia_fascia',[[(2.3275+push-.187*q**6-.032*q*q,y,q*width) for q in [i/12 for i in range(-12,13)]] for y,push,width in [(.184,-.052,.788),(.217,-.009,.821),(.29,0,.839),(.414,.017,.837),(.47,.023,.831),(.506,.018,.827),(.556,.014,.823),(.632,.003,.817),(.718,-.013,.808),(.821,-.016,.78)]],(.55,.612,.672),gauge=.014)
+grid('octavia_fascia',[[(2.3275+push-.025*q*q,y,q*width) for q in [i/12 for i in range(-12,13)]] for y,push,width in [(.184,-.052,.788),(.217,-.009,.821),(.29,0,.839),(.414,.017,.837),(.47,.023,.831),(.506,.018,.827),(.556,.014,.823),(.632,.003,.817),(.718,-.013,.808),(.821,-.016,.78)]],(.55,.612,.672),gauge=.014)
+# Cross sections of the estate roof, rolled down into the glazing header.
+sections=[(-1.985,1.403),(-1.985,1.444),(-1.936,1.451),(-1.796,1.452),(-1.44,1.463),(-.71,1.465),(-.29,1.456),(.046,1.438),(.132,1.422),(.155,1.382)]
+grid('octavia_roof',[[(x+.061*max(0,(x+.52)/.675)*(1-u*u),y-drop,.711*u)
+  for u,drop in [(-1,.065),(-1.001,.038),(-.984,.022),(-.88,.012),(-.57,.002),(0,0),(.57,.002),(.88,.012),(.984,.022),(1.001,.038),(1,.065)]] for x,y in sections],(.55,.612,.672),gauge=.015)
 out=Path(__file__).resolve().parents[1]/'assets/vehicles/panels.js'
 out.write_text('// Generated with Blender by tools/vehicle-panels.py. Units 0.1 mm.\nexport const panels='+json.dumps(panels,separators=(',',':'))+';\n')
 if '--' in sys.argv:bpy.ops.wm.save_as_mainfile(filepath=sys.argv[sys.argv.index('--')+1])
