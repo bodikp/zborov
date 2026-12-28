@@ -2,6 +2,12 @@
 
 Slovakia · Prešov district SK0417 · city SK0417524140 (PO-SODB-2021). Use `presov` for Lab links and `sk.presov` for evidence. Eperjes appears on the historical material. [Source notes](../../../../evidence/collections/presov/README.md) · [Photo selection](lab.json)
 
+## Hlavná · 2026 free visit
+
+[Start at Neptune](https://zborov-lab.bodikp.chatgpt.site/presov-visit.html#neptune) · [North entrance](https://zborov-lab.bodikp.chatgpt.site/presov-visit.html#north) · [Museum](https://zborov-lab.bodikp.chatgpt.site/presov-visit.html#museum)
+
+Follow the map with WASD, arrows or the touch pad. Drag to look. The [502 m route](../../../../worlds/sk/presov/2026/world.json) includes the two approaches identified below. It uses [surveyed grade and crossing](survey.md), [selected evidence](../../../../worlds/sk/presov/2026/evidence.json) and collision against the assembled street. See [checks and limits](../../../../worlds/sk/presov/2026/review.md) and [remaining asset needs](../../../../worlds/sk/presov/2026/asset-needs.md). Keep the guided study for the original fitted views.
+
 ## Discovery · Hlavná in 2026
 
 **Can the [existing study](../../../../scenes/locations/presov/hlavna/2026/scene.json) support a continuous visit from Neptune to the museum?** The church island, park paths and two rows of narrow plots make this a useful first [visit for Prešov](../../../../worlds/sk/presov/2026/target.md). The city and district share the Slovak and English name Prešov. The [Statistical Office’s 2021 census](https://www.scitanie.sk/themes/web-sodb/assets/public/disem/data/Z02_02_OK_SK0417_OB.json) lists the city under district SK0417. The 1912 postcard PO-WM-52660574 uses Eperjes. This study covers the historic centre only. The Torysa river, wider valley, bridges and outer neighbourhoods lie outside the visit.
@@ -25,7 +31,7 @@ The start nodes lie about 1.8 m and 1.5 m from the guide respectively. Test thes
 
 The [photo collection](../../../../evidence/collections/presov/README.md) supports the church silhouettes and the museum frontage better than the ends of the street. The March 2026 sequence is one outing. The fountain detail dates to 2011 and the north portal image to 2009. The camera table below gives the largest mean error on separate marks at the south porch, PO-M. Recheck it and the school occlusion at PO-L before judging the approaches.
 
-Before extending Hlavná, obtain dated reverse views of the west shopfronts, north landing and both ends of the block. Check local coverage and capture dates for [orthophotos and airborne surveys](../../../../research/maps/README.md) before deriving roof heights or replacing the level ground. No new height survey is claimed. If the school gap is impassable, investigate the approach around the west side of the school before promising a through route.
+For further extensions, obtain dated reverse views of the west shopfronts, north landing and both ends of the block. The [subsequent survey](survey.md) checks the initial flat-ground assumption against the national height products. If the school gap is impassable, investigate the approach around the west side of the school before promising a through route.
 
 ## Hlavná · 2026 study
 

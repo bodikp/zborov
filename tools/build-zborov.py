@@ -81,6 +81,8 @@ with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
         copy(app/'no-media.js',src/'streetUI.js')
         Path('streetAtlas.js').write_text("export {openAtlas} from './streetUI.js'")
     subprocess.run(['node',root/'tools/build-street.mjs',root/'dist/street' if lab else dest/'street'],cwd=root,check=True)
+    presov = [root/'dist'] if lab else [dest, '--visitor']
+    subprocess.run(['node', root/'tools/build-presov.mjs', *presov], cwd=root, check=True)
     # Lab and visitor compile the same engine. No archive, media, visitor
     # HTML or external build-time source may enter the public Lab target.
     if lab:
