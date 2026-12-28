@@ -1,5 +1,5 @@
 ---
-revision: e1e4f4f
+revision: 189a50c
 achieved:
   accuracy: 2
   realism: 2
@@ -15,10 +15,12 @@ Keep object.vehicle.c734 as a parked exterior example in the Asset Lab. No local
 
 ## Assessment
 
-The narrow bay by the middle door, blue bumper, paired round lamp groups and four slotted roof vents now follow the profile and gallery images. The intake and bumper still look shallow. The chosen lamps and vent details require confirmation for the production batch.
+The narrow bay at the middle entrance, roof vents, glass door inserts and paired lamps read clearly. The front plate clears the bumper. The rear carrier is an inferred mounting detail added after 46a1543. The utility example at left in 295782 has a deeper engine hatch and smaller vent. Its lamp and hatch details may differ from a passenger coach.
 
-Accuracy 2 reflects the documented envelope, construction photographs and remaining variant and perspective uncertainties. Realism 2 reflects credible street-scale lighting, contact and form. Glazing, finish and small fittings still betray the model. Coverage 3 covers both sides, both ends, roof and opposing obliques for the one parked exterior. It does not extend to driving, interiors, every production variant or any street placement.
+Accuracy 2 reflects a supported body envelope with unresolved shape and variant differences. Realism 2 reflects coherent ground contact and believable daylight at street distance. The uniform glass, finish and fittings still look rendered. Coverage 3 applies to the static exterior from both sides, both ends, above and opposing street angles. It excludes driving, interior tours and servicing.
 
 ## Inspection
 
-An independent Codex reviewer inspected unmarked daylight views before the initial reference comparison and returned with the previous results known. The initial check photographs were reused for revision. Gallery and profile comparisons are described in the collection. No photograph was camera matched. The first candidate e289770 left roof corners cropped and shaded details hard to read. At 97a7a7a the full roof and lighter opposing views improved coverage. The current round uses seven Blender 4.3 Cycles views of the GLB under Poly Haven Urban Street 02 lighting, with sun repositioned for the shaded side and rear, on Asphalt 02. Perspectives use a 52 mm lens at 1000 × 550, 13 samples. Orthographic views use 660 × 363, 5 samples. Intel Open Image Denoise was applied in sRGB. No renderer score is inferred from the geometry tests.
+An independent Codex reviewer saw the first unmarked views before reference comparison. The returning reviewer knew the earlier decisions. The original check images informed later revisions. Nine additional exposures were reserved for 1ed3f45 and thirteen across the fleet for 46a1543. The reviewer rechecked the seven Karosa views at 189a50c and confirmed the rear plate sits on the carrier. The collection describes the limits of those comparisons. No view has a registered photographic camera.
+
+The seven views use Blender 4.3 Cycles with Urban Street 02 lighting, Asphalt 02 and a sun repositioned to examine the opposite side. The GLB was inspected in two 52 mm street perspectives at 1000 × 550 and 12 samples, then five orthographic views at 660 × 363 and 5 samples. Intel Open Image Denoise was applied in sRGB. The background and paving belong to the inspection setup.

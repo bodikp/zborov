@@ -54,6 +54,36 @@
       "id": "VHC-S1203-E440",
       "use": "support",
       "limits": "Exterior and trim only. Same event series as P1, not an independent measurement."
+    },
+    {
+      "id": "VHC-VAN-X0",
+      "use": "support",
+      "limits": "Different series, square and round lights. Odessa tour conversion, Kozovazy and Szentendre museum views held back for 1ed3f45 then used for arch review."
+    },
+    {
+      "id": "VHC-VAN-X1",
+      "use": "support",
+      "limits": "Different series, square and round lights. Odessa tour conversion, Kozovazy and Szentendre museum views held back for 1ed3f45 then used for arch review."
+    },
+    {
+      "id": "VHC-VAN-X2",
+      "use": "support",
+      "limits": "Different series, square and round lights. Odessa tour conversion, Kozovazy and Szentendre museum views held back for 1ed3f45 then used for arch review."
+    },
+    {
+      "id": "VHC-VAN-X3",
+      "use": "support",
+      "limits": "Different series, square and round lights. Odessa tour conversion, Kozovazy and Szentendre museum views held back for 1ed3f45 then used for arch review."
+    },
+    {
+      "id": "VHC-VAN-X4",
+      "use": "support",
+      "limits": "Different series, square and round lights. Odessa tour conversion, Kozovazy and Szentendre museum views held back for 1ed3f45 then used for arch review."
+    },
+    {
+      "id": "VHC-VAN-X5",
+      "use": "independent-check",
+      "limits": "Blue microbus, oblique front. Van trim and exact year uncertain."
     }
   ],
   "gap": "No measured local vehicle, registered camera or factory body sections. Rear fittings, details behind glazing and finish condition partly inferred."

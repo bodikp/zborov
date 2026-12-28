@@ -39,6 +39,36 @@
       "id": "VHC-IMHD-3089",
       "use": "support",
       "limits": "Interurban RO rear glass and body curvature only. The ladder and roof rack do not transfer to the city example."
+    },
+    {
+      "id": "VHC-IMHD-1313",
+      "use": "support",
+      "limits": "RO/RTO nose comparison and coach variants. Raised rear view 23411 used in assessment of 1ed3f45, rack and ladder do not transfer."
+    },
+    {
+      "id": "VHC-IMHD-3088",
+      "use": "support",
+      "limits": "RO/RTO nose comparison and coach variants. Raised rear view 23411 used in assessment of 1ed3f45, rack and ladder do not transfer."
+    },
+    {
+      "id": "VHC-IMHD-23411",
+      "use": "support",
+      "limits": "RO/RTO nose comparison and coach variants. Raised rear view 23411 used in assessment of 1ed3f45, rack and ladder do not transfer."
+    },
+    {
+      "id": "VHC-IMHD-85719",
+      "use": "independent-check",
+      "limits": "Cab layout in 85719 and 3090. Cropped windscreen and grille detail in 23011. Cannot establish the complete body."
+    },
+    {
+      "id": "VHC-IMHD-3090",
+      "use": "independent-check",
+      "limits": "Cab layout in 85719 and 3090. Cropped windscreen and grille detail in 23011. Cannot establish the complete body."
+    },
+    {
+      "id": "VHC-IMHD-23011",
+      "use": "independent-check",
+      "limits": "Cab layout in 85719 and 3090. Cropped windscreen and grille detail in 23011. Cannot establish the complete body."
     }
   ],
   "gap": "No measured local vehicle, registered camera or factory body sections. Rear fittings, details behind glazing and finish condition partly inferred."

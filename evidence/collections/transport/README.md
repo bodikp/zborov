@@ -13,9 +13,9 @@ Run `node tools/check-vehicle-profiles.mjs <private directory>` with the origina
 | Model | Input name | imhd.sk illustration | Source pixels | Overlap |
 | --- | --- | --- | --- | --- |
 | RO | im182.pic | 00000200 | 426 × 121 | 87.36% |
-| RTO | im48.pic | 00000195 | 432 × 126 | 92.16% |
-| C 734 | im55.pic | 00001127 | 442 × 123 | 87.53% |
-| 14Tr | im33.pic | 00000376 | 454 × 221 | 94.31% |
+| RTO | im48.pic | 00000195 | 432 × 126 | 92.35% |
+| C 734 | im55.pic | 00001127 | 442 × 123 | 87.51% |
+| 14Tr | im33.pic | 00000376 | 454 × 221 | 94.29% |
 
 The drawings are illustrations, without a consistent scale between dimension chains. For example the RO axle span of about 229 pixels gives 42.4 pixels per metre, which would put the 10.4 m body at 441 pixels, wider than the entire 426 pixel image. Preserve the published wheelbase and envelope. Outer-mask agreement cannot establish the position of windows or internal detail. Confirm against factory sections and physical measurements before treating the profiles as verified.
 
@@ -26,3 +26,24 @@ The CHECK images became supporting evidence after e289770. Additional imhd.sk ga
 ### Škoda 1203 perspective study
 
 VHC-S1203-P1 was inspected again at 2400 × 1600. The EXIF lists a 61 mm equivalent lens. At 900 × 600, the visible hub centres are near (417,442) and (682,404), and headlamps near (261,377) and (102,366). A pinhole trial at 1525 px focal length left individual errors of tens of pixels once roof corners were included. In particular the near side door jamb was too far aft. The revised body moves the jamb forward, adds the bonnet shoulder and sun visor, and follows the photographed wheel arch cut. The image is oblique, so do not treat it as an orthographic or a verified match. The additional event views show alternative trim. No exact local vehicle or livery is claimed.
+
+## Further photographic checks
+
+After the assessment of 1ed3f45, entrance panes became openings in the door skins, the RTO acquired thicker wheel lips and outboard indicators, the trolleybus gained low lamps, and the 1203 received a partial rear wheel cover. The photographs used for those decisions are recorded as support. Thirteen additional exposures were withheld until 46a1543. The selections marked independent-check identify these exposures except for the C 734 photos, which became supporting evidence when the rear plate carrier was added at 189a50c. Photographic independence is limited by repeated vehicles.
+
+### Front proportions at 46a1543
+
+Use the near pane clear height divided by the distance from its upper edge to the centre of the corresponding headlight. This removes the arbitrary image scale. Both spans are vertical in the image, with the upper and lower gasket edges picked near the centre of the pane. The photos have uncorrected perspective and the lamp can be closer to the lens than the pane. Read these ratios as diagnostics. A difference of a few pixels can change them by several points.
+
+To reproduce the photo readings, crop the source from its upper left by the listed geometry in pixels (width × height + x + y), then resize to 320 pixels wide. The three rows are upper glass edge, lower glass edge and lamp centre. For the model take the same readings in the 660 × 363 front elevation. Read the glass at the side of the C 734 sign, above the black scuttle.
+
+| Vehicle | Exposure | Crop | Photo rows | Photo ratio | Approx. model ratio |
+|---|---|---|---|---|---|
+| RTO | 280492 | 410×500+666+537 | 99, 210, 330 | 0.48 | 0.58 |
+| C 734 | 152764 | 300×350+980+384 | 82, 202, 275 | 0.62 | 0.59 |
+| 14Tr | 353697 | 480×520+850+660 | 56, 195, 262 | 0.67 | 0.67 |
+| 1203 | VAN-X5 | 1700×1970+350+310 | 49, 141, 307 | 0.36 | 0.46 |
+
+The archival RO detail 23011 crops the lamps. At 320 pixels wide its near pane spans about 132 pixels vertically and 212 horizontally at mid-height. Its apparent aspect ratio of 0.62 is lower than the roughly 0.8 in the front orthographic. The image includes an oblique view of a curved screen. A height correction cannot be inferred from this alone.
+
+The trolleybus and interurban bus are close on this one measure. The RTO and van retain larger residuals, both photographed obliquely. The 1203 visor hides part of the opening. The archival RO cab interiors 85719 and 3090 do not establish the door side. The restored RTO 236 appears repeatedly and the 14Tr images show 6309 under wire. In 295782 the relevant rear is the left vehicle. The right has a different door layout. The utility bodies in the Karosa set do not resolve production lamp options. These measurements cannot validate the complete shape, parked collector geometry or historical finish.

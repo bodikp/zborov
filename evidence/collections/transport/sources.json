@@ -36,7 +36,7 @@
     },
     {
       "id": "VHC-RO-P1",
-      "type": "photo",
+      "type": "image",
       "title": "Škoda 706 RO · P1",
       "source": "https://commons.wikimedia.org/wiki/File:Brno%2C_%C5%98e%C4%8Dkovice%2C_depozit%C3%A1%C5%99_TMB%2C_%C5%A0koda_706_RO_%C4%8D._22_%2802%29.jpg",
       "date": null,
@@ -53,7 +53,7 @@
     },
     {
       "id": "VHC-RO-P2",
-      "type": "photo",
+      "type": "image",
       "title": "Škoda 706 RO · P2",
       "source": "https://commons.wikimedia.org/wiki/File:Fortepan_259119.jpg",
       "date": null,
@@ -70,7 +70,7 @@
     },
     {
       "id": "VHC-RO-P3",
-      "type": "photo",
+      "type": "image",
       "title": "Škoda 706 RO · P3",
       "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda_706_RO%2C_zprava_zep%C5%99edu.jpg",
       "date": null,
@@ -87,7 +87,7 @@
     },
     {
       "id": "VHC-RO-CHECK",
-      "type": "photo",
+      "type": "image",
       "title": "Škoda 706 RO · CHECK",
       "source": "https://imhd.sk/ba/media/gn/00002454/39-v-Ga%C5%A1tanovom-h%C3%A1jiku.jpg",
       "date": null,
@@ -138,7 +138,7 @@
     },
     {
       "id": "VHC-RTO-P1",
-      "type": "photo",
+      "type": "image",
       "title": "Škoda 706 RTO · P1",
       "source": "https://commons.wikimedia.org/wiki/File:Bus_706RTO_Brno.jpg",
       "date": null,
@@ -155,7 +155,7 @@
     },
     {
       "id": "VHC-RTO-P2",
-      "type": "photo",
+      "type": "image",
       "title": "Škoda 706 RTO · P2",
       "source": "https://commons.wikimedia.org/wiki/File:Ostrava%2C_%C5%A0koda_706_RTO_%281%29.jpg",
       "date": null,
@@ -172,7 +172,7 @@
     },
     {
       "id": "VHC-RTO-CHECK",
-      "type": "photo",
+      "type": "image",
       "title": "Škoda 706 RTO · CHECK",
       "source": "https://imhd.sk/ba/media/gn/00064816/%C4%8Cerstv%C3%BD-pr%C3%ADrastok-historick%C3%BDch-vozidiel-v-roku-1995-%C5%A0koda-706-RTO-236-II.jpg",
       "date": null,
@@ -223,7 +223,7 @@
     },
     {
       "id": "VHC-C734-P1",
-      "type": "photo",
+      "type": "image",
       "title": "Karosa C 734 · P1",
       "source": "https://commons.wikimedia.org/wiki/File:Jablonec_nad_Nisou%2C_autobusov%C3%A9_n%C3%A1dra%C5%BE%C3%AD%2C_bus_Karosa.jpg",
       "date": null,
@@ -240,7 +240,7 @@
     },
     {
       "id": "VHC-C734-P2",
-      "type": "photo",
+      "type": "image",
       "title": "Karosa C 734 · P2",
       "source": "https://commons.wikimedia.org/wiki/File:Bus_C734_Horn%C3%AD_Cerekev.jpg",
       "date": null,
@@ -257,7 +257,7 @@
     },
     {
       "id": "VHC-C734-P3",
-      "type": "photo",
+      "type": "image",
       "title": "Karosa C 734 · P3",
       "source": "https://commons.wikimedia.org/wiki/File:Vy%C5%A1kov%2C_Olomouck%C3%A1%2C_Karosa_C_734.jpg",
       "date": null,
@@ -274,7 +274,7 @@
     },
     {
       "id": "VHC-C734-CHECK",
-      "type": "photo",
+      "type": "image",
       "title": "Karosa C 734 · CHECK",
       "source": "https://imhd.sk/ba/media/gn/00000586/1632-na-linke-58.jpg",
       "date": null,
@@ -325,7 +325,7 @@
     },
     {
       "id": "VHC-TR14-P1",
-      "type": "photo",
+      "type": "image",
       "title": "Škoda 14Tr · P1",
       "source": "https://commons.wikimedia.org/wiki/File:Hradec_Kr%C3%A1lov%C3%A9%2C_%C5%A0koda_14Tr%2C_rok_1992_%282%29.jpg",
       "date": null,
@@ -342,7 +342,7 @@
     },
     {
       "id": "VHC-TR14-P2",
-      "type": "photo",
+      "type": "image",
       "title": "Škoda 14Tr · P2",
       "source": "https://commons.wikimedia.org/wiki/File:Trol_%C5%A0koda_14Tr_Brno.jpg",
       "date": null,
@@ -359,7 +359,7 @@
     },
     {
       "id": "VHC-TR14-CHECK",
-      "type": "photo",
+      "type": "image",
       "title": "Škoda 14Tr · CHECK",
       "source": "https://imhd.sk/ba/media/gn/00006242/61-kr%C3%A1tko-po-dodan%C3%AD-na-Koll%C3%A1rovom-n%C3%A1m.jpg",
       "date": null,
@@ -410,7 +410,7 @@
     },
     {
       "id": "VHC-S1203-P1",
-      "type": "photo",
+      "type": "image",
       "title": "Škoda 1203 · P1",
       "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda-1203-BusStandard_Doln%C3%AD-Kaln%C3%A1-P1040333.jpg",
       "date": null,
@@ -427,7 +427,7 @@
     },
     {
       "id": "VHC-S1203-P2",
-      "type": "photo",
+      "type": "image",
       "title": "Škoda 1203 · P2",
       "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda-1203-BusStandard_Doln%C3%AD-Kaln%C3%A1-P1040297.jpg",
       "date": null,
@@ -444,7 +444,7 @@
     },
     {
       "id": "VHC-S1203-CHECK",
-      "type": "photo",
+      "type": "image",
       "title": "Škoda 1203 · CHECK",
       "source": "https://cdn.skoda-storyboard.com/2023/11/231120_Skoda-1203-1_01e861d4-768x513.jpg",
       "date": null,
@@ -461,7 +461,7 @@
     },
     {
       "id": "VHC-IMHD-1314",
-      "type": "photo",
+      "type": "image",
       "title": "imhd.sk · 1314",
       "source": "https://imhd.sk/ba/galeria-media/52/%C5%A0koda-706-RO/1314/Porovnanie-zadn%C3%BDch-%C4%8Diel-RO-a-RTO",
       "date": null,
@@ -477,7 +477,7 @@
     },
     {
       "id": "VHC-IMHD-3089",
-      "type": "photo",
+      "type": "image",
       "title": "imhd.sk · 3089",
       "source": "https://imhd.sk/ba/galeria-media/52/%C5%A0koda-706-RO/3089/%C5%A0koda-706-RO-zozadu",
       "date": null,
@@ -493,7 +493,7 @@
     },
     {
       "id": "VHC-IMHD-581",
-      "type": "photo",
+      "type": "image",
       "title": "imhd.sk · 581",
       "source": "https://imhd.sk/ba/galeria-media/61/Karosa-C-734/581/Karosa-C-734-1627",
       "date": null,
@@ -509,7 +509,7 @@
     },
     {
       "id": "VHC-IMHD-587",
-      "type": "photo",
+      "type": "image",
       "title": "imhd.sk · 587",
       "source": "https://imhd.sk/ba/galeria-media/61/Karosa-C-734/587/1632-ku-koncu-prev%C3%A1dzky-v-DPB-prem%C3%A1vala-na-zmluvnej-doprave-pre-Volkswagen",
       "date": null,
@@ -525,7 +525,7 @@
     },
     {
       "id": "VHC-IMHD-588",
-      "type": "photo",
+      "type": "image",
       "title": "imhd.sk · 588",
       "source": "https://imhd.sk/ba/galeria-media/61/Karosa-C-734/588/1632-ku-koncu-prev%C3%A1dzky-v-DPB-prem%C3%A1vala-na-zmluvnej-doprave-pre-Volkswagen",
       "date": null,
@@ -541,7 +541,7 @@
     },
     {
       "id": "VHC-IMHD-280387",
-      "type": "photo",
+      "type": "image",
       "title": "imhd.sk · 280387",
       "source": "https://imhd.sk/ba/galeria-media/36/%C5%A0koda-14-Tr/280387/Merac%C3%AD-trolejbus-zozadu",
       "date": null,
@@ -557,7 +557,7 @@
     },
     {
       "id": "VHC-IMHD-273444",
-      "type": "photo",
+      "type": "image",
       "title": "imhd.sk · 273444",
       "source": "https://imhd.sk/ba/galeria-media/36/%C5%A0koda-14-Tr/273444/6285-6621-Vozov%C5%88a-Trn%C3%A1vka",
       "date": null,
@@ -575,7 +575,7 @@
       "id": "VHC-S1203-E375",
       "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda-1203-BusStandard_Doln%C3%AD-Kaln%C3%A1-P1040375.jpg",
       "title": "Bus Standard P1040375",
-      "type": "photo",
+      "type": "image",
       "places": [
         "sk"
       ],
@@ -592,7 +592,7 @@
       "id": "VHC-S1203-E387",
       "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda-1203-BusStandard_Doln%C3%AD-Kaln%C3%A1-P1040387.jpg",
       "title": "Bus Standard P1040387",
-      "type": "photo",
+      "type": "image",
       "places": [
         "sk"
       ],
@@ -609,7 +609,7 @@
       "id": "VHC-S1203-E428",
       "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda-1203-BUS-Standard_Doln%C3%AD-Kaln%C3%A1-P1040428.jpg",
       "title": "Bus Standard P1040428",
-      "type": "photo",
+      "type": "image",
       "places": [
         "sk"
       ],
@@ -626,7 +626,7 @@
       "id": "VHC-S1203-E437",
       "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda-1203-BusStandard_Doln%C3%AD-Kaln%C3%A1-P1040437.jpg",
       "title": "Bus Standard P1040437",
-      "type": "photo",
+      "type": "image",
       "places": [
         "sk"
       ],
@@ -643,7 +643,7 @@
       "id": "VHC-S1203-E439",
       "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda-1203-BusStandard_Doln%C3%AD-Kaln%C3%A1-P1040439.jpg",
       "title": "Bus Standard P1040439",
-      "type": "photo",
+      "type": "image",
       "places": [
         "sk"
       ],
@@ -660,7 +660,7 @@
       "id": "VHC-S1203-E440",
       "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda-1203-BusStandard_Doln%C3%AD-Kaln%C3%A1-P1040440.jpg",
       "title": "Bus Standard P1040440",
-      "type": "photo",
+      "type": "image",
       "places": [
         "sk"
       ],
@@ -672,6 +672,454 @@
       "credit": "Wikimedia Commons, see linked file page",
       "license": "No redistribution. Reference only.",
       "notes": "Event thumbnail, different trims in the same series."
+    },
+    {
+      "id": "VHC-IMHD-1313",
+      "type": "image",
+      "title": "imhd.sk · 1313",
+      "source": "https://imhd.sk/ba/galeria-media/52/%C5%A0koda-706-RO/1313/Porovnanie-%C4%8Diel-RTO-a-RO",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Vehicle comparison for Slovak scenes. Location of photograph may differ."
+    },
+    {
+      "id": "VHC-IMHD-3088",
+      "type": "image",
+      "title": "imhd.sk · 3088",
+      "source": "https://imhd.sk/ba/galeria-media/52/%C5%A0koda-706-RO/3088/%C5%A0koda-706-RO-na-odstavn%C3%BDch-ploch%C3%A1ch",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Vehicle comparison for Slovak scenes. Location of photograph may differ."
+    },
+    {
+      "id": "VHC-IMHD-23411",
+      "type": "image",
+      "title": "imhd.sk · 23411",
+      "source": "https://imhd.sk/ba/galeria-media/52/%C5%A0koda-706-RO/23411/%C5%A0koda-706-RO-pred-neskor%C5%A1%C3%ADm-Ministerstvom-kult%C3%BAry-na-N%C3%A1mest%C3%AD-SNP",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Vehicle comparison for Slovak scenes. Location of photograph may differ."
+    },
+    {
+      "id": "VHC-IMHD-85719",
+      "type": "image",
+      "title": "imhd.sk · 85719",
+      "source": "https://imhd.sk/ba/galeria-media/52/%C5%A0koda-706-RO/85719/Zo-%C5%A0kody-706-RO-sa-po-nieko%C4%BEk%C3%BDch-rokoch-str%C3%A1ven%C3%BDch-medzi-vyraden%C3%BDmi-autobusmi-na-Jurajovom-dvore-stal-vrak",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Vehicle comparison for Slovak scenes. Location of photograph may differ."
+    },
+    {
+      "id": "VHC-IMHD-3090",
+      "type": "image",
+      "title": "imhd.sk · 3090",
+      "source": "https://imhd.sk/ba/galeria-media/52/%C5%A0koda-706-RO/3090/Interi%C3%A9r-%C5%A0kody-706-RO",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Vehicle comparison for Slovak scenes. Location of photograph may differ."
+    },
+    {
+      "id": "VHC-IMHD-23011",
+      "type": "image",
+      "title": "imhd.sk · 23011",
+      "source": "https://imhd.sk/ba/galeria-media/52/%C5%A0koda-706-RO/23011/Detail-%C5%A0kody-706-RO-22",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Vehicle comparison for Slovak scenes. Location of photograph may differ."
+    },
+    {
+      "id": "VHC-IMHD-283879",
+      "type": "image",
+      "title": "imhd.sk · 283879",
+      "source": "https://imhd.sk/ba/galeria-media/53/%C5%A0koda-706-RTO/283879/Najstar%C5%A1%C3%AD-autobus-prem%C3%A1vaj%C3%BAci-na-letnej-linke-M-%C5%A0koda-706-RTO",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Vehicle comparison for Slovak scenes. Location of photograph may differ."
+    },
+    {
+      "id": "VHC-IMHD-284569",
+      "type": "image",
+      "title": "imhd.sk · 284569",
+      "source": "https://imhd.sk/ba/galeria-media/53/%C5%A0koda-706-RTO/284569/236II-linka-M-Einsteinova-ul",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Vehicle comparison for Slovak scenes. Location of photograph may differ."
+    },
+    {
+      "id": "VHC-IMHD-287926",
+      "type": "image",
+      "title": "imhd.sk · 287926",
+      "source": "https://imhd.sk/ba/galeria-media/53/%C5%A0koda-706-RTO/287926/236II-3350II-Depo-Jurajov-dvor",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Vehicle comparison for Slovak scenes. Location of photograph may differ."
+    },
+    {
+      "id": "VHC-IMHD-280492",
+      "type": "image",
+      "title": "imhd.sk · 280492",
+      "source": "https://imhd.sk/ba/galeria-media/53/%C5%A0koda-706-RTO/280492/%C5%A0koda-706-RTO-pred-pr%C3%A1ve-rekon%C5%A1truovan%C3%BDm-Divadlom-Ar%C3%A9na",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Vehicle comparison for Slovak scenes. Location of photograph may differ."
+    },
+    {
+      "id": "VHC-IMHD-262744",
+      "type": "image",
+      "title": "imhd.sk · 262744",
+      "source": "https://imhd.sk/ba/galeria-media/53/%C5%A0koda-706-RTO/262744/Stretnutie-hist%C3%B3rie-a-s%C3%BA%C4%8Dasnosti-na-Botanickej-ulici",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Vehicle comparison for Slovak scenes. Location of photograph may differ."
+    },
+    {
+      "id": "VHC-IMHD-186495",
+      "type": "image",
+      "title": "imhd.sk · 186495",
+      "source": "https://imhd.sk/ba/galeria-media/61/Karosa-C-734/186495/Karosa-C-734-40-ako-vozidlo-tra%C5%A5ovej-%C3%BAdr%C5%BEby-na-Americkom-n%C3%A1mesti-spolu-s-Pragou-V3S",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Vehicle comparison for Slovak scenes. Location of photograph may differ."
+    },
+    {
+      "id": "VHC-IMHD-258881",
+      "type": "image",
+      "title": "imhd.sk · 258881",
+      "source": "https://imhd.sk/ba/galeria-media/61/Karosa-C-734/258881/8001-Riazansk%C3%A1-ul",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Vehicle comparison for Slovak scenes. Location of photograph may differ."
+    },
+    {
+      "id": "VHC-IMHD-236572",
+      "type": "image",
+      "title": "imhd.sk · 236572",
+      "source": "https://imhd.sk/ba/galeria-media/61/Karosa-C-734/236572/Vz%C3%A1jomn%C3%A1-v%C3%BDpomoc-technologick%C3%BDch-autobusov-Karosa-C-734-a-B-732-pred-ruinami-Vodnej-ve%C5%BEe-a-trak%C4%8Dn%C3%BDm-sto%C5%BEiarom-elektri%C4%8Dkovej-trate-z-rokov-1950-1970",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Vehicle comparison for Slovak scenes. Location of photograph may differ."
+    },
+    {
+      "id": "VHC-IMHD-152764",
+      "type": "image",
+      "title": "imhd.sk · 152764",
+      "source": "https://imhd.sk/ba/galeria-media/61/Karosa-C-734/152764/Ko%C4%BEajov%C3%BD-bypass-pre-rozchod-1435-mm-cez-v%C3%BDhybku-so-zavaren%C3%BDmi-%C5%BEliabkami",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Vehicle comparison for Slovak scenes. Location of photograph may differ."
+    },
+    {
+      "id": "VHC-IMHD-295782",
+      "type": "image",
+      "title": "imhd.sk · 295782",
+      "source": "https://imhd.sk/ba/galeria-media/61/Karosa-C-734/295782/4340II-8001-Vozov%C5%88a-Jurajov-dvor",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Vehicle comparison for Slovak scenes. Location of photograph may differ."
+    },
+    {
+      "id": "VHC-IMHD-362023",
+      "type": "image",
+      "title": "imhd.sk · 362023",
+      "source": "https://imhd.sk/ba/galeria-media/36/%C5%A0koda-14-Tr/362023/6309-odbo%C4%8Duje-zo-Slovinskej-na-Ro%C5%BE%C5%88avsk%C3%BA",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Vehicle comparison for Slovak scenes. Location of photograph may differ."
+    },
+    {
+      "id": "VHC-IMHD-353661",
+      "type": "image",
+      "title": "imhd.sk · 353661",
+      "source": "https://imhd.sk/ba/galeria-media/36/%C5%A0koda-14-Tr/353661/Historick%C3%A1-14-Tr-6309-a-jej-prv%C3%A9-jazdy-po%C4%8Das-Dn%C3%AD-Bratislavy",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Vehicle comparison for Slovak scenes. Location of photograph may differ."
+    },
+    {
+      "id": "VHC-IMHD-355419",
+      "type": "image",
+      "title": "imhd.sk · 355419",
+      "source": "https://imhd.sk/ba/galeria-media/36/%C5%A0koda-14-Tr/355419/6309-linka-H64-Obratisko-Lovinsk%C3%A9ho",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Vehicle comparison for Slovak scenes. Location of photograph may differ."
+    },
+    {
+      "id": "VHC-IMHD-355374",
+      "type": "image",
+      "title": "imhd.sk · 355374",
+      "source": "https://imhd.sk/ba/galeria-media/36/%C5%A0koda-14-Tr/355374/Historick%C3%A1-%C5%A0koda-14-Tr-na-linke-H64-vypraven%C3%A1-po%C4%8Das-Noci-m%C3%BAze%C3%AD-a-gal%C3%A9ri%C3%AD",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Vehicle comparison for Slovak scenes. Location of photograph may differ."
+    },
+    {
+      "id": "VHC-IMHD-342759",
+      "type": "image",
+      "title": "imhd.sk · 342759",
+      "source": "https://imhd.sk/ba/galeria-media/36/%C5%A0koda-14-Tr/342759/%C5%A0koda-14-Tr-na-zrekon%C5%A1truovanej-Ulici-29-augusta",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Vehicle comparison for Slovak scenes. Location of photograph may differ."
+    },
+    {
+      "id": "VHC-IMHD-353697",
+      "type": "image",
+      "title": "imhd.sk · 353697",
+      "source": "https://imhd.sk/ba/galeria-media/36/%C5%A0koda-14-Tr/353697/%C5%A0koda-14-Tr-prich%C3%A1dza-na-zast%C3%A1vku-Koll%C3%A1rovo-n%C3%A1mestie",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Vehicle comparison for Slovak scenes. Location of photograph may differ."
+    },
+    {
+      "id": "VHC-VAN-X0",
+      "type": "image",
+      "title": "Wikimedia Commons · Skoda1203_red.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Skoda1203_red.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "Wikimedia Commons, as credited by file page",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Vehicle comparison for Slovak scenes. Location of photograph may differ."
+    },
+    {
+      "id": "VHC-VAN-X1",
+      "type": "image",
+      "title": "Wikimedia Commons · Dvan%C3%A1cettrojka.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Dvan%C3%A1cettrojka.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "Wikimedia Commons, as credited by file page",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Vehicle comparison for Slovak scenes. Location of photograph may differ."
+    },
+    {
+      "id": "VHC-VAN-X2",
+      "type": "image",
+      "title": "Wikimedia Commons · Skoda_1203%2C_Odessa%2C_2019_02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Skoda_1203%2C_Odessa%2C_2019_02.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "Wikimedia Commons, as credited by file page",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Vehicle comparison for Slovak scenes. Location of photograph may differ."
+    },
+    {
+      "id": "VHC-VAN-X3",
+      "type": "image",
+      "title": "Wikimedia Commons · Kozovazy%2C_Muzeum_socialistick%C3%BDch_voz%C5%AF_%2802%29.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Kozovazy%2C_Muzeum_socialistick%C3%BDch_voz%C5%AF_%2802%29.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "Wikimedia Commons, as credited by file page",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Vehicle comparison for Slovak scenes. Location of photograph may differ."
+    },
+    {
+      "id": "VHC-VAN-X4",
+      "type": "image",
+      "title": "Wikimedia Commons · Szentendre%2C_Retro_Design_Center_127.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Szentendre%2C_Retro_Design_Center_127.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "Wikimedia Commons, as credited by file page",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Vehicle comparison for Slovak scenes. Location of photograph may differ."
+    },
+    {
+      "id": "VHC-VAN-X5",
+      "type": "image",
+      "title": "Wikimedia Commons · Skoda1203Brumov-BylniceAlofok_%284%29.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Skoda1203Brumov-BylniceAlofok_%284%29.JPG",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "Wikimedia Commons, as credited by file page",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Vehicle comparison for Slovak scenes. Location of photograph may differ."
     }
   ]
 }

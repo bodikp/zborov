@@ -34,6 +34,36 @@
       "id": "VHC-IMHD-273444",
       "use": "support",
       "limits": "Retriever spacing, paired tail lamp groups and roof apparatus. The test vehicle has a different body finish and additional equipment."
+    },
+    {
+      "id": "VHC-IMHD-362023",
+      "use": "support",
+      "limits": "Multiple exposures of 6309. Last two withheld for 1ed3f45 then used to assess doors and lights."
+    },
+    {
+      "id": "VHC-IMHD-353661",
+      "use": "support",
+      "limits": "Multiple exposures of 6309. Last two withheld for 1ed3f45 then used to assess doors and lights."
+    },
+    {
+      "id": "VHC-IMHD-355419",
+      "use": "support",
+      "limits": "Multiple exposures of 6309. Last two withheld for 1ed3f45 then used to assess doors and lights."
+    },
+    {
+      "id": "VHC-IMHD-355374",
+      "use": "independent-check",
+      "limits": "Road views for window proportions, waist band and lamps. Raised poles cannot check stowed hardware."
+    },
+    {
+      "id": "VHC-IMHD-342759",
+      "use": "independent-check",
+      "limits": "Road views for window proportions, waist band and lamps. Raised poles cannot check stowed hardware."
+    },
+    {
+      "id": "VHC-IMHD-353697",
+      "use": "independent-check",
+      "limits": "Road views for window proportions, waist band and lamps. Raised poles cannot check stowed hardware."
     }
   ],
   "gap": "No measured local vehicle, registered camera or factory body sections. Rear fittings, details behind glazing and finish condition partly inferred."
