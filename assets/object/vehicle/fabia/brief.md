@@ -9,7 +9,7 @@ target:
   coverage: 3
 ---
 
-# Škoda Fabia II
+# Škoda Fabia II · Škoda Fabia II
 
 Illustrative hatch for street traffic around 2026. Inspect both flanks, both ends, roof and obliques at 6–20 m. Check stance, steering clearance, materials, access and road contact.
 

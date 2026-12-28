@@ -9,7 +9,7 @@ target:
   coverage: 3
 ---
 
-# Jawa 250 Pérák
+# Jawa 250 Pérák · Motocykel Jawa 250 Pérák
 
 Illustrative moto for street traffic around 1955. Inspect both flanks, both ends, roof and obliques at 6–20 m. Check stance, steering clearance, materials, access and road contact.
 

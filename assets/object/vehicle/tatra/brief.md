@@ -9,7 +9,7 @@ target:
   coverage: 3
 ---
 
-# Tatra 111
+# Tatra 111 · Nákladné auto Tatra 111
 
 Illustrative lorry for street traffic around 1955. Inspect both flanks, both ends, roof and obliques at 6–20 m. Check stance, steering clearance, materials, access and road contact.
 

@@ -9,7 +9,7 @@ target:
   coverage: 3
 ---
 
-# Praga RN
+# Praga RN · Nákladné auto Praga RN
 
 Illustrative lorry for street traffic around 1955. Inspect both flanks, both ends, roof and obliques at 6–20 m. Check stance, steering clearance, materials, access and road contact.
 

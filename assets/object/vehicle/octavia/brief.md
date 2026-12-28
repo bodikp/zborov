@@ -9,7 +9,7 @@ target:
   coverage: 3
 ---
 
-# Škoda Octavia III Combi
+# Škoda Octavia III Combi · Škoda Octavia III Combi
 
 Illustrative estate for street traffic around 2026. Inspect both flanks, both ends, roof and obliques at 6–20 m. Check stance, steering clearance, materials, access and road contact.
 

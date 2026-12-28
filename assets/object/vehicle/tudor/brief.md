@@ -9,7 +9,7 @@ target:
   coverage: 3
 ---
 
-# Škoda 1101 Tudor
+# Škoda 1101 Tudor · Škoda 1101 Tudor
 
 Illustrative saloon for street traffic around 1955. Inspect both flanks, both ends, roof and obliques at 6–20 m. Check stance, steering clearance, materials, access and road contact.
 
