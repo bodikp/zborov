@@ -23,7 +23,7 @@ export const shots={
   mikulas:{title:'Sv. Mikuláš',label:'A · From the park',eye:[25.2,1.68,68.8],target:[-5,26,2],fov:54,ref:186115445},
   palac:{title:'Rákociho palác',label:'B · Across Hlavná',eye:[29.1,1.68,-3],target:[48.3,7.25,-11.3],fov:46,ref:64027609},
   trojica:{title:'Svätá Trojica',label:'C · Looking north',eye:[37,1.68,-20.5],target:[4,12,-47],fov:49,ref:109479227},
-  fountain:{title:'Neptúnova fontána',label:'Južný park',eye:[54.19,1.74,91.53],target:[49.7,1.96,86.61],fov:46,ref:54553132},
+  fountain:{title:'Neptúnova fontána',label:'Južný park',eye:[45.72,1.72,91.57],target:[49.7,2.15,86.61],fov:46,ref:54553132},
   doorway:{title:'Sv. Mikuláš',label:'South entrance',eye:[-2.8,1.7,34.6],target:[-3.53,7.92,15],fov:54,ref:153985168},
   choir:{title:'Sv. Mikuláš',label:'Eastern chapels',eye:[54,1.68,25],target:[0,17,-4],fov:57,ref:116626982},
   attic:{title:'Rákociho palác',label:'Renaissance parapet',eye:[30,1.68,-19.1],target:[48,8.12,-10],fov:48,ref:86568983},
