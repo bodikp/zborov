@@ -14,6 +14,10 @@ export function cathedralStone(group){
       const {id,first}=parts[j];
       if(!id.includes('.exterior.'))continue;
       const tower=id.includes('.tower.sigismund'),west=id.includes('.west');
+      // KE-WM-180760604. The pale repaired field stops at the
+      // gallery. The organ window and gable retain darker ashlar.
+      const highWest=id.endsWith('.exterior.west.window')||id.endsWith('.exterior.west.gable');
+      const westCarving=id.endsWith('.exterior.west.portal');
       const shortTower=id.includes('.tower.matthias');
       const end=parts[j+1]?g.index.getX(parts[j+1].first*3):p.count;
       for(let i=g.index.getX(first*3);i<end;i++){
@@ -36,7 +40,9 @@ export function cathedralStone(group){
         const old=shortTower?1-mix(y,2.4,9.7)*(.38+.32*streak):
           tower?.45+.19*streak:west?.92-.34*mix(y,9,18):1;
         const crust=(.07+.22*vein)*(wetFoot+ledge*.64+sheltered*.65);
-        const gain=(wall?old:.23+.77*old)*(1-crust)*(.91+.146*vein);
+        const surface=highWest?(wall?.295:.49)+.131*vein:
+          westCarving?.644+.244*streak:1;
+        const gain=surface*(wall?old:.23+.77*old)*(1-crust)*(.91+.146*vein);
         c.setXYZ(i,Math.min(1,r*gain),Math.min(1,green*gain*(1+.056*wetFoot)),
           Math.min(1,b*gain*(1+.107*wetFoot+.076*vein)));
       }

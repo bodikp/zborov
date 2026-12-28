@@ -210,7 +210,6 @@ function portal(batch,f,kind){
   if(kind==='west'){
     westPortal(batch,f);
     for(const s of [-1,1])lancet(f,s*6.41,7.9,.1,1.79,4.62,2);
-    lancet(f,0,8.69,.12,1.64,3.93,2);
   }else{
     identify(batch,'exterior.transept.north.portal.doors');
     for(const s of [-1,1]){
@@ -659,7 +658,10 @@ function front(batch,f,w,kind){
   const ledge=west?13.1:12,sill=west?15.6:14;
   const h=south?23:23.4;
   if(west){
-    f.box(stone,pale,0,ledge/2,-.33,w,ledge,.66);
+    // Leave the western threshold open back to the recessed leaves.
+    for(const side of [-1,1])
+      f.box(stone,pale,side*(w/2+1.19)/2,2.235,-.33,w/2-1.19,4.47,.66);
+    f.box(stone,pale,0,(ledge+4.47)/2,-.33,w,ledge-4.47,.66);
     westWindow(batch,f);
     westBridges(batch,f);
   }else f.box(stone,pale,0,(h+(south?10:0))/2,-.33,w,h-(south?10:0),.66);

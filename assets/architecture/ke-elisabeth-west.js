@@ -1,5 +1,6 @@
 // Alžbetina axis. KE-WM-11314642 and KE-WM-11395408 for the elevation,
 // KE-WM-57760237 for the layers and the blind stone behind the arcade.
+import {westernEntry} from './ke-elisabeth-west-entry.js';
 import {identify} from './ke-elisabeth-parts.js';
 import {upperWestLight,recessedBay,quatrefoilRail,crocketedSpire} from './ke-elisabeth-bays.js';
 import {moulding,cuspedArch,piercedLozenge,floralBoss,drapedFigure} from './gothic.js';
@@ -115,7 +116,8 @@ export function westGable(batch,f){
   roundel(f,0,30.65);
   f.box('bandStone',base,0,27.741,.283,4.389,.113,.464);
   for(const v of [23.47,24.625])f.box('bandStone',pale,0,v,.33,9.085,.169,.513);
-  quatrefoilRail(f,8.846,8,24.034,.512);
+  // The band runs continuously behind the three vertical stems.
+  for(let j=-4;j<=4;j++)piercedLozenge(f,j*.979,24.034,.524,.497,.502,.183,pale);
   f.box(stone,trim,0,24.725,.47,.188,2.71,.429);
   f.box(stone,base,0,26.037,.511,.498,.163,.703);
   drapedFigure(batch,f,0,26.114,.638,1.368,4,false,true);
@@ -172,12 +174,13 @@ export function northGable(batch,f){
   floralBoss(f,stone,trim,0,33.943,.281,.319,6);
 }
 
-// In KE-WM-139698967 the rectangular doors sit well inside a pointed
-// surround. A tall empty niche overlaps the foot of the west window.
+// The side entries retain pointed archivolts. The stepped central
+// surround and its two registers follow KE-WM-11118773.
 export function westPortal(batch,f){
   const oak=0x41261b,iron=0x382f2b;
-  for(const i of [-1,0,1]){
-    const u=i*6.41,w=i?1.58:2.38,h=i?4.11:4.47;
+  westernEntry(batch,f);
+  for(const i of [-1,1]){
+    const u=i*6.41,w=1.58,h=4.11;
     f.box('joinery',oak,u,h/2,.071,w,h,.125);
     for(let j=-5;j<=5;j++)f.pane('joinery',iron,u+j*w/12,h/2,.139,.019,h);
     for(const s of [-1,1]){
@@ -189,7 +192,7 @@ export function westPortal(batch,f){
     }
     f.arch(stone,base,u,h,.163,w,w*.697,w*.69);
     f.box(stone,trim,u,h,.256,w+.371,.153,.42);
-    const n=i?3:6;
+    const n=3;
     for(let j=0;j<n;j++){
       const r=w*.5+j*.127,d=.215+.109*j;
       for(const s of [-1,1]){
@@ -208,23 +211,9 @@ export function westPortal(batch,f){
     for(let j=-2;j<=2;j++)drapedFigure(batch,f,u+j*w*.152,h+.097,.286,(.424-.084*Math.abs(j))*w,j+2);
     for(const s of [-1,1]){
       const x=u+s*(w*.5+n*.127+.111);
-      f.box(stone,pale,x,3.084,.321,.31,6.168,i?.51:.947);
-      for(const v of [-1,1])f.box(stone,trim,x+v*.131,3.18,i?.58:.827,.095,6.36,.153);
-      crocketedSpire(batch,f,x,6.11,i?.464:.697,i?1.107:2.304,.236);
-      if(i)continue;
-      const slope=t=>[s*(2.08-1.41*t),6.165+.91*t];
-      moulding(f,stone,pale,slope,.847,.117,4);
-      for(let j=1;j<8;j++){
-        const [x,y]=slope(j/8);
-        floralBoss(f,stone,trim,x,y+.138,.862,.117,5);
-      }
-      f.box(stone,pale,s*.732,7.764,.68,.145,2.875,.567);
-      crocketedSpire(batch,f,s*.732,9.123,.758,1.613,.142);
-      moulding(f,stone,trim,t=>[s*.731*(2*cos(t*PI/3)-1),8.685+1.362*sin(t*PI/3)],.947,.099,14);
+      f.box(stone,pale,x,3.084,.321,.31,6.168,.51);
+      for(const v of [-1,1])f.box(stone,trim,x+v*.131,3.18,.58,.095,6.36,.153);
+      crocketedSpire(batch,f,x,6.11,.464,1.107,.236);
     }
   }
-  f.arch(stone,base,0,6.67,.48,1.393,3.169,1.103,.109,trim);
-  f.box(stone,pale,0,6.733,.627,1.651,.19,.863);
-  cuspedArch(f,0,8.587,.923,1.306,.774,.059,5);
-  crocketedSpire(batch,f,0,9.749,.927,1.327,.142);
 }

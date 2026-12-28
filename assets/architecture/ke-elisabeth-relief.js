@@ -5,7 +5,7 @@ import {moulding,ogee,profiledRib,floralBoss,cuspedArch} from './gothic.js';
 const stone='carvedStone',light=0xd1c2ad,mid=0xb5a795,shade=0x8e8172;
 const sides=[-1,1],pi=Math.PI;
 
-function carving(f,x,y){
+export function carving(f,x,y){
   const stroke=(path,d,r,c=mid,n=6)=>moulding(f,stone,c,t=>{
     const [u,v]=path(t);
     return [x+u,y+v];

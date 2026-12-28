@@ -315,3 +315,22 @@ test('embedded rails maintain gauge at bends with inward flangeways',async()=>{
     }
   }
 });
+
+test('the western entry has recessed doors, a projecting relief and three lights',async()=>{
+  const {westernEntry}=await import('../assets/architecture/ke-elisabeth-west-entry.js');
+  const {elevation}=await import('../assets/architecture/stonework.js');
+  const batch=construction(),group=new Group();
+  westernEntry(batch,elevation(batch));
+  batch.finish(group);
+  const probe=(u,y)=>new Raycaster(new Vector3(u,y,2),new Vector3(0,0,-1),0,3)
+    .intersectObject(group)[0];
+  for(const side of [-1,1]){
+    const door=probe(side*.52,2.32);
+    assert.match(door.object.name,/joinery$/);
+    assert(door.point.z<-.2);
+    assert(probe(side*1.823,3.62).point.z>.75);
+    assert.match(probe(side*.315,10.77).object.name,/carvedStone$/);
+  }
+  for(const u of [-.62,0,.62])assert.match(probe(u,10.77).object.name,/glass$/);
+  assert(probe(.311,7.03).point.z>.7);
+});
