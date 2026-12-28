@@ -44,6 +44,11 @@
       "id": "LS-VICTORIA-FORTEPAN",
       "use": "support",
       "limits": "A later working carriage with occupants and harness. Useful for the height and spacing of the seat boxes and shafts. The side is obscured, the body type uncertain and the hood down. No local ownership is inferred."
+    },
+    {
+      "id": "LS-VICTORIA-GYUMRI",
+      "use": "independent-check",
+      "limits": "Held out from construction. Compare the arrangement of the raised hood, rear cheek, entry, box and shafts in service. Modern Armenian example with a different frame and wheels. Cannot establish dimensions or use in Zborov."
     }
   ],
   "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."

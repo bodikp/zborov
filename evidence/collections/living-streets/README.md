@@ -103,3 +103,9 @@ Use frame names `victoria`, `side` and `rear` with the corresponding pose files 
 For LS-VICTORIA-1 use 968 × 648, one quarter of the museum photograph. The 33 mm equivalent focal length supplies a prior of about 887 pixels. The near rims alone admit a misleading low viewpoint, so the solver also uses the right and bottom limits of the far front wheel. The near rims fit within 3.3 pixels per coordinate. The deployed hood peak at f144195 appears near row 54 against 33 in the photograph. The leading footboard sits farther back. The museum display supports the front wheel and omits the projecting shafts. Do not stretch the body to force agreement with a different carriage.
 
 Use the same crop and pose to compare versions. Check landmarks excluded from the fit, and examine a different angle before attributing residuals to the mesh. Once a photo guides construction, keep it as supporting evidence. Reserve another independent photograph for review.
+
+### Victoria profile sensitivity
+
+Run `python tools/fit-victoria.py --sensitivity` to repeat the fit with the two far-wheel limits independently shifted by −6, 0 or +6 pixels and assumed surface depths shifted by −45, 0 or +45 mm. The nominal camera on stdout stays unchanged. At the assumed 2.31 m wheelbase the upper footboard corner projects to 1.54–1.59 m forward of the origin and 1.51–1.54 m above ground. The lower corner gives 1.49–1.54 m and 1.06–1.08 m. The near hood peak gives 2.28–2.33 m above ground, the aft bow 2.20–2.24 m. The centre rises another 29 mm before adding leather thickness.
+
+These ranges describe sensitivity to those choices alone. The revised footboard, bows and working height use this photograph, so agreement on these points measures construction fit. LS-VICTORIA-GYUMRI permits an independent comparison of layout only.

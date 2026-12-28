@@ -1053,6 +1053,20 @@
       "credit": "Kickaffe (Mario von Berg), Wikimedia Commons",
       "license": "CC BY-SA 3.0. Reference only. No media redistributed.",
       "notes": "Shared 5E cockpit layout at street distance. Left-hand drive, separate binnacle, central vents, display, three dials and gear console. The 2013 1.8 TSI Elegance trim does not specify the 1.4 estate upholstery, door cards, seat dimensions or cargo fittings."
+    },
+    {
+      "id": "LS-VICTORIA-GYUMRI",
+      "type": "photo",
+      "title": "Horse-drawn carriage on Gorki Street, Gyumri",
+      "source": "https://commons.wikimedia.org/wiki/File:Horse-drawn_carriage%2C_Gorki_Street%2C_Gyumri%2C_08.07.2017.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.carriage"
+      ],
+      "credit": "Preacher lad, Wikimedia Commons, 8 July 2017",
+      "license": "CC BY-SA 4.0. Reference only. No media redistributed.",
+      "notes": "Armenian fayton in service. Rear three-quarter view shows the deployed hood, external stay, step, sprung frame and shafts. Cropped rear wheel. Different vehicle and region."
     }
   ]
 }

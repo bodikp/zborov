@@ -1,6 +1,7 @@
 """Fit LS-VICTORIA-1 with wheel outlines alone. See tools/fit-octavia.py."""
 import json
 import sys
+from itertools import product
 
 import numpy as np
 from scipy.optimize import least_squares
@@ -31,6 +32,31 @@ def residual(p):
                  (p[5]-484)/32, (p[6]-324)/24, p[2]/.035]
 
 
+def sensitivity():
+    """Back-project footboard and bow points into assumed side planes."""
+    samples = []
+    for dx, dy, dz in product([-6, 0, 6], [-6, 0, 6], [-.045, 0, .045]):
+        def shifted(p):
+            r = residual(p)
+            r[:2] -= np.array([dx, dy])/7
+            return r
+
+        solution = least_squares(shifted, [-1.55, .06, 0, 4.6, 887, 484, 324])
+        if not solution.success:
+            raise RuntimeError(solution.message)
+        p = solution.x
+        _, origin, rows = project(p, far, 1.115)
+        points = []
+        for x, y, side in [(168, 191, .415), (176, 290, .415),
+                           (652, 33, .606), (790, 60, .596)]:
+            ray = np.array(rows).T @ [(x-p[5])/p[4], (p[6]-y)/p[4], 1]
+            point = origin + ray*(side+dz-origin[1])/ray[1]
+            points.extend(point[::2])
+        samples.append(points)
+    print('Longitudinal and vertical ranges in metres (upper and lower board, peak, aft bow)',
+          np.round([np.min(samples, axis=0), np.max(samples, axis=0)], 3), file=sys.stderr)
+
+
 if __name__ == '__main__':
     fit = least_squares(residual, [-1.55, .06, 0, 4.6, 887, 484, 324])
     if not fit.success:
@@ -38,3 +64,5 @@ if __name__ == '__main__':
     _, origin, rows = project(fit.x, rings[0], 1.115)
     print('Rim residuals', (bounds(fit.x)-target).round(1), file=sys.stderr)
     print(json.dumps([fit.x.tolist(), origin.tolist(), rows.tolist()]))
+    if '--sensitivity' in sys.argv:
+        sensitivity()

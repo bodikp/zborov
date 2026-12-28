@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Box3,Raycaster,Vector3} from 'three';
+import {vehicle} from '../assets/vehicles/transport.js';
 import {course,pose,duration,tests} from '../assets/vehicles/course.js';
 import {rig} from '../assets/vehicles/rig.js';
 import {scaleFor,types} from '../assets/vehicles/types.js';
@@ -147,4 +148,19 @@ test('Octavia retains posts, sills and loading lip with panels open',()=>{
   }
   assert.ok(solid([-2.48,.49,0],[1,0,0],.38),'cargo well');
   assert.ok(!solid([-2.48,.85,0],[1,0,0],.55),'clear boot opening');
+});
+
+test('carriage raised hood and footboard retain the wheel-relative profile',()=>{
+  const body=vehicle('carriage',true);
+  const extent=name=>{
+    const bounds=new Box3();
+    body.traverse(o=>{
+      if(!o.userData.joint&&o.material?.name===name)bounds.expandByObject(o,true);
+    });
+    return bounds.max;
+  };
+  near(extent('hood leather').y,types.carriage.H,.012);
+  const board=extent('ash');
+  near(board.x,1.578,.015);
+  near(board.y,1.535,.015);
 });
