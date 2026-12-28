@@ -1,6 +1,6 @@
 # Existing landmark tables
 
-These details apply to the [existing inventories](../../../../places/sk/landmarks.md) parsed by [the offline reader](../../../../tools/landmark-evidence.mjs). New asset records use [the common record](../../world-building/references/deliverables.md) and [selected evidence](../../research-evidence/references/records.md#selection-for-an-asset-or-world). No new subject needs a duplicate historical table.
+These details apply to the [existing inventories](../../../../places/sk/landmarks.md) parsed by [the offline reader](../../../../tools/landmark-evidence.mjs). New asset records use [the common record](../../world-building/references/deliverables.md) and [selected evidence](../../discovery/references/records.md#selection-for-an-asset-or-world). No new subject needs a duplicate historical table.
 
 The reader resolves the original research register and Košice image IDs. For a change within a legacy table, preserve the stable site key and revision history. Use `npm run check:evidence` for a read-only check. Inspect any generated diff before committing.
 
@@ -10,7 +10,7 @@ The existing reader requires a disposition for every ID in the site's **curated 
 
 | Use | Meaning for this feature and period |
 | --- | --- |
-| Compare | Check the named stable features at a fitted camera for this state. Photo Lab fits belong to the specific geometry used for registration. A [local study fit](../../research-evidence/references/heritage.md) belongs to the year of that study. |
+| Compare | Check the named stable features at a fitted camera for this state. Photo Lab fits belong to the specific geometry used for registration. A [local study fit](../../discovery/references/heritage.md) belongs to the year of that study. |
 | Partial | Check only the visible part of a fitted view. Write “Ignore …” or “Exclude …” in Limits and mask those areas before measuring errors. |
 | Support | Specify a constraint from a plan, date, detail or analogy without claiming an overlay match. |
 | Context | Explain surroundings or changes. No independent justification for a model choice. |

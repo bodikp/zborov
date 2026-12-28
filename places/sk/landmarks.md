@@ -55,7 +55,7 @@ The mid-century village is **1955**. A missing model can mean that the structure
 
 The [period rationale](../../research/methods/periods.md) and [clearance accounts](../../research/landmarks/rakoczi-manor.md#what-to-show-in-1955) explain the time slices. Neither the date of the statue nor a current geographic pin establishes a historical shelter.
 
-[Heritage camera records](../../.agents/skills/research-evidence/references/heritage.md) · [Photo Lab](../../.agents/skills/research-evidence/references/photo-lab.md)
+[Heritage camera records](../../.agents/skills/discovery/references/heritage.md) · [Photo Lab](../../.agents/skills/discovery/references/photo-lab.md)
 
 ## Reading the records
 

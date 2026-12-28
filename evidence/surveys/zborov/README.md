@@ -36,7 +36,7 @@ The earlier [street register](../../../research/streets/README.md) retains 24 di
 | Comparison | 105 | Material, farm and tree examples. A comparison cannot establish the local product or species. |
 | Other context | 1,718 | Events, castle views, other interiors, distant approaches and similar subjects screened without a detailed feature claim. |
 
-[Observation files and survey checks](../../../.agents/skills/research-evidence/references/collections.md#maintaining-the-zborov-survey)
+[Observation files and survey checks](../../../.agents/skills/discovery/references/collections.md#maintaining-the-zborov-survey)
 
 - The main Panoramax pass on 24 August 2024 contributed 42 form views in 22 groups, 56 details and 45 settings. Another 132 approach views were screened as context. Municipal frames MUN-6600 through MUN-6613 show the same end wall. Flood views may support opening arrangements while the ground is hidden. Never count a photo as one draw from the village.
 - The [requirements](../../../tools/discovery/requirements.mjs) are separate from the observations. Some of the 19 modern house presets rely on older Street View studies. Their names alone provide no evidence for selection.

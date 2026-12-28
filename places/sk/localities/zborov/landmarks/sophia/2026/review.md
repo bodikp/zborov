@@ -100,7 +100,7 @@ Compared the 2026 working tree based on `7834dad` by eye against all 13 Compare 
 
 ### Baseline camera checks
 
-Baseline at [92bcb4d](https://github.com/bodikp/zborov/commit/92bcb4d). The [recorded fits](../../../../../../../.agents/skills/research-evidence/references/photo-lab.md#how-close-is-the-fit) give mean point offsets of 0.93% of image width on R38, 2.35% on R36 and 1.69% on R50. These include the original points before any new exclusions. R54 still puts the pier too close to the surround. R59 reaches 5.37%. The front seating appears low in R50.
+Baseline at [92bcb4d](https://github.com/bodikp/zborov/commit/92bcb4d). The [recorded fits](../../../../../../../.agents/skills/discovery/references/photo-lab.md#how-close-is-the-fit) give mean point offsets of 0.93% of image width on R38, 2.35% on R36 and 1.69% on R50. These include the original points before any new exclusions. R54 still puts the pier too close to the surround. R59 reaches 5.37%. The front seating appears low in R50.
 
 The newly catalogued March event views are independent candidates for the next check. They have no registered cameras yet. Check the painting and pier bands first, then record the tested revision, visible region, discrepancies and any revised decision here.
 

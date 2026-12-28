@@ -8,7 +8,7 @@ Give each independently selectable building one [asset ID](../../world-building/
 
 Identify geography and period. Explain selection, gaps, repeated photographers and what remains independent. Group the same property, visit or development together. Counts of photographs, visits, buildings and villages answer different questions. The [Bardejov sample](../../../../evidence/collections/bardejov-district/README.md) and [survey studies](../../../../evidence/surveys/zborov/README.md) distinguish observed form, construction detail and setting. Keep the district sample free of Google Street View imagery and derivatives.
 
-Assign [supporting and reserved evidence](../../research-evidence/references/records.md#selection-for-an-asset-or-world). A regional precedent rarely establishes a particular address. Use pixel matches only for the same identified building and state with [calibrated views](../../research-evidence/references/cameras.md). Keep roof topology, footprint, orientation, circulation and opening pattern distinct from repairs and surface colour.
+Assign [supporting and reserved evidence](../../discovery/references/records.md#selection-for-an-asset-or-world). A regional precedent rarely establishes a particular address. Use pixel matches only for the same identified building and state with [calibrated views](../../discovery/references/cameras.md). Keep roof topology, footprint, orientation, circulation and opening pattern distinct from repairs and surface colour.
 
 ### Extending a sample
 
@@ -24,7 +24,7 @@ Use the [resolver](../../../../assets/architecture/resolve.js), [house builder](
 
 ## Review and adoption
 
-Assess construction at boundary sizes, contrasting variants and the repeated street. Inspect openings, relief, ageing, grain, seams and connected paths. Compare the same scene geometry and framing across required outputs. Give an independent reviewer the brief, unmarked renders, references, frozen cases and prior results in that order with [Template Judge v1](template-judge-v1.md). Keep realism, construction, regional resemblance, variation and transfer separate in [the review](../../review-reconstruction/SKILL.md).
+Assess construction at boundary sizes, contrasting variants and the repeated street. Inspect openings, relief, ageing, grain, seams and connected paths. Compare the same scene geometry and framing across required outputs. Give an independent reviewer the brief, unmarked renders, references, frozen cases and prior results in that order with [Template Judge v1](template-judge-v1.md). Keep realism, construction, regional resemblance, variation and transfer separate in [the review](../../review/SKILL.md).
 
 Accuracy at the highest level needs independent observations. For regional transfer, reserve whole villages or other independent groups appropriate to the claim. Freeze settings and group membership before looking. Exercise claimed fits through the builder, retain failures and report results by place and photographer. Used examples become development evidence. Avoid prevalence claims from a convenience sample.
 

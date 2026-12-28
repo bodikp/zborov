@@ -88,7 +88,7 @@ Run `npm run render:presov` for the complete Cycles gallery or append `-- palac 
 
 ## Focused landmark work
 
-[Landmark workflow](../../../../.agents/skills/reconstruct-landmark/SKILL.md) · [Settlement workflow](../../../../.agents/skills/reconstruct-settlement/SKILL.md)
+[Landmark workflow](../../../../.agents/skills/reconstruct-landmark/SKILL.md) · [Settlement workflow](../../../../.agents/skills/assembly/SKILL.md)
 
 A focused builder check at [c37aaad](https://github.com/bodikp/zborov/commit/c37aaad) compared the three fitted Cycles views with the credited [Commons previews](../../../../evidence/collections/presov/README.md). The church decisions at e30b79a stand. The [revised palace](landmarks/palac/2026/review.md) has a new register covering both obliques, the front and the threshold. These previews support checks of visible proportions. Close workmanship and current condition remain open.
 

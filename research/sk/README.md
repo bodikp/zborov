@@ -1,8 +1,8 @@
 # Zborov a okolie v historických prameňoch
 
-[English](../README.md) · **Slovenčina** · [Použitie prameňov pri tvorbe modelu (po anglicky)](../../.agents/skills/research-evidence/SKILL.md)
+[English](../README.md) · **Slovenčina** · [Použitie prameňov pri tvorbe modelu (po anglicky)](../../.agents/skills/discovery/SKILL.md)
 
-Verejne dostupné pramene k dejinám Zborova, okresu Bardejov a Košíc aj podklady na porovnanie s ďalšími oblasťami. [Prehľad lokalít na Slovensku](../../places/sk/README.md) uvádza miestne zbierky aj [pravidlá zápisu](../../.agents/skills/research-evidence/references/records.md#source-collection). Fotografie z Košíc hľadajte v [miestnej zbierke](../../places/sk/localities/kosice/README.md). Pri každom zázname nájdete pôvodné odkazy, poznámky a stále ID, ktoré je v oboch jazykoch rovnaké. Fotografie, skeny, videá a ďalšie súbory zostávajú u vydavateľov.
+Verejne dostupné pramene k dejinám Zborova, okresu Bardejov a Košíc aj podklady na porovnanie s ďalšími oblasťami. [Prehľad lokalít na Slovensku](../../places/sk/README.md) uvádza miestne zbierky aj [pravidlá zápisu](../../.agents/skills/discovery/references/records.md#source-collection). Fotografie z Košíc hľadajte v [miestnej zbierke](../../places/sk/localities/kosice/README.md). Pri každom zázname nájdete pôvodné odkazy, poznámky a stále ID, ktoré je v oboch jazykoch rovnaké. Fotografie, skeny, videá a ďalšie súbory zostávajú u vydavateľov.
 
 [Fotografie v Laboratóriu](https://zborov-lab.bodikp.chatgpt.site/photos.html) · [Register fotografií v angličtine](../../evidence/collections/zborov/README.md)
 
@@ -53,4 +53,4 @@ Voľbu `--json` môžete pridať ku každému vyhľadávaniu. Bez filtrov vypí�
 
 Voľba `--check` skontroluje jedinečnosť ID, formát záznamov a odkazov aj zhodu ID, typov a adries v dvojjazyčných tabuľkách. Dostupnosť stránok vydavateľov nekontroluje. Ak odkaz nefunguje, hľadajte podľa stránky vydavateľa, archívnej značky alebo čísla tlačenej strany.
 
-[Zbierky a formáty prameňov (po anglicky)](../../.agents/skills/research-evidence/references/collections.md)
+[Zbierky a formáty prameňov (po anglicky)](../../.agents/skills/discovery/references/collections.md)

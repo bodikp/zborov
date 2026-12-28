@@ -1,11 +1,11 @@
 ---
-name: review-reconstruction
+name: review
 description: Give a focused visual critique or independently assess an asset or place and era. Record accuracy, realism, coverage and evidence limits.
 ---
 
 # Review a reconstruction
 
-Read the [asset brief](../world-building/assets/brief.md) or [world target](../reconstruct-settlement/SKILL.md#world-target). Inspect the actual result at its intended scale. Judge realism on unmarked output first, then compare with the place and period. State who inspected it and what they had seen before.
+Read the [asset brief](../world-building/assets/brief.md) or [world target](../world-building/SKILL.md#world-target). Inspect the actual result at its intended scale. Judge realism on unmarked output first, then compare with the place and period. State who inspected it and what they had seen before.
 
 ## Working checks and final review
 

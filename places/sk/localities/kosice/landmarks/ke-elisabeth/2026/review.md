@@ -394,7 +394,7 @@ The whole building and setting count. Image masks limit geometric measurements o
 
 ### Five further rounds
 
-**26 December 2026.** Started from the Košice study at d0909fc and integrated shared work through 0b7dffa. The [review](reviews/rounds-2026.md) covers the changes, setbacks, source limits and independent judgments. All 676 catalogue candidates were inspected again. The register now selects 79 image sources and eight written or mapped sources. Four new [estimated angles](../../../../../../../.agents/skills/research-evidence/references/photo-lab.md#košice) cover the south porch, gallery screen, crypt edge and bell fittings. There are 13 fits and ten estimates. The original 19 cameras, closed condition, source pixels and eight square cameras stayed fixed.
+**26 December 2026.** Started from the Košice study at d0909fc and integrated shared work through 0b7dffa. The [review](reviews/rounds-2026.md) covers the changes, setbacks, source limits and independent judgments. All 676 catalogue candidates were inspected again. The register now selects 79 image sources and eight written or mapped sources. Four new [estimated angles](../../../../../../../.agents/skills/discovery/references/photo-lab.md#košice) cover the south porch, gallery screen, crypt edge and bell fittings. There are 13 fits and ten estimates. The original 19 cameras, closed condition, source pixels and eight square cameras stayed fixed.
 
 **Decision.** Keep the 2026 study in the Lab. Both renderers gave a partial resemblance in 28 of 31 views. The western street, aerial context and palace approach failed. No view passed for photographic realism. Check the obstructed crypt sight lines and the west openings before refining the carving.
 
@@ -434,7 +434,7 @@ Each column gives count, mean pixel distance at source width and mean as a perce
 | KE-WM-43599052 | 8 · 33 · 0.71% | 2 · 86 · 1.86% |
 | KE-WM-43591043 | 10 · 64 · 2.10% | 2 · 123 · 3.99% |
 
-On a 480 px comparison the westward canopy mark still misses by about 58 px while the far arch threshold misses by 8 px. The reverse rim now misses by 31 px. The earlier reverse check mean of 0.84% worsened to 3.99% after correcting the marked features. Do not move the pulpit to fit one direction. Measure its offset from the north crossing pier, one clear bay, and the canopy height. Then check the opposite angle. The [estimated studies](../../../../../../../.agents/skills/research-evidence/references/photo-lab.md#košice) have no point scores.
+On a 480 px comparison the westward canopy mark still misses by about 58 px while the far arch threshold misses by 8 px. The reverse rim now misses by 31 px. The earlier reverse check mean of 0.84% worsened to 3.99% after correcting the marked features. Do not move the pulpit to fit one direction. Measure its offset from the north crossing pier, one clear bay, and the canopy height. Then check the opposite angle. The [estimated studies](../../../../../../../.agents/skills/discovery/references/photo-lab.md#košice) have no point scores.
 
 The [nave test](../../../../../../../tests/kosice-cameras.test.js) checks parallel clear rays from x = 25.6 to 55.5 m at three offsets and four heights, plus seven floor samples. This is a static clearance check. Navigation, doors, landings, connected stair routes, roof space and inaccessible rooms remain unverified. See the [aerial recheck](../../../cathedral-survey.md) for the roof and its limits.
 
@@ -478,7 +478,7 @@ The [eight scene cameras](../../../../../../../scenes/locations/kosice/cathedral
 | market | Fail. The shop panes lack interior depth. | Unverified. Street context only. Check the balcony row in the house study. |
 | palace | Fail. Uniform window recesses and repeated pink plaster. | Unverified. Street context only. Check the façade bend separately. |
 
-For the [registered cameras](../../../../../../../.agents/skills/research-evidence/references/photo-lab.md#košice) compare full frames in the original aspect, Cycles at 480 pixels wide, four samples. These are placement checks. Review fine carving at higher resolution before changing profiles. The 113 manual controls and 25 withheld marks use the same model. Each error column gives **point count · mean distance in original pixels · percentage of image width**. Multiple views of the same face or visit share uncertainties. No fit measures absolute position.
+For the [registered cameras](../../../../../../../.agents/skills/discovery/references/photo-lab.md#košice) compare full frames in the original aspect, Cycles at 480 pixels wide, four samples. These are placement checks. Review fine carving at higher resolution before changing profiles. The 113 manual controls and 25 withheld marks use the same model. Each error column gives **point count · mean distance in original pixels · percentage of image width**. Multiple views of the same face or visit share uncertainties. No fit measures absolute position.
 
 | View · Cycles | Fit | Withheld | Photographic realism | Resemblance and next test |
 | --- | --- | --- | --- | --- |

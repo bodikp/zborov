@@ -1,6 +1,6 @@
 # Examples of scoped decisions
 
-The [Zborov street studies](../../../../places/sk/localities/zborov/README.md), [furnished street proposal](../../reconstruct-settlement/references/entrance.md) and [Bardejov district survey](../../../../evidence/collections/bardejov-district/README.md) cover different questions. The examples below suggest ways to judge a chosen outcome within its own scope. The [brief](../SKILL.md#quality-goals) sets the actual goal.
+The [Zborov street studies](../../../../places/sk/localities/zborov/README.md), [furnished street proposal](../../assembly/references/entrance.md) and [Bardejov district survey](../../../../evidence/collections/bardejov-district/README.md) cover different questions. The examples below suggest ways to judge a chosen outcome within its own scope. The [brief](../SKILL.md#quality-goals) sets the actual goal.
 
 | Subject | Example outcome | How to verify it |
 | --- | --- | --- |
@@ -30,12 +30,12 @@ The following counts describe [the baseline at 7c3bf12](https://github.com/bodik
 
 | What we already record | Where the evidence lives | What it can establish |
 | --- | --- | --- |
-| Photo inventory | [English JSON and editing guide](../../../../evidence/collections/zborov/README.md) · [Photos](https://zborov-lab.bodikp.chatgpt.site/photos.html) | Add links under stable IDs. This is the Zborov register. See the [source rules](../../research-evidence/references/records.md#source-collection) for other collections. Run `npm run build:images` to check IDs, links and coverage. |
+| Photo inventory | [English JSON and editing guide](../../../../evidence/collections/zborov/README.md) · [Photos](https://zborov-lab.bodikp.chatgpt.site/photos.html) | Add links under stable IDs. This is the Zborov register. See the [source rules](../../discovery/references/records.md#source-collection) for other collections. Run `npm run build:images` to check IDs, links and coverage. |
 | 1,445 records across nine themes in English and Slovak | [Research index](../../../../research/README.md) and [Slovak index](../../../../research/sk/README.md) | One stable ID joins source type, date, ordered URLs, credits and notes across languages. An indexed lead still needs inspection. |
 | 2026 geometry for 1,718 buildings, 244 road sections and 13 crossings | [Map and terrain sources](../../../../places/sk/localities/zborov/survey.md), [audit](../../../../places/sk/localities/zborov/geo/release/audit.json) and [Review](scene-rendering.md#2026-geometry) | OpenStreetMap, terrain and surface models, and the 2025 orthophoto support different measurements. Edge agreement concerns placement. It says little about use, facade or earlier states. |
 | Dated street views, house studies and surface references | [Street register](../../../../research/streets/README.md), [domestic evidence](../../../../assets/household/evidence.js), [materials](../../../../research/materials/README.md) and [street atlas decisions](../../../../scenes/locations/zborov/street-atlas/2026/README.md) | A photograph may identify a particular gate. A regional example can justify a construction technique while its use at that gate remains uncertain. |
 | Four landmark inventories, nine period files and 47 decisions | [Landmark index](../../../../places/sk/landmarks.md) | The 308 inventory rows refer to 241 distinct source IDs. A source can serve several buildings and play a different role in each period. |
-| 115 Photo Lab records | [View register](../../../../assets/scenes/landmark-views.json) and [camera guide](../../research-evidence/references/photo-lab.md#coverage) | The baseline had 36 fitted, 36 estimated and 43 unplaced. See the camera guide for current counts. Fit measures agreement at control points. A fit alone cannot establish historical accuracy. |
+| 115 Photo Lab records | [View register](../../../../assets/scenes/landmark-views.json) and [camera guide](../../discovery/references/photo-lab.md#coverage) | The baseline had 36 fitted, 36 estimated and 43 unplaced. See the camera guide for current counts. Fit measures agreement at control points. A fit alone cannot establish historical accuracy. |
 
 The visitor model has 1680, 1955 and 2026 views. The [1910 St Sophia study](../../../../places/sk/localities/zborov/landmarks/sophia/1910/brief.md) now shares an isolated scene with the manor. The Lab's 1910 and 1950 farmsteads are illustrative. Keep [proposed study dates](../../../../research/methods/periods.md) distinct from released periods and from the dates of individual sources.
 

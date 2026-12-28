@@ -2,7 +2,7 @@
 
 ## Establish the place
 
-Use a common metric frame and height datum. Compare dated maps, parcel lines, aerials and obliques. Test [terrain and surface measurements](../../research-evidence/references/ground-surveys.md) against street sections, thresholds and roof breaks. Mask vegetation and use separate surfaces for decks, underpasses, retaining walls and stairs where needed. Keep present survey data distinct from historical claims.
+Use a common metric frame and height datum. Compare dated maps, parcel lines, aerials and obliques. Test [terrain and surface measurements](../../discovery/references/ground-surveys.md) against street sections, thresholds and roof breaks. Mask vegetation and use separate surfaces for decks, underpasses, retaining walls and stairs where needed. Keep present survey data distinct from historical claims.
 
 - **Village.** Follow slopes, watercourses, lanes, crossings and paths. Inspect the spaces between houses, fences, gates, yards, outbuildings, orchards and fields. Check plot depth and the views back from both ends of a lane.
 - **Town.** Follow the building line around corners. Check frontage widths, party walls, entrances, passages, roof steps, paving and sightlines between landmarks. Test what hides or reveals a tower as the observer walks. Compare the return as well as the postcard view.

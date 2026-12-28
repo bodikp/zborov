@@ -9,7 +9,7 @@ Keep each distribution separate, including on the hosting service.
 | npm run build:zborov | exports/site-zborov/ | Interactive Makovica, village and historical controls |
 | npm run build:all | Both paths | Independent deployable roots |
 
-See [file ownership](../../world-building/references/deliverables.md), [review](../../review-reconstruction/SKILL.md) and [the release skill](../../publish-world/SKILL.md).
+See [file ownership](../../world-building/references/deliverables.md), [review](../../review/SKILL.md) and [the release skill](../../publish-world/SKILL.md).
 Use `npm run serve` for the Lab and `python3 -m http.server 4199 --directory exports/site-zborov`
 for the immersive site on a local machine. Check `revision.json` in each root.
 

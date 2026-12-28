@@ -17,4 +17,4 @@ Choose one target on each axis for the declared use. Describe priorities, except
 
 **Geography** sets applicability. Use one or more named IDs for country, region, district, locality, area or site. An individual exception can refer to one asset or placement. Include a boundary, survey frame or route for spatial claims. Regions may overlap or change over time. Record the geography actually inspected separately in the review. A Slovakia-wide material can have a single local trial.
 
-Keep targets fixed during a comparison. [Record achieved levels](../../review-reconstruction/SKILL.md) separately with reasons and the inspected extent. An unreviewed axis has no score. Never average scores or inherit an asset rating for a world. A revised brief can narrow the next task while preserving the previous verdict.
+Keep targets fixed during a comparison. [Record achieved levels](../../review/SKILL.md) separately with reasons and the inspected extent. An unreviewed axis has no score. Never average scores or inherit an asset rating for a world. A revised brief can narrow the next task while preserving the previous verdict.
