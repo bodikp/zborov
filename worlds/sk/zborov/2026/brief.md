@@ -21,6 +21,12 @@ The [survey](../../../../places/sk/localities/zborov/survey.md) links mapped foo
 
 Local photographs can establish visible details at identified sites. The [2021 census and district sample](../../../../evidence/collections/bardejov-district/README.md) give context for the building stock and examples of regional construction. Their dates, coverage and sampling limit what they establish at an address. Further dated evidence can revise these interpretations.
 
+## Visual goals
+
+A registered top-down view of the model should agree with the 2025 orthophoto at both property and street scale. At the same scale and orientation, the projected roofs should line up with visible roof edges, ridges, shared roofs and extensions. The street layout should also match visible roads, paving, outbuildings and tree cover. Account for clear discrepancies and identify where shadows, occlusion or changes since the survey leave the fit uncertain.
+
+At walking height, the goal is photorealism and a continuous, usable street. Judge material scale, lighting, vegetation and how buildings meet the ground separately from geographic accuracy. A convincing view alone cannot establish façade details. Where a dated ground photograph exists, a matching view can show which details the evidence supports.
+
 ## First street
 
 [Duklianska](../../../../scenes/locations/zborov/duklianska/2026/README.md) should read as one connected street along the full pavement, including the approaches beyond the five-house study. The visitor should see how entrances, garages, gardens and roadside edges relate to one another in both directions.
