@@ -1203,7 +1203,7 @@ export function buildVehicle(key,moving=false){
         const p=[point(x,waist),point(q,waist),point(Q,top,highZ),point(X,top,highZ)];
         {
           if(estate){
-            const at=(u,v)=>point((x+(q-x)*u)*(1-v)+(X+(Q-X)*u)*v,
+            const at=(u,v)=>point((x+(q-x)*u)*(1-v)+(X+(Q-X)*u)*v+(rear?0:.151*u*v*(1-v)),
               waist+(top-waist)*v,d+(highZ-d)*v+.018*Math.sin(pi*v)+.004*Math.sin(pi*u));
             surface(glass,20,9,at);
             for(const t of [0,1]){
@@ -1214,7 +1214,11 @@ export function buildVehicle(key,moving=false){
               for(let i=0;i<10;i++)rod(at(.329,i/10),at(.329,(i+1)/10),.012,black);
             }
           }else face(van&&rear&&key==='sprinter'?paint:glass,...p);
-          for(let i=0;i<4;i++)rod(p[i],p[(i+1)%4],estate?(i===0?.009:.019):i===0?.018:.029,i===0?bright:black);
+          if(estate&&!rear){
+            const bar=v=>point(q+(Q-q)*v+.151*v*(1-v),waist+(top-waist)*v,d+(highZ-d)*v+.018*Math.sin(pi*v));
+            for(let j=0;j<16;j++)rod(bar(j/16),bar((j+1)/16),.009,black);
+          }
+          for(let i=0;i<4;i++)if(!estate||rear||i!==1)rod(p[i],p[(i+1)%4],estate?(i===0?.009:.019):i===0?.018:.029,i===0?bright:black);
         }
         const divisions=estate?64:9;
         const seam=i=>{
@@ -1364,12 +1368,9 @@ export function buildVehicle(key,moving=false){
         face(paint,point(head,waist),point(hood,waist),point(roofF,belt,highZ));
       }
       if(estate){
-        surface(paint,28,9,(u,v)=>[
-          hood-rake*u+(v-.5)*(.153-.046*u),
-          waist+(belt-waist)*u+.007*Math.sin(pi*v),
-          s*(d+(highZ-d)*u+.029*Math.sin(pi*v))
-        ]);
-        rod(point(hood,waist),point(roofF,belt,highZ),.023,black);
+        part(coachwork('octavia_pillar'+s),paint);
+        const jamb=u=>point(hood-rake*u,waist+(belt-waist+.003)*u+.14*u*(1-u),d+(highZ-d)*u-.031);
+        for(let j=0;j<24;j++)rod(jamb(j/24),jamb((j+1)/24),.007,black);
       }else rod(point(hood,waist),point(roofF,belt,highZ),.043,paint);
       if(estate){
         // Mirror base sits on the moving sail panel. Keep the lower return
@@ -1399,11 +1400,16 @@ export function buildVehicle(key,moving=false){
         box(-l+.981,waist-.056,s*(w-.029),1.776,.035,.044,steel,.014);
       }
       if(estate){
-        for(const x of [roofB+.18,roofF-.164])
-          box(x,H-.004,s*.595,.165,.047,.044,black,.021);
-        const rail=u=>[roofB+.17+u*(roofF-roofB-.317),
-          H+.014-.029*(2*u-1)**2-.04*(2*u-1)**12,s*.595];
-        for(let i=0;i<14;i++)rod(rail(i/14),rail((i+1)/14),.017,bright);
+        // Taper the rail into its two feet. Keep the upper edge continuous
+        // across the pads instead of projecting box corners past the rail.
+        const rail=u=>[roofB+.096+u*(roofF-roofB-.145),
+          H+.014-.026*(2*u-1)**2-.048*(2*u-1)**14-.023*u**6,s*.595];
+        const foot=u=>[rail(u)[0],rail(u)[1]-.019,s*.595];
+        for(let j=0;j<36;j++){
+          const a=j/36,b=(j+1)/36;
+          rod(rail(a),rail(b),.016,bright,14);
+          if(j<4||j>=32)rod(foot(a),foot(b),.015,black,12);
+        }
       }else if(suv)rod([roofB+.17,H,s*.595],[roofF-.147,H,s*.595],.018,bright);
       if(classic){
         for(const a of [b,f]){
@@ -1418,7 +1424,8 @@ export function buildVehicle(key,moving=false){
         box((b+f)/2,y0+.052,s*(w-.03),B-.71,.07,.207,black,.032);
       }
     }
-    surface(glass,28,8,(u,v)=>{
+    if(estate)part(coachwork('octavia_screen'),glass);
+    else surface(glass,28,8,(u,v)=>{
       const z=2*u-1;
       return [hood-rake*v+.079*(1-z*z),waist+(belt-waist)*v,z*(d+(highZ-d)*v)];
     });
@@ -1427,7 +1434,15 @@ export function buildVehicle(key,moving=false){
       if(estate){
         // Park both blades against the curved foot of the windscreen.
         const pivot=s>0?.683:-.023;
-        const blade=(z,h)=>[hood+.099-rake*h/(belt-waist)-.079*(z/d)**2,waist+h,z];
+        // Solve the curved screen section at the height of each wiper.
+        const blade=(z,h)=>{
+          let t=h/(belt-waist),u=z/d;
+          for(let j=0;j<3;j++){
+            u=z/(d+(highZ-d)*t);
+            t=h/(belt-waist+.012-.009*u**4+.14*(1-t));
+          }
+          return [hood+.013-rake*t+.079*(1-u*u),waist+h,z];
+        };
         action('Wipers','screen',1.24,...blade(pivot,.012));
         rod(blade(pivot,.012),blade(pivot-.345,.039),.007,black);
         for(let i=0;i<12;i++){
@@ -1448,10 +1463,6 @@ export function buildVehicle(key,moving=false){
       if(estate){
         part(coachwork('octavia_roof'),paint);
         for(const s of sides){
-          surface(paint,36,7,(u,v)=>{
-            const x=roofB+u*span;
-            return [x,1.35+.08*v-.016*(u*2-1)**4,s*(highZ+.014+.008*Math.sin(pi*v))];
-          });
           rod([roofB,1.353,s*highZ],[roofF,1.353,s*highZ],.011,black);
         }
       }else{

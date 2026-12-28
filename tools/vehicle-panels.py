@@ -189,9 +189,45 @@ for y,push,width in [(.145,-.043,.789),(.163,-.008,.808),(.196,.009,.822),
     rows.append(row)
 grid('octavia_fascia',rows,(.55,.612,.672),gauge=.014)
 # Cross sections of the estate roof, rolled down into the glazing header.
-sections=[(-1.985,1.403),(-1.985,1.444),(-1.936,1.451),(-1.796,1.452),(-1.44,1.463),(-.71,1.465),(-.29,1.456),(.046,1.438),(.132,1.422),(.155,1.382)]
-grid('octavia_roof',[[(x+.061*max(0,(x+.52)/.675)*(1-u*u),y-drop,.711*u)
+# Bring the screen header into the roof with a shared shallow tangent.
+# The wheel-fitted side view constrains the change of slope around the
+# forward rail foot. The cowl stays aligned with both wiper pivots.
+sections=[(-1.985,1.403),(-1.985,1.444),(-1.936,1.451),(-1.796,1.452),
+          (-1.44,1.463),(-.71,1.465),(-.32,1.458),(-.16,1.45),
+          (-.055,1.441),(.044,1.423),(.11,1.404),(.121,1.394)]
+grid('octavia_roof',[[(x+.075*max(0,(x+.52)/.641)*(1-u*u),y-drop,.711*u)
   for u,drop in [(-1,.065),(-1.001,.038),(-.984,.022),(-.88,.012),(-.57,.002),(0,0),(.57,.002),(.88,.012),(.984,.022),(1.001,.038),(1,.065)]] for x,y in sections],(.55,.612,.672),gauge=.015)
+def windshield(v,u):
+    camber=.14*v*(1-v)
+    return (.941118-.832*v+.079*(1-u*u),.94053+.44647*v+camber+.012*v-.009*v*u**4,
+            u*(.862-.162918*v))
+grid('octavia_screen',[[windshield(v,i/12) for i in range(12,-13,-1)]
+     for v in [0,.018,.075,.16,.26,.38,.51,.64,.76,.86,.94,.985,1]],(.12,.166,.19))
+# Continuous cant rail and windscreen pillars. Carry both folds of
+# the pressing around the upper corners instead of mitering separate bars.
+def jamb(t):
+    x,y,z=windshield(t,1)
+    toe=max(0,1-t/.17)**2
+    return (x+.018,y+.006,z-.028,x-.055-.033*t-.016*toe,
+            y-.035+.01*t+.032*toe,z+.037-.039*toe)
+stations=[jamb(t) for t in [0,.012,.045,.085,.14,.23,.44,.6,.75,.85,.91,.955]]
+stations.extend([
+    (.121,1.397,.675,-.021,1.366,.729),
+    (.056,1.415,.677,-.084,1.366,.724),
+    (-.057,1.431,.679,-.156,1.368,.722),
+    (-.24,1.441,.681,-.26,1.362,.719),
+    (-.68,1.447,.682,-.68,1.362,.719),
+    (-1.26,1.447,.682,-1.26,1.362,.719),
+    (-1.621,1.441,.68,-1.621,1.353,.717),
+    (-1.744,1.428,.68,-1.744,1.338,.713),
+    (-1.766,1.42,.68,-1.766,1.334,.711)])
+def flange(pair,t,s):
+    x,y,z,a,b,c=pair
+    return (x+t*(a-x),y+(b-y)*t+.012*sin(pi*t),
+            s*(z+(c-z)*t+.02*sin(pi*t)))
+for side in (-1,1):
+    grid('octavia_pillar'+str(side),[[flange(p,t,side) for t in
+        [0,.055,.19,.36,.58,.81,.957,1]] for p in stations],(.55,.612,.672),gauge=.012)
 out=Path(__file__).resolve().parents[1]/'assets/vehicles/panels.js'
 out.write_text('// Generated with Blender by tools/vehicle-panels.py. Units 0.1 mm.\nexport const panels='+json.dumps(panels,separators=(',',':'))+';\n')
 if '--' in sys.argv:bpy.ops.wm.save_as_mainfile(filepath=sys.argv[sys.argv.index('--')+1])

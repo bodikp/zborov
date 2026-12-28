@@ -174,7 +174,8 @@ test('Octavia wipers sweep over the inclined glass and park reproducibly',()=>{
   const glass=body.children.filter(m=>m.material?.name==='safety glass');
   const normal=new Vector3(.447,.832,0).normalize();
   assert.equal(blades.length,2);
-  for(const t of [0,.25,.5,.75,1,0]){
+  const parked=blades.map(m=>m.geometry.attributes.position.array.slice());
+  for(const t of [...Array.from({length:21},(_,i)=>i/20),.35,.85,0]){
     car.kit.set('Wipers',t);
     body.updateWorldMatrix(true,true);
     for(const blade of blades){
@@ -185,7 +186,10 @@ test('Octavia wipers sweep over the inclined glass and park reproducibly',()=>{
         const hit=new Raycaster(origin,normal.clone().negate(),0,.18).intersectObjects(glass)[0];
         assert.ok(hit&&hit.distance>=.119&&hit.distance<.148,'blade follows glass at '+t);
       }
-      if(!t)near(blade.position.length(),0);
+      if(!t){
+        near(blade.position.length(),0);
+        assert.deepEqual(positions.array,parked[blades.indexOf(blade)]);
+      }
       else assert.ok(blade.quaternion.angleTo(body.quaternion)>t);
     }
   }

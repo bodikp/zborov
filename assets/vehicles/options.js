@@ -10,6 +10,7 @@ export function finishes(key){
   if(key==='carriage')swatches[0]=types.carriage.color;
   return swatches.map((hex,i)=>({name:key==='carriage'&&!i?'Original':(timber?woods:colors)[i],hex}));
 }
+const parkedBlades=new WeakMap();
 export function equipment(body){
   const key=body.name,actions=new Map(),materials=new Set(),lights=new Map();
   const add=(label,fn)=>{
@@ -22,6 +23,10 @@ export function equipment(body){
     const [label,axis,v,x,y,z,fold]=(mesh.userData.joint??'').split(':');
     if(!axis||label==='wheel')continue;
     const pivot=new T.Vector3(+x,+y,+z);
+    // Save the parked strip once. Every seek starts from the same geometry.
+    const strip=axis==='screen'?mesh.geometry.attributes.position:null;
+    if(strip&&!parkedBlades.has(strip))parkedBlades.set(strip,strip.array.slice());
+    const parked=strip&&parkedBlades.get(strip);
     add(label,t=>{
       if(axis==='visible'){mesh.visible=t>.5;return}
       if(axis==='slide'){mesh.position.set(+v*t,0,+z*.127*Math.min(1,t*6));return}
@@ -29,6 +34,21 @@ export function equipment(body){
         // Inclined Octavia windscreen. The hinge axis follows the local normal.
         const normal=new T.Vector3(.445,.832,.447*.158*z/(.862*.862)).normalize();
         mesh.quaternion.setFromAxisAngle(normal,+v*t);
+        // The glass curves more sharply along the sweep than across the
+        // parked blade. Pitch the arm at its pin and bow the strip between
+        // its ends. Both deflections fade out at the park position.
+        const tangent=new T.Vector3(0,0,-1).applyQuaternion(mesh.quaternion);
+        const hinge=tangent.cross(normal).normalize();
+        const lift=(.047-(z>0?.012:.006)*t*t)*(1-Math.exp(-4*t));
+        mesh.quaternion.premultiply(new T.Quaternion().setFromAxisAngle(hinge,lift));
+        const local=normal.applyQuaternion(mesh.quaternion.clone().invert());
+        for(let i=0;i<strip.count;i++){
+          const k=3*i;
+          const u=T.MathUtils.clamp((pivot.z-parked[k+2])/.624,0,1);
+          const bow=.013*t*4*u*(1-u);
+          strip.setXYZ(i,parked[k]+bow*local.x,parked[k+1]+bow*local.y,parked[k+2]+bow*local.z);
+        }
+        strip.needsUpdate=true;
       }else mesh.rotation[axis]=+v*t;
       mesh.position.copy(pivot).applyEuler(mesh.rotation).negate().add(pivot);
       if(fold)mesh.position.x+=Number(fold)*(Math.cos(mesh.rotation.y)-1);
