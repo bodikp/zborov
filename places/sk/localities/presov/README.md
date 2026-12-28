@@ -2,13 +2,38 @@
 
 Slovakia · Prešov district SK0417 · city SK0417524140 (PO-SODB-2021). Use `presov` for Lab links and `sk.presov` for evidence. Eperjes appears on the historical material. [Source notes](../../../../evidence/collections/presov/README.md) · [Photo selection](lab.json)
 
+## Discovery · Hlavná in 2026
+
+**Can the [existing study](../../../../scenes/locations/presov/hlavna/2026/scene.json) support a continuous visit from Neptune to the museum?** The church island, park paths and two rows of narrow plots make this a useful first [visit for Prešov](../../../../worlds/sk/presov/2026/target.md). The city and district share the Slovak and English name Prešov. The [Statistical Office’s 2021 census](https://www.scitanie.sk/themes/web-sodb/assets/public/disem/data/Z02_02_OK_SK0417_OB.json) lists the city under district SK0417. The 1912 postcard PO-WM-52660574 uses Eperjes. This study covers the historic centre only. The Torysa river, wider valley, bridges and outer neighbourhoods lie outside the visit.
+
+### What carries over
+
+Start with the [nine stops](../../../../apps/asset-lab/presov-walk.js). At the west tower the church dominates the view. The opening between the churches brings the east fronts back into view. The crossing south of the palace and the pavement past 82 give a different impression of the museum from the frontal photograph. Keep those changes of view, the [street builder](../../../../assets/scenes/presov.js), Košice townhouse components, three dated landmarks, [Neptune](../../../../assets/scenes/neptune.js), [paving](../../../../assets/scenes/presov-paving.js), trees and registered cameras. Preserve the Lab walk for comparison. Its guided eye path does not demonstrate free movement or collision clearance.
+
+### Two missing approaches
+
+The following checks use PO-OSM-HLAVNA, the archived extract identified by hash in the [source inventory](../../../../evidence/collections/presov/sources.json). Sampling the Lab eye every 0.1 m of route station and ignoring height gives these minimum horizontal distances. They measure proximity to a point, not walking distance.
+
+| Destination | Nearest guided view | Candidate connection in the extract |
+| --- | ---: | --- |
+| Neptune centre, node 385154560 | 41.8 m | From the park stop, way [988137556](https://www.openstreetmap.org/way/988137556) follows the existing promenade. Take 1205952989 to ring 1071580937. About 69 m to the northwest rim along these lines. |
+| North tablet, node 10558800476 | 23.1 m | From between the churches follow [82143250](https://www.openstreetmap.org/way/82143250) beside the school, turn east along 82143214 and take 1132380300 to the tablet. About 59 m along these lines. |
+
+The start nodes lie about 1.8 m and 1.5 m from the guide respectively. Test these short gaps on foot in the model. Check the path around the rail, the school corner, real gradients and access to the north landing before routing visitors. The mapped endpoint locates an inscription. It does not certify a usable door.
+
+### What could change the scope
+
+The [photo collection](../../../../evidence/collections/presov/README.md) supports the church silhouettes and the museum frontage better than the ends of the street. The March 2026 sequence is one outing. The fountain detail dates to 2011 and the north portal image to 2009. The camera table below gives the largest mean error on separate marks at the south porch, PO-M. Recheck it and the school occlusion at PO-L before judging the approaches.
+
+Before extending Hlavná, obtain dated reverse views of the west shopfronts, north landing and both ends of the block. Check local coverage and capture dates for [orthophotos and airborne surveys](../../../../research/maps/README.md) before deriving roof heights or replacing the level ground. No new height survey is claimed. If the school gap is impassable, investigate the approach around the west side of the school before promising a through route.
+
 ## Hlavná · 2026 study
 
 Reconstruct both street fronts and the central public space for a continuous pedestrian visit from Južný park to the two churches and the museum. Aim for level 3 accuracy, realism and coverage at each landmark, from the skyline down to the public thresholds. Aim for at least level 2 across the surrounding streetscape, including paving, landscaping and street furniture.
 
 [Walk Hlavná](https://zborov-lab.bodikp.chatgpt.site/presov.html#walk) · [Street scene](../../../../scenes/locations/presov/hlavna/2026/scene.json) · [Lab](https://zborov-lab.bodikp.chatgpt.site/presov.html#overview) · [St Nicholas](landmarks/mikulas/2026/brief.md) · [Rákociho palác](landmarks/palac/2026/brief.md) · [Svätá Trojica](landmarks/trojica/2026/brief.md)
 
-Public exteriors in a 200 × 120 m strip. On the local east/south plane rotate the cross-street and down-street axes 24° anticlockwise. Their bounds are −56 to 64 m across and −80 to 120 m along. Outer context may continue past the study edges. The design stations are A in Južný park, B across from the palace and C on the eastern pavement by the passage. The 24 gallery stations include eight fitted photographs and sixteen estimates. Ten additional 3D views face individual house fronts. The visitor world and interiors are excluded.
+Public exteriors in a 200 × 120 m strip. On the local east/south plane rotate the cross-street and down-street axes 24° anticlockwise. Their bounds are −56 to 64 m across and −80 to 120 m along. Outer context may continue past the study edges. The design stations are A in Južný park, B across from the palace and C on the eastern pavement by the passage. The 24 gallery stations include eight fitted photographs and sixteen estimates. Ten additional 3D views face individual house fronts. The Lab study covers exteriors. The visitor world has its own target.
 
 Use `python3 measure-fronts.py LOCAL.osm` with the PO-OSM-HLAVNA XML extract to reproduce [eleven street chords](lines.js). [Garden path, corners and 30 tree positions](plan.js) share this origin. Reuse Košice's townhouse library at 81, 83, 85, 87 and 80, 80A, 82, 84, 88, 90. Number 86 has its own model. Other fronts, the school and the park sculpture are context. Paint, species, heights, party wall returns and lighting are provisional. The plaza is level. Trees use a summer canopy. Temporary scaffolding is omitted.
 

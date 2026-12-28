@@ -28,3 +28,7 @@ These are selected entry points. The linked study holds the actual decision and 
 | [Farmer](https://zborov-lab.bodikp.chatgpt.site/life.html#1950/farmer/side/16/solo), [hen](https://zborov-lab.bodikp.chatgpt.site/life.html#1950/hen/body/23/solo) and [guest](https://zborov-lab.bodikp.chatgpt.site/life.html#2026/guest/hands/278/solo) · Close studies | [Timed review](../assets/activities/reviews/pilots.md#rounds-1115-from-0b7dffa) caught the farmer’s fast shoulder rebound. Still and movement realism remain below target for all three. These are illustrative Lab performances. | Watch the loaded draw around 0.81–1.04 s, then the side view and loop. Keep the work separate from any claim about a particular 1955 resident. |
 
 [Review a visit](../.agents/skills/world-building/review.md#visit-judge-v2) · [Engine checks](../.agents/skills/world-building/publishing.md#visit-checks)
+
+## Prešov · Okres Prešov / Prešov district
+
+[2026 · Hlavná target](sk/presov/2026/target.md) · [Discovery](../places/sk/localities/presov/README.md#two-missing-approaches) · [Existing Lab walk](https://zborov-lab.bodikp.chatgpt.site/presov.html#walk). The fountain and north approach still need a connected walking test.
