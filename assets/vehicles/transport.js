@@ -227,7 +227,7 @@ export function vehicle(key){
         }else{
           rod(dropout,[.54,.477,s*.047],.008,enamel,.012);
           rod([.54,.477,s*.047],[.45,.736,s*.035],.012,enamel,.017);
-          rod(dropout,[.279,.173,s*.026],.003,steel);
+          rod(dropout,[.279,.173,s*.015],.003,steel);
         }
       }
       for(let i=0;i<36;i++){
@@ -281,6 +281,7 @@ export function vehicle(key){
     oval([.54,.863,0],.014,.048,.048,finish(0xf2dfb5,.18));
     rod([0,.292,-.077],[0,.292,.077],.025,steel);
     ring([0,.292,.058],.094,.009,steel);
+    rod([-.46,.35,.055],[-.46,.35,.061],.04,iron);
     ring([-.46,.35,.058],.041,.005,iron);
     for(let j=0;j<5;j++)rod([0,.292,.058],[.093*Math.cos(j*tau/5),.292+.093*Math.sin(j*tau/5),.058],.006,steel);
     // Roller chain at half-inch pitch, with tangent runs on both sprockets.
