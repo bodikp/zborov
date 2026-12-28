@@ -68,6 +68,7 @@
   },
   {
     "key":"octavia","camera":"mont-1","source":"LS-OCTAVIA-MONTELIMAR-01","size":[960,570],
+    "hidden":{"Roof and rails":[[420,460]]},
     "name":"Octavia · Montélimar 1","note":"White estate, passenger side. Wheels set the camera. The pole interrupts the roof and front wheel.",
     "edges":[
       ["Rear return","left",[[92,90],[77,110],[62,130],[51,150],[48,170],[46,190],[47,210],[51,230],[62,250]]],
@@ -94,6 +95,7 @@
   },
   {
     "key":"ro","camera":"boarding","source":"VHC-IMHD-2453","size":[1160,506],
+    "hidden":{"Window heads":[[83,262],[664,842]],"Window bases":[[83,262],[664,842]]},
     "name":"706 RO · Boarding","note":"Vinohrady, no. 39. Different bus of the early urban type. Two roof caps, door jambs, wheel and bumper informed the camera. The crowd hides the rear wheel and lower body.",
     "edges":[
       ["Roof","top",[[42,159],[75,151],[100,148],[155,141],[190,139],[235,136],[280,134],[330,131],[380,129],[430,126],[470,125],[540,121],[600,119],[660,116],[720,114],[780,112],[840,110],[900,109],[960,111],[990,116],[1010,123],[1030,133],[1047,148]]],

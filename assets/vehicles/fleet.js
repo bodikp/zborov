@@ -1322,8 +1322,33 @@ export function motorVehicle(key,moving=false){
       }
     }
   }
+  // Early urban RO. Roll the front back above the bumper and ease the
+  // rake into the roof. Both urban pictures show the error above the
+  // headlights. Preserve the wheel opening, door jambs and tow point.
+  function roundCab(geometry){
+    const {position,normal}=geometry.attributes;
+    const smooth=u=>u*u*(3-2*u),slope=u=>6*u*(1-u);
+    for(let i=0;i<position.count;i++){
+      const x=position.getX(i),y=position.getY(i);
+      if(x<=4.28||y<=.61)continue;
+      const nose=clamp((x-4.37)/.72),belt=clamp((y-.61)/.73);
+      const top=clamp((y-1.47)/1.12),cap=clamp((y-2.26)/.4);
+      const depth=.083*smooth(belt)+.086*smooth(top)-.047*smooth(cap);
+      const u=x-smooth(nose)*depth;
+      const arc=clamp((u-4.28)/.63);
+      position.setX(i,u);
+      position.setY(i,y-.042*smooth(top)*smooth(arc));
+      // Transform normals by the inverse transpose of the two bends.
+      const nx=normal.getX(i)/(1-slope(nose)*depth/.72);
+      const dy=.083*slope(belt)/.73+.086*slope(top)/1.12-.047*slope(cap)/.4;
+      const ny=(normal.getY(i)+nx*smooth(nose)*dy)/(1-.042*slope(top)*smooth(arc)/1.12);
+      const n=vec([nx+ny*.042*smooth(top)*slope(arc)/.63,ny,normal.getZ(i)]).normalize();
+      normal.setXYZ(i,n.x,n.y,n.z);
+    }
+  }
   for(const [joint,materials] of batches)for(const [m,gs] of materials){
     const geometry=mergeVertices(mergeGeometries(gs),1e-5);
+    if(ro)roundCab(geometry);
     const normals=geometry.attributes.normal;
     for(let i=0;i<normals.count;i++){
       if(normals.getX(i)===0&&normals.getY(i)===0&&normals.getZ(i)===0)normals.setXYZ(i,0,1,0);
