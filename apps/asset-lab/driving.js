@@ -1,4 +1,4 @@
-import {streetLight} from './vehicle-light.js';
+import {streetLight,streetGlass} from './vehicle-light.js';
 import {spriteWidth} from './town-map.js';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -78,10 +78,12 @@ scene.environment=texture(512,256,c=>{
 scene.environment.mapping=T.EquirectangularReflectionMapping;
 scene.environmentIntensity=.65;
 // Draw immediately with the procedural sky, including on slow connections.
+const cars=[];
 if(renderer)streetLight().then(sky=>{
   if(!sky)return;
   scene.environment.dispose();
   scene.environment=sky;
+  for(const car of cars)streetGlass(car.body,car.key,sky);
   scene.environmentIntensity=.79;
   renderer.toneMapping=T.NeutralToneMapping;
   sun.intensity=1.7;
@@ -141,7 +143,6 @@ for(let i=0;i<170;i++){
   trees.push([211*r*Math.cos(a),4,171*r*Math.sin(a),.7+.3*Math.cos(i*19)]);
 }
 posts(new T.ConeGeometry(6,21,9),0x405940,trees);
-const cars=[];
 async function addVehicle([key,name,s,x,z]){
   $('loading').textContent=tr('Loading ','Načítava sa ')+name+'…';
   await new Promise(resolve=>setTimeout(resolve,16));
@@ -160,6 +161,7 @@ async function addVehicle([key,name,s,x,z]){
     stamp.src='./vehicles/'+key+'.png';
     await stamp.decode();
   }
+  streetGlass(car.body,key,scene.environment);
   cars.push({...car,pad,s,key,stamp,span,name});
 }
 await addVehicle(selected);

@@ -1,7 +1,7 @@
 // One viewer per selected asset. The CPU path uses the same triangles and
 // pivots on browsers that cannot initialise WebGL 2.
 import * as T from 'three';
-import {streetLight,contactShadow} from './vehicle-light.js';
+import {streetLight,vehicleGround,streetGlass} from './vehicle-light.js';
 import {urbanSky} from './urban-sky.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {vehicle} from './assets/vehicles/transport.js';
@@ -92,16 +92,7 @@ export function garage(stage,key,view,settings){
   let raf=0,closed=false;
   let ground;
   if(renderer){
-    const reach=Math.max(size.x,size.y,size.z)*.78;
-    light.position.set(5,10,7).multiplyScalar(Math.max(1,reach*.32));
-    light.castShadow=true;light.shadow.mapSize.set(1536,1536);
-    Object.assign(light.shadow.camera,{left:-reach,right:reach,top:reach,bottom:-reach});
-    light.shadow.camera.updateProjectionMatrix();light.shadow.normalBias=.004;
-    renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
-    ground=new T.Mesh(new T.PlaneGeometry(60,60),new T.ShadowMaterial({opacity:.24}));
-    ground.rotation.x=-Math.PI/2;ground.position.y=-.002;ground.receiveShadow=true;
-    scene.add(ground);
-    contactShadow(root,key);
+    ground=vehicleGround(scene,renderer,light,root,key,size);
     streetLight().then(async sky=>{
       if(!sky&&!closed)sky=await urbanSky();
       if(closed){sky?.dispose();return}
@@ -111,6 +102,7 @@ export function garage(stage,key,view,settings){
         ground.material.opacity=.19;
         renderer.toneMapping=T.NeutralToneMapping;
       }
+      streetGlass(root,key,sky);
       scene.environment=sky;scene.environmentIntensity=.79;render();
     });
   }

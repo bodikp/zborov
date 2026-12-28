@@ -55,3 +55,45 @@ export function contactShadow(root,key){
   plane.renderOrder=-1;
   root.add(plane);
 }
+
+// Keep the same shadow extent and tyre contacts in the garage and photo views.
+export function vehicleGround(scene,renderer,light,root,key,size){
+  const reach=Math.max(size.x,size.y,size.z)*.78;
+  light.position.set(5,10,7).multiplyScalar(Math.max(1,reach*.32));
+  light.castShadow=true;light.shadow.mapSize.set(1536,1536);
+  Object.assign(light.shadow.camera,{left:-reach,right:reach,top:reach,bottom:-reach});
+  light.shadow.camera.updateProjectionMatrix();light.shadow.normalBias=.004;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+  const ground=new T.Mesh(new T.PlaneGeometry(60,60),new T.ShadowMaterial({opacity:.24}));
+  ground.rotation.x=-Math.PI/2;ground.position.y=-.002;ground.receiveShadow=true;
+  scene.add(ground);
+  contactShadow(root,key);
+  return ground;
+}
+
+export function streetGlass(root,key,sky){
+  if(!sky?.isDataTexture||!['ro','octavia'].includes(key))return;
+  const seen=new Set();
+  root.traverse(o=>{
+    const m=o.material;
+    if(m?.name!=='safety glass'||seen.has(m))return;
+    seen.add(m);
+    // Retain the interior while applying the reflection of both interfaces
+    // of an uncoated dielectric pane. Alpha applies to the transmitted light.
+    m.opacity=key==='ro'?.49:.6;
+    m.onBeforeCompile=shader=>{
+      shader.uniforms.streetPano={value:sky};
+      shader.fragmentShader='uniform sampler2D streetPano;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+        // Resolve the reflected street at full panorama resolution.
+        vec3 dir = inverseTransformDirection(reflect(-geometryViewDir,normal),viewMatrix);
+        vec3 street = texture2D(streetPano,equirectUv(dir)).rgb;
+        float cosine = clamp(dot(normal,geometryViewDir),0.,1.);
+        float fresnel = 0.042+0.958*pow(1.-cosine,5.);
+        float bothFaces = 2.*fresnel/(1.+fresnel);
+        diffuseColor.a = mix(diffuseColor.a,1.,bothFaces);
+        outgoingLight = (totalDiffuse*.12 + reflectedLight.directSpecular + street*bothFaces)/diffuseColor.a;
+        #include <opaque_fragment>`);
+    };
+    m.needsUpdate=true;
+  });
+}

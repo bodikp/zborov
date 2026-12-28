@@ -76,7 +76,7 @@ async function subject(api,selection,context){
     }
     return tree;
   }
-  if(builder==='vehicle')return {root:vehicle(key)};
+  if(builder==='vehicle')return {root:vehicle(key,!!context.match)};
   if(builder==='buildPatch')return buildPatch(key,p);
   if(builder==='createAsset'){
     enableTextures();
@@ -133,7 +133,8 @@ export function prepare(container,match=null){
   controls.enabled=!match;
   const sun=new T.DirectionalLight(0xfff2d2,2.6);
   sun.position.set(-4,7,5);
-  scene.add(sun,new T.HemisphereLight(0xd5ebff,0xf6ebd2,1.85));
+  const fill=new T.HemisphereLight(0xd5ebff,0xf6ebd2,1.85);
+  scene.add(sun,fill);
   let frameId,current,tick,sequence=0,closed=false;
   const render=()=>{
     if(closed||frameId!=null)return;
@@ -185,7 +186,7 @@ export function prepare(container,match=null){
   async function show(api,selection,view='model'){
     const token=++sequence;
     const nav={set(){},orbit:controls};
-    const next=await subject(api,selection,{scene,camera,renderer,nav,notify:render,view});
+    const next=await subject(api,selection,{scene,camera,renderer,nav,notify:render,view,match});
     if(closed||token!==sequence){release(next);return}
     release(current);
     current=next;
@@ -198,11 +199,33 @@ export function prepare(container,match=null){
     if(match){
       if(next.draw||next.start)throw Error('A custom camera adapter is needed for this builder');
       if(api.get(selection.asset).entry.export==='vehicle'){
-        const {streetLight}=await import('./vehicle-light.js');
+        const {streetLight,vehicleGround,streetGlass}=await import('./vehicle-light.js');
         const env=await streetLight();
         if(closed||token!==sequence){env?.dispose();return}
+        const key=api.get(selection.asset).entry.key;
+        const size=new T.Box3().setFromObject(next.root,true).getSize(new T.Vector3());
+        const {enabled,type}=renderer.shadowMap;
+        const ground=vehicleGround(scene,renderer,sun,next.root,key,size);
+        sun.color.setHex(0xffefd6);
+        fill.color.setHex(0xf1faff);
+        fill.groundColor.setHex(0xefdccb);
+        if(env){
+          fill.intensity=.55;
+          sun.intensity=1.7;
+          ground.material.opacity=.19;
+          renderer.toneMapping=T.NeutralToneMapping;
+          renderer.toneMappingExposure=1;
+        }
+        streetGlass(next.root,key,env);
         scene.environment=env;
-        scene.environmentIntensity=.7;
+        scene.environmentIntensity=.79;
+        next.dispose=()=>{
+          ground.removeFromParent();
+          ground.geometry.dispose();
+          ground.material.dispose();
+          sun.shadow.dispose();
+          Object.assign(renderer.shadowMap,{enabled,type});
+        };
       }
       render();
       return next;

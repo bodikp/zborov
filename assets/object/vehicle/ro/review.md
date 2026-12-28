@@ -1,12 +1,12 @@
 ---
-revision: 5c76f7c
+revision: 812a84b
 achieved:
   accuracy: 2
   realism: 2
   coverage: 3
 comparisons:
-  - {camera: street, renderer: cycles, accuracy: null, realism: null}
-  - {camera: street, renderer: webgl, accuracy: null, realism: null}
+  - {camera: street, renderer: cycles, accuracy: 2, realism: 2}
+  - {camera: street, renderer: webgl, accuracy: 2, realism: 1}
 ---
 
 # Škoda 706 RO
@@ -15,11 +15,30 @@ comparisons:
 
 Keep object.vehicle.ro as a parked exterior example in the Asset Lab. No local service, plate or chassis attribution is established.
 
+## Registered comparisons at 812a84b
+
+The returning independent reviewer used General judge v1, inspecting the unmarked renders before the sources. Repeat the camera and lighting procedure below with the [camera register](cameras.json). The street exterior remains **2 / 2 / 3**. The glass change applies to WebGL.
+
+### Driver side · VHC-IMHD-23720
+
+The static GLB matches the previous Cycles input byte for byte. The same controls and limitations below apply. The Cycles frame agrees on all eight window bays but the wheel centres look alike where the photograph shows a deeper rear hub. WebGL follows the window spacing. The stronger glass reflections darken the cabin, though the row of outlined seats and identical wheel centres still draw attention.
+
+## Registered comparisons at d8c10ab
+
+The returning independent reviewer inspected unmarked stills before reopening the photographs. General judge v1. Use the Lab Compare view in model mode with the original finish, or the static GLB and `tools/render-vehicle-match.py` with [the camera register](cameras.json), `--camera` and the row ID. Cycles used 12 samples, Urban Street 02 and Asphalt 02. The controls measure fit. Verification needs independent evidence.
+
+### Driver side · VHC-IMHD-23720
+
+The 11 controls average 6.58 px and reach 13.29 px at 980 × 406. There are no reserved marks. Use Local photo with the 1920 × 1246 archive scan.
+
+- **Cycles.** The six long bays between short panes agree with the photograph. The dark wheel openings stand out against the lighter centres. The rear rim lacks recess. Dust and tyre shadows help ground the bus.
+- **WebGL.** The high crown and cream belt read clearly. Weak window reflections expose repeating seats but the two wheel centres look almost interchangeable. The broad areas of uniform paint read as synthetic.
+
+The elevated monochrome view cannot settle wheel finish or exact hub depth.
+
 ## Wheel comparison at 5c76f7c
 
 The returning reviewer inspected eight views, two motion poses, the WebGL model and the registered oblique before revisiting 23720, the wheel detail from 2454 and the reserved view 19556. The cast webs and finer panel seams read closer to the period images. The spokes look bright and flat against dark openings, especially in WebGL. The front and rear centres still resemble each other too closely. Both archive obliques suggest greater recess around a prominent rear hub. A clear detail of that hub is missing. The parked exterior remains **2 / 2 / 3**.
-
-The [registered views](cameras.json) informed construction. The measurements describe fit controls with no independent check points. Camera scores for the current WebGL and Cycles outputs remain open pending separate visual judgment.
 
 ## Matched bus view at bfc196a
 

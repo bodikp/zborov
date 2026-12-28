@@ -17,7 +17,7 @@ export function buildVehicle(key,moving=false){
     if(key==='octavia'&&name==='enamel')
       return new T.MeshPhysicalMaterial({...props,roughness:.325,metalness:.36,clearcoat:.87,clearcoatRoughness:.137});
     if(key==='octavia'&&name==='safety glass')
-      return new T.MeshPhysicalMaterial({...props,color:0x293d48,ior:1.52,
+      return new T.MeshPhysicalMaterial({...props,color:0x1d303b,ior:1.52,
         clearcoat:.94,clearcoatRoughness:.038,envMapIntensity:1.38});
     if(key==='octavia'&&name==='stop light')
       return new T.MeshPhysicalMaterial({...props,color:0xbb0915,metalness:.22,clearcoat:1,clearcoatRoughness:.063});
@@ -105,18 +105,26 @@ export function buildVehicle(key,moving=false){
         pos.setZ(i,z);
         // Carry the front and rear skins, light housings and trim round
         // the same stamped corner. Leave the wheels and side glass alone.
-        const end=Math.max(0,(Math.abs(x)-l+.47)/.47);
+        const run=x>0?.594:.47;
+        const end=Math.max(0,(Math.abs(x)-l+run)/run);
         if(end>0){
           const q=Math.abs(z)/.843;
           const bumper=x<0?1-T.MathUtils.smoothstep(y,.42,.68):0;
-          const setBack=(x>0?.176:.139+.056*bumper)*q**4;
-          const tuck=x>0?.148*Math.max(0,(.4-y)/.24)**2+.064*Math.max(0,(y-.51)/.37)**2
+          // The lower corner rolls under the fog lamp. The headlight
+          // return sweeps farther aft, into the leading edge of the wing.
+          const curve=x>0?.318+.066*T.MathUtils.smoothstep(y,.425,.776):.139+.056*bumper;
+          const setBack=curve*q**4;
+          if(x>0){
+            const rise=.037*T.MathUtils.smoothstep(y,.585,.783)*end**2*(1-.43*q*q);
+            pos.setY(i,pos.getY(i)+rise);
+          }
+          const tuck=x>0?.057*Math.max(0,(.276-y)/.16)**2+.064*Math.max(0,(y-.51)/.37)**2
             :.092*Math.max(0,(.39-y)/.24)**2;
           const sign=Math.sign(x);
           const amount=(setBack+tuck)*end**1.36;
           pos.setX(i,x-sign*amount);
           const n=V([norm.getX(i),norm.getY(i),norm.getZ(i)]);
-          n.x/=Math.max(.23,1-amount*1.36/(end*.47));
+          n.x/=Math.max(.23,1-amount*1.36/(end*run));
           n.z+=n.x*sign*Math.sign(z)*4*setBack*end**1.36/Math.max(.01,Math.abs(z));
           norm.setXYZ(i,...n.normalize().toArray());
         }
@@ -171,7 +179,7 @@ export function buildVehicle(key,moving=false){
   }
   // Weld each patch before deriving normals. A continuous highlight makes
   // the change of section along a pressed panel visible in grazing light.
-  function surface(m,n,k,at){
+  function surface(m,n,k,at,normal){
     const xyz=[],indices=[];
     for(let j=0;j<=k;j++)for(let i=0;i<=n;i++){
       const a=xyz.length/3,b=a+n+1;
@@ -180,7 +188,13 @@ export function buildVehicle(key,moving=false){
     }
     const g=new T.BufferGeometry();
     g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
-    g.setIndex(indices);g.computeVertexNormals();part(g,m);
+    g.setIndex(indices);
+    if(normal){
+      const directions=[];
+      for(let i=0;i<xyz.length;i+=3)directions.push(...normal(xyz[i],xyz[i+1]).normalize().toArray());
+      g.setAttribute('normal',new T.Float32BufferAttribute(directions,3));
+    }else g.computeVertexNormals();
+    part(g,m);
   }
   function face(m,...points){
     const pos=[];
@@ -192,6 +206,26 @@ export function buildVehicle(key,moving=false){
       const u=start+(end-start)*i/32;return new T.Vector3(cx+a*Math.cos(u),cy+a*Math.sin(u),z);
     });
     part(new T.TubeGeometry(new T.CatmullRomCurve3(pts),32,r,8),m);
+  }
+  // Illustrative district-format mark, independent of source-car identities.
+  function estatePlate(s){
+    const x=s>0?l+.039:-l+.013,y=s>0?.511:.694,h=s>0?.154:.109;
+    const plate=material('reflective plate',0xe8e8db,.39,.12);
+    const blue=material('plate band',0x183b80,.385,.11);
+    box(x,y,0,.014,h,.511,plate);
+    box(x+s*.008,y,s*.232,.003,h*.94,.034,blue);
+    const strokes=[
+      [[0,0],[0,6],[3,6],[4,5],[4,4],[3,3],[0,3],[3,3],[4,2],[4,1],[3,0],[0,0]],
+      [[0,1],[1,0],[3,0],[4,1],[4,6],[2,6]],
+      [[0,6],[3,6],[4,5],[4,4],[3,3],[1,3],[3,3],[4,2],[4,1],[3,0],[0,0]],
+      [[0,4],[2,6],[2,0],[0,0],[4,0]],[[3,0],[3,6],[0,2],[4,2]],
+      [[0,6],[4,6],[0,0],[4,0]],[[0,6],[2,0],[4,6]]
+    ];
+    for(const [i,path] of strokes.entries()){
+      const point=([a,b])=>[x+s*.01,y+(b-3)*h*.107,s*(.191-i*.055-(i>=2?.035:0)-a*.009)];
+      for(let j=1;j<path.length;j++)rod(point(path[j-1]),point(path[j]),.005,black,6);
+    }
+    box(x+s*.009,y,s*.073,.004,h*.31,.024,red,.002);
   }
   const action=(name,axis,angle,...pivot)=>joint=[name,axis,angle,...pivot].join(':');
   const tandem=key==='tatra'||key==='tgs';
@@ -947,24 +981,32 @@ export function buildVehicle(key,moving=false){
       const v=Math.min(1,Math.max(0,(y-y0)/(waist-y0)));
       const ridge=estate?.021*Math.exp(-((v-.831)**2)*650)-.016*Math.exp(-((v-.463)**2)*38)
         :(suv?.024:.012)*Math.exp(-((v-.815)**2)*280);
-      return d-inset(x)+ridge+(classic?.069:van?.024:.039)*Math.sin(pi*v)-.059*(1-v)**4;
+      const press=d-inset(x)+ridge+(classic?.069:van?.024:.039)*Math.sin(pi*v)-.059*(1-v)**4;
+      const front=estate?T.MathUtils.smoothstep(x,1.812,2.241):0;
+      return press+(.842-press)*front;
     }
     // Compensate for the rise of the belt at the rear arch. The front
     // must retain its swept volume at full steering lock.
     const opening=ax=>r+(estate&&ax===b?.027:.041);
-    const lower=x=>Math.max(y0+(estate?.069*Math.max(0,(Math.abs(x)-1.841)/.489):0),...[f,b].map(v=>Math.abs(x-v)<opening(v)?r+Math.sqrt(opening(v)**2-(x-v)**2):y0));
+    const lower=x=>Math.max(y0+(estate?(x<0?.069:-.024)*Math.max(0,(Math.abs(x)-1.841)/.489):0),...[f,b].map(v=>Math.abs(x-v)<opening(v)?r+Math.sqrt(opening(v)**2-(x-v)**2):y0));
     const crown=classic?.089:van?.04:.056;
     // The rear door edge runs forward of the wheel arch as it approaches the sill.
     const tailCut=(x,v)=>estate&&Math.abs(x-tail)<.009?x+.659*(1-v)**.984:x;
     const atHeight=(x,t,v)=>lower(x)*(1-v)+t*v;
     function skin(s,x0,x1,top){
-      surface(paint,Math.ceil(45*(x1-x0)),18,(u,v)=>{
-        const x=(1-u)*tailCut(x0,v)+u*tailCut(x1,v);
+      // Sample the continuous pressing across the arch cut and door
+      // boundaries. Triangle averages there create ripples in grazing light.
+      const normal=(x,y)=>V([s*(shoulder(x+.001,y)-shoulder(x-.001,y)),
+        s*(shoulder(x,y+.001)-shoulder(x,y-.001)),-.002]);
+      const tip=estate&&x1===l;
+      const limit=tip?2.257:x1;
+      surface(paint,Math.ceil(45*(limit-x0)),estate?32:18,(u,v)=>{
+        const x=(1-u)*tailCut(x0,v)+u*tailCut(limit,v);
         const edge=estate&&Math.abs(x1-tail)<.009;
         const y=edge?Math.max(lower(x),atHeight(x,top(x),v)-(lower(x)-y0)*(1-v)*u**4)
           :estate&&Math.abs(x0-tail)<.009?Math.max(lower(x),y0+(top(x)-y0)*v):atHeight(x,top(x),v);
         return [x,y,s*shoulder(x,y)];
-      });
+      },estate?normal:null);
     }
     // Keep the passenger cell open between the sills and the roof.
     box(0,y0+.078,0,L-.32,.142,W-.87,black,.067);
@@ -1030,13 +1072,14 @@ export function buildVehicle(key,moving=false){
         if(van&&rear)action('Sliding door','slide',-.87,0,0,s);
         else action(rear?'Rear doors':'Front doors','y',s*1.16,q,0,s*d);
         const width=q-x;
-        skin(s,x+.004,q-.004,()=>waist);
+        const reveal=estate?.002:.004;
+        skin(s,x+reveal,q-reveal,()=>waist);
         const top=estate?1.37:belt;
         const p=[point(x,waist),point(q,waist),point(Q,top,highZ),point(X,top,highZ)];
         {
           if(estate){
             const at=(u,v)=>point((x+(q-x)*u)*(1-v)+(X+(Q-X)*u)*v,
-              waist+(top-waist)*v,d+(highZ-d)*v+.009*Math.sin(pi*v));
+              waist+(top-waist)*v,d+(highZ-d)*v+.018*Math.sin(pi*v)+.004*Math.sin(pi*u));
             surface(glass,20,9,at);
             for(const t of [0,1]){
               const inner=t===0?.045:.954;
@@ -1054,7 +1097,7 @@ export function buildVehicle(key,moving=false){
             const y=estate&&rear?Math.max(lower(X),y0+(waist-y0)*i/9):atHeight(X,waist,i/9);
             return point(X,y,shoulder(X,y));
           };
-          rod(seam(j),seam(j+1),estate?.0028:.0046,black);
+          rod(seam(j),seam(j+1),estate?.002:.0046,black);
         }
         if(estate){
           // Recess the lining so the hinge edge clears the fixed post.
@@ -1064,7 +1107,7 @@ export function buildVehicle(key,moving=false){
             const y=Math.max(lower(a)+.007,.255+v*(waist-.273));
             // Leave clearance behind the outer skin to prevent the return
             // on the inner card from drawing a second shut line.
-            return point(a,y,shoulder(a,y)-.007-h);
+            return point(a,y,shoulder(a,y)-.017-h);
           };
           surface(seat,24,14,(u,v)=>card(u,v,.084));
           for(const edge of [0,1]){
@@ -1252,6 +1295,19 @@ export function buildVehicle(key,moving=false){
     });
     if(key==='sprinter')box(roofF,(belt+H)/2,0,.134,H-belt,highZ*2,paint,.065);
     for(const s of sides){
+      if(estate){
+        // Park both blades against the curved foot of the windscreen.
+        const pivot=s>0?.683:-.023;
+        const blade=(z,h)=>[hood+.099-rake*h/(belt-waist)-.079*(z/d)**2,waist+h,z];
+        action('Wipers','screen',1.24,...blade(pivot,.012));
+        rod(blade(pivot,.012),blade(pivot-.345,.039),.007,black);
+        for(let i=0;i<12;i++){
+          const p=j=>blade(pivot-.052-.572*j/12,.038+.007*Math.sin(pi*j/12));
+          rod(p(i),p(i+1),.0055,black);
+        }
+        joint='';
+        continue;
+      }
       action('Wipers','x',s*.45,hood,waist,s*d*.46);
       const blade=z=>[hood+.103-rake*.072/(belt-waist)-.079*(z/d)**2,waist+.072,z];
       rod([hood+.094,waist+.008,s*d*.41],blade(s*d*.41-.124),.009,black);
@@ -1328,8 +1384,7 @@ export function buildVehicle(key,moving=false){
       if(!classic){
         if(estate){
           box(-l+.022,.694,0,.015,.114,.533,black,.006);
-          box(-l+.013,.694,0,.009,.109,.519,canvas);
-          box(-l+.006,.694,-.239,.007,.103,.029,glass);
+          estatePlate(-1);
         }else{
           box(-l-.014,waist-.229,0,.024,.148,.594,black,.011);
           box(-l-.031,waist-.226,0,.017,.111,.519,canvas);
@@ -1354,7 +1409,7 @@ export function buildVehicle(key,moving=false){
     box(f,waist-.141,0,.453,.088,.49,steel,.031);
     if(key==='octavia'){
       part(coachwork('octavia_fascia'),paint);
-      glass.opacity=.406;
+      glass.opacity=.57;
     }else box(l-.063,(waist+y0-.114)/2,0,.12,waist-y0-.114,2*d-.165,paint,.059);
     const gh=classic?.437:van?.268:key==='golf'?.093:suv?.214:.157;
     const gw=classic?.466:key==='duster'?W*.517:van?.881:W*.41;
@@ -1399,9 +1454,16 @@ export function buildVehicle(key,moving=false){
       if(van){
         box(l+.004,.443,0,.123,.226,W-.191,black,.061);
       }
-      const intakeY=estate?.337:.397;
-      box(l+.009,intakeY,0,.042,.168,intake,black,.019);
-      for(let i=-1;i<=1;i++)box(l+.035,intakeY-.006+i*.043,0,.012,.009,intake*.946,steel);
+      if(estate){
+        surface(black,52,8,(u,v)=>[l+.016,.221+.21*v,(2*u-1)*(.419+.044*v)]);
+        for(let i=0;i<4;i++){
+          const y=.242+i*.051;
+          surface(steel,32,2,(u,v)=>[l+.023,y+.006*v,(2*u-1)*(.411+.011*i)]);
+        }
+      }else{
+        box(l+.009,.397,0,.042,.168,intake,black,.019);
+        for(let i=-1;i<=1;i++)box(l+.035,.391+i*.043,0,.012,.009,intake*.946,steel);
+      }
       if(!estate)box(l+.021,waist-.136,0,.018,.012,gw,bright);
       if(!estate)oval(l+.043,waist-.138,0,.018,.041,.041,bright);
       if(suv)box(l+.009,.26,0,.073,.089,.912,steel,.032);
@@ -1422,21 +1484,18 @@ export function buildVehicle(key,moving=false){
     steering(head-.231,waist-.037,-w*.49);
     if(estate){
       for(const s of sides){
-        // Close the gap where the side pressing rolls into each end panel.
-        for(const end of sides){
-          surface(paint,24,12,(u,v)=>{
-            const h=.228+v*(end>0?.59:.646);
-            const outer=shoulder(end*l,h);
-            const inside=end>0?.788:.801;
-            return [end*(l-.006*Math.sin(pi*u)),h,s*(inside+(outer-inside)*u)];
-          });
-        }
+        // Close the rear pressing where it rolls into the tail panel.
+        surface(paint,24,12,(u,v)=>{
+          const h=.228+v*.646;
+          return [-l+.006*Math.sin(pi*u),h,s*(.801+(shoulder(-l,h)-.801)*u)];
+        });
         // Metal return behind each headlight, under the bonnet shut line.
         surface(paint,36,8,(u,v)=>{
           const x=l-.522*u,y=.938-.116*(1-u)**2;
           return [x,y-.006-.116*v,s*((d-inset(x))*(1-v)+shoulder(x,y-.122)*v-.003)];
         });
-        surface(paint,24,8,(u,v)=>[l-.217*u,.211+.602*v,s*(.813+.026*u)]);
+        // Under the bonnet the side return meets the rolled tip.
+        surface(paint,24,8,(u,v)=>[l-.103*u,.784+.039*v,s*(.811+.031*u)]);
         surface(paint,20,9,(u,v)=>[l-.095*u,.571+.092*v,s*(.394+.42*u)]);
       }
       box(hood-.192,.818,-.443,.239,.164,.415,black,.076);
@@ -1460,8 +1519,14 @@ export function buildVehicle(key,moving=false){
           if(key==='octavia'){
             const lens=material('headlamp glass',0xe4eded,.076,.05);
             Object.assign(lens,{opacity:.18,transparent:true,depthWrite:false});
-            const optic=(u,v,t=0)=>[l+.023-.021*u*u+t,.633+.044*u+v*(.146-.009*u),s*(.331+.394*u+.067*v)];
+            const optic=(u,v,t=0)=>[l+.023-.016*u*u+t,.633+.044*u+v*(.146-.009*u),s*(.349+.414*u+.063*v)];
             surface(black,24,7,optic);
+            // Small flush washer caps below the main lenses.
+            const washer=(u,v)=>[l+.025,.523+.058*v,s*(.521+.119*u+.014*v)];
+            for(const t of [0,1]){
+              rod(washer(t,0),washer(t,1),.002,steel);
+              rod(washer(0,t),washer(1,t),.002,steel);
+            }
             for(const q of [0,1])for(let j=0;j<20;j++){
               rod(optic(j/20,q,.008),optic((j+1)/20,q,.008),.006,black);
               rod(optic(q,j/20,.008),optic(q,(j+1)/20,.008),.005,black);
@@ -1481,9 +1546,34 @@ export function buildVehicle(key,moving=false){
               surface(lamp,12,4,(u,v)=>optic(center+.053+.116*(u-.5),.483+.114*(v-.5),.023));
             }
             surface(lens,24,9,(u,v)=>optic(u,v,.033+.005*Math.sin(pi*v)));
-            surface(black,24,8,(u,v)=>[l+.037,.257+v*.157,s*(.307+.321*u+.085*v)]);
-            surface(bright,20,7,(u,v)=>[l+.049,.285+.093*v,s*(.405+.207*u+.045*v)]);
-            surface(lamp,12,4,(u,v)=>[l+.052,.298+.06*v,s*(.483+.092*u+.039*v)]);
+            // Projector ring seated inside the outer reflector.
+            const lensEdge=(t,r)=>optic(.777+.131*r*Math.cos(t),.494+.389*r*Math.sin(t),.027);
+            for(let j=0;j<30;j++){
+              rod(lensEdge(j*pi/15,1),lensEdge((j+1)*pi/15,1),.005,bright,6);
+            }
+            surface(steel,32,5,(u,v)=>lensEdge(2*pi*u,v*.91));
+            surface(lamp,32,5,(u,v)=>{
+              const p=lensEdge(2*pi*u,v*.58);
+              p[0]+=.004;
+              return p;
+            });
+            // Unsplit pre-facelift lamp and swept lower surround.
+            // The aperture follows the pressed lip under the plate.
+            const fog=(u,v,t)=>[l+.018+t,.222+v*.209,s*(.393+.057*v+u*(.357+.005*v)-.046*u**5*(1-v)**6)];
+            surface(black,32,12,(u,v)=>fog(u,v,0));
+            surface(steel,24,8,(u,v)=>fog(.078+.828*u,.135+.748*v,.009));
+            surface(black,24,8,(u,v)=>fog(.099+.786*u,.154+.678*v,.014));
+            const reflector=(u,v,t)=>{
+              const a=2*pi*u;
+              return [l+.032+t,.328+.066*v*Math.sin(a),s*(.695+.055*v*Math.cos(a))];
+            };
+            surface(steel,40,8,(u,v)=>reflector(u,v,.011*v*v));
+            for(let i=0;i<12;i++){
+              surface(bright,5,3,(u,v)=>reflector((i+.7*u)/12,.51+.42*v,.006+.011*v));
+            }
+            surface(lamp,32,5,(u,v)=>reflector(u,v*.31,.015));
+            surface(lens,40,8,(u,v)=>reflector(u,v,.022-.007*v*v));
+            for(let j=0;j<36;j++)rod(reflector(j/36,1,.012),reflector((j+1)/36,1,.012),.006,steel,6);
           }else if(!truck&&!bus){
             const rise=key==='fabia'?.076:key==='octavia'?.033:.048;
             const tall=van?.108:key==='golf'||type==='suv'?.083:.062;
@@ -1565,8 +1655,8 @@ export function buildVehicle(key,moving=false){
           surface(paint,44,16,(u,v)=>[-l-.011-.027*Math.sin(pi*v),.21+.273*v,(u*2-1)*.839]);
           surface(black,44,6,(u,v)=>[-l-.061,.216+.068*v,(u*2-1)*.812]);
         }else{
-          box(l+.033,.511,0,.023,.131,.54,black,.01);
-          box(l+.046,.511,0,.014,.107,.511,canvas);
+          box(l+.026,.511,0,.023,.173,.54,black,.01);
+          estatePlate(1);
         }
         continue;
       }

@@ -1,18 +1,20 @@
 ---
-revision: 5c76f7c
+revision: 812a84b
 achieved:
   accuracy: null
   realism: null
   coverage: null
 comparisons:
-  - {camera: front-low, renderer: cycles, accuracy: null, realism: null}
-  - {camera: front-low, renderer: webgl, accuracy: null, realism: null}
-  - {camera: front-high, renderer: cycles, accuracy: null, realism: null}
-  - {camera: front-high, renderer: webgl, accuracy: null, realism: null}
-  - {camera: rear, renderer: cycles, accuracy: null, realism: null}
-  - {camera: rear, renderer: webgl, accuracy: null, realism: null}
-  - {camera: side, renderer: cycles, accuracy: null, realism: null}
-  - {camera: side, renderer: webgl, accuracy: null, realism: null}
+  - {camera: front-left, renderer: cycles, accuracy: 2, realism: 2}
+  - {camera: front-left, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: front-low, renderer: cycles, accuracy: 2, realism: 2}
+  - {camera: front-low, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: front-high, renderer: cycles, accuracy: 2, realism: 2}
+  - {camera: front-high, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: rear, renderer: cycles, accuracy: 2, realism: 2}
+  - {camera: rear, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: side, renderer: cycles, accuracy: 2, realism: 2}
+  - {camera: side, renderer: webgl, accuracy: 2, realism: 1}
 ---
 
 # Škoda Octavia III Combi
@@ -21,11 +23,57 @@ comparisons:
 
 Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options.
 
+## Registered comparisons at 812a84b
+
+The returning independent reviewer used General judge v1, inspecting the unmarked renders before the sources. Repeat the camera and lighting procedure below with the [camera register](cameras.json). The street exterior remains **2 / 2 / 3**. The glass change applies to WebGL.
+
+The reviewer also checked eight exterior angles, the open panels and sampled motion poses. The sweep cleared 2,161 motion samples and 63 opening combinations. These tests establish clearance only.
+
+### Front
+
+The Erben frames now inform construction. The wheel fits remain as recorded below. Three separate checks at the badge, plate and near fog lamp average 11.77 px (high) and 12.59 px (low), reaching 14.90 and 14.48 px. Rejha 01 is a separate estate, previously seen as a thumbnail. At 1032 × 580 its wheel marks average 0.70 px and reach 2.11 px. Its three nose checks average 18.24 px and reach 25.12 px. Wheel options and camera perspective leave the overhang uncertain.
+
+- **High · Erben A.** In Cycles the parked blades follow the glass. The pale projector catches the eye and the nose still crosses the frame edge. WebGL agrees on the lower intake but shows a grey windscreen and outlined lamp rings with the same crop error.
+- **Low · Erben B.** The reshaped corners wrap better in Cycles. The shallow fog lamp and roughly 25 px excess projection remain visible. WebGL has the same projection issue despite good grille placement. The dark glass and rippled reflections give away the doors.
+- **Left · Rejha 01.** Cycles agrees on lamp layout. White reflections and flat projectors stand out. The nose clips and the alloys appear small. In WebGL the bonnet creases agree but the screen reflection ends abruptly above shallow lamp interiors. The same crop discrepancy persists.
+
+### Rear and side
+
+The fits and limitations below still apply.
+
+- **Rear · LS-PH-OCTAVIA-2.** In Cycles the hatch and filler agree. Striped lamps and a dark slit aft of the wheel draw attention to the upright pillar. WebGL shows less of the cabin, but blocky lamp faces, thin reflectors and the same pillar stand out.
+- **Side · LS-OCTAVIA-2014.** In Cycles the stance agrees while the slit recurs. The tail looks short and the lamp return narrow. WebGL follows the window line, but uneven reflections and broken-looking seams draw attention to the abrupt taper.
+
+## Registered comparisons at d8c10ab
+
+The returning independent reviewer inspected unmarked stills before reopening the photographs. General judge v1. Use the Lab Compare view in model mode with the original finish, or the static GLB and `tools/render-vehicle-match.py` with [the camera register](cameras.json), `--camera` and the row ID. Cycles used 12 samples, Urban Street 02 and Asphalt 02. The controls measure fit. Verification needs independent evidence.
+
+### Front views · LS-OCTAVIA-ERBEN-A and B
+
+The 778 × 432 frames use ten wheel marks each. High and low mean errors are 0.83 and 0.72 px, with maxima of 2.87 and 2.99 px. Three reserved nose marks average 27.42 and 25.56 px respectively. The near fog lamp projects 52 and 47 px to the right. Perspective and trim both contribute.
+
+- **High, Cycles.** The stance reads correctly but the nose clips the frame. Raised blades and a straight transition to the roof interrupt the glass reflections.
+- **High, WebGL.** The silver finish and wheel contact hold together. Weak screen reflections, the square lamp surround and high wipers catch the eye. The passenger-side corner falls outside the photograph’s framing.
+- **Low, Cycles.** The long roof and cabin height agree. The bumper projects about 35 px beyond the reference and lacks depth underneath. Light on the wheel arch reads better than the flat fog lamp.
+- **Low, WebGL.** The stance and glazing line survive this angle. Flat side reflections, the extended nose and dark empty grille badge stand out. Shadow anchors the wheels.
+
+### Side · LS-OCTAVIA-2014
+
+Ten controls average 1.66 px and reach 3.35 px at 920 × 518. No reserved marks. Trim and wheel choice differ.
+
+- **Cycles.** The upper rear quarter follows the reference. The pinched bumper and blank front corner stand out. The glass and lens returns look short. The opposite windows are visible through weak reflections.
+- **WebGL.** Roof length and rear stance agree. Ripples in the doors, strong parallel lines at the door edges and the dark window band dominate the silver flank.
+
+### Rear · LS-PH-OCTAVIA-2
+
+Fifteen controls average 11.66 px and reach 31.83 px at 1300 × 635. No reserved marks. Depths on the hatch and lamps are estimates.
+
+- **Cycles.** The opening and estate roof have the right overall proportion. The upright pillar and pinched bumper corners make the tail too square. Road contact reads well.
+- **WebGL.** The two-piece lamp placement and roof rails agree. Flat glass, red returns and a dark, sharply outlined hatch stand out against even silver paint.
+
 ## Independent front comparison at 5c76f7c
 
 The returning reviewer inspected the unchanged model, motion poses and two wheel-fitted renders before comparing the two new May 2013 sets. The exterior remains **2 / 2 / 3**. The photos support stance, roof height and estate silhouette. The front bumper projects about 35 pixels too far in the lower view and the higher view clips the nose. The roof-to-screen transition is straight and the parked wipers conspicuous. The [camera sensitivity check](../../../../evidence/collections/living-streets/README.md#independent-front-views-of-the-octavia) leaves some perspective uncertainty. The additional rear thumbnails support the general shape only. These images had no part in modelling through this revision. The whole-asset decision remains open.
-
-The [side and rear views](cameras.json) informed construction. The two front cameras were fitted after the model was frozen. The measurements describe fit controls with no independent check points. Camera scores for the current WebGL and Cycles outputs remain open pending separate visual judgment.
 
 ## Street exterior at b490965
 
