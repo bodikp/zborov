@@ -147,3 +147,9 @@ Run `python tools/check-octavia-front.py a --sensitivity` and repeat for `b` and
 | Rejha 01 | +2.06° | 229 → 236 | 0.90 → 1.19 | 17.80 → 5.18 | 11.78 → 5.24 |
 
 Small yaw changes explain part of the apparent bumper extension while requiring larger fitted alloy radii. These radii are nuisance parameters. The diagnostic assumes the badge position is right and therefore cannot validate that position. All three checks have already been inspected. Retain the original cameras for scoring and the published overall length. A measured rim and an independently located body point would better constrain the perspective.
+
+### Left rear check for the second Octavia
+
+LS-OCTAVIA-REJHA-02 is the 23 May 2013 companion to Rejha 01. The earlier thumbnail supported a general inspection. No part of this fit informed construction through b4e9975f. This is one extra direction on a familiar car. Use the full 4905 × 2759 image at 1032 × 580, with no horizontal crop. Run `python tools/check-octavia-front.py rear-left --camera` for the pose. The 70 mm EXIF focal length and sensor width give a prior, with a margin for image cropping.
+
+Ten wheel points average 0.91 px and reach 2.08 px. The 235 mm outer lip estimate differs from the mesh option. The badge, plate and left clear reversing lens centre average 23.18 px and reach 35.27 px. All three are approximate centre picks. Running `--sensitivity` instead introduces the rear badge as a control. The plate error drops from 20.05 to 8.14 px. The reversing lens still misses by 28.72 px, down from 35.27 px. Inspect the outer wrap against the pillar before altering the full rear overhang. The 70 mm and 109 mm views are separate registrations. Neither establishes the size of the wheel option.

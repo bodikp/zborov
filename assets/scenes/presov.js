@@ -123,7 +123,7 @@ function garden(b){
   neptune(b);
 }
 
-function street(b){
+function street(b,survey){
   const d=elevation(b,wall(0,0,-24*Math.PI/180));
   d.box('graniteSetts',0x938578,4,-.15,20,120,.28,200);
   for(const {line:[a,q]} of [...fronts,lines[86]]){
@@ -188,19 +188,22 @@ function street(b){
   // Continue the context across the horizon. No addresses or detailed
   // placement claims are made beyond the 120 × 200 m pavement.
   d.box('graniteSetts',0xa99b8a,4,-.33,20,315,.54,395);
+  // Keep the photo study fixed. The visitor approach follows the 2025 aerial.
   const road=[[-11.7,-136],[10.8,-77],[32,-21],[40,2],[50.5,30],[53,38],[83,108],[104,158]];
+  if(survey)road.splice(4,2,[55.7,41],[59,49]);
+  const crossing=survey?34/39:.58;
   for(let i=1;i<road.length;i++){
     const {f,w}=segment(b,road[i-1],road[i]),y=.016+i*.002;
     f.box('asphalt',0x777675,w/2,y,0,w+.42,.025,7.94);
     for(const s of [-1,1]){
       if(i===4){
-        for(const [a,b] of [[0,w*.58-1.82],[w*.58+1.82,w]])
+        for(const [a,b] of [[0,w*crossing-1.82],[w*crossing+1.82,w]])
           f.box('bandStone',0xa99d88,(a+b)/2,.048,4*s,b-a,.1,.24);
-        f.box('bandStone',0xa99d88,w*.58,.021,4*s,3.64,.055,.24);
+        f.box('bandStone',0xa99d88,w*crossing,.021,4*s,3.64,.055,.24);
       }else f.box('bandStone',0xa99d88,w/2,.048,4*s,w,.1,.24);
       // Kerb drains and stone channels, interrupted at the crossing.
       for(let u=3.8;u<w-1;u+=11.6){
-        if(i===4&&Math.abs(u-w*.58)<2.2)continue;
+        if(i===4&&Math.abs(u-w*crossing)<2.2)continue;
         f.box('metal',0x46403b,u,.039,3.702*s,.682,.012,.286);
         for(let k=-6;k<=6;k++)f.box('metal',0x827c71,u+.048*k,.048,3.702*s,.019,.009,.25);
       }
@@ -209,10 +212,10 @@ function street(b){
       f.box('bandStone',0x988b80,w/2,.033,4.94*s,w,.046,.225);
     }
     if(i===4){
-      for(let j=0;j<13;j++)f.box('skim',0xe7e4d9,w*.58,.047,(j-6)*.51,3.64,.014,.29);
+      for(let j=0;j<13;j++)f.box('skim',0xe7e4d9,w*crossing,.047,(j-6)*.51,3.64,.014,.29);
       for(const s of [-1,1]){
         // The crossing meets the two footways on dropped kerbs.
-        const x=w*.58;
+        const x=w*crossing;
         f.box('graniteSetts',0x999183,x,.025,s*4.49,3.56,.069,.77);
         for(let j=-8;j<=8;j++)
           f.box('bandStone',0xd1bc93,x+.187*j,.063,s*4.43,.093,.013,.47);
@@ -243,7 +246,7 @@ function street(b){
 // Broad wall panels share a vertical wash. Split the planes so uneven drying
 // and splashback at the foot survive either renderer's interpolation.
 
-export function compose({materials=true,placed}={}){
+export function compose({materials=true,placed,survey=false}={}){
   const library=materials?civicLibrary():null, group=new T.Group(),parts={};
   const finishes=materials?mineralSurfaces():null;
   const paving=pavingField(trees);
@@ -363,7 +366,7 @@ export function compose({materials=true,placed}={}){
   layer('Rákociho palác',buildPalac,'palac');
   layer('Svätá Trojica',buildTrojica,'trojica');
   layer('Hlavná',b=>{
-    street(b);
+    street(b,survey);
     paving.finish();
     paving.cover(elevation(b,wall(0,0,-24*Math.PI/180)),'graniteSetts',0xa49a92,-56,64,-80,120,0);
     for(const {line:[a,q]} of [...fronts,lines[86]]){

@@ -1,0 +1,15 @@
+{
+  "sources": [
+    {"id":"PO-OSM-HLAVNA","use":"support","notes":"Street walls, paths, object positions and tree sites. See locality survey.","limits":"The model needs clearance at rail and furniture positions."},
+    {"id":"MP-166","use":"support","notes":"Sheet 3304, PRESOV_5-4."},
+    {"id":"MP-181","use":"support","notes":"PRESOV_5-4.tif and matching world file. Crossing alignment, park and roof envelopes.","limits":"2025 imagery. Roof displacement, shadows and vegetation limit wall checks."},
+    {"id":"MP-094","use":"support","notes":"First cycle coverage. Lot 35, Košice."},
+    {"id":"MP-182","use":"support","notes":"DMR 5.0 terrain. Five-metre samples of the 1 m grid for street grade.","limits":"2021 acquisition. Under-building values are interpolated."},
+    {"id":"MP-183","use":"support","notes":"DMP 1.0 minus DMR on co-located cells, roof profiles and open paving.","limits":"Tree cover, mixed cells and thin spires limit height checks."},
+    {"id":"PO-WM-186115445","use":"support","notes":"Park edge and tower approach, March 2026."},
+    {"id":"PO-WM-186273092","use":"support","notes":"Gap beside the school, March 2026."},
+    {"id":"PO-WM-54553132","use":"support","notes":"Fountain and jets, 2011.","limits":"Operation in 2026 unknown."},
+    {"id":"PO-WM-8532751","use":"support","notes":"Inscribed north portal, 2009.","limits":"Access and current condition uncertain."},
+    {"id":"PO-WM-110097374","use":"support","notes":"East frontage and carriage arch."}
+  ]
+}

@@ -1,4 +1,4 @@
-"""Wheel-only fit for three Octavia views. See living-streets README."""
+"""Wheel-only fit for front and rear Octavia views. See living-streets README."""
 import argparse
 import json
 import sys
@@ -9,7 +9,7 @@ from scipy.optimize import least_squares
 from vehicle_projection import project, extrema, local_camera
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('view', choices=['a', 'b', 'rejha'])
+parser.add_argument('view', choices=['a', 'b', 'rejha', 'rear-left'])
 parser.add_argument('--contact', action='store_true', help='Also constrain tyre contact rows')
 mode = parser.add_mutually_exclusive_group()
 mode.add_argument('--sensitivity', action='store_true', help='Test adding only the badge to the wheel fit')
@@ -22,15 +22,18 @@ weights = [2, 2, 3, 3, 3, 3] + ([3] if args.contact else [])
 observations = {
     'a': [(105, 264, 80, 129, 221, 308, 319), (431, 334, 393, 469, 280, 388, 402)],
     'b': [(145, 242, 120, 169, 204, 280, 289), (466, 253, 430, 502, 208, 298, 309)],
+    # Rejha 02, whole frame reduced from 4905 by 2759.
+    'rear-left': [(588, 458, 540, 634, 399, 519, 535), (108, 411, 69, 147, 357, 463, 477)],
     # Rejha 01, whole frame reduced from 4644 by 2612.
     'rejha': [(901, 444, 865, 938, 386, 502, 518), (448, 474, 407, 491, 410, 539, 555)]
 }
 theta = np.linspace(0, 2*np.pi, 360, endpoint=False)
 # Treat outer lip radius as a nuisance parameter shared by both axles.
-other = view == 'rejha'
-# EOS 550D, 109 mm on a 22.3 mm sensor. Allow uncertain horizontal cropping.
+reverse = view == 'rear-left'
+other = reverse or view == 'rejha'
+# EOS 550D, 109 or 70 mm on a 22.3 mm sensor. Allow uncertain horizontal cropping.
 size = (1032, 580) if other else (778, 432)
-focal = 109*size[0]/22.3 if other else 69*1280/np.hypot(36, 24)
+focal = (70 if reverse else 109)*size[0]/22.3 if other else 69*1280/np.hypot(36, 24)
 cx, cy = (516, 290) if other else (382, 226)
 side = 1 if other else -1
 offsets = [side*.87, side*.876]
@@ -51,7 +54,7 @@ def residual(p):
                  p[2]/.025, (p[7]-.226)/.012]
 
 
-fit = least_squares(residual, [-side*2.4, .1, 0, 19 if other else 12, focal, cx, cy, .226])
+fit = least_squares(residual, [-1.0 if reverse else -side*2.4, .1, 0, 19 if other else 12, focal, cx, cy, .226])
 if not fit.success:
     raise RuntimeError(fit.message)
 params = fit.x[:7]
@@ -62,7 +65,7 @@ if args.sensitivity:
     # Leave the published camera and its marks untouched. In the second
     # trial the badge becomes a control. Only lamp and plate are checks.
     folder = Path(__file__).resolve().parents[1] / 'assets/object/vehicle/octavia'
-    key = {'a': 'front-high', 'b': 'front-low', 'rejha': 'front-left'}[view]
+    key = {'a': 'front-high', 'b': 'front-low', 'rejha': 'front-left', 'rear-left': 'rear-left'}[view]
     checks = json.loads((folder / 'cameras.json').read_text())[key]['checks']
     features = np.array([[x, -z, y] for x, y, z, _, _ in checks])
     observed = np.array([row[3:] for row in checks])
@@ -91,15 +94,19 @@ elif args.camera:
             marks.append(([x, z-side*.072, 0], [None, road]))
     camera = local_camera(params, .73, size, marks)
     if other:
-        camera.update(original=[4644, 2612])
+        camera.update(original=[4905, 2759] if reverse else [4644, 2612])
     else:
         camera.update(original=[2048, 1536], crop=[260, 316, 1556, 864])
     # Outside the fit. Approximate centres of the badge, number plate and
     # near lower lamp on the revised bumper, in Lab coordinates.
-    targets = {'a': [(694, 234), (706, 302), (571, 338)],
+    targets = {'rear-left': [(926, 301), (916, 338), (798, 343)],
+               'a': [(694, 234), (706, 302), (571, 338)],
                'b': [(678, 166), (690, 216), (585, 244)],
                'rejha': [(134, 338), (115, 417), (280, 461)]}
     features = [(2.2585, .7742, 0), (2.3132, .4959, 0), (2.1707, .3715, -side*.695)]
+    if reverse:
+        # Rear badge, registration and reversing lens on the left return.
+        features = [(-2.3, .909, 0), (-2.266, .733, 0), (-2.244, .82, -.644)]
     camera['checks'] = [[*point, *pixel] for point, pixel in zip(features, targets[view])]
     print(json.dumps(camera))
 else:

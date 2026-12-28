@@ -81,7 +81,8 @@
     },
     {
       "id": "LS-OCTAVIA-REJHA-02",
-      "use": "independent-check",
+      "use": "compare",
+      "camera": "rear-left",
       "limits": "Second photographer and location. Body proportions and panel layout only. Wheel design and trim may differ."
     },
     {
