@@ -25,16 +25,20 @@ Explain what evidence can test each goal and where it falls short. For example, 
 
 ## Asset needs
 
-Keep one `asset-needs.md` beside `target.md` for each place and era. The assembly agent **must keep it up to date throughout assembly**, even on a partial pass. Record gaps as you find them. Update existing entries as you gather evidence, encounter more examples or change substitutes. Mark a need resolved only after verifying the fix in the assembled world. Leave the list current at every handoff.
+Keep one `asset-needs.md` beside `target.md` for each place and era. **Evaluate every need against the current `target.md`.** Record a gap only when a missing or inadequate asset prevents the world from meeting a goal for geographic coverage, property treatment (L1/L2/L3), accuracy or realism. Whenever the target changes, reassess every entry and set aside needs that fall outside the new scope.
+
+The assembly agent **must keep the list up to date throughout assembly**, even on a partial pass. Record gaps as you find them. Update existing entries as you gather evidence, encounter more examples or change substitutes. Mark a need resolved only after verifying the fix in the assembled world. Leave the list current at every handoff.
 
 Group recurring needs by the improvement they share. Give each a descriptive heading and cover four points in plain Markdown.
 
-- What is missing or inadequate, why it matters and representative locations or placement IDs.
+- Which goal in `target.md` is affected and how the available assets fall short. Give representative locations or placement IDs.
 - The current asset or substitute, with a link to it or its review. Say if none exists.
 - Linked evidence by source ID, including useful views, pages or frames. Explain what is local, regional or inferred.
 - What to check in the assembled world to call the need resolved.
 
-Keep unknown facts and placement errors in `review.md`. If no needs are known, state the extent checked. See [Zborov 1955](../../../worlds/sk/zborov/1955/asset-needs.md).
+For example, [Zborov 2026](../../../worlds/sk/zborov/2026/target.md) calls for gardens that reflect local variety. [Repeated clipped hedges](../../../worlds/sk/zborov/2026/asset-needs.md#garden-boundaries-along-residential-streets) undermine that goal at walking height.
+
+Keep unknown facts and placement errors in `review.md`. If no needs are known, state the extent checked.
 
 ## Assembly
 
