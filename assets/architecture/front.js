@@ -1,4 +1,4 @@
-import {toolsFor} from './batch.js';
+import {frame,facade,opening,downpipe,balustrade} from './components.js';
 import {sample} from './resolve.js';
 
 const {min,max,floor,ceil}=Math;
@@ -39,23 +39,37 @@ function railing({box,pane},x,y,z,w){
   for(let k=0;k<=count;k++)pane('metal',iron,x+w*(k/count-.5),y+.46,z,k%5?.024:.046,.91);
 }
 
-function entrance(tool,p,x,z,w,ground,sill,top,garage,steps){
+function entrance(tool,p,x,z,w,ground,sill,top,garage,steps,modern){
   const {box,pane,quad}=tool;
   const h=min(top-sill-.21,garage?2.41:2.14);
-  box('plain',p.frame==='white'?trim:iron,x,sill+h/2,z+.05,w+.16,h+.1,.096);
-  pane('joinery',garage?0x756354:0x633c28,x,sill+h/2,z+.105,w,h,.58);
-  if(garage){
-    pane('metal',iron,x,sill+h/2,z+.116,.044,h);
-    for(const f of [.18,.82])pane('metal',iron,x,sill+h*f,z+.118,w,.054);
-    if(p.wall==='joinery')for(let i of [-1,1])
-      quad('joinery',0x996c4a,[x,sill+h*.21,z+.125],[x,sill+h*.26,z+.125],
-        [x+i*w*.475,sill+h*.81,z+.125],[x+i*w*.475,sill+h*.76,z+.125]);
+  if(modern){
+    // Keep the threshold, landing and passage clearances of the fitted bay.
+    const leaf=tool.at(x,sill+h/2,z+(garage?.16:.115));
+    opening(leaf,{kind:garage?'garage':'door',w,h,depth:.09,trim,frame:garage?'graphite':'oak',
+      boards:garage,seed:p.id});
+    if(!garage){
+      const width=w*.61,height=h*.34;
+      leaf.box('casement',0x503526,0,h*.205,-.036,width+.082,height+.085,.038);
+      leaf.pane('glass',0x445963,0,h*.205,-.013,width,height,.54);
+      leaf.box('joinery',0x644028,0,h*.205,.001,.037,height,.026);
+      leaf.box('enamel',0x927d5a,w*.36,-.136,.004,.042,.14,.019);
+    }
+    box('ashlar',stone,x,sill-.029,z+.105,w+.17,.058,.22);
   }else{
-    pane('glass',0x455662,x,sill+h*.72,z+.115,w*.64,h*.39,.57);
-    pane('joinery',0x88563a,x,sill+h*.29,z+.12,w*.68,h*.31);
-    box('metal',0xb99e74,x+w*.31,sill+h*.47,z+.14,.13,.033,.07);
+    box('plain',p.frame==='white'?trim:iron,x,sill+h/2,z+.05,w+.16,h+.1,.096);
+    pane('joinery',garage?0x756354:0x633c28,x,sill+h/2,z+.105,w,h,.58);
+    if(garage){
+      pane('metal',iron,x,sill+h/2,z+.116,.044,h);
+      for(const f of [.18,.82])pane('metal',iron,x,sill+h*f,z+.118,w,.054);
+      if(p.wall==='joinery')for(let i of [-1,1])
+        quad('joinery',0x996c4a,[x,sill+h*.21,z+.125],[x,sill+h*.26,z+.125],
+          [x+i*w*.475,sill+h*.81,z+.125],[x+i*w*.475,sill+h*.76,z+.125]);
+    }else{
+      pane('glass',0x455662,x,sill+h*.72,z+.115,w*.64,h*.39,.57);
+      pane('joinery',0x88563a,x,sill+h*.29,z+.12,w*.68,h*.31);
+      box('metal',0xb99e74,x+w*.31,sill+h*.47,z+.14,.13,.033,.07);
+    }
   }
-
   for(let i=0;i<steps;i++){
     const height=(sill-ground)*(1-i/steps);
     box('ashlar',stone,x,ground+(height-.24)/2,z+.31+i*.295,w+.34,height+.24,i?.32:.64);
@@ -65,7 +79,8 @@ function entrance(tool,p,x,z,w,ground,sill,top,garage,steps){
     for(const [v,t] of [[z+.45,sill],[end,sill-(sill-ground)*(steps-1)/steps]])
       box('metal',iron,a,t+.425,v,.04,.85,.04);
     const low=sill-(sill-ground)*(steps-1)/steps+.85;
-    quad('metal',iron,[a,sill+.8,z+.45],[a,low-.05,end],[a,low,end],[a,sill+.85,z+.45]);
+    if(modern)tool.pipe('enamel',iron,[a,sill+.83,z+.45],[a,low-.02,end],.026);
+    else quad('metal',iron,[a,sill+.8,z+.45],[a,low-.05,end],[a,low,end],[a,sill+.85,z+.45]);
   }
   if(p.canopy&&!garage&&sill+h+.2<top){
     const span=min(w+1.4,p.spanWidth);
@@ -81,14 +96,23 @@ function entrance(tool,p,x,z,w,ground,sill,top,garage,steps){
 // function. No camera or street determines which building gets a sill.
 const treadEnd=n=>n>1?.47+(n-1)*.295:n?.63:.12;
 
-export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clear=()=>true,onEntrance,fitThreshold}){
+export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clear=()=>true,onEntrance,fitThreshold,wallBottom}){
   const p=house.parts,front=role==='front',side=role==='entry',detailed=front||side;
-  const tool=toolsFor(batch,point),{box,pane}=tool;
+  const modern=house.year===2026;
+  const tool=frame(batch,point),{box,pane}=tool;
+  const recessed=modern&&wallBottom!=null;
+  const holes=[];
   const ground=x=>terrain[0]+(terrain[1]-terrain[0])*(.5+x/length);
   const bottom=min(-.32,...terrain)-.32,top=eave-.16,level=top/p.levels;
   const base=min(level-2.18,max(...terrain)+p.base);
-  if(base>bottom)pane('ashlar',0x97816c,0,(base+bottom)/2,.016,length,base-bottom,.44);
-  if(length<1.85||top<1.9||p.service&&!front)return;
+  if(!recessed&&base>bottom)pane('ashlar',0x97816c,0,(base+bottom)/2,.016,length,base-bottom,.44);
+  function finishWall(){
+    if(recessed)facade(tool,length,wallBottom,eave-.122,holes,{
+      wall:p.wall,color:house.wallTone,base,skirt:'ashlar',foot:0x97816c,
+      seed:house.id+'/'+role,detail:detailed,weatherSpacing:.58
+    });
+  }
+  if(length<1.85||top<1.9||p.service&&!front){finishWall();return}
   const isEntry=side||(front&&p.entry!=='side');
   const target=front?p.bays:min(8,max(1,floor(length/3)));
   const bays=min(target,max(1,floor(length/(p.shutters?2.28:1.77))));
@@ -102,7 +126,10 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
   if(detailed){
     if(p.levels===2)box('plain',0xdfd2ba,0,level-.115,.035,length,.116,.1);
     box('metal',0x645951,0,top-.085,.057,length,.11,.13);
-    box('metal',0x74695c,length*.5-.122,(top+bottom)/2,.086,.092,top-bottom,.102);
+    if(modern){
+      const x=length*.5-.147,g=ground(x);
+      if(top-g>1.4)downpipe(tool.at(0,g,0),x,top-g,.126);
+    }else box('metal',0x74695c,length*.5-.122,(top+bottom)/2,.086,.092,top-bottom,.102);
   }
   if(front&&p.vent&&p.form!=='end'&&dx>2.4)pane('plain',iron,0,top-.32,.04,.4,.15);
   if(front&&p.infill&&bays>=3){
@@ -133,8 +160,8 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
         const sill=fit?fit.sill:initial,groundLevel=fit?fit.ground:landing?sill:g;
         const steps=fit?fit.steps:ceil((sill-groundLevel)/.175);
         if(limit-sill<1.55)continue;
-        entrance(tool,{...p,spanWidth:min(dx*(p.span??1),length-2*Math.abs(x)-.1),canopy:canProject&&p.canopy},
-          x,z,width,groundLevel,sill,limit,drive,steps);
+        entrance(tool,{...p,id:house.id,spanWidth:min(dx*(p.span??1),length-2*Math.abs(x)-.1),canopy:canProject&&p.canopy},
+          x,z,width,groundLevel,sill,limit,drive,steps,modern);
         if(!landing&&onEntrance){
           // Report the outer edge of the emitted tread. An apron at grade
           // starts beneath the door frame rather than inside the building.
@@ -151,15 +178,35 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
       const paired=front&&p.paired&&dx>2.35;
       const w=paired?min(.83,dx*.35):min(p.shutters?dx-1.11:dx-.51,p.service?.82:1.37);
       const seed=sample(house.id,role+'.window.'+j+'.'+k);
-      for(const off of paired?[-.5,.5]:[0])windowUnit(tool,p,x+off,y,z,w,h,seed,detailed);
+      for(const off of paired?[-.5,.5]:[0]){
+        const u=x+off;
+        if(!modern){windowUnit(tool,p,u,y,z,w,h,seed,detailed);continue}
+        // Cut through the rendered wall, never the survey collision prism.
+        // A solid return bay or a second skin needs a surface-mounted reveal.
+        const inset=recessed&&!projected&&!p.infill;
+        const profile={x:u,y,w,h,frame:p.frame,depth:inset?.135:.086,
+          trim:p.frame==='oak'?0xe0d5bd:trim,detail:detailed,seed:house.id+'/'+role,
+          pleat:.055,transom:detailed&&h>1.15&&sample(house.id,'transom')>.5,
+          glass:seed>.5?0x52636c:0x38484d};
+        if(inset)holes.push(profile);
+        else opening(frame(batch,(a,b,d)=>point(u+a,y+b,z+.169+(d<-.086?-.086+(d+.086)*.21:d))),profile);
+        if(detailed&&p.shutters)for(const sign of [-1,1])
+          box('joinery',0xc5bda7,u+sign*(w/2+.279),y,z+.06,.34,h+.08,.065);
+        if(detailed&&p.planters){
+          box('plain',0xa55e3b,u,y-h/2-.04,z+.207,w*.86,.21,.22);
+          for(let i=0;i<7;i++)box('leaf',i%3?0x446329:0xe24f39,u+(i-3)*w*.106,y-h/2+.086,z+.2,.14,.12+.045*(i%3),.16);
+        }
+      }
     }
   }
+  finishWall();
   if(front&&p.balcony&&canProject){
     const w=length*p.balcony;
     for(const off of p.twin?[-.264,.264]:[0]){
       const x=length*off;
       box('plain',stone,x,level,.53,w,.13,1.11);
-      railing(tool,x,level+.065,1.055,w);
+      if(modern)balustrade(tool,x,level+.065,1.055,w);
+      else railing(tool,x,level+.065,1.055,w);
       for(let sign of [-1,1])for(let h of [.2,.98])box('metal',iron,x+sign*w/2,level+h,.54,.044,.045,1.06);
     }
   }

@@ -178,7 +178,7 @@ export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear
   }
   return {l,t,mx,mz}
  })
- const skin=regional?.fitted(p,{axes,shared,terrain,F,hip,ridge,eave:e,rise,mat,sampledTone,wall:face,group:common?.group})
+ const skin=regional?.fitted(p,{wallBottom:shellOnly?undefined:base,axes,shared,terrain,F,hip,ridge,eave:e,rise,mat,sampledTone,wall:face,group:common?.group})
  if(shellOnly)return skin
  if(common)P.skin((name,c,...args)=>{
    if(name!==mat)return skin?.surface(name,c,...args)
@@ -193,7 +193,11 @@ export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear
  for(let [i,{l,t,mx,mz}] of axes.entries()){
   const A=points[i],B=points[(i+1)%points.length],v=(q,h)=>[q[0],h,q[1]]
   if(l<.0001)continue
+  // Keep the original face in the registered projection and collider.
+  // Only the live shell is replaced by the common perforated facade.
+  if(skin?.walls?.has(i))P.skin(()=>true)
   P.face(wood?'oak':'wall',face,v(A,base),v(B,base),v(B,e-.122),v(A,e-.122),.59)
+  if(skin?.walls?.has(i))P.skin(skin.surface)
   if(shared.includes(i)||l<.48)continue
   if(skin)fine.skin(()=>true)
   const {B:box,Q}=fine.turned(mx,mz,t)

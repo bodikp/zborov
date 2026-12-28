@@ -153,3 +153,48 @@ test('Roman dials can use either fourth hour without changing the rest of the cl
   for(const four of [false,true])
     assert.deepEqual(strokes(four),[4,1,2,3,four?4:3,2,3,4,5,3,2,3]);
 });
+
+test('a current template has an open reveal, glazing and an enclosed lining in front and side views',()=>{
+  const house=resolveHouse({template:'veranda',width:11,depth:9},{year:2026,id:'opening-test'});
+  const batch=construction();
+  buildHouse(batch,house);
+  const group=batch.finish(new T.Group());
+  group.updateMatrixWorld();
+  const glass=group.getObjectByName('Regional · glazing');
+  assert(glass?.material.transparent);
+  const pos=glass.geometry.attributes.position;
+  const ray=(x,y,z,dx,dz)=>new T.Raycaster(new T.Vector3(x,y,z),new T.Vector3(dx,0,dz)).intersectObject(group);
+  let checked=0;
+  for(let i=0;i<pos.count;i+=4){
+    const x=pos.getX(i)*.67+pos.getX(i+2)*.33,y=pos.getY(i)*.62+pos.getY(i+2)*.38;
+    if(Math.abs(pos.getZ(i)-(4.5-.135))>.001)continue;
+    const hits=ray(x,y,4.75,0,-1);
+    assert.equal(hits[0].object,glass,'opaque wall masks pane');
+    assert(hits.some(h=>h.point.z<4.36&&h.point.z>4.08&&!h.object.material.transparent),'open back');
+    checked++;
+  }
+  assert(checked>=2);
+  const side=group.getObjectByName('Regional · glass').geometry.attributes.position;
+  let count=0;
+  for(let i=0;i<side.count;i+=4){
+    if(Math.abs(side.getX(i)-(5.5-.135))>.001)continue;
+    const hits=ray(5.8,side.getY(i)+.31,side.getZ(i)-.29,-1,0);
+    assert.equal(hits[0].object.name,'Regional · glass');
+    count++;
+  }
+  assert(count>0);
+  group.children.forEach(m=>{m.material.dispose();m.geometry.dispose()});
+});
+
+test('the garage backing covers the facade between the two central planks',()=>{
+  const house=resolveHouse({template:'motor-house',width:12,depth:10},{year:2026,id:'garage-test'});
+  const batch=construction();
+  buildHouse(batch,house);
+  const group=batch.finish(new T.Group());
+  group.updateMatrixWorld();
+  const depth=x=>new T.Raycaster(new T.Vector3(x,1.2,6),new T.Vector3(0,0,-1))
+    .intersectObject(group)[0].point.z;
+  const joint=depth(-4.5),plank=depth(-4.45);
+  assert(joint>5 && plank>joint,'the shadow behind the joint must clear the wall and sit behind the boards');
+  group.children.forEach(m=>{m.material.dispose();m.geometry.dispose()});
+});

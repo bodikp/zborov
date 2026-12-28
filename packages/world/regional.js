@@ -195,6 +195,7 @@ export function regionalBuilder(batch,records,roads,P,free,network){
     const form=options.rise<.25?'flat':hipped?'hip':gableEnd?'end':'gable';
     h.parts.form=form;
     h.origin.form=ridge?'fitted/geo/ridges25':'fitted/geo/buildings';
+    const walls=new Set();
     const record={...h,street,tag,fit:'inferred',outline:'geo/buildings',profile:'fitted',entrance:null};
     const local=(q,u,v)=>[q.mx+cos(q.t)*u+sin(q.t)*v,q.mz-sin(q.t)*u+cos(q.t)*v];
     const grid=(q,u,v)=>{
@@ -210,8 +211,9 @@ export function regionalBuilder(batch,records,roads,P,free,network){
         return free({x:X,z:Z,w,d,a:q.t+a},id);
       };
       const onEntrance=selected?opening=>network.opening(record,opening,publicFront):undefined;
+      if(options.wallBottom!=null&&!(design&&role==='front'))walls.add(i);
       const door=design&&role==='front'?buildFront(batch,network,id,point,q.l,publicFront):
-        elevation(batch,h,{point,role,length:q.l,eave,onEntrance,
+        elevation(batch,h,{point,role,length:q.l,eave,onEntrance,wallBottom:options.wallBottom,
         fitThreshold:selected?args=>network.threshold(id,publicFront,point,args):undefined,
         terrain:[terrain[i],terrain[(i+1)%terrain.length]],clear:(u,w,d)=>space(u,d/2,w,d)});
       if(door)record.entrance=door.point;
@@ -251,7 +253,7 @@ export function regionalBuilder(batch,records,roads,P,free,network){
       pane('glass',0x506677,0,level+1.25,depth+.11,.92,1.32);
       box('plain',0xcfc1a9,0,level+.04,depth+.12,1.24,.09,.26);
     }
-    return {surface,loftDoor,house:h,chimney:h.parts.chimney,garden:selected};
+    return {surface,walls,loftDoor,house:h,chimney:h.parts.chimney,garden:selected};
   }
 
   function historical(p,id,eave,base){

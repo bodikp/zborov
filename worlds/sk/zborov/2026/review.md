@@ -209,3 +209,7 @@ None of these six production stills passes the photographic test. The church sil
 4. **Isolate the lighting defects.** Toggle wire shadow casting at Duklianska 30, then inspect shadow filtering, contact beneath eaves and how much light reaches the recesses. Match exposure, materials and tone response before using Cycles to tune the production light levels.
 
 Repeat the six stills after each shared change and walk past the same features in both directions. A separate review of moving visitor footage on ordinary streets is still needed to judge R3 at the declared scale.
+
+## Building review · G50
+
+The [building pass](../../../../research/rendering/g50.md) compares the exported roofs with aerial and height evidence and samples 22 street views. The façades remain inferred. No change to the world rating.

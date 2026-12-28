@@ -1,4 +1,5 @@
 import {centreLots,villageLots} from '../propertyNetwork.js'
+import {surveyHeights} from '../rooftops.js'
 import {scene} from '../setup.mjs'
 import {settlement,estates} from '../valley.js'
 import {bridges} from '../ford.js'
@@ -43,6 +44,22 @@ fs.writeFileSync(out+'/pitch.json',JSON.stringify(pitch))
 if(e.network)fs.writeFileSync(out+'/planting.json',JSON.stringify({
  roots:e.groves,restored:e.recovered,beds:e.network.planted
 }))
+// Compare the actual exported roof with the observation at the placement
+// origin. Keep unknowns and shared roofs explicit, never substitute a box.
+if(process.argv.includes('--village')){
+ const roofs=new Set(['metal','ceramic','slate','tile','clay','ribbed','standing'])
+ const assignments=new Map(e.architecture.map(h=>[h.id,h]))
+ const rows=e.accepted.map(({id,x,z,coveredBy,attachedTo})=>{
+   const ground=H(...at(x,z)),observed=surveyHeights.get(id)??null
+   const faces=poses[id]?.faces?.filter(([m])=>roofs.has(m))??[]
+   const height=faces.length?Math.max(...faces.map(f=>f[2]))-ground:null
+   const h=assignments.get(id)
+   return {id,template:h?.template??null,material:h?.parts?.material??null,
+     shared:coveredBy??attachedTo??null,observed,height,
+     delta:observed==null||height==null?null:height-observed}
+ })
+ fs.writeFileSync(out+'/heights.json',JSON.stringify(rows))
+}
 const lots=process.argv.includes('--village')?villageLots:centreLots
 if(e.network)fs.writeFileSync(out+'/centre.json',JSON.stringify(lots.map(q=>({
  ...q,ring:e.accepted.find(b=>b.id===q.id)?.ring??q.ring,

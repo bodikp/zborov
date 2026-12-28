@@ -27,6 +27,8 @@ Rough lawns, crops, shadow edges and low trees can resemble shrubs. The model in
 
 I inspected crops rotated to the mapped axes and compared roof seams and changes of slope with the exported faces. A tonal break can also mark a repair or shadow. The offsets are estimates constrained to the central 42–58% of the span because aerial displacement, roof overhang and neighbouring structures make absolute position uncertain. The 2025 roof interpretation supersedes any earlier generic profile at these IDs. It does not establish roof heights or façade details.
 
+The [G50 review](../../../../research/rendering/g50.md) adds eight interpretations. Štúrova 27 and Hlavná 27 read as local Z ridges. Zborov 457 has a smaller transverse volume along the low Z edge. The principal ridges at Zborov 653, Mlynská 3 and 10, Bardejovská 2 and Školská 17 follow local X. These estimates leave the footprint registration unchanged. The roof breaks at Zborov 666 and 695 were too ambiguous to add profiles.
+
 ### Intersecting roofs
 
 Some entries add a fifth field for a cross gable, dormer or return. Orient the frame with the main ridge along the first axis. The optional `band` restricts the main slopes to part of the second axis, with the ridge offset measured within that band. This allows an L-shaped building to have a separate roof over each arm.

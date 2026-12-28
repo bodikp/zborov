@@ -77,11 +77,16 @@ for key,lot in lots.items():
     status,score=roof(poses[owner])
     rows.append([key,owner,len(ids),sum(not near[i] for i in ids),len(trees),
                  sum(not supported[i] for i in trees),status,score])
+height_file=out/'heights.json'
+heights={r['id']:r for r in read(height_file)} if height_file.exists() else {}
+fields=['template','material','shared','observed','height','delta'] if heights else []
 with (out/'aerial.csv').open('w',newline='') as f:
     w=csv.writer(f)
     w.writerow(['building','roof_owner','green_canopy_candidates_20m','without_root_4m',
-                'model_roots_20m','weak_green_at_root','roof_screen','edge_contrast_fraction'])
-    w.writerows(rows)
+                'model_roots_20m','weak_green_at_root','roof_screen','edge_contrast_fraction']+fields)
+    for row in rows:
+        data=heights.get(row[0],{})
+        w.writerow(row+[data.get(k) for k in fields])
 print('records',len(rows),'with candidates',sum(r[2]>0 for r in rows),
       'any missing',sum(r[3]>0 for r in rows),'none matched',sum(r[2]==r[3]>0 for r in rows),
       'weak green',sum(r[5]>0 for r in rows),'roof',Counter(r[6] for r in rows))

@@ -42,7 +42,7 @@ export function balustrade(t,x,y,z,w,h=.92,color=0x45494a){
 }
 
 const frames={white:0xf4f3e9,oak:0x73432b,graphite:0x393332,'six-light':0xe8dec9};
-function opening(t,o){
+export function opening(t,o){
   const {w,h,kind='window',trim=0xdfc8a0,frame='white',blind=0,depth=.14}=o;
   const x=w/2,y=h/2;
   const garage=kind==='garage',door=kind==='door',wood=kind==='timber',vent=kind==='vent';
@@ -94,7 +94,8 @@ function opening(t,o){
       t.box('plain',0x4c4840,sign*x,0,-depth-.11,.012,h,.23);
       t.box('plain',0x4c4840,0,sign*y,-depth-.11,w,.012,.23);
       if(seed<.17)continue;
-      const width=w*(.12+.26*seed),n=Math.ceil(width/.018);
+      if(!((o.pleat??.018)>0))throw RangeError("Invalid curtain spacing");
+      const width=w*(.12+.26*seed),n=Math.ceil(width/(o.pleat??.018));
       const at=i=>[sign*(x-i*width/n),-depth-.123+.024*Math.cos(i*1.21)];
       for(let i=0;i<n;i++){
         const [l,a]=at(i),[r,b]=at(i+1);
@@ -123,6 +124,8 @@ function opening(t,o){
 // the cuts because the shared batch projects each plane in metres.
 export function facade(t,length,bottom,top,holes=[],style={}){
   const {wall='render',color=0xf2e6cb,base=.32,skirt='courses',foot=0x957868}=style;
+  const spacing=style.weatherSpacing??.18;
+  if(!(spacing>0))throw RangeError("Invalid facade spacing");
   const bands=[bottom,top,base,...holes.flatMap(o=>[o.y-o.h/2,o.y+o.h/2])];
   if(style.detail&&base>bottom)bands.push(base+.075,base+.29);
   const levels=[...new Set(bands.filter(y=>y>=bottom&&y<=top))].sort((a,b)=>a-b);
@@ -156,8 +159,8 @@ export function facade(t,length,bottom,top,holes=[],style={}){
         return max(.36,1-(.04+condition*(splash+loss))*(.38+wear));
       };
       let a=start;
-      for(let i=Math.floor(start/.18)+1;a<x-.0001;i++){
-        const b=min(i*.18,x);
+      for(let i=Math.floor(start/spacing)+1;a<x-.0001;i++){
+        const b=min(i*spacing,x);
         t.pane(material,tint,(a+b)/2,mid,0,b-a,hi-lo,
           [exposure(a,lo),exposure(b,lo),exposure(b,hi),exposure(a,hi)]);
         a=b;

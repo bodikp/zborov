@@ -22,13 +22,13 @@ export function buildHouse(batch,house,{point=(...v)=>v,floor=-.46,grade=()=>0,c
     const local=(x,y,z)=>point(...transform(x,y,z));
     const half=length/2;
     const tools=toolsFor(batch,local);
-    tools.pane(p.wall,house.wallTone,0,(e+floor)/2,0,length,e-floor,.65);
+    if(house.year!==2026)tools.pane(p.wall,house.wallTone,0,(e+floor)/2,0,length,e-floor,.65);
     if(!flat&&p.form!=='hip'&&(end===(role==='front'||role==='rear'))){
       const tip=[0,e+rise,0];
       tools.quad(p.wall,house.wallTone,[-half,e,0],[half,e,0],tip,tip);
       if(p.vent&&rise>1.2)tools.pane('plain',0x483d36,0,e+rise*.38,.025,.44,.57);
     }
-    const door=elevation(batch,house,{point:local,role,length,eave:e,
+    const door=elevation(batch,house,{point:local,role,length,eave:e,wallBottom:floor,
       terrain:[-half,half].map(x=>grade(...transform(x,0,0))),
       clear:(x,width,depth)=>clear(transform,x,width,depth)});
     if(door)entrance=door;

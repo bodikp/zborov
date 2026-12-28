@@ -8,9 +8,12 @@ import {summarize} from '../assets/scenes/g8-path.js'
 const {chromium}=createRequire(import.meta.url)('playwright')
 const shadows=process.argv.includes('--shadows')
 const highlights=process.argv.includes('--highlights')
-const village=process.argv.includes('--village')
+const sampleFile=process.argv.find(x=>x.startsWith('--buildings='))?.slice(12)
+const sampleIds=sampleFile&&JSON.parse(readFileSync(sampleFile))
+if(sampleFile)assert(Array.isArray(sampleIds)&&sampleIds.length&&sampleIds.every(id=>typeof id==='string'&&/^\d+$/.test(id)))
+const village=sampleFile||process.argv.includes('--village')
 const centre=village||process.argv.includes('--centre')
-const dir=village?'exports/village-live':centre?'exports/centre-live':shadows?'exports/street-sun':'exports/street-live'
+const dir=sampleFile?sampleFile+'.live':village?'exports/village-live':centre?'exports/centre-live':shadows?'exports/street-sun':'exports/street-live'
 mkdirSync(dir,{recursive:true})
 const timed=process.argv.includes('--measure')
 assert(!(timed&&(highlights||shadows)),'Use default software effects and all stations for measurement')
@@ -88,7 +91,8 @@ try{
  const streets=Map.groupBy(villageLots,q=>q.street)
  const picks=[...streets.values()].flatMap(rows=>[...new Set(
    (highlights?[.5]:[0,.5,1]).map(t=>rows[Math.floor(t*(rows.length-1))]))])
- const samples=centre?(village?picks:centreLots).map(({id})=>[id,'centre']):
+ if(sampleIds)assert(sampleIds.every(id=>villageLots.some(l=>l.id===id)),'Unknown building in review list')
+ const samples=sampleIds?sampleIds.map(id=>[id,'centre']):centre?(village?picks:centreLots).map(({id})=>[id,'centre']):
    highlights?[['entry'],[236,-1],[180,-1],[449,-1],[517,1],[617,1],[654,1]]:timed?Array.from({length:12},(_,i)=>[7+61*i,-1]).flatMap(([s])=>[[s,-1],[s,1]]):
    [['entry'],[27],[180,-1],[236,-1],[449,-1],[517,1],[617,1],[654,1],[626,1],[171,-1],[440,-1]]
  for(const [i,view] of samples.entries())for(const edition of i%2?[...editions].reverse():editions){
