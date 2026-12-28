@@ -1,5 +1,5 @@
 ---
-revision: c7c7e7c
+revision: 5b3c5e1
 achieved:
   accuracy: 2
   realism: 2
@@ -13,7 +13,11 @@ comparisons: []
 
 Keep object.vehicle.ro as a parked exterior example in the Asset Lab. No local service, plate or chassis attribution is established.
 
-## Assessment
+## Nose comparison at 5b3c5e1
+
+The independent reviewer checked eight new views and two motion frames against the archive crops and the regional photograph. The shallower screen, vertical indicators and small handles read closer to the urban bus. The blades still look tightly spaced despite the ten rows modelled from 26127. The lower screen edge is straight, and the scale and mounting of the mirrors are weakly supported. No change to the parked assessment of **2 / 2 / 3**. Both entrances still show steps and rails with the leaves open. The motion frames have no independent street score.
+
+## Earlier assessment
 
 The rear roof rolls farther inboard, the glazing surrounds are slimmer and the upper panes of the three central bays have shallower divisions. The 2454 entrance measurement remains applicable. The newly reserved high views offer little detail, and the single-door coach in 3099 is a different body. The precise corner radii and glazing sections remain uncertain. The driver pane appears broad and the left flank more uniform than in the foreground bus of the archive views.
 
