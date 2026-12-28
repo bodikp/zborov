@@ -47,6 +47,7 @@ for(const {id} of villageLots){
  }
 }
 for(const e of access){
+ if(e.drive)assert(e.width>=2.4&&e.w>=e.width,e.id)
  assert(e.line?.length>=2&&e.w>.8,e.id)
  const line=[e.centre,...e.line.slice().reverse()]
  let last

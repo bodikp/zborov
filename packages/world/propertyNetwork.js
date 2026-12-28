@@ -100,7 +100,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      candidates.push({lane,centre,end,align,length,cost:length+(1-align)*6+(lane.r<1.6?3:0)})
    }
    candidates.sort((a,b)=>a.cost-b.cost)
-   for(const w of drive?[width+.24,width*.91]:[entry.publicFront?1.83:1.24,.96]){
+   for(const w of drive?[width+.24,width]:[entry.publicFront?1.83:1.24,.96]){
      for(const c of candidates){
        const {end,length,align}=c
        if(align<.4)continue

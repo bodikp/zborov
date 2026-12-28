@@ -123,6 +123,13 @@ export function regionalBuilder(batch,records,roads,P,free,network){
       // An attached wing may have far less exposed wall than its box.
       if(h.parts.passage&&front.l<7.5){h.parts.passage=false;h.parts.entry='middle'}
       if(h.parts.garage&&front.l<(h.parts.service?h.parts.bays*2.65:7.2))h.parts.garage=false;
+      // Allow 2.40 m clear between the jambs plus the elevation's
+      // 44 cm of framing. Fit fewer bays before narrowing a vehicle door.
+      if(h.parts.garage||h.parts.passage){
+        const capacity=Math.floor(front.l/2.84);
+        if(capacity>=(h.parts.service?1:2))h.parts.bays=min(h.parts.bays,capacity);
+        else {h.parts.garage=false;h.parts.passage=false}
+      }
       if(publicFront){
         // Centre the doorway on compact low-rise blocks. Two bays place
         // it under one edge of the eaves on a sloping site.
