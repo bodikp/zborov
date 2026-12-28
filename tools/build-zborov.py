@@ -8,14 +8,36 @@ subprocess.run(['node','tools/check-public.mjs'],check=True)
 out=root/'exports/site-zborov'
 lab='--lab' in sys.argv
 visit='--check-visit' in sys.argv
+baseline='--baseline' in sys.argv
 if visit and (lab or not (root/'dist/production.js').is_file()):
     sys.exit('Run npm run build first, then npm run check:visit separately.')
 archive=Path(os.environ['ZBOROV_ARCHIVE']).resolve() if not (lab or visit) and os.getenv('ZBOROV_ARCHIVE') else None
+if baseline and not archive:sys.exit('Set ZBOROV_ARCHIVE to the matching visitor media pack for --baseline.')
 TEXTURES=['carpentryOak.webp', 'carpentryShake.webp', 'carpentryShakeN.webp', 'carpentryTile.webp', 'carpentryTileN.webp', 'cliff.webp', 'cliffn.webp', 'cobblestone_floor_01_diff.webp', 'cobblestone_floor_01_nor_gl.webp', 'grass.webp', 'leaves.webp', 'meadow.webp', 'normal.webp', 'oak.png', 'path.webp', 'plaster.webp', 'plastern.webp', 'sky.webp', 'stones.webp', 'tree0.webp', 'tree1.webp', 'tree2.webp', 'tree3.webp', 'wood_table_001_diff.webp', 'wood_table_001_nor_gl.webp']
 def copy(a,b):
     if a.is_symlink() or not a.is_file(): raise ValueError(a.name)
     shutil.copyfile(a,b)
 def digest(data):return hashlib.sha256(data).hexdigest()[:12]
+
+def daylight(stage, target):
+    # Never attach the old, order-only atlas to modern geometry. A public
+    # bake sees only the public assembly. The restricted bake stays local.
+    subprocess.run(['node', 'tools/bake-daylight.mjs', stage], cwd=root, check=True)
+    recipe = root/'tools/bake-daylight.py'
+    blender = os.environ.get('BLENDER', 'blender')
+    version = subprocess.check_output([blender, '-v']).splitlines()[0]
+    key = hashlib.sha256((stage/'daylight.key').read_bytes()+recipe.read_bytes()+version).hexdigest()
+    cache = root/'exports/daylight'/key
+    cache.mkdir(parents=True, exist_ok=True)
+    atlas = cache/'valley-gi.lut'
+    if not atlas.exists():
+        subprocess.run([blender, '-b', '--factory-startup', '--python-exit-code', '1',
+                        '-P', recipe, '--', stage], cwd=root, check=True)
+        (stage/'valley-gi.lut').replace(atlas)
+    (stage/'daylight.bin').unlink()
+    copy(atlas, target/'valley-gi.lut')
+    return target.name+'/valley-gi.lut?v='+digest(atlas.read_bytes())
+
 with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
     stage=Path(tmp)
     src=stage/'packages/world'
@@ -51,7 +73,7 @@ with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
         copy(app/'atlas.js',dest/'media/atlas.js')
         copy(src/'geo/samples.js',dest/'media/samples.js')
         for p in media.rglob('*'):
-            if p.is_dir() or p.suffix=='.js':continue
+            if p.is_dir() or p.suffix=='.js' or p.name=='valley-gi.lut':continue
             target=dest/'media'/p.relative_to(media)
             target.parent.mkdir(parents=True,exist_ok=True)
             if p.suffix not in ('.webp','.jpg','.jpeg','.png','.lut','.ttf','.woff','.json','.svg','.avif'):raise ValueError(p.name)
@@ -81,6 +103,14 @@ with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
         copy(app/'no-media.js',src/'streetUI.js')
         Path('streetAtlas.js').write_text("export {openAtlas} from './streetUI.js'")
     subprocess.run(['node',root/'tools/build-street.mjs',root/'dist/street' if lab else dest/'street'],cwd=root,check=True)
+    # Use the same public lighting policy in the Lab and the media-free visitor.
+    # A portable development build can opt out or run without Blender.
+    bake = os.getenv('ZBOROV_DAYLIGHT', 'auto')
+    if archive or '--bake-daylight' in sys.argv or bake=='1' or (
+            bake=='auto' and shutil.which(os.environ.get('BLENDER','blender'))):
+        assets['valley-gi.lut']=daylight(stage,root/'dist/street' if lab else dest/('media' if archive else 'street'))
+    else:
+        print('Using live village daylight. Set ZBOROV_DAYLIGHT=1 with Blender to bake.')
     presov = [root/'dist'] if lab else [dest, '--visitor']
     subprocess.run(['node', root/'tools/build-presov.mjs', *presov], cwd=root, check=True)
     # Lab and visitor compile the same engine. No archive, media, visitor
@@ -112,6 +142,12 @@ with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
         sys.exit(0)
     if archive:
         subprocess.run(['node','tools/check-immersive.mjs',stage],check=True)
+    if baseline:
+        # Capture from this exact staged engine, map and archive. No release
+        # files, old visitor exports or public Lab bundles are modified.
+        copy(root/'tools/cycles-scene.js',src/'cycles-scene.js')
+        subprocess.run(['node','tools/check-village-light.mjs',stage,*sys.argv[1:]],check=True)
+        sys.exit(0)
     if out.exists():shutil.rmtree(out)
     shutil.copytree(dest,out)
     print('Built',out,'with archive' if archive else 'media-free')

@@ -1,3 +1,4 @@
+import {present} from './rendering.js';
 import {createRenderer,studioLights} from './renderer/runtime.js';
 import {applyView} from './renderer/shot.js';
 // Compare the Lab against an offline Cycles exposure. The inspection scene
@@ -46,7 +47,7 @@ export function compareCanvas(d,canvas) {
     renderer.setSize(d.width,d.height);
     if(renderer.cpu)renderer.shadowMap.enabled=true;
 
-    renderer.render(scene,camera);
+    present(renderer,scene,camera);
     canvas.width=d.width;
     canvas.height=d.height;
     canvas.getContext('2d').drawImage(buffer,0,0);

@@ -186,6 +186,12 @@
     "packages/world/winter.js",
     "packages/world/works.js",
     "packages/renderer/runtime.js",
+    "packages/renderer/view.js",
+    "packages/world/presov-walk.js",
+    "packages/renderer/daylight.js",
+    "packages/renderer/street-view.js",
+    "packages/renderer/sky.js",
+    "packages/renderer/entrance-shadows.js",
     "apps/visitor/app.js",
     "apps/visitor/furniture.js",
     "apps/visitor/history.js",
@@ -250,6 +256,6 @@
     "places/sk/localities/zborov/geo/tree25.json": "7819d9ae75bfb10b267e4306d3218b9f0f937a24eb7fbd03c4d00be19ec49f30",
     "places/sk/localities/zborov/geo/yard25.json": "c3a11289693c464c772a827267ba9f23608d344821ba12109130f1173df81a72",
     "places/sk/localities/zborov/geo/water.json": "337f683140bbabcd8461a3c39b6411873c101586348f7cf3750acb0cdc43bfd2",
-    "apps/visitor/language/sk.json": "374aa55ee60a983f617248522c149f6c5ce534753df2ef2ae117a2f5ad2fafd7"
+    "apps/visitor/language/sk.json": "7e4642b1d15ec280a1a2f2d5a5e395b0f3644150e313c96a3bb82be213b6b7a1"
   }
 }

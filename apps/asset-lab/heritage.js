@@ -1,3 +1,4 @@
+import {sunSky,displaySize,createRenderer,present} from './rendering.js';
 import * as T from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 import {softwareRenderer} from './software.js';
@@ -6,16 +7,15 @@ import {studies,buildStudy,setStudyCamera,projectMarks} from './assets/scenes/he
 
 const $=id=>document.getElementById(id);
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(40,1,.045,450);
-const sun=new T.DirectionalLight(0xffedd4,2.35);
-sun.castShadow=true;
+const {sun}=sunSky(scene,{color:0xffedd4,strength:2.35,sky:0xfffaff,ground:0xc8bcab,fill:1.65});
+
 sun.shadow.mapSize.setScalar(2048);
 sun.shadow.normalBias=.018;
 sun.shadow.bias=-.00012;
-scene.add(sun,sun.target,new T.HemisphereLight(0xfffaff,0xc8bcab,1.65));
+
 const canvas=$('view');
 const context=canvas.getContext('webgl2',{antialias:true,alpha:true});
-const renderer=context?new T.WebGLRenderer({canvas,context,alpha:true}):softwareRenderer(canvas,sun,{wind:0});
-renderer.setPixelRatio(renderer.cpu?1:Math.min(devicePixelRatio,2));
+const renderer=context?createRenderer(T,'outdoor',{canvas,context,alpha:true}):softwareRenderer(canvas,sun,{wind:0});
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=T.PCFShadowMap;
 const controls=new OrbitControls(camera,canvas);
@@ -73,7 +73,7 @@ function render(){
       (Math.asin(T.MathUtils.clamp(d.y,-1,1))*deg).toFixed(1)+'° · Vertical field '+camera.fov.toFixed(1)+'°'+
       (view?.points?' · Roll at reset '+view.roll.toFixed(2)+'° · Vertical shift '+(view.shift*100).toFixed(1)+'%':'');
     alignment();
-    renderer.render(scene,camera);
+    present(renderer,scene,camera);
   });
 }
 function resize(){
@@ -82,7 +82,7 @@ function resize(){
   $('stage').style.width=width+'px';
   $('stage').style.height=width/aspect+'px';
   camera.aspect=aspect;camera.updateProjectionMatrix();
-  renderer.setSize(width,width/aspect,false);render();
+  displaySize(renderer,width,width/aspect);render();
 }
 function light(){
   const deg=+$('sun').value,a=deg*Math.PI/180,r=current.width*.76+current.height*.6;

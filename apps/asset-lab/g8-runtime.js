@@ -1,3 +1,4 @@
+import {sunSky,present} from './rendering.js';
 import * as T from 'three';
 import {gunzipSync} from './vendor/libs/fflate.module.js';
 import {clusters,PageCache,panel,stride} from './assets/scenes/g8-clusters.js';
@@ -91,19 +92,19 @@ export async function createStreet(canvas,spec,progress,notify){
   const scene=new T.Scene();
   const camera=new T.PerspectiveCamera(50,1.6,.08,2300);
   scene.fog=new T.FogExp2(0xc3d2dc,.00235);
-  const sun=new T.DirectionalLight(0xfff3dd,4.9);
+  const {sun}=sunSky(scene,{color:0xfff3dd,strength:4.9,sky:0xe2edff,ground:0xd6be9a,fill:1.34});
   const renderer=context?createRenderer(T,'lab',{canvas,context})
     :(await import('./g8-software.js')).canvasStreet(canvas,sun);
   renderer.setSize(slow?640:1152,slow?400:720,false);
   sun.position.set(85,102,41);
   sun.target.position.set(4,2,5);
-  sun.castShadow=true;
+
   const span=88;
   Object.assign(sun.shadow.camera,{near:1,far:290,left:-span,right:span,top:span,bottom:-span});
   sun.shadow.camera.updateProjectionMatrix();
   sun.shadow.mapSize.setScalar(slow||innerWidth<700?2048:4096);
   sun.shadow.normalBias=.038;sun.shadow.bias=-.00009;sun.shadow.radius=1.5;
-  scene.add(sun,sun.target,new T.HemisphereLight(0xe2edff,0xd6be9a,1.34));
+
   const [buffer,sky,trees]=await Promise.all([
     binary('street.bin').then(b=>gunzipSync(new Uint8Array(b))),
     new T.TextureLoader().loadAsync('g8/sky.jpg'),
@@ -134,7 +135,7 @@ export async function createStreet(canvas,spec,progress,notify){
     const shadowPass=new T.WebGLRenderTarget(2,2);
     renderer.shadowMap.needsUpdate=true;
     renderer.setRenderTarget(shadowPass);
-    renderer.render(scene,camera);
+    present(renderer,scene,camera);
     renderer.setRenderTarget(null);shadowPass.dispose();
   }
   function draw(view,{pixels,full,debug,width,height=Math.round(width/1.6)},now){
@@ -144,7 +145,7 @@ export async function createStreet(canvas,spec,progress,notify){
     const mesh=cut.update(camera,{focal,pixels,debug,full,cache,now});
     const {canopy}=trees.update(camera,0,{mode:full?'reference':'cluster',debug,density:1,wind:0,leafError:pixels});
     if(renderer.cpu)renderer.select(camera,focal/pixels,full,debug);
-    renderer.render(scene,camera);
+    present(renderer,scene,camera);
     const sent=mesh.triangles+canopy.leafTris,reference=mesh.total+canopy.referenceTris;
     return {mesh,canopy,sent,reference,resident:cache.items.size,failed:cache.failed.size,
       bytes:cache.bytes,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles};

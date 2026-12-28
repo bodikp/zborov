@@ -1165,6 +1165,7 @@ input {
   padding: 0 3px;
 }
 #otherSuite,
+#profileSuite,
 #walkSuite {
   margin-top: 12px;
   border-top: 1px solid var(--line);
@@ -1189,6 +1190,26 @@ input {
     margin-top: 2px;
     font-size: 14px;
   }
+}
+#profileOptions:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+#profileOptions label {
+  display: grid;
+  gap: 5px;
+  flex: 1 0 auto;
+  font-size: 13px;
+}
+#profileOptions select {
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  padding: 9px 6px;
+  border: 1px solid #acbcb1;
+  border-radius: 7px;
 }
 #suiteDialog {
   width: min(93vw, 480px);

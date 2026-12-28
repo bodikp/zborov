@@ -84,6 +84,7 @@ export function sections(c,data){
     if(!site&&!ref&&!c.entry.street&&!c.sources.length&&category!=='trees'){
       evidence(c.entry.en,c.summary(),c.settings);
     }
+    test('Rendering profiles','Replay a study across three profiles',()=>c.benchmark('profiles'));
     test('Current view','Open Live stats to run a 10-second sample',c.stats);
     if(['trees','grasses','ground'].includes(category)||c.landscape){
       test('Device baseline','Seven rendering passes',()=>c.benchmark('benchmark'));

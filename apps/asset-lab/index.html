@@ -369,6 +369,26 @@
         </div>
         <h2 id="suiteTitle">Compare your devices</h2>
         <p id="suiteIntro"></p>
+        <div id="profileOptions" hidden>
+          <label>Study
+            <select id="profileScene">
+              <option value="garden">Village garden</option>
+              <option value="orchard">Orchard</option>
+              <option value="bays">Construction bays</option>
+              <option value="snp">SNP street</option>
+            </select>
+          </label>
+          <label>Daylight
+            <select id="profileLight">
+              <option>Morning</option>
+              <option>Afternoon</option>
+              <option>Soft sky</option>
+            </select>
+          </label>
+          <label>Profile
+            <select id="profileChoice"><option value="all">All three</option></select>
+          </label>
+        </div>
         <table id="suiteTable" hidden>
           <thead>
             <tr>
@@ -395,6 +415,7 @@
             spellcheck="false"
           ></textarea>
         </details>
+        <button id="profileSuite">Compare rendering profiles →</button>
         <button id="otherSuite">Compare LOD in the orchard →</button>
         <button id="walkSuite">Test 3D leaves on the orchard walk →</button>
       </dialog>

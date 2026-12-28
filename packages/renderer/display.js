@@ -27,3 +27,21 @@ export function shadowCenter(position,direction,span,resolution){
  }
  return snapped
 }
+
+// A quality selection never changes the subject, lighting or action.
+export function selectedProfile(search=globalThis.location?.search){
+ const requested=new URLSearchParams(search).get('profile')
+ if(profiles.includes(requested))return requested
+ try{
+   const saved=globalThis.localStorage?.getItem('makovica.display')
+   if(profiles.includes(saved))return saved
+ }catch{}
+ return 'balanced'
+}
+export function displaySize(renderer,w,h,profile=selectedProfile(),software=false,dpr=globalThis.devicePixelRatio){
+ const ratio=renderer.cpu?1:pixelRatio(w,h,dpr,profile,software)
+ if(renderer.getPixelRatio?.()!==ratio)renderer.setPixelRatio(ratio)
+ if(renderer.domElement?.width!==Math.floor(w*ratio)||renderer.domElement?.height!==Math.floor(h*ratio))
+   renderer.setSize(w,h,false)
+ return {profile,ratio,width:renderer.domElement?.width,height:renderer.domElement?.height}
+}

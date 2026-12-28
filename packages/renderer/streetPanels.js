@@ -2,6 +2,7 @@
 // Keep only the parent in memory. Generate child rings from the parent when
 // their projected error warrants them, without fetching a second model.
 import * as T from 'three'
+import {attachDaylight} from './daylight.js'
 import {panel,partition,clusters,PageCache,topology} from './g8-clusters.js'
 const {min,max,abs}=Math
 const V=T.Vector3
@@ -50,17 +51,18 @@ export function panelSource(records,finish){
          [[0,0],[w/size,0],[(w+top)*.5/size,h/size],[(w-top)*.5/size,h/size]][j]
        data.set([x,y,z,...uv,...rgb.map(v=>key==='glass'?v*2.7+.044:v/(gain[type]||1))],j*8)
      }
-     patches.push({key,data,center:p[0].clone().lerp(p[2],.5).toArray(),error:profile(key,w,h).error})
+     patches.push({key,data,geometry,i,center:p[0].clone().lerp(p[2],.5).toArray(),error:profile(key,w,h).error})
    }
  }
- const {base,pages}=partition(patches,192)
+ const origins=[]
+ const {base,pages}=partition(patches,192,({geometry,i})=>origins.push(geometry,i))
  for(const p of pages)delete p.detail
  function page(id){
    const p=pages[id],out=new Float32Array(p.length*panel*2)
    for(const n of p.nodes)if(n.keys)n.keys.forEach((key,j)=>child(base,(n.first+j)*panel,key,out,(n.first+j-p.first)*panel*2))
    return out
  }
- return {base,pages,page,count:patches.length}
+ return {base,pages,page,origins,count:patches.length}
 }
 
 // Limit includes pinned and pending pages. Nearby pages win, a missed request
@@ -80,20 +82,39 @@ export function panelDraw(source,materials,notify,limit=6*1024*1024){
    }
    update([...keep],now)
  }
- const allocation=cut.root.children.reduce((a,m)=>a+m.geometry.attributes.position.data.array.byteLength+m.geometry.index.array.byteLength,base.byteLength)
+ let allocation=cut.root.children.reduce((a,m)=>a+m.geometry.attributes.position.data.array.byteLength+m.geometry.index.array.byteLength,base.byteLength)
  let last='',report
+ function light({atlas,mode},plain){
+   const coordinates=new Uint16Array(source.count*8)
+   let count=0
+   for(let j=0;j<source.origins.length;j+=2){
+     const chart=source.origins[j].attributes.chart,i=source.origins[j+1]
+     if(!chart?.getX(i))continue
+     coordinates.set(chart.array.subarray(i*2,i*2+8),4*j);count++
+   }
+   if(count){
+     cut.setCharts(coordinates)
+     allocation+=coordinates.byteLength
+     for(const mesh of cut.root.children){
+       allocation+=mesh.geometry.attributes.chart.array.byteLength
+       for(const material of [materials[mesh.name],plain[mesh.name]])attachDaylight(material,atlas,mode)
+     }
+     last=''
+   }
+   return count
+ }
  function draw(camera,opts){
    const key=[...camera.matrixWorld.elements,...camera.projectionMatrix.elements,opts.pixels,opts.debug,opts.full,opts.shadowRadius,opts.focal].join(',')
    if(key===last&&!report.morphing&&!report.pending&&report.items===cache.items.size)return {...report,uploaded:0}
    last=key
    const stats=cut.update(camera,{...opts,cache:opts.full?null:cache,referencePage:opts.full?page:null,now:performance.now(),all:false})
-   const uploaded=cut.root.children.reduce((a,m)=>a+(m.visible?m.geometry.attributes.position.data.updateRanges[0].count*4+m.geometry.drawRange.count*4:0),0)
+   const uploaded=cut.root.children.reduce((a,m)=>a+(m.visible?m.geometry.attributes.position.data.updateRanges[0].count*4+(m.geometry.attributes.chart?.updateRanges[0].count??0)*2+m.geometry.drawRange.count*4:0),0)
    report={...stats,uploaded,allocated:allocation,reserved,items:cache.items.size,pending:cache.pending.size,pages:pages.length}
    if(stats.morphing)queueMicrotask(notify)
    return report
  }
  // A full draw generates only the visible pages, without pinning them.
- return {root:cut.root,update:draw,cache}
+ return {root:cut.root,update:draw,cache,light}
 }
 
 // Stable indexed geometry for Three's WebGPU drawing pipeline. Changing

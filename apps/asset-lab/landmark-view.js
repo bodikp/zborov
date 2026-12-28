@@ -1,3 +1,4 @@
+import {sunSky,createRenderer,present} from './rendering.js';
 import * as T from 'three';
 import {softwareRenderer} from './software.js';
 import {finishes} from './landmark-materials.js';
@@ -83,15 +84,14 @@ export function study(canvas,redraw){
   materials.door(panels[2]);
   materials.door(panels[3]);
   scene.add(...panels);
-  const hemi=new T.HemisphereLight(0xf5faff,0xd3d1c5,2.4);
-  const sun=new T.DirectionalLight(0xfffbf0,1.55);
-  sun.castShadow=true;
+    const {sun,hemi}=sunSky(scene,{color:0xfffbf0,strength:1.55,sky:0xf5faff,ground:0xd3d1c5,fill:2.4});
+
   sun.shadow.mapSize.set(1536,1536);
   Object.assign(sun.shadow.camera,{left:-24,right:24,top:24,bottom:-24,near:1,far:120});
   sun.shadow.bias=-.00018;
   sun.shadow.normalBias=.025;
   const lamp=new T.PointLight(0xffe3c0,0,16,1.7);
-  scene.add(...groups,sun,sun.target,hemi,lamp);
+  scene.add(...groups,lamp);
   // Warm practical lights on both sides of the nave and inside the manor hall.
   const lights=groups.map((g,i)=>{
     const [u,v,h,a]=frames[i],[X,Z]=at(u,v);
@@ -194,7 +194,7 @@ export function study(canvas,redraw){
   };
   scene.add(ground);
   const daylight=scene.background=new T.Color(0xe7eff1);
-  const renderer=context ? new T.WebGLRenderer({canvas,context}) : softwareRenderer(canvas,sun,{wind:0});
+  const renderer=context ? createRenderer(T,'outdoor',{canvas,context}) : softwareRenderer(canvas,sun,{wind:0});
   if(context){
     renderer.shadowMap.enabled=true;
     renderer.shadowMap.type=T.PCFShadowMap;
@@ -202,7 +202,6 @@ export function study(canvas,redraw){
     canvas.style.background='#e7eff1';
     ground.visible=false;
   }
-  const finish=context ? contactPass(renderer) : () => renderer.render(scene,camera);
   const draw=(index,pose,aspect,inside,width=900,closed=!inside,withGrounds=false,useBake=true)=>{
     const [u,v,h,a]=frames[index], [X,Z]=at(u,v);
     panels.forEach((g,i)=>g.visible=closed&&i===index);
@@ -234,7 +233,7 @@ export function study(canvas,redraw){
     lamp.position.copy(camera.position);
     lamp.position.y+=1.65;
     renderer.setSize(width,Math.round(width/aspect),false);
-    finish(scene,camera,width,Math.round(width/aspect),inside,index);
+    present(renderer,scene,camera);
   };
 
   draw.cpu=!!renderer.cpu;
@@ -251,79 +250,4 @@ export function study(canvas,redraw){
     return [local.x*Math.sqrt(k),local.y,local.z*Math.sqrt(k)].map(n=>+n.toFixed(4));
   };
   return draw;
-}
-
-// Short-range screen-space contact shading for the comparison stage. Rebuild
-// view positions using the shifted projection, including at portrait crops.
-function contactPass(renderer){
-  const target=new T.WebGLRenderTarget(1,1,{samples:4});
-  target.depthTexture=new T.DepthTexture(1,1,T.UnsignedIntType);
-  const scene=new T.Scene(),ortho=new T.OrthographicCamera(-1,1,1,-1,0,1);
-  const uniforms={
-    rgb:{value:target.texture},depth:{value:target.depthTexture},unproject:{value:null},
-    radius:{value:0},focal:{value:0},screen:{value:new T.Vector2()},overcast:{value:0},occlusion:{value:.16}
-  };
-  const material=new T.ShaderMaterial({
-    depthWrite:false,depthTest:false,uniforms,
-    vertexShader:`varying vec2 st;
-      void main(){st=uv;gl_Position=vec4(position.xy,0.,1.);}`,
-    fragmentShader:`
-      varying vec2 st;
-      uniform mat4 unproject;
-      uniform sampler2D depth,rgb;
-      uniform float radius,focal,overcast,occlusion;
-      uniform vec2 screen;
-      vec3 pointAt(vec2 p){
-        vec4 v=unproject*vec4(vec3(p,texture2D(depth,p).r)*2.-1.,1.);
-        return v.xyz/v.w;
-      }
-      void main(){
-        vec3 color=texture2D(rgb,st).rgb;
-        vec3 p=pointAt(st);
-        // Prefer the nearer neighbour on each axis at depth discontinuities.
-        // Cross-silhouette derivatives produce black stipple on fine metalwork.
-        vec2 stepUV=1./screen;
-        vec3 l=p-pointAt(st-vec2(stepUV.x,0.)),r=pointAt(st+vec2(stepUV.x,0.))-p;
-        vec3 b=p-pointAt(st-vec2(0.,stepUV.y)),t=pointAt(st+vec2(0.,stepUV.y))-p;
-        vec3 n=normalize(cross(abs(l.z)<abs(r.z)?l:r,abs(b.z)<abs(t.z)?b:t));
-        float ao=0.;
-        if(p.z > -170.){
-          float pixels=clamp(radius*focal/(-p.z),5.,110.);
-          float angle=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))))*6.283;
-          for(int i=0;i<18;i++){
-            angle+=2.399963;
-            float d=(float(i)+.6)/18.;
-            vec2 q=st+vec2(sin(angle),cos(angle))*(1.1+d*d*pixels)/screen;
-            vec3 delta=pointAt(q)-p;
-            float dist=length(delta);
-            float falloff=1.-smoothstep(radius*.22,radius*1.55,dist);
-            ao+=max(0.,dot(n,delta)/max(.001,dist)-.075)*falloff;
-          }
-          color*=clamp(1.-ao*occlusion,.32,1.);
-        }else{
-          // The municipal parish sequence is under clear blue sky.
-          // Other studies retain a more diffuse vault and cloud reflections.
-          if(overcast<0.){
-            vec3 sky=mix(vec3(.167,.31,.642),vec3(.009,.044,.218),st.y);
-            color=sky*(.885+.23*color);
-          }else color=mix(color,vec3(.87,.909,.926)+.038*st.y,overcast);
-        }
-        gl_FragColor=vec4(color,1.);
-        #include <colorspace_fragment>
-      }`
-  });
-  scene.add(new T.Mesh(new T.PlaneGeometry(2,2),material));
-  return (world,camera,width,height,inside,index)=>{
-    target.setSize(width,height);
-    renderer.setRenderTarget(target);
-    renderer.render(world,camera);
-    renderer.setRenderTarget(null);
-    uniforms.unproject.value=camera.projectionMatrixInverse;
-    uniforms.radius.value=inside?.85:1.75;
-    uniforms.occlusion.value=index>=2?.077:.16;
-    uniforms.overcast.value=[.72,.925,-1,.59][index];
-    uniforms.focal.value=height*.5*camera.projectionMatrix.elements[5];
-    uniforms.screen.value.set(width,height);
-    renderer.render(scene,ortho);
-  };
 }

@@ -1,5 +1,5 @@
 import {drawMap} from './street-visit.js';
-import {walkAt,stops} from '../asset-lab/presov-walk.js';
+import {walkAt,stops} from '../../packages/world/presov-walk.js';
 
 // Shared with the forward and reverse clearance test. No camera animation.
 export function itinerary(destinations){

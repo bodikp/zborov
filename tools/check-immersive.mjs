@@ -25,13 +25,17 @@ const ctx=await world({shadowMap:{},clippingPlanes:[]},scene,data,true,null,{sof
 const samples=[];
 for(const year of [1680,1955,2026,1680]){
  ctx.year(year,{});ctx.setLight(0);
- if(archive&&year===2026){
-   const raw=readFileSync(dir+'/media/valley-gi.lut');
+ if(year===2026&&(archive||data['valley-gi.lut'])){
+   const raw=readFileSync(dir+'/'+data['valley-gi.lut'].split('?')[0]);
    const bytes=raw[0]===31?gunzipSync(raw):raw;
    const table=bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length);
-   const charts=applyDaylight(ctx.street.meshes,table);
+   const charts=applyDaylight(ctx.street.receivers,table);
    assert(charts>0);
+   assert(ctx.street.regionalMeshes.some(m=>m.geometry.hasAttribute("chart")),"Missing regional daylight");
    assert.equal(charts,new Uint32Array(table,0,4)[2]);
+   console.log('Verified',charts,'daylight charts on the staged 2026 model.');
+ }
+ if(archive&&year===2026){
    // A stop may be valid yet stare into a tree, house or bridge parapet.
    // Cast through the centre of the actual archived village in both cases.
    const {destinations,visit}=await import(new URL('villageStops.js',base));
@@ -49,7 +53,6 @@ for(const year of [1680,1955,2026,1680]){
      assert(first?.startsWith(id+' · '),id+' sightline obstructed by '+first);
      console.log('Verified',id,'visitor sightline, stop',index);
    }
-   console.log('Verified',charts,'daylight charts on the archive-backed 2026 model.');
  }
  let meshes=0,instances=0;
  scene.traverseVisible(o=>{if(o.isMesh){meshes++;instances+=o.count??1}});

@@ -235,6 +235,12 @@ function route(){
   current=scenes.find(p=>p.id===location.hash.slice(1))||landmarks[0];
   const {id,title,year,kind}=current;
   place.value=id;
+  const village=year===2026&&kind!=='demo'&&kind!=='property';
+  $('daylightCheck').hidden=$('daylightStatus').hidden=!village;
+  if(!village&&engine?.settings.chartView!==1){
+    $('chartView').value='1';
+    engine?.quality('chartView',1);
+  }
   $('centreControls').hidden=id!=='centre';
   $('streetControls').hidden=id!=='duklianska';
   const property=kind==='property';
@@ -299,7 +305,38 @@ function route(){
   return setup;
 }
 let side=-1,trial=0,testing=false,endComparison;
+function lockStreet(active){
+  for(const id of ['light','quality','chartView'])$(id).disabled=active;
+  $('streetControls').querySelectorAll('select,input,button').forEach(el=>{
+    if(['measure','compareWalk'].includes(el.id))return;
+    if(active&& !el.disabled){el.dataset.locked='';el.disabled=true}
+    else if(!active&&el.hasAttribute('data-locked')){delete el.dataset.locked;el.disabled=false}
+  });
+}
+function interrupted(E,key,signature){
+  if(key!==trial)return true;
+  if(document.hidden||signature!==runSettings(E)){
+    stopStreet();
+    $('streetReport').textContent='Benchmark stopped · display or render settings changed.';
+    return true;
+  }
+  return false;
+}
+function runSettings(E){
+  return JSON.stringify([E.settings.profile,E.R.domElement.width,E.R.domElement.height,
+    E.street.options.mode,$('light').value,$('chartView').value,!!E.street.gpu]);
+}
+function describeRun(E,rows){
+  const {width,height}=E.R.domElement;
+  for(const row of rows)Object.assign(row,{
+    profile:E.settings.profile,width,height,sky:$('light').value,daylight:E.settings.field,
+    backend:E.street.gpu?'WebGPU':E.settings.software?'WebGL software':'WebGL 2',
+    revision:document.querySelector('meta[name=revision]')?.content||'local',
+  });
+  return JSON.stringify(rows);
+}
 function stopStreet(){
+  if(testing)lockStreet(false);
   trial++;testing=false;$('measure').textContent='Benchmark walk';
   endComparison?.();endComparison=null;
   $('compareWalk').textContent='Compare editions';
@@ -394,7 +431,8 @@ async function startStreet(E){
     const key=++trial,saved=pose(),prior={enabled:options.enabled,edition:options.edition};
     const report=$('streetReport'),status=t=>report.textContent=t;
     delete report.dataset.results;
-    testing=true;walking(false);$('compareWalk').textContent='Stop comparison';
+    const signature=runSettings(E);
+    lockStreet(true);testing=true;walking(false);$('compareWalk').textContent='Stop comparison';
     endComparison=()=>{
       Object.assign(options,prior);
       aimStreet(E,saved);
@@ -402,12 +440,12 @@ async function startStreet(E){
     };
     options.enabled=true;
     try{
-      const rows=await compareWalk(E,status,()=>key!==trial);
+      const rows=await compareWalk(E,status,()=>interrupted(E,key,signature));
       if(!rows||key!==trial)return;
       const result=rows.map(r=>editionName(r.edition)+' · '+r.median.toFixed(1)+' ms median · '+r.p95.toFixed(1)+
         ' ms p95 · '+r.calls+' peak draws · '+(r.triangles/1e6).toFixed(2)+' M peak triangles');
       status(rows[0].frames+' views each · '+E.R.domElement.width+' × '+E.R.domElement.height+' · '+result.join(' · '));
-      report.dataset.results=JSON.stringify(rows);
+      report.dataset.results=describeRun(E,rows);
     }catch(e){if(key===trial)notice(e.message,true)}
     finally{if(key===trial)stopStreet()}
   };
@@ -418,16 +456,20 @@ async function startStreet(E){
     }
     const key=++trial;
     const status=t=>$('streetReport').textContent=t;
-    testing=true;walking(false);$('measure').textContent='Stop walk';
-    const results=await benchmark(E,side,status,()=>key!==trial);
+    const signature=runSettings(E);
+    lockStreet(true);testing=true;walking(false);$('measure').textContent='Stop walk';
+    let results;
+    delete $('streetReport').dataset.results;
+    try{results=await benchmark(E,side,status,()=>interrupted(E,key,signature))}
+    catch(error){if(key===trial)status(error.message)}
+    finally{if(key===trial)stopStreet()}
     if(!results)return;
-    stopStreet();
     const warm=results.slice(1);
     status('First pass p95 '+results[0].p95.toFixed(1)+' ms · warm '+warm.map(s=>s.p95.toFixed(1)).join(' / ')+' ms · worst '+Math.max(...warm.map(s=>s.max)).toFixed(1)+' ms · '+warm.reduce((n,s)=>s.over50+n,0)+' over 50 ms · '+E.R.domElement.width+' × '+E.R.domElement.height);
     const peak=key=>Math.max(...warm.map(v=>v[key]));
     $('streetReport').textContent+=' · up to '+peak('calls')+' draws · '+peak('triangles').toLocaleString()+' triangles'+
       (peak('peak')?' · '+(peak('peak')/1048576).toFixed(1)+' MiB street geometry & maps · '+(peak('uploads')/1048576).toFixed(1)+' MiB panel uploads':'');
-    $('streetReport').dataset.results=JSON.stringify(results);
+    $('streetReport').dataset.results=describeRun(E,results);
   };
   side=params.get('side')==='right'?1:-1;
   press($('left'),side<0);press($('right'),side>0);
@@ -437,6 +479,11 @@ async function startStreet(E){
     look(s,side,stops.some(([x,d])=>x===s&&d===side)?'walk-'+s:'');
   }
 }
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&testing){
+    stopStreet();$('streetReport').textContent='Benchmark stopped · tab hidden.';
+  }
+});
 window.addEventListener('lightframe',()=>{
   if(current?.id!=='duklianska'||!engine?.street)return;
   const {stats:s,options,gpu,error}=engine.street;
@@ -476,6 +523,7 @@ async function start(){
   $('quality').value=E.settings.profile;
   $('quality').onchange=()=>E.quality('profile',$('quality').value);
   $('light').onchange=()=>E.setLight($('light').selectedIndex);
+  $('chartView').onchange=()=>E.quality('chartView',+$('chartView').value);
   $('walk').onclick=()=>walking(true);
   $('fly').onclick=()=>walking(false);
   $('boost').onclick=e=>{
@@ -507,6 +555,14 @@ async function start(){
   setInterval(()=>{
     if(!$('stats').open)return;
     const s=E.stats(),r=E.R.info.render;
+    const atlas=E.street?.daylight;
+    if(atlas&&!$('daylightCheck').hidden){
+      const ready=atlas.status==='ready'&&!E.street.gpu;
+      $('chartView').disabled=testing||!ready;
+      $('daylightStatus').textContent=E.street.gpu?'WebGPU street pass · live light':
+        ready?atlas.charts.toLocaleString()+' surfaces in '+atlas.chartedMeshes+' of '+atlas.meshes+' static groups · '+E.settings.field:
+        atlas.label+(atlas.error?' · '+atlas.error:'');
+    }
     $('metricsText').textContent=(s.software?'Software GPU':'WebGL 2')+' · '+s.buffer.join(' × ')+
       ' · '+r.calls+' calls · '+r.triangles.toLocaleString()+' triangles · '+s.memory.textures+' textures · '+
       (s.frames?'median '+s.median.toFixed(1)+' ms · p95 '+s.tail.toFixed(1)+' ms':'idle');
@@ -534,7 +590,12 @@ async function reference(){
   const E=await init({layer:homestead,aimSpot:$('aimSpot')});
   E.era(2026);E.village(cameras[id]);E.inspectLayer(id==='homestead');
   aimStreet(E,id==='duklianska'?reviewPose(view):view);
-  window.addEventListener('lightframe',()=>{
+  document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&testing){
+    stopStreet();$('streetReport').textContent='Benchmark stopped · tab hidden.';
+  }
+});
+window.addEventListener('lightframe',()=>{
     parent.postMessage({comparison:id,profile:E.settings.profile},location.origin);
   },{once:true});
 }

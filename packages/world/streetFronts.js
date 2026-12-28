@@ -2,6 +2,7 @@
 // component frames before flattening them into the village's daylight atlas.
 // Only the draw list changes. No new parcels, templates or survey evidence.
 import * as T from 'three'
+import {attachDaylight,projectDaylight} from '../renderer/daylight.js'
 import {construction} from '../../assets/architecture/batch.js'
 import {frame,facade,balustrade} from '../../assets/architecture/components.js'
 import {span} from '../../assets/materials/catalog.js'
@@ -87,7 +88,7 @@ export function fitFacades(records,parts){
      }
      if(!t.holes.length)continue
      quads.delete(i)
-     walls.push(t)
+     walls.push({...t,parent:geometry,offset:i})
    }
  }
  return {walls,fitted}
@@ -200,10 +201,12 @@ export function buildFronts(parts,{walls,fitted},library,upgrade,weather){
      plant({s,d,form:'bank',height:.34+.28*sample(p.id,'flower'),width:1.46,depth:.78})
    }
  }
- for(const wall of walls){
+ for(const [index,wall] of walls.entries()){
    const batch=cell(nearest(...grid(wall.center[0],wall.center[2])).s)
+   batch.part(index+1)
    facade(local(batch,wall),wall.length,0,wall.height,wall.holes,{
      color:wall.color,base:0,detail:true,seed:wall.id})
+   batch.part(-1)
  }
  const starts=[...parts].filter(p=>p.j===0).map(p=>local(null,p).point(-p.width/2,0,0))
  for(const p of parts){
@@ -259,7 +262,29 @@ export function buildFronts(parts,{walls,fitted},library,upgrade,weather){
    parent.add(group)
  }
  let finished=true
- return {root,summary,addresses,ids,update(planting,materials){
+ function light({atlas,mode}){
+   let count=0
+   for(const [mesh,surface] of bindings){
+     const g=mesh.geometry,runs=g.userData.parts
+     if(!runs||!runs.some(r=>r.id>0))continue
+     const uv=new Uint16Array(g.attributes.position.count*2)
+     let mapped=0
+     for(const [i,run] of runs.entries()){
+       const wall=walls[run.id-1]
+       if(!wall)continue
+       const first=g.index.getX(3*run.first)
+       const end=runs[i+1]?g.index.getX(3*runs[i+1].first):g.attributes.position.count
+       mapped+=projectDaylight(g,first,end,wall.parent,wall.offset,uv)
+     }
+     if(!mapped)continue
+     g.setAttribute('chart',new T.BufferAttribute(uv,2,true))
+     for(const mat of Object.values(surface))attachDaylight(mat,atlas,mode)
+     summary.detailBytes+=uv.byteLength
+     count+=mapped
+   }
+   return count
+ }
+ return {root,summary,addresses,ids,light,update(planting,materials){
    plants.visible=planting
    if(finished===materials)return
    finished=materials

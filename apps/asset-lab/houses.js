@@ -1,3 +1,4 @@
+import {sunSky,displaySize,createRenderer,present} from './rendering.js';
 import * as T from 'three';
 import {softwareRenderer} from './software.js';
 import {OrbitControls} from './vendor/OrbitControls.js';
@@ -25,14 +26,14 @@ for(const t of planting)$('plant').add(option(t.name,t.id));
 
 let data,model,renderer,controls,object,view='threequarter';
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,.15,230),library=finishLibrary(true);
-const sunlight=new T.DirectionalLight(0xfff1dc,2.45);
+const {sun:sunlight}=sunSky(scene,{color:0xfff1dc,strength:2.45,sky:0xf3f8ff,ground:0xc7bfad,fill:1.64});
 sunlight.position.set(-14,21,13);sunlight.castShadow=true;
 Object.assign(sunlight.shadow.camera,{left:-23,right:23,top:23,bottom:-23,near:.5,far:75});
 sunlight.shadow.camera.updateProjectionMatrix();
 sunlight.shadow.mapSize.setScalar(2048);sunlight.shadow.normalBias=.021;sunlight.shadow.bias=-.00015;
-scene.add(sunlight,new T.HemisphereLight(0xf3f8ff,0xc7bfad,1.64));
+
 scene.fog=new T.Fog(0xf1f2e9,25,70);
-const render=()=>{camera.updateMatrixWorld();renderer?.render(scene,camera)};
+const render=()=>{camera.updateMatrixWorld();if(renderer)present(renderer,scene,camera)};
 
 function resetView(which){
   view=which;
@@ -57,7 +58,7 @@ function resetView(which){
 function resize(){
   if(!renderer)return;
   const {clientWidth:w,clientHeight:h}=$('frame');
-  camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);
+  camera.aspect=w/h;camera.updateProjectionMatrix();displaySize(renderer,w,h);
   resetView(view);
 }
 function link(parent,href,label,external=false){
@@ -217,8 +218,8 @@ async function start(){
   try{
     const canvas=$('view');
     const context=canvas.getContext('webgl2',{antialias:true,alpha:true});
-    renderer=context?new T.WebGLRenderer({canvas,context,alpha:true}):softwareRenderer(canvas,sunlight,{wind:0});
-    renderer.setPixelRatio(renderer.cpu?1:Math.min(2,devicePixelRatio));renderer.shadowMap.enabled=true;
+    renderer=context?createRenderer(T,'outdoor',{canvas,context,alpha:true}):softwareRenderer(canvas,sunlight,{wind:0});
+    renderer.shadowMap.enabled=true;
     renderer.shadowMap.type=T.PCFShadowMap;
     controls=new OrbitControls(camera,$('view'));controls.maxPolarAngle=Math.PI*.492;
     controls.minDistance=2;controls.maxDistance=105;

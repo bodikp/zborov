@@ -97,6 +97,7 @@ export function cathedralDisplay(renderer){
     uniforms.reflectionSize.value=target.height;
   }
   return {
+    capture,
     render(scene,camera){capture(scene,camera);shadows.render(scene,camera)},
     dispose(){target.dispose();shadows.dispose()}
   };

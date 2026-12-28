@@ -1,3 +1,4 @@
+import {present} from './rendering.js';
 // The specimen and Photo Lab use the same surveyed meshes, down to the doors.
 import * as T from 'three';
 import {landmarks,frames,landmarkIds} from '../../packages/world/heritage.js';
@@ -53,5 +54,5 @@ export function landmarkAsset({entry,scene,camera,nav,renderer,notify}) {
       baked=materials.lighting(index,!baked);
       notify();
     },
-    setup(){},pick(){},draw(){renderer.render(scene,camera)}};
+    setup(){},pick(){},draw(){present(renderer,scene,camera)}};
 }

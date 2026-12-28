@@ -1,3 +1,4 @@
+import {sunSky,displaySize,createRenderer,displayProfile,present} from './rendering.js';
 import {streetLight,streetGlass} from './vehicle-light.js';
 import {spriteWidth} from './town-map.js';
 import * as T from 'three';
@@ -38,7 +39,7 @@ if(sk){
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(43,1,.04,1100);
 const canvas=document.querySelector('canvas');
 const context=canvas.getContext('webgl2',{antialias:true});
-const renderer=context?new T.WebGLRenderer({canvas,context,antialias:true}):null;
+const renderer=context?createRenderer(T,'outdoor',{canvas,context,antialias:true}):null;
 const plan=renderer?null:canvas.getContext('2d');
 if(renderer){
   renderer.shadowMap.enabled=true;
@@ -52,13 +53,12 @@ controls.enablePan=false;
 controls.maxPolarAngle=1.52;
 scene.background=new T.Color(0xc6dce3);
 scene.fog=new T.FogExp2(0xc6dce3,.006);
-const sun=new T.DirectionalLight(0xffedd3,2.1);
-sun.castShadow=true;
+const {sun,hemi:fill}=sunSky(scene,{color:0xffedd3,strength:2.1,sky:0xe1f3ff,ground:0xcebd9d,fill:1.76});
+
 sun.shadow.mapSize.set(2048,2048);
 Object.assign(sun.shadow.camera,{near:1,far:105});
 sun.shadow.normalBias=.014;
-const fill=new T.HemisphereLight(0xe1f3ff,0xcebd9d,1.76);
-scene.add(sun,sun.target,fill);
+
 function texture(w,h,paint){
   const c=document.createElement('canvas');
   c.width=w;c.height=h;
@@ -85,7 +85,7 @@ if(renderer)streetLight().then(sky=>{
   scene.environment=sky;
   for(const car of cars)streetGlass(car.body,car.key,sky);
   scene.environmentIntensity=.79;
-  renderer.toneMapping=T.NeutralToneMapping;
+  displayProfile(renderer,T,1,T.NeutralToneMapping);
   sun.intensity=1.7;
   fill.intensity=.55;
 });
@@ -206,8 +206,7 @@ $('phase').onchange=()=>{seconds=tests[+$('phase').value][1]};
 function resize(){
   const density=Math.min(devicePixelRatio,1.6);
   if(renderer){
-    renderer.setPixelRatio(density);
-    renderer.setSize(innerWidth,innerHeight,false);
+    displaySize(renderer,innerWidth,innerHeight);
   }else{
     canvas.width=innerWidth*density;canvas.height=innerHeight*density;
   }
@@ -251,7 +250,7 @@ function frame(now){
   $('phase').value=p.phase;
   $('time').value=Math.floor(seconds)+' / 72 s';
   $('seek').value=seconds;
-  if(renderer)renderer.render(scene,camera);else drawPlan();
+  if(renderer)present(renderer,scene,camera);else drawPlan();
   $('loading').hidden=!loadingFleet;
   requestAnimationFrame(frame);
 }

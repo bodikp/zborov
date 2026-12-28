@@ -1,3 +1,4 @@
+import {displaySize,present} from '../rendering.js';
 import {connectCamera,readCamera} from '../../../assets/scenes/lab-camera.js';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -24,11 +25,11 @@ async function world(context){
   // Ground-level visitor cameras may look up, with a close orbit target.
   controls.minDistance=.01;
   let light,profile;
-  function draw(){if(!canvas.hidden)R.render(scene,camera)}
+  function draw(){if(!canvas.hidden)present(R,scene,camera)}
   function resize(){
     const {clientWidth:w,clientHeight:h}=canvas;
     if(!w||!h)return;
-    R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.setSize(w,h,false);
+    displaySize(R,w,h);
     camera.aspect=w/h;camera.updateProjectionMatrix();draw();
   }
   controls.addEventListener('change',draw);

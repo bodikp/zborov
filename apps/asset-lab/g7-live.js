@@ -1,3 +1,4 @@
+import {sunSky,displaySize,present} from './rendering.js';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mountSurvey,village} from './g7-scene.js';
@@ -51,21 +52,21 @@ export function createLive(canvas){
  const renderer=createRenderer(T,'lab',{canvas}),software=softwareGPU(renderer.getContext());
  const camera=new T.PerspectiveCamera(52,1,.04,3800);
  const scene=new T.Scene(),controls=new OrbitControls(camera,canvas);
- const sun=new T.DirectionalLight(0xffe5c4,3.26),sky=new T.HemisphereLight(0xf3f7ff,0xc0aa91,1.68);
- scene.add(sun,sun.target,sky);scene.background=new T.Color(0xb5c9d7);
+ const {sun,hemi:sky}=sunSky(scene,{color:0xffe5c4,strength:3.26,sky:0xf3f7ff,ground:0xc0aa91,fill:1.68});
+  scene.background=new T.Color(0xb5c9d7);
  scene.fog=new T.FogExp2(0xc2d2dc,.0065);
  sun.castShadow=true;sun.shadow.mapSize.setScalar(software?768:2048);
  Object.assign(sun.shadow.camera,{left:-20,right:20,top:20,bottom:-20,near:.3,far:105});
  sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.00021;sun.shadow.normalBias=.026;
  const texture=grain(),keys=new Set(),dir=new T.Vector3(),up=new T.Vector3(0,1,0);
- const draw=()=>renderer.render(scene,camera);
+ const draw=()=>present(renderer,scene,camera);
  let item,walkMode=false,raf,drag,held=0,auto,session=0,measuring=false,prior;
  const lastPose=new T.Matrix4();let lastLight;
  function resize(){
   if(canvas.hidden||!canvas.clientWidth||measuring)return;
   const w=canvas.clientWidth,h=canvas.clientHeight;
-  const d=Math.min(devicePixelRatio,software?(walkMode?.58:.82):1.55);
-  renderer.setSize(w*d,h*d,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+  displaySize(renderer,w,h,undefined,software,software?(walkMode?.58:.82):devicePixelRatio);
+  camera.aspect=w/h;camera.updateProjectionMatrix();
   if(item)draw();
  }
  new ResizeObserver(resize).observe(canvas);
@@ -185,7 +186,7 @@ export function createLive(canvas){
   const lengths=[0];
   for(let i=1;i<path.length;i++)lengths.push(lengths.at(-1)+path[i-1].distanceTo(path[i]));
   measuring=true;cancelAnimationFrame(raf);auto=null;
-  renderer.setSize(1280,720,false);camera.aspect=16/9;camera.updateProjectionMatrix();
+  renderer.setPixelRatio(1);renderer.setSize(1280,720,false);camera.aspect=16/9;camera.updateProjectionMatrix();
   const point=t=>{
    const d=t*lengths.at(-1),j=Math.max(1,lengths.findIndex(q=>q>=d));
    return path[j-1].clone().lerp(path[j],(d-lengths[j-1])/(lengths[j]-lengths[j-1]||1));

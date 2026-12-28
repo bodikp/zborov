@@ -1,3 +1,4 @@
+import {present} from './rendering.js';
 import * as T from 'three';
 import { $, pairs, segments, toast } from './ui.js';
 import { studies, study, defaults, assembly, disposeAsset, walkLayout } from './assets/household/catalog.js';
@@ -426,7 +427,7 @@ export function workshop({entry,scene,camera,nav,renderer,sun,state,select,chang
         const distance=camera.position.distanceTo(bounds.getCenter(vec()));
         scene.fog=new T.Fog(0xdde4df,distance+5,distance+32);
       }
-      try{renderer.render(scene,camera)}finally{scene.fog=null}
+      try{present(renderer,scene,camera)}finally{scene.fog=null}
       return;
     }
     const stack=camera.aspect<.87;

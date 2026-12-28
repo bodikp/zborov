@@ -1,3 +1,4 @@
+import {createRenderer} from './runtime.js'
 // Optional entry point. The visitor and Lab only load this chunk at the
 // user's request. No WebGL shader hooks or Three objects cross the backend
 // boundary. Both native and ordinary draws use these exact same meshes.
@@ -33,7 +34,7 @@ function terrain(mask,grain){
 }
 export async function createStudy(canvas,fail){
  if(!navigator.gpu||!await navigator.gpu.requestAdapter())throw Error('A WebGPU adapter is required')
- const renderer=new G.WebGPURenderer({canvas,antialias:true})
+ const renderer=createRenderer(G,'meshlets',{canvas})
  await renderer.init()
  if(!renderer.backend.isWebGPUBackend){renderer.dispose();throw Error('The WebGPU backend is unavailable')}
  const device=renderer.backend.device
@@ -48,7 +49,6 @@ export async function createStudy(canvas,fail){
  scene.add(sky,sun,sun.target)
  scene.fog=new G.FogExp2(0xcad8e2,.0031)
  scene.background=new G.Color(0xb5d7f0)
- renderer.toneMapping=G.ACESFilmicToneMapping
  const textures=new Map(),architectures=new Map(),forest=new G.Group()
  scene.add(forest)
  let built,plain

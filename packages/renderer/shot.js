@@ -36,10 +36,10 @@ export function applyView(camera, s, width, height) {
   camera.updateMatrixWorld();
   return camera;
 }
-export function displayProfile(renderer, T, exposure=1.04) {
-  if (!renderer.isWebGLRenderer) return renderer;
+export function displayProfile(renderer, T, exposure=1.04,transform=T.ACESFilmicToneMapping) {
+  if (!renderer.isWebGLRenderer && !renderer.isWebGPURenderer) return renderer;
   renderer.outputColorSpace=T.SRGBColorSpace;
-  renderer.toneMapping=T.ACESFilmicToneMapping;
+  renderer.toneMapping=transform;
   renderer.toneMappingExposure=exposure;
   return renderer;
 }

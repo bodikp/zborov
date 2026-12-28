@@ -1,3 +1,4 @@
+import {sunSky,displaySize,createRenderer,displayProfile,present} from './rendering.js';
 import {applyView} from './renderer/shot.js';
 import {cameraShot} from './photo-fit.js';
 import {vehicle} from './assets/vehicles/transport.js';
@@ -126,20 +127,17 @@ async function subject(api,selection,context){
 
 let renderer;
 export function prepare(container,match=null){
-  renderer??=new T.WebGLRenderer({antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
-  renderer.toneMapping=T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure=1.1;
+  renderer??=createRenderer(T,'outdoor',{antialias:true,alpha:true});
+  displayProfile(renderer,T,1.1);
   const canvas=renderer.domElement;
   container.replaceChildren(canvas);
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(36,1,.01,500);
   const controls=new OrbitControls(camera,canvas);
   controls.enablePan=false;
   controls.enabled=!match;
-  const sun=new T.DirectionalLight(0xfff2d2,2.6);
+  const {sun,hemi:fill}=sunSky(scene,{color:0xfff2d2,strength:2.6,sky:0xd5ebff,ground:0xf6ebd2,fill:1.85,shadows:false});
   sun.position.set(-4,7,5);
-  const fill=new T.HemisphereLight(0xd5ebff,0xf6ebd2,1.85);
-  scene.add(sun,fill);
+
   let frameId,current,tick,sequence=0,closed=false;
   const render=()=>{
     if(closed||frameId!=null)return;
@@ -150,7 +148,7 @@ export function prepare(container,match=null){
       if(current?.draw)current.draw(dt);
       else{
         current?.update?.(dt);
-        renderer.render(scene,camera);
+        present(renderer,scene,camera);
       }
       if(current?.playing)render();
     });
@@ -160,7 +158,7 @@ export function prepare(container,match=null){
     const {clientWidth:w,clientHeight:h}=container;
     if(!w||!h)return;
     if(camera.aspect===w/h&&renderer.getSize(new T.Vector2()).equals(new T.Vector2(w,h)))return;
-    renderer.setSize(w,h,false);
+    displaySize(renderer,w,h);
     if(match){
       const {width,height,shiftX,pose}=match;
       applyView(camera,cameraShot(match),width,height);
@@ -218,8 +216,7 @@ export function prepare(container,match=null){
           fill.intensity=.55;
           sun.intensity=1.7;
           if(ground.material.isShadowMaterial)ground.material.opacity=.14;
-          renderer.toneMapping=T.NeutralToneMapping;
-          renderer.toneMappingExposure=1;
+          displayProfile(renderer,T,1,T.NeutralToneMapping);
         }
         streetGlass(next.root,key,env);
         scene.environment=env;

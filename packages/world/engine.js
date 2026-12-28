@@ -1,15 +1,11 @@
 import {lookGestures,axes} from '../renderer/navigation.js'
-import {frameStats} from '../renderer/diagnostics.js'
-import {createRenderer} from '../renderer/runtime.js'
-import { softwareGPU, applyView} from '../renderer/shot.js'
+import {worldView} from '../renderer/view.js'
 import {travel} from './travel.js'
 import * as T from 'three'
 
 import {buildWorld} from './collision.js'
 import {cameraRig,walkSpeed,runSpeed} from './camera.js'
 import {player,eye} from './walker.js'
-import {pixelRatio,profiles} from './display.js'
-import {resolve} from './resolve.js'
 import {backend} from './streetGPU.js'
 import {world} from "./render.js"
 import {gate,local} from './geography.js'
@@ -33,30 +29,18 @@ export const views=[...tours.map((p,i)=>({name:p[0],pos:new V(...p[1]),target:ne
  let target=pos.clone().addScaledVector(dir,pos.length())
  return {pos,target,roll:r.roll,dir,fov:2*Math.atan(Math.tan(r.horizontalFov*rad/2)*r.height/r.width)/rad}
 })]
-export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>false}={}){
+export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>false,capture}={}){
  let root=document.querySelector('#viewport'),scene=new T.Scene(),camera=new T.PerspectiveCamera(45,1,.048,17000)
- const small=Math.min(innerWidth,innerHeight)<620
- const R=createRenderer(T,'immersive')
+ const view=worldView({scene,camera,full:!!capture})
+ const {renderer:R,settings,metrics,stats,pipeline,small}=view
+ const {software}=settings
  root.append(R.domElement);const el=R.domElement
- // Preserve the full resolution on hardware, use a lighter profile on a software GPU.
- const lite=new URLSearchParams(location.search).get('lite')==='1'
- const software=lite||softwareGPU(R.getContext())
- let profile='balanced'
- try{
-  const saved=localStorage.getItem('makovica.display')
-  if(profiles.includes(saved))profile=saved
- }catch{}
- R.setPixelRatio(pixelRatio(root.clientWidth,root.clientHeight,devicePixelRatio,profile,software))
+ view.resize(root.clientWidth,root.clientHeight)
  el.style.touchAction='none'
  const target=new V()
- const settings={lite,profile,software,original:false,post:true,contact:true,cascade:true,detail:true,woodland:true,reflections:true,sky:true,bounce:true,still:!software,force:false}
- // CPU rasterizers can exhaust their graphics watchdog on the shadow passes.
- if(software)Object.assign(settings,{post:false,cascade:false,contact:false,reflections:false,woodland:false,detail:false})
- const pipeline=resolve(R,scene,camera,small||software,software,settings)
- const ctx=await world(R,scene,assets,small||software,null,settings)
+ const ctx=await world(R,scene,assets,small,null,settings)
  const gpu=backend(R,ctx,request)
  let overlay
- settings.supported=pipeline.supported
  const solid=buildWorld(ctx.land),body=player(solid),rig=cameraRig(solid,camera,body)
  let accumulated=0,lift=0,fast=false
  let gestures
@@ -82,6 +66,12 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
  }
  // Optional reduced shader path. Only substitute materials during drawing.
  const simple=new WeakMap()
+ function alternate(camera){
+  if(gpu(camera))return true
+  if(!software)return false
+  basicDraw()
+  return true
+ }
  function basicDraw(){
   const swap=[]
   scene.traverseVisible(o=>{
@@ -105,29 +95,13 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
   finally{for(const [o,m] of swap)o.material=m}
   return false
  }
- const metrics={software,frames:[],state:settings}
- R.info.autoReset=false
- R.debug.onShaderError=(gl,program,vs,fs)=>{
-   const problem=[gl.getProgramInfoLog(program),gl.getShaderInfoLog(vs),gl.getShaderInfoLog(fs)].filter(Boolean).join(' ')
-   console.error('Material compilation failed',problem)
-   metrics.shaderIssue=problem.slice(0,420)
- }
  let trial=null,slowFrames=0,lowRate=false
- let adapting=false,refining=false,exposure=1.06,lastDraw=0
+ let adapting=false,refining=false,lastDraw=0
  function quality(k,v){
-   if(k==='profile'&&profiles.includes(v)){
-    settings.profile=profile=v
-    try{localStorage.setItem('makovica.display',v)}catch{}
-    resize()
-    return
-   }
-   if(k==='still')settings.force=v
-   settings[k]=v
-   if(software&&k==='cascade')R.shadowMap.enabled=v
-   if(software&&k==='contact')settings.post=v
-   refresh()
+   view.quality(k,v)
+   if(k==='profile')resize()
+   else refresh()
  }
- function stats(){return frameStats(R,metrics,pipeline.samples)}
  // Inspection only. Use the very same 3D route points that steer the player.
  let diagram
  function buildDiagram(){
@@ -218,26 +192,18 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
   const active=locked&&route[current-tours.length]
   const {exposure:goal}=ctx.interior(camera,mode,active?.epoch?active.key:'')
   announce()
-  // Same spatial response in Walk and Fly. Dampen the residual on hardware.
-  if(software||locked||Math.abs(exposure-goal)<.001)exposure=goal
-  else exposure+=(goal-exposure)*(1-Math.exp(-Math.min(.12,Math.max(.012,timeDelta))*6))
-  adapting=exposure!==goal;settings.moving=moving||adapting
-  R.toneMappingExposure=exposure
-  R.info.reset()
-  refining=gpu(camera)?false:lite||software?basicDraw():pipeline.draw(resume)
+  const frame=view.draw({resume,moving,goal,snap:locked,elapsed:timeDelta,alternate})
+  adapting=frame.adapting;refining=frame.refining
   window.dispatchEvent(new CustomEvent('lightframe',{detail:stats()}))
  }
- function request(){dirty=true;if(!raf)raf=requestAnimationFrame(loop)}
+ function request(){dirty=true;if(!capture&&!raf)raf=requestAnimationFrame(loop)}
  function resize(){
  let w=root.clientWidth,h=root.clientHeight;if(!w||!h)return
- const ratio=pixelRatio(w,h,devicePixelRatio,profile,software)
- if(R.getPixelRatio()!==ratio)R.setPixelRatio(ratio)
- if(el.width!==Math.floor(w*ratio)||el.height!==Math.floor(h*ratio))R.setSize(w,h,false)
- camera.aspect=w/h;camera.updateProjectionMatrix();request()
+ view.resize(w,h);request()
  }
  function aim(p,t,f,roll=0){
   target.copy(t)
-  applyView(camera,{eye:p.toArray(),target:t.toArray(),fov:f,roll},camera.aspect,1)
+  view.pose({eye:p.toArray(),target:t.toArray(),fov:f,roll})
  }
  function aimView(i,instant=false){
    flightMoved=false;move=null
@@ -533,9 +499,11 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
    walk(false);resize();aimView(0,true)
    const result=document.createElement('output')
    result.id='routeReplay';result.hidden=true
-   result.textContent=JSON.stringify({profile,software,frames})
+   result.textContent=JSON.stringify({profile:settings.profile,software,frames})
    document.body.append(result)
  }
+ // Offline captures advance the real renderer explicitly at fixed poses.
+ capture?.({scene,camera,pipeline,ctx})
  return {get street(){return ctx.street},inspectLayer,studyFrame,beginRiver,village,R,draw,stats,walkRoom,stopInput:rest,toPath,travelTo,backtrack,get canBacktrack(){return body.canRestore},settings,quality,benchmark,stopTest:()=>finish(true),era,get manualStops(){return manualStops},stopCount:stations.length,bridge,direct,lookAtItem,setOption,dates:ctx.dates,cloud:on=>{sparse=on;refresh()},survey:on=>{laser=on;refresh()},foliage:n=>{vegetation=n;refresh()},look:aimView,walk,resize,setLight:n=>{lighting=n;refresh()},cross:on=>{
     river=null
     if(on&&mode===1680)return travelTo('hall')
