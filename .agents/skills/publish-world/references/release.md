@@ -9,6 +9,6 @@
 
 ## Separate visitor release
 
-Only on request, use the existing restricted Site in a separate checkout. Read [archive boundaries and regression checks](../../reconstruct-settlement/references/integration.md#full-release-inputs). Point `ZBOROV_ARCHIVE` at its authorized source and `REVISION` at the shared GitHub commit. Run `npm run build:zborov` and `node tools/check-immersive.mjs`. Keep `sync:world` out of deployment.
+Only on request, use the existing restricted Site in a separate checkout. Read [archive boundaries and regression checks](../../assembly/references/integration.md#full-release-inputs). Point `ZBOROV_ARCHIVE` at its authorized source and `REVISION` at the shared GitHub commit. Run `npm run build:zborov` and `node tools/check-immersive.mjs`. Keep `sync:world` out of deployment.
 
 Verify revision and `archive: true` in `exports/site-zborov/revision.json`. Compare the media with the previous visitor release. Preserve the rest of the Site checkout, authorized inputs and restricted audience. Recheck the remote source and current Site version, publish the visitor output to that Site’s `dist/` and confirm the live revision. Never copy visitor archive inputs into the Lab.

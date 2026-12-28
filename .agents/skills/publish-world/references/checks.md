@@ -2,7 +2,7 @@
 
 ## Run the Lab
 
-The [shared build](../../reconstruct-settlement/references/integration.md) uses Node 24, npm and Python 3. WebGL 2 is recommended.
+The [shared build](../../assembly/references/integration.md) uses Node 24, npm and Python 3. WebGL 2 is recommended.
 
 ```sh
 npm ci
@@ -10,7 +10,7 @@ npm run build
 npm run serve
 ```
 
-For an end-to-end check after the build, run `npm run check:visit` with Python Playwright and Chromium installed. This compares two short motions in the Lab and a temporary visitor build. See [route checks and limitations](../../reconstruct-settlement/references/integration.md#visit-checks). For publication use the [full Lab checks](../SKILL.md#shared-releases).
+For an end-to-end check after the build, run `npm run check:visit` with Python Playwright and Chromium installed. This compares two short motions in the Lab and a temporary visitor build. See [route checks and limitations](../../assembly/references/integration.md#visit-checks). For publication use the [full Lab checks](../SKILL.md#shared-releases).
 
 Open [the lab](http://127.0.0.1:4173/), [a cherry](http://127.0.0.1:4173/#cherry-medium-b/tree), [an oak leaf comparison](http://127.0.0.1:4173/#oak-medium/leaf/compare) or [the orchard](http://127.0.0.1:4173/#scenes/orchard/orbit). The static build includes Three.js, fonts, license files, the generated texture atlas and links to photographic references. External images require internet access.
 
@@ -32,10 +32,10 @@ Run checks from the repository root with Node 24 and Python 3. Use `npm ci` for 
 | Shared changes | Review the diff, run `npm test` and `npm run check:privacy`. |
 | Sources and landmark decisions | `node research/find.mjs --check` and `npm run check:evidence` without `--write`. Verify rights and visual claims manually. |
 | Building templates | `npm run check:templates`, review both outputs with [Template Judge v1](../../create-asset/references/template-judge-v1.md) and record the adoption decision. |
-| Landmark cameras and finishes | [Camera register](../../research-evidence/references/photo-lab.md#maintain-the-register), `node --test tests/landmarks.test.js tests/mineral.test.js` and [lighting checks](../../research-evidence/references/photo-lab.md#check-the-surfaces-and-lighting). |
+| Landmark cameras and finishes | [Camera register](../../discovery/references/photo-lab.md#maintain-the-register), `node --test tests/landmarks.test.js tests/mineral.test.js` and [lighting checks](../../discovery/references/photo-lab.md#check-the-surfaces-and-lighting). |
 | People and animals | `npm run check:life` with the packed inputs and the [still and motion review](../../create-asset/references/life.md#still-and-motion-review) for affected actions. |
 | World geometry or street | `npm run check:world` and, after building the Lab, `npm run check:street` for Duklianska. |
-| Shared visit or engine | After building the Lab, `npm run check:visit` for the [Lab and a temporary visitor build](../../reconstruct-settlement/references/integration.md#regression-checks). Follow the [visit checks](../../reconstruct-settlement/references/integration.md#visit-checks). |
+| Shared visit or engine | After building the Lab, `npm run check:visit` for the [Lab and a temporary visitor build](../../assembly/references/integration.md#regression-checks). Follow the [visit checks](../../assembly/references/integration.md#visit-checks). |
 | Rendering | Use the [same-view comparison](../../world-building/references/scene-rendering.md#render-from-the-same-view-in-cycles) and [route benchmark](#duklianska). A CPU check cannot establish device frame rate. |
 
 ## Full Lab media
@@ -54,6 +54,6 @@ After a Lab build, `npm run render:street` captures the village engine offline u
 
 ## Checks and deployment
 
-Run `npm run build`, then `npm run check:street`, `npm run check:world` and `npm test`. Terrain and street views come from the public Lab build. Follow [visit checks](../../reconstruct-settlement/references/integration.md#visit-checks) for changes shared with the visitor engine. The street check exercises both extents, both walking directions, year changes and Three.js meshlet construction on the CPU. It does not validate GPU throughput. To reuse a release's complete street atlas images, set `ZBOROV_G7_CACHE` to its absolute world directory. The packer checks the register, pair identities and image dimensions. Regenerate changed source material or cameras before publishing.
+Run `npm run build`, then `npm run check:street`, `npm run check:world` and `npm test`. Terrain and street views come from the public Lab build. Follow [visit checks](../../assembly/references/integration.md#visit-checks) for changes shared with the visitor engine. The street check exercises both extents, both walking directions, year changes and Three.js meshlet construction on the CPU. It does not validate GPU throughput. To reuse a release's complete street atlas images, set `ZBOROV_G7_CACHE` to its absolute world directory. The packer checks the register, pair identities and image dimensions. Regenerate changed source material or cameras before publishing.
 
 **Benchmark walk** samples identical positions on the way out and back, with a first pass and three warm passes. The report includes buffer size, p95 frame interval, worst interval and stalls over 50 ms. Panel memory estimates cover the parent and dynamic buffers, a 6 MiB child-page budget including pending work, and decoded finish maps. They exclude the rest of the village, browser overhead and GPU driver allocations. Compare only matching modes, buffer sizes and hardware. A 33.3 ms p95 on each warm pass at 1280 × 720 on the target iPad remains a device test.

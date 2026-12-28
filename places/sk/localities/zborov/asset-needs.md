@@ -8,7 +8,7 @@ The assembly agent maintains the current needs and supporting evidence with each
 
 The requests below preserve the original research, including items since prototyped and periods without a visitor world. Check each against the dated list before starting work.
 
-[Asset creation](../../../../.agents/skills/create-asset/SKILL.md) · [Review](../../../../.agents/skills/review-reconstruction/SKILL.md)
+[Asset creation](../../../../.agents/skills/create-asset/SKILL.md) · [Review](../../../../.agents/skills/review/SKILL.md)
 
 The [current visit](../../../../worlds/README.md) and the [Duklianska review](../../../../assets/buildings/residential-plot/history/2026/reviews/history.md#duklianska) show the latest context. The lists below belong to individual studies. Some parts are now available in the optional Lab street.
 

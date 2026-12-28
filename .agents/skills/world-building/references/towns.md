@@ -2,11 +2,11 @@
 
 ## Compose a town study in the Lab
 
-For a [settlement](../../reconstruct-settlement/SKILL.md) with a [separate scene page](site-layout.md#landmark-and-scene-pages), use [Cathedral square](../../../../scenes/locations/kosice/cathedral-square/2026/README.md) as a worked example of a first block. Put the bounded plan, stable local IDs, address overrides, dates, source IDs and exceptions in the town folder. Use the [shared frontage templates](../../../../assets/architecture/townhouse.js) and [metric finishes](../../../../assets/materials/civic.js) for repeatable features. Put a unique landmark alongside its peers. Give the [scene](../../../../assets/scenes/kosice.js) one local frame, a ground datum and explicit limits. Show the whole composition before isolating a layer. Label estimated surroundings and distinguish a neighbouring reference from a direct match.
+For a [settlement](../../assembly/SKILL.md) with a [separate scene page](site-layout.md#landmark-and-scene-pages), use [Cathedral square](../../../../scenes/locations/kosice/cathedral-square/2026/README.md) as a worked example of a first block. Put the bounded plan, stable local IDs, address overrides, dates, source IDs and exceptions in the town folder. Use the [shared frontage templates](../../../../assets/architecture/townhouse.js) and [metric finishes](../../../../assets/materials/civic.js) for repeatable features. Put a unique landmark alongside its peers. Give the [scene](../../../../assets/scenes/kosice.js) one local frame, a ground datum and explicit limits. Show the whole composition before isolating a layer. Label estimated surroundings and distinguish a neighbouring reference from a direct match.
 
 For a requested Lab scene, publish it through [Places](../../../../apps/asset-lab/places.html) and the [existing Lab catalogue](../../../../apps/asset-lab/catalogue.js). Use the same resolved assets, camera coordinates, aspect and vertical field of view for the live model and the offline renders. Choose useful scene views, such as a roof view, opposing approaches or an ordinary street. The landmark owns its interior views. Link the comparison photographs, record which are held out and keep uncalibrated study cameras out of the photographic register. Test sightlines against adjacent walls and trees as well as the target.
 
-Reproduce [survey measurements](../../../../places/sk/localities/kosice/cathedral-survey.md) from local files with a local extraction script. Preserve the coordinate system, masks, sample counts, height datum and disagreements. Register photo controls and unused checks separately in native pixels. [Photo Lab](../../research-evidence/references/photo-lab.md#košice) uses the same camera controls, renderer conventions and export format across towns. Reuse the town frame and existing adapter where available. Check each optical axis against the composed scene before accepting the fit.
+Reproduce [survey measurements](../../../../places/sk/localities/kosice/cathedral-survey.md) from local files with a local extraction script. Preserve the coordinate system, masks, sample counts, height datum and disagreements. Register photo controls and unused checks separately in native pixels. [Photo Lab](../../discovery/references/photo-lab.md#košice) uses the same camera controls, renderer conventions and export format across towns. Reuse the town frame and existing adapter where available. Check each optical axis against the composed scene before accepting the fit.
 
 For the Košice study use Node 24, Blender 4.3 and Cycles. Check `node --test tests/kosice-square.test.js`. For builds without native denoising supply `OIDN_LIBRARY` as in [the household study](../../create-asset/references/household.md). Use `npm run render:square -- south nave` for previews. Inspect the south gable, tower silhouette, street rhythms and both nave axes.
 
@@ -23,7 +23,7 @@ For release, run `npm run render:square` for the eight Košice views when their 
 }
 ```
 
-The ID resolves to an existing public photo or to an [indexed source](../../research-evidence/references/records.md#source-collection), for example in `evidence/collections/example/sources.json` for key `example`.
+The ID resolves to an existing public photo or to an [indexed source](../../discovery/references/records.md#source-collection), for example in `evidence/collections/example/sources.json` for key `example`.
 
 ```json
 {

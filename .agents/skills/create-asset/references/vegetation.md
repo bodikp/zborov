@@ -4,7 +4,7 @@ Deliver a reusable [specimen or habitat recipe](../../world-building/references/
 
 ## Evidence and controls
 
-Separate suitability for a region from observed abundance and a specific planting. Use [botanical sources](../../../../apps/asset-lab/photos/CREDITS.md) and [selected evidence](../../research-evidence/SKILL.md) for habit, age, bark, leaf arrangement, branching and seasonal state. A crown on an orthophoto can support location and approximate size while leaving the species open. Record variants and counterexamples.
+Separate suitability for a region from observed abundance and a specific planting. Use [botanical sources](../../../../apps/asset-lab/photos/CREDITS.md) and [selected evidence](../../discovery/SKILL.md) for habit, age, bark, leaf arrangement, branching and seasonal state. A crown on an orthophoto can support location and approximate size while leaving the species open. Record variants and counterexamples.
 
 Expose meaningful ranges for dimensions, habit, seed, density, cut height or moisture. Preserve roots, crown envelope, scaffold and seed across viewing distances. Keep near and far representations tied to the same specimen. Share [surface recipes](materials.md) where suitable, preserving wind deformation, cutout and shadow behaviour. Anchor plants to terrain and respect paths, gates, crops, walls and drainage. See [garden observations](../../../../assets/vegetation/garden/evidence.md).
 
@@ -12,7 +12,7 @@ Expose meaningful ranges for dimensions, habit, seed, density, cut height or moi
 
 At overview scale check landscape pattern and silhouettes. Walk toward, away from and across near trees. Watch for moving roots, changing branch identity, flashing leaves, ground gaps, repetition and sudden changes in shadow. At close range compare branching, bark scale, leaf direction, translucency and contact in wind. Judge coverage across the claimed size, season and habitat range. Compare to a separate specimen or site before generalizing.
 
-Use the [catalogue and API](specimens.md) for generation and disposal and the [orchard replay](vegetation-lod.md) for detail transitions. Record the actual paths, device, mode, first visible discontinuity and unchanged comparison in [review.md](../../review-reconstruction/SKILL.md). Geometry counts and CPU replays cannot establish visual continuity or device performance. [Release repository changes](../../publish-world/SKILL.md).
+Use the [catalogue and API](specimens.md) for generation and disposal and the [orchard replay](vegetation-lod.md) for detail transitions. Record the actual paths, device, mode, first visible discontinuity and unchanged comparison in [review.md](../../review/SKILL.md). Geometry counts and CPU replays cannot establish visual continuity or device performance. [Release repository changes](../../publish-world/SKILL.md).
 
 ## Tree identity
 

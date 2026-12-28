@@ -24,7 +24,7 @@ For every placed landmark, resolve all camera matches for its compatible physica
 
 Map the eye, orientation and controls from the registered frame through the actual placement into the visitor frame. Apply a shared survey transform only once. Verify the projection against fixed landmarks. Flag an unsupported state, missing transform or obstructed view explicitly. Keep the original fit intact while diagnosing the discrepancy.
 
-For a [world review](../../reconstruct-settlement/references/worlds.md), choose informative views from this set and compare the actual visitor render with neighbours, terrain and ordinary visibility enabled. Record the build, station, settings, source and result. A fitted view in the Lab establishes neither a comparison nor a pass in the world.
+For a [world review](../../assembly/references/worlds.md), choose informative views from this set and compare the actual visitor render with neighbours, terrain and ordinary visibility enabled. Record the build, station, settings, source and result. A fitted view in the Lab establishes neither a comparison nor a pass in the world.
 
 ## Interior checks
 
@@ -36,4 +36,4 @@ Use a consistent shell, survey anchors, horizon and converging lines. The [Photo
 
 For browser fits export accepted values. Prešov has a [local fit procedure](../../../../places/sk/localities/presov/README.md#camera-measurements). See [Košice](photo-lab.md#košice) for refitted native measurements and [heritage studies](heritage.md) for Rákóczi, the belfry and St John. Tie the view to the exact state used. Preserve stable links when moving between towns.
 
-Manually inspect unmarked output, full source, side-by-side, wipe and overlay where relevant. Compare at the same resolution, aspect, lens, visible context, lighting assumptions and door state across iterations. Keep separate [matched offline outputs](photo-lab.md#render-matched-views). M02 fits the tower closely yet misplaces the neighbouring chapel. Report that discrepancy even with low residuals. Keep the [visual judgment](../../review-reconstruction/SKILL.md) separate from calibration and [publish accepted changes](../../publish-world/SKILL.md).
+Manually inspect unmarked output, full source, side-by-side, wipe and overlay where relevant. Compare at the same resolution, aspect, lens, visible context, lighting assumptions and door state across iterations. Keep separate [matched offline outputs](photo-lab.md#render-matched-views). M02 fits the tower closely yet misplaces the neighbouring chapel. Report that discrepancy even with low residuals. Keep the [visual judgment](../../review/SKILL.md) separate from calibration and [publish accepted changes](../../publish-world/SKILL.md).

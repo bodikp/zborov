@@ -4,7 +4,7 @@ These four tables supply the [Photo Lab reader](../../../tools/landmark-register
 
 115 image records from the [village catalogue](https://github.com/bodikp/zborov/blob/main/research/village/images.md), [landmark sources](https://github.com/bodikp/zborov/tree/main/research/landmarks) and Rákóczi study. Includes related historical context. Several records may show the same photograph. Links retain the original credits. Confirm dates and reuse rights before making textures.
 
-The [Photo Lab guide](../../../.agents/skills/research-evidence/references/photo-lab.md) covers records for all four buildings, including camera positions, directions and control points. The four village views in `assets/scenes/landmarks.js` use `packages/world/heritage.js` and `insideVillage.js`. The two restored buildings also use `landmarkFinish.js`. Makovica has a separate castle scene. The immersive atlas points to comparison 118 for Sophia, 93 for the manor and 117 for the parish and chapel together.
+The [Photo Lab guide](../../../.agents/skills/discovery/references/photo-lab.md) covers records for all four buildings, including camera positions, directions and control points. The four village views in `assets/scenes/landmarks.js` use `packages/world/heritage.js` and `insideVillage.js`. The two restored buildings also use `landmarkFinish.js`. Makovica has a separate castle scene. The immersive atlas points to comparison 118 for Sophia, 93 for the manor and 117 for the parish and chapel together.
 
 ## St Sophia and estate context
 

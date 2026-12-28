@@ -6,8 +6,8 @@ Use the record for the work you are delivering. Keep source material, a reusable
 
 | Owner | Home for new work |
 | --- | --- |
-| Source collection | `evidence/{collections,maps,surveys}/<collection>/` with `sources.json`, `README.md` and any redistributable `files/`. [Source format](../../research-evidence/references/records.md#source-collection) |
-| Thematic research | `research/<theme>/` for findings and citations. Existing paired tables have a [specific reader](../../research-evidence/references/collections.md). |
+| Source collection | `evidence/{collections,maps,surveys}/<collection>/` with `sources.json`, `README.md` and any redistributable `files/`. [Source format](../../discovery/references/records.md#source-collection) |
+| Thematic research | `research/<theme>/` for findings and citations. Existing paired tables have a [specific reader](../../discovery/references/collections.md). |
 | Geography | `places/sk/{regions,districts,localities,areas}/<key>/README.md` for identity, names, aliases, extent, participating places, dates, evidence and open questions. Use `places/sk/` for the country. |
 | Optional Lab listing | `places/sk/localities/<key>/lab.json` selects public photo IDs and existing study links. [Listing format](towns.md#adding-a-town-to-the-lab) |
 | Reusable asset | `assets/<dotted/id/as/path>/`. Kinds are `materials`, `components`, `buildings`, `objects`, `infrastructure`, `vegetation`, `people`, `animals` and `activities`. |
@@ -24,7 +24,7 @@ Each [schema](../schemas/) describes an existing file. Use the required fields a
 | [sources.json](../schemas/sources.schema.json) | Cite an original item once with its provenance and rights. Existing image inventories retain their own formats. |
 | [evidence.json](../schemas/evidence.schema.json) | Select source IDs and uses for a subject. Explain an empty selection with a gap. Applies to selections only, including older scene selections. The [Zborov terrain grid](../../../../places/sk/localities/zborov/geo/evidence.json) has a different format. |
 | [asset.json](../schemas/asset.schema.json) | Resolve a shared model or landmark, its implementation and controls. Use `{}` for fixed parameters. A named register resolves in [model-controls.mjs](../../../../tools/model-controls.mjs). |
-| [cameras.json](../schemas/cameras.schema.json) | Optional [measurements](../../research-evidence/references/cameras.md) keyed by camera ID or a link to a register with selected IDs. Reuse a landmark's matches in a world. |
+| [cameras.json](../schemas/cameras.schema.json) | Optional [measurements](../../discovery/references/cameras.md) keyed by camera ID or a link to a register with selected IDs. Reuse a landmark's matches in a world. |
 | [scene.json](../schemas/scene.schema.json) | Resolve instances and their transforms for a test or placement group. Supply frame, environment and views where needed. |
 | [world.json](../schemas/world.schema.json) | Identify a place and era, its scene references, routes and defaults. Reference terrain, extent, local frame and access appropriate to the visit. |
 
@@ -32,12 +32,14 @@ Use a Draft 2020-12 validator for individual files. Run `npm run check:records` 
 
 ## Files for an asset or a world
 
+A proposed [world target](../SKILL.md#world-target) can stand alone in the place and era directory. Add `asset-needs.md` when assembly starts. Create the manifest, evidence selection and review as the work they describe becomes available.
+
 For a finished, reviewed subject keep its manifest beside the following records.
 
 - Assets and landmarks use [brief.md](../assets/brief.md) for scope, era, viewing distance and [quality goals](quality.md#quality-goals).
-- Each world requires [target.md](../../reconstruct-settlement/SKILL.md#world-target) for the intended visit, extent, property treatments, quality goals and validation evidence, plus [asset-needs.md](../../reconstruct-settlement/SKILL.md#asset-needs) for the assembly agent’s evidence-linked findings for that place and era.
-- [evidence.json](../../research-evidence/references/records.md#selection-for-an-asset-or-world) cites the selected evidence. Keep detailed findings and uncertainties in linked notes.
-- [review.md](../../review-reconstruction/assets/review.md) summarizes the [current decision](../../review-reconstruction/references/assessment.md) and links earlier trials. Scope findings to the revision actually inspected.
+- Each world requires [target.md](../SKILL.md#world-target) for the intended visit, extent, property treatments, quality goals and validation evidence, plus [asset-needs.md](../../assembly/SKILL.md#asset-needs) for the assembly agent’s evidence-linked findings for that place and era.
+- [evidence.json](../../discovery/references/records.md#selection-for-an-asset-or-world) cites the selected evidence. Keep detailed findings and uncertainties in linked notes.
+- [review.md](../../review/assets/review.md) summarizes the [current decision](../../review/references/assessment.md) and links earlier trials. Scope findings to the revision actually inspected.
 
 The Lab can show a draft while these records are incomplete. Keep working notes local. Never manufacture a source, camera or score for a draft.
 

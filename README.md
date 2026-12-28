@@ -2,13 +2,15 @@
 
 [Explore Zborov](https://zborov.bodikp.chatgpt.site/) · [1955 village](https://zborov.bodikp.chatgpt.site/#1955/village-3) · [Asset Lab](https://zborov-lab.bodikp.chatgpt.site/)
 
-**[World building](.agents/skills/world-building/SKILL.md)** · [Add a town](.agents/skills/world-building/references/places.md#add-a-town) · [Add an era](.agents/skills/world-building/references/places.md#add-an-era)
+**[World building](.agents/skills/world-building/SKILL.md)** · [Discovery](.agents/skills/discovery/SKILL.md) · [Target](.agents/skills/world-building/SKILL.md#world-target) · [Assembly](.agents/skills/assembly/SKILL.md) · [Review](.agents/skills/review/SKILL.md)
 
-[Site layout](.agents/skills/world-building/references/site-layout.md) · [Files and scope](.agents/skills/world-building/references/deliverables.md) · [Record schemas](.agents/skills/world-building/schemas/) · [Slovakia](places/sk/README.md) · [Current visits](worlds/README.md) · [Visual review](.agents/skills/review-reconstruction/SKILL.md) · [Build and publish](.agents/skills/publish-world/SKILL.md)
+[Add a town](.agents/skills/world-building/references/places.md#add-a-town) · [Add an era](.agents/skills/world-building/references/places.md#add-an-era)
+
+[Site layout](.agents/skills/world-building/references/site-layout.md) · [Files and scope](.agents/skills/world-building/references/deliverables.md) · [Record schemas](.agents/skills/world-building/schemas/) · [Slovakia](places/sk/README.md) · [Current visits](worlds/README.md) · [Build and publish](.agents/skills/publish-world/SKILL.md)
 
 [Evidence collections](evidence/README.md) · [Places](places/sk/README.md) · [Shared assets](assets/README.md) · [Asset reviews](asset-reviews.md) ([Lab](https://zborov-lab.bodikp.chatgpt.site/reviews.html)) · [Lab scenes](scenes/README.md) · [Visitor worlds](worlds/README.md)
 
-[Zborov evidence](places/sk/localities/zborov/periods.md) · [Košice Old Town](evidence/collections/kosice/README.md) · [Build both sites and review the module boundaries](.agents/skills/reconstruct-settlement/references/integration.md)
+[Zborov evidence](places/sk/localities/zborov/periods.md) · [Košice Old Town](evidence/collections/kosice/README.md) · [Build both sites and review the module boundaries](.agents/skills/assembly/references/integration.md)
 
 [Open the public Asset Lab](https://zborov-lab.bodikp.chatgpt.site/) to inspect procedural 3D assets, compare them with photographs and explore outdoor scenes. Use the workspace tabs to find the following studies.
 
@@ -33,7 +35,7 @@ Use [Zborov production](https://zborov-lab.bodikp.chatgpt.site/production.html#s
 
 ## Village and castle · Obec a hrad
 
-[Landmark evidence and decisions by period](places/sk/landmarks.md) · [2026 landmark image index and modelling notes](evidence/collections/zborov/cameras.md) · [Photo Lab guide and camera register](.agents/skills/research-evidence/references/photo-lab.md)
+[Landmark evidence and decisions by period](places/sk/landmarks.md) · [2026 landmark image index and modelling notes](evidence/collections/zborov/cameras.md) · [Photo Lab guide and camera register](.agents/skills/discovery/references/photo-lab.md)
 
 The [Zborov world](packages/world) and [Asset Lab](apps/asset-lab) share the [renderer](packages/renderer). [Local build and controls](.agents/skills/publish-world/references/checks.md#run-the-lab) · [Device comparisons](.agents/skills/publish-world/references/benchmark.md). Open **Map** for the 2026 plan. In **Scenes**, choose the 1955 village reconstruction or Makovica Castle in 1680 or 2026. The 1910 and 1950 farmsteads are illustrative compositions. **Open Zborov** goes to the separate visitor site.
 
@@ -53,7 +55,7 @@ Six editable houses and twenty objects share the same catalogue, cameras and geo
 
 Šesť domov a dvadsať predmetov majú meniteľné rozmery. V nastaveniach prepnite na **SK**. Karta **Pramene** obsahuje odkazy a otvorené otázky. Všetkých 18 variantov domov používa pri otáčaní aj prechádzke osvetlenie z Cycles. Ťuknutím na označenie svetla ho môžete vypnúť. Tlačidlo **Cycles** otvorí samostatné zábery aj so zariadenými izbami.
 
-[Compare 12 rooms with museum photographs](https://zborov-lab.bodikp.chatgpt.site/rooms.html) · [Porovnať 12 izieb s fotografiami zo skanzenu](https://zborov-lab.bodikp.chatgpt.site/rooms.html?sk) · [World integration proposal / Návrh začlenenia do obce](.agents/skills/reconstruct-settlement/references/entrance.md)
+[Compare 12 rooms with museum photographs](https://zborov-lab.bodikp.chatgpt.site/rooms.html) · [Porovnať 12 izieb s fotografiami zo skanzenu](https://zborov-lab.bodikp.chatgpt.site/rooms.html?sk) · [World integration proposal / Návrh začlenenia do obce](.agents/skills/assembly/references/entrance.md)
 
 ## Lab materials · Povrchy
 

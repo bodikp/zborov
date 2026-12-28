@@ -25,7 +25,7 @@ The whole inhabited village is in scope, including side streets and the settleme
 
 ## Evidence for the visit
 
-The [survey](../../../../places/sk/localities/zborov/survey.md) links mapped footprints, roads and crossings with terrain and surface models derived from airborne laser scanning. Their height differences can inform building volumes where roofs are distinguishable from vegetation. The 2025 orthophoto supports roof outlines and colours, visible paving and canopy extent. A silver roof alone leaves its material uncertain. [Satellite imagery](../../../../.agents/skills/research-evidence/references/ground-surveys.md) can help interpret fields and vegetation at a broader scale.
+The [survey](../../../../places/sk/localities/zborov/survey.md) links mapped footprints, roads and crossings with terrain and surface models derived from airborne laser scanning. Their height differences can inform building volumes where roofs are distinguishable from vegetation. The 2025 orthophoto supports roof outlines and colours, visible paving and canopy extent. A silver roof alone leaves its material uncertain. [Satellite imagery](../../../../.agents/skills/discovery/references/ground-surveys.md) can help interpret fields and vegetation at a broader scale.
 
 Local photographs can establish visible details at identified sites. The [2021 census and district sample](../../../../evidence/collections/bardejov-district/README.md) give context for the building stock and examples of regional construction. Their dates, coverage and sampling limit what they establish at an address. Further dated evidence can revise these interpretations.
 

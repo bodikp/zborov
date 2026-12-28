@@ -4,7 +4,7 @@ Use this as a menu. Pick a technique that could change the reconstruction or res
 
 ## Build the model
 
-**When the overall shape is wrong.** Sketch plan, elevation and section in the same local metres. Trace roof breaks, floor lines, projecting volumes and the spaces between them. Compare the footprint and a second silhouette. [Survey grids](../../research-evidence/references/ground-surveys.md) can constrain roof slopes and terrain. A smoothed surface may conceal a step, passage or overhang. Use obliques, construction drawings or field measurements for depth. Keep estimated dimensions provisional.
+**When the overall shape is wrong.** Sketch plan, elevation and section in the same local metres. Trace roof breaks, floor lines, projecting volumes and the spaces between them. Compare the footprint and a second silhouette. [Survey grids](../../discovery/references/ground-surveys.md) can constrain roof slopes and terrain. A smoothed surface may conceal a step, passage or overhang. Use obliques, construction drawings or field measurements for depth. Keep estimated dimensions provisional.
 
 **When a family looks too uniform.** Rectify a nearly planar façade, trace individual openings and count lights, blind panels, bays and stair slits. Compare head, springing, sill and plinth heights. Separate projecting faces before rectifying. Back-project a feature on a plausible plane or intersect rays from separated stations. Test the result in another view with the camera held fixed. A wrong count is already conclusive when visibility and date are settled.
 
@@ -26,11 +26,11 @@ Keep tint, condition and repairs local to the dated building. Give plaster a con
 
 Store working renders outside the public build. Save a comparable baseline. Hold pose, lens, crop, aspect, size, door state, context and exposure fixed unless testing one of them. Use a crop to see a joint and the full frame to see its effect. Compare the live model and offline output separately. A missing bake, changed framing or tiny preview can mislead. Mark unsupported views explicitly.
 
-- **Zborov.** Run `npm run build:photo-lab` and open `exports/photo-lab.html`. Check the WebGL label. The original four landmarks offer **Cycles lighting**. The bake uses open portals even with closed visible doors. Rebuild stale maps with `npm run bake:landmarks` using Blender 4.3.2. For St Margaret and St Anne, `npm run render:landmark -- LM-153 M02` renders selected views. See [lighting passes](../../research-evidence/references/photo-lab.md#render-matched-views).
-- **Košice.** Try `npm run render:square -- --registered KE-WM-192132 KE-WM-25282218` for selected comparisons or `npm run render:square -- south nave` for two design views. See [camera controls](../../research-evidence/references/photo-lab.md#košice) and [the eight scene views](../../../../scenes/locations/kosice/cathedral-square/2026/README.md).
+- **Zborov.** Run `npm run build:photo-lab` and open `exports/photo-lab.html`. Check the WebGL label. The original four landmarks offer **Cycles lighting**. The bake uses open portals even with closed visible doors. Rebuild stale maps with `npm run bake:landmarks` using Blender 4.3.2. For St Margaret and St Anne, `npm run render:landmark -- LM-153 M02` renders selected views. See [lighting passes](../../discovery/references/photo-lab.md#render-matched-views).
+- **Košice.** Try `npm run render:square -- --registered KE-WM-192132 KE-WM-25282218` for selected comparisons or `npm run render:square -- south nave` for two design views. See [camera controls](../../discovery/references/photo-lab.md#košice) and [the eight scene views](../../../../scenes/locations/kosice/cathedral-square/2026/README.md).
 - **Prešov.** Try `npm run render:presov -- PO-B attic` for a fit and an estimated view. Use [the local register and lighting instructions](../../../../places/sk/localities/presov/README.md#review-and-rendering). Only PO-S, PO-B and PO-T were fitted at the fourth repair.
 
-Use [working checks](../../review-reconstruction/SKILL.md#working-checks-and-final-review) during construction and [independent review](../SKILL.md#independent-review) for the final package.
+Use [working checks](../../review/SKILL.md#working-checks-and-final-review) during construction and [independent review](../SKILL.md#independent-review) for the final package.
 
 ## From Edinburgh to Slovakia
 

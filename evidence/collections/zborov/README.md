@@ -29,4 +29,4 @@ The [survey procedure](../../../.agents/skills/create-asset/references/buildings
 
 The Commons pass covered the [district-specific village category](https://commons.wikimedia.org/wiki/Category:Zborov,_Bardejov_District), its castle, church and synagogue categories, a 2.5 km geosearch and files already used by the project. A name match alone is unreliable. Exclude Zborov nad Bystricou and the former Galician Zborów. The inventory remains open to additions. Unindexed collections and restricted sources may contain further material.
 
-[Catalogue fields and collection formats](../../../.agents/skills/research-evidence/references/collections.md#zborov-photo-inventory)
+[Catalogue fields and collection formats](../../../.agents/skills/discovery/references/collections.md#zborov-photo-inventory)

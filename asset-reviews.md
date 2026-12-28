@@ -506,4 +506,4 @@ Open a camera in the Lab or follow the source ID to its evidence selection. Each
 
 ---
 
-Generated from [asset records](.agents/skills/review-reconstruction/SKILL.md#asset-review-record) with `npm run review:summary`. Edit the source records and regenerate this page.
+Generated from [asset records](.agents/skills/review/SKILL.md#asset-review-record) with `npm run review:summary`. Edit the source records and regenerate this page.

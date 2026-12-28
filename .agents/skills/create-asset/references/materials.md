@@ -12,7 +12,7 @@ For mineral surfaces, maintain a continuous coat origin across subdivisions and 
 
 ## Test a surface in use
 
-Try a local sample on a representative edge, return or joint before propagating the finish. Compare diffuse and raking light or vary roughness while holding the colour fixed. Check both close up and at street distance. If a defect follows the silhouette, investigate geometry. If it moves with the light, inspect normals, roughness, shadows and reflections. Use [selective working checks](../../review-reconstruction/SKILL.md#working-checks-and-final-review). A material experiment needs no new library entry or Lab controls.
+Try a local sample on a representative edge, return or joint before propagating the finish. Compare diffuse and raking light or vary roughness while holding the colour fixed. Check both close up and at street distance. If a defect follows the silhouette, investigate geometry. If it moves with the light, inspect normals, roughness, shadows and reflections. Use [selective working checks](../../review/SKILL.md#working-checks-and-final-review). A material experiment needs no new library entry or Lab controls.
 
 ## What earns the rating
 
@@ -20,4 +20,4 @@ Try a local sample on a representative edge, return or joint before propagating 
 - Realism at overview distance depends on characteristic colour, scale and highlights. At street distance look for repetition, seams, contact and believable aging. For a close study inspect a junction and broad surface in direct, diffuse or raking light. Check edges in silhouette and at oblique angles.
 - Coverage describes the supported uses and conditions. Compare a shared recipe on a second shape and preserve a local override and an unaffected state. A swatch alone cannot establish transfer to a street.
 
-Use matched cameras, scale cue and seed for before/after comparisons. [Record](../../review-reconstruction/SKILL.md) the first visible defect, reference, actual outputs, range tested, cost and where propagation ends. Include affected consumer and renderer checks in the [shared release](../../publish-world/SKILL.md).
+Use matched cameras, scale cue and seed for before/after comparisons. [Record](../../review/SKILL.md) the first visible defect, reference, actual outputs, range tested, cost and where propagation ends. Include affected consumer and renderer checks in the [shared release](../../publish-world/SKILL.md).

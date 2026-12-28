@@ -1,8 +1,8 @@
 # Zborov research
 
-**English** · [Slovenčina](sk/README.md) · [Using sources in a model](../.agents/skills/research-evidence/SKILL.md)
+**English** · [Slovenčina](sk/README.md) · [Using sources in a model](../.agents/skills/discovery/SKILL.md)
 
-Public sources for Zborov, Bardejov district, Košice and wider comparisons. See the [Slovakia index](../places/sk/README.md) for local inventories and [which records to add here](../.agents/skills/research-evidence/references/records.md#source-collection). Search Košice photographs in the [local collection](../places/sk/localities/kosice/README.md). Each record keeps the original links, their context and a stable ID. Photographs, scans, videos and other source files stay with their publishers.
+Public sources for Zborov, Bardejov district, Košice and wider comparisons. See the [Slovakia index](../places/sk/README.md) for local inventories and [which records to add here](../.agents/skills/discovery/references/records.md#source-collection). Search Košice photographs in the [local collection](../places/sk/localities/kosice/README.md). Each record keeps the original links, their context and a stable ID. Photographs, scans, videos and other source files stay with their publishers.
 
 [Browse Photos in Lab](https://zborov-lab.bodikp.chatgpt.site/photos.html) · [Photo inventory and editing guide](../evidence/collections/zborov/README.md)
 
@@ -55,4 +55,4 @@ Search ignores case and accents. All terms must match. Use quotes for a phrase. 
 
 `--check` validates row structure, unique IDs and link syntax. In paired tables it also compares IDs, source types and the ordered URLs in both languages. It does not contact publishers. Some older links may expire, require a browser or redirect. Where a link fails, use the source page, archive reference or printed page to locate the item.
 
-[Source formats and current collections](../.agents/skills/research-evidence/references/collections.md)
+[Source formats and current collections](../.agents/skills/discovery/references/collections.md)

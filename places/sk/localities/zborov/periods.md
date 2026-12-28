@@ -1,6 +1,6 @@
 # Zborov · evidence by period
 
-[Slovakia](../../README.md) · [Shared procedure](../../../../.agents/skills/world-building/SKILL.md) · [Research](../../../../research/README.md) · [Photos](../../../../evidence/collections/zborov/README.md) · [Street screening and village fit](../../../../evidence/surveys/zborov/README.md) · [Landmarks](../../landmarks.md) · [Survey comparison](../../../../.agents/skills/research-evidence/references/ground-surveys.md)
+[Slovakia](../../README.md) · [Shared procedure](../../../../.agents/skills/world-building/SKILL.md) · [Research](../../../../research/README.md) · [Photos](../../../../evidence/collections/zborov/README.md) · [Street screening and village fit](../../../../evidence/surveys/zborov/README.md) · [Landmarks](../../landmarks.md) · [Survey comparison](../../../../.agents/skills/discovery/references/ground-surveys.md)
 
 Keep the village's established IDs and working files. Use [village history](../../../../research/village/README.md) for names, estate records and event dates. Check terrain provenance and the village transform in [SOURCES](survey.md) before measuring. The modern surface has already been resampled into the village frame.
 
@@ -25,4 +25,4 @@ The [route](../../../../packages/world/villageWalk.js) uses each period's street
 
 **What we know.** On the work published in source revision `66ef66a`, the paths measure about 279 m in 1955 and 272 m in 2026 each way. The collision model traversed both routes in both directions. Browser replay checked a different short crossing and a furnished yard. The continuous visual walk, orientation and target device performance remain open.
 
-**Where to resume.** Follow the [visit review](../../../../.agents/skills/review-reconstruction/references/assessment.md#visit-judge-v2). Record the first confusing or broken approach by direction, year and stop, along with the build, device and viewing conditions. Preserve the opposite approach. Link any component fix from here. If the path works, choose the next connected destination.
+**Where to resume.** Follow the [visit review](../../../../.agents/skills/review/references/assessment.md#visit-judge-v2). Record the first confusing or broken approach by direction, year and stop, along with the build, device and viewing conditions. Preserve the opposite approach. Link any component fix from here. If the path works, choose the next connected destination.

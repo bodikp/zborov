@@ -6,7 +6,7 @@ Deliver [assets](../../world-building/references/deliverables.md) for reusable p
 
 Describe the intended action, spectator position, environment and who or what participates. Specify the rig and attachment frames, clip, frame rate, interval, phase, transitions, loop and load-bearing contacts where used. Use the same anchors for stance, seat, hands, beak, tool, load and [scene](../../world-building/references/scenes.md) response. Respect other users of a shared rig. Keep an actor optional for a route unless the action itself is the goal.
 
-Assign [evidence](../../research-evidence/SKILL.md) for appearance and behaviour separately, including take, angle, visible interval, cuts and rate. Reserve another angle or take when possible. Adjacent frames share one take. Models and clip previews can establish transfer while local dress, behaviour or biological motion remain open.
+Assign [evidence](../../discovery/SKILL.md) for appearance and behaviour separately, including take, angle, visible interval, cuts and rate. Reserve another angle or take when possible. Adjacent frames share one take. Models and clip previews can establish transfer while local dress, behaviour or biological motion remain open.
 
 ## Still and motion review
 
@@ -14,4 +14,4 @@ One still is a camera **and a time**. Preserve framing, lighting, action, props 
 
 Use [Life judge v1](life-judge-v1.md) with the brief, unannotated current frames and clips, then the references, previous output and diagnostics. Preserve four distinct judgments for still realism, motion realism, appearance accuracy and behaviour accuracy. A still cannot establish performance. If only frames were sampled, identify them and leave unwatched motion unverified. A rig change can affect all actions, clothing can fail only at strained poses, and a placement edit can reopen contacts.
 
-Record the affected views and intervals, first timestamped clue, coverage and adoption limits in [review.md](../../review-reconstruction/SKILL.md). Keep the current Lab summary with the asset on its existing viewer. See [licensed inputs, captures and playback](playback.md) for the pilot controls, conversion, release digest and `npm run check:life`. [Publish the full Lab](../../publish-world/SKILL.md).
+Record the affected views and intervals, first timestamped clue, coverage and adoption limits in [review.md](../../review/SKILL.md). Keep the current Lab summary with the asset on its existing viewer. See [licensed inputs, captures and playback](playback.md) for the pilot controls, conversion, release digest and `npm run check:life`. [Publish the full Lab](../../publish-world/SKILL.md).

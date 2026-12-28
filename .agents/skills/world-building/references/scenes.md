@@ -2,7 +2,7 @@
 
 Deliver [a working composition](deliverables.md#files-for-a-lab-scene) for testing or showing assets together. A scene has no quality target, formal review or score. Distinguish a synthetic test, a regional example and an identified location. A house used to check a gate on SNP supplies no evidence for that address.
 
-Use [settlement reconstruction](../../reconstruct-settlement/SKILL.md) for the underlying village or street. A [landmark](../../reconstruct-landmark/SKILL.md) can stand alone. Compose a separate scene when the relationship between assets matters. Follow the [shared page design](site-layout.md#landmark-and-scene-pages). Link back to the landmark and reuse its model, evidence and cameras. Keep temporary fixtures and diagnostic views local.
+Use [settlement reconstruction](../../assembly/SKILL.md) for the underlying village or street. A [landmark](../../reconstruct-landmark/SKILL.md) can stand alone. Compose a separate scene when the relationship between assets matters. Follow the [shared page design](site-layout.md#landmark-and-scene-pages). Link back to the landmark and reuse its model, evidence and cameras. Keep temporary fixtures and diagnostic views local.
 
 ## Composition
 
@@ -18,6 +18,6 @@ The [Lab](../../../../apps/asset-lab) owns the inspection UI. Reuse Places, exis
 
 - Overview covers scale, ground, neighbouring silhouettes, readable limits and period cues. Check opposing approaches and a roof view where useful.
 - Street work should hold through the actual approach and return. Inspect loading, collision, wayfinding, sightlines, entrances and optional interactions at eye level. Use a moving view to spot changes hidden by stills.
-- Close work uses selected [photo alignments](../../research-evidence/references/cameras.md), reciprocal views and unmarked renders. A camera study does not establish walkability.
+- Close work uses selected [photo alignments](../../discovery/references/cameras.md), reciprocal views and unmarked renders. A camera study does not establish walkability.
 
-Fix setup errors here. [Record asset findings](../../review-reconstruction/SKILL.md) with the asset being tested, citing the scene and view. Verify a historical placement or route in the [assembled world](../../reconstruct-settlement/references/worlds.md) before judging that visit. [Publishing a Lab study](../../publish-world/SKILL.md) makes no claim about the visitor build.
+Fix setup errors here. [Record asset findings](../../review/SKILL.md) with the asset being tested, citing the scene and view. Verify a historical placement or route in the [assembled world](../../assembly/references/worlds.md) before judging that visit. [Publishing a Lab study](../../publish-world/SKILL.md) makes no claim about the visitor build.

@@ -38,7 +38,7 @@ Those inputs describe export capability. Only the four rows above have been chec
 
 ## Movement and geometry regression
 
-[Visit replay and separate local builds](../../.agents/skills/reconstruct-settlement/references/integration.md#comparing-two-separate-builds)
+[Visit replay and separate local builds](../../.agents/skills/assembly/references/integration.md#comparing-two-separate-builds)
 
 The test uses the same 4∶3 lens and 2026 scene with a 36 by −12 pixel turn and 45 forward steps at 60 Hz. It checks both endpoints, camera quaternion, full projection matrix, flight or grounded state, visible mesh and instance counts, triangle totals and a sample of vertex positions and transforms. In the original test the two builds agreed at every recorded step. The yard flight had 2,161 meshes and 68,582 instances. The main crossing walk had 588 meshes and 57,411 instances. The counts are historical measurements. The current check compares both builds and requires the yard to add visible geometry. This is a deterministic movement check, separate from the opt-in 60-second performance test.
 
@@ -54,4 +54,4 @@ In the Frička workshop switch from exterior A to Walk, then select the suggeste
 
 ## Evidence and credits
 
-See [house and interior evidence](../interiors/skanzen.md), [landmark modelling](../../evidence/collections/zborov/cameras.md), [Photo Lab registration](../../.agents/skills/research-evidence/references/photo-lab.md), [terrain and survey sources](../../places/sk/localities/zborov/survey.md), [Street Atlas](../../scenes/locations/zborov/street-atlas/2026/sources.md) and [Duklianska](../../scenes/locations/zborov/duklianska-26-30/2026/README.md). The comparison images are renders of project geometry. They introduce no new source photographs or additional historical claims.
+See [house and interior evidence](../interiors/skanzen.md), [landmark modelling](../../evidence/collections/zborov/cameras.md), [Photo Lab registration](../../.agents/skills/discovery/references/photo-lab.md), [terrain and survey sources](../../places/sk/localities/zborov/survey.md), [Street Atlas](../../scenes/locations/zborov/street-atlas/2026/sources.md) and [Duklianska](../../scenes/locations/zborov/duklianska-26-30/2026/README.md). The comparison images are renders of project geometry. They introduce no new source photographs or additional historical claims.
