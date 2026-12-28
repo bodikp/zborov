@@ -29,10 +29,12 @@ export function drawMap(canvas,destinations,path){
   };
 }
 
-export function streetVisit({routes,routeMap,compose,walker,centre,overview,haze=0,back=['Guided walk','Prehliadka']}){
+export function streetVisit({routes,routeMap,compose,walker,centre,overview,shadowSize,haze=0,back=['Guided walk','Prehliadka']}){
   const $=id=>document.getElementById(id);
   const canvas=$('view'),menu=$('destination'),stops=routes[0].stops;
   let sk=navigator.language.startsWith('sk'),lost=false;
+  const visitor=$('visitPlace');
+  if(visitor)try{sk=localStorage.getItem('zborov.locale')!=='en'}catch{}
   function translate(){
     const t=(en,local)=>sk?local:en;
     document.documentElement.lang=sk?'sk':'en';
@@ -47,13 +49,15 @@ export function streetVisit({routes,routeMap,compose,walker,centre,overview,haze
     if(lost)$('status').textContent=t('WebGL 2 unavailable. Reload the page.','WebGL 2 nie je dostupné. Obnovte stránku.');
   }
   for(const stop of stops)menu.add(new Option(stop.en,stop.id));
-  $('language').onclick=()=>{sk=!sk;translate()};
+  $('language').onclick=()=>{sk=!sk;
+    if(visitor)try{localStorage.setItem('zborov.locale',sk?'sk':'en')}catch{}
+    translate()};
   translate();
   function fail(){lost=true;$('status').hidden=false;translate()}
   function visit(){
     const map=routeMap($('map'),stops);
     const live=urbanView(canvas,document.createElement('div'),fail,{
-      compose,centre,sunVector:[156,184,144],sky:true,postprocess:contactShadows,haze
+      compose,centre,shadowSize,sunVector:[156,184,144],sky:true,postprocess:contactShadows,haze
     });
     const camera=new PerspectiveCamera(68),look=new Euler(0,0,0,'YXZ'),forward=new Vector3();
     const body=walker(stops[0].at);
@@ -119,7 +123,7 @@ export function streetVisit({routes,routeMap,compose,walker,centre,overview,haze
     function start(){if(!frame){last=performance.now();frame=requestAnimationFrame(tick)}}
     window.addEventListener('keydown',e=>{
       if(overview&&location.hash==='#overview')return;
-      if(e.target===menu||e.altKey||e.ctrlKey||e.metaKey||!/^((Key[WASDQE])|Arrow(Up|Down|Left|Right)|ShiftLeft)$/.test(e.code))return;
+      if(e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey||!/^((Key[WASDQE])|Arrow(Up|Down|Left|Right)|ShiftLeft)$/.test(e.code))return;
       e.preventDefault();keys[e.code]=true;start();
     });
     window.addEventListener('keyup',e=>{delete keys[e.code]});
