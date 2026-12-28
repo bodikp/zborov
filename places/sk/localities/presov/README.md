@@ -59,7 +59,7 @@ From the repository root run `python3 places/sk/localities/presov/refit.py` with
 
 [St Nicholas decision](landmarks/mikulas/2026/review.md) · [Palace decision](landmarks/palac/2026/review.md) · [Holy Trinity decision](landmarks/trojica/2026/review.md)
 
-The scene itself has no joint score. Six of the twelve intended camera matches are fitted. Three more are open for each church. An estimated approach is useful for inspection and carries no camera score.
+The scene itself has no joint score. Eight of the twelve intended camera matches are fitted. Two more are open for each church. An estimated approach is useful for inspection and carries no camera score.
 
 | Revision | Inspection |
 | --- | --- |
@@ -71,10 +71,16 @@ The scene itself has no joint score. Six of the twelve intended camera matches a
 | [9772cea](https://github.com/bodikp/zborov/commit/9772cea) | Palace rounds 5–8. Four fitted cameras, four estimated stations and two range checks. Independent Landmark judge v2 review of 40 outputs. |
 | [b6142df](https://github.com/bodikp/zborov/commit/b6142df) | Palace rounds 9–10. Revised frieze, glazing, timber, address plates, hip roofs and two openings at No. 84. |
 | [cc433e3](https://github.com/bodikp/zborov/commit/cc433e3) | Palace round 11. Continuous plaster beside the open slot and two rows of verge planting. [Palace review and range cameras](landmarks/palac/2026/review.md#reproduce-the-palace-review). |
+| [6f3c9d6](https://github.com/bodikp/zborov/commit/6f3c9d6) | New church portals, glazing, palace plaques, school trim and shaded paving. Independent Landmark judge v2 inspection of 22 cameras in both engines and two lights, plus the nine walking stops. |
+| [af54b23](https://github.com/bodikp/zborov/commit/af54b23) | Builder follow-up on west paving, the carriage arch and display windows. Landmark assessments remain at 6f3c9d6. |
+
+At 6f3c9d6 one independent reviewer with no prior exposure inspected all 88 unmarked images and the walk, then 32 distinct assigned photographs, then the previous 20 gallery images. Non-photo evidence was assessed through the repository records. The crossing, curbs, grates and wires connect the approaches. The sparse park relative to 186115445, angular crowns, weak ground contact and repeated shop displays kept the street below convincing game realism.
+
+At af54b23 the builder checked the west Cycles view and WebGL walk. The dark gap at the paving bend is gone. The arch now frames a yard and the shop displays vary. Exact shops, rear layout and park planting remain uncertain. These local checks leave the street target open.
 
 The gallery at e30b79a covered the original 17 cameras in both engines and light directions. The gallery at cc433e3 has 20, with three additional palace comparisons. Earlier comparisons have narrower coverage. The first independent inspection at 7794981 started with unmarked images before sources and earlier outputs. Subsequent passes use returning reviewers with prior exposure. Test the whole exterior at 5–100 m. The overview is a context check. The geometry, doors, crop and viewpoint stay fixed for changed light within a given revision.
 
-Run `npm run render:presov` for the complete Cycles gallery or append `-- palac attic` for independent draft images. Use `WIDTH=800 SAMPLES=5` with Open Image Denoise for cc433e3. The e30b79a set used `WIDTH=696 SAMPLES=4`. To recreate the alternate sun after the full render, use the same environment with `blender -b -t 3 --python-exit-code 1 -P tools/presov-afternoon.py`. Run `npm run build` for the Lab. With the gallery absent the same scene opens in WebGL. Run `npm run check:lab` with the full gallery for release.
+Run `npm run render:presov` for the complete Cycles gallery or append `-- palac attic` for independent draft images. For 6f3c9d6 use `WIDTH=800 SAMPLES=6` for the morning and `WIDTH=720 SAMPLES=4` for the afternoon. WebGL was inspected at 720 × 540. Use `WIDTH=800 SAMPLES=5` with Open Image Denoise for cc433e3. The e30b79a set used `WIDTH=696 SAMPLES=4`. To recreate the alternate sun after the full render, use the same environment with `blender -b -t 3 --python-exit-code 1 -P tools/presov-afternoon.py`. Run `npm run build` for the Lab. With the gallery absent the same scene opens in WebGL. Run `npm run check:lab` with the full gallery for release.
 
 ## Focused landmark work
 

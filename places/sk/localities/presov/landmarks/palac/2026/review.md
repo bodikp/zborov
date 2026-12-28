@@ -1,20 +1,33 @@
 ---
-revision: "cc433e3"
+revision: "6f3c9d6"
 achieved: {accuracy: 2, realism: 1, coverage: 2}
 comparisons:
   - {camera: PO-B, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: PO-B, renderer: cycles, accuracy: 2, realism: 2}
   - {camera: PO-A, renderer: webgl, accuracy: 2, realism: 1}
-  - {camera: PO-A, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: PO-A, renderer: cycles, accuracy: 2, realism: 2}
   - {camera: PO-F, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: PO-F, renderer: cycles, accuracy: 2, realism: 2}
   - {camera: PO-D, renderer: webgl, accuracy: 2, realism: 1}
-  - {camera: PO-D, renderer: cycles, accuracy: 2, realism: 2}
+  - {camera: PO-D, renderer: cycles, accuracy: 2, realism: 1}
 ---
 
 # Hlavná 86 · 2026 public exterior
 
 [Brief](brief.md) · [Evidence](evidence.json) · [Fitted cameras](cameras.json) · [Street frame and errors](../../../README.md#camera-measurements)
+
+## Decision at [6f3c9d6](https://github.com/bodikp/zborov/commit/6f3c9d6)
+
+Independent Landmark judge v2, first exposure. See [Hlavná review scope and conditions](../../../README.md#review-and-rendering). All fitted comparisons below show partial resemblance in both renderers (A2). Keep the exterior in the Lab at A2, R1, C2.
+
+The strongest agreements concern the projecting bays and attic. Keep the nine scallops and return glazing. At pavement level the finishes, grilles and neighbour junctions remain simplified. The street face has representative coverage. Its current signage, workmanship and adjoining structures still need close verification.
+
+- **PO-A · 53347076.** Three projecting bays and returns read clearly. The arcade and slot at No. 84 are simplified. Allow for changes since 2007. Uniform panes betray WebGL. Reflections and bay shadows improve Cycles.
+- **PO-B · 86568983.** The long crest and red band break register. No. 88 loses relief. The arcade reads shallow in WebGL and has better depth under Cycles. Exclude masked fittings and doorway.
+- **PO-F · 21622803.** Triplets, seven inner vents and paired front lights agree. Repeated stems and crest profiles look graphic. Cycles resolves flutes and reveals. For A, B and F, photographic realism fails in WebGL (R1) and is partial in Cycles (R2).
+- **PO-D · 64025527.** The oval sign, two plaques, threshold and diamond grille register. The arch recess is shallow and metalwork simplified. Grille bars disappear in WebGL shade. Morning Cycles loses plaque detail and the afternoon exposes bright red wood and a blocky latch. Both fail photographic realism (R1).
+
+Fourteen photographs were examined. Independent 1186142 supports the silhouette. Images 64027609 and 21528514 share a capture. The arcade in 56824210 and 62079194 and the steps and planting in 110097374 are more differentiated. Compare deeper flutes and grille ties in 29987881, patina, shield, lettering and studs in 11458117, 11490124 and 56936849. Neither PO-A nor 62079194 is independent of development. The front looks similar to the earlier model. A current close oblique could check the details and changes since 2021.
 
 ## Decision at [cc433e3](https://github.com/bodikp/zborov/commit/cc433e3)
 
