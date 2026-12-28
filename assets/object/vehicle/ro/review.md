@@ -1,14 +1,14 @@
 ---
-revision: 6484289d
+revision: b4f7a252
 achieved:
   accuracy: 2
-  realism: 2
-  coverage: 3
+  realism: 1
+  coverage: 2
 comparisons:
   - {camera: boarding, renderer: cycles, accuracy: 2, realism: 2}
   - {camera: boarding, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: street, renderer: cycles, accuracy: 2, realism: 2}
-  - {camera: street, renderer: webgl, accuracy: 2, realism: 2}
+  - {camera: street, renderer: webgl, accuracy: 2, realism: 1}
 ---
 
 # Škoda 706 RO
@@ -16,6 +16,12 @@ comparisons:
 [Brief](brief.md) · [Selected evidence](evidence.json) · [Reference limits and checks](../../../../evidence/collections/transport/README.md)
 
 Keep object.vehicle.ro as a parked exterior example in the Asset Lab. No local service, plate or chassis attribution is established.
+
+## Upper cab at b4f7a252
+
+General judge v1. The returning reviewer saw the eight-angle exterior sheet and both unmarked street and boarding views in guided 48-sample Cycles and WebGL before comparing the original renders and the two imhd.sk photographs. The new windscreen rake reads better in both views. The forward side window now looks a little narrow in 2453. The centre roof remains flat, the rectangular cover conspicuous and the shoulder squared in 23720. The cab crown rises too far above the window line in 2453. Recheck pitch and roll before changing height.
+
+Parked street exterior only. Accuracy 2, realism 2 in Cycles and 1 in WebGL. The light, uniform WebGL glazing makes the cabin look hollow, and the steps and wheels lack contact shadows. Coverage 2 until the rear taper, glazing and roof can be checked against an early urban rear oblique. This supersedes the earlier whole-asset estimate. See [two-camera measurements](../../../../evidence/collections/living-streets/vehicle-shapes.md#urban-bus-cross-check).
 
 ## WebGL ambient light at 6484289d
 
