@@ -230,8 +230,8 @@ export function buildVehicle(key,moving=false){
     }
     action('Load','visible',1,0,0,0);
     if(rails)for(const x of [-1.48,1.48]){
-      rod([x,y+.428,-.36],[x,y+.428,.36],.024,steel);
-      for(const s of sides)rod([x,y+.428,s*.36],[x,y+.036,s*(d-.04)],.024,steel);
+      rod([x,y+.445,-.536],[x,y+.445,.536],.024,steel);
+      for(const s of sides)rod([x,y+.445,s*.536],[x,y+.036,s*(d-.026)],.024,steel);
     }
     for(let i=-1;i<=1;i++){
       if(rails){
@@ -487,9 +487,11 @@ export function buildVehicle(key,moving=false){
       for(let j=-9;j<=9;j++)box(l+.039,1.18,width*j/20,.017,.676,.009,steel);
       box(l+.047,1.18,0,.027,.706,.045,paint);
       for(const s of sides){
-        box(l-.48,key==='tatra'?1.196:1.04,s*.862,1.046,.134,.571,paint,.063);
-        rod([l-.37,1.115,s*.891],[l-.207,1.115,s*.891],.123,paint);
-        oval(l-.207,1.115,s*.891,.044,.107,.107,lamp);
+        const wing=tatra?1.196:1.04,lightY=wing+.203;
+        box(l-.48,wing,s*.862,1.046,.134,.571,paint,.063);
+        rod([l-.292,wing+.052,s*.891],[l-.292,lightY,s*.891],.052,paint);
+        rod([l-.37,lightY,s*.891],[l-.094,lightY,s*.891],.123,paint);
+        oval(l-.094,lightY,s*.891,.044,.107,.107,lamp);
         box(end+.07,1.416,s*.665,.107,.387,.086,paint,.027);
         box(start+.231,1.431,s*(w-.082),.193,.03,.031,bright,.013);
       }
