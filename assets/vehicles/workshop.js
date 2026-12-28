@@ -741,8 +741,7 @@ export function buildVehicle(key,moving=false){
         rod([1.107,.962,.063*j],[1.467,1.065,.063*j],.006,black);
         rod([1.481,1.097,.063*j],[1.529,1.49,.063*j],.007,welt);
       }
-      const lip=Array.from({length:17},(_,i)=>V([.035,2.139+.029*(1-((i-8)/8)**2),(i-8)*.072]));
-      part(new T.TubeGeometry(new T.CatmullRomCurve3(lip),22,.016,8),hide);
+      part(coachwork('victoria_bow'),hide);
       for(const s of sides){
         rod([1.512,1.085,s*.415],[1.562,1.519,s*.42],.015,steel);
         piping([[1.517,1.083,s*.414],[1.162,.987,s*.429],[.939,.993,s*.433],[.705,1.081,s*.437]],.011,steel);

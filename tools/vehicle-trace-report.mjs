@@ -65,14 +65,16 @@ for(const r of rows){
     const high=['bottom','right','glassBottom'].includes(axis);
     const glass=axis.startsWith('glass');
     const limit=vertical?height:width;
+    // Search only the target opening when another body part is in the same scan.
+    const [lo,hi]=r.intervals?.[name]??[0,limit/2];
     const sample=([x,y])=>{
       // Median of five neighbouring subpixel rays. No snapping to the
       // photograph. A missing boundary breaks the line.
       const samples=[];
       for(let j=-2;j<=2;j++){
         const k=2*(vertical?x:y)+j;
-        for(let n=0;n<limit;n++){
-          const t=high?limit-1-n:n;
+        for(let n=0;n<2*(hi-lo);n++){
+          const t=high?2*hi-1-n:2*lo+n;
           const i=4*(vertical?t*width+k:k*width+t);
           if(!p[i+3])continue;
           if(glass){
@@ -80,7 +82,6 @@ for(const r of rows){
             if(!region)continue;
             if(r.glassSpan&&(region.lo<r.glassSpan[0]||region.hi>r.glassSpan[1]))continue;
           }
-          if(name==='Hood mouth'&&t>400)break;
           samples.push((t+.5)/2);break
         }
       }

@@ -155,3 +155,36 @@ test('Montélimar diagnostic cameras share a lens and use only measured wheel co
   assert.ok(Math.abs(focal[0]-focal[1])<1e-6);
   assert.equal(count,23);
 });
+
+test('Victoria bow follows the visible return below the leading edge',()=>{
+  const rows=JSON.parse(readFileSync(new URL('../evidence/collections/living-streets/vehicle-traces.json',import.meta.url)));
+  const row=rows.find(r=>r.key==='carriage'&&r.camera==='profile');
+  const {profile:v}=JSON.parse(readFileSync(new URL('../assets/object/vehicle/carriage/cameras.json',import.meta.url)));
+  const [,axis,marks]=row.edges.find(([name])=>name==='Bow return');
+  assert.equal(axis,'left');
+  const [lo,hi]=row.intervals['Bow return'];
+  const edges=marks.map(()=>Infinity);
+  // Intersect the projected leather triangles with each measured row.
+  // The coach box at the left edge of the photo is outside this interval.
+  for(const m of vehicle('carriage').children){
+    if(m.material.name!=='hood leather')continue;
+    const pos=m.geometry.attributes.position,index=m.geometry.index;
+    const uv=Array.from({length:pos.count},(_,i)=>projectPoint(v.pose,
+      [pos.getX(i),pos.getY(i),pos.getZ(i)],v.width,v.width/v.height,1,v.shiftX));
+    const point=i=>uv[index?index.getX(i):i];
+    for(let i=0;i<(index?.count??pos.count);i+=3){
+      for(let j=0;j<3;j++){
+        const [a,b]=point(i+j),[c,d]=point(i+(j+1)%3);
+        if(b===d||Math.max(a,c)<lo||Math.min(a,c)>hi)continue;
+        marks.forEach(([,y],k)=>{
+          const u=(y-b)/(d-b);
+          if(u<0||u>1)return;
+          const x=a+u*(c-a);
+          if(x>=lo&&x<hi)edges[k]=Math.min(edges[k],x);
+        });
+      }
+    }
+  }
+  assert.equal(marks.length,16);
+  for(const [i,[x,y]] of marks.entries())assert.ok(Math.abs(edges[i]-x)<3,'row '+y+' projects to '+edges[i]);
+});

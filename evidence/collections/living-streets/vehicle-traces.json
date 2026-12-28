@@ -54,10 +54,12 @@
   },
   {
     "key":"carriage","camera":"profile","source":"LS-VICTORIA-1","size":[968,648],
+    "intervals":{"Bow return":[450,650],"Hood mouth":[0,200]},
     "name":"Victoria · Profile","note":"Cuernavaca museum example. The model has shafts that are absent in the display. The sample excludes them and the museum labels. Wheel marks helped fit the camera.",
     "edges":[
       ["Driver seat","top",[[168,190],[189,190],[210,191],[230,277],[253,287],[277,293],[300,295]]],
       ["Hood mouth","top",[[480,99],[490,79],[505,63],[520,55],[548,55],[573,52],[598,46]]],
+      ["Bow return","left",[[501,69],[491,79],[483,90],[479,101],[478,107],[482,115],[487,123],[493,131],[500,138],[508,149],[519,161],[531,175],[544,191],[557,206],[570,222],[580,232]]],
       ["Hood crown","top",[[612,45],[630,39],[650,33],[669,42],[690,53],[713,62],[733,66],[758,67],[781,60]]],
       ["Hood back","right",[[793,75],[792,99],[789,125],[788,152],[786,179],[782,205],[779,230],[785,252]]],
       ["Rear wing","top",[[797,265],[813,272],[831,278],[852,282],[875,284],[892,284]]],
