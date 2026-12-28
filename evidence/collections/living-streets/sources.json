@@ -1039,6 +1039,20 @@
       "credit": "OSX via Wikimedia Commons",
       "license": "Public domain release by OSX",
       "notes": "Independent body comparison at db9b742. Australian 103TSI Ambition Plus has different wheels, equipment and steering position."
+    },
+    {
+      "id": "LS-OCTAVIA-CAB",
+      "type": "photo",
+      "title": "2013 Skoda Octavia III (Typ 5E) 1.8 TSI Elegance Interieur Cockpit Innenraum",
+      "source": "https://commons.wikimedia.org/wiki/File:2013_Skoda_Octavia_III_%28Typ_5E%29_1.8_TSI_Elegance_Interieur_Cockpit_Innenraum.JPG",
+      "date": "2013-01-28",
+      "places": [],
+      "subjects": [
+        "object.vehicle.octavia"
+      ],
+      "credit": "Kickaffe (Mario von Berg), Wikimedia Commons",
+      "license": "CC BY-SA 3.0. Reference only. No media redistributed.",
+      "notes": "Shared 5E cockpit layout at street distance. Left-hand drive, separate binnacle, central vents, display, three dials and gear console. The 2013 1.8 TSI Elegance trim does not specify the 1.4 estate upholstery, door cards, seat dimensions or cargo fittings."
     }
   ]
 }

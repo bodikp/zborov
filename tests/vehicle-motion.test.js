@@ -130,3 +130,21 @@ test('Octavia rim and tyre remain concentric during a full revolution',()=>{
     }
   }
 });
+
+test('Octavia retains posts, sills and loading lip with panels open',()=>{
+  const c=rig('octavia',course(scaleFor(types.octavia)));
+  for(const name of ['Front doors','Rear doors','Hatch'])c.kit.set(name,1);
+  c.root.updateMatrixWorld(true);
+  const fixed=c.body.children.filter(m=>m.isMesh&&!m.userData.joint);
+  function solid(p,d,depth){
+    const ray=new Raycaster(c.body.localToWorld(new Vector3(...p)),new Vector3(...d),0,depth);
+    return ray.intersectObjects(fixed).length>0;
+  }
+  for(const s of [-1,1]){
+    assert.ok(solid([-.17,.73,s*.66],[0,0,s],.17),'centre post');
+    assert.ok(solid([.34,.42,s*.76],[0,-1,0],.17),'sill');
+    for(const x of [-.56,.32])assert.ok(!solid([x,.76,s*.68],[0,0,s],.32),'clear doorway');
+  }
+  assert.ok(solid([-2.48,.49,0],[1,0,0],.38),'cargo well');
+  assert.ok(!solid([-2.48,.85,0],[1,0,0],.55),'clear boot opening');
+});

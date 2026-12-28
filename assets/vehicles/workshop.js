@@ -931,11 +931,49 @@ export function buildVehicle(key,moving=false){
     box(0,y0+.078,0,L-.32,.142,W-.87,black,.067);
     if(!estate)box(0,waist-.287,0,L-.216,.17,W-.87,seat,.079);
     else{
-      box(-1.724,.703,0,1.048,.078,1.361,black,.036);
-      box(-.067,.425,0,.867,.283,.193,black,.05);
+      // Retain a fixed loading lip and a closed well below the cargo floor.
+      box(-1.658,.542,0,1.207,.099,1.302,black,.034);
+      box(-2.233,.424,0,.071,.326,1.355,black,.023);
+      box(-2.248,.566,0,.084,.052,1.26,steel,.019);
+      for(const s of sides){
+        box(-1.677,.689,s*.601,1.083,.282,.11,black,.037);
+        box(-2.154,.664,s*.704,.139,.467,.159,black,.031);
+        rod([-2.127,.898,s*.688],[-1.749,1.335,s*.601],.019,black);
+      }
+      // LS-OCTAVIA-CAB. The dashboard top spans the screen. A recessed
+      // central display sits below the vents and above three control dials.
+      const trim=material('cabin trim',0x85796a,.68,.024);
+      box(.879,.738,0,.312,.289,1.482,trim,.064);
+      box(.87,.886,0,.345,.098,1.514,black,.042);
+      oval(.752,.881,-.432,.151,.104,.198,black);
+      box(.712,.753,0,.077,.263,.343,black,.027);
+      box(.668,.784,0,.021,.126,.241,steel,.008);
+      box(.655,.784,0,.008,.108,.223,black);
+      for(const z of [-.661,-.109,.109,.661]){
+        box(.703,.878,z,.038,.065,.158,black,.012);
+        for(const y of [.868,.887])box(.682,y,z,.006,.005,.137,steel);
+      }
+      for(const z of [-.09,0,.09]){
+        rod([.68,.661,z],[.65,.661,z],.031,bright,20);
+        rod([.65,.661,z],[.645,.661,z],.026,black,20);
+      }
+      box(.192,.386,0,1.046,.251,.212,black,.044);
+      box(.428,.519,0,.484,.029,.196,trim,.014);
+      box(.396,.538,0,.184,.026,.147,black,.012);
+      rod([.411,.541,0],[.388,.641,0],.048,black,14,.013);
+      oval(.388,.646,0,.035,.041,.034,steel);
+      box(.083,.543,0,.226,.085,.182,seat,.032);
+      box(.049,.233,0,1.693,.064,1.48,black,.029);
       for(const side of sides){
-        rod([.032,.41,side*.634],[-.353,.61,side*.634],.029,seat);
-        box(-.892,.824,side*.425,.165,.321,.398,seat,.073);
+        // Sill and B pillar stay with the shell when both leaves swing out.
+        box(.04,.239,side*.76,1.615,.126,.136,paint,.031);
+        box(.04,.309,side*.738,1.585,.027,.119,black,.01);
+        box(-.17,.608,side*.74,.122,.654,.084,black,.023);
+        rod([-.17,.921,side*.742],[-.348,1.362,side*.663],.052,black);
+        rod([-.359,1.355,side*.666],[.14,1.356,side*.666],.037,black);
+        rod([-.338,1.355,side*.666],[-1.214,1.357,side*.668],.037,black);
+        box(-1.681,.846,side*.677,.997,.243,.083,black,.038);
+        box(-1.082,.679,side*.597,.218,.325,.122,black,.042);
       }
     }
     box(0,y0+.054,0,L-.25,.072,W-.87,steel);
@@ -980,6 +1018,22 @@ export function buildVehicle(key,moving=false){
           rod(seam(j),seam(j+1),estate?.0028:.0046,black);
         }
         if(estate){
+          // Recess the lining so the hinge edge clears the fixed post.
+          const card=(u,v,h=0)=>{
+            const start=tailCut(x,v)+.03;
+            const a=start+(q-.053-start)*u;
+            const y=Math.max(lower(a)+.007,.255+v*(waist-.273));
+            return point(a,y,shoulder(a,y)-h);
+          };
+          surface(seat,24,14,(u,v)=>card(u,v,.084));
+          for(const edge of [0,1]){
+            surface(black,24,3,(u,t)=>card(u,edge,.084*t));
+            surface(black,18,3,(v,t)=>card(edge,v,.084*t));
+          }
+          const arm=q-(rear?.346:.499);
+          box(arm,.61,s*.772,rear?.421:.633,.064,.089,black,.026);
+          box(arm+.119,.752,s*.777,.157,.068,.045,black,.019);
+          rod([arm+.078,.758,s*.749],[arm+.17,.752,s*.751],.011,bright);
           const handle=x+(rear?.302:.241);
           const h=waist-.121;
           const z=shoulder(handle,h);
@@ -1315,7 +1369,15 @@ export function buildVehicle(key,moving=false){
         if(van&&s===1)rod([-l-.023,.314,0],[-l-.023,waist-.087,0],.009,black);
       }
     }
-    for(const x of [head-.668,tail+.186])for(const s of sides)chair(x,y0+.296,s*Math.min(w*.49,w-.462),.394);
+    if(estate){
+      box(-.682,.445,0,.461,.148,1.238,seat,.061);
+      box(-.914,.689,0,.137,.524,1.241,seat,.053);
+      for(const s of sides){
+        box(-.918,1.024,s*.433,.114,.171,.237,seat,.049);
+        chair(.179,.454,s*.427,.452);
+        for(const t of sides)box(.18,.505,s*.427+t*.197,.422,.097,.079,seat,.039);
+      }
+    }else for(const x of [head-.668,tail+.186])for(const s of sides)chair(x,y0+.296,s*Math.min(w*.49,w-.462),.394);
     steering(head-.231,waist-.037,-w*.49);
     if(estate){
       for(const s of sides){

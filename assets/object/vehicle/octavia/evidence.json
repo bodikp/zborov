@@ -54,6 +54,11 @@
       "id": "LS-OCTAVIA-AU4",
       "use": "support",
       "limits": "Independent body comparison at db9b742. Australian 103TSI Ambition Plus has different wheels, equipment and steering position."
+    },
+    {
+      "id": "LS-OCTAVIA-CAB",
+      "use": "support",
+      "limits": "Shared 5E cockpit layout at street distance. Left-hand drive, separate binnacle, central vents, display, three dials and gear console. The 2013 1.8 TSI Elegance trim does not specify the 1.4 estate upholstery, door cards, seat dimensions or cargo fittings."
     }
   ],
   "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."
