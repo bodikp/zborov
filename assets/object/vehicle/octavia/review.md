@@ -1,12 +1,12 @@
 ---
-revision: d8c10ab
+revision: 812a84b
 achieved:
   accuracy: null
   realism: null
   coverage: null
 comparisons:
-  - {camera: front-left, renderer: cycles, accuracy: null, realism: null}
-  - {camera: front-left, renderer: webgl, accuracy: null, realism: null}
+  - {camera: front-left, renderer: cycles, accuracy: 2, realism: 2}
+  - {camera: front-left, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: front-low, renderer: cycles, accuracy: 2, realism: 2}
   - {camera: front-low, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: front-high, renderer: cycles, accuracy: 2, realism: 2}
@@ -22,6 +22,27 @@ comparisons:
 [Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
 Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options.
+
+## Registered comparisons at 812a84b
+
+The returning independent reviewer used General judge v1, inspecting the unmarked renders before the sources. Repeat the camera and lighting procedure below with the [camera register](cameras.json). The street exterior remains **2 / 2 / 3**. The glass change applies to WebGL.
+
+The reviewer also checked eight exterior angles, the open panels and sampled motion poses. The sweep cleared 2,161 motion samples and 63 opening combinations. These tests establish clearance only.
+
+### Front
+
+The Erben frames now inform construction. The wheel fits remain as recorded below. Three separate checks at the badge, plate and near fog lamp average 11.77 px (high) and 12.59 px (low), reaching 14.90 and 14.48 px. Rejha 01 is a separate estate, previously seen as a thumbnail. At 1032 × 580 its wheel marks average 0.70 px and reach 2.11 px. Its three nose checks average 18.24 px and reach 25.12 px. Wheel options and camera perspective leave the overhang uncertain.
+
+- **High · Erben A.** In Cycles the parked blades follow the glass. The pale projector catches the eye and the nose still crosses the frame edge. WebGL agrees on the lower intake but shows a grey windscreen and outlined lamp rings with the same crop error.
+- **Low · Erben B.** The reshaped corners wrap better in Cycles. The shallow fog lamp and roughly 25 px excess projection remain visible. WebGL has the same projection issue despite good grille placement. The dark glass and rippled reflections give away the doors.
+- **Left · Rejha 01.** Cycles agrees on lamp layout. White reflections and flat projectors stand out. The nose clips and the alloys appear small. In WebGL the bonnet creases agree but the screen reflection ends abruptly above shallow lamp interiors. The same crop discrepancy persists.
+
+### Rear and side
+
+The fits and limitations below still apply.
+
+- **Rear · LS-PH-OCTAVIA-2.** In Cycles the hatch and filler agree. Striped lamps and a dark slit aft of the wheel draw attention to the upright pillar. WebGL shows less of the cabin, but blocky lamp faces, thin reflectors and the same pillar stand out.
+- **Side · LS-OCTAVIA-2014.** In Cycles the stance agrees while the slit recurs. The tail looks short and the lamp return narrow. WebGL follows the window line, but uneven reflections and broken-looking seams draw attention to the abrupt taper.
 
 ## Registered comparisons at d8c10ab
 

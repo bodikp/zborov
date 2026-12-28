@@ -1,5 +1,5 @@
 ---
-revision: d8c10ab
+revision: 812a84b
 achieved:
   accuracy: 2
   realism: 2
@@ -14,6 +14,14 @@ comparisons:
 [Brief](brief.md) · [Selected evidence](evidence.json) · [Reference limits and checks](../../../../evidence/collections/transport/README.md)
 
 Keep object.vehicle.ro as a parked exterior example in the Asset Lab. No local service, plate or chassis attribution is established.
+
+## Registered comparisons at 812a84b
+
+The returning independent reviewer used General judge v1, inspecting the unmarked renders before the sources. Repeat the camera and lighting procedure below with the [camera register](cameras.json). The street exterior remains **2 / 2 / 3**. The glass change applies to WebGL.
+
+### Driver side · VHC-IMHD-23720
+
+The static GLB matches the previous Cycles input byte for byte. The same controls and limitations below apply. The Cycles frame agrees on all eight window bays but the wheel centres look alike where the photograph shows a deeper rear hub. WebGL follows the window spacing. The stronger glass reflections darken the cabin, though the row of outlined seats and identical wheel centres still draw attention.
 
 ## Registered comparisons at d8c10ab
 
