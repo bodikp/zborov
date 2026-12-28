@@ -1,5 +1,5 @@
 ---
-revision: 88822d5
+revision: 446d605
 achieved:
   accuracy: 2
   realism: 2
@@ -24,3 +24,9 @@ Accuracy 2 reflects the documented envelope and unresolved section and variant d
 An independent Codex reviewer inspected the original unmarked views before reference comparison. The returning reviewer knew the earlier decisions. Earlier check material informed revisions. Eleven further photographs across the fleet were withheld until 88822d5. The three subsequent Dolní Kalná close-ups were consulted for the 1203 revision. See the collection for crops, specimen overlap and later use in revisions. No photographic camera has a registered fit.
 
 Seven Blender 4.3 Cycles views use Urban Street 02, Asphalt 02 and a repositioned sun. The two 52 mm perspectives use 1000 × 550 at 12 samples. Five orthographic views use 660 × 363 at 5 samples. The studio script uses thin dielectric glass with angle-dependent reflection and a clear coat on enamel and ivory. The portable GLB uses alpha transparency and standard metallic-roughness materials. Intel Open Image Denoise was applied in sRGB. Paving and background are part of the inspection setup.
+
+## Parked exterior recheck
+
+The corrected grille rim and lettering remain visible over the raised panel. Tyres meet the paving. The stowed collector assembly remains incompletely verified.
+
+The same independent reviewer examined 59 unmarked Cycles views across the fleet at 44f6722 and four follow-up views covering the 14Tr, 1203 and handcart at 446d605. The other five exports were byte-identical. The rendering setup replaces the glass shader, so these views cannot verify browser opacity. This score excludes the simulated driving exercise.
