@@ -53,9 +53,9 @@ function tracery(f,span,spring,rise,z,lights){
   smallArch(f,0,spring+.625*rise,z,.32*span,.228*rise,.035);
 }
 
-export function recessedBay(f,{width,lo,hi,sill,head,span,rise,lights=2,transom,depth=.43},pattern=tracery){
+export function recessedBay(f,{width,lo,hi,sill,head,span,rise,lights=2,transom,depth=.43,glaze,sillDrop=.17},pattern=tracery){
   const half=span/2,spring=head-rise,margin=.32;
-  const opening=half+margin,foot=sill-.17;
+  const opening=half+margin,foot=sill-sillDrop;
   f.pane(ashlar,pale,0,(lo+foot)/2,0,width,foot-lo);
   f.box('bandStone',trim,0,foot-.04,.02,2*opening+.06,.095,.14);
   // Each profile step runs from the foot up the jamb, then turns along
@@ -83,14 +83,15 @@ export function recessedBay(f,{width,lo,hi,sill,head,span,rise,lights=2,transom,
       f.box(stone,trim,s*(half+d),(spring+sill)/2,z,.081,spring-sill,.083);
     }
   }
-  f.arch('glass',0x536173,0,sill,-depth,span,head-sill,rise);
+  if(glaze)glaze(f,{span,sill,spring,rise,depth});
+  else f.arch('glass',0x536173,0,sill,-depth,span,head-sill,rise);
   const z=.076-depth;
   for(let i=1;i<lights;i++)f.box(stone,pale,span*(i/lights-.5),(sill+spring)/2,z,.109,spring-sill,.189);
   if(transom){
     f.box(stone,base,0,transom,z+.117,span+.37,.25,.486);
     f.box(stone,trim,0,transom+.113,z+.178,span+.43,.091,.506);
   }
-  for(let y=sill+.714;y<spring-.15;y+=.714){
+  if(!glaze)for(let y=sill+.714;y<spring-.15;y+=.714){
     if(!transom||Math.abs(y-transom)>.24)f.box('metal',0x544a40,0,y,.024-depth,span,.038,.039);
   }
   pattern(f,span,spring,rise,z,lights);

@@ -22,7 +22,7 @@ export function construction({exteriorFinishes}={}){
     u.normalize();v.crossVectors(n,u);
     // Separate only finishes with a different exterior recipe. Keep
     // hit-test material names and the original triangle runs intact.
-    const outside=exteriorFinishes?.has(name)&&partId?.includes('.exterior.');
+    const outside=exteriorFinishes&&partId?.includes('.exterior.')&&exteriorFinishes(name,partId);
     const key=outside?'outside/'+name:name;
     let batch=groups.get(key);
     if(!batch)groups.set(key,batch={name,outside,positions:[],colors:[],uv:[],indices:[]});

@@ -43,7 +43,7 @@ test('the cross and three-dot shield alternate on the same course',()=>{
 test('cathedral ashlar keeps the original tower lining independent',async()=>{
   const {civicLibrary}=await import('../assets/materials/civic.js');
   const {partAt}=await import('../assets/architecture/batch.js');
-  const batch=construction({exteriorFinishes:new Set(['dressedCourse'])});
+  const batch=construction({exteriorFinishes:name=>name==='dressedCourse'});
   const wall=(path,z)=>{
     batch.part('cathedral.'+path);
     batch.quad('dressedCourse',0xffffff,[0,0,z],[4.8,0,z],[4.8,4,z],[0,4,z]);
@@ -81,4 +81,24 @@ test('the wide west bay beside the south porch ends in an unpaired light',async(
     .intersectObject(group);
   assert(probe(2).length&&probe(4).length);
   for(let j=0;j<5;j++)assert.equal(probe(j+.5).length,0);
+});
+
+test('the axial choir window carries fourteen panels and thirteen saddle bars on each light',async()=>{
+  const {choirFacet}=await import('../assets/architecture/ke-elisabeth-choir.js');
+  const {elevation}=await import('../assets/architecture/stonework.js');
+  const batch=construction(),group=new Group();
+  batch.part('cathedral.exterior.apse');
+  choirFacet(batch,elevation(batch),4,3.54,73.4,-11.27);
+  batch.finish(group);
+  const probe=(x,y)=>new Raycaster(new Vector3(x,y,1),new Vector3(0,0,-1),0,2)
+    .intersectObject(group)[0];
+  const h=(19.948-2.375-5.02)/14;
+  for(let j=0;j<14;j++){
+    for(const k of [-1,0,1]){
+      const x=.679*k;
+      assert.match(probe(x,5.02+h*(j+.5)).object.name,/ · glass$/);
+      if(j)assert.match(probe(x,5.02+h*j).object.name,/ · metal$/);
+    }
+  }
+  assert.match(probe(0,4.76).object.name,/ · bandStone$/);
 });

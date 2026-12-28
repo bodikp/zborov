@@ -142,13 +142,39 @@ function choirHead(f,span,spring,rise,z){
   foil(0,1.743,.391,0);
 }
 
+// Fourteen panels between the steep sill and the three arches.
+// Map the outer face in panel coordinates so no motif straddles a
+// mullion. The inward painted lights have their own geometry and UVs.
+function choirPanes(f,{span,sill,spring,rise,depth}){
+  const bars=14,pitch=span/3,h=(spring-sill)/bars,z=-depth;
+  f.arch('glass',0x6a7490,0,spring,z,span,rise,rise);
+  for(let j=0;j<bars;j++){
+    const y=sill+j*h;
+    if(j)f.box('metal',0x342f30,0,y,z+.025,span,.045,.048);
+    for(let k=0;k<3;k++){
+      const x=(k-1.5)*pitch;
+      const tint=[0x79879e,0x718297,0x8792a5,0x7a8b9a][(j*7+k)%4];
+      const uv=(u,v)=>[.8*(k+u),1.2*(j+v)];
+      f.quad('glass',tint,[x,y,z],[x+pitch,y,z],[x+pitch,y+h,z],[x,y+h,z],1,
+        [uv(0,0),uv(1,0),uv(1,1),uv(0,1)]);
+      for(const sign of [-1,1])
+        f.box('metal',0x615448,x+pitch*(.5+sign*.369),y+h/2,z+.009,.014,h,.018);
+    }
+  }
+  // The fillet on each mullion projects in front of the saddle bars.
+  for(const sign of [-1,1]){
+    f.box(carved,trim,sign*pitch/2,(sill+spring)/2,z+.175,.052,spring-sill,.056);
+    f.box(band,pale,sign*pitch/2,sill+.042,z+.073,.16,.084,.265);
+  }
+}
+
 export function choirFacet(batch,f,i,w,x,z){
   // The first straight run is split by the extra support beside the
   // stair turret. Only its eastern half opens into the sanctuary.
   const start=i===1?2.254:0;
   if(i<6){
     const g=elevation(batch,(u,y,d)=>f.point(u+start/2,y,d));
-    recessedBay(g,{width:w-start,lo:0,hi:23.36,sill:4.6,head:19.948,
+    recessedBay(g,{width:w-start,lo:0,hi:23.36,sill:5.02,sillDrop:.59,head:19.948,glaze:choirPanes,
       span:Math.min(2.037,(w-start)*.588),lights:3,rise:2.375,depth:.385},choirHead);
     if(start){
       f.pane(stone,pale,(start-w)/2,11.68,0,start,23.36);

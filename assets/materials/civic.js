@@ -1,5 +1,6 @@
 // Additional metric finishes for urban and ecclesiastical architecture.
 // Keep asset-specific pigment in the geometry, except for the glazed mosaic.
+import {choirGlass} from './elisabeth-choir-glass.js';
 import {ashlarRepeat,elisabethMasonry} from './elisabeth-masonry.js';
 import {elisabethRoof} from './elisabeth-roof.js';
 import {glassField,heraldicField} from './painted-glass.js';
@@ -234,10 +235,15 @@ export function civicLibrary(){
       if(!def)continue;
       const mosaic=group.name==='St Elisabeth'&&key==='glazedScale';
       const ashlar=mesh.geometry.userData.exteriorFinish&&key==='dressedCourse'&&group.name==='St Elisabeth';
-      const recipe=mosaic?'elisabethRoof':ashlar?'elisabethMasonry':key;
+      const choir=exteriorGlass&&mesh.geometry.userData.exteriorFinish;
+      const recipe=choir?'choirGlass':mosaic?'elisabethRoof':ashlar?'elisabethMasonry':key;
       const repeat=ashlar?ashlarRepeat:def.repeat;
       if(!cache.has(recipe)){
-        const tile=ashlar?elisabethMasonry():mosaic?elisabethRoof(makeTile(def.base,{n:1024,seed:317})):civicTile(key,def.size??256);
+        let tile;
+        if(choir)tile=choirGlass();
+        else if(ashlar)tile=elisabethMasonry();
+        else if(mosaic)tile=elisabethRoof(makeTile(def.base,{n:1024,seed:317}));
+        else tile=civicTile(key,def.size??256);
         cache.set(recipe,surfaceMaps(tile));
       }
       const uv=mesh.geometry.attributes.uv;
@@ -248,6 +254,12 @@ export function civicLibrary(){
       if(exteriorGlass){
         // Reflections with a subdued lead network seen from outside.
         // Leave the illuminated, inward-facing panels independent.
+        if(choir){
+          m.color.setScalar(1.24);
+          m.normalScale.setScalar(.7);
+          m.roughness=.39;
+          continue;
+        }
         m.color.setScalar(1.45);
         m.normalScale.setScalar(.31);
         m.roughness=.49;

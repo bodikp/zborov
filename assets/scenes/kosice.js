@@ -417,7 +417,8 @@ export function compose({materials=true,placed}={}){
   layer('Alžbetina · context',westernApproach);
   layer('St Michael',buildMichael).userData.assetId=michaelId;
   layer('Urban Tower',urbanTower);
-  layer('St Elisabeth',buildElisabeth,new Set(['dressedCourse'])).userData.assetId=elisabeth.assetId;
+  layer('St Elisabeth',buildElisabeth,(name,id)=>
+    name==='dressedCourse'||(name==='glass'&&id.endsWith('.exterior.apse'))).userData.assetId=elisabeth.assetId;
   cathedralStone(parts['St Elisabeth']);
   const park=new T.Group();group.add(park);parts.Trees=park;
   // Reuse three crowns across the mapped positions. Sizes and species are illustrative.
