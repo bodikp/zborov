@@ -75,11 +75,11 @@ export function motorVehicle(key){
   const amber=mat('indicator',0xeb720b,.22,.27), red=mat('stop light',0x9f0705,.2,.3);
   const lamp=mat('headlamp lens',0xe1dfc7,.15,.33);
   const diffuser=mat('prismatic cover',0xd4e0dd,.11,.15);
-  Object.assign(diffuser,{transparent:true,opacity:.29,depthWrite:false});
+  Object.assign(diffuser,{transparent:true,opacity:.21,depthWrite:false});
   const reflector=mat('headlamp reflector',0xe5dfce,.19,.83);
   // Neutral daylight glazing. Use a dielectric highlight instead of metallic tint.
   const glass=mat('safety glass',0x475f66,.039,.04);
-  Object.assign(glass,{transparent:true,opacity:.363,depthWrite:false});
+  Object.assign(glass,{transparent:true,opacity:karosa?.277:.325,depthWrite:false});
   const white=mat('lettering',0xf2ebd4);
   function add(g,m,p=[0,0,0]){
     if(g.index)g=g.toNonIndexed();
@@ -112,7 +112,7 @@ export function motorVehicle(key){
   }
   // Smooth corners across the front, both sides and rear. Map a square
   // corner to a circular quadrant, leaving the middle of each panel flat.
-  const corner=van?.347:modern?.118:rto?.848:.485;
+  const corner=van?.347:modern?.118:rto?.869:.485;
   function skin(x,y,z,offset=0){
     const f=clamp((y-sill)/(lintel-sill));
     const tuck=clamp((bottom+.28-y)/.28)**2*.04;
@@ -286,7 +286,12 @@ export function motorVehicle(key){
       for(const y of [.871,1.175])panel(fn,-nose,nose,y,y+.018,paint,.014,80);
       bar(fn(1.62,sill,.01),fn(1.62,lintel,.01),.012,dark);
     }else if(s<0){
-      bays(-limit,limit,ro?9:8);
+      if(ro){
+        // Short cab light, followed by the broader passenger lights.
+        bays(-limit,-limit+1.04,1);
+        bays(-limit+1.04,limit-.953,7);
+        bays(limit-.953,limit,1);
+      }else bays(-limit,limit,8);
       const x=front+.68;
       if(!modern){
         for(const u of [x,x+.41])bar(fn(u,bottom+.1,.016),fn(u,sill,.016),.007,dark);
@@ -487,7 +492,7 @@ export function motorVehicle(key){
       const z=s*(van?.455:.727), y=van?.948:1.44;
       const pair=karosa&&i>0, bw=pair?.368:van||i===0?.456:.762;
       for(const center of pair?[z-.193,z+.193]:[z]){
-        const rise=(karosa?.511:van?.438:.417)+.006*Math.sin(7*x+center);
+        const rise=(karosa?.511:van?.438:.417)+.013*Math.sin(7*x+center);
         const recline=karosa?.157:van?.102:.058;
         const back=new RoundedBoxGeometry(.105,rise,bw,2,.045);
         back.rotateZ(recline);
@@ -585,8 +590,8 @@ export function motorVehicle(key){
       if(round){
         // A recessed reflector, filament shield and vertically fluted lens.
         const r=van?.088:karosa?.098:ro?.094:.119;
-        const pole=end(1)(z,h,0), x=van?nose+.039:karosa?nose+.068:pole[0]+.076;
-        const axis=vec([1,0,rto?t*.177:0]).normalize();
+        const pole=end(1)(z,h,0), x=van?nose+.039:karosa?nose+.068:pole[0]+(rto?.047:.076);
+        const axis=vec([1,0,rto?t*.31:0]).normalize();
         const at=(u,v,d)=>[x+d*axis.x-u*axis.z,h+v,pole[2]+d*axis.z+u*axis.x];
         bar(at(0,0,-.128),at(0,0,-.031),r+.023,dark,40);
         for(const [size,d,m] of [[.016,-.018,dark],[.01,-.003,chrome]]){
@@ -612,6 +617,12 @@ export function motorVehicle(key){
         }
         add(new T.SphereGeometry(.019,14,8),lamp,at(0,0,-.013));
       }else{
+        // Recess the lenses into the raised 14Tr front pressing.
+        if(t>0){
+          face(1,0,.872,2.26,.412,.057,paint,.029);
+          face(1,0,.872,2.206,.369,.048,cream,.032);
+          face(1,0,.487,1.256,.126,.014,dark,.046);
+        }
         face(1,z,h,w+.045,w*.51+.045,.041,dark,.033);
         face(1,z,h,w,w*.52,.025,chrome,.043);
         face(1,z,h,w-.037,w*.52-.037,.02,lamp,.054);
@@ -656,7 +667,7 @@ export function motorVehicle(key){
   const gy=van?.621:karosa?1.218:trolley?1.021:ro?1.013:.991;
   const gw=van?.977:trolley?.335:karosa?1.53:ro?1.075:1.214;
   const gh=van?.197:trolley?.104:karosa?.207:ro?.703:.652;
-  const gr=rto?.202:van?.076:.045;
+  const gr=rto?.263:van?.076:.045;
   if(!van)face(1,0,gy,gw+.059,gh+.059,gr+.024,chrome,.025);
   face(1,0,gy,gw,gh,gr,dark,.039);
   if(ro||rto||van){
@@ -740,7 +751,10 @@ export function motorVehicle(key){
   if(van){
     // Dolní Kalná 4810 shows a black horizontal grille, offset name
     // strip and independent selective-yellow auxiliary lamps.
-    face(1,0,.622,1.399,.208,.101,dark,.021);
+    face(1,0,.622,1.468,.283,.129,paint,.025);
+    face(1,0,.622,1.399,.208,.101,dark,.03);
+    loop(range(37,i=>end(1)((i-18)*.036,.766-.012*((i-18)/18)**4,.035)),.01,paint,false);
+    for(const t of sides)face(-1,t*.145,.955,.033,.058,.008,chrome,.031);
     const yellow=mat('fog lamp glass',0xf4c62e,.173,.28);
     for(const s of sides){
       const z=s*.377;
