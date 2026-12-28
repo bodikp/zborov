@@ -159,7 +159,7 @@ export function buildModern(batch,h,{point=(...v)=>v,floor=-.18,height}={}){
     }
   }
   roof(base,{length:long,depth:across,front:e,peak:e+rise,clip:hip?1:p.clip,
-    cover:p.material,tone:h.tone,folds:p.material==='standing'&&h.id,party:p.party,trimEnds:p.party?.02:p.join?.075:.36});
+    cover:p.material,tone:h.tone,folds:p.material==='standing'&&h.id,party:p.party,trimEnds:p.party?.000001:p.join?.075:.36});
   for(const sign of [-1,1])downpipe(base.at(0,0,sign*across/2,sign===1?0:Math.PI),-long/2+.12,e,.36+.062);
   if(p.dormers&&rise>1.37){
     const m=p.dormers,y=e+rise*.20;

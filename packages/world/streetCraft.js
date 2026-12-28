@@ -144,7 +144,13 @@ export function detailStreet(maps,group,fences,tree){
  residential=false
  // Cemetery along road 77. Stone surfaces use the 15 cm aerial grid.
  const belt=[[388.49,121.05],[396.24,107.79],[407.67,90.66],[411.91,78.4],[410.39,61.27],[416.99,39.66],[434.75,-8.98],[444.34,-20.22],[447.45,-30.23],[449.96,-50.22],[451.11,-50.3],[455.13,-52.72],[487,-67.8]]
- for(let i=1;i<belt.length;i++)if(i!==11)fence(belt[i-1],belt[i],'wire',1.21)
+ for(let i=1;i<belt.length;i++)if(i!==11){
+   const segment=()=>fence(belt[i-1],belt[i],'wire',1.21)
+   // The final survey segment duplicates the forecourt barrier and
+   // isolates the paved entrance from the pavement.
+   if(fitted&&i===belt.length-1)P.reserve(segment)
+   else segment()
+ }
  burialGrounds(P,fence,tree)
  P.zone(100)
  // Direction boards at the bend.

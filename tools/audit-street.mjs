@@ -18,7 +18,7 @@ import {propertyPose,panorama,walkPose,rangeAt,entrancePose} from '../packages/w
 import {estates} from '../packages/world/valley.js'
 import {at} from '../packages/world/atlas.js'
 import {accessPlan,accessRecords} from '../packages/world/streetAccess.js';
-import {H} from '../packages/world/land.js';
+import {H,surveySurface} from '../packages/world/land.js';
 import {support} from '../packages/world/walker.js'
 T.TextureLoader.prototype.load=(path,loaded)=>{
  const t=new T.Texture({width:1,height:1})
@@ -41,6 +41,9 @@ for(const {geometry,quads} of accessRecords(()=>true,true)){
      assert(tri.getNormal(new T.Vector3()).y>.9,'Inverted access surface')
      const v=tri.getMidpoint(new T.Vector3())
      assert(v.y>H(v.x,v.z),'Paving below grade')
+     for(const q of [v,...[tri.a,tri.b,tri.c].map((p,i)=>p.clone().lerp([tri.b,tri.c,tri.a][i],.5))]){
+       assert(q.y>surveySurface(q.x,q.z),'Paving under rendered terrain at '+q.toArray())
+     }
    }
    paving++
  }
@@ -159,7 +162,7 @@ const report=fronts.summary
 assert.equal(report.gates,15)
 assert.equal(report.windows+report.doors,0) // No residual authored apertures.
 console.log('Garden after path clearance',report)
-assert(report.shrubs===173&&fronts.ids.size>0&&report.detailBytes<28*1024*1024)
+assert(report.shrubs===179&&fronts.ids.size>0&&report.detailBytes<28*1024*1024)
 assert(enhanced.source.count<original.source.count)
 assert(enhanced.source.base.every(Number.isFinite))
 fronts.root.traverse(o=>{

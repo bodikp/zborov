@@ -56,7 +56,7 @@ for(const p of properties.values()){
    const us=p.ring.map(([i,j])=>(i-x)*cos(a)-(j-z)*sin(a))
    const width=max(...us.map(abs)),sign=Math.sign(max(...us)+min(...us))
    const [cx,cz]=lotPoint({x:(x+u)/2,z:(z+v)/2,a},sign*width/2,0)
-   Object.assign(p,{x:cx,z:cz,w:width-.04,d:Math.hypot(u-x,v-z),a,pair:q.id,s:nearest(cx,cz).s,side:nearest(cx,cz).side})
+   Object.assign(p,{x:cx,z:cz,w:width-1e-6,d:Math.hypot(u-x,v-z),a,pair:q.id,s:nearest(cx,cz).s,side:nearest(cx,cz).side})
  }
 }
 // Review against the registered 15 cm 2025 aerial tiles, facing the street.

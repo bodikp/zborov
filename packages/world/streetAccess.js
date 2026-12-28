@@ -2,7 +2,7 @@
 // them intact in the survey and replace them only in the 2026 draw list.
 import * as T from 'three'
 import {at,grid} from './atlas.js'
-import {H} from './land.js'
+import {H,surveySurface} from './land.js'
 import {station,curbHeight} from './roads.js'
 import {nearest} from './streetRoute.js'
 import {properties,apron,lotPoint} from './duklianska2026.js'
@@ -130,10 +130,13 @@ function currentAccess(){
  }
  // Wide driveway mouths and soil tracks are excluded from fences too.
  for(const [s,t,d,width] of [[481,480,26,3.12],[446,445,-25,2.39],[518,517,-32,3.1],
-   [332,335,-22,3.12],[649,650,-38,3.2],[181,181,26,3.3]]){
+   [649,650,-38,3.2],[181,181,26,3.3]]){
    const sign=Math.sign(d)
    add([s-width/2,s+width/2,sign*6.75],width,[across(t,d,width)])
  }
+ // The adjacent garage (way 51103365) opens onto the road. Keep
+ // the bridge parapet uninterrupted where a former track crossed it.
+ add([145.34,148.82,-5],3.34,[across(147.08,-6.48,3.34)])
  const parking=[across(mid(gates.drive28),-7.52,3.4),across(mid(gates.drive28),-8.66,3.4)]
  add(gates.drive28,3.4,[...parking,across(mid(gates.drive28),-11.6,3.4)])
  add(gates.drive29,3.4,[across(189,-9.6,3.4)])
@@ -219,7 +222,7 @@ export function accessRecords(accept,residential=true){
        const row=fractions.map(t=>{
          if(positive&&!previous&&!link)return sidewalk(start+t*width)
          const [x,z]=at(...mix(mix(...a,t),mix(...b,t),j/steps))
-         let y=H(x,z)+.036
+         let y=(residential?Math.max(H(x,z),surveySurface(x,z)):H(x,z))+.036
          if(!previous&&!link)y-=.016
          if(foot&&k===sections.length-1)y+=(Math.max(level,y)-y)*j/steps
          return [x,y,z]
@@ -296,7 +299,7 @@ export function clearSpans(a,b,radius=.25){
  const spans=[]
  let t=0
  for(const [i,j] of [...gaps,[1,1]]){
-   if((i-t)*length(a,b)>.55)spans.push([mix(a,b,t),mix(a,b,i)])
+   if((i-t)*length(a,b)>1.6)spans.push([mix(a,b,t),mix(a,b,i)])
    t=Math.max(t,j)
  }
  return spans
