@@ -24,6 +24,36 @@
       "id": "VHC-S1203-CHECK",
       "use": "support",
       "limits": "Withheld for e289770 then consulted during revision. Compare shape, window spacing and trim. Vehicle subseries and location may differ."
+    },
+    {
+      "id": "VHC-S1203-E375",
+      "use": "support",
+      "limits": "Exterior and trim only. Same event series as P1, not an independent measurement."
+    },
+    {
+      "id": "VHC-S1203-E387",
+      "use": "support",
+      "limits": "Exterior and trim only. Same event series as P1, not an independent measurement."
+    },
+    {
+      "id": "VHC-S1203-E428",
+      "use": "support",
+      "limits": "Exterior and trim only. Same event series as P1, not an independent measurement."
+    },
+    {
+      "id": "VHC-S1203-E437",
+      "use": "support",
+      "limits": "Exterior and trim only. Same event series as P1, not an independent measurement."
+    },
+    {
+      "id": "VHC-S1203-E439",
+      "use": "support",
+      "limits": "Exterior and trim only. Same event series as P1, not an independent measurement."
+    },
+    {
+      "id": "VHC-S1203-E440",
+      "use": "support",
+      "limits": "Exterior and trim only. Same event series as P1, not an independent measurement."
     }
   ],
   "gap": "No measured local vehicle, registered camera or factory body sections. Rear fittings, details behind glazing and finish condition partly inferred."

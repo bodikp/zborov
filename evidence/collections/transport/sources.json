@@ -570,6 +570,108 @@
       "credit": "imhd.sk, original photographer as credited by gallery",
       "license": "Reference only. No media redistributed.",
       "notes": "Gallery thumbnail inspected."
+    },
+    {
+      "id": "VHC-S1203-E375",
+      "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda-1203-BusStandard_Doln%C3%AD-Kaln%C3%A1-P1040375.jpg",
+      "title": "Bus Standard P1040375",
+      "type": "photo",
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Škoda 1203",
+        "object.vehicle.s1203"
+      ],
+      "date": null,
+      "credit": "Wikimedia Commons, see linked file page",
+      "license": "No redistribution. Reference only.",
+      "notes": "Event thumbnail, different trims in the same series."
+    },
+    {
+      "id": "VHC-S1203-E387",
+      "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda-1203-BusStandard_Doln%C3%AD-Kaln%C3%A1-P1040387.jpg",
+      "title": "Bus Standard P1040387",
+      "type": "photo",
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Škoda 1203",
+        "object.vehicle.s1203"
+      ],
+      "date": null,
+      "credit": "Wikimedia Commons, see linked file page",
+      "license": "No redistribution. Reference only.",
+      "notes": "Event thumbnail, different trims in the same series."
+    },
+    {
+      "id": "VHC-S1203-E428",
+      "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda-1203-BUS-Standard_Doln%C3%AD-Kaln%C3%A1-P1040428.jpg",
+      "title": "Bus Standard P1040428",
+      "type": "photo",
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Škoda 1203",
+        "object.vehicle.s1203"
+      ],
+      "date": null,
+      "credit": "Wikimedia Commons, see linked file page",
+      "license": "No redistribution. Reference only.",
+      "notes": "Event thumbnail, different trims in the same series."
+    },
+    {
+      "id": "VHC-S1203-E437",
+      "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda-1203-BusStandard_Doln%C3%AD-Kaln%C3%A1-P1040437.jpg",
+      "title": "Bus Standard P1040437",
+      "type": "photo",
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Škoda 1203",
+        "object.vehicle.s1203"
+      ],
+      "date": null,
+      "credit": "Wikimedia Commons, see linked file page",
+      "license": "No redistribution. Reference only.",
+      "notes": "Event thumbnail, different trims in the same series."
+    },
+    {
+      "id": "VHC-S1203-E439",
+      "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda-1203-BusStandard_Doln%C3%AD-Kaln%C3%A1-P1040439.jpg",
+      "title": "Bus Standard P1040439",
+      "type": "photo",
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Škoda 1203",
+        "object.vehicle.s1203"
+      ],
+      "date": null,
+      "credit": "Wikimedia Commons, see linked file page",
+      "license": "No redistribution. Reference only.",
+      "notes": "Event thumbnail, different trims in the same series."
+    },
+    {
+      "id": "VHC-S1203-E440",
+      "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda-1203-BusStandard_Doln%C3%AD-Kaln%C3%A1-P1040440.jpg",
+      "title": "Bus Standard P1040440",
+      "type": "photo",
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Škoda 1203",
+        "object.vehicle.s1203"
+      ],
+      "date": null,
+      "credit": "Wikimedia Commons, see linked file page",
+      "license": "No redistribution. Reference only.",
+      "notes": "Event thumbnail, different trims in the same series."
     }
   ]
 }

@@ -12,13 +12,17 @@ Run `node tools/check-vehicle-profiles.mjs <private directory>` with the origina
 
 | Model | Input name | imhd.sk illustration | Source pixels | Overlap |
 | --- | --- | --- | --- | --- |
-| RO | im182.pic | 00000200 | 426 × 121 | 87.52% |
-| RTO | im48.pic | 00000195 | 432 × 126 | 91.91% |
+| RO | im182.pic | 00000200 | 426 × 121 | 87.36% |
+| RTO | im48.pic | 00000195 | 432 × 126 | 92.16% |
 | C 734 | im55.pic | 00001127 | 442 × 123 | 87.53% |
-| 14Tr | im33.pic | 00000376 | 454 × 221 | 94.20% |
+| 14Tr | im33.pic | 00000376 | 454 × 221 | 94.31% |
 
 The drawings are illustrations, without a consistent scale between dimension chains. For example the RO axle span of about 229 pixels gives 42.4 pixels per metre, which would put the 10.4 m body at 441 pixels, wider than the entire 426 pixel image. Preserve the published wheelbase and envelope. Outer-mask agreement cannot establish the position of windows or internal detail. Confirm against factory sections and physical measurements before treating the profiles as verified.
 
 ## Changes after the first assessment
 
 The CHECK images became supporting evidence after e289770. Additional imhd.sk gallery views distinguish the small single RO rear window from the wider divided RTO glazing, the C 734's rear stripe breaks and the two 14Tr retrievers. A restored coach, test trolleybus or fleet repaint cannot establish all fittings on a production example. Roof plans, date-specific lamps, actual plates and operating routes remain uncertain.
+
+### Škoda 1203 perspective study
+
+VHC-S1203-P1 was inspected again at 2400 × 1600. The EXIF lists a 61 mm equivalent lens. At 900 × 600, the visible hub centres are near (417,442) and (682,404), and headlamps near (261,377) and (102,366). A pinhole trial at 1525 px focal length left individual errors of tens of pixels once roof corners were included. In particular the near side door jamb was too far aft. The revised body moves the jamb forward, adds the bonnet shoulder and sun visor, and follows the photographed wheel arch cut. The image is oblique, so do not treat it as an orthographic or a verified match. The additional event views show alternative trim. No exact local vehicle or livery is claimed.

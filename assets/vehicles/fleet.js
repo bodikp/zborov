@@ -24,6 +24,32 @@ const rounded=(x,y,w,h,r)=>{
   return path;
 };
 
+// A repeatable metre-scale mix of washed paint, vertical grime and fine grit.
+// The same texture crosses panel seams. Ground spray is baked separately.
+function roadFilm(){
+  const n=512, texels=new Uint8Array(4*n*n);
+  let seed=1807;
+  const random=()=> (seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
+  const streak=range(n,()=>random()**5);
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+    const u=2*pi*i/n,v=2*pi*j/n;
+    const drip=streak[i]*(.51+.49*Math.sin(v*3+u));
+    const fleck=random()>.998?random()*67:0;
+    const cloud=Math.sin(3*u+Math.cos(v*2))+Math.sin(v*4+u*8);
+    const loss=5+cloud*1.9+random()*4+drip*7+fleck;
+    texels.set([255-loss*.8,255-loss,255-loss*1.19,255],(j*n+i)*4);
+  }
+  const t=new T.DataTexture(texels,n,n);
+  t.name='rain streaks';
+  t.wrapS=t.wrapT=T.RepeatWrapping;
+  t.colorSpace=T.SRGBColorSpace;
+  t.generateMipmaps=true;
+  t.minFilter=T.LinearMipmapLinearFilter;
+  t.magFilter=T.LinearFilter;
+  t.needsUpdate=true;
+  return t;
+}
+
 export function motorVehicle(key){
   const [length,width,height,base,over]=fleet[key];
   const van=key==='s1203', ro=key==='ro', rto=key==='rto', trolley=key==='tr14', karosa=key==='c734';
@@ -45,10 +71,11 @@ export function motorVehicle(key){
   const steel=mat('pressed steel',0x797975,.48,.5);
   const dark=mat('seals',0x151719,.72,0), tyre=mat('tyres',0x302f2c,.88,0);
   const interior=mat('upholstery',modern?0x394755:0x693a26,.78,0);
+  paint.map=cream.map=roadFilm();
   const amber=mat('indicator',0xeb720b,.22,.27), red=mat('stop light',0x9f0705,.2,.3);
   const lamp=mat('headlamp lens',0xe1dfc7,.15,.33);
-  const glass=mat('smoked safety glass',0x31464e,.062,.48);
-  Object.assign(glass,{transparent:true,opacity:.565,depthWrite:false});
+  const glass=mat('smoked safety glass',0x415766,.093,.78);
+  Object.assign(glass,{transparent:true,opacity:.526,depthWrite:false});
   const white=mat('lettering',0xf2ebd4);
   function add(g,m,p=[0,0,0]){
     if(g.index)g=g.toNonIndexed();
@@ -81,12 +108,14 @@ export function motorVehicle(key){
   }
   // Smooth corners across the front, both sides and rear. Map a square
   // corner to a circular quadrant, leaving the middle of each panel flat.
-  const corner=van?.314:modern?.118:rto?.709:.443;
+  const corner=van?.347:modern?.118:rto?.775:.485;
   function skin(x,y,z,offset=0){
     const f=clamp((y-sill)/(lintel-sill));
     const tuck=clamp((bottom+.28-y)/.28)**2*.04;
     const inset=van?.105*f:modern?.013*f:.074*f;
-    const slope=(van&&x>0?.129*clamp((y-.805)/.389):0)+(x>0?(van?.284:ro?.197:rto?.238:.077):(van?.145:modern?.043:.205))*f;
+    // Compound van nose, with a scuttle ledge below the inclined glass.
+    const hood=van&&x>0 ? .145*(1-Math.sqrt(1-clamp((y-.765)/.36)**2))+.091*clamp((y-1.125)/.05) : 0;
+    const slope=hood+(x>0?(van?.188:ro?.197:rto?.238:.077):(van?.145:modern?.043:.205))*f;
     let u=Math.abs(x),v=Math.abs(z);
     const a=Math.max(0,u-nose+corner),b=Math.max(0,v-W+corner);
     if(a&&b){
@@ -99,7 +128,7 @@ export function motorVehicle(key){
   const end=s=>(z,y,o=0)=>skin(s*nose,y,z,o);
   function panel(fn,l,r,b,t,m,o=0,steps=1){
     if(t<=b||r<=l)return;
-    const g=new T.PlaneGeometry(r-l,t-b,steps,Math.max(1,Math.ceil((t-b)*6)));
+    const g=new T.PlaneGeometry(r-l,t-b,steps,Math.max(1,Math.ceil((t-b)*(van?24:6))));
     const p=g.attributes.position;
     for(let i=0;i<p.count;i++)p.setXYZ(i,...fn(p.getX(i)+(l+r)/2,p.getY(i)+(t+b)/2,o));
     g.computeVertexNormals();
@@ -117,7 +146,12 @@ export function motorVehicle(key){
     return d>=clearance?bottom:radius+Math.sqrt(clearance**2-d*d);
   }
   // Split at the exact wheel-well tangencies and each livery break.
+  const doors=ro?[[2.43,3.71],[7.65,8.94]]:
+    rto?[[2.61,3.80],[8.40,9.56]]:
+    karosa?[[.30,1.27],[5.72,6.67]]:
+    trolley?[[.43,1.77],[4.73,6.09],[9.05,10.39]]:[];
   const cuts=[-nose,nose];
+  if(trolley)for(const [a,b] of doors)cuts.push(nose-a,nose-b);
   for(const ax of [front,rear]){
     for(let j=0;j<=48;j++)cuts.push(ax+clearance*Math.cos(pi*j/48));
   }
@@ -130,6 +164,7 @@ export function motorVehicle(key){
       panel(end(s),-W,W,y,y1,m,0,48);
       for(let i=1;i<cuts.length;i++){
         const a=cuts[i-1],b=cuts[i];
+        if(trolley&&s>0&&doors.some(([u,v])=>nose-(a+b)/2>u&&nose-(a+b)/2<v))continue;
         const outside=low((a+b)/2)===bottom;
         const floor=x=>Math.min(y1,Math.max(y,outside?bottom:low(x)));
         if(floor(a)>=y1&&floor(b)>=y1)continue;
@@ -182,7 +217,7 @@ export function motorVehicle(key){
   box([0,radius+clearance+.01,0],length-.54,.048,width-.14,dark);
   // Window openings have rubber surrounds, opening lights and solid corner infill.
   function windowBay(fn,a,b,y0,y1,split=false,frame=trim,depth=.006){
-    const gap=van?.027:.038, r=van?.055:modern?.038:ro&&a< -3.5?.177:ro?.074:.117;
+    const gap=van?.027:.038, r=van?.055:modern?.038:ro&&a< -3.5?.22:ro?.109:.143;
     const l=a+gap,h=b-gap,lo=y0+gap,hi=y1-gap;
     const p=(x,y)=>fn(x,y,depth);
     const outline=rounded((l+h)/2,(lo+hi)/2,h-l,hi-lo,r);
@@ -210,14 +245,10 @@ export function motorVehicle(key){
     }
   }
   // Stations measured aft of the nose. Right side is +Z.
-  const matDoor=mat('door glass',0x2d4147,.17,.52);
-  const doors=ro?[[2.43,3.71],[7.65,8.94]]:
-    rto?[[2.61,3.80],[8.40,9.56]]:
-    karosa?[[.30,1.27],[5.72,6.67]]:
-    trolley?[[.43,1.77],[4.73,6.09],[9.05,10.39]]:[];
+  const matDoor=mat('door glass',0x384955,.121,.81);
   for(const s of sides){
     const fn=side(s);
-    const margin=van?.132:modern?.119:rto?.203:.285, limit=nose-margin;
+    const margin=van?.169:modern?.119:rto?.203:.285, limit=nose-margin;
     for(const t of sides)panel(fn,t===1?limit:-nose,t===1?nose:-limit,sill,lintel,trim,0,12);
     const bays=(a,b,count)=>{
       for(let j=0;j<count;j++){
@@ -226,19 +257,20 @@ export function motorVehicle(key){
       }
     };
     if(van){
-      bays(-limit,-.61,1);bays(-.61,.62,1);bays(.62,limit,1);
-      for(const x of s>0?[-.61,.62,limit]:[.62,limit]){
+      bays(-limit,-.368,1);bays(-.368,.84,1);bays(.84,limit,1);
+      for(const x of [-1.54,-.011])bar(fn(x,sill,.012),fn(x,lintel,.012),.014,dark);
+      for(const x of s>0?[-.368,.84,limit]:[.84,limit]){
         const bottomCut=x<0?.342:.469;
         loop([bottomCut,.53,.91,sill].map(y=>fn(x,y,.013)),.005,dark,false);
       }
-      if(s>0)loop([-.61,.62].map(x=>fn(x,.342,.014)),.005,dark,false);
-      const lip=[[.62,.469],[.834,.469],[.897,.641],[1.02,.733],[1.58,.733],[1.698,.637],[1.755,.469],[limit,.469]];
+      if(s>0)loop([-.368,.84].map(x=>fn(x,.342,.014)),.005,dark,false);
+      const lip=[[.84,.469],[.857,.469],[.897,.641],[1.02,.733],[1.58,.733],[1.698,.637],[1.755,.469],[limit,.469]];
       loop(lip.map(([x,y])=>fn(x,y,.012)),.005,dark,false);
-      for(const x of s>0?[-.5,.76]:[.76]){
+      for(const x of s>0?[-.248,.961]:[.961]){
         bar(fn(x-.065,1.135,.028),fn(x+.065,1.135,.028),.012,chrome);
         box(fn(x,1.13,.01),.15,.036,.021,dark,.009);
       }
-      for(const y of [.81,1.175])panel(fn,-nose,nose,y,y+.018,paint,.014,80);
+      for(const y of [.871,1.175])panel(fn,-nose,nose,y,y+.018,paint,.014,80);
       bar(fn(1.62,sill,.01),fn(1.62,lintel,.01),.012,dark);
     }else if(s<0){
       bays(-limit,limit,ro?9:8);
@@ -264,15 +296,19 @@ export function motorVehicle(key){
             bar([x,.64,W-.148],[x,2.609,W-.148],.018,amber);
           }
           for(let j=0;j<3;j++)box([(l+h)/2,.405+.17*j,W-.092-.128*j],h-l-.052,.051,.175,steel);
-          panel(fn,l,h,bottom,bottom+.077,dark,.062,10);
+          box([(l+h)/2,.46,W-.168],h-l,.164,.04,dark);
+          for(const x of [l,h])box([x,.465,W-.047],.036,.235,.195,steel);
+          box([(l+h)/2,.393,W-.033],h-l,.017,.104,chrome);
+          for(let j=0;j<6;j++)bar([l+.04,.421,W-.015*j],[h-.04,.421,W-.015*j],.003,dark,6);
         }
         const count=ro?4:2;
         for(let j=0;j<count;j++){
           const x=l+(h-l)*j/count,z=l+(h-l)*(j+1)/count;
-          panel(fn,x,z,bottom,lintel,dark,.028,6);
+          const doorBase=trolley?.532:bottom;
+          panel(fn,x,z,doorBase,lintel,dark,.028,6);
           for(const [y,m] of bands){
             const next=bands.find(([v])=>v>y)?.[0]??lintel;
-            panel(fn,x+.015,z-.015,y,Math.min(next,lintel),m,.038,6);
+            panel(fn,x+.015,z-.015,Math.max(y,doorBase),Math.min(next,lintel),m,.038,6);
           }
           const mid=(x+z)/2;
           const pane=rounded(mid,modern?1.92:2.044,z-x-.085,modern?1.475:.785,.068);
@@ -284,7 +320,7 @@ export function motorVehicle(key){
           }
           bar(fn(x,bottom,.052),fn(x,lintel,.052),.022,dark);
         }
-        bar(fn(l,bottom,.055),fn(h,bottom,.055),.026,steel);
+        bar(fn(l,bottom,.031),fn(h,bottom,.031),.021,steel);
         for(const y of [.65,1.19,2.48])box(fn(l,y,.054),.042,.118,.045,steel,.009);
         cursor=l;
       }
@@ -305,15 +341,19 @@ export function motorVehicle(key){
     }else if(van||s<0&&karosa)windowBay(f,-e,e,belt,lintel,false,trim);
     else for(const t of sides)windowBay(f,t<0?-e:0,t<0?0:e,belt,lintel,false,modern?dark:cream);
     const w=van?.55:.88;
-    const a=end(1)(s*w*.12,sill+.048,.062);
-    const b=end(1)(s*w*.88,sill+.21*scale,.066);
-    if(rto){
-      bar(end(1)(s*.83,sill+.036,.067),end(1)(s*.49,sill+.329,.067),.014,dark);
-      bar(end(1)(s*.535,sill+.182,.078),end(1)(s*.397,sill+.802,.078),.015,dark);
-    }else{
-      bar(a,b,.014*scale,dark);
-      bar(end(1)(s*w*.57,sill+.09*scale,.079),end(1)(s*w*1.15,sill+.35*scale,.079),.017*scale,dark);
-    }
+    // Follow the glazing along each blade, with a pin through the cowl.
+    const fnGlass=(u,y,d)=>end(1)(s*u,y,d);
+    const pad=karosa?.052:van?.018:.029;
+    const start=rto?.83:w*.12;
+    const pin=fnGlass(start,sill+.041,pad+.015);
+    bar(fnGlass(start,sill+.041,-.005),pin,.022*scale,steel);
+    const blade=rto?
+      [fnGlass(.535,sill+.182,pad),fnGlass(.397,sill+.802,pad)]:
+      [fnGlass(w*.57,sill+.09*scale,pad),fnGlass(w*1.15,sill+.35*scale,pad)];
+    const hinge=vec(blade[0]).lerp(vec(blade[1]),.51).toArray();
+    bar(pin,hinge,.012*scale,dark);
+    bar(blade[0],blade[1],.014*scale,dark);
+    bar(hinge,[hinge[0]+.015,hinge[1],hinge[2]],.018*scale,steel);
     const mirrorTop=van?1.64:lintel;
     const mount=fn(nose-(modern?.3:.49),mirrorTop-.086,.01);
     const arm=[nose-(van?.396:.193),mirrorTop-.16,s*(W+.238*scale)];
@@ -376,7 +416,13 @@ export function motorVehicle(key){
     }
   }
   // Short exhaust tail, recessed tread and flaps behind each rear wheel.
-  if(!trolley)bar([-nose+.465,bottom-.027,-W*.55],[-nose-.023,bottom-.05,-W*.55],.041*scale,steel);
+  if(!trolley){
+    const pipe=[-nose+.465,bottom-.027,-W*.55];
+    bar(pipe,[-nose-.023,bottom-.05,-W*.55],.041*scale,steel);
+    bar(pipe,[-nose+.535,bottom+.11,-W*.55],.041*scale,steel);
+    bar([-nose+.535,bottom+.11,-W*.55],[-nose+.638,bottom+.11,0],.045*scale,dark);
+    bar([-nose-.023,bottom-.05,-W*.55],[-nose-.026,bottom-.05,-W*.55],.032*scale,dark);
+  }
   for(const x of [rear,front])bar([x,radius,-W+.14],[x,radius,W-.14],.095*scale,dark);
   // Cabin furniture seen through the real glazing.
   for(const s of sides){
@@ -426,9 +472,14 @@ export function motorVehicle(key){
     box([s*(L-.008),py,0],.014,.136*scale,.482*scale,modern?white:cream,.006);
     letters(van?'BJ 1203':ro?'BJ 7060':rto?'BJ 7061':karosa?'BJ 0734':'BJ 1414',s,py,.0145*scale,dark,0);
     for(const t of sides){
-      const z=t*(van?.598:modern?.946:.882),h=van?.625:modern?.831:.913;
+      const z=t*(van?.617:modern?.946:.882),h=van?.625:modern?.831:.913;
       const round=!trolley;
       const w=karosa?.208:ro?.212:round?.256*scale:.32;
+      if(karosa){
+        bar([nose+.022,h,z],[nose+.059,h,z],.129,dark,32);
+        add(new T.TorusGeometry(.103,.011,8,32).rotateY(pi/2),chrome,[nose+.069,h,z]);
+        add(new T.SphereGeometry(.095,24,12).scale(.34,1,1),lamp,[nose+.052,h,z]);
+      }
       face(1,z,h,w+.045,w*(round?1:.51)+.045,round?w:.041,dark,.033);
       face(1,z,h,w,w*(round?1:.52),round?w:.025,chrome,.043);
       face(1,z,h,w-.037,w*(round?1:.52)-.037,round?w:.02,lamp,.054);
@@ -453,8 +504,8 @@ export function motorVehicle(key){
       if(!van)for(const q of sides)face(q,t*.936,lintel+.008,.128,.069,.024,q>0?amber:red,.036);
     }
   }
-  const gy=van?.631:karosa?1.218:trolley?1.021:ro?1.013:1.042;
-  const gw=van?.977:trolley?.335:karosa?1.53:ro?1.075:1.28;
+  const gy=van?.621:karosa?1.218:trolley?1.021:ro?1.013:1.042;
+  const gw=van?.977:trolley?.335:karosa?1.53:ro?1.075:1.159;
   const gh=van?.197:trolley?.104:karosa?.207:ro?.703:.652;
   const gr=rto?.3:van?.076:.045;
   face(1,0,gy,gw+.059,gh+.059,gr+.024,chrome,.025);
@@ -464,7 +515,7 @@ export function motorVehicle(key){
       const y=gy+i*gh/12;
       const a=Math.max(0,Math.abs(y-gy)-gh/2+gr);
       const z=gw/2-gr+Math.sqrt(Math.max(0,gr*gr-a*a));
-      bar(end(1)(-z,y,.054),end(1)(z,y,.054),van?.0045:ro?.011:.009,ro||rto?chrome:steel);
+      bar(end(1)(-z,y,.054),end(1)(z,y,.054),van?.0045:ro?.011:.009,ro||rto?chrome:dark);
     }
     if(ro)box([nose+.063,gy,0],.041,gh,.112,paint);
     if(rto)for(let j=-5;j<=5;j++){
@@ -516,8 +567,23 @@ export function motorVehicle(key){
       face(1,s*.377,.501,.085,.085,.042,amber,.057);
     }
     // Five horizontal pressed ribs and period round headlights.
-    for(let i=-2;i<=2;i++)face(1,0,.645+.028*i,.902,.009,.004,steel,.063);
-    for(const y of [.791,.833,1.129])panel(end(1),-W,W,y,y+.019,paint,.013,40);
+    for(let i=-2;i<=2;i++)face(1,0,.645+.028*i,.902,.009,.004,dark,.063);
+    for(const y of [.791,.868,1.129])panel(end(1),-W,W,y,y+.019,paint,.013,40);
+    // Rolled sun visor above the front seal and a recessed bonnet seam.
+    panel(end(1),-.759,.759,lintel-.017,lintel+.037,paint,.068,42);
+    for(const x of [.012,.039,.062]){
+      panel(end(1),-.742,.742,lintel-.01,lintel+.031,paint,x,42);
+    }
+    loop(range(38,i=>end(1)(-.629+i*.034,1.127,.017)),.005,dark,false);
+    for(const t of sides){
+      const base=[nose+.032,.635,t*.622];
+      bar([nose-.061,.635,t*.622],base,.109,dark,24);
+      add(new T.TorusGeometry(.1,.008,8,32).rotateY(pi/2),chrome,base);
+      // Wrap the ends of the bright bumper around both front corners.
+      const curve=range(18,i=>end(1)(t*(.46+i*.025),.385,.076));
+      loop(curve,.044,chrome,false);
+      loop(curve.map(([x,y,z])=>[x+.042,y,z+t*.016]),.009,dark,false);
+    }
     face(-1,0,.76,.52,.045,.01,chrome,.026);
     for(const t of sides)bar(end(-1)(t*.744,.47,.019),end(-1)(t*.744,1.215,.019),.005,dark);
   }
@@ -526,7 +592,12 @@ export function motorVehicle(key){
     for(const s of sides){
       for(let j=0;j<28;j++)box([-1.52+j*.126,3.09,s*.619],.076,.119,.012,dark);
       for(const x of [-3.81,-.99,.19]){
-        bar([x,3.01,s*.365],[x,3.275,s*.365],.054,dark);
+        box([x,2.946,s*.365],.337,.057,.256,steel,.014);
+        bar([x,2.958,s*.365],[x,3.323,s*.365],.054,dark);
+        if(x< -3){
+          box([x,3.286,s*.398],.153,.061,.164,steel,.009);
+          for(const dz of [-.063,.063])bar([x,3.288,s*.398+dz],[x,3.393,s*.398+dz],.014,steel);
+        }
         for(let j=0;j<4;j++)bar([x,3.066+j*.044,s*.365],[x,3.08+j*.044,s*.365],.084,steel);
       }
       bar([.21,3.272,s*.364],[-5.45,3.365,s*.446],.032,cream);
@@ -538,7 +609,14 @@ export function motorVehicle(key){
     }
   }else{
     for(const x of van?[]:karosa?[3.26,.87,-1.54,-3.79]:[front-.4,rear+.5]){
-      box([x,top,0],van?.34:.798,(height-top)*2,van?.52:.823,van?paint:cream,.019);
+      const rise=height-top;
+      box([x,top+.001,0],.841,.022,.852,dark,.011);
+      box([x,top+rise*.45,0],.724,rise*.89,.723,steel,.008);
+      box([x,height-.009,0],.792,.018,.822,cream,.008);
+      if(karosa)for(let j=0;j<8;j++)for(const t of sides){
+        box([x-.303+j*.086,top+.05,t*.369],.012,.078,.014,cream,.003);
+        box([x+t*.366,top+.05,-.31+j*.086],.014,.078,.012,cream,.003);
+      }
     }
   }
   if(rto){
@@ -585,7 +663,7 @@ export function motorVehicle(key){
     }
     if(van){
       // Rolled wheel lip and bright headlamp bridge on the early microbus.
-      bar(fn(-.57,1.218,.017),fn(.585,1.218,.017),.006,chrome);
+      bar(fn(-.338,1.218,.017),fn(.815,1.218,.017),.006,chrome);
       for(const x of [rear,front]){
         const q=range(40,i=>fn(x+(clearance+.033)*Math.cos(pi*i/39),radius+(clearance+.033)*Math.sin(pi*i/39),.016));
         loop(q,.011,paint,false);
@@ -634,12 +712,15 @@ export function motorVehicle(key){
     if([paint,cream,chrome,steel,tyre].includes(m)){
       const pos=geometry.attributes.position;
       const color=new Float32Array(pos.count*3);
+      const uv=geometry.attributes.uv;
       for(let i=0;i<pos.count;i++){
         const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
+        if(m.map)uv.setXY(i,(x+z)/2.71,(y+.19*z+.1*x)/2.19);
         const streak=.68+.16*Math.sin(x*33+z*37)+.08*Math.sin(x*183+y*4);
         const spray=Math.max(...[front,rear].map(ax=>Math.exp(-((x-ax+clearance)**2+y*y)*1.4)));
         const dust=clamp((1-y/(1.38*scale))*.71+spray*.69)*streak;
-        const tone=m===tyre?.78+dust*.21:1-dust*.52;
+        const ripple=.028*Math.sin(6.4*x+2*y+z)*Math.sin(15*y+2*z);
+        const tone=m===tyre?.78+dust*.21:clamp(.968+ripple-dust*.61);
         color.set([tone,tone*(1-.105*dust),tone*(1-.21*dust)],i*3);
       }
       geometry.setAttribute('color',new T.BufferAttribute(color,3));
