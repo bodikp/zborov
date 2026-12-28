@@ -16,6 +16,9 @@ export function buildVehicle(key,moving=false){
       return new T.MeshPhysicalMaterial({...props,clearcoat:.62,clearcoatRoughness:.252});
     if(key==='octavia'&&name==='enamel')
       return new T.MeshPhysicalMaterial({...props,roughness:.325,metalness:.36,clearcoat:.87,clearcoatRoughness:.137});
+    if(key==='octavia'&&name==='safety glass')
+      return new T.MeshPhysicalMaterial({...props,color:0x293d48,ior:1.52,
+        clearcoat:.94,clearcoatRoughness:.038,envMapIntensity:1.38});
     if(key==='octavia'&&name==='stop light')
       return new T.MeshPhysicalMaterial({...props,color:0xbb0915,metalness:.22,clearcoat:1,clearcoatRoughness:.063});
     return new T.MeshStandardMaterial(props);
@@ -1023,7 +1026,9 @@ export function buildVehicle(key,moving=false){
             const start=tailCut(x,v)+.03;
             const a=start+(q-.053-start)*u;
             const y=Math.max(lower(a)+.007,.255+v*(waist-.273));
-            return point(a,y,shoulder(a,y)-h);
+            // Leave clearance behind the outer skin to prevent the return
+            // on the inner card from drawing a second shut line.
+            return point(a,y,shoulder(a,y)-.007-h);
           };
           surface(seat,24,14,(u,v)=>card(u,v,.084));
           for(const edge of [0,1]){
@@ -1313,7 +1318,7 @@ export function buildVehicle(key,moving=false){
     box(f,waist-.141,0,.453,.088,.49,steel,.031);
     if(key==='octavia'){
       part(coachwork('octavia_fascia'),paint);
-      glass.opacity=.239;
+      glass.opacity=.406;
     }else box(l-.063,(waist+y0-.114)/2,0,.12,waist-y0-.114,2*d-.165,paint,.059);
     const gh=classic?.437:van?.268:key==='golf'?.093:suv?.214:.157;
     const gw=classic?.466:key==='duster'?W*.517:van?.881:W*.41;
