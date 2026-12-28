@@ -105,3 +105,7 @@ Reviewed the aerial context at all 68 generated vehicle approaches. Ten [drivewa
 The shared network changes 17 of 770 routes relative to 7bd439f. At Školská 17 the driveway runs 33 m toward the street instead of 62 m across gardens toward a footpath. The 678 direct joins are tested across the final paving edge at 101 positions each. The remaining approaches include 79 pavement joins and 16 forecourt continuations, with three in both groups. The collision check took 124,327 steps including both directions along the 26 pavement runs. The export has 13,217 trees, 2,224 restored crowns and 1,052 yard planting groups.
 
 The checks cover geometrical road contact and pedestrian movement. They do not establish vehicle turning clearance, parcel rights, surface continuity across overlapping paths or the precise appearance of a filtered road edge at walking height. Duklianska retains its separately fitted street routes.
+
+### Shared paving
+
+At Krátky rad 9 a path crossed the driveway and the two finishes showed through one another. The wider approach now occupies the shared area, with narrower surfaces cut at its edges. The same rule applies between adjoining properties. On a 10 cm grid in renderer coordinates, 10,632 of 965,656 sampled positions previously had overlapping paving. The cut mesh covers the same positions exactly once. This test covers the generated approach surfaces. It does not include raised public pavements or guarantee flush heights at every joint.

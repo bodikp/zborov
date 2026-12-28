@@ -15,11 +15,34 @@ import cover from '../../../places/sk/localities/zborov/geo/yard25.json' with {t
 const world=buildWorld(hill),body=player(world)
 const below=new Set(),inverted=new Set()
 const stripes=new Set()
+// Compare the emitted meshes and the original union at 10 cm intervals.
+// The surface at a drive/path crossing should have one owner.
+const emitted=new Map(),cells=new Map()
+function sample(grid,id,P,Q,R){
+ if(id.includes('/'))return
+ const [x,,z]=P,[u,,v]=Q,[a,,b]=R
+ const cross=(u-x)*(b-z)-(a-x)*(v-z)
+ if(Math.abs(cross)<1e-12)return
+ for(let i=Math.ceil(Math.min(x,u,a)*10);i<=Math.max(x,u,a)*10;i++){
+  for(let j=Math.ceil(Math.min(z,v,b)*10);j<=Math.max(z,v,b)*10;j++){
+   const s=((i/10-x)*(b-z)-(j/10-z)*(a-x))/cross
+   const t=((u-x)*(j/10-z)-(v-z)*(i/10-x))/cross
+   if(s>0&&t>0&&s+t<1){
+     const key=i*100000+j
+     grid.set(key,(grid.get(key)||0)+1)
+   }
+  }
+ }
+}
+
 let quads=0
 function recordPaving(id,...points){
  if(id.startsWith('crossing/'))stripes.add(id)
+ sample(emitted,id,points[0],points[1],points[2]);sample(emitted,id,points[0],points[2],points[3])
  const [a,b,c,d]=points.map(p=>new Vector3(...p))
- for(const tri of [new Triangle(a,b,c),new Triangle(a,c,d)]){
+ const faces=[new Triangle(a,b,c)]
+ if(points[2]!==points[3])faces.push(new Triangle(a,c,d))
+ for(const tri of faces){
    if(tri.getNormal(new Vector3()).y<.85)inverted.add(id)
    for(const p of [tri.getMidpoint(new Vector3()),tri.a.clone().lerp(tri.b,.5),
      tri.b.clone().lerp(tri.c,.5),tri.c.clone().lerp(tri.a,.5)]){
@@ -33,6 +56,24 @@ console.log({below,inverted,quads})
 assert.equal(stripes.size,7)
 world.setup(2026)
 const town=estates[2026],{access,borders}=town.network
+for(const {id,paving} of access)if(paving){
+ for(let i=1;i<paving.length;i++){
+   const [a,b,c,d]=[...paving[i-1],...paving[i].slice().reverse()].map(p=>{
+     const [x,z]=at(...p)
+     return [x,0,z]
+   })
+   sample(cells,id,a,b,c);sample(cells,id,a,c,d)
+ }
+}
+assert.equal(emitted.size,cells.size)
+let overlaps=0
+for(const [key,count] of cells){
+ if(count>1)overlaps++
+ assert.equal(emitted.get(key),1,'missing or duplicate paving at grid key '+key)
+}
+console.log('Ground coverage',cells.size,'overlap samples resolved',overlaps)
+cells.clear()
+emitted.clear()
 assert.deepEqual(centreStreets.map(s=>centreLots.filter(q=>q.street===s).length),[24,53,36,14])
 assert.deepEqual(centreLots.filter(({id})=>!access.some(q=>q.id===id)).map(q=>q.id).sort(),
  ['51103422','51103425','51103464','813095825'])

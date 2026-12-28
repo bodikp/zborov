@@ -284,6 +284,34 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
    if(span>e.w+1)cuts.splice(-1,0,mouth.map((p,j)=>mix(p,cuts.at(-2)[j],e.w/span)))
    cuts[cuts.length-1]=fitted
  }
+ // Earlier (wider) surfaces own the common area at path junctions.
+ // Subtract each convex span in plan, interpolating heights on the
+ // original triangles so new edges preserve the sampled terrain slope.
+ const paved=[]
+ const bounds=pts=>{
+   const x=pts.map(p=>p[0]),z=pts.map(p=>p[2])
+   return [min(...x),min(...z),max(...x),max(...z)]
+ }
+ const overlaps=([x,z,u,v],[a,b,c,d])=>x<c&&z<d&&u>a&&v>b
+ function subtract(poly,mask){
+   const pieces=[]
+   for(const side of mask.sides){
+     const inside=[],outside=[]
+     for(let i=0;i<poly.length;i++){
+       const a=poly[i],b=poly[(i+1)%poly.length],u=side(a),v=side(b)
+       if(u>=0)inside.push(a)
+       if(u<=0)outside.push(a)
+       if(u*v<0){
+         const p=a.map((x,j)=>x+(b[j]-x)*u/(u-v))
+         inside.push(p);outside.push(p)
+       }
+     }
+     if(outside.length>=3)pieces.push(outside)
+     if(inside.length<3)break
+     poly=inside
+   }
+   return pieces
+ }
  function pave(e){
    const {line,w,normal,drive,id}=e
    const material=drive?'court':sample(id,'pavers')<.48?'crossing':'paving'
@@ -312,6 +340,17 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      meetRoad(cuts,e)
      if(recordPaving)e.apron=cuts.at(-1)
    }
+   if(recordPaving)e.paving=cuts
+   const regions=cuts.slice(1).map(([right,left],i)=>{
+     const ring=[...cuts[i],left,right].map(([u,v])=>at(u,v))
+     const sides=ring.map(([x,z],j)=>{
+       const [a,b]=ring[(j+1)%4]
+       return ([u,,v])=>(b-z)*(u-x)-(a-x)*(v-z)
+     })
+     return {sides,box:bounds(ring.map(([x,z])=>[x,0,z]))}
+   })
+   const nearbyPaving=paved.filter(q=>regions.some(r=>overlaps(r.box,q.box)))
+   paved.push(...regions)
    // Sample across a drive as well as along it. Wide quads bridging the
    // diagonal of a survey cell can otherwise disappear under a ridge.
    const step=.30
@@ -344,8 +383,21 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
    }
    for(let i=1;i<rows.length;i++)for(let j=0;j<columns;j++){
      const a=rows[i-1][j],b=rows[i-1][j+1],c=rows[i][j+1],d=rows[i][j]
-     batch.quad(material,tint,a,b,c,d,.92)
-     recordPaving?.(id,a,b,c,d)
+     const box=nearbyPaving.length&&bounds([a,b,c,d])
+     const masks=box&&nearbyPaving.filter(q=>overlaps(box,q.box))
+     if(!masks?.length){
+       batch.quad(material,tint,a,b,c,d,.92)
+       recordPaving?.(id,a,b,c,d)
+       continue
+     }
+     let pieces=[[a,b,c],[a,c,d]]
+     for(const mask of masks)pieces=pieces.flatMap(poly=>subtract(poly,mask))
+     for(const [p,...rest] of pieces)for(let k=1;k<rest.length;k++){
+       const q=rest[k-1],r=rest[k]
+       if((q[2]-p[2])*(r[0]-p[0])-(q[0]-p[0])*(r[2]-p[2])<1e-6)continue
+       batch.quad(material,tint,p,q,r,r,.92)
+       recordPaving?.(id,p,q,r,r)
+     }
    }
  }
  // Infer short garden boundaries only when the approach leaves room
@@ -589,7 +641,8 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
    for(const e of access)link(e)
    pavements(painter)
    stripes(painter)
-   for(const e of access)if(e.line)pave(e)
+   for(const e of [...access].sort((a,b)=>b.w-a.w))if(e.line)pave(e)
+   paved.length=0
    for(const e of access)garden(e)
  }
  return {includes,front,opening,recover,assemble,yardCover,planted,access,blocked,borders,paths,footways}
