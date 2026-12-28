@@ -1,0 +1,89 @@
+{
+  "sources": [
+    {
+      "id": "OSM-KOSICE-HLAVNA",
+      "use": "support",
+      "limits": "See the street survey for scope and dates."
+    },
+    {
+      "id": "MP-180",
+      "use": "support",
+      "limits": "See the street survey for scope and dates."
+    },
+    {
+      "id": "MP-181",
+      "use": "support",
+      "limits": "See the street survey for scope and dates."
+    },
+    {
+      "id": "MP-182",
+      "use": "support",
+      "limits": "See the street survey for scope and dates."
+    },
+    {
+      "id": "MP-183",
+      "use": "support",
+      "limits": "See the street survey for scope and dates."
+    },
+    {
+      "id": "KE-WM-131222388",
+      "use": "support",
+      "limits": "See the street survey for scope and dates."
+    },
+    {
+      "id": "KE-WM-131332617",
+      "use": "support",
+      "limits": "See the street survey for scope and dates."
+    },
+    {
+      "id": "KE-WM-131332896",
+      "use": "support",
+      "limits": "See the street survey for scope and dates."
+    },
+    {
+      "id": "KE-WM-198024775",
+      "use": "support",
+      "limits": "See the street survey for scope and dates."
+    },
+    {
+      "id": "KE-WM-198024957",
+      "use": "support",
+      "limits": "See the street survey for scope and dates."
+    },
+    {
+      "id": "KE-WM-198254298",
+      "use": "support",
+      "limits": "See the street survey for scope and dates."
+    },
+    {
+      "id": "KE-WM-198255029",
+      "use": "support",
+      "limits": "See the street survey for scope and dates."
+    },
+    {
+      "id": "KE-WM-43665168",
+      "use": "support",
+      "limits": "See the street survey for scope and dates."
+    },
+    {
+      "id": "KE-WM-43665618",
+      "use": "support",
+      "limits": "See the street survey for scope and dates."
+    },
+    {
+      "id": "KE-WM-43763532",
+      "use": "support",
+      "limits": "See the street survey for scope and dates."
+    },
+    {
+      "id": "KE-WM-43764084",
+      "use": "support",
+      "limits": "See the street survey for scope and dates."
+    },
+    {
+      "id": "KE-WM-43767683",
+      "use": "support",
+      "limits": "See the street survey for scope and dates."
+    }
+  ]
+}

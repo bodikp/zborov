@@ -24,6 +24,7 @@ const {packStudies}=await import('./study-plates.mjs');
 packStudies();
 packStudies(Object.keys((await import('../assets/scenes/property-studies.js')).studies),true);
 for(const name of ['fronts','plan'])await copy('places/sk/localities/kosice/'+name+'.js','places/sk/localities/kosice/'+name+'.js');
+await copy('worlds/sk/kosice/2026/placements.json','worlds/sk/kosice/2026/placements.json');
 (await import('./square-plates.mjs')).packSquare();
 for(const name of ['lines','plan','outlines'])await copy('places/sk/localities/presov/'+name+'.js','places/sk/localities/presov/'+name+'.js');
 (await import('./presov-plates.mjs')).packPresov();

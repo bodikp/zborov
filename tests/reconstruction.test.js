@@ -75,7 +75,8 @@ test('visitor controls and route stations stay in their own place and era',()=>{
   assert.equal(fallback,1680);
   assert.deepEqual(walks.map(w=>w.year),[1955,2026]);
   for(const w of walks)assert.deepEqual(w.path,walkLine(w.year));
-  assert.throws(()=>visitorPlan('sk.kosice'),/No visitor world/);
+  assert.deepEqual(visitorPlan('sk.kosice').start,{year:2026,place:'osloboditelov'});
+  assert.throws(()=>visitorPlan('sk.unknown'),/No visitor world/);
   for(const {year} of eras){
     const world=resolveWorld('sk.zborov@'+year);
     const castle=world.scenes.find(s=>s.id==='sk.zborov.castle');

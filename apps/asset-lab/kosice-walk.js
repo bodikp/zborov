@@ -42,21 +42,37 @@ export function streetPose(metres){
   return {eye:path.getPoint(t).toArray(),target:gaze.getPoint(t).toArray(),fov:67};
 }
 
+const cathedralRoute={walkLength,stops,streetPose};
+
 // The timeline is in metres so a turn or a short inspection does not
 // change walking speed. Stop advancing while the tab is in the background.
-export function walkControls(root,show){
+export function walkControls(root,show,route){
+  const {walkLength,stops,streetPose}=route??cathedralRoute;
   const play=document.createElement('button'),seek=document.createElement('input');
   const chapters=document.createElement('select'),speed=document.createElement('select');
   const count=document.createElement('output');
   play.type='button';play.textContent='Walk';
   seek.type='range';seek.min=0;seek.max=walkLength;seek.step='any';seek.value=0;
-  seek.setAttribute('aria-label','Distance along cathedral walk');
+  seek.setAttribute('aria-label',route?'Distance along Hlavná':'Distance along cathedral walk');
   chapters.setAttribute('aria-label','Walk stop');
   stops.forEach(({name,metres},i)=>chapters.add(new Option((i+1)+' · '+name,metres)));
   speed.setAttribute('aria-label','Walking speed');
   for(const rate of [1,2,4,8])speed.add(new Option(rate+'×',rate));
   root.replaceChildren(play,chapters,seek,count,speed);
-  let frame=0,then=0;
+  let frame=0,then=0,reverse=false;
+  if(route){
+    const turn=document.createElement('button');
+    turn.type='button';turn.textContent='Turn around';
+    turn.onclick=()=>{reverse=!reverse;update()};
+    root.append(turn);
+    // Native slider keys allow precise one-metre steps in either direction.
+    seek.onkeydown=e=>{
+      if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;
+      e.preventDefault();pause();
+      seek.valueAsNumber+=['ArrowUp','ArrowRight'].includes(e.key)?1:-1;
+      update();
+    };
+  }
   function pause(){
     cancelAnimationFrame(frame);frame=then=0;play.textContent='Walk';
   }
@@ -65,18 +81,19 @@ export function walkControls(root,show){
     const index=stops.findLastIndex(s=>s.metres<=m+.001);
     if(chapters.selectedIndex!==index)chapters.selectedIndex=index;
     if(count.value!==Math.round(m)+' m')count.value=Math.round(m)+' m';
-    show(streetPose(m));
+    show(streetPose(m,reverse));
   }
   function advance(now){
-    if(then&&!document.hidden)seek.valueAsNumber=Math.min(walkLength,seek.valueAsNumber+Math.min(.5,(now-then)/1000)*1.43*Number(speed.value));
+    if(then&&!document.hidden)seek.valueAsNumber=Math.min(walkLength,seek.valueAsNumber+(reverse?-1:1)*Math.min(.5,(now-then)/1000)*1.43*Number(speed.value));
     then=now;
     update();
-    if(seek.valueAsNumber>=walkLength-.001)pause();
+    if(reverse?seek.valueAsNumber<=.001:seek.valueAsNumber>=walkLength-.001)pause();
     else frame=requestAnimationFrame(advance);
   }
   play.onclick=()=>{
     if(frame)return pause();
-    if(seek.valueAsNumber>=walkLength-.001)seek.value=0;
+    if(reverse&&seek.valueAsNumber<=.001)seek.value=walkLength;
+    if(!reverse&&seek.valueAsNumber>=walkLength-.001)seek.value=0;
     play.textContent='Pause';
     frame=requestAnimationFrame(advance);
   };

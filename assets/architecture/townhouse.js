@@ -158,7 +158,10 @@ function carriageway(batch,f,a){
 
 export function buildFront(batch,spec){
   const a=resolveFront(spec),{width:w,depth:d,eave:h,ground:g,trim,paint,bays:n,levels:l}=a;
-  const point=wall(a.x,a.z,a.angle),f=elevation(batch,point),{pane,box}=f;
+  const local=wall(a.x,a.z,a.angle);
+  const point=a.base?(u,y,v)=>local(u,y+a.base,v):local;
+  const f=elevation(batch,point),{pane,box}=f;
+  if(a.plinth)box('bandStone',0x938879,w/2,-a.plinth/2,-d/2,w,a.plinth,d);
   const step=w/n,seed=a.seed??7;
   if(a.passage)carriageway(batch,f,a);
   else{
@@ -186,6 +189,16 @@ export function buildFront(batch,spec){
       const onBalcony=a.balcony&&j===0&&Math.abs(i-(n-1)/2)<1;
       const height=a.storey*(onBalcony?.69:.5);
       sash(f,x,y-(onBalcony?.39:0),Math.min(1.49,step*.51),height,trim,style,seed+i+j);
+      if(a.hoods&&j===0){
+        // Project a hood on console blocks above the window surround.
+        const span=Math.min(2.06,step*.84),top=y+height*.5+.29-(onBalcony?.39:0);
+        for(const side of [-1,1]){
+          box('skim',trim,x+side*(span/2-.16),top-.12,.21,.14,.26,.22);
+          if(a.hoods==='pediment')f.strip('skim',trim,[x+side*span*.51,top+.025],[x,top+.36],.28,.094);
+        }
+        box('skim',trim,x,top,.16,span,.12,.44);
+        box('standing',0x827668,x,top+.08,.18,span+.075,.036,.46);
+      }
       if(i===0&&onBalcony===false&&a.type==='palace')box('skim',trim,w/2,g+.52,.05,w,.13,.14);
     }
   }
@@ -198,7 +211,24 @@ export function buildFront(batch,spec){
   for(let i=0;i<openings;i++){
     const stride=(ends[i+1]-ends[i])*run,x=(ends[i+1]+ends[i])*run/2;
     const door=i===Math.floor(openings/2),ww=Math.min(stride*.76,3.45);
-    if(door&&a.portal){
+    if(a.arcade){
+      const hh=g-.46,rise=Math.min(ww*.47,hh*.34),c=a.joinery??iron;
+      f.arch(door?'boards':'glass',door?0x513429:0x415157,x,.045,.085,ww,hh,rise,.195,trim,false);
+      box('joinery',c,x,hh-rise,.16,ww,.111,.148);
+      for(const side of [-1,1]){
+        box('bandStone',trim,x+side*(ww/2+.085),hh-rise,.16,.32,.14,.36);
+        box('joinery',c,x+side*ww*.49,(hh-rise)/2,.14,.095,hh-rise,.156);
+        if(door){
+          box('boards',0x70442a,x+side*ww*.24,1.23,.118,ww*.377,1.99,.054);
+          box('metal',0xb69860,x+side*.12,1.21,.21,.046,.51,.062);
+        }
+      }
+      box('joinery',c,x,hh*.5,.154,.092,hh,.136);
+      for(const k of [-2,-1,1,2]){
+        const angle=k*Math.PI/6;
+        f.strip('joinery',c,[x,hh-rise],[x+Math.sin(angle)*ww/2,hh-rise+rise*Math.cos(angle)],.17,.048);
+      }
+    }else if(door&&a.portal){
       f.arch('boards',0x4c3928,x,.04,.23,ww,g-.31,ww*.45,.29,trim,false);
       box('metal',iron,x,1.5,.26,.055,3,.04);
       for(const k of [-1,1]){

@@ -5,10 +5,15 @@ import {urbanView} from './urban-view.js';
 import {frontageView} from './square-camera.js';
 import {cathedralLights,compose,square} from './assets/scenes/kosice.js';
 
-export function viewer(canvas,layers,onLoss,streetOnly=false){
+export function viewer(canvas,layers,onLoss,streetOnly=false,extension={}){
   let walking=false;
-  const streetModel=()=>({...compose(),shadowFocus:eye=>walking&&portalFocus(eye)});
-  const live=urbanView(canvas,layers,onLoss,{compose:streetModel,sky:true,sunVector:[-168,172,88],centre:square.centre,
+  const streetModel=()=>{
+    const model=compose({extend:extension.extend});
+    model.shadowFocus=eye=>walking&&(portalFocus(eye)||extension.shadow?.(eye));
+    if(extension.detail)extension.detail(model);
+    return model;
+  };
+  const live=urbanView(canvas,layers,onLoss,{compose:streetModel,shadowSize:extension.extend?2048:4096,sky:true,sunVector:[-168,172,88],centre:square.centre,
     environmentIntensity:.39,fill:1.64,haze:.00235,polar:.935,
     lights:streetOnly?[]:cathedralLights(),postprocess:streetOnly?undefined:cathedralDisplay});
   cathedralDaylight(live.parts['St Elisabeth']);

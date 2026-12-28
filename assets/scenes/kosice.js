@@ -396,7 +396,7 @@ function streetFront(b,house){
   }
 }
 
-export function compose({materials=true,placed}={}){
+export function urbanLayers({materials=true,placed}={}){
   const library=materials?civicLibrary():null;
   const group=new T.Group(),parts={};
   function layer(name,draw,exteriorFinishes){
@@ -408,6 +408,15 @@ export function compose({materials=true,placed}={}){
     group.add(g);parts[name]=g;
     return g;
   }
+  return {group,parts,layer,dispose(){
+    library?.dispose();
+    group.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
+  }};
+}
+
+export function compose({materials=true,placed,extend}={}){
+  const scene=urbanLayers({materials,placed});
+  const {group,parts,layer}=scene;
   layer('Square',landscape);
   layer('Hlavná',b=>{
     for(const h of houses){
@@ -435,10 +444,8 @@ export function compose({materials=true,placed}={}){
       o.material.color.set(0x75414a);
     });
   });
-  return {group,parts,dispose(){
-    library?.dispose();
-    group.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
-  }};
+  extend?.({layer,park,placed});
+  return scene;
 }
 
 // Local, range-limited fill in the enclosed rooms. Shares the same

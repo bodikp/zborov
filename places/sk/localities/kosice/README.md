@@ -8,7 +8,7 @@
 
 ## [2026 visit · Hlavná and the cathedral block](../../../../worlds/sk/kosice/2026/target.md)
 
-The visit follows Hlavná between Námestie osloboditeľov and Námestie Maratónu mieru in Košice I. The Lab covers the cathedral block and part of Alžbetina. Reuse the street plan, house families, church models and guided circuit. Eighteen of 28 frontage records have address-specific photographs. The northern and southern extensions need connected survey control, especially where the rows meet the square. The guided path does not establish collision clearance for a free walk or entry to the nave.
+The visit follows Hlavná between Námestie osloboditeľov and Námestie Maratónu mieru in Košice I. The original Lab study covers the cathedral block and part of Alžbetina. Reuse the street plan, house families, church models and guided circuit. Eighteen of 28 frontage records have address-specific photographs. The [Hlavná survey](hlavna.md) extends the frame to both ends with 94 further street fronts and a longitudinal terrain profile. The guided path does not establish collision clearance for a free walk or entry to the nave.
 
 The [Commons inventory](../../../../evidence/collections/kosice/images/commons.json) provides leads beyond the block. Check Hlavná 7 (KE-WM-131222388) against the southern approach, 85 and 87 (KE-WM-131332617 and KE-WM-131332896) north of the theatre and 115 (KE-WM-43767683) near the northern end. The 2015 and 2023 photographs need continuity checks. Compare the 2026 Immaculata view KE-WM-198024957 with the winter setting KE-WM-180791669 before placing seasonal objects. Verify street widths, corners and missing elevations independently.
 

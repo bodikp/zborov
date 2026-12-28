@@ -16,5 +16,24 @@
     "parish.json",
     "tasr.json"
   ],
-  "sources": []
+  "sources": [
+    {
+      "id": "OSM-KOSICE-HLAVNA",
+      "type": "dataset",
+      "title": "Košice · Hlavná from square to square",
+      "source": "https://api.openstreetmap.org/api/0.6/map?bbox=21.253,48.716,21.262,48.7285",
+      "date": "2026-12-28",
+      "places": [
+        "sk.kosice"
+      ],
+      "subjects": [
+        "Hlavná",
+        "street geometry",
+        "planting"
+      ],
+      "credit": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "notes": "Retrieval date. Derived plan in worlds/sk/kosice/2026/placements.json. See places/sk/localities/kosice/hlavna.md."
+    }
+  ]
 }
