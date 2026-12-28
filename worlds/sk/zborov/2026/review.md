@@ -20,13 +20,13 @@ The [production viewer](https://zborov-lab.bodikp.chatgpt.site/production.html#c
 
 | Street | Mapped records | Regional templates | Other fitted fronts | Road approaches |
 | --- | ---: | ---: | ---: | ---: |
-| Námestie Čsl. Arm. | 24 | 17 | 7 | 26 |
+| Námestie Čsl. Arm. | 24 | 13 | 11 | 23 |
 | SNP | 53 | 44 | 6 | 55 |
 | Šarišská | 36 | 34 | 1 | 39 |
 | Osloboditeľov | 14 | 14 | 0 | 15 |
-| Total | 127 | 109 | 14 | 135 |
+| Total | 127 | 105 | 18 | 132 |
 
-The other four records are the church, chapel, Šarišská 9 and the attached round volume at SNP 55. The first three have individual models. The last has no suitable independent entrance wall. Its cladding and glazing are inferred. The 135 approaches include 12 vehicle openings. An approach can share a courtyard with another. This count measures neither households nor legal rights of way.
+The other four records are the church, chapel, Šarišská 9 and the attached round volume at SNP 55. The first three have individual models. The last has no suitable independent entrance wall. Its cladding and glazing are inferred. The 132 approaches include 12 vehicle openings. An approach can share a courtyard with another. This count measures neither households nor legal rights of way.
 
 The [survey](../../../../places/sk/localities/zborov/survey.md) provides the footprint and terrain context. The original modern register has height estimates for 117 records. The 2025 roof sample table covers 124. The model also uses existing shell fits and local building annotations, so sampled colour does not prove a roof material and estimated heights can differ from model ridges. Street-facing details, inferred paths and garden boundaries need ground photography for verification.
 
@@ -51,7 +51,7 @@ The [street viewer](https://zborov-lab.bodikp.chatgpt.site/production.html#centr
 
 The shared approach system also serves 22 unnumbered residential buildings outside the chooser. In all, 709 buildings have 770 links to lanes, including 68 vehicle openings. Each generated vehicle opening is at least 2.4 m wide and the approach strip is at least as wide as the opening. At 12 cm intervals the collision walker made 76,370 moves without obstruction. It stops within 53 cm of the opening. The check covers each approach centreline and both camera poses, with pedestrian placement tested at eye level. It does not test vehicle turning space, interior access or ownership. Across 143,624 paving quads the sampled triangle centres and edge midpoints cleared the terrain. These results do not prove an accessible grade.
 
-The four-street table still describes those streets. Duklianska retains its separate 30-site fit and access checks. The 29 template houses there and the 109 template placements in the table still need individual review against the L2 goal. The remaining mapped structures include outbuildings, joined volumes and simple shells. A mapped building is not necessarily a separate dwelling. A connected approach establishes a plausible entrance, without establishing its historical position. Gates, inferred garden divisions, planting and front details remain uncertain.
+The four-street table includes the later Námestie work below. Duklianska retains its separate 30-site fit and access checks. The 29 template houses there and the 105 template placements in the table still need individual review against the L2 goal. The remaining mapped structures include outbuildings, joined volumes and simple shells. A mapped building is not necessarily a separate dwelling. A connected approach establishes a plausible entrance, without establishing its historical position. Gates, inferred garden divisions, planting and front details remain uncertain.
 
 Run the wider private registered comparison with the same licensed inputs. The street sample chooses the first, middle and last entries in address order within each group. Add `--highlights` for the middle entries alone. Unsampled addresses retain their registered overhead comparison.
 
@@ -139,3 +139,11 @@ At 96e804e the 18 previously unmeasured entrances included four differences abov
 Compare the path edges at Krátky rad 86 and Podhradie 50. The former still has a pronounced rise. The path sides now extend below the terrain, including at clipped junctions. The edge check samples each of 57,115 side panels at five positions along its base. The greatest height of a top edge vertex above the terrain was 0.77 m rounded up. Filling that face does not establish the slope or construction of an actual retaining wall.
 
 The six 720 × 450 village views above used the same camera rules as the previous version. Submitted triangles increased by 0.16–5.24% across these views. Draw calls stayed constant except at Námestie Čsl. Arm. 17, which added one. The cameras are anchored to the door and face the same way in each pair. These counts do not predict frame rate on a tablet.
+
+## Námestie 2–6 and 26
+
+The [frontage survey](../../../../places/sk/localities/zborov/survey.md#south-frontage-of-námestie-čsl-arm) gives the source frames and limits. The individual arrangements use the existing façade, window, door and downpipe components. Compared with 03357da, four regional templates and two formula-based commercial fronts became six individual elevations. The other 1,708 placement records and all 210 historical records are unchanged. Of 1,714 modern placements, 1,298 use regional templates, 25 are attached wings, 148 have fitted fronts, 15 have individual designs or recorded fronts and 228 are other uses or unsuitable fits. The six elevations alone do not establish L2 for entire properties.
+
+The 2025 overhead comparison shows the main block and the lower extension at the east end. Some surveyed outlines are displaced from the visible eaves, particularly at the west end of 2. I kept the wall rings. At 4–6, separate estimated peaks produced a wedge of red gable above the cream wall. Continuing the planes of 5 lowers the peak of 4 by 0.49 m and raises that of 6 by 0.13 m. Their individual walls and placement IDs remain. The other four peaks retain their registered estimates. The western passage, signs, patch repairs, rear extensions and roof weathering remain incomplete.
+
+Compare the red, cream and grey stretches from the road. Only the cream section has a clearly visible entrance. The three window-only fronts at 4, 6 and 26 no longer generate independent street doors. The open forecourt reaches the wall, but the route behind it is unknown. The 767 remaining entrances serve 706 buildings. Separate checks cover the placement of the three doors in this row, collision traversal, and the maximum difference of 4.62 cm between each approach surface and its opening centre.

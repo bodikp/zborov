@@ -33,7 +33,7 @@
     {
       "id": "ZB-STREET-SURVEY",
       "use": "support",
-      "limits": "Duklianska route and surrounding mapped features. Property boundaries and inferred planting remain uncertain."
+      "limits": "Duklianska route, surrounding mapped features and Panoramax views of the south frontage on Námestie Čsl. Arm. in August 2024. See geo/fronts24.json for frame IDs. Address divisions, later changes and planting remain uncertain."
     }
   ]
 }

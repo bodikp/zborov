@@ -104,6 +104,7 @@ function roof(P,pts,e,rise,hip,roofMat,tone,wall,cross,ridge,common){
  let planes=rise<.25?[()=>e+rise]:[q=>e+rise*(1-Z(q)/D),q=>e+rise*(1+Z(q)/D)]
  if(hip<.95&&rise>.25)for(let s of [-1,1])planes.push(q=>e+rise*(1+s*X(q)/W)/(1-hip))
  const volumes=common?[common.planes]:ridge&&rise>=.25?measuredPlanes(uv,X,Z,e,rise,ridge):[planes]
+ if(common?.returnLevel!=null)volumes.push([()=>common.returnLevel])
  const height=q=>max(...volumes.map(group=>min(...group.map(f=>f(q)))))
  const up=(q,y)=>[q[0],y,q[1]]
  const ears=T.ShapeUtils.triangulateShape(pts.map(q=>new T.Vector2(...q)),[])

@@ -739,7 +739,12 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
    paved.length=0
    for(const e of access)garden(e)
  }
- return {includes,front,threshold,opening,recover,assemble,yardCover,planted,access,blocked,borders,paths,footways}
+ // A flush opening onto the mapped hard surface has no raised apron.
+ function courtLevel(x,z){
+   if(!onCourt(grid(x,z)))throw Error('Entrance outside the mapped forecourt')
+   return surveySurface(x,z)
+ }
+ return {includes,front,threshold,courtLevel,opening,recover,assemble,yardCover,planted,access,blocked,borders,paths,footways}
 }
 
 // Inspection cameras are derived from the same access geometry as the walk.

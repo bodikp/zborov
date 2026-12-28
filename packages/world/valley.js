@@ -1,3 +1,4 @@
+import {fronts} from './geo/fronts.js'
 import {wayside} from '../../assets/architecture/wayside.js'
 import {construction} from '../../assets/architecture/batch.js'
 import {coverings} from '../../assets/architecture/catalog.js'
@@ -143,6 +144,11 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
         rise=limit
       }
     }
+    if(currentStreet&&fronts[id]){
+      // Fit the gutter independently of the registered peak.
+      rise+=e-fronts[id].eave
+      e=fronts[id].eave
+    }
     return {e,rise}
   }
   const joinedRoofs=new Map()
@@ -174,7 +180,7 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
         lot?.ring??traced[id][0]
     }
     w=p.w;d=p.d
-    if(joinedRoofs.get(id)?.main)p.attachedTo=joinedRoofs.get(id).main.id
+    if(!fronts[id]&&joinedRoofs.get(id)?.main)p.attachedTo=joinedRoofs.get(id).main.id
     accepted.push({...p,id})
     const [X,Z]=at(x,z),floor=H(X,Z),b=building.block
     let barn=now?ht<3.5:seed>.84
@@ -250,6 +256,13 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
       const assembly=joinedRoofs.get(id)
       const common=assembly?.fit?.({...p,id},floor)
       if(common){common.group=assembly.main;common.tint=assembly.patch?roofTones[sample]:undefined}
+      // Independently surveyed fronts can share a roof. Where a
+      // deep rear return extends past the slope, keep a low flat roof.
+      if(common&&fronts[id]){
+        common.rise+=common.e-fit.e
+        common.e=fit.e
+        common.returnLevel=fit.e
+      }
       e=common?.e??fit.e
       rise=common?.rise??fit.rise
       const variant=maps.study?.variant(id)

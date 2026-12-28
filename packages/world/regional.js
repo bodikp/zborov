@@ -1,3 +1,4 @@
+import {fronts,buildFront} from './geo/fronts.js';
 import {sarisById,sarisFinish} from './sariska.js';
 import {at,grid} from './atlas.js';
 import {H} from './land.js';
@@ -65,7 +66,7 @@ export function regionalBuilder(batch,records,roads,P,free,network){
     // A surveyed continuation borrows the principal elevation's finishes
     // and storeys. It has no independent entrance or separate house recipe.
     // Wait until all recipes have been resolved, then restore its frame.
-    if(options.group){
+    if(options.group&&!fronts[id]){
       const walls=[];
       options.group.wings.push(main=>{
         P.frame(x,z,a,H(...at(x,z)));
@@ -93,7 +94,9 @@ export function regionalBuilder(batch,records,roads,P,free,network){
     // Check clearance at the lower end of the candidate wall. On
     // hillside terraces the road-facing eaves can sit below head height.
     const usable=eligible.filter(({i})=>eave-min(terrain[i],terrain[(i+1)%terrain.length])>=2.28);
-    const front=selected?network.front(p,usable.length?usable:eligible):eligible[0];
+    const design=selected&&fronts[id];
+    const front=selected?network.front(p,design?eligible.filter(q=>q.i===design.edge):usable.length?usable:eligible):eligible[0];
+    if(design&&!front)throw Error('Missing exposed frontage '+id);
     // A connected curved wing can have no exposed wall long enough
     // for a standard bay. Follow its facets without inventing a street door.
     if(selected&&!front&&shared.length&&axes.length>8){
@@ -124,7 +127,7 @@ export function regionalBuilder(batch,records,roads,P,free,network){
     // surveyed shell, without a residential assignment in the catalogue.
     const publicFront=selected&&(!template||['commercial','office'].includes(tag));
     if(!template&&!publicFront)return;
-    const h=publicFront?{id,year:2026,wallTone:options.wall,tone:sampledTone??0x89776c,
+    const h=publicFront||design?{id,year:2026,wallTone:options.wall,tone:sampledTone??0x89776c,
       origin:{},parts:{frame:'graphite',wall:'render',base:.18,material:'standing'}}:
       resolveHouse({template,width,depth},{id,year:2026,sampledTone,changes:renovations.get(id)});
     if(selected){
@@ -171,6 +174,11 @@ export function regionalBuilder(batch,records,roads,P,free,network){
       // Only a usable upper floor can open onto a full-width balcony.
       if(h.parts.levels===1)h.parts.balcony=0;
     }
+    if(design){
+      h.wallTone=parseInt(design.render,16);
+      h.parts.levels=design.windows.some(([,sill])=>sill>3)?2:1;
+      h.parts.frame='white';
+    }
     const side=h.parts.entry==='side'&&eligible.find(q=>abs(cos(q.t-front.t))<.52);
     if(!side&&h.parts.entry==='side')return;
     // Reject the fit before emitting any part when the available service
@@ -201,7 +209,8 @@ export function regionalBuilder(batch,records,roads,P,free,network){
         return free({x:X,z:Z,w,d,a:q.t+a},id);
       };
       const onEntrance=selected?opening=>network.opening(record,opening,publicFront):undefined;
-      const door=elevation(batch,h,{point,role,length:q.l,eave,onEntrance,
+      const door=design&&role==='front'?buildFront(batch,network,id,point,q.l,publicFront):
+        elevation(batch,h,{point,role,length:q.l,eave,onEntrance,
         fitThreshold:selected?args=>network.threshold(id,publicFront,point,args):undefined,
         terrain:[terrain[i],terrain[(i+1)%terrain.length]],clear:(u,w,d)=>space(u,d/2,w,d)});
       if(door)record.entrance=door.point;
@@ -224,7 +233,7 @@ export function regionalBuilder(batch,records,roads,P,free,network){
         record.planting=form;
       }
     }
-    if(!publicFront)records.push(record);
+    if(!publicFront&&!design)records.push(record);
     // Use the exact triangles of the surveyed shell. Project the new finish
     // across all its faces without disturbing the archived daylight indices.
     const surface=(name,c,A,B,C,D,shade)=>{

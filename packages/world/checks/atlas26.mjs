@@ -111,6 +111,11 @@ try{
      assert(Math.max(...wing)-Math.min(...wing)>1,id)
    }
  }
+ const fronts=load(source+'fronts24.json')
+ for(const [id,design] of Object.entries(fronts)){
+   const gutter=Math.min(...roofFaces(live.poses[id]).map(f=>f[1]))
+   assert(Math.abs(gutter-pitch[id].ground-design.eave)<.002,id+' fitted eave')
+ }
  console.log(Object.keys(ridges).length,'registered roof profiles checked')
  // Check the emitted triangles in the main building's coordinate system,
  // independently of the extension's local axes, ground height and order.
@@ -138,7 +143,8 @@ try{
    const top=peak(parent),base=Math.min(...roofFaces(parent).map(f=>f[1]))
    const height=q=>{
      const v=transverse(q)
-     return top-(top-base)*Math.abs(v-mid)/(v<mid?mid-low:high-mid)
+     const slope=top-(top-base)*Math.abs(v-mid)/(v<mid?mid-low:high-mid)
+     return fronts[id]?Math.max(slope,pitch[id].ground+fronts[id].eave):slope
    }
    const side=along(boxes[id])<0?left:right
    assert.equal(side,0,id+' cannot extend a hip')

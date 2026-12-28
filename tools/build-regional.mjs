@@ -13,6 +13,7 @@ import {reviewCamera,renovations} from '../packages/world/regional.js';
 import {readPairs} from '../research/find.mjs';
 import {families,planting} from '../assets/architecture/catalog.js';
 import {frontage} from '../packages/world/frontage.js';
+import {fronts} from '../packages/world/geo/fronts.js';
 
 import {Group} from 'three';
 import {landmarks,landmarkIds} from '../packages/world/heritage.js';
@@ -99,9 +100,11 @@ for(const year of [1955,2026]){
     yards.get(id).push({form,basis,x:+x.toFixed(2),z:+z.toFixed(2)});
     shrubs[form]=(shrubs[form]??0)+1;
   }
+  const recorded=(id,x,z,a,w,d)=>year===2026&&
+    (fronts[id]?.views.length||frontage(id,x,z,a,w,d)?.s.length);
   for(const {id,x,z,a,w,d,attachedTo} of accepted)if(!ids.has(id)){
     const reason=attachedTo?'attached wing':year===2026&&(byId.has(id)||sarisById.has(id)||id==='1574826700')?'individual':
-      year===2026&&frontage(id,x,z,a,w,d)?.s.length?'recorded front':links.has(id)?'fitted front':'other use or unsuitable fit';
+      recorded(id,x,z,a,w,d)?'recorded front':links.has(id)?'fitted front':'other use or unsuitable fit';
     excluded[reason]=(excluded[reason]??0)+1;
   }
   // The accepted footprint and the oriented house can have different axes.
@@ -116,7 +119,7 @@ for(const year of [1955,2026]){
     }
     if(!h||year===2026&&byId.has(id)) {
       const route=year===1955?'historical':byId.has(id)?'duklianska':sarisById.has(id)?'sariska':
-        id==='1574826700'?'booth':frontage(id,x,z,a,w,d)?.s.length?'front':links.has(id)?'fitted':'fallback';
+        id==='1574826700'?'booth':recorded(id,x,z,a,w,d)?'front':links.has(id)?'fitted':'fallback';
       if(route==='duklianska'){
         const [number,,u,v,,,angle,eave,rise]=byId.get(id);
         const {s,side}=nearest(u,v);
@@ -128,6 +131,7 @@ for(const year of [1955,2026]){
           roofColour:tones[id]?.[0],surveyHeight:height,template:house?.template,finishes:house?.finishes,
           dimensionSource:house?.origin.width??'OSM/'+id};
       }
+      if(route==='front'&&fronts[id])return {...plot,route,views:fronts[id].views,approaches:links.get(id)??0};
       return {...plot,route};
     }
     const asset=models[year][h.template].asset;

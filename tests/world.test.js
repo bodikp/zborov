@@ -83,3 +83,29 @@ test('Review, redraw and restoration preserve the north-up pan and zoom',()=>{
  map.draw();
  assert.deepEqual(map.extent(),extent);
 });
+
+test('individual street fronts use registered frames and fit exposed walls',()=>{
+  const read=path=>JSON.parse(readFileSync(new URL('../'+path,import.meta.url),'utf8'));
+  const geo='places/sk/localities/zborov/geo/';
+  const fronts=read(geo+'fronts24.json'),buildings=read(geo+'buildings.json');
+  const inventory=new Map(read('evidence/collections/zborov/images/panoramax.json').map(e=>[e.id,e]));
+  for(const [id,f] of Object.entries(fronts)){
+    const [ring,,shared]=buildings[id];
+    assert(!shared.includes(f.edge),id);
+    const [x,z]=ring[f.edge],[u,v]=ring[(f.edge+1)%ring.length];
+    const length=Math.hypot(x-u,z-v);
+    assert(f.views.length>0,id);
+    for(const key of f.views){
+      const item=inventory.get(key);
+      assert(item?.source==='Panoramax'&&item.date.startsWith('2024-'),key);
+    }
+    const holes=[...f.windows];
+    if(f.entry!=null)holes.push([f.entry,0,1.02,2.16]);
+    for(const [i,[s,y,w,h]] of holes.entries()){
+      assert(w>0&&h>0&&y>=0&&y+h+.23<f.eave,id);
+      assert(Math.min(s,1-s)*length>w/2+.1,id);
+      for(const [t,b,d,k] of holes.slice(0,i))
+        assert(y+h+.2<=b||b+k+.2<=y||Math.abs(t-s)*length>(w+d)/2+.2,id);
+    }
+  }
+});
