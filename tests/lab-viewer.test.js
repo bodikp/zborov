@@ -59,3 +59,29 @@ test('the checked-in lighting setup matches all thirty reviewed maps',async()=>{
   assert.equal(new Set(Object.values(maps).map(d=>d.image)).size,30);
   assert.notEqual(maps.H1B.materials,maps.room.materials);
 });
+
+test('Wide scene comparisons keep generated targets and offline renders out of Evidence',async(t)=>{
+  const {mkdtempSync,rmSync}=await import('node:fs');
+  const {tmpdir}=await import('node:os');
+  const {pathToFileURL}=await import('node:url');
+  const {copyLabFiles}=await import('../tools/lab-files.mjs');
+  const root=mkdtempSync(tmpdir()+'/lab-views-');
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  copyLabFiles('.',root);
+  const {sections}=await import(pathToFileURL(root+'/study-menu.js'));
+  const {plantingStudies}=await import('../assets/scenes/viewpoints.js');
+  for(const id of plantingStudies){
+    const selected=[];
+    const context={page:'library',category:'scenes',id,entry:{id},views:[],sources:[],
+      summary:()=>id,compareScene:k=>selected.push(k)};
+    const menu=sections(context);
+    menu.photos.find(r=>r.title==='AI reference').go();
+    menu.render.find(r=>r.title==='Cycles').go();
+    assert.deepEqual(selected,['ai','cycles']);
+    assert(!menu.evidence.some(r=>/AI reference|Cycles/.test(r.title)));
+    for(const kind of selected){
+      const file=readFileSync(root+'/scene-references/'+id+'-'+kind+'.webp');
+      assert.equal(file.toString('ascii',8,12),'WEBP');
+    }
+  }
+});

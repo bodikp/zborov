@@ -1,4 +1,4 @@
-import { cameras } from '../assets/scenes/viewpoints.js';
+import { cameras, plantingStudies as studies } from '../assets/scenes/viewpoints.js';
 // Count the installed layout separately from the ground within reach of the
 // review cameras. Neither number claims that every instance is visible.
 import { scenes, landscape } from '../assets/scenes/landscapes.js';
@@ -16,7 +16,7 @@ import { Group } from 'three';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-export const studies = ['garden', 'orchard', 'grove', 'river', 'forest', 'snp'];
+export { studies };
 const unique = (values) => [...new Set(values)].sort();
 export function studyLayout(id) {
   const def = [...scenes, ...streetStudies].find((s) => s.id === id);

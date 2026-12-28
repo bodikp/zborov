@@ -1,4 +1,4 @@
-import { cameras } from './assets/scenes/viewpoints.js';
+import { cameras, plantingStudies } from './assets/scenes/viewpoints.js';
 import {present,displaySize,daylightPreset} from './rendering.js';
 import {eyeHeight} from './renderer/navigation.js';
 import './study.js';
@@ -183,7 +183,36 @@ const isWorld = () => section?.id === 'scenes',
   isTree = () => section?.id === 'trees';
 const plot = () => isWorld() && supportsCanopy(entry.id) && (!suite.running || !!suite.phase?.mode);
 const isMaterial = () => section === materials;
-const hasPhoto = () => isTree() || isMaterial() || entry.study;
+const sceneReferences = new Set(plantingStudies);
+const hasSceneReference = () => isWorld() && sceneReferences.has(entry.id);
+const hasPhoto = () => isTree() || isMaterial() || entry.study || hasSceneReference();
+let referenceKind = 'ai';
+function compareScene(kind) {
+  referenceKind = kind;
+  if (!comparing) compare(true);
+  else updateLink();
+}
+function displayReference() {
+  const scenePair = hasSceneReference();
+  $('photoCredits').hidden = scenePair;
+  $('sceneComparison').hidden = !scenePair;
+  if (!scenePair) {
+    $('referenceLabel').textContent = 'Photo Lab · General reference';
+    if (isTree()) showPhoto(specimenNow(), view);
+    else showPhoto(entry, view, null, comparisons[entry.id]);
+    return;
+  }
+  const ai = referenceKind === 'ai';
+  const label = ai ? 'AI reference' : 'Blender Cycles';
+  $('referenceLabel').textContent = label + ' · Wide';
+  segments('sceneComparison', [['ai','AI reference'],['cycles','Cycles']], referenceKind, compareScene);
+  $('photo').src = './scene-references/' + entry.id + '-' + referenceKind + '.webp';
+  $('photo').alt = entry.en + ' · ' + label + ' · Wide';
+  $('photoName').textContent = entry.sk;
+  $('caption').textContent = ai
+    ? 'AI-generated visual target. Details may be invented. Not photographic evidence.'
+    : 'Offline render of the Wide view. Lighting and shader effects can differ from live 3D.';
+}
 const looks = new Map();
 const isCast = () => cast.includes(section);
 const isCraft = () => isCast() || collections.includes(section) || section === monuments;
@@ -342,6 +371,9 @@ function updateUI(switching) {
     $('contactLight').checked = true;
   }
   $('download').hidden = env;
+  const title = hasSceneReference() ? 'Compare Wide view with AI reference or Cycles' : 'Compare with photo';
+  $('reference').title = title;
+  $('reference').setAttribute('aria-label', title);
   $('reference').hidden = $('photoToggle').hidden = !hasPhoto();
   $('overview').hidden = !env;
   $('settingTitle').textContent = isCast() ? (entry.person ? 'Character' : 'Animation') : landmark ? 'Landmark' : isMaterial() ? 'Material' : isCraft() ? 'Study' : env ? 'Environment' : tree ? 'Specimen' : 'Vegetation';
@@ -394,6 +426,7 @@ function syncPanels() {
   $('perf').setAttribute('aria-expanded', String(!$('metrics').hidden));
   $('reference').setAttribute('aria-expanded', String(comparing));
   stage.classList.toggle('comparing', comparing);
+  stage.classList.toggle('scenePair', comparing && hasSceneReference());
   $('comparison').hidden = !comparing;
   $('scrim').hidden = !(
     app.classList.contains('libraryOpen') || app.classList.contains('settingsOpen')
@@ -418,7 +451,8 @@ function updateStudy(){
   }
   window.updateStudy({
     page:'library',id:entry.id,category:section.id,title:entry.street?entry.sk+' · '+entry.en:entry.en,entry,year:entry.year,
-    study:entry.study,view,views:section.views,comparing,active:comparing?'photos':'model',
+    study:entry.study,view,views:section.views,comparing,active:comparing?(hasSceneReference()&&referenceKind==='cycles'?'render':'photos'):'model',
+    compareScene:hasSceneReference()?compareScene:null,referenceKind,
     landscape:isWorld()&&!entry.study&&!entry.street,canopy:!renderer?.cpu,
     summary:()=>[...$('facts').querySelectorAll('.pair')].map(p=>p.firstElementChild.textContent+' '+p.lastElementChild.textContent).join(' · ')||entry.sk,
     live:renderer?.cpu?'Live 3D · Software':'Live 3D · WebGL 2',
@@ -452,23 +486,27 @@ function updateLink() {
       (isWorld() && sceneShot !== 'wide' ? '/pose-' + sceneShot : '') +
       (isCast() ? castPath(entry,looks.get(entry.id)) : '') +
       (isMaterial() ? recipe(entry, view) : '') +
-      (comparing ? '/compare' : plot() && state.mode !== 'cluster' ? '/' + state.mode : ''),
+      (comparing ? (hasSceneReference() && referenceKind === 'cycles' ? '/compare-cycles' : '/compare') : plot() && state.mode !== 'cluster' ? '/' + state.mode : ''),
   );
-  if (comparing) {
-    if (isTree()) showPhoto(specimenNow(), view);
-    else showPhoto(entry, view, null, comparisons[entry.id]);
-  }
+  if (comparing) displayReference();
 }
 let returnView;
 function compare(show) {
   if (!hasPhoto()) return;
   if(show&&!comparing&&!loading){
-    returnView={entry,view,eye:camera.position.clone(),target:orbit.target.clone(),rotation:camera.quaternion.clone(),fov:camera.fov};
+    returnView={entry,view,sceneShot,eye:camera.position.clone(),target:orbit.target.clone(),rotation:camera.quaternion.clone(),fov:camera.fov};
   }
   comparing = show;
   hideMetrics();
   panelsOff();
+  if (show && hasSceneReference()) {
+    sceneShot = 'wide';
+    setView('orbit');
+    return;
+  }
   if(!show&&returnView?.entry===entry&&!loading){
+    sceneShot = returnView.sceneShot;
+    if (hasSceneReference()) press('scenePose', returnView.view === 'orbit' ? sceneShot : '');
     if(returnView.view!==view)setView(returnView.view);
     camera.position.copy(returnView.eye);
     camera.quaternion.copy(returnView.rotation);
@@ -531,6 +569,10 @@ async function select(type, id, next, keep = false, pose = null, shot = 'wide') 
   sceneShot = isWorld() && !entry.study && view === 'orbit' &&
     (['walk','close'].includes(shot) || (entry.street && shot === 'reverse')) ? shot : 'wide';
   if (!hasPhoto()) comparing = false;
+  if (comparing && hasSceneReference()) {
+    sceneShot = 'wide';
+    view = 'orbit';
+  }
   if (isWorld()) lastScene = entry.id;
   else lastAsset = [type, entry.id];
   if (switching) {
@@ -1461,7 +1503,9 @@ async function route() {
   const subject = cast.find(f=>f.id===id)?.entries.find(e=>e.id===a);
   if (subject) looks.set(a,readCast(subject,recipe));
   if (id === 'materials' || id === 'scenes') {
-    comparing = recipe.at(-1) === 'compare';
+    const cycles = id === 'scenes' && sceneReferences.has(a) && recipe.at(-1) === 'compare-cycles';
+    referenceKind = cycles ? 'cycles' : 'ai';
+    comparing = cycles || recipe.at(-1) === 'compare';
     if (comparing) recipe.pop();
   }
   if (id === 'materials') readRecipe(materials.entries.find(f => f.id === a), recipe);

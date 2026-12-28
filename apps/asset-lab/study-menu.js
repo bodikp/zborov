@@ -77,6 +77,10 @@ export function sections(c,data){
         evidence(name+' · '+credit,caption+' '+license,'https://commons.wikimedia.org/wiki/File:'+file);
       }
     }
+    if(c.compareScene){
+      photo('AI reference','Generated visual target · Wide view',()=>c.compareScene('ai'),c.comparing&&c.referenceKind==='ai');
+      render('Cycles','Offline render · Wide view',()=>c.compareScene('cycles'),c.comparing&&c.referenceKind==='cycles');
+    }
     if(c.entry.street){
       photo('Street View','Local street study · Unregistered reference',c.entry.reference);
       evidence('Street construction',c.entry.en+' · Local dimensions, no surveyed lot.',streetGuide);

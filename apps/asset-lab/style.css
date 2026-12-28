@@ -366,6 +366,15 @@ main {
   touch-action: none;
   cursor: grab;
 }
+/* Keep the live camera at the exported Wide aspect inside the shared panel. */
+#app:not(.testing) .scenePair #viewport {
+  container-type: size;
+}
+#app:not(.testing) .scenePair #scene {
+  margin: auto;
+  width: min(100cqw, 146.89cqh);
+  height: min(100cqh, 68.08cqw);
+}
 #scene:active {
   cursor: grabbing;
 }

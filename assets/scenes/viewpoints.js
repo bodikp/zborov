@@ -1,3 +1,5 @@
+export const plantingStudies = ['garden', 'orchard', 'grove', 'river', 'forest', 'snp'];
+
 // Fixed inspection views use the scene's own terrain, in local metres.
 // These are camera poses. Switching to Walk or Fly remains independent.
 export function cameras(layout) {

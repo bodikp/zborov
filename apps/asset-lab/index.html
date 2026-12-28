@@ -167,14 +167,15 @@
           </div>
           <section id="comparison" hidden>
             <div class="row">
-              <span class="overline">Photo Lab · General reference</span
+              <span id="referenceLabel" class="overline">Photo Lab · General reference</span
               ><button id="closePhoto" data-icon="close" aria-label="Close comparison"></button>
             </div>
+            <div id="sceneComparison" class="segments" aria-label="Wide view comparison" hidden></div>
             <img id="photo" alt="" />
             <div>
               <strong id="photoName" lang="sk"></strong>
               <p id="caption"></p>
-              <small
+              <small id="photoCredits"
                 ><a id="credit" target="_blank" rel="noopener"></a> ·
                 <a id="license" target="_blank" rel="noopener"></a> ·
                 <a id="more" target="_blank" rel="noopener">Gallery ↗</a></small

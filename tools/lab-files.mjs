@@ -7,6 +7,7 @@ const folders = [
   ['apps/asset-lab/vehicles', 'vehicles', /^(?:wagon|handcart|roadster|ro|rto|c734|tr14|s1203|octavia|fabia|t5|duster|proxima|crossway|golf|sprinter|kodiaq|tgs|tudor|jawa|z25|praga|tatra|trailer|sk1200|carriage|market|gig|timber|tourer)\.png$/],
   ['apps/asset-lab', '', /^views\.json$/],
   ['apps/asset-lab', '', /\.(?:html|css|js|svg)$/],
+  ['apps/asset-lab/scene-references', 'scene-references', /^[a-z0-9-]+-(ai|cycles)\.webp$/],
   ['apps/asset-lab/photos', 'photos', /^(?:CREDITS\.md|.+\.(?:jpg|png))$/],
   ['apps/asset-lab/photos/materials', 'photos/materials', /\.(?:jpg|png)$/],
   ...['architecture','ground','vehicles','household','life','lighting','materials','scenes','vegetation']
