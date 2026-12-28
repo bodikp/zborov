@@ -29,12 +29,12 @@ export function spatial(items=[]){
 }
 // Clip each ear to the lower envelope of the roof planes. The planar patches
 // have the same eaves as the fitted ring, including re-entrant corners.
-function clip(ring,g){
+function clip(ring,g,tolerance=1e-7){
  const out=[]
  for(let i=0;i<ring.length;i++){
   let p=ring[i],q=ring[(i+1)%ring.length],a=g(p),b=g(q)
-  if(a>=-1e-7)out.push(p)
-  if((a< -1e-7)!==(b< -1e-7)){
+  if(a>=-tolerance)out.push(p)
+  if((a< -tolerance)!==(b< -tolerance)){
    let t=a/(a-b)
    out.push([p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])])
   }
@@ -42,14 +42,60 @@ function clip(ring,g){
  return out
 }
 // Work in the registered eaves frame. A zero inset means a gable.
-function measuredPlanes(uv,X,Z,e,rise,[,start,end,offset]){
+function measuredPlanes(uv,X,Z,e,rise,[,start,end,offset,profile]){
  const limits=i=>[min(...uv.map(p=>p[i])),max(...uv.map(p=>p[i]))]
- const [left,right]=limits(0),[near,far]=limits(1)
+ const [left,right]=limits(0),[bottom,top]=limits(1)
+ const atX=t=>left+(right-left)*t/100,atZ=t=>bottom+(top-bottom)*t/100
+ const [near,far]=(profile?.band??[0,100]).map(atZ)
  const ridge=near+(far-near)*offset/100
  const planes=[q=>e+rise*(Z(q)-near)/(ridge-near),q=>e+rise*(far-Z(q))/(far-ridge)]
  if(start)planes.push(q=>e+rise*(X(q)-left)*100/((right-left)*start))
  if(end)planes.push(q=>e+rise*(right-X(q))*100/((right-left)*end))
- return planes
+ const volumes=[planes]
+ for(const [x0,x1,z0,z1,low,high,ratio] of profile?.wings??[]){
+   const a=atX(x0),b=atX(x1),h=rise*ratio/100
+   const wing=[q=>e+h*2*(X(q)-a)/(b-a),q=>e+h*2*(b-X(q))/(b-a)]
+   if(low)wing.push(q=>e+h*(Z(q)-atZ(z0))/(atZ(z0+low)-atZ(z0)))
+   if(high)wing.push(q=>e+h*(atZ(z1)-Z(q))/(atZ(z1)-atZ(z1-high)))
+   volumes.push(wing)
+ }
+ // Only a shortened main span can leave a corner below the eaves.
+ if(profile?.band)volumes.push([()=>e])
+ return volumes
+}
+
+// The lowest plane of each volume gives its roof. Keep the highest
+// roof at each point. For every competing volume, partition the
+// visible part by the first plane below h. This avoids drawing hidden
+// faces and gives the fascia and chimney the same valleys as the roof.
+function* roofPatches(volumes,pts){
+ for(const own of volumes)for(const h of own){
+   const cuts=own.filter(f=>f!==h).map(f=>q=>f(q)-h(q))
+   if(volumes.length===1){yield [h,cuts];continue}
+   const outline=cuts.reduce((p,f)=>clip(p,f,0),pts)
+   function* expose(index,ring,limits){
+     if(ring.length<3)return
+     if(index===volumes.length){yield [h,limits];return}
+     const other=volumes[index]
+     if(other===own){yield* expose(index+1,ring,limits);return}
+     // Repeated dormers can share an entire plane. Assign ties once,
+     // in survey order, instead of splitting the same surface twice.
+     const distinct=other.filter(f=>pts.some(q=>abs(f(q)-h(q))>1e-8))
+     if(distinct.length<other.length&&volumes.indexOf(own)<index){
+       yield* expose(index+1,ring,limits)
+       return
+     }
+     for(const plane of distinct){
+       const visible=q=>h(q)-plane(q)
+       const hidden=q=>plane(q)-h(q)
+       yield* expose(index+1,clip(ring,visible,0),[...limits,visible])
+       ring=clip(ring,hidden,0)
+       if(ring.length<3)break
+       limits=[...limits,hidden]
+     }
+   }
+   yield* expose(0,outline,cuts)
+ }
 }
 function roof(P,pts,e,rise,hip,roofMat,tone,wall,cross,ridge){
  let uv=pts.map(([x,z])=>cross?[z,x]:[x,z])
@@ -57,16 +103,15 @@ function roof(P,pts,e,rise,hip,roofMat,tone,wall,cross,ridge){
  const X=([x,z])=>cross?z:x,Z=([x,z])=>cross?x:z
  let planes=rise<.25?[()=>e+rise]:[q=>e+rise*(1-Z(q)/D),q=>e+rise*(1+Z(q)/D)]
  if(hip<.95&&rise>.25)for(let s of [-1,1])planes.push(q=>e+rise*(1+s*X(q)/W)/(1-hip))
- if(ridge&&rise>=.25)planes=measuredPlanes(uv,X,Z,e,rise,ridge)
- const height=q=>min(...planes.map(f=>f(q)))
+ const volumes=ridge&&rise>=.25?measuredPlanes(uv,X,Z,e,rise,ridge):[planes]
+ const height=q=>max(...volumes.map(group=>min(...group.map(f=>f(q)))))
  const up=(q,y)=>[q[0],y,q[1]]
  const ears=T.ShapeUtils.triangulateShape(pts.map(q=>new T.Vector2(...q)),[])
 
- for(let i=0;i<planes.length;i++){
-  const h=planes[i],cuts=planes.filter(t=>t!==h).map(t=>q=>t(q)-h(q))
+ for(const [h,cuts] of roofPatches(volumes,pts)){
   for(let tri of ears){
    let sub=tri.map(j=>pts[j])
-   for(let g of cuts)sub=clip(sub,g)
+   for(let g of cuts)sub=clip(sub,g,volumes.length===1?1e-7:0)
    for(let k=2;k<sub.length;k++){
     let a=sub[0],b=sub[k],c=sub[k-1]
     if(abs((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]))<1e-5)continue

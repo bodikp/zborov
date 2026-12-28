@@ -60,7 +60,7 @@ try{
    const [u,v]=ring[(i+1)%ring.length]
    return a+x*v-z*u
  },0))/2,0)
- for(const [id,[axis,start,end,offset]] of Object.entries(ridges)){
+ for(const [id,[axis,start,end,offset,profile]] of Object.entries(ridges)){
    const old=reference.poses[id],now=live.poses[id]
    assert(['x','z'].includes(axis)&&start>=0&&end>=0&&start+end<100&&offset>0&&offset<100,id)
    assert(Math.abs(projected(old)-projected(now))<.02,id)
@@ -78,9 +78,21 @@ try{
      const span=edges.map(p=>p[i]),low=Math.min(...span)
      return 100*(v-low)/(Math.max(...span)-low)
    }
-   const crest=pts.filter(([u,v])=>Math.abs(fraction(v,1)-offset)<.01).map(([u])=>fraction(u,0))
+   const [low,high]=profile?.band??[0,100]
+   const ridge=low+(high-low)*offset/100
+   const crest=pts.filter(([u,v])=>Math.abs(fraction(v,1)-ridge)<.01).map(([u])=>fraction(u,0))
    assert(crest.length>=2&&Math.min(...crest)>=start-.01&&Math.max(...crest)<=100-end+.01,id)
    assert(Math.max(...crest)-Math.min(...crest)>1,id)
+   for(const [left,right,near,far,a,b,ratio] of profile?.wings??[]){
+     assert(left>=0&&left<right&&right<=100&&near>=0&&near<far&&far<=100,id)
+     assert(a>=0&&b>=0&&a+b<far-near&&ratio>0&&ratio<=100,id)
+     assert((near===0||a>0)&&(far===100||b>0),id)
+     // Require an exposed run along the secondary ridge. A hidden solid
+     // inside the existing roof must not count as an additional volume.
+     const wing=pts.filter(([u])=>Math.abs(fraction(u,0)-(left+right)/2)<.01)
+       .map(([,v])=>fraction(v,1)).filter(t=>t>=near+a-.01&&t<=far-b+.01)
+     assert(Math.max(...wing)-Math.min(...wing)>1,id)
+   }
  }
  console.log(Object.keys(ridges).length,'registered roof profiles checked')
  assert.equal(properties.size,30)

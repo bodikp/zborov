@@ -27,6 +27,14 @@ Rough lawns, crops, shadow edges and low trees can resemble shrubs. The model in
 
 I inspected crops rotated to the mapped axes and compared roof seams and changes of slope with the exported faces. A tonal break can also mark a repair or shadow. The offsets are estimates constrained to the central 42–58% of the span because aerial displacement, roof overhang and neighbouring structures make absolute position uncertain. The 2025 roof interpretation supersedes any earlier generic profile at these IDs. It does not establish roof heights or façade details.
 
+### Intersecting roofs
+
+Some entries add a fifth field for a cross gable, dormer or return. Orient the frame with the main ridge along the first axis. The optional `band` restricts the main slopes to part of the second axis, with the ridge offset measured within that band. This allows an L-shaped building to have a separate roof over each arm.
+
+Each `wings` row gives the two limits along the main ridge, the two limits across it, the hip inset from each of the latter limits and the percentage of the main roof rise. Positions and insets are percentages of the full projected spans. A zero hip inset means a gable at the outer boundary. The roof builder keeps the upper surface of the intersecting volumes within the registered eaves.
+
+The 2025 orthophoto supports the ridge directions, the approximate span of each cross roof and the distinction between a single wing and repeated dormer forms. Relative rises and the shape of valleys under shadow are inferred. Small projections on SNP 23 and SNP 49 may have shed roofs. The current interpretation uses the existing pitched forms. No observation here establishes a new wall or room.
+
 ## Paved edges in 2026
 
 [pavements25.json](geo/pavements25.json) identifies likely continuous paved verges on the [registered road network](geo/roads.json). The observations use strips from Ortofotomozaika SR 2025 © GKÚ Bratislava, NLC (CC BY 4.0, MP-167) resampled perpendicular to each road. The clearest cues are parallel seams and a sustained light band between the carriageway and gardens. A driveway or a row of parked vehicles on its own is weak evidence. Trees, shadows and a similar tone on both sides of a kerb can conceal changes.
