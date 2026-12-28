@@ -1,11 +1,14 @@
 import {cathedralDisplay} from './polished-floor.js';
 import {cathedralDaylight} from './cathedral-daylight.js';
+import {portalFocus} from './kosice-walk.js';
 import {urbanView} from './urban-view.js';
 import {frontageView} from './square-camera.js';
 import {cathedralLights,compose,square} from './assets/scenes/kosice.js';
 
 export function viewer(canvas,layers,onLoss,streetOnly=false){
-  const live=urbanView(canvas,layers,onLoss,{compose,sky:true,sunVector:[-168,172,88],centre:square.centre,
+  let walking=false;
+  const streetModel=()=>({...compose(),shadowFocus:eye=>walking&&portalFocus(eye)});
+  const live=urbanView(canvas,layers,onLoss,{compose:streetModel,sky:true,sunVector:[-168,172,88],centre:square.centre,
     environmentIntensity:.39,fill:1.64,haze:.00235,polar:.935,
     lights:streetOnly?[]:cathedralLights(),postprocess:streetOnly?undefined:cathedralDisplay});
   cathedralDaylight(live.parts['St Elisabeth']);
@@ -17,7 +20,6 @@ export function viewer(canvas,layers,onLoss,streetOnly=false){
     const start=g.userData.parts?.find(p=>p.id.includes('.interior.'))?.first;
     if(start!==undefined)ranges.push([g,start*3]);
   }
-  let walking=false;
   function route(active){
     if(streetOnly)active=true;
     if(walking===active)return;

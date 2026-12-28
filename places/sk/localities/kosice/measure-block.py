@@ -69,3 +69,6 @@ alzb['masiarska'] = {str(i):ways[i] for i in [48358410,949151735,949151737]}
 alzb['crossing'] = ways[48358411][:-1] + ways[5073915]
 print('export const alzbetina='+json.dumps(alzb,separators=(',',':'))+';')
 print('export const trees='+json.dumps(trees,separators=(',',':'))+';')
+# Two west posts and the row across the north approach.
+portals = [nodes[str(i)] for i in [5642509173,5642509174,6553377016,6553377017,6553377018,6553377019]]
+print('export const portalLamps='+json.dumps(portals,separators=(',',':'))+';')

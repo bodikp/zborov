@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {streetPose,stops,walkLength} from '../apps/asset-lab/kosice-walk.js';
+import {streetPose,stops,walkLength,portalFocus} from '../apps/asset-lab/kosice-walk.js';
 import {Vector3} from 'three';
 
 test('the continuous walk returns to the west front at a steady eye height',()=>{
@@ -18,5 +18,27 @@ test('the continuous walk returns to the west front at a steady eye height',()=>
     assert(distance(b.eye,b.target)>2);
     const dir=v=>new Vector3(...v.target).sub(new Vector3(...v.eye)).normalize();
     assert(dir(a).angleTo(dir(b))<.14);
+  }
+});
+
+test('the walk narrows the shadow map only around the three doorways',()=>{
+  const focus=m=>portalFocus(new Vector3(...streetPose(m).eye));
+  const near=[];
+  for(let m=0;m<walkLength;m+=.25){
+    const p=focus(m);
+    if(p&&p!==near.at(-1))near.push(p);
+  }
+  assert.deepEqual(near.map(p=>p.centre),[
+    [16,4,-9.5],[38.7,4,-25.4],[38.6,4,11.7],[16,4,-9.5]
+  ]);
+  for(const i of [0,2,4,5,6,8])assert.equal(focus(stops[i].metres),undefined);
+});
+
+test('the path clears each lamp post on the two mapped approaches',async()=>{
+  const {portalLamps}=await import('../places/sk/localities/kosice/plan.js');
+  assert.equal(portalLamps.length,6);
+  for(let m=0;m<walkLength;m+=.05){
+    const [x,,z]=streetPose(m).eye;
+    for(const [u,v] of portalLamps)assert(Math.hypot(u-x,v-z)>.85);
   }
 });
