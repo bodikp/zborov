@@ -20,6 +20,7 @@ const routes={
   regional:['Regional template','Regionálna šablóna'],historical:['Historic fallback','Dobové zjednodušenie'],
   duklianska:['Duklianska · individual','Duklianska · individuálny model'],sariska:['Šarišská · individual','Šarišská · individuálny model'],
   booth:['Boundary booth','Búdka na hranici parcely'],front:['Recorded façade','Zdokumentované priečelie'],
+  wing:['Attached wing','Pripojené krídlo'],
   fallback:['Other footprint fit','Iný spôsob osadenia']
 };
 const builders=['vehicle','buildTree','buildPatch','buildHouse','createAsset','buildFront','finishMaps','makeTile','civicTile','surface','gardenShrub'];
@@ -95,6 +96,8 @@ export function explorer(api,assets,{tr,el,link,repo,assetURL}){
         el(box,'span',p.dimensionSource+' · '+(p.surveyHeight?tr('Survey height estimate ','Odhad výšky ')+p.surveyHeight+' m':tr('Height inferred','Odhadnutá výška')));
         if(p.roofColour)el(box,'span',tr('2025 aerial roof colour · ','Farba strechy z ortofota 2025 · ')+p.roofColour);
         link(box,tr('View in place','Poloha v obci'),'production.html?building='+encodeURIComponent(p.id)+'#duklianska');
+      }else if(p.route==='wing'){
+        link(box,tr('Main building · ','Hlavná budova · ')+p.attachedTo,'production.html?building='+encodeURIComponent(p.attachedTo)+'#centre');
       }else if(p.asset){
         link(box,name(p.asset),url(p.asset));
         el(box,'span',p.parameters.width.toFixed(2)+' × '+p.parameters.depth.toFixed(2)+' m');

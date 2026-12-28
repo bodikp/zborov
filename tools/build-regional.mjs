@@ -99,17 +99,21 @@ for(const year of [1955,2026]){
     yards.get(id).push({form,basis,x:+x.toFixed(2),z:+z.toFixed(2)});
     shrubs[form]=(shrubs[form]??0)+1;
   }
-  for(const {id,x,z,a,w,d} of accepted)if(!ids.has(id)){
-    const reason=year===2026&&(byId.has(id)||sarisById.has(id)||id==='1574826700')?'individual':
+  for(const {id,x,z,a,w,d,attachedTo} of accepted)if(!ids.has(id)){
+    const reason=attachedTo?'attached wing':year===2026&&(byId.has(id)||sarisById.has(id)||id==='1574826700')?'individual':
       year===2026&&frontage(id,x,z,a,w,d)?.s.length?'recorded front':links.has(id)?'fitted front':'other use or unsuitable fit';
     excluded[reason]=(excluded[reason]??0)+1;
   }
   // The accepted footprint and the oriented house can have different axes.
   // Keep both. Never turn a roof colour sample into a material observation.
   const built=new Map(architecture.map(h=>[h.id,h]));
-  placements[year]=accepted.map(({id,x,z,w,d,a})=>{
+  placements[year]=accepted.map(({id,x,z,w,d,a,attachedTo})=>{
     const h=built.get(id);
     const plot={id,x,z,w,d,a,yard:yards.get(id),...(links.has(id)?{approaches:links.get(id)}:{})};
+    if(attachedTo){
+      assert(year===2026&&built.has(attachedTo)&&!h&&!links.has(id),id);
+      return {...plot,route:'wing',attachedTo};
+    }
     if(!h||year===2026&&byId.has(id)) {
       const route=year===1955?'historical':byId.has(id)?'duklianska':sarisById.has(id)?'sariska':
         id==='1574826700'?'booth':frontage(id,x,z,a,w,d)?.s.length?'front':links.has(id)?'fitted':'fallback';

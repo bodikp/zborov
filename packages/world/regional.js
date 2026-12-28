@@ -62,6 +62,28 @@ export function regionalBuilder(batch,records,roads,P,free,network){
   function fitted(p,options){
     const {id,x,z,a,w,d}=p;
     const {axes,shared,terrain,F,hip,eave,mat,sampledTone}=options;
+    // A surveyed continuation borrows the principal elevation's finishes
+    // and storeys. It has no independent entrance or separate house recipe.
+    // Wait until all recipes have been resolved, then restore its frame.
+    if(options.group){
+      const walls=[];
+      options.group.wings.push(main=>{
+        P.frame(x,z,a,H(...at(x,z)));
+        const h={...main,id,parts:{...main.parts,levels:min(main.parts.levels,max(1,Math.floor(eave/2.5)))}};
+        for(const args of walls)batch.quad(h.parts.wall,h.wallTone,...args);
+        for(const [i,q] of axes.entries()){
+          if(shared.includes(i)||q.l<.48)continue;
+          const point=(u,y,v)=>P.xyz(q.mx+cos(q.t)*u+sin(q.t)*v,y,q.mz-sin(q.t)*u+cos(q.t)*v);
+          elevation(batch,h,{point,role:'wall-'+i,length:q.l,eave,
+            terrain:[terrain[i],terrain[(i+1)%terrain.length]]});
+        }
+      });
+      return {garden:true,surface(name,c,...args){
+        if(name!=='wall'&&!(name==='oak'&&c===options.wall))return false;
+        walls.push(args);
+        return true;
+      }};
+    }
     const [,street,,tag]=source.lots[id]??[];
     const selected=network?.includes(id);
     if(!selected&&F?.s?.length)return;
@@ -216,7 +238,7 @@ export function regionalBuilder(batch,records,roads,P,free,network){
       pane('glass',0x506677,0,level+1.25,depth+.11,.92,1.32);
       box('plain',0xcfc1a9,0,level+.04,depth+.12,1.24,.09,.26);
     }
-    return {surface,loftDoor,cover:[h.parts.material,h.tone],chimney:h.parts.chimney,garden:selected};
+    return {surface,loftDoor,house:h,chimney:h.parts.chimney,garden:selected};
   }
 
   function historical(p,id,eave,base){

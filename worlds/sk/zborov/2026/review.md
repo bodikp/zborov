@@ -117,3 +117,9 @@ Compared the attached outlines on the priority streets with the [roof survey](..
 Compare SNP 21 and 25 from above. Transverse ridges previously appeared at the party walls. The checks now follow the wall connections, verify projected areas and eave vertices, compare the heights of each emitted extension triangle with the main planes and locate the chimney caps. The ground rings stay separate. The original register comparison still covers the remaining 768 individually height-adjusted roofs at its previous tolerance.
 
 The eight matched camera comparisons cover Osloboditeľov 7 and 13 and SNP 8, 21, 25, 29, 37 and 41. The roof joins are clearer, though roof windows, changes in cladding, small projections and some adjoining wall finishes still differ from the visible evidence. This work does not convert an entire property into an individually fitted model. The counts of template fronts and outstanding village assessment remain unchanged.
+
+### Attached elevations
+
+The 25 unnumbered wings use the main building’s wall finish, frames and roof covering. Their own exposed edges and local headroom determine the window runs. They no longer generate a second domestic entrance or a service building from the dimensions of a fragment. This interpretation does not establish the number of dwellings under a shared roof.
+
+Compared with 062f878, 20 independent template assignments and five fallback shells now appear as attached wings. The other placement records, including the 1955 list, are unchanged. All 770 modeled approaches remain. Of 1,714 modern placements, 1,302 have direct template assignments, 25 are attached wings, 150 have fitted fronts, nine have individual designs or recorded fronts and 228 remain in the other-use or unsuitable-fit group. Look up an attached ID such as 51103426 in the existing Lab explorer to find its main building.

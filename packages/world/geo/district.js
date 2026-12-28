@@ -177,11 +177,11 @@ export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear
   }
   return {l,t,mx,mz}
  })
- const skin=regional?.fitted(p,{axes,shared,terrain,F,hip,ridge,eave:e,rise,mat,sampledTone,wall:face})
+ const skin=regional?.fitted(p,{axes,shared,terrain,F,hip,ridge,eave:e,rise,mat,sampledTone,wall:face,group:common?.group})
  if(shellOnly)return skin
  if(common)P.skin((name,c,...args)=>{
    if(name!==mat)return skin?.surface(name,c,...args)
-   common.faces.push([common.tint,...args])
+   common.group.faces.push([common.tint,...args])
    return true
  })
  else if(skin)P.skin(skin.surface)

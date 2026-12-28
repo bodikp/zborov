@@ -152,8 +152,9 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
       const {e,rise}=dimensions(id,d,ht,frontage(id,x,z,a,w,d))
       const fit=continuedRoof(id,ridges[id],H(...at(x,z))+e,rise)
       const {parts,stacks,patch}=joined[id],faces=[]
-      joinedRoofs.set(id,{stacks:stacks[id],faces})
-      for(const part of parts)joinedRoofs.set(part,{stacks:stacks[part]??[],fit,patch,faces})
+      const main={id,stacks:stacks[id]??[],faces,wings:[]}
+      joinedRoofs.set(id,main)
+      for(const part of parts)joinedRoofs.set(part,{stacks:stacks[part]??[],fit,patch,faces,main})
     }
   }
   let reduced=0
@@ -173,6 +174,7 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
         lot?.ring??traced[id][0]
     }
     w=p.w;d=p.d
+    if(joinedRoofs.get(id)?.main)p.attachedTo=joinedRoofs.get(id).main.id
     accepted.push({...p,id})
     const [X,Z]=at(x,z),floor=H(X,Z),b=building.block
     let barn=now?ht<3.5:seed>.84
@@ -247,12 +249,12 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
       const fit=dimensions(id,d,ht,F,true)
       const assembly=joinedRoofs.get(id)
       const common=assembly?.fit?.({...p,id},floor)
-      if(common){common.faces=assembly.faces;common.tint=assembly.patch?roofTones[sample]:undefined}
+      if(common){common.group=assembly.main;common.tint=assembly.patch?roofTones[sample]:undefined}
       e=common?.e??fit.e
       rise=common?.rise??fit.rise
       const variant=maps.study?.variant(id)
       const skin=fitted(building,fine,{...p,id},e,rise,variant?.wall??face,tone,sample==='red'?'ceramic':sample?'metal':tile?'tile':'slate',barn,wood,detail,seed,r=>!collides(r),variant,regional,roofTones[sample],false,currentStreet?ridges[id]:undefined,common,assembly?.stacks)
-      if(assembly&&!common)assembly.cover=skin?.cover??[sample==='red'?'clay':'standing',tone]
+      if(assembly&&!common)assembly.house=skin.house
       continue
     }
     if(!regional?.historical(p,id,e,base)){
@@ -294,9 +296,10 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
   }
   // Keep world-space texture coordinates continuous across the join.
   // The main finish can be resolved after its neighbours in layout.b.
-  for(const {faces,cover} of joinedRoofs.values()){
-    if(!cover)continue
-    for(const [tint,...args] of faces)regionalBatch.quad(cover[0],tint??cover[1],...args)
+  for(const {faces,house,wings} of joinedRoofs.values()){
+    if(!wings)continue
+    for(const [tint,...args] of faces)regionalBatch.quad(house.parts.material,tint??house.tone,...args)
+    for(const finish of wings)finish(house)
   }
   if(now&&!network)sidewalks(fine,(x,z,h)=>{let [X,Z]=at(x,z);return [X,H(X,Z)+h,Z]},p=>!collides(p))
   if(now){forecourts(fine);sophiaYard(fine)}

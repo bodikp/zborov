@@ -208,7 +208,7 @@ async function start(){
     for(const year of [2026,1955]){
       const {total,assigned,homes,excluded,shrubs}=data.coverage[year];
       const p=document.createElement('p');
-      const categories={individual:'individual designs','recorded front':'recorded façades','fitted front':'fitted façades','other use or unsuitable fit':'other uses or unsuitable footprints'};
+      const categories={'attached wing':'attached wings',individual:'individual designs','recorded front':'recorded façades','fitted front':'fitted façades','other use or unsuitable fit':'other uses or unsuitable footprints'};
       p.textContent=`${year} · ${format(assigned)} of ${format(total)} placements use the library, including ${homes} inferred homes and ${assigned-homes} service buildings. Other placements include ${Object.entries(excluded).map(([k,n])=>n+' '+categories[k]).join(', ')}. `+
         (year===2026?`${Object.values(shrubs).reduce((s,n)=>s+n,0)} illustrative planting groups.`:'');
       $('coverage').append(p);
