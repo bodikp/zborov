@@ -18,10 +18,10 @@ function field(u,v,w,h){
   return line(j)*(1-s)+line(j+1)*s-.5;
 }
 
-export function mineralTile(masonry,n=1024){
+export function mineralTile(masonry,n=1024,carved=false){
   const rgb=new Uint8ClampedArray(n*n*4),normal=new Uint8ClampedArray(rgb.length);
   const ormh=new Uint8ClampedArray(rgb.length),height=new Float32Array(n*n);
-  const extent=masonry?4.8:6;
+  const extent=carved?1.2:masonry?4.8:6;
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){
     const p=y*n+x,i=p*4,u=x/n,v=y/n;
     const cloud=field(u,v,5,6)+.59*field(u,v,13,15)+.38*field(u,v,33,38);
@@ -31,6 +31,21 @@ export function mineralTile(masonry,n=1024){
     let light=238+cloud*13+sand*9+fine*9+graininess*12-pits*122-runoff*37;
     let relief=cloud*1.25+sand*.64+fine*.53+graininess*.35-pits*2.6;
     let iron=4*cloud,ao=247-pits*85;
+    if(carved||masonry){
+      // Recessed grains and mineral stains on the exposed face. More
+      // closely spaced tooling on the small limestone returns.
+      const patch=field(u+.018*sand,v+.013*fine,19,26)+.67*sand+.34*fine;
+      const crust=Math.max(0,patch+.5*cloud-.29);
+      const streak=Math.max(0,runoff+.38*cloud);
+      light+=10*cloud+18*patch-56*crust-22*streak-89*pits;
+      iron+=9*patch+14*crust;
+      relief+=.47*patch-1.9*crust-.82*streak;
+      if(carved){
+        light-=6;
+        relief=relief*.32+.07*Math.sin(2*Math.PI*(u*61+v*13+cloud));
+        iron+=4;
+      }
+    }
     if(masonry){
       // Alternating ashlar courses with unequal widths and softened arrises.
       // Vary joints at both ends of each stone without breaking the repeat.
@@ -45,8 +60,9 @@ export function mineralTile(masonry,n=1024){
       const id=grain((block+6)%6,row+32),lip=smooth(Math.min(1,edge/.017));
       const jointTone=Math.min(1,edge/.005);
       const vein=field(u+.009*cloud,v+.014*sand,11,86);
-      iron+=8*(id-.5)+6*vein;
-      light=light-6+(id-.5)*22+vein*16-(1-jointTone)*43-(1-lip)*12;
+      const ochre=grain((block+6)%6,row+62)-.5;
+      iron+=14*(id-.5)+10*vein+22*ochre;
+      light=light-9+(id-.5)*44+vein*26-(1-jointTone)*43-(1-lip)*12;
       relief+=lip*3.2+jointTone*1.4+vein*.54+lip*(id-.5)*1.42;
       ao-=(1-lip)*63;
     }
@@ -159,9 +175,9 @@ export function mineralSurfaces(){
           Object.assign(mesh.material,cache.get(key).maps);
           continue;
         }
-        if(!['clay','render','dressedCourse','graniteSetts'].includes(key))continue;
+        if(!['carvedStone','clay','render','dressedCourse','graniteSetts'].includes(key))continue;
         if(!cache.has(key)){
-          const tile=key==='clay'?clayCourses():key==='graniteSetts'?squareSetts():mineralTile(key==='dressedCourse');
+          const tile=key==='carvedStone'?mineralTile(false,512,true):key==='clay'?clayCourses():key==='graniteSetts'?squareSetts():mineralTile(key==='dressedCourse');
           cache.set(key,{maps:surfaceMaps(tile),extent:tile.extent});
         }
         const {maps,extent}=cache.get(key);
@@ -169,7 +185,7 @@ export function mineralSurfaces(){
         mesh.material.normalScale.setScalar(key==='render'?1.44:1.06);
         // civicLibrary has already applied the 4.8 m sandstone repeat.
         if(key==='clay')mesh.material.roughness=.86;
-        if(key!=='dressedCourse'){
+        if(key!=='dressedCourse'&&key!=='carvedStone'){
           const uv=mesh.geometry.attributes.uv;
           for(let i=0;i<uv.array.length;i++)uv.array[i]*=span/(1000*extent);
         }

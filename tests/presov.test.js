@@ -274,7 +274,7 @@ test('Hlavná 86 has seven attic vents, recessed bay lights and two different wa
 
 test('Prešov paving and wall finishes retain metre scale and coherent normal and relief maps',async()=>{
   const {mineralTile,squareSetts,clayCourses}=await import('../assets/materials/presov-mineral.js');
-  for(const [generate,scale] of [[clayCourses,6],[squareSetts,6],[n=>mineralTile(true,n),4.8],[n=>mineralTile(false,n),6]]){
+  for(const [generate,scale] of [[n=>mineralTile(false,n,true),1.2],[clayCourses,6],[squareSetts,6],[n=>mineralTile(true,n),4.8],[n=>mineralTile(false,n),6]]){
     const {n,rgb,normal,ormh,extent}=generate(128);
     assert.equal(extent,scale);
     assert.deepEqual(rgb,generate(n).rgb);
