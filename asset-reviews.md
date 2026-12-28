@@ -2,7 +2,7 @@
 
 [Explore in the Lab](https://zborov-lab.bodikp.chatgpt.site/reviews.html)
 
-**260 assets** · **58 meet all goals** · **90 of 90 matched cameras scored** (90 WebGL, 63 Cycles)
+**268 assets** · **58 meet all goals** · **90 of 90 matched cameras scored** (90 WebGL, 63 Cycles)
 
 [Activities](#activities) · [Animals](#animals) · [Buildings](#buildings) · [Components](#components) · [Infrastructure](#infrastructure) · [Landmarks](#landmarks) · [Materials](#materials) · [Objects](#objects) · [People](#people) · [Vegetation](#vegetation) · [Camera scores](#camera-scores)
 
@@ -108,7 +108,7 @@ The [tree catalogue](assets/vegetation/trees/README.md) lists **108 presets** ac
 
 | Location | Asset | Era | Photos | Accuracy | A target | Realism | R target | Coverage | C target |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Košice | [St Elisabeth](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/review.md)<br>[`landmark.sk.kosice.ke-elisabeth`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth) | [2026](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/brief.md) | [114 · 41 · 41](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 🟠 2 | 3 | 🔴 1 | 3 | 🟠 2 | 3 |
+| Košice | [St Elisabeth](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/review.md)<br>[`landmark.sk.kosice.ke-elisabeth`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth) | [2026](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/brief.md) | [117 · 41 · 41](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 🟠 2 | 3 | 🔴 1 | 3 | 🟠 2 | 3 |
 | Košice | [St Michael’s Chapel](places/sk/localities/kosice/landmarks/ke-michael/2026/review.md)<br>[`landmark.sk.kosice.ke-michael`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-michael) | [2026](places/sk/localities/kosice/landmarks/ke-michael/2026/brief.md) | [7 · 0 · 0](places/sk/localities/kosice/landmarks/ke-michael/2026/evidence.json) | 🟠 2 | 3 | 🔴 1 | 3 | 🟠 2 | 3 |
 | Prešov | [Holy Trinity Lutheran Church](places/sk/localities/presov/landmarks/trojica/2026/review.md)<br>[`landmark.sk.presov.trojica`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.presov.trojica) | [2026](places/sk/localities/presov/landmarks/trojica/2026/brief.md) | [8 · 2 · 2](places/sk/localities/presov/landmarks/trojica/2026/evidence.json) | 🟠 2 | 3 | 🔴 1 | 3 | 🟠 2 | 3 |
 | Prešov | [Rákóczi Palace](places/sk/localities/presov/landmarks/palac/2026/review.md)<br>[`landmark.sk.presov.palac`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.presov.palac) | [2026](places/sk/localities/presov/landmarks/palac/2026/brief.md) | [14 · 4 · 4](places/sk/localities/presov/landmarks/palac/2026/evidence.json) | 🟠 2 | 3 | 🔴 1 | 3 | 🟠 2 | 3 |
@@ -280,6 +280,14 @@ The [tree catalogue](assets/vegetation/trees/README.md) lists **108 presets** ac
 | Bardejov district | [Tablecloth](assets/object/textile/tablecloth/review.md)<br>[`object.textile.tablecloth`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.textile.tablecloth) | [shared](assets/object/textile/tablecloth/brief.md) | [2 · 0 · 0](assets/object/textile/tablecloth/evidence.json) | 🟢 2 | 2 | 🟢 2 | 2 | 🟢 2 | 1 |
 | Bardejov district | [Water pail](assets/object/kitchen/pail/review.md)<br>[`object.kitchen.pail`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.kitchen.pail) | [shared](assets/object/kitchen/pail/brief.md) | [1 · 0 · 0](assets/object/kitchen/pail/evidence.json) | 🟠 1 | 2 | 🟢 2 | 2 | 🟢 1 | 1 |
 | Bardejov district | [Wooden bed](assets/object/furniture/bed/review.md)<br>[`object.furniture.bed`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.furniture.bed) | [shared](assets/object/furniture/bed/brief.md) | [1 · 0 · 0](assets/object/furniture/bed/evidence.json) | 🟢 2 | 2 | 🟢 2 | 2 | 🟢 2 | 1 |
+| Examples | [Farm wagon](assets/object/vehicle/wagon/review.md)<br>[`object.vehicle.wagon`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.wagon) | [1955](assets/object/vehicle/wagon/brief.md) | [3 · 0 · 0](assets/object/vehicle/wagon/evidence.json) | 🟠 2 | 3 | 🟠 2 | 3 | 🟢 3 | 3 |
+| Examples | [Handcart](assets/object/vehicle/handcart/review.md)<br>[`object.vehicle.handcart`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.handcart) | [1955](assets/object/vehicle/handcart/brief.md) | [4 · 0 · 0](assets/object/vehicle/handcart/evidence.json) | 🟠 2 | 3 | 🟠 2 | 3 | 🟢 3 | 3 |
+| Examples | [Karosa C 734](assets/object/vehicle/c734/review.md)<br>[`object.vehicle.c734`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.c734) | [1988](assets/object/vehicle/c734/brief.md) | [17 · 0 · 0](assets/object/vehicle/c734/evidence.json) | 🟠 2 | 3 | 🟠 2 | 3 | 🟢 3 | 3 |
+| Examples | [Roadster bicycle](assets/object/vehicle/roadster/review.md)<br>[`object.vehicle.roadster`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.roadster) | [1955](assets/object/vehicle/roadster/brief.md) | [5 · 0 · 0](assets/object/vehicle/roadster/evidence.json) | 🟠 2 | 3 | 🟠 2 | 3 | 🟢 3 | 3 |
+| Examples | [Škoda 14Tr](assets/object/vehicle/tr14/review.md)<br>[`object.vehicle.tr14`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.tr14) | [1988](assets/object/vehicle/tr14/brief.md) | [16 · 0 · 0](assets/object/vehicle/tr14/evidence.json) | 🟠 2 | 3 | 🟠 2 | 3 | 🟢 3 | 3 |
+| Examples | [Škoda 706 RO](assets/object/vehicle/ro/review.md)<br>[`object.vehicle.ro`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.ro) | [1955](assets/object/vehicle/ro/brief.md) | [18 · 0 · 0](assets/object/vehicle/ro/evidence.json) | 🟠 2 | 3 | 🟠 2 | 3 | 🟢 3 | 3 |
+| Examples | [Škoda 706 RTO](assets/object/vehicle/rto/review.md)<br>[`object.vehicle.rto`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.rto) | [1965](assets/object/vehicle/rto/brief.md) | [15 · 0 · 0](assets/object/vehicle/rto/evidence.json) | 🟠 2 | 3 | 🟠 2 | 3 | 🟢 3 | 3 |
+| Examples | [Škoda 1203](assets/object/vehicle/s1203/review.md)<br>[`object.vehicle.s1203`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.s1203) | [1975](assets/object/vehicle/s1203/brief.md) | [21 · 0 · 0](assets/object/vehicle/s1203/evidence.json) | 🟠 2 | 3 | 🟠 2 | 3 | 🟢 3 | 3 |
 
 ## People
 

@@ -198,7 +198,7 @@ test('one town can list a study in two eras with the same scope in Places and Sc
 test('public Lab copy keeps runtime files and excludes nested sources, research and trials', t => {
   const {base,put} = fixture(t);
   const dest = join(base,'dist');
-  for (const d of ['architecture','ground','household','life','lighting','materials','scenes','vegetation'])
+  for (const d of ['architecture','ground','household','life','lighting','materials','scenes','vegetation','vehicles'])
     put('assets/'+d+'/runtime.js','export default 1');
   put('apps/asset-lab/photos/materials/surface.jpg','authorized');
   put('apps/asset-lab/photos/CREDITS.md','credits');
@@ -208,7 +208,7 @@ test('public Lab copy keeps runtime files and excludes nested sources, research 
   for (const path of internal) put('assets/'+path,'internal');
   put('apps/asset-lab/scratch.jpg','internal');
   copyLabFiles(base,dest);
-  for (const path of ['assets/life/runtime.js','assets/scenes/landmark-views.json','photos/CREDITS.md','photos/materials/surface.jpg'])
+  for (const path of ['assets/vehicles/runtime.js','assets/life/runtime.js','assets/scenes/landmark-views.json','photos/CREDITS.md','photos/materials/surface.jpg'])
     assert(existsSync(join(dest,path)),path);
   for (const path of internal) assert(!existsSync(join(dest,'assets',path)),path);
   assert(!existsSync(join(dest,'scratch.jpg')));

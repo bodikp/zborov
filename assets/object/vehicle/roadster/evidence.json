@@ -1,0 +1,30 @@
+{
+  "sources": [
+    {
+      "id": "VHC-FT53980",
+      "use": "support",
+      "limits": "Period street scale and silhouette, distant and partly obscured."
+    },
+    {
+      "id": "VHC-FT53983",
+      "use": "support",
+      "limits": "Rack, full mudguards, swept bars and wheel proportions. Step-through frame differs from this diamond frame."
+    },
+    {
+      "id": "VHC-POREZANY",
+      "use": "support",
+      "limits": "Mixed frame types, saddle, grips and lamps. Dates and models uncertain."
+    },
+    {
+      "id": "VHC-RALEIGH",
+      "use": "support",
+      "limits": "Later foreign roadster. Compare rim, chainwheel and sprung saddle. No evidence for specific local equipment."
+    },
+    {
+      "id": "VHC-GAZELLE",
+      "use": "support",
+      "limits": "Foreign analogue for carrier and diamond geometry. Enclosed chain and other fittings differ."
+    }
+  ],
+  "gap": "No identified 1955 local make or matched frame. Chain pitch and hardware are design choices."
+}

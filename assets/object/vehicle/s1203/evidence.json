@@ -1,0 +1,120 @@
+{
+  "sources": [
+    {
+      "id": "VHC-S1203-DATA",
+      "use": "support",
+      "limits": "4.52 × 1.80 × 1.90 m and 2.32 m wheelbase. Manufacturer confirms first panel van envelope. Transfer to passenger body is an inference."
+    },
+    {
+      "id": "VHC-S1203-SPEC",
+      "use": "support",
+      "limits": "Technical table, variant history and wheelbase. Not independent of upstream references."
+    },
+    {
+      "id": "VHC-S1203-P1",
+      "use": "support",
+      "limits": "External silhouette, trim and glazing. Restorations, cities and production series vary."
+    },
+    {
+      "id": "VHC-S1203-P2",
+      "use": "support",
+      "limits": "External silhouette, trim and glazing. Restorations, cities and production series vary."
+    },
+    {
+      "id": "VHC-S1203-CHECK",
+      "use": "support",
+      "limits": "Withheld for e289770 then consulted during revision. Compare shape, window spacing and trim. Vehicle subseries and location may differ."
+    },
+    {
+      "id": "VHC-S1203-E375",
+      "use": "support",
+      "limits": "Exterior and trim only. Same event series as P1, not an independent measurement."
+    },
+    {
+      "id": "VHC-S1203-E387",
+      "use": "support",
+      "limits": "Exterior and trim only. Same event series as P1, not an independent measurement."
+    },
+    {
+      "id": "VHC-S1203-E428",
+      "use": "support",
+      "limits": "Exterior and trim only. Same event series as P1, not an independent measurement."
+    },
+    {
+      "id": "VHC-S1203-E437",
+      "use": "support",
+      "limits": "Exterior and trim only. Same event series as P1, not an independent measurement."
+    },
+    {
+      "id": "VHC-S1203-E439",
+      "use": "support",
+      "limits": "Exterior and trim only. Same event series as P1, not an independent measurement."
+    },
+    {
+      "id": "VHC-S1203-E440",
+      "use": "support",
+      "limits": "Exterior and trim only. Same event series as P1, not an independent measurement."
+    },
+    {
+      "id": "VHC-VAN-X0",
+      "use": "support",
+      "limits": "Different series, square and round lights. Odessa tour conversion, Kozovazy and Szentendre museum views held back for 1ed3f45 then used for arch review."
+    },
+    {
+      "id": "VHC-VAN-X1",
+      "use": "support",
+      "limits": "Different series, square and round lights. Odessa tour conversion, Kozovazy and Szentendre museum views held back for 1ed3f45 then used for arch review."
+    },
+    {
+      "id": "VHC-VAN-X2",
+      "use": "support",
+      "limits": "Different series, square and round lights. Odessa tour conversion, Kozovazy and Szentendre museum views held back for 1ed3f45 then used for arch review."
+    },
+    {
+      "id": "VHC-VAN-X3",
+      "use": "support",
+      "limits": "Different series, square and round lights. Odessa tour conversion, Kozovazy and Szentendre museum views held back for 1ed3f45 then used for arch review."
+    },
+    {
+      "id": "VHC-VAN-X4",
+      "use": "support",
+      "limits": "Different series, square and round lights. Odessa tour conversion, Kozovazy and Szentendre museum views held back for 1ed3f45 then used for arch review."
+    },
+    {
+      "id": "VHC-VAN-X5",
+      "use": "support",
+      "limits": "Withheld at 46a1543 then consulted during revision. Blue microbus, oblique front. Van trim and exact year uncertain."
+    },
+    {
+      "id": "VHC-VAN-X6",
+      "use": "support",
+      "limits": "Blue cargo derivative. Only lower windshield, stalks and cab proportions are relevant."
+    },
+    {
+      "id": "VHC-VAN-X7",
+      "use": "independent-check",
+      "limits": "Ambulance cab, wheel openings and rear three-quarter profile. Different glazing, equipment and paint."
+    },
+    {
+      "id": "VHC-VAN-X8",
+      "use": "independent-check",
+      "limits": "Ambulance cab, wheel openings and rear three-quarter profile. Different glazing, equipment and paint."
+    },
+    {
+      "id": "VHC-DK-4810",
+      "use": "support",
+      "limits": "Close-up of front grille, auxiliary lamps and bumper. Variants differ, cab roof and flanks outside the frame."
+    },
+    {
+      "id": "VHC-DK-4818",
+      "use": "support",
+      "limits": "Close-up of front grille, auxiliary lamps and bumper. Variants differ, cab roof and flanks outside the frame."
+    },
+    {
+      "id": "VHC-DK-4820",
+      "use": "support",
+      "limits": "Close-up of front grille, auxiliary lamps and bumper. Variants differ, cab roof and flanks outside the frame."
+    }
+  ],
+  "gap": "No measured local vehicle, registered camera or factory body sections. Rear fittings, details behind glazing and finish condition partly inferred."
+}
