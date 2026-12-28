@@ -8,16 +8,25 @@ import {MeshBVH} from 'three-mesh-bvh'
 // pass through hubs. Opening panels and the full steering arc are out of scope.
 const otherWheels=new Set(['wagon','handcart','roadster','carriage','market','gig','timber'])
 const point=new Vector3(),line=new Line3()
-for(const key of process.argv.length>2?process.argv.slice(2):keys){
+const doors=process.argv.includes('--doors')
+const selected=process.argv.slice(2).filter(arg=>arg!=='--doors')
+const times=doors?[0,17.5,62.5]:[0,17.5,62.5,15,20,58,66]
+const openings=doors?Array.from({length:21},(_,i)=>i/20):[0]
+for(const key of selected.length?selected:doors?['octavia']:keys){
  const scale=types[key]?scaleFor(types[key]):{s1203:.68,wagon:.48,roadster:.36,handcart:.19}[key]??1
  const c=rig(key,course(scale)),hits={}
  const untagged=otherWheels.has(key)
  const rubber=c.wheels.flatMap(w=>w.joint.children.filter(i=>untagged?i.isMesh:i.material?.name==='tyres').map(m=>[m,w]))
  if(!rubber.length)throw Error(key+' has no wheel surfaces')
- const fixed=c.body.children.filter(m=>m.isMesh&&m.visible)
+ const fixed=c.body.children.filter(m=>m.isMesh&&m.visible&&(!doors||m.userData.joint?.includes('doors')))
+ if(doors)for(const group of ['Front doors','Rear doors']){
+   if(!fixed.some(m=>m.userData.joint.startsWith(group+':')))throw Error(key+' missing '+group)
+ }
  for(const m of fixed.concat(rubber.map(([m])=>m)))m.geometry.boundsTree=new MeshBVH(m.geometry,{verbose:false})
- for(const i of [0,17.5,62.5,15,20,58,66]){
-  c.drive(i);c.root.updateMatrixWorld(true)
+ for(const i of times)for(const t of openings){
+  c.drive(i)
+  if(doors)for(const group of ['Front doors','Rear doors'])c.kit.set(group,t)
+  c.root.updateMatrixWorld(true)
   for(const [w,wh] of rubber)for(const part of fixed){
    const id=(wh.b?'F':'R')+' '+part.material.name+' '+(part.userData.joint??'body').split(':')[0]
    if(hits[id])continue
@@ -27,13 +36,13 @@ for(const key of process.argv.length>2?process.argv.slice(2):keys){
     line.getCenter(point);point.add(w.position)
     if(Math.hypot(point.x,point.y)<wh.r*(untagged?.96:.72)||Math.abs(point.z)>.5*wh.r)return false
     point.sub(w.position).applyMatrix4(toBody)
-    hits[id]=[i,...point.toArray().map(n=>Math.round(n*1000))]
+    hits[id]=[i,...(doors?[t]:[]),...point.toArray().map(n=>Math.round(n*1000))]
     return true
    }})
   }
  }
  if(Object.keys(hits).length){
-   console.error(key,'contact at [time (s), x, y, z (mm)]',hits)
+   console.error(key,'contact at [time (s), '+(doors?'opening, ':'')+'x, y, z (mm)]',hits)
    process.exitCode=1
- }else console.log(key,'clear at seven samples')
+ }else console.log(key,'clear at',times.length*openings.length,'samples')
 }

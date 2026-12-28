@@ -24,6 +24,11 @@
       "id": "LS-PH-OCTAVIA-4",
       "use": "support",
       "limits": "Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options."
+    },
+    {
+      "id": "LS-OCTAVIA-AMBITION",
+      "use": "support",
+      "limits": "Compare the filler flap, C-shaped reflectors, sloping rear shut line and quarter light. Earlier trim, not a metric check or proof of equipment."
     }
   ],
   "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."

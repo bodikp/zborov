@@ -911,6 +911,20 @@
       "credit": "Georges Sirot collection, Bibliothèque nationale de France, cb4035428",
       "license": "See the linked Commons file history. Reference only. No media redistributed.",
       "notes": "A horse in harness and lowered hood show the shaft direction and relative seat heights. Earlier French design. Attachment hardware remains uncertain."
+    },
+    {
+      "id": "LS-OCTAVIA-AMBITION",
+      "type": "photo",
+      "title": "Škoda Octavia Combi 1.6 TDI Ambition III, rear, Essen",
+      "source": "https://commons.wikimedia.org/wiki/File:Skoda_Octavia_Combi_1.6_TDI_Ambition_%28III%29_%E2%80%93_Heckansicht%2C_11._August_2013%2C_Essen.jpg",
+      "date": "2013-08-11",
+      "places": [],
+      "subjects": [
+        "object.vehicle.octavia"
+      ],
+      "credit": "M 93 via Wikimedia Commons",
+      "license": "CC BY-SA 3.0 DE. Reference only, no image distributed.",
+      "notes": "Compare the filler flap, C-shaped reflectors, sloping rear shut line and quarter light. Earlier trim, not a metric check or proof of equipment."
     }
   ]
 }
