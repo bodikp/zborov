@@ -8,6 +8,7 @@ import {Triangle,Vector3} from 'three'
 import {pavedHeight} from '../land.js'
 import {at,grid} from '../atlas.js'
 import canopy from '../../../places/sk/localities/zborov/geo/tree25.json' with {type:'json'}
+import pavedRuns from '../../../places/sk/localities/zborov/geo/pavements25.json' with {type:'json'}
 import cover from '../../../places/sk/localities/zborov/geo/yard25.json' with {type:'json'}
 
 const world=buildWorld(hill),body=player(world)
@@ -64,25 +65,39 @@ for(const {id} of villageLots){
 for(const e of access){
  if(e.drive)assert(e.width>=2.4&&e.w>=e.width,e.id)
  assert(e.line?.length>=2&&e.w>.8,e.id)
- const line=[e.centre,...e.line.slice().reverse()]
+ traverse([e.centre,...e.line.slice().reverse()],e.id,e.door)
+}
+function traverse(line,id,door){
  let last
  route:for(let i=1;i<line.length;i++){
    const [a,b]=line[i-1],[u,v]=line[i],count=Math.ceil(Math.hypot(a-u,b-v)/.12)
    for(let j=0;j<=count;j++){
      const [x,z]=at(a+(u-a)*j/count,b+(v-b)*j/count)
-     if(Math.hypot(...grid(x,z).map((p,k)=>p-e.door[k]))<.53)break route
+     if(door&&Math.hypot(...grid(x,z).map((p,k)=>p-door[k]))<.53)break route
      if(last)body.move(x-body.pos.x,z-body.pos.z)
      else body.place(x,support(x,z,0,2026),z,0)
      if(Math.hypot(x-body.pos.x,z-body.pos.z)>.025){
-       console.log('blocked',e.id,i,j,grid(x,z),world.contact(x,support(x,z,0,2026),z,.35)?.name)
+       console.log('blocked',id,i,j,grid(x,z),world.contact(x,support(x,z,0,2026),z,.35)?.name)
        failures++;break route
      }
      last=true;steps++
    }
  }
 }
+const {footways}=town.network
+const metres=footways.reduce((sum,f)=>sum+f.length,0)
+assert.deepEqual(new Set(footways.map(f=>f.way)),new Set(pavedRuns.map(f=>f.way)))
+const before=steps
+for(const {way,length,run} of footways){
+ assert(length>=6&&run.length>1,way)
+ for(let i=1;i<run.length;i++)assert.deepEqual(run[i-1].b,run[i].a,way)
+ const line=[run[0].a,...run.map(q=>q.b)]
+ traverse(line,way)
+ traverse(line.reverse(),way)
+}
+console.log('Footways',footways.length,metres,'steps both ways',steps-before)
 const joins=access.filter(e=>e.sidewalk).length
-assert(joins>0)
+assert(joins>0&&access.some(e=>e.id==='50952442'&&e.sidewalk))
 assert.equal(new Set(access.map(e=>e.id)).size,709)
 console.log({steps,failures,joins,links:access.length,drives:access.filter(q=>q.drive).length,borders:borders.length})
 assert.equal(failures,0)
