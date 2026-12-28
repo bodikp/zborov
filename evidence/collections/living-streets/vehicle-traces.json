@@ -110,7 +110,7 @@
   },
   {
     "key":"octavia","camera":"side","source":"LS-OCTAVIA-2014","size":[920,518],
-    "name":"Octavia · Side","note":"2014 estate, separate car. Tyre diameters and hubs informed this camera. The yaw and focal length remain uncertain at the far rear corner.",
+    "name":"Octavia · Side","note":"2014 estate, separate car. Wheel picks and the visible rear plate constrain this camera. The zoom is uncertain. Treat the tail as a fit check.",
     "glassSpan":[250,700],
     "edges":[
       ["Bonnet","top",[[138,316],[155,307],[176,300],[201,294],[222,290],[240,287],[254,285]]],

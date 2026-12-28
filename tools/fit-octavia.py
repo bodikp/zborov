@@ -31,7 +31,7 @@ points.extend([
     ([-.65, 0, 1.465], [620, 89], 17),
     ([2.303, -.685, .48], [1241, 403], 22),
 ])
-# LS-OCTAVIA-2014 at 920 x 518. Use tyre bounds and hubs only.
+# LS-OCTAVIA-2014 at 920 x 518. Use tyre bounds, hubs and the visible rear plate.
 # Leave the roof, pillars and glass out of the objective.
 side_points = []
 for x, picks in [
@@ -48,8 +48,12 @@ def residual(p, world, measured, scale, side):
     priors = [(p[4]-4320)/700, (p[5]-650)/225, (p[6]-318)/145,
               p[2]/.016, (p[1]-.02)/.018]
     if side:
-        # 28 mm equivalent on a 36 mm wide frame.
-        priors = [(p[4]-716)/51, (p[5]-460)/20, (p[6]-259)/20, p[2]/.03]
+        # The 28 mm EXIF value is for the lens. Allow a crop. The tyre-only
+        # fit sees the back of the plate, which contradicts the photograph.
+        plate, eye, _ = project(p, [[-2.317, .2555, .694], [-2.317, -.2555, .694]], .72)
+        priors = [(p[4]-716)/450, (p[5]-460)/50, (p[6]-259)/50, p[2]/.05,
+                  (eye[2]-1.65)/.35, (plate[1,0]-plate[0,0]-13)/3,
+                  (plate[:,0].mean()-765)/4, (plate[:,1].mean()-313)/5]
     return np.r_[((projected - measured) / scale[:, None]).ravel(), priors]
 
 

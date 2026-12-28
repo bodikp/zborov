@@ -97,7 +97,12 @@ test('wheel and body fits enter the ordinary asset comparison and keep specializ
   const get=(name,key)=>rows.find(([a,c])=>a.id==='object.vehicle.'+name&&c.id===key)[1];
   // Frozen measurements from the original weighted fits, in image pixels.
   assert.equal(get('octavia','rear').fit.mean.toFixed(1),'11.7');
-  assert.equal(get('octavia','side').fit.mean.toFixed(1),'1.7');
+  assert.equal(get('octavia','side').fit.mean.toFixed(1),'2.0');
+  // A low wheel residual alone admits a viewpoint ahead of the visible rear plate.
+  const side=JSON.parse(readFileSync('assets/object/vehicle/octavia/cameras.json')).side;
+  const at=z=>projectPoint(side.pose,[-2.317,.694,z],side.width,side.width/side.height,1,side.shiftX)[0];
+  assert.ok(side.pose[0]<-2.317);
+  assert.ok(at(.2555)>at(-.2555));
   for(const key of ['front-high','front-low','front-left','rear-left'])assert.ok(get('octavia',key).fit.max<3.1);
   assert.equal(get('octavia','front-high').check.mean.toFixed(1),'9.5');
   assert.equal(get('octavia','front-low').check.mean.toFixed(1),'9.7');
