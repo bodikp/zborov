@@ -123,7 +123,9 @@ export function vehicle(key){
   }
   if(key==='wagon'||key==='handcart'){
     const big=key==='wagon', L=big?1.56:.66, B=big?.46:.33, H=big?.72:.49;
-    const axles=big?[[-1,.51],[1,.41]]:[[0,.356]];
+    // Place the cart axle ahead of the box centre. The unloaded shafts
+    // then counterbalance less of the bed resting on the rear feet.
+    const axles=big?[[-1,.51],[1,.41]]:[[.102,.356]];
     for(const [x,r] of axles){
       const track=big?.815:B+.175;
       rod([x,r,-track],[x,r,track],.035);
@@ -162,7 +164,8 @@ export function vehicle(key){
           const x=i*.289;
           rod([x,H+.05,s*B],[x+.163,H+.78,s*(B+.302)],.023,wood[(i+6)%4],.019);
         }
-        board([.96,.55,s*.34],[1.88,.52,0],.068,.068);
+        // The twin draw braces follow the pole down to the iron collar.
+        board([1,.487,s*.34],[1.88,.375,0],.068,.068);
       }else{
         for(let i=0;i<3;i++){
           const y=H+.084+i*.128;
@@ -187,7 +190,7 @@ export function vehicle(key){
       // Iron turntable and kingpin connect the front bolster to the pole.
       part(new T.TorusGeometry(.177,.016,10,48).rotateX(tau/4),iron,[1,.551,0]);
       rod([1,.411,0],[1,.698,0],.028,iron);
-      for(const x of [1.31,2.92])board([x-.041,.54-(x-1.041)*.187,0],[x+.041,.54-(x-.959)*.187,0],.085,.091,iron);
+      for(const x of [1.31,1.88,2.92])board([x-.041,.54-(x-1.041)*.187,0],[x+.041,.54-(x-.959)*.187,0],.085,.091,iron);
       board([1,.54,0],[3.59,.055,0],.077,.082);
       rod([3.39,.093,0],[3.61,.0542,0],.055);
       part(new T.TorusGeometry(.057,.012,10,32).rotateX(Math.PI/2),iron,[3.65,.05,0]);
