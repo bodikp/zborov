@@ -1555,6 +1555,210 @@
       "credit": "Wikimedia Commons, as credited by file page",
       "license": "Reference only. No media redistributed.",
       "notes": "Czech display vehicles for comparison with Slovak road traffic."
+    },
+    {
+      "id": "VHC-LUBINA",
+      "type": "image",
+      "title": "Lubina, 1970s · Rebrinový voz",
+      "source": "https://www.ludovakultura.sk/polozka-encyklopedie/voz/",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport",
+        "object.vehicle.wagon"
+      ],
+      "credit": "Slovak Academy of Sciences, Institute of Ethnology photographic archive",
+      "license": "External reference only. No media redistributed.",
+      "notes": "Ladder spacing, sloping rungs, projecting uprights and unequal wheels. Later example from a different region."
+    },
+    {
+      "id": "VHC-BARDEJOV",
+      "type": "image",
+      "title": "Bardejovské Kúpele · museum display",
+      "source": "https://commons.wikimedia.org/wiki/File:Bardejovsk%C3%A9_K%C3%BApele_skanzen_09_04.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport",
+        "object.vehicle.wagon"
+      ],
+      "credit": "Wikimedia Commons, original photographer as credited on file page",
+      "license": "External reference only. No media redistributed.",
+      "notes": "Indoor framing and traces of timber wear only. Obstructed vehicle, uncertain construction date."
+    },
+    {
+      "id": "VHC-PRSA",
+      "type": "image",
+      "title": "Prša · voz",
+      "source": "https://commons.wikimedia.org/wiki/File:Pr%C5%A1a_-_voz.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport",
+        "object.vehicle.wagon"
+      ],
+      "credit": "Wikimedia Commons, original photographer as credited on file page",
+      "license": "External reference only. No media redistributed.",
+      "notes": "Long pole and running gear silhouette. Outdoor display condition and corrosion are not a 1955 finish reference."
+    },
+    {
+      "id": "VHC-ZALUZICE",
+      "type": "image",
+      "title": "Veľké Zálužice · tragač, 1953",
+      "source": "https://www.ludovakultura.sk/polozka-encyklopedie/doprava/",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport",
+        "object.vehicle.handcart"
+      ],
+      "credit": "F. Hideg, Institute of Ethnology, Slovak Academy of Sciences",
+      "license": "External reference only. No media redistributed.",
+      "notes": "Direct period evidence of a person drawing a two-wheel cart with projecting shafts in eastern Slovakia. Lower body than the study."
+    },
+    {
+      "id": "VHC-TERCHOVA",
+      "type": "image",
+      "title": "Terchová · kára, 1972",
+      "source": "https://www.ludovakultura.sk/polozka-encyklopedie/kara/",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport",
+        "object.vehicle.handcart"
+      ],
+      "credit": "E. Munková, Institute of Ethnology, Slovak Academy of Sciences",
+      "license": "External reference only. No media redistributed.",
+      "notes": "Spoked wheel and axle under a load of wood. Different load and later date."
+    },
+    {
+      "id": "VHC-FT22884",
+      "type": "image",
+      "title": "Budapest · Fortepan 22884, 1945",
+      "source": "https://commons.wikimedia.org/wiki/File:Tehersz%C3%A1ll%C3%ADt%C3%A1s_k%C3%A9zikocsival%2C_1945_Budapest._Fortepan_22884.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport",
+        "object.vehicle.handcart"
+      ],
+      "credit": "Fortepan via Wikimedia Commons",
+      "license": "External reference only. No media redistributed.",
+      "notes": "Urban haulage analogue. Sacks hide the bed and legs."
+    },
+    {
+      "id": "VHC-FT78501",
+      "type": "image",
+      "title": "Budapest · Fortepan 78501, 1946",
+      "source": "https://commons.wikimedia.org/wiki/File:Tehersz%C3%A1ll%C3%ADt%C3%A1s_1946%2C_Budapest._Fortepan_78501.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport",
+        "object.vehicle.handcart"
+      ],
+      "credit": "Fortepan via Wikimedia Commons",
+      "license": "External reference only. No media redistributed.",
+      "notes": "Four-wheel flatbed and single pole. Only regional street haulage context, no evidence for the two-wheel cart body."
+    },
+    {
+      "id": "VHC-FT53980",
+      "type": "image",
+      "title": "Ulica Podhradská · Fortepan 53980, 1960",
+      "source": "https://commons.wikimedia.org/wiki/File:Ulica_Podhradsk%C3%A1._Fortepan_53980.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport",
+        "object.vehicle.roadster"
+      ],
+      "credit": "Fortepan via Wikimedia Commons",
+      "license": "External reference only. No media redistributed.",
+      "notes": "Period street scale and silhouette, distant and partly obscured."
+    },
+    {
+      "id": "VHC-FT53983",
+      "type": "image",
+      "title": "Ulica Železničná · Fortepan 53983, 1960",
+      "source": "https://commons.wikimedia.org/wiki/File:Ulica_Zeleznicn%C3%A1_-_ulica_Tom%C3%A1sa_Garrigue_Masaryka_sarok._Fortepan_53983.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport",
+        "object.vehicle.roadster"
+      ],
+      "credit": "Fortepan via Wikimedia Commons",
+      "license": "External reference only. No media redistributed.",
+      "notes": "Rack, full mudguards, swept bars and wheel proportions. Step-through frame differs from this diamond frame."
+    },
+    {
+      "id": "VHC-POREZANY",
+      "type": "image",
+      "title": "Pořežany · museum display",
+      "source": "https://commons.wikimedia.org/wiki/File:Bicykles_and_motorcycles_in_the_Po%C5%99e%C5%BEany_museum.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport",
+        "object.vehicle.roadster"
+      ],
+      "credit": "Wikimedia Commons, original photographer as credited on file page",
+      "license": "External reference only. No media redistributed.",
+      "notes": "Mixed frame types, saddle, grips and lamps. Dates and models uncertain."
+    },
+    {
+      "id": "VHC-RALEIGH",
+      "type": "image",
+      "title": "1971 Raleigh Superbe",
+      "source": "https://commons.wikimedia.org/wiki/File:1971_Raleigh_Superbe.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport",
+        "object.vehicle.roadster"
+      ],
+      "credit": "Wikimedia Commons, original photographer as credited on file page",
+      "license": "External reference only. No media redistributed.",
+      "notes": "Later foreign roadster. Compare rim, chainwheel and sprung saddle. No evidence for specific local equipment."
+    },
+    {
+      "id": "VHC-GAZELLE",
+      "type": "image",
+      "title": "Gazelle Gents",
+      "source": "https://commons.wikimedia.org/wiki/File:Gazelle_Gents.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport",
+        "object.vehicle.roadster"
+      ],
+      "credit": "Wikimedia Commons, original photographer as credited on file page",
+      "license": "External reference only. No media redistributed.",
+      "notes": "Foreign analogue for carrier and diamond geometry. Enclosed chain and other fittings differ."
     }
   ]
 }

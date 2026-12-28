@@ -1,4 +1,20 @@
 {
-  "sources": [],
-  "gap": "No verified photographs or measured example assigned. Dimensions, hardware and finish inferred."
+  "sources": [
+    {
+      "id": "VHC-LUBINA",
+      "use": "support",
+      "limits": "Ladder spacing, sloping rungs, projecting uprights and unequal wheels. Later example from a different region."
+    },
+    {
+      "id": "VHC-BARDEJOV",
+      "use": "support",
+      "limits": "Indoor framing and traces of timber wear only. Obstructed vehicle, uncertain construction date."
+    },
+    {
+      "id": "VHC-PRSA",
+      "use": "support",
+      "limits": "Long pole and running gear silhouette. Outdoor display condition and corrosion are not a 1955 finish reference."
+    }
+  ],
+  "gap": "No dimensioned 1955 example. Track, joints and pole geometry are estimates."
 }

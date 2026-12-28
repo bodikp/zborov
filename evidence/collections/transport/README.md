@@ -82,3 +82,11 @@ Eleven additional exposures were held back until 88822d5. The table uses the pre
 The RTO front reproduces an earlier reading on the same restored bus. The Karosa training vehicle and 14Tr 6278 corroborate earlier proportions but have different fittings. The ambulance shows a lower fraction than the model. Its visor, angle and cab trim make a direct section correction uncertain. Neither ambulance checks the passenger body window sequence. The additional archival RO photographs include elevated views and a one-door coach. Their rooflines are useful, but the parked coach cannot check the urban door layout.
 
 For c73021a, Dolní Kalná DSC4810 shows a dark grille with offset lettering, round yellow auxiliary light and a silver bumper holding the plate. DSC4818 has a different bumper and DSC4820 lacks that lamp. The chosen trim follows 4810. These three details were construction evidence. No reading of the windshield is possible from these crops.
+
+## Earlier non-motor vehicles
+
+The wagon, handcart and bicycle are separate examples for a street around 1955. For the Slovak traditional culture encyclopaedia entries, open the photograph in the article gallery. The dates in the titles are the archival captions. Other links lead to the original file records. The Slovak scope identifies where the studies may be used. It does not describe the location of every comparison.
+
+The Lubina image supports sloping ladder uprights and the larger rear wheels. The Bardejovské Kúpele museum view and the weathered Prša example give additional context. None establishes a precise bolster section or local measurement. The 1953 photograph from Veľké Zálužice is the closest period evidence for a hand-drawn two-wheeler, but shows a low platform. The box and parking legs are inferred. The 1960 street photographs establish bicycle use, wheel scale and common fittings. The more legible frame is a step-through. The diamond frame is a design choice supported in form by later foreign comparisons.
+
+All these photographs were available during revision. There is no blind camera fit. Grain, the amount of oxidation, leather tone and traces of road dirt are illustrative. The eight views for each study cover opposing obliques, both sides, both ends, overhead and a low chassis angle. They use the exported static geometry, with no load, rider or team.

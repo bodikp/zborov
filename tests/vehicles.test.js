@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {Box3} from 'three';
+import {Box3,Vector3} from 'three';
 import {vehicle} from '../assets/vehicles/transport.js';
 
 for(const [key,length] of [['wagon',5.41],['handcart',2.39],['roadster',1.827]]){
@@ -60,3 +60,41 @@ for(const [key,length,width,height,wheelbase,hitch] of checks){
     }
   });
 }
+
+test('unloaded cart balances between rear feet and axle under a range of assumed densities',()=>{
+  const cart=vehicle('handcart');
+  // Signed tetrahedral volumes give a first moment for each closed mesh.
+  // This is a static proxy. It double-counts overlapping fittings, and
+  // rectangular straps are solid here, so sweep a wide density ratio.
+  const solids=cart.children.map(({material,geometry})=>{
+    const p=geometry.attributes.position;
+    let volume=0,moment=0;
+    for(let i=0;i<p.count;i+=3){
+      const a=new Vector3().fromBufferAttribute(p,i);
+      const b=new Vector3().fromBufferAttribute(p,i+1);
+      const c=new Vector3().fromBufferAttribute(p,i+2);
+      const x=(a.x+b.x+c.x)/4;
+      const dv=a.dot(b.cross(c))/6;
+      volume+=dv;
+      moment+=dv*x;
+    }
+    return {timber:!!material.map,volume,moment};
+  });
+  const support=[];
+  for(const {geometry} of cart.children){
+    const p=geometry.attributes.position;
+    for(let i=0;i<p.count;i++)if(p.getY(i)<.002) support.push(p.getX(i));
+  }
+  const tyre=support.filter(x=>x>-.3);
+  const foot=Math.min(...support),axle=(Math.max(...tyre)+Math.min(...tyre))/2;
+  assert.ok(foot<-.5&&axle>.09);
+  for(const ratio of [1,10,16]){
+    let mass=0,total=0;
+    for(const {timber,volume,moment} of solids){
+      mass+=volume*(timber?1:ratio);
+      total+=moment*(timber?1:ratio);
+    }
+    const center=total/mass;
+    assert.ok(center>foot+.02&&center<axle-.02,JSON.stringify({ratio,center,foot,axle}));
+  }
+});

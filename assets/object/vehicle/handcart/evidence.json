@@ -1,4 +1,25 @@
 {
-  "sources": [],
-  "gap": "No verified photographs or measured example assigned. Dimensions, hardware and finish inferred."
+  "sources": [
+    {
+      "id": "VHC-ZALUZICE",
+      "use": "support",
+      "limits": "Direct period evidence of a person drawing a two-wheel cart with projecting shafts in eastern Slovakia. Lower body than the study."
+    },
+    {
+      "id": "VHC-TERCHOVA",
+      "use": "support",
+      "limits": "Spoked wheel and axle under a load of wood. Different load and later date."
+    },
+    {
+      "id": "VHC-FT22884",
+      "use": "support",
+      "limits": "Urban haulage analogue. Sacks hide the bed and legs."
+    },
+    {
+      "id": "VHC-FT78501",
+      "use": "support",
+      "limits": "Four-wheel flatbed and single pole. Only regional street haulage context, no evidence for the two-wheel cart body."
+    }
+  ],
+  "gap": "Period use is documented. The exact three-board box, parking legs and grip details remain inferred."
 }
