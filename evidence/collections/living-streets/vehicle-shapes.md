@@ -29,10 +29,35 @@ This is a source audit, not an approval. Each row lists a group to inspect toget
 | t5 | Single view | LS-PH-T5-2 | Match the Transporter door, wheelbase and glazing. A Multivan front does not establish the rear body. |
 | tatra | Single view | LS-TATRA-KOPRIVNICE-01 | Museum Tatra 111 confirms the bonnet and wings. The bed is obscured. Seek a clear view of the intended flatbed. |
 | tgs | Single view | LS-PH-TGS-2 | Match 26.480 tipper axle layout, cab and bed. Keep the 18.400 out of the silhouette check. |
-| timber | Missing | — | Need a wheeled timber wagon with bolsters. The logging sledge has no wheelbase. |
+| timber | Single view | LS-TIMBER-FRICKA | Bare timber wagon at the Šariš Museum, Bardejovské Kúpele. Check wheel ratio, stakes and reach. Seek another angle and a loaded example. |
 | tourer | Candidate | LS-PH-TOURER-1 LS-PH-TOURER-2 | Separate 1908 and 1912 Model T bodies. Choose one period touring configuration. |
 | tr14 | Candidate | VHC-IMHD-280444 VHC-IMHD-280400 VHC-IMHD-280391 | Check the 14Tr series, roof equipment and pole position on one trolleybus. |
 | trailer | Missing | — | Need a 1950s farm trailer with the intended tyre and drawbar arrangement. Exclude the cask wagon. |
 | tudor | Single view | LS-PH-TUDOR-1 | Find the other end and profile of a two-door 1101. Verify the roof and wings separately from a 1102. |
-| wagon | Candidate | VHC-LUBINA VHC-BARDEJOV VHC-PRSA | Three different examples. Select one ladder wagon and repeat the wheel, rack and pole measurements on it. |
+| wagon | Same vehicle | LS-WAGON-KRACUNOVCE-01 LS-WAGON-KRACUNOVCE-02 | The right-hand ladder wagon in the Kračúnovce barn. The pole projecting from the adjacent vehicle is excluded. |
 | z25 | Single view | LS-PH-Z25-1 | Check a 25 A with the same rear wheel and mudguard arrangement. Keep 25 K proportions separate. |
+
+## Comparing a photograph to the mesh
+
+The three orthographic projections are properties of the model. They expose gaps, asymmetry and proportions but cannot establish fidelity to a real vehicle. Perspective photographs require an image-space comparison. Do not stretch a three-quarter photograph into a side elevation.
+
+Run the following from the repository root to regenerate the five initial comparisons.
+
+```sh
+node tools/vehicle-shape.mjs /tmp/vehicle-masks octavia ro carriage
+node tools/vehicle-trace-report.mjs /tmp/vehicle-masks /tmp/vehicle-traces.html
+```
+
+The report loads photographs at the publisher URLs. For offline comparison of licensed Commons imagery, supply an optional final directory with the registered PNG crops named after the cameras. The imhd.sk photograph stays external.
+
+The points in [vehicle-traces.json](vehicle-traces.json) are manual readings in the specified camera crops. The blue line interpolates photo marks. The red line follows the visible mesh boundary, sampled every pixel along the indicated axis. At each mark take the median across five adjacent half-pixel scans of the projected mask. For the side glass use connected panes within the indicated horizontal range to avoid measuring the windscreen. At the Victoria hood opening, stop above the seat. Absences remain unpaired. A positive signed difference is outward. A negative value is inward. The table gives the median signed difference and largest absolute separation in pixels. Projection, cropping, lens distortion, hand picks and mismatched features all contribute.
+
+At b8a742d7, 312 of 321 marks on 37 sections have a corresponding model boundary. This is sampling coverage only. Treat mirrors, pillars, the wheel visible below the sill and the ends of the roof rails as potential changes in the measured feature. Inspect the image and check a second camera before changing any section. These construction views cannot independently establish Level 3.
+
+| View | Observed issue | Next check |
+| --- | --- | --- |
+| Erben B | Low front roof median −0.5 px hides a 24.75 px peak near the rear. | Inspect the transition to the rear pillar, keeping axle stations fixed. |
+| Erben A | Bonnet median +26 px, against +4.75 in B. | Separate camera height and foreshortening from the turn of the bonnet. |
+| Erben C | Far rear corner median +30 px. | Test camera roll and roof taper before changing rear width. |
+| Urban 706 RO | Roof median −15.25 px, progressively farther inboard towards the back. | Recheck the camera against the exposed roof and both wheel centres. |
+| Victoria | Raised hood crown median +3.75 px and rear wing −7.75 px. | Seek a second angle on the same vehicle. Fitted wheels are controls. |
