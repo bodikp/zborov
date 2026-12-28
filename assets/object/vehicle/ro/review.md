@@ -1,5 +1,5 @@
 ---
-revision: bfc196a
+revision: 5c76f7c
 achieved:
   accuracy: 2
   realism: 2
@@ -12,6 +12,10 @@ comparisons: []
 [Brief](brief.md) · [Selected evidence](evidence.json) · [Reference limits and checks](../../../../evidence/collections/transport/README.md)
 
 Keep object.vehicle.ro as a parked exterior example in the Asset Lab. No local service, plate or chassis attribution is established.
+
+## Wheel comparison at 5c76f7c
+
+The returning reviewer inspected eight views, two motion poses, the WebGL model and the registered oblique before revisiting 23720, the wheel detail from 2454 and the reserved view 19556. The cast webs and finer panel seams read closer to the period images. The spokes look bright and flat against dark openings, especially in WebGL. The front and rear centres still resemble each other too closely. Both archive obliques suggest greater recess around a prominent rear hub. A clear detail of that hub is missing. The parked exterior remains **2 / 2 / 3**.
 
 ## Matched bus view at bfc196a
 
