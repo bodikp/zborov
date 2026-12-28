@@ -45,6 +45,45 @@ function cornice(f,w,pendants=false){
   }
 }
 
+// KE-WM-54777435. At each setback the lower shaft continues into
+// the next stage as a tall pinnacle. The exposed arrises carry darker
+// turned-back leaves, and the shoulder behind is divided by blind arches.
+function shoulder(batch,f,tip,lo,hi,w,r){
+  const dark=0x857562,h=hi-lo;
+  const section=(u,y,d)=>f.point(u,y,tip+d);
+  for(const side of [-1,1]){
+    const back=elevation(batch,(u,y,d)=>section(side*(w/2+d),y,-r-.31-side*u));
+    for(const i of [-1,0,1]){
+      const x=i*.194;
+      smallArch(back,x,hi-.51,.026,.194,.183,.022);
+      back.box(carved,trim,x-.097,lo+h/2-.129,.026,.034,h-.44,.062);
+    }
+    // A roll at each corner returns under the weathering.
+    const [x,,z]=section(side*r*.88,lo,-r*.811);
+    turn(batch,x,z,[[lo,.081],[lo+.141,.102,dark,band],[lo+.246,.065,pale,band],
+      [hi-.246,.065,pale,carved],[hi-.19,.104,dark,band],[hi-.126,.103,trim,band]],8);
+  }
+  const height=h*.937,depth=.075;
+  crocketedSpire(batch,f,0,lo+.034,tip+depth,height,w*.352);
+  for(const side of [-1,1]){
+    for(let i=0;i<9;i++){
+      const t=.155+i*.073,y=lo+.034+t*height;
+      const u=side*w*.352*(.886-(t-.126)*1.084);
+      const p=(a,b,c)=>[u+side*a,y+b,tip+depth+c];
+      const fold=p(.104,.068,.073),toe=p(-.035,-.033,.008),end=p(.118,.151,.022);
+      // Curl the tip back over the leaf instead of a straight spike.
+      moulding(f,carved,dark,t=>[u+side*(.062+.053*Math.sin(3.44*t)),
+        y+.075-.062*Math.cos(3.44*t)],tip+depth+.04,.043,6,5);
+      for(const sign of [-1,1]){
+        const edge=p(.068,.08,sign*.093);
+        f.quad(carved,dark,toe,p(-.029,.024,sign*.053),edge,fold);
+        f.quad(carved,sign===1?base:pale,fold,edge,p(.091,.14,sign*.051),end);
+      }
+    }
+    floralBoss(f,carved,dark,side*.123,lo+height*.827,tip+depth+.06,.123,5);
+  }
+}
+
 // Each buttress has a straight back and two angled faces meeting at the
 // mapped toe. Above each setback a pair of pinnacles flanks the new shaft.
 function support(batch,f,depth,full){
@@ -60,15 +99,19 @@ function support(batch,f,depth,full){
     turn(batch,x,z,[[lo,r],[hi-.121,r,pale,stone],[hi-.047,r+.092,base],
       [hi+.074,r+.092,trim],[hi+.193,r-.044,base],[hi+.193,0,pale]],4,angle);
     if(lo<4)continue;
+    if(full&&lo>9)shoulder(batch,f,tip,lo,hi,w,r);
     for(const s of [-1,1]){
       const g=elevation(batch,(u,y,v)=>f.point(s*r/2+(u+s*v)/Math.SQRT2,y,tip-r/2+(v-s*u)/Math.SQRT2));
       const span=r*1.067;
       for(const sign of [-1,1])g.box(carved,trim,sign*span/2,lo+h/2,.031,.078,h,.108);
       const spring=hi-(lo<5?.442:.779);
       smallArch(g,0,spring,.094,span,.328,.048);
-      if(lo<5)continue;
+      if(lo<5){
+        if(full)ogee(g,carved,trim,0,spring,.125,span+.064,.519,.042);
+        continue;
+      }
       ogee(g,carved,pale,0,spring,.126,span+.072,.6,.048);
-      crocketedSpire(batch,g,0,spring+.459,.058,hi>22?1.881:2.314,w*.213);
+      if(!full)crocketedSpire(batch,g,0,spring+.459,.058,hi>22?1.881:2.314,w*.213);
     }
   }
   crocketedSpire(batch,f,0,23.517,depth*(full?.284:.48),3.593,.363);
@@ -121,6 +164,10 @@ function choirHead(f,span,spring,rise,z){
   for(let i=-1;i<=1;i++){
     const x=i*pitch;
     smallArch(f,x,spring,z,pitch,.378,.038);
+    for(const side of [-1,1]){
+      const trefoil=t=>[x+side*pitch*(.445-.292*t),spring+.197+.084*Math.sin(3.94*t)];
+      moulding(f,carved,base,trefoil,z+.029,.028,9);
+    }
     for(const s of [-1,1]){
       const head=t=>[x+s*pitch*(Math.cos(t*Math.PI/3)-.5),spring+.551*Math.sin(t*Math.PI/3)];
       moulding(f,carved,trim,head,z+.045,.042,12);
@@ -154,7 +201,9 @@ function choirPanes(f,{span,sill,spring,rise,depth}){
     if(j)f.box('metal',0x342f30,0,y,z+.025,span,.045,.048);
     for(let k=0;k<3;k++){
       const x=(k-1.5)*pitch;
-      const tint=[0x79879e,0x718297,0x8792a5,0x7a8b9a][(j*7+k)%4];
+      // Variations between adjacent patches of leaded glass in
+      // 53530624. Avoid a continuous blue reflection from sill to head.
+      const tint=[0x948e85,0x81848a,0x9a9b95,0x898780,0x858a89][(j*j+3*k+j*k)%5];
       const uv=(u,v)=>[.8*(k+u),1.2*(j+v)];
       f.quad('glass',tint,[x,y,z],[x+pitch,y,z],[x+pitch,y+h,z],[x,y+h,z],1,
         [uv(0,0),uv(1,0),uv(1,1),uv(0,1)]);
@@ -172,7 +221,7 @@ function choirPanes(f,{span,sill,spring,rise,depth}){
 export function choirFacet(batch,f,i,w,x,z){
   // The first straight run is split by the extra support beside the
   // stair turret. Only its eastern half opens into the sanctuary.
-  const start=i===1?2.254:0;
+  const start=i===1?2.43:0;
   if(i<6){
     const g=elevation(batch,(u,y,d)=>f.point(u+start/2,y,d));
     recessedBay(g,{width:w-start,lo:0,hi:23.36,sill:5.02,sillDrop:.59,head:19.948,glaze:choirPanes,

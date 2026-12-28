@@ -1177,7 +1177,11 @@ function apseFinial(batch,[x,y,z]){
 
 function churchEnd(batch){
   const x=61.4,z=-9.5,d=elevation(batch);
-  const points=[[x,z+5.5],[67,z+5.5],[71,z+4.06],[73.4,z+1.77],[73.4,z-1.77],[71,z-4.06],[67,z-5.5],[x,z-5.5]];
+  // MP-180 part 972572156. Continue the wall lines behind the
+  // projecting supports. The first long face lies 42 cm farther out
+  // than the clerestory and meets it inside the south stair turret.
+  const points=[[x,-3.58],[66.933,-3.58],[70.458,-4.397],[73.4,z+1.77],
+    [73.4,z-1.77],[71,z-4.06],[67,z-5.5],[x,z-5.5]];
   const peak=[66.6,33.25,z],hipEnd=[x,33.25,z];
   for(let i=1;i<points.length;i++){
     const [ax,az]=points[i-1],[bx,bz]=points[i],w=Math.hypot(bx-ax,bz-az);
