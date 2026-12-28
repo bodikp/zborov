@@ -84,6 +84,8 @@ export function motorVehicle(key,moving=false){
   const glass=mat('safety glass',0x475f66,.039,.04);
   Object.assign(glass,{transparent:true,opacity:karosa?.205:.304,depthWrite:false});
   const cover=ro?mat('roof cover',0xc8c4b5,.55,.21):null;
+  // The wheel centres in 23720 are lighter than the recessed drum.
+  const casting=ro?mat('cast wheel centre',0xafa999,.472,.269):null;
   const mirrorShell=ro?mat('mirror housing',0xcfcab9,.29,.34):null;
   const white=mat('lettering',0xf2ebd4);
   function add(g,m,p=[0,0,0]){
@@ -575,22 +577,33 @@ export function motorVehicle(key,moving=false){
       for(const t of sides)torus(t*.105,.921,.077,tyre);
       disk(-.115,.248,.959,dark);
       torus(.137,.808,.009,dark);torus(.137,.73,.008,dark);
-      disk(.131,.019,.604,steel);torus(.15,.576,.03,chrome);
+      disk(.131,.019,.604,ro?casting:steel);torus(.15,.576,.03,ro?casting:chrome);
       disk(.15,.012,.484,ro||x===rear?dark:modern?steel:cream);
       if(ro){
         // Six cast arms and separate clamps visible on the front wheel
         // of 39 in IMHD 2454. The rear hub is recessed on the twin.
         const depth=x===rear?.166:.188;
         if(x===rear)disk(-.412,.246,.998,tyre);
-        disk(.158,depth-.12,.172,steel);
-        disk(depth+.037,.012,.12,dark);
-        torus(.162,.502,.016,steel);
+        disk(.158,depth-.12,.194,casting);
+        disk(depth+.037,.012,.128,steel);
+        disk(depth+.048,.009,.093,casting);
+        torus(.162,.502,.016,casting);
         for(let j=0;j<6;j++){
-          const angle=pi*j/3+.13;
+          const angle=pi*j/3-.19;
           const atRadius=(r,d)=>[x+r*Math.cos(angle),radius+r*Math.sin(angle),z+s*d];
-          bar(atRadius(.052,depth+.01),atRadius(.254,.169),.024,steel,12);
-          bar(atRadius(.079,depth+.024),atRadius(.23,.184),.012,steel);
-          bar(atRadius(.246,.17),atRadius(.246,.2),.031,steel,8);
+          // Flared cast webs with a raised central rib running to the clamp.
+          const web=new RoundedBoxGeometry(.192,.097,.051,3,.012);
+          const p=web.attributes.position;
+          for(let k=0;k<p.count;k++){
+            const t=p.getX(k)/.192+.5;
+            p.setY(k,p.getY(k)*(1-.39*Math.sin(t*pi)-.16*t));
+            p.setZ(k,p.getZ(k)+s*(depth-.173)*(.5-t));
+          }
+          web.computeVertexNormals();
+          web.rotateZ(angle);
+          add(web,casting,atRadius(.153,(depth+.173)/2));
+          bar(atRadius(.079,depth+.024),atRadius(.229,.198),.013,casting);
+          bar(atRadius(.246,.17),atRadius(.246,.204),.036,casting,8);
           bar(atRadius(.246,.2),atRadius(.246,.21),.014,chrome,6);
           bar(atRadius(.073,depth+.032),atRadius(.073,depth+.044),.01,chrome,6);
         }
@@ -1086,7 +1099,7 @@ export function motorVehicle(key,moving=false){
         const x=rear+1.308+i*1.285;
         if(s>0&&doors.some(([a,b])=>nose-x>a-.66&&nose-x<b+.66))continue;
         const outline=rounded(x,.756,1.23,.561,.037);
-        loop(outline.getPoints(4).map(q=>fn(q.x,q.y,.008)),.005,dark);
+        loop(outline.getPoints(4).map(q=>fn(q.x,q.y,.008)),ro?.0025:.005,dark);
         box(fn(x,.944,.012),.159,.051,.019,steel,.009);
         box(fn(x,.94,.021),.136,.024,.009,dark);
       }
@@ -1163,7 +1176,7 @@ export function motorVehicle(key,moving=false){
       }
     }
     // A warm film along the skirts, strongest in the spray behind the wheels.
-    if([paint,cream,chrome,steel,tyre,cover].includes(m)){
+    if([paint,cream,chrome,steel,tyre,cover,casting].includes(m)){
       const pos=geometry.attributes.position;
       const color=new Float32Array(pos.count*3);
       const uv=geometry.attributes.uv;
