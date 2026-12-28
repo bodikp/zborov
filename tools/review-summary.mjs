@@ -35,7 +35,7 @@ export function photoCounts(sources, types, rows) {
   for (const {id, use, camera} of sources) {
     if (!['compare', 'support', 'independent-check'].includes(use)) continue;
     if (!types.has(id)) throw Error('Missing evidence source ' + id);
-    if (!['image', 'panorama'].includes(types.get(id))) continue;
+    if (!['image', 'photo', 'panorama'].includes(types.get(id))) continue;
     assigned.add(id);
     if (use === 'compare' && camera) {
       if (!matched.has(id)) matched.set(id, new Set());
