@@ -9,6 +9,11 @@
       "id": "LS-PH-TIMBER-1",
       "use": "support",
       "limits": "Horse logging and log restraint only. The image shows a sledge, leaving the wheeled bolster and tie layout inferred."
+    },
+    {
+      "id": "LS-TIMBER-FRICKA",
+      "use": "support",
+      "limits": "Bare wheeled undercarriage for long heavy loads. Check the reach, cross members, unequal wheels and upright stakes. Neither the length of a loaded log nor the tie pattern is established. The date of manufacture is unknown."
     }
   ],
   "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."

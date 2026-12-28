@@ -29,10 +29,10 @@ This is a source audit, not an approval. Each row lists a group to inspect toget
 | t5 | Single view | LS-PH-T5-2 | Match the Transporter door, wheelbase and glazing. A Multivan front does not establish the rear body. |
 | tatra | Single view | LS-TATRA-KOPRIVNICE-01 | Museum Tatra 111 confirms the bonnet and wings. The bed is obscured. Seek a clear view of the intended flatbed. |
 | tgs | Single view | LS-PH-TGS-2 | Match 26.480 tipper axle layout, cab and bed. Keep the 18.400 out of the silhouette check. |
-| timber | Missing | — | Need a wheeled timber wagon with bolsters. The logging sledge has no wheelbase. |
+| timber | Single view | LS-TIMBER-FRICKA | Bare timber wagon at the Šariš Museum, Bardejovské Kúpele. Check wheel ratio, stakes and reach. Seek another angle and a loaded example. |
 | tourer | Candidate | LS-PH-TOURER-1 LS-PH-TOURER-2 | Separate 1908 and 1912 Model T bodies. Choose one period touring configuration. |
 | tr14 | Candidate | VHC-IMHD-280444 VHC-IMHD-280400 VHC-IMHD-280391 | Check the 14Tr series, roof equipment and pole position on one trolleybus. |
 | trailer | Missing | — | Need a 1950s farm trailer with the intended tyre and drawbar arrangement. Exclude the cask wagon. |
 | tudor | Single view | LS-PH-TUDOR-1 | Find the other end and profile of a two-door 1101. Verify the roof and wings separately from a 1102. |
-| wagon | Candidate | VHC-LUBINA VHC-BARDEJOV VHC-PRSA | Three different examples. Select one ladder wagon and repeat the wheel, rack and pole measurements on it. |
+| wagon | Same vehicle | LS-WAGON-KRACUNOVCE-01 LS-WAGON-KRACUNOVCE-02 | The right-hand ladder wagon in the Kračúnovce barn. The pole projecting from the adjacent vehicle is excluded. |
 | z25 | Single view | LS-PH-Z25-1 | Check a 25 A with the same rear wheel and mudguard arrangement. Keep 25 K proportions separate. |

@@ -1403,6 +1403,60 @@
         "preview": "https://upload.wikimedia.org/wikipedia/commons/2/2c/BAHNA_2018_-_061_crop.jpg"
       },
       "notes": "Praga RN in military service, with a canvas cover. Use cab, wings and chassis only. The covered bed cannot establish the civilian flatbed outline."
+    },
+    {
+      "id": "LS-WAGON-KRACUNOVCE-01",
+      "type": "photo",
+      "title": "Šariš Museum, Bardejovské Kúpele, Kračúnovce barn, view 1",
+      "source": "https://commons.wikimedia.org/wiki/File:%C5%A0ari%C5%A1_Museum_in_Bardejov_-_Ethnographic_open-air_museum_in_B._K%C3%BApele_-_House_from_Kra%C4%8D%C3%BAnovce%2C_interior%2C_barn_in_the_back%2C_summer_%28July_2010%29_01.jpg",
+      "date": "2010-07-14",
+      "places": ["sk"],
+      "subjects": [
+        "object.vehicle.wagon"
+      ],
+      "credit": "ZemplinTemplar, Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "lab": {
+        "source": true,
+        "preview": "https://upload.wikimedia.org/wikipedia/commons/c/cf/%C5%A0ari%C5%A1_Museum_in_Bardejov_-_Ethnographic_open-air_museum_in_B._K%C3%BApele_-_House_from_Kra%C4%8D%C3%BAnovce%2C_interior%2C_barn_in_the_back%2C_summer_%28July_2010%29_01.jpg"
+      },
+      "notes": "The ladder-sided wagon on the right is the same vehicle in views 01 and 02. Match the stone at the tyre, rear frame and wall-mounted ladder. The pole on the left belongs to a different vehicle. No date for the wagon itself."
+    },
+    {
+      "id": "LS-WAGON-KRACUNOVCE-02",
+      "type": "photo",
+      "title": "Šariš Museum, Bardejovské Kúpele, Kračúnovce barn, view 2",
+      "source": "https://commons.wikimedia.org/wiki/File:%C5%A0ari%C5%A1_Museum_in_Bardejov_-_Ethnographic_open-air_museum_in_B._K%C3%BApele_-_House_from_Kra%C4%8D%C3%BAnovce%2C_interior%2C_barn_in_the_back%2C_summer_%28July_2010%29_02.jpg",
+      "date": "2010-07-14",
+      "places": ["sk"],
+      "subjects": [
+        "object.vehicle.wagon"
+      ],
+      "credit": "ZemplinTemplar, Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "lab": {
+        "source": true,
+        "preview": "https://upload.wikimedia.org/wikipedia/commons/a/ad/%C5%A0ari%C5%A1_Museum_in_Bardejov_-_Ethnographic_open-air_museum_in_B._K%C3%BApele_-_House_from_Kra%C4%8D%C3%BAnovce%2C_interior%2C_barn_in_the_back%2C_summer_%28July_2010%29_02.jpg"
+      },
+      "notes": "The ladder-sided wagon on the right is the same vehicle in views 01 and 02. Match the stone at the tyre, rear frame and wall-mounted ladder. The pole on the left belongs to a different vehicle. No date for the wagon itself."
+    },
+    {
+      "id": "LS-TIMBER-FRICKA",
+      "type": "photo",
+      "title": "Šariš Museum, Bardejovské Kúpele, wooden freight wagon for timber beside the house from Frička",
+      "source": "https://commons.wikimedia.org/wiki/File:%C5%A0ari%C5%A1_Museum_in_Bardejov_-_Ethnographic_open-air_museum_in_B._K%C3%BApele_-_Wooden_freight_wagon_for_timber_and_long%2C_heavy_cargo%2C_at_house_from_Fri%C4%8Dka%2C_summer_%28July_2010%29.jpg",
+      "date": "2010-07-13",
+      "places": ["sk"],
+      "subjects": [
+        "object.vehicle.timber"
+      ],
+      "credit": "ZemplinTemplar, Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "lab": {
+        "source": true,
+        "preview": "https://upload.wikimedia.org/wikipedia/commons/6/64/%C5%A0ari%C5%A1_Museum_in_Bardejov_-_Ethnographic_open-air_museum_in_B._K%C3%BApele_-_Wooden_freight_wagon_for_timber_and_long%2C_heavy_cargo%2C_at_house_from_Fri%C4%8Dka%2C_summer_%28July_2010%29.jpg"
+      },
+      "notes": "Bare wheeled undercarriage for long heavy loads. Check the reach, cross members, unequal wheels and upright stakes. Neither the length of a loaded log nor the tie pattern is established. The date of manufacture is unknown."
     }
   ]
 }
