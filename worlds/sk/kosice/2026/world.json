@@ -10,9 +10,9 @@
   ],
   "terrain": {"entry":"assets/scenes/kosice-hlavna.js#streetLevel","source":"MP-182","datum":"Smoothed Bpv heights relative to 207.75 m, blended to the level square."},
   "routes": [
-    {"id":"hlavna","scene":"sk.kosice.hlavna","entry":"osloboditelov","path":"assets/scenes/hlavna-walk.js#streetPose","stops":"assets/scenes/hlavna-walk.js#stops","actions":["pause","seek","reverse","orbit"]},
+    {"id":"hlavna","scene":"sk.kosice.hlavna","entry":"osloboditelov","path":"assets/scenes/hlavna-walk.js#streetPose","stops":"assets/scenes/hlavna-walk.js#stops","actions":["pause","seek","reverse","orbit","walk"]},
     {"id":"cathedral","scene":"sk.kosice.cathedral-square","entry":"alzbetina","path":"apps/asset-lab/kosice-walk.js#streetPose","stops":"apps/asset-lab/kosice-walk.js#stops","actions":["pause","seek","orbit"]}
   ],
-  "defaults":{"year":2026,"landing":"osloboditelov","button":"kosice-2026","fallback":true},
-  "limits":"Lab route study. The cathedral circuit and interior studies are separate. Door passage, free roaming and independent visit assessment are open."
+  "defaults":{"year":2026,"landing":"osloboditelov","button":"kosice-2026","fallback":true,"collision":"assets/scenes/kosice-ground.js","start":"square.html?walk=hlavna"},
+  "limits":"Lab route study. The cathedral circuit and interior studies are separate. Free movement is limited to the public street surface. Door passage and independent visit assessment are open."
 }

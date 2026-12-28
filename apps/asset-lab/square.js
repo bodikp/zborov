@@ -30,7 +30,7 @@ const notes={
   organ:'Looking west, the pulpit changes sides. Check the three openings below the gallery against two photographs from the same 2021 visit.'
 };
 const keys=Object.keys(shots),buttons=new Map(),unavailable=new Set();
-let key='square',live,walk,busy=false,front=null,records;
+let key='square',live,walk,manual,busy=false,front=null,records;
 const photoLink=id=>{
   const link=node('a',id+' ↗');
   link.href='photos.html?town=kosice#'+id;
@@ -75,6 +75,7 @@ function status(message=''){
   $('status').hidden=!message;
 }
 function mode(isLive){
+  manual?.leave();
   walk?.pause();
   $('model').hidden=$('liveTools').hidden=!isLive;
   $('still').hidden=isLive||unavailable.has(key);
@@ -86,6 +87,7 @@ function mode(isLive){
   if(isLive)live.show(current());
 }
 function failed(){
+  manual?.dispose();manual=null;walk?.pause();walk=null;
   live?.dispose();live=null;front=null;
   mode(false);
   status(unavailable.has(key)?'No render available. Try a browser with WebGL 2.':'3D unavailable here. You can still browse the rendered views.');
@@ -110,6 +112,10 @@ async function openModel(house=null){
         $('compare').href='landmarks.html?town=kosice';
         for(const button of buttons.values())button.setAttribute('aria-pressed','false');
       },route);
+      if(fullStreet){
+        const {manualWalk}=await import('./hlavna-controls.js');
+        manual=manualWalk(live,$('model'),walk);
+      }
     }
     front=house;
     mode(true);
@@ -144,7 +150,7 @@ keys.forEach((id,i)=>{
 });
 $('explore').onclick=()=>openModel(front);
 $('render').onclick=()=>{front=null;history.replaceState(null,'','#'+key);mode(false)};
-$('reset').onclick=()=>mode(true);
+$('reset').onclick=()=>{mode(true);if(fullStreet&&!front)walk.update()};
 $('model').addEventListener('pointerdown',()=>walk?.pause());
 $('model').addEventListener('wheel',()=>walk?.pause(),{passive:true});
 $('preview').onchange=()=>caption();

@@ -27,7 +27,8 @@
         <figure>
           <div class="window">
             <img id="still" width="1280" height="960" alt="Košice cathedral square model">
-            <canvas id="model" aria-label="Orbit the Košice square model" hidden></canvas>
+            <canvas id="model" tabindex="0" aria-label="Orbit the Košice square model" hidden></canvas>
+            <div id="walkPad" role="group" aria-label="Walk" hidden><i></i></div>
             <span id="status" role="status" hidden></span>
             <div class="switch">
               <button type="button" id="render" aria-pressed="true">Render</button>
@@ -35,7 +36,8 @@
             </div>
           </div>
           <div id="liveTools" hidden>
-            <div class="actions"><button id="reset" class="pill">Reset view</button><span>Drag to orbit · Right-drag to pan · Scroll or pinch to zoom</span></div>
+            <div class="actions"><button id="reset" class="pill">Reset view</button><button id="freeWalk" class="pill" hidden>Walk freely</button><span id="orbitHelp">Drag to orbit · Right-drag to pan · Scroll or pinch to zoom</span></div>
+            <span id="walkHelp"></span>
             <div class="walk" id="walk" role="group" aria-label="Cathedral walk"></div>
             <div id="layers" aria-label="Visible layers"></div>
           </div>

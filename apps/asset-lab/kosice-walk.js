@@ -100,5 +100,5 @@ export function walkControls(root,show,route){
   chapters.onchange=()=>{seek.value=chapters.value;update()};
   seek.oninput=update;
   count.value='0 m';
-  return {pause,update};
+  return {pause,update,pose:()=>streetPose(seek.valueAsNumber,reverse)};
 }

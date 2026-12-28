@@ -71,6 +71,7 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
   controls.maxDistance=310;
   controls.maxPolarAngle=Math.PI*polar;
   function pose(view){
+    controls.enabled=true;
     camera.position.fromArray(view.eye);
     camera.fov=view.fov;
     camera.updateProjectionMatrix();

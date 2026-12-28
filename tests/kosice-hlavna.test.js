@@ -1,3 +1,5 @@
+import {buildStreetGround,pedestrian} from '../packages/renderer/street-ground.js';
+import {kosiceGround} from '../assets/scenes/kosice-ground.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {Vector3,Triangle} from 'three';
@@ -71,5 +73,31 @@ test('a sampled body clears built façades, church fittings and street furniture
       }
     }
     assert.deepEqual([...hits],[]);
+  }finally{scene.dispose()}
+});
+test('a walking body follows the entire street from either end',()=>{
+  const scene=compose({materials:false,extend:extendHlavna});
+  try{
+    const support=kosiceGround(scene,buildStreetGround);
+    for(const sign of [1,-1]){
+      const start=sign===1?0:walkLength;
+      const [x,,z]=streetPose(start).eye;
+      const body=pedestrian(support,[x,z]);
+      const blocked=[];
+      for(let step=1;step<=Math.ceil(walkLength*5);step++){
+        const m=start+sign*Math.min(walkLength,step/5);
+        const [u,,v]=streetPose(m).eye;
+        if(support(u,v)===null){
+          if(!blocked.length||Math.abs(blocked.at(-1)-m)>1)blocked.push(+m.toFixed(1));
+          continue;
+        }
+        body.move(u-body.eye[0],v-body.eye[2]);
+        if(Math.hypot(body.eye[0]-u,body.eye[2]-v)>.1){
+          if(!blocked.length||Math.abs(blocked.at(-1)-m)>1)blocked.push(+m.toFixed(1));
+          body.place(u,v);
+        }
+      }
+      assert.deepEqual(blocked,[]);
+    }
   }finally{scene.dispose()}
 });
