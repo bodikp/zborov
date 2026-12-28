@@ -376,7 +376,7 @@ export function buildVehicle(key,moving=false){
     box(0,.382,0,.357,.279,.247,steel,.069);
     for(let j=0;j<7;j++)box(.104,.49+j*.021,0,.183,.011,.233,bright);
   }else if(tractor){
-    const older=key==='z25';
+    const older=key==='z25',step=b+R+.283;
     box(0,.69,0,L-.19,.32,.56,steel);
     box(b,.649,0,.61,.52,.624,steel,.109);
     for(const s of sides){
@@ -393,8 +393,8 @@ export function buildVehicle(key,moving=false){
       }
     }
     if(!older){
-      box(b+.183,H-.02,0,1.462,.102,1.564,paint,.044);
-      for(const s of sides)box(b+.882,H-.124,s*.584,.115,.114,.187,lamp,.034);
+      box((-l+.436)/2,H-.036,0,l+.345,.103,1.377,paint,.044);
+      for(const s of sides)box(.339,H-.124,s*.584,.115,.114,.187,lamp,.034);
     }
     const hood=older?1.25:1.53;
     box(l-.791,hood-(older?.193:.31),0,1.58,older?.411:.65,older?.73:.889,paint,.117);
@@ -411,10 +411,15 @@ export function buildVehicle(key,moving=false){
       arc(b,R,s*.746,R+.076,.045,paint,.45,2.81);
       rod([b,R,s*.406],[b,R*2+.073,s*.406],.053,steel);
       for(let j=0;j<6;j++)box(l-.25-j*.079,hood-.23,s*.445,.031,.222,.014,black);
-      for(let j=0;j<3;j++)box(b+R+.283,.44+j*.18,s*(.88-j*.067),.38,.04,.162,steel);
+      for(let j=0;j<3;j++)box(step,.44+j*.18,s*(.88-j*.067),.38,.04,.162,steel);
+      for(const x of [step-.162,step+.162]){
+        rod([x,.429,s*.884],[x,.977,s*.68],.021,steel);
+        rod([x,.785,s*.751],[x,.765,s*.251],.022,steel);
+      }
+      box(step,.981,s*.47,.403,.048,.61,steel,.016);
       box(b,2*R+.086,s*.812,1.31,.106,.47,paint,.033);
+      rod([b,2*R+.078,s*.4],[b,2*R+.078,s*.722],.029,steel);
       if(!older)box(l-.01,hood-.117,s*.339,.07,.126,.142,lamp);
-      box(b+1.031,.584,s*.671,.353,.063,.36,steel);
     }
     if(key==='proxima'){
       // Cast transmission case, outboard floor supports and cab isolation mounts.
@@ -429,7 +434,7 @@ export function buildVehicle(key,moving=false){
       for(const s of sides){
         box(l-.277,1.22,s*.443,.416,.34,.035,black,.016);
         rod([.411,1.406,s*.511],[.31,2.407,s*.541],.041,black);
-        box(.083,.985,s*.663,.397,.055,.23,steel);
+        box((step+.277)/2,.985,s*.663,.277-step,.055,.23,steel);
         if(s>0)for(let j=0;j<4;j++)box(l+.051,.626+j*.074,0,.264,.062,.812,steel,.021);
         surface(black,24,3,(u,v)=>[f+.621*Math.cos(.411+2.29*u),r+.637*Math.sin(.411+2.29*u),s*(.732+v*.358)]);
       }
