@@ -830,7 +830,6 @@ export function buildVehicle(key,moving=false){
       }
       if(van){
         box(l+.004,.443,0,.123,.226,W-.191,black,.061);
-        box(l+.068,.482,0,.031,.137,.581,canvas);
       }
       box(l+.009,.397,0,.042,.168,intake,black,.019);
       for(let i=-1;i<=1;i++)box(l+.035,.391+i*.043,0,.012,.009,intake*.946,steel);
@@ -887,11 +886,11 @@ export function buildVehicle(key,moving=false){
       box(-l+.011,lampY,s*lampZ,.093,lampH,lampW,red,.032);
       box(-l-.039,lampY+.009,s*lampZ,.014,.034,lampW*.83,classic?orange:lamp);
       for(const j of [-1,1])box(-l-.039,lampY+lampH*.278*j,s*lampZ,.009,.012,lampW*.81,red);
-      const by=truck||bus?.523:trailer?.571:.291;
+      const by=truck||bus?.523:trailer?.571:van&&s===1?.443:.291;
       box(s*(l-.045),by,0,.158,.17,W-.165,classic||tour?bright:black,.064);
       if(s===-1&&!classic&&!tour&&!truck&&!bus&&!trailer)continue;
-      box(s*(l+.042),by+.04,0,.014,.108,.495,canvas);
-      for(let i=-3;i<=3;i++)box(s*(l+.051),by+.04,i*.057,.005,.057,.026,black);
+      box(s*(l+(van?.074:.042)),by+.04,0,.014,.108,.495,canvas);
+      for(let i=-3;i<=3;i++)box(s*(l+(van?.083:.051)),by+.04,i*.057,.005,.057,.026,black);
     }
   }
   for(const [name,materials] of batches)for(const [m,parts] of materials){
