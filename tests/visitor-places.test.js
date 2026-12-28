@@ -6,16 +6,17 @@ import {join} from 'node:path';
 import {buildVisits,catalogue,picker} from '../tools/build-visits.mjs';
 import visits from '../worlds/visitor.json' with {type:'json'};
 
-const fourth={place:'sk.dlha-luka',name:'Dlhá Lúka',eras:[2026],route:'Kostolná',
-  overview:true,source:'dlha-luka/README.md',credit:'GKÚ, NLC · Copernicus'};
+const dlhaLuka=visits.find(row=>row.place==='sk.dlha-luka');
 
-test('a fourth ready world needs only a catalogue row, including its overview',async t=>{
+test('Dlhá Lúka has its own 2026 visit and overview in the shared place menu',async t=>{
+  assert.deepEqual(dlhaLuka?.eras,[2026]);
+  assert.equal(dlhaLuka.overview,true);
   const dir=mkdtempSync(join(tmpdir(),'visitor-places-'));
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
   writeFileSync(join(dir,'index.html'),readFileSync('apps/visitor/ui.html'));
-  const rows=visits.some(row=>row.place===fourth.place)?visits:[...visits,fourth];
-  await buildVisits(dir,rows);
-  const places=catalogue(rows);
+  await buildVisits(dir);
+  const places=catalogue(visits);
+  assert.equal(places.find(p=>p.place===dlhaLuka.place).href,'dlha-luka-visit.html');
   for(const place of places){
     const html=readFileSync(join(dir,place.home?'index.html':place.href),'utf8');
     for(const id of ['fly','walk','run','rise','sink'])
@@ -38,7 +39,7 @@ test('a fourth ready world needs only a catalogue row, including its overview',a
 });
 
 test('street eras keep the main URL and link to the other dated bundle',()=>{
-  const rows=[visits.find(p=>p.home),{...fourth,eras:[1955,2026]}];
+  const rows=[visits.find(p=>p.home),{...dlhaLuka,eras:[1955,2026]}];
   const places=catalogue(rows,key=>({era:key.split('@')[1],defaults:{visitor:'test.js'}}));
   const p=places[1];
   assert.equal(p.href,'dlha-luka-visit.html');
