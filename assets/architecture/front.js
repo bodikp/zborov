@@ -39,7 +39,7 @@ function railing({box,pane},x,y,z,w){
   for(let k=0;k<=count;k++)pane('metal',iron,x+w*(k/count-.5),y+.46,z,k%5?.024:.046,.91);
 }
 
-function entrance(tool,p,x,z,w,ground,sill,top,garage){
+function entrance(tool,p,x,z,w,ground,sill,top,garage,steps){
   const {box,pane,quad}=tool;
   const h=min(top-sill-.21,garage?2.41:2.14);
   box('plain',p.frame==='white'?trim:iron,x,sill+h/2,z+.05,w+.16,h+.1,.096);
@@ -55,7 +55,7 @@ function entrance(tool,p,x,z,w,ground,sill,top,garage){
     pane('joinery',0x88563a,x,sill+h*.29,z+.12,w*.68,h*.31);
     box('metal',0xb99e74,x+w*.31,sill+h*.47,z+.14,.13,.033,.07);
   }
-  const steps=ceil((sill-ground)/.175);
+
   for(let i=0;i<steps;i++){
     const height=(sill-ground)*(1-i/steps);
     box('ashlar',stone,x,ground+(height-.24)/2,z+.31+i*.295,w+.34,height+.24,i?.32:.64);
@@ -79,7 +79,9 @@ function entrance(tool,p,x,z,w,ground,sill,top,garage){
 
 // Plan bays once in the face frame. Secondary elevations are simpler by
 // function. No camera or street determines which building gets a sill.
-export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clear=()=>true,onEntrance}){
+const treadEnd=n=>n>1?.47+(n-1)*.295:n?.63:.12;
+
+export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clear=()=>true,onEntrance,fitThreshold}){
   const p=house.parts,front=role==='front',side=role==='entry',detailed=front||side;
   const tool=toolsFor(batch,point),{box,pane}=tool;
   const ground=x=>terrain[0]+(terrain[1]-terrain[0])*(.5+x/length);
@@ -126,17 +128,19 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
       if(entry||drive||landing){
         const width=min(dx-.44,drive?2.76:1.02);
         const stair=entry&&!drive&&g<base&&clear(x,width+.45,z+.62+max(0,ceil((base-g)/.175)-1)*.295);
-        const sill=landing?level+.065:stair?base:g;
+        const initial=landing?level+.065:stair?base:g;
+        const fit=!landing&&fitThreshold?.({x,z,width,drive,base,limit,treadEnd,clear});
+        const sill=fit?fit.sill:initial,groundLevel=fit?fit.ground:landing?sill:g;
+        const steps=fit?fit.steps:ceil((sill-groundLevel)/.175);
         if(limit-sill<1.55)continue;
         entrance(tool,{...p,spanWidth:min(dx*(p.span??1),length-2*Math.abs(x)-.1),canopy:canProject&&p.canopy},
-          x,z,width,landing?sill:g,sill,limit,drive);
+          x,z,width,groundLevel,sill,limit,drive,steps);
         if(!landing&&onEntrance){
           // Report the outer edge of the emitted tread. An apron at grade
           // starts beneath the door frame rather than inside the building.
-          const n=ceil((sill-g)/.175);
-          const run=n>1?.47+(n-1)*.295:n?.63:.12;
+          const run=treadEnd(steps);
           onEntrance({drive:!!drive,width,point:point(x,sill,z),
-            toe:point(x,g,z+run),out:point(x,g,z+run+1)});
+            steps,toe:point(x,groundLevel,z+run),out:point(x,groundLevel,z+run+1)});
         }
         if(entry||drive&&!door)door={x,z,sill,width,point:point(x,sill,z)};
         continue;

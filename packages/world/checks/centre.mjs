@@ -35,6 +35,19 @@ function sample(grid,id,P,Q,R){
  }
 }
 
+// Index approach triangles by metre so a shared drive can supply the
+// surface under a neighbouring stair after overlapping paving is trimmed.
+const surfaces=new Map()
+function tile(x,z){return Math.floor(x)*100000+Math.floor(z)}
+function supportAt(x,z){
+ for(const {a,b,c} of surfaces.get(tile(x,z))??[]){
+   const det=(b.x-a.x)*(c.z-a.z)-(b.z-a.z)*(c.x-a.x)
+   if(Math.abs(det)<1e-10)continue
+   const s=((x-a.x)*(c.z-a.z)-(z-a.z)*(c.x-a.x))/det
+   const t=((z-a.z)*(b.x-a.x)-(x-a.x)*(b.z-a.z))/det
+   if(s>=-1e-7&&t>=-1e-7&&s+t<=1.0000001)return a.y+s*(b.y-a.y)+t*(c.y-a.y)
+ }
+}
 let quads=0
 function recordPaving(id,...points){
  if(id.startsWith('crossing/'))stripes.add(id)
@@ -43,6 +56,14 @@ function recordPaving(id,...points){
  const faces=[new Triangle(a,b,c)]
  if(points[2]!==points[3])faces.push(new Triangle(a,c,d))
  for(const tri of faces){
+   if(!id.includes('/')){
+     for(let x=Math.floor(Math.min(a.x,b.x,c.x,d.x));x<=Math.max(a.x,b.x,c.x,d.x);x++)
+       for(let z=Math.floor(Math.min(a.z,b.z,c.z,d.z));z<=Math.max(a.z,b.z,c.z,d.z);z++){
+         const key=tile(x,z)
+         if(!surfaces.has(key))surfaces.set(key,[])
+         surfaces.get(key).push(tri)
+       }
+   }
    if(tri.getNormal(new Vector3()).y<.85)inverted.add(id)
    for(const p of [tri.getMidpoint(new Vector3()),tri.a.clone().lerp(tri.b,.5),
      tri.b.clone().lerp(tri.c,.5),tri.c.clone().lerp(tri.a,.5)]){
@@ -56,6 +77,23 @@ console.log({below,inverted,quads})
 assert.equal(stripes.size,7)
 world.setup(2026)
 const town=estates[2026],{access,borders}=town.network
+const offsets=[]
+for(const e of access){
+ assert(Number.isInteger(e.steps)&&e.steps>=0&&(!e.drive||!e.steps),e.id)
+ const rise=e.sill-e.ground
+ assert(rise>=.085*e.steps-1e-6&&rise<=.175*e.steps+1e-6,e.id)
+ // Two staircases finish directly on a raised public pavement. A
+ // continuous forecourt also has no separate private path to intersect.
+ if(e.forecourt||e.sidewalk&&e.paving.length===1)continue
+ const y=supportAt(...at(...e.toe))
+ assert(Number.isFinite(y),e.id+' missing paving at threshold')
+ const gap=Math.abs(y-e.ground)
+ assert(gap<.05,e.id+' height difference at threshold '+gap)
+ offsets.push(gap)
+}
+console.log('Paved thresholds',offsets.length,'max difference',Math.max(...offsets))
+assert(offsets.length>=750)
+surfaces.clear()
 for(const {id,paving} of access)if(paving){
  for(let i=1;i<paving.length;i++){
    const [a,b,c,d]=[...paving[i-1],...paving[i].slice().reverse()].map(p=>{

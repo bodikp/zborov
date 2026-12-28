@@ -122,9 +122,36 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
    }
    return result??spare??eligible[0]
  }
+ const grade=.35,pavingLift=.048
+ // Survey corners describe the wall, not the foot of an external stair.
+ // Evaluate each feasible run on the approach surface. Prefer the existing
+ // floor datum, then the shortest stair with a comfortable rise.
+ function threshold(point,{x,z,width,drive,base,limit,treadEnd,clear}){
+   let best
+   for(let steps=0;steps<=(drive?0:9);steps++){
+     const run=z+treadEnd(steps)
+     if(steps&&!clear(x,width+.45,run))continue
+     const [u,y,v]=point(x,0,run)
+     // The paving may rise above the sample when a bank slopes toward
+     // the doorway. Include the same grade envelope over the first metre.
+     let ground=pavedHeight(u,v)+pavingLift-y
+     for(let i=1;i<=4;i++){
+       const [a,,b]=point(x,0,run+i*.25)
+       ground=max(ground,pavedHeight(a,b)+pavingLift-y-grade*hypot(a-u,b-v))
+     }
+     const low=ground+.085*steps,high=min(ground+.175*steps,limit-2.12)
+     if(steps&&high<low)continue
+     const sill=steps?max(low,min(high,base)):ground
+     if(limit-sill<1.55)continue
+     const cost=abs(sill-base)+steps*.008
+     if(!best||cost<best.cost)best={cost,sill,ground,steps}
+     if(cost<.008*(steps+1))break
+   }
+   return best
+ }
  function opening(h,o,publicFront){
    const toe=point(o.toe),normal=unit(sub(point(o.out),toe))
-   access.push({id:h.id,toe,normal,drive:o.drive,width:o.width,publicFront,ground:o.toe[1],door:point(o.point)})
+   access.push({id:h.id,toe,normal,drive:o.drive,width:o.width,publicFront,steps:o.steps,sill:o.point[1],ground:o.toe[1],door:point(o.point)})
  }
  function link(entry){
    const {id,toe,normal,drive,width}=entry,{lanes,edges}=local.get(id)
@@ -365,7 +392,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
        const [left,right]=cuts[i].map((v,j)=>mix(cuts[i-1][j],v,k/n))
        const row=Array.from({length:columns+1},(_,j)=>{
          const [x,z]=at(...mix(left,right,j/columns))
-         return [x,pavedHeight(x,z)+(i===cuts.length-1&&k===n?.038:.048),z]
+         return [x,pavedHeight(x,z)+(i===cuts.length-1&&k===n?.038:pavingLift),z]
        })
        rows.push(row)
      }
@@ -373,14 +400,29 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
    // Ease local grade breaks across the survey mesh without pushing any
    // vertex below the ground. Work in both directions along the path.
    function ease(a,b){
-     const drop=.35*hypot(a[0]-b[0],a[2]-b[2])
+     const drop=grade*hypot(a[0]-b[0],a[2]-b[2])
      a[1]=max(a[1],b[1]-drop)
      b[1]=max(b[1],a[1]-drop)
    }
-   for(let pass=0;pass<2;pass++){
+   function level(a,b,c){
+     const x=b[0]-a[0],z=b[2]-a[2],u=c[0]-a[0],v=c[2]-a[2]
+     const h=b[1]-a[1],k=c[1]-a[1],det=abs(x*v-z*u)
+     const dx=h*v-k*z,dz=k*x-h*u
+     if(dx*dx+dz*dz<=.56*.56*det*det)return
+     const factor=.56*det/hypot(dx,dz),peak=max(a[1],b[1],c[1])
+     for(const p of [a,b,c])p[1]=peak+(p[1]-peak)*factor
+   }
+   for(let pass=0;pass<4;pass++){
      for(let i=0;i<rows.length;i++)for(let j=0;j<=columns;j++){
        if(j)ease(rows[i][j-1],rows[i][j])
        if(i)ease(rows[i-1][j],rows[i][j])
+       if(i&&j){
+         const a=rows[i-1][j-1],b=rows[i-1][j],c=rows[i][j],d=rows[i][j-1]
+         // The cut at a bend can be oblique. Bound the slope in the
+         // direction of steepest descent, even between the sampled axes.
+         if(pass%2){level(b,c,d);level(b,d,a)}
+         else {level(a,b,c);level(a,c,d)}
+       }
      }
      rows.reverse()
    }
@@ -648,7 +690,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
    paved.length=0
    for(const e of access)garden(e)
  }
- return {includes,front,opening,recover,assemble,yardCover,planted,access,blocked,borders,paths,footways}
+ return {includes,front,threshold,opening,recover,assemble,yardCover,planted,access,blocked,borders,paths,footways}
 }
 
 // Inspection cameras are derived from the same access geometry as the walk.
