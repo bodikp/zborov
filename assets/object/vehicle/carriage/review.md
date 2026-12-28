@@ -1,5 +1,5 @@
 ---
-revision: 2f9c3c92
+revision: 1fe2630e
 achieved:
   accuracy: null
   realism: null
@@ -14,6 +14,12 @@ comparisons:
 [Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
 Use the Victoria images for the tub, seating, canopy and suspension. The earlier motorised derivative has little bearing on these parts.
+
+## Raised bow and turned leather at 1fe2630e
+
+General judge v1, returning reviewer. In the eight angles the new bow clears the other parts and the shorter overhang agrees better with LS-VICTORIA-1. Cycles shows a narrower joint and a tapered apron but the leading edge still looks angular and its underside nearly black. In WebGL the apron folds read better while the pivot almost disappears and the diagonal ripples are regular. Profile scores hold at 2/2 in each renderer. The rig cleared 2161 sampled frames.
+
+The Vienna comparisons were added after this review. They do not change the scores or supply a second photograph of the same carriage. See the [period comparison](../../../../evidence/collections/living-streets/README.md#vienna-carriages).
 
 ## Hood and apron at 2f9c3c92
 

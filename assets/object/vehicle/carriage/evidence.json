@@ -16,6 +16,16 @@
       "limits": "Wheel-only diagnostic with tools/check-courtyard.py. The second museum example has a different hood stay and wheel spacing. The camera fit cannot establish metric accuracy."
     },
     {
+      "id": "LS-VIENNA-1911",
+      "use": "support",
+      "limits": "Related Vienna vehicle with folded hood. Check low entry, raised box and lamp position only. The depiction cannot establish dimensions or local service."
+    },
+    {
+      "id": "LS-VIENNA-1852",
+      "use": "support",
+      "limits": "Court carriage dated 1852/53. Its raised hood and curved low entry provide a comparison. Mounted drivers, crane-necks, double suspension and gilded trim distinguish it from this example."
+    },
+    {
       "id": "LS-MILORD-1898",
       "use": "support",
       "limits": "The 35 and 42½ inch wheels give a comparison for wheel size on a related carriage type. No shared wheelbase, hood geometry, colour or local identity assumed."

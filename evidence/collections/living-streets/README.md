@@ -197,3 +197,9 @@ In LS-VICTORIA-1 the 352 × 372 detail starting at (2400,840) in the original sh
 The flat centre of the support is narrower than in the first reconstruction. The lower piece passes over the turned leather. Check it in the side view for any break between the centre pivot and the rear mounting.
 
 The canopy formerly projected the near end of the front bow at about (485,83). In the museum photo the outer corner turns down near (510,60). The new bow turns earlier. Both Blender side cages follow the apron above the break, with matching displacement across each row to preserve the order of the front controls. The hood surface has a seeded grain finish. Its colour, texture and the width of the bow on the far side are estimates.
+
+### Vienna carriages
+
+For LS-VIENNA-1911 inspect the lower left of Ernst Graner’s depiction, roughly (158,650), 565 × 319 in the 1315 × 1053 image from the Kunsthistorisches Museum. The low step between the wheels, raised coach box and lamp beside the driver are compatible with the model. The Mylord has its hood folded, a pair of horses and a different front attachment. This picture gives no reliable scale.
+
+LS-VIENNA-1852 shows the museum’s W 30 1 from the side and front quarter. There is a dark inner lining under the projecting hood and a shallow rounded lip. The side iron has a double sweep, the forecarriage carries lamps without a driver’s box and the rear supports a separate seat. The museum identifies mounted drivers and a court undercarriage. Keep those differences out of the 1910 example.

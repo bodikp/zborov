@@ -871,6 +871,40 @@
       "notes": "Different museum and vehicle from LS-VICTORIA-1. Use the raised hood, tub, seat box and step to check the frozen silhouette. Posts cross the wheels. No dimensional transfer."
     },
     {
+      "id": "LS-VIENNA-1911",
+      "type": "reference",
+      "title": "Franz Joseph and Edward Paar in a Mylord at St Stephen’s Cathedral",
+      "source": "https://www.khm.at/en/artworks/emperor-franz-joseph-and-count-edward-paar-adjutant-general-in-a-mylord-drawn-by-two-greys-in-front-of-st-stephen-s-cathedral-757516",
+      "date": "1911",
+      "places": [],
+      "subjects": [
+        "object.vehicle.carriage"
+      ],
+      "credit": "Ernst Graner, Kunsthistorisches Museum Wien, Wagenburg Z 142 1",
+      "license": "Reference only. No media redistributed.",
+      "lab": {
+        "source": true
+      },
+      "notes": "Related Vienna vehicle with folded hood. Check low entry, raised box and lamp position only. The depiction cannot establish dimensions or local service."
+    },
+    {
+      "id": "LS-VIENNA-1852",
+      "type": "reference",
+      "title": "Personal Victoria à la Daumont",
+      "source": "https://www.khm.at/en/artworks/personal-victoria-la-daumont-566940",
+      "date": "1852",
+      "places": [],
+      "subjects": [
+        "object.vehicle.carriage"
+      ],
+      "credit": "Ludwig Laurenzi & Comp., Kunsthistorisches Museum Wien, Wagenburg W 30 1",
+      "license": "Reference only. No media redistributed.",
+      "lab": {
+        "source": true
+      },
+      "notes": "Court carriage dated 1852/53. Its raised hood and curved low entry provide a comparison. Mounted drivers, crane-necks, double suspension and gilded trim distinguish it from this example."
+    },
+    {
       "id": "LS-MILORD-1898",
       "type": "reference",
       "title": "Milord, Le Guide du Carrossier, 1898",
