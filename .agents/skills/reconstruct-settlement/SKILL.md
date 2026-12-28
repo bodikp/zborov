@@ -25,14 +25,16 @@ Explain what evidence can test each goal and where it falls short. For example, 
 
 ## Asset needs
 
-The assembly agent maintains one `asset-needs.md` beside `target.md` per place and era. Group recurring needs by the improvement they share. Give each a descriptive heading and cover four points in plain Markdown.
+Keep one `asset-needs.md` beside `target.md` for each place and era. The assembly agent **must keep it up to date throughout assembly**, even on a partial pass. Record gaps as you find them. Update existing entries as you gather evidence, encounter more examples or change substitutes. Mark a need resolved only after verifying the fix in the assembled world. Leave the list current at every handoff.
+
+Group recurring needs by the improvement they share. Give each a descriptive heading and cover four points in plain Markdown.
 
 - What is missing or inadequate, why it matters and representative locations or placement IDs.
 - The current asset or substitute, with a link to it or its review. Say if none exists.
 - Linked evidence by source ID, including useful views, pages or frames. Explain what is local, regional or inferred.
 - What to check in the assembled world to call the need resolved.
 
-Keep unknown facts and placement errors in `review.md`. Update the list during assembly. If no needs are known, state the extent checked. See [Zborov 1955](../../../worlds/sk/zborov/1955/asset-needs.md).
+Keep unknown facts and placement errors in `review.md`. If no needs are known, state the extent checked. See [Zborov 1955](../../../worlds/sk/zborov/1955/asset-needs.md).
 
 ## Assembly
 
