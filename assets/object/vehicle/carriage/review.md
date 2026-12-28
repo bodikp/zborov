@@ -1,5 +1,5 @@
 ---
-revision: 2697edb
+revision: 28792be
 achieved:
   accuracy: null
   realism: null
@@ -15,6 +15,6 @@ Use the Victoria images for the tub, seating, canopy and suspension. The earlier
 
 ## Fleet exterior check
 
-The curved tub, raised driver, lower entry step and paired lamps agree with the general Victoria arrangement. The wheel diameters now follow the side photograph more closely. The rigid hood, spring mounts and finish remain simplified. The full front bolster and shafts now turn together.
+The returning independent reviewer inspected eight unmarked Blender views and two moving poses at 28792be. The curved step, low entry, raised coach box and wheel proportions agree with the general arrangement at street distance. The canopy still reads stiffly. The rims and spokes look thin and the shafts appear more level than those on the working carriage in Fortepan 22953. A later frame-by-frame wheel test found no outer-band contacts with the fixed body. See the [profile and limits](../../../../evidence/collections/living-streets/README.md#victoria-profile-and-motion).
 
-The independent working assessment for the exterior is **2 / 2 / 2** in accuracy, realism and coverage order. See the [Blender comparisons and limits](../../../../evidence/collections/living-streets/README.md#three-blender-benchmarks). The moving street brief has no final score.
+The working assessment for the exterior is **2 / 2 / 2** in accuracy, realism and coverage order. The driving exercise has no final score. The Blender comparison predates the WebGL lighting change.
