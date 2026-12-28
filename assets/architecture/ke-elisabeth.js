@@ -4,7 +4,7 @@
 import {cathedralId,identify} from './ke-elisabeth-parts.js';
 import {southGable,southWindow,southGallery,southPiers,southPortal} from './ke-elisabeth-south.js';
 import {moulding,floralBoss,cuspedLight,ogee,piercedDiamond,romanHours,fourLightHead,drapedFigure} from './gothic.js';
-import {sacristy,sacristyReturn} from './ke-elisabeth-sacristy.js';
+import {sacristy,sacristyReturn,northProjection} from './ke-elisabeth-sacristy.js';
 import {choirStairs} from './ke-elisabeth-stairs.js';
 import {upperBay,southReturn,choirFacet} from './ke-elisabeth-choir.js';
 import {westWindow,westGable,northGable,westPortal} from './ke-elisabeth-west.js';
@@ -1253,12 +1253,12 @@ function aisle(batch,points){
         d.quad('standing',0x61504a,[68.54,12.15,-19.87],[68.54,12.15,-21.14],corner,corner);
         face(batch,68.54,-20.505,-pi/2).box(stone,pale,0,6.077,-.19,1.27,12.146,.38);
       }
-    }else if(points===aisles[3]&&j===4){
-      sacristyReturn(batch,outer,w);
-      back.pane(stone,pale,0,6.025,.54,w+.02,11.97);
-      lancet(back,0,2.2,.57,w*.52,8.06,2,0x93613b);
     }else{
-      bay(batch,outer,w,false,false,paired,points===aisles[2]&&j===1);
+      if(points===aisles[3]&&j>=4){
+        if(j===4)sacristyReturn(batch,outer,w);
+        if(j===5)northProjection(batch);
+        back.pane(stone,pale,0,6.025,.54,w+.02,11.97);
+      }else bay(batch,outer,w,false,false,paired,points===aisles[2]&&j===1);
       lancet(back,0,2.2,.57,w*(paired?.371:.52),8.06,2,0x93613b);
     }
     const roof=p=>[p[0],12.15,p[1]];

@@ -180,3 +180,24 @@ test('the north leaves have mirrored strap hinges but only the left leaf has a w
     else assert.equal(seam.length,0);
   }
 });
+
+test('the projecting northeast corner has two low grilles and a solid return',async()=>{
+  const {northProjection}=await import('../assets/architecture/ke-elisabeth-sacristy.js');
+  const group=new Group(),batch=construction();
+  northProjection(batch);
+  batch.finish(group);
+  for(const [x,z,dx,dz,low,high] of [
+    [54.9325,-23.2975,-3.055,1.835,'metal','glass'],
+    [52.4525,-25.4575,-1.265,3.125,'metal','glass'],
+    [49.77,-25.81,.56,2.24,'dressedCourse','dressedCourse'],
+    [46.35,-25.45,.16,4.6,'dressedCourse','glass']
+  ]){
+    const d=new Vector3(dx,0,dz).normalize();
+    for(const [y,key] of [[.784,low],[7.18,high]]){
+      const origin=new Vector3(x+d.z*.154,y,z-d.x*.154).addScaledVector(d,-3);
+      const hit=new Raycaster(origin,d,0,4).intersectObject(group)[0];
+      assert.equal(hit.object.name.split(' · ').at(-1),key);
+      if(key==='glass')assert(Math.abs(hit.distance-3.387)<.001);
+    }
+  }
+});
