@@ -95,6 +95,31 @@ for s in [-1,1]:
     grid('victoria_fan'+str(s),[[fan(j,t) for j in range(len(ribs))]
          for t in [0,.023,.046,.07,.094,.124,.154,.19,.222,.25,.28,.31,.34,.38,
                    .42,.46,.5,.55,.61,.67,.73,.79,.85,.9,.93,.965,1]],hide,gauge=.014)
+# LS-VICTORIA-1. Roll the leading bow into the side returns. The
+# rows wrap from the crown, through the corner, to the low hinge.
+# The skin and its rounded edge are a continuous U, open at the bottom.
+bow=[
+    ((.035,2.168,0),(.157,2.04,0)),
+    ((.035,2.163,.266),(.15,2.023,.23)),
+    ((.035,2.15,.451),(.112,2.00,.378)),
+    ((.035,2.142,.543),(.082,1.985,.456)),
+    ((.035,2.139,.578),(.048,1.965,.498)),
+    ((.004,2.10,.58),(-.004,1.895,.522)),
+    ((-.094,1.98,.576),(-.149,1.75,.536)),
+    ((-.302,1.721,.572),(-.309,1.573,.542)),
+    ((-.454,1.531,.571),(-.442,1.441,.532)),
+    ((-.529,1.436,.562),(-.523,1.388,.53)),
+    ((-.602,1.333,.548),(-.581,1.33,.531))]
+def rolled(pair,t,side):
+    (x,y,z),(a,b,c)=pair
+    # Eased shoulder carries the leather over the wood before it turns down.
+    f=sin(pi*t/2)
+    drop=1-cos(pi*t/2)
+    return (x+(a-x)*f+.011*sin(pi*t),y+(b-y)*drop,side*(z+(c-z)*t))
+rim=[(p,-1) for p in bow[:0:-1]]+[(p,1) for p in bow]
+grid('victoria_bow',[[rolled(p,t,side) for p,side in rim]
+     for t in [0,.05,.18,.32,.5,.67,.8,.94,1]],hide,gauge=.017)
+for s in [-1,1]:
     wing=[(-1.684,1.244,.729),(-1.585,1.233,.724),(-1.425,1.242,.722),
           (-1.263,1.306,.71),(-1.135,1.297,.695),(-.87,1.216,.687),
           (-.682,1.076,.671),(-.552,.839,.646),(-.452,.606,.629),(-.436,.553,.622)]

@@ -1,5 +1,5 @@
 ---
-revision: b987ca17
+revision: 2b456dbe
 achieved:
   accuracy: null
   realism: null
@@ -14,6 +14,12 @@ comparisons:
 [Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
 Use the Victoria images for the tub, seating, canopy and suspension. The earlier motorised derivative has little bearing on these parts.
+
+## Leading bow at 2b456dbe
+
+General judge v1. The returning reviewer compared the unmarked 48-sample guided Cycles and WebGL profile with the eight exterior angles, then checked the earlier profile and the Cuernavaca photograph. Keep the rounded lip. The front and oblique openings are continuous and the 20 px shortfall is largely gone. The [section check](../../../../evidence/collections/living-streets/vehicle-shapes.md#leading-bow-at-the-cuernavaca-pose) uses the same photo that guided construction.
+
+The underside still looks padded and nearly black in Cycles. The edge merges into the outer cloth in WebGL and the wheels cast weak shadows. The footwell remains shallow, and the opening narrows abruptly above the passenger seat. Bow depth, opening width and shaft geometry still need independent evidence. Provisional parked exterior accuracy 2, realism 2 in Cycles and 1 in WebGL, coverage 2. The separate 2161-frame clearance check passed. Neither steering nor access was part of this visual review.
 
 ## Raised rear wing and hood span at b987ca17
 
