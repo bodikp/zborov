@@ -1,32 +1,48 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {execFileSync} from 'node:child_process';
 import {mkdtempSync,readFileSync,writeFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {visitorPlan} from '../tools/visitor-plan.mjs';
-import {resolveWorld} from '../tools/reconstruction.mjs';
+import {buildVisits,catalogue,picker} from '../tools/build-visits.mjs';
+import visits from '../worlds/visitor.json' with {type:'json'};
 
-test('each visitor page links to three distinct places and keeps its own eras',t=>{
+const fourth={place:'sk.dlha-luka',name:'Dlhá Lúka',eras:[2026],route:'Kostolná',
+  overview:true,source:'dlha-luka/README.md',credit:'GKÚ, NLC · Copernicus'};
+
+test('a fourth ready world needs only a catalogue row, including its overview',async t=>{
   const dir=mkdtempSync(join(tmpdir(),'visitor-places-'));
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
   writeFileSync(join(dir,'index.html'),readFileSync('apps/visitor/ui.html'));
-  execFileSync(process.execPath,['tools/build-presov.mjs',dir,'--visitor'],{stdio:'inherit'});
-  const links=[['./','Zborov'],['kosice-visit.html','Košice'],['presov-visit.html','Prešov']];
-  for(const [href] of links){
-    const html=readFileSync(join(dir,href==='./'?'index.html':href),'utf8');
+  const rows=visits.some(row=>row.place===fourth.place)?visits:[...visits,fourth];
+  await buildVisits(dir,rows);
+  const places=catalogue(rows);
+  for(const place of places){
+    const html=readFileSync(join(dir,place.home?'index.html':place.href),'utf8');
+    for(const id of ['fly','walk','run','rise','sink'])
+      assert.equal(html.split('id="'+id+'"').length,2,place.name+' '+id);
     const select=html.match(/id="visitPlace"[^>]*>(.*?)<\/select>/)[1];
     const options=[...select.matchAll(/<option value="([^"]+)"( selected)?>([^<]+)</g)];
-    assert.deepEqual(options.map(m=>[m[1],m[3]]),links);
-    assert.deepEqual(options.filter(m=>m[2]).map(m=>m[1]),[href]);
-    if(href==='./'){
-      for(const {button,year} of visitorPlan('sk.zborov').eras)
-        assert.ok(html.includes('id="'+button+'">'+year+'</button>'));
+    assert.deepEqual(options.map(m=>[m[1],m[3]]),places.map(p=>[p.href,p.name]));
+    assert.deepEqual(options.filter(m=>m[2]).map(m=>m[1]),[place.href]);
+    const era=html.match(/id="era"[^>]*>(.*?)<\/div>/)[1];
+    assert.deepEqual([...era.matchAll(/>(\d+)<\/button>/g)].map(m=>+m[1]),place.eras);
+    if(place.home){
+      for(const v of place.versions)assert.ok(era.includes('id="'+v.button+'"'));
     }else{
-      const id=href.split('-')[0];
-      const {era}=resolveWorld('sk.'+id+'@2026');
-      assert.ok(html.includes('disabled><option>'+era+'</option></select>'));
-      assert.ok(html.includes('src="'+id+'-visit.js"'));
+      assert.equal(html.includes('id="overview"'),!!place.overview);
+      assert.ok(html.includes('src="'+place.href.replace('.html','.js')+'"'));
+      assert.ok(html.includes(place.source));
+      assert.doesNotMatch(html,/%%[A-Z]+%%/);
     }
   }
+});
+
+test('street eras keep the main URL and link to the other dated bundle',()=>{
+  const rows=[visits.find(p=>p.home),{...fourth,eras:[1955,2026]}];
+  const places=catalogue(rows,key=>({era:key.split('@')[1],defaults:{visitor:'test.js'}}));
+  const p=places[1];
+  assert.equal(p.href,'dlha-luka-visit.html');
+  assert.match(picker(places,p,p.versions[1]),/data-href="dlha-luka-visit-1955.html">1955/);
+  assert.match(picker(places,p,p.versions[0]),/data-href="dlha-luka-visit.html">2026/);
+  assert.throws(()=>catalogue([...visits,visits[1]]),/duplicate/i);
 });

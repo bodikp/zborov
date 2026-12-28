@@ -1,0 +1,5 @@
+[
+  {"place":"sk.zborov","name":"Zborov","eras":[1680,1955,2026],"home":true},
+  {"place":"sk.kosice","name":"Košice","eras":[2026],"route":"Hlavná","source":"kosice/hlavna.md","credit":"ÚGKK SR · GKÚ, NLC"},
+  {"place":"sk.presov","name":"Prešov","eras":[2026],"route":"Hlavná","source":"presov/survey.md","credit":"ÚGKK SR · GKÚ, NLC"}
+]

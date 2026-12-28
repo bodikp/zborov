@@ -1,5 +1,7 @@
 // Offline rendering smoke tests. Do not use software frame intervals as device results.
 import assert from 'node:assert/strict';
+import visits from '../worlds/visitor.json' with {type:'json'};
+import {catalogue} from './build-visits.mjs';
 import {createRequire} from 'node:module';
 import {resolve,sep} from 'node:path';
 import {existsSync} from 'node:fs';
@@ -10,8 +12,11 @@ const filter=process.argv[visitor?4:2];
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',
   args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const errors=[];
+const walks=visitor?catalogue(visits).filter(p=>!p.home).flatMap(p=>
+  p.versions.map(v=>({path:v.href,place:p.href,era:v.year}))):
+  [{path:'presov-visit.html'},{path:'dlha-luka.html'}];
 async function check(path,canvas,test){
-  if(visitor&&!path.includes('-visit.html'))return;
+  if(visitor&&!walks.some(v=>v.path===path.split('?')[0]))return;
   if(filter&&!path.includes(filter))return;
   console.log('Checking',path);
   const page=await browser.newPage({viewport:{width:740,height:480}});
@@ -77,12 +82,23 @@ try{
     for(const key of ['Light','Balanced','Crisp'])assert(report.includes(key+' '));
     assert.equal(await page.locator('#suiteRows tr').count(),3);
   });
-  for(const path of ['presov-visit.html',visitor?'kosice-visit.html':'dlha-luka.html']){
+  for(const {path,place,era} of walks){
     await check(path+'?profile=light','#view',async page=>{
       await page.waitForFunction(()=>document.getElementById('status').hidden);
-      if(visitor)assert.equal(await page.locator('#visitPlace').inputValue(),path);
+      if(visitor){
+        assert.equal(await page.locator('#visitPlace').inputValue(),place);
+        assert.equal(await page.locator('#era .selected').textContent(),String(era));
+      }
       await page.waitForFunction(()=>document.getElementById('view').presented);
       await page.locator('#view').evaluate(canvas=>{canvas.presented=false});
+      await page.locator('#fly').click();
+      assert(await page.locator('#rise').isVisible());
+      await page.keyboard.down('e');
+      await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
+      await page.keyboard.up('e');
+      await page.locator('#walk').click();
+      assert.equal(await page.locator('#walk').getAttribute('aria-pressed'),'true');
+      assert(await page.locator('#rise').isHidden());
       await page.locator('#light').click();
       assert.equal(await page.locator('#light').getAttribute('aria-pressed'),'true');
     });

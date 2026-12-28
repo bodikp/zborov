@@ -1,0 +1,26 @@
+/* The same place and era controls sit above each world's own tools. */
+#visitPicker{display:flex;align-items:center;gap:6px;min-width:0;color:#fff8e8;font:500 15px/1.3 system-ui,sans-serif}
+#visitPicker select,#visitPicker #era{background:#152d29ed;border:1px solid #ffffff55;color:inherit;border-radius:24px;min-height:42px;font:inherit}
+#visitPicker select{padding:0 10px;max-width:42vw;cursor:pointer}
+#visitPicker #era{display:flex;gap:2px;align-items:center;padding:3px}
+#visitPicker #era button{min-height:34px;height:auto;padding:0 11px;border:0;border-radius:20px;font:500 14px system-ui;color:inherit;background:none;cursor:pointer}
+#visitPicker #era .selected{background:#fff3d7;color:#182723;opacity:1}
+#visitPicker #era button:disabled{cursor:default}
+#visitPicker :focus-visible{outline:2px solid #ffd699;outline-offset:2px}
+.brand h1{font:600 11px Sans,system-ui;text-transform:uppercase;letter-spacing:.16em;margin:6px 0 0}
+.brand h1:not([hidden])+.small{display:none}
+.brand .small{margin-top:5px}
+header:has(>#visitPicker){background:transparent;border:none;box-shadow:none;padding:0}
+@media(max-width:640px){
+  #visitPicker select{font-size:14px;max-width:35vw}
+  #visitPicker #era button{padding:0 8px;font-size:12px}
+  header:has(>#visitPicker){gap:6px;width:380px}
+  header>#visitPicker{flex:1 0 auto}
+  header>#destination{order:2;flex:1 1 50%;min-width:0;max-width:100%}
+  header>#reset,header>#overview{order:3}
+  header:has(>#visitPicker) button{padding:7px}
+}
+@media(max-width:360px){
+  #visitPicker select{max-width:31vw;padding:0 6px}
+  #visitPicker #era button{padding:0 6px}
+}

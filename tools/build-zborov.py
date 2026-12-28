@@ -38,7 +38,7 @@ def daylight(stage, target):
     copy(atlas, target/'valley-gi.lut')
     return target.name+'/valley-gi.lut?v='+digest(atlas.read_bytes())
 def add_visits(dest):
-    subprocess.run(['node','tools/build-presov.mjs',dest,'--visitor'],cwd=root,check=True)
+    subprocess.run(['node','tools/build-visits.mjs',dest],cwd=root,check=True)
 
 # A baked village lightmap is specific to one geometry revision. When the
 # village and street releases differ, use a verified Git build of the village.

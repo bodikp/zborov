@@ -1,0 +1,58 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {Group,Mesh,BoxGeometry} from 'three';
+import {flightSurface} from '../packages/renderer/street-ground.js';
+import {streetWalk} from '../packages/renderer/navigation.js';
+
+test('flight clearance respects transformed roofs and bounded terrain',()=>{
+  const group=new Group(),roof=new Mesh(new BoxGeometry(9,12,8));
+  roof.position.set(10,6,3);group.position.y=3;group.add(roof);
+  const floor=flightSurface(group,[{at:[0,0]}]);
+  assert.equal(floor(10,3),15);
+  assert.equal(floor(200,0),Infinity);
+});
+
+test('keyboard and touch take off, clear controls on blur, reject blocked landings and resume walking',t=>{
+  const page=new EventTarget(),pad={firstElementChild:{style:{}},setPointerCapture(){},hasPointerCapture:()=>true,
+    getBoundingClientRect:()=>({left:0,top:0,width:100,height:100})};
+  let next;
+  for(const [name,value] of Object.entries({window:page,document:new EventTarget(),
+    requestAnimationFrame:cb=>{next=cb;return 1},cancelAnimationFrame:()=>{next=null}})){
+    const previous=Object.getOwnPropertyDescriptor(globalThis,name);
+    Object.defineProperty(globalThis,name,{configurable:true,value});
+    t.after(()=>previous?Object.defineProperty(globalThis,name,previous):delete globalThis[name]);
+  }
+  const key=(type,code)=>page.dispatchEvent(Object.assign(new Event(type),{code}));
+  let time=performance.now();
+  const tick=()=>{const cb=next;next=null;time+=125;cb?.(time)};
+  const actor={eye:[0,1.62,0],place(x,z){if(z<-.1)return false;this.eye=[x,1.62,z];return true},
+    move(x,z){this.eye[0]+=x;this.eye[2]+=z}};
+  let eye;
+  const rise={},sink={};
+  const controller=streetWalk({canvas:new EventTarget(),pad,rise,sink,view:{stand:shot=>eye=shot.eye},
+    surface:(x,z)=>z< -1?10:0});
+  controller.enter(actor,[0,1.62,-1]);
+  assert(controller.mode(true));
+  key('keydown','KeyE');tick();key('keyup','KeyE');
+  assert(eye[1]>2);
+  const before=eye[1];
+  rise.onkeydown({code:'Enter',preventDefault(){},stopPropagation(){}});
+  pad.onpointerdown({pointerId:1,clientX:50,clientY:0,preventDefault(){}});
+  tick();rise.onkeyup();pad.onlostpointercapture();
+  assert(eye[1]>before&&eye[2]<-.1);
+  assert.equal(controller.mode(false),false);
+  assert(controller.flying);
+  key('keydown','KeyW');tick();tick();tick();
+  assert(eye[2]>=-1);
+  page.dispatchEvent(new Event('blur'));
+  assert.equal(next,null);
+  controller.enter(actor,[0,1.62,-1]);
+  assert(!controller.flying);
+  controller.mode(true);key('keydown','KeyQ');tick();tick();tick();
+  assert(eye[1]>=.6);
+  assert(controller.mode(false));
+  assert.equal(eye[1],1.62);
+  key('keydown','KeyW');tick();assert(eye[2]<0);
+  controller.dispose();
+  assert.equal(next,null);
+});

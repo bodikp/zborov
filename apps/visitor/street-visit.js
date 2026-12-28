@@ -1,3 +1,4 @@
+import {flightSurface} from '../../packages/renderer/street-ground.js';
 import {streetView} from '../../packages/renderer/street-view.js';
 import {streetWalk,eyeHeight} from '../../packages/renderer/navigation.js';
 
@@ -33,6 +34,17 @@ export function streetVisit({routes,routeMap,compose,walker,overview,fov,back=['
   let sk=navigator.language.startsWith('sk'),lost=false;
   const visitor=$('visitPlace');
   if(visitor)try{sk=localStorage.getItem('zborov.locale')!=='en'}catch{}
+  let walk,fast=false,notice;
+  function modes(){
+    const fly=!!walk?.flying;
+    $('fly').setAttribute('aria-pressed',String(fly));
+    $('walk').setAttribute('aria-pressed',String(!fly));
+    $('heightButtons').hidden=!fly;
+    $('run').setAttribute('aria-pressed',String(fast));
+    $('help').textContent=sk?
+      'WASD alebo šípky · Ťahaním sa rozhliadni · Shift zrýchli · '+(fly?'E hore / Q dole':'Q / E otočenie'):
+      'WASD or arrows · Drag to look · Shift for speed · '+(fly?'E up / Q down':'Q / E to turn');
+  }
   function translate(){
     const t=(en,local)=>sk?local:en;
     document.documentElement.lang=sk?'sk':'en';
@@ -40,7 +52,14 @@ export function streetVisit({routes,routeMap,compose,walker,overview,fov,back=['
     if(overview)$('overview').textContent=t('Overview','Prehľad');
     $('reset').textContent=t('Reset','Späť na bod');
     $('light').textContent=t('Afternoon','Popoludnie');
-    $('help').textContent=t('Walk with WASD, arrows or the pad · Drag to look · Q/E turn','Pohyb WASD, šípky alebo ovládač · Rozhliadnite sa ťahaním · Q/E otočenie');
+    $('fly').textContent=t('Fly','Let');
+    $('walk').textContent=t('Walk','Chôdza');
+    $('run').textContent=t('Fast','Rýchlo');
+    $('rise').setAttribute('aria-label',t('Fly up','Letieť hore'));
+    $('sink').setAttribute('aria-label',t('Fly down','Letieť dole'));
+    $('pad').setAttribute('aria-label',t('Drag to move','Pohyb potiahnutím'));
+    $('motion').setAttribute('aria-label',t('Movement','Pohyb'));
+    modes();
     $('back').textContent=$('back').hasAttribute('data-home')?'Zborov':t(...back);
     menu.setAttribute('aria-label',t('Starting point','Štartovací bod'));
     for(const [i,stop] of stops.entries())menu.options[i].textContent=(i+1)+' · '+t(stop.en,stop.sk);
@@ -54,15 +73,36 @@ export function streetVisit({routes,routeMap,compose,walker,overview,fov,back=['
   function fail(){lost=true;$('status').hidden=false;translate()}
   function visit(){
     const map=routeMap($('map'),stops);
-    const live=streetView(canvas,fail,{compose,...view});
+    let group,roof;
+    const live=streetView(canvas,fail,{...view,compose(){
+      const model=compose();group=model.group;return model;
+    }});
     const body=walker(stops[0].at);
-    const walk=streetWalk({canvas,pad:$('pad'),view:live,map,fov});
+    walk=streetWalk({canvas,pad:$('pad'),view:live,map,fov,rise:$('rise'),sink:$('sink'),
+      surface:(x,z)=>roof(x,z)});
+    function mode(fly){
+      clearTimeout(notice);
+      $('message').hidden=true;
+      if(fly)roof??=flightSurface(group,stops);
+      if(!walk.mode(fly)){
+        $('message').textContent=sk?'Preleť nad chodník alebo použi Späť na bod.':'Fly over a walkable surface or use Reset.';
+        $('message').hidden=false;
+        notice=setTimeout(()=>{$('message').hidden=true},3500);
+      }
+      modes();canvas.focus({preventScroll:true});
+    }
+    $('fly').onclick=()=>mode(true);
+    $('walk').onclick=()=>mode(false);
+    $('run').onclick=()=>{fast=!fast;walk.boost(fast);modes();canvas.focus({preventScroll:true})};
     function reset(){
-      walk.leave();
+      walk.leave();modes();
+      $('message').hidden=true;
       if(overview){
         const wide=location.hash==='#overview';
         $('overview').setAttribute('aria-pressed',String(wide));
         $('map').hidden=wide;
+        $('motion').hidden=wide;
+        $('run').hidden=wide;
         $('pad').style.display=wide?'none':'';
         if(wide){live.stand(overview);return}
       }

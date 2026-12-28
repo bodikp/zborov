@@ -69,7 +69,7 @@ Keep additional fitted street or panorama views with the world. Flag missing tra
 
 ### Visitor integration
 
-The record reader in `tools/reconstruction.mjs` resolves dated scene instances. A new place needs working renderer and route bindings in `apps/visitor/`. A locality listing or Lab scene alone does not create a visit. Preserve stable URLs, accessible controls, supported movement, numeric presets and bilingual text.
+The record reader in `tools/reconstruction.mjs` resolves dated scene instances. For a working street visit, add the place and approved eras to [worlds/visitor.json](../../../worlds/visitor.json). Each dated world supplies its `defaults.visitor` entry. The shared street viewer includes Fly, Walk, speed, keyboard and touch controls by default. Supply a walker whose placement checks reject invalid landings without moving the body. Check the transition on a clear street and over an obstruction. Keep place-specific composition, route and collision code with the world. The [builder](../../../tools/build-visits.mjs) generates the picker and dated pages. Set `start` to keep an existing default year at its original URL when adding a later era. The archive-backed home handles era changes in place. A locality listing or Lab scene alone does not create a visit. Preserve stable URLs, accessible controls, supported movement, numeric presets and bilingual text.
 
 - `assets/` owns shared recipes and `assets/scenes/landmarks.js`. Preserve the first six numeric export entries in order.
 - `packages/world/` owns Zborov selection, history, collisions, environment, routes and the adapter supplying support and eye height. Keep the survey frame, reviewed data and release hashes intact.
