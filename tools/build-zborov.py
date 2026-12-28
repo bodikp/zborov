@@ -16,6 +16,31 @@ def copy(a,b):
     if a.is_symlink() or not a.is_file(): raise ValueError(a.name)
     shutil.copyfile(a,b)
 def digest(data):return hashlib.sha256(data).hexdigest()[:12]
+def add_visits(dest):
+    subprocess.run(['node','tools/build-presov.mjs',dest,'--visitor'],cwd=root,check=True)
+
+# A baked village lightmap is specific to one geometry revision. When the
+# village and street releases differ, use a verified Git build of the village.
+# Never take the model or HTML from ZBOROV_ARCHIVE.
+if archive and os.getenv('ZBOROV_BASE_BUILD'):
+    base=Path(os.environ['ZBOROV_BASE_BUILD']).resolve()
+    if base==out or archive in base.parents:raise ValueError('Use a separate source build')
+    meta=json.loads((base/'revision.json').read_text())
+    live=json.loads((archive/'dist/revision.json').read_text())
+    if not meta['archive'] or meta['revision']!=live.get('zborovRevision',live['revision']):
+        raise ValueError('Expected the archive-matched Zborov source build')
+    if digest((base/'model.js').read_bytes())!=meta['model']:raise ValueError('Village bundle changed')
+    with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
+        dest=Path(tmp)/'output'
+        shutil.copytree(base,dest)
+        add_visits(dest)
+        meta['zborovRevision']=meta['revision']
+        meta['revision']=os.environ['REVISION']
+        (dest/'revision.json').write_text(json.dumps(meta))
+        if out.exists():shutil.rmtree(out)
+        shutil.copytree(dest,out)
+    sys.exit(0)
+
 with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
     stage=Path(tmp)
     src=stage/'packages/world'
@@ -81,11 +106,10 @@ with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
         copy(app/'no-media.js',src/'streetUI.js')
         Path('streetAtlas.js').write_text("export {openAtlas} from './streetUI.js'")
     subprocess.run(['node',root/'tools/build-street.mjs',root/'dist/street' if lab else dest/'street'],cwd=root,check=True)
-    presov = [root/'dist'] if lab else [dest, '--visitor']
-    subprocess.run(['node', root/'tools/build-presov.mjs', *presov], cwd=root, check=True)
     # Lab and visitor compile the same engine. No archive, media, visitor
     # HTML or external build-time source may enter the public Lab target.
     if lab:
+        subprocess.run(['node','tools/build-presov.mjs',root/'dist'],cwd=root,check=True)
         copy(root/'apps/asset-lab/production.js',src/'production.js')
         js=subprocess.check_output([root/'node_modules/.bin/esbuild','production.js','--bundle','--minify','--format=iife','--target=es2020','--legal-comments=none'])
         (root/'dist/production.js').write_bytes(b'const assets='+json.dumps(assets).encode()+b';\n'+js)
@@ -103,6 +127,7 @@ with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
     bundle=b'const assets='+json.dumps(assets).encode()+b';\n'+js
     (dest/'model.js').write_bytes(bundle)
     (dest/'index.html').write_text(page.replace('src="model.js"',f'src="model.js?v={digest(bundle)}"'))
+    add_visits(dest)
     (dest/'revision.json').write_text(json.dumps(dict(revision=os.getenv('REVISION','local'),archive=bool(archive),model=digest(bundle))))
     os.chdir(root)
     # Compare the two public builds offline. Never overwrite a visitor export.

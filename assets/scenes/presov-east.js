@@ -4,7 +4,7 @@
 import {elevation,wall} from '../architecture/stonework.js';
 
 const pale=0xf1e7d2,iron=0x3c3a36,stone='carvedStone';
-function opening(f,x,w,y,top,rise,door,seed){
+function opening(f,x,w,y,top,rise,door,seed,display){
   const spring=top-rise,c=door?0x38302b:0x445052;
   f.arch('glass',c,x,y,.176,w,top-y,rise,0,null,false);
   const pt=(k,d,z)=>[x+(w/2+d)*Math.cos(Math.PI*k/24),spring+(rise+d)*Math.sin(Math.PI*k/24),z];
@@ -28,6 +28,7 @@ function opening(f,x,w,y,top,rise,door,seed){
     }
     f.box('joinery',iron,x,(spring+y)/2,.219,.087,spring-y,.082);
   }else{
+    if(display)display(f,x,w,y,spring,seed);
     f.box(stone,0xd3c5aa,x,y-.07,.174,w+.39,.153,.376);
     f.box('joinery',0x574836,x,y+.48,.199,w,.068,.042);
     const colours=[0x906249,0x85846d,0xb39983,0x62544e];
@@ -41,7 +42,7 @@ function opening(f,x,w,y,top,rise,door,seed){
   }
 }
 
-function werner(f,w){
+function werner(f,w,display){
   const x=w*.375;
   // Steps run out towards the crossing. Each projecting edge covers
   // the next riser without overlapping the through pavement.
@@ -53,7 +54,7 @@ function werner(f,w){
   }
   for(let j=0;j<4;j++){
     const u=w*(j+.5)/4;
-    opening(f,u,j===1?2.81:1.887,j===1?.661:1.17,3.844,j===1?.718:.326,j===1,j);
+    opening(f,u,j===1?2.81:1.887,j===1?.661:1.17,3.844,j===1?.718:.326,j===1,j,display);
     for(const s of [-1,1]){
       f.strip('skim',pale,[u+s*1.035,7.88],[u,8.48],.247,.119);
       f.strip(stone,0xcaaea0,[u+s*.846,7.836],[u,8.28],.251,.06);
@@ -78,13 +79,13 @@ function werner(f,w){
   }
 }
 
-export function eastFront(b,a){
+export function eastFront(b,a,display){
   const f=elevation(b,wall(a.x,a.z,a.angle)),w=a.width;
-  if(a.id==='po-80A')werner(f,w);
+  if(a.id==='po-80A')werner(f,w,display);
   if(a.id==='po-82'){
     for(let j=0;j<3;j++){
       const u=(j+.5)*w/3;
-      opening(f,u,j===2?1.853:1.362,j===2?.058:.682,3.586,.386,j===2,j);
+      opening(f,u,j===2?1.853:1.362,j===2?.058:.682,3.586,.386,j===2,j,display);
       f.box('skim',0xb8b3a7,u,8.946,.074,w/3-.092,1.251,.185);
       for(let k=-1;k<=1;k++)f.box('joinery',0x453834,u+k*.627,6.315,.172,.069,2.242,.084);
       for(const y of [5.207,6.85,7.427])f.box('joinery',0x453834,u,y,.177,1.324,.073,.059);
@@ -101,14 +102,14 @@ export function eastFront(b,a){
     }
   }
   if(a.id==='po-84'){
-    for(let j=0;j<3;j++)opening(f,(j+.5)*w/3,j===2?2.067:1.29,j===2?.054:.761,3.68,j===2?.95:.121,j===2,j);
+    for(let j=0;j<3;j++)opening(f,(j+.5)*w/3,j===2?2.067:1.29,j===2?.054:.761,3.68,j===2?.95:.121,j===2,j,display);
   }
   if(a.id==='po-80'){
     const x=a.passage.from;
     f.box('metal',iron,x,3.824,-1.043,.026,.669,.026);
     f.box('glass',0x97877a,x,3.382,-1.043,.311,.452,.31);
     for(const y of [3.116,3.621])f.box('metal',iron,x,y,-1.043,.39,.078,.39);
-    for(let j=0;j<5;j++)opening(f,7.94+j*2.762,1.451,.713,3.68,.368,j===2,j);
+    for(let j=0;j<5;j++)opening(f,7.94+j*2.762,1.451,.713,3.68,.368,j===2,j,display);
     for(let j=0;j<7;j++){
       const u=w*(j+.5)/7;
       for(const y of [6.513,10.142]){
