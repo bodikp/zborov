@@ -229,3 +229,15 @@ Run `python tools/check-octavia-diesel.py --essen` and add `--sensitivity` for t
 | SE L, 1300 px | 640,274 | 635,279 | −5 px |
 
 The model centre is the midpoint of the seam bounds rounded to (−1.479,0.910,0.888) m in the Lab. Essen horizontal errors span −19 to −16 px. A 100 mm forward translation brings the diesel and Essen estimates within 3 px in x, but misses the SE L mark by 18 px. Compare the upper door seam and pillar before moving the fuel door alone. The photo marks, tyre dimensions and camera crops are estimates.
+
+### Revised rear quarter
+
+The estate now advances the rear door by 35 mm at the waist and 19 mm at the roof, leaving the cut by the wheel intact. The filler centre moves 50 mm forward and 14 mm up. The bounds of the fixed seal in the assembled mesh give (−1.429,0.924,0.887) m. Use the same camera fits. Add `--original-flap` to reproduce the previous marks.
+
+| Photograph | Revised centre in pixels | Horizontal error | Vertical error |
+| --- | --- | --- | --- |
+| Diesel | 354.5,302.6 | −12.5 | +0.6 |
+| Essen | 514.8,203.3 | −8.2 | +4.3 |
+| SE L | 646.6,273.9 | +6.6 | −0.1 |
+
+The first two horizontal errors decrease. The SE L error changes sign and grows by about 2 px in magnitude. All three now inform construction. Keep the conflicting positions visible when assessing a new photograph. The rear door and wheel remain clear through 63 equipment samples and 2161 driving samples with steering up to 29.51° in either direction.

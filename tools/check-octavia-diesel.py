@@ -51,6 +51,9 @@ def fit(config,focal,rim):
 
 
 if __name__ == '__main__':
+    # Retain the previous marks for replaying the pre-adjustment checks.
+    if '--original-flap' not in sys.argv:
+        landmarks[-1] = [-1.429,.924,.887]
     key = 'essen' if '--essen' in sys.argv else 'diesel'
     config = views[key]
     if '--sensitivity' in sys.argv:

@@ -215,6 +215,18 @@ test('Octavia hatch clears the fixed rear lamps and bumper reflectors through it
     const ray=new Raycaster(new Vector3(-2.7,.36,z),new Vector3(1,0,0),0,.88);
     assert.equal(ray.intersectObjects(body.children)[0]?.object.material.name,material);
   }
+  // Right-hand fixed quarter. Recheck the camera marks if the flap moves.
+  const flap=new Box3();
+  for(const m of body.children){
+    if(m.userData.joint||m.material.name!=='seals')continue;
+    const p=m.geometry.attributes.position;
+    for(let i=0;i<p.count;i++){
+      if(p.getZ(i)>.82&&p.getY(i)>.74&&p.getY(i)<.998&&p.getX(i)>-1.62&&p.getX(i)<-1.31)
+        flap.expandByPoint(new Vector3().fromBufferAttribute(p,i));
+    }
+  }
+  assert.ok(!flap.isEmpty());
+  assert.ok(flap.getCenter(new Vector3()).distanceTo(new Vector3(-1.429,.924,.887))<.001);
   const trees=new Map([...hatch,...lamps].map(m=>[m,new MeshBVH(m.geometry)]));
   for(let i=0;i<=40;i++){
     kit.set('Hatch',i/40);

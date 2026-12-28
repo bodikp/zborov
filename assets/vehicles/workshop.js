@@ -1049,7 +1049,11 @@ export function buildVehicle(key,moving=false){
     const lower=x=>Math.max(y0+(estate?(x<0?.069:-.024)*Math.max(0,(Math.abs(x)-1.841)/.489):0),...[f,b].map(v=>Math.abs(x-v)<opening(v)?r+Math.sqrt(opening(v)**2-(x-v)**2):y0));
     const crown=classic?.089:van?.04:.056;
     // The rear door edge runs forward of the wheel arch as it approaches the sill.
-    const tailCut=(x,v)=>estate&&Math.abs(x-tail)<.009?x+.659*(1-v)**.984:x;
+    // The shoulder moves forward at the C pillar. Keep the lower cut
+    // fixed at the wheel opening (LS-OCTAVIA-DIESEL-2014 and AMBITION).
+    const postAdvance=.035,rearPostTop=-1.204;
+    const tailCut=(x,v)=>estate&&Math.abs(x-tail)<.009
+      ?x+.659*(1-v)**.984-postAdvance*(1-T.MathUtils.smoothstep(v,.53,1)):x;
     const atHeight=(x,t,v)=>lower(x)*(1-v)+t*v;
     function skin(s,x0,x1,top){
       // Sample the continuous pressing across the arch cut and door
@@ -1127,7 +1131,7 @@ export function buildVehicle(key,moving=false){
       }
     }
     box(0,y0+.054,0,L-.25,.072,W-.87,steel);
-    const tail=estate?-1.319:van?-.25*L:Math.max(back+.134,b+(hatch?-.189:type==='estate'?.191:.067));
+    const tail=estate?-1.319+postAdvance:van?-.25*L:Math.max(back+.134,b+(hatch?-.189:type==='estate'?.191:.067));
     const head=estate?.877:van?hood-.08:Math.min(hood-.046,f-.15);
     for(const s of sides){
       const n=key==='tudor'?1:2;
@@ -1136,7 +1140,7 @@ export function buildVehicle(key,moving=false){
         const split=estate?-.167:van?head-1.32:(tail+head)/2;
         const x=j?split:tail,q=n===1||j?head:split;
         const rear=j===0&&n===2;
-        const X=estate?(rear?-1.223:-.306):j===0?Math.max(roofB,x+.091):x+.02,Q=estate?(rear?-.389:roofF):j===n-1?roofF:q-.026;
+        const X=estate?(rear?rearPostTop:-.306):j===0?Math.max(roofB,x+.091):x+.02,Q=estate?(rear?-.389:roofF):j===n-1?roofF:q-.026;
 
         if(van&&rear)action('Sliding door','slide',-.87,0,0,s);
         else action(rear?'Rear doors':'Front doors','y',s*1.16,q,0,s*d);
@@ -1160,14 +1164,13 @@ export function buildVehicle(key,moving=false){
           }else face(van&&rear&&key==='sprinter'?paint:glass,...p);
           for(let i=0;i<4;i++)rod(p[i],p[(i+1)%4],estate?(i===0?.009:.019):i===0?.018:.029,i===0?bright:black);
         }
-        for(let j=0;j<9;j++){
-          const seam=i=>{
-            const X=tailCut(x,i/9);
-            const y=estate&&rear?Math.max(lower(X),y0+(waist-y0)*i/9):atHeight(X,waist,i/9);
-            return point(X,y,shoulder(X,y));
-          };
-          rod(seam(j),seam(j+1),estate?.002:.0046,black);
-        }
+        const divisions=estate?64:9;
+        const seam=i=>{
+          const v=i/divisions,X=tailCut(x,v);
+          const y=estate&&rear?Math.max(lower(X),y0+(waist-y0)*v):atHeight(X,waist,v);
+          return point(X,y,shoulder(X,y)+(estate?.0014:0));
+        };
+        for(let j=0;j<divisions;j++)rod(seam(j),seam(j+1),estate?.002:.0046,black);
         if(estate){
           // Recess the lining so the hinge edge clears the fixed post.
           const card=(u,v,h=0)=>{
@@ -1237,7 +1240,7 @@ export function buildVehicle(key,moving=false){
           const outline=new T.Shape();
           outline.moveTo(back,waist);
           outline.lineTo(tail,waist);
-          outline.lineTo(-1.223,1.37);
+          outline.lineTo(rearPostTop,1.37);
           outline.lineTo(roofB,1.417);
           // Sample the pillar along the curved edge of the hatch flange.
           for(let j=1;j<=18;j++){
@@ -1246,14 +1249,14 @@ export function buildVehicle(key,moving=false){
           }
           outline.closePath();
           const opening=new T.Path();
-          opening.moveTo(-1.362,.952);
+          opening.moveTo(-1.327,.952);
           opening.lineTo(-1.78,.952);
           opening.bezierCurveTo(-1.811,.952,-1.866,.978,-1.908,1.002);
           opening.quadraticCurveTo(-1.973,1.023,-1.922,1.078);
           opening.lineTo(-1.684,1.29);
           opening.bezierCurveTo(-1.631,1.335,-1.571,1.354,-1.51,1.356);
-          opening.lineTo(-1.282,1.356);
-          opening.lineTo(-1.362,.952);
+          opening.lineTo(-1.263,1.356);
+          opening.lineTo(-1.327,.952);
           outline.holes.push(opening);
           for(const [shape,mat] of [[outline,paint],[new T.Shape(opening.getPoints(12)),glass]]){
             const panel=new T.ShapeGeometry(shape,12);
@@ -1267,7 +1270,7 @@ export function buildVehicle(key,moving=false){
             const at=i=>shell(edge[i].x,edge[i].y,.003);
             rod(at(k-1),at(k),.014,black);
           }
-          rod(shell(-1.354,.949),shell(-1.27,1.362),.025,black);
+          rod(shell(-1.319,.949),shell(-1.251,1.362),.025,black);
           // Fuel flap on the right rear flank.
           if(s>0){
             const ring=new T.Shape();
@@ -1283,7 +1286,7 @@ export function buildVehicle(key,moving=false){
             const pts=ring.getSpacedPoints(90);
             for(let k=1;k<pts.length;k++){
               const at=t=>{
-                const x=pts[t].x+.142*(.879-pts[t].y),y=.898+.743*(pts[t].y-.879);
+                const x=pts[t].x+.05+.142*(.879-pts[t].y),y=.91+.743*(pts[t].y-.879);
                 return point(x,y,shoulder(x,y)+.002);
               };
               rod(at(k-1),at(k),.0022,black,6);
@@ -1426,9 +1429,9 @@ export function buildVehicle(key,moving=false){
           surface(black,5,16,(u,v)=>rearPane(s*(.828+.058*u),v,.005));
         }
         const trace=material('heated rear glass',0x584535,.46,.22);
+        Object.assign(trace,{transparent:true,opacity:.29,depthWrite:false});
         for(let j=0;j<9;j++){
-          const line=u=>rearPane((u-.5)*1.675,.121+j*.089,.003);
-          for(let i=0;i<14;i++)rod(line(i/14),line((i+1)/14),.00064,trace,5);
+          surface(trace,64,1,(u,t)=>rearPane((u-.5)*1.675,.121+j*.089+.005*(t-.5),.003));
         }
       }
       if(sprinter){
