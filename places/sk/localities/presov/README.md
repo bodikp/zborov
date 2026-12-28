@@ -24,9 +24,9 @@ The model centres on 48.998020° N, 21.239916° E. East, up and south are positi
 
 | Model | Local X × Z | Maximum height | External check |
 | --- | --- | --- | --- |
-| St Nicholas | 54.36 × 35.12 m | 71.22 m | PO-WIKI-MIKULAS gives 54.7 × 34.45 m and 71 m. The model differs by −0.34, +0.67 and +0.22 m respectively. Endpoints may differ. |
-| Palace frontage | 18.08 × 11.05 m | 15.58 m | PO-OSM-HLAVNA gives a street chord of 17.41 m. The crest height is provisional. The hood and cornice extend beyond the chord. Rear court excluded. |
-| Holy Trinity | 22.93 × 39.06 m | 32.52 m | The footprint and early aerial support placement. No direct vertical control. |
+| St Nicholas | 54.36 × 35.88 m | 71.22 m | PO-WIKI-MIKULAS gives 54.7 × 34.45 m and 71 m. The model differs by −0.34, +1.43 and +0.22 m respectively. Its depth includes the removable ramp. Survey endpoints may differ. |
+| Palace frontage | 18.19 × 11.05 m | 15.58 m | PO-OSM-HLAVNA gives a street chord of 17.41 m. The crest height is provisional. The hood and cornice extend beyond the chord. Rear court excluded. |
+| Holy Trinity | 22.82 × 39.06 m | 32.52 m | The footprint and early aerial support placement. No direct vertical control. |
 
 The eight house footprints each use 10 m of depth. The closest corner to the study boundary is at No. 81, about 1.2 m inside it. The plan shows proxy outlines, including the old school, alongside the street chords. The fountain is represented by a basin. Planting, paving, wires, lighting, adjoining shop fronts and the two ends of the street need a dated field check.
 
