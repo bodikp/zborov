@@ -2,7 +2,7 @@ import {coachwork} from './coachwork.js';
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {grain,wornAsh} from './grain.js';
+import {grain,wornAsh,hoodGrain} from './grain.js';
 import {wheelId,roadFilm} from './fleet.js';
 import {types} from './types.js';
 
@@ -556,7 +556,8 @@ export function buildVehicle(key,moving=false){
       // and a stitched valance below it. Keep the deployed hood fixed.
       wood.color.setHex(0x30446c);
       wood.roughness=.44;
-      const hide=material('hood leather',0x606774,.51,.014);
+      const hide=material('hood leather',0x676f7d,.455,.014);
+      hide.map=hoodGrain();
       const welt=material('corded binding',0x493e37,.508,.04);
       const nickel=material('nickel fittings',0x979fa7,.382,.69);
       const piping=(points,radius,finish)=>{
@@ -609,7 +610,7 @@ export function buildVehicle(key,moving=false){
         piping([[-1.234,1.274,.537],[-.891,1.238,.541],[-.61,1.21,.54],[-.466,1.02,.526],[-.322,.805,.514],[-.125,.772,.49],[.116,.788,.497],[.285,1.062,.448],[.442,1.163,.437]].map(([x,y,z])=>[x,y,s*z]),.013,paint);
         const trim=(points,r,m)=>piping(points.map(([x,y,z])=>[x,y,s*z]),r,m);
         trim([[-1.216,1.228,.556],[-.884,1.207,.557],[-.623,1.191,.559],[-.494,1.084,.572],[-.407,.933,.568]],.005,nickel);
-        trim([[-1.227,1.298,.554],[-.98,1.291,.565],[-.578,1.273,.555],[-.284,1.587,.568],[.151,2.048,.579]],.011,welt);
+        trim([[-.602,1.333,.591],[-.529,1.436,.587],[-.302,1.721,.572],[.035,2.139,.579]],.011,welt);
         trim([[-1.191,1.53,.577],[-.947,1.493,.59],[-.697,1.462,.593],[-.529,1.436,.576]],.007,welt);
         // Scuffed lip above the loose skirt and the short diagonal dart
         // behind the iron. The hinge stays on the outside of both layers.
@@ -618,27 +619,35 @@ export function buildVehicle(key,moving=false){
         trim([[-1.114,1.506,.588],[-1.148,1.656,.599],[-1.179,1.841,.606]],.004,welt);
         trim([[-1.206,1.489,.568],[-1.164,1.413,.579],[-1.187,1.32,.566]],.008,hide);
         // Folded edge of the forward flap and welt over the rear bow.
-        trim([[-.414,2.232,.597],[-.399,2.133,.595],[-.245,2.118,.594],[-.052,2.103,.588],[.079,2.074,.582]],.006,welt);
+        trim([[-.414,2.232,.597],[-.399,2.133,.595],[-.245,2.118,.594],[-.052,2.103,.588],[-.001,2.093,.582]],.006,welt);
         trim([[-1.213,1.395,.557],[-1.19,1.632,.577],[-1.204,1.927,.588],[-1.197,2.205,.592]],.006,welt);
-        trim([[-1.21,1.29,.573],[-.985,1.51,.593],[-.857,1.647,.619]],.015,nickel);
-        trim([[-.857,1.647,.619],[-.514,1.932,.615],[-.304,2.011,.604],[-.162,2.004,.608]],.012,nickel);
+        trim([[-1.21,1.29,.594],[-1.121,1.377,.623],[-.985,1.51,.624],[-.857,1.647,.619]],.011,nickel);
+        trim([[-.857,1.647,.619],[-.514,1.932,.615],[-.304,2.011,.604],[-.162,2.004,.608]],.010,nickel);
         // Flattened centre of the two-piece landau iron. The cap
         // stands proud of the strap in the Cuernavaca side view.
         surface(nickel,14,6,(u,v)=>{
-          const a=(u-.5)*.158,h=(v-.5)*(.019+.021*Math.sin(pi*u)**.6);
+          const a=(u-.5)*.134,h=(v-.5)*(.014+.010*Math.sin(pi*u)**.6);
           return [-.857+a-h,1.647+.934*a+h,s*(.625+.009*Math.sin(pi*v)*Math.sin(pi*u))];
         });
-        // The outer apron flares over the painted cheek below the welt.
-        const valance=(u,v)=>[
-          -1.191+.662*u-.034*v+.019*v*v,
-          1.53-.094*u-v*(.235+.068*u)+.007*Math.sin(u*16)*v,
-          s*(.571+.012*Math.sin(pi*u)+.018*Math.sin(pi*v)+.009*v*Math.sin(u*17+v*4))];
-        surface(hide,36,13,valance);
-        piping(Array.from({length:17},(_,j)=>valance(j/16,.648)),.003,welt);
-        piping(Array.from({length:17},(_,j)=>valance(j/16,1)),.006,welt);
+        // LS-VICTORIA-1. The leading edge continues the diagonal of the
+        // canopy, then rolls forward again where the apron meets the tub.
+        const valance=(u,v)=>{
+          const turn=Math.sin(v*pi*.89);
+          const crease=v-.58-.054*Math.cos(8*u)-.021*Math.sin(18*u);
+          const tuck=.014*Math.exp(-((crease/.084)**2))-.011*Math.exp(-(((crease-.114)/.073)**2));
+          const tension=.013*Math.sin(19*u+6*v)*Math.exp(-(((u-.87)/.18)**2));
+          const inset=.071*(1-Math.max(0,1-v/.45)**1.35)-.021*Math.max(0,(v-.45)/.55);
+          return [-1.191+.662*u-inset*u**4-.032*v*(1-u)**4,
+            1.53-.094*u-v*(.235+.023*u)+.006*Math.sin(u*16)*v,
+            s*(.571+.012*Math.sin(pi*u)+turn*(.016+.57*tuck+.68*tension)+.009*v*Math.sin(u*17+v*4))];
+        };
+        surface(hide,52,26,valance);
+        for(const [v,r] of [[.648,.003],[1,.006]])
+          piping(Array.from({length:33},(_,j)=>valance(j/32,v)),r,welt);
+        piping(Array.from({length:17},(_,j)=>valance(1,j/16)),.005,welt);
         for(const [x,y,z] of [[-1.21,1.29,.573],[-.857,1.647,.619],[-.162,2.004,.608]]){
-          rod([x,y,s*(z-.047)],[x,y,s*(z+.021)],.022,steel);
-          oval(x,y,s*(z+.022),.012,.012,.006,nickel);
+          rod([x,y,s*(z-.047)],[x,y,s*(z+.021)],.017,steel);
+          oval(x,y,s*(z+.022),.010,.010,.006,nickel);
         }
         trim([[-.169,.698,.449],[-.318,.642,.522],[-.319,.492,.611],[-.226,.428,.654],[-.073,.425,.656]],.012,paint);
         // A forged strap fans out as it curves under the step.
@@ -679,7 +688,7 @@ export function buildVehicle(key,moving=false){
         rod([1.107,.962,.063*j],[1.467,1.065,.063*j],.006,black);
         rod([1.481,1.097,.063*j],[1.529,1.49,.063*j],.007,welt);
       }
-      const lip=Array.from({length:17},(_,i)=>V([.151,2.048+.029*(1-((i-8)/8)**2),(i-8)*.072]));
+      const lip=Array.from({length:17},(_,i)=>V([.035,2.139+.029*(1-((i-8)/8)**2),(i-8)*.072]));
       part(new T.TubeGeometry(new T.CatmullRomCurve3(lip),22,.016,8),hide);
       for(const s of sides){
         rod([1.512,1.085,s*.415],[1.562,1.519,s*.42],.015,steel);
@@ -1040,7 +1049,11 @@ export function buildVehicle(key,moving=false){
     const lower=x=>Math.max(y0+(estate?(x<0?.069:-.024)*Math.max(0,(Math.abs(x)-1.841)/.489):0),...[f,b].map(v=>Math.abs(x-v)<opening(v)?r+Math.sqrt(opening(v)**2-(x-v)**2):y0));
     const crown=classic?.089:van?.04:.056;
     // The rear door edge runs forward of the wheel arch as it approaches the sill.
-    const tailCut=(x,v)=>estate&&Math.abs(x-tail)<.009?x+.659*(1-v)**.984:x;
+    // The shoulder moves forward at the C pillar. Keep the lower cut
+    // fixed at the wheel opening (LS-OCTAVIA-DIESEL-2014 and AMBITION).
+    const postAdvance=.035,rearPostTop=-1.204;
+    const tailCut=(x,v)=>estate&&Math.abs(x-tail)<.009
+      ?x+.659*(1-v)**.984-postAdvance*(1-T.MathUtils.smoothstep(v,.53,1)):x;
     const atHeight=(x,t,v)=>lower(x)*(1-v)+t*v;
     function skin(s,x0,x1,top){
       // Sample the continuous pressing across the arch cut and door
@@ -1118,7 +1131,7 @@ export function buildVehicle(key,moving=false){
       }
     }
     box(0,y0+.054,0,L-.25,.072,W-.87,steel);
-    const tail=estate?-1.319:van?-.25*L:Math.max(back+.134,b+(hatch?-.189:type==='estate'?.191:.067));
+    const tail=estate?-1.319+postAdvance:van?-.25*L:Math.max(back+.134,b+(hatch?-.189:type==='estate'?.191:.067));
     const head=estate?.877:van?hood-.08:Math.min(hood-.046,f-.15);
     for(const s of sides){
       const n=key==='tudor'?1:2;
@@ -1127,7 +1140,7 @@ export function buildVehicle(key,moving=false){
         const split=estate?-.167:van?head-1.32:(tail+head)/2;
         const x=j?split:tail,q=n===1||j?head:split;
         const rear=j===0&&n===2;
-        const X=estate?(rear?-1.223:-.306):j===0?Math.max(roofB,x+.091):x+.02,Q=estate?(rear?-.389:roofF):j===n-1?roofF:q-.026;
+        const X=estate?(rear?rearPostTop:-.306):j===0?Math.max(roofB,x+.091):x+.02,Q=estate?(rear?-.389:roofF):j===n-1?roofF:q-.026;
 
         if(van&&rear)action('Sliding door','slide',-.87,0,0,s);
         else action(rear?'Rear doors':'Front doors','y',s*1.16,q,0,s*d);
@@ -1151,14 +1164,13 @@ export function buildVehicle(key,moving=false){
           }else face(van&&rear&&key==='sprinter'?paint:glass,...p);
           for(let i=0;i<4;i++)rod(p[i],p[(i+1)%4],estate?(i===0?.009:.019):i===0?.018:.029,i===0?bright:black);
         }
-        for(let j=0;j<9;j++){
-          const seam=i=>{
-            const X=tailCut(x,i/9);
-            const y=estate&&rear?Math.max(lower(X),y0+(waist-y0)*i/9):atHeight(X,waist,i/9);
-            return point(X,y,shoulder(X,y));
-          };
-          rod(seam(j),seam(j+1),estate?.002:.0046,black);
-        }
+        const divisions=estate?64:9;
+        const seam=i=>{
+          const v=i/divisions,X=tailCut(x,v);
+          const y=estate&&rear?Math.max(lower(X),y0+(waist-y0)*v):atHeight(X,waist,v);
+          return point(X,y,shoulder(X,y)+(estate?.0014:0));
+        };
+        for(let j=0;j<divisions;j++)rod(seam(j),seam(j+1),estate?.002:.0046,black);
         if(estate){
           // Recess the lining so the hinge edge clears the fixed post.
           const card=(u,v,h=0)=>{
@@ -1228,7 +1240,7 @@ export function buildVehicle(key,moving=false){
           const outline=new T.Shape();
           outline.moveTo(back,waist);
           outline.lineTo(tail,waist);
-          outline.lineTo(-1.223,1.37);
+          outline.lineTo(rearPostTop,1.37);
           outline.lineTo(roofB,1.417);
           // Sample the pillar along the curved edge of the hatch flange.
           for(let j=1;j<=18;j++){
@@ -1237,14 +1249,14 @@ export function buildVehicle(key,moving=false){
           }
           outline.closePath();
           const opening=new T.Path();
-          opening.moveTo(-1.362,.952);
+          opening.moveTo(-1.327,.952);
           opening.lineTo(-1.78,.952);
           opening.bezierCurveTo(-1.811,.952,-1.866,.978,-1.908,1.002);
           opening.quadraticCurveTo(-1.973,1.023,-1.922,1.078);
           opening.lineTo(-1.684,1.29);
           opening.bezierCurveTo(-1.631,1.335,-1.571,1.354,-1.51,1.356);
-          opening.lineTo(-1.282,1.356);
-          opening.lineTo(-1.362,.952);
+          opening.lineTo(-1.263,1.356);
+          opening.lineTo(-1.327,.952);
           outline.holes.push(opening);
           for(const [shape,mat] of [[outline,paint],[new T.Shape(opening.getPoints(12)),glass]]){
             const panel=new T.ShapeGeometry(shape,12);
@@ -1258,7 +1270,7 @@ export function buildVehicle(key,moving=false){
             const at=i=>shell(edge[i].x,edge[i].y,.003);
             rod(at(k-1),at(k),.014,black);
           }
-          rod(shell(-1.354,.949),shell(-1.27,1.362),.025,black);
+          rod(shell(-1.319,.949),shell(-1.251,1.362),.025,black);
           // Fuel flap on the right rear flank.
           if(s>0){
             const ring=new T.Shape();
@@ -1274,7 +1286,7 @@ export function buildVehicle(key,moving=false){
             const pts=ring.getSpacedPoints(90);
             for(let k=1;k<pts.length;k++){
               const at=t=>{
-                const x=pts[t].x+.142*(.879-pts[t].y),y=.898+.743*(pts[t].y-.879);
+                const x=pts[t].x+.05+.142*(.879-pts[t].y),y=.91+.743*(pts[t].y-.879);
                 return point(x,y,shoulder(x,y)+.002);
               };
               rod(at(k-1),at(k),.0022,black,6);
@@ -1417,9 +1429,9 @@ export function buildVehicle(key,moving=false){
           surface(black,5,16,(u,v)=>rearPane(s*(.828+.058*u),v,.005));
         }
         const trace=material('heated rear glass',0x584535,.46,.22);
+        Object.assign(trace,{transparent:true,opacity:.29,depthWrite:false});
         for(let j=0;j<9;j++){
-          const line=u=>rearPane((u-.5)*1.675,.121+j*.089,.003);
-          for(let i=0;i<14;i++)rod(line(i/14),line((i+1)/14),.00064,trace,5);
+          surface(trace,64,1,(u,t)=>rearPane((u-.5)*1.675,.121+j*.089+.005*(t-.5),.003));
         }
       }
       if(sprinter){
@@ -1500,11 +1512,18 @@ export function buildVehicle(key,moving=false){
             const swell=.036*Math.sin(pi*v)+.016*(1-v);
             return [x+dx-(swell+lift)*(1-bend**4),level,wz+s*lift*bend**4];
           };
-          surface(paint,84,13,(u,v)=>apron(u,.225+.775*v));
-          surface(black,84,5,(u,v)=>apron(u,.225*v,.004*(1-v)));
-          // Reflectors stay flush through the bend, clear of the lid.
-          surface(red,48,6,(u,v)=>apron(.413+.027*v+(.454-.029*v)*u,
-            .622+.213*v+.057*u**5,.006+.004*Math.sin(pi*v)));
+          // Rejha 02, Erben C and the diesel flank. The black insert
+          // slopes down to meet the painted corner before the wheel.
+          const insert=u=>.316*(1-T.MathUtils.smoothstep(u,.551,.714));
+          surface(paint,112,15,(u,v)=>apron(u,insert(u)+(1-insert(u))*v));
+          surface(black,80,6,(u,v)=>{
+            const t=.714*u;
+            return apron(t,insert(t)*v,.005*(1-v)*(1-u**10));
+          });
+          // The reflector widens towards the outboard end and sweeps up
+          // into the paint. Taper the inboard point below the lid.
+          surface(red,52,6,(u,v)=>apron(.401+.031*v+(.479-.043*v)*u,
+            .641+.042*u**5+(.134+.069*u)*v,.006+.005*Math.sin(pi*v)));
           surface(black,16,6,(u,v)=>[-l+.037+.09*u,.635+.26*v,s*(.626+.053*v)]);
           // Carry the painted shoulder round the exact upper rim, including
           // the narrow strip between the inboard optic and the moving lid.
@@ -1797,11 +1816,16 @@ export function buildVehicle(key,moving=false){
           }
           surface(glint,5,12,(u,v)=>lens(a-.026+.026*u,b+(hi+.041-b)*v,.018+.004*Math.sin(pi*u)));
         }
-        // Two tiers of flutes, shaded by the upper lip. Keep the flat
-        // optical base as the registered centre of the clear chamber.
-        for(let j=0;j<2;j++)for(let i=0;i<12;i++){
-          surface(j?steel:bright,4,3,(u,v)=>lens(.022+.0266*(i+u),
-            .28+.204*(j+v),.021+.003*Math.sin(pi*u)+.004*(j?1-v:v)));
+        // A continuous bed of fine paired prisms. The earlier two rows
+        // of different metals produced a dark stripe across the clear lens.
+        const crystal=material('clear lens flutes',0xe2e3de,.236,.214);
+        for(let i=0;i<19;i++){
+          surface(crystal,6,25,(u,v)=>{
+            const facet=1-Math.abs(2*u-1);
+            const cut=1-Math.abs(2*((v*6+i*.5)%1)-1);
+            return lens(.021+.322*(i+u)/19,.278+.412*v,
+              .021+.0027*facet+.0019*cut+.0012*Math.sin(pi*v));
+          });
         }
         for(const q of [0,1]){
           surface(black,48,2,(u,v)=>lens(u,q+.014*(2*q-1)*v,.009));

@@ -195,9 +195,9 @@ test('Octavia hatch clears the fixed rear lamps and bumper reflectors through it
   const body=vehicle('octavia',true),kit=equipment(body);
   const hatch=body.children.filter(m=>m.userData.joint?.startsWith('Hatch:'));
   const lamps=body.children.filter(m=>!m.userData.joint&&
-    ['stop light','rear reflector ribs','reversing optic','ruby prisms','tail lamp backing','tail lamp guide'].includes(m.material.name));
+    ['stop light','rear reflector ribs','reversing optic','ruby prisms','tail lamp backing','tail lamp guide','clear lens flutes'].includes(m.material.name));
   assert.ok(hatch.some(m=>m.material.name==='enamel'));
-  assert.equal(new Set(lamps.map(m=>m.material.name)).size,6);
+  assert.equal(new Set(lamps.map(m=>m.material.name)).size,7);
   // The registered point must follow the actual lenses after changes.
   const cameras=JSON.parse(readFileSync(new URL('../assets/object/vehicle/octavia/cameras.json',import.meta.url)));
   const optics=lamps.filter(m=>m.material.name==='reversing optic').map(m=>m.geometry.attributes.position);
@@ -208,6 +208,25 @@ test('Octavia hatch clears the fixed rear lamps and bumper reflectors through it
         bounds.expandByPoint(new Vector3().fromBufferAttribute(points,i));
     assert.ok(bounds.getCenter(new Vector3()).distanceTo(new Vector3(...mark))<.00015);
   }
+  // The dark valance ends inside the reflector. The corners return
+  // to body colour before the bumper turns into the wheel arch.
+  body.updateMatrixWorld(true);
+  for(const [z,material] of [[0,'seals'],[-.7,'enamel'],[.7,'enamel']]){
+    const ray=new Raycaster(new Vector3(-2.7,.36,z),new Vector3(1,0,0),0,.88);
+    assert.equal(ray.intersectObjects(body.children)[0]?.object.material.name,material);
+  }
+  // Right-hand fixed quarter. Recheck the camera marks if the flap moves.
+  const flap=new Box3();
+  for(const m of body.children){
+    if(m.userData.joint||m.material.name!=='seals')continue;
+    const p=m.geometry.attributes.position;
+    for(let i=0;i<p.count;i++){
+      if(p.getZ(i)>.82&&p.getY(i)>.74&&p.getY(i)<.998&&p.getX(i)>-1.62&&p.getX(i)<-1.31)
+        flap.expandByPoint(new Vector3().fromBufferAttribute(p,i));
+    }
+  }
+  assert.ok(!flap.isEmpty());
+  assert.ok(flap.getCenter(new Vector3()).distanceTo(new Vector3(-1.429,.924,.887))<.001);
   const trees=new Map([...hatch,...lamps].map(m=>[m,new MeshBVH(m.geometry)]));
   for(let i=0;i<=40;i++){
     kit.set('Hatch',i/40);

@@ -54,3 +54,36 @@ export function wornAsh(){
   map.name='worn wheel paint';
   return map;
 }
+
+// Aged carriage hood. Irregular islands of polished and oxidised finish
+// across the blue-black leather, with fine, broken creases in the grain.
+export function hoodGrain(){
+  const n=512,field=new Float32Array(n*n),pixels=new Uint8Array(4*n*n);
+  let seed=9311;
+  const random=()=> (seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
+  for(const [size,weight] of [[64,18],[32,23],[16,19],[8,15],[4,11],[2,9]]){
+    const count=n/size;
+    const cells=Float32Array.from({length:count*count},()=>random()-.5);
+    const value=(x,y)=>cells[x%count+(y%count)*count];
+    for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+      const x=i/size,y=j/size,a=Math.floor(x),b=Math.floor(y);
+      const u=x-a,v=y-b;
+      field[j*n+i]+=weight*((1-v)*((1-u)*value(a,b)+u*value(a+1,b))
+        +v*((1-u)*value(a,b+1)+u*value(a+1,b+1)));
+    }
+  }
+  for(let i=0;i<field.length;i++){
+    const fade=field[i],scratch=Math.max(0,1-Math.abs(fade+12)*.7)*random();
+    const k=Math.min(255,231+fade+(random()-.5)*22-54*scratch);
+    pixels.set([k,k-scratch*13,k-scratch*24,255],i*4);
+  }
+  const map=new T.DataTexture(pixels,n,n);
+  map.name='creased hood leather';
+  map.wrapS=map.wrapT=T.RepeatWrapping;
+  map.generateMipmaps=true;
+  map.minFilter=T.LinearMipMapLinearFilter;
+  map.magFilter=T.LinearFilter;
+  map.colorSpace=T.SRGBColorSpace;
+  map.needsUpdate=true;
+  return map;
+}

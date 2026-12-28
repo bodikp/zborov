@@ -3,28 +3,28 @@
     {
       "id": "LS-OCTAVIA",
       "use": "support",
-      "limits": "Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options."
+      "limits": "Generation and body-style context only. Use the manufacturer change figures for the standard estate envelope."
     },
     {
       "id": "LS-PH-OCTAVIA-1",
       "use": "support",
-      "limits": "Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options."
+      "limits": "2015 liftback. Shared paired front reflectors only. Exclude the roof, rear doors, rear quarter, boot and overall silhouette."
     },
     {
       "id": "LS-PH-OCTAVIA-2",
       "use": "compare",
       "camera": "rear",
-      "limits": "Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options."
+      "limits": "2016 SE L 1.4 TSI estate. Rear construction reference for shut lines, rear glass and hatch. UK trim, wheel pattern and plate differ. The camera uses body points."
     },
     {
       "id": "LS-PH-OCTAVIA-3",
       "use": "support",
-      "limits": "Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options."
+      "limits": "RS estate, front. Exclude from standard bumper, intake, stance, wheel and silhouette checks. Variant identification only."
     },
     {
       "id": "LS-PH-OCTAVIA-4",
       "use": "support",
-      "limits": "Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options."
+      "limits": "RS estate, rear. Exclude from standard bumper, diffuser, exhaust, stance and silhouette checks. Variant identification only."
     },
     {
       "id": "LS-OCTAVIA-AMBITION",
@@ -73,6 +73,11 @@
       "use": "compare",
       "limits": "Same car in two views. The badge, plate and fog lamp were excluded from camera calibration and later informed construction. Use Rejha 01 for a separate vehicle.",
       "camera": "front-low"
+    },
+    {
+      "id": "LS-OCTAVIA-DIESEL-2014",
+      "use": "support",
+      "limits": "Independent wheel-only check of the frozen 6484289d model. Subsequently used for bumper and reversing lens construction. Distinct wheel design, approximate face planes and unknown crop. The equipment and tyres may differ."
     },
     {
       "id": "LS-OCTAVIA-ERBEN-C",

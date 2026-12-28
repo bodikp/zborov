@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {vehicle} from '../assets/vehicles/transport.js';
 import {PerspectiveCamera,Vector3} from 'three';
 import {applyView} from '../packages/renderer/shot.js';
 import {at,angle,k} from '../packages/world/atlas.js';
@@ -111,4 +112,23 @@ test('wheel and body fits enter the ordinary asset comparison and keep specializ
   assert.equal(get('ro','boarding').fit.mean.toFixed(1),'6.8');
   assert.equal(get('ro','boarding').check.mean.toFixed(1),'4.9');
   assert.equal(get('ro','street').fit.max.toFixed(1),'13.3');
+});
+
+test('Victoria apron binding follows the rolled corner in LS-VICTORIA-1',()=>{
+  const {profile:v}=JSON.parse(readFileSync(new URL('../assets/object/vehicle/carriage/cameras.json',import.meta.url)));
+  // Construction checks at quarter resolution. Use the actual trim mesh,
+  // independent of its tessellation, without altering the wheel-only fit.
+  const marks=[[640,244],[645,255],[643,271],[641,287]];
+  const distance=marks.map(()=>Infinity);
+  for(const mesh of vehicle('carriage').children){
+    if(mesh.material.name!=='corded binding')continue;
+    const pos=mesh.geometry.attributes.position;
+    for(let i=0;i<pos.count;i++){
+      if(pos.getZ(i)>-.5)continue;
+      const p=[pos.getX(i),pos.getY(i),pos.getZ(i)];
+      const [x,y]=projectPoint(v.pose,p,v.width,v.width/v.height,1,v.shiftX);
+      marks.forEach(([u,w],j)=>distance[j]=Math.min(distance[j],Math.hypot(x-u,y-w)));
+    }
+  }
+  assert.ok(distance.every(d=>d<3),JSON.stringify(distance));
 });

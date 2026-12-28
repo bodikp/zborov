@@ -206,6 +206,8 @@
     "apps/visitor/presov-path.js",
     "apps/visitor/presov.html",
     "apps/visitor/presov.js",
+    "apps/visitor/kosice.js",
+    "apps/visitor/place.js",
     "apps/visitor/street-visit.js",
     "apps/visitor/dlha-luka.js",
     "packages/world/dlha-luka.js",

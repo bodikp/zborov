@@ -1,5 +1,5 @@
 ---
-revision: e50c3464
+revision: 91d3ee34
 achieved:
   accuracy: null
   realism: null
@@ -26,6 +26,22 @@ comparisons:
 [Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
 Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options.
+
+## Rear quarter at 91d3ee34
+
+General judge v1, returning reviewer. Inspected the unmarked rear, side and both rear obliques in both engines, the upper and lower front in Cycles, the eight-angle sheet, the diesel and Essen studies and the source photographs. Keep the revised shoulder, flap and heater lines. The upper seam and handle improve. The seam still kinks near the arch. WebGL loses the dotted heater artefact but the cabin looks exposed and the sill lines break. The lamps remain flat with striped returns. Both front views of the same car show excess at the nose, smaller-looking wheels and pale headlamp discs. See the [same-car check](../../../../evidence/collections/living-streets/README.md#one-estate-in-three-views-at-91d3ee34). Reviewed scores hold at 2/2 Cycles and 2/1 WebGL. Other views retain their previous assessments. Whole-asset levels remain open.
+
+## Lower insert at 45cc694c
+
+General judge v1. The returning reviewer inspected unmarked rear, left-rear and right-rear frames in both renderers and the eight-angle sheet before opening the references. In each view the painted corners and taper are closer. The reversing chamber lost its dark band but now looks opaque. The red ribs repeat, and the reflector is narrow. Cycles shows a heavy hatch seam and a step below the rear pillar. Dotted rear glass, broken side seams and weak wheel contact remain conspicuous in WebGL. Keep the revision. Scores hold for all three cameras, 2/2 in Cycles and 2/1 in WebGL. Other views retain the previous assessment.
+
+The two right-facing comparisons put the fuel flap and upper door seam behind their photographed positions. This corrects the earlier direction estimate. See the [three-view check](../../../../evidence/collections/living-streets/README.md#three-view-fuel-flap-check). Preserve the lower seam clearance over the rear wheel when revising the shoulder.
+
+## WebGL ambient light at 6484289d
+
+General judge v1, returning reviewer. Compared unmarked WebGL captures to the earlier Lab views, Cycles and the source photographs. All seven WebGL comparisons remain at 2/1. The softer highlights cost metallic contrast at the rims and shoulder. Tyre contact looks weak in profile, the door seams break up and the windscreen reflection ends abruptly. Concentric lamps at the front and a flat dark band between red ribs at the rear still read as model parts. The rear black insert has a square end.
+
+The separate [diesel flank check](../../../../evidence/collections/living-streets/README.md#independent-diesel-flank) confirms that the black trim wraps too far around the corner and the clear lens is too dark. The rear pillar and filler door also differ in projection. Check those against another car before adjusting the geometry. No whole-asset rescore.
 
 ## Rear corners at e50c3464
 

@@ -1,5 +1,5 @@
 ---
-revision: 48c8d9f6
+revision: 6484289d
 achieved:
   accuracy: 2
   realism: 2
@@ -8,7 +8,7 @@ comparisons:
   - {camera: boarding, renderer: cycles, accuracy: 2, realism: 2}
   - {camera: boarding, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: street, renderer: cycles, accuracy: 2, realism: 2}
-  - {camera: street, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: street, renderer: webgl, accuracy: 2, realism: 2}
 ---
 
 # Škoda 706 RO
@@ -16,6 +16,10 @@ comparisons:
 [Brief](brief.md) · [Selected evidence](evidence.json) · [Reference limits and checks](../../../../evidence/collections/transport/README.md)
 
 Keep object.vehicle.ro as a parked exterior example in the Asset Lab. No local service, plate or chassis attribution is established.
+
+## WebGL ambient light at 6484289d
+
+General judge v1, returning reviewer. Compared unmarked WebGL captures to the earlier Lab views, Cycles and the source photographs. Street now reaches 2/2 in WebGL. The lower skin has depth, the red is less saturated and the hubs are distinct. Seat silhouettes still repeat. Boarding stays at 2/1. The steps separate more clearly, but pale panes and flat openings remain conspicuous. No whole-asset rescore.
 
 ## Lower enamel and stair wells at 48c8d9f6
 

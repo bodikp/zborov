@@ -189,3 +189,69 @@ At 564cca00 Erben C becomes a construction comparison. The two front photographs
 The eight controls give 4.61 px mean error, 7.91 px maximum. The badge at (262,269) and clear lamp at (418,309) stay out of the fit. Their errors are 2.29 and 8.18 px. This is the opposite side of the previously inspected Rejha 02 corner. Use both to check the break below the lamps, the diagonal folds beside the plate and the extent of the reflector.
 
 The old stamped strip broke through the replacement bumper. In the right view, adjacent surface samples at (434,351) and (435,351) jumped between two shells. The lower section now continues around the corner with the reflector on its surface. The lamp opening follows the raked outer edge. Rejha 02 shows a dark red lower chamber, upper step and two tiers in the reversing optic. The guide and flute sections are inferred from appearance. Each side has a separate lens. The mesh test checks the two registered centres and the moving lid against both sets of optics in 41 positions.
+
+### Apron return and stay
+
+In LS-VICTORIA-1 the 352 × 372 detail starting at (2400,840) in the original shows the leading edge running away from the upper seam, then turning forward above the wheel guard. At quarter resolution the edge passes near (640,244), (645,255), (643,271) and (641,287). The earlier vertical boundary at x ≈ 632 missed the tightest bend by about 13 pixels. The trim mesh is checked within three pixels of these construction marks. The fold depth and hidden face remain estimates. None of these marks constrains the camera or counts as independent evidence.
+
+The flat centre of the support is narrower than in the first reconstruction. The lower piece passes over the turned leather. Check it in the side view for any break between the centre pivot and the rear mounting.
+
+The canopy formerly projected the near end of the front bow at about (485,83). In the museum photo the outer corner turns down near (510,60). The new bow turns earlier. Both Blender side cages follow the apron above the break, with matching displacement across each row to preserve the order of the front controls. The hood surface has a seeded grain finish. Its colour, texture and the width of the bow on the far side are estimates.
+
+### Vienna carriages
+
+For LS-VIENNA-1911 inspect the lower left of Ernst Graner’s depiction, roughly (158,650), 565 × 319 in the 1315 × 1053 image from the Kunsthistorisches Museum. The low step between the wheels, raised coach box and lamp beside the driver are compatible with the model. The Mylord has its hood folded, a pair of horses and a different front attachment. This picture gives no reliable scale.
+
+LS-VIENNA-1852 shows the museum’s W 30 1 from the side and front quarter. There is a dark inner lining under the projecting hood and a shallow rounded lip. The side iron has a double sweep, the forecarriage carries lamps without a driver’s box and the rear supports a separate seat. The museum identifies mounted drivers and a court undercarriage. Keep those differences out of the 1910 example.
+
+### Independent diesel flank
+
+At 6484289d the geometry was frozen before inspecting LS-OCTAVIA-DIESEL-2014. Charles01 photographed a silver UK estate on 1 March 2014. The 2709 × 1935 source was resized to 960 × 686. The 14.303 mm EXIF focal length is for a compact camera. An approximate 87 mm equivalent gives a 2330 px prior. Cropping, wheel sizes and the partially obscured opposite tyre are uncertain.
+
+Run `python tools/check-octavia-diesel.py` for the wheel registration and `--sensitivity` for nine rim and lens assumptions. The clearance to the road and the rim heights differ by at most 1.5 px at the two nearest wheels. The far contact misses by 6.5 px. In the nominal projection the badge, plate centre, right clear lamp and filler flap respectively miss by (−16,+16), (−18,+22), (−27,+8) and (−22,+4) pixels. Positive y points down. All four remain left of their marks across the nine fits. These are image residuals with estimated depths, unsuitable as direct body offsets.
+
+The outer corner of the lower bumper is painted in the photograph, with the black insert tapering inboard. The same issue was visible in Erben C and Rejha 02. The different wheel design, registration plate, right-hand drive and equipment are outside this comparison. Preserve the frozen check when using the photograph for subsequent construction.
+
+### Lower insert and clear lamp
+
+After the frozen check, LS-OCTAVIA-DIESEL-2014 became a construction source. Inspect the same pose on both versions. At 360 mm above the road the centre of the bumper shows black trim. A longitudinal ray 700 mm to either side now hits painted metal. The shape of the tip is an estimate. The earlier horizontal split in the reversing chamber came from using bright metal below dull steel. Nineteen small vertical flutes over the same base take the place of that split. Their number, depth and cross-cut pitch are visual approximations. The check for hatch clearance includes both the optical base and the outer flutes.
+
+Keep the original diesel pose for the comparison. Passing the lamp and bumper checks does not resolve the other projection discrepancies.
+
+### Three-view fuel flap check
+
+Run `python tools/check-octavia-diesel.py --essen` and add `--sensitivity` for the nine lens and wheel assumptions. LS-OCTAVIA-AMBITION, a previous construction source, is a 3371 × 1672 image from Essen. Use a 1000 × 496 copy. Both hub centres, four rim heights, two tyre contact heights and the far rear contact determine a second wheel-only camera. The 13 mm compact-camera lens suggests about 60 mm equivalent before any crop. The diesel fit still reproduces the original pose file.
+
+| View | Photo flap centre | Model centre at 45cc694c | Horizontal error |
+| --- | --- | --- | --- |
+| Diesel, 960 px | 367,302 | 345,306 | −22 px |
+| Essen, 1000 px | 523,199 | 506,208 | −17 px |
+| SE L, 1300 px | 640,274 | 635,279 | −5 px |
+
+The model centre is the midpoint of the seam bounds rounded to (−1.479,0.910,0.888) m in the Lab. Essen horizontal errors span −19 to −16 px. A 100 mm forward translation brings the diesel and Essen estimates within 3 px in x, but misses the SE L mark by 18 px. Compare the upper door seam and pillar before moving the fuel door alone. The photo marks, tyre dimensions and camera crops are estimates.
+
+### Revised rear quarter
+
+The estate now advances the rear door by 35 mm at the waist and 19 mm at the roof, leaving the cut by the wheel intact. The filler centre moves 50 mm forward and 14 mm up. The bounds of the fixed seal in the assembled mesh give (−1.429,0.924,0.887) m. Use the same camera fits. Add `--original-flap` to reproduce the previous marks.
+
+| Photograph | Revised centre in pixels | Horizontal error | Vertical error |
+| --- | --- | --- | --- |
+| Diesel | 354.5,302.6 | −12.5 | +0.6 |
+| Essen | 514.8,203.3 | −8.2 | +4.3 |
+| SE L | 646.6,273.9 | +6.6 | −0.1 |
+
+The first two horizontal errors decrease. The SE L error changes sign and grows by about 2 px in magnitude. All three now inform construction. Keep the conflicting positions visible when assessing a new photograph. The rear door and wheel remain clear through 63 equipment samples and 2161 driving samples with steering up to 29.51° in either direction.
+
+### One estate in three views at 91d3ee34
+
+Erben A, B and C show the same plate, body, roof rails and wheels. Use these together. In the seven fitted Lab cameras there are four groups, Erben A/B/C, Rejha 01/02, the UK SE L rear and the 2014 TDI profile. None is the RS or the liftback. Differences between these groups can affect wheels, ride height and trim. They cannot explain differences within the Erben set.
+
+Run `node tools/check-octavia-envelope.mjs` for the registered views. For the alternate front fits run `python tools/check-octavia-front.py a --contact --camera > /tmp/a.json` and repeat for b. Supply both paths in order to the envelope tool. The camera checks below use the outermost projected mesh vertex within 2.5 pixels of a row. They sample the contour outside the calibration marks. The photo columns are visual picks with about 2 px uncertainty. Positions beyond the crop are intentional.
+
+| Erben view | Row | Photo x | Locked model x | Model x with tyre contact |
+| --- | --- | --- | --- | --- |
+| A, front-high | 290 | 765 | 792.8 | 788.7 |
+| B, front-low | 210 | 728 | 751.4 | 735.9 |
+| C, rear-right | 280 | 161 | 127.4 | — |
+
+The lower front view changes by 15.5 pixels under the alternate calibration. The high front view still extends 23.7 pixels too far. Both front extrema are steel parts at the outboard bumper. The far rear lamp guide projects 33.6 pixels outside the photographed return. The rear calibration also uses the plate and estimates 4.36° roll. Its camera remains uncertain. Do not shorten the body by back-projecting these pixel errors. Check the bumper return and the rake of the far pillar against multiple views. These images now guide construction.

@@ -27,10 +27,12 @@ export function drawMap(canvas,destinations,path){
   };
 }
 
-export function streetVisit({routes,routeMap,compose,walker,centre,overview,haze=0,back=['Guided walk','Prehliadka']}){
+export function streetVisit({routes,routeMap,compose,walker,centre,overview,shadowSize,haze=0,back=['Guided walk','Prehliadka']}){
   const $=id=>document.getElementById(id);
   const canvas=$('view'),menu=$('destination'),stops=routes[0].stops;
   let sk=navigator.language.startsWith('sk'),lost=false;
+  const visitor=$('visitPlace');
+  if(visitor)try{sk=localStorage.getItem('zborov.locale')!=='en'}catch{}
   function translate(){
     const t=(en,local)=>sk?local:en;
     document.documentElement.lang=sk?'sk':'en';
@@ -45,12 +47,14 @@ export function streetVisit({routes,routeMap,compose,walker,centre,overview,haze
     if(lost)$('status').textContent=t('WebGL 2 unavailable. Reload the page.','WebGL 2 nie je dostupné. Obnovte stránku.');
   }
   for(const stop of stops)menu.add(new Option(stop.en,stop.id));
-  $('language').onclick=()=>{sk=!sk;translate()};
+  $('language').onclick=()=>{sk=!sk;
+    if(visitor)try{localStorage.setItem('zborov.locale',sk?'sk':'en')}catch{}
+    translate()};
   translate();
   function fail(){lost=true;$('status').hidden=false;translate()}
   function visit(){
     const map=routeMap($('map'),stops);
-    const live=streetView(canvas,fail,{compose,centre,haze});
+    const live=streetView(canvas,fail,{compose,centre,shadowSize,haze});
     const body=walker(stops[0].at);
     const walk=streetWalk({canvas,pad:$('pad'),view:live,map});
     function reset(){

@@ -1,3 +1,4 @@
+import {streetDetails,displayWindow} from './presov-street.js';
 import {eastFront} from './presov-east.js';
 import {terrace} from './presov-terrace.js';
 import {lawn,evergreen} from './presov-lawn.js';
@@ -263,7 +264,8 @@ export function compose({materials=true,placed,survey=false}={}){
     g.name=name;
     if(asset)g.userData.assetId='landmark.sk.presov.'+asset;
     const tracked=paving.collect(b);
-    draw(asset?weathered(tracked):tracked);
+    const streetLayer=survey&&name==='Street fronts';
+    draw(asset?weathered(tracked):streetLayer?weathered(tracked,{spacing:.85}):tracked);
     b.finish(g,library?.regular,{label:name});
     library?.apply(g);
     finishes?.apply(g);
@@ -280,6 +282,7 @@ export function compose({materials=true,placed,survey=false}={}){
       const a=frontage(b,h);
       if(a.shop)shopWindows(b,a);
       if(a.passage)metodova(b,a);
+      if(survey)streetDetails(b,a);
       // The school frames the western approach to Holy Trinity. A deep
       // dentilled cornice and linked window aprons distinguish it from the shops.
       if(h.id==='po-139'){
@@ -337,7 +340,7 @@ export function compose({materials=true,placed,survey=false}={}){
           }
         }
       }
-      eastFront(b,a);
+      eastFront(b,a,survey?displayWindow:undefined);
     }
     b.part('po-museum-returns');museumReturns(b);
     b.part('po-backdrop');

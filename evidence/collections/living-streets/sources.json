@@ -14,7 +14,7 @@
       ],
       "credit": "en.wikipedia.org contributors",
       "license": "Reference only. No media redistributed.",
-      "notes": "Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options."
+      "notes": "Generation and body-style context only. Use the manufacturer change figures for the standard estate envelope."
     },
     {
       "id": "LS-FABIA",
@@ -364,7 +364,7 @@
       ],
       "credit": "Wikimedia Commons, see individual file history for attribution",
       "license": "Consult the linked file record. Reference only, no image distributed.",
-      "notes": "Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options."
+      "notes": "2015 liftback. Shared paired front reflectors only. Exclude the roof, rear doors, rear quarter, boot and overall silhouette."
     },
     {
       "id": "LS-PH-OCTAVIA-2",
@@ -379,7 +379,7 @@
       "credit": "Vauxford, Wikimedia Commons",
       "license": "CC BY-SA 4.0",
       "lab": {"source": true, "preview": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/2016_Skoda_Octavia_SE_L_TSi_Estate_1.4_Rear.jpg/1280px-2016_Skoda_Octavia_SE_L_TSi_Estate_1.4_Rear.jpg"},
-      "notes": "Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options."
+      "notes": "2016 SE L 1.4 TSI estate. Rear construction reference for shut lines, rear glass and hatch. UK trim, wheel pattern and plate differ. The camera uses body points."
     },
     {
       "id": "LS-PH-OCTAVIA-3",
@@ -393,7 +393,7 @@
       ],
       "credit": "Wikimedia Commons, see individual file history for attribution",
       "license": "Consult the linked file record. Reference only, no image distributed.",
-      "notes": "Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options."
+      "notes": "RS estate, front. Exclude from standard bumper, intake, stance, wheel and silhouette checks. Variant identification only."
     },
     {
       "id": "LS-PH-OCTAVIA-4",
@@ -407,7 +407,7 @@
       ],
       "credit": "Wikimedia Commons, see individual file history for attribution",
       "license": "Consult the linked file record. Reference only, no image distributed.",
-      "notes": "Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options."
+      "notes": "RS estate, rear. Exclude from standard bumper, diffuser, exhaust, stance and silhouette checks. Variant identification only."
     },
     {
       "id": "LS-PH-FABIA-1",
@@ -871,6 +871,40 @@
       "notes": "Different museum and vehicle from LS-VICTORIA-1. Use the raised hood, tub, seat box and step to check the frozen silhouette. Posts cross the wheels. No dimensional transfer."
     },
     {
+      "id": "LS-VIENNA-1911",
+      "type": "reference",
+      "title": "Franz Joseph and Edward Paar in a Mylord at St Stephen’s Cathedral",
+      "source": "https://www.khm.at/en/artworks/emperor-franz-joseph-and-count-edward-paar-adjutant-general-in-a-mylord-drawn-by-two-greys-in-front-of-st-stephen-s-cathedral-757516",
+      "date": "1911",
+      "places": [],
+      "subjects": [
+        "object.vehicle.carriage"
+      ],
+      "credit": "Ernst Graner, Kunsthistorisches Museum Wien, Wagenburg Z 142 1",
+      "license": "Reference only. No media redistributed.",
+      "lab": {
+        "source": true
+      },
+      "notes": "Related Vienna vehicle with folded hood. Check low entry, raised box and lamp position only. The depiction cannot establish dimensions or local service."
+    },
+    {
+      "id": "LS-VIENNA-1852",
+      "type": "reference",
+      "title": "Personal Victoria à la Daumont",
+      "source": "https://www.khm.at/en/artworks/personal-victoria-la-daumont-566940",
+      "date": "1852",
+      "places": [],
+      "subjects": [
+        "object.vehicle.carriage"
+      ],
+      "credit": "Ludwig Laurenzi & Comp., Kunsthistorisches Museum Wien, Wagenburg W 30 1",
+      "license": "Reference only. No media redistributed.",
+      "lab": {
+        "source": true
+      },
+      "notes": "Court carriage dated 1852/53. Its raised hood and curved low entry provide a comparison. Mounted drivers, crane-necks, double suspension and gilded trim distinguish it from this example."
+    },
+    {
       "id": "LS-MILORD-1898",
       "type": "reference",
       "title": "Milord, Le Guide du Carrossier, 1898",
@@ -1126,6 +1160,24 @@
       "license": "CC BY-SA 3.0",
       "lab": {"source": true, "preview": "https://upload.wikimedia.org/wikipedia/commons/9/96/%C5%A0koda_Octavia_Combi_III_b.JPG"},
       "notes": "The two front views share one vehicle, setting and photographer. The wheel fit permits an exterior check, with uncertainty from wheel offset, trim and residual camera angle."
+    },
+    {
+      "id": "LS-OCTAVIA-DIESEL-2014",
+      "type": "photo",
+      "title": "Škoda Octavia III Combi diesel, March 2014",
+      "source": "https://commons.wikimedia.org/wiki/File:Skoda_Octavia_III_Combi_diesel_1598cc_registered_March_2014.JPG",
+      "date": "2014-03-01",
+      "places": [],
+      "subjects": [
+        "object.vehicle.octavia"
+      ],
+      "credit": "Charles01, Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "lab": {
+        "source": true,
+        "preview": "https://upload.wikimedia.org/wikipedia/commons/9/92/Skoda_Octavia_III_Combi_diesel_1598cc_registered_March_2014.JPG"
+      },
+      "notes": "Rear quarter and right flank. UK car with a different wheel design. Registration uses wheel marks alone at the frozen 6484289d study."
     },
     {
       "id": "LS-OCTAVIA-ERBEN-C",
