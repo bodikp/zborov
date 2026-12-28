@@ -2,7 +2,7 @@ import {coachwork} from './coachwork.js';
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {grain,wornAsh} from './grain.js';
+import {grain,wornAsh,hoodGrain} from './grain.js';
 import {wheelId,roadFilm} from './fleet.js';
 import {types} from './types.js';
 
@@ -556,7 +556,8 @@ export function buildVehicle(key,moving=false){
       // and a stitched valance below it. Keep the deployed hood fixed.
       wood.color.setHex(0x30446c);
       wood.roughness=.44;
-      const hide=material('hood leather',0x606774,.51,.014);
+      const hide=material('hood leather',0x676f7d,.455,.014);
+      hide.map=hoodGrain();
       const welt=material('corded binding',0x493e37,.508,.04);
       const nickel=material('nickel fittings',0x979fa7,.382,.69);
       const piping=(points,radius,finish)=>{
@@ -609,7 +610,7 @@ export function buildVehicle(key,moving=false){
         piping([[-1.234,1.274,.537],[-.891,1.238,.541],[-.61,1.21,.54],[-.466,1.02,.526],[-.322,.805,.514],[-.125,.772,.49],[.116,.788,.497],[.285,1.062,.448],[.442,1.163,.437]].map(([x,y,z])=>[x,y,s*z]),.013,paint);
         const trim=(points,r,m)=>piping(points.map(([x,y,z])=>[x,y,s*z]),r,m);
         trim([[-1.216,1.228,.556],[-.884,1.207,.557],[-.623,1.191,.559],[-.494,1.084,.572],[-.407,.933,.568]],.005,nickel);
-        trim([[-1.227,1.298,.554],[-.98,1.291,.565],[-.578,1.273,.555],[-.284,1.587,.568],[.151,2.048,.579]],.011,welt);
+        trim([[-.602,1.333,.591],[-.529,1.436,.587],[-.302,1.721,.572],[.035,2.139,.579]],.011,welt);
         trim([[-1.191,1.53,.577],[-.947,1.493,.59],[-.697,1.462,.593],[-.529,1.436,.576]],.007,welt);
         // Scuffed lip above the loose skirt and the short diagonal dart
         // behind the iron. The hinge stays on the outside of both layers.
@@ -618,27 +619,35 @@ export function buildVehicle(key,moving=false){
         trim([[-1.114,1.506,.588],[-1.148,1.656,.599],[-1.179,1.841,.606]],.004,welt);
         trim([[-1.206,1.489,.568],[-1.164,1.413,.579],[-1.187,1.32,.566]],.008,hide);
         // Folded edge of the forward flap and welt over the rear bow.
-        trim([[-.414,2.232,.597],[-.399,2.133,.595],[-.245,2.118,.594],[-.052,2.103,.588],[.079,2.074,.582]],.006,welt);
+        trim([[-.414,2.232,.597],[-.399,2.133,.595],[-.245,2.118,.594],[-.052,2.103,.588],[-.001,2.093,.582]],.006,welt);
         trim([[-1.213,1.395,.557],[-1.19,1.632,.577],[-1.204,1.927,.588],[-1.197,2.205,.592]],.006,welt);
-        trim([[-1.21,1.29,.573],[-.985,1.51,.593],[-.857,1.647,.619]],.015,nickel);
-        trim([[-.857,1.647,.619],[-.514,1.932,.615],[-.304,2.011,.604],[-.162,2.004,.608]],.012,nickel);
+        trim([[-1.21,1.29,.594],[-1.121,1.377,.623],[-.985,1.51,.624],[-.857,1.647,.619]],.011,nickel);
+        trim([[-.857,1.647,.619],[-.514,1.932,.615],[-.304,2.011,.604],[-.162,2.004,.608]],.010,nickel);
         // Flattened centre of the two-piece landau iron. The cap
         // stands proud of the strap in the Cuernavaca side view.
         surface(nickel,14,6,(u,v)=>{
-          const a=(u-.5)*.158,h=(v-.5)*(.019+.021*Math.sin(pi*u)**.6);
+          const a=(u-.5)*.134,h=(v-.5)*(.014+.010*Math.sin(pi*u)**.6);
           return [-.857+a-h,1.647+.934*a+h,s*(.625+.009*Math.sin(pi*v)*Math.sin(pi*u))];
         });
-        // The outer apron flares over the painted cheek below the welt.
-        const valance=(u,v)=>[
-          -1.191+.662*u-.034*v+.019*v*v,
-          1.53-.094*u-v*(.235+.068*u)+.007*Math.sin(u*16)*v,
-          s*(.571+.012*Math.sin(pi*u)+.018*Math.sin(pi*v)+.009*v*Math.sin(u*17+v*4))];
-        surface(hide,36,13,valance);
-        piping(Array.from({length:17},(_,j)=>valance(j/16,.648)),.003,welt);
-        piping(Array.from({length:17},(_,j)=>valance(j/16,1)),.006,welt);
+        // LS-VICTORIA-1. The leading edge continues the diagonal of the
+        // canopy, then rolls forward again where the apron meets the tub.
+        const valance=(u,v)=>{
+          const turn=Math.sin(v*pi*.89);
+          const crease=v-.58-.054*Math.cos(8*u)-.021*Math.sin(18*u);
+          const tuck=.014*Math.exp(-((crease/.084)**2))-.011*Math.exp(-(((crease-.114)/.073)**2));
+          const tension=.013*Math.sin(19*u+6*v)*Math.exp(-(((u-.87)/.18)**2));
+          const inset=.071*(1-Math.max(0,1-v/.45)**1.35)-.021*Math.max(0,(v-.45)/.55);
+          return [-1.191+.662*u-inset*u**4-.032*v*(1-u)**4,
+            1.53-.094*u-v*(.235+.023*u)+.006*Math.sin(u*16)*v,
+            s*(.571+.012*Math.sin(pi*u)+turn*(.016+.57*tuck+.68*tension)+.009*v*Math.sin(u*17+v*4))];
+        };
+        surface(hide,52,26,valance);
+        for(const [v,r] of [[.648,.003],[1,.006]])
+          piping(Array.from({length:33},(_,j)=>valance(j/32,v)),r,welt);
+        piping(Array.from({length:17},(_,j)=>valance(1,j/16)),.005,welt);
         for(const [x,y,z] of [[-1.21,1.29,.573],[-.857,1.647,.619],[-.162,2.004,.608]]){
-          rod([x,y,s*(z-.047)],[x,y,s*(z+.021)],.022,steel);
-          oval(x,y,s*(z+.022),.012,.012,.006,nickel);
+          rod([x,y,s*(z-.047)],[x,y,s*(z+.021)],.017,steel);
+          oval(x,y,s*(z+.022),.010,.010,.006,nickel);
         }
         trim([[-.169,.698,.449],[-.318,.642,.522],[-.319,.492,.611],[-.226,.428,.654],[-.073,.425,.656]],.012,paint);
         // A forged strap fans out as it curves under the step.
@@ -679,7 +688,7 @@ export function buildVehicle(key,moving=false){
         rod([1.107,.962,.063*j],[1.467,1.065,.063*j],.006,black);
         rod([1.481,1.097,.063*j],[1.529,1.49,.063*j],.007,welt);
       }
-      const lip=Array.from({length:17},(_,i)=>V([.151,2.048+.029*(1-((i-8)/8)**2),(i-8)*.072]));
+      const lip=Array.from({length:17},(_,i)=>V([.035,2.139+.029*(1-((i-8)/8)**2),(i-8)*.072]));
       part(new T.TubeGeometry(new T.CatmullRomCurve3(lip),22,.016,8),hide);
       for(const s of sides){
         rod([1.512,1.085,s*.415],[1.562,1.519,s*.42],.015,steel);

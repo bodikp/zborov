@@ -54,8 +54,8 @@ ribs=[(-1.235,1.236,.522),(-1.215,1.319,.554),(-1.222,1.584,.564),
       (-1.216,1.823,.565),(-1.223,2.176,.584),(-1.197,2.228,.597),
       (-1.149,2.185,.593),(-.924,2.186,.589),(-.708,2.246,.591),
       (-.601,2.303,.606),(-.565,2.306,.604),(-.491,2.257,.598),
-      (-.244,2.193,.583),(-.054,2.176,.578),(.059,2.173,.588),
-      (.101,2.125,.59),(.139,2.073,.588),(.151,2.048,.578)]
+      (-.244,2.193,.583),(-.054,2.176,.578),(-.022,2.172,.588),
+      (.007,2.165,.59),(.025,2.152,.588),(.035,2.139,.578)]
 grid('victoria_hood',[[(x-(.023*(1-u*u)*(1+.35*sin(28*h+5*u)) if x < -1.2 else 0),h+.029*(1-u*u),d*u) for u in [-1,-.94,-.78,-.46,0,.46,.78,.94,1]] for x,h,d in ribs],hide,gauge=.018)
 for s in [-1,1]:
     def fan(j,t):
@@ -66,6 +66,13 @@ for s in [-1,1]:
         # Fade the displacement to zero at the shared canopy edge.
         px=x*t+(-1.21+.604*v)*(1-t)
         py=h*t+(1.235-.046*sin(v*pi))*(1-t)
+        # The front seam kinks at the rolled edge of the apron, then
+        # follows a straight diagonal to the outermost bow. Preserve the
+        # join with the roof and taper through the adjacent rib stations.
+        # Use one displacement per row to keep neighbouring controls
+        # in order, including the two tightly spaced front stations.
+        bend=(1.333-1.235)/(2.139-1.235)
+        px+=.641*v**4*(max(0,(t-bend)/(1-bend))-t)
         def crease(y, width):
             d=(py-y)/width
             return exp(-d*d)-.75*exp(-(d-1.32)**2)

@@ -189,3 +189,11 @@ At 564cca00 Erben C becomes a construction comparison. The two front photographs
 The eight controls give 4.61 px mean error, 7.91 px maximum. The badge at (262,269) and clear lamp at (418,309) stay out of the fit. Their errors are 2.29 and 8.18 px. This is the opposite side of the previously inspected Rejha 02 corner. Use both to check the break below the lamps, the diagonal folds beside the plate and the extent of the reflector.
 
 The old stamped strip broke through the replacement bumper. In the right view, adjacent surface samples at (434,351) and (435,351) jumped between two shells. The lower section now continues around the corner with the reflector on its surface. The lamp opening follows the raked outer edge. Rejha 02 shows a dark red lower chamber, upper step and two tiers in the reversing optic. The guide and flute sections are inferred from appearance. Each side has a separate lens. The mesh test checks the two registered centres and the moving lid against both sets of optics in 41 positions.
+
+### Apron return and stay
+
+In LS-VICTORIA-1 the 352 × 372 detail starting at (2400,840) in the original shows the leading edge running away from the upper seam, then turning forward above the wheel guard. At quarter resolution the edge passes near (640,244), (645,255), (643,271) and (641,287). The earlier vertical boundary at x ≈ 632 missed the tightest bend by about 13 pixels. The trim mesh is checked within three pixels of these construction marks. The fold depth and hidden face remain estimates. None of these marks constrains the camera or counts as independent evidence.
+
+The flat centre of the support is narrower than in the first reconstruction. The lower piece passes over the turned leather. Check it in the side view for any break between the centre pivot and the rear mounting.
+
+The canopy formerly projected the near end of the front bow at about (485,83). In the museum photo the outer corner turns down near (510,60). The new bow turns earlier. Both Blender side cages follow the apron above the break, with matching displacement across each row to preserve the order of the front controls. The hood surface has a seeded grain finish. Its colour, texture and the width of the bow on the far side are estimates.
