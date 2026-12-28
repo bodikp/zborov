@@ -39,7 +39,7 @@ def green_near(p):
 
 def roof(p):
     # Render the union of the projected roof faces, excluding interior seams.
-    rings=[pixel(v) for m,_,_,v in p.get('faces',[]) if m in ('metal','ceramic','slate','tile','standing')]
+    rings=[pixel(v) for m,_,_,v in p.get('faces',[]) if m in ('metal','ceramic','slate','tile','standing','clay','ribbed')]
     if not rings:
         return 'no mask',''
     coords=np.concatenate(rings)
@@ -85,3 +85,11 @@ with (out/'aerial.csv').open('w',newline='') as f:
 print('records',len(rows),'with candidates',sum(r[2]>0 for r in rows),
       'any missing',sum(r[3]>0 for r in rows),'none matched',sum(r[2]==r[3]>0 for r in rows),
       'weak green',sum(r[5]>0 for r in rows),'roof',Counter(r[6] for r in rows))
+
+# A deliberately difficult starting point for each template, not a prevalence sample.
+scores={r[0]:r[-1] if r[-1]!='' else -1 for r in rows}
+chosen={}
+for row in sorted(read(out/'centre.json'),key=lambda r:scores[r['id']]):
+    if row.get('template') and row.get('num'):
+        chosen.setdefault(row['template'],row['id'])
+(out/'template-review.json').write_text(json.dumps(list(chosen.values())))

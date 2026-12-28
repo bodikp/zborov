@@ -9,8 +9,19 @@ const {poses}=JSON.parse(readFileSync(dir+'/emitted.json'))
 const green=existsSync(dir+'/planting.json')?JSON.parse(readFileSync(dir+'/planting.json')):null
 const restored=new Set(green?.restored.map(q=>q.join()))
 const N=360,cache=new Map()
+const templates=process.argv.includes('--templates')
+const picks=templates?JSON.parse(readFileSync(dir+'/template-review.json')):null
+const byId=new Map(rows.map(row=>[row.id,row]))
+const review=picks?picks.map(id=>byId.get(id)):rows
+const roofs=new Map()
+for(const [id,pose] of Object.entries(poses)){
+ const rings=(pose.faces??[]).filter(([m])=>['metal','ceramic','slate','tile','standing','clay','ribbed'].includes(m)).map(f=>f[3])
+ if(!rings.length)continue
+ const points=rings.flat(),xs=points.map(p=>p[0]),zs=points.map(p=>p[1])
+ roofs.set(id,{rings,left:Math.min(...xs),right:Math.max(...xs),top:Math.min(...zs),bottom:Math.max(...zs)})
+}
 let html=''
-for(const {id,street,ring,num,tag,access,template} of rows){
+for(const {id,street,ring,num,tag,access,template} of review){
  const xs=ring.map(a=>a[0]),zs=ring.map(a=>a[1])
  const span=l=>Math.max(...l)-Math.min(...l),mid=l=>Math.min(...l)+span(l)/2
  const extent=Math.max(46,Math.max(span(xs),span(zs))*1.3)
@@ -25,12 +36,25 @@ for(const {id,street,ring,num,tag,access,template} of rows){
  }
  const photo=c.toDataURL('image/jpeg',.88)
  const mask=createCanvas(N,N),r=mask.getContext('2d')
- for(const [m,,,v] of poses[id].faces)if(['metal','ceramic','slate','tile'].includes(m)){
-   r.beginPath();for(const a of v)r.lineTo(...xy(a));r.closePath();r.fill();r.stroke()
+ function outline(rings,colour){
+   r.clearRect(0,0,N,N)
+   for(const ring of rings){
+     r.beginPath();for(const a of ring)r.lineTo(...xy(a));r.closePath();r.fill();r.stroke()
+   }
+   const pixels=r.getImageData(0,0,N,N).data
+   g.fillStyle=colour
+   for(let y=1;y<N-1;y++)for(let x=1;x<N-1;x++){
+     const i=y*N+x
+     if(pixels[i*4+3]>128&&[1,-1,N,-N].some(j=>pixels[(i+j)*4+3]<128))g.fillRect(x-1,y-1,2,2)
+   }
  }
- let pixels=r.getImageData(0,0,N,N).data
- g.fillStyle='#00ffff'
- for(let i=0;i<N*N;i++)if(pixels[i*4+3]>128&&[1,-1,N,-N].some(j=>pixels[(i+j)*4+3]<128))g.fillRect(i%N-1,Math.floor(i/N)-1,2,2)
+ const owner=poses[id].coveredBy??id
+ if(templates)for(const [key,roof] of roofs){
+   if(key===owner||roof.right<mid(xs)-extent/2||roof.left>mid(xs)+extent/2||
+      roof.top>mid(zs)+extent/2||roof.bottom<mid(zs)-extent/2)continue
+   outline(roof.rings,'rgba(255,255,255,.7)')
+ }
+ outline(roofs.get(owner)?.rings??[],'#00ffff')
  for(const {line} of access)if(line){g.strokeStyle='#ffbb34';g.lineWidth=2;g.beginPath();for(const a of line)g.lineTo(...xy(a));g.stroke()}
  if(green){
    function mark(p,colour,r){
@@ -59,7 +83,7 @@ article{padding:0 0 1.4rem;border-top:1px solid #ced4c8;break-inside:avoid}
 section{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;align-items:center;max-width:750px}section.triple{grid-template-columns:1fr 1fr 1.6fr;max-width:none}
 img{width:100%}p{max-width:78ch} @media(max-width:690px){section,section.triple{grid-template-columns:1fr 1fr}img:nth-child(3){grid-column:span 2}}</style>
 <h1>Zborov · Street survey in 2026</h1>
-<p>${rows.length} records. North up, with no manual shifts. Cyan marks the roof projection in the survey export. Amber lines are inferred paths. Compare visible edges, allowing for tree cover, overhang and image displacement. Roof samples describe colour only.</p>
+<p>${review.length} records. ${templates?'Lowest edge contrast per numbered template. White outlines show neighboring roofs.':''} North up, with no manual shifts. Cyan marks the roof projection in the survey export. Amber lines are inferred paths. Compare visible edges, allowing for tree cover, overhang and image displacement. Roof samples describe colour only.</p>
 ${green?'<p>White dots mark existing trees. Lime dots mark restored canopy positions. Pink dots mark low planting inferred from textured vegetation near this building. Dots show model centres, not measured trunk positions.</p>':''}
 <p>Open any address in the Lab for the live model. Ground views show inferred façades and gardens. The orthophoto cannot verify them.</p>
 <p>Ortofotomozaika SR 2025 © GKÚ Bratislava, NLC · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · cropped and registered with model overlays. Footprints © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Height estimates derived from DMR 5.0 and DMP 1.0 © ÚGKK SR (CC BY 4.0).</p>
