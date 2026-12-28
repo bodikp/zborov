@@ -285,7 +285,12 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
     // projects as far south as the one on the first turn of the apse.
     const choirFace=(x,y)=>new Raycaster(new Vector3(x,y,0),new Vector3(0,0,-1))
       .intersectObject(church)[0];
+    // MP-180 way 972572156. Check the two surveyed wall lines away
+    // from the ends of the projecting buttresses.
     assert.match(choirFace(62.98,13).object.name,/ · dressedCourse$/);
+    assert(Math.abs(choirFace(62.98,13).point.z+3.58)<.002);
+    const angle=(4.30-3.76)/(70.04-67.71);
+    assert(Math.abs(choirFace(68.83,2.4).point.z+3.76+angle*(68.83-67.71))<.002);
     assert.match(choirFace(65.33,13).object.name,/ · glass$/);
     for(const x of [63.75,67.06])assert(Math.abs(choirFace(x,2).point.z+1.95)<.12);
     // West elevation in KE-WM-57760237. Four lights alternate with
