@@ -3,7 +3,7 @@ import {species} from './assets/vegetation/catalog.js';
 export const slovak = {
   Unspecified:'Neurčené', Activities:'Činnosti', Animals:'Zvieratá', Buildings:'Budovy', Components:'Stavebné prvky',
   Infrastructure:'Infraštruktúra', Landmarks:'Pamiatky', Materials:'Materiály', Objects:'Predmety',
-  People:'Ľudia', Vegetation:'Vegetácia', Examples:'Príklady', Slovakia:'Slovensko',
+  People:'Ľudia', Vegetation:'Vegetácia', Vehicles:'Vozidlá', Examples:'Príklady', Slovakia:'Slovensko',
   'Bardejov district':'Okres Bardejov', shared:'spoločné', undated:'bez dátumu', base:'základ',
   'Pecking grain':'Zobanie zrna', 'Raking hay':'Hrabanie sena', 'Table conversation':'Rozhovor pri stole',
   'Bay horse':'Hnedák', Beagle:'Bígl', 'Dairy cow':'Dojnica', Hens:'Sliepky',

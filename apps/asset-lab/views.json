@@ -25,6 +25,7 @@
     ]
   },
   "builders": {
+    "vehicle": ["motion"],
     "cast": [
       "face",
       "side"

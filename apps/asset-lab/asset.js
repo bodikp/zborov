@@ -1,7 +1,7 @@
 import {catalogue} from './packages/catalogue/usage.js';
 import {explorer} from './explorer.js';
 import {slovak} from './asset-labels.js';
-import {modes,viewsFor,supports,studyRoute,viewerKind} from './asset-views.js';
+import {libraryKind,modes,viewsFor,supports,studyRoute,viewerKind} from './asset-views.js';
 
 const $=id=>document.getElementById(id);
 const repo='https://github.com/bodikp/zborov/blob/main/';
@@ -127,7 +127,7 @@ function records(a,node){
 }
 async function library(){
   const [data,regional,config]=await Promise.all([fetchJSON('catalogue'),fetchJSON('regional'),fetchJSON('views')]);
-  const api=catalogue(data,regional),assets=data.index.assets;
+  const api=catalogue(data,regional),assets=data.index.assets.map(a=>({...a,kind:libraryKind(a)}));
   const ui=explorer(api,assets,{tr,el,link,repo,assetURL:url});
   const search=new Map(assets.map(a=>[a.id,normalize([a.id,...a.aliases??[],a.key,a.title,a.sk,slovak[a.title],
     a.kind,label(a.kind),a.location,label(a.location),a.era,...Object.keys(api.presets(a.id)),
@@ -157,7 +157,8 @@ async function library(){
       const group=el(list,'div',null,'group');
       el(group,'h3',label(kind)+' · '+rows.length);
       for(const a of rows){
-        const item=link(group,'',url(a.id));
+        const keepMotion=params.get('view')==='motion'&&a.kind==='Vehicles';
+        const item=link(group,'',url(a.id)+(keepMotion?'&view=motion':''));
         item.title=a.id;
         el(item,'strong',title(a));
         el(item,'small',[label(a.location),label(a.era)].join(' · '));
@@ -165,7 +166,7 @@ async function library(){
         item.onclick=e=>{
           if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
           e.preventDefault();browse(false);
-          navigate({id:a.id,tab:'',view:'',camera:'',preset:''},true);
+          navigate({id:a.id,tab:'',view:keepMotion?'motion':'',camera:'',preset:''},true);
           select(a);
         };
       }
@@ -234,6 +235,7 @@ async function library(){
         if(select.value==='compare'&&preview)saved={view,pose:preview.pose()};
         view=select.value;
         navigate({view:view==='model'?'':view,camera:''});
+        renderList();
         present();
       };
     }
@@ -242,6 +244,19 @@ async function library(){
   function present(){
     if(view==='compare')return comparison();
     navigate({camera:''});
+    if(view==='motion'){
+      ++request;
+      preview?.dispose();preview=null;
+      clear($('tools'));
+      const frame=el(clear(stage),'iframe');
+      frame.className='motion';
+      frame.title=title(current)+' · '+tr('Motion','Pohyb');
+      const key=api.get(current.id).entry.key;
+      frame.src='driving.html?embedded=asset&vehicle='+encodeURIComponent(key)+tr('','&lang=sk');
+      $('message').textContent=tr('Simulated motion · No operators or draft animals','Simulovaný pohyb · Bez vodičov a záprahu');
+      return;
+    }
+    stage.querySelector('iframe.motion')?.remove();
     if(editable)return draw();
     clear(stage);clear($('tools'));clear($('message'));
     const a=current;
@@ -282,7 +297,7 @@ async function library(){
     change();
   }
   async function draw(){
-    if(view==='compare')return;
+    if(view==='compare'||view==='motion')return;
     const token=++request,message=$('message');
     clear($('tools'));
     message.textContent=tr('Building model…','Pripravuje sa model…');

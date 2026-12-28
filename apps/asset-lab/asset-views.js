@@ -1,7 +1,7 @@
 // Only built-in modes can be enabled by a record. Mode names never become
 // module names, URLs, selectors or HTML. The model view is always present.
 export const modes={
-  model:['Model','Model'],front:['Front','Spredu'],side:['Profile','Zboku'],top:['Above','Zhora'],
+  model:['Model','Model'],motion:['Motion','Pohyb'],front:['Front','Spredu'],side:['Profile','Zboku'],top:['Above','Zhora'],
   face:['Head','Hlava'],crown:['Crown','Koruna'],trunk:['Trunk','Kmeň'],
   sphere:['Sphere','Guľa'],block:['Block','Kocka'],compare:['Photo comparison','Porovnanie s fotografiou']
 };
@@ -12,6 +12,7 @@ export function viewsFor(model,asset,config){
   const views=new Set(['model']);
   for(const key of [...extras,...config.builders[builder]??[],...model.views??[]]){
     if(!Object.hasOwn(modes,key))throw Error('Unknown Lab view '+key+' on '+model.id);
+    if(key==='motion'&&builder!=='vehicle')continue;
     if(['sphere','block'].includes(key)&&!['finishMaps','makeTile','surface','civicTile'].includes(builder))continue;
     if(['trunk','crown'].includes(key)&&builder!=='buildTree')continue;
     if(key==='face'&&builder!=='cast')continue;
@@ -51,3 +52,6 @@ export function landmarkRows(assets){
       cycles:a.cameras.some(c=>c.outputs.some(o=>o.renderer==='cycles'))};
   });
 }
+
+// Keep the stable object IDs and catalogue grouping for downstream consumers.
+export const libraryKind=asset=>asset.id.startsWith('object.vehicle.')?'Vehicles':asset.kind;

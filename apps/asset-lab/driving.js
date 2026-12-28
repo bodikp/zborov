@@ -14,6 +14,18 @@ const lineup=[
   ['roadster','Roadster bicycle',.36,64,90],
   ['handcart','Handcart',.19,110,90]
 ];
+const params=new URLSearchParams(location.search);
+const selected=lineup.find(row=>row[0]===params.get('vehicle'));
+if(!selected)throw Error('Unknown vehicle');
+const sk=params.get('lang')==='sk',tr=(en,slovak)=>sk?slovak:en;
+document.documentElement.lang=sk?'sk':'en';
+const phases=['Rozjazd','Zmena pruhu','Obrat vpravo','Dojazd','Prudké brzdenie','Státie','Cúvanie na miesto','Parkovanie','Výjazd','Obrat vľavo','Cieľ'];
+if(sk){
+  $('chase').textContent='Zozadu';$('all').textContent='Všetky';
+  $('play').textContent='Pauza';$('reset').title='Od začiatku';
+  for(const [id,name] of Object.entries({reset:'Od začiatku',phase:'Manéver',seek:'Čas v sekundách',rate:'Rýchlosť prehrávania'}))$(id).setAttribute('aria-label',name);
+  document.querySelector('nav').setAttribute('aria-label','Kamera');
+}
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(43,1,.04,1100);
 const canvas=document.querySelector('canvas');
 const context=canvas.getContext('webgl2',{antialias:true});
@@ -23,9 +35,9 @@ if(renderer){
   renderer.shadowMap.enabled=true;
   renderer.shadowMap.type=T.PCFSoftShadowMap;
 }else{
-  $('follow').textContent='Overhead';
-  document.querySelector('small').textContent='2D motion · Overhead renders · WebGL unavailable';
+  $('follow').textContent=tr('Overhead','Zhora');
 }
+canvas.setAttribute('aria-label',tr('Vehicle motion','Pohyb vozidla')+' · '+selected[1]);
 const controls=new OrbitControls(camera,canvas);
 controls.enablePan=false;
 controls.maxPolarAngle=1.52;
@@ -110,13 +122,12 @@ for(let i=0;i<170;i++){
 }
 posts(new T.ConeGeometry(6,21,9),0x405940,trees);
 const cars=[];
-for(const [key,name,s,x,z] of lineup){
-  $('loading').textContent='Preparing '+name+' · '+(cars.length+1)+' / 8';
+async function addVehicle([key,name,s,x,z]){
+  $('loading').textContent=tr('Loading ','Načítava sa ')+name+'…';
   await new Promise(resolve=>setTimeout(resolve,16));
-  $('model').add(new Option(name,key));
   const pad=new T.Group();pad.position.set(x,0,z);scene.add(pad);
   plane(pad,144*s,78*s,0,asphalt);
-  for(let j=-6;j<=6;j++)for(const side of [-1,1])cones.push([x+10*j*s,.35*s,z+side*33*s,s]);
+
   const path=course(s),car=rig(key,path);
   pad.add(car.root);
   const contact=plane(car.root,car.length*1.4,car.length*.6,.012,
@@ -130,10 +141,14 @@ for(const [key,name,s,x,z] of lineup){
   }
   cars.push({...car,pad,s,key,stamp,span,name});
 }
+await addVehicle(selected);
+for(const [,,s,x,z] of lineup){
+  for(let j=-6;j<=6;j++)for(const side of [-1,1])cones.push([x+10*j*s,.35*s,z+side*33*s,s]);
+}
 posts(new T.ConeGeometry(.23,.7,16),0xe16f28,cones);
 posts(new T.CylinderGeometry(.077,.119,.13,16),0xfff8ea,cones.map(([x,y,z,s])=>[x,y+.07*s,z,s]));
-$('model').disabled=false;
-tests.forEach(([name],i)=>$('phase').add(new Option(name,i)));
+
+tests.forEach(([name],i)=>$('phase').add(new Option(tr(name,phases[i]),i)));
 
 let active=cars[0],mode='follow',seconds=0,lap=0,playing=true,resetView=true;
 function view(next){
@@ -147,12 +162,20 @@ function view(next){
   Object.assign(sun.shadow.camera,{top:radius,bottom:-radius,left:-radius,right:radius});
   sun.shadow.camera.updateProjectionMatrix();
 }
-for(const id of ['all','follow','chase'])$(id).onclick=()=>view(id);
-$('model').onchange=()=>{
-  active=cars.find(car=>car.key===$('model').value);
-  view(mode==='all'?'follow':mode);
+for(const id of ['follow','chase'])$(id).onclick=()=>view(id);
+let loadingFleet=false;
+$('all').onclick=async()=>{
+  if(loadingFleet)return;
+  loadingFleet=true;
+  $('loading').hidden=false;
+  try{
+    for(const row of lineup)if(!cars.some(car=>car.key===row[0]))await addVehicle(row);
+    view('all');
+  }finally{
+    loadingFleet=false;
+  }
 };
-function play(on){playing=on;$('play').textContent=on?'Pause':'Play'}
+function play(on){playing=on;$('play').textContent=on?tr('Pause','Pauza'):tr('Play','Prehrať')}
 $('play').onclick=()=>play(!playing);
 $('seek').oninput=()=>{seconds=+$('seek').value;play(false)};
 $('reset').onclick=()=>{seconds=lap=0;resetView=true};
@@ -165,6 +188,9 @@ function resize(){
   }else{
     canvas.width=innerWidth*density;canvas.height=innerHeight*density;
   }
+  // Keep the vehicle centred in the unobstructed area above playback.
+  const shift=(document.querySelector('footer').offsetHeight-34)/2;
+  camera.setViewOffset(innerWidth,innerHeight,0,shift,innerWidth,innerHeight);
   camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
   resetView=true;
 }
@@ -178,7 +204,7 @@ function frame(now){
   if(seconds>=duration&&playing){seconds-=duration;lap++}
   for(const car of cars)car.p=car.drive(seconds,lap);
   const {p,body,length,s,key}=active;
-  const wide=mode==='all',factor=Math.max(1,1/camera.aspect);
+  const wide=mode==='all',factor=Math.max(1,1/camera.aspect,innerHeight/Math.max(100,innerHeight-110)*.82);
   if(wide)target.set(0,0,6);
   else body.localToWorld(target.set(0,key==='roadster'?.54:key==='handcart'?.58:1.45*s,0));
   if(resetView||mode==='chase'){
@@ -197,13 +223,13 @@ function frame(now){
   sun.position.copy(target).add(new T.Vector3(22,39,-18));
   $('speed').value=Math.abs(p.speed*3.6).toFixed(1)+' km/h';
   const angle=Math.round((key==='handcart'?p.a:p.steer)*180/Math.PI);
-  $('turn').value=key==='handcart'?angle+'° yaw':angle?Math.abs(angle)+'° '+(angle>0?'R':'L'):'Straight';
-  $('state').value=Math.abs(p.speed)<.001?'Stopped':p.speed<0?'Reverse':p.braking?'Braking':'Forward';
+  $('turn').value=key==='handcart'?angle+'° yaw':angle?Math.abs(angle)+'° '+(angle>0?tr('R','P'):tr('L','Ľ')):tr('Straight','Rovno');
+  $('state').value=Math.abs(p.speed)<.001?tr('Stopped','Stojí'):p.speed<0?tr('Reverse','Cúva'):p.braking?tr('Braking','Brzdí'):tr('Forward','Vpred');
   $('phase').value=p.phase;
   $('time').value=Math.floor(seconds)+' / 72 s';
   $('seek').value=seconds;
   if(renderer)renderer.render(scene,camera);else drawPlan();
-  $('loading').hidden=true;
+  $('loading').hidden=!loadingFleet;
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
@@ -213,7 +239,7 @@ requestAnimationFrame(frame);
 function drawPlan(){
   const c=plan,wide=mode==='all',chase=mode==='chase';
   const w=innerWidth,h=innerHeight;
-  const top=document.querySelector('header').getBoundingClientRect().bottom;
+  const top=document.querySelector('nav').getBoundingClientRect().bottom;
   const bottom=document.querySelector('footer').getBoundingClientRect().top;
   const centre=(top+bottom)/2,available=Math.max(90,bottom-top-24);
   const scale=wide?Math.min(w/316,available/238):

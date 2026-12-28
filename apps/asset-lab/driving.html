@@ -2,17 +2,12 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vehicle proving ground · Zborov Lab</title>
+<title>Vehicle motion · Zborov Lab</title>
 <link rel="stylesheet" href="driving.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
 <canvas aria-label="Three-dimensional vehicle test circuit"></canvas>
-<header>
-<a href="asset.html?q=vehicle">← Zborov Lab</a>
-<h1>Proving ground</h1>
-<select disabled id="model" aria-label="Vehicle"></select>
-</header>
 <nav aria-label="Camera"><button id="follow">Orbit</button><button id="chase">Chase</button><button id="all">All eight</button></nav>
-<div id="loading" role="status">Preparing eight vehicles…</div>
+<div id="loading" role="status">…</div>
 <footer>
 <div class="readings">
 <select id="phase" aria-label="Jump to manoeuvre"></select>
@@ -24,7 +19,17 @@
 <output id="time">0 / 72 s</output>
 <select id="rate" aria-label="Playback speed"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>2×</option></select>
 </div>
-<small>Simulated motion · No operators or draft animals · Trolley poles stowed</small>
+
 </footer>
-<script type="module" src="driving.js"></script>
+<script type="module">
+  const params=new URLSearchParams(location.search);
+  if(window===window.top||params.get('embedded')!=='asset'){
+    location.replace('asset.html?kind=Vehicles&id=object.vehicle.rto&view=motion'+(params.get('lang')==='sk'?'&lang=sk':''));
+  }else{
+    import('./driving.js').catch(error=>{
+      document.getElementById('loading').textContent=params.get('lang')==='sk'?'Pohyb nie je dostupný.':'Motion unavailable.';
+      console.error(error);
+    });
+  }
+</script>
 </html>

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {projectEvidence} from '../tools/asset-evidence.mjs';
-import {viewsFor,studyRoute,viewerKind,landmarkRows} from '../apps/asset-lab/asset-views.js';
+import {libraryKind,viewsFor,studyRoute,viewerKind,landmarkRows} from '../apps/asset-lab/asset-views.js';
 import defaults from '../apps/asset-lab/views.json' with {type:'json'};
 
 test('the asset gallery exposes only selected public inventory fields',()=>{
@@ -42,4 +42,17 @@ test('a new place, a draft and an activity require no menu edit',()=>{
   const study={lab:'life.html#1950'};
   assert.equal(viewerKind(activity,study),'study');
   assert.equal(studyRoute(activity,study),'life.html#1950/hen/body');
+});
+
+test('vehicle library entries inherit Motion without changing catalogue identities',()=>{
+  for(const key of ['ro','rto','tr14','c734','s1203','wagon','handcart','roadster']){
+    const asset={id:'object.vehicle.'+key,kind:'Objects',cameras:[]};
+    const model={id:asset.id,entry:{export:'vehicle',key}};
+    assert.equal(libraryKind(asset),'Vehicles');
+    assert.equal(asset.kind,'Objects');
+    assert.deepEqual(viewsFor(model,asset,defaults),['model','front','side','motion']);
+  }
+  const other={id:'object.chair',kind:'Objects',cameras:[]};
+  assert.equal(libraryKind(other),'Objects');
+  assert.deepEqual(viewsFor({...other,entry:{export:'createAsset'},views:['motion']},other,defaults),['model','front','side']);
 });
