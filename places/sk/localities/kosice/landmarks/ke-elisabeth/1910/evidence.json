@@ -1,5 +1,6 @@
 {
   "sources": [
+    {"id": "KE-WM-43629211", "use": "context", "notes": "North wall at the Rákóczi memorial", "limits": "The 2015 photograph cannot establish the memorial or grille in 1910."},
     {"id": "LM-KE01", "use": "support", "notes": "Post-1896 arrangement and 1906 crypt", "limits": "The parish dates construction, without dimensions or an inventory of fixtures."},
     {"id": "KE-WM-23233798", "use": "context", "notes": "Earlier interior geometry", "limits": "The plan predates the three to five aisle conversion."},
     {"id": "KE-HU-1376045", "use": "support", "notes": "Nave and organ as paired viewpoint candidates", "limits": "Catalogue dates bracket the target. The negatives may be older. Check the structural state before tracing."},
