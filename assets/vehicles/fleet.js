@@ -235,7 +235,7 @@ export function motorVehicle(key,moving=false){
   const cap=range(perimeter.length,i=>new T.Vector2(rp.getX(rp.count-1-i),rp.getZ(rp.count-1-i)));
   patch(new T.Shape(cap),(x,z)=>[x,top,z],van?paint:cream);
   loop(perimeter.map(([x,z])=>skin(x,lintel,z,.009)),.013*scale,chrome);
-  box([0,bottom+.155,0],length-.73,.31,width-1.05,dark);
+  box([0,bottom+.155,0],length-.73,.31,width-1.29,dark);
   box([0,radius+clearance+.01,0],length-.54,.048,width-.14,dark);
   // Window openings have rubber surrounds, opening lights and solid corner infill.
   function windowBay(fn,a,b,y0,y1,split=false,frame=trim,depth=.006){
