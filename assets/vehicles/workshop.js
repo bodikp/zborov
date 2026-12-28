@@ -105,7 +105,8 @@ export function buildVehicle(key,moving=false){
         const end=Math.max(0,(Math.abs(x)-l+.47)/.47);
         if(end>0){
           const q=Math.abs(z)/.843;
-          const setBack=(x>0?.176:.139)*q**4;
+          const bumper=x<0?1-T.MathUtils.smoothstep(y,.42,.68):0;
+          const setBack=(x>0?.176:.139+.056*bumper)*q**4;
           const tuck=x>0?.148*Math.max(0,(.4-y)/.24)**2+.064*Math.max(0,(y-.51)/.37)**2
             :.092*Math.max(0,(.39-y)/.24)**2;
           const sign=Math.sign(x);
@@ -909,7 +910,10 @@ export function buildVehicle(key,moving=false){
         :(suv?.024:.012)*Math.exp(-((v-.815)**2)*280);
       return d-inset(x)+ridge+(classic?.069:van?.024:.039)*Math.sin(pi*v)-.059*(1-v)**4;
     }
-    const lower=x=>Math.max(y0+(estate?.069*Math.max(0,(Math.abs(x)-1.841)/.489):0),...[f,b].map(v=>Math.abs(x-v)<r+.041?r+Math.sqrt((r+.041)**2-(x-v)**2):y0));
+    // Compensate for the rise of the belt at the rear arch. The front
+    // must retain its swept volume at full steering lock.
+    const opening=ax=>r+(estate&&ax===b?.027:.041);
+    const lower=x=>Math.max(y0+(estate?.069*Math.max(0,(Math.abs(x)-1.841)/.489):0),...[f,b].map(v=>Math.abs(x-v)<opening(v)?r+Math.sqrt(opening(v)**2-(x-v)**2):y0));
     const crown=classic?.089:van?.04:.056;
     // The rear door edge runs forward of the wheel arch as it approaches the sill.
     const tailCut=(x,v)=>estate&&Math.abs(x-tail)<.009?x+.659*(1-v)**.984:x;
@@ -1001,9 +1005,9 @@ export function buildVehicle(key,moving=false){
         const top=u=>waist-(estate&&u<0?.047:.116)*(Math.max(0,Math.abs(u)-l+.521)/.521)**2;
         skin(s,start,end,top);
         // Rolled lip, dark liner and the return into the wheel well.
-        surface(black,44,2,(u,v)=>[ax+(r+.04)*Math.cos(pi*u),r+(r+.04)*Math.sin(pi*u),s*(d+.018-.239*v)]);
+        surface(black,44,2,(u,v)=>[ax+(opening(ax)-.001)*Math.cos(pi*u),r+(opening(ax)-.001)*Math.sin(pi*u),s*(d+.018-.239*v)]);
         surface(suv?black:paint,48,6,(u,v)=>{
-          const radius=r+.036+(suv?.069:.032)*v;
+          const radius=opening(ax)-.005+(suv?.069:.032)*v;
           return [ax+radius*Math.cos(pi*u),r+radius*Math.sin(pi*u),s*(d+.024+.021*Math.sin(pi*v))];
         });
       }
@@ -1014,11 +1018,13 @@ export function buildVehicle(key,moving=false){
           // and the surround use the same boundary, including the rear elbow.
           const shell=(x,y,off=0)=>{
             const t=Math.max(0,Math.min(1,(y-waist)/(1.37-waist)));
-            return point(x,y,d+(highZ-d)*t+.01*Math.sin(pi*t)+off);
+            // Keep the base of the D pillar tangent to the shoulder.
+            const drop=T.MathUtils.smoothstep(x,back,back+.236);
+            return point(x,y,d+(highZ-d)*t+.01*Math.sin(pi*t)*drop+off);
           };
           surface(paint,28,7,(u,v)=>{
-            const x=back-.103+u*(tail-back+.103);
-            const y=waist-.062+.069*v;
+            const x=back-.108+u*(tail-back+.108);
+            const y=waist-.062+(.069-.011*T.MathUtils.smoothstep(back-x,0,.108))*v;
             return point(x,y,shoulder(x,y)+.001);
           });
           const outline=new T.Shape();
@@ -1026,7 +1032,7 @@ export function buildVehicle(key,moving=false){
           outline.lineTo(tail,waist);
           outline.lineTo(-1.223,1.37);
           outline.lineTo(roofB,1.417);
-          outline.lineTo(back-.114,waist-.04);
+          outline.lineTo(back-.012,waist);
           outline.closePath();
           const opening=new T.Path();
           opening.moveTo(-1.362,.952);
@@ -1412,18 +1418,31 @@ export function buildVehicle(key,moving=false){
           surface(red,12,4,(u,v)=>tail(q,u,.016-(q?.154:.054)*v));
         }
         // A triangular wrap around the rear quarter and a narrow bumper reflector.
-        surface(red,28,10,(u,v)=>{
+        const wrap=(u,v,h=0)=>{
           const x=-l-.025+(.198+.089*v)*u;
           const y=.657+.2*v-.018*u*v;
           const ridge=.021*Math.exp(-(((y-.809)/.047)**2));
           const side=.862-.049*(Math.max(0,Math.abs(x)-l+.324)/.324)**2+.039*Math.sin(pi*(y-.163)/.777)+ridge;
           const p=tail(1,v,.016);
           const blend=T.MathUtils.smoothstep(u,0,.26);
-          return [x,y,p[2]*(1-blend)+s*(side+.013)*blend];
+          return [x,y,p[2]*(1-blend)+s*(side+.013)*blend+s*h];
+        };
+        surface(red,28,10,(u,v)=>wrap(u,v));
+        // One swept reflector across the return, with a mitred inner tip.
+        surface(red,48,5,(u,v)=>{
+          const turn=Math.max(0,(u-.82)/.18);
+          return [-l-.052+.103*turn**2,.375+.054*v,
+            s*(.455+.036*v+(.384-.026*v)*u-.019*turn**2)];
         });
-        surface(red,24,5,(u,v)=>[-l-.052,.375+.054*v,s*(.469+.334*u+.029*v)]);
-        surface(red,16,4,(u,v)=>[-l+.124*u-.048,.375+.054*v,s*(.803+.029*v+.024*u)]);
         const ruby=material('rear reflector ribs',0x660406,.18,.25);
+        // Carry the facets into the side return, following the slant of
+        // the outer lens instead of terminating them on the rear face.
+        for(const v of [.058,.147,.832,.931]){
+          surface(ruby,24,2,(u,t)=>wrap(u,v+.016*t,.002));
+        }
+        for(let j=1;j<15;j++){
+          surface(ruby,2,8,(u,v)=>wrap((j+.12*u)/15,.184+.605*v,.001));
+        }
         // Stepped C-shaped light guides surrounding the reversing lens.
         for(const [inset,mat] of [[.048,ruby],[.103,red],[.153,ruby]]){
           const trace=(u,v)=>tail(u,v,.022+.012*inset);
