@@ -335,8 +335,9 @@ export function compose({materials=true,placed}={}){
   });
   const park=new T.Group();group.add(park);parts.Trees=park;
   plantTrees(park,trees,.08,i=>i===0?3.82:6.67+(i*47%11)*.43,placed);
-  portalLeaves(park);
-  return {group,parts,reflections,dispose(){
+  const foliage=portalLeaves(park);
+  return {group,parts,reflections,foliage,dispose(){
+    foliage.dispose();
     library?.dispose();
     finishes?.dispose();
     group.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
