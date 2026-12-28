@@ -9,7 +9,7 @@ target:
   coverage: 3
 ---
 
-# Škoda 706 RTO
+# Škoda 706 RTO · Autobus Škoda 706 RTO
 
 One stationary example for a Czechoslovak street around 1965. MTZ urban bus. Inspect the oval radiator, raked screen, split bumper, twin passenger doors and painted waist stripe.
 

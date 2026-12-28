@@ -9,7 +9,7 @@ target:
   coverage: 3
 ---
 
-# Škoda 14Tr
+# Škoda 14Tr · Trolejbus Škoda 14Tr
 
 One stationary example for a Czechoslovak street around 1988. Three-door urban trolleybus. Inspect pole shoes, roof resistors, retriever lines, step wells and divided windscreen. Use at a depot with collectors lowered.
 

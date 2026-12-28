@@ -9,7 +9,7 @@ target:
   coverage: 3
 ---
 
-# Škoda 1203
+# Škoda 1203 · Dodávka Škoda 1203
 
 One stationary example for a Czechoslovak street around 1975. Early glazed microbus. Inspect the sloped front, paired round lamps, side access, upright tailgate, narrow tyres and pressed belt line.
 

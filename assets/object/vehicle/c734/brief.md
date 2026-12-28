@@ -9,7 +9,7 @@ target:
   coverage: 3
 ---
 
-# Karosa C 734
+# Karosa C 734 · Autobus Karosa C 734
 
 One stationary example for a Czechoslovak street around 1988. Regional coach. Inspect paired entrance leaves before the front axle and amidships, underfloor bays, flat ends and waist stripes.
 

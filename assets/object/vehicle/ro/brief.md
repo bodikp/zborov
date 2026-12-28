@@ -9,7 +9,7 @@ target:
   coverage: 3
 ---
 
-# Škoda 706 RO
+# Škoda 706 RO · Autobus Škoda 706 RO
 
 One stationary example for a Czechoslovak street around 1955. Early urban version. Check the four folding leaves per entrance, split upright grille, unequal front and rear overhangs and rounded roof.
 
