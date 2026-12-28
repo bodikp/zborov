@@ -25,6 +25,12 @@ comparisons:
 
 Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options.
 
+## Targeted comparison at 796c0b3e
+
+General judge v1. Returning reviewer, previously exposed to the sources. No whole-asset rescore.
+
+Rear-left only. The black triangle is closed. In Cycles the shoulder now has a bright shelf above the lens and the corner looks indented below it. The source has a continuous painted shoulder. The flat red lens face and jagged seams still stand out in WebGL. The asphalt helps the contact area, though the shadow edge is too sharp. Accuracy 2 in both views, realism 2 in Cycles and 1 in WebGL. The other five cameras retain the last full comparison pending another complete review.
+
 ## Revised tailgate at 11758d55
 
 General judge v1, returning reviewer. Unmarked renders first, then photographs and the previous revision. Street exterior at 6–20 m remains at accuracy 2, Cycles realism 2, WebGL realism 1 and coverage 3. The tapered lid, larger opening, inclined glass and lamp returns read better. The held-back Erben 177 thumbnail had been seen before. Its flush fittings, diagonal plate recess and fine clear lens remain useful comparisons.

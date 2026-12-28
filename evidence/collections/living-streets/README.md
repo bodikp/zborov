@@ -167,3 +167,11 @@ The rear glass rake, upper lamp edge, lower reflector, roof aerial, rail ends an
 LS-MILORD-1898 is a side illustration from *Le Guide du Carrossier*. Read the caption at (142,902), 770 × 82 in the 1998 × 1110 scan. The 35 and 42½ inch wheels convert to 889 and 1079.5 mm. The Victoria uses 860 and 1100 mm, respectively 29 mm smaller and 20.5 mm larger. The rear to front ratio is therefore 1.279 against 1.214 in the print. The museum photograph gave a projected ratio of about 1.25 on the small inspection copy.
 
 The Milord has a deep U-shaped entry, a stirrup below the body and a higher rear hub. The folded hood, colour specification and shaft fittings belong to that design. Keep the current dimensions pending measurements of a matching Victoria. This comparison does not establish the wheelbase, validate the raised hood or place this carriage in Zborov.
+
+## Second museum carriage
+
+LS-MEXICO-2024 shows another carriage, in Mexico City. The caption does not identify it as the same design as the Cuernavaca example. The model at 796c0b3e was frozen before fitting this additional view. No surface or wheel was changed for it.
+
+Run `python tools/check-courtyard.py > /tmp/courtyard.json` and pass the pose file to `tools/render-vehicle-match.py` with `--camera courtyard`. The source is 4032 × 1908. The marks use the 1280 × 606 copy. Two posts and a rope cross the wheels. For the far front wheel only the right edge is clear, so its lower edge is approximate. A fit using near rims alone put the eye 0.58 m above ground, failing to reproduce the visible separation of the far wheels. Adding those two far marks gives 1.30 m. Both poses use a 26 mm equivalent focal length prior from EXIF.
+
+The second fit still misses the inner edges of the near front and rear rims by 30 and 26 pixels. The body step is higher in the rendering, the shafts extend beyond the frame and the stay crosses the hood differently. The repeated broad shape of the low entry, high box and raised three-bow outline supports a family resemblance. The uncertain camera and different wheel spacing rule out transferring dimensions. This is a diagnostic alongside the original Lab profile, excluded from calibration of the Victoria.

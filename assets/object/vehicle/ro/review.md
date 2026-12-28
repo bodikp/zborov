@@ -1,5 +1,5 @@
 ---
-revision: b75c87cc
+revision: 796c0b3e
 achieved:
   accuracy: 2
   realism: 2
@@ -14,6 +14,12 @@ comparisons:
 [Brief](brief.md) · [Selected evidence](evidence.json) · [Reference limits and checks](../../../../evidence/collections/transport/README.md)
 
 Keep object.vehicle.ro as a parked exterior example in the Asset Lab. No local service, plate or chassis attribution is established.
+
+## Targeted comparison at 796c0b3e
+
+General judge v1. Returning reviewer, previously exposed to the sources. No whole-asset rescore.
+
+The lining replaces much of the exposed red strip behind the seats in WebGL. Purple cab panes and an even red flank remain visible. In Cycles the dark glazing still obscures the handles. Both assessments are unchanged for the street camera. This recheck covers the glazing, lining and road surface.
 
 ## Urban interior at b75c87cc
 

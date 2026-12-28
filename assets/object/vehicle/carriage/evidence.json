@@ -11,6 +11,11 @@
       "limits": "Wheel staggering and exposed suspension only. This motorised carriage derivative cannot establish the horse shafts, seating or canopy."
     },
     {
+      "id": "LS-MEXICO-2024",
+      "use": "independent-check",
+      "limits": "Wheel-only diagnostic with tools/check-courtyard.py. The second museum example has a different hood stay and wheel spacing. The camera fit cannot establish metric accuracy."
+    },
+    {
       "id": "LS-MILORD-1898",
       "use": "support",
       "limits": "The 35 and 42½ inch wheels give a comparison for wheel size on a related carriage type. No shared wheelbase, hood geometry, colour or local identity assumed."

@@ -1,5 +1,5 @@
 ---
-revision: b4e9975f
+revision: 796c0b3e
 achieved:
   accuracy: null
   realism: null
@@ -14,6 +14,14 @@ comparisons:
 [Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
 Use the Victoria images for the tub, seating, canopy and suspension. The earlier motorised derivative has little bearing on these parts.
+
+## Targeted comparison at 796c0b3e
+
+General judge v1. Returning reviewer, previously exposed to the sources. No whole-asset rescore.
+
+In the profile view the softer contact shadows and asphalt help the wheels sit on the road. The rim wear still repeats and the lower leather folds look shallow in Cycles. In WebGL the mottled hood and smooth spokes give away the model. Both renderers retain accuracy 2 and realism 2 for this view.
+
+The separate LS-MEXICO-2024 check in the [fleet notes](../../../../evidence/collections/living-streets/README.md#second-museum-carriage) was performed after freezing geometry. It shows a comparable overall arrangement, with clear differences at the step, hinge and wheels. It is a comparison against another vehicle.
 
 ## Focused comparison at b4e9975f
 
