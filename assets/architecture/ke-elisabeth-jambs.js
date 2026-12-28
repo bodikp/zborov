@@ -1,7 +1,7 @@
 // Five canopies and their figures above the two door leaves, KE-WM-53024365.
 // The silhouettes, gestures and hem heights are distinct. The faces and
 // smaller attributes are interpretations at this scale.
-import {moulding} from './gothic.js';
+import {moulding,floralBoss} from './gothic.js';
 
 const stone='carvedStone',ivory=0xf5ecd6,pale=0xe5d9bf,shadow=0x95897a;
 const {PI,sin,cos}=Math;
@@ -91,4 +91,41 @@ export function doorStraps(f,side){
   }
   f.box(iron,edge,...xy(1.163,1.746),.293,.087,.269,.039);
   f.ring(iron,0xa58a59,...xy(1.163,1.74),.331,.064,.018,16);
+}
+
+// KE-WM-53024365 and 11083245. A flat head bridges the two vertical
+// branches. An open trefoil hangs below it, clear of the door leaves.
+export function doorHead(f,x){
+  const curve=(s,path,r=.032,d=.582)=>{
+    const at=t=>{
+      const [u,y]=path(t);
+      return [x+s*u,y];
+    };
+    moulding(f,stone,pale,at,d,r,16,8);
+    moulding(f,stone,ivory,at,d+r,.37*r,16,5);
+  };
+  for(const s of [-1,1]){
+    const outer=t=>[.817-.377*t*t,3.944+1.032*t];
+    for(let j=0;j<14;j++){
+      const edge=(t,d)=>{
+        const [u,y]=outer(t/14);
+        return [x+s*u,y,d];
+      };
+      f.quad(stone,shadow,edge(j,.248),edge(j+1,.248),edge(j+1,.551),edge(j,.551));
+    }
+    curve(s,outer,.052,.551);
+    curve(s,t=>[.895-.356*t*t,3.943+1.039*t],.029,.494);
+    curve(s,t=>[.412,4.445+.473*t],.035);
+    curve(s,t=>[.033+.379*t,4.903-.458*t*t],.035);
+    curve(s,t=>[.784-.384*t,3.967+.482*Math.sin(PI*t/2)],.038);
+    curve(s,t=>[.768-.261*t,4.038+.105*t+.099*sin(PI*t)],.026);
+    curve(s,t=>[.507+.066*sin(PI*t)-.103*t,4.143+.302*t],.026);
+    curve(s,t=>[.408-.318*t,4.442+.127*t+.091*sin(PI*t)],.028);
+    curve(s,t=>[.174*sin(2.59*t),4.721+.179*cos(2.59*t)],.029);
+    const u=x+s*.399;
+    f.box(stone,shadow,u,4.416,.487,.12,.117,.212);
+    floralBoss(f,stone,pale,u,4.392,.631,.094,7);
+    floralBoss(f,stone,ivory,u,4.384,.691,.063,5);
+  }
+  f.box(stone,pale,x,4.938,.537,.898,.074,.158);
 }

@@ -6,7 +6,7 @@ import {southGable,southWindow,southGallery,southPiers,southPortal} from './ke-e
 import {moulding,floralBoss,cuspedLight,ogee,piercedDiamond,romanHours,fourLightHead,drapedFigure} from './gothic.js';
 import {upperBay,southReturn,choirFacet,southLantern} from './ke-elisabeth-choir.js';
 import {westWindow,westGable,northGable,westPortal} from './ke-elisabeth-west.js';
-import {jambFigure,doorStraps} from './ke-elisabeth-jambs.js';
+import {jambFigure,doorStraps,doorHead} from './ke-elisabeth-jambs.js';
 import {judgment,panel} from './ke-elisabeth-relief.js';
 import {southSteps} from './ke-elisabeth-steps.js';
 import {belfry,arcade} from './ke-elisabeth-belfry.js';
@@ -220,29 +220,18 @@ function relief(batch,f){
   f.box(stone,trim,0,5.015,.508,4.048,.102,.487);
   f.box(stone,pale,0,5.108,.699,4.059,.08,.312);
   f.box(stone,base,0,4.927,.526,3.861,.063,.34);
-  for(const side of [-1,1]){
-    const x=side*1.03;
-    for(const sign of [-1,1]){
-      const arch=t=>[x+sign*.811*(2*Math.cos(t*pi/3)-1),3.94+1.06*Math.sin(t*pi/3)/.866];
-      for(let j=0;j<13;j++){
-        const a=arch(j/13),b=arch((j+1)/13);
-        f.quad(stone,base,[...a,.25],[...b,.25],[...b,.554],[...a,.554]);
-      }
-      moulding(f,stone,trim,arch,.549,.054,14);
-      moulding(f,stone,pale,t=>{const [x,y]=arch(t);return [x+sign*.064,y+.07*t];},.493,.033,14);
-      const arc=q=>[x+sign*(.525+.255*Math.cos(pi*q)),4.061+.273*Math.sin(pi*q)];
-      moulding(f,stone,trim,arc,.583,.048,12);
-      moulding(f,stone,pale,q=>[x+sign*.295*Math.sin(q*pi*.81),4.061+.737*q],.571,.048,14);
-      for(const [u,y] of [[.271,4.087]]){
-        const curl=t=>{
-          const a=t*pi*1.85,r=.127-.096*t;
-          return [x+sign*(u-r*Math.sin(a)),y+r*(Math.cos(a)-1)];
-        };
-        moulding(f,stone,pale,curl,.582,.034,11);
-      }
-      moulding(f,stone,pale,q=>[x+sign*(.123+.118*Math.cos(q*pi)),4.514+.207*Math.sin(q*pi)],.589,.029,9);
-      f.quad(stone,pale,[x,4.73,.529],[x+sign*.165,4.716,.529],[x+sign*.152,4.918,.529],[x,4.973,.529]);
+  // The vertical vine follows the trumeau into the lintel.
+  for(const s of [-1,1]){
+    f.box(stone,pale,s*.123,4.456,.648,.051,1.059,.137);
+    for(let j=0;j<8;j++){
+      const y=3.995+j*.129;
+      moulding(f,stone,trim,t=>[s*.084*Math.sin(pi*t),y+.131*t],.701,.017,8);
+      floralBoss(f,stone,pale,s*.057,y+.061,.714,.055,5);
     }
+  }
+  for(let i=-12;i<=12;i++)floralBoss(f,stone,pale,.114*i,5.104,.858,.062,6);
+  for(const side of [-1,1]){
+    doorHead(f,side*1.03);
     doorStraps(f,side);
   }
 }
@@ -260,8 +249,13 @@ function portal(batch,f,kind){
     identify(batch,'exterior.transept.north.portal.doors');
     for(const s of [-1,1]){
       const x=s*1.03;
-      f.arch('joinery',0x635650,x,.12,.23,1.56,4.88,1.04,.13,trim);
-      for(let i=-2;i<=2;i++)f.pane('joinery',0x291e18,x+i*1.56*.18,2.13,.26,.022,3.95);
+      f.box('joinery',0x52433a,x,2.537,.192,1.598,4.834,.087);
+      for(let i=-4;i<=4;i++){
+        const u=x+i*.175;
+        f.pane('joinery',[0x605048,0x55463e,0x65534a][(i+4)%3],u,2.531,.246,.163,4.816);
+        for(const v of [.44,1.47,2.77,4.217])
+          f.ring('metal',0x3a3230,u,v,.259,.014,.029,8);
+      }
     }
     identify(batch,'exterior.transept.north.portal');
     f.box(stone,pale,0,1.28,.39,.45,2.52,.46);
