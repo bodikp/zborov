@@ -14,6 +14,7 @@
     "check:views": "node tools/check-views.mjs",
     "review:light": "python3 tools/build-zborov.py --baseline --cycles",
     "review:planting": "node tools/review-planting.mjs",
+    "check:planting": "node tools/planting-coverage.mjs",
     "serve": "node tools/serve.mjs",
     "assets": "node tools/export-trees.mjs",
     "check:rooms": "node tools/check-rooms.mjs",

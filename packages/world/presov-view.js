@@ -1,3 +1,4 @@
+import {parkLawn} from '../../assets/scenes/presov-lawn.js';
 import {entranceShadows} from '../renderer/entrance-shadows.js';
 
 // The district study and guided visit share one daylight and glazing setup.
@@ -8,7 +9,8 @@ const entrances=entranceShadows([
 ].map(centre=>({centre,radius:48})));
 
 export const presovView={centre:[0,8,0],haze:.0028};
-export function presovScene(model){
+export function presovScene(model,grade){
+  model.groundCover={sample:parkLawn(grade),parent:model.parts['Hlavná']};
   model.shadowFocus=entrances;
   for(const probe of model.reflections)
     probe.radius=probe.mesh.parent.userData.assetId==='landmark.sk.presov.palac'?24:38;

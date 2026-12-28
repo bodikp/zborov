@@ -5,7 +5,7 @@ import {buildHouse} from '../architecture/house.js';
 import {chooseFamily,resolveHouse} from '../architecture/resolve.js';
 import {buildAnna} from '../architecture/dlha-luka.js';
 import {gardenTree} from '../vegetation/study-tree.js';
-import {grade,clearance,bridge,deckHeight} from '../../packages/world/dlha-luka.js';
+import {grade,clearance,bridge,deckHeight,distance} from '../../packages/world/dlha-luka.js';
 import survey from '../../places/sk/localities/dlha-luka/survey.json' with {type:'json'};
 import scene from '../../scenes/locations/dlha-luka/kostolna/2026/scene.json' with {type:'json'};
 
@@ -70,12 +70,27 @@ function terrain(group){
   mesh.computeVertexNormals();
   const grass=new T.Mesh(mesh,new T.MeshStandardMaterial({vertexColors:true}));
   grass.receiveShadow=true;group.add(grass);
+  // Interpolate the emitted triangles inside the two-metre grid, including
+  // the small offset below paving. The survey itself is not the mesh.
+  return (x,z)=>{
+    const u=(x-40)/2+192,v=(z+10)/2+157,i=Math.floor(u),j=Math.floor(v);
+    const a=u-i,b=v-j,k=j*xs.length+i;
+    const h=idx=>points.getY(idx);
+    return a+b<=1 ? h(k)*(1-a-b)+a*h(k+1)+b*h(k+xs.length)
+      : h(k+1+xs.length)*(a+b-1)+(1-a)*h(k+xs.length)+(1-b)*h(k+1);
+  };
 }
 
 function streets(batch){
+  const margins=[],paved=[];
   const {quad,box}=toolsFor(batch,ground);
   // Offset adjacent segments at their shared bisector to avoid open joins.
   function strip(line,width,y,c,offset=0,m='plain'){
+    for(let i=1;i<line.length;i++){
+      const a=line[i-1],b=line[i],r=width/2+Math.abs(offset)+.26;
+      if(Math.min(a[0],b[0])<130+r&&Math.max(a[0],b[0])>-40-r&&
+        Math.min(a[1],b[1])<36+r&&Math.max(a[1],b[1])>-90-r)paved.push({a,b,r});
+    }
     let prev;
     const normal=([a,b],[x,z])=>{
       const l=Math.hypot(x-a,z-b)||1;
@@ -152,6 +167,7 @@ function streets(batch){
     const opening=Math.min(l-2,3.5+seed(index)*.48*l);
     const tone=[0x535b49,0x704937,0x415650,0x414444][index%4];
     const side=index<5||index>=10?-1:1;
+    margins.push({x,z,a,b,l,opening,side});
     const apron=toolsFor(batch,(i,j,k)=>ground(x+i*a-k*b,j,z+i*b+k*a));
     for(let n=0;n<6;n++){
       const a=opening-1.6,b=opening+1.6,p=side*(n-1.5),q=p+side;
@@ -182,6 +198,16 @@ function streets(batch){
       quad('plain',0x332f29,p(j/10,0),p((j+1)/10,0),p((j+1)/10,.035),p(j/10,.035));
     }
   }
+  // Only dress the narrow public strip alongside the fitted fence runs.
+  // Keep the access openings clear even where the pavement is discontinuous.
+  return (x,z)=>{
+    for(const m of margins){
+      const t=(x-m.x)*m.a+(z-m.z)*m.b;
+      const d=((z-m.z)*m.a-(x-m.x)*m.b)*-m.side;
+      if(t<.2||t>m.l-.2||Math.abs(t-m.opening)<1.94||d<.28||d>2.1)continue;
+      if(!paved.some(p=>distance(x,z,p.a,p.b)<p.r))return 'verge';
+    }
+  };
 }
 
 function planting(group){
@@ -241,8 +267,11 @@ export function* properties(){
 
 export function compose({textured=true}={}){
   const group=new T.Group(),batch=construction(),library=textured?finishLibrary():null;
-  terrain(group);
-  streets(batch);
+  const height=terrain(group),cover=streets(batch);
+  const groundCover={parent:group,sample(x,z){
+    if(x< -40||x>130||z< -90||z>36)return;
+    return {height:height(x,z),cover:cover(x,z),cut:.67};
+  }};
   const {x,z,yaw}=scene.instances[0].transform;
   batch.part('anna');buildAnna(batch,frame(x,z,yaw));
   for(const {lot,house,eave,detail} of properties()){
@@ -255,5 +284,5 @@ export function compose({textured=true}={}){
   }
   batch.finish(group,library,{label:'Dlhá Lúka'});
   planting(group);
-  return {group,parts:{},dispose(){group.traverse(m=>{m.geometry?.dispose();m.material?.dispose()});library?.dispose?.()}};
+  return {group,groundCover,parts:{},dispose(){group.traverse(m=>{m.geometry?.dispose();m.material?.dispose()});library?.dispose?.()}};
 }

@@ -2,16 +2,14 @@ import * as T from 'three'
 import {frame} from '../../assets/architecture/components.js'
 import {construction} from '../../assets/architecture/batch.js'
 import {gardenShrub} from '../../assets/vegetation/garden.js'
-import {createField} from '../../assets/ground/field.js'
+import {createGroundCover} from '../../assets/ground/field.js'
 import {packCrown} from '../../assets/vegetation/crown.js'
 import {canopy} from '../../assets/vegetation/canopy.js'
 import {specimen} from '../../assets/vegetation/catalog.js'
 import {blockSize,selectLevel} from '../../assets/vegetation/leaf-clusters.js'
-import {grid,at} from './atlas.js'
+import {grid} from './atlas.js'
 import {hash,H} from './land.js'
 import {nearest} from './streetRoute.js'
-import {station} from './roads.js'
-import {obstructs} from './streetAccess.js'
 
 // Species are interpretations. Root coordinates and heights come directly
 // from the collision-filtered 2026 register, including the two lines at 027.
@@ -93,41 +91,10 @@ function template(kind,load,uniforms){
    t.scale=scale
  }
 }
-function verge(scope){
- const vertices=[],colors=[],ids=[]
- const start=scope==='pilot'?168:7,end=scope==='pilot'?320:678
- // The negative shoulder is opposite the raised sidewalk. Leave clear
- // gaps at entrances. Keep both bends of each blade in the same mesh.
- for(let i=start*22;i<end*22;i++){
-   const s=i/22
-   if(hash(i,3)<.35||hash(Math.floor(s/4),122)<.28)continue
-   const [u,v]=station(s,-4.18-hash(i,10)*1.4),[x,z]=at(u,v)
-   if(obstructs([u,v],.26))continue
-   const y=H(x,z)-.032
-   for(let j=0;j<6;j++){
-     const a=6.28*hash(i,j+11),h=.086+.135*hash(j,i),r=.014+.09*hash(i+j,8)
-     const dx=Math.sin(a),dz=Math.cos(a),first=vertices.length/3
-     for(const k of [0,.55,1])for(const sign of [-1,1]){
-       const t=sign*(.012-.011*k),l=r+h*k*k*.61
-       vertices.push(x+dx*l+dz*t,y+h*k,z+dz*l-dx*t)
-       const light=(.48+.6*k)*(.72+.44*hash(j,i))
-       colors.push(.139*light,.185*light,.033*light)
-     }
-     for(const p of [first,first+2])ids.push(p,p+1,p+2,p+1,p+3,p+2)
-   }
- }
- const g=new T.BufferGeometry()
- g.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
- g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.setIndex(ids);g.computeVertexNormals()
- const m=new T.Mesh(g,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}))
- m.receiveShadow=true
- return m
-}
-
 // Retain the compact plants in the static village. Cache additional shoots
 // in bounded cells. Their surface, seed and ground transform stay unchanged.
 function gardenDetail(root,{sample,beds}){
- const field=createField({sample,samples:[156,54,10]}),cells=new Map(),active=new Map()
+ const field=createGroundCover({sample}),cells=new Map(),active=new Map()
  root.add(field.root)
  const size=16,cell=x=>Math.floor(x/size),key=(x,z)=>x+','+z
  for(const bed of beds){
@@ -170,7 +137,6 @@ export function streetTrees(gardens,roots,scope,refresh,groundCover){
    return maps[name]
  }
  silhouettes(list,load,root)
- root.add(verge(scope))
  const detail=groundCover&&scope==='street'?gardenDetail(root,groundCover):null
  const orig=originals.map(o=>o.instanceMatrix.array.slice())
  const frustum=new T.Frustum(),matrix=new T.Matrix4(),sphere=new T.Sphere()

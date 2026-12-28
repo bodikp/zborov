@@ -1,3 +1,4 @@
+import { cameras } from './assets/scenes/viewpoints.js';
 import {present,displaySize,daylightPreset} from './rendering.js';
 import {eyeHeight} from './renderer/navigation.js';
 import './study.js';
@@ -256,7 +257,7 @@ function changeCanopy(mode) {
           target: orbit.target.clone(),
           rotation: camera.quaternion.clone(),
         };
-    select('scenes', entry.id, view, true, pose);
+    select('scenes', entry.id, view, true, pose, sceneShot);
   } else {
     plotSettings();
     updateLink();
@@ -323,10 +324,19 @@ function updateUI(switching) {
       segments('farmPose', Object.keys(farmViews).map(k=>[k,k]), '', key => inspectStreet(farmViews[key]));
     }
   }
+  $('sceneViews').hidden = !env || !!entry.study;
+  if (!$('sceneViews').hidden) {
+    const options = [['wide','Wide'],['walk','Eye level'],['close','Close']];
+    if (entry.street) options.push(['reverse','Reverse']);
+    segments('scenePose', options, sceneShot, key => {
+      if (!world || loading || suite.running) return;
+      sceneShot = key;
+      setView('orbit');
+    });
+  }
   $('streetNote').hidden = !entry.street;
   if (entry.street) {
     $('streetPhoto').href = entry.reference;
-    $('streetClose').textContent = entry.id === 'bend' ? 'Bank' : 'Gate';
     $('streetLite').hidden = !(software || renderer.cpu);
     $('streetLight').hidden = !$('streetLite').hidden;
     $('contactLight').checked = true;
@@ -439,6 +449,7 @@ function updateLink() {
       id +
       '/' +
       view +
+      (isWorld() && sceneShot !== 'wide' ? '/pose-' + sceneShot : '') +
       (isCast() ? castPath(entry,looks.get(entry.id)) : '') +
       (isMaterial() ? recipe(entry, view) : '') +
       (comparing ? '/compare' : plot() && state.mode !== 'cluster' ? '/' + state.mode : ''),
@@ -503,7 +514,8 @@ function facts() {
       ['Blades', fmt(patch.count)],
     ]);
 }
-async function select(type, id, next, keep = false, pose = null) {
+let sceneShot = 'wide';
+async function select(type, id, next, keep = false, pose = null, shot = 'wide') {
   growing?.abort();
   returnView=null;
   growing = new AbortController();
@@ -516,6 +528,8 @@ async function select(type, id, next, keep = false, pose = null) {
   entry = section.entries.find((x) => x.id === id) ?? section.entries[0];
   if (isCast() && !looks.has(entry.id)) looks.set(entry.id,readCast(entry));
   view = section.views.some(([k]) => k === next) ? next : section.views[0][0];
+  sceneShot = isWorld() && !entry.study && view === 'orbit' &&
+    (['walk','close'].includes(shot) || (entry.street && shot === 'reverse')) ? shot : 'wide';
   if (!hasPhoto()) comparing = false;
   if (isWorld()) lastScene = entry.id;
   else lastAsset = [type, entry.id];
@@ -812,6 +826,8 @@ function setView(next, custom) {
     return;
   }
   view = next;
+  if (view !== 'orbit') sceneShot = 'wide';
+  if (isWorld()) press('scenePose', view === 'orbit' ? sceneShot : '');
   dirty = true;
   meter.stop();
   nav.spin();
@@ -858,7 +874,7 @@ function frameCamera() {
     cy = portrait ? 0.57 : comparing ? 0.64 : 0.72;
   if (world) {
     nav.set(view, world.layout);
-    const [x, y, z, tx, ty, tz] = entry.start;
+    const [x, y, z, tx, ty, tz] = sceneShot === 'wide' ? entry.start : cameras(world.layout)[sceneShot];
     camera.position.set(x, y, z);
     orbit.target.set(tx, ty, tz);
     orbit.maxDistance = entry.length * 2 + 85;
@@ -891,7 +907,13 @@ function frameCamera() {
     }
     camera.lookAt(orbit.target);
     nav.set(view, world.layout);
-    if (view === 'orbit') orbit.update();
+    if (view === 'orbit') {
+      // Uphill viewpoints can look above the horizontal. Permit the authored
+      // angle without opening the entire terrain to below-ground orbits.
+      const offset = camera.position.clone().sub(orbit.target);
+      orbit.maxPolarAngle = Math.max(orbit.maxPolarAngle, new T.Spherical().setFromVector3(offset).phi);
+      orbit.update();
+    }
   } else if (patch?.tile) {
     nav.set('orbit');
     surfaceFrame(patch, view, camera, orbit);
@@ -1255,12 +1277,6 @@ function inspectStreet(pose) {
   dirty = false;
   invalidate();
 }
-$('streetStart').onclick = () => inspectStreet(entry.start);
-$('streetClose').onclick = () => inspectStreet(entry.close);
-$('streetReverse').onclick = () => {
-  if (!world || !entry.street) return;
-  inspectStreet([world.layout.route(-12),1.85,-12,world.layout.route(1),.54,1]);
-};
 $('contactLight').onchange = e => {
   if (!world?.volume) return;
   world.volume.userData.amount.value = Number(e.target.checked);
@@ -1268,6 +1284,7 @@ $('contactLight').onchange = e => {
 };
 $('reset').onclick = () => {
   focus = null;
+  sceneShot = 'wide';
   setView(isMaterial() ? view : section.views[0][0]);
 };
 document.addEventListener('keydown', (e) => {
@@ -1449,7 +1466,7 @@ async function route() {
   }
   if (id === 'materials') readRecipe(materials.entries.find(f => f.id === a), recipe);
   deepLink(id, recipe.join('/'));
-  const mode = recipe[0];
+  const mode = recipe.find(k => !k.startsWith('pose-'));
   if (['profiles', 'benchmark', 'lod', 'canopy'].includes(id)) openTest(id);
   if (id === 'scenes' && supportsCanopy(a))
     state.mode = mode === 'classic' || (mode === 'reference' && !renderer?.cpu) ? mode : 'cluster';
@@ -1464,7 +1481,8 @@ async function route() {
     if (entry.id === a && craft?.root) craft.showPlate?.(b.slice(7));
   } else if (category(id)) {
     if(id!=='materials'&&id!=='scenes')comparing=false;
-    await select(id, a, b);
+    const shot = recipe.find(k => k.startsWith('pose-'))?.slice(5);
+    await select(id, a, b, false, null, shot);
   } else await select('trees', 'oak', 'tree');
   if (saved?.hash===location.hash && !loading) {
     collapsed=saved.collapsed;

@@ -1,5 +1,6 @@
 // Ground colour follows shade under mapped trees, worn grass along the path
 // and irregular patches of dry turf. The planting and apron are estimates.
+import {lawnSampler} from '../ground/lawn.js';
 import {ShapeUtils,Vector2} from 'three';
 import {trees,promenade} from '../../places/sk/localities/presov/plan.js';
 
@@ -13,9 +14,11 @@ function distance(x,z){
   return d;
 }
 
+const outline=[[16,63],[49,46],[51,47],[80,115],[70,120],[56,125],[15,65]];
+export const parkLawn = grade => lawnSampler([outline],{
+  grade,height:.075,exclude:(x,z)=>Math.hypot(x-49.7,z-86.61)<7.1||distance(x,z)<1.48
+});
 export function lawn(b){
-  const outline=[[16,63],[49,46],[51,47],[80,115],[70,120],[56,125],[15,65]];
-  const apron=(x,z)=>Math.hypot(x-49.7,z-86.61);
   function shade([x,,z]){
     let d=6;
     for(const [a,c] of trees)d=Math.min(d,Math.hypot(x-a,z-c));
@@ -44,22 +47,6 @@ export function lawn(b){
     q(6.84,.104,6.87,.074,'bandStone',0x685444);
   }
 
-  let state=45;
-  const rand=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296);
-  for(let i=0;i<3400;i++){
-    const z=54+rand()*51,x=15+rand()*55;
-    if(x<16+(z-63)*.69||x>50+(z-47)*.42||z<64-(x-16)*.515)continue;
-    const r=apron(x,z),edge=distance(x,z);
-    if(r<7||edge<1.4)continue;
-    const t=rand(),colour=t<.15?0xb39e54:t<.51?0x63802d:0x819637;
-    const size=(.025+rand()*.055)*(edge<2||r<7.4?1.5:1);
-    for(let j=0;j<6;j++){
-      const a=rand()*6.283,dx=Math.cos(a),dz=Math.sin(a);
-      const u=x+rand()*.18-.09,v=z+rand()*.18-.09,h=size*(.55+rand()*.68);
-      const p=[u,.074,v],q=[u-.013*dz,.074,v+.013*dx],tip=[u+h*dx,.075+h,v+h*dz];
-      b.quad('turf',colour,p,q,tip,tip,.46);
-    }
-  }
 }
 
 // Clipped evergreens in PO-WM-186115445. Vary spray length around each

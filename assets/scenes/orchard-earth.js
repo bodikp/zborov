@@ -1,3 +1,4 @@
+import { irregularGrain } from '../ground/grain.js';
 import * as T from 'three';
 import { random } from '../vegetation/geometry.js';
 import { coverAt } from './plots.js';
@@ -180,6 +181,7 @@ export function createEarth(layout, { cpu = false } = {}) {
   const root = new T.Group();
   root.name = 'Sod and cart track';
   const [field, road] = grains(cpu);
+  irregularGrain(field);
   const verge = tile / 2;
   const bank = axis(verge, cpu ? 0.93 : 0.38, width / 2 + 4);
   const half = axis(0, cpu ? 0.76 : 0.2, length / 2 + 5);

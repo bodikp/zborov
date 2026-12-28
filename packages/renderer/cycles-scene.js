@@ -98,6 +98,7 @@ export async function exportScene({scene,camera:c,land,sky,renderer:R},write){
    const g=o.geometry,m=o.material,a=g.attributes
    if(!m||!a.position||!m.visible||m.opacity<.08)return
    if(m.isShaderMaterial||Array.isArray(m)){skipped.add(o.name||m.type||'material groups');return}
+   if(m.userData?.contactDecal)return
    const terrain=land&&(o===land||o.parent===land)
    const inst=o.isInstancedMesh?o.count:g.isInstancedBufferGeometry?g.instanceCount:1
    const n=a.position.count,start=g.drawRange.start,k=Math.min(g.drawRange.count,(g.index?.count??n)-start)
@@ -146,7 +147,12 @@ export async function exportScene({scene,camera:c,land,sky,renderer:R},write){
      roughness:texture(m.roughnessMap),metalness:texture(m.metalnessMap),
      bump:m.normalScale?.toArray(),emission:m.emissive?.clone().multiplyScalar(m.emissiveIntensity).toArray(),
      terrain:!!terrain}
-   groups.push({n:remap.size,k,inst,name:o.name,smooth:!!a.normal&&!m.flatShading,material})
+   // Preserve per-instance UV windows on sliced foliage. Do not duplicate
+   // a texture or material for every tree.
+   const {cols,rows,atlasInset}=o.userData
+   const atlas=a.corner&&cols&&rows&&atlasInset!=null
+     ? {cols,rows,inset:atlasInset,corners:Array.from(a.corner.array.subarray(0,inst*2))}:undefined
+   groups.push({n:remap.size,k,inst,atlas,name:o.name,smooth:!!a.normal&&!m.flatShading,material})
    parts.push(verts,ids,trans)
  })
  const info={view,lights,groups,exposure:R.toneMappingExposure,sky:texture(sky??scene.environment),

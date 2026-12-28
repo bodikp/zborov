@@ -5,9 +5,14 @@ import {execFileSync} from 'node:child_process';
 import {resolve,join,sep} from 'node:path';
 import {appendFileSync,existsSync,mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
+import {cameras} from '../assets/scenes/viewpoints.js';
+import {studies as scenes, studyLayout} from './planting-coverage.mjs';
 const {chromium}=createRequire(import.meta.url)('playwright');
 const root=resolve('dist'),out=resolve('exports/planting');
-const scenes=['garden','orchard','grove'];
+const shot=process.argv.find(a=>a.startsWith('--shot='))?.split('=')[1]??'wide';
+assert(['close','walk','wide'].includes(shot));
+const profile=process.argv.find(a=>a.startsWith('--profile='))?.split('=')[1]??'balanced';
+assert(['light','balanced','crisp'].includes(profile));
 const selected=process.argv.slice(2).filter(a=>!a.startsWith('--'));
 const cycles=process.argv.includes('--cycles');
 mkdirSync(out,{recursive:true});
@@ -16,6 +21,8 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/
 try {
   for(const id of selected.length?selected:scenes){
     assert(scenes.includes(id));
+    const pose=cameras(studyLayout(id))[shot];
+    const stem=[id,shot==='wide'?'':shot,profile==='balanced'?'':profile].filter(Boolean).join('-');
     const page=await browser.newPage({viewport:{width:1100,height:700}});
     const tmp=mkdtempSync(join(out,'transfer-'));
     try{
@@ -34,12 +41,13 @@ try {
           return route.fulfill({path:resolve('packages/renderer/cycles-scene.js')});
         if(!existsSync(f))return route.abort();
         if(u.pathname!=='/viewer.js')return route.fulfill({path:f});
-        const src=readFileSync(f,'utf8').replace('function render(time, measured = false, freezeGrass = false) {','$& state.wind=0;');
+        const src=readFileSync(f,'utf8')
+          .replace('function render(time, measured = false, freezeGrass = false) {','$& state.wind=0;');
         const present='output = present(renderer,scene,camera,!!world);';
         assert(src.includes(present)&&src.includes('wind: 0.27'));
         return route.fulfill({contentType:'text/javascript',body:src.replace('wind: 0.27','wind: 0').replace(present,present+`
           if(world && !window.capture && !world.trees.pending){
-            window.capture={id:entry.id, size:[canvas.width,canvas.height], wind:state.wind,
+            window.capture={id:entry.id,eye:camera.position.toArray(),target:orbit.target.toArray(),fov:camera.fov, size:[canvas.width,canvas.height], wind:state.wind,
               triangles:renderer.info.render.triangles, calls:renderer.info.render.calls,
               image:canvas.toDataURL()};
             window.transfer=async()=>{
@@ -48,14 +56,18 @@ try {
             };
           }`)});
       });
-      await page.goto('http://lab.test/?profile=balanced#scenes/'+id+'/orbit',{timeout:600000});
+      await page.goto('http://lab.test/?profile='+profile+'#scenes/'+id+'/orbit/pose-'+shot,{timeout:600000});
       await page.waitForFunction(()=>!!window.capture,null,{timeout:600000});
       const {image,...report}=await page.evaluate(()=>window.capture);
+      Object.assign(report,{profile,shot});
       assert.equal(report.id,id);
+      assert.equal(await page.locator('#scenePose [aria-pressed=true]').getAttribute('data-value'),shot);
+      assert(report.eye.every((x,i)=>Math.abs(x-pose[i])<.001),'Camera moved off preset');
+      assert(report.target.every((x,i)=>Math.abs(x-pose[i+3])<.001),'Target moved off preset');
       assert.equal(report.wind,0);
       assert(report.triangles>1000);
       assert.deepEqual(errors,[]);
-      writeFileSync(join(out,id+'-live.png'),Buffer.from(image.split(',')[1],'base64'));
+      writeFileSync(join(out,stem+'-live.png'),Buffer.from(image.split(',')[1],'base64'));
       console.log(id,report);
       if(cycles){
         const job=await page.evaluate(()=>window.transfer());
@@ -63,10 +75,10 @@ try {
         writeFileSync(join(tmp,'scene.json'),JSON.stringify({...job,size:report.size,offCameraMargin:12}));
         await page.close();
         execFileSync(process.env.BLENDER||'blender',['-b','--factory-startup','--python-exit-code','1',
-          '-P','tools/render-transfer.py','--',tmp,join(out,id+'-cycles.png')],{stdio:'inherit'});
+          '-P','tools/render-transfer.py','--',tmp,join(out,stem+'-cycles.png')],{stdio:'inherit'});
         report.cycles=JSON.parse(readFileSync(join(tmp,'checks.json')));
       }
-      writeFileSync(join(out,id+'.json'),JSON.stringify(report,null,2));
+      writeFileSync(join(out,stem+'.json'),JSON.stringify(report,null,2));
     }finally{
       if(!page.isClosed())await page.close();
       rmSync(tmp,{recursive:true,force:true});

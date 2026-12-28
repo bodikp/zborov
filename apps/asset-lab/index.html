@@ -252,13 +252,11 @@
                   <p>Regional comparisons. Layout, materials and repairs are hypothetical.</p>
                 </div>
               </div>
+              <div id="sceneViews" hidden>
+                <div class="label">Viewpoint</div>
+                <div class="segments" id="scenePose" aria-label="Scene viewpoints"></div>
+              </div>
               <div id="streetNote" hidden>
-                <div class="label">Inspect street</div>
-                <div class="segments" id="streetPose" aria-label="Street viewpoints">
-                  <button type="button" id="streetStart">Street</button>
-                  <button type="button" id="streetClose">Gate</button>
-                  <button type="button" id="streetReverse">Reverse</button>
-                </div>
                 <label id="streetLight"><input type="checkbox" id="contactLight" checked> Contact shading</label>
                 <span id="streetLite" hidden>Reduced detail on software graphics. </span>
                 Estimated widths and illustrative houses.
@@ -375,6 +373,8 @@
               <option value="garden">Village garden</option>
               <option value="orchard">Orchard</option>
               <option value="grove">Meadow and verge</option>
+              <option value="river">Riverbank</option>
+              <option value="forest">Castle forest</option>
               <option value="bays">Construction bays</option>
               <option value="snp">SNP street</option>
             </select>

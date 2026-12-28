@@ -18,7 +18,7 @@ s = bpy.context.scene
 setup(s, float(np.log2(job['exposure'])))
 s.render.resolution_x, s.render.resolution_y = width, height
 s.cycles.samples = int(os.environ.get('SAMPLES', 16))
-s.cycles.max_bounces, s.cycles.diffuse_bounces, s.cycles.transparent_max_bounces = 5, 3, 12
+s.cycles.max_bounces, s.cycles.diffuse_bounces, s.cycles.transparent_max_bounces = 5, 3, 64 if any(g.get("atlas") for g in job["groups"]) else 12
 s.cycles.use_adaptive_sampling = True
 s.cycles.adaptive_threshold = .025
 external = bool(os.getenv('OIDN_LIBRARY'))
@@ -142,7 +142,15 @@ def material(q):
             check.inputs[1].default_value = q['cut']
             link(tex.outputs[1], check.inputs[0])
             link(check.outputs[0], bs.inputs['Alpha'])
-    link(base, bs.inputs['Base Color'])
+    if q.get('unlitAtlas'):
+        # These cards are already lit. Applying directional shading again
+        # turns a side-on view black. Only the camera sees their baked light.
+        link(base, bs.inputs['Emission Color'])
+        link(new('ShaderNodeLightPath').outputs['Is Camera Ray'], bs.inputs['Emission Strength'])
+        bs.inputs['Base Color'].default_value = (0., 0., 0., 1.)
+        bs.inputs['Specular IOR Level'].default_value = 0.
+    else:
+        link(base, bs.inputs['Base Color'])
     bs.inputs['Alpha'].default_value = q['opacity']
     if q['normal']:
         normal = new('ShaderNodeNormalMap')
@@ -178,9 +186,14 @@ def build(group, stream):
     if not len(faces) or k % 3:
         return 0
     transforms = data[:, :16].reshape(-1, 4, 4).transpose(0, 2, 1)[:, :3, :]
+    atlas = group.get('atlas')
+    if atlas:
+        corners = np.asarray(atlas['corners'], dtype='f').reshape(instances, 2)
     if instances > 1:
         active = np.abs(transforms[:, :, :3]).sum((1, 2)) > .000001
         data, transforms = data[active], transforms[active]
+        if atlas:
+            corners = corners[active]
     if not len(data):
         return 0
     basis = transforms[:, :, :3]
@@ -213,14 +226,19 @@ def build(group, stream):
     paint = mesh.color_attributes.new(name='Paint', type='FLOAT_COLOR', domain='POINT')
     paint.data.foreach_set('color', colors.ravel())
     if any(group['material'].get(k) for k in ('normal','color','roughness','metalness')):
-        mesh.uv_layers.new().data.foreach_set('uv', vertices[used[loops] % n, 6:8].copy().ravel())
+        uv = vertices[used[loops] % n, 6:8].copy()
+        if atlas:
+            inset = atlas['inset']
+            uv = corners[used[loops] // n] + (inset + uv*(1-2*inset)) / np.array(
+                [atlas['cols'], atlas['rows']], dtype='f')
+        mesh.uv_layers.new().data.foreach_set('uv', uv.ravel())
     if group['smooth']:
         # A hidden or flattened instance may have a singular transform.
         normal_matrix = np.linalg.pinv(basis).transpose(0, 2, 1)
         normals = np.einsum('ijk,ik->ij', normal_matrix[used // n], vertices[used % n, 8:11])
         mesh.polygons.foreach_set('use_smooth', np.ones(len(ids), dtype=bool))
         mesh.normals_split_custom_set_from_vertices(orient(normals))
-    mesh.materials.append(material(group['material']))
+    mesh.materials.append(material(dict(group['material'], unlitAtlas=bool(atlas))))
     add('Geometry', mesh)
     return len(ids)
 

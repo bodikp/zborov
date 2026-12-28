@@ -1,7 +1,8 @@
 import * as T from 'three';
 import { landscape } from './assets/scenes/landscapes.js';
 import { random } from './assets/vegetation/geometry.js';
-import { createField } from './assets/ground/index.js';
+import { createGroundCover } from './assets/ground/field.js';
+import { irregularGrain } from './assets/ground/grain.js';
 import { forest, residentStand } from './forest.js';
 
 import { createEarth } from './assets/scenes/orchard-earth.js';
@@ -55,12 +56,12 @@ function surface(root, layout, cpu) {
   }
   const w = Math.max(140, width * 1.25),
     l = Math.max(140, length * 1.25);
-  const turf = new T.MeshLambertMaterial({ map, vertexColors: true });
+  const turf = irregularGrain(new T.MeshLambertMaterial({ map, vertexColors: true }));
   grid(
     w,
     l,
-    valley ? (cpu ? 132 : 240) : river ? 155 : 106,
-    valley ? (cpu ? 132 : 240) : river ? 250 : 150,
+    valley ? (cpu ? 132 : 240) : river ? 310 : dense && !cpu ? 380 : 106,
+    valley ? (cpu ? 132 : 240) : river ? 480 : dense && !cpu ? 420 : 150,
     (x, z) => {
       const d = Math.abs(x - route(z)),
         bank = river && d < 8.1;
@@ -79,7 +80,7 @@ function surface(root, layout, cpu) {
   // Curved ribbons follow the path or stream. Mottled wheel tracks and a
   // centre strip keep the track readable from ground level.
   if (river) {
-    grid(
+    const water = grid(
       14,
       l,
       24,
@@ -91,6 +92,12 @@ function surface(root, layout, cpu) {
       },
       new T.MeshPhongMaterial({ vertexColors: true, specular: 0xaad7e0, shininess: 28 }),
     );
+    water.name='Street · water';
+    const {uv,position}=water.geometry.attributes;
+    for(let i=0;i<uv.count;i++){
+      const z=position.getZ(i);
+      uv.setXY(i,.5+(position.getX(i)-route(z))/14,z);
+    }
   } else {
     grid(
       halfRoad * 2,
@@ -98,15 +105,15 @@ function surface(root, layout, cpu) {
       14,
       Math.max(130, Math.min(460, length)),
       (dx, z) => {
-        const x = route(z) + dx,
+        const x = route(z) + dx * (dense ? .92+.045*Math.sin(z*2.7)+.04*Math.cos(6*z+dx) : 1),
           t = Math.abs(dx / halfRoad);
-        const c = color(0xc7ab80).lerp(
+        const c = color(dense?0x937450:0xc7ab80).lerp(
           color(ground),
-          t > 0.9 ? 0.57 : t < 0.23 && id !== 'street' ? 0.43 : 0.04,
+          dense ? Math.min(1,t**6+.18*rng()) : t > 0.9 ? 0.57 : t < 0.23 && id !== 'street' ? 0.43 : 0.04,
         );
         return [
           x,
-          elevation(x, z) + (valley ? 0.29 : dense ? 0.12 : 0.035),
+          elevation(x, z) + (valley ? 0.29 : dense ? 0.057 : 0.035),
           z,
           c.multiplyScalar(rng(0.83, 1.08)),
         ];
@@ -313,11 +320,10 @@ export async function makeWorld(def, scene, sun, cpu = false, textures, streamin
   const trees = def.id === 'grove' && !cpu ? await residentStand(layout,streaming?.signal) : await forest(layout, textures, streaming);
   const meadow = def.id === 'grove';
   if(meadow) layout.managedCover=true;
-  const field = meadow ? createUnderstory(layout,{cpu}) : createField({ sample: layout.sample }),
+  const field = meadow ? createUnderstory(layout,{cpu}) : createGroundCover({ sample: layout.sample, cpu }),
     root = new T.Group();
-  let roadside,volume,water,panorama;
+  let volume,water,panorama;
   const dispose = () => {
-    roadside?.dispose();
     volume?.dispose();
     panorama?.dispose();
     water?.dispose();
@@ -343,8 +349,8 @@ export async function makeWorld(def, scene, sun, cpu = false, textures, streamin
     }
   } else if (def.street) {
     try {
-      const [{ streetSurface }, { frontages }, { verge }] = await Promise.all([
-        import('./assets/scenes/street-surface.js'), import('./assets/scenes/frontages.js'), import('./assets/scenes/verge.js')
+      const [{ streetSurface }, { frontages }] = await Promise.all([
+        import('./assets/scenes/street-surface.js'), import('./assets/scenes/frontages.js')
       ]);
       await streetSurface(root, layout, cpu, streaming?.signal);
       streaming?.signal?.throwIfAborted();
@@ -355,7 +361,6 @@ export async function makeWorld(def, scene, sun, cpu = false, textures, streamin
         panorama = await daylightSky();
         streaming?.signal?.throwIfAborted();
       }
-      roadside = verge(root, layout, cpu);
     } catch (e) {
       dispose();
       throw e;
@@ -365,12 +370,16 @@ export async function makeWorld(def, scene, sun, cpu = false, textures, streamin
       if(!cpu) panorama=await daylightSky();
       root.add(createEarth(layout,{cpu}), plantMargins(layout));
       shelterbelt(root,layout,cpu);
-    } else surface(root, layout, cpu);
+    } else {
+      surface(root, layout, cpu);
+      if(def.id==='forest'||def.id==='river') root.add(plantMargins(layout));
+      if(!cpu && def.id==='river') water=(await import('./assets/scenes/stream.js')).streamReflection(root,.015);
+      if(!cpu && (def.id==='river'||def.id==='forest')) panorama=await daylightSky();
+    }
     landmarks(root, layout);
   }
   const sky = atmosphere(root, scene, sun, panorama);
   root.add(trees.root, field.root);
-  let previousBlades = 0;
   return {
     layout,
     water,
@@ -382,11 +391,8 @@ export async function makeWorld(def, scene, sun, cpu = false, textures, streamin
       sky(camera, state);
       if(meadow) scene.fog.density *= 3.1;
       if (def.street) scene.fog.density = state.weather === 'mist' ? .023 : .006;
-      field.stats.blades -= previousBlades;
       if(meadow) field.update(time,state.wind,state.grass);
       else field.update(camera, time, state.wind, state.grass, freezeGrass);
-      previousBlades = roadside?.update(time, state) ?? 0;
-      field.stats.blades += previousBlades;
       return trees.update(camera, time, state);
     },
     dispose,

@@ -1,3 +1,4 @@
+import {createGroundCover} from '../../assets/ground/field.js';
 import {worldView} from './view.js';
 import {outdoorLighting} from './lighting.js';
 import {urbanSky} from './sky.js';
@@ -55,6 +56,8 @@ export function streetView(canvas,onLoss,{compose,centre,lights=[],sunVector=[15
     bias:sky?-.000066:-.00018,normalBias:sky?.048:.11,
   });
   const model=compose();
+  const cover=model.groundCover && createGroundCover(model.groundCover);
+  if(cover) model.groundCover.parent.add(cover.root);
   model.group.updateMatrixWorld();
   scene.add(...lights,model.group);
   const controls=new OrbitControls(camera,canvas);
@@ -139,6 +142,7 @@ export function streetView(canvas,onLoss,{compose,centre,lights=[],sunVector=[15
         gl.deleteSync(fence);
         fence=null;
       }
+      cover?.update(camera);
       reflect();
       focusShadow();
       model.foliage?.select(camera);
@@ -189,7 +193,7 @@ export function streetView(canvas,onLoss,{compose,centre,lights=[],sunVector=[15
       observer.disconnect();controls.dispose();
       canvas.removeEventListener('webglcontextlost',onLoss);
       for(const probe of probes.values())probe.renderTarget.dispose();
-      effect?.dispose();backdrop?.dispose();model.dispose();view.dispose();
+      cover?.dispose();effect?.dispose();backdrop?.dispose();model.dispose();view.dispose();
     }
   };
 }

@@ -747,30 +747,47 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
    paved.length=0
    for(const e of access)garden(e)
  }
- // Inferred lawn around a planted bed and at residential boundaries.
- // The road and footway masks are authoritative even when an aerial sample
- // extends past an edge. Build the index only for an interactive visit.
- function groundCover(collides){
-   const bands=spatial(beds3D.map(b=>{
-     const [x,z]=grid(b.x,b.z)
-     return {x,z,w:14,d:14}
+ // The aerial rows are low-vegetation observations, not permission to put
+ // a hedge on every row. Keep the surface inference separate from shrub fits.
+ function groundCover(collides,groves=[],channel=[]){
+   const bands=spatial([
+     ...beds3D.map(b=>grid(b.x,b.z)),
+     ...Object.values(beds).flat()
+   ].map(([x,z])=>({x,z,w:14,d:14})))
+   const trees=spatial(groves.map(([x,z,h])=>({x,z,w:h,d:h,r:Math.max(1,h*.46)})))
+   const banks=spatial(channel.slice(1).map((p,i)=>{
+     const s=segment(channel[i],p,12)
+     return {...s,w:2*s.w,d:2*s.d}
    }))
-   const lanes=spatial(roads.map(s=>({...s,w:2*s.w,d:2*s.d})))
+   const lanes=spatial(roads.map(s=>({...s,w:2*s.w+4,d:2*s.d+4})))
    return (x,z)=>{
      const [u,v]=grid(x,z),p=[u,v],box={x:u,z:v,w:.48,d:.48,a:0}
      const height=surveySurface(x,z)
-     let nearest=Infinity
-     bands.hit(box,(_,b)=>{
-       nearest=min(nearest,hypot(u-b.x,v-b.z))
-       return false
-     })
-     if(nearest>6.8||collides(box)||blocked(p,.19)||obstructs(p,.19)||
-       lanes.hit(box,(_,s)=>distance(p,s.a,s.b)<s.r+.22))return {height}
-     const wet=noise(x*.18,z*.18),patch=noise(x*.79,z*.79)
-     const edge=nearest<1.55
-     return {height:height-.005,cover:edge||patch>.71?'yard':'lawn',moisture:wet,
-       density:min(1,(6.8-nearest)/2)*(.55+.45*patch),
-       cut:(edge?1:.88)*(.81+.32*patch)}
+     let nearest=Infinity,bank=Infinity,road=Infinity,shade=0
+     banks.hit(box,(_,s)=>{bank=min(bank,distance(p,s.a,s.b));return false})
+     // The visitor's river ribbon extends 7.5 metres from its centreline.
+     if(bank<7.8||collides(box)||blocked(p,.19)||obstructs(p,.19))return {height}
+     lanes.hit(box,(_,s)=>{road=min(road,distance(p,s.a,s.b)-s.r);return false})
+     if(road<.22)return {height}
+     bands.hit(box,(_,b)=>{nearest=min(nearest,hypot(u-b.x,v-b.z));return false})
+     if(trees.hit(box,(_,t)=>{
+       const d=hypot(u-t.x,v-t.z)
+       shade=max(shade,1-d/t.r)
+       return d<.28
+     }))return {height}
+     const patch=noise(x*.79,z*.79),wet=noise(x*.18,z*.18)
+     const base={height:height-.005,moisture:wet,shade}
+     if(bank<11.8)return {...base,cover:'bank',moisture:.94,density:min(1,11.8-bank)}
+     if(nearest<6.8){
+       const edge=nearest<1.55
+       return {...base,cover:edge||patch>.71?'yard':'lawn',
+         density:min(1,(6.8-nearest)/2)*(.55+.45*patch),cut:(edge?1:.88)*(.81+.32*patch)}
+     }
+     // Unpaved shoulders only beside observed vegetation.
+     if(road<1.75&&(shade>.1||nearest<9))
+       return {...base,cover:'verge',density:min(.9,1.75-road),cut:.64}
+     if(shade>.1)return {...base,cover:'forest',density:min(.85,shade*2)}
+     return {height}
    }
  }
  return {plant,beds3D,includes,front,threshold,opening,recover,assemble,yardCover,planted,access,blocked,borders,paths,footways,groundCover}

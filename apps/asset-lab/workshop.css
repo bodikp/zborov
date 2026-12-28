@@ -185,7 +185,8 @@
 
 #streetLight {display:flex;align-items:center;gap:7px;margin:.7rem 0;color:inherit;cursor:pointer}
 #contactLight {width:16px;height:16px;margin:0;accent-color:var(--ink,#324f41)}
-#streetPose button {padding:0 5px}
+#scenePose { flex-wrap: wrap }
+#scenePose button {padding:0 5px}
 #streetLite {display:block;margin:.65rem 0}
 #streetLight[hidden],#streetLite[hidden] {display:none}
 #studyOptions p { font-size:12px; line-height:1.45; color:var(--dim); margin:10px 0 }

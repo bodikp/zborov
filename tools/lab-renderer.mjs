@@ -2,9 +2,11 @@
 // Retain the existing relative URLs of the unbundled asset studies.
 import {copyFile as copy,mkdir,readFile,writeFile} from 'node:fs/promises';
 await mkdir('dist/renderer',{recursive:true});
-for(const name of ['runtime','resolve','display','lighting','view','sky','street-view','entrance-shadows',
+for(const name of ['runtime','resolve','display','lighting','view','sky','entrance-shadows',
   'reflective-floor','diagnostics','shot','navigation','street-ground','comparison'])
   await copy('packages/renderer/'+name+'.js','dist/renderer/'+name+'.js');
+const street=await readFile('packages/renderer/street-view.js','utf8');
+await writeFile('dist/renderer/street-view.js',street.replaceAll('../../assets/','../assets/'));
 await mkdir('dist/packages/world',{recursive:true});
 for(const file of ['presov-view','kosice-view','cathedral-daylight']){
   const src=await readFile('packages/world/'+file+'.js','utf8');

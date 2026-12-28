@@ -5,7 +5,7 @@ import {streetStudies} from '../assets/scenes/streets.js';
 import {landscape} from '../assets/scenes/landscapes.js';
 import {streetSurface} from '../assets/scenes/street-surface.js';
 import {frontages} from '../assets/scenes/frontages.js';
-import {verge} from '../assets/scenes/verge.js';
+import {createGroundCover} from '../assets/ground/field.js';
 
 test('street profiles separate the house side, grassy shoulder and water',()=>{
   for(const d of streetStudies){
@@ -64,9 +64,16 @@ test('rendered surfaces span every road, with clear paved walks and complete ver
     }
     if(def.id==='snp')assert.ok(layout.masks.has('lattice')&&layout.masks.has('track'));
     frontages(root,layout,true);
-    const grass=verge(root,layout,true);
-    assert.ok(grass.update(0,{grass:1,wind:0})>0);
-    assert.equal(grass.update(0,{grass:0,wind:0}),0);
+    const grass=createGroundCover({sample:layout.sample,cpu:true});
+    const eye={position:new T.Vector3(...def.start.slice(0,3))};
+    grass.update(eye);
+    assert.ok(grass.stats.blades>0);
+    for(const mesh of grass.root.children){
+      const a=mesh.instanceMatrix.array;
+      for(let i=0;i<mesh.count;i++)assert.ok(layout.sample(a[i*16+12],a[i*16+14]).cover);
+    }
+    grass.update(eye,0,0,0);
+    assert.equal(grass.stats.blades,0);
     grass.dispose();
     root.traverse(m=>{
       if(!m.isMesh)return;

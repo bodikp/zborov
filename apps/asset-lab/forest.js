@@ -57,6 +57,7 @@ export async function forest(layout, textures, streaming) {
         );
   };
   const mesh = new T.InstancedMesh(geometry, mat, max);
+  mesh.userData.atlasInset = .009;
   mesh.userData.cols = meta.cols;
   mesh.userData.rows = meta.rows;
   mesh.frustumCulled = false;
@@ -83,6 +84,9 @@ export async function forest(layout, textures, streaming) {
       'varying vec2 vShadowUv;\n' +
       s.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\n vShadowUv=uv;');
   };
+  // The offline integrator casts real shadows. A radial shader contact
+  // decal has no physical surface and must not become a rectangular plane.
+  shade.userData.contactDecal = true;
   const ground = new T.InstancedMesh(new T.PlaneGeometry(1, 1), shade, layout.entries.length);
   ground.frustumCulled = false;
   ground.count = 0;

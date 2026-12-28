@@ -444,7 +444,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
    finishPanels([...meshes,...details],maps)
    for(let o of meshes)sectors(o,false,235)
    if(!maps.study){
-     street=streetLayer(local,meshes,gardens,treeData,refresh,streetNumbers,regionalMeshes,receivers,network&&{sample:network.groundCover(collides),beds:network.beds3D})
+     street=streetLayer(local,meshes,gardens,treeData,refresh,streetNumbers,regionalMeshes,receivers,network&&{sample:network.groundCover(collides,groves,channel),beds:network.beds3D})
      // Use the actual assembled surfaces, including regional houses. The
      // URL comes from the same asset manifest as the rest of the renderer.
      street.receivers=[...receivers,...street.regionalMeshes]

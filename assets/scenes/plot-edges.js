@@ -16,6 +16,7 @@ export function plantMargins(layout){
       const a=x+(along?w:u), b=z+(along?-u:w);
       return [a,layout.elevation(a,b)+v,b];
     });
+    (group.userData.shrubs??=[]).push(form);
     gardenShrub(t,[layout.definition.id,x,z].join('/'),form,{width,height,depth});
   };
   if(layout.definition.id==='garden'){
@@ -35,6 +36,17 @@ export function plantMargins(layout){
       plant('loose',side*37,-29+i*13,9,1.5+.4*Math.sin(i),2.15,true);
     plant('loose',-11,29,5,1.76,2.1);
     plant('loose',12,22,6,1.43,2.1);
+  } else if(['forest','river'].includes(layout.definition.id)){
+    const bank=layout.definition.id==='river', rng=random(3510);
+    for(const side of [-1,1]){
+      for(let z=-70;z<85;z+=rng(2,6)){
+        const width=rng(1.2,3.6);
+        const x=layout.route(z)+side*((bank?7.8:3.1)+rng(.2,3.4));
+        if(layout.entries.some(t=>Math.hypot(t.x-x,t.z-z)<1.45))continue;
+        const form=rng()<.45?'bank':rng()<.63?'loose':'round';
+        plant(form,x,z,width,rng(.38,1.52),rng(.7,1.5),true);
+      }
+    }
   } else {
     for(const [z,width,h] of [[19,9,1.56],[12,5.1,1.27],[2,10,1.47],[-9,12,1.96],[-19,7.5,1.72]])
       plant('loose',-2.72,z,width,h,1.1,true);

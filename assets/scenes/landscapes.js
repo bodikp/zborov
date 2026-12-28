@@ -19,8 +19,8 @@ export const scenes = [
     'verge',
     [2.1, 2.5, 64, -1, 2.3, 22],
   ],
-  ['river', 'Kamenec', 'Riverbank', 150, 400, 500, 'bank', [13, 6, 25, 0, 1.8, -2]],
-  ['forest', 'Hradný les', 'Castle forest', 500, 500, 5000, 'forest', [15, 19, 80, -8, 17, -27]],
+  ['river', 'Kamenec', 'Riverbank', 150, 400, 500, 'bank', [18.4, 3.35, 22, 9, 1.1, 4]],
+  ['forest', 'Hradný les', 'Castle forest', 500, 500, 5000, 'forest', [5.6, 7.65, 52, 9.4, 8.45, 39]],
   [
     'valley',
     'Zborovská dolina',

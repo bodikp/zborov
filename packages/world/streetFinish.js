@@ -1,21 +1,10 @@
-// One linear sampler for the three stochastic surfaces. Offset the samples on
-// a triangular grid and share explicit derivatives to avoid mip seams. Only
-// unstructured grain is randomized. Markings still come from the road field.
+import {grainShader} from '../../assets/ground/grain.js'
 export const sampling=`
 uniform vec2 streetFinish;
 uniform sampler2D aggregate;
+${grainShader}
 vec3 streetSample(vec2 st){
- vec2 p=mat2(1.,0.,-.57735027,1.15470054)*st*.68;
- vec2 i=floor(p),f=fract(p);
- float t=step(1.,f.x+f.y);
- vec3 w=vec3(abs(1.-f.x-f.y),mix(f.x,1.-f.y,t),mix(f.y,1.-f.x,t));
- vec2 a=i+t,b=i+vec2(1.,0.),c=i+vec2(0.,1.);
- vec2 dx=dFdx(st),dy=dFdy(st);
- vec3 grain=textureGrad(aggregate,st+vec2(hash2(a),hash2(a+53.)),dx,dy).rgb*w.x
-  +textureGrad(aggregate,st+vec2(hash2(b),hash2(b+53.)),dx,dy).rgb*w.y
-  +textureGrad(aggregate,st+vec2(hash2(c),hash2(c+53.)),dx,dy).rgb*w.z;
- vec3 mean=vec3(.445,.5,.63);
- return mean+(grain-mean)*inversesqrt(dot(w,w));
+ return sampleGrain(aggregate,st,vec3(.445,.5,.63));
 }
 `
 export const groundVariation=`

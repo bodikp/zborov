@@ -1,3 +1,5 @@
+import {lawns} from '../../places/sk/localities/kosice/plan.js';
+import {lawnSampler} from '../../assets/ground/lawn.js';
 import {entranceShadows} from '../renderer/entrance-shadows.js';
 import {cathedralDaylight} from './cathedral-daylight.js';
 import {reflectiveFloor} from '../renderer/reflective-floor.js';
@@ -35,6 +37,7 @@ export function kosiceStudy({extend,shadow,detail,interior=false}={}){
   };
 }
 function kosiceScene(model,{shadow,detail}){
+  model.groundCover={sample:lawnSampler(Object.values(lawns),{height:.13}),parent:model.parts.Square};
   const church=model.parts['St Elisabeth'];
   cathedralDaylight(church);
   detail?.(model);
