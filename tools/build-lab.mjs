@@ -84,7 +84,7 @@ if (revision) {
 await copy('packages/catalogue/registry.js','packages/catalogue/registry.js');
 await copy('packages/world/life.js','packages/world/life.js');
 await (await import('./life-textures.mjs')).packLife();
-for(const file of ['loaders/GLTFLoader.js','utils/BufferGeometryUtils.js','utils/SkeletonUtils.js'])
+for(const file of ['loaders/GLTFLoader.js','loaders/HDRLoader.js','utils/BufferGeometryUtils.js','utils/SkeletonUtils.js'])
   await copy(three+'examples/jsm/'+file,'vendor/'+file);
 await (await import('./pack-people.mjs')).packPeople();
 await (await import('./pack-cast.mjs')).packCast();

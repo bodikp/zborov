@@ -1,3 +1,4 @@
+import {streetLight} from './vehicle-light.js';
 import {spriteWidth} from './town-map.js';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -56,7 +57,8 @@ sun.castShadow=true;
 sun.shadow.mapSize.set(2048,2048);
 Object.assign(sun.shadow.camera,{near:1,far:105});
 sun.shadow.normalBias=.014;
-scene.add(sun,sun.target,new T.HemisphereLight(0xe1f3ff,0xcebd9d,1.76));
+const fill=new T.HemisphereLight(0xe1f3ff,0xcebd9d,1.76);
+scene.add(sun,sun.target,fill);
 function texture(w,h,paint){
   const c=document.createElement('canvas');
   c.width=w;c.height=h;
@@ -75,6 +77,16 @@ scene.environment=texture(512,256,c=>{
 });
 scene.environment.mapping=T.EquirectangularReflectionMapping;
 scene.environmentIntensity=.65;
+// Draw immediately with the procedural sky, including on slow connections.
+if(renderer)streetLight().then(sky=>{
+  if(!sky)return;
+  scene.environment.dispose();
+  scene.environment=sky;
+  scene.environmentIntensity=.79;
+  renderer.toneMapping=T.NeutralToneMapping;
+  sun.intensity=1.7;
+  fill.intensity=.55;
+});
 function plane(parent,w,h,y,material){
   const item=new T.Mesh(new T.PlaneGeometry(w,h),material);
   item.rotation.x=-Math.PI/2;item.position.y=y;

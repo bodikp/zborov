@@ -1,0 +1,57 @@
+import * as T from 'three';
+import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
+
+// Poly Haven, Urban Street 02 (CC0). Preserve the highlight range of the
+// street panorama in reflections without using its buildings as scenery.
+export async function streetLight(){
+  try{
+    const texture=await new HDRLoader().loadAsync('./assets/lighting/urban-street-02.hdr');
+    texture.mapping=T.EquirectangularReflectionMapping;
+    return texture;
+  }catch{return null}
+}
+
+// The shadow map captures the sun. This separate mask represents diffuse
+// skylight occlusion under a stationary chassis and each tyre contact.
+export function contactShadow(root,key){
+  const wheels=new Map();
+  for(const mesh of root.children){
+    const id=mesh.userData.joint;
+    if(!id?.startsWith('wheel:'))continue;
+    const [,x,r,z]=id.split(':').map(Number);
+    wheels.set(id,{x,r,z});
+  }
+  if(wheels.size<2)return;
+  const contacts=[...wheels.values()];
+  const x0=Math.min(...contacts.map(w=>w.x)),x1=Math.max(...contacts.map(w=>w.x));
+  const z=Math.max(...contacts.map(w=>Math.abs(w.z)));
+  if(z<.1||x1<=x0)return;
+  const bounds=new T.Box3().setFromObject(root);
+  const half=key==='carriage'?(x1-x0)*.78:(bounds.max.x-bounds.min.x)*.58;
+  const mid=key==='carriage'?(x1+x0)/2:(bounds.max.x+bounds.min.x)/2;
+  const length=2.12*half,width=z*4;
+  const canvas=document.createElement('canvas');
+  canvas.width=768;canvas.height=256;
+  const ctx=canvas.getContext('2d');
+  ctx.translate(384,128);
+  ctx.scale(768/length,256/width);
+  function penumbra(x,z,a,b,density){
+    ctx.save();ctx.translate(x-mid,z);ctx.scale(a,b);
+    const shade=ctx.createRadialGradient(0,0,0,0,0,1);
+    for(const [r,k] of [[0,1],[.36,.91],[.72,.28],[1,0]])shade.addColorStop(r,'rgba(18,16,15,'+density*k+')');
+    ctx.fillStyle=shade;ctx.fillRect(-1,-1,2,2);ctx.restore();
+  }
+  penumbra(mid,0,half,width*.41,key==='carriage'?.21:.58);
+  for(const w of contacts){
+    penumbra(w.x,w.z,w.r*1.34,w.r,.42);
+    penumbra(w.x,w.z,w.r*.69,w.r*(key==='carriage'?.19:.48),.93);
+  }
+  const map=new T.CanvasTexture(canvas);
+  map.colorSpace=T.SRGBColorSpace;
+  const plane=new T.Mesh(new T.PlaneGeometry(length,width),
+    new T.MeshBasicMaterial({map,transparent:true,depthWrite:false,toneMapped:false}));
+  plane.rotation.x=-Math.PI/2;
+  plane.position.set(mid,0,0);
+  plane.renderOrder=-1;
+  root.add(plane);
+}
