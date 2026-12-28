@@ -1,3 +1,4 @@
+import {projectPoint,pointErrors,fitPose} from './photo-fit.js';
 import {k} from '../../packages/world/atlas.js';
 import {frames,landmarkIds} from '../../packages/world/heritage.js';
 
@@ -11,7 +12,7 @@ export function siteIndex(site){
 }
 
 const rad=Math.PI/180;
-const {cos,sin,tan,hypot}=Math;
+const {cos,sin}=Math;
 // x, height, z, yaw, pitch, vertical FOV, principal point shift, image roll.
 export const limits=[[-250,250],[.1,80],[-250,250],[-720,720],[-89,89],[6,115],[-.7,.7],[-45,45]];
 export function bounds(i,site){
@@ -38,79 +39,14 @@ export function localPoint(index,u,v){
   return [(u-x)*cos(a)-(v-z)*sin(a),(u-x)*sin(a)+(v-z)*cos(a)];
 }
 
-// Match the WebGL lens without a GPU. Pixel coordinates are measured on the
-// registered image width, with the original aspect ratio including captions.
-export function project([x,y,z,yaw,pitch,fov,shift,roll],[X,Y,Z],width,aspect,site){
-  const scale=site===cathedral?1:Math.sqrt(k);
-  const a=yaw*rad,b=pitch*rad,r=roll*rad;
-  const dx=(X-x)/scale,dy=Y-y,dz=(Z-z)/scale;
-  const u=dx*cos(a)+dz*sin(a),v=dx*sin(a)-dz*cos(a);
-  const t=v*sin(b)-dy*cos(b),depth=v*cos(b)+dy*sin(b);
-  if(depth<.055)return null;
-  const h=width/aspect,f=.5*h/tan(fov*rad/2)/depth;
-  return [width*.5+(u*cos(r)-t*sin(r))*f,h*(.5+shift)+(t*cos(r)+u*sin(r))*f];
+// Only the village painter compresses the horizontal axes.
+const surveyScale=site=>site===cathedral?1:Math.sqrt(k);
+export function project(pose,point,width,aspect,site){
+  return projectPoint(pose,point,width,aspect,surveyScale(site));
 }
-
-export function residuals({points,width,aspect,pose,site}){
-  return points.map(p=>{
-    const q=project(pose,p,width,aspect,site);
-    return q?[q[0]-p[3],q[1]-p[4]]:null;
-  });
+export function residuals(record){
+  return pointErrors({...record,scale:surveyScale(record.site)});
 }
-
-function solve(matrix){
-  // Pivoted elimination of the 8 x 8 damped normal equations.
-  const n=matrix.length;
-  for(let i=0;i<n;i++){
-    for(let j=i+1;j<n;j++)if(Math.abs(matrix[j][i])>Math.abs(matrix[i][i]))
-      [matrix[j],matrix[i]]=[matrix[i],matrix[j]];
-    const v=matrix[i][i];
-    if(Math.abs(v)<1e-12)return null;
-    for(let j=i;j<=n;j++)matrix[i][j]/=v;
-    for(let j=0;j<n;j++)if(i!==j){
-      const f=matrix[j][i];
-      for(let t=i;t<=n;t++)matrix[j][t]-=f*matrix[i][t];
-    }
-  }
-  return matrix.map(row=>row[n]);
-}
-
-// Local fit, not geolocation. Scales keep shift and angle steps comparable to
-// distance steps. Reject candidate steps that put an anchor behind the camera.
 export function refine(record){
-  const {width,points,interior,prior}=record;
-  if(points.length<6)return null;
-  const error=pose=>{
-    const delta=residuals({...record,pose});
-    if(delta.includes(null))return null;
-    const errors=delta.flat().map(d=>d/width);
-    // Especially on nearly planar crops, bound drift in eye level, lens
-    // shift and roll. Prior scales are modelling choices, not EXIF data.
-    if(prior)for(let i=0;i<8;i++)errors.push(.012*(pose[i]-record.start[i])/prior[i]);
-    return errors;
-  };
-  const scale=[interior?1:5,.45,interior?1:5,6,6,8,.045,1.4];
-  const loss=v=>v.reduce((sum,x)=>sum+hypot(.012,x)-.012,0);
-  let pose=record.pose.slice(),r=error(pose),lambda=.03;
-  if(!r)return null;
-  for(let i=0;i<45;i++){
-    const derivatives=scale.map((s,j)=>{
-      const p=pose.slice();
-      p[j]+=.0001*s;
-      return error(p)?.map((f,k)=>(f-r[k])/.0001);
-    });
-    if(derivatives.some(v=>!v))break;
-    const A=derivatives.map((d,j)=>{
-      const dot=b=>b.reduce((sum,x,k)=>sum+d[k]*x/hypot(.012,r[k]),0);
-      return [...derivatives.map((b,k)=>dot(b)+(k===j?lambda:0)),-dot(r)];
-    });
-    const step=solve(A);
-    if(!step||hypot(...step)<1e-6)break;
-    const next=pose.map((x,j)=>clamp(x+scale[j]*step[j],j,record.site));
-    const trial=error(next);
-    if(trial&&loss(trial)<loss(r)){
-      pose=next;r=trial;lambda=Math.max(.0001,lambda*.45);
-    }else lambda*=5;
-  }
-  return pose.map(x=>+x.toFixed(5));
+  return fitPose({...record,scale:surveyScale(record.site)},(value,i)=>clamp(value,i,record.site));
 }

@@ -109,6 +109,18 @@ Report horizontal and vertical residuals, uncertainty, masked areas and discrepa
 
 ## Camera calibration
 
+The same [camera schema](schemas/cameras.schema.json), evidence assignment and [camera review](review.md#asset-review-record) apply to every asset. A fit is useful when another person can reproduce the framing, measure the disagreement and see which parts remain untested. Separate the error of the fitted controls from the error of features kept out of the fit. Neither measures realism.
+
+### Shared tools
+
+- `node tools/photo-match.mjs landmark.sk.zborov.margaret.2026 M02` reports pose, point offsets (projected minus observed), counts, mean and maximum errors in registered pixels, and mean as a percentage of width. Omit the camera ID for the full asset. The same command accepts a `cameras.json` path. Existing Zborov, Košice, Prešov and heritage registrations keep their original coordinate systems and viewers.
+- For a new model use an entry keyed by camera ID with `asset`, `source`, `frame: "asset"`, `width`, `height`, `status`, `pose` and `points`. Use model-local metres, Y up and the eight pose numbers below. Optional `shiftX` is the offset to the right in image widths. Record `original` as pixel width and height, `crop` as original left, top, width and height, and `preset` and `parameters` for a specific variant. Keep masks, date limits, configuration and any blind-test claim with the decision.
+- Each point is `[x,y,z,u,v]`. Use registered pixels, origin top left. Keep unused observations in `checks`. A silhouette extremum may have one null pixel coordinate. Its error measures only the observed axis. Mark a changed or approximate control explicitly.
+- `node tools/photo-match.mjs path/to/cameras.json view-id --fit` uses the Photo Lab solver on the supplied starting pose and controls. It prints a candidate, leaving source files untouched. Check physical plausibility, control coverage and reserved features before accepting `fitted`. Specialized estimators can supply the same fields. For example, `python3 tools/fit-octavia.py --side --camera` accounts for wheel measurements and a lens prior. Preserve the evidence ID, crop and limitations. Use the [shared Lab comparison](layout.md#photo-comparisons) to inspect the result. A static glTF export in the same frame can use the existing Blender adapter, for example `blender -b --python-exit-code 1 -P tools/render-vehicle-match.py -- model.glb cameras.json output.png --camera side`.
+- Keep original files with their publishers where possible. For offline inspection use authorized temporary downloads, then remove them. Keep source IDs, rights, measurements and a reproducible locator. Avoid committing image copies just to enable a comparison.
+
+### Choosing and checking a fit
+
 Select informative views of the same physical state. Keep controls separate from points and independent angles reserved for testing. Reuse maintained registers by stable ID. Keep the subject, native dimensions, exact crop, mask, projection, lens corrections, date limits, door state and relevant neighbours reproducible. Recheck even a same-aspect crop.
 
 - In `cameras.json` use a camera ID keyed record with `source`, `asset`, frame and units, width, aspect, status and pose or a link to the existing register and selected IDs. `unplaced` has null pose. `estimated` is approximate. `fitted` has measured point correspondences. A design camera is outside the photo register.

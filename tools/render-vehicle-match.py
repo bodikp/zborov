@@ -1,6 +1,7 @@
 """Render a static Lab GLB with a stored camera. Pass arguments after -- in Blender."""
 import argparse
 import json
+import math
 from pathlib import Path
 import sys
 
@@ -11,15 +12,33 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("model", type=Path)
 parser.add_argument("pose", type=Path)
 parser.add_argument("output", type=Path)
-parser.add_argument("--frame", choices=["ro", "victoria", "side", "rear"], required=True)
+choice = parser.add_mutually_exclusive_group(required=True)
+choice.add_argument("--camera", help="Asset-local camera ID from cameras.json")
+choice.add_argument("--frame", choices=["ro", "victoria", "side", "rear"], help="Legacy single-pose file")
 parser.add_argument("--samples", type=int, default=12)
 parser.add_argument("--light", type=Path,
                     default=Path(__file__).resolve().parents[1]/"assets/lighting/urban-street-02.hdr")
 parser.add_argument("--asphalt", type=Path)
 args = parser.parse_args(sys.argv[sys.argv.index("--")+1:])
-width, height = {"ro": (980, 406), "victoria": (968, 648),
-                 "side": (920, 518), "rear": (1300, 635)}[args.frame]
-p, origin, rows = json.loads(args.pose.read_text())
+data = json.loads(args.pose.read_text())
+if args.camera:
+    v = data[args.camera]
+    if v["frame"] != "asset" or v["status"] != "fitted":
+        parser.error("Expected a fitted asset-local camera")
+    width, height = v["width"], v["height"]
+    x, y, z, yaw, pitch, fov, shift, roll = v["pose"]
+    origin = (x, -z, y)  # glTF to Blender
+    a, b, r = map(math.radians, [yaw, pitch, roll])
+    sa, ca, sb, cb = math.sin(a), math.cos(a), math.sin(b), math.cos(b)
+    axes = Matrix([[ca, -sa, 0], [-sa*sb, -ca*sb, cb], [sa*cb, ca*cb, sb]])
+    rows = Matrix.Rotation(-r, 3, "Z") @ axes
+    focal = height / (2 * math.tan(math.radians(fov)/2))
+    cx, cy = width*(.5+v.get("shiftX", 0)), height*(.5+shift)
+else:
+    width, height = {"ro": (980, 406), "victoria": (968, 648),
+                     "side": (920, 518), "rear": (1300, 635)}[args.frame]
+    p, origin, rows = data
+    focal, cx, cy = p[4:7]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.render.engine = "CYCLES"
@@ -68,9 +87,9 @@ cam.location = origin
 cam.rotation_euler = Matrix([rows[0], rows[1], [-v for v in rows[2]]]).transposed().to_euler()
 cam.data.sensor_fit = "HORIZONTAL"
 cam.data.sensor_width = 36
-cam.data.lens = 36*p[4]/width
-cam.data.shift_x = (width/2-p[5])/width
-cam.data.shift_y = (p[6]-height/2)/width
+cam.data.lens = 36*focal/width
+cam.data.shift_x = (width/2-cx)/width
+cam.data.shift_y = (cy-height/2)/width
 # Rear diagnostics use an 80% copy of the original 1300 × 635 frame.
 scene.render.resolution_x, scene.render.resolution_y = ((1040, 508) if args.frame == "rear"
                                                        else (width, height))

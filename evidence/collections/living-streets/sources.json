@@ -376,8 +376,9 @@
       "subjects": [
         "object.vehicle.octavia"
       ],
-      "credit": "Wikimedia Commons, see individual file history for attribution",
-      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "credit": "Vauxford, Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "lab": {"source": true, "preview": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/2016_Skoda_Octavia_SE_L_TSi_Estate_1.4_Rear.jpg/1280px-2016_Skoda_Octavia_SE_L_TSi_Estate_1.4_Rear.jpg"},
       "notes": "Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options."
     },
     {
@@ -866,8 +867,9 @@
       "subjects": [
         "object.vehicle.carriage"
       ],
-      "credit": "AlejandroLinaresGarcia, Wikimedia Commons, 27 November 2010",
-      "license": "See the linked Commons file history. Reference only. No media redistributed.",
+      "credit": "AlejandroLinaresGarcia, Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "lab": {"source": true, "preview": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/19CarriageBluePalacioCV.JPG/1280px-19CarriageBluePalacioCV.JPG"},
       "notes": "Nineteenth-century museum example in Mexico. The front and rear diameters span roughly 100 and 125 pixels against 264 pixels between axle centres on the 480 pixel inspection copy. Supports wheel ratios, low tub, lamp mounts and the sprung entry step. Perspective and the unknown chassis prevent recovery of metric dimensions."
     },
     {
@@ -979,7 +981,8 @@
         "object.vehicle.octavia"
       ],
       "credit": "Dogs.barking.duster.rolling, Wikimedia Commons",
-      "license": "CC BY-SA 4.0. Reference only. No image redistributed.",
+      "license": "CC BY-SA 4.0",
+      "lab": {"source": true, "preview": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/2014_%C5%A0koda_Octavia_1.6_TDI_%282%29.jpg/1280px-2014_%C5%A0koda_Octavia_1.6_TDI_%282%29.jpg"},
       "notes": "Side and rear oblique seen after dc5c991. Check glass height, rear side window, pillar and shut line. Perspective, body colour and wheel option differ."
     },
     {

@@ -4,7 +4,11 @@ achieved:
   accuracy: null
   realism: null
   coverage: null
-comparisons: []
+comparisons:
+  - {camera: rear, renderer: cycles, accuracy: null, realism: null}
+  - {camera: rear, renderer: webgl, accuracy: null, realism: null}
+  - {camera: side, renderer: cycles, accuracy: null, realism: null}
+  - {camera: side, renderer: webgl, accuracy: null, realism: null}
 ---
 
 # Škoda Octavia III Combi
@@ -12,6 +16,8 @@ comparisons: []
 [Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
 Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options.
+
+The [registered views](cameras.json) informed construction. The measurements describe fit controls with no independent check points. Camera scores for the current WebGL and Cycles outputs remain open pending separate visual judgment.
 
 ## Street exterior at b490965
 

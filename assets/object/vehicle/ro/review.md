@@ -4,7 +4,9 @@ achieved:
   accuracy: 2
   realism: 2
   coverage: 3
-comparisons: []
+comparisons:
+  - {camera: street, renderer: cycles, accuracy: null, realism: null}
+  - {camera: street, renderer: webgl, accuracy: null, realism: null}
 ---
 
 # Škoda 706 RO
@@ -12,6 +14,8 @@ comparisons: []
 [Brief](brief.md) · [Selected evidence](evidence.json) · [Reference limits and checks](../../../../evidence/collections/transport/README.md)
 
 Keep object.vehicle.ro as a parked exterior example in the Asset Lab. No local service, plate or chassis attribution is established.
+
+The [registered views](cameras.json) informed construction. The measurements describe fit controls with no independent check points. Camera scores for the current WebGL and Cycles outputs remain open pending separate visual judgment.
 
 ## Matched bus view at bfc196a
 

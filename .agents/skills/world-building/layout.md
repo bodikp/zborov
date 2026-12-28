@@ -162,6 +162,12 @@ The record reader in `tools/reconstruction.mjs` finds `asset.json` under `assets
 
 Test a default, a preset or override, an actual consumer link in both directions and the narrow layout. Keep the presentation of `asset-reviews.md` compact. Show one row per asset with a descriptive name, place, era, photo counts and separate target and achieved columns. Expand for ID, controls, dependencies, placements, evidence, preview, reasons and camera scores.
 
+### Photo comparisons
+
+For any model with a standard preview, a fitted [asset-local camera](discovery.md#shared-tools) and an exact `compare` assignment enable **Photo comparison** on its asset page. The stable link is `asset.html?id=<asset>&view=compare&camera=<camera>&tab=review`. Verify the source, crop, variant, control and check errors, overlay and return to the model. Existing registered scenes retain their survey views. Keep measurement and review scores distinct.
+
+A source stays private to the comparison by default apart from its public ID and type. For an approved public citation in a collection, `"lab": {"source": true}` exposes the publisher link and attribution. An optional `lab.preview` is an approved HTTPS image URL loaded on demand. A restricted image can stay on the user's device. Use **Local photo** for an authorized original or registered crop. Neither the build nor the camera record requires photo bytes.
+
 ### Places and studies
 
 A locality note alone creates no public listing. For a new Lab entry put `lab.json` beside the locality README. The place builder in `tools/build-places.mjs` shares this selection across Places, Scenes and Photos. Keep established inventories and adapters for Zborov, Bardejov district and Košice.

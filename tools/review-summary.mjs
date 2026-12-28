@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { relative, sep, resolve, join } from 'node:path';
+import { cameraView, measurements } from './photo-match.mjs';
 import { checkAssets } from './check-assets.mjs';
 import { checkReview, frontmatter } from './check-reviews.mjs';
 import { readSources } from '../research/find.mjs';
@@ -73,7 +74,7 @@ export function loadAsset({record:asset, folder}, types, {drafts=false}={}) {
   const levels = axes.map(axis => achieved[axis] ?? null);
   const met = levels.every((level, i) => level != null && goals[i] != null && level >= goals[i]);
   const cameras = [...views].sort(([x],[y]) => compare(x,y)).map(([id, source]) => ({
-    id, source, url: cameraPath(dir, register, id, asset.lab),
+    id, source, ...cameraInfo(dir, register, id, asset),
     outputs: comparisons.filter(row => row.camera === id).map(({renderer, accuracy, realism}) =>
       ({renderer, accuracy, realism})),
   }));
@@ -90,6 +91,16 @@ export function mark(level, goal) {
 }
 
 const lab = 'https://zborov-lab.bodikp.chatgpt.site/';
+
+function cameraInfo(dir, register, id, asset) {
+  const view = cameraView(dir, register, id);
+  const stats = view?.points || view?.frame==='asset' ? measurements(view) : {};
+  if(view?.frame==='asset' && view.status==='fitted') {
+    const url='asset.html?'+new URLSearchParams({id:asset.id,view:'compare',camera:id,tab:'review'});
+    return {...stats,url,local:true};
+  }
+  return {...stats,url:cameraPath(dir,register,id,asset.lab)};
+}
 
 function cameraPath(dir, register, id, study) {
   const key = encodeURIComponent(id);

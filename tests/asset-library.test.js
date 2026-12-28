@@ -57,3 +57,20 @@ test('vehicle library entries inherit Motion without changing catalogue identiti
   assert.equal(libraryKind(other),'Objects');
   assert.deepEqual(viewsFor({...other,entry:{export:'createAsset'},views:['motion']},other,defaults),['model','front','side']);
 });
+
+test('matching exposes the pose but never implies permission to load the original',async()=>{
+  const {packViews}=await import('../tools/asset-evidence.mjs');
+  const register={left:{frame:'asset',status:'fitted',source:'photo',pose:[0,1,2,0,0,35,0,0],notes:'private'}};
+  function pack(lab){
+    const refs=new Map([['photo',{row:{lab,source:'https://example.org/record',notes:'private'}}]]);
+    const rows=[{id:'photo',use:'compare',camera:'left'}];
+    return packViews(rows,register,refs)[0];
+  }
+  const local=pack();
+  assert.deepEqual(local.view.pose,register.left.pose);
+  assert(!JSON.stringify(local).includes('private'));
+  assert(!local.previewUrl&&!local.sourceUrl);
+  assert(!pack({source:true}).previewUrl);
+  assert.equal(pack({source:true,preview:'https://example.org/frame.jpg'}).previewUrl,'https://example.org/frame.jpg');
+  assert.throws(()=>pack({source:true,preview:'file:///private.jpg'}),/Unsafe/);
+});

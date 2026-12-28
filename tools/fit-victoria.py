@@ -1,10 +1,10 @@
-"""Fit LS-VICTORIA-1 with wheel outlines alone. See tools/fit-octavia.py."""
+"""Fit LS-VICTORIA-1 using wheel outlines. Use --camera for Lab measurements."""
 import json
 import sys
 
 import numpy as np
 from scipy.optimize import least_squares
-from vehicle_projection import project
+from vehicle_projection import project, local_camera, extrema
 
 # The 3872 × 2592 museum photograph is reduced to 968 × 648. Fit the
 # outer rim extrema rather than the proud axle caps or the display blocks.
@@ -37,4 +37,10 @@ if __name__ == '__main__':
         raise RuntimeError(fit.message)
     _, origin, rows = project(fit.x, rings[0], 1.115)
     print('Rim residuals', (bounds(fit.x)-target).round(1), file=sys.stderr)
-    print(json.dumps([fit.x.tolist(), origin.tolist(), rows.tolist()]))
+    if "--camera" in sys.argv:
+        marks = list(extrema(fit.x, 1.115, far, [None, None, 366, 464]))
+        for ring, picked in zip(rings, target):
+            marks.extend(extrema(fit.x, 1.115, ring, picked))
+        print(json.dumps(local_camera(fit.x, 1.115, (968, 648), marks)))
+    else:
+        print(json.dumps([fit.x.tolist(), origin.tolist(), rows.tolist()]))

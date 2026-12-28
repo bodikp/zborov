@@ -92,7 +92,8 @@
     },
     {
       "id": "VHC-IMHD-23720",
-      "use": "support",
+      "use": "compare",
+      "camera": "street",
       "limits": "Now a fitted construction view of the foreground RO. Guides the six broad left windows, narrower end panes, cab door and roof sheet. Cannot verify the unseen passenger side or the precise production series."
     },
     {

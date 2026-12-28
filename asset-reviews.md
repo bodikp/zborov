@@ -2,7 +2,7 @@
 
 [Explore in the Lab](https://zborov-lab.bodikp.chatgpt.site/reviews.html)
 
-**290 assets** · **58 meet all goals** · **90 of 90 matched cameras scored** (90 WebGL, 63 Cycles)
+**290 assets** · **58 meet all goals** · **90 of 94 matched cameras scored** (90 WebGL, 63 Cycles)
 
 [Activities](#activities) · [Animals](#animals) · [Buildings](#buildings) · [Components](#components) · [Infrastructure](#infrastructure) · [Landmarks](#landmarks) · [Materials](#materials) · [Objects](#objects) · [People](#people) · [Vegetation](#vegetation) · [Camera scores](#camera-scores)
 
@@ -291,18 +291,18 @@ The [tree catalogue](assets/vegetation/trees/README.md) lists **108 presets** ac
 | Examples | [MAN TGS tipper](assets/object/vehicle/tgs/review.md)<br>[`object.vehicle.tgs`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.tgs) | [2026](assets/object/vehicle/tgs/brief.md) | [2 · 0 · 0](assets/object/vehicle/tgs/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Examples | [Mercedes-Benz Sprinter](assets/object/vehicle/sprinter/review.md)<br>[`object.vehicle.sprinter`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.sprinter) | [2026](assets/object/vehicle/sprinter/brief.md) | [2 · 0 · 0](assets/object/vehicle/sprinter/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Examples | [Open touring automobile](assets/object/vehicle/tourer/review.md)<br>[`object.vehicle.tourer`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.tourer) | [1910](assets/object/vehicle/tourer/brief.md) | [2 · 0 · 0](assets/object/vehicle/tourer/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
-| Examples | [Passenger carriage](assets/object/vehicle/carriage/review.md)<br>[`object.vehicle.carriage`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.carriage) | [1910](assets/object/vehicle/carriage/brief.md) | [6 · 0 · 0](assets/object/vehicle/carriage/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
+| Examples | [Passenger carriage](assets/object/vehicle/carriage/review.md)<br>[`object.vehicle.carriage`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.carriage) | [1910](assets/object/vehicle/carriage/brief.md) | [6 · 1 · 0](assets/object/vehicle/carriage/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Examples | [Praga RN](assets/object/vehicle/praga/review.md)<br>[`object.vehicle.praga`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.praga) | [1955](assets/object/vehicle/praga/brief.md) | [1 · 0 · 0](assets/object/vehicle/praga/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Examples | [Roadster bicycle](assets/object/vehicle/roadster/review.md)<br>[`object.vehicle.roadster`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.roadster) | [1955](assets/object/vehicle/roadster/brief.md) | [5 · 0 · 0](assets/object/vehicle/roadster/evidence.json) | 🟠 2 | 3 | 🟠 2 | 3 | 🟢 3 | 3 |
 | Examples | [Škoda 14Tr](assets/object/vehicle/tr14/review.md)<br>[`object.vehicle.tr14`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.tr14) | [1988](assets/object/vehicle/tr14/brief.md) | [16 · 0 · 0](assets/object/vehicle/tr14/evidence.json) | 🟠 2 | 3 | 🟠 2 | 3 | 🟢 3 | 3 |
-| Examples | [Škoda 706 RO](assets/object/vehicle/ro/review.md)<br>[`object.vehicle.ro`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.ro) | [1955](assets/object/vehicle/ro/brief.md) | [21 · 0 · 0](assets/object/vehicle/ro/evidence.json) | 🟠 2 | 3 | 🟠 2 | 3 | 🟢 3 | 3 |
+| Examples | [Škoda 706 RO](assets/object/vehicle/ro/review.md)<br>[`object.vehicle.ro`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.ro) | [1955](assets/object/vehicle/ro/brief.md) | [21 · 1 · 0](assets/object/vehicle/ro/evidence.json) | 🟠 2 | 3 | 🟠 2 | 3 | 🟢 3 | 3 |
 | Examples | [Škoda 706 RTO](assets/object/vehicle/rto/review.md)<br>[`object.vehicle.rto`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.rto) | [1965](assets/object/vehicle/rto/brief.md) | [15 · 0 · 0](assets/object/vehicle/rto/evidence.json) | 🟠 2 | 3 | 🟠 2 | 3 | 🟢 3 | 3 |
 | Examples | [Škoda 1101 Tudor](assets/object/vehicle/tudor/review.md)<br>[`object.vehicle.tudor`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.tudor) | [1955](assets/object/vehicle/tudor/brief.md) | [1 · 0 · 0](assets/object/vehicle/tudor/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Examples | [Škoda 1200](assets/object/vehicle/sk1200/review.md)<br>[`object.vehicle.sk1200`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.sk1200) | [1955](assets/object/vehicle/sk1200/brief.md) | [2 · 0 · 0](assets/object/vehicle/sk1200/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Examples | [Škoda 1203](assets/object/vehicle/s1203/review.md)<br>[`object.vehicle.s1203`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.s1203) | [1975](assets/object/vehicle/s1203/brief.md) | [21 · 0 · 0](assets/object/vehicle/s1203/evidence.json) | 🟠 2 | 3 | 🟠 2 | 3 | 🟢 3 | 3 |
 | Examples | [Škoda Fabia II](assets/object/vehicle/fabia/review.md)<br>[`object.vehicle.fabia`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.fabia) | [2026](assets/object/vehicle/fabia/brief.md) | [2 · 0 · 0](assets/object/vehicle/fabia/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Examples | [Škoda Kodiaq](assets/object/vehicle/kodiaq/review.md)<br>[`object.vehicle.kodiaq`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.kodiaq) | [2026](assets/object/vehicle/kodiaq/brief.md) | [3 · 0 · 0](assets/object/vehicle/kodiaq/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
-| Examples | [Škoda Octavia III Combi](assets/object/vehicle/octavia/review.md)<br>[`object.vehicle.octavia`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.octavia) | [2026](assets/object/vehicle/octavia/brief.md) | [10 · 0 · 0](assets/object/vehicle/octavia/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
+| Examples | [Škoda Octavia III Combi](assets/object/vehicle/octavia/review.md)<br>[`object.vehicle.octavia`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.octavia) | [2026](assets/object/vehicle/octavia/brief.md) | [10 · 2 · 0](assets/object/vehicle/octavia/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Examples | [Tatra 111](assets/object/vehicle/tatra/review.md)<br>[`object.vehicle.tatra`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.tatra) | [1955](assets/object/vehicle/tatra/brief.md) | [2 · 0 · 0](assets/object/vehicle/tatra/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Examples | [Timber wagon](assets/object/vehicle/timber/review.md)<br>[`object.vehicle.timber`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.timber) | [1910](assets/object/vehicle/timber/brief.md) | [1 · 0 · 0](assets/object/vehicle/timber/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Examples | [Two-wheel horse cart](assets/object/vehicle/gig/review.md)<br>[`object.vehicle.gig`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.gig) | [1910](assets/object/vehicle/gig/brief.md) | [1 · 0 · 0](assets/object/vehicle/gig/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
@@ -503,6 +503,25 @@ Open a camera in the Lab or follow the source ID to its evidence selection. Each
 | [BEL-01](https://zborov-lab.bodikp.chatgpt.site/heritage.html#belfry/BEL-01) | [BEL-01](places/sk/localities/zborov/landmarks/belfry/2026/evidence.json) | 2 · 1 | 2 · 2 |
 | [BEL-02](https://zborov-lab.bodikp.chatgpt.site/heritage.html#belfry/BEL-02) | [BEL-02](places/sk/localities/zborov/landmarks/belfry/2026/evidence.json) | 2 · 1 | 2 · 2 |
 | [G05](https://zborov-lab.bodikp.chatgpt.site/heritage.html#belfry/G05) | [G05](places/sk/localities/zborov/landmarks/belfry/2026/evidence.json) | 2 · 1 | 2 · 2 |
+
+### Passenger carriage · Examples · 1910
+
+| Camera | Source | WebGL A · R | Cycles A · R |
+| --- | --- | --- | --- |
+| [profile](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=object.vehicle.carriage&view=compare&camera=profile&tab=review) | [LS-VICTORIA-1](assets/object/vehicle/carriage/evidence.json) | — · — | — · — |
+
+### Škoda 706 RO · Examples · 1955
+
+| Camera | Source | WebGL A · R | Cycles A · R |
+| --- | --- | --- | --- |
+| [street](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=object.vehicle.ro&view=compare&camera=street&tab=review) | [VHC-IMHD-23720](assets/object/vehicle/ro/evidence.json) | — · — | — · — |
+
+### Škoda Octavia III Combi · Examples · 2026
+
+| Camera | Source | WebGL A · R | Cycles A · R |
+| --- | --- | --- | --- |
+| [rear](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=object.vehicle.octavia&view=compare&camera=rear&tab=review) | [LS-PH-OCTAVIA-2](assets/object/vehicle/octavia/evidence.json) | — · — | — · — |
+| [side](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=object.vehicle.octavia&view=compare&camera=side&tab=review) | [LS-OCTAVIA-2014](assets/object/vehicle/octavia/evidence.json) | — · — | — · — |
 
 ---
 

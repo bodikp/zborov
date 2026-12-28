@@ -1,0 +1,104 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {PerspectiveCamera,Vector3} from 'three';
+import {applyView} from '../packages/renderer/shot.js';
+import {at,angle,k} from '../packages/world/atlas.js';
+import {frames} from '../packages/world/heritage.js';
+import {studies,setStudyCamera} from '../assets/scenes/heritage.js';
+import {place} from '../apps/asset-lab/landmark-view.js';
+import {siteIndex,cathedral} from '../apps/asset-lab/landmark-camera.js';
+import {cameraShot,measure,fitPose,projectPoint} from '../apps/asset-lab/photo-fit.js';
+import {cameraView,measurements} from '../tools/photo-match.mjs';
+import {registerLandmarks} from '../tools/landmark-register.mjs';
+import {registerCathedral} from '../places/sk/localities/kosice/register.mjs';
+import {reviewData} from '../tools/review-summary.mjs';
+
+function compareProjection(v,camera,transform=p=>p){
+  const {width,height=width/v.aspect}=v;
+  for(const p of [...v.points,...v.checks??[]]){
+    const world=transform(new Vector3(...p)).project(camera);
+    const [x,y]=projectPoint(v.pose,p,width,v.aspect??width/height,v.scale,v.shiftX);
+    assert(Math.abs(x-(1+world.x)*width/2)<1e-5);
+    assert(Math.abs(y-(1-world.y)*height/2)<1e-5);
+  }
+}
+
+// Include historical manor fits even where a newer state excludes the image.
+test('every measured Zborov and Košice view agrees with the original Three.js survey camera',()=>{
+  const rows=[...registerLandmarks(),...registerCathedral()].filter(v=>v.points?.length);
+  assert(rows.length>=79);
+  for(const v of rows){
+    const camera=new PerspectiveCamera(),i=siteIndex(v.site);
+    place(camera,i,v.pose,v.aspect);
+    if(i===cathedral)compareProjection(v,camera);
+    else{
+      const [u,w,h,a]=frames[i],[x,z]=at(u,w),scale=Math.sqrt(k);
+      compareProjection({...v,scale},camera,p=>p.multiply(new Vector3(1/scale,1,1/scale))
+        .applyAxisAngle(new Vector3(0,1,0),a+angle).add(new Vector3(x,h,z)));
+    }
+  }
+});
+
+test('asset links reproduce survey fits, heritage views and Prešov control and check sets',()=>{
+  const assets=reviewData().assets;
+  let count=0;
+  for(const a of assets.filter(a=>a.kind==='Landmarks'&&a.cameras.length)){
+    const register=JSON.parse(readFileSync(a.dir+'/cameras.json'));
+    for(const row of a.cameras){
+      const v=cameraView(a.dir,register,row.id);
+      assert(row.url && row.fit?.count===v.points.length);
+      assert.equal(row.check?.count??0,v.checks?.length??0);
+      if(row.url.startsWith('heritage.html')){
+        const source=studies.find(s=>s.id===register.subject).views.find(c=>c.id===row.id);
+        const camera=new PerspectiveCamera();
+        setStudyCamera(camera,source);
+        compareProjection(v,camera);
+      }else if(v.fitPercent!=null){
+        assert(Math.abs(v.fitPercent-row.fit.percent)<.0001);
+        assert(Math.abs(v.checkPercent-row.check.percent)<.0001);
+      }
+      count++;
+    }
+  }
+  assert(count>=90);
+});
+
+test('a local fit respects held-out points, crop shifts and the rendered projection',()=>{
+  const view={frame:'asset',width:900,height:620,pose:[.4,1.6,6,2,1,43,.08,-2],shiftX:.13};
+  const xyz=[[-2,0,0],[-2,2,1],[2,1,-1],[1,2,0],[1,1,1],[0,2,1],[0,0,1],[1,0,-1]];
+  view.points=xyz.map(p=>[...p,...projectPoint(view.pose,p,900,900/620,1,view.shiftX)]);
+  const input={...view,pose:[.2,1.4,6,1,0,42,.075,-1]};
+  const pose=fitPose(input);
+  assert.deepEqual(pose,fitPose({...input,checks:[[4,5,6,999,110]]}));
+  assert(measure({...view,pose}).mean<.01);
+  const camera=new PerspectiveCamera();
+  applyView(camera,cameraShot(view),view.width,view.height);
+  camera.setViewOffset(900,620,-900*view.shiftX,-620*view.pose[6],900,620);
+  compareProjection(view,camera);
+  assert.throws(()=>measurements({...view,crop:[0,0,999,1],original:[900,620]}),/crop/);
+  assert.throws(()=>measurements({...view,points:[[0,0,0,null,null]]}),/marks/);
+});
+
+test('wheel and body fits enter the ordinary asset comparison and keep specialized measurements',()=>{
+  const assets=reviewData().assets;
+  const rows=assets.flatMap(a=>a.cameras.filter(c=>c.local).map(c=>[a,c]));
+  for(const [a,c] of rows){
+    const u=new URL(c.url,'https://example.org/');
+    assert.equal(u.pathname,'/asset.html');
+    assert.equal(u.searchParams.get('id'),a.id);
+    assert.equal(u.searchParams.get('view'),'compare');
+    assert.equal(u.searchParams.get('camera'),c.id);
+    const v=JSON.parse(readFileSync(a.dir+'/cameras.json'))[c.id];
+    const camera=new PerspectiveCamera();
+    applyView(camera,cameraShot(v),v.width,v.height);
+    if(v.shiftX)camera.setViewOffset(v.width,v.height,-v.width*v.shiftX,-v.height*v.pose[6],v.width,v.height);
+    compareProjection(v,camera);
+  }
+  const get=(name,key)=>rows.find(([a,c])=>a.id==='object.vehicle.'+name&&c.id===key)[1];
+  // Frozen measurements from the original weighted fits, in image pixels.
+  assert.equal(get('octavia','rear').fit.mean.toFixed(1),'11.7');
+  assert.equal(get('octavia','side').fit.mean.toFixed(1),'1.7');
+  assert.equal(get('carriage','profile').fit.mean.toFixed(1),'3.0');
+  assert.equal(get('ro','street').fit.max.toFixed(1),'13.3');
+});

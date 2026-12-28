@@ -9,18 +9,22 @@ Make a real place recognisable at a particular time. Decide what someone should 
 
 ## Where to start
 
-Use the relevant sections for the requested outcome. A research note, an improved material, a camera fit or a critique can stand alone. Resume from the existing records and keep useful work by other contributors.
+Start at any goal. A research note, an improved material, a camera fit or a critique can stand alone. Keep useful work by other contributors. Choose the approach, order, sample and number of iterations that suit the request. The brief or target, record formats, evidence limits and review criteria define success. Recipes illustrate ways to get there.
 
-| Goal | Read | Result |
-| --- | --- | --- |
-| Discover a town, expand a study or add an era | [Discovery](discovery.md) | Findings in the locality README, indexed evidence and, for a proposed visit, a feasible target |
-| Define or revise the target | [Files and scope](layout.md#goals) | A `brief.md` per asset or `target.md` per place and era, with a testable scope |
-| Build or improve a model | [Assets](assets.md) and [landmarks](assets.md#landmarks) | A reusable model or distinct local state with evidence, controls and suitable inspection views |
-| Fit a photograph | [Camera calibration](discovery.md#camera-calibration) | A reproducible view of a specific state with known limits |
-| Assemble a scene or a visit | [Assembly](assembly.md) | Shared placements, a working composition and, for a world, current asset needs |
-| Assess the result | [Review](review.md) | A focused critique or an independent decision against the brief or target |
-| Expose work in the Lab or visitor site | [Layout](layout.md#asset-lab) | An item discoverable in its proper scope, with working actions and return paths |
-| Integrate a change | [Publishing](publishing.md) | Relevant checks, shared main and the correct release |
+**Start with the existing tools.** Reuse the applicable reader, solver, renderer, Lab view and checks. When a capability is missing, extend the common tool or add a specialized tool that reads or writes the same records. Explain the gap and verify an existing example alongside the new one. A new subject should need no separate viewer for an existing interaction.
+
+| Goal | Complete when |
+| --- | --- |
+| [Discover a place or era](discovery.md) | The locality findings and indexed sources establish what can be reconstructed, what remains uncertain and a feasible scope for a requested visit. |
+| [Define a target](layout.md#goals) | The asset brief or place × era target makes scope, exclusions, quality and validation evidence specific enough for someone else to judge. |
+| [Build an asset](assets.md) or [landmark](assets.md#landmarks) | The intended state and controls work in the Lab, decisions trace to selected evidence and the promised use can be inspected. |
+| [Match a photo](discovery.md#camera-calibration) | The exact source and model state can be compared again, discrepancies are measured and the applicable Lab view works. |
+| [Assemble a scene or visit](assembly.md) | The composition demonstrates the intended relationships. A visit also works along the promised route and has current, evidence-linked asset needs. |
+| [Review](review.md) | A reader can reproduce the findings and distinguish demonstrated results, gaps and untested claims. |
+| [Expose work in the Lab or visitor site](layout.md#asset-lab) | The item is discoverable in scope. Its actions, links and return paths work. |
+| [Integrate and publish](publishing.md) | Applicable checks, shared main and the requested live revision are verified. |
+
+A partial pass can end with open goals. State what the evidence supports, what falls short and what would settle the remaining questions. Never lower the target to match the result.
 
 ## What owns a decision
 

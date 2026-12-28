@@ -4,7 +4,9 @@ achieved:
   accuracy: null
   realism: null
   coverage: null
-comparisons: []
+comparisons:
+  - {camera: profile, renderer: cycles, accuracy: null, realism: null}
+  - {camera: profile, renderer: webgl, accuracy: null, realism: null}
 ---
 
 # Passenger carriage
@@ -12,6 +14,8 @@ comparisons: []
 [Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
 Use the Victoria images for the tub, seating, canopy and suspension. The earlier motorised derivative has little bearing on these parts.
+
+The [registered views](cameras.json) informed construction. The measurements describe fit controls with no independent check points. Camera scores for the current WebGL and Cycles outputs remain open pending separate visual judgment.
 
 ## Exterior check at f144195
 

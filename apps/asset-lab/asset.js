@@ -84,9 +84,14 @@ function cameraRows(a,node){
   el(node,'small',tr('Accuracy · Realism','Presnosť · Realizmus'));
   for(const c of a.cameras){
     const box=el(node,'div',null,'camera');
-    if(c.url)link(box,c.id+' ↗',url(a.id)+'&tab=review&view=compare&camera='+encodeURIComponent(c.id));
+    if(c.url)link(box,c.id,url(a.id)+'&tab=review&view=compare&camera='+encodeURIComponent(c.id));
     else el(box,'b',c.id);
     el(box,'span',c.source);
+    for(const [key,label] of [['fit',tr('Fit','Kalibrácia')],['check',tr('Held out','Kontrola')]]){
+      const m=c[key];
+      if(m)el(box,'small',label+' · '+m.count+' · '+m.mean.toFixed(1)+' px ('+m.percent.toFixed(2)+'%)');
+      else if(key==='check'&&c.fit)el(box,'small',tr('No held-out marks','Bez kontrolných bodov'));
+    }
     for(const o of c.outputs)el(box,'small',({webgl:'WebGL',cycles:'Cycles'}[o.renderer]??o.renderer)+'  '+(o.accuracy??'—')+' · '+(o.realism??'—'));
   }
 }
@@ -99,7 +104,7 @@ async function evidence(a,node){
     if(!sources.length)el(rows,'p',tr('No evidence assigned yet.','Zatiaľ bez priradených prameňov.'));
     const roles={compare:tr('Compare','Porovnanie'),support:tr('Support','Podklad'),
       'independent-check':tr('Independent check','Nezávislá kontrola'),exclude:tr('Excluded','Vylúčené')};
-    const types={image:'Fotografia',panorama:'Panoráma',text:'Text',map:'Mapa',video:'Video',document:'Dokument'};
+    const types={photo:'Fotografia',image:'Fotografia',panorama:'Panoráma',text:'Text',map:'Mapa',video:'Video',document:'Dokument'};
     for(const row of sources){
       const item=el(rows,'article');
       if(row.thumbnailUrl){
@@ -108,10 +113,10 @@ async function evidence(a,node){
         img.onerror=()=>img.remove();img.src=row.thumbnailUrl;
       }
       const description=el(item,'div');
-      if(row.sourceUrl)link(description,row.id+' ↗',row.sourceUrl);
+      if(row.sourceUrl)link(description,row.id,row.sourceUrl);
       else el(description,'b',row.id);
       const c=a.cameras.find(c=>c.id===row.camera);
-      if(c?.url)link(description,c.id+' ↗',c.url);
+      if(c?.url)link(description,c.id,url(a.id)+'&tab=review&view=compare&camera='+encodeURIComponent(c.id));
       el(description,'small',[roles[row.use]??row.use,sk?types[row.type]??row.type:row.type,row.date].filter(Boolean).join(' · '));
       if(row.title)el(description,'span',row.title);
       if(row.credit||row.license)el(description,'small',[row.credit,row.license].filter(Boolean).join(' · '));
@@ -253,6 +258,7 @@ async function library(){
   }
   function present(){
     if(view==='compare')return comparison();
+    if(preview?.comparison){preview.dispose();preview=null}
     navigate({camera:''});
     if(current.kind==='Vehicles'&&!['motion','street'].includes(view)){
       const token=++request;
@@ -320,17 +326,35 @@ async function library(){
     select.setAttribute('aria-label',tr('Matched camera','Priradená kamera'));
     for(const c of cameras)select.add(new Option(c.id,c.id));
     select.value=(cameras.find(c=>c.id===params.get('camera'))??cameras[0]).id;
-    const full=link($('tools'),tr('Open ↗','Otvoriť ↗'),'');
+    const full=link($('tools'),tr('Open','Otvoriť'),'');
+    if($('equipment'))tab('model');
     function change(){
       const c=cameras.find(c=>c.id===select.value);
+      const token=++request;
+      preview?.dispose();preview=null;
+      clear(stage);clear($('message'));
       navigate({camera:c.id});
+      full.hidden=!!c.local;
+      if(c.local){
+        $('message').textContent=tr('Loading comparison…','Načítava sa porovnanie…');
+        Promise.all([import('./asset-comparison.js'),fetchJSON('asset-data/'+current.id)])
+          .then(([{compareAsset},rows])=>{
+            if(request!==token)return;
+            const row=rows.find(r=>r.camera===c.id&&r.id===c.source);
+            preview=compareAsset({stage,api,asset:current.id,row,c,el,tr,link,button,message:$('message')});
+          }).catch(error=>{
+            if(request===token)$('message').textContent=tr('Comparison unavailable','Porovnanie nie je dostupné');
+            console.error(error);
+          });
+        return;
+      }
       full.href=c.url;
       const target=new URL(c.url,location.href);
       target.searchParams.set('embedded','asset');
       const frame=el(clear(stage),'iframe');
       frame.title=title(current)+' · '+c.id;
       frame.src=target.href;
-      $('message').textContent=c.source+' · '+c.id;
+      $('message').textContent=c.source===c.id?c.source:c.source+' · '+c.id;
     }
     select.onchange=change;
     change();
@@ -408,7 +432,7 @@ async function library(){
       scores(a,node);
       photos(a,node);
       if(a.revision)link(node,tr('Reviewed build ','Hodnotená verzia ')+a.revision,'https://github.com/bodikp/zborov/commit/'+encodeURIComponent(a.revision));
-      link(node,tr('Review dashboard ↗','Všetky hodnotenia ↗'),'reviews.html?open='+encodeURIComponent(a.id)+tr('','&lang=sk'));
+      link(node,tr('Review dashboard','Všetky hodnotenia'),'reviews.html?open='+encodeURIComponent(a.id)+tr('','&lang=sk'));
       cameraRows(a,node);
     }
     records(a,node);
