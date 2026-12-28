@@ -1,5 +1,5 @@
 ---
-revision: 5b3c5e1
+revision: bfc196a
 achieved:
   accuracy: 2
   realism: 2
@@ -12,6 +12,10 @@ comparisons: []
 [Brief](brief.md) · [Selected evidence](evidence.json) · [Reference limits and checks](../../../../evidence/collections/transport/README.md)
 
 Keep object.vehicle.ro as a parked exterior example in the Asset Lab. No local service, plate or chassis attribution is established.
+
+## Matched bus view at bfc196a
+
+The returning independent reviewer inspected eight unmarked stills, the motion sheet and the [fitted oblique](../../../../evidence/collections/transport/README.md#fixed-camera-comparison-for-the-706-ro) before comparing the construction photographs. The full-resolution 19556, previously seen at smaller scale, was reserved from construction. It supports eight driver-side bays, rounded ends and the cream-over-red division. The view is distant and partly obstructed. It cannot verify the mirrors, grille spacing or the passenger doors. The other views support the round mirrors, central rods and arched glazing. The spokes look thin and regular, the grille dense and the luggage seams strong. The parked exterior remains **2 / 2 / 3**. The 2161 wheel poses and 63 combinations of steering and door positions cleared separately.
 
 ## Nose comparison at 5b3c5e1
 

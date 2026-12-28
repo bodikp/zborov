@@ -11,20 +11,7 @@ import sys
 
 import numpy as np
 from scipy.optimize import least_squares
-from scipy.spatial.transform import Rotation
-
-
-def project(parameters, xyz):
-    yaw, slope, roll, distance, focal, cx, cy = parameters
-    forward = np.array([np.cos(yaw), np.sin(yaw), -slope])
-    forward /= np.linalg.norm(forward)
-    right = np.array([np.sin(yaw), -np.cos(yaw), 0])
-    up = np.cross(right, forward)
-    rows = Rotation.from_euler("z", roll).as_matrix() @ [right, up, forward]
-    origin = np.array([0, 0, .72]) - distance * forward
-    camera = (xyz - origin) @ rows.T
-    pixels = camera[:, :2] / camera[:, 2:] * [focal, -focal] + [cx, cy]
-    return pixels, origin, rows
+from vehicle_projection import project
 
 
 # Manually picked centres and rim bounds on the 1300 x 635 reference.
@@ -56,7 +43,7 @@ for x, picks in [
 
 
 def residual(p, world, measured, scale, side):
-    projected, _, _ = project(p, world)
+    projected, _, _ = project(p, world, .72)
     # Soft priors for focal length, unknown crop centre, roll and slope.
     priors = [(p[4]-4320)/700, (p[5]-650)/225, (p[6]-318)/145,
               p[2]/.016, (p[1]-.02)/.018]
@@ -76,6 +63,6 @@ if __name__ == "__main__":
     fit = least_squares(residual, initial, args=(world, measured, scale, side))
     if not fit.success:
         raise RuntimeError(fit.message)
-    pixels, origin, rows = project(fit.x, world)
+    pixels, origin, rows = project(fit.x, world, .72)
     print("Pixel residuals", (pixels - measured).round(1), file=sys.stderr)
     print(json.dumps([fit.x.tolist(), origin.tolist(), rows.tolist()]))

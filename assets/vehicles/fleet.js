@@ -83,6 +83,8 @@ export function motorVehicle(key,moving=false){
   // Neutral daylight glazing. Use a dielectric highlight instead of metallic tint.
   const glass=mat('safety glass',0x475f66,.039,.04);
   Object.assign(glass,{transparent:true,opacity:karosa?.205:.304,depthWrite:false});
+  const cover=ro?mat('roof cover',0xc8c4b5,.55,.21):null;
+  const mirrorShell=ro?mat('mirror housing',0xcfcab9,.29,.34):null;
   const white=mat('lettering',0xf2ebd4);
   function add(g,m,p=[0,0,0]){
     if(g.index)g=g.toNonIndexed();
@@ -235,6 +237,17 @@ export function motorVehicle(key,moving=false){
   }
   if(ro){
     add(coachwork('ro_crown'),cream);
+    cover.map=cream.map;
+    add(coachwork('ro_cover'),cover);
+    // The roof sheet has low fittings in 2453 and 23720. Only
+    // their exposed caps are modelled, not an opening mechanism.
+    for(const x of [-3.76,-.35,3.79]){
+      box([x,2.949,0],.272,.031,.326,steel,.014);
+      box([x,2.962,0],.261,.015,.317,cover,.007);
+    }
+    for(const t of sides){
+      bar([-4.022,2.813,t*.79],[3.998,2.813,t*.79],.011,steel);
+    }
     glass.opacity=.195;
     paint.roughness=.32;
   }else{
@@ -278,9 +291,9 @@ export function motorVehicle(key,moving=false){
     deck(-L+.27,edge,lip-bay,W-.07);
   }else box([0,radius+clearance+.01,0],length-.54,.048,width-.14,dark);
   // Window openings have rubber surrounds, opening lights and solid corner infill.
-  function windowBay(fn,a,b,y0,y1,split=false,frame=trim,depth=.006){
+  function windowBay(fn,a,b,y0,y1,split=false,frame=trim,depth=.006,mullion=0){
     const gap=van?.027:.038, r=van?.055:modern?.038:ro&&a< -3.5?.22:ro?.124:.145;
-    const l=a+gap,h=b-gap,lo=y0+gap,hi=y1-gap;
+    const l=a+gap-(a===0?mullion:0),h=b-gap+(b===0?mullion:0),lo=y0+gap,hi=y1-gap;
     const p=(x,y)=>fn(x,y,depth);
     const outline=rounded((l+h)/2,(lo+hi)/2,h-l,hi-lo,r);
     const border=new T.Shape();
@@ -325,7 +338,11 @@ export function motorVehicle(key,moving=false){
     const bays=(a,b,count)=>{
       for(let j=0;j<count;j++){
         const l=a+(b-a)*j/count,h=a+(b-a)*(j+1)/count;
-        windowBay(fn,l,h,belt,lintel,ro?count>=3&&j>0:!van&&(modern||j%2===0));
+        if(ro){
+          panel(fn,l,h,belt,belt+.071,cream,.006,12);
+          panel(fn,l,h,lintel-.033,lintel,cream,.006,12);
+          windowBay(fn,l,h,belt+.071,lintel-.033,count>=3&&j>0&&(s>0||j<count-1));
+        }else windowBay(fn,l,h,belt,lintel,!van&&(modern||j%2===0));
       }
     };
     if(van){
@@ -353,11 +370,27 @@ export function motorVehicle(key,moving=false){
       if(ro){
         // Short cab light, followed by the broader passenger lights.
         bays(-limit,-limit+1.04,1);
-        bays(-limit+1.04,limit-.953,7);
+        bays(-limit+1.04,limit-.953,6);
         bays(limit-.953,limit,1);
       }else bays(-limit,limit,8);
       const x=front+.68;
-      if(!modern){
+      if(ro){
+        // IMHD 23720. The cab door steps up over the arch. It is closed
+        // and separate from the two powered passenger entrances.
+        const aft=limit-.953;
+        const jamb=u=>Math.max(.819,radius+Math.sqrt(Math.max(0,.689**2-(u-front)**2)));
+        const seam=range(41,i=>{
+          const u=aft+(limit-aft)*i/40;
+          return fn(u,jamb(u),.012);
+        });
+        loop([fn(aft,lintel,.012),...seam,fn(limit,lintel-.109,.012)],.005,dark,false);
+        for(const y of [.912,1.394,1.973])box(fn(limit,y,.017),.037,.083,.024,steel,.008);
+        bar(fn(aft+.032,1.49,.031),fn(aft+.158,1.49,.032),.012,chrome);
+        for(let j=1;j<6;j++){
+          const u=aft-j*(2*limit-1.993)/6;
+          bar(fn(u,low(u)+.015,.007),fn(u,1.543,.007),.003,steel);
+        }
+      }else if(!modern){
         for(const u of [x,x+.41])bar(fn(u,bottom+.1,.016),fn(u,sill,.016),.007,dark);
         bar(fn(x,bottom+.1,.016),fn(x+.41,bottom+.1,.016),.007,dark);
         bar(fn(x+.07,1.36,.034),fn(x+.24,1.36,.034),.016,chrome);
@@ -437,10 +470,20 @@ export function motorVehicle(key,moving=false){
           const q=Math.abs(u)/e;
           const rise=clamp((y-sill)/(lintel-sill));
           const arch=(ro?.023+.108*q**3:.085*q**3.5)*rise;
-          const lift=(ro?.052+.034*q**2:s>0?.102+.011*q**2:.011*q**2)*(1-rise);
+          const lift=(ro?.082-.046*q**2:s>0?.102+.011*q**2:.011*q**2)*(1-rise);
           return f(u,y-arch+lift,d);
         };
-        windowBay(half,t<0?-e:0,t<0?0:e,belt,lintel,false,cream,.009);
+        windowBay(half,t<0?-e:0,t<0?0:e,belt,lintel,false,cream,.009,ro?.018:0);
+        if(ro){
+          // Arched rain shield over each pane, including the turn down
+          // at the outer corner in IMHD 26127 and the close-up of 22.
+          const brow=(u,h)=>half(t*(.009+1.127*u),
+            lintel-.018-.095*u**12-.018*(1-u)**8+.008*h,.008+.048*h);
+          const strip=new T.PlaneGeometry(1,1,36,1),v=strip.attributes.position;
+          for(let i=0;i<v.count;i++)v.setXYZ(i,...brow(v.getX(i)+.5,v.getY(i)+.5));
+          strip.computeVertexNormals();add(strip,cream);
+          loop(range(37,i=>brow(i/36,1)),.006,steel,false);
+        }
         const a=t<0?-e:0;
         for(const y of [belt,lintel]){
           const rim=new T.PlaneGeometry(1,1,36,1);
@@ -467,12 +510,13 @@ export function motorVehicle(key,moving=false){
     // Follow the glazing along each blade, with a pin through the cowl.
     const fnGlass=(u,y,d)=>end(1)(s*u,y,d);
     const pad=karosa?.052:van?.018:.029;
-    const start=trolley?(s>0?.818:.216):rto?.83:ro||van?(s>0?.413:.786)*scale:w*.12;
-    const pinY=sill+(rto?.129:.041);
+    const start=ro?(s>0?.496:.719):trolley?(s>0?.818:.216):rto?.83:van?(s>0?.413:.786)*scale:w*.12;
+    const pinY=sill+(rto?.129:ro?.078:.041);
     const pin=fnGlass(start,pinY,pad+.015);
     bar(fnGlass(start,pinY,-.005),pin,.022*scale,steel);
-    const blade=trolley?
-      [fnGlass(start-.06*s,sill+.078,pad),fnGlass(start-.473*s,sill+.547,pad)]:ro||van?
+    const blade=ro?
+      [fnGlass(start+.012*s,sill+.156,pad),fnGlass(start+.392*s,sill+.214,pad)]:trolley?
+      [fnGlass(start-.06*s,sill+.078,pad),fnGlass(start-.473*s,sill+.547,pad)]:van?
       [fnGlass(start+.039*s*scale,sill+.086*scale,pad),
         fnGlass(start+.454*s*scale,sill+.501*scale,pad)]:rto?
       [fnGlass(.541,sill+.201,pad),fnGlass(.201,sill+.599,pad)]:
@@ -481,17 +525,43 @@ export function motorVehicle(key,moving=false){
     bar(pin,hinge,.012*scale,dark);
     bar(blade[0],blade[1],.014*scale,dark);
     bar(hinge,[hinge[0]+.015,hinge[1],hinge[2]],.018*scale,steel);
-    // The early microbus and RTO use an upturned stalk at the belt.
-    const lowStem=van||rto||(karosa&&s<0);
-    const pivotHeight=lowStem?sill-.059:lintel-.086;
-    const mount=fn(nose-(modern?.3:van?.564:rto?.728:.49),pivotHeight,.019);
-    const arm=[nose-(van?.538:rto?.599:karosa&&s<0?-.028:.193),pivotHeight+(lowStem?.117:-.074),s*(W+.238*scale)];
-    const center=arm[1]+(lowStem?.163:-.32)*scale;
-    box(mount,.068*scale,.091*scale,.053*scale,steel,.016*scale);
-    bar(mount,arm,.015*scale,lowStem?chrome:dark);
-    bar(arm,[arm[0],center,arm[2]],.016*scale,lowStem?chrome:dark);
-    box([arm[0],center,arm[2]],.078*scale,.355*scale,.184*scale,dark,.033*scale);
-    box([arm[0]-.039*scale,center,arm[2]],.009,.31*scale,.15*scale,steel,.004);
+    if(ro){
+      // The exposed back of the round mirror faces approaching traffic.
+      // The short bent stem and two-bolt shoe are on the front pillar.
+      const mount=y=>fnGlass(1.182,y,.022);
+      const pivot=mount(1.908);
+      bar(mount(1.874),mount(1.942),.021,steel);
+      for(const y of [1.883,1.933]){
+        bar(mount(y),fnGlass(1.182,y,.043),.009,chrome,6);
+      }
+      // Both 14 and 67 show rods splayed over the central mullion.
+      const foot=[nose-.206,2.56,s*.038];
+      const collar=[nose-.178,2.619,s*.089];
+      bar(foot,collar,.014,steel);
+      bar(collar,[nose-.09,2.861,s*.308],.006,chrome);
+      const center=[nose-.106,1.939,s*1.327];
+      const axis=vec([1,0,s*(s>0?.46:.214)]).normalize();
+      const at=d=>vec(center).addScaledVector(axis,d).toArray();
+      const elbow=[pivot[0]+.068,1.938,pivot[2]+s*.077];
+      bar(pivot,elbow,.009,steel);
+      bar(elbow,at(.026),.0085,chrome);
+      bar(at(.015),at(.038),.016,steel,16);
+      bar(at(-.009),at(.012),.071,mirrorShell,36);
+      bar(at(-.012),at(-.007),.073,chrome,36);
+      bar(at(-.014),at(-.011),.066,reflector,36);
+    }else{
+      // The early microbus and RTO use an upturned stalk at the belt.
+      const lowStem=van||rto||(karosa&&s<0);
+      const pivotHeight=lowStem?sill-.059:lintel-.086;
+      const mount=fn(nose-(modern?.3:van?.564:rto?.728:.49),pivotHeight,.019);
+      const arm=[nose-(van?.538:rto?.599:karosa&&s<0?-.028:.193),pivotHeight+(lowStem?.117:-.074),s*(W+.238*scale)];
+      const center=arm[1]+(lowStem?.163:-.32)*scale;
+      box(mount,.068*scale,.091*scale,.053*scale,steel,.016*scale);
+      bar(mount,arm,.015*scale,lowStem?chrome:dark);
+      bar(arm,[arm[0],center,arm[2]],.016*scale,lowStem?chrome:dark);
+      box([arm[0],center,arm[2]],.078*scale,.355*scale,.184*scale,dark,.033*scale);
+      box([arm[0]-.039*scale,center,arm[2]],.009,.31*scale,.15*scale,steel,.004);
+    }
     // Wheel, tread grooves, recessed steel rim, ventilation holes and wheel nuts.
     for(const x of [front,rear]){
       const z=s*(W-(van?.159:.188));
@@ -507,22 +577,41 @@ export function motorVehicle(key,moving=false){
       torus(.137,.808,.009,dark);torus(.137,.73,.008,dark);
       disk(.131,.019,.604,steel);torus(.15,.576,.03,chrome);
       disk(.15,.012,.484,ro||x===rear?dark:modern?steel:cream);
-      if(!van&&x===rear){
-        disk(-.412,.246,.998,tyre);
-        disk(-.448,.037,.581,steel);
-        torus(.154,.475,.024,steel);
-        disk(.163,.029,.357,dark);
-        disk(.193,.033,.235,steel);
-        disk(.225,.016,.157,dark);
-      }
-      disk(.161,.045,x===rear?.313:.24,steel);
-      disk(.202,.01,.21,chrome);
-      for(let j=0;j<(van?5:10);j++){
-        const a=2*pi*j/(van?5:10);
-        for(const [r,d,t,m] of [[.429,.16,.049,dark],[.28,.177,.027,chrome]]){
-          const p=at(d);
-          p[0]+=radius*r*Math.cos(a);p[1]+=radius*r*Math.sin(a);
-          bar(p,[p[0],p[1],p[2]+s*.027*scale],radius*t,m,8);
+      if(ro){
+        // Six cast arms and separate clamps visible on the front wheel
+        // of 39 in IMHD 2454. The rear hub is recessed on the twin.
+        const depth=x===rear?.166:.188;
+        if(x===rear)disk(-.412,.246,.998,tyre);
+        disk(.158,depth-.12,.172,steel);
+        disk(depth+.037,.012,.12,dark);
+        torus(.162,.502,.016,steel);
+        for(let j=0;j<6;j++){
+          const angle=pi*j/3+.13;
+          const atRadius=(r,d)=>[x+r*Math.cos(angle),radius+r*Math.sin(angle),z+s*d];
+          bar(atRadius(.052,depth+.01),atRadius(.254,.169),.024,steel,12);
+          bar(atRadius(.079,depth+.024),atRadius(.23,.184),.012,steel);
+          bar(atRadius(.246,.17),atRadius(.246,.2),.031,steel,8);
+          bar(atRadius(.246,.2),atRadius(.246,.21),.014,chrome,6);
+          bar(atRadius(.073,depth+.032),atRadius(.073,depth+.044),.01,chrome,6);
+        }
+      }else{
+        if(!van&&x===rear){
+          disk(-.412,.246,.998,tyre);
+          disk(-.448,.037,.581,steel);
+          torus(.154,.475,.024,steel);
+          disk(.163,.029,.357,dark);
+          disk(.193,.033,.235,steel);
+          disk(.225,.016,.157,dark);
+        }
+        disk(.161,.045,x===rear?.313:.24,steel);
+        disk(.202,.01,.21,chrome);
+        for(let j=0;j<(van?5:10);j++){
+          const a=2*pi*j/(van?5:10);
+          for(const [r,d,t,m] of [[.429,.16,.049,dark],[.28,.177,.027,chrome]]){
+            const p=at(d);
+            p[0]+=radius*r*Math.cos(a);p[1]+=radius*r*Math.sin(a);
+            bar(p,[p[0],p[1],p[2]+s*.027*scale],radius*t,m,8);
+          }
         }
       }
       if(modern&&x===front){
@@ -759,7 +848,7 @@ export function motorVehicle(key,moving=false){
         face(-1,v,(rto?.931:h)+j*.13*scale,.144*scale,.117*scale,.023,j===1?amber:j===0?red:lamp,.044);
       }
       }
-      if(!van)for(const q of sides)face(q,t*.936,lintel+.008,.128,.069,.024,q>0?amber:red,.036);
+      if(!van)for(const q of ro?[-1]:sides)face(q,t*.936,lintel+.008,.128,.069,.024,q>0?amber:red,.036);
     }
   }
   const gy=van?.621:karosa?1.218:trolley?1.021:ro?1.013:.991;
@@ -956,9 +1045,8 @@ export function motorVehicle(key,moving=false){
       }
     }
   }else{
-    for(const x of van?[]:karosa?[3.26,.87,-1.54,-3.79]:[front-.4,rear+.5]){
+    for(const x of van||ro?[]:karosa?[3.26,.87,-1.54,-3.79]:[front-.4,rear+.5]){
       const rise=height-top;
-      if(ro)box([x,top-.035,0],.786,.067,.804,cream,.03);
       box([x,top+.001,0],.841,.022,.852,dark,.011);
       box([x,top+rise*.45,0],.724,rise*.89,.723,steel,.008);
       box([x,height-.009,0],.792,.018,.822,cream,.008);
@@ -1075,7 +1163,7 @@ export function motorVehicle(key,moving=false){
       }
     }
     // A warm film along the skirts, strongest in the spray behind the wheels.
-    if([paint,cream,chrome,steel,tyre].includes(m)){
+    if([paint,cream,chrome,steel,tyre,cover].includes(m)){
       const pos=geometry.attributes.position;
       const color=new Float32Array(pos.count*3);
       const uv=geometry.attributes.uv;
