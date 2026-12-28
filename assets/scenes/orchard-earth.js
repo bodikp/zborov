@@ -191,7 +191,7 @@ export function createEarth(layout, { cpu = false } = {}) {
   const n = cpu ? 26 : 80;
   const track = Array.from({ length: n + 1 }, (_, i) => (tile * i) / n - verge);
   const color = new T.Color();
-  const turf = new T.Color(id === 'garden' ? 0x70893f : 0x748343);
+  const turf = new T.Color(id === 'garden' ? 0x557839 : 0x748343);
   const olive = new T.Color(0x4b612e),
     straw = new T.Color(0xbdac5e);
   const earth = new T.Color(0xa07c5b),
@@ -227,8 +227,8 @@ export function createEarth(layout, { cpu = false } = {}) {
         color
           .copy(olive)
           .lerp(turf, ramp(0.1, 0.54, wet))
-          .lerp(straw, warm * 0.85);
-        color.lerp(olive, 0.61 * moist).lerp(straw, 0.3 * mow + 0.21 * rough);
+          .lerp(straw, warm * (0.85 - 0.46 * mow));
+        color.lerp(olive, 0.61 * moist).lerp(straw, 0.06 * mow + 0.21 * rough);
         let shade = 1;
         if (layout.plot && id === 'orchard') {
           const dx = x - 1.99,

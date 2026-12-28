@@ -60,6 +60,10 @@ if job['sky']:
     tree.links.new(coord.outputs['Generated'], rotate.inputs[0])
     tree.links.new(rotate.outputs[0], env.inputs[0])
     tree.links.new(env.outputs[0], tree.nodes['Background'].inputs[0])
+else:
+    # A procedural Three sky has no HDR file. Use a diffuse daylight dome
+    # instead of Blender's empty-world dark grey. Keep the transferred sun.
+    tree.nodes['Background'].inputs[0].default_value = (.47, .65, .91, 1.)
 for light in job['lights']:
     sun = add('Sun', bpy.data.lights.new('Sun', 'SUN'))
     sun.data.energy, sun.data.color, sun.data.angle = light['strength'], light['rgb'], .03
@@ -160,6 +164,9 @@ def material(q):
 eye = np.array(view['eye'], dtype='f')
 proj = projection @ inverse
 count = 0
+# Keep a smaller off-camera margin in dense botanical studies. Millions of
+# grass and leaf instances share a handful of meshes in the live renderer.
+margin = job.get('offCameraMargin', 75)
 
 
 def build(group, stream):
@@ -185,7 +192,7 @@ def build(group, stream):
     if len(ids) > 500:
         clip = points @ proj[:3, :3].astype('f').T + proj[:3, 3].astype('f')
         keep = ((abs(clip[:, 0]) < clip[:, 2]*1.2+5) & (abs(clip[:, 1]) < clip[:, 2]*1.2+5))
-        keep |= ((points-eye)**2).sum(1) < 75**2
+        keep |= ((points-eye)**2).sum(1) < margin**2
         ids = ids[keep[ids].any(1)]
         if not len(ids):
             return 0
@@ -205,7 +212,8 @@ def build(group, stream):
     colors[:, :3] = vertices[used % n, 3:6] * data[used // n, 16:19]
     paint = mesh.color_attributes.new(name='Paint', type='FLOAT_COLOR', domain='POINT')
     paint.data.foreach_set('color', colors.ravel())
-    mesh.uv_layers.new().data.foreach_set('uv', vertices[used[loops] % n, 6:8].copy().ravel())
+    if any(group['material'].get(k) for k in ('normal','color','roughness','metalness')):
+        mesh.uv_layers.new().data.foreach_set('uv', vertices[used[loops] % n, 6:8].copy().ravel())
     if group['smooth']:
         # A hidden or flattened instance may have a singular transform.
         normal_matrix = np.linalg.pinv(basis).transpose(0, 2, 1)

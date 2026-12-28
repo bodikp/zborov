@@ -93,7 +93,7 @@ const path = (z) => 0.93 * Math.sin(0.34 * z - 0.65) + 0.11 * Math.cos(z * 0.65)
 // Cover is driven by land use, drainage and shelter. Both the ground shader's
 // vertex colours and the planting generator sample these same fields.
 export function coverAt(layout, x, z) {
-  if (!layout.plot) return { mow: 0, wet: 0, rough: 0, wear: 0 };
+  if (!layout.plot && !layout.managedCover) return { mow: 0, wet: 0, rough: 0, wear: 0 };
   if (layout.definition.id === 'garden') {
     const edge = Math.max(Math.abs(x), -z);
     const lawn = sat((8.1 - edge) / 1.8);
@@ -104,6 +104,11 @@ export function coverAt(layout, x, z) {
       rough: 1 - lawn,
       wear: toBeds * 0.68,
     };
+  }
+  if(layout.definition.id==='grove'){
+    const edge=Math.abs(x-layout.route(z))-layout.halfRoad;
+    const mow=sat((1.06-edge+.18*Math.sin(z*1.25))/.75);
+    return {mow,wet:hump(x-3,z-9,2,11),rough:.63*(1-mow),wear:0};
   }
   const moist = hump(x + 16, z + 6.2 + Math.sin(x * 0.21) * 3, 14, 6);
   const bank = sat((Math.abs(x) + 0.96 * Math.sin(z * 0.4) - 28) / 6);

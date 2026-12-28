@@ -2,7 +2,12 @@ import * as T from 'three';
 import { landscape } from './assets/scenes/landscapes.js';
 import { random } from './assets/vegetation/geometry.js';
 import { createField } from './assets/ground/index.js';
-import { forest } from './forest.js';
+import { forest, residentStand } from './forest.js';
+
+import { createEarth } from './assets/scenes/orchard-earth.js';
+import { createUnderstory } from './assets/ground/understory.js';
+import { plantMargins } from './assets/scenes/plot-edges.js';
+import { shelterbelt } from './assets/scenes/woodland.js';
 
 const color = (hex) => new T.Color(hex);
 const vec = (...p) => new T.Vector3(...p);
@@ -218,6 +223,19 @@ function landmarks(root, { definition: { id }, elevation, route }) {
   root.add(o);
 }
 
+// The same CC0 daylight panorama is aligned with the active sun in every
+// outdoor study. The procedural sky remains available for offline use.
+export async function daylightSky(){
+  const map=await new T.TextureLoader().loadAsync(
+    new URL('./assets/scenes/kloofendal-sky.webp',import.meta.url).href
+  ).catch(()=>null);
+  if(map){
+    map.colorSpace=T.SRGBColorSpace;
+    map.wrapS=T.RepeatWrapping;
+  }
+  return map;
+}
+
 export function atmosphere(root, scene, sun, panorama = null) {
   const fog = new T.FogExp2(0xdee3d6, 0.0024);
   scene.fog = fog;
@@ -292,8 +310,10 @@ export function atmosphere(root, scene, sun, panorama = null) {
 
 export async function makeWorld(def, scene, sun, cpu = false, textures, streaming) {
   const layout = landscape(def);
-  const trees = await forest(layout, textures, streaming);
-  const field = createField({ sample: layout.sample }),
+  const trees = def.id === 'grove' && !cpu ? await residentStand(layout,streaming?.signal) : await forest(layout, textures, streaming);
+  const meadow = def.id === 'grove';
+  if(meadow) layout.managedCover=true;
+  const field = meadow ? createUnderstory(layout,{cpu}) : createField({ sample: layout.sample }),
     root = new T.Group();
   let roadside,volume,water,panorama;
   const dispose = () => {
@@ -332,14 +352,7 @@ export async function makeWorld(def, scene, sun, cpu = false, textures, streamin
       if (!cpu) volume = (await import('./assets/scenes/street-light.js')).streetLight(root,layout.halfRoad);
       if (!cpu && def.id === 'bend') water = (await import('./assets/scenes/stream.js')).streamReflection(root,layout.edge(0)-1.99);
       if (!cpu) {
-        // Poly Haven CC0 upper hemisphere. Keep the procedural sky for offline previews.
-        panorama = await new T.TextureLoader().loadAsync(
-          new URL('./assets/scenes/kloofendal-sky.webp',import.meta.url).href
-        ).catch(()=>null);
-        if (panorama) {
-          panorama.colorSpace=T.SRGBColorSpace;
-          panorama.wrapS=T.RepeatWrapping;
-        }
+        panorama = await daylightSky();
         streaming?.signal?.throwIfAborted();
       }
       roadside = verge(root, layout, cpu);
@@ -348,7 +361,11 @@ export async function makeWorld(def, scene, sun, cpu = false, textures, streamin
       throw e;
     }
   } else {
-    surface(root, layout, cpu);
+    if(meadow){
+      if(!cpu) panorama=await daylightSky();
+      root.add(createEarth(layout,{cpu}), plantMargins(layout));
+      shelterbelt(root,layout,cpu);
+    } else surface(root, layout, cpu);
     landmarks(root, layout);
   }
   const sky = atmosphere(root, scene, sun, panorama);
@@ -363,9 +380,11 @@ export async function makeWorld(def, scene, sun, cpu = false, textures, streamin
     field,
     update(camera, time, state, freezeGrass = false) {
       sky(camera, state);
+      if(meadow) scene.fog.density *= 3.1;
       if (def.street) scene.fog.density = state.weather === 'mist' ? .023 : .006;
       field.stats.blades -= previousBlades;
-      field.update(camera, time, state.wind, state.grass, freezeGrass);
+      if(meadow) field.update(time,state.wind,state.grass);
+      else field.update(camera, time, state.wind, state.grass, freezeGrass);
       previousBlades = roadside?.update(time, state) ?? 0;
       field.stats.blades += previousBlades;
       return trees.update(camera, time, state);

@@ -127,3 +127,16 @@ test('field reuses terrain samples, respects bare paths, follows slopes and stay
   assert.equal(f.stats.tiles, 0);
   f.dispose();
 });
+
+test('denser lawn sampling keeps the instance batches within capacity', () => {
+  const sample = () => ({ height: 0, cover: 'lawn' });
+  assert.throws(() => createField({ sample, samples: [1, 2, 3] }), RangeError);
+  const field = createField({ sample, samples: [156, 54, 10] });
+  try {
+    field.update({ position: { x: 0, y: 1, z: 0 } }, 0, 0, 2);
+    assert(field.stats.blades > 10000);
+    for (const mesh of field.root.children) assert(mesh.count <= mesh.instanceMatrix.count);
+  } finally {
+    field.dispose();
+  }
+});

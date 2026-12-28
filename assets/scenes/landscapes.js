@@ -7,7 +7,7 @@ import { random } from '../vegetation/geometry.js';
 // view and a high overview. These are scale studies, not survey coordinates.
 export const scenes = [
   ['garden', 'Záhrada', 'Village garden', 20, 20, 5, 'yard', [1.55, 3.6, 13, 0, 2.2, 0]],
-  ['grove', 'Háj', 'Mixed grove', 48, 48, 30, 'rough', [1, 5.8, 26, -2, 3, -1]],
+  ['grove', 'Háj', 'Mixed grove · meadow and verge', 48, 48, 30, 'meadow', [1, 5.8, 26, -2, 3, -1]],
   ['orchard', 'Ovocný sad', 'Orchard', 80, 80, 50, 'meadow', [0.7, 4.5, 36, 0, 2, 7]],
   [
     'street',

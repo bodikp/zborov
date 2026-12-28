@@ -26,8 +26,12 @@ export const groundVariation=`
  float enabled=currentSurvey*streetFinish.x*study*(1.-smoothstep(86.,154.,distance(vWorldP,cameraPosition)));
  vec3 grain26=streetSample(coord/2.75);
  float mowing=layer(coord*.059)+.21*wobble(coord*.38)+.1*layer(coord*1.87);
- float dry26=smoothstep(.45,.82,mowing);
- vec3 lawn26=mix(vec3(.072,.119,.021),vec3(.234,.216,.078),dry26);
+ float dry26=smoothstep(.62,1.04,mowing);
+ // Let the broad areas of drying turf break up into individual
+ // straw-coloured tips as the viewer approaches the underlying sward.
+ vec3 tips26=streetSample(coord/.68);
+ vec3 lawn26=mix(vec3(.068,.137,.026),vec3(.208,.186,.067),dry26);
+ lawn26*=max(.45,1.+(tips26.g-.5)*2.25);
  vec3 chip26=vec3(.31,.278,.222)*(.92+1.1*(grain26.b-.63));
  garden=mix(garden,lawn26*(.99+1.52*(grain26.g-.5))*(.78+.41*thing),enabled);
  c=mix(c,chip26,enabled);

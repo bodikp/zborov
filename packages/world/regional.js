@@ -8,7 +8,8 @@ import {toolsFor} from '../../assets/architecture/batch.js';
 import {elevation} from '../../assets/architecture/front.js';
 import {buildHouse} from '../../assets/architecture/house.js';
 import {planting} from '../../assets/architecture/catalog.js';
-import {shrub} from '../../assets/vegetation/shrubs.js';
+import {gardenShrub} from '../../assets/vegetation/garden.js'
+import {frame as plantFrame} from '../../assets/architecture/components.js';
 
 const {cos,sin,abs,min,max,hypot}=Math;
 
@@ -229,7 +230,9 @@ export function regionalBuilder(batch,records,roads,P,free,network){
           const [X,,Z]=point(u+x,0,v+z);
           return [X,y+grade(x,z)-.025,Z];
         };
-        shrub(batch,rooted,id+'/shrub',form);
+        const plantingSize={width:2.55,depth:1.05,height:form==='screen'?2.17:form==='hedge'?1.21:.55,compact:true};
+        if(network)network.plant(rooted,id+'/shrub',form,plantingSize);
+        else gardenShrub(plantFrame(batch,rooted),id+'/shrub',form,plantingSize);
         record.planting=form;
       }
     }
