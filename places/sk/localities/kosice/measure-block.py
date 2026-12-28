@@ -80,3 +80,10 @@ print('export const choirLamps='+json.dumps(choir,separators=(',',':'))+';')
 chains = [ways[i] for i in [591076419,591076420,591076421]]
 print('export const churchChains='+json.dumps(chains,separators=(',',':'))+';')
 print('export const rakocziPlaque='+json.dumps(nodes['11553587057'],separators=(',',':'))+';')
+
+# Disused track, way 28210333. Clip its open centreline at the square.
+rail = ways[28210333]
+def station(a, b, z):
+    return [round(a[0]+(b[0]-a[0])*(z-a[1])/(b[1]-a[1]),2),z]
+track = [station(rail[21],rail[22],91), *rail[22:41], station(rail[40],rail[41],-109)]
+print('export const tramLine='+json.dumps(track,separators=(',',':'))+';')

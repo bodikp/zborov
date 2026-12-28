@@ -275,3 +275,43 @@ test('the tiled mosaic uses its own roughness without changing shared glazed til
     }
   }finally{library.dispose()}
 });
+
+test('six even rises connect both halves of the east flight to the court',()=>{
+  const group=new Group(),batch=construction();
+  southSteps(batch);
+  landingEdges(batch);
+  batch.finish(group);
+  const high=[[77.62,10.39],[78.35,13.9],[79.01,17.34]];
+  const low=[[75.75,10.91],[76.73,14.35],[77.65,17.74]];
+  const down=new Vector3(0,-1,0);
+  for(const j of [0,1])for(const t of [.15,.5,.85]){
+    for(let i=0;i<=5;i++){
+      const pt=k=>high[k].map((v,a)=>v+(i+.5)*(low[k][a]-v)/5);
+      const [x,z]=pt(j).map((v,a)=>v*(1-t)+pt(j+1)[a]*t);
+      const hits=new Raycaster(new Vector3(x,1,z),down,0,2).intersectObject(group);
+      assert(hits.length&&hits.every(h=>Math.abs(h.point.y+.15*(i+1))<.001),[x,z]);
+    }
+  }
+});
+
+test('embedded rails maintain gauge at bends with inward flangeways',async()=>{
+  const {tramTrack}=await import('../assets/architecture/tram-track.js');
+  const {tramLine}=await import('../places/sk/localities/kosice/plan.js');
+  const batch=construction(),group=new Group();
+  tramTrack(batch,tramLine,1.435);
+  batch.finish(group);
+  for(let j=1;j<tramLine.length;j++){
+    const [a,b]=tramLine[j-1],[x,z]=tramLine[j],len=Math.hypot(x-a,z-b);
+    for(const sign of [-1,1]){
+      const probe=d=>{
+        const r=sign*(.7175+d)/len;
+        const eye=new Vector3((x+a)/2+r*(z-b),1,(z+b)/2-r*(x-a));
+        return new Raycaster(eye,new Vector3(0,-1,0),0,2).intersectObject(group)[0];
+      };
+      const head=probe(.031);
+      assert(head.face.normal.y>.99);
+      assert(Math.abs(head.point.y-.016)<.0001);
+      assert(Math.abs(probe(-.017).point.y-.002)<.0001);
+    }
+  }
+});

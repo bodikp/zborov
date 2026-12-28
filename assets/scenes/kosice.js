@@ -6,6 +6,7 @@ import {archedShops} from '../architecture/arched-shops.js';
 import {frontage,bed,plantTrees} from './urban.js';
 import {elevation,turn,wall,hip} from '../architecture/stonework.js';
 import {streetUrn} from '../architecture/street-urn.js';
+import {tramTrack} from '../architecture/tram-track.js';
 import {chainFence} from '../architecture/chain-fence.js';
 import {streetLamp} from '../architecture/street-lamp.js';
 import {pavingCut,landingEdges} from '../architecture/ke-elisabeth-steps.js';
@@ -13,7 +14,7 @@ import {buildElisabeth,elisabeth} from '../architecture/ke-elisabeth.js';
 import {michaelId,buildMichael} from '../architecture/ke-michael.js';
 import {cathedralStone} from '../materials/kosice.js';
 import {civicLibrary} from '../materials/civic.js';
-import {trees,lawns,alzbetina,portalLamps,choirLamps,tramLamps,churchChains} from '../../places/sk/localities/kosice/plan.js';
+import {trees,lawns,alzbetina,portalLamps,choirLamps,tramLamps,tramLine,churchChains} from '../../places/sk/localities/kosice/plan.js';
 import {houses,westShops} from '../../places/sk/localities/kosice/fronts.js';
 
 export const square={id:'ke-square',en:'Cathedral square',sk:'Hlavné námestie',year:2026,centre:[44,0,-9],size:200};
@@ -160,6 +161,8 @@ function landscape(b){
     bed(b,wall(x,z,.38),'ke-bed-'+i,i%3?'hedge':'bank');
   }
   const site='sk.kosice.cathedral-square';
+  b.part(site+'.tram-track');
+  tramTrack(b,tramLine,1.435);
   b.part(site+'.chains');
   for(const run of churchChains)chainFence(b,run);
   b.part(site+'.urns');

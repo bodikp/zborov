@@ -6,8 +6,13 @@ import {elevation,turn,wall} from './stonework.js';
 
 const upper=[[24.01,17.55],[44.65,16.77],[52.73,16.47],[65.02,3.21],[68.44,1.86],[74.81,-.66]];
 const lower=[[24.83,19.15],[45.17,18.28],[53.74,17.91],[65.88,4.44],[68.7,3.36],[75.19,.87]];
-const outer=[[26.87,23.16],[45.83,22.34],[55.72,21.94],[66.81,13.12],[70.85,15.84],[77.62,10.39]];
-const grade=[[21,27],[45.83,26.6],[56.81,26],[67.92,20],[72.5,17],[81,10.39]];
+const outer=[[26.87,23.16],[45.83,22.34],[55.72,21.94],[66.81,13.12],[71.68,19.03],[77.62,10.39]];
+const grade=[[21,27],[45.83,26.6],[56.81,26],[67.92,20],[73.89,20.5]];
+// MP-180 area 917207768 and path 47059227. Six rises along
+// the short axis, with the slight turn at the centre of the flight.
+const bottom=[[75.75,10.91],[76.73,14.35],[77.65,17.74]];
+const top=[outer[5],[78.35,13.9],[79.01,17.34]];
+const corner=[74.5,18.58],streetEdge=[81,10.39];
 const base=0xa0927f,pale=0xd4c8b4,trim=0xe7dcc7,stone='bandStone';
 const at=([x,z],h)=>[x,h,z];
 const edge=(j,i,y)=>{
@@ -19,6 +24,9 @@ const edge=(j,i,y)=>{
 // follows the two turns of the south chapels.
 const plinth=[[24.01,10.66],[44.65,11.35],[49.83,11.12],[60.79,-4.19],[66.96,-4.19],[73.35,-7.85]];
 export function southSteps(b){
+  function floor(a,c,d){
+    b.quad('graniteSetts',0xb5a999,at(a,-.9),at(c,-.9),at(d,-.9),at(d,-.9));
+  }
   for(let j=0;j<upper.length-1;j++){
     b.quad('limestoneFlags',pale,at(plinth[j],0),at(upper[j],0),
       at(upper[j+1],0),at(plinth[j+1],0));
@@ -28,7 +36,12 @@ export function southSteps(b){
       if(i<4)b.quad('limestoneFlags',pale,edge(j,i,y-.18),edge(j,i+1,y-.18),
         edge(j+1,i+1,y-.18),edge(j+1,i,y-.18));
     }
-    b.quad('graniteSetts',0xb5a999,at(lower[j],-.9),at(outer[j],-.9),
+    if(j===4){
+      // Fan around the inside corner so no paving crosses a tread.
+      const fan=[lower[5],lower[4],outer[4],corner,bottom[2],bottom[1]];
+      for(let i=1;i<fan.length;i++)floor(bottom[0],fan[i-1],fan[i]);
+      floor(bottom[0],outer[5],lower[5]);
+    }else b.quad('graniteSetts',0xb5a999,at(lower[j],-.9),at(outer[j],-.9),
       at(outer[j+1],-.9),at(lower[j+1],-.9));
   }
   // KE-WM-3915086 shows three runs of pierced stonework, with a tall
@@ -79,33 +92,49 @@ export function southSteps(b){
     }
   }
   // Short raked return descending into the lower court (KE-WM-3915086).
-  const g=elevation(b,wall(X,Z,angle+.29));
+  const [dx,dz]=bottom[0].map((v,j)=>v-top[0][j]);
+  const g=elevation(b,wall(X,Z,Math.atan2(dz,dx))),run=Math.hypot(dx,dz);
   for(const s of [-1,1]){
-    g.quad(stone,pale,[0,-.906,s*.137],[1.76,-.906,s*.137],
-      [1.76,-.383,s*.137],[0,.472,s*.137]);
-    g.strip(stone,trim,[0,.461],[1.76,-.389],s*.154,.121);
+    g.quad(stone,pale,[0,-.906,s*.137],[run,-.906,s*.137],
+      [run,-.383,s*.137],[0,.472,s*.137]);
+    g.strip(stone,trim,[0,.461],[run,-.389],s*.154,.121);
   }
-  g.quad(stone,trim,[0,.517,-.181],[0,.517,.181],[1.76,-.329,.181],[1.76,-.329,-.181]);
-  g.box(stone,pale,1.76,-.537,0,.368,.736,.361);
+  g.quad(stone,trim,[0,.517,-.181],[0,.517,.181],[run,-.329,.181],[run,-.329,-.181]);
+  g.box(stone,pale,run,-.537,0,.368,.736,.361);
   for(const s of [-1,1]){
-    const u=1.76+s*.212;
-    g.quad(stone,trim,[u,-.172,-.202],[u,-.172,.202],[1.76,.032,.202],[1.76,.032,-.202]);
-    g.quad(stone,pale,[1.548,-.172,s*.202],[1.972,-.172,s*.202],[1.76,.032,s*.202],[1.76,.032,s*.202]);
+    const u=run+s*.212;
+    g.quad(stone,trim,[u,-.172,-.202],[u,-.172,.202],[run,.032,.202],[run,.032,-.202]);
+    g.quad(stone,pale,[run-.212,-.172,s*.202],[run+.212,-.172,s*.202],[run,.032,s*.202],[run,.032,s*.202]);
   }
 }
 
 // Close the cut in the surrounding square. The paving returns to the
 // scene datum before reaching St Michael and the park.
-export const pavingCut=[...plinth,upper.at(-1),...grade.slice().reverse(),upper[0]];
+export const pavingCut=[...plinth,upper.at(-1),streetEdge,top[0],top[1],top[2],bottom[2],corner,...grade.slice().reverse(),upper[0]];
 export function landingEdges(b){
   const p=(a,c,d,e=d)=>b.quad('graniteSetts',0xb5a999,a,c,d,e);
   for(let j=1;j<grade.length;j++)
-    p(at(outer[j-1],-.9),at(grade[j-1],0),at(grade[j],0),at(outer[j],-.9));
-  const east=grade.length-1;
+    p(at(grade[j-1],0),at(grade[j],0),at(outer[j],-.9),at(outer[j-1],-.9));
+  const east=upper.length-1;
+  p(at(outer[4],-.9),at(grade[4],0),at(corner,0),at(corner,-.9));
+  p(at(corner,-.9),at(corner,0),at(bottom[2],0),at(bottom[2],-.9));
+  const step=(j,i,h)=>[top[j][0]+i*(bottom[j][0]-top[j][0])/5,h,
+    top[j][1]+i*(bottom[j][1]-top[j][1])/5];
+  for(let i=0;i<6;i++){
+    const y=-i*.15,Y=y-.15;
+    for(let j=0;j<2;j++){
+      b.quad(stone,base,step(j,i,y),step(j,i,Y),step(j+1,i,Y),step(j+1,i,y));
+      if(i<5)b.quad('limestoneFlags',pale,step(j,i,Y),step(j,i+1,Y),
+        step(j+1,i+1,Y),step(j+1,i,Y));
+    }
+    if(i<5){
+      p(step(2,i,Y),step(2,i,0),step(2,i+1,0),step(2,i+1,Y));
+      p(step(0,i,Y),step(0,i,-.9),step(0,i+1,-.9),step(0,i+1,Y));
+    }
+  }
   // Keep the east pavement level up to the wall, with a vertical
   // closure along the last five nosings instead of a ramp over the rail.
-  const street=at(grade[east],0);
-  p(street,at(outer[east],-.9),at(outer[east],0));
+  const street=at(streetEdge,0);
   p(street,at(lower[east],0),at(outer[east],0));
   p(street,at(upper[east],0),at(lower[east],0));
   for(let i=0;i<4;i++){
