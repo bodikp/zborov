@@ -74,6 +74,13 @@ export function buildVehicle(key,moving=false){
     m.vertexColors=true;
   }
   const batches=new Map();
+  function rearLens(s,u,v,h=0){
+    const side=T.MathUtils.smoothstep(u,.35,1);
+    const y=.651+.226*v+.004*u-.033*side*v;
+    const x=-l-.014+.038*u+(.357+.081*v)*u**3;
+    const z=.659+.053*v+(.254-.021*v)*(1-(1-u)**2.27);
+    return [x-h*(1-side),y,s*(z+h*side-.025*side**2)];
+  }
   // A short return at the corners of the pressed body. Apply to trim and
   // glazing as well so that increasing the radius doesn't expose an edge.
   function corner(g){
@@ -1437,14 +1444,26 @@ export function buildVehicle(key,moving=false){
         for(const s of sides){
           surface(paint,30,10,(u,v)=>{
             const [x,y,z]=hatch(s,.39+.211*v);
-            return [x+.019*u**3,y-.019*u*(1-v),z+s*u*(.853-Math.abs(z))];
+            const bend=Math.max(0,(u-.7)/.3);
+            return [x+.091*bend**2-.011*u*v,y-.019*u*(1-v)+.012*v,
+              z+s*u*(.901-.028*bend**2-Math.abs(z))];
           });
           surface(paint,26,8,(u,v)=>{
             const [x,y,z]=hatch(s,.39);
-            return [x+.019*u**3-.02*Math.sin(pi*v),y-.019*u-.086*(1-v),z+s*u*(.853-Math.abs(z))];
+            const bend=Math.max(0,(u-.7)/.3);
+            return [x+.091*bend**2-.02*Math.sin(pi*v),y-.019*u-.086*(1-v),
+              z+s*u*(.901-.028*bend**2-Math.abs(z))];
           });
           surface(black,16,6,(u,v)=>[-l+.037+.09*u,.635+.26*v,s*(.626+.053*v)]);
-          surface(paint,20,8,(u,v)=>[-l-.006+.139*v+.145*u,.877+.067*v-.026*u,s*(.668+.181*u)]);
+          // Carry the painted shoulder round the exact upper rim, including
+          // the narrow strip between the inboard optic and the moving lid.
+          surface(paint,54,8,(u,v)=>{
+            const t=Math.max(0,(54*u-6)/48);
+            const [x,y,z]=rearLens(s,t,1,.005);
+            const lead=Math.max(0,1-9*u);
+            return [x+.012*lead+.104*v*(1-t),y+(.055-.014*lead)*v,
+              z-s*(.039*lead+(.032+.046*t)*v)];
+          });
         }
         joint=lid;
         for(const s of sides){
@@ -1693,13 +1712,7 @@ export function buildVehicle(key,moving=false){
         // the shoulder with a rising upper edge and a raked leading tip.
         const ruby=material('rear reflector ribs',0x790817,.22,.21);
         const clear=material('reversing optic',0xb7bcbf,.18,.47);
-        const lens=(u,v,h=0)=>{
-          const side=T.MathUtils.smoothstep(u,.35,1);
-          const y=.651+.226*v+.004*u-.033*side*v;
-          const x=-l-.014+.038*u+(.357+.081*v)*u**3;
-          const z=.659+.053*v+(.254-.021*v)*(1-(1-u)**2.27);
-          return [x-h*(1-side),y,s*(z+h*side-.025*side**2)];
-        };
+        const lens=(u,v,h)=>rearLens(s,u,v,h);
         surface(red,48,14,(u,v)=>lens(u,v,.009));
         for(const q of [0,1]){
           surface(ruby,48,4,(u,t)=>lens(u,q,.009-.084*t));
