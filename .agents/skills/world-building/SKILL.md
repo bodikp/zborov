@@ -1,6 +1,6 @@
 ---
 name: world-building
-description: Reconstruct Slovakia across places and eras in the Zborov repo. Use for discovery, evidence and camera fitting, targets, shared assets and landmarks, scene and world assembly, Lab and visitor site work, visual review, builds and publication.
+description: Reconstruct Slovakia across places and eras in the Zborov repo. Use for discovery, evidence and camera fitting, targets, shared assets and landmarks, scene and world assembly, rendering in Three.js or Blender, Lab and visitor site work, visual review, builds and publication.
 ---
 
 # Build Slovakia
@@ -20,6 +20,7 @@ Start at any goal. A research note, an improved material, a camera fit or a crit
 | [Build an asset](assets.md) or [landmark](assets.md#landmarks) | The intended state and controls work in the Lab, decisions trace to selected evidence and the promised use can be inspected. |
 | [Match a photo](discovery.md#camera-calibration) | The exact source and model state can be compared again, discrepancies are measured and the applicable Lab view works. |
 | [Assemble a scene or visit](assembly.md) | The composition demonstrates the intended relationships. A visit also works along the promised route and has current, evidence-linked asset needs. |
+| [Render a preview, live view or film](rendering.md) | Each requested output preserves the same model and action. Its appearance and performance hold up under the promised viewing conditions. |
 | [Review](review.md) | A reader can reproduce the findings and distinguish demonstrated results, gaps and untested claims. |
 | [Expose work in the Lab or visitor site](layout.md#asset-lab) | The item is discoverable in scope. Its actions, links and return paths work. |
 | [Integrate and publish](publishing.md) | Applicable checks, shared main and the requested live revision are verified. |
@@ -30,7 +31,7 @@ A partial pass can end with open goals. State what the evidence supports, what f
 
 - **Evidence** describes what a source can establish. A **place** brings together geographic identity, findings and changes across eras. See [where records belong](layout.md#locations-and-deliverables).
 - An **asset** is an independently selectable model. A **landmark** is an asset for a particular site. Keep reusable construction and materials shared. Put local measurements, condition and exceptions with the dated use.
-- A **scene** exercises relationships between assets or supplies a group of placements. It has no separate target, formal review or score.
+- A **scene** exercises relationships between assets or supplies a group of placements. Give each asset family [shared study scenes](rendering.md#asset-studies) so builders can improve models and rendering independently of a particular world. A scene has no separate target, formal review or score.
 - A **world** composes a place in an era for a visit. **Discovery → target → assembly → review** connects available evidence to the intended visit, its implementation and the result. A Lab study can inform that work without becoming a visitor world.
 - Keep facts in their owning records. Generate the catalogue, usage and summaries from those records and the actual builders. [Layout](layout.md) defines the deliverables and links to the [schemas](schemas/).
 

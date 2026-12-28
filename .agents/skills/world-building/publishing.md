@@ -39,7 +39,7 @@ Inspect the affected site journey at desktop and phone widths. Check new public 
 
 ## Rendering and performance
 
-Use the same generators, geometry and camera for live and offline views. In the shared perspective shot use metres, Y up, vertical FOV and roll in degrees, and shift as a fraction of frame height. Orthographic plans use horizontal span and yaw in radians. Preserve indexing, normals, UVs, tints and material groups. The Blender adapter converts `(x,y,z)` to `(x,−z,y)` once. Check silhouette, footprint and framing separately from lighting and the ACES and AgX display transforms.
+Use the same generators, geometry and camera for [live and offline views](rendering.md). In the shared perspective shot use metres, Y up, vertical FOV and roll in degrees, and shift as a fraction of frame height. Orthographic plans use horizontal span and yaw in radians. Preserve indexing, normals, UVs, tints and material groups. The Blender adapter converts `(x,y,z)` to `(x,−z,y)` once. Check silhouette, footprint and framing separately from lighting and the ACES and AgX display transforms.
 
 ### Packed Blender scenes
 

@@ -1,6 +1,6 @@
 # Assembly
 
-[World building](SKILL.md) · [World target](layout.md#world-target) · [Assets](assets.md) · [Review a visit](review.md#visit-judge-v2)
+[World building](SKILL.md) · [World target](layout.md#world-target) · [Assets](assets.md) · [Rendering](rendering.md) · [Review a visit](review.md#visit-judge-v2)
 
 Make the place recognisable in motion. Look down a lane, cross a threshold, turn a corner and return by another route. Consider what comes into view, how buildings meet their neighbours and where daily life takes place.
 
@@ -40,6 +40,8 @@ Keep unknown facts and placement errors in `review.md`. If no needs are known, s
 ## Scenes and placements
 
 A [scene record](layout.md#what-the-manifest-supplies) groups assets for inspection or supplies placements for a world. A public page is optional. A scene has no formal review, quality target or score. Keep setup issues with the composition. Cite the scene and view in relevant asset or world findings.
+
+Design [asset studies](rendering.md#asset-studies) around reusable situations such as a vehicle passing into shade. Keep the setting independent of a particular town. Use the same assets, actions and renderer as a visit so improvements carry through to the world.
 
 Use one local metric frame with origin, axes, scale and height datum. Keep stable instance IDs, transforms, presets, sparse overrides, seeds, environment and repeatable views. For a real place cite the plan, source feature and address choices. Label estimated surroundings. Keep fictional fixtures and diagnostic layers outside surveyed placement and collision records. A regional example does not establish a particular address.
 

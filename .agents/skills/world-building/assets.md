@@ -1,6 +1,6 @@
 # Assets and landmarks
 
-[World building](SKILL.md) · [Asset identity and controls](layout.md#asset-identity) · [Landmarks](#landmarks) · [Judging the result](review.md)
+[World building](SKILL.md) · [Asset identity and controls](layout.md#asset-identity) · [Landmarks](#landmarks) · [Rendering](rendering.md) · [Judging the result](review.md)
 
 An asset should work in the hands of a second builder. A garage should fit a plot at the resolved dimensions, a finish should hold across a return, and a person carrying a load should keep their grip throughout the action. Define success at the scale in the [brief](layout.md#asset-brief).
 
@@ -123,4 +123,4 @@ A still is a camera and a time. Compare like states and watch normal-speed playb
 
 ## Ready for inspection
 
-Check the [generated Lab page](layout.md#automatic-asset-pages), actual controls, evidence, relevant comparisons, presets and a consuming placement. Verify another use before claiming transfer. Keep coverage, changes, costs and limits with the asset. Consult [publishing](publishing.md) for build and render checks.
+Check the [generated Lab page](layout.md#automatic-asset-pages), actual controls, evidence, relevant comparisons and presets. Inspect the asset on its own and in a [shared study scene](rendering.md#asset-studies) that uses it. This can establish asset quality independently of any visitor world. Verify another use before claiming transfer. Keep coverage, changes, costs and limits with the asset. Consult [publishing](publishing.md) for build and render checks.
