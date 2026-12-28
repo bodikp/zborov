@@ -205,14 +205,14 @@ export function prepare(container,match=null){
         const key=api.get(selection.asset).entry.key;
         const size=new T.Box3().setFromObject(next.root,true).getSize(new T.Vector3());
         const {enabled,type}=renderer.shadowMap;
-        const ground=vehicleGround(scene,renderer,sun,next.root,key,size);
+        const ground=vehicleGround(scene,renderer,sun,next.root,key,size,render);
         sun.color.setHex(0xffefd6);
         fill.color.setHex(0xf1faff);
         fill.groundColor.setHex(0xefdccb);
         if(env){
           fill.intensity=.55;
           sun.intensity=1.7;
-          ground.material.opacity=.19;
+          if(ground.material.isShadowMaterial)ground.material.opacity=.14;
           renderer.toneMapping=T.NeutralToneMapping;
           renderer.toneMappingExposure=1;
         }
@@ -221,6 +221,7 @@ export function prepare(container,match=null){
         scene.environmentIntensity=.79;
         next.dispose=()=>{
           ground.removeFromParent();
+          ground.material.map?.dispose();
           ground.geometry.dispose();
           ground.material.dispose();
           sun.shadow.dispose();

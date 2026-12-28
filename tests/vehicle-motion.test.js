@@ -238,7 +238,7 @@ test('urban RO has 24 passenger places, two crew places and clear landings',()=>
   }
   assert.deepEqual([-.95,-.51,.93].map(z=>count(z,seats)),[9,9,6]);
   assert.deepEqual([-.69,.92].map(z=>count(z,crew)),[1,1]);
-  const fittings=body.children.filter(m=>['urban passenger squab','upholstery','padded backrest','interior tubing'].includes(m.material?.name));
+  const fittings=body.children.filter(m=>['urban passenger squab','upholstery','padded backrest','interior tubing','saloon lining'].includes(m.material?.name));
   for(const x of [2.09,-3.135])for(const h of [1.37,1.58,1.84]){
     for(const dx of [-.43,0,.43]){
       const ray=new Raycaster(new Vector3(x+dx,h,1.3),new Vector3(0,0,-1),0,1.29);

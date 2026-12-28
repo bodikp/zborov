@@ -12,7 +12,7 @@ const folders = [
   ...['architecture','ground','vehicles','household','life','lighting','materials','scenes','vegetation']
     .map(name => ['assets/' + name, 'assets/' + name, /\.js$/]),
   ['assets/lighting', 'assets/lighting', /^(?:chapel|manor|margaret|sophia)\.png$/],
-  ['assets/lighting', 'assets/lighting', /^urban-street-02[.]hdr$/],
+  ['assets/lighting', 'assets/lighting', /^(?:urban-street-02[.]hdr|asphalt-02[.]jpg)$/],
   ['assets/life', 'assets/life', /^(?:1950\.png|2026\.png|credits\.txt)$/],
   ['assets/scenes', 'assets/scenes', /^(?:landmark-views\.json|kloofendal-sky\.webp)$/]
 ];

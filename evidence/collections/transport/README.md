@@ -126,3 +126,9 @@ In the 23720 crop, compare the light front webs at (232,334) with the dark inner
 VHC-RO-DATA gives approximately 23 to 26 seated passengers plus two staff for the urban version. The body description lists upholstered transverse rows in 2 + 1 or 2 + 2 layouts, the conductor by the rear boarding door, plastic interior panels, linoleum over a wooden floor, wooden anti-slip gratings and incandescent ceiling lamps.
 
 The example uses nine pairs on the driver side and six singles between and beyond the two entrances. This gives 24 passenger places. The driver and rear-facing conductor have separate seats. The particular row pitch, desk and pole positions, upholstery colours, glazing density and number of ceiling fixtures are estimates. The seat check counts occupied intervals in horizontal rows by casting rays down onto the cushions. It also checks the stair approaches at three heights. The test concerns clearance for this reconstruction. It cannot distinguish fleet variants.
+
+### Glazing and interior return
+
+In 23720, low bright grips interrupt the dark band of seat backs. The first Lab version showed a red strip behind the seats, the reverse face of the exterior enamel. The lining now runs from deck to belt and returns into the jambs. The 36 mm inset and grey-brown finish are estimates. Door leaves still show some red. The aisle grips project 119 mm above the frame. Test three heights across both clear entrances with the lining in place.
+
+The Lab benchmark floor uses [Poly Haven Asphalt 02](https://polyhaven.com/a/asphalt_02) (CC0), the 1K diffuse image at 0.286 repeats per metre as in the Cycles comparison. This is neutral inspection scenery. The road material in 1955 is outside this test. The relief derived from brightness, the softer sun shadow and the change in glass transmission affect the WebGL comparison with older captures.

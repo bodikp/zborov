@@ -275,6 +275,23 @@ export function motorVehicle(key,moving=false){
     const floor=radius+clearance+.034, lip=W-.035, bay=.61;
     const deck=(left,right,z0,z1)=>box([(left+right)/2,floor-.024,(z0+z1)/2],
       right-left,.048,z1-z0,dark);
+    // The inside face of the waist is visible from the opposite pavement.
+    // Return the lining into the two jambs, leaving the step wells open.
+    const lining=mat('saloon lining',0x56504a,.68,.037);
+    for(const s of sides){
+      moulding(side(s),nose,floor,belt,lining,-.036,66,s>0);
+      panel(end(s),-W,W,floor,belt,lining,-.036,22);
+      moulding(side(s),nose,belt-.058,belt,steel,-.044,66,s>0);
+    }
+    for(const pair of doors)for(const station of pair){
+      const x=nose-station;
+      const jamb=new T.PlaneGeometry(1,1,1,6),pos=jamb.attributes.position;
+      for(let i=0;i<pos.count;i++){
+        const y=floor+(.5+pos.getY(i))*(belt-floor);
+        pos.setXYZ(i,...side(1)(x,y,-.036*(.5+pos.getX(i))));
+      }
+      jamb.computeVertexNormals();add(jamb,lining);
+    }
     let edge=L-.27;
     deck(-edge,edge,-W+.07,lip-bay);
     for(const [a,b] of doors){
@@ -744,8 +761,8 @@ export function motorVehicle(key,moving=false){
       // Low bright hoops just above the squabs in the driver-side crop
       // of 23720. Fit one aisle grip to each bank of transverse seats.
       if(!crew&&z>-.7){
-        const hoop=range(15,i=>at(-.261,h+.021+.099*Math.sin(pi*i/14),.155*Math.cos(pi*i/14)));
-        loop(hoop,.012,chrome,false);
+        const hoop=range(15,i=>at(-.261,h+.021+.119*Math.sin(pi*i/14),.155*Math.cos(pi*i/14)));
+        loop(hoop,.014,chrome,false);
       }
       bar(at(-.178,-.064,0),at(.162,-.064,0),.022,frame);
       bar([x,floor,z],at(0,-.059,0),.027,frame);

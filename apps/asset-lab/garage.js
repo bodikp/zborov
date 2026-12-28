@@ -92,14 +92,14 @@ export function garage(stage,key,view,settings){
   let raf=0,closed=false;
   let ground;
   if(renderer){
-    ground=vehicleGround(scene,renderer,light,root,key,size);
+    ground=vehicleGround(scene,renderer,light,root,key,size,render);
     streetLight().then(async sky=>{
       if(!sky&&!closed)sky=await urbanSky();
       if(closed){sky?.dispose();return}
       if(sky?.isDataTexture){
         fill.intensity=.55;
         light.intensity=1.7;
-        ground.material.opacity=.19;
+        if(ground.material.isShadowMaterial)ground.material.opacity=.14;
         renderer.toneMapping=T.NeutralToneMapping;
       }
       streetGlass(root,key,sky);
@@ -148,7 +148,7 @@ export function garage(stage,key,view,settings){
   return {reset,apply,actions:kit.actions,software:!!software,dispose(){
     closed=true;observer.disconnect();cancelAnimationFrame(raf);orbit.dispose();
     root.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose()});
-    ground?.geometry.dispose();ground?.material.dispose();light.shadow.dispose();scene.environment?.dispose();
+    ground?.removeFromParent();ground?.material.map?.dispose();ground?.geometry.dispose();ground?.material.dispose();light.shadow.dispose();scene.environment?.dispose();
     renderer?.dispose();renderer?.forceContextLoss();canvas.remove();
   }};
 }
