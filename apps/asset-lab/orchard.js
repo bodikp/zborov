@@ -9,7 +9,7 @@ import { blockSize, hierarchy } from './assets/vegetation/leaf-clusters.js';
 import { createEarth } from './assets/scenes/orchard-earth.js';
 import { createLife } from './assets/scenes/orchard-life.js';
 import { createUnderstory } from './assets/ground/understory.js';
-import { atmosphere } from './world.js';
+import { atmosphere, daylightSky } from './world.js';
 import { canopy, previewCanopy } from './canopy.js';
 import { planner } from './cluster-gpu.js';
 
@@ -192,7 +192,7 @@ export async function makeOrchard(
   packets.clear();
   // The survey supplies its own terrain, understory and light. Share the
   // identical foliage pipeline, including the reference cut and GPU planner.
-  let field, sky;
+  let field, sky, panorama;
   if (!streetTrees) {
     root.add(createEarth(layout, { cpu }));
     if (def.id === 'orchard') root.add(createLife(layout, { cpu }));
@@ -200,7 +200,8 @@ export async function makeOrchard(
     shelterbelt(root, layout, cpu);
     field = createUnderstory(layout, { cpu });
     root.add(field.root);
-    sky = atmosphere(root, scene, sun);
+    panorama = cpu ? null : await daylightSky();
+    sky = atmosphere(root, scene, sun, panorama);
   }
   const { nodes, parents, ranges } = hierarchy(plants);
   const plan = cpu || classic ? null : planner(nodes, notify);
@@ -220,7 +221,7 @@ export async function makeOrchard(
   }
   function update(camera, time, state) {
     sky?.(camera, state);
-    if (sky) scene.fog.density *= state.weather === 'mist' ? 2.25 : 4.6;
+    if (sky) scene.fog.density *= state.weather === 'mist' ? 2.25 : 2.7;
     field?.update(time, state.wind, state.grass);
     if (baseline) return baseline.update(camera, time, state);
     const focal = canvas.height * 0.5 * camera.projectionMatrix.elements[5] / (state.leafError ?? 1);
@@ -328,6 +329,7 @@ export async function makeOrchard(
       plan?.dispose();
       baseline?.dispose();
       field?.dispose();
+      panorama?.dispose();
       const resources = new Set();
       root.traverse((o) => {
         if (!o.isMesh) return;

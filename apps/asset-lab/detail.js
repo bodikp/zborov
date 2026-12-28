@@ -45,9 +45,9 @@ function cutout(info) {
   return mat;
 }
 
-export function treeModel(info, packet) {
+export function treeModel(info, packet, sharedMaterials) {
   const prepared = packet ? unpackTree(info, packet) : null;
-  const materials = prepared?.materials ?? createMaterials(info.kind);
+  const materials = prepared?.materials ?? sharedMaterials ?? createMaterials(info.kind);
   const tree = prepared?.tree ?? buildTree(info.kind, info.size, materials, info.variant);
   const { leaves, root } = tree,
     visual = new T.Group();
@@ -124,6 +124,7 @@ export function treeModel(info, packet) {
       mat.map.dispose();
       mat.dispose();
       disposeTree(tree);
+      if (materials === sharedMaterials) return;
       for (const m of Object.values(materials)) {
         m.map?.dispose();
         m.dispose();

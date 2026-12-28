@@ -110,7 +110,7 @@ function materialSet(keys,upgrade,maps,library){
  return {pbr,plain,weather,get ready(){return images.every(m=>m.ready)},get bytes(){return images.reduce((n,m)=>n+m.bytes,0)}}
 }
 
-export function streetLayer(local,meshes,gardens,roots,refresh,streetNumbers,regionalMeshes,receivers){
+export function streetLayer(local,meshes,gardens,roots,refresh,streetNumbers,regionalMeshes,receivers,groundCover){
  const options={enabled:true,scope:'street',edition:'g36',materials:true,planting:true,lighting:true,mode:'clusters',pixels:1,debug:false}
  const stats={active:false}
  const variants={},plantings={},maps=streetMaps(refresh)
@@ -159,7 +159,7 @@ export function streetLayer(local,meshes,gardens,roots,refresh,streetNumbers,reg
    const focal=(settings.pixelsHigh||720)*camera.projectionMatrix.elements[5]/2
    if(!plant||vegetation!==plantings[options.scope])vegetation?.toggle(false)
    if(plant){
-     vegetation=plantings[options.scope]??=streetTrees(gardens,roots,options.scope,refresh)
+     vegetation=plantings[options.scope]??=streetTrees(gardens,roots,options.scope,refresh,groundCover)
      vegetation.toggle(true)
      if(on)data.trees=vegetation
      camera.updateMatrixWorld()

@@ -1,4 +1,8 @@
 import * as T from 'three'
+import {frame} from '../../assets/architecture/components.js'
+import {construction} from '../../assets/architecture/batch.js'
+import {gardenShrub} from '../../assets/vegetation/garden.js'
+import {createField} from '../../assets/ground/field.js'
 import {packCrown} from '../../assets/vegetation/crown.js'
 import {canopy} from '../../assets/vegetation/canopy.js'
 import {specimen} from '../../assets/vegetation/catalog.js'
@@ -120,7 +124,40 @@ function verge(scope){
  return m
 }
 
-export function streetTrees(gardens,roots,scope,refresh){
+// Retain the compact plants in the static village. Cache additional shoots
+// in bounded cells. Their surface, seed and ground transform stay unchanged.
+function gardenDetail(root,{sample,beds}){
+ const field=createField({sample,samples:[156,54,10]}),cells=new Map(),active=new Map()
+ root.add(field.root)
+ const size=16,cell=x=>Math.floor(x/size),key=(x,z)=>x+','+z
+ for(const bed of beds){
+   const id=key(cell(bed.x),cell(bed.z))
+   if(!cells.has(id))cells.set(id,[])
+   cells.get(id).push(bed)
+ }
+ return camera=>{
+   field.update(camera,0,0,1)
+   const {x,y,z}=camera.position,visible=new Set()
+   for(let i=cell(x)-3;i<=cell(x)+3;i++)for(let j=cell(z)-3;j<=cell(z)+3;j++){
+     const id=key(i,j),items=cells.get(id)
+     if(!items||!items.some(b=>Math.hypot(b.x-x,b.y-y,b.z-z)<(active.has(id)?47:39)))continue
+     visible.add(id)
+     if(active.has(id))continue
+     const batch=construction()
+     for(const b of items)gardenShrub(frame(batch,b.point),b.id,b.form,{...b.options,shootsOnly:true})
+     const group=batch.finish(new T.Group(),null,{label:'Garden shoots'})
+     active.set(id,group);root.add(group)
+   }
+   for(const [id,g] of active)if(!visible.has(id)){
+     g.removeFromParent()
+     for(const mesh of g.children){mesh.geometry.dispose();mesh.material.dispose()}
+     active.delete(id)
+   }
+   return field.stats.blades
+ }
+}
+
+export function streetTrees(gardens,roots,scope,refresh,groundCover){
  const list=planting(roots,scope),originals=gardens.children.filter(o=>o.isInstancedMesh).slice(0,3)
  const root=new T.Group();gardens.add(root);root.visible=false
  const loader=new T.TextureLoader(),maps={},forms={},uniforms={}
@@ -134,6 +171,7 @@ export function streetTrees(gardens,roots,scope,refresh){
  }
  silhouettes(list,load,root)
  root.add(verge(scope))
+ const detail=groundCover&&scope==='street'?gardenDetail(root,groundCover):null
  const orig=originals.map(o=>o.instanceMatrix.array.slice())
  const frustum=new T.Frustum(),matrix=new T.Matrix4(),sphere=new T.Sphere()
  // Bin roots once. Recycle per-species leaf buffers when a tree leaves
@@ -156,6 +194,7 @@ export function streetTrees(gardens,roots,scope,refresh){
    for(const o of originals)o.instanceMatrix.needsUpdate=true
  }
  function draw(camera,focal,opts,software){
+   const grass=detail?.(camera)??0
    const full=opts.mode==='full'
    uniforms.focal.value=focal/2;uniforms.reference.value=+full;uniforms.showDetail.value=+opts.debug
    frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
@@ -204,7 +243,7 @@ export function streetTrees(gardens,roots,scope,refresh){
      }
    }
    active=next
-   return {trees,leaves,leafTriangles,roots:list.length}
+   return {trees,leaves,leafTriangles,roots:list.length,grass}
  }
  return {toggle,draw,root,list}
 }

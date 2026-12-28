@@ -82,7 +82,10 @@ function candidate(sample, rand, x0, z0) {
  * and returns {height,cover,moisture?,cut?,density?}. A null cover is bare.
  * Each LOD is a prefix of the same deterministic set of positions per tile.
  */
-export function createField({ sample, seed = 23 }) {
+export function createField({ sample, seed = 23, samples } = {}) {
+  const bands = layers.map((layer,i)=>({...layer,samples:samples?.[i]??layer.samples}));
+  if (bands.some(({samples},i)=>!Number.isSafeInteger(samples)||samples<1||samples>256||
+    (i>0&&samples>bands[i-1].samples))) throw RangeError('Expected decreasing grass sample counts');
   const root = new T.Group(),
     wind = windSurface(),
     tiles = new Map();
@@ -97,7 +100,7 @@ export function createField({ sample, seed = 23 }) {
     if (!b) {
       const geo = cluster(species, lod, flower);
       // Upper bound even if a single species occupies the entire ring.
-      const limit = 2 * layers[lod].samples * (Math.ceil(layers[lod].range) + 1) ** 2;
+      const limit = 2 * bands[lod].samples * (Math.ceil(layers[lod].range) + 1) ** 2;
       const mesh = new T.InstancedMesh(geo, wind.material, limit);
       mesh.name = grasses[species].en + ' · LOD ' + lod + (flower ? ' in bloom' : '');
       mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
@@ -146,7 +149,7 @@ export function createField({ sample, seed = 23 }) {
           const dist = Math.hypot(x0 + TILE / 2 - cx, z0 + TILE / 2 - cz, altitude);
           if (dist >= far) continue;
           const lod = layers.findIndex((layer) => dist < layer.range);
-          const layer = layers[lod];
+          const layer = bands[lod];
           const key = i + ',' + j;
           let tile = tiles.get(key);
           if (!tile) {
@@ -158,7 +161,7 @@ export function createField({ sample, seed = 23 }) {
           const before = stats.clumps;
           // Fade out extra clumps before dropping a level, leaving the
           // smaller deterministic subset to anchor the next silhouette.
-          const next = layers[lod + 1];
+          const next = bands[lod + 1];
           const edge = clamp((layer.range - dist) / (next ? 1.7 : 5));
           const maxItems = layer.samples * 2;
           // Extend on first approach only. Subsequent movement reuses terrain samples.

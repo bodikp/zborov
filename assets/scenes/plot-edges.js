@@ -3,11 +3,53 @@ import { Strips, point, tint } from '../ground/geometry.js';
 import { random } from '../vegetation/geometry.js';
 import { beds } from './plots.js';
 
+import {construction} from '../architecture/batch.js';
+import {frame} from '../architecture/components.js';
+import {gardenShrub} from '../vegetation/garden.js';
+
+// Each reserved interval is measured along the fence or field margin.
+// The same forms fit a gate, the back of a bed and a longer country hedge.
+export function plantMargins(layout){
+  const group = new T.Group(), batch = construction();
+  const plant = (form,x,z,width,height,depth,along=false) => {
+    const t = frame(batch,(u,v,w)=>{
+      const a=x+(along?w:u), b=z+(along?-u:w);
+      return [a,layout.elevation(a,b)+v,b];
+    });
+    gardenShrub(t,[layout.definition.id,x,z].join('/'),form,{width,height,depth});
+  };
+  if(layout.definition.id==='garden'){
+    plant('hedge',-4.5,-8,6.9,1.35,1);
+    plant('loose',4.7,-8,6.7,1.65,1.35);
+    plant('screen',8,-4.7,3.5,2.4,1.2,true);
+    plant('spread',7.25,-2,2.5,1.04,1.57,true);
+    plant('round',5.48,.52,1.71,1.13,1.39);
+    plant('bank',3.72,1.12,4.08,.59,.9);
+    plant('loose',-8.11,-2,6.8,1.83,1.42,true);
+    plant('bank',-6.53,2.3,3,.67,.95,true);
+    plant('bank',-1.1,7.98,2.66,.48,.89,true);
+    plant('round',-2.43,7.18,1.85,1.08,1.47);
+    plant('bank',2.76,7.38,3.07,.39,.81);
+  } else if(layout.definition.id==='orchard'){
+    for(const side of [-1,1])for(let i=0;i<5;i++)
+      plant('loose',side*37,-29+i*13,9,1.5+.4*Math.sin(i),2.15,true);
+    plant('loose',-11,29,5,1.76,2.1);
+    plant('loose',12,22,6,1.43,2.1);
+  } else {
+    for(const [z,width,h] of [[19,9,1.56],[12,5.1,1.27],[2,10,1.47],[-9,12,1.96],[-19,7.5,1.72]])
+      plant('loose',-2.72,z,width,h,1.1,true);
+    plant('bank',-1.85,17,4.8,.56,.71,true);
+    plant('bank',-1.86,3,6.2,.74,.66,true);
+  }
+  return batch.finish(group,undefined,{label:'Planted margins'});
+}
+
 const tau = Math.PI * 2;
 export function plotEdges(layout, cpu) {
   const small = layout.definition.id === 'garden';
   const at = (x, z) => point(x, layout.elevation(x, z), z);
   const group = new T.Group();
+  group.add(plantMargins(layout));
   const rng = random(41151);
   const surface = new T.MeshStandardMaterial({
     side: T.DoubleSide,

@@ -11,10 +11,11 @@ import water from '../../places/sk/localities/zborov/geo/water.json' with {type:
 import {at,grid} from './atlas.js'
 import {station} from './roads.js'
 import {obstructs} from './streetAccess.js'
-import {H,pavedHeight,surveySurface} from './land.js'
+import {H,pavedHeight,surveySurface,noise} from './land.js'
 import {sample} from '../../assets/architecture/resolve.js'
 import {toolsFor} from '../../assets/architecture/batch.js'
-import {shrub} from '../../assets/vegetation/shrubs.js'
+import {gardenShrub} from '../../assets/vegetation/garden.js'
+import {frame as plantFrame} from '../../assets/architecture/components.js'
 import {data,spatial} from './geo/district.js'
 
 export const centreStreets=['Námestie Čsl. Arm.','SNP','Šarišská','Osloboditeľov']
@@ -542,7 +543,8 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      if(space(b,c,.62)){
        const [x,z]=mix(b,c,.5)
        const form=['bank','hedge','screen'][Math.floor(sample(id,'bed'+side)*3)]
-       shrub(batch,frame([x,z],c),id+side,form,{shoots:24})
+       plant(frame([x,z],c),id+side,form,
+         {width:1.72,depth:.94,height:form==='screen'?1.93:form==='hedge'?1.04:.51,compact:true})
        planted.push({id,x,z,form,basis:'gate'})
        borders.push(segment(b,c,.62,id))
      }
@@ -595,7 +597,12 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
  }
  // Texture and colour suggest low vegetation, not a botanical identity.
  // Fit runs in the observed direction and reject unresolved conflicts.
- const planted=[]
+ const planted=[],beds3D=[]
+ function plant(point,id,form,options){
+   const [x,y,z]=point(0,0,0)
+   beds3D.push({x,y,z,point,id,form,options})
+   return gardenShrub(plantFrame(batch,point),id,form,options)
+ }
  function yardCover(clear){
    for(const [id,rows] of Object.entries(beds)){
      const site=local.get(id)
@@ -615,7 +622,8 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
        }
        const seed=id+'/'+x+'/'+z
        const form=n===3?'hedge':sample(seed,'shape')<.8?'bank':'screen'
-       shrub(batch,point,seed,form,{count:n,shoots:16})
+       plant(point,seed,form,
+         {width:half*2+.94,depth:.96,height:form==='screen'?2.1:form==='hedge'?1.2:.62,compact:true})
        planted.push({id,x,z,form,basis:'yard25'})
        borders.push(bed)
        if(++count===2)break
@@ -739,7 +747,33 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
    paved.length=0
    for(const e of access)garden(e)
  }
- return {includes,front,threshold,opening,recover,assemble,yardCover,planted,access,blocked,borders,paths,footways}
+ // Inferred lawn around a planted bed and at residential boundaries.
+ // The road and footway masks are authoritative even when an aerial sample
+ // extends past an edge. Build the index only for an interactive visit.
+ function groundCover(collides){
+   const bands=spatial(beds3D.map(b=>{
+     const [x,z]=grid(b.x,b.z)
+     return {x,z,w:14,d:14}
+   }))
+   const lanes=spatial(roads.map(s=>({...s,w:2*s.w,d:2*s.d})))
+   return (x,z)=>{
+     const [u,v]=grid(x,z),p=[u,v],box={x:u,z:v,w:.48,d:.48,a:0}
+     const height=surveySurface(x,z)
+     let nearest=Infinity
+     bands.hit(box,(_,b)=>{
+       nearest=min(nearest,hypot(u-b.x,v-b.z))
+       return false
+     })
+     if(nearest>6.8||collides(box)||blocked(p,.19)||obstructs(p,.19)||
+       lanes.hit(box,(_,s)=>distance(p,s.a,s.b)<s.r+.22))return {height}
+     const wet=noise(x*.18,z*.18),patch=noise(x*.79,z*.79)
+     const edge=nearest<1.55
+     return {height:height-.005,cover:edge||patch>.71?'yard':'lawn',moisture:wet,
+       density:min(1,(6.8-nearest)/2)*(.55+.45*patch),
+       cut:(edge?1:.88)*(.81+.32*patch)}
+   }
+ }
+ return {plant,beds3D,includes,front,threshold,opening,recover,assemble,yardCover,planted,access,blocked,borders,paths,footways,groundCover}
 }
 
 // Inspection cameras are derived from the same access geometry as the walk.

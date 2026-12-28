@@ -72,3 +72,28 @@ test('small scenes support a repeatable software planting with a lower triangle 
     b.dispose();
   }
 });
+
+test('meadow verge shares the track wear field, with shorter growth along its shoulders', async () => {
+  const { coverAt } = await import('../assets/scenes/plots.js');
+  const layout = {...layoutFor('grove'),managedCover:true};
+  const edge=layout.halfRoad;
+  for(let z=-21;z<21;z++){
+    const near=coverAt(layout,edge+.18,z), far=coverAt(layout,edge+2,z);
+    assert(near.mow>far.mow);
+    assert(near.rough<far.rough);
+  }
+  const field=createUnderstory(layout);
+  try {
+    assert(field.stats.blades>100000);
+    assert(field.root.children.some(mesh=>mesh.name==='Daisies'&&mesh.count>0));
+    for(const mesh of field.root.children){
+      const a=mesh.instanceMatrix.array;
+      for(let j=0;j<mesh.count;j+=17){
+        const i=16*j+12;
+        const p=terrainProfile(layout,a[i],a[i+2]);
+        assert(p.wear<.561);
+        assert(Math.abs(p.height-a[i+1])<.02);
+      }
+    }
+  } finally {field.dispose()}
+});

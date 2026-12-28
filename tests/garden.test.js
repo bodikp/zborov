@@ -9,7 +9,7 @@ function specimen(form,options,id='plot/left'){
   const batch=construction(),plant=gardenShrub(frame(batch),id,form,options);
   const group=batch.finish(new Group());
   const box=new Box3().setFromObject(group);
-  const geometry=kind=>group.children.find(m=>m.name.endsWith(' · '+kind)).geometry;
+  const geometry=kind=>group.children.find(m=>m.name.endsWith(' · '+kind))?.geometry;
   return {plant,box,leaf:geometry('leaf'),wood:geometry('joinery')};
 }
 
@@ -72,4 +72,22 @@ test('invalid plant requests fail before geometry emission',()=>{
   assert.throws(()=>gardenShrub(empty,'plant','screen',{flowers:true}),/bloom/);
   assert.throws(()=>gardenShrub(empty,'plant','other'),/garden form/);
   assert.throws(()=>gardenShrub(empty,'','loose'),/garden ID/);
+});
+
+test('village crowns keep their roots and attach additional shoots on the same surface',()=>{
+  for(const {id} of gardenForms){
+    const base=specimen(id,{compact:true}),near=specimen(id,{compact:true,shootsOnly:true});
+    assert.deepEqual(base.plant.roots,near.plant.roots);
+    assert(near.plant.triangles>base.plant.triangles);
+    const c=base.leaf.attributes.position, p=near.leaf.attributes.position;
+    assert.equal(near.plant.triangles,near.leaf.index.count/3);
+    assert(p.array.every(Number.isFinite));
+    assert.equal(near.wood,undefined);
+    const {width,height,depth}=base.plant;
+    for(const geo of [c,p])for(let i=0;i<geo.count;i++){
+      assert(Math.abs(geo.getX(i))<=width/2);
+      assert(Math.abs(geo.getZ(i))<=depth/2);
+      assert(geo.getY(i)>=0 && geo.getY(i)<=height);
+    }
+  }
 });

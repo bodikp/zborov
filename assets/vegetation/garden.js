@@ -39,61 +39,67 @@ function bloom(t,[x,y,z],r,phase){
 
 // Both the dark interior and the outer leaf sprays follow the same branching
 // profile. Every spray starts on a crown triangle, never on a camera-facing card.
-function grow(t,seed,form,w,h,d,budget,flowers){
-  const p=profiles[form],rng=random(seed),petals=random(seed^0x36dc5);
+function grow(t,seed,form,w,h,d,budget,flowers,shootsOnly){
+  const p=profiles[form],rng=random(seed),petals=random(seed^(shootsOnly?0x53ad:0x36dc5));
   const upright=form==='screen',evergreen=upright||form==='spread';
   const leaf=p.green[Math.floor(rng()*p.green.length)],angle=rng()*tau;
   const reach=min(.17,w*.18,d*.18,h*.235);
   const rx=w/2-reach,rz=d/2-reach;
   const q=2/p.power;
   const y0=h*p.base+reach*.14,y1=h-reach;
-  const n=budget>2400?14:10,limbs=n+2;
+  const compact=budget<1000;
+  const n=compact?6:budget>2400?14:10,limbs=compact?3:n+2;
   const top=[0,mix(y0,y1,.84),0];
-  t.pipe('joinery',wood,[0,0,0],top,min(.038,rx*.17),5,.006);
+  if(!shootsOnly)t.pipe('joinery',wood,[0,0,0],top,min(.038,rx*.17),5,.006);
   for(let j=0;j<limbs;j++){
     const a=angle+j*2.39996,k=j%4+1;
     const y=mix(y0,y1,levels[k]);
-    t.pipe('joinery',wood,[0,.018+y*(upright?.80:.45)*rng(),0],
+    const start=.018+y*(upright?.80:.45)*rng();
+    if(!shootsOnly)t.pipe('joinery',wood,[0,start,0],
       [rx*p.r[k]*cos(a)*.8,y,rz*p.r[k]*sin(a)*.8],min(.014,rx*.12),4,.005);
   }
-  const rings=levels.map((level,j)=>Array.from({length:n},(_,i)=>{
+  const rows=compact?[0,2,4,6,7]:levels.map((_,i)=>i);
+  const rings=rows.map(j=>levels[j]).map((level,j)=>Array.from({length:n},(_,i)=>{
     const a=angle+tau*(i+.26*(j%2)+.25*rng())/n;
-    const r=p.r[j]*(1-p.rough*rng())/(abs(cos(a))**q+abs(sin(a))**q)**(1/q);
-    const jitter=j?min(p.rough*.33,(level-levels[j-1])*.8):0;
+    const r=p.r[rows[j]]*(1-p.rough*rng())/(abs(cos(a))**q+abs(sin(a))**q)**(1/q);
+    const jitter=j?min(p.rough*.33,(level-levels[rows[j-1]])*.8):0;
     const y=mix(y0,y1,level-jitter*rng());
     return [rx*cos(a)*r,y,rz*sin(a)*r];
   }));
   let blooms=0;
-  const surfaces=n*(levels.length-1);
+  const surfaces=n*(rows.length-1);
   // The five-sided stem and four-sided branches are open ended.
   const woodFaces=10+8*limbs;
   const leaves=max(1,Math.floor((budget-woodFaces-2*surfaces)/(2*surfaces)));
-  for(let j=0;j<levels.length-1;j++)for(let i=0;i<n;i++){
+  for(let j=0;j<rows.length-1;j++)for(let i=0;i<n;i++){
     const k=(i+1)%n,A=rings[j][i],B=rings[j+1][i],C=rings[j+1][k],D=rings[j][k];
-    const light=(.73+.56*levels[j])*(.77+rng()*.48);
-    t.quad('leaf',leaf,A,B,C,D,[.21,.39,.31,.22].map(v=>v*light));
+    const light=(.73+.56*levels[rows[j]])*(.77+rng()*.48);
+    if(!shootsOnly)t.quad('leaf',leaf,A,B,C,D,[.21,.39,.31,.22].map(v=>v*light));
     const outward=angle+tau*(i+.67)/n;
-    for(let l=0;l<leaves;l++){
-      const u=rng(),v=rng();
+    // Extra shoots are sampled on the exact same rest surface. A separate
+    // stream prevents detail from moving subsequent coarse attachments.
+    const spray=shootsOnly?random(seed^Math.imul(j*n+i+1,0x7a526f)):rng;
+    for(let l=0;l<(shootsOnly?36:leaves);l++){
+      const u=spray(),v=spray();
       // Barycentric points on either side of the AC diagonal used by the batch.
       const origin=A.map((a,k)=>mix(a,C[k],min(u,v))+(u>v?B[k]-a:D[k]-a)*abs(u-v));
-      const azimuth=outward+(rng()-.5)*2.69;
-      const pitch=max(-origin[1]/reach,(upright?.77:-.05)+.86*levels[j]+(rng()-.5)*2.05);
-      const len=reach*(.44+.55*rng()),half=len*(evergreen?.22:.31);
+      const azimuth=outward+(spray()-.5)*2.69;
+      const pitch=max(-origin[1]/reach,(upright?.77:-.05)+.86*levels[rows[j]]+(spray()-.5)*2.05);
+      const len=reach*(.44+.55*spray()),half=len*(evergreen?.22:shootsOnly?.21:.31);
       const axis=[len*cos(pitch)*cos(azimuth),len*sin(pitch),len*cos(pitch)*sin(azimuth)];
       const tip=origin.map((x,k)=>x+axis[k]);
-      const tilt=.66+rng()*.34,up=(rng()-.5)*1.36;
+      const tilt=.66+spray()*.34,up=(spray()-.5)*1.36;
       const side=s=>[origin[0]+.43*axis[0]+s*half*sin(azimuth)*tilt,
         max(0,origin[1]+.43*axis[1]+half*(.23+s*up)),origin[2]+.43*axis[2]-s*half*cos(azimuth)*tilt];
-      const value=light*(.62+rng()*1.14);
+      const value=light*(.62+spray()*1.14);
       t.quad('leaf',leaf,origin,side(1),tip,side(-1),[.31*value,.98*value,1.23*value,.75*value]);
-      if(flowers&&j>=3&&petals()<.12&&len<reach*.76){
+      if(flowers&&rows[j]>=3&&petals()<.12&&len<reach*.76){
         bloom(t,tip,reach*.225,petals()*tau);
         blooms++;
       }
     }
   }
-  return {triangles:woodFaces+2*surfaces*(leaves+1)+5*blooms,blooms};
+  return {triangles:(shootsOnly?72*surfaces:woodFaces+2*surfaces*(leaves+1))+5*blooms,blooms};
 }
 
 export function gardenShrub(t,id,form,options={}){
@@ -109,8 +115,10 @@ export function gardenShrub(t,id,form,options={}){
   const spacing=hedge?max(.77,depth*.72):form==='screen'?depth:form==='bank'?depth*.82:depth*1.35;
   const count=max(1,Math.round(width/spacing));
   // Overlap individuals without growing across the ends of the reserved run.
-  const step=width/(count+(hedge?.91:.24)),w=width-(count-1)*step;
-  const budget=hedge?1980*width/count:form==='bank'?1680:5300;
+  const step=width/(count+(hedge?.91:form==='bank'?.62:.24)),w=width-(count-1)*step;
+  // A whole settlement can carry a coarser tessellation of the same
+  // envelope. Keep the same root count, seed and dimensions for each run.
+  const budget=options.compact?195:hedge?1980*width/count:form==='bank'?1680:5300;
   const roots=[];
   let triangles=0,blooms=0;
   for(let i=0;i<count;i++){
@@ -118,7 +126,7 @@ export function gardenShrub(t,id,form,options={}){
     const x=(i-(count-1)/2)*step;
     const h=height*(count===1?1:1-profiles[form].rough*key);
     roots.push(t.point(x,0,0));
-    const plant=grow(t.at(x,0,0),Math.floor(key*4294967296),form,w,h,depth,budget,flowers);
+    const plant=grow(t.at(x,0,0),Math.floor(key*4294967296),form,w,h,depth,budget,flowers,options.compact&&options.shootsOnly);
     triangles+=plant.triangles;
     blooms+=plant.blooms;
   }

@@ -185,7 +185,7 @@ export function createUnderstory(layout, { cpu = false } = {}) {
   const broad = (width + 6) * (length + 8) * 10;
   const verge = (length + 8) * 520;
   const total = Math.floor((broad + verge) * (cpu ? 0.056 : 1));
-  const low = random(7743);
+  const low = random(7743), flowers = random(4423);
   for (let i = 0; i < total; i++) {
     const z = (rng() - 0.5) * (length + 8);
     const dx =
@@ -227,7 +227,7 @@ export function createUnderstory(layout, { cpu = false } = {}) {
       0.54 + 0.31 * wave + 0.22 * Math.sin(2.31 * x - z * 1.65) + 0.12 * Math.cos(z * 7 + x * 3),
     );
     const trim = smooth((edge - 0.7) / 0.88);
-    if (layout.plot && !cpu && low() < clearing * (1 - 0.58 * shade) * (0.7 + 0.3 * trim)) {
+    if ((layout.plot || layout.managedCover) && !cpu && low() < clearing * (1 - 0.58 * shade) * (0.7 + 0.3 * trim)) {
       const count = garden ? 4 : 1;
       for (let k = 0; k < count; k++) {
         const u = x + (low() - 0.5) * (garden ? 0.29 : 0.09),
@@ -242,16 +242,16 @@ export function createUnderstory(layout, { cpu = false } = {}) {
           tau * low(),
           0.85 + 0.55 * low(),
           (0.57 + 0.86 * patch) * (1 - 0.37 * mow + 0.27 * rough),
-          green * (1 + 0.09 * mow),
+          green * (1 - 0.22 * mow),
           green,
-          green * (1 + 0.13 * wet),
+          green * (1 + 0.13 * wet + 0.15 * mow),
         );
       }
     }
     if (rng() > clearing * (0.63 + 0.48 * patch) * (1 - 0.66 * shade) * (0.68 + 0.32 * trim))
       continue;
     const dry = clamp(
-      0.39 +
+      0.39 - 0.29 * mow +
         0.3 * Math.cos(x * 0.42 + z * 0.24) +
         0.23 * wave -
         0.48 * shade -
@@ -259,7 +259,7 @@ export function createUnderstory(layout, { cpu = false } = {}) {
         0.28 * rough,
     );
     const stage =
-      (garden ? 0.79 : 1) *
+      (garden ? 0.66 : 1) *
       (1 - 0.63 * mow + 0.82 * rough + 0.52 * wet) *
       (0.28 + 0.72 * trim) *
       (0.56 + 0.78 * patch) *
@@ -278,10 +278,16 @@ export function createUnderstory(layout, { cpu = false } = {}) {
       rng() * tau,
       span,
       stage,
-      light * (0.92 + dry * 0.29),
+      light * (0.92 + dry * 0.29 - 0.16 * mow),
       light,
       light * (1.05 - dry * 0.26),
     );
+    // Short flowers survive mowing in small colonies. Their own random
+    // stream leaves every grass root and the older meadow colonies in place.
+    if (!cpu && edge > 1 && shade < .66 && mow > .63 && patch > .53 && flowers() < .052) {
+      const scale=.33+.24*flowers();
+      beds[flowers()<.8?6:7].push(x,y,z,flowers()*tau,scale,scale,light,light,light);
+    }
     if (edge < 0.94 || shade > 0.8 || mow > 0.63) continue;
     const bloom = Math.sin(1.31 * x + 0.74 * z) * Math.cos(z * 1.11 - x * 0.87);
     const chance = rng() * (cpu ? 3.5 : 1.23);

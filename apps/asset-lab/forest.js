@@ -1,3 +1,4 @@
+import { createMaterials } from './assets/vegetation/materials.js';
 import { treeModel } from './detail.js';
 import * as T from 'three';
 import { sizes, species, specimen } from './assets/vegetation/catalog.js';
@@ -329,4 +330,52 @@ export async function forest(layout, textures, streaming) {
       shade.dispose();
     },
   };
+}
+
+// A bounded planting can keep the original tree models resident. Reuse the
+// asset viewer's per-leaf cuts, including the actual conifer shoot geometry.
+export async function residentStand(layout, signal) {
+  const root = new T.Group(), plants = [], library = new Map();
+  const frustum = new T.Frustum(), matrix = new T.Matrix4();
+  function dispose() {
+    root.removeFromParent();
+    for (const {model} of plants) model.dispose();
+    for (const materials of library.values()) for (const m of Object.values(materials)) {
+      m.map?.dispose();
+      m.dispose();
+    }
+    library.clear();
+  }
+  try {
+    for (const t of layout.entries) {
+      await new Promise(resolve => setTimeout(resolve));
+      signal?.throwIfAborted();
+      if (!library.has(t.kind)) library.set(t.kind,createMaterials(t.kind));
+      const model = treeModel(specimen(t.kind, sizes[t.form], t.variant),null,library.get(t.kind));
+      model.visual.position.set(t.x,t.y,t.z);
+      model.visual.rotation.y=t.turn;
+      model.visual.scale.setScalar(t.scale);
+      root.add(model.visual);
+      const sphere=model.tree.bounds.getBoundingSphere(new T.Sphere());
+      model.visual.updateMatrix();
+      sphere.applyMatrix4(model.visual.matrix);
+      plants.push({model,sphere,rank:t.rank});
+    }
+  } catch(error) {
+    dispose();
+    throw error;
+  }
+  function update(camera,time,{density,quality,debug}) {
+    const total=Math.round(plants.length*density);
+    frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+    let detail=0,visible=0;
+    for(const {model,sphere,rank} of plants){
+      model.visual.visible=rank<total;
+      if(!model.visual.visible)continue;
+      detail+=model.update(camera,quality,debug);
+      if(frustum.intersectsSphere(sphere))visible++;
+    }
+    return {total,visible,high:visible,detail,layers:0,far:0};
+  }
+  return {root,update,dispose,pending:false};
 }
