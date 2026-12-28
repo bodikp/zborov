@@ -35,7 +35,7 @@
     {
       "id": "PO-OSM-HLAVNA",
       "use": "support",
-      "notes": "Approximate placement and footprint. No height control."
+      "notes": "Way 82143364 gives the footprint. Its north edge contains node 10558800476, whose Latin inscription matches the upper tablet in 8532751. No height control."
     },
     {
       "id": "PO-GO-TROJICA",
@@ -51,7 +51,7 @@
     {
       "id": "PO-WM-8532751",
       "use": "support",
-      "notes": "Detail of the church doorway, pilasters and broken curved pediment in 2009. Verify its state and location before projecting it onto another elevation.",
+      "notes": "North doorway, seven panel rows, pilasters, two tablets and a broken curved pediment in 2009. The text on the upper tablet locates it on the north wall via node 10558800476. The school-side entrance has a different pediment.",
       "limits": "No present-day condition claim from an earlier capture."
     },
     {

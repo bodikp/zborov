@@ -32,6 +32,8 @@ export const shots={
   north:{title:'Sv. Mikuláš',label:'North aisle',eye:[-12,1.7,-32],target:[-3,8,-15],fov:62,ref:165736058},
   south:{title:'Rákociho palác',label:'Towards No. 84',eye:[44,1.67,14],target:[49,6,-9.7],fov:42,ref:110097374},
   portal:{title:'Rákociho palác',label:'Museum entrance',eye:[41,1.68,-10.3],target:[47.7,3.27,-12.87],fov:61,ref:64027609},
+  dedication:{title:'Svätá Trojica',label:'North entrance',eye:wall(-6.67,-68.49,-.361)(-1.16,1.66,-6.56),
+    target:wall(-6.67,-68.49,-.361)(-1.16,2.93,0),fov:55,ref:8532751},
   flank:{title:'Svätá Trojica',label:'North end',eye:[17,1.7,-76],target:[2,9,-56],fov:67,ref:109479227},
   passage:{title:'Medzi kostolmi',label:'Between the churches',eye:[36,1.7,-20.8],target:[-4,15,-24],fov:77,ref:165736058},
 };

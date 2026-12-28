@@ -56,6 +56,8 @@ export function plan(svg,shots){
     polygon(g,outlines[key],'#264c44');
     make(g,'text',{x,y:z+2,'font-size':7},text);
   }
+  const tablet=link('dedication','Svätá Trojica · North entrance');
+  make(tablet,'circle',{cx:-7.81,cy:-68.23,r:3.4,fill:'#935128',stroke:'white','stroke-width':.72});
   make(svg,'path',{d:'M76 -68v-12m-3 4 3-5 3 5M-72 72v3h25v-3',fill:'none',stroke:'#2d453b','stroke-width':1});
   make(svg,'text',{x:76,y:-85,fill:'#2d453b'},'N');
   make(svg,'text',{x:-59.5,y:82,fill:'#2d453b'},'25 m');

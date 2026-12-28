@@ -178,6 +178,18 @@ test('Street entrances are clear of continuous plinths and misplaced cellar vent
       const hits=new Raycaster(eye,ray.normalize()).intersectObject(group,true);
       assert.equal(hits[0]?.object.parent.userData.assetId,'landmark.sk.presov.'+id,name);
     }
+    // The historic tablet is on the north edge, not the school side.
+    const north=wall(-6.67,-68.49,-.361);
+    assert.equal(shots.dedication.ref,8532751);
+    const marker=new Vector3(-7.81,0,-68.23);
+    assert.ok(marker.distanceTo(new Vector3(...north(-1.16,0,0)))<.18);
+    for(const [y,material] of [[.281,'varnishedWood'],[1.73,'varnishedWood'],[3.903,'carvedStone'],[4.92,'carvedStone']]){
+      const from=new Vector3(...shots.dedication.eye);
+      const target=new Vector3(...north(-1.16+(y<3?.33:0),y,0));
+      const first=new Raycaster(from,target.sub(from).normalize()).intersectObject(group,true)[0];
+      assert.equal(first.object.parent.userData.assetId,'landmark.sk.presov.trojica');
+      assert.ok(first.object.name.endsWith(' · '+material)||y>3&&first.object.name.endsWith(' · burnishedSheet'),first.object.name);
+    }
     const entrances=[
       ['mikulas',wall(0,-2.95,-.096),wall(-9.7,-13.5,Math.PI),.28,[.43,1.06,1.61]],
       ['palac',edge(...lines[86].line),wall(7.03,0),.31,[.34,.51]],

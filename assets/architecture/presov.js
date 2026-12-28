@@ -1,3 +1,4 @@
+import {northPortal} from './trojica-north.js';
 import {flowingHead,quarries} from './presov-tracery.js';
 import {schoolPortal,southPortal} from './presov-portals.js';
 // Exterior studies at street distance. All builders take the same east/up/south
@@ -716,7 +717,11 @@ export function buildTrojica(batch){
     // 3.2 m difference in half-width lifts its eave about 2.1 m (186273092).
     const lift=i>=2&&i<=6?2.1:0,h=13.16+lift;
     const a=plan[i],q=plan[(i+1)%plan.length];
-    const {f:d,w}=face(b,a,q,h,ochre,trim,i===0?[(q[1]-a[1])*2.5/4,1.06]:null,true);
+    // The north edge runs east to west. The inscription on node
+    // 10558800476 falls 1.16 m west of the local origin.
+    const opening=i===0?[(q[1]-a[1])*2.5/4,1.06]:i===9?[a[0]+1.16,1.61]:null;
+    const {f:d,w}=face(b,a,q,h,ochre,trim,opening,true);
+    if(i===9)northPortal(d,opening[0]);
     for(const x of [.21,w-.21]){
       d.box('render',0xeab159,x,6.9+lift/2,.079,.39,11.38+lift,.172);
       d.box('bandStone',trim,x,12.54+lift,.128,.61,.26,.315);
@@ -728,8 +733,8 @@ export function buildTrojica(batch){
         light(d,x,9.36,1.38,1.97,0,trim);
         if(i===0&&k===2){
           schoolPortal(d,x);
-        }else framed(d,x);
-        if(k&&i!==8)d.box('render',0xedb65d,w*k/bays,6.91,.019,.43,11.8,.162);
+        }else if(i!==9||k===0||k===bays-1)framed(d,x);
+        if(k&&i!==8&&!(i===9&&k===2))d.box('render',0xedb65d,w*k/bays,6.91,.019,.43,11.8,.162);
       }
     }else if(w>4){
       light(d,w/2,9.13,1.44,1.13,0,trim);
@@ -745,7 +750,7 @@ export function buildTrojica(batch){
       }
     }
     for(const [level,pitch,depth] of [[1.113,.055,.185],[12.44,.082,.134],[12.584,.039,.178]])
-      course(d,trim,w/2,level+(level>2?lift:0),w,pitch,depth*2,level<2&&i===0?[w*2.5/4,1.09]:null);
+      course(d,trim,w/2,level+(level>2?lift:0),w,pitch,depth*2,level<2?opening:null);
     if(i===0||i===8){
       const n=i===8?3:4;
       for(let j=1;j<n;j++){
