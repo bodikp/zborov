@@ -225,7 +225,18 @@ export function buildVehicle(key,moving=false){
       for(const s of sides)rod([x,y+.428,s*.36],[x,y+.036,s*(d-.04)],.024,steel);
     }
     for(let i=-1;i<=1;i++){
-      if(rails)rod([x0-.38,y+.26,i*.34],[x1+.38,y+.26,i*.34],.16,wood,18);
+      if(rails){
+        const start=x0-.291-i*.058,end=x1+.314-i*.061;
+        const at=u=>[start+(end-start)*u,y+.249+.009*Math.sin(u*5+i),i*.348+.011*Math.cos(4*u+i)];
+        for(let j=0;j<10;j++){
+          const radius=u=>.153-.009*i+.011*Math.sin(i*3+u*6)-.012*u;
+          rod(at(j/10),at((j+1)/10),radius(j/10),wood,18,radius((j+1)/10));
+        }
+        for(const u of [0,1]){
+          const [x,Y,z]=at(u);
+          for(const rad of [.047,.071,.11])part(new T.TorusGeometry(rad,.002,5,22).rotateY(pi/2),seat,[x+(u?.002:-.002),Y,z]);
+        }
+      }
       else box(mid,y+.27,i*d*.57,len*.59,.35,d*.49,wood,.025);
     }
     joint='';
@@ -262,6 +273,15 @@ export function buildVehicle(key,moving=false){
         box(x+.053*q,a+.065,z,.015,.171,.098,black);
       }
     }
+    if(trailer){
+      part(new T.TorusGeometry(.234,.033,10,38).rotateX(pi/2),steel,[f,deck-.073,0]);
+      rod([l+1.336,.55,-.095],[l+1.336,.55,.095],.039,steel);
+      part(new T.TorusGeometry(.074,.021,9,28).rotateX(pi/2),steel,[l+1.507,.54,0]);
+      for(const s of sides){
+        rod([-l-.022,deck+.107,s*.397],[-l-.022,deck+.107,s*.618],.037,steel);
+        box(-l-.042,deck+.541,s*.733,.048,.194,.061,steel,.013);
+      }
+    }
     if(B)rod([f,r,0],[f,deck,0],.116,steel);
     if(type==='gig'&&!moving)for(const s of sides){
       rod([.75,.036,s*.38],[.55,deck-.11,s*.43],.036,wood);
@@ -285,6 +305,10 @@ export function buildVehicle(key,moving=false){
         box(0,deck+.18,s*(w-.235),L-.2,.29,.074,paint,.03);
         rod([-l+.16,deck+.33,s*(w-.235)],[l-.16,deck+.33,s*(w-.235)],.019,gold);
         if(B){
+          for(const x of [-1.451,-.194]){
+            rod([x,deck+.168,s*.529],[x,H-.071,s*.561],.028,wood);
+            rod([x,1.552,s*.548],[x+.188,1.858,s*.553],.014,gold);
+          }
           box(-.82,1.94,s*.543,1.36,.44,.071,black,.035);
           for(let i=0;i<5;i++)rod([-.75,1.17,s*.59],[-1.44+i*.3,H-.12,s*.58],.015,gold);
           rod([1.28,1.16,s*.54],[1.28,1.48,s*.54],.065,gold);
@@ -302,11 +326,12 @@ export function buildVehicle(key,moving=false){
           rod([x,deck+.346,s*.743],[x,1.41,s*.688],.008,seat);
         }
       }
-      for(let j=0;j<20;j++){
-        const at=(x,i)=>[x,H-.63+.63*Math.sin(i*pi/20),.67*Math.cos(i*pi/20)];
-        face(canvas,at(-l,j),at(l-.5,j),at(l-.5,j+1),at(-l,j+1));
-        for(const x of [-l,-l+.88,0,l-.5])rod(at(x,j),at(x,j+1),.018,wood);
-      }
+      // Canvas hangs between the six bows, with shallow diagonal wrinkles.
+      surface(canvas,65,38,(u,v)=>{
+        const sag=Math.sin(pi*u*5)**2;
+        const t=pi*v,fold=.008*Math.sin(79*u+5*Math.sin(t))+.006*Math.cos(36*v-8*u);
+        return [-l+.048+(L-.6)*u,H-.63+(.633-.053*sag+fold)*Math.sin(t),(.676-.018*sag+fold)*Math.cos(t)];
+      });
       for(const s of sides)box(-.25,1.51,s*.669,L-.5,.44,.036,canvas);
     }
   }else if(bike){
@@ -382,6 +407,13 @@ export function buildVehicle(key,moving=false){
       box(b+.91,.584,s*.671,.42,.063,.36,steel);
     }
     if(key==='proxima'){
+      // Cast transmission case, outboard floor supports and cab isolation mounts.
+      box(-.654,.86,0,1.96,.453,.712,steel,.084);
+      box(-.866,1.074,0,2.286,.115,1.436,black,.038);
+      for(const side of sides)for(const x of [-1.637,-.087]){
+        box(x,.891,side*.481,.198,.296,.379,steel,.025);
+        rod([x,.951,side*.59],[x,1.08,side*.59],.096,black);
+      }
       cabin(-l+.096,.34,1.11,H,.719,1);
       box(.511,1.29,0,.559,.567,.84,paint,.103);
       for(const s of sides){
@@ -402,7 +434,15 @@ export function buildVehicle(key,moving=false){
     bed(-l,start-.18,1.13,key==='tgs'?1.25:.68);
     box(0,.684,0,L-.1,.311,1.22,black);
     const end=key==='tgs'?l:l-1.46;
-    cabin(start,end,1.05,H,w-.121,1);
+    // Chassis rails, bearer and floor. Leave room for front tyre sweep.
+    const cabTop=key==='tgs'?1.184:1.05;
+    for(const side of sides){
+      box(0,.932,side*.456,L-.306,.266,.156,steel,.019);
+      box((start+end)/2,1.016,side*.563,end-start,.152,.243,black,.027);
+      for(const x of [start+.146,end-.217])rod([x,.844,side*.583],[x,cabTop,side*.583],.089,steel);
+    }
+    box((start+end)/2,cabTop-.054,0,end-start,.132,W-.592,steel,.039);
+    cabin(start,end,cabTop,H,w-.121,1);
     if(end<l){
       box(l-.78,1.286,0,1.56,.658,1.18,paint,.122);
       for(const s of sides){
@@ -417,7 +457,7 @@ export function buildVehicle(key,moving=false){
       for(let j=0;j<5;j++)box(l+.086,1.16+j*.128,0,.033,.029,1.64,steel);
       box(l+.086,1.885,0,.04,.059,1.81,bright);
       for(const s of sides){
-        for(let j=0;j<3;j++)box(start+.398,.481+.183*j,s*1.087,.794,.069,.363,steel,.021);
+        for(let j=0;j<3;j++)box(l-.384,.481+.183*j,s*1.087,.612,.069,.363,steel,.021);
         for(let i=0;i<7;i++)box(-l+.144+i*(start+l-.458)/6,1.801,s*(w-.041),.095,1.274,.088,paint,.021);
       }
     }
@@ -450,7 +490,14 @@ export function buildVehicle(key,moving=false){
         const a=L/11,x=-l+(i+.5)*a;
         box(x,1.254,s*(w+.034),a,.094,.016,steel);
         box(x,1.166,s*(w+.036),a,.047,.016,red);
-        if(Math.min(Math.abs(x-b),Math.abs(x-f))<1.07)continue;
+        if(Math.min(Math.abs(x-b),Math.abs(x-f))<1.07){
+          surface(paint,52,4,(u,v)=>{
+            const X=x+a*(u-.5),gap=Math.min(Math.abs(X-b),Math.abs(X-f));
+            const low=gap<.584?r+Math.sqrt(.584**2-gap*gap):.448;
+            return [X,low+v*(1.126-low),s*(w+.01)];
+          });
+          continue;
+        }
         box(x,.748,s*(w-.006),a-.016,.604,.072,paint,.027);
         box(x,.966,s*(w+.036),.145,.051,.017,black);
         box(x,.966,s*(w+.048),.107,.015,.019,bright);
@@ -465,6 +512,54 @@ export function buildVehicle(key,moving=false){
     box(-1,H-.136,0,4,.264,1.58,canvas,.106);
     for(let row=-5;row<=4;row++)for(const z of [-.91,-.48,.48,.91])chair(row*.97,1.22,z);
     for(let i=0;i<10;i++)box(-l-.012,.935+.049*i,0,.03,.021,1.42,black);
+  }else if(tour){
+    // High-bodied open runabout. Wheels and steel wings are outboard of
+    // the narrow frame, with a brass radiator and a separate rear tub.
+    const toe=.571,deck=.643;
+    box(0,deck,0,L-.241,.105,1.07,wood,.027);
+    box(-.531,.768,0,2.233,.17,1.161,paint,.067);
+    box(-1.554,1.056,0,.31,.589,1.149,paint,.118);
+    for(const x of [-1.004,.103])chair(x,.924,0,1.047);
+    steering(.436,1.246,-.297);
+    box(toe,.973,0,.081,.73,1.095,wood,.036);
+    box(1.239,.869,0,1.165,.409,.652,black,.065);
+    box(1.31,.972,0,.613,.292,.426,steel,.045);
+    action('Bonnet','z',1.17,toe,1.289,0);
+    box(1.222,1.206,0,1.277,.176,.801,paint,.082);
+    for(const s of sides){
+      box(1.222,1.024,s*.382,1.277,.313,.043,paint,.021);
+      for(let j=0;j<11;j++)box(.746+.047*j,1.017,s*.409,.012,.188,.012,black);
+    }
+    joint='';
+    box(l-.077,.947,0,.125,.719,.827,gold,.06);
+    box(l-.01,.927,0,.024,.584,.722,black,.012);
+    for(let i=-9;i<=9;i++)box(l+.004,.927,i*.037,.009,.569,.006,steel);
+    rod([l-.082,1.261,0],[l-.082,1.372,0],.036,gold);
+    rod([l-.082,1.357,0],[l-.082,1.389,0],.063,gold);
+    for(const s of sides){
+      box(-.084,.339,s*.658,1.632,.054,.342,black,.017);
+      box(0,.51,s*.412,3.232,.142,.112,steel,.014);
+      for(const x of [b,f]){
+        surface(black,32,6,(u,v)=>[x+.556*Math.cos(pi*u),r+.542*Math.sin(pi*u),s*(.507+.329*v)]);
+        for(const q of sides)rod([x,r,s*.443],[x+q*.323,.793,s*.682],.013,steel);
+      }
+      for(const x of [-1.011,.11]){
+        action(x<0?'Rear doors':'Front doors','y',s*.94,x+.463,0,s*.566);
+        box(x,.921,s*.566,.881,.366,.071,paint,.035);
+        box(x-.277,1.044,s*.61,.096,.027,.031,gold,.01);
+        joint='';
+        box(x-.493,1.021,s*.552,.211,.57,.105,paint,.046);
+      }
+      rod([toe,1.203,s*.513],[toe,H-.029,s*.513],.024,gold);
+      rod([l-.411,.688,s*.521],[l-.23,1.048,s*.558],.024,steel);
+      rod([l-.364,1.031,s*.558],[l-.187,1.031,s*.558],.118,gold);
+      oval(l-.18,1.031,s*.558,.025,.098,.098,lamp);
+      rod([-1.643,.872,s*.567],[-1.759,.872,s*.567],.064,gold);
+      oval(-1.759,.872,s*.567,.022,.049,.049,red);
+    }
+    box(toe,1.544,0,.022,.385,1.013,glass);
+    for(const y of [1.344,H-.027])rod([toe,y,-.513],[toe,y,.513],.024,gold);
+    part(new T.TorusGeometry(.308,.056,10,36).rotateY(pi/2),tyre,[-1.804,.823,0]);
   }else car();
 
   function cabin(x0,x1,y,h,d,n){
@@ -709,7 +804,7 @@ export function buildVehicle(key,moving=false){
       part(new T.TorusGeometry(.308,.056,10,36).rotateY(pi/2),tyre,[-l-.073,.73,0]);
     }
   }
-  if(!cart&&!bike&&!tractor){
+  if(!cart&&!bike&&!tractor&&!tour){
     for(const s of sides){
       const y=bus?.761:truck?.784:H*(van?.448:.472);
       if(!trailer){
