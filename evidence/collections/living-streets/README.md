@@ -161,3 +161,9 @@ Rejha 02 and the SE L rear now inform construction. Preserve the wheel-only came
 Against Rejha 02 the clear optic error falls from 35.27 to 18.03 px. The three marks average 17.43 px, down from 23.18 px. The largest remaining miss is the plate at 20.05 px. The diagnostic fit including the badge gives a lens error of 12.23 px. These numbers measure agreement with a construction view. Do not count them as independent verification.
 
 The rear glass rake, upper lamp edge, lower reflector, roof aerial, rail ends and rear wiper are visible. The prism pattern, heater spacing, inner liner and folded sheet thickness are estimates. A 41-position mesh test compares the moving hatch against the fixed rear light and reflector meshes from shut to open. It does not bound contact between samples or establish hinge construction.
+
+## Milord wheel comparison
+
+LS-MILORD-1898 is a side illustration from *Le Guide du Carrossier*. Read the caption at (142,902), 770 × 82 in the 1998 × 1110 scan. The 35 and 42½ inch wheels convert to 889 and 1079.5 mm. The Victoria uses 860 and 1100 mm, respectively 29 mm smaller and 20.5 mm larger. The rear to front ratio is therefore 1.279 against 1.214 in the print. The museum photograph gave a projected ratio of about 1.25 on the small inspection copy.
+
+The Milord has a deep U-shaped entry, a stirrup below the body and a higher rear hub. The folded hood, colour specification and shaft fittings belong to that design. Keep the current dimensions pending measurements of a matching Victoria. This comparison does not establish the wheelbase, validate the raised hood or place this carriage in Zborov.
