@@ -1,3 +1,4 @@
+import {letters} from './metal-letters.js';
 // Public front of Hlavná 86. X runs towards No. 84, Z out to the pavement.
 // Keep the individual mouldings in the same local frame as the camera marks.
 import {elevation,wall,hip} from './stonework.js';
@@ -442,27 +443,6 @@ export function attic(b,w,spans,main){
   }
 }
 
-// Simple brass strokes for the sign. Only the large lettering resolves at
-// street distance. Do not invent legible plaque copy or temporary banners.
-const letters={
-  R:[[0,0,0,1,.76,1,1,.84,1,.63,.76,.49,0,.49],[.44,.49,1,0]],
-  A:[[0,0,.5,1,1,0],[.21,.395,.79,.395]],
-  Á:[[0,0,.5,1,1,0],[.21,.395,.79,.395],[.45,1.12,.74,1.36]],
-  K:[[0,0,0,1],[1,1,0,.37],[.4,.61,1,0]],
-  O:[[0,.19,0,.81,.21,1,.79,1,1,.81,1,.19,.79,0,.21,0,0,.19]],
-  C:[[1,.82,.77,1,.21,1,0,.81,0,.19,.21,0,.77,0,1,.18]],
-  I:[[.5,0,.5,1],[.14,1,.86,1],[.14,0,.86,0]],
-  H:[[0,0,0,1],[0,.53,1,.53],[1,0,1,1]],
-  P:[[0,0,0,1,.76,1,1,.84,1,.63,.76,.49,0,.49]],
-  L:[[0,1,0,0,1,0]],
-  S:[[1,.86,.78,1,.16,1,0,.8,.14,.61,.84,.44,1,.23,.82,0,.21,0,0,.15]],
-  "'":[[.5,1.05,.41,.79]],
-  M:[[0,0,0,1,.5,.42,1,1,1,0]],
-  Ú:[[0,1,0,.17,.17,0,.83,0,1,.17,1,1],[.39,1.14,.68,1.39]],
-  U:[[0,1,0,.17,.17,0,.83,0,1,.17,1,1]],
-  Z:[[0,1,1,1,0,0,1,0]],
-  E:[[1,1,0,1,0,0,1,0],[0,.5,.87,.5]]
-};
 function shield(f,x,y,z,w){
   f.pane(bronze,0x62472c,x,y,z,w,.84*w);
   for(const i of [-1,0,1])f.ring(bronze,0xf3c979,x+i*w*.263,y+w*.225,z+.003,.084*w,.025*w,8);

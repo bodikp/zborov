@@ -38,4 +38,10 @@ Project the MP-180 lamp nodes with `project(view.pose,[x,y,z],width,view.aspect,
 | KE-WM-80649081 | 1850 | 6553377017 | 1436, 1290 | 1457, 1290 | 1440, 1160 | 1458, 1169 |
 | KE-WM-80649081 | 1850 | 6553377018 | 1182, 1304 | 968, 1299 | 1182, 1151 | 971, 1146 |
 
-The last correspondence is uncertain. A forced match on the ground plane puts the eastern lamp near (54.35, −33.10), over four metres from its mapped position. Check post identity and date on another northern view. The paired planters, chains and commemorative plaque visible in 80649081 are also missing from this approach.
+The last correspondence is uncertain. A forced match on the ground plane puts the eastern lamp near (54.35, −33.10), over four metres from its mapped position. Check post identity and date on another northern view. The paired planters, chains and commemorative plaque visible in 80649081 were missing at that checkpoint.
+
+### North memorial and chains
+
+MP-180 ways 591076419, 591076420 and 591076421 supply the three runs of posts. Node 11553587057 places the portrait. Projecting the point onto the return sets the lateral offset. KE-WM-43629211 shows the grille to the left, the inscription running round three sides and the opposed ribbons. The 2015 photograph informed both modelling and inspection. It cannot verify the 2026 wreaths. Letter spacing, ambiguous letters, bronze portrait and crest remain approximate. The smaller wreaths in this model leave the lattice visible. The temporary offerings at the foot are omitted.
+
+The three tall plants and low iron bowls use estimated positions from KE-WM-80649081. The walking camera clears the nearest bowl or planter rim by over one metre and the chain centreline by 0.95 m at 5 cm sampling. The form of the ironwork and the heights of the posts remain estimates.

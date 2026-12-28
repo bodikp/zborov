@@ -960,8 +960,8 @@ for(const [round,count] of [[32,40],[41,41],[57,41],[70,41]])test('the round '+r
     const rows=report.split('## Additional and historical photographs')[1];
     const evidence=readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json',import.meta.url),'utf8');
     const support=JSON.parse(evidence).sources.filter(s=>s.use==='support'||s.use==='context');
-    // These three details first entered the selection after checkpoint 70.
-    const later=['KE-WM-27300315','KE-WM-56577812','KE-WM-57760237'];
+    // These details first entered the selection after checkpoint 70.
+    const later=['KE-WM-27300315','KE-WM-56577812','KE-WM-57760237','KE-WM-43629211'];
     for(const id of later)assert(support.some(s=>s.id===id&&s.use==='support'),id);
     const reviewed=support.filter(s=>s.id.startsWith('KE-')&&!later.includes(s.id));
     assert.equal(reviewed.length,57);

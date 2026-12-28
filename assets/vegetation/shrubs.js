@@ -3,9 +3,9 @@ import {planting} from '../architecture/catalog.js';
 
 // Dense interior and irregular outer shoots. A form is a habit, not a claim
 // about a cultivar. Geometry and seed stay fixed as the camera moves.
-export function shrub(batch,point,id,form,{shoots=55}={}){
+export function shrub(batch,point,id,form,{shoots=55,count=form==='bank'?4:3}={}){
   if(!planting.some(t=>t.id===form))throw RangeError('Unknown shrub '+form);
-  const conifer=form==='screen',flower=form==='bank',count=flower?4:3;
+  const conifer=form==='screen',flower=form==='bank';
   const rand=i=>sample(id,form+'/'+i);
   const light=conifer?0x4d683a:flower?0x718434:0x678338;
   const deep=conifer?0x263d24:flower?0x3a5822:0x334e24;

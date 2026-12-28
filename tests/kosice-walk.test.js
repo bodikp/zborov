@@ -56,3 +56,17 @@ test('Košice focuses during a walk and restores the street for reflections and 
   walking=false;
   assert.equal(shadowRegion(model,eye),undefined);
 });
+
+test('the route stays outside the church chains and clear of the north planters',async()=>{
+  const {northUrns}=await import('../assets/scenes/kosice.js');
+  const {churchChains}=await import('../places/sk/localities/kosice/plan.js');
+  for(let m=0;m<walkLength;m+=.05){
+    const [x,,z]=streetPose(m).eye;
+    for(const [u,v,scale] of northUrns)assert(Math.hypot(u-x,v-z)>.51*scale+.85);
+    for(const run of churchChains)for(let i=1;i<run.length;i++){
+      const [a,b]=run[i-1],dx=run[i][0]-a,dz=run[i][1]-b;
+      const t=Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz)));
+      assert(Math.hypot(x-a-t*dx,z-b-t*dz)>.85);
+    }
+  }
+});

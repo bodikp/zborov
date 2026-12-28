@@ -5,13 +5,15 @@ import {sample} from '../architecture/resolve.js';
 import {archedShops} from '../architecture/arched-shops.js';
 import {frontage,bed,plantTrees} from './urban.js';
 import {elevation,turn,wall,hip} from '../architecture/stonework.js';
+import {streetUrn} from '../architecture/street-urn.js';
+import {chainFence} from '../architecture/chain-fence.js';
 import {streetLamp} from '../architecture/street-lamp.js';
 import {pavingCut,landingEdges} from '../architecture/ke-elisabeth-steps.js';
 import {buildElisabeth,elisabeth} from '../architecture/ke-elisabeth.js';
 import {michaelId,buildMichael} from '../architecture/ke-michael.js';
 import {cathedralStone} from '../materials/kosice.js';
 import {civicLibrary} from '../materials/civic.js';
-import {trees,lawns,alzbetina,portalLamps} from '../../places/sk/localities/kosice/plan.js';
+import {trees,lawns,alzbetina,portalLamps,churchChains} from '../../places/sk/localities/kosice/plan.js';
 import {houses,westShops} from '../../places/sk/localities/kosice/fronts.js';
 
 export const square={id:'ke-square',en:'Cathedral square',sk:'Hlavné námestie',year:2026,centre:[44,0,-9],size:200};
@@ -71,6 +73,13 @@ function urbanTower(b){
   turn(b,39.65,-51.23,[[44,.13],[44.27,.32,0xb8883d,'metal'],[44.55,.115,0xdab45a,'metal']],12);
   f.box('metal',iron,0,44.936,0,.819,.067,.07);
 }
+
+// KE-WM-80649081. The pots move independently of the fixed lamps.
+// Sizes and spacing estimated on the pavement of the 2019 view.
+export const northUrns=[
+  [52.55,-34.6,1.06,true],[49.75,-36.95,.995,true],[47.52,-39.45,1.08,true],
+  [59.5,-27.7,.59],[58,-30.8,.88],[52.45,-28.95,.64],[47.95,-28.5,.61],[42.84,-28.48,.57]
+];
 
 function landscape(b){
   // Keep the paving slab above the crypt crown. Its top stays at y = 0.
@@ -150,6 +159,12 @@ function landscape(b){
     const x=i<5?42+i*3.85:17+(i-5)*2,z=i<5?48+i*1.7:-74+(i-5)*1.7;
     bed(b,wall(x,z,.38),'ke-bed-'+i,i%3?'hedge':'bank');
   }
+  const site='sk.kosice.cathedral-square';
+  b.part(site+'.chains');
+  for(const run of churchChains)chainFence(b,run);
+  b.part(site+'.urns');
+  for(const [x,z,scale,planted] of northUrns)streetUrn(b,x,z,scale,planted);
+  b.part(site+'.lamps');
   // KE-WM-41185511 and 80649081 show a lower lantern around the
   // entrances than along Alžbetina. Keep the street type below.
   for(const [x,z] of portalLamps)streetLamp(b,x,z,3.19);
@@ -160,6 +175,7 @@ function landscape(b){
     if((!j&&i===4)||(j&&(i===3||i===5)))continue;
     streetLamp(b,x,z);
   }
+  b.part(site+'.benches');
   for(const [x,z] of [[31,22],[36,20],[71,13],[9,-65],[14,-68],[26,-78]]){
     const point=wall(x,z,-.34);
     const f=elevation(b,(u,y,d)=>point(u,y-(z>0?.9:0),d));

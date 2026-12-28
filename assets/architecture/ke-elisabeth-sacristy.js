@@ -1,6 +1,8 @@
 // North sacristy, KE-WM-80649081. The two blocked openings have a
 // single rectangular vent between the surviving cusps. The upper arcade
 // has three openings per bay with the shallow roof visible behind.
+import {memorial} from './ke-elisabeth-memorial.js';
+import {rakocziPlaque} from '../../places/sk/localities/kosice/plan.js';
 import {identify} from './ke-elisabeth-parts.js';
 import {elevation,wall,turn} from './stonework.js';
 import {openQuatrefoil,cuspedArch,floralBoss,ogee} from './gothic.js';
@@ -161,9 +163,23 @@ export function northProjection(batch){
     const [x,z]=fold[j-1],[X,Z]=fold[j],w=Math.hypot(X-x,Z-z);
     const f=elevation(batch,wall((x+X)/2,(z+Z)/2,Math.atan2(Z-z,X-x)));
     if(j===3)f.box(stone,pale,0,6,-.112,w,12,.224);
-    else recessedBay(f,{width:w,lo:.04,hi:11.985,sill:2.934,sillDrop:.357,
+    else recessedBay(f,{width:w,lo:j===4?1.86:.04,hi:11.985,sill:j===4?3.377:2.934,sillDrop:.357,
       head:10.056,span:1.166,rise:1.17,lights:2,depth:.387},pairedHead);
-    plinth(f,w,j<3);
+    if(j===4){
+      // KE-WM-43629211. The crypt opening lies left of the twin lights.
+      const [px,pz]=rakocziPlaque;
+      const centre=((px-(x+X)/2)*(X-x)+(pz-(z+Z)/2)*(Z-z))/w;
+      const u=centre-1.278;
+      const frame=wall((x+X)/2,(z+Z)/2,Math.atan2(Z-z,X-x));
+      memorial(elevation(batch,(a,b,c)=>frame(centre+a,b,c)),u-centre);
+      for(const side of [-1,1]){
+        const edge=u+side*.553,end=side*w/2;
+        f.pane(stone,pale,(edge+end)/2,.93,0,Math.abs(end-edge),1.86);
+        for(const y of [.49,.612])f.box(band,base,(edge+end)/2,y,.054,Math.abs(end-edge),.12,.19);
+      }
+      f.pane(stone,base,u,.22,0,1.106,.44);
+      for(const y of [2.837,2.94])f.box(band,trim,0,y,.04,w,.091,.17);
+    }else plinth(f,w,j<3);
     for(const y of [11.714,11.871,12.011,13.116])f.box(band,y<11.8?base:trim,0,y,.116,w,.141,.402);
     const count=Math.max(2,Math.round(w/1.129));
     for(let i=0;i<count;i++)openQuatrefoil(f,(i+.5-count/2)*w/count,12.564,.053,w/count,.988,.191,pale);

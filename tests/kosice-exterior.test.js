@@ -181,7 +181,7 @@ test('the north leaves have mirrored strap hinges but only the left leaf has a w
   }
 });
 
-test('the projecting northeast corner has two low grilles and a solid return',async()=>{
+test('the projecting northeast corner has two vents, a solid return and a recessed crypt grille',async()=>{
   const {northProjection}=await import('../assets/architecture/ke-elisabeth-sacristy.js');
   const group=new Group(),batch=construction();
   northProjection(batch);
@@ -190,7 +190,7 @@ test('the projecting northeast corner has two low grilles and a solid return',as
     [54.9325,-23.2975,-3.055,1.835,'metal','glass'],
     [52.4525,-25.4575,-1.265,3.125,'metal','glass'],
     [49.77,-25.81,.56,2.24,'dressedCourse','dressedCourse'],
-    [46.35,-25.45,.16,4.6,'dressedCourse','glass']
+    [46.35,-25.45,.16,4.6,'metal','glass']
   ]){
     const d=new Vector3(dx,0,dz).normalize();
     for(const [y,key] of [[.784,low],[7.18,high]]){
@@ -198,8 +198,20 @@ test('the projecting northeast corner has two low grilles and a solid return',as
       const hit=new Raycaster(origin,d,0,4).intersectObject(group)[0];
       assert.equal(hit.object.name.split(' · ').at(-1),key);
       if(key==='glass')assert(Math.abs(hit.distance-3.387)<.001);
+      if(x===46.35&&key==='metal')assert(hit.distance>3.22&&hit.distance<3.27);
     }
   }
+});
+
+test('the cast Rákóczi portrait projects above the mapped plaque site',async()=>{
+  const {northProjection}=await import('../assets/architecture/ke-elisabeth-sacristy.js');
+  const {rakocziPlaque:[x,z]}=await import('../places/sk/localities/kosice/plan.js');
+  const group=new Group(),batch=construction();
+  northProjection(batch);
+  batch.finish(group);
+  const hit=new Raycaster(new Vector3(x,2.17,z-1),new Vector3(0,0,1),0,2).intersectObject(group)[0];
+  assert.match(hit.object.name,/castBronze$/);
+  assert(hit.distance<.72&&hit.distance>.67);
 });
 
 test('the north clerestory has a recessed ashlar face and a separate ring of cut stone',async()=>{
@@ -214,4 +226,19 @@ test('the north clerestory has a recessed ashlar face and a separate ring of cut
   assert(Math.abs(probe(2.39,16.82).point.z)<.001);
   assert.match(probe(.253,21.447).object.name,/bandStone$/);
   assert(!group.children.some(o=>/skim|glass/.test(o.name)));
+});
+
+test('entrance chains stay on their mapped sides of the north doors',async()=>{
+  const {churchChains}=await import('../places/sk/localities/kosice/plan.js');
+  const {chainFence}=await import('../assets/architecture/chain-fence.js');
+  const batch=construction(),group=new Group();
+  for(const run of churchChains)chainFence(batch,run);
+  batch.finish(group);
+  const probe=(x,z)=>new Raycaster(new Vector3(x,2,z),new Vector3(0,-1,0),0,2)
+    .intersectObject(group);
+  for(const [x,z] of churchChains.flat())assert(probe(x+.026,z)[0].point.y>1);
+  for(let x=35;x<44;x+=.25)assert.equal(probe(x,-27.9).length,0);
+  const [mesh]=group.children;
+  mesh.geometry.computeBoundingBox();
+  assert.equal(mesh.geometry.boundingBox.min.y,0);
 });
