@@ -164,3 +164,19 @@ test('only exterior carvings receive the shared Hlavná limestone at its 1.2 met
     }
   }finally{library.dispose()}
 });
+
+test('the north leaves have mirrored strap hinges but only the left leaf has a wicket',async()=>{
+  const {doorStraps}=await import('../assets/architecture/ke-elisabeth-jambs.js');
+  const {elevation}=await import('../assets/architecture/stonework.js');
+  const batch=construction(),group=new Group(),face=elevation(batch);
+  for(const side of [-1,1])doorStraps(face,side);
+  batch.finish(group);
+  const probe=(x,y)=>new Raycaster(new Vector3(x,y,1),new Vector3(0,0,-1))
+    .intersectObject(group);
+  for(const side of [-1,1]){
+    for(const y of [.787,2.179,3.521])assert.match(probe(side*1.26,y)[0].object.name,/metal$/);
+    const seam=probe(side*.741,2.624);
+    if(side<0)assert.match(seam[0].object.name,/joinery$/);
+    else assert.equal(seam.length,0);
+  }
+});
