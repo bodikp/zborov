@@ -77,3 +77,5 @@ Run `python tools/fit-octavia.py --side` to estimate the LS-OCTAVIA-2014 camera 
 ### Victoria hood study
 
 LS-VICTORIA-1 shows tension across three bows, bunching immediately above the lower side seam, a stitched flap at the forward corner and a sweeping plated stay. The subdivided side panels now carry diagonal and transverse gathers, the crown rises at the middle bow, and raised welts trace the edges. The hinge wear and leather tones use the restored or stored carriage as a guide. No tear or hole is copied. The opposite side is inferred and the deployed hood is fixed.
+
+Run `node tools/check-vehicle-clearance.mjs --doors ro octavia` for the door sweep. It requires all eight RO folding leaves and both Octavia door groups, then tests wheel contact with the moving panels at 21 opening fractions and three steering poses per vehicle. Both vehicles cleared 63 sampled configurations. It does not test passenger clearance or collisions between door leaves.

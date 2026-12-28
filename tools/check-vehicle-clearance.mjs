@@ -4,7 +4,7 @@ import {course,duration} from '../assets/vehicles/course.js'
 import {Matrix4,Line3,Vector3} from 'three'
 import {MeshBVH} from 'three-mesh-bvh'
 // Default to seven course poses. --clip checks each 30 Hz export frame.
-// --doors instead varies the two Octavia door groups at three poses.
+// --doors instead varies Octavia doors or RO folding leaves at three poses.
 // Use the outer 4% for untagged wheels to exclude spokes. Axles deliberately
 // pass through hubs. These discrete tests do not bound contact between frames.
 const otherWheels=new Set(['wagon','handcart','roadster','carriage','market','gig','timber'])
@@ -21,8 +21,13 @@ for(const key of selected.length?selected:doors?['octavia']:keys){
  const untagged=otherWheels.has(key)
  const rubber=c.wheels.flatMap(w=>w.joint.children.filter(i=>untagged?i.isMesh:i.material?.name==='tyres').map(m=>[m,w]))
  if(!rubber.length)throw Error(key+' has no wheel surfaces')
- const fixed=c.body.children.filter(m=>m.isMesh&&m.visible&&(!doors||m.userData.joint?.includes('doors')))
- if(doors)for(const group of ['Front doors','Rear doors']){
+ const groups=key==='ro'?['Doors']:['Front doors','Rear doors']
+ const fixed=c.body.children.filter(m=>m.isMesh&&m.visible&&
+   (!doors||groups.some(group=>m.userData.joint?.startsWith(group+':'))))
+ if(doors&&key==='ro'&&new Set(fixed.map(m=>m.userData.joint)).size!==8){
+   throw Error('Expected eight folding leaves')
+ }
+ if(doors)for(const group of groups){
    if(!fixed.some(m=>m.userData.joint.startsWith(group+':')))throw Error(key+' missing '+group)
  }
  for(const m of fixed.concat(rubber.map(([m])=>m)))m.geometry.boundsTree=new MeshBVH(m.geometry,{verbose:false})
@@ -31,7 +36,7 @@ for(const key of selected.length?selected:doors?['octavia']:keys){
   const {steer}=c.drive(i)
   low=Math.min(low,steer)
   high=Math.max(high,steer)
-  if(doors)for(const group of ['Front doors','Rear doors'])c.kit.set(group,t)
+  if(doors)for(const group of groups)c.kit.set(group,t)
   c.root.updateMatrixWorld(true)
   for(const [w,wh] of rubber)for(const part of fixed){
    const id=(wh.b?'F':'R')+' '+part.material.name+' '+(part.userData.joint??'body').split(':')[0]
