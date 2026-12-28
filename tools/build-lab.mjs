@@ -30,17 +30,7 @@ await copy('worlds/sk/kosice/2026/placements.json','worlds/sk/kosice/2026/placem
 for(const name of ['lines','plan','outlines'])await copy('places/sk/localities/presov/'+name+'.js','places/sk/localities/presov/'+name+'.js');
 (await import('./presov-plates.mjs')).packPresov();
 await copy('packages/world/presov-walk.js','presov-walk.js');
-await copy('packages/renderer/diagnostics.js','renderer/diagnostics.js');
-for(const name of ['runtime','resolve','display','lighting','view','sky','street-view','entrance-shadows'])
-  await copy('packages/renderer/'+name+'.js','renderer/'+name+'.js');
-for(const file of ['rendering','urban-view','urban-sky','entrance-shadows']){
-  const src=await readFile('apps/asset-lab/'+file+'.js','utf8');
-  await writeFile('dist/'+file+'.js',src.replaceAll('../../packages/renderer/', './renderer/'));
-}
-await copy('packages/renderer/shot.js','renderer/shot.js');
-await copy('packages/renderer/navigation.js','renderer/navigation.js');
-await copy('packages/renderer/street-ground.js','renderer/street-ground.js');
-await copy('packages/renderer/comparison.js','renderer/comparison.js');
+await import('./lab-renderer.mjs');
 execFileSync(process.execPath,['../../tools/build-regional.mjs','../../dist/regional.json'],{cwd:'packages/world',stdio:'inherit'});
 execFileSync(process.execPath,['tools/catalogue.mjs'],{stdio:'inherit'});
 await copy('packages/catalogue/usage.js','packages/catalogue/usage.js');

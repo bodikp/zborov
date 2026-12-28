@@ -1,5 +1,5 @@
 // This entry is bundled next to the staged visitor modules for local checks only.
-import {exportScene} from './cycles-scene.js'
+import {exportScene} from '../renderer/cycles-scene.js'
 import {init} from './engine.js'
 import {visit} from './villageStops.js'
 import {centrePose} from './propertyNetwork.js'

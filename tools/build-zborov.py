@@ -163,13 +163,13 @@ with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
     if visit:
         subprocess.run(['node','tools/check-immersive.mjs',stage,'--public'],check=True)
         subprocess.run([sys.executable,'tools/check-replay.py','--local',dest],check=True)
+        subprocess.run(['node','tools/check-views.mjs','--visitor',dest],check=True)
         sys.exit(0)
     if archive:
         subprocess.run(['node','tools/check-immersive.mjs',stage],check=True)
     if baseline:
         # Capture from this exact staged engine, map and archive. No release
         # files, old visitor exports or public Lab bundles are modified.
-        copy(root/'tools/cycles-scene.js',src/'cycles-scene.js')
         subprocess.run(['node','tools/check-village-light.mjs',stage,*sys.argv[1:]],check=True)
         sys.exit(0)
     if out.exists():shutil.rmtree(out)

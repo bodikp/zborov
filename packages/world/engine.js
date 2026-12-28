@@ -64,36 +64,13 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
   const k=walkRoom()
   if(k!==lastRoom){lastRoom=k;window.dispatchEvent(new CustomEvent('locationchange',{detail:k}))}
  }
- // Optional reduced shader path. Only substitute materials during drawing.
- const simple=new WeakMap()
- function alternate(camera){
-  if(gpu(camera))return true
-  if(!software)return false
-  basicDraw()
-  return true
- }
- function basicDraw(){
-  const swap=[]
-  scene.traverseVisible(o=>{
-   const m=o.material
-   // Sector draw meshes are children of the terrain, sharing its road field.
-   // Keep the village material on every visible tile in basic lighting.
+ // The land and its tiles carry the road mask. Castle stone packs
+ // weathering into G and B, so its channels cannot be used as RGB.
+ function basicSurface(o,m){
    const terrain=o===ctx.land||o.parent===ctx.land
-   if(!m?.isMeshStandardMaterial||terrain&&mode!==1680||m.userData.village)return
-   let v=simple.get(m)
-   if(!v){
-    v=new T.MeshLambertMaterial({map:m.userData.roughSawn?ctx.maps.carpentryOak:m.map,side:m.side,transparent:m.transparent,opacity:m.opacity,
-     // The stone shader stores wear and moss in G and B, not visible colours.
-     vertexColors:m.vertexColors&&!terrain&&m.map!==ctx.maps.stones,alphaTest:m.alphaTest,depthWrite:m.depthWrite,
-     emissive:m.emissive,emissiveIntensity:m.emissiveIntensity})
-    simple.set(m,v)
-   }
-   v.color.copy(m.color);if(m.userData.roughSawn)v.color.multiplyScalar(.53)
-   swap.push([o,m]);o.material=v
-  })
-  try{R.setRenderTarget(null);R.render(scene,camera)}
-  finally{for(const [o,m] of swap)o.material=m}
-  return false
+   if((terrain&&mode!==1680)||m.userData.village)return false
+   return {map:m.userData.roughSawn?ctx.maps.carpentryOak:m.map,
+     gain:m.userData.roughSawn?.53:1,vertexColors:m.vertexColors&&!terrain&&m.map!==ctx.maps.stones}
  }
  let trial=null,slowFrames=0,lowRate=false
  let adapting=false,refining=false,lastDraw=0
@@ -192,7 +169,7 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
   const active=locked&&route[current-tours.length]
   const {exposure:goal}=ctx.interior(camera,mode,active?.epoch?active.key:'')
   announce()
-  const frame=view.draw({resume,moving,goal,snap:locked,elapsed:timeDelta,alternate})
+  const frame=view.draw({resume,moving,goal,snap:locked,elapsed:timeDelta,alternate:gpu,basicSurface})
   adapting=frame.adapting;refining=frame.refining
   window.dispatchEvent(new CustomEvent('lightframe',{detail:stats()}))
  }

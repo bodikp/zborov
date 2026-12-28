@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from 'three';
 import {readFileSync,readdirSync} from 'node:fs';
-import {applyDaylight,illuminate,projectDaylight,receiverLayout} from '../packages/renderer/daylight.js';
+import {applyDaylight,illuminate,receiverLayout} from '../packages/renderer/daylight.js';
 import {panelDraw,panelSource} from '../packages/renderer/streetPanels.js';
 import {profiles,displaySize,selectedProfile} from '../packages/renderer/display.js';
 import {outdoorLighting} from '../packages/renderer/lighting.js';
@@ -20,9 +20,9 @@ function surface(points=face){
 }
 function bake(mesh,count=1){
   const bytes=new ArrayBuffer(20+68*count+8*8*4);
-  new Uint32Array(bytes,0,5).set([0x5a424f32,8,count,1,receiverLayout([mesh])]);
+  new Uint32Array(bytes,0,5).set([0x5a424f33,8,count,1,receiverLayout([mesh])]);
   const table=new Uint32Array(bytes,20,5*count);
-  for(let i=0;i<count;i++)table.set([0,1,1,6,5],5*i);
+  for(let i=0;i<count;i++)table.set([0,8192,8192,57344,49152],5*i);
   new Float32Array(bytes,20+20*count,12).set(face);
   return bytes;
 }
@@ -51,17 +51,6 @@ test('daylight rejects stale or malformed pages before touching materials or buf
   mode.value=2;
   assert.equal(shader.uniforms.chartMode.value,2);
   assert.equal(shader.uniforms.lightingPage.value.image.width,8);
-});
-
-test('a recut surface inherits only its parent chart, excluding offset trim',()=>{
-  const parent=surface();
-  applyDaylight([parent],bake(parent));
-  const g=surface([...face.map(x=>x/2),...face.map((x,i)=>i%3===2?.04:x)]).geometry;
-  const uv=new Uint16Array(16);
-  assert.equal(projectDaylight(g,0,8,parent.geometry,0,uv),1);
-  assert(uv[0]>0&&uv[2]>uv[0]);
-  assert(uv[2]<parent.geometry.attributes.chart.array[2]);
-  assert(uv.slice(8).every(x=>x===0));
 });
 
 test('a streamed panel keeps the same chart at full and coarse detail, including a late bake',()=>{
@@ -118,6 +107,10 @@ test('visitor and Lab share their Three renderer and world view without applicat
       if(!file.endsWith('.js'))continue;
       const code=read(root+'/'+file);
       assert.doesNotMatch(code,/new (?:\w+\.)?Web(?:GL|GPU)Renderer\(/,file);
+      if(root.startsWith('apps/')){
+        assert.doesNotMatch(code,/new (?:\w+\.)?(?:HemisphereLight|DirectionalLight)\(/,file);
+        if(root==='apps/visitor')assert.doesNotMatch(code,/from ['"].*?asset-lab\//,file);
+      }
       if(root==='packages/renderer')assert.doesNotMatch(code,/from ['"].*?(?:apps\/|\.\.\/world\/)/,file);
     }
   }

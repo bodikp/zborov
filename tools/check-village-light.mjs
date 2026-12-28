@@ -49,7 +49,7 @@ try{
    assert(Number.isInteger(i)&&i>=0&&i<6)
    const pose=await page.evaluate(i=>position(i),i)
    console.log(i,pose.eye,pose.field,pose.adaptive)
-   if(i===0)assert(pose.adaptive?.panels>0&&pose.adaptive?.cuts>0,'No light on adaptive surfaces')
+   if(i===0)assert(pose.adaptive?.panels>0,'No light on adaptive surfaces')
    for(const [mode,key] of [[0,'live'],[2,'coverage'],[1,'visitor']]){
      const {png,...metrics}=await page.evaluate(([mode,full])=>picture(mode,full),[mode,!quick&&mode===1])
      assert(!metrics.issue&&metrics.triangles>0,metrics.issue)

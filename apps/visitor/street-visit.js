@@ -27,7 +27,7 @@ export function drawMap(canvas,destinations,path){
   };
 }
 
-export function streetVisit({routes,routeMap,compose,walker,centre,overview,shadowSize,haze=0,back=['Guided walk','Prehliadka']}){
+export function streetVisit({routes,routeMap,compose,walker,overview,fov,back=['Guided walk','Prehliadka'],...view}){
   const $=id=>document.getElementById(id);
   const canvas=$('view'),menu=$('destination'),stops=routes[0].stops;
   let sk=navigator.language.startsWith('sk'),lost=false;
@@ -54,9 +54,9 @@ export function streetVisit({routes,routeMap,compose,walker,centre,overview,shad
   function fail(){lost=true;$('status').hidden=false;translate()}
   function visit(){
     const map=routeMap($('map'),stops);
-    const live=streetView(canvas,fail,{compose,centre,shadowSize,haze});
+    const live=streetView(canvas,fail,{compose,...view});
     const body=walker(stops[0].at);
-    const walk=streetWalk({canvas,pad:$('pad'),view:live,map});
+    const walk=streetWalk({canvas,pad:$('pad'),view:live,map,fov});
     function reset(){
       walk.leave();
       if(overview){

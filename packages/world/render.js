@@ -1,3 +1,4 @@
+import {daylightSky} from '../renderer/sky.js'
 import {outdoorLighting,daylightPreset} from '../renderer/lighting.js'
 import {dust,surface,textureSet} from '../renderer/materials.js'
 import {streetShader} from './roads.js'
@@ -345,7 +346,7 @@ export async function world(R,scene,assets,small,shared,settings){
   R.shadowMap.needsUpdate=true
  }
  year(1680,{})
- return {road:mask.road,get street(){return town.street},refine,setLight:n=>{setLight(n);illumination.preset(n,activeYear)},forest,land,maps,laser,cloud,overgrowth,year,dates,interior,sun}
+ return {road:mask.road,get street(){return town.street},refine,setLight:n=>{setLight(n);illumination.preset(n,activeYear)},forest,land,maps,laser,cloud,overgrowth,year,dates,interior,sun,hemi}
 }
 
 export function villageGround(maps,mask){
@@ -417,18 +418,4 @@ export function villageGround(maps,mask){
    s.fragmentShader=s.fragmentShader.replace('void main() {',sampling+'\nvoid main() {')
  }
  return terrain
-}
-
-export function daylightSky(maps,scene){
- const sky=new T.Mesh(new T.SphereGeometry(10800,64,32),new T.ShaderMaterial({
-  side:T.BackSide,depthWrite:false,uniforms:{sky:{value:maps.sky}},
-  vertexShader:`varying vec3 dir;void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-  fragmentShader:`varying vec3 dir;uniform sampler2D sky;void main(){
-    vec3 d=normalize(dir);vec2 p=vec2(atan(d.z,d.x)/6.283185+.5,asin(d.y)/3.14159+.5);
-    vec3 s=textureLod(sky,p,0.).rgb;
-    gl_FragColor=vec4(mix(vec3(.69,.78,.83),s*1.09,smoothstep(-.045,.24,d.y)),1.);
-    #include <colorspace_fragment>
-  }`}))
- sky.renderOrder=9;sky.material.depthTest=true;scene.add(sky)
- return sky
 }

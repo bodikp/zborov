@@ -1,7 +1,7 @@
 // Backend-independent view controls live in the visitor engine. This optional
 // renderer owns its own canvas and keeps pointer input on the visitor canvas.
 import {fullMeshes} from '../renderer/streetPanels.js'
-import {grid} from './atlas.js'
+import {grid,a,b} from './atlas.js'
 
 function extract(geometry,scope,gain=1){
  const a=geometry.attributes.position,ids=geometry.index.array
@@ -69,6 +69,7 @@ export function backend(R,ctx,refresh){
      const {street}=session,{source,materials,scope,trees}=street.data
      const land=extract(ctx.land.geometry,scope)
      await study.start({details:fullMeshes(source,materials.pbr),land,mask:ctx.road,
+       survey:{a,b,offset:grid(0,0),origin:[-1000,-900],extent:[2000,2304]},
        grain:ctx.maps.streetPack,skyMap:ctx.maps.streetSky||ctx.maps.sky,trees,surroundings:surroundings(street)},
        camera,canvas.width,canvas.height)
      if(active!==session)return
@@ -96,7 +97,7 @@ export function backend(R,ctx,refresh){
    const {study}=active
    try{
      study.draw(camera,canvas.width,canvas.height,street.options,{
-       position:ctx.sun.position,target:ctx.sun.target,color:ctx.sun.color,intensity:ctx.sun.intensity,exposure:R.toneMappingExposure})
+       sun:ctx.sun,hemi:ctx.hemi,exposure:R.toneMappingExposure})
      active.canvas.hidden=false
      street.gpu={info:study.info,render:study.render}
      if(street.options.mode==='meshlets'&&study.info.clusters===0&&active.warm++<45)queueMicrotask(refresh)

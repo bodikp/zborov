@@ -19,13 +19,13 @@ export function applyDaylight(meshes,data,mode={value:1},loaded){
  const [magic,D,n,count,layout]=new Uint32Array(data,0,5)
  const quads=meshes.reduce((a,o)=>a+o.geometry.attributes.position.count/4,0)
  if(layout!==receiverLayout(meshes))throw Error('Stale daylight topology')
- if(magic!==0x5a424f32||!D||!n||count!==quads||data.byteLength!==20+68*n+D*D*4)
+ if(magic!==0x5a424f33||!D||!n||count!==quads||data.byteLength!==20+68*n+D*D*4)
    throw Error('Invalid daylight table or village build mismatch ('+count+' vs '+quads+' quads)')
  // Reject corrupt pages before changing a single material or buffer.
- const packed=new Uint32Array(data,20,n*5),scale=65535/D
+ const packed=new Uint32Array(data,20,n*5)
  for(let k=0;k<packed.length;k+=5){
-   if(packed[k]>=count||(k&&packed[k]<=packed[k-5])||packed[k+3]<2||packed[k+4]<2||
-      packed[k+1]+packed[k+3]>D||packed[k+2]+packed[k+4]>D)throw Error('Invalid daylight chart '+k/5)
+   if(packed[k]>=count||(k&&packed[k]<=packed[k-5])||!packed[k+1]||!packed[k+2]||
+      packed[k+1]>=packed[k+3]||packed[k+2]>=packed[k+4]||packed[k+3]>=65535||packed[k+4]>=65535)throw Error('Invalid daylight chart '+k/5)
  }
  // Trig functions vary slightly across JS engines. Compare each chart's
  // four corners within 2 mm instead of hashing rounded floats across a bin edge.
@@ -51,8 +51,7 @@ export function applyDaylight(meshes,data,mode={value:1},loaded){
   if(j<n&&packed[5*j]<floor+N){
    let u=new Uint16Array(N*8)
    while(j<n&&packed[j*5]<floor+N){
-    let k=5*j++,i=packed[k]-floor,x=packed[k+1],y=packed[k+2],w=packed[k+3],h=packed[k+4]
-    let l=(x+.525)*scale,r=(x+w-.525)*scale,b=(y+.525)*scale,t=(y+h-.525)*scale
+    const k=5*j++,i=packed[k]-floor,l=packed[k+1],b=packed[k+2],r=packed[k+3],t=packed[k+4]
     u.set([l,b,r,b,r,t,l,t],i*8)
    }
    const attr=new T.BufferAttribute(u,2,true)
@@ -88,39 +87,6 @@ export function attachDaylight(mat,atlas,mode){
    }
    mat.customProgramCacheKey=()=>tag+'-daylight-2'
    mat.needsUpdate=true
-}
-
-// A replacement can inherit light only from its actual parent surface.
-// Reproject coplanar cuts into the parent quad. Leave reveals, glass and
-// surfaces projecting in front of it uncharted.
-export function projectDaylight(target,first,end,source,offset,uv){
- const {position,chart}=source.attributes
- if(!chart||!chart.getX(offset))return 0
- const point=i=>new T.Vector3().fromBufferAttribute(position,offset+i)
- const origin=point(0),u=point(1).sub(origin),v=point(3).sub(origin)
- const normal=u.clone().cross(v)
- const area=normal.lengthSq()
- if(area<1e-12)return 0
- // Dual basis also handles non-orthogonal construction frames.
- const x=v.clone().cross(normal).divideScalar(area)
- const y=normal.clone().cross(u).divideScalar(area)
- normal.normalize()
- const start=chart.getX(offset),bottom=chart.getY(offset)
- const w=chart.getX(offset+1)-start,h=chart.getY(offset+3)-bottom
- const q=new T.Vector3(),coords=new Uint16Array(8)
- let count=0
- for(let i=first;i<end;i+=4){
-   let valid=true
-   for(let j=0;j<4;j++){
-     q.fromBufferAttribute(target.attributes.position,i+j).sub(origin)
-     const a=q.dot(x),b=q.dot(y)
-     if(Math.abs(q.dot(normal))>.002||a<-.001||a>1.001||b<-.001||b>1.001){valid=false;break}
-     coords[j*2]=65535*(start+T.MathUtils.clamp(a,0,1)*w)
-     coords[j*2+1]=65535*(bottom+T.MathUtils.clamp(b,0,1)*h)
-   }
-   if(valid){uv.set(coords,2*i);count++}
- }
- return count
 }
 
 export function illuminate(meshes,url,done){

@@ -70,7 +70,7 @@ def charts(lengths):
     raise ValueError('Daylight atlas is full')
 
 
-patches, pigments, indices = [], [], []
+patches, pigments, indices, bins = [], [], [], []
 offset = 0
 with (folder/'daylight.bin').open('rb') as stream:
     for mesh in meta['meshes']:
@@ -85,6 +85,7 @@ with (folder/'daylight.bin').open('rb') as stream:
             patches.append(pos[ids])
             pigments.append(tint[ids].astype('f') / (255 if mesh['normalized'] else 1))
             indices.append(ids+offset)
+            bins.append(np.full(len(ids), len(bins)))
         offset += n
     n, k = meta['ground']
     ground = np.fromfile(stream, '<f4', n*3).reshape(n, 3)
@@ -94,13 +95,47 @@ surface('Ground', ground, triangles, np.array([.18, .2, .12]))
 pos, tint, slots = map(np.concatenate, (patches, pigments, indices))
 u, v = pos[:, 1]-pos[:, 0], pos[:, 3]-pos[:, 0]
 lengths = np.linalg.norm(np.stack([u, v], axis=1), axis=2)
-take = (np.linalg.norm(np.cross(u, v), axis=1) > .86) & (lengths.min(axis=1) > .18)
-size, xy, dims = charts(lengths[take])
-print('Daylight', size, 'charts', take.sum(), 'occluders', (~take).sum(), flush=True)
+# Construction often splits one wall into narrow panels for vertex colour
+# and window openings. Give contiguous coplanar strips one continuous chart.
+# Never bridge an opening, a corner, a material boundary or a skipped slot.
+join = (np.diff(slots) == 1) & (np.diff(np.concatenate(bins)) == 0)
+join &= (np.abs(pos[:-1, [1, 2]] - pos[1:, [0, 3]]).max(axis=(1, 2)) < .0005)
+direction = u / np.maximum(lengths[:, 0, None], 1.e-6)
+join &= (np.linalg.norm(np.diff(direction, axis=0), axis=1) < .002)
+rect = np.linalg.norm(pos[:, 2]-pos[:, 3]-u, axis=1) < .0005
+join &= rect[1:] & rect[:-1]
+starts = np.r_[0, np.flatnonzero(~join)+1]
+runs = np.cumsum(np.r_[0, ~join].astype('i'))
+width = np.add.reduceat(lengths[:, 0].astype('d'), starts)
+bounds = np.column_stack([width, lengths[starts, 1]])
+areas = np.add.reduceat(np.linalg.norm(np.cross(u, v), axis=1), starts)
+large = (areas > .86) & (bounds.min(axis=1) > .18)
+take = large[runs]
+size, xy, dims = charts(bounds[large])
+# Rasterize individual surfaces, sharing boundary coordinates within a run.
+chart = (np.cumsum(large)-1)[runs[take]]
+ends = np.cumsum(lengths[:, 0], dtype='d')
+right = (ends - np.r_[0., ends[:-1]][starts][runs]) / width[runs]
+left = np.r_[0., right[:-1]]
+left[starts] = 0.
+limits = np.column_stack([left[take], right[take]]).clip(0., 1.)
+print('Daylight', size, 'surfaces', take.sum(), 'charts', len(xy), 'occluders', (~take).sum(), flush=True)
 for mask, name in [(~take, 'Trim'), (take, 'Receivers')]:
     points = pos[mask].reshape(-1, 3)
     obj, nodes = surface(name, points, np.arange(len(points), dtype='i').reshape(-1, 4), tint[mask].reshape(-1, 3))
-uv = (xy[:, None, :] + dims[:, None, :] * np.array([[0, 0], [1, 0], [1, 1], [0, 1]])) / size
+def coordinates(inset):
+    minimum = xy[chart]+inset
+    span = dims[chart]-2*inset
+    st = np.empty((len(chart), 4, 2), 'd')
+    st[:, :, 0] = limits[:, [0, 1, 1, 0]]
+    st[:, :, 1] = [0., 0., 1., 1.]
+    return (minimum[:, None, :] + span[:, None, :]*st) / size
+
+
+uv = coordinates(0)
+# Inset only the external boundary of each run. Keep shared seams exact.
+rectangles = np.rint(coordinates(.525)[:, [0, 2]] * 65535).astype('u4').reshape(-1, 4)
+rectangles[:, 2:] = np.maximum(rectangles[:, 2:], rectangles[:, :2]+1)
 obj.data.uv_layers.new(name='Light').data.foreach_set('uv', uv.astype('f').ravel())
 image = bpy.data.images.new('Sky', width=size, height=size, float_buffer=True, alpha=False)
 image.colorspace_settings.name = 'Non-Color'
@@ -130,7 +165,7 @@ page = np.zeros((size, size, 4), 'u1')
 page[:, :, :3] = np.rint(np.clip(light, 0, 1.479)*(255/1.479))
 page[:, :, 3] = 255
 with (folder/'valley-gi.lut').open('wb') as file, gzip.GzipFile(fileobj=file, mode='wb', mtime=0) as out:
-    out.write(np.array([0x5a424f32, size, int(take.sum()), offset, meta['layout']], '<u4').tobytes())
-    out.write(np.column_stack([slots[take], xy, dims]).astype('<u4').tobytes())
+    out.write(np.array([0x5a424f33, size, int(take.sum()), offset, meta['layout']], '<u4').tobytes())
+    out.write(np.column_stack([slots[take], rectangles]).astype('<u4').tobytes())
     out.write(pos[take].astype('<f4').tobytes())
     out.write(page.tobytes())

@@ -28,6 +28,7 @@ export function worldView({
     console.error('Material compilation failed', problem);
     metrics.shaderIssue = problem.slice(0, 420);
   };
+  const basicMaterials = new WeakMap();
   const pipeline = resolve(renderer, scene, camera, small || software, software, settings);
   settings.supported = pipeline.supported;
 
@@ -49,8 +50,36 @@ export function worldView({
     if (software && key === 'cascade') renderer.shadowMap.enabled = value;
     if (software && key === 'contact') settings.post = value;
   }
+  // A software view may request simpler materials for selected objects.
+  // Preserve the same display, exposure and post-processing path and leave
+  // the full materials intact for subsequent passes, including on errors.
+  function submit(resume, basicSurface) {
+    if (!software || !basicSurface) return pipeline.draw(resume);
+    const changes = [];
+    try {
+      scene.traverseVisible(object => {
+        const material = object.material;
+        if (!material?.isMeshStandardMaterial) return;
+        const surface = basicSurface(object, material);
+        if (!surface) return;
+        let simple = basicMaterials.get(material);
+        if (!simple) {
+          const {side, transparent, opacity, alphaTest, depthWrite, emissive, emissiveIntensity} = material;
+          simple = new T.MeshLambertMaterial({map:surface.map, vertexColors:surface.vertexColors,
+            side, transparent, opacity, alphaTest, depthWrite, emissive, emissiveIntensity});
+          basicMaterials.set(material, simple);
+        }
+        simple.color.copy(material.color).multiplyScalar(surface.gain ?? 1);
+        changes.push([object, material]);
+        object.material = simple;
+      });
+      return pipeline.draw(resume);
+    } finally {
+      for (const [object, material] of changes) object.material = material;
+    }
+  }
   function draw({resume = false, moving = false, goal = exposure, snap = false,
-    elapsed = 0, before, alternate} = {}) {
+    elapsed = 0, before, alternate, basicSurface} = {}) {
     if (full || software || snap || Math.abs(exposure - goal) < .001) exposure = goal;
     else exposure += (goal - exposure) * (1 - Math.exp(-Math.min(.12, Math.max(.012, elapsed)) * 6));
     const adapting = exposure !== goal;
@@ -58,7 +87,7 @@ export function worldView({
     renderer.toneMappingExposure = exposure;
     renderer.info.reset();
     before?.(scene, camera);
-    const refining = alternate?.(camera) ? false : pipeline.draw(resume);
+    const refining = alternate?.(camera) ? false : submit(resume, basicSurface);
     return {adapting, refining};
   }
   return {

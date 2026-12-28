@@ -177,7 +177,7 @@ export function streetLayer(local,meshes,gardens,roots,refresh,streetNumbers,reg
    // The page can finish loading before or after a stream becomes visible.
    // Bind once per compilation, from the same parent indices in both cases.
    if(api.daylight?.atlas&&!data.daylight){
-     data.daylight={panels:cut.light(api.daylight,materials.plain),cuts:fronts?.light(api.daylight)??0}
+     data.daylight={panels:cut.light(api.daylight,materials.plain)}
    }
    fronts?.update(plant,options.materials&&materials.ready)
    for(const o of cut.root.children)o.material=(options.materials&&materials.ready?materials.pbr:materials.plain)[o.name]

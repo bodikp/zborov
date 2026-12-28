@@ -153,46 +153,64 @@ proj = projection @ inverse
 count = 0
 
 
-def build(q,f):
- global count
- n,k,l=q['n'],q['k'],q['inst']
- v=np.fromfile(f,'<f4',n*11).reshape(n,11)
- ix=np.fromfile(f,'<u4',k)
- a=np.fromfile(f,'<f4',l*19).reshape(l,19)
- if not len(ix) or k%3:return
- mat=a[:,:16].reshape(-1,4,4).transpose(0,2,1)[:,:3,:]
- if l>1:
-  good=np.abs(mat[:,:,:3]).sum((1,2))>.000001
-  a=a[good];mat=mat[good];l=len(a)
- if not l:return
- p=(v[:,:3]@mat[:,:,:3].transpose(0,2,1)+mat[:,None,:,3]).reshape(-1,3)
- idx=(ix[None,:]+n*np.arange(l,dtype=np.int32)[:,None]).astype('i').reshape(-1,3)
- if len(idx)>500:
-  clip=p@proj[:3,:3].astype('f').T+proj[:3,3].astype('f')
-  valid=((abs(clip[:,0])<clip[:,2]*1.2+5)&(abs(clip[:,1])<clip[:,2]*1.2+5))|(((p-eye)**2).sum(1)<75**2)
-  idx=idx[valid[idx].any(1)]
-  if not len(idx):return
- ids=np.flatnonzero(np.bincount(idx.ravel(),minlength=len(p))).astype('i')
- lut=np.empty(len(p),'i');lut[ids]=np.arange(len(ids))
- idx=lut[idx.ravel()];p=orient(p[ids])
- mesh=bpy.data.meshes.new(q['name'] or 'World')
- mesh.vertices.add(len(ids));mesh.vertices.foreach_set('co',p.ravel())
- mesh.loops.add(len(idx));mesh.loops.foreach_set('vertex_index',idx)
- mesh.polygons.add(len(idx)//3);mesh.polygons.foreach_set('loop_start',np.arange(0,len(idx),3,dtype='i'))
- mesh.update()
- cols=np.ones((len(ids),4),'f');cols[:,:3]=v[ids%n,3:6]*a[ids//n,16:19]
- mesh.color_attributes.new(name='Paint',type='FLOAT_COLOR',domain='POINT').data.foreach_set('color',cols.ravel())
- mesh.uv_layers.new().data.foreach_set('uv',v[ids[idx]%n,6:8].copy().ravel())
- if q['smooth']:
-  normals=np.einsum('ijk,ik->ij',np.linalg.pinv(mat[:,:,:3]).transpose(0,2,1)[ids//n],v[ids%n,8:11])
-  mesh.polygons.foreach_set('use_smooth',np.ones(len(idx)//3,dtype=bool))
-  mesh.normals_split_custom_set_from_vertices(orient(normals))
- mesh.materials.append(material(q['material']));add('Geometry',mesh);count+=len(idx)//3
+def build(group, stream):
+    """Flatten the browser's visible instances with their original UVs and tint."""
+    n, k, instances = group['n'], group['k'], group['inst']
+    vertices = np.fromfile(stream, '<f4', n*11).reshape(n, 11)
+    faces = np.fromfile(stream, '<u4', k)
+    data = np.fromfile(stream, '<f4', instances*19).reshape(instances, 19)
+    if not len(faces) or k % 3:
+        return 0
+    transforms = data[:, :16].reshape(-1, 4, 4).transpose(0, 2, 1)[:, :3, :]
+    if instances > 1:
+        active = np.abs(transforms[:, :, :3]).sum((1, 2)) > .000001
+        data, transforms = data[active], transforms[active]
+    if not len(data):
+        return 0
+    basis = transforms[:, :, :3]
+    points = (vertices[:, :3] @ basis.transpose(0, 2, 1) + transforms[:, None, :, 3]).reshape(-1, 3)
+    offsets = n * np.arange(len(data), dtype=np.int32)[:, None]
+    ids = (faces[None, :] + offsets).astype('i').reshape(-1, 3)
+    # Diagnostic export only. Keep nearby off-camera casters in addition
+    # to the padded view. A film export needs the full authored composition.
+    if len(ids) > 500:
+        clip = points @ proj[:3, :3].astype('f').T + proj[:3, 3].astype('f')
+        keep = ((abs(clip[:, 0]) < clip[:, 2]*1.2+5) & (abs(clip[:, 1]) < clip[:, 2]*1.2+5))
+        keep |= ((points-eye)**2).sum(1) < 75**2
+        ids = ids[keep[ids].any(1)]
+        if not len(ids):
+            return 0
+    used = np.flatnonzero(np.bincount(ids.ravel(), minlength=len(points))).astype('i')
+    compact = np.empty(len(points), 'i')
+    compact[used] = np.arange(len(used))
+    loops = compact[ids.ravel()]
+    mesh = bpy.data.meshes.new(group['name'] or 'World')
+    mesh.vertices.add(len(used))
+    mesh.vertices.foreach_set('co', orient(points[used]).ravel())
+    mesh.loops.add(len(loops))
+    mesh.loops.foreach_set('vertex_index', loops)
+    mesh.polygons.add(len(ids))
+    mesh.polygons.foreach_set('loop_start', np.arange(0, len(loops), 3, dtype='i'))
+    mesh.update()
+    colors = np.ones((len(used), 4), 'f')
+    colors[:, :3] = vertices[used % n, 3:6] * data[used // n, 16:19]
+    paint = mesh.color_attributes.new(name='Paint', type='FLOAT_COLOR', domain='POINT')
+    paint.data.foreach_set('color', colors.ravel())
+    mesh.uv_layers.new().data.foreach_set('uv', vertices[used[loops] % n, 6:8].copy().ravel())
+    if group['smooth']:
+        # A hidden or flattened instance may have a singular transform.
+        normal_matrix = np.linalg.pinv(basis).transpose(0, 2, 1)
+        normals = np.einsum('ijk,ik->ij', normal_matrix[used // n], vertices[used % n, 8:11])
+        mesh.polygons.foreach_set('use_smooth', np.ones(len(ids), dtype=bool))
+        mesh.normals_split_custom_set_from_vertices(orient(normals))
+    mesh.materials.append(material(group['material']))
+    add('Geometry', mesh)
+    return len(ids)
 
 
 with (folder/'scene.bin').open('rb') as stream:
     for group in job['groups']:
-        build(group, stream)
+        count += build(group, stream)
     assert not stream.read(1)
 checks = dict(triangles=count, materials=len(cache), maxErrorPx=max(errors),
               samples=s.cycles.samples, skipped=job['skipped'], exposure=s.view_settings.exposure)

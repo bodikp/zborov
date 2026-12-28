@@ -1,7 +1,7 @@
 // Browser adapter for indexed and instanced Three geometry. Statically sample
 // procedural terrain in world space. Never project a camera image onto a mesh.
 import * as T from 'three'
-import {shot} from '../renderer/shot.js'
+import {shot} from './shot.js'
 
 function groundMap(R,land,centre,span){
  const scene=new T.Scene(),mesh=new T.Mesh(land.geometry,land.material)

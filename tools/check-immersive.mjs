@@ -33,7 +33,26 @@ for(const year of [1680,1955,2026,1680]){
    assert(charts>0);
    assert(ctx.street.regionalMeshes.some(m=>m.geometry.hasAttribute("chart")),"Missing regional daylight");
    assert.equal(charts,new Uint32Array(table,0,4)[2]);
-   console.log('Verified',charts,'daylight charts on the staged 2026 model.');
+   // A long wall can consist entirely of narrow paint strips. They
+   // must share the two ends of each internal UV seam after packing.
+   let seams=0;
+   for(const {geometry} of ctx.street.regionalMeshes){
+     const uv=geometry.attributes.chart?.array;
+     if(!uv)continue;
+     const p=geometry.attributes.position.array;
+     for(let i=8;i<uv.length;i+=8){
+       if(!uv[i]||uv[i]!==uv[i-6]||uv[i+1]!==uv[i-5]||
+          uv[i+6]!==uv[i-4]||uv[i+7]!==uv[i-3])continue;
+       const v=i*3/2;
+       for(let j=0;j<3;j++){
+         assert(Math.abs(p[v+j]-p[v-9+j])<.00051);
+         assert(Math.abs(p[v+9+j]-p[v-6+j])<.00051);
+       }
+       seams++;
+     }
+   }
+   assert(seams>0,'Missing continuous wall charts');
+   console.log('Verified',charts,'daylit surfaces and',seams,'shared wall seams in 2026.');
  }
  if(archive&&year===2026){
    // A stop may be valid yet stare into a tree, house or bridge parapet.

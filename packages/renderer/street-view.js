@@ -34,7 +34,7 @@ function localReflection(material,eye,radius){
 
 // All cameras share this one set of meshes. Update the static shadow map
 // only when a layer changes. An idle study has no animation loop.
-export function streetView(canvas,onLoss,{compose,centre,lights=[],sunVector=[156,184,144],afternoonVector=[-154,125,103],sky=true,shadowSize=4096,postprocess,environmentIntensity=.28,fill=sky?1.32:1.84,haze=0,polar=.63}){
+export function streetView(canvas,onLoss,{compose,centre,lights=[],sunVector=[156,184,144],afternoonVector=[-154,125,103],sky=true,shadowSize=matchMedia('(pointer: coarse)').matches?2048:4096,postprocess,environmentIntensity=.28,fill=sky?1.32:1.84,haze=0,polar=.63}){
   const camera=new T.PerspectiveCamera(48,4/3,.075,800);
   const view=worldView({canvas,camera,exposure:sky?1.06:1.16});
   const {renderer,scene,settings}=view;
@@ -61,13 +61,19 @@ export function streetView(canvas,onLoss,{compose,centre,lights=[],sunVector=[15
   controls.minDistance=.45;
   controls.maxDistance=310;
   controls.maxPolarAngle=Math.PI*polar;
-  function pose(view){
-    controls.enabled=true;
-    camera.position.fromArray(view.eye);
-    camera.fov=view.fov;
-    camera.updateProjectionMatrix();
-    controls.target.fromArray(view.target);
-    controls.update();
+  function pose(shot,orbit=true){
+    if(scene.fog)scene.fog.density=shot.haze??haze;
+    camera.near=shot.near??.075;
+    camera.far=shot.far??800;
+    shift=shot.shift??0;
+    controls.enabled=orbit;
+    view.pose(shot);
+    if(orbit){
+      // Preserve a registered horizon when OrbitControls calls lookAt.
+      if(shot.roll)camera.up.applyQuaternion(camera.quaternion);
+      controls.target.fromArray(shot.target);
+      controls.update();
+    }
     draw();
   }
   const effect=postprocess?.(renderer);
@@ -165,44 +171,15 @@ export function streetView(canvas,onLoss,{compose,centre,lights=[],sunVector=[15
     pose,
     // For a street walk update the eye and bearing without orbiting,
     // resizing the drawing buffer or rebuilding shadows on every step.
-    stand(view){
-      if(scene.fog)scene.fog.density=view.haze??haze;
-      if(camera.far!==(view.far??800)||camera.near!==(view.near??.075)){
-        camera.far=view.far??800;
-        camera.near=view.near??.075;
-        camera.updateProjectionMatrix();
-      }
-      controls.enabled=false;
-      if(shift||camera.fov!==view.fov){
-        shift=0;
-        camera.clearViewOffset();
-        camera.fov=view.fov;
-        camera.updateProjectionMatrix();
-      }
-      camera.position.fromArray(view.eye);
-      camera.up.set(0,1,0);
-      camera.lookAt(...view.target);
-      draw();
-    },
-    show(view){
-      controls.enabled=true;
+    stand(shot){pose(shot,false)},
+    show(shot){
       for(const part of Object.values(model.parts))if(!part.visible){
         part.visible=true;
         refreshProbe=true;
         renderer.shadowMap.needsUpdate=true;
       }
-      camera.position.fromArray(view.eye);
-      camera.fov=view.fov;
-      controls.target.fromArray(view.target);
-      shift=view.shift??0;
-      camera.up.set(0,1,0);
-      if(view.roll){
-        // Preserve the registered horizon when OrbitControls calls lookAt.
-        camera.lookAt(controls.target);
-        camera.rotateZ(view.roll*Math.PI/180);
-        camera.up.applyQuaternion(camera.quaternion);
-      }
-      controls.update();resize();draw();
+      pose(shot);
+      resize();
     },
     dispose(){
       disposed=true;

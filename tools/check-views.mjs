@@ -4,12 +4,15 @@ import {createRequire} from 'node:module';
 import {resolve,sep} from 'node:path';
 import {existsSync} from 'node:fs';
 const {chromium}=createRequire(import.meta.url)('playwright');
-const root=resolve('dist'),origin='http://lab.test';
+const visitor=process.argv[2]==='--visitor';
+const root=resolve(visitor?process.argv[3]:'dist'),origin='http://lab.test';
+const filter=process.argv[visitor?4:2];
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',
   args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const errors=[];
 async function check(path,canvas,test){
-  if(process.argv[2]&&!path.includes(process.argv[2]))return;
+  if(visitor&&!path.includes('-visit.html'))return;
+  if(filter&&!path.includes(filter))return;
   console.log('Checking',path);
   const page=await browser.newPage({viewport:{width:740,height:480}});
   page.setDefaultTimeout(240000);
@@ -74,14 +77,25 @@ try{
     for(const key of ['Light','Balanced','Crisp'])assert(report.includes(key+' '));
     assert.equal(await page.locator('#suiteRows tr').count(),3);
   });
-  for(const path of ['presov-visit.html','dlha-luka.html']){
+  for(const path of ['presov-visit.html',visitor?'kosice-visit.html':'dlha-luka.html']){
     await check(path+'?profile=light','#view',async page=>{
       await page.waitForFunction(()=>document.getElementById('status').hidden);
+      if(visitor)assert.equal(await page.locator('#visitPlace').inputValue(),path);
+      await page.waitForFunction(()=>document.getElementById('view').presented);
+      await page.locator('#view').evaluate(canvas=>{canvas.presented=false});
       await page.locator('#light').click();
       assert.equal(await page.locator('#light').getAttribute('aria-pressed'),'true');
     });
   }
-  await check('square.html?walk=hlavna','#model');
+  await check('presov.html#walk','#model');
+  await check('square.html?walk=hlavna','#model',async page=>{
+    await page.waitForFunction(()=>document.getElementById('model').presented);
+    await page.locator('#freeWalk').click();
+    assert.equal(await page.locator('#freeWalk').getAttribute('aria-pressed'),'true');
+    await page.keyboard.press('ArrowUp');
+    await page.locator('#freeWalk').click();
+    assert.equal(await page.locator('#freeWalk').getAttribute('aria-pressed'),'false');
+  });
   await check('production.html?test=1&profile=crisp#duklianska','#viewport canvas',async page=>{
     await page.waitForFunction(()=>!document.getElementById('controls').disabled);
     assert.equal(await page.locator('#quality').inputValue(),'crisp');
