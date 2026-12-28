@@ -553,14 +553,14 @@ export function motorVehicle(key){
     R:'65655',S:'74617',V:'55552',Z:'71247',0:'75557',1:'26227',2:'71747',3:'71717',
     4:'55711',5:'74717',6:'74757',7:'71111',8:'75757',9:'75717','-':'00700'
   };
-  const plateOffset=van||rto?0:.014;
-  function letters(text,s,y,size,m,d){
+  const plateOffset=rto?0:.014;
+  function letters(text,s,y,size,m,d,offset=0){
     for(const [i,c] of [...text].entries()){
       const pattern=glyph[c];
       if(!pattern)continue;
       for(let j=0;j<5;j++)for(let k=0;k<3;k++){
         if(Number(pattern[j])&(4>>k)){
-          const z=-((i-(text.length-1)/2)*4+k-1)*size*s;
+          const z=offset-((i-(text.length-1)/2)*4+k-1)*size*s;
           box(d===0?[s*(L+plateOffset+.001),y+(2-j)*size,z]:end(s)(z,y+(2-j)*size,d),.004,size*1.015,size*1.015,m);
         }
       }
@@ -571,7 +571,8 @@ export function motorVehicle(key){
     if(!rto)box([s*(L-.065),y,0],.13,(karosa?.225:.174)*scale,width-.135,karosa?paint:trolley?dark:chrome,.055*scale);
     else box([s*(L-.057),y,0],.102,.155,.546,steel,.03);
     if(!modern&&!rto)box([s*(L-.012),y,0],.021,.038,width-.202,dark,.009);
-    const py=s<0&&(karosa||rto)?1.003:van?.451:y+.028;
+    const py=s<0&&(karosa||rto)?1.003:van?(s>0?.352:.451):y+.028;
+    if(van&&s<0)box([-L+.028,py,0],.063,.073,.287,steel,.005);
     if(karosa&&s<0)box([-L+.021,py,0],.046,.112,.438,steel,.005);
     box([s*(L+plateOffset-.008),py,0],.014,.136*scale,.482*scale,modern?white:cream,.006);
     letters(van?'BJ 1203':ro?'BJ 7060':rto?'BJ 7061':karosa?'BJ 0734':'BJ 1414',s,py,.0145*scale,dark,0);
@@ -656,7 +657,7 @@ export function motorVehicle(key){
   const gw=van?.977:trolley?.335:karosa?1.53:ro?1.075:1.214;
   const gh=van?.197:trolley?.104:karosa?.207:ro?.703:.652;
   const gr=rto?.202:van?.076:.045;
-  face(1,0,gy,gw+.059,gh+.059,gr+.024,chrome,.025);
+  if(!van)face(1,0,gy,gw+.059,gh+.059,gr+.024,chrome,.025);
   face(1,0,gy,gw,gh,gr,dark,.039);
   if(ro||rto||van){
     for(let i=-5;i<=5;i++){
@@ -737,13 +738,19 @@ export function motorVehicle(key){
     letters('ZBOROV',1,2.655,.019,cream,.072);
   }
   if(van){
-    face(1,0,.634,1.396,.237,.112,dark,.021);
+    // Dolní Kalná 4810 shows a black horizontal grille, offset name
+    // strip and independent selective-yellow auxiliary lamps.
+    face(1,0,.622,1.399,.208,.101,dark,.021);
+    const yellow=mat('fog lamp glass',0xf4c62e,.173,.28);
     for(const s of sides){
-      face(1,s*.377,.501,.115,.115,.057,chrome,.045);
-      face(1,s*.377,.501,.085,.085,.042,amber,.057);
+      const z=s*.377;
+      bar([nose+.013,.497,z],[nose+.088,.497,z],.059,chrome,28);
+      add(new T.SphereGeometry(.052,24,16).scale(.43,1,1),yellow,[nose+.087,.497,z]);
+      bar([nose+.066,.405,z],[nose+.066,.464,z],.011,steel);
     }
-    // Five horizontal pressed ribs and period round headlights.
-    for(let i=-2;i<=2;i++)face(1,0,.645+.028*i,.902,.009,.004,dark,.063);
+    face(1,-.313,.636,.306,.042,.006,steel,.064);
+    face(1,-.313,.636,.292,.034,.004,dark,.068);
+    letters('SKODA 1203',1,.636,.0056,cream,.072,-.313);
     for(const y of [.791,.868,1.129])panel(end(1),-W,W,y,y+.019,paint,.013,40);
     // Rolled sun visor above the front seal and a recessed bonnet seam.
     panel(end(1),-.759,.759,lintel-.017,lintel+.037,paint,.068,42);
