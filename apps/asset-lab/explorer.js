@@ -20,6 +20,7 @@ const routes={
   regional:['Regional template','Regionálna šablóna'],historical:['Historic fallback','Dobové zjednodušenie'],
   duklianska:['Duklianska · individual','Duklianska · individuálny model'],sariska:['Šarišská · individual','Šarišská · individuálny model'],
   booth:['Boundary booth','Búdka na hranici parcely'],front:['Recorded façade','Zdokumentované priečelie'],
+  fitted:['Fitted façade','Prispôsobené priečelie'],
   wing:['Attached wing','Pripojené krídlo'],
   fallback:['Other footprint fit','Iný spôsob osadenia']
 };
