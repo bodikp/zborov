@@ -1,12 +1,12 @@
 ---
-revision: 11758d55
+revision: e50c3464
 achieved:
   accuracy: null
   realism: null
   coverage: null
 comparisons:
-  - {camera: rear-right, renderer: cycles, accuracy: null, realism: null}
-  - {camera: rear-right, renderer: webgl, accuracy: null, realism: null}
+  - {camera: rear-right, renderer: cycles, accuracy: 2, realism: 2}
+  - {camera: rear-right, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: rear-left, renderer: cycles, accuracy: 2, realism: 2}
   - {camera: rear-left, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: front-left, renderer: cycles, accuracy: 2, realism: 2}
@@ -26,6 +26,17 @@ comparisons:
 [Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
 Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options.
+
+## Rear corners at e50c3464
+
+General judge v1. Returning reviewer, unmarked views followed by Erben C, Rejha 02 and the preceding model. The bright ledges above the lamps and deep indentations below them are substantially resolved on both sides. The diagonal folds around the plate and the C-shaped guides now read more like the photographs. Both photos informed construction.
+
+| Camera | Cycles first clue | WebGL first clue |
+| --- | --- | --- |
+| Rear left | Dark band across the clear lens, square end to the lower trim | Graphic red ribs and broken door seams |
+| Rear right | Thick dark shut line beside the lamp and step at the pillar base | Two-tone clear centre and exaggerated shading on the plate recess |
+
+Both sources show a finer, textured clear chamber and a tapered black insert within the painted bumper. The remaining five scores are from previous comparisons. No whole-asset reassessment. At 4.6594 m the revised closed body meets the length target. Both optic centres were checked on the meshes. The wheel and hatch checks passed again.
 
 ## Targeted comparison at 796c0b3e
 

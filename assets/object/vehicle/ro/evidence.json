@@ -72,8 +72,9 @@
     },
     {
       "id": "VHC-IMHD-2453",
-      "use": "support",
-      "limits": "Withheld at d94556b then consulted for 88822d5. 2453 and 2454 show a single stop and open doors. 23412 is a distant street view."
+      "use": "compare",
+      "camera": "boarding",
+      "limits": "Vehicle 39 at a stop with both entrances open. The crowd hides most of the rear wheel and landing. Already used at 88822d5. Photo 2454 covers the same stop."
     },
     {
       "id": "VHC-IMHD-2454",

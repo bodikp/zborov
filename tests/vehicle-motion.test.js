@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {MeshBVH} from 'three-mesh-bvh';
-import {equipment} from '../assets/vehicles/options.js';
+import {equipment,setVehiclePose} from '../assets/vehicles/options.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Box3,Raycaster,Vector3} from 'three';
@@ -248,4 +248,17 @@ test('urban RO has 24 passenger places, two crew places and clear landings',()=>
       assert.equal(ray.intersectObjects(fittings).length,0);
     }
   }
+});
+
+test('the RO boarding comparison opens eight leaves and leaves the street pose alone',()=>{
+  const cameras=JSON.parse(readFileSync(new URL('../assets/object/vehicle/ro/cameras.json',import.meta.url)));
+  const bus=vehicle('ro',true);
+  const leaves=bus.children.filter(m=>m.userData.joint?.startsWith('Doors:'));
+  assert.equal(new Set(leaves.map(m=>m.userData.joint)).size,8);
+  setVehiclePose(bus,cameras.street.actions);
+  assert.ok(leaves.every(m=>m.rotation.y===0));
+  setVehiclePose(bus,cameras.boarding.actions);
+  for(const m of leaves)near(Math.abs(m.rotation.y),1.41);
+  assert.throws(()=>setVehiclePose(bus,{Doors:2}),/Invalid vehicle pose/);
+  assert.throws(()=>setVehiclePose(bus,{Bonnet:1}),/Invalid vehicle pose/);
 });

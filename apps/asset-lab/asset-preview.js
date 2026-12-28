@@ -1,6 +1,7 @@
 import {applyView} from './renderer/shot.js';
 import {cameraShot} from './photo-fit.js';
 import {vehicle} from './assets/vehicles/transport.js';
+import {setVehiclePose} from './assets/vehicles/options.js';
 // Lazily loaded. One on-demand WebGL context, shared by every expanded row.
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -76,7 +77,11 @@ async function subject(api,selection,context){
     }
     return tree;
   }
-  if(builder==='vehicle')return {root:vehicle(key,!!context.match)};
+  if(builder==='vehicle'){
+    const body=vehicle(key,!!context.match);
+    setVehiclePose(body,context.match?.actions);
+    return {root:body};
+  }
   if(builder==='buildPatch')return buildPatch(key,p);
   if(builder==='createAsset'){
     enableTextures();

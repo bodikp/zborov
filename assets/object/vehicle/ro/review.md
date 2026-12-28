@@ -5,6 +5,8 @@ achieved:
   realism: 2
   coverage: 3
 comparisons:
+  - {camera: boarding, renderer: cycles, accuracy: null, realism: null}
+  - {camera: boarding, renderer: webgl, accuracy: null, realism: null}
   - {camera: street, renderer: cycles, accuracy: 2, realism: 2}
   - {camera: street, renderer: webgl, accuracy: 2, realism: 1}
 ---
