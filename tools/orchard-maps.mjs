@@ -3,7 +3,7 @@
 import { createCanvas } from '@napi-rs/canvas';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { barkMap, bladeMap } from '../assets/vegetation/materials.js';
-export async function orchardMaps(folder='dist/orchard') {
+export async function orchardMaps(folder='dist/street') {
   const prev = globalThis.document;
   globalThis.document = { createElement: () => createCanvas(1, 1) };
   try {
