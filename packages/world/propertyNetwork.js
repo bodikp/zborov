@@ -626,7 +626,9 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
          [-1,1].every(s=>[-1,1].every(t=>abs(point(s*width/2,0,t*.43)[1]-point(0,0,0)[1])<.06))
        const {form,...options}=gardenMix(seed,width,.96)
        if(crop)kitchenRow(plantFrame(batch,point),seed,width)
-       else plant(point,seed,form,{...options,compact:true})
+       // The low-cover detector excludes mapped crowns. A texture response
+       // alone is insufficient evidence for an eye-height privacy screen.
+       else plant(point,seed,form,{...options,height:min(options.height,1+.34*sample(seed,'low')),compact:true})
        planted.push({id,x,z,form:crop?'kitchen':form,basis:'yard25'})
        borders.push(bed)
        if(++count===2)break

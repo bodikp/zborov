@@ -64,3 +64,40 @@ test('middle crowns retain finite clustered leaf geometry for each village speci
     mesh.dispose();
   }
 });
+
+test('approach and retreat replace only the representation of a surveyed root',async t=>{
+  const T=await import('three');
+  const {streetTrees}=await import('../packages/world/streetTrees.js');
+  t.mock.method(T.TextureLoader.prototype,'load',()=>new T.Texture());
+  const gardens=new T.Group();
+  const legacy=new T.InstancedMesh(new T.PlaneGeometry(),new T.MeshBasicMaterial(),3);
+  gardens.add(legacy);
+  const trees=streetTrees(gardens,[[[0,0,0,5]]],'street',()=>{});
+  trees.toggle(true);
+  const root=trees.list[0],id=root.asset;
+  const camera=new T.PerspectiveCamera(50,1,.1,500);
+  const atlas=trees.root.children.find(m=>m.name===root.kind);
+  const original=atlas.instanceMatrix.array.slice();
+  const pose=d=>{
+    camera.position.set(root.x,root.y+2.5,root.z+d);
+    camera.updateMatrixWorld();
+    const r=trees.draw(camera,500,{mode:'clusters',debug:false},false);
+    assert.equal(trees.list[0].asset,id);
+    if(r.midTrees+r.trees)assert(atlas.instanceMatrix.array.every((n,i)=>n===(i%16===15?1:0)));
+    else assert.deepEqual(atlas.instanceMatrix.array,original);
+    return [r.trees,r.midTrees];
+  };
+  assert.deepEqual(pose(155),[0,0]);
+  assert.deepEqual(pose(50),[0,1]);
+  const mid=trees.root.children.find(o=>o.name===id+' · instanced');
+  const matrix=new T.Matrix4();
+  mid.getMatrixAt(0,matrix);
+  assert.deepEqual(pose(9),[1,0]);
+  assert(matrix.elements.every((n,i)=>Math.abs(n-root.group.matrix.elements[i])<1e-5));
+  assert.deepEqual(pose(50),[0,1]);
+  assert.deepEqual(pose(155),[0,0]);
+  assert.deepEqual(pose(9),[1,0]);
+  trees.toggle(false);
+  assert(!trees.root.visible);
+  assert(legacy.instanceMatrix.array.some(n=>n!==0));
+});

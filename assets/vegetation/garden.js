@@ -68,6 +68,9 @@ function grow(t,seed,form,w,h,d,budget,flowers,shootsOnly){
   }));
   let blooms=0;
   const surfaces=n*(rows.length-1);
+  // A screen presents a continuous face. Break up the silhouette with
+  // finer, overlapping sprays while the near-detail cell is resident.
+  const sprays=evergreen?72:36;
   // The five-sided stem and four-sided branches are open ended.
   const woodFaces=10+8*limbs;
   const leaves=max(1,Math.floor((budget-woodFaces-2*surfaces)/(2*surfaces)));
@@ -79,19 +82,19 @@ function grow(t,seed,form,w,h,d,budget,flowers,shootsOnly){
     // Extra shoots are sampled on the exact same rest surface. A separate
     // stream prevents detail from moving subsequent coarse attachments.
     const spray=shootsOnly?random(seed^Math.imul(j*n+i+1,0x7a526f)):rng;
-    for(let l=0;l<(shootsOnly?36:leaves);l++){
+    for(let l=0;l<(shootsOnly?sprays:leaves);l++){
       const u=spray(),v=spray();
       // Barycentric points on either side of the AC diagonal used by the batch.
       const origin=A.map((a,k)=>mix(a,C[k],min(u,v))+(u>v?B[k]-a:D[k]-a)*abs(u-v));
       const azimuth=outward+(spray()-.5)*2.69;
       const pitch=max(-origin[1]/reach,(upright?.77:-.05)+.86*levels[rows[j]]+(spray()-.5)*2.05);
-      const len=reach*(.44+.55*spray()),half=len*(evergreen?.22:shootsOnly?.21:.31);
+      const len=reach*(.44+.55*spray()),half=len*(evergreen?(shootsOnly?.145:.22):shootsOnly?.21:.31);
       const axis=[len*cos(pitch)*cos(azimuth),len*sin(pitch),len*cos(pitch)*sin(azimuth)];
       const tip=origin.map((x,k)=>x+axis[k]);
       const tilt=.66+spray()*.34,up=(spray()-.5)*1.36;
       const side=s=>[origin[0]+.43*axis[0]+s*half*sin(azimuth)*tilt,
         max(0,origin[1]+.43*axis[1]+half*(.23+s*up)),origin[2]+.43*axis[2]-s*half*cos(azimuth)*tilt];
-      const value=light*(.62+spray()*1.14);
+      const value=light*(.62+spray()*1.14)*(shootsOnly&&evergreen?1.42:1);
       t.quad('leaf',leaf,origin,side(1),tip,side(-1),[.31*value,.98*value,1.23*value,.75*value]);
       if(flowers&&rows[j]>=3&&petals()<.12&&len<reach*.76){
         bloom(t,tip,reach*.225,petals()*tau);
@@ -99,7 +102,7 @@ function grow(t,seed,form,w,h,d,budget,flowers,shootsOnly){
       }
     }
   }
-  return {triangles:(shootsOnly?72*surfaces:woodFaces+2*surfaces*(leaves+1))+5*blooms,blooms};
+  return {triangles:(shootsOnly?2*sprays*surfaces:woodFaces+2*surfaces*(leaves+1))+5*blooms,blooms};
 }
 
 export function gardenShrub(t,id,form,options={}){

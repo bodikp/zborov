@@ -16,6 +16,8 @@ assert(['light','balanced','crisp'].includes(profile));
 const selected=process.argv.slice(2).filter(a=>!a.startsWith('--'));
 const cycles=process.argv.includes('--cycles');
 const classic=process.argv.includes('--classic');
+const offCameraMargin=Number(process.argv.find(a=>a.startsWith('--margin='))?.split('=')[1]??12);
+assert(Number.isFinite(offCameraMargin)&&offCameraMargin>=0);
 if(classic)assert(selected.length && selected.every(id=>['garden','orchard'].includes(id)));
 mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',
@@ -49,7 +51,7 @@ try {
         assert(src.includes(present)&&src.includes('wind: 0.27'));
         return route.fulfill({contentType:'text/javascript',body:src.replace('wind: 0.27','wind: 0').replace(present,present+`
           if(world && !window.capture && !world.trees.pending){
-            window.capture={id:entry.id,mode:state.mode,eye:camera.position.toArray(),target:orbit.target.toArray(),fov:camera.fov, size:[canvas.width,canvas.height], wind:state.wind,
+            window.capture={id:entry.id,mode:plot()?state.mode:undefined,eye:camera.position.toArray(),target:orbit.target.toArray(),fov:camera.fov, size:[canvas.width,canvas.height], wind:state.wind,
               triangles:renderer.info.render.triangles, calls:renderer.info.render.calls,
               image:canvas.toDataURL()};
             window.transfer=async()=>{
@@ -75,10 +77,11 @@ try {
       if(cycles){
         const job=await page.evaluate(()=>window.transfer());
         console.log('Transfer',job.groups.length,job.skipped);
-        writeFileSync(join(tmp,'scene.json'),JSON.stringify({...job,size:report.size,offCameraMargin:6}));
+        writeFileSync(join(tmp,'scene.json'),JSON.stringify({...job,size:report.size,offCameraMargin}));
         await page.close();
         execFileSync(process.env.BLENDER||'blender',['-b','--factory-startup','--python-exit-code','1',
           '-P','tools/render-transfer.py','--',tmp,join(out,stem+'-cycles.png')],{stdio:'inherit'});
+        report.offCameraMargin=offCameraMargin;
         report.cycles=JSON.parse(readFileSync(join(tmp,'checks.json')));
       }
       writeFileSync(join(out,stem+'.json'),JSON.stringify(report,null,2));
