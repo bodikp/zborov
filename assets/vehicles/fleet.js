@@ -138,7 +138,7 @@ export function motorVehicle(key){
   const bands=ro?[[bottom,paint],[1.55,cream]]:
     rto?[[bottom,paint],[.86,cream],[1.315,paint],[1.492,cream]]:
     karosa?[[bottom,paint],[.865,cream],[1.485,paint],[1.62,cream]]:
-    trolley?[[bottom,paint],[.71,cream],[1.205,paint]]:[[bottom,paint]];
+    trolley?[[bottom,paint],[.71,cream],[1.142,paint]]:[[bottom,paint]];
   const trim=van?paint:cream;
   const top=H-(modern?.105:van?0:.023);
   const belt=sill+.003;
@@ -152,7 +152,7 @@ export function motorVehicle(key){
     karosa?[[.30,1.27],[5.72,6.67]]:
     trolley?[[.43,1.77],[4.73,6.09],[9.05,10.39]]:[];
   const cuts=[-nose,nose];
-  if(trolley)for(const [a,b] of doors)cuts.push(nose-a,nose-b);
+  if(modern)for(const [a,b] of doors)cuts.push(nose-a,nose-b);
   for(const ax of [front,rear]){
     for(let j=0;j<=48;j++)cuts.push(ax+clearance*Math.cos(pi*j/48));
   }
@@ -165,7 +165,7 @@ export function motorVehicle(key){
       panel(end(s),-W,W,y,y1,m,0,48);
       for(let i=1;i<cuts.length;i++){
         const a=cuts[i-1],b=cuts[i];
-        if(trolley&&s>0&&doors.some(([u,v])=>nose-(a+b)/2>u&&nose-(a+b)/2<v))continue;
+        if(modern&&s>0&&doors.some(([u,v])=>nose-(a+b)/2>u&&nose-(a+b)/2<v))continue;
         const outside=low((a+b)/2)===bottom;
         const floor=x=>Math.min(y1,Math.max(y,outside?bottom:low(x)));
         if(floor(a)>=y1&&floor(b)>=y1)continue;
@@ -180,7 +180,7 @@ export function motorVehicle(key){
     }
     for(const ax of [front,rear]){
       const edge=[[ax+clearance,bottom],...range(49,i=>[ax+clearance*Math.cos(pi*i/48),radius+clearance*Math.sin(pi*i/48)]),[ax-clearance,bottom]];
-      loop(edge.map(([x,y])=>fn(x,y,.009)),van?.012:modern?.014:.027,modern?dark:ro||van?paint:cream,false);
+      loop(edge.map(([x,y])=>fn(x,y,.009)),van?.012:modern?.014:rto?.046:.027,modern?dark:ro||van?paint:cream,false);
       for(let j=1;j<edge.length;j++){
         const [x,y]=edge[j-1],[u,v]=edge[j];
         const g=new T.PlaneGeometry(1,1),p=g.attributes.position;
@@ -247,7 +247,7 @@ export function motorVehicle(key){
     }
   }
   // Stations measured aft of the nose. Right side is +Z.
-  const matDoor=mat('door glass',0x304953,.104,.5);
+
   for(const s of sides){
     const fn=side(s);
     const margin=van?.169:modern?.119:rto?.139:.241, limit=nose-margin;
@@ -307,19 +307,30 @@ export function motorVehicle(key){
         for(let j=0;j<count;j++){
           const x=l+(h-l)*j/count,z=l+(h-l)*(j+1)/count;
           const doorBase=trolley?.532:bottom;
-          panel(fn,x,z,doorBase,lintel,dark,.028,6);
-          for(const [y,m] of bands){
-            const next=bands.find(([v])=>v>y)?.[0]??lintel;
-            panel(fn,x+.015,z-.015,Math.max(y,doorBase),Math.min(next,lintel),m,.038,6);
-          }
+          // Cut the apertures through the skins so the entrance rails remain visible.
           const mid=(x+z)/2;
-          const pane=rounded(mid,modern?1.92:2.044,z-x-.085,modern?1.475:.785,.068);
-          patch(pane,(u,v)=>fn(u,v,.047),matDoor);
-          loop(pane.getPoints(7).map(q=>fn(q.x,q.y,.05)),.016,dark);
-          if(karosa){
-            const lower=rounded(mid,.945,z-x-.09,.47,.044);
-            patch(lower,(u,v)=>fn(u,v,.05),dark);
+          const panes=karosa?[[.71,1.18],[1.25,2.66]]:
+            trolley?[[1.364,2.542]]:ro?[[1.722,2.43]]:[[1.609,2.432]];
+          const strip=(lo,hi)=>{
+            for(const [y,m] of bands){
+              const next=bands.find(([v])=>v>y)?.[0]??lintel;
+              if(Math.min(next,hi)>Math.max(y,lo))
+                panel(fn,x+.012,z-.012,Math.max(y,lo),Math.min(next,hi),m,.038,6);
+            }
+          };
+          let level=doorBase;
+          for(const [lo,hi] of panes){
+            strip(level,lo);
+            const pane=rounded(mid,(lo+hi)/2,z-x-.097,hi-lo,.063);
+            const surround=rounded(mid,(lo+hi)/2,z-x-.024,hi-lo+.006,.001);
+            surround.holes.push(pane);
+            patch(surround,(u,v)=>fn(u,v,.04),trolley?paint:cream);
+            patch(pane,(u,v)=>fn(u,v,.042),glass);
+            loop(pane.getPoints(7).map(q=>fn(q.x,q.y,.05)),.016,dark);
+            level=hi;
           }
+          strip(level,lintel);
+          if(modern)bar(fn(mid-.125,1.18,-.116),fn(mid-.125,2.617,-.116),.017,amber);
           bar(fn(x,bottom,.052),fn(x,lintel,.052),.022,dark);
         }
         bar(fn(l,bottom,.031),fn(h,bottom,.031),.021,steel);
@@ -379,7 +390,7 @@ export function motorVehicle(key){
     bar(pin,hinge,.012*scale,dark);
     bar(blade[0],blade[1],.014*scale,dark);
     bar(hinge,[hinge[0]+.015,hinge[1],hinge[2]],.018*scale,steel);
-    const mirrorTop=van?1.64:lintel;
+    const mirrorTop=van?1.64:rto?lintel-.228:lintel;
     const mount=fn(nose-(modern?.3:.49),mirrorTop-.086,.01);
     const arm=[nose-(van?.396:.193),mirrorTop-.16,s*(W+.238*scale)];
     bar(mount,arm,.016*scale,dark);
@@ -509,6 +520,7 @@ export function motorVehicle(key){
     R:'65655',S:'74617',V:'55552',Z:'71247',0:'75557',1:'26227',2:'71747',3:'71717',
     4:'55711',5:'74717',6:'74757',7:'71111',8:'75757',9:'75717','-':'00700'
   };
+  const plateOffset=van||rto?0:.014;
   function letters(text,s,y,size,m,d){
     for(const [i,c] of [...text].entries()){
       const pattern=glyph[c];
@@ -516,7 +528,7 @@ export function motorVehicle(key){
       for(let j=0;j<5;j++)for(let k=0;k<3;k++){
         if(Number(pattern[j])&(4>>k)){
           const z=-((i-(text.length-1)/2)*4+k-1)*size*s;
-          box(d===0?[s*(L+.001),y+(2-j)*size,z]:end(s)(z,y+(2-j)*size,d),.004,size*1.015,size*1.015,m);
+          box(d===0?[s*(L+plateOffset+.001),y+(2-j)*size,z]:end(s)(z,y+(2-j)*size,d),.004,size*1.015,size*1.015,m);
         }
       }
     }
@@ -527,7 +539,7 @@ export function motorVehicle(key){
     else box([s*(L-.057),y,0],.102,.155,.546,steel,.03);
     if(!modern&&!rto)box([s*(L-.012),y,0],.021,.038,width-.202,dark,.009);
     const py=s<0&&(karosa||rto)?1.003:van?.451:y+.028;
-    box([s*(L-.008),py,0],.014,.136*scale,.482*scale,modern?white:cream,.006);
+    box([s*(L+plateOffset-.008),py,0],.014,.136*scale,.482*scale,modern?white:cream,.006);
     letters(van?'BJ 1203':ro?'BJ 7060':rto?'BJ 7061':karosa?'BJ 0734':'BJ 1414',s,py,.0145*scale,dark,0);
     for(const t of sides){
       const z=t*(van?.617:modern?.946:ro?.84:.864),h=van?.625:modern?.831:ro?.828:.931;
@@ -545,7 +557,11 @@ export function motorVehicle(key){
         const u=z+i*w*.097,dy=(round?.295:.183)*w;
         bar(end(1)(u,h-dy,.059),end(1)(u,h+dy,.059),.003*scale,chrome,5);
       }
-      face(1,z,van?.505:modern?1.264:1.126,.12*scale,.077*scale,.026,amber,.054);
+      face(1,rto?t*1.068:z,van?.505:modern?1.264:1.126,.12*scale,.077*scale,.026,amber,.054);
+      if(trolley){
+        face(1,t*.794,.485,.226,.101,.021,dark,.086);
+        face(1,t*.794,.485,.184,.072,.015,lamp,.095);
+      }
       const v=t*(W-(van?.157:.223));
       if(trolley){
         for(const z of [t*.762,t*.989]){
@@ -761,9 +777,12 @@ export function motorVehicle(key){
       }
     }
     if(van){
+      // Rear skirt overlaps the crown of the tyre.
+      panel(fn,rear-.341,rear+.341,.522,.726,paint,.023,22);
+      bar(fn(rear-.341,.522,.027),fn(rear+.341,.522,.027),.012,paint);
       // Rolled wheel lip and bright headlamp bridge on the early microbus.
       bar(fn(-.338,1.218,.017),fn(.815,1.218,.017),.006,chrome);
-      for(const x of [rear,front]){
+      for(const x of [front]){
         const q=range(40,i=>fn(x+(clearance+.033)*Math.cos(pi*i/39),radius+(clearance+.033)*Math.sin(pi*i/39),.016));
         loop(q,.011,paint,false);
       }
