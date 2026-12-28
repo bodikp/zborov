@@ -30,7 +30,7 @@ import {specimen} from '../assets/vegetation/catalog.js'
 import {packTree} from '../assets/vegetation/transfer.js'
 import {Color} from 'three'
 await orchardMaps(dir)
-for(const kind of ['apple','pear','birch','cherry']){
+for(const kind of ['apple','pear','birch','cherry','lime']){
  const {packet:p}=packTree(specimen(kind,'small'),true)
  const c=createCanvas(384,384),g=c.getContext('2d'),scale=355/p.bounds[4]
  g.translate(192,373);g.scale(scale,-scale)

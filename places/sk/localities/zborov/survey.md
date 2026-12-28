@@ -12,3 +12,11 @@ Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defenc
 The three terrain grids are decimal signed elevations in row order. Ground and valley are in centimetres relative to local datum, with shapes 341 × 341 and 269 × 403. Relief uses quarter units with a vertical offset and shape 561 × 561. The numbered suffix gives the starting row. All grids are transformed, resampled estimates.
 
 Historical reconstructions use the [research catalogue](../../../../research/README.md), the plan references and inventory sources in history.js. The 1955 roof centres are interpreted from historical aerial imagery. Street reference links identify public panorama views. The published source contains generated geometry and camera parameters. Photographs, full aerial tiles, scanned plans, and material maps have separate rights and are excluded. Monument clusters are anonymous geometric estimates, with no identification of individuals.
+
+## Yard vegetation in the 2026 world
+
+[yard25.json](geo/yard25.json) stores 3,951 candidate runs near 654 numbered buildings from Ortofotomozaika SR 2025 © GKÚ Bratislava, NLC (CC BY 4.0, MP-167). Each row contains the run centre in survey metres, two direction components and the length in 1.2 m cells. The key identifies the nearest mapped wall. It establishes no property rights.
+
+[The extractor](../../../../tools/yard-cover.py) uses local colour and texture to pick contiguous patches of green cover near walls, avoiding the estimated crowns in [tree25.json](geo/tree25.json). Run `python3 tools/yard-cover.py exports/site-zborov/media/survey` with the licensed 13 × 15 tile set, NumPy and Pillow to reproduce the JSON on stdout. The tiles are 1,024 pixels square at 15 cm resolution with the north-west corner at (−988, −868). No source imagery is required by the live world.
+
+Rough lawns, crops, shadow edges and low trees can resemble shrubs. The model infers the form and height of each group and tests available space independently. Canopy positions are estimates of crown centres. They cannot locate individual trunks or determine botanical species.

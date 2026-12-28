@@ -271,6 +271,7 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
   if(now)sidewalks(fine,(x,z,h)=>{let [X,Z]=at(x,z);return [X,H(X,Z)+h,Z]},p=>!collides(p),network?.sidewalk)
   if(now){forecourts(fine);sophiaYard(fine)}
   network?.assemble()
+  network?.yardCover(p=>!collides(p))
   building.finish();fine.finish()
   const regionalMeshes=[]
   if(architecture.length){
@@ -332,6 +333,19 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
     if(channel.some(([a,b])=>abs(x-a)<9&&abs(z-b)<9))continue
     tree(x,z,h,i,4.45)
   }
+  // Keep baked chart order intact. Additional crowns use the same live
+  // species and leaf pipeline without inserting anything into the bake.
+  const recovered=network?.recover(canopy,groves,(x,z,h)=>{
+    const span=max(2.5,min(5.4,h*.44))
+    return !collides({x,z,w:span,d:span,a:0})&&
+      !channel.some(([a,b])=>abs(x-a)<9&&abs(z-b)<9)
+  })??[]
+  for(const [x,z,h] of recovered){
+    const [u,v]=at(x,z)
+    treeData[Math.floor(hash(Math.round(x*10),Math.round(z*10))*3)%3].push([u,H(u,v)-.31,v,h])
+    groves.push([x,z,h])
+    if(baked)extraRoots.push([x,z,h])
+  }
   if(now){
    const bed=painter(maps,local,[],'Plantings')
    understory(bed,original?receivers:groves,at,H,hash);bed.finish()
@@ -364,7 +378,7 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
     }
     layer.castShadow=true;layer.receiveShadow=false;gardens.add(layer)
   }
-  estates[year]={network,architecture,accepted,groves,reduced,roads,layout,solids,fences}
+  estates[year]={network,recovered,architecture,accepted,groves,reduced,roads,layout,solids,fences}
   // Use the rendered roof surfaces for flight, including the unusual spires.
   for(let g of [local,...layer])for(let child of g.children)
     if(/ · (ceramic|tile|slate|metal)$/.test(child.name)||child.name.startsWith('Crossings'))roofs.push(child)

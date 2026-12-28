@@ -36,6 +36,9 @@ for(const [i,o] of plots.entries()){
 console.log(plots.length,'stone groups with matching ground contacts')
 for(const {id,x,z} of e.accepted)if(pitch[id])pitch[id].ground=H(...at(x,z))
 fs.writeFileSync(out+'/pitch.json',JSON.stringify(pitch))
+if(e.network)fs.writeFileSync(out+'/planting.json',JSON.stringify({
+ roots:e.groves,restored:e.recovered,beds:e.network.planted
+}))
 const lots=process.argv.includes('--village')?villageLots:centreLots
 if(e.network)fs.writeFileSync(out+'/centre.json',JSON.stringify(lots.map(q=>({
  ...q,ring:e.accepted.find(b=>b.id===q.id)?.ring??q.ring,

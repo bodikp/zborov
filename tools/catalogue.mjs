@@ -238,8 +238,12 @@ export async function buildCatalogue(regional, index=reviewData({drafts:true})) 
     disposeAsset(root);
   }
   for(const [year,rows] of Object.entries(regional.placements))
-    for(const {id,planting} of rows)if(planting)
-      uses.push({parent:'world:sk.zborov@'+year,asset:select('gardenShrub',planting),role:'shrub',id,slot:'shrub'});
+    for(const {id,planting,yard=[]} of rows){
+      const parent='world:sk.zborov@'+year;
+      if(planting)uses.push({parent,asset:select('gardenShrub',planting),role:'shrub',id,slot:'shrub'});
+      for(const [i,{form}] of yard.entries())
+        uses.push({parent,asset:select('gardenShrub',form),role:'shrub',id,slot:'yard-'+i});
+    }
   for(const [parent,recipes] of Object.entries(regional.landmarkSurfaces))
     for(const recipe of recipes)uses.push({parent,role:'surface',...recipe});
   for(const [year,s] of Object.entries(regional.castle))parts['landmark.sk.zborov.makovica.'+year]=s;

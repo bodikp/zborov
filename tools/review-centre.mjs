@@ -6,6 +6,8 @@ const [dir,survey,out,stills]=process.argv.slice(2)
 if(!out)throw Error('Provide the project export directory, survey tiles and output HTML')
 const rows=JSON.parse(readFileSync(dir+'/centre.json'))
 const {poses}=JSON.parse(readFileSync(dir+'/emitted.json'))
+const green=existsSync(dir+'/planting.json')?JSON.parse(readFileSync(dir+'/planting.json')):null
+const restored=new Set(green?.restored.map(q=>q.join()))
 const N=360,cache=new Map()
 let html=''
 for(const {id,street,ring,num,tag,access,template} of rows){
@@ -30,21 +32,35 @@ for(const {id,street,ring,num,tag,access,template} of rows){
  g.fillStyle='#00ffff'
  for(let i=0;i<N*N;i++)if(pixels[i*4+3]>128&&[1,-1,N,-N].some(j=>pixels[(i+j)*4+3]<128))g.fillRect(i%N-1,Math.floor(i/N)-1,2,2)
  for(const {line} of access)if(line){g.strokeStyle='#ffbb34';g.lineWidth=2;g.beginPath();for(const a of line)g.lineTo(...xy(a));g.stroke()}
+ if(green){
+   function mark(p,colour,r){
+     const [x,z]=xy(p)
+     if(x<0||x>N||z<0||z>N)return
+     g.beginPath();g.arc(x,z,r,0,2*Math.PI)
+     g.lineWidth=1;g.strokeStyle='#16342e';g.fillStyle=colour;g.fill();g.stroke()
+   }
+   for(const root of green.roots){
+     if(Math.abs(root[0]-mid(xs))>extent/2||Math.abs(root[1]-mid(zs))>extent/2)continue
+     mark(root,restored.has(root.join())?'#beff3b':'#fff',3)
+   }
+   for(const bed of green.beds)if(bed.id===id&&bed.basis==='yard25')mark([bed.x,bed.z],'#ff83da',3.5)
+ }
  const label=template??(access.length?'Fitted elevation':tag==='yes'?'Individual structure':tag)
  const view=stills&&existsSync(stills+'/g36-'+id+'_centre.jpg')?'<img alt="Street view" loading="lazy" src="data:image/jpeg;base64,'+readFileSync(stills+'/g36-'+id+'_centre.jpg','base64')+'">':''
  html+=`<article><h2><a href="https://zborov-lab.bodikp.chatgpt.site/production.html?building=${id}#centre">${street} ${num||tag} ↗</a></h2>
  <p>${label} · ${id} · ${extent.toFixed(0)} m · ${tones[id]?.[0]??'no'} roof sample</p>
- <section><img loading="lazy" alt="2025 orthophoto" src="${photo}"><img loading="lazy" alt="Registered roof outline" src="${c.toDataURL('image/jpeg',.93)}">${view}</section></article>`
+ <section class="${view?'triple':''}"><img loading="lazy" alt="2025 orthophoto" src="${photo}"><img loading="lazy" alt="Registered roof outline" src="${c.toDataURL('image/jpeg',.93)}">${view}</section></article>`
 }
 writeFileSync(out,`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Zborov · 2026</title>
 <style>body{background:#f8f7ef;color:#193b32;font:16px/1.45 system-ui;margin:4vw auto;width:min(94%,1200px)}
 a{color:inherit}h1,h2{font:normal 2.1rem Georgia}h2{font-size:1.45rem;margin-bottom:0}
 article{padding:0 0 1.4rem;border-top:1px solid #ced4c8;break-inside:avoid}
-section{display:grid;grid-template-columns:1fr 1fr ${stills?'1.6fr':''};gap:.5rem;align-items:center}
-img{width:100%}p{max-width:78ch} @media(max-width:690px){section{grid-template-columns:1fr 1fr}img:nth-child(3){grid-column:span 2}}</style>
+section{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;align-items:center;max-width:750px}section.triple{grid-template-columns:1fr 1fr 1.6fr;max-width:none}
+img{width:100%}p{max-width:78ch} @media(max-width:690px){section,section.triple{grid-template-columns:1fr 1fr}img:nth-child(3){grid-column:span 2}}</style>
 <h1>Zborov · Street survey in 2026</h1>
 <p>${rows.length} records. North up, with no manual shifts. Cyan marks the roof projection in the survey export. Amber lines are inferred paths. Compare visible edges, allowing for tree cover, overhang and image displacement. Roof samples describe colour only.</p>
+${green?'<p>White dots mark existing trees. Lime dots mark restored canopy positions. Pink dots mark low planting inferred from textured vegetation near this building. Dots show model centres, not measured trunk positions.</p>':''}
 <p>Open any address in the Lab for the live model. Ground views show inferred façades and gardens. The orthophoto cannot verify them.</p>
 <p>Ortofotomozaika SR 2025 © GKÚ Bratislava, NLC · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · cropped and registered with model overlays. Footprints © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Height estimates derived from DMR 5.0 and DMP 1.0 © ÚGKK SR (CC BY 4.0).</p>
 <main>${html}</main>`)

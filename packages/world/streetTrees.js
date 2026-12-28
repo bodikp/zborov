@@ -18,7 +18,9 @@ export function planting(roots,scope){
    if(scope==='pilot'&&(d>67||s<132||s>365))return
    const seed=hash(Math.round(100*u),Math.round(100*v))
    const hedge=side<0&&d<9&&s>264&&s<284
-   const kind=h>5.7?'birch':hedge&&h<2.3?'apple':['pear','apple','cherry'][Math.floor(seed*3)]
+   // Resolve the inferred species once at the surveyed root. Both crown
+   // representations use the same specimen, including at the edge of town.
+   const kind=h>5.7?(seed<.48?'lime':'birch'):hedge&&h<2.3?'apple':['pear','apple','cherry'][Math.floor(seed*3)]
    const width=hedge?.68+.18*seed:.78+.27*seed
    list.push({x,y:H(x,z)-.045,z,h,kind,seed,turn:seed*6.283,width,layer,i,hedge,s,d})
  }))

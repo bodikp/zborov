@@ -7,6 +7,8 @@ import {player,support} from '../walker.js'
 import {Triangle,Vector3} from 'three'
 import {pavedHeight} from '../land.js'
 import {at,grid} from '../atlas.js'
+import canopy from '../../../places/sk/localities/zborov/geo/tree25.json' with {type:'json'}
+import cover from '../../../places/sk/localities/zborov/geo/yard25.json' with {type:'json'}
 
 const world=buildWorld(hill),body=player(world)
 const below=new Set(),inverted=new Set()
@@ -35,6 +37,19 @@ const unlinked=villageLots.filter(q=>!access.some(e=>e.id===q.id))
 assert.deepEqual(unlinked.map(q=>q.id).sort(),
  ['50952056','50952090','51103422','51103425','51103464','813095825'])
 console.log('Cameras',villageLots.length,'approached buildings',new Set(access.map(e=>e.id)).size)
+// Every restored root must retain its observed coordinates and height.
+const observations=new Set(canopy.map(q=>q.join()))
+const activeRoots=new Set(town.groves.map(q=>q.join()))
+assert(town.recovered.length>2000)
+for(const root of town.recovered){
+ assert(observations.delete(root.join())&&activeRoots.has(root.join()))
+ assert(!town.network.blocked(root,1))
+}
+const yard=town.network.planted.filter(b=>b.basis==='yard25')
+for(const {id,x,z} of yard)assert(cover[id]?.some(([u,v])=>u===x&&v===z),id)
+const sites=new Set(yard.map(b=>b.id))
+assert(sites.size>550&&yard.length<=sites.size*2)
+console.log('Restored crowns',town.recovered.length,'yard runs',yard.length,'buildings',sites.size)
 let steps=0,failures=0
 for(const {id} of villageLots){
  for(const above of [true,false]){

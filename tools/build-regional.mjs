@@ -93,6 +93,12 @@ for(const year of [1955,2026]){
     assert(e.line?.length>=2,'Missing approach '+e.id);
     links.set(e.id,(links.get(e.id)??0)+1);
   }
+  const yards=new Map();
+  for(const {id,form,basis,x,z} of estates[year].network?.planted??[]){
+    if(!yards.has(id))yards.set(id,[]);
+    yards.get(id).push({form,basis,x:+x.toFixed(2),z:+z.toFixed(2)});
+    shrubs[form]=(shrubs[form]??0)+1;
+  }
   for(const {id,x,z,a,w,d} of accepted)if(!ids.has(id)){
     const reason=year===2026&&(byId.has(id)||sarisById.has(id)||id==='1574826700')?'individual':
       year===2026&&frontage(id,x,z,a,w,d)?.s.length?'recorded front':links.has(id)?'fitted front':'other use or unsuitable fit';
@@ -103,7 +109,7 @@ for(const year of [1955,2026]){
   const built=new Map(architecture.map(h=>[h.id,h]));
   placements[year]=accepted.map(({id,x,z,w,d,a})=>{
     const h=built.get(id);
-    const plot={id,x,z,w,d,a,...(links.has(id)?{approaches:links.get(id)}:{})};
+    const plot={id,x,z,w,d,a,yard:yards.get(id),...(links.has(id)?{approaches:links.get(id)}:{})};
     if(!h||year===2026&&byId.has(id)) {
       const route=year===1955?'historical':byId.has(id)?'duklianska':sarisById.has(id)?'sariska':
         id==='1574826700'?'booth':frontage(id,x,z,a,w,d)?.s.length?'front':links.has(id)?'fitted':'fallback';

@@ -1,6 +1,7 @@
 // Survey-frame geometry for the 2026 village. The original four streets
 // retain their review order. A frontage never implies parcel ownership.
 import source from '../../places/sk/localities/zborov/geo/source.json' with {type:'json'}
+import beds from '../../places/sk/localities/zborov/geo/yard25.json' with {type:'json'}
 import water from '../../places/sk/localities/zborov/geo/water.json' with {type:'json'}
 import {at,grid} from './atlas.js'
 import {station} from './roads.js'
@@ -79,7 +80,8 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
        if(alignment<.12)continue
        const cost=mag(dir)-road.r+10*(1-alignment)-min(14,q.l)*.35+(road.r<1.6?6:0)-q.score*2
        if(cost>=best)continue
-       if(edges.some(edge=>intersects(segment(add(m,n,.8),target,.56),edge)))continue
+       const approach=segment(add(m,n,.8),target,.56)
+       if(edges.some(edge=>intersects(approach,edge)))continue
        best=cost;result=q
      }
    }
@@ -121,7 +123,10 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
    // No path is preferable to a segment passing through another building.
    const w=drive?width:.98,r=w/2+.08
    const start=add(toe,normal,-.022)
-   const clear=(a,b)=>!edges.some(e=>intersects(segment(a,b,r),e))
+   const clear=(a,b)=>{
+     const span=segment(a,b,r)
+     return !edges.some(e=>intersects(span,e))
+   }
    const lead=[max(1.25,w*.78),w*.65].map(run=>add(toe,normal,run))
      .find(p=>!edges.some(e=>e.id!==id&&intersects(segment(start,p,r),e)))
    if(!lead)return
@@ -285,20 +290,89 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      const x=side*(gap+2)+dot(along,right)
      const b=position(x-.86,1),c=position(x+.86,1)
      if(space(b,c,.62)){
-       shrub(batch,frame(mix(b,c,.5),c),id+side,['bank','hedge','screen'][Math.floor(sample(id,'bed'+side)*3)],{shoots:24})
+       const [x,z]=mix(b,c,.5)
+       const form=['bank','hedge','screen'][Math.floor(sample(id,'bed'+side)*3)]
+       shrub(batch,frame([x,z],c),id+side,form,{shoots:24})
+       planted.push({id,x,z,form,basis:'gate'})
        borders.push(segment(b,c,.62,id))
      }
    }
  }
+ // The archived canopy is a thinned sample. Recover observed crowns near
+ // buildings where the original sample leaves a gap. A canopy centre is
+ // only a candidate trunk position. Keep it fixed or reject it entirely.
+ function recover(candidates,groves,clear){
+   const bins=new Map(),cell=x=>Math.floor(x/12),key=(i,j)=>i*4096+j
+   const visit=(x,z,r,cb)=>{
+     for(let i=cell(x-r);i<=cell(x+r);i++)
+       for(let j=cell(z-r);j<=cell(z+r);j++)if(cb(key(i,j)))return true
+     return false
+   }
+   function insert(x,z,r,value){
+     visit(x,z,r,k=>{
+       if(!bins.has(k))bins.set(k,[])
+       bins.get(k).push(value)
+     })
+   }
+   for(const [x,z,h] of groves)insert(x,z,0,{x,z,h})
+   for(const s of walls)if(s.id!=='river')insert(s.x,s.z,max(s.w,s.d),s)
+   const added=[]
+   // A dominant crown takes precedence over adjacent detections of the
+   // same tree. Restrict this pass to gardens, leaving forest density alone.
+   for(const root of [...candidates].sort((a,b)=>b[2]-a[2])){
+     const [x,z,h]=root,p=[x,z]
+     let near=false
+     const occupied=visit(x,z,18,k=>{
+       for(const q of bins.get(k)??[]){
+         if(q.h){
+           if(hypot(x-q.x,z-q.z)<max(2.6,.29*(h+q.h)))return true
+         }else if(!near&&abs(q.x-x)<18+q.w&&abs(q.z-z)<18+q.d&&distance(p,q.a,q.b)<18)near=true
+       }
+     })
+     if(occupied||!near||!clear(x,z,h)||blocked(p,1)||obstructs(p,1))continue
+     if(nearby(p,walks,2).some(q=>distance(p,q.a,q.b)<q.r+.8))continue
+     added.push(root)
+     insert(x,z,0,{x,z,h})
+   }
+   return added
+ }
  function blocked(p,r){
    return [paths,borders].some(list=>list.some(s=>abs(p[0]-s.x)<s.w+r&&abs(p[1]-s.z)<s.d+r&&distance(p,s.a,s.b)<s.r+r))
+ }
+ // Texture and colour suggest low vegetation, not a botanical identity.
+ // Fit runs in the observed direction and reject unresolved conflicts.
+ const planted=[]
+ function yardCover(clear){
+   for(const [id,rows] of Object.entries(beds)){
+     const site=local.get(id)
+     if(!site)continue
+     let count=0
+     for(const [x,z,dx,dz,n] of rows){
+       const centre=[x,z],u=unit([dx,dz]),v=perp(u)
+       const half=(n-1)*.36
+       const bed=segment(add(centre,u,-half),add(centre,u,half),.66,id)
+       if([site.edges,site.lanes,paths,borders,walks].some(list=>list.some(q=>intersects(bed,q))))continue
+       if(!clear({x,z,a:Math.atan2(-dz,dx),w:half*2+1.2,d:1.2}))continue
+       if([bed.a,centre,bed.b].some(p=>obstructs(p,.75)))continue
+       const point=(l,h,b)=>{
+         const [X,Z]=at(...add(add(centre,u,l),v,b))
+         return [X,pavedHeight(X,Z)+h-.025,Z]
+       }
+       const seed=id+'/'+x+'/'+z
+       const form=n===3?'hedge':sample(seed,'shape')<.8?'bank':'screen'
+       shrub(batch,point,seed,form,{count:n,shoots:16})
+       planted.push({id,x,z,form,basis:'yard25'})
+       borders.push(bed)
+       if(++count===2)break
+     }
+   }
  }
  function assemble(){
    for(const e of access)link(e)
    for(const e of access)if(e.line)pave(e)
    for(const e of access)garden(e)
  }
- return {includes,front,opening,assemble,access,blocked,borders,paths,sidewalk}
+ return {includes,front,opening,recover,assemble,yardCover,planted,access,blocked,borders,paths,sidewalk}
 }
 
 // Inspection cameras are derived from the same access geometry as the walk.
