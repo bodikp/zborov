@@ -1223,6 +1223,42 @@
       "license": "CC BY-SA 3.0",
       "lab": {"source": true, "preview": "https://upload.wikimedia.org/wikipedia/commons/f/f6/%C5%A0koda_Octavia_III_Combi.JPG"},
       "notes": "Second photographer and location. Body proportions and panel layout only. Wheel design and trim may differ."
+    },
+    {
+      "id": "LS-OCTAVIA-MONTELIMAR-01",
+      "type": "photo",
+      "title": "Skoda Octavia III Combi 01 2013-06-15",
+      "source": "https://commons.wikimedia.org/wiki/File:Skoda_Octavia_III_Combi_01_2013-06-15.jpg",
+      "date": "2013-06-15",
+      "places": [],
+      "subjects": [
+        "object.vehicle.octavia"
+      ],
+      "credit": "Navigator84, Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "lab": {
+        "source": true,
+        "preview": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Skoda_Octavia_III_Combi_01_2013-06-15.jpg"
+      },
+      "notes": "White display estate in Montélimar. Opposite front views taken 17 seconds apart. Compare the pre-facelift shell. The engine, trim and wheel sizes are unconfirmed. The stand pole obscures part of the right flank in 01."
+    },
+    {
+      "id": "LS-OCTAVIA-MONTELIMAR-02",
+      "type": "photo",
+      "title": "Skoda Octavia III Combi 02 2013-06-15",
+      "source": "https://commons.wikimedia.org/wiki/File:Skoda_Octavia_III_Combi_02_2013-06-15.jpg",
+      "date": "2013-06-15",
+      "places": [],
+      "subjects": [
+        "object.vehicle.octavia"
+      ],
+      "credit": "Navigator84, Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "lab": {
+        "source": true,
+        "preview": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Skoda_Octavia_III_Combi_02_2013-06-15.jpg"
+      },
+      "notes": "White display estate in Montélimar. Opposite front views taken 17 seconds apart. Compare the pre-facelift shell. The engine, trim and wheel sizes are unconfirmed. The stand pole obscures part of the right flank in 01."
     }
   ]
 }

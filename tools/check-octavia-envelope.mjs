@@ -9,7 +9,8 @@ const body=vehicle('octavia',true);
 const views=[
   ['front-high',290,765,1],
   ['front-low',210,728,1],
-  ['rear-right',280,161,-1]
+  ['rear-right',280,161,-1],
+  ['front-left',410,31,-1]
 ];
 for(const [i,[key,row,photo,sign]] of views.entries()){
   const alt=process.argv[i+2];

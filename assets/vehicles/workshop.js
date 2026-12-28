@@ -28,6 +28,12 @@ export function buildVehicle(key,moving=false){
     seat=material('upholstery',0x483f36,.85),wood=material('ash',0x996338,.83),canvas=material('canvas',0xd5c39b,.9),
     lamp=material('headlamp lens',0xe9ead8,.15),red=material('stop light',0x990d09),orange=material('indicator',0xe07618),
     gold=material('brass',0xdcad4b,.23,.69);
+  if(key==='octavia'){
+    // The projector reflects the scene when the headlights are off.
+    lamp.color.setHex(0x344454);
+    lamp.roughness=.073;
+    lamp.metalness=.56;
+  }
   Object.assign(glass,{transparent:true,opacity:.408,depthWrite:false});
   const cart=['market','carriage','gig','timber'].includes(type),trailer=type==='trailer',tractor=type==='tractor',
     bike=type==='moto',bus=type==='coach',truck=['tipper','lorry'].includes(type),van=type==='van',classic=type==='saloon',tour=type==='tourer';
@@ -146,6 +152,24 @@ export function buildVehicle(key,moving=false){
           const n=V([norm.getX(i),norm.getY(i),norm.getZ(i)]);
           n.x/=Math.max(.23,1-amount*1.36/(end*run));
           n.z+=n.x*sign*Math.sign(z)*4*setBack*end**1.36/Math.max(.01,Math.abs(z));
+          // Erben A/B and Rejha 01 show the fascia turning inboard
+          // beyond the plate. Roll the trim, washer and fog aperture
+          // with the bumper, leaving the plate and axle positions fixed.
+          const tip=pos.getX(i);
+          if(tip>1.78&&Math.abs(z)>.26){
+            const u=T.MathUtils.clamp((tip-1.78)/.325,0,1);
+            const v=T.MathUtils.clamp((Math.abs(z)-.26)/.42,0,1);
+            const along=u*u*(3-2*u),across=v*v*(3-2*v);
+            const dx=.092,dz=.045*Math.sign(z);
+            pos.setX(i,tip-dx*along*across);
+            pos.setZ(i,z-dz*along*across);
+            // Inverse transpose for this displacement in the x,z plane.
+            const a=6*u*(1-u)*across/.325;
+            const b=6*v*(1-v)*along*Math.sign(z)/.42;
+            const k=(n.x*dx+n.z*dz)/(1-a*dx-b*dz);
+            n.x+=a*k;
+            n.z+=b*k;
+          }
           norm.setXYZ(i,...n.normalize().toArray());
         }
         continue;
@@ -1715,17 +1739,15 @@ export function buildVehicle(key,moving=false){
               surface(lamp,12,4,(u,v)=>optic(center+.053+.116*(u-.5),.483+.114*(v-.5),.023));
             }
             surface(lens,24,9,(u,v)=>optic(u,v,.033+.005*Math.sin(pi*v)));
-            // Projector ring seated inside the outer reflector.
-            const lensEdge=(t,r)=>optic(.777+.131*r*Math.cos(t),.494+.389*r*Math.sin(t),.027);
-            for(let j=0;j<30;j++){
-              rod(lensEdge(j*pi/15,1),lensEdge((j+1)*pi/15,1),.005,bright,6);
-            }
-            surface(steel,32,5,(u,v)=>lensEdge(2*pi*u,v*.91));
-            surface(lamp,32,5,(u,v)=>{
-              const p=lensEdge(2*pi*u,v*.58);
-              p[0]+=.004;
-              return p;
-            });
+            // Keep the projector upright within the sloping cover.
+            // Erben A shows a narrow bright rim and a dark convex centre.
+            const lensEdge=(t,r,depth)=>{
+              const v=.547+.379*r*Math.sin(t);
+              return optic(.738+.087*r*Math.cos(t)-.16*(v-.547),v,depth);
+            };
+            surface(black,44,4,(u,v)=>lensEdge(2*pi*u,.66+.52*v,.025));
+            surface(bright,44,6,(u,v)=>lensEdge(2*pi*u,.69+.128*v,.027+.004*Math.sin(pi*v)));
+            surface(lamp,44,12,(u,v)=>lensEdge(2*pi*u,.696*v,.026+.01*(1-v*v)));
             // Unsplit pre-facelift lamp and swept lower surround.
             // The aperture follows the pressed lip under the plate.
             const fog=(u,v,t)=>[l+.018+t,.222+v*.209,s*(.393+.057*v+u*(.357+.005*v)-.046*u**5*(1-v)**6)];

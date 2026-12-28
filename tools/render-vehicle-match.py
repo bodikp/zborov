@@ -15,7 +15,8 @@ parser.add_argument("output", type=Path)
 choice = parser.add_mutually_exclusive_group(required=True)
 choice.add_argument("--camera", help="Asset-local camera ID from cameras.json")
 choice.add_argument("--frame", choices=["ro", "victoria", "side", "rear", "front", "rejha"], help="Legacy single-pose file")
-parser.add_argument("--samples", type=int, default=12)
+parser.add_argument("--samples", type=int, default=48)
+parser.add_argument("--oidn", type=Path, help="Path to oidnDenoise for a guided linear HDR render")
 parser.add_argument("--light", type=Path,
                     default=Path(__file__).resolve().parents[1]/"assets/lighting/urban-street-02.hdr")
 parser.add_argument("--asphalt", type=Path)
@@ -95,4 +96,45 @@ scene.render.resolution_x, scene.render.resolution_y = ((1040, 508) if args.fram
                                                        else (width, height))
 scene.render.resolution_percentage = 100
 scene.render.filepath = str(args.output.resolve())
-bpy.ops.render.render(write_still=True)
+if not args.oidn:
+    bpy.ops.render.render(write_still=True)
+else:
+    # Keep the lighting linear through denoising. Blender distributions
+    # without built-in OIDN can still export the normal and albedo guides.
+    import subprocess
+    import tempfile
+    import numpy as np
+
+    with tempfile.TemporaryDirectory() as temp:
+        folder = Path(temp)
+        scene.use_nodes = True
+        scene.view_layers[0].cycles.denoising_store_passes = True
+        nodes = scene.node_tree.nodes
+        layer = next(node for node in nodes if node.type == "R_LAYERS")
+        files = nodes.new("CompositorNodeOutputFile")
+        files.base_path = temp
+        files.format.file_format = "OPEN_EXR"
+        files.format.color_depth = "32"
+        files.file_slots.clear()
+        for name, socket in [("color", "Image"), ("albedo", "Denoising Albedo"),
+                             ("normal", "Denoising Normal")]:
+            scene.node_tree.links.new(layer.outputs[socket], files.file_slots.new(name))
+        bpy.ops.render.render()
+        w, h = scene.render.resolution_x, scene.render.resolution_y
+        rgba = np.empty((h, w, 4), dtype=np.float32)
+        for name in ["normal", "albedo", "color"]:
+            image = bpy.data.images.load(str(folder / (name + "0001.exr")))
+            image.pixels.foreach_get(rgba.ravel())
+            with (folder / (name + ".pfm")).open("wb") as f:
+                f.write(f"PF\n{w} {h}\n-1.0\n".encode())
+                rgba[:, :, :3].astype("<f4").tofile(f)
+        subprocess.run([args.oidn.resolve(), "--hdr", "color.pfm", "--alb", "albedo.pfm",
+                        "--nrm", "normal.pfm", "-q", "high", "--threads", "3",
+                        "-o", "result.pfm"], cwd=folder, check=True)
+        with (folder / "result.pfm").open("rb") as f:
+            if f.readline().strip() != b"PF" or f.readline().split() != [str(w).encode(), str(h).encode()]:
+                raise ValueError("OIDN returned an unexpected frame")
+            scale = float(f.readline())
+            rgba[:, :, :3] = np.fromfile(f, "<f4" if scale < 0 else ">f4").reshape(h, w, 3)
+        image.pixels.foreach_set(rgba.ravel())
+        image.save_render(scene.render.filepath, scene=scene)
