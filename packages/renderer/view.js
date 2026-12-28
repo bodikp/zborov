@@ -32,12 +32,12 @@ export function worldView({
   const pipeline = resolve(renderer, scene, camera, small || software, software, settings);
   settings.supported = pipeline.supported;
 
-  function resize(width, height, shift = 0) {
+  function resize(width, height, shift = 0, shiftX = 0) {
     if (!width || !height) return;
     displaySize(renderer, width, height, settings.profile, software);
     camera.clearViewOffset();
     camera.aspect = width / height;
-    if (shift) camera.setViewOffset(width, height, 0, -height * shift, width, height);
+    if (shift || shiftX) camera.setViewOffset(width, height, -width * shiftX, -height * shift, width, height);
     camera.updateProjectionMatrix();
   }
   function quality(key, value) {

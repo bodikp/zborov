@@ -37,7 +37,7 @@ Use [Zborov production](https://zborov-lab.bodikp.chatgpt.site/production.html#s
 
 [Landmark evidence and decisions by period](places/sk/landmarks.md) · [2026 landmark image index and modelling notes](evidence/collections/zborov/cameras.md) · [Photo Lab guide and camera register](.agents/skills/world-building/discovery.md#photo-lab)
 
-The [Zborov world](packages/world) and [Asset Lab](apps/asset-lab) share the [renderer](packages/renderer). [Local build](.agents/skills/world-building/publishing.md#run-the-lab) · [Device comparisons](.agents/skills/world-building/publishing.md#benchmarks). Open **Map** for the 2026 plan. In **Scenes**, choose the 1955 village reconstruction or Makovica Castle in 1680 or 2026. The 1910 and 1950 farmsteads are illustrative compositions. **Open Zborov** goes to the separate visitor site.
+The [Asset Lab](apps/asset-lab) and [visitor](apps/visitor) share the [renderer](packages/renderer) across Zborov, Košice, Prešov and Dlhá Lúka. [Shared views and daylight checks](research/rendering/g41.md) · [Local build](.agents/skills/world-building/publishing.md#run-the-lab) · [Device comparisons](.agents/skills/world-building/publishing.md#benchmarks). Open **Map** for the 2026 plan. In **Scenes**, choose the 1955 village reconstruction or Makovica Castle in 1680 or 2026. The 1910 and 1950 farmsteads are illustrative compositions. **Open Zborov** goes to the separate visitor site.
 
 [Rendering and performance](.agents/skills/world-building/publishing.md#rendering-and-performance) · [Geometry and terrain sources](places/sk/localities/zborov/survey.md)
 

@@ -46,13 +46,42 @@ function png(texture){
  return canvas.toDataURL().split(',')[1]
 }
 
+// Recover the actual lens and horizon, including a parent transform,
+// optical zoom and a principal point shifted to match a photograph.
+export function transferView(camera){
+ if(!camera.isPerspectiveCamera)throw Error('Expected a perspective camera')
+ const dir=camera.getWorldDirection(new T.Vector3())
+ const eye=camera.getWorldPosition(new T.Vector3())
+ const right=new T.Vector3().crossVectors(dir,new T.Vector3(0,1,0)).normalize()
+ if(!right.lengthSq())throw Error('Vertical views need an explicit survey bearing')
+ const up=new T.Vector3().crossVectors(right,dir)
+ const axis=new T.Vector3().setFromMatrixColumn(camera.matrixWorld,0)
+ const roll=Math.atan2(axis.dot(up),axis.dot(right))*180/Math.PI
+ const p=camera.projectionMatrix.elements
+ const view=shot({eye:eye.toArray(),target:eye.clone().addScaledVector(dir,20).toArray(),
+   fov:2*Math.atan(1/p[5])*180/Math.PI,aspect:p[5]/p[0],roll,shift:p[9]/2,shiftX:-p[8]/2})
+ return {...view,projection:camera.projectionMatrix.toArray(),inverse:camera.matrixWorldInverse.toArray()}
+}
+
 export async function exportScene({scene,camera:c,land,sky,renderer:R},write){
  const parts=[],groups=[],lights=[],maps=new Map(),skipped=new Set()
- const dir=c.getWorldDirection(new T.Vector3()),center=c.position.clone()
- const view={...shot({eye:center.toArray(),target:center.clone().addScaledVector(dir,20).toArray(),
-   fov:c.fov,aspect:c.aspect}),projection:c.projectionMatrix.toArray(),inverse:c.matrixWorldInverse.toArray()}
+ const view=transferView(c)
+ const dir=c.getWorldDirection(new T.Vector3()),center=c.getWorldPosition(new T.Vector3())
  const span=Math.max(320,Math.abs(dir.y)*3200)
  const ground=land&&groundMap(R,land,center,span)
+ // Keep the local texel density and sample the complete terrain at a lower
+ // density beyond it. Clamping a single tile smears its edge to the horizon.
+ let background
+ if(land){
+   if(!land.geometry.boundingBox)land.geometry.computeBoundingBox()
+   const {min,max}=land.geometry.boundingBox
+   const reach=2*Math.max(center.x-min.x,max.x-center.x,center.z-min.z,max.z-center.z)
+   if(reach>span){
+     background=groundMap(R,land,center,reach)
+     background.center.set(.5,.5)
+     background.repeat.setScalar(span/reach)
+   }
+ }
  function texture(t){
    if(!t?.image)return null
    if(!maps.has(t))maps.set(t,maps.size)
@@ -112,7 +141,8 @@ export async function exportScene({scene,camera:c,land,sky,renderer:R},write){
      M.toArray(trans,j*19);C.toArray(trans,j*19+16)
    }
    const material={rough:m.roughness??.88,metal:m.metalness??0,opacity:m.opacity,cut:m.alphaTest,
-     color:texture(terrain?ground:m.map),normal:terrain?null:texture(m.normalMap),
+     color:texture(terrain?ground:m.map),distant:terrain?texture(background):null,
+     normal:terrain?null:texture(m.normalMap),
      roughness:texture(m.roughnessMap),metalness:texture(m.metalnessMap),
      bump:m.normalScale?.toArray(),emission:m.emissive?.clone().multiplyScalar(m.emissiveIntensity).toArray(),
      terrain:!!terrain}

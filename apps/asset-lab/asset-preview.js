@@ -160,9 +160,8 @@ export function prepare(container,match=null){
     if(camera.aspect===w/h&&renderer.getSize(new T.Vector2()).equals(new T.Vector2(w,h)))return;
     displaySize(renderer,w,h);
     if(match){
-      const {width,height,shiftX,pose}=match;
+      const {width,height}=match;
       applyView(camera,cameraShot(match),width,height);
-      if(shiftX)camera.setViewOffset(width,height,-shiftX*width,-pose[6]*height,width,height);
     }else{
       camera.aspect=w/h;
       camera.updateProjectionMatrix();

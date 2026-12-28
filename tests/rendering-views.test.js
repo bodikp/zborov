@@ -119,3 +119,23 @@ test('visitor and Lab share their Three renderer and world view without applicat
   assert.match(read('apps/visitor/street-visit.js'),/renderer\/street-view/);
   assert.match(read('apps/asset-lab/urban-view.js'),/renderer\/street-view/);
 });
+
+test('the browser to Cycles camera retains pose, horizon, zoom and both lens shifts',async()=>{
+  const {transferView}=await import('../packages/renderer/cycles-scene.js');
+  const {applyView}=await import('../packages/renderer/shot.js');
+  const original=applyView(new T.PerspectiveCamera(),{
+    eye:[3.1,2.3,-4.8],target:[1,3,0],fov:51,roll:-6.1,shiftX:.131,shift:-.064,
+  },1024,640);
+  const parent=new T.Group();
+  parent.add(original);
+  parent.rotation.set(.023,.177,-.012);
+  parent.position.set(780,-147,-1022);
+  original.zoom=1.4;
+  original.updateProjectionMatrix();
+  const copy=applyView(new T.PerspectiveCamera(),transferView(original),1024,640);
+  for(const [x,y,z] of [[-.7,.2,.1],[.4,-.8,-.2],[.3,.6,.99]]){
+    const pt=new T.Vector3(x,y,z);
+    const roundtrip=pt.clone().unproject(original).project(copy);
+    assert(roundtrip.distanceTo(pt)<1e-8);
+  }
+});

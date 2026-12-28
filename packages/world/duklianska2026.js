@@ -288,7 +288,7 @@ function buildRow(p,batch,floor){
    t.box('masonryBase',0x5f5751,x,peak+.8,ridge,.65,.1,.67)
    t.box('enamel',0x625958,x,peak-.12,ridge,.59,.4,.61)
  }
- return {entrance,openings}
+ return {entrance,openings,eave}
 }
 export function construct(p,batch,floor=-.6){
  if(p.layout)return buildRow(p,batch,floor)

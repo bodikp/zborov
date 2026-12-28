@@ -162,7 +162,11 @@ const report=fronts.summary
 assert.equal(report.gates,15)
 assert.equal(report.windows+report.doors,0) // No residual authored apertures.
 console.log('Garden after path clearance',report)
-assert(report.shrubs===179&&fronts.ids.size>0&&report.detailBytes<28*1024*1024)
+// The nine individually surveyed layouts omit the automatic window
+// borders used by the original all-template planting count.
+assert.equal([...properties.values()].filter(p=>p.layout).length,9)
+assert.equal(report.shrubs,157)
+assert(fronts.ids.size>0&&report.detailBytes<28*1024*1024)
 assert(enhanced.source.count<original.source.count)
 assert(enhanced.source.base.every(Number.isFinite))
 fronts.root.traverse(o=>{

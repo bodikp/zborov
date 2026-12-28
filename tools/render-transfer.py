@@ -33,6 +33,7 @@ def add(name, data):
 
 camera = s.camera = add('Camera', bpy.data.cameras.new('View'))
 use_view(camera, view, width/height)
+camera.data.shift_x = -view.get('shiftX', 0.)
 camera.data.clip_end, camera.data.clip_start = 18000, .048
 bpy.context.view_layer.update()
 inverse = np.array(view['inverse']).reshape(4, 4).T
@@ -41,7 +42,8 @@ errors = []
 for dist in (5, 20, 200):
     for x in (-.8, 0, .8):
         for y in (-.8, 0, .8):
-            p = np.linalg.inv(inverse) @ [x*dist/projection[0, 0], y*dist/projection[1, 1], -dist, 1.]
+            p = np.linalg.inv(inverse) @ [(x+projection[0, 2])*dist/projection[0, 0],
+                                          (y+projection[1, 2])*dist/projection[1, 1], -dist, 1.]
             u, v, _ = world_to_camera_view(s, camera, world(p))
             errors.append(np.hypot((u-(x+1)/2)*width, (v-(y+1)/2)*height))
 assert max(errors) < .1, max(errors)
@@ -92,7 +94,7 @@ def material(q):
         if not t['srgb']:
             tex.image.colorspace_settings.name = 'Non-Color'
         if q['terrain']:
-            tex.extension = 'EXTEND'
+            tex.extension = 'CLIP' if q.get('distant') and t == q['color'] else 'EXTEND'
         a, b, _, c, d, _, x, y, _ = t['matrix']
         # Three uploads many data textures with their first row at v=0.
         if not t['flip']:
@@ -121,7 +123,14 @@ def material(q):
         mult.blend_type = 'MULTIPLY'
         mult.inputs[0].default_value = 1
         link(base, mult.inputs[1])
-        link(tex.outputs[0], mult.inputs[2])
+        albedo = tex.outputs[0]
+        if q.get('distant'):
+            terrain = new('ShaderNodeMixRGB')
+            link(tex.outputs[1], terrain.inputs[0])
+            link(sample(q['distant']).outputs[0], terrain.inputs[1])
+            link(albedo, terrain.inputs[2])
+            albedo = terrain.outputs[0]
+        link(albedo, mult.inputs[2])
         base = mult.outputs[0]
         if q['cut']:
             check = new('ShaderNodeMath')

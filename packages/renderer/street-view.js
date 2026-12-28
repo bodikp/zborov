@@ -66,6 +66,7 @@ export function streetView(canvas,onLoss,{compose,centre,lights=[],sunVector=[15
     camera.near=shot.near??.075;
     camera.far=shot.far??800;
     shift=shot.shift??0;
+    shiftX=shot.shiftX??0;
     controls.enabled=orbit;
     view.pose(shot);
     if(orbit){
@@ -83,7 +84,7 @@ export function streetView(canvas,onLoss,{compose,centre,lights=[],sunVector=[15
   let fence;
   // Capture the street across from the glazing. Reuse it while orbiting.
   // The glass must stay out of the capture to avoid sampling its own target.
-  let frame,shift=0,refreshProbe=!sky;
+  let frame,shift=0,shiftX=0,refreshProbe=!sky;
   const reflections=settings.reflections?(model.reflections??(model.reflection?[model.reflection]:[])):[];
   const probes=new Map();
   for(const {mesh,eye,radius} of reflections){
@@ -150,7 +151,7 @@ export function streetView(canvas,onLoss,{compose,centre,lights=[],sunVector=[15
   function resize(){
     const {clientWidth:w,clientHeight:h}=canvas;
     if(!w||!h)return;
-    view.resize(w,h,shift);
+    view.resize(w,h,shift,shiftX);
     draw();
   }
   function updateLayers(){
