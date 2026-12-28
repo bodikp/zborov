@@ -13,7 +13,7 @@ Run `node tools/check-vehicle-profiles.mjs <private directory>` with the origina
 | Model | Input name | imhd.sk illustration | Source pixels | Overlap |
 | --- | --- | --- | --- | --- |
 | RO | im182.pic | 00000200 | 426 × 121 | 87.45% |
-| RTO | im48.pic | 00000195 | 432 × 126 | 92.34% |
+| RTO | im48.pic | 00000195 | 432 × 126 | 92.35% |
 | C 734 | im55.pic | 00001127 | 442 × 123 | 87.44% |
 | 14Tr | im33.pic | 00000376 | 454 × 221 | 94.24% |
 
