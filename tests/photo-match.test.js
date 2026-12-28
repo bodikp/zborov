@@ -99,6 +99,7 @@ test('wheel and body fits enter the ordinary asset comparison and keep specializ
   // Frozen measurements from the original weighted fits, in image pixels.
   assert.equal(get('octavia','rear').fit.mean.toFixed(1),'11.7');
   assert.equal(get('octavia','side').fit.mean.toFixed(1),'1.7');
+  for(const key of ['front-high','front-low'])assert.ok(get('octavia',key).fit.max<3.1);
   assert.equal(get('carriage','profile').fit.mean.toFixed(1),'3.0');
   assert.equal(get('ro','street').fit.max.toFixed(1),'13.3');
 });

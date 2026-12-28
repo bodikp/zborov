@@ -5,11 +5,12 @@ import sys
 
 import numpy as np
 from scipy.optimize import least_squares
-from vehicle_projection import project
+from vehicle_projection import project, extrema, local_camera
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('view', choices=['a', 'b'])
 parser.add_argument('--contact', action='store_true', help='Also constrain tyre contact rows')
+parser.add_argument('--camera', action='store_true', help='Export the asset comparison camera')
 args = parser.parse_args()
 view = args.view
 weights = [2, 2, 3, 3, 3, 3] + ([3] if args.contact else [])
@@ -46,4 +47,18 @@ params = fit.x[:7]
 _, origin, rows = project(params, np.zeros((1, 3)), .73)
 print('Rim radius', fit.x[7], 'wheel residuals in pixels',
       (fit.fun[:2*len(weights)].reshape(2, -1)*weights).round(1), file=sys.stderr)
-print(json.dumps([params.tolist(), origin.tolist(), rows.tolist()]))
+if args.camera:
+    marks = []
+    for x, z, picks in zip([-1.2465, 1.4395], [-.87, -.876], observations[view]):
+        u, v, left, right, top, bottom, road = picks
+        marks.append(([x, z, .316], [u, v]))
+        ring = np.column_stack((x+fit.x[7]*np.cos(theta), np.full_like(theta, z),
+                                .316+fit.x[7]*np.sin(theta)))
+        marks.extend(extrema(params, .73, ring, [left, top, right, bottom]))
+        if args.contact:
+            marks.append(([x, z+.072, 0], [None, road]))
+    camera = local_camera(params, .73, (778, 432), marks)
+    camera.update(original=[2048, 1536], crop=[260, 316, 1556, 864])
+    print(json.dumps(camera))
+else:
+    print(json.dumps([params.tolist(), origin.tolist(), rows.tolist()]))

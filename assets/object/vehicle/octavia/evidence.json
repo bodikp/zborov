@@ -64,13 +64,15 @@
     },
     {
       "id": "LS-OCTAVIA-ERBEN-A",
-      "use": "independent-check",
-      "limits": "The two front views share one vehicle, setting and photographer. The wheel fit permits an exterior check, with uncertainty from wheel offset, trim and residual camera angle."
+      "use": "compare",
+      "limits": "The two front views share one vehicle, setting and photographer. The wheel fit permits an exterior check, with uncertainty from wheel offset, trim and residual camera angle.",
+      "camera": "front-high"
     },
     {
       "id": "LS-OCTAVIA-ERBEN-B",
-      "use": "independent-check",
-      "limits": "The two front views share one vehicle, setting and photographer. The wheel fit permits an exterior check, with uncertainty from wheel offset, trim and residual camera angle."
+      "use": "compare",
+      "limits": "The two front views share one vehicle, setting and photographer. The wheel fit permits an exterior check, with uncertainty from wheel offset, trim and residual camera angle.",
+      "camera": "front-low"
     },
     {
       "id": "LS-OCTAVIA-ERBEN-C",

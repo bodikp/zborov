@@ -5,6 +5,10 @@ achieved:
   realism: null
   coverage: null
 comparisons:
+  - {camera: front-low, renderer: cycles, accuracy: null, realism: null}
+  - {camera: front-low, renderer: webgl, accuracy: null, realism: null}
+  - {camera: front-high, renderer: cycles, accuracy: null, realism: null}
+  - {camera: front-high, renderer: webgl, accuracy: null, realism: null}
   - {camera: rear, renderer: cycles, accuracy: null, realism: null}
   - {camera: rear, renderer: webgl, accuracy: null, realism: null}
   - {camera: side, renderer: cycles, accuracy: null, realism: null}
@@ -21,7 +25,7 @@ Check the long roof, rear pillar, leading lamps and tail lens outline. The two R
 
 The returning reviewer inspected the unchanged model, motion poses and two wheel-fitted renders before comparing the two new May 2013 sets. The exterior remains **2 / 2 / 3**. The photos support stance, roof height and estate silhouette. The front bumper projects about 35 pixels too far in the lower view and the higher view clips the nose. The roof-to-screen transition is straight and the parked wipers conspicuous. The [camera sensitivity check](../../../../evidence/collections/living-streets/README.md#independent-front-views-of-the-octavia) leaves some perspective uncertainty. The additional rear thumbnails support the general shape only. These images had no part in modelling through this revision. The whole-asset decision remains open.
 
-The [registered views](cameras.json) informed construction. The measurements describe fit controls with no independent check points. Camera scores for the current WebGL and Cycles outputs remain open pending separate visual judgment.
+The [side and rear views](cameras.json) informed construction. The two front cameras were fitted after the model was frozen. The measurements describe fit controls with no independent check points. Camera scores for the current WebGL and Cycles outputs remain open pending separate visual judgment.
 
 ## Street exterior at b490965
 
