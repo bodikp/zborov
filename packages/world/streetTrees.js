@@ -1,3 +1,4 @@
+import {screenBladeLevels} from '../renderer/vegetation.js'
 import {thinLeaf} from '../../assets/vegetation/transmission.js'
 import * as T from 'three'
 import {frame} from '../../assets/architecture/components.js'
@@ -8,7 +9,7 @@ import {packCrown} from '../../assets/vegetation/crown.js'
 import {canopy} from '../../assets/vegetation/canopy.js'
 import {specimen} from '../../assets/vegetation/catalog.js'
 import {clusterCrown} from '../../assets/vegetation/distant-crown.js'
-import {bladeLevels,blockSize,selectLevel} from '../../assets/vegetation/leaf-clusters.js'
+import {blockSize,selectLevel} from '../../assets/vegetation/leaf-clusters.js'
 import {grid} from './atlas.js'
 import {hash,H} from './land.js'
 import {nearest} from './streetRoute.js'
@@ -83,7 +84,7 @@ function template(kind,load,uniforms,root,capacity){
    if(part.material==='bark')bark=mesh
  }
  const {position,uv}=leaves.attributes
- const blade=bladeLevels(position.array,uv.array,leaves.index)[0]
+ const blade=screenBladeLevels(position.array,uv.array,leaves.index)[0]
  const coarse=clusterCrown(p.blocks,leaves,blade)
  const leafMat=new T.MeshStandardMaterial({vertexColors:true,color:info.color,side:T.DoubleSide,roughness:.78})
  leafMat.onBeforeCompile=thinLeaf

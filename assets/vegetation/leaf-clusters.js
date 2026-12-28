@@ -80,7 +80,7 @@ export function partitionLeaves(matrices, colors, box) {
 // Collapse edges in the three longitudinal lines of the actual blade. Each
 // surviving triangle is an original triangle with its endpoint IDs remapped.
 // This gives a common limit at a detail boundary, including UVs and normals.
-export function bladeLevels(position, uv, index) {
+export function bladeLevels(position, uv, index, mediumLimit = 9, coarseLimit = 5) {
   const count = position.length / 3;
   const ids = Array.from({ length: count }, (_, i) => i);
   const lines = [[], [], []];
@@ -169,8 +169,8 @@ export function bladeLevels(position, uv, index) {
     };
   }
   const full = simplify(Infinity),
-    medium = simplify(9),
-    coarse = simplify(5);
+    medium = simplify(mediumLimit),
+    coarse = simplify(coarseLimit);
   return [coarse, medium, full];
 }
 

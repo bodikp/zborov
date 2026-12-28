@@ -4,7 +4,7 @@ import {scatterTile} from '../assets/materials/scatter-tile.js';
 import {gardenMix,gardenForms,kitchenRow} from '../assets/vegetation/garden.js';
 import {packCrown} from '../assets/vegetation/crown.js';
 import {specimen} from '../assets/vegetation/catalog.js';
-import {bladeLevels} from '../assets/vegetation/leaf-clusters.js';
+import {screenBladeLevels} from '../packages/renderer/vegetation.js';
 import {clusterCrown} from '../assets/vegetation/distant-crown.js';
 import {crownCut} from '../packages/world/streetTrees.js';
 
@@ -55,7 +55,7 @@ test('middle crowns retain finite clustered leaf geometry for each village speci
     const {packet}=packCrown(specimen(kind,'small'));
     const part=packet.parts.find(p=>p.material==='foliage');
     const {position,uv}=part.attributes;
-    const blade=bladeLevels(position.array,uv.array,part.index)[0];
+    const blade=screenBladeLevels(position.array,uv.array,part.index)[0];
     const mesh=clusterCrown(packet.blocks,part,blade);
     assert(mesh.index.count>0);
     assert.equal(mesh.index.count,Math.ceil(packet.blocks.count/7)*blade.index.length);
@@ -100,4 +100,51 @@ test('approach and retreat replace only the representation of a surveyed root',a
   trees.toggle(false);
   assert(!trees.root.visible);
   assert(legacy.instanceMatrix.array.some(n=>n!==0));
+});
+
+test('surrounding woodland draws only overlapping crowns and restores exact tints on return',async()=>{
+  const T=await import('three');
+  const {shelterbelt}=await import('../assets/scenes/woodland.js');
+  const root=new T.Group();
+  const cull=shelterbelt(root,{definition:{id:'garden'},elevation:()=>0},false);
+  const camera=new T.PerspectiveCamera(51,1.6,.05,500);
+  camera.position.set(0,4,0);
+  const instances=m=>Array.from({length:m.count},(_,i)=>[
+    ...m.instanceMatrix.array.slice(i*16,i*16+16),...m.instanceColor.array.slice(i*3,i*3+3)
+  ]);
+  const original=root.children.map(instances);
+  for(const z of [-1,1,-1]){
+    camera.lookAt(0,4,z);
+    camera.updateMatrixWorld();
+    cull(camera);
+    const f=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+    root.children.forEach((mesh,i)=>{
+      const expected=original[i].filter(row=>f.intersectsSphere(mesh.geometry.boundingSphere.clone().applyMatrix4(new T.Matrix4().fromArray(row))));
+      assert.deepEqual(instances(mesh),expected);
+      assert(mesh.count<original[i].length);
+    });
+  }
+});
+
+test('streamed plants match static transforms and tints as tile prefixes grow and shrink',async()=>{
+  const T=await import('three');
+  const {batchPlants}=await import('../assets/ground/sward.js');
+  const wind={material:new T.MeshStandardMaterial()};
+  const group=new T.Group();
+  const upload=batchPlants(group,wind,false,true);
+  const a=[-2,.5,7,1.1,.3,.8,.13,.42,.23];
+  const b=[0,1,4,.8,.2,.3,.34,.41,.27];
+  for(const n of [1,2,1,0,2]){
+    if(n===2&&a.length===9)a.push(6,.9,2,-.3,.35,.85,.18,.44,.31);
+    const original=[...a.slice(0,9*n),...b];
+    const reference=new T.Group();
+    batchPlants(reference,wind,false)([original]);
+    upload([{count:n+1,runs:[{items:a,count:n},{items:b,count:1}]}]);
+    const [actual]=group.children,[expected]=reference.children;
+    assert.equal(actual.count,expected.count);
+    for(const key of ['instanceMatrix','instanceColor']){
+      const values=expected[key].array;
+      assert.deepEqual(actual[key].array.slice(0,values.length),values);
+    }
+  }
 });

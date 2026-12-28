@@ -322,7 +322,7 @@ export async function makeWorld(def, scene, sun, cpu = false, textures, streamin
   if(meadow) layout.managedCover=true;
   const field = meadow ? createUnderstory(layout,{cpu}) : createGroundCover({ sample: layout.sample, cpu }),
     root = new T.Group();
-  let volume,water,panorama;
+  let volume,water,panorama,woodland;
   const dispose = () => {
     volume?.dispose();
     panorama?.dispose();
@@ -369,7 +369,7 @@ export async function makeWorld(def, scene, sun, cpu = false, textures, streamin
     if(meadow){
       if(!cpu) panorama=await daylightSky();
       root.add(createEarth(layout,{cpu}), plantMargins(layout));
-      shelterbelt(root,layout,cpu);
+      woodland = shelterbelt(root,layout,cpu);
     } else {
       surface(root, layout, cpu);
       if(def.id==='forest'||def.id==='river') root.add(plantMargins(layout));
@@ -388,6 +388,7 @@ export async function makeWorld(def, scene, sun, cpu = false, textures, streamin
     trees,
     field,
     update(camera, time, state, freezeGrass = false) {
+      woodland?.(camera);
       sky(camera, state);
       if(meadow) scene.fog.density *= 3.1;
       if (def.street) scene.fog.density = state.weather === 'mist' ? .023 : .006;

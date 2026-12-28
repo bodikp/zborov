@@ -192,12 +192,12 @@ export async function makeOrchard(
   packets.clear();
   // The survey supplies its own terrain, understory and light. Share the
   // identical foliage pipeline, including the reference cut and GPU planner.
-  let field, sky, panorama;
+  let field, sky, panorama, woodland;
   if (!streetTrees) {
     root.add(createEarth(layout, { cpu }));
     if (def.id === 'orchard') root.add(createLife(layout, { cpu }));
     root.add(plotEdges(layout, cpu));
-    shelterbelt(root, layout, cpu);
+    woodland = shelterbelt(root, layout, cpu);
     field = createUnderstory(layout, { cpu });
     root.add(field.root);
     panorama = cpu ? null : await daylightSky();
@@ -220,6 +220,7 @@ export async function makeOrchard(
     return frustum.intersectsSphere(sphere);
   }
   function update(camera, time, state) {
+    woodland?.(camera);
     sky?.(camera, state);
     if (sky) scene.fog.density *= state.weather === 'mist' ? 2.25 : 2.7;
     field?.update(time, state.wind, state.grass);

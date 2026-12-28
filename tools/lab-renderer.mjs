@@ -14,3 +14,5 @@ for(const file of ['rendering','urban-view','urban-sky','entrance-shadows','kosi
   const src=await readFile('apps/asset-lab/'+file+'.js','utf8');
   await writeFile('dist/'+file+'.js',src.replaceAll('../../packages/renderer/', './renderer/').replaceAll('../../packages/world/', './packages/world/'));
 }
+await mkdir('dist/packages/renderer',{recursive:true});
+await copy('packages/renderer/vegetation.js','dist/packages/renderer/vegetation.js');

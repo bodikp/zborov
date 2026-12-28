@@ -116,7 +116,7 @@ export function createField({ sample, seed = 23, samples = compact, cpu = false 
       radius = Math.ceil(far / tileSize);
     const ix = Math.floor(cx / tileSize),
       iz = Math.floor(cz / tileSize);
-    const beds = emptyBeds(),
+    const beds = emptyBeds().map(() => ({count:0, runs:[]})),
       active = new Set();
     if (altitude < far)
       for (let i = ix - radius; i <= ix + radius; i++)
@@ -166,7 +166,8 @@ export function createField({ sample, seed = 23, samples = compact, cpu = false 
               Math.round(((inner[kind] * fade + (outer?.[kind] ?? 0) * (1 - fade)) * density) / 2);
             if (!end) continue;
             occupied = true;
-            for (let k = 0; k < end; k++) beds[kind].push(items[k]);
+            beds[kind].count += end / 9;
+            beds[kind].runs.push({items, count:end / 9});
           }
           if (occupied) {
             stats.tiles++;

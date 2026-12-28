@@ -1,7 +1,7 @@
+import {screenBladeLevels, crownBounds} from '../../packages/renderer/vegetation.js';
 import {transmission} from './transmission.js';
 import * as T from 'three';
 import {
-  bladeLevels,
   blockSize,
   midPixels,
   finePixels,
@@ -104,7 +104,7 @@ function depthMaterial(poses) {
 
 function bladeGeometry(part) {
   const { position, normal, uv } = part.attributes;
-  const levels = bladeLevels(position.array, uv.array, part.index);
+  const levels = screenBladeLevels(position.array, uv.array, part.index);
   return levels.map(({ keep, index }) => {
     const attributes = {};
     function attr(name, a, map, stretch = 1) {
@@ -117,7 +117,7 @@ function bladeGeometry(part) {
       });
       attributes[name] = new T.BufferAttribute(out, size);
     }
-    attr('position', position);
+    attr('position', position, null, keep === levels[0].keep ? levels[0].stretch : 1);
     attr('uv', uv);
     attr('normal', normal);
     for (let i = 0; i < 2; i++) {
@@ -144,6 +144,7 @@ export function canopy(kind, blocks, part, map, uniforms) {
   const material = leafMaterial(map, poses, uniforms, kind),
     depth = depthMaterial(poses);
   const models = bladeGeometry(part);
+  const bounds = crownBounds(spheres, blocks.length);
   return (root) =>
     models.map(({ attributes, index }, i) => {
       const g = new T.InstancedBufferGeometry();
@@ -159,7 +160,7 @@ export function canopy(kind, blocks, part, map, uniforms) {
       g.instanceCount = 0;
       const mesh = new T.Mesh(g, material);
       mesh.name = 'Leaf blocks ' + i;
-      mesh.frustumCulled = false;
+      g.boundingSphere = bounds.clone();
       mesh.receiveShadow = true;
       if (i === 0) {
         // One stable rest-pose shadow for every leaf, including offscreen ones.
