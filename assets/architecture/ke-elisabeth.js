@@ -4,6 +4,7 @@
 import {cathedralId,identify} from './ke-elisabeth-parts.js';
 import {southGable,southWindow,southGallery,southPiers,southPortal} from './ke-elisabeth-south.js';
 import {moulding,floralBoss,cuspedLight,ogee,piercedDiamond,romanHours,fourLightHead,drapedFigure} from './gothic.js';
+import {sacristy,sacristyReturn} from './ke-elisabeth-sacristy.js';
 import {choirStairs} from './ke-elisabeth-stairs.js';
 import {upperBay,southReturn,choirFacet} from './ke-elisabeth-choir.js';
 import {westWindow,westGable,northGable,westPortal} from './ke-elisabeth-west.js';
@@ -1085,26 +1086,16 @@ function sigismundTower(batch){
   }
 }
 
-// The north choir includes blocked openings. The outer line survives,
-// with one short central vent in each of the two lower bays.
-function blindBay(f,w,upper){
-  const width=Math.min(w*.66,upper?4.45:2.71),y=upper?13.36:2.97,h=upper?7.28:7.43;
+function blindBay(f,w){
+  const width=Math.min(w*.66,4.45),y=13.36,h=7.28;
   const rise=width*.62;
-  f.arch('skim',upper?0xe1dac8:0xa39989,0,y,.036,width,h,rise,.156,trim);
+  f.arch('skim',0xe1dac8,0,y,.036,width,h,rise,.156,trim);
   for(const sign of [-1,1]){
     const path=t=>[sign*width*(Math.cos(t*pi/3)-.5),y+h-rise+rise*Math.sin(t*pi/3)/.866];
     moulding(f,'bandStone',base,path,.127,.093,12);
     f.box('bandStone',base,sign*width/2,y+(h-rise)/2,.127,.183,h-rise,.166);
   }
   f.box(stone,trim,0,y-.079,.152,width+.45,.167,.31);
-  if(upper)return;
-  for(const j of [-1,0,1]){
-    f.arch(stone,0xc9bdab,j*width*.313,y,.082,width*.282,h-rise+.49,.721,.068,pale);
-  }
-  f.box(stone,base,0,8.365,.13,.904,.512,.193);
-  f.pane('metal',0x1f1a15,0,8.372,.231,.745,.298);
-  for(const x of [-.23,0,.23])f.box('metal',dark,x,8.37,.24,.032,.31,.043);
-  f.ring(stone,base,0,y+h-.861,.198,width*.129,.091,16);
 }
 
 // Pierced balustrade. Each square has a quatrefoil between diagonal webs.
@@ -1179,7 +1170,7 @@ function bay(batch,f,w,upper,blind=false,paired=false,decoratedPier=false){
   f.box(stone,pale,0,y+h/2,-.27,w+.02,h,.54);
   f.box(stone,base,0,y+.53,.025,w,1.06,.19);
   f.box(stone,trim,0,y+h-.14,.08,w,.3,.42);
-  if(blind)blindBay(f,w,upper);
+  if(blind)blindBay(f,w);
   else if(paired){
     const width=w*.371;
     lancet(f,0,2.166,.08,width,8.043,2);
@@ -1288,9 +1279,23 @@ function aisle(batch,points){
       }else if(points===aisles[1]&&j===3){
         southAislePier(batch,face(batch,...b,-pi/4),0);
       }
+    }else if(blind){
+      // Keep the back of the original wall on the vault line.
+      back.pane(stone,pale,0,6.025,.54,w+.02,11.97);
+      if(j===2){
+        sacristy(batch);
+        // Close the lean-to over the setback in the old vault line.
+        const corner=[63.77,12.15,-21.12];
+        d.quad('standing',0x61504a,[68.54,12.15,-19.87],[68.54,12.15,-21.14],corner,corner);
+        face(batch,68.54,-20.505,-pi/2).box(stone,pale,0,6.077,-.19,1.27,12.146,.38);
+      }
+    }else if(points===aisles[3]&&j===4){
+      sacristyReturn(batch,outer,w);
+      back.pane(stone,pale,0,6.025,.54,w+.02,11.97);
+      lancet(back,0,2.2,.57,w*.52,8.06,2,0x93613b);
     }else{
-      bay(batch,outer,w,false,blind,paired,points===aisles[2]&&j===1);
-      if(!blind)lancet(back,0,2.2,.57,w*(paired?.371:.52),8.06,2,0x93613b);
+      bay(batch,outer,w,false,false,paired,points===aisles[2]&&j===1);
+      lancet(back,0,2.2,.57,w*(paired?.371:.52),8.06,2,0x93613b);
     }
     const roof=p=>[p[0],12.15,p[1]];
     // The porch is narrower than the transept behind it. End both

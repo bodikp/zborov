@@ -185,4 +185,10 @@ export function choirFacet(batch,f,i,w,x,z){
   for(const y of [1.3,4.29])f.box(band,trim,0,y,.068,w+.14,.21,.314);
   cornice(f,w,true);
   if(i<toes.length)apsePier(batch,x,z,i);
+  // The north side has two more shafts silhouetted above the sacristy
+  // (80649081). Their bases disappear into its lean-to roof.
+  if(i===6||i===7){
+    const angle=i===6?Math.PI*1.055:Math.PI;
+    support(batch,elevation(batch,wall(i===6?x:63.83,z,angle)),1.537,false);
+  }
 }

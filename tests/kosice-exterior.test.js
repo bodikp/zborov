@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Group,Raycaster,Vector3} from 'three';
 import {choirStairs} from '../assets/architecture/ke-elisabeth-stairs.js';
+import {sacristy} from '../assets/architecture/ke-elisabeth-sacristy.js';
 import {construction} from '../assets/architecture/batch.js';
 import {southSteps,landingEdges} from '../assets/architecture/ke-elisabeth-steps.js';
 import {elisabethRoof} from '../assets/materials/elisabeth-roof.js';
@@ -119,5 +120,23 @@ test('choir stair faces follow the mapped plans and carry open lanterns under so
       const origin=new Vector3((x+X)/2,24,(z+Z)/2).addScaledVector(inward,.43);
       assert(new Raycaster(origin,new Vector3(0,sign,0),0,1.5).intersectObject(group).length);
     }
+  }
+});
+
+test('the blocked sacristy bays have two vents below six open arches',()=>{
+  const batch=construction(),group=new Group();
+  sacristy(batch);
+  batch.finish(group);
+  group.updateMatrixWorld();
+  const posts=[[68.54,-21.14],[64.55,-21.09],[60.055,-21.165]];
+  for(let i=1;i<posts.length;i++){
+    const [x,z]=posts[i-1],[X,Z]=posts[i],width=Math.hypot(X-x,Z-z);
+    const ray=(u,y)=>new Raycaster(new Vector3((x+X)/2-u,y,-24),new Vector3(0,0,1),0,4)
+      .intersectObject(group);
+    assert.match(ray(0,8.22)[0].object.name,/metal$/);
+    assert.match(ray(0,7.75)[0].object.name,/dressedCourse$/);
+    const pitch=(width-.67)/3;
+    for(const j of [-1,0,1])assert.equal(ray(j*pitch,12.45).length,0);
+    for(const j of [-.5,.5])assert(ray(j*pitch,12.45).length);
   }
 });
