@@ -26,7 +26,7 @@ const rounded=(x,y,w,h,r)=>{
 
 // A repeatable metre-scale mix of washed paint, vertical grime and fine grit.
 // The same texture crosses panel seams. Ground spray is baked separately.
-function roadFilm(){
+export function roadFilm(){
   const n=512, texels=new Uint8Array(4*n*n);
   let seed=1807;
   const random=()=> (seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
@@ -81,7 +81,7 @@ export function motorVehicle(key,moving=false){
   const reflector=mat('headlamp reflector',0xe5dfce,.19,.83);
   // Neutral daylight glazing. Use a dielectric highlight instead of metallic tint.
   const glass=mat('safety glass',0x475f66,.039,.04);
-  Object.assign(glass,{transparent:true,opacity:karosa?.277:.325,depthWrite:false});
+  Object.assign(glass,{transparent:true,opacity:karosa?.205:.304,depthWrite:false});
   const white=mat('lettering',0xf2ebd4);
   function add(g,m,p=[0,0,0]){
     if(g.index)g=g.toNonIndexed();
@@ -117,20 +117,23 @@ export function motorVehicle(key,moving=false){
   }
   // Smooth corners across the front, both sides and rear. Map a square
   // corner to a circular quadrant, leaving the middle of each panel flat.
-  const corner=van?.347:modern?.118:rto?.869:.485;
+  const corner=van?.347:modern?.118:rto?.939:.485;
   function skin(x,y,z,offset=0){
     const f=clamp((y-sill)/(lintel-sill));
     const tuck=clamp((bottom+.28-y)/.28)**2*.04;
-    const shoulder=van?.022*Math.sin(pi*clamp((y-.866)/.344)):0;
+    const shoulder=van?.033*Math.sin(pi*clamp((y-.866)/.344)):0;
     const inset=van?.105*f-shoulder:modern?.013*f:.074*f;
     // Compound van nose, with a scuttle ledge below the inclined glass.
     const hood=van&&x>0 ? .145*(1-Math.sqrt(1-clamp((y-.765)/.36)**2))+.091*clamp((y-1.125)/.05) : 0;
     const slope=hood+(x>0?(van?.188:ro?.197:rto?.238:.077):(van?.145:modern?.043:.205))*f;
+    // Let the rear of the RO roll into the upper corner earlier than
+    // the front. Keep the lower skirt and axle positions unchanged.
+    const radius=ro&&x<0?corner+.128*f:corner;
     let u=Math.abs(x),v=Math.abs(z);
-    const a=Math.max(0,u-nose+corner),b=Math.max(0,v-W+corner);
+    const a=Math.max(0,u-nose+radius),b=Math.max(0,v-W+radius);
     if(a&&b){
-      u+=a*(Math.sqrt(1-.5*(b/corner)**2)-1);
-      v+=b*(Math.sqrt(1-.5*(a/corner)**2)-1);
+      u+=a*(Math.sqrt(1-.5*(b/radius)**2)-1);
+      v+=b*(Math.sqrt(1-.5*(a/radius)**2)-1);
     }
     return [Math.sign(x)*u*(1+(offset-slope-tuck)/nose),y,Math.sign(z)*v*(1+(offset-inset-tuck)/W)];
   }
@@ -479,6 +482,13 @@ export function motorVehicle(key,moving=false){
           bar(p,[p[0],p[1],p[2]+s*.012],.009,dark,6);
         }
       }
+      // Short angled valve stem between studs, rolled lip and retaining ring.
+      const stem=at(.144),tip=at(.192);
+      stem[0]+=.504*radius;tip[0]+=.484*radius;
+      stem[1]+=.132*radius;tip[1]+=.15*radius;
+      bar(stem,tip,.008*scale,dark,8);
+      torus(.15,.599,.009,steel);
+      if(!van&&x===rear)torus(.187,.333,.013,steel);
       if(van)add(new T.SphereGeometry(.141,32,12).scale(1,1,.37),chrome,at(.197));
       section='';
       box([x-clearance-.03,bottom-.052,s*(W-.174)],.028,.29*scale,.275*scale,dark);
@@ -491,6 +501,15 @@ export function motorVehicle(key,moving=false){
       }
       for(const x of [front-.71,rear-.72,-nose+.32]){
         box(fn(x,1.24,.022),.103,.054,.022,amber,.009);
+      }
+    }
+  }
+  if(van){
+    for(const s of sides){
+      const p=end(-1);
+      for(const h of [.776,1.106]){
+        bar(p(s*.617,h,.021),p(s*.617,h+.063,.021),.017,chrome);
+        bar(p(s*.626,h+.02,.024),p(s*.683,h+.02,.024),.01,steel);
       }
     }
   }
@@ -518,6 +537,12 @@ export function motorVehicle(key,moving=false){
         add(back,interior,[x-.184,y+.043+rise/2,center]);
         box([x,y,center],.422,.112,bw,interior,.048);
         const crown=x-.184-recline*rise/2;
+        // Stitched seat edge and twin frame tubes behind the backrest.
+        for(const q of sides){
+          const z=center+q*(bw/2-.039);
+          bar([x-.187,y+.047,z],[x+.179,y+.047,z],.006,interior);
+          bar([x-.224,y-.041,z],[crown-.043,y+rise-.01,z],.013,steel);
+        }
         if(i===0||karosa){
           for(const d of [-.082,.082])bar([crown,y+rise,center+d],[crown,y+rise+.106,center+d],.009,steel);
           box([crown,y+rise+.127,center],.117,.124,.29,interior,.053);
@@ -840,6 +865,11 @@ export function motorVehicle(key,moving=false){
       bar([-5.509,3.359,s*.446],[-5.708,2.32,s*.446],.009,dark);
       bar([-5.708,2.32,s*.446],[-5.708,1.124,s*.446],.009,dark);
       bar([-5.584,1.128,s*.446],[-5.733,1.128,s*.446],.128,steel,24);
+      bar([-5.733,1.128,z],[-5.735,1.128,z],.093,dark,24);
+      for(let i=0;i<6;i++){
+        const p=[-5.727,1.128+.106*Math.sin(pi*i/3),z+.106*Math.cos(pi*i/3)];
+        bar(p,[p[0]-.009,p[1],p[2]],.009,chrome,6);
+      }
     }
   }else{
     for(const x of van?[]:karosa?[3.26,.87,-1.54,-3.79]:[front-.4,rear+.5]){

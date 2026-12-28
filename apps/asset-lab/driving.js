@@ -1,3 +1,4 @@
+import {spriteWidth} from './town-map.js';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {course,tests,duration,pose} from './assets/vehicles/course.js';
@@ -142,8 +143,7 @@ async function addVehicle([key,name,s,x,z]){
     new T.MeshBasicMaterial({map:shadow,transparent:true,depthWrite:false}));
   contact.position.x=-car.rear;
   const stamp=new Image();
-  const spec=types[key];
-  const span=spec?(spec.L+(spec.year===1910&&spec.type!=='tourer'?4.2:spec.type==='trailer'?3:0))*1.15:({wagon:8,handcart:4.8,roadster:2.4}[key]??car.length)*1.15;
+  const span=spriteWidth(key);
   if(plan){
     stamp.src='./vehicles/'+key+'.png';
     await stamp.decode();

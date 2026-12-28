@@ -1,6 +1,7 @@
 // One viewer per selected asset. The CPU path uses the same triangles and
 // pivots on browsers that cannot initialise WebGL 2.
 import * as T from 'three';
+import {urbanSky} from './urban-sky.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {vehicle} from './assets/vehicles/transport.js';
 import {equipment,finishes} from './assets/vehicles/options.js';
@@ -15,7 +16,12 @@ function raster(canvas){
     camera.updateMatrixWorld();root.updateMatrixWorld();
     vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
     const p=new T.Vector3(),color=new T.Color();
-    root.traverseVisible(mesh=>{
+    const meshes=[];
+    root.traverseVisible(o=>{if(o.geometry)meshes.push(o)});
+    // Draw glazing after the cabin. Keep the nearest transparent layer.
+    meshes.sort((a,b)=>Number(a.material.transparent)-Number(b.material.transparent));
+    const eye=camera.position.clone().normalize();
+    meshes.forEach(mesh=>{
       if(!mesh.geometry)return;
       const g=mesh.geometry,m=mesh.material,pos=g.attributes.position,idx=g.index?.array;
       matrix.multiplyMatrices(vp,mesh.matrixWorld);
@@ -26,6 +32,9 @@ function raster(canvas){
       }
       color.copy(m.color).add(m.emissive).convertLinearToSRGB();
       const rgb=color.toArray().map(v=>v*255);
+      const tint=g.attributes.color,uv=g.attributes.uv,tex=m.map?.image;
+      const alpha=m.transparent?m.opacity:1;
+      const wrap=(x,n)=>Math.floor((x-Math.floor(x))*n);
       for(let j=0;j<(idx?.length??pos.count);j+=3){
         const ai=(idx?idx[j]:j),a=3*ai,b=3*(idx?idx[j+1]:j+1),c=3*(idx?idx[j+2]:j+2);
         const x=pts[a],y=pts[a+1],z=pts[a+2],u=pts[b]-x,v=pts[b+1]-y,s=pts[c]-x,t=pts[c+1]-y;
@@ -35,15 +44,30 @@ function raster(canvas){
         const y0=Math.max(0,Math.ceil(y+Math.min(0,v,t))),y1=Math.min(h-1,y+Math.max(0,v,t));
         if(x0>x1||y0>y1)continue;
         p.fromBufferAttribute(g.attributes.normal,ai).transformDirection(mesh.matrixWorld);
-        const k=m.emissive.getHex()?1.2:.71+.29*Math.abs(.27*p.x+.86*p.y+.42*p.z);
+        const k=m.emissive.getHex()?1.2:.61+.49*Math.abs(.27*p.x+.86*p.y+.42*p.z);
+        const sky=2*eye.dot(p)*p.y-eye.y;
+        const spec=(1-m.roughness)**3*(sky>0?53+45*Math.exp(-sky*12):9);
+        const ia=a/3,ib=b/3,ic=c/3,tu=uv?.array;
+        const textured=tu&&tex?.data;
+        const tintAt=q=>!tint?1:.5+.16667*(tint.array[a+q]+tint.array[b+q]+tint.array[c+q]);
+        const red=rgb[0]*k*tintAt(0),green=rgb[1]*k*tintAt(1),blue=rgb[2]*k*tintAt(2);
         for(let Y=y0;Y<=y1;Y++)for(let X=x0;X<=x1;X++){
           const l=((X-x)*t-(Y-y)*s)/det,r=((Y-y)*u-(X-x)*v)/det;
           if(l<0||r<0||l+r>1)continue;
           const d=z+l*(pts[b+2]-z)+r*(pts[c+2]-z),i=Y*w+X;
           if(d>=depth[i])continue;
           depth[i]=d;
-          for(let q=0;q<3;q++)data[i*4+q]=rgb[q]*k;
-          data[i*4+3]=255;
+          let film=1;
+          if(textured){
+            const U=tu[2*ia]*(1-l-r)+tu[2*ib]*l+tu[2*ic]*r;
+            const V=tu[2*ia+1]*(1-l-r)+tu[2*ib+1]*l+tu[2*ic+1]*r;
+            film=tex.data[4*(wrap(U,tex.width)+tex.width*wrap(V,tex.height))]/255;
+          }
+          const background=(1-alpha)*data[i*4+3]/255,total=alpha+background;
+          data[i*4]=((red*film+spec)*alpha+background*data[i*4])/total;
+          data[i*4+1]=((green*film+spec)*alpha+background*data[i*4+1])/total;
+          data[i*4+2]=((blue*film+spec)*alpha+background*data[i*4+2])/total;
+          data[i*4+3]=255*total;
         }
       }
     });
@@ -64,6 +88,22 @@ export function garage(stage,key,view,settings){
   const bounds=new T.Box3().setFromObject(root,true),size=bounds.getSize(new T.Vector3()),mid=bounds.getCenter(new T.Vector3());
   const axis=new T.Vector3(...({front:[1,0,0],rear:[-1,0,0],side:[0,0,1],top:[0,1,.001],details:[.83,.21,.71]}[view]??[1,.48,1.14])).normalize();
   let raf=0,closed=false;
+  let ground;
+  if(renderer){
+    const reach=Math.max(size.x,size.y,size.z)*.78;
+    light.position.set(5,10,7).multiplyScalar(Math.max(1,reach*.32));
+    light.castShadow=true;light.shadow.mapSize.set(1536,1536);
+    Object.assign(light.shadow.camera,{left:-reach,right:reach,top:reach,bottom:-reach});
+    light.shadow.camera.updateProjectionMatrix();light.shadow.normalBias=.004;
+    renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+    ground=new T.Mesh(new T.PlaneGeometry(60,60),new T.ShadowMaterial({opacity:.24}));
+    ground.rotation.x=-Math.PI/2;ground.position.y=-.002;ground.receiveShadow=true;
+    scene.add(ground);
+    urbanSky().then(sky=>{
+      if(closed){sky?.dispose();return}
+      scene.environment=sky;scene.environmentIntensity=.79;render();
+    });
+  }
   function paint(){
     raf=0;
     if(renderer)renderer.render(scene,camera);else software(root,camera);
@@ -106,6 +146,7 @@ export function garage(stage,key,view,settings){
   return {reset,apply,actions:kit.actions,software:!!software,dispose(){
     closed=true;observer.disconnect();cancelAnimationFrame(raf);orbit.dispose();
     root.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose()});
+    ground?.geometry.dispose();ground?.material.dispose();light.shadow.dispose();scene.environment?.dispose();
     renderer?.dispose();renderer?.forceContextLoss();canvas.remove();
   }};
 }

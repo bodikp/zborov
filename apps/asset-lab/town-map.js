@@ -85,5 +85,5 @@ export function neighbourhood(year){
 }
 export function spriteWidth(key){
   const m=types[key];
-  return (key==='z25'?1.38:1.15)*(m?m.L+(m.year===1910&&m.type!=='tourer'?4.2:m.type==='trailer'?3:0):({wagon:8,handcart:4.8,roadster:2.4}[key]??envelope(key)[0]));
+  return Math.max(1.15*(m?m.L+(m.year===1910&&m.type!=="tourer"?4.2:m.type==="trailer"?3:0):({wagon:8,handcart:4.8,roadster:2.4}[key]??envelope(key)[0])),m?m.W*2+.76:0);
 }

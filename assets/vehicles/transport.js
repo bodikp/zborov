@@ -1,3 +1,4 @@
+import {grain} from './grain.js';
 import {types} from './types.js';
 import {buildVehicle} from './workshop.js';
 import {wheelId,fleet, motorVehicle} from './fleet.js';
@@ -6,33 +7,6 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
 const tau = 2*Math.PI, v = p => new T.Vector3(...p), sides = [-1,1];
-
-// Long grain, interrupted pores and wandering growth rings. Local X follows the board.
-function grain() {
-  const n=512, pixels=new Uint8Array(n*n*4);
-  let seed=42;
-  const random=()=> (seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296;
-  const pores=Array.from({length:n},random);
-  for(let y=0;y<n;y++) for(let x=0;x<n;x++){
-    const u=x*tau/n, w=y*tau/n;
-    // Curl fibres around knots and expose dark checks along the growth rings.
-    const dx=2*Math.sin((u-2.25)*.5),dy=2*Math.sin((w-2.93)*.5);
-    const knot=Math.exp(-22*dx*dx-4*dy*dy);
-    const r=y+18*knot*Math.sin(5*dy)+3*Math.sin(u+2*w)+1.5*Math.sin(3*u+w)+8*Math.sin(w);
-    const ring=Math.sin(r*tau/32+.7*Math.sin(r*tau/64));
-    const stain=11*Math.cos(u+2*w)+5*Math.sin(6*u+5*w)+8*Math.sin(w+3*u);
-    const check=Math.max(0,Math.sin(w*61+.9*Math.sin(2*u))-.96)*690*Math.max(0,Math.cos(2*u+w));
-    const a=209+stain-62*knot-check+16*ring-36*Math.pow(Math.abs(ring),14)+34*(pores[Math.floor(r+n)%n]-.5)+30*(random()-.5);
-    pixels.set([Math.min(255,a),Math.min(255,a-3*knot),Math.min(255,a-12*knot),255],4*(y*n+x));
-  }
-  const map=new T.DataTexture(pixels,n,n);
-  map.wrapS=map.wrapT=T.RepeatWrapping;
-  map.generateMipmaps=true;
-  map.minFilter=T.LinearMipMapLinearFilter;
-  map.colorSpace=T.SRGBColorSpace;
-  map.needsUpdate=true;
-  return map;
-}
 
 // Metres, +X forward. Bake static parts by finish for repeated street placement.
 export function vehicle(key,animate=false){
@@ -155,6 +129,16 @@ export function vehicle(key,animate=false){
         board([x-.032,(H+r)/2,s*.23],[x+.032,(H+r)/2,s*.23],H-r,.117,iron);
       }
     }
+    // Bound ends on the cross bolsters and exposed cotters at the hub.
+    for(const [x,r] of axles)for(const s of sides){
+      const z=s*(big?.815:B+.175);
+      section=wheelId(x,r,z);
+      rod([x,r-.029,z+s*.127],[x,r+.042,z+s*.127],.005,steel);
+      oval([x,r+.037,z+s*.127],.009,.009,.006,iron);
+      section='';
+      const h=r+.05;
+      board([x-.056,h,s*(B+.004)],[x+.056,h,s*(B+.004)],.114,.034,iron);
+    }
     for(let j=0;j<7;j++){
       const z=(j-3)*2*B/7;
       board([-L,H,z],[L,H,z],.043,2*B/7-.003);
@@ -183,6 +167,12 @@ export function vehicle(key,animate=false){
           const x=i*.289+.012*Math.sin(i*7.8+s);
           rod([x,H+.05,s*B],[x+.163+.016*Math.cos(2*i+s),H+.78,s*(B+.302)],.023,wood[(i+6)%4],.019);
         }
+        for(const x of [-1,1]){
+          // Forged eyes on the upper rail.
+          const z=s*(B+.303);
+          rod([x,H+.79,z],[x,H+.852,z],.009,iron);
+          part(new T.TorusGeometry(.029,.006,8,24),iron,[x,H+.873,z]);
+        }
         // The twin draw braces follow the pole down to the iron collar.
         section='pole';
         board([1,.487,s*.34],[1.88,.375,0],.068,.068);
@@ -198,6 +188,11 @@ export function vehicle(key,animate=false){
         for(const x of [-.57,.57]){
           board([x,H-.074,s*.365],[x,H+.419,s*.365],.043,.044,iron);
           for(let i=0;i<3;i++)oval([x,H+.084+i*.128,s*.390],.011,.011,.005,steel);
+        }
+        for(const x of [-.57,.57]){
+          // Top binding plate folds over the plank edge.
+          board([x-.024,H+.412,s*.309],[x+.024,H+.412,s*.367],.014,.054,iron);
+          rod([x,H+.377,s*.317],[x,H+.415,s*.317],.009,iron);
         }
         // Heel brace, grip ferrule and narrow straps at the shaft roots.
         board([-.545,.089,s*.23],[-.25,.421,s*.23],.028,.036);
@@ -318,7 +313,14 @@ export function vehicle(key,animate=false){
     oval([.443,1.072,.152],.033,.023,.033,brass);
     rod([.433,.863,0],[.534,.863,0],.022,enamel,.053);
     rod([.53,.863,0],[.542,.863,0],.055,steel);
-    oval([.54,.863,0],.014,.048,.048,finish(0xd4d1bc,.14,.45));
+    const lens=finish(0xd4d1bc,.12,.32);lens.name='headlamp lens';
+    oval([.54,.863,0],.014,.048,.048,lens);
+    // Bottle dynamo and the clipped feed up the fork to the lamp.
+    rod([.496,.553,-.084],[.527,.635,-.057],.021,steel,.013);
+    rod([.527,.635,-.057],[.534,.658,-.038],.009,rubber);
+    rod([.49,.567,-.082],[.492,.572,-.042],.008,enamel);
+    const wire=new T.CatmullRomCurve3([[.496,.55,-.084],[.477,.627,-.046],[.445,.742,-.042],[.429,.817,-.029],[.466,.853,-.014]].map(v));
+    part(new T.TubeGeometry(wire,24,.002,6),rubber,[0,0,0]);
     for(let i=-4;i<=4;i++){
       const z=i*.009,h=Math.sqrt(.046**2-z*z);
       const points=Array.from({length:10},(_,j)=>{

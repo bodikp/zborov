@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {urbanSky} from './urban-sky.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
@@ -17,6 +18,7 @@ export async function town3D(context,base,year){
   const light=new T.DirectionalLight(0xffebcd,2),sky=new T.HemisphereLight(0xeaf6ff,0xb69d7c,1.5);
   light.position.set(-64,90,-44);
   scene.add(light,sky);
+  urbanSky().then(sky=>scene.environment=sky);
   const ground=new T.CanvasTexture(base.surface);ground.colorSpace=T.SRGBColorSpace;ground.anisotropy=8;
   const plane=new T.Mesh(new T.PlaneGeometry(400,400),new T.MeshStandardMaterial({map:ground}));
   plane.rotation.x=-Math.PI/2;scene.add(plane);
@@ -163,6 +165,7 @@ export async function town3D(context,base,year){
     }
     const haze=[0xc9dfe5,0xeab78c,0x253647][night];
     scene.background=new T.Color(haze);scene.fog=new T.Fog(haze,free?260:78,free?1050:265);
+    scene.environmentIntensity=[.67,.34,.096][night];
     sky.intensity=[1.76,1.18,.38][night];light.intensity=[2.13,1.27,.17][night];
     lit.emissive.setHex(night?0xffbf6d:0);
     let i=0;
