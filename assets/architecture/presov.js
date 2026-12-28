@@ -621,15 +621,49 @@ function belfry(b,z){
     turn(b,x,v,[[21.45,.129],[21.62,.135,dark,metal],[21.77,.087,0x9b836a,metal],
       [23.48,.089,dark,metal],[23.63,.16,dark,metal],[24.01,.137,0xb49c73,metal]]);
     const f=elevation(b,wall(0,z,-i*pi/4));
-    for(let j=0;j<10;j++){
-      const p=t=>[.51*Math.cos(t*pi/10),23.24+.54*Math.sin(t*pi/10)];
-      f.strip(metal,dark,p(j),p(j+1),1.239,.11);
+    // PO-WM-186273092. A continuous pierced apron connects the capitals
+    // to the octagonal eaves. Chamfer the reveals on both sides so the
+    // openings on the far side remain legible from the school courtyard.
+    const head=(j,r,d)=>[r*Math.cos(j*pi/20),23.21+.94*r*Math.sin(j*pi/20),d];
+    for(let j=0;j<20;j++){
+      for(const [d,c] of [[1.245,0x584d47],[1.134,0x292326]]){
+        const a=head(j,.419,d),q=head(j+1,.419,d);
+        f.quad(metal,c,a,q,[q[0],23.962,d],[a[0],23.962,d]);
+      }
+      f.quad(metal,0x393437,head(j,.419,1.134),head(j+1,.419,1.134),
+        head(j+1,.419,1.245),head(j,.419,1.245));
+      for(const [u,v,d,e,c] of [[.419,.429,1.245,1.273,0x746c62],
+        [.429,.464,1.273,1.278,0x93897a],[.464,.474,1.278,1.245,0x6c5c50]])
+        f.quad(metal,c,head(j,u,d),head(j+1,u,d),head(j+1,v,e),head(j,v,e));
+    }
+    f.box(metal,0x5a5049,0,23.902,1.236,1.054,.092,.176);
+    for(const s of [-1,1]){
+      f.box(metal,0x685f55,s*.458,23.593,1.19,.086,.764,.118);
+      f.box(metal,0x968575,s*.46,23.236,1.232,.168,.086,.173);
+      f.strip(metal,0x908174,[0,23.68],[s*.41,23.766],1.261,.028);
     }
   }
-  turn(b,0,z,[[23.96,0],[23.96,1.61,dark,metal],[24.12,1.83,iron,metal],
-    [24.66,1.4,0x433c39,metal],[24.8,1.5,dark,metal],[25.26,.91,0x3a3835,metal],[25.66,.74,iron,metal],
+  // Swollen lower cap under a slender folded needle. The ribs run on
+  // the hips of the eight copper sheets through the two changes in pitch.
+  const roof=[[23.96,0],[23.96,1.61,dark,metal],[24.12,1.83,iron,metal],
+    [24.18,1.84,0x706966,metal],[24.67,1.34,0x433c39,metal],[24.74,1.38,0x746b64,metal],
+    [24.8,1.23,dark,metal],[24.94,1.25,0x433d38,metal],[25.11,1.19,0x4a4743,metal],
+    [25.32,1.05,0x585755,metal],[25.5,.844,0x65615a,metal],[25.65,.769,iron,metal],
     [25.78,.99,dark,metal],[25.88,.91,dark,metal],[26.08,.55,0x70624e,metal],
-    [28.75,.057,dark,metal],[28.95,.214,gold,metal],[29.17,.051,gold,metal],[32.16,.045,iron,metal],[32.32,0,gold,metal]]);
+    [28.75,.057,dark,metal]];
+  turn(b,0,z,roof);
+  for(let i=0;i<8;i++){
+    const d=elevation(b,wall(0,z,(i+.5)*pi/4));
+    for(let j=3;j<roof.length;j++){
+      const [y,r]=roof[j-1],[h,s]=roof[j];
+      const p=(u,v,w)=>[u,v,w+.009];
+      for(const k of [-1,1])d.quad(metal,0x807971,p(0,y,r),p(k*.031,y,r-.021),
+        p(k*.031,h,s-.021),p(0,h,s));
+    }
+  }
+  turn(b,0,z,[[28.75,.057],[28.82,.13,0x908778,metal],[28.95,.214,gold,metal],
+    [29.04,.214,0xe5daca,metal],[29.17,.051,gold,metal],[30.24,.046,0xb2aaa1,metal],
+    [30.32,.092,gold,metal],[30.38,.042,0xe8d4a7,metal],[32.16,.045,0xbaab93,metal],[32.32,0,gold,metal]]);
   for(let i=0;i<2;i++){
     const d=elevation(b,wall(0,z,i*pi/2));
     const ray=j=>[Math.sin(j*pi/8)*(j%2?.15:.36),32.16+Math.cos(j*pi/8)*(j%2?.15:.36),.009];
