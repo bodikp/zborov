@@ -28,3 +28,35 @@ export function distantCrown(g,blade,stride=5){
   result.setIndex(new T.BufferAttribute(indices,1));
   return result;
 }
+
+// Expand one reduced blade per group of spatially ordered leaf attachments.
+// This is a static instancing buffer shared by every mid-distance root of
+// the same specimen. No new branch skeleton or alternate tree is authored.
+export function clusterCrown(blocks,part,level,stride=7){
+  const {records,count}=blocks;
+  const pos=part.attributes.position.array;
+  const width=level.keep.length, total=Math.ceil(count/stride);
+  const xyz=new Float32Array(3*width*total),rgb=new Float32Array(xyz.length);
+  const indices=new Uint32Array(total*level.index.length);
+  for(let j=0;j<total;j++){
+    const group=Math.min(stride,count-j*stride);
+    const i=16*(j*stride+(17*j)%group),stretch=Math.sqrt(group);
+    for(let k=0;k<width;k++){
+      const index=level.keep[k]*3;
+      const x=pos[index]*stretch*level.stretch;
+      const y=(pos[index+1]-.5)*stretch+.5,z=pos[index+2]*stretch;
+      for(let d=0;d<3;d++){
+        const row=i+4*d,o=3*(j*width+k)+d;
+        xyz[o]=records[row]*x+records[row+1]*y+records[row+2]*z+records[row+3];
+        rgb[o]=records[i+12+d]*(.78+.38*pos[index+1]);
+      }
+    }
+    for(let k=0;k<level.index.length;k++)indices[j*level.index.length+k]=j*width+level.index[k];
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.BufferAttribute(xyz,3));
+  g.setAttribute('color',new T.BufferAttribute(rgb,3));
+  g.setIndex(new T.BufferAttribute(indices,1));
+  g.computeVertexNormals();
+  return g;
+}

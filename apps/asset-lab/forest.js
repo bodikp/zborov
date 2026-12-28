@@ -1,7 +1,7 @@
 import { createMaterials } from './assets/vegetation/materials.js';
 import { treeModel } from './detail.js';
 import * as T from 'three';
-import { sizes, species, specimen } from './assets/vegetation/catalog.js';
+import { sizes, specimen } from './assets/vegetation/catalog.js';
 import { treeStream } from './tree-stream.js';
 import { transitionTracker } from './transitions.js';
 
@@ -113,12 +113,11 @@ export async function forest(layout, textures, streaming) {
       Math.hypot(34, 0.5 * (cell.max - cell.min) + 4),
     );
     for (const t of cell.trees) {
-      const { tile, w, h } = meta.forms[specimen(t.kind, 'medium', t.variant).id];
-      t.tile = tile;
       t.spec = specimen(t.kind, sizes[t.form], t.variant);
-      const forms = species[t.kind].forms;
-      t.w = (t.scale * w * forms[t.form].radius) / forms[1].radius;
-      t.h = (t.height * h) / forms[1].height;
+      const {tile,w,h} = meta.forms[t.spec.id];
+      t.tile = tile;
+      t.w = t.scale*w;
+      t.h = t.scale*h;
       t.promoteAt = Math.max(4.8, t.w * 1.12);
       t.radius = Math.hypot(t.w, t.h) * 0.53;
       t.slopeX = (layout.elevation(t.x + 1, t.z) - layout.elevation(t.x - 1, t.z)) / 2;
@@ -225,6 +224,12 @@ export async function forest(layout, textures, streaming) {
     let layers = 0,
       far = 0,
       high = 0;
+    // Give the limited slice budget to the largest projected crowns.
+    for(const t of candidates)t.screen=t.h*projected/Math.max(.1,t.distance);
+    const eligible=candidates.filter(t=>t.screen>(t.sliced?.052:.066)&&
+      camera.position.y-t.y-.5*t.h<=t.distance*.72&&!(t===active&&model.visual.visible));
+    if(eligible.length>128)eligible.sort((a,b)=>b.screen-a.screen||a.rank-b.rank);
+    const detailed=new Set(eligible.slice(0,128));
     for (const t of candidates) {
       const { x, y, z, h, w, tile, turn, distance } = t;
       if (distance < 420) {
@@ -247,7 +252,8 @@ export async function forest(layout, textures, streaming) {
       if (fixedViews) view = fixedViews[t.rank] ??= view;
       const above = view === 2,
         side = view % 2;
-      let sliced = !above && distance < Math.max(20, h * 4) && layers < 128;
+      let sliced = !above && detailed.has(t);
+      t.sliced = sliced;
       if (fixedLevels) sliced = fixedLevels[t.rank] ??= sliced;
       tracker?.tree(t.rank, sliced ? 1 : 0, view, (projected * h) / distance);
       color.setScalar(t.shade);

@@ -1,3 +1,6 @@
+import {construction} from '../architecture/batch.js';
+import {frame} from '../architecture/components.js';
+import {gardenShrub} from '../vegetation/garden.js';
 import * as T from 'three';
 import { Strips } from '../ground/geometry.js';
 import {random} from '../vegetation/geometry.js';
@@ -54,33 +57,22 @@ export function frontages(root,layout,cpu){
     q.setFromUnitVectors(up,dir.normalize());
     item(kind,a.clone().lerp(b,.5),V(w,h,depth),c,q);
   }
-  function shrub(p,w,h,c,d=w){
-    const close=Math.abs(p.z)<34&&!cpu;
-    const rand=random(Math.round(p.z*1401+p.x*543));
-    const size=close?.78:1;
-    item('shrub',p,V(w*size,h*size,d*size),C(c,close?.53:.81),q.setFromAxisAngle(up,rand(-.12,.12)));
-    if(!close)return;
-    const leaves=Math.min(2000,Math.floor(520*(w*h+.4)));
-    for(let j=0;j<leaves;j++){
-      const a=rand(0,6.28),s=rand(-.99,1),r=Math.sqrt(1-s*s);
-      const ray=V(Math.cos(a)*r,s,Math.sin(a)*r);
-      const b=p.clone().add(ray.clone().multiply(V(w,h,d)).multiplyScalar(rand(.36,.51)));
-      const tip=b.clone().addScaledVector(ray,rand(.026,.105)).add(V(rand(-.066,.066),rand(.018,.093),rand(-.067,.067)));
-      foliage.leaf(b,tip,rand(.021,.046),C(c,rand(.71,1.76)*(.97+.32*s)),p.y-h,rand(-1.2,1.2));
-    }
-    for(let j=0;j<42;j++){
-      const a=rng(0,6.28),s=rng(-.78,.94),r=Math.sqrt(1-s*s);
-      const center=p.clone().add(V(Math.cos(a)*r*w*.44,s*h*.44,Math.sin(a)*r*d*.44));
-      item('spray',center,V(w*.27,h*.28,d*.3),C(c,rng(.54,.91)),q.setFromAxisAngle(up,a));
-    }
+  const beds=construction();
+  function border(lot,station,offset,width,height,depth,form){
+    const pose=frame(beds,(u,h,v)=>{
+      const z=station+u,x=route(z)+lot.side*(lot.wall+offset)+v;
+      return [x,layout.elevation(x,z)+h-.015,z];
+    });
+    (root.userData.shrubs??=[]).push(form);
+    gardenShrub(pose,lot.seed+'/'+station,form,{width,height,depth,compact:cpu||Math.abs(station)>27});
   }
   const curve=(u,h,z)=>V(route(z)+u,edge(z)+h,z);
   function roadside(lot){
     const {side:s,wall,lo,hi,from,to,seed}=lot,rand=random(seed);
     const near=Math.abs(lot.drive)<39,low=snp?.074:lot.type==='shoulder'?.026:river?.1:.134;
     const tone=fence[Math.floor(rand(0,fence.length))];
-    const masonry=lot.i%3===1||(!snp&&lot.i===0&&s>0),thin=lot.type==='shoulder';
-    const style=thin?'wire':lot.i%4===2?'slat':Math.abs(lot.i)%3===0?'spear':'bar';
+    const masonry=seed%7<2||(!snp&&lot.i===0&&s>0),thin=lot.type==='shoulder';
+    const style=thin?'wire':seed%11<3?'slat':seed%11<7?'spear':'bar';
     const wood=C([0x714534,0x826047,0x563629,0x73513a][seed%4]);
     const brick=masonry?(seed%2?0xa29380:0x887267):0x807c72;
     const p=(z,y=0,d=0)=>curve(s*(wall+.125+d),low+y,z);
@@ -99,8 +91,8 @@ export function frontages(root,layout,cpu){
     const front=lot.house&&snp&&lot.i===0,H=thin?1.1:rand(1.08,1.43);
     for(const [start,end,gate] of [[lo,from,false],[from,to,true],[to,hi,false]]){
       if(front&&!gate&&end-start>1.4)continue;
-      if(!gate&&lot.hedge&&end-start>1.1){
-        for(let z=start+.38;z<end;z+=.63)shrub(p(z,.84,.53),1.14,1.8,C(0x414f20,rand(.69,1.25)),1.34);
+      if(!gate&&lot.hedge&&end-start>2.3){
+        border(lot,(start+end)/2,.63,end-start-1.55,rand(.94,1.64),.68,seed%2?'loose':'hedge');
       }
       const h=gate?Math.max(1.36,H):H,solid=gate&&lot.i%2===0;
       const bays=gate?2:Math.ceil((end-start)/2.15);
@@ -159,8 +151,15 @@ export function frontages(root,layout,cpu){
       box(p(m,1.14,d),.166,.028,.322,0x363737);
       box(p(m,1.068,d-.065),.024,.026,.213,0x262828);
       box(p(m,.955,d-.067),.018,.048,.13,0xbcb9a7);
-      if(lot.type!=='walk'&&lot.i>=0&&Math.abs(lot.i)%2===1)shrub(p(from-.82,.8,-.62),1.21,1.66,
-        C(0x798433,rand(.72,1.09)),1.14);
+      // Fit a low planting strip beside the fence, leaving the driveway,
+      // kerb, worn foot track and paved openings untouched.
+      const a=lot.i<0?to:lo,b=lot.i<0?hi:from;
+      const spare=lot.frontage-(lot.type==='track'&&lot.i>=0&&lot.i<3?1.41+.118:.52);
+      if(lot.type!=='walk'&&!lot.grid&&spare>.82&&b-a>4&&seed%7!==1){
+        const length=Math.min(b-a-2,rand(1.35,4.3)), centre=rand(a+1+length/2,b-1-length/2);
+        const form=seed%5===0?'spread':seed%5===2?'round':'bank';
+        border(lot,centre,-.49,length,form==='bank'?rand(.31,.56):rand(.55,.91),.62,form);
+      }
     }
   }
   function cottage(lot){
@@ -176,7 +175,7 @@ export function frontages(root,layout,cpu){
     const block=(x,y,z,w,h,l,c,kind='solid',tilt=0)=>box(p(x,y,z),w,h,l,c,kind,angle,tilt);
     const tall=!snp&&s>0&&i===0;
     const pl=tall?1.31:rand(.28,.67),H=pl+rand(2.74,3.33)+(i%5===2?2.74:0);
-    const transverse=front||i%3===1||(lot.k===1&&i%3===-1);
+    const transverse=front||seed%13<5;
     const pitch=transverse?rand(.39,.5):rand(.47,.77),peak=H+Math.tan(pitch)*(transverse?D:W)/2;
     const color=front?(s===1?0xe4d1ae:0xf9f4eb):tall?0xeabf87:plaster[Math.floor(rand(0,plaster.length))];
     const top=front&&s===1?0x4f403a:roof[Math.floor(rand(0,roof.length))],trim=rand()<.47?0x714a35:0xe1ddd0;
@@ -258,7 +257,7 @@ export function frontages(root,layout,cpu){
       block(-.139,pl-.465,side*W*.244,.03,.432,.065,trim);
       block(-.148,pl-.728,side*W*.244,.21,.06,1.27,0xaba098);
     }
-    if(W>8.5)window(0,pl+1.48,.91,1.14);
+    if(W>8.5&&seed%4!==0)window(0,pl+1.48,.91,1.14);
     if(H>5)for(const k of [-1,1])window(k*W*.24,pl+4.16,1.48,1.31);
     if(!transverse)window(0,H+(peak-H)*.35,.81,1.04);
     for(const k of [-1,1]){
@@ -294,15 +293,12 @@ export function frontages(root,layout,cpu){
         }
       }
     }
-    if(!front&&near&&setback>1.51){
-      const m=Math.min(4,Math.floor(W/1.75));
-      for(let j=0;j<m;j++){
-        let h=rand(.51,1.11);
-        shrub(p(-.65,h*.45,(j-(m-1)/2)*1.58),1.04,h,C(0x576621,rand(.71,1.24)),1.3);
-      }
+    if(!front&&near&&setback>1.62&&!lot.hedge){
+      const form=['round','spread','bank','loose','screen'][seed%5];
+      const length=form==='screen'?1.08:rand(1.56,W*.66);
+      border(lot,z0+rand(-1,1),setback*.55,length,
+        form==='screen'?rand(1.6,2.65):form==='bank'?.52:rand(.68,1.13),Math.min(.96,setback-.98),form);
     }
-    if(!front&&setback>2.2&&i%2!==0)shrub(p(-setback*.57,1.93,W*.37),1.42,4.45,0x364d20);
-    if(i%3!==0)shrub(p(D+.6,1.95,-2),1.98,4.12,0x354d22);
   }
   for(const lot of lots){
     if(Math.abs(lot.drive)>83)continue;
@@ -361,7 +357,8 @@ export function frontages(root,layout,cpu){
       const z=rng(-55,38),u=j%3?-(half+rng(10.2,13.7)):-(half+rng(1.9,2.85));
       const y=layout.elevation(route(z)+u,z),h=rng(.62,2.88);
       if(z>0&&z<22&&u>-9)continue;
-      shrub(V(route(z)+u,y+h*.4,z),h*.92,h,C(0x416126,rng(.47,1.04)),h*1.21);
+      const pose=frame(beds,(a,b,c)=>[route(z+a)+u+c,layout.elevation(route(z+a)+u+c,z+a)+b,z+a]);
+      gardenShrub(pose,'riparian/'+z,'loose',{width:h*1.21,depth:h*.92,height:h,compact:cpu||Math.abs(z)>20});
     }
     // W-beam profile with continuous corrugations, uprights and reflectors.
     const profile=[[.47,0],[.53,.055],[.59,.055],[.65,0],[.72,.055],[.78,.055],[.82,0]];
@@ -443,6 +440,7 @@ export function frontages(root,layout,cpu){
     const h=rng(3,10);
     item('shrub',V(x,2,z),V(rng(3,8),h,rng(3,8)),C(0x435537,rng(.51,1.05)),q.identity());
   }
+  beds.finish(root,undefined,{label:'Planted margins'});
   if(foliage.xyz.length){
     const m=new T.Mesh(foliage.geometry(),new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide}));
     m.name='Frontage · leaves';

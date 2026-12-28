@@ -95,11 +95,11 @@ export function ao(x,y,z,nx=0,nz=0){
 // The nested survey mesh splits each cell on its NW–SE diagonal.
 // Grading between its vertices can differ from the rendered triangles.
 const spacing=4
-export function surveySurface(x,z){
+export function surveySurface(x,z,elevation=H){
  const a=Math.floor(x/spacing)*spacing,b=Math.floor(z/spacing)*spacing
  const u=(x-a)/spacing,v=(z-b)/spacing
- return H(a,b)*(1-Math.max(u,v))+H(a+spacing,b+spacing)*Math.min(u,v)+
-   (u>v?H(a+spacing,b):H(a,b+spacing))*Math.abs(u-v)
+ return elevation(a,b)*(1-Math.max(u,v))+elevation(a+spacing,b+spacing)*Math.min(u,v)+
+   (u>v?elevation(a+spacing,b):elevation(a,b+spacing))*Math.abs(u-v)
 }
 export function landMesh(T,mat){
  const axis=[0];let v=0

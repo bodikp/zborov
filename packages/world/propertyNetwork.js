@@ -14,7 +14,7 @@ import {obstructs} from './streetAccess.js'
 import {H,pavedHeight,surveySurface,noise} from './land.js'
 import {sample} from '../../assets/architecture/resolve.js'
 import {toolsFor} from '../../assets/architecture/batch.js'
-import {gardenShrub} from '../../assets/vegetation/garden.js'
+import {gardenShrub,gardenMix,kitchenRow} from '../../assets/vegetation/garden.js'
 import {frame as plantFrame} from '../../assets/architecture/components.js'
 import {data,spatial} from './geo/district.js'
 
@@ -542,9 +542,8 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      const b=position(x-.86,1),c=position(x+.86,1)
      if(space(b,c,.62)){
        const [x,z]=mix(b,c,.5)
-       const form=['bank','hedge','screen'][Math.floor(sample(id,'bed'+side)*3)]
-       plant(frame([x,z],c),id+side,form,
-         {width:1.72,depth:.94,height:form==='screen'?1.93:form==='hedge'?1.04:.51,compact:true})
+       const {form,...options}=gardenMix(id+side,1.72,.94)
+       plant(frame([x,z],c),id+side,form,{...options,compact:true})
        planted.push({id,x,z,form,basis:'gate'})
        borders.push(segment(b,c,.62,id))
      }
@@ -621,10 +620,14 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
          return [X,pavedHeight(X,Z)+h-.025,Z]
        }
        const seed=id+'/'+x+'/'+z
-       const form=n===3?'hedge':sample(seed,'shape')<.8?'bank':'screen'
-       plant(point,seed,form,
-         {width:half*2+.94,depth:.96,height:form==='screen'?2.1:form==='hedge'?1.2:.62,compact:true})
-       planted.push({id,x,z,form,basis:'yard25'})
+       const width=half*2+.94
+       const crop=count===1&&n>=2&&sample(seed,'crop')<.32&&
+         !site.lanes.some(q=>distance(centre,q.a,q.b)<8+q.r)&&
+         [-1,1].every(s=>[-1,1].every(t=>abs(point(s*width/2,0,t*.43)[1]-point(0,0,0)[1])<.06))
+       const {form,...options}=gardenMix(seed,width,.96)
+       if(crop)kitchenRow(plantFrame(batch,point),seed,width)
+       else plant(point,seed,form,{...options,compact:true})
+       planted.push({id,x,z,form:crop?'kitchen':form,basis:'yard25'})
        borders.push(bed)
        if(++count===2)break
      }
@@ -760,9 +763,18 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      return {...s,w:2*s.w,d:2*s.d}
    }))
    const lanes=spatial(roads.map(s=>({...s,w:2*s.w+4,d:2*s.d+4})))
+   const elevations=new Map()
+   function elevation(x,z){
+     const key=x+','+z
+     if(!elevations.has(key)){
+       if(elevations.size>=4096)elevations.clear()
+       elevations.set(key,H(x,z))
+     }
+     return elevations.get(key)
+   }
    return (x,z)=>{
      const [u,v]=grid(x,z),p=[u,v],box={x:u,z:v,w:.48,d:.48,a:0}
-     const height=surveySurface(x,z)
+     const height=surveySurface(x,z,elevation)
      let nearest=Infinity,bank=Infinity,road=Infinity,shade=0
      banks.hit(box,(_,s)=>{bank=min(bank,distance(p,s.a,s.b));return false})
      // The visitor's river ribbon extends 7.5 metres from its centreline.
@@ -780,7 +792,8 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      if(bank<11.8)return {...base,cover:'bank',moisture:.94,density:min(1,11.8-bank)}
      if(nearest<6.8){
        const edge=nearest<1.55
-       return {...base,cover:edge||patch>.71?'yard':'lawn',
+       const wild=nearest>3.8&&road>1.75&&wet>.62&&shade<.35
+       return {...base,cover:wild?'meadow':edge||patch>.71?'yard':'lawn',
          density:min(1,(6.8-nearest)/2)*(.55+.45*patch),cut:(edge?1:.88)*(.81+.32*patch)}
      }
      // Unpaved shoulders only beside observed vegetation.

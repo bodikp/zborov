@@ -1,3 +1,4 @@
+import {transmission} from './transmission.js';
 import * as T from 'three';
 import {
   bladeLevels,
@@ -73,18 +74,7 @@ function leafMaterial(map, poses, uniforms, kind) {
       'varying vec3 vTint;\n' +
       s.fragmentShader.replace('#include <color_fragment>', 'diffuseColor.rgb *= vTint;').replace(
         '#include <opaque_fragment>',
-        `
-        // Thin tissue transmits a little of the skylight through the underside.
-        outgoingLight+=diffuseColor.rgb*vec3(.21,.244,.118)*(gl_FrontFacing?.56:1.);
-        #if NUM_DIR_LIGHTS > 0
-          // Forward scattering through the blade is strongest when looking
-          // towards the sun. Use incident light so shaded shoots stay dark.
-          float forwardLight=pow(max(0.,dot(normalize(vViewPosition),-directionalLights[0].direction)),3.);
-          float translucency=.09+.31*forwardLight;
-          outgoingLight+=reflectedLight.directDiffuse*vec3(.86,1.,.54)*translucency;
-        #endif
-        #include <opaque_fragment>
-      `,
+        transmission,
       );
   };
   return material;

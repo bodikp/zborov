@@ -112,7 +112,8 @@ function materialSet(keys,upgrade,maps,library){
 
 export function streetLayer(local,meshes,gardens,roots,refresh,streetNumbers,regionalMeshes,receivers,groundCover){
  const options={enabled:true,scope:'street',edition:'g36',materials:true,planting:true,lighting:true,mode:'clusters',pixels:1,debug:false}
- const stats={active:false}
+ const emptyPlanting={trees:0,leafTriangles:0,leaves:0,midTrees:0,midTriangles:0,roots:0,grass:0}
+ const stats={active:false,...emptyPlanting}
  const variants={},plantings={},maps=streetMaps(refresh)
  let data,finishes
  function prepare(upgrade,edition){
@@ -164,6 +165,7 @@ export function streetLayer(local,meshes,gardens,roots,refresh,streetNumbers,reg
      if(on)data.trees=vegetation
      camera.updateMatrixWorld()
    }
+   if(!plant)Object.assign(stats,emptyPlanting)
    if(!on){
      if(plant)Object.assign(stats,vegetation.draw(camera,focal,options,settings.software))
      return
@@ -181,7 +183,7 @@ export function streetLayer(local,meshes,gardens,roots,refresh,streetNumbers,reg
    }
    fronts?.update(plant,options.materials&&materials.ready)
    for(const o of cut.root.children)o.material=(options.materials&&materials.ready?materials.pbr:materials.plain)[o.name]
-   const foliage=plant?data.trees.draw(camera,focal,options,settings.software):{trees:0,leafTriangles:0,leaves:0}
+   const foliage=plant?data.trees.draw(camera,focal,options,settings.software):emptyPlanting
    Object.assign(stats,foliage,cut.update(camera,{focal,pixels:options.pixels,debug:options.debug,shadowRadius:settings.cascade?19:0,full:options.mode==='full'}),
      {edition,detail:fronts?.summary,houses:faces.numbers.size,textures:materials.bytes+data.finishBytes})
  }

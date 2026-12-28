@@ -1,3 +1,4 @@
+import {thinLeaf} from './transmission.js';
 import {
   Color,
   DataTexture,
@@ -425,15 +426,7 @@ function assembleMaterials(kind, bark, wood, leaf) {
     bumpMap: leaf,
     bumpScale: 0.0013,
   });
-  // A small backlit component models diffuse light transmitted through the blade.
-  // Shadowing, base colour and normals still come from the regular PBR path.
-  if (leaf)
-    foliage.onBeforeCompile = (shader) => {
-      shader.fragmentShader = shader.fragmentShader.replace(
-        '#include <opaque_fragment>',
-        'outgoingLight += diffuseColor.rgb * vec3(0.12,0.145,0.052) * (gl_FrontFacing ? 0.6 : 1.0);\n#include <opaque_fragment>',
-      );
-    };
+  if (leaf) foliage.onBeforeCompile = thinLeaf;
   return {
     bark: standard({
       map: bark,

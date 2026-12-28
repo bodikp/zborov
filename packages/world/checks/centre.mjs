@@ -164,6 +164,16 @@ for(const root of town.recovered){
 const yard=town.network.planted.filter(b=>b.basis==='yard25')
 for(const {id,x,z} of yard)assert(cover[id]?.some(([u,v])=>u===x&&v===z),id)
 const sites=new Set(yard.map(b=>b.id))
+const forms=Object.groupBy(yard,b=>b.form)
+console.log('Survey planting',Object.fromEntries(Object.entries(forms).map(([key,list])=>[key,list.length])))
+assert.equal(new Set(yard.map(b=>[b.x,b.z].join())).size,yard.length)
+for(const rows of Object.values(Object.groupBy(yard,b=>b.id))){
+ assert(rows.length<=2&&rows.filter(b=>b.form==='kitchen').length<=1)
+}
+if(process.env.PLANTING_SURVEY){
+ const {writeFileSync}=await import('node:fs')
+ writeFileSync(process.env.PLANTING_SURVEY,JSON.stringify({yard,trees:town.groves}))
+}
 assert(sites.size>550&&yard.length<=sites.size*2)
 console.log('Restored crowns',town.recovered.length,'yard runs',yard.length,'buildings',sites.size)
 let steps=0,failures=0

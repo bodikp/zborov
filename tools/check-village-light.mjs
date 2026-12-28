@@ -7,9 +7,10 @@ import {createRequire} from 'node:module'
 import assert from 'node:assert/strict'
 const {chromium}=createRequire(import.meta.url)('playwright')
 const stage=resolve(process.argv[2]),site=join(stage,'output')
+const planting=process.argv.includes('--planting')
 const quick=process.argv.includes('--quick')
 const selected=process.argv.find(arg=>arg.startsWith('--pose='))?.split('=')[1]
-const output=join('exports/village-light',quick?'smoke':selected?'single':'')
+const output=join('exports/village-light',planting?'planting':quick?'smoke':selected?'single':'')
 mkdirSync(output,{recursive:true})
 const manifest=readFileSync(join(site,'model.js'),'utf8').split('\n',1)[0]
 assert(manifest.startsWith('const assets='))
@@ -37,7 +38,7 @@ try{
  assert(report.charts>0&&report.chartedMeshes>0)
  assert(report.regionalCharts>0,'Missing regional daylight')
  const transfer=join(stage,'transfer')
- mkdirSync(transfer)
+ mkdirSync(transfer,{recursive:true})
  await page.exposeFunction('storeMesh',(name,b64)=>{
    if(!/^(scene[.]bin|[0-9]+[.]png)$/.test(name))throw Error('Unknown mesh stream')
    const store=name==='scene.bin'?appendFileSync:writeFileSync
@@ -50,14 +51,15 @@ try{
    const pose=await page.evaluate(i=>position(i),i)
    console.log(i,pose.eye,pose.field,pose.adaptive)
    if(i===0)assert(pose.adaptive?.panels>0,'No light on adaptive surfaces')
-   for(const [mode,key] of [[0,'live'],[2,'coverage'],[1,'visitor']]){
-     const {png,...metrics}=await page.evaluate(([mode,full])=>picture(mode,full),[mode,!quick&&mode===1])
+   if(planting)console.log('Vegetation',pose.vegetation)
+   for(const [mode,key] of planting?[[1,'visitor']]:[[0,'live'],[2,'coverage'],[1,'visitor']]){
+     const {png,...metrics}=await page.evaluate(([mode,full])=>picture(mode,full),[mode,!quick&&!planting&&mode===1])
      assert(!metrics.issue&&metrics.triangles>0,metrics.issue)
      assert.equal(metrics.exposure,pose.exposure)
      writeFileSync(join(output,i+'-'+key+'.png'),Buffer.from(png,'base64'))
      pose[key]=metrics
    }
-   console.log('Matched pixels',pose.coverage.changed,pose.visitor.changed)
+   if(!planting)console.log('Matched pixels',pose.coverage.changed,pose.visitor.changed)
    const record=()=>writeFileSync(join(output,i+'-view.json'),JSON.stringify(pose,null,2))
    record()
    if(process.argv.includes('--cycles')){
@@ -75,6 +77,7 @@ try{
    poses.push(pose)
    if(!selected)writeFileSync(join(output,quick?'smoke.json':'report.json'),JSON.stringify({report,poses},null,2))
  }
- assert(poses.some(p=>p.coverage.changed>0&&p.visitor.changed>0),'No visible response to the atlas')
+ if(planting)assert(poses.some(p=>p.vegetation.midTrees>0),'No intermediate trees')
+ else assert(poses.some(p=>p.coverage.changed>0&&p.visitor.changed>0),'No visible response to the atlas')
  assert.deepEqual(errors,[])
 }finally{await browser.close()}

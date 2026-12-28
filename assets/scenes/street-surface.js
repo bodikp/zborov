@@ -1,3 +1,5 @@
+import {scatterTile} from '../materials/scatter-tile.js';
+import {patchNoise} from '../ground/catalog.js';
 import * as T from 'three';
 import { makeTile } from '../materials/tile.js';
 import { surfaceMaps } from '../materials/mesh.js';
@@ -7,8 +9,7 @@ import { lerp } from './streets.js';
 const shades={road:1,paint:1,kerb:.79,pavers:.77,slab:.93,'two-tone':.89,lawn:.78,
   bank:.83,grass:.77,concrete:.79,track:.95,grit:.79,shingle:.74,lattice:.83};
 
-const tone=(id,x,z)=> (shades[id]||1)*(.99+.085*Math.sin(x*2.1+z*1.39)+.054*Math.sin(z*3-x)+
-  .088*Math.cos(.79*x-.41*z)+.038*Math.sin(x*14.7+z*10));
+const tone=(id,x,z)=>(shades[id]||1)*(.79+.24*patchNoise(x,z,3.7,79)+.18*patchNoise(x,z,.71,44));
 const rgb=(r,g=r,b=g)=>[r,g,b];
 
 // One batch per finish. Vertices are sampled from the same stations on both
@@ -40,11 +41,11 @@ export async function streetSurface(root, layout, cpu, signal) {
     const n=Math.max(1,Math.ceil((end-start)/(cpu?.44:.215)));
     strip('road',a,b,n,(buf,z,f)=>{
       const u=lerp(start,end,f),d=Math.abs(u),p=half-d;
-      const wear=.035*Math.cos(.5*z)+.022*Math.sin(1.8*z);
+      const wear=.19*(patchNoise(0,z,4.8,32)-.5);
       const tire=Math.min(Math.abs(d-half*.23+wear),Math.abs(d-half*.74+wear));
       const stain=.1*Math.exp(-14*tire*tire)+.24*Math.exp(-7*p);
-      const mottled=.031*Math.cos(u*3+.57*z)+.026*Math.sin(u*6+z*.85)+.028*Math.sin(u*21+z*3.8);
-      const c=(local?1.29:.91)*(1-stain+mottled+.055*Math.sin(z*.28+u));
+      const mottled=.13*(patchNoise(u,z,1.22,52)-.5)+.15*(patchNoise(u,z,4.7,51)-.5);
+      const c=(local?1.29:.91)*(1-stain+mottled);
       vert(buf,u,road(u,z),z,u/1.2,-z/1.2,rgb(c,c*1.008,c*1.024));
     });
   }
@@ -69,13 +70,15 @@ export async function streetSurface(root, layout, cpu, signal) {
         const y=id==='kerb'?edge(z)+sec.rise+sec.kerb*.014:sec.y(u);
         let U=id==='kerb'?.4375+f*.125:id==='track'?f:u/1.2;
         const rough=id==='grass'||id==='bank'||id==='lawn'||id==='hay';
-        if(rough)U+=.091*Math.sin(.8*z)+.137*Math.sin(2.3*u+.7*z);
-        const base=tone(id,s*u,z)*(rough?1+.13*Math.sin(z*.71+u*2)+.1*Math.cos(z*2.9-u):1);
+        const moisture=patchNoise(s*u,z,1.48,52);
+        const edgeDry=rough?Math.exp(-4*Math.min(u-x,Math.abs(row.bands[i+1][0]-u))):0;
+        if(rough)U+=.32*moisture;
+        const base=tone(id,s*u,z)*(rough?.82+.36*moisture:1);
         const ambient=1-.27*Math.exp(-9*(lot?Math.abs(u-lot.wall):9))
           -.28*Math.exp(-13*(u-half));
         const joint=id==='kerb'&&Math.abs(z-Math.round(z))<.012?.72:1;
         const c=base*ambient*joint;
-        vert(buf,s*u,y,z,U,-z/1.2,rough?rgb(c*.91,c*1.05,c*.88):id==='two-tone'?rgb(c*.82,c*.91,c*.89):rgb(c));
+        vert(buf,s*u,y,z,U,-z/1.2,rough?rgb(c*(.94+.34*edgeDry),c*(1.04-.15*edgeDry),c*.87):id==='two-tone'?rgb(c*.82,c*.91,c*.89):rgb(c));
       },s);
     }
     if(A.sec.kerb)strip('kerb',a,b,1,(buf,z,f)=>{
@@ -153,9 +156,12 @@ export async function streetSurface(root, layout, cpu, signal) {
     }else if(id==='seal'){
       mat=new T.MeshStandardMaterial({...params,color:0x6c6764,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-1});
     }else{
-      const n=cpu?256:['road','pavers','kerb','two-tone','paint','lattice','gravel'].includes(id)?512:256;
+      const scatter=['grass','lawn','hay','bank','grit','road','track','gravel','shingle'].includes(id);
+      const n=scatter?(cpu?128:256):cpu?256:['road','pavers','kerb','two-tone','paint','lattice','gravel'].includes(id)?512:256;
       const tile=makeTile(id,{n,wear:.73,seed:def.seed+id.length*801});
-      const maps=surfaceMaps(tile);
+      const finish=scatter?scatterTile(tile,def.seed,id==='track'):tile;
+      if(scatter)g.attributes.uv.array.forEach((v,i,uv)=>uv[i]=v*.25);
+      const maps=surfaceMaps(finish);
       if(cpu){
         mat=new T.MeshLambertMaterial({map:maps.map,vertexColors:true,side:T.DoubleSide});
         mat.map.anisotropy=2;
@@ -165,7 +171,7 @@ export async function streetSurface(root, layout, cpu, signal) {
         mat.normalScale.setScalar(id==='road'||id==='paint'?.54:.83);
       }
       // Match the scatter mask to the physical UVs used to generate roots.
-      if(id==='track'||id==='lattice')layout.masks.set(id,{n,cover:tile.cover});
+      if(id==='track'||id==='lattice')layout.masks.set(id,{n:finish.n,span:1.2*finish.n/n,cover:finish.cover});
       if(signal)await new Promise(resolve=>setTimeout(resolve,0));
     }
     const mesh=new T.Mesh(g,mat);

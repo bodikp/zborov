@@ -1,5 +1,5 @@
 import { cameras, plantingStudies } from './assets/scenes/viewpoints.js';
-import {present,displaySize,daylightPreset} from './rendering.js';
+import {present,displaySize,daylightPreset,selectedProfile} from './rendering.js';
 import {eyeHeight} from './renderer/navigation.js';
 import './study.js';
 import {sources} from './assets/household/evidence.js';
@@ -366,7 +366,7 @@ function updateUI(switching) {
   $('streetNote').hidden = !entry.street;
   if (entry.street) {
     $('streetPhoto').href = entry.reference;
-    $('streetLite').hidden = !(software || renderer.cpu);
+    $('streetLite').hidden = !(renderer.cpu || (software && selectedProfile()!=='crisp'));
     $('streetLight').hidden = !$('streetLite').hidden;
     $('contactLight').checked = true;
   }
@@ -620,7 +620,7 @@ async function select(type, id, next, keep = false, pose = null, shot = 'wide') 
               }
             },
           })
-        : await makeWorld(entry, scene, sun, renderer?.cpu || ((entry.street || entry.study) && software), undefined, streaming);
+        : await makeWorld(entry, scene, sun, renderer?.cpu || ((entry.street || entry.study) && software && selectedProfile()!=='crisp'), undefined, streaming);
       if (pending !== token) {
         nextWorld.dispose();
         return;

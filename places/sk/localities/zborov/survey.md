@@ -108,3 +108,16 @@ The numbers follow the model register. Read the 24 August 2024 Panoramax sequenc
 | 51103362 · 29 | PX-4c3e6028, PX-df813eef, PX-06 | Yellow blind end, small rear light, tiled red slopes and one visible stack. The short front roof projection informs the porch. Door and front windows are estimates. |
 | 51103357 · 30 | PX-06, PX-10e4c365, PX-6a6d6efd | Peach wall, paired dark windows, gabled dormers and an open covered end. Two further dormers appear on the garden slope from above. Retained the lighter aerial colour despite the dark appearance from the road. The position of the side flight is inferred. |
 | 51103361 · 32 | PX-01a205b8, PX-963097d3 | The red roof, two windows and garage are a tentative match to the farther frontage. The nearer pale wall in the first image is a separate volume. The side entrance, chimney and rear elevation remain uncertain. |
+
+## Checking planting against MP-167
+
+The 2026 assembly accepts up to two clear runs per building. Each accepted centre and direction comes from yard25. The run can be a clipped or loose hedge, flowering bank, upright evergreen, rounded shrub or spreading conifer. A second run on relatively level ground away from lanes can instead be a kitchen bed. These shapes, planting heights and uses are inferred. The gate planting is a separate inference based on free space and is excluded from the survey count.
+
+To inspect the registration locally, run these commands from the repository root. Supply the licensed survey tile directory as SURVEY. Keep the annotated crops with the local review.
+
+```sh
+PLANTING_SURVEY="$PWD/exports/planting-survey.json" npm run check:world
+python3 tools/planting-survey.py exports/planting-survey.json "$SURVEY" exports/planting-survey.png
+```
+
+The paired images show three dense blocks containing inferred kitchen beds. Each is 72 m across. Cyan circles indicate canopy centres, yellow circles show shrub runs and magenta indicates kitchen beds. This is a targeted check of coordinates. It cannot estimate the accuracy of the crop classification or the completeness of the village inventory.

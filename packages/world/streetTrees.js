@@ -1,3 +1,4 @@
+import {thinLeaf} from '../../assets/vegetation/transmission.js'
 import * as T from 'three'
 import {frame} from '../../assets/architecture/components.js'
 import {construction} from '../../assets/architecture/batch.js'
@@ -6,7 +7,8 @@ import {createGroundCover} from '../../assets/ground/field.js'
 import {packCrown} from '../../assets/vegetation/crown.js'
 import {canopy} from '../../assets/vegetation/canopy.js'
 import {specimen} from '../../assets/vegetation/catalog.js'
-import {blockSize,selectLevel} from '../../assets/vegetation/leaf-clusters.js'
+import {clusterCrown} from '../../assets/vegetation/distant-crown.js'
+import {bladeLevels,blockSize,selectLevel} from '../../assets/vegetation/leaf-clusters.js'
 import {grid} from './atlas.js'
 import {hash,H} from './land.js'
 import {nearest} from './streetRoute.js'
@@ -19,12 +21,12 @@ export function planting(roots,scope){
    const [u,v]=grid(x,z),{s,d,side}=nearest(u,v)
    if(scope==='pilot'&&(d>67||s<132||s>365))return
    const seed=hash(Math.round(100*u),Math.round(100*v))
-   const hedge=side<0&&d<9&&s>264&&s<284
+   const hedge=h<2.3&&d<9
    // Resolve the inferred species once at the surveyed root. Both crown
    // representations use the same specimen, including at the edge of town.
    const kind=h>5.7?(seed<.48?'lime':'birch'):hedge&&h<2.3?'apple':['pear','apple','cherry'][Math.floor(seed*3)]
    const width=hedge?.68+.18*seed:.78+.27*seed
-   list.push({x,y:H(x,z)-.045,z,h,kind,seed,turn:seed*6.283,width,layer,i,hedge,s,d})
+   list.push({x,y:H(x,z)-.045,z,h,kind,asset:specimen(kind,'small').id,seed,turn:seed*6.283,width,layer,i,hedge,s,d})
  }))
  return list
 }
@@ -61,12 +63,13 @@ function silhouettes(trees,load,root){
    }
  }
 }
-function template(kind,load,uniforms){
+function template(kind,load,uniforms,root,capacity){
  const info=specimen(kind,'small'),{packet:p}=packCrown(info)
  const solids=[]
- let crown
+ let crown,leaves,bark
  for(const part of p.parts){
    if(part.material==='foliage'){
+     leaves=part
      crown=canopy(kind,p.blocks,part,load(kind+'-blade'),uniforms)
      continue
    }
@@ -77,19 +80,47 @@ function template(kind,load,uniforms){
    const mesh=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.91,
      map:part.material==='bark'?load(kind+'-bark'):null,color:part.material==='bark'?0xffffff:0xd6c5a3}))
    mesh.castShadow=mesh.receiveShadow=true;mesh.name=part.material;solids.push(mesh)
+   if(part.material==='bark')bark=mesh
  }
- return t=>{
+ const {position,uv}=leaves.attributes
+ const blade=bladeLevels(position.array,uv.array,leaves.index)[0]
+ const coarse=clusterCrown(p.blocks,leaves,blade)
+ const leafMat=new T.MeshStandardMaterial({vertexColors:true,color:info.color,side:T.DoubleSide,roughness:.78})
+ leafMat.onBeforeCompile=thinLeaf
+ const instances=[new T.InstancedMesh(bark.geometry,bark.material,capacity),new T.InstancedMesh(coarse,leafMat,capacity)]
+ for(const m of instances){
+   m.frustumCulled=false;m.count=0;m.castShadow=m.receiveShadow=true
+   m.material.userData.village=true;m.name=info.id+' · instanced';root.add(m)
+   m.instanceMatrix.setUsage(T.DynamicDrawUsage)
+ }
+ const transform=new T.Object3D()
+ const place=t=>{
    const g=t.group??=new T.Group()
    g.name=kind;g.position.set(t.x,t.y,t.z);g.rotation.y=t.turn
    const scale=t.h/p.bounds[4]
    g.scale.set(scale*t.width,scale,scale*t.width);g.updateMatrix()
+   t.scale=scale
    if(t.layers)return
    for(const o of solids)g.add(o.clone())
    t.layers=crown(g)
    for(const o of g.children)o.material.userData.village=true
    t.blocks=p.blocks
-   t.scale=scale
  }
+ place.begin=()=>{for(const m of instances)m.count=0}
+ place.add=t=>{
+   const scale=t.h/p.bounds[4]
+   transform.position.set(t.x,t.y,t.z);transform.rotation.y=t.turn
+   transform.scale.set(scale*t.width,scale,scale*t.width);transform.updateMatrix()
+   for(const m of instances)m.setMatrixAt(m.count++,transform.matrix)
+ }
+ place.end=()=>{
+   for(const m of instances){
+     m.visible=m.count>0
+     if(m.visible)m.instanceMatrix.needsUpdate=true
+   }
+   return instances[1].count*coarse.index.count/3
+ }
+ return place
 }
 // Retain the compact plants in the static village. Cache additional shoots
 // in bounded cells. Their surface, seed and ground transform stay unchanged.
@@ -124,6 +155,17 @@ function gardenDetail(root,{sample,beds}){
  }
 }
 
+// Ordered by projected size with hysteresis. Bound both draw and upload work.
+export function crownCut(candidates,software=false){
+ const near=[],middle=[]
+ for(const {t,priority} of candidates){
+   if(priority>(software?88:65)&&near.length<(software?16:32))near.push(t)
+   else if(middle.length<(software?72:192))middle.push(t)
+   else break
+ }
+ return {near,middle}
+}
+
 export function streetTrees(gardens,roots,scope,refresh,groundCover){
  const list=planting(roots,scope),originals=gardens.children.filter(o=>o.isInstancedMesh).slice(0,3)
  const root=new T.Group();gardens.add(root);root.visible=false
@@ -148,7 +190,9 @@ export function streetTrees(gardens,roots,scope,refresh,groundCover){
    if(!bins.has(key))bins.set(key,[])
    bins.get(key).push(t)
  }
- let active=new Set()
+ const capacity=192
+ const form=t=>forms[t.kind]??=template(t.kind,load,uniforms,root,capacity)
+ let active=new Set(),volume=new Set()
  function toggle(on){
    if(root.visible===on)return
    root.visible=on
@@ -165,19 +209,29 @@ export function streetTrees(gardens,roots,scope,refresh,groundCover){
    uniforms.focal.value=focal/2;uniforms.reference.value=+full;uniforms.showDetail.value=+opts.debug
    frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
    const {x,z}=camera.position,candidates=[]
-   for(let i=cell(x-48);i<=cell(x+48);i++)for(let j=cell(z-48);j<=cell(z+48);j++){
+   // Screen height governs both cuts. Only distant, small crowns use the atlas.
+   const reach=Math.min(240,Math.max(88,focal*.21))
+   for(let i=cell(x-reach);i<=cell(x+reach);i++)for(let j=cell(z-reach);j<=cell(z+reach);j++){
      for(const t of bins.get(i+','+j)??[]){
        sphere.center.set(t.x,t.y+t.h*.48,t.z);sphere.radius=t.h*.86
        const d=camera.position.distanceTo(sphere.center)
-       if(d>48||d>16&&!frustum.intersectsSphere(sphere))continue
-       const priority=(active.has(t)?1.15:1)*t.h*focal/Math.max(1,d)
-       if(d<12||priority>(software?56:42))candidates.push({t,priority:priority+Math.max(0,16-d)*24})
+       if(d>reach||d>12&&!frustum.intersectsSphere(sphere))continue
+       const priority=(active.has(t)?1.15:volume.has(t)?1.09:1)*t.h*focal/Math.max(1,d)
+       if(d<12||priority>(software?38:26))candidates.push({t,priority:priority+Math.max(0,16-d)*24})
      }
    }
    candidates.sort((a,b)=>b.priority-a.priority)
-   const next=new Set(candidates.slice(0,software?16:32).map(q=>q.t))
+   const cut=crownCut(candidates,software)
+   const next=new Set(cut.near),visible=new Set([...cut.near,...cut.middle])
+   for(const t of volume)if(!visible.has(t))t.hide(false)
+   for(const t of visible)if(!volume.has(t))t.hide(true)
+   volume=visible
+   for(const f of Object.values(forms))f.begin()
+   for(const t of cut.middle)form(t).add(t)
+   let midTriangles=0
+   for(const f of Object.values(forms))midTriangles+=f.end()
    for(const t of active)if(!next.has(t)){
-     t.active=false;t.hide(false);root.remove(t.group)
+     t.active=false;root.remove(t.group)
      const spare=pool[t.kind]??=[]
      spare.push({group:t.group,layers:t.layers,blocks:t.blocks})
      t.group=t.blocks=t.layers=null
@@ -186,8 +240,8 @@ export function streetTrees(gardens,roots,scope,refresh,groundCover){
    for(const t of next){
      if(!active.has(t)){
        Object.assign(t,pool[t.kind]?.pop())
-       const place=forms[t.kind]??=template(t.kind,load,uniforms)
-       place(t);root.add(t.group);t.hide(true);t.active=true
+       const place=form(t)
+       place(t);root.add(t.group);t.active=true
      }
      trees++
      const {spheres,length}=t.blocks
@@ -209,7 +263,7 @@ export function streetTrees(gardens,roots,scope,refresh,groundCover){
      }
    }
    active=next
-   return {trees,leaves,leafTriangles,roots:list.length,grass}
+   return {trees,leaves,leafTriangles,midTrees:cut.middle.length,midTriangles,roots:list.length,grass}
  }
  return {toggle,draw,root,list}
 }

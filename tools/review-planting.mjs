@@ -15,6 +15,8 @@ const profile=process.argv.find(a=>a.startsWith('--profile='))?.split('=')[1]??'
 assert(['light','balanced','crisp'].includes(profile));
 const selected=process.argv.slice(2).filter(a=>!a.startsWith('--'));
 const cycles=process.argv.includes('--cycles');
+const classic=process.argv.includes('--classic');
+if(classic)assert(selected.length && selected.every(id=>['garden','orchard'].includes(id)));
 mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',
   args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
@@ -22,7 +24,7 @@ try {
   for(const id of selected.length?selected:scenes){
     assert(scenes.includes(id));
     const pose=cameras(studyLayout(id))[shot];
-    const stem=[id,shot==='wide'?'':shot,profile==='balanced'?'':profile].filter(Boolean).join('-');
+    const stem=[id,classic?'classic':'',shot==='wide'?'':shot,profile==='balanced'?'':profile].filter(Boolean).join('-');
     const page=await browser.newPage({viewport:{width:1100,height:700}});
     const tmp=mkdtempSync(join(out,'transfer-'));
     try{
@@ -47,7 +49,7 @@ try {
         assert(src.includes(present)&&src.includes('wind: 0.27'));
         return route.fulfill({contentType:'text/javascript',body:src.replace('wind: 0.27','wind: 0').replace(present,present+`
           if(world && !window.capture && !world.trees.pending){
-            window.capture={id:entry.id,eye:camera.position.toArray(),target:orbit.target.toArray(),fov:camera.fov, size:[canvas.width,canvas.height], wind:state.wind,
+            window.capture={id:entry.id,mode:state.mode,eye:camera.position.toArray(),target:orbit.target.toArray(),fov:camera.fov, size:[canvas.width,canvas.height], wind:state.wind,
               triangles:renderer.info.render.triangles, calls:renderer.info.render.calls,
               image:canvas.toDataURL()};
             window.transfer=async()=>{
@@ -56,11 +58,12 @@ try {
             };
           }`)});
       });
-      await page.goto('http://lab.test/?profile='+profile+'#scenes/'+id+'/orbit/pose-'+shot,{timeout:600000});
+      await page.goto('http://lab.test/?profile='+profile+'#scenes/'+id+'/orbit/pose-'+shot+(classic?'/classic':''),{timeout:600000});
       await page.waitForFunction(()=>!!window.capture,null,{timeout:600000});
       const {image,...report}=await page.evaluate(()=>window.capture);
       Object.assign(report,{profile,shot});
       assert.equal(report.id,id);
+      if(classic)assert.equal(report.mode,'classic');
       assert.equal(await page.locator('#scenePose [aria-pressed=true]').getAttribute('data-value'),shot);
       assert(report.eye.every((x,i)=>Math.abs(x-pose[i])<.001),'Camera moved off preset');
       assert(report.target.every((x,i)=>Math.abs(x-pose[i+3])<.001),'Target moved off preset');
@@ -72,7 +75,7 @@ try {
       if(cycles){
         const job=await page.evaluate(()=>window.transfer());
         console.log('Transfer',job.groups.length,job.skipped);
-        writeFileSync(join(tmp,'scene.json'),JSON.stringify({...job,size:report.size,offCameraMargin:12}));
+        writeFileSync(join(tmp,'scene.json'),JSON.stringify({...job,size:report.size,offCameraMargin:6}));
         await page.close();
         execFileSync(process.env.BLENDER||'blender',['-b','--factory-startup','--python-exit-code','1',
           '-P','tools/render-transfer.py','--',tmp,join(out,stem+'-cycles.png')],{stdio:'inherit'});

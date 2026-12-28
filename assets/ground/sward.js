@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { clamp, random, tau, grasses } from './catalog.js';
+import { clamp, random, tau, grasses, patchNoise } from './catalog.js';
 import { Strips, point, tint } from './geometry.js';
 import { accent } from './plants.js';
 const smooth = (x) => {
@@ -197,10 +197,8 @@ export function sow(
     blooming = true,
   },
 ) {
-  const wave = Math.sin(x * 0.94 + z * 1.31 + Math.cos(x * 1.37)) * Math.cos(x * 0.82 - z * 0.39);
-  const patch = clamp(
-    0.54 + 0.31 * wave + 0.22 * Math.sin(2.31 * x - z * 1.65) + 0.12 * Math.cos(z * 7 + x * 3),
-  );
+  const wave = patchNoise(x,z,1.7,74)*2-1;
+  const patch = clamp(.54+.33*wave+.54*(patchNoise(x,z,.48,13)-.5)+.23*(patchNoise(x,z,.17,31)-.5));
   const trim = smooth((edge - 0.7) / 0.88);
   if (surface && !cpu && low() < clearing * (1 - 0.58 * shade) * (0.7 + 0.3 * trim)) {
     const count = garden ? 4 : 1;
@@ -227,7 +225,7 @@ export function sow(
   const dry = clamp(
     0.39 -
       0.29 * mow +
-      0.3 * Math.cos(x * 0.42 + z * 0.24) +
+      0.6 * (patchNoise(x,z,5.1,11)-.5) +
       0.23 * wave -
       0.48 * shade -
       0.55 * wet +

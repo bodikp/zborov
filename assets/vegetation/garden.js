@@ -132,3 +132,34 @@ export function gardenShrub(t,id,form,options={}){
   }
   return {id,form,width,height,depth,roots,triangles,blooms};
 }
+
+// Choose only within a clear planting envelope. A surveyed patch says
+// nothing about the species or the height of an individual shrub.
+export function gardenMix(id,width,depth){
+  const pool=width>2 ? ['loose','hedge','bank','hedge','loose','screen'] :
+    ['round','bank','spread','screen','bank','round','loose','hedge'];
+  const form=pool[Math.floor(sample(id,'shape')*pool.length)];
+  const typical=gardenForms.find(f=>f.id===form);
+  return {form,width,depth:min(depth,typical.depth),height:typical.height*(.73+.39*sample(id,'height'))};
+}
+
+// Spiral attachments shared by the detailed plot and village mesh.
+export function rosette(rng,size,emit,count=16){
+  for(let i=0;i<count;i++){
+    const l=i*16/count,a=l*2.4+(rng()-.5)*.38,r=size*(1-l*.056);
+    emit([r*sin(a),size*(.38+.045*l),r*cos(a)],size*(.21+.26*rng()),.53+.63*rng(),1.16*rng()-.58);
+  }
+}
+
+export function kitchenRow(t,id,width){
+  const rng=random(Math.floor(sample(id,'row')*4294967296)),n=Math.floor(width/.37);
+  t.box('plain',0x533b25,0,.028,0,width,.076,.86);
+  for(const z of [-.2,.2])for(let k=0;k<n;k++){
+    const x=((k+.5)/n-.5)*width+(rng()-.5)*.04;
+    rosette(rng,.13+.07*rng(),([dx,h,dz],w,v,twist)=>{
+      const a=Math.atan2(dx,dz)+twist;
+      const side=s=>[x+.48*dx+s*w*cos(a),.066+.85*h,z+.48*dz-s*w*sin(a)];
+      t.quad('leaf',0x658251,[x,.066,z],side(1),[x+dx,.066+h,z+dz],side(-1),[.38*v,v,.86*v,.72*v]);
+    },8);
+  }
+}
