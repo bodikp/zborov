@@ -31,6 +31,11 @@
       "limits": "The 35 and 42½ inch wheels give a comparison for wheel size on a related carriage type. No shared wheelbase, hood geometry, colour or local identity assumed."
     },
     {
+      "id": "LS-VICTORIA-PALACE",
+      "use": "support",
+      "limits": "Opposite front oblique at the palace. Check the board width, swept wings and lamp positions. Same exhibit probable from fittings and wheel projection. No independent scale or accession number."
+    },
+    {
       "id": "LS-VICTORIA-1",
       "use": "compare",
       "camera": "profile",

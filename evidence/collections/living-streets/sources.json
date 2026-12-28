@@ -918,6 +918,19 @@
       "notes": "Dimensioned side illustration of a related Milord with its hood folded. The caption gives the front and rear wheel diameters. Different body, paint and equipment."
     },
     {
+      "id": "LS-VICTORIA-PALACE",
+      "type": "photo",
+      "title": "carroza · Palacio de Cortés, Cuernavaca",
+      "source": "https://www.flickr.com/photos/chucky21/1524226173",
+      "date": "2004-02-17",
+      "places": [],
+      "subjects": ["object.vehicle.carriage"],
+      "credit": "chucky21, Flickr",
+      "license": "All rights reserved",
+      "lab": {"source": true},
+      "notes": "Palace attribution from the caption. Compare the raised hood, shaped splash board, paired lamps and swept rear wings against LS-VICTORIA-1. No accession number visible. The shafts are absent. External photograph only."
+    },
+    {
       "id": "LS-VICTORIA-1",
       "type": "photo",
       "title": "Blue carriage in the Palace of Cortés, Cuernavaca",

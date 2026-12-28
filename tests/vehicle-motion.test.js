@@ -164,7 +164,8 @@ test('carriage raised hood and footboard retain the wheel-relative profile',()=>
   };
   near(extent('hood leather').y,types.carriage.H,.012);
   const board=extent('ash');
-  near(board.x,1.578,.015);
+  near(board.x,1.527,.015);
+  near(board.z,.606,.015);
   near(board.y,1.535,.015);
 });
 

@@ -193,3 +193,21 @@ test('Victoria bow follows the visible return below the leading edge',()=>{
   assert.equal(marks.length,16);
   for(const [i,[x,y]] of marks.entries())assert.ok(Math.abs(edges[i]-x)<3,'row '+y+' projects to '+edges[i]);
 });
+
+test('Victoria front rail and lamp stay registered in the palace oblique',()=>{
+  const {palace:v}=JSON.parse(readFileSync('evidence/collections/living-streets/victoria-palace.json'));
+  const marks=[['ash',342,105],['ash',437,109],['nickel fittings',210,109],['nickel fittings',349,111]];
+  const best=marks.map(()=>Infinity);
+  for(const mesh of vehicle('carriage',true).children){
+    const p=mesh.geometry.attributes.position;
+    for(const [j,[material,x,y]] of marks.entries()){
+      if(mesh.material.name!==material||mesh.userData.joint)continue;
+      for(let i=0;i<p.count;i++){
+        if(p.getY(i)<1.42)continue;
+        const q=projectPoint(v.pose,[p.getX(i),p.getY(i),p.getZ(i)],v.width,v.width/v.height,1,v.shiftX);
+        best[j]=Math.min(best[j],Math.hypot(q[0]-x,q[1]-y));
+      }
+    }
+  }
+  assert.ok(best.every(n=>n<15),JSON.stringify(best));
+});

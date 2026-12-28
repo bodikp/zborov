@@ -42,13 +42,17 @@ navy=(.024,.028,.049)
 hide=(.018,.014,.011)
 # LS-VICTORIA-1. A short dropped well, rising splash board and rolled wings.
 # Construction from the hub-relative profile, not measured body sections.
+# LS-VICTORIA-PALACE shows the front board nearly as wide as the hood.
+# Fan out above the turning circle and draw the vertical board aft.
 stations=[(-1.235,1.254,.53),(-1.234,1.221,.56),(-1.2,1.01,.583),
           (-.83,.94,.59),(-.52,.94,.59),(-.44,.913,.58),(-.347,.756,.51),
-          (-.22,.715,.49),(.104,.721,.49),(.21,.811,.475),(.28,1.013,.453),
-          (.446,1.076,.439),(.672,1.062,.44),(.861,.977,.438),(1.159,.955,.43),
-          (1.444,1.034,.425),(1.516,1.076,.425),(1.529,1.117,.425),
-          (1.558,1.455,.427),(1.559,1.488,.425)]
-grid('victoria_tub',[[(x,y+h,z*d) for z,h in [(-1,.076),(-1,.026),(-.94,0),(-.75,0),(0,-.012),(.75,0),(.94,0),(1,.026),(1,.076)]] for x,y,d in stations],navy,gauge=.046)
+          (-.22,.715,.49),(.104,.721,.49),(.21,.811,.503),(.28,1.013,.559),
+          (.446,1.076,.611),(.672,1.062,.61),(.861,.977,.605),(1.159,.955,.611),
+          (1.388,1.034,.591),(1.459,1.082,.58),(1.475,1.121,.584),
+          (1.504,1.455,.601),(1.509,1.517,.605)]
+# The cross rail caps the board. Flatten the upturned edges of the
+# horizontal boards as the sheet climbs to the rail.
+grid('victoria_tub',[[(x,y+h*max(0,min(1,(1.45-x)/.09)),z*d) for z,h in [(-1,.076),(-1,.026),(-.94,0),(-.75,0),(0,-.012),(.75,0),(.94,0),(1,.026),(1,.076)]] for x,y,d in stations],navy,gauge=.046)
 # Tension at the three transverse bows. The spans sag independently.
 ribs=[(-1.235,1.236,.522),(-1.215,1.319,.554),(-1.222,1.584,.564),
       (-1.216,1.823,.565),(-1.223,2.176,.584),(-1.197,2.228,.597),

@@ -25,7 +25,7 @@ guide.write("""Choose a scene and use camera view (Numpad 0). Hide overlays for 
 Blue curves follow points read on the photograph. Hide the blue collection to
 inspect the assembled mesh. Toggle reference images under Camera Data >
 Background Images. Geometry is linked across views of the same pose.
-The open bus is a separate pose. The two bus images remain on imhd.sk.
+The open bus is a separate pose. Three bus scans and the Flickr oblique remain external.
 The camera and curves are construction aids. Use Coachwork.blend to edit cages.
 Photographs are resized and where necessary cropped. Each is provided under
 its indicated licence. Camera backgrounds and curves do not appear in renders.
@@ -40,6 +40,8 @@ for index, row in enumerate(shots):
         camfile = collection / 'octavia-montelimar.json'
     elif name == 'hajik':
         camfile = collection / 'ro-hajik.json'
+    elif name == 'palace':
+        camfile = collection / 'victoria-palace.json'
     v = read(camfile)[name]
     w, h = row['size']
     assert (w,h,row['source']) == (v['width'],v['height'],v['source'])
@@ -76,7 +78,7 @@ for index, row in enumerate(shots):
     cam.shift_x,cam.shift_y = .5-cx/w,(cy-h/2)/w
     source = sources[row['source']]
     guide.write(scene.name+'\n'+source['credit']+' · '+source['license']+'\n'+source['source']+'\n')
-    if key != 'ro':
+    if key != 'ro' and name != 'palace':
         image = bpy.data.images.load(str(crops / (name+'.png')))
         assert tuple(image.size) == (w,h)
         image.pack()
