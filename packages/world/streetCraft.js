@@ -162,6 +162,14 @@ export function detailStreet(maps,group,fences,tree){
  }
  residential=fitted
  verge(P,strip,fence,tree,surface,fitted?obstructs:null)
+ // Turn the short garden fronts along the two side boundaries.
+ // These additions have no receiver slots in the original daylight bake.
+ if(fitted)for(const [s,d,corner,end] of [[513,-7.76,515.6,-28.2],[535,-7.7,535,-29]]){
+   const turn=station(corner,d)
+   if(s!==corner)buildSpan(revised,station(s,d),turn,'wire',1.22,false)
+   const rear=station(corner,end)
+   for(const [a,b] of clearSpans(turn,rear)??[[turn,rear]])buildSpan(revised,a,b,'wire',1.22,false)
+ }
  residential=false
  P.zone(0)
  sarGardens(P,strip,fence,tree)
