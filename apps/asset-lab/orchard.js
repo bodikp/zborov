@@ -66,7 +66,7 @@ async function growAll(forms, cpu, signal, progress) {
 async function surfaces(forms, cpu, loadTexture) {
   const mats = new Map();
   async function map(kind, name) {
-    const t = await loadTexture('./orchard/' + kind + '-' + name + '.webp');
+    const t = await loadTexture('./street/' + kind + '-' + name + '.webp');
     t.colorSpace = T.SRGBColorSpace;
     if (name === 'bark') t.wrapS = t.wrapT = T.RepeatWrapping;
     t.anisotropy = 4;
