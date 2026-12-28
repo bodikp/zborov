@@ -243,10 +243,10 @@ export function vehicle(key,animate=false){
         rod([x,.35,.035*s],[x,.35,.04*s],.033,steel);
         const dropout=[x,.35,s*.052];
         if(rear){
-          rod(dropout,seat,.008,enamel);
-          rod(dropout,crank,.011,enamel);
+          rod(dropout,[-.157,.833,s*.021],.008,enamel);
+          rod(dropout,[0,.292,s*.038],.011,enamel);
           rod(dropout,[-.64,.773,s*.067],.005,steel);
-          rod(dropout,[-.821,.469,s*.015],.003,steel);
+          rod(dropout,[-.821,.469,s*.03],.003,steel);
         }else{
           rod(dropout,[.54,.477,s*.047],.008,enamel,.012);
           rod([.54,.477,s*.047],[.45,.736,s*.035],.012,enamel,.017);

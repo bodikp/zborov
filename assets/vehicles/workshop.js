@@ -213,14 +213,14 @@ export function buildVehicle(key,moving=false){
     }
   }
   function bed(x0,x1,y,h,rails=false){
-    const mid=(x0+x1)/2,len=x1-x0,d=w-.09;
+    const mid=(x0+x1)/2,len=x1-x0,d=cart?w-.309:w-.09;
     if(type==='tipper')action('Tip bed','z',.53,x0,y,0);
     box(mid,y,0,len,.11,d*2,steel);
     for(let j=-4;j<=4;j++)box(mid,y+.068,d*j/4.55,len,.036,d*.21,wood);
     for(const s of sides){
       for(let i=0;i<5;i++)box(x0+.04+(len-.08)*i/4,y+h/2,s*d,.055,h+.12,.05,steel);
       if(!rails)for(let i=0;i<4;i++)box(mid,y+.12+h*(i+.5)/4,s*(d-.05),len,h/4-.009,.051,cart?wood:paint);
-      box(mid,y-.09,s*(truck?.617:trailer?.51:d-.07),len,.075,.1,black);
+      box(mid,y-.09,s*(truck?.617:trailer?.51:cart?.369:d-.07),len,.075,.1,black);
     }
     joint='';
     if(!rails){
@@ -261,7 +261,7 @@ export function buildVehicle(key,moving=false){
     rod([x,y,z-.17],[x,y,z+.17],.014,steel);
   }
   if(cart||trailer){
-    const deck=trailer?2*R+.083:R+.22;
+    const deck=trailer?2*R+.083:R+((type==='market'||type==='timber')?.335:.22);
     for(const [x,a] of axles)for(const s of sides){
       rod([x-.46,deck-.09,s*.36],[x,a+.023,s*.36],.034,steel);
       rod([x,a+.023,s*.36],[x+.46,deck-.09,s*.36],.034,steel);
@@ -308,7 +308,8 @@ export function buildVehicle(key,moving=false){
       rod([end-.19,trailer?.56:.72,s*(trailer?.08:.39)],[end,trailer?.54:.72,s*(trailer?.04:.39)],.044,steel);
     }
     if(type==='carriage'||type==='gig'){
-      box(0,deck,0,L,.14,W-.43,paint,.05);
+      box(0,deck,0,L,.14,W-(B?.698:.43),paint,.05);
+      if(B)box(0,deck+.103,0,L,.067,W-.43,paint,.02);
       for(const x of B?[.76,-.72]:[0])chair(x,deck+.23,0,W-.58);
       for(const s of sides){
         box(0,deck+.18,s*(w-.235),L-.2,.29,.074,paint,.03);
@@ -324,15 +325,15 @@ export function buildVehicle(key,moving=false){
         }
       }
       if(B)box(-.8,H-.064,0,1.56,.128,1.22,black,.056);
-    }else bed(-l,l,deck,type==='market'?.397:trailer?.401:.67,type==='timber');
+    }else bed(-l,l,deck,type==='market'?.397:trailer?.401:.555,type==='timber');
     if(type==='market'){
       for(let i=0;i<6;i++){
         const x=-l+.048+(L-.6)*i/5;
         const pts=Array.from({length:23},(_,j)=>V([x,H-.63+.586*Math.sin(j*pi/22),.628*Math.cos(j*pi/22)]));
         part(new T.TubeGeometry(new T.CatmullRomCurve3(pts),24,.019,7),wood);
         for(const s of sides){
-          rod([x,deck+.13,s*.66],[x,H-.63,s*.628],.019,wood);
-          rod([x,deck+.346,s*.743],[x,1.41,s*.688],.008,seat);
+          rod([x,deck+.13,s*.493],[x,H-.63,s*.628],.019,wood);
+          rod([x,deck+.346,s*.496],[x,1.41,s*.688],.008,seat);
         }
       }
       // Canvas hangs between the six bows, with shallow diagonal wrinkles.
