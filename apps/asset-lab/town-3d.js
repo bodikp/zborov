@@ -129,7 +129,7 @@ export async function town3D(context,base,year){
         joint.rotation.z=-(c.s??0)/r;
         if(b&&!obj.joints.axle&&!obj.joints.fork)joint.rotation.y=-Math.atan2(b*k,1-z*k);
       }
-      if(obj.joints.axle)obj.joints.axle.rotation.y=-Math.atan(2*k);
+      if(obj.joints.axle)obj.joints.axle.rotation.y=-Math.atan(obj.base*k);
       obj.kit.set('Headlights',night?1:0);
       obj.kit.set('Brake lights',c.brake?1:0);
       obj.kit.set('Indicators',c.turn&&Math.floor((c.s??0)*.55)%2?1:0);

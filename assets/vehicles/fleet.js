@@ -1,3 +1,4 @@
+import {coachwork} from './coachwork.js';
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -221,19 +222,25 @@ export function motorVehicle(key,moving=false){
     for(let j=0;j<90;j++)perimeter.push([s*nose*(1-j/45),s*W]);
     for(let j=0;j<40;j++)perimeter.push([-s*nose,s*W*(1-j/20)]);
   }
-  const roof=new T.PlaneGeometry(1,1,perimeter.length,14);
-  const rp=roof.attributes.position;
-  for(let i=0;i<rp.count;i++){
-    const [x,z]=perimeter[i%(perimeter.length)];
-    const a=Math.floor(i/(perimeter.length+1))*pi/28;
-    const [u,,v]=skin(x,lintel,z);
-    const roll=(1-Math.cos(a))*(modern?.135:van?.115:ro?.866:.597);
-    const longitudinal=ro&&u<0?1.37*roll:roll;
-    rp.setXYZ(i,u*(1-longitudinal/nose),lintel+(top-lintel)*Math.sin(a),v*(1-roll/W));
+  if(ro){
+    add(coachwork('ro_crown'),cream);
+    glass.opacity=.195;
+    paint.roughness=.32;
+  }else{
+    const roof=new T.PlaneGeometry(1,1,perimeter.length,14);
+    const rp=roof.attributes.position;
+    for(let i=0;i<rp.count;i++){
+      const [x,z]=perimeter[i%(perimeter.length)];
+      const a=Math.floor(i/(perimeter.length+1))*pi/28;
+      const [u,,v]=skin(x,lintel,z);
+      const roll=(1-Math.cos(a))*(modern?.135:van?.115:ro?.866:.597);
+      const longitudinal=ro&&u<0?1.37*roll:roll;
+      rp.setXYZ(i,u*(1-longitudinal/nose),lintel+(top-lintel)*Math.sin(a),v*(1-roll/W));
+    }
+    roof.computeVertexNormals();add(roof,van?paint:cream);
+    const cap=range(perimeter.length,i=>new T.Vector2(rp.getX(rp.count-1-i),rp.getZ(rp.count-1-i)));
+    patch(new T.Shape(cap),(x,z)=>[x,top,z],van?paint:cream);
   }
-  roof.computeVertexNormals();add(roof,van?paint:cream);
-  const cap=range(perimeter.length,i=>new T.Vector2(rp.getX(rp.count-1-i),rp.getZ(rp.count-1-i)));
-  patch(new T.Shape(cap),(x,z)=>[x,top,z],van?paint:cream);
   loop(perimeter.map(([x,z])=>skin(x,lintel,z,.009)),.013*scale,chrome);
   box([0,bottom+.155,0],length-.73,.31,width-1.29,dark);
   box([0,radius+clearance+.01,0],length-.54,.048,width-.14,dark);
@@ -709,8 +716,8 @@ export function motorVehicle(key,moving=false){
     }
   }
   const gy=van?.621:karosa?1.218:trolley?1.021:ro?1.013:.991;
-  const gw=van?.977:trolley?.335:karosa?1.53:ro?1.075:1.214;
-  const gh=van?.197:trolley?.104:karosa?.207:ro?.703:.652;
+  const gw=van?.977:trolley?.335:karosa?1.53:ro?.958:1.214;
+  const gh=van?.197:trolley?.104:karosa?.207:ro?.768:.652;
   const gr=rto?.263:van?.076:.045;
   if(!van)face(1,0,gy,gw+.059,gh+.059,gr+.024,chrome,trolley?.036:.025);
   face(1,0,gy,gw,gh,gr,dark,.039);
@@ -721,15 +728,15 @@ export function motorVehicle(key,moving=false){
       const z=gw/2-gr+Math.sqrt(Math.max(0,gr*gr-a*a));
       bar(end(1)(-z,y,.054),end(1)(z,y,.054),van?.0045:ro?.011:.009,ro||rto?chrome:dark);
     }
-    if(ro)box([nose+.063,gy,0],.041,gh,.105,dark);
+    if(ro)box([nose+.063,gy,0],.041,gh,.123,dark);
     if(rto)for(let j=-5;j<=5;j++){
       const z=j*.1;
       bar(end(1)(z,gy-.287,.058),end(1)(z,gy+.287,.058),.009,chrome);
     }
     if(ro){
-      face(1,0,1.45,.74,.166,.02,chrome,.028);
-      face(1,0,1.45,.714,.136,.012,cream,.037);
-      letters('SKODA',1,1.45,.019,paint,.053);
+      face(1,0,1.478,.689,.129,.02,paint,.028);
+      face(1,0,1.478,.667,.115,.012,paint,.037);
+      letters('SKODA',1,1.478,.019,chrome,.053);
       for(const t of sides){
         for(let j=0;j<7;j++)bar([nose+.062,.688,t*(.046+.065*j)],[nose+.062,1.344,t*(.046+.065*j)],.005,steel);
         box([nose+.068,1.02,t*.044],.011,.68,.009,chrome);
@@ -874,6 +881,7 @@ export function motorVehicle(key,moving=false){
   }else{
     for(const x of van?[]:karosa?[3.26,.87,-1.54,-3.79]:[front-.4,rear+.5]){
       const rise=height-top;
+      if(ro)box([x,top-.035,0],.786,.067,.804,cream,.03);
       box([x,top+.001,0],.841,.022,.852,dark,.011);
       box([x,top+rise*.45,0],.724,rise*.89,.723,steel,.008);
       box([x,height-.009,0],.792,.018,.822,cream,.008);

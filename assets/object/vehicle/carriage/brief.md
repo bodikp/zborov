@@ -13,4 +13,4 @@ target:
 
 Illustrative carriage for street traffic around 1910. Inspect both flanks, both ends, roof and obliques at 6–20 m. Check stance, steering clearance, materials, access and road contact.
 
-Working design envelope of 3.22 × 1.62 × 2.23 m, with 2.05 m between reference axles. The nominal envelope excludes projecting hardware, shafts and hitches. Paint choices are illustrative. Check the variant limits in [the evidence register](evidence.json).
+Working design envelope of 3.22 × 1.62 × 2.23 m, with 2.31 m between reference axles. The nominal envelope excludes projecting hardware, shafts and hitches. Paint choices are illustrative. Check the variant limits in [the evidence register](evidence.json).

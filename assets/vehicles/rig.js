@@ -23,6 +23,8 @@ export function rig(key,track){
   }
   const joints={},wheels=[],lights=[];
   const wagon=key==='wagon',bike=key==='roadster';
+  // A carriage steers the whole front bolster and shafts about one kingpin.
+  if(key==='carriage')joints.axle=pivot(body,length/2-over,spec.r);
   if(wagon){
     joints.axle=pivot(body,1,.41);
     joints.pole=pivot(joints.axle,0,.1);
@@ -69,7 +71,7 @@ export function rig(key,track){
     root.position.set(p.x,0,p.z);
     root.rotation.y=-p.a;
     const steer=Math.atan(base*p.k);
-    if(wagon)joints.axle.rotation.y=-steer;
+    if(joints.axle)joints.axle.rotation.y=-steer;
     if(bike){
       joints.fork.rotation.y=-steer;
       joints.crank.rotation.z=-(p.d+lap*track.end)*.043/(.35*.1);
@@ -91,11 +93,11 @@ export function rig(key,track){
     for(const {joint,r,z,b,arc} of wheels){
       const distance=T.MathUtils.lerp(arc[p.lo],arc[p.lo+1],p.fraction)+lap*arc.at(-1);
       joint.rotation.z=-distance/r;
-      if(b&&!bike&&!wagon)joint.rotation.y=-Math.atan2(b*p.k,1-z*p.k);
+      if(b&&!bike&&!joints.axle)joint.rotation.y=-Math.atan2(b*p.k,1-z*p.k);
     }
     const braking=p.acceleration*Math.sign(p.speed)<-.45*track.scale||Math.abs(p.speed)<.001;
     for(const lamp of lights)lamp.emissive.setHex(braking?0xfa1606:0);
     return {...p,steer,braking};
   }
-  return {root,body,wheels,drive,length,rear,joints,kit};
+  return {root,body,wheels,drive,length,rear,base,joints,kit};
 }

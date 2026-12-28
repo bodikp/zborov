@@ -20,7 +20,7 @@ const rows={
   tatra:['Tatra 111',1955,'lorry',8.55,2.50,2.57,4.8,1.14,.545,0x666b4e],
   trailer:['Farm trailer',1955,'trailer',3.9,1.86,1.406,2.46,.72,.401,0x446a54],
   sk1200:['Škoda 1200',1955,'saloon',4.5,1.68,1.52,2.685,.82,.34,0x6e8796],
-  carriage:['Passenger carriage',1910,'carriage',3.22,1.62,2.23,2.05,.56,.465,0x332d30,.595],
+  carriage:['Passenger carriage',1910,'carriage',3.22,1.62,2.23,2.31,.497,.43,0x182139,.55],
   market:['Covered market wagon',1910,'market',3.4,1.61,2.35,2.21,.6,.46,0x976333,.565],
   gig:['Two-wheel horse cart',1910,'gig',1.98,1.47,1.56,0,1,.57,0x765235],
   timber:['Timber wagon',1910,'timber',4.6,1.76,1.52,3.13,.67,.45,0x674934,.56],
