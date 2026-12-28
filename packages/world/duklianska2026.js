@@ -1,8 +1,8 @@
 // Street assembly from the original survey, before the village solver
 // substitutes authored shapes. Dimensions and stationing are in EPSG 8353.
 import {ShapeUtils,Vector2} from 'three'
-import {frame,facade,roof} from '../../assets/architecture/components.js'
-import {H} from './land.js'
+import {frame,facade,roof,downpipe} from '../../assets/architecture/components.js'
+import {H,pavedHeight} from './land.js'
 import {at} from './atlas.js'
 
 import source from '../../places/sk/localities/zborov/geo/source.json' with {type:'json'}
@@ -64,7 +64,7 @@ for(const p of properties.values()){
 // with the full rectangle of an annex. Shifts are local right / forward, m.
 // Number : family, optional width, depth, shifts, dormer count.
 const aerial={
- 1:['hip'],2:['hip'],3:['eaves'],4:['eaves',14.4,8.35,-.85,-1.2],6:['eaves',17.4,9.6,-1.7,-.6],
+ 1:['row'],2:['row'],3:['eaves'],4:['eaves',14.4,8.35,-.85,-1.2],6:['eaves',17.4,9.6,-1.7,-.6],
  7:['eaves'],8:['eaves'],
  10:['hip'],11:['hip'],12:['hip'],13:['hip'],14:['hip'],15:['hip'],
  16:['hip'],17:['hip'],18:['hip'],19:['hip'],
@@ -72,6 +72,15 @@ const aerial={
  26:['end',9,20,1.9,0],27:['hip',14.1,10.45,.9,-.55],28:['wing',11.6,10.6,0,.8,0],
  29:['eaves',16.8,7.05,0,.58],30:['hip'],32:['end',8.1,11.4,0,.45],33:['eaves'],
  35:['hip'],36:['wing',13,11.8,0,-.6,0]
+}
+// PX-07 and adjacent frames, looking southwest. The openings run
+// left to right from the tree toward the junction. The map division
+// is less certain than the visible change of wall finish.
+const row={
+ 1:{views:['PX-963097d3','PX-07','PX-194c343d'],color:0xa8bdc1,foot:0xd7d4c7,
+    base:.23,door:.24,windows:[[.071,.68],[.474,1.23],[.835,1.22]],stacks:[.16,.68]},
+ 2:{views:['PX-963097d3','PX-07'],color:0xd7d7ce,foot:0x99a9bf,
+    base:.42,windows:[[.34,1.32],[.81,1.25]],stacks:[.55]}
 }
 for(const p of properties.values()){
  const [family,w=p.w,d=p.d,u=0,v=0,dormers]=aerial[p.number]??['hall']
@@ -89,6 +98,13 @@ for(const p of properties.values()){
    continue
  }
 
+ if(row[p.number]){
+   const [,r,g,b]=tones[id]
+   const house={id,width:w,depth:d,tone:(r<<16)+(g<<8)+b,origin:{tone:'roof25/'+id,width:'OSM/'+id},
+     finishes:{roof:'standing',wall:'render',frame:'white',plinth:'concrete'}}
+   Object.assign(p,{house,family,layout:row[p.number],eave:3.4,rise:height-3.4})
+   continue
+ }
  const choose=(part,...options)=>options[Math.floor(sample(id,part)*options.length)]
  const roof=colour==='red'?choose('roof','clay','standing'):colour==='rust'?'ribbed':
    colour==='graphite'?choose('roof','ribbed','standing'):'standing'
@@ -106,7 +122,7 @@ for(const p of properties.values()){
  const dimension=aerial[p.number].length>1?'orthophoto-2025/':'OSM/'
  const house=resolveBuilding({id,family,width:w,depth:d,finishes,values,
    sources:{width:dimension+id,depth:dimension+id}})
- // Street entrances remain assumptions. Keep party walls blind.
+ // Template entrances remain assumptions. Keep party walls blind.
  Object.assign(house.parts,{entry:'front',join:!!pair,stepFoot:.45})
  // The paired houses on the upper street share the ridge and have
  // differently finished slopes. Both front doors face the outer drive.
@@ -129,7 +145,7 @@ for(const p of properties.values()){
  const q=properties.get(p.pair)
  p.eave=q.eave=max(p.eave,q.eave)
  p.rise=q.rise=max(p.rise,q.rise)
- p.house.parts.pitch=2*p.rise/p.d
+ if(!p.layout)p.house.parts.pitch=2*p.rise/p.d
 }
 export const streetBuildings=new Map([...properties].map(([id,p])=>
  [id,[p.number,id,p.x,p.z,p.w,p.d,p.a,p.eave,p.rise]]))
@@ -138,13 +154,58 @@ export const streetBuildings=new Map([...properties].map(([id,p])=>
 // A survey-only call can omit the batch and discard the emitted faces.
 const toes=new Map()
 export function apron(p){
+ if(p.layout){
+   if(p.layout.door==null)return null
+   return at(...lotPoint(p,(p.layout.door-.5)*p.w,p.d/2+.34))
+ }
  if(!toes.has(p.id)){
    const [x,,z]=construct(p).entrance.apron
    toes.set(p.id,[x,z])
  }
  return toes.get(p.id)
 }
+// Share a single level datum across the party wall. Only the observed
+// door receives an approach, even though both halves remain selectable.
+function buildRow(p,batch,floor){
+ const {layout:f,w,d,eave,rise,house}=p
+ const toe=apron(p)??apron(properties.get(p.pair))
+ const y=batch?pavedHeight(...toe)+.036:0
+ const t=frame(batch??{quad(){}},(u,h,v)=>{
+   const [x,z]=at(...lotPoint(p,u,v))
+   return [x,y+h,z]
+ })
+ const front=t.at(0,0,d/2),back=t.at(0,0,-d/2,Math.PI)
+ const style={wall:'render',color:f.color,base:f.base,foot:f.foot,skirt:'render',
+   trim:f.color,frame:0xebe8e1,detail:true,seed:p.id}
+ const openings=f.windows.map(([u,width])=>({x:(u-.5)*w,y:1.64,w:width,h:1.38,
+   divisions:width>1?[.5]:[],sill:0xd4d0c4}))
+ let entrance
+ if(f.door!=null){
+   const x=(f.door-.5)*w
+   openings.push({kind:'door',x,y:1.19,w:1.03,h:2.1,frame:0x5b5350,depth:.22})
+   front.box('ashlar',0xb6ae9c,x,.027,.05,1.22,.226,.58)
+   entrance={point:front.point(x,.14,-.22),apron:front.point(x,0,.34)}
+   downpipe(front,w/2-.11,eave,.36)
+ }
+ facade(front,w,floor,eave,openings,style)
+ facade(back,w,floor,eave,[-.25,.25].map(u=>({x:u*w,y:1.62,w:1.25,h:1.36})),style)
+ const other=properties.get(p.pair)
+ const end=Math.sign((p.x-other.x)*cos(p.a)-(p.z-other.z)*sin(p.a))
+ const g=t.at(end*w/2,0,0,end*Math.PI/2)
+ facade(g,d,floor,eave,[],style)
+ g.polygon('render',f.color,[[-d/2,eave,0],[d/2,eave,0],[0,eave+rise,0]])
+ roof(t,{length:w,depth:d,front:eave,peak:eave+rise,trimEnds:0,ends:false,
+   over:.3,cover:house.finishes.roof,tone:house.tone,folds:p.id})
+ for(const u of f.stacks){
+   const x=(u-.5)*w,peak=eave+rise
+   t.box('courses',0x986d58,x,peak+.14,0,.52,1.24,.54)
+   t.box('masonryBase',0x5f5751,x,peak+.8,0,.65,.1,.67)
+   t.box('enamel',0x625958,x,peak-.12,0,.59,.4,.61)
+ }
+ return {entrance,openings}
+}
 export function construct(p,batch,floor=-.6){
+ if(p.layout)return buildRow(p,batch,floor)
  const {x,z,eave,rise,ring,house}=p
  const live=!!batch
  const y=batch?(house?H(...apron(p)):H(...at(...p.entry))):0

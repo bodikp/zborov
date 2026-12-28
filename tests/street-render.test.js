@@ -145,7 +145,8 @@ test('paving coordinates agree on both sides of a cut and upright fence grain fo
  assert(s>u)
 })
 
-import {properties,lotPoint,apron} from '../packages/world/duklianska2026.js'
+import frames from '../evidence/collections/zborov/images/panoramax.json' with {type:'json'}
+import {properties,lotPoint,apron,construct} from '../packages/world/duklianska2026.js'
 import source from '../places/sk/localities/zborov/geo/source.json' with {type:'json'}
 import {grid} from '../packages/world/atlas.js'
 
@@ -156,7 +157,9 @@ test('every Duklianska survey way resolves from the raw lot, with no intersectin
  assert.equal(homes.length,29)
  assert.equal(lots.filter(p=>p.height).length,15)
  assert.equal(homes.filter(p=>p.pair).length,14)
- assert.equal(new Set(homes.map(p=>p.house.template)).size,4)
+ const templates=homes.filter(p=>p.house.template)
+ assert.equal(templates.length,27)
+ assert.equal(new Set(templates.map(p=>p.house.template)).size,4)
  const corners=p=>p.house?[[1,1],[1,-1],[-1,-1],[-1,1]].map(([i,j])=>lotPoint(p,i*p.w/2,j*p.d/2)):p.ring
  for(const p of homes){
    assert.equal(p.house.origin.tone,'roof25/'+p.id)
@@ -179,11 +182,27 @@ test('every Duklianska survey way resolves from the raw lot, with no intersectin
    }
  }
 })
-test('current paths reach the template apron and both No. 28 gates are connected',()=>{
+test('the surveyed pair shares a ridge and only the blue wall has a visible entry',()=>{
+ const one=properties.get('51103352'),two=properties.get('51103351')
+ assert.equal(one.pair,two.id)
+ for(const p of [one,two]){
+   assert(!p.house.template)
+   assert(p.layout.views.length>=2)
+   for(const id of p.layout.views)assert(frames.some(f=>f.id===id&&f.source==='Panoramax'&&f.date==='2024-08-24'),id)
+   const {entrance,openings}=construct(p)
+   assert.equal(openings.filter(o=>!o.kind).length,p===one?3:2)
+   assert.equal(!!entrance,p===one)
+   if(entrance)assert.deepEqual(apron(p),[entrance.apron[0],entrance.apron[2]])
+   else assert.equal(apron(p),null)
+ }
+ const [x,z]=lotPoint(one,-one.w/2,0),[u,v]=lotPoint(two,two.w/2,0)
+ assert(Math.hypot(u-x,v-z)<.001)
+})
+test('current paths reach the entrance apron and both No. 28 gates are connected',()=>{
  const runs=accessPlan(true)
  const entries=runs.filter(r=>r.stairs)
- assert.equal(entries.length,properties.size)
- assert.deepEqual(new Set(entries.map(r=>r.stairs)),new Set([...properties.values()].map(p=>p.number)))
+ assert.equal(entries.length,properties.size-1)
+ assert.deepEqual(new Set(entries.map(r=>r.stairs)),new Set([...properties.values()].filter(p=>p.number!==2).map(p=>p.number)))
  for(const r of entries){
    const p=[...properties.values()].find(p=>p.number===r.stairs)
    const [x,z]=p.entry??grid(...apron(p)),[[a,b],[c,d]]=r.sections.at(-1)

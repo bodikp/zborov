@@ -123,11 +123,11 @@ for(const year of [1955,2026]){
       if(route==='duklianska'){
         const [number,,u,v,,,angle,eave,rise]=byId.get(id);
         const {s,side}=nearest(u,v);
-        const {house,height}=properties.get(id);
+        const {house,height,layout}=properties.get(id);
         const asset=h&&models[year][h.template].asset;
         const parameters=h&&{width:h.width,depth:h.depth,roof:finish.get(h.parts.material)};
         if(h)registry.resolve({asset,parameters});
-        return {...plot,route,asset,parameters,tone:h?.tone,toneSource:h?.origin.tone,materialSource:h?.origin.material,number,station:s,side,angle,eave:+eave.toFixed(2),rise:+rise.toFixed(2),
+        return {...plot,route,asset,parameters,...(layout?{views:layout.views,approaches:layout.door==null?0:1}:{}),tone:house?.tone,toneSource:house?.origin.tone,materialSource:h?.origin.material,number,station:s,side,angle,eave:+eave.toFixed(2),rise:+rise.toFixed(2),
           roofColour:tones[id]?.[0],surveyHeight:height,template:house?.template,finishes:house?.finishes,
           dimensionSource:house?.origin.width??'OSM/'+id};
       }

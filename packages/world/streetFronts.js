@@ -192,7 +192,7 @@ export function buildFronts(parts,{walls,fitted},library,upgrade,weather){
  }
  // Low planting under windows, never across an entrance or pavement.
  for(const p of properties.values()){
-   if(!p.house)continue
+   if(!p.house||p.layout)continue
    for(const side of [-1,1]){
      if(sample(p.id,'border'+side)<.27)continue
      const {s,side:d}=nearest(...lotPoint(p,side*p.w*.23,p.d/2+1.03))

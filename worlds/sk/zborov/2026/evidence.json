@@ -33,7 +33,7 @@
     {
       "id": "ZB-STREET-SURVEY",
       "use": "support",
-      "limits": "Duklianska route, surrounding mapped features and Panoramax views of the south frontage on Námestie Čsl. Arm. and the junction of Duklianska and Osloboditeľov in August 2024. See geo/fronts24.json for frame IDs. Address divisions, later changes and planting remain uncertain."
+      "limits": "Duklianska route, surrounding mapped features and Panoramax views of the south frontage on Námestie Čsl. Arm. and the junction of Duklianska and Osloboditeľov in August 2024. See geo/fronts24.json for the square and junction. PX-963097d3, PX-07 and PX-194c343d inform Duklianska 1–2. Address divisions, later changes and planting remain uncertain."
     }
   ]
 }

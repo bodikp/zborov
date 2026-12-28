@@ -23,10 +23,10 @@ The [production viewer](https://zborov-lab.bodikp.chatgpt.site/production.html#c
 | Námestie Čsl. Arm. | 24 | 13 | 11 | 23 |
 | SNP | 53 | 44 | 6 | 55 |
 | Šarišská | 36 | 34 | 1 | 39 |
-| Osloboditeľov | 14 | 14 | 0 | 15 |
-| Total | 127 | 105 | 18 | 132 |
+| Osloboditeľov | 14 | 13 | 1 | 14 |
+| Total | 127 | 104 | 19 | 131 |
 
-The other four records are the church, chapel, Šarišská 9 and the attached round volume at SNP 55. The first three have individual models. The last has no suitable independent entrance wall. Its cladding and glazing are inferred. The 132 approaches include 12 vehicle openings. An approach can share a courtyard with another. This count measures neither households nor legal rights of way.
+The other four records are the church, chapel, Šarišská 9 and the attached round volume at SNP 55. The first three have individual models. The last has no suitable independent entrance wall. Its cladding and glazing are inferred. The 131 approaches include 12 vehicle openings. An approach can share a courtyard with another. This count measures neither households nor legal rights of way.
 
 The [survey](../../../../places/sk/localities/zborov/survey.md) provides the footprint and terrain context. The original modern register has height estimates for 117 records. The 2025 roof sample table covers 124. The model also uses existing shell fits and local building annotations, so sampled colour does not prove a roof material and estimated heights can differ from model ridges. Street-facing details, inferred paths and garden boundaries need ground photography for verification.
 
@@ -51,7 +51,7 @@ The [street viewer](https://zborov-lab.bodikp.chatgpt.site/production.html#centr
 
 The shared approach system also serves 22 unnumbered residential buildings outside the chooser. In all, 709 buildings have 770 links to lanes, including 68 vehicle openings. Each generated vehicle opening is at least 2.4 m wide and the approach strip is at least as wide as the opening. At 12 cm intervals the collision walker made 76,370 moves without obstruction. It stops within 53 cm of the opening. The check covers each approach centreline and both camera poses, with pedestrian placement tested at eye level. It does not test vehicle turning space, interior access or ownership. Across 143,624 paving quads the sampled triangle centres and edge midpoints cleared the terrain. These results do not prove an accessible grade.
 
-The four-street table includes the later Námestie work below. Duklianska retains its separate 30-site fit and access checks. The 29 template houses there and the 105 template placements in the table still need individual review against the L2 goal. The remaining mapped structures include outbuildings, joined volumes and simple shells. A mapped building is not necessarily a separate dwelling. A connected approach establishes a plausible entrance, without establishing its historical position. Gates, inferred garden divisions, planting and front details remain uncertain.
+The four-street table includes the Námestie and junction work below. Duklianska retains its separate 30-site fit and access checks. The 27 template houses there and the 104 template placements in the table still need individual review against the L2 goal. The remaining mapped structures include outbuildings, joined volumes and simple shells. A mapped building is not necessarily a separate dwelling. A connected approach establishes a plausible entrance, without establishing its historical position. Gates, inferred garden divisions, planting and front details remain uncertain.
 
 Run the wider private registered comparison with the same licensed inputs. The street sample chooses the first, middle and last entries in address order within each group. Add `--highlights` for the middle entries alone. Unsampled addresses retain their registered overhead comparison.
 
@@ -155,3 +155,9 @@ Compare the red, cream and grey stretches from the road. Only the cream section 
 Compared with bfef9cf, these two placements move from regional templates to recorded fronts. The remaining 1,712 modern placement records and all 210 records for 1955 agree. The 2026 village has 1,296 regional placements. Only one of the two new elevations carries a street number. The adjacent Duklianska 1–2 and the reverse face of Osloboditeľov 15 still use templates.
 
 The registered roof edges follow the diagonal frontage, with a discrepancy at the rear of 15 where the image shows more roof. The split into three surveyed footprints is more definite than the visible roof divisions. Keep the separate peak estimates of 6.90 m at 14, 6.62 m over the unnumbered frontage and 7.27 m at 15. Exact joints, later repairs, weathering and the rear extent remain uncertain.
+
+## Duklianska 1 and 2
+
+The [paired row](../../../../places/sk/localities/zborov/survey.md#duklianska-1-and-2) replaces two hip templates at fb3fb78. The registered overhead comparison shows the fitted main roof following the street edge. The tree at the northeastern end obscures the corner and the smaller covers behind the row remain unresolved. The two emitted roof halves meet at the same elevation. Check the three chimney silhouettes and the change of wall finish from across the street.
+
+The short path on the blue stretch reaches the single low step. The extra path and door on the pale stretch are gone. Number 2 has no confirmed entrance. The clean finish understates the unfinished plaster in PX-07. The 29 houses on Duklianska now comprise two individual layouts and 27 templates. The hall remains a separate model. Across the modern village 1,294 placements use regional templates. The other 1,712 modern placement records and all 210 historical records are unchanged from fb3fb78.

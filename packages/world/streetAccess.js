@@ -148,7 +148,9 @@ function currentAccess(){
        material:'paving',color:0xb4afa4,sections:[across(s,13.68,2.9),end]})
      continue
    }
-   const n=p.number,[u,v]=grid(...apron(p)),{s,side}=nearest(u,v),sign=Math.sign(side)
+   const toe=apron(p)
+   if(!toe)continue
+   const n=p.number,[u,v]=grid(...toe),{s,side}=nearest(u,v),sign=Math.sign(side)
    const normal=[Math.sin(p.a),Math.cos(p.a)]
    const landing=d=>[u+normal[0]*d,v+normal[1]*d]
    const end=[-.52,.52].map(k=>[u-sign*k*normal[1],v+sign*k*normal[0]])
@@ -259,7 +261,9 @@ function occupied(){
      lotPoint(p,x+i*w/2,z+j*d/2)))
    box(0,0,p.w,p.d)
    if(p.return)box(-(p.w+p.return.width)/2,(p.d-p.return.depth)/2,p.return.width,p.return.depth)
-   const [x,z]=grid(...apron(p))
+   const toe=apron(p)
+   if(!toe)continue
+   const [x,z]=grid(...toe)
    const u=(x-p.x)*Math.cos(p.a)-(z-p.z)*Math.sin(p.a)
    const v=(x-p.x)*Math.sin(p.a)+(z-p.z)*Math.cos(p.a)
    box(u,(p.d/2+v)/2,1.3,v-p.d/2)

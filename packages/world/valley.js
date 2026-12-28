@@ -227,7 +227,7 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
         }}:regionalBatch
         const result=construct(lot,batch,base)
         streetNumbers.add(lot.number)
-        if(lot.house)architecture.push({...lot.house,street:'Duklianska',tag:lot.tag,
+        if(lot.house?.template)architecture.push({...lot.house,street:'Duklianska',tag:lot.tag,
           entrance:result.entrance.point,camera:propertyPose(streetBuildings.get(id))})
         continue
       }
