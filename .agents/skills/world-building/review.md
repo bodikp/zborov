@@ -49,6 +49,8 @@ Use `npm run check:reviews -- assets/vegetation/tree/oak/review.md` with the rel
 
 ## World review record
 
+Before accepting a world, check each category against the [shared assets and templates](assembly.md#property-treatment). Verify reuse in the placement code and flag any world-specific geometry that substitutes for a compatible asset to save rendering time. Approach representative instances on and off the walk. Check that each retains its identity and reveals the expected detail up close.
+
 Use `review.md` beside `target.md` with `revision` and `achieved` as above, omitting `comparisons`. Identify the place and era, route, build, platform, settings, reviewer, actual visitor output and evidence. Explain what was tested, where it works, the first failure and what remains unvisited. Leave unsupported overall levels open.
 
 Compare a useful selection of [transferred landmark cameras](assembly.md#landmark-cameras-in-the-world) and additional world views with the full setting visible. State the source, placement, camera and result. Test L1 coverage beyond named exceptions. A recording can establish visible issues. It cannot establish how the controls feel. Separate asset defects, placement mistakes and evidence gaps. Flag changes needed in `asset-needs.md` for the assembly agent.

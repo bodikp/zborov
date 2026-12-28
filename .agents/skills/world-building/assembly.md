@@ -18,7 +18,9 @@ Read the current `target.md` for the place and era, relevant local findings and 
 
 The most specific exception wins. A landmark on a custom street retains its own brief. Preserve the property ID as treatment changes. Judge [accuracy, realism and coverage](SKILL.md#quality-goals) independently. Record actual treatment in the implementation and findings. An L1 substitute leaves an L2 or L3 goal open.
 
-Try the available parameters first. Improve shared assets or create a missing template when it unlocks coverage. Check other consumers before changing defaults. Build targeted landmarks through the same asset system. Where substantial work remains, continue with a credible substitute if appropriate and record the limitation.
+Before building each asset category, search the shared library and existing scenes. Reuse the highest-fidelity compatible asset or template regardless of property level or distance from the walk. Try its parameters first. Improve shared assets or create a missing template when it unlocks coverage. Check other consumers before changing defaults. Build targeted landmarks through the same asset system. If no compatible asset exists, document the [gap](#asset-needs) and any temporary substitute.
+
+L1–L3 describe reconstruction specificity. Assembly sets asset identity, parameters, placement and relationships. The [shared renderer](rendering.md) handles level of detail, instancing, batching, culling and impostors. If a scene is too costly, improve the shared renderer. Do not replace assets with simplified geometry in world code for performance. Even distant trees keep their species and specimen IDs.
 
 ## Asset needs
 
