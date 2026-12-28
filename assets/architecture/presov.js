@@ -8,7 +8,7 @@ import {lines} from '../../places/sk/localities/presov/lines.js';
 
 const pi=Math.PI, tau=pi*2;
 const iron=0x353532, stone=0xb09777, chalk=0xf4ead3, shadow=0x493327;
-const copper=0x477871, clay=0x913724, gold=0xbc9045;
+const copper=0x477871, clay=0x813328, gold=0xbc9045;
 
 export function edge(a,b){
   return wall(...a,Math.atan2(b[1]-a[1],b[0]-a[0]));
@@ -171,23 +171,67 @@ function face(batch,a,b,h,paint,trim,opening,panelled=false){
 }
 
 function clock(f,x,y,z){
-  function polar(i,r){return [x+Math.sin(i)*r,y+Math.cos(i)*r]}
+  const polar=(a,r,t=0)=>[x+Math.sin(a)*r+Math.cos(a)*t,y+Math.cos(a)*r-Math.sin(a)*t];
+  const ink=0x3d3129;
   f.box('skim',0xeee8d7,x,y,z,3.34,3.34,.12);
-  f.ring('metal',iron,x,y,z+.08,1.51,.065,48);
-  f.ring('metal',iron,x,y,z+.08,1.14,.036,48);
-  f.ring('metal',0x392e27,x,y,z+.083,.456,.926,44);
+  for(const r of [1.57,1.47,.993,.86])f.ring('metal',0x665047,x,y,z+.08,r,.028,64);
+  // The dial is pale with a dark centre and radial Roman hour marks.
+  for(let i=0;i<12;i++){
+    const a=tau*i/12,num=['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'][i];
+    let u=-Array.from(num,c=>c==='I'?.094:.192).reduce((a,b)=>a+b)/2;
+    for(const c of num){
+      const w=c==='I'?.094:.192;
+      const stroke=(p,q)=>f.strip('metal',ink,polar(a,1.064,u+p*w),polar(a,1.406,u+q*w),z+.088,.038);
+      if(c==='I')stroke(.5,.5);
+      else if(c==='X'){stroke(.08,.92);stroke(.92,.08)}
+      else{stroke(.5,0);stroke(.5,1)}
+      u+=w;
+    }
+    for(const s of [-1,1])f.strip('metal',0xa8855a,polar(a,.838),polar(a+s*.19,.48),z+.085,.031);
+  }
   for(let j=0;j<60;j++){
     const a=j*tau/60;
-    f.strip('metal',0xe3bc78,polar(a,j%5?1.4:1.13),polar(a,1.48),z+.09,j%5?.032:.111);
+    f.strip('metal',ink,polar(a,j%5?1.51:1.46),polar(a,1.57),z+.09,j%5?.02:.044);
   }
-  f.strip('metal',0xe3bc78,polar(-1,-.23),polar(-1,.91),z+.1,.126);
-  f.strip('metal',0xe3bc78,polar(1,-.28),polar(1,1.25),z+.102,.077);
-  f.ring('metal',gold,x,y,z+.113,.084,.13);
+  f.ring('metal',ink,x,y,z+.094,.346,.696,44);
+  for(const [j,a] of [-1,1].entries()){
+    const r=j?1.43:1.07,d=z+.128+j*.026;
+    f.strip('metal',gold,polar(a,-.38),polar(a,r),d,j?.049:.077);
+    const p=(k,t)=>[...polar(a,r*k,t),d+.006];
+    f.quad('burnishedSheet',0xe9be75,p(.61,0),p(.78,-.116),p(1,0),p(.78,.116));
+  }
+  f.ring('metal',gold,x,y,z+.177,.084,.13);
 }
 
+// Large sheets change colour across the south face of the main spire in
+// 131418389. The exact course count and distribution of repairs are inferred.
 function steeple(b,x,z,y,r,h){
-  turn(b,x,z,[[y,r*1.04],[y+.22,r*1.04,iron,'metal'],[y+.43,r,copper,'patinatedSheet'],
-    [y+h,.056,copper,'patinatedSheet'],[y+h+.18,.16,gold],[y+h+.46,.05,gold],[y+h+1,.035,iron]],8,pi/8);
+  const main=r>2;
+  turn(b,x,z,[[y,r*1.04],[y+.22,r*1.04,iron,'metal'],[y+.43,r,copper,'patinatedSheet']],8,pi/8);
+  const courses=main?34:13;
+  for(let i=0;i<8;i++){
+    const a=pi*i/4;
+    const f=elevation(b,wall(x,z,a));
+    const p=(t,u,d=0)=>{
+      const radius=r*(1-t)+.056*t;
+      return [u*radius*Math.sin(pi/8),y+.43+(h-.43)*t,radius*Math.cos(pi/8)+d];
+    };
+    for(let j=0;j<courses;j++){
+      const t=j/courses,v=(j+1)/courses,n=Math.max(1,Math.ceil(1.19*r*(1-t)));
+      const band=main&&j>=(i===0?15:17)+Math.round(1.6*Math.sin(i*13));
+      for(let k=0;k<n;k++){
+        const l=k*2/n-1,q=(k+1)*2/n-1;
+        const seed=79*i+37*j+53*k;
+        const oxide=Math.sin((k+.37*i)*.94)+Math.cos(j*.43+i);
+        const c=band?0x4e5152:oxide<-.54?0x79807a:oxide>.68?0xa9afa3:0x939e94;
+        const shade=.94+.059*Math.cos(seed*7)+.046*Math.sin(i+5*j);
+        f.quad('patinatedSheet',c,p(t,l),p(t,q),p(v,q),p(v,l),[shade*.81,shade*.82,shade,shade]);
+        f.quad('metal',0x35453e,p(t,l),p(t,l,.027),p(v,l,.027),p(v,l));
+      }
+      f.quad('patinatedSheet',0x475753,p(t,-1,.012),p(t,1,.012),p(t+.023/courses,1,.013),p(t+.023/courses,-1,.013));
+    }
+  }
+  turn(b,x,z,[[y+h,.056],[y+h+.18,.16,gold],[y+h+.46,.05,gold],[y+h+1,.035,iron]],8,pi/8);
   const f=elevation(b);
   f.box('metal',iron,x,y+h+.96,z,.06,.73,.06);
   f.box('metal',iron,x,y+h+1.08,z,.58,.066,.082);
@@ -209,6 +253,17 @@ export function buildMikulas(batch){
     }
   }
   for(const s of [-1,1])f.box('metal',0x624436,-3,h-.04,14*s,33,.137,.158);
+  // Small roof lights, chimney cap and the cross above the south porch.
+  for(const [x,d] of [[-12.9,11.64],[-3.31,10.87],[-1.9,.84]]){
+    const pt=(u,z,k)=>[x+u,29-(d+z)*11.3/14+k,d+z];
+    const cap=(w,k,c)=>f.quad('metal',c,pt(-w,w,k),pt(w,w,k),pt(w,-w,k),pt(-w,-w,k));
+    cap(.366,.059,0x744838);cap(.285,.093,0x353432);
+  }
+  {
+    f.box('metal',iron,-5.27,20.95,15.46,.054,1.14,.055);
+    f.box('metal',iron,-5.27,21.184,15.46,.643,.048,.06);
+    f.ring('metal',gold,-5.27,21.184,15.49,.081,.033,16);
+  }
   for(const s of [-1,1]){
     const d=elevation(b,wall(0,s*13.5,s>0?0:pi));
     for(const [y,w,t] of [[.76,1.52,.27],[1.61,.18,.42],[h-.36,.26,.38],[h-.12,.18,.57]])
@@ -372,11 +427,32 @@ export function buildMikulas(batch){
         1.23+k*.44,.31,.57+k*.215);
     }
     // Deep shadow behind the timber balustrade and a louvred spire dormer.
-    d.box('boards',0x584137,0,44.15,r-.31,10,2.55,.68);
-    for(const u of [-2.27,0,2.27]){
-      d.arch('boards',0x231d1c,u,43.5,r+.054,1.9,1.78,.44,.123,0x71584a,false);
-      d.box('boards',0x89725e,u,43.19,r+.44,2.14,.79,.22);
-      for(let j=-2;j<=2;j++)d.ring('carvedStone',0x412e24,u+j*.393,43.16,r+.564,.145,.079);
+    // Twin arcades and turned stone balusters on the clock gallery.
+    d.box('boards',0x372d28,0,44.15,r-.31,10,2.55,.68);
+    for(const s of [-1,1]){
+      const u=s*1.694;
+      d.arch('boards',0x211d1d,u,43.5,r+.055,3.164,1.786,.415,.129,0x77675b,false);
+      d.box('bandStone',0x978670,u,43.078,r+.374,3.34,.584,.317);
+      d.box('carvedStone',0x5e5248,u,43.433,r+.403,3.404,.111,.383);
+      for(const t of [-1,1]){
+        const v=u+t*.726;
+        d.ring('metal',0x463b34,v,43.096,r+.54,.243,.074,20);
+        for(const q of [-1,1])d.strip('metal',0x715c47,[v,42.86],[v+q*.68,43.37],r+.553,.032);
+      }
+    }
+    for(const u of [-3.327,0,3.327]){
+      for(const [y,w,h] of [[43.55,.436,.139],[43.694,.292,.142],[44.208,.194,.926],
+        [44.73,.262,.128],[44.84,.413,.097],[44.977,.483,.155]])
+        d.box('carvedStone',0x8e7f70,u,y,r+.319,w,h,w);
+    }
+    for(let k=-6;k<=6;k++){
+      const u=.498*k;
+      d.box('carvedStone',0x715949,u,42.579,r+.227,.271,.303,.584);
+      d.box('carvedStone',0x9e8d78,u,42.379,r+.179,.214,.112,.446);
+    }
+    for(const s of [-1,1])for(let i=0;i<4;i++){
+      const y=37.94+i*.763;
+      d.box('dressedCourse',i%2?0xcab69f:0xb39b80,s*(i%2?4.827:4.619),y,r+.027,i%2?.365:.752,.729,.093);
     }
     d.quad('patinatedSheet',0x34544c,[-1.74,46.12,5.1],[1.74,46.12,5.1],[0,49.28,4.63],[0,49.28,4.63]);
     d.arch('boards',iron,0,46.26,5.135,1.11,1.63,.55,.088,0x25372f,true);
@@ -409,7 +485,16 @@ export function buildMikulas(batch){
   b.part(name+'.spire');
   steeple(b,x,0,46.24,5.14,23.66);
   for(const u of [-4.31,4.31])for(const v of [-4.31,4.31]){
-    turn(b,x+u,v,[[42,.73],[43.11,1.1,iron],[45.6,1.1,0x564635],[46,1.23,iron]],8);
+    turn(b,x+u,v,[[41.63,.61],[42,.81,stone],[42.22,1.193,0x796656],
+      [42.41,1.25,0x514335],[42.66,1.16,0x897664],[43.01,1.14,0x9a8576],
+      [43.16,1.23,0x574a41],[43.31,1.14,0x8c7768],[45.61,1.14,0x6b5a49],
+      [45.8,1.224,0x85776a],[46,1.27,iron]],8,pi/8);
+    for(let i=0;i<8;i++){
+      const g=elevation(b,wall(x+u,v,i*pi/4));
+      g.arch('boards',0x262221,0,43.42,1.064,.562,1.65,.295,.073,0x9b8c79,false);
+      for(let j=0;j<5;j++)g.box('metal',0x63584d,0,43.63+j*.151,1.083,.57,.082,.071);
+      g.box('carvedStone',0xa79681,0,43.401,1.086,.79,.122,.172);
+    }
     steeple(b,x+u,v,46,1.22,7.78);
   }
 }

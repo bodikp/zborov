@@ -1,3 +1,4 @@
+import {terrace} from './presov-terrace.js';
 import {lawn,evergreen} from './presov-lawn.js';
 import {mineralSurfaces} from '../materials/presov-mineral.js';
 import {neptune} from './neptune.js';
@@ -123,6 +124,7 @@ function street(b){
     f.box('bandStone',0x8d8175,w/2,.04,4.27,w,.045,.21);
   }
   garden(b);
+  terrace(b);
   // PO-WM-53347076 and 21528514 show a break in the bed by the
   // entrance to No. 88. Keep the two approaches to the museum clear.
   const front=edge(...lines[86].line),side=elevation(b,front);

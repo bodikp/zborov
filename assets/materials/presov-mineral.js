@@ -93,6 +93,39 @@ export function squareSetts(n=1024){
   return finish(n,rgb,normal,ormh,height,extent);
 }
 
+// Round-cut clay over staggered joints. Account for the tile in the course
+// below when its upper surface is visible at the clipped corner of a tail.
+export function clayCourses(n=1024){
+  const rgb=new Uint8ClampedArray(n*n*4),normal=new Uint8ClampedArray(rgb.length);
+  const ormh=new Uint8ClampedArray(rgb.length),height=new Float32Array(n*n);
+  const extent=6;
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    const p=y*n+x,i=4*p,u=x/n,v=y/n;
+    const soot=field(u,v,7,9),salt=field(u,v,163,182),fine=grain(x,y)-.5;
+    const pitch=v*40+.022*salt+.048*field(u,v,10,34);
+    let row=Math.floor(pitch),col,across,lap;
+    for(let j=0;j<2;j++){
+      const a=30*u+.5*(row&1)+.011*salt;
+      col=(Math.floor(a)+30)%30;
+      across=Math.abs(a-Math.floor(a)-.5)*2;
+      lap=pitch-row-.37*(1-Math.sqrt(1-across*across));
+      if(lap>=0)break;
+      row--;
+    }
+    row=(row+40)%40;
+    const fire=grain(col,row+100)-.5;
+    const groove=Math.max(0,1-16*(1-across));
+    const gap=Math.max(0,1-11*lap);
+    const cloud=soot*19+salt*14+fine*10;
+    const tone=222+fire*39+cloud-52*groove-86*gap-12*across*across;
+    rgb[i]=tone;rgb[i+1]=tone-fire*29;rgb[i+2]=tone-fire*31;rgb[i+3]=255;
+    height[p]=8.1-7.2*lap+2*fire-2.5*groove-3.6*gap+cloud*.018;
+    ormh[i]=250-66*groove-88*gap;ormh[i+1]=201+24*fire+14*soot;
+    ormh[i+2]=91+height[p]*11;ormh[i+3]=255;
+  }
+  return finish(n,rgb,normal,ormh,height,extent);
+}
+
 function finish(n,rgb,normal,ormh,height,extent){
   // Central differences of the periodic millimetre height field.
   const sample=(x,y)=>height[((y+n)%n)*n+(x+n)%n];
@@ -126,16 +159,17 @@ export function mineralSurfaces(){
           Object.assign(mesh.material,cache.get(key).maps);
           continue;
         }
-        if(key!=='render'&&key!=='dressedCourse'&&key!=='graniteSetts')continue;
+        if(!['clay','render','dressedCourse','graniteSetts'].includes(key))continue;
         if(!cache.has(key)){
-          const tile=key==='graniteSetts'?squareSetts():mineralTile(key==='dressedCourse');
+          const tile=key==='clay'?clayCourses():key==='graniteSetts'?squareSetts():mineralTile(key==='dressedCourse');
           cache.set(key,{maps:surfaceMaps(tile),extent:tile.extent});
         }
         const {maps,extent}=cache.get(key);
         Object.assign(mesh.material,maps);
         mesh.material.normalScale.setScalar(key==='render'?1.44:1.06);
         // civicLibrary has already applied the 4.8 m sandstone repeat.
-        if(key==='render'||key==='graniteSetts'){
+        if(key==='clay')mesh.material.roughness=.86;
+        if(key!=='dressedCourse'){
           const uv=mesh.geometry.attributes.uv;
           for(let i=0;i<uv.array.length;i++)uv.array[i]*=span/(1000*extent);
         }
