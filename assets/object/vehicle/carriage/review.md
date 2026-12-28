@@ -1,5 +1,5 @@
 ---
-revision: 796c0b3e
+revision: 2f9c3c92
 achieved:
   accuracy: null
   realism: null
@@ -14,6 +14,12 @@ comparisons:
 [Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
 Use the Victoria images for the tub, seating, canopy and suspension. The earlier motorised derivative has little bearing on these parts.
+
+## Hood and apron at 2f9c3c92
+
+General judge v1, returning reviewer. Profile accuracy and realism remain 2 and 2 in both renderers. In Cycles the broad centre of the stay and the squared apron give away the construction. The blue-grey finish, rising worn seam and overlap at the tub agree better with the photograph. In WebGL the stay and apron are clearer. Repeating diagonal ripples in the upper leather stand out. The source shows a narrower iron and more irregular folds.
+
+The close-up repeats LS-VICTORIA-1. The [five hood marks](../../../../evidence/collections/living-streets/README.md#victoria-hood-fittings) guide the geometry. The 2161-frame wheel check cleared the body. Neither test establishes the whole-asset score.
 
 ## Targeted comparison at 796c0b3e
 
