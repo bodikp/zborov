@@ -436,8 +436,8 @@ export function motorVehicle(key,moving=false){
         const half=(u,y,d=0)=>{
           const q=Math.abs(u)/e;
           const rise=clamp((y-sill)/(lintel-sill));
-          const arch=(ro?.129:.085)*q**3.5*rise;
-          const lift=(ro?.028*q**2:s>0?.102+.011*q**2:.011*q**2)*(1-rise);
+          const arch=(ro?.023+.108*q**3:.085*q**3.5)*rise;
+          const lift=(ro?.052+.034*q**2:s>0?.102+.011*q**2:.011*q**2)*(1-rise);
           return f(u,y-arch+lift,d);
         };
         windowBay(half,t<0?-e:0,t<0?0:e,belt,lintel,false,cream,.009);
@@ -732,7 +732,10 @@ export function motorVehicle(key,moving=false){
         const tip=d=>vec(mount).addScaledVector(axis,d*scale).toArray();
         bar(tip(-.023),tip(.01),.081*scale,chrome,32);
         add(new T.SphereGeometry(.071*scale,32,16).scale(1,rto?1.34:1,1),amber,tip(.008));
-      }else if(ro)face(1,z,1.126,.12,.077,.026,amber,.054);
+      }else if(ro){
+        face(1,z,1.126,.084,.182,.04,chrome,.043);
+        face(1,z,1.126,.058,.154,.028,amber,.051);
+      }
       if(trolley){
         const f=end(1);
         panel(f,t>0?1.062:-1.175,t>0?1.175:-1.062,1.435,2.734,glass,.028,8);
@@ -760,21 +763,23 @@ export function motorVehicle(key,moving=false){
     }
   }
   const gy=van?.621:karosa?1.218:trolley?1.021:ro?1.013:.991;
-  const gw=van?.977:trolley?.335:karosa?1.53:ro?.958:1.214;
+  const gw=van?.977:trolley?.335:karosa?1.53:ro?.897:1.214;
   const gh=van?.197:trolley?.104:karosa?.207:ro?.768:.652;
   const gr=rto?.263:van?.076:.045;
   if(!van)face(1,0,gy,gw+.059,gh+.059,gr+.024,chrome,trolley?.036:.025);
   face(1,0,gy,gw,gh,gr,dark,.039);
   if(ro||rto||van){
-    for(let i=-5;i<=5;i++){
-      const y=gy+i*gh/12;
+    // Ten separate blade pairs on the visible core in IMHD 26127.
+    const rows=ro?10:11;
+    for(let i=0;i<rows;i++){
+      const y=gy+(i-(rows-1)/2)*gh/(rows+1);
       const a=Math.max(0,Math.abs(y-gy)-gh/2+gr);
       const z=gw/2-gr+Math.sqrt(Math.max(0,gr*gr-a*a));
       if(ro){
         // Blades terminate separately either side of the three centre ribs.
         for(const t of sides){
-          box([nose+.061,y,t*(z+.074)/2],.039,.024,z-.074,chrome,.009);
-          box([nose+.046,y-.014,t*(z+.074)/2],.013,.018,z-.074,steel);
+          box([nose+.063,y,t*(z+.071)/2],.041,.016,z-.071,chrome,.007);
+          box([nose+.046,y-.013,t*(z+.071)/2],.013,.011,z-.071,steel);
         }
       }else bar(end(1)(-z,y,.054),end(1)(z,y,.054),van?.0045:.009,ro||rto?chrome:dark);
     }
@@ -784,9 +789,30 @@ export function motorVehicle(key,moving=false){
       bar(end(1)(z,gy-.287,.058),end(1)(z,gy+.287,.058),.009,chrome);
     }
     if(ro){
-      face(1,0,1.478,.689,.129,.02,paint,.028);
-      face(1,0,1.478,.667,.115,.012,paint,.037);
-      letters('SKODA',1,1.478,.019,chrome,.053);
+      face(1,0,1.478,.576,.131,.02,steel,.028);
+      face(1,0,1.478,.562,.117,.012,paint,.037);
+      // Raised script on the narrow plate in IMHD 23011. Dimensions
+      // here describe the visible strokes, not a factory type specimen.
+      const stroke=(i,points)=>loop(points.map(([x,y])=>
+        end(1)((2-i)*.085-x*.058,1.472+y*.078,.054)),.0055,chrome,false);
+      stroke(0,[[.44,.35],[.27,.5],[-.27,.5],[-.47,.36],[-.47,.16],[-.31,.05],[.31,-.05],[.47,-.16],[.47,-.36],[.27,-.5],[-.27,-.5],[-.47,-.35]]);
+      stroke(0,[[-.28,.74],[0,.62],[.28,.74]]);
+      stroke(1,[[-.44,.5],[-.44,-.5]]);
+      stroke(1,[[.46,.5],[-.44,-.09]]);
+      stroke(1,[[-.18,.07],[.47,-.5]]);
+      stroke(2,range(25,j=>[.47*Math.sin(j*pi/12),.5*Math.cos(j*pi/12)]));
+      stroke(3,[[-.43,-.5],[-.43,.5],[.06,.5],[.32,.41],[.46,.23],[.46,-.23],[.32,-.41],[.06,-.5],[-.43,-.5]]);
+      stroke(4,[[-.51,-.5],[0,.5],[.51,-.5]]);
+      stroke(4,[[-.32,-.15],[.32,-.15]]);
+      // Rolled seam at the colour break and fasteners at the panel joints.
+      const edge=end(1);
+      loop(range(57,i=>edge((i-28)*W/28,1.552,.018)),.009,steel,false);
+      for(const side of sides){
+        for(const z of [.29,.617,.92])add(new T.SphereGeometry(.011,10,6),chrome,edge(side*z,1.551,.024));
+        const handle=range(17,i=>edge(side*(.743+.012*i),1.424+.009*Math.sin(i*pi/16),.034+.027*Math.sin(i*pi/16)));
+        loop(handle,.012,chrome,false);
+        for(const i of [0,16])bar(edge(side*(.743+.012*i),1.424,.011),handle[i],.015,steel);
+      }
       box([nose+.088,1.015,0],.013,.694,.014,chrome,.005);
       for(const t of sides){
         for(let j=0;j<7;j++)bar([nose+.062,.688,t*(.046+.065*j)],[nose+.062,1.344,t*(.046+.065*j)],.005,steel);
