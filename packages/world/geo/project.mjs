@@ -8,7 +8,8 @@ import {H} from '../land.js'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const out=process.argv[2],poses={}, round=a=>a.map(q=>+q.toFixed(4))
-const town=settlement(scene,{atlasReference:process.argv.includes('--atlas-reference'),recordFace(id,m,...v){
+const pitch={}
+const town=settlement(scene,{recordPitch(id,eave,before,after){pitch[id]={eave,before,after}},atlasReference:process.argv.includes('--atlas-reference'),recordFace(id,m,...v){
  const ring=v.map(([x,y,z])=>round(grid(x,z)))
  const height=v.map(p=>p[1])
  assert(height.every(Number.isFinite)&&ring.flat().every(Number.isFinite))
@@ -33,6 +34,8 @@ for(const [i,o] of plots.entries()){
  assert([x,z,o.w*Math.sqrt(k),o.d*Math.sqrt(k),o.a-angle].every((v,j)=>Math.abs(v-ref[j])<.00001))
 }
 console.log(plots.length,'stone groups with matching ground contacts')
+for(const {id,x,z} of e.accepted)if(pitch[id])pitch[id].ground=H(...at(x,z))
+fs.writeFileSync(out+'/pitch.json',JSON.stringify(pitch))
 const lots=process.argv.includes('--village')?villageLots:centreLots
 if(e.network)fs.writeFileSync(out+'/centre.json',JSON.stringify(lots.map(q=>({
  ...q,ring:e.accepted.find(b=>b.id===q.id)?.ring??q.ring,

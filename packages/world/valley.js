@@ -23,7 +23,7 @@ export const roofTones={red:0xb95743,rust:0x976353,silver:0xbdc1bf,zinc:0x84888b
 import * as T from 'three'
 import {at,grid,angle} from './atlas.js'
 import {H,hash,noise} from './land.js'
-import {old,modern} from './rooftops.js'
+import {old,modern,surveyHeights} from './rooftops.js'
 import {landmarks} from './heritage.js'
 import {pigment} from './landmarkFinish.js'
 import {painter,tint} from './villageCraft.js'
@@ -217,6 +217,16 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
       const sample=samples[id]?.[0]
       tone=F?.s?.[1]??roofTones[sample]??tone
       if(ht<3.1){e=2.3;rise=min(.68,d*.27)}
+      // The surveyed height includes the roof. Keep the actual door and
+      // storey clearances, then spend the remaining height on the pitch.
+      // A directly annotated roof or a separate model takes precedence.
+      if(currentStreet&&!F?.s?.[0]&&surveyHeights.has(id)){
+        const limit=surveyHeights.get(id)-e
+        if(limit>=.3&&limit<rise){
+          maps.recordPitch?.(id,e,rise,limit)
+          rise=limit
+        }
+      }
       const variant=maps.study?.variant(id)
       fitted(building,fine,{...p,id},e,rise,variant?.wall??face,tone,sample==='red'?'ceramic':sample?'metal':tile?'tile':'slate',barn,wood,detail,seed,r=>!collides(r),variant,regional,roofTones[sample])
       continue

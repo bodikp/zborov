@@ -61,3 +61,9 @@ mkdir -p exports/addresses
 node tools/render-street-live.mjs --village
 node tools/review-centre.mjs exports/addresses exports/site-zborov/media/survey exports/addresses.html exports/village-live
 ```
+
+## Above-ground roof heights
+
+The original [modern register](../../../../places/sk/localities/zborov/geo/modern.json) contains 899 height estimates. Compare each with the highest exported roof face above the terrain at the placement origin in the same model frame. This excludes chimneys. Previously the eaves and pitch were estimated separately, giving a median signed excess of 0.74 m. The assembly now limits the rise to the height remaining above the eaves on 793 ordinary roofs. The archive geometry and directly annotated roofs keep their separate fits. The atlas test compares each adjusted roof with its original horizontal face projections and checks its new height.
+
+The number differing by over 1 m fell from 200 to 18. Seven of the 18 are on Šarišská. A conservative screening check flagged possible canopy interference for 197 estimates, including three of the 18. It flagged mapped trees at least as tall as the registered height whose projected crown could touch the eaves, using a radius of 30% of tree height capped at 5 m. This cannot identify which surface produced a laser return. Agreement with an input does not establish accuracy against an independent measurement. The remaining 819 mapped records have no such register estimate, including the separately modelled landmarks. Do not assume the solver's height for an additional footprint was measured.

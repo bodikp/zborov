@@ -7,6 +7,9 @@ import river from '../../places/sk/localities/zborov/geo/water.json' with {type:
 // Keep the imported survey available to evidence consumers regardless of
 // module evaluation order. The solver edits both roads and building rows.
 const modern=structuredClone(inputSurvey)
+// The solver adds footprints and substitutes oriented boxes. Only the
+// original register has independent above-ground height estimates.
+export const surveyHeights=new Map(inputSurvey.b.map(([id,,,,,,h])=>[id,h]))
 export {modern,river}
 export const old={b:[],r:[]}
 function pick(x,z){return [x*1.004327-496.45,z*1.004327-681.75]}
