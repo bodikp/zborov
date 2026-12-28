@@ -1,5 +1,5 @@
 ---
-revision: 812a84b
+revision: b4e9975f
 achieved:
   accuracy: 2
   realism: 2
@@ -14,6 +14,12 @@ comparisons:
 [Brief](brief.md) · [Selected evidence](evidence.json) · [Reference limits and checks](../../../../evidence/collections/transport/README.md)
 
 Keep object.vehicle.ro as a parked exterior example in the Asset Lab. No local service, plate or chassis attribution is established.
+
+## Focused comparison at b4e9975f
+
+General judge v1. The returning reviewer inspected the unmarked views and eight exterior angles before reopening familiar sources and previous renders. The registered cameras, fit statistics and reproduction steps below apply. Street exterior **2 / 2 / 3**. No new independent source.
+
+In the 23720 crop, Cycles now distinguishes the recessed rear rim and projecting cap from the six front arms. The front casting still looks unusually flat and regular. WebGL also separates the two wheels and follows the window spacing. The repeating seats and flat glass remain more conspicuous than the wheel improvement. This oblique supports the recess but leaves its depth uncertain.
 
 ## Registered comparisons at 812a84b
 

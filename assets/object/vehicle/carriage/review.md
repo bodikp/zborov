@@ -1,5 +1,5 @@
 ---
-revision: d8c10ab
+revision: b4e9975f
 achieved:
   accuracy: null
   realism: null
@@ -14,6 +14,12 @@ comparisons:
 [Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
 Use the Victoria images for the tub, seating, canopy and suspension. The earlier motorised derivative has little bearing on these parts.
+
+## Focused comparison at b4e9975f
+
+General judge v1. The returning reviewer inspected the unmarked views and eight exterior angles before reopening familiar sources and previous renders. The registered cameras, fit statistics and reproduction steps below apply. Street exterior **2 / 2 / 3**. No new independent source.
+
+The LS-VICTORIA-1 profile supports irregular loss of blue paint and a gathered skirt. In Cycles the new wheel finish breaks up the solid rim, but the reference has longer exposed strips along the spokes and deeper folds under the seat. In WebGL the hood and opening line up with the seat. Scattered flecks, stiff cloth and the softer ground shadow remain visible. The museum example cannot establish wear in service in 1910.
 
 ## Registered comparisons at d8c10ab
 

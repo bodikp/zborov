@@ -135,3 +135,15 @@ Use LS-OCTAVIA-REJHA-01 to test the other side on a different car. This 23 May 2
 ### Victoria paint and gathered cloth
 
 In LS-VICTORIA-1, inspect the rear wheel at (2520,1355), 1080 × 970, and the lower seat at (1910,965), 1040 × 1070, in the original 3872 × 2592 frame. The rim has scattered light losses and long blue runs. A darker turned edge follows the folds of the mauve cloth. Both crops are construction evidence. The distribution of paint loss is procedural and deliberately milder than on the displayed example. The skirt folds, hem depth and colour are estimates. The photograph cannot establish wear on a working vehicle in Zborov.
+
+### Octavia front perspective sensitivity at b4e9975f
+
+Run `python tools/check-octavia-front.py a --sensitivity` and repeat for `b` and `rejha`. Compare the wheel fit with a diagnostic refit including the badge at a nominal 3 px uncertainty. Leave plate and near fog lamp out of both. Wheel RMS here uses individual coordinate residuals, counting both axes for a hub. The Lab separately reports mean point distance.
+
+| View | Yaw change | Outer radius mm | Wheel RMS px | Plate px | Lamp px |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Erben A | −1.37° | 238 → 244 | 1.10 → 0.98 | 11.80 → 6.14 | 8.60 → 3.99 |
+| Erben B | −2.05° | 237 → 242 | 1.11 → 1.09 | 11.41 → 2.52 | 11.87 → 7.43 |
+| Rejha 01 | +2.06° | 229 → 236 | 0.90 → 1.19 | 17.80 → 5.18 | 11.78 → 5.24 |
+
+Small yaw changes explain part of the apparent bumper extension while requiring larger fitted alloy radii. These radii are nuisance parameters. The diagnostic assumes the badge position is right and therefore cannot validate that position. All three checks have already been inspected. Retain the original cameras for scoring and the published overall length. A measured rim and an independently located body point would better constrain the perspective.
