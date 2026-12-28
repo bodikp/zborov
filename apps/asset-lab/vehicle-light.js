@@ -55,3 +55,18 @@ export function contactShadow(root,key){
   plane.renderOrder=-1;
   root.add(plane);
 }
+
+// Keep the same shadow extent and tyre contacts in the garage and photo views.
+export function vehicleGround(scene,renderer,light,root,key,size){
+  const reach=Math.max(size.x,size.y,size.z)*.78;
+  light.position.set(5,10,7).multiplyScalar(Math.max(1,reach*.32));
+  light.castShadow=true;light.shadow.mapSize.set(1536,1536);
+  Object.assign(light.shadow.camera,{left:-reach,right:reach,top:reach,bottom:-reach});
+  light.shadow.camera.updateProjectionMatrix();light.shadow.normalBias=.004;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+  const ground=new T.Mesh(new T.PlaneGeometry(60,60),new T.ShadowMaterial({opacity:.24}));
+  ground.rotation.x=-Math.PI/2;ground.position.y=-.002;ground.receiveShadow=true;
+  scene.add(ground);
+  contactShadow(root,key);
+  return ground;
+}
