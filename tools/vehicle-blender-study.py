@@ -38,6 +38,8 @@ for index, row in enumerate(shots):
     camfile = root / 'assets/object/vehicle' / key / 'cameras.json'
     if name.startswith('mont-'):
         camfile = collection / 'octavia-montelimar.json'
+    elif name == 'hajik':
+        camfile = collection / 'ro-hajik.json'
     v = read(camfile)[name]
     w, h = row['size']
     assert (w,h,row['source']) == (v['width'],v['height'],v['source'])
@@ -47,7 +49,7 @@ for index, row in enumerate(shots):
     scene.name = f"{index+1:02}  {row['name']}"
     scene.render.resolution_x, scene.render.resolution_y = w,h
     scene.render.resolution_percentage = 100
-    pose = 'boarding' if name == 'boarding' else key
+    pose = 'boarding' if v.get('actions', {}).get('Doors') else key
     if pose not in assets:
         bpy.ops.import_scene.gltf(filepath=str(models / (pose+'.glb')))
         assets[pose] = list(scene.objects)

@@ -77,6 +77,7 @@ for(const key of selection.length?selection:keys){
   if(!existsSync(cameras))continue;
   const poses=JSON.parse(readFileSync(cameras));
   if(key==='octavia')Object.assign(poses,JSON.parse(readFileSync('evidence/collections/living-streets/octavia-montelimar.json')));
+  if(key==='ro')Object.assign(poses,JSON.parse(readFileSync('evidence/collections/living-streets/ro-hajik.json')));
   for(const [id,v] of Object.entries(poses)){
     const root=v.actions?vehicle(key,true):body;
     setVehiclePose(root,v.actions);

@@ -14,6 +14,7 @@ const median=values=>{
 };
 for(const r of rows){
   const v=json(r.camera.startsWith('mont-')?'evidence/collections/living-streets/octavia-montelimar.json':
+    r.camera==='hajik'?'evidence/collections/living-streets/ro-hajik.json':
     'assets/object/vehicle/'+r.key+'/cameras.json')[r.camera];
   const [w,h]=r.size;
   if(v.source!==r.source||v.width!==w||v.height!==h)throw Error('Changed registration '+r.name);
@@ -23,7 +24,8 @@ for(const r of rows){
   r.crop=v.crop;
   r.original=v.original;
   if(r.key==='ro'){
-    r.url=r.camera==='boarding'?'https://imhd.sk/ba/media/gn/00002453/Prestup-z-elektri%C4%8Dky-na-autobus-%C5%A0koda-706-RO-39-pri-%C5%BDST-Vinohrady.jpg?4043604051':
+    r.url=r.camera==='hajik'?'https://imhd.sk/ba/media/gn/00002454/39-v-Ga%C5%A1tanovom-h%C3%A1jiku.jpg?80403341':
+      r.camera==='boarding'?'https://imhd.sk/ba/media/gn/00002453/Prestup-z-elektri%C4%8Dky-na-autobus-%C5%A0koda-706-RO-39-pri-%C5%BDST-Vinohrady.jpg?4043604051':
       'https://imhd.sk/ba/media/gn/00023720/Autobusy-%C5%A0koda-706-RO-a-jedna-z-prv%C3%BDch-bratislavsk%C3%BDch-RTO-%C4%8Diek.jpg?2193577250';
   }else{
     r.url=source.lab.preview;
