@@ -1,5 +1,5 @@
 ---
-revision: 2c948b2
+revision: 6d0849b
 achieved:
   accuracy: null
   realism: null
@@ -12,6 +12,10 @@ comparisons: []
 [Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
 Use the Victoria images for the tub, seating, canopy and suspension. The earlier motorised derivative has little bearing on these parts.
+
+## Step and upholstery at 6d0849b
+
+The returning reviewer confirmed that the broad front strap and narrow loop resolved the step issue. The quieter hood gathers read well at street distance. The cushion and skirt remain visible in Cycles and WebGL, although the skirt is flatter and more regular than the museum cloth. Eight views, two steering poses and the fitted profile showed no regression in entry, stance or contact. The full 2,161-pose wheel check passed again. The photo now informs the seat edge and strap and cannot independently verify them. The provisional exterior assessment remains **2 / 2 / 3**.
 
 ## Exterior check at 2c948b2
 
