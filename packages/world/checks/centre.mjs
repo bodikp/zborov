@@ -13,8 +13,10 @@ import cover from '../../../places/sk/localities/zborov/geo/yard25.json' with {t
 
 const world=buildWorld(hill),body=player(world)
 const below=new Set(),inverted=new Set()
+const stripes=new Set()
 let quads=0
 function recordPaving(id,...points){
+ if(id.startsWith('crossing/'))stripes.add(id)
  const [a,b,c,d]=points.map(p=>new Vector3(...p))
  for(const tri of [new Triangle(a,b,c),new Triangle(a,c,d)]){
    if(tri.getNormal(new Vector3()).y<.85)inverted.add(id)
@@ -27,6 +29,7 @@ function recordPaving(id,...points){
 }
 settlement(scene,{recordPaving},{clear(){},paint(){}}).select(2026)
 console.log({below,inverted,quads})
+assert.equal(stripes.size,7)
 world.setup(2026)
 const town=estates[2026],{access,borders}=town.network
 assert.deepEqual(centreStreets.map(s=>centreLots.filter(q=>q.street===s).length),[24,53,36,14])

@@ -2,6 +2,7 @@ import {burialGrounds} from './geo/gardens.js'
 import {plantPlots} from "./studio/plots.js"
 import {sarGardens} from './sariska.js'
 import {accessZone,gates,clearSpans,obstructs} from './streetAccess.js'
+import {onCourt} from './propertyNetwork.js'
 import {verge} from './verge.js'
 import {station,curbHeight as curb} from './roads.js'
 import {at} from './atlas.js'
@@ -164,7 +165,7 @@ export function detailStreet(maps,group,fences,tree){
   for(let j of [-1,1])P.face('plain',0xb9291e,[-.26,1.37+j*.24,.027],[.042,1.37+j*.24,.027],[.27,1.37,.027],[-.01,1.37,.027])
  }
  residential=fitted
- verge(P,strip,fence,tree,surface,fitted?obstructs:null)
+ verge(P,strip,fence,tree,surface,fitted?(p,r)=>onCourt(p,r)||obstructs(p,r):null)
  // Turn the short garden fronts along the two side boundaries.
  // These additions have no receiver slots in the original daylight bake.
  if(fitted)for(const [s,d,corner,end] of [[513,-7.76,515.6,-28.2],[535,-7.7,535,-29]]){

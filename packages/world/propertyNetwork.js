@@ -495,11 +495,27 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      finish()
    }
  }
- // Endpoints span the observed paint, including any skew across the
- // carriageway. Sample the terrain along and across each stripe.
+ // Keep the survey axis and pitch. A mapped lane may be narrower or
+ // offset from the photographed road. Trim to the named carriageway
+ // across the full stripe length so paint cannot run onto a verge.
  function stripes(painter){
-   for(const [street,a,b,width,count,condition] of crossings){
-     const across=perp(unit(sub(b,a))),n=Math.ceil(width/.32)
+   for(const [street,first,last,width,observed,condition] of crossings){
+     const along=unit(sub(last,first)),across=perp(along),n=Math.ceil(width/.32)
+     const lanes=nearby(mix(first,last,.5),roads,14).filter(q=>alignments[q.id][5]===street)
+     const length=mag(sub(last,first))
+     const inside=t=>{
+       for(let j=0;j<=n;j++){
+         const p=add(add(first,along,t),across,width*(j/n-.5))
+         if(!lanes.some(q=>distance(p,q.a,q.b)<=q.r-.18))return false
+       }
+       return true
+     }
+     let lo=0,hi=length
+     while(lo<hi&&!inside(lo))lo+=.05
+     while(hi>lo&&!inside(hi))hi-=.05
+     if(hi-lo<2)continue
+     const a=add(first,along,lo),b=add(first,along,hi)
+     const count=min(observed,Math.round(observed*(hi-lo)/length))
      const vertex=(t,j)=>{
        const [x,z]=at(...add(mix(a,b,t),across,width*(j/n-.5)))
        return [x,pavedHeight(x,z)+.034,z]
@@ -509,7 +525,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
        const start=2*i/(2*count-1),end=(2*i+1)/(2*count-1)
        const face=[vertex(start,j),vertex(start,j+1),vertex(end,j+1),vertex(end,j)]
        painter.quad('plain',color,...face,.94)
-       recordPaving?.('crossing/'+street,...face)
+       recordPaving?.('crossing/'+street+'/'+first,...face)
      }
    }
  }
