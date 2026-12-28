@@ -92,8 +92,8 @@
     },
     {
       "id": "VHC-IMHD-23720",
-      "use": "independent-check",
-      "limits": "Archival fleet grouping and a parked interurban body with a different door layout. Compare crown and glazing only."
+      "use": "support",
+      "limits": "Now a fitted construction view of the foreground RO. Guides the six broad left windows, narrower end panes, cab door and roof sheet. Cannot verify the unseen passenger side or the precise production series."
     },
     {
       "id": "VHC-IMHD-3099",
@@ -108,7 +108,7 @@
     {
       "id": "VHC-IMHD-26127",
       "use": "support",
-      "limits": "Damaged vehicle. Compare upper grille layout and windscreen only. Exclude the damaged bumper and any inference about the door mechanism."
+      "limits": "Damaged vehicle. Compare upper grille, windscreen, round mirrors and the rods above the centre post. Exclude the damaged bumper and any inference about the door mechanism."
     },
     {
       "id": "VHC-RO-SMOKOVEC",

@@ -97,7 +97,18 @@ for y,t in [(2.53,0),(2.554,.008),(2.691,.089),(2.816,.287),(2.91,.648),(2.958,.
             u=i*pi/12 if a*b>0 else (6-i)*pi/12
             pts.append((a*(x-r+r*cos(u)),y,b*(z-r+r*sin(u))))
     rings.append(pts)
-grid('ro_crown',rings,(.84,.722,.51),True,height=2.97)
+grid('ro_crown',rings,(.84,.722,.51),True,height=2.937)
+# The long raised cover seen edge-on in 2453 and 2454. Return its edges
+# into the crown. The underside and internal vent gear are inferred.
+rows=[]
+for x,drop in [(-4.084,.154),(-4.068,.054),(-4.04,.02),(-3.99,.016),
+               (-3.76,.003),(-3.54,0),(0,0),(3.62,0),(3.91,.008),
+               (4.01,.018),(4.052,.056),(4.065,.154)]:
+    rows.append([(x,2.97-dy-drop,z) for z,dy in [
+        (-.795,.244),(-.79,.139),(-.775,.123),(-.71,.105),
+        (-.435,.061),(-.21,.02),(-.073,0),(0,0),(.073,0),
+        (.21,.02),(.435,.061),(.71,.105),(.775,.123),(.79,.139),(.795,.244)]])
+grid('ro_cover',rows,(.74,.68,.54),gauge=.012,height=2.97)
 # Bonnet centre spine and diverging pressed creases, grille lip rolled under.
 rows=[]
 for u in [0,.022,.12,.38,.68,.87,.964,.996,1]:
