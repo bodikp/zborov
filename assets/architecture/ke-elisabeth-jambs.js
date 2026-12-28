@@ -68,29 +68,64 @@ export function jambFigure(f,x,y,d,h,index){
   }
 }
 
-// The straps branch from the OUTSIDE jamb of each door. Their scrolls
-// turn towards the central trumeau. Keep a clear line at the meeting edge.
+// KE-WM-64118206. The outer branches turn back towards the hinge,
+// while the inner stems run diagonally towards the centre of the doors.
+// The rectangular cut and small lock belong only to the left leaf.
 export function doorStraps(f,side){
-  const iron='metal',dark=0x312925,edge=0x564941;
+  const iron='metal',dark=0x443b39,edge=0x645752;
   const xy=(u,v)=>[side*(1.806-u),v];
-  for(const y of [.86,2.12,3.37]){
-    f.box(iron,dark,...xy(.693,y),.293,1.386,.039,.042);
-    for(let j=0;j<10;j++)f.ring(iron,edge,...xy(.066+.137*j,y),.319,.012,.021,8);
+  const stud=(u,y)=>{
+    f.box(iron,dark,...xy(u,y),.269,.026,.026,.054);
+    f.ring(iron,edge,...xy(u,y),.294,.014,.018,7);
+  };
+  function leaf(u,y,angle,size){
+    const a=cos(angle)*size,b=sin(angle)*size;
+    const point=(v,w,d)=>[...xy(u+a*v-b*w,y+b*v+a*w),d];
     for(const s of [-1,1]){
-      for(const [x,r] of [[.01,.387],[.527,.29],[.84,.226]]){
-        const vine=t=>xy(x+r*(1.25*t+.27*sin(PI*t)),y+s*r*(1.17*t-.211*sin(PI*t)));
-        moulding(f,iron,dark,vine,.301,.019,15,5);
-        const curl=t=>{
-          const a=t*PI*1.74,R=r*(.357-.261*t);
-          return xy(x+1.25*r+R*sin(a),y+s*(.813*r+R*cos(a)));
-        };
-        moulding(f,iron,dark,curl,.302,.014,19,5);
-        for(let k=1;k<6;k++)f.ring(iron,edge,...vine(k/6),.317,.012,.014,7);
-      }
+      const p=point(0,0,.277),q=point(.558,0,.301),r=point(1,0,.277);
+      const l=point(.184,s*.397,.278),m=point(.523,s*.261,.284),n=point(.74,s*.387,.276);
+      f.quad(iron,dark,p,l,m,q);
+      f.quad(iron,dark,q,m,n,r);
     }
   }
-  f.box(iron,edge,...xy(1.163,1.746),.293,.087,.269,.039);
-  f.ring(iron,0xa58a59,...xy(1.163,1.74),.331,.064,.018,16);
+  for(const y of [.787,2.179,3.521]){
+    f.box(iron,dark,...xy(.481,y),.266,.98,.077,.036);
+    for(const s of [-1,1]){
+      const p=(u,v)=>[...xy(u,y+s*v),.284];
+      f.quad(iron,dark,p(.945,0),p(.945,.038),p(1.413,.016),p(1.413,0));
+      const sprig=(u,v,a,b,c,d,angle,r=.013)=>{
+        const path=t=>xy((1-t)**2*u+2*t*(1-t)*a+t*t*c,y+s*((1-t)**2*v+2*t*(1-t)*b+t*t*d));
+        moulding(f,iron,dark,path,.269,r,12,5);
+        leaf(c,y+s*d,s*angle,.098);
+      };
+      const sweep=t=>xy(.072+.442*sin(t*PI*.74),y+s*.575*(1-cos(t*PI*.74))*.581);
+      moulding(f,iron,dark,sweep,.27,.026,16,6);
+      const [end,h]=sweep(1);
+      leaf(1.806-side*end,h,s*2.499,.131);
+      for(const t of [.24,.49,.79]){
+        const [x,v]=sweep(t);
+        stud(1.806-side*x,v);
+      }
+      sprig(.49,.422,.208,.624,.116,.394,-2.03);
+      sprig(.36,.493,.39,.305,.279,.292,-2.423);
+      sprig(.293,.084,.517,.255,.637,.18,-.652);
+      sprig(.626,.021,1.002,.488,1.194,.378,-.691,.022);
+      sprig(1.185,.381,1.36,.262,1.152,.207,-2.78);
+      sprig(.954,.288,.836,.539,.768,.356,-2.075);
+      sprig(.676,.067,.834,.185,.913,.111,-.622);
+      sprig(.997,.021,1.154,.053,1.231,.148,.701);
+    }
+    leaf(1.37,y,0,.147);
+    for(const u of [.064,.277,.545,.734,.927,1.137,1.351])stud(u,y);
+  }
+  for(const y of [1.48,2.881,4.164])for(let j=0;j<8;j++)stud(.109+j*.183,y);
+  if(side<0){
+    for(const u of [.683,1.522])f.pane('joinery',0x191416,...xy(u,1.382),.25,.012,2.49);
+    f.pane('joinery',0x191416,...xy(1.102,2.624),.25,.851,.014);
+    f.box(iron,dark,...xy(1.453,1.117),.271,.113,.262,.043);
+    f.box(iron,edge,...xy(1.341,1.134),.311,.234,.027,.046);
+    f.ring(iron,0xbdbbb2,...xy(.951,1.712),.288,.022,.02,12);
+  }
 }
 
 // KE-WM-53024365 and 11083245. A flat head bridges the two vertical

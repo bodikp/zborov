@@ -1,4 +1,14 @@
+import {entranceShadows} from './entrance-shadows.js';
 import {CatmullRomCurve3,Vector3} from 'three';
+
+// Keep one shadow projection per entrance. Moving the shadow camera
+// with each step would make the joints shimmer during the walk.
+const thresholds=[
+  {centre:[16,4,-9.5],radius:23},
+  {centre:[38.7,4,-25.4],radius:22},
+  {centre:[38.6,4,11.7],radius:21}
+];
+export const portalFocus=entranceShadows(thresholds);
 
 // Eye and point of interest in the MP-180 square frame. Follow the high
 // side of the south flight, keeping the rail and park on the left.
@@ -8,8 +18,8 @@ const keys=[
   [7,-7.5,16,9,-9.5,'West front'],[12.5,-9.52,16,3.2,-9.5],
   [10,-12.7,16,5.8,-10],[6,-19.5,17,16,-19],
   [7,-31,18.5,20,-24,'Žigmund Tower'],[14,-35,20,15,-26],
-  [22,-35,21,8,-27],[28,-34,34,10,-25],
-  [34,-32.5,38.7,7,-26,'North portal'],[38.65,-29.3,38.7,3,-26],
+  [22,-35,21,8,-27],[28,-33.1,34,10,-25],[31,-31.24,38.7,8,-26],
+  [35.25,-31.23,38.7,7,-26,'North portal'],[38.65,-29.3,38.7,3,-26],
   [42,-32,38.7,6,-26],[48,-36,39,16,-25],
   [57,-37,48,19,-19,'North choir'],[65,-33,57,17,-18],
   [71,-28,65,16,-15],[76,-21,68,14,-13],

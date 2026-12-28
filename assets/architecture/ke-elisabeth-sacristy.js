@@ -1,8 +1,9 @@
 // North sacristy, KE-WM-80649081. The two blocked openings have a
 // single rectangular vent between the surviving cusps. The upper arcade
 // has three openings per bay with the shallow roof visible behind.
+import {identify} from './ke-elisabeth-parts.js';
 import {elevation,wall,turn} from './stonework.js';
-import {cuspedArch,floralBoss,ogee} from './gothic.js';
+import {openQuatrefoil,cuspedArch,floralBoss,ogee} from './gothic.js';
 import {recessedBay,crocketedSpire,quatrefoilRail} from './ke-elisabeth-bays.js';
 
 const stone='dressedCourse',band='bandStone',carved='carvedStone';
@@ -110,14 +111,71 @@ export function sacristy(batch){
 
 // The short diagonal return has just two narrow shafts. Its parapet
 // changes back to the rounded four-lobed openings of the aisle.
+function pairedHead(f,span,y,rise,z){
+  for(const sign of [-1,1])cuspedArch(f,sign*span/4,y,z,span/2,.334,.043);
+  f.ring(carved,pale,0,y+rise*.486,z,.171,.07,16);
+}
+
 export function sacristyReturn(batch,f,w){
   recessedBay(f,{width:w,lo:.04,hi:11.974,sill:2.69,head:9.981,span:1.144,
-    rise:1.164,lights:2,depth:.408},(f,span,y,rise,z)=>{
-    for(const sign of [-1,1])cuspedArch(f,sign*span/4,y,z,span/2,.334,.043);
-    f.ring(carved,pale,0,y+rise*.486,z,.171,.07,16);
-  });
+    rise:1.164,lights:2,depth:.408},pairedHead);
   for(const y of [1.09,2.094,2.258,11.781,11.975,13.148])
     f.box(band,y>10?trim:base,0,y,.114,w,.156,.367);
   quatrefoilRail(f,w,3,12.559,.152);
   pier(batch,[56.42,-21.23,57.44,-22.73]);
+}
+
+// MP-180 ways 972295233–236, 242 and 243. The northeast projection
+// turns twice around the diagonal buttress. Its middle face looks out
+// towards Urban Tower. The narrow fold to the west is solid.
+const fold=[[55.85,-21.77],[54.015,-24.825,55.28,-26.13],
+  [50.89,-26.09,51.11,-27.68],[48.65,-25.53,48.63,-27.16],[44.05,-25.37]];
+
+function plinth(f,w,vent){
+  const course=.416;
+  for(let i=0;i<6;i++){
+    const y=(i+.5)*course;
+    const seam=((i%2?.27:-.16)+.062*Math.sin(i))*w;
+    for(const side of [-1,1]){
+      const end=side*w/2;
+      const tint=[0x958981,0x807b78,0xb6a694,0x726e6b,0xab9d92][(5+i+side)%5];
+      f.pane(stone,tint,(end+seam)/2,y,.009,Math.abs(end-seam)-.008,course-.008);
+    }
+  }
+  for(const y of [.217,2.411,2.556])f.box(band,base,0,y,.112,w,.134,.273);
+  if(!vent)return;
+  // The two low grilles in 80649081 have stepped rectangular surrounds.
+  for(const s of [-1,1]){
+    f.box(band,pale,s*.376,.847,.113,.134,1.133,.258);
+    f.box(band,trim,s*.304,.847,.179,.063,1.069,.113);
+    f.box(band,pale,0,.847+s*.507,.142,.997,.122,.306);
+  }
+  f.pane('metal',0x292728,0,.847,.027,.649,.958);
+  for(let j=-3;j<=3;j++)f.box('metal',0x47423f,j*.083,.847,.071,.027,.938,.043);
+}
+
+export function northProjection(batch){
+  const d=elevation(batch);
+  for(let j=1;j<fold.length;j++){
+    identify(batch,j===3?'exterior.aisles':'exterior.aisles.north.paired');
+    const [x,z]=fold[j-1],[X,Z]=fold[j],w=Math.hypot(X-x,Z-z);
+    const f=elevation(batch,wall((x+X)/2,(z+Z)/2,Math.atan2(Z-z,X-x)));
+    if(j===3)f.box(stone,pale,0,6,-.112,w,12,.224);
+    else recessedBay(f,{width:w,lo:.04,hi:11.985,sill:2.934,sillDrop:.357,
+      head:10.056,span:1.166,rise:1.17,lights:2,depth:.387},pairedHead);
+    plinth(f,w,j<3);
+    for(const y of [11.714,11.871,12.011,13.116])f.box(band,y<11.8?base:trim,0,y,.116,w,.141,.402);
+    const count=Math.max(2,Math.round(w/1.129));
+    for(let i=0;i<count;i++)openQuatrefoil(f,(i+.5-count/2)*w/count,12.564,.053,w/count,.988,.191,pale);
+    if(j<4)pier(batch,fold[j]);
+  }
+  // Cap only the area outside the old lean-to. The vault line and
+  // all existing room surfaces stay on the original inner chord.
+  identify(batch,'exterior.aisles');
+  const at=([x,z])=>[x,12.15,z];
+  const a=at(fold[0]),b=at(fold[1]),c=at(fold[2]),e=at(fold[3]);
+  const m=at([51.5,-26.18]),n=at([48.39,-24.95]);
+  d.quad('standing',0x61504a,a,b,m,m);
+  d.quad('standing',0x61504a,m,c,e,n);
+  d.quad('standing',0x61504a,n,e,at(fold[4]),at(fold[4]));
 }

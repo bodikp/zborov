@@ -164,3 +164,40 @@ test('only exterior carvings receive the shared Hlavná limestone at its 1.2 met
     }
   }finally{library.dispose()}
 });
+
+test('the north leaves have mirrored strap hinges but only the left leaf has a wicket',async()=>{
+  const {doorStraps}=await import('../assets/architecture/ke-elisabeth-jambs.js');
+  const {elevation}=await import('../assets/architecture/stonework.js');
+  const batch=construction(),group=new Group(),face=elevation(batch);
+  for(const side of [-1,1])doorStraps(face,side);
+  batch.finish(group);
+  const probe=(x,y)=>new Raycaster(new Vector3(x,y,1),new Vector3(0,0,-1))
+    .intersectObject(group);
+  for(const side of [-1,1]){
+    for(const y of [.787,2.179,3.521])assert.match(probe(side*1.26,y)[0].object.name,/metal$/);
+    const seam=probe(side*.741,2.624);
+    if(side<0)assert.match(seam[0].object.name,/joinery$/);
+    else assert.equal(seam.length,0);
+  }
+});
+
+test('the projecting northeast corner has two low grilles and a solid return',async()=>{
+  const {northProjection}=await import('../assets/architecture/ke-elisabeth-sacristy.js');
+  const group=new Group(),batch=construction();
+  northProjection(batch);
+  batch.finish(group);
+  for(const [x,z,dx,dz,low,high] of [
+    [54.9325,-23.2975,-3.055,1.835,'metal','glass'],
+    [52.4525,-25.4575,-1.265,3.125,'metal','glass'],
+    [49.77,-25.81,.56,2.24,'dressedCourse','dressedCourse'],
+    [46.35,-25.45,.16,4.6,'dressedCourse','glass']
+  ]){
+    const d=new Vector3(dx,0,dz).normalize();
+    for(const [y,key] of [[.784,low],[7.18,high]]){
+      const origin=new Vector3(x+d.z*.154,y,z-d.x*.154).addScaledVector(d,-3);
+      const hit=new Raycaster(origin,d,0,4).intersectObject(group)[0];
+      assert.equal(hit.object.name.split(' · ').at(-1),key);
+      if(key==='glass')assert(Math.abs(hit.distance-3.387)<.001);
+    }
+  }
+});

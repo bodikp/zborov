@@ -5,12 +5,13 @@ import {sample} from '../architecture/resolve.js';
 import {archedShops} from '../architecture/arched-shops.js';
 import {frontage,bed,plantTrees} from './urban.js';
 import {elevation,turn,wall,hip} from '../architecture/stonework.js';
+import {streetLamp} from '../architecture/street-lamp.js';
 import {pavingCut,landingEdges} from '../architecture/ke-elisabeth-steps.js';
 import {buildElisabeth,elisabeth} from '../architecture/ke-elisabeth.js';
 import {michaelId,buildMichael} from '../architecture/ke-michael.js';
 import {cathedralStone} from '../materials/kosice.js';
 import {civicLibrary} from '../materials/civic.js';
-import {trees,lawns,alzbetina} from '../../places/sk/localities/kosice/plan.js';
+import {trees,lawns,alzbetina,portalLamps} from '../../places/sk/localities/kosice/plan.js';
 import {houses,westShops} from '../../places/sk/localities/kosice/fronts.js';
 
 export const square={id:'ke-square',en:'Cathedral square',sk:'Hlavné námestie',year:2026,centre:[44,0,-9],size:200};
@@ -149,10 +150,9 @@ function landscape(b){
     const x=i<5?42+i*3.85:17+(i-5)*2,z=i<5?48+i*1.7:-74+(i-5)*1.7;
     bed(b,wall(x,z,.38),'ke-bed-'+i,i%3?'hedge':'bank');
   }
-  // The north threshold and the western approach are lit by
-  // individual iron lanterns, clear of the processional axis.
-  for(const [x,z] of [[29.72,-30.98],[46.94,-30.1],[10.61,-15.49],[10.5,-3.34]])
-    streetLamp(b,x,z);
+  // KE-WM-41185511 and 80649081 show a lower lantern around the
+  // entrances than along Alžbetina. Keep the street type below.
+  for(const [x,z] of portalLamps)streetLamp(b,x,z,3.19);
   for(let j=0;j<2;j++)for(let i=0;i<8;i++){
     const z=-91+i*23,x=(j?78:2)+z*.368;
     // The even spacing breaks by the chapel. KE-WM-54777435
@@ -195,26 +195,6 @@ function streetEnd(b,a){
 
 // Hexagonal iron standard. The panes narrow towards the foot. A second
 // profile around the hinge supports the flared cover and top finial.
-function streetLamp(b,x,z){
-  const lip=0x575446;
-  turn(b,x,z,[[0,.186],[.09,.187,iron,'metal'],[.131,.201,lip,'metal'],
-    [.173,.156,iron,'metal'],[.352,.149,iron,'metal'],[.811,.111,iron,'metal'],
-    [1.024,.118,lip,'metal'],[1.058,.137,iron,'metal'],[1.119,.098,iron,'metal'],
-    [1.148,.076,lip,'metal'],[3.574,.052,iron,'metal'],[3.646,.094,lip,'metal'],
-    [3.808,.059,iron,'metal'],[3.913,.141,iron,'metal'],[3.999,.093,lip,'metal']],12);
-  turn(b,x,z,[[3.976,.106],[4.048,.282,iron,'metal'],[4.098,.284,lip,'metal'],
-    [4.915,.407,0xd8cba6,'enamel'],[4.972,.458,iron,'metal'],[5.028,.499,lip,'metal'],
-    [5.061,.399,iron,'metal'],[5.214,.127,iron,'metal'],[5.282,.083,lip,'metal'],
-    [5.353,.059,iron,'metal'],[5.391,.069,lip,'metal'],[5.536,.009,iron,'metal']],6);
-  for(let k=0;k<6;k++){
-    const a=(2*k+1)*Math.PI/6,f=elevation(b,wall(x,z,a));
-    f.strip('metal',iron,[.275,4.051],[.407,4.948],.024,.054);
-    f.strip('metal',iron,[.275,4.051],[.407,4.948],-.024,.054);
-    f.box('metal',iron,.116,.639,0,.036,.677,.029);
-    f.strip('metal',lip,[.087,3.811],[.241,4.08],.007,.035);
-  }
-}
-
 // Use the same lines and depths to draw the Photo Lab station plan.
 export function* westernFronts(){
   for(const {side,start,end,...spec} of westShops){

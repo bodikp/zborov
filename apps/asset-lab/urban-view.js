@@ -1,3 +1,4 @@
+import {shadowRegion} from './entrance-shadows.js';
 import * as T from 'three';
 import {urbanSky} from './urban-sky.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -118,16 +119,13 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
       reflections.forEach(({mesh},i)=>{mesh.visible=visible[i]});
     }
   }
-  // Use the same depth budget for the whole walk. At an inspected
-  // threshold spend the texels on its surroundings, keeping the sun
-  // direction and near/far range so distant occluders still cast into it.
-  let tight=false;
+  // Reproject only when a threshold is crossed. Moving the sun and
+  // its target together keeps the direction of daylight unchanged.
+  let currentFocus;
   function focusShadow(wide=false){
-    if(!model.shadowFocus)return;
-    const focus=!wide&&controls.enabled&&model.shadowFocus(camera.position);
-    if(!focus&&!tight)return;
+    const focus=shadowRegion(model,camera.position,wide);
+    if(focus===currentFocus)return;
     const radius=focus?.radius??145,point=focus?.centre??centre;
-    if(sun.shadow.camera.right===radius&&sun.target.position.equals(new T.Vector3(...point)))return;
     const direction=sun.position.clone().sub(sun.target.position);
     sun.target.position.fromArray(point);
     sun.target.updateMatrixWorld();
@@ -136,7 +134,7 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
     sun.shadow.camera.updateProjectionMatrix();
     sun.shadow.normalBias=.048*radius/145;
     sun.shadow.bias=-.000066*radius/145;
-    tight=!!focus;
+    currentFocus=focus;
     renderer.shadowMap.needsUpdate=true;
   }
   function draw(){

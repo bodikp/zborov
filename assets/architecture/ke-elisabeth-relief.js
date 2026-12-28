@@ -64,38 +64,63 @@ function carving(f,x,y){
 
 export function judgment(f){
   const {robe,line,stroke,head}=carving(f,0,5.17);
-  // The lower frieze breaks from an upright procession to intertwined,
-  // falling bodies at the right. A second rank shows above the shoulders.
-  for(let j=0;j<14;j++){
-    const u=-1.22+j*.184,v=.809+.041*Math.cos(2*j);
-    line([u+.037,.291],[u,v-.078],.627,.086);
+  // KE-WM-11118762. The procession ends left of centre. A diagonal
+  // chain leads down over the slab to the jaws at the lower right.
+  for(let j=0;j<11;j++){
+    const u=-1.16+j*.221,v=.797+.057*Math.cos(2*j);
+    line([u+.037,.291],[u,v-.078],.627,.097);
     for(const s of sides)line([u,v-.127],[u+s*.091,v-.31],.641,.061,light);
-    head(u,v,.663,.887,j<8?1:-1);
+    head(u,v,.663,.887,j<6?1:-1);
   }
-  for(let j=0;j<8;j++)robe(-1.22+j*.172,0,.643+.102*Math.sin(j*1.58),.701,1,j%3?'fold':'reach');
-  for(let j=0;j<4;j++){
-    const u=.251+j*.274,v=[.632,.503,.697,.565][j],tilt=[.128,-.074,.084,-.122][j];
+  for(const [u,v,h,d,s,pose] of [
+    [-1.246,.015,.673,.793,1,'reach'],[-1.022,.012,.598,.763,-1,'fold'],
+    [-.831,.021,.808,.737,-1,'fold'],[-.641,.092,.578,.83,1,'reach'],
+    [-.438,.014,.677,.803,-1,'saint'],[-.266,.122,.702,.697,-1,'fold'],
+    [-.088,.159,.589,.82,-1,'reach']
+  ])robe(u,v,h,d,s,pose);
+  for(const [u,v,tilt] of [[.161,.804,-.147],[.422,.702,.096],[.742,.794,-.139],[1.132,.876,-.224]]){
     head(u,v,.758,.84,-1);
-    stroke(t=>[u+tilt*Math.sin(5*t),v-.044-(v-.195)*t],.735,.068);
+    const hip=u+tilt;
+    stroke(t=>[u+tilt*t+.047*Math.sin(pi*t),v-.057-.331*t],.739,.073);
     for(const s of sides){
-      line([u,v-.117],[u+s*.121,v-.194+s*.146],.791,.029,light);
-      line([u-tilt,.195],[u+s*.117,.041+.036*j],.768,.036);
+      const elbow=[u+s*.164,v-.114+s*.083];
+      line([u,v-.117],elbow,.791,.036,light);
+      line(elbow,[u+s*.096,v+.021+s*.101],.817,.027,mid);
+      line([hip,v-.369],[hip+s*.109,v-.482],.768,.051);
+      line([hip+s*.109,v-.482],[hip+s*.086,v-.588],.791,.036);
     }
   }
+  line([-.312,.018],[.072,.363],.784,.057,light);
+  line([-.012,.313],[.356,.138],.807,.072,mid);
+  for(let i=0;i<14;i++){
+    const t=i/13;
+    f.ring(stone,i%2?mid:light,.071+.065*i,5.522+.269*t*t,.857,.035,.018,8);
+  }
+  for(let j=0;j<5;j++){
+    const jaw=t=>[.371+.96*t,.038+.056*j+(.362+.071*j)*t**3+.033*Math.sin(17*t+j*.5)];
+    stroke(jaw,.787+.009*j,.043,j%2?mid:light,24);
+  }
+  head(.639,.341,.789,.773,-1);
+  head(.927,.427,.783,.816,1);
+  // Two ranks look towards the seated figure. The scrolls curl back
+  // in front of the groups at both springings.
   for(const s of sides){
-    for(let j=0;j<4;j++){
-      const u=s*(.33+j*.191);
-      robe(u,.992,.784-j*.076,.681,-s,j===1?'lift':'fold');
-      const v=1.817-j*.088;
+    for(let j=0;j<5;j++){
+      const u=s*(.298+j*.171);
+      robe(u,.992,.798-j*.079,.684-.008*j,-s,j===1?'lift':j===2?'reach':'fold');
+      const v=1.841-j*.119;
       line([u,1.239],[u+s*.035,v-.037],.611,.086);
       head(u+s*.035,v,.646,.743,-s);
     }
-    stroke(t=>[s*(1.083+.113*Math.sin(6*t)),1.016+t*.596],.758,.042,light,12);
+    for(let j=-1;j<=1;j++)stroke(t=>[s*(1.154+.142*Math.sin(6*t)+.024*j),
+      1.016+t*.502+.026*j],.766,.033,j?mid:light,18);
     stroke(t=>[s*(.113+.265*t),1.233+.104*Math.sin(pi*t)],.794,.038,light);
+    stroke(t=>[s*(.109+.271*t),1.986+.128*t],.671,.038,mid);
+    head(.421*s,1.923,.704,.839,-s);
   }
-  line([-.235,1.617],[-.432,2.138],.709,.037,light);
-  line([-.577,1.899],[-.164,2.046],.709,.034,light);
-  robe(-.044,1.162,1.041,.786,1,'seat');
+  line([-.201,1.617],[-.306,2.088],.751,.038,light);
+  line([-.529,1.905],[-.124,1.997],.751,.036,light);
+  robe(-.044,1.209,1.008,.786,1,'seat');
 }
 
 export function panel(f,x,y,i){
