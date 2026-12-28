@@ -1,0 +1,50 @@
+import {createCanvas,loadImage} from '@napi-rs/canvas'
+import {readFileSync,writeFileSync} from 'node:fs'
+// Private comparison, separate from the public Lab. See the Zborov review.
+import tones from '../places/sk/localities/zborov/geo/roof25.json' with {type:'json'}
+const [dir,survey,out,stills]=process.argv.slice(2)
+if(!out)throw Error('Provide the project export directory, survey tiles and output HTML')
+const rows=JSON.parse(readFileSync(dir+'/centre.json'))
+const {poses}=JSON.parse(readFileSync(dir+'/emitted.json'))
+const N=360,cache=new Map()
+let html=''
+for(const {id,street,ring,num,tag,access,template} of rows){
+ const xs=ring.map(a=>a[0]),zs=ring.map(a=>a[1])
+ const span=l=>Math.max(...l)-Math.min(...l),mid=l=>Math.min(...l)+span(l)/2
+ const extent=Math.max(46,Math.max(span(xs),span(zs))*1.3)
+ const xy=([x,z])=>[(x-mid(xs))*N/extent+N/2,(z-mid(zs))*N/extent+N/2]
+ const c=createCanvas(N,N),g=c.getContext('2d')
+ for(let j=0;j<13;j++)for(let k=0;k<15;k++){
+   const [x,y]=xy([j*153.6-988,k*153.6-868]),d=153.6*N/extent
+   if(x>N||y>N||x+d<0||y+d<0)continue
+   const key=j+'-'+k
+   if(!cache.has(key))cache.set(key,await loadImage(survey+'/'+key+'.webp'))
+   g.drawImage(cache.get(key),x,y,d,d)
+ }
+ const photo=c.toDataURL('image/jpeg',.88)
+ const mask=createCanvas(N,N),r=mask.getContext('2d')
+ for(const [m,,,v] of poses[id].faces)if(['metal','ceramic','slate','tile'].includes(m)){
+   r.beginPath();for(const a of v)r.lineTo(...xy(a));r.closePath();r.fill();r.stroke()
+ }
+ let pixels=r.getImageData(0,0,N,N).data
+ g.fillStyle='#00ffff'
+ for(let i=0;i<N*N;i++)if(pixels[i*4+3]>128&&[1,-1,N,-N].some(j=>pixels[(i+j)*4+3]<128))g.fillRect(i%N-1,Math.floor(i/N)-1,2,2)
+ for(const {line} of access)if(line){g.strokeStyle='#ffbb34';g.lineWidth=2;g.beginPath();for(const a of line)g.lineTo(...xy(a));g.stroke()}
+ const label=template??(access.length?'Fitted elevation':tag==='yes'?'Individual structure':tag)
+ const view=stills?'<img alt="Street view" loading="lazy" src="data:image/jpeg;base64,'+readFileSync(stills+'/g36-'+id+'_centre.jpg','base64')+'">':''
+ html+=`<article><h2><a href="https://zborov-lab.bodikp.chatgpt.site/production.html?building=${id}#centre">${street} ${num||tag} ↗</a></h2>
+ <p>${label} · ${id} · ${extent.toFixed(0)} m · ${tones[id]?.[0]??'no'} roof sample</p>
+ <section><img loading="lazy" alt="2025 orthophoto" src="${photo}"><img loading="lazy" alt="Registered roof outline" src="${c.toDataURL('image/jpeg',.93)}">${view}</section></article>`
+}
+writeFileSync(out,`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Zborov · Centre 2026</title>
+<style>body{background:#f8f7ef;color:#193b32;font:16px/1.45 system-ui;margin:4vw auto;width:min(94%,1200px)}
+a{color:inherit}h1,h2{font:normal 2.1rem Georgia}h2{font-size:1.45rem;margin-bottom:0}
+article{padding:0 0 1.4rem;border-top:1px solid #ced4c8;break-inside:avoid}
+section{display:grid;grid-template-columns:1fr 1fr ${stills?'1.6fr':''};gap:.5rem;align-items:center}
+img{width:100%}p{max-width:78ch} @media(max-width:690px){section{grid-template-columns:1fr 1fr}img:nth-child(3){grid-column:span 2}}</style>
+<h1>Zborov · Four streets in 2026</h1>
+<p>${rows.length} records. North up, with no manual shifts. Cyan marks the roof projection in the survey export. Amber lines are inferred paths. Compare visible edges, allowing for tree cover, overhang and image displacement. Roof samples describe colour only.</p>
+<p>Open any address in the Lab for the live model. Ground views show inferred façades and gardens. The orthophoto cannot verify them.</p>
+<p>Ortofotomozaika SR 2025 © GKÚ Bratislava, NLC · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · cropped and registered with model overlays. Footprints © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Height estimates derived from DMR 5.0 and DMP 1.0 © ÚGKK SR (CC BY 4.0).</p>
+<main>${html}</main>`)

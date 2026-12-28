@@ -1,0 +1,64 @@
+import assert from 'node:assert/strict'
+import {scene,hill} from '../setup.mjs'
+import {settlement,estates} from '../valley.js'
+import {centreLots,centrePose,centreStreets} from '../propertyNetwork.js'
+import {buildWorld} from '../collision.js'
+import {player,support} from '../walker.js'
+import {Triangle,Vector3} from 'three'
+import {pavedHeight} from '../land.js'
+import {at,grid} from '../atlas.js'
+
+const world=buildWorld(hill),body=player(world)
+const below=new Set(),inverted=new Set()
+let quads=0
+function recordPaving(id,...points){
+ const [a,b,c,d]=points.map(p=>new Vector3(...p))
+ for(const tri of [new Triangle(a,b,c),new Triangle(a,c,d)]){
+   if(tri.getNormal(new Vector3()).y<.85)inverted.add(id)
+   for(const p of [tri.getMidpoint(new Vector3()),tri.a.clone().lerp(tri.b,.5),
+     tri.b.clone().lerp(tri.c,.5),tri.c.clone().lerp(tri.a,.5)]){
+     if(p.y<=pavedHeight(p.x,p.z))below.add(id)
+   }
+ }
+ quads++
+}
+settlement(scene,{recordPaving},{clear(){},paint(){}}).select(2026)
+console.log({below,inverted,quads})
+world.setup(2026)
+const town=estates[2026],{access,borders}=town.network
+assert.deepEqual(centreStreets.map(s=>centreLots.filter(q=>q.street===s).length),[24,53,36,14])
+assert.deepEqual(centreLots.filter(({id})=>!access.some(q=>q.id===id)).map(q=>q.id).sort(),
+ ['51103422','51103425','51103464','813095825'])
+let steps=0,failures=0
+for(const {id} of centreLots){
+ for(const above of [true,false]){
+   const {eye,target}=centrePose(town,id,above)
+   assert([...eye,...target].every(Number.isFinite))
+   const [x,,z]=eye
+   if(!above&&!body.place(x,support(x,z,0,2026),z,0)){
+     console.log('blocked camera',id,grid(x,z));failures++
+   }
+ }
+}
+for(const e of access){
+ assert(e.line?.length>=2&&e.w>.8,e.id)
+ const line=[e.centre,...e.line.slice().reverse()]
+ let last
+ route:for(let i=1;i<line.length;i++){
+   const [a,b]=line[i-1],[u,v]=line[i],count=Math.ceil(Math.hypot(a-u,b-v)/.12)
+   for(let j=0;j<=count;j++){
+     const [x,z]=at(a+(u-a)*j/count,b+(v-b)*j/count)
+     if(Math.hypot(...grid(x,z).map((p,k)=>p-e.door[k]))<.53)break route
+     if(last)body.move(x-body.pos.x,z-body.pos.z)
+     else body.place(x,support(x,z,0,2026),z,0)
+     if(Math.hypot(x-body.pos.x,z-body.pos.z)>.025){
+       console.log('blocked',e.id,i,j,grid(x,z),world.contact(x,support(x,z,0,2026),z,.35)?.name)
+       failures++;break route
+     }
+     last=true;steps++
+   }
+ }
+}
+console.log({steps,failures,links:access.length,drives:access.filter(q=>q.drive).length,borders:borders.length})
+assert.equal(failures,0)
+assert(quads>0&&!below.size&&!inverted.size)

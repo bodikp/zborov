@@ -1,3 +1,4 @@
+import {centreLots} from '../propertyNetwork.js'
 import {scene} from '../setup.mjs'
 import {settlement,estates} from '../valley.js'
 import {bridges} from '../ford.js'
@@ -32,8 +33,17 @@ for(const [i,o] of plots.entries()){
  assert([x,z,o.w*Math.sqrt(k),o.d*Math.sqrt(k),o.a-angle].every((v,j)=>Math.abs(v-ref[j])<.00001))
 }
 console.log(plots.length,'stone groups with matching ground contacts')
-const posts=[]
-for(let q of e.fences)if(q.plot===undefined&&q.d<.5&&q.w>.52)posts.push([-1,1].map(i=>round(grid(q.x+i*Math.cos(q.a)*q.w*.5,q.z-i*Math.sin(q.a)*q.w*.5))))
+if(e.network)fs.writeFileSync(out+'/centre.json',JSON.stringify(centreLots.map(q=>({
+ ...q,ring:e.accepted.find(b=>b.id===q.id)?.ring??q.ring,
+ template:e.architecture.find(h=>h.id===q.id)?.template,
+ access:e.network.access.filter(a=>a.id===q.id)
+}))))
+const posts=[],frontages=[]
+for(let q of e.fences)if(q.plot===undefined&&q.d<.5&&q.w>.52){
+ if(q.propertyBoundary)frontages.push(posts.length)
+ posts.push([-1,1].map(i=>round(grid(q.x+i*Math.cos(q.a)*q.w*.5,q.z-i*Math.sin(q.a)*q.w*.5))))
+}
 const walking=e.solids.filter(o=>o.ring).map(o=>o.ring.map(([x,z])=>round(grid(x,z))))
+fs.writeFileSync(out+'/frontages.json',JSON.stringify(frontages))
 fs.writeFileSync(out+'/emitted.json',JSON.stringify({poses,decks,posts,walking,roads:e.layout.r}))
 console.log(Object.keys(poses).length,'emitted IDs',posts.length,'fence and rail runs',walking.length,'prisms')

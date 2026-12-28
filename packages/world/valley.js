@@ -1,6 +1,7 @@
 import {wayside} from '../../assets/architecture/wayside.js'
 import {construction} from '../../assets/architecture/batch.js'
 import {coverings} from '../../assets/architecture/catalog.js'
+import {propertyNetwork} from './propertyNetwork.js'
 import {regionalBuilder} from './regional.js'
 import {streetLayer} from './streetLayer.js'
 import {forecourts} from './precincts.js'
@@ -121,7 +122,8 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
   const architecture=[],regionalBatch=construction(),streetNumbers=new Set()
   const free=(r,id)=>!index.hit(r,(q,o)=>o.id!==id&&overlaps(q,o))&&
     (now||!layout.b.some(([k,x,z,w,d,a])=>k!==id&&overlaps(r,{x,z,w,d,a})))
-  const regional=maps.study?null:regionalBuilder(regionalBatch,architecture,roads,building,free)
+  const network=currentStreet?propertyNetwork(layout,regionalBatch,fences,maps.recordPaving):null
+  const regional=maps.study?null:regionalBuilder(regionalBatch,architecture,roads,building,free,network)
   let reduced=0
   for(let [id,x,z,W,L,a,ht]of layout.b){
     if(now&&maps.study&&!maps.study.include(x,z))continue
@@ -154,7 +156,13 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
       let [xx,,zz]=building.xyz(side*w*.5,0,end*d*.5);corners.push(H(xx,zz))
     }
     let base=Math.min(...corners,floor)-floor-.46
-    if(now&&sarisById.has(id)){sarHouse(building,sarisById.get(id),base,maps.study?.variant(id),fine);continue}
+    if(now&&sarisById.has(id)){
+      const q=sarisById.get(id)
+      const skin=network?.includes(id)&&q[0]!==9?fitted(building,fine,{...p,id},q[7],q[8],face,tone,'metal',false,false,true,seed,
+        r=>!collides(r),null,regional,roofTones[samples[id]?.[0]],true):null
+      sarHouse(building,q,base,maps.study?.variant(id),fine,skin)
+      continue
+    }
     if(now&&byId.has(id)){
       const q=byId.get(id)
       const lot=currentStreet&&properties.get(id)
@@ -252,6 +260,7 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
   }
   if(now)sidewalks(fine,(x,z,h)=>{let [X,Z]=at(x,z);return [X,H(X,Z)+h,Z]},p=>!collides(p))
   if(now){forecourts(fine);sophiaYard(fine)}
+  network?.assemble()
   building.finish();fine.finish()
   const regionalMeshes=[]
   if(architecture.length){
@@ -291,7 +300,7 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
    if(now&&maps.study&&!maps.study.include(x,z))return
    if(now&&x>447&&x<583&&z> -50&&z<65&&z> -44-(x-510)*.38&&z<51-(x-453)*.26)return
    const span=Math.max(clearance,now&&x>207?1.74:0),root={x,z,w:span,d:span,a:0}
-   const omitted=!!span&&collides(root)||currentStreet&&x>200&&obstructs([x,z],.42)
+   const omitted=!!span&&collides(root)||currentStreet&&(obstructs([x,z],.42)||network.blocked([x,z],.45))
    if(original){
      if(!span||!original.hit(root,overlaps))receivers.push([x,z,h,omitted])
      else if(!omitted)extraRoots.push([x,z,h])
@@ -345,7 +354,7 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
     }
     layer.castShadow=true;layer.receiveShadow=false;gardens.add(layer)
   }
-  estates[year]={architecture,accepted,groves,reduced,roads,layout,solids,fences}
+  estates[year]={network,architecture,accepted,groves,reduced,roads,layout,solids,fences}
   // Use the rendered roof surfaces for flight, including the unusual spires.
   for(let g of [local,...layer])for(let child of g.children)
     if(/ · (ceramic|tile|slate|metal)$/.test(child.name)||child.name.startsWith('Crossings'))roofs.push(child)

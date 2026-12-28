@@ -116,12 +116,23 @@ function cottage249(P,base){
   if(i%2)B('plain',i%3?0xe7b04c:0xaa4132,x,.17+h,6.36,.07,.06,.078)
  }
 }
-export function sarHouse(P,q,base,variant,trimLayer=P){
+// Carry the existing survey annotations across to the fitted facade.
+export function sarisFinish([n,,,,w,,,e,h,col,tone]){
+ return {wallTone:walls[col],tone:tones[tone],parts:{
+   levels:e>=5.1&&(h<.5||[13,22,34].includes(n))?2:1,
+   bays:w>11?3:2,planters:[4,17].includes(n),garage:[6,11,22,34].includes(n),
+   frame:[17,20,22,26].includes(n)?'oak':'white',
+   balcony:[10,11,20,22,30,31,32,34].includes(n)?1:0,
+   projection:null,twin:false,entry:n===13?'right':'middle'
+ }}
+}
+export function sarHouse(P,q,base,variant,trimLayer=P,skin){
  const [n,,x,z,w,d,a,e,h,col,tone]=q,B=P.block
  P.frame(x,z,a)
  if(n===9)return cottage249(P,base)
  const y=d/2,c=variant?.wall??walls[col],r=tones[tone],flat=h<.5,end=d>=w||[7,20,22,24,30,31,32].includes(n),hip=[5,13,15,18,23,25,33,35,37].includes(n)
  const pl=variant?.band??([10,13,22,26,30,31,32,34].includes(n)?1.42:flat?.95:.53)
+ if(skin)P.skin(skin.surface)
  B('wall',c,0,(e+base)/2,0,w,e-base,d,0,true,.73)
  B([10,16,22,34].includes(n)?'stone':'wall',variant?.plinth??(n===13||n===32?0x954e37:0x98795c),0,(pl+base)/2,0,w+.06,pl-base,d+.06)
  if(flat)B('metal',r,0,e+.063,0,w+.18,.135,d+.18)
@@ -138,12 +149,20 @@ export function sarHouse(P,q,base,variant,trimLayer=P){
   B('wall',0xa77555,-w*.19,e+h-.16,0,.51,1.99,.57)
   B('metal',0x5b524a,-w*.19,e+h+.86,0,.62,.13,.66)
  }
+ // Keep the measured shell and its receiver slots. The shared
+ // elevations supply openings, steps and downpipes for the live world.
+ if(skin)P.skin(()=>true)
  const two=flat||n===13||n===22,balcony=[10,11,20,22,30,31,32,34].includes(n)
  const count=w>11?3:2,trim=[17,20,22,26].includes(n)?bronze:chalk
+ // The survey ring includes this two-storey bay. Keep its solid, cap
+ // and loft opening above the shared ground and first-floor facade.
  if(n===13){
+   if(skin)P.skin(skin.surface)
    B('wall',0xbbafa0,0,3.86,y+.47,3.71,7.38,1.11,0,true)
    P.roof('metal',r,0,7.52,y-.61,4.15,3.92,.89,.01,3.91)
+   if(skin)P.skin(null)
    windowAt(B,0,6.29,y+1.03,1.48,1.54)
+   if(skin)P.skin(()=>true)
  }
  if(variant){
   variant.tiles(P,{w,d,e,h})
@@ -165,8 +184,10 @@ export function sarHouse(P,q,base,variant,trimLayer=P){
     for(let k=-3;k<4;k++)B('leaf',k%2?0xad3643:0xcf4e58,u+k*.18,1.23,Z+.31,.21,.23,.18)
   }
  }
+ if(skin)P.skin(null)
  if(!flat&&end&&!hip&&n!==22)windowAt(B,0,e+.73,y,n===7?.62:1.26,1.25,trim)
  if(n===24)B('plain',0xb4552d,0,e-.18,y+.098,w,.156,.16)
+ if(skin&&two)P.skin(()=>true)
  if(balcony){
    const len=[10,11].includes(n)?w-.46:w*.55,u=[22,34].includes(n)?-w*.2:0
    for(let h1 of n===34?[2.31,5.07]:[n===22?2.47:flat?e-2.82:e-.24]){
@@ -175,6 +196,7 @@ export function sarHouse(P,q,base,variant,trimLayer=P){
     for(let s of [-1,1])rail(P.turned(u+s*len/2,y+.575,PI/2).B,0,h1+.1,0,1.15)
    }
  }
+ if(skin)P.skin(()=>true)
  if(n===10||n===22){
   B('oak',bronze,0,2.28,y+.09,1.44,2.33,.145)
   B('stone',0xcbba9a,0,1.12,y+.74,1.48,.16,1.43)
@@ -186,8 +208,9 @@ export function sarHouse(P,q,base,variant,trimLayer=P){
   for(let i=0;i<num;i++)windowAt(side,d*((i+.5)/num-.5),pl+1.27,0,1.16,1.3)
   B('metal',0x695446,s*(w*.5+.07),e/2,y-.27,.085,e,.085)
  }
+ if(skin)P.skin(null)
 }
-export function sarGardens(P,strip,fence,tree){
+export function sarGardens(P,strip,fence,tree,renew=false){
  // Šarišská has a narrow unmarked carriageway edged with grass. Each
  // garden terminates at the verge. Allow for the bends between frontages.
  for(const [lo,hi,side,finish,gate,l] of [
@@ -200,11 +223,17 @@ export function sarGardens(P,strip,fence,tree){
   [624,642,4.37,'green',631,2.4],[643,656,4.59,'iron',648,2],[657,673,4.79,'iron',661,1.82],[677,694,4.88,'sand',686,3.1],[695,718,4.29,'green',710,2.85],
   [58,79,-3.54,'iron',70,1.6],[80,100,-3.78,'wood',93,2.1]
  ]){
+  const draw=()=>{
   const sideAt=s=>byRiver(s,side)
   for(let [a,b] of [[lo,gate],[gate+l,hi]])for(let i=a;i<b;i+=3)fence(sideAt(i),sideAt(min(i+3,b)),finish,finish==='wood'?1.53:1.13)
   if(lo!==208)fence(sideAt(gate),sideAt(gate+l),finish,1.19,true)
   const sign=Math.sign(side)
   strip(byRiver(gate+l/2,sign*2.14),byRiver(gate+l/2,side+sign*2.6),l*.88,'paving',0xc1b396)
+  }
+  // No. 249 has its own measured entrance. The remaining plots now
+  // use the assembled door locations for both fencing and paving.
+  if(renew&&lo!==208)P.reserve(draw)
+  else draw()
  }
  // The entrance is around the south corner, reached by a narrow route beside the house.
  strip(byRiver(213.15,5.71),[261.5,-274.3],1.02,'paving',0xd0c5af)

@@ -7,6 +7,7 @@ import {at} from './atlas.js';
 import {monumentStop,monumentView} from './waypoints.js';
 import {H} from './land.js';
 import {estates} from './valley.js';
+import {centreLots,centrePose} from './propertyNetwork.js';
 import {reviewCamera} from './regional.js';
 import {familyById} from '../../assets/architecture/catalog.js';
 import {connectCamera,readCamera} from '../../assets/scenes/lab-camera.js';
@@ -160,7 +161,7 @@ function mount(v){
 const regional=visitPlan.eras.filter(e=>e.village).reverse().map(({year})=>({id:'regional-'+year,title:'Regional houses',label:'Regional houses',year,kind:'regional'}));
 const monuments=wayside.map(p=>({...p,label:p.name,title:p.sk,kind:'wayside'}));
 const walks=visitPlan.walks.map(walk=>({...walk,kind:'walk'}));
-const scenes=[...landmarks,...walks,...studies,residential,...regional,...monuments,{id:'duklianska',title:'Duklianska',label:'Duklianska · Whole street',year:2026}];
+const scenes=[...landmarks,...walks,...studies,residential,...regional,...monuments,{id:'centre',title:'Village centre',label:'Village centre · Four streets',year:2026,kind:'centre'},{id:'duklianska',title:'Duklianska',label:'Duklianska · Whole street',year:2026}];
 const cameras={duklianska:3,manor:0,sophia:1,footbridge:2,village:3,'village-1955':3,
   bridge:4,margaret:5,chapel:6,valley:7,homestead:3};
 const place=$('place'),panel=$('panel'),message=$('notice');
@@ -209,10 +210,32 @@ function restore(v){
   if(v.light!=null){$('light').selectedIndex=v.light;$('light').onchange()}
   if(v.profile){$('quality').value=v.profile;$('quality').onchange()}
 }
+const address=$('address');
+for(const {street,num,id,tag} of centreLots)address.add(new Option(street+' '+(num||tag),id));
+function showAddress(step=0,above=$('raised').getAttribute('aria-pressed')==='true'){
+  address.selectedIndex=(address.selectedIndex+step+centreLots.length)%centreLots.length;
+  const id=address.value,estate=estates[2026],lot=centreLots[address.selectedIndex];
+  const url=new URL(location.href);
+  url.searchParams.set('building',id);
+  history.replaceState(null,'',url);
+  $('raised').setAttribute('aria-pressed',String(above));
+  $('eyeLevel').setAttribute('aria-pressed',String(!above));
+  walking(false);
+  aimStreet(engine,centrePose(estate,id,above));
+  const family=estate.architecture.find(q=>q.id===id)?.template;
+  const label=family?familyById.get(family).name:estate.network.access.some(e=>e.id===id)?'Fitted frontage':lot.tag==='yes'?'Individual structure':lot.tag;
+  $('context').textContent=[lot.street+' '+lot.num,label,'2026 · Inferred details'].join(' · ');
+}
+address.onchange=()=>showAddress();
+$('priorLot').onclick=()=>showAddress(-1);
+$('nextLot').onclick=()=>showAddress(1);
+$('eyeLevel').onclick=()=>showAddress(0,false);
+$('raised').onclick=()=>showAddress(0,true);
 function route(){
   current=scenes.find(p=>p.id===location.hash.slice(1))||landmarks[0];
   const {id,title,year,kind}=current;
   place.value=id;
+  $('centreControls').hidden=id!=='centre';
   $('streetControls').hidden=id!=='duklianska';
   const property=kind==='property';
   $('plotControls').hidden=!property;
@@ -221,7 +244,7 @@ function route(){
   stopStreet();
   $('context').textContent=kind==='demo'?'Fictional furnished yard · 2026':(title==='Zborov'?'':'Zborov · ')+title+' · '+year;
   if(property)$('context').textContent='Bardejov district · Illustrative plot · 2026';
-  const sceneId=kind==='wayside'?'village':current.source?(year===1955?'village-1955':'village'):kind==='regional'?(year===1955?'village-1955':'village'):id;
+  const sceneId=kind==='wayside'||kind==='centre'?'village':current.source?(year===1955?'village-1955':'village'):kind==='regional'?(year===1955?'village-1955':'village'):id;
   $('familyLink').hidden=!property&&kind!=='regional'&&kind!=='wayside';
   $('familyLink').textContent=kind==='wayside'?'Reference study':'House study';
   connectCamera($('geometry'),'./world/?scene#'+sceneId,sceneId,pose);
@@ -240,6 +263,11 @@ function route(){
   else if(kind==='wayside'){
     engine.direct(...monumentView(monumentStop(current),engine.camera.aspect));
     $('familyLink').href='heritage.html#'+id;
+  }
+  else if(kind==='centre'){
+    const requested=new URLSearchParams(location.search).get('building');
+    address.value=centreLots.find(q=>q.id===requested)?.id??centreLots[0].id;
+    showAddress();
   }
   else if(kind==='regional'){
     const list=estates[year].architecture;

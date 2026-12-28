@@ -257,8 +257,9 @@ export async function world(R,scene,assets,small,shared,settings){
    town.show(plate,treeSetting)
    if(town.street)town.street.update(camera,settings,illumination.upgrade,R,!!plate)
    const active=town.street?.stats.active,opts=town.street?.options
-   settings.streetRange=town.street?.stats.lightRange||0
-   if(active&&!maps.streetPack){
+   const modern=active||n===2026&&!plate&&opts?.enabled&&opts.scope==='street'&&p.z<-700&&p.x>110
+   settings.streetRange=modern&&opts.lighting?Math.max(0,H(p.x,p.z)+55-p.y):0
+   if(modern&&!maps.streetPack){
      const loader=new T.TextureLoader()
      maps.streetPack=loader.load('street/grain.png',tex=>{
        tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=4
@@ -268,8 +269,8 @@ export async function world(R,scene,assets,small,shared,settings){
        tex.colorSpace=T.SRGBColorSpace;tex.wrapS=T.RepeatWrapping;redraw()
      })
    }
-   sky.material.uniforms.sky.value=active&&opts.lighting&&maps.streetSky?.image?maps.streetSky:maps.sky
-   ground.userData.streetFinish.value.set(active&&opts.materials&&maps.streetReady?1:0,opts?.scope==='pilot'?1:0)
+   sky.material.uniforms.sky.value=modern&&opts.lighting&&maps.streetSky?.image?maps.streetSky:maps.sky
+   ground.userData.streetFinish.value.set(modern&&opts.materials&&maps.streetReady?1:0,opts?.scope==='pilot'?1:0)
    sky.position.copy(p)
    const radius=Math.hypot(p.x,p.z)
    scene.fog.density=.00098-.00059*sm(210,1080,radius)

@@ -138,7 +138,7 @@ for(const year of [1955,2026]){
   let homes=0;
   for(const h of architecture){
     const {id,template,camera:{eye,target}}=h;
-    assert(!sarisById.has(id));
+    if(sarisById.has(id))assert.equal(h.profile,'fitted');
     assert(h.entrance?.every(Number.isFinite),'Missing entrance '+id);
     assert([...eye,...target].every(Number.isFinite));
     if(!h.parts.service)homes++;

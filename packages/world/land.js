@@ -154,3 +154,7 @@ export function floorY(x,z){
  if(v>-.85&&v<16.55&&Math.abs(u)<1.45)return deck(v)
  return H(x,z)
 }
+
+
+// The survey mesh interpolates a coarser grid than the ground query.
+export const pavedHeight=(x,z)=>Math.max(H(x,z),surveySurface(x,z))

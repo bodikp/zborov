@@ -2,7 +2,7 @@
 // them intact in the survey and replace them only in the 2026 draw list.
 import * as T from 'three'
 import {at,grid} from './atlas.js'
-import {H,surveySurface} from './land.js'
+import {H,pavedHeight} from './land.js'
 import {station,curbHeight} from './roads.js'
 import {nearest} from './streetRoute.js'
 import {properties,apron,lotPoint} from './duklianska2026.js'
@@ -222,7 +222,7 @@ export function accessRecords(accept,residential=true){
        const row=fractions.map(t=>{
          if(positive&&!previous&&!link)return sidewalk(start+t*width)
          const [x,z]=at(...mix(mix(...a,t),mix(...b,t),j/steps))
-         let y=(residential?Math.max(H(x,z),surveySurface(x,z)):H(x,z))+.036
+         let y=(residential?pavedHeight(x,z):H(x,z))+.036
          if(!previous&&!link)y-=.016
          if(foot&&k===sections.length-1)y+=(Math.max(level,y)-y)*j/steps
          return [x,y,z]

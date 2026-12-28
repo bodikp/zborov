@@ -29,7 +29,11 @@ try{
   assert.equal(sha(file),h,'Outdated or altered geometry. Re-run the image checks for '+k)
  }
  const reference=load(path.join(temp,'emitted.json'))
+ const changed=()=>new Set(load(path.join(temp,"frontages.json")))
+ const retired=changed()
  project()
+ const renewed=changed()
+ assert(retired.size&&renewed.size)
  const live=load(path.join(temp,'emitted.json'))
  const {properties}=await import('../duklianska2026.js')
  assert.equal(properties.size,30)
@@ -46,7 +50,7 @@ try{
    const {s,d}=nearest((x+u)/2,(z+v)/2)
    return s<100||s>680||d>46
  }
- assert.deepEqual(live.posts.filter(outside),reference.posts.filter(outside))
+ assert.deepEqual(live.posts.filter((p,i)=>!renewed.has(i)&&outside(p)),reference.posts.filter((p,i)=>!retired.has(i)&&outside(p)))
  assert.deepEqual(live.decks,reference.decks)
  assert.equal(live.walking.length,reference.walking.length+1)
  assert.deepEqual(live.walking.slice(1),reference.walking)

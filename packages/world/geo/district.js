@@ -87,7 +87,7 @@ function roof(P,pts,e,rise,hip,roofMat,tone,wall,cross){
  }
  return height
 }
-export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear,variant,regional,sampledTone){
+export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear,variant,regional,sampledTone,shellOnly=false){
  const {id,x,z,a,w,d}=p, [ring,eaves,shared]=data[id]
  const local=([u,v])=>[(u-x)*cos(a)-(v-z)*sin(a),(u-x)*sin(a)+(v-z)*cos(a)]
  const points=ring.map(local), edge=eaves.map(local)
@@ -106,6 +106,7 @@ export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear
   return {l,t,mx,mz}
  })
  const skin=regional?.fitted(p,{axes,shared,terrain,F,hip,eave:e,rise,mat,sampledTone,wall:face})
+ if(shellOnly)return skin
  if(skin)P.skin(skin.surface)
  const level=roof(P,edge,e,rise,hip,mat,tone,face,cross)
  // The closed collision prism uses the very same wall ring as the visible model.
@@ -126,7 +127,7 @@ export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear
    let off=mx*sin(t)+mz*cos(t),len=l
    // Position ornament on the wall plane, including offset wings.
    let shifted={...F,l:len,g:off*2,t}
-   const proxy={turned:(u,r,T)=>fine.turned(mx,mz,T),endFacade:()=>fine.skin(null)}
+   const proxy={turned:(u,r,T)=>fine.turned(mx,mz,T),endFacade:()=>{if(!skin?.garden)fine.skin(null)}}
    dress(proxy,shifted,id,e,rise,seed,v=>{
     const X=x+mx*cos(a)+mz*sin(a),Z=z-mx*sin(a)+mz*cos(a)
     return clear({x:X+sin(a+t)*v,z:Z+cos(a+t)*v,w:l,d:.4,a:a+t})

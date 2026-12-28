@@ -15,7 +15,7 @@ export function planting(roots,scope){
  const list=[]
  roots.forEach((trees,layer)=>trees.forEach(([x,,z,h],i)=>{
    const [u,v]=grid(x,z),{s,d,side}=nearest(u,v)
-   if(d>67||scope==='pilot'&&(s<132||s>365))return
+   if(scope==='pilot'&&(d>67||s<132||s>365))return
    const seed=hash(Math.round(100*u),Math.round(100*v))
    const hedge=side<0&&d<9&&s>264&&s<284
    const kind=h>5.7?'birch':hedge&&h<2.3?'apple':['pear','apple','cherry'][Math.floor(seed*3)]
@@ -28,7 +28,6 @@ export function planting(roots,scope){
 // Three views are shared by each species. Each distant root is removed
 // from this batch only while its own 3D branch and leaf hierarchy is drawn.
 function silhouettes(trees,load,root){
- const batches=[]
  for(const kind of new Set(trees.map(t=>t.kind))){
    const list=trees.filter(t=>t.kind===kind),m=new T.MeshLambertMaterial({
      map:load(kind+'-crown'),alphaTest:.32,side:T.DoubleSide
@@ -40,22 +39,23 @@ function silhouettes(trees,load,root){
    const mesh=new T.InstancedMesh(new T.PlaneGeometry(1,1),m,list.length*3)
    mesh.name=kind;mesh.frustumCulled=false;mesh.castShadow=true;root.add(mesh)
    const p=new T.Object3D()
-   batches.push(()=>{
-     let i=0
-     for(const t of list){
-       if(t.active)continue
-       p.position.set(t.x,t.y+.51*t.h,t.z)
-       p.scale.set(t.width*t.h*1.08,t.h*1.08,1)
-       for(let k=0;k<3;k++){
-         p.rotation.y=t.turn+k*Math.PI/3;p.updateMatrix()
-         mesh.setMatrixAt(i,p.matrix);mesh.setColorAt(i++,new T.Color(1,.99,.84).multiplyScalar(.74+.35*t.seed))
-       }
+   const blank=new T.Matrix4().makeScale(0,0,0)
+   for(const [i,t] of list.entries()){
+     p.position.set(t.x,t.y+.51*t.h,t.z)
+     p.scale.set(t.width*t.h*1.08,t.h*1.08,1)
+     const tint=new T.Color(1,.99,.84).multiplyScalar(.74+.35*t.seed)
+     for(let k=0;k<3;k++){
+       p.rotation.y=t.turn+k*Math.PI/3;p.updateMatrix()
+       mesh.setMatrixAt(i*3+k,p.matrix);mesh.setColorAt(i*3+k,tint)
      }
-     mesh.count=i;mesh.instanceMatrix.needsUpdate=true
-     if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true
-   })
+   }
+   const base=mesh.instanceMatrix.array.slice()
+   for(const [i,t] of list.entries())t.hide=hidden=>{
+     if(hidden)for(let k=0;k<3;k++)mesh.setMatrixAt(i*3+k,blank)
+     else mesh.instanceMatrix.array.set(base.subarray(i*48,i*48+48),i*48)
+     mesh.instanceMatrix.addUpdateRange(i*48,48);mesh.instanceMatrix.needsUpdate=true
+   }
  }
- return ()=>batches.forEach(fn=>fn())
 }
 function template(kind,load,uniforms){
  const info=specimen(kind,'small'),{packet:p}=packCrown(info)
@@ -75,10 +75,11 @@ function template(kind,load,uniforms){
    mesh.castShadow=mesh.receiveShadow=true;mesh.name=part.material;solids.push(mesh)
  }
  return t=>{
-   const g=t.group=new T.Group()
+   const g=t.group??=new T.Group()
    g.name=kind;g.position.set(t.x,t.y,t.z);g.rotation.y=t.turn
    const scale=t.h/p.bounds[4]
    g.scale.set(scale*t.width,scale,scale*t.width);g.updateMatrix()
+   if(t.layers)return
    for(const o of solids)g.add(o.clone())
    t.layers=crown(g)
    for(const o of g.children)o.material.userData.village=true
@@ -129,11 +130,19 @@ export function streetTrees(gardens,roots,scope,refresh){
    }
    return maps[name]
  }
- const batch=silhouettes(list,load,root)
+ silhouettes(list,load,root)
  root.add(verge(scope))
  const orig=originals.map(o=>o.instanceMatrix.array.slice())
  const frustum=new T.Frustum(),matrix=new T.Matrix4(),sphere=new T.Sphere()
- let first=true
+ // Bin roots once. Recycle per-species leaf buffers when a tree leaves
+ // the camera budget, even after traversing the full settlement.
+ const bins=new Map(),pool={},cell=x=>Math.floor(x/48)
+ for(const t of list){
+   const key=cell(t.x)+','+cell(t.z)
+   if(!bins.has(key))bins.set(key,[])
+   bins.get(key).push(t)
+ }
+ let active=new Set()
  function toggle(on){
    if(root.visible===on)return
    root.visible=on
@@ -148,18 +157,31 @@ export function streetTrees(gardens,roots,scope,refresh){
    const full=opts.mode==='full'
    uniforms.focal.value=focal/2;uniforms.reference.value=+full;uniforms.showDetail.value=+opts.debug
    frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
-   let changed=first,trees=0,leaves=0,leafTriangles=0
-   first=false
-   for(const t of list){
-     const d=Math.hypot(camera.position.x-t.x,camera.position.y-t.y-t.h*.48,camera.position.z-t.z)
-     const limit=(software?13:19)+t.h*.72
-     const active=d<limit+(t.active?1.4:0)
-     if(active!==t.active){
-       changed=true;t.active=active
-       if(active&&!t.group){(forms[t.kind]??=template(t.kind,load,uniforms))(t);root.add(t.group)}
-       if(t.group)t.group.visible=active
+   const {x,z}=camera.position,candidates=[]
+   for(let i=cell(x-48);i<=cell(x+48);i++)for(let j=cell(z-48);j<=cell(z+48);j++){
+     for(const t of bins.get(i+','+j)??[]){
+       sphere.center.set(t.x,t.y+t.h*.48,t.z);sphere.radius=t.h*.86
+       const d=camera.position.distanceTo(sphere.center)
+       if(d>48||d>16&&!frustum.intersectsSphere(sphere))continue
+       const priority=(active.has(t)?1.15:1)*t.h*focal/Math.max(1,d)
+       if(d<12||priority>(software?56:42))candidates.push({t,priority:priority+Math.max(0,16-d)*24})
      }
-     if(!active)continue
+   }
+   candidates.sort((a,b)=>b.priority-a.priority)
+   const next=new Set(candidates.slice(0,software?16:32).map(q=>q.t))
+   for(const t of active)if(!next.has(t)){
+     t.active=false;t.hide(false);root.remove(t.group)
+     const spare=pool[t.kind]??=[]
+     spare.push({group:t.group,layers:t.layers,blocks:t.blocks})
+     t.group=t.blocks=t.layers=null
+   }
+   let trees=0,leaves=0,leafTriangles=0
+   for(const t of next){
+     if(!active.has(t)){
+       Object.assign(t,pool[t.kind]?.pop())
+       const place=forms[t.kind]??=template(t.kind,load,uniforms)
+       place(t);root.add(t.group);t.hide(true);t.active=true
+     }
      trees++
      const {spheres,length}=t.blocks
      for(const l of t.layers)l.used=0
@@ -179,7 +201,7 @@ export function streetTrees(gardens,roots,scope,refresh){
        if(l.used)l.ids.needsUpdate=true
      }
    }
-   if(changed)batch()
+   active=next
    return {trees,leaves,leafTriangles,roots:list.length}
  }
  return {toggle,draw,root,list}

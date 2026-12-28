@@ -19,11 +19,10 @@ vec3 streetSample(vec2 st){
 }
 `
 export const groundVariation=`
- // Distance to the two main bearings. Feather across the gardens and at
- // the ends so the archive and the surrounding village remain visible.
+ // Only the original five-house comparison is geographically limited.
  float corridor=coord.x<415.?abs(coord.x*.698+coord.y*.716-254.):abs(coord.x*.46+coord.y*.888-156.);
  float band=(1.-smoothstep(35.,67.,corridor))*smoothstep(135.,180.,coord.x)*(1.-smoothstep(866.,918.,coord.x));
- float study=mix(band,band*smoothstep(253.,296.,coord.x)*(1.-smoothstep(398.,444.,coord.x)),streetFinish.y);
+ float study=mix(1.,band*smoothstep(253.,296.,coord.x)*(1.-smoothstep(398.,444.,coord.x)),streetFinish.y);
  float enabled=currentSurvey*streetFinish.x*study*(1.-smoothstep(86.,154.,distance(vWorldP,cameraPosition)));
  vec3 grain26=streetSample(coord/2.75);
  float mowing=layer(coord*.059)+.21*wobble(coord*.38)+.1*layer(coord*1.87);

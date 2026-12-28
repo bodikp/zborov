@@ -1,0 +1,306 @@
+// These names select the extent of the 2026 survey pass. All geometry below
+// is in the village survey frame. A frontage never implies parcel ownership.
+import source from '../../places/sk/localities/zborov/geo/source.json' with {type:'json'}
+import water from '../../places/sk/localities/zborov/geo/water.json' with {type:'json'}
+import {at,grid} from './atlas.js'
+import {station} from './roads.js'
+import {obstructs} from './streetAccess.js'
+import {H,pavedHeight} from './land.js'
+import {sample} from '../../assets/architecture/resolve.js'
+import {toolsFor} from '../../assets/architecture/batch.js'
+import {shrub} from '../../assets/vegetation/shrubs.js'
+import {data} from './geo/district.js'
+
+export const centreStreets=['Námestie Čsl. Arm.','SNP','Šarišská','Osloboditeľov']
+const {min,max,abs,hypot,cos,sin}=Math
+const sub=([x,z],[a,b])=>[x-a,z-b]
+const add=([x,z],[u,v],s=1)=>[x+s*u,z+s*v]
+const dot=([x,z],[u,v])=>x*u+z*v
+const perp=([x,z])=>[-z,x]
+const mag=v=>hypot(...v)
+const unit=v=>v.map(x=>x/(mag(v)||1))
+const mix=(a,b,t)=>add(a,sub(b,a),t)
+const point=([x,,z])=>grid(x,z)
+const project=(p,a,b)=>{
+ const d=sub(b,a)
+ return add(a,d,max(0,min(1,dot(sub(p,a),d)/(dot(d,d)||1))))
+}
+const distance=(p,a,b)=>mag(sub(p,project(p,a,b)))
+function clearance(a,b,c,d){
+ const side=(u,v,p)=>dot(perp(sub(v,u)),sub(p,u))
+ if(side(a,b,c)*side(a,b,d)<0&&side(c,d,a)*side(c,d,b)<0)return 0
+ return min(distance(a,c,d),distance(b,c,d),distance(c,a,b),distance(d,a,b))
+}
+function segment(a,b,r=0,id){
+ return {a,b,r,id,x:(a[0]+b[0])/2,z:(a[1]+b[1])/2,w:abs(a[0]-b[0])/2+r,d:abs(a[1]-b[1])/2+r}
+}
+function intersects(p,q){
+ return abs(p.x-q.x)<=p.w+q.w&&abs(p.z-q.z)<=p.d+q.d&&clearance(p.a,p.b,q.a,q.b)<p.r+q.r
+}
+export function propertyNetwork(layout,batch,fences,recordPaving){
+ const includes=id=>centreStreets.includes(source.lots[id]?.[1])
+ const roads=[],walls=[],paths=[],access=[],borders=[]
+ for(const [width,pts,widths] of layout.r)for(let i=1;i<pts.length;i++){
+   const half=(widths?.[i-1]??width)/2
+   if(half>=.85)roads.push(segment(pts[i-1],pts[i],half))
+ }
+ for(const [id] of layout.b){
+   const ring=data[id][0]
+   for(let i=0;i<ring.length;i++)walls.push(segment(ring[i],ring[(i+1)%ring.length],.06,id))
+ }
+ for(let i=1;i<water.length;i++)walls.push(segment(water[i-1],water[i],3.1,'river'))
+ // Keep the built sidewalk (including its outer kerb) free along its entire run.
+ const walks=[]
+ for(let i=7;i<678;i++)walks.push(segment(station(i,4.35),station(i+1,4.35),.96))
+ const nearby=(p,list,r)=>list.filter(q=>abs(p[0]-q.x)<r+q.w&&abs(p[1]-q.z)<r+q.d)
+ const local=new Map()
+ function front(p,eligible){
+   const {x,z,a,id}=p
+   const radius=max(88,hypot(p.w,p.d)+26)
+   const lanes=nearby([x,z],roads,radius),edges=nearby([x,z],walls,radius)
+   local.set(id,{lanes,edges})
+   // Evaluate the actual wall midpoint, including setbacks and re-entrant wings.
+   // Prefer the outward face with a clear route to a substantial nearby road.
+   let best=Infinity,result
+   for(const q of eligible){
+     const m=[x+q.mx*cos(a)+q.mz*sin(a),z-q.mx*sin(a)+q.mz*cos(a)]
+     const n=[sin(a+q.t),cos(a+q.t)]
+     for(const road of lanes){
+       const target=project(m,road.a,road.b),dir=sub(target,m)
+       const alignment=dot(n,unit(dir))
+       if(alignment<.12)continue
+       const cost=mag(dir)-road.r+10*(1-alignment)-min(14,q.l)*.35+(road.r<1.6?6:0)-q.score*2
+       if(cost>=best)continue
+       if(edges.some(edge=>intersects(segment(add(m,n,.8),target,.56),edge)))continue
+       best=cost;result=q
+     }
+   }
+   return result??eligible[0]
+ }
+ function opening(h,o,publicFront){
+   const toe=point(o.toe),normal=unit(sub(point(o.out),toe))
+   access.push({id:h.id,toe,normal,drive:o.drive,width:o.width,publicFront,ground:o.toe[1],door:point(o.point)})
+ }
+ function link(entry){
+   const {id,toe,normal,drive,width}=entry,{lanes,edges}=local.get(id)
+   const candidates=[]
+   for(const lane of lanes){
+     const centre=project(toe,lane.a,lane.b),dir=sub(centre,toe),u=unit(dir)
+     const length=mag(dir)-lane.r,align=dot(normal,u)
+     if(length>76)continue
+     const end=add(centre,u,-lane.r+.12)
+     candidates.push({lane,centre,end,align,length,cost:length+(1-align)*6+(lane.r<1.6?3:0)})
+   }
+   candidates.sort((a,b)=>a.cost-b.cost)
+   for(const w of drive?[width+.24,width*.91]:[entry.publicFront?1.83:1.24,.96]){
+     for(const c of candidates){
+       const {end,length,align}=c
+       if(align<.4)continue
+       const start=add(toe,normal,-.022)
+       const line=[start]
+       if(length>max(2,w*1.3)&&align<.93)line.push(add(toe,normal,min(1.65,length*.42)))
+       line.push(length>.15?end:add(toe,normal,.28))
+       const spans=line.slice(1).map((b,i)=>segment(line[i],b,w/2,id))
+       if(spans.some(s=>edges.some(e=>e.id!==id&&intersects(s,e))))continue
+       if(spans.some(s=>edges.some(e=>e.id===id&&intersects({...s,r:.025},e))))continue
+       Object.assign(entry,{line,w,centre:c.centre,roadWidth:c.lane.r*2})
+       paths.push(...spans)
+       return
+     }
+   }
+   // A rear building may be accessible only around a corner. Form a
+   // visibility graph of clear corners and nearby lanes in survey metres.
+   // No path is preferable to a segment passing through another building.
+   const w=drive?width:.98,r=w/2+.08
+   const start=add(toe,normal,-.022),lead=add(toe,normal,max(1.25,w*.78))
+   const clear=(a,b)=>!edges.some(e=>intersects(segment(a,b,r),e))
+   const nodes=[lead]
+   if(edges.some(e=>e.id!==id&&intersects(segment(start,lead,r),e)))return
+   const targets=candidates.filter(c=>c.length>1).slice(0,40)
+   if(!targets.length)return
+   const radius=min(75,targets[0].length+19)
+   for(const {a,b} of edges){
+     if(mag(sub(a,start))>radius)continue
+     const v=unit(sub(a,b))
+     for(const s of [-1,1]){
+       const p=add(add(a,v,r*1.55),perp(v),s*r*1.55)
+       if(clear(p,p))nodes.push(p)
+     }
+   }
+   const dist=nodes.map(()=>Infinity),prev=[],seen=new Set()
+   dist[0]=0
+   let best=Infinity,last,target
+   while(true){
+     let i=-1,d=best
+     for(let j=0;j<nodes.length;j++)if(!seen.has(j)&&dist[j]<d){i=j;d=dist[j]}
+     if(i===-1)break
+     seen.add(i)
+     const a=nodes[i],incoming=i?unit(sub(a,nodes[prev[i]])):normal
+     const cost=b=>{
+       const delta=sub(b,a),l=mag(delta),cosine=dot(unit(delta),incoming)
+       return cosine<-.55||l<r?Infinity:d+l+1.8*(1-cosine)
+     }
+     for(const t of targets){
+       const v=cost(t.end)
+       if(v<best&&clear(a,t.end)){best=v;last=i;target=t}
+     }
+     for(let j=1;j<nodes.length;j++){
+       if(seen.has(j))continue
+       const v=cost(nodes[j])
+       if(v<min(best,dist[j])&&clear(a,nodes[j])){dist[j]=v;prev[j]=i}
+     }
+   }
+   if(!target)return
+   const line=[target.end]
+   for(let i=last;i!=null;i=prev[i])line.unshift(nodes[i])
+   line.unshift(start)
+   Object.assign(entry,{line,w,centre:target.centre,roadWidth:target.lane.r*2})
+   for(let i=1;i<line.length;i++)paths.push(segment(line[i-1],line[i],w/2,id))
+ }
+ function pave(e){
+   const {line,w,normal,drive,id}=e
+   const material=drive?'court':sample(id,'pavers')<.48?'crossing':'paving'
+   const tint=drive?0xb4aa98:0xcfc6b6
+   const cuts=line.map((p,i)=>{
+     const prev=i?unit(sub(p,line[i-1])):normal
+     const next=i+1<line.length?unit(sub(line[i+1],p)):prev
+     const tangent=i?unit(add(prev,next)):prev
+     return [-1,1].map(s=>add(p,perp(tangent),s*w/2/max(.75,dot(tangent,prev))))
+   })
+   // Sample across a drive as well as along it. Wide quads bridging the
+   // diagonal of a survey cell can otherwise disappear under a ridge.
+   const columns=Math.ceil(w/.48)
+   let prior
+   for(let i=1;i<cuts.length;i++){
+     const n=Math.ceil(max(...cuts[i].map((p,j)=>mag(sub(p,cuts[i-1][j]))))/.48)
+     for(let k=prior?1:0;k<=n;k++){
+       const [left,right]=cuts[i].map((v,j)=>mix(cuts[i-1][j],v,k/n))
+       const row=Array.from({length:columns+1},(_,j)=>{
+         const [x,z]=at(...mix(left,right,j/columns))
+         return [x,pavedHeight(x,z)+(i===cuts.length-1&&k===n?.027:.043),z]
+       })
+       if(prior)for(let j=0;j<columns;j++){
+         const a=prior[j],b=prior[j+1],c=row[j+1],d=row[j]
+         batch.quad(material,tint,a,b,c,d,.92)
+         recordPaving?.(id,a,b,c,d)
+       }
+       prior=row
+     }
+   }
+ }
+ // Infer short garden boundaries only when the approach leaves room
+ // for an opening, a verge and a return. Reserve *all* paths first.
+ function garden({id,line,centre,w,drive,publicFront}){
+   if(drive||publicFront||!line)return
+   const {lanes,edges}=local.get(id)
+   const end=line.at(-1),back=unit(sub(end,centre)),along=unit(sub(line.at(-2),end))
+   const room=mag(sub(line.at(-2),end)),alignment=dot(back,along)
+   if(room<3.7||alignment<.66)return
+   const gate=add(end,along,2.05/alignment),right=perp(back)
+   const position=(x,z)=>add(add(gate,right,x),back,z)
+   const space=(a,b,r)=>{
+     const s=segment(a,b,r,id)
+     if([lanes,edges,paths,borders,walks].some(list=>list.some(q=>intersects(q,s))))return false
+     for(let i=0;i<=1;i+=.25)if(obstructs(mix(a,b,i),r))return false
+     return true
+   }
+   const wood=sample(id,'slats')<.32,height=.96+.32*sample(id,'screen')
+   const colour=wood?0x754734:sample(id,'rail')<.6?0x3b4840:0x50413b
+   function frame(a,b){
+     const u=unit(sub(b,a))
+     return (l,h,v)=>{
+       const [x,z]=at(...add(add(a,u,l),perp(u),v))
+       return [x,pavedHeight(x,z)+h,z]
+     }
+   }
+   function run(a,b,corner){
+     const length=mag(sub(b,a)),n=Math.ceil(length/2.34)
+     const point=frame(a,b),{box}=toolsFor(batch,point)
+     for(let i=corner?1:0;i<=n;i++){
+       const u=i*length/n
+       box('ashlar',0xb09d85,u,height/2,0,.22,height+.14,.22)
+       box('plain',0xd2c9b7,u,height+.09,0,.29,.065,.29)
+     }
+     box('ashlar',0x8d8074,length/2,.045,0,length,.26,.17)
+     for(const h of [.26,height-.12])box('plain',colour,length/2,h,0,length,.044,.044)
+     const count=Math.ceil(length/.16)
+     for(let i=0;i<count;i++)box('plain',colour,(i+.5)*length/count,(height+.18)/2,.033,wood?.108:.029,height-.18,.032)
+     const [x,y,z]=point(0,0,0),[X,Y,Z]=point(length,0,0)
+     fences.push({propertyBoundary:true,x:(x+X)/2,z:(z+Z)/2,y:min(y,Y)-.1,y2:max(y,Y)+height+.12,
+       w:hypot(X-x,Z-z),d:.18,a:Math.atan2(z-Z,X-x)})
+     borders.push(segment(a,b,.15,id))
+   }
+   for(const side of [-1,1]){
+     const gap=(w/2+.33)/alignment
+     const a=position(side*gap,0)
+     if(room>5)for(let length=5.4;length>=2;length-=.8){
+       const b=position(side*(gap+length),0),c=position(side*(gap+length),min(2,room-3))
+       if(!space(a,b,.2)||!space(b,c,.2))continue
+       run(a,b,false);run(b,c,true);break
+     }
+     const x=side*(gap+2)+dot(along,right)
+     const b=position(x-.86,1),c=position(x+.86,1)
+     if(space(b,c,.62)){
+       shrub(batch,frame(mix(b,c,.5),c),id+side,['bank','hedge','screen'][Math.floor(sample(id,'bed'+side)*3)],{shoots:24})
+       borders.push(segment(b,c,.62,id))
+     }
+   }
+ }
+ function blocked(p,r){
+   return [paths,borders].some(list=>list.some(s=>abs(p[0]-s.x)<s.w+r&&abs(p[1]-s.z)<s.d+r&&distance(p,s.a,s.b)<s.r+r))
+ }
+ function assemble(){
+   for(const e of access)link(e)
+   for(const e of access)if(e.line)pave(e)
+   for(const e of access)garden(e)
+ }
+ return {includes,front,opening,assemble,access,blocked,borders,paths}
+}
+
+// Inspection cameras are derived from the same access geometry as the walk.
+export const centreLots=centreStreets.flatMap(street=>Object.entries(source.lots)
+ .filter(([,row])=>row[1]===street)
+ .map(([id,[ring,,num,tag]])=>({id,street,ring,num,tag}))
+ .sort((a,b)=>String(a.num).localeCompare(String(b.num),'sk',{numeric:true})))
+
+export function centrePose(estate,id,above=false){
+ const {ring,tag}=centreLots.find(q=>q.id===id)
+ const mid=ring.reduce((a,p)=>add(a,p,1/ring.length),[0,0])
+ const entries=estate.network.access.filter(q=>q.id===id&&q.line)
+ const e=entries.find(q=>!q.drive)??entries[0]
+ let from=e?.centre,focus=e?.door??mid
+ if(!from){
+   let best=Infinity
+   for(const [width,path] of estate.layout.r)if(width>=3)for(let i=1;i<path.length;i++){
+     const p=project(mid,path[i-1],path[i]),d=mag(sub(p,mid))
+     if(d<best&&d>8){from=p;best=d}
+   }
+ }
+ // The nearest mapped lane can be a narrow footpath flush against a wall.
+ // Prefer a clear view down the approach and avoid placing the eye in a crown.
+ const heading=e?.normal
+ const obstacles=estate.accepted.filter(b=>b.id!==id&&mag(sub([b.x,b.z],focus))<42)
+ const trees=estate.groves.filter(([x,z])=>mag(sub([x,z],focus))<30)
+ const fences=estate.fences.map(f=>[grid(f.x,f.z),f]).filter(([p])=>mag(sub(p,focus))<32)
+ const road=from
+ let best=Infinity
+ if(e)for(const angle of [.24,-.24,0,.5,-.5,.86,-.86,1.16,-1.16]){
+   const dir=add(heading.map(q=>q*cos(angle)),perp(heading),sin(angle))
+   for(const d of [13,16,10,8,6,4]){
+     const p=add(focus,dir,d)
+     let cost=abs(d-13)+abs(angle-.12)*4+min(4,mag(sub(p,road))*.14)
+     if(cost>=best)continue
+     if(obstacles.some(b=>b.ring?.some((a,i)=>clearance(focus,p,a,b.ring[(i+1)%b.ring.length])<.48)))continue
+     if(fences.some(([q,f])=>distance(q,add(p,dir,-.5),p)<.52+f.w/2))continue
+     if(trees.some(([x,z,h])=>distance([x,z],focus,p)<min(h*.31,2.6)))cost+=12
+     if(cost<best){best=cost;from=p}
+   }
+ }
+ const radius=max(...ring.map(q=>mag(sub(q,mid))))
+ if(above){
+   from=add(mid,unit(sub(from,mid)),radius*1.6+6)
+   focus=mid
+ }
+ const [x,z]=at(...from),[u,v]=at(...focus)
+ return {eye:[x,pavedHeight(x,z)+(above?radius+8:1.62),z],target:[u,H(u,v)+(above?1:tag==="church"?10:tag==="chapel"?4:2.55),v],fov:above?55:68}
+}

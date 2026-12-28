@@ -1,3 +1,4 @@
+import {sarisById,sarisFinish} from './sariska.js';
 import {at,grid} from './atlas.js';
 import {H} from './land.js';
 import source from '../../places/sk/localities/zborov/geo/source.json' with {type:'json'};
@@ -56,28 +57,59 @@ export function reviewCamera(h,{accepted,groves}){
 
 }
 
-export function regionalBuilder(batch,records,roads,P,free){
+export function regionalBuilder(batch,records,roads,P,free,network){
   function fitted(p,options){
     const {id,x,z,a,w,d}=p;
     const {axes,shared,terrain,F,hip,eave,mat,sampledTone}=options;
     const [,street,,tag]=source.lots[id]??[];
-    if(F?.s?.length)return; // Retain address-specific observations.
+    const selected=network?.includes(id);
+    if(!selected&&F?.s?.length)return;
     const direction=F?.t??bearing(p,roads);
     const eligible=axes.map((q,i)=>({...q,i,score:cos(q.t-direction)+min(q.l,10)*.049}))
       .filter(q=>!shared.includes(q.i)&&q.l>=2.5).sort((a,b)=>b.score-a.score);
-    const front=eligible[0];
-    if(!front||front.score<.15)return;
+    const front=selected?network.front(p,eligible):eligible[0];
+    if(!front||!selected&&front.score<.15)return;
     const end=abs(sin(front.t))>.707;
     const width=end?d:w,depth=end?w:d;
     const template=chooseFamily({id,year:2026,width,depth,eave,tag,hip:hip<.95,end});
-    if(!template)return;
-    const h=resolveHouse({template,width,depth},{id,year:2026,sampledTone,changes:renovations.get(id)});
+    // A shop, office or oversized wing needs an elevation on the
+    // surveyed shell, without a residential assignment in the catalogue.
+    const publicFront=selected&&(!template||['commercial','office'].includes(tag));
+    if(!template&&!publicFront)return;
+    const h=publicFront?{id,year:2026,wallTone:options.wall,tone:sampledTone??0x89776c,
+      origin:{},parts:{frame:'graphite',wall:'render',base:.18,material:'standing'}}:
+      resolveHouse({template,width,depth},{id,year:2026,sampledTone,changes:renovations.get(id)});
+    if(selected){
+      // Reconcile the entrance with the available frontage. Keep observed
+      // pigment, opening count and roof finish independent of building type.
+      if(sarisById.has(id)){
+        const finish=sarisFinish(sarisById.get(id));
+        Object.assign(h.parts,finish.parts);
+        h.wallTone=finish.wallTone;
+        if(!sampledTone){h.tone=finish.tone;h.origin.tone='saris/'+id}
+      }
+      const spec=F?.s??[];
+      if(spec[0]){h.wallTone=spec[0];h.origin.wallTone='frontage/'+id}
+      if(spec[4])h.parts.frame=spec[4]===0xffffff?'white':'oak';
+      if(spec[5])h.parts.bays=spec[5];
+      if(spec[2])h.parts.levels=spec[2];
+      if(h.parts.entry==='side'||h.parts.passage)h.parts.entry=sample(id,'hand')<.5?'left':'right';
+      if(h.parts.garage&&front.l<(h.parts.service?h.parts.bays*2.65:7.2))h.parts.garage=false;
+      if(publicFront){
+        Object.assign(h.parts,{bays:max(2,Math.round(front.l/3.1)),levels:max(1,Math.floor(eave/2.8)),
+          entry:'middle',balcony:0,canopy:tag!=='farm_auxiliary',paired:tag!=='farm_auxiliary',projection:null});
+      }
+      if(h.parts.service||publicFront)h.parts.planters=false;
+      if(h.parts.levels>1&&eave<5.1)h.parts.levels=1;
+      // Only a usable upper floor can open onto a full-width balcony.
+      if(h.parts.levels===1)h.parts.balcony=0;
+    }
     const side=h.parts.entry==='side'&&eligible.find(q=>abs(cos(q.t-front.t))<.52);
     if(!side&&h.parts.entry==='side')return;
     // Reject the fit before emitting any part when the available service
     // opening cannot clear the uphill end of the threshold.
     const doorFace=side||front;
-    if(eave-Math.max(terrain[doorFace.i],terrain[(doorFace.i+1)%terrain.length])<2.04)return;
+    if(!selected&&eave-Math.max(terrain[doorFace.i],terrain[(doorFace.i+1)%terrain.length])<2.04)return;
     if(h.parts.passage&&front.l<7.5)return;
     if(h.parts.garage&&front.l<(h.parts.service?h.parts.bays*2.65:7.2))return;
     // The fitted roof always wins over the rectangular study's roof.
@@ -98,14 +130,15 @@ export function regionalBuilder(batch,records,roads,P,free){
         const [X,Z]=grid(q,u,v);
         return free({x:X,z:Z,w,d,a:q.t+a},id);
       };
-      const door=elevation(batch,h,{point,role,length:q.l,eave,
+      const onEntrance=selected?opening=>network.opening(record,opening,publicFront):undefined;
+      const door=elevation(batch,h,{point,role,length:q.l,eave,onEntrance,
         terrain:[terrain[i],terrain[(i+1)%terrain.length]],clear:(u,w,d)=>space(u,d/2,w,d)});
       if(door)record.entrance=door.point;
       if(role!=='front')continue;
       record.camera=sight(point,q.l,eave+options.rise);
       // Allow a full metre beside the entrance or driveway. Layout remains
       // hypothetical even when the underlying house position is measured.
-      if(!h.parts.service&&!h.parts.garage&&!F&&q.l>7&&sample(id,'garden')<.46){
+      if(!selected&&!h.parts.service&&!h.parts.garage&&!F&&q.l>7&&sample(id,'garden')<.46){
         const u=(door?.x>0?-1:1)*(q.l/2-1.56),v=2.15;
         if(door&&abs(door.x-u)<2.4||!space(u,v,2.85,1.45))continue;
         const grade=(dx,dz)=>H(...at(...grid(q,u+dx,v+dz)));
@@ -120,16 +153,16 @@ export function regionalBuilder(batch,records,roads,P,free){
         record.planting=form;
       }
     }
-    records.push(record);
+    if(!publicFront)records.push(record);
     // Use the exact triangles of the surveyed shell. Project the new finish
     // across all its faces without disturbing the archived daylight indices.
     const surface=(name,c,A,B,C,D,shade)=>{
-      const roof=name===mat;
+      const roof=name===mat||selected&&name==='ceramic';
       if(!roof&&name!=='wall'&&!(name==='oak'&&c===options.wall))return false;
       batch.quad(roof?h.parts.material:h.parts.wall,roof?h.tone:h.wallTone,A,B,C,D,shade);
       return true;
     };
-    return {surface,chimney:h.parts.chimney};
+    return {surface,chimney:h.parts.chimney,garden:selected};
   }
 
   function historical(p,id,eave,base){

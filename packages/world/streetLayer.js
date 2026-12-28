@@ -136,6 +136,7 @@ export function streetLayer(local,meshes,gardens,roots,refresh,streetNumbers,reg
    const finishBytes=[...textures].reduce((n,t)=>n+Math.ceil(t.image.data.byteLength*4/3),0)
    return {scope,edition,faces,source,cut,materials,fronts,finishBytes}
  }
+ let vegetation
  function update(camera,settings,upgrade,R,plate){
    const range=options.enabled&&!plate?rangeAt(camera.position,options.scope):0
    const on=range>0
@@ -154,10 +155,19 @@ export function streetLayer(local,meshes,gardens,roots,refresh,streetNumbers,reg
      data.faces.toggle(on);data.cut.root.visible=on;R.shadowMap.needsUpdate=true
      if(data.fronts)data.fronts.root.visible=on
    }
-   const plant=on&&options.planting&&gardens.visible
-   if(plant)data.trees??=plantings[options.scope]??=streetTrees(gardens,roots,options.scope,refresh)
-   data?.trees?.toggle(plant)
-   if(!on)return
+   const plant=options.enabled&&!plate&&options.planting&&gardens.visible&&(on||options.scope==='street')
+   const focal=(settings.pixelsHigh||720)*camera.projectionMatrix.elements[5]/2
+   if(!plant||vegetation!==plantings[options.scope])vegetation?.toggle(false)
+   if(plant){
+     vegetation=plantings[options.scope]??=streetTrees(gardens,roots,options.scope,refresh)
+     vegetation.toggle(true)
+     if(on)data.trees=vegetation
+     camera.updateMatrixWorld()
+   }
+   if(!on){
+     if(plant)Object.assign(stats,vegetation.draw(camera,focal,options,settings.software))
+     return
+   }
    // Avoid paying for a WebGL cut during a native WebGPU timing pass.
    if(api.gpu?.info&&(options.mode==='meshlets'||options.mode==='gpu')){
      stats.uploaded=0;return
@@ -166,7 +176,6 @@ export function streetLayer(local,meshes,gardens,roots,refresh,streetNumbers,reg
    const {cut,materials,faces,fronts}=data
    fronts?.update(plant,options.materials&&materials.ready)
    for(const o of cut.root.children)o.material=(options.materials&&materials.ready?materials.pbr:materials.plain)[o.name]
-   const focal=(settings.pixelsHigh||720)*camera.projectionMatrix.elements[5]/2
    const foliage=plant?data.trees.draw(camera,focal,options,settings.software):{trees:0,leafTriangles:0,leaves:0}
    Object.assign(stats,foliage,cut.update(camera,{focal,pixels:options.pixels,debug:options.debug,shadowRadius:settings.cascade?19:0,full:options.mode==='full'}),
      {edition,detail:fronts?.summary,houses:faces.numbers.size,textures:materials.bytes+data.finishBytes})

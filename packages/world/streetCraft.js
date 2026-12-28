@@ -14,7 +14,7 @@ export function detailStreet(maps,group,fences,tree){
  const fitted=!maps.study&&!maps.atlasReference
  const revised=painter(maps,group,fences,'Duklianska')
  revised.zone(100)
- let residential=fitted
+ let residential=fitted,renewal=false
  P.zone(100)
  const grey=0xb4afa4,iron=0x443c36,green=0x476453
  function strip(a,b,w,m='paving',c=grey,h=.033){
@@ -51,7 +51,10 @@ export function detailStreet(maps,group,fences,tree){
    let k=(j+.5)/cnt,x=a[0]+dx*k,z=a[1]+dz*k,L=l/cnt
    P.frame(x,z,atan2(-dz,dx))
    P.part({kind:gate?'gate':'fence',center:P.xyz(0,0,0),right:P.xyz(1,0,0),height,width:L,j,cnt,color,wood,wire})
-   if(!gate)P.rect(0,height/2,0,L,height,.104)
+   if(!gate){
+     const body=P.rect(0,height/2,0,L,height,.104)
+     if(body&&renewal)body.propertyBoundary=true
+   }
    if(plinth)B(type==='ochre'?'wall':'stone',type==='ochre'?0xbe8962:0xab9880,0,.077,0,L+.006,.6,.268)
    if(stone&&type!=='green'&&!gate){
     B(type==='ochre'?'wall':'stone',type==='ochre'?0xbd906d:0xc5a47d,-L/2,height*.5,0,.32,height+.18,.34)
@@ -172,7 +175,9 @@ export function detailStreet(maps,group,fences,tree){
  }
  residential=false
  P.zone(0)
- sarGardens(P,strip,fence,tree)
+ renewal=true
+ sarGardens(P,strip,fence,tree,fitted)
+ renewal=false
  plantPlots(P,tree,surface)
  P.finish()
  const first=group.children.length
