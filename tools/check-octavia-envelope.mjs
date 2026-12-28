@@ -10,11 +10,12 @@ const views=[
   ['front-high',290,765,1],
   ['front-low',210,728,1],
   ['rear-right',280,161,-1],
-  ['front-left',410,31,-1]
+  ['front-left',410,31,-1],
+  ['rear-left',219,907,1],['rear-left',350,989,1]
 ];
 for(const [i,[key,row,photo,sign]] of views.entries()){
-  const alt=process.argv[i+2];
-  const v=alt?JSON.parse(readFileSync(alt)):locked[key];
+  const alt=process.argv[Math.min(i,4)+2];
+  const v=alt&&alt!=='-'?JSON.parse(readFileSync(alt)):locked[key];
   let edge=-Infinity,part,point;
   for(const mesh of body.children){
     if(!mesh.visible)continue;

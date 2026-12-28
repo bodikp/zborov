@@ -119,6 +119,33 @@ export function buildVehicle(key,moving=false){
     n.set(n.x-k*gx,n.y-k*gy,n.z-k*gz).normalize();
     norm.setXYZ(i,n.x,n.y,n.z);
   }
+  // Both rear obliques show a much stronger return above the lamps.
+  // Wrap each horizontal section around the centre of the tailgate.
+  function estateReturn(pos,norm,i){
+    const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
+    if(x>=-1.58||y<=.18)return;
+    const rake=ramp(y,1.025,1.375);
+    const side=Math.sign(z);
+    const u=ramp(x,-1.58,-2.09),w=ramp(Math.abs(z),.26,.82);
+    const base=ramp(y,.18,.39),upper=ramp(y,.72,1.34);
+    const f=ease(u)*ease(w)*ease(base);
+    const dx=.022+.03*ease(upper),dz=-side*(.049+.018*ease(upper));
+    // Bring the glass header forward with the hood of the spoiler.
+    const hood=.066*ease(rake),run=ramp(x,-1.58,-1.92);
+    pos.setXYZ(i,x+dx*f+hood*ease(run),y,z+dz*f);
+    const fx=-slope(u)*ease(w)*ease(base)/.51;
+    const fz=side*ease(u)*slope(w)*ease(base)/.56;
+    const fy=ease(u)*ease(w)*slope(base)/.21;
+    const n=V([norm.getX(i),norm.getY(i),norm.getZ(i)]);
+    const ax=1+dx*fx-hood*slope(run)/.34,az=dx*fz;
+    const bx=dz*fx,bz=1+dz*fz,det=ax*bz-bx*az;
+    const nx=(bz*n.x-bx*n.z)/det,nz=(ax*n.z-az*n.x)/det;
+    n.x=nx;
+    n.z=nz;
+    n.y-=(dx*nx+dz*nz)*fy+(.03*nx-.018*side*nz)*f*slope(upper)/.62
+      +nx*.066*slope(rake)*ease(run)/.35;
+    norm.setXYZ(i,...n.normalize().toArray());
+  }
   // A short return at the corners of the pressed body. Apply to trim and
   // glazing as well so that increasing the radius doesn't expose an edge.
   function corner(g){
@@ -201,6 +228,7 @@ export function buildVehicle(key,moving=false){
           norm.setXYZ(i,...n.normalize().toArray());
         }
         estateSection(pos,norm,i);
+        estateReturn(pos,norm,i);
         continue;
       }
       if(bus||truck||tractor){
@@ -1403,7 +1431,7 @@ export function buildVehicle(key,moving=false){
         // Taper the rail into its two feet. Keep the upper edge continuous
         // across the pads instead of projecting box corners past the rail.
         const rail=u=>[roofB+.096+u*(roofF-roofB-.145),
-          H+.014-.026*(2*u-1)**2-.048*(2*u-1)**14-.023*u**6,s*.595];
+          H+.016-.023*(2*u-1)**2-.048*(2*u-1)**14-.023*u**6,s*.595];
         const foot=u=>[rail(u)[0],rail(u)[1]-.019,s*.595];
         for(let j=0;j<36;j++){
           const a=j/36,b=(j+1)/36;

@@ -12,10 +12,13 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('view', choices=['a', 'b', 'rejha', 'rear-left'])
 parser.add_argument('--contact', action='store_true', help='Also constrain tyre contact rows')
 mode = parser.add_mutually_exclusive_group()
+mode.add_argument('--plate', action='store_true', help='Rejha 02 diagnostic camera using the rear plate ends')
 mode.add_argument('--sensitivity', action='store_true', help='Test adding only the badge to the wheel fit')
 mode.add_argument('--camera', action='store_true', help='Export the asset comparison camera')
 args = parser.parse_args()
 view = args.view
+if args.plate and view != 'rear-left':
+    parser.error('--plate requires rear-left')
 weights = [2, 2, 3, 3, 3, 3] + ([3] if args.contact else [])
 # For Erben A and B downsample the original to 1024 by 768, then crop (130,158)-(908,590).
 # Hub centre followed by visible rim extrema and bottom tyre row on each axle.
@@ -50,6 +53,11 @@ def residual(p):
         contact, _, _ = project(p[:7], np.array([[x, z-side*.072, 0]]), .73)
         estimate = np.array([*uv[0], min(u), max(u), min(v), max(v), contact[0, 1]])
         r.extend((estimate-picks)[:len(weights)]/weights)
+    if args.plate:
+        # Near edge then far edge. Keep the fitted tyre-only camera in the Lab.
+        plate = [[-2.266,.2555,.733],[-2.266,-.2555,.733]]
+        ends = project(p[:7], plate, .73)[0]
+        r.extend(((ends-[[879,340],[951,333]])/4).ravel())
     return np.r_[r, (p[4]-focal)/(550 if other else 70), (p[5]-cx)/48, (p[6]-cy)/40,
                  p[2]/.025, (p[7]-.226)/.012]
 
@@ -61,7 +69,10 @@ params = fit.x[:7]
 _, origin, rows = project(params, np.zeros((1, 3)), .73)
 print('Rim radius', fit.x[7], 'wheel residuals in pixels',
       (fit.fun[:2*len(weights)].reshape(2, -1)*weights).round(1), file=sys.stderr)
-if args.sensitivity:
+if args.plate:
+    # No held-out checks are attached to this alternate projection.
+    print(json.dumps(local_camera(params, .73, size, [])))
+elif args.sensitivity:
     # Leave the published camera and its marks untouched. In the second
     # trial the badge becomes a control. Only lamp and plate are checks.
     folder = Path(__file__).resolve().parents[1] / 'assets/object/vehicle/octavia'
@@ -106,7 +117,7 @@ elif args.camera:
     features = [(2.2585, .7742, 0), (2.3132, .4959, 0), (2.07794, .37156, -side*.650)]
     if reverse:
         # Rear badge, registration and reversing lens on the left return.
-        features = [(-2.3, .909, 0), (-2.266, .733, 0), (-2.1609, .81675, -.7107)]
+        features = [(-2.3, .909, 0), (-2.266, .733, 0), (-2.14072, .81676, -.63387)]
     camera['checks'] = [[*point, *pixel] for point, pixel in zip(features, targets[view])]
     print(json.dumps(camera))
 else:

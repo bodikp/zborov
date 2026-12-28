@@ -107,9 +107,9 @@ test('wheel and body fits enter the ordinary asset comparison and keep specializ
   assert.equal(get('octavia','front-high').check.mean.toFixed(1),'9.5');
   assert.equal(get('octavia','front-low').check.mean.toFixed(1),'9.7');
   assert.equal(get('octavia','front-left').check.mean.toFixed(1),'15.3');
-  assert.equal(get('octavia','rear-left').check.mean.toFixed(1),'15.6');
+  assert.equal(get('octavia','rear-left').check.mean.toFixed(1),'16.2');
   assert.equal(get('octavia','rear-right').fit.mean.toFixed(1),'4.6');
-  assert.equal(get('octavia','rear-right').check.mean.toFixed(1),'3.8');
+  assert.equal(get('octavia','rear-right').check.mean.toFixed(1),'4.5');
   assert.equal(get('carriage','profile').fit.mean.toFixed(1),'3.0');
   assert.equal(get('carriage','profile').check.mean.toFixed(1),'1.9');
   assert.equal(get('ro','boarding').fit.mean.toFixed(1),'6.8');
@@ -210,4 +210,33 @@ test('Victoria front rail and lamp stay registered in the palace oblique',()=>{
     }
   }
   assert.ok(best.every(n=>n<15),JSON.stringify(best));
+});
+
+test('Octavia far rear corner stays within the measured envelope on both flanks',()=>{
+  const rows=JSON.parse(readFileSync('evidence/collections/living-streets/vehicle-traces.json'));
+  const cameras=JSON.parse(readFileSync('assets/object/vehicle/octavia/cameras.json'));
+  const car=vehicle('octavia',true);
+  for(const key of ['rear-right','rear-left']){
+    const v=cameras[key],row=rows.find(r=>r.key==='octavia'&&r.camera===key);
+    assert.equal(v.source,row.source);
+    const [,axis,marks]=row.edges.find(([name])=>name==='Far rear corner');
+    const sign=axis==='left'?-1:1;
+    const edges=marks.map(()=>-Infinity);
+    // Test the far silhouette, including the exposed corners of the lamp.
+    for(const mesh of car.children){
+      if(!mesh.visible)continue;
+      const pos=mesh.geometry.attributes.position;
+      for(let i=0;i<pos.count;i++){
+        if(pos.getX(i)>-1.35)continue;
+        const [x,y]=projectPoint(v.pose,[pos.getX(i),pos.getY(i),pos.getZ(i)],v.width,v.width/v.height,1,v.shiftX);
+        marks.forEach(([,scan],j)=>{
+          if(Math.abs(y-scan)<2.5)edges[j]=Math.max(edges[j],sign*x);
+        });
+      }
+    }
+    const errors=marks.map(([x],j)=>Math.abs(sign*x-edges[j])).sort((a,b)=>a-b);
+    assert.ok(errors.every(Number.isFinite));
+    const median=(errors[errors.length/2-1]+errors[errors.length/2])/2;
+    assert.ok(median<13,key+' median absolute gap '+median+' px');
+  }
 });
