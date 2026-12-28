@@ -92,6 +92,7 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
   }
   function reflect(){
     if(!reflections.length||!refreshProbe)return;
+    focusShadow(true);
     model.foliage?.select();
     const visible=reflections.map(({mesh})=>mesh.visible);
     // Freeze all reflective surfaces together. A second capture must not
@@ -117,6 +118,27 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
       reflections.forEach(({mesh},i)=>{mesh.visible=visible[i]});
     }
   }
+  // Use the same depth budget for the whole walk. At an inspected
+  // threshold spend the texels on its surroundings, keeping the sun
+  // direction and near/far range so distant occluders still cast into it.
+  let tight=false;
+  function focusShadow(wide=false){
+    if(!model.shadowFocus)return;
+    const focus=!wide&&controls.enabled&&model.shadowFocus(camera.position);
+    if(!focus&&!tight)return;
+    const radius=focus?.radius??145,point=focus?.centre??centre;
+    if(sun.shadow.camera.right===radius&&sun.target.position.equals(new T.Vector3(...point)))return;
+    const direction=sun.position.clone().sub(sun.target.position);
+    sun.target.position.fromArray(point);
+    sun.target.updateMatrixWorld();
+    sun.position.copy(sun.target.position).add(direction);
+    Object.assign(sun.shadow.camera,{left:-radius,right:radius,top:radius,bottom:-radius});
+    sun.shadow.camera.updateProjectionMatrix();
+    sun.shadow.normalBias=.048*radius/145;
+    sun.shadow.bias=-.000066*radius/145;
+    tight=!!focus;
+    renderer.shadowMap.needsUpdate=true;
+  }
   function draw(){
     if(canvas.hidden||frame)return;
     frame=requestAnimationFrame(()=>{
@@ -128,6 +150,7 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
         fence=null;
       }
       reflect();
+      focusShadow();
       model.foliage?.select(camera);
       display.render(scene,camera);
       if(sky)fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
