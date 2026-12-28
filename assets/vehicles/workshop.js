@@ -1001,8 +1001,12 @@ export function buildVehicle(key,moving=false){
       const tip=estate&&x1===l;
       const limit=tip?2.257:x1;
       surface(paint,Math.ceil(45*(limit-x0)),estate?32:18,(u,v)=>{
-        const x=(1-u)*tailCut(x0,v)+u*tailCut(limit,v);
         const edge=estate&&Math.abs(x1-tail)<.009;
+        // Anchor the rear half of the arch. Moving the entire grid with
+        // the door cut folds narrow triangles over the back of the wheel.
+        const x=edge
+          ? x0+(limit-x0)*u+(tailCut(limit,v)-limit)*u**6
+          : (1-u)*tailCut(x0,v)+u*tailCut(limit,v);
         const y=edge?Math.max(lower(x),atHeight(x,top(x),v)-(lower(x)-y0)*(1-v)*u**4)
           :estate&&Math.abs(x0-tail)<.009?Math.max(lower(x),y0+(top(x)-y0)*v):atHeight(x,top(x),v);
         return [x,y,s*shoulder(x,y)];

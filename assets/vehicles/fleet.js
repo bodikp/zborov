@@ -573,17 +573,55 @@ export function motorVehicle(key,moving=false){
       function torus(d,r,t,m){
         add(new T.TorusGeometry(r*radius,t*radius,10,64),m,at(d));
       }
-      for(let j=0;j<5;j++)disk(-.13+j*.052,.047,1,tyre);
+      const twin=ro&&x===rear;
+      for(let j=0;j<5;j++){
+        const edge=-.13+j*.052;
+        if(!twin)disk(edge,.047,1,tyre);
+        else{
+          // Closed tread discs would hide the hub inside the outer tyre.
+          const path=[[.94,0],[1,0],[1,.047],[.94,.047],[.94,0]];
+          add(new T.LatheGeometry(path.map(([r,h])=>new T.Vector2(radius*r,h)),48)
+            .rotateX(s*pi/2),tyre,at(edge));
+        }
+      }
       for(const t of sides)torus(t*.105,.921,.077,tyre);
-      disk(-.115,.248,.959,dark);
+      // Leave the centre of the rear tyre open for the recessed wheel.
+      if(twin){
+        const turned=(points,m)=>{
+          const profile=points.map(([r,h])=>new T.Vector2(radius*r,h));
+          add(new T.LatheGeometry(profile,64).rotateX(s*pi/2),m,at(0));
+        };
+        disk(-.412,.246,.998,tyre);
+        turned([[.57,-.128],[.955,-.128],[.955,.133],[.57,.133],[.57,-.128]],dark);
+        turned([[.51,-.102],[.6,-.102],[.606,.144],[.577,.162],
+          [.546,.15],[.533,.1],[.525,-.025],[.5,-.071],[.51,-.102]],casting);
+        disk(-.124,.044,.536,dark);
+        torus(.149,.58,.017,casting);
+        torus(-.037,.504,.012,steel);
+        // The shallow centre on the front axle and projecting rear barrel
+        // read differently in IMHD 23720. The inner contour is estimated.
+        turned([[.136,-.089],[.24,-.089],[.222,-.042],[.187,-.008],
+          [.164,.128],[.174,.14],[.174,.157],[.136,.157],[.136,-.089]],casting);
+        disk(.151,.023,.137,steel);
+        disk(.169,.017,.113,casting);
+        for(let j=0;j<6;j++){
+          const u=pi*j/3-.19;
+          const pt=(r,h)=>[x+r*Math.cos(u),radius+r*Math.sin(u),z+s*h];
+          add(new RoundedBoxGeometry(.177,.08,.045,2,.011).rotateZ(u),casting,pt(.187,-.048));
+          bar(pt(.108,-.026),pt(.248,-.022),.012,casting);
+          bar(pt(.25,-.044),pt(.25,.001),.03,casting,8);
+          bar(pt(.25,.001),pt(.25,.013),.013,steel,6);
+          bar(pt(.083,.155),pt(.083,.168),.009,steel,6);
+        }
+      }else{
+        disk(-.115,.248,.959,dark);
+        disk(.131,.019,.604,ro?casting:steel);torus(.15,.576,.03,ro?casting:chrome);
+        disk(.15,.012,.484,ro||x===rear?dark:modern?steel:cream);
+      }
       torus(.137,.808,.009,dark);torus(.137,.73,.008,dark);
-      disk(.131,.019,.604,ro?casting:steel);torus(.15,.576,.03,ro?casting:chrome);
-      disk(.15,.012,.484,ro||x===rear?dark:modern?steel:cream);
-      if(ro){
-        // Six cast arms and separate clamps visible on the front wheel
-        // of 39 in IMHD 2454. The rear hub is recessed on the twin.
-        const depth=x===rear?.166:.188;
-        if(x===rear)disk(-.412,.246,.998,tyre);
+      if(ro&&!twin){
+        // Six cast arms and separate clamps on the front wheel of 39 in IMHD 2454.
+        const depth=.188;
         disk(.158,depth-.12,.194,casting);
         disk(depth+.037,.012,.128,steel);
         disk(depth+.048,.009,.093,casting);
@@ -607,7 +645,7 @@ export function motorVehicle(key,moving=false){
           bar(atRadius(.246,.2),atRadius(.246,.21),.014,chrome,6);
           bar(atRadius(.073,depth+.032),atRadius(.073,depth+.044),.01,chrome,6);
         }
-      }else{
+      }else if(!ro){
         if(!van&&x===rear){
           disk(-.412,.246,.998,tyre);
           disk(-.448,.037,.581,steel);
@@ -636,12 +674,12 @@ export function motorVehicle(key,moving=false){
         }
       }
       // Short angled valve stem between studs, rolled lip and retaining ring.
-      const stem=at(.144),tip=at(.192);
+      const stem=at(twin?.064:.144),tip=at(twin?.117:.192);
       stem[0]+=.504*radius;tip[0]+=.484*radius;
       stem[1]+=.132*radius;tip[1]+=.15*radius;
       bar(stem,tip,.008*scale,dark,8);
       torus(.15,.599,.009,steel);
-      if(!van&&x===rear)torus(.187,.333,.013,steel);
+      if(!van&&!twin&&x===rear)torus(.187,.333,.013,steel);
       if(van)add(new T.SphereGeometry(.141,32,12).scale(1,1,.37),chrome,at(.197));
       section='';
       box([x-clearance-.03,bottom-.052,s*(W-.174)],.028,.29*scale,.275*scale,dark);

@@ -116,3 +116,7 @@ The long raised roof edge appears on 2453 and 2454. Roof fittings, seams, colour
 ### RO wheel centres
 
 In the 2454 detail of vehicle 39 the six arms widen near the centre and carry visible clamps at the rim. On 23720 the front centre and rim read lighter than the tyre. The earlier model used two round rods per arm. The revision uses ribbed webs with a narrow waist and separate clamp heads. The rear twin retains a shallower hub. The alloy colour, rear casting and depths are estimates. The tonal contrast in a monochrome print cannot identify the finish. The three lower hatch outlines are finer because the fitted view gives little support for prominent black joints. Their positions remain inferred.
+
+### Outer rear wheel on the early RO
+
+In the 23720 crop, compare the light front webs at (232,334) with the dark inner band and projecting centre at (683,263). The rear twin now has an open outer tyre and rim, a deep barrel and a separate cap. The inner arm count follows the front casting in 2454 by analogy. Neither web depth nor the exact fastener pattern is measured. The two-sided ray test in tests/vehicles.test.js checks visibility through the wheel opening only.
