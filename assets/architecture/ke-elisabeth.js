@@ -4,7 +4,8 @@
 import {cathedralId,identify} from './ke-elisabeth-parts.js';
 import {southGable,southWindow,southGallery,southPiers,southPortal} from './ke-elisabeth-south.js';
 import {moulding,floralBoss,cuspedLight,ogee,piercedDiamond,romanHours,fourLightHead,drapedFigure} from './gothic.js';
-import {upperBay,southReturn,choirFacet,southLantern} from './ke-elisabeth-choir.js';
+import {choirStairs} from './ke-elisabeth-stairs.js';
+import {upperBay,southReturn,choirFacet} from './ke-elisabeth-choir.js';
 import {westWindow,westGable,northGable,westPortal} from './ke-elisabeth-west.js';
 import {jambFigure,doorStraps,doorHead} from './ke-elisabeth-jambs.js';
 import {judgment,panel} from './ke-elisabeth-relief.js';
@@ -1203,32 +1204,6 @@ function bay(batch,f,w,upper,blind=false,paired=false,decoratedPier=false){
   if(!upper)for(const h of [1.12,2.016])f.box(stone,base,0,h,.063,w,.13,.245);
 }
 
-function turret(batch,x,z,south){
-  const r=1.22;
-  if(south)southLantern(batch,x,z);
-  const crown=south?[[20.04,1.251,pale]]:[[22.92,1.251,pale],[23.25,1.34,trim],
-    [23.4,1.22,base],[25.43,1.22,pale],[25.71,1.285,trim],[28.2,0,bronze,'metal']];
-  turn(batch,x,z,[[.043,1.353],[1.24,1.353,base],[1.361,1.251,trim],...crown]);
-  for(let j=0;j<8;j++){
-    const a=j*pi/4,f=face(batch,x,z,a);
-    for(const y of south?[4.41,9.63,14.85]:[4.41,9.63,14.85,20.07,23.55,25.35])
-      f.box('bandStone',trim,0,y,r,.996,.145,.238);
-    if(j===0){
-      f.arch('boards',0x473120,0,.43,r+.063,.791,2.161,.615,.091,trim);
-      for(const y of [.74,1.638,1.973])f.box('metal',bronze,0,y,r+.131,.736,.057,.043);
-    }
-    const y=5.44+((j+2)%4)*1.305;
-    for(let k=0;k<3;k++){
-      f.box('bandStone',base,0,y+k*5.22,r,.262,.962,.129);
-      f.pane('glass',0x262420,0,y+k*5.22,r+.072,.16,.845);
-    }
-    if(south)continue;
-    f.arch('glass',0x242429,0,23.653,r+.018,.511,1.36,.441,.089,trim);
-    const [u,,v]=f.point(.468,25.48,r);
-    finial(batch,u,v,25.48,.78);
-  }
-}
-
 // The three views constrain the relative height above the hip. The cross
 // turns almost edge-on from the east. See cathedral-survey.md.
 function apseFinial(batch,[x,y,z]){
@@ -1259,7 +1234,7 @@ function apseFinial(batch,[x,y,z]){
 }
 
 function churchEnd(batch){
-  const x=61.4,z=-9.5,r=5.5,d=elevation(batch);
+  const x=61.4,z=-9.5,d=elevation(batch);
   const points=[[x,z+5.5],[67,z+5.5],[71,z+4.06],[73.4,z+1.77],[73.4,z-1.77],[71,z-4.06],[67,z-5.5],[x,z-5.5]];
   const peak=[66.6,33.25,z],hipEnd=[x,33.25,z];
   for(let i=1;i<points.length;i++){
@@ -1272,7 +1247,7 @@ function churchEnd(batch){
   }
   apseFinial(batch,peak);
   identify(batch,'exterior.apse.stair-turrets');
-  for(const dz of [-r,r])turret(batch,x,z+dz,dz>0);
+  choirStairs(batch);
   identify(batch,'exterior.apse.terrace');
   southSteps(batch);
 }

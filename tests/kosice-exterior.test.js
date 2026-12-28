@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Group,Raycaster,Vector3} from 'three';
+import {choirStairs} from '../assets/architecture/ke-elisabeth-stairs.js';
 import {construction} from '../assets/architecture/batch.js';
 import {southSteps,landingEdges} from '../assets/architecture/ke-elisabeth-steps.js';
 import {elisabethRoof} from '../assets/materials/elisabeth-roof.js';
@@ -101,4 +102,22 @@ test('the axial choir window carries fourteen panels and thirteen saddle bars on
     }
   }
   assert.match(probe(0,4.76).object.name,/ · bandStone$/);
+});
+
+test('choir stair faces follow the mapped plans and carry open lanterns under solid caps',()=>{
+  const batch=construction(),group=new Group();
+  choirStairs(batch);
+  batch.finish(group);
+  group.updateMatrixWorld();
+  for(const [x,z,X,Z] of [[62.71,-15.18,62.16,-14.29],[61.52,-4.19,62.41,-4.17]]){
+    const inward=new Vector3(z-Z,0,X-x).normalize();
+    const probe=y=>new Raycaster(new Vector3((x+X)/2,y,(z+Z)/2)
+      .addScaledVector(inward,-.5),inward,0,.9).intersectObject(group);
+    assert(Math.abs(probe(14)[0].distance-.5)<.001);
+    assert.equal(probe(24).length,0);
+    for(const sign of [-1,1]){
+      const origin=new Vector3((x+X)/2,24,(z+Z)/2).addScaledVector(inward,.43);
+      assert(new Raycaster(origin,new Vector3(0,sign,0),0,1.5).intersectObject(group).length);
+    }
+  }
 });
