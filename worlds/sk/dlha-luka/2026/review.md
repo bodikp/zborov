@@ -1,5 +1,5 @@
 ---
-revision: null
+revision: "a684744"
 achieved:
   accuracy: null
   realism: 1
@@ -10,7 +10,7 @@ achieved:
 
 [Target](target.md) · [World](world.json) · [Evidence](evidence.json) · [Asset needs](asset-needs.md) · [Survey](../../../../places/sk/localities/dlha-luka/README.md)
 
-Run `node --test tests/dlha-luka.test.js` and open `dlha-luka.html#panska` in the Lab. The six selectable stations belong to one 304.5 m public walk. The test resolves the world, checks deck clearance and station support against the rendered mesh, then walks the path in both directions. Movement is constrained to a corridor around the itinerary. It does not simulate unrestricted collision across private lots. The overview shows the wider settlement from above.
+Run `node --test tests/dlha-luka.test.js` and open `dlha-luka.html#panska` in the Lab. The six selectable stations belong to one 304.5 m public walk. The test checks the centreline against built solids at 0.4 m and 1.55 m, resolves the world, checks deck clearance and station support against the rendered mesh, then walks the path in both directions. Movement is constrained to a corridor around the itinerary. It does not simulate unrestricted collision across private lots. The overview shows the wider settlement from above.
 
 In Chromium with software WebGL the bridge is visible from Pánska. The bus stop leads to a curving residential lane. Hlavná has a staggered junction and a marked crossing to the west pavement. The tower is hidden near the corner, then visible above the left frontage. At the gate the entrance and south extension are distinct. The model uses a sign and generic rails. The gate and boundary are approximate. Current pedestrian access and the 2026 street condition remain unverified.
 
