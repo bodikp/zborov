@@ -139,6 +139,8 @@ test('Street entrances are clear of continuous plinths and misplaced cellar vent
     // Low residuals can still place the eye inside an adjacent building.
     const {shots:views}=await import('../tools/presov-plates.mjs');
     for(const [name,id,target] of [
+      ['PO-S','mikulas',wall(0,-2.95,-.096)(13.21,30.24,-1.1)],
+      ['PO-T','trojica',wall(-6.67,-68.49,-.361)(0,14.45,38.3)],
       ['PO-M','mikulas',wall(0,-2.95,-.096)(-5.27,1.61,17.91)],
       ['PO-L','trojica',wall(-6.67,-68.49,-.361)(-10.6,1.63,18.125)]
     ]){
@@ -206,7 +208,10 @@ test('Hlavná 86 has seven attic vents, recessed bay lights and two different wa
     assert.equal(surface(9.47,2.55).key,'burnishedSheet');
     assert.equal(surface(9.324,3.38).key,'skim');
     for(const x of [4.788,5.054])assert.equal(surface(x,3.29).key,'skim');
-    assert.ok(surface(7.03,1.84).z>-.095);
+    const panel=surface(7.03,1.84);
+    assert.equal(panel.key,'metal');
+    assert.ok(panel.z<-.18&&panel.z>-.27);
+    assert.ok(surface(7.03+.446,1.926).z>panel.z+.14);
     // Check the glass between the diamonds and the relief of a central tie.
     const tie=surface(7.03, .863+.182*3.04),pane=surface(7.03,1.28);
     assert.equal(tie.key,'metal');
@@ -263,12 +268,12 @@ test('Hlavná 86 has seven attic vents, recessed bay lights and two different wa
   }finally{dispose()}
 });
 
-test('Prešov wall finishes retain metre scale and coherent normal and relief maps',async()=>{
-  const {mineralTile}=await import('../assets/materials/presov-mineral.js');
-  for(const masonry of [true,false]){
-    const {n,rgb,normal,ormh,extent}=mineralTile(masonry,128);
-    assert.equal(extent,masonry?4.8:6);
-    assert.deepEqual(rgb,mineralTile(masonry,n).rgb);
+test('Prešov paving and wall finishes retain metre scale and coherent normal and relief maps',async()=>{
+  const {mineralTile,squareSetts}=await import('../assets/materials/presov-mineral.js');
+  for(const [generate,scale] of [[squareSetts,6],[n=>mineralTile(true,n),4.8],[n=>mineralTile(false,n),6]]){
+    const {n,rgb,normal,ormh,extent}=generate(128);
+    assert.equal(extent,scale);
+    assert.deepEqual(rgb,generate(n).rgb);
     let slopes=0;
     for(let i=0;i<4*n*n;i+=4){
       assert.equal(rgb[i+3],255);

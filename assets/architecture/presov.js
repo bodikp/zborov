@@ -589,15 +589,18 @@ function lattice(f,x,y,w,h){
 
 export function buildTrojica(batch){
   const id='landmark.sk.presov.trojica', b=local(batch,wall(-6.67,-68.49,-.361)),f=elevation(b);
-  const ochre=0xf3c266,trim=0xffedc0,red=0xac532f,h=13.16;
+  const ochre=0xf3c266,trim=0xffedc0,red=0xac532f;
   const plan=[[-10.6,0],[-10.6,29],[-7.4,29],[-7.4,34.5],[-3.3,38.3],[3.3,38.3],[7.4,34.5],[7.4,27.4],[10.6,27.4],[10.6,0]];
   b.part(id+'.nave');
   for(let i=0;i<plan.length;i++){
+    // The nave plane carries on across the setback to the choir. The
+    // 3.2 m difference in half-width lifts its eave about 2.1 m (186273092).
+    const lift=i>=2&&i<=6?2.1:0,h=13.16+lift;
     const a=plan[i],q=plan[(i+1)%plan.length];
     const {f:d,w}=face(b,a,q,h,ochre,trim,i===0?[(q[1]-a[1])*2.5/4,1.06]:null,true);
     for(const x of [.21,w-.21]){
-      d.box('render',0xeab159,x,6.9,.079,.39,11.38,.172);
-      d.box('bandStone',trim,x,12.54,.128,.61,.26,.315);
+      d.box('render',0xeab159,x,6.9+lift/2,.079,.39,11.38+lift,.172);
+      d.box('bandStone',trim,x,12.54+lift,.128,.61,.26,.315);
     }
     if(i===0||i===8||i===9){
       const bays=i===8?3:4;
@@ -623,7 +626,7 @@ export function buildTrojica(batch){
       }
     }
     for(const [level,pitch,depth] of [[1.113,.055,.185],[12.44,.082,.134],[12.584,.039,.178]])
-      course(d,trim,w/2,level,w,pitch,depth*2,level<2&&i===0?[w*2.5/4,1.09]:null);
+      course(d,trim,w/2,level+(level>2?lift:0),w,pitch,depth*2,level<2&&i===0?[w*2.5/4,1.09]:null);
     if(i===0||i===8){
       const n=i===8?3:4;
       for(let j=1;j<n;j++){
@@ -636,10 +639,18 @@ export function buildTrojica(batch){
     // Gutter, offset shoes and bands at the rainwater connections.
     d.box('metal',0x793c27,w/2,h-.16,.28,w,.14,.155);
     d.box('metal',0x744636,.013,.64,.22,.143,1.28,.152);
-    for(let j=0;j<6;j++)d.box('metal',0x744636,0,1.33+j*2.02,.22,.157,.064,.16);
-    d.box('metal',red,0,6.45,.22,.089,12.9,.101);
+    for(let j=0;j<(lift?7:6);j++)d.box('metal',0x744636,0,1.33+j*2.02,.22,.157,.064,.16);
+    d.box('metal',red,0,6.45+lift/2,.22,.089,12.9+lift,.101);
     const ridge=k=>[0,20.14,k>0&&k<9?30.47:6.4];
     const A=[a[0],h,a[1]],B=[q[0],h,q[1]],C=ridge(i+1),D=ridge(i);
+    if(i===1||i===7){
+      const high=i===1?B:A,low=i===1?A:B;
+      const base=[...high];
+      high[1]+=2.1;
+      f.quad('render',ochre,low,base,high,high);
+      const u=i===1?0:w;
+      d.strip('metal',0x8c4129,[u,h],[w-u,h+2.1],.143,.119);
+    }
     f.quad('standing',0xa34029,A,B,C,D);
     // Folded seams run up the slope. Stop each one at the ridge or hip.
     const run=(C[0]-A[0])*(B[0]-A[0])/w+(C[2]-A[2])*(B[2]-A[2])/w;

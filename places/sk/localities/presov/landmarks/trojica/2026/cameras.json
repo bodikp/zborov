@@ -23,12 +23,12 @@
     "doors": "School-side door invisible.",
     "lens": "Rectilinear, centred, no distortion or roll correction. Full image rounded to the registered pixel dimensions.",
     "pose": [
-      39.3803512,
+      43.41597964,
       1.92,
-      -7.1571988,
-      -35.2015002,
-      15.8230322,
-      47.6719283,
+      -3.0,
+      -35.91888809,
+      14.79018609,
+      43.97281807,
       0,
       0
     ],
@@ -56,14 +56,14 @@
       ],
       [
         3.77065,
-        13.16,
+        15.26,
         -31.49307,
         113.0,
         187.0
       ],
       [
         9.94524,
-        13.16,
+        15.26,
         -33.82425,
         155.0,
         182.0
@@ -127,9 +127,9 @@
         225.0
       ],
       [
-        11.39775,
-        9.85,
-        -40.11262,
+        12.35132,
+        9.22,
+        -37.10561,
         201.0,
         231.0
       ],
@@ -150,8 +150,8 @@
     ],
     "fitCount": 10,
     "checkCount": 6,
-    "fitPercent": 1.8493,
-    "checkPercent": 2.0824
+    "fitPercent": 2.04933,
+    "checkPercent": 1.64841
   },
   "PO-L": {
     "asset": "landmark.sk.presov.trojica",
@@ -177,14 +177,14 @@
     "doors": "Closed school-side door",
     "lens": "Full-width portrait crop with bounded roll and vertical shift. No radial correction.",
     "pose": [
-      -16.9545918,
+      -20.0,
       1.93,
       -18.7,
-      20.25068838,
-      4.22455377,
-      52.51506362,
+      26.03299601,
+      4.15114714,
+      50.88124894,
       0.29,
-      1.237637
+      2.08506257
     ],
     "points": [
       [
@@ -224,14 +224,14 @@
       ],
       [
         -3.349938,
-        13.16,
+        15.26,
         -38.745468,
         570.0,
         226.0
       ],
       [
         -1.407283,
-        13.16,
+        15.26,
         -33.599976,
         653.0,
         213.0
@@ -304,7 +304,7 @@
     ],
     "fitCount": 11,
     "checkCount": 5,
-    "fitPercent": 4.25236,
-    "checkPercent": 3.50184
+    "fitPercent": 4.93289,
+    "checkPercent": 2.36083
   }
 }

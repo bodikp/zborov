@@ -462,7 +462,7 @@ function signs(f){
   const pt=(i,z)=>[x+.572*Math.cos(tau*i/48),y+.339*Math.sin(tau*i/48),z];
   for(let i=0;i<48;i++){
     const q=pt(i+1,.081);
-    f.quad('burnishedSheet',0xcb8958,[x,y,.081],pt(i,.081),q,q);
+    f.quad('burnishedSheet',0xc99a67,[x,y,.081],pt(i,.081),q,q);
     const lip=j=>[x+.555*Math.cos(tau*j/48),y+.322*Math.sin(tau*j/48),.094];
     f.quad(bronze,0xf0be86,pt(i,.081),q,lip(i+1),lip(i));
     f.quad(bronze,0x84623c,pt(i,.008),pt(i+1,.008),q,pt(i,.081));
@@ -489,7 +489,7 @@ function signs(f){
         const point=(a,j)=>[u+.018+.024*(k-title.length/2)+.017*a[j],v+.116-row*.044+.024*a[j+1]];
         for(const a of letters[ch])for(let j=2;j<a.length;j+=2){
           f.strip(bronze,0x593a25,point(a,j-2),point(a,j),.076,.006);
-          f.strip(bronze,0xf8ca88,point(a,j-2),point(a,j),.078,.003);
+          f.strip('burnishedSheet',0xf8ca88,point(a,j-2),point(a,j),.078,.003);
         }
       }
     }
@@ -497,7 +497,7 @@ function signs(f){
       const n=j===7?4:9;
       for(let k=0;k<n;k++){
         const len=.041+.008*Math.sin(79*k+31*j);
-        f.pane(bronze,0x926943,u+(k-(n-1)/2)*.051,v+.016-j*.023,.075,len,.009);
+        f.pane('burnishedSheet',0xe4bc87,u+(k-(n-1)/2)*.051,v+.016-j*.023,.075,len,.009);
       }
     }
   }
@@ -535,10 +535,11 @@ function tread(f,x,w,back,front,bottom,top,c){
   }
   f.box(cut,c,x,(bottom+top-.01)/2,(front+back-.023)/2,w,top-bottom-.01,front-back-.023);
 }
-function portal(f){
+function portal(f,b){
   const x=centre,h=spring;
   // Concentric stone fillets continue down the jambs to the two foot blocks.
-  const section=[[1.206,-.176],[1.206,.062,ochre],[1.248,.116,honey],[1.284,.131,pale],
+  const inset=.137;
+  const section=[[1.206,-.176-inset],[1.206,.062,ochre],[1.248,.116,honey],[1.284,.131,pale],
     [1.315,.112,ochre],[1.35,.116,honey],[1.398,.151,honey],[1.44,.157,pale],[1.477,.076,ochre],[1.477,0,honey]];
   for(let i=1;i<section.length;i++){
     const [r,z]=section[i-1],[R,d,c]=section[i];
@@ -567,8 +568,13 @@ function portal(f){
   // Two worn stone treads with a joint in the lower one.
   for(const s of [-1,1])
     tread(f,x+s*.861,1.714,.339,.81,.028,.199,s<0?0xded4bf:0xccc3ae);
-  tread(f,x,2.537,-.177,.403,.199,.336,0xe3dcd0);
+  tread(f,x,2.537,-.177-inset,.403,.199,.336,0xe3dcd0);
   for(const s of [-1,1])f.box(cut,0xb8a98d,x+s*1.49,.113,.197,.44,.159,.308);
+  signs(f);
+  door(elevation(b,wall(0,-inset)),x,h);
+}
+
+function door(f,x,h){
   // Dark boarded door with an inset arched light, narrow rails and studs.
   f.arch(wood,0x713427,x,.316,-.179,2.426,3.637,1.203,0,0,false);
   // The vertical boarding continues above the curved frame.
@@ -584,7 +590,7 @@ function portal(f){
     // staircase of pale gaps above the two outer studs in raking light.
     const a=x+s*u-.096,b=x+s*u+.096;
     const top=p=>h+Math.sqrt(1.20**2-(p-x)**2);
-    const dye=[0xb43728,0x94312a,0x732727,0x662627][i];
+    const dye=[0x813129,0x752c29,0x612723,0x532421][i];
     f.quad(wood,dye,[a,.306,-.134],[b,.306,-.134],[b,top(b),-.134],[a,top(a),-.134],
       [.64,.75,.88,.71],[[.306,a],[.306,b],[top(b),b],[top(a),a]]);
     const rows=i===0?[.626,.93,1.23,1.535,2.13,2.43,2.72]:[1.014,2.72];
@@ -592,9 +598,9 @@ function portal(f){
   }
   for(const s of [-1,1])nail(f,x+s*.196,.715,-.109,.034);
   // Continuous curved timber behind the nail heads in the fan.
-  arch(f,wood,0x95251e,x,.318,h-.003,.46,-.132,.685,-.132,32);
+  arch(f,wood,0x773022,x,.318,h-.003,.46,-.132,.685,-.132,32);
   for(const r of [.378,.428,.681,.749]){
-    arch(f,wood,r<.5?0x9e3a26:0x58261e,x,.318,h-.003,r,-.10,r+.036,-.099);
+    arch(f,wood,r<.5?0x7b3024:0x58261e,x,.318,h-.003,r,-.10,r+.036,-.099);
     arch(f,wood,0x7b3220,x,.318,h-.003,r+.036,-.099,r+.048,-.139);
   }
   for(let i=1;i<6;i++){
@@ -610,13 +616,29 @@ function portal(f){
   f.pane(wood,0x692116,x,.597,-.109,.638,.414,[.7,.7,.82,.82]);
   f.box(wood,0x301d17,x,.839,-.105,.801,.043,.042);
   for(const s of [-1,1]){
-    f.box('metal',0x32251a,x+s*.446,1.885,-.064,.089,.312,.07);
-    f.box('metal',0x554232,x+s*.425,1.926,.012,.042,.053,.144);
-    f.box(bronze,0xbb8854,x+s*.384,1.926,.086,.145,.033,.037);
+    // Slender lever on a tapered escutcheon. The pin and circular rose
+    // stand forward of both the iron diamond grille and the latch plate.
+    const u=x+s*.446;
+    f.box('metal',0x30231e,u,1.885,-.064,.071,.248,.061);
+    for(const sign of [-1,1]){
+      const y=1.885+sign*.122;
+      f.ring('metal',0x594636,u,y,-.026,.028,.034,16);
+      nail(f,u,y,-.019,.009);
+    }
+    f.ring(bronze,0x966631,u,1.926,-.025,.037,.019,20);
+    const p=(j,t,r,z)=>[u+s*t,1.926+r*Math.cos(j*tau/14),z+r*Math.sin(j*tau/14)];
+    const sections=[[-.019,.021,.065],[.025,.023,.069],[.034,.015,.073],
+      [.089,.014,.076],[.124,.021,.075],[.146,.018,.066],[.153,0,.062]];
+    f.box('metal',0x735132,u,1.926,.019,.031,.032,.102);
+    for(let j=0;j<14;j++)for(let k=1;k<sections.length;k++){
+      const a=sections[k-1],d=sections[k];
+      f.quad('burnishedSheet',0xba8955,p(j,-a[0],a[1],a[2]),p(j+1,-a[0],a[1],a[2]),
+        p(j+1,-d[0],d[1],d[2]),p(j,-d[0],d[1],d[2]));
+    }
   }
-  for(const y of [1.72,1.968])f.box('metal',0x28231f,x,y,-.071,.818,.039,.048);
-  f.pane('metal',0x1a1816,x,1.84,-.087,.699,.214);
-  signs(f);
+  for(const y of [1.72,1.968])f.box('metal',0x28231f,x,y,-.071,.818,.027,.041);
+  // The panel sits behind the grille. The diamonds continue in front.
+  f.pane('metal',0x191915,x,1.84,-.123,.699,.214);
 }
 
 function base(f,l,r,vents){
@@ -664,7 +686,7 @@ export function palace(b,w){
     for(let j=0;j<5;j++)f.box('metal',slate,x,.532+j*2.02,.062,.109,.054,.114);
   }
   b.part(id+'.portal');
-  portal(f);
+  portal(f,b);
   b.part(id+'.oriels');
   oriels.forEach((x,i)=>oriel(b,x,i));
   b.part(id+'.attic');
