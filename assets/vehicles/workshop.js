@@ -945,10 +945,22 @@ export function buildVehicle(key,moving=false){
           const t=2*v-1;
           return [-l+u*stern,.89+.048*u+.018*(1-t*t),t*(d-inset(-l+u*stern))];
         });
-        surface(paint,44,24,(u,v)=>{
-          const t=2*u-1;
-          return [-l+.006+.027*(1-v)**3,.294+(.596+.018*(1-t*t))*v,t*.815];
-        });
+        // Chamfered license recess, pressed lip and lower tailgate shut line.
+        const hatch=(u,v)=>{
+          const z=u*.815,y=.294+(.596+.018*(1-u*u))*v;
+          const pocket=Math.min(1,Math.max(0,(.41-.086*(1-v)-Math.abs(z))/.075))
+            *Math.max(0,Math.min(1,(y-.529)/.047,(.774-y)/.031));
+          const lip=.026*Math.exp(-(((y-.789)/.022)**2));
+          return [-l+.005+.034*(1-v)**3-.016*(1-u*u)+.042*pocket-lip,y,z];
+        };
+        surface(paint,60,42,(u,v)=>hatch(2*u-1,v));
+        for(const s of sides){
+          const seam=v=>hatch(s*(.532+.057*v),.33+.664*v);
+          for(let i=0;i<19;i++)rod(seam(i/19),seam((i+1)/19),.004,black,6);
+          for(let i=0;i<12;i++)rod(hatch(s*.532*i/12,.33),hatch(s*.532*(i+1)/12,.33),.004,black,6);
+        }
+        oval(-l-.038,.842,0,.014,.044,.044,bright);
+        oval(-l-.049,.842,0,.008,.034,.034,black);
       }else{
         surface(paint,16,18,(u,v)=>{
           const z=v*2-1;
@@ -957,8 +969,14 @@ export function buildVehicle(key,moving=false){
         box(-l+.055,(waist+y0-.116)/2,0,.123,waist-y0-.116,2*d-.164,paint,.06);
       }
       if(!classic){
-        box(-l-.014,waist-.229,0,.024,.148,.594,black,.011);
-        box(-l-.031,waist-.226,0,.017,.111,.519,canvas);
+        if(estate){
+          box(-l+.016,.672,0,.025,.133,.543,black,.009);
+          box(-l+.002,.672,0,.015,.109,.519,canvas);
+          box(-l-.009,.672,-.239,.009,.103,.029,glass);
+        }else{
+          box(-l-.014,waist-.229,0,.024,.148,.594,black,.011);
+          box(-l-.031,waist-.226,0,.017,.111,.519,canvas);
+        }
         if(!sprinter){
           box(back-.049,waist+.027,0,.046,.033,.079,black);
           rod([back-.061,waist+.034,0],[back-.043,waist+.058,.477],.012,black);
@@ -1052,11 +1070,25 @@ export function buildVehicle(key,moving=false){
             const optic=(u,v)=>[l+.019-.031*u*u,.617+.061*u+v*(.166-.021*u),s*(.39+.442*u-.048*(1-v))];
             surface(black,26,4,optic);
             for(const v of [0,1])for(let j=0;j<16;j++)rod(optic(j/16,v),optic((j+1)/16,v),.007,bright);
-            for(const u of [.26,.56]){
-              const [x,Y,z]=optic(u,.484);
-              oval(x+.005,Y,z,.024,.048,.052,bright);
-              oval(x+.022,Y,z,.013,.037,.036,glass);
+            // Two faceted reflector chambers behind a common lens.
+            for(const [start,width] of [[.045,.33],[.417,.419]]){
+              surface(steel,16,9,(u,v)=>{
+                const p=optic(start+u*width+.063*v,.194+.628*v);
+                p[0]+=.008+.019*((2*u-1)**2+(2*v-1)**2)/2;
+                return p;
+              });
+              for(let i=0;i<5;i++){
+                const strip=v=>{
+                  const p=optic(start+width*(.14+.168*i)+.063*v,.218+.556*v);
+                  p[0]+=.021;
+                  return p;
+                };
+                rod(strip(0),strip(1),.003,bright,5);
+              }
             }
+            surface(lamp,21,2,(u,v)=>{
+              const p=optic(.052+.836*u,.084+.079*v);p[0]+=.026;return p;
+            });
             surface(glass,26,5,(u,v)=>{const p=optic(u,v);p[0]+=.04;return p});
             surface(black,24,8,(u,v)=>[l+.027,.288+v*.138,s*(.361+.401*u-.031*v)]);
             box(l+.041,.352,s*.55,.022,.047,.229,lamp,.009);
@@ -1096,6 +1128,15 @@ export function buildVehicle(key,moving=false){
           surface(red,26,4,(u,v)=>tail(u,q,.016-.069*v));
           surface(red,12,4,(u,v)=>tail(q,u,.016-(q?.154:.054)*v));
         }
+        // A triangular wrap around the rear quarter and a narrow bumper reflector.
+        surface(red,28,10,(u,v)=>{
+          const x=-l-.028+(.196+.087*v)*u;
+          const y=.711+.161*v-.021*u;
+          const ridge=.021*Math.exp(-(((y-.809)/.047)**2));
+          const side=.862-.049*(Math.max(0,Math.abs(x)-l+.324)/.324)**2+.039*Math.sin(pi*(y-.163)/.777)+ridge;
+          return [x,y,s*(side+.009+.017*(1-u)**8)];
+        });
+        surface(red,24,5,(u,v)=>[-l-.052,.364+.032*v,s*(.484+.319*u+.027*v)]);
         surface(black,16,3,(u,v)=>tail(u*.67,.214+.589*v,.018));
         surface(lamp,16,3,(u,v)=>tail(u*.633,.327+.336*v,.023));
         if(s<0){
