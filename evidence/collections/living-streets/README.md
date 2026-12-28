@@ -43,3 +43,11 @@ For each benchmark the returning independent Codex reviewer saw eight unmarked 6
 The Victoria example in the Palace of Cortés is useful for proportions. Its apparent wheel diameter to wheelbase ratios are roughly 0.38 and 0.47. The revised carriage uses 0.86 / 2.31 and 1.10 / 2.31. The chosen 2.31 m remains an estimate. The image has perspective, it documents another country and it informed the build. The 1903 plate and the Atget photograph support the arrangement of the raised driver and low entry. No comparison establishes local ownership.
 
 The 706 RO uses the Bratislava urban door arrangement. The 1314 and 3089 interurban rear views constrain corner curvature but do not establish a roof rack or ladder for this variant. The Octavia is a pre-facelift estate. Use the 2016 SE L estate for the rear and the 2015 saloon only for shared front details. The RS bumpers do not establish the standard trim. No independent camera registration or factory body sections have been demonstrated for these comparisons.
+
+### Octavia camera and articulation checks
+
+Run `python tools/fit-octavia.py > pose.json` with NumPy and SciPy for the approximate camera used at dc5c991. Render the static model at 1040 × 508 with a 36 mm horizontal sensor, focal length 36 × focal / 1300 and shifts (650 − cx) / 1300 and (cy − 317.5) / 1300. Camera coordinates are in the script. The previous model supplied estimated depths. At the original comparison width of 1300 pixels the projected hub residuals are (+3, −7) and (0, +2) pixels. The plate corners and badge have vertical residuals of +25, +14 and +24 pixels. The unknown crop, assumed wheel rim and differences in model shape limit this fit.
+
+The B and C pillars, fixed quarter light, shut lines and liftgate were compared with LS-PH-OCTAVIA-2 using the same camera before and after editing. The Ambition photo LS-OCTAVIA-AMBITION then informed the rear lens guides and fuel flap. Both images informed construction. Neither serves as an independent acceptance test. The 2015 saloon informed the paired front reflectors only.
+
+Run `node tools/check-vehicle-clearance.mjs --doors octavia` for 21 opening fractions at three course poses. This checks front and rear door meshes against the tyre bands. It does not test the hinges against the pillars, swept volumes between samples or a real car's maximum angles.

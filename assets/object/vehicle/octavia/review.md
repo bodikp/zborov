@@ -1,5 +1,5 @@
 ---
-revision: 8457ff5
+revision: dc5c991
 achieved:
   accuracy: null
   realism: null
@@ -15,6 +15,6 @@ Check the long roof, rear pillar, leading lamps and tail lens outline. The two R
 
 ## Fleet exterior check
 
-The front and rear body panels, pillars and lamp returns read as an estate. Earlier detached lamps and spikes have been corrected. The revised lens wraps, bumper reflectors and recessed registration pocket read more clearly at 8457ff5. The headlamp reflectors still look like diagonal slats, the rear quarter glass is too angular and the sides and opening of the tailgate taper less than the 2016 estate photograph.
+The returning independent reviewer inspected eight unmarked views, two motion frames and a camera-matched view at dc5c991 before comparing the photographs. Rounded rear quarter glass, wider hatch, shaped grille and revised optics improve the exterior at street distance. The D-pillar remains too narrow and upright. The base of the quarter light kinks, the bumper reflectors are thin, the arch gaps large and the windscreen shallow in profile. The lamp interiors lack depth.
 
-The independent working assessment for the exterior is **2 / 1 / 2** in accuracy, realism and coverage order. See the [Blender comparisons and limits](../../../../evidence/collections/living-streets/README.md#three-blender-benchmarks). The moving street brief has no final score.
+The working assessment for the exterior is **2 / 2 / 2** in accuracy, realism and coverage order, up from 2 / 1 / 2 at 8457ff5. See the [camera fit and limits](../../../../evidence/collections/living-streets/README.md#octavia-camera-and-articulation-checks). The moving street brief has no final score.
