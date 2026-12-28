@@ -1,5 +1,5 @@
 ---
-revision: 5da51b85
+revision: 48c8d9f6
 achieved:
   accuracy: 2
   realism: 2
@@ -16,6 +16,10 @@ comparisons:
 [Brief](brief.md) · [Selected evidence](evidence.json) · [Reference limits and checks](../../../../evidence/collections/transport/README.md)
 
 Keep object.vehicle.ro as a parked exterior example in the Asset Lab. No local service, plate or chassis attribution is established.
+
+## Lower enamel and stair wells at 48c8d9f6
+
+General judge v1. The returning reviewer inspected both cameras in both engines, then the previous renders and photographs. Subtle darkening towards the skirt helps both views. Recesses read deeper, though WebGL loses some separation between the treads. In Cycles the street glazing hides grips while the boarding view shows repeated seat backs and regular nosing highlights. The purple cab windows and saturated red side still read as synthetic in WebGL. No geometry regression or score change. The sources leave the exact amount of wear open.
 
 ## Boarding at 5da51b85
 
