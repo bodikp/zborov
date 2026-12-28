@@ -1,0 +1,32 @@
+# Dlhá Lúka · Bardejov
+
+Dlhá Lúka is a neighbourhood of Bardejov in Bardejov district, Slovakia. The English label retains the Slovak name. The [2021 district table](../../../../evidence/collections/bardejov-district/coverage.csv) lists the parent city as SK0411519006. This rectangular study covers both sides of lower Kamenec and is not a cadastral boundary.
+
+[Target](../../../../worlds/sk/dlha-luka/2026/target.md) · [World](../../../../worlds/sk/dlha-luka/2026/world.json) · [Review](../../../../worlds/sk/dlha-luka/2026/review.md) · [St Anne’s](landmarks/anna/2026/brief.md) · [Local sources](../../../../evidence/collections/dlha-luka/sources.json) · [National maps](../../../../research/maps/README.md)
+
+## Which route reaches the church?
+
+From Pánska, ways 1447721674, 1447721673 and 1447721672 lead to Dlhá. The bridge span in plan is about 22 m. The short offset by stop 4842294299 leads to Kostolná 57744268. Its two junctions with Hlavná are staggered. Crossing node 13469087363 and way 1468574906 lead to pavement 436930810. MP-167 shows the zebra markings, western pavement and pale path by the church. DL-FM-511738 shows the belfry above the street in July 2023. The exact gate and the 2026 state need a contemporary check. No fitted cameras are available.
+
+## Survey and reproduction
+
+[Derived survey](survey.json) · [Reader](../../../../tools/dlha-luka.py) · [Composition](../../../../assets/scenes/dlha-luka.js)
+
+Run `GTIFF_SRS_SOURCE=EPSG python3 tools/dlha-luka.py INPUT` using the files below. Keep source media outside the repository. The frame uses WGS84 origin 21.293 E, 49.3312 N with 72,700 m per longitude degree and 111,230 m per latitude degree. X points east and Z south. This local linear approximation and map alignment limit absolute precision. Heights near the walk use Bpv minus 286 m.
+
+- **osm** is DL-OSM-01 from 28 December 2026. © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The derived database retains way IDs. Survey includes 1,030 building ways selected by vertex mean, including 473 tagged for Dlhá Lúka. These are not parcel or dwelling counts. The ring gives the source plan in metres. The minimum rectangle faces a nearby street and the lot ID seeds L1 choices. One site, 70825723, uses the dedicated church. Road widths, vegetation types and frontage details are inferred.
+- **2-5.tif, 2-6.tif and 3-6.tif** with matching TFW files are BARDEJOV sheets from MP-167. Ortofotomozaika SR 2025 © GKÚ Bratislava, NLC, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). MP-168 gives 12 August 2025 at frame 15_3012. The 15 cm mosaic in EPSG:5514 was sampled on a 1 m grid. Centre colour is an adjusted median and can include shade, neighbouring roofs or a tree. Green patches supply canopy candidates. No aerial pixels are included.
+- **DMR.tif and DMP.tif** refer to the corresponding MP-182 and MP-183 JTSK03 rasters. © ÚGKK SR, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). MP-094 and MP-096 place the cut in Bardejov lot 37, 7 January through 29 May 2022. Read local TIFF tiles by byte ranges. Only the cut was decoded and checked. Complete national archive checksums were not verified. Bilinear reprojection from EPSG:8353 covers X −200 to 280 and Z −180 to 160 at 1 m. Smooth ground by 2.5 m sigma and retain every other sample as signed centimetres. The deck uses both bank heights. Local surface minus terrain informs 188 roof estimates via the 92nd percentile in a 6 × 6 m window. Canopy and prior alterations can bias this proxy. It does not measure eaves.
+- **dl.tif** is [MP-100, N49 E021](https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N49_00_E021_00_DEM/Copernicus_DSM_COG_10_N49_00_E021_00_DEM.tif), sampled at 40 m for surrounding hills. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA. The transition outside the walk approximates the difference between regional surface elevations and ground.
+
+### SHA-256
+
+The laser hashes cover the 480 × 340 little-endian Float32 reprojected cuts before smoothing or subtraction.
+
+    DL-OSM-01 66b9e1000849cfa7fafb33f5b7eec83859e280332cdb1adfb8e142af99a0ea9b
+    DMR cut   0c504f742b2a5c45593066c4c265e140e2a8c2d9673e1f39ca573d3eaecc7ce9
+    DMP cut   052b3abf86070c548b4aa04d6f6105355f43040a61ca366bc868f0f45759a980
+    2-5       6fa09a35ae33a29c4cb4ffe3b29f8117a6468660136bea12be1bab87041370fd
+    2-6       aec02748faf733a6d0f66aa8a0734a8cea9947c3e2874b2eb449882162dcc401
+    3-6       0f7b241fe006cfd962134d5ba435de0f496c84df9ed1dc57ed2ed9c62b49727e
+    GLO-30    5a687404bf0bbbc0d3d9c5fc99eafb520a441d42605d856b25da7a1c86e6c185

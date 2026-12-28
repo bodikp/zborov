@@ -14,6 +14,7 @@ copyLabFiles('.', 'dist');
 await copy('apps/asset-lab/street-atlas.html','g7.html');
 await copy('apps/asset-lab/duklianska.html','g8.html');
 execFileSync('python3',['tools/build-zborov.py','--lab'],{stdio:'inherit'});
+execFileSync(process.execPath,['tools/build-dlha-luka.mjs','dist'],{stdio:'inherit'});
 await copy('research/rendering/pilots','validation');
 const { materialPhotos } = await import('./material-photos.mjs');
 await writeFile('dist/material-photos.js','export default '+JSON.stringify(materialPhotos())+';');

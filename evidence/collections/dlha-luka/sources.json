@@ -1,0 +1,202 @@
+{
+  "sources": [
+    {
+      "id": "DL-OSM-01",
+      "type": "dataset",
+      "title": "Dlhá Lúka and approaches",
+      "source": "https://api.openstreetmap.org/api/0.6/map?bbox=21.275,49.315,21.315,49.37",
+      "date": "2026-12-28",
+      "credit": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "places": [
+        "dlha-luka"
+      ],
+      "subjects": [
+        "Kostolná",
+        "Kamenec",
+        "Dlhá Lúka"
+      ],
+      "notes": "Retrieval date. Retain IDs, check field state independently."
+    },
+    {
+      "id": "DL-FM-409444",
+      "type": "image",
+      "title": "Minerálna pavilion and apartment blocks",
+      "source": "https://www.freemap.sk/#map=17/49.336243/21.294964&layers=X~I&show=gallery-viewer/409444",
+      "date": "2022-07-09",
+      "credit": "vlado saro",
+      "license": "CC-BY-SA-4.0",
+      "places": [
+        "dlha-luka"
+      ],
+      "subjects": [
+        "Kostolná",
+        "Kamenec",
+        "Dlhá Lúka"
+      ],
+      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
+    },
+    {
+      "id": "DL-FM-511732",
+      "type": "image",
+      "title": "Sign naming Zborov at northern edge",
+      "source": "https://www.freemap.sk/#map=17/49.341225/21.292963&layers=X~I&show=gallery-viewer/511732",
+      "date": "2023-07-23",
+      "credit": "1ondrej chopper",
+      "license": "CC-BY-SA-4.0",
+      "places": [
+        "dlha-luka"
+      ],
+      "subjects": [
+        "Kostolná",
+        "Kamenec",
+        "Dlhá Lúka"
+      ],
+      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
+    },
+    {
+      "id": "DL-FM-511733",
+      "type": "image",
+      "title": "Settlement sign and open slope",
+      "source": "https://www.freemap.sk/#map=17/49.32629/21.293844&layers=X~I&show=gallery-viewer/511733",
+      "date": "2023-07-23",
+      "credit": "1ondrej chopper",
+      "license": "CC-BY-SA-4.0",
+      "places": [
+        "dlha-luka"
+      ],
+      "subjects": [
+        "Kostolná",
+        "Kamenec",
+        "Dlhá Lúka"
+      ],
+      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
+    },
+    {
+      "id": "DL-FM-511734",
+      "type": "image",
+      "title": "Monument silhouette",
+      "source": "https://www.freemap.sk/#map=17/49.32095/21.292517&layers=X~I&show=gallery-viewer/511734",
+      "date": "2023-07-23",
+      "credit": "1ondrej chopper",
+      "license": "CC-BY-SA-4.0",
+      "places": [
+        "dlha-luka"
+      ],
+      "subjects": [
+        "Kostolná",
+        "Kamenec",
+        "Dlhá Lúka"
+      ],
+      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
+    },
+    {
+      "id": "DL-FM-511738",
+      "type": "image",
+      "title": "Kostolná church approach and kerbs",
+      "source": "https://www.freemap.sk/#map=17/49.331394/21.292793&layers=X~I&show=gallery-viewer/511738",
+      "date": "2023-07-23",
+      "credit": "1ondrej chopper",
+      "license": "CC-BY-SA-4.0",
+      "places": [
+        "dlha-luka"
+      ],
+      "subjects": [
+        "Kostolná",
+        "Kamenec",
+        "Dlhá Lúka"
+      ],
+      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
+    },
+    {
+      "id": "DL-FM-511739",
+      "type": "image",
+      "title": "Shelter beside paved route",
+      "source": "https://www.freemap.sk/#map=17/49.321011/21.290104&layers=X~I&show=gallery-viewer/511739",
+      "date": "2023-07-23",
+      "credit": "1ondrej chopper",
+      "license": "CC-BY-SA-4.0",
+      "places": [
+        "dlha-luka"
+      ],
+      "subjects": [
+        "Kostolná",
+        "Kamenec",
+        "Dlhá Lúka"
+      ],
+      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
+    },
+    {
+      "id": "DL-FM-511745",
+      "type": "image",
+      "title": "Guidepost and pavilion",
+      "source": "https://www.freemap.sk/#map=17/49.336407/21.295151&layers=X~I&show=gallery-viewer/511745",
+      "date": "2023-07-23",
+      "credit": "1ondrej chopper",
+      "license": "CC-BY-SA-4.0",
+      "places": [
+        "dlha-luka"
+      ],
+      "subjects": [
+        "Kostolná",
+        "Kamenec",
+        "Dlhá Lúka"
+      ],
+      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
+    },
+    {
+      "id": "DL-FM-511746",
+      "type": "image",
+      "title": "Directional sign and roadside path",
+      "source": "https://www.freemap.sk/#map=17/49.322784/21.292835&layers=X~I&show=gallery-viewer/511746",
+      "date": "2023-07-23",
+      "credit": "1ondrej chopper",
+      "license": "CC-BY-SA-4.0",
+      "places": [
+        "dlha-luka"
+      ],
+      "subjects": [
+        "Kostolná",
+        "Kamenec",
+        "Dlhá Lúka"
+      ],
+      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
+    },
+    {
+      "id": "DL-FM-511747",
+      "type": "image",
+      "title": "Wayfinding detail",
+      "source": "https://www.freemap.sk/#map=17/49.319752/21.292501&layers=X~I&show=gallery-viewer/511747",
+      "date": "2023-07-23",
+      "credit": "1ondrej chopper",
+      "license": "CC-BY-SA-4.0",
+      "places": [
+        "dlha-luka"
+      ],
+      "subjects": [
+        "Kostolná",
+        "Kamenec",
+        "Dlhá Lúka"
+      ],
+      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
+    },
+    {
+      "id": "DL-FM-522368",
+      "type": "image",
+      "title": "Distant sunrise with little detail",
+      "source": "https://www.freemap.sk/#map=17/49.340252/21.287985&layers=X~I&show=gallery-viewer/522368",
+      "date": "2023-07-06",
+      "credit": "Homer-J",
+      "license": "CC-BY-SA-4.0",
+      "places": [
+        "dlha-luka"
+      ],
+      "subjects": [
+        "Kostolná",
+        "Kamenec",
+        "Dlhá Lúka"
+      ],
+      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
+    }
+  ]
+}

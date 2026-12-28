@@ -193,6 +193,12 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
     // For a street walk update the eye and bearing without orbiting,
     // resizing the drawing buffer or rebuilding shadows on every step.
     stand(view){
+      if(scene.fog)scene.fog.density=view.haze??haze;
+      if(camera.far!==(view.far??800)||camera.near!==(view.near??.075)){
+        camera.far=view.far??800;
+        camera.near=view.near??.075;
+        camera.updateProjectionMatrix();
+      }
       controls.enabled=false;
       if(shift||camera.fov!==view.fov){
         shift=0;
