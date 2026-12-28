@@ -59,6 +59,31 @@
       "id": "LS-OCTAVIA-CAB",
       "use": "support",
       "limits": "Shared 5E cockpit layout at street distance. Left-hand drive, separate binnacle, central vents, display, three dials and gear console. The 2013 1.8 TSI Elegance trim does not specify the 1.4 estate upholstery, door cards, seat dimensions or cargo fittings."
+    },
+    {
+      "id": "LS-OCTAVIA-ERBEN-A",
+      "use": "independent-check",
+      "limits": "The two front views share one vehicle, setting and photographer. The wheel fit permits an exterior check, with uncertainty from wheel offset, trim and residual camera angle."
+    },
+    {
+      "id": "LS-OCTAVIA-ERBEN-B",
+      "use": "independent-check",
+      "limits": "The two front views share one vehicle, setting and photographer. The wheel fit permits an exterior check, with uncertainty from wheel offset, trim and residual camera angle."
+    },
+    {
+      "id": "LS-OCTAVIA-ERBEN-C",
+      "use": "independent-check",
+      "limits": "Rear three-quarter view for glass, lamps and bumper. Same car as the paired front checks."
+    },
+    {
+      "id": "LS-OCTAVIA-REJHA-02",
+      "use": "independent-check",
+      "limits": "Second photographer and location. Body proportions and panel layout only. Wheel design and trim may differ."
+    },
+    {
+      "id": "LS-OCTAVIA-REJHA-01",
+      "use": "independent-check",
+      "limits": "Second photographer and location. Body proportions and panel layout only. Wheel design and trim may differ."
     }
   ],
   "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."

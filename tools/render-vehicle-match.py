@@ -11,13 +11,13 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("model", type=Path)
 parser.add_argument("pose", type=Path)
 parser.add_argument("output", type=Path)
-parser.add_argument("--frame", choices=["ro", "victoria", "side", "rear"], required=True)
+parser.add_argument("--frame", choices=["ro", "victoria", "side", "rear", "front"], required=True)
 parser.add_argument("--samples", type=int, default=12)
 parser.add_argument("--light", type=Path,
                     default=Path(__file__).resolve().parents[1]/"assets/lighting/urban-street-02.hdr")
 parser.add_argument("--asphalt", type=Path)
 args = parser.parse_args(sys.argv[sys.argv.index("--")+1:])
-width, height = {"ro": (980, 406), "victoria": (968, 648),
+width, height = {"front": (778, 432), "ro": (980, 406), "victoria": (968, 648),
                  "side": (920, 518), "rear": (1300, 635)}[args.frame]
 p, origin, rows = json.loads(args.pose.read_text())
 bpy.ops.wm.read_factory_settings(use_empty=True)

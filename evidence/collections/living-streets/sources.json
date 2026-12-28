@@ -1067,6 +1067,76 @@
       "credit": "Preacher lad, Wikimedia Commons, 8 July 2017",
       "license": "CC BY-SA 4.0. Reference only. No media redistributed.",
       "notes": "Armenian fayton in service. Rear three-quarter view shows the deployed hood, external stay, step, sprung frame and shafts. Cropped rear wheel. Different vehicle and region."
+    },
+    {
+      "id": "LS-OCTAVIA-ERBEN-A",
+      "type": "photo",
+      "title": "Škoda Octavia Combi III a",
+      "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda_Octavia_Combi_III_a.JPG",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.octavia"
+      ],
+      "credit": "Jiří Erben, Wikimedia Commons, 17 May 2013",
+      "license": "See the linked Commons file record. No photograph redistributed.",
+      "notes": "The two front views share one vehicle, setting and photographer. The wheel fit permits an exterior check, with uncertainty from wheel offset, trim and residual camera angle."
+    },
+    {
+      "id": "LS-OCTAVIA-ERBEN-B",
+      "type": "photo",
+      "title": "Škoda Octavia Combi III b",
+      "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda_Octavia_Combi_III_b.JPG",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.octavia"
+      ],
+      "credit": "Jiří Erben, Wikimedia Commons, 17 May 2013",
+      "license": "See the linked Commons file record. No photograph redistributed.",
+      "notes": "The two front views share one vehicle, setting and photographer. The wheel fit permits an exterior check, with uncertainty from wheel offset, trim and residual camera angle."
+    },
+    {
+      "id": "LS-OCTAVIA-ERBEN-C",
+      "type": "photo",
+      "title": "Škoda Octavia Combi III c",
+      "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda_Octavia_Combi_III_c.JPG",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.octavia"
+      ],
+      "credit": "Jiří Erben, Wikimedia Commons, 17 May 2013",
+      "license": "See the linked Commons file record. No photograph redistributed.",
+      "notes": "Rear three-quarter view for glass, lamps and bumper. Same car as the paired front checks."
+    },
+    {
+      "id": "LS-OCTAVIA-REJHA-02",
+      "type": "photo",
+      "title": "Škoda Octavia III Combi 02",
+      "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda_Octavia_III_Combi_02.JPG",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.octavia"
+      ],
+      "credit": "Miloslav Rejha, Wikimedia Commons, 23 May 2013",
+      "license": "See the linked Commons file record. No photograph redistributed.",
+      "notes": "Second photographer and location. Body proportions and panel layout only. Wheel design and trim may differ."
+    },
+    {
+      "id": "LS-OCTAVIA-REJHA-01",
+      "type": "photo",
+      "title": "Škoda Octavia III Combi 01",
+      "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda_Octavia_III_Combi.JPG",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.octavia"
+      ],
+      "credit": "Miloslav Rejha, Wikimedia Commons, 23 May 2013",
+      "license": "See the linked Commons file record. No photograph redistributed.",
+      "notes": "Second photographer and location. Body proportions and panel layout only. Wheel design and trim may differ."
     }
   ]
 }
