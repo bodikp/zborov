@@ -201,14 +201,24 @@ export function buildVehicle(key,moving=false){
       const disc=(rad,d,offset,m)=>rod([x,a,z+s*(offset-d/2)],[x,a,z+s*(offset+d/2)],rad,m,40);
       const ring=(rad,d,offset,m)=>part(new T.TorusGeometry(rad,d,10,48),m,[x,a,z+s*offset]);
       if(cart||bike||tour){
-        ring(a-(cart?.026:.044),cart?.026:.044,0,cart?wood:tyre);
+        if(key==='carriage'){
+          // A band shrunk over the flat outer surface of a timber felloe.
+          const wheel=new T.Shape();
+          wheel.absarc(0,0,a-.008,0,2*pi,false);
+          const inside=new T.Path();
+          inside.absarc(0,0,a-.062,0,2*pi,true);
+          wheel.holes.push(inside);
+          part(new T.ExtrudeGeometry(wheel,{depth:.041,curveSegments:36,
+            bevelSegments:2,bevelSize:.004,bevelThickness:.004}),wood,[x,a,z-.0205]);
+          part(new T.CylinderGeometry(a,a,.049,72,1,true).rotateX(pi/2),steel,[x,a,z]);
+        }else ring(a-(cart?.026:.044),cart?.026:.044,0,cart?wood:tyre);
         ring(a-(cart?.006:.077),.006,0,steel);
         const spokes=bike?36:key==='carriage'?(x===f?12:14):16;
         for(let j=0;j<spokes;j++){
           const t=j*2*pi/spokes;
           if(key==='carriage'){
             const spoke=(d,bow)=>[x+d*Math.cos(t),a+d*Math.sin(t),z+s*bow];
-            rod(spoke(.048,.034),spoke(a-.032,0),.019,wood,10,.012);
+            rod(spoke(.048,.034),spoke(a-.048,0),.021,wood,10,.015);
             rod(spoke(.049,.034),spoke(.086,.032),.02,steel,10,.018);
           }else rod([x,a,z],[x+(a-.036)*Math.cos(t),a+(a-.036)*Math.sin(t),z],bike?.003:.014,cart?wood:bright,7);
         }
@@ -422,6 +432,20 @@ export function buildVehicle(key,moving=false){
     joint=suspension(f);
     for(const s of sides){
       const end=l+(trailer?1.45:2.03);
+      if(type==='carriage'){
+        // Parked examples omit the shafts. Fortepan 22953 shows a rising
+        // line toward the harness. Its exact working height is unknown.
+        const shaft=t=>[f+(end-f)*t,.616+.527*t+.049*Math.sin(pi*t),s*(.436-.084*t+.035*Math.sin(pi*t))];
+        const gauge=t=>.039-.014*t;
+        for(let j=0;j<20;j++)rod(shaft(j/20),shaft((j+1)/20),gauge(j/20),wood,12,gauge((j+1)/20));
+        for(const t of [0,.213,.706,.93])rod(shaft(t),shaft(t+.028),gauge(t)+.004,steel);
+        rod(shaft(.962),shaft(1),.029,steel,12,.022);
+        oval(...shaft(1),.025,.023,.023,steel);
+        rod([f,r,s*.438],shaft(0),.027,steel);
+        rod([f,deck,s*.372],shaft(.173),.016,steel);
+        rod([f,.616,s*.34],[f,.616,s*.486],.023,steel);
+        continue;
+      }
       rod([f,deck-.12,s*.43],[end,trailer?.54:.72,s*(trailer?.04:.39)],.04,wood);
       for(const t of [.21,.68]) {
         const at=u=>[f+(end-f)*u,(deck-.12)*(1-u)+(trailer?.54:.72)*u,s*(.43*(1-u)+(trailer?.04:.39)*u)];
@@ -504,6 +528,10 @@ export function buildVehicle(key,moving=false){
         // A rail ties the high footboard to the coach box.
         piping([[1.39,1.153,s*.408],[1.09,1.052,s*.426],[.823,1.049,s*.425],[.652,1.123,s*.423]],.014,steel);
         rod([-.958,.984,s*.431],[-.532,.963,s*.453],.023,paint);
+        // Carry the low well on the longitudinal rails and attach each
+        // upper rear spring seat to the tub.
+        for(const x of [-.24,.089])rod([x,.547,s*.292],[x,.718,s*.389],.019,steel);
+        rod([b,deck,s*.36],[-.921,.962,s*.418],.024,steel);
         joint='';
       }
       rod([1.417,1.547,-.396],[1.417,1.547,.396],.022,wood);
