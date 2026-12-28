@@ -1,12 +1,12 @@
 ---
-revision: 6484289d
+revision: b987ca17
 achieved:
   accuracy: null
   realism: null
   coverage: null
 comparisons:
   - {camera: profile, renderer: cycles, accuracy: 2, realism: 2}
-  - {camera: profile, renderer: webgl, accuracy: 2, realism: 2}
+  - {camera: profile, renderer: webgl, accuracy: 2, realism: 1}
 ---
 
 # Passenger carriage
@@ -14,6 +14,12 @@ comparisons:
 [Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
 Use the Victoria images for the tub, seating, canopy and suspension. The earlier motorised derivative has little bearing on these parts.
+
+## Raised rear wing and hood span at b987ca17
+
+General judge v1. A returning reviewer inspected the unmarked 48-sample guided Cycles frame, WebGL profile and eight-angle sheet before comparing the earlier render and LS-VICTORIA-1. The trailing wing curve and crown follow the photograph more closely. The opening still ends in a wedge about 20 pixels short of the rounded leading bow. The central footwell looks shallow and heavy. WebGL weakens ground contact and lights the spokes too evenly. See [profile measurements](../../../../evidence/collections/living-streets/vehicle-shapes.md#victoria-profile-and-blender-studies).
+
+Provisional parked street accuracy 2, realism 2 in Cycles and 1 in WebGL, coverage 2. The source guided construction. A front oblique of the same carriage with its hood raised is needed to check depth and bow curvature. The shafts and opposite side lack direct evidence. Access and steering were outside this visual review. The separate motion check cleared 2161 sampled frames. Whole-asset grades remain open.
 
 ## WebGL ambient light at 6484289d
 
