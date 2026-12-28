@@ -1,6 +1,7 @@
 import {outdoorLighting} from '../renderer/lighting.js'
 import {dust,surface,textureSet} from '../renderer/materials.js'
 import {streetShader} from './roads.js'
+import {grid} from './atlas.js'
 import {settlement,groundPaint} from './valley.js'
 import {roomGlow} from './insideVillage.js'
 import {shadowCenter as snapSun} from './display.js'
@@ -257,7 +258,11 @@ export async function world(R,scene,assets,small,shared,settings){
    town.show(plate,treeSetting)
    if(town.street)town.street.update(camera,settings,illumination.upgrade,R,!!plate)
    const active=town.street?.stats.active,opts=town.street?.options
-   const modern=active||n===2026&&!plate&&opts?.enabled&&opts.scope==='street'&&p.z<-700&&p.x>110
+   // Use the full registered village survey, including the southern
+   // terraces and western approaches. The castle is in a separate frame.
+   const [u,v]=grid(p.x,p.z)
+   const surveyed=u>=-988&&u<-988+13*153.6&&v>=-868&&v<-868+15*153.6
+   const modern=active||n===2026&&!plate&&opts?.enabled&&opts.scope==='street'&&surveyed
    settings.streetRange=modern&&opts.lighting?Math.max(0,H(p.x,p.z)+55-p.y):0
    if(modern&&!maps.streetPack){
      const loader=new T.TextureLoader()
@@ -274,7 +279,7 @@ export async function world(R,scene,assets,small,shared,settings){
    sky.position.copy(p)
    const radius=Math.hypot(p.x,p.z)
    scene.fog.density=.00098-.00059*sm(210,1080,radius)
-   const remote=p.z<-700&&p.x>110
+   const remote=modern||p.z<-700&&p.x>110
    if(!remote&&sun.target.position.lengthSq()>1||remote&&sun.target.position.distanceToSquared(p)>47*47){
      const dir=sun.position.clone().sub(sun.target.position)
      sun.target.position.copy(remote?snapSun(p,dir,236,sun.shadow.mapSize.x):new V())

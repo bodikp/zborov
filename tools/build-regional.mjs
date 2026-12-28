@@ -86,9 +86,16 @@ for(const year of [1955,2026]){
   const ids=new Set(architecture.map(h=>h.id));
   assert.equal(ids.size,architecture.length);
   const selected={},excluded={},shrubs={};
+  // An elevation fitted directly to a surveyed shell has no house asset.
+  // Keep this distinct from a fallback and expose the actual approach count.
+  const links=new Map();
+  for(const e of estates[year].network?.access??[]){
+    assert(e.line?.length>=2,'Missing approach '+e.id);
+    links.set(e.id,(links.get(e.id)??0)+1);
+  }
   for(const {id,x,z,a,w,d} of accepted)if(!ids.has(id)){
     const reason=year===2026&&(byId.has(id)||sarisById.has(id)||id==='1574826700')?'individual':
-      year===2026&&frontage(id,x,z,a,w,d)?.s.length?'recorded front':'other use or unsuitable fit';
+      year===2026&&frontage(id,x,z,a,w,d)?.s.length?'recorded front':links.has(id)?'fitted front':'other use or unsuitable fit';
     excluded[reason]=(excluded[reason]??0)+1;
   }
   // The accepted footprint and the oriented house can have different axes.
@@ -96,10 +103,10 @@ for(const year of [1955,2026]){
   const built=new Map(architecture.map(h=>[h.id,h]));
   placements[year]=accepted.map(({id,x,z,w,d,a})=>{
     const h=built.get(id);
-    const plot={id,x,z,w,d,a};
+    const plot={id,x,z,w,d,a,...(links.has(id)?{approaches:links.get(id)}:{})};
     if(!h||year===2026&&byId.has(id)) {
       const route=year===1955?'historical':byId.has(id)?'duklianska':sarisById.has(id)?'sariska':
-        id==='1574826700'?'booth':frontage(id,x,z,a,w,d)?.s.length?'front':'fallback';
+        id==='1574826700'?'booth':frontage(id,x,z,a,w,d)?.s.length?'front':links.has(id)?'fitted':'fallback';
       if(route==='duklianska'){
         const [number,,u,v,,,angle,eave,rise]=byId.get(id);
         const {s,side}=nearest(u,v);

@@ -7,7 +7,7 @@ import {at} from './atlas.js';
 import {monumentStop,monumentView} from './waypoints.js';
 import {H} from './land.js';
 import {estates} from './valley.js';
-import {centreLots,centrePose} from './propertyNetwork.js';
+import {villageLots,centrePose} from './propertyNetwork.js';
 import {reviewCamera} from './regional.js';
 import {familyById} from '../../assets/architecture/catalog.js';
 import {connectCamera,readCamera} from '../../assets/scenes/lab-camera.js';
@@ -161,7 +161,7 @@ function mount(v){
 const regional=visitPlan.eras.filter(e=>e.village).reverse().map(({year})=>({id:'regional-'+year,title:'Regional houses',label:'Regional houses',year,kind:'regional'}));
 const monuments=wayside.map(p=>({...p,label:p.name,title:p.sk,kind:'wayside'}));
 const walks=visitPlan.walks.map(walk=>({...walk,kind:'walk'}));
-const scenes=[...landmarks,...walks,...studies,residential,...regional,...monuments,{id:'centre',title:'Village centre',label:'Village centre · Four streets',year:2026,kind:'centre'},{id:'duklianska',title:'Duklianska',label:'Duklianska · Whole street',year:2026}];
+const scenes=[...landmarks,...walks,...studies,residential,...regional,...monuments,{id:'centre',title:'Village streets',label:'Village streets · Addresses',year:2026,kind:'centre'},{id:'duklianska',title:'Duklianska',label:'Duklianska · Whole street',year:2026}];
 const cameras={duklianska:3,manor:0,sophia:1,footbridge:2,village:3,'village-1955':3,
   bridge:4,margaret:5,chapel:6,valley:7,homestead:3};
 const place=$('place'),panel=$('panel'),message=$('notice');
@@ -211,10 +211,10 @@ function restore(v){
   if(v.profile){$('quality').value=v.profile;$('quality').onchange()}
 }
 const address=$('address');
-for(const {street,num,id,tag} of centreLots)address.add(new Option(street+' '+(num||tag),id));
+for(const {street,num,id,tag} of villageLots)address.add(new Option(street+' '+(num||tag),id));
 function showAddress(step=0,above=$('raised').getAttribute('aria-pressed')==='true'){
-  address.selectedIndex=(address.selectedIndex+step+centreLots.length)%centreLots.length;
-  const id=address.value,estate=estates[2026],lot=centreLots[address.selectedIndex];
+  address.selectedIndex=(address.selectedIndex+step+villageLots.length)%villageLots.length;
+  const id=address.value,estate=estates[2026],lot=villageLots[address.selectedIndex];
   const url=new URL(location.href);
   url.searchParams.set('building',id);
   history.replaceState(null,'',url);
@@ -266,7 +266,7 @@ function route(){
   }
   else if(kind==='centre'){
     const requested=new URLSearchParams(location.search).get('building');
-    address.value=centreLots.find(q=>q.id===requested)?.id??centreLots[0].id;
+    address.value=villageLots.find(q=>q.id===requested)?.id??villageLots[0].id;
     showAddress();
   }
   else if(kind==='regional'){

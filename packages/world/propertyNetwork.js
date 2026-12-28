@@ -1,5 +1,5 @@
-// These names select the extent of the 2026 survey pass. All geometry below
-// is in the village survey frame. A frontage never implies parcel ownership.
+// Survey-frame geometry for the 2026 village. The original four streets
+// retain their review order. A frontage never implies parcel ownership.
 import source from '../../places/sk/localities/zborov/geo/source.json' with {type:'json'}
 import water from '../../places/sk/localities/zborov/geo/water.json' with {type:'json'}
 import {at,grid} from './atlas.js'
@@ -38,13 +38,16 @@ function intersects(p,q){
  return abs(p.x-q.x)<=p.w+q.w&&abs(p.z-q.z)<=p.d+q.d&&clearance(p.a,p.b,q.a,q.b)<p.r+q.r
 }
 export function propertyNetwork(layout,batch,fences,recordPaving){
- const includes=id=>centreStreets.includes(source.lots[id]?.[1])
+ function includes(id){
+   const [,street,number,tag]=source.lots[id]??[]
+   return centreStreets.includes(street)||!!number||['house','detached','bungalow'].includes(tag)
+ }
  const roads=[],walls=[],paths=[],access=[],borders=[]
  for(const [width,pts,widths] of layout.r)for(let i=1;i<pts.length;i++){
    const half=(widths?.[i-1]??width)/2
    if(half>=.85)roads.push(segment(pts[i-1],pts[i],half))
  }
- for(const [id] of layout.b){
+ for(const id of Object.keys(data)){
    const ring=data[id][0]
    for(let i=0;i<ring.length;i++)walls.push(segment(ring[i],ring[(i+1)%ring.length],.06,id))
  }
@@ -57,15 +60,19 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
  const local=new Map()
  function front(p,eligible){
    const {x,z,a,id}=p
-   const radius=max(88,hypot(p.w,p.d)+26)
+   const radius=max(105,hypot(p.w,p.d)+26)
    const lanes=nearby([x,z],roads,radius),edges=nearby([x,z],walls,radius)
    local.set(id,{lanes,edges})
    // Evaluate the actual wall midpoint, including setbacks and re-entrant wings.
    // Prefer the outward face with a clear route to a substantial nearby road.
-   let best=Infinity,result
+   let best=Infinity,result,spare
    for(const q of eligible){
      const m=[x+q.mx*cos(a)+q.mz*sin(a),z-q.mx*sin(a)+q.mz*cos(a)]
      const n=[sin(a+q.t),cos(a+q.t)]
+     // Reserve a landing even if an intervening building hides the road.
+     const landing=segment(add(m,n,.4),add(m,n,3),.72)
+     if(edges.some(e=>e.id!==id&&intersects(landing,e)))continue
+     spare??=q
      for(const road of lanes){
        const target=project(m,road.a,road.b),dir=sub(target,m)
        const alignment=dot(n,unit(dir))
@@ -76,7 +83,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
        best=cost;result=q
      }
    }
-   return result??eligible[0]
+   return result??spare??eligible[0]
  }
  function opening(h,o,publicFront){
    const toe=point(o.toe),normal=unit(sub(point(o.out),toe))
@@ -88,7 +95,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
    for(const lane of lanes){
      const centre=project(toe,lane.a,lane.b),dir=sub(centre,toe),u=unit(dir)
      const length=mag(dir)-lane.r,align=dot(normal,u)
-     if(length>76)continue
+     if(length>96)continue
      const end=add(centre,u,-lane.r+.12)
      candidates.push({lane,centre,end,align,length,cost:length+(1-align)*6+(lane.r<1.6?3:0)})
    }
@@ -113,10 +120,12 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
    // visibility graph of clear corners and nearby lanes in survey metres.
    // No path is preferable to a segment passing through another building.
    const w=drive?width:.98,r=w/2+.08
-   const start=add(toe,normal,-.022),lead=add(toe,normal,max(1.25,w*.78))
+   const start=add(toe,normal,-.022)
    const clear=(a,b)=>!edges.some(e=>intersects(segment(a,b,r),e))
+   const lead=[max(1.25,w*.78),w*.65].map(run=>add(toe,normal,run))
+     .find(p=>!edges.some(e=>e.id!==id&&intersects(segment(start,p,r),e)))
+   if(!lead)return
    const nodes=[lead]
-   if(edges.some(e=>e.id!==id&&intersects(segment(start,lead,r),e)))return
    const targets=candidates.filter(c=>c.length>1).slice(0,40)
    if(!targets.length)return
    const radius=min(75,targets[0].length+19)
@@ -189,23 +198,38 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
    meetWalk(cuts,e)
    // Sample across a drive as well as along it. Wide quads bridging the
    // diagonal of a survey cell can otherwise disappear under a ridge.
-   const columns=Math.ceil(w/.48)
-   let prior
+   const step=.30
+   const columns=Math.ceil(w/step)
+   const rows=[]
    for(let i=1;i<cuts.length;i++){
-     const n=Math.ceil(max(...cuts[i].map((p,j)=>mag(sub(p,cuts[i-1][j]))))/.48)
-     for(let k=prior?1:0;k<=n;k++){
+     const n=Math.ceil(max(...cuts[i].map((p,j)=>mag(sub(p,cuts[i-1][j]))))/step)
+     for(let k=rows.length?1:0;k<=n;k++){
        const [left,right]=cuts[i].map((v,j)=>mix(cuts[i-1][j],v,k/n))
        const row=Array.from({length:columns+1},(_,j)=>{
          const [x,z]=at(...mix(left,right,j/columns))
-         return [x,pavedHeight(x,z)+(i===cuts.length-1&&k===n?.027:.043),z]
+         return [x,pavedHeight(x,z)+(i===cuts.length-1&&k===n?.038:.048),z]
        })
-       if(prior)for(let j=0;j<columns;j++){
-         const a=prior[j],b=prior[j+1],c=row[j+1],d=row[j]
-         batch.quad(material,tint,a,b,c,d,.92)
-         recordPaving?.(id,a,b,c,d)
-       }
-       prior=row
+       rows.push(row)
      }
+   }
+   // Ease local grade breaks across the survey mesh without pushing any
+   // vertex below the ground. Work in both directions along the path.
+   function ease(a,b){
+     const drop=.35*hypot(a[0]-b[0],a[2]-b[2])
+     a[1]=max(a[1],b[1]-drop)
+     b[1]=max(b[1],a[1]-drop)
+   }
+   for(let pass=0;pass<2;pass++){
+     for(let i=0;i<rows.length;i++)for(let j=0;j<=columns;j++){
+       if(j)ease(rows[i][j-1],rows[i][j])
+       if(i)ease(rows[i-1][j],rows[i][j])
+     }
+     rows.reverse()
+   }
+   for(let i=1;i<rows.length;i++)for(let j=0;j<columns;j++){
+     const a=rows[i-1][j],b=rows[i-1][j+1],c=rows[i][j+1],d=rows[i][j]
+     batch.quad(material,tint,a,b,c,d,.92)
+     recordPaving?.(id,a,b,c,d)
    }
  }
  // Infer short garden boundaries only when the approach leaves room
@@ -283,8 +307,14 @@ export const centreLots=centreStreets.flatMap(street=>Object.entries(source.lots
  .map(([id,[ring,,num,tag]])=>({id,street,ring,num,tag}))
  .sort((a,b)=>String(a.num).localeCompare(String(b.num),'sk',{numeric:true})))
 
+const otherLots=Object.entries(source.lots)
+ .filter(([,row])=>!centreStreets.includes(row[1])&&row[1]!=='Duklianska'&&row[2])
+ .map(([id,[ring,street,num,tag]])=>({id,street:street||'Zborov',ring,num,tag}))
+ .sort((a,b)=>a.street.localeCompare(b.street,'sk')||String(a.num).localeCompare(String(b.num),'sk',{numeric:true}))
+export const villageLots=[...centreLots,...otherLots]
+
 export function centrePose(estate,id,above=false){
- const {ring,tag}=centreLots.find(q=>q.id===id)
+ const {ring,tag}=villageLots.find(q=>q.id===id)
  const mid=ring.reduce((a,p)=>add(a,p,1/ring.length),[0,0])
  const entries=estate.network.access.filter(q=>q.id===id&&q.line)
  const e=entries.find(q=>!q.drive)??entries[0]

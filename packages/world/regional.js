@@ -68,7 +68,10 @@ export function regionalBuilder(batch,records,roads,P,free,network){
     const direction=F?.t??bearing(p,roads);
     const eligible=axes.map((q,i)=>({...q,i,score:cos(q.t-direction)+min(q.l,10)*.049}))
       .filter(q=>!shared.includes(q.i)&&q.l>=2.5).sort((a,b)=>b.score-a.score);
-    const front=selected?network.front(p,eligible):eligible[0];
+    // Check clearance at the lower end of the candidate wall. On
+    // hillside terraces the road-facing eaves can sit below head height.
+    const usable=eligible.filter(({i})=>eave-min(terrain[i],terrain[(i+1)%terrain.length])>=2.28);
+    const front=selected?network.front(p,usable.length?usable:eligible):eligible[0];
     // A connected curved wing can have no exposed wall long enough
     // for a standard bay. Follow its facets without inventing a street door.
     if(selected&&!front&&shared.length&&axes.length>8){
@@ -117,12 +120,24 @@ export function regionalBuilder(batch,records,roads,P,free,network){
       if(spec[5])h.parts.bays=spec[5];
       if(spec[2])h.parts.levels=spec[2];
       if(h.parts.entry==='side'||h.parts.passage)h.parts.entry=sample(id,'hand')<.5?'left':'right';
+      // An attached wing may have far less exposed wall than its box.
+      if(h.parts.passage&&front.l<7.5){h.parts.passage=false;h.parts.entry='middle'}
       if(h.parts.garage&&front.l<(h.parts.service?h.parts.bays*2.65:7.2))h.parts.garage=false;
       if(publicFront){
-        Object.assign(h.parts,{bays:max(2,Math.round(front.l/3.1)),levels:max(1,Math.floor(eave/2.8)),
+        // Centre the doorway on compact low-rise blocks. Two bays place
+        // it under one edge of the eaves on a sloping site.
+        const compact=tag==='apartments'&&eave<3.2&&front.l>=5.4&&front.l<8;
+        Object.assign(h.parts,{bays:compact?3:max(2,Math.round(front.l/3.1)),levels:max(1,Math.floor(eave/2.8)),
           entry:'middle',balcony:0,canopy:tag!=='farm_auxiliary',paired:tag!=='farm_auxiliary',projection:null});
       }
+      // On steep ground choose the lower bay when a centred opening
+      // would lose headroom underneath the surveyed roof overhang.
+      const left=terrain[front.i],right=terrain[(front.i+1)%terrain.length];
+      if(!h.parts.garage&&eave-max(left,right)<2.25&&abs(left-right)>.25)
+        h.parts.entry=left<right?'left':'right';
       if(h.parts.service||publicFront)h.parts.planters=false;
+      // Leave headroom under the canopy on low roofs and uphill approaches.
+      if(eave/h.parts.levels-max(0,...terrain)<2.85)h.parts.canopy=false;
       if(h.parts.levels>1&&eave<5.1)h.parts.levels=1;
       // Only a usable upper floor can open onto a full-width balcony.
       if(h.parts.levels===1)h.parts.balcony=0;

@@ -1,4 +1,4 @@
-import {centreLots} from '../propertyNetwork.js'
+import {centreLots,villageLots} from '../propertyNetwork.js'
 import {scene} from '../setup.mjs'
 import {settlement,estates} from '../valley.js'
 import {bridges} from '../ford.js'
@@ -33,7 +33,8 @@ for(const [i,o] of plots.entries()){
  assert([x,z,o.w*Math.sqrt(k),o.d*Math.sqrt(k),o.a-angle].every((v,j)=>Math.abs(v-ref[j])<.00001))
 }
 console.log(plots.length,'stone groups with matching ground contacts')
-if(e.network)fs.writeFileSync(out+'/centre.json',JSON.stringify(centreLots.map(q=>({
+const lots=process.argv.includes('--village')?villageLots:centreLots
+if(e.network)fs.writeFileSync(out+'/centre.json',JSON.stringify(lots.map(q=>({
  ...q,ring:e.accepted.find(b=>b.id===q.id)?.ring??q.ring,
  template:e.architecture.find(h=>h.id===q.id)?.template,
  access:e.network.access.filter(a=>a.id===q.id)

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {scene,hill} from '../setup.mjs'
 import {settlement,estates} from '../valley.js'
-import {centreLots,centrePose,centreStreets} from '../propertyNetwork.js'
+import {villageLots,centreLots,centrePose,centreStreets} from '../propertyNetwork.js'
 import {buildWorld} from '../collision.js'
 import {player,support} from '../walker.js'
 import {Triangle,Vector3} from 'three'
@@ -29,8 +29,14 @@ const town=estates[2026],{access,borders}=town.network
 assert.deepEqual(centreStreets.map(s=>centreLots.filter(q=>q.street===s).length),[24,53,36,14])
 assert.deepEqual(centreLots.filter(({id})=>!access.some(q=>q.id===id)).map(q=>q.id).sort(),
  ['51103422','51103425','51103464','813095825'])
+assert.equal(new Set(villageLots.map(q=>q.id)).size,693)
+const unlinked=villageLots.filter(q=>!access.some(e=>e.id===q.id))
+// Four landmark sites, the individually built cottage and an attached wing.
+assert.deepEqual(unlinked.map(q=>q.id).sort(),
+ ['50952056','50952090','51103422','51103425','51103464','813095825'])
+console.log('Cameras',villageLots.length,'approached buildings',new Set(access.map(e=>e.id)).size)
 let steps=0,failures=0
-for(const {id} of centreLots){
+for(const {id} of villageLots){
  for(const above of [true,false]){
    const {eye,target}=centrePose(town,id,above)
    assert([...eye,...target].every(Number.isFinite))
@@ -61,6 +67,7 @@ for(const e of access){
 }
 const joins=access.filter(e=>e.sidewalk).length
 assert(joins>0)
+assert.equal(new Set(access.map(e=>e.id)).size,709)
 console.log({steps,failures,joins,links:access.length,drives:access.filter(q=>q.drive).length,borders:borders.length})
 assert.equal(failures,0)
 assert(quads>0&&!below.size&&!inverted.size)
