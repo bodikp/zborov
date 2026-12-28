@@ -243,8 +243,8 @@ function support(b,x,outline){
       const t=i/(count*6),[y,h]=profile[k],wave=Math.sin(pi*i/6)**2;
       // The flute rounds into the underside, then dies away under the lip.
       const shoulder=Math.sin(pi*k/9);
-      const scale=h*(1+wave*shoulder*.05);
-      return [x+(u+(r-u)*t)*scale,y-.044*wave*shoulder,.041+(v+(s-v)*t-.041)*scale];
+      const scale=h*(1+wave*shoulder*.089);
+      return [x+(u+(r-u)*t)*scale,y-.064*wave*shoulder,.041+(v+(s-v)*t-.041)*scale];
     }
     const tone=(i,k)=>(.62+.38*Math.sin(pi*i/6))*(.47+.055*k);
     for(let i=0;i<count*6;i++)for(let k=0;k<profile.length-1;k++){
@@ -299,11 +299,40 @@ function oriel(b,x,seed){
   f.quad('metal',slate,[x-.578,9.297,0],[x+.578,9.297,0],[x+.526,9.297,.14],[x-.526,9.297,.14]);
 }
 
+// Paired sgraffito scrolls turn back under the outlets. PO-WM-21622803
+// shows lobed leaves and a central drop. Wear and fine cuts are inferred.
+function scroll(f,x,y,s,seed){
+  const z=.039,c=seed%3?0xdcd3bd:0xd5c9b7;
+  const arc=t=>{
+    const a=t*1.48*pi-.41*pi,r=.398-.298*t;
+    return [x+s*(.394+r*Math.cos(a)),y+.39+r*Math.sin(a)];
+  };
+  for(let i=0;i<24;i++)f.strip('skim',c,arc(i/24),arc((i+1)/24),z,.031-.011*i/24);
+  for(let j=0;j<6;j++){
+    const t=.09+.137*j,[u,v]=arc(t),a=t*1.48*pi-.41*pi;
+    const turn=j%2?1:-1;
+    const length=.175+.043*Math.sin(13*j+seed);
+    const p=(q,k)=>{
+      const l=q*length,w=k*.041*Math.sin(pi*q)**.7;
+      const across=turn*(.084*q*q+w);
+      return [u+s*(l*Math.sin(a)+across*Math.cos(a)),v-l*Math.cos(a)+across*Math.sin(a),z+.003*q];
+    };
+    for(let i=0;i<6;i++){
+      const a=i/6,b=(i+1)/6;
+      f.quad('skim',c,p(b,-1),p(a,-1),p(a,1),p(b,1));
+    }
+  }
+  const [u,v]=arc(1);
+  f.ring('skim',c,u,v,z+.002,.046,.019,14);
+  for(const q of [-1,1])leaf(f,x+s*.485,y+.47,.038,.071,.288,c,q*.147);
+  leaf(f,x+s*.062,y+.048,.04,.062,.242,c,s*.035);
+}
+
 // Three recesses per scallop. The outer two triplets are blind at No. 86.
 // Alternate wide decorated pilasters with the narrow herringbone strips.
 export function attic(b,w,spans,main){
   const f=elevation(b),step=w/spans;
-  const body=0x988a76,ground=0x776a59,paint=0xe6dbc4;
+  const body=0xa49c8e,ground=0x90867a,paint=0xe4daca;
   f.box('render',body,w/2,11.82,-.247,w,3.44,.35);
   if(main){
     course(f,w/2,w-.22,[[9.87,0],[9.927,.056,rose],[9.974,.115,rose],[10.049,.12,rose],
@@ -320,7 +349,14 @@ export function attic(b,w,spans,main){
   for(let j=0;j<spans;j++){
     for(let k=0;k<3;k++){
       const x=(j+.5)*step+(k-1)*(step-.096)/3,vent=k===1&&(!main||j>0&&j<spans-1);
+      const tint=.93+.059*Math.cos(3.15*j+1.34*k);
       f.arch('skim',ground,x,10.6,-.061,.504,1.98,.241,0,0,false);
+      // Water runs down the recessed beds, lightest below the capitals.
+      for(let n=0;n<12;n++){
+        const u=x-.243+n*.0405;
+        const streak=tint+.075*Math.sin(j*18+k*97+n*8);
+        f.pane('skim',ground,u+.02025,11.49,-.058,.0405,1.674,[streak*.83,streak*.81,streak,streak]);
+      }
       arch(f,cut,0x9c8667,x,10.6,12.337,.244,-.057,.244,.129,12);
       arch(f,cut,pale,x,10.6,12.337,.244,.129,.293,.129,12);
       if(vent){
@@ -330,7 +366,9 @@ export function attic(b,w,spans,main){
       for(let i=0;i<5;i++){
         if(vent&&(i===2||i===3))continue;
         const y=10.65+.368*i;
-        flourish(f,x,y,-.049,.422,.36,(j+k+i)%3?0xbdb199:0xafa085);
+        const a=Math.sin(47*i+31*k+7*j);
+        flourish(f,x+.011*a,y,-.049,.407+.027*a,.339-.009*a,(j+k+i)%3?0xc9bea7:0xbbae9a);
+        if(i%2)leaf(f,x,y+.176,-.046,.079,.174,0xc9bda7,a*.06);
       }
       const wide=k===0,u=wide?step*j:x-step/6+.016,a=wide?.272:.129;
       f.box(cut,0xdac8ad,u,11.43,.061,a,1.676,.194);
@@ -348,6 +386,11 @@ export function attic(b,w,spans,main){
       f.box(cut,honey,u,12.304,.083,a+.081,.144,.264);
       f.box(cut,pale,u,12.39,.098,a+.126,.043,.306);
       flourish(f,u,12.441,.109,a+.172,.215,paint);
+      for(const sign of [-1,1]){
+        const p=[u+sign*.018,12.401];
+        f.strip('skim',paint,p,[u+sign*.144,12.614],.123,.024);
+        leaf(f,u+sign*.048,12.511,.121,.052,.119,paint,sign*.047);
+      }
     }
   }
   if(main)f.box(cut,honey,w-.075,11.48,.045,.176,1.84,.227);
@@ -358,9 +401,12 @@ export function attic(b,w,spans,main){
     // a small outlet at the low point and broad shoulders by the finials.
     const top=(u,z)=>{
       const p=Math.abs(2*u-1);
-      return [(i+u)*step,13.694+.158*p+.86*p*p+.329*p**4,z];
+      return [(i+u)*step,14.074+.156*p+.332*p*p+.317*p**4,z];
     };
-    f.ring('metal',slate,(i+.5)*step,13.645,.061,.041,.037,10);
+    const middle=(i+.5)*step;
+    f.ring('metal',slate,middle,14.021,.061,.047,.041,12);
+    f.strip('skim',0x857766,[middle,14.01],[middle-.01,13.897],.031,.024);
+    leaf(f,middle,13.57,.036,.105,.256,paint);
     for(let j=0;j<24;j++){
       const a=top(j/24,.021),d=top((j+1)/24,.021);
       f.quad('skim',0xbcae98,[a[0],13.085,.021],[d[0],13.085,.021],d,a,[.89,.89,.73,.73]);
@@ -368,10 +414,9 @@ export function attic(b,w,spans,main){
       f.strip('metal',slate,a,d,.034,.054);
     }
     for(const s of [-1,1]){
-      const x=(i+.5+s*.191)*step;
-      flourish(f,x,13.209,.038,.69,.419,paint);
-      leaf(f,x+s*.206,13.431,.036,.098,.368,paint,s*.21);
-      flourish(f,x+s*.256,13.592,.04,.289,.238,paint);
+      scroll(f,middle,13.229,s,i*2+s);
+      leaf(f,middle+s*.61,13.887,.035,.082,.247,paint,s*.09);
+      leaf(f,middle+s*.512,13.956,.037,.076,.154,paint,s*.128);
     }
   }
   // No. 86 owns the post on the shared chord endpoint.
@@ -381,7 +426,8 @@ export function attic(b,w,spans,main){
     f.pane('skim',body,x,13.811,.179,.158,1.127);
     for(let j=0;j<8;j++)for(const s of [-1,1])leaf(f,x,13.294+.121*j,.183,.033,.122,paint,s*.055);
     for(const s of [-1,1]){
-      f.ring(cut,honey,x+.211*s,14.648,.135,.129,.105,14);
+      f.box(cut,0xb1a189,x+.206*s,14.572,.052,.163,.212,.211);
+      f.ring(cut,honey,x+.211*s,14.648,.171,.129,.105,20);
       f.ring(cut,ochre,x+.211*s,14.648,.14,.066,.05,12);
       f.strip(cut,0xcdc1a8,[x+s*.146,13.301],[x+s*.243,14.646],.098,.075);
     }
