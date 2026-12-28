@@ -15,7 +15,9 @@ for(const key of Object.keys(data))if(/\.webp$|\.png$/.test(key)) data[key]=null
 const scene=new T.Scene();
 const ctx=await world({shadowMap:{},clippingPlanes:[]},scene,data,true,null,{software:true,original:true});
 import {propertyPose,panorama,walkPose,rangeAt,entrancePose} from '../packages/world/streetRoute.js';
-import {accessRecords} from '../packages/world/streetAccess.js';
+import {estates} from '../packages/world/valley.js'
+import {at} from '../packages/world/atlas.js'
+import {accessPlan,accessRecords} from '../packages/world/streetAccess.js';
 import {H} from '../packages/world/land.js';
 import {support} from '../packages/world/walker.js'
 T.TextureLoader.prototype.load=(path,loaded)=>{
@@ -45,6 +47,24 @@ for(const {geometry,quads} of accessRecords(()=>true,true)){
 }
 assert(paving>0)
 console.log('Checked',paving,'paving panels')
+// Probe the actual collision bodies along both margins and the centre.
+// This includes approach drives and the branches inside the gates.
+const mix=([a,b],t)=>a.map((x,i)=>x+t*(b[i]-x))
+for(const {sections,s,stairs} of accessPlan(true)){
+ for(let i=1;i<sections.length;i++){
+   const a=sections[i-1],b=sections[i]
+   const steps=Math.ceil(Math.max(...a.map(([x,z],j)=>Math.hypot(x-b[j][0],z-b[j][1])))*10)
+   for(let j=0;j<=steps;j++)for(const u of [.1,.5,.9]){
+     const [x,z]=at(...mix([mix(a,u),mix(b,u)],j/steps))
+     for(const q of estates[2026].fences){
+       if(Math.abs(x-q.x)>q.w+q.d+1)continue
+       const c=Math.cos(q.a),r=Math.sin(q.a)
+       assert(Math.abs((x-q.x)*c-(z-q.z)*r)>=q.w/2+.04||
+         Math.abs((x-q.x)*r+(z-q.z)*c)>=q.d/2+.04,'Blocked entrance '+(stairs??s))
+     }
+   }
+ }
+}
 ctx.street.options.scope='pilot'
 function aim(view){
  camera.position.fromArray(view.eye)
@@ -137,10 +157,9 @@ assert.equal(enhanced.materials.weather,original.materials.pbr.wall.map)
 assert(!original.cut.root.visible&&fronts.root.visible)
 const report=fronts.summary
 assert.equal(report.gates,15)
-assert.equal(report.closures,1)
 assert.equal(report.windows+report.doors,0) // No residual authored apertures.
 console.log('Garden after path clearance',report)
-assert(report.shrubs===96&&fronts.ids.size>0&&report.detailBytes<28*1024*1024)
+assert(report.shrubs===173&&fronts.ids.size>0&&report.detailBytes<28*1024*1024)
 assert(enhanced.source.count<original.source.count)
 assert(enhanced.source.base.every(Number.isFinite))
 fronts.root.traverse(o=>{

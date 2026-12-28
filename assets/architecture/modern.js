@@ -3,11 +3,11 @@ import {frame,turn,sequence,facade,balustrade,roof,dormer,downpipe} from './comp
 const {min,max,abs}=Math;
 const trim=0xf4e7d1;
 const windowAt=(x,w=1.38,y=1.69,h=1.29)=>({x,w,y,h});
-export function steps(t,x,y,w=1.32,rail=false){
+export function steps(t,x,y,w=1.32,rail=false,foot=0){
   const count=Math.max(1,Math.ceil(y/.17)),run=.68+.29*(count-1);
   for(let i=0;i<count;i++){
     const z=run-i*.29,length=i===count-1?z:.29,height=y*(i+1)/count;
-    t.box('masonryBase',0xb4aa99,x,(height-.03)/2,z-length/2,w,height-.03,length);
+    t.box('masonryBase',0xb4aa99,x,(height-.03-foot)/2,z-length/2,w,height-.03+foot,length);
     t.box('paving',0xd2cabb,x,height-.015,z-length/2+.009,w+.04,.03,length+.018);
   }
   if(rail)for(const s of [-1,1]){
@@ -95,7 +95,7 @@ export function buildModern(batch,h,{point=(...v)=>v,floor=-.18,height}={}){
   const entryX=sideDoor?0:p.study==='eaves'?w*.375:p.garage?-w*.125:-w*.375;
   const doorSide=sideDoor?t.at(w/2,0,0,turn):front;
   const sill=p.study==='eaves'?.065:p.base;
-  const run=steps(doorSide,entryX,sill,1.24,sill>.47);
+  const run=steps(doorSide,entryX,sill,1.24,sill>.47,p.stepFoot);
   const entrance={point:doorSide.point(entryX,sill,0),width:1.24,
     apron:doorSide.point(entryX,0,run),outward:sideDoor?[1,0]:[0,1]};
   const door={x:entryX,w:1.03,h:2.12,y:sill+1.06,kind:'door',frame:'oak'};
@@ -159,7 +159,7 @@ export function buildModern(batch,h,{point=(...v)=>v,floor=-.18,height}={}){
     }
   }
   roof(base,{length:long,depth:across,front:e,peak:e+rise,clip:hip?1:p.clip,
-    cover:p.material,tone:h.tone,folds:p.material==='standing'&&h.id,trimEnds:p.join?.075:.36});
+    cover:p.material,tone:h.tone,folds:p.material==='standing'&&h.id,party:p.party,trimEnds:p.party?.02:p.join?.075:.36});
   for(const sign of [-1,1])downpipe(base.at(0,0,sign*across/2,sign===1?0:Math.PI),-long/2+.12,e,.36+.062);
   if(p.dormers&&rise>1.37){
     const m=p.dormers,y=e+rise*.20;

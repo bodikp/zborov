@@ -66,8 +66,8 @@ export function painter(maps,group,bodies,tag){
    if(exposed&&!archived)(b.exterior??=[]).push(i)
   }
   if(finish)(b.surfaces??=[]).push([i,finish])
-  if(zone)(b.zones??=[]).push(i,zone)
-  if(zone&&part)(b.parts??=new Map()).set(i,part)
+  if(zone&&!archived)(b.zones??=[]).push(i,zone)
+  if(zone&&part&&!archived)(b.parts??=new Map()).set(i,part)
   let W=q.fromArray(D).distanceTo(r)/freq
   b.P.push(...A,...B,...D,...E);b.U.push(0,0,w,0,(w+W)*.5,h,(w-W)*.5,h)
   const s=typeof shade==='number'?[shade,shade,1,1]:shade

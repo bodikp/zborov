@@ -203,7 +203,7 @@ export function downpipe(t,x,eave,over=.39,color=0x847c73){
 // X follows the ridge. Either side can have a different eave. A clipped
 // gable starts the hip partway up the roof. A full hip starts at the gutter.
 export function roof(t,{length,depth,front,rear=front,peak,ridge=0,clip=0,over=.36,
-  folds=false,cover='clay',tone=0x834f38,fascia=0x564337,gutter=0x777572,ends=true,trimEnds=over}){
+  folds=false,cover='clay',tone=0x834f38,fascia=0x564337,gutter=0x777572,ends=true,trimEnds=over,party=0}){
   const X=length/2+trimEnds,Z=depth/2+over;
   const run=min(X*.95,Z)*clip;
   const hi=X-run;
@@ -212,12 +212,16 @@ export function roof(t,{length,depth,front,rear=front,peak,ridge=0,clip=0,over=.
     const h=sign===1?front:rear,z=ridge*sign;
     const cut=Z+(z-Z)*(1-clip),yc=peak-clip*(peak-h);
     const a=[-X,h,Z],b=[X,h,Z],c=[X,yc,cut],d=[-X,yc,cut],l=[-hi,peak,z],r=[hi,peak,z];
+    // A party gable carries the ridge through to the neighbouring half.
+    // The outer end retains its hip, and each owner can renew its own finish.
+    if(party===sign)r[0]=X;
+    if(party===-sign)l[0]=-X;
     if(folds){
       // The standing finish repeats every 600 mm along the eave. Phase
       // from the batch's world projection so a translated plot stays aligned.
       const [ox,,oz]=side.point(0,0,0),[ux,,uz]=side.point(1,0,0);
       const offset=ox*(ux-ox)+oz*(uz-oz);
-      const fraction=x=>run>0?1-clip*max(0,(Math.abs(x)-hi)/run):1;
+      const fraction=x=>run>0&&party!==Math.sign(x)*sign?1-clip*max(0,(Math.abs(x)-hi)/run):1;
       const pos=(x,f)=>[x,h+f*(peak-h),Z+f*(z-Z)];
       const cuts=[-X,X];
       if(clip>0)cuts.push(-hi,hi);
@@ -258,7 +262,7 @@ export function roof(t,{length,depth,front,rear=front,peak,ridge=0,clip=0,over=.
       if(clip<1)side.quad(cover,tone,a,b,c,d);
       if(clip>0)side.quad(cover,tone,d,c,r,l);
     }
-    if(clip>0){
+    if(clip>0&&party!==sign){
       const back=sign===1?rear:front;
       const other=[X,peak-clip*(peak-back),-Z+(z+Z)*(1-clip)];
       side.quad(cover,tone,c,other,r,r);
@@ -294,7 +298,7 @@ export function roof(t,{length,depth,front,rear=front,peak,ridge=0,clip=0,over=.
     }
     if(ends&&clip<1)side.pipe('enamel',fascia,b,c,.034,6);
   }
-  t.pipe('enamel',tone,[-hi,peak,ridge],[hi,peak,ridge],.083,8);
+  t.pipe('enamel',tone,[party===-1?-X:-hi,peak,ridge],[party===1?X:hi,peak,ridge],.083,8);
 }
 
 export function dormer(t,{w=2,h=1.2,run=1.7,slope=.8,style={},tone,cover,flat=false}){

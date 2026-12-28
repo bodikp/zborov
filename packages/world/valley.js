@@ -15,6 +15,7 @@ import {propertyPose} from './streetRoute.js'
 import {properties,construct,lotPoint,streetBuildings} from './duklianska2026.js'
 import {byId,renderHouse} from './duklianska.js'
 import {roadField} from './roads.js'
+import {obstructs} from './streetAccess.js'
 import {detailStreet} from './streetCraft.js'
 import samples from '../../places/sk/localities/zborov/geo/roof25.json' with {type:'json'}
 export const roofTones={red:0xb95743,rust:0x976353,silver:0xbdc1bf,zinc:0x84888b,graphite:0x54575a,coal:0x36383c}
@@ -161,7 +162,13 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
         // Consume only the old light-chart slots, without geometry or solids.
         building.reserve(()=>renderHouse(building,q,base))
         building.frame(x,z,a,floor)
-        if(lot.house)building.rect(0,(ht+base)/2,0,w,ht-base,d)
+        if(lot.house){
+          building.rect(0,(ht+base)/2,0,w,ht-base,d)
+          if(lot.return){
+            const {width,depth}=lot.return
+            building.rect(-(w+width)/2,(4.61+base)/2,(d-depth)/2,width,4.61-base,depth)
+          }
+        }
         else{
           building.frame(x,z,0,floor)
           building.prism(lot.ring.map(([u,v])=>[u-x,v-z]),base,ht)
@@ -284,7 +291,7 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
    if(now&&maps.study&&!maps.study.include(x,z))return
    if(now&&x>447&&x<583&&z> -50&&z<65&&z> -44-(x-510)*.38&&z<51-(x-453)*.26)return
    const span=Math.max(clearance,now&&x>207?1.74:0),root={x,z,w:span,d:span,a:0}
-   const omitted=!!span&&collides(root)
+   const omitted=!!span&&collides(root)||currentStreet&&x>200&&obstructs([x,z],.42)
    if(original){
      if(!span||!original.hit(root,overlaps))receivers.push([x,z,h,omitted])
      else if(!omitted)extraRoots.push([x,z,h])
@@ -364,9 +371,10 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
    }))
    // Relief added after the village bake receives dynamic light. Keep its
    // panels out of the original chart stream, including on the archive build.
-   finishPanels([...meshes,...details],maps);illuminate(meshes,refresh)
+   const receivers=meshes.filter(m=>!m.userData.dynamicBoundary)
+   finishPanels([...meshes,...details],maps);illuminate(receivers,refresh)
    for(let o of meshes)sectors(o,false,235)
-   if(!maps.study)street=streetLayer(local,meshes,gardens,treeData,refresh,streetNumbers,regionalMeshes)
+   if(!maps.study)street=streetLayer(local,meshes,gardens,treeData,refresh,streetNumbers,regionalMeshes,receivers)
   }
   registry.set(year,{solids,fences,roofs})
   return {parent,local,gardens,layer,layout,accepted,groves,street}

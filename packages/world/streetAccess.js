@@ -5,7 +5,7 @@ import {at,grid} from './atlas.js'
 import {H} from './land.js'
 import {station,curbHeight} from './roads.js'
 import {nearest} from './streetRoute.js'
-import {properties,apron} from './duklianska2026.js'
+import {properties,apron,lotPoint} from './duklianska2026.js'
 import {flights,houses} from './duklianska.js'
 
 export const accessZone=101
@@ -95,44 +95,91 @@ export function accessPlan(residential=false){
  }
  return runs
 }
-// Paths are inferences between the visible street openings and the actual
-// template stairs. Leave landlocked rear plots unresolved.
+// The same sections drive paving, clearance through boundaries and planting.
+// Section order follows increasing station at the pavement. Miter each bend
+// so the outside and inside paving edges meet without overlapping strips.
+const centre=row=>mix(...row,.5)
+function ribbon(points,sign,width){
+ const normals=points.slice(1).map(([x,z],i)=>{
+   const [u,v]=points[i],k=sign/length(points[i],points[i+1])
+   return [(z-v)*k,(u-x)*k]
+ })
+ return points.map(([x,z],i)=>{
+   const [a,b]=normals[i-1]??normals[0],[c,d]=normals[i]??normals.at(-1)
+   const f=width/2/(1+a*c+b*d)
+   return [-f,f].map(k=>[x+k*(a+c),z+k*(b+d)])
+ })
+}
 function currentAccess(){
- const runs=[]
+ const runs=[],driveways=new Map()
  function add(gate,width,sections,stairs){
    const s=mid(gate),start=gate[2]>0?5.17:-3.52
-   runs.push({s,gate,stairs,material:'paving',color:0xb4afa4,
-     sections:[across(s,start,width),threshold(gate,width),...sections]})
+   const run={s,gate,stairs,material:'paving',color:0xb4afa4,
+     sections:[across(s,start,width),threshold(gate,width),...sections]}
+   runs.push(run)
+   return run
  }
- for(const [s,t,d,w] of drives)add(upperGate(s),2.72,[across(s,10,2.72),across(t,d,w)])
- const bay=gate=>[across(mid(gate),-7.52,3.4),across(mid(gate),-8.66,3.4)]
- const parking=bay(gates.drive28)
+ for(const [s,t,d,w] of drives){
+   // The two narrow return yards leave less space behind the gate.
+   const width=Math.min(2.72,w,s===643?2.36:2.72)
+   const axis=s===543?542.5:s===564?564.6:s===665?665.7:s
+   const gate=upperGate(s)
+   const near=across(axis,11.1,width),far=across(axis,12.14,width)
+   const run=add(gate,2.72,[near,far,across(axis,Math.min(25,d-1),width),across(t,d,Math.min(width,w))])
+   driveways.set(s,{run,near,far})
+ }
+ // Wide driveway mouths and soil tracks are excluded from fences too.
+ for(const [s,t,d,width] of [[481,480,26,3.12],[446,445,-25,2.39],[518,517,-32,3.1],
+   [332,335,-22,3.12],[649,650,-38,3.2],[181,181,26,3.3]]){
+   const sign=Math.sign(d)
+   add([s-width/2,s+width/2,sign*6.75],width,[across(t,d,width)])
+ }
+ const parking=[across(mid(gates.drive28),-7.52,3.4),across(mid(gates.drive28),-8.66,3.4)]
  add(gates.drive28,3.4,[...parking,across(mid(gates.drive28),-11.6,3.4)])
- add(gates.drive29,3.4,[across(mid(gates.drive29),-6.76,3.4)])
+ add(gates.drive29,3.4,[across(189,-9.6,3.4)])
  for(const p of properties.values()){
-   if(!p.house||[3,33].includes(p.number))continue
-   const [x,z]=apron(p)
-   const [u,v]=grid(x,z),{s,side}=nearest(u,v)
-   const sign=Math.sign(side)
-   if(Math.abs(side)<(sign>0?5.9:4.6))continue
-   const n=p.number
-   const gate=({27:gates.garden27,28:gates.walk28,29:gates.walk29})[n]
-   // Paired properties have a side driveway. Join its centre line
-   // inside the boundary, avoiding a second crossing of the fence.
+   if(!p.house){
+     const [u,v]=p.entry,{s}=nearest(u,v)
+     const end=[-1.45,1.45].map(k=>[u-k*Math.cos(p.a),v+k*Math.sin(p.a)])
+     runs.push({gate:[s-1.45,s+1.45,13.74],link:true,s,stairs:p.number,
+       material:'paving',color:0xb4afa4,sections:[across(s,13.68,2.9),end]})
+     continue
+   }
+   const n=p.number,[u,v]=grid(...apron(p)),{s,side}=nearest(u,v),sign=Math.sign(side)
+   const normal=[Math.sin(p.a),Math.cos(p.a)]
+   const landing=d=>[u+normal[0]*d,v+normal[1]*d]
+   const end=[-.52,.52].map(k=>[u-sign*k*normal[1],v+sign*k*normal[0]])
    const drive=p.pair&&side>12&&drives.find(([t])=>Math.abs(t-s)<6)
-   const start=drive?.[0]??s
-   const edge=gate??[start-.65,start+.65,sign*(drive?8:sign>0?5.55:4.04)]
-   const [a,b]=station(s-.5),[c,d]=station(s+.5)
-   const end=[-.52,.52].map(k=>[u+k*(c-a),v+k*(d-b)])
+   if(drive){
+     const {run,near,far}=driveways.get(drive[0])
+     const join=s>drive[0]?[far[1],near[1]]:[near[0],far[0]]
+     const path=ribbon([centre(join),station(s,11.62),[u,v]],1,1.04)
+     runs.push({...run,link:true,stairs:n,sections:[join,path[1],end]})
+     continue
+   }
+   if(n===36){
+     add([494.25,497.75,9.47],3.15,[across(496,15,3.15),across(494,19,1.5),end],n)
+     continue
+   }
+   const gate=({27:gates.garden27,28:gates.walk28,29:gates.walk29})[n]
    if(n===28){
      const walk=[across(mid(gate),-7.52,1.04),across(mid(gate),-8.66,1.04)]
-     add(gate,1.04,[...walk,across(s,-14.6,1.04),end],n)
+     const turn=ribbon([centre(walk[1]),landing(1.7),[u,v]],sign,1.04)
+     add(gate,1.04,[...walk,turn[1],end],n)
      runs.push({gate,s:mid(gate),material:'paving',color:0xb4afa4,link:true,
        sections:[[parking[1][1],parking[0][1]],[walk[1][0],walk[0][0]]]})
-   }else if(drive){
-     runs.push({gate:edge,s:start,stairs:n,material:'paving',color:0xb4afa4,link:true,
-       sections:[across(start,10.6,1.04),end]})
-   }else add(edge,1.04,[end],n)
+     continue
+   }
+   // Rear approaches follow the unobstructed side of the front lots.
+   const start=({3:161,33:131})[n]??s
+   const depth=Math.min((Math.abs(side)+(sign>0?5.17:3.52))/2,sign>0?6.25:4.35)
+   const edge=gate??[start-.72,start+.72,sign*depth]
+   const first=station(mid(edge),edge[2])
+   const via=({3:[station(161,20)],33:[station(131,-19)],27:[station(263,-12),station(258,-24)],
+     29:[station(194.7,-9)]})[n]??[]
+   if(Math.abs(side)-Math.abs(edge[2])>3.3)via.push(landing(1.45))
+   const turns=ribbon([first,...via,[u,v]],sign,1.04).slice(1,-1)
+   add(edge,1.04,[...turns,end],n)
  }
  return runs
 }
@@ -193,4 +240,64 @@ export function accessRecords(accept,residential=true){
    geometry.setAttribute('color',new T.Float32BufferAttribute(colors,3))
    return {key,geometry,quads}
  })
+}
+
+// Intersect one fence centre line (or a planting point) with the convex
+// paving cells in survey metres. Offsetting the half-planes also clears
+// post caps and the solid stone footings either side of an opening.
+let cells
+function occupied(){
+ if(cells)return cells
+ const paths=currentAccess().flatMap(({sections})=>sections.slice(1).map((row,i)=>
+   [...sections[i],...row.slice().reverse()]))
+ for(const p of properties.values()){
+   if(!p.house)continue
+   const box=(x,z,w,d)=>paths.push([[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>
+     lotPoint(p,x+i*w/2,z+j*d/2)))
+   box(0,0,p.w,p.d)
+   if(p.return)box(-(p.w+p.return.width)/2,(p.d-p.return.depth)/2,p.return.width,p.return.depth)
+   const [x,z]=grid(...apron(p))
+   const u=(x-p.x)*Math.cos(p.a)-(z-p.z)*Math.sin(p.a)
+   const v=(x-p.x)*Math.sin(p.a)+(z-p.z)*Math.cos(p.a)
+   box(u,(p.d/2+v)/2,1.3,v-p.d/2)
+ }
+ cells=paths.map(loop=>{
+   const xs=loop.map(p=>p[0]),zs=loop.map(p=>p[1])
+   const sign=Math.sign(loop.reduce((area,[x,z],i)=>area+x*zs[(i+1)%4]-z*xs[(i+1)%4],0))
+   const edges=loop.map(([x,z],i)=>{
+     const [u,v]=loop[(i+1)%4],m=sign/Math.hypot(u-x,v-z)
+     return [x,z,(z-v)*m,(u-x)*m]
+   })
+   return {left:Math.min(...xs),right:Math.max(...xs),low:Math.min(...zs),high:Math.max(...zs),edges}
+ })
+ return cells
+}
+function cuts([x,z],[u,v],radius){
+ const intervals=[]
+ const left=Math.min(x,u)-radius,right=Math.max(x,u)+radius,low=Math.min(z,v)-radius,high=Math.max(z,v)+radius
+ for(const c of occupied()){
+   if(c.left>right||c.right<left||c.low>high||c.high<low)continue
+   let a=0,b=1
+   for(const [i,j,n,m] of c.edges){
+     const start=(x-i)*n+(z-j)*m+radius,delta=(u-x)*n+(v-z)*m
+     if(Math.abs(delta)<1e-9){if(start<0){b=-1;break}}
+     else if(delta>0)a=Math.max(a,-start/delta)
+     else b=Math.min(b,-start/delta)
+     if(a>=b)break
+   }
+   if(a<b)intervals.push([a,b])
+ }
+ return intervals
+}
+export const obstructs=(point,radius)=>cuts(point,point,radius).length>0
+export function clearSpans(a,b,radius=.25){
+ const gaps=cuts(a,b,radius).sort((x,y)=>x[0]-y[0])
+ if(!gaps.length)return null
+ const spans=[]
+ let t=0
+ for(const [i,j] of [...gaps,[1,1]]){
+   if((i-t)*length(a,b)>.55)spans.push([mix(a,b,t),mix(a,b,i)])
+   t=Math.max(t,j)
+ }
+ return spans
 }
