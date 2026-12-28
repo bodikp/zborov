@@ -139,3 +139,18 @@ test('the browser to Cycles camera retains pose, horizon, zoom and both lens shi
     assert(roundtrip.distanceTo(pt)<1e-8);
   }
 });
+
+test('vegetation benchmark compares identical eye-level shots within each scene',async()=>{
+  const {plantingCases}=await import('../apps/asset-lab/measurements.js');
+  const {plantingStudies}=await import('../assets/scenes/viewpoints.js');
+  const tasks=plantingCases(plantingStudies,1,profiles);
+  assert.equal(tasks.length,18);
+  assert.equal(tasks.filter(t=>!t.reuse).length,6);
+  for(const [i,t] of tasks.entries()){
+    assert.equal(t.shot,'walk');
+    assert.equal(t.id,plantingStudies[Math.floor(i/3)]);
+    assert.equal(t.reuse,i%3!==0);
+    assert.equal(t.profile,profiles[i%3]);
+  }
+  assert.deepEqual(equivalentProfiles([{scene:'forest'},{scene:'river'}]),[]);
+});

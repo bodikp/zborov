@@ -1377,6 +1377,7 @@ if (renderer) {
   });
 }
 const suite = benchmark({
+  plantingStudies,
   cpu: renderer?.cpu,
   supported: () => !!renderer,
   lost: () => context?.isContextLost() ?? false,
@@ -1433,7 +1434,7 @@ const suite = benchmark({
     if (task.device || task.reuse) {
       resize(false);
       frameCamera();
-    } else await select(task.category, task.id, task.view);
+    } else await select(task.category, task.id, task.view, false, null, task.shot);
     if (task.profile && (!world || entry.id !== task.id)) throw Error('Study failed to load');
     world?.trees.startPass?.(task.lock);
     const target = orbit.target.clone(),

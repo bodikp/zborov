@@ -148,3 +148,13 @@ test('streamed plants match static transforms and tints as tile prefixes grow an
     }
   }
 });
+
+test('overlapping large trees keep distinct placements and remain detailed through small movements',async()=>{
+  const {visibleCrowns}=await import('../packages/renderer/vegetation.js');
+  const trees=[4,7,16,200].map((distance,rank)=>({distance,h:6,promoteAt:5,rank}));
+  const selected=visibleCrowns(trees,new Map(),.8,false);
+  assert.deepEqual(selected,trees.slice(0,3));
+  trees[2].distance=18;
+  assert.deepEqual(visibleCrowns(trees,new Set(selected),.8,false),selected);
+  assert.deepEqual(visibleCrowns(trees,new Map(),.8,false),trees.slice(0,2));
+});

@@ -91,3 +91,13 @@ export function backgroundStands(root, forests, mat) {
     }
   };
 }
+
+// Resolve the largest nearby crowns as their original specimens. Keep
+// separate transforms even for repeated IDs. A loading tree retains its
+// own atlas image until its mesh is ready.
+export function visibleCrowns(candidates, resident, projected, full, limit = 8) {
+  const size = t => projected * t.h / Math.max(.1, t.distance);
+  const score = t => size(t) * (resident.has(t) ? 1.15 : 1);
+  return candidates.filter(t => full || score(t) >= .28 || t.distance < t.promoteAt)
+    .sort((a,b) => score(b)-score(a) || a.rank-b.rank).slice(0,limit);
+}

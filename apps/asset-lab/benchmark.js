@@ -2,7 +2,7 @@ import { profiles } from './rendering.js';
 import { $, compact, fmt } from './ui.js';
 import {
   cases,
-  profileCases,
+  profileCases, plantingCases,
   equivalentProfiles,
   replays,
   canopyWalks,
@@ -128,7 +128,7 @@ export function benchmark(driver) {
       $('suiteTitle').textContent = 'Compare rendering profiles';
       $('suiteIntro').textContent = driver.cpu
         ? 'WebGL 2 is required to compare rendering profiles.'
-        : 'Replay the same orbit with the wind off. Each pass uses the visitor’s pixel budget at your current window size. Keep this tab visible.';
+        : 'Vegetation runs six eye-level orbits with wind off. Choose one profile for six passes or all three for 18. Each pass uses the visitor’s pixel budget at your current window size. Keep this tab visible.';
     }
     if (walk) {
       $('suiteTitle').textContent = 'Walk beneath the trees';
@@ -238,8 +238,12 @@ export function benchmark(driver) {
     const rows = [];
     const choice = $('profileChoice').value;
     study = profiling ? [$('profileScene'), $('profileLight')].map(s => s.selectedOptions[0].text).join(' · ') : '';
+    const set = choice === 'all' ? profiles : [choice];
+    const subject = $('profileScene').value;
+    const light = $('profileLight').selectedIndex;
     passes = profiling
-      ? profileCases($('profileScene').value, $('profileLight').selectedIndex, choice === 'all' ? profiles : [choice])
+      ? subject === 'vegetation' ? plantingCases(driver.plantingStudies, light, set)
+        : profileCases(subject, light, set)
       : walk ? canopyWalks : replay ? replays : cases;
     const initialDPR = devicePixelRatio;
     const duration = replay ? replayMs : sampleMs;
@@ -321,7 +325,7 @@ export function benchmark(driver) {
         } while (true);
         const row = {
           ...summarize(samples, task),
-          label: task.label,
+          label: task.label, scene: task.id,
           load, warm: warmTime,
           effective: metrics?.effective,
           warning: profiling ? [
