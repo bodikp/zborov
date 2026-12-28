@@ -65,8 +65,8 @@ export function motorVehicle(key){
   function mat(name,color,roughness=.44,metalness=.08){
     return new T.MeshStandardMaterial({name,color,roughness,metalness,side:T.DoubleSide});
   }
-  const paint=mat('enamel',karosa?0x125599:ro?0x9f131a:van?0xad251b:0xb7201d,.29,.22);
-  const cream=mat('ivory',karosa?0xebece5:0xefe3c3,.34,.16);
+  const paint=mat('enamel',karosa?0x125599:ro?0x9f131a:van?0xad251b:0xb7201d,.225,.12);
+  const cream=mat('ivory',karosa?0xebece5:0xefe3c3,.255,.095);
   const chrome=mat('polished aluminium',0xc8c7bb,.23,.79);
   const steel=mat('pressed steel',0x797975,.48,.5);
   const dark=mat('seals',0x17181a,.59,0), tyre=mat('tyres',0x302f2c,.88,0);
@@ -75,7 +75,7 @@ export function motorVehicle(key){
   const amber=mat('indicator',0xeb720b,.22,.27), red=mat('stop light',0x9f0705,.2,.3);
   const lamp=mat('headlamp lens',0xe1dfc7,.15,.33);
   // Neutral daylight glazing. Use a dielectric highlight instead of metallic tint.
-  const glass=mat('safety glass',0x273f46,.048,.16);
+  const glass=mat('safety glass',0x475f66,.039,.04);
   Object.assign(glass,{transparent:true,opacity:.363,depthWrite:false});
   const white=mat('lettering',0xf2ebd4);
   function add(g,m,p=[0,0,0]){
@@ -113,7 +113,8 @@ export function motorVehicle(key){
   function skin(x,y,z,offset=0){
     const f=clamp((y-sill)/(lintel-sill));
     const tuck=clamp((bottom+.28-y)/.28)**2*.04;
-    const inset=van?.105*f:modern?.013*f:.074*f;
+    const shoulder=van?.022*Math.sin(pi*clamp((y-.866)/.344)):0;
+    const inset=van?.105*f-shoulder:modern?.013*f:.074*f;
     // Compound van nose, with a scuttle ledge below the inclined glass.
     const hood=van&&x>0 ? .145*(1-Math.sqrt(1-clamp((y-.765)/.36)**2))+.091*clamp((y-1.125)/.05) : 0;
     const slope=hood+(x>0?(van?.188:ro?.197:rto?.238:.077):(van?.145:modern?.043:.205))*f;
@@ -380,23 +381,29 @@ export function motorVehicle(key){
     // Follow the glazing along each blade, with a pin through the cowl.
     const fnGlass=(u,y,d)=>end(1)(s*u,y,d);
     const pad=karosa?.052:van?.018:.029;
-    const start=rto?.83:w*.12;
+    const start=rto?.83:ro||van?(s>0?.413:.786)*scale:w*.12;
     const pin=fnGlass(start,sill+.041,pad+.015);
     bar(fnGlass(start,sill+.041,-.005),pin,.022*scale,steel);
-    const blade=rto?
+    const blade=ro||van?
+      [fnGlass(start+.039*s*scale,sill+.086*scale,pad),
+        fnGlass(start+.454*s*scale,sill+.501*scale,pad)]:rto?
       [fnGlass(.535,sill+.182,pad),fnGlass(.397,sill+.802,pad)]:
       [fnGlass(w*.57,sill+.09*scale,pad),fnGlass(w*1.15,sill+.35*scale,pad)];
     const hinge=vec(blade[0]).lerp(vec(blade[1]),.51).toArray();
     bar(pin,hinge,.012*scale,dark);
     bar(blade[0],blade[1],.014*scale,dark);
     bar(hinge,[hinge[0]+.015,hinge[1],hinge[2]],.018*scale,steel);
-    const mirrorTop=van?1.64:rto?lintel-.228:lintel;
-    const mount=fn(nose-(modern?.3:.49),mirrorTop-.086,.01);
-    const arm=[nose-(van?.396:.193),mirrorTop-.16,s*(W+.238*scale)];
-    bar(mount,arm,.016*scale,dark);
-    bar(arm,[arm[0],mirrorTop-.498*scale,arm[2]],.016*scale,dark);
-    box([arm[0],mirrorTop-.48*scale,arm[2]],.078*scale,.355*scale,.184*scale,dark,.033*scale);
-    box([arm[0]-.039*scale,mirrorTop-.48*scale,arm[2]],.009,.31*scale,.15*scale,steel,.004);
+    // The early microbus and RTO use an upturned stalk at the belt.
+    const lowStem=van||rto;
+    const pivotHeight=lowStem?sill-.059:lintel-.086;
+    const mount=fn(nose-(modern?.3:van?.564:rto?.728:.49),pivotHeight,.019);
+    const arm=[nose-(van?.538:rto?.599:.193),pivotHeight+(lowStem?.117:-.074),s*(W+.238*scale)];
+    const center=arm[1]+(lowStem?.163:-.32)*scale;
+    box(mount,.068*scale,.091*scale,.053*scale,steel,.016*scale);
+    bar(mount,arm,.015*scale,lowStem?chrome:dark);
+    bar(arm,[arm[0],center,arm[2]],.016*scale,lowStem?chrome:dark);
+    box([arm[0],center,arm[2]],.078*scale,.355*scale,.184*scale,dark,.033*scale);
+    box([arm[0]-.039*scale,center,arm[2]],.009,.31*scale,.15*scale,steel,.004);
     // Wheel, tread grooves, recessed steel rim, ventilation holes and wheel nuts.
     for(const x of [front,rear]){
       const z=s*(W-(van?.159:.188));
@@ -542,6 +549,8 @@ export function motorVehicle(key){
     if(karosa&&s<0)box([-L+.021,py,0],.046,.112,.438,steel,.005);
     box([s*(L+plateOffset-.008),py,0],.014,.136*scale,.482*scale,modern?white:cream,.006);
     letters(van?'BJ 1203':ro?'BJ 7060':rto?'BJ 7061':karosa?'BJ 0734':'BJ 1414',s,py,.0145*scale,dark,0);
+    // The front and rear lights are built together, once per flank.
+    if(s<0)continue;
     for(const t of sides){
       const z=t*(van?.617:modern?.946:ro?.84:.864),h=van?.625:modern?.831:ro?.828:.931;
       const round=!trolley;
@@ -558,8 +567,18 @@ export function motorVehicle(key){
         const u=z+i*w*.097,dy=(round?.295:.183)*w;
         bar(end(1)(u,h-dy,.059),end(1)(u,h+dy,.059),.003*scale,chrome,5);
       }
-      face(1,rto?t*1.068:z,van?.505:modern?1.264:1.126,.12*scale,.077*scale,.026,amber,.054);
+      if(rto||van){
+        const z=t*(rto?1.061:.739), y=rto?1.132:.506;
+        const mount=end(1)(z,y,.036), axis=vec([.78,0,t*.626]).normalize();
+        const tip=d=>vec(mount).addScaledVector(axis,d*scale).toArray();
+        bar(tip(-.023),tip(.01),.081*scale,chrome,32);
+        add(new T.SphereGeometry(.071*scale,32,16),amber,tip(.008));
+      }else if(!karosa)face(1,z,modern?1.264:1.126,.12,.077,.026,amber,.054);
       if(trolley){
+        const f=end(1);
+        panel(f,t>0?1.062:-1.175,t>0?1.175:-1.062,1.435,2.734,glass,.028,8);
+        bar(f(t*1.062,1.421,.033),f(t*1.062,2.74,.033),.019,dark);
+        face(1,t*.515,.475,.016,.157,.005,steel,.054);
         face(1,t*.794,.485,.226,.101,.021,dark,.086);
         face(1,t*.794,.485,.184,.072,.015,lamp,.095);
       }
@@ -645,6 +664,13 @@ export function motorVehicle(key){
     }
     if(karosa){
       panel(end(-1),-W,W,.609,1.242,cream,.012,44);
+      const lid=rounded(0,1.002,1.568,.671,.041);
+      patch(lid,(z,y)=>end(-1)(z,y,.023),cream);
+      loop(lid.getPoints(8).map(q=>end(-1)(q.x,q.y,.027)),.009,dark);
+      for(const t of sides){
+        face(-1,t*.527,1.337,.158,.034,.006,steel,.036);
+        face(-1,t*.684,.734,.037,.037,.017,chrome,.035);
+      }
       for(const t of sides){
         const fn=side(t);
         for(let j=0;j<2;j++)panel(fn,-nose+.627,-nose+2.162-j*.184,1.304-j*.19,1.365-j*.19,paint,.023,16);
@@ -779,8 +805,17 @@ export function motorVehicle(key){
     }
     if(van){
       // Rear skirt overlaps the crown of the tyre.
-      panel(fn,rear-.341,rear+.341,.522,.726,paint,.023,22);
-      bar(fn(rear-.341,.522,.027),fn(rear+.341,.522,.027),.012,paint);
+      const skirt=range(49,i=>{
+        const u=i/24-1;
+        return [rear+.373*u,.558-.174*u**6-.011*u*u];
+      });
+      const cover=new T.PlaneGeometry(1,1,48,5),verts=cover.attributes.position;
+      for(let i=0;i<verts.count;i++){
+        const [x,y]=skirt[i%49],v=Math.floor(i/49)/5;
+        verts.setXYZ(i,...fn(x,.723*(1-v)+y*v,.018+.009*v));
+      }
+      cover.computeVertexNormals();add(cover,paint);
+      loop(skirt.map(([x,y])=>fn(x,y,.03)),.012,paint,false);
       // Rolled wheel lip and bright headlamp bridge on the early microbus.
       bar(fn(-.338,1.218,.017),fn(.815,1.218,.017),.006,chrome);
       for(const x of [front]){
@@ -793,7 +828,7 @@ export function motorVehicle(key){
   // Rear engine access panels, van tailgate and seal. Retain door-side asymmetry.
   const hatch=rounded(0,van?.881:.998,van?1.49:1.567,van?.706:.674,.055);
   if(van||karosa){
-  loop(hatch.getPoints(9).map(q=>end(-1)(q.x,q.y,.014)),.007,dark);
+  if(van)loop(hatch.getPoints(9).map(q=>end(-1)(q.x,q.y,.014)),.007,dark);
   face(-1,0,van?.952:1.261,.259,.037,.012,chrome,.021);
   }
   if(rto){
@@ -830,6 +865,21 @@ export function motorVehicle(key){
     const normals=geometry.attributes.normal;
     for(let i=0;i<normals.count;i++){
       if(normals.getX(i)===0&&normals.getY(i)===0&&normals.getZ(i)===0)normals.setXYZ(i,0,1,0);
+    }
+    // Small variations of the normal break up long, perfectly straight
+    // reflections on sheet metal. Keep the glazing much flatter.
+    if(m===paint||m===cream||m===glass){
+      const pos=geometry.attributes.position;
+      for(let i=0;i<pos.count;i++){
+        const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
+        const n=new T.Vector3().fromBufferAttribute(normals,i);
+        const k=m===glass?.0028:.013;
+        n.x+=k*Math.sin(9*x+3*y+.17*Math.sin(31*z));
+        n.y+=k*(Math.sin(19*y+3*z+.6*Math.cos(7*x))+.55*Math.sin(8*x+17*z));
+        n.z+=k*Math.sin(11*z-5*y+.37*Math.sin(9*x));
+        n.normalize();
+        normals.setXYZ(i,n.x,n.y,n.z);
+      }
     }
     // A warm film along the skirts, strongest in the spray behind the wheels.
     if([paint,cream,chrome,steel,tyre].includes(m)){
