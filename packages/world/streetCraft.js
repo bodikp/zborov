@@ -1,7 +1,7 @@
 import {burialGrounds} from './geo/gardens.js'
 import {plantPlots} from "./studio/plots.js"
 import {sarGardens} from './sariska.js'
-import {accessZone,gates} from './streetAccess.js'
+import {accessZone,gates,clearSpans,obstructs} from './streetAccess.js'
 import {verge} from './verge.js'
 import {station,curbHeight as curb} from './roads.js'
 import {at} from './atlas.js'
@@ -11,6 +11,10 @@ const {ceil,max,sin,cos,hypot,atan2,PI}=Math
 function surface(u,v,y=0){let [x,z]=at(u,v);return [x,H(x,z)+y,z]}
 export function detailStreet(maps,group,fences,tree){
  const P=painter(maps,group,fences,'Duklianska'),B=P.block
+ const fitted=!maps.study&&!maps.atlasReference
+ const revised=painter(maps,group,fences,'Duklianska')
+ revised.zone(100)
+ let residential=fitted
  P.zone(100)
  const grey=0xb4afa4,iron=0x443c36,green=0x476453
  function strip(a,b,w,m='paving',c=grey,h=.033){
@@ -31,6 +35,13 @@ export function detailStreet(maps,group,fences,tree){
  }
  // Boundaries are split at gates and kept off the sidewalk.
  function fence(a,b,type='iron',height=1.31,gate=false){
+  const spans=residential&&!gate&&clearSpans(a,b)
+  if(!spans)return buildSpan(P,a,b,type,height,gate)
+  P.reserve(()=>buildSpan(P,a,b,type,height,gate))
+  for(const [u,v] of spans)buildSpan(revised,u,v,type,height,false)
+ }
+ function buildSpan(P,a,b,type,height,gate){
+  const B=P.block
   const dx=b[0]-a[0],dz=b[1]-a[1],l=hypot(dx,dz),cnt=ceil(l/2.55)
   const stone=['ochre','green','sand'].includes(type)
   const wire=type==='wire',wood=type==='wood'
@@ -102,13 +113,17 @@ export function detailStreet(maps,group,fences,tree){
  strip(station(230,-3.45),[347.2,4.29],3.53)
  strip(station(188,-3.47),station(188,-5.66),4.46,'paving',0xc7ad95)
  strip(station(194.6,-5.6),[321.47,24.26],1.06)
- P.zone(100)
  strip(station(181,5.09),[324,51],4.3)
+ P.zone(100)
  P.part({kind:'legacyWalk'})
  strip(station(314,-3.48),[415,-63],1.12)
  P.part(null)
  // Poles and wire bundles follow the change of grade.
  const poles=[79,118,142,177,209,242,267,299,332,365,402,438,475,512,548,584,620,656,692,728].map((s,i)=>{
+   // Keep the pole and its overhead wire together when clearing a gate.
+   if(fitted)for(const d of [0,1,-1,2,-2,3,-3]){
+     if(!obstructs(station(s+d,-4.76),.36)){s+=d;break}
+   }
    let p=station(s,-4.76),h=7.35+.6*hash(i,7)
    P.frame(...p,0);B('wall',0x978e81,0,h/2-.1,0,.205,h+.2,.226,0,true)
    B('metal',iron,0,h-.59,0,.95,.09,.094)
@@ -126,9 +141,16 @@ export function detailStreet(maps,group,fences,tree){
    }
  }
  P.zone(0)
+ residential=false
  // Cemetery along road 77. Stone surfaces use the 15 cm aerial grid.
  const belt=[[388.49,121.05],[396.24,107.79],[407.67,90.66],[411.91,78.4],[410.39,61.27],[416.99,39.66],[434.75,-8.98],[444.34,-20.22],[447.45,-30.23],[449.96,-50.22],[451.11,-50.3],[455.13,-52.72],[487,-67.8]]
- for(let i=1;i<belt.length;i++)if(i!==11)fence(belt[i-1],belt[i],'wire',1.21)
+ for(let i=1;i<belt.length;i++)if(i!==11){
+   const segment=()=>fence(belt[i-1],belt[i],'wire',1.21)
+   // The final survey segment duplicates the forecourt barrier and
+   // isolates the paved entrance from the pavement.
+   if(fitted&&i===belt.length-1)P.reserve(segment)
+   else segment()
+ }
  burialGrounds(P,fence,tree)
  P.zone(100)
  // Direction boards at the bend.
@@ -138,11 +160,24 @@ export function detailStreet(maps,group,fences,tree){
   B('plain',0xf2ed51,0,1.37,0,.66,.49,.043)
   for(let j of [-1,1])P.face('plain',0xb9291e,[-.26,1.37+j*.24,.027],[.042,1.37+j*.24,.027],[.27,1.37,.027],[-.01,1.37,.027])
  }
- verge(P,strip,fence,tree,surface)
+ residential=fitted
+ verge(P,strip,fence,tree,surface,fitted?obstructs:null)
+ // Turn the short garden fronts along the two side boundaries.
+ // These additions have no receiver slots in the original daylight bake.
+ if(fitted)for(const [s,d,corner,end] of [[513,-7.76,515.6,-28.2],[535,-7.7,535,-29]]){
+   const turn=station(corner,d)
+   if(s!==corner)buildSpan(revised,station(s,d),turn,'wire',1.22,false)
+   const rear=station(corner,end)
+   for(const [a,b] of clearSpans(turn,rear)??[[turn,rear]])buildSpan(revised,a,b,'wire',1.22,false)
+ }
+ residential=false
  P.zone(0)
  sarGardens(P,strip,fence,tree)
  plantPlots(P,tree,surface)
  P.finish()
+ const first=group.children.length
+ revised.finish()
+ for(const mesh of group.children.slice(first))mesh.userData.dynamicBoundary=true
  for(let [i,[x,z,h]] of [[353,-17,2.65],[361,-18,2.1],[368,-28,6.45],[351,-24.5,2.15],[354,-44,7],[341,-21,2.74],[334,-14,6.2],[359,-58,6.7],[377,-36,4.94],[380,-48,8.45],[386,-35,4.8],[411,-52,4.18],[321,-1,7.36],[295,43,5.9],[268,69,5.34],[291,79,5.1],[310,58,3.3],[284,33,7.5],[332,73,7.87],[423,9,7],[412,35,9.38],[446,-21,8.4]].entries())tree(x,z,h,i)
  // The line of crowns visible along the garden edge stops before the path.
  for(let [j,[u,v,h]] of [[350.3,-15.34,3.14],[354.3,-14.41,3.55],[358.6,-14.96,4.35],[361.72,-15.26,4.54],[364.02,-16.74,5.39],[365.04,-18.33,5.13]].entries())tree(u,v,h,j+1)

@@ -1,7 +1,7 @@
 // Street assembly from the original survey, before the village solver
 // substitutes authored shapes. Dimensions and stationing are in EPSG 8353.
 import {ShapeUtils,Vector2} from 'three'
-import {frame,facade} from '../../assets/architecture/components.js'
+import {frame,facade,roof} from '../../assets/architecture/components.js'
 import {H} from './land.js'
 import {at} from './atlas.js'
 
@@ -56,7 +56,7 @@ for(const p of properties.values()){
    const us=p.ring.map(([i,j])=>(i-x)*cos(a)-(j-z)*sin(a))
    const width=max(...us.map(abs)),sign=Math.sign(max(...us)+min(...us))
    const [cx,cz]=lotPoint({x:(x+u)/2,z:(z+v)/2,a},sign*width/2,0)
-   Object.assign(p,{x:cx,z:cz,w:width-.04,d:Math.hypot(u-x,v-z),a,pair:q.id,s:nearest(cx,cz).s,side:nearest(cx,cz).side})
+   Object.assign(p,{x:cx,z:cz,w:width-1e-6,d:Math.hypot(u-x,v-z),a,pair:q.id,s:nearest(cx,cz).s,side:nearest(cx,cz).side})
  }
 }
 // Review against the registered 15 cm 2025 aerial tiles, facing the street.
@@ -64,13 +64,13 @@ for(const p of properties.values()){
 // with the full rectangle of an annex. Shifts are local right / forward, m.
 // Number : family, optional width, depth, shifts, dormer count.
 const aerial={
- 1:['eaves'],2:['hip'],3:['eaves'],4:['eaves',12.5,7.4,-1.65,-.8],6:['eaves',17.4,9.6,-1.7,-.6],
+ 1:['hip'],2:['hip'],3:['eaves'],4:['eaves',14.4,8.35,-.85,-1.2],6:['eaves',17.4,9.6,-1.7,-.6],
  7:['eaves'],8:['eaves'],
  10:['hip'],11:['hip'],12:['hip'],13:['hip'],14:['hip'],15:['hip'],
  16:['hip'],17:['hip'],18:['hip'],19:['hip'],
  21:['end',9.1,18.7,-.5,-2.3],22:['end',9.3,17.5,-.7,-.6],23:['hip',8.8,13.6],
- 26:['end',9,20,1.9,0],27:['hip'],28:['wing',11.6,10.6,0,.8,0],
- 29:['eaves'],30:['hip'],32:['end',8.1,11.4,0,.45],33:['eaves'],
+ 26:['end',9,20,1.9,0],27:['hip',14.1,10.45,.9,-.55],28:['wing',11.6,10.6,0,.8,0],
+ 29:['eaves',16.8,7.05,0,.58],30:['hip'],32:['end',8.1,11.4,0,.45],33:['eaves'],
  35:['hip'],36:['wing',13,11.8,0,-.6,0]
 }
 for(const p of properties.values()){
@@ -80,7 +80,12 @@ for(const p of properties.values()){
  const {id,height,colour,pair}=p
  if(p.tag==='yes'){
    // Funeral hall. No residential precedent for this irregular public building.
-   Object.assign(p,{family:'hall',eave:4.4,rise:.35})
+   const front=p.ring.map(([x,z],i)=>{
+     const [u,v]=p.ring[(i+1)%p.ring.length]
+     const edge=[(x+u)/2,(z+v)/2]
+     return {i,edge,d:Math.hypot(u-x,v-z)>6?nearest(...edge).d:Infinity}
+   }).sort((a,b)=>a.d-b.d)[0]
+   Object.assign(p,{family:'hall',eave:4.4,rise:1.58,entry:front.edge,door:front.i})
    continue
  }
 
@@ -90,15 +95,23 @@ for(const p of properties.values()){
  const finishes={roof,wall:choose('wall','skim','render','roughcast','render','aged'),
    plinth:choose('base','concrete','stone','mosaic'),frame:choose('frame','white','white','painted')}
  const levels=height&&height>7.8&&d<7?2:1
- const values={levels}
+ const values={levels,canopy:!pair&&family!=='wing'&&sample(id,'entry')<.58}
+ if(family==='end')Object.assign(values,{bays:w>8.5?3:2,loft:choose('loft','window','vents','twin'),clip:choose('clip',0,.19,.31)})
  if(dormers!=null)values.dormers=dormers
  if(family==='eaves')values.join=!!pair
- if(family==='hip')values.bays=w>10?3:2
+ if(family==='hip'){
+   values.bays=w>10||sample(id,'bays')>.56?3:2
+   values.blinds=sample(id,'shutters')<.32
+ }
  const dimension=aerial[p.number].length>1?'orthophoto-2025/':'OSM/'
  const house=resolveBuilding({id,family,width:w,depth:d,finishes,values,
    sources:{width:dimension+id,depth:dimension+id}})
  // Street entrances remain assumptions. Keep party walls blind.
- Object.assign(house.parts,{entry:'front',join:!!pair})
+ Object.assign(house.parts,{entry:'front',join:!!pair,stepFoot:.45})
+ // The paired houses on the upper street share the ridge and have
+ // differently finished slopes. Both front doors face the outer drive.
+ if(pair&&family==='hip'&&aerial[properties.get(pair).number][0]==='hip')house.parts.party=1
+ if(p.number===26)p.return={width:4.15,depth:9.9}
  const [,r,g,b]=tones[id]
  house.tone=(r<<16)+(g<<8)+b
  house.origin.tone='roof25/'+id
@@ -108,6 +121,15 @@ for(const p of properties.values()){
  const rise=min(4.45,house.parts.pitch*across/2)
  const eave=height?max(nominal-.25,height-rise):nominal
  Object.assign(p,{house,family,eave,rise})
+}
+// A common pitch and eave for the attached rows. Keep the measured
+// difference in finish without leaving an open seam between halves.
+for(const p of properties.values()){
+ if(!p.pair)continue
+ const q=properties.get(p.pair)
+ p.eave=q.eave=max(p.eave,q.eave)
+ p.rise=q.rise=max(p.rise,q.rise)
+ p.house.parts.pitch=2*p.rise/p.d
 }
 export const streetBuildings=new Map([...properties].map(([id,p])=>
  [id,[p.number,id,p.x,p.z,p.w,p.d,p.a,p.eave,p.rise]]))
@@ -124,27 +146,41 @@ export function apron(p){
 }
 export function construct(p,batch,floor=-.6){
  const {x,z,eave,rise,ring,house}=p
- const y=batch?(house?H(...apron(p)):H(...at(x,z))):0
+ const live=!!batch
+ const y=batch?(house?H(...apron(p)):H(...at(...p.entry))):0
  batch??={quad(){}}
+ // The eaves template and hip template put the door at opposite ends.
+ const left=p.pair&&p.s<properties.get(p.pair).s
+ const mirror=p.number===29||p.number===26||p.pair&&(p.family==='eaves'?!left:left)
  const point=(u,h,v)=>{
-   // Mirror the entry toward the outside drive on attached lots.
-   const mirror=p.pair&&p.family==='hip'&&p.s<properties.get(p.pair).s
    const [X,Z]=at(...lotPoint(p,mirror?-u:u,v))
    return [X,h+y,Z]
  }
- if(house)return buildModern(batch,house,{point,floor,height:eave})
+ if(house){
+   // Hold both eaves level over a sloping lot without raising either stair.
+   const lift=live&&p.pair?Math.max(0,H(...apron(properties.get(p.pair)))-y):0
+   const result=buildModern(batch,house,{point,floor,height:eave+lift})
+   if(p.return){
+     const {width:w,depth:d}=p.return
+     const t=frame(batch,point).at((p.w+w)/2,0,(p.d-d)/2)
+     const e=3.04,style={wall:house.parts.wall,color:house.wallTone,base:.34,
+       foot:house.palette.plinth.color,skirt:house.palette.plinth.key,trim:0xe3ddd3,seed:p.id}
+     for(const sign of [-1,1])facade(t.at(0,0,sign*d/2,sign===1?0:Math.PI),w,floor,e,
+       [{x:0,w:1.56,y:1.64,h:1.35}],style)
+     facade(t.at(w/2,0,0,Math.PI/2),d,floor,e,[-2,2].map(x=>({x,w:1.26,y:1.64,h:1.35})),style)
+     roof(t.at(0,0,0,Math.PI/2),{length:d,depth:w,front:e,peak:e+1.57,clip:1,cover:house.parts.material,tone:house.tone})
+   }
+   return result
+ }
+ const parapet=.35
  const loop=ring.map(([x,z])=>new Vector2(x,z))
  const top=ring.map(([u,v])=>{
    const [X,Z]=at(u,v)
-   return [X,y+eave+rise,Z]
+   return [X,y+eave+parapet,Z]
  })
  for(const [i,j,k] of ShapeUtils.triangulateShape(loop,[]))
    batch.quad('standing',0xabbaba,top[k],top[j],top[i],top[i])
- const sign=ShapeUtils.isClockWise(loop)?-1:1
- const front=ring.map(([x,z],i)=>{
-   const [u,v]=ring[(i+1)%ring.length]
-   return Math.hypot(u-x,v-z)>6?nearest((x+u)/2,(z+v)/2).d:Infinity
- })
+ const sign=ShapeUtils.isClockWise(loop)?1:-1
  for(const [i,[u,v]] of ring.entries()){
    const [b,c]=ring[(i+1)%ring.length],width=Math.hypot(b-u,c-v)
    const dx=(b-u)/width*sign,dz=(c-v)/width*sign
@@ -152,9 +188,25 @@ export function construct(p,batch,floor=-.6){
      const [X,Z]=at((u+b)/2-dx*l-dz*r,(v+c)/2-dz*l+dx*r)
      return [X,y+h,Z]
    })
-   const door=front[i]===min(...front)
-   facade(t,width,floor,eave,door?[{x:0,y:1.25,w:2.2,h:2.5,kind:'door',frame:'oak'}]:[],
+   const openings=[]
+   if(i===p.door){
+     // Three distinct covers visible on the hall in the 2025 crop.
+     // Approximate the shallow pitches in the frame of the front wall.
+     for(const [l,r,length,depth,peak,tone] of [
+       [0,-3.1,width,6.2,1.16,0x566166],
+       [-8.56,-17.05,7.24,21.8,1.03,0x9da6a8],
+       [.23,-13.59,10.65,14.75,rise,0xd2d3cc]
+     ])roof(t.at(l,0,r),{length,depth,front:eave+parapet,peak:eave+peak,
+       over:.21,clip:1,cover:'standing',tone,folds:true})
+     openings.push({x:0,y:1.25,w:2.2,h:2.5,kind:'door',frame:'oak'})
+     t.box('standing',0x9ca4a1,0,3.24,1.12,6.4,.23,2.34)
+     for(const side of [-1,1]){
+       t.box('skim',0xe9e6d6,side*2.78,1.36,2.03,.3,3.65,.3)
+       for(const k of [4.5,7.2,9.9])openings.push({x:k*side,y:2.61,w:1.48,h:1.22})
+     }
+   }
+   facade(t,width,floor,eave,openings,
      {wall:'skim',color:0xe9e6d6,base:.32,foot:0x86827a,skirt:'ashlar',trim:0xeeeada,seed:p.id})
-   t.box('standing',0xabbaba,0,eave+rise/2,0,width+.03,rise,.14)
+   t.box('standing',0xabbaba,0,eave+parapet/2,0,width+.03,parapet,.14)
  }
 }

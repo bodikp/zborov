@@ -10,18 +10,18 @@ Pick any building in the camera menu, for example [No. 10](https://zborov-lab.bo
 
 | Existing family | Houses | Interpretation |
 | --- | ---: | --- |
-| Garden hip | 15 | Compact volumes including the upper pairs. Separate hips simplify the continuous paired rooflines. |
-| Eaves front | 8 | Broad fronts and joined rows |
+| Garden hip | 16 | Six pairs share a ridge and keep individual roof finishes. Four houses are detached. |
+| Eaves front | 7 | Broad fronts and joined rows |
 | Street gable | 4 | Deeper plans including 21, 22 and the principal volume at 26 |
 | Cross wing | 2 | Approximate projections at 28 and 36 |
 
-Dom smútku uses the mapped polygon and shared façade components. Its low roof simplifies the different roof planes visible from above. At No. 4 a narrower principal volume clears the pavement beside the cut corner. The rear of No. 6 and the narrower map outlines at 21–22 understate the visible roof extent. Annexes and sheds remain incomplete. Aerial colour does not identify the covering. Wall finishes, entries, windows, storey counts and the detailed gardens remain interpretations. The district examples inform plausible choices without imposing a frequency quota on one street.
+Dom smútku uses the mapped polygon and shared façade components. Three shallow covers approximate the front, side and central roofs. No. 4 follows the angled cut beside the pavement. The rear of No. 6 and the narrower map outlines at 21–22 understate the visible roof extent. Annexes and sheds remain incomplete. Aerial colour does not identify the covering. Wall finishes, entries, windows, storey counts and the detailed gardens remain interpretations. The district examples inform plausible choices without imposing a frequency quota on one street.
 
-The [paths](../../../../../packages/world/streetAccess.js) reach 27 template stair aprons. The short connection behind the gates at No. 28 shares both paving edges. Access to the rear plots at 3 and 33 is unresolved. Existing roadside fences, outbuildings, planted beds and tree positions provide context. Their property boundaries and individual gate alignments still need review. No claim of independent verification is made for these details.
+The [paths](../../../../../packages/world/streetAccess.js) reach all 29 residential stair aprons and the hall entrance from its paved forecourt. The rear plots at 3 and 33 use inferred side approaches. Ten walks share an edge with the adjacent drive. No. 28 has a paved link between its gates. Fence spans, shrubs and tree roots respect the space occupied by paths. The [street audit](../../../../../tools/audit-street.mjs) checks paving slope and clearance against the rendered terrain triangles and samples the actual fence colliders along each connection. These checks do not verify legal boundaries, gate positions or façade accuracy.
 
 ## Two visual checks
 
-Run `node tools/review-duklianska.mjs exports/site-zborov/media/survey exports/roofs.html` with the licensed visitor tiles available locally. The sheet projects the actual roof faces over all 30 registered crops, north up at one scale. Check outline, orientation, extensions, shared walls and placement against the surrounding road. The projected principal roofs at 6 and 23 follow the visible extent closely. No. 26 lacks a side return, No. 4 underfills the back of the roof, and the edges at 27 and 29 remain offset. The hall outline follows the map but the roof is simplified. These observations are qualitative. The compressed tiles cannot replace the full-resolution edge audit.
+Run `node tools/review-duklianska.mjs exports/site-zborov/media/survey exports/roofs.html` with the licensed visitor tiles available locally. The sheet projects the actual roof faces over all 30 registered crops, north up at one scale. Check outline, orientation, extensions, shared walls and placement against the surrounding road. The projected principal roofs at 6 and 23 follow the visible extent closely. No. 26 includes the side return. Nos. 4, 27 and 29 have revised positions. Secondary roof edges and projections at the hall, 21 and 36 remain approximate. These observations are qualitative. The compressed tiles cannot replace the full-resolution edge audit.
 
 Use ground-level views for visual plausibility, material scale, contact with terrain and walkability. Without a corresponding dated photograph those views cannot verify the façade.
 

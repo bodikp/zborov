@@ -92,6 +92,15 @@ export function ao(x,y,z,nx=0,nz=0){
  }
  return clamp(1-shadow*.137,.33,1)
 }
+// The nested survey mesh splits each cell on its NW–SE diagonal.
+// Grading between its vertices can differ from the rendered triangles.
+const spacing=4
+export function surveySurface(x,z){
+ const a=Math.floor(x/spacing)*spacing,b=Math.floor(z/spacing)*spacing
+ const u=(x-a)/spacing,v=(z-b)/spacing
+ return H(a,b)*(1-Math.max(u,v))+H(a+spacing,b+spacing)*Math.min(u,v)+
+   (u>v?H(a+spacing,b):H(a,b+spacing))*Math.abs(u-v)
+}
 export function landMesh(T,mat){
  const axis=[0];let v=0
  for(let [end,step]of [[112,1],[230,4.4],[500,15],[1000,24],[2300,55],[6900,120]])while(v<end)axis.push(v+=step)
@@ -109,7 +118,7 @@ export function landMesh(T,mat){
  if(i&&j&&!(i>xi&&i<=xe&&j>zi&&j<=ze))idx.push(k-w-1,k-1,k,k-w-1,k,k-w)
  }
  // A nested survey patch reuses the exact coarse border, with a stitched perimeter.
- const finer=(lo,hi)=>{let a=[];for(let i=Math.ceil((xy[lo]+4)/4)*4;i<xy[hi]-4;i+=4)a.push(i);return a}
+ const finer=(lo,hi)=>{let a=[];for(let i=Math.ceil((xy[lo]+spacing)/spacing)*spacing;i<xy[hi]-spacing;i+=spacing)a.push(i);return a}
  const xs=finer(xi,xe),zs=finer(zi,ze),fw=xs.length,fh=zs.length,base=pos.length/3
  for(let j=0;j<fh;j++)for(let i=0;i<fw;i++){
    let x=xs[i],z=zs[j],k=pos.length/3

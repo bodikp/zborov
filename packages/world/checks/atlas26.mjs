@@ -41,7 +41,12 @@ try{
    assert(current?.faces.length&&current.hi-current.lo>=p.eave,id)
    assert.notDeepEqual(current,reference.poses[id],id)
  }
- assert.deepEqual(live.posts,reference.posts)
+ const {nearest}=await import("../streetRoute.js")
+ const outside=([[x,z],[u,v]])=>{
+   const {s,d}=nearest((x+u)/2,(z+v)/2)
+   return s<100||s>680||d>46
+ }
+ assert.deepEqual(live.posts.filter(outside),reference.posts.filter(outside))
  assert.deepEqual(live.decks,reference.decks)
  assert.equal(live.walking.length,reference.walking.length+1)
  assert.deepEqual(live.walking.slice(1),reference.walking)

@@ -161,7 +161,13 @@ test('every Duklianska survey way resolves from the raw lot, with no intersectin
  for(const p of homes){
    assert.equal(p.house.origin.tone,'roof25/'+p.id)
    assert.equal(p.house.width,p.w)
-   if(p.pair)assert.equal(properties.get(p.pair).pair,p.id)
+   if(p.pair){
+     const neighbour=properties.get(p.pair)
+     assert.equal(neighbour.pair,p.id)
+     assert.equal(p.eave,neighbour.eave)
+     assert.equal(p.rise,neighbour.rise)
+     if(p.family==='hip')assert.equal(p.house.parts.party,1)
+   }
    for(const q of lots){
      if(q===p)continue
      const clear=[p.a,q.a,p.a+Math.PI/2,q.a+Math.PI/2].some(a=>{
@@ -176,10 +182,11 @@ test('every Duklianska survey way resolves from the raw lot, with no intersectin
 test('current paths reach the template apron and both No. 28 gates are connected',()=>{
  const runs=accessPlan(true)
  const entries=runs.filter(r=>r.stairs)
- assert.equal(new Set(entries.map(r=>r.stairs)).size,27)
+ assert.equal(entries.length,properties.size)
+ assert.deepEqual(new Set(entries.map(r=>r.stairs)),new Set([...properties.values()].map(p=>p.number)))
  for(const r of entries){
    const p=[...properties.values()].find(p=>p.number===r.stairs)
-   const [x,z]=grid(...apron(p)),[[a,b],[c,d]]=r.sections.at(-1)
+   const [x,z]=p.entry??grid(...apron(p)),[[a,b],[c,d]]=r.sections.at(-1)
    assert(Math.hypot((a+c)/2-x,(b+d)/2-z)<.03,'detached '+r.stairs)
  }
  const link=runs.find(r=>r.link&&r.gate===gates.walk28)

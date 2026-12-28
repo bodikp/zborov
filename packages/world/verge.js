@@ -5,7 +5,7 @@ import {hash} from './land.js'
 const {sin,cos,PI}=Math
 // Station is distance from the bridge in plan metres, increasing uphill.
 // All foliage and infill are interpretations within the mapped gardens.
-export function verge(P,strip,fence,tree,surface){
+export function verge(P,strip,fence,tree,surface,obstructs){
  const B=P.block,F=P.face
  const grey=0xb8b1a3,steel=0x3c4245,brown=0x633e28
  function frame(s,d){let [x,z]=station(s,d),[a,b]=station(s+1,d);P.frame(x,z,Math.atan2(z-b,a-x))}
@@ -19,9 +19,14 @@ export function verge(P,strip,fence,tree,surface){
  const green=(s,d,h,i=0)=>tree(...station(s,d),h,Math.abs(Math.round(i)))
  // Fine branching and conical foliage below the level of roof crowns.
  function bush(s,d,H,W,color,seed,taper=false){
+  const draw=()=>shrub(s,d,H,W,color,seed,taper)
+  if(obstructs?.(station(s,d),W*.44))P.reserve(draw)
+  else draw()
+ }
+ function shrub(s,d,H,W,color,seed,taper){
   frame(s,d)
-  // Retain the taller trees outside the residential shrub envelopes.
-  if(H<=7)P.part({kind:'plant',s,d,height:H,width:W,form:taper?'screen':'hedge'})
+  // Use the existing evergreen up to its supported crown height.
+  if(obstructs||H<=7)P.part({kind:'plant',s,d,height:Math.min(H,7),width:W,form:taper?'screen':'hedge'})
   B('oak',0x60432c,0,H*.32,0,.085*H,H*.73,.071*H)
   const levels=taper?6:3
   for(let i=0;i<levels;i++){
@@ -39,6 +44,7 @@ export function verge(P,strip,fence,tree,surface){
   for(let j=0;j<t-s;j+=.74)bush(j+s,d,h*(.92+.16*hash(j,s)),1.49,color,j+s)
  }
  function bed(s,t,d,width){
+  P.part({kind:'bedSoil'})
   path(s,d,t,d,width,'plain',0x594532,.048)
   P.part({kind:'bed',s,t,d,width})
   for(let j=0;j<(t-s)*width*1.65;j++){
@@ -60,6 +66,7 @@ export function verge(P,strip,fence,tree,surface){
   let N=Math.ceil((t-s)/2.91),w=(t-s)/N
   for(let i=0;i<N;i++){
    const u=s+w*i
+   const draw=()=>{
    frame(u+w/2,d)
    P.rect(0,.68,0,w,1.46,.17)
    B('wall',col,0,.13,0,w+.006,.59,.31)
@@ -85,6 +92,9 @@ export function verge(P,strip,fence,tree,surface){
     }
    }
    P.part(null)
+   }
+   if(obstructs?.(station(u+w/2,d),w/2+.12))P.reserve(draw)
+   else draw()
   }
  }
  const rail=(s,t,d,m,h=1.22,g=false)=>fence(station(s,d),station(t,d),m,h,g)
@@ -94,11 +104,13 @@ export function verge(P,strip,fence,tree,surface){
  path(358,16.41,358,13,3.2);path(383,13,383,42,2.8)
  for(let s=356;s<405;s+=3){
   if(s===380)continue
+  // Keep the end pier supporting the previous bay at the opening.
+  const panel=draw=>obstructs&&s===368?P.reserve(draw):draw()
   frame(s,9.47)
-  B('wall',grey,0,.145,0,3.01,.49,.28,0,true)
+  panel(()=>B('wall',grey,0,.145,0,3.01,.49,.28,0,true))
   B('stone',grey,-1.5,.48,0,.37,1.14,.41)
   B('plain',grey,-1.5,1.09,0,.44,.09,.46)
-  for(let y of [.55,.87])B('oak',0x493e37,0,y,0,2.79,.241,.102,0,true)
+  for(let y of [.55,.87])panel(()=>B('oak',0x493e37,0,y,0,2.79,.241,.102,0,true))
  }
  rail(407,477,9.44,'wire',1.22)
  for(let s=329;s<346;s+=2.3)for(let sign of [-1,1]){
@@ -113,9 +125,9 @@ export function verge(P,strip,fence,tree,surface){
   }
  }
  // Drives and walks cross the grass strip with lowered kerbs.
+ P.zone(accessZone)
  path(481,5.18,481,24,4.42)
  path(496,5.18,495,22,3.28)
- P.zone(accessZone)
  for(const [s,end,depth,w] of drives){
   if(s===543||s===564){
    for(let k of [-1,1])path(s+k*.78,5.18,end+k*.77,depth,.55,'plain',0xa3967f)
@@ -137,12 +149,16 @@ export function verge(P,strip,fence,tree,surface){
  for(const [s] of drives)rail(...upperGate(s),s===643?'iron':'wire',1.33,true)
  for(let s of [510,519,547,553,596,617,621,641,657,453,507.4]){
   let d=s===453||s===507.4?-7.8:7.9
-  box(s,d,.11,1.1,.09,'plain',steel);box(s,d,.42,.38,.19,'metal',s%2?0xe2ddd0:0x655e51,1.15)
+  const draw=()=>{box(s,d,.11,1.1,.09,'plain',steel);box(s,d,.42,.38,.19,'metal',s%2?0xe2ddd0:0x655e51,1.15)}
+  if(obstructs?.(station(s,d),.37))P.reserve(draw)
+  else draw()
  }
+ P.zone(accessZone)
  path(446,-3.58,445,-25,2.39,'plain',0xa78f68)
  path(515.8,-3.52,516.8,-32,3.3)
  path(326.8,-3.4,329,-19.38,3.12)
  path(649,-3.4,650,-38,3.2,'plain',0xa49675)
+ P.zone(100)
  for(let s of [89,110,137,171,188,211,245,263,279,295,318,347,379,402,430,453,468,485,520,532,556,583,596,618,650,667]){
    let d=s<342?-5.65:s>480?7.2:-6.6
    for(let j=0;j<4;j++)green(s+j*1.3,d+Math.sign(d)*(7.7+hash(s,j)*4.8),3.6+hash(j,s)*3.41,j)
@@ -156,10 +172,14 @@ export function verge(P,strip,fence,tree,surface){
  for(let i=0;i<2650;i++){
   const s=102+hash(i,7)*568.8,d=i%4?-3.61-1.46*hash(3,i):5.24+1.21*hash(7,i)
   if([138,160,180,188,195,230,237,263,289,314,327,354,366,381,398,446,482,508,516,531,543,564,576,598,609,631,643,665].some(j=>Math.abs(s-j)<2.5)||s>348&&s<407&&d>0)continue
+  const draw=()=>{
   frame(s,d)
   for(let j=0;j<3;j++){
    const x=hash(j,i)*.25,y=.06+hash(i,j)*.16
    F('plain',j===0?0x79863d:0x53672c,[x-.036,-.026,j*.051],[x+.041,-.026,j*.051],[x+.124*j-.09,y,j*.078],[x+.124*j-.091,y,j*.078],.46)
   }
+  }
+  if(obstructs?.(station(s,d),.28))P.reserve(draw)
+  else draw()
  }
 }
