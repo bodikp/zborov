@@ -59,6 +59,12 @@ if args.camera:
             marks.append(([x, z+.072, 0], [None, road]))
     camera = local_camera(params, .73, (778, 432), marks)
     camera.update(original=[2048, 1536], crop=[260, 316, 1556, 864])
+    # Outside the fit. Approximate centres of the badge, number plate and
+    # near lower lamp on the frozen 5c76f7c mesh, in Lab coordinates.
+    targets = {'a': [(694, 234), (706, 302), (571, 338)],
+               'b': [(678, 166), (690, 216), (585, 244)]}
+    features = [(2.26, .738, 0), (2.3224, .494, 0), (2.2827, .3713, .5485)]
+    camera['checks'] = [[*point, *pixel] for point, pixel in zip(features, targets[view])]
     print(json.dumps(camera))
 else:
     print(json.dumps([params.tolist(), origin.tolist(), rows.tolist()]))

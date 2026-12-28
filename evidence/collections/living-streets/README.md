@@ -121,3 +121,5 @@ The default fits give outer radii of 238 and 237 mm. Each hub coordinate differs
 Erben C shows the rear of the same car. Rejha 01 and 02 provide a different location and car. These are independent of construction, with two photographic sets rather than five independent vehicles. Reclassify any image used for future modelling as support.
 
 The Lab names these cameras `front-high` and `front-low`. Add `--camera` to the fit command for common asset coordinates. The original crop in this coordinate system is (260, 316, 1556, 864). The two Erben photographs now use the compare role for display. The geometry predates these comparisons.
+
+At d8c10ab the front cameras acquired checks at the badge, front plate and near lower lamp. These points are independent of the wheel fit. They are approximate centres on the frozen mesh and include differences between trims. The mean checks are 27.4 and 25.6 pixels against mean fitting errors of 0.83 and 0.72 pixels. The lower lamp accounts for the largest mismatch in each case. Update the model points if the mesh changes. Preserve the image points and the distinction between controls and checks.
