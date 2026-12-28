@@ -1,4 +1,4 @@
-import {fleet, motorVehicle} from './fleet.js';
+import {wheelId,fleet, motorVehicle} from './fleet.js';
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -33,9 +33,11 @@ function grain() {
 }
 
 // Metres, +X forward. Bake static parts by finish for repeated street placement.
-export function vehicle(key){
-  if(Object.hasOwn(fleet,key))return motorVehicle(key);
+export function vehicle(key,animate=false){
+  const moving=animate===true;
+  if(Object.hasOwn(fleet,key))return motorVehicle(key,moving);
   const root=new T.Group(), batches=new Map();
+  let section='';
   root.name=key;
   const finish=(color,roughness=.65,metalness=0,map=null)=>new T.MeshStandardMaterial({color,roughness,metalness,map});
   const iron=finish(0x453d35,.65,.64), steel=finish(0xb2b4af,.31,.78);
@@ -67,8 +69,11 @@ export function vehicle(key){
     }
     g.setAttribute('color',new T.BufferAttribute(colors,3));
     m.vertexColors=true;
-    if(!batches.has(m))batches.set(m,[]);
-    batches.get(m).push(g);
+    const joint=moving?section:'';
+    if(!batches.has(joint))batches.set(joint,new Map());
+    const materials=batches.get(joint);
+    if(!materials.has(m))materials.set(m,[]);
+    materials.get(m).push(g);
   }
   const orient=(axis,d)=>new T.Quaternion().setFromUnitVectors(v(axis),d.clone().normalize());
   function board(a,b,h,w,m=wood[count%4]){
@@ -134,10 +139,13 @@ export function vehicle(key){
     const axles=big?[[-1,.51],[1,.41]]:[[.102,.356]];
     for(const [x,r] of axles){
       const track=big?.815:B+.175;
+      section=big&&x===1?'axle':'';
       rod([x,r,-track],[x,r,track],.035);
       board([x,r+.05,-B-.05],[x,r+.05,B+.05],.108,.108);
       for(const s of sides){
+        section=wheelId(x,r,s*track);
         wheel(x,r,s*track,s);
+        section='';
         board([x-.085,(H+r)/2,s*.23],[x+.085,(H+r)/2,s*.23],H-r-.022,.108);
         board([x-.032,(H+r)/2,s*.23],[x+.032,(H+r)/2,s*.23],H-r,.117,iron);
       }
@@ -171,18 +179,20 @@ export function vehicle(key){
           rod([x,H+.05,s*B],[x+.163+.016*Math.cos(2*i+s),H+.78,s*(B+.302)],.023,wood[(i+6)%4],.019);
         }
         // The twin draw braces follow the pole down to the iron collar.
+        section='pole';
         board([1,.487,s*.34],[1.88,.375,0],.068,.068);
+      section='';
       }else{
         for(let i=0;i<3;i++){
           const y=H+.084+i*.128;
           board([-L,y,s*B],[L,y,s*B],.121,.032);
           // Recessed carriage bolts and washers along each strap.
-          for(const x of [-.57,.57])rod([x,y,s*.381],[x,y,s*.386],.017,iron);
+          for(const x of [-.57,.57])rod([x,y,s*.381],[x,y,s*.390],.017,iron);
           board([s*(L-.019),y,-B+.016],[s*(L-.019),y,B-.016],.121,.032);
         }
         for(const x of [-.57,.57]){
           board([x,H-.074,s*.365],[x,H+.419,s*.365],.043,.044,iron);
-          for(let i=0;i<3;i++)oval([x,H+.084+i*.128,s*.386],.011,.011,.005,steel);
+          for(let i=0;i<3;i++)oval([x,H+.084+i*.128,s*.390],.011,.011,.005,steel);
         }
         // Heel brace, grip ferrule and narrow straps at the shaft roots.
         board([-.545,.089,s*.23],[-.25,.421,s*.23],.028,.036);
@@ -198,18 +208,21 @@ export function vehicle(key){
       // Iron turntable and kingpin connect the front bolster to the pole.
       part(new T.TorusGeometry(.177,.016,10,48).rotateX(tau/4),iron,[1,.551,0]);
       rod([1,.411,0],[1,.698,0],.028,iron);
+      section='pole';
       for(const x of [1.31,1.88,2.92])board([x-.041,.54-(x-1.041)*.187,0],[x+.041,.54-(x-.959)*.187,0],.085,.091,iron);
       board([1,.54,0],[3.59,.055,0],.077,.082);
       rod([3.39,.093,0],[3.61,.0542,0],.055);
       part(new T.TorusGeometry(.057,.012,10,32).rotateX(Math.PI/2),iron,[3.65,.05,0]);
+      section='';
       rod([-1,.555,0],[1,.555,0],.055,wood[2]);
     }
   }else if(key==='roadster'){
     bicycle();
   }else throw new RangeError('Unknown vehicle '+key);
-  for(const [m,parts] of batches){
+  for(const [joint,materials] of batches)for(const [m,parts] of materials){
     const mesh=new T.Mesh(mergeGeometries(parts),m);
     mesh.castShadow=mesh.receiveShadow=true;
+    if(joint)mesh.userData.joint=joint;
     root.add(mesh);
   }
   return root;
@@ -218,8 +231,10 @@ export function vehicle(key){
     const seat=[-.157,.833,0], crank=[0,.292,0], head=[.422,.833,0], crown=[.432,.802,0];
     for(const x of [-.46,.616]){
       const hub=[x,.35,0], rear=x<0;
+      section=wheelId(x,.35,0);
       ring(hub,.33,.02,rubber);
       ring(hub,.311,.011,steel);
+      section=rear?'':'fork';
       arc(hub,.381,.018,enamel,rear?.26:.92,rear?3.16:2.86);
       arc(hub,.399,.0018,brass,rear?.26:.92,rear?3.16:2.86);
       rod([x,.35,-.065],[x,.35,.065],.018,steel);
@@ -238,11 +253,13 @@ export function vehicle(key){
           rod(dropout,[.279,.173,s*.015],.003,steel);
         }
       }
+      section=wheelId(x,.35,0);
       for(let i=0;i<36;i++){
         const a=i*tau/36,b=a+(i%4<2?1:-1)*.82;
         rod([x+.029*Math.cos(b),.35+.029*Math.sin(b),i%2?.039:-.039],
             [x+.31*Math.cos(a),.35+.31*Math.sin(a),0],.00115,steel);
       }
+    section='';
     }
     for(const [a,b] of [[seat,head],[seat,crank],[crank,crown],[head,crown]]){
       rod(a,b,.016,enamel);
@@ -252,8 +269,10 @@ export function vehicle(key){
         rod(end.toArray(),end.lerp(v(q),.009).toArray(),.0194,brass);
       }
     }
+    section='fork';
     rod(crown,[.45,.736,0],.016,enamel);
     rod([.45,.736,-.047],[.45,.736,.047],.019,enamel);
+    section='';
     rod(seat,[-.185,.932,0],.013,steel);
     oval([-.21,.955,0],.104,.027,.086,leather);
     oval([-.11,.948,0],.083,.019,.034,leather);
@@ -266,16 +285,20 @@ export function vehicle(key){
       rod([-.25,.894,s*.05],[-.14,.926,0],.004,steel);
       rod([-.694,.774,s*.067],[-.27,.774,s*.067],.006,enamel);
       rod([-.27,.774,s*.067],seat,.005,enamel);
+      section='fork';
       rod([.467,1.022,0],[.44,1.048,s*.176],.012,steel);
       rod([.44,1.048,s*.176],[.362,1.059,s*.239],.012,steel);
       rod([.362,1.059,s*.239],[.246,1.059,s*.251],.017,rubber);
       rod([.365,1.059,s*.239],[.355,1.059,s*.24],.018,brass);
+      section='crank';
       rod([0,.292,s*.069],[s*.147,.292+s*.075,s*.069],.009,steel);
       rod([s*.147,.292+s*.075,s*.069],[s*.147,.292+s*.075,s*.173],.007,steel);
       for(const dx of [-.023,.023])board([s*.147+dx,.292+s*.075,s*.083],[s*.147+dx,.292+s*.075,s*.17],.018,.023,rubber);
+    section='';
     }
     for(let i=0;i<6;i++)rod([-.69+i*.083,.774,-.068],[-.69+i*.083,.774,.068],.005,enamel);
     oval([-.701,.775,0],.011,.022,.028,finish(0xb82312,.24));
+    section='fork';
     rod(head,[.364,1,0],.013,steel);
     rod([.364,1,0],[.467,1.022,0],.014,steel);
     // Front brake lever, cable housing and caliper.
@@ -299,11 +322,15 @@ export function vehicle(key){
       });
       part(new T.TubeGeometry(new T.CatmullRomCurve3(points),10,.0008,5),steel,[0,0,0]);
     }
+    section='crank';
     rod([0,.292,-.077],[0,.292,.077],.025,steel);
     ring([0,.292,.058],.094,.009,steel);
+    section='';
     rod([-.46,.35,.055],[-.46,.35,.061],.04,iron);
     ring([-.46,.35,.058],.041,.005,iron);
+    section='crank';
     for(let j=0;j<5;j++)rod([0,.292,.058],[.093*Math.cos(j*tau/5),.292+.093*Math.sin(j*tau/5),.058],.006,steel);
+    section='';
     // Roller chain at half-inch pitch, with tangent runs on both sprockets.
     const left=[-.46,.35,.058],right=[0,.292,.058];
     const span=v(right).sub(v(left)),angle=Math.atan2(span.y,span.x);
@@ -326,13 +353,16 @@ export function vehicle(key){
     // Saddle rivets, tyre valves and textured grip ends.
     for(const t of sides){
       for(let i=0;i<4;i++)oval([-.281+i*.023,.971,t*(.051+.02*Math.sin(i*.7))],.004,.004,.004,brass);
+      section='fork';
       for(let i=0;i<9;i++)ringGrip(t,i);
+    section='';
     }
     function ringGrip(t,i){
       const a=[.343-i*.01,1.059,t*(.241+i*.001)];
       rod(a,[a[0]-.002,a[1],a[2]],.018,rubber);
     }
-    for(const x of [-.46,.616])rod([x,.039,0],[x,.066,0],.0035,brass);
-    rod([-.31,.33,-.04],[-.365,.005,-.213],.007,iron);
+    for(const x of [-.46,.616]){section=wheelId(x,.35,0);rod([x,.039,0],[x,.066,0],.0035,brass)}
+    section='';
+    if(!moving)rod([-.31,.33,-.04],[-.365,.005,-.213],.007,iron);
   }
 }

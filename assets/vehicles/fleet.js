@@ -50,7 +50,8 @@ function roadFilm(){
   return t;
 }
 
-export function motorVehicle(key){
+export const wheelId=(x,r,z)=>['wheel',x,r,z].join(':');
+export function motorVehicle(key,moving=false){
   const [length,width,height,base,over]=fleet[key];
   const van=key==='s1203', ro=key==='ro', rto=key==='rto', trolley=key==='tr14', karosa=key==='c734';
   const modern=trolley||karosa, scale=van?.63:1;
@@ -61,6 +62,7 @@ export function motorVehicle(key){
   const sill=van?1.21:ro?1.68:rto?1.55:trolley?1.40:1.68;
   const lintel=van?1.795:ro?2.535:rto?2.54:trolley?2.765:2.865;
   const root=new T.Group(), batches=new Map();
+  let section='';
   root.name=key;
   function mat(name,color,roughness=.44,metalness=.08){
     return new T.MeshStandardMaterial({name,color,roughness,metalness,side:T.DoubleSide});
@@ -84,8 +86,11 @@ export function motorVehicle(key){
   function add(g,m,p=[0,0,0]){
     if(g.index)g=g.toNonIndexed();
     g.translate(...p);
-    if(!batches.has(m))batches.set(m,[]);
-    batches.get(m).push(g);
+    const joint=moving?section:'';
+    if(!batches.has(joint))batches.set(joint,new Map());
+    const materials=batches.get(joint);
+    if(!materials.has(m))materials.set(m,[]);
+    materials.get(m).push(g);
   }
   function box(p,w,h,d,m,r=0){
     add(r?new RoundedBoxGeometry(w,h,d,1,r):new T.BoxGeometry(w,h,d),m,p);
@@ -424,6 +429,7 @@ export function motorVehicle(key){
     // Wheel, tread grooves, recessed steel rim, ventilation holes and wheel nuts.
     for(const x of [front,rear]){
       const z=s*(W-(van?.159:.188));
+      section=wheelId(x,radius,z);
       const at=d=>[x,radius,z+s*d*scale];
       function disk(d,t,r,m){bar(at(d),at(d+t),r*radius,m,48)}
       function torus(d,r,t,m){
@@ -462,6 +468,7 @@ export function motorVehicle(key){
         }
       }
       if(van)add(new T.SphereGeometry(.141,32,12).scale(1,1,.37),chrome,at(.197));
+      section='';
       box([x-clearance-.03,bottom-.052,s*(W-.174)],.028,.29*scale,.275*scale,dark);
     }
     if(!van){
@@ -668,7 +675,7 @@ export function motorVehicle(key){
   const gw=van?.977:trolley?.335:karosa?1.53:ro?1.075:1.214;
   const gh=van?.197:trolley?.104:karosa?.207:ro?.703:.652;
   const gr=rto?.263:van?.076:.045;
-  if(!van)face(1,0,gy,gw+.059,gh+.059,gr+.024,chrome,.025);
+  if(!van)face(1,0,gy,gw+.059,gh+.059,gr+.024,chrome,trolley?.036:.025);
   face(1,0,gy,gw,gh,gr,dark,.039);
   if(ro||rto||van){
     for(let i=-5;i<=5;i++){
@@ -754,7 +761,7 @@ export function motorVehicle(key){
     face(1,0,.622,1.468,.283,.129,paint,.025);
     face(1,0,.622,1.399,.208,.101,dark,.03);
     loop(range(37,i=>end(1)((i-18)*.036,.766-.012*((i-18)/18)**4,.035)),.01,paint,false);
-    for(const t of sides)face(-1,t*.145,.955,.033,.058,.008,chrome,.031);
+    for(const t of sides)face(-1,t*.138,.952,.033,.058,.008,chrome,.021);
     const yellow=mat('fog lamp glass',0xf4c62e,.173,.28);
     for(const s of sides){
       const z=s*.377;
@@ -919,7 +926,7 @@ export function motorVehicle(key){
       }
     }
   }
-  for(const [m,gs] of batches){
+  for(const [joint,materials] of batches)for(const [m,gs] of materials){
     const geometry=mergeVertices(mergeGeometries(gs),1e-5);
     const normals=geometry.attributes.normal;
     for(let i=0;i<normals.count;i++){
@@ -960,7 +967,8 @@ export function motorVehicle(key){
     }
     const mesh=new T.Mesh(geometry,m);
     mesh.name=m.name;
-    mesh.castShadow=m!==glass&&m!==diffuser;mesh.receiveShadow=true;root.add(mesh);
+    mesh.castShadow=m!==glass&&m!==diffuser;mesh.receiveShadow=true;if(joint)mesh.userData.joint=joint;
+    root.add(mesh);
   }
   return root;
 }
