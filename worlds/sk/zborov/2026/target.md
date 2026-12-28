@@ -5,7 +5,7 @@ scope: sk.zborov
 viewing: street
 target:
   accuracy: 2
-  realism: 2
+  realism: 3
   coverage: 2
 ---
 
@@ -35,7 +35,7 @@ Check village-wide coverage against the mapped properties. Explain omissions, du
 
 A registered top-down view of the model should agree with the 2025 orthophoto at both property and street scale. At the same scale and orientation, the projected roofs should line up with visible roof edges, ridges, shared roofs and extensions. The street layout should also match visible roads, paving, outbuildings and tree cover. Account for clear discrepancies and identify where shadows, occlusion or changes since the survey leave the fit uncertain.
 
-At walking height, the goal is photorealism and a continuous, usable street. Judge material scale, lighting, vegetation and how buildings meet the ground separately from geographic accuracy. A convincing view alone cannot establish façade details. Where a dated ground photograph exists, a matching view can show which details the evidence supports.
+At walking height, the goal is [R3 photorealism](../../../../.agents/skills/world-building/references/quality.md#quality-goals) and a continuous, usable street. A reviewer should struggle to distinguish the actual visitor views and footage from real scenes, including on ordinary lanes. Judge material scale, lighting, vegetation and how buildings meet the ground separately from geographic accuracy. A convincing view alone cannot establish façade details. Where a dated ground photograph exists, a matching view can show which details the evidence supports.
 
 ## First street
 
