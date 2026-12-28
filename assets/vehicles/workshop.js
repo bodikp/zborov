@@ -91,6 +91,34 @@ export function buildVehicle(key,moving=false){
     const z=.659+.053*v+(.254-.021*v)*(1-(1-u)**2.27);
     return [x-h*(1-side),y,s*(z+h*side-(.029+.024*v)*side**2)];
   }
+  // Cross-section adjustment shared by the Blender pressings, glass,
+  // moving panels and trim. Control stations come from Erben A–C.
+  // Both displacements vanish at the centreline and the wheel lips.
+  const ramp=(x,a,b)=>T.MathUtils.clamp((x-a)/(b-a),0,1);
+  const ease=u=>u*u*(3-2*u);
+  const slope=u=>6*u*(1-u);
+  function estateSection(pos,norm,i){
+    const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i),side=Math.sign(z);
+    const front=x>.81;
+    if((!front&&x>=-1.58)||y<=(front?.68:.39)||Math.abs(z)<=.19)return;
+    const a=front?.81:-1.58,b=front?1.93:-2.14;
+    const low=front?.68:.39,high=front?.916:1.03;
+    const u=ramp(x,a,b),v=ramp(y,low,high),w=ramp(Math.abs(z),.19,.889);
+    // Bring the wing down towards the lamps without lowering the grille.
+    const tip=ramp(x,1.78,2.29),fade=1-.78*ease(tip);
+    const length=ease(u)*fade,height=ease(v),lateral=ease(w);
+    const dx=front?-.046:.083,dy=front?-.074:0,dz=side*(front?-.074:-.065);
+    const amount=length*height*lateral;
+    pos.setXYZ(i,x+amount*dx,y+amount*dy,z+amount*dz);
+    // Inverse transpose of I + displacement times the ramp gradient.
+    const gx=(slope(u)*fade/(b-a)-ease(u)*.78*slope(tip)/.51)*height*lateral;
+    const gy=length*slope(v)/(high-low)*lateral;
+    const gz=length*height*side*slope(w)/.699;
+    const n=V([norm.getX(i),norm.getY(i),norm.getZ(i)]);
+    const k=(n.x*dx+n.y*dy+n.z*dz)/(1+gx*dx+gy*dy+gz*dz);
+    n.set(n.x-k*gx,n.y-k*gy,n.z-k*gz).normalize();
+    norm.setXYZ(i,n.x,n.y,n.z);
+  }
   // A short return at the corners of the pressed body. Apply to trim and
   // glazing as well so that increasing the radius doesn't expose an edge.
   function corner(g){
@@ -172,6 +200,7 @@ export function buildVehicle(key,moving=false){
           }
           norm.setXYZ(i,...n.normalize().toArray());
         }
+        estateSection(pos,norm,i);
         continue;
       }
       if(bus||truck||tractor){

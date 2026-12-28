@@ -13,7 +13,8 @@ const median=values=>{
   return a.length?(a[m]+a[a.length-1-m])/2:null;
 };
 for(const r of rows){
-  const v=json('assets/object/vehicle/'+r.key+'/cameras.json')[r.camera];
+  const v=json(r.camera.startsWith('mont-')?'evidence/collections/living-streets/octavia-montelimar.json':
+    'assets/object/vehicle/'+r.key+'/cameras.json')[r.camera];
   const [w,h]=r.size;
   if(v.source!==r.source||v.width!==w||v.height!==h)throw Error('Changed registration '+r.name);
   const source=sources.find(s=>s.id===r.source);
@@ -22,7 +23,8 @@ for(const r of rows){
   r.crop=v.crop;
   r.original=v.original;
   if(r.key==='ro'){
-    r.url='https://imhd.sk/ba/media/gn/00023720/Autobusy-%C5%A0koda-706-RO-a-jedna-z-prv%C3%BDch-bratislavsk%C3%BDch-RTO-%C4%8Diek.jpg?2193577250';
+    r.url=r.camera==='boarding'?'https://imhd.sk/ba/media/gn/00002453/Prestup-z-elektri%C4%8Dky-na-autobus-%C5%A0koda-706-RO-39-pri-%C5%BDST-Vinohrady.jpg?4043604051':
+      'https://imhd.sk/ba/media/gn/00023720/Autobusy-%C5%A0koda-706-RO-a-jedna-z-prv%C3%BDch-bratislavsk%C3%BDch-RTO-%C4%8Diek.jpg?2193577250';
   }else{
     r.url=source.lab.preview;
     if(photos){
@@ -33,24 +35,25 @@ for(const r of rows){
   }
   r.mask=png(join(folder,r.key+'-'+r.camera+'.png'));
   const im=await loadImage(r.mask);
-  if(im.width!==2*w||im.height!==2*h)throw Error('Wrong mask size');
-  const ctx=createCanvas(im.width,im.height).getContext('2d');
+  const {width,height}=im;
+  if(width!==2*w||height!==2*h)throw Error('Wrong mask size');
+  const ctx=createCanvas(width,height).getContext('2d');
   ctx.drawImage(im,0,0);
-  const p=ctx.getImageData(0,0,im.width,im.height).data;
+  const p=ctx.getImageData(0,0,width,height).data;
   // Isolate glazing by connected pane. The far windscreen can overlap
   // the side windows in projection, so a whole-column scan is ambiguous.
-  const pane=new Int32Array(im.width*im.height),queue=new Int32Array(pane.length);
+  const pane=new Int32Array(width*height),queue=new Int32Array(pane.length);
   const bounds=[null];
   for(let start=0;start<pane.length;start++){
     if(pane[start]||p[start*4+1]<=160)continue;
-    let end=1,lo=im.width,hi=0;
+    let end=1,lo=width,hi=0;
     queue[0]=start;
     const id=bounds.length;
     pane[start]=id;
     for(let j=0;j<end;j++){
-      const k=queue[j],x=k%im.width;
+      const k=queue[j],x=k%width;
       lo=Math.min(lo,x);hi=Math.max(hi,x);
-      for(const next of [k-im.width,k+im.width,k-1,k+1]){
+      for(const next of [k-width,k+width,k-1,k+1]){
         if(next<0||next>=pane.length||pane[next]||p[4*next+1]<=160)continue;
         pane[next]=id;queue[end++]=next;
       }
@@ -61,7 +64,7 @@ for(const r of rows){
     const vertical=!['left','right'].includes(axis);
     const high=['bottom','right','glassBottom'].includes(axis);
     const glass=axis.startsWith('glass');
-    const limit=vertical?im.height:im.width;
+    const limit=vertical?height:width;
     const sample=([x,y])=>{
       // Median of five neighbouring subpixel rays. No snapping to the
       // photograph. A missing boundary breaks the line.
@@ -70,7 +73,7 @@ for(const r of rows){
         const k=2*(vertical?x:y)+j;
         for(let n=0;n<limit;n++){
           const t=high?limit-1-n:n;
-          const i=4*(vertical?t*im.width+k:k*im.width+t);
+          const i=4*(vertical?t*width+k:k*width+t);
           if(!p[i+3])continue;
           if(glass){
             const region=bounds[pane[i/4]];
@@ -101,6 +104,8 @@ for(const r of rows){
     console.log(r.camera,name,errors.length+'/'+marks.length,median(errors),Math.max(...abs));
     return {name,axis,points,line,mid:median(errors),peak:Math.max(...abs)};
   });
+  const gaps=r.groups.flatMap(g=>g.points.filter(p=>p[4]!==null).map(p=>Math.abs(p[4])));
+  r.typical=median(gaps);
   delete r.edges;
 }
 const html=readFileSync(new URL('./vehicle-trace-report.html',import.meta.url),'utf8');

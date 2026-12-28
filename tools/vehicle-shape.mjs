@@ -75,7 +75,9 @@ for(const key of selection.length?selection:keys){
   console.log(key,dims);
   const cameras=path+'/cameras.json';
   if(!existsSync(cameras))continue;
-  for(const [id,v] of Object.entries(JSON.parse(readFileSync(cameras)))){
+  const poses=JSON.parse(readFileSync(cameras));
+  if(key==='octavia')Object.assign(poses,JSON.parse(readFileSync('evidence/collections/living-streets/octavia-montelimar.json')));
+  for(const [id,v] of Object.entries(poses)){
     const root=v.actions?vehicle(key,true):body;
     setVehiclePose(root,v.actions);
     const eye=new Vector3(...v.pose);

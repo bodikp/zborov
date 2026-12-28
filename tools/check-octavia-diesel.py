@@ -54,6 +54,8 @@ if __name__ == '__main__':
     # Retain the previous marks for replaying the pre-adjustment checks.
     if '--original-flap' not in sys.argv:
         landmarks[-1] = [-1.429,.924,.887]
+    if '--original-flap' not in sys.argv and '--original-optic' not in sys.argv:
+        landmarks[2] = [-2.1609,.81675,.67475]
     key = 'essen' if '--essen' in sys.argv else 'diesel'
     config = views[key]
     if '--sensitivity' in sys.argv:

@@ -61,7 +61,7 @@ function paint(){
   document.querySelectorAll('tbody tr').forEach((tr,i)=>tr.dataset.active=String(chosen===i));
   const group=row.groups[chosen<0?0:chosen];
   const [w,h]=row.size;
-  $('#summary').textContent=chosen<0?w+' × '+h+' px · '+row.groups.length+' sampled sections':group.name+' · '+group.axis.replace('glass','Window ')+' edge · '+group.peak.toFixed(1)+' px maximum gap';
+  $('#summary').textContent=chosen<0?w+' × '+h+' px · '+row.groups.length+' sections · '+row.typical.toFixed(1)+' px median absolute gap':group.name+' · '+group.axis.replace('glass','Window ')+' edge · '+group.peak.toFixed(1)+' px maximum gap';
 }
 function load(){
   current=view.selectedIndex;chosen=-1;
@@ -89,7 +89,7 @@ function load(){
   const link=document.createElement('a');link.textContent=row.source;link.href=row.link;link.target='_blank';link.rel='noreferrer';
   footer.append(link,' · '+row.credit);
   if(row.key!=='ro'){
-    const license=link.cloneNode();license.href='https://creativecommons.org/licenses/by-sa/'+(row.key==='octavia'?'3.0':'4.0')+'/';
+    const license=link.cloneNode();license.href='https://creativecommons.org/licenses/by-sa/'+(row.credit.includes('BY-SA 3.0')?'3.0':'4.0')+'/';
     license.textContent='same licence';footer.append('. Photo resized, cropped where applicable and annotated under the ',license,'.');
   }else footer.append(' The bus photograph loads from imhd.sk. Traces remain available offline.');
   paint();

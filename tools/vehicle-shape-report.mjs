@@ -7,7 +7,7 @@ const read=file=>readFileSync(file,'utf8');
 const json=file=>JSON.parse(read(file));
 const base='evidence/collections/';
 const sources=new Map(['transport','living-streets'].flatMap(k=>json(base+k+'/sources.json').sources.map(s=>[s.id,s])));
-const records=read(base+'living-streets/vehicle-shapes.md').split('\n').filter(s=>s.startsWith('| ')).slice(2);
+const records=read(base+'living-streets/vehicle-shapes.md').split('## Comparing')[0].split('\n').filter(s=>s.startsWith('| ')).slice(2);
 const images=new Map(folders.flatMap(dir=>json(join(dir,'index.json')).map(r=>[r.key,{...r,dir}])));
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const tally=new Map(),seen=new Set();

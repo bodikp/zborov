@@ -41,7 +41,7 @@ This is a source audit, not an approval. Each row lists a group to inspect toget
 
 The three orthographic projections are properties of the model. They expose gaps, asymmetry and proportions but cannot establish fidelity to a real vehicle. Perspective photographs require an image-space comparison. Do not stretch a three-quarter photograph into a side elevation.
 
-Run the following from the repository root to regenerate the five initial comparisons.
+Run the following from the repository root to regenerate the eight comparisons.
 
 ```sh
 node tools/vehicle-shape.mjs /tmp/vehicle-masks octavia ro carriage
@@ -61,3 +61,19 @@ At b8a742d7, 312 of 321 marks on 37 sections have a corresponding model boundary
 | Erben C | Far rear corner median +30 px. | Test camera roll and roof taper before changing rear width. |
 | Urban 706 RO | Roof median −15.25 px, progressively farther inboard towards the back. | Recheck the camera against the exposed roof and both wheel centres. |
 | Victoria | Raised hood crown median +3.75 px and rear wing −7.75 px. | Seek a second angle on the same vehicle. Fitted wheels are controls. |
+
+## Estate section trial after e6a6634f
+
+The two additional estate views bring the total to 451 paired points out of 460 on 51 sections. The report gives the median absolute gap across all paired points in each view, so inward and outward errors cannot cancel. Closely spaced picks are correlated. The view total depends on the sampling pattern.
+
+The Erben images informed the front wing and rear taper. With the original cameras, the mean absolute gap in pixels fell from 7.32 to 6.08 in B, 11.66 to 9.43 in A and 14.00 to 12.29 in C. The median in C actually rose from 10.75 to 11.25. The far rear corner peak fell from 59.75 to 40.25, while the rear glass base peak rose from 15.75 to 18.75. Neither corner nor window is resolved.
+
+The Montélimar pair shows the same display 17 seconds apart. The white car has different wheels from the silver Erben car. Treat it as a separate example of the body style. Run `python tools/check-octavia-pair.py` to regenerate [the two diagnostic poses](octavia-montelimar.json). The wheel-only fit shares an estimated outer rim radius and focal length across the pair. The 19 wheel marks provide 23 scalar coordinates, each within 2 px. They were used for fitting and cannot count as verification.
+
+The rear return median changed from +10.25 to −1.25 and from +8.75 to +0.25 px. Bonnet medians changed from +0.25 to −15.25 and from +3.25 to −12.75 px. Overall mean absolute gaps moved from 11.24 to 11.23 and from 10.36 to 10.36 px. The rear improvement transferred. The front improvement did not.
+
+The fitted principal points are displaced horizontally by about −87 and +100 px. The crop and lens remain uncertain. In a sensitivity trial fixing the focal length at 1200 instead of approximately 1080 px and refitting the wheel controls, the largest wheel coordinate error was 2.41 px. Nearest projected vertices within two columns gave approximate roof medians of −15 and −8 px instead of −24 and −20 px. These vertex estimates only test sensitivity. Keep the original mask measurements and seek a better constrained camera before altering the height.
+
+## Urban bus cross-check
+
+The boarding view adds 92 points in six sections, for a total of 543 paired points out of 552 on 57 sections. It shows another early urban bus. Its roof controls and wheel informed the camera. The front outline projects too far forward in both street and boarding views, by medians of 15.75 and 12.25 px. The roof has a different pattern. At boarding the median is only −3.25 px but moves from −9 at the back to +25 near the front. The street view also has a progressive slope error in its window heads. Separate roll and perspective from the front corner curvature. Check the pillar near column 938 before interpreting the 50.25 px window head discrepancy as an actual window height.

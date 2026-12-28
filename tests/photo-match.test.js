@@ -104,9 +104,9 @@ test('wheel and body fits enter the ordinary asset comparison and keep specializ
   assert.equal(get('octavia','front-high').check.mean.toFixed(1),'9.5');
   assert.equal(get('octavia','front-low').check.mean.toFixed(1),'9.7');
   assert.equal(get('octavia','front-left').check.mean.toFixed(1),'15.3');
-  assert.equal(get('octavia','rear-left').check.mean.toFixed(1),'17.4');
+  assert.equal(get('octavia','rear-left').check.mean.toFixed(1),'15.6');
   assert.equal(get('octavia','rear-right').fit.mean.toFixed(1),'4.6');
-  assert.equal(get('octavia','rear-right').check.mean.toFixed(1),'5.2');
+  assert.equal(get('octavia','rear-right').check.mean.toFixed(1),'3.8');
   assert.equal(get('carriage','profile').fit.mean.toFixed(1),'3.0');
   assert.equal(get('carriage','profile').check.mean.toFixed(1),'1.9');
   assert.equal(get('ro','boarding').fit.mean.toFixed(1),'6.8');
@@ -131,4 +131,29 @@ test('Victoria apron binding follows the rolled corner in LS-VICTORIA-1',()=>{
     }
   }
   assert.ok(distance.every(d=>d<3),JSON.stringify(distance));
+});
+
+test('Montélimar diagnostic cameras share a lens and use only measured wheel controls',()=>{
+  const folder=new URL('../evidence/collections/living-streets/',import.meta.url);
+  const pair=JSON.parse(readFileSync(new URL('octavia-montelimar.json',folder)));
+  const rows=JSON.parse(readFileSync(new URL('vehicle-traces.json',folder)));
+  const focal=[];
+  let count=0;
+  for(const [name,v] of Object.entries(pair)){
+    const row=rows.find(r=>r.camera===name);
+    assert.equal(row.source,v.source);
+    assert.deepEqual(row.size,[v.width,v.height]);
+    focal.push(.5*v.height/Math.tan(v.pose[5]*Math.PI/360));
+    for(const [x,y,z,u,w] of v.points){
+      assert.ok(Math.abs(Math.abs(z)-.873)<.004);
+      const image=projectPoint(v.pose,[x,y,z],v.width,v.width/v.height,1,v.shiftX);
+      for(const [i,pick] of [u,w].entries()){
+        if(pick===null)continue;
+        assert.ok(Math.abs(image[i]-pick)<2,name+' '+image[i]+' vs '+pick);
+        count++;
+      }
+    }
+  }
+  assert.ok(Math.abs(focal[0]-focal[1])<1e-6);
+  assert.equal(count,23);
 });

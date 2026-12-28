@@ -36,5 +36,5 @@ if __name__ == '__main__':
     view = local_camera(fit.x, .79, (768, 576), zip(points, picks))
     view.update(status='fitted', source='LS-OCTAVIA-ERBEN-C', asset='object.vehicle.octavia',
                 original=[2048, 1536], checks=[[-2.3, .909, 0, 262, 269],
-                                               [-2.2121, .8168, .7107, 418, 309]])
+                                               [-2.1609, .81675, .67475, 418, 309]])
     print(json.dumps({'rear-right': view}, indent=2))
