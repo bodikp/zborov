@@ -36,7 +36,7 @@ body{margin:auto;max-width:1250px;background:#f6f5ef;padding:16px;color:#193d37;
 nav{display:flex;gap:6px;position:sticky;top:0;background:#f6f5ef;padding:12px 0}input,select{font:inherit;min-width:0;padding:9px;border:1px solid #abbcb7;border-radius:8px;color:inherit;background:white}input{flex:1}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}article{border:1px solid #d5dad4;border-radius:14px;background:white;padding:16px}h2{margin:4px 0 16px}small{font-weight:650;color:#99532d}img{width:100%;height:auto}div{color:#52726e;font-variant-numeric:tabular-nums}a{color:#186961;margin-right:8px;display:inline-block;padding:4px 0}
 </style><h1>Vehicle shapes · Zborov</h1>
 <p>Side, front and plan at one scale per vehicle. The full mesh dimensions include mirrors, shafts and fittings. Pale blue shows identified safety glass. These are model checks, not verified measurements of the originals.</p>
-<p>Evidence groups distinguish one car, a shared variant, a single view, candidate references and missing matches. Every body still needs review.</p>
+<p>Evidence groups distinguish one vehicle, a shared variant, a single view, candidate references and missing matches. Every body still needs review.</p>
 <nav><input type=search placeholder="Find a vehicle" aria-label="Find a vehicle"><select aria-label="Evidence group"><option value="">All · ${cards.length}</option>${options}</select></nav>
 <main>${cards.join('\n')}</main><script>
 const q=document.querySelector('input'),s=document.querySelector('select');
