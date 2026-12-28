@@ -1791,6 +1791,22 @@
       "credit": "imhd.sk, as credited by gallery",
       "license": "Reference only. No media redistributed.",
       "notes": "Damaged vehicle. Compare upper grille layout and windscreen only. Exclude the damaged bumper and any inference about the door mechanism."
+    },
+    {
+      "id": "VHC-RO-SMOKOVEC",
+      "type": "image",
+      "title": "Starý Smokovec, High Tatras, 1954, Fortepan 74898",
+      "source": "https://commons.wikimedia.org/wiki/File:Slovakia%2C_High_Tatras%2C_Star%C3%BD_Smokovec_Fortepan_74898.jpg",
+      "date": "1954",
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "object.vehicle.ro"
+      ],
+      "credit": "FOTO:FORTEPAN / Romák Éva",
+      "license": "CC BY-SA 3.0. Reference only. No image redistributed.",
+      "notes": "Front visible at left. Consulted after c7c7e7c. Check windscreen and split slats only. The urban door arrangement, operator and local Zborov service cannot be inferred."
     }
   ]
 }

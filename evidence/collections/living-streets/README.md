@@ -63,3 +63,7 @@ Run `node tools/check-vehicle-clearance.mjs --clip carriage` for all 2161 timeli
 ### Vehicle viewer lighting
 
 Revision 623e2e8 uses [Poly Haven Urban Street 02](https://polyhaven.com/a/urban_street_02), CC0, for reflections in the WebGL garage and motion views. Blender 4.3.2 scaled the [2K Radiance original](https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/urban_street_02_2k.hdr) to 1024 × 512 with Image.scale and saved it as Radiance HDR without tone mapping. Source SHA-256 `cc3a48a0e2819786a133ccee33a81dfcf9692f6a7dbc3abeaebea43077892838`. The garage adds soft contact shading using each wheel's pivot and the body envelope. These are rendering aids. The reflected street does not establish historical surroundings. The CPU fallback and the separate town scenes do not load this environment.
+
+### Follow-up comparisons
+
+The reviewer revisited the carriage at 3e03f6b. This revision uses the upward shaft line in Fortepan 22953 as a guide, with the existing turntable, tapered spokes, a flat timber rim and iron band. This supersedes the level shafts in 28792be. The same clip check passed again. The independent photo check of the Octavia used the 2014 TDI side view after dc5c991. On the 920-pixel inspection image the near hubs are about 390 pixels apart and the glass band above the rear door handle about 56 pixels high. The 600-pixel side render spans about 286 and 33 pixels respectively. The ratios are about 0.14 and 0.12. This is a diagnostic of a shallow opening, with uncorrected perspective and no claim of a factory dimension.

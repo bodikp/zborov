@@ -109,6 +109,11 @@
       "id": "VHC-IMHD-26127",
       "use": "support",
       "limits": "Damaged vehicle. Compare upper grille layout and windscreen only. Exclude the damaged bumper and any inference about the door mechanism."
+    },
+    {
+      "id": "VHC-RO-SMOKOVEC",
+      "use": "support",
+      "limits": "Front visible at left. Consulted after c7c7e7c. Check windscreen and split slats only. The urban door arrangement, operator and local Zborov service cannot be inferred."
     }
   ],
   "gap": "No measured local vehicle, registered camera or factory body sections. Rear fittings, details behind glazing and finish condition partly inferred."

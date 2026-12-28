@@ -29,6 +29,16 @@
       "id": "LS-OCTAVIA-AMBITION",
       "use": "support",
       "limits": "Compare the filler flap, C-shaped reflectors, sloping rear shut line and quarter light. Earlier trim, not a metric check or proof of equipment."
+    },
+    {
+      "id": "LS-OCTAVIA-2014",
+      "use": "support",
+      "limits": "Side and rear oblique seen after dc5c991. Check glass height, rear side window, pillar and shut line. Perspective, body colour and wheel option differ."
+    },
+    {
+      "id": "LS-OCTAVIA-SEL-FRONT",
+      "use": "support",
+      "limits": "Companion to the SE L rear view. Same specimen and previously available in the fleet research, so only a secondary check on front fascia and lamps."
     }
   ],
   "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."

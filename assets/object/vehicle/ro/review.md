@@ -35,4 +35,6 @@ The same independent reviewer examined 59 unmarked Cycles views across the fleet
 
 At c7c7e7c the returning independent reviewer inspected eight exterior views and four entrance poses before comparison. Both pairs at each entrance fold outward. The steps and rails are now visible. The rain shields are less distinct, the windscreen corners squarer and the grille spacing tighter than on the early examples compared. Both sets of images informed construction. See the [entrance checks](../../../../evidence/collections/transport/README.md#early-706-ro-entrances) for the limits of the pose tests.
 
+A subsequent check against VHC-RO-SMOKOVEC supports the rounded crown, two windscreen panes and divided grille. The model has taller glazing and closer slat spacing. This front view from 1954 cannot confirm the urban door variant.
+
 The working assessment remains **2 / 2 / 3** in accuracy, realism and coverage order for the stationary street exterior. See the [Blender comparisons and limits](../../../../evidence/collections/living-streets/README.md#three-blender-benchmarks).

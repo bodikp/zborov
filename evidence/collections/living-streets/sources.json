@@ -967,6 +967,34 @@
       "credit": "FOTO:FORTEPAN / GGAABBOO",
       "license": "CC BY-SA 3.0 per Commons. Reference only. No media redistributed.",
       "notes": "A later working carriage with occupants and harness. Useful for the height and spacing of the seat boxes and shafts. The side is obscured, the body type uncertain and the hood down. No local ownership is inferred."
+    },
+    {
+      "id": "LS-OCTAVIA-2014",
+      "type": "photo",
+      "title": "2014 Škoda Octavia 1.6 TDI (2)",
+      "source": "https://commons.wikimedia.org/wiki/File:2014_%C5%A0koda_Octavia_1.6_TDI_%282%29.jpg",
+      "date": "2020-01-05",
+      "places": [],
+      "subjects": [
+        "object.vehicle.octavia"
+      ],
+      "credit": "Dogs.barking.duster.rolling, Wikimedia Commons",
+      "license": "CC BY-SA 4.0. Reference only. No image redistributed.",
+      "notes": "Side and rear oblique seen after dc5c991. Check glass height, rear side window, pillar and shut line. Perspective, body colour and wheel option differ."
+    },
+    {
+      "id": "LS-OCTAVIA-SEL-FRONT",
+      "type": "photo",
+      "title": "2016 Skoda Octavia SE L TSi Estate 1.4 Front",
+      "source": "https://commons.wikimedia.org/wiki/File:2016_Skoda_Octavia_SE_L_TSi_Estate_1.4_Front.jpg",
+      "date": "2018-12-12",
+      "places": [],
+      "subjects": [
+        "object.vehicle.octavia"
+      ],
+      "credit": "Vauxford, Wikimedia Commons",
+      "license": "CC BY-SA 4.0. Reference only. No image redistributed.",
+      "notes": "Companion to the SE L rear view. Same specimen and previously available in the fleet research, so only a secondary check on front fascia and lamps."
     }
   ]
 }
