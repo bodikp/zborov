@@ -279,6 +279,42 @@ export function compose({materials=true,placed}={}){
       // dentilled cornice and linked window aprons distinguish it from the shops.
       if(h.id==='po-139'){
         const {f,w}=segment(b,...h.line);
+        // PO-WM-186273092. Keep the shared townhouse openings. The
+        // school has white paired sashes, a deep transom and narrow returns.
+        const cream=0xf3dbac,sash=0xfffaea;
+        for(const u of [w-3.06,w-.32]){
+          f.box('skim',cream,u,a.eave*.5,.117,.346,a.eave-.74,.106);
+          for(const y of [a.ground-.33,a.ground+.19,a.ground+a.storey-.23,a.ground+a.storey+.16,a.eave-.86])
+            f.box('bandStone',cream,u,y,.184,.453,.113,.163);
+        }
+        for(const y of [a.ground-.27,a.ground+a.storey-.36,a.ground+a.storey+.12,a.eave-.774])
+          f.box('skim',cream,w/2,y,.091,w,.066,.16);
+        for(let i=0;i<a.bays;i++){
+          const u=(i+.5)*w/a.bays;
+          for(let level=0;level<3;level++){
+            if(!level&&i===Math.floor(a.bays/2))continue;
+            const y=level?a.ground+(level-.52)*a.storey:2.15;
+            const width=level?1.49:1.34,h=level?a.storey*.5:1.94;
+            f.pane('glass',0x233046,u,y,.096,width,h);
+            for(const s of [-1,1]){
+              const x=u+s*(width/2-.038);
+              f.box('joinery',sash,x,y,.127,.075,h,.081);
+              f.box('joinery',sash,u,y+s*(h/2-.04),.128,width,.074,.078);
+              f.box('skim',cream,u+s*(width/2+.218),y,.154,.061,h+.292,.094);
+              f.box('joinery',0xc8c8be,u+s*.25*width,y-.158*h,.124,width*.46,.032,.034);
+            }
+            f.box('joinery',sash,u,y,.134,.091,h,.099);
+            f.box('joinery',sash,u,y+.18*h,.151,width,.112,.124);
+            f.box('joinery',0xf2ecdc,u,y+.18*h+.061,.177,width+.022,.041,.131);
+            if(level===2&&i===a.bays-1){
+              const arc=t=>[u+.887*Math.cos(t),y+1.194+.542*Math.sin(t)];
+              for(let k=0;k<18;k++)f.strip('skim',cream,arc(k*Math.PI/18),arc((k+1)*Math.PI/18),.203,.089);
+            }
+          }
+        }
+        // Small return below the eaves and lead cover on the chimney.
+        f.box('render',0xead3a1,w-3.546,a.eave+.56,-.912,.483,1.373,.597);
+        f.box('metal',0x645748,w-3.546,a.eave+1.273,-.912,.589,.084,.656);
         for(let i=0;i<42;i++)f.box('skim',a.trim,(i+.5)*w/42,a.eave-.56,.218,.167,.257,.205);
         for(const u of [.26,w-.26]){
           f.box('skim',0xe9d9b6,u,a.eave*.5,.069,.29,a.eave-.62,.183);
@@ -291,7 +327,7 @@ export function compose({materials=true,placed}={}){
             f.box('skim',0xc6a574,u,y-1.428,.045,1.466,.396,.113);
             for(const s of [-1,1]){
               f.box('skim',a.trim,u+s*.778,y-1.434,.137,.135,.414,.154);
-              if(i%2===0)f.strip('skim',a.trim,[u+s*.956,y+1.319],[u,y+1.647],.247,.103);
+              if(y>a.ground+a.storey&&i%2===1)f.strip('skim',a.trim,[u+s*.956,y+1.319],[u,y+1.647],.247,.103);
             }
           }
         }
