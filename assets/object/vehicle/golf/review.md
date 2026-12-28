@@ -1,16 +1,16 @@
 ---
-revision: null
+revision: db90662b
 achieved:
   accuracy: null
   realism: null
   coverage: null
 comparisons:
-  - {camera: front, renderer: cycles, accuracy: null, realism: null}
-  - {camera: front, renderer: webgl, accuracy: null, realism: null}
-  - {camera: rear, renderer: cycles, accuracy: null, realism: null}
-  - {camera: rear, renderer: webgl, accuracy: null, realism: null}
-  - {camera: profile, renderer: cycles, accuracy: null, realism: null}
-  - {camera: profile, renderer: webgl, accuracy: null, realism: null}
+  - {camera: front, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: front, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: rear, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: rear, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: profile, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: profile, renderer: webgl, accuracy: 2, realism: 1}
 ---
 
 # Volkswagen Golf VI
@@ -32,6 +32,12 @@ Using the [photo traces](../../../../evidence/collections/living-streets/vehicle
 | Profile | 21 | 20.6 px | 9.5 px |
 
 These samples guided construction. They cover the upper outline and ends at 850 or 860 pixels wide. The rear roof still projects too low and the hatch corners need rounding. No left-side registration or measured panel sections.
+
+## Independent review of db90662b
+
+General judge v1 inspected three parked views in Cycles and WebGL, then checked the selected photos and prior model. Provisional exterior accuracy 2, realism 1, coverage 1. Keep the improved axle placement, roof sweep and door spacing. Hold silhouette approval. The bonnet breaks abruptly into the wing and WebGL exposes the circular lamps. The rear glass sits low under a square roof edge. The tail lamps stop short of wrapping around the corners in both renderers. The profile shows a sharp pillar join and WebGL makes the sill look detached.
+
+The rig check exercised the doors, bonnet, hatch, wipers and lights through a full cycle and verified return to rest. Whole-asset levels remain open pending roof and opposite-side inspection, access and steering clearance at street distances. Recheck the rear corner in both obliques before refining finishes.
 
 ## Earlier fleet exterior check
 
