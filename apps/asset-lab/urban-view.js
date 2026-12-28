@@ -1,6 +1,34 @@
 import * as T from 'three';
 import {urbanSky} from './urban-sky.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+// A probe describes the view from one point. For nearby shop windows and
+// oriels, intersect the reflected sightline with an approximate enclosure
+// around the capture. Fade to a distant environment above the roofline and
+// outside the local block. This affects specular reflections only.
+function localReflection(material,eye,radius){
+  const chunk=T.ShaderChunk.envmap_physical_pars_fragment;
+  const ray='reflectVec = transformDirectionByInverseViewMatrix( reflectVec, viewMatrix );';
+  if(!chunk.includes(ray))return;
+  material.onBeforeCompile=shader=>{
+    shader.uniforms.captureCentre={value:new T.Vector3(...eye)};
+    shader.uniforms.captureRadius={value:radius};
+    shader.fragmentShader=shader.fragmentShader.replace('#include <envmap_physical_pars_fragment>',`
+      uniform vec3 captureCentre;
+      uniform float captureRadius;
+      ${chunk.replace(ray,ray+`
+        vec3 delta=cameraPosition-transpose(mat3(viewMatrix))*vViewPosition-captureCentre;
+        float proj=dot(delta,reflectVec);
+        float d2=dot(delta,delta);
+        float distanceAlong=sqrt(max(0.,proj*proj+captureRadius*captureRadius-d2))-proj;
+        float weight=(1.-smoothstep(.38,.94,length(delta)/captureRadius))*
+          (1.-smoothstep(.16,.68,reflectVec.y));
+        if(weight>0.)reflectVec=normalize(mix(reflectVec,
+          normalize(delta+distanceAlong*reflectVec),weight));
+      `)}
+    `);
+  };
+}
+
 // All cameras share this one set of meshes. Update the static shadow map
 // only when a layer changes. An idle study has no animation loop.
 export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVector=[143,189,132],sky=false,postprocess}){
@@ -46,6 +74,9 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
   let frame,shift=0,refreshProbe=!sky;
   const reflections=model.reflections??(model.reflection?[model.reflection]:[]);
   const probes=new Map();
+  for(const {mesh,eye,radius} of reflections){
+    if(radius)localReflection(mesh.material,eye,radius);
+  }
   function reflect(){
     if(!reflections.length||!refreshProbe)return;
     const visible=reflections.map(({mesh})=>mesh.visible);

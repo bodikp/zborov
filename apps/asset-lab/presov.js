@@ -18,6 +18,16 @@ document.querySelector('.frontagePlan').addEventListener('click',event=>{
 const buttons=new Map();
 let live,loading,exploring=false,key,missing=false;
 
+function streetModel(){
+  const model=compose();
+  for(const probe of model.reflections)probe.radius=probe.mesh.parent.userData.assetId==='landmark.sk.presov.palac'?24:38;
+  const shop=model.parts['Street fronts'].children.find(o=>o.name.endsWith(' · glass'));
+  if(shop){
+    model.reflections.push({mesh:shop,eye:[54,3.1,12],size:128,intensity:1.02,radius:32});
+  }
+  return model;
+}
+
 function notice(text){
   $('status').textContent=text;
   $('status').hidden=!text;
@@ -49,7 +59,7 @@ async function mode(show){
       loading??=import('./urban-view.js');
       const {urbanView}=await loading;
       if(!exploring)return;
-      live??=urbanView($('model'),$('layers'),failed,{compose,centre:[0,8,0],sky:true,postprocess:contactShadows});
+      live??=urbanView($('model'),$('layers'),failed,{compose:streetModel,centre:[0,8,0],sunVector:[156,184,144],sky:true,postprocess:contactShadows});
       notice('');
     }catch(error){console.error(error);failed();return}
   }
