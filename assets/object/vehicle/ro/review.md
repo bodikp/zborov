@@ -1,5 +1,5 @@
 ---
-revision: 2697edb
+revision: c7c7e7c
 achieved:
   accuracy: 2
   realism: 2
@@ -33,6 +33,6 @@ The same independent reviewer examined 59 unmarked Cycles views across the fleet
 
 ## Fleet exterior check
 
-A subdivided roof, narrower split grille and four-leaf door pairs agree broadly with the urban images. Both entrances open at the stop. Dark steps, regular window corners and the rear panels still need direct checks. The historical decision remains limited to the parked exterior.
+At c7c7e7c the returning independent reviewer inspected eight exterior views and four entrance poses before comparison. Both pairs at each entrance fold outward. The steps and rails are now visible. The rain shields are less distinct, the windscreen corners squarer and the grille spacing tighter than on the early examples compared. Both sets of images informed construction. See the [entrance checks](../../../../evidence/collections/transport/README.md#early-706-ro-entrances) for the limits of the pose tests.
 
-The independent working assessment for the exterior is **2 / 2 / 3** in accuracy, realism and coverage order. See the [Blender comparisons and limits](../../../../evidence/collections/living-streets/README.md#three-blender-benchmarks).
+The working assessment remains **2 / 2 / 3** in accuracy, realism and coverage order for the stationary street exterior. See the [Blender comparisons and limits](../../../../evidence/collections/living-streets/README.md#three-blender-benchmarks).
