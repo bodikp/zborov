@@ -35,4 +35,4 @@ These are selected entry points. The linked study holds the actual decision and 
 
 ## Prešov · Okres Prešov / Prešov district
 
-[2026 · Hlavná target](sk/presov/2026/target.md) · [Discovery](../places/sk/localities/presov/README.md#two-missing-approaches) · [Existing Lab walk](https://zborov-lab.bodikp.chatgpt.site/presov.html#walk). The fountain and north approach still need a connected walking test.
+[2026 · Hlavná target](sk/presov/2026/target.md) · [Discovery](../places/sk/localities/presov/README.md#two-missing-approaches) · [Existing Lab walk](https://zborov-lab.bodikp.chatgpt.site/presov.html#walk). [Walk freely](https://zborov-lab.bodikp.chatgpt.site/presov-visit.html#neptune) along the 502 m route from the fountain past both churches to the museum. [World](sk/presov/2026/world.json) · [Survey](../places/sk/localities/presov/survey.md) · [Evidence](sk/presov/2026/evidence.json) · [Asset needs](sk/presov/2026/asset-needs.md) · [Checks and limits](sk/presov/2026/review.md).
