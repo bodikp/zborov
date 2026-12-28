@@ -22,7 +22,7 @@ const routes={
   booth:['Boundary booth','Búdka na hranici parcely'],front:['Recorded façade','Zdokumentované priečelie'],
   fallback:['Other footprint fit','Iný spôsob osadenia']
 };
-const builders=['buildTree','buildPatch','buildHouse','createAsset','buildFront','finishMaps','makeTile','civicTile','surface','gardenShrub'];
+const builders=['vehicle','buildTree','buildPatch','buildHouse','createAsset','buildFront','finishMaps','makeTile','civicTile','surface','gardenShrub'];
 const pretty=k=>k.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/^./,c=>c.toUpperCase());
 export function explorer(api,assets,{tr,el,link,repo,assetURL}){
   const index=new Map(assets.map(a=>[a.id,a]));

@@ -1,0 +1,90 @@
+{
+  "sources": [
+    {
+      "id": "VHC-RTO-DATA",
+      "use": "support",
+      "limits": "10.52 × 2.50 × 2.90 m, 5.45 m wheelbase and 0.29 m coupling extension. Bratislava profiles constrain axle stations, panels and door count. No local placement inferred."
+    },
+    {
+      "id": "VHC-RTO-SPEC",
+      "use": "support",
+      "limits": "Technical table, variant history and wheelbase. Not independent of upstream references."
+    },
+    {
+      "id": "VHC-RTO-P1",
+      "use": "support",
+      "limits": "External silhouette, trim and glazing. Restorations, cities and production series vary."
+    },
+    {
+      "id": "VHC-RTO-P2",
+      "use": "support",
+      "limits": "External silhouette, trim and glazing. Restorations, cities and production series vary."
+    },
+    {
+      "id": "VHC-RTO-CHECK",
+      "use": "support",
+      "limits": "Withheld for first assessment e289770, then consulted during revision. Subseries and location may differ."
+    },
+    {
+      "id": "VHC-IMHD-1314",
+      "use": "support",
+      "limits": "Separate bumper returns, rear destination blind and split glass. Registration and graphics differ."
+    },
+    {
+      "id": "VHC-IMHD-1313",
+      "use": "support",
+      "limits": "Both checks for 1ed3f45 show the same restored BL 040PO. Compared mirrors, lamps and wheel arches."
+    },
+    {
+      "id": "VHC-IMHD-283879",
+      "use": "support",
+      "limits": "Both checks for 1ed3f45 show the same restored BL 040PO. Compared mirrors, lamps and wheel arches."
+    },
+    {
+      "id": "VHC-IMHD-284569",
+      "use": "support",
+      "limits": "Both checks for 1ed3f45 show the same restored BL 040PO. Compared mirrors, lamps and wheel arches."
+    },
+    {
+      "id": "VHC-IMHD-287926",
+      "use": "support",
+      "limits": "Withheld at 46a1543 then consulted during revision. Corner detail, oblique front and distant road view. Further exposures of a restored bus may repeat the same specimen."
+    },
+    {
+      "id": "VHC-IMHD-280492",
+      "use": "support",
+      "limits": "Withheld at 46a1543 then consulted during revision. Corner detail, oblique front and distant road view. Further exposures of a restored bus may repeat the same specimen."
+    },
+    {
+      "id": "VHC-IMHD-262744",
+      "use": "support",
+      "limits": "Withheld at 46a1543 then consulted during revision. Corner detail, oblique front and distant road view. Further exposures of a restored bus may repeat the same specimen."
+    },
+    {
+      "id": "VHC-IMHD-73209",
+      "use": "support",
+      "limits": "Near axial view of 236 used after d94556b to adjust headlamps, indicators and lower glass edge."
+    },
+    {
+      "id": "VHC-IMHD-81605",
+      "use": "support",
+      "limits": "Withheld at d94556b then consulted for 88822d5. Fleet line-up with different bodies and another view of restored 236. Repeated vehicle."
+    },
+    {
+      "id": "VHC-IMHD-80224",
+      "use": "support",
+      "limits": "Withheld at d94556b then consulted for 88822d5. Fleet line-up with different bodies and another view of restored 236. Repeated vehicle."
+    },
+    {
+      "id": "VHC-IMHD-100139",
+      "use": "independent-check",
+      "limits": "Front and flank of restored 236. Separate exposures of a known specimen."
+    },
+    {
+      "id": "VHC-IMHD-100160",
+      "use": "independent-check",
+      "limits": "Front and flank of restored 236. Separate exposures of a known specimen."
+    }
+  ],
+  "gap": "No measured local vehicle, registered camera or factory body sections. Rear fittings, details behind glazing and finish condition partly inferred."
+}

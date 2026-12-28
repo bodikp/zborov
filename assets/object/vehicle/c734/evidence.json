@@ -1,0 +1,100 @@
+{
+  "sources": [
+    {
+      "id": "VHC-C734-DATA",
+      "use": "support",
+      "limits": "11.055 × 2.50 × 3.165 m and 5.60 m wheelbase. Bratislava profiles constrain axle stations, panels and door count. No local placement inferred."
+    },
+    {
+      "id": "VHC-C734-SPEC",
+      "use": "support",
+      "limits": "Technical table, variant history and wheelbase. Not independent of upstream references."
+    },
+    {
+      "id": "VHC-C734-P1",
+      "use": "support",
+      "limits": "External silhouette, trim and glazing. Restorations, cities and production series vary."
+    },
+    {
+      "id": "VHC-C734-P2",
+      "use": "support",
+      "limits": "External silhouette, trim and glazing. Restorations, cities and production series vary."
+    },
+    {
+      "id": "VHC-C734-P3",
+      "use": "support",
+      "limits": "External silhouette, trim and glazing. Restorations, cities and production series vary."
+    },
+    {
+      "id": "VHC-C734-CHECK",
+      "use": "support",
+      "limits": "Withheld for first assessment e289770, then consulted during revision. Subseries and location may differ."
+    },
+    {
+      "id": "VHC-IMHD-581",
+      "use": "support",
+      "limits": "Right side, driver side and rear of period operators. The multiple waist stripes, lamp housings and individual fleet markings vary."
+    },
+    {
+      "id": "VHC-IMHD-587",
+      "use": "support",
+      "limits": "Right side, driver side and rear of period operators. The multiple waist stripes, lamp housings and individual fleet markings vary."
+    },
+    {
+      "id": "VHC-IMHD-588",
+      "use": "support",
+      "limits": "Right side, driver side and rear of period operators. The multiple waist stripes, lamp housings and individual fleet markings vary."
+    },
+    {
+      "id": "VHC-IMHD-186495",
+      "use": "support",
+      "limits": "BA 601HU training conversion. 258881 held back until assessment of 1ed3f45."
+    },
+    {
+      "id": "VHC-IMHD-258881",
+      "use": "support",
+      "limits": "BA 601HU training conversion. 258881 held back until assessment of 1ed3f45."
+    },
+    {
+      "id": "VHC-IMHD-236572",
+      "use": "support",
+      "limits": "Held back for 46a1543, then consulted for the rear carrier. Utility conversions, useful for door outline, distant frontal proportions and tail panels. Lamp count and fittings vary."
+    },
+    {
+      "id": "VHC-IMHD-152764",
+      "use": "support",
+      "limits": "Held back for 46a1543, then consulted for the rear carrier. Utility conversions, useful for door outline, distant frontal proportions and tail panels. Lamp count and fittings vary."
+    },
+    {
+      "id": "VHC-IMHD-295782",
+      "use": "support",
+      "limits": "Held back for 46a1543, then consulted for the rear carrier. Utility conversions, useful for door outline, distant frontal proportions and tail panels. Lamp count and fittings vary."
+    },
+    {
+      "id": "VHC-IMHD-586",
+      "use": "support",
+      "limits": "Withheld at d94556b then consulted for 88822d5. 1632 in service and two depot scenes. Open covers and adjacent vehicles limit rear comparisons."
+    },
+    {
+      "id": "VHC-IMHD-3069",
+      "use": "support",
+      "limits": "Withheld at d94556b then consulted for 88822d5. 1632 in service and two depot scenes. Open covers and adjacent vehicles limit rear comparisons."
+    },
+    {
+      "id": "VHC-IMHD-1378",
+      "use": "support",
+      "limits": "Withheld at d94556b then consulted for 88822d5. 1632 in service and two depot scenes. Open covers and adjacent vehicles limit rear comparisons."
+    },
+    {
+      "id": "VHC-IMHD-35884",
+      "use": "independent-check",
+      "limits": "Driver training and winter conversions. Grilles and lighting options differ from the passenger coach."
+    },
+    {
+      "id": "VHC-IMHD-70094",
+      "use": "independent-check",
+      "limits": "Driver training and winter conversions. Grilles and lighting options differ from the passenger coach."
+    }
+  ],
+  "gap": "No measured local vehicle, registered camera or factory body sections. Rear fittings, details behind glazing and finish condition partly inferred."
+}

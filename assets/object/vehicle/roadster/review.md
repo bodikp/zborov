@@ -1,0 +1,18 @@
+---
+revision: 9650fb7
+achieved:
+  accuracy: 2
+  realism: 2
+  coverage: 3
+comparisons: []
+---
+
+# Review · object.vehicle.roadster
+
+[Brief](brief.md) · [Evidence](evidence.json)
+
+The 1960 photographs give street scale and support the carrier, swept bars and full guards. The clearest frame is a step-through. The UK and Dutch comparisons support the diamond form with limited regional relevance. The revised drive has a rear sprocket web, teeth and rollers. The front guard stays now reach the mudguard. The upright stance on the side stand, saddle springs and lamp face still look synthetic. Denoising softens thin spokes in profile. The exact frame size, chain hardware, leather and finish remain interpretations.
+
+The study covers a single unloaded vehicle standing on level paving. The intended finish shows worn materials at street distance. Regular repeated parts, surface variation and inferred joining details remain visible. The result cannot establish a particular object or town placement.
+
+An independent Codex reviewer saw unmarked images before comparing the references. The reviewer knew the earlier models and informed revisions after 0f340e3. The photographs were available during modelling. There is no independent camera fit. The eight Cycles views include two opposing obliques, both profiles, both ends, an overhead and a low view. The street cameras are approximately 3–8 m from the vehicle centre at walking height. The obliques use 960 px width and 12 samples. Other views use 696 px and 6 samples. Poly Haven Urban Street 02 and Asphalt 02 provide the studio environment. Intel Open Image Denoise was used on the sRGB renders.

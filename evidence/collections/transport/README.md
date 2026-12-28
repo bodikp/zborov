@@ -1,0 +1,92 @@
+# Road transport · Cestná doprava
+
+These sources constrain five parked exterior studies for Slovak streets. They establish plausible vehicle types and do not prove service in any locality. External images are cited only.
+
+The technical tables and right-side drawings on imhd.sk distinguish the two city buses from their interurban counterparts. For the 706 RO and RTO, the Czech headline lengths include towing hardware. The shorter imhd.sk body lengths leave 260 and 290 mm respectively for that hardware. Use the MTZ height for the RTO. The 14Tr width excludes mirrors and its height includes stowed collectors. For the C 734, the two sources agree on the 5,600 mm axle spacing. For the 1203, manufacturer dimensions describe the original van. Czech specifications supply the wheelbase and the museum pair shows a passenger derivative.
+
+The photographs ending in CHECK were set aside before inspection of the first candidate. The imhd.sk photos are separate exposures from the profile illustrations on the same pages. Publisher independence is limited. Treat differences in paint, later restorations and subseries separately from the geometry. Compare evidence at the linked source before using town-specific markings.
+
+## Profile check
+
+Run `node tools/check-vehicle-profiles.mjs <private directory>` with the original transparent right-side illustrations from the technical pages, saved under the names below. These illustrations informed construction. This is a regression measurement, not a blind accuracy test. The calculation aligns the two wheel centres and ground, rasterizes triangles, and counts the intersection over union of occupied pixels. It pads the source canvas so protrusions count against agreement. For the 14Tr the top 101 source rows with extended poles are excluded because the model is parked. The van has no comparable profile in this selection.
+
+| Model | Input name | imhd.sk illustration | Source pixels | Overlap |
+| --- | --- | --- | --- | --- |
+| RO | im182.pic | 00000200 | 426 × 121 | 87.45% |
+| RTO | im48.pic | 00000195 | 432 × 126 | 92.34% |
+| C 734 | im55.pic | 00001127 | 442 × 123 | 87.44% |
+| 14Tr | im33.pic | 00000376 | 454 × 221 | 94.24% |
+
+The drawings are illustrations, without a consistent scale between dimension chains. For example the RO axle span of about 229 pixels gives 42.4 pixels per metre, which would put the 10.4 m body at 441 pixels, wider than the entire 426 pixel image. Preserve the published wheelbase and envelope. Outer-mask agreement cannot establish the position of windows or internal detail. Confirm against factory sections and physical measurements before treating the profiles as verified.
+
+## Changes after the first assessment
+
+The CHECK images became supporting evidence after e289770. Additional imhd.sk gallery views distinguish the small single RO rear window from the wider divided RTO glazing, the C 734's rear stripe breaks and the two 14Tr retrievers. A restored coach, test trolleybus or fleet repaint cannot establish all fittings on a production example. Roof plans, date-specific lamps, actual plates and operating routes remain uncertain.
+
+### Škoda 1203 perspective study
+
+VHC-S1203-P1 was inspected again at 2400 × 1600. The EXIF lists a 61 mm equivalent lens. At 900 × 600, the visible hub centres are near (417,442) and (682,404), and headlamps near (261,377) and (102,366). A pinhole trial at 1525 px focal length left individual errors of tens of pixels once roof corners were included. In particular the near side door jamb was too far aft. The revised body moves the jamb forward, adds the bonnet shoulder and sun visor, and follows the photographed wheel arch cut. The image is oblique, so do not treat it as an orthographic or a verified match. The additional event views show alternative trim. No exact local vehicle or livery is claimed.
+
+## Further photographic checks
+
+After the assessment of 1ed3f45, entrance panes became openings in the door skins, the RTO acquired thicker wheel lips and outboard indicators, the trolleybus gained low lamps, and the 1203 received a partial rear wheel cover. The photographs used for those decisions are recorded as support. Thirteen additional exposures were withheld until 46a1543. These exposures subsequently informed revisions, including the C 734 rear plate carrier at 189a50c. Photographic independence is limited by repeated vehicles.
+
+### Front proportions at 46a1543
+
+Use the near pane clear height divided by the distance from its upper edge to the centre of the corresponding headlight. This removes the arbitrary image scale. Both spans are vertical in the image, with the upper and lower gasket edges picked near the centre of the pane. The photos have uncorrected perspective and the lamp can be closer to the lens than the pane. Read these ratios as diagnostics. A difference of a few pixels can change them by several points.
+
+To reproduce the photo readings, crop the source from its upper left by the listed geometry in pixels (width × height + x + y), then resize to 320 pixels wide. The three rows are upper glass edge, lower glass edge and lamp centre. For the model take the same readings in the 660 × 363 front elevation. Read the glass at the side of the C 734 sign, above the black scuttle.
+
+| Vehicle | Exposure | Crop | Photo rows | Photo ratio | Approx. model ratio |
+|---|---|---|---|---|---|
+| RTO | 280492 | 410×500+666+537 | 99, 210, 330 | 0.48 | 0.58 |
+| C 734 | 152764 | 300×350+980+384 | 82, 202, 275 | 0.62 | 0.59 |
+| 14Tr | 353697 | 480×520+850+660 | 56, 195, 262 | 0.67 | 0.67 |
+| 1203 | VAN-X5 | 1700×1970+350+310 | 49, 141, 307 | 0.36 | 0.46 |
+
+The archival RO detail 23011 crops the lamps. At 320 pixels wide its near pane spans about 132 pixels vertically and 212 horizontally at mid-height. Its apparent aspect ratio of 0.62 is lower than the roughly 0.8 in the front orthographic. The image includes an oblique view of a curved screen. A height correction cannot be inferred from this alone.
+
+The trolleybus and interurban bus are close on this one measure. The RTO and van retain larger residuals, both photographed obliquely. The 1203 visor hides part of the opening. The archival RO cab interiors 85719 and 3090 do not establish the door side. The restored RTO 236 appears repeatedly and the 14Tr images show 6309 under wire. In 295782 the relevant rear is the left vehicle. The right has a different door layout. The utility bodies in the Karosa set do not resolve production lamp options. These measurements cannot validate the complete shape, parked collector geometry or historical finish.
+
+## Additional fleet comparisons
+
+Thirteen exposures were reserved until d94556b. The RTO frontal view 73209 subsequently informed f360586. The 1203 cargo body VAN-X6 provides only cab context. Its bed and later fittings are outside the microbus study.
+
+### City RO door stations
+
+In 2454 resized to 720 px width, the nose is near x = 666 and the front axle at x = 579. The outer side contour runs from y ≈ 218 at the crown to y ≈ 415 at tyre contact. With the published 2.97 m height this gives about 66.3 px/m. Using that scale and the nose alone, the predicted jamb positions from front to rear are x = 505, 420, 159 and 73. The open entrances have observed boundaries near 504, 425, 162 and 80. The front axle prediction is 573. The 1–7 px differences are about 0.02–0.11 m under this approximation. Perspective, curved nose, passengers obscuring the edges, and the difference between the folded entrance and closed leaves limit precision. Photos 2453 and 2454 show the same event. Do not count these as two independent checks.
+
+### Front window proportions
+
+Repeat the earlier procedure with the crops below at 360 px width. Ratios use the visible opening rather than the hidden glass behind seals.
+
+| Vehicle | Exposure | Crop | Photo rows | Photo ratio | Interpretation |
+|---|---|---|---|---|---|
+| RTO | 73209 | 695×635+145+70 | 35, 133, 243 | 0.47 | Another exposure of 236. After revision the front at f360586 reads about 0.47 (rows 85, 157 and 238). This is a construction check. |
+| C 734 | 586 | 650×770+705+145 | 14, 220, 348 | 0.62 | Fleet 1632 has the inner lamp pair and rectangular centre panel. A narrow corner pane is visible. |
+| 14Tr | 280391 | 950×1020+815+177 | 66, 217, 299 | 0.65 | The measuring vehicle 6266 has different signage and roof equipment. |
+
+These are local checks. A near match on one ratio cannot settle compound curvature, hidden sections or historical service. The newer 14Tr photographs include 6311 in addition to 6266. The two exposures of 6311 show a different finish and equipment from the earlier 6309 set.
+
+## Lens and body revisions
+
+Eleven additional exposures were held back until 88822d5. The table uses the preceding crop convention, now resized to 304 px wide. Readings are approximate and give the visible clear height relative to the distance from the top seal to the near lamp centre.
+
+| Vehicle | Exposure | Crop | Photo rows | Photo ratio |
+|---|---|---|---|---|
+| RTO | 100139 | 1040×1030+200+694 | 35, 118, 212 | 0.47 |
+| C 734 | 35884 | 615×700+926+588 | 37, 179, 269 | 0.61 |
+| 14Tr | 300239 | 673×770+960+361 | 54, 215, 300 | 0.65 |
+| 1203 | VAN-X7 | 1580×1560+833+353 | 30, 107, 234 | 0.38 |
+
+The RTO front reproduces an earlier reading on the same restored bus. The Karosa training vehicle and 14Tr 6278 corroborate earlier proportions but have different fittings. The ambulance shows a lower fraction than the model. Its visor, angle and cab trim make a direct section correction uncertain. Neither ambulance checks the passenger body window sequence. The additional archival RO photographs include elevated views and a one-door coach. Their rooflines are useful, but the parked coach cannot check the urban door layout.
+
+For c73021a, Dolní Kalná DSC4810 shows a dark grille with offset lettering, round yellow auxiliary light and a silver bumper holding the plate. DSC4818 has a different bumper and DSC4820 lacks that lamp. The chosen trim follows 4810. These three details were construction evidence. No reading of the windshield is possible from these crops.
+
+## Earlier non-motor vehicles
+
+The wagon, handcart and bicycle are separate examples for a street around 1955. For the Slovak traditional culture encyclopaedia entries, open the photograph in the article gallery. The dates in the titles are the archival captions. Other links lead to the original file records. The Slovak scope identifies where the studies may be used. It does not describe the location of every comparison.
+
+The Lubina image supports sloping ladder uprights and the larger rear wheels. The Bardejovské Kúpele museum view and the weathered Prša example give additional context. None establishes a precise bolster section or local measurement. The 1953 photograph from Veľké Zálužice is the closest period evidence for a hand-drawn two-wheeler, but shows a low platform. The box and parking legs are inferred. The 1960 street photographs establish bicycle use, wheel scale and common fittings. The more legible frame is a step-through. The diamond frame is a design choice supported in form by later foreign comparisons.
+
+All these photographs were available during revision. There is no blind camera fit. Grain, the amount of oxidation, leather tone and traces of road dirt are illustrative. The eight views for each study cover opposing obliques, both sides, both ends, overhead and a low chassis angle. They use the exported static geometry, with no load, rider or team.
