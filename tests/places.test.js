@@ -207,7 +207,11 @@ test('public Lab copy keeps runtime files and excludes nested sources, research 
     'materials/test/versions/base/asset.json','scenes/review.md','life/reviews/1/portrait.png'];
   for (const path of internal) put('assets/'+path,'internal');
   put('apps/asset-lab/scratch.jpg','internal');
+  put('apps/asset-lab/vehicles/c734.png','approved overhead view');
+  put('apps/asset-lab/vehicles/draft.png','internal');
   copyLabFiles(base,dest);
+  assert(existsSync(join(dest,'vehicles/c734.png')));
+  assert(!existsSync(join(dest,'vehicles/draft.png')));
   for (const path of ['assets/vehicles/runtime.js','assets/life/runtime.js','assets/scenes/landmark-views.json','photos/CREDITS.md','photos/materials/surface.jpg'])
     assert(existsSync(join(dest,path)),path);
   for (const path of internal) assert(!existsSync(join(dest,'assets',path)),path);
