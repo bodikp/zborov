@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {Box3,Vector3} from 'three';
+import {Box3,Raycaster,Vector3} from 'three';
 import {vehicle} from '../assets/vehicles/transport.js';
 
 for(const [key,length] of [['wagon',5.41],['handcart',2.39],['roadster',1.827]]){
@@ -96,5 +96,18 @@ test('unloaded cart balances between rear feet and axle under a range of assumed
     }
     const center=total/mass;
     assert.ok(center>foot+.02&&center<axle-.02,JSON.stringify({ratio,center,foot,axle}));
+  }
+});
+
+test('RO outer tyre leaves its recessed wheel open on both sides',()=>{
+  const bus=vehicle('ro');
+  bus.updateMatrixWorld(true);
+  for(const s of [-1,1]){
+    const depth=(x,y)=>new Raycaster(new Vector3(x,y,s*1.5),new Vector3(0,0,-s))
+      .intersectObject(bus)[0].distance;
+    const hub=depth(-1.61,.535);
+    const well=depth(-1.61,.72);
+    const lip=depth(-1.61,.843);
+    assert.ok(well-hub>.12 && well-lip>.10,JSON.stringify({s,hub,well,lip}));
   }
 });

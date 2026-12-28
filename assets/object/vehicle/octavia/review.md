@@ -1,5 +1,5 @@
 ---
-revision: 812a84b
+revision: b4e9975f
 achieved:
   accuracy: null
   realism: null
@@ -22,6 +22,17 @@ comparisons:
 [Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
 Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options.
+
+## Focused comparison at b4e9975f
+
+General judge v1. The returning reviewer inspected the unmarked views and eight exterior angles before reopening familiar sources and previous renders. The registered cameras, fit statistics and reproduction steps below apply. Street exterior **2 / 2 / 3**. No new independent source.
+
+A ray through (637,350) on the side frame hit an inward-facing enamel triangle. Anchoring the rear of the pressing corrected its orientation.
+
+- **Side · LS-OCTAVIA-2014.** Cycles holds the arch without the slit, though the projected tail is short. WebGL also has continuous shading there, with broken-looking door seams and ripple in the doors.
+- **Rear · LS-PH-OCTAVIA-2.** Cycles preserves the repair. The striped lamps and upright pillar still differ from the SE L. The WebGL quarter is smooth but the lamp blocks and flat glazing remain conspicuous.
+- **Left front · Rejha 01.** The quarter is clean on the opposite side in both renders. The pale projector and cropped nose remain visible in Cycles. The abrupt screen reflection still stands out in WebGL.
+- **High and low · Erben A and B.** Retain the findings below for both renderers. The front geometry and wheel-only poses are unchanged. The [perspective test](../../../../evidence/collections/living-streets/README.md#octavia-front-perspective-sensitivity-at-b4e9975f) shows why crop disagreement alone cannot establish bumper depth.
 
 ## Registered comparisons at 812a84b
 

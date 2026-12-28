@@ -2,7 +2,7 @@ import {coachwork} from './coachwork.js';
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {grain} from './grain.js';
+import {grain,wornAsh} from './grain.js';
 import {wheelId,roadFilm} from './fleet.js';
 import {types} from './types.js';
 
@@ -31,6 +31,8 @@ export function buildVehicle(key,moving=false){
   Object.assign(glass,{transparent:true,opacity:.408,depthWrite:false});
   const cart=['market','carriage','gig','timber'].includes(type),trailer=type==='trailer',tractor=type==='tractor',
     bike=type==='moto',bus=type==='coach',truck=['tipper','lorry'].includes(type),van=type==='van',classic=type==='saloon',tour=type==='tourer';
+  const wheelWood=key==='carriage'?material('ash',0x9b9b9e,.49,.055):wood;
+  if(wheelWood!==wood)wheelWood.map=wornAsh();
   paint.map=roadFilm();
   if(cart||trailer||truck||tour)wood.map=grain();
   // Material-space colour survives export and every pose. Project grain
@@ -50,6 +52,10 @@ export function buildVehicle(key,moving=false){
       const u=axis===1?y:axis===2?z:x;
       uv[2*i]=timber?u*.69:x*.62+z*.67;
       uv[2*i+1]=timber?(axis===1?x+z:axis===2?x+y:z+y)*2.8:y*.74+z*.08;
+      if(m===wheelWood&&wheelWood!==wood){
+        uv[2*i]=1.84*x+.49*z;
+        uv[2*i+1]=1.84*y+.32*z;
+      }
       const road=Math.max(0,1-y/.72),down=Math.max(0,-norm.getY(i));
       const mottling=.5+.5*Math.sin(x*24+y*13+z*8+Math.sin(x*33+z*13));
       const arch=Math.max(0,1-Math.min(Math.abs(x-f),Math.abs(x-b))/.68);
@@ -295,7 +301,7 @@ export function buildVehicle(key,moving=false){
           inside.absarc(0,0,a-.062,0,2*pi,true);
           wheel.holes.push(inside);
           part(new T.ExtrudeGeometry(wheel,{depth:.041,curveSegments:36,
-            bevelSegments:2,bevelSize:.004,bevelThickness:.004}),wood,[x,a,z-.0205]);
+            bevelSegments:2,bevelSize:.004,bevelThickness:.004}),wheelWood,[x,a,z-.0205]);
           part(new T.CylinderGeometry(a,a,.049,72,1,true).rotateX(pi/2),steel,[x,a,z]);
         }else ring(a-(cart?.026:.044),cart?.026:.044,0,cart?wood:tyre);
         ring(a-(cart?.006:.077),.006,0,steel);
@@ -304,7 +310,7 @@ export function buildVehicle(key,moving=false){
           const t=j*2*pi/spokes;
           if(key==='carriage'){
             const spoke=(d,bow)=>[x+d*Math.cos(t),a+d*Math.sin(t),z+s*bow];
-            rod(spoke(.048,.034),spoke(a-.048,0),.021,wood,10,.015);
+            rod(spoke(.048,.034),spoke(a-.048,0),.021,wheelWood,10,.015);
             rod(spoke(.049,.034),spoke(.086,.032),.02,steel,10,.018);
           }else rod([x,a,z],[x+(a-.036)*Math.cos(t),a+(a-.036)*Math.sin(t),z],bike?.003:.014,cart?wood:bright,7);
         }
@@ -560,11 +566,20 @@ export function buildVehicle(key,moving=false){
       }
       // The skirt hangs directly from the leading welt of the squab.
       const skirt=material('gathered cloth',0x807789,.884,.012);
-      surface(skirt,108,13,(u,v)=>{
-        const phase=34*pi*u+.67*Math.sin(39*u)+.53*v;
-        const fold=.68*Math.cos(phase)+.32*Math.sin(phase*2+.62);
-        return [-.319-.097*v+(.024-.014*v)*fold,
-          .843+.205*v+.013*fold*(1-v),(u-.5)*(1.04-.056*v)];
+      // LS-VICTORIA-1. Tight pinches under the cushion fan out into
+      // uneven gathers. Continue the cloth over a turned lower hem.
+      const hanging=(u,v)=>{
+        const drift=Math.sin(17*u+.4)+.63*Math.sin(38*u+1.8)+.22*Math.cos(81*u);
+        const phase=38*pi*u+1.1*drift+(1-v)*1.39*Math.sin(23*u);
+        const pinch=Math.pow(.5+.5*Math.cos(phase),1.2+3*v);
+        const hem=(.009*Math.sin(20*u)+.005*Math.cos(48*u)+.011*pinch)*(1-v);
+        return [-.322-.094*v+(.035-.017*v)*(pinch-.45)+.008*drift*(1-v),
+          .843+.205*v+hem,(u-.5)*(1.04-.056*v)+.006*drift*(1-v)];
+      };
+      surface(skirt,174,16,hanging);
+      surface(skirt,174,5,(u,v)=>{
+        const [x,y,z]=hanging(u,0);
+        return [x+.004*(Math.cos(v*pi)-1),y-.004*Math.sin(v*pi),z];
       });
       piping([[-.416,1.047,-.48],[-.408,1.038,0],[-.416,1.047,.48]],.009,welt);
       // Tapered coach box and pleated leather apron below the passenger seat.
@@ -1001,8 +1016,12 @@ export function buildVehicle(key,moving=false){
       const tip=estate&&x1===l;
       const limit=tip?2.257:x1;
       surface(paint,Math.ceil(45*(limit-x0)),estate?32:18,(u,v)=>{
-        const x=(1-u)*tailCut(x0,v)+u*tailCut(limit,v);
         const edge=estate&&Math.abs(x1-tail)<.009;
+        // Anchor the rear half of the arch. Moving the entire grid with
+        // the door cut folds narrow triangles over the back of the wheel.
+        const x=edge
+          ? x0+(limit-x0)*u+(tailCut(limit,v)-limit)*u**6
+          : (1-u)*tailCut(x0,v)+u*tailCut(limit,v);
         const y=edge?Math.max(lower(x),atHeight(x,top(x),v)-(lower(x)-y0)*(1-v)*u**4)
           :estate&&Math.abs(x0-tail)<.009?Math.max(lower(x),y0+(top(x)-y0)*v):atHeight(x,top(x),v);
         return [x,y,s*shoulder(x,y)];

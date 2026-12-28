@@ -2,6 +2,7 @@
 import argparse
 import json
 import sys
+from pathlib import Path
 
 import numpy as np
 from scipy.optimize import least_squares
@@ -10,7 +11,9 @@ from vehicle_projection import project, extrema, local_camera
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('view', choices=['a', 'b', 'rejha'])
 parser.add_argument('--contact', action='store_true', help='Also constrain tyre contact rows')
-parser.add_argument('--camera', action='store_true', help='Export the asset comparison camera')
+mode = parser.add_mutually_exclusive_group()
+mode.add_argument('--sensitivity', action='store_true', help='Test adding only the badge to the wheel fit')
+mode.add_argument('--camera', action='store_true', help='Export the asset comparison camera')
 args = parser.parse_args()
 view = args.view
 weights = [2, 2, 3, 3, 3, 3] + ([3] if args.contact else [])
@@ -55,7 +58,28 @@ params = fit.x[:7]
 _, origin, rows = project(params, np.zeros((1, 3)), .73)
 print('Rim radius', fit.x[7], 'wheel residuals in pixels',
       (fit.fun[:2*len(weights)].reshape(2, -1)*weights).round(1), file=sys.stderr)
-if args.camera:
+if args.sensitivity:
+    # Leave the published camera and its marks untouched. In the second
+    # trial the badge becomes a control. Only lamp and plate are checks.
+    folder = Path(__file__).resolve().parents[1] / 'assets/object/vehicle/octavia'
+    key = {'a': 'front-high', 'b': 'front-low', 'rejha': 'front-left'}[view]
+    checks = json.loads((folder / 'cameras.json').read_text())[key]['checks']
+    features = np.array([[x, -z, y] for x, y, z, _, _ in checks])
+    observed = np.array([row[3:] for row in checks])
+
+    def delta(p):
+        return project(p[:7], features, .73)[0] - observed
+
+    trial = least_squares(lambda p: np.r_[residual(p), delta(p)[0]/3], fit.x)
+    if not trial.success:
+        raise RuntimeError(trial.message)
+    for name, solution in [('baseline', fit), ('badge', trial)]:
+        p = solution.x
+        pixels = np.reshape(residual(p)[:2*len(weights)], (2, -1))*weights
+        print(json.dumps(dict(fit=name, yaw_deg=np.degrees(p[0]), rim_m=p[7],
+                              wheel_rms_px=np.mean(pixels**2)**.5,
+                              plate_lamp_px=np.linalg.norm(delta(p)[1:], axis=1).tolist())))
+elif args.camera:
     marks = []
     for x, z, picks in zip([-1.2465, 1.4395], offsets, observations[view]):
         u, v, left, right, top, bottom, road = picks
