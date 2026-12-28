@@ -15,6 +15,8 @@ test('Dlhá Lúka has its own 2026 visit and overview in the shared place menu',
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
   writeFileSync(join(dir,'index.html'),readFileSync('apps/visitor/ui.html'));
   await buildVisits(dir);
+  for(const texture of ['lime-large-crown','birch-medium-crown','pear-crown','apple-bark','cherry-blade'])
+    assert.ok(readFileSync(join(dir,'street',texture+'.webp')).length>0,texture);
   const places=catalogue(visits);
   assert.equal(places.find(p=>p.place===dlhaLuka.place).href,'dlha-luka-visit.html');
   for(const place of places){

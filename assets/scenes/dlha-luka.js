@@ -5,7 +5,8 @@ import {finishLibrary} from '../materials/architecture.js';
 import {buildHouse} from '../architecture/house.js';
 import {chooseFamily,resolveHouse} from '../architecture/resolve.js';
 import {buildAnna} from '../architecture/dlha-luka.js';
-import {gardenTree} from '../vegetation/study-tree.js';
+import {treePlacement} from '../vegetation/tree-placement.js';
+import {treeLayer} from '../vegetation/tree-layer.js';
 import {grade,clearance,bridge,deckHeight,distance} from '../../packages/world/dlha-luka.js';
 import survey from '../../places/sk/localities/dlha-luka/survey.json' with {type:'json'};
 import scene from '../../scenes/locations/dlha-luka/kostolna/2026/scene.json' with {type:'json'};
@@ -71,10 +72,11 @@ function terrain(group){
   mesh.computeVertexNormals();
   const grass=new T.Mesh(mesh,new T.MeshStandardMaterial({vertexColors:true}));
   grass.receiveShadow=true;group.add(grass);
-  // Interpolate the emitted triangles inside the two-metre grid, including
-  // the small offset below paving. The survey itself is not the mesh.
+  // Invert the fine grid and its coarser outer ring before sampling the
+  // emitted triangles. Root elevations include the offset below paving.
+  const index=d=>Math.sign(d)*(Math.min(188,Math.abs(d))/2+Math.max(0,Math.abs(d)-188)/38);
   return (x,z)=>{
-    const u=(x-40)/2+192,v=(z+10)/2+157,i=Math.floor(u),j=Math.floor(v);
+    const u=index(x-40)+192,v=index(z+10)+157,i=Math.floor(u),j=Math.floor(v);
     const a=u-i,b=v-j,k=j*xs.length+i;
     const h=idx=>points.getY(idx);
     return a+b<=1 ? h(k)*(1-a-b)+a*h(k+1)+b*h(k+xs.length)
@@ -211,50 +213,15 @@ function streets(batch){
   };
 }
 
-function planting(group){
-  const trees=survey.trees.filter(([x,z])=>clearance(x,z)>4&&Math.hypot(x+55,z+90)>19);
-  const crown=new T.InstancedMesh(new T.IcosahedronGeometry(1,0),new T.MeshStandardMaterial({roughness:1}),trees.length*3);
-  const stem=new T.InstancedMesh(new T.CylinderGeometry(.1,.19,1,5),new T.MeshStandardMaterial({color:0x574133}),trees.length);
-  const o=new T.Object3D(),c=new T.Color();
-  let count=0,k=0,tree,crowns=0;
-  const foliage=new T.IcosahedronGeometry(1,1);
-  const attr=foliage.attributes.position;
-  for(let i=0;i<attr.count;i++){
-    const f=.84+.27*seed(attr.getX(i)*16+attr.getZ(i)*31);
-    attr.setXYZ(i,attr.getX(i)*f,attr.getY(i)*f,attr.getZ(i)*f);
+// Green patches are canopy candidates. Species and rotation are inferred
+// once from local coordinates, independently of the route and camera.
+export function planting(height){
+  const trees=[];
+  for(const [x,z,h] of survey.trees){
+    if(clearance(x,z)<=4||Math.hypot(x+55,z+90)<=19)continue;
+    trees.push(treePlacement('dlha-luka/'+x+'/'+z,x,height(x,z)-.045,z,h,seed(x*10007+z)));
   }
-  foliage.computeVertexNormals();
-  const shrubs=new T.InstancedMesh(foliage,new T.MeshStandardMaterial({roughness:1}),12000);
-  let leaves=0;
-  for(const [x,z,h] of trees){
-    const y=grade(x,z);
-    if(clearance(x,z)<9&&k++<4){
-      tree??=gardenTree('lime',1,0,0,1);
-      const copy=tree.clone();copy.position.set(x,y,z);copy.scale.multiplyScalar(h);copy.rotation.y=x;
-      group.add(copy);continue;
-    }
-    o.position.set(x,y+h*.18-1,z);o.scale.set(1,h*.46+2,1);o.rotation.set(0,0,0);o.updateMatrix();
-    stem.setMatrixAt(count,o.matrix);
-    if(clearance(x,z)<45&&leaves<11970){
-      for(let j=0;j<22;j++){
-        const a=j*2.4+x,b=.28*Math.sqrt(1-j/22);
-        o.position.set(x+Math.cos(a)*b*h,y+h*(.41+j*.024),z+Math.sin(a)*b*h);
-        o.scale.setScalar(h*(.165+.055*seed(j)));o.rotation.set(a,j,0);o.updateMatrix();
-        shrubs.setMatrixAt(leaves,o.matrix);
-        shrubs.setColorAt(leaves++,c.setHSL(.207+seed(x+z)*.055,.45,.14+seed(j)*.062+j*.002));
-      }
-    }
-    const close=clearance(x,z)<135;
-    for(let j=0;j<(close?3:1);j++){
-      const i=crowns++;
-      o.position.set(x+Math.cos(i*2.1)*h*.15,y+h*(.54+j*.085),z+Math.sin(i*2.1)*h*.15);
-      o.scale.set(h*.28,h*.335,h*.28);o.rotation.set(.1*i,i,0);o.updateMatrix();
-      crown.setMatrixAt(i,o.matrix);crown.setColorAt(i,c.setHSL(.205+seed(count)*.052,.43,.143+seed(i)*.075));
-    }
-    count++;
-  }
-  crown.count=crowns;stem.count=count;crown.castShadow=stem.castShadow=true;
-  shrubs.count=leaves;shrubs.castShadow=true;group.add(crown,stem,shrubs);
+  return trees;
 }
 
 export function* properties(){
@@ -284,6 +251,6 @@ export function compose({textured=true}={}){
     else envelope(batch,point,lot,eave,detail);
   }
   batch.finish(group,library,{label:'Dlhá Lúka'});
-  planting(group);
-  return {group,groundCover,parts:{},dispose(){group.traverse(m=>{m.geometry?.dispose();m.material?.dispose()});library?.dispose?.()}};
+  const trees=planting(height);
+  return {group,groundCover,trees,createTrees:refresh=>treeLayer(trees,refresh),parts:{},dispose(){group.traverse(m=>{m.geometry?.dispose();m.material?.dispose()});library?.dispose?.()}};
 }

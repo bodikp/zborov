@@ -194,6 +194,7 @@
     "packages/world/cathedral-daylight.js",
     "packages/renderer/daylight.js",
     "packages/renderer/street-view.js",
+    "packages/renderer/tree-layer.js",
     "packages/renderer/sky.js",
     "packages/renderer/reflective-floor.js",
     "packages/renderer/radiance.js",

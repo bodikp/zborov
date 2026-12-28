@@ -1,7 +1,7 @@
 // The release list chooses what to publish. World records supply the actual
 // entry points. Only the selected script, labels and links reach the browser.
 import {build} from 'esbuild';
-import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises';
+import {access,readFile,writeFile,mkdir,copyFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 import {resolveWorld} from './reconstruction.mjs';
@@ -51,7 +51,15 @@ export function picker(places,current,active){
 export async function streetPage(out,row,version,controls){
   const {file,entry,year}=version;
   await mkdir(out,{recursive:true});
-  await build({entryPoints:[entry],bundle:true,minify:true,format:'iife',target:'es2020',outfile:join(out,file+'.js')});
+  const {metafile}=await build({metafile:true,entryPoints:[entry],bundle:true,minify:true,format:'iife',target:'es2020',outfile:join(out,file+'.js')});
+  if(metafile.inputs['packages/renderer/tree-layer.js']){
+    // The village build already supplies the original small crowns and leaf maps.
+    // A standalone street build needs those maps too.
+    const {treeMaps}=await import('./tree-maps.mjs');
+    const dir=join(out,'street');
+    const built=await access(join(dir,'lime-crown.webp')).then(()=>true,()=>false);
+    await treeMaps(dir,built?['medium','large']:['small','medium','large']);
+  }
   const fields={
     NAME:escape(row.name),ROUTE:escape(row.route),YEAR:year,SCRIPT:file+'.js',
     CREDIT:escape(row.credit),SOURCE:escape(row.source),
