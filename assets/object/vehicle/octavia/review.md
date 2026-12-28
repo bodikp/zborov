@@ -1,12 +1,12 @@
 ---
-revision: b4e9975f
+revision: 232ca6f7
 achieved:
   accuracy: null
   realism: null
   coverage: null
 comparisons:
-  - {camera: rear-left, renderer: cycles, accuracy: null, realism: null}
-  - {camera: rear-left, renderer: webgl, accuracy: null, realism: null}
+  - {camera: rear-left, renderer: cycles, accuracy: 2, realism: 2}
+  - {camera: rear-left, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: front-left, renderer: cycles, accuracy: 2, realism: 2}
   - {camera: front-left, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: front-low, renderer: cycles, accuracy: 2, realism: 2}
@@ -24,6 +24,15 @@ comparisons:
 [Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
 Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options.
+
+## Left rear at 232ca6f7 · LS-OCTAVIA-REJHA-02
+
+General judge v1. The returning reviewer had seen the thumbnail. Both unmarked views were inspected before the full photograph. The body and other scores carry forward from b4e9975f. See the [pose and checks](../../../../evidence/collections/living-streets/README.md#left-rear-check-for-the-second-octavia).
+
+- **Cycles.** Roof height, wheel locations and rear door agree. Striped lamp faces and a pale rear window draw the eye. The rear pillar is upright and the hatch looks narrow. The tail projects roughly 25 px beyond the car in the full 1032 px comparison.
+- **WebGL.** The window divisions agree. Reflections change abruptly across the glass. The flank shading is uneven and the bumper looks angular.
+
+Wheel options and trim differ. The ten controls average 0.91 px but the three separate rear marks average 23.18 px. The lens discrepancy persists when using the badge as a control. Keep the original wheel camera for verification.
 
 ## Focused comparison at b4e9975f
 
