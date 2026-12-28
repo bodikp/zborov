@@ -85,3 +85,21 @@ Run `node tools/check-vehicle-clearance.mjs --doors ro octavia` for the door swe
 With all four doors, hatch and bonnet open, 4b03d4a exposed a missing fixed centre post, thin door skins and a void under the raised cargo floor. The replacement uses fixed posts, sills, a loading lip and a lower luggage well. Side cards and armrests move with their leaves. LS-OCTAVIA-CAB guides the left-hand dashboard, centre stack, three dials and console layout. Door trim, the cargo floor and engine bay remain inferred. Test rays in `tests/vehicle-motion.test.js` check the post and sill on each side, the lower rear closure and unobstructed samples through the doorways and hatch. They do not establish clearance for a person.
 
 Run `node tools/export-vehicles.mjs /tmp/access --access` to export two static GLBs with the articulated panels fully open. Inspect the two RO entrance pairs at each doorway and the Octavia's doors, bonnet and tailgate. The open models use the same hinges as the Lab. Use a separate output folder from the motion clips or closed exports because the filenames match.
+
+### Repeatable landmark-style camera matches
+
+Run the fit once per photograph and retain the JSON unchanged for each model revision. The input GLBs must be stationary, in Lab metres, without recentring. Each solver needs NumPy and SciPy. Blender 4.3 reads the fitted intrinsic and extrinsic parameters. For example, from the repository root with a directory of static models:
+
+```sh
+python tools/fit-ro.py > /tmp/ro.json
+python tools/fit-victoria.py > /tmp/victoria.json
+python tools/fit-octavia.py --side > /tmp/side.json
+python tools/fit-octavia.py > /tmp/rear.json
+blender -b --python-exit-code 1 -P tools/render-vehicle-match.py -- models/ro.glb /tmp/ro.json /tmp/ro.png --frame ro
+```
+
+Use frame names `victoria`, `side` and `rear` with the corresponding pose files and carriage or Octavia GLB. The default light uses the Lab HDR and a neutral floor. The working comparisons used the higher-resolution Urban Street 02 and Asphalt 02 colour texture via `--light` and `--asphalt`. With those files, 12 samples and the saved pose the bus render reproduced pixel for pixel. See the [RO residuals and limitations](../transport/README.md#fixed-camera-comparison-for-the-706-ro).
+
+For LS-VICTORIA-1 use 968 × 648, one quarter of the museum photograph. The 33 mm equivalent focal length supplies a prior of about 887 pixels. The near rims alone admit a misleading low viewpoint, so the solver also uses the right and bottom limits of the far front wheel. The near rims fit within 3.3 pixels per coordinate. The deployed hood peak at f144195 appears near row 54 against 33 in the photograph. The leading footboard sits farther back. The museum display supports the front wheel and omits the projecting shafts. Do not stretch the body to force agreement with a different carriage.
+
+Use the same crop and pose to compare versions. Check landmarks excluded from the fit, and examine a different angle before attributing residuals to the mesh. Once a photo guides construction, keep it as supporting evidence. Reserve another independent photograph for review.
