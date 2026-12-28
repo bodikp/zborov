@@ -19,3 +19,23 @@ Run `node places/sk/localities/kosice/exterior-rays.mjs` from the repository roo
 | 54777435 · 2701.4, 2934.9 | 2.42% | The rail at height 0.51 m intervenes before the intended apse foot. |
 
 The steep south photograph needs matching points on the face and return of the gallery. The southeast photograph needs an unobstructed view of the plinth before it can settle the setback. Keep a new set of independently identified landmarks separate from these diagnostic checks.
+
+## North approach and choir · 6ad0ac1
+
+Builder observations from the working photographs. The original camera controls and checks remain fixed.
+
+- KE-WM-80649081 shows two stopped windows with small grilles high between the cusps, then four narrow glazed windows around the northeast projection. MP-180 ways 972295233–243 distinguish the inner shafts from the projecting toes. The lower vents, short return and three openings in each sacristy parapet can be checked with `node --test tests/kosice-exterior.test.js`. The parapet sections, pier heights between setbacks and lean-to junction remain estimates.
+- MP-180 ways 972295226 and 972295227 give different plans for the choir stairs. KE-WM-54777435 and 80649081 distinguish the stepped crowns and adjacent pinnacles. The new south crown projects at (493, 213) against approximately (535, 197) on the 1,000 px wide 54777435 frame. The mismatch in horizontal position persists in 3915086 and 53530624. The [east hip](../../../../cathedral-survey.md#cross-on-the-eastern-hip) also projects left of its photographed foot. Keep the mapped stair base until another measurement separates the pose error from the masonry.
+- KE-WM-64118206 shows the cut in the left door, three iron straps on each leaf and two opposing patterns of branches. KE-WM-11118762 shows the chain, slab and procession in the lower register. The positions and cut depth of the individual figures remain interpretive. The portal and Prešov window share a profiled stone rib. The north door uses a separate section. The two towns also share a carved limestone surface. Neither transfer establishes the condition of the actual stone.
+
+### Lamp positions
+
+Project the MP-180 lamp nodes with `project(view.pose,[x,y,z],width,view.aspect,view.site)` after `registerCathedral()`. Use y = 0 and 3.19 m. The two image widths below refer to the complete upright photographs. The observations were used to estimate height.
+
+| View | Width | MP-180 node | Observed foot | Projected foot | Observed tip | Projected tip |
+| --- | ---: | ---: | --- | --- | --- | --- |
+| KE-WM-41185511 | 328 | 6553377016 | 296, 415 | 300, 411 | 288, 267 | 288, 271 |
+| KE-WM-80649081 | 1850 | 6553377017 | 1436, 1290 | 1457, 1290 | 1440, 1160 | 1458, 1169 |
+| KE-WM-80649081 | 1850 | 6553377018 | 1182, 1304 | 968, 1299 | 1182, 1151 | 971, 1146 |
+
+The last correspondence is uncertain. A forced match on the ground plane puts the eastern lamp near (54.35, −33.10), over four metres from its mapped position. Check post identity and date on another northern view. The paired planters, chains and commemorative plaque visible in 80649081 are also missing from this approach.
