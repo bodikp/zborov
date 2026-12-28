@@ -32,7 +32,7 @@ function localReflection(material,eye,radius){
 
 // All cameras share this one set of meshes. Update the static shadow map
 // only when a layer changes. An idle study has no animation loop.
-export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVector=[143,189,132],sky=false,postprocess,environmentIntensity=.28,fill=sky?1.32:1.84,haze=0,polar=.63}){
+export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVector=[143,189,132],sky=false,shadowSize=4096,postprocess,environmentIntensity=.28,fill=sky?1.32:1.84,haze=0,polar=.63}){
   const renderer=new T.WebGLRenderer({canvas,antialias:true});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
   renderer.toneMapping=T.ACESFilmicToneMapping;
@@ -55,7 +55,7 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
   }):Promise.resolve();
   const sun=new T.DirectionalLight(0xfff0db,3.55);
   sun.castShadow=true;
-  const size=sky?Math.min(4096,renderer.capabilities.maxTextureSize):2048;
+  const size=sky?Math.min(shadowSize,renderer.capabilities.maxTextureSize):2048;
   sun.shadow.mapSize.set(size,size);
   Object.assign(sun.shadow.camera,{left:-145,right:145,bottom:-145,top:145,near:10,far:520});
   sun.shadow.camera.updateProjectionMatrix();
@@ -71,6 +71,7 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
   controls.maxDistance=310;
   controls.maxPolarAngle=Math.PI*polar;
   function pose(view){
+    controls.enabled=true;
     camera.position.fromArray(view.eye);
     camera.fov=view.fov;
     camera.updateProjectionMatrix();

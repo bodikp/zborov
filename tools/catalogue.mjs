@@ -18,6 +18,7 @@ import {resolveHouse} from '../assets/architecture/resolve.js';
 import {buildFront} from '../assets/architecture/townhouse.js';
 import {studies,buildStudy} from '../assets/scenes/heritage.js';
 import {compose} from '../assets/scenes/kosice.js';
+import {extensionScene} from '../assets/scenes/kosice-hlavna.js';
 import {compose as presovScene} from '../assets/scenes/presov.js';
 import {cathedralViews} from '../places/sk/localities/kosice/register.mjs';
 import {examples,assemble} from '../assets/scenes/property-studies.js';
@@ -172,6 +173,7 @@ export async function buildCatalogue(regional, index=reviewData({drafts:true})) 
     composition.dispose();
   }
   urbanScene(parentScene('sk.kosice.cathedral-square@2026'),compose);
+  urbanScene(parentScene('sk.kosice.hlavna@2026'),extensionScene);
   urbanScene(parentScene('sk.presov.hlavna@2026'),presovScene);
   for(const {id,assetId,partId,points} of cathedralViews()){
     const part=parts[assetId].components.find(p=>p.id===partId);

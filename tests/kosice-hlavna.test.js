@@ -1,0 +1,103 @@
+import {buildStreetGround,pedestrian} from '../packages/renderer/street-ground.js';
+import {kosiceGround} from '../assets/scenes/kosice-ground.js';
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {Vector3,Triangle} from 'three';
+import {resolveWorld} from '../tools/reconstruction.mjs';
+import {compose} from '../assets/scenes/kosice.js';
+import {extendHlavna,streetLevel,streetSpec} from '../assets/scenes/kosice-hlavna.js';
+import {streetPose,stops,walkLength} from '../assets/scenes/hlavna-walk.js';
+import plan from '../worlds/sk/kosice/2026/placements.json' with {type:'json'};
+
+test('one 2026 world adopts the square and both frontage rows',()=>{
+  const world=resolveWorld('sk.kosice@2026');
+  assert.deepEqual(world.scenes.map(s=>s.id),['sk.kosice.cathedral-square','sk.kosice.hlavna']);
+  assert.equal(new Set(plan.fronts.map(row=>row.way)).size,94);
+  const photos=plan.fronts.filter(row=>row.refs.length);
+  assert.equal(photos.length,37);
+  for(const n of ['7','85','105','115']){
+    const row=photos.find(r=>r.address===n);
+    assert.equal(streetSpec(row).levels,2);
+  }
+  for(const z of [-109,0,91])assert.equal(Math.abs(streetLevel(z)),0);
+});
+
+test('route returns on the opposite side, reverses in place and clears mapped trees',()=>{
+  assert(walkLength>2100&&walkLength<2200);
+  assert(stops.some(s=>s.name==='Námestie Maratónu mieru'&&streetPose(s.metres).eye[2]<-743));
+  assert(streetPose(0).eye[2]>255&&streetPose(walkLength).eye[2]>255);
+  for(let m=0;m<walkLength;m+=.25){
+    const {eye,target}=streetPose(m),back=streetPose(m,true);
+    assert.deepEqual(eye,back.eye);
+    for(const k of [0,2])assert(Math.abs(target[k]+back.target[k]-2*eye[k])<1e-6);
+    assert(Math.abs(eye[1]-streetLevel(eye[2])-1.66)<1e-6);
+    for(const [x,z] of plan.lamps)assert(Math.hypot(eye[0]-x,eye[2]-z)>.7,'lamp at '+m);
+    for(const [x,z] of plan.trees)assert(Math.hypot(eye[0]-x,eye[2]-z)>.8,'tree at '+m);
+  }
+});
+
+test('a sampled body clears built façades, church fittings and street furniture',()=>{
+  const uses=[],scene=compose({materials:false,extend:extendHlavna,placed:p=>uses.push(p)});
+  const points=new Map();
+  for(let m=0;m<walkLength;m+=.25){
+    const [x,y,z]=streetPose(m).eye,k=Math.floor(z);
+    if(!points.has(k))points.set(k,[]);
+    points.get(k).push({m,x,y,z});
+  }
+  const tri=new Triangle(),body=new Vector3(),nearest=new Vector3();
+  const hits=new Map();
+  try{
+    assert.equal(uses.filter(u=>u.id.startsWith('ke-hlavna-')).length,94);
+    for(const [label,part] of Object.entries(scene.parts)){
+      if(label==='Trees')continue;
+      for(const mesh of part.children){
+        const {index,attributes:{position}}=mesh.geometry;
+        for(let i=0;i<index.count;i+=3){
+          const {a,b,c}=tri;
+          a.fromBufferAttribute(position,index.getX(i));
+          b.fromBufferAttribute(position,index.getX(i+1));
+          c.fromBufferAttribute(position,index.getX(i+2));
+          if(Math.min(a.y,b.y,c.y)>5||Math.max(a.y,b.y,c.y)<-1)continue;
+          const left=Math.min(a.x,b.x,c.x)-.4,right=Math.max(a.x,b.x,c.x)+.4;
+          for(let k=Math.floor(Math.min(a.z,b.z,c.z)-.4);k<=Math.max(a.z,b.z,c.z)+.4;k++){
+            for(const {m,x,y,z} of points.get(k)??[]){
+              if(x<left||x>right)continue;
+              for(const drop of [0,.52,1.04]){
+                body.set(x,y-drop,z);
+                tri.closestPointToPoint(body,nearest);
+                if(body.distanceTo(nearest)<.32)hits.set(mesh.name+Math.floor(m/4),[m,x,z]);
+              }
+            }
+          }
+        }
+      }
+    }
+    assert.deepEqual([...hits],[]);
+  }finally{scene.dispose()}
+});
+test('a walking body follows the entire street from either end',()=>{
+  const scene=compose({materials:false,extend:extendHlavna});
+  try{
+    const support=kosiceGround(scene,buildStreetGround);
+    for(const sign of [1,-1]){
+      const start=sign===1?0:walkLength;
+      const [x,,z]=streetPose(start).eye;
+      const body=pedestrian(support,[x,z]);
+      const blocked=[];
+      for(let step=1;step<=Math.ceil(walkLength*5);step++){
+        const m=start+sign*Math.min(walkLength,step/5);
+        const [u,,v]=streetPose(m).eye;
+        if(support(u,v)===null){
+          if(!blocked.length||Math.abs(blocked.at(-1)-m)>1)blocked.push(+m.toFixed(1));
+          continue;
+        }
+        body.move(u-body.eye[0],v-body.eye[2]);
+        if(Math.hypot(body.eye[0]-u,body.eye[2]-v)>.1){
+          if(!blocked.length||Math.abs(blocked.at(-1)-m)>1)blocked.push(+m.toFixed(1));
+          body.place(u,v);
+        }
+      }
+      assert.deepEqual(blocked,[]);
+    }
+  }finally{scene.dispose()}
+});

@@ -45,15 +45,15 @@ function refine(crown,kind){
   return g;
 }
 
-export function portalLeaves(park){
+export function portalLeaves(park,{detail=true,stride=5}={}){
   const detailed=new Map(),distant=new Map(),crowns=[];
   for(const tree of park.children){
     const {x,z}=tree.position;
     const mesh=tree.getObjectByName('Leaves'),base=mesh.geometry;
     const kind=tree.name.includes('oak')?'oak':'lime';
     const near=Math.min(Math.hypot(x+3,z-34),Math.hypot(x+42,z-5),Math.hypot(x+17,z+19))<=8;
-    if(near&&!detailed.has(base))detailed.set(base,refine(base,kind));
-    const fine=near?detailed.get(base):base;
+    if(detail&&near&&!detailed.has(base))detailed.set(base,refine(base,kind));
+    const fine=detail&&near?detailed.get(base):base;
     mesh.geometry=fine;
     crowns.push({x,z,kind,mesh,base,fine});
   }
@@ -63,7 +63,7 @@ export function portalLeaves(park){
     if(!distant.has(base)){
       const blade=leafGeometry(kind);
       const [level]=bladeLevels(blade.attributes.position.array,blade.attributes.uv.array,blade.index.array);
-      distant.set(base,distantCrown(base,level));
+      distant.set(base,distantCrown(base,level,stride));
       blade.dispose();
     }
     return distant.get(base);

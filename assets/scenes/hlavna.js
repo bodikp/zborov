@@ -140,7 +140,8 @@ export function publicSpace(b,front,trees){
 // Glazing, blinds and display fittings on the reused shop bays. The silhouettes
 // suggest street activity without assigning a tenant to an unverified address.
 export function shopWindows(b,a){
-  const f=elevation(b,wall(a.x,a.z,a.angle));
+  const point=wall(a.x,a.z,a.angle);
+  const f=elevation(b,(x,y,z)=>point(x,y+(a.base??0),z));
   const n=a.shops??Math.max(2,Math.round(a.width/3.6));
   const run=a.passage?.shopEnd??a.width,hh=a.ground-.96;
   const shades=[0x948774,0x788882,0xb8a788,0x637479];

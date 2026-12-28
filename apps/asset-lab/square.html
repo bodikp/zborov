@@ -20,14 +20,15 @@
         <div class="eyebrow"><a href="places.html#kosice">Košice</a> &nbsp; / &nbsp; Staré Mesto &nbsp; / &nbsp; 2026 study</div>
         <h1>Cathedral square</h1>
       </div>
-      <div class="actions"><a id="compare" href="landmarks.html?town=kosice">Photo Lab</a><a href="#fronts">Street fronts</a><a href="#finishes">Materials</a><a href="photos.html?town=kosice">Photo inventory ↗</a></div>
+      <div class="actions"><a id="hlavna" href="square.html?walk=hlavna">Walk Hlavná ↗</a><a id="compare" href="landmarks.html?town=kosice">Photo Lab</a><a href="#fronts">Street fronts</a><a href="#finishes">Materials</a><a href="photos.html?town=kosice">Photo inventory ↗</a></div>
     </div>
     <div class="workbench" id="scene">
       <section>
         <figure>
           <div class="window">
             <img id="still" width="1280" height="960" alt="Košice cathedral square model">
-            <canvas id="model" aria-label="Orbit the Košice square model" hidden></canvas>
+            <canvas id="model" tabindex="0" aria-label="Orbit the Košice square model" hidden></canvas>
+            <div id="walkPad" role="group" aria-label="Walk" hidden><i></i></div>
             <span id="status" role="status" hidden></span>
             <div class="switch">
               <button type="button" id="render" aria-pressed="true">Render</button>
@@ -35,7 +36,8 @@
             </div>
           </div>
           <div id="liveTools" hidden>
-            <div class="actions"><button id="reset" class="pill">Reset view</button><span>Drag to orbit · Right-drag to pan · Scroll or pinch to zoom</span></div>
+            <div class="actions"><button id="reset" class="pill">Reset view</button><button id="freeWalk" class="pill" hidden>Walk freely</button><span id="orbitHelp">Drag to orbit · Right-drag to pan · Scroll or pinch to zoom</span></div>
+            <span id="walkHelp"></span>
             <div class="walk" id="walk" role="group" aria-label="Cathedral walk"></div>
             <div id="layers" aria-label="Visible layers"></div>
           </div>
@@ -50,9 +52,9 @@
         </div>
       </section>
       <aside>
-        <div class="eyebrow">One scene &nbsp; / &nbsp; 200 × 200 m</div>
+        <div id="extent" class="eyebrow">One scene &nbsp; / &nbsp; 200 × 200 m</div>
         <div id="views" role="group" aria-label="Views of the square"></div>
-        <p class="caution"><strong>First model</strong> &nbsp; Laser survey grids guide the cathedral roof. The nave, street frontage heights and planting remain estimates. Five steps descend to a provisional lower landing south of the choir.</p>
+        <p id="studyNote" class="caution"><strong>First model</strong> &nbsp; Laser survey grids guide the cathedral roof. The nave, street frontage heights and planting remain estimates. Five steps descend to a provisional lower landing south of the choir.</p>
         <a class="credit" href="https://github.com/bodikp/zborov/blob/main/places/sk/localities/kosice/cathedral-survey.md">Terrain and surface © ÚGKK SR · GKÚ Bratislava</a>
         <a class="credit" href="https://www.openstreetmap.org/copyright">Map data © OpenStreetMap contributors · ODbL</a>
       </aside>

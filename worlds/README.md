@@ -6,7 +6,7 @@
 
 ## Košice · Staré Mesto / Old Town
 
-[2026 · Hlavná and the cathedral block](sk/kosice/2026/target.md) covers both sides of the street and the cathedral nave. The [Lab study](../scenes/locations/kosice/cathedral-square/2026/README.md) covers the central block. End-to-end movement and cathedral entry remain open.
+[2026 · Hlavná and the cathedral block](sk/kosice/2026/target.md) covers both sides of the street and the cathedral nave. The [Lab study](../scenes/locations/kosice/cathedral-square/2026/README.md) covers the central block. The [Hlavná assembly](sk/kosice/2026/world.json) adds guided and free walking along both rows in the Lab at `square.html?walk=hlavna`. [Checks and limits](sk/kosice/2026/review.md) include the outstanding connection to the nave.
 
 ## Zborov · Okres Bardejov / Bardejov district
 

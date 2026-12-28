@@ -1,0 +1,18 @@
+{
+  "id": "sk.kosice",
+  "place": "sk.kosice",
+  "era": "2026",
+  "frame": {"origin":[21.2576,48.7202],"axes":"east, up, south","units":"m"},
+  "extent": "Hlavná from Námestie osloboditeľov to Námestie Maratónu mieru and the cathedral block including the Alžbetina approach",
+  "scenes": [
+    {"id":"sk.kosice.cathedral-square","version":"2026","transform":"identity"},
+    {"id":"sk.kosice.hlavna","version":"2026","transform":"identity"}
+  ],
+  "terrain": {"entry":"assets/scenes/kosice-hlavna.js#streetLevel","source":"MP-182","datum":"Smoothed Bpv heights relative to 207.75 m, blended to the level square."},
+  "routes": [
+    {"id":"hlavna","scene":"sk.kosice.hlavna","entry":"osloboditelov","path":"assets/scenes/hlavna-walk.js#streetPose","stops":"assets/scenes/hlavna-walk.js#stops","actions":["pause","seek","reverse","orbit","walk"]},
+    {"id":"cathedral","scene":"sk.kosice.cathedral-square","entry":"alzbetina","path":"apps/asset-lab/kosice-walk.js#streetPose","stops":"apps/asset-lab/kosice-walk.js#stops","actions":["pause","seek","orbit"]}
+  ],
+  "defaults":{"year":2026,"landing":"osloboditelov","button":"kosice-2026","fallback":true,"collision":"assets/scenes/kosice-ground.js","start":"square.html?walk=hlavna"},
+  "limits":"Lab route study. The cathedral circuit and interior studies are separate. Free movement is limited to the public street surface. Door passage and independent visit assessment are open."
+}

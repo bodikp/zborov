@@ -213,6 +213,7 @@
     "packages/renderer/materials.js",
     "packages/renderer/resolve.js",
     "packages/renderer/navigation.js",
+    "packages/renderer/street-ground.js",
     "packages/renderer/comparison.js",
     "apps/visitor/input.js"
   ],
