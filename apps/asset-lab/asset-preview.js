@@ -1,3 +1,4 @@
+import {vehicle} from './assets/vehicles/transport.js';
 // Lazily loaded. One on-demand WebGL context, shared by every expanded row.
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -73,6 +74,7 @@ async function subject(api,selection,context){
     }
     return tree;
   }
+  if(builder==='vehicle')return {root:vehicle(key)};
   if(builder==='buildPatch')return buildPatch(key,p);
   if(builder==='createAsset'){
     enableTextures();

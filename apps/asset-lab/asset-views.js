@@ -24,7 +24,7 @@ export function viewsFor(model,asset,config){
 // Keep the routing policy independent of WebGL. This also drives the built
 // catalogue audit and the links inside the specialist studios.
 export const nativeBuilders=[
-  'buildTree','buildPatch','buildHouse','createAsset','buildFront',
+  'vehicle','buildTree','buildPatch','buildHouse','createAsset','buildFront',
   'finishMaps','makeTile','civicTile','surface','gardenShrub','cast',
   'landmarks','buildStudy','hen','person','gateway','buildEdge','frame'
 ];

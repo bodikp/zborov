@@ -199,6 +199,9 @@ Each selectable model owns an ID, brief, assigned evidence and review. Presets a
 
 ## Objects
 
+- [Farm wagon · Rebrinák](object/vehicle/wagon/brief.md) · `object.vehicle.wagon`
+- [Handcart · Dvojkolesák](object/vehicle/handcart/brief.md) · `object.vehicle.handcart`
+- [Roadster bicycle · Cestný bicykel](object/vehicle/roadster/brief.md) · `object.vehicle.roadster`
 - [Bedding · Posteľná bielizeň](object/textile/bedding/brief.md) · `object.textile.bedding`
 - [Bench and pull-out bed · Lavica a ľimbank](object/furniture/bench-bed/brief.md) · `object.furniture.bench-bed`
 - [Chair · Stolička](object/furniture/chair/brief.md) · `object.furniture.chair`

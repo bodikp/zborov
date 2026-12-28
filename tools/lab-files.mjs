@@ -8,7 +8,7 @@ const folders = [
   ['apps/asset-lab', '', /\.(?:html|css|js|svg)$/],
   ['apps/asset-lab/photos', 'photos', /^(?:CREDITS\.md|.+\.(?:jpg|png))$/],
   ['apps/asset-lab/photos/materials', 'photos/materials', /\.(?:jpg|png)$/],
-  ...['architecture','ground','household','life','lighting','materials','scenes','vegetation']
+  ...['architecture','ground','vehicles','household','life','lighting','materials','scenes','vegetation']
     .map(name => ['assets/' + name, 'assets/' + name, /\.js$/]),
   ['assets/lighting', 'assets/lighting', /^(?:chapel|manor|margaret|sophia)\.png$/],
   ['assets/life', 'assets/life', /^(?:1950\.png|2026\.png|credits\.txt)$/],
