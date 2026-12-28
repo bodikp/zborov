@@ -192,3 +192,32 @@ export function choirFacet(batch,f,i,w,x,z){
     support(batch,elevation(batch,wall(i===6?x:63.83,z,angle)),1.537,false);
   }
 }
+
+// KE-WM-80649081 shows courses running up to the inclined blocks
+// of a second arch within each blind recess. The recessed face has
+// neither a projecting surround nor a bottom sill above the lean-to.
+export function blindClerestory(batch,f,w,withPier){
+  const half=w*.358,spring=18.964,rise=2.771,low=12.02,top=23.4,depth=.173;
+  f.pane(stone,pale,0,(low+top)/2,-.54,w+.019,top-low);
+  f.arch(stone,0xeadecd,0,low,-depth,2*half,spring+rise-low,rise);
+  for(const sign of [-1,1]){
+    f.pane(stone,pale,sign*(w/2+half)/2,(low+top)/2,0,w/2-half,top-low);
+    f.quad(band,base,[sign*half,low,0],[sign*half,low,-depth],
+      [sign*half,spring,-depth],[sign*half,spring,0]);
+    const arc=(t,r=0,z=0)=>[sign*(half-r)*(2*Math.cos(t*Math.PI/3)-1),
+      spring+(rise-r*1.16)*Math.sin(t*Math.PI/3)/Math.sin(Math.PI/3),z];
+    for(let j=0;j<9;j++){
+      const a=j/9,b=(j+1)/9,A=arc(a),B=arc(b);
+      f.quad(stone,pale,A,B,[B[0],top,0],[A[0],top,0]);
+      f.quad(band,base,A,arc(a,0,-depth),arc(b,0,-depth),B);
+      const start=a+.0013,end=b-.0013;
+      f.quad(band,[0xd9ccb7,0xe2d6c1,0xd6ccbf][j%3],arc(start,0,-.16),
+        arc(end,0,-.16),arc(end,.268,-.16),arc(start,.268,-.16));
+    }
+  }
+  for(const [y,h,d] of [[23.007,.164,.243],[23.228,.254,.391],[24.372,.125,.317]])
+    f.box(band,trim,0,y,d*.36,w+.016,h,d);
+  for(let i=-2;i<=2;i++)openQuatrefoil(f,i*w/5,23.824,.071,w/5,.993,.186,pale);
+  for(const s of [-1,1])f.box(carved,base,s*w*.2,23.076,.237,.176,.279,.406);
+  if(withPier)support(batch,elevation(batch,(x,y,z)=>f.point(x-w/2,y,z)),1.137,false);
+}

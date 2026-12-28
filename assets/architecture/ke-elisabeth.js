@@ -6,7 +6,7 @@ import {southGable,southWindow,southGallery,southPiers,southPortal} from './ke-e
 import {moulding,floralBoss,cuspedLight,ogee,piercedDiamond,romanHours,fourLightHead,drapedFigure} from './gothic.js';
 import {sacristy,sacristyReturn,northProjection} from './ke-elisabeth-sacristy.js';
 import {choirStairs} from './ke-elisabeth-stairs.js';
-import {upperBay,southReturn,choirFacet} from './ke-elisabeth-choir.js';
+import {upperBay,southReturn,choirFacet,blindClerestory} from './ke-elisabeth-choir.js';
 import {westWindow,westGable,northGable,westPortal} from './ke-elisabeth-west.js';
 import {jambFigure,doorStraps,doorHead} from './ke-elisabeth-jambs.js';
 import {judgment,panel,canopy} from './ke-elisabeth-relief.js';
@@ -1050,18 +1050,6 @@ function sigismundTower(batch){
   }
 }
 
-function blindBay(f,w){
-  const width=Math.min(w*.66,4.45),y=13.36,h=7.28;
-  const rise=width*.62;
-  f.arch('skim',0xe1dac8,0,y,.036,width,h,rise,.156,trim);
-  for(const sign of [-1,1]){
-    const path=t=>[sign*width*(Math.cos(t*pi/3)-.5),y+h-rise+rise*Math.sin(t*pi/3)/.866];
-    moulding(f,'bandStone',base,path,.127,.093,12);
-    f.box('bandStone',base,sign*width/2,y+(h-rise)/2,.127,.183,h-rise,.166);
-  }
-  f.box(stone,trim,0,y-.079,.152,width+.45,.167,.31);
-}
-
 // Pierced balustrade. Each square has a quatrefoil between diagonal webs.
 function rail(f,w,y,z,n,h){
   const pitch=w/n,r=Math.min(pitch,h)*.214;
@@ -1129,13 +1117,12 @@ function northAislePier(batch,f,x){
   identify(batch,'exterior.aisles.north.paired');
 }
 
-function bay(batch,f,w,upper,blind=false,paired=false,decoratedPier=false){
+function bay(batch,f,w,upper,paired=false,decoratedPier=false){
   const y=upper?12.02:.04,h=upper?11.38:11.97;
   f.box(stone,pale,0,y+h/2,-.27,w+.02,h,.54);
   f.box(stone,base,0,y+.53,.025,w,1.06,.19);
   f.box(stone,trim,0,y+h-.14,.08,w,.3,.42);
-  if(blind)blindBay(f,w);
-  else if(paired){
+  if(paired){
     const width=w*.371;
     lancet(f,0,2.166,.08,width,8.043,2);
     for(const t of [-1,1]){
@@ -1258,7 +1245,7 @@ function aisle(batch,points){
         if(j===4)sacristyReturn(batch,outer,w);
         if(j===5)northProjection(batch);
         back.pane(stone,pale,0,6.025,.54,w+.02,11.97);
-      }else bay(batch,outer,w,false,false,paired,points===aisles[2]&&j===1);
+      }else bay(batch,outer,w,false,paired,points===aisles[2]&&j===1);
       lancet(back,0,2.2,.57,w*(paired?.371:.52),8.06,2,0x93613b);
     }
     const roof=p=>[p[0],12.15,p[1]];
@@ -1327,7 +1314,8 @@ export function buildElisabeth(batch){
         identify(batch,blind?'exterior.nave.clerestory.north.blind':'exterior.nave.clerestory');
         const outside=face(batch,x,-9.5+side*5.5,a);
         if(side===1)upperBay(batch,outside,w,j<count-1);
-        else bay(batch,outside,w,true,blind);
+        else if(blind)blindClerestory(batch,outside,w,j<count-1);
+        else bay(batch,outside,w,true);
         if(!blind)lancet(face(batch,x,-9.5+side*4.93,a+pi),0,14.03,.04,w*.54,7.8,3,0xa8996c);
       }
     }

@@ -201,3 +201,17 @@ test('the projecting northeast corner has two low grilles and a solid return',as
     }
   }
 });
+
+test('the north clerestory has a recessed ashlar face and a separate ring of cut stone',async()=>{
+  const {blindClerestory}=await import('../assets/architecture/ke-elisabeth-choir.js');
+  const {elevation}=await import('../assets/architecture/stonework.js');
+  const batch=construction(),group=new Group();
+  blindClerestory(batch,elevation(batch),17.2/3,true);
+  batch.finish(group);
+  const probe=(x,y)=>new Raycaster(new Vector3(x,y,1),new Vector3(0,0,-1),0,2)
+    .intersectObject(group)[0];
+  assert(Math.abs(probe(.21,16.82).point.z+.173)<.001);
+  assert(Math.abs(probe(2.39,16.82).point.z)<.001);
+  assert.match(probe(.253,21.447).object.name,/bandStone$/);
+  assert(!group.children.some(o=>/skim|glass/.test(o.name)));
+});
