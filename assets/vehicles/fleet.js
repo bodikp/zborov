@@ -143,7 +143,10 @@ export function motorVehicle(key){
   const trim=van?paint:cream;
   const top=H-(modern?.105:van?0:.023);
   const belt=sill+.003;
+  // Keep the shallow rear cut integral to the pressed side skin.
+  const rearLip=u=>.558-.174*u**6-.011*u*u;
   function low(x){
+    if(van&&Math.abs(x-rear)<=clearance+1e-8)return rearLip((x-rear)/clearance);
     const d=Math.min(Math.abs(x-front),Math.abs(x-rear));
     return d>=clearance?bottom:radius+Math.sqrt(clearance**2-d*d);
   }
@@ -180,12 +183,13 @@ export function motorVehicle(key){
       }
     }
     for(const ax of [front,rear]){
-      const edge=[[ax+clearance,bottom],...range(49,i=>[ax+clearance*Math.cos(pi*i/48),radius+clearance*Math.sin(pi*i/48)]),[ax-clearance,bottom]];
+      const edge=[[ax+clearance,bottom],...range(49,i=>[ax+clearance*Math.cos(pi*i/48),van&&ax===rear?rearLip(Math.cos(pi*i/48)):radius+clearance*Math.sin(pi*i/48)]),[ax-clearance,bottom]];
       loop(edge.map(([x,y])=>fn(x,y,.009)),van?.012:modern?.014:rto?.046:.027,modern?dark:ro||van?paint:cream,false);
       for(let j=1;j<edge.length;j++){
         const [x,y]=edge[j-1],[u,v]=edge[j];
         const g=new T.PlaneGeometry(1,1),p=g.attributes.position;
-        [fn(x,y),fn(u,v),[x,y,s*(W-.48)],[u,v,s*(W-.48)]].forEach((q,i)=>p.setXYZ(i,...q));
+        const inside=s*(W-(van&&ax===rear?.047:.48));
+        [fn(x,y),fn(u,v),[x,y,inside],[u,v,inside]].forEach((q,i)=>p.setXYZ(i,...q));
         g.computeVertexNormals();add(g,dark);
       }
     }
@@ -264,7 +268,7 @@ export function motorVehicle(key){
       for(const x of [-1.54,-.011])bar(fn(x,sill,.012),fn(x,lintel,.012),.014,dark);
       for(const x of s>0?[-.368,.84,limit]:[.84,limit]){
         const bottomCut=x<0?.342:.469;
-        loop([bottomCut,.53,.91,sill].map(y=>fn(x,y,.013)),.005,dark,false);
+        loop(range(45,i=>fn(x,bottomCut+(sill-bottomCut)*i/44,.015)),.005,dark,false);
       }
       if(s>0)loop([-.368,.84].map(x=>fn(x,.342,.014)),.005,dark,false);
       const lip=[[.84,.469],[.857,.469],[.897,.641],[1.02,.733],[1.58,.733],[1.698,.637],[1.755,.469],[limit,.469]];
@@ -803,18 +807,6 @@ export function motorVehicle(key){
       }
     }
     if(van){
-      // Rear skirt overlaps the crown of the tyre.
-      const skirt=range(49,i=>{
-        const u=i/24-1;
-        return [rear+.373*u,.558-.174*u**6-.011*u*u];
-      });
-      const cover=new T.PlaneGeometry(1,1,48,5),verts=cover.attributes.position;
-      for(let i=0;i<verts.count;i++){
-        const [x,y]=skirt[i%49],v=Math.floor(i/49)/5;
-        verts.setXYZ(i,...fn(x,.723*(1-v)+y*v,.018+.009*v));
-      }
-      cover.computeVertexNormals();add(cover,paint);
-      loop(skirt.map(([x,y])=>fn(x,y,.03)),.012,paint,false);
       // Rolled wheel lip and bright headlamp bridge on the early microbus.
       bar(fn(-.338,1.218,.017),fn(.815,1.218,.017),.006,chrome);
       for(const x of [front]){
