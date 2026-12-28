@@ -1162,6 +1162,24 @@
       "notes": "The two front views share one vehicle, setting and photographer. The wheel fit permits an exterior check, with uncertainty from wheel offset, trim and residual camera angle."
     },
     {
+      "id": "LS-OCTAVIA-DIESEL-2014",
+      "type": "photo",
+      "title": "Škoda Octavia III Combi diesel, March 2014",
+      "source": "https://commons.wikimedia.org/wiki/File:Skoda_Octavia_III_Combi_diesel_1598cc_registered_March_2014.JPG",
+      "date": "2014-03-01",
+      "places": [],
+      "subjects": [
+        "object.vehicle.octavia"
+      ],
+      "credit": "Charles01, Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "lab": {
+        "source": true,
+        "preview": "https://upload.wikimedia.org/wikipedia/commons/9/92/Skoda_Octavia_III_Combi_diesel_1598cc_registered_March_2014.JPG"
+      },
+      "notes": "Rear quarter and right flank. UK car with a different wheel design. Registration uses wheel marks alone at the frozen 6484289d study."
+    },
+    {
       "id": "LS-OCTAVIA-ERBEN-C",
       "type": "photo",
       "title": "Škoda Octavia Combi III c",

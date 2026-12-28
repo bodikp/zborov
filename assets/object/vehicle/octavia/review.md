@@ -1,5 +1,5 @@
 ---
-revision: e50c3464
+revision: 6484289d
 achieved:
   accuracy: null
   realism: null
@@ -26,6 +26,12 @@ comparisons:
 [Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
 Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options.
+
+## WebGL ambient light at 6484289d
+
+General judge v1, returning reviewer. Compared unmarked WebGL captures to the earlier Lab views, Cycles and the source photographs. All seven WebGL comparisons remain at 2/1. The softer highlights cost metallic contrast at the rims and shoulder. Tyre contact looks weak in profile, the door seams break up and the windscreen reflection ends abruptly. Concentric lamps at the front and a flat dark band between red ribs at the rear still read as model parts. The rear black insert has a square end.
+
+The separate [diesel flank check](../../../../evidence/collections/living-streets/README.md#independent-diesel-flank) confirms that the black trim wraps too far around the corner and the clear lens is too dark. The rear pillar and filler door also differ in projection. Check those against another car before adjusting the geometry. No whole-asset rescore.
 
 ## Rear corners at e50c3464
 

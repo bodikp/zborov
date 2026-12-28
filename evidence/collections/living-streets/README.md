@@ -203,3 +203,11 @@ The canopy formerly projected the near end of the front bow at about (485,83). I
 For LS-VIENNA-1911 inspect the lower left of Ernst Graner’s depiction, roughly (158,650), 565 × 319 in the 1315 × 1053 image from the Kunsthistorisches Museum. The low step between the wheels, raised coach box and lamp beside the driver are compatible with the model. The Mylord has its hood folded, a pair of horses and a different front attachment. This picture gives no reliable scale.
 
 LS-VIENNA-1852 shows the museum’s W 30 1 from the side and front quarter. There is a dark inner lining under the projecting hood and a shallow rounded lip. The side iron has a double sweep, the forecarriage carries lamps without a driver’s box and the rear supports a separate seat. The museum identifies mounted drivers and a court undercarriage. Keep those differences out of the 1910 example.
+
+### Independent diesel flank
+
+At 6484289d the geometry was frozen before inspecting LS-OCTAVIA-DIESEL-2014. Charles01 photographed a silver UK estate on 1 March 2014. The 2709 × 1935 source was resized to 960 × 686. The 14.303 mm EXIF focal length is for a compact camera. An approximate 87 mm equivalent gives a 2330 px prior. Cropping, wheel sizes and the partially obscured opposite tyre are uncertain.
+
+Run `python tools/check-octavia-diesel.py` for the wheel registration and `--sensitivity` for nine rim and lens assumptions. The clearance to the road and the rim heights differ by at most 1.5 px at the two nearest wheels. The far contact misses by 6.5 px. In the nominal projection the badge, plate centre, right clear lamp and filler flap respectively miss by (−16,+16), (−18,+22), (−27,+8) and (−22,+4) pixels. Positive y points down. All four remain left of their marks across the nine fits. These are image residuals with estimated depths, unsuitable as direct body offsets.
+
+The outer corner of the lower bumper is painted in the photograph, with the black insert tapering inboard. The same issue was visible in Erben C and Rejha 02. The different wheel design, registration plate, right-hand drive and equipment are outside this comparison. Preserve the frozen check when using the photograph for subsequent construction.

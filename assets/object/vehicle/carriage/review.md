@@ -1,5 +1,5 @@
 ---
-revision: 1fe2630e
+revision: 6484289d
 achieved:
   accuracy: null
   realism: null
@@ -14,6 +14,10 @@ comparisons:
 [Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
 Use the Victoria images for the tub, seating, canopy and suspension. The earlier motorised derivative has little bearing on these parts.
+
+## WebGL ambient light at 6484289d
+
+General judge v1, returning reviewer. Compared unmarked WebGL captures to the earlier Lab views, Cycles and the source photographs. The lighter hood and the rim wear are closer to LS-VICTORIA-1. Regular ripples and the small pivot still give away the construction. Profile 2/2. No whole-asset rescore.
 
 ## Raised bow and turned leather at 1fe2630e
 
