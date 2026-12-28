@@ -64,8 +64,12 @@ export function buildVehicle(key,moving=false){
       // The leather fades on the exposed bows, with finer grain in the
       // side gussets. Sample in model space so weathering follows the rig.
       const leather=m.name==='hood leather';
-      const patina=leather?-.105+.215*Math.sin(31*x+11*y+9*z)*Math.cos(47*y+13*z)
-        +.091*Math.sin(167*x-283*y+174*z)+.191*Math.max(0,norm.getY(i)):0;
+      // Creases polish the exposed grain, with broken rub marks at the
+      // sewn edge. Sample the hide in metres before rig transforms.
+      const wearLine=leather?Math.exp(-(((y-1.494+.108*(x+.94))/.013)**2)):0;
+      const patina=leather?-.154+.087*Math.sin(12*x+9*y+6*z)*Math.cos(18*y+11*z)
+        +.083*Math.sin(81*x-53*y+74*z)*Math.cos(61*y+37*x)
+        +.112*Math.sin(231*x-185*y+177*z)+.21*wearLine+.16*Math.max(0,norm.getY(i)):0;
       const tone=Math.min(1,1-down*.126-wear*mottling-dirt+patina);
       rgb[i*3]=tone+dirt*.48;rgb[i*3+1]=tone+dirt*.22;rgb[i*3+2]=tone;
     }
@@ -552,9 +556,9 @@ export function buildVehicle(key,moving=false){
       // and a stitched valance below it. Keep the deployed hood fixed.
       wood.color.setHex(0x30446c);
       wood.roughness=.44;
-      const hide=material('hood leather',0x41424a,.509,.018);
+      const hide=material('hood leather',0x606774,.51,.014);
       const welt=material('corded binding',0x493e37,.508,.04);
-      const nickel=material('nickel fittings',0xaaa699,.311,.71);
+      const nickel=material('nickel fittings',0x979fa7,.382,.69);
       const piping=(points,radius,finish)=>{
         const path=new T.CatmullRomCurve3(points.map(V));
         part(new T.TubeGeometry(path,28,radius,8),finish);
@@ -606,13 +610,33 @@ export function buildVehicle(key,moving=false){
         const trim=(points,r,m)=>piping(points.map(([x,y,z])=>[x,y,s*z]),r,m);
         trim([[-1.216,1.228,.556],[-.884,1.207,.557],[-.623,1.191,.559],[-.494,1.084,.572],[-.407,.933,.568]],.005,nickel);
         trim([[-1.227,1.298,.554],[-.98,1.291,.565],[-.578,1.273,.555],[-.284,1.587,.568],[.151,2.048,.579]],.011,welt);
-        trim([[-1.215,1.398,.558],[-.94,1.374,.57],[-.505,1.355,.563]],.006,welt);
+        trim([[-1.191,1.53,.577],[-.947,1.493,.59],[-.697,1.462,.593],[-.529,1.436,.576]],.007,welt);
+        // Scuffed lip above the loose skirt and the short diagonal dart
+        // behind the iron. The hinge stays on the outside of both layers.
+        const edgeWear=material('abraded leather',0x986a48,.68,.03);
+        trim([[-.929,1.491,.595],[-.774,1.473,.598],[-.677,1.459,.598],[-.53,1.436,.583]],.0034,edgeWear);
+        trim([[-1.114,1.506,.588],[-1.148,1.656,.599],[-1.179,1.841,.606]],.004,welt);
+        trim([[-1.206,1.489,.568],[-1.164,1.413,.579],[-1.187,1.32,.566]],.008,hide);
         // Folded edge of the forward flap and welt over the rear bow.
         trim([[-.414,2.232,.597],[-.399,2.133,.595],[-.245,2.118,.594],[-.052,2.103,.588],[.079,2.074,.582]],.006,welt);
         trim([[-1.213,1.395,.557],[-1.19,1.632,.577],[-1.204,1.927,.588],[-1.197,2.205,.592]],.006,welt);
-        trim([[-1.21,1.29,.573],[-.985,1.51,.593],[-.857,1.659,.612]],.015,nickel);
-        trim([[-.857,1.659,.612],[-.514,1.946,.615],[-.312,2.022,.604],[-.184,2.004,.608]],.012,nickel);
-        for(const [x,y,z] of [[-1.21,1.29,.573],[-.857,1.659,.612],[-.184,2.004,.608]]){
+        trim([[-1.21,1.29,.573],[-.985,1.51,.593],[-.857,1.647,.619]],.015,nickel);
+        trim([[-.857,1.647,.619],[-.514,1.932,.615],[-.304,2.011,.604],[-.162,2.004,.608]],.012,nickel);
+        // Flattened centre of the two-piece landau iron. The cap
+        // stands proud of the strap in the Cuernavaca side view.
+        surface(nickel,14,6,(u,v)=>{
+          const a=(u-.5)*.158,h=(v-.5)*(.019+.021*Math.sin(pi*u)**.6);
+          return [-.857+a-h,1.647+.934*a+h,s*(.625+.009*Math.sin(pi*v)*Math.sin(pi*u))];
+        });
+        // The outer apron flares over the painted cheek below the welt.
+        const valance=(u,v)=>[
+          -1.191+.662*u-.034*v+.019*v*v,
+          1.53-.094*u-v*(.235+.068*u)+.007*Math.sin(u*16)*v,
+          s*(.571+.012*Math.sin(pi*u)+.018*Math.sin(pi*v)+.009*v*Math.sin(u*17+v*4))];
+        surface(hide,36,13,valance);
+        piping(Array.from({length:17},(_,j)=>valance(j/16,.648)),.003,welt);
+        piping(Array.from({length:17},(_,j)=>valance(j/16,1)),.006,welt);
+        for(const [x,y,z] of [[-1.21,1.29,.573],[-.857,1.647,.619],[-.162,2.004,.608]]){
           rod([x,y,s*(z-.047)],[x,y,s*(z+.021)],.022,steel);
           oval(x,y,s*(z+.022),.012,.012,.006,nickel);
         }

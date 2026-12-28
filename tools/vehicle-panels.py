@@ -70,15 +70,21 @@ for s in [-1,1]:
             d=(py-y)/width
             return exp(-d*d)-.75*exp(-(d-1.32)**2)
         a=px+1.18
-        gathers=(.017*crease(1.316+.066*a+.027*sin(10*a+s),.024)
-                 +.018*crease(1.334+.282*a+.026*sin(11*a),.029)
-                 -.018*crease(1.338+.574*a,.029)
+        gathers=(.017*crease(1.329+.066*a+.027*sin(10*a+s),.024)
+                 +.018*crease(1.444+.264*a+.026*sin(11*a),.029)
+                 -.018*crease(1.411+.56*a,.029)
                  +.019*crease(1.92+.17*a,.026))
         slack=.013*sin(5*pi*v+3*t)+.009*cos(13*pi*v-4*t)
         # Interrupted valleys at the hinge, easing into the taut upper hide.
         roll=(.012*crease(1.263+.08*a+.018*sin(13*a+s),.019)
               -.009*crease(1.465-.025*sin(9*a+s),.031))*exp(-3*(a-.29)**2)*min(1,6*t,7*(1-t))
-        return (px,py,s*(d*t+.54*(1-t)+sin(pi*t)*(.016+slack+gathers)+roll))
+        # Local folds converge on the two sewn corners. Suppress the ridges
+        # across the central taut panel and fade before the roof seam.
+        pinch=(.026*crease(1.483-.087*a-.021*sin(8*a+s),.037)
+               -.018*crease(1.556+.168*a,.041)
+               +.015*crease(1.46+.473*a,.036)*exp(-6*(a-.25)**2))
+        edge=min(1,7*t,8*(1-t))*exp(-3.8*(a-.37)**2)
+        return (px,py,s*(d*t+.54*(1-t)+sin(pi*t)*(.013+.72*slack+gathers)+1.42*roll+pinch*edge))
     grid('victoria_fan'+str(s),[[fan(j,t) for j in range(len(ribs))]
          for t in [0,.023,.046,.07,.094,.124,.154,.19,.222,.25,.28,.31,.34,.38,
                    .42,.46,.5,.55,.61,.67,.73,.79,.85,.9,.93,.965,1]],hide,gauge=.014)

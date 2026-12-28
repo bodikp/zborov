@@ -1,6 +1,7 @@
 """Fit LS-VICTORIA-1 using wheel outlines. Use --camera for Lab measurements."""
 import json
 import sys
+from pathlib import Path
 from itertools import product
 
 import numpy as np
@@ -67,7 +68,11 @@ if __name__ == '__main__':
         marks = list(extrema(fit.x, 1.115, far, [None, None, 366, 464]))
         for ring, picked in zip(rings, target):
             marks.extend(extrema(fit.x, 1.115, ring, picked))
-        print(json.dumps(local_camera(fit.x, 1.115, (968, 648), marks)))
+        camera = local_camera(fit.x, 1.115, (968, 648), marks)
+        # Carry through the hood marks without passing them to least_squares.
+        register = Path(__file__).resolve().parents[1]/"assets/object/vehicle/carriage/cameras.json"
+        camera["checks"] = json.loads(register.read_text())["profile"]["checks"]
+        print(json.dumps(camera))
     else:
         print(json.dumps([fit.x.tolist(), origin.tolist(), rows.tolist()]))
     if '--sensitivity' in sys.argv:
