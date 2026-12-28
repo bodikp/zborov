@@ -398,8 +398,8 @@ function streetFront(b,house){
 export function compose({materials=true,placed}={}){
   const library=materials?civicLibrary():null;
   const group=new T.Group(),parts={};
-  function layer(name,draw){
-    const b=construction(),g=new T.Group();
+  function layer(name,draw,exteriorFinishes){
+    const b=construction({exteriorFinishes}),g=new T.Group();
     b.placed=placed;
     g.name=name;
     draw(b);
@@ -417,7 +417,7 @@ export function compose({materials=true,placed}={}){
   layer('Alžbetina · context',westernApproach);
   layer('St Michael',buildMichael).userData.assetId=michaelId;
   layer('Urban Tower',urbanTower);
-  layer('St Elisabeth',buildElisabeth).userData.assetId=elisabeth.assetId;
+  layer('St Elisabeth',buildElisabeth,new Set(['dressedCourse'])).userData.assetId=elisabeth.assetId;
   cathedralStone(parts['St Elisabeth']);
   const park=new T.Group();group.add(park);parts.Trees=park;
   // Reuse three crowns across the mapped positions. Sizes and species are illustrative.

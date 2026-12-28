@@ -39,3 +39,33 @@ test('the cross and three-dot shield alternate on the same course',()=>{
   const [gold,,blue]=sample(46,32);
   assert(gold>blue*2);
 });
+
+test('cathedral ashlar keeps the original tower lining independent',async()=>{
+  const {civicLibrary}=await import('../assets/materials/civic.js');
+  const {partAt}=await import('../assets/architecture/batch.js');
+  const batch=construction({exteriorFinishes:new Set(['dressedCourse'])});
+  const wall=(path,z)=>{
+    batch.part('cathedral.'+path);
+    batch.quad('dressedCourse',0xffffff,[0,0,z],[4.8,0,z],[4.8,4,z],[0,4,z]);
+  };
+  wall('exterior.apse',0);
+  wall('interior.tower.sigismund',1);
+  wall('exterior.west',2);
+  const group=new Group(),library=civicLibrary();
+  group.name='St Elisabeth';
+  batch.finish(group);
+  try{
+    library.apply(group);
+    const [outer,inner]=group.children;
+    assert.equal(group.children.length,2);
+    assert.equal(partAt({object:outer,faceIndex:2}),'cathedral.exterior.west');
+    assert.equal(partAt({object:inner,faceIndex:0}),'cathedral.interior.tower.sigismund');
+    assert.notEqual(outer.material.map,inner.material.map);
+    assert.equal(inner.material.map.image.width,512);
+    for(const [m,repeat] of [[outer,.25],[inner,1]]){
+      assert.equal(m.geometry.attributes.uv.getX(1),repeat);
+    }
+  }finally{
+    library.dispose();
+  }
+});

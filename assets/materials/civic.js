@@ -1,5 +1,6 @@
 // Additional metric finishes for urban and ecclesiastical architecture.
 // Keep asset-specific pigment in the geometry, except for the glazed mosaic.
+import {ashlarRepeat,elisabethMasonry} from './elisabeth-masonry.js';
 import {elisabethRoof} from './elisabeth-roof.js';
 import {glassField,heraldicField} from './painted-glass.js';
 import {createRegistry} from '../../packages/catalogue/registry.js';
@@ -232,13 +233,15 @@ export function civicLibrary(){
       const key=exteriorGlass?'leadedLight':name,def=civicFinishes[key];
       if(!def)continue;
       const mosaic=group.name==='St Elisabeth'&&key==='glazedScale';
-      const recipe=mosaic?'elisabethRoof':key;
+      const ashlar=mesh.geometry.userData.exteriorFinish&&key==='dressedCourse'&&group.name==='St Elisabeth';
+      const recipe=mosaic?'elisabethRoof':ashlar?'elisabethMasonry':key;
+      const repeat=ashlar?ashlarRepeat:def.repeat;
       if(!cache.has(recipe)){
-        const tile=mosaic?elisabethRoof(makeTile(def.base,{n:1024,seed:317})):civicTile(key,def.size??256);
+        const tile=ashlar?elisabethMasonry():mosaic?elisabethRoof(makeTile(def.base,{n:1024,seed:317})):civicTile(key,def.size??256);
         cache.set(recipe,surfaceMaps(tile));
       }
       const uv=mesh.geometry.attributes.uv;
-      if(def.repeat!==span/1000)for(let i=0;i<uv.array.length;i++)uv.array[i]*=span/(1000*def.repeat);
+      if(repeat!==span/1000)for(let i=0;i<uv.array.length;i++)uv.array[i]*=span/(1000*repeat);
       const m=mesh.material;
       m.userData.finishId=def.id;
       Object.assign(m,cache.get(recipe));

@@ -4,7 +4,7 @@ import {architecture} from '../materials/architecture.js';
 
 // Draw by surface, including the parts common to different buildings. Keep
 // projected courses continuous over triangulated hips and irregular eaves.
-export function construction(){
+export function construction({exteriorFinishes}={}){
   const groups=new Map(),pigment=new T.Color(),cache=new Map();
   const a=new T.Vector3(),b=a.clone(),n=a.clone(),u=a.clone(),v=a.clone();
   // A part can span materials. Store runs in triangle units, matching
@@ -20,8 +20,12 @@ export function construction(){
     else u.set(n.z,0,-n.x);
     if(u.lengthSq()<1e-9)u.set(1,0,0);
     u.normalize();v.crossVectors(n,u);
-    let batch=groups.get(name);
-    if(!batch)groups.set(name,batch={positions:[],colors:[],uv:[],indices:[]});
+    // Separate only finishes with a different exterior recipe. Keep
+    // hit-test material names and the original triangle runs intact.
+    const outside=exteriorFinishes?.has(name)&&partId?.includes('.exterior.');
+    const key=outside?'outside/'+name:name;
+    let batch=groups.get(key);
+    if(!batch)groups.set(key,batch={name,outside,positions:[],colors:[],uv:[],indices:[]});
     const {positions,colors,uv,indices}=batch,i=positions.length/3;
     if(partId&&batch.parts?.at(-1)?.id!==partId){
       (batch.parts??=[]).push({first:indices.length/3,id:partId});
@@ -47,12 +51,14 @@ export function construction(){
     if(C!==D&&b.fromArray(C).distanceToSquared(a.fromArray(D))>1e-10)indices.push(i,i+2,i+3);
   }
   function finish(group,library,{label="Regional",coat}={}){
-    for(const [name,b] of groups){
+    for(const b of groups.values()){
+      const {name}=b;
       const g=new T.BufferGeometry();
       g.setAttribute('position',new T.Float32BufferAttribute(b.positions,3));
       g.setAttribute('color',new T.Uint8BufferAttribute(b.colors,3,true));
       g.setAttribute('uv',new T.Float32BufferAttribute(b.uv,2));
       g.userData.metric=true;
+      if(b.outside)g.userData.exteriorFinish=true;
       if(b.parts)g.userData.parts=b.parts;
       g.setIndex(b.indices);g.computeVertexNormals();g.computeBoundingSphere();
       const m=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,
