@@ -71,3 +71,14 @@ test('the route stays outside the church chains and clear of the north planters'
     }
   }
 });
+
+test('each entrance stop frames the threshold and both leaves',()=>{
+  for(const [index,x,z] of [[1,16,-9.5],[3,38.7,-25.4],[7,38.6,11.9]]){
+    const {eye,target,fov}=streetPose(stops[index].metres);
+    const pitch=([a,b,c])=>Math.atan2(b-eye[1],Math.hypot(a-eye[0],c-eye[2]));
+    for(const h of [.15,4.05]){
+      const angle=Math.abs(pitch([x,h,z])-pitch(target));
+      assert(angle<fov*Math.PI/360,stops[index].name+' at height '+h);
+    }
+  }
+});
