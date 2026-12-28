@@ -284,7 +284,7 @@ function resetText(){
  $('visitbtn').textContent=sel==='treasury'?'Explore 69 inventory entries':tour===0?'The story behind 1680':'View evidence'
  show('leg',(year===1680||tour>=19)&&!walking);show('visitbtn',year===1680&&!walking)
  show('periodOpts',year===1680);show('firstRoom',year===1680)
- flag('winter',year===1680);show('walk',true);if(year!==1680&&tour>=19)$('leg').textContent='Same camera · '+year
+ show('walk',true);if(year!==1680&&tour>=19)$('leg').textContent='Same camera · '+year
  if(!lab&&E){
   const params=new URLSearchParams(location.search)
   if(study<0)params.delete('review')
@@ -319,7 +319,7 @@ function resetText(){
   show('leg',!free);show('visitbtn',false)
  }
  flag('fly',!walking);flag('walk',walking)
- flag('past',year===1955);flag('now',year===2026)
+ for(const {button,year:n} of visitPlan.eras)flag(button,year===n)
  for(let [i,b] of [...$('options').children].entries())b.classList.toggle('selected',!free&&i===tour)
 }
 function go(i,now=false,reviewing=false){

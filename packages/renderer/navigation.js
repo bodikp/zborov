@@ -83,10 +83,7 @@ export function cameraRig(world,cam,body,{height:H,support,eye}){
   return slide(new V(-dx,dy,0).applyQuaternion(cam.quaternion).multiplyScalar(scale))
  }
  function flight(x,z,y,fast,dt){
-  const speed=flightSpeed(pos.y-H(pos.x,pos.z),fast)
-  const v=new V(x,0,z).applyQuaternion(cam.quaternion)
-  v.y+=y;v.clampLength(0,1)
-  return slide(v.multiplyScalar(speed*dt))
+  return slide(flightStep(cam,x,z,y,pos.y-H(pos.x,pos.z),fast,dt))
  }
  // Try the exact floor under this eye first. Elevated galleries can cover
  // terrain or a lower floor. Never drop through a ceiling to get there.
@@ -133,6 +130,11 @@ export function turnLens(camera,look,x,y){
 export function flightSpeed(altitude,fast){
  return (4.8+clamp((altitude-4)*.21,0,24))*(fast?2.25:1)
 }
+export function flightStep(camera,x,z,lift,altitude,fast,dt){
+ const delta=new V(x,0,z).applyQuaternion(camera.quaternion)
+ delta.y+=lift
+ return delta.clampLength(0,1).multiplyScalar(flightSpeed(altitude,fast)*dt)
+}
 export function panScale(camera,altitude,pixels){
  return 2*clamp(altitude,3,100)*Math.tan(camera.fov*Math.PI/360)/Math.max(1,pixels)
 }
@@ -174,14 +176,19 @@ export function motionPad(pad,rise,sink,{stick,lift,start=()=>{}}){
  }
  pad.onpointerdown=e=>{e.preventDefault();start();pad.setPointerCapture(e.pointerId);drive(e)}
  pad.onpointermove=drive
- pad.onlostpointercapture=()=>{stick(0,0);pad.firstElementChild.style.transform=''}
+ pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=()=>{stick(0,0);pad.firstElementChild.style.transform=''}
  for(const [button,value] of [[rise,1],[sink,-1]]){
+  if(!button)continue
   button.onpointerdown=e=>{e.preventDefault();button.setPointerCapture(e.pointerId);lift(value)}
-  button.onlostpointercapture=button.onblur=()=>lift(0)
+  button.onpointerup=button.onpointercancel=button.onlostpointercapture=button.onblur=()=>lift(0)
   button.onkeydown=e=>{
    if(e.code==='Space'||e.code==='Enter'){e.preventDefault();e.stopPropagation();lift(value)}
   }
   button.onkeyup=()=>lift(0)
+ }
+ return ()=>{
+  pad.onpointerdown=pad.onpointermove=pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=null
+  for(const b of [rise,sink])if(b)b.onpointerdown=b.onpointerup=b.onpointercancel=b.onlostpointercapture=b.onblur=b.onkeydown=b.onkeyup=null
  }
 }
 export function lookGestures(el,{enabled,dragScene,interrupt,turn,pan,pinch,dolly,move,request,tap,approach}){
@@ -248,37 +255,58 @@ export function lookGestures(el,{enabled,dragScene,interrupt,turn,pan,pinch,doll
 // Adapt a ground-constrained body to the same lens, keyboard, pointer and
 // touch controls in a guided study or a standalone visitor. The caller
 // supplies collision, placement and any map or tour controls.
-export function streetWalk({canvas,pad,view,fov=68,map,enabled=()=>true}){
+export function streetWalk({canvas,pad,view,fov=68,map,enabled=()=>true,rise,sink,surface}){
   const camera=new T.PerspectiveCamera(fov),look=new T.Euler(0,0,0,'YXZ'),forward=new V()
   const events=new AbortController(),options={signal:events.signal}
+  let air=null,lift=0,fast=false,base=0
   let body,keys={},stick={x:0,y:0},frame=0,last=0,drag
   function show(){
-    const eye=body.eye
+    const eye=air?air.toArray():body.eye
     map?.(eye,look.y)
     camera.position.fromArray(eye)
     camera.getWorldDirection(forward)
     view.stand({eye,target:forward.add(camera.position).toArray(),fov})
   }
   function clear(){
-    keys={};stick={x:0,y:0};drag=null
+    keys={};lift=0;stick={x:0,y:0};drag=null
     pad.firstElementChild.style.transform=''
     cancelAnimationFrame(frame);frame=0
+  }
+  function floor(x,z){
+    const level=surface(x,z)
+    return (level===-Infinity?base:level)+.6
   }
   function tick(time){
     frame=0
     const dt=Math.min(.12,Math.max(0,time-last)/1000);last=time
-    const {x,z}=axes(keys,stick,0),yaw=Number(!!keys.KeyE)-Number(!!keys.KeyQ)
-    if(!body||!enabled()||(!x&&!z&&!yaw))return
-    if(yaw)turnLens(camera,look,yaw*dt*310,0)
-    const c=Math.cos(look.y),s=Math.sin(look.y)
-    const d=dt*(keys.ShiftLeft?walkSpeed:1.7)/Math.max(1,Math.hypot(x,z))
-    body.move((x*c+z*s)*d,(z*c-x*s)*d)
+    const {x,z,y}=axes(keys,stick,lift)
+    const yaw=air?0:Number(!!keys.KeyE)-Number(!!keys.KeyQ)
+    if(!body||!enabled()||(!x&&!z&&!yaw&&!(air&&y)))return
+    const boost=fast||keys.ShiftLeft||keys.ShiftRight
+    if(air){
+      const v=flightStep(camera,x,z,y,air.y-base,boost,dt)
+      // Substeps prevent a fast pass from skipping a narrow roof.
+      const n=Math.max(1,Math.ceil(v.length()/.3))
+      v.divideScalar(n)
+      for(let i=0;i<n;i++){
+        air.y=clamp(air.y+v.y,Math.min(air.y,floor(air.x,air.z)),base+250)
+        if(air.y>=floor(air.x+v.x,air.z))air.x+=v.x
+        if(air.y>=floor(air.x,air.z+v.z))air.z+=v.z
+      }
+    }else{
+      if(yaw)turnLens(camera,look,yaw*dt*310,0)
+      const c=Math.cos(look.y),s=Math.sin(look.y)
+      const d=dt*(boost?walkSpeed:1.7)/Math.max(1,Math.hypot(x,z))
+      body.move((x*c+z*s)*d,(z*c-x*s)*d)
+    }
     show();frame=requestAnimationFrame(tick)
   }
   function start(){if(!frame){last=performance.now();frame=requestAnimationFrame(tick)}}
   window.addEventListener('keydown',e=>{
     if(!body||!enabled()||e.target?.matches?.('select,input,textarea,[contenteditable]')||
-      e.altKey||e.ctrlKey||e.metaKey||!/^((Key[WASDQE])|Arrow(Up|Down|Left|Right)|ShiftLeft)$/.test(e.code))return
+      e.altKey||e.ctrlKey||e.metaKey)return
+    const up=air&&e.code==='Space'&&!e.target?.matches?.('button')
+    if(!up&&!/^(Key[WASDQE]|Arrow(Up|Down|Left|Right)|Shift(Left|Right))$/.test(e.code))return
     e.preventDefault();keys[e.code]=true;start()
   },options)
   window.addEventListener('keyup',e=>{delete keys[e.code]},options)
@@ -293,23 +321,33 @@ export function streetWalk({canvas,pad,view,fov=68,map,enabled=()=>true}){
     turnLens(camera,look,e.clientX-drag.clientX,e.clientY-drag.clientY);drag=e;show()
   },options)
   canvas.addEventListener('lostpointercapture',()=>{drag=null},options)
-  function drive(e){
-    if(!enabled()||!pad.hasPointerCapture(e.pointerId))return
-    const r=pad.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=(e.clientY-r.top)/r.height*2-1
-    const n=Math.max(.8,Math.hypot(x,y));stick={x:x/n,y:y/n}
-    pad.firstElementChild.style.transform='translate('+stick.x*r.width*.31+'px,'+stick.y*r.height*.31+'px)'
-    start()
-  }
-  pad.addEventListener('pointerdown',e=>{e.preventDefault();pad.setPointerCapture(e.pointerId);drive(e)},options)
-  pad.addEventListener('pointermove',drive,options)
-  pad.addEventListener('lostpointercapture',()=>{stick={x:0,y:0};pad.firstElementChild.style.transform=''},options)
+  const unbind=motionPad(pad,rise,sink,{
+    stick(x,y){stick={x,y};start()},
+    lift(value){lift=value;start()}
+  })
   return {
+    get flying(){return !!air},
+    boost(value){fast=value},
+    mode(fly){
+      if(!body||!surface)return false
+      if(fly===!!air)return true
+      clear()
+      if(fly){
+        air=new V().fromArray(body.eye)
+        base=air.y-eyeHeight
+      }else{
+        if(!body.place(air.x,air.z))return false
+        air=null
+      }
+      show()
+      return true
+    },
     enter(actor,target,origin=actor.eye){
-      clear();body=actor
+      clear();air=null;body=actor
       camera.position.fromArray(origin);camera.lookAt(...target)
       look.setFromQuaternion(camera.quaternion,'YXZ');show()
     },
-    leave(){clear();body=null},
-    dispose(){clear();events.abort()},
+    leave(){clear();air=null;body=null},
+    dispose(){clear();unbind();events.abort()},
   }
 }

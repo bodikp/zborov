@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>%%NAME%% · %%ROUTE%% %%YEAR%%</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#182527;color:white;font:15px system-ui}#view{display:block;width:100%;height:100dvh;touch-action:none;outline-offset:-3px}
+body{--left:max(16px,env(safe-area-inset-left));--right:max(16px,env(safe-area-inset-right));--base:calc(16px + env(safe-area-inset-bottom));--pad:108px;--edge:calc(var(--base) + 64px);overscroll-behavior:none;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+[hidden]{display:none!important}
+header,footer,#pad,#run,#motion,#message,#status,#heightButtons,#map{position:fixed;left:var(--left)}
+header,footer,#motion,#heightButtons{display:flex;align-items:center;gap:8px}
+header{top:max(16px,env(safe-area-inset-top));flex-wrap:wrap;max-width:calc(100% - var(--left) - var(--right))}
+header>div:not(#visitPicker){padding:5px 12px;border-radius:14px}strong{font:22px Georgia}small{display:block;color:#c4d6ce;letter-spacing:.06em}a{color:inherit}
+button,select,#pad,#motion,#message,#status,header>div:not(#visitPicker),footer{color:#fff8e8;background:#152d29ed;border:1px solid #ffffff55;border-radius:24px}
+button,select{font:inherit;min-height:44px;padding:0 14px;cursor:pointer;touch-action:manipulation}
+select{max-width:32vw}
+button[aria-pressed=true],button:active{background:#fff3d7;color:#182723}
+button:focus-visible,select:focus-visible{outline:2px solid #ffd699;outline-offset:2px}
+footer{bottom:var(--base);padding:7px 12px;gap:10px;font-size:11px;white-space:nowrap}
+#help{position:fixed;bottom:calc(var(--base) + 60px);left:50%;transform:translateX(-50%);font-size:13px;text-shadow:0 1px 4px black;background:#152d29cc;border-radius:20px;padding:6px 12px}
+#motion,#status,#message{left:50%;transform:translateX(-50%);width:max-content;max-width:90%}
+#motion{bottom:var(--base);padding:4px;gap:2px;border-radius:32px}
+#motion button{border:0;background:transparent;padding:0 18px;font-weight:600}
+#motion button[aria-pressed=true]{background:#fff3d7}
+#message,#status{top:48%;padding:10px 16px;pointer-events:none}
+#pad{width:var(--pad);height:var(--pad);bottom:var(--edge);border-radius:50%;display:grid;place-items:center;touch-action:none;background:#14272099}
+#pad span{border-radius:50%;background:#fff9;width:40%;height:40%;pointer-events:none}
+#run{width:var(--pad);bottom:calc(var(--edge) + var(--pad) + 8px)}
+#heightButtons,#map{left:auto;right:var(--right)}
+#heightButtons{bottom:var(--edge);flex-direction:column}
+#heightButtons button{touch-action:none;width:48px;height:48px;padding:0;font-size:25px}
+#map{bottom:calc(var(--edge) + 124px);width:clamp(104px,14vw,150px);border:1px solid #fff8;border-radius:50%;background:#112e29ce;pointer-events:none}
+@media(pointer:coarse),(max-width:860px){#help{display:none}button,select{font-size:14px}}
+@media(max-width:760px){
+  body{--pad:92px;--edge:calc(var(--base) + 86px)}
+  header{gap:6px}header select{max-width:50vw}header button{padding:0 9px}
+  #motion{bottom:calc(var(--base) + 32px)}
+  footer{left:50%;transform:translateX(-50%);font-size:10px;padding:4px 9px}
+}
+@media(max-height:600px){
+  body{--pad:78px;--edge:calc(var(--base) + 34px)}
+  #map,#help{display:none}
+  header{top:max(6px,env(safe-area-inset-top));font-size:13px;gap:5px}
+  header button,header select{padding:0 8px}
+  #run{min-height:38px}
+  #motion{bottom:calc(var(--base) + 26px)}
+  footer{font-size:10px;padding:3px 9px}
+}
+@media(max-height:600px) and (max-width:424px){
+  body{--edge:calc(var(--base) + 86px)}
+}
+</style>%%STYLE%%
+<canvas tabindex="0" id="view" aria-label="%%ROUTE%%"></canvas>
+<canvas id="map" width="320" height="320" aria-hidden="true"></canvas>
+<header>%%PICKER%%
+<select id="destination"></select>%%OVERVIEW%%<button id="reset"></button><button id="light" aria-pressed="false"></button><button id="language"></button></header>
+<div id="motion" role="group"><button id="fly">Fly</button><button id="walk" aria-pressed="true">Walk</button></div>
+<button id="run" aria-pressed="false">Fast</button>
+<div id="heightButtons" hidden><button id="rise" aria-label="Fly up">↑</button><button id="sink" aria-label="Fly down">↓</button></div>
+<div id="message" role="status" hidden></div>
+<div id="pad" role="group"><span></span></div>
+<span id="help"></span><footer><a id="back" %%BACK%%></a><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a><a href="https://github.com/bodikp/zborov/blob/main/places/sk/localities/%%SOURCE%%">© %%CREDIT%%</a></footer>
+<div role="status" id="status">%%NAME%% …</div>
+<script src="%%SCRIPT%%"></script>
+</html>

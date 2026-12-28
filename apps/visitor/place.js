@@ -18,7 +18,12 @@ label();
 const heading=document.querySelector('.brand h1');
 if(heading){
   // Keep the castle name, without repeating the village name below the picker.
-  const update=()=>{heading.hidden=heading.textContent==='Zborov'};
+  const update=()=>{heading.hidden=heading.textContent===place.selectedOptions[0].textContent};
   new MutationObserver(update).observe(heading,{childList:true,subtree:true,characterData:true});
   update();
+}
+// Street eras have independent bundles. The village engine handles its own
+// in-place era changes, including camera continuity and the existing hash.
+for(const button of document.querySelectorAll('#era [data-href]')){
+  button.onclick=()=>location.assign(button.dataset.href);
 }

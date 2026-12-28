@@ -89,3 +89,49 @@ export function pedestrian(support,start){
     }
   }};
 }
+
+// A coarse roof and terrain envelope for flight, independent of the fine
+// walking grid. Build on first takeoff only. Keep the grid local even when
+// a world includes a distant landscape. Landing always uses the walker.
+export function flightSurface(group,stops){
+  const xs=stops.map(s=>s.at[0]),zs=stops.map(s=>s.at[1]);
+  const left=Math.floor(Math.min(...xs))-120,top=Math.floor(Math.min(...zs))-120;
+  const width=Math.ceil(Math.max(...xs))-left+120,length=Math.ceil(Math.max(...zs))-top+120;
+  const step=Math.max(.75,Math.max(width,length)/1800);
+  const w=Math.ceil(width/step),h=Math.ceil(length/step);
+  const roof=new Float32Array(w*h).fill(-Infinity);
+  group.updateMatrixWorld(true);
+  group.traverse(mesh=>{
+    if(!mesh.isMesh||mesh.isInstancedMesh)return;
+    const {attributes:{position:p},index}=mesh.geometry;
+    if(!p)return;
+    const m=mesh.matrixWorld.elements;
+    const vertices=new Float32Array(p.count*3);
+    for(let i=0;i<p.count;i++){
+      const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+      vertices[i*3]=(m[0]*x+m[4]*y+m[8]*z+m[12]-left)/step;
+      vertices[i*3+1]=m[1]*x+m[5]*y+m[9]*z+m[13];
+      vertices[i*3+2]=(m[2]*x+m[6]*y+m[10]*z+m[14]-top)/step;
+    }
+    for(let i=0;i<(index?.count??p.count);i+=3){
+      const a=3*(index?index.getX(i):i),b=3*(index?index.getX(i+1):i+1),c=3*(index?index.getX(i+2):i+2);
+      const x=vertices[a],z=vertices[a+2],y=vertices[a+1];
+      const u=vertices[b]-x,v=vertices[b+2]-z,r=vertices[c]-x,s=vertices[c+2]-z;
+      const det=u*s-r*v;
+      if(Math.abs(det)<1e-6)continue;
+      const x0=Math.max(0,Math.floor(x+Math.min(0,u,r))),x1=Math.min(w-1,Math.floor(x+Math.max(0,u,r)));
+      const z0=Math.max(0,Math.floor(z+Math.min(0,v,s))),z1=Math.min(h-1,Math.floor(z+Math.max(0,v,s)));
+      for(let j=z0;j<=z1;j++)for(let k=x0;k<=x1;k++){
+        const t=((k+.5-x)*s-(j+.5-z)*r)/det,q=((j+.5-z)*u-(k+.5-x)*v)/det;
+        if(t<0||q<0||t+q>1)continue;
+        const level=y+t*(vertices[b+1]-y)+q*(vertices[c+1]-y);
+        roof[j*w+k]=Math.max(roof[j*w+k],level);
+      }
+    }
+  });
+  return (x,z)=>{
+    const i=Math.floor((x-left)/step),j=Math.floor((z-top)/step);
+    if(i<0||j<0||i>=w||j>=h)return Infinity;
+    return roof[j*w+i];
+  };
+}
