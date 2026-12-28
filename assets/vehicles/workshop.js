@@ -328,10 +328,10 @@ export function buildVehicle(key,moving=false){
     if(type==='market'){
       for(let i=0;i<6;i++){
         const x=-l+.048+(L-.6)*i/5;
-        const pts=Array.from({length:23},(_,j)=>V([x,H-.63+.608*Math.sin(j*pi/22),.65*Math.cos(j*pi/22)]));
+        const pts=Array.from({length:23},(_,j)=>V([x,H-.63+.586*Math.sin(j*pi/22),.628*Math.cos(j*pi/22)]));
         part(new T.TubeGeometry(new T.CatmullRomCurve3(pts),24,.019,7),wood);
         for(const s of sides){
-          rod([x,deck+.13,s*.66],[x,H-.63,s*.65],.019,wood);
+          rod([x,deck+.13,s*.66],[x,H-.63,s*.628],.019,wood);
           rod([x,deck+.346,s*.743],[x,1.41,s*.688],.008,seat);
         }
       }
@@ -547,6 +547,10 @@ export function buildVehicle(key,moving=false){
     rod([l-.082,1.357,0],[l-.082,1.389,0],.063,gold);
     for(const s of sides){
       box(-.084,.339,s*.658,1.632,.054,.342,black,.017);
+      for(const x of [-.639,.454]){
+        rod([x,.516,s*.418],[x,.311,s*.73],.026,steel);
+        box(x,.308,s*.661,.046,.028,.302,steel);
+      }
       box(0,.51,s*.412,3.232,.142,.112,steel,.014);
       for(const x of [b,f]){
         surface(black,32,6,(u,v)=>[x+.556*Math.cos(pi*u),r+.542*Math.sin(pi*u),s*(.507+.329*v)]);
