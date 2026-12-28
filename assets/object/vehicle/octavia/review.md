@@ -1,5 +1,5 @@
 ---
-revision: 6484289d
+revision: 45cc694c
 achieved:
   accuracy: null
   realism: null
@@ -26,6 +26,12 @@ comparisons:
 [Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
 Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options.
+
+## Lower insert at 45cc694c
+
+General judge v1. The returning reviewer inspected unmarked rear, left-rear and right-rear frames in both renderers and the eight-angle sheet before opening the references. In each view the painted corners and taper are closer. The reversing chamber lost its dark band but now looks opaque. The red ribs repeat, and the reflector is narrow. Cycles shows a heavy hatch seam and a step below the rear pillar. Dotted rear glass, broken side seams and weak wheel contact remain conspicuous in WebGL. Keep the revision. Scores hold for all three cameras, 2/2 in Cycles and 2/1 in WebGL. Other views retain the previous assessment.
+
+The two right-facing comparisons put the fuel flap and upper door seam behind their photographed positions. This corrects the earlier direction estimate. See the [three-view check](../../../../evidence/collections/living-streets/README.md#three-view-fuel-flap-check). Preserve the lower seam clearance over the rear wheel when revising the shoulder.
 
 ## WebGL ambient light at 6484289d
 

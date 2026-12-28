@@ -217,3 +217,15 @@ The outer corner of the lower bumper is painted in the photograph, with the blac
 After the frozen check, LS-OCTAVIA-DIESEL-2014 became a construction source. Inspect the same pose on both versions. At 360 mm above the road the centre of the bumper shows black trim. A longitudinal ray 700 mm to either side now hits painted metal. The shape of the tip is an estimate. The earlier horizontal split in the reversing chamber came from using bright metal below dull steel. Nineteen small vertical flutes over the same base take the place of that split. Their number, depth and cross-cut pitch are visual approximations. The check for hatch clearance includes both the optical base and the outer flutes.
 
 Keep the original diesel pose for the comparison. Passing the lamp and bumper checks does not resolve the other projection discrepancies.
+
+### Three-view fuel flap check
+
+Run `python tools/check-octavia-diesel.py --essen` and add `--sensitivity` for the nine lens and wheel assumptions. LS-OCTAVIA-AMBITION, a previous construction source, is a 3371 × 1672 image from Essen. Use a 1000 × 496 copy. Both hub centres, four rim heights, two tyre contact heights and the far rear contact determine a second wheel-only camera. The 13 mm compact-camera lens suggests about 60 mm equivalent before any crop. The diesel fit still reproduces the original pose file.
+
+| View | Photo flap centre | Model centre at 45cc694c | Horizontal error |
+| --- | --- | --- | --- |
+| Diesel, 960 px | 367,302 | 345,306 | −22 px |
+| Essen, 1000 px | 523,199 | 506,208 | −17 px |
+| SE L, 1300 px | 640,274 | 635,279 | −5 px |
+
+The model centre is the midpoint of the seam bounds rounded to (−1.479,0.910,0.888) m in the Lab. Essen horizontal errors span −19 to −16 px. A 100 mm forward translation brings the diesel and Essen estimates within 3 px in x, but misses the SE L mark by 18 px. Compare the upper door seam and pillar before moving the fuel door alone. The photo marks, tyre dimensions and camera crops are estimates.
