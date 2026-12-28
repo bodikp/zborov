@@ -105,3 +105,9 @@ For LS-VICTORIA-1 use 968 × 648, one quarter of the museum photograph. The 33 m
 Use the same crop and pose to compare versions. Check landmarks excluded from the fit, and examine a different angle before attributing residuals to the mesh. A photograph used during construction remains eligible for direct comparison but loses its independence. Reserve another photograph for review.
 
 The [Octavia](../../../assets/object/vehicle/octavia/cameras.json), [Victoria](../../../assets/object/vehicle/carriage/cameras.json) and [706 RO](../../../assets/object/vehicle/ro/cameras.json) registrations preserve these solutions in the [shared asset frame](../../../.agents/skills/world-building/discovery.md#shared-tools). The wheel fits constrain only the marked coordinates. The Lab and Blender can use the same pose. For example, run `node tools/photo-match.mjs object.vehicle.octavia side` for pixel errors or use `assets/object/vehicle/octavia/cameras.json` and `--camera side` in the Blender command in place of the legacy pose file and frame flag.
+
+### Victoria profile sensitivity
+
+Run `python tools/fit-victoria.py --sensitivity` to repeat the fit with the two far-wheel limits independently shifted by −6, 0 or +6 pixels and assumed surface depths shifted by −45, 0 or +45 mm. The nominal camera on stdout stays unchanged. At the assumed 2.31 m wheelbase the upper footboard corner projects to 1.54–1.59 m forward of the origin and 1.51–1.54 m above ground. The lower corner gives 1.49–1.54 m and 1.06–1.08 m. The near hood peak gives 2.28–2.33 m above ground, the aft bow 2.20–2.24 m. The centre rises another 29 mm before adding leather thickness.
+
+These ranges describe sensitivity to those choices alone. The revised footboard, bows and working height use this photograph, so agreement on these points measures construction fit. LS-VICTORIA-GYUMRI permits an independent comparison of layout only.

@@ -450,8 +450,18 @@ export function buildVehicle(key,moving=false){
     }
     if(type==='carriage'){
       for(const s of sides){
-        const pts=[[-1.47,.817],[-.755,.791],[-.49,.619],[-.358,.54],[.166,.54],[.389,.743],[1.35,.781]];
-        for(let j=1;j<pts.length;j++)rod([...pts[j-1],s*.291],[...pts[j],s*.291],.043,steel);
+        // Slim iron reaches run beneath the well and meet the fixed
+        // fifth-wheel support. Leave daylight above the lower reach.
+        const reach=[[-1.32,.811],[-.857,.754],[-.626,.611],[-.285,.599],
+          [.27,.592],[.591,.58],[.78,.651],[1.115,.776]];
+        const web=new T.Shape();
+        for(const sign of sides)for(const [x,y] of sign<0?reach:reach.slice().reverse()){
+          if(sign<0&&x===reach[0][0])web.moveTo(x,y-.021);
+          else web.lineTo(x,y+sign*.021);
+        }
+        web.closePath();
+        part(new T.ExtrudeGeometry(web,{depth:.031,bevelEnabled:false}),wood,[0,0,s*.291-.0155]);
+        for(const x of [-.308,.252])rod([x,.597,s*.267],[x,.597,s*.317],.012,steel);
       }
     }else box(0,R+.086,0,L-.2,.14,.64,wood);
     for(const [x,a] of axles){
@@ -490,7 +500,7 @@ export function buildVehicle(key,moving=false){
     if(type==='carriage'){
       // The Cuernavaca carriage shows a single landau iron on the outside
       // and a stitched valance below it. Keep the deployed hood fixed.
-      wood.color.setHex(0x26334a);
+      wood.color.setHex(0x30446c);
       wood.roughness=.44;
       const hide=material('hood leather',0x41424a,.509,.018);
       const welt=material('corded binding',0x493e37,.508,.04);
@@ -504,7 +514,7 @@ export function buildVehicle(key,moving=false){
       part(coachwork('victoria_tub'),paint);
       part(coachwork('victoria_hood'),hide);
       // Passenger and coach box cushions with fluted backs and piping.
-      for(const [x,y,z] of [[-.797,1.061,.511],[.546,1.347,.436]]){
+      for(const [x,y,z] of [[-.774,1.061,.511],[.626,1.372,.436]]){
         box(x,y,0,.49,.141,2*z,seat,.069);
         box(x-.216,y+.166,0,.096,.32,2*z,hide,.044);
         for(let i=-5;i<=5;i++){
@@ -515,19 +525,25 @@ export function buildVehicle(key,moving=false){
       }
       // Tapered coach box and pleated leather apron below the passenger seat.
       for(const s of sides){
-        surface(paint,16,12,(u,v)=>[.28+.566*u+.073*v*(1-2*u),1.062+.228*v,s*(.414-.053*v)]);
+        surface(paint,16,12,(u,v)=>[.319+.591*u+.073*v*(1-2*u),1.019+.29*v,s*(.414-.053*v)]);
+        // Rolled cheek between the rear squab, hood hinge and tub.
+        surface(paint,32,10,(u,v)=>[
+          -1.222+.694*u+(.044+.089*u)*Math.sin(v*pi/2),
+          1.254-.053*u-v*(.173+.093*u),
+          s*(.537+.037*v+.012*Math.sin(v*pi))]);
         part(coachwork('victoria_fan'+s),hide);
         part(coachwork('victoria_wing'+s),paint);
         piping([[-1.234,1.274,.537],[-.891,1.238,.541],[-.61,1.21,.54],[-.466,1.02,.526],[-.322,.805,.514],[-.125,.772,.49],[.116,.788,.497],[.285,1.062,.448],[.442,1.163,.437]].map(([x,y,z])=>[x,y,s*z]),.013,paint);
         const trim=(points,r,m)=>piping(points.map(([x,y,z])=>[x,y,s*z]),r,m);
-        trim([[-1.227,1.298,.554],[-.98,1.291,.565],[-.578,1.273,.555],[-.316,1.567,.568],[.067,1.977,.579]],.011,welt);
+        trim([[-1.216,1.228,.556],[-.884,1.207,.557],[-.623,1.191,.559],[-.494,1.084,.572],[-.407,.933,.568]],.005,nickel);
+        trim([[-1.227,1.298,.554],[-.98,1.291,.565],[-.578,1.273,.555],[-.284,1.587,.568],[.151,2.048,.579]],.011,welt);
         trim([[-1.215,1.398,.558],[-.94,1.374,.57],[-.505,1.355,.563]],.006,welt);
         // Folded edge of the forward flap and welt over the rear bow.
-        trim([[-.49,2.146,.597],[-.477,2.046,.595],[-.295,2.031,.594],[-.089,2.014,.588],[.008,1.987,.582]],.006,welt);
-        trim([[-1.213,1.395,.557],[-1.19,1.632,.577],[-1.204,1.927,.588],[-1.217,2.102,.592]],.006,welt);
-        trim([[-1.21,1.29,.573],[-.985,1.51,.593],[-.799,1.699,.612]],.015,nickel);
-        trim([[-.799,1.699,.612],[-.514,1.946,.615],[-.312,2.022,.604],[-.208,2.015,.608]],.012,nickel);
-        for(const [x,y,z] of [[-1.21,1.29,.573],[-.799,1.699,.612],[-.208,2.015,.608]]){
+        trim([[-.414,2.232,.597],[-.399,2.133,.595],[-.245,2.118,.594],[-.052,2.103,.588],[.079,2.074,.582]],.006,welt);
+        trim([[-1.213,1.395,.557],[-1.19,1.632,.577],[-1.204,1.927,.588],[-1.197,2.205,.592]],.006,welt);
+        trim([[-1.21,1.29,.573],[-.985,1.51,.593],[-.857,1.659,.612]],.015,nickel);
+        trim([[-.857,1.659,.612],[-.514,1.946,.615],[-.312,2.022,.604],[-.184,2.004,.608]],.012,nickel);
+        for(const [x,y,z] of [[-1.21,1.29,.573],[-.857,1.659,.612],[-.184,2.004,.608]]){
           rod([x,y,s*(z-.047)],[x,y,s*(z+.021)],.022,steel);
           oval(x,y,s*(z+.022),.012,.012,.006,nickel);
         }
@@ -535,42 +551,40 @@ export function buildVehicle(key,moving=false){
         trim([[.239,.926,.425],[.207,.717,.482],[.168,.525,.576],[.074,.422,.652],[-.073,.425,.656]],.018,steel);
         box(-.076,.426,s*.659,.225,.026,.182,paint,.012);
         for(let j=-4;j<=4;j++)box(-.076+j*.023,.442,s*.659,.008,.009,.166,steel);
-        for(const x of [b,f])rod([x,deck-.03,s*.31],[x,x===b?1.043:1.014,s*.36],.039,wood);
-        trim([[.805,1.389,.429],[.76,1.499,.439],[.36,1.499,.439],[.299,1.358,.428]],.011,steel);
-        rod([.562,1.127,s*.37],[.562,1.444,s*.508],.021,steel);
+        for(const x of [b,f])rod([x,deck-.03,s*.31],[x,x===b?1.043:.991,s*.36],.026,wood);
+        trim([[.869,1.393,.429],[.844,1.53,.439],[.411,1.53,.439],[.362,1.36,.428]],.011,steel);
+        rod([.652,1.127,s*.37],[.652,1.444,s*.508],.021,steel);
         // Glazed oil lamp, stacked ventilator, reflectors and corner posts.
         const z=s*.516;
-        box(.562,1.526,z,.154,.162,.145,glass,.018);
+        box(.652,1.526,z,.154,.162,.145,glass,.018);
         for(const dx of [-.075,.075])for(const dz of [-.068,.068])
-          rod([.562+dx,1.445,z+dz],[.562+dx,1.607,z+dz],.009,nickel);
-        for(const h of [1.436,1.614])box(.562,h,z,.183,.029,.168,steel,.012);
-        oval(.525,1.525,z,.027,.076,.069,nickel);
-        oval(.565,1.513,z,.018,.036,.018,lamp);
-        rod([.562,1.623,z],[.562,1.72,z],.054,steel,24,.038);
-        for(const h of [1.647,1.683,1.721])rod([.562,h,z],[.562,h+.012,z],.079,h===1.683?gold:steel,28,.061);
+          rod([.652+dx,1.445,z+dz],[.652+dx,1.607,z+dz],.009,nickel);
+        for(const h of [1.436,1.614])box(.652,h,z,.183,.029,.168,steel,.012);
+        oval(.615,1.615,z,.027,.076,.069,nickel);
+        oval(.655,1.513,z,.018,.036,.018,lamp);
+        rod([.652,1.623,z],[.652,1.72,z],.054,steel,24,.038);
+        for(const h of [1.647,1.683,1.721])rod([.652,h,z],[.652,h+.012,z],.079,h===1.683?gold:steel,28,.061);
       }
-      box(.524,1.182,0,.409,.202,.737,paint,.045);
+      box(.609,1.171,0,.445,.269,.737,paint,.045);
       surface(hide,40,6,(u,v)=>[-.609+.075*v+.01*Math.cos(u*32*pi),.819+.212*v,(u-.5)*1.008]);
       box(-1.126,1.107,0,.152,.273,1.007,hide,.058);
-      // Turned under-edge of the driver's foot rest and its protective slats.
-      for(let j=-5;j<=5;j++){
-        rod([1.127,1.036,.065*j],[1.354,1.137,.065*j],.007,black);
-        rod([1.364,1.144,.065*j],[1.375,1.506,.065*j],.006,welt);
+      // LS-VICTORIA-1. The footboard follows the rise of the front
+      // apron and its shallow outward rake. Slats sit on the inner face.
+      for(let j=-6;j<=6;j++){
+        rod([1.107,.962,.063*j],[1.467,1.065,.063*j],.006,black);
+        rod([1.481,1.097,.063*j],[1.529,1.49,.063*j],.007,welt);
       }
-      const lip=Array.from({length:17},(_,i)=>V([.067,1.971+.046*(1-((i-8)/8)**2),(i-8)*.072]));
+      const lip=Array.from({length:17},(_,i)=>V([.151,2.048+.029*(1-((i-8)/8)**2),(i-8)*.072]));
       part(new T.TubeGeometry(new T.CatmullRomCurve3(lip),22,.016,8),hide);
       for(const s of sides){
-        rod([1.27,1.136,s*.382],[1.417,1.547,s*.396],.015,steel);
-        // A rail ties the high footboard to the coach box.
-        piping([[1.39,1.153,s*.408],[1.09,1.052,s*.426],[.823,1.049,s*.425],[.652,1.123,s*.423]],.014,steel);
+        rod([1.512,1.085,s*.415],[1.562,1.519,s*.42],.015,steel);
+        piping([[1.517,1.083,s*.414],[1.162,.987,s*.429],[.939,.993,s*.433],[.705,1.081,s*.437]],.011,steel);
         rod([-.958,.984,s*.431],[-.532,.963,s*.453],.023,paint);
-        // Carry the low well on the longitudinal rails and attach each
-        // upper rear spring seat to the tub.
-        for(const x of [-.24,.089])rod([x,.547,s*.292],[x,.718,s*.389],.019,steel);
+        for(const x of [-.24,.089])rod([x,.594,s*.292],[x,.718,s*.389],.014,steel);
         rod([b,deck,s*.36],[-.921,.962,s*.418],.024,steel);
         joint='';
       }
-      rod([1.417,1.547,-.396],[1.417,1.547,.396],.022,wood);
+      rod([1.562,1.519,-.42],[1.562,1.519,.42],.016,wood);
     }else if(type==='gig'){
       box(0,deck,0,L,.14,W-.43,paint,.05);
       chair(0,deck+.23,0,W-.58);
