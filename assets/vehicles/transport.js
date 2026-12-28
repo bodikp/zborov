@@ -1,3 +1,4 @@
+import {fleet, motorVehicle} from './fleet.js';
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -28,6 +29,7 @@ function grain() {
 
 // Metres, +X forward. Bake static parts by finish for repeated street placement.
 export function vehicle(key){
+  if(Object.hasOwn(fleet,key))return motorVehicle(key);
   const root=new T.Group(), batches=new Map();
   root.name=key;
   const finish=(color,roughness=.65,metalness=0,map=null)=>new T.MeshStandardMaterial({color,roughness,metalness,map});

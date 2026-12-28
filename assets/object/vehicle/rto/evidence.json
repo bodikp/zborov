@@ -1,0 +1,30 @@
+{
+  "sources": [
+    {
+      "id": "VHC-RTO-DATA",
+      "use": "support",
+      "limits": "10.52 × 2.50 × 2.90 m, 5.45 m wheelbase and 0.29 m coupling extension. Bratislava profiles constrain axle stations, panels and door count. No local placement inferred."
+    },
+    {
+      "id": "VHC-RTO-SPEC",
+      "use": "support",
+      "limits": "Technical table, variant history and wheelbase. Not independent of upstream references."
+    },
+    {
+      "id": "VHC-RTO-P1",
+      "use": "support",
+      "limits": "External silhouette, trim and glazing. Restorations, cities and production series vary."
+    },
+    {
+      "id": "VHC-RTO-P2",
+      "use": "support",
+      "limits": "External silhouette, trim and glazing. Restorations, cities and production series vary."
+    },
+    {
+      "id": "VHC-RTO-CHECK",
+      "use": "independent-check",
+      "limits": "Withheld from initial modelling. Compare shape, window spacing and trim. Vehicle subseries and location may differ."
+    }
+  ],
+  "gap": "No measured local vehicle, registered camera or factory body sections. Rear fittings, details behind glazing and finish condition partly inferred."
+}

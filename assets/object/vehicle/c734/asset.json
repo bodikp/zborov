@@ -1,0 +1,10 @@
+{
+  "id": "object.vehicle.c734",
+  "kind": "objects",
+  "entry": {
+    "path": "../../../vehicles/transport.js",
+    "export": "vehicle",
+    "key": "c734"
+  },
+  "parameters": {}
+}

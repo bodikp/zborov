@@ -16,3 +16,35 @@ for(const [key,length] of [['wagon',5.41],['handcart',2.39],['roadster',1.827]])
     }
   });
 }
+
+// Compare measured contact points, not the nominal generator parameters.
+const checks = [
+  // body length, width (without mirrors), height, wheelbase, rear coupling allowance
+  ['ro',10.4,2.5,2.97,5.4,.26],
+  ['rto',10.52,2.5,2.9,5.45,.29],
+  ['c734',11.055,2.5,3.165,5.6,0],
+  ['tr14',11.34,2.5,3.41,5.42,0],
+  ['s1203',4.52,1.8,1.9,2.32,0]
+];
+for(const [key,length,width,height,wheelbase,hitch] of checks){
+  test(key+' meets the technical envelope with four grounded tyres',()=>{
+    const root=vehicle(key);
+    const {min,max}=new Box3().setFromObject(root,true);
+    assert.ok(Math.abs(min.y)<.001 && Math.abs(max.y-height)<.001);
+    // Allow protruding hardware such as the front bumper and pole retrievers.
+    assert.ok(Math.abs(min.x+length/2+hitch)<.07 && Math.abs(max.x-length/2)<.07);
+    const shell=root.children.filter(m=>['ivory','enamel'].includes(m.name));
+    const halfWidth=Math.max(...shell.map(m=>new Box3().setFromObject(m,true).max.z));
+    assert.ok(Math.abs(halfWidth-width/2)<.06);
+    const p=root.children.find(m=>m.name==='tyres').geometry.attributes.position;
+    for(const s of [-1,1]){
+      const points=[];
+      for(let i=0;i<p.count;i++)if(p.getZ(i)*s>0&&p.getY(i)<.0001)points.push(p.getX(i));
+      assert.ok(Math.abs(Math.max(...points)-Math.min(...points)-wheelbase)<.001);
+    }
+    for(const mesh of root.children){
+      assert.ok(mesh.geometry.attributes.position.array.every(Number.isFinite));
+      assert.ok(mesh.geometry.attributes.normal.array.every(Number.isFinite));
+    }
+  });
+}

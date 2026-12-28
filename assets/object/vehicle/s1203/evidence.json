@@ -1,0 +1,30 @@
+{
+  "sources": [
+    {
+      "id": "VHC-S1203-DATA",
+      "use": "support",
+      "limits": "4.52 × 1.80 × 1.90 m and 2.32 m wheelbase. Manufacturer confirms first panel van envelope. Transfer to passenger body is an inference."
+    },
+    {
+      "id": "VHC-S1203-SPEC",
+      "use": "support",
+      "limits": "Technical table, variant history and wheelbase. Not independent of upstream references."
+    },
+    {
+      "id": "VHC-S1203-P1",
+      "use": "support",
+      "limits": "External silhouette, trim and glazing. Restorations, cities and production series vary."
+    },
+    {
+      "id": "VHC-S1203-P2",
+      "use": "support",
+      "limits": "External silhouette, trim and glazing. Restorations, cities and production series vary."
+    },
+    {
+      "id": "VHC-S1203-CHECK",
+      "use": "independent-check",
+      "limits": "Withheld from initial modelling. Compare shape, window spacing and trim. Vehicle subseries and location may differ."
+    }
+  ],
+  "gap": "No measured local vehicle, registered camera or factory body sections. Rear fittings, details behind glazing and finish condition partly inferred."
+}

@@ -199,6 +199,11 @@ Each selectable model owns an ID, brief, assigned evidence and review. Presets a
 
 ## Objects
 
+- [Škoda 706 RO](object/vehicle/ro/brief.md) · `object.vehicle.ro`
+- [Škoda 706 RTO](object/vehicle/rto/brief.md) · `object.vehicle.rto`
+- [Karosa C 734](object/vehicle/c734/brief.md) · `object.vehicle.c734`
+- [Škoda 14Tr](object/vehicle/tr14/brief.md) · `object.vehicle.tr14`
+- [Škoda 1203](object/vehicle/s1203/brief.md) · `object.vehicle.s1203`
 - [Farm wagon · Rebrinák](object/vehicle/wagon/brief.md) · `object.vehicle.wagon`
 - [Handcart · Dvojkolesák](object/vehicle/handcart/brief.md) · `object.vehicle.handcart`
 - [Roadster bicycle · Cestný bicykel](object/vehicle/roadster/brief.md) · `object.vehicle.roadster`

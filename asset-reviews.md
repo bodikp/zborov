@@ -2,7 +2,7 @@
 
 [Explore in the Lab](https://zborov-lab.bodikp.chatgpt.site/reviews.html)
 
-**263 assets** · **58 meet all goals** · **90 of 90 matched cameras scored** (90 WebGL, 63 Cycles)
+**268 assets** · **58 meet all goals** · **90 of 90 matched cameras scored** (90 WebGL, 63 Cycles)
 
 [Activities](#activities) · [Animals](#animals) · [Buildings](#buildings) · [Components](#components) · [Infrastructure](#infrastructure) · [Landmarks](#landmarks) · [Materials](#materials) · [Objects](#objects) · [People](#people) · [Vegetation](#vegetation) · [Camera scores](#camera-scores)
 
@@ -282,7 +282,12 @@ The [tree catalogue](assets/vegetation/trees/README.md) lists **108 presets** ac
 | Bardejov district | [Wooden bed](assets/object/furniture/bed/review.md)<br>[`object.furniture.bed`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.furniture.bed) | [shared](assets/object/furniture/bed/brief.md) | [1 · 0 · 0](assets/object/furniture/bed/evidence.json) | 🟢 2 | 2 | 🟢 2 | 2 | 🟢 2 | 1 |
 | Examples | [Farm wagon](assets/object/vehicle/wagon/review.md)<br>[`object.vehicle.wagon`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.wagon) | [1955](assets/object/vehicle/wagon/brief.md) | [0 · 0 · 0](assets/object/vehicle/wagon/evidence.json) | 🔴 1 | 3 | 🟠 2 | 3 | 🟠 2 | 3 |
 | Examples | [Handcart](assets/object/vehicle/handcart/review.md)<br>[`object.vehicle.handcart`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.handcart) | [1955](assets/object/vehicle/handcart/brief.md) | [0 · 0 · 0](assets/object/vehicle/handcart/evidence.json) | 🔴 1 | 3 | 🟠 2 | 3 | 🟠 2 | 3 |
+| Examples | [Karosa C 734](assets/object/vehicle/c734/review.md)<br>[`object.vehicle.c734`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.c734) | [1988](assets/object/vehicle/c734/brief.md) | [0 · 0 · 0](assets/object/vehicle/c734/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Examples | [Roadster bicycle](assets/object/vehicle/roadster/review.md)<br>[`object.vehicle.roadster`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.roadster) | [1955](assets/object/vehicle/roadster/brief.md) | [0 · 0 · 0](assets/object/vehicle/roadster/evidence.json) | 🔴 1 | 3 | 🟠 2 | 3 | 🟠 2 | 3 |
+| Examples | [Škoda 14Tr](assets/object/vehicle/tr14/review.md)<br>[`object.vehicle.tr14`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.tr14) | [1988](assets/object/vehicle/tr14/brief.md) | [0 · 0 · 0](assets/object/vehicle/tr14/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
+| Examples | [Škoda 706 RO](assets/object/vehicle/ro/review.md)<br>[`object.vehicle.ro`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.ro) | [1955](assets/object/vehicle/ro/brief.md) | [0 · 0 · 0](assets/object/vehicle/ro/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
+| Examples | [Škoda 706 RTO](assets/object/vehicle/rto/review.md)<br>[`object.vehicle.rto`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.rto) | [1965](assets/object/vehicle/rto/brief.md) | [0 · 0 · 0](assets/object/vehicle/rto/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
+| Examples | [Škoda 1203](assets/object/vehicle/s1203/review.md)<br>[`object.vehicle.s1203`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.s1203) | [1975](assets/object/vehicle/s1203/brief.md) | [0 · 0 · 0](assets/object/vehicle/s1203/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 
 ## People
 

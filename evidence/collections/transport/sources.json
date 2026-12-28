@@ -1,0 +1,463 @@
+{
+  "sources": [
+    {
+      "id": "VHC-RO-DATA",
+      "type": "reference",
+      "title": "Škoda 706 RO · DATA",
+      "source": "https://imhd.sk/ba/popis-typu-vozidla/182/%C5%A0koda-706-RO",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Škoda 706 RO",
+        "object.vehicle.ro"
+      ],
+      "credit": "imhd.sk",
+      "license": "Consult original. Reference only, no media redistributed.",
+      "notes": "10.40 × 2.50 × 2.97 m, 5.40 m wheelbase and 0.26 m coupling extension. Bratislava profiles constrain axle stations, panels and door count. No local placement inferred."
+    },
+    {
+      "id": "VHC-RO-SPEC",
+      "type": "reference",
+      "title": "Škoda 706 RO · SPEC",
+      "source": "https://cs.wikipedia.org/wiki/%C5%A0koda_706_RO",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Škoda 706 RO",
+        "object.vehicle.ro"
+      ],
+      "credit": "Czech Wikipedia contributors",
+      "license": "Consult original. Reference only, no media redistributed.",
+      "notes": "Technical table, variant history and wheelbase. Not independent of upstream references."
+    },
+    {
+      "id": "VHC-RO-P1",
+      "type": "photo",
+      "title": "Škoda 706 RO · P1",
+      "source": "https://commons.wikimedia.org/wiki/File:Brno%2C_%C5%98e%C4%8Dkovice%2C_depozit%C3%A1%C5%99_TMB%2C_%C5%A0koda_706_RO_%C4%8D._22_%2802%29.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Škoda 706 RO",
+        "object.vehicle.ro"
+      ],
+      "credit": "Wikimedia Commons, creator as credited on file page",
+      "license": "Consult original. Reference only, no media redistributed.",
+      "notes": "External silhouette, trim and glazing. Restorations, cities and production series vary."
+    },
+    {
+      "id": "VHC-RO-P2",
+      "type": "photo",
+      "title": "Škoda 706 RO · P2",
+      "source": "https://commons.wikimedia.org/wiki/File:Fortepan_259119.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Škoda 706 RO",
+        "object.vehicle.ro"
+      ],
+      "credit": "Wikimedia Commons, creator as credited on file page",
+      "license": "Consult original. Reference only, no media redistributed.",
+      "notes": "External silhouette, trim and glazing. Restorations, cities and production series vary."
+    },
+    {
+      "id": "VHC-RO-P3",
+      "type": "photo",
+      "title": "Škoda 706 RO · P3",
+      "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda_706_RO%2C_zprava_zep%C5%99edu.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Škoda 706 RO",
+        "object.vehicle.ro"
+      ],
+      "credit": "Wikimedia Commons, creator as credited on file page",
+      "license": "Consult original. Reference only, no media redistributed.",
+      "notes": "External silhouette, trim and glazing. Restorations, cities and production series vary."
+    },
+    {
+      "id": "VHC-RO-CHECK",
+      "type": "photo",
+      "title": "Škoda 706 RO · CHECK",
+      "source": "https://imhd.sk/ba/media/gn/00002454/39-v-Ga%C5%A1tanovom-h%C3%A1jiku.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Škoda 706 RO",
+        "object.vehicle.ro"
+      ],
+      "credit": "imhd.sk",
+      "license": "Consult original. Reference only, no media redistributed.",
+      "notes": "Withheld from initial modelling. Compare shape, window spacing and trim. Vehicle subseries and location may differ."
+    },
+    {
+      "id": "VHC-RTO-DATA",
+      "type": "reference",
+      "title": "Škoda 706 RTO · DATA",
+      "source": "https://imhd.sk/ba/popis-typu-vozidla/48/%C5%A0koda-706-RTO",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Škoda 706 RTO",
+        "object.vehicle.rto"
+      ],
+      "credit": "imhd.sk",
+      "license": "Consult original. Reference only, no media redistributed.",
+      "notes": "10.52 × 2.50 × 2.90 m, 5.45 m wheelbase and 0.29 m coupling extension. Bratislava profiles constrain axle stations, panels and door count. No local placement inferred."
+    },
+    {
+      "id": "VHC-RTO-SPEC",
+      "type": "reference",
+      "title": "Škoda 706 RTO · SPEC",
+      "source": "https://cs.wikipedia.org/wiki/%C5%A0koda_706_RTO",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Škoda 706 RTO",
+        "object.vehicle.rto"
+      ],
+      "credit": "Czech Wikipedia contributors",
+      "license": "Consult original. Reference only, no media redistributed.",
+      "notes": "Technical table, variant history and wheelbase. Not independent of upstream references."
+    },
+    {
+      "id": "VHC-RTO-P1",
+      "type": "photo",
+      "title": "Škoda 706 RTO · P1",
+      "source": "https://commons.wikimedia.org/wiki/File:Bus_706RTO_Brno.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Škoda 706 RTO",
+        "object.vehicle.rto"
+      ],
+      "credit": "Wikimedia Commons, creator as credited on file page",
+      "license": "Consult original. Reference only, no media redistributed.",
+      "notes": "External silhouette, trim and glazing. Restorations, cities and production series vary."
+    },
+    {
+      "id": "VHC-RTO-P2",
+      "type": "photo",
+      "title": "Škoda 706 RTO · P2",
+      "source": "https://commons.wikimedia.org/wiki/File:Ostrava%2C_%C5%A0koda_706_RTO_%281%29.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Škoda 706 RTO",
+        "object.vehicle.rto"
+      ],
+      "credit": "Wikimedia Commons, creator as credited on file page",
+      "license": "Consult original. Reference only, no media redistributed.",
+      "notes": "External silhouette, trim and glazing. Restorations, cities and production series vary."
+    },
+    {
+      "id": "VHC-RTO-CHECK",
+      "type": "photo",
+      "title": "Škoda 706 RTO · CHECK",
+      "source": "https://imhd.sk/ba/media/gn/00064816/%C4%8Cerstv%C3%BD-pr%C3%ADrastok-historick%C3%BDch-vozidiel-v-roku-1995-%C5%A0koda-706-RTO-236-II.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Škoda 706 RTO",
+        "object.vehicle.rto"
+      ],
+      "credit": "imhd.sk",
+      "license": "Consult original. Reference only, no media redistributed.",
+      "notes": "Withheld from initial modelling. Compare shape, window spacing and trim. Vehicle subseries and location may differ."
+    },
+    {
+      "id": "VHC-C734-DATA",
+      "type": "reference",
+      "title": "Karosa C 734 · DATA",
+      "source": "https://imhd.sk/ba/popis-typu-vozidla/55/Karosa-C-734",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Karosa C 734",
+        "object.vehicle.c734"
+      ],
+      "credit": "imhd.sk",
+      "license": "Consult original. Reference only, no media redistributed.",
+      "notes": "11.055 × 2.50 × 3.165 m and 5.60 m wheelbase. Bratislava profiles constrain axle stations, panels and door count. No local placement inferred."
+    },
+    {
+      "id": "VHC-C734-SPEC",
+      "type": "reference",
+      "title": "Karosa C 734 · SPEC",
+      "source": "https://cs.wikipedia.org/wiki/Karosa_C_734",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Karosa C 734",
+        "object.vehicle.c734"
+      ],
+      "credit": "Czech Wikipedia contributors",
+      "license": "Consult original. Reference only, no media redistributed.",
+      "notes": "Technical table, variant history and wheelbase. Not independent of upstream references."
+    },
+    {
+      "id": "VHC-C734-P1",
+      "type": "photo",
+      "title": "Karosa C 734 · P1",
+      "source": "https://commons.wikimedia.org/wiki/File:Jablonec_nad_Nisou%2C_autobusov%C3%A9_n%C3%A1dra%C5%BE%C3%AD%2C_bus_Karosa.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Karosa C 734",
+        "object.vehicle.c734"
+      ],
+      "credit": "Wikimedia Commons, creator as credited on file page",
+      "license": "Consult original. Reference only, no media redistributed.",
+      "notes": "External silhouette, trim and glazing. Restorations, cities and production series vary."
+    },
+    {
+      "id": "VHC-C734-P2",
+      "type": "photo",
+      "title": "Karosa C 734 · P2",
+      "source": "https://commons.wikimedia.org/wiki/File:Bus_C734_Horn%C3%AD_Cerekev.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Karosa C 734",
+        "object.vehicle.c734"
+      ],
+      "credit": "Wikimedia Commons, creator as credited on file page",
+      "license": "Consult original. Reference only, no media redistributed.",
+      "notes": "External silhouette, trim and glazing. Restorations, cities and production series vary."
+    },
+    {
+      "id": "VHC-C734-P3",
+      "type": "photo",
+      "title": "Karosa C 734 · P3",
+      "source": "https://commons.wikimedia.org/wiki/File:Vy%C5%A1kov%2C_Olomouck%C3%A1%2C_Karosa_C_734.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Karosa C 734",
+        "object.vehicle.c734"
+      ],
+      "credit": "Wikimedia Commons, creator as credited on file page",
+      "license": "Consult original. Reference only, no media redistributed.",
+      "notes": "External silhouette, trim and glazing. Restorations, cities and production series vary."
+    },
+    {
+      "id": "VHC-C734-CHECK",
+      "type": "photo",
+      "title": "Karosa C 734 · CHECK",
+      "source": "https://imhd.sk/ba/media/gn/00000586/1632-na-linke-58.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Karosa C 734",
+        "object.vehicle.c734"
+      ],
+      "credit": "imhd.sk",
+      "license": "Consult original. Reference only, no media redistributed.",
+      "notes": "Withheld from initial modelling. Compare shape, window spacing and trim. Vehicle subseries and location may differ."
+    },
+    {
+      "id": "VHC-TR14-DATA",
+      "type": "reference",
+      "title": "Škoda 14Tr · DATA",
+      "source": "https://imhd.sk/ba/popis-typu-vozidla/33/%C5%A0koda-14-Tr",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Škoda 14Tr",
+        "object.vehicle.tr14"
+      ],
+      "credit": "imhd.sk",
+      "license": "Consult original. Reference only, no media redistributed.",
+      "notes": "11.34 × 2.50 × 3.41 m over stowed poles and 5.42 m wheelbase. Bratislava profiles constrain axle stations, panels and door count. No local placement inferred."
+    },
+    {
+      "id": "VHC-TR14-SPEC",
+      "type": "reference",
+      "title": "Škoda 14Tr · SPEC",
+      "source": "https://cs.wikipedia.org/wiki/%C5%A0koda_14Tr",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Škoda 14Tr",
+        "object.vehicle.tr14"
+      ],
+      "credit": "Czech Wikipedia contributors",
+      "license": "Consult original. Reference only, no media redistributed.",
+      "notes": "Technical table, variant history and wheelbase. Not independent of upstream references."
+    },
+    {
+      "id": "VHC-TR14-P1",
+      "type": "photo",
+      "title": "Škoda 14Tr · P1",
+      "source": "https://commons.wikimedia.org/wiki/File:Hradec_Kr%C3%A1lov%C3%A9%2C_%C5%A0koda_14Tr%2C_rok_1992_%282%29.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Škoda 14Tr",
+        "object.vehicle.tr14"
+      ],
+      "credit": "Wikimedia Commons, creator as credited on file page",
+      "license": "Consult original. Reference only, no media redistributed.",
+      "notes": "External silhouette, trim and glazing. Restorations, cities and production series vary."
+    },
+    {
+      "id": "VHC-TR14-P2",
+      "type": "photo",
+      "title": "Škoda 14Tr · P2",
+      "source": "https://commons.wikimedia.org/wiki/File:Trol_%C5%A0koda_14Tr_Brno.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Škoda 14Tr",
+        "object.vehicle.tr14"
+      ],
+      "credit": "Wikimedia Commons, creator as credited on file page",
+      "license": "Consult original. Reference only, no media redistributed.",
+      "notes": "External silhouette, trim and glazing. Restorations, cities and production series vary."
+    },
+    {
+      "id": "VHC-TR14-CHECK",
+      "type": "photo",
+      "title": "Škoda 14Tr · CHECK",
+      "source": "https://imhd.sk/ba/media/gn/00006242/61-kr%C3%A1tko-po-dodan%C3%AD-na-Koll%C3%A1rovom-n%C3%A1m.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Škoda 14Tr",
+        "object.vehicle.tr14"
+      ],
+      "credit": "imhd.sk",
+      "license": "Consult original. Reference only, no media redistributed.",
+      "notes": "Withheld from initial modelling. Compare shape, window spacing and trim. Vehicle subseries and location may differ."
+    },
+    {
+      "id": "VHC-S1203-DATA",
+      "type": "reference",
+      "title": "Škoda 1203 · DATA",
+      "source": "https://www.skoda-storyboard.com/en/press-releases/skoda-1203-marking-55-years-since-the-iconic-series-debut/",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Škoda 1203",
+        "object.vehicle.s1203"
+      ],
+      "credit": "Škoda Auto",
+      "license": "Consult original. Reference only, no media redistributed.",
+      "notes": "4.52 × 1.80 × 1.90 m and 2.32 m wheelbase. Manufacturer confirms first panel van envelope. Transfer to passenger body is an inference."
+    },
+    {
+      "id": "VHC-S1203-SPEC",
+      "type": "reference",
+      "title": "Škoda 1203 · SPEC",
+      "source": "https://cs.wikipedia.org/wiki/%C5%A0koda_1203",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Škoda 1203",
+        "object.vehicle.s1203"
+      ],
+      "credit": "Czech Wikipedia contributors",
+      "license": "Consult original. Reference only, no media redistributed.",
+      "notes": "Technical table, variant history and wheelbase. Not independent of upstream references."
+    },
+    {
+      "id": "VHC-S1203-P1",
+      "type": "photo",
+      "title": "Škoda 1203 · P1",
+      "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda-1203-BusStandard_Doln%C3%AD-Kaln%C3%A1-P1040333.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Škoda 1203",
+        "object.vehicle.s1203"
+      ],
+      "credit": "Wikimedia Commons, creator as credited on file page",
+      "license": "Consult original. Reference only, no media redistributed.",
+      "notes": "External silhouette, trim and glazing. Restorations, cities and production series vary."
+    },
+    {
+      "id": "VHC-S1203-P2",
+      "type": "photo",
+      "title": "Škoda 1203 · P2",
+      "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda-1203-BusStandard_Doln%C3%AD-Kaln%C3%A1-P1040297.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Škoda 1203",
+        "object.vehicle.s1203"
+      ],
+      "credit": "Wikimedia Commons, creator as credited on file page",
+      "license": "Consult original. Reference only, no media redistributed.",
+      "notes": "External silhouette, trim and glazing. Restorations, cities and production series vary."
+    },
+    {
+      "id": "VHC-S1203-CHECK",
+      "type": "photo",
+      "title": "Škoda 1203 · CHECK",
+      "source": "https://cdn.skoda-storyboard.com/2023/11/231120_Skoda-1203-1_01e861d4-768x513.jpg",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Škoda 1203",
+        "object.vehicle.s1203"
+      ],
+      "credit": "Škoda Auto",
+      "license": "Consult original. Reference only, no media redistributed.",
+      "notes": "Withheld from initial modelling. Compare shape, window spacing and trim. Vehicle subseries and location may differ."
+    }
+  ]
+}
