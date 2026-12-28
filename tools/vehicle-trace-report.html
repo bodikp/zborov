@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zborov · Body contours</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:16px;max-width:1040px;background:#f6f5ef;color:#153d38;font:16px/1.4 system-ui}h1{font-size:clamp(23px,4vw,36px);letter-spacing:-.045em;margin:8px 0}
+header,nav,.key{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between}nav{margin:12px 0}
+button,select{font:inherit;font-size:15px;background:#fff;border:1px solid #c6cfc9;border-radius:8px;color:inherit;padding:10px}
+button{cursor:pointer;flex:1}button[aria-pressed=true]{background:#143e36;color:white}
+select{max-width:100%}#stage{background:#e5eae6;position:relative;overflow:hidden;border-radius:10px}
+img,svg{display:block;position:absolute;width:100%;height:100%;inset:0}
+.key{margin:12px 0;font-size:14px;gap:18px}.key b:before{content:"";display:inline-block;height:4px;width:20px;background:currentColor;vertical-align:middle;margin-right:6px}
+p{max-width:78ch;margin:12px 0}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:right;font-size:15px}td,th{padding:8px 4px;border-bottom:1px solid #cdd8cf}td:first-child,th:first-child{text-align:left}tr[data-active=true]{background:#deece2}td button{padding:3px 0;background:transparent;border:0;text-decoration:underline;text-underline-offset:3px;text-align:left}
+footer,small{font-size:13px;color:#4c655f}a{color:inherit}footer{margin:20px 0 10px}#summary{font-weight:650}
+@media(max-width:540px){button,select{font-size:14px;padding:9px 6px}select{width:100%}td,th,td button{font-size:13px}nav{gap:5px}body{padding:12px}}
+</style>
+<header><h1>Body contours</h1><select aria-label="Vehicle and camera"></select></header>
+<div class="key"><b style="color:#006bac">Traced photo</b><b style="color:#c22d42">Projected model</b></div>
+<div id="stage"><img id="image" referrerpolicy="no-referrer" alt=""><img id="mask" alt=""><svg aria-hidden="true"></svg></div>
+<nav><button>Compare</button><button>Photo</button><button>Model</button><button>Lines only</button></nav>
+<p id="summary"></p>
+<p id="notes"></p>
+<small>Select a section to isolate it. Select it again to see all sections.</small>
+<table><thead><tr><th>Section</th><th>Paired</th><th>Median</th><th>Peak gap</th></tr></thead><tbody></tbody></table>
+<p>Distances are in original comparison pixels. Positive means the model extends farther out along the sampled row or column. Negative means it falls inside. Peak gap is the largest absolute separation.</p>
+<p>These are hand-picked photo points joined by straight lines, with matching positions sampled from the mesh. The model line follows the mask between measurements and breaks at gaps or abrupt jumps. Rail ends, mirrors, posts and camera error can change a reading. The traces cannot establish unseen contours or real-world dimensions.</p>
+<footer></footer>
+<script>
+const rows=TRACE_RECORDS;
+const $=s=>document.querySelector(s),view=$('select'),buttons=[...document.querySelectorAll('nav button')];
+let current=0,chosen=-1,mode=0,loaded=false;
+rows.forEach(r=>view.add(new Option(r.name)));
+function paint(){
+  const row=rows[current],svg=$('svg'),scale=row.size[0]/Math.max(260,$('#stage').clientWidth);
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
+  $('#image').style.opacity=loaded&&mode<2?(mode===0?.64:1):0;
+  $('#mask').style.opacity=mode===2?1:mode===0?.12:0;
+  svg.innerHTML='';
+  const path=(d,color,w)=>{
+    const line=document.createElementNS(svg.namespaceURI,'path');
+    for(const [k,v] of Object.entries({d,fill:'none',stroke:color,'stroke-width':w*scale,'stroke-linecap':'round','stroke-linejoin':'round'}))line.setAttribute(k,v);
+    svg.append(line);
+  };
+  row.groups.forEach(({points,line},i)=>{
+    if(chosen!==-1&&chosen!==i)return;
+    for(const k of [0,2]){
+      if((mode===1&&k===2)||(mode===2&&k===0))continue;
+      let d='',move=true;
+      let prev;
+      for(const [x,y] of k===0?points:line){
+        if(x===null){move=true;continue}
+        if(k===2&&prev&&Math.hypot(prev[0]-x,prev[1]-y)>8)move=true;
+        d+=(move?'M':'L')+x+' '+y;move=false;prev=[x,y];
+      }
+      path(d,'#ffffffbb',3.5);path(d,k===0?'#006bac':'#d92343',1.85);
+    }
+    if(chosen===i&&mode!==1&&mode!==2)
+      for(const [x,y,u,v] of points)if(u!==null)path('M'+x+' '+y+'L'+u+' '+v,'#253b37',1);
+  });
+  document.querySelectorAll('tbody tr').forEach((tr,i)=>tr.dataset.active=String(chosen===i));
+  const group=row.groups[chosen<0?0:chosen];
+  const [w,h]=row.size;
+  $('#summary').textContent=chosen<0?w+' × '+h+' px · '+row.groups.length+' sampled sections':group.name+' · '+group.axis.replace('glass','Window ')+' edge · '+group.peak.toFixed(1)+' px maximum gap';
+}
+function load(){
+  current=view.selectedIndex;chosen=-1;
+  const row=rows[current],photo=$('#image'),[w,h]=row.size;
+  $('#stage').style.aspectRatio=w+'/'+h;
+  $('svg').setAttribute('viewBox','0 0 '+w+' '+h);
+  $('#mask').src=row.mask;
+  loaded=false;photo.removeAttribute('style');
+  const ready=()=>{if(row!==rows[current])return;loaded=true;paint()};
+  photo.onload=ready;photo.onerror=()=>{loaded=false;paint()};
+  if(!row.local&&row.crop){
+    const [x,y,cw,ch]=row.crop;
+    Object.assign(photo.style,{left:-100*x/cw+'%',top:-100*y/ch+'%',width:100*row.original[0]/cw+'%',height:100*row.original[1]/ch+'%'});
+  }
+  photo.src=row.local||row.url;
+  $('#notes').textContent=row.note;
+  const body=$('tbody');body.replaceChildren();
+  row.groups.forEach((g,i)=>{
+    const tr=body.insertRow(),button=document.createElement('button');
+    button.textContent=g.name;button.onclick=()=>{chosen=chosen===i?-1:i;paint()};
+    tr.insertCell().append(button);
+    for(const s of [g.points.filter(p=>p[2]!==null).length+'/'+g.points.length,(g.mid>0?'+':'')+g.mid.toFixed(1),g.peak.toFixed(1)])tr.insertCell().textContent=s;
+  });
+  const footer=$('footer');footer.replaceChildren();
+  const link=document.createElement('a');link.textContent=row.source;link.href=row.link;link.target='_blank';link.rel='noreferrer';
+  footer.append(link,' · '+row.credit);
+  if(row.key!=='ro'){
+    const license=link.cloneNode();license.href='https://creativecommons.org/licenses/by-sa/'+(row.key==='octavia'?'3.0':'4.0')+'/';
+    license.textContent='same licence';footer.append('. Photo resized, cropped where applicable and annotated under the ',license,'.');
+  }else footer.append(' The bus photograph loads from imhd.sk. Traces remain available offline.');
+  paint();
+}
+view.onchange=load;buttons.forEach((b,i)=>b.onclick=()=>{mode=i;paint()});
+window.addEventListener('resize',paint);load();
+</script>
+</html>
