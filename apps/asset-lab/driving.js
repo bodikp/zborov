@@ -15,10 +15,18 @@ const lineup=[
   ['handcart','Handcart',.19,110,90]
 ];
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(43,1,.04,1100);
-const renderer=new T.WebGLRenderer({canvas:document.querySelector('canvas'),antialias:true});
-renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=T.PCFSoftShadowMap;
-const controls=new OrbitControls(camera,renderer.domElement);
+const canvas=document.querySelector('canvas');
+const context=canvas.getContext('webgl2',{antialias:true});
+const renderer=context?new T.WebGLRenderer({canvas,context,antialias:true}):null;
+const plan=renderer?null:canvas.getContext('2d');
+if(renderer){
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=T.PCFSoftShadowMap;
+}else{
+  $('follow').textContent='Overhead';
+  document.querySelector('small').textContent='2D motion · Overhead renders · WebGL unavailable';
+}
+const controls=new OrbitControls(camera,canvas);
 controls.enablePan=false;
 controls.maxPolarAngle=1.52;
 scene.background=new T.Color(0xc6dce3);
@@ -35,7 +43,7 @@ function texture(w,h,paint){
   paint(c.getContext('2d'));
   const tex=new T.CanvasTexture(c);
   tex.colorSpace=T.SRGBColorSpace;
-  tex.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),8);
+  tex.anisotropy=Math.min(renderer?.capabilities.getMaxAnisotropy()??1,8);
   return tex;
 }
 scene.environment=texture(512,256,c=>{
@@ -114,7 +122,13 @@ for(const [key,name,s,x,z] of lineup){
   const contact=plane(car.root,car.length*1.4,car.length*.6,.012,
     new T.MeshBasicMaterial({map:shadow,transparent:true,depthWrite:false}));
   contact.position.x=-car.rear;
-  cars.push({...car,pad,s,key});
+  const stamp=new Image();
+  const span=({wagon:8,handcart:4.8,roadster:2.4}[key]??car.length)*1.15;
+  if(plan){
+    stamp.src='./vehicles/'+key+'.png';
+    await stamp.decode();
+  }
+  cars.push({...car,pad,s,key,stamp,span,name});
 }
 posts(new T.ConeGeometry(.23,.7,16),0xe16f28,cones);
 posts(new T.CylinderGeometry(.077,.119,.13,16),0xfff8ea,cones.map(([x,y,z,s])=>[x,y+.07*s,z,s]));
@@ -125,7 +139,7 @@ let active=cars[0],mode='follow',seconds=0,lap=0,playing=true,resetView=true;
 function view(next){
   mode=next;resetView=true;
   for(const id of ['all','follow','chase'])$(id).setAttribute('aria-pressed',id===mode);
-  controls.enabled=mode!=='chase';
+  controls.enabled=!!renderer&&mode!=='chase';
   const wide=mode==='all';
   scene.fog.density=wide?.00055:.006;
   sun.castShadow=!wide;
@@ -144,8 +158,13 @@ $('seek').oninput=()=>{seconds=+$('seek').value;play(false)};
 $('reset').onclick=()=>{seconds=lap=0;resetView=true};
 $('phase').onchange=()=>{seconds=tests[+$('phase').value][1]};
 function resize(){
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
-  renderer.setSize(innerWidth,innerHeight,false);
+  const density=Math.min(devicePixelRatio,1.6);
+  if(renderer){
+    renderer.setPixelRatio(density);
+    renderer.setSize(innerWidth,innerHeight,false);
+  }else{
+    canvas.width=innerWidth*density;canvas.height=innerHeight*density;
+  }
   camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
   resetView=true;
 }
@@ -183,8 +202,48 @@ function frame(now){
   $('phase').value=p.phase;
   $('time').value=Math.floor(seconds)+' / 72 s';
   $('seek').value=seconds;
-  renderer.render(scene,camera);
+  if(renderer)renderer.render(scene,camera);else drawPlan();
   $('loading').hidden=true;
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+
+// Use orthographic renders of the same eight exports on WebGL-free devices.
+// This view follows the simulated rear axle and displays steering separately.
+function drawPlan(){
+  const c=plan,wide=mode==='all',chase=mode==='chase';
+  const w=innerWidth,h=innerHeight;
+  const top=document.querySelector('header').getBoundingClientRect().bottom;
+  const bottom=document.querySelector('footer').getBoundingClientRect().top;
+  const centre=(top+bottom)/2,available=Math.max(90,bottom-top-24);
+  const scale=wide?Math.min(w/316,available/238):
+    Math.min(w,available*1.75)/(active.length*(chase?2.5:3.5));
+  c.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
+  c.fillStyle='#839268';c.fillRect(0,0,w,h);
+  c.save();c.translate(w/2,centre);c.scale(scale,scale);
+  if(wide)c.translate(0,-8);
+  else{
+    if(chase)c.rotate(-active.p.a-Math.PI/2);
+    c.translate(-target.x,-target.z);
+  }
+  for(const car of cars){
+    const {x,z}=car.pad.position,{s,p,stamp,rear,span}=car;
+    c.save();c.translate(x,z);
+    c.drawImage(surface.image,-72*s,-39*s,144*s,78*s);
+    c.translate(p.x,p.z);c.rotate(p.a);c.translate(-rear,0);
+    if(wide){
+      c.beginPath();c.arc(0,0,Math.max(7*s,8/scale),0,2*Math.PI);
+      c.fillStyle='#f6f1ca66';c.fill();
+      c.strokeStyle=car===active?'#ffe461':'white';c.lineWidth=1.6/scale;c.stroke();
+    }
+    c.shadowColor='#172125b3';c.shadowBlur=4;c.shadowOffsetY=3;
+    c.drawImage(stamp,-span/2,-span/4,span,span/2);
+    c.restore();
+    if(wide){
+      c.save();c.translate(x,z-30*s);c.scale(1/scale,1/scale);
+      c.fillStyle='white';c.textAlign='center';c.font='bold 12px sans-serif';
+      c.fillText(car.name,0,0);c.restore();
+    }
+  }
+  c.restore();
+}
