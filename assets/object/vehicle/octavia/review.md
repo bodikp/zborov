@@ -1,5 +1,5 @@
 ---
-revision: 87aa0efa
+revision: 8e03194f
 achieved:
   accuracy: null
   realism: null
@@ -26,6 +26,14 @@ comparisons:
 [Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
 Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options.
+
+## Screen and side camera at 8e03194f
+
+General judge v1. Returning reviewer familiar with the sources, all fourteen unmarked comparisons and the eight-angle sheet first, followed by the earlier renders and the photographs. Parked street example at 6–20 m. Provisional accuracy 2, coverage 2, realism 2 in Cycles and 1 in WebGL. Access, steering and the visitor experience were outside this viewing.
+
+Keep the continuous screen sweep and corrected camera. The bumper ends near column 770 instead of 742 against 782 in the side photograph. Preserve the wheelbase and overhangs. The crown looks slightly high in profile. The rails nearly disappear in both Erben front views and Rejha 01. The front shoulder remains angular from high up, the lower nose upright from the left and the floor too exposed from low down. WebGL loses the change of curvature across the flank and weakens tyre contact.
+
+The far corner extends about 20 px too far left in Erben C. Constrain yaw using the plate and wheels before revising taper. Check Rejha 02 for the pinched lower tip of the quarter glass. The straight rear still shows a step above the rear pillar and an isolated far wheel in WebGL. The full silhouette remains open.
 
 ## Estate corners at 87aa0efa
 
