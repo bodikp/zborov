@@ -1,3 +1,5 @@
+import {garland} from '../vegetation/garland.js';
+
 // Local elevation coordinates. The two openings have different heads and reveals.
 const stone='carvedStone', wood='varnishedWood', dark=0x382124;
 function bead(f,m,c,point,n,z,width){
@@ -18,8 +20,8 @@ function stoop(f){
       // Thin mortar joints and a rolled edge with a dark underside.
       if(i%4===0)f.quad(stone,0x786b5a,p(i,y-.13),p(a,y-.13),p(a,y),p(i,y));
       f.quad(stone,0x625746,p(a,y-.031,-.02),p(b,y-.031,-.02),p(b,y-.031),p(a,y-.031));
-      f.quad(stone,i%8<4?0xafa79d:0xc3beb5,p(a,y,-.005),p(b,y,-.005),[w*(b/16-1),y,0],[w*(a/16-1),y,0]);
-      f.quad(stone,0x958e85,p(a,y-.13,-.02),p(b,y-.13,-.02),p(b,y-.031,-.02),p(a,y-.031,-.02),[.57,.57,.66,.66]);
+      f.quad(stone,i%8<4?0xbdbab2:0xc3beb5,p(a,y,-.005),p(b,y,-.005),[w*(b/16-1),y,0],[w*(a/16-1),y,0]);
+      f.quad(stone,0xaea99e,p(a,y-.13,-.02),p(b,y-.13,-.02),p(b,y-.031,-.02),p(a,y-.031,-.02),[.57,.57,.66,.66]);
       f.quad(stone,0xd2cec3,p(a,y-.031),p(b,y-.031),p(b,y-.006),p(a,y-.006));
       f.quad(stone,0xd5cfc1,p(a,y-.006),p(b,y-.006),p(b,y,-.005),p(a,y,-.005));
     }
@@ -38,11 +40,11 @@ function stoop(f){
 function leaf(f,x,s){
   let seed=s+9;
   const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
-  f.box(wood,0x634748,x,.424,.298,1.116,.224,.041);
+  f.box(wood,0x816968,x,.424,.298,1.116,.224,.041);
   for(let j=0;j<210;j++){
     const u=x+(random()-.5)*1.09,y=.322+.206*random()**.61;
     const w=.002+.022*random()**3,h=.002+.007*random();
-    f.quad(wood,j%3?0x98847a:0x3e2b2a,[u-w,y,.32],[u,y-h,.32],[u+w,y+h,.32],[u-w*.21,y+h,.32]);
+    f.quad(wood,j%3?0xaf9b87:0x3e2b2a,[u-w,y,.32],[u,y-h,.32],[u+w,y+h,.32],[u-w*.21,y+h,.32]);
   }
   for(let i=-2;i<=2;i++){
     const a=x+i*.194;
@@ -69,7 +71,32 @@ function leaf(f,x,s){
   }
 }
 
+// Portable planting as seen in 153985168. The two stone drums support
+// flared iron pots. Let individual sprays follow the bent frame, leaving
+// daylight between the leaves. Dressing for this visit, not church fabric.
+function entrancePlanting(f){
+  for(const sign of [-1,1]){
+    const center=sign*1.586;
+    const profile=[[.26,.234],[.293,.25],[.318,.213],[.576,.189],[.599,.244],
+      [.645,.24],[.65,.154],[.693,.17],[.978,.218],[.982,.241],[1.037,.244],[1.039,.206],[.991,.198],[.99,0]];
+    for(let i=0;i<28;i++){
+      const pt=(j,[y,r])=>[center+r*Math.cos(j*Math.PI/14),y,.573+r*Math.sin(j*Math.PI/14)];
+      for(let j=1;j<profile.length;j++){
+        const a=profile[j-1],b=profile[j];
+        f.quad(j<6?stone:'metal',j<6?0xab8e6c:j===13?0x221b11:0x29272a,
+          pt(i,a),pt(i,b),pt(i+1,b),pt(i+1,a),j===4?.41:.85);
+      }
+    }
+  }
+  const spine=t=>{
+    const a=Math.max(0,Math.min(Math.PI,(t-2)/1.586));
+    return [-1.586*Math.cos(a),3+1.17*Math.sin(a)+Math.min(0,t-2,2+1.586*Math.PI-t),.573];
+  };
+  garland(f,spine,4+1.586*Math.PI,153985168);
+}
+
 export function southPortal(f){
+  entrancePlanting(f);
   stoop(f);
   // Continuous limestone reveals around the pointed outer arch. A curved
   // section follows the jamb through the spring instead of a flat trim strip.
