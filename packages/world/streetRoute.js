@@ -46,6 +46,17 @@ export function reviewPose(view){
  const camera=([x,y,z])=>{const [u,v]=at(x+350,z);return [u,y-150,v]}
  return {eye:camera(view.eye),target:camera(view.target),fov:view.fov}
 }
+// An elevated inspection view, independent of the photo register.
+// Aim across the street at the actual model centre on either bank.
+export function propertyPose([,,x,z,w,d,,e,r]){
+ const p=nearest(x,z),side=Math.sign(p.side)
+ const [u,v]=at(x,z),[a,b]=at(...station(p.s-3,-2*side))
+ const eye=[a,H(a,b)+Math.max(7,Math.min(18,p.d*.48)),b]
+ const target=[u,H(u,v)+e*.48,v]
+ const size=Math.max(w,d,e+r)
+ const distance=Math.hypot(...eye.map((c,i)=>c-target[i]))
+ return {eye,target,fov:Math.min(80,Math.max(38,360/Math.PI*Math.atan(.68*size/distance)))}
+}
 export function walkPose(s,side=-1){
  const [x,z]=station(s,4.27),[u,v]=at(x,z),y=H(u,v)+(pavingHeight(x,z)??0)+1.62
  const [a,b]=at(...station(s-4)),[c,d]=at(...station(s+4))

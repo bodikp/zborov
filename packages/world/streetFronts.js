@@ -9,6 +9,7 @@ import {residentialFinish} from '../../assets/materials/residential.js'
 import {gardenShrub} from '../../assets/vegetation/garden.js'
 import {grid,at,k} from './atlas.js'
 import {nearest} from './streetRoute.js'
+import {accessPlan} from './streetAccess.js'
 import {station} from './roads.js'
 import {H} from './land.js'
 import {varyFinish} from './streetFinish.js'
@@ -36,7 +37,7 @@ export function surface(type,part,p,n,color,i){
  return {key,project:q=>[q.dot(u)*metre,q.dot(v)*metre]}
 }
 
-export const replacePart=p=>p&&(p.kind==='window'||p.kind==='door'||p.kind==='plant'||p.kind==='bed'||p.kind==='guard'||p.kind==='infill'&&p.design===2)
+export const replacePart=p=>p&&(p.kind==='legacyWalk'||p.kind==='window'||p.kind==='door'||p.kind==='plant'||p.kind==='bed'||p.kind==='guard'||p.kind==='infill'&&p.design===2)
 
 // The reference shell is opaque. Fit a shallow reveal to it, keeping the
 // lining behind the glazing and the outside edge within the old sill depth.
@@ -186,7 +187,23 @@ export function buildFronts(parts,{walls,fitted},library,upgrade,weather){
    if(!cells.has(key))cells.set(key,{batch:construction(),parent:vegetation?plants:root})
    return cells.get(key).batch
  }
+ // Keep interpreted shrubs clear of paved entrances, including bends.
+ const paving=accessPlan(true).flatMap(({sections})=>sections.slice(1).map((row,i)=>
+   [...sections[i],...row.slice().reverse()]))
  function plant(p){
+   const [x,z]=station(p.s,p.d)
+   const radius=Math.min(p.width,p.depth??p.width)*.44
+   if(paving.some(loop=>{
+     let min=Infinity,max=-Infinity
+     for(let i=0;i<4;i++){
+       const [u,v]=loop[i],[a,b]=loop[(i+1)%4],dx=a-u,dz=b-v
+       const t=Math.max(0,Math.min(1,((x-u)*dx+(z-v)*dz)/(dx*dx+dz*dz)))
+       if(Math.hypot(x-u-t*dx,z-v-t*dz)<radius)return true
+       const cross=dx*(z-v)-dz*(x-u)
+       min=Math.min(min,cross);max=Math.max(max,cross)
+     }
+     return min>=0||max<=0
+   }))return
    const record=garden(cell(p.s,p.d),p)
    if(ids.has(record.id))throw Error('Repeated garden position '+record.id)
    ids.add(record.id)

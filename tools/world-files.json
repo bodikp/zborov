@@ -43,6 +43,7 @@
     "packages/world/display.js",
     "places/sk/localities/zborov/geo/district.json",
     "packages/world/duklianska.js",
+    "packages/world/duklianska2026.js",
     "packages/world/engine.js",
     "packages/world/fabric.js",
     "packages/world/finery.js",

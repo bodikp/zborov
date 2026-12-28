@@ -104,7 +104,9 @@ export function detailStreet(maps,group,fences,tree){
  strip(station(194.6,-5.6),[321.47,24.26],1.06)
  P.zone(100)
  strip(station(181,5.09),[324,51],4.3)
+ P.part({kind:'legacyWalk'})
  strip(station(314,-3.48),[415,-63],1.12)
+ P.part(null)
  // Poles and wire bundles follow the change of grade.
  const poles=[79,118,142,177,209,242,267,299,332,365,402,438,475,512,548,584,620,656,692,728].map((s,i)=>{
    let p=station(s,-4.76),h=7.35+.6*hash(i,7)

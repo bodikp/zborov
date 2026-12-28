@@ -2,8 +2,11 @@
 // Each set is a group of roof centres with a similar rake on a 1.0043 m display grid.
 // No image data are shipped. Shadows, outbuildings and party walls are ambiguous.
 import district from '../../places/sk/localities/zborov/geo/district.json' with {type:'json'}
-import modern from '../../places/sk/localities/zborov/geo/modern.json' with {type:'json'}
+import inputSurvey from '../../places/sk/localities/zborov/geo/modern.json' with {type:'json'}
 import river from '../../places/sk/localities/zborov/geo/water.json' with {type:'json'}
+// Keep the imported survey available to evidence consumers regardless of
+// module evaluation order. The solver edits both roads and building rows.
+const modern=structuredClone(inputSurvey)
 export {modern,river}
 export const old={b:[],r:[]}
 function pick(x,z){return [x*1.004327-496.45,z*1.004327-681.75]}

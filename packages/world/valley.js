@@ -11,6 +11,8 @@ import {understory,sophiaYard} from './studio/add.js'
 import {frontage,sidewalks} from './frontage.js'
 import {sarHouse,sarisById} from './sariska.js'
 import canopy from '../../places/sk/localities/zborov/geo/tree25.json' with {type:'json'}
+import {propertyPose} from './streetRoute.js'
+import {properties,construct,lotPoint,streetBuildings} from './duklianska2026.js'
 import {byId,renderHouse} from './duklianska.js'
 import {roadField} from './roads.js'
 import {detailStreet} from './streetCraft.js'
@@ -105,10 +107,17 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
   }
   const precincts=[{x:1,z:.86,w:28,d:18,a:.08},{x:26,z:162,w:24,d:19,a:.205},{x:96,z:-333,w:38,d:17,a:.22},{x:76,z:-316,w:9,d:9,a:0}]
   const noBuild=[...precincts,...crossings.map(([a,b,x,z,w])=>({x:(x+a)/2,z:(z+b)/2,a:Math.atan2(b-z,x-a),w:hypot(x-a,z-b),d:w+.62}))]
+  // Resolve the current street before clearance, placement and collision.
+  // Frozen study exports have their own registered cameras and receiver layout.
+  const currentStreet=now&&!maps.study&&!maps.atlasReference
+  if(currentStreet)layout={...layout,b:layout.b.map(row=>{
+    const p=properties.get(row[0])
+    return p?[p.id,p.x,p.z,p.w,p.d,p.a,p.eave+p.rise]:row
+  })}
   const index=spatial([...noBuild,...roads])
   if(now)for(let [id,x,z,w,d,a]of layout.b)index.add({id,x,z,w,d,a})
   const collides=p=>index.hit(p,overlaps)
-  const architecture=[],regionalBatch=construction()
+  const architecture=[],regionalBatch=construction(),streetNumbers=new Set()
   const free=(r,id)=>!index.hit(r,(q,o)=>o.id!==id&&overlaps(q,o))&&
     (now||!layout.b.some(([k,x,z,w,d,a])=>k!==id&&overlaps(r,{x,z,w,d,a})))
   const regional=maps.study?null:regionalBuilder(regionalBatch,architecture,roads,building,free)
@@ -123,7 +132,11 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
      reduced++
     }
     if(!now)index.add({...p,id})
-    if(now)p.ring=traced[id][0]
+    if(now){
+      const lot=currentStreet&&properties.get(id)
+      p.ring=lot?.house?[[1,1],[1,-1],[-1,-1],[-1,1]].map(([i,j])=>lotPoint(lot,i*w/2,j*d/2)):
+        lot?.ring??traced[id][0]
+    }
     w=p.w;d=p.d
     accepted.push({...p,id})
     const [X,Z]=at(x,z),floor=H(X,Z),b=building.block
@@ -143,6 +156,26 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
     if(now&&sarisById.has(id)){sarHouse(building,sarisById.get(id),base,maps.study?.variant(id),fine);continue}
     if(now&&byId.has(id)){
       const q=byId.get(id)
+      const lot=currentStreet&&properties.get(id)
+      if(lot){
+        // Consume only the old light-chart slots, without geometry or solids.
+        building.reserve(()=>renderHouse(building,q,base))
+        building.frame(x,z,a,floor)
+        if(lot.house)building.rect(0,(ht+base)/2,0,w,ht-base,d)
+        else{
+          building.frame(x,z,0,floor)
+          building.prism(lot.ring.map(([u,v])=>[u-x,v-z]),base,ht)
+        }
+        const batch=maps.recordFace?{quad(m,c,A,B,C,D,...rest){
+          maps.recordFace(id,m,A,B,C,D)
+          regionalBatch.quad(m,c,A,B,C,D,...rest)
+        }}:regionalBatch
+        const result=construct(lot,batch,base)
+        streetNumbers.add(lot.number)
+        if(lot.house)architecture.push({...lot.house,street:'Duklianska',tag:lot.tag,
+          entrance:result.entrance.point,camera:propertyPose(streetBuildings.get(id))})
+        continue
+      }
       building.zone(q[0]);renderHouse(building,q,base);building.zone(0);continue
     }
     const booth=now&&id==="1574826700"
@@ -213,10 +246,12 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
   if(now)sidewalks(fine,(x,z,h)=>{let [X,Z]=at(x,z);return [X,H(X,Z)+h,Z]},p=>!collides(p))
   if(now){forecourts(fine);sophiaYard(fine)}
   building.finish();fine.finish()
+  const regionalMeshes=[]
   if(architecture.length){
     const live=typeof window!=='undefined'&&!maps.surveyOnly
     const parts=regionalBatch.finish(group(local),live?finishLibrary(true):null)
     for(const mesh of parts.children){
+      regionalMeshes.push(mesh)
       if(coverings.includes(mesh.name.split(' · ')[1]))roofs.push(mesh)
       if(live)sectors(mesh,false,175)
     }
@@ -240,29 +275,44 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
     }
   }
   const treeData=[[],[],[]]
-  function tree(x,z,h,i){
+  // A baked tree base owns fixed chart slots even if new building clearance
+  // excludes the tree. Newly exposed sites receive dynamic light instead.
+  const baked=currentStreet&&globalThis.assets?.['valley-gi.lut']
+  const receivers=[],extraRoots=[],original=baked&&spatial([...noBuild,...roads])
+  if(original)for(const [id,x,z,w,d,a] of modern.b)original.add({id,x,z,w,d,a})
+  function tree(x,z,h,i,clearance=0){
    if(now&&maps.study&&!maps.study.include(x,z))return
    if(now&&x>447&&x<583&&z> -50&&z<65&&z> -44-(x-510)*.38&&z<51-(x-453)*.26)return
-   if(now&&x>207&&collides({x,z,w:1.74,d:1.74,a:0}))return
+   const span=Math.max(clearance,now&&x>207?1.74:0),root={x,z,w:span,d:span,a:0}
+   const omitted=!!span&&collides(root)
+   if(original){
+     if(!span||!original.hit(root,overlaps))receivers.push([x,z,h,omitted])
+     else if(!omitted)extraRoots.push([x,z,h])
+   }
+   if(omitted)return
    const [u,v]=at(x,z)
    treeData[i%3].push([u,H(u,v)-.31,v,h])
    groves.push([x,z,h])
   }
   if(now){detailStreet(maps,local,fences,tree);tree(43.3,10.2,12.6,1);tree(36.5,9.35,8.41,2);tree(45,15.3,11,0);tree(37.3,13.6,9.2,1);tree(31.6,12.1,7.3,0);tree(34.6,6.74,7.95,2);tree(46.62,-7.2,4.1,0);tree(38.71,-7.72,4.72,0)}
   let fixed=[[-37,137,12],[-32,187,13],[4,195,16],[46,145,12],[57,185,11],[84,36,9],[16,-30,11],[27,-55,9],[112,-320,9],[56,-328,11],[131,-323,9],[26,121,9],[78,107,13],[87,129,8]]
-  for(let [x,z,h]of fixed)if(!collides({x,z,w:2,d:2,a:0}))tree(x,z,h,groves.length)
+  for(let [x,z,h]of fixed)tree(x,z,h,groves.length,2)
   for(let i=0;i<(now?canopy.length:2000);i+=now?3:1){
     let [x,z,h]=now?canopy[i]:[hash(i,41)*936-467,hash(i,443)*1376-608,4.4+hash(291,i)*9]
     if(x>-41&&x<128&&z>-54&&z<220||x>39&&x<119&&z>-380&&z< -310)continue
     if(now&&x>441&&Math.abs(.46*(x-512)+.888*(z+90))<58)continue
     if(now&&x>238&&x<446&&z>-93&&z<120)continue
-    if((!now&&noise(x*.014,z*.014)<.44)||collides({x,z,w:4.45,d:4.45,a:0}))continue
+    if(!now&&noise(x*.014,z*.014)<.44)continue
     if(channel.some(([a,b])=>abs(x-a)<9&&abs(z-b)<9))continue
-    tree(x,z,h,i)
+    tree(x,z,h,i,4.45)
   }
   if(now){
    const bed=painter(maps,local,[],'Plantings')
-   understory(bed,groves,at,H,hash);bed.finish()
+   understory(bed,original?receivers:groves,at,H,hash);bed.finish()
+   if(extraRoots.length){
+     const fresh=painter(maps,group(local),[],'Plantings')
+     understory(fresh,extraRoots,at,H,hash);fresh.finish()
+   }
   }
   for(let [j,trees]of treeData.entries()){
     const mat=new T.MeshLambertMaterial({map:maps['tree'+j]||null,alphaTest:.38,side:T.DoubleSide})
@@ -316,7 +366,7 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
    // panels out of the original chart stream, including on the archive build.
    finishPanels([...meshes,...details],maps);illuminate(meshes,refresh)
    for(let o of meshes)sectors(o,false,235)
-   if(!maps.study)street=streetLayer(local,meshes,gardens,treeData,refresh)
+   if(!maps.study)street=streetLayer(local,meshes,gardens,treeData,refresh,streetNumbers,regionalMeshes)
   }
   registry.set(year,{solids,fences,roofs})
   return {parent,local,gardens,layer,layout,accepted,groves,street}
