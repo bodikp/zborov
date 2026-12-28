@@ -1,3 +1,4 @@
+import {comparisonLink} from './asset-views.js';
 import {catalogue} from './packages/catalogue/usage.js';
 import {explorer} from './explorer.js';
 import {slovak} from './asset-labels.js';
@@ -62,7 +63,7 @@ function details(cell, a, renderers) {
   const body = el(table,'tbody');
   for (const {id,source,url,outputs} of a.cameras) {
     const row = el(body,'tr');
-    if (url) link(el(row,'td'),id,url);
+    if (url) link(el(row,'td'),id,comparisonLink(a.id,id,sk));
     else el(row,'td',id);
     el(row,'td',source);
     for (const renderer of renderers) {

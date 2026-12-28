@@ -62,3 +62,9 @@
   .walkRow select{padding:2px 3px}
   .switch button{padding:6px 8px;font-size:12px}
 }
+
+/* Keep the existing live 3D fallback when a build has no Cycles plates. */
+html.registered, .registered body {overflow:hidden;margin:0}
+.registered body {visibility:hidden}
+.registered .window {visibility:visible;position:fixed;inset:0;width:100vw;height:100vh;border-radius:0;pointer-events:none}
+.registered .window .switch {display:none}

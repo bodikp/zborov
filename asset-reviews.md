@@ -2,7 +2,7 @@
 
 [Explore in the Lab](https://zborov-lab.bodikp.chatgpt.site/reviews.html)
 
-**290 assets** · **58 meet all goals** · **90 of 94 matched cameras scored** (90 WebGL, 63 Cycles)
+**291 assets** · **58 meet all goals** · **100 of 100 matched cameras scored** (100 WebGL, 73 Cycles)
 
 [Activities](#activities) · [Animals](#animals) · [Buildings](#buildings) · [Components](#components) · [Infrastructure](#infrastructure) · [Landmarks](#landmarks) · [Materials](#materials) · [Objects](#objects) · [People](#people) · [Vegetation](#vegetation) · [Camera scores](#camera-scores)
 
@@ -108,6 +108,7 @@ The [tree catalogue](assets/vegetation/trees/README.md) lists **108 presets** ac
 
 | Location | Asset | Era | Photos | Accuracy | A target | Realism | R target | Coverage | C target |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Dlhá Lúka | [St Anne’s Church](places/sk/localities/dlha-luka/landmarks/anna/2026/review.md)<br>[`landmark.sk.dlha-luka.anna.2026`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.dlha-luka.anna.2026) | [2026](places/sk/localities/dlha-luka/landmarks/anna/2026/brief.md) | [1 · 0 · 0](places/sk/localities/dlha-luka/landmarks/anna/2026/evidence.json) | ⚪ — | 2 | 🟠 1 | 2 | 🟠 1 | 2 |
 | Košice | [St Elisabeth](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/review.md)<br>[`landmark.sk.kosice.ke-elisabeth`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-elisabeth) | [2026](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/brief.md) | [118 · 41 · 41](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 🟠 2 | 3 | 🔴 1 | 3 | 🟠 2 | 3 |
 | Košice | [St Michael’s Chapel](places/sk/localities/kosice/landmarks/ke-michael/2026/review.md)<br>[`landmark.sk.kosice.ke-michael`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.kosice.ke-michael) | [2026](places/sk/localities/kosice/landmarks/ke-michael/2026/brief.md) | [7 · 0 · 0](places/sk/localities/kosice/landmarks/ke-michael/2026/evidence.json) | 🟠 2 | 3 | 🔴 1 | 3 | 🟠 2 | 3 |
 | Prešov | [Holy Trinity Lutheran Church](places/sk/localities/presov/landmarks/trojica/2026/review.md)<br>[`landmark.sk.presov.trojica`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=landmark.sk.presov.trojica) | [2026](places/sk/localities/presov/landmarks/trojica/2026/brief.md) | [8 · 2 · 2](places/sk/localities/presov/landmarks/trojica/2026/evidence.json) | 🟠 2 | 3 | 🔴 1 | 3 | 🟠 2 | 3 |
@@ -283,30 +284,30 @@ The [tree catalogue](assets/vegetation/trees/README.md) lists **108 presets** ac
 | Examples | [Covered market wagon](assets/object/vehicle/market/review.md)<br>[`object.vehicle.market`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.market) | [1910](assets/object/vehicle/market/brief.md) | [1 · 0 · 0](assets/object/vehicle/market/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Examples | [Dacia Duster II](assets/object/vehicle/duster/review.md)<br>[`object.vehicle.duster`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.duster) | [2026](assets/object/vehicle/duster/brief.md) | [1 · 0 · 0](assets/object/vehicle/duster/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Examples | [Farm trailer](assets/object/vehicle/trailer/review.md)<br>[`object.vehicle.trailer`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.trailer) | [1955](assets/object/vehicle/trailer/brief.md) | [1 · 0 · 0](assets/object/vehicle/trailer/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
-| Examples | [Farm wagon](assets/object/vehicle/wagon/review.md)<br>[`object.vehicle.wagon`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.wagon) | [1955](assets/object/vehicle/wagon/brief.md) | [3 · 0 · 0](assets/object/vehicle/wagon/evidence.json) | 🟠 2 | 3 | 🟠 2 | 3 | 🟢 3 | 3 |
+| Examples | [Farm wagon](assets/object/vehicle/wagon/review.md)<br>[`object.vehicle.wagon`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.wagon) | [1955](assets/object/vehicle/wagon/brief.md) | [5 · 0 · 0](assets/object/vehicle/wagon/evidence.json) | 🟠 2 | 3 | 🟠 2 | 3 | 🟢 3 | 3 |
 | Examples | [Handcart](assets/object/vehicle/handcart/review.md)<br>[`object.vehicle.handcart`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.handcart) | [1955](assets/object/vehicle/handcart/brief.md) | [4 · 0 · 0](assets/object/vehicle/handcart/evidence.json) | 🟠 2 | 3 | 🟠 2 | 3 | 🟢 3 | 3 |
 | Examples | [Iveco Crossway 12](assets/object/vehicle/crossway/review.md)<br>[`object.vehicle.crossway`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.crossway) | [2026](assets/object/vehicle/crossway/brief.md) | [1 · 0 · 0](assets/object/vehicle/crossway/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
-| Examples | [Jawa 250 Pérák](assets/object/vehicle/jawa/review.md)<br>[`object.vehicle.jawa`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.jawa) | [1955](assets/object/vehicle/jawa/brief.md) | [1 · 0 · 0](assets/object/vehicle/jawa/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
+| Examples | [Jawa 250 Pérák](assets/object/vehicle/jawa/review.md)<br>[`object.vehicle.jawa`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.jawa) | [1955](assets/object/vehicle/jawa/brief.md) | [5 · 0 · 0](assets/object/vehicle/jawa/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Examples | [Karosa C 734](assets/object/vehicle/c734/review.md)<br>[`object.vehicle.c734`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.c734) | [1988](assets/object/vehicle/c734/brief.md) | [17 · 0 · 0](assets/object/vehicle/c734/evidence.json) | 🟠 2 | 3 | 🟠 2 | 3 | 🟢 3 | 3 |
 | Examples | [MAN TGS tipper](assets/object/vehicle/tgs/review.md)<br>[`object.vehicle.tgs`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.tgs) | [2026](assets/object/vehicle/tgs/brief.md) | [2 · 0 · 0](assets/object/vehicle/tgs/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Examples | [Mercedes-Benz Sprinter](assets/object/vehicle/sprinter/review.md)<br>[`object.vehicle.sprinter`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.sprinter) | [2026](assets/object/vehicle/sprinter/brief.md) | [2 · 0 · 0](assets/object/vehicle/sprinter/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Examples | [Open touring automobile](assets/object/vehicle/tourer/review.md)<br>[`object.vehicle.tourer`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.tourer) | [1910](assets/object/vehicle/tourer/brief.md) | [2 · 0 · 0](assets/object/vehicle/tourer/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
-| Examples | [Passenger carriage](assets/object/vehicle/carriage/review.md)<br>[`object.vehicle.carriage`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.carriage) | [1910](assets/object/vehicle/carriage/brief.md) | [7 · 1 · 0](assets/object/vehicle/carriage/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
-| Examples | [Praga RN](assets/object/vehicle/praga/review.md)<br>[`object.vehicle.praga`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.praga) | [1955](assets/object/vehicle/praga/brief.md) | [1 · 0 · 0](assets/object/vehicle/praga/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
+| Examples | [Passenger carriage](assets/object/vehicle/carriage/review.md)<br>[`object.vehicle.carriage`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.carriage) | [1910](assets/object/vehicle/carriage/brief.md) | [9 · 1 · 1](assets/object/vehicle/carriage/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
+| Examples | [Praga RN](assets/object/vehicle/praga/review.md)<br>[`object.vehicle.praga`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.praga) | [1955](assets/object/vehicle/praga/brief.md) | [2 · 0 · 0](assets/object/vehicle/praga/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Examples | [Roadster bicycle](assets/object/vehicle/roadster/review.md)<br>[`object.vehicle.roadster`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.roadster) | [1955](assets/object/vehicle/roadster/brief.md) | [5 · 0 · 0](assets/object/vehicle/roadster/evidence.json) | 🟠 2 | 3 | 🟠 2 | 3 | 🟢 3 | 3 |
 | Examples | [Škoda 14Tr](assets/object/vehicle/tr14/review.md)<br>[`object.vehicle.tr14`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.tr14) | [1988](assets/object/vehicle/tr14/brief.md) | [16 · 0 · 0](assets/object/vehicle/tr14/evidence.json) | 🟠 2 | 3 | 🟠 2 | 3 | 🟢 3 | 3 |
-| Examples | [Škoda 706 RO](assets/object/vehicle/ro/review.md)<br>[`object.vehicle.ro`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.ro) | [1955](assets/object/vehicle/ro/brief.md) | [21 · 1 · 0](assets/object/vehicle/ro/evidence.json) | 🟠 2 | 3 | 🟠 2 | 3 | 🟢 3 | 3 |
+| Examples | [Škoda 706 RO](assets/object/vehicle/ro/review.md)<br>[`object.vehicle.ro`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.ro) | [1955](assets/object/vehicle/ro/brief.md) | [21 · 2 · 2](assets/object/vehicle/ro/evidence.json) | 🟠 2 | 3 | 🔴 1 | 3 | 🟠 2 | 3 |
 | Examples | [Škoda 706 RTO](assets/object/vehicle/rto/review.md)<br>[`object.vehicle.rto`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.rto) | [1965](assets/object/vehicle/rto/brief.md) | [15 · 0 · 0](assets/object/vehicle/rto/evidence.json) | 🟠 2 | 3 | 🟠 2 | 3 | 🟢 3 | 3 |
 | Examples | [Škoda 1101 Tudor](assets/object/vehicle/tudor/review.md)<br>[`object.vehicle.tudor`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.tudor) | [1955](assets/object/vehicle/tudor/brief.md) | [1 · 0 · 0](assets/object/vehicle/tudor/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Examples | [Škoda 1200](assets/object/vehicle/sk1200/review.md)<br>[`object.vehicle.sk1200`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.sk1200) | [1955](assets/object/vehicle/sk1200/brief.md) | [2 · 0 · 0](assets/object/vehicle/sk1200/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Examples | [Škoda 1203](assets/object/vehicle/s1203/review.md)<br>[`object.vehicle.s1203`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.s1203) | [1975](assets/object/vehicle/s1203/brief.md) | [21 · 0 · 0](assets/object/vehicle/s1203/evidence.json) | 🟠 2 | 3 | 🟠 2 | 3 | 🟢 3 | 3 |
 | Examples | [Škoda Fabia II](assets/object/vehicle/fabia/review.md)<br>[`object.vehicle.fabia`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.fabia) | [2026](assets/object/vehicle/fabia/brief.md) | [2 · 0 · 0](assets/object/vehicle/fabia/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Examples | [Škoda Kodiaq](assets/object/vehicle/kodiaq/review.md)<br>[`object.vehicle.kodiaq`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.kodiaq) | [2026](assets/object/vehicle/kodiaq/brief.md) | [3 · 0 · 0](assets/object/vehicle/kodiaq/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
-| Examples | [Škoda Octavia III Combi](assets/object/vehicle/octavia/review.md)<br>[`object.vehicle.octavia`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.octavia) | [2026](assets/object/vehicle/octavia/brief.md) | [10 · 2 · 0](assets/object/vehicle/octavia/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
-| Examples | [Tatra 111](assets/object/vehicle/tatra/review.md)<br>[`object.vehicle.tatra`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.tatra) | [1955](assets/object/vehicle/tatra/brief.md) | [2 · 0 · 0](assets/object/vehicle/tatra/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
-| Examples | [Timber wagon](assets/object/vehicle/timber/review.md)<br>[`object.vehicle.timber`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.timber) | [1910](assets/object/vehicle/timber/brief.md) | [1 · 0 · 0](assets/object/vehicle/timber/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
+| Examples | [Škoda Octavia III Combi](assets/object/vehicle/octavia/review.md)<br>[`object.vehicle.octavia`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.octavia) | [2026](assets/object/vehicle/octavia/brief.md) | [18 · 7 · 7](assets/object/vehicle/octavia/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
+| Examples | [Tatra 111](assets/object/vehicle/tatra/review.md)<br>[`object.vehicle.tatra`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.tatra) | [1955](assets/object/vehicle/tatra/brief.md) | [3 · 0 · 0](assets/object/vehicle/tatra/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
+| Examples | [Timber wagon](assets/object/vehicle/timber/review.md)<br>[`object.vehicle.timber`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.timber) | [1910](assets/object/vehicle/timber/brief.md) | [2 · 0 · 0](assets/object/vehicle/timber/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Examples | [Two-wheel horse cart](assets/object/vehicle/gig/review.md)<br>[`object.vehicle.gig`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.gig) | [1910](assets/object/vehicle/gig/brief.md) | [1 · 0 · 0](assets/object/vehicle/gig/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
-| Examples | [Volkswagen Golf VI](assets/object/vehicle/golf/review.md)<br>[`object.vehicle.golf`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.golf) | [2026](assets/object/vehicle/golf/brief.md) | [2 · 0 · 0](assets/object/vehicle/golf/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
+| Examples | [Volkswagen Golf VI](assets/object/vehicle/golf/review.md)<br>[`object.vehicle.golf`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.golf) | [2026](assets/object/vehicle/golf/brief.md) | [4 · 0 · 0](assets/object/vehicle/golf/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Examples | [Volkswagen Transporter T5](assets/object/vehicle/t5/review.md)<br>[`object.vehicle.t5`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.t5) | [2026](assets/object/vehicle/t5/brief.md) | [2 · 0 · 0](assets/object/vehicle/t5/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Examples | [Zetor 25](assets/object/vehicle/z25/review.md)<br>[`object.vehicle.z25`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.z25) | [1955](assets/object/vehicle/z25/brief.md) | [1 · 0 · 0](assets/object/vehicle/z25/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Examples | [Zetor Proxima](assets/object/vehicle/proxima/review.md)<br>[`object.vehicle.proxima`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.proxima) | [2026](assets/object/vehicle/proxima/brief.md) | [2 · 0 · 0](assets/object/vehicle/proxima/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
@@ -368,160 +369,166 @@ Open a camera in the Lab or follow the source ID to its evidence selection. Each
 
 | Camera | Source | WebGL A · R | Cycles A · R |
 | --- | --- | --- | --- |
-| [KE-DSA-07](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-DSA-07) | [KE-DSA-07](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-DSA-09](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-DSA-09) | [KE-DSA-09](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-DSA-34](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-DSA-34) | [KE-DSA-34](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-FM-335215](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-FM-335215) | [KE-FM-335215](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-FM-335227](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-FM-335227) | [KE-FM-335227](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-FM-335231](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-FM-335231) | [KE-FM-335231](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-FM-335233](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-FM-335233) | [KE-FM-335233](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-FM-335234](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-FM-335234) | [KE-FM-335234](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-192132](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-192132) | [KE-WM-192132](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-192136](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-192136) | [KE-WM-192136](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-3915086](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-3915086) | [KE-WM-3915086](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-8189793](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-8189793) | [KE-WM-8189793](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-8540696](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-8540696) | [KE-WM-8540696](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-10959273](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-10959273) | [KE-WM-10959273](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-11083245](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11083245) | [KE-WM-11083245](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-11119311](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11119311) | [KE-WM-11119311](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-11119443](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11119443) | [KE-WM-11119443](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-11243155](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11243155) | [KE-WM-11243155](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-11314642](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11314642) | [KE-WM-11314642](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-11372359](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11372359) | [KE-WM-11372359](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-11395408](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-11395408) | [KE-WM-11395408](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-25282218](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-25282218) | [KE-WM-25282218](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-41185465](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-41185465) | [KE-WM-41185465](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-41185472](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-41185472) | [KE-WM-41185472](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-41185511](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-41185511) | [KE-WM-41185511](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-43587403](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-43587403) | [KE-WM-43587403](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-43591043](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-43591043) | [KE-WM-43591043](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-43599052](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-43599052) | [KE-WM-43599052](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-43674207](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-43674207) | [KE-WM-43674207](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-43743100](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-43743100) | [KE-WM-43743100](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-53024365](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-53024365) | [KE-WM-53024365](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-53530624](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-53530624) | [KE-WM-53530624](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-54777435](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-54777435) | [KE-WM-54777435](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-57758781](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-57758781) | [KE-WM-57758781](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-62898223](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-62898223) | [KE-WM-62898223](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-73485574](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-73485574) | [KE-WM-73485574](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-80649081](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-80649081) | [KE-WM-80649081](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-81303443](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-81303443) | [KE-WM-81303443](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-93843435](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-93843435) | [KE-WM-93843435](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-131361300](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-131361300) | [KE-WM-131361300](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [KE-WM-139698967](https://zborov-lab.bodikp.chatgpt.site/landmarks.html?town=kosice#KE-WM-139698967) | [KE-WM-139698967](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-DSA-07](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-DSA-07&tab=review) | [KE-DSA-07](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-DSA-09](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-DSA-09&tab=review) | [KE-DSA-09](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-DSA-34](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-DSA-34&tab=review) | [KE-DSA-34](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-FM-335215](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-FM-335215&tab=review) | [KE-FM-335215](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-FM-335227](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-FM-335227&tab=review) | [KE-FM-335227](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-FM-335231](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-FM-335231&tab=review) | [KE-FM-335231](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-FM-335233](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-FM-335233&tab=review) | [KE-FM-335233](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-FM-335234](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-FM-335234&tab=review) | [KE-FM-335234](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-192132](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-192132&tab=review) | [KE-WM-192132](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-192136](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-192136&tab=review) | [KE-WM-192136](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-3915086](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-3915086&tab=review) | [KE-WM-3915086](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-8189793](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-8189793&tab=review) | [KE-WM-8189793](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-8540696](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-8540696&tab=review) | [KE-WM-8540696](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-10959273](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-10959273&tab=review) | [KE-WM-10959273](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-11083245](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-11083245&tab=review) | [KE-WM-11083245](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-11119311](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-11119311&tab=review) | [KE-WM-11119311](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-11119443](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-11119443&tab=review) | [KE-WM-11119443](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-11243155](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-11243155&tab=review) | [KE-WM-11243155](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-11314642](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-11314642&tab=review) | [KE-WM-11314642](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-11372359](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-11372359&tab=review) | [KE-WM-11372359](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-11395408](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-11395408&tab=review) | [KE-WM-11395408](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-25282218](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-25282218&tab=review) | [KE-WM-25282218](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-41185465](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-41185465&tab=review) | [KE-WM-41185465](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-41185472](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-41185472&tab=review) | [KE-WM-41185472](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-41185511](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-41185511&tab=review) | [KE-WM-41185511](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-43587403](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-43587403&tab=review) | [KE-WM-43587403](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-43591043](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-43591043&tab=review) | [KE-WM-43591043](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-43599052](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-43599052&tab=review) | [KE-WM-43599052](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-43674207](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-43674207&tab=review) | [KE-WM-43674207](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-43743100](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-43743100&tab=review) | [KE-WM-43743100](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-53024365](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-53024365&tab=review) | [KE-WM-53024365](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-53530624](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-53530624&tab=review) | [KE-WM-53530624](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-54777435](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-54777435&tab=review) | [KE-WM-54777435](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-57758781](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-57758781&tab=review) | [KE-WM-57758781](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-62898223](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-62898223&tab=review) | [KE-WM-62898223](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-73485574](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-73485574&tab=review) | [KE-WM-73485574](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-80649081](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-80649081&tab=review) | [KE-WM-80649081](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-81303443](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-81303443&tab=review) | [KE-WM-81303443](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-93843435](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-93843435&tab=review) | [KE-WM-93843435](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-131361300](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-131361300&tab=review) | [KE-WM-131361300](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [KE-WM-139698967](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.kosice.ke-elisabeth&view=compare&camera=KE-WM-139698967&tab=review) | [KE-WM-139698967](places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json) | 2 · 1 | 2 · 1 |
 
 ### Holy Trinity Lutheran Church · Prešov · 2026
 
 | Camera | Source | WebGL A · R | Cycles A · R |
 | --- | --- | --- | --- |
-| [PO-L](https://zborov-lab.bodikp.chatgpt.site/presov.html#PO-L) | [PO-WM-186273092](places/sk/localities/presov/landmarks/trojica/2026/evidence.json) | 2 · 1 | 2 · 2 |
-| [PO-T](https://zborov-lab.bodikp.chatgpt.site/presov.html#PO-T) | [PO-WM-109479227](places/sk/localities/presov/landmarks/trojica/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [PO-L](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.presov.trojica&view=compare&camera=PO-L&tab=review) | [PO-WM-186273092](places/sk/localities/presov/landmarks/trojica/2026/evidence.json) | 2 · 1 | 2 · 2 |
+| [PO-T](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.presov.trojica&view=compare&camera=PO-T&tab=review) | [PO-WM-109479227](places/sk/localities/presov/landmarks/trojica/2026/evidence.json) | 2 · 1 | 2 · 1 |
 
 ### Rákóczi Palace · Prešov · 2026
 
 | Camera | Source | WebGL A · R | Cycles A · R |
 | --- | --- | --- | --- |
-| [PO-A](https://zborov-lab.bodikp.chatgpt.site/presov.html#PO-A) | [PO-WM-53347076](places/sk/localities/presov/landmarks/palac/2026/evidence.json) | 2 · 1 | 2 · 2 |
-| [PO-B](https://zborov-lab.bodikp.chatgpt.site/presov.html#PO-B) | [PO-WM-86568983](places/sk/localities/presov/landmarks/palac/2026/evidence.json) | 2 · 1 | 2 · 2 |
-| [PO-D](https://zborov-lab.bodikp.chatgpt.site/presov.html#PO-D) | [PO-WM-64025527](places/sk/localities/presov/landmarks/palac/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [PO-F](https://zborov-lab.bodikp.chatgpt.site/presov.html#PO-F) | [PO-WM-21622803](places/sk/localities/presov/landmarks/palac/2026/evidence.json) | 2 · 1 | 2 · 2 |
+| [PO-A](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.presov.palac&view=compare&camera=PO-A&tab=review) | [PO-WM-53347076](places/sk/localities/presov/landmarks/palac/2026/evidence.json) | 2 · 1 | 2 · 2 |
+| [PO-B](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.presov.palac&view=compare&camera=PO-B&tab=review) | [PO-WM-86568983](places/sk/localities/presov/landmarks/palac/2026/evidence.json) | 2 · 1 | 2 · 2 |
+| [PO-D](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.presov.palac&view=compare&camera=PO-D&tab=review) | [PO-WM-64025527](places/sk/localities/presov/landmarks/palac/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [PO-F](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.presov.palac&view=compare&camera=PO-F&tab=review) | [PO-WM-21622803](places/sk/localities/presov/landmarks/palac/2026/evidence.json) | 2 · 1 | 2 · 2 |
 
 ### St Nicholas Co-Cathedral · Prešov · 2026
 
 | Camera | Source | WebGL A · R | Cycles A · R |
 | --- | --- | --- | --- |
-| [PO-M](https://zborov-lab.bodikp.chatgpt.site/presov.html#PO-M) | [PO-WM-153985168](places/sk/localities/presov/landmarks/mikulas/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [PO-S](https://zborov-lab.bodikp.chatgpt.site/presov.html#PO-S) | [PO-WM-62103685](places/sk/localities/presov/landmarks/mikulas/2026/evidence.json) | 2 · 1 | 2 · 2 |
+| [PO-M](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.presov.mikulas&view=compare&camera=PO-M&tab=review) | [PO-WM-153985168](places/sk/localities/presov/landmarks/mikulas/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [PO-S](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.presov.mikulas&view=compare&camera=PO-S&tab=review) | [PO-WM-62103685](places/sk/localities/presov/landmarks/mikulas/2026/evidence.json) | 2 · 1 | 2 · 2 |
 
 ### Rákóczi manor · Zborov · 1910
 
 | Camera | Source | WebGL A · R | Cycles A · R |
 | --- | --- | --- | --- |
-| [K25](https://zborov-lab.bodikp.chatgpt.site/heritage.html#rakoczi/K25) | [K25](places/sk/localities/zborov/landmarks/rakoczi/1910/evidence.json) | 2 · 1 | 2 · 2 |
-| [R04](https://zborov-lab.bodikp.chatgpt.site/heritage.html#rakoczi/R04) | [R04](places/sk/localities/zborov/landmarks/rakoczi/1910/evidence.json) | 2 · 1 | 2 · 1 |
-| [RK-01](https://zborov-lab.bodikp.chatgpt.site/heritage.html#rakoczi/RK-01) | [RK-01](places/sk/localities/zborov/landmarks/rakoczi/1910/evidence.json) | 2 · 1 | 2 · 2 |
+| [K25](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.rakoczi.1910&view=compare&camera=K25&tab=review) | [K25](places/sk/localities/zborov/landmarks/rakoczi/1910/evidence.json) | 2 · 1 | 2 · 2 |
+| [R04](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.rakoczi.1910&view=compare&camera=R04&tab=review) | [R04](places/sk/localities/zborov/landmarks/rakoczi/1910/evidence.json) | 2 · 1 | 2 · 1 |
+| [RK-01](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.rakoczi.1910&view=compare&camera=RK-01&tab=review) | [RK-01](places/sk/localities/zborov/landmarks/rakoczi/1910/evidence.json) | 2 · 1 | 2 · 2 |
 
 ### Šerédy manor · Zborov · 2026
 
 | Camera | Source | WebGL A · R | Cycles A · R |
 | --- | --- | --- | --- |
-| [S18](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#S18) | [S18](places/sk/localities/zborov/landmarks/manor/2026/evidence.json) | 2 · 1 | — |
-| [S19](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#S19) | [S19](places/sk/localities/zborov/landmarks/manor/2026/evidence.json) | 2 · 2 | — |
-| [S20](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#S20) | [S20](places/sk/localities/zborov/landmarks/manor/2026/evidence.json) | 2 · 2 | — |
-| [S21](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#S21) | [S21](places/sk/localities/zborov/landmarks/manor/2026/evidence.json) | 2 · 1 | — |
-| [S22](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#S22) | [S22](places/sk/localities/zborov/landmarks/manor/2026/evidence.json) | 2 · 1 | — |
-| [S23](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#S23) | [S23](places/sk/localities/zborov/landmarks/manor/2026/evidence.json) | 1 · 1 | — |
+| [S18](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.manor.2026&view=compare&camera=S18&tab=review) | [S18](places/sk/localities/zborov/landmarks/manor/2026/evidence.json) | 2 · 1 | — |
+| [S19](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.manor.2026&view=compare&camera=S19&tab=review) | [S19](places/sk/localities/zborov/landmarks/manor/2026/evidence.json) | 2 · 2 | — |
+| [S20](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.manor.2026&view=compare&camera=S20&tab=review) | [S20](places/sk/localities/zborov/landmarks/manor/2026/evidence.json) | 2 · 2 | — |
+| [S21](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.manor.2026&view=compare&camera=S21&tab=review) | [S21](places/sk/localities/zborov/landmarks/manor/2026/evidence.json) | 2 · 1 | — |
+| [S22](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.manor.2026&view=compare&camera=S22&tab=review) | [S22](places/sk/localities/zborov/landmarks/manor/2026/evidence.json) | 2 · 1 | — |
+| [S23](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.manor.2026&view=compare&camera=S23&tab=review) | [S23](places/sk/localities/zborov/landmarks/manor/2026/evidence.json) | 1 · 1 | — |
 
 ### St Anne’s Chapel · Zborov · 2000+
 
 | Camera | Source | WebGL A · R | Cycles A · R |
 | --- | --- | --- | --- |
-| [LM-158](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-158) | [LM-158](places/sk/localities/zborov/landmarks/chapel/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [LM-159](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-159) | [LM-159](places/sk/localities/zborov/landmarks/chapel/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [LM-ANNE-08](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-ANNE-08) | [LM-ANNE-08](places/sk/localities/zborov/landmarks/chapel/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [LM-158](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.chapel.2026&view=compare&camera=LM-158&tab=review) | [LM-158](places/sk/localities/zborov/landmarks/chapel/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [LM-159](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.chapel.2026&view=compare&camera=LM-159&tab=review) | [LM-159](places/sk/localities/zborov/landmarks/chapel/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [LM-ANNE-08](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.chapel.2026&view=compare&camera=LM-ANNE-08&tab=review) | [LM-ANNE-08](places/sk/localities/zborov/landmarks/chapel/2026/evidence.json) | 2 · 1 | 2 · 1 |
 
 ### St Margaret · Zborov · 2000+
 
 | Camera | Source | WebGL A · R | Cycles A · R |
 | --- | --- | --- | --- |
-| [LM-153](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-153) | [LM-153](places/sk/localities/zborov/landmarks/margaret/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [LM-155](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-155) | [LM-155](places/sk/localities/zborov/landmarks/margaret/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [M01](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#M01) | [M01](places/sk/localities/zborov/landmarks/margaret/2026/evidence.json) | 2 · 1 | 2 · 1 |
-| [M02](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#M02) | [M02](places/sk/localities/zborov/landmarks/margaret/2026/evidence.json) | 1 · 1 | 1 · 1 |
-| [M03](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#M03) | [M03](places/sk/localities/zborov/landmarks/margaret/2026/evidence.json) | 2 · 2 | 2 · 2 |
+| [LM-153](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.margaret.2026&view=compare&camera=LM-153&tab=review) | [LM-153](places/sk/localities/zborov/landmarks/margaret/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [LM-155](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.margaret.2026&view=compare&camera=LM-155&tab=review) | [LM-155](places/sk/localities/zborov/landmarks/margaret/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [M01](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.margaret.2026&view=compare&camera=M01&tab=review) | [M01](places/sk/localities/zborov/landmarks/margaret/2026/evidence.json) | 2 · 1 | 2 · 1 |
+| [M02](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.margaret.2026&view=compare&camera=M02&tab=review) | [M02](places/sk/localities/zborov/landmarks/margaret/2026/evidence.json) | 1 · 1 | 1 · 1 |
+| [M03](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.margaret.2026&view=compare&camera=M03&tab=review) | [M03](places/sk/localities/zborov/landmarks/margaret/2026/evidence.json) | 2 · 2 | 2 · 2 |
 
 ### St Sophia · Zborov · 2026
 
 | Camera | Source | WebGL A · R | Cycles A · R |
 | --- | --- | --- | --- |
-| [R24](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R24) | [R24](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 1 · 1 | — |
-| [R27](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R27) | [R27](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 1 | — |
-| [R28](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R28) | [R28](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 1 | — |
-| [R36](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R36) | [R36](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 1 · 1 | — |
-| [R37](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R37) | [R37](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 1 | — |
-| [R38](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R38) | [R38](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 2 | — |
-| [R39](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R39) | [R39](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 1 · 1 | — |
-| [R46](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R46) | [R46](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 1 | — |
-| [R47](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R47) | [R47](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 1 | — |
-| [R48](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R48) | [R48](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 1 | — |
-| [R49](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R49) | [R49](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 1 | — |
-| [R50](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R50) | [R50](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 1 | — |
-| [R51](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R51) | [R51](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 1 | — |
-| [R52](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R52) | [R52](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 1 | — |
-| [R53](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R53) | [R53](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 1 · 1 | — |
-| [R54](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R54) | [R54](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 1 | — |
-| [R55](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R55) | [R55](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 1 | — |
-| [R56](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R56) | [R56](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 1 · 1 | — |
-| [R57](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R57) | [R57](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 1 · 1 | — |
-| [R58](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R58) | [R58](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 1 | — |
-| [R59](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#R59) | [R59](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 1 | — |
+| [R24](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.sophia.2026&view=compare&camera=R24&tab=review) | [R24](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 1 · 1 | — |
+| [R27](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.sophia.2026&view=compare&camera=R27&tab=review) | [R27](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 1 | — |
+| [R28](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.sophia.2026&view=compare&camera=R28&tab=review) | [R28](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 1 | — |
+| [R36](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.sophia.2026&view=compare&camera=R36&tab=review) | [R36](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 1 · 1 | — |
+| [R37](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.sophia.2026&view=compare&camera=R37&tab=review) | [R37](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 1 | — |
+| [R38](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.sophia.2026&view=compare&camera=R38&tab=review) | [R38](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 2 | — |
+| [R39](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.sophia.2026&view=compare&camera=R39&tab=review) | [R39](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 1 · 1 | — |
+| [R46](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.sophia.2026&view=compare&camera=R46&tab=review) | [R46](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 1 | — |
+| [R47](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.sophia.2026&view=compare&camera=R47&tab=review) | [R47](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 1 | — |
+| [R48](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.sophia.2026&view=compare&camera=R48&tab=review) | [R48](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 1 | — |
+| [R49](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.sophia.2026&view=compare&camera=R49&tab=review) | [R49](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 1 | — |
+| [R50](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.sophia.2026&view=compare&camera=R50&tab=review) | [R50](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 1 | — |
+| [R51](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.sophia.2026&view=compare&camera=R51&tab=review) | [R51](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 1 | — |
+| [R52](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.sophia.2026&view=compare&camera=R52&tab=review) | [R52](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 1 | — |
+| [R53](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.sophia.2026&view=compare&camera=R53&tab=review) | [R53](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 1 · 1 | — |
+| [R54](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.sophia.2026&view=compare&camera=R54&tab=review) | [R54](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 1 | — |
+| [R55](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.sophia.2026&view=compare&camera=R55&tab=review) | [R55](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 1 | — |
+| [R56](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.sophia.2026&view=compare&camera=R56&tab=review) | [R56](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 1 · 1 | — |
+| [R57](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.sophia.2026&view=compare&camera=R57&tab=review) | [R57](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 1 · 1 | — |
+| [R58](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.sophia.2026&view=compare&camera=R58&tab=review) | [R58](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 1 | — |
+| [R59](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.sophia.2026&view=compare&camera=R59&tab=review) | [R59](places/sk/localities/zborov/landmarks/sophia/2026/evidence.json) | 2 · 1 | — |
 
 ### Timber belfry · Zborov · 2026
 
 | Camera | Source | WebGL A · R | Cycles A · R |
 | --- | --- | --- | --- |
-| [BEL-01](https://zborov-lab.bodikp.chatgpt.site/heritage.html#belfry/BEL-01) | [BEL-01](places/sk/localities/zborov/landmarks/belfry/2026/evidence.json) | 2 · 1 | 2 · 2 |
-| [BEL-02](https://zborov-lab.bodikp.chatgpt.site/heritage.html#belfry/BEL-02) | [BEL-02](places/sk/localities/zborov/landmarks/belfry/2026/evidence.json) | 2 · 1 | 2 · 2 |
-| [G05](https://zborov-lab.bodikp.chatgpt.site/heritage.html#belfry/G05) | [G05](places/sk/localities/zborov/landmarks/belfry/2026/evidence.json) | 2 · 1 | 2 · 2 |
+| [BEL-01](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.belfry.2026&view=compare&camera=BEL-01&tab=review) | [BEL-01](places/sk/localities/zborov/landmarks/belfry/2026/evidence.json) | 2 · 1 | 2 · 2 |
+| [BEL-02](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.belfry.2026&view=compare&camera=BEL-02&tab=review) | [BEL-02](places/sk/localities/zborov/landmarks/belfry/2026/evidence.json) | 2 · 1 | 2 · 2 |
+| [G05](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=landmark.sk.zborov.belfry.2026&view=compare&camera=G05&tab=review) | [G05](places/sk/localities/zborov/landmarks/belfry/2026/evidence.json) | 2 · 1 | 2 · 2 |
 
 ### Passenger carriage · Examples · 1910
 
 | Camera | Source | WebGL A · R | Cycles A · R |
 | --- | --- | --- | --- |
-| [profile](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=object.vehicle.carriage&view=compare&camera=profile&tab=review) | [LS-VICTORIA-1](assets/object/vehicle/carriage/evidence.json) | — · — | — · — |
+| [profile](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=object.vehicle.carriage&view=compare&camera=profile&tab=review) | [LS-VICTORIA-1](assets/object/vehicle/carriage/evidence.json) | 2 · 1 | 2 · 2 |
 
 ### Škoda 706 RO · Examples · 1955
 
 | Camera | Source | WebGL A · R | Cycles A · R |
 | --- | --- | --- | --- |
-| [street](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=object.vehicle.ro&view=compare&camera=street&tab=review) | [VHC-IMHD-23720](assets/object/vehicle/ro/evidence.json) | — · — | — · — |
+| [boarding](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=object.vehicle.ro&view=compare&camera=boarding&tab=review) | [VHC-IMHD-2453](assets/object/vehicle/ro/evidence.json) | 2 · 1 | 2 · 2 |
+| [street](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=object.vehicle.ro&view=compare&camera=street&tab=review) | [VHC-IMHD-23720](assets/object/vehicle/ro/evidence.json) | 2 · 1 | 2 · 2 |
 
 ### Škoda Octavia III Combi · Examples · 2026
 
 | Camera | Source | WebGL A · R | Cycles A · R |
 | --- | --- | --- | --- |
-| [rear](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=object.vehicle.octavia&view=compare&camera=rear&tab=review) | [LS-PH-OCTAVIA-2](assets/object/vehicle/octavia/evidence.json) | — · — | — · — |
-| [side](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=object.vehicle.octavia&view=compare&camera=side&tab=review) | [LS-OCTAVIA-2014](assets/object/vehicle/octavia/evidence.json) | — · — | — · — |
+| [front-high](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=object.vehicle.octavia&view=compare&camera=front-high&tab=review) | [LS-OCTAVIA-ERBEN-A](assets/object/vehicle/octavia/evidence.json) | 2 · 1 | 2 · 2 |
+| [front-left](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=object.vehicle.octavia&view=compare&camera=front-left&tab=review) | [LS-OCTAVIA-REJHA-01](assets/object/vehicle/octavia/evidence.json) | 2 · 1 | 2 · 2 |
+| [front-low](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=object.vehicle.octavia&view=compare&camera=front-low&tab=review) | [LS-OCTAVIA-ERBEN-B](assets/object/vehicle/octavia/evidence.json) | 2 · 1 | 2 · 2 |
+| [rear](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=object.vehicle.octavia&view=compare&camera=rear&tab=review) | [LS-PH-OCTAVIA-2](assets/object/vehicle/octavia/evidence.json) | 2 · 1 | 2 · 2 |
+| [rear-left](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=object.vehicle.octavia&view=compare&camera=rear-left&tab=review) | [LS-OCTAVIA-REJHA-02](assets/object/vehicle/octavia/evidence.json) | 2 · 1 | 2 · 2 |
+| [rear-right](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=object.vehicle.octavia&view=compare&camera=rear-right&tab=review) | [LS-OCTAVIA-ERBEN-C](assets/object/vehicle/octavia/evidence.json) | 2 · 1 | 2 · 2 |
+| [side](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=object.vehicle.octavia&view=compare&camera=side&tab=review) | [LS-OCTAVIA-2014](assets/object/vehicle/octavia/evidence.json) | 2 · 1 | 2 · 2 |
 
 ---
 

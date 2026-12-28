@@ -1,3 +1,4 @@
+import {comparisonLink} from '../apps/asset-lab/asset-views.js';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { relative, sep, resolve, join } from 'node:path';
 import { cameraView, measurements } from './photo-match.mjs';
@@ -96,7 +97,7 @@ function cameraInfo(dir, register, id, asset) {
   const view = cameraView(dir, register, id);
   const stats = view?.points || view?.frame==='asset' ? measurements(view) : {};
   if(view?.frame==='asset' && view.status==='fitted') {
-    const url='asset.html?'+new URLSearchParams({id:asset.id,view:'compare',camera:id,tab:'review'});
+    const url=comparisonLink(asset.id,id);
     return {...stats,url,local:true};
   }
   return {...stats,url:cameraPath(dir,register,id,asset.lab)};
@@ -170,7 +171,7 @@ export function summary() {
         const row = outputs.find(r => r.renderer === renderer);
         return row ? [row.accuracy ?? '—', row.realism ?? '—'].join(' · ') : '—';
       });
-      lines.push(table([url ? link(id, lab + url) : id, link(source, a.dir + '/evidence.json'), ...ratings]));
+      lines.push(table([url ? link(id, lab + comparisonLink(a.id,id)) : id, link(source, a.dir + '/evidence.json'), ...ratings]));
     }
     lines.push('');
   }

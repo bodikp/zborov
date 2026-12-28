@@ -7,6 +7,11 @@ export const modes={
   face:['Head','Hlava'],crown:['Crown','Koruna'],trunk:['Trunk','Kmeň'],
   sphere:['Sphere','Guľa'],block:['Block','Kocka'],compare:['Photo comparison','Porovnanie s fotografiou']
 };
+export function comparisonLink(id,camera,sk=false){
+  const params=new URLSearchParams({id,view:'compare',camera,tab:'review'});
+  if(sk)params.set('lang','sk');
+  return 'asset.html?'+params;
+}
 export function viewsFor(model,asset,config){
   const builder=model.entry.export;
   const extras=Object.entries(config.families).filter(([prefix])=>

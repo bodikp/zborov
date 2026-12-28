@@ -153,20 +153,36 @@ main button {font-weight:600}
 /* Lock both layers to the registered frame, including narrow and portrait crops. */
 .photoMatch {height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:9px;padding:8px 12px 0}
 .matchArea {container-type:size;display:grid;place-items:center}
-.matchFrame {position:relative;width:min(100cqw,calc(100cqh * var(--ratio)));aspect-ratio:var(--ratio);isolation:isolate;overflow:hidden;cursor:ew-resize;touch-action:pan-y}
-.matchFrame>*,.matchFrame img {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.matchFrame {position:relative;width:min(100cqw,calc(100cqh * var(--ratio)));aspect-ratio:var(--ratio);isolation:isolate;overflow:hidden;touch-action:pan-y}
+.matchFrame>*,.matchFrame img,.matchRender,.matchFrame svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .matchFrame svg {fill:none;filter:drop-shadow(0 0 1px #171e19)}
 .matchFrame .matchDivider {width:2px;background:white;box-shadow:0 0 4px #2229}
-.matchImage {overflow:hidden}
+.matchImage,.matchModel {overflow:hidden}
+.matchFrame[data-mode=wipe] {cursor:ew-resize}
+.matchFrame[data-mode=pair]:not(.stack) :is(.matchImage,.matchModel) {width:50%}
+.matchFrame[data-mode=pair]:not(.stack) .matchModel {left:50%}
+.matchFrame.stack :is(.matchImage,.matchModel) {height:50%}
+.matchFrame.stack .matchModel {top:50%}
+.matchFrame[data-mode=pair] .matchImage {background:#e0e6df}
+.matchStatus {position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#425e4d}
+.matchStatus[hidden],.matchLabel {display:none}
+.matchFrame[data-mode=pair] .matchLabel {display:block;position:absolute;left:7px;bottom:7px;padding:3px 7px;color:white;background:#17241fd9;border-radius:5px;font-size:11px}
+.matchFrame .matchModel .matchLabel {left:auto;right:7px}
 .matchControls,.matchCredit {display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
 .matchControls button,.matchControls select {padding:6px 9px;font:600 12px DM,sans-serif}
 .matchControls button[aria-pressed=true] {background:var(--green);color:white}
 .matchControls input[type=range] {padding:0;flex:1;max-width:200px;min-width:64px;accent-color:var(--green)}
 .matchCredit {font-size:11px;color:#405449;gap:2px 9px}
 #viewer:has(.photoMatch) #views {max-width:53%}
-#viewer:has(.photoMatch) #tools {max-width:40%}
+#viewer:has(.photoMatch) #tools {max-width:42%}
 @media(max-width:760px){
   .photoMatch {padding:4px 6px;gap:6px}
   .matchControls button,.matchControls select {padding:6px;font-size:11px}
-  #workspace:has(.photoMatch) {grid-template-rows:clamp(335px,52dvh,540px) auto}
+  #workspace:has(.photoMatch) {grid-template-rows:clamp(430px,72dvh,720px) auto}
 }
+
+#viewer:has(.photoMatch) #tools select {min-width:0;max-width:100%}
+#viewer:has(.photoMatch) #tools {flex-wrap:nowrap}
+.matchCredit {overflow-wrap:anywhere}
+#viewer.expanded:has(.photoMatch) {position:fixed;inset:0;z-index:1000;border-radius:0}
+body:has(#viewer.expanded .photoMatch) {overflow:hidden}

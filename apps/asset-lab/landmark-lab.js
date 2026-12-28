@@ -12,6 +12,10 @@ const subjects=kosice?{[cathedral]:{name:'St Elisabeth',camera:records[0].id}}:v
 const context=kosice?cathedralPlan():LANDMARK_PLAN;
 const byId=new Map(records.map(item=>[item.id,item]));
 const $=id=>document.getElementById(id);
+// The asset page owns the photograph, controls and marks. Only the
+// registered render is visible here, independent of local camera edits.
+const registered=window.parent!==window&&new URLSearchParams(location.search).get('embedded')==='registered';
+if(registered)document.documentElement.classList.add('registered');
 const message=s=>$('help').textContent=s;
 const defaults='Drag the model to aim. Scroll to zoom. Use Points to inspect the camera fit.';
 const storage=kosice?'kosice:view-register:1':'zborov:view-register:1';
@@ -63,7 +67,7 @@ function validate(data){
   }
   return valid;
 }
-try{saved=validate(JSON.parse(localStorage.getItem(storage)))}catch{}
+if(!registered)try{saved=validate(JSON.parse(localStorage.getItem(storage)))}catch{}
 function persist(){
   try{
     localStorage.setItem(storage,JSON.stringify({version:1,views:Object.values(saved)}));
@@ -150,7 +154,7 @@ function openView(id){
      'Earlier photographs can show different building states.');
   for(const b of $('shortcuts').children)b.setAttribute('aria-pressed',String(b.dataset.id===id));
   cancelPoint();
-  photo();
+  if(!registered)photo();
   update(true);
 }
 function photo(){
@@ -192,7 +196,7 @@ function adjustMix(){
 function layout(){
   if(!current)return;
   const ratio=current.aspect*(mode==='pair'?2:1);
-  const w=Math.min($('stage').clientWidth,Math.max(320,innerHeight*.65)*ratio);
+  const w=registered?innerWidth:Math.min($('stage').clientWidth,Math.max(320,innerHeight*.65)*ratio);
   $('fit').style.width=w+'px';$('fit').style.height=w/ratio+'px';
   requestDraw();
 }
@@ -571,6 +575,6 @@ if(Object.hasOwn(subjects,subject)) {
       back.onclick=e=>{if(!e.metaKey&&!e.ctrlKey){e.preventDefault();history.back()}};
   }
 }
-list();setMode('pair');readLink();
+list();setMode(registered?'only':'pair');readLink();
 window.addEventListener('hashchange',readLink);
 window.addEventListener('resize',layout);

@@ -6,6 +6,10 @@ import {finishLibrary} from './assets/materials/architecture.js';
 import {studies,buildStudy,setStudyCamera,projectMarks} from './assets/scenes/heritage.js';
 
 const $=id=>document.getElementById(id);
+// The asset page owns the photograph, controls and marks. Only the
+// registered render is visible here, independent of local camera edits.
+const registered=window.parent!==window&&new URLSearchParams(location.search).get('embedded')==='registered';
+if(registered)document.documentElement.classList.add('registered');
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(40,1,.045,450);
 const {sun}=sunSky(scene,{color:0xffedd4,strength:2.35,sky:0xfffaff,ground:0xc8bcab,fill:1.65});
 
@@ -78,7 +82,7 @@ function render(){
 }
 function resize(){
   const aspect=view?.aspect??1.48;
-  const width=Math.max(1,Math.min($('frame').clientWidth,Math.max(375,innerHeight*.72)*aspect));
+  const width=registered?innerWidth:Math.max(1,Math.min($('frame').clientWidth,Math.max(375,innerHeight*.72)*aspect));
   $('stage').style.width=width+'px';
   $('stage').style.height=width/aspect+'px';
   camera.aspect=aspect;camera.updateProjectionMatrix();

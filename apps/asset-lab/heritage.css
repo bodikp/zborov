@@ -24,3 +24,8 @@ summary{font-weight:600;cursor:pointer}
 #residual{font-variant-numeric:tabular-nums}
 #toggleMarks{font-size:.9375rem}
 #marks[hidden]{display:none}
+
+html.registered, .registered body {overflow:hidden;margin:0}
+.registered body {visibility:hidden}
+.registered #stage {visibility:visible;position:fixed;inset:0;width:100vw!important;height:100vh!important;min-height:0;border:0;border-radius:0;pointer-events:none}
+.registered #stage :is(figcaption,#marks,#projected) {display:none}

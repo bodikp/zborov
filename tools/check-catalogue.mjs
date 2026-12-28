@@ -56,7 +56,15 @@ for(const a of data.index.assets){
   assert(Array.isArray(sources));
   const views=viewsFor(model,a,config);
   assert.equal(views.includes('compare'),a.cameras.some(c=>c.url));
-  for(const camera of a.cameras)assert(sources.some(s=>s.camera===camera.id&&s.id===camera.source));
+  assert.equal(views[0],'model');
+  for(const camera of a.cameras){
+    const source=sources.find(s=>s.camera===camera.id&&s.id===camera.source);
+    assert(source);
+    if(!camera.url)continue;
+    assert(source.view?.width>0&&source.view.height>0&&source.view.pose.length===8,a.id+' '+camera.id);
+    assert.equal(source.view.points.length,camera.fit.count);
+  }
+  assert.equal(sources.filter(s=>s.view).length,a.cameras.filter(c=>c.url).length);
   if(kind==='native'){
     const preset=Object.keys(api.presets(a.id))[0];
     api.resolve({asset:a.id,preset,parameters:config.parameters[model.entry.export]});

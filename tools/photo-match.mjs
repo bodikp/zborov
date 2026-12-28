@@ -16,7 +16,7 @@ function heritage(v){
   const [x,y,z]=v.target.map((n,i)=>n-v.eye[i]);
   const pose=[...v.eye,Math.atan2(x,-z)*deg,Math.atan2(y,Math.hypot(x,z))*deg,v.fov,v.shift??0,v.roll??0];
   const marks=check=>v.points.filter(p=>!!p[6]===check).map(p=>p.slice(1,6));
-  return {width:v.size[0],height:v.size[1],pose,points:marks(false),checks:marks(true)};
+  return {width:v.size[0],height:v.size[1],credit:v.credit,photo:v.photo,original:v.crop?.slice(4),crop:v.crop?.slice(0,4),pose,points:marks(false),checks:marks(true)};
 }
 
 export function cameraView(dir,register,id){

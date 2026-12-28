@@ -1,7 +1,7 @@
 import {catalogue} from './packages/catalogue/usage.js';
 import {explorer} from './explorer.js';
 import {slovak} from './asset-labels.js';
-import {libraryKind,modes,viewsFor,supports,studyRoute,viewerKind} from './asset-views.js';
+import {comparisonLink,libraryKind,modes,viewsFor,supports,studyRoute,viewerKind} from './asset-views.js';
 
 const $=id=>document.getElementById(id);
 const repo='https://github.com/bodikp/zborov/blob/main/';
@@ -84,7 +84,7 @@ function cameraRows(a,node){
   el(node,'small',tr('Accuracy · Realism','Presnosť · Realizmus'));
   for(const c of a.cameras){
     const box=el(node,'div',null,'camera');
-    if(c.url)link(box,c.id,url(a.id)+'&tab=review&view=compare&camera='+encodeURIComponent(c.id));
+    if(c.url)link(box,c.id,comparisonLink(a.id,c.id,sk));
     else el(box,'b',c.id);
     el(box,'span',c.source);
     for(const [key,label] of [['fit',tr('Fit','Kalibrácia')],['check',tr('Held out','Kontrola')]]){
@@ -116,7 +116,7 @@ async function evidence(a,node){
       if(row.sourceUrl)link(description,row.id,row.sourceUrl);
       else el(description,'b',row.id);
       const c=a.cameras.find(c=>c.id===row.camera);
-      if(c?.url)link(description,c.id,url(a.id)+'&tab=review&view=compare&camera='+encodeURIComponent(c.id));
+      if(c?.url)link(description,c.id,comparisonLink(a.id,c.id,sk));
       el(description,'small',[roles[row.use]??row.use,sk?types[row.type]??row.type:row.type,row.date].filter(Boolean).join(' · '));
       if(row.title)el(description,'span',row.title);
       if(row.credit||row.license)el(description,'small',[row.credit,row.license].filter(Boolean).join(' · '));
@@ -331,30 +331,21 @@ async function library(){
     function change(){
       const c=cameras.find(c=>c.id===select.value);
       const token=++request;
-      preview?.dispose();preview=null;
+      preview?.dispose(true);preview=null;
       clear(stage);clear($('message'));
       navigate({camera:c.id});
       full.hidden=!!c.local;
-      if(c.local){
-        $('message').textContent=tr('Loading comparison…','Načítava sa porovnanie…');
-        Promise.all([import('./asset-comparison.js'),fetchJSON('asset-data/'+current.id)])
-          .then(([{compareAsset},rows])=>{
-            if(request!==token)return;
-            const row=rows.find(r=>r.camera===c.id&&r.id===c.source);
-            preview=compareAsset({stage,api,asset:current.id,row,c,el,tr,link,button,message:$('message')});
-          }).catch(error=>{
-            if(request===token)$('message').textContent=tr('Comparison unavailable','Porovnanie nie je dostupné');
-            console.error(error);
-          });
-        return;
-      }
-      full.href=c.url;
-      const target=new URL(c.url,location.href);
-      target.searchParams.set('embedded','asset');
-      const frame=el(clear(stage),'iframe');
-      frame.title=title(current)+' · '+c.id;
-      frame.src=target.href;
-      $('message').textContent=c.source===c.id?c.source:c.source+' · '+c.id;
+      if(!c.local)full.href=c.url;
+      $('message').textContent=tr('Loading comparison…','Načítava sa porovnanie…');
+      Promise.all([import('./asset-comparison.js'),fetchJSON('asset-data/'+current.id)])
+        .then(([{compareAsset},rows])=>{
+          if(request!==token)return;
+          const row=rows.find(r=>r.camera===c.id&&r.id===c.source);
+          preview=compareAsset({stage,api,asset:current.id,row,c,el,tr,link,button,message:$('message')});
+        }).catch(error=>{
+          if(request===token)$('message').textContent=tr('Comparison unavailable','Porovnanie nie je dostupné');
+          console.error(error);
+        });
     }
     select.onchange=change;
     change();

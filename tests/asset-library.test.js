@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {projectEvidence} from '../tools/asset-evidence.mjs';
-import {libraryKind,viewsFor,studyRoute,viewerKind,landmarkRows} from '../apps/asset-lab/asset-views.js';
+import {comparisonLink,libraryKind,viewsFor,studyRoute,viewerKind,landmarkRows} from '../apps/asset-lab/asset-views.js';
 import defaults from '../apps/asset-lab/views.json' with {type:'json'};
 
 test('the asset gallery exposes only selected public inventory fields',()=>{
@@ -74,4 +74,34 @@ test('matching exposes the pose but never implies permission to load the origina
   assert(!pack({source:true}).previewUrl);
   assert.equal(pack({source:true,preview:'https://example.org/frame.jpg'}).previewUrl,'https://example.org/frame.jpg');
   assert.throws(()=>pack({source:true,preview:'file:///private.jpg'}),/Unsafe/);
+});
+
+test('unregistered assets cannot opt into photo comparison through a view list',()=>{
+  const model={id:'sample',entry:{export:'other'},views:['compare']};
+  for(const cameras of [[],[{id:'draft',url:null}]]){
+    assert.deepEqual(viewsFor(model,{cameras},defaults),['model']);
+  }
+});
+
+test('study comparisons retain the registered crop and only use licensed previews',async()=>{
+  const {packStudyViews}=await import('../tools/asset-evidence.mjs');
+  const camera={status:'fitted',source:'P1',width:800,height:600,original:[1600,2400],
+    crop:[0,350,1600,1200],points:[[0,1,2,300,400]],pose:[0,0,0,0,0,30,0,0],notes:'private'};
+  const row={use:'compare',id:'P1',camera:'A',thumbnailUrl:'https://example.org/photo.jpg'};
+  const rows=[{...row,license:'CC BY-SA 4.0'}, {...row}, {...row,id:'P2'}, {...row,use:'support'}];
+  packStudyViews(rows,{A:camera},'.');
+  assert.deepEqual(rows[0].view.crop,camera.crop);
+  assert.equal(rows[0].previewUrl,row.thumbnailUrl);
+  assert.equal(rows[1].previewUrl,undefined);
+  assert.deepEqual(rows[1].view,rows[0].view);
+  assert(!rows[2].view&&!rows[3].view);
+  assert(!JSON.stringify(rows).includes('private'));
+});
+
+test('review links always select the standard asset comparison with the exact camera',()=>{
+  const link=new URL(comparisonLink('object.vehicle.octavia','rear-right',true),'https://example.org/');
+  assert.equal(link.pathname,'/asset.html');
+  assert.deepEqual(Object.fromEntries(link.searchParams),{
+    id:'object.vehicle.octavia',view:'compare',camera:'rear-right',tab:'review',lang:'sk'
+  });
 });

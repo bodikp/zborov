@@ -2,6 +2,8 @@ import {presovView,presovScene} from '../../packages/world/presov-view.js';
 import {shots as gallery} from './presov-views.js';
 import {streetViews,plan} from './presov-plan.js';
 const shots={...gallery,...streetViews};
+const registered=window.parent!==window&&new URLSearchParams(location.search).get('embedded')==='registered';
+if(registered)document.documentElement.classList.add('registered');
 import {distance,stops,walkAt} from './presov-walk.js';
 import {compose} from './assets/scenes/presov.js';
 
@@ -190,7 +192,7 @@ function step(n){
 for(const [i,k] of keys.entries()){
   const v=shots[k],b=document.createElement('button');
   const img=new Image(),number=document.createElement('small'),text=document.createElement('span');
-  img.alt='';img.onerror=()=>img.remove();img.src='presov/'+k+'.jpg';
+  img.alt='';img.onerror=()=>img.remove();if(!registered)img.src='presov/'+k+'.jpg';
   number.textContent=String(i+1).padStart(2,'0');
   const name=document.createElement('strong');name.textContent=v.title;
   text.append(name,v.label);
