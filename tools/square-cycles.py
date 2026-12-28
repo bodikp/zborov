@@ -19,6 +19,21 @@ def light_nave(scene, *args):
         scene.render.resolution_y = round(scene.render.resolution_x / spec['aspect'])
         from cycles_common import use_view
         use_view(scene.camera, spec, spec['aspect'])
+    # Afternoon sun along Alžbetina. The visible sky keeps its
+    # photographic exposure while the diffuse hemisphere fills recesses.
+    if not bpy.data.objects.get('Clerestory 0'):
+        from mathutils import Vector
+        sun = bpy.data.objects['Late morning']
+        sun.rotation_euler = Vector((.84, .44, -.86)).to_track_quat('-Z', 'Y').to_euler()
+        sun.data.energy = 4.25
+        sun.data.angle = .029
+        graph = scene.world.node_tree
+        light = graph.nodes.new('ShaderNodeLightPath')
+        strength = graph.nodes.new('ShaderNodeMapRange')
+        strength.inputs['To Min'].default_value = 2.05
+        strength.inputs['To Max'].default_value = 1.04
+        graph.links.new(light.outputs['Is Camera Ray'], strength.inputs[0])
+        graph.links.new(strength.outputs[0], graph.nodes['Background'].inputs['Strength'])
     if bpy.data.objects.get('Clerestory 0'):
         return
     # The coloured panes have an opaque exterior. Supply approximate
@@ -32,7 +47,8 @@ def light_nave(scene, *args):
         tree.links.new(bs.inputs['Base Color'].links[0].from_socket, bs.inputs.get('Emission Color') or bs.inputs['Emission'])
         bs.inputs['Emission Strength'].default_value = strength
     daylight, warm = (.91, .96, 1.), (1., .74, .47)
-    lights = [(x, 9.5 + (-1 if i % 2 else 1)*3.8, 12.7, 554, daylight, 2.2)
+    # Keep the fill sphere inside the tapering east end, behind the glass.
+    lights = [(x, 9.5 + (-1 if i % 2 else 1)*3.8, 12.7, 554, daylight, .52 if x == 69 else 2.2)
               for i, x in enumerate([21, 28, 34, 42, 48, 55, 62, 69])]
     # Soft pools above and below the two tiers. Keep the fill off the
     # suspended oval and on the side from which the window light enters.
@@ -54,8 +70,12 @@ def light_nave(scene, *args):
     from mathutils import Vector
     openings = [(x, 5.04, 16.8, 318, 2.13, 4.31) for x in (26.3, 30.9, 47.067, 52.8, 58.533)]
     openings += [(x, 13.96, 16.8, 245, 2.13, 4.31) for x in (26.3, 30.9)]
-    openings += [(x, y, 13.6, 209, 1.38, 8.72)
-                 for x, y in [(71.28, 11.79), (72.22, 9.5), (71.28, 7.21), (68.42, 5.81), (65.45, 5.1)]]
+    # A tilted eight-metre rectangle projects its bottom corners through
+    # the polygonal choir. Follow each facet's inward normal in plan.
+    choir = {(71.28, 11.79): (-.69, -.724), (72.22, 9.5): (-1, 0),
+             (71.28, 7.21): (-.69, .724), (68.42, 5.81): (-.339, .941),
+             (65.45, 5.1): (0, 1)}
+    openings += [(x, y, 13.6, 209, 1.38, 8.72) for x, y in choir]
     for i, (x, y, z, power, width, height) in enumerate(openings):
         lamp = bpy.data.lights.new('High window', 'AREA')
         lamp.shape = 'RECTANGLE'
@@ -64,7 +84,11 @@ def light_nave(scene, *args):
         obj = bpy.data.objects.new('Window '+str(i), lamp)
         scene.collection.objects.link(obj)
         obj.location = (x, y, z)
-        target = Vector((x if x < 62 else 64, 9.5, z - 1.6))
+        if (x, y) in choir:
+            dx, dy = choir[x, y]
+            target = Vector((x + dx, y + dy, z))
+        else:
+            target = Vector((x, 9.5, z - 1.6))
         obj.rotation_euler = (target - obj.location).to_track_quat('-Z', 'Y').to_euler()
     scene.render.image_settings.quality = 94
 

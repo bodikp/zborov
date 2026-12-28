@@ -1,0 +1,142 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Group,Raycaster,Vector3} from 'three';
+import {choirStairs} from '../assets/architecture/ke-elisabeth-stairs.js';
+import {sacristy} from '../assets/architecture/ke-elisabeth-sacristy.js';
+import {construction} from '../assets/architecture/batch.js';
+import {southSteps,landingEdges} from '../assets/architecture/ke-elisabeth-steps.js';
+import {elisabethRoof} from '../assets/materials/elisabeth-roof.js';
+
+test('the east street meets the foot of the pierced rail above the lower court',()=>{
+  const batch=construction(),group=new Group();
+  southSteps(batch);
+  landingEdges(batch);
+  batch.finish(group);
+  group.updateMatrixWorld();
+  const x=75.19,z=.87,dx=2.43,dz=9.52,length=Math.hypot(dx,dz);
+  const ray=(t,y,d,dir)=>new Raycaster(
+    new Vector3(x+t*dx+d*dz/length,y,z+t*dz-d*dx/length),dir,0,2
+  ).intersectObject(group);
+  const down=new Vector3(0,-1,0),inward=new Vector3(-dz/length,0,dx/length);
+  for(const i of [3,10,17]){
+    const t=(i+.5)/21;
+    assert(Math.abs(ray(t,1,.46,down)[0].point.y)<.001);
+    assert(Math.abs(ray(t,1,-.46,down)[0].point.y+.9)<.001);
+    assert(ray(t,.84,.46,inward).length);
+    assert.equal(ray(t,.38,.46,inward).length,0);
+    assert(ray(t,-.39,.46,inward).length);
+  }
+});
+
+test('the cross and three-dot shield alternate on the same course',()=>{
+  const n=512,field=()=>new Uint8ClampedArray(n*n*4);
+  const {rgb}=elisabethRoof({n,rgb:field(),normal:field(),ormh:field()});
+  const sample=(u,v)=>{
+    const i=4*(Math.round(n*(v+.51)/60)*n+Math.round(n*(u+(v%2)*.5)/96));
+    return rgb.slice(i,i+3);
+  };
+  for(const [u,v] of [[0,24],[0,31],[2,33],[3,29]])assert(Math.min(...sample(u,v))>140);
+  const [r,,b]=sample(48,31);
+  assert(b>r);
+  const [gold,,blue]=sample(46,32);
+  assert(gold>blue*2);
+});
+
+test('cathedral ashlar keeps the original tower lining independent',async()=>{
+  const {civicLibrary}=await import('../assets/materials/civic.js');
+  const {partAt}=await import('../assets/architecture/batch.js');
+  const batch=construction({exteriorFinishes:name=>name==='dressedCourse'});
+  const wall=(path,z)=>{
+    batch.part('cathedral.'+path);
+    batch.quad('dressedCourse',0xffffff,[0,0,z],[4.8,0,z],[4.8,4,z],[0,4,z]);
+  };
+  wall('exterior.apse',0);
+  wall('interior.tower.sigismund',1);
+  wall('exterior.west',2);
+  const group=new Group(),library=civicLibrary();
+  group.name='St Elisabeth';
+  batch.finish(group);
+  try{
+    library.apply(group);
+    const [outer,inner]=group.children;
+    assert.equal(group.children.length,2);
+    assert.equal(partAt({object:outer,faceIndex:2}),'cathedral.exterior.west');
+    assert.equal(partAt({object:inner,faceIndex:0}),'cathedral.interior.tower.sigismund');
+    assert.notEqual(outer.material.map,inner.material.map);
+    assert.equal(inner.material.map.image.width,512);
+    for(const [m,repeat] of [[outer,.25],[inner,1]]){
+      assert.equal(m.geometry.attributes.uv.getX(1),repeat);
+    }
+  }finally{
+    library.dispose();
+  }
+});
+
+test('the wide west bay beside the south porch ends in an unpaired light',async()=>{
+  const {southAisleBay}=await import('../assets/architecture/ke-elisabeth-bays.js');
+  const {elevation,wall}=await import('../assets/architecture/stonework.js');
+  const batch=construction(),group=new Group(),width=Math.hypot(5.62,.11);
+  southAisleBay(elevation(batch),elevation(batch,wall(0,-1,Math.PI)),width,3);
+  batch.finish(group);
+  group.updateMatrixWorld();
+  const probe=u=>new Raycaster(new Vector3(width*(u/5-.5),12.94,1),new Vector3(0,0,-1),0,1.2)
+    .intersectObject(group);
+  assert(probe(2).length&&probe(4).length);
+  for(let j=0;j<5;j++)assert.equal(probe(j+.5).length,0);
+});
+
+test('the axial choir window carries fourteen panels and thirteen saddle bars on each light',async()=>{
+  const {choirFacet}=await import('../assets/architecture/ke-elisabeth-choir.js');
+  const {elevation}=await import('../assets/architecture/stonework.js');
+  const batch=construction(),group=new Group();
+  batch.part('cathedral.exterior.apse');
+  choirFacet(batch,elevation(batch),4,3.54,73.4,-11.27);
+  batch.finish(group);
+  const probe=(x,y)=>new Raycaster(new Vector3(x,y,1),new Vector3(0,0,-1),0,2)
+    .intersectObject(group)[0];
+  const h=(19.948-2.375-5.02)/14;
+  for(let j=0;j<14;j++){
+    for(const k of [-1,0,1]){
+      const x=.679*k;
+      assert.match(probe(x,5.02+h*(j+.5)).object.name,/ · glass$/);
+      if(j)assert.match(probe(x,5.02+h*j).object.name,/ · metal$/);
+    }
+  }
+  assert.match(probe(0,4.76).object.name,/ · bandStone$/);
+});
+
+test('choir stair faces follow the mapped plans and carry open lanterns under solid caps',()=>{
+  const batch=construction(),group=new Group();
+  choirStairs(batch);
+  batch.finish(group);
+  group.updateMatrixWorld();
+  for(const [x,z,X,Z] of [[62.71,-15.18,62.16,-14.29],[61.52,-4.19,62.41,-4.17]]){
+    const inward=new Vector3(z-Z,0,X-x).normalize();
+    const probe=y=>new Raycaster(new Vector3((x+X)/2,y,(z+Z)/2)
+      .addScaledVector(inward,-.5),inward,0,.9).intersectObject(group);
+    assert(Math.abs(probe(14)[0].distance-.5)<.001);
+    assert.equal(probe(24).length,0);
+    for(const sign of [-1,1]){
+      const origin=new Vector3((x+X)/2,24,(z+Z)/2).addScaledVector(inward,.43);
+      assert(new Raycaster(origin,new Vector3(0,sign,0),0,1.5).intersectObject(group).length);
+    }
+  }
+});
+
+test('the blocked sacristy bays have two vents below six open arches',()=>{
+  const batch=construction(),group=new Group();
+  sacristy(batch);
+  batch.finish(group);
+  group.updateMatrixWorld();
+  const posts=[[68.54,-21.14],[64.55,-21.09],[60.055,-21.165]];
+  for(let i=1;i<posts.length;i++){
+    const [x,z]=posts[i-1],[X,Z]=posts[i],width=Math.hypot(X-x,Z-z);
+    const ray=(u,y)=>new Raycaster(new Vector3((x+X)/2-u,y,-24),new Vector3(0,0,1),0,4)
+      .intersectObject(group);
+    assert.match(ray(0,8.22)[0].object.name,/metal$/);
+    assert.match(ray(0,7.75)[0].object.name,/dressedCourse$/);
+    const pitch=(width-.67)/3;
+    for(const j of [-1,0,1])assert.equal(ray(j*pitch,12.45).length,0);
+    for(const j of [-.5,.5])assert(ray(j*pitch,12.45).length);
+  }
+});

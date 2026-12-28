@@ -19,7 +19,7 @@ Judge the whole cathedral and its setting as they would appear in 2026, inside a
 
 ## Source selection
 
-[Selection](evidence.json) · [Review](review.md) · [Matched views](cameras.json) · [Fit quality](registration.md) · [North section](north-section.md) · [West stair and pulpit](west-stair-and-pulpit.md) · [Skyline and porch](skyline-and-porch.md) · [Nave floor](nave-floor.md) · [West gallery](west-gallery.md) · [Model](asset.json)
+[Selection](evidence.json) · [Review](review.md) · [Matched views](cameras.json) · [Fit quality](registration.md) · [North section](north-section.md) · [West stair and pulpit](west-stair-and-pulpit.md) · [Skyline and porch](skyline-and-porch.md) · [Nave floor](nave-floor.md) · [West gallery](west-gallery.md) · [South and west elevations](south-and-west.md) · [Model](asset.json)
 
 The selection records each use and its limits. Only the listed comparison cameras support overlay. The targets above guide the next review.
 
@@ -76,6 +76,13 @@ The selection records each use and its limits. Only the listed comparison camera
 | Oratory and stair front | KE-WM-41185465 KE-WM-11314964 KE-WM-11355024 | Model the statue and ironwork beside the faceted stair. Return the aisle roof at the transept. | Multiple sides, no measured section. | Verify landing strips, upper destination and inscription. |
 | Chancel fittings | KE-WM-43587403 KE-WM-43591043 KE-DSA-09 | Place the clustered stone sacrament house on the north of the chancel steps. | Clear in two scales. | Check the height and hidden return from the north aisle. |
 | South overlap | MP-180 MP-182 MP-183 KE-WM-8540696 KE-WM-11372359 KE-WM-10959273 | Use the measured chapel axis and ridge. Fit both buildings in the two street views. | Strong on the nave pitches. | Check the belfry and western porch, where the grid misses narrow details. |
+| Matthias Tower | MP-180 MP-182 MP-183 KE-WM-10916088 KE-WM-27300315 KE-WM-56577812 KE-WM-57760237 KE-WM-25282218 | Recess the two openings, divide the south light with a transom and step the supports up to an octagonal gallery. | Clear on the visible faces and tip height. | Measure the gallery setback and roof break. |
+| South aisle | MP-180 KE-WM-192132 KE-WM-11372359 KE-WM-8189793 KE-WM-25282218 KE-WM-53530624 KE-WM-54777435 | Raise the sills, close the short western return and follow the southeast folds. | Strong on the window sequence. | The [sill check](south-and-west.md) shows residual horizontal displacement. |
+| West gable and window | KE-WM-11314642 KE-WM-11395408 KE-WM-57760237 KE-WM-43599052 KE-WM-62898223 | Pair two high and two low blind arches below three roundels. Carry four glazed lights through to the loft. | Strong on counts and arrangement. | Confirm the depth of the reveal and space behind the rail. |
+| South transept and apse | MP-180 KE-WM-8189793 KE-WM-3915086 KE-WM-54777435 KE-WM-53530624 | Centre one high window on the arm and one on the projecting porch. Split the straight choir wall beside the stair, then turn the buttresses toward mapped tips. | Strong on setbacks and opening count. Heights and depth of the stair lantern are estimates. | Check the arch crowns against a measured exterior section and resolve the lower infill visible from inside. |
+| North and west approaches | MP-180 KE-WM-139698967 KE-WM-11314642 KE-WM-80649081 KE-WM-11395408 | Raise the stair over the north clock bay, leaving the northwest window clear. Recess the belfry lights, carry the three north figures on projecting shafts and set the west doors under straight lintels. | Silhouette and openings visible from several directions. | Confirm the depth of the screen and the clock hoods. |
+| South landing | MP-180 KE-WM-3915086 KE-WM-25282218 KE-WM-73485574 | Turn the five steps around the choir and return the pierced rail along the street. | The nosings follow the mapped footprint with a provisional 0.90 m drop. | Check the grade beyond the foot of the stair. |
+| Street details | KE-WM-53024365 KE-WM-11083245 KE-WM-139698967 KE-WM-192132 KE-WM-11314642 | Branch the iron straps from the two outer jambs. Vary the five stone figures and separate the older tower masonry from pale repairs. | The arrangement is clearer than the carving or original colour. | Compare close views under overcast light. |
 
 ## Review
 

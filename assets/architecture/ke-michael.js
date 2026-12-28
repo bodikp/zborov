@@ -24,6 +24,13 @@ function flank(g,w){
     g.arch('glass',0x253039,breadth*.241*s,4.98,.164,breadth*.44,7.178,.977,.087,edge);
   }
   for(let i=1;i<11;i++)g.pane('metal',iron,0,4.98+i*.622,.231,breadth,.032);
+  for(const s of [-1,1]){
+    const hood=t=>[s*(breadth*.5+.228)*(2*Math.cos(t*pi/3)-1),11.368+2.627*Math.sin(t*pi/3)];
+    moulding(g,ashlar,lime,hood,.277,.049,16);
+    const branch=t=>[s*.081*breadth*Math.sin(t*pi),11.389+.625*t];
+    moulding(g,ashlar,edge,branch,.288,.037,12);
+    g.box(ashlar,stone,s*(breadth*.5+.168),11.365,.244,.302,.132,.338);
+  }
   g.box(ashlar,stone,0,8.266,.264,.117,6.663,.215);
   g.ring(ashlar,edge,0,12.437,.26,.358,.095,20);
 }

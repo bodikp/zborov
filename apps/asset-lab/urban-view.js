@@ -31,7 +31,7 @@ function localReflection(material,eye,radius){
 
 // All cameras share this one set of meshes. Update the static shadow map
 // only when a layer changes. An idle study has no animation loop.
-export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVector=[143,189,132],sky=false,postprocess}){
+export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVector=[143,189,132],sky=false,postprocess,environmentIntensity=.28,fill=sky?1.32:1.84,haze=0,polar=.63}){
   const renderer=new T.WebGLRenderer({canvas,antialias:true});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
   renderer.toneMapping=T.ACESFilmicToneMapping;
@@ -42,12 +42,13 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
   renderer.shadowMap.needsUpdate=true;
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(48,4/3,.075,800);
   scene.background=new T.Color(0xc9d8df);
+  if(haze)scene.fog=new T.FogExp2(0xcdd6db,haze);
   let backdrop,disposed=false;
   const ready=sky?urbanSky().then(texture=>{
     if(disposed){texture?.dispose();return}
     if(!texture){refreshProbe=true;draw();return}
     scene.background=scene.environment=backdrop=texture;
-    scene.environmentIntensity=.28;
+    scene.environmentIntensity=environmentIntensity;
     refreshProbe=true;
     draw();
   }):Promise.resolve();
@@ -63,12 +64,24 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
   sun.position.copy(sun.target.position).add(new T.Vector3(...sunVector));
   const model=compose();
   model.group.updateMatrixWorld();
-  scene.add(...lights,sun,sun.target,new T.HemisphereLight(0xf7f7ff,0xcab8a2,sky?1.32:1.84),model.group);
+  scene.add(...lights,sun,sun.target,new T.HemisphereLight(0xf7f7ff,0xcab8a2,fill),model.group);
   const controls=new OrbitControls(camera,canvas);
   controls.minDistance=.45;
   controls.maxDistance=310;
-  controls.maxPolarAngle=Math.PI*.63;
+  controls.maxPolarAngle=Math.PI*polar;
+  function pose(view){
+    camera.position.fromArray(view.eye);
+    camera.fov=view.fov;
+    camera.updateProjectionMatrix();
+    controls.target.fromArray(view.target);
+    controls.update();
+    draw();
+  }
   const effect=postprocess?.(renderer),display=effect||renderer;
+  // Keep at most one submitted walk frame in flight. A software WebGL
+  // backend can otherwise queue seconds of old poses behind a pause.
+  const gl=renderer.getContext();
+  let fence;
   // Capture the street across from the glazing. Reuse it while orbiting.
   // The glass must stay out of the capture to avoid sampling its own target.
   let frame,shift=0,refreshProbe=!sky;
@@ -108,11 +121,16 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
     if(canvas.hidden||frame)return;
     frame=requestAnimationFrame(()=>{
       frame=null;
-      if(!canvas.hidden){
-        reflect();
-        model.foliage?.select(camera);
-        display.render(scene,camera);
+      if(canvas.hidden||disposed)return;
+      if(fence){
+        if(gl.clientWaitSync(fence,0,0)===gl.TIMEOUT_EXPIRED){draw();return}
+        gl.deleteSync(fence);
+        fence=null;
       }
+      reflect();
+      model.foliage?.select(camera);
+      display.render(scene,camera);
+      if(sky)fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
     });
   }
   function resize(){
@@ -149,6 +167,7 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
       sun.position.copy(sun.target.position).add(new T.Vector3(...(afternoon?[-154,125,103]:sunVector)));
       updateLayers();
     },
+    pose,
     // For a street walk update the eye and bearing without orbiting,
     // resizing the drawing buffer or rebuilding shadows on every step.
     stand(view){
@@ -187,6 +206,7 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
     dispose(){
       disposed=true;
       if(frame)cancelAnimationFrame(frame);
+      if(fence)gl.deleteSync(fence);
       observer.disconnect();controls.dispose();
       canvas.removeEventListener('webglcontextlost',onLoss);
       for(const probe of probes.values())probe.renderTarget.dispose();

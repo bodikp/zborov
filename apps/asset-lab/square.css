@@ -78,3 +78,8 @@ aside .eyebrow{padding:4px 0 12px}
   #mapPlan{max-width:370px;margin:auto}
   #samples{font-size:14px;gap:18px 12px}
 }
+.walk{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;padding:12px 0}
+.walk input{flex:1 1 110px;min-width:70px;accent-color:var(--ink)}
+.walk button,.walk select{font:inherit;border:1px solid #a5ada7;background:var(--paper);color:inherit;padding:.5em .75em;border-radius:8px;cursor:pointer}
+.walk button{min-width:5rem;color:white;background:#275445}
+.walk output{min-width:3.4em;font-variant-numeric:tabular-nums}

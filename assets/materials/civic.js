@@ -1,5 +1,8 @@
 // Additional metric finishes for urban and ecclesiastical architecture.
 // Keep asset-specific pigment in the geometry, except for the glazed mosaic.
+import {choirGlass} from './elisabeth-choir-glass.js';
+import {ashlarRepeat,elisabethMasonry} from './elisabeth-masonry.js';
+import {elisabethRoof} from './elisabeth-roof.js';
 import {glassField,heraldicField} from './painted-glass.js';
 import {createRegistry} from '../../packages/catalogue/registry.js';
 import {makeTile} from './tile.js';
@@ -48,7 +51,7 @@ export function civicTile(key,n=256){
   const {rgb,ormh,normal}=tile;
   // A 24 × 24 field of overlapping scales. Staggered courses meet across
   // tile boundaries. The coloured lozenges repeat every twelve columns.
-  const glaze=[0x914e38,0x864832,0xb76c44,0xd29a49,0x46505b,0xeadcb0];
+  const glaze=[0xa8532d,0x9a4825,0xbf6a36,0xe69f34,0x303752,0xffefcf];
   const jewels=[0x731e20,0x354e89,0xb17027,0xc84923,0x296255,0x6c3c71];
   const edge=t=>Math.min(fract(t),1-fract(t));
   const wrap=(x,n)=>(x%n+n)%n;
@@ -102,12 +105,17 @@ export function civicTile(key,n=256){
       ormh[i]=pit?160:252;ormh[i+1]=159+53*noise+36*bloom;ormh[i+2]=pit?102:132+8*noise;
     }else if(key==='dressedCourse'){
       // Sixteen courses, irregular bond and occasional iron-rich blocks.
-      const b=v*16,row=Math.floor(b),a=u*7+rand(row,51),col=Math.floor(a)%7;
+      const b=v*12,row=Math.floor(b),count=5+Math.floor(rand(row,12)*3);
+      const a=u*count+rand(row,51),col=Math.floor(a)%count;
       const vein=.05*Math.sin(2*Math.PI*(4*u+9*v)+.8*Math.sin(12*Math.PI*u));
-      const tone=rand(col,row),seam=Math.min(edge(a)*.686,edge(b)*.3);
+      const tone=rand(col,row),seam=Math.min(edge(a)*4.8/count,edge(b)*.4);
       const pore=rand(x,y);
-      base=tone<.1?0xbebabb:tone<.32?0xe0d3c4:tone<.65?0xe5dcd3:0xf7f2ed;
-      light=(.95+vein+.087*(tone-.5)+.098*(pore-.5))*(seam<.007?.8:seam<.014?.93:1);
+      // Dressed grey, buff and rusty replacement blocks. The pitting
+      // follows the grain, while runoff crosses successive courses.
+      const streak=stoneNoise(u*19,v*3)+.48*stoneNoise(u*57,v*6);
+      const mineral=stoneNoise(u*33+col,v*27+row);
+      base=tone<.045?0xb6b0a7:tone<.109?0xd4b599:tone<.31?0xcccaca:tone<.68?0xe6dcd1:0xf8f2ea;
+      light=(.952+vein+.17*mineral+.143*streak+.117*(pore-.5))*(seam<.006?.61:seam<.015?.85:1);
       if(pore>.979)light*=.72;
       normal[i]=128+(edge(a)<.024?(fract(a)<.5?-39:39):12*(rand(y,x)-.5));
       normal[i+1]=128+(edge(b)<.05?(fract(b)<.5?-44:44):13*(pore-.5));
@@ -188,6 +196,18 @@ export function civicTile(key,n=256){
       light*=(.84+.21*sample)*(rim?.52:.85+.15*t);
       normal[i]=128+18*f;normal[i+1]=rim?63:137;normal[i+2]=rim?237:254;
       ormh[i]=rim?128:247;ormh[i+1]=146+sample*66;ormh[i+2]=rim?103:141;
+    }else if(key==='graniteSetts'){
+      // Small split setts. Break the straight joint at chipped corners.
+      const b=v*11,row=Math.floor(b),a=u*9+.5*(row%2)+.038*Math.sin(2*Math.PI*b);
+      const fleck=rand(x+5,y),tone=rand(Math.floor(a)%9,row);
+      const joint=Math.min(edge(a),edge(b),.72*(edge(a)+edge(b))-.041)+.029*(fleck-.5);
+      base=tone<.22?0xa5a2a1:tone<.48?0xc8c1b5:tone<.79?0xbabab8:0xede4d7;
+      light=(.97+.22*(fleck-.5))*(joint<.032?.38:joint<.093?.76:1);
+      ormh[i]=joint<.034?114:249;ormh[i+1]=joint<.052?242:158+72*fleck;
+      ormh[i+2]=joint<.04?71:132+14*tone;
+      normal[i]=128+(edge(a)<.089?(fract(a)<.5?-55:55):28*(fleck-.5));
+      normal[i+1]=128+(edge(b)<.089?(fract(b)<.5?-55:55):22*(tone-.5));
+      normal[i+2]=joint<.089?241:254;
     }else if(key==='patinatedSheet'){
       const bloom=Math.sin(31.42*u+2*Math.sin(v*6.283))*Math.sin(12.566*v+Math.sin(u*25.13));
       base=bloom>.24?0x689789:0x3d706d;
@@ -209,14 +229,42 @@ export function civicLibrary(){
   const regular=finishLibrary(),cache=new Map();
   function apply(group){
     for(const mesh of group.children){
-      const key=mesh.name.split(' · ').at(-1),def=civicFinishes[key];
+      const name=mesh.name.split(' · ').at(-1);
+      const exteriorGlass=name==='glass'&&['St Elisabeth','St Michael'].includes(group.name);
+      const key=exteriorGlass?'leadedLight':name,def=civicFinishes[key];
       if(!def)continue;
-      if(!cache.has(key))cache.set(key,surfaceMaps(civicTile(key,def.size??256)));
+      const mosaic=group.name==='St Elisabeth'&&key==='glazedScale';
+      const ashlar=mesh.geometry.userData.exteriorFinish&&key==='dressedCourse'&&group.name==='St Elisabeth';
+      const choir=exteriorGlass&&mesh.geometry.userData.exteriorFinish;
+      const recipe=choir?'choirGlass':mosaic?'elisabethRoof':ashlar?'elisabethMasonry':key;
+      const repeat=ashlar?ashlarRepeat:def.repeat;
+      if(!cache.has(recipe)){
+        let tile;
+        if(choir)tile=choirGlass();
+        else if(ashlar)tile=elisabethMasonry();
+        else if(mosaic)tile=elisabethRoof(makeTile(def.base,{n:1024,seed:317}));
+        else tile=civicTile(key,def.size??256);
+        cache.set(recipe,surfaceMaps(tile));
+      }
       const uv=mesh.geometry.attributes.uv;
-      if(def.repeat!==span/1000)for(let i=0;i<uv.array.length;i++)uv.array[i]*=span/(1000*def.repeat);
+      if(repeat!==span/1000)for(let i=0;i<uv.array.length;i++)uv.array[i]*=span/(1000*repeat);
       const m=mesh.material;
       m.userData.finishId=def.id;
-      Object.assign(m,cache.get(key));
+      Object.assign(m,cache.get(recipe));
+      if(exteriorGlass){
+        // Reflections with a subdued lead network seen from outside.
+        // Leave the illuminated, inward-facing panels independent.
+        if(choir){
+          m.color.setScalar(1.24);
+          m.normalScale.setScalar(.7);
+          m.roughness=.39;
+          continue;
+        }
+        m.color.setScalar(1.45);
+        m.normalScale.setScalar(.31);
+        m.roughness=.49;
+        continue;
+      }
       if(def.glow){
         m.emissive.set(0xffffff);m.emissiveIntensity=def.glow;m.emissiveMap=m.map;
       }

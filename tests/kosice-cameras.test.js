@@ -268,6 +268,41 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
         assert.equal(partAt(hit),cathedralId+'.exterior.nave.'+suffix);
       }
     }
+    // The narrow window belongs to the projecting south porch. The
+    // main transept light sits farther out, over the centre of the vault.
+    for(const sign of [-1,1]){
+      const sideAt=z=>new Raycaster(new Vector3(38+sign*8,17.28,z),new Vector3(-sign,0,0))
+        .intersectObject(church)[0];
+      const porch=sideAt(9.47),arm=sideAt(1.205);
+      for(const pane of [porch,arm]){
+        assert.equal(partAt(pane),cathedralId+'.exterior.transept.south.clerestory');
+        assert.match(pane.object.name,/ · glass$/);
+      }
+      assert(sign*(arm.point.x-porch.point.x)>1.4);
+      assert.match(sideAt(3.71).object.name,/ · dressedCourse$/);
+    }
+    // Solid western half beside the stair. The dividing buttress
+    // projects as far south as the one on the first turn of the apse.
+    const choirFace=(x,y)=>new Raycaster(new Vector3(x,y,0),new Vector3(0,0,-1))
+      .intersectObject(church)[0];
+    assert.match(choirFace(62.98,13).object.name,/ · dressedCourse$/);
+    assert.match(choirFace(65.33,13).object.name,/ · glass$/);
+    for(const x of [63.75,67.06])assert(Math.abs(choirFace(x,2).point.z+1.95)<.12);
+    // West elevation in KE-WM-57760237. Four lights alternate with
+    // three mullions. The four arches above them have masonry behind.
+    const atWestFront=(u,y)=>new Raycaster(new Vector3(12,y,-9.5+u),new Vector3(1,0,0),0,6)
+      .intersectObject(church)[0];
+    for(let i=-3;i<=3;i++){
+      const hit=atWestFront(i*.555,17.13);
+      assert.equal(partAt(hit),cathedralId+'.exterior.west.window');
+      assert.match(hit.object.name,i%2?/ · glass$/:/ · carvedStone$/);
+      assert(hit.point.x>16.3);
+    }
+    for(const u of [-3.12,-1.1,1.1,3.12]){
+      const hit=atWestFront(u,25.013);
+      assert.equal(partAt(hit),cathedralId+'.exterior.west.gable');
+      assert.match(hit.object.name,/ · dressedCourse$/);
+    }
     // The low north dial projects beyond the tower. The two stages on
     // each side of the west gable must remain open through the wall.
     const clock=new Raycaster(new Vector3(20,13.786,-32),new Vector3(0,0,1)).intersectObject(church);
@@ -557,14 +592,28 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
       const ray=new Raycaster(new Vector3(44.56,y,-13.7),new Vector3(1,0,0),0,.74);
       assert.equal(ray.intersectObject(church).length,0,'blocked landing at '+y);
     }
-    // At the turn of the south aisle the square vault previously broke
-    // through the exterior. Check several points just below the cornice.
+    // Two bays flank each side of the porch. The narrow return against
+    // Matthias stays blind. The other sills sit above the plinth course.
+    const atSouthWall=(x,y)=>new Raycaster(new Vector3(x,y,15),new Vector3(0,0,-1))
+      .intersectObject(church)[0];
+    for(const x of [26.51,31.6,44.63,48.7]){
+      const plinth=atSouthWall(x,3),light=atSouthWall(x,6.13);
+      assert.match(plinth.object.name,/ · dressedCourse$/);
+      assert.match(light.object.name,/ · glass$/);
+      assert(plinth.point.z-light.point.z>.4);
+    }
+    assert.match(atSouthWall(23.86,6.13).object.name,/ · dressedCourse$/);
+    for(const [x,z] of [[28.8,13.29],[46.53,13.18]])assert(Math.abs(atSouthWall(x,3).point.z-z)<.02);
+    // The vault once broke through the southeast wall. At the original
+    // three pixels we now see the stair turret and a carved pier in front.
     const south=views.find(v=>v.id==='KE-WM-192132'),lens=new PerspectiveCamera();
     place(lens,cathedral,south.pose,south.aspect);
-    for(const [x,y] of [[595,379],[587,377],[590,381]]){
+    for(const [x,y,part] of [[595,379,'apse.stair-turrets'],[587,377,'aisles'],[590,381,'aisles']]){
       const ray=new Raycaster();
       ray.setFromCamera({x:2*x/704-1,y:1-2*y/528},lens);
-      assert.match(ray.intersectObject(church)[0].object.name,/dressedCourse|bandStone/);
+      const [hit]=ray.intersectObject(church);
+      assert.equal(partAt(hit),cathedralId+'.exterior.'+part);
+      assert.match(hit.object.name,/dressedCourse|bandStone|carvedStone/);
     }
     // The sloping aisle roof used to enter the oratory bay. The upper
     // doorway should see the recessed tympanum, and a ray through the
@@ -911,7 +960,10 @@ for(const [round,count] of [[32,40],[41,41],[57,41],[70,41]])test('the round '+r
     const rows=report.split('## Additional and historical photographs')[1];
     const evidence=readFileSync(new URL('../places/sk/localities/kosice/landmarks/ke-elisabeth/2026/evidence.json',import.meta.url),'utf8');
     const support=JSON.parse(evidence).sources.filter(s=>s.use==='support'||s.use==='context');
-    const reviewed=support.filter(s=>s.id.startsWith('KE-'));
+    // These three details first entered the selection after checkpoint 70.
+    const later=['KE-WM-27300315','KE-WM-56577812','KE-WM-57760237'];
+    for(const id of later)assert(support.some(s=>s.id===id&&s.use==='support'),id);
+    const reviewed=support.filter(s=>s.id.startsWith('KE-')&&!later.includes(s.id));
     assert.equal(reviewed.length,57);
     for(const {id} of reviewed)assert(rows.includes(id),id);
   }

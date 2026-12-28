@@ -440,3 +440,41 @@ export function piercedLozenge(f,x,y,z,w,h,depth,stone=0xd9d0c3){
     }
   }
 }
+
+// A pair of crossing bows and a cusped inner edge. In the south gallery
+// the space between the foils and the bows is open at the four corners.
+// Carry a hollow and a fine fillet along the full depth of each cusp.
+export function openQuatrefoil(f,x,y,z,width,height,depth,colour){
+  const {sin,cos,PI}=Math;
+  const stone='carvedStone',unit=Math.min(width,height);
+  const path=(k,t)=>{
+    // Two pointed half-lobes meet on each cardinal axis. Pull the
+    // diagonal tips back into the opening, leaving a short stone spur.
+    const a=k*PI/2,u=t<.5?2*t:2-2*t,sign=t<.5?-1:1;
+    const p=.194+.258*u*(2-u),q=sign*(.194+.108*u-.302*u*u);
+    return [x+width*(p*cos(a)-q*sin(a)),y+height*(p*sin(a)+q*cos(a))];
+  };
+  const profile=[[.043,0],[-.022,0],[-.022,.72],[-.014,.86],[.004,.91],
+    [.009,1],[.027,1],[.03,.89],[.043,.78],[.043,0]];
+  const ring=(k,i)=>{
+    const t=i/12,[u,v]=path(k,t),[a,b]=path(k,Math.max(0,t-.001)),[c,d]=path(k,Math.min(1,t+.001));
+    const r=unit/Math.hypot(c-a,d-b);
+    return profile.map(([w,h])=>[u+r*w*(d-b),v-r*w*(c-a),z+depth*h]);
+  };
+  for(let k=0;k<4;k++){
+    let prev=ring(k,0);
+    for(let i=1;i<=12;i++){
+      const next=ring(k,i);
+      for(let j=1;j<profile.length;j++)
+        f.quad(stone,colour,prev[j-1],prev[j],next[j],next[j-1],j===2?.64:.94);
+      prev=next;
+    }
+    const [u,v]=path(k,0);
+    f.box(stone,colour,u,v,z+.48*depth,.061*unit,.061*unit,depth);
+  }
+  for(const s of [-1,1]){
+    const sweep=t=>[x+width*(t-.5),y+s*.486*height*sin(PI*t)];
+    moulding(f,stone,colour,sweep,z+.63*depth,.042*unit,18);
+    moulding(f,stone,colour,sweep,z+.89*depth,.019*unit,18);
+  }
+}
