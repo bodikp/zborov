@@ -67,3 +67,9 @@ Revision 623e2e8 uses [Poly Haven Urban Street 02](https://polyhaven.com/a/urban
 ### Follow-up comparisons
 
 The reviewer revisited the carriage at 3e03f6b. This revision uses the upward shaft line in Fortepan 22953 as a guide, with the existing turntable, tapered spokes, a flat timber rim and iron band. This supersedes the level shafts in 28792be. The same clip check passed again. The independent photo check of the Octavia used the 2014 TDI side view after dc5c991. On the 920-pixel inspection image the near hubs are about 390 pixels apart and the glass band above the rear door handle about 56 pixels high. The 600-pixel side render spans about 286 and 33 pixels respectively. The ratios are about 0.14 and 0.12. This is a diagnostic of a shallow opening, with uncorrected perspective and no claim of a factory dimension.
+
+### Standard front-drive Combi
+
+LS-OCTAVIA-MY17 gives the change in length in the exterior section and rear track in the chassis section. For the earlier standard 1.4 TSI estate use 4667 − 8 = 4659 mm and 1540 − 20 = 1520 mm respectively. The other rear axle group was 1512 mm. The working model measures 4658 mm over the assembled geometry including plates, with rear hub centres 1520 mm apart. These two checks do not constrain the curvature of the roof or identify the wheel option. The mirror caps, alloy blades, glass openings and panel folds remain visual approximations.
+
+Run `python tools/fit-octavia.py --side` to estimate the LS-OCTAVIA-2014 camera from the two hubs and eight tyre extremities at 920 × 518. A 28 mm equivalent focal length gives a prior of 716 pixels. Both hubs fit within one pixel, with up to 2.8 pixels of error per coordinate on the tyre edges. These are training residuals. The roof and glass are excluded from the fit, but the photograph now informs the geometry. The rear three-quarter fit without flags uses different landmarks and a different specimen. Neither comparison is independent validation.

@@ -93,8 +93,12 @@ for u in [0,.022,.12,.38,.68,.87,.964,.996,1]:
         q=abs(i)/16
         ridge= .019 if abs(q-(.625-.1875*u))<.04 else 0
         x=.941+u*1.388
-        d=.862-.094*(max(0,x-2.0055)/.324)**2
-        y=.938-.116*u**3+.044*(1-q*q)*(1-.67*u)+ridge+.008*(1-q)**7
+        d=.862-.049*(max(0,x-2.0055)/.324)**2
+        # Hold the outer corner on the wing pressing as the bonnet rolls
+        # under at the leading edge. Only the central spine rises above it.
+        edge=.938-.116*(max(0,x-1.8085)/.521)**2
+        centre=.938-.116*u**3+.033*(1-q*q)*(1-.67*u)+ridge+.008*(1-q)**7
+        y=centre+(edge-centre)*q**6
         row.append((x,y,d*i/16))
     rows.append(row)
 grid('octavia_bonnet',rows,(.55,.612,.672),gauge=.009)

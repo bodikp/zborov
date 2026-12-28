@@ -995,6 +995,22 @@
       "credit": "Vauxford, Wikimedia Commons",
       "license": "CC BY-SA 4.0. Reference only. No image redistributed.",
       "notes": "Companion to the SE L rear view. Same specimen and previously available in the fleet research, so only a secondary check on front fascia and lamps."
+    },
+    {
+      "id": "LS-OCTAVIA-MY17",
+      "type": "reference",
+      "title": "ŠKODA OCTAVIA: bestseller with a comprehensive upgrade",
+      "source": "https://cdn.skoda-storyboard.com/2017/01/170110-%C5%A0KODA-OCTAVIA-Press-kit.pdf",
+      "date": "2017-01-10",
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "object.vehicle.octavia"
+      ],
+      "credit": "ŠKODA AUTO",
+      "license": "Reference only. No media redistributed.",
+      "notes": "The 2017 Combi grew 8 mm to 4667 mm, giving 4659 mm before the facelift. The 1540 mm rear track grew 20 mm for the standard group up to 110 kW, giving 1520 mm. Exclude the separate 1512 mm group (top TSI, 4×4 and G-TEC). Do not transfer the revised lights or bumpers."
     }
   ]
 }

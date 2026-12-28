@@ -90,14 +90,14 @@ export function buildVehicle(key,moving=false){
         const tail=1-T.MathUtils.smoothstep(x,-2.38,-1.684);
         const bottom=1-T.MathUtils.smoothstep(y,.17,.56);
         const noseFall=.081*T.MathUtils.smoothstep(x,1.08,2.24)*T.MathUtils.smoothstep(y,.354,.801);
-        const crownDrop=.079*T.MathUtils.smoothstep(y,1.14,1.42)*T.MathUtils.smoothstep(x,-.61,.19);
-        const roofDrop=.045*T.MathUtils.smoothstep(y,1.16,1.46)*aft;
-        const rearGlass=.065*T.MathUtils.smoothstep(y,.83,.978)*tail;
+        const crownDrop=.025*T.MathUtils.smoothstep(y,1.14,1.42)*T.MathUtils.smoothstep(x,-.61,.19);
+        const roofDrop=.032*T.MathUtils.smoothstep(y,1.16,1.46)*aft;
+        const rearGlass=.039*T.MathUtils.smoothstep(y,.83,.978)*tail;
         pos.setY(i,pos.getY(i)+t*(.021+.067*aft)+bottom*(.068+.053*tail)-crownDrop-roofDrop-rearGlass-noseFall);
         z*=1-.085*tail*(.54+.46*T.MathUtils.smoothstep(y,.49,.956));
-        x+=tail*(.071+.061*T.MathUtils.smoothstep(y,.53,.958));
-        if(x>1.91)x-=.113*T.MathUtils.smoothstep(x,1.91,2.36);
-        x-=.159*T.MathUtils.smoothstep(y,1.074,1.42)*T.MathUtils.smoothstep(x,-.82,.12);
+        x+=tail*(.044+.047*T.MathUtils.smoothstep(y,.53,.958));
+        if(x>1.91)x-=.051*T.MathUtils.smoothstep(x,1.91,2.36);
+        x-=.039*T.MathUtils.smoothstep(y,1.074,1.42)*T.MathUtils.smoothstep(x,-.82,.12);
         pos.setX(i,x);
         pos.setZ(i,z);
         // Carry the front and rear skins, light housings and trim round
@@ -138,12 +138,15 @@ export function buildVehicle(key,moving=false){
     }
   }
   let joint='';
+  // Wheel geometry must stay circular even in the unrigged export, where
+  // wheelId is absent and the meshes are batched with the body.
+  let onAxle=false;
   function part(g,m,p=[0,0,0]){
     if(g.index)g=g.toNonIndexed();
     if(!g.attributes.normal)g.computeVertexNormals();
     for(const attr of Object.keys(g.attributes))if(!['position','normal'].includes(attr))g.deleteAttribute(attr);
     g.translate(...p);
-    if(!cart&&!bike&&!trailer&&!tour&&m!==tyre)corner(g);
+    if(!(key==='octavia'&&onAxle)&&!cart&&!bike&&!trailer&&!tour&&m!==tyre)corner(g);
     if(m!==glass)finishGeometry(g,m);
     if(!batches.has(joint))batches.set(joint,new Map());
     const set=batches.get(joint);if(!set.has(m))set.set(m,[]);
@@ -190,9 +193,12 @@ export function buildVehicle(key,moving=false){
   const tandem=key==='tatra'||key==='tgs';
   const axles=B?[[f,r],[b,R]]:[[b,R]];
   if(tandem)axles.push([b-1.33,R]);
+  onAxle=true;
   for(const [x,a] of axles){
     const width=bike?.085:cart?.065:tractor?a*.56:truck||bus?.285:.202;
-    const track=bike?0:w-width/2-.024;
+    // Standard pre-facelift 5E rear track. The 4x4 and G-TEC use a
+    // different axle. See LS-OCTAVIA-MY17 under Chassis.
+    const track=bike?0:key==='octavia'&&x===b?.76:w-width/2-.024;
     if(moving&&key==='carriage'&&x===f)joint='axle';
     rod([x,a,-track-.025],[x,a,track+.025],cart?.038:.07,steel);
     for(const s of bike?[1]:sides){
@@ -200,6 +206,48 @@ export function buildVehicle(key,moving=false){
       joint=moving?wheelId(x,a,z):'';
       const disc=(rad,d,offset,m)=>rod([x,a,z+s*(offset-d/2)],[x,a,z+s*(offset+d/2)],rad,m,40);
       const ring=(rad,d,offset,m)=>part(new T.TorusGeometry(rad,d,10,48),m,[x,a,z+s*offset]);
+      if(key==='octavia'){
+        // Revolve one axial section about the hub. Closed cylinders across
+        // the tread would cap the wheel opening and hide the brake and rim.
+        const revolve=(profile,m)=>{
+          const path=profile.map(([r,h])=>new T.Vector2(r,s*h));
+          part(new T.LatheGeometry(path,64).rotateX(pi/2),m,[x,a,z]);
+        };
+        const tread=[[.199,.081],[.208,.089],[.226,.097],[.255,.101],
+          [.278,.098],[.299,.092],[.311,.083],[a,.069]];
+        revolve([...tread,...[.054,.018,-.018,-.054].flatMap(h=>
+          [[a,h+.004],[a-.006,h+.002],[a-.006,h-.002],[a,h-.004]]),
+          ...tread.slice().reverse().map(([r,h])=>[r,-h]),tread[0]],tyre);
+        for(const [radius,h] of [[.218,.094],[.225,.096],[.265,.1],[.276,.098]])ring(radius,.0015,h,tyre);
+        revolve([[.204,-.082],[.204,.089],[.2,.092],[.19,.09],[.186,.078],
+          [.187,-.078],[.204,-.082]],bright);
+        ring(.197,.003,.091,steel);
+        disc(.182,.021,-.038,black);
+        disc(.145,.012,.018,steel);
+        ring(.139,.002,.025,bright);
+        disc(.083,.038,.043,steel);
+        for(let j=0;j<5;j++){
+          const u=2*pi*j/5+.15;
+          const p=(r,offset,h)=>[x+r*Math.cos(u+offset),a+r*Math.sin(u+offset),z+s*h];
+          for(const q of sides){
+            const blade=[p(.035,0,.091),p(.071,.431*q,.083),p(.19,.324*q,.072),
+              p(.195,.035*q,.088),p(.117,0,.094)];
+            face(bright,...blade);
+            face(steel,blade[3],blade[4],p(.195,0,.089));
+            for(let k=0;k<3;k++){
+              const A=blade[k],D=blade[k+1],low=P=>[P[0],P[1],P[2]-s*.019];
+              face(steel,A,D,low(D),low(A));
+            }
+          }
+          rod(p(.056,.56,.082),p(.056,.56,.092),.012,black,12);
+          rod(p(.056,.56,.091),p(.056,.56,.094),.007,steel,6);
+        }
+        disc(.042,.029,.081,bright);
+        disc(.026,.009,.096,black);
+        ring(.024,.002,.101,bright);
+        joint='';
+        continue;
+      }
       if(cart||bike||tour){
         if(key==='carriage'){
           // A band shrunk over the flat outer surface of a timber felloe.
@@ -246,18 +294,7 @@ export function buildVehicle(key,moving=false){
         const count=van?12:classic||bus||truck?8:key==='golf'?10:5;
         for(let i=0;i<count;i++){
           const u=i*2*pi/count;
-          if(key==='octavia'){
-            const spoke=(r,t,h)=>[x+r*Math.cos(u+t),a+r*Math.sin(u+t),z+s*(off+h)];
-            for(const q of sides){
-              const lip=[spoke(.041,0,.058),spoke(.081,.368*q,.052),spoke(.192,.336*q,.028),spoke(.195,.038*q,.053)];
-              face(bright,...lip);
-              face(steel,lip[0],lip[3],spoke(.195,0,.054));
-              for(let j=0;j<3;j++){
-                const A=lip[j],D=lip[j+1],lower=P=>[P[0],P[1],P[2]-s*.016];
-                face(steel,A,D,lower(D),lower(A));
-              }
-            }
-          }else if(!heavy)for(const e of [-.095,.095])rod([x,a,z+s*(off+.024)],
+          if(!heavy)for(const e of [-.095,.095])rod([x,a,z+s*(off+.024)],
             [x+a*.57*Math.cos(u+e),a+a*.57*Math.sin(u+e),z+s*(off+.024)],a*.048,bright,6);
           const X=x+.17*a*Math.cos(u),Y=a+.17*a*Math.sin(u);
           rod([X,Y,z+s*(off+.045)],[X,Y,z+s*(off+.067)],.011,black,6);
@@ -280,15 +317,6 @@ export function buildVehicle(key,moving=false){
             rod([X,Y,z+s*(off+.087)],[X,Y,z+s*(off+.119)],.018,black,6);
           }
         }else disc(a*(classic?.47:.24),.046,off+.032,bright);
-        if(key==='octavia'){
-          disc(.048,.018,off+.055,bright);
-          disc(.032,.012,off+.068,black);
-          ring(.028,.004,off+.076,bright);
-          for(let i=0;i<5;i++){
-            const u=(2*i+1)*pi/5,X=x+.058*Math.cos(u),Y=a+.058*Math.sin(u);
-            rod([X,Y,z+s*(off+.051)],[X,Y,z+s*(off+.066)],.011,steel,6);
-          }
-        }
         if(tractor)for(const edge of sides)ring(a*.939,a*.061,edge*width*.269,tyre);
         if(tractor)for(let j=0;j<32;j++){
           const u=j*pi/16;
@@ -299,6 +327,7 @@ export function buildVehicle(key,moving=false){
       joint='';
     }
   }
+  onAxle=false;
   function bed(x0,x1,y,h,rails=false){
     const mid=(x0+x1)/2,len=x1-x0,d=cart?w-.309:w-.09;
     if(type==='tipper')action('Tip bed','z',.53,x0,y,0);
@@ -904,15 +933,15 @@ export function buildVehicle(key,moving=false){
     }
     box(0,y0+.054,0,L-.25,.072,W-.87,steel);
     const tail=estate?-1.319:van?-.25*L:Math.max(back+.134,b+(hatch?-.189:type==='estate'?.191:.067));
-    const head=estate?.768:van?hood-.08:Math.min(hood-.046,f-.15);
+    const head=estate?.877:van?hood-.08:Math.min(hood-.046,f-.15);
     for(const s of sides){
       const n=key==='tudor'?1:2;
       const point=(x,y,z=d)=>[x,y,s*z];
       for(let j=0;j<n;j++){
-        const split=estate?-.148:van?head-1.32:(tail+head)/2;
+        const split=estate?-.167:van?head-1.32:(tail+head)/2;
         const x=j?split:tail,q=n===1||j?head:split;
         const rear=j===0&&n===2;
-        const X=estate?(rear?-1.223:-.327):j===0?Math.max(roofB,x+.091):x+.02,Q=estate?(rear?-.416:roofF):j===n-1?roofF:q-.026;
+        const X=estate?(rear?-1.223:-.306):j===0?Math.max(roofB,x+.091):x+.02,Q=estate?(rear?-.389:roofF):j===n-1?roofF:q-.026;
 
         if(van&&rear)action('Sliding door','slide',-.87,0,0,s);
         else action(rear?'Rear doors':'Front doors','y',s*1.16,q,0,s*d);
@@ -945,7 +974,7 @@ export function buildVehicle(key,moving=false){
         }
         if(estate){
           const handle=x+(rear?.302:.241);
-          const h=waist-.105;
+          const h=waist-.121;
           const z=shoulder(handle,h);
           oval(handle,h,s*z,.11,.038,.006,steel);
           box(handle,h+.008,s*(z+.022),.188,.028,.042,paint,.012);
@@ -1000,9 +1029,9 @@ export function buildVehicle(key,moving=false){
           opening.moveTo(-1.362,.952);
           opening.lineTo(-1.78,.952);
           opening.bezierCurveTo(-1.811,.952,-1.866,.978,-1.908,1.002);
-          opening.quadraticCurveTo(-2.018,1.023,-1.965,1.068);
-          opening.lineTo(-1.79,1.29);
-          opening.bezierCurveTo(-1.725,1.335,-1.685,1.354,-1.586,1.356);
+          opening.quadraticCurveTo(-1.973,1.023,-1.922,1.078);
+          opening.lineTo(-1.733,1.29);
+          opening.bezierCurveTo(-1.676,1.335,-1.625,1.354,-1.56,1.356);
           opening.lineTo(-1.282,1.356);
           opening.lineTo(-1.362,.952);
           outline.holes.push(opening);
@@ -1067,8 +1096,29 @@ export function buildVehicle(key,moving=false){
         ]);
         rod(point(hood,waist),point(roofF,belt,highZ),.023,black);
       }else rod(point(hood,waist),point(roofF,belt,highZ),.043,paint);
-      rod(point(head-.05,waist),point(head-.15,waist+.076,w+.082),.019,black);
-      oval(head-.148,waist+.083,s*(w+.095),.083,.061,.112,paint);
+      if(estate){
+        // Mirror base sits on the moving sail panel. Keep the lower return
+        // in black plastic and recess the glass into the back of the cap.
+        action('Front doors','y',s*1.16,head,0,s*d);
+        const cx=head-.149,cy=waist+.077,cz=.927;
+        face(black,point(head-.166,waist),point(head-.01,waist),point(head-.181,waist+.124,.815));
+        rod(point(head-.062,waist+.018,.831),point(cx,cy-.036,cz),.03,black,16,.044);
+        for(const upper of [true,false]){
+          surface(upper?paint:black,26,10,(u,v)=>{
+            const t=(u-.5)*pi,r=(upper?1:-1)*v*pi/2;
+            return point(cx+.079*Math.cos(t)*Math.cos(r)-.015*Math.sin(t),
+              cy+(upper?.063:.045)*Math.sin(r),cz+.107*Math.sin(t)*Math.cos(r));
+          });
+        }
+        oval(cx-.01,cy+.005,s*cz,.019,.055,.103,black);
+        oval(cx-.022,cy+.006,s*cz,.011,.049,.094,bright);
+        surface(bright,14,3,(u,v)=>point(cx+.079*Math.cos(1.115*u)-.015*Math.sin(1.115*u),
+          cy-.012+.009*v,cz+.108*Math.sin(1.115*u)));
+        joint='';
+      }else{
+        rod(point(head-.05,waist),point(head-.15,waist+.076,w+.082),.019,black);
+        oval(head-.148,waist+.083,s*(w+.095),.083,.061,.112,paint);
+      }
       if(van){
         box(-.5,waist-.367,s*(w-.001),L*.694,.084,.032,black,.015);
         box(-l+.981,waist-.056,s*(w-.029),1.776,.035,.044,steel,.014);
@@ -1237,7 +1287,7 @@ export function buildVehicle(key,moving=false){
         box(l-.091,waist-.385,s*(w-.258),.26,.129,.402,paint,.064);
         box(l-.079,waist-.37,s*(w-.239),.259,.084,.266,black,.037);
       }
-      const intake=key==='golf'?.987:suv?1.03:.742;
+      const intake=estate?.856:key==='golf'?.987:suv?1.03:.742;
       if(key==='duster')for(let i=-3;i<=3;i++){
         box(l+.027,waist-.233,i*.114,.036,.106,.091,steel,.017);
         box(l+.049,waist-.233,i*.114,.014,.079,.067,black,.006);
@@ -1245,8 +1295,9 @@ export function buildVehicle(key,moving=false){
       if(van){
         box(l+.004,.443,0,.123,.226,W-.191,black,.061);
       }
-      box(l+.009,.397,0,.042,.168,intake,black,.019);
-      for(let i=-1;i<=1;i++)box(l+.035,.391+i*.043,0,.012,.009,intake*.946,steel);
+      const intakeY=estate?.337:.397;
+      box(l+.009,intakeY,0,.042,.168,intake,black,.019);
+      for(let i=-1;i<=1;i++)box(l+.035,intakeY-.006+i*.043,0,.012,.009,intake*.946,steel);
       if(!estate)box(l+.021,waist-.136,0,.018,.012,gw,bright);
       if(!estate)oval(l+.043,waist-.138,0,.018,.041,.041,bright);
       if(suv)box(l+.009,.26,0,.073,.089,.912,steel,.032);
@@ -1268,7 +1319,12 @@ export function buildVehicle(key,moving=false){
             return [end*(l-.006*Math.sin(pi*u)),h,s*(inside+(outer-inside)*u)];
           });
         }
-        surface(paint,24,8,(u,v)=>[l-.217*u,.211+.572*v,s*(.813+.026*u)]);
+        // Metal return behind each headlight, under the bonnet shut line.
+        surface(paint,36,8,(u,v)=>{
+          const x=l-.522*u,y=.938-.116*(1-u)**2;
+          return [x,y-.006-.116*v,s*((d-inset(x))*(1-v)+shoulder(x,y-.122)*v-.003)];
+        });
+        surface(paint,24,8,(u,v)=>[l-.217*u,.211+.602*v,s*(.813+.026*u)]);
         surface(paint,20,9,(u,v)=>[l-.095*u,.571+.092*v,s*(.394+.42*u)]);
       }
       box(hood-.192,.818,-.443,.239,.164,.415,black,.076);
@@ -1362,8 +1418,8 @@ export function buildVehicle(key,moving=false){
           const blend=T.MathUtils.smoothstep(u,0,.26);
           return [x,y,p[2]*(1-blend)+s*(side+.013)*blend];
         });
-        surface(red,24,5,(u,v)=>[-l-.052,.384+.035*v,s*(.484+.319*u+.027*v)]);
-        surface(red,16,4,(u,v)=>[-l+.124*u-.048,.384+.035*v,s*(.812+.027*v+.014*u)]);
+        surface(red,24,5,(u,v)=>[-l-.052,.375+.054*v,s*(.469+.334*u+.029*v)]);
+        surface(red,16,4,(u,v)=>[-l+.124*u-.048,.375+.054*v,s*(.803+.029*v+.024*u)]);
         const ruby=material('rear reflector ribs',0x660406,.18,.25);
         // Stepped C-shaped light guides surrounding the reversing lens.
         for(const [inset,mat] of [[.048,ruby],[.103,red],[.153,ruby]]){

@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {Raycaster,Vector3} from 'three';
+import {Box3,Raycaster,Vector3} from 'three';
 import {course,pose,duration,tests} from '../assets/vehicles/course.js';
 import {rig} from '../assets/vehicles/rig.js';
+import {scaleFor,types} from '../assets/vehicles/types.js';
 
 const near=(a,b,epsilon=1e-6)=>assert.ok(Math.abs(a-b)<epsilon,a+' vs '+b);
 test('trajectory closes, holds and changes gear only at rest',()=>{
@@ -98,5 +99,34 @@ test('early urban RO entrance pairs fold outward and stay hinged',()=>{
     const origin=c.body.localToWorld(new Vector3(x,y,1.95));
     const ray=new Raycaster(origin,new Vector3(0,0,-1),0,1.1);
     assert.equal(ray.intersectObjects(c.body.children).length,0);
+  }
+});
+
+test('Octavia rim and tyre remain concentric during a full revolution',()=>{
+  const car=rig('octavia',course(scaleFor(types.octavia)));
+  assert.equal(car.wheels.length,4);
+  const rear=car.wheels.filter(w=>!w.b);
+  assert.equal(rear.length,2);
+  near(Math.abs(rear[0].z-rear[1].z),1.52);
+  const size=new Box3().setFromObject(car.body,true).getSize(new Vector3());
+  near(size.x,4.659,.005);
+  near(size.y,1.465,.01);
+  for(const {joint,r} of car.wheels){
+    const axle=joint.getWorldPosition(new Vector3());
+    for(const name of ['chrome','tyres']){
+      const mesh=joint.children.find(o=>o.material?.name===name);
+      assert.ok(mesh,name);
+      const bounds=new Box3(),point=new Vector3();
+      for(const angle of [0,Math.PI/2,Math.PI,3*Math.PI/2]){
+        joint.rotation.z=angle;
+        bounds.setFromObject(mesh,true);
+        bounds.getCenter(point);
+        near(point.x,axle.x,.001);
+        near(point.y,axle.y,.001);
+        const radius=name==='tyres'?r:.204;
+        near(bounds.max.y-axle.y,radius,.001);
+      }
+      joint.rotation.z=0;
+    }
   }
 });

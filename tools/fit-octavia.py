@@ -1,10 +1,11 @@
-"""Approximate the LS-PH-OCTAVIA-2 camera. Requires NumPy and SciPy.
+"""Fit LS-PH-OCTAVIA-2 or LS-OCTAVIA-2014 (--side). Requires NumPy and SciPy.
 
 Write [parameters, camera origin, world-to-camera rows] to standard output.
 Axes in metres are forward, left, up after glTF import into Blender. Camera
 rows are right, up, forward. Negate forward and transpose for Blender.
 This is a modelling aid. Landmarks include estimated depths on the old body.
 """
+import argparse
 import json
 import sys
 
@@ -43,19 +44,36 @@ points.extend([
     ([-.65, 0, 1.465], [620, 89], 17),
     ([2.303, -.685, .48], [1241, 403], 22),
 ])
-world, measured, scale = map(np.array, zip(*points))
+# LS-OCTAVIA-2014 at 920 x 518. Use tyre bounds and hubs only.
+# Leave the roof, pillars and glass out of the objective.
+side_points = []
+for x, picks in [
+    (1.4395, [(189,388), (147,388), (233,388), (189,342), (189,433)]),
+    (-1.2465, [(579,399), (529,399), (633,399), (579,350), (579,447)]),
+]:
+    for (dx, dy), pixel in zip([(0,0), (.316,0), (-.316,0), (0,.316), (0,-.316)], picks):
+        side_points.append(([x + dx, .865, .316 + dy], pixel, 2 if dx == dy == 0 else 4))
 
 
-def residual(p):
+def residual(p, world, measured, scale, side):
     projected, _, _ = project(p, world)
     # Soft priors for focal length, unknown crop centre, roll and slope.
     priors = [(p[4]-4320)/700, (p[5]-650)/225, (p[6]-318)/145,
               p[2]/.016, (p[1]-.02)/.018]
+    if side:
+        # 28 mm equivalent on a 36 mm wide frame.
+        priors = [(p[4]-716)/51, (p[5]-460)/20, (p[6]-259)/20, p[2]/.03]
     return np.r_[((projected - measured) / scale[:, None]).ravel(), priors]
 
 
 if __name__ == "__main__":
-    fit = least_squares(residual, [.95, .022, 0, 12, 4300, 650, 318])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--side", action="store_true")
+    side = parser.parse_args().side
+    world, measured, scale = map(np.array, zip(*(side_points if side else points)))
+    initial = ([.22 - np.pi/2, 0, 0, 5.62, 716, 460, 259] if side
+               else [.95, .022, 0, 12, 4300, 650, 318])
+    fit = least_squares(residual, initial, args=(world, measured, scale, side))
     if not fit.success:
         raise RuntimeError(fit.message)
     pixels, origin, rows = project(fit.x, world)
