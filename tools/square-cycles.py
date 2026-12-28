@@ -70,8 +70,12 @@ def light_nave(scene, *args):
     from mathutils import Vector
     openings = [(x, 5.04, 16.8, 318, 2.13, 4.31) for x in (26.3, 30.9, 47.067, 52.8, 58.533)]
     openings += [(x, 13.96, 16.8, 245, 2.13, 4.31) for x in (26.3, 30.9)]
-    openings += [(x, y, 13.6, 209, 1.38, 8.72)
-                 for x, y in [(71.28, 11.79), (72.22, 9.5), (71.28, 7.21), (68.42, 5.81), (65.45, 5.1)]]
+    # A tilted eight-metre rectangle projects its bottom corners through
+    # the polygonal choir. Follow each facet's inward normal in plan.
+    choir = {(71.28, 11.79): (-.69, -.724), (72.22, 9.5): (-1, 0),
+             (71.28, 7.21): (-.69, .724), (68.42, 5.81): (-.339, .941),
+             (65.45, 5.1): (0, 1)}
+    openings += [(x, y, 13.6, 209, 1.38, 8.72) for x, y in choir]
     for i, (x, y, z, power, width, height) in enumerate(openings):
         lamp = bpy.data.lights.new('High window', 'AREA')
         lamp.shape = 'RECTANGLE'
@@ -80,7 +84,11 @@ def light_nave(scene, *args):
         obj = bpy.data.objects.new('Window '+str(i), lamp)
         scene.collection.objects.link(obj)
         obj.location = (x, y, z)
-        target = Vector((x if x < 62 else 64, 9.5, z - 1.6))
+        if (x, y) in choir:
+            dx, dy = choir[x, y]
+            target = Vector((x + dx, y + dy, z))
+        else:
+            target = Vector((x, 9.5, z - 1.6))
         obj.rotation_euler = (target - obj.location).to_track_quat('-Z', 'Y').to_euler()
     scene.render.image_settings.quality = 94
 
