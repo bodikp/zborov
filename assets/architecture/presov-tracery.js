@@ -1,27 +1,14 @@
+import {profiledRib} from './gothic.js';
 // South porch window, PO-WM-153985169. Profile each rib in section so
 // the reveals and the bead cast different shadows on the glazing.
 const pi=Math.PI;
-function rib(f,c,path,width){
-  const sections=path.map(([x,y],i)=>{
-    const a=path[Math.max(0,i-1)],b=path[Math.min(i+1,path.length-1)];
-    const dx=b[0]-a[0],dy=b[1]-a[1],k=width/Math.hypot(dx,dy);
-    return (t,z)=>[x+t*dy*k,y-t*dx*k,z];
-  });
-  const profile=[[-.65,.074],[-.5,.152],[-.19,.196],[.19,.196],[.5,.152],[.65,.074]];
-  for(let j=1;j<sections.length;j++){
-    const a=sections[j-1],b=sections[j];
-    for(let i=1;i<profile.length;i++){
-      const lo=profile[i-1],hi=profile[i];
-      f.quad('carvedStone',c,a(...lo),b(...lo),b(...hi),a(...hi));
-    }
-  }
-}
+const profile=[[-.65,.074],[-.5,.152],[-.19,.196],[.19,.196],[.5,.152],[.65,.074]];
 export function flowingHead(f,x,y,w,h,trim){
   const unit=w/5;
-  const path=(fn,width,n=24)=>rib(f,trim,Array.from({length:n+1},(_,i)=>{
+  const path=(fn,width,n=24)=>profiledRib(f,trim,Array.from({length:n+1},(_,i)=>{
     const [u,v]=fn(i/n);
     return [x+u*unit,y+v*h];
-  }),width);
+  }),width,profile);
   for(let k=-2;k<=2;k++){
     // Each lancet terminates in two curved shoulders meeting at a cusp.
     for(const side of [-1,1]){

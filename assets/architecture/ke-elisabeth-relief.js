@@ -1,6 +1,6 @@
 // North door. Interpret the silhouettes and folds in KE-WM-53024365.
 // Depths and faces are conjectural. Coordinates are local to each scene.
-import {moulding,ogee} from './gothic.js';
+import {moulding,ogee,profiledRib,floralBoss,cuspedArch} from './gothic.js';
 
 const stone='carvedStone',light=0xd1c2ad,mid=0xb5a795,shade=0x8e8172;
 const sides=[-1,1],pi=Math.PI;
@@ -135,4 +135,53 @@ export function panel(f,x,y,i){
   for(const s of sides)stroke(t=>[s*(.237+.207*Math.cos(pi*t)),1.597+.139*Math.sin(pi*t)],.914,.026,light,12);
   f.box(stone,mid,x,y+1.713,.889,.057,.365,.174);
   f.ring(stone,light,x,y+1.519,.982,.048,.048,8);
+}
+
+// KE-WM-53024365. Two shallow arches meet at each projecting pendant.
+// The outer panels have a second pair hanging free below the narrative.
+const fillet=[[-.69,.825],[-.51,.904],[-.23,.931],[.23,.931],[.51,.904],[.69,.825]];
+function pendant(f,x,y){
+  for(const s of sides){
+    const arc=Array.from({length:11},(_,k)=>{
+      const a=k*pi/20;
+      return [x+s*(.035+.218*(1-Math.cos(a))),y-.212+.192*Math.sin(a)];
+    });
+    profiledRib(f,light,arc,.043,fillet);
+    const spur=t=>[x+s*(.155*(1-t)**2+.016),y-.251+.289*t];
+    moulding(f,stone,light,spur,.963,.019,9);
+  }
+  f.box(stone,mid,x,y-.116,.895,.067,.362,.142);
+  for(const [d,w] of [[.217,.152],[.252,.123],[.287,.092]])
+    f.box(stone,light,x,y-d,.944,w,.035,w);
+  floralBoss(f,stone,light,x,y-.349,.966,.072,5);
+}
+
+export function canopy(f,x,y,i){
+  // Wrap the cornice back to the wall at each side. Recess the frieze
+  // behind the teeth so the joints are legible in profile.
+  for(const [h,w,d,c] of [[1.793,.061,.822,mid],[1.851,.069,.909,light],
+    [1.941,.128,.788,mid],[2.021,.051,.899,light],[-.031,.067,.895,light],
+    [-.094,.071,.859,mid],[-.155,.046,.895,light]]){
+    f.box(stone,c,x,y+h,(d+.273)/2,1.183,w,d-.273);
+  }
+  for(const j of [-1,0,1]){
+    const u=x+j*.488;
+    f.box(stone,mid,u,y+2.136,.596,.198,.194,.463);
+    f.box(stone,light,u,y+2.248,.599,.237,.043,.526);
+  }
+  for(const s of sides){
+    const u=x+s*.517;
+    f.box(stone,light,u,y+.877,.708,.099,1.867,.326);
+    profiledRib(f,light,[[u,y+.047],[u,y+1.735]],.054,fillet);
+    for(const h of [.112,1.597]){
+      for(const [dy,w] of [[-.033,.129],[.012,.181],[.057,.146]])
+        f.box(stone,light,u,y+h+dy,.806,w,.044,.269);
+      floralBoss(f,stone,light,u,y+h,.943,.078,6);
+    }
+    cuspedArch(f,x+s*.284,y+1.609,.853,.446,.173,.029);
+    if(Math.abs(i)===2)cuspedArch(f,x+s*.294,y-.408,.834,.543,.233,.033);
+  }
+  pendant(f,x,y+1.803);
+  if(Math.abs(i)===2)pendant(f,x,y-.169);
+  for(let j=-5;j<=5;j++)floralBoss(f,stone,light,x+j*.095,y-.093,.86,.053,5);
 }

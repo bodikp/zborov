@@ -9,7 +9,7 @@ import {choirStairs} from './ke-elisabeth-stairs.js';
 import {upperBay,southReturn,choirFacet} from './ke-elisabeth-choir.js';
 import {westWindow,westGable,northGable,westPortal} from './ke-elisabeth-west.js';
 import {jambFigure,doorStraps,doorHead} from './ke-elisabeth-jambs.js';
-import {judgment,panel} from './ke-elisabeth-relief.js';
+import {judgment,panel,canopy} from './ke-elisabeth-relief.js';
 import {southSteps} from './ke-elisabeth-steps.js';
 import {belfry,arcade} from './ke-elisabeth-belfry.js';
 import {matthiasTower} from './ke-elisabeth-matthias.js';
@@ -79,7 +79,7 @@ function relief(batch,f){
   const drape=(...args)=>drapedFigure(batch,f,...args);
   // Close the recess behind the groups right down to the lintel.
   f.box(stone,base,0,6.25,.354,3.04,2.31,.37);
-  f.arch(stone,0x877462,0,5.16,.57,2.77,2.28,1.26,.11,trim);
+  f.arch(stone,0xb4a38e,0,5.16,.57,2.77,2.28,1.26,.11,trim);
   judgment(f);
   for(const y of [5.12,6.121])f.box(stone,pale,0,y,.595,2.87,.09,.264);
   for(const s of [-1,1])for(let k=0;k<14;k++){
@@ -110,49 +110,13 @@ function relief(batch,f){
   for(let i=-2;i<=2;i++){
     const x=i*1.175,y=8.449-Math.abs(i)*1.484;
     f.box(stone,base,x,y+.938,.266,1.178,2.31,.57);
-    f.box(stone,0x938675,x,y+.938,.551,1.052,1.79,.094);
+    f.box(stone,0xc0af99,x,y+.906,.551,1.052,1.804,.094);
     panel(f,x,y,i);
-    for(let j=-2;j<=2;j++){
-      const u=x+j*.221;
-      ogee(f,stone,trim,u,y+1.671,.861,.25,.184,.035);
-    }
-    for(const t of [-1,1]){
-      f.box(stone,base,x+.511*t,y+.949,.684,.081,1.91,.165);
-      f.box(stone,pale,x+.464*t,y+.949,.754,.041,1.901,.191);
-    }
-    f.box(stone,trim,x,y+1.928,.777,1.134,.113,.268);
-    f.box(stone,base,x,y+1.846,.812,1.128,.037,.205);
+    canopy(f,x,y,i);
     if(!i){
       f.box(stone,trim,0,y+1.124,.709,.083,1.726,.11);
       f.box(stone,pale,0,y+1.342,.703,1.041,.104,.093);
     }
-    for(const side of [-1,1]){
-      const u=x+side*.565;
-      f.box(stone,trim,u,y+.99,.56,.102,2.47,.37);
-      f.box(stone,pale,u,y+2.2,.48,.205,.266,.349);
-      f.strip(stone,pale,[u,y+1.59],[x,y+1.94],.748,.093);
-      for(let j=0;j<4;j++)f.ring(stone,pale,u,y+.24+j*.38,.758,.061,.065,8);
-    }
-    for(const h of [-.093,1.963])f.box(stone,pale,x,y+h,.49,1.183,.126,.724);
-    for(let j=-2;j<=2;j++){
-      f.box(stone,trim,x+j*.224,y+2.137,.513,.165,.243,.498);
-      f.ring(stone,pale,x+j*.217,y+1.751,.74,.099,.052,12);
-      f.ring(stone,base,x+j*.213,y-.236,.61,.096,.064,8);
-    }
-  }
-  // Crenellated head of the central scene immediately below the vine.
-  f.box(stone,pale,0,11.146,.221,1.223,1.042,.544);
-  for(const sign of [-1,1]){
-    const x=sign*.598;
-    f.box(stone,trim,x,11.116,.537,.083,1.196,.166);
-    for(let j=0;j<6;j++)f.ring(stone,pale,x,10.649+j*.184,.643,.058,.036,9);
-  }
-  for(let j=-1;j<=1;j++){
-    const u=j*.363;
-    f.arch(stone,base,u,10.811,.506,.252,.43,.147,.046,pale);
-    ogee(f,stone,trim,u,11.03,.586,.304,.214,.031);
-    f.box(stone,trim,u,11.296,.501,.38,.058,.236);
-    f.box(stone,pale,u,11.444,.449,.22,.207,.211);
   }
   identify(batch,'exterior.transept.north.portal.jambs');
   // Two receding splays and the central trumeau carry five figures.

@@ -18,6 +18,23 @@ export function moulding(f,m,c,path,z,r,steps=12,sides=6){
   }
 }
 
+// Sweep a cut stone section along a polyline. Each profile pair gives
+// lateral offset in rib widths and absolute depth in the elevation.
+export function profiledRib(f,c,path,width,profile){
+  const sections=path.map(([x,y],i)=>{
+    const a=path[Math.max(0,i-1)],b=path[Math.min(i+1,path.length-1)];
+    const dx=b[0]-a[0],dy=b[1]-a[1],k=width/(Math.hypot(dx,dy)||1);
+    return (t,z)=>[x+t*dy*k,y-t*dx*k,z];
+  });
+  for(let j=1;j<sections.length;j++){
+    const a=sections[j-1],b=sections[j];
+    for(let i=1;i<profile.length;i++){
+      const lo=profile[i-1],hi=profile[i];
+      f.quad('carvedStone',c,a(...lo),b(...lo),b(...hi),a(...hi));
+    }
+  }
+}
+
 // Shallow carved flower in any local relief plane. The petal shoulders
 // fall away from a central fold and return into the surrounding moulding.
 export function floralBoss(f,m,c,x,y,z,r,petals=7){
