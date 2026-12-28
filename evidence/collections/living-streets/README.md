@@ -22,3 +22,24 @@ Run `node --test tests/vehicles.test.js tests/vehicle-motion.test.js tests/livin
 The follow-up corrected contact with floors, sills, brackets, steps and cargo beds. On the bicycle the stays now meet the sides of the crank and seat tube. The wagons use narrower beds and room for the front axle to turn. The final inspection also prompted braced tractor steps, exposed lorry lamps and revised log restraints. Illustration and measurement are separate here. In particular, the clearance changes do not establish original construction dimensions.
 
 Run `node tools/check-vehicle-clearance.mjs` to repeat the fixed-body triangle intersection check. At 8171c1a all 30 rigs passed at 0, 15, 17.5, 20, 58, 62.5 and 66 seconds of their scaled motion course. It samples the outer 28% of the tagged tyre radius or the outer 4% on untagged wheels, within half a radius of the wheel plane. The test excludes hub joints, moving panels, untested wheel angles and geometry outside those bands. A passed test does not establish continuous clearance.
+
+## Three Blender benchmarks
+
+At 2697edb the Lab evaluates the exported coachwork with the same rig, finishes and camera controls as the rest of the fleet. Regenerate the panels from the root with Blender 4.3.2 and inspect the editable subdivision cages with the following commands.
+
+```sh
+blender -b -t 4 --python-exit-code 1 -P tools/vehicle-panels.py -- /tmp/coachwork.blend
+node tools/export-vehicles.mjs /tmp/moving --benchmarks
+node tools/check-vehicle-clearance.mjs carriage ro octavia
+node --test tests/vehicles.test.js tests/vehicle-motion.test.js tests/living-streets.test.js
+```
+
+The Blender file contains the editable panel cages. The full models combine them with the procedural parts. The exporter writes three complete animated GLBs at 30 Hz with a 72 second course. The motion tracks cover transforms. Light switching and paint selection remain interactive in the Lab. The hood of the carriage is fixed in the deployed position.
+
+For each benchmark the returning independent Codex reviewer saw eight unmarked 600 × 388 Cycles renders before comparing them to the reference images. Review sheets downsample each view to 500 pixels across. The first inspection used 63980be. The next used 57022fd and frames 510 and 1220 of each Blender motion import. The final Octavia body was checked separately at 2697edb. The parked comparisons used Urban Street 02 at nine samples. Additional obliques use Asphalt 02 at 40 samples. Both are CC0 assets from Poly Haven, [Urban Street 02](https://polyhaven.com/a/urban_street_02) and [Asphalt 02](https://polyhaven.com/a/asphalt_02). The animated scenes use a plain ground plane and a sun. The reviewer knew earlier versions. Static frames and analytical rig checks do not establish photorealistic motion.
+
+### Reference limits
+
+The Victoria example in the Palace of Cortés is useful for proportions. Its apparent wheel diameter to wheelbase ratios are roughly 0.38 and 0.47. The revised carriage uses 0.86 / 2.31 and 1.10 / 2.31. The chosen 2.31 m remains an estimate. The image has perspective, it documents another country and it informed the build. The 1903 plate and the Atget photograph support the arrangement of the raised driver and low entry. No comparison establishes local ownership.
+
+The 706 RO uses the Bratislava urban door arrangement. The 1314 and 3089 interurban rear views constrain corner curvature but do not establish a roof rack or ladder for this variant. The Octavia is a pre-facelift estate. Use the 2016 SE L estate for the rear and the 2015 saloon only for shared front details. The RS bumpers do not establish the standard trim. No independent camera registration or factory body sections have been demonstrated for these comparisons.

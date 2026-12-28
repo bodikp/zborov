@@ -855,6 +855,62 @@
       "credit": "Wikimedia Commons, see individual file history for attribution",
       "license": "Consult the linked file record. Reference only, no image distributed.",
       "notes": "An early side profile and a later 1912 example show separate wings, upright windscreen and exposed seats. Generic study, with no Ford or local ownership attribution."
+    },
+    {
+      "id": "LS-VICTORIA-1",
+      "type": "photo",
+      "title": "Blue carriage in the Palace of Cortés, Cuernavaca",
+      "source": "https://commons.wikimedia.org/wiki/File:19CarriageBluePalacioCV.JPG",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.carriage"
+      ],
+      "credit": "AlejandroLinaresGarcia, Wikimedia Commons, 27 November 2010",
+      "license": "See the linked Commons file history. Reference only. No media redistributed.",
+      "notes": "Nineteenth-century museum example in Mexico. The front and rear diameters span roughly 100 and 125 pixels against 264 pixels between axle centres on the 480 pixel inspection copy. Supports wheel ratios, low tub, lamp mounts and the sprung entry step. Perspective and the unknown chassis prevent recovery of metric dimensions."
+    },
+    {
+      "id": "LS-VICTORIA-2",
+      "type": "reference",
+      "title": "Victoria carriages in The Private Stable, 1903",
+      "source": "https://commons.wikimedia.org/wiki/File:The_private_stable_BHL19250423.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.carriage"
+      ],
+      "credit": "James Albert Garland, Biodiversity Heritage Library page 19250423",
+      "license": "See the linked Commons file history. Reference only. No media redistributed.",
+      "notes": "Two illustrated examples show the hood profile when lowered and the elevated coach box. The illustrations do not establish a Slovak workshop or model."
+    },
+    {
+      "id": "LS-VICTORIA-3",
+      "type": "photo",
+      "title": "Petite voiture, calèche, taximètre, place Saint-Sulpice, Paris, PH1834",
+      "source": "https://commons.wikimedia.org/wiki/File:Petite_voiture%2C_cal%C3%A8che%2C_taxim%C3%A8tre%2C_compagnie_g%C3%A9n%C3%A9rale_des_voitures_%C3%A0_Paris%2C_place_Saint-Sulpice%2C_6%C3%A8me_arrondissement%2C_P%2C_PH1834.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.carriage"
+      ],
+      "credit": "Eugène Atget, Musée Carnavalet, acquired 21 March 1911",
+      "license": "See the linked Commons file history. Reference only. No media redistributed.",
+      "notes": "Street photograph of an open cab with a raised hood. Supports the silhouette, hood irons and forward footboard. The cab fittings differ."
+    },
+    {
+      "id": "LS-VICTORIA-4",
+      "type": "photo",
+      "title": "Belvallette carriage, circa 1870–1880",
+      "source": "https://commons.wikimedia.org/wiki/File:Belvallette_G_49704_Ausschnitt.png",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.carriage"
+      ],
+      "credit": "Georges Sirot collection, Bibliothèque nationale de France, cb4035428",
+      "license": "See the linked Commons file history. Reference only. No media redistributed.",
+      "notes": "A horse in harness and lowered hood show the shaft direction and relative seat heights. Earlier French design. Attachment hardware remains uncertain."
     }
   ]
 }

@@ -1,5 +1,5 @@
 ---
-revision: 7819d01
+revision: 2697edb
 achieved:
   accuracy: null
   realism: null
@@ -11,10 +11,10 @@ comparisons: []
 
 [Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
-Wheel staggering and exposed suspension only. This motorised carriage derivative cannot establish the horse shafts, seating or canopy.
+Use the Victoria images for the tub, seating, canopy and suspension. The earlier motorised derivative has little bearing on these parts.
 
 ## Fleet exterior check
 
-The canopy now has uprights. Suspension, tub curvature and upholstery remain simplified.
+The curved tub, raised driver, lower entry step and paired lamps agree with the general Victoria arrangement. The wheel diameters now follow the side photograph more closely. The rigid hood, spring mounts and finish remain simplified. The full front bolster and shafts now turn together.
 
-The independent working assessment for the exterior is **1 / 1 / 2** in accuracy, realism and coverage order. See the [inspection method and limits](../../../../evidence/collections/living-streets/README.md). The street brief includes motion and clearance, so the whole-asset scores stay open.
+The independent working assessment for the exterior is **2 / 2 / 2** in accuracy, realism and coverage order. See the [Blender comparisons and limits](../../../../evidence/collections/living-streets/README.md#three-blender-benchmarks). The moving street brief has no final score.

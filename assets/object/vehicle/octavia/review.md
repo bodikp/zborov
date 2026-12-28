@@ -1,5 +1,5 @@
 ---
-revision: 7819d01
+revision: 2697edb
 achieved:
   accuracy: null
   realism: null
@@ -15,6 +15,6 @@ Check the long roof, rear pillar, leading lamps and tail lens outline. The two R
 
 ## Fleet exterior check
 
-The estate roof and pillars are legible. The tailgate recess, lens cuts and shoulder line remain approximate.
+The front and rear body panels, pillars and lamp returns read as an estate. Earlier detached lamps and spikes have been corrected. The flat tailgate, short lens returns, round headlamp elements and blunt nose remain conspicuous against the reference photographs.
 
-The independent working assessment for the exterior is **1 / 1 / 2** in accuracy, realism and coverage order. See the [inspection method and limits](../../../../evidence/collections/living-streets/README.md). The street brief includes motion and clearance, so the whole-asset scores stay open.
+The independent working assessment for the exterior is **2 / 1 / 2** in accuracy, realism and coverage order. See the [Blender comparisons and limits](../../../../evidence/collections/living-streets/README.md#three-blender-benchmarks). The moving street brief has no final score.

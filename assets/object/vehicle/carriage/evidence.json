@@ -9,6 +9,26 @@
       "id": "LS-PH-CARRIAGE-1",
       "use": "support",
       "limits": "Wheel staggering and exposed suspension only. This motorised carriage derivative cannot establish the horse shafts, seating or canopy."
+    },
+    {
+      "id": "LS-VICTORIA-1",
+      "use": "support",
+      "limits": "Nineteenth-century museum example in Mexico. The front and rear diameters span roughly 100 and 125 pixels against 264 pixels between axle centres on the 480 pixel inspection copy. Supports wheel ratios, low tub, lamp mounts and the sprung entry step. Perspective and the unknown chassis prevent recovery of metric dimensions."
+    },
+    {
+      "id": "LS-VICTORIA-2",
+      "use": "support",
+      "limits": "Two illustrated examples show the hood profile when lowered and the elevated coach box. The illustrations do not establish a Slovak workshop or model."
+    },
+    {
+      "id": "LS-VICTORIA-3",
+      "use": "support",
+      "limits": "Street photograph of an open cab with a raised hood. Supports the silhouette, hood irons and forward footboard. The cab fittings differ."
+    },
+    {
+      "id": "LS-VICTORIA-4",
+      "use": "support",
+      "limits": "A horse in harness and lowered hood show the shaft direction and relative seat heights. Earlier French design. Attachment hardware remains uncertain."
     }
   ],
   "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."
