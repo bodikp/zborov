@@ -4,6 +4,10 @@
 
 **First example · [manor → St Sophia → footbridge walk](../places/sk/localities/zborov/periods.md#manor-to-footbridge).** It joins three recognisable stops in two periods. We know the collision model can make the trip. We still need someone to follow it continuously and judge whether the turns and destinations make sense in both directions.
 
+## Košice · Staré Mesto / Old Town
+
+[2026 · Hlavná and the cathedral block](sk/kosice/2026/target.md) covers both sides of the street and the cathedral nave. The [Lab study](../scenes/locations/kosice/cathedral-square/2026/README.md) covers the central block. End-to-end movement and cathedral entry remain open.
+
 ## Zborov · Okres Bardejov / Bardejov district
 
 [1680 · Castle](sk/zborov/1680/target.md) · [1955 · Village and earlier ruin](sk/zborov/1955/target.md) · [2026 · Village and repaired ruin](sk/zborov/2026/target.md)

@@ -1,4 +1,4 @@
-# Košice · Staré Mesto image survey
+# Košice · Staré Mesto / Old Town
 
 [Town evidence](../../../../evidence/collections/kosice/README.md) · [Around 1910](periods/1910.md) · [2026](periods/2026.md) · [Cathedral decisions](landmarks/ke-elisabeth/evidence.md) · [Browse in the shared Lab](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=kosice)
 
@@ -6,7 +6,15 @@
 
 **[Open the composed 200 × 200 m scene](https://zborov-lab.bodikp.chatgpt.site/square.html#square)** · [Block research, address choices and checks](../../../../scenes/locations/kosice/cathedral-square/2026/README.md)
 
-**Start inside Dóm svätej Alžbety.** The proposed first walk follows the main aisle from below the organ loft to the high altar. The [first model](interiors.md#current-model) has opposing views. Continuous access remains open. The reverse views, rib patterns, pulpit and three arches under the organ give us features to check from several angles. The key gap is measured modern geometry. For an exterior test, take Hlavná 28 across 1978 and 2016, then the theatre axis across the 1996–97 works and the pedestrian street.
+## [2026 visit · Hlavná and the cathedral block](../../../../worlds/sk/kosice/2026/target.md)
+
+The visit follows Hlavná between Námestie osloboditeľov and Námestie Maratónu mieru in Košice I. The Lab covers the cathedral block and part of Alžbetina. Reuse the street plan, house families, church models and guided circuit. Eighteen of 28 frontage records have address-specific photographs. The northern and southern extensions need connected survey control, especially where the rows meet the square. The guided path does not establish collision clearance for a free walk or entry to the nave.
+
+The [Commons inventory](../../../../evidence/collections/kosice/images/commons.json) provides leads beyond the block. Check Hlavná 7 (KE-WM-131222388) against the southern approach, 85 and 87 (KE-WM-131332617 and KE-WM-131332896) north of the theatre and 115 (KE-WM-43767683) near the northern end. The 2015 and 2023 photographs need continuity checks. Compare the 2026 Immaculata view KE-WM-198024957 with the winter setting KE-WM-180791669 before placing seasonal objects. Verify street widths, corners and missing elevations independently.
+
+## Image survey
+
+**Inside Dóm svätej Alžbety.** The interior route follows the main aisle from below the organ loft to the high altar. The [first model](interiors.md#current-model) has opposing views. Continuous access remains open. The reverse views, rib patterns, pulpit and three arches under the organ give us features to check from several angles. The key gap is measured modern geometry. For an exterior test, take Hlavná 28 across 1978 and 2016, then the theatre axis across the 1996–97 works and the pedestrian street.
 
 [Explore all 676 cathedral review records](https://zborov-lab.bodikp.chatgpt.site/photos.html?town=kosice&set=Cathedral+%C2%B7+all+reviewed) or [read the observations](../../../../evidence/collections/kosice/cathedral-review.tsv). Search by subject, ID or visible detail. Each record was inspected at least at preview size. The [model review](landmarks/ke-elisabeth/2026/review.md) distinguishes camera comparisons from supporting evidence.
 
