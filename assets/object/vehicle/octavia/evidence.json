@@ -44,6 +44,16 @@
       "id": "LS-OCTAVIA-MY17",
       "use": "support",
       "limits": "The 2017 Combi grew 8 mm to 4667 mm, giving 4659 mm before the facelift. The 1540 mm rear track grew 20 mm for the standard group up to 110 kW, giving 1520 mm. Exclude the separate 1512 mm group (top TSI, 4×4 and G-TEC). Do not transfer the revised lights or bumpers."
+    },
+    {
+      "id": "LS-OCTAVIA-AU2",
+      "use": "support",
+      "limits": "Independent body comparison at db9b742. Australian 103TSI Ambition Plus has different wheels, equipment and steering position."
+    },
+    {
+      "id": "LS-OCTAVIA-AU4",
+      "use": "support",
+      "limits": "Independent body comparison at db9b742. Australian 103TSI Ambition Plus has different wheels, equipment and steering position."
     }
   ],
   "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."
