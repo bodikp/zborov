@@ -1497,7 +1497,7 @@ export function buildVehicle(key,moving=false){
             const h=y-.086-.012*bend;
             const level=.212+v*(h-.212);
             const [dx,wz]=wrap(bend,level,z);
-            const swell=.023*Math.sin(pi*v)+.016*(1-v);
+            const swell=.036*Math.sin(pi*v)+.016*(1-v);
             return [x+dx-(swell+lift)*(1-bend**4),level,wz+s*lift*bend**4];
           };
           surface(paint,84,13,(u,v)=>apron(u,.225+.775*v));
