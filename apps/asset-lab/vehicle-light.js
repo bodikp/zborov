@@ -63,8 +63,10 @@ export function vehicleGround(scene,renderer,light,root,key,size){
   light.castShadow=true;light.shadow.mapSize.set(1536,1536);
   Object.assign(light.shadow.camera,{left:-reach,right:reach,top:reach,bottom:-reach});
   light.shadow.camera.updateProjectionMatrix();light.shadow.normalBias=.004;
-  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
-  const ground=new T.Mesh(new T.PlaneGeometry(60,60),new T.ShadowMaterial({opacity:.24}));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
+  // Soften the wheel and shaft shadows on the open carriage.
+  light.shadow.radius=key==='carriage'?5:1;
+  const ground=new T.Mesh(new T.PlaneGeometry(60,60),new T.ShadowMaterial({opacity:key==='carriage'?.14:.24}));
   ground.rotation.x=-Math.PI/2;ground.position.y=-.002;ground.receiveShadow=true;
   scene.add(ground);
   contactShadow(root,key);

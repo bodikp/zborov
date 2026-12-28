@@ -26,3 +26,31 @@ export function grain() {
   map.needsUpdate=true;
   return map;
 }
+
+// Painted ash with irregular breaks in the varnish. Tile in the plane of
+// the wheel so the nicks rotate with the felloe in the animated export.
+export function wornAsh(){
+  const map=grain(),{data,width:n}=map.image;
+  let seed=1910;
+  const random=()=> (seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296;
+  const field=new Float32Array(n*n);
+  for(const [size,weight] of [[32,.38],[12,.47],[5,.32],[2,.24],[1,.16]]){
+    const count=Math.ceil(n/size);
+    const cells=Float32Array.from({length:count*count},random);
+    const sample=(i,j)=>cells[i%count+count*(j%count)];
+    for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+      const x=i*count/n,y=j*count/n,u=Math.floor(x),v=Math.floor(y);
+      field[j*n+i]+=weight*((1-y+v)*((1-x+u)*sample(u,v)+(x-u)*sample(u+1,v))
+        +(y-v)*((1-x+u)*sample(u,v+1)+(x-u)*sample(u+1,v+1)));
+    }
+  }
+  for(let i=0;i<field.length;i++){
+    const flake=T.MathUtils.smoothstep(field[i],.965,1.034);
+    const tint=data[4*i]/220;
+    data[4*i]=Math.min(255,(73+176*flake)*tint);
+    data[4*i+1]=Math.min(255,(104+123*flake)*tint);
+    data[4*i+2]=Math.min(255,(151+30*flake)*tint);
+  }
+  map.name='worn wheel paint';
+  return map;
+}
