@@ -168,10 +168,11 @@ export function motorVehicle(key){
         const outside=low((a+b)/2)===bottom;
         const floor=x=>Math.min(y1,Math.max(y,outside?bottom:low(x)));
         if(floor(a)>=y1&&floor(b)>=y1)continue;
-        const g=new T.PlaneGeometry(1,1,1,4),p=g.attributes.position;
+        const rows=van?Math.ceil((y1-y)*24):4;
+        const g=new T.PlaneGeometry(1,1,1,rows),p=g.attributes.position;
         for(let k=0;k<p.count;k++){
           const x=k%2?b:a;
-          p.setXYZ(k,...fn(x,y1+(floor(x)-y1)*Math.floor(k/2)/4));
+          p.setXYZ(k,...fn(x,y1+(floor(x)-y1)*Math.floor(k/2)/rows));
         }
         g.computeVertexNormals();add(g,m);
       }
@@ -571,8 +572,11 @@ export function motorVehicle(key){
     for(const y of [.791,.868,1.129])panel(end(1),-W,W,y,y+.019,paint,.013,40);
     // Rolled sun visor above the front seal and a recessed bonnet seam.
     panel(end(1),-.759,.759,lintel-.017,lintel+.037,paint,.068,42);
-    for(const x of [.012,.039,.062]){
-      panel(end(1),-.742,.742,lintel-.01,lintel+.031,paint,x,42);
+    for(const y of [lintel-.017,lintel+.037]){
+      const brim=new T.PlaneGeometry(1,1,42,1);
+      const p=brim.attributes.position;
+      for(let j=0;j<p.count;j++)p.setXYZ(j,...end(1)(p.getX(j)*1.518,y,j<43?.068:-.009));
+      brim.computeVertexNormals();add(brim,paint);
     }
     loop(range(38,i=>end(1)(-.629+i*.034,1.127,.017)),.005,dark,false);
     for(const t of sides){
