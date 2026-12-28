@@ -1,3 +1,4 @@
+import {sunSky,displaySize,createRenderer,present} from './rendering.js';
 import {scenes,studies,seconds,readStudy} from './assets/life/studies.js'
 import {reviews} from './assets/life/reviews.js'
 
@@ -31,7 +32,7 @@ for(const key of ['',...Object.keys(studies).filter(k=>studies[k].year===year)])
 function resize(){
  dirty=true
  const {width:w,height:h}=$('main').getBoundingClientRect()
- renderer.setSize(w,h,false)
+ displaySize(renderer,w,h)
  camera.aspect=w/h
  const aspect=id?1.1:1.55
  camera.fov=2*Math.atan(Math.tan(.32)*Math.max(1,aspect/camera.aspect))*180/Math.PI
@@ -125,15 +126,14 @@ function select(){
 }
 function draw(){
  stage.update(time)
- renderer.render(scene,camera)
+ present(renderer,scene,camera)
  if(id)clock()
  dirty=false
 }
 async function init(){
  const [T,{OrbitControls},{setting},{default:maps},{loadPeople}]=await Promise.all([import('three'),import('three/addons/controls/OrbitControls.js'),import('./assets/life/settings.js'),import('./life-maps.js'),import('./assets/life/people.js')])
  const peopleTask=loadPeople(old)
- renderer=new T.WebGLRenderer({canvas,antialias:true})
- renderer.setPixelRatio(Math.min(devicePixelRatio,2))
+ renderer=createRenderer(T,'outdoor',{canvas,antialias:true})
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
  scene=new T.Scene();scene.fog=new T.FogExp2(0xe9daba,.023)
  camera=new T.PerspectiveCamera(40,1,.03,100)
@@ -155,12 +155,10 @@ async function init(){
  scene.environmentIntensity=.52
  scene.background=sky
  scene.backgroundRotation.y=scene.environmentRotation.y=1.42
- scene.add(new T.HemisphereLight(0xe6efff,0xffddc0,1.02))
- sun=new T.DirectionalLight(0xffe0c1,3.0)
+ sun=sunSky(scene,{color:0xffe0c1,strength:3.0,sky:0xe6efff,ground:0xffddc0,fill:1.02}).sun
  sun.position.set(4,6,5);sun.castShadow=true
  Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:.1,far:26})
  sun.shadow.mapSize.set(1536,1536);sun.shadow.normalBias=.003;sun.shadow.bias=-.00016
- scene.add(sun,sun.target)
 
  floor.anisotropy=8
  stage=setting(scene,old,floor,people)

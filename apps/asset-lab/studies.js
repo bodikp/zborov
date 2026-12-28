@@ -3,6 +3,7 @@ import {subjects,photoLink,normalize} from './locations.js';
 import {names,pairs,villages} from './room-data.js';
 
 export const tests=[
+  ['Device','Rendering profiles','Replay a study in Light, Balanced and Crisp','profiles'],
   ['Device','Device baseline','Seven passes across trees, grass and landscapes','benchmark'],
   ['Device','Current view','10-second test in Live stats','local'],
   ['Zborov · 1680','Castle route','60 seconds · Choose Run in Live stats','production.html?test=1#castle-1680','production visitor'],

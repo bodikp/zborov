@@ -141,5 +141,45 @@ export function resolve(R,scene,camera,small,software,settings){
   samples++
   return samples<(small?6:12)
  }
- return {draw,supported,get samples(){return samples}}
+ function dispose(){
+   release();target.dispose()
+   for(const material of [instant,stationary,accumulate,present])material.dispose()
+   quad.geometry.dispose()
+ }
+ return {draw,supported,dispose,get samples(){return samples}}
+}
+
+// Single-frame clients use the same HDR, contact and display pass as a
+// moving visitor. Mirrors and probes render into linear offscreen targets.
+// Transparent cutouts and orthographic plans need their original alpha.
+const passes=new WeakMap()
+export function releaseDisplay(renderer){
+ passes.get(renderer)?.pipeline.dispose()
+ passes.delete(renderer)
+}
+export function present(renderer,scene,camera,opaque=false){
+ if(!renderer?.isWebGLRenderer||!camera.isPerspectiveCamera||renderer.getRenderTarget()||
+   (!opaque&&!scene.background&&renderer.getContext().getContextAttributes()?.alpha)||
+   renderer.domElement.width*renderer.domElement.height>3000000){
+   renderer.render(scene,camera)
+   return {post:false,contact:false,samples:0}
+ }
+ let pass=passes.get(renderer)
+ const small=Math.min(renderer.domElement.clientWidth,renderer.domElement.clientHeight)<620
+ if(pass?.scene!==scene||pass.camera!==camera||pass.small!==small){
+   releaseDisplay(renderer)
+   const settings={post:true,contact:true,still:false,moving:true}
+   const pipeline=resolve(renderer,scene,camera,small,false,settings)
+   pass={scene,camera,small,pipeline,settings:{post:pipeline.supported,
+     contact:pipeline.supported,samples:pipeline.supported?settings.samples:0}}
+   passes.set(renderer,pass)
+ }
+ const reset=renderer.info.autoReset
+ if(reset){renderer.info.reset();renderer.info.autoReset=false}
+ try{pass.pipeline.draw(false)}finally{renderer.info.autoReset=reset}
+ return pass.settings
+}
+export function contactShadows(renderer){
+ if(!renderer.getContext().getExtension('EXT_color_buffer_float'))return null
+ return {render:(scene,camera)=>present(renderer,scene,camera),dispose:()=>releaseDisplay(renderer)}
 }

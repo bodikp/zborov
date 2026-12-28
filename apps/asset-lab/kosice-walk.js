@@ -1,14 +1,5 @@
-import {entranceShadows} from './entrance-shadows.js';
+export {portalFocus} from '../../packages/world/kosice-view.js';
 import {CatmullRomCurve3,Vector3} from 'three';
-
-// Keep one shadow projection per entrance. Moving the shadow camera
-// with each step would make the joints shimmer during the walk.
-const thresholds=[
-  {centre:[16,4,-9.5],radius:23},
-  {centre:[38.7,4,-25.4],radius:22},
-  {centre:[38.6,4,11.7],radius:21}
-];
-export const portalFocus=entranceShadows(thresholds);
 
 // Eye and point of interest in the MP-180 square frame. Follow the high
 // side of the south flight, keeping the rail and park on the left.

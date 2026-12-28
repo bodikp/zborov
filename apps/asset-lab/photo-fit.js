@@ -85,11 +85,11 @@ export function fitPose(record,clamp=limit){
 
 // Use the same shot convention as the renderer. A cropped image may also
 // require a horizontal principal-point shift.
-export function cameraShot({pose,scale=1}){
+export function cameraShot({pose,scale=1,shiftX}){
   const [x,y,z,yaw,pitch,fov,shift,roll]=pose;
   const a=yaw*rad,b=pitch*rad;
   const eye=[x/scale,y,z/scale];
-  return {eye,target:[eye[0]+sin(a)*cos(b),y+sin(b),eye[2]-cos(a)*cos(b)],fov,shift,roll};
+  return {eye,target:[eye[0]+sin(a)*cos(b),y+sin(b),eye[2]-cos(a)*cos(b)],fov,shift,roll,shiftX};
 }
 
 // An outline extremum constrains only one coordinate. Never invent a second

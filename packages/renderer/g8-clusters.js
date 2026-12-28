@@ -27,7 +27,7 @@ const faces=[0,1,2].map(topology);
 
 // Binary spatial hierarchy. Each refinement page carries only the missing
 // child vertices, never a second model. The coarse cut is always available.
-export function partition(patches, capacity=240) {
+export function partition(patches, capacity=240, onPanel) {
   const pages=[],base=[];
   function split(list,page){
     const box=new T.Box3(),v=new T.Vector3();
@@ -49,6 +49,7 @@ export function partition(patches, capacity=240) {
       node.first=base.length/panel;
       node.keys=list.map(p=>p.key);
       for(const p of list){
+        onPanel?.(p,base.length/panel);
         base.push(...p.data.subarray(0,panel));
         page.detail.push(...p.data.subarray(panel));
       }
@@ -116,6 +117,16 @@ export function clusters(base,pages,materials){
     const b=batch(key,n,materials[key]);
     batches[key]=b;root.add(b.mesh);
   }
+  // Optional source UVs are ordered once during partitioning. Both child
+  // rings remain inside the same light chart as their parent while morphing.
+  let charts;
+  function setCharts(data){
+    charts=data;
+    for(const b of Object.values(batches)){
+      b.chart=new T.BufferAttribute(new Uint16Array(b.buffer.count*2),2,true).setUsage(T.DynamicDrawUsage);
+      b.mesh.geometry.setAttribute('chart',b.chart);
+    }
+  }
   function emit(b,id,local,detail,a,c,debug){
     const level=c>0?2:a>0?1:0,first=b.verts,d=b.data;
     let o=first*stride;
@@ -124,6 +135,14 @@ export function clusters(base,pages,materials){
       const t=ring?c:a,offset=(2*local+ring)*panel;
       for(let j=0;j<panel;j++)d[o+panel+j]=d[o+j]+t*(detail[offset+j]-d[o+j]);
       o+=panel;
+    }
+    if(charts){
+      const uv=b.chart.array;
+      const src=id*8;
+      for(let ring=0;ring<=level;ring++){
+        const k=first*2+ring*8;
+        for(let j=0;j<8;j++)uv[k+j]=charts[src+j];
+      }
     }
     b.verts+=4*(1+level);
     if(debug)for(let i=first;i<b.verts;i++)d.set(palette[level],i*stride+5);
@@ -164,15 +183,16 @@ export function clusters(base,pages,materials){
         }
       }
     }
-    for(const {buffer,index,mesh,indices,verts} of Object.values(batches)){
+    for(const {buffer,index,mesh,indices,verts,chart} of Object.values(batches)){
       mesh.visible=!!indices;
       mesh.geometry.setDrawRange(0,indices);
       triangles+=indices/3;
       if(!indices)continue;
       buffer.clearUpdateRanges();buffer.addUpdateRange(0,verts*stride);buffer.needsUpdate=true;
+      if(chart){chart.clearUpdateRanges();chart.addUpdateRange(0,verts*2);chart.needsUpdate=true}
       index.clearUpdateRanges();index.addUpdateRange(0,indices);index.needsUpdate=true;
     }
     return {clusters,tiers,triangles,total,missing,morphing,visible:visible.length,wanted:wanted.length};
   }
-  return {root,update};
+  return {root,update,setCharts};
 }

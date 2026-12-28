@@ -1,4 +1,5 @@
-import {outdoorLighting} from '../renderer/lighting.js'
+import {daylightSky} from '../renderer/sky.js'
+import {outdoorLighting,daylightPreset} from '../renderer/lighting.js'
 import {dust,surface,textureSet} from '../renderer/materials.js'
 import {streetShader} from './roads.js'
 import {grid} from './atlas.js'
@@ -34,7 +35,7 @@ export async function world(R,scene,assets,small,shared,settings){
  maps.sky.wrapS=T.RepeatWrapping;scene.fog=new T.FogExp2(0xb5c6cf,.00098)
  scene.background=new T.Color(0xdee5eb)
  const sky=daylightSky(maps,scene)
- const {hemi,sun}=outdoorLighting(R,scene,small,settings)
+ const {hemi,sun,focus}=outdoorLighting(R,scene,small,settings)
  const rock=surface(new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,map:maps.stones,normalMap:maps.normal,roughness:.96}),
  {mortar:maps.plaster,mortarN:maps.plastern,moss:maps.cliff},`
  vec3 loc=vWorldP;
@@ -64,7 +65,7 @@ export async function world(R,scene,assets,small,shared,settings){
  const trim=new T.MeshStandardMaterial({roughness:.97,map:maps.plaster,normalMap:maps.plastern,color:new T.Color(2.32,2.12,2.05)})
  makeCastle(scene,rock,trim)
  const land=landMesh(T,ground);scene.add(land)
- const town=settlement(scene,maps,mask,()=>redraw())
+ const town=settlement(scene,maps,mask,()=>redraw(),assets['valley-gi.lut'])
  const obj=new T.Object3D()
  function instance(geom,mat,list,fn,shadow=true,receive=true){
  let M=new T.InstancedMesh(geom,mat,list.length)
@@ -183,9 +184,9 @@ export async function world(R,scene,assets,small,shared,settings){
  let currentPreset=0,ambient=1.44
  let setLight=n=>{
   currentPreset=n
-  let c=[[-127,104,-60,0xffe6c0,3.39,1.48],[142,97,72,0xffdbad,3.97,1.44],[-114,147,88,0xfff7e3,2.8,2.02]][n]
-  sun.target.position.set(0,0,0);sun.position.set(...c.slice(0,3));sun.color.set(c[3]);sun.intensity=c[4];ambient=hemi.intensity=c[5]
-  sky.rotation.y=[.64,3.46,.1][n];R.shadowMap.needsUpdate=true
+  sun.target.position.set(0,0,0)
+  sky.rotation.y=daylightPreset(sun,hemi,n)
+  ambient=hemi.intensity;R.shadowMap.needsUpdate=true
  }
  setLight(0)
 
@@ -282,8 +283,7 @@ export async function world(R,scene,assets,small,shared,settings){
    const remote=modern||p.z<-700&&p.x>110
    if(!remote&&sun.target.position.lengthSq()>1||remote&&sun.target.position.distanceToSquared(p)>47*47){
      const dir=sun.position.clone().sub(sun.target.position)
-     sun.target.position.copy(remote?snapSun(p,dir,236,sun.shadow.mapSize.x):new V())
-     sun.position.copy(dir).add(sun.target.position);R.shadowMap.needsUpdate=true
+     focus(remote?snapSun(p,dir,236,sun.shadow.mapSize.x).toArray():[0,0,0])
    }
    const finely=!settings.original&&settings.detail&&!options.evidence
    const inspection=options.evidence||R.clippingPlanes.length>0||n===1680&&(options.cut||options.bare)
@@ -294,7 +294,11 @@ export async function world(R,scene,assets,small,shared,settings){
    extra.update(n,finely,options.cut,p)
    green.update(n,!settings.original&&settings.woodland&&treeSetting&&!options.evidence,p)
    const lightState=illumination.render(camera,sky.rotation.y,inspection)
-   settings.field=inspection?'Inspection light':lightState
+   const village=n===2026&&town.street?.daylight
+   if(village)village.mode.value=inspection||settings.original||!settings.sky?0:(settings.chartView??1)
+   settings.volume=lightState
+   settings.field=inspection?'Inspection light':village&&surveyed?
+     (settings.software?'Basic lighting':!village.mode.value?'Live light':village.label):lightState
 
    const light=lightAt(p,n,inspection)
    forest.visible=treeSetting
@@ -342,7 +346,7 @@ export async function world(R,scene,assets,small,shared,settings){
   R.shadowMap.needsUpdate=true
  }
  year(1680,{})
- return {road:mask.road,get street(){return town.street},refine,setLight:n=>{setLight(n);illumination.preset(n,activeYear)},forest,land,maps,laser,cloud,overgrowth,year,dates,interior,sun}
+ return {road:mask.road,get street(){return town.street},refine,setLight:n=>{setLight(n);illumination.preset(n,activeYear)},forest,land,maps,laser,cloud,overgrowth,year,dates,interior,sun,hemi}
 }
 
 export function villageGround(maps,mask){
@@ -414,18 +418,4 @@ export function villageGround(maps,mask){
    s.fragmentShader=s.fragmentShader.replace('void main() {',sampling+'\nvoid main() {')
  }
  return terrain
-}
-
-export function daylightSky(maps,scene){
- const sky=new T.Mesh(new T.SphereGeometry(10800,64,32),new T.ShaderMaterial({
-  side:T.BackSide,depthWrite:false,uniforms:{sky:{value:maps.sky}},
-  vertexShader:`varying vec3 dir;void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-  fragmentShader:`varying vec3 dir;uniform sampler2D sky;void main(){
-    vec3 d=normalize(dir);vec2 p=vec2(atan(d.z,d.x)/6.283185+.5,asin(d.y)/3.14159+.5);
-    vec3 s=textureLod(sky,p,0.).rgb;
-    gl_FragColor=vec4(mix(vec3(.69,.78,.83),s*1.09,smoothstep(-.045,.24,d.y)),1.);
-    #include <colorspace_fragment>
-  }`}))
- sky.renderOrder=9;sky.material.depthTest=true;scene.add(sky)
- return sky
 }

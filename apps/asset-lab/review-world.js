@@ -1,3 +1,4 @@
+import {present} from '../../packages/renderer/resolve.js';
 // Use the very same survey mesh factory as prepare-world and the Map viewer.
 import * as T from 'three';
 import {createScene} from './world/scene.js';
@@ -16,5 +17,5 @@ export async function drawSurvey(canvas,{width,height,view,key}) {
   applyView(camera,view,width,height);
   const renderer=createRenderer(T,'survey',{canvas});
   renderer.setSize(width,height,false);
-  renderer.render(scene,camera);
+  present(renderer,scene,camera);
 }

@@ -220,7 +220,7 @@ export function benchmarkPicker(ready,restoreLink) {
           return showStats();
         }
         history.replaceState(null,'','#'+key);
-        ready(key==='canopy'?'canopy':key==='lod');
+        ready(['canopy','profiles'].includes(key)?key:key==='lod');
       };
       choices.append(button);
     }

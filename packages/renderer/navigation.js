@@ -244,3 +244,72 @@ export function lookGestures(el,{enabled,dragScene,interrupt,turn,pan,pinch,doll
  },{passive:false})
  return {cancelTap,reset(){cancelTap();drag=null;fingers.clear()},get dragging(){return !!drag}}
 }
+
+// Adapt a ground-constrained body to the same lens, keyboard, pointer and
+// touch controls in a guided study or a standalone visitor. The caller
+// supplies collision, placement and any map or tour controls.
+export function streetWalk({canvas,pad,view,fov=68,map,enabled=()=>true}){
+  const camera=new T.PerspectiveCamera(fov),look=new T.Euler(0,0,0,'YXZ'),forward=new V()
+  const events=new AbortController(),options={signal:events.signal}
+  let body,keys={},stick={x:0,y:0},frame=0,last=0,drag
+  function show(){
+    const eye=body.eye
+    map?.(eye,look.y)
+    camera.position.fromArray(eye)
+    camera.getWorldDirection(forward)
+    view.stand({eye,target:forward.add(camera.position).toArray(),fov})
+  }
+  function clear(){
+    keys={};stick={x:0,y:0};drag=null
+    pad.firstElementChild.style.transform=''
+    cancelAnimationFrame(frame);frame=0
+  }
+  function tick(time){
+    frame=0
+    const dt=Math.min(.12,Math.max(0,time-last)/1000);last=time
+    const {x,z}=axes(keys,stick,0),yaw=Number(!!keys.KeyE)-Number(!!keys.KeyQ)
+    if(!body||!enabled()||(!x&&!z&&!yaw))return
+    if(yaw)turnLens(camera,look,yaw*dt*310,0)
+    const c=Math.cos(look.y),s=Math.sin(look.y)
+    const d=dt*(keys.ShiftLeft?walkSpeed:1.7)/Math.max(1,Math.hypot(x,z))
+    body.move((x*c+z*s)*d,(z*c-x*s)*d)
+    show();frame=requestAnimationFrame(tick)
+  }
+  function start(){if(!frame){last=performance.now();frame=requestAnimationFrame(tick)}}
+  window.addEventListener('keydown',e=>{
+    if(!body||!enabled()||e.target?.matches?.('select,input,textarea,[contenteditable]')||
+      e.altKey||e.ctrlKey||e.metaKey||!/^((Key[WASDQE])|Arrow(Up|Down|Left|Right)|ShiftLeft)$/.test(e.code))return
+    e.preventDefault();keys[e.code]=true;start()
+  },options)
+  window.addEventListener('keyup',e=>{delete keys[e.code]},options)
+  window.addEventListener('blur',clear,options)
+  document.addEventListener('visibilitychange',clear,options)
+  canvas.addEventListener('pointerdown',e=>{
+    if(!body||!enabled())return
+    canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);drag=e
+  },options)
+  canvas.addEventListener('pointermove',e=>{
+    if(!enabled()||drag?.pointerId!==e.pointerId)return
+    turnLens(camera,look,e.clientX-drag.clientX,e.clientY-drag.clientY);drag=e;show()
+  },options)
+  canvas.addEventListener('lostpointercapture',()=>{drag=null},options)
+  function drive(e){
+    if(!enabled()||!pad.hasPointerCapture(e.pointerId))return
+    const r=pad.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=(e.clientY-r.top)/r.height*2-1
+    const n=Math.max(.8,Math.hypot(x,y));stick={x:x/n,y:y/n}
+    pad.firstElementChild.style.transform='translate('+stick.x*r.width*.31+'px,'+stick.y*r.height*.31+'px)'
+    start()
+  }
+  pad.addEventListener('pointerdown',e=>{e.preventDefault();pad.setPointerCapture(e.pointerId);drive(e)},options)
+  pad.addEventListener('pointermove',drive,options)
+  pad.addEventListener('lostpointercapture',()=>{stick={x:0,y:0};pad.firstElementChild.style.transform=''},options)
+  return {
+    enter(actor,target,origin=actor.eye){
+      clear();body=actor
+      camera.position.fromArray(origin);camera.lookAt(...target)
+      look.setFromQuaternion(camera.quaternion,'YXZ');show()
+    },
+    leave(){clear();body=null},
+    dispose(){clear();events.abort()},
+  }
+}

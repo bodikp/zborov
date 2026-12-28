@@ -38,7 +38,7 @@ import {fitted,continuedRoof,data as traced,spans,spatial} from './geo/district.
 const historicCrossings=[[125,52,154,48,2.45],[41,-458,67,-456,4.68],[73,-241,77,-209,4.56],[132,161,166,150,6.1],[151,302,173,300,2.1]]
 export const registry=new Map()
 export const estates={}
-export function settlement(scene,maps,mask,refresh=()=>{}){
+export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
  const bank=group(scene)
  let root=painter(maps,bank,[],'Kamenec'),B=root.block
  // The shore is cut into the survey. This strip intersects the banks below the bridges.
@@ -354,20 +354,11 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
     }
   }
   const treeData=[[],[],[]]
-  // A baked tree base owns fixed chart slots even if new building clearance
-  // excludes the tree. Newly exposed sites receive dynamic light instead.
-  const baked=currentStreet&&globalThis.assets?.['valley-gi.lut']
-  const receivers=[],extraRoots=[],original=baked&&spatial([...noBuild,...roads])
-  if(original)for(const [id,x,z,w,d,a] of modern.b)original.add({id,x,z,w,d,a})
   function tree(x,z,h,i,clearance=0){
    if(now&&maps.study&&!maps.study.include(x,z))return
    if(now&&x>447&&x<583&&z> -50&&z<65&&z> -44-(x-510)*.38&&z<51-(x-453)*.26)return
    const span=Math.max(clearance,now&&x>207?1.74:0),root={x,z,w:span,d:span,a:0}
    const omitted=!!span&&collides(root)||currentStreet&&(obstructs([x,z],.42)||network.blocked([x,z],.45))
-   if(original){
-     if(!span||!original.hit(root,overlaps))receivers.push([x,z,h,omitted])
-     else if(!omitted)extraRoots.push([x,z,h])
-   }
    if(omitted)return
    const [u,v]=at(x,z)
    treeData[i%3].push([u,H(u,v)-.31,v,h])
@@ -385,8 +376,6 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
     if(channel.some(([a,b])=>abs(x-a)<9&&abs(z-b)<9))continue
     tree(x,z,h,i,4.45)
   }
-  // Keep baked chart order intact. Additional crowns use the same live
-  // species and leaf pipeline without inserting anything into the bake.
   const recovered=network?.recover(canopy,groves,(x,z,h)=>{
     const span=max(2.5,min(5.4,h*.44))
     return !collides({x,z,w:span,d:span,a:0})&&
@@ -396,15 +385,10 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
     const [u,v]=at(x,z)
     treeData[Math.floor(hash(Math.round(x*10),Math.round(z*10))*3)%3].push([u,H(u,v)-.31,v,h])
     groves.push([x,z,h])
-    if(baked)extraRoots.push([x,z,h])
   }
   if(now){
    const bed=painter(maps,local,[],'Plantings')
-   understory(bed,original?receivers:groves,at,H,hash);bed.finish()
-   if(extraRoots.length){
-     const fresh=painter(maps,group(local),[],'Plantings')
-     understory(fresh,extraRoots,at,H,hash);fresh.finish()
-   }
+   understory(bed,groves,at,H,hash);bed.finish()
   }
   for(let [j,trees]of treeData.entries()){
     const mat=new T.MeshLambertMaterial({map:maps['tree'+j]||null,alphaTest:.38,side:T.DoubleSide})
@@ -457,9 +441,15 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
    // Relief added after the village bake receives dynamic light. Keep its
    // panels out of the original chart stream, including on the archive build.
    const receivers=meshes.filter(m=>!m.userData.dynamicBoundary)
-   finishPanels([...meshes,...details],maps);illuminate(receivers,refresh)
+   finishPanels([...meshes,...details],maps)
    for(let o of meshes)sectors(o,false,235)
-   if(!maps.study)street=streetLayer(local,meshes,gardens,treeData,refresh,streetNumbers,regionalMeshes,receivers)
+   if(!maps.study){
+     street=streetLayer(local,meshes,gardens,treeData,refresh,streetNumbers,regionalMeshes,receivers)
+     // Use the actual assembled surfaces, including regional houses. The
+     // URL comes from the same asset manifest as the rest of the renderer.
+     street.receivers=[...receivers,...street.regionalMeshes]
+     street.daylight=illuminate(street.receivers,daylightURL,refresh)
+   }
   }
   registry.set(year,{solids,fences,roofs})
   return {parent,local,gardens,layer,layout,accepted,groves,street,currentStreet}

@@ -75,7 +75,6 @@ test('a local fit respects held-out points, crop shifts and the rendered project
   assert(measure({...view,pose}).mean<.01);
   const camera=new PerspectiveCamera();
   applyView(camera,cameraShot(view),view.width,view.height);
-  camera.setViewOffset(900,620,-900*view.shiftX,-620*view.pose[6],900,620);
   compareProjection(view,camera);
   assert.throws(()=>measurements({...view,crop:[0,0,999,1],original:[900,620]}),/crop/);
   assert.throws(()=>measurements({...view,points:[[0,0,0,null,null]]}),/marks/);
@@ -93,7 +92,6 @@ test('wheel and body fits enter the ordinary asset comparison and keep specializ
     const v=JSON.parse(readFileSync(a.dir+'/cameras.json'))[c.id];
     const camera=new PerspectiveCamera();
     applyView(camera,cameraShot(v),v.width,v.height);
-    if(v.shiftX)camera.setViewOffset(v.width,v.height,-v.width*v.shiftX,-v.height*v.pose[6],v.width,v.height);
     compareProjection(v,camera);
   }
   const get=(name,key)=>rows.find(([a,c])=>a.id==='object.vehicle.'+name&&c.id===key)[1];

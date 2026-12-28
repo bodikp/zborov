@@ -86,6 +86,14 @@
       <div class="chain"><button id="reset">Reset</button><button id="save">Save view</button><button id="restore">Recall</button></div>
       <details id="stats"><summary>Live stats &amp; benchmark</summary>
         <p id="metricsText"></p>
+        <label id="daylightCheck" hidden>Village daylight
+          <select id="chartView">
+            <option value="1">Combined</option>
+            <option value="0">Live light only</option>
+            <option value="2">Show receivers in turquoise</option>
+          </select>
+        </label>
+        <p id="daylightStatus" hidden></p>
         <button id="runTest">Run castle route · 60 s</button>
         <p id="report" role="status"></p>
       </details>

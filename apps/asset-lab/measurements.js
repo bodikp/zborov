@@ -41,6 +41,21 @@ export const canopyWalks = ['classic', 'cluster', 'reference'].map((mode, i) => 
   reuse: i === 2,
   expectMesh: i !== 0,
 }));
+export function profileCases(id, light, profiles) {
+  return profiles.map((profile, i) => ({
+    id, category: 'scenes', view: 'orbit', arc: 0.83, profile, light,
+    mode: 'cluster', reuse: i > 0, label: profile[0].toUpperCase() + profile.slice(1),
+  }));
+}
+export function equivalentProfiles(rows) {
+  const seen = new Map(), matches = [];
+  for (const row of rows) {
+    const key = [row.width, row.height, row.effective].join('/');
+    if (seen.has(key)) matches.push(seen.get(key) + ' and ' + row.label);
+    else seen.set(key, row.label);
+  }
+  return matches;
+}
 export const replays = [
   ['A · Automatic', 'auto'],
   ['B · Tree levels fixed', 'levels'],
@@ -162,16 +177,18 @@ export function summarize(samples, task = {}) {
       : null,
   };
 }
-export function report(device, rows, status, replay = false) {
+export function report(device, rows, status, replay = false, study = '') {
   const f = (n) => n.toFixed(1);
   const walk = replay === 'canopy';
   return [
     'Zborov Asset Lab v2 · ' +
-      (walk ? 'orchard walk 1' : replay ? 'orchard LOD comparison 1' : 'benchmark 2') +
+      (study ? 'rendering profiles 1' : walk ? 'orchard walk 1' : replay ? 'orchard LOD comparison 1' : 'benchmark 2') +
       ' · ' +
       status,
     device,
-    walk
+    study
+      ? study + ' · fixed orbit, wind off, no simulation · ' + sampleMs + ' ms playback. Browser intervals include stalls.'
+      : walk
       ? '50 trees, fixed grass, no wind, clear 15:30. Same 6 s path. Leaf triangle percentage uses full blades for the same visible blocks at each sampled pose.'
       : replay
         ? 'Orchard, 50 trees, grass 100%, no wind, clear 15:30. Same 4.8 s orbit + 1.2 s hold. Each lock is independent.'
@@ -200,6 +217,9 @@ export function report(device, rows, status, replay = false) {
           ' peak CPU ' +
           f(r.maxCPU),
         'first ' + (r.reused ? 'reused' : Math.round(r.load)),
+        r.effective,
+        study ? 'warm-up ' + Math.round(r.warm) : '',
+        r.warning,
         r.calls + ' calls',
         r.triangles + ' tris',
         r.canopy

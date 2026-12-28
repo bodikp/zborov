@@ -1,3 +1,4 @@
+import {present,displaySize,daylightPreset} from './rendering.js';
 import {eyeHeight} from './renderer/navigation.js';
 import './study.js';
 import {sources} from './assets/household/evidence.js';
@@ -28,6 +29,7 @@ import { macroLens } from './macro.js';
 import { showPhoto } from './photos.js';
 import { softwareRenderer } from './software.js';
 import { stats, estimate } from './stats.js';
+import { sampleMs } from './measurements.js';
 import { benchmark } from './benchmark.js';
 import { $, pairs, press, segments, fmt, compact, toast, fullscreen } from './ui.js';
 
@@ -208,7 +210,7 @@ const catalogue = library(registry, (type,id) => {
 },openTest);
 function openTest(key){
   history.replaceState(null,'','#'+key);
-  suite.ready(key==='canopy'?'canopy':key==='lod');
+  suite.ready(['canopy','profiles'].includes(key)?key:key==='lod');
 }
 function renderList() {
   catalogue.draw(section,entry);
@@ -709,6 +711,10 @@ function lighting() {
       rim.intensity = 0.21 * strength;
       sky.intensity = 1.42 + 0.73 * (1 - strength);
     }
+    if (suite.phase?.profile) {
+      daylightPreset(sun, sky, suite.phase.light, (detailed ? 97 : 48) / 180);
+      rim.intensity = 0;
+    }
     state.light = 0.49 + 0.17 * Math.sin(a) + 0.53 * strength * Math.sin(a);
   } else if (patch?.tile) {
     aim.set(0,0,0);
@@ -742,14 +748,17 @@ function resize(reframe = true) {
   if (suite.running) {
     const pass = suite.phase;
     if (!pass || loading) return;
-    const w = pass.device ? app.clientWidth : pass.width;
-    const h = pass.device ? app.clientHeight : pass.height;
+    const w = pass.profile || pass.device ? app.clientWidth : pass.width;
+    const h = pass.profile || pass.device ? app.clientHeight : pass.height;
     const limit = renderer.cpu ? 405000 : software ? 540000 : 1800000;
     const ratio = pass.device
       ? Math.min(software ? 1 : 2, devicePixelRatio, Math.sqrt(limit / (w * h)))
       : 1;
-    renderer.setPixelRatio(ratio);
-    renderer.setSize(w, h, false);
+    if (pass.profile) displaySize(renderer, w, h, pass.profile, software);
+    else {
+      renderer.setPixelRatio(ratio);
+      renderer.setSize(w, h, false);
+    }
     camera.clearViewOffset();
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -767,8 +776,11 @@ function resize(reframe = true) {
       : world
         ? 1800000
         : 2700000;
-  renderer.setPixelRatio(Math.min(software ? 1 : 2, devicePixelRatio, Math.sqrt(budget / (w * h))));
-  renderer.setSize(w, h, false);
+  if (!renderer.cpu && !software) displaySize(renderer, w, h);
+  else {
+    renderer.setPixelRatio(Math.min(software ? 1 : 2, devicePixelRatio, Math.sqrt(budget / (w * h))));
+    renderer.setSize(w, h, false);
+  }
   camera.clearViewOffset();
   camera.aspect = w / h;
   const immersive = app.classList.contains('immersive');
@@ -1003,12 +1015,13 @@ function render(time, measured = false, freezeGrass = false) {
   const submitted = performance.now();
   renderer.info.reset();
   if (world?.water) world.water.draw(renderer,scene,camera,[state.hour,state.weather,state.grass,state.density,world.volume?.userData.amount.value].join('/'));
+  let output;
   if (craft) craft.draw(Math.min(.24,elapsed));
   else if (view === 'leaf' && !software) {
     scene.background = new T.Color(0xf1f4ee);
     lens.draw(scene, camera, distance);
     scene.background = null;
-  } else renderer.render(scene, camera);
+  } else output = present(renderer,scene,camera,!!world);
   // Only make the canvas visible once it contains the requested asset.
   // This also covers the first frame of each measured pass.
   if (first) {
@@ -1020,6 +1033,13 @@ function render(time, measured = false, freezeGrass = false) {
   if (measured) {
     const end = performance.now();
     return {
+      post: output?.post,
+      reduced: software,
+      effective: suite.phase?.profile && [
+        output?.post ? 'HDR + contact' : 'direct', 'MSAA ' + output?.samples,
+        'shadow ' + (renderer.shadowMap.enabled ? sun.shadow.mapSize.x : 'off'),
+        'exposure ' + renderer.toneMappingExposure,
+      ].join(', '),
       update: submitted - began,
       submit: end - submitted,
       cpu: end - began,
@@ -1348,12 +1368,14 @@ const suite = benchmark({
     return original;
   },
   async prepare(task) {
+    if (task.profile) state.wide = false;
     if (task.lock || task.mode) state.wind = 0;
     if (task.mode) state.mode = task.mode;
     if (task.device || task.reuse) {
       resize(false);
       frameCamera();
     } else await select(task.category, task.id, task.view);
+    if (task.profile && (!world || entry.id !== task.id)) throw Error('Study failed to load');
     world?.trees.startPass?.(task.lock);
     const target = orbit.target.clone(),
       offset = camera.position.clone().sub(target);
@@ -1363,7 +1385,8 @@ const suite = benchmark({
       height: canvas.height,
       preparing: () => world?.trees.pending,
       render(t, u) {
-        if (task.mode) {
+        if (task.profile) t = u * sampleMs;
+        else if (task.mode) {
           const [x, y, z, tx, ty, tz] = orchardWalk(world.layout, u);
           camera.position.set(x, y, z);
           camera.lookAt(tx, ty, tz);
@@ -1427,8 +1450,7 @@ async function route() {
   if (id === 'materials') readRecipe(materials.entries.find(f => f.id === a), recipe);
   deepLink(id, recipe.join('/'));
   const mode = recipe[0];
-  if (id === 'benchmark' || id === 'lod' || id === 'canopy')
-    suite.ready(id === 'canopy' ? 'canopy' : id === 'lod');
+  if (['profiles', 'benchmark', 'lod', 'canopy'].includes(id)) openTest(id);
   if (id === 'scenes' && supportsCanopy(a))
     state.mode = mode === 'classic' || (mode === 'reference' && !renderer?.cpu) ? mode : 'cluster';
   const spec = trees.find((t) => t.id === id);

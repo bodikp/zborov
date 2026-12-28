@@ -1,3 +1,4 @@
+import {present} from './rendering.js';
 import * as T from 'three';
 import {GLTFLoader} from './vendor/loaders/GLTFLoader.js';
 import {clone} from './vendor/utils/SkeletonUtils.js';
@@ -272,7 +273,7 @@ export async function loadCast({entry,options,scene,camera,nav,renderer,notify,c
         time = (time+dt*ui.speed)%clip.duration;
         pose();
       }
-      renderer.render(scene,camera);
+      present(renderer,scene,camera);
     },
   };
 }

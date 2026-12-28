@@ -1,3 +1,4 @@
+import {sunSky,displaySize,createRenderer,present} from './rendering.js';
 import * as T from 'three';
 import {urbanSky} from './urban-sky.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -11,13 +12,12 @@ import {course} from './assets/vehicles/course.js';
 
 export async function town3D(context,base,year){
   const canvas=context.canvas,scene=new T.Scene(),camera=new T.PerspectiveCamera(47,1,.05,1400);
-  const renderer=new T.WebGLRenderer({canvas,context,antialias:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.45));
+  const renderer=createRenderer(T,'outdoor',{canvas,context,antialias:true});
   const orbit=new OrbitControls(camera,canvas);
   orbit.maxPolarAngle=Math.PI/2-.014;orbit.minDistance=2;orbit.maxDistance=620;
-  const light=new T.DirectionalLight(0xffebcd,2),sky=new T.HemisphereLight(0xeaf6ff,0xb69d7c,1.5);
-  light.position.set(-64,90,-44);
-  scene.add(light,sky);
+  const {sun:light,hemi:sky}=sunSky(scene,{color:0xffebcd,strength:2,sky:0xeaf6ff,ground:0xb69d7c,fill:1.5,shadows:false});
+    light.position.set(-64,90,-44);
+
   urbanSky().then(sky=>scene.environment=sky);
   const ground=new T.CanvasTexture(base.surface);ground.colorSpace=T.SRGBColorSpace;ground.anisotropy=8;
   const plane=new T.Mesh(new T.PlaneGeometry(400,400),new T.MeshStandardMaterial({map:ground}));
@@ -140,7 +140,7 @@ export async function town3D(context,base,year){
     if(w!==canvas.clientWidth||h!==canvas.clientHeight){
       w=canvas.clientWidth;h=canvas.clientHeight;
       if(!w||!h)return;
-      renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();dirty=true;
+      displaySize(renderer,w,h);camera.aspect=w/h;camera.updateProjectionMatrix();dirty=true;
     }
     const p=subject.pose?subject.pose():subject;
     const [L]=envelope(subject.key),height=types[subject.key]?.H??(subject.bus?3:1.6);
@@ -195,7 +195,7 @@ export async function town3D(context,base,year){
     if(sim.yard)put(sim.yard,sim.yard.pose(),sim.yard===subject);
     for(const [c,obj] of live)obj.root.visible=shown.has(c);
     units.count=i;units.instanceMatrix.needsUpdate=true;units.instanceColor.needsUpdate=true;
-    renderer.render(scene,camera);
+    present(renderer,scene,camera);
   }
   return {draw,clear,focus(){dirty=true}};
 }

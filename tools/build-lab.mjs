@@ -29,12 +29,8 @@ await copy('worlds/sk/kosice/2026/placements.json','worlds/sk/kosice/2026/placem
 (await import('./square-plates.mjs')).packSquare();
 for(const name of ['lines','plan','outlines'])await copy('places/sk/localities/presov/'+name+'.js','places/sk/localities/presov/'+name+'.js');
 (await import('./presov-plates.mjs')).packPresov();
-await copy('packages/renderer/diagnostics.js','renderer/diagnostics.js');
-await copy('packages/renderer/runtime.js','renderer/runtime.js');
-await copy('packages/renderer/shot.js','renderer/shot.js');
-await copy('packages/renderer/navigation.js','renderer/navigation.js');
-await copy('packages/renderer/street-ground.js','renderer/street-ground.js');
-await copy('packages/renderer/comparison.js','renderer/comparison.js');
+await copy('packages/world/presov-walk.js','presov-walk.js');
+await import('./lab-renderer.mjs');
 execFileSync(process.execPath,['../../tools/build-regional.mjs','../../dist/regional.json'],{cwd:'packages/world',stdio:'inherit'});
 execFileSync(process.execPath,['tools/catalogue.mjs'],{stdio:'inherit'});
 await copy('packages/catalogue/usage.js','packages/catalogue/usage.js');

@@ -1,6 +1,9 @@
+import { profiles } from './rendering.js';
 import { $, compact, fmt } from './ui.js';
 import {
   cases,
+  profileCases,
+  equivalentProfiles,
   replays,
   canopyWalks,
   replayMs,
@@ -82,18 +85,23 @@ export function benchmark(driver) {
     phase = null,
     replay = false,
     openedByLink = false;
-  let walk = false;
-  const tasks = () => (walk ? canopyWalks : replay ? replays : cases);
+  let walk = false, profiling = false, passes = [], study = '';
+  for (const name of profiles)
+    $('profileChoice').add(new Option(name[0].toUpperCase() + name.slice(1), name));
   function mode(compare) {
-    replay = compare;
+    profiling = compare === 'profiles';
+    replay = !profiling && compare;
+    $('profileOptions').hidden = !profiling;
+    $('profileSuite').hidden = profiling;
+    $('suiteKind').textContent = 'Zborov · Rendering profiles';
     walk = compare === 'canopy';
     $('walkSuite').hidden = walk || !!driver.cpu;
-    $('suiteKind').textContent =
+    if (!profiling) $('suiteKind').textContent =
       'Zborov · ' + (walk ? 'Orchard walk' : replay ? 'Orchard LOD' : 'Device benchmark');
     $('otherSuite').textContent = replay
       ? 'Compare device performance →'
       : 'Compare LOD in the orchard →';
-    $('passHeading').textContent = replay ? 'Pass' : 'Scene';
+    $('passHeading').textContent = profiling ? 'Profile' : replay ? 'Pass' : 'Scene';
     $('p95Heading').textContent = walk ? 'p95 ms' : replay ? 'Level' : 'p95 ms';
     $('maxHeading').textContent = walk ? 'Tree swaps' : replay ? 'View' : 'Max ms';
     $('grassHeading').hidden = !replay || walk;
@@ -115,7 +123,13 @@ export function benchmark(driver) {
       ? 'Watch the same orchard path four times with wind off. A runs normally. B holds tree detail fixed, C holds the crown views fixed and D holds the grass fixed. Look for the pass where the distracting change disappears.'
       : 'One run tests two trees, a meadow and three landscapes. The valley runs again at this screen’s size. Keep the tab visible for about 40 seconds. Results stay on this device until you share them.';
     $('repeatSuite').textContent = replay ? 'Run LOD comparison' : 'Run benchmark';
-    $('repeatSuite').disabled = walk && !!driver.cpu;
+    $('repeatSuite').disabled = (walk || profiling) && !!driver.cpu;
+    if (profiling) {
+      $('suiteTitle').textContent = 'Compare rendering profiles';
+      $('suiteIntro').textContent = driver.cpu
+        ? 'WebGL 2 is required to compare rendering profiles.'
+        : 'Replay the same orbit with the wind off. Each pass uses the visitor’s pixel budget at your current window size. Keep this tab visible.';
+    }
     if (walk) {
       $('suiteTitle').textContent = 'Walk beneath the trees';
       $('suiteIntro').textContent = driver.cpu
@@ -142,17 +156,17 @@ export function benchmark(driver) {
   }
   function paintProgress(i, percent, caption) {
     $('testStep').textContent = caption;
-    $('testBar').value = (i + percent) / tasks().length;
+    $('testBar').value = (i + percent) / passes.length;
   }
   function complete(device, rows, status) {
     $('suiteTitle').textContent =
-      rows.length === tasks().length
+      rows.length === passes.length
         ? replay
           ? 'LOD comparison complete'
           : 'Benchmark complete'
         : 'Benchmark stopped';
     $('suiteIntro').textContent =
-      rows.length === tasks().length
+      rows.length === passes.length
         ? replay
           ? 'Which pass looked smoothest? The table counts tree detail changes, crown view changes and grass tiles switching detail bands. Copy the report and include the pass letter in your message.'
           : 'Copy this report into the chat. It includes the device class, browser, frame times, resolution and scene counts.'
@@ -162,7 +176,7 @@ export function benchmark(driver) {
     for (const row of rows) {
       const tr = document.createElement('tr');
       for (const value of [
-        row.label + (row.missedMesh ? ' *' : ''),
+        row.label + (profiling ? ' · ' + row.width + '×' + row.height : '') + (row.missedMesh ? ' *' : ''),
         row.fps.toFixed(1),
         ...(walk
           ? [row.p95.toFixed(1), fmt(row.levels + row.views)]
@@ -186,8 +200,17 @@ export function benchmark(driver) {
     if (rows.some((r) => r.missedMesh))
       $('suiteNote').textContent +=
         ' · * The full tree never appeared. Compare FPS only with runs that showed the same detail.';
-    $('suiteReport').value = report(device, rows, status, replay);
-    if (walk && rows.length === tasks().length) {
+    if (profiling && rows.length) {
+      const shared = equivalentProfiles(rows);
+      $('suiteNote').textContent = [study,
+        ...shared.map(pair => pair + ' used identical settings.'),
+        ...rows.filter(row => row.warning).map(row => row.label + ' · ' + row.warning),
+      ].join(' · ');
+      if (status === 'complete') $('suiteIntro').textContent =
+        'Compare browser frame intervals. The report includes startup, median, stalls, memory and the effective settings for each pass.';
+    }
+    $('suiteReport').value = report(device, rows, status, replay, study);
+    if (walk && rows.length === passes.length) {
       $('suiteTitle').textContent = 'Orchard walk complete';
       $('suiteIntro').textContent =
         'Look for changes in silhouette as you pass the apple tree. Tree swaps count changes of whole-tree detail or crown image. The report also counts smaller changes inside the canopy.';
@@ -213,7 +236,12 @@ export function benchmark(driver) {
     stopped = '';
     phase = null;
     const rows = [];
-    const passes = tasks();
+    const choice = $('profileChoice').value;
+    study = profiling ? [$('profileScene'), $('profileLight')].map(s => s.selectedOptions[0].text).join(' · ') : '';
+    passes = profiling
+      ? profileCases($('profileScene').value, $('profileLight').selectedIndex, choice === 'all' ? profiles : [choice])
+      : walk ? canopyWalks : replay ? replays : cases;
+    const initialDPR = devicePixelRatio;
     const duration = replay ? replayMs : sampleMs;
     const original = driver.capture();
     const dims = [app.clientWidth, app.clientHeight];
@@ -226,7 +254,7 @@ export function benchmark(driver) {
       'DPR ' + devicePixelRatio.toFixed(2),
     ];
     const revision = document.querySelector('meta[name=revision]')?.content;
-    if (revision) description.push('build ' + revision.slice(0, 9));
+    description.push(revision ? 'build ' + revision.slice(0, 9) : 'local build');
     let status = 'complete';
     app.classList.add('testing');
     document.querySelector('main').inert = true;
@@ -262,14 +290,14 @@ export function benchmark(driver) {
         const load = performance.now() - t0;
         paintProgress(index, 0.06, 'Warming up');
         let now = warm;
-        // Only the visual comparison waits for prefetch. Device runs keep
-        // exactly the same timing and camera path as the original benchmark.
-        while (now - warm < warmupMs || (replay && path.preparing() && now - warm < 9000)) {
+        // The fixed device baseline retains its original warm-up.
+        while (now - warm < warmupMs || ((profiling || replay) && path.preparing() && now - warm < 9000)) {
           now = await next();
           check();
           path.render(now, 0);
         }
         paintProgress(index, 0.2, replay ? 'Orchard · wind off' : 'Measuring');
+        const warmTime = now - warm;
         const samples = [];
         start = await next();
         last = start;
@@ -278,7 +306,7 @@ export function benchmark(driver) {
         do {
           now = await next();
           check();
-          if (app.clientWidth !== dims[0] || app.clientHeight !== dims[1])
+          if (app.clientWidth !== dims[0] || app.clientHeight !== dims[1] || initialDPR !== devicePixelRatio)
             throw new Error('Window size changed');
           if (now > last) samples.push({ ...metrics, interval: now - last });
           last = now;
@@ -294,7 +322,13 @@ export function benchmark(driver) {
         const row = {
           ...summarize(samples, task),
           label: task.label,
-          load,
+          load, warm: warmTime,
+          effective: metrics?.effective,
+          warning: profiling ? [
+            path.preparing() || samples.some(s => s.waiting) ? 'streaming during playback' : '',
+            !metrics?.post ? 'direct output fallback' : '',
+            metrics?.reduced ? 'software rendering' : '',
+          ].filter(Boolean).join(', ') : '',
           reused: task.device || task.reuse,
           width: path.width,
           height: path.height,
@@ -321,6 +355,10 @@ export function benchmark(driver) {
   $('otherSuite').onclick = () => {
     history.replaceState(null, '', replay ? '#benchmark' : '#lod');
     ready(!replay);
+  };
+  $('profileSuite').onclick = () => {
+    history.replaceState(null, '', '#profiles');
+    ready('profiles');
   };
   $('walkSuite').onclick = () => {
     history.replaceState(null, '', '#canopy');

@@ -73,7 +73,7 @@ export function pedestrian(support,start){
     x=a;z=b;y=h;
     return true;
   }
-  if(!place(...start))throw Error('Blocked Hlavná start '+start);
+  if(!place(...start))throw Error('Blocked street start '+start);
   function step(a,b){
     const h=support(a,b);
     return h!==null&&Math.abs(h-y)<=.18&&place(a,b);

@@ -1,3 +1,4 @@
+import {createRenderer} from './runtime.js'
 // Optional entry point. The visitor and Lab only load this chunk at the
 // user's request. No WebGL shader hooks or Three objects cross the backend
 // boundary. Both native and ordinary draws use these exact same meshes.
@@ -15,12 +16,11 @@ function geometry(src){
  if(src.index)g.setIndex(new G.BufferAttribute(src.index.array,1))
  return g
 }
-function terrain(mask,grain){
+function terrain(mask,grain,{a,b,offset,origin,extent}){
  const m=new G.MeshStandardNodeMaterial({roughness:.96,side:G.DoubleSide})
  const x=positionWorld.x,z=positionWorld.z
- const grid=vec2(x.mul(1.02802445).sub(z.mul(.01115528)).sub(717.96649),
-   x.mul(.01115528).add(z.mul(1.02802445)).add(1635.44136))
- const field=texture(mask,grid.add(vec2(1000,900)).div(vec2(2000,2304)))
+ const grid=vec2(x.mul(a).sub(z.mul(b)),x.mul(b).add(z.mul(a))).add(vec2(...offset))
+ const field=texture(mask,grid.sub(vec2(...origin)).div(vec2(...extent)))
  const detail=texture(grain,grid.div(2.75))
  const edge=field.r.mul(6.7105263).sub(2)
  const line=smoothstep(.034,.095,edge.sub(.205).abs()).oneMinus().mul(smoothstep(.75,.89,field.a))
@@ -33,7 +33,7 @@ function terrain(mask,grain){
 }
 export async function createStudy(canvas,fail){
  if(!navigator.gpu||!await navigator.gpu.requestAdapter())throw Error('A WebGPU adapter is required')
- const renderer=new G.WebGPURenderer({canvas,antialias:true})
+ const renderer=createRenderer(G,'meshlets',{canvas})
  await renderer.init()
  if(!renderer.backend.isWebGPUBackend){renderer.dispose();throw Error('The WebGPU backend is unavailable')}
  const device=renderer.backend.device
@@ -44,11 +44,10 @@ export async function createStudy(canvas,fail){
  const pipeline=new MeshletDrawingPipeline({dag:true,lodThreshold:1,lodTransition:.16,occlusionCulling:true})
  renderer.drawingPipeline=pipeline
  const camera=new G.PerspectiveCamera(),scene=new G.Scene()
- const sky=new G.HemisphereLight(0xe8f3ff,0x958677,1.5),sun=new G.DirectionalLight()
+ const sky=new G.HemisphereLight(),sun=new G.DirectionalLight()
  scene.add(sky,sun,sun.target)
  scene.fog=new G.FogExp2(0xcad8e2,.0031)
  scene.background=new G.Color(0xb5d7f0)
- renderer.toneMapping=G.ACESFilmicToneMapping
  const textures=new Map(),architectures=new Map(),forest=new G.Group()
  scene.add(forest)
  let built,plain
@@ -74,6 +73,7 @@ export async function createStudy(canvas,fail){
  function syncCamera(c,w,h){
    camera.position.copy(c.position);camera.quaternion.copy(c.quaternion)
    camera.near=c.near;camera.far=c.far;camera.aspect=c.aspect;camera.fov=c.fov;camera.zoom=c.zoom
+   camera.view=c.view?{...c.view}:null
    camera.coordinateSystem=G.WebGPUCoordinateSystem;camera.updateProjectionMatrix()
    camera.updateMatrixWorld()
    if(canvas.width!==w||canvas.height!==h)renderer.setSize(w,h,false)
@@ -91,7 +91,7 @@ export async function createStudy(canvas,fail){
    const road=new G.DataTexture(mask.image.data,mask.image.width,mask.image.height)
    road.minFilter=road.magFilter=G.LinearFilter;road.needsUpdate=true
    const floor=geometry(land)
-   contextMesh(floor,terrain(road,tex(grain)))
+   contextMesh(floor,terrain(road,tex(grain),input.survey))
    if(skyMap?.image){
      const s=tex(skyMap);s.mapping=G.EquirectangularReflectionMapping;scene.background=s
    }
@@ -131,10 +131,12 @@ export async function createStudy(canvas,fail){
  function draw(c,w,h,opts,lighting){
    if(disposed||!built)return
    syncCamera(c,w,h)
-   sun.position.copy(lighting.position).sub(lighting.target.position)
-   sun.color.copy(lighting.color);sun.intensity=lighting.intensity
-   renderer.toneMappingExposure=lighting.exposure
-   sky.intensity=opts.lighting?1.59:1.16
+   const {sun:key,hemi,exposure}=lighting
+   sun.position.copy(key.position).sub(key.target.position)
+   sun.color.copy(key.color);sun.intensity=key.intensity
+   sky.color.copy(hemi.color);sky.groundColor.copy(hemi.groundColor)
+   sky.intensity=hemi.intensity
+   renderer.toneMappingExposure=exposure
    forest.visible=opts.planting
    if(plain===opts.materials||plain===undefined){
      plain=!opts.materials

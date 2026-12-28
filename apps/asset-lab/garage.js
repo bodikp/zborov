@@ -1,3 +1,4 @@
+import {sunSky,displaySize,createRenderer,displayProfile,present} from './rendering.js';
 // One viewer per selected asset. The CPU path uses the same triangles and
 // pivots on browsers that cannot initialise WebGL 2.
 import * as T from 'three';
@@ -80,13 +81,13 @@ export function garage(stage,key,view,settings){
   stage.replaceChildren(canvas);
   const root=vehicle(key,true),kit=equipment(root);
   const gl=canvas.getContext('webgl2',{antialias:true,alpha:true});
-  const renderer=gl?new T.WebGLRenderer({canvas,context:gl,antialias:true,alpha:true}):null;
+  const renderer=gl?createRenderer(T,'outdoor',{canvas,context:gl,antialias:true,alpha:true}):null;
   const software=gl?null:raster(canvas);
   const camera=new T.PerspectiveCamera(35,1,.02,200);
   const orbit=new OrbitControls(camera,canvas);
-  const scene=new T.Scene(),light=new T.DirectionalLight(0xffefd6,2.5);
-  const fill=new T.HemisphereLight(0xf1faff,0xefdccb,1.84);
-  light.position.set(4,8,6);scene.add(root,light,fill);
+  const scene=new T.Scene();
+  const {sun:light,hemi:fill}=sunSky(scene,{color:0xffefd6,strength:2.5,sky:0xf1faff,ground:0xefdccb,fill:1.84,shadows:false});
+    light.position.set(4,8,6);scene.add(root);
   const bounds=new T.Box3().setFromObject(root,true),size=bounds.getSize(new T.Vector3()),mid=bounds.getCenter(new T.Vector3());
   const axis=new T.Vector3(...({front:[1,0,0],rear:[-1,0,0],side:[0,0,1],top:[0,1,.001],details:[.83,.21,.71]}[view]??[1,.48,1.14])).normalize();
   let raf=0,closed=false;
@@ -101,7 +102,7 @@ export function garage(stage,key,view,settings){
         fill.intensity=.55;
         light.intensity=1.7;
         if(ground.material.isShadowMaterial)ground.material.opacity=.14;
-        renderer.toneMapping=shaded?T.AgXToneMapping:T.NeutralToneMapping;
+        displayProfile(renderer,T,1,shaded?T.AgXToneMapping:T.NeutralToneMapping);
       }
       streetGlass(root,key,sky);
       scene.environment=sky;scene.environmentIntensity=.79;render();
@@ -109,7 +110,7 @@ export function garage(stage,key,view,settings){
   }
   function paint(){
     raf=0;
-    if(renderer)renderer.render(scene,camera);else software(root,camera);
+    if(renderer)present(renderer,scene,camera);else software(root,camera);
   }
   function render(){if(!closed&&!raf)raf=requestAnimationFrame(paint)}
   function apply(){
@@ -139,9 +140,11 @@ export function garage(stage,key,view,settings){
   function resize(){
     const w=stage.clientWidth,h=stage.clientHeight;
     if(!w||!h)return;
-    const ratio=Math.min(devicePixelRatio,gl?1.75:1.3);
-    canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
-    renderer?.setSize(canvas.width,canvas.height,false);
+    if(renderer)displaySize(renderer,w,h);
+    else{
+      const ratio=Math.min(devicePixelRatio,1.3);
+      canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+    }
     camera.aspect=w/h;camera.updateProjectionMatrix();reset();
   }
   const observer=new ResizeObserver(resize);observer.observe(stage);

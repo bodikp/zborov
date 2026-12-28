@@ -1,3 +1,4 @@
+import {sunSky,createRenderer} from './rendering.js';
 // Adapter for the shared Photo Lab. The camera, picks and exported coordinates
 // stay in the square's local metre frame. No parish grade or light maps apply.
 import * as T from 'three';
@@ -36,17 +37,15 @@ export function cathedralPlan(){
 export function cathedralStudy(canvas,redraw=()=>{}){
   const context=canvas.getContext('webgl2',{antialias:true,alpha:false,preserveDrawingBuffer:true});
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(48,1,.055,460);
-  const sun=new T.DirectionalLight(0xfff0db,3.55);
+  const {sun,hemi:ambient}=sunSky(scene,{color:0xfff0db,strength:3.55,sky:0xf7f7ff,ground:0xcab8a2,fill:1.84});
   sun.target.position.set(39,10,-9.5);
   sun.position.set(182,199,123);
-  const renderer=context?new T.WebGLRenderer({canvas,context}):softwareRenderer(canvas,sun,{wind:0});
+  const renderer=context?createRenderer(T,'outdoor',{canvas,context}):softwareRenderer(canvas,sun,{wind:0});
   if(!renderer)throw Error('No rendering context');
   if(context){
-    renderer.toneMapping=T.ACESFilmicToneMapping;
-    renderer.toneMappingExposure=1.16;
     renderer.shadowMap.enabled=true;
     renderer.shadowMap.autoUpdate=false;
-    sun.castShadow=true;
+
     sun.shadow.mapSize.set(2048,2048);
     Object.assign(sun.shadow.camera,{left:-67,right:67,top:67,bottom:-67,near:10,far:480});
     sun.shadow.camera.updateProjectionMatrix();
@@ -58,10 +57,9 @@ export function cathedralStudy(canvas,redraw=()=>{}){
   const subject=parts['St Elisabeth'];
   group.updateMatrixWorld(true);
   scene.background=new T.Color(0xc9d8df);
-  const ambient=new T.HemisphereLight(0xf7f7ff,0xcab8a2,1.84);
-  const neutral=scene.background;
+    const neutral=scene.background;
   if(context)cathedralDaylight(subject);
-  scene.add(...(context?cathedralLights():[]),group,sun,sun.target,ambient);
+  scene.add(...(context?cathedralLights():[]),group);
   const display=(context&&cathedralDisplay(renderer))||renderer;
   let previous,sky;
   const draw=(index,pose,aspect,inside,width,closed,grounds)=>{
