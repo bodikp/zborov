@@ -87,6 +87,10 @@ export const streetShader=`
  float track=1.-smoothstep(.055,.28,abs(abs(lat)-.79+.135*(thing-.5)));
  vec3 dustRoad=mix(c*vec3(1.17,1.12,1.05),vec3(.25,.194,.131),.35)*(.78+.24*thing+.25*trackNoise+.15*grain+.14*track);
  vec3 verge=mix(garden,mix(dustRoad*.77,c*.65,paved),smoothstep(-1.04,-.12,edgeM+.44*(scuff-.52))*.79);
+ // Use the street aggregate without longitudinal tyre tracks in yards.
+ // Lane markings, raised footways and individual paths stay above it.
+ vec3 hardSurface=mix(chip26,bitumen,.45+.23*traffic)*(.89+.23*thing);
+ verge=mix(verge,hardSurface,smoothstep(.23,.74,zmap.r));
  float lane=smoothstep(-aa-.4*(1.-paved),aa+.13*(1.-paved),edgeM+(.48-.46*paved)*(trackNoise-.5));
  vec3 town=mix(verge,mix(dustRoad,tar,paved),lane)*(1.-.65*zmap.g*(1.-lane));
 `

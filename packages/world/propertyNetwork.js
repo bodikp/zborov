@@ -1,6 +1,8 @@
 // Survey-frame geometry for the 2026 village. The original four streets
 // retain their review order. A frontage never implies parcel ownership.
 import source from '../../places/sk/localities/zborov/geo/source.json' with {type:'json'}
+import crossings from '../../places/sk/localities/zborov/geo/crossings25.json' with {type:'json'}
+import courts from '../../places/sk/localities/zborov/geo/forecourts25.json' with {type:'json'}
 import runs from '../../places/sk/localities/zborov/geo/pavements25.json' with {type:'json'}
 import alignments from '../../places/sk/localities/zborov/geo/roads.json' with {type:'json'}
 import beds from '../../places/sk/localities/zborov/geo/yard25.json' with {type:'json'}
@@ -39,6 +41,36 @@ function segment(a,b,r=0,id){
 }
 function intersects(p,q){
  return abs(p.x-q.x)<=p.w+q.w&&abs(p.z-q.z)<=p.d+q.d&&clearance(p.a,p.b,q.a,q.b)<p.r+q.r
+}
+// The terrain map and the placement checks share metre rows. Intervals
+// include their west edge and exclude the east edge.
+const hardGround=new Map(courts.map(([z,...edges])=>[z,edges]))
+export function onCourt([x,z],r=0){
+ for(let j=Math.floor(z-r);j<=Math.floor(z+r);j++){
+   const edges=hardGround.get(j)
+   if(!edges)continue
+   for(let i=0;i<edges.length;i+=2){
+     if(edges[i]>x+r)break
+     if(edges[i+1]>x-r)return true
+   }
+ }
+ return false
+}
+function crossesCourt(a,b,r){
+ const n=max(1,Math.ceil(mag(sub(b,a))/.4))
+ for(let i=0;i<=n;i++)if(onCourt(mix(a,b,i/n),r))return true
+ return false
+}
+// The existing plan stores canopy and ground cover in green and blue.
+// Add only red, preserving the other channels and the underlying terrain.
+export function paintCourts(g){
+ g.save()
+ g.globalCompositeOperation='lighter'
+ g.fillStyle='#ff0000'
+ for(const [z,edges] of hardGround){
+   for(let i=0;i<edges.length;i+=2)g.fillRect(edges[i],z,edges[i+1]-edges[i],1)
+ }
+ g.restore()
 }
 export function propertyNetwork(layout,batch,fences,recordPaving){
  function includes(id){
@@ -211,6 +243,19 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      return [-1,1].map(s=>add(p,perp(tangent),s*w/2/max(.75,dot(tangent,prev))))
    })
    meetWalk(cuts,e)
+   // Preserve the full collision route even where a separate strip of
+   // paving would run through an already continuous paved forecourt.
+   if(cuts.length>1&&cuts.slice(1).every((section,i)=>{
+     const count=max(1,Math.ceil(mag(sub(line[i+1],line[i]))/.35))
+     for(let j=0;j<=count;j++){
+       const t=j/count
+       if(![.15,.5,.85].every(u=>onCourt(mix(mix(...cuts[i],u),mix(...section,u),t))))return false
+     }
+     return true
+   })){
+     e.forecourt=true
+     return
+   }
    // Sample across a drive as well as along it. Wide quads bridging the
    // diagonal of a survey cell can otherwise disappear under a ridge.
    const step=.30
@@ -258,6 +303,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
    const gate=add(end,along,2.05/alignment),right=perp(back)
    const position=(x,z)=>add(add(gate,right,x),back,z)
    const space=(a,b,r)=>{
+     if(crossesCourt(a,b,r))return false
      const s=segment(a,b,r,id)
      if([lanes,edges,paths,borders,walks].some(list=>list.some(q=>intersects(q,s))))return false
      for(let i=0;i<=1;i+=.25)if(obstructs(mix(a,b,i),r))return false
@@ -351,7 +397,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
  let occupied
  function blocked(p,r){
    occupied??=spatial([...paths,...borders,...walks].map(s=>({...s,w:2*s.w,d:2*s.d})))
-   return occupied.hit({x:p[0],z:p[1],w:2*r,d:2*r},(_,s)=>distance(p,s.a,s.b)<s.r+r)
+   return onCourt(p,r)||occupied.hit({x:p[0],z:p[1],w:2*r,d:2*r},(_,s)=>distance(p,s.a,s.b)<s.r+r)
  }
  // Texture and colour suggest low vegetation, not a botanical identity.
  // Fit runs in the observed direction and reject unresolved conflicts.
@@ -365,6 +411,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
        const centre=[x,z],u=unit([dx,dz]),v=perp(u)
        const half=(n-1)*.36
        const bed=segment(add(centre,u,-half),add(centre,u,half),.66,id)
+       if(crossesCourt(bed.a,bed.b,bed.r))continue
        if([site.edges,site.lanes,paths,borders,walks].some(list=>list.some(q=>intersects(bed,q))))continue
        if(!clear({x,z,a:Math.atan2(-dz,dx),w:half*2+1.2,d:1.2}))continue
        if([bed.a,centre,bed.b].some(p=>obstructs(p,.75)))continue
@@ -448,9 +495,28 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      finish()
    }
  }
+ // Endpoints span the observed paint, including any skew across the
+ // carriageway. Sample the terrain along and across each stripe.
+ function stripes(painter){
+   for(const [street,a,b,width,count,condition] of crossings){
+     const across=perp(unit(sub(b,a))),n=Math.ceil(width/.32)
+     const vertex=(t,j)=>{
+       const [x,z]=at(...add(mix(a,b,t),across,width*(j/n-.5)))
+       return [x,pavedHeight(x,z)+.034,z]
+     }
+     const color=condition==='faded'?0xaaa99f:0xe0ded2
+     for(let i=0;i<count;i++)for(let j=0;j<n;j++){
+       const start=2*i/(2*count-1),end=(2*i+1)/(2*count-1)
+       const face=[vertex(start,j),vertex(start,j+1),vertex(end,j+1),vertex(end,j)]
+       painter.quad('plain',color,...face,.94)
+       recordPaving?.('crossing/'+street,...face)
+     }
+   }
+ }
  function assemble(painter){
    for(const e of access)link(e)
    pavements(painter)
+   stripes(painter)
    for(const e of access)if(e.line)pave(e)
    for(const e of access)garden(e)
  }

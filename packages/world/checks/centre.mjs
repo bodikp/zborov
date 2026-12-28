@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {scene,hill} from '../setup.mjs'
 import {settlement,estates} from '../valley.js'
-import {villageLots,centreLots,centrePose,centreStreets} from '../propertyNetwork.js'
+import {onCourt,paintCourts,villageLots,centreLots,centrePose,centreStreets} from '../propertyNetwork.js'
 import {buildWorld} from '../collision.js'
 import {player,support} from '../walker.js'
 import {Triangle,Vector3} from 'three'
@@ -84,6 +84,21 @@ function traverse(line,id,door){
    }
  }
 }
+// Check rendered ground coverage against the occupancy query and verify
+// that inferred garden boundaries never bisect a paved yard.
+let area=0
+paintCourts({save(){},restore(){},fillRect(x,z,w,h){
+ assert(w>0&&h===1&&!onCourt([x-.5,z+.5])&&!onCourt([x+w+.5,z+.5]))
+ for(let i=0;i<w;i++)assert(onCourt([x+i+.5,z+.5]))
+ area+=w
+}})
+assert(onCourt([253,131])&&!onCourt([218,115]))
+for(const {a,b} of borders)for(let i=0;i<=10;i++){
+ assert(!onCourt(a.map((v,k)=>v+(b[k]-v)*i/10)))
+}
+const surfaced=access.filter(e=>e.forecourt)
+assert(surfaced.some(e=>e.id==='51103325'))
+console.log('Forecourt cells',area,'continuous paved approaches',surfaced.length,'trees',town.groves.length)
 const {footways}=town.network
 const metres=footways.reduce((sum,f)=>sum+f.length,0)
 assert.deepEqual(new Set(footways.map(f=>f.way)),new Set(pavedRuns.map(f=>f.way)))

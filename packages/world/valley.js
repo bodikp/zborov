@@ -1,7 +1,7 @@
 import {wayside} from '../../assets/architecture/wayside.js'
 import {construction} from '../../assets/architecture/batch.js'
 import {coverings} from '../../assets/architecture/catalog.js'
-import {propertyNetwork} from './propertyNetwork.js'
+import {propertyNetwork,paintCourts} from './propertyNetwork.js'
 import {regionalBuilder} from './regional.js'
 import {streetLayer} from './streetLayer.js'
 import {forecourts} from './precincts.js'
@@ -411,7 +411,7 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
    if(!maps.study)street=streetLayer(local,meshes,gardens,treeData,refresh,streetNumbers,regionalMeshes,receivers)
   }
   registry.set(year,{solids,fences,roofs})
-  return {parent,local,gardens,layer,layout,accepted,groves,street}
+  return {parent,local,gardens,layer,layout,accepted,groves,street,currentStreet}
  }
  let current=0,cached={}
  function select(year){
@@ -436,7 +436,7 @@ export function groundPaint(){
  map.flipY=false;map.anisotropy=4
  function clear(){roads.clear();g.setTransform(1,0,0,1,0,0);g.fillStyle='#000000';g.fillRect(0,0,2000,2304);map.needsUpdate=true}
  clear()
- function paint({layout,accepted,groves},year){
+ function paint({layout,accepted,groves,currentStreet},year){
   clear();g.setTransform(1,0,0,1,1000,900)
   g.fillStyle='#000031';g.fillRect(-1000,-900,2000,2304)
   if(year===2026){
@@ -461,6 +461,7 @@ export function groundPaint(){
    g.save();g.translate(p.x,p.z);g.rotate(-p.a)
    g.fillStyle='#00d92d';g.shadowColor='#00d922';g.shadowBlur=6;g.fillRect(-p.w/2-.5,-p.d/2-.5,p.w+1,p.d+1);g.restore()
   }
+  if(currentStreet)paintCourts(g)
   roads.build(layout,year)
   map.needsUpdate=true
  }
