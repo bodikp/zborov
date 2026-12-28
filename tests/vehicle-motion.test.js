@@ -218,3 +218,31 @@ test('Octavia hatch clears the fixed rear lamps and bumper reflectors through it
     }
   }
 });
+
+test('urban RO has 24 passenger places, two crew places and clear landings',()=>{
+  const body=vehicle('ro',true);
+  body.updateMatrixWorld(true);
+  const seats=body.children.filter(m=>m.material?.name==='urban passenger squab');
+  const crew=body.children.filter(m=>m.material?.name==='upholstery');
+  const occupied=(x,z,meshes)=>new Raycaster(new Vector3(x,1.76,z),new Vector3(0,-1,0),0,.38)
+    .intersectObjects(meshes).length>0;
+  // Count the continuous runs of actual cushions rather than generator rows.
+  function count(z,meshes){
+    let runs=0,last=false;
+    for(let j=-100;j<=100;j++){
+      const hit=occupied(j/20,z,meshes);
+      if(hit&&!last)runs++;
+      last=hit;
+    }
+    return runs;
+  }
+  assert.deepEqual([-.95,-.51,.93].map(z=>count(z,seats)),[9,9,6]);
+  assert.deepEqual([-.69,.92].map(z=>count(z,crew)),[1,1]);
+  const fittings=body.children.filter(m=>['urban passenger squab','upholstery','padded backrest','interior tubing'].includes(m.material?.name));
+  for(const x of [2.09,-3.135])for(const h of [1.37,1.58,1.84]){
+    for(const dx of [-.43,0,.43]){
+      const ray=new Raycaster(new Vector3(x+dx,h,1.3),new Vector3(0,0,-1),0,1.29);
+      assert.equal(ray.intersectObjects(fittings).length,0);
+    }
+  }
+});

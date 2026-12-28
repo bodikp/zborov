@@ -250,7 +250,7 @@ export function motorVehicle(key,moving=false){
     for(const t of sides){
       bar([-4.022,2.813,t*.79],[3.998,2.813,t*.79],.011,steel);
     }
-    glass.opacity=.195;
+    glass.opacity=.285;
     paint.roughness=.32;
   }else{
     const roof=new T.PlaneGeometry(1,1,perimeter.length,14);
@@ -713,8 +713,75 @@ export function motorVehicle(key,moving=false){
     bar([-nose-.023,bottom-.05,-W*.55],[-nose-.026,bottom-.05,-W*.55],.032*scale,dark);
   }
   for(const x of [rear,front])bar([x,radius,-W+.14],[x,radius,W-.14],.095*scale,dark);
-  // Cabin furniture seen through the real glazing.
-  for(const s of sides){
+  // VHC-RO-DATA. One urban 2 + 1 arrangement. Double seats follow
+  // the uninterrupted side. The two wells break the single row.
+  if(ro){
+    const cushion=mat('urban passenger squab',0x553e32,.63,.018);
+    const backrest=mat('padded backrest',0x49372d,.54,.024);
+    const piping=mat('seat binding',0x322820,.48,.05);
+    const frame=mat('interior tubing',0x676560,.385,.419);
+    const floor=radius+clearance+.034;
+    function citySeat(x,z,crew=false,dir=1){
+      const y=floor+(crew?.441:.388), h=crew?.456:.355;
+      // A shallow dished back and a separate rolled upper edge. Upholstery
+      // and frame dimensions are estimates, including the spacing at each end.
+      const at=(dx,dy,dz)=>[x+dir*dx,y+dy,z+dz];
+      box(at(0,0,0),.416,.108,.422,crew?interior:cushion,.051);
+      const shell=new RoundedBoxGeometry(.077,h,.419,3,.032);
+      const pos=shell.attributes.position;
+      for(let i=0;i<pos.count;i++){
+        const v=pos.getY(i)/h+.5;
+        pos.setX(i,dir*(pos.getX(i)-.071*v+.036*(pos.getZ(i)/.21)**2));
+      }
+      shell.computeVertexNormals();
+      add(shell,backrest,at(-.175,.046+h/2,0));
+      for(const side of sides){
+        const d=side*.179;
+        bar(at(-.203,-.044,d),at(-.259,h+.022,d),.012,frame);
+        bar(at(-.147,.048,d),at(.158,.048,d),.004,piping,6);
+      }
+      bar(at(-.259,h+.021,-.18),at(-.259,h+.021,.18),.013,frame);
+      // Low bright hoops just above the squabs in the driver-side crop
+      // of 23720. Fit one aisle grip to each bank of transverse seats.
+      if(!crew&&z>-.7){
+        const hoop=range(15,i=>at(-.261,h+.021+.099*Math.sin(pi*i/14),.155*Math.cos(pi*i/14)));
+        loop(hoop,.012,chrome,false);
+      }
+      bar(at(-.178,-.064,0),at(.162,-.064,0),.022,frame);
+      bar([x,floor,z],at(0,-.059,0),.027,frame);
+    }
+    for(let row=0;row<9;row++){
+      const x=3.15-.921*row;
+      for(const z of [-.948,-.509])citySeat(x,z);
+      bar([x,1.507,-1.14],[x,1.507,-.315],.018,frame);
+    }
+    for(const x of [3.29,.974,.146,-.682,-1.51,-4.373])citySeat(x,.928);
+    citySeat(nose-1.09,-W*.55,true);
+    // Rear boarding station faces the second stair, outside the leaf sweep.
+    citySeat(-2.087,.919,true,-1);
+    box([-2.385,1.863,.904],.174,.047,.507,backrest,.019);
+    for(const z of [.706,1.103])bar([-2.37,floor,z],[-2.37,1.844,z],.015,frame);
+    for(const x of [-3.94,-2.39,1.33,2.877]){
+      bar([x,floor,.553],[x,lintel-.19,.553],.016,frame);
+    }
+    for(const x of [-3.37,-1.61,.21,2.044]){
+      bar([x,floor,-.266],[x,lintel-.19,-.266],.016,frame);
+    }
+    for(const z of [-.266,.553])bar([-4.31,lintel-.19,z],[3.81,lintel-.19,z],.017,frame);
+    // Lampholders under the crown. The archive names incandescent
+    // fixtures but gives no spacing. Keep the daylight fittings unlit.
+    const bowl=mat('ceiling opal glass',0xd6d0bb,.33,.018);
+    for(const x of [-3.53,-2.14,-.75,.64,2.03,3.42]){
+      bar([x,2.886,0],[x,2.932,0],.111,frame,32);
+      add(new T.SphereGeometry(.096,24,12).scale(1,.43,1),bowl,[x,2.889,0]);
+    }
+    // Narrow anti-slip wooden gratings on the linoleum at both landings.
+    const tread=mat('landing slats',0x795838,.74,.01);
+    for(const [a,b] of doors)for(let j=0;j<8;j++){
+      box([nose-(a+b)/2,floor+.008,.037+j*.073],b-a-.046,.016,.061,tread,.004);
+    }
+  }
+  if(!ro)for(const s of sides){
     for(let i=0;i<(van?3:11);i++){
       const x=van?1.19-i*1.065:nose-1.11-i*.859;
       if(s>0&&doors.some(([a,b])=>nose-x>a-.36&&nose-x<b+.22))continue;
@@ -769,9 +836,10 @@ export function motorVehicle(key,moving=false){
     box([nose-(van?.521:.398),lintel-.061,t*W*.43],.052,.118*scale,.59*scale,vinyl,.018);
     if(!van){
       for(let j=0;j<9;j++){
-        const x=rear-1.43+j*.968;
+        const x=ro?-4.25+j*1.001:rear-1.43+j*.968;
         if(t>0&&doors.some(([a,b])=>nose-x>a-.16&&nose-x<b+.16))continue;
-        bar([x,lintel-.032,t*.727],[x,lintel-.182,t*.509],.013,chrome);
+        const grip=ro?(t<0?-.266:.553):t*.509;
+        bar([x,ro?2.838:lintel-.032,t*.727],[x,lintel-.182,grip],.013,chrome);
         if(karosa)box([x,lintel-.19,t*.819],.958,.036,.572,steel,.014);
       }
     }
