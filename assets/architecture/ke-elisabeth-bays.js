@@ -1,6 +1,6 @@
 // South aisle, west front and Matthias Tower. Dimensions describe the inner edges
 // of the masonry. The glass sits behind the mouldings on the same arch.
-import {moulding} from './gothic.js';
+import {moulding,openQuatrefoil} from './gothic.js';
 import {elevation,turn} from './stonework.js';
 
 const ashlar='dressedCourse',stone='carvedStone',pale=0xd4c8b4,base=0xa99982,trim=0xe7dcc7;
@@ -83,7 +83,7 @@ export function recessedBay(f,{width,lo,hi,sill,head,span,rise,lights=2,transom,
       f.box(stone,trim,s*(half+d),(spring+sill)/2,z,.081,spring-sill,.083);
     }
   }
-  f.arch('glass',0x293b42,0,sill,-depth,span,head-sill,rise);
+  f.arch('glass',0x536173,0,sill,-depth,span,head-sill,rise);
   const z=.076-depth;
   for(let i=1;i<lights;i++)f.box(stone,pale,span*(i/lights-.5),(sill+spring)/2,z,.109,spring-sill,.189);
   if(transom){
@@ -161,7 +161,13 @@ export function southAisleBay(f,back,width,lights){
   for(const s of [-1,1])f.box(ashlar,pale,s*(width/2-.021),6.06,-.274,.064,12.04,.549);
   for(const [y,h,d] of [[.348,.616,.198],[4.029,.141,.194],[11.86,.426,.303],[12.153,.173,.395],[13.276,.151,.347]])
     f.box('bandStone',y<12?base:trim,0,y,.031,width+.01,h,d);
-  quatrefoilRail(f,width,Math.round(width/1.097),12.71,.085);
+  // KE-WM-8189793. Each pair of loops runs unbroken between posts.
+  const pairs=Math.max(1,Math.round(width/2.37)),pitch=width/(2*pairs);
+  for(let j=0;j<2*pairs;j++){
+    const u=pitch*(j+.5-pairs);
+    openQuatrefoil(f,u,12.71,-.017,pitch,.983,.175,pale);
+    if(j%2===0)f.box(stone,pale,u-pitch/2,12.71,.082,.114,1.159,.179);
+  }
 }
 
 // Pairs of interlocking arcs enclose an open quatrefoil. End the

@@ -34,7 +34,13 @@ export function southSteps(b){
   // KE-WM-3915086 shows three runs of pierced stonework, with a tall
   // gabled post at the foot. The openings narrow between the two lobes.
   const [x,z]=lower.at(-1),[X,Z]=outer.at(-1),length=Math.hypot(X-x,Z-z);
-  const f=elevation(b,wall(x,z,Math.atan2(Z-z,X-x)));
+  const angle=Math.atan2(Z-z,X-x),local=wall(x,z,angle);
+  const f=elevation(b,(u,y,d)=>local(u,y+.9,d));
+  // The tram street meets the foot of the open stonework. The lower
+  // forecourt on the other side exposes the full retaining course.
+  f.box('dressedCourse',pale,length/2,-1.35,0,length,.92,.365);
+  for(const [y,w] of [[-.88,.427],[-.69,.398],[-.143,.371],[.02,.444]])
+    f.box(stone,trim,length/2,y,0,length,.054,w);
   for(const y of [-.77,-.086])f.box(stone,pale,length/2,y,0,length,.212,.394);
   const pitch=length/21;
   const path=[[-.685,0],[-.607,.076],[-.519,.126],[-.444,.099],[-.406,.054],
@@ -53,11 +59,38 @@ export function southSteps(b){
     const u=j*length/3,h=j===3?.451:.172,w=j===3?.616:.444;
     f.box(stone,pale,u,(h-.9)/2,0,w,h+.9,w);
     const [a,,c]=f.point(u,0,0);
-    turn(b,a,c,[[h-.045,w*.75],[h,w*.79,trim],[h+w*.56,0,pale]],4);
-    if(j===3){
-      turn(b,a,c,[[h+.183,.117],[h+.406,.135,base],[h+.514,.192,pale],[h+.649,.106,trim],[h+.697,0,pale]]);
-      for(const s of [-1,1])f.arch(stone,base,u,-.726,s*.314,.373,1.072,.221,.037,trim);
+    // Gabled saddles over each post, with taller carved terminals.
+    const end=j===0||j===3;
+    for(const s of [-1,1]){
+      const e=(i,y,d)=>[u+i*w*.58,y,d*w*.57];
+      const l=e(s,h,1),r=e(s,h,-1),top=e(0,h+.336,1),back=e(0,h+.336,-1);
+      f.quad(stone,pale,l,r,back,top);
+      f.quad(stone,trim,l,top,e(0,h,1),e(0,h,1));
+      f.quad(stone,base,r,back,e(0,h,-1),e(0,h,-1));
+      f.arch(stone,base,u,-.726,s*w*.506,w*.635,h+.68,.221,.037,trim);
     }
+    if(end){
+      const cap=[[.111,.273],[.57,.094],[.604,.144],[.669,.123],[.697,.073],[.889,.103],[.982,0]];
+      turn(b,a,c,cap.map(([dy,r])=>[.9+h+dy,r,pale,stone]),4,angle+Math.PI/4);
+      for(const s of [-1,1]){
+        f.strip(stone,trim,[u,h+.694],[u+s*.16,h+.815],0,.067);
+        f.ring(stone,trim,u+s*.148,h+.814,0,.059,.042,8);
+      }
+    }
+  }
+  // Short raked return descending into the lower court (KE-WM-3915086).
+  const g=elevation(b,wall(X,Z,angle+.29));
+  for(const s of [-1,1]){
+    g.quad(stone,pale,[0,-.906,s*.137],[1.76,-.906,s*.137],
+      [1.76,-.383,s*.137],[0,.472,s*.137]);
+    g.strip(stone,trim,[0,.461],[1.76,-.389],s*.154,.121);
+  }
+  g.quad(stone,trim,[0,.517,-.181],[0,.517,.181],[1.76,-.329,.181],[1.76,-.329,-.181]);
+  g.box(stone,pale,1.76,-.537,0,.368,.736,.361);
+  for(const s of [-1,1]){
+    const u=1.76+s*.212;
+    g.quad(stone,trim,[u,-.172,-.202],[u,-.172,.202],[1.76,.032,.202],[1.76,.032,-.202]);
+    g.quad(stone,pale,[1.548,-.172,s*.202],[1.972,-.172,s*.202],[1.76,.032,s*.202],[1.76,.032,s*.202]);
   }
 }
 
@@ -68,13 +101,22 @@ export function landingEdges(b){
   const p=(a,c,d,e=d)=>b.quad('graniteSetts',0xb5a999,a,c,d,e);
   for(let j=1;j<grade.length;j++)
     p(at(outer[j-1],-.9),at(grade[j-1],0),at(grade[j],0),at(outer[j],-.9));
-  for(const j of [0,grade.length-1]){
-    const end=at(grade[j],0);
-    for(let i=0;i<=4;i++){
-      const y=-i*.18;
-      p(end,edge(j,i,y),edge(j,i,y-.18));
-      if(i<4)p(end,edge(j,i,y-.18),edge(j,i+1,y-.18));
-    }
-    p(end,at(lower[j],-.9),at(outer[j],-.9));
+  const east=grade.length-1;
+  // Keep the east pavement level up to the wall, with a vertical
+  // closure along the last five nosings instead of a ramp over the rail.
+  const street=at(grade[east],0);
+  p(street,at(outer[east],-.9),at(outer[east],0));
+  p(street,at(lower[east],0),at(outer[east],0));
+  p(street,at(upper[east],0),at(lower[east],0));
+  for(let i=0;i<4;i++){
+    const y=-(i+1)*.18;
+    p(edge(east,i,y),edge(east,i,0),edge(east,i+1,0),edge(east,i+1,y));
   }
+  const west=at(grade[0],0);
+  for(let i=0;i<=4;i++){
+    const y=-i*.18;
+    p(west,edge(0,i,y),edge(0,i,y-.18));
+    if(i<4)p(west,edge(0,i,y-.18),edge(0,i+1,y-.18));
+  }
+  p(west,at(lower[0],-.9),at(outer[0],-.9));
 }

@@ -2,7 +2,7 @@
 // have separate setbacks but their open parapets share a common level.
 import {recessedBay,smallArch,crocketedSpire,quatrefoilRail} from './ke-elisabeth-bays.js';
 import {elevation,wall,turn} from './stonework.js';
-import {floralBoss,ogee} from './gothic.js';
+import {floralBoss,ogee,moulding,openQuatrefoil} from './gothic.js';
 
 const pale=0xd4c8b4,base=0xa99982,trim=0xe7dcc7;
 const stone='dressedCourse',band='bandStone',carved='carvedStone';
@@ -10,8 +10,30 @@ const stone='dressedCourse',band='bandStone',carved='carvedStone';
 function cornice(f,w,pendants=false){
   for(const [y,h,d] of [[22.997,.217,.362],[23.199,.167,.504],[24.348,.149,.357]])
     f.box(band,y>23?trim:base,0,y,.104,w+.06,h,d);
-  quatrefoilRail(f,w,Math.round(w/1.156),23.779,.143);
-  if(!pendants)return;
+  if(!pendants){
+    quatrefoilRail(f,w,Math.round(w/1.156),23.779,.143);
+    return;
+  }
+  // The projecting drip course carries a pierced rail with a spout
+  // between the middle pair of loops (KE-WM-53530624).
+  const count=w<4?2:4,p=w/count;
+  for(let i=0;i<count;i++){
+    const u=(i+.5-count/2)*p;
+    openQuatrefoil(f,u,23.779,.043,p,.962,.192,pale);
+  }
+  for(const [y,h,d] of [[22.814,.087,.233],[23.067,.092,.363],[23.296,.074,.405]])
+    f.box(band,trim,0,y,d/2,w+.039,h,d);
+  f.box(carved,pale,0,23.813,.174,.131,1.075,.283);
+  const spout=(t,k)=>[k*(.099+.048*t),23.211-.134*t+.048*t*t,.19+t*1.045];
+  for(const s of [-1,1]){
+    const lip=(t,k)=>spout(t,k).map((q,i)=>i===1?q+.102:q);
+    f.quad(carved,base,spout(0,s),spout(1,s),lip(1,s),lip(0,s));
+    f.quad(carved,pale,lip(0,s),lip(1,s),lip(1,s*.55),lip(0,s*.55));
+    f.quad(carved,base,lip(0,s*.55),lip(1,s*.55),spout(1,s*.55),spout(0,s*.55));
+    f.quad(carved,pale,spout(0,s),spout(1,s),[0,22.981,1.235],[0,22.756,.19]);
+  }
+  f.quad(carved,base,spout(0,-1),spout(1,-1),spout(1,1),spout(0,1));
+  floralBoss(f,carved,pale,0,23.033,1.221,.133,5);
   const pitch=w/5;
   for(let i=-2;i<=2;i++){
     const u=i*pitch;
@@ -91,6 +113,35 @@ function apsePier(batch,x,z,i){
   support(batch,elevation(batch,wall(x,z,Math.atan2(-dx,dz))),Math.hypot(dx,dz),true);
 }
 
+// Above the three lancets two foils sit diagonally beneath a third
+// upright one. All three reveal the same dark glazing as the shafts.
+function choirHead(f,span,spring,rise,z){
+  const pitch=span/3;
+  for(let i=-1;i<=1;i++){
+    const x=i*pitch;
+    smallArch(f,x,spring,z,pitch,.378,.038);
+    for(const s of [-1,1]){
+      const head=t=>[x+s*pitch*(Math.cos(t*Math.PI/3)-.5),spring+.551*Math.sin(t*Math.PI/3)];
+      moulding(f,carved,trim,head,z+.045,.042,12);
+    }
+  }
+  const foil=(x,y,r,rotation)=>{
+    const loop=t=>{
+      const a=t*2*Math.PI,w=r*(.792+.208*Math.cos(4*a));
+      return [x+w*Math.cos(a+rotation),spring+y+w*Math.sin(a+rotation)];
+    };
+    moulding(f,carved,base,loop,z-.016,.059,48);
+    moulding(f,carved,trim,loop,z+.04,.038,48);
+  };
+  for(const s of [-1,1]){
+    foil(s*span*.202,.857,span*.193,Math.PI/4);
+    moulding(f,carved,pale,t=>[s*span*(.166-.166*Math.sin(Math.PI*t)),spring+1.278*t],z,.05,18);
+    moulding(f,carved,pale,t=>[s*span*(.427-.427*t),spring+.713+.624*Math.sin(Math.PI*t/2)],z,.049,18);
+    moulding(f,carved,pale,t=>[s*.434*Math.sin(Math.PI*t),spring+1.322+(rise-1.322)*t],z,.038,18);
+  }
+  foil(0,1.743,.391,0);
+}
+
 export function choirFacet(batch,f,i,w,x,z){
   // The first straight run is split by the extra support beside the
   // stair turret. Only its eastern half opens into the sanctuary.
@@ -98,7 +149,7 @@ export function choirFacet(batch,f,i,w,x,z){
   if(i<6){
     const g=elevation(batch,(u,y,d)=>f.point(u+start/2,y,d));
     recessedBay(g,{width:w-start,lo:0,hi:23.36,sill:4.6,head:19.948,
-      span:Math.min(2.037,(w-start)*.588),lights:3,rise:2.375,depth:.385});
+      span:Math.min(2.037,(w-start)*.588),lights:3,rise:2.375,depth:.385},choirHead);
     if(start){
       f.pane(stone,pale,(start-w)/2,11.68,0,start,23.36);
       apsePier(batch,x-w+start,z,0);
@@ -134,12 +185,25 @@ export function southLantern(batch,x,z){
       f.pane(stone,pale,s*(width+.486)/4,24.823,r,(width-.486)/2,.527);
     }
   }
+  // An arris and a recessed jamb on both sides of the arched lights.
+  // The cap continues the polygon of the shaft, with a small finial.
+  for(let i=0;i<8;i++){
+    const g=elevation(batch,wall(x,z,i*Math.PI/4));
+    for(const side of [-1,1]){
+      g.box(carved,trim,side*.274,23.765,r+.026,.066,1.61,.096);
+      g.box(carved,pale,side*.442,23.985,r+.032,.083,2.055,.084);
+      g.box(band,base,side*.274,24.547,r+.058,.116,.079,.122);
+    }
+    smallArch(g,0,24.542,r+.045,.573,.452,.04);
+  }
   const roof=[[25.018,0],[25.018,1.319,base],[25.149,1.352,trim]];
   for(let i=0;i<5;i++){
     const y=25.149+i*.271,r=1.341-i*.225;
     roof.push([y+.213,r-.237,base],[y+.271,r-.191,pale]);
   }
   turn(batch,x,z,[...roof,[26.633,.091,base],[26.743,.124,trim],[26.876,0,base]]);
+  turn(batch,x,z,[[26.65,.081],[26.953,.067,base,carved],[27.002,.142,trim,carved],
+    [27.09,.095,pale,carved],[27.144,.128,base,carved],[27.241,0,pale,carved]]);
   const f=elevation(batch,wall(x-1.121,z+.543));
   f.box(stone,pale,0,22.756,.153,.493,5.483,.651);
   for(const s of [-1,1])f.box(carved,trim,s*.211,22.756,.491,.106,5.483,.129);

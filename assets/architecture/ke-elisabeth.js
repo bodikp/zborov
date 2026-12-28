@@ -1272,7 +1272,9 @@ function churchEnd(batch){
     const [ax,az]=points[i-1],[bx,bz]=points[i],w=Math.hypot(bx-ax,bz-az);
     const f=face(batch,(ax+bx)/2,(az+bz)/2,Math.atan2(bz-az,bx-ax));
     choirFacet(batch,f,i,w,bx,bz);
-    d.quad('glazedScale',0xffffff,[ax,23.35,az],[bx,23.35,bz],i===7?hipEnd:peak,i===1?hipEnd:peak);
+    const corners=[[ax,23.35,az],[bx,23.35,bz],i===7?hipEnd:peak,i===1?hipEnd:peak];
+    const uv=corners.map(([u,y,v])=>[((u-ax)*(bx-ax)+(v-az)*(bz-az))/(2*w),4.8*(y-23.35)/9.9]);
+    d.quad('glazedScale',0xffffff,...corners,1,uv);
   }
   apseFinial(batch,peak);
   identify(batch,'exterior.apse.stair-turrets');
@@ -1350,7 +1352,12 @@ function steepRoof(f,length){
     // halves. A reversed half read as a dark seam under the live lighting.
     const course=(lo,hi,left,right)=>{
       const corners=[[t*lo,left,s*lo],[a,left,s*lo],[a,right,s*hi],[t*hi,right,s*hi]];
-      f.quad('glazedScale',0xffffff,...(s*t<0?corners.reverse():corners));
+      if(s*t<0)corners.reverse();
+      // Align a single band between drip and ridge. The double cross
+      // sits west of the crossing and east of the three-dot shield.
+      const origin=t<0?-11.22:13.63;
+      const uv=corners.map(([x,y])=>[(x-origin)*.5,4.8*(y-23.34)/9.91]);
+      f.quad('glazedScale',0xffffff,...corners,1,uv);
     };
     // Folded valley flashing and the roll along the ridge. Start the
     // roll outside the crossing drum and return the eaves under the tiles.
@@ -1542,8 +1549,22 @@ function crossingSpire(batch){
     batch.quad('metal',bronze,pt(0,-.037),pt(0,.037),pt(1,.037),pt(1,-.037));
     for(let n=0;n<14;n++){
       const t=(n+.33)/14,[X,y,Z]=pt(t);
-      turn(batch,X,Z,[[y,.061],[y+.104,.1,edge,'metal'],[y+.132,.081,copper,'metal'],
-        [y+.213,.026,bronze,'metal']],5);
+      // KE-WM-53530624. Bent leaves project well beyond the metal
+      // seams. Return each curled tip toward the next course.
+      const scale=1-.46*t;
+      const leaf=(r,w,h)=>[X+scale*(r*cs-w*sn),y+scale*h,Z+scale*(r*sn+w*cs)];
+      const fold=[[0,.052,.001],[.142,.095,.069],[.231,.129,.126],
+        [.267,.108,.212],[.236,.071,.298],[.178,.017,.284]];
+      for(let j=1;j<fold.length;j++){
+        const section=([r,w,h],s)=>leaf(r,s*w,h);
+        const A=fold[j-1],B=fold[j];
+        for(const s of [-1,1]){
+          batch.quad('metal',copper,section(A,s),section(B,s),
+            leaf(B[0]+.038,0,B[2]),leaf(A[0]+.038,0,A[2]));
+          batch.quad('metal',edge,section(A,s),section(B,s),
+            leaf(B[0]-.038,0,B[2]),leaf(A[0]-.038,0,A[2]));
+        }
+      }
     }
   }
 }

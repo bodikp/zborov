@@ -155,7 +155,9 @@ function landscape(b){
     streetLamp(b,x,z);
   for(let j=0;j<2;j++)for(let i=0;i<8;i++){
     const z=-91+i*23,x=(j?78:2)+z*.368;
-    if((!j&&i===4)||(j&&i===3))continue;
+    // The even spacing breaks by the chapel. KE-WM-54777435
+    // shows an open foreground across the southeast approach.
+    if((!j&&i===4)||(j&&(i===3||i===5)))continue;
     streetLamp(b,x,z);
   }
   for(const [x,z] of [[31,22],[36,20],[71,13],[9,-65],[14,-68],[26,-78]]){

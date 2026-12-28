@@ -2,7 +2,7 @@
 // See KE-WM-25282218, KE-WM-73485574 and the close view KE-WM-11119443.
 import {identify} from './ke-elisabeth-parts.js';
 import {turn,wall,elevation} from './stonework.js';
-import {moulding,floralBoss,cuspedArch,drapedFigure,piercedDiamond,fourLightHead,vaultRib,leafBoss} from './gothic.js';
+import {moulding,openQuatrefoil,floralBoss,cuspedArch,drapedFigure,piercedDiamond,fourLightHead,vaultRib,leafBoss} from './gothic.js';
 
 const stone='carvedStone',pale=0xded4bf,base=0xa99883,trim=0xeee4cd,pi=Math.PI;
 const part=(b,s)=>identify(b,'exterior.transept.south.'+s);
@@ -188,13 +188,13 @@ export function southGallery(batch,f){
     if(i===2)continue;
     const x=u+step/2;
     part(batch,'gallery.tracery');
-    piercedDiamond(f,x,11.936,.392,1.319,1.197,.239,pale);
-    for(const s of [-1,1]){
-      const arc=t=>[x+s*.672*Math.sin(t*pi),11.361+1.184*t];
-      moulding(f,stone,trim,arc,.571,.066,17);
+    // KE-WM-11119443 shows four open lower panels and three
+    // stepped archivolts above. Keep the outer arris flush with the piers.
+    openQuatrefoil(f,x,11.956,.364,1.414,1.157,.274,pale);
+    for(const [w,h,z] of [[1.437,.771,.554],[1.311,.691,.457],[1.181,.614,.361]]){
+      moulding(f,stone,pale,t=>[x+.5*w*Math.cos(t*pi),12.612+h*Math.sin(t*pi)],z,.051,22);
     }
-    cuspedArch(f,x,12.645,.542,1.445,.749,.069,3,pale);
-    cuspedArch(f,x,12.63,.404,1.204,.615,.054,3,base);
+    cuspedArch(f,x,12.613,.323,1.087,.54,.037,3,trim);
     part(batch,'gallery');
   }
   part(batch,'gallery.parapet');

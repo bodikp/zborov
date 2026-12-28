@@ -1,5 +1,6 @@
 // Additional metric finishes for urban and ecclesiastical architecture.
 // Keep asset-specific pigment in the geometry, except for the glazed mosaic.
+import {elisabethRoof} from './elisabeth-roof.js';
 import {glassField,heraldicField} from './painted-glass.js';
 import {createRegistry} from '../../packages/catalogue/registry.js';
 import {makeTile} from './tile.js';
@@ -230,12 +231,17 @@ export function civicLibrary(){
       const exteriorGlass=name==='glass'&&['St Elisabeth','St Michael'].includes(group.name);
       const key=exteriorGlass?'leadedLight':name,def=civicFinishes[key];
       if(!def)continue;
-      if(!cache.has(key))cache.set(key,surfaceMaps(civicTile(key,def.size??256)));
+      const mosaic=group.name==='St Elisabeth'&&key==='glazedScale';
+      const recipe=mosaic?'elisabethRoof':key;
+      if(!cache.has(recipe)){
+        const tile=mosaic?elisabethRoof(makeTile(def.base,{n:1024,seed:317})):civicTile(key,def.size??256);
+        cache.set(recipe,surfaceMaps(tile));
+      }
       const uv=mesh.geometry.attributes.uv;
       if(def.repeat!==span/1000)for(let i=0;i<uv.array.length;i++)uv.array[i]*=span/(1000*def.repeat);
       const m=mesh.material;
       m.userData.finishId=def.id;
-      Object.assign(m,cache.get(key));
+      Object.assign(m,cache.get(recipe));
       if(exteriorGlass){
         // Reflections with a subdued lead network seen from outside.
         // Leave the illuminated, inward-facing panels independent.
