@@ -1,4 +1,3 @@
-import {createGroundCover} from '../../assets/ground/field.js';
 import {worldView} from './view.js';
 import {outdoorLighting} from './lighting.js';
 import {urbanSky} from './sky.js';
@@ -56,7 +55,7 @@ export function streetView(canvas,onLoss,{compose,centre,lights=[],sunVector=[15
     bias:sky?-.000066:-.00018,normalBias:sky?.048:.11,
   });
   const model=compose();
-  const cover=model.groundCover && createGroundCover(model.groundCover);
+  const cover=model.groundCover?.create(model.groundCover);
   if(cover) model.groundCover.parent.add(cover.root);
   model.group.updateMatrixWorld();
   scene.add(...lights,model.group);

@@ -1,3 +1,4 @@
+import {createGroundCover} from '../ground/field.js';
 import * as T from 'three';
 import {construction,toolsFor} from '../architecture/batch.js';
 import {finishLibrary} from '../materials/architecture.js';
@@ -268,7 +269,7 @@ export function* properties(){
 export function compose({textured=true}={}){
   const group=new T.Group(),batch=construction(),library=textured?finishLibrary():null;
   const height=terrain(group),cover=streets(batch);
-  const groundCover={parent:group,sample(x,z){
+  const groundCover={create:createGroundCover,parent:group,sample(x,z){
     if(x< -40||x>130||z< -90||z>36)return;
     return {height:height(x,z),cover:cover(x,z),cut:.67};
   }};
