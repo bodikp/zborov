@@ -1,5 +1,29 @@
 [
   {
+    "key":"golf","camera":"profile","source":"LS-GOLF-ROME","size":[860,431],"name":"Golf VI · profile","note":"Separate five-door, wide lens and different wheels. Use the flank and roof only.",
+    "edges":[
+      ["Upper silhouette","top",[[160,181],[190,149],[230,133],[280,130],[340,129],[400,128],[460,132],[490,139],[520,151],[550,169],[605,194],[640,201],[690,210],[730,221]]],
+      ["Left return","left",[[110,290],[111,270],[125,249],[133,211]]],
+      ["Right return","right",[[751,242],[765,270],[765,300]]]
+    ]
+  },
+  {
+    "key":"golf","camera":"front","source":"LS-GOLF-5K-01","size":[850,568],"name":"Golf VI · front","note":"White MY11 77TSI. Outer contour excluded from the camera fit.",
+    "edges":[
+      ["Upper silhouette","top",[[75,110],[100,80],[130,73],[210,68],[280,67],[350,70],[420,78],[460,88],[500,110],[540,137],[630,204],[670,222],[730,245],[760,268]]],
+      ["Left return","left",[[34,225],[39,195],[44,172],[55,146]]],
+      ["Right return","right",[[779,301],[796,345],[797,377],[790,421]]]
+    ]
+  },
+  {
+    "key":"golf","camera":"rear","source":"LS-GOLF-5K-02","size":[850,568],"name":"Golf VI · rear","note":"White MY11 77TSI. Outer contour excluded from the camera fit.",
+    "edges":[
+      ["Upper silhouette","top",[[80,170],[105,135],[150,79],[230,62],[310,57],[410,54],[530,59],[620,77],[695,126]]],
+      ["Left return","left",[[36,312],[36,345],[52,268],[54,232],[65,193]]],
+      ["Right return","right",[[797,210],[809,232],[810,260]]]
+    ]
+  },
+  {
     "key":"octavia","camera":"front-low","source":"LS-OCTAVIA-ERBEN-B","size":[778,432],
     "glassSpan":[130,395],"name":"Octavia · Low front","note":"Erben B. The wheel fit leaves the roof, windscreen and bonnet free. Mirrors and the underbody can interrupt the visible boundary. Glazing gaps are left open.",
     "edges":[

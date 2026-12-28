@@ -1,6 +1,6 @@
 """blender -b -P tools/vehicle-blender-study.py -- models crops output.blend
 
-Use the three stationary Lab GLBs plus a boarding pose in models/boarding.glb.
+Use the stationary Lab GLBs plus a boarding pose in models/boarding.glb.
 Crops are the same licensed PNGs as the vehicle trace report. Never pack imhd.sk.
 """
 import json
@@ -13,7 +13,8 @@ from mathutils import Matrix, Vector
 from bpy_extras.object_utils import world_to_camera_view
 
 root = Path(__file__).resolve().parents[1]
-models, crops, output = [Path(x).resolve() for x in sys.argv[sys.argv.index('--')+1:]]
+args = sys.argv[sys.argv.index('--')+1:]
+models, crops, output = [Path(x).resolve() for x in args[:3]]
 evidence = root / 'evidence/collections'
 collection = evidence / 'living-streets'
 read = lambda path: json.loads(path.read_text())
@@ -33,6 +34,10 @@ its indicated licence. Camera backgrounds and curves do not appear in renders.
 """)
 assets = {}
 shots = read(collection / 'vehicle-traces.json')
+if args[3:]:
+    shots = [row for row in shots if row['key'] in args[3:]]
+    if not shots:
+        raise ValueError('No matching vehicle cameras')
 for index, row in enumerate(shots):
     key, name = row['key'], row['camera']
     camfile = root / 'assets/object/vehicle' / key / 'cameras.json'
@@ -79,14 +84,15 @@ for index, row in enumerate(shots):
     source = sources[row['source']]
     guide.write(scene.name+'\n'+source['credit']+' · '+source['license']+'\n'+source['source']+'\n')
     if key != 'ro' and name != 'palace':
-        image = bpy.data.images.load(str(crops / (name+'.png')))
+        image = bpy.data.images.load(str(crops / (key if key=='golf' else '') / (name+'.png')))
         assert tuple(image.size) == (w,h)
         image.pack()
         cam.show_background_images = True
         photo = cam.background_images.new()
         photo.image,photo.display_depth,photo.alpha = image,'FRONT',.43
-        version = {'CC BY-SA 3.0':'3.0', 'CC BY-SA 4.0':'4.0'}[source['license']]
-        guide.write('https://creativecommons.org/licenses/by-sa/'+version+'/\n')
+        if source['license'].startswith('CC BY-SA'):
+            version = {'CC BY-SA 3.0':'3.0', 'CC BY-SA 4.0':'4.0'}[source['license']]
+            guide.write('https://creativecommons.org/licenses/by-sa/'+version+'/\n')
     guide.write('\n')
     bpy.context.view_layer.update()
     layer = bpy.data.collections.new('Blue photo marks · '+name)

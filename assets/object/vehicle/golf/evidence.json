@@ -17,14 +17,22 @@
     },
     {
       "id": "LS-GOLF-5K-01",
-      "use": "support",
-      "limits": "Same white five-door Golf VI in two views, matched by plate, wheels and setting. Use the outer body and door spacing. Australian market, steering and trim may differ."
+      "use": "compare",
+      "limits": "Same white five-door Golf VI in two views, matched by plate, wheels and setting. Use the outer body and door spacing. Australian market, steering and trim may differ.",
+      "camera": "front"
     },
     {
       "id": "LS-GOLF-5K-02",
-      "use": "support",
-      "limits": "Same white five-door Golf VI in two views, matched by plate, wheels and setting. Use the outer body and door spacing. Australian market, steering and trim may differ."
+      "use": "compare",
+      "limits": "Same white five-door Golf VI in two views, matched by plate, wheels and setting. Use the outer body and door spacing. Australian market, steering and trim may differ.",
+      "camera": "rear"
+    },
+    {
+      "id": "LS-GOLF-ROME",
+      "limits": "Separate grey five-door in Rome, wide-angle photograph. Use the window line, door spacing and roof profile only. Wheel design, trim and engine are independent of the white Australian car.",
+      "use": "compare",
+      "camera": "profile"
     }
   ],
-  "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."
+  "gap": "Both obliques show the right side of one 77TSI. No opposite-side view of this car, surveyed sections or local service history. The profile is a different five-door."
 }

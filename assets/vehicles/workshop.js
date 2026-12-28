@@ -1,3 +1,4 @@
+import {golfBody} from './golf.js';
 import {coachwork} from './coachwork.js';
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -39,6 +40,12 @@ export function buildVehicle(key,moving=false){
     bike=type==='moto',bus=type==='coach',truck=['tipper','lorry'].includes(type),van=type==='van',classic=type==='saloon',tour=type==='tourer';
   const wheelWood=key==='carriage'?material('ash',0x9b9b9e,.49,.055):wood;
   if(wheelWood!==wood)wheelWood.map=wornAsh();
+  if(key==='golf'){
+    glass.color.setHex(0x253942);
+    glass.opacity=.57;
+    paint.roughness=.31;
+    paint.metalness=.13;
+  }
   paint.map=roadFilm();
   if(cart||trailer||truck||tour)wood.map=grain();
   // Material-space colour survives export and every pose. Project grain
@@ -259,7 +266,7 @@ export function buildVehicle(key,moving=false){
     if(!g.attributes.normal)g.computeVertexNormals();
     for(const attr of Object.keys(g.attributes))if(!['position','normal'].includes(attr))g.deleteAttribute(attr);
     g.translate(...p);
-    if(!(key==='octavia'&&onAxle)&&!cart&&!bike&&!trailer&&!tour&&m!==tyre)corner(g);
+    if(key!=='golf'&&!(key==='octavia'&&onAxle)&&!cart&&!bike&&!trailer&&!tour&&m!==tyre)corner(g);
     if(m!==glass)finishGeometry(g,m);
     if(!batches.has(joint))batches.set(joint,new Map());
     const set=batches.get(joint);if(!set.has(m))set.set(m,[]);
@@ -1042,6 +1049,9 @@ export function buildVehicle(key,moving=false){
     box(toe,1.544,0,.022,.385,1.013,glass);
     for(const y of [1.344,H-.027])rod([toe,y,-.513],[toe,y,.513],.024,gold);
     part(new T.TorusGeometry(.308,.056,10,36).rotateY(pi/2),tyre,[-1.804,.823,0]);
+  }else if(key==='golf'){
+    golfBody({surface,box,oval,rod,action,release:()=>{joint=''},chair,steering,
+      paint,glass,black,bright,steel,lamp,red,orange,canvas,seat,f,b,r});
   }else car();
 
   function cabin(x0,x1,y,h,d,n){
@@ -1107,7 +1117,7 @@ export function buildVehicle(key,moving=false){
     // Fractions are design choices from the profile comparisons.
     const [nose,rake,stern,lean,taper]={
       octavia:[.298,.832,.136,.316,.811],fabia:[.268,.628,.134,.262,.881],
-      golf:[.263,.798,.193,.49,.824],duster:[.326,.642,.142,.311,.854],
+      duster:[.326,.642,.142,.311,.854],
       kodiaq:[.285,.776,.149,.473,.868],t5:[.162,.545,.09,.13,.954],
       sprinter:[.176,.728,.084,.07,.928],tudor:[.343,.295,.68,.599,.78],
       sk1200:[.346,.503,.819,.68,.807]
@@ -1676,7 +1686,7 @@ export function buildVehicle(key,moving=false){
       part(coachwork('octavia_fascia'),paint);
       glass.opacity=.57;
     }else box(l-.063,(waist+y0-.114)/2,0,.12,waist-y0-.114,2*d-.165,paint,.059);
-    const gh=classic?.437:van?.268:key==='golf'?.093:suv?.214:.157;
+    const gh=classic?.437:van?.268:suv?.214:.157;
     const gw=classic?.466:key==='duster'?W*.517:van?.881:W*.41;
     if(estate){
       // The grille steps down below the badge, then fans outward at each end.
@@ -1700,7 +1710,7 @@ export function buildVehicle(key,moving=false){
     }else{
       box(l+.003,waist-.132-gh/2,0,.018,gh,gw,black);
       for(let j=-6;j<=6;j++){
-        if(['golf','t5','tudor','sk1200','sprinter','duster'].includes(key))box(l+.016,waist-.13-gh*(j+6)/12,0,.018,.006,gw,steel);
+        if(['t5','tudor','sk1200','sprinter','duster'].includes(key))box(l+.016,waist-.13-gh*(j+6)/12,0,.018,.006,gw,steel);
         else box(l+.016,waist-.132-gh/2,gw*j/13,.016,gh,.009,bright);
       }
     }
@@ -1711,7 +1721,7 @@ export function buildVehicle(key,moving=false){
         box(l-.091,waist-.385,s*(w-.258),.26,.129,.402,paint,.064);
         box(l-.079,waist-.37,s*(w-.239),.259,.084,.266,black,.037);
       }
-      const intake=estate?.856:key==='golf'?.987:suv?1.03:.742;
+      const intake=estate?.856:suv?1.03:.742;
       if(key==='duster')for(let i=-3;i<=3;i++){
         box(l+.027,waist-.233,i*.114,.036,.106,.091,steel,.017);
         box(l+.049,waist-.233,i*.114,.014,.079,.067,black,.006);
@@ -1765,7 +1775,7 @@ export function buildVehicle(key,moving=false){
     }
     box(hood-.115,waist-.117,0,.23,.21,W-.269,black,.054);
   }
-  if(!cart&&!bike&&!tractor&&!tour){
+  if(key!=='golf'&&!cart&&!bike&&!tractor&&!tour){
     for(const s of sides){
       const y=bus?.761:truck?.784:key==='sprinter'?.944:H*(van?.448:.472);
       if(!trailer){
@@ -1834,7 +1844,7 @@ export function buildVehicle(key,moving=false){
             for(let j=0;j<36;j++)rod(reflector(j/36,1,.012),reflector((j+1)/36,1,.012),.006,steel,6);
           }else if(!truck&&!bus){
             const rise=key==='fabia'?.076:key==='octavia'?.033:.048;
-            const tall=van?.108:key==='golf'||type==='suv'?.083:.062;
+            const tall=van?.108:type==='suv'?.083:.062;
             const point=(u,v)=>[l+.021-.016*u,y+rise*u+tall*v*(1-.26*u),s*w*(.431+.409*u)];
             surface(lamp,10,3,(u,v)=>point(u,2*v-1));
             for(const j of sides){
@@ -1855,7 +1865,7 @@ export function buildVehicle(key,moving=false){
         if(key!=='octavia')box(l+.017,y,s*w*.855,.03,.088,.05,orange);
       }
       const [lampW,lampH,lampY]=({
-        golf:[.409,.137,.782],fabia:[.193,.261,.812],octavia:[.348,.177,.851],
+        fabia:[.193,.261,.812],octavia:[.348,.177,.851],
         duster:[.223,.24,.887],kodiaq:[.452,.128,.929],sprinter:[.145,.464,.919],t5:[.193,.302,.887]
       })[key]??[.205,bus?.415:.16,y];
       const lampZ=w-.125-lampW/2;

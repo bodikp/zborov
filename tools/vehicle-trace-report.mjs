@@ -33,7 +33,7 @@ for(const r of rows){
   }else{
     r.url=source.lab.preview;
     if(photos){
-      r.local=png(join(photos,r.camera+'.png'));
+      r.local=png(join(photos,r.key==='golf'?'golf':'',r.camera+'.png'));
       const photo=await loadImage(r.local);
       if(photo.width!==w||photo.height!==h)throw Error('Check crop '+r.camera);
     }

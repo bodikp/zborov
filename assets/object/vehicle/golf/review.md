@@ -1,10 +1,16 @@
 ---
-revision: 7819d01
+revision: null
 achieved:
   accuracy: null
   realism: null
   coverage: null
-comparisons: []
+comparisons:
+  - {camera: front, renderer: cycles, accuracy: null, realism: null}
+  - {camera: front, renderer: webgl, accuracy: null, realism: null}
+  - {camera: rear, renderer: cycles, accuracy: null, realism: null}
+  - {camera: rear, renderer: webgl, accuracy: null, realism: null}
+  - {camera: profile, renderer: cycles, accuracy: null, realism: null}
+  - {camera: profile, renderer: webgl, accuracy: null, realism: null}
 ---
 
 # Volkswagen Golf VI
@@ -13,7 +19,21 @@ comparisons: []
 
 Compare the rounded headlight ends, narrow horizontal grille and wide red rear clusters. Use the ordinary 4199 mm body, excluding the longer GTI.
 
-## Fleet exterior check
+## Five-door reconstruction
+
+The two obliques show the right side of the same white 77TSI. The grey Rome car checks five-door proportions only. The camera fits use wheel centres and bounds, plus the horizontal badge position on the white car. Their mean residuals of 2.5, 2.3 and 2.2 pixels describe registration.
+
+Using the [photo traces](../../../../evidence/collections/living-streets/vehicle-traces.json) and the double-resolution masks from `node tools/vehicle-shape.mjs /tmp/shapes golf`, read the first opaque pixel from the indicated edge along each sampled row or column. Round the signed displacement to the nearest source pixel before averaging absolute values.
+
+| View | Samples | Earlier body at c5f83a5b | Rebuilt body |
+| --- | ---: | ---: | ---: |
+| Front oblique | 22 | 19.9 px | 10.8 px |
+| Rear oblique | 17 | 20.8 px | 17.0 px |
+| Profile | 21 | 20.6 px | 9.5 px |
+
+These samples guided construction. They cover the upper outline and ends at 850 or 860 pixels wide. The rear roof still projects too low and the hatch corners need rounding. No left-side registration or measured panel sections.
+
+## Earlier fleet exterior check
 
 The painted rear pillars and narrower grille separate the model from the estate. Rear curvature and lamp transitions need work.
 

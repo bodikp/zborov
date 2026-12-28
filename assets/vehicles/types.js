@@ -9,7 +9,7 @@ const rows={
   duster:['Dacia Duster II',2026,'suv',4.32,1.822,1.69,2.673,.84,.355,0xb95a29],
   proxima:['Zetor Proxima',2026,'tractor',4.18,2.13,2.74,2.44,1.02,.54,0xc62e21,.77],
   crossway:['Iveco Crossway 12',2026,'coach',12.097,2.55,3.37,6.2,2.605,.5,0xe6e7df],
-  golf:['Volkswagen Golf VI',2026,'hatch',4.199,1.779,1.479,2.578,.87,.315,0x4a515b],
+  golf:['Volkswagen Golf VI',2026,'hatch',4.199,1.779,1.479,2.578,.87,.315,0xe3e3dd],
   sprinter:['Mercedes-Benz Sprinter',2026,'van',5.93,2.02,2.63,3.665,1.02,.36,0xe9e4d7],
   kodiaq:['Škoda Kodiaq',2026,'suv',4.697,1.882,1.676,2.791,.90,.365,0x274d60],
   tgs:['MAN TGS tipper',2026,'tipper',7.4,2.5,3.26,3.86,1.45,.535,0xe47728],

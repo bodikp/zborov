@@ -14,7 +14,7 @@ This is a source audit, not an approval. Each row lists a group to inspect toget
 | duster | Single view | LS-PH-DUSTER-1 | This is the Duster II facelift. Confirm intended phase and find the matching rear and side. |
 | fabia | Variant | LS-PH-FABIA-1 LS-PH-FABIA-2 | Two different early five-door Fabia II hatchbacks, silver and yellow. Shared shell only. Never fit these as one car. |
 | gig | Missing | — | A skeleton tandem cart cannot set the body profile. Find one period two-wheel gig with its shafts attached. |
-| golf | Same vehicle | LS-GOLF-5K-01 LS-GOLF-5K-02 | Matching five-door 77TSI, photographed 19 seconds apart. Keep the three-door car out of the flank check. |
+| golf | Same vehicle | LS-GOLF-5K-01 LS-GOLF-5K-02 | Matching five-door 77TSI, photographed 19 seconds apart. LS-GOLF-ROME supplies the flank profile of a separate five-door. Exclude the three-door. |
 | handcart | Candidate | VHC-ZALUZICE VHC-TERCHOVA | Pick one two-wheel frame. The load hides part of the bed. Exclude the four-wheel flatbed. |
 | jawa | Same vehicle | LS-JAWA-1948-01 LS-JAWA-1948-02 LS-JAWA-1948-03 LS-JAWA-1948-05 | Both flanks and ends of one 1948 Pérák. Account for steering and stand lean. Exclude the later 353. |
 | kodiaq | Candidate | LS-PH-KODIAQ-2 LS-PH-KODIAQ-3 | Both labelled 2018 Scout. Keep the Scout bumpers separate from standard Kodiaq geometry. |
