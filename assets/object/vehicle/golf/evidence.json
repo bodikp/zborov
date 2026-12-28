@@ -3,17 +3,27 @@
     {
       "id": "LS-GOLF",
       "use": "support",
-      "limits": "Compare the rounded headlight ends, narrow horizontal grille and wide red rear clusters. Use the ordinary 4199 mm body, excluding the longer GTI."
+      "limits": "Standard 4199 mm body. Exclude GTI and three-door side geometry."
     },
     {
       "id": "LS-PH-GOLF-1",
       "use": "support",
-      "limits": "Compare the rounded headlight ends, narrow horizontal grille and wide red rear clusters. Use the ordinary 4199 mm body, excluding the longer GTI."
+      "limits": "Three-door Golf VI. Front and rear family features only. Exclude door lengths, pillars and side glazing from the five-door body check."
     },
     {
       "id": "LS-PH-GOLF-2",
       "use": "support",
-      "limits": "Compare the rounded headlight ends, narrow horizontal grille and wide red rear clusters. Use the ordinary 4199 mm body, excluding the longer GTI."
+      "limits": "Three-door Golf VI. Front and rear family features only. Exclude door lengths, pillars and side glazing from the five-door body check."
+    },
+    {
+      "id": "LS-GOLF-5K-01",
+      "use": "support",
+      "limits": "Same white five-door Golf VI in two views, matched by plate, wheels and setting. Use the outer body and door spacing. Australian market, steering and trim may differ."
+    },
+    {
+      "id": "LS-GOLF-5K-02",
+      "use": "support",
+      "limits": "Same white five-door Golf VI in two views, matched by plate, wheels and setting. Use the outer body and door spacing. Australian market, steering and trim may differ."
     }
   ],
   "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."

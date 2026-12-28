@@ -200,6 +200,19 @@ test('Octavia hatch clears the fixed rear lamps and bumper reflectors through it
   assert.equal(new Set(lamps.map(m=>m.material.name)).size,7);
   // The registered point must follow the actual lenses after changes.
   const cameras=JSON.parse(readFileSync(new URL('../assets/object/vehicle/octavia/cameras.json',import.meta.url)));
+  // The fog reflector centre on either side must still correspond to
+  // the camera check after shaping the outer bumper.
+  for(const key of ['front-high','front-low','front-left']){
+    const target=new Vector3(...cameras[key].checks[2]);
+    const point=new Vector3();
+    let error=Infinity;
+    for(const m of body.children){
+      if(m.userData.joint||m.material.name!=='steel')continue;
+      const p=m.geometry.attributes.position;
+      for(let i=0;i<p.count;i++)error=Math.min(error,point.fromBufferAttribute(p,i).distanceTo(target));
+    }
+    assert.ok(error<.0001,key+' fog reflector drifted by '+error);
+  }
   const optics=lamps.filter(m=>m.material.name==='reversing optic').map(m=>m.geometry.attributes.position);
   for(const [side,mark] of [[-1,cameras['rear-left'].checks[2]],[1,cameras['rear-right'].checks[1]]]){
     const bounds=new Box3();

@@ -1,5 +1,5 @@
 ---
-revision: 91d3ee34
+revision: b8a742d7
 achieved:
   accuracy: null
   realism: null
@@ -26,6 +26,10 @@ comparisons:
 [Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
 Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options.
+
+## Whole outline at b8a742d7
+
+General judge v1, returning reviewer. Inspected both Erben front views, rear-right and profile in 48-sample guided Cycles, Rejha front-left in draft Cycles, the five corresponding WebGL frames, the orthographic sheet, previous revision and photographs. Keep the bumper return. All three front views now contain the corners. Hold the overall shape. The bonnet stays high to the tip, the windscreen meets the roof abruptly and the rear above the shoulders is too wide. Check camera yaw before lengthening the tail. WebGL shows excessive daylight beneath the sill. Guided denoising improves clarity separately from the corner changes. Scores stay at 2/2 in Cycles and 2/1 in WebGL. The other two cameras retain previous assessments. See [full-body review](../../../../evidence/collections/living-streets/README.md#full-body-review).
 
 ## Rear quarter at 91d3ee34
 

@@ -14,6 +14,11 @@
       "id": "LS-PH-TATRA-2",
       "use": "support",
       "limits": "Vertical divided radiator, separate round lamps and deep forward wings. Both tankers constrain the cab only. The family table gives 8550 mm length and 2570 mm height. Flatbed and bogie details remain inferred."
+    },
+    {
+      "id": "LS-TATRA-KOPRIVNICE-01",
+      "use": "support",
+      "limits": "Front three-quarter of a Tatra 111 at the museum. Compare the cab width, bonnet, front axle and wings. The rear load body is obscured. Do not infer its length from this angle."
     }
   ],
   "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."

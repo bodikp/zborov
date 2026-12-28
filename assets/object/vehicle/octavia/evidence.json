@@ -96,6 +96,16 @@
       "use": "compare",
       "limits": "Opposite front view of a second estate. Held out of the fascia changes. Check nose and lower lighting against the wheel fit. Different trim, wheel depths and uncertain crop.",
       "camera": "front-left"
+    },
+    {
+      "id": "LS-OCTAVIA-MONTELIMAR-01",
+      "use": "support",
+      "limits": "White display estate in Montélimar. Opposite front views taken 17 seconds apart. Compare the pre-facelift shell. The engine, trim and wheel sizes are unconfirmed. The stand pole obscures part of the right flank in 01."
+    },
+    {
+      "id": "LS-OCTAVIA-MONTELIMAR-02",
+      "use": "support",
+      "limits": "White display estate in Montélimar. Opposite front views taken 17 seconds apart. Compare the pre-facelift shell. The engine, trim and wheel sizes are unconfirmed. The stand pole obscures part of the right flank in 01."
     }
   ],
   "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."

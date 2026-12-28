@@ -9,6 +9,11 @@
       "id": "LS-PH-PRAGA-1",
       "use": "support",
       "limits": "The RND flatbed shows a compact divided cab and flared wings. Use the RN table for the 6780 mm bed vehicle, 2185 mm height and 4200 mm base. Diesel trim differences remain open."
+    },
+    {
+      "id": "LS-PRAGA-BAHNA-061",
+      "use": "support",
+      "limits": "Praga RN in military service, with a canvas cover. Use cab, wings and chassis only. The covered bed cannot establish the civilian flatbed outline."
     }
   ],
   "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."

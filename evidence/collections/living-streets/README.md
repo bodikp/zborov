@@ -255,3 +255,13 @@ Run `node tools/check-octavia-envelope.mjs` for the registered views. For the al
 | C, rear-right | 280 | 161 | 127.4 | — |
 
 The lower front view changes by 15.5 pixels under the alternate calibration. The high front view still extends 23.7 pixels too far. Both front extrema are steel parts at the outboard bumper. The far rear lamp guide projects 33.6 pixels outside the photographed return. The rear calibration also uses the plate and estimates 4.36° roll. Its camera remains uncertain. Do not shorten the body by back-projecting these pixel errors. Check the bumper return and the rake of the far pillar against multiple views. These images now guide construction.
+
+### Full-body review
+
+[Vehicle shape groups](vehicle-shapes.md) records the current selection for all 30 models. Generate the masks in that document, then run `node tools/vehicle-shape-report.mjs /tmp/shapes.html /tmp/shapes`. The orthographic views include all visible attachments. The camera masks have twice the linear resolution of the Lab frames. Cyan glass boundaries show model glazing even when a reflection hides the opening. The boarding view uses the open-door pose.
+
+The next Octavia mesh retains the original camera poses. The three sampled front edges now lie 6.4, 7.4 and 10.4 pixels outside the upper, lower and left photographs, down from 27.8, 23.4 and 34.0. The left check is at row 410, x ≈ 31 on Rejha 01. Adding tyre contact to the two Erben front fits changes the signed differences to +2.5 and −6.9 px. The front fog reflector centre moves with the bumper. Check it at (2.07794, 0.37156, ±0.650) m on the steel reflector. The rear lamp discrepancy remains. The bonnet, roof and side apertures are not established by the bumper checks.
+
+Montélimar 01 and 02 show a white demonstration estate from opposite sides in the same display. Their LT30p timestamps are 12:23:33 and 12:23:50 on 15 June 2013. A display post obscures part of 01. Keep this pair separate from the silver Erben car. The shared shell is relevant, the wheel option and lighting package are uncertain.
+
+For clean comparisons use `--samples 48 --oidn /path/to/oidnDenoise` with `tools/render-vehicle-match.py` in Blender 4.3.2. The compositor writes floating-point linear colour, denoising normal and albedo passes to a temporary directory. Open Image Denoise 2.3.3 filters the colour before the scene view transform. Use the geometric masks for contour checks to avoid measuring filtered pixels.
