@@ -4,7 +4,7 @@
 
 **[World building](.agents/skills/world-building/SKILL.md)** · [Discovery](.agents/skills/world-building/discovery.md) · [Target](.agents/skills/world-building/layout.md#world-target) · [Assembly](.agents/skills/world-building/assembly.md) · [Review](.agents/skills/world-building/review.md)
 
-[Assets and landmarks](.agents/skills/world-building/assets.md) · [Add a town](.agents/skills/world-building/discovery.md#add-a-town) · [Add an era](.agents/skills/world-building/discovery.md#add-an-era)
+[Assets and landmarks](.agents/skills/world-building/assets.md) · [Rendering](.agents/skills/world-building/rendering.md) · [Add a town](.agents/skills/world-building/discovery.md#add-a-town) · [Add an era](.agents/skills/world-building/discovery.md#add-an-era)
 
 [Site layout](.agents/skills/world-building/layout.md#asset-lab) · [Files and scope](.agents/skills/world-building/layout.md) · [Record schemas](.agents/skills/world-building/schemas/) · [Slovakia](places/sk/README.md) · [Current visits](worlds/README.md) · [Build and publish](.agents/skills/world-building/publishing.md)
 
