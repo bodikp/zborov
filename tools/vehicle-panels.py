@@ -70,12 +70,14 @@ for s in [-1,1]:
             d=(py-y)/width
             return exp(-d*d)-.75*exp(-(d-1.32)**2)
         a=px+1.18
-        gathers=(.023*crease(1.316+.066*a,.024)
-                 +.026*crease(1.334+.282*a+.026*sin(11*a),.029)
-                 -.028*crease(1.338+.574*a,.029)
+        gathers=(.017*crease(1.316+.066*a+.027*sin(10*a+s),.024)
+                 +.018*crease(1.334+.282*a+.026*sin(11*a),.029)
+                 -.018*crease(1.338+.574*a,.029)
                  +.019*crease(1.92+.17*a,.026))
         slack=.013*sin(5*pi*v+3*t)+.009*cos(13*pi*v-4*t)
-        roll=.014*sin(21*pi*t+v*4)*max(0,1-2*t)
+        # Interrupted valleys at the hinge, easing into the taut upper hide.
+        roll=(.012*crease(1.263+.08*a+.018*sin(13*a+s),.019)
+              -.009*crease(1.465-.025*sin(9*a+s),.031))*exp(-3*(a-.29)**2)*min(1,6*t,7*(1-t))
         return (px,py,s*(d*t+.54*(1-t)+sin(pi*t)*(.016+slack+gathers)+roll))
     grid('victoria_fan'+str(s),[[fan(j,t) for j in range(len(ribs))]
          for t in [0,.023,.046,.07,.094,.124,.154,.19,.222,.25,.28,.31,.34,.38,

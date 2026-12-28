@@ -509,20 +509,30 @@ export function buildVehicle(key,moving=false){
         const path=new T.CatmullRomCurve3(points.map(V));
         part(new T.TubeGeometry(path,28,radius,8),finish);
       };
-      seat.color.setHex(0x34282a);
+      seat.color.setHex(0x494044);
       seat.roughness=.57;
       part(coachwork('victoria_tub'),paint);
       part(coachwork('victoria_hood'),hide);
       // Passenger and coach box cushions with fluted backs and piping.
       for(const [x,y,z] of [[-.774,1.061,.511],[.626,1.372,.436]]){
-        box(x,y,0,.49,.141,2*z,seat,.069);
+        const reach=x<0?.118:0;
+        box(x+reach/2,y,0,.49+reach,.141,2*z,seat,.069);
         box(x-.216,y+.166,0,.096,.32,2*z,hide,.044);
         for(let i=-5;i<=5;i++){
-          box(x+.017,y+.062,i*z/5.67,.424,.042,z*.18,seat,.02);
+          box(x+.017+reach/2,y+.062,i*z/5.67,.424+reach,.042,z*.18,seat,.02);
           box(x-.164,y+.206,i*z/5.67,.049,.249,z*.18,seat,.023);
         }
-        rod([x+.24,y+.027,-z+.046],[x+.24,y+.027,z-.046],.006,welt);
+        rod([x+.24+reach,y+.027,-z+.046],[x+.24+reach,y+.027,z-.046],.006,welt);
       }
+      // The skirt hangs directly from the leading welt of the squab.
+      const skirt=material('gathered cloth',0x807789,.884,.012);
+      surface(skirt,108,13,(u,v)=>{
+        const phase=34*pi*u+.67*Math.sin(39*u)+.53*v;
+        const fold=.68*Math.cos(phase)+.32*Math.sin(phase*2+.62);
+        return [-.319-.097*v+(.024-.014*v)*fold,
+          .843+.205*v+.013*fold*(1-v),(u-.5)*(1.04-.056*v)];
+      });
+      piping([[-.416,1.047,-.48],[-.408,1.038,0],[-.416,1.047,.48]],.009,welt);
       // Tapered coach box and pleated leather apron below the passenger seat.
       for(const s of sides){
         surface(paint,16,12,(u,v)=>[.319+.591*u+.073*v*(1-2*u),1.019+.29*v,s*(.414-.053*v)]);
@@ -548,7 +558,20 @@ export function buildVehicle(key,moving=false){
           oval(x,y,s*(z+.022),.012,.012,.006,nickel);
         }
         trim([[-.169,.698,.449],[-.318,.642,.522],[-.319,.492,.611],[-.226,.428,.654],[-.073,.425,.656]],.012,paint);
-        trim([[.239,.926,.425],[.207,.717,.482],[.168,.525,.576],[.074,.422,.652],[-.073,.425,.656]],.018,steel);
+        // A forged strap fans out as it curves under the step.
+        const strap=new T.CatmullRomCurve3([[.254,.936,.429],[.236,.708,.487],
+          [.197,.531,.58],[.095,.426,.647],[-.071,.414,.659]].map(([x,y,z])=>V([x,y,z*s])));
+        const edge=(t,q)=>{
+          const p=strap.getPoint(t),n=strap.getTangent(t);
+          const width=.012+.023*Math.sin(pi*t)**2;
+          return [p.x+q*width*n.y,p.y-q*width*n.x,p.z];
+        };
+        surface(steel,28,5,(t,u)=>edge(t,2*u-1));
+        for(const q of [-1,1])piping(Array.from({length:17},(_,i)=>edge(i/16,q)),.007,steel);
+        for(const t of [.093,.18,.79]){
+          const [x,y,z]=edge(t,0);
+          oval(x,y,z,.011,.011,.009,nickel);
+        }
         box(-.076,.426,s*.659,.225,.026,.182,paint,.012);
         for(let j=-4;j<=4;j++)box(-.076+j*.023,.442,s*.659,.008,.009,.166,steel);
         for(const x of [b,f])rod([x,deck-.03,s*.31],[x,x===b?1.043:.991,s*.36],.026,wood);
@@ -566,7 +589,6 @@ export function buildVehicle(key,moving=false){
         for(const h of [1.647,1.683,1.721])rod([.652,h,z],[.652,h+.012,z],.079,h===1.683?gold:steel,28,.061);
       }
       box(.609,1.171,0,.445,.269,.737,paint,.045);
-      surface(hide,40,6,(u,v)=>[-.609+.075*v+.01*Math.cos(u*32*pi),.819+.212*v,(u-.5)*1.008]);
       box(-1.126,1.107,0,.152,.273,1.007,hide,.058);
       // LS-VICTORIA-1. The footboard follows the rise of the front
       // apron and its shallow outward rake. Slats sit on the inner face.

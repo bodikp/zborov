@@ -6,7 +6,9 @@ export function finishes(key){
   const timber=['market','gig','carriage','timber'].includes(types[key]?.type)||['wagon','handcart'].includes(key);
   const swatches=timber?[0x996338,0x55321c,0xc18b42,0x42372e,0xa17127,0x834323]:
     [types[key]?.color??({roadster:0x153737,c734:0x125599,s1203:0xad251b}[key]??0xb7201d),0x204c43,0xece1c6,0x842622,0x48535c,0x28547d];
-  return swatches.map((hex,i)=>({name:(timber?woods:colors)[i],hex}));
+  // The Victoria retains painted ash in the original finish.
+  if(key==='carriage')swatches[0]=types.carriage.color;
+  return swatches.map((hex,i)=>({name:key==='carriage'&&!i?'Original':(timber?woods:colors)[i],hex}));
 }
 export function equipment(body){
   const key=body.name,actions=new Map(),materials=new Set(),lights=new Map();
