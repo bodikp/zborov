@@ -1,3 +1,4 @@
+import walls from '../../../places/sk/localities/zborov/geo/buildings.json' with {type:'json'}
 import {fronts} from '../geo/fronts.js'
 import assert from 'node:assert/strict'
 import {scene,hill} from '../setup.mjs'
@@ -110,17 +111,17 @@ for(const e of access){
  offsets.push(gap)
 }
 console.log('Paved thresholds',offsets.length,'max difference',Math.max(...offsets))
-assert.equal(offsets.length,767)
+assert.equal(offsets.length,766)
 // A numbered footprint is not evidence of a separate street door.
 // Check the recorded opening centre and outward face against the actual ring.
 for(const [id,f] of Object.entries(fronts)){
- const {ring}=centreLots.find(lot=>lot.id===id)
+ const [ring]=walls[id]
  const a=ring[f.edge],b=ring[(f.edge+1)%ring.length]
  const doors=access.filter(e=>e.id===id)
  assert.equal(doors.length,f.entry==null?0:1,id)
  if(!doors.length)continue
  const [door]=doors
- assert(door.forecourt&&!door.drive,id)
+ assert((door.forecourt||door.sidewalk)&&!door.drive,id)
  const along=door.door.map((x,i)=>x-a[i]-door.normal[i]*.08)
  assert(Math.hypot(...along.map((x,i)=>x-(b[i]-a[i])*f.entry))<.001,id)
 }
@@ -145,12 +146,12 @@ cells.clear()
 emitted.clear()
 assert.deepEqual(centreStreets.map(s=>centreLots.filter(q=>q.street===s).length),[24,53,36,14])
 assert.deepEqual(centreLots.filter(({id})=>!access.some(q=>q.id===id)).map(q=>q.id).sort(),
- ['51103325','51103327','51103341','51103422','51103425','51103464','813095825'])
+ ['51103325','51103327','51103341','51103355','51103422','51103425','51103464','813095825'])
 assert.equal(new Set(villageLots.map(q=>q.id)).size,693)
 const unlinked=villageLots.filter(q=>!access.some(e=>e.id===q.id))
-// Four landmark sites, the individually built cottage an attached wing and three window-only fronts.
+// Four landmark sites, the individually built cottage, an attached wing and four window-only fronts.
 assert.deepEqual(unlinked.map(q=>q.id).sort(),
- ['50952056','50952090','51103325','51103327','51103341','51103422','51103425','51103464','813095825'])
+ ['50952056','50952090','51103325','51103327','51103341','51103355','51103422','51103425','51103464','813095825'])
 console.log('Cameras',villageLots.length,'approached buildings',new Set(access.map(e=>e.id)).size)
 // Every restored root must retain its observed coordinates and height.
 const observations=new Set(canopy.map(q=>q.join()))
@@ -257,7 +258,7 @@ for(const {way,length,run} of footways){
 console.log('Footways',footways.length,metres,'steps both ways',steps-before)
 const joins=access.filter(e=>e.sidewalk).length
 assert(joins>0&&access.some(e=>e.id==='50952442'&&e.sidewalk))
-assert.equal(new Set(access.map(e=>e.id)).size,706)
+assert.equal(new Set(access.map(e=>e.id)).size,705)
 console.log({steps,failures,joins,links:access.length,drives:access.filter(q=>q.drive).length,borders:borders.length})
 assert.equal(failures,0)
 assert(quads>0&&!below.size&&!inverted.size)

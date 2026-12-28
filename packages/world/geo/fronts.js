@@ -22,8 +22,10 @@ export function buildFront(batch,network,id,point,length,publicFront){
  }))
  if(f.entry!=null){
    x=along(f.entry)
-   const [u,y,v]=point(x,0,face)
-   ground=network.courtLevel(u,v)-y
+   // A flush threshold can land on either a forecourt or a strip
+   // of paving. Use the same grade envelope as the generated entrances.
+   ground=network.threshold(id,publicFront,point,{x,z:face,width,drive:false,
+     base:0,limit:f.eave-.12,treadEnd:()=>0,clear:()=>false}).ground
    holes.push({kind:'door',x,y:ground+1.08,w:width,h:2.16,frame:f.base>2?0xe1ded2:0x503528,trim:f.base>2?foot:color})
  }
  facade(t,length,-.55,f.eave-.12,holes,{color,foot,base:f.base,depth,detail:true,seed:id})

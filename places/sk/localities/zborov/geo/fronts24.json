@@ -35,5 +35,16 @@
     "render": "b09679", "foot": "827467", "base": 0.48,
     "boarded": true, "frames": "edeae1", "pipe": 1,
     "windows": [[0.64, 0.97, 1.54, 1.33]]
+  },
+  "51103347": {
+    "views": ["PX-963097d3", "PX-07", "PX-194c343d"], "edge": 1, "eave": 3.38,
+    "render": "87817b", "foot": "70615a", "base": 0.32, "pipe": 1,
+    "entry": 0.55, "frames": "65564b",
+    "windows": [[0.24, 0.89, 1.08, 1.49], [0.76, 1.51, 0.48, 0.55]]
+  },
+  "51103355": {
+    "views": ["PX-194c343d", "PX-d892b2ea"], "edge": 1, "eave": 3.4,
+    "render": "aba294", "foot": "91897b", "base": 0.35, "frames": "ebe8dd",
+    "windows": [[0.17, 0.98, 1.07, 1.39]]
   }
 }
