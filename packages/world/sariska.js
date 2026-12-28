@@ -138,7 +138,15 @@ export function sarHouse(P,q,base,variant,trimLayer=P,skin){
  if(flat)B('metal',r,0,e+.063,0,w+.18,.135,d+.18)
  else{
   const tile=['brown','red'].includes(tone)
+  // A full gable already has a plaster end wall. The roof primitive's
+  // nearly vertical closure would mask its windows and balcony door.
+  const clipped=n===24||n===32
+  if(skin&&!hip&&!clipped)P.skin((name,tint,A,B,C,D,shade)=>{
+    const cap=name===(tile?'ceramic':'metal')&&hypot(C[0]-D[0],C[2]-D[2])<.04
+    return cap||skin.surface(name,tint,A,B,C,D,shade)
+  })
   P.roof(tile?'ceramic':'metal',r,0,e,0,w+.73,d+.67,h,end?.028:w*(hip?.63:1)+.45,end?d*(hip?.54:n===24||n===32?.8:1)+.38:.028)
+  if(skin)P.skin(skin.surface)
   if(!hip){
    const width=end?w:d,W=end?d:w,H=e+h-(n===24||n===32?.5:0)
    for(let sign of [-1,1]){
@@ -184,9 +192,12 @@ export function sarHouse(P,q,base,variant,trimLayer=P,skin){
     for(let k=-3;k<4;k++)B('leaf',k%2?0xad3643:0xcf4e58,u+k*.18,1.23,Z+.31,.21,.23,.18)
   }
  }
- if(skin)P.skin(null)
+ const loft=skin&&balcony&&!two&&end&&!hip
+ if(loft)skin.loftDoor(e-.14,y)
+ if(skin&&!loft)P.skin(null)
  if(!flat&&end&&!hip&&n!==22)windowAt(B,0,e+.73,y,n===7?.62:1.26,1.25,trim)
  if(n===24)B('plain',0xb4552d,0,e-.18,y+.098,w,.156,.16)
+ if(loft)P.skin(null)
  if(skin&&two)P.skin(()=>true)
  if(balcony){
    const len=[10,11].includes(n)?w-.46:w*.55,u=[22,34].includes(n)?-w*.2:0

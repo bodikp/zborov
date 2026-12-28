@@ -51,6 +51,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
  for(let i=1;i<water.length;i++)walls.push(segment(water[i-1],water[i],3.1,'river'))
  // Keep the built sidewalk (including its outer kerb) free along its entire run.
  const walks=[]
+ const sidewalk=(a,b)=>walks.push(segment(a,b,.78))
  for(let i=7;i<678;i++)walks.push(segment(station(i,4.35),station(i+1,4.35),.96))
  const nearby=(p,list,r)=>list.filter(q=>abs(p[0]-q.x)<r+q.w&&abs(p[1]-q.z)<r+q.d)
  const local=new Map()
@@ -157,6 +158,24 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
    Object.assign(entry,{line,w,centre:target.centre,roadWidth:target.lane.r*2})
    for(let i=1;i<line.length;i++)paths.push(segment(line[i-1],line[i],w/2,id))
  }
+ // Keep the complete walking route to the lane. Stop the visible
+ // apron inside the raised pavement, before it emerges beyond the kerb.
+ function meetWalk(cuts,e){
+   const i=cuts.length-1,a=e.line[i-1],end=e.line[i]
+   const toward=sub(end,a)
+   let best=1
+   for(const walk of nearby(end,walks,3)){
+     const n=perp(unit(sub(walk.b,walk.a))),rate=dot(toward,n)
+     if(abs(rate)<.001)continue
+     const t=dot(sub(walk.a,a),n)/rate
+     if(t<=0||t>=best||distance(mix(a,end,t),walk.a,walk.b)>.05)continue
+     best=t
+   }
+   if(best<1){
+     cuts[i]=cuts[i].map((p,j)=>mix(cuts[i-1][j],p,best))
+     e.sidewalk=true
+   }
+ }
  function pave(e){
    const {line,w,normal,drive,id}=e
    const material=drive?'court':sample(id,'pavers')<.48?'crossing':'paving'
@@ -167,6 +186,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      const tangent=i?unit(add(prev,next)):prev
      return [-1,1].map(s=>add(p,perp(tangent),s*w/2/max(.75,dot(tangent,prev))))
    })
+   meetWalk(cuts,e)
    // Sample across a drive as well as along it. Wide quads bridging the
    // diagonal of a survey cell can otherwise disappear under a ridge.
    const columns=Math.ceil(w/.48)
@@ -254,7 +274,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
    for(const e of access)if(e.line)pave(e)
    for(const e of access)garden(e)
  }
- return {includes,front,opening,assemble,access,blocked,borders,paths}
+ return {includes,front,opening,assemble,access,blocked,borders,paths,sidewalk}
 }
 
 // Inspection cameras are derived from the same access geometry as the walk.

@@ -72,7 +72,7 @@ export function dress(fine,F,id,e,rise,seed,clear){
 function xDuk({x,z}){return x>165&&x<600&&z>-125&&z<165}
 
 // Follow the grade at both edges. Leave intersecting roads and bridge decks clear.
-export function sidewalks(painter,point,clear){
+export function sidewalks(painter,point,clear,register){
  for(const {n,x,z,l,u,v,width} of lines){
   if(n===streets[0]||n===streets[1]||width<4)continue
   let N=Math.ceil(l/1.55)
@@ -82,6 +82,7 @@ export function sidewalks(painter,point,clear){
    if(n==="SNP"&&X>45&&X<70&&Z>-369&&Z< -291&&sign===-1)continue
    if(n==="Obrancov mieru"&&X<77&&X>39&&Z>-49&&Z< -9&&width<6)continue
    if(!clear({x:X,z:Z,a:Math.atan2(-v,u),w:l/N,d:1.25}))continue
+   register?.(xy(j,.85),xy(j+1,.85))
    const p=(k,r,h)=>point(...xy(k,r),h)
    const strip=(m,c,r,h,s,t)=>painter.quad(m,c,p(j,r,h),p(j+1,r,h),p(j+1,s,t),p(j,s,t))
    strip('plain',0x978e7f,.09,-.08,.09,.124)

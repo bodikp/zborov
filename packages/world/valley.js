@@ -258,7 +258,7 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
      }
     }
   }
-  if(now)sidewalks(fine,(x,z,h)=>{let [X,Z]=at(x,z);return [X,H(X,Z)+h,Z]},p=>!collides(p))
+  if(now)sidewalks(fine,(x,z,h)=>{let [X,Z]=at(x,z);return [X,H(X,Z)+h,Z]},p=>!collides(p),network?.sidewalk)
   if(now){forecourts(fine);sophiaYard(fine)}
   network?.assemble()
   building.finish();fine.finish()

@@ -3,6 +3,7 @@ import {at,grid} from './atlas.js';
 import {H} from './land.js';
 import source from '../../places/sk/localities/zborov/geo/source.json' with {type:'json'};
 import {chooseFamily,resolveHouse,sample} from '../../assets/architecture/resolve.js';
+import {toolsFor} from '../../assets/architecture/batch.js';
 import {elevation} from '../../assets/architecture/front.js';
 import {buildHouse} from '../../assets/architecture/house.js';
 import {planting} from '../../assets/architecture/catalog.js';
@@ -68,6 +69,28 @@ export function regionalBuilder(batch,records,roads,P,free,network){
     const eligible=axes.map((q,i)=>({...q,i,score:cos(q.t-direction)+min(q.l,10)*.049}))
       .filter(q=>!shared.includes(q.i)&&q.l>=2.5).sort((a,b)=>b.score-a.score);
     const front=selected?network.front(p,eligible):eligible[0];
+    // A connected curved wing can have no exposed wall long enough
+    // for a standard bay. Follow its facets without inventing a street door.
+    if(selected&&!front&&shared.length&&axes.length>8){
+      for(const [i,q] of axes.entries()){
+        if(shared.includes(i)||q.l<.5)continue;
+        const {box,pane}=toolsFor(batch,(u,h,v)=>P.xyz(q.mx+cos(q.t)*u+sin(q.t)*v,h,q.mz-sin(q.t)*u+cos(q.t)*v));
+        const low=min(terrain[i],terrain[(i+1)%terrain.length])-.16;
+        box('ashlar',0x8a8074,0,(.44+low)/2,0,q.l,.44-low,.09);
+        box('enamel',0x756c61,0,eave-.19,0,q.l,.13,.11);
+        if(q.l>1.4&&eave>2.3){
+          box('joinery',0x54483a,0,eave-.79,.035,q.l-.19,.74,.09);
+          pane('glass',0x5c7781,0,eave-.79,.086,q.l-.30,.61);
+          box('plain',0xcac1af,0,eave-1.19,.07,q.l-.12,.08,.18);
+        }
+      }
+      return {garden:true,surface(name,c,A,B,C,D,shade){
+        if(name!==mat&&name!=='oak'&&name!=='wall')return false;
+        const roof=name===mat;
+        batch.quad(roof?'standing':'render',roof?sampledTone??0xb4b5ad:0xd9c8aa,A,B,C,D,shade);
+        return true;
+      }};
+    }
     if(!front||!selected&&front.score<.15)return;
     const end=abs(sin(front.t))>.707;
     const width=end?d:w,depth=end?w:d;
@@ -162,7 +185,13 @@ export function regionalBuilder(batch,records,roads,P,free,network){
       batch.quad(roof?h.parts.material:h.parts.wall,roof?h.tone:h.wallTone,A,B,C,D,shade);
       return true;
     };
-    return {surface,chimney:h.parts.chimney,garden:selected};
+    function loftDoor(level,depth){
+      const {box,pane}=toolsFor(batch,P.xyz);
+      box('joinery',0x644632,0,level+1,depth+.044,1.12,2.04,.12);
+      pane('glass',0x506677,0,level+1.25,depth+.11,.92,1.32);
+      box('plain',0xcfc1a9,0,level+.04,depth+.12,1.24,.09,.26);
+    }
+    return {surface,loftDoor,chimney:h.parts.chimney,garden:selected};
   }
 
   function historical(p,id,eave,base){

@@ -59,6 +59,8 @@ for(const e of access){
    }
  }
 }
-console.log({steps,failures,links:access.length,drives:access.filter(q=>q.drive).length,borders:borders.length})
+const joins=access.filter(e=>e.sidewalk).length
+assert(joins>0)
+console.log({steps,failures,joins,links:access.length,drives:access.filter(q=>q.drive).length,borders:borders.length})
 assert.equal(failures,0)
 assert(quads>0&&!below.size&&!inverted.size)
