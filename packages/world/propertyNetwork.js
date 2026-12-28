@@ -264,7 +264,9 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
    const forward=unit(sub(end,e.line.at(-2)))
    const target=mouth.map(p=>{
      if(covered(p)&&span>e.w+1){
-       for(let i=1;i<=e.w*10;i++){
+       // At a shallow angle one edge can already be across the
+       // centreline. Follow it back to the property side of the lane.
+       for(let i=1;i<=min(e.w*1.5,span-1)*20;i++){
          if(!covered(add(p,forward,-i*.05)))return add(p,forward,-(i-1)*.05)
        }
        return p
@@ -281,7 +283,8 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
    const radius=e.roadWidth/2-.10
    const fitted=aligned?target:mouth.map(p=>
      add(e.centre,unit(sub(p,e.centre)),min(radius,mag(sub(p,e.centre)))))
-   if(span>e.w+1)cuts.splice(-1,0,mouth.map((p,j)=>mix(p,cuts.at(-2)[j],e.w/span)))
+   const lead=max(e.w,...fitted.map((p,j)=>dot(sub(mouth[j],p),forward)+.6))
+   if(span>lead+.4)cuts.splice(-1,0,mouth.map((p,j)=>mix(p,cuts.at(-2)[j],lead/span)))
    cuts[cuts.length-1]=fitted
  }
  // Earlier (wider) surfaces own the common area at path junctions.
