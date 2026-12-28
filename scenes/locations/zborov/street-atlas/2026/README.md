@@ -34,4 +34,4 @@ Na Hlavnej sme preverili desať po sebe idúcich orientačných čísel. Ďalši
 
 Oba pohľady používajú rovnaké súradnice, výšky, obrysy stien a strešné roviny. Náhľad zobrazuje výrez okolia so zjednodušenými povrchmi ciest a bez vzdialených dominánt. Päť dvojíc záberov sme vyrenderovali v Blender Cycles s rovnakou kamerou. Pri otáčaní a chôdzi scénu vykresľuje Three.js. Po zahrievacom kole sa merajú tri prechody po 120 snímok pri 1280 × 720. Na cieľovom iPade treba ešte overiť p95 ≤ 33,3 ms v každom kole. Pred nasadením v obci treba preveriť aj ďalšie profily ulíc, plynulý prechod medzi zariadenými domami a fotodokumentáciu jednotlivých adries.
 
-[Reproduce the street atlas gallery](../../../../../.agents/skills/publish-world/references/street-renders.md#street-atlas)
+[Reproduce the street atlas gallery](../../../../../.agents/skills/world-building/publishing.md#full-lab-media)

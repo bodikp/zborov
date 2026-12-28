@@ -2,7 +2,7 @@
 
 [Previous ten rounds](extended-rounds.md) · [Camera changes](../registration.md) · [Whole model](checkpoint-18.md) · [Validation](validation-18.md) · [Decision](../review.md)
 
-Each trial used [Judge v1](../../../../../../../../.agents/skills/reconstruct-landmark/references/judge-v1.md), the short [brief](../brief.md) and ordinary daylight in the full square, with doors fixed. Reviewers saw the actual WebGL and Cycles images before comparing the full oriented photographs and earlier models. They had seen earlier work. The six focused reviews cover 68 outputs. They retain the whole scope and only report on what is visible. Estimated views have no scores. The reserved originals were outside these trials.
+Each trial used [Judge v1](https://github.com/bodikp/zborov/blob/74e151dc2a5952c25253ab8ff8c67ee4ebb03f78/.agents/skills/reconstruct-landmark/references/judge-v1.md), the short [brief](../brief.md) and ordinary daylight in the full square, with doors fixed. Reviewers saw the actual WebGL and Cycles images before comparing the full oriented photographs and earlier models. They had seen earlier work. The six focused reviews cover 68 outputs. They retain the whole scope and only report on what is visible. Estimated views have no scores. The reserved originals were outside these trials.
 
 For these views follow the [comparison procedure](extended-rounds.md#reproducing-a-comparison) at the indicated revision and full photograph aspect. Use 720 px wide for WebGL, 640 px and five samples with Open Image Denoise for Cycles. Camera and landmark revisions move together. See the registration notes for prior projections of changed controls.
 

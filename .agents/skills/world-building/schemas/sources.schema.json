@@ -17,7 +17,15 @@
           "places": {"type": "array", "items": {"type": "string"}},
           "subjects": {"type": "array", "items": {"type": "string"}},
           "credit": {"type": "string", "minLength": 1},
-          "license": {"type": "string", "minLength": 1}
+          "license": {"type": "string", "minLength": 1},
+          "lab": {
+            "type": "object",
+            "required": ["source"],
+            "properties": {
+              "source": {"const": true},
+              "preview": {"type": "string", "pattern": "^https://"}
+            }
+          }
         }
       }
     },

@@ -32,13 +32,13 @@ Run `node tools/compare-frames.mjs`. Both inputs are sampled on a common 480-pix
 
 ## Reproduction and coverage
 
-The [packed scene exporter](../../.agents/skills/world-building/references/scene-rendering.md#packed-blender-scenes) supports 13 named world presets, 26 × 3 household forms, 12 room keys and Duklianska.
+The [packed scene exporter](../../.agents/skills/world-building/publishing.md#packed-blender-scenes) supports 13 named world presets, 26 × 3 household forms, 12 room keys and Duklianska.
 
 Those inputs describe export capability. Only the four rows above have been checked by reopening a packed file and rendering a second camera here. Other Lab experiments, including the illustrative 1910 and 1950 farmsteads, still need dedicated validation. The farmsteads carry the free pose through a year switch. The 1955 mapped village has a separate route. Existing street atlas pairs and Duklianska station views retain their own exporters and credit records.
 
 ## Movement and geometry regression
 
-[Visit replay and separate local builds](../../.agents/skills/assembly/references/integration.md#comparing-two-separate-builds)
+[Visit replay and separate local builds](../../.agents/skills/world-building/publishing.md#visit-checks)
 
 The test uses the same 4∶3 lens and 2026 scene with a 36 by −12 pixel turn and 45 forward steps at 60 Hz. It checks both endpoints, camera quaternion, full projection matrix, flight or grounded state, visible mesh and instance counts, triangle totals and a sample of vertex positions and transforms. In the original test the two builds agreed at every recorded step. The yard flight had 2,161 meshes and 68,582 instances. The main crossing walk had 588 meshes and 57,411 instances. The counts are historical measurements. The current check compares both builds and requires the yard to add visible geometry. This is a deterministic movement check, separate from the opt-in 60-second performance test.
 
@@ -50,8 +50,8 @@ The [daylight register](daylight.json) records the reviewed 30 existing Cycles P
 
 In the Frička workshop switch from exterior A to Walk, then select the suggested variant B for the first furnished room. The browser test switched between baked and live light, moved through that room and retained the correct bake in WebGL and software. Plans use live light with the roof removed. The remaining studies use live navigation or fixed reference images unless a bake is explicitly offered.
 
-[Checks and daylight register updates](../../.agents/skills/create-asset/references/household.md#reviewed-daylight-register)
+[Checks and daylight register updates](../../.agents/skills/world-building/publishing.md#full-lab-media)
 
 ## Evidence and credits
 
-See [house and interior evidence](../interiors/skanzen.md), [landmark modelling](../../evidence/collections/zborov/cameras.md), [Photo Lab registration](../../.agents/skills/discovery/references/photo-lab.md), [terrain and survey sources](../../places/sk/localities/zborov/survey.md), [Street Atlas](../../scenes/locations/zborov/street-atlas/2026/sources.md) and [Duklianska](../../scenes/locations/zborov/duklianska-26-30/2026/README.md). The comparison images are renders of project geometry. They introduce no new source photographs or additional historical claims.
+See [house and interior evidence](../interiors/skanzen.md), [landmark modelling](../../evidence/collections/zborov/cameras.md), [Photo Lab registration](../../.agents/skills/world-building/discovery.md#photo-lab), [terrain and survey sources](../../places/sk/localities/zborov/survey.md), [Street Atlas](../../scenes/locations/zborov/street-atlas/2026/sources.md) and [Duklianska](../../scenes/locations/zborov/duklianska-26-30/2026/README.md). The comparison images are renders of project geometry. They introduce no new source photographs or additional historical claims.

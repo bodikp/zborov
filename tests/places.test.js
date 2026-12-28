@@ -49,7 +49,7 @@ test('Košice studies link only screened records and leave model periods open',(
 
 test('town observations and survey instructions link back to the register',()=>{
   const research=new Set(readPairs().map(({en})=>en.id));
-  for (const file of ['.agents/skills/discovery/references/ground-surveys.md','places/sk/localities/zborov/periods.md','evidence/collections/kosice/README.md',
+  for (const file of ['.agents/skills/world-building/discovery.md','places/sk/localities/zborov/periods.md','evidence/collections/kosice/README.md',
                       'places/sk/localities/kosice/periods/1910.md','places/sk/localities/kosice/periods/2026.md']) {
     const text=read(file);
     for (const [id] of text.matchAll(/\b(?:MP-\d+|LM-KE\d+)\b/g))

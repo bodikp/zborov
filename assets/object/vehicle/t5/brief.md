@@ -9,7 +9,7 @@ target:
   coverage: 3
 ---
 
-# Volkswagen Transporter T5
+# Volkswagen Transporter T5 · Volkswagen Transporter T5
 
 Illustrative van for street traffic around 2026. Inspect both flanks, both ends, roof and obliques at 6–20 m. Check stance, steering clearance, materials, access and road contact.
 

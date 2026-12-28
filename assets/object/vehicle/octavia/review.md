@@ -4,7 +4,11 @@ achieved:
   accuracy: null
   realism: null
   coverage: null
-comparisons: []
+comparisons:
+  - {camera: rear, renderer: cycles, accuracy: null, realism: null}
+  - {camera: rear, renderer: webgl, accuracy: null, realism: null}
+  - {camera: side, renderer: cycles, accuracy: null, realism: null}
+  - {camera: side, renderer: webgl, accuracy: null, realism: null}
 ---
 
 # Škoda Octavia III Combi
@@ -16,6 +20,8 @@ Check the long roof, rear pillar, leading lamps and tail lens outline. The two R
 ## Independent front comparison at 5c76f7c
 
 The returning reviewer inspected the unchanged model, motion poses and two wheel-fitted renders before comparing the two new May 2013 sets. The exterior remains **2 / 2 / 3**. The photos support stance, roof height and estate silhouette. The front bumper projects about 35 pixels too far in the lower view and the higher view clips the nose. The roof-to-screen transition is straight and the parked wipers conspicuous. The [camera sensitivity check](../../../../evidence/collections/living-streets/README.md#independent-front-views-of-the-octavia) leaves some perspective uncertainty. The additional rear thumbnails support the general shape only. These images had no part in modelling through this revision. The whole-asset decision remains open.
+
+The [registered views](cameras.json) informed construction. The measurements describe fit controls with no independent check points. Camera scores for the current WebGL and Cycles outputs remain open pending separate visual judgment.
 
 ## Street exterior at b490965
 

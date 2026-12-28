@@ -9,7 +9,7 @@ target:
   coverage: 3
 ---
 
-# Zetor 25
+# Zetor 25 · Traktor Zetor 25
 
 Illustrative tractor for street traffic around 1955. Inspect both flanks, both ends, roof and obliques at 6–20 m. Check stance, steering clearance, materials, access and road contact.
 

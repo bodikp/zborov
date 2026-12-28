@@ -114,6 +114,7 @@ function choose(){
     $('byline').textContent=view.credit;
     $('load').disabled=false;$('load').textContent='Compare photo';
     $('load').hidden=!view.photo;
+    if(view.photo&&new URLSearchParams(location.search).get('embedded')==='asset')overlay(view.photo);
   }
   reset();
 }

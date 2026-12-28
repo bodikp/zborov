@@ -11,7 +11,7 @@ target:
 
 # Gable-front house · Dom so štítom do ulice
 
-[Evidence](evidence.md) · [Template Judge v1](../../../../../.agents/skills/create-asset/references/template-judge-v1.md) · [Review](reviews/history.md)
+[Evidence](evidence.md) · [Template Judge v1](../../../../../.agents/skills/world-building/review.md#template-judge-v1) · [Review](reviews/history.md)
 
 ## Parity brief
 

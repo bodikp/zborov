@@ -1,6 +1,6 @@
 # Street gable · 2026 review
 
-[Explore the row in 3D](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build/row) · [Adjust a house](https://zborov-lab.bodikp.chatgpt.site/houses.html#g24-end) · [Brief](../brief.md) · [Evidence](../evidence.md) · [Workflow](../../../../../../.agents/skills/create-asset/references/buildings.md)
+[Explore the row in 3D](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build/row) · [Adjust a house](https://zborov-lab.bodikp.chatgpt.site/houses.html#g24-end) · [Brief](../brief.md) · [Evidence](../evidence.md) · [Workflow](../../../../../../.agents/skills/world-building/assets.md#building-templates-and-plots)
 
 ## Decision · 26 December 2026
 
@@ -12,7 +12,7 @@ Use the image to inspect the Cycles output. Select **Explore in 3D**, orbit arou
 
 ## Final visual review
 
-The independent reviewer used [Template Judge v1](../../../../../../.agents/skills/create-asset/references/template-judge-v1.md) and the [fixed parity brief](../brief.md#parity-brief). The first review started without previous exposure to the asset or photos. The reviewer saw all nine Cycles studies, then all nine WebGL views, all ten district precedents and eight reserved frames, then the former default and draft images. The same reviewer returned for each correction. They saw three further reserved frames after the third build. The last check revisited all 18 outputs, comparing the previous return, eave, pair and lights views last. Each later assessment revisits the same reviewer’s earlier findings. No fitted comparison, image score or unobserved elevation earned credit.
+The independent reviewer used [Template Judge v1](../../../../../../.agents/skills/world-building/review.md#template-judge-v1) and the [fixed parity brief](../brief.md#parity-brief). The first review started without previous exposure to the asset or photos. The reviewer saw all nine Cycles studies, then all nine WebGL views, all ten district precedents and eight reserved frames, then the former default and draft images. The same reviewer returned for each correction. They saw three further reserved frames after the third build. The last check revisited all 18 outputs, comparing the previous return, eave, pair and lights views last. Each later assessment revisits the same reviewer’s earlier findings. No fitted comparison, image score or unobserved elevation earned credit.
 
 Each cell reads **realism / construction / regional resemblance**. P means Pass, M means Partial, F means Fail and U means Unverified. The cost columns report triangles and draw calls for the complete live camera, including surroundings.
 

@@ -1,55 +1,59 @@
 ---
 name: world-building
-description: Start here for the Slovakia reconstruction. Find records, choose a skill, add places or eras, and share assets across towns, the Lab and visitor worlds.
+description: Reconstruct Slovakia across places and eras in the Zborov repo. Use for discovery, evidence and camera fitting, targets, shared assets and landmarks, scene and world assembly, Lab and visitor site work, visual review, builds and publication.
 ---
 
 # Build Slovakia
 
-Let someone recognise a real place at a particular time. Decide what they should be able to see and do there. Start with the subject they care about. Each kind of work can stand on its own.
+Make a real place recognisable at a particular time. Decide what someone should be able to see and do there. Keep each claim traceable from the evidence through the model or placement to what a visitor actually sees.
 
-## Places and eras
+## Where to start
 
-For a [new town, existing study, wider area or another era](references/places.md), use the work already available for that place and date.
+Start at any goal. A research note, an improved material, a camera fit or a critique can stand alone. Keep useful work by other contributors. Choose the approach, order, sample and number of iterations that suit the request. The brief or target, record formats, evidence limits and review criteria define success. Recipes illustrate ways to get there.
 
-- **[Discovery](../discovery/SKILL.md)** establishes what can be reconstructed and checked. Link findings and uncertainties from the locality README.
-- **[Target](#world-target)** defines the intended visit and how to judge it in one `target.md` per place and era.
-- **[Assembly](../assembly/SKILL.md)** builds the visit, selects evidence and keeps [asset needs](../assembly/SKILL.md#asset-needs) current.
-- **[Review](../review/SKILL.md)** compares the actual visit with the target. Record achieved quality, uneven coverage and remaining gaps in `review.md`.
+**Start with the existing tools.** Reuse the applicable reader, solver, renderer, Lab view and checks. When a capability is missing, extend the common tool or add a specialized tool that reads or writes the same records. Explain the gap and verify an existing example alongside the new one. A new subject should need no separate viewer for an existing interaction.
 
-## What to deliver
-
-| Task | Who owns the result |
+| Goal | Complete when |
 | --- | --- |
-| Establish what existed, where and when | [Discovery](../discovery/SKILL.md) holds sources and findings. |
-| Make something useful across towns | [Reusable assets](../create-asset/SKILL.md) include surfaces, building families, vegetation and life. |
-| Reconstruct a particular site | A [landmark](../reconstruct-landmark/SKILL.md) is an asset with local evidence and a dated state. |
-| Test assets together | An optional [Lab scene](references/scenes.md) exercises a relationship. Report findings with their owners. |
-| Reconstruct a street, village or city | [Assembly](../assembly/SKILL.md) brings dated placements and terrain together for a visit. |
+| [Discover a place or era](discovery.md) | The locality findings and indexed sources establish what can be reconstructed, what remains uncertain and a feasible scope for a requested visit. |
+| [Define a target](layout.md#goals) | The asset brief or place × era target makes scope, exclusions, quality and validation evidence specific enough for someone else to judge. |
+| [Build an asset](assets.md) or [landmark](assets.md#landmarks) | The intended state and controls work in the Lab, decisions trace to selected evidence and the promised use can be inspected. |
+| [Match a photo](discovery.md#camera-calibration) | The exact source and model state can be compared again, discrepancies are measured and the applicable Lab view works. |
+| [Assemble a scene or visit](assembly.md) | The composition demonstrates the intended relationships. A visit also works along the promised route and has current, evidence-linked asset needs. |
+| [Review](review.md) | A reader can reproduce the findings and distinguish demonstrated results, gaps and untested claims. |
+| [Expose work in the Lab or visitor site](layout.md#asset-lab) | The item is discoverable in scope. Its actions, links and return paths work. |
+| [Integrate and publish](publishing.md) | Applicable checks, shared main and the requested live revision are verified. |
 
-Use the [layout and schemas](references/deliverables.md) when saving records. Keep each fact in one place. Reuse existing identities, materials and models. Research can stand alone. The Lab [generates a page](references/site-layout.md#automatic-asset-pages) for each registered asset. A local experiment needs no entry or score.
+A partial pass can end with open goals. State what the evidence supports, what falls short and what would settle the remaining questions. Never lower the target to match the result.
+
+## What owns a decision
+
+- **Evidence** describes what a source can establish. A **place** brings together geographic identity, findings and changes across eras. See [where records belong](layout.md#locations-and-deliverables).
+- An **asset** is an independently selectable model. A **landmark** is an asset for a particular site. Keep reusable construction and materials shared. Put local measurements, condition and exceptions with the dated use.
+- A **scene** exercises relationships between assets or supplies a group of placements. It has no separate target, formal review or score.
+- A **world** composes a place in an era for a visit. **Discovery → target → assembly → review** connects available evidence to the intended visit, its implementation and the result. A Lab study can inform that work without becoming a visitor world.
+- Keep facts in their owning records. Generate the catalogue, usage and summaries from those records and the actual builders. [Layout](layout.md) defines the deliverables and links to the [schemas](schemas/).
 
 ## Quality goals
 
-Use [brief.md](assets/brief.md) for an asset and [target.md](#world-target) for a place and era. Set [accuracy, realism and coverage goals](references/quality.md#quality-goals) for the intended viewing distance. Inspect selectively during construction. Review a complete asset or dated world when making a quality claim.
+Choose a level independently on each axis for the intended use of an asset or a world. Write priorities and exceptions in prose. `A2/R3/C1` can describe a small, well-supported reconstruction intended to look photographic from the selected views.
 
-## World target
+| Axis | 1 | 2 | 3 |
+| --- | --- | --- | --- |
+| Accuracy | Plausible for the subject, place and period. Identify inference. | Evidence supports the defining traits. Explain important uncertainties. | Direct checks against sufficiently independent evidence verify close agreement within scope. |
+| Realism | Recognisable at the intended scale, with visible simplifications. | Convincing in a high-quality game. Form, materials, light, contact and motion hold together. | Photorealistic. A reviewer struggles to distinguish the actual views or footage from reality. |
+| Coverage | Selective. Named features, examples, views or stops. | Representative. Principal characteristics and typical variation across the scope. | Comprehensive. Substantially complete within the declared subject, area and uses, including important exceptions. |
 
-Use `worlds/sk/<place>/<era>/target.md` for the current goal. Describe the geographic boundary, visitor experience, viewing distance, exclusions and [quality goals](references/quality.md#quality-goals). Explain why the selected areas and landmarks matter. Set the intended treatment in prose, using identifiable streets, address ranges or property IDs. The most specific exception wins. A landmark on a custom street keeps its own brief.
+**Viewing** sets the scale. Use `overview` for a skyline or aerial, `street` for walking or driving at human scale and `close` for detail or interaction. Specify the relevant distance, motion or route. A render quality setting controls cost.
 
-- **L3 · Landmark.** Name each dedicated reconstruction and link its era-appropriate asset brief when available. Specify what the visitor should see in context.
-- **L2 · Custom property.** Identify the properties that warrant individual modeling and what should be distinctive. Use custom geometry with shared components and materials.
-- **L1 · Template property.** Cover every remaining property inside the boundary with shared templates and JSON parameters. Individually researched parameters still count as L1. A property can combine a house, outbuildings, fences and planting.
+**Geography** sets applicability. Name the supported country, region, district, locality, area or site. Use a boundary, survey frame or route for spatial claims. Specify local exceptions. The review records the actual extent inspected.
 
-Say when a category is empty. Keep the property identity when its treatment changes. These levels describe customization independently of accuracy, realism and coverage. Keep placements and parameters in the implementation and achieved results in `review.md`.
+**[Property treatment](assembly.md#property-treatment)** describes customization in a world. L1 uses templates, L2 uses custom properties and L3 uses dedicated landmarks. Any treatment can aim for any realism level. A photorealistic template can still have the wrong roof for a particular address.
 
-Explain what evidence can test each goal and where it falls short. For example, compare registered roof outlines against dated orthophotos, heights against LiDAR, wider land cover against satellite imagery and street character against ground views. Select evidence appropriate to the era. Give the reviewer enough context to sample ordinary streets as well as named exceptions.
+Keep goals fixed during a comparison. Record achieved levels separately, with reasons. Leave unsupported levels open. Never average scores or transfer them between subjects. Review one asset as a whole, even a castle. A world reviewer can describe differences by street or approach without defining review zones.
 
-A proposed `target.md` can stand alone. For a discovery and proposal request, present it for adjustment and stop there. When asked to assemble, proceed within the scope the user supplied or delegated. When proposing changes to an existing visit, keep the current target intact until the change is agreed.
+## Shared conventions
 
-## Resume or share work
+Write research once in English. Keep Slovak and English place names, dated historical aliases and original credits. Provide both languages for published interface text. Respect source rights and the [public repository boundary](layout.md#publication-boundaries).
 
-Read the relevant place notes, sources and current decision. Preserve others’ work. Research in English, keep historical names and original credits, and publish interface text in Slovak and English. Keep private and restricted material out of Git and public builds.
-
-For repository changes fetch and integrate shared main before editing. Follow [publication](../publish-world/SKILL.md) once at handoff. Discussion alone needs no release.
-
-[Places and eras](references/places.md) · [Lab and visitor site](references/site-layout.md) · [Examples](references/examples.md) · [Slovakia index](../../../places/sk/README.md)
+For changes, fetch and integrate shared main before editing and follow [publishing](publishing.md) once at handoff. Discussion alone needs no release. Publish the separate visitor site only on request.

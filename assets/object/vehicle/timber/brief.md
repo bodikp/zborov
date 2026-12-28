@@ -9,7 +9,7 @@ target:
   coverage: 3
 ---
 
-# Timber wagon
+# Timber wagon · Voz na drevo
 
 Illustrative timber for street traffic around 1910. Inspect both flanks, both ends, roof and obliques at 6–20 m. Check stance, steering clearance, materials, access and road contact.
 

@@ -11,7 +11,7 @@ import sys
 
 import numpy as np
 from scipy.optimize import least_squares
-from vehicle_projection import project
+from vehicle_projection import project, local_camera
 
 
 # Manually picked centres and rim bounds on the 1300 x 635 reference.
@@ -56,7 +56,9 @@ def residual(p, world, measured, scale, side):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--side", action="store_true")
-    side = parser.parse_args().side
+    parser.add_argument("--camera", action="store_true", help="Export the common asset camera")
+    args = parser.parse_args()
+    side = args.side
     world, measured, scale = map(np.array, zip(*(side_points if side else points)))
     initial = ([.22 - np.pi/2, 0, 0, 5.62, 716, 460, 259] if side
                else [.95, .022, 0, 12, 4300, 650, 318])
@@ -65,4 +67,8 @@ if __name__ == "__main__":
         raise RuntimeError(fit.message)
     pixels, origin, rows = project(fit.x, world, .72)
     print("Pixel residuals", (pixels - measured).round(1), file=sys.stderr)
-    print(json.dumps([fit.x.tolist(), origin.tolist(), rows.tolist()]))
+    if args.camera:
+        result = local_camera(fit.x, .72, (920, 518) if side else (1300, 635), zip(world, measured))
+        print(json.dumps(result))
+    else:
+        print(json.dumps([fit.x.tolist(), origin.tolist(), rows.tolist()]))

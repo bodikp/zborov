@@ -4,7 +4,7 @@
 
 The JSON arrays under [images](images), listed in [sources.json](sources.json), are the editable inventory. The Lab build combines them into one array at `images.json`, adds a collection from each filename and links matched landmark IDs to the existing 3D comparison. Records describe sources. A crop, a gallery or a requested Street View direction can have its own ID. Counts do not measure unique photographs, buildings or permission to reuse.
 
-The [survey procedure](../../../.agents/skills/create-asset/references/buildings.md#evidence-for-a-family) explains how to record screening, observations and view groups. The build adds a `review` field to each record. Filter Photos by **survey use** and **model period** separately from source date. Newly registered records await review. The [2026 build list](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build) links the selected examples back to the same inventory.
+The [survey procedure](../../../.agents/skills/world-building/assets.md#evidence-for-a-family) explains how to record screening, observations and view groups. The build adds a `review` field to each record. Filter Photos by **survey use** and **model period** separately from source date. Newly registered records await review. The [2026 build list](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build) links the selected examples back to the same inventory.
 
 ## Finding useful photographs
 
@@ -29,4 +29,4 @@ The [survey procedure](../../../.agents/skills/create-asset/references/buildings
 
 The Commons pass covered the [district-specific village category](https://commons.wikimedia.org/wiki/Category:Zborov,_Bardejov_District), its castle, church and synagogue categories, a 2.5 km geosearch and files already used by the project. A name match alone is unreliable. Exclude Zborov nad Bystricou and the former Galician Zborów. The inventory remains open to additions. Unindexed collections and restricted sources may contain further material.
 
-[Catalogue fields and collection formats](../../../.agents/skills/discovery/references/collections.md#zborov-photo-inventory)
+[Catalogue fields and collection formats](../../../.agents/skills/world-building/discovery.md#existing-inventories)

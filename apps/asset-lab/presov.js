@@ -284,4 +284,6 @@ $('still').onerror=()=>{
   else notice('This study needs WebGL 2 or the rendered views.');
 };
 window.addEventListener('hashchange',select);
+// The library's explicit comparison action requests the credited photo.
+if(new URLSearchParams(location.search).get('embedded')==='asset')$('compare').checked=true;
 mode(false);select();

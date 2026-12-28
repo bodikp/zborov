@@ -12,7 +12,8 @@
     },
     {
       "id": "LS-VICTORIA-1",
-      "use": "support",
+      "use": "compare",
+      "camera": "profile",
       "limits": "Nineteenth-century museum example in Mexico. The front and rear diameters span roughly 100 and 125 pixels against 264 pixels between axle centres on the 480 pixel inspection copy. Supports wheel ratios, low tub, lamp mounts and the sprung entry step. Perspective and the unknown chassis prevent recovery of metric dimensions."
     },
     {

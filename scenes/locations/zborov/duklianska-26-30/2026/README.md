@@ -17,7 +17,7 @@ The five-house study is a Nanite-inspired WebGL 2 experiment for architectural s
 
 - [Street compiler](../../../../../tools/g8-street.mjs) extracts the five frontages, windows, roofs, gates, fences and roadside fixtures. The compiler generates nested relief for each eligible face and divides tiled roofs into individual patches. The original four corner vertices remain fixed. No one has to author separate houses at different distances.
 - [Architecture](../../../../../assets/scenes/g8-clusters.js) sorts 27,278 panels into 128 pages with bounding boxes and smaller groups of up to eight panels. The live renderer rejects groups outside the frustum, then uses the projected displacement and detail tolerance to refine each visible group. The base stays in memory. Two rings of child vertices, colors and UVs collapse into their parents, giving 2, 10 or 18 triangles per panel. Page arrivals blend in over 220 ms. At most six requests run concurrently. In addition to the active set, the cache keeps up to 16 unused pages. The memory figure counts resident detail data only.
-- [Foliage](../../../../../.agents/skills/create-asset/references/vegetation-lod.md) uses the same 64-leaf blocks and per-leaf morphs as Canopy, here on 21 trees with 66,571 leaves. The CPU handles frustum tests. WebGPU can assist classification where available. Full detail uses the same plants and visible blocks. Wind stays off for comparison.
+- [Foliage](https://github.com/bodikp/zborov/blob/74e151dc2a5952c25253ab8ff8c67ee4ebb03f78/.agents/skills/create-asset/references/vegetation-lod.md) uses the same 64-leaf blocks and per-leaf morphs as Canopy, here on 21 trees with 66,571 leaves. The CPU handles frustum tests. WebGPU can assist classification where available. Full detail uses the same plants and visible blocks. Wind stays off for comparison.
 - Terrain, road, context buildings and background planting use fixed geometry. There is no general mesh decimator, occlusion hierarchy or Unreal Engine dependency. The base still includes every window and fence picket. Traversal, mesh assembly and GPU transfers all cost time.
 
 ## Materials, lighting and evidence
@@ -26,7 +26,7 @@ The five-house study is a Nanite-inspired WebGL 2 experiment for architectural s
 
 SV-023 and SV-025 through SV-030 use the May 2026 register's positions, headings, pitch and horizontal field of view. SV-029 and SV-030 share an origin. SV-024 is an older observation. The viewer converts to local EPSG:8353 coordinates and a 16:10 camera. Camera height (2.55 m), façade finishes, plantings and surrounding massing are estimates. The walk uses a 1.65 m eye height. Alignment with the live panorama and the physical finishes still need visual review.
 
-[Reproduce the Duklianska gallery](../../../../../.agents/skills/publish-world/references/street-renders.md#duklianska-2630)
+[Reproduce the Duklianska gallery](../../../../../.agents/skills/world-building/publishing.md#full-lab-media)
 
 ## Slovenčina
 

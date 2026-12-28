@@ -2,7 +2,7 @@
 
 [Earlier decisions](further-rounds.md) · [Camera measurements](../registration.md) · [Full review](checkpoint-25.md) · [Photo selection](../evidence.json)
 
-Independent reviewers used [Landmark judge v1](../../../../../../../../.agents/skills/reconstruct-landmark/references/judge-v1.md) on all listed source and output pairs. They saw the new unmarked frames before comparing the earlier results. See the [capture procedure](extended-rounds.md#reproducing-a-comparison). Use the listed model revision, fitted lens, closed doors, 640 px WebGL and 560 px denoised Cycles with four samples. Each comparison uses the full oriented photograph. The previous full set used 512 px Cycles. Differences in fine edges at that scale require caution. These focused inspections excluded the 20 withheld photographs. The complete round 25 inspection covers the rest of the building, contents and setting.
+Independent reviewers used [Landmark judge v1](https://github.com/bodikp/zborov/blob/74e151dc2a5952c25253ab8ff8c67ee4ebb03f78/.agents/skills/reconstruct-landmark/references/judge-v1.md) on all listed source and output pairs. They saw the new unmarked frames before comparing the earlier results. See the [capture procedure](extended-rounds.md#reproducing-a-comparison). Use the listed model revision, fitted lens, closed doors, 640 px WebGL and 560 px denoised Cycles with four samples. Each comparison uses the full oriented photograph. The previous full set used 512 px Cycles. Differences in fine edges at that scale require caution. These focused inspections excluded the 20 withheld photographs. The complete round 25 inspection covers the rest of the building, contents and setting.
 
 ## 19 · Overhead registration · 2ef21f0
 

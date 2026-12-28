@@ -1,3 +1,5 @@
+import {applyView} from './renderer/shot.js';
+import {cameraShot} from './photo-fit.js';
 import {vehicle} from './assets/vehicles/transport.js';
 // Lazily loaded. One on-demand WebGL context, shared by every expanded row.
 import * as T from 'three';
@@ -118,7 +120,7 @@ async function subject(api,selection,context){
 }
 
 let renderer;
-export function prepare(container){
+export function prepare(container,match=null){
   renderer??=new T.WebGLRenderer({antialias:true,alpha:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
   renderer.toneMapping=T.ACESFilmicToneMapping;
@@ -128,6 +130,7 @@ export function prepare(container){
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(36,1,.01,500);
   const controls=new OrbitControls(camera,canvas);
   controls.enablePan=false;
+  controls.enabled=!match;
   const sun=new T.DirectionalLight(0xfff2d2,2.6);
   sun.position.set(-4,7,5);
   scene.add(sun,new T.HemisphereLight(0xd5ebff,0xf6ebd2,1.85));
@@ -152,8 +155,14 @@ export function prepare(container){
     if(!w||!h)return;
     if(camera.aspect===w/h&&renderer.getSize(new T.Vector2()).equals(new T.Vector2(w,h)))return;
     renderer.setSize(w,h,false);
-    camera.aspect=w/h;
-    camera.updateProjectionMatrix();
+    if(match){
+      const {width,height,shiftX,pose}=match;
+      applyView(camera,cameraShot(match),width,height);
+      if(shiftX)camera.setViewOffset(width,height,-shiftX*width,-pose[6]*height,width,height);
+    }else{
+      camera.aspect=w/h;
+      camera.updateProjectionMatrix();
+    }
     render();
   }
   const observer=new ResizeObserver(resize);
@@ -186,6 +195,18 @@ export function prepare(container){
     controls.minDistance=.01;controls.maxDistance=2000;
     scene.add(next.root);
     resize();
+    if(match){
+      if(next.draw||next.start)throw Error('A custom camera adapter is needed for this builder');
+      if(api.get(selection.asset).entry.export==='vehicle'){
+        const {streetLight}=await import('./vehicle-light.js');
+        const env=await streetLight();
+        if(closed||token!==sequence){env?.dispose();return}
+        scene.environment=env;
+        scene.environmentIntensity=.7;
+      }
+      render();
+      return next;
+    }
     if(next.start){
       next.start();next.frame();controls.saveState();render();
       return next;
@@ -228,6 +249,6 @@ export function prepare(container){
       camera.updateProjectionMatrix();controls.update();render();
     },
     dispose(){
-    closed=true;observer.disconnect();cancelAnimationFrame(frameId);controls.dispose();release(current);canvas.remove();
+    closed=true;observer.disconnect();cancelAnimationFrame(frameId);controls.dispose();scene.environment?.dispose();release(current);canvas.remove();
   }};
 }

@@ -2,7 +2,7 @@
 
 [Brief](../brief.md) · [Geometry and sources](../west-stair-and-pulpit.md) · [Camera trials](../registration.md) · [Previous checkpoint](checkpoint-32.md) · [Round 41](checkpoint-41.md)
 
-Eight independent inspections cover 102 outputs. The reviewers used [Landmark Judge v1](../../../../../../../../.agents/skills/reconstruct-landmark/references/judge-v1.md) on unmarked WebGL and denoised Cycles frames before checking the reference photographs. Round 33 used 710 px frames and the remaining rounds used 640 px, with original aspect ratios and five Cycles samples. Both reviewers knew earlier versions. Each row reports realism before resemblance. The two trial stations KE-DSA-06 and KE-DSA-21 and the earlier estimate KE-WM-41185467 have no numeric scores. No validation photographs entered these changes.
+Eight independent inspections cover 102 outputs. The reviewers used [Landmark Judge v1](https://github.com/bodikp/zborov/blob/74e151dc2a5952c25253ab8ff8c67ee4ebb03f78/.agents/skills/reconstruct-landmark/references/judge-v1.md) on unmarked WebGL and denoised Cycles frames before checking the reference photographs. Round 33 used 710 px frames and the remaining rounds used 640 px, with original aspect ratios and five Cycles samples. Both reviewers knew earlier versions. Each row reports realism before resemblance. The two trial stations KE-DSA-06 and KE-DSA-21 and the earlier estimate KE-WM-41185467 have no numeric scores. No validation photographs entered these changes.
 
 ## 33 · West entrance below the clock tower · 3f90d03
 

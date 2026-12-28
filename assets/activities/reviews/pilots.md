@@ -1,6 +1,6 @@
 # Village life · pilot evidence and review history
 
-[Life skill](../../../.agents/skills/create-asset/references/life.md) · [Life judge v1](../../../.agents/skills/create-asset/references/life-judge-v1.md) · [Capture and playback](../../../.agents/skills/create-asset/references/playback.md) · [Published findings](../../life/reviews.js)
+[Life guidance](../../../.agents/skills/world-building/assets.md#people-animals-and-activities) · [Life judge v1](../../../.agents/skills/world-building/review.md#life-judge-v1) · [Capture and playback](../../../.agents/skills/world-building/publishing.md#full-lab-media) · [Published findings](../../life/reviews.js)
 
 **Current decision for the three pilots.** Keep them as Lab studies. The last independent review found visible giveaways in both stills and motion. For the farmer, examine the shoulder recoil during the loaded draw. For the hen, watch the legs under the moving breast. For the guest, watch the fingertips as they pass the cup. The [timed review](#timed-playback-and-coverage) states which frames were actually inspected.
 

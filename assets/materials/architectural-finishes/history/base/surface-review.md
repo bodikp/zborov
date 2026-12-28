@@ -1,6 +1,6 @@
 # Shared architectural finishes
 
-Use [Shared materials](../../../../../.agents/skills/create-asset/references/materials.md) for the current procedure. This record explains the landmark experiments and the [mineral coat implementation](../../../../../.agents/skills/create-asset/references/recipes.md#use-on-another-building).
+Use [Shared materials](../../../../../.agents/skills/world-building/assets.md#materials) for the current procedure. This record explains the landmark experiments and the [mineral coat implementation](https://github.com/bodikp/zborov/blob/74e151dc2a5952c25253ab8ff8c67ee4ebb03f78/.agents/skills/create-asset/references/recipes.md#use-on-another-building).
 
 [St Sophia comparisons](../../../../../places/sk/localities/zborov/landmarks/sophia/2026/review.md) · [Šerédy manor comparisons](../../../../../places/sk/localities/zborov/landmarks/manor/2026/review.md) · [Material catalogue](../../../catalog.js)
 
@@ -15,7 +15,7 @@ The review began on `e1c9fe5`. The [catalogue](../../../catalog.js) contains 59 
 | Cut stone and paving | `ashlar`, `flags` and the existing role-based floor shader | Resolve joint spacing and contact before raising contrast. Fade fine aggregate at distance. |
 | Wood and ground | `joinery` and `turf` | Check board direction, planting and period evidence independently. |
 
-[Coat and painter example](../../../../../.agents/skills/create-asset/references/recipes.md#use-on-another-building)
+[Coat and painter example](https://github.com/bodikp/zborov/blob/74e151dc2a5952c25253ab8ff8c67ee4ebb03f78/.agents/skills/create-asset/references/recipes.md#use-on-another-building)
 
 ## Visual and geometry checks
 

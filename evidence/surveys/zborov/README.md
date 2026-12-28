@@ -1,14 +1,14 @@
 # Zborov · ordinary streets and regional houses
 
-[World building](../../../.agents/skills/world-building/SKILL.md) · [Village periods](../../../places/sk/localities/zborov/periods.md) · [Photo inventory](../../collections/zborov/README.md) · [District transfer](../../collections/bardejov-district/README.md) · [Template workflow](../../../.agents/skills/create-asset/references/buildings.md)
+[World building](../../../.agents/skills/world-building/SKILL.md) · [Village periods](../../../places/sk/localities/zborov/periods.md) · [Photo inventory](../../collections/zborov/README.md) · [District transfer](../../collections/bardejov-district/README.md) · [Template workflow](../../../.agents/skills/world-building/assets.md#building-templates-and-plots)
 
 The first village fit, later photographic screening and optional property studies use different samples. Follow the relevant record below. Keep the original survey choices reproducible. For current street experiments see [Duklianska · Residential details](../../../scenes/locations/zborov/duklianska/2026/README.md) and its [review](../../../assets/buildings/residential-plot/history/2026/reviews/history.md#duklianska).
 
 ## Regional houses in practice
 
-Follow [Building templates](../../../.agents/skills/create-asset/references/buildings.md) for district sampling, family briefs, shared construction, matched renders, independent review and release. Start with [the Bardejov street gable](../../../assets/building/modern/house/gable-front/evidence.md). Use the district inventory for new regional analogues and exclude Google Street View and derivatives from this survey. The following local studies include older sources.
+Follow [Building templates](../../../.agents/skills/world-building/assets.md#building-templates-and-plots) for district sampling, family briefs, shared construction, matched renders, independent review and release. Start with [the Bardejov street gable](../../../assets/building/modern/house/gable-front/evidence.md). Use the district inventory for new regional analogues and exclude Google Street View and derivatives from this survey. The following local studies include older sources.
 
-The [regional fitting examples](../../../.agents/skills/create-asset/references/houses.md#fitting-the-existing-regional-studies) describe the resolver, local observations and overrides.
+The [regional fitting examples](https://github.com/bodikp/zborov/blob/74e151dc2a5952c25253ab8ff8c67ee4ebb03f78/.agents/skills/create-asset/references/houses.md#fitting-the-existing-regional-studies) describe the resolver, local observations and overrides.
 
 ### First village fit
 
@@ -36,7 +36,7 @@ The earlier [street register](../../../research/streets/README.md) retains 24 di
 | Comparison | 105 | Material, farm and tree examples. A comparison cannot establish the local product or species. |
 | Other context | 1,718 | Events, castle views, other interiors, distant approaches and similar subjects screened without a detailed feature claim. |
 
-[Observation files and survey checks](../../../.agents/skills/discovery/references/collections.md#maintaining-the-zborov-survey)
+[Observation files and survey checks](../../../.agents/skills/world-building/discovery.md#existing-inventories)
 
 - The main Panoramax pass on 24 August 2024 contributed 42 form views in 22 groups, 56 details and 45 settings. Another 132 approach views were screened as context. Municipal frames MUN-6600 through MUN-6613 show the same end wall. Flood views may support opening arrangements while the ground is hidden. Never count a photo as one draw from the village.
 - The [requirements](../../../tools/discovery/requirements.mjs) are separate from the observations. Some of the 19 modern house presets rely on older Street View studies. Their names alone provide no evidence for selection.
@@ -49,8 +49,8 @@ The earlier [street register](../../../research/streets/README.md) retains 24 di
 
 **One property in three views.** The first [SNP study](https://zborov-lab.bodikp.chatgpt.site/discovery.html#snp) uses G7-01, G7-01-2 and G7-01-3. The listing identifies SNP. The parcel remains unresolved. [One local model](../../../assets/scenes/snp.js) supplies the street, yard and porch. The short end is at X = 0, the street wall at Z = 0 and the courtyard on +Z. Door and eye heights set an approximate scale. A joint perspective fit used roof corners, the fence turn, wall feet, posts and the garage door. The two eaves can differ in height. Cameras and layout are estimates. [Tests](../../../tests/studies.test.js) check framing against 16 annotated points in the 1024 × 768 images. This checks internal consistency only. Confirm the parcel independently before adding a map position. The render uses simplified surrounding masses, planting and lighting. Open the publisher links in the Lab for the source images and rights.
 
-[Rendering and verification](../../../.agents/skills/create-asset/references/houses.md#reproduce-a-review)
+[Rendering and verification](https://github.com/bodikp/zborov/blob/74e151dc2a5952c25253ab8ff8c67ee4ebb03f78/.agents/skills/create-asset/references/houses.md#reproduce-a-review)
 
-**Complete residential plots.** Use the [existing survey viewer](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build/property) to compare complete plots, inspect a reference and adjust the design in the village renderer. These are removable Lab studies. They have no place on the survey map. [Residential plot review and rendering](../../../.agents/skills/create-asset/references/houses.md#residential-plots) covers the 12 additional cameras.
+**Complete residential plots.** Use the [existing survey viewer](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build/property) to compare complete plots, inspect a reference and adjust the design in the village renderer. These are removable Lab studies. They have no place on the survey map. [Residential plot review and rendering](https://github.com/bodikp/zborov/blob/74e151dc2a5952c25253ab8ff8c67ee4ebb03f78/.agents/skills/create-asset/references/houses.md#residential-plots) covers the 12 additional cameras.
 
-**Village expansion.** The first sample favours the main road and cannot set village-wide weights. [Sampling and transfer](../../../.agents/skills/create-asset/references/buildings.md#extending-a-sample) cover inferred houses and held-out streets.
+**Village expansion.** The first sample favours the main road and cannot set village-wide weights. [Sampling and transfer](../../../.agents/skills/world-building/assets.md#evidence-for-a-family) cover inferred houses and held-out streets.

@@ -1,0 +1,77 @@
+# Assembly
+
+[World building](SKILL.md) · [World target](layout.md#world-target) · [Assets](assets.md) · [Review a visit](review.md#visit-judge-v2)
+
+Make the place recognisable in motion. Look down a lane, cross a threshold, turn a corner and return by another route. Consider what comes into view, how buildings meet their neighbours and where daily life takes place.
+
+## Build towards the target
+
+Read the current `target.md` for the place and era, relevant local findings and any prior review. Hold scope and quality goals fixed while building. Identify shortfalls and propose changes separately. Reuse compatible assets, placements and camera fits in existing studies. Check scale, terrain, access and connections beyond the study edges before adopting them.
+
+### Property treatment
+
+| Level | What to deliver |
+| --- | --- |
+| **L1 · Template property** | Use shared parameterized templates and JSON placements for the remaining properties inside the boundary. Individually researched parameters still count as L1. A property can combine a house, outbuildings, fences and planting. |
+| **L2 · Custom property** | Model the named property individually using shared components and materials. Preserve the distinctive geometry and relationships identified by the target. |
+| **L3 · Landmark** | Use a [dedicated local asset](assets.md#landmarks) with the appropriate state, brief, evidence and review. Check the landmark in its surroundings. |
+
+The most specific exception wins. A landmark on a custom street retains its own brief. Preserve the property ID as treatment changes. Judge [accuracy, realism and coverage](SKILL.md#quality-goals) independently. Record actual treatment in the implementation and findings. An L1 substitute leaves an L2 or L3 goal open.
+
+Try the available parameters first. Improve shared assets or create a missing template when it unlocks coverage. Check other consumers before changing defaults. Build targeted landmarks through the same asset system. Where substantial work remains, continue with a credible substitute if appropriate and record the limitation.
+
+## Asset needs
+
+Keep one `asset-needs.md` beside `target.md` for each place and era. **Evaluate every need against the current `target.md`.** Record a gap only when a missing or inadequate asset prevents the world from meeting a goal for geographic coverage, property treatment (L1/L2/L3), accuracy or realism. Whenever the target changes, reassess every entry and set aside needs that fall outside the new scope.
+
+The assembly agent **must keep the list up to date throughout assembly**, even on a partial pass. Record gaps as you find them. Update existing entries as you gather evidence, encounter more examples or change substitutes. Mark a need resolved only after verifying the fix in the assembled world. Leave the list current at every handoff.
+
+Group recurring needs by the improvement they share. Give each a descriptive heading and cover four points in plain Markdown.
+
+- Which goal in `target.md` is affected and how the available assets fall short. Give representative locations or placement IDs.
+- The current asset or substitute, with a link to it or its review. Say if none exists.
+- Linked evidence by source ID, including useful views, pages or frames. Explain what is local, regional or inferred.
+- What to check in the assembled world to call the need resolved.
+
+For example, a target might call for local variation in gardens at walking height. If every hedge looks identically clipped, group the affected boundaries and link representative photographs of distinct growth and trimming.
+
+Keep unknown facts and placement errors in `review.md`. If no needs are known, state the extent checked.
+
+## Scenes and placements
+
+A [scene record](layout.md#what-the-manifest-supplies) groups assets for inspection or supplies placements for a world. A public page is optional. A scene has no formal review, quality target or score. Keep setup issues with the composition. Cite the scene and view in relevant asset or world findings.
+
+Use one local metric frame with origin, axes, scale and height datum. Keep stable instance IDs, transforms, presets, sparse overrides, seeds, environment and repeatable views. For a real place cite the plan, source feature and address choices. Label estimated surroundings. Keep fictional fixtures and diagnostic layers outside surveyed placement and collision records. A regional example does not establish a particular address.
+
+A repeated population should resolve to its actual model IDs and placement parents through the deterministic recipe. Check declarations against the rendered choices. Preserve local geometry and exceptions in the town data and keep reusable construction in the library. Use the same resolved composition and camera projection for live and offline views.
+
+### Ground and property joins
+
+- Respect [survey controls](discovery.md#ground-surveys), height datum and dated evidence. Fit the property to its measured footprint, roof, setback and neighbouring boundaries. Resolve regional, period, locality, block and instance choices per field. Direct observations outrank estimates. Infer only unresolved fields with stable seeds. Distinguish unknowns, conflicts, confirmed absence and missing models.
+- Compare streets and roofs with registered orthophotos, terrain and surface profiles, including masks for canopy and shadows. Compare local distributions with representative statistics where possible. A census can constrain a pattern while leaving any individual house uncertain.
+- Keep gate, drive, dropped kerb, walking surface, fence break, planting exclusions and drainage on shared stations. Use a common entry frame for sill, clear width, threshold, landing, sightline and collision. Connect doors and furniture through real anchors without stretching the model. Maintain heading and support across transitions. Keep water, decks, underpasses, stairs and terrain on appropriate support surfaces.
+- For villages inspect gradients, riverbanks, crossings, plot depth, outbuildings, orchards and fields. For towns follow frontage widths and party walls around corners, roof steps, paving, entrances, passages and views of landmarks. Inspect opposing approaches and an ordinary street as well as the postcard view.
+- Test shared changes at one representative junction or property before propagating them. At larger scale load detail by area and projected size. Preserve identity, silhouette, occlusion, collision and return paths through loading and level changes. The route should still work with optional life and planting removed.
+
+## Visitor worlds
+
+A [world](layout.md#locations-and-deliverables) adds terrain, dated selections, movement, actions and a review of the promised visit. Define scene versions and transforms, defaults, local frame, entry, stops, limits and route in `world.json`. Keep changes between eras traceable, including removals. A study set in 1950 does not establish a 1955 placement. For an expansion, test across the old boundary both ways and from a view that spans it.
+
+Assign `evidence.json` for this visit. Use dated maps for alignment, oblique views for how buildings overlap, accounts for activity and ground evidence for access. Explain what each source can test. Link the implementation, evidence and current decision from the local records and `worlds/README.md`.
+
+### Landmark cameras in the world
+
+Transfer **every compatible landmark match** through the actual placement. Keep one canonical fit. Identify each view by asset, placement and camera ID. Preserve source, date limits, crop, mask, lens, shift, roll, aspect and reserved checks. Map the eye, orientation and controls into the visitor frame. Apply the survey transform once. Verify the projection against fixed features.
+
+Keep additional fitted street or panorama views with the world. Flag missing transforms, incompatible states and obstructions. Diagnose the discrepancy before touching the fit. For a visit review choose informative comparisons with terrain, neighbours and normal visibility enabled. For example, a parish fit can test whether the world preserves the approach and chapel overlap. The asset review already covers the church itself.
+
+### Visitor integration
+
+The record reader in `tools/reconstruction.mjs` resolves dated scene instances. A new place needs working renderer and route bindings in `apps/visitor/`. A locality listing or Lab scene alone does not create a visit. Preserve stable URLs, accessible controls, supported movement, numeric presets and bilingual text.
+
+- `assets/` owns shared recipes and `assets/scenes/landmarks.js`. Preserve the first six numeric export entries in order.
+- `packages/world/` owns Zborov selection, history, collisions, environment, routes and the adapter supplying support and eye height. Keep the survey frame, reviewed data and release hashes intact.
+- `packages/renderer/` owns shared camera math, navigation, profiles, materials, light, display and mesh exchange. Keep applications and individual worlds out of its imports.
+- `apps/asset-lab/` owns study UI, the survey viewer, orbit controls, plan and evidence shading. The visitor app owns the immersive interface and optional archive adapters. Geometry and Production can share a free camera. Preserve separate coordinate systems for local models and registered photos.
+
+Check the promised visit in its actual engine. Walk the route and return without camera jumps. Check loading, footing, barriers, collision, resets, doors, actions, sightlines, destination cues and era switches. Sample ordinary approaches and transitions in motion. Distinguish collision tests from a person's experience. See [visit checks](publishing.md#visit-checks). A beautiful bridge that blocks the promised crossing fails that visit even if its asset meets the brief.

@@ -21,7 +21,7 @@ The individual scores below are the final reviewers’ scores. The preceding jud
 
 ## Final reinspection · 556abd8
 
-Use [Judge v1](../../../../../../../../.agents/skills/reconstruct-landmark/references/judge-v1.md) and the same inputs as round ten. WebGL uses the original frame aspect at 640 px width. Cycles uses 512 px and four samples with denoising. Both free-view outputs are 640 px wide. A single rendering is shared between reviewers at each camera and output.
+Use [Judge v1](https://github.com/bodikp/zborov/blob/74e151dc2a5952c25253ab8ff8c67ee4ebb03f78/.agents/skills/reconstruct-landmark/references/judge-v1.md) and the same inputs as round ten. WebGL uses the original frame aspect at 640 px width. Cycles uses 512 px and four samples with denoising. Both free-view outputs are 640 px wide. A single rendering is shared between reviewers at each camera and output.
 
 ### Interior
 

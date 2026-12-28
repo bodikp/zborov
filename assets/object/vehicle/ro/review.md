@@ -4,7 +4,9 @@ achieved:
   accuracy: 2
   realism: 2
   coverage: 3
-comparisons: []
+comparisons:
+  - {camera: street, renderer: cycles, accuracy: null, realism: null}
+  - {camera: street, renderer: webgl, accuracy: null, realism: null}
 ---
 
 # Škoda 706 RO
@@ -16,6 +18,8 @@ Keep object.vehicle.ro as a parked exterior example in the Asset Lab. No local s
 ## Wheel comparison at 5c76f7c
 
 The returning reviewer inspected eight views, two motion poses, the WebGL model and the registered oblique before revisiting 23720, the wheel detail from 2454 and the reserved view 19556. The cast webs and finer panel seams read closer to the period images. The spokes look bright and flat against dark openings, especially in WebGL. The front and rear centres still resemble each other too closely. Both archive obliques suggest greater recess around a prominent rear hub. A clear detail of that hub is missing. The parked exterior remains **2 / 2 / 3**.
+
+The [registered views](cameras.json) informed construction. The measurements describe fit controls with no independent check points. Camera scores for the current WebGL and Cycles outputs remain open pending separate visual judgment.
 
 ## Matched bus view at bfc196a
 

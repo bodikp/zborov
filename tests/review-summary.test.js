@@ -30,6 +30,16 @@ test('photos count once and need a complete pair for every assigned camera', () 
   assert.deepEqual(photoCounts(sources,types,rows),[2,1,1]);
 });
 
+test('a photo source counts independently of fitting and review', () => {
+  const types = new Map([['rear','photo'],['side','photo'],['variant','photo']]);
+  const sources = [{id:'rear',use:'support'},{id:'side',use:'support'},{id:'variant',use:'context'}];
+  assert.deepEqual(photoCounts(sources,types,[]),[2,0,0]);
+  sources[1] = {id:'side',use:'compare',camera:'wheelbase'};
+  assert.deepEqual(photoCounts(sources,types,[]),[2,1,0]);
+  const row = {camera:'wheelbase',renderer:'webgl',accuracy:2,realism:2};
+  assert.deepEqual(photoCounts(sources,types,[row]),[2,1,1]);
+});
+
 test('each specimen belongs to one species with its own references and review', () => {
   const assets = records('asset');
   const ids = [];

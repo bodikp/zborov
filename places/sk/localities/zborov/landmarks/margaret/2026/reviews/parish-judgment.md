@@ -2,7 +2,7 @@
 
 [Five subsequent rounds and the latest verdicts](parish-iterations.md) cover the camera trial, revised models and lighting. This page records the baseline.
 
-[Modelling workflow and judge v1](../../../../../../../../.agents/skills/reconstruct-landmark/references/judge-v1.md) · [Church brief](../brief.md#parity-brief) · [Chapel brief](../../../chapel/2026/brief.md#parity-brief) · [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-153)
+[Modelling workflow and judge v1](https://github.com/bodikp/zborov/blob/74e151dc2a5952c25253ab8ff8c67ee4ebb03f78/.agents/skills/reconstruct-landmark/references/judge-v1.md) · [Church brief](../brief.md#parity-brief) · [Chapel brief](../../../chapel/2026/brief.md#parity-brief) · [Photo Lab](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-153)
 
 **No render passed photographic realism.** Both reviewers gave Partial to the live [M03 tower](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#M03) and the Cycles [LM-154 chandelier](https://zborov-lab.bodikp.chatgpt.site/landmarks.html#LM-154). The other 16 outputs looked synthetic at viewing size.
 
@@ -26,7 +26,7 @@ The [original review](https://github.com/bodikp/zborov/blob/7557d76/docs/landmar
 
 ## Points reserved from the fit
 
-The units below follow the [camera register](../../../../../../../../.agents/skills/discovery/references/photo-lab.md#maintain-the-register). Each tuple gives model coordinates followed by reference pixels at 960 pixels wide. These checks use the same capture as the controls. They test projection within a photograph and cannot confirm a different visit.
+The units below follow the [camera register](../../../../../../../../.agents/skills/world-building/discovery.md#photo-lab). Each tuple gives model coordinates followed by reference pixels at 960 pixels wide. These checks use the same capture as the controls. They test projection within a photograph and cannot confirm a different visit.
 
 | View | Fitted points | Reserved points | Observation |
 | --- | --- | --- | --- |
