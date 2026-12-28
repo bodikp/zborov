@@ -55,8 +55,8 @@ export function buildVehicle(key,moving=false){
       // The leather fades on the exposed bows, with finer grain in the
       // side gussets. Sample in model space so weathering follows the rig.
       const leather=m.name==='hood leather';
-      const patina=leather?.14*Math.sin(31*x+11*y+9*z)*Math.cos(47*y+13*z)
-        +.074*Math.sin(167*x-283*y+174*z)+.16*Math.max(0,norm.getY(i)):0;
+      const patina=leather?-.105+.215*Math.sin(31*x+11*y+9*z)*Math.cos(47*y+13*z)
+        +.091*Math.sin(167*x-283*y+174*z)+.191*Math.max(0,norm.getY(i)):0;
       const tone=Math.min(1,1-down*.126-wear*mottling-dirt+patina);
       rgb[i*3]=tone+dirt*.48;rgb[i*3+1]=tone+dirt*.22;rgb[i*3+2]=tone;
     }
@@ -488,8 +488,8 @@ export function buildVehicle(key,moving=false){
       // and a stitched valance below it. Keep the deployed hood fixed.
       wood.color.setHex(0x26334a);
       wood.roughness=.44;
-      const hide=material('hood leather',0x302f32,.598,.015);
-      const welt=material('corded binding',0x423d38,.427,.04);
+      const hide=material('hood leather',0x41424a,.509,.018);
+      const welt=material('corded binding',0x493e37,.508,.04);
       const nickel=material('nickel fittings',0xaaa699,.311,.71);
       const piping=(points,radius,finish)=>{
         const path=new T.CatmullRomCurve3(points.map(V));
@@ -517,7 +517,10 @@ export function buildVehicle(key,moving=false){
         piping([[-1.234,1.274,.537],[-.891,1.238,.541],[-.61,1.21,.54],[-.466,1.02,.526],[-.322,.805,.514],[-.125,.772,.49],[.116,.788,.497],[.285,1.062,.448],[.442,1.163,.437]].map(([x,y,z])=>[x,y,s*z]),.013,paint);
         const trim=(points,r,m)=>piping(points.map(([x,y,z])=>[x,y,s*z]),r,m);
         trim([[-1.227,1.298,.554],[-.98,1.291,.565],[-.578,1.273,.555],[-.316,1.567,.568],[.067,1.977,.579]],.011,welt);
-        trim([[-1.215,1.398,.558],[-.94,1.374,.57],[-.505,1.355,.563]],.005,welt);
+        trim([[-1.215,1.398,.558],[-.94,1.374,.57],[-.505,1.355,.563]],.006,welt);
+        // Folded edge of the forward flap and welt over the rear bow.
+        trim([[-.49,2.146,.597],[-.477,2.046,.595],[-.295,2.031,.594],[-.089,2.014,.588],[.008,1.987,.582]],.006,welt);
+        trim([[-1.213,1.395,.557],[-1.19,1.632,.577],[-1.204,1.927,.588],[-1.217,2.102,.592]],.006,welt);
         trim([[-1.21,1.29,.573],[-.985,1.51,.593],[-.799,1.699,.612]],.015,nickel);
         trim([[-.799,1.699,.612],[-.514,1.946,.615],[-.312,2.022,.604],[-.208,2.015,.608]],.012,nickel);
         for(const [x,y,z] of [[-1.21,1.29,.573],[-.799,1.699,.612],[-.208,2.015,.608]]){

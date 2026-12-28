@@ -4,7 +4,7 @@ Export the evaluated subdivision surfaces, preserving normals and common edges.
 """
 import bpy, json, sys
 from pathlib import Path
-from math import pi,sin,cos
+from math import pi,sin,cos,exp
 bpy.ops.wm.read_factory_settings(use_empty=True)
 panels={}
 def grid(name, rows, color, closed=False, gauge=0, height=None):
@@ -51,8 +51,8 @@ grid('victoria_tub',[[(x,y+h,z*d) for z,h in [(-1,.076),(-1,.026),(-.94,0),(-.75
 # Tension at the three transverse bows. The spans sag independently.
 ribs=[(-1.235,1.236,.522),(-1.215,1.319,.554),(-1.237,1.584,.564),
       (-1.246,1.823,.565),(-1.269,2.066,.584),(-1.225,2.117,.597),
-      (-1.168,2.075,.593),(-.941,2.083,.589),(-.762,2.137,.591),
-      (-.666,2.181,.606),(-.627,2.184,.604),(-.569,2.144,.598),
+      (-1.168,2.064,.593),(-.941,2.077,.589),(-.762,2.137,.591),
+      (-.666,2.207,.606),(-.627,2.209,.604),(-.569,2.144,.598),
       (-.324,2.104,.583),(-.143,2.107,.578),(-.066,2.124,.588),
       (-.015,2.099,.59),(.038,2.045,.588),(.067,1.971,.578)]
 grid('victoria_hood',[[(x,h+.046*(1-u*u),d*u) for u in [-1,-.94,-.78,-.46,0,.46,.78,.94,1]] for x,h,d in ribs],hide,gauge=.018)
@@ -60,12 +60,25 @@ for s in [-1,1]:
     def fan(j,t):
         x,h,d=ribs[j]
         v=j/(len(ribs)-1)
-        slack=sin(pi*t)*(.012*sin(6*pi*v+3*t)+.006*cos(13*pi*v-4*t))
-        roll=.014*sin(17*pi*t+v*4)*max(0,1-2*t)
-        return (x*t+(-1.21+.604*v)*(1-t), h*t+(1.235-.046*sin(v*pi))*(1-t),
-                s*(d*t+.54*(1-t)+.026*sin(pi*t)+slack+roll))
+        # LS-VICTORIA-1. Strain radiates from the lower hinge. The loose
+        # leather buckles above the horizontal welt and under the front bow.
+        # Fade the displacement to zero at the shared canopy edge.
+        px=x*t+(-1.21+.604*v)*(1-t)
+        py=h*t+(1.235-.046*sin(v*pi))*(1-t)
+        def crease(y, width):
+            d=(py-y)/width
+            return exp(-d*d)-.75*exp(-(d-1.32)**2)
+        a=px+1.18
+        gathers=(.046*crease(1.316+.066*a,.024)
+                 +.042*crease(1.334+.282*a+.026*sin(11*a),.029)
+                 -.036*crease(1.338+.574*a,.029)
+                 +.019*crease(1.92+.17*a,.026))
+        slack=.013*sin(5*pi*v+3*t)+.009*cos(13*pi*v-4*t)
+        roll=.021*sin(21*pi*t+v*4)*max(0,1-2*t)
+        return (px,py,s*(d*t+.54*(1-t)+sin(pi*t)*(.016+slack+gathers)+roll))
     grid('victoria_fan'+str(s),[[fan(j,t) for j in range(len(ribs))]
-         for t in [0,.032,.068,.10,.143,.21,.26,.34,.52,.75,.94,1]],hide,gauge=.014)
+         for t in [0,.023,.046,.07,.094,.124,.154,.19,.222,.25,.28,.31,.34,.38,
+                   .42,.46,.5,.55,.61,.67,.73,.79,.85,.9,.93,.965,1]],hide,gauge=.014)
     wing=[(-1.684,1.208,.729),(-1.585,1.197,.724),(-1.425,1.204,.722),
           (-1.263,1.282,.71),(-1.135,1.29,.695),(-.87,1.216,.687),
           (-.682,1.076,.671),(-.552,.839,.646),(-.452,.606,.629),(-.436,.553,.622)]
