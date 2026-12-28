@@ -39,6 +39,6 @@
 
 ## Use and attribution
 
-The register reports 2,202 source licence labels and 619 unverified records. The label is an index to the publisher’s terms. [Rights and permissions](../../../../.agents/skills/discovery/references/records.md#archives-and-testimony) · [Fortepan](https://fortepan.hu/en/about-us/) identifies CC BY-SA 3.0. Freemap supplies the label per item. Commons licences vary across files.
+The register reports 2,202 source licence labels and 619 unverified records. The label is an index to the publisher’s terms. [Rights and permissions](../../../../.agents/skills/world-building/discovery.md#archives-and-testimony) · [Fortepan](https://fortepan.hu/en/about-us/) identifies CC BY-SA 3.0. Freemap supplies the label per item. Commons licences vary across files.
 
 The Košice inspection tag is independent of Zborov survey classifications.

@@ -8,13 +8,13 @@ The assembly agent maintains the current needs and supporting evidence with each
 
 The requests below preserve the original research, including items since prototyped and periods without a visitor world. Check each against the dated list before starting work.
 
-[Asset creation](../../../../.agents/skills/create-asset/SKILL.md) · [Review](../../../../.agents/skills/review/SKILL.md)
+[Asset creation](../../../../.agents/skills/world-building/assets.md) · [Review](../../../../.agents/skills/world-building/review.md)
 
 The [current visit](../../../../worlds/README.md) and the [Duklianska review](../../../../assets/buildings/residential-plot/history/2026/reviews/history.md#duklianska) show the latest context. The lists below belong to individual studies. Some parts are now available in the optional Lab street.
 
 **Residential plots** use the [2026 residential library](../../../../assets/buildings/residential-plot/evidence.md), [finish choices](../../../../assets/materials/residential/evidence.md) and [garden forms](../../../../assets/vegetation/garden/evidence.md). The [review](../../../../assets/buildings/residential-plot/history/2026/reviews/history.md) records what was tried. Evidence is particularly useful for garage roof junctions, covered entries, boundary returns and the continuity of a garden from the street to the side door.
 
-**Houses and their surroundings** are covered by the [2026 design studies](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build) and their [source](../../../../tools/discovery/requirements.mjs). All 21 items have prototypes. The [photo review](../../../../tools/discovery/review.mjs) lists remaining gaps. Independent views of ground floors, roof openings and changes of cladding remain the priority. The [SNP study](https://zborov-lab.bodikp.chatgpt.site/discovery.html#snp) checks one property from three angles. The [shared procedure](../../../../.agents/skills/create-asset/references/buildings.md#evidence-for-a-family) separates this evidence from the earlier Street View references below.
+**Houses and their surroundings** are covered by the [2026 design studies](https://zborov-lab.bodikp.chatgpt.site/discovery.html#build) and their [source](../../../../tools/discovery/requirements.mjs). All 21 items have prototypes. The [photo review](../../../../tools/discovery/review.mjs) lists remaining gaps. Independent views of ground floors, roof openings and changes of cladding remain the priority. The [SNP study](https://zborov-lab.bodikp.chatgpt.site/discovery.html#snp) checks one property from three angles. The [shared procedure](../../../../.agents/skills/world-building/assets.md#evidence-for-a-family) separates this evidence from the earlier Street View references below.
 
 The earlier Duklianska pilot prioritized **V1, V2 and F1** on the 2026 street. The street has substitutes. The dates below describe intended uses. Individual placements need their own evidence.
 

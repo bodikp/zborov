@@ -7,8 +7,11 @@ import {checkAsset} from '../tools/check-assets.mjs';
 import {createRegistry} from '../packages/catalogue/registry.js';
 
 test('the gate example resolves one asset and two local placements',()=>{
-  const guide=readFileSync('.agents/skills/world-building/references/examples.md','utf8');
-  const [gate,scene,world]=[...guide.matchAll(/```json\n([\s\S]+?)\n```/g)].map(m=>JSON.parse(m[1]));
+  const guide=readFileSync('.agents/skills/world-building/layout.md','utf8');
+  const examples=[...guide.matchAll(/```json\n([\s\S]+?)\n```/g)].map(m=>JSON.parse(m[1]));
+  const gate=examples.find(item=>item.id==='infrastructure.gate.timber');
+  const scene=examples.find(item=>item.id==='gate-pair');
+  const world=examples.find(item=>item.id==='sk.example');
   checkAsset(gate);
   const registry=createRegistry([gate,...[...records('asset').values()].map(v=>v.record)]);
   const items=scene.instances.map(i=>registry.resolve(i));

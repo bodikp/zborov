@@ -1,6 +1,6 @@
 # Street gable · g24-end
 
-[Workflow](../../../../../.agents/skills/create-asset/references/buildings.md) · [2026 brief](brief.md) · [Review](reviews/history.md) · [District inventory](../../../../../evidence/collections/bardejov-district/README.md) · [Houses](https://zborov-lab.bodikp.chatgpt.site/houses.html#g24-end)
+[Workflow](../../../../../.agents/skills/world-building/assets.md#building-templates-and-plots) · [2026 brief](brief.md) · [Review](reviews/history.md) · [District inventory](../../../../../evidence/collections/bardejov-district/README.md) · [Houses](https://zborov-lab.bodikp.chatgpt.site/houses.html#g24-end)
 
 Bardejov district, ordinary dwellings with their short end toward the street. Start from the [Zborov house study](../../../../architecture/catalog.js). The six original Zborov examples remain with that study. The following regional observations test its range. Each village is a single group for selection. All views are uncalibrated. See the [English](../../../../../research/streets/bardejov.md) and [Slovak](../../../../../research/sk/streets/bardejov.md) registers for dates and links.
 

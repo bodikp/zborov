@@ -2,7 +2,7 @@
 
 [Previous checkpoint](checkpoint-25.md) · [North section](../north-section.md) · [Camera register](../registration.md) · [Whole model](checkpoint-32.md) · [Decision](../review.md)
 
-Each focused review used [Landmark judge v1](../../../../../../../../.agents/skills/reconstruct-landmark/references/judge-v1.md) on unmarked WebGL and denoised Cycles frames at the original aspect. Cycles used five samples. Each reviewer checked the actual renders, the oriented source photos and finally the earlier outputs. The two scores apply only to fitted views and use the 1–3 scale. A resemblance verdict and photographic realism are separate. Full scope remained open between checkpoints.
+Each focused review used [Landmark judge v1](https://github.com/bodikp/zborov/blob/74e151dc2a5952c25253ab8ff8c67ee4ebb03f78/.agents/skills/reconstruct-landmark/references/judge-v1.md) on unmarked WebGL and denoised Cycles frames at the original aspect. Cycles used five samples. Each reviewer checked the actual renders, the oriented source photos and finally the earlier outputs. The two scores apply only to fitted views and use the 1–3 scale. A resemblance verdict and photographic realism are separate. Full scope remained open between checkpoints.
 
 The exterior reviewer also inspected KE-DSA-02, KE-WM-53025455 and the provisional WebGL angle for KE-WM-41185513. None enters the fitted totals. The interior reviewer checked KE-WM-11355024 as a reverse angle. No reserved validation image entered modelling or calibration. These reviews cover 74 rendered comparisons, including the two unscored stair estimates.
 

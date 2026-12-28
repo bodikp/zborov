@@ -1,6 +1,6 @@
 # Landmark evidence and model decisions
 
-The [landmark skill](../../.agents/skills/reconstruct-landmark/SKILL.md) covers reconstruction and [independent review](../../.agents/skills/reconstruct-landmark/references/judge-v1.md). Each inventory lists sources and leads. Period files record the decisions and limits for a physical state.
+The [landmark guidance](../../.agents/skills/world-building/assets.md#landmarks) covers reconstruction and [independent review](../../.agents/skills/world-building/review.md#landmark-judge-v2). Each inventory lists sources and leads. Period files record the decisions and limits for a physical state.
 
 ## Košice · Staré Mesto
 
@@ -55,7 +55,7 @@ The mid-century village is **1955**. A missing model can mean that the structure
 
 The [period rationale](../../research/methods/periods.md) and [clearance accounts](../../research/landmarks/rakoczi-manor.md#what-to-show-in-1955) explain the time slices. Neither the date of the statue nor a current geographic pin establishes a historical shelter.
 
-[Heritage camera records](../../.agents/skills/discovery/references/heritage.md) · [Photo Lab](../../.agents/skills/discovery/references/photo-lab.md)
+[Heritage camera records](../../.agents/skills/world-building/discovery.md#camera-calibration) · [Photo Lab](../../.agents/skills/world-building/discovery.md#photo-lab)
 
 ## Reading the records
 

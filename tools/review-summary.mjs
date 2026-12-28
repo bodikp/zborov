@@ -163,7 +163,7 @@ export function summary() {
     }
     lines.push('');
   }
-  lines.push('---', '', 'Generated from [asset records](.agents/skills/review/SKILL.md#asset-review-record) with `npm run review:summary`. Edit the source records and regenerate this page.', '');
+  lines.push('---', '', 'Generated from [asset records](.agents/skills/world-building/review.md#asset-review-record) with `npm run review:summary`. Edit the source records and regenerate this page.', '');
   return lines.join('\n');
 }
 

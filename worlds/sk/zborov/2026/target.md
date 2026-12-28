@@ -25,7 +25,7 @@ The whole inhabited village is in scope, including side streets and the settleme
 
 ## Evidence for the visit
 
-The [survey](../../../../places/sk/localities/zborov/survey.md) links mapped footprints, roads and crossings with terrain and surface models derived from airborne laser scanning. Their height differences can inform building volumes where roofs are distinguishable from vegetation. The 2025 orthophoto supports roof outlines and colours, visible paving and canopy extent. A silver roof alone leaves its material uncertain. [Satellite imagery](../../../../.agents/skills/discovery/references/ground-surveys.md) can help interpret fields and vegetation at a broader scale.
+The [survey](../../../../places/sk/localities/zborov/survey.md) links mapped footprints, roads and crossings with terrain and surface models derived from airborne laser scanning. Their height differences can inform building volumes where roofs are distinguishable from vegetation. The 2025 orthophoto supports roof outlines and colours, visible paving and canopy extent. A silver roof alone leaves its material uncertain. [Satellite imagery](../../../../.agents/skills/world-building/discovery.md#ground-surveys) can help interpret fields and vegetation at a broader scale.
 
 Local photographs can establish visible details at identified sites. The [2021 census and district sample](../../../../evidence/collections/bardejov-district/README.md) give context for the building stock and examples of regional construction. Their dates, coverage and sampling limit what they establish at an address. Further dated evidence can revise these interpretations.
 
@@ -35,7 +35,7 @@ Check village-wide coverage against the mapped properties. Explain omissions, du
 
 A registered top-down view of the model should agree with the 2025 orthophoto at both property and street scale. At the same scale and orientation, the projected roofs should line up with visible roof edges, ridges, shared roofs and extensions. The street layout should also match visible roads, paving, outbuildings and tree cover. Account for clear discrepancies and identify where shadows, occlusion or changes since the survey leave the fit uncertain.
 
-At walking height, the goal is [R3 photorealism](../../../../.agents/skills/world-building/references/quality.md#quality-goals) and a continuous, usable street. A reviewer should struggle to distinguish the actual visitor views and footage from real scenes, including on ordinary lanes. Judge material scale, lighting, vegetation and how buildings meet the ground separately from geographic accuracy. A convincing view alone cannot establish façade details. Where a dated ground photograph exists, a matching view can show which details the evidence supports.
+At walking height, the goal is [R3 photorealism](../../../../.agents/skills/world-building/SKILL.md#quality-goals) and a continuous, usable street. A reviewer should struggle to distinguish the actual visitor views and footage from real scenes, including on ordinary lanes. Judge material scale, lighting, vegetation and how buildings meet the ground separately from geographic accuracy. A convincing view alone cannot establish façade details. Where a dated ground photograph exists, a matching view can show which details the evidence supports.
 
 ## First street
 

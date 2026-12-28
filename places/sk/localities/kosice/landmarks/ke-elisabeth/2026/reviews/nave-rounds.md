@@ -2,7 +2,7 @@
 
 [Brief](../brief.md) · [Pews and paving](../nave-floor.md) · [West gallery](../west-gallery.md) · [Previous checkpoint](checkpoint-57.md)
 
-Two independent reviewers alternated focused checks using [Landmark Judge v1](../../../../../../../../.agents/skills/reconstruct-landmark/references/judge-v1.md). Each inspection covers six views in two renderers. The reviewers examined unmarked frames before comparing them with the corresponding originals and earlier versions. They knew the project and had seen many of the originals. Each reported visible limitations. Numeric ratings are limited to fitted comparisons. No withheld photos entered the focused passes.
+Two independent reviewers alternated focused checks using [Landmark Judge v1](https://github.com/bodikp/zborov/blob/74e151dc2a5952c25253ab8ff8c67ee4ebb03f78/.agents/skills/reconstruct-landmark/references/judge-v1.md). Each inspection covers six views in two renderers. The reviewers examined unmarked frames before comparing them with the corresponding originals and earlier versions. They knew the project and had seen many of the originals. Each reported visible limitations. Numeric ratings are limited to fitted comparisons. No withheld photos entered the focused passes.
 
 Use the named revision and the [capture procedure](extended-rounds.md#reproducing-a-comparison). WebGL is 640 px wide. Cycles is 512 px for the fitted photographs and 640 px for the free views, with four samples and denoising. Both use the full source aspect and the closed model doors. Check the open rear doorway only for persistent construction. The two FM photographs represent one visit.
 

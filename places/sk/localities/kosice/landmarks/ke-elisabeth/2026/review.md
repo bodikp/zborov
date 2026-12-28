@@ -257,7 +257,7 @@ Keep the 2026 cathedral in the [Košice Lab study](../../../../../../../scenes/l
 
 St Elisabeth Cathedral, Košice, close inspection of the proposed 2026 state. The [brief](brief.md) includes the setting, people and works as well as the shell, rooms, fittings and towers. I used the open festive altar and closed doors. The images span different years. A good match to an earlier view cannot date a repair or establish the current door state.
 
-I was the separate Codex visual reviewer for this asset. I read the brief, [selection](evidence.json), camera and rendering instructions before judging. I did not build the model. I knew the intended design and the recorded survey constraints, including the provisional cap colour. I used [Landmark judge v1](../../../../../../../.agents/skills/reconstruct-landmark/references/judge-v1.md). I inspected the unmarked outputs before comparing the full frames with their references. I read the prior decision after the photographic comparisons, before completing the wider Lab checks. No mesh, light or camera adjustments.
+I was the separate Codex visual reviewer for this asset. I read the brief, [selection](evidence.json), camera and rendering instructions before judging. I did not build the model. I knew the intended design and the recorded survey constraints, including the provisional cap colour. I used [Landmark judge v1](https://github.com/bodikp/zborov/blob/74e151dc2a5952c25253ab8ff8c67ee4ebb03f78/.agents/skills/reconstruct-landmark/references/judge-v1.md). I inspected the unmarked outputs before comparing the full frames with their references. I read the prior decision after the photographic comparisons, before completing the wider Lab checks. No mesh, light or camera adjustments.
 
 ### Reproduce the comparison
 
@@ -394,7 +394,7 @@ The whole building and setting count. Image masks limit geometric measurements o
 
 ### Five further rounds
 
-**26 December 2026.** Started from the Košice study at d0909fc and integrated shared work through 0b7dffa. The [review](reviews/rounds-2026.md) covers the changes, setbacks, source limits and independent judgments. All 676 catalogue candidates were inspected again. The register now selects 79 image sources and eight written or mapped sources. Four new [estimated angles](../../../../../../../.agents/skills/discovery/references/photo-lab.md#košice) cover the south porch, gallery screen, crypt edge and bell fittings. There are 13 fits and ten estimates. The original 19 cameras, closed condition, source pixels and eight square cameras stayed fixed.
+**26 December 2026.** Started from the Košice study at d0909fc and integrated shared work through 0b7dffa. The [review](reviews/rounds-2026.md) covers the changes, setbacks, source limits and independent judgments. All 676 catalogue candidates were inspected again. The register now selects 79 image sources and eight written or mapped sources. Four new [estimated angles](https://github.com/bodikp/zborov/blob/74e151dc2a5952c25253ab8ff8c67ee4ebb03f78/.agents/skills/discovery/references/photo-lab.md#košice) cover the south porch, gallery screen, crypt edge and bell fittings. There are 13 fits and ten estimates. The original 19 cameras, closed condition, source pixels and eight square cameras stayed fixed.
 
 **Decision.** Keep the 2026 study in the Lab. Both renderers gave a partial resemblance in 28 of 31 views. The western street, aerial context and palace approach failed. No view passed for photographic realism. Check the obstructed crypt sight lines and the west openings before refining the carving.
 
@@ -434,7 +434,7 @@ Each column gives count, mean pixel distance at source width and mean as a perce
 | KE-WM-43599052 | 8 · 33 · 0.71% | 2 · 86 · 1.86% |
 | KE-WM-43591043 | 10 · 64 · 2.10% | 2 · 123 · 3.99% |
 
-On a 480 px comparison the westward canopy mark still misses by about 58 px while the far arch threshold misses by 8 px. The reverse rim now misses by 31 px. The earlier reverse check mean of 0.84% worsened to 3.99% after correcting the marked features. Do not move the pulpit to fit one direction. Measure its offset from the north crossing pier, one clear bay, and the canopy height. Then check the opposite angle. The [estimated studies](../../../../../../../.agents/skills/discovery/references/photo-lab.md#košice) have no point scores.
+On a 480 px comparison the westward canopy mark still misses by about 58 px while the far arch threshold misses by 8 px. The reverse rim now misses by 31 px. The earlier reverse check mean of 0.84% worsened to 3.99% after correcting the marked features. Do not move the pulpit to fit one direction. Measure its offset from the north crossing pier, one clear bay, and the canopy height. Then check the opposite angle. The [estimated studies](https://github.com/bodikp/zborov/blob/74e151dc2a5952c25253ab8ff8c67ee4ebb03f78/.agents/skills/discovery/references/photo-lab.md#košice) have no point scores.
 
 The [nave test](../../../../../../../tests/kosice-cameras.test.js) checks parallel clear rays from x = 25.6 to 55.5 m at three offsets and four heights, plus seven floor samples. This is a static clearance check. Navigation, doors, landings, connected stair routes, roof space and inaccessible rooms remain unverified. See the [aerial recheck](../../../cathedral-survey.md) for the roof and its limits.
 
@@ -446,7 +446,7 @@ The south and west views reproduce the high and low towers, paired entry and sta
 
 ### First visual check
 
-The shared [modelling guide](../../../../../../../.agents/skills/reconstruct-landmark/SKILL.md) arrived after the first model, revision 69fe6b2. These are the builder’s findings using the v1 criteria after seeing the sources. Independent review is pending. All five cameras are estimates with zero fitted and zero withheld control points. Compare full 4:3 frames at 1280 × 960 in ordinary daylight with portals closed. The nave uses six soft proxy lights. No inherited Zborov camera or baked light map applies.
+The shared [modelling guide](../../../../../../../.agents/skills/world-building/assets.md#landmarks) arrived after the first model, revision 69fe6b2. These are the builder’s findings using the v1 criteria after seeing the sources. Independent review is pending. All five cameras are estimates with zero fitted and zero withheld control points. Compare full 4:3 frames at 1280 × 960 in ordinary daylight with portals closed. The nave uses six soft proxy lights. No inherited Zborov camera or baked light map applies.
 
 | View and output | Photographic realism | Resemblance and follow-up |
 | --- | --- | --- |
@@ -463,7 +463,7 @@ The shared [modelling guide](../../../../../../../.agents/skills/reconstruct-lan
 
 ### Second visual check
 
-Working base 028de2e, 26 December 2026. Builder review using the [v1 criteria](../../../../../../../.agents/skills/reconstruct-landmark/SKILL.md#independent-review) after seeing the references and earlier renders. The [section study](../../../cathedral-survey.md) supersedes the earlier ridge estimate. The crest rises 3.75 m to 33.25 m. The measured roof slopes leave the pier grid and vault height open. The shell and [interior](../../../../../../../assets/architecture/ke-elisabeth-interior.js) share the same coordinates. Fixed doors, ordinary daylight and eight soft interior lights. No crypt, continuous stair ascent or measured illumination.
+Working base 028de2e, 26 December 2026. Builder review using the [v1 criteria](../../../../../../../.agents/skills/world-building/review.md#independent-review) after seeing the references and earlier renders. The [section study](../../../cathedral-survey.md) supersedes the earlier ridge estimate. The crest rises 3.75 m to 33.25 m. The measured roof slopes leave the pier grid and vault height open. The shell and [interior](../../../../../../../assets/architecture/ke-elisabeth-interior.js) share the same coordinates. Fixed doors, ordinary daylight and eight soft interior lights. No crypt, continuous stair ascent or measured illumination.
 
 The [eight scene cameras](../../../../../../../scenes/locations/kosice/cathedral-square/2026/README.md) are estimates. Compare Cycles at 1280 × 960, 14 samples, with the previous release. The added pews and fittings improve the size cues but hide the pier bases and parts of the side aisles. The deeper southern porch leaves the door faces harder to see. The extra light changes the apparent colour of the vaults.
 
@@ -478,7 +478,7 @@ The [eight scene cameras](../../../../../../../scenes/locations/kosice/cathedral
 | market | Fail. The shop panes lack interior depth. | Unverified. Street context only. Check the balcony row in the house study. |
 | palace | Fail. Uniform window recesses and repeated pink plaster. | Unverified. Street context only. Check the façade bend separately. |
 
-For the [registered cameras](../../../../../../../.agents/skills/discovery/references/photo-lab.md#košice) compare full frames in the original aspect, Cycles at 480 pixels wide, four samples. These are placement checks. Review fine carving at higher resolution before changing profiles. The 113 manual controls and 25 withheld marks use the same model. Each error column gives **point count · mean distance in original pixels · percentage of image width**. Multiple views of the same face or visit share uncertainties. No fit measures absolute position.
+For the [registered cameras](https://github.com/bodikp/zborov/blob/74e151dc2a5952c25253ab8ff8c67ee4ebb03f78/.agents/skills/discovery/references/photo-lab.md#košice) compare full frames in the original aspect, Cycles at 480 pixels wide, four samples. These are placement checks. Review fine carving at higher resolution before changing profiles. The 113 manual controls and 25 withheld marks use the same model. Each error column gives **point count · mean distance in original pixels · percentage of image width**. Multiple views of the same face or visit share uncertainties. No fit measures absolute position.
 
 | View · Cycles | Fit | Withheld | Photographic realism | Resemblance and next test |
 | --- | --- | --- | --- | --- |

@@ -40,4 +40,4 @@ WebGL is the default. Enable WebGPU on a compatible browser to try the native pa
 
 The visitor route is `#2026/duklianska`. Add query parameters before the hash. Use `?sv=28` for a camera, `?pilot` for the first five houses, `?draw=meshlets` for native drawing or `?street=off` to disable the detail layer.
 
-[Measurement and regression reference](../../../../../.agents/skills/publish-world/references/checks.md#duklianska)
+[Measurement and regression reference](../../../../../.agents/skills/world-building/publishing.md#benchmarks)

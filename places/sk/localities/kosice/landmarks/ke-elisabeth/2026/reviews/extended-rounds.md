@@ -2,7 +2,7 @@
 
 [Further rounds](further-rounds.md) · [Baseline](baseline-40.md) · [Camera registration](../registration.md) · [Parity brief](../brief.md) · [Current decision](../review.md)
 
-All rounds use the same [Judge v1](../../../../../../../../.agents/skills/reconstruct-landmark/references/judge-v1.md) for the whole building and its surroundings. The reviewers were separate from the builder and had seen earlier work. They inspected unmarked outputs at the full published aspect in both engines, then the photographs, then the previous results. Photographic realism and resemblance are separate decisions. Only the named views were inspected between full checkpoints. Numeric ratings apply to individual fitted outputs on the 1–3 scale. The ten photographs set aside for final validation are excluded from these rounds.
+All rounds use the same [Judge v1](https://github.com/bodikp/zborov/blob/74e151dc2a5952c25253ab8ff8c67ee4ebb03f78/.agents/skills/reconstruct-landmark/references/judge-v1.md) for the whole building and its surroundings. The reviewers were separate from the builder and had seen earlier work. They inspected unmarked outputs at the full published aspect in both engines, then the photographs, then the previous results. Photographic realism and resemblance are separate decisions. Only the named views were inspected between full checkpoints. Numeric ratings apply to individual fitted outputs on the 1–3 scale. The ten photographs set aside for final validation are excluded from these rounds.
 
 ## Reproducing a comparison
 

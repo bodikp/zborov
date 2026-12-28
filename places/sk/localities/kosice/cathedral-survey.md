@@ -1,6 +1,6 @@
 # Košice · From a roof survey to the cathedral section
 
-[Square](../../../../scenes/locations/kosice/cathedral-square/2026/README.md) · [2026 decisions](landmarks/ke-elisabeth/2026/brief.md) · [Source register](../../../../research/maps/README.md) · [Survey method](../../../../.agents/skills/discovery/references/ground-surveys.md)
+[Square](../../../../scenes/locations/kosice/cathedral-square/2026/README.md) · [2026 decisions](landmarks/ke-elisabeth/2026/brief.md) · [Source register](../../../../research/maps/README.md) · [Survey method](../../../../.agents/skills/world-building/discovery.md#ground-surveys)
 
 **Use the first-cycle grids for broad roof slopes and differences of level.** Keep the block on nominal paving until there is ground control at the thresholds. The matching roofs make a useful test of the exterior. They cannot tell us where the vault springs inside.
 
@@ -29,7 +29,7 @@ The [MP-184 index](../../../../research/maps/README.md) narrows a point request 
 | 224 | `35_Kosice_21_521574_5397306_a_c.las` | 70 m | 107 m |
 | 226 | `35_Kosice_21_521625_5395999_a_c.las` | 268 m | 408 m |
 
-Repeat the [footprint search](../../../../.agents/skills/discovery/references/ground-surveys.md) and intersect each match with both rectangles in [measure-cathedral.py](measure-cathedral.py). The 217 × 216 m square cut and 106 × 80 m [street cut](alzbetina.md) give the full 46,872 m² and 8,480 m² in **each** file. OGR reported a self-intersection in each polygon away from the site. Running `MakeValid()` in memory returned valid polygons with the same covered areas. The distances above measure the shortest distance from the cut to the repaired boundary.
+Repeat the [footprint search](../../../../.agents/skills/world-building/discovery.md#ground-surveys) and intersect each match with both rectangles in [measure-cathedral.py](measure-cathedral.py). The 217 × 216 m square cut and 106 × 80 m [street cut](alzbetina.md) give the full 46,872 m² and 8,480 m² in **each** file. OGR reported a self-intersection in each polygon away from the site. Running `MakeValid()` in memory returned valid polygons with the same covered areas. The distances above measure the shortest distance from the cut to the repaired boundary.
 
 Request these clips with point source ID, GPS time, return number, classification and the height reference intact. Examine the crossing finial, Žigmund dome and west projections separately in each strip. Check overlap on flat paving before combining returns. The three overlapping footprints do not establish three independent observations, usable tip returns or even the point density. We have the index only. The roof and street measurements still use MP-182 and MP-183.
 

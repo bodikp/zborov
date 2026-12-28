@@ -2,7 +2,7 @@
 
 [Decision](../review.md) · [Scope](../brief.md) · [Camera diagnostics](../registration.md) · [Rounds 33–40](west-rounds.md) · [Withheld photographs](validation-41.md) · [Previous checkpoint](checkpoint-32.md)
 
-Two independent reviewers applied [Landmark judge v1](../../../../../../../../.agents/skills/reconstruct-landmark/references/judge-v1.md) to the 2026 cathedral and setting at close range. Each considered the complete evidence assigned to their side, with references to the remaining validation set kept separate. They inspected ordinary unmarked renders before comparison with the source frames and the previous outputs. Their prior exposure limits the independence of successive judgments.
+Two independent reviewers applied [Landmark judge v1](https://github.com/bodikp/zborov/blob/74e151dc2a5952c25253ab8ff8c67ee4ebb03f78/.agents/skills/reconstruct-landmark/references/judge-v1.md) to the 2026 cathedral and setting at close range. Each considered the complete evidence assigned to their side, with references to the remaining validation set kept separate. They inspected ordinary unmarked renders before comparison with the source frames and the previous outputs. Their prior exposure limits the independence of successive judgments.
 
 Use the [capture procedure](extended-rounds.md#reproducing-a-comparison) at b7a6da4 with 640 px WebGL and 512 px denoised Cycles at four samples for all 45 photographic views. Compare the eight free views at 640 × 480 in both renderers. The production plates receive a separate inspection at 1280 × 960. The 57 supporting and context records include the four estimates. The 20 withheld sources have their own review. No estimates, free views or withheld checks receive numeric camera scores.
 

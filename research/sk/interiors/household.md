@@ -2,7 +2,7 @@
 
 [English](../../interiors/household.md) · [Interiéry](README.md) · [Asset Lab](https://zborov-lab.bodikp.chatgpt.site/#houses/H1/exterior)
 
-[Porovnanie dvanástich domácností](https://zborov-lab.bodikp.chatgpt.site/rooms.html?sk) · [Postup začlenenia do obce](../../../.agents/skills/assembly/references/entrance.md)
+[Porovnanie dvanástich domácností](https://zborov-lab.bodikp.chatgpt.site/rooms.html?sk) · [Postup začlenenia do obce](https://github.com/bodikp/zborov/blob/74e151dc2a5952c25253ab8ff8c67ee4ebb03f78/.agents/skills/assembly/references/entrance.md)
 
 Zábery [BK-020 až BK-023](skanzen.md#frička) zachytávajú zariadenie domu z Fričky v skanzene. Pohľady do domu z Malcova BK-039 až BK-041 pomáhajú porovnať okná, postele a pec. Fotografie z júla 2010 dokladajú expozíciu. Usporiadanie domácností v Richvalde, Podhradí, Dlhej Lúke, Mokroluhu a Stebníku je návrhom. Do archívu ukladáme odkazy.
 

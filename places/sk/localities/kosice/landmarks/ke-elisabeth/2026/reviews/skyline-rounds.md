@@ -2,7 +2,7 @@
 
 [Brief](../brief.md) · [Construction](../skyline-and-porch.md) · [Survey](../../../../cathedral-survey.md) · [Camera trials](../registration.md) · [Previous checkpoint](checkpoint-41.md) · [Round 57](checkpoint-57.md)
 
-One independent reviewer applied [Landmark Judge v1](../../../../../../../../.agents/skills/reconstruct-landmark/references/judge-v1.md) to the current, unmarked frames before examining the reference photographs and earlier versions. Prior exposure is recorded below. The fifteen focused inspections cover 238 outputs, with one WebGL and one Cycles frame for each view in a round. Each verdict on realism precedes the resemblance verdict. Numeric ratings are limited to fitted comparisons. The 20 reserved photographs remained separate.
+One independent reviewer applied [Landmark Judge v1](https://github.com/bodikp/zborov/blob/74e151dc2a5952c25253ab8ff8c67ee4ebb03f78/.agents/skills/reconstruct-landmark/references/judge-v1.md) to the current, unmarked frames before examining the reference photographs and earlier versions. Prior exposure is recorded below. The fifteen focused inspections cover 238 outputs, with one WebGL and one Cycles frame for each view in a round. Each verdict on realism precedes the resemblance verdict. Numeric ratings are limited to fitted comparisons. The 20 reserved photographs remained separate.
 
 ## Repeating the unscored checks
 

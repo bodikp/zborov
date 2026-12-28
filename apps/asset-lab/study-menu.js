@@ -116,7 +116,7 @@ export function sections(c,data){
         'Keep the current photo camera',click('daylight'));
       if(!$('groundsOption').hidden)model($('grounds').checked?'Hide grounds':'Show grounds',
         'Approximate setting · Exterior views only',click('grounds'));
-      evidence('Landmark materials and lighting','Comparison guide and assumptions',repo+'.agents/skills/calibrate-camera/references/photo-lab.md');
+      evidence('Landmark materials and lighting','Comparison guide and assumptions',repo+'.agents/skills/world-building/assets.md#render-matched-views');
     }
     if(!world||!c.failed)render('Geometry','Live 3D · Survey lighting',world?(c.mode==='3d'?null:click('switch')):geometry(),world&&c.mode==='3d');
     if(id&&(!production||!$('controls').disabled))render('Production','Live 3D · Visitor lighting & movement',production?c.settings:visitor(),production);

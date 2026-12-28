@@ -2,7 +2,7 @@
 
 [Landmarks](../places/sk/landmarks.md) · [Zborov requests](../places/sk/localities/zborov/asset-needs.md) · [Scenes](../scenes/README.md) · [Reviews](../asset-reviews.md) · [Tree presets](vegetation/trees/README.md)
 
-Each selectable model owns an ID, brief, assigned evidence and review. Presets and dimensions belong to that asset. The [catalogue rules](../.agents/skills/world-building/references/deliverables.md) explain how to add a model or place it in a scene.
+Each selectable model owns an ID, brief, assigned evidence and review. Presets and dimensions belong to that asset. The [catalogue rules](../.agents/skills/world-building/layout.md) explain how to add a model or place it in a scene.
 
 ## Activities
 
