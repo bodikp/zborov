@@ -1,12 +1,12 @@
 ---
-revision: 6d0849b
+revision: d8c10ab
 achieved:
   accuracy: null
   realism: null
   coverage: null
 comparisons:
-  - {camera: profile, renderer: cycles, accuracy: null, realism: null}
-  - {camera: profile, renderer: webgl, accuracy: null, realism: null}
+  - {camera: profile, renderer: cycles, accuracy: 2, realism: 2}
+  - {camera: profile, renderer: webgl, accuracy: 2, realism: 2}
 ---
 
 # Passenger carriage
@@ -15,11 +15,20 @@ comparisons:
 
 Use the Victoria images for the tub, seating, canopy and suspension. The earlier motorised derivative has little bearing on these parts.
 
+## Registered comparisons at d8c10ab
+
+The returning independent reviewer inspected unmarked stills before reopening the photographs. General judge v1. Use the Lab Compare view in model mode with the original finish, or the static GLB and `tools/render-vehicle-match.py` with [the camera register](cameras.json), `--camera` and the row ID. Cycles used 12 samples, Urban Street 02 and Asphalt 02. The controls measure fit. Verification needs independent evidence.
+
+### Profile · LS-VICTORIA-1
+
+The ten wheel controls average 3.03 px and reach 11.33 px at 968 × 648. No marks were reserved. The museum display lacks the projecting shafts and is a different example.
+
+- **Cycles.** The crown, step and front board follow the photographed profile. The first visible mismatch is the regular skirt. The raised bows and curved iron hold up better than the clean, even wheel finish.
+- **WebGL.** The sharp shadow is conspicuous. The hollow well and relative wheel sizes agree. Light catches the lamp and the step reads clearly. The dark canopy obscures its folds and the fresh paint has less variation than the museum sample.
+
 ## Step and upholstery at 6d0849b
 
 The returning reviewer confirmed that the broad front strap and narrow loop resolved the step issue. The quieter hood gathers read well at street distance. The cushion and skirt remain visible in Cycles and WebGL, although the skirt is flatter and more regular than the museum cloth. Eight views, two steering poses and the fitted profile showed no regression in entry, stance or contact. The full 2,161-pose wheel check passed again. The photo now informs the seat edge and strap and cannot independently verify them. The provisional exterior assessment remains **2 / 2 / 3**.
-
-The [registered views](cameras.json) informed construction. The measurements describe fit controls with no independent check points. Camera scores for the current WebGL and Cycles outputs remain open pending separate visual judgment.
 
 ## Exterior check at 2c948b2
 
