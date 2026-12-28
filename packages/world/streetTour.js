@@ -26,6 +26,7 @@ export async function benchmark(E,side,status,cancel){
  for(let pass=0;pass<4;pass++){
    const intervals=[]
    let last,uploads=0,peak=0,calls=0,triangles=0
+   const planting={crowns:0,leafTriangles:0,blades:0}
    for(let i=0;i<=n*2;i++){
      if(cancel())return
      status((pass?'Warm '+pass+' / 3':'First pass')+' · '+Math.round(50*i/n)+'%')
@@ -37,13 +38,16 @@ export async function benchmark(E,side,status,cancel){
      if(cancel())return
      const {stats:s,gpu}=E.street
      if(s.active&&!gpu){
+       planting.crowns=Math.max(planting.crowns,s.trees+s.midTrees)
+       planting.leafTriangles=Math.max(planting.leafTriangles,s.leafTriangles+s.midTriangles)
+       planting.blades=Math.max(planting.blades,s.grass)
        uploads+=s.uploaded||0;peak=Math.max(peak,s.allocated+s.textures+s.reserved+(s.detail?.detailBytes||0))
      }
      const render=gpu?.render||E.R.info.render
      calls=Math.max(calls,render.drawCalls??render.calls)
      triangles=Math.max(triangles,render.triangles+(opts.mode==='meshlets'?(gpu?.info?.triangles||0):0))
    }
-   reports.push({...summarize(intervals),edition:E.street.stats.edition,mode:opts.enabled?opts.mode:'original',scope:opts.scope,calls,triangles,uploads,peak})
+   reports.push({...summarize(intervals),planting,edition:E.street.stats.edition,mode:opts.enabled?opts.mode:'original',scope:opts.scope,calls,triangles,uploads,peak})
  }
  return reports
 }

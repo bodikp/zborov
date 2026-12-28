@@ -1,3 +1,4 @@
+import {screenBladeLevels} from '../assets/vegetation/screen-blades.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Vector3, Matrix4 } from 'three';
@@ -20,10 +21,10 @@ import { scenes } from '../assets/scenes/landscapes.js';
 import { canopyWalks, summarize, report } from '../apps/asset-lab/measurements.js';
 
 test('level boundaries preserve all surviving triangle endpoints, UV identities and blade area', () => {
-  for (const kind of ['apple', 'cherry', 'pear', 'lime', 'birch']) {
+  for (const levelsFor of [bladeLevels,screenBladeLevels]) for (const kind of ['apple', 'cherry', 'pear', 'lime', 'birch']) {
     const g = leafGeometry(kind);
     const p = g.attributes.position.array;
-    const levels = bladeLevels(p, g.attributes.uv.array, g.index.array);
+    const levels = levelsFor(p, g.attributes.uv.array, g.index.array);
     assert.equal(levels[2].index.length, g.index.count);
     let fullArea;
     for (let k = 2; k >= 0; k--) {

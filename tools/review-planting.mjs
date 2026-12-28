@@ -14,6 +14,8 @@ assert(['close','walk','wide'].includes(shot));
 const profile=process.argv.find(a=>a.startsWith('--profile='))?.split('=')[1]??'balanced';
 assert(['light','balanced','crisp'].includes(profile));
 const selected=process.argv.slice(2).filter(a=>!a.startsWith('--'));
+const frames=Number(process.argv.find(a=>a.startsWith('--frames='))?.split('=')[1]??0);
+assert(Number.isInteger(frames)&&frames>=0&&frames<=120);
 const cycles=process.argv.includes('--cycles');
 const classic=process.argv.includes('--classic');
 const offCameraMargin=Number(process.argv.find(a=>a.startsWith('--margin='))?.split('=')[1]??12);
@@ -26,7 +28,7 @@ try {
   for(const id of selected.length?selected:scenes){
     assert(scenes.includes(id));
     const pose=cameras(studyLayout(id))[shot];
-    const stem=[id,classic?'classic':'',shot==='wide'?'':shot,profile==='balanced'?'':profile].filter(Boolean).join('-');
+    const stem=[id,frames?'perf':'',classic?'classic':'',shot==='wide'?'':shot,profile==='balanced'?'':profile].filter(Boolean).join('-');
     const page=await browser.newPage({viewport:{width:1100,height:700}});
     const tmp=mkdtempSync(join(out,'transfer-'));
     try{
@@ -54,6 +56,21 @@ try {
             window.capture={id:entry.id,mode:plot()?state.mode:undefined,eye:camera.position.toArray(),target:orbit.target.toArray(),fov:camera.fov, size:[canvas.width,canvas.height], wind:state.wind,
               triangles:renderer.info.render.triangles, calls:renderer.info.render.calls,
               image:canvas.toDataURL()};
+            window.measurePlanting=n=>{
+              const gl=renderer.getContext(),pixel=new Uint8Array(4);
+              const times=[];
+              for(let i=0;i<n;i++){
+                const start=performance.now();
+                const counters=world.update(camera,0,state,false);
+                renderer.info.reset();
+                present(renderer,scene,camera,true);
+                gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
+                times.push({ms:performance.now()-start,triangles:renderer.info.render.triangles,
+                  calls:renderer.info.render.calls,ground:world.field.stats.triangles,
+                  leaves:counters.canopy?.leafTris});
+              }
+              return times;
+            };
             window.transfer=async()=>{
               const {exportScene}=await import('./renderer/cycles-scene.js');
               return exportScene({scene,camera,renderer},window.saveMesh);
@@ -64,6 +81,7 @@ try {
       await page.waitForFunction(()=>!!window.capture,null,{timeout:600000});
       const {image,...report}=await page.evaluate(()=>window.capture);
       Object.assign(report,{profile,shot});
+      if(frames)report.frames=await page.evaluate(n=>window.measurePlanting(n),frames);
       assert.equal(report.id,id);
       if(classic)assert.equal(report.mode,'classic');
       assert.equal(await page.locator('#scenePose [aria-pressed=true]').getAttribute('data-value'),shot);

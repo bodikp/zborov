@@ -1,3 +1,4 @@
+import {createPlantStream} from '../../packages/renderer/vegetation.js';
 import * as T from 'three';
 import { clamp, random, tau, grasses, patchNoise } from './catalog.js';
 import { Strips, point, tint } from './geometry.js';
@@ -277,11 +278,12 @@ export function batchPlants(root, wind, cpu, dynamic = false) {
     scale = new T.Vector3(),
     tinting = new T.Color();
   const meshes = new Map();
+  const stream = dynamic ? createPlantStream() : null;
   function upload(beds) {
     for (const [kind, items] of beds.entries()) {
       let mesh = meshes.get(kind);
-      if (!items.length && !mesh) continue;
-      const count = items.length / 9;
+      const count = dynamic ? items.count : items.length / 9;
+      if (!count && !mesh) continue;
       if (!mesh || count > mesh.instanceMatrix.count) {
         if (mesh) {
           mesh.removeFromParent();
@@ -294,6 +296,11 @@ export function batchPlants(root, wind, cpu, dynamic = false) {
           wind.material,
           dynamic ? 2 ** Math.ceil(Math.log2(count)) : count,
         );
+        if (dynamic) {
+          mesh.setColorAt(0,tinting);
+          mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+          mesh.instanceColor.setUsage(T.DynamicDrawUsage);
+        }
         mesh.name = names[kind];
         mesh.userData.blades = blades;
         mesh.castShadow = kind >= 4 && kind !== 9;
@@ -305,6 +312,13 @@ export function batchPlants(root, wind, cpu, dynamic = false) {
       mesh.count = count;
       mesh.visible = count > 0;
       if (!count) continue;
+      if (dynamic) {
+        stream(mesh,items.runs);
+        // The streaming field is already centred on the camera. Three
+        // otherwise rescans every root to reject the entire batch at once.
+        mesh.frustumCulled=false;
+        continue;
+      }
       for (let j = 0; j < items.length; j += 9) {
         matrix
           .makeRotationY(items[j + 3])

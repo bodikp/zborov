@@ -187,6 +187,7 @@
     "packages/world/winter.js",
     "packages/world/works.js",
     "packages/renderer/runtime.js",
+    "packages/renderer/vegetation.js",
     "packages/renderer/view.js",
     "packages/world/presov-walk.js",
     "packages/world/presov-view.js",
