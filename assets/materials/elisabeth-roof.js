@@ -67,7 +67,7 @@ export function elisabethRoof(tile){
     const shade=(rim||Math.abs(f)>.465?.57:.92+.08*b)*(.89+.19*tone);
     for(let c=0;c<3;c++)rgb[i+c]=Math.min(255,((colour>>(16-8*c))&255)*shade);
     normal[i]=128+25*f;normal[i+1]=rim?65:136;normal[i+2]=rim?235:253;
-    ormh[i]=rim?153:248;ormh[i+1]=135+66*tone;ormh[i+2]=rim?96:142;
+    ormh[i]=rim?153:248;ormh[i+1]=199+38*tone;ormh[i+2]=rim?96:142;
   }
   return tile;
 }

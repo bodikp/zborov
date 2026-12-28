@@ -250,3 +250,28 @@ test('entrance chains stay on their mapped sides of the north doors',async()=>{
   mesh.geometry.computeBoundingBox();
   assert.equal(mesh.geometry.boundingBox.min.y,0);
 });
+
+test('the tiled mosaic uses its own roughness without changing shared glazed tiles',async()=>{
+  const {civicLibrary}=await import('../assets/materials/civic.js');
+  const library=civicLibrary();
+  try{
+    for(const [name,expected] of [['St Elisabeth',1],['Other roof',.59]]){
+      const batch=construction(),group=new Group();
+      group.name=name;
+      batch.quad('glazedScale',0xffffff,[0,0,0],[1,0,0],[1,1,0],[0,1,0]);
+      batch.finish(group);
+      library.apply(group);
+      const m=group.children[0].material;
+      assert.equal(m.roughness,expected);
+      if(name==='St Elisabeth'){
+        const data=m.roughnessMap.image.data;
+        let min=255,max=0;
+        for(let i=1;i<data.length;i+=4){
+          min=Math.min(min,data[i]);
+          max=Math.max(max,data[i]);
+        }
+        assert(min>=199&&max<=237&&max-min>32);
+      }
+    }
+  }finally{library.dispose()}
+});

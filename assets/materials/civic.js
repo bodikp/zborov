@@ -272,7 +272,9 @@ export function civicLibrary(){
         m.emissive.set(0xffffff);m.emissiveIntensity=def.glow;m.emissiveMap=m.map;
       }
       m.normalScale.setScalar(carving?1.06:def.bump);
-      m.roughness=def.rough;m.metalness=def.metal??(key==='patinatedSheet'?.44:0);
+      // The Košice mosaic encodes the complete per-tile roughness.
+      m.roughness=mosaic?1:def.rough;
+      m.metalness=def.metal??(key==='patinatedSheet'?.44:0);
     }
     return group;
   }
