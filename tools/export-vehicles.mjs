@@ -1,4 +1,5 @@
 import {types} from '../assets/vehicles/types.js';
+import {equipment} from '../assets/vehicles/options.js';
 import {vehicleClip} from './vehicle-clip.mjs';
 import {fleet} from '../assets/vehicles/fleet.js';
 import {vehicle} from '../assets/vehicles/transport.js';
@@ -13,8 +14,20 @@ globalThis.ImageData=ImageData;
 globalThis.document={createElement:()=>createCanvas(1,1)};
 globalThis.FileReader=class {async readAsArrayBuffer(b){this.result=await b.arrayBuffer();this.onloadend()}};
 const benchmarks=process.argv.includes('--benchmarks');
-for(const key of benchmarks?['carriage','ro','octavia']:['wagon','handcart','roadster',...Object.keys(fleet),...Object.keys(types)]){
- const {object,animations}=benchmarks?vehicleClip(key):{object:vehicle(key),animations:[]};
+const access=process.argv.includes('--access');
+if(access&&benchmarks)throw Error('Choose --access or --benchmarks');
+const openings={ro:['Doors'],octavia:['Front doors','Rear doors','Bonnet','Hatch']};
+const keys=access?Object.keys(openings):benchmarks?['carriage','ro','octavia']:
+  ['wagon','handcart','roadster',...Object.keys(fleet),...Object.keys(types)];
+for(const key of keys){
+ const {object,animations}=benchmarks?vehicleClip(key):{object:vehicle(key,access),animations:[]};
+ if(access){
+   const kit=equipment(object);
+   for(const label of openings[key]){
+     if(!kit.actions.includes(label))throw Error(key+' missing '+label);
+     kit.set(label,1);
+   }
+ }
  const glb=new Uint8Array(await new GLTFExporter().parseAsync(object,{binary:true,animations}));
  const r=await validateBytes(glb);
  if(r.issues.numErrors)throw Error(JSON.stringify(r.issues));

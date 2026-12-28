@@ -83,3 +83,5 @@ Run `node tools/check-vehicle-clearance.mjs --doors ro octavia` for the door swe
 ### Octavia openings and cabin
 
 With all four doors, hatch and bonnet open, 4b03d4a exposed a missing fixed centre post, thin door skins and a void under the raised cargo floor. The replacement uses fixed posts, sills, a loading lip and a lower luggage well. Side cards and armrests move with their leaves. LS-OCTAVIA-CAB guides the left-hand dashboard, centre stack, three dials and console layout. Door trim, the cargo floor and engine bay remain inferred. Test rays in `tests/vehicle-motion.test.js` check the post and sill on each side, the lower rear closure and unobstructed samples through the doorways and hatch. They do not establish clearance for a person.
+
+Run `node tools/export-vehicles.mjs /tmp/access --access` to export two static GLBs with the articulated panels fully open. Inspect the two RO entrance pairs at each doorway and the Octavia's doors, bonnet and tailgate. The open models use the same hinges as the Lab. Use a separate output folder from the motion clips or closed exports because the filenames match.
