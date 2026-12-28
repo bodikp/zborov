@@ -1,6 +1,7 @@
 // Survey-frame geometry for the 2026 village. The original four streets
 // retain their review order. A frontage never implies parcel ownership.
 import source from '../../places/sk/localities/zborov/geo/source.json' with {type:'json'}
+import driveEnds from '../../places/sk/localities/zborov/geo/drives25.json' with {type:'json'}
 import crossings from '../../places/sk/localities/zborov/geo/crossings25.json' with {type:'json'}
 import courts from '../../places/sk/localities/zborov/geo/forecourts25.json' with {type:'json'}
 import runs from '../../places/sk/localities/zborov/geo/pavements25.json' with {type:'json'}
@@ -127,16 +128,28 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
  }
  function link(entry){
    const {id,toe,normal,drive,width}=entry,{lanes,edges}=local.get(id)
+   // Project from the observed driveway opening where possible. The
+   // survey point guides both route searches without moving the road.
+   const marker=drive&&driveEnds[id]
    const candidates=[]
    for(const lane of lanes){
-     const centre=project(toe,lane.a,lane.b),dir=sub(centre,toe),u=unit(dir)
+     const centre=project(marker||toe,lane.a,lane.b),dir=sub(centre,toe),u=unit(dir)
      const length=mag(dir)-lane.r,align=dot(normal,u)
-     if(length>96)continue
-     const end=add(centre,u,-lane.r+.12)
-     candidates.push({lane,centre,end,align,length,cost:length+(1-align)*6+(lane.r<1.6?3:0)})
+     if(length>96||drive&&lane.r<1.2)continue
+     const v=marker?unit(sub(centre,marker)):u
+     const end=add(centre,v,-lane.r+.12)
+     const miss=marker?mag(sub(end,marker)):0
+     candidates.push({lane,centre,end,align,length,miss,cost:miss*4+length+(1-align)*6+(lane.r<1.6?3:0)})
    }
    candidates.sort((a,b)=>a.cost-b.cost)
-   for(const w of drive?[width+.24,width]:[entry.publicFront?1.83:1.24,.96]){
+   // A long straight route can cut across several gardens when the
+   // adjacent street is behind a corner. Keep it as an upper bound.
+   let direct
+   const commit=({line,w,centre,roadWidth})=>{
+     Object.assign(entry,{line,w,centre,roadWidth})
+     for(let i=1;i<line.length;i++)paths.push(segment(line[i-1],line[i],w/2,id))
+   }
+   search:for(const w of drive?[width+.24,width]:[entry.publicFront?1.83:1.24,.96]){
      for(const c of candidates){
        const {end,length,align}=c
        if(align<.4)continue
@@ -147,9 +160,9 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
        const spans=line.slice(1).map((b,i)=>segment(line[i],b,w/2,id))
        if(spans.some(s=>edges.some(e=>e.id!==id&&intersects(s,e))))continue
        if(spans.some(s=>edges.some(e=>e.id===id&&intersects({...s,r:.025},e))))continue
-       Object.assign(entry,{line,w,centre:c.centre,roadWidth:c.lane.r*2})
-       paths.push(...spans)
-       return
+       direct={line,w,centre:c.centre,roadWidth:c.lane.r*2,length:length+4*c.miss}
+       if(direct.length<=candidates[0].length+4*candidates[0].miss+10)return commit(direct)
+       break search
      }
    }
    // A rear building may be accessible only around a corner. Form a
@@ -163,10 +176,10 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
    }
    const lead=[max(1.25,w*.78),w*.65].map(run=>add(toe,normal,run))
      .find(p=>!edges.some(e=>e.id!==id&&intersects(segment(start,p,r),e)))
-   if(!lead)return
+   if(!lead)return direct&&commit(direct)
    const nodes=[lead]
    const targets=candidates.filter(c=>c.length>1).slice(0,40)
-   if(!targets.length)return
+   if(!targets.length)return direct&&commit(direct)
    const radius=min(75,targets[0].length+19)
    for(const {a,b} of edges){
      if(mag(sub(a,start))>radius)continue
@@ -178,7 +191,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
    }
    const dist=nodes.map(()=>Infinity),prev=[],seen=new Set()
    dist[0]=0
-   let best=Infinity,last,target
+   let best=direct?direct.length-mag(sub(lead,start))-2:Infinity,last,target
    while(true){
      let i=-1,d=best
      for(let j=0;j<nodes.length;j++)if(!seen.has(j)&&dist[j]<d){i=j;d=dist[j]}
@@ -187,10 +200,10 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      const a=nodes[i],incoming=i?unit(sub(a,nodes[prev[i]])):normal
      const cost=b=>{
        const delta=sub(b,a),l=mag(delta),cosine=dot(unit(delta),incoming)
-       return cosine<-.55||l<r?Infinity:d+l+1.8*(1-cosine)
+       return cosine<(direct ? .15 : -.55)||l<r?Infinity:d+l+1.8*(1-cosine)
      }
      for(const t of targets){
-       const v=cost(t.end)
+       const v=cost(t.end)+4*t.miss
        if(v<best&&clear(a,t.end)){best=v;last=i;target=t}
      }
      for(let j=1;j<nodes.length;j++){
@@ -199,12 +212,11 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
        if(v<min(best,dist[j])&&clear(a,nodes[j])){dist[j]=v;prev[j]=i}
      }
    }
-   if(!target)return
+   if(!target)return direct&&commit(direct)
    const line=[target.end]
    for(let i=last;i!=null;i=prev[i])line.unshift(nodes[i])
    line.unshift(start)
-   Object.assign(entry,{line,w,centre:target.centre,roadWidth:target.lane.r*2})
-   for(let i=1;i<line.length;i++)paths.push(segment(line[i-1],line[i],w/2,id))
+   commit({line,w,centre:target.centre,roadWidth:target.lane.r*2})
  }
  // Keep the complete walking route to the lane. Stop the visible
  // apron inside the raised pavement, before it emerges beyond the kerb.
@@ -232,6 +244,46 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      e.sidewalk=true
    }
  }
+ // A walkable centreline can still leave the outer corner of an angled
+ // driveway on grass. Fit the entire last section to the same round-ended
+ // segments used by roadField, allowing a small overlap for filtering.
+ function meetRoad(cuts,e){
+   const end=e.line.at(-1),mouth=cuts.at(-1)
+   const lanes=nearby(end,roads,e.w+1)
+   const covered=p=>lanes.some(l=>distance(p,l.a,l.b)<=l.r-.08)
+   const fits=pair=>{
+     const n=Math.ceil(e.w/.05)
+     for(let i=0;i<=n;i++)if(!covered(mix(...pair,i/n)))return false
+     return true
+   }
+   const span=mag(sub(end,e.line.at(-2)))
+   const supported=fits(mouth)
+   if(supported&&span<e.w+1)return
+   // Trim or extend each side parallel to travel. At a dead end the drive may
+   // be wider than the lane. Taper only its last few metres in that case.
+   const forward=unit(sub(end,e.line.at(-2)))
+   const target=mouth.map(p=>{
+     if(covered(p)&&span>e.w+1){
+       for(let i=1;i<=e.w*10;i++){
+         if(!covered(add(p,forward,-i*.05)))return add(p,forward,-(i-1)*.05)
+       }
+       return p
+     }
+     for(let i=0;i<=e.w*20;i++){
+       const q=add(p,forward,i*.05)
+       if(covered(q))return q
+     }
+     return p
+   })
+   if(supported&&target.every((p,i)=>mag(sub(p,mouth[i]))<.07))return
+   const aligned=fits(target)
+   if(!aligned&&supported)return
+   const radius=e.roadWidth/2-.10
+   const fitted=aligned?target:mouth.map(p=>
+     add(e.centre,unit(sub(p,e.centre)),min(radius,mag(sub(p,e.centre)))))
+   if(span>e.w+1)cuts.splice(-1,0,mouth.map((p,j)=>mix(p,cuts.at(-2)[j],e.w/span)))
+   cuts[cuts.length-1]=fitted
+ }
  function pave(e){
    const {line,w,normal,drive,id}=e
    const material=drive?'court':sample(id,'pavers')<.48?'crossing':'paving'
@@ -255,6 +307,10 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
    })){
      e.forecourt=true
      return
+   }
+   if(!e.sidewalk){
+     meetRoad(cuts,e)
+     if(recordPaving)e.apron=cuts.at(-1)
    }
    // Sample across a drive as well as along it. Wide quads bridging the
    // diagonal of a survey cell can otherwise disappear under a ridge.

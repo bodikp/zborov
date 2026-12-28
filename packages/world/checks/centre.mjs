@@ -8,6 +8,7 @@ import {Triangle,Vector3} from 'three'
 import {pavedHeight} from '../land.js'
 import {at,grid} from '../atlas.js'
 import canopy from '../../../places/sk/localities/zborov/geo/tree25.json' with {type:'json'}
+import markers from '../../../places/sk/localities/zborov/geo/drives25.json' with {type:'json'}
 import pavedRuns from '../../../places/sk/localities/zborov/geo/pavements25.json' with {type:'json'}
 import cover from '../../../places/sk/localities/zborov/geo/yard25.json' with {type:'json'}
 
@@ -65,11 +66,41 @@ for(const {id} of villageLots){
    }
  }
 }
+// Sample across the actual last cut in survey coordinates, independently
+// of the route test. The closest road segment can change at a junction.
+let mouths=0
 for(const e of access){
- if(e.drive)assert(e.width>=2.4&&e.w>=e.width,e.id)
+ if(!e.sidewalk&&!e.forecourt){
+   mouths++
+   const [[x,z],[u,v]]=e.apron
+   const segments=[]
+   for(const [width,line,widths] of town.layout.r)for(let i=1;i<line.length;i++){
+     const [a,b]=line[i-1],[c,d]=line[i],r=(widths?.[i-1]??width)/2
+     if(r<.85||Math.abs(a-x)>Math.abs(c-a)+r+6||Math.abs(b-z)>Math.abs(d-b)+r+6)continue
+     segments.push([a,b,c-a,d-b,r])
+   }
+   for(let j=0;j<=100;j++){
+     const p=x+(u-x)*j/100,q=z+(v-z)*j/100
+     assert(segments.some(([a,b,dx,dz,r])=>{
+       const t=Math.max(0,Math.min(1,((p-a)*dx+(q-b)*dz)/(dx*dx+dz*dz||1)))
+       return Math.hypot(p-a-t*dx,q-b-t*dz)<=r-.05
+     }),e.id+' unsupported paving edge')
+   }
+ }
+ if(e.drive)assert(e.roadWidth>=2.4&&e.width>=2.4&&e.w>=e.width,e.id)
  assert(e.line?.length>=2&&e.w>.8,e.id)
  traverse([e.centre,...e.line.slice().reverse()],e.id,e.door)
 }
+// Markers describe the throat of the drive, sometimes several metres
+// before the modeled road edge. Check distance to the last approach span.
+for(const [id,[x,z]] of Object.entries(markers)){
+ const [[a,b],[u,v]]=access.find(e=>e.drive&&e.id===id).line.slice(-2)
+ const dx=u-a,dz=v-b
+ const t=Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz)))
+ assert(Math.hypot(x-a-t*dx,z-b-t*dz)<1,id+' missed driveway')
+}
+console.log('Full-width road joins',mouths)
+assert(mouths>650)
 function traverse(line,id,door){
  let last
  route:for(let i=1;i<line.length;i++){
