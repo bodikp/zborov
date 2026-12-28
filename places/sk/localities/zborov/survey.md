@@ -98,3 +98,13 @@ The [Panoramax inventory](../../../../evidence/collections/zborov/images/panoram
 | 7 and 8 | PX-e3f7f6e4, PX-05 and PX-1778815e show a blank end, shutters, peach and ochre walls, a raised base, one window storey and a small projecting cover at the end. | The rear roof edge extends beyond the shared mapped wall. Keep the front wall and extend the fitted depth to 9.55 m. The common peak uses the higher 8.19 m estimate, 0.15 m above the lower one. The canopy informs a possible side stair at 7. Access at 8 is unknown. |
 
 The [layouts](../../../../packages/world/duklianska2026.js) interpret the visible openings using fractional wall positions. Roof colour, seam treatment, stack count, plaster, shutter position and side paths are separate judgments. The camera sequence cannot establish the rear windows or verify the current condition of the buildings.
+
+## Duklianska 29, 30 and 32
+
+The numbers follow the model register. Read the 24 August 2024 Panoramax sequence by czecko alongside the 2025 orthophoto. The view across the bend compresses the gaps between properties.
+
+| Record | Panoramax | Interpretation and limits |
+| --- | --- | --- |
+| 51103362 · 29 | PX-4c3e6028, PX-df813eef, PX-06 | Yellow blind end, small rear light, tiled red slopes and one visible stack. The short front roof projection informs the porch. Door and front windows are estimates. |
+| 51103357 · 30 | PX-06, PX-10e4c365, PX-6a6d6efd | Peach wall, paired dark windows, gabled dormers and an open covered end. Two further dormers appear on the garden slope from above. Retained the lighter aerial colour despite the dark appearance from the road. The position of the side flight is inferred. |
+| 51103361 · 32 | PX-01a205b8, PX-963097d3 | The red roof, two windows and garage are a tentative match to the farther frontage. The nearer pale wall in the first image is a separate volume. The side entrance, chimney and rear elevation remain uncertain. |

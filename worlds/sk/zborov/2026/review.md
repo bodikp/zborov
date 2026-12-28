@@ -12,7 +12,7 @@ The [route record](../../../../places/sk/localities/zborov/periods.md#manor-to-f
 
 No verdict on the whole village follows from a single walk.
 
-[Brief](brief.md) · [Evidence](evidence.json)
+[Target](target.md) · [Evidence](evidence.json) · [Asset needs](asset-needs.md)
 
 ## Four-street check · G37–G40
 
@@ -51,7 +51,7 @@ The [street viewer](https://zborov-lab.bodikp.chatgpt.site/production.html#centr
 
 The shared approach system also serves 22 unnumbered residential buildings outside the chooser. In all, 709 buildings have 770 links to lanes, including 68 vehicle openings. Each generated vehicle opening is at least 2.4 m wide and the approach strip is at least as wide as the opening. At 12 cm intervals the collision walker made 76,370 moves without obstruction. It stops within 53 cm of the opening. The check covers each approach centreline and both camera poses, with pedestrian placement tested at eye level. It does not test vehicle turning space, interior access or ownership. Across 143,624 paving quads the sampled triangle centres and edge midpoints cleared the terrain. These results do not prove an accessible grade.
 
-The four-street table includes the Námestie and junction work below. Duklianska retains its separate 30-site fit and access checks. The 23 template houses there and the 104 template placements in the table still need individual review against the L2 goal. The remaining mapped structures include outbuildings, joined volumes and simple shells. A mapped building is not necessarily a separate dwelling. A connected approach establishes a plausible entrance, without establishing its historical position. Gates, inferred garden divisions, planting and front details remain uncertain.
+The four-street table includes the Námestie and junction work below. Duklianska retains its separate 30-site fit and access checks. The 20 template houses there and the 104 template placements in the table still need individual review against the L2 goal. The remaining mapped structures include outbuildings, joined volumes and simple shells. A mapped building is not necessarily a separate dwelling. A connected approach establishes a plausible entrance, without establishing its historical position. Gates, inferred garden divisions, planting and front details remain uncertain.
 
 Run the wider private registered comparison with the same licensed inputs. The street sample chooses the first, middle and last entries in address order within each group. Add `--highlights` for the middle entries alone. Unsampled addresses retain their registered overhead comparison.
 
@@ -168,4 +168,10 @@ The short path on the blue stretch reaches the single low step. The extra path a
 
 At 4, extending the entire west wall toward the edge of the photographed roof obstructed the walking line. The wall stays inside the roof with a wider verge overhang. The tree and the edge of the extension limit the overhead comparison. At 6, the roof ridge shifts 0.9 m toward the rear. The separately mapped way 51103382 left a strip only 0.69 m deep after footprint fitting. It projected through the roof and generated another entrance. The 2025 image shows a single roof here. The placement inventory keeps this ID as part of 51103336. The geometry check verifies that the fitted strip lies within that roof and that the other collision polygons agree with the reference. The full extent and paving of the yard, the obscured window bays and the change since the 2024 photograph remain open questions.
 
-Duklianska has six individual house layouts, 23 template houses and the hall. The 2026 inventory has 1,290 regional templates. Five placement records change from 9417acc including the absorbed strip. The other 1,709 placements and all 210 records for 1955 agree. The village approach network outside Duklianska has 765 thresholds serving 704 buildings. Duklianska has its own 28 entrance paths, including the hall.
+At b5cf1af Duklianska had six individual house layouts, 23 template houses and the hall. The 2026 inventory then had 1,290 regional templates. Five placement records change from 9417acc including the absorbed strip. The other 1,709 placements and all 210 records for 1955 agree. The village approach network outside Duklianska has 765 thresholds serving 704 buildings. Duklianska has its own 28 entrance paths, including the hall.
+
+## Duklianska 29, 30 and 32
+
+[Three more layouts](../../../../places/sk/localities/zborov/survey.md#duklianska-29-30-and-32) bring the street to nine individually assembled houses, 20 template houses and the hall. The regional export has 1,287 modern template placements. Only these three of 1,714 modern records changed from b5cf1af. All 210 records for 1955 agree.
+
+The overhead check shows the short porch at 29 and the long covered end at 30. The fitted roof at 30 stops short of the southern edge in the image. At 32 the panel-like area behind the roof remains unresolved. Check the garage and side access there on the ground. The street photographs leave the three entrances uncertain.

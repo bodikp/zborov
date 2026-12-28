@@ -34,7 +34,8 @@ Use a Draft 2020-12 validator for individual files. Run `npm run check:records` 
 
 For a finished, reviewed subject keep its manifest beside the following records.
 
-- [brief.md](../assets/brief.md) describes what someone should experience, its scope, era, viewing distance and [target](quality.md#quality-goals). Keep it short.
+- Assets and landmarks use [brief.md](../assets/brief.md) for scope, era, viewing distance and [quality goals](quality.md#quality-goals).
+- Each world requires [target.md](../../reconstruct-settlement/SKILL.md#world-target) for the intended visit, extent, property treatments, quality goals and validation evidence, plus [asset-needs.md](../../reconstruct-settlement/SKILL.md#asset-needs) for the assembly agent’s evidence-linked findings for that place and era.
 - [evidence.json](../../research-evidence/references/records.md#selection-for-an-asset-or-world) cites the selected evidence. Keep detailed findings and uncertainties in linked notes.
 - [review.md](../../review-reconstruction/assets/review.md) summarizes the [current decision](../../review-reconstruction/references/assessment.md) and links earlier trials. Scope findings to the revision actually inspected.
 

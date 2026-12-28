@@ -154,11 +154,12 @@ function currentAccess(){
    if(p.layout?.side){
      const {sign:hand,gate,aroundCorner}=p.layout.side
      const corner=lotPoint(p,hand*(p.w/2+1.65),p.d/2+1.2)
-     const stops=[station(gate,6.58)]
+     const setback=sign>0?6.58:-4.35
+     const stops=[station(gate,setback)]
      if(aroundCorner)stops.push(corner)
      const offset=Math.max(1.45,p.layout.side.steps*.31+.57+1.12)
      stops.push(lotPoint(p,hand*(p.w/2+offset),p.layout.side.v),[u,v])
-     add([gate-.76,gate+.76,6.58],1.04,ribbon(stops,sign,1.04).slice(1),n)
+     add([gate-.76,gate+.76,setback],1.04,ribbon(stops,sign,1.04).slice(1),n)
      continue
    }
    const normal=[Math.sin(p.a),Math.cos(p.a)]

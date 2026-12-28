@@ -60,6 +60,6 @@ In a hypothetical `worlds/sk/example/1955/world.json` the gate pair supplies pla
 }
 ```
 
-The scene needs no verdict. The gate review might report a hinge intersecting its post at the widest setting. The world brief could target A1/R2/C1. A world reviewer might find the western entrance easy to reach and the eastern one blocked by a ditch. They can explain the difference directly in `review.md` without defining two areas or rescoring the hinge.
+The scene needs no verdict. The gate review might report a hinge intersecting its post at the widest setting. The world’s `target.md` could specify A1/R2/C1. A world reviewer might find the western entrance easy to reach and the eastern one blocked by a ditch. They can explain the difference directly in `review.md` without defining two areas or rescoring the hinge.
 
 For a larger example, review one dated Makovica Castle asset as a whole. Use findings from the gate, wards and roofs to explain the decision and any unseen parts. When the castle is placed in a world, compare its skyline against the ridge and walk up to the gate. The world reviewer may discuss the approach and the village separately.

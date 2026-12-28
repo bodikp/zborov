@@ -42,7 +42,8 @@ test('assets and worlds own reviews, and scenes resolve their implementations an
     if(type==='scene'){
       assert(existsSync(new URL('../'+state.record.entry.split('#')[0],import.meta.url)),state.record.id);
     }else{
-      for(const file of ['brief.md','review.md'])assert(existsSync(join(state.folder,file)),join(state.folder,file));
+      const required=type==='world'?['target.md','asset-needs.md','review.md']:['brief.md','review.md'];
+      for(const file of required)assert(existsSync(join(state.folder,file)),join(state.folder,file));
     }
     // Keep checking historical scene citations when present.
     const selection=join(state.folder,'evidence.json');

@@ -1,7 +1,7 @@
 // Street assembly from the original survey, before the village solver
 // substitutes authored shapes. Dimensions and stationing are in EPSG 8353.
 import {ShapeUtils,Vector2} from 'three'
-import {frame,facade,roof,downpipe} from '../../assets/architecture/components.js'
+import {frame,facade,roof,downpipe,dormer} from '../../assets/architecture/components.js'
 import {H,pavedHeight} from './land.js'
 import {at} from './atlas.js'
 
@@ -70,7 +70,7 @@ const aerial={
  16:['hip'],17:['hip'],18:['hip'],19:['hip'],
  21:['end',9.1,18.7,-.5,-2.3],22:['end',9.3,17.5,-.7,-.6],23:['hip',8.8,13.6],
  26:['end',9,20,1.9,0],27:['hip',14.1,10.45,.9,-.55],28:['wing',11.6,10.6,0,.8,0],
- 29:['eaves',16.8,7.05,0,.58],30:['hip'],32:['end',8.1,11.4,0,.45],33:['eaves'],
+ 29:['row',16.8,7.05,0,.58],30:['row',9.2,9.82,.79,0],32:['row',8.1,11.4,0,.45],33:['eaves'],
  35:['hip'],36:['wing',13,11.8,0,-.6,0]
 }
 // PX-07 and adjacent frames, looking southwest. The openings run
@@ -94,7 +94,20 @@ const row={
     stacks:[.34,.63],side:{sign:1,v:-.9,steps:6,gate:268,hood:true}},
  8:{views:['PX-e3f7f6e4','PX-05'],color:0xe4ad83,foot:0x886d5e,
     base:1.87,eave:4.44,pipes:true,windows:[[.18,1.22,1.91,1.41,.12],[.51,1.22,1.91,1.41,.17],[.84,1.22,1.91,1.41,.92]],
-    stacks:[.33,.72]}
+    stacks:[.33,.72]},
+ // The yellow end wall is visible across the bend. The front openings
+ // and the landing beneath the short roof extension are inferred.
+ 29:{views:['PX-4c3e6028','PX-df813eef','PX-06'],color:0xe5c773,foot:0x817769,
+    base:.46,eave:3.35,cover:'clay',door:.42,porch:4.7,frame:0x845338,
+    windows:[[.13,1.49],[.27,1.16],[.64,1.63],[.83,1.63]],rear:[[.21,.46,1.49,.91]],stacks:[.51]},
+ 30:{views:['PX-06','PX-10e4c365','PX-6a6d6efd'],color:0xe6ad88,foot:0x8c7361,
+    base:.43,eave:3.74,frame:0x423634,trimColor:0xffe1bf,veranda:2.45,
+    windows:[[.27,1.66,1,1.61],[.74,1.68,1,1.61]],dormers:[.27,.74],stacks:[.02,.53],
+    side:{sign:-1,v:2.3,steps:2,gate:178}},
+ 32:{views:['PX-01a205b8','PX-963097d3'],color:0xc9ad89,foot:0x573b31,
+    base:.47,eave:3.49,frame:0x674639,cover:'clay',pipes:true,
+    windows:[[.26,1.22,1.04,1.45],[.73,1.26,1.04,1.45]],stacks:[.64],
+    side:{sign:-1,v:1.3,steps:1,gate:135}}
 }
 for(const p of properties.values()){
  // Keep the street wall fixed when extending paired roofs over the
@@ -119,7 +132,7 @@ for(const p of properties.values()){
    const layout=row[p.number],eave=layout.eave??3.4
    const source=aerial[p.number].length>1?'orthophoto-2025/':'OSM/'
    const house={id,width:w,depth:d,tone:(r<<16)+(g<<8)+b,origin:{tone:'roof25/'+id,width:source+id},
-     finishes:{roof:'standing',wall:layout.boards?'boards':'render',frame:layout.frame?'painted':'white',plinth:'concrete'}}
+     finishes:{roof:layout.cover??'standing',wall:layout.boards?'boards':'render',frame:layout.frame?'painted':'white',plinth:'concrete'}}
    Object.assign(p,{house,family,layout,eave,rise:height-eave})
    continue
  }
@@ -222,9 +235,10 @@ function buildRow(p,batch,floor){
  })
  const front=t.at(0,0,d/2),back=t.at(0,0,-d/2,Math.PI)
  const style={wall:'render',color:f.color,base:f.base,foot:f.foot,skirt:'render',
-   trim:f.color,frame:f.frame??0xebe8e1,detail:true,seed:p.id}
- const openings=f.windows.map(([u,width,sill=.95,h=1.38,blind=0])=>({x:(u-.5)*w,y:sill+h/2,w:width,h,blind,
+   trim:f.trimColor??f.color,frame:f.frame??0xebe8e1,detail:true,seed:p.id}
+ const lights=windows=>windows.map(([u,width,sill=.95,h=1.38,blind=0])=>({x:(u-.5)*w,y:sill+h/2,w:width,h,blind,
    divisions:width>1?[.5]:[],sill:0xd4d0c4}))
+ const openings=lights(f.windows)
  let entrance
  if(f.door!=null){
    const x=(f.door-.5)*w
@@ -232,9 +246,13 @@ function buildRow(p,batch,floor){
    front.box('ashlar',0xb6ae9c,x,.027,.05,1.22,.226,.58)
    entrance={point:front.point(x,.14,-.22),apron:front.point(x,0,.34)}
    downpipe(front,w/2-.11,eave,.36)
+   if(f.porch){
+     front.box(house.finishes.roof,house.tone,x,2.78,.94,f.porch,.16,2.22)
+     for(const sign of [-1,1])front.box('boards',0x704c37,x+sign*(f.porch/2-.22),1.16,1.82,.15,3.12,.15)
+   }
  }
  facade(front,w,floor,eave,openings,{...style,wall:house.finishes.wall})
- facade(back,w,floor,eave,[-.25,.25].map(u=>({x:u*w,y:1.62,w:1.25,h:1.36})),style)
+ facade(back,w,floor,eave,f.rear?lights(f.rear):[-.25,.25].map(u=>({x:u*w,y:1.62,w:1.25,h:1.36})),style)
  const other=properties.get(p.pair)
  const ridge=f.ridge??0,over=f.over??.3
  const outer=other?Math.sign((p.x-other.x)*cos(p.a)-(p.z-other.z)*sin(p.a)):0
@@ -247,8 +265,23 @@ function buildRow(p,batch,floor){
      [[-d/2,eave,0],[d/2,eave,0],[-end*ridge,eave+rise,0]])
    if(f.pipes)downpipe(front,end*(w/2-.11),eave,over+.06)
  }
- roof(t,{length:w,depth:d,front:eave,peak:eave+rise,ridge,trimEnds:other?0:f.trim??.19,ends:!other,
-   over,cover:house.finishes.roof,tone:house.tone,folds:p.id})
+ const extension=f.veranda??0
+ if(extension){
+   const x=-w/2-extension+.27
+   for(const z of [-1,1]){
+     t.box('render',f.color,-w/2-extension/2,eave-.24,z*(d/2-.18),extension,.47,.36)
+     t.box('render',f.color,x,(eave-.6)/2,z*(d/2-.18),.42,eave+.6,.42)
+   }
+   t.box('render',f.color,x,eave-.24,0,.42,.47,d)
+   t.polygon('render',f.color,[[x,eave,-d/2],[x,eave,d/2],[x,eave+rise,0]])
+ }
+ roof(t.at(-extension/2,0,0),{length:w+extension,depth:d,front:eave,peak:eave+rise,ridge,trimEnds:other?0:f.trim??.19,ends:!other,
+   over,cover:house.finishes.roof,tone:house.tone,folds:f.cover?false:p.id})
+ for(const u of f.dormers??[])for(const side of [-1,1]){
+   const slope=rise/(d/2+over),inset=1.11,h=1.89,width=2.25
+   const g=t.at((u-.5)*w,eave+inset*slope,side*(d/2+over-inset),side===1?0:Math.PI)
+   dormer(g,{w:width,h,slope,run:(h+width*.36)/slope,style,cover:house.finishes.roof,tone:house.tone})
+ }
  for(const u of f.stacks){
    const x=(u-.5)*w,peak=eave+rise
    t.box('courses',0x986d58,x,peak+.14,ridge,.52,1.24,.54)

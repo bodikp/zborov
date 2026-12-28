@@ -21,7 +21,7 @@ Use the [layout and schemas](references/deliverables.md) when saving records. Ke
 
 ## Quality goals
 
-The brief describes the experience, scope and [target levels](references/quality.md#quality-goals). For a town visit, the [world brief](../reconstruct-settlement/SKILL.md#world-brief) sets the current goal for that place and era. Name the landmarks and custom properties, state what happens to every remaining property and explain how to validate the result. Inspect selectively during construction. [Review](../review-reconstruction/SKILL.md) a complete asset or a world for one place and era when making a quality claim.
+Use `brief.md` for an asset and [target.md](../reconstruct-settlement/SKILL.md#world-target) for a place and era. Describe the experience, scope, [quality goals](references/quality.md#quality-goals) and validation evidence. For a world, name the landmarks, custom properties and remaining template coverage. Keep [asset-needs.md](../reconstruct-settlement/SKILL.md#asset-needs) beside the target. Inspect selectively during construction. [Review](../review-reconstruction/SKILL.md) a complete asset or a world for one place and era when making a quality claim.
 
 ## Resume or share work
 
