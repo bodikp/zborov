@@ -13,10 +13,15 @@ function grain() {
   const pores=Array.from({length:n},random);
   for(let y=0;y<n;y++) for(let x=0;x<n;x++){
     const u=x*tau/n, w=y*tau/n;
-    const r=y+3*Math.sin(u+2*w)+1.5*Math.sin(3*u+w)+8*Math.sin(w);
+    // Curl fibres around knots and expose dark checks along the growth rings.
+    const dx=2*Math.sin((u-2.25)*.5),dy=2*Math.sin((w-2.93)*.5);
+    const knot=Math.exp(-22*dx*dx-4*dy*dy);
+    const r=y+18*knot*Math.sin(5*dy)+3*Math.sin(u+2*w)+1.5*Math.sin(3*u+w)+8*Math.sin(w);
     const ring=Math.sin(r*tau/32+.7*Math.sin(r*tau/64));
-    const a=215+16*ring-36*Math.pow(Math.abs(ring),14)+34*(pores[Math.floor(r+n)%n]-.5)+30*(random()-.5);
-    pixels.set([a,a,a,255],4*(y*n+x));
+    const stain=11*Math.cos(u+2*w)+5*Math.sin(6*u+5*w)+8*Math.sin(w+3*u);
+    const check=Math.max(0,Math.sin(w*61+.9*Math.sin(2*u))-.96)*690*Math.max(0,Math.cos(2*u+w));
+    const a=209+stain-62*knot-check+16*ring-36*Math.pow(Math.abs(ring),14)+34*(pores[Math.floor(r+n)%n]-.5)+30*(random()-.5);
+    pixels.set([Math.min(255,a),Math.min(255,a-3*knot),Math.min(255,a-12*knot),255],4*(y*n+x));
   }
   const map=new T.DataTexture(pixels,n,n);
   map.wrapS=map.wrapT=T.RepeatWrapping;
@@ -37,12 +42,31 @@ export function vehicle(key){
   const rubber=finish(0x242321,.86), enamel=finish(0x153737,.32,.42);
   const brass=finish(0xc59851,.38,.68), leather=finish(0x743e24,.54);
   const map=key==='roadster'?null:grain();
-  const wood=[0xc38a51,0xb88553,0xab7446,0xad845c].map(c=>finish(c,.85,0,map));
+  const wood=[0xb29872,0xb59974,0x997e5e,0xa48a67].map(c=>finish(c,.85,0,map));
   let count=0;
   function part(g,m,p,rotation){
     if(g.index)g=g.toNonIndexed();
+    // Exposure lightens high faces. Old iron has a dark core, rust along
+    // seams and polished contact edges. Bake variation for portable glTF.
     if(rotation)g.applyQuaternion(rotation);
     g.translate(...p);
+    const pos=g.attributes.position,norm=g.attributes.normal;
+    const colors=new Float32Array(pos.count*3);
+    for(let i=0;i<pos.count;i++){
+      const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
+      const patch=.5+.5*Math.sin(13*x+6*y+11*z+Math.sin(30*y+4*z));
+      const fleck=.5+.5*Math.sin(245*x+28*y+92*z);
+      const wet=Math.max(0,1-y/.39)*(.38+.62*patch);
+      const sky=Math.max(0,norm.getY(i));
+      const tone=.82+.12*patch+.06*sky-.43*wet;
+      const rust=m===iron?(.18+.57*patch+.25*fleck)**3:0;
+      const dust=m===rubber?.095*wet:0;
+      const values=m===iron?[tone+.53*rust,tone-.07*rust,tone-.35*rust]:
+        [tone+dust,tone+dust*.77,tone+dust*.54-.057*wet];
+      colors.set(values.map(c=>Math.max(0,Math.min(1,c))),i*3);
+    }
+    g.setAttribute('color',new T.BufferAttribute(colors,3));
+    m.vertexColors=true;
     if(!batches.has(m))batches.set(m,[]);
     batches.get(m).push(g);
   }
@@ -59,7 +83,13 @@ export function vehicle(key){
   }
   function rod(a,b,r,m=iron,end=r){
     const d=v(b).sub(v(a));
-    part(new T.CylinderGeometry(end,r,d.length(),16),m,v(a).lerp(v(b),.5).toArray(),orient([0,1,0],d));
+    const g=new T.CylinderGeometry(end,r,d.length(),16);
+    if(m.map){
+      const p=g.attributes.position,uv=g.attributes.uv;
+      for(let i=0;i<p.count;i++)uv.setXY(i,p.getY(i)*.58+count*.131,(p.getX(i)+p.getZ(i))*2.5+count*.339);
+      count++;
+    }
+    part(g,m,v(a).lerp(v(b),.5).toArray(),orient([0,1,0],d));
   }
   function oval(p,x,y,z,m){part(new T.SphereGeometry(1,24,12).scale(x,y,z),m,p)}
   function ring(p,r,t,m){part(new T.TorusGeometry(r,t,12,80),m,p)}
@@ -74,6 +104,12 @@ export function vehicle(key){
     };
     band(r-.062,r-.009,.027,wood[2]);
     band(r-.01,r,.031,iron);
+    // Segments of the wooden felloe meet between pairs of spokes.
+    for(let i=0;i<6;i++){
+      const a=(i+.25)*tau/6;
+      const seam=d=>[x+d*Math.cos(a),r+d*Math.sin(a),z+s*.027];
+      rod(seam(r-.061),seam(r-.011),.0019,iron);
+    }
     rod(at(-.102),at(.102),.085,wood[0],.06);
     for(const d of [-.081,.077])rod(at(d-.013),at(d+.013),d<0?.085:.069,iron);
     rod(at(.102),at(.122),.041,iron);
@@ -109,16 +145,22 @@ export function vehicle(key){
         // Flared removable ladder sides, each seated on two projecting bolsters.
         for(const [x] of axles){
           if(s===1)board([x,H-.047,-.69],[x,H-.047,.69],.05,.076);
-          board([x,H-.05,s*.507],[x,H+.754,s*.762],.064,.058);
+          board([x,H-.05,s*.507],[x,H+.897,s*.807],.064,.058);
+          board([x,H-.068,s*.399],[x,H+.374,s*.63],.046,.048);
+          for(const y of [.034,.758]){
+            const z=s*(.507+(y+.05)*.317);
+            rod([x,H+y,z-s*.046],[x,H+y,z+s*.044],.012);
+            oval([x,H+y,z+s*.048],.017,.017,.006,iron);
+          }
         }
         for(const y of [0,.72]){
           const z=s*(B+y*.42);
           board([-L-.13,H+y+.052,z],[L+.13,H+y+.052,z],.073,.066);
           for(const x of [-1.58,-1,1,1.58])board([x-.027,H+y+.052,z],[x+.027,H+y+.052,z],.079,.072,iron);
         }
-        for(let i=-6;i<=6;i++){
-          const x=i*.24;
-          rod([x,H+.05,s*B],[x+.06,H+.78,s*(B+.302)],.023,wood[(i+6)%4],.019);
+        for(let i=-5;i<=5;i++){
+          const x=i*.289;
+          rod([x,H+.05,s*B],[x+.163,H+.78,s*(B+.302)],.023,wood[(i+6)%4],.019);
         }
         board([.96,.55,s*.34],[1.88,.52,0],.068,.068);
       }else{
@@ -131,12 +173,21 @@ export function vehicle(key){
           board([x,H-.074,s*.365],[x,H+.419,s*.365],.043,.044,iron);
           for(let i=0;i<3;i++)oval([x,H+.084+i*.128,s*.386],.011,.011,.005,steel);
         }
+        // Heel brace, grip ferrule and narrow straps at the shaft roots.
+        board([-.545,.089,s*.23],[-.25,.421,s*.23],.028,.036);
+        board([-.408,.425,s*.23],[-.32,.425,s*.23],.101,.095,iron);
+        board([.342,.425,s*.23],[.414,.451,s*.233],.07,.071,iron);
+        rod([1.487,.83,s*.286],[1.519,.835,s*.286],.029,iron);
         board([.34,.425,s*.23],[1.52,.84,s*.286],.052,.05);
         rod([1.49,.83,s*.286],[1.73,.865,s*.286],.026,wood[1]);
         board([-.47,.427,s*.23],[-.56,.0055,s*.23],.051,.051);
       }
     }
     if(big){
+      // Iron turntable and kingpin connect the front bolster to the pole.
+      part(new T.TorusGeometry(.177,.016,10,48).rotateX(tau/4),iron,[1,.551,0]);
+      rod([1,.411,0],[1,.698,0],.028,iron);
+      for(const x of [1.31,2.92])board([x-.041,.54-(x-1.041)*.187,0],[x+.041,.54-(x-.959)*.187,0],.085,.091,iron);
       board([1,.54,0],[3.59,.055,0],.077,.082);
       rod([3.39,.093,0],[3.61,.0542,0],.055);
       part(new T.TorusGeometry(.057,.012,10,32).rotateX(Math.PI/2),iron,[3.65,.05,0]);
@@ -229,7 +280,35 @@ export function vehicle(key){
     ring([0,.292,.058],.094,.009,steel);
     ring([-.46,.35,.058],.041,.005,iron);
     for(let j=0;j<5;j++)rod([0,.292,.058],[.093*Math.cos(j*tau/5),.292+.093*Math.sin(j*tau/5),.058],.006,steel);
-    for(const s of sides)rod([-.46,.35+s*.043,.058],[0,.292+s*.1,.058],.004,iron);
+    // Roller chain at half-inch pitch, with tangent runs on both sprockets.
+    const left=[-.46,.35,.058],right=[0,.292,.058];
+    const span=v(right).sub(v(left)),angle=Math.atan2(span.y,span.x);
+    const delta=Math.acos((.043-.1)/span.length());
+    const point=(p,r,a)=>[p[0]+r*Math.cos(a),p[1]+r*Math.sin(a),p[2]];
+    const links=(a,b)=>{
+      const n=Math.round(v(a).distanceTo(v(b))/.0127);
+      rod(a,b,.0027,iron);
+      for(let i=0;i<n;i++){
+        const q=v(a).lerp(v(b),i/n);
+        rod([q.x,q.y,.054],[q.x,q.y,.062],.0025,steel);
+      }
+    };
+    for(const t of sides)links(point(left,.043,angle+t*delta),point(right,.1,angle+t*delta));
+    for(const [p,r,start,sweep] of [[left,.043,angle+delta,tau-2*delta],[right,.1,angle-delta,2*delta]]){
+      arc(p,r,.003,iron,start,sweep);
+      const n=Math.round(tau*r/.0127);
+      for(let i=0;i<n;i++)rod(point(p,r-.006,tau*i/n),point(p,r+.001,tau*i/n),.003,steel);
+    }
+    // Saddle rivets, tyre valves and textured grip ends.
+    for(const t of sides){
+      for(let i=0;i<4;i++)oval([-.281+i*.023,.971,t*(.051+.02*Math.sin(i*.7))],.004,.004,.004,brass);
+      for(let i=0;i<9;i++)ringGrip(t,i);
+    }
+    function ringGrip(t,i){
+      const a=[.343-i*.01,1.059,t*(.241+i*.001)];
+      rod(a,[a[0]-.002,a[1],a[2]],.018,rubber);
+    }
+    for(const x of [-.46,.616])rod([x,.039,0],[x,.066,0],.0035,brass);
     rod([-.31,.33,-.04],[-.365,.005,-.213],.007,iron);
   }
 }
