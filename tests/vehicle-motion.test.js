@@ -55,3 +55,41 @@ for(const [key,scale] of Object.entries({ro:1,rto:1,tr14:1,c734:1,s1203:.68,wago
     car.wheels.forEach((w,i)=>near(w.joint.rotation.z,end[i]));
   });
 }
+
+test('carriage shafts and front wheels follow the same steering pivot',()=>{
+  const c=rig('carriage',course(.42));
+  const steer=c.joints.axle;
+  assert.ok(steer.children.some(m=>m.material?.name==='ash'&&m.userData.joint==='axle'));
+  for(const t of [0,17.5,40,62.5,72]){
+    const p=c.drive(t);
+    near(steer.rotation.y,-p.steer);
+    for(const {joint,b} of c.wheels){
+      assert.equal(joint.parent,b?steer:c.body);
+      near(joint.rotation.y,0);
+    }
+  }
+});
+
+test('RO entrance pairs stay hinged and retract toward the jambs',()=>{
+  const c=rig('ro',course());
+  const leaves=new Map();
+  for(const mesh of c.body.children){
+    const id=mesh.userData.joint;
+    if(id?.startsWith('Doors:'))leaves.set(id,mesh);
+  }
+  const ordered=[...leaves.entries()].map(([id,mesh])=>{
+    const [,,angle,x,,z,fold]=id.split(':');
+    return {mesh,x:+x,z:+z,mid:+x-(+fold)/2,angle:+angle};
+  }).sort((a,b)=>a.mid-b.mid||b.angle-a.angle);
+  assert.equal(ordered.length,8);
+  for(const t of [0,.33,.67,1]){
+    c.kit.set('Doors',t);
+    for(let i=0;i<ordered.length;i+=2){
+      const [a,b]=ordered.slice(i,i+2);
+      const hinge=new Vector3((a.x+b.x)/2,1,a.z);
+      const at=(p,v)=>v.clone().applyQuaternion(p.mesh.quaternion).add(p.mesh.position);
+      near(at(a,hinge).distanceTo(at(b,hinge)),0);
+      if(t)assert.ok(at(a,hinge).z<a.z);
+    }
+  }
+});

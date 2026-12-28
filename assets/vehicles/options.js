@@ -17,7 +17,7 @@ export function equipment(body){
   for(const mesh of body.children){
     if(!mesh.material)continue;
     materials.add(mesh.material);
-    const [label,axis,v,x,y,z]=(mesh.userData.joint??'').split(':');
+    const [label,axis,v,x,y,z,fold]=(mesh.userData.joint??'').split(':');
     if(!axis||label==='wheel')continue;
     const pivot=new T.Vector3(+x,+y,+z);
     add(label,t=>{
@@ -25,6 +25,7 @@ export function equipment(body){
       if(axis==='slide'){mesh.position.set(+v*t,0,+z*.127*Math.min(1,t*6));return}
       mesh.rotation[axis]=+v*t;
       mesh.position.copy(pivot).applyEuler(mesh.rotation).negate().add(pivot);
+      if(fold)mesh.position.x+=Number(fold)*(Math.cos(mesh.rotation.y)-1);
     });
   }
   const paint=[];

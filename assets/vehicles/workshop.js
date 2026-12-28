@@ -379,7 +379,24 @@ export function buildVehicle(key,moving=false){
         oval(.419,1.669,s*.503,.037,.027,.037,gold);
         for(const x of [-1.222,-.821])rod([x,1.063,s*.447],[x,1.266,s*.692],.015,steel);
       }
-      rod([-.408,2.046,-.579],[-.408,2.046,.579],.017,hide);
+      const lip=Array.from({length:17},(_,i)=>V([-.408,2.046+.061*(1-((i-8)/8)**2),(i-8)*.072]));
+      part(new T.TubeGeometry(new T.CatmullRomCurve3(lip),22,.016,8),hide);
+      for(const s of sides){
+        rod([1.22,1.17,s*.382],[1.417,1.547,s*.396],.015,steel);
+        for(const x of [f,b]){
+          joint=suspension(x);
+          rod([x-.49,.74,s*.366],[x-.437,.688,s*.366],.022,steel);
+          for(let j=0;j<3;j++){
+            const pts=Array.from({length:13},(_,i)=>{
+              const u=(i-6)/6;
+              return V([x+.448*u,.727+.077*(1-u*u)-j*.013,s*.365]);
+            });
+            part(new T.TubeGeometry(new T.CatmullRomCurve3(pts),14,.009,6),steel);
+          }
+        }
+        joint='';
+      }
+      rod([1.417,1.547,-.396],[1.417,1.547,.396],.022,wood);
     }else if(type==='gig'){
       box(0,deck,0,L,.14,W-.43,paint,.05);
       chair(0,deck+.23,0,W-.58);
@@ -718,7 +735,8 @@ export function buildVehicle(key,moving=false){
     const inset=x=>.094*(Math.max(0,Math.abs(x)-l+.324)/.324)**2;
     function shoulder(x,y){
       const v=Math.min(1,Math.max(0,(y-y0)/(waist-y0)));
-      const ridge=(suv?.024:.012)*Math.exp(-((v-.815)**2)*280);
+      const ridge=estate?.021*Math.exp(-((v-.831)**2)*650)-.016*Math.exp(-((v-.463)**2)*38)
+        :(suv?.024:.012)*Math.exp(-((v-.815)**2)*280);
       return d-inset(x)+ridge+(classic?.069:van?.024:.039)*Math.sin(pi*v)-.059*(1-v)**4;
     }
     const lower=x=>Math.max(y0,...[f,b].map(v=>Math.abs(x-v)<r+.041?r+Math.sqrt((r+.041)**2-(x-v)**2):y0));
@@ -819,7 +837,14 @@ export function buildVehicle(key,moving=false){
         }
         face(paint,point(head,waist),point(hood,waist),point(roofF,belt,highZ));
       }
-      rod(point(hood,waist),point(roofF,belt,highZ),.043,paint);
+      if(estate){
+        surface(paint,28,9,(u,v)=>[
+          hood-rake*u+(v-.5)*(.153-.046*u),
+          waist+(belt-waist)*u+.007*Math.sin(pi*v),
+          s*(d+(highZ-d)*u+.029*Math.sin(pi*v))
+        ]);
+        rod(point(hood,waist),point(roofF,belt,highZ),.023,black);
+      }else rod(point(hood,waist),point(roofF,belt,highZ),.043,paint);
       rod(point(head-.05,waist),point(head-.15,waist+.076,w+.082),.019,black);
       oval(head-.148,waist+.083,s*(w+.095),.083,.061,.112,paint);
       if(van){
@@ -879,7 +904,12 @@ export function buildVehicle(key,moving=false){
         rod([back-.064,waist-.646,0],[roofB-.071,H-.049,0],.011,black);
         for(const z of sides)for(const y of [.667,1.834])box(back-.117,y,z*(d-.101),.116,.084,.207,steel,.024);
       }
-      for(const s of sides)rod([back,waist,s*d],[roofB,H-.063,s*highZ],.071,paint);
+      for(const s of sides){
+        if(estate){
+          surface(paint,18,8,(u,v)=>[back+lean*u-.102*(1-v),
+            waist+(H-.057-waist)*u,s*(d+(highZ-d)*u-.103*(1-v)**2+.021*Math.sin(pi*v))]);
+        }else rod([back,waist,s*d],[roofB,H-.063,s*highZ],.071,paint);
+      }
       surface(paint,16,18,(u,v)=>{
         const z=v*2-1;
         return [-l+u*stern,waist-.116*(1-u)**3+.032*(1-z*z),z*(d-inset(-l+u*stern))];
@@ -1004,25 +1034,31 @@ export function buildVehicle(key,moving=false){
       })[key]??[.205,bus?.415:.16,y];
       const lampZ=w-.125-lampW/2;
       if(key==='octavia'){
-        box(-l-.008,.817,s*.622,.094,.198,.357,red,.033);
-        box(-l-.055,.813,s*.571,.014,.102,.231,black,.007);
-        box(-l-.066,.815,s*.568,.012,.051,.222,lamp,.005);
-        box(-l+.066,.801,s*.778,.22,.129,.047,red,.023);
-        box(-l+.034,.322,s*.738,.107,.167,.097,paint,.038);
-        if(s<0){
-          box(-l+.022,.297,0,.143,.137,W-.242,black,.063);
-          continue;
+        // Recess the lamp into a painted return. Keep the clear strip
+        // on the same curved backing as the red outer lens.
+        const tail=(u,v,h=0)=>[-l+.036+.041*u*u-h,
+          .704+.036*u+v*(.174-.016*u),s*(.448+.363*u)];
+        surface(paint,24,8,(u,v)=>[-l+.023+.184*v,.703+.158*u,s*(.399+.41*u)]);
+        surface(paint,24,8,(u,v)=>[-l+.032+.238*v,.863-.058*u+.066*v,s*(.396+.413*u)]);
+        surface(red,26,10,(u,v)=>tail(u,v,.051));
+        for(const q of [0,1]){
+          surface(red,26,4,(u,v)=>tail(u,q,.052-.123*v));
+          surface(red,12,4,(u,v)=>tail(q,u,.052-.154*v));
         }
+        surface(black,16,3,(u,v)=>tail(u*.643,.234+.552*v,.055));
+        surface(lamp,16,3,(u,v)=>tail(u*.59,.364+.261*v,.059));
+        box(-l+.034,.322,s*.738,.107,.167,.097,paint,.038);
+        if(s<0)box(-l+.022,.297,0,.143,.137,W-.242,black,.063);
+        else{
+          box(l+.033,.511,0,.023,.131,.54,black,.01);
+          box(l+.046,.511,0,.014,.107,.511,canvas);
+        }
+        continue;
       }
       box(-l+.011,lampY,s*lampZ,.093,lampH,lampW,red,.032);
       box(-l-.039,lampY+.009,s*lampZ,.014,.034,lampW*.83,classic?orange:lamp);
       for(const j of [-1,1])box(-l-.039,lampY+lampH*.278*j,s*lampZ,.009,.012,lampW*.81,red);
       const by=truck||bus?.523:trailer?.571:van&&s===1?.443:.291;
-      if(key==='octavia'&&s===1){
-        box(l+.033,.511,0,.023,.131,.54,black,.01);
-        box(l+.046,.511,0,.014,.107,.511,canvas);
-        continue;
-      }
       box(s*(l-.045),by,0,.158,.17,W-.165,classic||tour?bright:black,.064);
       if(s===-1&&!classic&&!tour&&!truck&&!bus&&!trailer)continue;
       box(s*(l+(van?.074:.042)),by+.04,0,.014,.108,.495,canvas);

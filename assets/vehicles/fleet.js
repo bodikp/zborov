@@ -347,7 +347,10 @@ export function motorVehicle(key,moving=false){
         const count=ro?4:2;
         for(let j=0;j<count;j++){
           const x=l+(h-l)*j/count,z=l+(h-l)*(j+1)/count;
-          section=["Doors","y",j%2?1.31:-1.31,j%2?z:x,0,W].join(":");
+          // The two inner leaves slide toward their respective jambs.
+          section=ro?['Doors','y',j%2?-1.41:1.41,j%2?z:x,0,W+.038,
+            j===1?2*(z-x):j===2?-2*(z-x):0].join(':')
+            :['Doors','y',j%2?1.31:-1.31,j%2?z:x,0,W].join(':');
           const doorBase=trolley?.532:bottom;
           // Cut the apertures through the skins so the entrance rails remain visible.
           const mid=(x+z)/2;
