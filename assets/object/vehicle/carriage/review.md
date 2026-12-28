@@ -1,5 +1,5 @@
 ---
-revision: 2b456dbe
+revision: b3dc97a8
 achieved:
   accuracy: null
   realism: null
@@ -14,6 +14,14 @@ comparisons:
 [Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
 Use the Victoria images for the tub, seating, canopy and suspension. The earlier motorised derivative has little bearing on these parts.
+
+## Driver’s box at b3dc97a8
+
+General judge v1. Returning reviewer familiar with the profile. Examined both unmarked profile renders, the front oblique and the eight-angle sheet before the photographs and earlier renders. Parked 1910 street example. Provisional accuracy 2, coverage 2, realism 2 in Cycles and 1 in WebGL. Steering and access were outside this viewing.
+
+Keep the wider rail and lamp spacing. In the palace oblique the near corner moves from about column 380 to 345 against 340 in the photo. The near lamp agrees better. The board still looks flat and too broad in profile. Check rake and curvature in both views. The leading hood hangs low in the oblique and the step well is shallow. A uniformly dark hood opening remains conspicuous in Cycles. Weak ground contact and flat cloth give the WebGL model a miniature appearance.
+
+The reviewer considered the same exhibit likely from the hood, stay, lamp brackets, swept wings, axles and plinth. There is no inventory number in either image. Neither view verifies the long working shafts. Keep the oblique as supporting evidence.
 
 ## Leading bow at 2b456dbe
 
