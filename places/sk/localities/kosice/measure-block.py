@@ -72,6 +72,11 @@ print('export const trees='+json.dumps(trees,separators=(',',':'))+';')
 # Two west posts and the row across the north approach.
 portals = [nodes[str(i)] for i in [5642509173,5642509174,6553377016,6553377017,6553377018,6553377019]]
 print('export const portalLamps='+json.dumps(portals,separators=(',',':'))+';')
+choir = [nodes[str(i)] for i in [6553391355,6553377052,6551804556,6551804536,
+                                      6551804362,6551804363,6551804364]]
+tram = [nodes[str(i)] for i in [6551804516,6551804495]]
+print('export const tramLamps='+json.dumps(tram,separators=(',',':'))+';')
+print('export const choirLamps='+json.dumps(choir,separators=(',',':'))+';')
 chains = [ways[i] for i in [591076419,591076420,591076421]]
 print('export const churchChains='+json.dumps(chains,separators=(',',':'))+';')
 print('export const rakocziPlaque='+json.dumps(nodes['11553587057'],separators=(',',':'))+';')

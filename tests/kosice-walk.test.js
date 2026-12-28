@@ -35,11 +35,12 @@ test('the walk narrows the shadow map only around the three doorways',()=>{
 });
 
 test('the path clears each lamp post on the two mapped approaches',async()=>{
-  const {portalLamps}=await import('../places/sk/localities/kosice/plan.js');
+  const {portalLamps,choirLamps,tramLamps}=await import('../places/sk/localities/kosice/plan.js');
   assert.equal(portalLamps.length,6);
+  const posts=[...portalLamps,...choirLamps,...tramLamps];
   for(let m=0;m<walkLength;m+=.05){
     const [x,,z]=streetPose(m).eye;
-    for(const [u,v] of portalLamps)assert(Math.hypot(u-x,v-z)>.85);
+    for(const [u,v] of posts)assert(Math.hypot(u-x,v-z)>.85);
   }
 });
 

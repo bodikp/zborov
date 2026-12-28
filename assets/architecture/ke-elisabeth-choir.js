@@ -75,8 +75,9 @@ function support(batch,f,depth,full){
 }
 
 export function upperBay(batch,f,w,withPier){
+  // Keep the glass in front of the outward face of the vault springing.
   recessedBay(f,{width:w,lo:12.02,hi:23.4,sill:14.03,head:21.69,span:Math.min(2.91,w*.574),
-    lights:3,rise:2.382,depth:.417});
+    lights:3,rise:2.382,depth:.364});
   f.pane(stone,pale,0,17.71,-.54,w,11.38);
   cornice(f,w);
   if(withPier)support(batch,elevation(batch,(x,y,z)=>f.point(x+w/2,y,z)),.948,false);

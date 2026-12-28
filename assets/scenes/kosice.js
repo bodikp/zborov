@@ -13,7 +13,7 @@ import {buildElisabeth,elisabeth} from '../architecture/ke-elisabeth.js';
 import {michaelId,buildMichael} from '../architecture/ke-michael.js';
 import {cathedralStone} from '../materials/kosice.js';
 import {civicLibrary} from '../materials/civic.js';
-import {trees,lawns,alzbetina,portalLamps,churchChains} from '../../places/sk/localities/kosice/plan.js';
+import {trees,lawns,alzbetina,portalLamps,choirLamps,tramLamps,churchChains} from '../../places/sk/localities/kosice/plan.js';
 import {houses,westShops} from '../../places/sk/localities/kosice/fronts.js';
 
 export const square={id:'ke-square',en:'Cathedral square',sk:'Hlavné námestie',year:2026,centre:[44,0,-9],size:200};
@@ -78,7 +78,7 @@ function urbanTower(b){
 // Sizes and spacing estimated on the pavement of the 2019 view.
 export const northUrns=[
   [52.55,-34.6,1.06,true],[49.75,-36.95,.995,true],[47.52,-39.45,1.08,true],
-  [59.5,-27.7,.59],[58,-30.8,.88],[52.45,-28.95,.64],[47.95,-28.5,.61],[42.84,-28.48,.57]
+  [66.55,-27.48,.56],[63.33,-27,.57],[59.5,-27.7,.59],[58,-30.8,.88],[52.45,-28.95,.64],[47.95,-28.5,.61],[42.84,-28.48,.57]
 ];
 
 function landscape(b){
@@ -168,11 +168,13 @@ function landscape(b){
   // KE-WM-41185511 and 80649081 show a lower lantern around the
   // entrances than along Alžbetina. Keep the street type below.
   for(const [x,z] of portalLamps)streetLamp(b,x,z,3.19);
+  for(const [x,z] of choirLamps)streetLamp(b,x,z,3.19);
+  for(const [x,z] of tramLamps)streetLamp(b,x,z);
   for(let j=0;j<2;j++)for(let i=0;i<8;i++){
     const z=-91+i*23,x=(j?78:2)+z*.368;
     // The even spacing breaks by the chapel. KE-WM-54777435
     // shows an open foreground across the southeast approach.
-    if((!j&&i===4)||(j&&(i===3||i===5)))continue;
+    if((!j&&i===4)||(j&&i<=5))continue;
     streetLamp(b,x,z);
   }
   b.part(site+'.benches');

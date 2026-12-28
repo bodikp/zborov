@@ -110,11 +110,19 @@ test('choir stair faces follow the mapped plans and carry open lanterns under so
   choirStairs(batch);
   batch.finish(group);
   group.updateMatrixWorld();
-  for(const [x,z,X,Z] of [[62.71,-15.18,62.16,-14.29],[61.52,-4.19,62.41,-4.17]]){
+  for(const [x,z,X,Z] of [[62.71,-15.18,62.16,-14.29],[61.52,-4.19,62.41,-4.17],
+    [62.44,-2.79,61.62,-2.38],[62.91,-3.58,62.44,-2.79]]){
     const inward=new Vector3(z-Z,0,X-x).normalize();
     const probe=y=>new Raycaster(new Vector3((x+X)/2,y,(z+Z)/2)
       .addScaledVector(inward,-.5),inward,0,.9).intersectObject(group);
-    assert(Math.abs(probe(14)[0].distance-.5)<.001);
+    if(x===62.91)for(const height of [9.55,16.94,22.419]){
+      const [hit]=probe(height+.057);
+      assert.match(hit.object.name,/glass$/);
+      assert(Math.abs(hit.distance-.642)<.001);
+    }
+    // The shaft retains the five millimetre bend under the wide lancet.
+    const offset=x===62.44?.005*inward.z:0;
+    assert(Math.abs(probe(14)[0].distance-.5+offset)<.001);
     assert.equal(probe(24).length,0);
     for(const sign of [-1,1]){
       const origin=new Vector3((x+X)/2,24,(z+Z)/2).addScaledVector(inward,.43);

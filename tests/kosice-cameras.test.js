@@ -350,6 +350,17 @@ test('registered sightlines clear neighbouring buildings and the main slopes fol
       assert(jamb.object.name.endsWith(' · carvedStone'));
       assert(back.distance-jamb.distance>.06,side+' has a second face on the reveal');
     }
+    // The plaster at the springing protruded through the lower panes
+    // of two adjoining windows in the view from the tram street.
+    const southeast=views.find(v=>v.id==='KE-WM-54777435');
+    place(probe,cathedral,southeast.pose,southeast.aspect);
+    probe.updateMatrixWorld();
+    for(const [x,y] of [[392,354],[391,354],[347,366]]){
+      ray.setFromCamera({x:2*x/850-1,y:1-2*y*southeast.aspect/850},probe);
+      const [hit]=ray.intersectObject(church);
+      assert.equal(partAt(hit),cathedralId+'.exterior.nave.clerestory');
+      assert.match(hit.object.name,/glass$/);
+    }
     const sightlines=(photo,width,marks)=>{
       const view=views.find(v=>v.id==='KE-'+photo);
       place(probe,cathedral,view.pose,view.aspect);

@@ -61,16 +61,16 @@ function staircase(batch,pts){
       }
     }
   }
-  profile([[.026,1.088],[1.237,1.088,base],[1.36,1,trim],[12.24,1,pale,stone],
-    [12.312,1.071,base],[12.419,1.071,trim],[12.469,1,pale]]);
+  profile([[.026,1.088],[1.237,1.088,base],[1.36,1,trim]]);
+  profile([[12.24,1],[12.312,1.071,base],[12.419,1.071,trim],[12.469,1,pale]]);
   // KE-WM-54777435 and 80649081. The stair cuts through alternating
   // faces below two complete string courses, not a band of blind arches.
-  const openings=isSouth?new Map([[4,[16.66,22.419]],[7,[18.26]]]):
+  const openings=isSouth?new Map([[4,[9.55,16.94,22.419]]]):
     new Map([[3,[16.53,22.301]],[5,[18.45]]]);
   for(let i=0;i<n;i++){
     const [x,z]=pts[i],[X,Z]=pts[(i+1)%n],width=Math.hypot(X-x,Z-z);
     const f=elevation(batch,wall((x+X)/2,(z+Z)/2,Math.atan2(z-Z,x-X)));
-    let lo=12.469;
+    let lo=1.36;
     for(const y of openings.get(i)??[]){
       const w=Math.min(width*.394,.342),h=y<20?.895:.619;
       f.pane(stone,pale,0,(lo+y-h/2)/2,0,width,y-h/2-lo);
@@ -79,8 +79,12 @@ function staircase(batch,pts){
       lo=y+h/2;
     }
     f.pane(stone,pale,0,(23.231+lo)/2,0,width,23.231-lo);
-    if(width<.57)f.box(stone,pale,0,24.34,-.087,width,2.2,.174);
-    else lancet(f,width);
+    // The two short survey edges turn by only one degree. Together
+    // they carry one open lancet in 53530624 and 54777435.
+    if(isSouth&&i===5){
+      const [a,b]=pts[7];
+      lancet(elevation(batch,wall((x+a)/2,(z+b)/2,Math.atan2(z-b,x-a))),Math.hypot(x-a,z-b));
+    }else if(!isSouth||i!==6)lancet(f,width);
     for(let j=0;j<3;j++)f.box(detail,pale,(j-1)*width*.312,25.592,.027,width*.152,.16,.118);
     if((isSouth&&i===7)||(!isSouth&&i===4)){
       // Narrow blind panel and pinnacle on the side of the stair.
@@ -95,6 +99,10 @@ function staircase(batch,pts){
       }
       crocketedSpire(batch,f,0,25.981,.197,2.698,.258);
     }
+  }
+  // Two lower offsets interrupt the long exposed face on the south.
+  if(isSouth)for(const y of [6.73,14.51]){
+    profile([[y-.09,1],[y,1.105,base],[y+.106,1.105,trim],[y+.219,1,pale]]);
   }
   for(const y of [19.988,23.128])profile([[y-.058,1],[y,1.068,base],
     [y+.103,1.068,trim],[y+.145,1.008,pale]]);
