@@ -69,3 +69,16 @@ test('cathedral ashlar keeps the original tower lining independent',async()=>{
     library.dispose();
   }
 });
+
+test('the wide west bay beside the south porch ends in an unpaired light',async()=>{
+  const {southAisleBay}=await import('../assets/architecture/ke-elisabeth-bays.js');
+  const {elevation,wall}=await import('../assets/architecture/stonework.js');
+  const batch=construction(),group=new Group(),width=Math.hypot(5.62,.11);
+  southAisleBay(elevation(batch),elevation(batch,wall(0,-1,Math.PI)),width,3);
+  batch.finish(group);
+  group.updateMatrixWorld();
+  const probe=u=>new Raycaster(new Vector3(width*(u/5-.5),12.94,1),new Vector3(0,0,-1),0,1.2)
+    .intersectObject(group);
+  assert(probe(2).length&&probe(4).length);
+  for(let j=0;j<5;j++)assert.equal(probe(j+.5).length,0);
+});
