@@ -56,7 +56,7 @@ export function selectFaces(meshes,accept,residential=false){
    for(const i of replaced)ids.delete(i)
    if(ids.size)records.push({key:mesh.name.split(' · ')[1],geometry,quads:ids,parts})
  }
- if(access)records.push(...accessRecords(accept))
+ if(access)records.push(...accessRecords(accept,true))
  return {records,numbers,components,toggle(on){for(const fn of swaps)fn(on)}}
 }
 
@@ -110,8 +110,8 @@ function materialSet(keys,upgrade,maps,library){
  return {pbr,plain,weather,get ready(){return images.every(m=>m.ready)},get bytes(){return images.reduce((n,m)=>n+m.bytes,0)}}
 }
 
-export function streetLayer(local,meshes,gardens,roots,refresh){
- const options={enabled:true,scope:'street',edition:'g13',materials:true,planting:true,lighting:true,mode:'clusters',pixels:1,debug:false}
+export function streetLayer(local,meshes,gardens,roots,refresh,streetNumbers,regionalMeshes,receivers){
+ const options={enabled:true,scope:'street',edition:'g36',materials:true,planting:true,lighting:true,mode:'clusters',pixels:1,debug:false}
  const stats={active:false}
  const variants={},plantings={},maps=streetMaps(refresh)
  let data,finishes
@@ -119,6 +119,7 @@ export function streetLayer(local,meshes,gardens,roots,refresh){
    const scope=options.scope,residential=edition==='g36'
    const library=residential?(finishes??=finishLibrary()):null
    const faces=selectFaces(meshes,(n,s)=>scope==='street'||(n===100?s>=169&&s<=321:pilot(n)),residential)
+   for(const n of streetNumbers)if(scope==='street'||pilot(n))faces.numbers.add(n)
    const facades=residential?fitFacades(faces.records,faces.components):null
    const source=panelSource(faces.records,residential?surface:null)
    const materials=materialSet(new Set(source.pages.flatMap(p=>p.nodes.flatMap(n=>n.keys||[]))),upgrade,maps,library)
@@ -170,6 +171,6 @@ export function streetLayer(local,meshes,gardens,roots,refresh){
    Object.assign(stats,foliage,cut.update(camera,{focal,pixels:options.pixels,debug:options.debug,shadowRadius:settings.cascade?19:0,full:options.mode==='full'}),
      {edition,detail:fronts?.summary,houses:faces.numbers.size,textures:materials.bytes+data.finishBytes})
  }
- const api={options,stats,update,meshes,get data(){return data}}
+ const api={options,stats,update,meshes:receivers,regionalMeshes:[...regionalMeshes,...meshes.filter(m=>m.userData.dynamicBoundary)],get data(){return data}}
  return api
 }

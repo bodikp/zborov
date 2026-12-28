@@ -2,21 +2,32 @@
 
 [Whole street](https://zborov-lab.bodikp.chatgpt.site/production.html#duklianska) · [Nos. 26–30](https://zborov-lab.bodikp.chatgpt.site/production.html?pilot#duklianska) · [SV-028](https://zborov-lab.bodikp.chatgpt.site/production.html?sv=28#duklianska) · [Production and Cycles](https://zborov-lab.bodikp.chatgpt.site/validation.html?production#duklianska)
 
-Select **Original**, **Street** or **Houses** for a fixed-camera comparison. In the Lab, the Houses edition opens at the gates of No. 28. Select a panorama, move the sidewalk slider or take over with Walk and Fly. The two direction buttons look across the road from the same line. Changing the extent resets the camera to a registered view. On narrow screens open **Settings**.
+Pick any building in the camera menu, for example [No. 10](https://zborov-lab.bodikp.chatgpt.site/production.html?building=51103593#duklianska) or [No. 28](https://zborov-lab.bodikp.chatgpt.site/production.html?building=51103392#duklianska). Walk the raised pavement between stations 7 and 678 m. The five-house comparison spans stations 183–303 m. The Lab and the visitor source share the same 2026 settlement. The edition buttons control street detail around the same buildings.
 
 ## Scope and evidence
 
-The Lab runs this study in the visitor engine’s 2026 scene. The Houses edition remains an optional comparison. See the [independent review and subsequent edits](../../../../../assets/buildings/residential-plot/history/2026/reviews/history.md#duklianska). The source remains the village survey and [30 individually modelled buildings](../../../../../packages/world/duklianska.js), including Dom smútku. The pedestrian route follows the raised pavement from station 7 to 678 m. The road guide continues across the approaches for 851 m. The pilot uses 183–303 m. Other mapped buildings retain their existing geometry. The 34 May 2026 camera controls come from the [street register](../../../../../research/streets/README.md). SV-024 dates from 2012. Registered camera heights are 2.55 m above terrain, while walking uses 1.62 m above support.
+[Street assembly](../../../../../packages/world/duklianska2026.js) covers every way assigned to Duklianska in the [survey](../../../../../places/sk/localities/zborov/survey.md). OSM supplies the rings, including seven pairs sharing an edge. The 2025 orthophoto supplies roof colour for all 30. Reviewing the registered tiles alongside the rings informed plan selection and approximate corrections to principal spans. The survey contains 15 height estimates. The remaining 15 use inferred heights. No new Street View observations were used.
 
-The authored façades, roof details, species and planting are reconstructions. Positions come from the filtered village tree register. See [the asset brief](../../../../../places/sk/localities/zborov/asset-needs.md) for gaps, particularly Nos. 14, 17, 21 and 22. The separate study of Nos. 26–30 remains independently reproducible. Its Cycles view of No. 28 shares the review camera with the production comparison. The five-house study and the production world use different terrain, neighbouring buildings, lighting and planting.
+| Existing family | Houses | Interpretation |
+| --- | ---: | --- |
+| Garden hip | 16 | Six pairs share a ridge and keep individual roof finishes. Four houses are detached. |
+| Eaves front | 7 | Broad fronts and joined rows |
+| Street gable | 4 | Deeper plans including 21, 22 and the principal volume at 26 |
+| Cross wing | 2 | Approximate projections at 28 and 36 |
+
+Dom smútku uses the mapped polygon and shared façade components. Three shallow covers approximate the front, side and central roofs. No. 4 follows the angled cut beside the pavement. The rear of No. 6 and the narrower map outlines at 21–22 understate the visible roof extent. Annexes and sheds remain incomplete. Aerial colour does not identify the covering. Wall finishes, entries, windows, storey counts and the detailed gardens remain interpretations. The district examples inform plausible choices without imposing a frequency quota on one street.
+
+The [paths](../../../../../packages/world/streetAccess.js) reach all 29 residential stair aprons and the hall entrance from its paved forecourt. The rear plots at 3 and 33 use inferred side approaches. Ten walks share an edge with the adjacent drive. No. 28 has a paved link between its gates. Fence spans, shrubs and tree roots respect the space occupied by paths. The [street audit](../../../../../tools/audit-street.mjs) checks paving slope and clearance against the rendered terrain triangles and samples the actual fence colliders along each connection. These checks do not verify legal boundaries, gate positions or façade accuracy.
+
+## Two visual checks
+
+Run `node tools/review-duklianska.mjs exports/site-zborov/media/survey exports/roofs.html` with the licensed visitor tiles available locally. The sheet projects the actual roof faces over all 30 registered crops, north up at one scale. Check outline, orientation, extensions, shared walls and placement against the surrounding road. The projected principal roofs at 6 and 23 follow the visible extent closely. No. 26 includes the side return. Nos. 4, 27 and 29 have revised positions. Secondary roof edges and projections at the hall, 21 and 36 remain approximate. These observations are qualitative. The compressed tiles cannot replace the full-resolution edge audit.
+
+Use ground-level views for visual plausibility, material scale, contact with terrain and walkability. Without a corresponding dated photograph those views cannot verify the façade.
 
 ## Rendering
 
-* **Geometry** uses Three.js r188. The painter tags quads before batching. Filtered sector indices replace the marked faces just once, leaving original parent buffers available for flight, collision and light charts. The materials, planting and lighting controls isolate individual changes in the upgraded mode.
-* **Ground** uses metric surface maps from the five-house study. A packed linear texture supplies asphalt, grass and grit. The terrain shader blends three offset samples over a triangular grid with explicit gradients and variance correction. Large-scale wear varies independently. Aligned finishes retain their course direction and use separate panel and weathering variation.
-* **Planting** shares the Lab's growth, bark, blade and clustered leaf code. Nearby trees are evaluated by distance to the root and projected leaf size. The foliage budget starts at twice the architecture error. Distant trees use crossed projections derived from the same specimen. The distance transition has hysteresis and can still be visible. The shoulder has curved blades. Public builds use the repository sky along this street when archive textures are absent.
-* **Rendering** offers four paths below. Compare the two WebGPU modes against each other. The GPU study uses a simplified landscape, tree projections and conventional draws for context. Its meshlet counters cover architecture, including fences and paving. Geometry submitted to native meshlets has stable indices, explicit normals and TSL colour attributes. The statistics are asynchronous and include padding to 64 triangles.
-* **Lighting** extends the close, snapped sun shadow pass to the active street on hardware profiles that support cascades. The full route is available on both builds. Software rendering disables the shadow cascade and other expensive image effects.
+The village batches the replacement buildings with the other regional templates and uses their new envelopes for collision. Street panels and foliage retain separate detail controls. The panel counters exclude the regional batches, which use ordinary spatial draws. The old building code supplies archived lighting slots, the frozen comparison studies and the audit reference. The [atlas check](../../../../../packages/world/checks/atlas26.mjs) reproduces the scanned reference and checks the replacement geometry separately. Earlier edge scores and [historical review](../../../../../assets/buildings/residential-plot/history/2026/reviews/history.md#duklianska) describe the prior geometry only.
 
 | Mode | What it measures |
 | --- | --- |
@@ -27,28 +38,6 @@ The authored façades, roof details, species and planting are reconstructions. P
 
 WebGL is the default. Enable WebGPU on a compatible browser to try the native path. A failed adapter or device returns to WebGL. These are Three.js meshlets and the project's own cluster renderer. Neither uses Unreal Engine binaries.
 
-The visitor route is `#2026/duklianska`. Add query parameters before the hash. Use `?sv=28` for a camera, `?pilot` for the first five houses, `?draw=meshlets` for native drawing or `?street=off` for the original scene.
-
-### Gates and steps
-
-Open the [visitor view of No. 28](https://zborov.bodikp.chatgpt.site/?view=entry#2026/duklianska) or [the same view in the Lab](https://zborov-lab.bodikp.chatgpt.site/production?view=entry#duklianska). The elevated camera is for inspecting the paving. The street upgrade is active by default when walking or flying near Duklianska in 2026.
-
-The paths use the positions of five gate openings at Nos. 27–29 and ten more on upper Duklianska. The edge of the road or raised sidewalk, both gate posts and the exposed stair treads define the connections. The intermediate paths and the link between both entrances at No. 28 are inferred. The earlier receiver strips remain in the original comparison and baked lighting layout. The upgraded draw list excludes them from both WebGL and WebGPU.
-
-## Residential details on the whole street
-
-[Lower houses](https://zborov-lab.bodikp.chatgpt.site/production.html?station=180#duklianska) · [No. 28](https://zborov-lab.bodikp.chatgpt.site/production.html?view=entry#duklianska) · [No. 23](https://zborov-lab.bodikp.chatgpt.site/production.html?station=449#duklianska) · [Joined pair](https://zborov-lab.bodikp.chatgpt.site/production.html?station=517&side=right#duklianska) · [Upper end](https://zborov-lab.bodikp.chatgpt.site/production.html?station=654&side=right#duklianska)
-
-The Lab runs the village engine with the same terrain, lighting controls, movement, buildings and road. Use the camera menu for named stops. The sidewalk runs for 671 m. The 29 residential buildings use shared components. Dom smútku retains its hall and glazing. The 30 buildings form the individually authored Duklianska register. A nearby barn, house on a cross street or building in the background stays in the underlying village. The visitor defaults and automatic template selector stay at their existing versions.
-
-### Fitting rules
-
-1. Tag each component in the original painter, including its oriented frame and ID. Preserve the survey geometry, index order, collision bodies, baked receivers and appearance in other periods. Freeze the explicit opening widths, colours and window divisions. Selecting an edition changes the visible index list and fitted batches together.
-2. Group by building ID and test clear span, outward direction, plinth and coplanarity within 12 mm. Cut 193 openings on 87 wall faces with the [shared residential façade](../../../../../assets/architecture/components.js). A further 26 openings stay on their own planes with shallow reveals. These include dormers, setbacks and low doors. The full inventory comprises 205 windows and 14 doors. Walls behind curtain linings are closed. There are no additional room loads.
-3. Reuse metric finishes for plaster, plinths, tiles, zinc, joinery, metalwork, paving and grass blocks. The survey supplies pigment. Tile choice, wear, curtains, gate fittings and planting are interpretations. Use the existing broad weathering field over the fine wall grain. Project courses from a shared origin. Keep the original street road field and aligned paving, including both connections to the steps of No. 28.
-4. Fit gate hardware at the 15 existing openings. Mark inferred closed wire bays at driveway crossings separately. Preserve the existing walks, collision and gate status. Close the ends of unsupported fence spans and seat the guard and returns on the recorded balcony slab. Reuse the [garden builder](../../../../../assets/vegetation/garden.js) for 112 individual plants along the existing hedges, beds and screens. Leave the taller trees outside the shrub envelope alone. Both editions share one tree register and the same crown selection per extent.
-5. Stream the remaining panels and leaf clusters with the existing WebGL controller. Group added components by finish in 64 m sections for frustum culling. Share decoded maps across editions. These added components use ordinary indexed geometry. Selecting either WebGPU mode explicitly returns to the Street edition. Its simplified world makes it unsuitable for the Houses comparison.
-
-No new photographic observation enters the inventory. [Review and limits](../../../../../assets/buildings/residential-plot/history/2026/reviews/history.md#duklianska) apply to this experiment. The six private plot studies and their Cycles cameras remain separate.
+The visitor route is `#2026/duklianska`. Add query parameters before the hash. Use `?sv=28` for a camera, `?pilot` for the first five houses, `?draw=meshlets` for native drawing or `?street=off` to disable the detail layer.
 
 [Measurement and regression reference](../../../../../.agents/skills/publish-world/references/checks.md#duklianska)

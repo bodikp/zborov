@@ -1,7 +1,8 @@
 // Bundled from the visitor engine's staging tree, with repository data only.
 import visitPlan from './visit-plan.json' with {type:'json'};
 import {getViews,aimStreet,benchmark,compareWalk,editionName} from './streetTour.js';
-import {walkPose,reviewPose,panorama,nearest,extent,pilot,entrancePose} from './streetRoute.js';
+import {streetBuildings} from './duklianska2026.js';
+import {propertyPose,walkPose,reviewPose,panorama,nearest,extent,pilot,entrancePose} from './streetRoute.js';
 import {at} from './atlas.js';
 import {monumentStop,monumentView} from './waypoints.js';
 import {H} from './land.js';
@@ -321,8 +322,8 @@ async function startStreet(E){
   };
   for(const k of ['materials','lighting','planting','debug','drawing','error'])$(k).oninput=update;
   const stops=[
-    [180,-1,'Nos. 29–30 · Dormers'],[236,-1,'No. 28 · From the sidewalk'],
-    [449,-1,'No. 23 · Hip roof'],[517,1,'Nos. 10–11 · Shared ridge'],
+    [180,-1,'Nos. 29–30 · Bend'],[236,-1,'No. 28 · From the sidewalk'],
+    [449,-1,'No. 23 · Hip roof'],[517,1,'Nos. 10–11 · Paired houses'],
     [617,1,'Nos. 16–17 · Front hedge'],[654,1,'Nos. 18–19 · Upper end']
   ];
   const look=(s,d,id='')=>{
@@ -331,6 +332,13 @@ async function startStreet(E){
   focus.onchange=()=>{
     if(!focus.value)return move();
     stopStreet();walking(false);
+    const house=streetBuildings.get(focus.value);
+    if(house){
+      const p=nearest(house[2],house[3]);
+      station(p.s);side=Math.sign(p.side);
+      press($('left'),side<0);press($('right'),side>0);
+      aimStreet(E,propertyPose(house));$('panorama').hidden=true;return;
+    }
     const stop=stops.find(([s])=>focus.value==='walk-'+s);
     if(stop)return look(stop[0],stop[1],focus.value);
     if(focus.value==='entry'){
@@ -345,6 +353,8 @@ async function startStreet(E){
     [step.min,step.max]=extent[options.scope];
     focus.replaceChildren(new Option('Free walk',''),new Option('No. 28 · Gates and steps','entry'));
     for(const [s,,title] of stops)if(s>=+step.min&&s<=+step.max)focus.add(new Option(title,'walk-'+s));
+    for(const [id,[n]] of [...streetBuildings].sort((a,b)=>a[1][0]-b[1][0]))
+      if(options.scope==='street'||pilot(n))focus.add(new Option(n===9?'Dom smútku':'Duklianska '+n,id));
     for(const v of views)if(options.scope==='street'||pilot(v.house))
       focus.add(new Option('SV-'+String(v.id).padStart(3,'0')+' · '+(v.house?'Duklianska '+v.house:'Approach'),v.id));
     focus.value=id;if(!focus.value)focus.value='entry';
@@ -393,7 +403,7 @@ async function startStreet(E){
   };
   side=params.get('side')==='right'?1:-1;
   press($('left'),side<0);press($('right'),side>0);
-  fill(params.get('view')==='entry'?'entry':+params.get('sv')||'entry');
+  fill(params.get('building')||(params.get('view')==='entry'?'entry':+params.get('sv')||'entry'));
   if(params.has('station')&&Number.isFinite(+params.get('station'))){
     const s=+params.get('station');
     look(s,side,stops.some(([x,d])=>x===s&&d===side)?'walk-'+s:'');
@@ -417,7 +427,7 @@ window.addEventListener('lightframe',()=>{
   const bytes=s.allocated+s.reserved+s.textures+(s.detail?.detailBytes||0);
   $('streetStats').textContent=[
     editionName(s.edition)+' · '+s.houses+' buildings',
-    s.detail?s.detail.windows+' windows · '+s.detail.gates+' gates · '+(options.planting?s.detail.shrubs:0)+' shrubs':'',
+    s.detail?s.detail.gates+' gates · '+(options.planting?s.detail.shrubs:0)+' shrubs':'',
     s.triangles.toLocaleString()+' / '+s.total.toLocaleString()+' panel triangles',
     s.trees+' 3D trees · '+s.leaves.toLocaleString()+' leaves',
     s.items+' / '+s.pages+' pages · '+(bytes/1048576).toFixed(1)+' MiB panels, parts & maps',

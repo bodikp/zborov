@@ -75,6 +75,10 @@
       "definition": "assets/scenes/presov.js#shots.trojica"
     },
     {
+      "id": "fountain",
+      "definition": "assets/scenes/presov.js#shots.fountain"
+    },
+    {
       "id": "doorway",
       "definition": "assets/scenes/presov.js#shots.doorway"
     },
@@ -123,8 +127,36 @@
       "definition": "places/sk/localities/presov/landmarks/palac/2026/cameras.json#PO-B"
     },
     {
+      "id": "PO-A",
+      "definition": "places/sk/localities/presov/landmarks/palac/2026/cameras.json#PO-A"
+    },
+    {
+      "id": "PO-F",
+      "definition": "places/sk/localities/presov/landmarks/palac/2026/cameras.json#PO-F"
+    },
+    {
+      "id": "PO-D",
+      "definition": "places/sk/localities/presov/landmarks/palac/2026/cameras.json#PO-D"
+    },
+    {
       "id": "PO-T",
       "definition": "places/sk/localities/presov/landmarks/trojica/2026/cameras.json#PO-T"
+    },
+    {
+      "id": "PO-L",
+      "definition": "places/sk/localities/presov/landmarks/trojica/2026/cameras.json#PO-L"
+    },
+    {
+      "id": "PO-M",
+      "definition": "places/sk/localities/presov/landmarks/mikulas/2026/cameras.json#PO-M"
+    },
+    {
+      "id": "front-80",
+      "definition": "apps/asset-lab/presov-plan.js#streetViews"
+    },
+    {
+      "id": "front-80A",
+      "definition": "apps/asset-lab/presov-plan.js#streetViews"
     },
     {
       "id": "front-81",

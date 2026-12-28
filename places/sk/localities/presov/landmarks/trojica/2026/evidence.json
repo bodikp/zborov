@@ -2,9 +2,10 @@
   "sources": [
     {
       "id": "PO-WM-186273092",
-      "use": "support",
+      "use": "compare",
       "notes": "School-side entrance, upper half-round windows, choir and open roof lantern. Same visit as 186115445.",
-      "limits": "The school obscures part of the western elevation in March 2026. Use earlier views for the opposite side. The north return, hidden junctions, joinery and lantern hardware need verification."
+      "limits": "The school obscures part of the western elevation in March 2026. Use earlier views for the opposite side. The north return, hidden junctions, joinery and lantern hardware need verification.",
+      "camera": "PO-L"
     },
     {
       "id": "PO-WM-109479227",

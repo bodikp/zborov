@@ -94,8 +94,8 @@ test('No. 28 has a continuous paved connection to both gates and the actual stai
  }
 })
 test('the paving stays convex through bends and changes of width',()=>{
- for(const {s,sections} of accessPlan()){
-   const sign=s>=507?1:-1
+ for(const {s,sections,gate} of [...accessPlan(),...accessPlan(true)]){
+   const sign=Math.sign(gate[2])
    for(let j=1;j<sections.length;j++){
      const loop=[...sections[j-1],...sections[j].toReversed()]
      for(let i=0;i<4;i++){
@@ -143,4 +143,55 @@ test('paving coordinates agree on both sides of a cut and upright fence grain fo
  const [u,w]=grain.project(v),[s,t]=grain.project(v.clone().add(up))
  assert.equal(w,t)
  assert(s>u)
+})
+
+import {properties,lotPoint,apron} from '../packages/world/duklianska2026.js'
+import source from '../places/sk/localities/zborov/geo/source.json' with {type:'json'}
+import {grid} from '../packages/world/atlas.js'
+
+test('every Duklianska survey way resolves from the raw lot, with no intersecting main volumes',()=>{
+ const ids=Object.keys(source.lots).filter(id=>source.lots[id][1]==='Duklianska')
+ assert.deepEqual([...properties.keys()],ids)
+ const lots=[...properties.values()],homes=lots.filter(p=>p.house)
+ assert.equal(homes.length,29)
+ assert.equal(lots.filter(p=>p.height).length,15)
+ assert.equal(homes.filter(p=>p.pair).length,14)
+ assert.equal(new Set(homes.map(p=>p.house.template)).size,4)
+ const corners=p=>p.house?[[1,1],[1,-1],[-1,-1],[-1,1]].map(([i,j])=>lotPoint(p,i*p.w/2,j*p.d/2)):p.ring
+ for(const p of homes){
+   assert.equal(p.house.origin.tone,'roof25/'+p.id)
+   assert.equal(p.house.width,p.w)
+   if(p.pair){
+     const neighbour=properties.get(p.pair)
+     assert.equal(neighbour.pair,p.id)
+     assert.equal(p.eave,neighbour.eave)
+     assert.equal(p.rise,neighbour.rise)
+     if(p.family==='hip')assert.equal(p.house.parts.party,1)
+   }
+   for(const q of lots){
+     if(q===p)continue
+     const clear=[p.a,q.a,p.a+Math.PI/2,q.a+Math.PI/2].some(a=>{
+       const project=r=>corners(r).map(([x,z])=>x*Math.cos(a)-z*Math.sin(a))
+       const A=project(p),B=project(q)
+       return Math.max(...A)<=Math.min(...B)||Math.max(...B)<=Math.min(...A)
+     })
+     assert(clear,'overlap '+p.number+' / '+q.number)
+   }
+ }
+})
+test('current paths reach the template apron and both No. 28 gates are connected',()=>{
+ const runs=accessPlan(true)
+ const entries=runs.filter(r=>r.stairs)
+ assert.equal(entries.length,properties.size)
+ assert.deepEqual(new Set(entries.map(r=>r.stairs)),new Set([...properties.values()].map(p=>p.number)))
+ for(const r of entries){
+   const p=[...properties.values()].find(p=>p.number===r.stairs)
+   const [x,z]=p.entry??grid(...apron(p)),[[a,b],[c,d]]=r.sections.at(-1)
+   assert(Math.hypot((a+c)/2-x,(b+d)/2-z)<.03,'detached '+r.stairs)
+ }
+ const link=runs.find(r=>r.link&&r.gate===gates.walk28)
+ for(const [i,gate] of [gates.drive28,gates.walk28].entries()){
+   const path=runs.find(r=>!r.link&&r.gate===gate)
+   assert(link.sections[i].every(v=>path.sections.flat().includes(v)))
+ }
 })

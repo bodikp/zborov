@@ -37,6 +37,7 @@
             <div class="switch">
               <button type="button" id="render" aria-pressed="true">Render</button>
               <button type="button" id="explore" aria-pressed="false">Explore 3D</button>
+              <button type="button" id="walk" aria-pressed="false">Walk Hlavná</button>
             </div>
           </div>
           <div id="photoTools" hidden>
@@ -47,11 +48,24 @@
             </div>
             <div id="photoState" role="status"></div>
           </div>
+          <div id="journey" hidden>
+            <div class="walkRow">
+              <button id="play" type="button">Play</button>
+              <select id="station" aria-label="Jump to a stop"></select>
+              <select id="pace" aria-label="Walking speed">
+                <option value="1.45">1×</option><option value="2.9">2×</option><option value="5.8">4×</option>
+              </select>
+            </div>
+            <div class="walkRow">
+              <input type="range" id="metres" min="0" step="0.1" value="0" aria-label="Distance along Hlavná">
+              <output id="readout" for="metres"></output>
+            </div>
+          </div>
           <div id="liveTools" hidden>
             <div class="actions">
               <button type="button" class="pill" id="reset">Reset view</button>
               <label><input type="checkbox" id="afternoon">Afternoon sun</label>
-              <span>Drag to orbit · Pinch or scroll to zoom</span>
+              <span id="gesture">Drag to orbit · Pinch or scroll to zoom</span>
             </div>
             <div id="layers"></div>
           </div>
@@ -70,14 +84,16 @@
           <div>
             <div class="eyebrow">Street plan · 2.4 ha</div>
             <h2>Along Hlavná</h2>
-            <p>Follow the approach from Južný park to the two churches. The orange marker shows the starting point for the selected street view.</p>
+            <p>Walk from Južný park to the churches, then cross to the palace. The orange marker follows your view.</p>
             <nav aria-label="Landmarks">
+              <a href="#walk">Walk Hlavná</a>
               <a href="#mikulas">A · Sv. Mikuláš</a>
               <a href="#palac">B · Rákociho palác</a>
               <a href="#trojica">C · Svätá Trojica</a>
+              <a href="#fountain">D · Neptúnova fontána</a>
             </nav>
             <h3>Explore a frontage in 3D</h3>
-            <p>Eight townhouses use the Košice building types along mapped Prešov street lines. Their roofs, colours and shopfronts are provisional.</p>
+            <p>Ten townhouses use the Košice building types along mapped Prešov street lines. Their roofs, colours and shopfronts are provisional.</p>
             <nav id="addresses" aria-label="Hlavná house numbers"></nav>
             <a href="#overview">Back to the roof view ↑</a>
           </div>
@@ -94,7 +110,7 @@
           <option value="fit">Photo comparisons</option>
         </select>
         <div id="views"></div>
-        <p class="caution">A 200 × 120 m study of three public exteriors. Heights and street details are estimates. Three views use fitted cameras from earlier photographs. All other viewpoints are approximate.</p>
+        <p class="caution">A 200 × 120 m study of three public exteriors. Heights and street details are estimates. Eight views use fitted cameras from earlier photographs, including four of the palace. All other viewpoints are approximate.</p>
         <p class="credit">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL 1.0</p>
       </aside>
     </div>

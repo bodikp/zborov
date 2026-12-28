@@ -1,14 +1,29 @@
 ---
-revision: "e30b79a"
+revision: "6f3c9d6"
 achieved: {accuracy: 2, realism: 1, coverage: 2}
 comparisons:
+  - {camera: PO-M, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: PO-M, renderer: cycles, accuracy: 2, realism: 1}
   - {camera: PO-S, renderer: webgl, accuracy: 2, realism: 1}
-  - {camera: PO-S, renderer: cycles, accuracy: 2, realism: 1}
+  - {camera: PO-S, renderer: cycles, accuracy: 2, realism: 2}
 ---
 
 # St Nicholas · 2026 exterior decision
 
 [Brief](brief.md) · [Evidence](evidence.json) · [Fitted camera](cameras.json) · [Lab](https://zborov-lab.bodikp.chatgpt.site/presov.html#PO-S) · [Revisions and measurements](../../../README.md#review-and-rendering)
+
+## Decision at [6f3c9d6](https://github.com/bodikp/zborov/commit/6f3c9d6)
+
+Independent Landmark judge v2, first exposure. See [Hlavná review scope and conditions](../../../README.md#review-and-rendering). All fitted comparisons below show partial resemblance in both renderers (A2). Keep the exterior in the Lab at A2, R1, C2.
+
+The tower, pinnacles and southern bays are evidence-based and recognizable at street distance. Keep the closed entrance, steps and paired tracks. Repeated tracery and opaque glazing remain visibly synthetic. The model covers principal approaches but omits important eastern and northern exceptions.
+
+- **PO-S · 62103685.** The five-light window is too broad and tall. The ridge turret disappears from this angle. Cycles gives convincing buttress relief at game scale (R2), though the roof and lights give away both renders. Both fail photographic realism.
+- **PO-M · 153985168.** Bosses and steps line up in broad outline. Panel and tread proportions differ. The round window should read further back. The dark WebGL split above the doors and the heavy repeated stone rim in Cycles both fail photographic realism (R1).
+
+Of 13 photographs, 186115445, 186115446, 186115449, 186115450, 131418389 and 131418390 support the tower, stair and south rhythm. The tracery in 153985169 is more varied. Compare the east roof breaks, low round opening and arched projection in 116626982 and 165736058, allowing for scaffolding. Independent 1038445 checks the plan, 11878102 only portions of the base and paving. West and north joinery remain uncertain. The west view clears the lamp but foliage intrudes, and the walk shows a pale notch under the apex. A clear northern elevation and an eastern roof survey would resolve the largest gaps.
+
+## Earlier decision at e30b79a
 
 The assigned Landmark judge v1 reviewer for St Nicholas inspected the unmarked views before consulting originals and compared prior renders last. First exposure at 7794981. The reviewer returned for 4d2f124 and e30b79a. One built variant, doors closed. The inspection covers the park, tower, aisles, south door, eastern chapels and facing street from about 17–79 m, with separate views of the west and north thresholds. Interior, passing activity and private areas were excluded.
 

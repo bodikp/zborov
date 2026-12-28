@@ -9,6 +9,9 @@ import {residentialFinish} from '../../assets/materials/residential.js'
 import {gardenShrub} from '../../assets/vegetation/garden.js'
 import {grid,at,k} from './atlas.js'
 import {nearest} from './streetRoute.js'
+import {properties,lotPoint} from './duklianska2026.js'
+import {sample} from '../../assets/architecture/resolve.js'
+import {obstructs} from './streetAccess.js'
 import {station} from './roads.js'
 import {H} from './land.js'
 import {varyFinish} from './streetFinish.js'
@@ -36,7 +39,7 @@ export function surface(type,part,p,n,color,i){
  return {key,project:q=>[q.dot(u)*metre,q.dot(v)*metre]}
 }
 
-export const replacePart=p=>p&&(p.kind==='window'||p.kind==='door'||p.kind==='plant'||p.kind==='bed'||p.kind==='guard'||p.kind==='infill'&&p.design===2)
+export const replacePart=p=>p&&(p.kind==='bedSoil'||p.kind==='legacyWalk'||p.kind==='window'||p.kind==='door'||p.kind==='plant'||p.kind==='bed'||p.kind==='guard'||p.kind==='infill'&&p.design===2)
 
 // The reference shell is opaque. Fit a shallow reveal to it, keeping the
 // lining behind the glazing and the outside edge within the old sill depth.
@@ -121,15 +124,6 @@ function guard(batch,p){
  balustrade(t,0,0,0,w,h,color)
  for(const side of [-1,1])balustrade(t.at(side*w/2,0,-d/2,Math.PI/2),0,0,0,d,h,color)
 }
-// An unlabelled wire bay crossing a driveway can be framed as a closed
-// leaf. The solid fence and its supported span are retained. Track this
-// inference separately from gates with registered jambs.
-function crosses({center:[x,,z],right:[u,,v],width},{a,b}){
- const i=u-x,j=v-z
- const local=([X,Z])=>[(i*(X-x)+j*(Z-z))*k,(i*(Z-z)-j*(X-x))*k]
- const [s,d]=local(a),[t,e]=local(b)
- return d*e<0&&Math.abs(s+(t-s)*d/(d-e))<width/2
-}
 function fence(batch,p,starts){
  const t=local(batch,p),{width:w,height:h,color,design}=p
  if(design===2){
@@ -176,7 +170,7 @@ function garden(batch,p){
 export function buildFronts(parts,{walls,fitted},library,upgrade,weather){
  const root=new T.Group(),plants=new T.Group(),cells=new Map(),bindings=[]
  root.name='Residential components';root.add(plants)
- const summary={facades:walls.length,recesses:fitted.size,windows:0,doors:0,gates:0,closures:0,shrubs:0,detailTriangles:0,detailBytes:0}
+ const summary={facades:walls.length,recesses:fitted.size,windows:0,doors:0,gates:0,shrubs:0,detailTriangles:0,detailBytes:0}
  const addresses=new Set(),ids=new Set()
  // Keep high-density garden geometry in smaller cells on its own side
  // of the road. Standard Three frustum tests work for every shadow pass.
@@ -186,18 +180,31 @@ export function buildFronts(parts,{walls,fitted},library,upgrade,weather){
    if(!cells.has(key))cells.set(key,{batch:construction(),parent:vegetation?plants:root})
    return cells.get(key).batch
  }
+ // Keep interpreted shrubs clear of paved entrances, including bends.
  function plant(p){
+   const [x,z]=station(p.s,p.d)
+   const radius=Math.min(p.width,p.depth??p.width)*.44
+   if(obstructs([x,z],radius))return
    const record=garden(cell(p.s,p.d),p)
    if(ids.has(record.id))throw Error('Repeated garden position '+record.id)
    ids.add(record.id)
    summary.shrubs+=record.roots.length
+ }
+ // Low planting under windows, never across an entrance or pavement.
+ for(const p of properties.values()){
+   if(!p.house)continue
+   for(const side of [-1,1]){
+     if(sample(p.id,'border'+side)<.27)continue
+     const {s,side:d}=nearest(...lotPoint(p,side*p.w*.23,p.d/2+1.03))
+     if(d<6.38&&d>-4.7)continue
+     plant({s,d,form:'bank',height:.34+.28*sample(p.id,'flower'),width:1.46,depth:.78})
+   }
  }
  for(const wall of walls){
    const batch=cell(nearest(...grid(wall.center[0],wall.center[2])).s)
    facade(local(batch,wall),wall.length,0,wall.height,wall.holes,{
      color:wall.color,base:0,detail:true,seed:wall.id})
  }
- const drives=[...parts].filter(p=>p.kind==='drive')
  const starts=[...parts].filter(p=>p.j===0).map(p=>local(null,p).point(-p.width/2,0,0))
  for(const p of parts){
    if(p.kind==='plant')plant(p)
@@ -212,10 +219,6 @@ export function buildFronts(parts,{walls,fitted},library,upgrade,weather){
      else if(p.kind==='guard')guard(batch,p)
      else if(p.kind==='fence'||p.kind==='infill'){
        fence(batch,p,starts)
-       if(p.wire&&drives.some(d=>crosses(p,d))){
-         hardware(batch,{...p,j:0,cnt:1})
-         summary.closures++
-       }
      }
      else if(p.kind==='gate'){
        hardware(batch,p)

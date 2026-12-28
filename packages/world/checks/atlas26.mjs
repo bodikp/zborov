@@ -19,12 +19,38 @@ assert.equal(rescan.audit,sha(dir+'audit.json'))
 assert.equal(Object.keys(rescan.features).length,1975)
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),'atlas26-'))
 try{
- execFileSync(process.execPath,['geo/project.mjs',temp],{stdio:'inherit'})
+ // Reproduce the independently scanned release and check its complete hash.
+ // The replacement street has no TIFF score. Compare both exports so changes
+ // outside the declared lots cannot inherit an older audit by accident.
+ const project=(...args)=>execFileSync(process.execPath,['geo/project.mjs',temp,...args],{stdio:'inherit'})
+ project('--atlas-reference')
  for(const [k,h] of Object.entries(a.files)){
   const file=k==='emitted.json'?path.join(temp,k):source+k
   assert.equal(sha(file),h,'Outdated or altered geometry. Re-run the image checks for '+k)
  }
+ const reference=load(path.join(temp,'emitted.json'))
+ project()
  const live=load(path.join(temp,'emitted.json'))
+ const {properties}=await import('../duklianska2026.js')
+ assert.equal(properties.size,30)
+ for(const id of Object.keys(reference.poses)){
+   if(!properties.has(id))assert.deepEqual(live.poses[id],reference.poses[id],id)
+ }
+ for(const [id,p] of properties){
+   const current=live.poses[id]
+   assert(current?.faces.length&&current.hi-current.lo>=p.eave,id)
+   assert.notDeepEqual(current,reference.poses[id],id)
+ }
+ const {nearest}=await import("../streetRoute.js")
+ const outside=([[x,z],[u,v]])=>{
+   const {s,d}=nearest((x+u)/2,(z+v)/2)
+   return s<100||s>680||d>46
+ }
+ assert.deepEqual(live.posts.filter(outside),reference.posts.filter(outside))
+ assert.deepEqual(live.decks,reference.decks)
+ assert.equal(live.walking.length,reference.walking.length+1)
+ assert.deepEqual(live.walking.slice(1),reference.walking)
+ console.log('30 replacement builds checked separately. TIFF scores below apply to the atlas reference.')
  assert.deepEqual(live.roads,modern.r)
  const addresses=new Set(modern.b.map(r=>r[0]))
  for(const [id,f]of Object.entries(a.buildings)){

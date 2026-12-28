@@ -7,7 +7,7 @@ import {H} from '../land.js'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const out=process.argv[2],poses={}, round=a=>a.map(q=>+q.toFixed(4))
-const town=settlement(scene,{recordFace(id,m,...v){
+const town=settlement(scene,{atlasReference:process.argv.includes('--atlas-reference'),recordFace(id,m,...v){
  const ring=v.map(([x,y,z])=>round(grid(x,z)))
  const height=v.map(p=>p[1])
  assert(height.every(Number.isFinite)&&ring.flat().every(Number.isFinite))

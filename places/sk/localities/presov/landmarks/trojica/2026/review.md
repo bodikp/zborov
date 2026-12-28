@@ -1,7 +1,9 @@
 ---
-revision: "e30b79a"
+revision: "6f3c9d6"
 achieved: {accuracy: 2, realism: 1, coverage: 2}
 comparisons:
+  - {camera: PO-L, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: PO-L, renderer: cycles, accuracy: 2, realism: 2}
   - {camera: PO-T, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: PO-T, renderer: cycles, accuracy: 2, realism: 1}
 ---
@@ -9,6 +11,19 @@ comparisons:
 # Svätá Trojica · 2026 exterior decision
 
 [Brief](brief.md) · [Evidence](evidence.json) · [Fitted camera](cameras.json) · [Lab](https://zborov-lab.bodikp.chatgpt.site/presov.html#PO-T) · [Revisions and conditions](../../../README.md#review-and-rendering)
+
+## Decision at [6f3c9d6](https://github.com/bodikp/zborov/commit/6f3c9d6)
+
+Independent Landmark judge v2, first exposure. See [Hlavná review scope and conditions](../../../README.md#review-and-rendering). All fitted comparisons below show partial resemblance in both renderers (A2). Keep the exterior in the Lab at A2, R1, C2.
+
+The angled choir, lantern and vestry establish the church in the street. The revised grilles are clearer. Plain plaster, simplified profiles and roof surfaces remain visible in both engines. The school clearance, north return and upper joins are insufficiently established for full coverage.
+
+- **PO-L · 186273092.** Too little school overlaps the church, exposing an extra bay. The entrance projects too far left and a valley replaces a steeper break at the choir. The fitted eye and shift hit bounds. Flat WebGL plaster and portal fail photographic realism (R1). Cycles eaves and recessed shadows yield a partial result (R2).
+- **PO-T · 109479227.** The choir and open lantern register but the vestry roof is too shallow. The flat WebGL panels and simplified Cycles roof and wall fail photographic realism (R1).
+
+Eight photographs were examined. The vestry pitch and paired flank levels in 54553123 and lantern crown in 7098970 merit further comparison. Check the exact door location in 8532751 before adopting its curved pediment, inscriptions and smaller leaves. Images 116626982 and 165736058 and the independent aerial 1038445 support placement with little vertical control. March photographs share a session. An independent cross-section through the school and church would help distinguish framing from a footprint error.
+
+## Earlier decision at e30b79a
 
 The assigned Landmark judge v1 reviewer for Holy Trinity saw unmarked images first, then references and earlier outputs. First exposure at 7794981, with prior exposure for 4d2f124 and e30b79a. One built variant, closed door. Main views include the east pavement, northern flank, school side and passage, with the nearest dedicated oblique about 17 m away. Neighbours establish spatial context. The interior, private areas and transient objects are excluded.
 

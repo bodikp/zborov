@@ -178,7 +178,8 @@ export function street(){
   }
   ctx.finish();collect(adjacent,'context');
   const group=new T.Group();
-  detailStreet({},group,[],(x,z,y)=>{if(inside(x,z))trees.push([x,z,y])});
+  // Keep the G8 comparison on its original survey lots and daylight receivers.
+  detailStreet({atlasReference:true},group,[],(x,z,y)=>{if(inside(x,z))trees.push([x,z,y])});
   collect(group,false);
   const home=(x,z)=>built.some(b=>{
     const dx=x-b.x,dz=z-b.z;

@@ -7,7 +7,7 @@ import {grid,at} from './atlas.js'
 import {hash,H} from './land.js'
 import {nearest} from './streetRoute.js'
 import {station} from './roads.js'
-import {gates} from './streetAccess.js'
+import {obstructs} from './streetAccess.js'
 
 // Species are interpretations. Root coordinates and heights come directly
 // from the collision-filtered 2026 register, including the two lines at 027.
@@ -89,13 +89,13 @@ function template(kind,load,uniforms){
 function verge(scope){
  const vertices=[],colors=[],ids=[]
  const start=scope==='pilot'?168:7,end=scope==='pilot'?320:678
- const entrances=[...Object.values(gates).map(([a,b])=>[a-.38,b+.38]),[313,315],[325,329],[444,448],[513,518],[647,651]]
  // The negative shoulder is opposite the raised sidewalk. Leave clear
  // gaps at entrances. Keep both bends of each blade in the same mesh.
  for(let i=start*22;i<end*22;i++){
    const s=i/22
-   if(hash(i,3)<.35||hash(Math.floor(s/4),122)<.28||entrances.some(([a,b])=>s>=a&&s<=b))continue
+   if(hash(i,3)<.35||hash(Math.floor(s/4),122)<.28)continue
    const [u,v]=station(s,-4.18-hash(i,10)*1.4),[x,z]=at(u,v)
+   if(obstructs([u,v],.26))continue
    const y=H(x,z)-.032
    for(let j=0;j<6;j++){
      const a=6.28*hash(i,j+11),h=.086+.135*hash(j,i),r=.014+.09*hash(i+j,8)

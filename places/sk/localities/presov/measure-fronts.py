@@ -16,6 +16,8 @@ EDGES = {
     "86": (82143084, 956495970, 956496508),
     "84": (82142854, 956496508, 956497204),
     "82": (82143293, 956497204, 956496424),
+    "80A": (82143132, 956496424, 956498530),
+    "80": (82142871, 956498530, 956494468),
 }
 SNAPSHOT = '303a85f1a2b962e0d58f1f1fcc861649b1f6aecdaf60f1a398c651302f7d8682'
 
@@ -36,7 +38,7 @@ def reduce_edges(xml):
         if not {north, south} <= corners or (tags.get('addr:street'), tags.get('addr:streetnumber')) != ('Hlavná', number):
             raise ValueError('Check vertices and street number for way ' + str(way))
         line = [nodes[north], nodes[south]]
-        if int(number) % 2:
+        if int(number.removesuffix('A')) % 2:
             line.reverse()  # On the west side, south is left when viewed from the street.
         lines[number] = dict(way=way, line=line)
     return lines

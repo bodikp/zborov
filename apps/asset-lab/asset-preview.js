@@ -46,11 +46,13 @@ async function subject(api,selection,context){
     draw(aged?weathered(b):b);
     b.finish(root,lib.regular,{label:key});
     lib.apply(root);
+    const finishes=aged?(await import('./assets/materials/presov-mineral.js')).mineralSurfaces():null;
+    finishes?.apply(root);
     if(aged)for(const mesh of root.children)if(mesh.name.endsWith(' · glass')){
-      mesh.material.roughness=.154;
-      mesh.material.metalness=.23;
+      mesh.material.roughness=builder==='buildPalac'?.102:.154;
+      mesh.material.metalness=builder==='buildPalac'?.41:.23;
     }
-    return {root,dispose:()=>lib.dispose()};
+    return {root,dispose(){finishes?.dispose();lib.dispose()}};
   }
   if(builder==='cast'){
     const {loadCast}=await import('./cast-view.js');

@@ -14,9 +14,11 @@ const data=globalThis.assets=JSON.parse(text.slice('const assets='.length,-1));
 for(const key of Object.keys(data))if(/\.webp$|\.png$/.test(key)) data[key]=null;
 const scene=new T.Scene();
 const ctx=await world({shadowMap:{},clippingPlanes:[]},scene,data,true,null,{software:true,original:true});
-import {panorama,walkPose,rangeAt,entrancePose} from '../packages/world/streetRoute.js';
-import {accessRecords} from '../packages/world/streetAccess.js';
-import {H} from '../packages/world/land.js';
+import {propertyPose,panorama,walkPose,rangeAt,entrancePose} from '../packages/world/streetRoute.js';
+import {estates} from '../packages/world/valley.js'
+import {at} from '../packages/world/atlas.js'
+import {accessPlan,accessRecords} from '../packages/world/streetAccess.js';
+import {H,surveySurface} from '../packages/world/land.js';
 import {support} from '../packages/world/walker.js'
 T.TextureLoader.prototype.load=(path,loaded)=>{
  const t=new T.Texture({width:1,height:1})
@@ -28,8 +30,10 @@ const camera=new T.PerspectiveCamera(64,1.6,.1,3000)
 const R={shadowMap:{}}
 ctx.year(2026,{})
 assert(ctx.street.options.enabled&&ctx.street.options.scope==='street')
+assert.equal(ctx.street.options.edition,'g36')
+ctx.street.options.edition='g13'
 let paving=0
-for(const {geometry,quads} of accessRecords(()=>true)){
+for(const {geometry,quads} of accessRecords(()=>true,true)){
  const p=geometry.attributes.position
  for(const i of quads){
    const [a,b,c,d]=[0,1,2,3].map(j=>new T.Vector3().fromBufferAttribute(p,i+j))
@@ -37,12 +41,33 @@ for(const {geometry,quads} of accessRecords(()=>true)){
      assert(tri.getNormal(new T.Vector3()).y>.9,'Inverted access surface')
      const v=tri.getMidpoint(new T.Vector3())
      assert(v.y>H(v.x,v.z),'Paving below grade')
+     for(const q of [v,...[tri.a,tri.b,tri.c].map((p,i)=>p.clone().lerp([tri.b,tri.c,tri.a][i],.5))]){
+       assert(q.y>surveySurface(q.x,q.z),'Paving under rendered terrain at '+q.toArray())
+     }
    }
    paving++
  }
 }
 assert(paving>0)
 console.log('Checked',paving,'paving panels')
+// Probe the actual collision bodies along both margins and the centre.
+// This includes approach drives and the branches inside the gates.
+const mix=([a,b],t)=>a.map((x,i)=>x+t*(b[i]-x))
+for(const {sections,s,stairs} of accessPlan(true)){
+ for(let i=1;i<sections.length;i++){
+   const a=sections[i-1],b=sections[i]
+   const steps=Math.ceil(Math.max(...a.map(([x,z],j)=>Math.hypot(x-b[j][0],z-b[j][1])))*10)
+   for(let j=0;j<=steps;j++)for(const u of [.1,.5,.9]){
+     const [x,z]=at(...mix([mix(a,u),mix(b,u)],j/steps))
+     for(const q of estates[2026].fences){
+       if(Math.abs(x-q.x)>q.w+q.d+1)continue
+       const c=Math.cos(q.a),r=Math.sin(q.a)
+       assert(Math.abs((x-q.x)*c-(z-q.z)*r)>=q.w/2+.04||
+         Math.abs((x-q.x)*r+(z-q.z)*c)>=q.d/2+.04,'Blocked entrance '+(stairs??s))
+     }
+   }
+ }
+}
 ctx.street.options.scope='pilot'
 function aim(view){
  camera.position.fromArray(view.eye)
@@ -116,24 +141,28 @@ assert.equal(triangles,source.count*18)
 console.log('r'+T.REVISION,triangles,'reference triangles,',chunks,'DAG chunks')
 // The Lab compares both versions on the same engine. Revisit each edit
 // after changing scope and backend to catch leaked indices and stale masks.
-import {byId} from '../packages/world/duklianska.js'
+import {streetBuildings as byId,properties,construct} from '../packages/world/duklianska2026.js'
 const street=ctx.street,original=street.data
 const expected=new Set([...byId].filter(([,q])=>q[0]!==9).map(([id])=>id))
 street.options.edition='g36'
 aim(entrancePose())
 const enhanced=street.data,{fronts}=enhanced
 assert.equal(street.stats.houses,byId.size)
-assert.deepEqual(fronts.addresses,expected)
+for(const id of expected){const p=properties.get(id);assert.equal(construct(p).eave,p.eave);assert(enhanced.faces.numbers.has(p.number))}
+for(const q of byId.values()){
+ const pose=propertyPose(q)
+ assert([...pose.eye,...pose.target,pose.fov].every(Number.isFinite))
+ aim(pose)
+ assert(street.stats.active&&fronts.root.visible)
+}
 assert.equal(enhanced.trees,original.trees)
 assert.equal(enhanced.materials.weather,original.materials.pbr.wall.map)
 assert(!original.cut.root.visible&&fronts.root.visible)
 const report=fronts.summary
 assert.equal(report.gates,15)
-assert.equal(report.closures,1)
-assert.equal(report.windows+report.doors,219)
-assert.equal(report.recesses,193)
-assert.equal(report.facades,87)
-assert(report.shrubs>=100&&report.detailBytes<28*1024*1024)
+assert.equal(report.windows+report.doors,0) // No residual authored apertures.
+console.log('Garden after path clearance',report)
+assert(report.shrubs===179&&fronts.ids.size>0&&report.detailBytes<28*1024*1024)
 assert(enhanced.source.count<original.source.count)
 assert(enhanced.source.base.every(Number.isFinite))
 fronts.root.traverse(o=>{
@@ -160,7 +189,7 @@ assert.equal(fronts.root.children[0].visible,false)
 Object.assign(street.options,{materials:true,planting:true,mode:'clusters',scope:'pilot'})
 aim(entrancePose())
 const small=street.data
-assert.equal(small.fronts.addresses.size,5)
+assert.deepEqual([...small.faces.numbers].sort(),[26,27,28,29,30])
 assert(!fronts.root.visible)
 street.options.scope='street'
 aim(entrancePose())
@@ -184,7 +213,7 @@ street.options.edition='g13'
 aim(entrancePose())
 assert.equal(street.data,original)
 assert(!fronts.root.visible)
-console.log('G36',report,'on',fronts.addresses.size,'residential buildings')
+console.log('G36',report,'on',expected.size,'residential buildings')
 
 // Exercise the browser benchmark's ordering and cancellation against the
 // live scene graph. No frame times from this driver are performance data.

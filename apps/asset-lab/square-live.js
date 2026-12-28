@@ -6,6 +6,7 @@ import {cathedralLights,compose,square} from './assets/scenes/kosice.js';
 
 export function viewer(canvas,layers,onLoss,streetOnly=false){
   const live=urbanView(canvas,layers,onLoss,{compose,sky:true,sunVector:[-168,172,88],centre:square.centre,
+    environmentIntensity:.39,fill:1.64,haze:.00235,polar:.935,
     lights:streetOnly?[]:cathedralLights(),postprocess:streetOnly?undefined:cathedralDisplay});
   cathedralDaylight(live.parts['St Elisabeth']);
   const buildings=['Hlavná','St Michael','Urban Tower','St Elisabeth','Trees'].map(id=>live.parts[id]);

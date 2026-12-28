@@ -88,7 +88,14 @@ export function explorer(api,assets,{tr,el,link,repo,assetURL}){
       const box=el(node,'section',null,'lookup');
       el(box,'b','Zborov · '+p.year+' · '+p.id);
       el(box,'span',tr(...routes[p.route]));
-      if(p.asset){
+      if(p.route==='duklianska'){
+        el(box,'span',p.number===9?'Dom smútku':'Duklianska '+p.number);
+        el(box,'span',tr('Modelled eave / rise · ','Modelovaný odkvap / výška strechy · ')+p.eave+' / '+p.rise+' m');
+        if(p.template)el(box,'span',tr('Inferred plan and finishes · ','Odhad pôdorysu a povrchov · ')+[p.template,p.finishes.wall,p.finishes.roof].join(' / '));
+        el(box,'span',p.dimensionSource+' · '+(p.surveyHeight?tr('Survey height estimate ','Odhad výšky ')+p.surveyHeight+' m':tr('Height inferred','Odhadnutá výška')));
+        if(p.roofColour)el(box,'span',tr('2025 aerial roof colour · ','Farba strechy z ortofota 2025 · ')+p.roofColour);
+        link(box,tr('View in place','Poloha v obci'),'production.html?building='+encodeURIComponent(p.id)+'#duklianska');
+      }else if(p.asset){
         link(box,name(p.asset),url(p.asset));
         el(box,'span',p.parameters.width.toFixed(2)+' × '+p.parameters.depth.toFixed(2)+' m');
         link(box,tr('Roof · ','Strecha · ')+name(p.parameters.roof),url(p.parameters.roof));

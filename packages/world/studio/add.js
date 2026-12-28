@@ -30,16 +30,20 @@ export function extras(p,id,x,z,a,w,d,e,rise,cross,hip,tone,seed,priority){
 export function understory(P,trees,at,H,hash){
  P.world(0,0,0,0)
  let i=0
- for(let [x,z,h] of trees){
+ for(let [x,z,h,reserved] of trees){
   let k=i++;if(x< -160||x>680||z< -670||z>330)continue
-  let [X,Z]=at(x,z),Y=H(X,Z)
-  if(h>4)P.round('oak',0x594536,X,Z,Y-.29,h*.013,h*.009,h*.326,7)
-  let span=h>4?.54:.34
-  for(let j=0;j<9;j++){
-   let p=6.28*hash(k*31+j,21),u=Math.cos(p),v=Math.sin(p),f=span*hash(j,k)
-   let xx=X+f*u,zz=Z+f*v,y=H(xx,zz)-.03,t=.115+.245*hash(k,j),w=.031+.11*hash(k+13,j)
-   P.quad('leaf',j%2?0x607937:0x7c8c43,[xx-w*v,y,zz+w*u],[xx+w*v,y,zz-w*u],[xx+t*.6*u+.008*v,y+t,zz+t*.6*v-.008*u],[xx+t*.6*u-.008*v,y+t,zz+t*.6*v+.008*u],.37)
+  const draw=()=>{
+   let [X,Z]=at(x,z),Y=H(X,Z)
+   if(h>4)P.round('oak',0x594536,X,Z,Y-.29,h*.013,h*.009,h*.326,7)
+   let span=h>4?.54:.34
+   for(let j=0;j<9;j++){
+    let p=6.28*hash(k*31+j,21),u=Math.cos(p),v=Math.sin(p),f=span*hash(j,k)
+    let xx=X+f*u,zz=Z+f*v,y=H(xx,zz)-.03,t=.115+.245*hash(k,j),w=.031+.11*hash(k+13,j)
+    P.quad('leaf',j%2?0x607937:0x7c8c43,[xx-w*v,y,zz+w*u],[xx+w*v,y,zz-w*u],[xx+t*.6*u+.008*v,y+t,zz+t*.6*v-.008*u],[xx+t*.6*u-.008*v,y+t,zz+t*.6*v+.008*u],.37)
+   }
   }
+  if(reserved)P.reserve(draw)
+  else draw()
  }
 }
 // Keep the small real outbuilding on the north edge of the precinct. The
