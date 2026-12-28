@@ -86,6 +86,19 @@ test('Presov layers have finite surfaces, contact with street and separate ident
     const hit=new Raycaster(start,dir,0,8).intersectObject(group,true)[0];
     assert.equal(hit?.object.name,'Hlavná · carvedStone');
     assert.ok(hit.distance>5.9);
+    // The wet mound must meet the water. Trace the outer basin in
+    // several directions to catch open seams or an exposed park surface.
+    const pond=group.getObjectByName('Hlavná · basinWater');
+    const rocks=group.getObjectByName('Hlavná · wetRock');
+    assert.ok(pond&&rocks);
+    for(let i=0;i<32;i++){
+      const angle=i*Math.PI/16;
+      const origin=new Vector3(49.7+2.42*Math.cos(angle),2,86.61+2.42*Math.sin(angle));
+      const surface=new Raycaster(origin,new Vector3(0,-1,0)).intersectObject(pond)[0];
+      assert.ok(surface&&Math.abs(surface.point.y-.55)<.01);
+    }
+    const boundsRock=new Box3().setFromObject(rocks);
+    assert.ok(boundsRock.min.y<.55&&boundsRock.max.y>1.5);
     const geometries=new Set();
     group.traverse(o=>{
       if(!o.isMesh||geometries.has(o.geometry))return;
@@ -289,9 +302,12 @@ test('Hlavná 86 has seven attic vents, recessed bay lights and two different wa
   }finally{dispose()}
 });
 
-test('Prešov paving and wall finishes retain metre scale and coherent normal and relief maps',async()=>{
+test('Prešov paving, fountain and wall finishes retain metre scale and coherent normal and relief maps',async()=>{
+  const {fountainTile}=await import('../assets/materials/fountain.js');
   const {mineralTile,squareSetts,clayCourses}=await import('../assets/materials/presov-mineral.js');
-  for(const [generate,scale] of [[n=>mineralTile(false,n,true),1.2],[clayCourses,6],[squareSetts,6],[n=>mineralTile(true,n),4.8],[n=>mineralTile(false,n),6]]){
+  for(const [generate,scale] of [
+    [n=>fountainTile(true,n),3.2],[n=>fountainTile(false,n),.88],
+    [n=>mineralTile(false,n,true),1.2],[clayCourses,6],[squareSetts,6],[n=>mineralTile(true,n),4.8],[n=>mineralTile(false,n),6]]){
     const {n,rgb,normal,ormh,extent}=generate(128);
     assert.equal(extent,scale);
     assert.deepEqual(rgb,generate(n).rgb);

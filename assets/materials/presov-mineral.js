@@ -1,3 +1,4 @@
+import {fountainTile} from './fountain.js';
 // Hlavná's exposed sandstone and rendered walls. Derive colour, slope and
 // roughness from the same pores, wash marks and eroded edges in both engines.
 import {civicTile} from './civic.js';
@@ -94,6 +95,19 @@ export function mineralSurfaces(){
             cache.set(key,{maps:surfaceMaps(tile)});
           }
           Object.assign(mesh.material,cache.get(key).maps);
+          continue;
+        }
+        if(key==='basinWater'||key==='wetRock'){
+          const water=key==='basinWater';
+          if(!cache.has(key)){
+            const tile=fountainTile(water);
+            cache.set(key,{maps:surfaceMaps(tile),extent:tile.extent});
+          }
+          const {maps,extent}=cache.get(key);
+          Object.assign(mesh.material,maps,{roughness:water?.166:.37,metalness:water?.16:.04});
+          mesh.material.normalScale.setScalar(water?.82:1.06);
+          const uv=mesh.geometry.attributes.uv.array;
+          for(let i=0;i<uv.length;i++)uv[i]*=span/(1000*extent);
           continue;
         }
         if(!['carvedStone','clay','render','dressedCourse','graniteSetts'].includes(key))continue;
