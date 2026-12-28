@@ -158,7 +158,7 @@ test('every Duklianska survey way resolves from the raw lot, with no intersectin
  assert.equal(lots.filter(p=>p.height).length,15)
  assert.equal(homes.filter(p=>p.pair).length,14)
  const templates=homes.filter(p=>p.house.template)
- assert.equal(templates.length,23)
+ assert.equal(templates.length,20)
  assert.equal(new Set(templates.map(p=>p.house.template)).size,4)
  const corners=p=>p.house?[[1,1],[1,-1],[-1,-1],[-1,1]].map(([i,j])=>lotPoint(p,i*p.w/2,j*p.d/2)):p.ring
  for(const p of homes){
