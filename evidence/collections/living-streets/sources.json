@@ -14,7 +14,7 @@
       ],
       "credit": "en.wikipedia.org contributors",
       "license": "Reference only. No media redistributed.",
-      "notes": "Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options."
+      "notes": "Generation and body-style context only. Use the manufacturer change figures for the standard estate envelope."
     },
     {
       "id": "LS-FABIA",
@@ -364,7 +364,7 @@
       ],
       "credit": "Wikimedia Commons, see individual file history for attribution",
       "license": "Consult the linked file record. Reference only, no image distributed.",
-      "notes": "Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options."
+      "notes": "2015 liftback. Shared paired front reflectors only. Exclude the roof, rear doors, rear quarter, boot and overall silhouette."
     },
     {
       "id": "LS-PH-OCTAVIA-2",
@@ -379,7 +379,7 @@
       "credit": "Vauxford, Wikimedia Commons",
       "license": "CC BY-SA 4.0",
       "lab": {"source": true, "preview": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/2016_Skoda_Octavia_SE_L_TSi_Estate_1.4_Rear.jpg/1280px-2016_Skoda_Octavia_SE_L_TSi_Estate_1.4_Rear.jpg"},
-      "notes": "Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options."
+      "notes": "2016 SE L 1.4 TSI estate. Rear construction reference for shut lines, rear glass and hatch. UK trim, wheel pattern and plate differ. The camera uses body points."
     },
     {
       "id": "LS-PH-OCTAVIA-3",
@@ -393,7 +393,7 @@
       ],
       "credit": "Wikimedia Commons, see individual file history for attribution",
       "license": "Consult the linked file record. Reference only, no image distributed.",
-      "notes": "Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options."
+      "notes": "RS estate, front. Exclude from standard bumper, intake, stance, wheel and silhouette checks. Variant identification only."
     },
     {
       "id": "LS-PH-OCTAVIA-4",
@@ -407,7 +407,7 @@
       ],
       "credit": "Wikimedia Commons, see individual file history for attribution",
       "license": "Consult the linked file record. Reference only, no image distributed.",
-      "notes": "Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options."
+      "notes": "RS estate, rear. Exclude from standard bumper, diffuser, exhaust, stance and silhouette checks. Variant identification only."
     },
     {
       "id": "LS-PH-FABIA-1",

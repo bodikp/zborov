@@ -241,3 +241,17 @@ The estate now advances the rear door by 35 mm at the waist and 19 mm at the roo
 | SE L | 646.6,273.9 | +6.6 | −0.1 |
 
 The first two horizontal errors decrease. The SE L error changes sign and grows by about 2 px in magnitude. All three now inform construction. Keep the conflicting positions visible when assessing a new photograph. The rear door and wheel remain clear through 63 equipment samples and 2161 driving samples with steering up to 29.51° in either direction.
+
+### One estate in three views at 91d3ee34
+
+Erben A, B and C show the same plate, body, roof rails and wheels. Use these together. In the seven fitted Lab cameras there are four groups, Erben A/B/C, Rejha 01/02, the UK SE L rear and the 2014 TDI profile. None is the RS or the liftback. Differences between these groups can affect wheels, ride height and trim. They cannot explain differences within the Erben set.
+
+Run `node tools/check-octavia-envelope.mjs` for the registered views. For the alternate front fits run `python tools/check-octavia-front.py a --contact --camera > /tmp/a.json` and repeat for b. Supply both paths in order to the envelope tool. The camera checks below use the outermost projected mesh vertex within 2.5 pixels of a row. They sample the contour outside the calibration marks. The photo columns are visual picks with about 2 px uncertainty. Positions beyond the crop are intentional.
+
+| Erben view | Row | Photo x | Locked model x | Model x with tyre contact |
+| --- | --- | --- | --- | --- |
+| A, front-high | 290 | 765 | 792.8 | 788.7 |
+| B, front-low | 210 | 728 | 751.4 | 735.9 |
+| C, rear-right | 280 | 161 | 127.4 | — |
+
+The lower front view changes by 15.5 pixels under the alternate calibration. The high front view still extends 23.7 pixels too far. Both front extrema are steel parts at the outboard bumper. The far rear lamp guide projects 33.6 pixels outside the photographed return. The rear calibration also uses the plate and estimates 4.36° roll. Its camera remains uncertain. Do not shorten the body by back-projecting these pixel errors. Check the bumper return and the rake of the far pillar against multiple views. These images now guide construction.

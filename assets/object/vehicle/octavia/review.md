@@ -1,5 +1,5 @@
 ---
-revision: 45cc694c
+revision: 91d3ee34
 achieved:
   accuracy: null
   realism: null
@@ -26,6 +26,10 @@ comparisons:
 [Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
 Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options.
+
+## Rear quarter at 91d3ee34
+
+General judge v1, returning reviewer. Inspected the unmarked rear, side and both rear obliques in both engines, the upper and lower front in Cycles, the eight-angle sheet, the diesel and Essen studies and the source photographs. Keep the revised shoulder, flap and heater lines. The upper seam and handle improve. The seam still kinks near the arch. WebGL loses the dotted heater artefact but the cabin looks exposed and the sill lines break. The lamps remain flat with striped returns. Both front views of the same car show excess at the nose, smaller-looking wheels and pale headlamp discs. See the [same-car check](../../../../evidence/collections/living-streets/README.md#one-estate-in-three-views-at-91d3ee34). Reviewed scores hold at 2/2 Cycles and 2/1 WebGL. Other views retain their previous assessments. Whole-asset levels remain open.
 
 ## Lower insert at 45cc694c
 
