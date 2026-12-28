@@ -104,15 +104,13 @@ export function verge(P,strip,fence,tree,surface,obstructs){
  path(358,16.41,358,13,3.2);path(383,13,383,42,2.8)
  for(let s=356;s<405;s+=3){
   if(s===380)continue
-  const draw=()=>{
+  // Keep the end pier supporting the previous bay at the opening.
+  const panel=draw=>obstructs&&s===368?P.reserve(draw):draw()
   frame(s,9.47)
-  B('wall',grey,0,.145,0,3.01,.49,.28,0,true)
+  panel(()=>B('wall',grey,0,.145,0,3.01,.49,.28,0,true))
   B('stone',grey,-1.5,.48,0,.37,1.14,.41)
   B('plain',grey,-1.5,1.09,0,.44,.09,.46)
-  for(let y of [.55,.87])B('oak',0x493e37,0,y,0,2.79,.241,.102,0,true)
-  }
-  if(obstructs&&s===368)P.reserve(draw)
-  else draw()
+  for(let y of [.55,.87])panel(()=>B('oak',0x493e37,0,y,0,2.79,.241,.102,0,true))
  }
  rail(407,477,9.44,'wire',1.22)
  for(let s=329;s<346;s+=2.3)for(let sign of [-1,1]){
