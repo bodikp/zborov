@@ -204,10 +204,11 @@ export function prepare(container,match=null){
     if(match){
       if(next.draw||next.start)throw Error('A custom camera adapter is needed for this builder');
       if(api.get(selection.asset).entry.export==='vehicle'){
-        const {streetLight,vehicleGround,streetGlass}=await import('./vehicle-light.js');
-        const env=await streetLight();
-        if(closed||token!==sequence){env?.dispose();return}
+        const {streetLight,vehicleGround,streetGlass,vehicleVisibility,applyVisibility}=await import('./vehicle-light.js');
         const key=api.get(selection.asset).entry.key;
+        const [env,visibility]=await Promise.all([streetLight(),vehicleVisibility(key)]);
+        if(closed||token!==sequence){env?.dispose();return}
+        const shaded=applyVisibility(next.root,visibility);
         const size=new T.Box3().setFromObject(next.root,true).getSize(new T.Vector3());
         const {enabled,type}=renderer.shadowMap;
         const ground=vehicleGround(scene,renderer,sun,next.root,key,size,render);
@@ -218,7 +219,7 @@ export function prepare(container,match=null){
           fill.intensity=.55;
           sun.intensity=1.7;
           if(ground.material.isShadowMaterial)ground.material.opacity=.14;
-          renderer.toneMapping=T.NeutralToneMapping;
+          renderer.toneMapping=shaded?T.AgXToneMapping:T.NeutralToneMapping;
           renderer.toneMappingExposure=1;
         }
         streetGlass(next.root,key,env);

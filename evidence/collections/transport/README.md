@@ -140,3 +140,18 @@ The Lab benchmark floor uses [Poly Haven Asphalt 02](https://polyhaven.com/a/asp
 ### RO lower finish
 
 The step centres in 2453 are partly hidden. Their worn nosings, darker risers and the amount of road dirt are finish estimates. The enamel map repeats horizontally over four metres, with its vertical coordinate tied to height above the road. Check the model from the opposite pavement in both 2453 and 23720. Keep the trim separate from the red skin so it can reflect the sky independently.
+
+### Lab ambient visibility
+
+The garage and the registered WebGL comparisons for the Victoria, 706 RO and Octavia use the same Blender visibility study. Bake after changing the geometry or ordering of the rig.
+
+```sh
+node tools/vehicle-occlusion.mjs /tmp/vehicle-light
+blender -b --python-exit-code 1 -P tools/vehicle-occlusion.py -- /tmp/vehicle-light ro octavia carriage
+cp /tmp/vehicle-light/{ro,octavia,carriage}.ao assets/lighting/
+node --test tests/vehicle-light.test.js
+```
+
+Each file stores one unsigned byte per visible opaque vertex of the closed rig, in draw order. A value of 255 denotes full exposure. The Blender script fires 48 rays per unique position to a range of 1.25 m, weighting hits by distance and projected angle. It uses the clearer side of each two-sided sheet. The approximation is local. It omits the ground plane, transparent panes and long-range shadows.
+
+Only indirect light receives this attenuation. Broad panels and the step wells get a smaller correction to limit interpolation across large faces and shadow left by closed doors. The light stays attached to moving parts, so opening a door does not expose the interior to new indirect light. The sun and shadow map still respond to the pose. The garage and comparison also use AgX tone mapping with the street environment. Driving, the other fleet models and the fallback without a matching visibility file keep their previous settings. Recheck dark recesses, lamp highlights, wheel rims and the open entrance beside the earlier view. Neither a visibility bake nor a tone curve supplies historical evidence.

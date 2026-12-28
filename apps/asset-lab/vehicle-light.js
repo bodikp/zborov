@@ -124,3 +124,45 @@ export function streetGlass(root,key,sky){
     m.needsUpdate=true;
   });
 }
+
+// Visibility of the surroundings, baked on the closed rig by Blender.
+// Keep sunlight, emissive lenses, transparent panes and the road separate.
+export function applyVisibility(root,data){
+  const panels=root.children.filter(m=>m.geometry&&m.visible&&!m.material.transparent);
+  if(!data||data.length!==panels.reduce((n,m)=>n+m.geometry.attributes.position.count,0))return false;
+  let offset=0;
+  for(const mesh of panels){
+    const g=mesh.geometry;
+    const end=offset+g.attributes.position.count;
+    g.setAttribute('skyVisibility',new T.BufferAttribute(data.subarray(offset,end),1,true));
+    offset=end;
+    const m=mesh.material;
+    // Broad body panels interpolate across the shadow of very thin trim.
+    // Closed folding doors screen the stairs even when the pose changes.
+    // Limit the baked contribution in both places.
+    const gentle=['enamel','ivory','recessed riser','worn tread edge','oxidised nosing'].includes(m.name);
+    m.customProgramCacheKey=()=>gentle?'limited-visibility':'full-visibility';
+    m.onBeforeCompile=shader=>{
+      shader.vertexShader='attribute float skyVisibility; varying float vSkyVisibility;\n'
+        +shader.vertexShader.replace('#include <begin_vertex>',`
+          #include <begin_vertex>
+          vSkyVisibility = skyVisibility;`);
+      shader.fragmentShader='varying float vSkyVisibility;\n'
+        +shader.fragmentShader.replace('#include <aomap_fragment>',`
+          #include <aomap_fragment>
+          float visibility = mix(${gentle?'.69':'.31'},1.,vSkyVisibility);
+          reflectedLight.indirectDiffuse *= visibility;
+          reflectedLight.indirectSpecular *= mix(visibility,1.,.25);`);
+    };
+    m.needsUpdate=true;
+  }
+  return true;
+}
+
+export async function vehicleVisibility(key){
+  if(!['carriage','ro','octavia'].includes(key))return null;
+  try{
+    const res=await fetch('./assets/lighting/'+key+'.ao');
+    return res.ok?new Uint8Array(await res.arrayBuffer()):null;
+  }catch{return null}
+}
