@@ -1,6 +1,6 @@
 import {pavingField} from './presov-paving.js';
 // Prešov, Hlavná. Y up, +X east, +Z south. See places/sk/localities/presov.
-import {publicSpace} from './hlavna.js';
+import {publicSpace,shopWindows,courtyard,walk} from './hlavna.js';
 import * as T from 'three';
 import {construction} from '../architecture/batch.js';
 import {frontage,bed,plantTrees} from './urban.js';
@@ -141,11 +141,7 @@ function street(b){
     bed(b,wall(x,z,1.17),'po-border-'+z,'hedge');
   }
   const path=[[-48,-62],[-43,-31],[-35,0],[-24,20],[7,62],[35,103]];
-  for(let i=1;i<path.length;i++){
-    const {f,w}=segment(b,path[i-1],path[i]);
-    f.box('limestoneFlags',0xc7bca9,w/2,.009,0,w,.026,3.17);
-    for(const s of [-1,1])f.box('bandStone',0x746b5f,w/2,.019,s*1.7,w,.01,.16);
-  }
+  walk(b,path,3.17,.022);
   for(const [x,z] of [[-3.9,-29.4],[.72,-30.3],[5.21,-31.17]]){
     const f=elevation(b,wall(x,z,-.21));
     for(const s of [-1,1]){
@@ -240,6 +236,8 @@ export function compose({materials=true,placed}={}){
     for(const h of fronts){
       b.part(h.id);
       const a=frontage(b,h);
+      if(a.shop)shopWindows(b,a);
+      if(a.passage)courtyard(b,a);
       // The school frames the western approach to Holy Trinity. A deep
       // dentilled cornice and linked window aprons distinguish it from the shops.
       if(h.id==='po-139'){

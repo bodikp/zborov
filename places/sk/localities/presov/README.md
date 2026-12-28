@@ -30,7 +30,7 @@ The model centres on 48.998020° N, 21.239916° E. East, up and south are positi
 
 The eight house footprints each use 10 m of depth. The closest corner to the study boundary is at No. 81, about 1.2 m inside it. The plan shows proxy outlines, including the old school, alongside the street chords. The fountain is represented by a basin. Planting, paving, wires, lighting, adjoining shop fronts and the two ends of the street need a dated field check.
 
-The south portal follows the exposed stone, woodwork, mat and temporary ramp of October 2024. The greenery is omitted. The west door fittings and the school-side pediment detail are interpretations. The two cast palace titles follow PO-WM-11490124. The smaller text is suggested by relief. School cornices, drainage positions and the darkening of sheltered paving are inferred.
+The south portal follows the exposed stone, woodwork, mat and temporary ramp of October 2024. The greenery is omitted. The west door fittings and the school-side pediment detail are interpretations. The two cast palace titles follow PO-WM-11490124. The smaller text is suggested by relief. School cornices, drainage positions and the darkening of sheltered paving are inferred. The display cases, shop blinds and yard beyond the carriage arch suggest depth without identifying tenants or establishing the rear property layout.
 
 ## Camera measurements
 

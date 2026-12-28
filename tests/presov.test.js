@@ -222,6 +222,13 @@ test('Hlavná 86 has seven attic vents, recessed bay lights and two different wa
     }
     const [n,p]=lines[84].line,mid=Math.hypot(p[0]-n[0],p[1]-n[1])/2;
     const frame=edge(n,p),row=group.getObjectByName('Street fronts');
+    // The street should be visible through both mouths of the carriage
+    // arch, with the courtyard wall beyond the rear opening.
+    const house=fronts.find(h=>h.id==='po-80A'),arch=edge(...house.line);
+    const start=new Vector3(...arch(house.passage.from,1.5,1));
+    const direction=new Vector3(...arch(house.passage.to,1.5,-house.depth)).sub(start).normalize();
+    const yard=new Raycaster(start,direction,0,30).intersectObject(row,true)[0];
+    assert.ok(yard&&yard.distance>house.depth+1,'Blocked arch or missing courtyard');
     function hit84(x,y){
       const from=new Vector3(...frame(x,y,1));
       const d=new Vector3(...frame(x,y,0)).sub(from).normalize();

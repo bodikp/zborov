@@ -5,7 +5,7 @@ import {elevation,wall,turn} from '../architecture/stonework.js';
 const iron=0x35423f, rim=0x53615a, tau=2*Math.PI;
 
 // Carry the two dark margins around each bend without overlapping rectangles.
-function walk(b,points,width){
+export function walk(b,points,width,height=.024){
   const path=[];
   for(let i=1;i<points.length-1;i++){
     const p=points[i],near=j=>p.map((u,k)=>u*.72+points[i+j][k]*.28);
@@ -15,7 +15,7 @@ function walk(b,points,width){
   const sections=path.map(([x,z],i)=>{
     const a=path[Math.max(i-1,0)],q=path[Math.min(i+1,path.length-1)];
     const dx=q[0]-a[0],dz=q[1]-a[1],len=Math.hypot(dx,dz);
-    return u=>[x+u*dz/len,.024,z-u*dx/len];
+    return u=>[x+u*dz/len,height,z-u*dx/len];
   });
   for(let i=1;i<sections.length;i++){
     const p=sections[i-1],q=sections[i],r=width/2;
@@ -134,5 +134,99 @@ export function publicSpace(b,front,trees){
       const d=elevation(b,wall(x,z,tau*i/16));
       d.box('metal',rim,0,.762,.243,.024,.49,.026);
     }
+  }
+}
+
+// Glazing, blinds and display fittings on the reused shop bays. The silhouettes
+// suggest street activity without assigning a tenant to an unverified address.
+export function shopWindows(b,a){
+  const f=elevation(b,wall(a.x,a.z,a.angle));
+  const n=a.shops??Math.max(2,Math.round(a.width/3.6));
+  const run=a.passage?.shopEnd??a.width,hh=a.ground-.96;
+  const shades=[0x948774,0x788882,0xb8a788,0x637479];
+  for(let i=0;i<n;i++){
+    const x=run*(i+.5)/n,ww=Math.min(run/n*.76,3.45);
+    const door=i===Math.floor(n/2),style=(a.seed+i)%4;
+    for(const s of [-1,1]){
+      const u=x+s*ww*.24,w=ww*.435,low=hh*.145,high=hh*.746;
+      const tone=[0x576360,0x46595e,0x676358,0x415355][style];
+      // Muted shop interior below a brighter reflection of the opposite row.
+      const bottom=door?.708:low;
+      f.pane('glass',tone,u,(bottom+high)/2,.229,w,high-bottom,[.42,.48,1.17,1.04]);
+      f.pane('glass',0x95a2a1,u,hh*.837,.231,w,hh*.121,[.72,.86,1,.86]);
+      if(door){
+        f.box('joinery',0x665646,u+s*(w/2-.042),hh*.456,.251,.064,hh*.61,.049);
+        f.box('metal',0x8e8070,u,low*.48,.292,w,.087,.019);
+        if(s===1){
+          f.box('boards',0xd5cbb2,u,1.49,.252,.267,.374,.017);
+          for(let j=0;j<6;j++)f.pane('metal',0x565145,u,1.592-j*.039,.264,j===0?.143:.197,.014);
+        }
+        continue;
+      }
+      const blind=Math.max(.061,(.123+.057*((a.seed+i*3+s+1)%5))*(high-low));
+      f.pane('boards',shades[style],u,high-blind/2,.233,w,blind,.65);
+      for(let j=1;j*.069<blind;j++)
+        f.box('joinery',shades[style],u,high-j*.069,.242,w,.024,.028);
+      f.box('metal',iron,u,high-blind,.257,w,.038,.038);
+      if(style===1||style===3){
+        // Staggered shelves and book spines.
+        for(const y of [low+.095,low+.417]){
+          f.box('boards',0x80654a,u,y,.247,w,.047,.058);
+          for(let j=0;j<11;j++){
+            const t=j+i+a.seed+s+Math.floor(y*7);
+            if(t%7===0)continue;
+            const h=.125+.036*(t%4);
+            f.box('boards',[0xb99d69,0x805043,0x5b6154,0x8e9181,0x4f4941][t%5],
+              u+w*(j-5)/12,y+.022+h/2,.245,w*.066,h,.024);
+          }
+        }
+      }else{
+        // Fine rods suspend paired frames behind the transom.
+        const y=low+(high-low)*.37;
+        for(const sign of [-1,1])
+          f.box('metal',0x858478,u+sign*w*.205,(high+y)/2,.241,.012,high-y,.01);
+        f.box('joinery',0x554738,u,y,.247,w*.56,.606,.026);
+        f.pane('boards',0xd8cdb3,u,y,.263,w*.493,.539);
+        f.pane('render',style?0x967052:0x597267,u,y+.045,.265,w*.407,.346);
+        f.pane('metal',0x736551,u,y-.19,.265,w*.266,.014);
+      }
+    }
+    if(!door||!a.doorFrame){
+      const length=ww*(.33+.047*(a.seed%6));
+      f.box('metal',0xbeaa7a,x,hh+.462,.302,ww+.163,.017,.018);
+      f.box('metal',0xbeaa7a,x,hh+.105,.302,ww+.163,.017,.018);
+      for(const s of [-1,1]){
+        f.box('metal',0xaf9262,x+s*length*.54,hh+.284,.308,length*.63,.024,.027);
+        f.ring('castBronze',0xdbc79e,x+s*.065,hh+.286,.315,.089,.023,18);
+      }
+    }
+  }
+}
+
+// Continue the view beyond the tunnel with a paved yard, returns and garden
+// wall. Keep an offset exit. The rear layout is inferred from the street.
+export function courtyard(b,a){
+  const f=elevation(b,wall(a.x,a.z,a.angle)),x=a.passage.to,d=a.depth;
+  f.box('limestoneFlags',0xa79b88,x,.008,-9.3,5.38,.024,18.6);
+  for(const side of [-1,1]){
+    f.box('render',0xcabc9f,x+side*5,3.6,-d-6,1.14,7.2,12);
+    f.box('bandStone',0x90806a,x+side*5,.292,-d-6,1.33,.584,12);
+    for(let i=0;i<3;i++){
+      const z=-d-2-3.4*i;
+      f.box('glass',0x435050,x+side*4.412,2.12,z,.102,2.16,1.43);
+      f.box('carvedStone',0xd4bd97,x+side*4.31,1.01,z,.297,.137,1.62);
+    }
+    for(let i=0;i<3;i++){
+      const z=-1.38-2.7*i;
+      f.box('bandStone',0x978972,x+side*2.654,1.242,z,.164,2.484,.276);
+      f.box('bandStone',0xb89d77,x+side*2.62,2.478,z,.227,.146,.362);
+    }
+  }
+  f.box('render',0xcbad84,x-2.7,1.55,-d-10,10.6,3.1,.37);
+  f.box('clay',0x84432e,x-2.7,3.16,-d-10,10.8,.16,.568);
+  f.box('render',0xeadaca,x+2.2,4.52,-d-17,16,9.04,3);
+  for(let i=-1;i<=2;i++){
+    f.box('glass',0x596368,x+3*i,5.1,-d-15.46,1.435,2.086,.1);
+    f.box('skim',0xf2e0c8,x+3*i,4.023,-d-15.37,1.734,.13,.29);
   }
 }
