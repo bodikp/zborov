@@ -13,4 +13,4 @@ target:
 
 Illustrative market for street traffic around 1910. Inspect both flanks, both ends, roof and obliques at 6–20 m. Check stance, steering clearance, materials, access and road contact.
 
-Working design dimensions are 3.4 × 1.61 × 2.35 m before accessories, with 2.21 m between reference axles. These estimates require comparison with independent period sources before any historical placement. Paint choices are examples.
+Working design envelope of 3.4 × 1.61 × 2.35 m, with 2.21 m between reference axles. The nominal envelope excludes projecting hardware, shafts and hitches. Paint choices are illustrative. Check the variant limits in [the evidence register](evidence.json).

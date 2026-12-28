@@ -3,8 +3,13 @@
     {
       "id": "LS-GIG",
       "use": "support",
-      "limits": "Open two-wheel single-horse cart with shafts. No evidence of a local specimen."
+      "limits": "High seat above a spoked pair and forward shafts. This is a sporting tandem cart. Parking supports are an inferred study detail."
+    },
+    {
+      "id": "LS-PH-GIG-1",
+      "use": "support",
+      "limits": "High seat above a spoked pair and forward shafts. This is a sporting tandem cart. Parking supports are an inferred study detail."
     }
   ],
-  "gap": "No independent set of dated views or measured chassis survey for this exact configuration."
+  "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."
 }

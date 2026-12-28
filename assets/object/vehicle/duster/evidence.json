@@ -3,8 +3,13 @@
     {
       "id": "LS-DUSTER",
       "use": "support",
-      "limits": "Second generation wheelbase 2673 mm. The cited 4320 mm body differs from the 4340 mm study."
+      "limits": "Dark wheel lips, roof rails and a broad lower insert frame the orange body. Facelift lighting varies. The passenger body is 4320 mm long. Height depends on equipment."
+    },
+    {
+      "id": "LS-PH-DUSTER-1",
+      "use": "support",
+      "limits": "Dark wheel lips, roof rails and a broad lower insert frame the orange body. Facelift lighting varies. The passenger body is 4320 mm long. Height depends on equipment."
     }
   ],
-  "gap": "No independent set of dated views or measured chassis survey for this exact configuration."
+  "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."
 }

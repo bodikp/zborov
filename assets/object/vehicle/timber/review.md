@@ -1,5 +1,5 @@
 ---
-revision: null
+revision: da6e448
 achieved:
   accuracy: null
   realism: null
@@ -9,6 +9,12 @@ comparisons: []
 
 # Timber wagon
 
-Prototype for the 1910 traffic study. Independent reference coverage is incomplete. The design envelope, hardware, proportions and finishes remain unverified. See the [brief](brief.md) for the proposed inspection.
+[Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
-Horse traction in timber extraction. No claim for this wagon construction. The independent first pass found a recognisable category and simplified construction. Body and wheel details changed afterwards. A final multi-angle review remains open.
+Horse logging and log restraint only. The image shows a sledge, leaving the wheeled bolster and tie layout inferred.
+
+## Fleet exterior check
+
+Log lengths, ends and taper vary. A local loaded chassis with comparable restraints has yet to be documented.
+
+The independent working assessment for the exterior is **1 / 1 / 2** in accuracy, realism and coverage order. See the [inspection method and limits](../../../../evidence/collections/living-streets/README.md). The street brief includes motion and clearance, so the whole-asset scores stay open.

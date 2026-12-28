@@ -1,5 +1,5 @@
 ---
-revision: null
+revision: da6e448
 achieved:
   accuracy: null
   realism: null
@@ -9,6 +9,12 @@ comparisons: []
 
 # Zetor Proxima
 
-Prototype for the 2026 traffic study. Independent reference coverage is incomplete. The design envelope, hardware, proportions and finishes remain unverified. See the [brief](brief.md) for the proposed inspection.
+[Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
-Proxima series and multiple power ratings only. No exact cab revision identified. The independent first pass found a recognisable category and simplified construction. Body and wheel details changed afterwards. A final multi-angle review remains open.
+High work lights, contrasting bonnet screens, front counterweights and arched guards. These are different family members. Tyre combinations and loaders are configuration dependent.
+
+## Fleet exterior check
+
+The cab sits on mounts above the transmission. Bonnet, linkage, cab and engine detail still need an exact tractor match.
+
+The independent working assessment for the exterior is **1 / 1 / 2** in accuracy, realism and coverage order. See the [inspection method and limits](../../../../evidence/collections/living-streets/README.md). The street brief includes motion and clearance, so the whole-asset scores stay open.

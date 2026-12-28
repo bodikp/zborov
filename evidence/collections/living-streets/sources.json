@@ -14,7 +14,7 @@
       ],
       "credit": "en.wikipedia.org contributors",
       "license": "Reference only. No media redistributed.",
-      "notes": "Third generation wheelbase 2686 mm or 2680 mm for some versions. Body sections and trim remain estimates."
+      "notes": "Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options."
     },
     {
       "id": "LS-FABIA",
@@ -30,7 +30,7 @@
       ],
       "credit": "en.wikipedia.org contributors",
       "license": "Reference only. No media redistributed.",
-      "notes": "Second generation hatchback 4000 mm long with a 2460 mm wheelbase. The example uses a 3990 mm design length."
+      "notes": "The upright hatch terminates in tall outboard lamps. The roof stays high to the last pillar. The hatchback table gives 4000 mm length and 2460 mm wheelbase."
     },
     {
       "id": "LS-GOLF",
@@ -46,7 +46,7 @@
       ],
       "credit": "en.wikipedia.org contributors",
       "license": "Reference only. No media redistributed.",
-      "notes": "4199 mm standard length and 2578 mm wheelbase. The example rounds both to centimetres."
+      "notes": "Compare the rounded headlight ends, narrow horizontal grille and wide red rear clusters. Use the ordinary 4199 mm body, excluding the longer GTI."
     },
     {
       "id": "LS-DUSTER",
@@ -62,7 +62,7 @@
       ],
       "credit": "en.wikipedia.org contributors",
       "license": "Reference only. No media redistributed.",
-      "notes": "Second generation wheelbase 2673 mm. The cited 4320 mm body differs from the 4340 mm study."
+      "notes": "Dark wheel lips, roof rails and a broad lower insert frame the orange body. Facelift lighting varies. The passenger body is 4320 mm long. Height depends on equipment."
     },
     {
       "id": "LS-KODIAQ",
@@ -78,7 +78,7 @@
       ],
       "credit": "en.wikipedia.org contributors",
       "license": "Reference only. No media redistributed.",
-      "notes": "First generation 4697 mm length, 2791 mm wheelbase. Excludes GT and second generation."
+      "notes": "Compare the deep side glass, broken shoulder and pointed rear lamps. Trim differs among the examples. Use the regular first generation dimensions, excluding GT and Scout."
     },
     {
       "id": "LS-SPRINTER",
@@ -94,7 +94,7 @@
       ],
       "credit": "en.wikipedia.org contributors",
       "license": "Reference only. No media redistributed.",
-      "notes": "Body length and roof height options vary by market. No particular Slovak conversion verified."
+      "notes": "High-roof panel van with a deep brow, glazed cab, lower side rubbing strip and vertical rear light stacks. Exact roof option, hinges and load space are uncertain."
     },
     {
       "id": "LS-T5",
@@ -110,7 +110,7 @@
       ],
       "credit": "en.wikipedia.org contributors",
       "license": "Reference only. No media redistributed.",
-      "notes": "Short version 3000 mm wheelbase and 4892 mm length. Glazing and trim are provisional."
+      "notes": "The Multivan shows the short bonnet and side rail. The rear is a different panel van with split back doors. The study combines features and the rear opening remains provisional."
     },
     {
       "id": "LS-PROXIMA",
@@ -126,7 +126,7 @@
       ],
       "credit": "cs.wikipedia.org contributors",
       "license": "Reference only. No media redistributed.",
-      "notes": "Proxima series and multiple power ratings only. No exact cab revision identified."
+      "notes": "High work lights, contrasting bonnet screens, front counterweights and arched guards. These are different family members. Tyre combinations and loaders are configuration dependent."
     },
     {
       "id": "LS-CROSSWAY",
@@ -142,7 +142,7 @@
       ],
       "credit": "cs.wikipedia.org contributors",
       "license": "Reference only. No media redistributed.",
-      "notes": "12M wheelbase 6200 mm, length 12097 mm and front overhang 2605 mm. The example still uses 2650 mm for the latter."
+      "notes": "The red belt returns below the black windscreen and two door wells interrupt the right side. The table gives 12097 mm length, 6200 mm wheelbase, 2605 mm front overhang and 344 mm entrance step. Door leaf count varies."
     },
     {
       "id": "LS-TGS",
@@ -158,7 +158,7 @@
       ],
       "credit": "de.wikipedia.org contributors",
       "license": "Reference only. No media redistributed.",
-      "notes": "TGS product line context. No independent dimensioned tipper drawing."
+      "notes": "The three-axle tipper shows a deep black grille, light brow and inset step. The green body differs. Axle stations are design estimates. The study now leaves room behind the rearmost tyre."
     },
     {
       "id": "LS-TUDOR",
@@ -174,7 +174,7 @@
       ],
       "credit": "en.wikipedia.org contributors",
       "license": "Reference only. No media redistributed.",
-      "notes": "Wheelbase 2485 mm, length 4050 mm and width 1500 mm. Exterior curvature is inferred."
+      "notes": "The rounded two-door roof, pronounced front wings and horizontal grille are distinctive. A restored three-quarter view cannot settle the back or the exact highlight across the pressed body."
     },
     {
       "id": "LS-SK1200",
@@ -190,7 +190,7 @@
       ],
       "credit": "cs.wikipedia.org contributors",
       "license": "Reference only. No media redistributed.",
-      "notes": "The 2685 mm wheelbase agrees with the working design. Body style and details require independent views."
+      "notes": "The oblique rear shows a divided boot and curved shoulders with small rear lamps. The family includes several lengths on a 2685 mm base. Body depth and end sections remain provisional."
     },
     {
       "id": "LS-Z25",
@@ -206,7 +206,7 @@
       ],
       "credit": "en.wikipedia.org contributors",
       "license": "Reference only. No media redistributed.",
-      "notes": "Production timeline for Zetor 25 and 25 A. No precise 1955 farm configuration inferred."
+      "notes": "Open tractor with narrow front wheels, exposed engine and outboard lamps. The photographed tractor is a variant and restoration colours are uncertain."
     },
     {
       "id": "LS-PRAGA",
@@ -222,7 +222,7 @@
       ],
       "credit": "en.wikipedia.org contributors",
       "license": "Reference only. No media redistributed.",
-      "notes": "Wheelbase 4200 mm. The reported 6780 mm flatbed is longer than this 6510 mm example."
+      "notes": "The RND flatbed shows a compact divided cab and flared wings. Use the RN table for the 6780 mm bed vehicle, 2185 mm height and 4200 mm base. Diesel trim differences remain open."
     },
     {
       "id": "LS-TATRA",
@@ -238,7 +238,7 @@
       ],
       "credit": "cs.wikipedia.org contributors",
       "license": "Reference only. No media redistributed.",
-      "notes": "Tatra 111 heavy goods vehicle family. Exact body and fittings remain open."
+      "notes": "Vertical divided radiator, separate round lamps and deep forward wings. Both tankers constrain the cab only. The family table gives 8550 mm length and 2570 mm height. Flatbed and bogie details remain inferred."
     },
     {
       "id": "LS-CARRIAGE",
@@ -254,7 +254,7 @@
       ],
       "credit": "de.wikipedia.org contributors",
       "license": "Reference only. No media redistributed.",
-      "notes": "Covered sprung carriage class only. No evidence of this canopy or axle spacing."
+      "notes": "Wheel staggering and exposed suspension only. This motorised carriage derivative cannot establish the horse shafts, seating or canopy."
     },
     {
       "id": "LS-GIG",
@@ -270,7 +270,7 @@
       ],
       "credit": "de.wikipedia.org contributors",
       "license": "Reference only. No media redistributed.",
-      "notes": "Open two-wheel single-horse cart with shafts. No evidence of a local specimen."
+      "notes": "High seat above a spoked pair and forward shafts. This is a sporting tandem cart. Parking supports are an inferred study detail."
     },
     {
       "id": "LS-TRAILER",
@@ -286,7 +286,7 @@
       ],
       "credit": "de.wikipedia.org contributors",
       "license": "Reference only. No media redistributed.",
-      "notes": "Trailer classification only. Does not verify mid-century Slovak agricultural practice."
+      "notes": "A timber agricultural chassis and bolsters under a cask supply a construction comparison only. A specific rubber-tyred 1955 farm trailer is unverified."
     },
     {
       "id": "LS-MARKET",
@@ -302,7 +302,7 @@
       ],
       "credit": "en.wikipedia.org contributors",
       "license": "Reference only. No media redistributed.",
-      "notes": "Canvas cover construction only. This reference does not establish Central European proportions."
+      "notes": "Exposed hoops, binding and side boards inform the canvas support. The American Conestoga has different proportions and is outside the local period scope."
     },
     {
       "id": "LS-TIMBER",
@@ -318,7 +318,7 @@
       ],
       "credit": "de.wikipedia.org contributors",
       "license": "Reference only. No media redistributed.",
-      "notes": "Horse traction in timber extraction. No claim for this wagon construction."
+      "notes": "Horse logging and log restraint only. The image shows a sledge, leaving the wheeled bolster and tie layout inferred."
     },
     {
       "id": "LS-JAWA",
@@ -334,7 +334,7 @@
       ],
       "credit": "en.wikipedia.org contributors",
       "license": "Reference only. No media redistributed.",
-      "notes": "The 1946–1954 Pérák is a plausible retained motorcycle in 1955. Equipment is provisional."
+      "notes": "The later 353 is a comparison for the pressed steel finish and bright exhaust only. It cannot establish the earlier Pérák saddle, suspension or wheel geometry."
     },
     {
       "id": "LS-TOURER",
@@ -350,7 +350,511 @@
       ],
       "credit": "en.wikipedia.org contributors",
       "license": "Reference only. No media redistributed.",
-      "notes": "Early touring car class only. The illustrated later Ford is not a 1910 local match."
+      "notes": "An early side profile and a later 1912 example show separate wings, upright windscreen and exposed seats. Generic study, with no Ford or local ownership attribution."
+    },
+    {
+      "id": "LS-PH-OCTAVIA-1",
+      "type": "photo",
+      "title": "2015 Škoda Octavia in Brilliant Silver Metallic, front right, 06-05-2025.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:2015_%C5%A0koda_Octavia_in_Brilliant_Silver_Metallic%2C_front_right%2C_06-05-2025.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.octavia"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options."
+    },
+    {
+      "id": "LS-PH-OCTAVIA-2",
+      "type": "photo",
+      "title": "2016 Skoda Octavia SE L TSi Estate 1.4 Rear.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:2016_Skoda_Octavia_SE_L_TSi_Estate_1.4_Rear.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.octavia"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options."
+    },
+    {
+      "id": "LS-PH-OCTAVIA-3",
+      "type": "photo",
+      "title": "Skoda Octavia Combi RS (III) – Frontansicht, 20. Juni 2014, Düsseldorf.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Skoda_Octavia_Combi_RS_%28III%29_%E2%80%93_Frontansicht%2C_20._Juni_2014%2C_D%C3%BCsseldorf.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.octavia"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options."
+    },
+    {
+      "id": "LS-PH-OCTAVIA-4",
+      "type": "photo",
+      "title": "Skoda Octavia Combi RS (III) – Heckansicht, 20. Juni 2014, Düsseldorf.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Skoda_Octavia_Combi_RS_%28III%29_%E2%80%93_Heckansicht%2C_20._Juni_2014%2C_D%C3%BCsseldorf.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.octavia"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options."
+    },
+    {
+      "id": "LS-PH-FABIA-1",
+      "type": "photo",
+      "title": "Skoda Fabia front 20080612.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Skoda_Fabia_front_20080612.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.fabia"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "The upright hatch terminates in tall outboard lamps. The roof stays high to the last pillar. The hatchback table gives 4000 mm length and 2460 mm wheelbase."
+    },
+    {
+      "id": "LS-PH-FABIA-2",
+      "type": "photo",
+      "title": "Skoda Fabia rear 20080524.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Skoda_Fabia_rear_20080524.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.fabia"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "The upright hatch terminates in tall outboard lamps. The roof stays high to the last pillar. The hatchback table gives 4000 mm length and 2460 mm wheelbase."
+    },
+    {
+      "id": "LS-PH-GOLF-1",
+      "type": "photo",
+      "title": "VW Golf (VI) front 20110115.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:VW_Golf_%28VI%29_front_20110115.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.golf"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "Compare the rounded headlight ends, narrow horizontal grille and wide red rear clusters. Use the ordinary 4199 mm body, excluding the longer GTI."
+    },
+    {
+      "id": "LS-PH-GOLF-2",
+      "type": "photo",
+      "title": "VW Golf (VI) rear 20110115.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:VW_Golf_%28VI%29_rear_20110115.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.golf"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "Compare the rounded headlight ends, narrow horizontal grille and wide red rear clusters. Use the ordinary 4199 mm body, excluding the longer GTI."
+    },
+    {
+      "id": "LS-PH-DUSTER-1",
+      "type": "photo",
+      "title": "Dacia Duster II Facelift IAA 2021 1X7A0132.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Dacia_Duster_II_Facelift_IAA_2021_1X7A0132.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.duster"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "Dark wheel lips, roof rails and a broad lower insert frame the orange body. Facelift lighting varies. The passenger body is 4320 mm long. Height depends on equipment."
+    },
+    {
+      "id": "LS-PH-KODIAQ-1",
+      "type": "photo",
+      "title": "Skoda Kodiaq Vienna 19-20 IMG 2247.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Skoda_Kodiaq_Vienna_19-20_IMG_2247.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.kodiaq"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "Compare the deep side glass, broken shoulder and pointed rear lamps. Trim differs among the examples. Use the regular first generation dimensions, excluding GT and Scout."
+    },
+    {
+      "id": "LS-PH-KODIAQ-2",
+      "type": "photo",
+      "title": "2018 Skoda Kodiaq Scout TDi SCR 4X4 2.0 Front.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:2018_Skoda_Kodiaq_Scout_TDi_SCR_4X4_2.0_Front.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.kodiaq"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "Compare the deep side glass, broken shoulder and pointed rear lamps. Trim differs among the examples. Use the regular first generation dimensions, excluding GT and Scout."
+    },
+    {
+      "id": "LS-PH-KODIAQ-3",
+      "type": "photo",
+      "title": "2018 Skoda Kodiaq Scout TDi SCR 4X4 2.0 Rear.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:2018_Skoda_Kodiaq_Scout_TDi_SCR_4X4_2.0_Rear.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.kodiaq"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "Compare the deep side glass, broken shoulder and pointed rear lamps. Trim differs among the examples. Use the regular first generation dimensions, excluding GT and Scout."
+    },
+    {
+      "id": "LS-PH-SPRINTER-1",
+      "type": "photo",
+      "title": "Mercedes Sprinter front 20080102.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Mercedes_Sprinter_front_20080102.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.sprinter"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "High-roof panel van with a deep brow, glazed cab, lower side rubbing strip and vertical rear light stacks. Exact roof option, hinges and load space are uncertain."
+    },
+    {
+      "id": "LS-PH-SPRINTER-2",
+      "type": "photo",
+      "title": "Mercedes Sprinter rear 20080102.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Mercedes_Sprinter_rear_20080102.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.sprinter"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "High-roof panel van with a deep brow, glazed cab, lower side rubbing strip and vertical rear light stacks. Exact roof option, hinges and load space are uncertain."
+    },
+    {
+      "id": "LS-PH-T5-1",
+      "type": "photo",
+      "title": "2004-2010 Volkswagen Multivan TDI van 01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:2004-2010_Volkswagen_Multivan_TDI_van_01.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.t5"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "The Multivan shows the short bonnet and side rail. The rear is a different panel van with split back doors. The study combines features and the rear opening remains provisional."
+    },
+    {
+      "id": "LS-PH-T5-2",
+      "type": "photo",
+      "title": "VW T5 Transporter rear 20080811.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:VW_T5_Transporter_rear_20080811.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.t5"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "The Multivan shows the short bonnet and side rail. The rear is a different panel van with split back doors. The study combines features and the rear opening remains provisional."
+    },
+    {
+      "id": "LS-PH-PROXIMA-1",
+      "type": "photo",
+      "title": "Zetor proxima.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Zetor_proxima.JPG",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.proxima"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "High work lights, contrasting bonnet screens, front counterweights and arched guards. These are different family members. Tyre combinations and loaders are configuration dependent."
+    },
+    {
+      "id": "LS-PH-PROXIMA-2",
+      "type": "photo",
+      "title": "Zetor Proxima HS 120 agra 2022 (DSC04637).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Zetor_Proxima_HS_120_agra_2022_%28DSC04637%29.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.proxima"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "High work lights, contrasting bonnet screens, front counterweights and arched guards. These are different family members. Tyre combinations and loaders are configuration dependent."
+    },
+    {
+      "id": "LS-PH-CROSSWAY-1",
+      "type": "photo",
+      "title": "Dejvická, bus 1406.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Dejvick%C3%A1%2C_bus_1406.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.crossway"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "The red belt returns below the black windscreen and two door wells interrupt the right side. The table gives 12097 mm length, 6200 mm wheelbase, 2605 mm front overhang and 344 mm entrance step. Door leaf count varies."
+    },
+    {
+      "id": "LS-PH-TGS-1",
+      "type": "photo",
+      "title": "MAN TGS 18.400 (Westerstede, 2022).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:MAN_TGS_18.400_%28Westerstede%2C_2022%29.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.tgs"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "The three-axle tipper shows a deep black grille, light brow and inset step. The green body differs. Axle stations are design estimates. The study now leaves room behind the rearmost tyre."
+    },
+    {
+      "id": "LS-PH-TGS-2",
+      "type": "photo",
+      "title": "MAN TGS 26.480 dump truck.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:MAN_TGS_26.480_dump_truck.JPG",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.tgs"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "The three-axle tipper shows a deep black grille, light brow and inset step. The green body differs. Axle stations are design estimates. The study now leaves room behind the rearmost tyre."
+    },
+    {
+      "id": "LS-PH-TUDOR-1",
+      "type": "photo",
+      "title": "Škoda 1101 tudor.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda_1101_tudor.JPG",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.tudor"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "The rounded two-door roof, pronounced front wings and horizontal grille are distinctive. A restored three-quarter view cannot settle the back or the exact highlight across the pressed body."
+    },
+    {
+      "id": "LS-PH-SK1200-1",
+      "type": "photo",
+      "title": "Fotothek df roe-neg 0006344 029 Skoda und Tatra.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Fotothek_df_roe-neg_0006344_029_Skoda_und_Tatra.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.sk1200"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "The oblique rear shows a divided boot and curved shoulders with small rear lamps. The family includes several lengths on a 2685 mm base. Body depth and end sections remain provisional."
+    },
+    {
+      "id": "LS-PH-SK1200-2",
+      "type": "photo",
+      "title": "Škoda1200 Decinback.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda1200_Decinback.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.sk1200"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "The oblique rear shows a divided boot and curved shoulders with small rear lamps. The family includes several lengths on a 2685 mm base. Body depth and end sections remain provisional."
+    },
+    {
+      "id": "LS-PH-Z25-1",
+      "type": "photo",
+      "title": "Zetor 25 A.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Zetor_25_A.JPG",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.z25"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "Open tractor with narrow front wheels, exposed engine and outboard lamps. The photographed tractor is a variant and restoration colours are uncertain."
+    },
+    {
+      "id": "LS-PH-PRAGA-1",
+      "type": "photo",
+      "title": "Brno, Řečkovice, depozitář TMB, Praga RND (valník).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Brno%2C_%C5%98e%C4%8Dkovice%2C_depozit%C3%A1%C5%99_TMB%2C_Praga_RND_%28valn%C3%ADk%29.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.praga"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "The RND flatbed shows a compact divided cab and flared wings. Use the RN table for the 6780 mm bed vehicle, 2185 mm height and 4200 mm base. Diesel trim differences remain open."
+    },
+    {
+      "id": "LS-PH-TATRA-1",
+      "type": "photo",
+      "title": "Brno, Řečkovice, depozitář TMB, Tatra 111 C (01).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Brno%2C_%C5%98e%C4%8Dkovice%2C_depozit%C3%A1%C5%99_TMB%2C_Tatra_111_C_%2801%29.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.tatra"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "Vertical divided radiator, separate round lamps and deep forward wings. Both tankers constrain the cab only. The family table gives 8550 mm length and 2570 mm height. Flatbed and bogie details remain inferred."
+    },
+    {
+      "id": "LS-PH-TATRA-2",
+      "type": "photo",
+      "title": "Brno, Řečkovice, Tatra T 111 C.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Brno%2C_%C5%98e%C4%8Dkovice%2C_Tatra_T_111_C.JPG",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.tatra"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "Vertical divided radiator, separate round lamps and deep forward wings. Both tankers constrain the cab only. The family table gives 8550 mm length and 2570 mm height. Flatbed and bogie details remain inferred."
+    },
+    {
+      "id": "LS-PH-CARRIAGE-1",
+      "type": "photo",
+      "title": "Daimler Motorkutsche 003.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Daimler_Motorkutsche_003.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.carriage"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "Wheel staggering and exposed suspension only. This motorised carriage derivative cannot establish the horse shafts, seating or canopy."
+    },
+    {
+      "id": "LS-PH-GIG-1",
+      "type": "photo",
+      "title": "Skeleton-Tandem-Cart.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Skeleton-Tandem-Cart.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.gig"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "High seat above a spoked pair and forward shafts. This is a sporting tandem cart. Parking supports are an inferred study detail."
+    },
+    {
+      "id": "LS-PH-TRAILER-1",
+      "type": "photo",
+      "title": "Bad Schussenried - Museumsdorf Kürnbach Holz Jauchefaß auf Leiterwagen.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Bad_Schussenried_-_Museumsdorf_K%C3%BCrnbach_Holz_Jauchefa%C3%9F_auf_Leiterwagen.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.trailer"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "A timber agricultural chassis and bolsters under a cask supply a construction comparison only. A specific rubber-tyred 1955 farm trailer is unverified."
+    },
+    {
+      "id": "LS-PH-MARKET-1",
+      "type": "photo",
+      "title": "Conestoga Wagon - Museum of Science and Industry (Chicago) - DSC06717.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Conestoga_Wagon_-_Museum_of_Science_and_Industry_%28Chicago%29_-_DSC06717.JPG",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.market"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "Exposed hoops, binding and side boards inform the canvas support. The American Conestoga has different proportions and is outside the local period scope."
+    },
+    {
+      "id": "LS-PH-TIMBER-1",
+      "type": "photo",
+      "title": "Horse-drawn skidding sledge.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Horse-drawn_skidding_sledge.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.timber"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "Horse logging and log restraint only. The image shows a sledge, leaving the wheeled bolster and tie layout inferred."
+    },
+    {
+      "id": "LS-PH-JAWA-1",
+      "type": "photo",
+      "title": "Jawa 250 typ 353 49.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Jawa_250_typ_353_49.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.jawa"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "The later 353 is a comparison for the pressed steel finish and bright exhaust only. It cannot establish the earlier Pérák saddle, suspension or wheel geometry."
+    },
+    {
+      "id": "LS-PH-TOURER-1",
+      "type": "photo",
+      "title": "1908 Ford Model T.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:1908_Ford_Model_T.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.tourer"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "An early side profile and a later 1912 example show separate wings, upright windscreen and exposed seats. Generic study, with no Ford or local ownership attribution."
+    },
+    {
+      "id": "LS-PH-TOURER-2",
+      "type": "photo",
+      "title": "Ford T, Bj. 1912 (2017-07-02 Sp).JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Ford_T%2C_Bj._1912_%282017-07-02_Sp%29.JPG",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.tourer"
+      ],
+      "credit": "Wikimedia Commons, see individual file history for attribution",
+      "license": "Consult the linked file record. Reference only, no image distributed.",
+      "notes": "An early side profile and a later 1912 example show separate wings, upright windscreen and exposed seats. Generic study, with no Ford or local ownership attribution."
     }
   ]
 }

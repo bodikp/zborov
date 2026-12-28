@@ -3,8 +3,18 @@
     {
       "id": "LS-FABIA",
       "use": "support",
-      "limits": "Second generation hatchback 4000 mm long with a 2460 mm wheelbase. The example uses a 3990 mm design length."
+      "limits": "The upright hatch terminates in tall outboard lamps. The roof stays high to the last pillar. The hatchback table gives 4000 mm length and 2460 mm wheelbase."
+    },
+    {
+      "id": "LS-PH-FABIA-1",
+      "use": "support",
+      "limits": "The upright hatch terminates in tall outboard lamps. The roof stays high to the last pillar. The hatchback table gives 4000 mm length and 2460 mm wheelbase."
+    },
+    {
+      "id": "LS-PH-FABIA-2",
+      "use": "support",
+      "limits": "The upright hatch terminates in tall outboard lamps. The roof stays high to the last pillar. The hatchback table gives 4000 mm length and 2460 mm wheelbase."
     }
   ],
-  "gap": "No independent set of dated views or measured chassis survey for this exact configuration."
+  "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."
 }

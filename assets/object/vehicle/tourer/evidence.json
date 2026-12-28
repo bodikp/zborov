@@ -3,8 +3,18 @@
     {
       "id": "LS-TOURER",
       "use": "support",
-      "limits": "Early touring car class only. The illustrated later Ford is not a 1910 local match."
+      "limits": "An early side profile and a later 1912 example show separate wings, upright windscreen and exposed seats. Generic study, with no Ford or local ownership attribution."
+    },
+    {
+      "id": "LS-PH-TOURER-1",
+      "use": "support",
+      "limits": "An early side profile and a later 1912 example show separate wings, upright windscreen and exposed seats. Generic study, with no Ford or local ownership attribution."
+    },
+    {
+      "id": "LS-PH-TOURER-2",
+      "use": "support",
+      "limits": "An early side profile and a later 1912 example show separate wings, upright windscreen and exposed seats. Generic study, with no Ford or local ownership attribution."
     }
   ],
-  "gap": "No independent set of dated views or measured chassis survey for this exact configuration."
+  "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."
 }

@@ -1,5 +1,5 @@
 ---
-revision: 446d605
+revision: da6e448
 achieved:
   accuracy: 2
   realism: 2
@@ -30,3 +30,9 @@ Seven Blender 4.3 Cycles views use Urban Street 02, Asphalt 02 and a repositione
 The revised reflectors have more depth and the rear handle meets its caps. The nose pressing still looks shallow and the rear fittings simplified.
 
 The same independent reviewer examined 59 unmarked Cycles views across the fleet at 44f6722 and four follow-up views covering the 14Tr, 1203 and handcart at 446d605. The other five exports were byte-identical. The rendering setup replaces the glass shader, so these views cannot verify browser opacity. This score excludes the simulated driving exercise.
+
+## Fleet exterior check
+
+The lamp arrangement, arch and glazing are convincing. The pressed shoulder and rear panel still appear flat.
+
+The independent working assessment for the exterior is **2 / 2 / 3** in accuracy, realism and coverage order. See the [inspection method and limits](../../../../evidence/collections/living-streets/README.md). The parked exterior keeps the prior levels. This check does not extend the decision to moving equipment.

@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {Box3} from 'three';
 import assert from 'node:assert/strict';
 import {town,bodies,intersects,depot} from '../assets/scenes/traffic.js';
 import {types,keys,roster} from '../assets/vehicles/types.js';
@@ -11,6 +12,21 @@ test('fleet identity, presets, articulation, motion',()=>{
   for(const k of keys){
     assert.equal(new Set(finishes(k).map(m=>m.hex)).size,6,k);
     const car=rig(k,course());
+    const spec=types[k];
+    if(spec){
+      // Measure the actual tyre or iron band with the axle rig at rest.
+      const stations=[];
+      car.root.updateMatrixWorld(true);
+      for(const {joint} of car.wheels){
+        const {min,max}=new Box3().setFromObject(joint,true);
+        assert.ok(Math.abs(min.y)<.002,k+' wheel contact '+min.y);
+        stations.push((min.x+max.x)/2);
+      }
+      assert.ok(Math.abs(Math.max(...stations)-spec.B)<.002,k+' front station');
+      assert.ok(stations.some(x=>Math.abs(x)<.002),k+' rear station');
+      const {min,max}=new Box3().setFromObject(car.root,true);
+      assert.ok(min.y>-.002&&Math.abs(max.y-spec.H)<.055,k+' vertical extent '+[min.y,max.y,spec.H]);
+    }
     for(const name of car.kit.actions){car.kit.set(name,1);car.kit.set(name,0)}
     for(const t of [4,17,35,41,63]){
       const p=car.drive(t);

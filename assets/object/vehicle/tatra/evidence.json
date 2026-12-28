@@ -3,8 +3,18 @@
     {
       "id": "LS-TATRA",
       "use": "support",
-      "limits": "Tatra 111 heavy goods vehicle family. Exact body and fittings remain open."
+      "limits": "Vertical divided radiator, separate round lamps and deep forward wings. Both tankers constrain the cab only. The family table gives 8550 mm length and 2570 mm height. Flatbed and bogie details remain inferred."
+    },
+    {
+      "id": "LS-PH-TATRA-1",
+      "use": "support",
+      "limits": "Vertical divided radiator, separate round lamps and deep forward wings. Both tankers constrain the cab only. The family table gives 8550 mm length and 2570 mm height. Flatbed and bogie details remain inferred."
+    },
+    {
+      "id": "LS-PH-TATRA-2",
+      "use": "support",
+      "limits": "Vertical divided radiator, separate round lamps and deep forward wings. Both tankers constrain the cab only. The family table gives 8550 mm length and 2570 mm height. Flatbed and bogie details remain inferred."
     }
   ],
-  "gap": "No independent set of dated views or measured chassis survey for this exact configuration."
+  "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."
 }

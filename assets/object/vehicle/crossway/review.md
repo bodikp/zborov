@@ -1,5 +1,5 @@
 ---
-revision: null
+revision: da6e448
 achieved:
   accuracy: null
   realism: null
@@ -9,6 +9,12 @@ comparisons: []
 
 # Iveco Crossway 12
 
-Prototype for the 2026 traffic study. Independent reference coverage is incomplete. The design envelope, hardware, proportions and finishes remain unverified. See the [brief](brief.md) for the proposed inspection.
+[Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
-12M wheelbase 6200 mm, length 12097 mm and front overhang 2605 mm. The example still uses 2650 mm for the latter. The independent first pass found a recognisable category and simplified construction. Body and wheel details changed afterwards. A final multi-angle review remains open.
+The red belt returns below the black windscreen and two door wells interrupt the right side. The table gives 12097 mm length, 6200 mm wheelbase, 2605 mm front overhang and 344 mm entrance step. Door leaf count varies.
+
+## Fleet exterior check
+
+The wheel cutouts now conform to the tyres. Panel curvature, fascia and window reflections still differ from the bus in the reference.
+
+The independent working assessment for the exterior is **1 / 1 / 2** in accuracy, realism and coverage order. See the [inspection method and limits](../../../../evidence/collections/living-streets/README.md). The street brief includes motion and clearance, so the whole-asset scores stay open.

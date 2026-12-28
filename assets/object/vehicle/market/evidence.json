@@ -3,8 +3,13 @@
     {
       "id": "LS-MARKET",
       "use": "support",
-      "limits": "Canvas cover construction only. This reference does not establish Central European proportions."
+      "limits": "Exposed hoops, binding and side boards inform the canvas support. The American Conestoga has different proportions and is outside the local period scope."
+    },
+    {
+      "id": "LS-PH-MARKET-1",
+      "use": "support",
+      "limits": "Exposed hoops, binding and side boards inform the canvas support. The American Conestoga has different proportions and is outside the local period scope."
     }
   ],
-  "gap": "No independent set of dated views or measured chassis survey for this exact configuration."
+  "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."
 }

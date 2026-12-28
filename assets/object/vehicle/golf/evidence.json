@@ -3,8 +3,18 @@
     {
       "id": "LS-GOLF",
       "use": "support",
-      "limits": "4199 mm standard length and 2578 mm wheelbase. The example rounds both to centimetres."
+      "limits": "Compare the rounded headlight ends, narrow horizontal grille and wide red rear clusters. Use the ordinary 4199 mm body, excluding the longer GTI."
+    },
+    {
+      "id": "LS-PH-GOLF-1",
+      "use": "support",
+      "limits": "Compare the rounded headlight ends, narrow horizontal grille and wide red rear clusters. Use the ordinary 4199 mm body, excluding the longer GTI."
+    },
+    {
+      "id": "LS-PH-GOLF-2",
+      "use": "support",
+      "limits": "Compare the rounded headlight ends, narrow horizontal grille and wide red rear clusters. Use the ordinary 4199 mm body, excluding the longer GTI."
     }
   ],
-  "gap": "No independent set of dated views or measured chassis survey for this exact configuration."
+  "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."
 }

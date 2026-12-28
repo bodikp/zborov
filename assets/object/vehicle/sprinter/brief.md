@@ -13,4 +13,4 @@ target:
 
 Illustrative van for street traffic around 2026. Inspect both flanks, both ends, roof and obliques at 6–20 m. Check stance, steering clearance, materials, access and road contact.
 
-Working design dimensions are 5.93 × 2.02 × 2.63 m before accessories, with 3.665 m between reference axles. These estimates require comparison with independent period sources before any historical placement. Paint choices are examples.
+Working design envelope of 5.93 × 2.02 × 2.63 m, with 3.665 m between reference axles. The nominal envelope excludes projecting hardware, shafts and hitches. Paint choices are illustrative. Check the variant limits in [the evidence register](evidence.json).

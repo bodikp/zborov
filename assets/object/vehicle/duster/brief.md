@@ -13,4 +13,4 @@ target:
 
 Illustrative suv for street traffic around 2026. Inspect both flanks, both ends, roof and obliques at 6–20 m. Check stance, steering clearance, materials, access and road contact.
 
-Working design dimensions are 4.34 × 1.8 × 1.69 m before accessories, with 2.67 m between reference axles. These estimates require comparison with independent period sources before any historical placement. Paint choices are examples.
+Working design envelope of 4.32 × 1.822 × 1.69 m, with 2.673 m between reference axles. The nominal envelope excludes projecting hardware, shafts and hitches. Paint choices are illustrative. Check the variant limits in [the evidence register](evidence.json).

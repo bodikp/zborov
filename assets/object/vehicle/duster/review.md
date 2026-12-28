@@ -1,5 +1,5 @@
 ---
-revision: null
+revision: da6e448
 achieved:
   accuracy: null
   realism: null
@@ -9,6 +9,12 @@ comparisons: []
 
 # Dacia Duster II
 
-Prototype for the 2026 traffic study. Independent reference coverage is incomplete. The design envelope, hardware, proportions and finishes remain unverified. See the [brief](brief.md) for the proposed inspection.
+[Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
-Second generation wheelbase 2673 mm. The cited 4320 mm body differs from the 4340 mm study. The independent first pass found a recognisable category and simplified construction. Body and wheel details changed afterwards. A final multi-angle review remains open.
+Dark wheel lips, roof rails and a broad lower insert frame the orange body. Facelift lighting varies. The passenger body is 4320 mm long. Height depends on equipment.
+
+## Fleet exterior check
+
+The arch trim and front insert are more pronounced. The stance, sill depth and bumper relief remain uncertain.
+
+The independent working assessment for the exterior is **1 / 1 / 2** in accuracy, realism and coverage order. See the [inspection method and limits](../../../../evidence/collections/living-streets/README.md). The street brief includes motion and clearance, so the whole-asset scores stay open.

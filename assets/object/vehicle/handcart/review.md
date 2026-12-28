@@ -1,5 +1,5 @@
 ---
-revision: 446d605
+revision: da6e448
 achieved:
   accuracy: 2
   realism: 2
@@ -22,3 +22,9 @@ An independent Codex reviewer saw unmarked images before comparing the reference
 The revised washers sit proud of the straps. The feet and wheels meet the ground. The 1953 comparison has a lower body and leaves the box and rear legs uncertain.
 
 The same independent reviewer examined 59 unmarked Cycles views across the fleet at 44f6722 and four follow-up views covering the 14Tr, 1203 and handcart at 446d605. The other five exports were byte-identical. The rendering setup replaces the glass shader, so these views cannot verify browser opacity. This score excludes the simulated driving exercise.
+
+## Fleet exterior check
+
+The gripping shafts and braced feet read clearly. The lower body in the 1953 example leaves the three-board height unresolved.
+
+The independent working assessment for the exterior is **2 / 2 / 3** in accuracy, realism and coverage order. See the [inspection method and limits](../../../../evidence/collections/living-streets/README.md). The parked exterior keeps the prior levels. This check does not extend the decision to moving equipment.

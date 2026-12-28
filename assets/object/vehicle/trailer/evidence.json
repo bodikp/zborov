@@ -3,8 +3,13 @@
     {
       "id": "LS-TRAILER",
       "use": "support",
-      "limits": "Trailer classification only. Does not verify mid-century Slovak agricultural practice."
+      "limits": "A timber agricultural chassis and bolsters under a cask supply a construction comparison only. A specific rubber-tyred 1955 farm trailer is unverified."
+    },
+    {
+      "id": "LS-PH-TRAILER-1",
+      "use": "support",
+      "limits": "A timber agricultural chassis and bolsters under a cask supply a construction comparison only. A specific rubber-tyred 1955 farm trailer is unverified."
     }
   ],
-  "gap": "No independent set of dated views or measured chassis survey for this exact configuration."
+  "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."
 }

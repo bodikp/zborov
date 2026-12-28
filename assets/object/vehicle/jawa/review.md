@@ -1,5 +1,5 @@
 ---
-revision: null
+revision: da6e448
 achieved:
   accuracy: null
   realism: null
@@ -9,6 +9,12 @@ comparisons: []
 
 # Jawa 250 Pérák
 
-Prototype for the 1955 traffic study. Independent reference coverage is incomplete. The design envelope, hardware, proportions and finishes remain unverified. See the [brief](brief.md) for the proposed inspection.
+[Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
-The 1946–1954 Pérák is a plausible retained motorcycle in 1955. Equipment is provisional. The independent first pass found a recognisable category and simplified construction. Body and wheel details changed afterwards. A final multi-angle review remains open.
+The later 353 is a comparison for the pressed steel finish and bright exhaust only. It cannot establish the earlier Pérák saddle, suspension or wheel geometry.
+
+## Fleet exterior check
+
+A rectangular engine casing, exposed triangular frame and exhaust bends distinguish the model from a photographed machine.
+
+The independent working assessment for the exterior is **1 / 1 / 2** in accuracy, realism and coverage order. See the [inspection method and limits](../../../../evidence/collections/living-streets/README.md). The street brief includes motion and clearance, so the whole-asset scores stay open.

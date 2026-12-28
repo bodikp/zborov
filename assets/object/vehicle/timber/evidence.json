@@ -3,8 +3,13 @@
     {
       "id": "LS-TIMBER",
       "use": "support",
-      "limits": "Horse traction in timber extraction. No claim for this wagon construction."
+      "limits": "Horse logging and log restraint only. The image shows a sledge, leaving the wheeled bolster and tie layout inferred."
+    },
+    {
+      "id": "LS-PH-TIMBER-1",
+      "use": "support",
+      "limits": "Horse logging and log restraint only. The image shows a sledge, leaving the wheeled bolster and tie layout inferred."
     }
   ],
-  "gap": "No independent set of dated views or measured chassis survey for this exact configuration."
+  "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."
 }

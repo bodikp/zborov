@@ -3,8 +3,18 @@
     {
       "id": "LS-TGS",
       "use": "support",
-      "limits": "TGS product line context. No independent dimensioned tipper drawing."
+      "limits": "The three-axle tipper shows a deep black grille, light brow and inset step. The green body differs. Axle stations are design estimates. The study now leaves room behind the rearmost tyre."
+    },
+    {
+      "id": "LS-PH-TGS-1",
+      "use": "support",
+      "limits": "The three-axle tipper shows a deep black grille, light brow and inset step. The green body differs. Axle stations are design estimates. The study now leaves room behind the rearmost tyre."
+    },
+    {
+      "id": "LS-PH-TGS-2",
+      "use": "support",
+      "limits": "The three-axle tipper shows a deep black grille, light brow and inset step. The green body differs. Axle stations are design estimates. The study now leaves room behind the rearmost tyre."
     }
   ],
-  "gap": "No independent set of dated views or measured chassis survey for this exact configuration."
+  "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."
 }

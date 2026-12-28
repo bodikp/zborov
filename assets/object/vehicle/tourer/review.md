@@ -1,5 +1,5 @@
 ---
-revision: null
+revision: da6e448
 achieved:
   accuracy: null
   realism: null
@@ -9,6 +9,12 @@ comparisons: []
 
 # Open touring automobile
 
-Prototype for the 1910 traffic study. Independent reference coverage is incomplete. The design envelope, hardware, proportions and finishes remain unverified. See the [brief](brief.md) for the proposed inspection.
+[Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
-Early touring car class only. The illustrated later Ford is not a 1910 local match. The independent first pass found a recognisable category and simplified construction. Body and wheel details changed afterwards. A final multi-angle review remains open.
+An early side profile and a later 1912 example show separate wings, upright windscreen and exposed seats. Generic study, with no Ford or local ownership attribution.
+
+## Fleet exterior check
+
+Separate wings, running boards and the upright brass radiator give a plausible period silhouette. The body, seats and lighting remain schematic.
+
+The independent working assessment for the exterior is **1 / 1 / 2** in accuracy, realism and coverage order. See the [inspection method and limits](../../../../evidence/collections/living-streets/README.md). The street brief includes motion and clearance, so the whole-asset scores stay open.

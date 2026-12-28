@@ -3,8 +3,23 @@
     {
       "id": "LS-KODIAQ",
       "use": "support",
-      "limits": "First generation 4697 mm length, 2791 mm wheelbase. Excludes GT and second generation."
+      "limits": "Compare the deep side glass, broken shoulder and pointed rear lamps. Trim differs among the examples. Use the regular first generation dimensions, excluding GT and Scout."
+    },
+    {
+      "id": "LS-PH-KODIAQ-1",
+      "use": "support",
+      "limits": "Compare the deep side glass, broken shoulder and pointed rear lamps. Trim differs among the examples. Use the regular first generation dimensions, excluding GT and Scout."
+    },
+    {
+      "id": "LS-PH-KODIAQ-2",
+      "use": "support",
+      "limits": "Compare the deep side glass, broken shoulder and pointed rear lamps. Trim differs among the examples. Use the regular first generation dimensions, excluding GT and Scout."
+    },
+    {
+      "id": "LS-PH-KODIAQ-3",
+      "use": "support",
+      "limits": "Compare the deep side glass, broken shoulder and pointed rear lamps. Trim differs among the examples. Use the regular first generation dimensions, excluding GT and Scout."
     }
   ],
-  "gap": "No independent set of dated views or measured chassis survey for this exact configuration."
+  "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."
 }

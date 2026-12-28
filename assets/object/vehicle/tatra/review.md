@@ -1,5 +1,5 @@
 ---
-revision: null
+revision: da6e448
 achieved:
   accuracy: null
   realism: null
@@ -9,6 +9,12 @@ comparisons: []
 
 # Tatra 111
 
-Prototype for the 1955 traffic study. Independent reference coverage is incomplete. The design envelope, hardware, proportions and finishes remain unverified. See the [brief](brief.md) for the proposed inspection.
+[Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
-Tatra 111 heavy goods vehicle family. Exact body and fittings remain open. The independent first pass found a recognisable category and simplified construction. Body and wheel details changed afterwards. A final multi-angle review remains open.
+Vertical divided radiator, separate round lamps and deep forward wings. Both tankers constrain the cab only. The family table gives 8550 mm length and 2570 mm height. Flatbed and bogie details remain inferred.
+
+## Fleet exterior check
+
+The gap above the frame is closed. The tankers support a split grille and projecting lamps but leave the bed design open.
+
+The independent working assessment for the exterior is **1 / 1 / 2** in accuracy, realism and coverage order. See the [inspection method and limits](../../../../evidence/collections/living-streets/README.md). The street brief includes motion and clearance, so the whole-asset scores stay open.

@@ -13,4 +13,4 @@ target:
 
 Illustrative timber for street traffic around 1910. Inspect both flanks, both ends, roof and obliques at 6–20 m. Check stance, steering clearance, materials, access and road contact.
 
-Working design dimensions are 4.6 × 1.76 × 1.52 m before accessories, with 3.13 m between reference axles. These estimates require comparison with independent period sources before any historical placement. Paint choices are examples.
+Working design envelope of 4.6 × 1.76 × 1.52 m, with 3.13 m between reference axles. The nominal envelope excludes projecting hardware, shafts and hitches. Paint choices are illustrative. Check the variant limits in [the evidence register](evidence.json).

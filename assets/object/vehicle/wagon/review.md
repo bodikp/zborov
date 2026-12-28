@@ -1,5 +1,5 @@
 ---
-revision: 446d605
+revision: da6e448
 achieved:
   accuracy: 2
   realism: 2
@@ -22,3 +22,9 @@ An independent Codex reviewer saw unmarked images before comparing the reference
 The braces meet the pole and all four wheels meet the ground. Rung spacing varies slightly. The timber finish remains uniform and the joints are estimates.
 
 The same independent reviewer examined 59 unmarked Cycles views across the fleet at 44f6722 and four follow-up views covering the 14Tr, 1203 and handcart at 446d605. The other five exports were byte-identical. The rendering setup replaces the glass shader, so these views cannot verify browser opacity. This score excludes the simulated driving exercise.
+
+## Fleet exterior check
+
+The splayed ladder sides, unequal wheels and projecting pole read clearly. Repeated timber spacing and the finish of the joints still stand out.
+
+The independent working assessment for the exterior is **2 / 2 / 3** in accuracy, realism and coverage order. See the [inspection method and limits](../../../../evidence/collections/living-streets/README.md). The parked exterior keeps the prior levels. This check does not extend the decision to moving equipment.

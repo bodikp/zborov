@@ -3,8 +3,13 @@
     {
       "id": "LS-JAWA",
       "use": "support",
-      "limits": "The 1946–1954 Pérák is a plausible retained motorcycle in 1955. Equipment is provisional."
+      "limits": "The later 353 is a comparison for the pressed steel finish and bright exhaust only. It cannot establish the earlier Pérák saddle, suspension or wheel geometry."
+    },
+    {
+      "id": "LS-PH-JAWA-1",
+      "use": "support",
+      "limits": "The later 353 is a comparison for the pressed steel finish and bright exhaust only. It cannot establish the earlier Pérák saddle, suspension or wheel geometry."
     }
   ],
-  "gap": "No independent set of dated views or measured chassis survey for this exact configuration."
+  "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."
 }

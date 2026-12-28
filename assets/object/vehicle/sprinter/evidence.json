@@ -3,8 +3,18 @@
     {
       "id": "LS-SPRINTER",
       "use": "support",
-      "limits": "Body length and roof height options vary by market. No particular Slovak conversion verified."
+      "limits": "High-roof panel van with a deep brow, glazed cab, lower side rubbing strip and vertical rear light stacks. Exact roof option, hinges and load space are uncertain."
+    },
+    {
+      "id": "LS-PH-SPRINTER-1",
+      "use": "support",
+      "limits": "High-roof panel van with a deep brow, glazed cab, lower side rubbing strip and vertical rear light stacks. Exact roof option, hinges and load space are uncertain."
+    },
+    {
+      "id": "LS-PH-SPRINTER-2",
+      "use": "support",
+      "limits": "High-roof panel van with a deep brow, glazed cab, lower side rubbing strip and vertical rear light stacks. Exact roof option, hinges and load space are uncertain."
     }
   ],
-  "gap": "No independent set of dated views or measured chassis survey for this exact configuration."
+  "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."
 }

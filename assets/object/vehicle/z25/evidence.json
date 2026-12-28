@@ -3,8 +3,13 @@
     {
       "id": "LS-Z25",
       "use": "support",
-      "limits": "Production timeline for Zetor 25 and 25 A. No precise 1955 farm configuration inferred."
+      "limits": "Open tractor with narrow front wheels, exposed engine and outboard lamps. The photographed tractor is a variant and restoration colours are uncertain."
+    },
+    {
+      "id": "LS-PH-Z25-1",
+      "use": "support",
+      "limits": "Open tractor with narrow front wheels, exposed engine and outboard lamps. The photographed tractor is a variant and restoration colours are uncertain."
     }
   ],
-  "gap": "No independent set of dated views or measured chassis survey for this exact configuration."
+  "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."
 }

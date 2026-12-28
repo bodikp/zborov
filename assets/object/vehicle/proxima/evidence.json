@@ -3,8 +3,18 @@
     {
       "id": "LS-PROXIMA",
       "use": "support",
-      "limits": "Proxima series and multiple power ratings only. No exact cab revision identified."
+      "limits": "High work lights, contrasting bonnet screens, front counterweights and arched guards. These are different family members. Tyre combinations and loaders are configuration dependent."
+    },
+    {
+      "id": "LS-PH-PROXIMA-1",
+      "use": "support",
+      "limits": "High work lights, contrasting bonnet screens, front counterweights and arched guards. These are different family members. Tyre combinations and loaders are configuration dependent."
+    },
+    {
+      "id": "LS-PH-PROXIMA-2",
+      "use": "support",
+      "limits": "High work lights, contrasting bonnet screens, front counterweights and arched guards. These are different family members. Tyre combinations and loaders are configuration dependent."
     }
   ],
-  "gap": "No independent set of dated views or measured chassis survey for this exact configuration."
+  "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."
 }

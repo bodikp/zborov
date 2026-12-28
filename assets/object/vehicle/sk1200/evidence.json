@@ -3,8 +3,18 @@
     {
       "id": "LS-SK1200",
       "use": "support",
-      "limits": "The 2685 mm wheelbase agrees with the working design. Body style and details require independent views."
+      "limits": "The oblique rear shows a divided boot and curved shoulders with small rear lamps. The family includes several lengths on a 2685 mm base. Body depth and end sections remain provisional."
+    },
+    {
+      "id": "LS-PH-SK1200-1",
+      "use": "support",
+      "limits": "The oblique rear shows a divided boot and curved shoulders with small rear lamps. The family includes several lengths on a 2685 mm base. Body depth and end sections remain provisional."
+    },
+    {
+      "id": "LS-PH-SK1200-2",
+      "use": "support",
+      "limits": "The oblique rear shows a divided boot and curved shoulders with small rear lamps. The family includes several lengths on a 2685 mm base. Body depth and end sections remain provisional."
     }
   ],
-  "gap": "No independent set of dated views or measured chassis survey for this exact configuration."
+  "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."
 }

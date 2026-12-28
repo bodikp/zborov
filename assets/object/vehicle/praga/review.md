@@ -1,5 +1,5 @@
 ---
-revision: null
+revision: da6e448
 achieved:
   accuracy: null
   realism: null
@@ -9,6 +9,12 @@ comparisons: []
 
 # Praga RN
 
-Prototype for the 1955 traffic study. Independent reference coverage is incomplete. The design envelope, hardware, proportions and finishes remain unverified. See the [brief](brief.md) for the proposed inspection.
+[Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
-Wheelbase 4200 mm. The reported 6780 mm flatbed is longer than this 6510 mm example. The independent first pass found a recognisable category and simplified construction. Body and wheel details changed afterwards. A final multi-angle review remains open.
+The RND flatbed shows a compact divided cab and flared wings. Use the RN table for the 6780 mm bed vehicle, 2185 mm height and 4200 mm base. Diesel trim differences remain open.
+
+## Fleet exterior check
+
+Frame rails now support the cab. The wings, narrow radiator and roof sections remain too rectilinear.
+
+The independent working assessment for the exterior is **1 / 1 / 2** in accuracy, realism and coverage order. See the [inspection method and limits](../../../../evidence/collections/living-streets/README.md). The street brief includes motion and clearance, so the whole-asset scores stay open.

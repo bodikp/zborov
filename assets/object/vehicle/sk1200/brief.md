@@ -13,4 +13,4 @@ target:
 
 Illustrative saloon for street traffic around 1955. Inspect both flanks, both ends, roof and obliques at 6–20 m. Check stance, steering clearance, materials, access and road contact.
 
-Working design dimensions are 4.5 × 1.68 × 1.52 m before accessories, with 2.685 m between reference axles. These estimates require comparison with independent period sources before any historical placement. Paint choices are examples.
+Working design envelope of 4.5 × 1.68 × 1.52 m, with 2.685 m between reference axles. The nominal envelope excludes projecting hardware, shafts and hitches. Paint choices are illustrative. Check the variant limits in [the evidence register](evidence.json).

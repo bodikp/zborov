@@ -3,8 +3,13 @@
     {
       "id": "LS-CARRIAGE",
       "use": "support",
-      "limits": "Covered sprung carriage class only. No evidence of this canopy or axle spacing."
+      "limits": "Wheel staggering and exposed suspension only. This motorised carriage derivative cannot establish the horse shafts, seating or canopy."
+    },
+    {
+      "id": "LS-PH-CARRIAGE-1",
+      "use": "support",
+      "limits": "Wheel staggering and exposed suspension only. This motorised carriage derivative cannot establish the horse shafts, seating or canopy."
     }
   ],
-  "gap": "No independent set of dated views or measured chassis survey for this exact configuration."
+  "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."
 }

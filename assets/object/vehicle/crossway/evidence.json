@@ -3,8 +3,13 @@
     {
       "id": "LS-CROSSWAY",
       "use": "support",
-      "limits": "12M wheelbase 6200 mm, length 12097 mm and front overhang 2605 mm. The example still uses 2650 mm for the latter."
+      "limits": "The red belt returns below the black windscreen and two door wells interrupt the right side. The table gives 12097 mm length, 6200 mm wheelbase, 2605 mm front overhang and 344 mm entrance step. Door leaf count varies."
+    },
+    {
+      "id": "LS-PH-CROSSWAY-1",
+      "use": "support",
+      "limits": "The red belt returns below the black windscreen and two door wells interrupt the right side. The table gives 12097 mm length, 6200 mm wheelbase, 2605 mm front overhang and 344 mm entrance step. Door leaf count varies."
     }
   ],
-  "gap": "No independent set of dated views or measured chassis survey for this exact configuration."
+  "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."
 }

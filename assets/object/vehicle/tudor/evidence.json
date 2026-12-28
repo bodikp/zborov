@@ -3,8 +3,13 @@
     {
       "id": "LS-TUDOR",
       "use": "support",
-      "limits": "Wheelbase 2485 mm, length 4050 mm and width 1500 mm. Exterior curvature is inferred."
+      "limits": "The rounded two-door roof, pronounced front wings and horizontal grille are distinctive. A restored three-quarter view cannot settle the back or the exact highlight across the pressed body."
+    },
+    {
+      "id": "LS-PH-TUDOR-1",
+      "use": "support",
+      "limits": "The rounded two-door roof, pronounced front wings and horizontal grille are distinctive. A restored three-quarter view cannot settle the back or the exact highlight across the pressed body."
     }
   ],
-  "gap": "No independent set of dated views or measured chassis survey for this exact configuration."
+  "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."
 }
