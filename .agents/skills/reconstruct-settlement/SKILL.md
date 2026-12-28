@@ -11,9 +11,9 @@ Let [local evidence](../research-evidence/SKILL.md) guide the geography and date
 
 The settlement brings together [shared assets](../create-asset/SKILL.md) and [individual landmarks](../reconstruct-landmark/SKILL.md). Even a unique house can be a local asset built with shared components and finishes. The world preserves dated placements, relationships and exceptions so shared improvements reach compatible uses while observed details remain intact.
 
-## World brief
+## World target
 
-Use `worlds/sk/<place>/<era>/brief.md` for the current goal. Describe the geographic boundary, visitor experience and exclusions. Set the intended treatment in prose, using identifiable streets, address ranges or property IDs. The most specific exception wins. A landmark on a custom street keeps its own brief.
+Use `worlds/sk/<place>/<era>/target.md` for the current goal. Describe the geographic boundary, visitor experience and exclusions. Set the intended treatment in prose, using identifiable streets, address ranges or property IDs. The most specific exception wins. A landmark on a custom street keeps its own brief.
 
 - **L3 · Landmark.** Name each dedicated reconstruction and link its era-appropriate asset brief. Specify what the visitor should see in context.
 - **L2 · Custom property.** Identify the properties that warrant individual modeling and what should be distinctive. Use custom geometry with shared components and materials.
@@ -22,6 +22,17 @@ Use `worlds/sk/<place>/<era>/brief.md` for the current goal. Describe the geogra
 Say when a category is empty. Keep the property identity when its treatment changes. These levels describe customization independently of accuracy, realism and coverage. Keep placements and parameters in the implementation and achieved results in `review.md`.
 
 Explain what evidence can test each goal and where it falls short. For example, compare registered roof outlines against dated orthophotos, heights against LiDAR, wider land cover against satellite imagery and street character against ground views. Select evidence appropriate to the era. Give the reviewer enough context to sample ordinary streets as well as named exceptions.
+
+## Asset needs
+
+The assembly agent maintains one `asset-needs.md` beside `target.md` per place and era. Group recurring needs by the improvement they share. Give each a descriptive heading and cover four points in plain Markdown.
+
+- What is missing or inadequate, why it matters and representative locations or placement IDs.
+- The current asset or substitute, with a link to it or its review. Say if none exists.
+- Linked evidence by source ID, including useful views, pages or frames. Explain what is local, regional or inferred.
+- What to check in the assembled world to call the need resolved.
+
+Keep unknown facts and placement errors in `review.md`. Update the list during assembly. If no needs are known, state the extent checked. See [Zborov 1955](../../../worlds/sk/zborov/1955/asset-needs.md).
 
 ## Assembly
 

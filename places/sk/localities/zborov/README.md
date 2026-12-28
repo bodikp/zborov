@@ -24,6 +24,6 @@ Zborov has municipality code `SK0411519961` in the [2021 census comparison](../.
 
 ## Visitor worlds
 
-[1680 · Makovica](../../../../worlds/sk/zborov/1680/brief.md) · [1955 · Zborov](../../../../worlds/sk/zborov/1955/brief.md) · [2026 · Zborov](../../../../worlds/sk/zborov/2026/brief.md) · [Survey geometry](geo) · [Terrain grids](terrain)
+[1680 · Makovica](../../../../worlds/sk/zborov/1680/target.md) · [1955 · Zborov](../../../../worlds/sk/zborov/1955/target.md) · [2026 · Zborov](../../../../worlds/sk/zborov/2026/target.md) · [Asset needs by era](asset-needs.md) · [Survey geometry](geo) · [Terrain grids](terrain)
 
 The approved geometry and grids use the [survey frame](survey.md). The [public file register](../../../../tools/world-files.json) tracks these files. The public census and atlas contain no private cemetery records.

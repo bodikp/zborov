@@ -12,4 +12,4 @@ The [route record](../../../../places/sk/localities/zborov/periods.md#manor-to-f
 
 No verdict on the whole village follows from a single walk.
 
-[Brief](brief.md) · [Evidence](evidence.json)
+[Target](target.md) · [Evidence](evidence.json) · [Asset needs](asset-needs.md)

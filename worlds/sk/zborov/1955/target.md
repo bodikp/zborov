@@ -13,7 +13,7 @@ target:
 
 Walk from Šerédy manor past St Sophia to the Kamenec footbridge and back. Check orientation, steps, sightlines and ground contact. Leave interiors, close surface inspection and distant streets to separate reviews. Retain the provisional postwar exteriors. The modern bridge does not establish the earlier structure.
 
-[Selection](evidence.json) · [Implementation](world.json) · [Review](review.md)
+[Selection](evidence.json) · [Implementation](world.json) · [Asset needs](asset-needs.md) · [Review](review.md)
 
 
 ## Visit extent

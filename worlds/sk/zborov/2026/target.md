@@ -45,4 +45,4 @@ The return walk from Šerédy manor past St Sophia to the Kamenec footbridge rem
 
 This work covers the 2026 exterior visitor experience. New assets, interiors, changes to the [castle](../../../../scenes/locations/zborov/castle/2026/brief.md) and earlier eras are outside scope.
 
-[Selection](evidence.json) · [Implementation](world.json) · [Review](review.md)
+[Selection](evidence.json) · [Implementation](world.json) · [Asset needs](asset-needs.md) · [Review](review.md)

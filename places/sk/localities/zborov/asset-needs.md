@@ -1,4 +1,12 @@
-# Assets needed for Zborov
+# Zborov · Asset needs by era
+
+The assembly agent maintains the current needs and supporting evidence with each world.
+
+[1680 · Makovica](../../../../worlds/sk/zborov/1680/asset-needs.md) · [1955 · Village](../../../../worlds/sk/zborov/1955/asset-needs.md) · [2026 · Village](../../../../worlds/sk/zborov/2026/asset-needs.md)
+
+## Earlier studies
+
+The requests below preserve the original research, including items since prototyped and periods without a visitor world. Check each against the dated list before starting work.
 
 [Asset creation](../../../../.agents/skills/create-asset/SKILL.md) · [Review](../../../../.agents/skills/review-reconstruction/SKILL.md)
 
