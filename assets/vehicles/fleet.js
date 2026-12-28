@@ -539,6 +539,7 @@ export function motorVehicle(key){
     else box([s*(L-.057),y,0],.102,.155,.546,steel,.03);
     if(!modern&&!rto)box([s*(L-.012),y,0],.021,.038,width-.202,dark,.009);
     const py=s<0&&(karosa||rto)?1.003:van?.451:y+.028;
+    if(karosa&&s<0)box([-L+.021,py,0],.046,.112,.438,steel,.005);
     box([s*(L+plateOffset-.008),py,0],.014,.136*scale,.482*scale,modern?white:cream,.006);
     letters(van?'BJ 1203':ro?'BJ 7060':rto?'BJ 7061':karosa?'BJ 0734':'BJ 1414',s,py,.0145*scale,dark,0);
     for(const t of sides){
