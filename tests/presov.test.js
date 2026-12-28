@@ -262,3 +262,21 @@ test('Hlavná 86 has seven attic vents, recessed bay lights and two different wa
     }
   }finally{dispose()}
 });
+
+test('Prešov wall finishes retain metre scale and coherent normal and relief maps',async()=>{
+  const {mineralTile}=await import('../assets/materials/presov-mineral.js');
+  for(const masonry of [true,false]){
+    const {n,rgb,normal,ormh,extent}=mineralTile(masonry,128);
+    assert.equal(extent,masonry?4.8:6);
+    assert.deepEqual(rgb,mineralTile(masonry,n).rgb);
+    let slopes=0;
+    for(let i=0;i<4*n*n;i+=4){
+      assert.equal(rgb[i+3],255);
+      assert.equal(ormh[i+3],255);
+      const length=Math.hypot(normal[i]-128,normal[i+1]-128,normal[i+2]-128);
+      assert.ok(Math.abs(length-127)<1);
+      if(normal[i]!==128||normal[i+1]!==128)slopes++;
+    }
+    assert.ok(slopes>n*n*.1);
+  }
+});

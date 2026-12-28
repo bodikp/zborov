@@ -254,3 +254,63 @@ export function parkEdges(b){
     }
   }
 }
+
+// Beyond the measured parcels, breaks in the roofline matter more than
+// shop fittings. Keep the long northern school wing in one piece.
+export function distantFront(b,frame,w,bays,seed){
+  const a=elevation(b,frame);
+  const school=seed===0,step=w/bays;
+  const walls=[0xe7c688,0xdbc0ad,0xccbda2,0xe4d9c2,0xcaa18a,0xbcc1b3];
+  const roofs=[0x964326,0x884331,0x765e52,0x784638];
+  for(let start=0;start<bays;){
+    const k=seed*13+start,n=school?bays:Math.min(bays-start,4+k%3);
+    const count=bays-start-n<3?bays-start:n;
+    const u=(start+count/2)*step,width=step*count,h=school?12.15:8.23+(k%3)*1.82;
+    const ground=school?4.7:3.84,storeys=h>9?2:1;
+    const level=(h-.56-ground)/storeys,colour=walls[k%walls.length];
+    a.box('render',colour,u,h/2,-4,width,h,8);
+    for(const y of [.49,ground-.18,ground+.06,h-.52,h-.27,h-.115])
+      a.box('bandStone',0xdbccb5,u,y,.047,width,.132,.362);
+    a.box('bandStone',0x897767,u,.218,.031,width,.436,.158);
+    const trim=k%2?0xeddcc0:0xd8c4a9;
+    for(let j=0;j<count;j++){
+      const x=step*(start+j+.5);
+      for(let i=0;i<=storeys;i++){
+        const y=i?ground+level*(i-.5):ground*.53;
+        const door=!i&&j===Math.floor(count/2);
+        const hw=door?.954:school?.706:.644;
+        if(door){
+          a.arch('boards',0x534237,x,.02,.092,hw*2,ground-.52,.766,.164,trim,false);
+          a.box('joinery',0x766044,x,1.343,.114,.077,2.69,.092);
+          continue;
+        }
+        a.pane('glass',j%3?0x506061:0x3d4644,x,y,.08,hw*2,1.92);
+        a.pane('glass',0x8f999a,x,y+.66,.086,hw*2,.544);
+        for(const s of [-1,1]){
+          a.box('skim',trim,x+s*(hw+.072),y,.086,.144,2.12,.177);
+          a.box('skim',trim,x,y+s*1.021,.094,hw*2+.433,.149,.263);
+        }
+        a.box('joinery',0xc4b399,x,y,.107,.062,1.92,.096);
+        a.box('joinery',0xc4b399,x,y+.38,.107,hw*2,.074,.096);
+        if(school&&i===1)a.box('skim',trim,x,y+1.245,.161,1.93,.11,.29);
+      }
+    }
+    for(const s of [-1,1]){
+      const x=u+s*(width/2-.171);
+      a.box('skim',trim,x,h/2,.076,.286,h,.18);
+      if(s===1)a.box('metal',0x715c4d,x,h/2,.215,.103,h,.11);
+    }
+    const roof=roofs[k%4],rise=2.251+k%3*.354;
+    a.quad('clay',roof,[u-width/2,h,.276],[u+width/2,h,.276],
+      [u+width/2,h+rise,-4],[u-width/2,h+rise,-4]);
+    a.quad('clay',roof,[u-width/2,h+rise,-4],[u+width/2,h+rise,-4],
+      [u+width/2,h,-8.2],[u-width/2,h,-8.2]);
+    for(const s of [-1,1]){
+      const x=u+s*width/2;
+      a.quad('render',colour,[x,h,.276],[x,h,-8.2],[x,h+rise,-4],[x,h+rise,-4]);
+    }
+    a.box('render',0xc6aa8e,u+.25*width,h+rise,-4.56,.74,1.92,.684);
+    a.box('clay',0x765444,u+.25*width,h+rise+.94,-4.56,.897,.166,.792);
+    start+=count;
+  }
+}

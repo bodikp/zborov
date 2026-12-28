@@ -1,8 +1,9 @@
+import {mineralSurfaces} from '../materials/presov-mineral.js';
 import {neptune} from './neptune.js';
 import {portalLeaves} from './presov-leaves.js';
 import {pavingField} from './presov-paving.js';
 // Prešov, Hlavná. Y up, +X east, +Z south. See places/sk/localities/presov.
-import {publicSpace,shopWindows,courtyard,walk,parkEdges} from './hlavna.js';
+import {publicSpace,shopWindows,courtyard,walk,parkEdges,distantFront} from './hlavna.js';
 import * as T from 'three';
 import {construction} from '../architecture/batch.js';
 import {frontage,bed,plantTrees} from './urban.js';
@@ -223,6 +224,7 @@ function street(b){
 
 export function compose({materials=true,placed}={}){
   const library=materials?civicLibrary():null, group=new T.Group(),parts={};
+  const finishes=materials?mineralSurfaces():null;
   const paving=pavingField(trees);
   const reflections=[];
   // Capture just outside the south porch, museum bays and stepped choir.
@@ -240,6 +242,7 @@ export function compose({materials=true,placed}={}){
     draw(asset?weathered(tracked):tracked);
     b.finish(g,library?.regular,{label:name});
     library?.apply(g);
+    finishes?.apply(g);
     for(const mesh of g.children)if(mesh.name.endsWith(' · glass')){
       mesh.material.roughness=asset==='palac'?.102:.154;
       mesh.material.metalness=asset==='palac'?.41:.23;
@@ -288,7 +291,7 @@ export function compose({materials=true,placed}={}){
     }
     b.part('po-museum-returns');museumReturns(b);
     b.part('po-backdrop');
-    for(const [line,bays] of [
+    for(const [seed,[line,bays]] of [
       [[[.53,-80.3],[-14.6,-121.7]],12],
       [[[-29,-69.5],[.53,-80.3]],8],
       [[[-56.2,-37.1],[-54.6,-28.58]],3],
@@ -304,22 +307,9 @@ export function compose({materials=true,placed}={}){
       [[[114,216],[64,208]],13],
       [[[64,208],[44,156]],14],
       [[[44,156],[16.1,104]],15],
-    ]){
-      const a=elevation(b,edge(...line)),w=Math.hypot(line[1][0]-line[0][0],line[1][1]-line[0][1]);
-      a.box('render',0xe6c99d,w/2,5.72,-3.9,w,11.44,7.8);
-      for(const y of [.5,4.22,7.64,10.95,11.3])a.box('bandStone',0xd8c9a9,w/2,y,0,w,.17,.42);
-      for(let j=0;j<bays;j++)for(const y of [2.54,5.86,9.3]){
-        const u=(j+.5)*w/bays;
-        a.pane('glass',0x584d42,u,y,.04,1.2,1.9);
-        a.box('bandStone',0xeedcbd,u,y-1,.04,1.59,.12,.28);
-        a.box('joinery',0xc8aa83,u,y,.07,.06,1.92,.09);
-      }
-      for(let j=0;j<=bays;j++){
-        const u=w*j/bays;
-        a.box('skim',0xe3d3b9,u,5.62,.083,.279,11.24,.207);
-        a.box('bandStone',0xc6a583,u,10.81,.136,.46,.43,.365);
-      }
-      a.box('clay',0x984c38,w/2,11.68,-3.89,w+.24,.66,8.14);
+    ].entries()){
+      const w=Math.hypot(line[1][0]-line[0][0],line[1][1]-line[0][1]);
+      distantFront(b,edge(...line),w,bays,seed);
     }
   });
   layer('Sv. Mikuláš',buildMikulas,'mikulas');
@@ -339,6 +329,7 @@ export function compose({materials=true,placed}={}){
   portalLeaves(park);
   return {group,parts,reflections,dispose(){
     library?.dispose();
+    finishes?.dispose();
     group.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
   }};
 }

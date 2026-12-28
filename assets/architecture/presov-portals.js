@@ -98,12 +98,29 @@ export function schoolPortal(f,x){
   for(const s of [-1,1]){
     const u=x+s*.45,p=x+s*1.071;
     for(let i=-2;i<=2;i++)f.box('boards',i%2?0x54352a:0x492a21,u+i*.176,1.817,.118,.173,3.21,.062);
-    for(const y of [.31,1.211,2.302,3.304])f.box('boards',0x684235,u,y,.16,.874,.113,.075);
+    // Carved panel construction is inferred. The 2009 photograph does
+    // not establish the inscription or exact leaves at this entrance.
+    for(let j=0;j<6;j++){
+      const y=.552+j*.456;
+      f.box('boards',0x39231f,u,y,.164,.721,.424,.061);
+      f.box('boards',0x593328,u,y,.197,.569,.301,.039);
+      for(const t of [-1,1]){
+        f.box('boards',0x653d2c,u,y+t*.162,.208,.596,.029,.037);
+        f.box('boards',0x673b2d,u+t*.294,y,.206,.03,.317,.033);
+      }
+      const scroll=t=>[u+.156*Math.cos(2*Math.PI*t),y+.08*Math.sin(2*Math.PI*t)];
+      bead(f,'boards',0x351d18,scroll,20,.222,.024);
+      f.ring('castBronze',0x7f6146,u,y,.228,.033,.044,12);
+    }
+    for(const y of [.281,3.209,3.318])f.box('boards',0x684235,u,y,.16,.874,.089,.075);
     for(const t of [-1,1]){
       f.box('boards',0x603b28,u+t*.378,1.815,.172,.092,3.17,.083);
       for(let k=0;k<9;k++)f.ring('metal',0x997650,u+t*.378,.341+.367*k,.221,.014,.022,8);
     }
-    f.ring('castBronze',0xa17a48,x+s*.135,1.336,.232,.078,.027,16);
+    f.box('castBronze',0x704e37,x+s*.121,1.409,.241,.054,.091,.082);
+    f.ring('castBronze',0x9a784d,x+s*.121,1.336,.282,.078,.027,16);
+    f.box(stone,0xb58e6c,x+s*.904,1.804,.165,.102,3.268,.246);
+    f.box(stone,0xe2c7a1,x+s*.889,1.804,.316,.059,3.268,.043);
     f.box(stone,trim,p,1.98,.181,.298,3.22,.361);
     for(const t of [-1,1])f.box(stone,0xe5c298,p+t*.094,2.01,.361,.029,2.517,.049);
     for(const [y,h,w] of [[.403,.437,.429],[.669,.092,.473],[3.343,.079,.388],[3.472,.17,.445],[3.613,.101,.551]])

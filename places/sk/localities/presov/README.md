@@ -18,6 +18,8 @@ The [293 m walk](../../../../apps/asset-lab/presov-walk.js) follows nine stops. 
 
 The curved paving and plinth details follow PO-WM-186273092 and 109479227. The pink frontage, neighbouring carriage arch and clipped trees are interpretations of 110097374. The exact parcel breaks beyond the nine mapped chords, lamp positions, tree shapes, kerb levels and verge widths remain approximate. The park sculpture and temporary stalls are absent. The published landmark scores apply to the revisions in the linked decisions.
 
+The [wall finishes](../../../../assets/materials/presov-mineral.js) use a 4.8 m sandstone repeat and a 6 m plaster repeat. Surface wear is inferred. The portal window follows the flowing head and leaded panels in PO-WM-153985169, with estimated glass colours. The vestry roof follows the two slopes visible in PO-WM-109479227. The school-side door takes its silhouette from the 2026 image. The panel carving is provisional because PO-WM-8532751 has a different pediment.
+
 ## Scale and limits
 
 The model centres on 48.998020° N, 21.239916° E. East, up and south are positive. X and Z extents below follow the individual building axes, including projections. Vertical extents include finials. The measurements are from the assembled meshes on the level plaza.

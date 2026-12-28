@@ -662,12 +662,21 @@ export function buildTrojica(batch){
   for(let i=0;i<annex.length;i++){
     const {f:d,w}=face(b,annex[i],annex[(i+1)%annex.length],6.38,ochre,trim,null,true);
     d.box('metal',0x873726,w/2,6.29,.291,w,.158,.165);
+    d.box('bandStone',0xc79b65,w/2,6.077,.174,w,.137,.382);
+    d.box('bandStone',0xf9db9b,w/2,5.966,.161,w,.069,.34);
+    d.box('metal',0x58483e,w/2,1.033,.144,w,.072,.095);
     if(i===1){
       d.box('metal',0x95442d,0,3.19,.183,.117,6.38,.117);
       for(const y of [.48,2.4,4.42,6.24])d.box('metal',0x713720,0,y,.183,.16,.066,.16);
     }
     for(const x of i===1?[2.76,8.08]:i===0?[1.17]:[]){
       d.pane('glass',0x384042,x,4.066,.029,1.1,2.51);
+      for(const s of [-1,1]){
+        const u=x+s*.553;
+        d.quad('carvedStone',0xe8cca1,[u,2.811,.032],[u+s*.059,2.811,.146],
+          [u+s*.059,5.321,.146],[u,5.321,.032]);
+      }
+      d.box('metal',0x8d7762,x,2.771,.143,1.341,.039,.194);
       for(const sign of [-1,1])d.box('carvedStone',chalk,x+sign*.61,4.066,.047,.123,2.71,.14);
       for(const y of [2.756,5.385])d.box('carvedStone',chalk,x,y,.059,1.34,.136,.157);
       lattice(d,x,2.811,1.073,2.477);
@@ -677,5 +686,37 @@ export function buildTrojica(batch){
       d.ring('carvedStone',trim,.235,4.54,.12,.173,.065);
     }
   }
-  hip(f,'standing',0xc14d2e,6.88,32.93,7.66,11.46,6.4,3.45,.28);
+  // PO-WM-109479227. The south face rises to a point just above the
+  // neighbouring grille. The east slope turns onto a short pitched ridge.
+  const a=[3.09,6.41,38.53],b0=[10.69,6.41,38.53],c=[10.69,6.41,27.26],d=[3.09,6.41,27.26];
+  const p=[6.71,9.22,36.08],q=[6.68,8.82,30.42];
+  const mix=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t);
+  const raised=([x,y,z],h)=>[x,y+h,z];
+  function seam(u,v){
+    f.quad('standing',0x7c3324,u,v,raised(v,.031),raised(u,.031));
+  }
+  function sheets(left,right,head,tail,n){
+    for(let i=0;i<n;i++){
+      const u=mix(left,right,i/n),v=mix(left,right,(i+1)/n);
+      const top=mix(head,tail,i/n),end=mix(head,tail,(i+1)/n);
+      f.quad('standing',i%4?0xb45134:0xb95638,u,v,end,top);
+      seam(u,top);
+      for(const t of [.34,.68]){
+        const l=mix(u,top,t),r=mix(v,end,t);
+        f.quad('standing',0x903e28,l,r,raised(r,.017),raised(l,.017));
+      }
+    }
+    seam(right,tail);
+  }
+  sheets(a,b0,p,p,16);
+  sheets(b0,c,p,q,23);
+  sheets(c,d,q,q,16);
+  sheets(d,a,q,p,23);
+  for(const [u,v] of [[a,p],[b0,p],[c,q],[d,q],[p,q]]){
+    const k=.074/Math.hypot(v[0]-u[0],v[2]-u[2]);
+    for(const s of [-1,1]){
+      const edge=t=>[t[0]+s*k*(v[2]-u[2]),t[1]+.012,t[2]-s*k*(v[0]-u[0])];
+      f.quad('standing',0xa6452b,edge(u),edge(v),raised(v,.085),raised(u,.085));
+    }
+  }
 }
