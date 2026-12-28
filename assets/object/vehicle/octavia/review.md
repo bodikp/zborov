@@ -1,5 +1,5 @@
 ---
-revision: db9b742
+revision: b490965
 achieved:
   accuracy: null
   realism: null
@@ -12,6 +12,12 @@ comparisons: []
 [Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
 Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options.
+
+## Street exterior at b490965
+
+The returning independent reviewer inspected the eight exterior views, two motion poses, open panels, fitted views and Lab WebGL before returning to the photographs. All six photo comparisons now inform construction. The pillars, sills and loading lip improve access views. The 2161 wheel samples, 63 opening and steering combinations and point checks of the doorways support coverage of the exterior at 6–20 m. They cannot prove continuous hinge clearance or passenger access.
+
+The working assessment is **2 / 2 / 3**. The rear pillar looks upright, the lamp returns look flat and the bumper corners pinch. WebGL shows doubled door seams and faint reflections on the glass. LS-OCTAVIA-CAB supports the dashboard arrangement only. The trim and engine bay are approximate. The whole-asset decision remains open.
 
 ## Exterior check at db9b742
 
