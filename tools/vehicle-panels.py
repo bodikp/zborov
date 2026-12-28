@@ -130,7 +130,26 @@ for u in [0,.022,.12,.38,.68,.87,.964,.996,1]:
     rows.append(row)
 grid('octavia_bonnet',rows,(.55,.612,.672),gauge=.009)
 # Continuous fascia, rounded bumper corners and a shallow waist under the light units.
-grid('octavia_fascia',[[(2.3275+push-.025*q*q,y,q*width) for q in [i/12 for i in range(-12,13)]] for y,push,width in [(.184,-.052,.788),(.217,-.009,.821),(.29,0,.839),(.414,.017,.837),(.47,.023,.831),(.506,.018,.827),(.556,.014,.823),(.632,.003,.817),(.718,-.013,.808),(.821,-.016,.78)]],(.55,.612,.672),gauge=.014)
+# Keep a narrow painted return around the trapezoidal lower intake.
+# Press the centre and corners independently across the plate carrier.
+rows=[]
+for y,push,width in [(.145,-.043,.789),(.163,-.008,.808),(.196,.009,.822),
+                     (.215,.008,.831),(.235,-.015,.837),(.321,-.021,.84),
+                     (.421,-.019,.84),(.438,.006,.84),(.453,.019,.836),
+                     (.475,.023,.831),(.518,.018,.827),(.574,.015,.825),
+                     (.61,.013,.821),(.622,-.006,.817),(.718,-.013,.808),(.821,-.016,.78)]:
+    row=[]
+    for i in range(-20,21):
+        q=i/20
+        edge=max(0,(abs(q)-.8)*5)
+        # Roll the last fifth of the section into a common return behind
+        # the lamp. The lip fades out before the joint with the side wing.
+        fall=edge*edge
+        x=(2.3275+push-.018*q*q)*(1-fall)+2.241*fall
+        z=q*(width+(.842-width)*fall)
+        row.append((x,y,z))
+    rows.append(row)
+grid('octavia_fascia',rows,(.55,.612,.672),gauge=.014)
 # Cross sections of the estate roof, rolled down into the glazing header.
 sections=[(-1.985,1.403),(-1.985,1.444),(-1.936,1.451),(-1.796,1.452),(-1.44,1.463),(-.71,1.465),(-.29,1.456),(.046,1.438),(.132,1.422),(.155,1.382)]
 grid('octavia_roof',[[(x+.061*max(0,(x+.52)/.675)*(1-u*u),y-drop,.711*u)

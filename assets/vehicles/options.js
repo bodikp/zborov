@@ -25,7 +25,11 @@ export function equipment(body){
     add(label,t=>{
       if(axis==='visible'){mesh.visible=t>.5;return}
       if(axis==='slide'){mesh.position.set(+v*t,0,+z*.127*Math.min(1,t*6));return}
-      mesh.rotation[axis]=+v*t;
+      if(axis==='screen'){
+        // Inclined Octavia windscreen. The hinge axis follows the local normal.
+        const normal=new T.Vector3(.445,.832,.447*.158*z/(.862*.862)).normalize();
+        mesh.quaternion.setFromAxisAngle(normal,+v*t);
+      }else mesh.rotation[axis]=+v*t;
       mesh.position.copy(pivot).applyEuler(mesh.rotation).negate().add(pivot);
       if(fold)mesh.position.x+=Number(fold)*(Math.cos(mesh.rotation.y)-1);
     });

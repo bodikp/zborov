@@ -199,7 +199,7 @@ export function prepare(container,match=null){
     if(match){
       if(next.draw||next.start)throw Error('A custom camera adapter is needed for this builder');
       if(api.get(selection.asset).entry.export==='vehicle'){
-        const {streetLight,vehicleGround}=await import('./vehicle-light.js');
+        const {streetLight,vehicleGround,streetGlass}=await import('./vehicle-light.js');
         const env=await streetLight();
         if(closed||token!==sequence){env?.dispose();return}
         const key=api.get(selection.asset).entry.key;
@@ -216,6 +216,7 @@ export function prepare(container,match=null){
           renderer.toneMapping=T.NeutralToneMapping;
           renderer.toneMappingExposure=1;
         }
+        streetGlass(next.root,key,env);
         scene.environment=env;
         scene.environmentIntensity=.79;
         next.dispose=()=>{

@@ -14,7 +14,7 @@ parser.add_argument("pose", type=Path)
 parser.add_argument("output", type=Path)
 choice = parser.add_mutually_exclusive_group(required=True)
 choice.add_argument("--camera", help="Asset-local camera ID from cameras.json")
-choice.add_argument("--frame", choices=["ro", "victoria", "side", "rear", "front"], help="Legacy single-pose file")
+choice.add_argument("--frame", choices=["ro", "victoria", "side", "rear", "front", "rejha"], help="Legacy single-pose file")
 parser.add_argument("--samples", type=int, default=12)
 parser.add_argument("--light", type=Path,
                     default=Path(__file__).resolve().parents[1]/"assets/lighting/urban-street-02.hdr")
@@ -35,7 +35,7 @@ if args.camera:
     focal = height / (2 * math.tan(math.radians(fov)/2))
     cx, cy = width*(.5+v.get("shiftX", 0)), height*(.5+shift)
 else:
-    width, height = {"front": (778, 432), "ro": (980, 406), "victoria": (968, 648),
+    width, height = {"rejha": (1032, 580), "front": (778, 432), "ro": (980, 406), "victoria": (968, 648),
                      "side": (920, 518), "rear": (1300, 635)}[args.frame]
     p, origin, rows = data
     focal, cx, cy = p[4:7]

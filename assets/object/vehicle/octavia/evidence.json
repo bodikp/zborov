@@ -65,13 +65,13 @@
     {
       "id": "LS-OCTAVIA-ERBEN-A",
       "use": "compare",
-      "limits": "The two front views share one vehicle, setting and photographer. The wheel fit permits an exterior check, with uncertainty from wheel offset, trim and residual camera angle.",
+      "limits": "Same car in two views. The badge, plate and fog lamp were excluded from camera calibration and later informed construction. Use Rejha 01 for a separate vehicle.",
       "camera": "front-high"
     },
     {
       "id": "LS-OCTAVIA-ERBEN-B",
       "use": "compare",
-      "limits": "The two front views share one vehicle, setting and photographer. The wheel fit permits an exterior check, with uncertainty from wheel offset, trim and residual camera angle.",
+      "limits": "Same car in two views. The badge, plate and fog lamp were excluded from camera calibration and later informed construction. Use Rejha 01 for a separate vehicle.",
       "camera": "front-low"
     },
     {
@@ -86,8 +86,9 @@
     },
     {
       "id": "LS-OCTAVIA-REJHA-01",
-      "use": "independent-check",
-      "limits": "Second photographer and location. Body proportions and panel layout only. Wheel design and trim may differ."
+      "use": "compare",
+      "limits": "Opposite front view of a second estate. Held out of the fascia changes. Check nose and lower lighting against the wheel fit. Different trim, wheel depths and uncertain crop.",
+      "camera": "front-left"
     }
   ],
   "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."

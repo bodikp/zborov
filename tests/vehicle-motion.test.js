@@ -164,3 +164,26 @@ test('carriage raised hood and footboard retain the wheel-relative profile',()=>
   near(board.x,1.578,.015);
   near(board.y,1.535,.015);
 });
+
+test('Octavia wipers sweep over the inclined glass and park reproducibly',()=>{
+  const car=rig('octavia',course(.48)),body=car.body;
+  const blades=body.children.filter(m=>m.userData.joint?.startsWith('Wipers:'));
+  const glass=body.children.filter(m=>m.material?.name==='safety glass');
+  const normal=new Vector3(.447,.832,0).normalize();
+  assert.equal(blades.length,2);
+  for(const t of [0,.25,.5,.75,1,0]){
+    car.kit.set('Wipers',t);
+    body.updateWorldMatrix(true,true);
+    for(const blade of blades){
+      const positions=blade.geometry.attributes.position;
+      for(let i=0;i<positions.count;i+=37){
+        const p=new Vector3().fromBufferAttribute(positions,i).applyMatrix4(blade.matrixWorld);
+        const origin=p.clone().addScaledVector(normal,.12);
+        const hit=new Raycaster(origin,normal.clone().negate(),0,.18).intersectObjects(glass)[0];
+        assert.ok(hit&&hit.distance>=.119&&hit.distance<.148,'blade follows glass at '+t);
+      }
+      if(!t)near(blade.position.length(),0);
+      else assert.ok(blade.quaternion.angleTo(body.quaternion)>t);
+    }
+  }
+});

@@ -5,6 +5,8 @@ achieved:
   realism: null
   coverage: null
 comparisons:
+  - {camera: front-left, renderer: cycles, accuracy: null, realism: null}
+  - {camera: front-left, renderer: webgl, accuracy: null, realism: null}
   - {camera: front-low, renderer: cycles, accuracy: 2, realism: 2}
   - {camera: front-low, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: front-high, renderer: cycles, accuracy: 2, realism: 2}

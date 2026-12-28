@@ -70,3 +70,30 @@ export function vehicleGround(scene,renderer,light,root,key,size){
   contactShadow(root,key);
   return ground;
 }
+
+export function streetGlass(root,key,sky){
+  if(!sky?.isDataTexture||!['ro','octavia'].includes(key))return;
+  const seen=new Set();
+  root.traverse(o=>{
+    const m=o.material;
+    if(m?.name!=='safety glass'||seen.has(m))return;
+    seen.add(m);
+    // Retain the interior while applying the reflection of both interfaces
+    // of an uncoated dielectric pane. Alpha applies to the transmitted light.
+    m.opacity=key==='ro'?.49:.6;
+    m.onBeforeCompile=shader=>{
+      shader.uniforms.streetPano={value:sky};
+      shader.fragmentShader='uniform sampler2D streetPano;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+        // Resolve the reflected street at full panorama resolution.
+        vec3 dir = inverseTransformDirection(reflect(-geometryViewDir,normal),viewMatrix);
+        vec3 street = texture2D(streetPano,equirectUv(dir)).rgb;
+        float cosine = clamp(dot(normal,geometryViewDir),0.,1.);
+        float fresnel = 0.042+0.958*pow(1.-cosine,5.);
+        float bothFaces = 2.*fresnel/(1.+fresnel);
+        diffuseColor.a = mix(diffuseColor.a,1.,bothFaces);
+        outgoingLight = (totalDiffuse*.12 + reflectedLight.directSpecular + street*bothFaces)/diffuseColor.a;
+        #include <opaque_fragment>`);
+    };
+    m.needsUpdate=true;
+  });
+}

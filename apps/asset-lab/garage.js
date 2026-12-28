@@ -1,7 +1,7 @@
 // One viewer per selected asset. The CPU path uses the same triangles and
 // pivots on browsers that cannot initialise WebGL 2.
 import * as T from 'three';
-import {streetLight,vehicleGround} from './vehicle-light.js';
+import {streetLight,vehicleGround,streetGlass} from './vehicle-light.js';
 import {urbanSky} from './urban-sky.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {vehicle} from './assets/vehicles/transport.js';
@@ -102,6 +102,7 @@ export function garage(stage,key,view,settings){
         ground.material.opacity=.19;
         renderer.toneMapping=T.NeutralToneMapping;
       }
+      streetGlass(root,key,sky);
       scene.environment=sky;scene.environmentIntensity=.79;render();
     });
   }
