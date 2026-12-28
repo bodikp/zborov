@@ -351,7 +351,7 @@ export function motorVehicle(key){
           const q=Math.abs(u)/e;
           const rise=clamp((y-sill)/(lintel-sill));
           const arch=(ro?.129:.085)*q**3.5*rise;
-          const lift=(ro?.028:.011)*q**2*(1-rise);
+          const lift=(ro?.028*q**2:s>0?.102+.011*q**2:.011*q**2)*(1-rise);
           return f(u,y-arch+lift,d);
         };
         windowBay(half,t<0?-e:0,t<0?0:e,belt,lintel,false,cream,.009);
@@ -382,12 +382,13 @@ export function motorVehicle(key){
     const fnGlass=(u,y,d)=>end(1)(s*u,y,d);
     const pad=karosa?.052:van?.018:.029;
     const start=rto?.83:ro||van?(s>0?.413:.786)*scale:w*.12;
-    const pin=fnGlass(start,sill+.041,pad+.015);
-    bar(fnGlass(start,sill+.041,-.005),pin,.022*scale,steel);
+    const pinY=sill+(rto?.129:.041);
+    const pin=fnGlass(start,pinY,pad+.015);
+    bar(fnGlass(start,pinY,-.005),pin,.022*scale,steel);
     const blade=ro||van?
       [fnGlass(start+.039*s*scale,sill+.086*scale,pad),
         fnGlass(start+.454*s*scale,sill+.501*scale,pad)]:rto?
-      [fnGlass(.535,sill+.182,pad),fnGlass(.397,sill+.802,pad)]:
+      [fnGlass(.541,sill+.201,pad),fnGlass(.201,sill+.599,pad)]:
       [fnGlass(w*.57,sill+.09*scale,pad),fnGlass(w*1.15,sill+.35*scale,pad)];
     const hinge=vec(blade[0]).lerp(vec(blade[1]),.51).toArray();
     bar(pin,hinge,.012*scale,dark);
@@ -552,7 +553,7 @@ export function motorVehicle(key){
     // The front and rear lights are built together, once per flank.
     if(s<0)continue;
     for(const t of sides){
-      const z=t*(van?.617:modern?.946:ro?.84:.864),h=van?.625:modern?.831:ro?.828:.931;
+      const z=t*(van?.617:modern?.946:ro?.84:.94),h=van?.625:modern?.831:ro?.828:.801;
       const round=!trolley;
       const w=karosa?.208:ro?.202:round?.261*scale:.32;
       if(karosa){
@@ -568,11 +569,11 @@ export function motorVehicle(key){
         bar(end(1)(u,h-dy,.059),end(1)(u,h+dy,.059),.003*scale,chrome,5);
       }
       if(rto||van){
-        const z=t*(rto?1.061:.739), y=rto?1.132:.506;
+        const z=t*(rto?1.116:.739), y=rto?1.073:.506;
         const mount=end(1)(z,y,.036), axis=vec([.78,0,t*.626]).normalize();
         const tip=d=>vec(mount).addScaledVector(axis,d*scale).toArray();
         bar(tip(-.023),tip(.01),.081*scale,chrome,32);
-        add(new T.SphereGeometry(.071*scale,32,16),amber,tip(.008));
+        add(new T.SphereGeometry(.071*scale,32,16).scale(1,rto?1.34:1,1),amber,tip(.008));
       }else if(!karosa)face(1,z,modern?1.264:1.126,.12,.077,.026,amber,.054);
       if(trolley){
         const f=end(1);
@@ -590,16 +591,16 @@ export function motorVehicle(key){
           face(-1,z,.753,.159,.084,.012,red,.046);
         }
       }else{
-      face(-1,v,h,.174*scale,.416*scale,.058,dark,.032);
+      face(-1,v,rto?.931:h,.174*scale,.416*scale,.058,dark,.032);
       for(let j=-1;j<=1;j++){
-        face(-1,v,h+j*.13*scale,.144*scale,.117*scale,.023,j===1?amber:j===0?red:lamp,.044);
+        face(-1,v,(rto?.931:h)+j*.13*scale,.144*scale,.117*scale,.023,j===1?amber:j===0?red:lamp,.044);
       }
       }
       if(!van)for(const q of sides)face(q,t*.936,lintel+.008,.128,.069,.024,q>0?amber:red,.036);
     }
   }
-  const gy=van?.621:karosa?1.218:trolley?1.021:ro?1.013:1.042;
-  const gw=van?.977:trolley?.335:karosa?1.53:ro?1.075:1.159;
+  const gy=van?.621:karosa?1.218:trolley?1.021:ro?1.013:.991;
+  const gw=van?.977:trolley?.335:karosa?1.53:ro?1.075:1.214;
   const gh=van?.197:trolley?.104:karosa?.207:ro?.703:.652;
   const gr=rto?.202:van?.076:.045;
   face(1,0,gy,gw+.059,gh+.059,gr+.024,chrome,.025);
@@ -763,8 +764,6 @@ export function motorVehicle(key){
   }
   if(rto){
     for(const t of sides){
-      face(1,t*.898,1.218,.08,.178,.039,chrome,.038);
-      face(1,t*.898,1.218,.057,.155,.028,amber,.052);
       face(1,t*.697,1.391,.131,.137,.008,paint,.037);
       for(const s of sides)loop(range(12,i=>end(s)(t*(.422+i*.049),.58,.079)),.014,paint,false);
     }
