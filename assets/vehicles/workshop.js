@@ -74,6 +74,13 @@ export function buildVehicle(key,moving=false){
     m.vertexColors=true;
   }
   const batches=new Map();
+  function rearLens(s,u,v,h=0){
+    const side=T.MathUtils.smoothstep(u,.35,1);
+    const y=.651+.226*v+.004*u-.033*side*v;
+    const x=-l-.014+.038*u+(.357+.081*v)*u**3;
+    const z=.659+.053*v+(.254-.021*v)*(1-(1-u)**2.27);
+    return [x-h*(1-side),y,s*(z+h*side-.025*side**2)];
+  }
   // A short return at the corners of the pressed body. Apply to trim and
   // glazing as well so that increasing the radius doesn't expose an edge.
   function corner(g){
@@ -104,7 +111,10 @@ export function buildVehicle(key,moving=false){
         const rearGlass=.039*T.MathUtils.smoothstep(y,.83,.978)*tail;
         pos.setY(i,pos.getY(i)+t*(.021+.067*aft)+bottom*(.068+.053*tail)-crownDrop-roofDrop-rearGlass-noseFall);
         z*=1-.085*tail*(.54+.46*T.MathUtils.smoothstep(y,.49,.956));
-        x+=tail*(.044+.047*T.MathUtils.smoothstep(y,.53,.958));
+        // The D pillar runs forward above the shoulder. The glass,
+        // roof panel, spoiler and outer skin share the same rake.
+        x+=tail*(.044+.047*T.MathUtils.smoothstep(y,.53,.958)
+          -.041*T.MathUtils.smoothstep(y,.83,.99)+.132*T.MathUtils.smoothstep(y,.99,1.416));
         if(x>1.91)x-=.051*T.MathUtils.smoothstep(x,1.91,2.36);
         x-=.039*T.MathUtils.smoothstep(y,1.074,1.42)*T.MathUtils.smoothstep(x,-.82,.12);
         pos.setX(i,x);
@@ -1024,7 +1034,9 @@ export function buildVehicle(key,moving=false){
           : (1-u)*tailCut(x0,v)+u*tailCut(limit,v);
         const y=edge?Math.max(lower(x),atHeight(x,top(x),v)-(lower(x)-y0)*(1-v)*u**4)
           :estate&&Math.abs(x0-tail)<.009?Math.max(lower(x),y0+(top(x)-y0)*v):atHeight(x,top(x),v);
-        return [x,y,s*shoulder(x,y)];
+        const relief=estate&&x<0?.068*(1-T.MathUtils.smoothstep(x,-2.229,-1.874))
+          *T.MathUtils.smoothstep(y,.603,.647)*(1-T.MathUtils.smoothstep(y,.879,.925)):0;
+        return [x,y,s*(shoulder(x,y)-relief)];
       },estate?normal:null);
     }
     // Keep the passenger cell open between the sills and the roof.
@@ -1189,15 +1201,19 @@ export function buildVehicle(key,moving=false){
           outline.lineTo(tail,waist);
           outline.lineTo(-1.223,1.37);
           outline.lineTo(roofB,1.417);
-          outline.lineTo(back-.012,waist);
+          // Sample the pillar along the curved edge of the hatch flange.
+          for(let j=1;j<=18;j++){
+            const t=1-j/18;
+            outline.lineTo(back-.012+(lean+.012)*t,waist+(1.417-waist)*t);
+          }
           outline.closePath();
           const opening=new T.Path();
           opening.moveTo(-1.362,.952);
           opening.lineTo(-1.78,.952);
           opening.bezierCurveTo(-1.811,.952,-1.866,.978,-1.908,1.002);
           opening.quadraticCurveTo(-1.973,1.023,-1.922,1.078);
-          opening.lineTo(-1.733,1.29);
-          opening.bezierCurveTo(-1.676,1.335,-1.625,1.354,-1.56,1.356);
+          opening.lineTo(-1.684,1.29);
+          opening.bezierCurveTo(-1.631,1.335,-1.571,1.354,-1.51,1.356);
           opening.lineTo(-1.282,1.356);
           opening.lineTo(-1.362,.952);
           outline.holes.push(opening);
@@ -1292,8 +1308,9 @@ export function buildVehicle(key,moving=false){
       if(estate){
         for(const x of [roofB+.18,roofF-.164])
           box(x,H-.004,s*.595,.165,.047,.044,black,.021);
-        const rail=u=>[roofB+.17+u*(roofF-roofB-.317),H+.009-.023*(2*u-1)**2,s*.595];
-        for(let i=0;i<14;i++)rod(rail(i/14),rail((i+1)/14),.017,steel);
+        const rail=u=>[roofB+.17+u*(roofF-roofB-.317),
+          H+.014-.029*(2*u-1)**2-.04*(2*u-1)**12,s*.595];
+        for(let i=0;i<14;i++)rod(rail(i/14),rail((i+1)/14),.017,bright);
       }else if(suv)rod([roofB+.17,H,s*.595],[roofF-.147,H,s*.595],.018,bright);
       if(classic){
         for(const a of [b,f]){
@@ -1355,12 +1372,27 @@ export function buildVehicle(key,moving=false){
         }
         for(const x of [roofB,roofF])box(x,H-.051,0,.176,.085,highZ*2,paint,.042);
       }
+      if(estate){
+        // Short roof aerial ahead of the spoiler in both Rejha views.
+        oval(-1.473,1.456,0,.079,.024,.043,black);
+        rod([-1.477,1.464,0],[-1.522,1.505,0],.024,black,10,.009);
+      }
       if(type==='hatch')box(roofB+.019,H-.025,0,.25,.051,highZ*2,paint,.025);
-      action('Hatch','z',-1.225,roofB,H-.067,0);
-      surface(sprinter?paint:glass,24,12,(u,v)=>{
-        const q=u*2-1;
-        return [back+lean*v-.043*(1-q*q),waist+(belt-waist)*v,q*(d+v*(highZ-d))];
-      });
+      action('Hatch','z',-1.225,estate?roofB+.052:roofB,estate?1.346:H-.067,0);
+      const rearPane=(q,v,offset=0)=>[back+lean*v-.043*(1-q*q)-offset,
+        waist+(belt-waist)*v,q*(d+v*(highZ-d))];
+      surface(sprinter?paint:glass,24,12,(u,v)=>rearPane(u*2-1,v));
+      if(estate){
+        for(const s of sides){
+          surface(black,32,3,(u,v)=>rearPane(u*2-1,s<0?.046*v:1-.081*v,.006));
+          surface(black,5,16,(u,v)=>rearPane(s*(.828+.058*u),v,.005));
+        }
+        const trace=material('heated rear glass',0x584535,.46,.22);
+        for(let j=0;j<9;j++){
+          const line=u=>rearPane((u-.5)*1.675,.121+j*.089,.003);
+          for(let i=0;i<14;i++)rod(line(i/14),line((i+1)/14),.00064,trace,5);
+        }
+      }
       if(sprinter){
         box(roofB,(belt+H)/2,0,.152,H-belt,highZ*2,paint,.066);
         rod([back-.064,waist-.646,0],[roofB-.071,H-.049,0],.011,black);
@@ -1375,21 +1407,69 @@ export function buildVehicle(key,moving=false){
       if(estate){
         surface(paint,26,24,(u,v)=>{
           const t=2*v-1;
-          return [-l+u*stern,.89+.048*u+.018*(1-t*t),t*(d-inset(-l+u*stern))];
+          return [-l+u*stern,.89+.048*u+.018*(1-t*t),t*(.683+.129*u)];
         });
         // Chamfered license recess, pressed lip and lower tailgate shut line.
         const hatch=(u,v)=>{
-          const z=u*.815,y=.294+(.596+.018*(1-u*u))*v;
+          const y=.294+(.596+.018*(1-u*u))*v;
+          const z=u*(.529+.103*T.MathUtils.smoothstep(y,.524,.65)+.045*T.MathUtils.smoothstep(y,.65,.901));
           const pocket=Math.min(1,Math.max(0,(.645-.106*(1-v)-Math.abs(z))/.107))
             *Math.max(0,Math.min(1,(y-.529)/.047,(.774-y)/.031));
           const lip=.026*Math.exp(-(((y-.789)/.022)**2));
           return [-l+.005+.034*(1-v)**3-.016*(1-u*u)+.042*pocket-lip,y,z];
         };
-        surface(paint,60,42,(u,v)=>hatch(2*u-1,v));
+        // The ledge below the shut line belongs to the fixed bumper.
+        // Stop the moving lid at the sill and fold the fixed sides round
+        // the light housings. They used to cross when the hatch lifted.
+        surface(paint,60,36,(u,v)=>hatch(2*u-1,.39+.61*v));
+        // Fold a flange from the outer pressing into a recessed liner.
+        // Both sides of the lid are visible when the tailgate opens.
+        const liner=(u,v)=>{
+          const [x,y,z]=hatch(u,.39+.61*v);
+          return [-l+.096+.028*(1-u*u),y+.018*(1-2*v),z*.944];
+        };
+        surface(black,32,14,(u,v)=>liner(2*u-1,v));
+        const fold=(u,v,t)=>V(hatch(u,.39+.61*v)).lerp(V(liner(u,v)),t).toArray();
         for(const s of sides){
-          const seam=v=>hatch(s*(.661+.12*v),.39+.599*v);
+          surface(paint,18,3,(v,t)=>fold(s,v,t));
+          surface(paint,30,3,(u,t)=>fold(2*u-1,s<0?0:1,t));
+        }
+        const lid=joint;
+        joint='';
+        surface(paint,50,8,(u,v)=>{
+          const t=2*u-1;
+          const [x,y,z]=hatch(t,.39);
+          return [x-.02*Math.sin(pi*v),y-.086*(1-v),z];
+        });
+        for(const s of sides){
+          surface(paint,30,10,(u,v)=>{
+            const [x,y,z]=hatch(s,.39+.211*v);
+            const bend=Math.max(0,(u-.7)/.3);
+            return [x+.091*bend**2-.011*u*v,y-.019*u*(1-v)+.012*v,
+              z+s*u*(.901-.028*bend**2-Math.abs(z))];
+          });
+          surface(paint,26,8,(u,v)=>{
+            const [x,y,z]=hatch(s,.39);
+            const bend=Math.max(0,(u-.7)/.3);
+            return [x+.091*bend**2-.02*Math.sin(pi*v),y-.019*u-.086*(1-v),
+              z+s*u*(.901-.028*bend**2-Math.abs(z))];
+          });
+          surface(black,16,6,(u,v)=>[-l+.037+.09*u,.635+.26*v,s*(.626+.053*v)]);
+          // Carry the painted shoulder round the exact upper rim, including
+          // the narrow strip between the inboard optic and the moving lid.
+          surface(paint,54,8,(u,v)=>{
+            const t=Math.max(0,(54*u-6)/48);
+            const [x,y,z]=rearLens(s,t,1,.005);
+            const lead=Math.max(0,1-9*u);
+            return [x+.012*lead+.104*v*(1-t),y+(.055-.014*lead)*v,
+              z-s*(.039*lead+(.032+.046*t)*v)];
+          });
+        }
+        joint=lid;
+        for(const s of sides){
+          const seam=v=>hatch(s,.39+.599*v);
           for(let i=0;i<19;i++)rod(seam(i/19),seam((i+1)/19),.004,black,6);
-          for(let i=0;i<12;i++)rod(hatch(s*.661*i/12,.39),hatch(s*.661*(i+1)/12,.39),.004,black,6);
+          for(let i=0;i<12;i++)rod(hatch(s*i/12,.39),hatch(s*(i+1)/12,.39),.004,black,6);
         }
         oval(-l-.038,.842,0,.014,.044,.044,bright);
         oval(-l-.049,.842,0,.008,.034,.034,black);
@@ -1408,7 +1488,12 @@ export function buildVehicle(key,moving=false){
           box(-l-.014,waist-.229,0,.024,.148,.594,black,.011);
           box(-l-.031,waist-.226,0,.017,.111,.519,canvas);
         }
-        if(!sprinter){
+        if(estate){
+          const blade=q=>rearPane(q,.088+.014*q,.018);
+          rod(rearPane(0,.037,.009),rearPane(0,.037,.044),.024,black,16);
+          rod(rearPane(0,.037,.036),rearPane(.342,.096,.027),.013,black,10,.009);
+          for(let j=0;j<14;j++)rod(blade(.045+j*.042),blade(.045+(j+1)*.042),.008,black);
+        }else if(!sprinter){
           box(back-.049,waist+.027,0,.046,.033,.079,black);
           rod([back-.061,waist+.034,0],[back-.043,waist+.058,.477],.012,black);
         }
@@ -1505,7 +1590,8 @@ export function buildVehicle(key,moving=false){
       for(const s of sides){
         // Close the rear pressing where it rolls into the tail panel.
         surface(paint,24,12,(u,v)=>{
-          const h=.228+v*.646;
+          // Terminate at the lens recess to keep steel behind the optic.
+          const h=.228+v*.417;
           return [-l+.006*Math.sin(pi*u),h,s*(.801+(shoulder(-l,h)-.801)*u)];
         });
         // Metal return behind each headlight, under the bonnet shut line.
@@ -1621,55 +1707,44 @@ export function buildVehicle(key,moving=false){
       })[key]??[.205,bus?.415:.16,y];
       const lampZ=w-.125-lampW/2;
       if(key==='octavia'){
-        // Recess the lamp into a painted return. Keep the clear strip
-        // on the same curved backing as the red outer lens.
-        const tail=(u,v,h=0)=>[-l-.009-h,.655+.002*u+v*(.228-.028*u),s*(.593+.244*u+.033*v)];
-        surface(red,26,10,(u,v)=>tail(u,v,.016));
+        // LS-OCTAVIA-REJHA-02 and LS-PH-OCTAVIA-2. The clear optic
+        // reaches the outer bend. A single shell follows the return to
+        // the shoulder with a rising upper edge and a raked leading tip.
+        const ruby=material('rear reflector ribs',0x790817,.22,.21);
+        const clear=material('reversing optic',0xb7bcbf,.18,.47);
+        const lens=(u,v,h)=>rearLens(s,u,v,h);
+        surface(red,48,14,(u,v)=>lens(u,v,.009));
         for(const q of [0,1]){
-          surface(red,26,4,(u,v)=>tail(u,q,.016-.069*v));
-          surface(red,12,4,(u,v)=>tail(q,u,.016-(q?.154:.054)*v));
+          surface(ruby,48,4,(u,t)=>lens(u,q,.009-.084*t));
+          surface(ruby,14,4,(v,t)=>lens(q,v,.009-.067*t));
         }
-        // A triangular wrap around the rear quarter and a narrow bumper reflector.
-        const wrap=(u,v,h=0)=>{
-          const x=-l-.025+(.198+.089*v)*u;
-          const y=.657+.2*v-.018*u*v;
-          const ridge=.021*Math.exp(-(((y-.809)/.047)**2));
-          const side=.862-.049*(Math.max(0,Math.abs(x)-l+.324)/.324)**2+.039*Math.sin(pi*(y-.163)/.777)+ridge;
-          const p=tail(1,v,.016);
-          const blend=T.MathUtils.smoothstep(u,0,.26);
-          return [x,y,p[2]*(1-blend)+s*(side+.013)*blend+s*h];
-        };
-        surface(red,28,10,(u,v)=>wrap(u,v));
+        // Moulded C guides and a recessed array of sloped reflector
+        // facets. Keep the reversing optic separate from the headlights.
+        for(const [low,high] of [[.069,.148],[.822,.937]]){
+          surface(ruby,36,3,(u,v)=>lens(.018+.798*u,low+(high-low)*v,.011));
+        }
+        for(const v of [.176,.783]){
+          surface(red,24,4,(u,t)=>lens(.035+.542*u,v+.052*t,.013+.006*Math.sin(pi*t)));
+        }
+        surface(ruby,18,4,(u,v)=>lens(.376+.151*u,.145+.69*v,.012));
+        surface(steel,22,6,(u,v)=>lens(.014+.348*u,.25+.477*v,.012));
+        surface(clear,22,6,(u,v)=>lens(.021+.322*u,.273+.424*v,.014));
+        for(let i=0;i<9;i++)for(let j=0;j<3;j++){
+          const corner=(u,v)=>lens(.025+.035*(i+u),.282+.136*(j+v),
+            .015+.004*(i%2?u:1-u)+.002*v);
+          face((i+j)%3===0?bright:clear,corner(0,0),corner(0,1),corner(1,1),corner(1,0));
+        }
+        const prism=material('ruby prisms',0xbe1821,.148,.282);
+        for(let i=0;i<12;i++){
+          surface(i%3?red:prism,6,8,(u,v)=>lens(.537+.032*(i+u),.208+.544*v,
+            .012+.004*Math.sin(pi*u)+.0015*Math.cos(8*pi*v)));
+        }
         // One swept reflector across the return, with a mitred inner tip.
         surface(red,48,5,(u,v)=>{
           const turn=Math.max(0,(u-.82)/.18);
           return [-l-.052+.103*turn**2,.375+.054*v,
             s*(.455+.036*v+(.384-.026*v)*u-.019*turn**2)];
         });
-        const ruby=material('rear reflector ribs',0x660406,.18,.25);
-        // Carry the facets into the side return, following the slant of
-        // the outer lens instead of terminating them on the rear face.
-        for(const v of [.058,.147,.832,.931]){
-          surface(ruby,24,2,(u,t)=>wrap(u,v+.016*t,.002));
-        }
-        for(let j=1;j<15;j++){
-          surface(ruby,2,8,(u,v)=>wrap((j+.12*u)/15,.184+.605*v,.001));
-        }
-        // Stepped C-shaped light guides surrounding the reversing lens.
-        for(const [inset,mat] of [[.048,ruby],[.103,red],[.153,ruby]]){
-          const trace=(u,v)=>tail(u,v,.022+.012*inset);
-          for(let j=0;j<14;j++){
-            const a=j/14,b=(j+1)/14;
-            for(const t of [inset,1-inset])rod(trace(a*(1-inset),t),trace(b*(1-inset),t),.003,mat,6);
-            rod(trace(1-inset,a*(1-2*inset)+inset),trace(1-inset,b*(1-2*inset)+inset),.003,mat,6);
-          }
-        }
-        surface(steel,16,4,(u,v)=>tail(u*.714,.266+.445*v,.018));
-        surface(lamp,16,4,(u,v)=>tail(u*.68,.301+.368*v,.021));
-        for(let k=1;k<=7;k++){
-          const edge=v=>tail(k*.081+.042*v,.301+.368*v,.023);
-          rod(edge(0),edge(1),.0025,bright,5);
-        }
         if(s<0){
           surface(paint,44,16,(u,v)=>[-l-.011-.027*Math.sin(pi*v),.21+.273*v,(u*2-1)*.839]);
           surface(black,44,6,(u,v)=>[-l-.061,.216+.068*v,(u*2-1)*.812]);

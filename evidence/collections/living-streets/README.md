@@ -153,3 +153,17 @@ Small yaw changes explain part of the apparent bumper extension while requiring 
 LS-OCTAVIA-REJHA-02 is the 23 May 2013 companion to Rejha 01. The earlier thumbnail supported a general inspection. No part of this fit informed construction through b4e9975f. This is one extra direction on a familiar car. Use the full 4905 × 2759 image at 1032 × 580, with no horizontal crop. Run `python tools/check-octavia-front.py rear-left --camera` for the pose. The 70 mm EXIF focal length and sensor width give a prior, with a margin for image cropping.
 
 Ten wheel points average 0.91 px and reach 2.08 px. The 235 mm outer lip estimate differs from the mesh option. The badge, plate and left clear reversing lens centre average 23.18 px and reach 35.27 px. All three are approximate centre picks. Running `--sensitivity` instead introduces the rear badge as a control. The plate error drops from 20.05 to 8.14 px. The reversing lens still misses by 28.72 px, down from 35.27 px. Inspect the outer wrap against the pillar before altering the full rear overhang. The 70 mm and 109 mm views are separate registrations. Neither establishes the size of the wheel option.
+
+### Rear lamp and hatch revision after 232ca6f7
+
+Rejha 02 and the SE L rear now inform construction. Preserve the wheel-only camera and all image picks. The left reversing optic now has its own material, separate from the headlamps, and a surround that follows the turn of the rear wing. The registration uses the centre of the bounding box of that clear part, approximately (−2.2121, 0.8168, −0.7107) m in Lab space. The vehicle motion test checks that this point still lies at the mesh centre. The other two 3D centres remain unchanged.
+
+Against Rejha 02 the clear optic error falls from 35.27 to 18.03 px. The three marks average 17.43 px, down from 23.18 px. The largest remaining miss is the plate at 20.05 px. The diagnostic fit including the badge gives a lens error of 12.23 px. These numbers measure agreement with a construction view. Do not count them as independent verification.
+
+The rear glass rake, upper lamp edge, lower reflector, roof aerial, rail ends and rear wiper are visible. The prism pattern, heater spacing, inner liner and folded sheet thickness are estimates. A 41-position mesh test compares the moving hatch against the fixed rear light and reflector meshes from shut to open. It does not bound contact between samples or establish hinge construction.
+
+## Milord wheel comparison
+
+LS-MILORD-1898 is a side illustration from *Le Guide du Carrossier*. Read the caption at (142,902), 770 × 82 in the 1998 × 1110 scan. The 35 and 42½ inch wheels convert to 889 and 1079.5 mm. The Victoria uses 860 and 1100 mm, respectively 29 mm smaller and 20.5 mm larger. The rear to front ratio is therefore 1.279 against 1.214 in the print. The museum photograph gave a projected ratio of about 1.25 on the small inspection copy.
+
+The Milord has a deep U-shaped entry, a stirrup below the body and a higher rear hub. The folded hood, colour specification and shaft fittings belong to that design. Keep the current dimensions pending measurements of a matching Victoria. This comparison does not establish the wheelbase, validate the raised hood or place this carriage in Zborov.

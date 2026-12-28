@@ -1,5 +1,5 @@
 ---
-revision: b4e9975f
+revision: b75c87cc
 achieved:
   accuracy: 2
   realism: 2
@@ -14,6 +14,12 @@ comparisons:
 [Brief](brief.md) · [Selected evidence](evidence.json) · [Reference limits and checks](../../../../evidence/collections/transport/README.md)
 
 Keep object.vehicle.ro as a parked exterior example in the Asset Lab. No local service, plate or chassis attribution is established.
+
+## Urban interior at b75c87cc
+
+General judge v1, returning reviewer. Street at 6–20 m retains the parked exterior assessment. In Cycles the glass merges the seats and rails into a dark band. In WebGL the panes look purple, with repeated seat shapes and an angular shadow. The rows of brown seats are less conspicuous, though some upholstery definition is lost. Both versions show the eight bays and distinct hubs.
+
+The last broad window remains about 10–16 pixels low in 23720. Bright handles and varying upper openings are hard to pick out. No obvious entrance or exterior regression across eight angles and two access views. The detail crop repeats 23720. VHC-RO-DATA supports transverse seating, a conductor and outward folding doors. The exact seat map and vent positions need a clear opposite-side period view.
 
 ## Focused comparison at b4e9975f
 

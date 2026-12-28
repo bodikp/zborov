@@ -858,6 +858,19 @@
       "notes": "An early side profile and a later 1912 example show separate wings, upright windscreen and exposed seats. Generic study, with no Ford or local ownership attribution."
     },
     {
+      "id": "LS-MILORD-1898",
+      "type": "reference",
+      "title": "Milord, Le Guide du Carrossier, 1898",
+      "source": "https://commons.wikimedia.org/wiki/File:Milord,_Le_Guide_du_Carrossier,_1898_-_Berkabile_p200-.jpg",
+      "date": "1898",
+      "places": [],
+      "subjects": ["object.vehicle.carriage"],
+      "credit": "Le Guide du Carrossier, reproduced in Carriage Terminology, p. 200, via Wikimedia Commons",
+      "license": "Public domain",
+      "lab": {"source": true},
+      "notes": "Dimensioned side illustration of a related Milord with its hood folded. The caption gives the front and rear wheel diameters. Different body, paint and equipment."
+    },
+    {
       "id": "LS-VICTORIA-1",
       "type": "photo",
       "title": "Blue carriage in the Palace of Cortés, Cuernavaca",

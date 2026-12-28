@@ -106,7 +106,7 @@ elif args.camera:
     features = [(2.2585, .7742, 0), (2.3132, .4959, 0), (2.1707, .3715, -side*.695)]
     if reverse:
         # Rear badge, registration and reversing lens on the left return.
-        features = [(-2.3, .909, 0), (-2.266, .733, 0), (-2.244, .82, -.644)]
+        features = [(-2.3, .909, 0), (-2.266, .733, 0), (-2.2121, .8168, -.7107)]
     camera['checks'] = [[*point, *pixel] for point, pixel in zip(features, targets[view])]
     print(json.dumps(camera))
 else:

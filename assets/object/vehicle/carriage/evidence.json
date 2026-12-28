@@ -11,6 +11,11 @@
       "limits": "Wheel staggering and exposed suspension only. This motorised carriage derivative cannot establish the horse shafts, seating or canopy."
     },
     {
+      "id": "LS-MILORD-1898",
+      "use": "support",
+      "limits": "The 35 and 42½ inch wheels give a comparison for wheel size on a related carriage type. No shared wheelbase, hood geometry, colour or local identity assumed."
+    },
+    {
       "id": "LS-VICTORIA-1",
       "use": "compare",
       "camera": "profile",

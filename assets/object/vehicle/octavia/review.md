@@ -1,5 +1,5 @@
 ---
-revision: 232ca6f7
+revision: 11758d55
 achieved:
   accuracy: null
   realism: null
@@ -24,6 +24,21 @@ comparisons:
 [Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
 Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options.
+
+## Revised tailgate at 11758d55
+
+General judge v1, returning reviewer. Unmarked renders first, then photographs and the previous revision. Street exterior at 6–20 m remains at accuracy 2, Cycles realism 2, WebGL realism 1 and coverage 3. The tapered lid, larger opening, inclined glass and lamp returns read better. The held-back Erben 177 thumbnail had been seen before. Its flush fittings, diagonal plate recess and fine clear lens remain useful comparisons.
+
+| View | Cycles first clue | WebGL first clue |
+| --- | --- | --- |
+| Rear left | Dark triangle above lamp, groove below | Solid red block and dotted heater lines |
+| Rear | Disconnected lid, lens and quarter | Opaque inset and uneven shading |
+| Side | Pinched return under lens | Broken seams and large polygonal shadow |
+| Front left | Pale projector and fog discs | Sharp reflection boundary on glass |
+| Front high | Simplified lights, nose partly cropped | Door stripes and hard lamp rings |
+| Front low | Projecting bumper and small-looking rims | Flat glass and hard underbody shadow |
+
+Open hatch still exposes a heavy sill and boxy trim. A subsequent repair at 8dee0ee5 extends the quarter over the upper lens edge and rounds the lower return. The registered rear-left Blender view no longer shows the dark triangle. Scores above are for the earlier revision.
 
 ## Left rear at 232ca6f7 · LS-OCTAVIA-REJHA-02
 

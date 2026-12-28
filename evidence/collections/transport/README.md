@@ -120,3 +120,9 @@ In the 2454 detail of vehicle 39 the six arms widen near the centre and carry vi
 ### Outer rear wheel on the early RO
 
 In the 23720 crop, compare the light front webs at (232,334) with the dark inner band and projecting centre at (683,263). The rear twin now has an open outer tyre and rim, a deep barrel and a separate cap. The inner arm count follows the front casting in 2454 by analogy. Neither web depth nor the exact fastener pattern is measured. The two-sided ray test in tests/vehicles.test.js checks visibility through the wheel opening only.
+
+### Seating seen through the RO glazing
+
+VHC-RO-DATA gives approximately 23 to 26 seated passengers plus two staff for the urban version. The body description lists upholstered transverse rows in 2 + 1 or 2 + 2 layouts, the conductor by the rear boarding door, plastic interior panels, linoleum over a wooden floor, wooden anti-slip gratings and incandescent ceiling lamps.
+
+The example uses nine pairs on the driver side and six singles between and beyond the two entrances. This gives 24 passenger places. The driver and rear-facing conductor have separate seats. The particular row pitch, desk and pole positions, upholstery colours, glazing density and number of ceiling fixtures are estimates. The seat check counts occupied intervals in horizontal rows by casting rays down onto the cushions. It also checks the stair approaches at three heights. The test concerns clearance for this reconstruction. It cannot distinguish fleet variants.
