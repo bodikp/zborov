@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vehicle proving ground · Zborov Lab</title>
+<link rel="stylesheet" href="driving.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
+<canvas aria-label="Three-dimensional vehicle test circuit"></canvas>
+<header>
+<a href="asset.html?q=vehicle">← Zborov Lab</a>
+<h1>Proving ground</h1>
+<select disabled id="model" aria-label="Vehicle"></select>
+</header>
+<nav aria-label="Camera"><button id="follow">Orbit</button><button id="chase">Chase</button><button id="all">All eight</button></nav>
+<div id="loading" role="status">Preparing eight vehicles…</div>
+<footer>
+<div class="readings">
+<select id="phase" aria-label="Jump to manoeuvre"></select>
+<output id="speed"></output><output id="turn"></output><output id="state"></output>
+</div>
+<div class="row">
+<button id="play">Pause</button><button id="reset" aria-label="Restart" title="Restart">↺</button>
+<input id="seek" aria-label="Test time in seconds" type="range" min="0" max="72" step=".01" value="0">
+<output id="time">0 / 72 s</output>
+<select id="rate" aria-label="Playback speed"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>2×</option></select>
+</div>
+<small>Simulated motion · No operators or draft animals · Trolley poles stowed</small>
+</footer>
+<script type="module" src="driving.js"></script>
+</html>
