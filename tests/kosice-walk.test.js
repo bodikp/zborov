@@ -42,3 +42,17 @@ test('the path clears each lamp post on the two mapped approaches',async()=>{
     for(const [u,v] of portalLamps)assert(Math.hypot(u-x,v-z)>.85);
   }
 });
+
+test('Košice focuses during a walk and restores the street for reflections and distant views',async()=>{
+  const {shadowRegion}=await import('../apps/asset-lab/entrance-shadows.js');
+  let walking=true;
+  const model={shadowFocus:eye=>walking&&portalFocus(eye)};
+  const eye=new Vector3(12,1.66,-9);
+  const first=shadowRegion(model,eye);
+  assert.equal(first.radius,23);
+  assert.equal(shadowRegion(model,eye.setX(14)),first);
+  assert.equal(shadowRegion(model,eye,true),undefined);
+  assert.equal(shadowRegion(model,eye.clone().setX(-50)),undefined);
+  walking=false;
+  assert.equal(shadowRegion(model,eye),undefined);
+});

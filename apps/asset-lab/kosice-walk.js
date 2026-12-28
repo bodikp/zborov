@@ -1,3 +1,4 @@
+import {entranceShadows} from './entrance-shadows.js';
 import {CatmullRomCurve3,Vector3} from 'three';
 
 // Keep one shadow projection per entrance. Moving the shadow camera
@@ -7,9 +8,7 @@ const thresholds=[
   {centre:[38.7,4,-25.4],radius:22},
   {centre:[38.6,4,11.7],radius:21}
 ];
-export function portalFocus(eye){
-  return thresholds.find(({centre:[x,y,z]})=>Math.hypot(eye.x-x,eye.y-y,eye.z-z)<10);
-}
+export const portalFocus=entranceShadows(thresholds);
 
 // Eye and point of interest in the MP-180 square frame. Follow the high
 // side of the south flight, keeping the rail and park on the left.
