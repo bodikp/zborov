@@ -10,4 +10,4 @@ achieved:
 
 The public engine provides inspection, movement and era controls. Historical access and furnishings remain interpretive. See [visit evidence](../../../README.md) for review limits.
 
-[Brief](brief.md) · [Evidence](evidence.json)
+[Target](target.md) · [Evidence](evidence.json) · [Asset needs](asset-needs.md)

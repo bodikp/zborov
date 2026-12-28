@@ -6,11 +6,11 @@
 
 ## Zborov · Okres Bardejov / Bardejov district
 
-[1680 · Castle](sk/zborov/1680/brief.md) · [1955 · Village and earlier ruin](sk/zborov/1955/brief.md) · [2026 · Village and repaired ruin](sk/zborov/2026/brief.md)
+[1680 · Castle](sk/zborov/1680/target.md) · [1955 · Village and earlier ruin](sk/zborov/1955/target.md) · [2026 · Village and repaired ruin](sk/zborov/2026/target.md)
 
 ## First visit in two periods
 
-Open the [modern manor](https://zborov-lab.bodikp.chatgpt.site/production.html#manor) and the [1955 village](https://zborov-lab.bodikp.chatgpt.site/production.html#village-1955). Use the [local brief and findings](../places/sk/localities/zborov/periods.md#manor-to-footbridge). If the bank is hard to find on the return, work on that approach first. If the only concern is a repeating plaster pattern, leave it with the [material owner](../.agents/skills/create-asset/references/materials.md) and extend the route.
+Open the [modern manor](https://zborov-lab.bodikp.chatgpt.site/production.html#manor) and the [1955 village](https://zborov-lab.bodikp.chatgpt.site/production.html#village-1955). Use the [local route and findings](../places/sk/localities/zborov/periods.md#manor-to-footbridge). If the bank is hard to find on the return, work on that approach first. If the only concern is a repeating plaster pattern, leave it with the [material owner](../.agents/skills/create-asset/references/materials.md) and extend the route.
 
 > Walk the earlier route back from Kamenec. Describe the first place where you lose the path, if any. Check the same turn in the modern village before changing either year.
 
