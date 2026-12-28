@@ -11,10 +11,10 @@ async function binary(name){
   if(!r.ok)throw Error(name+' · '+r.status);
   return r.arrayBuffer();
 }
-async function materialSet(meta,occlusion,cpu){
+async function materialSet(meta,occlusion,cpu,textureDir){
   const mats={},loader=new T.TextureLoader();
   async function texture(file,color=false){
-    const t=await loader.loadAsync('./g8/'+file);
+    const t=await loader.loadAsync(textureDir+file);
     if(color)t.colorSpace=T.SRGBColorSpace;
     t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;
     return t;
@@ -105,9 +105,10 @@ export async function createStreet(canvas,spec,progress,notify){
   sun.shadow.mapSize.setScalar(slow||innerWidth<700?2048:4096);
   sun.shadow.normalBias=.038;sun.shadow.bias=-.00009;sun.shadow.radius=1.5;
 
+  const textureDir=spec.textureDir??'./g8/';
   const [buffer,sky,trees]=await Promise.all([
     binary('street.bin').then(b=>gunzipSync(new Uint8Array(b))),
-    new T.TextureLoader().loadAsync('g8/sky.jpg'),
+    new T.TextureLoader().loadAsync(textureDir+'sky.jpg'),
     makeOrchard({id:'duklianska-g8'},scene,sun,{streetTrees:spec.entries,canvas,progress,notify})
   ]);
   sky.colorSpace=T.SRGBColorSpace;sky.mapping=T.EquirectangularReflectionMapping;
@@ -116,7 +117,7 @@ export async function createStreet(canvas,spec,progress,notify){
   const data=new Float32Array(buffer.buffer,buffer.byteOffset,spec.offset);
   const tex=new T.DataTexture(buffer.subarray(spec.offset*4),768,768,T.RGBAFormat);
   tex.magFilter=tex.minFilter=T.LinearFilter;tex.needsUpdate=true;
-  const materials=await materialSet(spec.meta,tex,renderer.cpu);
+  const materials=await materialSet(spec.meta,tex,renderer.cpu,textureDir);
   const cut=clusters(data.subarray(0,spec.length),spec.pages,materials);
   const cache=new PageCache(async i=>{
     const page=spec.pages[i],a=new Float32Array(await binary(page.name));

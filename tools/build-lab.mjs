@@ -86,3 +86,4 @@ for(const file of ['loaders/GLTFLoader.js','loaders/HDRLoader.js','utils/BufferG
   await copy(three+'examples/jsm/'+file,'vendor/'+file);
 await (await import('./pack-people.mjs')).packPeople();
 await (await import('./pack-cast.mjs')).packCast();
+execFileSync('python3',['tools/pack-lab-images.py'],{stdio:'inherit'});

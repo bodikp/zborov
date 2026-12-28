@@ -158,7 +158,7 @@ async function addVehicle([key,name,s,x,z]){
   const stamp=new Image();
   const span=spriteWidth(key);
   if(plan){
-    stamp.src='./vehicles/'+key+'.png';
+    stamp.src='./vehicles/'+key+'.webp';
     await stamp.decode();
   }
   streetGlass(car.body,key,scene.environment);
