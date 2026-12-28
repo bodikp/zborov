@@ -57,18 +57,33 @@
     },
     {
       "id": "VHC-IMHD-85719",
-      "use": "independent-check",
-      "limits": "Cab layout in 85719 and 3090. Cropped windscreen and grille detail in 23011. Cannot establish the complete body."
+      "use": "support",
+      "limits": "Withheld at 46a1543 then consulted during revision. Cab layout in 85719 and 3090. Cropped windscreen and grille detail in 23011. Cannot establish the complete body."
     },
     {
       "id": "VHC-IMHD-3090",
-      "use": "independent-check",
-      "limits": "Cab layout in 85719 and 3090. Cropped windscreen and grille detail in 23011. Cannot establish the complete body."
+      "use": "support",
+      "limits": "Withheld at 46a1543 then consulted during revision. Cab layout in 85719 and 3090. Cropped windscreen and grille detail in 23011. Cannot establish the complete body."
     },
     {
       "id": "VHC-IMHD-23011",
+      "use": "support",
+      "limits": "Withheld at 46a1543 then consulted during revision. Cab layout in 85719 and 3090. Cropped windscreen and grille detail in 23011. Cannot establish the complete body."
+    },
+    {
+      "id": "VHC-IMHD-2453",
       "use": "independent-check",
-      "limits": "Cab layout in 85719 and 3090. Cropped windscreen and grille detail in 23011. Cannot establish the complete body."
+      "limits": "2453 and 2454 show a single stop and open doors. 23412 is a distant street view."
+    },
+    {
+      "id": "VHC-IMHD-2454",
+      "use": "independent-check",
+      "limits": "2453 and 2454 show a single stop and open doors. 23412 is a distant street view."
+    },
+    {
+      "id": "VHC-IMHD-23412",
+      "use": "independent-check",
+      "limits": "2453 and 2454 show a single stop and open doors. 23412 is a distant street view."
     }
   ],
   "gap": "No measured local vehicle, registered camera or factory body sections. Rear fittings, details behind glazing and finish condition partly inferred."

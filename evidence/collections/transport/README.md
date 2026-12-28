@@ -12,10 +12,10 @@ Run `node tools/check-vehicle-profiles.mjs <private directory>` with the origina
 
 | Model | Input name | imhd.sk illustration | Source pixels | Overlap |
 | --- | --- | --- | --- | --- |
-| RO | im182.pic | 00000200 | 426 × 121 | 87.36% |
-| RTO | im48.pic | 00000195 | 432 × 126 | 92.35% |
-| C 734 | im55.pic | 00001127 | 442 × 123 | 87.51% |
-| 14Tr | im33.pic | 00000376 | 454 × 221 | 94.29% |
+| RO | im182.pic | 00000200 | 426 × 121 | 87.34% |
+| RTO | im48.pic | 00000195 | 432 × 126 | 92.39% |
+| C 734 | im55.pic | 00001127 | 442 × 123 | 87.47% |
+| 14Tr | im33.pic | 00000376 | 454 × 221 | 94.24% |
 
 The drawings are illustrations, without a consistent scale between dimension chains. For example the RO axle span of about 229 pixels gives 42.4 pixels per metre, which would put the 10.4 m body at 441 pixels, wider than the entire 426 pixel image. Preserve the published wheelbase and envelope. Outer-mask agreement cannot establish the position of windows or internal detail. Confirm against factory sections and physical measurements before treating the profiles as verified.
 
@@ -29,7 +29,7 @@ VHC-S1203-P1 was inspected again at 2400 × 1600. The EXIF lists a 61 mm equival
 
 ## Further photographic checks
 
-After the assessment of 1ed3f45, entrance panes became openings in the door skins, the RTO acquired thicker wheel lips and outboard indicators, the trolleybus gained low lamps, and the 1203 received a partial rear wheel cover. The photographs used for those decisions are recorded as support. Thirteen additional exposures were withheld until 46a1543. The selections marked independent-check identify these exposures except for the C 734 photos, which became supporting evidence when the rear plate carrier was added at 189a50c. Photographic independence is limited by repeated vehicles.
+After the assessment of 1ed3f45, entrance panes became openings in the door skins, the RTO acquired thicker wheel lips and outboard indicators, the trolleybus gained low lamps, and the 1203 received a partial rear wheel cover. The photographs used for those decisions are recorded as support. Thirteen additional exposures were withheld until 46a1543. These exposures subsequently informed revisions, including the C 734 rear plate carrier at 189a50c. Photographic independence is limited by repeated vehicles.
 
 ### Front proportions at 46a1543
 
@@ -47,3 +47,23 @@ To reproduce the photo readings, crop the source from its upper left by the list
 The archival RO detail 23011 crops the lamps. At 320 pixels wide its near pane spans about 132 pixels vertically and 212 horizontally at mid-height. Its apparent aspect ratio of 0.62 is lower than the roughly 0.8 in the front orthographic. The image includes an oblique view of a curved screen. A height correction cannot be inferred from this alone.
 
 The trolleybus and interurban bus are close on this one measure. The RTO and van retain larger residuals, both photographed obliquely. The 1203 visor hides part of the opening. The archival RO cab interiors 85719 and 3090 do not establish the door side. The restored RTO 236 appears repeatedly and the 14Tr images show 6309 under wire. In 295782 the relevant rear is the left vehicle. The right has a different door layout. The utility bodies in the Karosa set do not resolve production lamp options. These measurements cannot validate the complete shape, parked collector geometry or historical finish.
+
+## Additional fleet comparisons
+
+Thirteen exposures were reserved until d94556b. The RTO frontal view 73209 subsequently informed f360586. The 1203 cargo body VAN-X6 provides only cab context. Its bed and later fittings are outside the microbus study.
+
+### City RO door stations
+
+In 2454 resized to 720 px width, the nose is near x = 666 and the front axle at x = 579. The outer side contour runs from y ≈ 218 at the crown to y ≈ 415 at tyre contact. With the published 2.97 m height this gives about 66.3 px/m. Using that scale and the nose alone, the predicted jamb positions from front to rear are x = 505, 420, 159 and 73. The open entrances have observed boundaries near 504, 425, 162 and 80. The front axle prediction is 573. The 1–7 px differences are about 0.02–0.11 m under this approximation. Perspective, curved nose, passengers obscuring the edges, and the difference between the folded entrance and closed leaves limit precision. Photos 2453 and 2454 show the same event. Do not count these as two independent checks.
+
+### Front window proportions
+
+Repeat the earlier procedure with the crops below at 360 px width. Ratios use the visible opening rather than the hidden glass behind seals.
+
+| Vehicle | Exposure | Crop | Photo rows | Photo ratio | Interpretation |
+|---|---|---|---|---|---|
+| RTO | 73209 | 695×635+145+70 | 35, 133, 243 | 0.47 | Another exposure of 236. After revision the front at f360586 reads about 0.47 (rows 85, 157 and 238). This is a construction check. |
+| C 734 | 586 | 650×770+705+145 | 14, 220, 348 | 0.62 | Fleet 1632 has the inner lamp pair and rectangular centre panel. A narrow corner pane is visible. |
+| 14Tr | 280391 | 950×1020+815+177 | 66, 217, 299 | 0.65 | The measuring vehicle 6266 has different signage and roof equipment. |
+
+These are local checks. A near match on one ratio cannot settle compound curvature, hidden sections or historical service. The newer 14Tr photographs include 6311 in addition to 6266. The two exposures of 6311 show a different finish and equipment from the earlier 6309 set.

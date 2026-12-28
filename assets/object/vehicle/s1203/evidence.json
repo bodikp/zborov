@@ -82,8 +82,13 @@
     },
     {
       "id": "VHC-VAN-X5",
-      "use": "independent-check",
-      "limits": "Blue microbus, oblique front. Van trim and exact year uncertain."
+      "use": "support",
+      "limits": "Withheld at 46a1543 then consulted during revision. Blue microbus, oblique front. Van trim and exact year uncertain."
+    },
+    {
+      "id": "VHC-VAN-X6",
+      "use": "support",
+      "limits": "Blue cargo derivative. Only lower windshield, stalks and cab proportions are relevant."
     }
   ],
   "gap": "No measured local vehicle, registered camera or factory body sections. Rear fittings, details behind glazing and finish condition partly inferred."

@@ -47,18 +47,33 @@
     },
     {
       "id": "VHC-IMHD-287926",
-      "use": "independent-check",
-      "limits": "Corner detail, oblique front and distant road view. Further exposures of a restored bus may repeat the same specimen."
+      "use": "support",
+      "limits": "Withheld at 46a1543 then consulted during revision. Corner detail, oblique front and distant road view. Further exposures of a restored bus may repeat the same specimen."
     },
     {
       "id": "VHC-IMHD-280492",
-      "use": "independent-check",
-      "limits": "Corner detail, oblique front and distant road view. Further exposures of a restored bus may repeat the same specimen."
+      "use": "support",
+      "limits": "Withheld at 46a1543 then consulted during revision. Corner detail, oblique front and distant road view. Further exposures of a restored bus may repeat the same specimen."
     },
     {
       "id": "VHC-IMHD-262744",
+      "use": "support",
+      "limits": "Withheld at 46a1543 then consulted during revision. Corner detail, oblique front and distant road view. Further exposures of a restored bus may repeat the same specimen."
+    },
+    {
+      "id": "VHC-IMHD-73209",
+      "use": "support",
+      "limits": "Near axial view of 236 used after d94556b to adjust headlamps, indicators and lower glass edge."
+    },
+    {
+      "id": "VHC-IMHD-81605",
       "use": "independent-check",
-      "limits": "Corner detail, oblique front and distant road view. Further exposures of a restored bus may repeat the same specimen."
+      "limits": "Fleet line-up with different bodies and another view of restored 236. Repeated vehicle."
+    },
+    {
+      "id": "VHC-IMHD-80224",
+      "use": "independent-check",
+      "limits": "Fleet line-up with different bodies and another view of restored 236. Repeated vehicle."
     }
   ],
   "gap": "No measured local vehicle, registered camera or factory body sections. Rear fittings, details behind glazing and finish condition partly inferred."

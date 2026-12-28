@@ -1,5 +1,5 @@
 ---
-revision: 46a1543
+revision: f360586
 achieved:
   accuracy: 2
   realism: 2
@@ -15,12 +15,12 @@ Keep object.vehicle.rto as a parked exterior example in the Asset Lab. No local 
 
 ## Assessment
 
-The split bumper, four intermediate bays, wheel lips, outboard lamps and mesh grille read clearly. The photograph 287926 shows a lower mirror mounting and a proud amber lamp. The front glass still wraps less than on restored 236. Multiple photographs show that same specimen.
+The stalks now rise from the belt. Assessment of d94556b exposed a second set of indicators and high headlamps. Photograph 73209 then informed the revised lower screen edge, paired wipers and spacing of the headlights. The new front ratio agrees with that construction view. The side glass wrap and grille section remain approximate. The repeated restored 236 cannot establish all 1965 trim. The duplicate strips are gone. The front still appears flatter and the lamp faces narrower than in 73209 and 80224.
 
-Accuracy 2 reflects a supported body envelope with unresolved shape and variant differences. Realism 2 reflects coherent ground contact and believable daylight at street distance. The uniform glass, finish and fittings still look rendered. Coverage 3 applies to the static exterior from both sides, both ends, above and opposing street angles. It excludes driving, interior tours and servicing.
+Accuracy 2 reflects the documented envelope and unresolved section and variant differences. Realism 2 reflects credible scale, reflections and road contact. The repeated surface finish, seats and small fittings still look rendered. Coverage 3 covers the stationary exterior including both sides, both ends, roof and opposing obliques. Driving, interior tours and service access fall outside the brief.
 
 ## Inspection
 
-An independent Codex reviewer saw the first unmarked views before reference comparison. The returning reviewer knew the earlier decisions. The original check images informed later revisions. Nine additional exposures were reserved for 1ed3f45 and thirteen across the fleet for 46a1543. The collection describes the limits of those comparisons. No view has a registered photographic camera.
+An independent Codex reviewer inspected the original unmarked views before reference comparison. The returning reviewer knew the earlier decisions. Earlier check material informed revisions. Thirteen further photographs across the fleet were withheld until d94556b. See the collection for crops, specimen overlap and later use in revisions. No photographic camera has a registered fit.
 
-The seven views use Blender 4.3 Cycles with Urban Street 02 lighting, Asphalt 02 and a sun repositioned to examine the opposite side. The GLB was inspected in two 52 mm street perspectives at 1000 × 550 and 12 samples, then five orthographic views at 660 × 363 and 5 samples. Intel Open Image Denoise was applied in sRGB. The background and paving belong to the inspection setup.
+Seven Blender 4.3 Cycles views use Urban Street 02, Asphalt 02 and a repositioned sun. The two 52 mm perspectives use 1000 × 550 at 12 samples. Five orthographic views use 660 × 363 at 5 samples. The studio script uses thin dielectric glass with angle-dependent reflection and a clear coat on enamel and ivory. The portable GLB uses alpha transparency and standard metallic-roughness materials. Intel Open Image Denoise was applied in sRGB. Paving and background are part of the inspection setup.

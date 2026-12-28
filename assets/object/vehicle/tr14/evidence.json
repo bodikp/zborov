@@ -52,18 +52,33 @@
     },
     {
       "id": "VHC-IMHD-355374",
-      "use": "independent-check",
-      "limits": "Road views for window proportions, waist band and lamps. Raised poles cannot check stowed hardware."
+      "use": "support",
+      "limits": "Withheld at 46a1543 then consulted during revision. Road views for window proportions, waist band and lamps. Raised poles cannot check stowed hardware."
     },
     {
       "id": "VHC-IMHD-342759",
-      "use": "independent-check",
-      "limits": "Road views for window proportions, waist band and lamps. Raised poles cannot check stowed hardware."
+      "use": "support",
+      "limits": "Withheld at 46a1543 then consulted during revision. Road views for window proportions, waist band and lamps. Raised poles cannot check stowed hardware."
     },
     {
       "id": "VHC-IMHD-353697",
+      "use": "support",
+      "limits": "Withheld at 46a1543 then consulted during revision. Road views for window proportions, waist band and lamps. Raised poles cannot check stowed hardware."
+    },
+    {
+      "id": "VHC-IMHD-280444",
       "use": "independent-check",
-      "limits": "Road views for window proportions, waist band and lamps. Raised poles cannot check stowed hardware."
+      "limits": "6311 and converted 6266. Both differ in finish, headgear and service from the model."
+    },
+    {
+      "id": "VHC-IMHD-280400",
+      "use": "independent-check",
+      "limits": "6311 and converted 6266. Both differ in finish, headgear and service from the model."
+    },
+    {
+      "id": "VHC-IMHD-280391",
+      "use": "independent-check",
+      "limits": "6311 and converted 6266. Both differ in finish, headgear and service from the model."
     }
   ],
   "gap": "No measured local vehicle, registered camera or factory body sections. Rear fittings, details behind glazing and finish condition partly inferred."

@@ -1,5 +1,5 @@
 ---
-revision: 46a1543
+revision: d94556b
 achieved:
   accuracy: 2
   realism: 2
@@ -15,12 +15,12 @@ Keep object.vehicle.tr14 as a parked exterior example in the Asset Lab. No local
 
 ## Assessment
 
-The three pairs of leaves reveal entrance rails. Low lamps, plate, collector feet and twin retrievers are visible. The corner glazing, divider and bumper on 6309 have more separate pieces. Photographs with poles up leave the exact stowed shoes and roof clearances unverified.
+The front corner strip, lower lamp housings, railings and step recesses read more clearly. The angle of the glass affects reflections in oblique views. Photographs of 6311 and 6266 extend the comparison beyond 6309. The measuring vehicle has different signage and apparatus. These views do not verify the parked shoes or every retriever and roof fitting. Lamp placement, wiper angles and relief around the front panel differ from 6266 and 6311.
 
-Accuracy 2 reflects a supported body envelope with unresolved shape and variant differences. Realism 2 reflects coherent ground contact and believable daylight at street distance. The uniform glass, finish and fittings still look rendered. Coverage 3 applies to the static exterior from both sides, both ends, above and opposing street angles. It excludes driving, interior tours and servicing.
+Accuracy 2 reflects the documented envelope and unresolved section and variant differences. Realism 2 reflects credible scale, reflections and road contact. The repeated surface finish, seats and small fittings still look rendered. Coverage 3 covers the stationary exterior including both sides, both ends, roof and opposing obliques. Driving, interior tours and service access fall outside the brief.
 
 ## Inspection
 
-An independent Codex reviewer saw the first unmarked views before reference comparison. The returning reviewer knew the earlier decisions. The original check images informed later revisions. Nine additional exposures were reserved for 1ed3f45 and thirteen across the fleet for 46a1543. The collection describes the limits of those comparisons. No view has a registered photographic camera.
+An independent Codex reviewer inspected the original unmarked views before reference comparison. The returning reviewer knew the earlier decisions. Earlier check material informed revisions. Thirteen further photographs across the fleet were withheld until d94556b. See the collection for crops, specimen overlap and later use in revisions. No photographic camera has a registered fit.
 
-The seven views use Blender 4.3 Cycles with Urban Street 02 lighting, Asphalt 02 and a sun repositioned to examine the opposite side. The GLB was inspected in two 52 mm street perspectives at 1000 × 550 and 12 samples, then five orthographic views at 660 × 363 and 5 samples. Intel Open Image Denoise was applied in sRGB. The background and paving belong to the inspection setup.
+Seven Blender 4.3 Cycles views use Urban Street 02, Asphalt 02 and a repositioned sun. The two 52 mm perspectives use 1000 × 550 at 12 samples. Five orthographic views use 660 × 363 at 5 samples. The studio script uses thin dielectric glass with angle-dependent reflection and a clear coat on enamel and ivory. The portable GLB uses alpha transparency and standard metallic-roughness materials. Intel Open Image Denoise was applied in sRGB. Paving and background are part of the inspection setup.

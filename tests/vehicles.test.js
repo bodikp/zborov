@@ -45,6 +45,18 @@ for(const [key,length,width,height,wheelbase,hitch] of checks){
     for(const mesh of root.children){
       assert.ok(mesh.geometry.attributes.position.array.every(Number.isFinite));
       assert.ok(mesh.geometry.attributes.normal.array.every(Number.isFinite));
+      if(['headlamp lens','indicator','stop light'].includes(mesh.name)){
+        // After batching identical fittings share vertices. Reject repeated
+        // faces even if the second triangle starts at another vertex.
+        const indices=mesh.geometry.index.array,seen=new Set();
+        for(let i=0;i<indices.length;i+=3){
+          const face=[indices[i],indices[i+1],indices[i+2]].sort((a,b)=>a-b);
+          if(face[0]===face[1]||face[1]===face[2])continue;
+          const id=face.join(',');
+          assert.ok(!seen.has(id),key+' repeated '+mesh.name+' face '+id);
+          seen.add(id);
+        }
+      }
     }
   });
 }
