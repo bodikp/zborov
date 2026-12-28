@@ -41,12 +41,23 @@ function clip(ring,g){
  }
  return out
 }
-function roof(P,pts,e,rise,hip,roofMat,tone,wall,cross){
+// Work in the registered eaves frame. A zero inset means a gable.
+function measuredPlanes(uv,X,Z,e,rise,[,start,end,offset]){
+ const limits=i=>[min(...uv.map(p=>p[i])),max(...uv.map(p=>p[i]))]
+ const [left,right]=limits(0),[near,far]=limits(1)
+ const ridge=near+(far-near)*offset/100
+ const planes=[q=>e+rise*(Z(q)-near)/(ridge-near),q=>e+rise*(far-Z(q))/(far-ridge)]
+ if(start)planes.push(q=>e+rise*(X(q)-left)*100/((right-left)*start))
+ if(end)planes.push(q=>e+rise*(right-X(q))*100/((right-left)*end))
+ return planes
+}
+function roof(P,pts,e,rise,hip,roofMat,tone,wall,cross,ridge){
  let uv=pts.map(([x,z])=>cross?[z,x]:[x,z])
  let W=max(...uv.map(q=>abs(q[0]))),D=max(...uv.map(q=>abs(q[1])))
  const X=([x,z])=>cross?z:x,Z=([x,z])=>cross?x:z
  let planes=rise<.25?[()=>e+rise]:[q=>e+rise*(1-Z(q)/D),q=>e+rise*(1+Z(q)/D)]
  if(hip<.95&&rise>.25)for(let s of [-1,1])planes.push(q=>e+rise*(1+s*X(q)/W)/(1-hip))
+ if(ridge&&rise>=.25)planes=measuredPlanes(uv,X,Z,e,rise,ridge)
  const height=q=>min(...planes.map(f=>f(q)))
  const up=(q,y)=>[q[0],y,q[1]]
  const ears=T.ShapeUtils.triangulateShape(pts.map(q=>new T.Vector2(...q)),[])
@@ -87,7 +98,7 @@ function roof(P,pts,e,rise,hip,roofMat,tone,wall,cross){
  }
  return height
 }
-export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear,variant,regional,sampledTone,shellOnly=false){
+export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear,variant,regional,sampledTone,shellOnly=false,ridge){
  const {id,x,z,a,w,d}=p, [ring,eaves,shared]=data[id]
  const local=([u,v])=>[(u-x)*cos(a)-(v-z)*sin(a),(u-x)*sin(a)+(v-z)*cos(a)]
  const points=ring.map(local), edge=eaves.map(local)
@@ -95,7 +106,7 @@ export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear
  const base=min(0,...terrain)-.65
  const F=!barn&&frontage(id,x,z,a,w,d)
  const hip=F?.s?.[3]??(seed<.34?.32:.99)
- const cross=F&&hip===1&&abs(sin(F.t))<.5
+ const cross=ridge?ridge[0]==='z':F&&hip===1&&abs(sin(F.t))<.5
  let fav=-1,best=-1
  const axes=points.map(([u,v],i)=>{
   const [X,Z]=points[(i+1)%points.length],l=hypot(X-u,Z-v),t=Math.atan2(v-Z,X-u),mx=(u+X)/2,mz=(v+Z)/2
@@ -105,10 +116,10 @@ export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear
   }
   return {l,t,mx,mz}
  })
- const skin=regional?.fitted(p,{axes,shared,terrain,F,hip,eave:e,rise,mat,sampledTone,wall:face})
+ const skin=regional?.fitted(p,{axes,shared,terrain,F,hip,ridge,eave:e,rise,mat,sampledTone,wall:face})
  if(shellOnly)return skin
  if(skin)P.skin(skin.surface)
- const level=roof(P,edge,e,rise,hip,mat,tone,face,cross)
+ const level=roof(P,edge,e,rise,hip,mat,tone,face,cross,ridge)
  // The closed collision prism uses the very same wall ring as the visible model.
  P.prism(points,base,e)
  for(let [i,{l,t,mx,mz}] of axes.entries()){

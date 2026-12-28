@@ -20,3 +20,9 @@ Historical reconstructions use the [research catalogue](../../../../research/REA
 [The extractor](../../../../tools/yard-cover.py) uses local colour and texture to pick contiguous patches of green cover near walls, avoiding the estimated crowns in [tree25.json](geo/tree25.json). Run `python3 tools/yard-cover.py exports/site-zborov/media/survey` with the licensed 13 × 15 tile set, NumPy and Pillow to reproduce the JSON on stdout. The tiles are 1,024 pixels square at 15 cm resolution with the north-west corner at (−988, −868). No source imagery is required by the live world.
 
 Rough lawns, crops, shadow edges and low trees can resemble shrubs. The model infers the form and height of each group and tests available space independently. Canopy positions are estimates of crown centres. They cannot locate individual trunks or determine botanical species.
+
+## Main roof ridges in the 2026 world
+
+[ridges25.json](geo/ridges25.json) records interpretations of the dominant roof planes from Ortofotomozaika SR 2025 © GKÚ Bratislava, NLC (CC BY 4.0, MP-167). Each key is a mapped building ID. In the local [box](geo/boxes.json) frame, each row gives the ridge axis, the hip inset at the low and high ends of that axis, and the ridge position across the other axis from its low end. All three distances are percentages of the respective projected eaves spans. Zero inset gives a gable.
+
+I inspected crops rotated to the mapped axes and compared roof seams and changes of slope with the exported faces. A tonal break can also mark a repair or shadow. The offsets are estimates constrained to the central 42–58% of the span because aerial displacement, roof overhang and neighbouring structures make absolute position uncertain. The 2025 roof interpretation supersedes any earlier generic profile at these IDs. It does not establish roof heights or façade details.

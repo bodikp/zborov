@@ -37,6 +37,9 @@ try{
  const live=load(path.join(temp,'emitted.json'))
  const {properties}=await import('../duklianska2026.js')
  const {surveyHeights}=await import('../rooftops.js')
+ const ridges=load(source+'ridges25.json')
+ const outlines=load(source+'buildings.json')
+ const boxes=load(source+'boxes.json')
  const pitch=load(path.join(temp,'pitch.json'))
  assert.equal(Object.keys(pitch).length,793)
  const plan=p=>p.faces.map(([m,,,ring])=>[m,ring])
@@ -44,15 +47,45 @@ try{
  for(const [id,{ground,eave,before,after}] of Object.entries(pitch)){
    const old=reference.poses[id],now=live.poses[id]
    assert(!properties.has(id)&&surveyHeights.has(id)&&before>after&&after>=.3,id)
-   assert.deepEqual(plan(now),plan(old),id)
+   if(!ridges[id])assert.deepEqual(plan(now),plan(old),id)
    assert.equal(now.lo,old.lo,id)
    assert(Math.abs(peak(old)-ground-eave-before)<.001,id)
    assert(Math.abs(peak(now)-ground-surveyHeights.get(id))<.001,id)
  }
- console.log(Object.keys(pitch).length,'adjusted roof rises match register heights with unchanged plan geometry')
+ console.log(Object.keys(pitch).length,'adjusted roof rises match register heights')
+ // A new ridge splits the same plan into different triangles. Check the
+ // projected area, eave vertices, apex and actual split in the fitted frame.
+ const roofFaces=p=>p.faces.filter(([m])=>['metal','ceramic','slate','tile'].includes(m))
+ const projected=p=>roofFaces(p).reduce((sum,[,,,ring])=>sum+Math.abs(ring.reduce((a,[x,z],i)=>{
+   const [u,v]=ring[(i+1)%ring.length]
+   return a+x*v-z*u
+ },0))/2,0)
+ for(const [id,[axis,start,end,offset]] of Object.entries(ridges)){
+   const old=reference.poses[id],now=live.poses[id]
+   assert(['x','z'].includes(axis)&&start>=0&&end>=0&&start+end<100&&offset>0&&offset<100,id)
+   assert(Math.abs(projected(old)-projected(now))<.02,id)
+   assert(Math.abs(peak(now)-(pitch[id]?pitch[id].ground+surveyHeights.get(id):peak(old)))<.001,id)
+   assert.equal(now.lo,old.lo,id)
+   const [x,z,,,a]=boxes[id],c=Math.cos(a),s=Math.sin(a)
+   const local=([u,v])=>{
+     const A=(u-x)*c-(v-z)*s,B=(u-x)*s+(v-z)*c
+     return axis==='x'?[A,B]:[B,A]
+   }
+   const pts=roofFaces(now).flatMap(f=>f[3].map(local))
+   const edges=outlines[id][1].map(local)
+   for(const [u,v] of edges)assert(pts.some(([i,j])=>Math.hypot(i-u,j-v)<.001),id)
+   const fraction=(v,i)=>{
+     const span=edges.map(p=>p[i]),low=Math.min(...span)
+     return 100*(v-low)/(Math.max(...span)-low)
+   }
+   const crest=pts.filter(([u,v])=>Math.abs(fraction(v,1)-offset)<.01).map(([u])=>fraction(u,0))
+   assert(crest.length>=2&&Math.min(...crest)>=start-.01&&Math.max(...crest)<=100-end+.01,id)
+   assert(Math.max(...crest)-Math.min(...crest)>1,id)
+ }
+ console.log(Object.keys(ridges).length,'registered roof profiles checked')
  assert.equal(properties.size,30)
  for(const id of Object.keys(reference.poses)){
-   if(!properties.has(id)&&!pitch[id])assert.deepEqual(live.poses[id],reference.poses[id],id)
+   if(!properties.has(id)&&!pitch[id]&&!ridges[id])assert.deepEqual(live.poses[id],reference.poses[id],id)
  }
  for(const [id,p] of properties){
    const current=live.poses[id]

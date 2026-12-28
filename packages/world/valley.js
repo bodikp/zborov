@@ -23,6 +23,7 @@ export const roofTones={red:0xb95743,rust:0x976353,silver:0xbdc1bf,zinc:0x84888b
 import * as T from 'three'
 import {at,grid,angle} from './atlas.js'
 import {H,hash,noise} from './land.js'
+import ridges from '../../places/sk/localities/zborov/geo/ridges25.json' with {type:'json'}
 import {old,modern,surveyHeights} from './rooftops.js'
 import {landmarks} from './heritage.js'
 import {pigment} from './landmarkFinish.js'
@@ -228,7 +229,7 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
         }
       }
       const variant=maps.study?.variant(id)
-      fitted(building,fine,{...p,id},e,rise,variant?.wall??face,tone,sample==='red'?'ceramic':sample?'metal':tile?'tile':'slate',barn,wood,detail,seed,r=>!collides(r),variant,regional,roofTones[sample])
+      fitted(building,fine,{...p,id},e,rise,variant?.wall??face,tone,sample==='red'?'ceramic':sample?'metal':tile?'tile':'slate',barn,wood,detail,seed,r=>!collides(r),variant,regional,roofTones[sample],false,currentStreet?ridges[id]:undefined)
       continue
     }
     if(!regional?.historical(p,id,e,base)){

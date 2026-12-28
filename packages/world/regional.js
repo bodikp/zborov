@@ -158,9 +158,12 @@ export function regionalBuilder(batch,records,roads,P,free,network){
     if(h.parts.passage&&front.l<7.5)return;
     if(h.parts.garage&&front.l<(h.parts.service?h.parts.bays*2.65:7.2))return;
     // The fitted roof always wins over the rectangular study's roof.
-    const form=options.rise<.25?'flat':hip<.95?'hip':end?'end':'gable';
+    const ridge=options.ridge;
+    const hipped=ridge?ridge[1]||ridge[2]:hip<.95;
+    const gableEnd=ridge&&ridge[0]==='z'?!end:end;
+    const form=options.rise<.25?'flat':hipped?'hip':gableEnd?'end':'gable';
     h.parts.form=form;
-    h.origin.form='fitted/geo/buildings';
+    h.origin.form=ridge?'fitted/geo/ridges25':'fitted/geo/buildings';
     const record={...h,street,tag,fit:'inferred',outline:'geo/buildings',profile:'fitted',entrance:null};
     const local=(q,u,v)=>[q.mx+cos(q.t)*u+sin(q.t)*v,q.mz-sin(q.t)*u+cos(q.t)*v];
     const grid=(q,u,v)=>{
