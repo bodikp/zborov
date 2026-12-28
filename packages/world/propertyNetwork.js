@@ -11,7 +11,7 @@ import water from '../../places/sk/localities/zborov/geo/water.json' with {type:
 import {at,grid} from './atlas.js'
 import {station} from './roads.js'
 import {obstructs} from './streetAccess.js'
-import {H,pavedHeight} from './land.js'
+import {H,pavedHeight,surveySurface} from './land.js'
 import {sample} from '../../assets/architecture/resolve.js'
 import {toolsFor} from '../../assets/architecture/batch.js'
 import {shrub} from '../../assets/vegetation/shrubs.js'
@@ -126,7 +126,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
  // Survey corners describe the wall, not the foot of an external stair.
  // Evaluate each feasible run on the approach surface. Prefer the existing
  // floor datum, then the shortest stair with a comfortable rise.
- function threshold(point,{x,z,width,drive,base,limit,treadEnd,clear}){
+ function threshold(id,publicFront,point,{x,z,width,drive,base,limit,treadEnd,clear}){
    let best
    for(let steps=0;steps<=(drive?0:9);steps++){
      const run=z+treadEnd(steps)
@@ -138,6 +138,17 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      for(let i=1;i<=4;i++){
        const [a,,b]=point(x,0,run+i*.25)
        ground=max(ground,pavedHeight(a,b)+pavingLift-y-grade*hypot(a-u,b-v))
+     }
+     // A continuous forecourt is painted on the actual terrain mesh.
+     // Test the full route, since a path can leave a paved patch and
+     // still need its own raised strip. Never register a trial route.
+     const toe=grid(u,v)
+     if(onCourt(toe)){
+       const [a,,b]=point(x,0,run+1)
+       const normal=unit(sub(grid(a,b),toe))
+       const trial={id,publicFront,toe,normal,width,drive}
+       link(trial,false)
+       if(trial.line&&acrossCourt(trial.line,sections(trial)))ground=surveySurface(u,v)-y
      }
      const low=ground+.085*steps,high=min(ground+.175*steps,limit-2.12)
      if(steps&&high<low)continue
@@ -153,7 +164,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
    const toe=point(o.toe),normal=unit(sub(point(o.out),toe))
    access.push({id:h.id,toe,normal,drive:o.drive,width:o.width,publicFront,steps:o.steps,sill:o.point[1],ground:o.toe[1],door:point(o.point)})
  }
- function link(entry){
+ function link(entry,register=true){
    const {id,toe,normal,drive,width}=entry,{lanes,edges}=local.get(id)
    // Project from the observed driveway opening where possible. The
    // survey point guides both route searches without moving the road.
@@ -174,7 +185,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
    let direct
    const commit=({line,w,centre,roadWidth})=>{
      Object.assign(entry,{line,w,centre,roadWidth})
-     for(let i=1;i<line.length;i++)paths.push(segment(line[i-1],line[i],w/2,id))
+     if(register)for(let i=1;i<line.length;i++)paths.push(segment(line[i-1],line[i],w/2,id))
    }
    search:for(const w of drive?[width+.24,width]:[entry.publicFront?1.83:1.24,.96]){
      for(const c of candidates){
@@ -342,27 +353,33 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
    }
    return pieces
  }
- function pave(e){
-   const {line,w,normal,drive,id}=e
-   const material=drive?'court':sample(id,'pavers')<.48?'crossing':'paving'
-   const tint=drive?0xb4aa98:0xcfc6b6
-   const cuts=line.map((p,i)=>{
+ function sections({line,w,normal}){
+   return line.map((p,i)=>{
      const prev=i?unit(sub(p,line[i-1])):normal
      const next=i+1<line.length?unit(sub(line[i+1],p)):prev
      const tangent=i?unit(add(prev,next)):prev
      return [-1,1].map(s=>add(p,perp(tangent),s*w/2/max(.75,dot(tangent,prev))))
    })
-   meetWalk(cuts,e)
-   // Preserve the full collision route even where a separate strip of
-   // paving would run through an already continuous paved forecourt.
-   if(cuts.length>1&&cuts.slice(1).every((section,i)=>{
+ }
+ function acrossCourt(line,cuts){
+   return cuts.length>1&&cuts.slice(1).every((section,i)=>{
      const count=max(1,Math.ceil(mag(sub(line[i+1],line[i]))/.35))
      for(let j=0;j<=count;j++){
        const t=j/count
        if(![.15,.5,.85].every(u=>onCourt(mix(mix(...cuts[i],u),mix(...section,u),t))))return false
      }
      return true
-   })){
+   })
+ }
+ function pave(e){
+   const {line,w,drive,id}=e
+   const material=drive?'court':sample(id,'pavers')<.48?'crossing':'paving'
+   const tint=drive?0xb4aa98:0xcfc6b6
+   const cuts=sections(e)
+   meetWalk(cuts,e)
+   // Preserve the full collision route even where a separate strip of
+   // paving would run through an already continuous paved forecourt.
+   if(acrossCourt(line,cuts)){
      e.forecourt=true
      return
    }
@@ -426,6 +443,16 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      }
      rows.reverse()
    }
+   // The terrain mesh can sit well below an eased path on a bank.
+   // Close the exposed perimeter, using the same points as the top
+   // and sinking the bedding into the rendered ground at each end.
+   function bed(a,b){
+     if(hypot(a[0]-b[0],a[2]-b[2])<1e-5)return
+     const foot=([x,,z])=>[x,surveySurface(x,z)-.08,z]
+     const c=foot(b),d=foot(a)
+     batch.quad(material,tint,a,b,c,d,[.76,.76,.42,.42])
+     recordPaving?.('edge/'+id,a,b,c,d)
+   }
    for(let i=1;i<rows.length;i++)for(let j=0;j<columns;j++){
      const a=rows[i-1][j],b=rows[i-1][j+1],c=rows[i][j+1],d=rows[i][j]
      const box=nearbyPaving.length&&bounds([a,b,c,d])
@@ -433,15 +460,29 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      if(!masks?.length){
        batch.quad(material,tint,a,b,c,d,.92)
        recordPaving?.(id,a,b,c,d)
+       if(i===1)bed(a,b)
+       if(j===columns-1)bed(b,c)
+       if(i===rows.length-1)bed(c,d)
+       if(!j)bed(d,a)
        continue
      }
      let pieces=[[a,b,c],[a,c,d]]
      for(const mask of masks)pieces=pieces.flatMap(poly=>subtract(poly,mask))
+     // A cut can expose only a fraction of a side or leave a new
+     // edge at the junction. Ignore the internal triangulation.
+     const outline=masks.flatMap(mask=>mask.sides)
+     const side=(a,b)=>([x,,z])=>(x-a[0])*(b[2]-a[2])-(z-a[2])*(b[0]-a[0])
+     if(i===1)outline.push(side(a,b))
+     if(j===columns-1)outline.push(side(b,c))
+     if(i===rows.length-1)outline.push(side(c,d))
+     if(!j)outline.push(side(d,a))
      for(const [p,...rest] of pieces)for(let k=1;k<rest.length;k++){
        const q=rest[k-1],r=rest[k]
        if((q[2]-p[2])*(r[0]-p[0])-(q[0]-p[0])*(r[2]-p[2])<1e-6)continue
        batch.quad(material,tint,p,q,r,r,.92)
        recordPaving?.(id,p,q,r,r)
+       for(const [a,b] of [[p,q],[q,r],[r,p]])
+         if(outline.some(f=>abs(f(a))<1e-8&&abs(f(b))<1e-8))bed(a,b)
      }
    }
  }
@@ -585,6 +626,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
  // shared cross-section at every bend and drop both ends to road level.
  function pavements(painter){
    const drives=paths.filter(p=>p.r>1)
+   const landings=access.filter(e=>!e.drive&&e.line)
    for(const {way,origin,side,start,end,width} of runs){
      const index=alignments.findIndex(([,pts,,id])=>id===way&&mag(sub(pts[0],origin))<.01)
      const [w,pts,widths]=layout.r[index]
@@ -605,6 +647,13 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
          const {centre,cut}=row
          let ramp=min(1,(row.s-chain[0].s)/1.6,(chain.at(-1).s-row.s)/1.6)
          for(const d of drives)ramp=min(ramp,max(0,distance(centre,d.a,d.b)-d.r-.12))
+         // Blend the public paving down to the doorstep when the
+         // stair ends on it. Restore kerb height beyond the landing.
+         for(const e of landings){
+           if(abs(e.toe[0]-centre[0])>width+2||abs(e.toe[1]-centre[1])>width+2)continue
+           const gap=distance(e.toe,cut[0],cut[2])-e.width/2
+           if(gap<1)ramp=min(ramp,.22+.78*max(0,gap))
+         }
          const atHeight=([u,v],h)=>{
            const [x,z]=at(u,v)
            return [x,pavedHeight(x,z)+h,z]

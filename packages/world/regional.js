@@ -202,7 +202,7 @@ export function regionalBuilder(batch,records,roads,P,free,network){
       };
       const onEntrance=selected?opening=>network.opening(record,opening,publicFront):undefined;
       const door=elevation(batch,h,{point,role,length:q.l,eave,onEntrance,
-        fitThreshold:selected?args=>network.threshold(point,args):undefined,
+        fitThreshold:selected?args=>network.threshold(id,publicFront,point,args):undefined,
         terrain:[terrain[i],terrain[(i+1)%terrain.length]],clear:(u,w,d)=>space(u,d/2,w,d)});
       if(door)record.entrance=door.point;
       if(role!=='front')continue;

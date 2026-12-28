@@ -5,7 +5,7 @@ import {onCourt,paintCourts,villageLots,centreLots,centrePose,centreStreets} fro
 import {buildWorld} from '../collision.js'
 import {player,support} from '../walker.js'
 import {Triangle,Vector3} from 'three'
-import {pavedHeight} from '../land.js'
+import {pavedHeight,surveySurface} from '../land.js'
 import {at,grid} from '../atlas.js'
 import canopy from '../../../places/sk/localities/zborov/geo/tree25.json' with {type:'json'}
 import markers from '../../../places/sk/localities/zborov/geo/drives25.json' with {type:'json'}
@@ -40,23 +40,38 @@ function sample(grid,id,P,Q,R){
 const surfaces=new Map()
 function tile(x,z){return Math.floor(x)*100000+Math.floor(z)}
 function supportAt(x,z){
+ let y=-Infinity
  for(const {a,b,c} of surfaces.get(tile(x,z))??[]){
    const det=(b.x-a.x)*(c.z-a.z)-(b.z-a.z)*(c.x-a.x)
    if(Math.abs(det)<1e-10)continue
    const s=((x-a.x)*(c.z-a.z)-(z-a.z)*(c.x-a.x))/det
    const t=((z-a.z)*(b.x-a.x)-(x-a.x)*(b.z-a.z))/det
-   if(s>=-1e-7&&t>=-1e-7&&s+t<=1.0000001)return a.y+s*(b.y-a.y)+t*(c.y-a.y)
+   if(s>=-1e-7&&t>=-1e-7&&s+t<=1.0000001)y=Math.max(y,a.y+s*(b.y-a.y)+t*(c.y-a.y))
  }
+ return y
 }
-let quads=0
+let quads=0,edges=0,highest=0
 function recordPaving(id,...points){
+ if(id.startsWith('edge/')){
+   const [a,b,c,d]=points
+   for(const [top,foot] of [[a,d],[b,c]]){
+     assert(top[0]===foot[0]&&top[2]===foot[2]&&top[1]>foot[1],id)
+     highest=Math.max(highest,top[1]-surveySurface(top[0],top[2]))
+   }
+   for(let i=0;i<=4;i++){
+     const [x,y,z]=c.map((v,k)=>v+(d[k]-v)*i/4)
+     assert(y<surveySurface(x,z),id+' exposed paving base')
+   }
+   edges++
+   return
+ }
  if(id.startsWith('crossing/'))stripes.add(id)
  sample(emitted,id,points[0],points[1],points[2]);sample(emitted,id,points[0],points[2],points[3])
  const [a,b,c,d]=points.map(p=>new Vector3(...p))
  const faces=[new Triangle(a,b,c)]
  if(points[2]!==points[3])faces.push(new Triangle(a,c,d))
  for(const tri of faces){
-   if(!id.includes('/')){
+   if(!id.startsWith('crossing/')){
      for(let x=Math.floor(Math.min(a.x,b.x,c.x,d.x));x<=Math.max(a.x,b.x,c.x,d.x);x++)
        for(let z=Math.floor(Math.min(a.z,b.z,c.z,d.z));z<=Math.max(a.z,b.z,c.z,d.z);z++){
          const key=tile(x,z)
@@ -73,7 +88,8 @@ function recordPaving(id,...points){
  quads++
 }
 settlement(scene,{recordPaving},{clear(){},paint(){}}).select(2026)
-console.log({below,inverted,quads})
+console.log({below,inverted,quads,edges,highest})
+assert(edges>0)
 assert.equal(stripes.size,7)
 world.setup(2026)
 const town=estates[2026],{access,borders}=town.network
@@ -82,17 +98,18 @@ for(const e of access){
  assert(Number.isInteger(e.steps)&&e.steps>=0&&(!e.drive||!e.steps),e.id)
  const rise=e.sill-e.ground
  assert(rise>=.085*e.steps-1e-6&&rise<=.175*e.steps+1e-6,e.id)
- // Two staircases finish directly on a raised public pavement. A
- // continuous forecourt also has no separate private path to intersect.
- if(e.forecourt||e.sidewalk&&e.paving.length===1)continue
- const y=supportAt(...at(...e.toe))
- assert(Number.isFinite(y),e.id+' missing paving at threshold')
- const gap=Math.abs(y-e.ground)
+ const pt=at(...e.toe)
+ // Test the uppermost pavement at overlaps. Only a continuous
+ // forecourt may use the terrain itself as its finished surface.
+ const surface=supportAt(...pt)
+ if(e.forecourt)assert(onCourt(e.toe),e.id)
+ else assert(Number.isFinite(surface),e.id+' missing paving at threshold')
+ const gap=Math.abs(Math.max(surface,surveySurface(...pt))-e.ground)
  assert(gap<.05,e.id+' height difference at threshold '+gap)
  offsets.push(gap)
 }
 console.log('Paved thresholds',offsets.length,'max difference',Math.max(...offsets))
-assert(offsets.length>=750)
+assert.equal(offsets.length,770)
 surfaces.clear()
 for(const {id,paving} of access)if(paving){
  for(let i=1;i<paving.length;i++){
