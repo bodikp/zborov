@@ -1,3 +1,6 @@
+import {readFileSync} from 'node:fs';
+import {MeshBVH} from 'three-mesh-bvh';
+import {equipment} from '../assets/vehicles/options.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Box3,Raycaster,Vector3} from 'three';
@@ -184,6 +187,34 @@ test('Octavia wipers sweep over the inclined glass and park reproducibly',()=>{
       }
       if(!t)near(blade.position.length(),0);
       else assert.ok(blade.quaternion.angleTo(body.quaternion)>t);
+    }
+  }
+});
+
+test('Octavia hatch clears the fixed rear lamps and bumper reflectors through its arc',()=>{
+  const body=vehicle('octavia',true),kit=equipment(body);
+  const hatch=body.children.filter(m=>m.userData.joint?.startsWith('Hatch:'));
+  const lamps=body.children.filter(m=>!m.userData.joint&&
+    ['stop light','rear reflector ribs','reversing optic','ruby prisms'].includes(m.material.name));
+  assert.ok(hatch.some(m=>m.material.name==='enamel'));
+  assert.equal(new Set(lamps.map(m=>m.material.name)).size,4);
+  // The registered point must follow the actual left lens after changes.
+  const cameras=JSON.parse(readFileSync(new URL('../assets/object/vehicle/octavia/cameras.json',import.meta.url)));
+  const points=lamps.find(m=>m.material.name==='reversing optic').geometry.attributes.position;
+  const left=new Box3();
+  for(let i=0;i<points.count;i++)if(points.getZ(i)<0)left.expandByPoint(new Vector3().fromBufferAttribute(points,i));
+  const mark=cameras['rear-left'].checks[2];
+  assert.ok(left.getCenter(new Vector3()).distanceTo(new Vector3(...mark))<.00015);
+  const trees=new Map([...hatch,...lamps].map(m=>[m,new MeshBVH(m.geometry)]));
+  for(let i=0;i<=40;i++){
+    kit.set('Hatch',i/40);
+    body.updateMatrixWorld(true);
+    for(const fixed of lamps)for(const door of hatch){
+      const relative=fixed.matrixWorld.clone().invert().multiply(door.matrixWorld);
+      const hit=trees.get(fixed).bvhcast(trees.get(door),relative,{
+        intersectsTriangles:(a,b)=>a.intersectsTriangle(b)
+      });
+      assert.equal(hit,false,door.material.name+' touches '+fixed.material.name+' at '+i+'/40');
     }
   }
 });
