@@ -1,5 +1,5 @@
 ---
-revision: 3e03f6b
+revision: f144195
 achieved:
   accuracy: null
   realism: null
@@ -13,7 +13,13 @@ comparisons: []
 
 Use the Victoria images for the tub, seating, canopy and suspension. The earlier motorised derivative has little bearing on these parts.
 
-## Fleet exterior check
+## Exterior check at f144195
+
+The returning independent reviewer checked eight unmarked Cycles views, two steering poses and one WebGL view before revisiting LS-VICTORIA-1 and the period references. These were previously seen and inform construction. The raised crown, curved iron and gathered side panels now read as fabric in both renderers. The lower folds look too regular and pronounced. The rear surface looks too smooth. The opposite panel is inferred, with no independent measured chassis check.
+
+The working assessment for the street exterior at 6–20 m is **2 / 2 / 3**. Both sides, both ends, roof, obliques, access, stance and road contact were visible. The 2161-pose wheel-band check against the body supports steering coverage. This does not settle normal-speed motion or all moving parts. Keep the whole-asset assessment open.
+
+## Earlier fleet exterior check
 
 The returning independent reviewer inspected eight unmarked Blender views and two moving poses at 28792be. The curved step, low entry, raised coach box and wheel proportions agree with the general arrangement at street distance. The canopy still reads stiffly. The rims and spokes look thin and the shafts appear more level than those on the working carriage in Fortepan 22953. At 3e03f6b the same reviewer rechecked the eight views and motion poses. Wider felloe sections and tapered spokes now support a flat iron band. The upward sweep of the shafts agrees better with Fortepan 22953, now construction evidence. The hood remains stiff and the two images alone cannot verify a turn. The separate 2161-frame geometry check found no outer-band contacts with the fixed body. See the [profile and limits](../../../../evidence/collections/living-streets/README.md#victoria-profile-and-motion).
 
