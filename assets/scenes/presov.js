@@ -1,3 +1,4 @@
+import {lawn,evergreen} from './presov-lawn.js';
 import {mineralSurfaces} from '../materials/presov-mineral.js';
 import {neptune} from './neptune.js';
 import {portalLeaves} from './presov-leaves.js';
@@ -83,10 +84,7 @@ function segment(b,a,q){
 }
 
 function garden(b){
-  const outline=[[16,63],[49,46],[51,47],[80,115],[70,120],[56,125],[15,65]];
-  const top=outline.map(([x,z])=>[x,.075,z]);
-  for(const [i,j,k] of T.ShapeUtils.triangulateShape(outline.map(p=>new T.Vector2(...p)),[]))
-    b.quad('turf',0x88994f,top[i],top[k],top[j],top[j]);
+  lawn(b);
   for(let j=1;j<promenade.length;j++){
     const {f,w}=segment(b,promenade[j-1],promenade[j]);
     f.box('graniteSetts',0xbcaa8f,w/2,.054,0,w+.49,.112+j*.0001,2.45);
@@ -106,7 +104,12 @@ function garden(b){
     [53.1,61.4,1.12],[54.1,63.7,1.12],[55.1,66,1.12],[56.1,68.3,1.12],
     [62.6,86.4,1.12],[63.6,88.7,1.12],[64.6,91,1.12]].entries()){
     const frame=wall(x,z,angle);
-    bed(b,(u,y,v)=>frame(u,y+.074,v),'po-park-'+i,i%4===0?'screen':'bank');
+    const id='po-park-'+i,point=(u,y,v)=>frame(u,y+.074,v);
+    if(i%4===0)evergreen(b,point,id,i);
+    else{
+      shrub(b,point,id,'bank',{shoots:172});
+      b.placed?.({id,builder:'gardenShrub',key:'bank',transform:{position:point(0,0,0)}});
+    }
   }
   neptune(b);
 }

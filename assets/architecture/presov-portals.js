@@ -15,9 +15,13 @@ function stoop(f){
         return [w*t,h,z-.26*t*t-.24*t**10+d];
       };
       const a=i+(i%4===0?.019:0),b=i+1;
-      f.quad(stone,i%8<4?0xafa79d:0xc3beb5,p(a,y),p(b,y),[w*(b/16-1),y,0],[w*(a/16-1),y,0]);
-      f.quad(stone,0x958e85,p(a,y-.13,-.02),p(b,y-.13,-.02),p(b,y-.031,-.02),p(a,y-.031,-.02),.5);
-      f.quad(stone,0xd2cec3,p(a,y-.031,-.02),p(b,y-.031,-.02),p(b,y),p(a,y));
+      // Thin mortar joints and a rolled edge with a dark underside.
+      if(i%4===0)f.quad(stone,0x786b5a,p(i,y-.13),p(a,y-.13),p(a,y),p(i,y));
+      f.quad(stone,0x625746,p(a,y-.031,-.02),p(b,y-.031,-.02),p(b,y-.031),p(a,y-.031));
+      f.quad(stone,i%8<4?0xafa79d:0xc3beb5,p(a,y,-.005),p(b,y,-.005),[w*(b/16-1),y,0],[w*(a/16-1),y,0]);
+      f.quad(stone,0x958e85,p(a,y-.13,-.02),p(b,y-.13,-.02),p(b,y-.031,-.02),p(a,y-.031,-.02),[.57,.57,.66,.66]);
+      f.quad(stone,0xd2cec3,p(a,y-.031),p(b,y-.031),p(b,y-.006),p(a,y-.006));
+      f.quad(stone,0xd5cfc1,p(a,y-.006),p(b,y-.006),p(b,y,-.005),p(a,y,-.005));
     }
   }
   f.box(stone,0xd9d3be,0,.284,.277,2.48,.052,.361);
@@ -29,9 +33,77 @@ function stoop(f){
   }
 }
 
+// The lower rails are worn back to pale timber. Keep the chips embedded
+// in the surface and concentrate them along the exposed edge of the rail.
+function leaf(f,x,s){
+  let seed=s+9;
+  const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  f.box(wood,0x634748,x,.424,.298,1.116,.224,.041);
+  for(let j=0;j<210;j++){
+    const u=x+(random()-.5)*1.09,y=.322+.206*random()**.61;
+    const w=.002+.022*random()**3,h=.002+.007*random();
+    f.quad(wood,j%3?0x98847a:0x3e2b2a,[u-w,y,.32],[u,y-h,.32],[u+w,y+h,.32],[u-w*.21,y+h,.32]);
+  }
+  for(let i=-2;i<=2;i++){
+    const a=x+i*.194;
+    for(const [r,c,z] of [[.082,0x351c1c,.281],[.067,0x553233,.29]]){
+      bead(f,wood,c,t=>[a+r*Math.cos(Math.PI*t),.787+.107*Math.sin(Math.PI*t)],12,z,.019);
+      for(const q of [-1,1])f.strip(wood,c,[a+q*r,.787],[a+q*r,.645],z,.019);
+    }
+    f.ring('metal',0x665142,a,.751,.306,.014,.023,10);
+  }
+  for(const y of [1.325,1.913]){
+    f.box(wood,0x321f21,x,y,.28,.401,.482,.013);
+    for(let i=-3;i<=3;i++)f.box(wood,i%2?0x503030:0x492728,x+i*.055,y,.29,.05,.443,.018);
+  }
+  f.box(wood,0x4c2928,x,1.55,.307,.403,.31,.034);
+  f.box(wood,0x623b38,x,2.687,.326,.26,.062,.058);
+  for(const t of [-1,1])for(const q of [-1,1])
+    f.ring('metal',0x93816a,x+t*.172,1.55+q*.128,.333,.008,.014,8);
+  // Projecting dark boss and chased collar on each leaf.
+  const p=(a,r,z)=>[x+r*Math.cos(a*Math.PI/10),1.55+r*Math.sin(a*Math.PI/10),z];
+  const rings=[[.108,.33],[.089,.348],[.072,.354],[.081,.405],[.065,.441],[.036,.458],[0,.466]];
+  for(let j=1;j<rings.length;j++)for(let i=0;i<20;i++){
+    const a=rings[j-1],b=rings[j];
+    f.quad('castBronze',j===2?0x877060:0x352b27,p(i,...a),p(i+1,...a),p(i+1,...b),p(i,...b));
+  }
+}
+
 export function southPortal(f){
   stoop(f);
-  f.arch(wood,0x301c20,0,.26,.211,2.47,3.96,1.21,0,null,false);
+  // Continuous limestone reveals around the pointed outer arch. A curved
+  // section follows the jamb through the spring instead of a flat trim strip.
+  const mould=[[2.612,.081],[2.571,.154],[2.537,.18],[2.496,.18],[2.467,.146],
+    [2.422,.145],[2.394,.168],[2.351,.181],[2.318,.17],[2.291,.16]];
+  f.pane(stone,0xcfb294,0,1.832,.159,4.59,3.296);
+  for(const s of [-1,1]){
+    const pt=(k,[r,z])=>{
+      const a=k*Math.PI/96;
+      return [s*r*(2*Math.cos(a)-1),3.48+.92*r*Math.sin(a),z];
+    };
+    for(let i=1;i<mould.length;i++){
+      const a=mould[i-1],b=mould[i],c=i===4?0xac886c:i===1?0xbe9b79:0xddbd96;
+      const foot=([r,z])=>[s*r,.184,z];
+      f.quad(stone,c,foot(a),foot(b),pt(0,b),pt(0,a),.76);
+      for(let j=0;j<32;j++)
+        f.quad(stone,c,pt(j,a),pt(j,b),pt(j+1,b),pt(j+1,a));
+    }
+    for(let j=0;j<32;j++){
+      const a=pt(j,mould.at(-1)),b=pt(j+1,mould.at(-1)),p=[0,3.48,.159];
+      f.quad(stone,0xcfb294,p,s>0?a:b,s>0?b:a,s>0?b:a);
+    }
+  }
+
+  f.pane(wood,0x301c20,0,1.635,.211,2.47,2.75);
+  // A single front-facing fan avoids a change in grain and normal at the crown.
+  const arch=(i,r,z)=>[r*Math.cos(i*Math.PI/48),3.01+r*.98*Math.sin(i*Math.PI/48),z];
+  for(let k=0;k<48;k++){
+    const a=arch(k,1.235,.211),b=arch(k+1,1.235,.211);
+    f.quad(wood,0x43272a,[0,3.01,.211],a,b,b,[1,.52,.52,.52]);
+    f.quad(wood,dark,arch(k,1.159,.219),arch(k,1.159,.324),
+      arch(k+1,1.159,.324),arch(k+1,1.159,.219));
+  }
+  f.ring(wood,0x613638,0,3.48,.228,.138,.047,32);
   for(const s of [-1,1]){
     const x=s*.587;
     f.box(wood,dark,x,1.648,.244,1.163,2.72,.054);
@@ -49,9 +121,7 @@ export function southPortal(f){
     for(const y of [.576,1.052,1.55,2.23,2.77,2.94])
       f.box(wood,0x502d2e,x,y,.297,y>2.75||y<1?.94:.51,.062,.056);
     bead(f,wood,0x593234,t=>[x+.25*Math.cos(Math.PI*t),2.732-.182*Math.sin(Math.PI*t)],14,.33,.064);
-    f.ring('metal',0x271e1b,x,1.55,.346,.096,.067,20);
-    f.ring('castBronze',0x78604a,x,1.55,.366,.065,.028,20);
-    f.box('metal',0x2e2421,x,1.606,.37,.068,.075,.064);
+    leaf(f,x,s);
     // Scalloped archivolt, returned into the straight jamb.
     for(const [i,r] of [1.218,1.33,1.47].entries()){
       const c=[0xcfab87,0xb58d69,0xd8b790][i];
@@ -60,13 +130,17 @@ export function southPortal(f){
       const at=(t,u,z)=>[s*u*Math.cos(t),3.02+(u-.74*(u-1.176)*Math.sin(t)**4)*Math.sin(t),z];
       for(let k=0;k<32;k++){
         const a=k*Math.PI/64,b=a+Math.PI/64;
-        f.quad(stone,c,at(a,r-.07,depth-.047),at(a,r+.07,depth),at(b,r+.07,depth),at(b,r-.07,depth));
+        f.quad(stone,c,at(a,r-.07,depth-.047),at(a,r+.07,depth),at(b,r+.07,depth),at(b,r-.07,depth-.047));
       }
     }
     for(let j=0;j<22;j++)
       bead(f,stone,0xe0c19d,t=>[s*1.344+.092*Math.cos(Math.PI*t),2.85-j*.11-.082*Math.sin(Math.PI*t)],8,.365,.026);
     for(const [y,w] of [[2.886,.385],[2.943,.421],[3.009,.469]])f.box(stone,0xcca47c,s*1.362,y,.331,w,.048,w*.58);
   }
+  f.box(wood,0x482928,0,1.64,.332,.079,2.67,.076);
+  for(const y of [.52,.993,2.85,3.03])f.box(wood,0x603e38,0,y,.376,.154,.051,.087);
+  for(const h of [.43,.67,.89])f.box(wood,0x5b3d38,0,h,.368,.163-.1*(h-.43),.218,.079);
+  f.box(wood,0x532e2b,0,3.069,.313,2.295,.091,.143);
   f.box(wood,dark,0,2.947,.299,2.427,.135,.142);
   f.box('metal',0x2c2421,.136,1.465,.345,.084,.234,.037);
   f.box('castBronze',0x705a43,.194,1.49,.402,.214,.026,.053);

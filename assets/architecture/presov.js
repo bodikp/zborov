@@ -299,7 +299,7 @@ export function buildMikulas(batch){
   bay.box('bandStone',stone,0,17.61,0,7.81,.19,.58);
   bay.box('dressedCourse',0xd4b697,0,3.67,0,6.11,7.34,.16);
   bay.box('bandStone',stone,0,7.41,.075,6.4,.17,.42);
-  light(bay,0,7.56,3.78,8.71,0,0xbe9d80,true,5);
+  light(bay,0,7.76,3.19,8.22,0,0xbe9d80,true,5);
   for(const s of [-1,1]){
     bay.box('dressedCourse',0xb59372,s*3.26,8.29,.46,.92,16.58,1.4);
     for(const [a,w,k] of [[.48,1.19,.96],[1.05,1.25,.21],[7.36,1.07,.21],[16.61,1.1,.28]])
@@ -309,8 +309,6 @@ export function buildMikulas(batch){
     bay.quad('bandStone',stone,[s*3.26-.46,16.71,1.23],[s*3.26+.46,16.71,1.23],
       [s*3.26+.46,17.43,-.1],[s*3.26-.46,17.43,-.1]);
   }
-  bay.arch('bandStone',0xd7b898,0,.21,.13,5.12,5.36,2.09,.13,0xa17f61,true);
-  bay.arch('bandStone',0xc7ab8e,0,.21,.158,4.71,5.03,1.99,.08,stone,true);
   southPortal(bay);
   for(const side of [-1,1]){
     // Foliated crockets on the projecting buttresses.
