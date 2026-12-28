@@ -1,3 +1,4 @@
+import {eastFront} from './presov-east.js';
 import {terrace} from './presov-terrace.js';
 import {lawn,evergreen} from './presov-lawn.js';
 import {mineralSurfaces} from '../materials/presov-mineral.js';
@@ -5,7 +6,7 @@ import {neptune} from './neptune.js';
 import {portalLeaves} from './presov-leaves.js';
 import {pavingField} from './presov-paving.js';
 // Prešov, Hlavná. Y up, +X east, +Z south. See places/sk/localities/presov.
-import {publicSpace,shopWindows,courtyard,walk,parkEdges,distantFront} from './hlavna.js';
+import {publicSpace,shopWindows,metodova,walk,parkEdges,distantFront} from './hlavna.js';
 import * as T from 'three';
 import {construction} from '../architecture/batch.js';
 import {frontage,bed,plantTrees} from './urban.js';
@@ -56,7 +57,7 @@ function row(ids,points,east){
 }
 // Generalised street-side endpoints, PO-OSM-HLAVNA © OpenStreetMap contributors.
 row([98,96,94,92],[[17.6,-87.2],[20.5,-79.5],[25,-68.5],[29.4,-56.8],lines[90].line[0]],true);
-row(['80A',80,78,76,74,72,70],[lines[82].line[1],[66.9,27],[75.7,46.2],[79.2,53.5],[82.4,60.6],[85.9,68.3],[91.8,84.1],[94.7,91.7]],true);
+row(['80A',80,78,76,74,72,70],[lines[82].line[1],lines['80A'].line[1],lines[80].line[1],[79.2,53.5],[82.4,60.6],[85.9,68.3],[91.8,84.1],[94.7,91.7]],true);
 row([93,91],[[-60.5,-61.2],[-57.7,-44.8],[-56.2,-37.1]],false);
 row([79,77,75,73,71,69],[lines[81].line[0],[-35.7,26.7],[-25.3,43.8],[-5.8,71.8],[4.8,88.4],[11.3,98],[16.1,104]],false);
 front(139,[[-31,-36.1],[-15.8,-39.1]],'plain',5,0xe4c492,{depth:26.22,storey:4.17});
@@ -64,9 +65,13 @@ front(139,[[-31,-36.1],[-15.8,-39.1]],'plain',5,0xe4c492,{depth:26.22,storey:4.1
 // PO-WM-110097374 looks across the crossing to the pink house and the
 // ochre carriage arch. Keep the arcade open along the full depth.
 const localFronts={
-  82:{paint:0xde8f82,trim:0xfff3dc,shops:3,joinery:0x60473b,doorFrame:0x463f38},
-  '80A':{paint:0xe6bb7c,levels:3,ground:4.82,storey:3.57,shops:2,shop:true,
-    passage:{from:11.54,to:11.54,span:5.42,spring:2.58,rise:1.71,shopEnd:8.64}},
+  82:{paint:0xf1ece0,trim:0xfff9ee,ground:4.126,storey:4.56,shops:0,shop:false},
+  '80A':{paint:0xde8f82,trim:0xf2b4a1,levels:2,ground:4.512,storey:4.27,bays:4,shops:0,shop:false,
+    depth:14.41,roof:0x854332},
+  // Metodova, mapped way 293669491 through Sedria (82142871). The
+  // centreline runs at a slight angle to the front of the building.
+  80:{paint:0xe6bb7c,levels:3,ground:4.82,storey:3.57,bays:7,shops:0,shop:false,depth:14.032,
+    passage:{from:3.315,to:2.902,span:4.94,spring:2.58,rise:1.71,shopEnd:0}},
   81:{awning:0x516953,joinery:0x48463b,shopSigns:0x39554e},
   85:{awning:0x935737,shopSigns:0x684134,doorFrame:0x523221},
   87:{sheet:true,roof:0x715047,joinery:0x584639},
@@ -74,6 +79,7 @@ const localFronts={
   75:{awning:0x955636,shopSigns:0x65412e},
   90:{joinery:0x635548,shopSigns:0x4c4439},
   94:{awning:0x495743,joinery:0x383631},
+  84:{paint:0xeac296,shop:false,shops:0},
   78:{trim:0xe6d3af},
   72:{roof:0x645b55,sheet:true,shop:true}
 };
@@ -152,8 +158,16 @@ function street(b){
   for(const u of [7,9.4,11.8,14.2,16.6,19,21.4,23.8,26.2]){
     bed(b,(x,y,z)=>gardenEdge(x+u,y,z+11.2),'po-bed-'+u,'bank');
   }
-  for(const [x,z] of [[57.6,22.6],[58.6,24.8],[59.6,27],[60.6,29.2],[61.6,31.4],[62.6,33.6]]){
-    bed(b,wall(x,z,1.17),'po-border-'+z,'hedge');
+  // Keep both sides of the mapped lane clear. Low sprays spill over
+  // the planted verge between the Wernher steps and the crossing.
+  for(const [x,z] of [[57.6,22.6],[58.6,24.8],[59.6,27],[60.6,29.2],[64.62,38.5],[65.62,40.7]]){
+    const id='po-border-'+z,frame=wall(x,z,1.134);
+    for(const k of [-1,1]){
+      const point=(u,y,v)=>frame(u*1.03+.062*k,.031+y*(.84+.13*k),v+k*.249);
+      shrub(b,point,id+'-'+k,'bank',{shoots:171});
+      b.placed?.({id:id+'-'+k,builder:'gardenShrub',key:'bank',transform:{position:point(0,0,0)}});
+    }
+    elevation(b,frame).box('carvedStone',0x9b9287,0,.062,0,2.413,.129,1.22);
   }
   const path=[[-48,-62],[-43,-31],[-35,0],[-24,20],[7,62],[35,103]];
   walk(b,path,3.17,.022);
@@ -260,7 +274,7 @@ export function compose({materials=true,placed}={}){
       b.part(h.id);
       const a=frontage(b,h);
       if(a.shop)shopWindows(b,a);
-      if(a.passage)courtyard(b,a);
+      if(a.passage)metodova(b,a);
       // The school frames the western approach to Holy Trinity. A deep
       // dentilled cornice and linked window aprons distinguish it from the shops.
       if(h.id==='po-139'){
@@ -282,17 +296,7 @@ export function compose({materials=true,placed}={}){
           }
         }
       }
-      if(h.id==='po-82'){
-        const {f,w}=segment(b,...h.line);
-        for(let i=0;i<3;i++){
-          const u=w*(i+.5)/3;
-          for(const side of [-1,1]){
-            f.strip('skim',a.trim,[u+side*.96,6.94],[u,7.52],.235,.143);
-            f.box('skim',a.trim,u+side*.79,6.8,.18,.142,.37,.215);
-          }
-          f.box('carvedStone',a.trim,u,7.428,.224,.197,.29,.227);
-        }
-      }
+      eastFront(b,a);
     }
     b.part('po-museum-returns');museumReturns(b);
     b.part('po-backdrop');

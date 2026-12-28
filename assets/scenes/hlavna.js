@@ -203,31 +203,36 @@ export function shopWindows(b,a){
   }
 }
 
-// Continue the view beyond the tunnel with a paved yard, returns and garden
-// wall. Keep an offset exit. The rear layout is inferred from the street.
-export function courtyard(b,a){
-  const f=elevation(b,wall(a.x,a.z,a.angle)),x=a.passage.to,d=a.depth;
-  f.box('limestoneFlags',0xa79b88,x,.008,-9.3,5.38,.024,18.6);
-  for(const side of [-1,1]){
-    f.box('render',0xcabc9f,x+side*5,3.6,-d-6,1.14,7.2,12);
-    f.box('bandStone',0x90806a,x+side*5,.292,-d-6,1.33,.584,12);
-    for(let i=0;i<3;i++){
-      const z=-d-2-3.4*i;
-      f.box('glass',0x435050,x+side*4.412,2.12,z,.102,2.16,1.43);
-      f.box('carvedStone',0xd4bd97,x+side*4.31,1.01,z,.297,.137,1.62);
-    }
-    for(let i=0;i<3;i++){
-      const z=-1.38-2.7*i;
-      f.box('bandStone',0x978972,x+side*2.654,1.242,z,.164,2.484,.276);
-      f.box('bandStone',0xb89d77,x+side*2.62,2.478,z,.227,.146,.362);
-    }
+// The tunnel through Sedria opens into Metodova (ways 293669491 and
+// 373410720). The first section of street continues east past the model.
+export function metodova(b,a){
+  const f=elevation(b,wall(a.x,a.z,a.angle)),{from,to,span}=a.passage,d=a.depth;
+  const centre=z=>from+(from-to)*z/d;
+  const p=(z,u,y)=>[centre(z)+u,y,z];
+  // Lower the raised margins into the pavement at the western mouth.
+  for(const s of [-1,1]){
+    f.quad('graniteSetts',0x917266,p(.15,0,.047),p(.15,s*1.17,.047),
+      p(12.45,s*1.17,.066),p(12.45,0,.066));
+    f.quad('graniteSetts',0xb4a092,p(.95,s*1.17,.048),p(.95,s*2.47,.048),
+      p(12.45,s*2.47,.068),p(12.45,s*1.17,.068));
   }
-  f.box('render',0xcbad84,x-2.7,1.55,-d-10,10.6,3.1,.37);
-  f.box('clay',0x84432e,x-2.7,3.16,-d-10,10.8,.16,.568);
-  f.box('render',0xeadaca,x+2.2,4.52,-d-17,16,9.04,3);
-  for(let i=-1;i<=2;i++){
-    f.box('glass',0x596368,x+3*i,5.1,-d-15.46,1.435,2.086,.1);
-    f.box('skim',0xf2e0c8,x+3*i,4.023,-d-15.37,1.734,.13,.29);
+  for(const s of [-1,1]){
+    for(let j=0;j<5;j++){
+      const z=-1.38-2.7*j,u=centre(z)+s*(span/2-.052);
+      f.box('bandStone',0x978972,u,1.242,z,.164,2.484,.276);
+      f.box('bandStone',0xb89d77,u,2.478,z,.227,.146,.362);
+    }
+    for(let j=0;j<3;j++){
+      const z=-d-5-10*j,u=centre(z)+s*5.3;
+      f.box('render',j%2?0xd7b78e:0xcabc9f,u,4.6,z,2,9.2,10);
+      f.box('bandStone',0x90806a,u,.292,z,2.13,.584,10);
+      for(const y of [2.12,5.98])for(const k of [-3,0,3]){
+        f.box('glass',0x435050,u-s,y,z+k,.102,2.16,1.43);
+        f.box('carvedStone',0xd4bd97,u-s*1.09,y-1.11,z+k,.297,.137,1.62);
+      }
+    }
+    for(const [u,v,y] of [[0,1.17,.046],[1.17,4.62,.105]])
+      f.quad('graniteSetts',u?0xb2a392:0x786959,p(-d,u*s,y),p(-d,v*s,y),p(-d-36,v*s,y),p(-d-36,u*s,y));
   }
 }
 

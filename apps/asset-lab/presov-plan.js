@@ -15,10 +15,13 @@ for(const h of fronts){
   const number=h.id.slice(3),line=lines[number],key='front-'+number;
   plots.push({polygon,key,number,x:a-5*nx,z:b-5*nz,line});
   if(!line)continue;
-  const height=h.type==='tenement'||(h.type==='plain'&&number!=='88')?13:10;
+  const height=({80:13,'80A':10,82:14,84:15,88:16})[number]??(h.type==='tenement'||h.type==='plain'?13:10);
+  // Look along the verge at 84 and back towards the passage at 80,
+  // keeping the near trolley supports out of the centre of the view.
+  const offset=number==='84'?6.4:number==='80'?4.8:0;
   const d=Math.min(17,Math.max(12,w*.88,height));
   streetViews[key]={title:'Hlavná '+number,label:h.bays+' bays · '+w.toFixed(1)+' m frontage',
-    way:line.way,eye:[a+d*nx,1.68,b+d*nz],target:[a,height*.49,b],fov:58};
+    way:line.way,eye:[a+d*nx+offset*nz,1.68,b+d*nz-offset*nx],target:[a,height*.49,b],fov:58};
 }
 
 export function plan(svg,shots){
@@ -44,6 +47,9 @@ export function plan(svg,shots){
     polygon(g,shape,line?'#935128':'#d1c5ae');
     if(line)make(g,'text',{x,y:z+1.7},number);
   }
+  const lane=link('front-80','Metodova · Sedria');
+  make(lane,'polyline',{points:'53.23,37.76 58.06,35.3 62.48,33.04 68.34,30.05 80.89,23.82',
+    stroke:'#e1d7c3','stroke-width':2.76,fill:'none'});
   polygon(svg,outlines.school,'#c5bfae');
   for(const [key,text,x,z] of [['mikulas','A',0,-2],['palac','B',53,-12],['trojica','C',0,-50]]){
     const g=link(key,shots[key].title);

@@ -24,7 +24,7 @@ test('Hlavná uses its own parcel lines and the shared townhouse builders',()=>{
     assert.equal(placed.get(h.id).key,h.type);
     assert.ok(h.line.flat().every(Number.isFinite));
   }
-  for(const n of [81,82,83,84,85,87,88,90]){
+  for(const n of [80,'80A',81,82,83,84,85,87,88,90]){
     assert.deepEqual(fronts.find(h=>h.id==='po-'+n).line,lines[n].line);
   }
   assert.ok(!fronts.some(h=>h.id==='po-86'));
@@ -241,12 +241,16 @@ test('Hlavná 86 has seven attic vents, recessed bay lights and two different wa
     const [n,p]=lines[84].line,mid=Math.hypot(p[0]-n[0],p[1]-n[1])/2;
     const frame=edge(n,p),row=group.getObjectByName('Street fronts');
     // The street should be visible through both mouths of the carriage
-    // arch, with the courtyard wall beyond the rear opening.
-    const house=fronts.find(h=>h.id==='po-80A'),arch=edge(...house.line);
+    // arch and remain open beyond its eastern exit.
+    const house=fronts.find(h=>h.id==='po-80'),arch=edge(...house.line);
+    // Metodova, mapped centreline at the front and rear faces of Sedria.
+    assert.ok(new Vector3(...arch(house.passage.from,0,0)).distanceTo(new Vector3(68.34,0,30.05))<.04);
+    assert.ok(new Vector3(...arch(house.passage.to,0,-house.depth)).distanceTo(new Vector3(80.89,0,23.82))<.04);
+    assert.equal(fronts.find(h=>h.id==='po-80A').bays,4);
     const start=new Vector3(...arch(house.passage.from,1.5,1));
     const direction=new Vector3(...arch(house.passage.to,1.5,-house.depth)).sub(start).normalize();
-    const yard=new Raycaster(start,direction,0,30).intersectObject(row,true)[0];
-    assert.ok(yard&&yard.distance>house.depth+1,'Blocked arch or missing courtyard');
+    const road=new Raycaster(start,direction,0,house.depth+13).intersectObject(row,true);
+    assert.equal(road.length,0,'Blocked Metodova');
     function hit84(x,y){
       const from=new Vector3(...frame(x,y,1));
       const d=new Vector3(...frame(x,y,0)).sub(from).normalize();
