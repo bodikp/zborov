@@ -1,4 +1,4 @@
-import {lookGestures,axes} from '../renderer/navigation.js'
+import {lookGestures,axes,keyboardLook,pressNavigationKey,releaseNavigationKey} from '../renderer/navigation.js'
 import {worldView} from '../renderer/view.js'
 import {travel} from './travel.js'
 import * as T from 'three'
@@ -314,11 +314,13 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
    }
    lookDir.setFromQuaternion(camera.quaternion,'YXZ');return true
   }
+ const turned=keyboardLook(camera,lookDir,buttons,dt,walking)
+ if(turned)markFlight()
  if(!walking){
-   if(!x&&!z&&!y)return false
-   markFlight();return rig.flight(x,z,y,boost(),dt)
+   if(!x&&!z&&!y)return turned
+   markFlight();return rig.flight(x,z,y,boost(),dt)||turned
  }
- if(!x&&!z){accumulated=0;return false}
+ if(!x&&!z){accumulated=0;return turned}
  const velocity=new V(x,0,z).clampLength(0,1).applyAxisAngle(new V(0,1,0),lookDir.y).multiplyScalar((boost()?runSpeed:walkSpeed)/60)
  accumulated+=dt
  while(accumulated>=1/60){body.move(velocity.x,velocity.z);accumulated-=1/60}
@@ -409,17 +411,14 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
    body.move(v.x,v.z);body.putCamera(camera)
   }
  })
- const keys=['KeyW','KeyA','KeyS','KeyD','KeyQ','KeyE','Space','ControlLeft','ControlRight','ArrowUp','ArrowLeft','ArrowDown','ArrowRight']
  window.addEventListener('keydown',e=>{
-  if(document.querySelector('dialog[open]')||locked||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.altKey)return
+  if(document.querySelector('dialog[open]')||locked)return
   if(drift.active&&e.code==='Escape'){e.stopImmediatePropagation();interrupt();request();return}
-  if(keys.includes(e.code)){
-    if(e.code==='Space'&&e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible'))return
-    e.preventDefault();interrupt()
-  }
-  buttons[e.code]=true;request()
+  if(!pressNavigationKey(buttons,e))return
+  if(!e.code.startsWith('Shift'))interrupt()
+  request()
  })
- window.addEventListener('keyup',e=>{buttons[e.code]=false})
+ window.addEventListener('keyup',e=>releaseNavigationKey(buttons,e.code))
  window.addEventListener('blur',()=>{rest();request()})
  document.addEventListener('visibilitychange',()=>{rest();before=performance.now();request()})
  new ResizeObserver(resize).observe(root);resize();refresh();aimView(0,true);ctx.refine(request)

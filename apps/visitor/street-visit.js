@@ -42,8 +42,8 @@ export function streetVisit({routes,routeMap,compose,walker,overview,fov,back=['
     $('heightButtons').hidden=!fly;
     $('run').setAttribute('aria-pressed',String(fast));
     $('help').textContent=sk?
-      'WASD alebo šípky · Ťahaním sa rozhliadni · Shift zrýchli · '+(fly?'E hore / Q dole':'Q / E otočenie'):
-      'WASD or arrows · Drag to look · Shift for speed · '+(fly?'E up / Q down':'Q / E to turn');
+      'Pohyb WASD alebo šípkami · Pohľad IJKL alebo Ctrl+šípky · Shift zrýchli · '+(fly?'E hore / Q dole':'Q / E otočenie'):
+      'WASD or arrows to move · IJKL or Ctrl+arrows to look · Shift for speed · '+(fly?'E up / Q down':'Q / E to turn');
   }
   function translate(){
     const t=(en,local)=>sk?local:en;

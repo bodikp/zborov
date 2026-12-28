@@ -22,14 +22,14 @@ test('keyboard and touch take off, clear controls on blur, reject blocked landin
     Object.defineProperty(globalThis,name,{configurable:true,value});
     t.after(()=>previous?Object.defineProperty(globalThis,name,previous):delete globalThis[name]);
   }
-  const key=(type,code)=>page.dispatchEvent(Object.assign(new Event(type),{code}));
+  const key=(type,code,ctrlKey=false)=>page.dispatchEvent(Object.assign(new Event(type),{code,ctrlKey}));
   let time=performance.now();
   const tick=()=>{const cb=next;next=null;time+=125;cb?.(time)};
   const actor={eye:[0,1.62,0],place(x,z){if(z<-.1)return false;this.eye=[x,1.62,z];return true},
     move(x,z){this.eye[0]+=x;this.eye[2]+=z}};
-  let eye;
+  let eye,target;
   const rise={},sink={};
-  const controller=streetWalk({canvas:new EventTarget(),pad,rise,sink,view:{stand:shot=>eye=shot.eye},
+  const controller=streetWalk({canvas:new EventTarget(),pad,rise,sink,view:{stand:shot=>{eye=shot.eye;target=shot.target}},
     surface:(x,z)=>z< -1?10:0});
   controller.enter(actor,[0,1.62,-1]);
   assert(controller.mode(true));
@@ -52,7 +52,17 @@ test('keyboard and touch take off, clear controls on blur, reject blocked landin
   assert(eye[1]>=.6);
   assert(controller.mode(false));
   assert.equal(eye[1],1.62);
-  key('keydown','KeyW');tick();assert(eye[2]<0);
+  key('keydown','ArrowUp');key('keydown','KeyL');tick();
+  assert(eye[2]<0&&target[0]>eye[0]);
+  key('keyup','ArrowUp');key('keyup','KeyL');
+  const stopped=[...eye],right=target[0];
+  key('keydown','ControlLeft',true);key('keydown','ArrowLeft',true);tick();
+  assert.deepEqual(eye,stopped);
+  assert(target[0]<right);
+  key('keyup','ControlLeft');tick();
+  assert.deepEqual(eye,stopped);
+  key('keyup','ArrowLeft');
+  key('keydown','KeyW');tick();assert(eye[2]<stopped[2]);
   controller.dispose();
   assert.equal(next,null);
 });
