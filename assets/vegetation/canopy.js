@@ -1,4 +1,5 @@
-import {screenBladeLevels, crownBounds} from '../../packages/renderer/vegetation.js';
+import {screenBladeLevels} from './screen-blades.js';
+import {crownBounds} from '../../packages/renderer/vegetation.js';
 import {transmission} from './transmission.js';
 import * as T from 'three';
 import {

@@ -1,11 +1,4 @@
 import * as T from 'three';
-import {bladeLevels} from '../../assets/vegetation/leaf-clusters.js';
-
-// Only screen-space cuts guarantee a small projected blade. Standalone
-// geometry can be inspected close up and keeps the denser limits.
-export function screenBladeLevels(position, uv, index) {
-  return bladeLevels(position, uv, index, 6, 3);
-}
 
 export function crownBounds(spheres, length) {
   // Position attributes cover one blade. Supply the full crown bound to

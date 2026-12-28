@@ -4,7 +4,7 @@ import {scatterTile} from '../assets/materials/scatter-tile.js';
 import {gardenMix,gardenForms,kitchenRow} from '../assets/vegetation/garden.js';
 import {packCrown} from '../assets/vegetation/crown.js';
 import {specimen} from '../assets/vegetation/catalog.js';
-import {screenBladeLevels} from '../packages/renderer/vegetation.js';
+import {screenBladeLevels} from '../assets/vegetation/screen-blades.js';
 import {clusterCrown} from '../assets/vegetation/distant-crown.js';
 import {crownCut} from '../packages/world/streetTrees.js';
 
