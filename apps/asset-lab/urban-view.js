@@ -92,6 +92,7 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
   }
   function reflect(){
     if(!reflections.length||!refreshProbe)return;
+    model.foliage?.select();
     const visible=reflections.map(({mesh})=>mesh.visible);
     // Freeze all reflective surfaces together. A second capture must not
     // contain an earlier reflection or depend on the order of the layers.
@@ -110,6 +111,7 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
         }
         probes.get(mesh).update(renderer,scene);
       }
+      if(model.foliage)renderer.shadowMap.needsUpdate=true;
       refreshProbe=false;
     }finally{
       reflections.forEach(({mesh},i)=>{mesh.visible=visible[i]});
@@ -126,6 +128,7 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
         fence=null;
       }
       reflect();
+      model.foliage?.select(camera);
       display.render(scene,camera);
       if(sky)fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
     });

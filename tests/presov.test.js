@@ -52,10 +52,27 @@ test('Street stations link to local photographs and have individual landmark che
 });
 
 test('Presov layers have finite surfaces, contact with street and separate identities',()=>{
-  const {group,parts,reflections,dispose}=compose({materials:false});
+  const {group,parts,reflections,foliage,dispose}=compose({materials:false});
   try{
     assert.equal(group.children.length,6);
     assert.equal(parts.Trees.children.length,30);
+    const trees=parts.Trees.children;
+    const leaves=()=>trees.map(tree=>tree.getObjectByName('Leaves').geometry);
+    const full=leaves(),size=gs=>gs.reduce((n,g)=>n+g.index.count,0);
+    foliage.select();
+    const proxies=leaves();
+    assert.equal(new Set(proxies).size,3);
+    assert.ok(size(proxies)<size(full)/6);
+    for(const g of new Set(proxies)){
+      assert.ok(g.attributes.position.array.every(Number.isFinite));
+      assert.ok(g.index.array.every(i=>i<g.attributes.position.count));
+    }
+    for(const [i,tree] of trees.entries()){
+      foliage.select({position:tree.position,fov:50});
+      assert.equal(leaves()[i],full[i]);
+    }
+    foliage.dispose();
+    assert.ok(leaves().every((g,i)=>g===full[i]));
     assert.equal(reflections.length,3);
     assert.equal(new Set(reflections.map(r=>r.mesh.parent.userData.assetId)).size,3);
     for(const {mesh,eye} of reflections){
