@@ -1,0 +1,51 @@
+{
+  "id": "examples.living-streets",
+  "version": "1910",
+  "place": "examples",
+  "lab": {"title": {"en": "Living streets · 1910", "sk": "Živé ulice · 1910"}, "href": "town.html?year=1910", "detail": "Town traffic", "order": 50},
+  "entry": "assets/scenes/traffic.js#town",
+  "frame": {
+    "units": "m",
+    "origin": "town centre",
+    "axes": "X east, Y up, Z south",
+    "datum": "road surface"
+  },
+  "extent": "400 × 400 m",
+  "instances": [
+    {
+      "id": "traffic-wagon",
+      "asset": "object.vehicle.wagon",
+      "transform": "assets/scenes/traffic.js#town"
+    },
+    {
+      "id": "traffic-handcart",
+      "asset": "object.vehicle.handcart",
+      "transform": "assets/scenes/traffic.js#town"
+    },
+    {
+      "id": "traffic-carriage",
+      "asset": "object.vehicle.carriage",
+      "transform": "assets/scenes/traffic.js#town"
+    },
+    {
+      "id": "traffic-market",
+      "asset": "object.vehicle.market",
+      "transform": "assets/scenes/traffic.js#town"
+    },
+    {
+      "id": "traffic-gig",
+      "asset": "object.vehicle.gig",
+      "transform": "assets/scenes/traffic.js#town"
+    },
+    {
+      "id": "traffic-timber",
+      "asset": "object.vehicle.timber",
+      "transform": "assets/scenes/traffic.js#town"
+    },
+    {
+      "id": "traffic-tourer",
+      "asset": "object.vehicle.tourer",
+      "transform": "assets/scenes/traffic.js#town"
+    }
+  ]
+}

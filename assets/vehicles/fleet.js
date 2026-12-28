@@ -164,7 +164,8 @@ export function motorVehicle(key,moving=false){
     karosa?[[.30,1.27],[5.72,6.67]]:
     trolley?[[.43,1.77],[4.73,6.09],[9.05,10.39]]:[];
   const cuts=[-nose,nose];
-  if(modern)for(const [a,b] of doors)cuts.push(nose-a,nose-b);
+  if(van&&moving)cuts.push(-.368,.84,nose-.169);
+  if(!van)for(const [a,b] of doors)cuts.push(nose-a,nose-b);
   for(const ax of [front,rear]){
     for(let j=0;j<=48;j++)cuts.push(ax+clearance*Math.cos(pi*j/48));
   }
@@ -177,7 +178,7 @@ export function motorVehicle(key,moving=false){
       panel(end(s),-W,W,y,y1,m,0,48);
       for(let i=1;i<cuts.length;i++){
         const a=cuts[i-1],b=cuts[i];
-        if(modern&&s>0&&doors.some(([u,v])=>nose-(a+b)/2>u&&nose-(a+b)/2<v))continue;
+        if((modern||moving&&!van)&&s>0&&doors.some(([u,v])=>nose-(a+b)/2>u&&nose-(a+b)/2<v))continue;
         const outside=low((a+b)/2)===bottom;
         const floor=x=>Math.min(y1,Math.max(y,outside?bottom:low(x)));
         if(floor(a)>=y1&&floor(b)>=y1)continue;
@@ -187,7 +188,9 @@ export function motorVehicle(key,moving=false){
           const x=k%2?b:a;
           p.setXYZ(k,...fn(x,y1+(floor(x)-y1)*Math.floor(k/2)/rows));
         }
+        if(van&&moving)section=vanJoint((a+b)/2,s);
         g.computeVertexNormals();add(g,m);
+        section='';
       }
     }
     for(const ax of [front,rear]){
@@ -260,6 +263,10 @@ export function motorVehicle(key,moving=false){
       if(!ro)bar(p((l+h)/2,y),p((l+h)/2,hi),.012,steel);
     }
   }
+  function vanJoint(x,s){
+    if(x>.84&&x<=nose-.169)return ['Front doors','y',s*1.18,nose-.169,0,s*W].join(':');
+    return s>0&&x>=-.368&&x<.84?'Sliding door:slide:-1.09:0:0:1':'';
+  }
   // Stations measured aft of the nose. Right side is +Z.
 
   for(const s of sides){
@@ -273,7 +280,9 @@ export function motorVehicle(key,moving=false){
       }
     };
     if(van){
-      bays(-limit,-.368,1);bays(-.368,.84,1);bays(.84,limit,1);
+      bays(-limit,-.368,1);
+      section=vanJoint(0,s);bays(-.368,.84,1);
+      section=vanJoint(1,s);bays(.84,limit,1);section='';
       for(const x of [-1.54,-.011])bar(fn(x,sill,.012),fn(x,lintel,.012),.014,dark);
       for(const x of s>0?[-.368,.84,limit]:[.84,limit]){
         const bottomCut=x<0?.342:.469;
@@ -285,8 +294,9 @@ export function motorVehicle(key,moving=false){
         [limit,.469]];
       loop(lip.map(([x,y])=>fn(x,y,.012)),.005,dark,false);
       for(const x of s>0?[-.248,.961]:[.961]){
+        section=vanJoint(x,s);
         bar(fn(x-.065,1.135,.028),fn(x+.065,1.135,.028),.012,chrome);
-        box(fn(x,1.13,.01),.15,.036,.021,dark,.009);
+        box(fn(x,1.13,.01),.15,.036,.021,dark,.009);section='';
       }
       for(const y of [.871,1.175])panel(fn,-nose,nose,y,y+.018,paint,.014,80);
       bar(fn(1.62,sill,.01),fn(1.62,lintel,.01),.012,dark);
@@ -327,6 +337,7 @@ export function motorVehicle(key,moving=false){
         const count=ro?4:2;
         for(let j=0;j<count;j++){
           const x=l+(h-l)*j/count,z=l+(h-l)*(j+1)/count;
+          section=["Doors","y",j%2?1.31:-1.31,j%2?z:x,0,W].join(":");
           const doorBase=trolley?.532:bottom;
           // Cut the apertures through the skins so the entrance rails remain visible.
           const mid=(x+z)/2;
@@ -353,6 +364,7 @@ export function motorVehicle(key,moving=false){
           strip(level,lintel);
           if(modern)bar(fn(mid-.125,1.18,-.116),fn(mid-.125,2.617,-.116),.017,amber);
           bar(fn(x,bottom,.052),fn(x,lintel,.052),.022,dark);
+          section="";
         }
         bar(fn(l,bottom,.031),fn(h,bottom,.031),.021,steel);
         for(const y of [.65,1.19,2.48])box(fn(l,y,.054),.042,.118,.045,steel,.009);

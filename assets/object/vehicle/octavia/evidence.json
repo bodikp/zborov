@@ -1,0 +1,10 @@
+{
+  "sources": [
+    {
+      "id": "LS-OCTAVIA",
+      "use": "support",
+      "limits": "Third generation wheelbase 2686 mm or 2680 mm for some versions. Body sections and trim remain estimates."
+    }
+  ],
+  "gap": "No independent set of dated views or measured chassis survey for this exact configuration."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "object.vehicle.tatra",
+  "kind": "objects",
+  "entry": {
+    "path": "../../../vehicles/transport.js",
+    "export": "vehicle",
+    "key": "tatra"
+  },
+  "parameters": {}
+}

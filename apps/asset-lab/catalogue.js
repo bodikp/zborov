@@ -16,6 +16,8 @@ export const monuments = {
 const village='Village', streets='Streets', farms='Construction & farmsteads';
 const sceneGroup = item => item.study ? farms : item.street ? streets : 'Landscapes';
 const links = [
+  ...[1910,1955,2026].map(year=>['scenes','Living streets · '+year,
+    'Fictional town · Traffic and stops','town.html?year='+year,'street','Integration tests','vehicles traffic town',year]),
   ['houses','Hlavná · Košice','Street fronts · Four templates','square.html#market','street',streets,'townhouse shops balcony palace',2026],
   ['materials','Street and cathedral','Košice · Four shared finishes','square.html#finishes','yard','Materials','glazed tile limestone granite patina',2026],
   ['materials','Photo Lab · Materials','Surfaces and assemblies','materials.html','photo','References'],

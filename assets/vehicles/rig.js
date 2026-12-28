@@ -1,15 +1,19 @@
 import * as T from 'three';
 import {vehicle} from './transport.js';
 import {fleet} from './fleet.js';
+import {types} from './types.js';
+import {equipment} from './options.js';
 import {pose} from './course.js';
 
 export function rig(key,track){
-  const [length,,,base,over]=fleet[key]??({
+  const spec=types[key];
+  const [length,,,base,over]=spec?[spec.L,spec.W,spec.H,spec.B,spec.O]:fleet[key]??({
     wagon:[3.2,0,0,2,.6],roadster:[2,0,0,1.076,.384],handcart:[1.4,0,0,0,.598]
   })[key];
   const rear=length/2-over-base;
   const root=new T.Group(),body=vehicle(key,true);
   root.add(body);
+  const kit=equipment(body);
   body.position.x=-rear;
   function pivot(parent,x,y,z=0){
     const group=new T.Group();
@@ -29,7 +33,7 @@ export function rig(key,track){
     joints.fork=pivot(body,.43,.8);
     joints.crank=pivot(body,0,.292);
   }
-  if(!base){
+  if(key==='handcart'){
     body.rotation.z=-.092;
     body.position.copy(new T.Vector3(rear,.356,0).applyEuler(body.rotation).negate());
     body.position.y+=.356;
@@ -37,7 +41,7 @@ export function rig(key,track){
   for(const mesh of [...body.children]){
     if(mesh.material?.name==='stop light')lights.push(mesh.material);
     const id=mesh.userData.joint;
-    if(!id)continue;
+    if(!id||(!joints[id]&&!id.startsWith('wheel:')))continue;
     if(!joints[id]){
       const [,x,r,z]=id.split(':').map(Number);
       const b=x>rear+.1?base:0;
@@ -60,6 +64,8 @@ export function rig(key,track){
   }
   function drive(seconds,lap=0){
     const p=pose(track,seconds);
+    kit.set('Indicators',Math.abs(p.k)>.017&&seconds%1<.5?1:0);
+    kit.set('Doors',Math.max(0,Math.min(1,(seconds-40)*2,(42.9-seconds)*2)));
     root.position.set(p.x,0,p.z);
     root.rotation.y=-p.a;
     const steer=Math.atan(base*p.k);
@@ -91,5 +97,5 @@ export function rig(key,track){
     for(const lamp of lights)lamp.emissive.setHex(braking?0xfa1606:0);
     return {...p,steer,braking};
   }
-  return {root,body,wheels,drive,length,rear,joints};
+  return {root,body,wheels,drive,length,rear,joints,kit};
 }

@@ -3,6 +3,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {course,tests,duration,pose} from './assets/vehicles/course.js';
 import {rig} from './assets/vehicles/rig.js';
 
+import {types,scaleFor} from './assets/vehicles/types.js';
 const $=id=>document.getElementById(id);
 const lineup=[
   ['rto','Škoda 706 RTO',1,-75,-62],
@@ -15,6 +16,12 @@ const lineup=[
   ['handcart','Handcart',.19,110,90]
 ];
 const params=new URLSearchParams(location.search);
+const extra=types[params.get('vehicle')];
+if(extra){
+  const index=extra.L>6?0:4;
+  lineup[index]=[extra.key,extra.name,scaleFor(extra),...lineup[index].slice(3)];
+  $('all').textContent='Group';
+}
 const selected=lineup.find(row=>row[0]===params.get('vehicle'));
 if(!selected)throw Error('Unknown vehicle');
 const sk=params.get('lang')==='sk',tr=(en,slovak)=>sk?slovak:en;
@@ -129,12 +136,14 @@ async function addVehicle([key,name,s,x,z]){
   plane(pad,144*s,78*s,0,asphalt);
 
   const path=course(s),car=rig(key,path);
+  if(key===selected[0])car.kit.finish(Math.min(5,Math.max(0,Number(params.get('finish'))||0)),Number(params.get('dirt'))||0);
   pad.add(car.root);
   const contact=plane(car.root,car.length*1.4,car.length*.6,.012,
     new T.MeshBasicMaterial({map:shadow,transparent:true,depthWrite:false}));
   contact.position.x=-car.rear;
   const stamp=new Image();
-  const span=({wagon:8,handcart:4.8,roadster:2.4}[key]??car.length)*1.15;
+  const spec=types[key];
+  const span=spec?(spec.L+(spec.year===1910&&spec.type!=='tourer'?4.2:spec.type==='trailer'?3:0))*1.15:({wagon:8,handcart:4.8,roadster:2.4}[key]??car.length)*1.15;
   if(plan){
     stamp.src='./vehicles/'+key+'.png';
     await stamp.decode();

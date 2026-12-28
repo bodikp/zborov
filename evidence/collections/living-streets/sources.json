@@ -1,0 +1,356 @@
+{
+  "sources": [
+    {
+      "id": "LS-OCTAVIA",
+      "type": "reference",
+      "title": "Škoda Octavia - Wikipedia",
+      "source": "https://en.wikipedia.org/wiki/%C5%A0koda_Octavia",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "object.vehicle.octavia"
+      ],
+      "credit": "en.wikipedia.org contributors",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Third generation wheelbase 2686 mm or 2680 mm for some versions. Body sections and trim remain estimates."
+    },
+    {
+      "id": "LS-FABIA",
+      "type": "reference",
+      "title": "Škoda Fabia - Wikipedia",
+      "source": "https://en.wikipedia.org/wiki/%C5%A0koda_Fabia",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "object.vehicle.fabia"
+      ],
+      "credit": "en.wikipedia.org contributors",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Second generation hatchback 4000 mm long with a 2460 mm wheelbase. The example uses a 3990 mm design length."
+    },
+    {
+      "id": "LS-GOLF",
+      "type": "reference",
+      "title": "Volkswagen Golf Mk6 - Wikipedia",
+      "source": "https://en.wikipedia.org/wiki/Volkswagen_Golf_Mk6",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "object.vehicle.golf"
+      ],
+      "credit": "en.wikipedia.org contributors",
+      "license": "Reference only. No media redistributed.",
+      "notes": "4199 mm standard length and 2578 mm wheelbase. The example rounds both to centimetres."
+    },
+    {
+      "id": "LS-DUSTER",
+      "type": "reference",
+      "title": "Dacia Duster - Wikipedia",
+      "source": "https://en.wikipedia.org/wiki/Dacia_Duster",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "object.vehicle.duster"
+      ],
+      "credit": "en.wikipedia.org contributors",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Second generation wheelbase 2673 mm. The cited 4320 mm body differs from the 4340 mm study."
+    },
+    {
+      "id": "LS-KODIAQ",
+      "type": "reference",
+      "title": "Škoda Kodiaq - Wikipedia",
+      "source": "https://en.wikipedia.org/wiki/%C5%A0koda_Kodiaq",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "object.vehicle.kodiaq"
+      ],
+      "credit": "en.wikipedia.org contributors",
+      "license": "Reference only. No media redistributed.",
+      "notes": "First generation 4697 mm length, 2791 mm wheelbase. Excludes GT and second generation."
+    },
+    {
+      "id": "LS-SPRINTER",
+      "type": "reference",
+      "title": "Mercedes-Benz Sprinter - Wikipedia",
+      "source": "https://en.wikipedia.org/wiki/Mercedes-Benz_Sprinter",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "object.vehicle.sprinter"
+      ],
+      "credit": "en.wikipedia.org contributors",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Body length and roof height options vary by market. No particular Slovak conversion verified."
+    },
+    {
+      "id": "LS-T5",
+      "type": "reference",
+      "title": "Volkswagen Transporter (T5) - Wikipedia",
+      "source": "https://en.wikipedia.org/wiki/Volkswagen_Transporter_(T5)",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "object.vehicle.t5"
+      ],
+      "credit": "en.wikipedia.org contributors",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Short version 3000 mm wheelbase and 4892 mm length. Glazing and trim are provisional."
+    },
+    {
+      "id": "LS-PROXIMA",
+      "type": "reference",
+      "title": "Zetor – Wikipedie",
+      "source": "https://cs.wikipedia.org/wiki/Zetor",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "object.vehicle.proxima"
+      ],
+      "credit": "cs.wikipedia.org contributors",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Proxima series and multiple power ratings only. No exact cab revision identified."
+    },
+    {
+      "id": "LS-CROSSWAY",
+      "type": "reference",
+      "title": "Iveco Crossway – Wikipedie",
+      "source": "https://cs.wikipedia.org/wiki/Iveco_Crossway",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "object.vehicle.crossway"
+      ],
+      "credit": "cs.wikipedia.org contributors",
+      "license": "Reference only. No media redistributed.",
+      "notes": "12M wheelbase 6200 mm, length 12097 mm and front overhang 2605 mm. The example still uses 2650 mm for the latter."
+    },
+    {
+      "id": "LS-TGS",
+      "type": "reference",
+      "title": "MAN Truck & Bus – Wikipedia",
+      "source": "https://de.wikipedia.org/wiki/MAN_TGS",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "object.vehicle.tgs"
+      ],
+      "credit": "de.wikipedia.org contributors",
+      "license": "Reference only. No media redistributed.",
+      "notes": "TGS product line context. No independent dimensioned tipper drawing."
+    },
+    {
+      "id": "LS-TUDOR",
+      "type": "reference",
+      "title": "Škoda 1101/1102 - Wikipedia",
+      "source": "https://en.wikipedia.org/wiki/%C5%A0koda_1101",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "object.vehicle.tudor"
+      ],
+      "credit": "en.wikipedia.org contributors",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Wheelbase 2485 mm, length 4050 mm and width 1500 mm. Exterior curvature is inferred."
+    },
+    {
+      "id": "LS-SK1200",
+      "type": "reference",
+      "title": "Škoda 1200/1201 – Wikipedie",
+      "source": "https://cs.wikipedia.org/wiki/%C5%A0koda_1200",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "object.vehicle.sk1200"
+      ],
+      "credit": "cs.wikipedia.org contributors",
+      "license": "Reference only. No media redistributed.",
+      "notes": "The 2685 mm wheelbase agrees with the working design. Body style and details require independent views."
+    },
+    {
+      "id": "LS-Z25",
+      "type": "reference",
+      "title": "Zetor - Wikipedia",
+      "source": "https://en.wikipedia.org/wiki/Zetor",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "object.vehicle.z25"
+      ],
+      "credit": "en.wikipedia.org contributors",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Production timeline for Zetor 25 and 25 A. No precise 1955 farm configuration inferred."
+    },
+    {
+      "id": "LS-PRAGA",
+      "type": "reference",
+      "title": "Praga RN - Wikipedia",
+      "source": "https://en.wikipedia.org/wiki/Praga_RN",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "object.vehicle.praga"
+      ],
+      "credit": "en.wikipedia.org contributors",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Wheelbase 4200 mm. The reported 6780 mm flatbed is longer than this 6510 mm example."
+    },
+    {
+      "id": "LS-TATRA",
+      "type": "reference",
+      "title": "Tatra 111 – Wikipedie",
+      "source": "https://cs.wikipedia.org/wiki/Tatra_111",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "object.vehicle.tatra"
+      ],
+      "credit": "cs.wikipedia.org contributors",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Tatra 111 heavy goods vehicle family. Exact body and fittings remain open."
+    },
+    {
+      "id": "LS-CARRIAGE",
+      "type": "reference",
+      "title": "Kutsche – Wikipedia",
+      "source": "https://de.wikipedia.org/wiki/Kutsche",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "object.vehicle.carriage"
+      ],
+      "credit": "de.wikipedia.org contributors",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Covered sprung carriage class only. No evidence of this canopy or axle spacing."
+    },
+    {
+      "id": "LS-GIG",
+      "type": "reference",
+      "title": "Gig (Fuhrwerk) – Wikipedia",
+      "source": "https://de.wikipedia.org/wiki/Gig_(Fuhrwerk)",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "object.vehicle.gig"
+      ],
+      "credit": "de.wikipedia.org contributors",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Open two-wheel single-horse cart with shafts. No evidence of a local specimen."
+    },
+    {
+      "id": "LS-TRAILER",
+      "type": "reference",
+      "title": "Anhänger – Wikipedia",
+      "source": "https://de.wikipedia.org/wiki/Anh%C3%A4nger",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "object.vehicle.trailer"
+      ],
+      "credit": "de.wikipedia.org contributors",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Trailer classification only. Does not verify mid-century Slovak agricultural practice."
+    },
+    {
+      "id": "LS-MARKET",
+      "type": "reference",
+      "title": "Covered wagon - Wikipedia",
+      "source": "https://en.wikipedia.org/wiki/Covered_wagon",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "object.vehicle.market"
+      ],
+      "credit": "en.wikipedia.org contributors",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Canvas cover construction only. This reference does not establish Central European proportions."
+    },
+    {
+      "id": "LS-TIMBER",
+      "type": "reference",
+      "title": "Holzrücken – Wikipedia",
+      "source": "https://de.wikipedia.org/wiki/Holzr%C3%BCcken",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "object.vehicle.timber"
+      ],
+      "credit": "de.wikipedia.org contributors",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Horse traction in timber extraction. No claim for this wagon construction."
+    },
+    {
+      "id": "LS-JAWA",
+      "type": "reference",
+      "title": "Jawa 250 - Wikipedia",
+      "source": "https://en.wikipedia.org/wiki/Jawa_250",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "object.vehicle.jawa"
+      ],
+      "credit": "en.wikipedia.org contributors",
+      "license": "Reference only. No media redistributed.",
+      "notes": "The 1946–1954 Pérák is a plausible retained motorcycle in 1955. Equipment is provisional."
+    },
+    {
+      "id": "LS-TOURER",
+      "type": "reference",
+      "title": "Ford Model T - Wikipedia",
+      "source": "https://en.wikipedia.org/wiki/Ford_Model_T",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "object.vehicle.tourer"
+      ],
+      "credit": "en.wikipedia.org contributors",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Early touring car class only. The illustrated later Ford is not a 1910 local match."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "sources": [
+    {
+      "id": "LS-DUSTER",
+      "use": "support",
+      "limits": "Second generation wheelbase 2673 mm. The cited 4320 mm body differs from the 4340 mm study."
+    }
+  ],
+  "gap": "No independent set of dated views or measured chassis survey for this exact configuration."
+}

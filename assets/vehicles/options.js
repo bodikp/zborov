@@ -1,0 +1,49 @@
+import * as T from 'three';
+import {types} from './types.js';
+const woods=['Seasoned','Walnut','Honey','Charcoal','Ochre','Oxide'];
+const colors=['Original','Pine','Ivory','Oxblood','Slate','Baltic'];
+export function finishes(key){
+  const timber=['market','gig','carriage','timber'].includes(types[key]?.type)||['wagon','handcart'].includes(key);
+  const swatches=timber?[0x996338,0x55321c,0xc18b42,0x42372e,0xa17127,0x834323]:
+    [types[key]?.color??({roadster:0x153737,c734:0x125599,s1203:0xad251b}[key]??0xb7201d),0x204c43,0xece1c6,0x842622,0x48535c,0x28547d];
+  return swatches.map((hex,i)=>({name:(timber?woods:colors)[i],hex}));
+}
+export function equipment(body){
+  const key=body.name,actions=new Map(),materials=new Set(),lights=new Map();
+  const add=(label,fn)=>{
+    if(!actions.has(label))actions.set(label,[]);
+    actions.get(label).push(fn);
+  };
+  for(const mesh of body.children){
+    if(!mesh.material)continue;
+    materials.add(mesh.material);
+    const [label,axis,v,x,y,z]=(mesh.userData.joint??'').split(':');
+    if(!axis||label==='wheel')continue;
+    const pivot=new T.Vector3(+x,+y,+z);
+    add(label,t=>{
+      if(axis==='visible'){mesh.visible=t>.5;return}
+      if(axis==='slide'){mesh.position.set(+v*t,0,+z*.127*Math.min(1,t*6));return}
+      mesh.rotation[axis]=+v*t;
+      mesh.position.copy(pivot).applyEuler(mesh.rotation).negate().add(pivot);
+    });
+  }
+  const paint=[];
+  for(const m of materials){
+    if(['enamel','ash','ivory','tyres'].includes(m.name))paint.push([m,m.color.clone(),m.roughness]);
+    const light=({'headlamp lens':['Headlights',0xffe2aa],indicator:['Indicators',0xff7700],'stop light':['Brake lights',0xff1800]})[m.name];
+    if(light){lights.set(light[0],m);add(light[0],t=>m.emissive.setHex(light[1]).multiplyScalar(t*1.5))}
+  }
+  function set(label,t){for(const fn of actions.get(label)??[])fn(t)}
+  function finish(i=0,dirt=0){
+    const pal=finishes(key),tone=new T.Color(pal[i]?.hex??pal[0].hex);
+    for(const [m,orig,rough] of paint){
+      m.color.copy(orig);
+      if(i&&['enamel','ash'].includes(m.name))m.color.copy(tone).multiplyScalar(m.name==='ash'?orig.r/.32:1);
+      if(i&&m.name==='ivory')m.color.setHex([0,0xe2d7b8,0x5c7876,0xf6dec0,0xc4c6bd,0xe8e4d4][i]);
+      m.color.lerp(new T.Color(0x967654),dirt*.32);
+      m.roughness=rough+(.92-rough)*dirt;
+    }
+  }
+  set('Load',0);
+  return {actions:[...actions.keys()],set,finish};
+}

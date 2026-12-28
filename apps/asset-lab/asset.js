@@ -181,6 +181,8 @@ async function library(){
   form.oninput=filters;
   form.onreset=()=>queueMicrotask(filters);
   form.onsubmit=e=>{e.preventDefault();list.querySelector('a')?.click()};
+  const setups=new Map();
+  let settings,garageControls;
   function select(a){
     ++request;
     preview?.dispose();preview=null;
@@ -193,6 +195,14 @@ async function library(){
       return;
     }
     const model=api.get(a.id);
+    if(a.kind==='Vehicles'){
+      if(!setups.has(a.id)){
+        let setup={finish:0,dirt:0};
+        try{Object.assign(setup,JSON.parse(localStorage.getItem('lab-'+a.id)))}catch{}
+        setups.set(a.id,setup);
+      }
+      settings=setups.get(a.id);
+    }
     const presets=Object.keys(api.presets(a.id));
     initial=presets.find(p=>a.lab?.includes('/'+p+'/')||a.lab?.startsWith('#'+p+'/'))??presets[0];
     selection={asset:a.id,preset:presets.includes(params.get('preset'))?params.get('preset'):initial,
@@ -232,7 +242,7 @@ async function library(){
       for(const id of available)select.add(new Option(tr(...modes[id]),id));
       select.value=view;
       select.onchange=()=>{
-        if(select.value==='compare'&&preview)saved={view,pose:preview.pose()};
+        if(select.value==='compare'&&preview?.pose)saved={view,pose:preview.pose()};
         view=select.value;
         navigate({view:view==='model'?'':view,camera:''});
         renderList();
@@ -244,15 +254,44 @@ async function library(){
   function present(){
     if(view==='compare')return comparison();
     navigate({camera:''});
-    if(view==='motion'){
+    if(current.kind==='Vehicles'&&!['motion','street'].includes(view)){
+      const token=++request;
+      preview?.dispose();preview=null;
+      clear(stage);clear($('tools'));
+      $('message').textContent=tr('Building model…','Pripravuje sa model…');
+      import('./garage.js').then(({garage,garagePanel})=>{
+        if(token!==request)return;
+        const key=api.get(current.id).entry.key;
+        preview=garage(stage,key,view,settings);
+        garageControls=()=>{
+          const node=$('equipment');
+          if(!node||!preview)return;
+          garagePanel(clear(node),key,settings,preview.actions,()=>{
+            preview.apply();
+            try{localStorage.setItem('lab-'+current.id,JSON.stringify(settings))}catch{}
+            const pre=panel.querySelector('.recipe pre');
+            if(pre)pre.textContent=JSON.stringify({...selection,vehicle:settings},null,2);
+          },tr);
+        };
+        garageControls();
+        button($('tools'),tr('Reset view','Obnoviť pohľad'),()=>preview.reset());
+        $('message').textContent=tr('Drag to orbit · Pinch to zoom','Ťahaním otáčate · Prstami priblížite');
+      }).catch(error=>{if(token===request)$('message').textContent=tr('Vehicle preview unavailable','Náhľad nie je dostupný');console.error(error)});
+      if(['interactions','variants'].includes(view))tab('model');
+      return;
+    }
+    if(view==='motion'||view==='street'){
       ++request;
       preview?.dispose();preview=null;
       clear($('tools'));
       const frame=el(clear(stage),'iframe');
       frame.className='motion';
-      frame.title=title(current)+' · '+tr('Motion','Pohyb');
+      frame.title=title(current)+' · '+modes[view][sk?1:0];
       const key=api.get(current.id).entry.key;
-      frame.src='driving.html?embedded=asset&vehicle='+encodeURIComponent(key)+tr('','&lang=sk');
+      const path=view==='street'?'town.html?year='+current.era+'&':'driving.html?';
+      frame.src=path+'embedded=asset&vehicle='+encodeURIComponent(key)+'&finish='+settings.finish+'&dirt='+settings.dirt+tr('','&lang=sk');
+      if(view==='street')link($('tools'),tr('Full town ↗','Celé mesto ↗'),frame.src.replace('embedded=asset&',''));
+      if(current.kind==='Vehicles'&&$('equipment'))tab('model');
       $('message').textContent=tr('Simulated motion · No operators or draft animals','Simulovaný pohyb · Bez vodičov a záprahu');
       return;
     }
@@ -297,7 +336,7 @@ async function library(){
     change();
   }
   async function draw(){
-    if(view==='compare'||view==='motion')return;
+    if(view==='compare'||current.kind==='Vehicles')return;
     const token=++request,message=$('message');
     clear($('tools'));
     message.textContent=tr('Building model…','Pripravuje sa model…');
@@ -339,6 +378,11 @@ async function library(){
         el(node,'p',tr('Example assembly with illustrative dimensions.','Ukážková zostava s ilustračnými rozmermi.'));
       if(['settlement','span'].includes(entry.export))
         el(node,'p',tr('The crossing is shown in its village setting.','Most je zobrazený v prostredí obce.'));
+      if(entry.export==='vehicle'){
+        const equipment=el(node,'div');equipment.id='equipment';
+        if(preview?.actions)garageControls();
+        else el(equipment,'p',tr('Choose Model to edit finishes and operate fittings.','Pre nastavenia zvoľte Model.'));
+      }
       const choices=el(node,'div',null,'choices');
       const reset=preset=>{
         selection={asset:a.id,preset,parameters:{...config.parameters[api.get(a.id).entry.export]}};
@@ -356,7 +400,7 @@ async function library(){
       if(editable){
         const d=el(node,'details',null,'recipe');
         el(d,'summary',tr('Selected settings · JSON','Vybrané nastavenia · JSON'));
-        el(d,'pre',JSON.stringify(selection,null,2));
+        el(d,'pre',JSON.stringify(a.kind==='Vehicles'?{...selection,vehicle:settings}:selection,null,2));
       }
     }else if(id==='sources')evidence(a,node);
     else if(id==='uses')ui.trace(node,a);

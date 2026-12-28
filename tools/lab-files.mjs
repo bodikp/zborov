@@ -4,7 +4,7 @@ import {copyFileSync, lstatSync, mkdirSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 
 const folders = [
-  ['apps/asset-lab/vehicles', 'vehicles', /^(?:wagon|handcart|roadster|ro|rto|c734|tr14|s1203)\.png$/],
+  ['apps/asset-lab/vehicles', 'vehicles', /^(?:wagon|handcart|roadster|ro|rto|c734|tr14|s1203|octavia|fabia|t5|duster|proxima|crossway|golf|sprinter|kodiaq|tgs|tudor|jawa|z25|praga|tatra|trailer|sk1200|carriage|market|gig|timber|tourer)\.png$/],
   ['apps/asset-lab', '', /^views\.json$/],
   ['apps/asset-lab', '', /\.(?:html|css|js|svg)$/],
   ['apps/asset-lab/photos', 'photos', /^(?:CREDITS\.md|.+\.(?:jpg|png))$/],

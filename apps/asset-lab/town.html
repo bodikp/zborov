@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Living streets · Zborov Lab</title>
+<link rel="stylesheet" href="town.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
+<body>
+<header><a href="./#scenes">← Zborov Lab</a><h1>Living streets</h1>
+<nav aria-label="Era"><a href="?year=1910">1910</a><a href="?year=1955">1955</a><a href="?year=2026">2026</a></nav></header>
+<main>
+<canvas id="view" aria-label="Simulated town traffic"></canvas>
+<canvas id="map" aria-label="Town traffic map"></canvas>
+<section id="camera">
+<select id="target" aria-label="Track a vehicle"></select>
+<select id="mode" aria-label="Camera">
+<option value="map">Town map</option><option value="trace">Track overhead</option>
+<option value="air">Aerial 3D</option><option value="follow">Chase</option>
+<option value="cab">Driver</option><option value="walk">Street level</option><option value="free">Free orbit</option>
+</select>
+<button id="options" aria-expanded="false">Settings</button>
+</section>
+<section id="menu" hidden>
+<label>Traffic<select id="density"><option value=".5">Quiet</option><option value="1" selected>Normal</option><option value="1.25">Busy</option></select></label>
+<label>Light<select id="day"><option>Day</option><option>Dusk</option><option>Night</option></select></label>
+<label>Routes<input type="checkbox" id="paths"></label>
+<label>Clearance<input type="checkbox" id="bounds"></label>
+<button id="seed">New seed</button>
+<a id="inspect">Inspect vehicle ↗</a>
+</section>
+<aside><b id="status"></b><span id="details"></span></aside>
+<footer>
+<button id="play">Pause</button><button id="restart" aria-label="Restart" title="Restart">↺</button>
+<select id="rate" aria-label="Playback rate"><option>0.5×</option><option selected>1×</option><option>2×</option><option>5×</option></select>
+<output id="clock"></output><span id="count"></span>
+</footer>
+</main>
+<script type="module" src="town.js"></script>
+</body></html>

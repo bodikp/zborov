@@ -1,0 +1,10 @@
+{
+  "id": "object.vehicle.fabia",
+  "kind": "objects",
+  "entry": {
+    "path": "../../../vehicles/transport.js",
+    "export": "vehicle",
+    "key": "fabia"
+  },
+  "parameters": {}
+}

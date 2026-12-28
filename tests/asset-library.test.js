@@ -50,7 +50,8 @@ test('vehicle library entries inherit Motion without changing catalogue identiti
     const model={id:asset.id,entry:{export:'vehicle',key}};
     assert.equal(libraryKind(asset),'Vehicles');
     assert.equal(asset.kind,'Objects');
-    assert.deepEqual(viewsFor(model,asset,defaults),['model','front','side','motion']);
+    const views=viewsFor(model,asset,defaults);
+    for(const v of ['model','front','side','motion','rear','top','details','interactions','variants'])assert.ok(views.includes(v));
   }
   const other={id:'object.chair',kind:'Objects',cameras:[]};
   assert.equal(libraryKind(other),'Objects');

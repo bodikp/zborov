@@ -1,0 +1,10 @@
+{
+  "id": "object.vehicle.timber",
+  "kind": "objects",
+  "entry": {
+    "path": "../../../vehicles/transport.js",
+    "export": "vehicle",
+    "key": "timber"
+  },
+  "parameters": {}
+}

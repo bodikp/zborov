@@ -1,0 +1,10 @@
+{
+  "sources": [
+    {
+      "id": "LS-TATRA",
+      "use": "support",
+      "limits": "Tatra 111 heavy goods vehicle family. Exact body and fittings remain open."
+    }
+  ],
+  "gap": "No independent set of dated views or measured chassis survey for this exact configuration."
+}

@@ -1,0 +1,10 @@
+{
+  "sources": [
+    {
+      "id": "LS-FABIA",
+      "use": "support",
+      "limits": "Second generation hatchback 4000 mm long with a 2460 mm wheelbase. The example uses a 3990 mm design length."
+    }
+  ],
+  "gap": "No independent set of dated views or measured chassis survey for this exact configuration."
+}

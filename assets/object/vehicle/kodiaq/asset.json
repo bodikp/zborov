@@ -1,0 +1,10 @@
+{
+  "id": "object.vehicle.kodiaq",
+  "kind": "objects",
+  "entry": {
+    "path": "../../../vehicles/transport.js",
+    "export": "vehicle",
+    "key": "kodiaq"
+  },
+  "parameters": {}
+}

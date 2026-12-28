@@ -1,0 +1,10 @@
+{
+  "id": "object.vehicle.z25",
+  "kind": "objects",
+  "entry": {
+    "path": "../../../vehicles/transport.js",
+    "export": "vehicle",
+    "key": "z25"
+  },
+  "parameters": {}
+}

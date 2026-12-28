@@ -1,3 +1,5 @@
+import {types} from './types.js';
+import {buildVehicle} from './workshop.js';
 import {wheelId,fleet, motorVehicle} from './fleet.js';
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -35,6 +37,7 @@ function grain() {
 // Metres, +X forward. Bake static parts by finish for repeated street placement.
 export function vehicle(key,animate=false){
   const moving=animate===true;
+  if(Object.hasOwn(types,key))return buildVehicle(key,moving);
   if(Object.hasOwn(fleet,key))return motorVehicle(key,moving);
   const root=new T.Group(), batches=new Map();
   let section='';
@@ -43,8 +46,10 @@ export function vehicle(key,animate=false){
   const iron=finish(0x453d35,.65,.64), steel=finish(0xb2b4af,.31,.78);
   const rubber=finish(0x242321,.86), enamel=finish(0x153737,.32,.42);
   const brass=finish(0xc59851,.38,.68), leather=finish(0x743e24,.54);
+  enamel.name='enamel';
   const map=key==='roadster'?null:grain();
   const wood=[0xb29872,0xb59974,0x997e5e,0xa48a67].map(c=>finish(c,.85,0,map));
+  for(const m of wood)m.name='ash';
   let count=0;
   function part(g,m,p,rotation){
     if(g.index)g=g.toNonIndexed();

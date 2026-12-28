@@ -1,0 +1,10 @@
+{
+  "sources": [
+    {
+      "id": "LS-PRAGA",
+      "use": "support",
+      "limits": "Wheelbase 4200 mm. The reported 6780 mm flatbed is longer than this 6510 mm example."
+    }
+  ],
+  "gap": "No independent set of dated views or measured chassis survey for this exact configuration."
+}

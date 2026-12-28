@@ -1,0 +1,10 @@
+{
+  "id": "object.vehicle.sk1200",
+  "kind": "objects",
+  "entry": {
+    "path": "../../../vehicles/transport.js",
+    "export": "vehicle",
+    "key": "sk1200"
+  },
+  "parameters": {}
+}

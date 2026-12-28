@@ -1,0 +1,71 @@
+{
+  "id": "examples.living-streets",
+  "version": "1955",
+  "place": "examples",
+  "lab": {"title": {"en": "Living streets · 1955", "sk": "Živé ulice · 1955"}, "href": "town.html?year=1955", "detail": "Town traffic", "order": 50},
+  "entry": "assets/scenes/traffic.js#town",
+  "frame": {
+    "units": "m",
+    "origin": "town centre",
+    "axes": "X east, Y up, Z south",
+    "datum": "road surface"
+  },
+  "extent": "400 × 400 m",
+  "instances": [
+    {
+      "id": "traffic-wagon",
+      "asset": "object.vehicle.wagon",
+      "transform": "assets/scenes/traffic.js#town"
+    },
+    {
+      "id": "traffic-handcart",
+      "asset": "object.vehicle.handcart",
+      "transform": "assets/scenes/traffic.js#town"
+    },
+    {
+      "id": "traffic-roadster",
+      "asset": "object.vehicle.roadster",
+      "transform": "assets/scenes/traffic.js#town"
+    },
+    {
+      "id": "traffic-ro",
+      "asset": "object.vehicle.ro",
+      "transform": "assets/scenes/traffic.js#town"
+    },
+    {
+      "id": "traffic-tudor",
+      "asset": "object.vehicle.tudor",
+      "transform": "assets/scenes/traffic.js#town"
+    },
+    {
+      "id": "traffic-jawa",
+      "asset": "object.vehicle.jawa",
+      "transform": "assets/scenes/traffic.js#town"
+    },
+    {
+      "id": "traffic-z25",
+      "asset": "object.vehicle.z25",
+      "transform": "assets/scenes/traffic.js#town"
+    },
+    {
+      "id": "traffic-praga",
+      "asset": "object.vehicle.praga",
+      "transform": "assets/scenes/traffic.js#town"
+    },
+    {
+      "id": "traffic-tatra",
+      "asset": "object.vehicle.tatra",
+      "transform": "assets/scenes/traffic.js#town"
+    },
+    {
+      "id": "traffic-trailer",
+      "asset": "object.vehicle.trailer",
+      "transform": "assets/scenes/traffic.js#town"
+    },
+    {
+      "id": "traffic-sk1200",
+      "asset": "object.vehicle.sk1200",
+      "transform": "assets/scenes/traffic.js#town"
+    }
+  ]
+}

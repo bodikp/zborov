@@ -1,0 +1,10 @@
+{
+  "sources": [
+    {
+      "id": "LS-GOLF",
+      "use": "support",
+      "limits": "4199 mm standard length and 2578 mm wheelbase. The example rounds both to centimetres."
+    }
+  ],
+  "gap": "No independent set of dated views or measured chassis survey for this exact configuration."
+}

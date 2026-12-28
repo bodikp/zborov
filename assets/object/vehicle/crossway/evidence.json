@@ -1,0 +1,10 @@
+{
+  "sources": [
+    {
+      "id": "LS-CROSSWAY",
+      "use": "support",
+      "limits": "12M wheelbase 6200 mm, length 12097 mm and front overhang 2605 mm. The example still uses 2650 mm for the latter."
+    }
+  ],
+  "gap": "No independent set of dated views or measured chassis survey for this exact configuration."
+}

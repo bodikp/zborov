@@ -1,3 +1,4 @@
+import {types} from '../assets/vehicles/types.js';
 import {fleet} from '../assets/vehicles/fleet.js';
 import {vehicle} from '../assets/vehicles/transport.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
@@ -10,7 +11,7 @@ mkdirSync(out,{recursive:true});
 globalThis.ImageData=ImageData;
 globalThis.document={createElement:()=>createCanvas(1,1)};
 globalThis.FileReader=class {async readAsArrayBuffer(b){this.result=await b.arrayBuffer();this.onloadend()}};
-for(const key of ['wagon','handcart','roadster',...Object.keys(fleet)]){
+for(const key of ['wagon','handcart','roadster',...Object.keys(fleet),...Object.keys(types)]){
  const glb=new Uint8Array(await new GLTFExporter().parseAsync(vehicle(key),{binary:true}));
  const r=await validateBytes(glb);
  if(r.issues.numErrors)throw Error(JSON.stringify(r.issues));

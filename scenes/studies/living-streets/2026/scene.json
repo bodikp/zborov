@@ -1,0 +1,66 @@
+{
+  "id": "examples.living-streets",
+  "version": "2026",
+  "place": "examples",
+  "lab": {"title": {"en": "Living streets · 2026", "sk": "Živé ulice · 2026"}, "href": "town.html?year=2026", "detail": "Town traffic", "order": 50},
+  "entry": "assets/scenes/traffic.js#town",
+  "frame": {
+    "units": "m",
+    "origin": "town centre",
+    "axes": "X east, Y up, Z south",
+    "datum": "road surface"
+  },
+  "extent": "400 × 400 m",
+  "instances": [
+    {
+      "id": "traffic-octavia",
+      "asset": "object.vehicle.octavia",
+      "transform": "assets/scenes/traffic.js#town"
+    },
+    {
+      "id": "traffic-fabia",
+      "asset": "object.vehicle.fabia",
+      "transform": "assets/scenes/traffic.js#town"
+    },
+    {
+      "id": "traffic-t5",
+      "asset": "object.vehicle.t5",
+      "transform": "assets/scenes/traffic.js#town"
+    },
+    {
+      "id": "traffic-duster",
+      "asset": "object.vehicle.duster",
+      "transform": "assets/scenes/traffic.js#town"
+    },
+    {
+      "id": "traffic-proxima",
+      "asset": "object.vehicle.proxima",
+      "transform": "assets/scenes/traffic.js#town"
+    },
+    {
+      "id": "traffic-crossway",
+      "asset": "object.vehicle.crossway",
+      "transform": "assets/scenes/traffic.js#town"
+    },
+    {
+      "id": "traffic-golf",
+      "asset": "object.vehicle.golf",
+      "transform": "assets/scenes/traffic.js#town"
+    },
+    {
+      "id": "traffic-sprinter",
+      "asset": "object.vehicle.sprinter",
+      "transform": "assets/scenes/traffic.js#town"
+    },
+    {
+      "id": "traffic-kodiaq",
+      "asset": "object.vehicle.kodiaq",
+      "transform": "assets/scenes/traffic.js#town"
+    },
+    {
+      "id": "traffic-tgs",
+      "asset": "object.vehicle.tgs",
+      "transform": "assets/scenes/traffic.js#town"
+    }
+  ]
+}

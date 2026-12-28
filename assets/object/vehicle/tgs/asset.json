@@ -1,0 +1,10 @@
+{
+  "id": "object.vehicle.tgs",
+  "kind": "objects",
+  "entry": {
+    "path": "../../../vehicles/transport.js",
+    "export": "vehicle",
+    "key": "tgs"
+  },
+  "parameters": {}
+}
