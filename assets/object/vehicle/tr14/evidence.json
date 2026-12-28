@@ -22,8 +22,18 @@
     },
     {
       "id": "VHC-TR14-CHECK",
-      "use": "independent-check",
-      "limits": "Withheld from initial modelling. Compare shape, window spacing and trim. Vehicle subseries and location may differ."
+      "use": "support",
+      "limits": "Withheld for first assessment e289770, then consulted during revision. Subseries and location may differ."
+    },
+    {
+      "id": "VHC-IMHD-280387",
+      "use": "support",
+      "limits": "Retriever spacing, paired tail lamp groups and roof apparatus. The test vehicle has a different body finish and additional equipment."
+    },
+    {
+      "id": "VHC-IMHD-273444",
+      "use": "support",
+      "limits": "Retriever spacing, paired tail lamp groups and roof apparatus. The test vehicle has a different body finish and additional equipment."
     }
   ],
   "gap": "No measured local vehicle, registered camera or factory body sections. Rear fittings, details behind glazing and finish condition partly inferred."

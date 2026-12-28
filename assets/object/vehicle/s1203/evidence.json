@@ -22,8 +22,8 @@
     },
     {
       "id": "VHC-S1203-CHECK",
-      "use": "independent-check",
-      "limits": "Withheld from initial modelling. Compare shape, window spacing and trim. Vehicle subseries and location may differ."
+      "use": "support",
+      "limits": "Withheld for e289770 then consulted during revision. Compare shape, window spacing and trim. Vehicle subseries and location may differ."
     }
   ],
   "gap": "No measured local vehicle, registered camera or factory body sections. Rear fittings, details behind glazing and finish condition partly inferred."

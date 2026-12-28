@@ -27,8 +27,18 @@
     },
     {
       "id": "VHC-RO-CHECK",
-      "use": "independent-check",
-      "limits": "Withheld from initial modelling. Compare shape, window spacing and trim. Vehicle subseries and location may differ."
+      "use": "support",
+      "limits": "Withheld for first assessment e289770, then consulted during revision. Subseries and location may differ."
+    },
+    {
+      "id": "VHC-IMHD-1314",
+      "use": "support",
+      "limits": "Interurban RO rear glass and body curvature only. The ladder and roof rack do not transfer to the city example."
+    },
+    {
+      "id": "VHC-IMHD-3089",
+      "use": "support",
+      "limits": "Interurban RO rear glass and body curvature only. The ladder and roof rack do not transfer to the city example."
     }
   ],
   "gap": "No measured local vehicle, registered camera or factory body sections. Rear fittings, details behind glazing and finish condition partly inferred."

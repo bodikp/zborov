@@ -458,6 +458,118 @@
       "credit": "Škoda Auto",
       "license": "Consult original. Reference only, no media redistributed.",
       "notes": "Withheld from initial modelling. Compare shape, window spacing and trim. Vehicle subseries and location may differ."
+    },
+    {
+      "id": "VHC-IMHD-1314",
+      "type": "photo",
+      "title": "imhd.sk · 1314",
+      "source": "https://imhd.sk/ba/galeria-media/52/%C5%A0koda-706-RO/1314/Porovnanie-zadn%C3%BDch-%C4%8Diel-RO-a-RTO",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, original photographer as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Gallery thumbnail inspected."
+    },
+    {
+      "id": "VHC-IMHD-3089",
+      "type": "photo",
+      "title": "imhd.sk · 3089",
+      "source": "https://imhd.sk/ba/galeria-media/52/%C5%A0koda-706-RO/3089/%C5%A0koda-706-RO-zozadu",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, original photographer as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Gallery thumbnail inspected."
+    },
+    {
+      "id": "VHC-IMHD-581",
+      "type": "photo",
+      "title": "imhd.sk · 581",
+      "source": "https://imhd.sk/ba/galeria-media/61/Karosa-C-734/581/Karosa-C-734-1627",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, original photographer as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Gallery thumbnail inspected."
+    },
+    {
+      "id": "VHC-IMHD-587",
+      "type": "photo",
+      "title": "imhd.sk · 587",
+      "source": "https://imhd.sk/ba/galeria-media/61/Karosa-C-734/587/1632-ku-koncu-prev%C3%A1dzky-v-DPB-prem%C3%A1vala-na-zmluvnej-doprave-pre-Volkswagen",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, original photographer as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Gallery thumbnail inspected."
+    },
+    {
+      "id": "VHC-IMHD-588",
+      "type": "photo",
+      "title": "imhd.sk · 588",
+      "source": "https://imhd.sk/ba/galeria-media/61/Karosa-C-734/588/1632-ku-koncu-prev%C3%A1dzky-v-DPB-prem%C3%A1vala-na-zmluvnej-doprave-pre-Volkswagen",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, original photographer as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Gallery thumbnail inspected."
+    },
+    {
+      "id": "VHC-IMHD-280387",
+      "type": "photo",
+      "title": "imhd.sk · 280387",
+      "source": "https://imhd.sk/ba/galeria-media/36/%C5%A0koda-14-Tr/280387/Merac%C3%AD-trolejbus-zozadu",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, original photographer as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Gallery thumbnail inspected."
+    },
+    {
+      "id": "VHC-IMHD-273444",
+      "type": "photo",
+      "title": "imhd.sk · 273444",
+      "source": "https://imhd.sk/ba/galeria-media/36/%C5%A0koda-14-Tr/273444/6285-6621-Vozov%C5%88a-Trn%C3%A1vka",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, original photographer as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Gallery thumbnail inspected."
     }
   ]
 }
