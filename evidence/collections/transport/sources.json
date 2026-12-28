@@ -1759,6 +1759,38 @@
       "credit": "Wikimedia Commons, original photographer as credited on file page",
       "license": "External reference only. No media redistributed.",
       "notes": "Foreign analogue for carrier and diamond geometry. Enclosed chain and other fittings differ."
+    },
+    {
+      "id": "VHC-IMHD-23632",
+      "type": "image",
+      "title": "imhd.sk · 23632",
+      "source": "https://imhd.sk/ba/galeria-media/52/%C5%A0koda-706-RO/23632/%C5%A0koda-706-RO-na-v%C3%BDlete",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Bus 14 shows shorter split blades and a covered radiator. Do not transfer the cover or blade count to the urban model."
+    },
+    {
+      "id": "VHC-IMHD-26127",
+      "type": "image",
+      "title": "imhd.sk · 26127",
+      "source": "https://imhd.sk/ba/galeria-media/52/%C5%A0koda-706-RO/26127/V%C3%BDsledok-jazdy-opit%C3%A9ho-vodi%C4%8Da-na-linke-29",
+      "date": null,
+      "places": [
+        "sk"
+      ],
+      "subjects": [
+        "Road transport"
+      ],
+      "credit": "imhd.sk, as credited by gallery",
+      "license": "Reference only. No media redistributed.",
+      "notes": "Damaged vehicle. Compare upper grille layout and windscreen only. Exclude the damaged bumper and any inference about the door mechanism."
     }
   ]
 }

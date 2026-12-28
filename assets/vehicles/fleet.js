@@ -167,6 +167,17 @@ export function motorVehicle(key,moving=false){
     rto?[[2.61,3.80],[8.40,9.56]]:
     karosa?[[.30,1.27],[5.72,6.67]]:
     trolley?[[.43,1.77],[4.73,6.09],[9.05,10.39]]:[];
+  // Stop mouldings at both jambs. A full-width strip would hang in the
+  // entrance when the four leaves fold away.
+  function moulding(fn,span,y0,y1,m,offset,steps,entrances){
+    let edge=span;
+    const run=(a,b)=>panel(fn,a,b,y0,y1,m,offset,Math.ceil(steps*(b-a)/(2*span)));
+    if(ro&&entrances)for(const [a,b] of doors){
+      run(nose-a,edge);
+      edge=nose-b;
+    }
+    run(-span,edge);
+  }
   const cuts=[-nose,nose];
   if(van&&moving)cuts.push(-.368,.84,nose-.169);
   if(!van)for(const [a,b] of doors)cuts.push(nose-a,nose-b);
@@ -182,7 +193,7 @@ export function motorVehicle(key,moving=false){
       panel(end(s),-W,W,y,y1,m,0,48);
       for(let i=1;i<cuts.length;i++){
         const a=cuts[i-1],b=cuts[i];
-        if((modern||moving&&!van)&&s>0&&doors.some(([u,v])=>nose-(a+b)/2>u&&nose-(a+b)/2<v))continue;
+        if((ro||modern||moving&&!van)&&s>0&&doors.some(([u,v])=>nose-(a+b)/2>u&&nose-(a+b)/2<v))continue;
         const outside=low((a+b)/2)===bottom;
         const floor=x=>Math.min(y1,Math.max(y,outside?bottom:low(x)));
         if(floor(a)>=y1&&floor(b)>=y1)continue;
@@ -212,7 +223,7 @@ export function motorVehicle(key,moving=false){
       const span=Math.abs(fn(0,belt)[0])>1?W:nose;
       panel(fn,-span,span,lintel,lintel+.02,trim,0,64);
       for(const [y] of bands.slice(1)){
-        if(y>radius+clearance)panel(fn,-span,span,y-.009,y+.009,modern?dark:chrome,.004,64);
+        if(y>radius+clearance)moulding(fn,span,y-.009,y+.009,modern?dark:chrome,.004,64,s>0&&span===nose);
       }
     }
   }
@@ -243,7 +254,29 @@ export function motorVehicle(key,moving=false){
   }
   loop(perimeter.map(([x,z])=>skin(x,lintel,z,.009)),.013*scale,chrome);
   box([0,bottom+.155,0],length-.73,.31,width-1.29,dark);
-  box([0,radius+clearance+.01,0],length-.54,.048,width-.14,dark);
+  if(ro){
+    // Leave real stair wells in the deck. The first tread, pitch and
+    // nosings are reconstructed, not dimensions from a section drawing.
+    const floor=radius+clearance+.034, lip=W-.035, bay=.61;
+    const deck=(left,right,z0,z1)=>box([(left+right)/2,floor-.024,(z0+z1)/2],
+      right-left,.048,z1-z0,dark);
+    let edge=L-.27;
+    deck(-edge,edge,-W+.07,lip-bay);
+    for(const [a,b] of doors){
+      const left=nose-b,right=nose-a,mid=(right+left)/2;
+      deck(right,edge,lip-bay,W-.07);
+      edge=left;
+      for(let j=0;j<3;j++){
+        const y=.47+j*(floor-.47)/3,z=lip-j*bay/3;
+        box([mid,y-.021,z-bay/6],b-a,.042,bay/3,steel);
+        box([mid,y+.096,z-bay/3],b-a,.224,.022,steel);
+        box([mid,y-.01,z],b-a,.026,.026,chrome,.006);
+        for(let k=1;k<6;k++)bar([left+.02,y,z-.031*k],[right-.02,y,z-.031*k],.004,dark,6);
+      }
+      for(const x of [left,right])box([x,.799,lip-bay/2],.024,.766,bay,steel);
+    }
+    deck(-L+.27,edge,lip-bay,W-.07);
+  }else box([0,radius+clearance+.01,0],length-.54,.048,width-.14,dark);
   // Window openings have rubber surrounds, opening lights and solid corner infill.
   function windowBay(fn,a,b,y0,y1,split=false,frame=trim,depth=.006){
     const gap=van?.027:.038, r=van?.055:modern?.038:ro&&a< -3.5?.22:ro?.124:.145;
@@ -270,7 +303,13 @@ export function motorVehicle(key,moving=false){
     if(split){
       const y=hi-(hi-lo)*(ro?.164:.255);
       bar(p(l,y),p(h,y),.014,chrome);
-      if(!ro)bar(p((l+h)/2,y),p((l+h)/2,hi),.012,steel);
+      if(ro){
+        // Rain deflector over the sliding light, as on the archival side view.
+        for(let j=0;j<12;j++){
+          const peak=t=>fn(l+.05+(h-l-.1)*t,hi+.015-.028*(2*t-1)**8,.031);
+          bar(peak(j/12),peak((j+1)/12),.012,cream);
+        }
+      }else bar(p((l+h)/2,y),p((l+h)/2,hi),.012,steel);
     }
   }
   function vanJoint(x,s){
@@ -348,7 +387,9 @@ export function motorVehicle(key,moving=false){
         for(let j=0;j<count;j++){
           const x=l+(h-l)*j/count,z=l+(h-l)*(j+1)/count;
           // The two inner leaves slide toward their respective jambs.
-          section=ro?['Doors','y',j%2?-1.41:1.41,j%2?z:x,0,W+.038,
+          // VHC-RO-DATA specifies outward folding on the early four-leaf
+          // urban entrances. The later inward pair is a different series.
+          section=ro?['Doors','y',j%2?1.41:-1.41,j%2?z:x,0,W+.038,
             j===1?2*(z-x):j===2?-2*(z-x):0].join(':')
             :['Doors','y',j%2?1.31:-1.31,j%2?z:x,0,W].join(':');
           const doorBase=trolley?.532:bottom;
@@ -366,7 +407,7 @@ export function motorVehicle(key,moving=false){
           let level=doorBase;
           for(const [lo,hi] of panes){
             strip(level,lo);
-            const pane=rounded(mid,(lo+hi)/2,z-x-.097,hi-lo,.063);
+            const pane=rounded(mid,(lo+hi)/2,z-x-.097,hi-lo,ro?.101:.063);
             const surround=rounded(mid,(lo+hi)/2,z-x-.024,hi-lo+.006,.001);
             surround.holes.push(pane);
             patch(surround,(u,v)=>fn(u,v,.04),trolley?paint:cream);
@@ -729,7 +770,13 @@ export function motorVehicle(key,moving=false){
       const y=gy+i*gh/12;
       const a=Math.max(0,Math.abs(y-gy)-gh/2+gr);
       const z=gw/2-gr+Math.sqrt(Math.max(0,gr*gr-a*a));
-      bar(end(1)(-z,y,.054),end(1)(z,y,.054),van?.0045:ro?.011:.009,ro||rto?chrome:dark);
+      if(ro){
+        // Blades terminate separately either side of the three centre ribs.
+        for(const t of sides){
+          box([nose+.061,y,t*(z+.074)/2],.039,.024,z-.074,chrome,.009);
+          box([nose+.046,y-.014,t*(z+.074)/2],.013,.018,z-.074,steel);
+        }
+      }else bar(end(1)(-z,y,.054),end(1)(z,y,.054),van?.0045:.009,ro||rto?chrome:dark);
     }
     if(ro)box([nose+.063,gy,0],.041,gh,.123,dark);
     if(rto)for(let j=-5;j<=5;j++){
@@ -740,9 +787,10 @@ export function motorVehicle(key,moving=false){
       face(1,0,1.478,.689,.129,.02,paint,.028);
       face(1,0,1.478,.667,.115,.012,paint,.037);
       letters('SKODA',1,1.478,.019,chrome,.053);
+      box([nose+.088,1.015,0],.013,.694,.014,chrome,.005);
       for(const t of sides){
         for(let j=0;j<7;j++)bar([nose+.062,.688,t*(.046+.065*j)],[nose+.062,1.344,t*(.046+.065*j)],.005,steel);
-        box([nose+.068,1.02,t*.044],.011,.68,.009,chrome);
+        box([nose+.088,1.015,t*.043],.013,.694,.014,chrome,.005);
       }
     }else if(rto){
       const motif=range(31,j=>end(1)((j-15)*.012,1.435+.022*Math.cos(j*pi/15),.042));
@@ -919,7 +967,7 @@ export function motorVehicle(key,moving=false){
     const fn=side(s);
     if(!van){
       // Underfloor inspection hatches and the side flash follow the sill.
-      for(const y of [sill-.068,sill-.098])panel(fn,-nose,nose,y,y+.012,chrome,.015,92);
+      for(const y of [sill-.068,sill-.098])moulding(fn,nose,y,y+.012,chrome,.015,92,s>0);
       for(let i=0;i<3;i++){
         const x=rear+1.308+i*1.285;
         if(s>0&&doors.some(([a,b])=>nose-x>a-.66&&nose-x<b+.66))continue;

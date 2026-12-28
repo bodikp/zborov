@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {Vector3} from 'three';
+import {Raycaster,Vector3} from 'three';
 import {course,pose,duration,tests} from '../assets/vehicles/course.js';
 import {rig} from '../assets/vehicles/rig.js';
 
@@ -70,7 +70,7 @@ test('carriage shafts and front wheels follow the same steering pivot',()=>{
   }
 });
 
-test('RO entrance pairs stay hinged and retract toward the jambs',()=>{
+test('early urban RO entrance pairs fold outward and stay hinged',()=>{
   const c=rig('ro',course());
   const leaves=new Map();
   for(const mesh of c.body.children){
@@ -82,14 +82,21 @@ test('RO entrance pairs stay hinged and retract toward the jambs',()=>{
     return {mesh,x:+x,z:+z,mid:+x-(+fold)/2,angle:+angle};
   }).sort((a,b)=>a.mid-b.mid||b.angle-a.angle);
   assert.equal(ordered.length,8);
-  for(const t of [0,.33,.67,1]){
+  for(const t of Array.from({length:21},(_,i)=>i/20)){
     c.kit.set('Doors',t);
     for(let i=0;i<ordered.length;i+=2){
       const [a,b]=ordered.slice(i,i+2);
       const hinge=new Vector3((a.x+b.x)/2,1,a.z);
       const at=(p,v)=>v.clone().applyQuaternion(p.mesh.quaternion).add(p.mesh.position);
       near(at(a,hinge).distanceTo(at(b,hinge)),0);
-      if(t)assert.ok(at(a,hinge).z<a.z);
+      near(at(a,hinge).z,a.z+Math.abs(a.x-b.x)*.5*Math.sin(1.41*t));
     }
+  }
+  c.root.updateMatrixWorld(true);
+  // At full opening the three belt mouldings must end at each jamb.
+  for(const x of [2.09,-3.135])for(const y of [1.55,1.588,1.618]){
+    const origin=c.body.localToWorld(new Vector3(x,y,1.95));
+    const ray=new Raycaster(origin,new Vector3(0,0,-1),0,1.1);
+    assert.equal(ray.intersectObjects(c.body.children).length,0);
   }
 });
