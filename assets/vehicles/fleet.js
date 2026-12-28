@@ -51,6 +51,43 @@ export function roadFilm(){
   return t;
 }
 
+// RO lower body. Rain trails cross panel seams, while fine grit and dried
+// splashes accumulate towards the skirt. Height is in metres above the road.
+function skirtFilm(){
+  const w=1024,h=512,rgba=new Uint8Array(4*w*h);
+  let seed=1955;
+  const random=()=> (seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
+  const noise=new Float32Array(w*h);
+  for(const size of [128,64,32,16,8,4,2]){
+    const cols=w/size,rows=h/size;
+    const field=Float32Array.from({length:cols*(rows+1)},()=>random()-.5);
+    for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+      const x=i/size,y=j/size,a=Math.floor(x),b=Math.floor(y)*cols;
+      const c=(a+1)%cols,u=x-a,v=y-Math.floor(y);
+      noise[j*w+i]+=((1-u)*field[b+a]+u*field[b+c])*(1-v)
+        +((1-u)*field[b+a+cols]+u*field[b+c+cols])*v;
+    }
+  }
+  const drips=Array.from({length:w},()=>random()**6);
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+    const y=2*j/h,k=j*w+i,n=noise[k];
+    const mud=Math.min(1,Math.max(0,1.21-y+.19*n));
+    const streak=drips[i]*Math.max(0,.55+noise[Math.floor(j/3)*w+i]);
+    const grit=random()<.017*mud?random()*81:0;
+    const loss=Math.min(180,Math.max(0,9+n*6+streak*18+mud*(26+random()*33)+grit));
+    rgba.set([255-loss*.78,255-loss,255-loss*1.16,255],k*4);
+  }
+  const map=new T.DataTexture(rgba,w,h);
+  map.name='lower enamel rain and road grit';
+  map.wrapS=T.RepeatWrapping;
+  map.colorSpace=T.SRGBColorSpace;
+  map.generateMipmaps=true;
+  map.minFilter=T.LinearMipmapLinearFilter;
+  map.magFilter=T.LinearFilter;
+  map.needsUpdate=true;
+  return map;
+}
+
 export const wheelId=(x,r,z)=>['wheel',x,r,z].join(':');
 export function motorVehicle(key,moving=false){
   const [length,width,height,base,over]=fleet[key];
@@ -74,7 +111,8 @@ export function motorVehicle(key,moving=false){
   const steel=mat('pressed steel',0x797975,.48,.5);
   const dark=mat('seals',0x17181a,.59,0), tyre=mat('tyres',0x302f2c,.88,0);
   const interior=mat('upholstery',modern?0x394755:0x693a26,.78,0);
-  paint.map=cream.map=roadFilm();
+  cream.map=roadFilm();
+  paint.map=ro?skirtFilm():cream.map;
   const amber=mat('indicator',0xeb720b,.22,.27), red=mat('stop light',0x9f0705,.2,.3);
   const lamp=mat('headlamp lens',0xe1dfc7,.15,.33);
   const diffuser=mat('prismatic cover',0xd4e0dd,.11,.15);
@@ -292,6 +330,11 @@ export function motorVehicle(key,moving=false){
       }
       jamb.computeVertexNormals();add(jamb,lining);
     }
+    // Recessed risers receive less skylight. The rolled lip is exposed
+    // to more wear in the centre of each passenger path.
+    const riser=mat('recessed riser',0x3e3935,.72,.22);
+    const edgeMetal=mat('oxidised nosing',0x615a50,.62,.54);
+    const worn=mat('worn tread edge',0x959185,.45,.62);
     let edge=L-.27;
     deck(-edge,edge,-W+.07,lip-bay);
     for(const [a,b] of doors){
@@ -301,8 +344,10 @@ export function motorVehicle(key,moving=false){
       for(let j=0;j<3;j++){
         const y=.47+j*(floor-.47)/3,z=lip-j*bay/3;
         box([mid,y-.021,z-bay/6],b-a,.042,bay/3,steel);
-        box([mid,y+.096,z-bay/3],b-a,.224,.022,steel);
-        box([mid,y-.01,z],b-a,.026,.026,chrome,.006);
+        box([mid,y+.096,z-bay/3],b-a,.224,.022,riser);
+        box([mid,y-.01,z],b-a,.026,.026,edgeMetal,.006);
+        const span=.69-.055*j;
+        box([mid+.017*j,y-.002,z+.008],span,.011,.013,worn,.004);
         for(let k=1;k<6;k++)bar([left+.02,y,z-.031*k],[right-.02,y,z-.031*k],.004,dark,6);
       }
       for(const x of [left,right])box([x,.799,lip-bay/2],.024,.766,bay,steel);
@@ -1305,7 +1350,8 @@ export function motorVehicle(key,moving=false){
       const uv=geometry.attributes.uv;
       for(let i=0;i<pos.count;i++){
         const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
-        if(m.map)uv.setXY(i,(x+z)/2.71,(y+.19*z+.1*x)/2.19);
+        if(ro&&m===paint)uv.setXY(i,(x+z)/4,y/2);
+        else if(m.map)uv.setXY(i,(x+z)/2.71,(y+.19*z+.1*x)/2.19);
         const streak=.68+.16*Math.sin(x*33+z*37)+.08*Math.sin(x*183+y*4);
         const spray=Math.max(...[front,rear].map(ax=>Math.exp(-((x-ax+clearance)**2+y*y)*1.4)));
         const dust=clamp((1-y/(1.38*scale))*.71+spray*.69)*streak;

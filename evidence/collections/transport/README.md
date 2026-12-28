@@ -136,3 +136,7 @@ The Lab benchmark floor uses [Poly Haven Asphalt 02](https://polyhaven.com/a/asp
 ### Boarding at Vinohrady
 
 [VHC-IMHD-2453](https://imhd.sk/ba/galeria-media/52/%C5%A0koda-706-RO/2453/Prestup-z-elektri%C4%8Dky-na-autobus-%C5%A0koda-706-RO-39-pri-%C5%BDST-Vinohrady) shows both passenger entrances open. Use the original 1920 × 1085 frame and the crop in the RO camera record. Both folding pairs at each entrance use the same pose as the Lab door control. The roof line constrains camera elevation. The two independent sill marks average 4.9 px error in the 1160 px crop. Passengers obscure the rear hub and parts of the steps. Do not infer step dimensions from that image.
+
+### RO lower finish
+
+The step centres in 2453 are partly hidden. Their worn nosings, darker risers and the amount of road dirt are finish estimates. The enamel map repeats horizontally over four metres, with its vertical coordinate tied to height above the road. Check the model from the opposite pavement in both 2453 and 23720. Keep the trim separate from the red skin so it can reflect the sky independently.
