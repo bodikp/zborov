@@ -23,6 +23,7 @@ export const roofTones={red:0xb95743,rust:0x976353,silver:0xbdc1bf,zinc:0x84888b
 import * as T from 'three'
 import {at,grid,angle} from './atlas.js'
 import {H,hash,noise} from './land.js'
+import joined from '../../places/sk/localities/zborov/geo/joined25.json' with {type:'json'}
 import ridges from '../../places/sk/localities/zborov/geo/ridges25.json' with {type:'json'}
 import {old,modern,surveyHeights} from './rooftops.js'
 import {landmarks} from './heritage.js'
@@ -32,7 +33,7 @@ import {span,bridges,villageStep} from './ford.js'
 import channel from '../../places/sk/localities/zborov/geo/channel.json' with {type:'json'}
 const {sqrt,cos,sin,min,max,abs,PI,hypot}=Math
 const group=parent=>{let o=new T.Group();parent.add(o);return o}
-import {fitted,data as traced,spans,spatial} from './geo/district.js'
+import {fitted,continuedRoof,data as traced,spans,spatial} from './geo/district.js'
 const historicCrossings=[[125,52,154,48,2.45],[41,-458,67,-456,4.68],[73,-241,77,-209,4.56],[132,161,166,150,6.1],[151,302,173,300,2.1]]
 export const registry=new Map()
 export const estates={}
@@ -125,6 +126,36 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
     (now||!layout.b.some(([k,x,z,w,d,a])=>k!==id&&overlaps(r,{x,z,w,d,a})))
   const network=currentStreet?propertyNetwork(layout,regionalBatch,fences,maps.recordPaving):null
   const regional=maps.study?null:regionalBuilder(regionalBatch,architecture,roads,building,free,network)
+  // Resolve height independently of footprint order. A roof continuing
+  // across a party wall uses the same two slopes even when the smaller
+  // part is encountered first. The archived survey keeps separate fits.
+  function dimensions(id,d,ht,F,record=false){
+    let e=Math.min(12,Math.max(2.65,ht-.23*d)),rise=min(d*.38,ht*.42)
+    if(F?.s?.[0]){
+      e=F.s[2]===2?(id==='51103271'?7.45:6.36):3.58
+      rise=F.s[3]===0?.15:Math.min(3.9,d*.38)
+    }
+    if(ht<3.1){e=2.3;rise=min(.68,d*.27)}
+    if(currentStreet&&!F?.s?.[0]&&surveyHeights.has(id)){
+      const limit=surveyHeights.get(id)-e
+      if(limit>=.3&&limit<rise){
+        if(record)maps.recordPitch?.(id,e,rise,limit)
+        rise=limit
+      }
+    }
+    return {e,rise}
+  }
+  const joinedRoofs=new Map()
+  if(currentStreet){
+    const mains=new Set(Object.keys(joined))
+    for(const [id,x,z,w,d,a,ht] of layout.b)if(mains.has(id)){
+      const {e,rise}=dimensions(id,d,ht,frontage(id,x,z,a,w,d))
+      const fit=continuedRoof(id,ridges[id],H(...at(x,z))+e,rise)
+      const {parts,stacks,patch}=joined[id],faces=[]
+      joinedRoofs.set(id,{stacks:stacks[id],faces})
+      for(const part of parts)joinedRoofs.set(part,{stacks:stacks[part]??[],fit,patch,faces})
+    }
+  }
   let reduced=0
   for(let [id,x,z,W,L,a,ht]of layout.b){
     if(now&&maps.study&&!maps.study.include(x,z))continue
@@ -145,8 +176,8 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
     accepted.push({...p,id})
     const [X,Z]=at(x,z),floor=H(X,Z),b=building.block
     let barn=now?ht<3.5:seed>.84
-    let e=now?Math.min(12,Math.max(2.65,ht-.23*d)):barn?2.84:3.48+seed*.67
-    let rise=now?min(d*.38,ht*.42):d*(barn?.39:.55)
+    let e=barn?2.84:3.48+seed*.67
+    let rise=d*(barn?.39:.55)
     let wood=barn||!now&&seed<.16,face=wood?0x815e3f:amber[~~(seed*amber.length)]
     let tile=now?seed>.35:seed>.71&&!barn
     let tone=tile?seed>.8?0xefab85:0xffd4ba:now?0x656671:rooftone[~~(seed*5)]
@@ -209,27 +240,19 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
     }
     const F=now&&!barn&&frontage(id,x,z,a,w,d)
     detail=detail||!!F
-    if(F&&F.s[0]){
-     face=F.s[0]
-     e=F.s[2]===2?(id==='51103271'?7.45:6.36):3.58
-     rise=F.s[3]===0?.15:Math.min(3.9,d*.38)
-    }
     if(now){
+      if(F?.s?.[0])face=F.s[0]
       const sample=samples[id]?.[0]
       tone=F?.s?.[1]??roofTones[sample]??tone
-      if(ht<3.1){e=2.3;rise=min(.68,d*.27)}
-      // The surveyed height includes the roof. Keep the actual door and
-      // storey clearances, then spend the remaining height on the pitch.
-      // A directly annotated roof or a separate model takes precedence.
-      if(currentStreet&&!F?.s?.[0]&&surveyHeights.has(id)){
-        const limit=surveyHeights.get(id)-e
-        if(limit>=.3&&limit<rise){
-          maps.recordPitch?.(id,e,rise,limit)
-          rise=limit
-        }
-      }
+      const fit=dimensions(id,d,ht,F,true)
+      const assembly=joinedRoofs.get(id)
+      const common=assembly?.fit?.({...p,id},floor)
+      if(common){common.faces=assembly.faces;common.tint=assembly.patch?roofTones[sample]:undefined}
+      e=common?.e??fit.e
+      rise=common?.rise??fit.rise
       const variant=maps.study?.variant(id)
-      fitted(building,fine,{...p,id},e,rise,variant?.wall??face,tone,sample==='red'?'ceramic':sample?'metal':tile?'tile':'slate',barn,wood,detail,seed,r=>!collides(r),variant,regional,roofTones[sample],false,currentStreet?ridges[id]:undefined)
+      const skin=fitted(building,fine,{...p,id},e,rise,variant?.wall??face,tone,sample==='red'?'ceramic':sample?'metal':tile?'tile':'slate',barn,wood,detail,seed,r=>!collides(r),variant,regional,roofTones[sample],false,currentStreet?ridges[id]:undefined,common,assembly?.stacks)
+      if(assembly&&!common)assembly.cover=skin?.cover??[sample==='red'?'clay':'standing',tone]
       continue
     }
     if(!regional?.historical(p,id,e,base)){
@@ -268,6 +291,12 @@ export function settlement(scene,maps,mask,refresh=()=>{}){
       for(let y of [.38,.81])fine.block('oak',0x765335,0,y,z1,w-.94,.1,.084)
      }
     }
+  }
+  // Keep world-space texture coordinates continuous across the join.
+  // The main finish can be resolved after its neighbours in layout.b.
+  for(const {faces,cover} of joinedRoofs.values()){
+    if(!cover)continue
+    for(const [tint,...args] of faces)regionalBatch.quad(cover[0],tint??cover[1],...args)
   }
   if(now&&!network)sidewalks(fine,(x,z,h)=>{let [X,Z]=at(x,z);return [X,H(X,Z)+h,Z]},p=>!collides(p))
   if(now){forecourts(fine);sophiaYard(fine)}

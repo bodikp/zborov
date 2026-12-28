@@ -37,6 +37,22 @@ try{
  const live=load(path.join(temp,'emitted.json'))
  const {properties}=await import('../duklianska2026.js')
  const {surveyHeights}=await import('../rooftops.js')
+ const assemblies=load(source+'joined25.json')
+ const joined={}
+ for(const [main,{parts,stacks}] of Object.entries(assemblies)){
+   for(const part of parts){
+     assert(!joined[part]&&!assemblies[part],part)
+     joined[part]=main
+   }
+   for(const [id,points] of Object.entries(stacks)){
+     assert(id===main||parts.includes(id),id)
+     for(const [x,z] of points){
+       const cap=live.poses[id].faces.some(([m,,,r])=>m==='stone'&&
+         Math.hypot(...[0,1].map(i=>r.reduce((sum,p)=>sum+p[i],0)/4-[x,z][i]))<.001)
+       assert(cap,id+' missing chimney cap')
+     }
+   }
+ }
  const ridges=load(source+'ridges25.json')
  const outlines=load(source+'buildings.json')
  const boxes=load(source+'boxes.json')
@@ -47,12 +63,13 @@ try{
  for(const [id,{ground,eave,before,after}] of Object.entries(pitch)){
    const old=reference.poses[id],now=live.poses[id]
    assert(!properties.has(id)&&surveyHeights.has(id)&&before>after&&after>=.3,id)
-   if(!ridges[id])assert.deepEqual(plan(now),plan(old),id)
+   if(!ridges[id]&&!joined[id])assert.deepEqual(plan(now),plan(old),id)
    assert.equal(now.lo,old.lo,id)
    assert(Math.abs(peak(old)-ground-eave-before)<.001,id)
-   assert(Math.abs(peak(now)-ground-surveyHeights.get(id))<.001,id)
+   const delta=Math.abs(peak(now)-ground-surveyHeights.get(id))
+   assert(delta<(joined[id] ? .5 : .001),id)
  }
- console.log(Object.keys(pitch).length,'adjusted roof rises match register heights')
+ console.log(Object.keys(pitch).length,'register height fits including',Object.keys(joined).length,'shared roofs')
  // A new ridge splits the same plan into different triangles. Check the
  // projected area, eave vertices, apex and actual split in the fitted frame.
  const roofFaces=p=>p.faces.filter(([m])=>['metal','ceramic','slate','tile'].includes(m))
@@ -95,6 +112,45 @@ try{
    }
  }
  console.log(Object.keys(ridges).length,'registered roof profiles checked')
+ // Check the emitted triangles in the main building's coordinate system,
+ // independently of the extension's local axes, ground height and order.
+ const walls=id=>{
+   const [ring,,shared]=outlines[id]
+   return shared.map(i=>JSON.stringify([ring[i],ring[(i+1)%ring.length]].sort()))
+ }
+ for(const [main,{parts}] of Object.entries(assemblies)){
+   const connected=new Set([main])
+   for(const id of connected){
+     const seams=walls(id)
+     for(const part of parts)if(walls(part).some(w=>seams.includes(w)))connected.add(part)
+   }
+   assert.equal(connected.size,parts.length+1,main+' detached roof')
+ }
+ for(const [id,main] of Object.entries(joined)){
+   assert(pitch[id]&&!ridges[id]&&!joined[main],id)
+   const [axis,left,right,offset]=ridges[main]
+   const parent=live.poses[main],now=live.poses[id]
+   const [x,z,,,a]=boxes[main],c=Math.cos(a),s=Math.sin(a)
+   const transverse=([u,v])=>axis==='x'?(u-x)*s+(v-z)*c:(u-x)*c-(v-z)*s
+   const along=([u,v])=>axis==='x'?(u-x)*c-(v-z)*s:(u-x)*s+(v-z)*c
+   const edge=outlines[main][1],span=edge.map(transverse)
+   const low=Math.min(...span),high=Math.max(...span),mid=low+(high-low)*offset/100
+   const top=peak(parent),base=Math.min(...roofFaces(parent).map(f=>f[1]))
+   const height=q=>{
+     const v=transverse(q)
+     return top-(top-base)*Math.abs(v-mid)/(v<mid?mid-low:high-mid)
+   }
+   const side=along(boxes[id])<0?left:right
+   assert.equal(side,0,id+' cannot extend a hip')
+   const verts=roofFaces(now).flatMap(f=>f[3])
+   for(const [x,z] of outlines[id][1])assert(verts.some(([u,v])=>Math.hypot(u-x,v-z)<.001),id)
+   assert(Math.abs(projected(reference.poses[id])-projected(now))<.02,id)
+   assert(Math.abs(peak(now)-top)<.001,id)
+   for(const [,lo,hi,ring] of roofFaces(now)){
+     const values=ring.map(height)
+     assert(Math.abs(Math.min(...values)-lo)<.002&&Math.abs(Math.max(...values)-hi)<.002,id)
+   }
+ }
  assert.equal(properties.size,30)
  for(const id of Object.keys(reference.poses)){
    if(!properties.has(id)&&!pitch[id]&&!ridges[id])assert.deepEqual(live.poses[id],reference.poses[id],id)

@@ -97,13 +97,13 @@ function* roofPatches(volumes,pts){
    yield* expose(0,outline,cuts)
  }
 }
-function roof(P,pts,e,rise,hip,roofMat,tone,wall,cross,ridge){
+function roof(P,pts,e,rise,hip,roofMat,tone,wall,cross,ridge,common){
  let uv=pts.map(([x,z])=>cross?[z,x]:[x,z])
  let W=max(...uv.map(q=>abs(q[0]))),D=max(...uv.map(q=>abs(q[1])))
  const X=([x,z])=>cross?z:x,Z=([x,z])=>cross?x:z
  let planes=rise<.25?[()=>e+rise]:[q=>e+rise*(1-Z(q)/D),q=>e+rise*(1+Z(q)/D)]
  if(hip<.95&&rise>.25)for(let s of [-1,1])planes.push(q=>e+rise*(1+s*X(q)/W)/(1-hip))
- const volumes=ridge&&rise>=.25?measuredPlanes(uv,X,Z,e,rise,ridge):[planes]
+ const volumes=common?[common.planes]:ridge&&rise>=.25?measuredPlanes(uv,X,Z,e,rise,ridge):[planes]
  const height=q=>max(...volumes.map(group=>min(...group.map(f=>f(q)))))
  const up=(q,y)=>[q[0],y,q[1]]
  const ears=T.ShapeUtils.triangulateShape(pts.map(q=>new T.Vector2(...q)),[])
@@ -143,7 +143,23 @@ function roof(P,pts,e,rise,hip,roofMat,tone,wall,cross,ridge){
  }
  return height
 }
-export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear,variant,regional,sampledTone,shellOnly=false,ridge){
+// Express the surveyed pitch in the transverse coordinate of the main
+// building. Attached rings may have a different rotation or ground level.
+// Only the through slopes continue, never a hip at the opposite end.
+export function continuedRoof(id,ridge,e,rise){
+ const [x,z,,,a]=boxes[id]
+ const transverse=([u,v])=>ridge[0]==='x'?(u-x)*sin(a)+(v-z)*cos(a):(u-x)*cos(a)-(v-z)*sin(a)
+ const edge=data[id][1].map(q=>[0,transverse(q)])
+ const slopes=measuredPlanes(edge,q=>q[0],q=>q[1],e,rise,['x',0,0,ridge[3]])[0]
+ return (p,floor)=>{
+  const base=transverse([p.x,p.z]),t=a-p.a
+  const [u,v]=ridge[0]==='x'?[sin(t),cos(t)]:[cos(t),-sin(t)]
+  const planes=slopes.map(h=>([X,Z])=>h([0,base+u*X+v*Z])-floor)
+  const low=min(...data[p.id][1].map(q=>min(...slopes.map(h=>h([0,transverse(q)])))))
+  return {planes,e:low-floor,rise:e+rise-low}
+ }
+}
+export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear,variant,regional,sampledTone,shellOnly=false,ridge,common,stacks){
  const {id,x,z,a,w,d}=p, [ring,eaves,shared]=data[id]
  const local=([u,v])=>[(u-x)*cos(a)-(v-z)*sin(a),(u-x)*sin(a)+(v-z)*cos(a)]
  const points=ring.map(local), edge=eaves.map(local)
@@ -163,8 +179,14 @@ export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear
  })
  const skin=regional?.fitted(p,{axes,shared,terrain,F,hip,ridge,eave:e,rise,mat,sampledTone,wall:face})
  if(shellOnly)return skin
- if(skin)P.skin(skin.surface)
- const level=roof(P,edge,e,rise,hip,mat,tone,face,cross,ridge)
+ if(common)P.skin((name,c,...args)=>{
+   if(name!==mat)return skin?.surface(name,c,...args)
+   common.faces.push([common.tint,...args])
+   return true
+ })
+ else if(skin)P.skin(skin.surface)
+ const level=roof(P,edge,e,rise,hip,mat,tone,face,cross,ridge,common)
+ if(common)P.skin(skin?.surface??null)
  // The closed collision prism uses the very same wall ring as the visible model.
  P.prism(points,base,e)
  for(let [i,{l,t,mx,mz}] of axes.entries()){
@@ -205,15 +227,20 @@ export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear
   }
  }
  if(skin){P.skin(skin.chimney?null:()=>true);fine.skin(null)}
- if(!barn&&w>3&&d>2.5&&rise>.22){
-  let u=-w*.19,r=0
-  if(!inside(points,u,r)){let q=points[0];u=.81*q[0];r=.81*q[1]}
-  if(inside(points,u,r)){
-   let h=level([u,r]);P.block('wall',0xa8856d,u,h+.18,r,.53,1.79,.67)
+ function chimney([u,r]){
+   if(!inside(points,u,r))return
+   const h=level([u,r])
+   P.block('wall',0xa8856d,u,h+.18,r,.53,1.79,.67)
    P.block('stone',0x786352,u,h+1.07,r,.68,.15,.8)
-  }
+ }
+ if(stacks){
+   P.skin(null)
+   for(const q of stacks)chimney(local(q))
+ }else if(!barn&&w>3&&d>2.5&&rise>.22){
+   chimney(inside(points,-w*.19,0)?[-w*.19,0]:points[0].map(v=>v*.81))
  }
  if(skin)P.skin(null)
+ return skin
 }
 function inside(a,x,z){
  let flag=false

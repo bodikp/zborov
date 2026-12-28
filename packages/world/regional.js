@@ -216,7 +216,7 @@ export function regionalBuilder(batch,records,roads,P,free,network){
       pane('glass',0x506677,0,level+1.25,depth+.11,.92,1.32);
       box('plain',0xcfc1a9,0,level+.04,depth+.12,1.24,.09,.26);
     }
-    return {surface,loftDoor,chimney:h.parts.chimney,garden:selected};
+    return {surface,loftDoor,cover:[h.parts.material,h.tone],chimney:h.parts.chimney,garden:selected};
   }
 
   function historical(p,id,eave,base){

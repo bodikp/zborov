@@ -54,3 +54,11 @@ Four outlines around Námestie trace paved ground across shadows and parked vehi
 [drives25.json](geo/drives25.json) records ten manually interpreted driveway openings in Ortofotomozaika SR 2025 © GKÚ Bratislava, NLC (CC BY 4.0, MP-167). Each mapped building ID points to a survey coordinate pair in metres at the visible vehicle strip or gap near the street. The points guide the final leg to a drivable road. They do not fix the kerb line, garage position or property ownership.
 
 The strip at 51103195 ends near a narrower parallel path. The modeled road edge lies about 4.5 m farther on. At 51103013 the passage beside the front building is a more plausible approach than crossing gardens to the north. The link to the rear structure remains conjectural. At 1160409532 the association with the distant opening is uncertain. All three require ground confirmation.
+
+## Continuous roofs across mapped parts
+
+[joined25.json](geo/joined25.json) groups 25 attached outlines with 17 principal buildings. I compared wall contacts with seam direction, visible breaks in the slopes and roof shadows in Ortofotomozaika SR 2025 © GKÚ Bratislava, NLC (CC BY 4.0, MP-167). A common covering is a roof interpretation only. The separate footprints and original register heights remain available.
+
+The key is the principal building in [ridges25.json](geo/ridges25.json). Its two longitudinal slopes continue over the listed `parts` at the same absolute elevations, including across successive party walls. The hip on the opposite end stays in place. The secondary peaks move by less than half a metre from their separate registered estimates. The visible change in colour at SNP 18 and 39 is retained with `patch`. Repair, glare and shadow are possible explanations.
+
+The `stacks` field gives likely chimney centres in survey metres by supporting building. Compact roof features with elongated shadows informed these 22 positions. A vent or other projection may look similar. The widths, heights and finishes are inferred. A mapping unit alone does not warrant a separate chimney. The older ridge offset constraint still applies, so some seams differ from the photograph, especially at SNP 8. I left uncertain roof breaks separate, including the offset wing at Osloboditeľov 5 and the end section at SNP 14.

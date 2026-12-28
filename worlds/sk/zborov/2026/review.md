@@ -109,3 +109,11 @@ The checks cover geometrical road contact and pedestrian movement. They do not e
 ### Shared paving
 
 At Krátky rad 9 a path crossed the driveway and the two finishes showed through one another. The wider approach now occupies the shared area, with narrower surfaces cut at its edges. The same rule applies between adjoining properties. On a 10 cm grid in renderer coordinates, 10,618 of 962,592 sampled positions had overlapping paving before clipping. The cut mesh covers the same positions exactly once. This test covers the generated approach surfaces. It does not include raised public pavements or guarantee flush heights at every joint.
+
+## Continuous roofs
+
+Compared the attached outlines on the priority streets with the [roof survey](../../../../places/sk/localities/zborov/survey.md#continuous-roofs-across-mapped-parts). The fitted groups cover Osloboditeľov 4, 7 and 13 and SNP 5, 8, 11, 18, 21, 25, 29, 30, 36, 37, 38, 39, 41 and 45. The resulting export changes exactly these 17 main buildings and 25 attached parts relative to 062f878. The mean absolute adjustment to the secondary peaks was 0.22 m and the largest 0.47 m. Roof shape and chimney placement remain interpretations.
+
+Compare SNP 21 and 25 from above. Transverse ridges previously appeared at the party walls. The checks now follow the wall connections, verify projected areas and eave vertices, compare the heights of each emitted extension triangle with the main planes and locate the chimney caps. The ground rings stay separate. The original register comparison still covers the remaining 768 individually height-adjusted roofs at its previous tolerance.
+
+The eight matched camera comparisons cover Osloboditeľov 7 and 13 and SNP 8, 21, 25, 29, 37 and 41. The roof joins are clearer, though roof windows, changes in cladding, small projections and some adjoining wall finishes still differ from the visible evidence. This work does not convert an entire property into an individually fitted model. The counts of template fronts and outstanding village assessment remain unchanged.
