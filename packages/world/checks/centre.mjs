@@ -111,7 +111,7 @@ for(const e of access){
  offsets.push(gap)
 }
 console.log('Paved thresholds',offsets.length,'max difference',Math.max(...offsets))
-assert.equal(offsets.length,766)
+assert.equal(offsets.length,765)
 // A numbered footprint is not evidence of a separate street door.
 // Check the recorded opening centre and outward face against the actual ring.
 for(const [id,f] of Object.entries(fronts)){
@@ -258,7 +258,7 @@ for(const {way,length,run} of footways){
 console.log('Footways',footways.length,metres,'steps both ways',steps-before)
 const joins=access.filter(e=>e.sidewalk).length
 assert(joins>0&&access.some(e=>e.id==='50952442'&&e.sidewalk))
-assert.equal(new Set(access.map(e=>e.id)).size,705)
+assert.equal(new Set(access.map(e=>e.id)).size,704)
 console.log({steps,failures,joins,links:access.length,drives:access.filter(q=>q.drive).length,borders:borders.length})
 assert.equal(failures,0)
 assert(quads>0&&!below.size&&!inverted.size)

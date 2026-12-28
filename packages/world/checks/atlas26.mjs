@@ -35,7 +35,7 @@ try{
  const renewed=changed()
  assert(retired.size&&renewed.size)
  const live=load(path.join(temp,'emitted.json'))
- const {properties}=await import('../duklianska2026.js')
+ const {properties,coveredBy}=await import('../duklianska2026.js')
  const {surveyHeights}=await import('../rooftops.js')
  const assemblies=load(source+'joined25.json')
  const joined={}
@@ -159,7 +159,7 @@ try{
  }
  assert.equal(properties.size,30)
  for(const id of Object.keys(reference.poses)){
-   if(!properties.has(id)&&!pitch[id]&&!ridges[id])assert.deepEqual(live.poses[id],reference.poses[id],id)
+   if(!properties.has(id)&&!coveredBy.has(id)&&!pitch[id]&&!ridges[id])assert.deepEqual(live.poses[id],reference.poses[id],id)
  }
  for(const [id,p] of properties){
    const current=live.poses[id]
@@ -173,8 +173,27 @@ try{
  }
  assert.deepEqual(live.posts.filter((p,i)=>!renewed.has(i)&&outside(p)),reference.posts.filter((p,i)=>!retired.has(i)&&outside(p)))
  assert.deepEqual(live.decks,reference.decks)
- assert.equal(live.walking.length,reference.walking.length+1)
- assert.deepEqual(live.walking.slice(1),reference.walking)
+ // The hall adds one polygon. Each absorbed survey sliver must be
+ // inside its host roof, with no separate collision or duplicate mesh.
+ const originals=new Set()
+ for(const [id,owner] of coveredBy){
+   assert.deepEqual(live.poses[id],{coveredBy:owner})
+   assert(properties.has(owner)&&reference.poses[id].faces.length)
+   const ring=outlines[id][0]
+   const panels=live.poses[owner].faces.filter(([m])=>m==='standing')
+   // Test the emitted convex panels, including the actual overhang.
+   for(const [x,z] of ring)assert(panels.some(([,,,panel])=>{
+     const cross=panel.map(([u,v],i)=>{
+       const [a,b]=panel[(i+1)%panel.length]
+       return (a-u)*(z-v)-(b-v)*(x-u)
+     })
+     return cross.every(c=>c>=-.0001)||cross.every(c=>c<=.0001)
+   }),id+' outside the host roof')
+   originals.add(JSON.stringify(ring))
+ }
+ const remaining=reference.walking.filter(r=>!originals.has(JSON.stringify(r)))
+ assert.equal(remaining.length,reference.walking.length-coveredBy.size)
+ assert.deepEqual(live.walking.slice(1),remaining)
  console.log('30 replacement builds checked separately. TIFF scores below apply to the atlas reference.')
  assert.deepEqual(live.roads,modern.r)
  const addresses=new Set(modern.b.map(r=>r[0]))

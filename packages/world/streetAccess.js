@@ -151,6 +151,16 @@ function currentAccess(){
    const toe=apron(p)
    if(!toe)continue
    const n=p.number,[u,v]=grid(...toe),{s,side}=nearest(u,v),sign=Math.sign(side)
+   if(p.layout?.side){
+     const {sign:hand,gate,aroundCorner}=p.layout.side
+     const corner=lotPoint(p,hand*(p.w/2+1.65),p.d/2+1.2)
+     const stops=[station(gate,6.58)]
+     if(aroundCorner)stops.push(corner)
+     const offset=Math.max(1.45,p.layout.side.steps*.31+.57+1.12)
+     stops.push(lotPoint(p,hand*(p.w/2+offset),p.layout.side.v),[u,v])
+     add([gate-.76,gate+.76,6.58],1.04,ribbon(stops,sign,1.04).slice(1),n)
+     continue
+   }
    const normal=[Math.sin(p.a),Math.cos(p.a)]
    const landing=d=>[u+normal[0]*d,v+normal[1]*d]
    const end=[-.52,.52].map(k=>[u-sign*k*normal[1],v+sign*k*normal[0]])
@@ -266,7 +276,10 @@ function occupied(){
    const [x,z]=grid(...toe)
    const u=(x-p.x)*Math.cos(p.a)-(z-p.z)*Math.sin(p.a)
    const v=(x-p.x)*Math.sin(p.a)+(z-p.z)*Math.cos(p.a)
-   box(u,(p.d/2+v)/2,1.3,v-p.d/2)
+   if(p.layout?.side){
+     const wall=p.layout.side.sign*p.w/2
+     box((wall+u)/2,v,Math.abs(wall-u),1.3)
+   }else box(u,(p.d/2+v)/2,1.3,v-p.d/2)
  }
  cells=paths.map(loop=>{
    const xs=loop.map(p=>p[0]),zs=loop.map(p=>p[1])

@@ -64,8 +64,8 @@ for(const p of properties.values()){
 // with the full rectangle of an annex. Shifts are local right / forward, m.
 // Number : family, optional width, depth, shifts, dormer count.
 const aerial={
- 1:['row'],2:['row'],3:['eaves'],4:['eaves',14.4,8.35,-.85,-1.2],6:['eaves',17.4,9.6,-1.7,-.6],
- 7:['eaves'],8:['eaves'],
+ 1:['row'],2:['row'],3:['eaves'],4:['row',14.4,8.35,-.85,-1.2],6:['row',17.4,9.8,-2.18,-.86],
+ 7:['row',undefined,9.55],8:['row',undefined,9.55],
  10:['hip'],11:['hip'],12:['hip'],13:['hip'],14:['hip'],15:['hip'],
  16:['hip'],17:['hip'],18:['hip'],19:['hip'],
  21:['end',9.1,18.7,-.5,-2.3],22:['end',9.3,17.5,-.7,-.6],23:['hip',8.8,13.6],
@@ -80,10 +80,26 @@ const row={
  1:{views:['PX-963097d3','PX-07','PX-194c343d'],color:0xa8bdc1,foot:0xd7d4c7,
     base:.23,door:.24,windows:[[.071,.68],[.474,1.23],[.835,1.22]],stacks:[.16,.68]},
  2:{views:['PX-963097d3','PX-07'],color:0xd7d7ce,foot:0x99a9bf,
-    base:.42,windows:[[.34,1.32],[.81,1.25]],stacks:[.55]}
+    base:.42,windows:[[.34,1.32],[.81,1.25]],stacks:[.55]},
+ // Side access is inferred from the clear yards. Window heights and
+ // clear widths are estimates. The sill is measured from the stair toe.
+ 4:{views:['PX-10e4c365','PX-6a6d6efd','PX-01a205b8'],color:0xedece4,foot:0x885946,
+    base:.5,eave:3.42,pipes:true,boards:true,trim:.51,windows:[[.27,1.74,1.02,1.43],[.78,1.75,1.02,1.43]],
+    stacks:[.30,.49],side:{sign:-1,v:-.8,steps:2,gate:157,aroundCorner:true}},
+ 6:{views:['PX-4c3e6028','PX-df813eef','PX-06','PX-10e4c365'],color:0xd6cebc,foot:0x898477,
+    base:.28,eave:3.12,ridge:-.9,over:.38,pipes:true,windows:[[.13,1.45,1.91,.78]],stacks:[.62],parts:['51103382'],
+    side:{sign:1,v:-1.3,steps:1,gate:185}},
+ 7:{views:['PX-e3f7f6e4','PX-05','PX-1778815e'],color:0xe2b456,foot:0x6b493c,
+    base:1.18,eave:4.44,pipes:true,frame:0x6a4734,windows:[[.15,1.33,1.94,1.46],[.49,1.36,1.94,1.46],[.84,1.32,1.94,1.46]],
+    stacks:[.34,.63],side:{sign:1,v:-.9,steps:6,gate:268,hood:true}},
+ 8:{views:['PX-e3f7f6e4','PX-05'],color:0xe4ad83,foot:0x886d5e,
+    base:1.87,eave:4.44,pipes:true,windows:[[.18,1.22,1.91,1.41,.12],[.51,1.22,1.91,1.41,.17],[.84,1.22,1.91,1.41,.92]],
+    stacks:[.33,.72]}
 }
 for(const p of properties.values()){
- const [family,w=p.w,d=p.d,u=0,v=0,dormers]=aerial[p.number]??['hall']
+ // Keep the street wall fixed when extending paired roofs over the
+ // deeper rear rooms visible on the orthophoto.
+ const [family,w=p.w,d=p.d,u=0,v=family==='row'?(p.d-d)/2:0,dormers]=aerial[p.number]??['hall']
  const [x,z]=lotPoint(p,u,v),{s,side}=nearest(x,z)
  Object.assign(p,{x,z,w,d,s,side})
  const {id,height,colour,pair}=p
@@ -100,9 +116,11 @@ for(const p of properties.values()){
 
  if(row[p.number]){
    const [,r,g,b]=tones[id]
-   const house={id,width:w,depth:d,tone:(r<<16)+(g<<8)+b,origin:{tone:'roof25/'+id,width:'OSM/'+id},
-     finishes:{roof:'standing',wall:'render',frame:'white',plinth:'concrete'}}
-   Object.assign(p,{house,family,layout:row[p.number],eave:3.4,rise:height-3.4})
+   const layout=row[p.number],eave=layout.eave??3.4
+   const source=aerial[p.number].length>1?'orthophoto-2025/':'OSM/'
+   const house={id,width:w,depth:d,tone:(r<<16)+(g<<8)+b,origin:{tone:'roof25/'+id,width:source+id},
+     finishes:{roof:'standing',wall:layout.boards?'boards':'render',frame:layout.frame?'painted':'white',plinth:'concrete'}}
+   Object.assign(p,{house,family,layout,eave,rise:height-eave})
    continue
  }
  const choose=(part,...options)=>options[Math.floor(sample(id,part)*options.length)]
@@ -147,6 +165,13 @@ for(const p of properties.values()){
  p.rise=q.rise=max(p.rise,q.rise)
  if(!p.layout)p.house.parts.pitch=2*p.rise/p.d
 }
+// Some mapped ways describe parts under one surveyed roof. Preserve
+// their identifiers in the inventory without a second building or path.
+export const coveredBy=new Map()
+for(const p of properties.values())for(const id of p.layout?.parts??[]){
+ if(coveredBy.has(id)||properties.has(id)||!source.lots[id])throw Error('Invalid building part '+id)
+ coveredBy.set(id,p.id)
+}
 export const streetBuildings=new Map([...properties].map(([id,p])=>
  [id,[p.number,id,p.x,p.z,p.w,p.d,p.a,p.eave,p.rise]]))
 
@@ -155,6 +180,8 @@ export const streetBuildings=new Map([...properties].map(([id,p])=>
 const toes=new Map()
 export function apron(p){
  if(p.layout){
+   const side=p.layout.side
+   if(side)return at(...lotPoint(p,side.sign*(p.w/2+side.steps*.31+.57),side.v))
    if(p.layout.door==null)return null
    return at(...lotPoint(p,(p.layout.door-.5)*p.w,p.d/2+.34))
  }
@@ -164,8 +191,27 @@ export function apron(p){
  }
  return toes.get(p.id)
 }
-// Share a single level datum across the party wall. Only the observed
-// door receives an approach, even though both halves remain selectable.
+// Each connected pair uses one ground reference across its shared ridge.
+// Side flights extend along the gable normal. The last riser and the
+// path use the same point, even on a sloping verge.
+function sideFlight(g,{sign,v,steps,hood}){
+ const x=-sign*v,sill=steps*.16,run=steps*.31+.57
+ for(let j=0;j<steps;j++){
+   const hi=(steps-j)*.16
+   const depth=j ? .31 : .88
+   g.box('ashlar',0xb6aba0,x,(hi-.36)/2,j ? .57+(j+.5)*.31 : .44,1.28,hi+.36,depth)
+ }
+ if(steps>2)for(const hand of [-1,1]){
+   const u=x+hand*.595
+   for(const [z,y] of [[.12,sill],[.72,sill],[run-.15,.16]])
+     g.pipe('enamel',0x544945,[u,y,z],[u,y+.92,z],.027)
+   g.pipe('enamel',0x544945,[u,sill+.92,.12],[u,sill+.92,.72],.034)
+   g.pipe('enamel',0x544945,[u,sill+.92,.72],[u,1.08,run-.15],.034)
+ }
+ if(hood)g.box('standing',0x784939,x,sill+2.48,.67,2.14,.15,1.42)
+ return {hole:{kind:'door',x,y:sill+1.06,w:1.04,h:2.12,frame:0x685043},
+   entrance:{point:g.point(x,sill,-.14),apron:g.point(x,0,run)}}
+}
 function buildRow(p,batch,floor){
  const {layout:f,w,d,eave,rise,house}=p
  const toe=apron(p)??apron(properties.get(p.pair))
@@ -176,8 +222,8 @@ function buildRow(p,batch,floor){
  })
  const front=t.at(0,0,d/2),back=t.at(0,0,-d/2,Math.PI)
  const style={wall:'render',color:f.color,base:f.base,foot:f.foot,skirt:'render',
-   trim:f.color,frame:0xebe8e1,detail:true,seed:p.id}
- const openings=f.windows.map(([u,width])=>({x:(u-.5)*w,y:1.64,w:width,h:1.38,
+   trim:f.color,frame:f.frame??0xebe8e1,detail:true,seed:p.id}
+ const openings=f.windows.map(([u,width,sill=.95,h=1.38,blind=0])=>({x:(u-.5)*w,y:sill+h/2,w:width,h,blind,
    divisions:width>1?[.5]:[],sill:0xd4d0c4}))
  let entrance
  if(f.door!=null){
@@ -187,20 +233,27 @@ function buildRow(p,batch,floor){
    entrance={point:front.point(x,.14,-.22),apron:front.point(x,0,.34)}
    downpipe(front,w/2-.11,eave,.36)
  }
- facade(front,w,floor,eave,openings,style)
+ facade(front,w,floor,eave,openings,{...style,wall:house.finishes.wall})
  facade(back,w,floor,eave,[-.25,.25].map(u=>({x:u*w,y:1.62,w:1.25,h:1.36})),style)
  const other=properties.get(p.pair)
- const end=Math.sign((p.x-other.x)*cos(p.a)-(p.z-other.z)*sin(p.a))
- const g=t.at(end*w/2,0,0,end*Math.PI/2)
- facade(g,d,floor,eave,[],style)
- g.polygon('render',f.color,[[-d/2,eave,0],[d/2,eave,0],[0,eave+rise,0]])
- roof(t,{length:w,depth:d,front:eave,peak:eave+rise,trimEnds:0,ends:false,
-   over:.3,cover:house.finishes.roof,tone:house.tone,folds:p.id})
+ const ridge=f.ridge??0,over=f.over??.3
+ const outer=other?Math.sign((p.x-other.x)*cos(p.a)-(p.z-other.z)*sin(p.a)):0
+ for(const end of outer?[outer]:[-1,1]){
+   const g=t.at(end*w/2,0,0,end*Math.PI/2)
+   const flight=end===f.side?.sign?sideFlight(g,f.side):null
+   if(flight)entrance=flight.entrance
+   facade(g,d,floor,eave,flight?[flight.hole]:[],style)
+   g.polygon(f.boards?'upright':'render',f.boards?0x644332:f.color,
+     [[-d/2,eave,0],[d/2,eave,0],[-end*ridge,eave+rise,0]])
+   if(f.pipes)downpipe(front,end*(w/2-.11),eave,over+.06)
+ }
+ roof(t,{length:w,depth:d,front:eave,peak:eave+rise,ridge,trimEnds:other?0:f.trim??.19,ends:!other,
+   over,cover:house.finishes.roof,tone:house.tone,folds:p.id})
  for(const u of f.stacks){
    const x=(u-.5)*w,peak=eave+rise
-   t.box('courses',0x986d58,x,peak+.14,0,.52,1.24,.54)
-   t.box('masonryBase',0x5f5751,x,peak+.8,0,.65,.1,.67)
-   t.box('enamel',0x625958,x,peak-.12,0,.59,.4,.61)
+   t.box('courses',0x986d58,x,peak+.14,ridge,.52,1.24,.54)
+   t.box('masonryBase',0x5f5751,x,peak+.8,ridge,.65,.1,.67)
+   t.box('enamel',0x625958,x,peak-.12,ridge,.59,.4,.61)
  }
  return {entrance,openings}
 }
