@@ -7,6 +7,7 @@ import {moulding,floralBoss,cuspedLight,ogee,piercedDiamond,romanHours,fourLight
 import {upperBay,southReturn,choirFacet,southLantern} from './ke-elisabeth-choir.js';
 import {westWindow,westGable,northGable,westPortal} from './ke-elisabeth-west.js';
 import {jambFigure,doorStraps} from './ke-elisabeth-jambs.js';
+import {judgment,panel} from './ke-elisabeth-relief.js';
 import {southSteps} from './ke-elisabeth-steps.js';
 import {belfry,arcade} from './ke-elisabeth-belfry.js';
 import {matthiasTower} from './ke-elisabeth-matthias.js';
@@ -77,12 +78,7 @@ function relief(batch,f){
   // Close the recess behind the groups right down to the lintel.
   f.box(stone,base,0,6.25,.354,3.04,2.31,.37);
   f.arch(stone,0x877462,0,5.16,.57,2.77,2.28,1.26,.11,trim);
-  // Two contiguous registers of figures converge below the canopy.
-  for(let j=-6;j<=6;j++){
-    drape(j*.196,5.173,.634,.816+.083*Math.sin(5*j),j,Math.abs(j)>3);
-    if(Math.abs(j)<=5)drape(j*.204,6.146,.631,.989-j*j*.022,j+4,j===0||j===-3);
-  }
-  for(let i=-4;i<=4;i++)drape(i*.248,5.16,.706,.58+.095*Math.cos(1.38*i),i+6,i===2);
+  judgment(f);
   for(const y of [5.12,6.121])f.box(stone,pale,0,y,.595,2.87,.09,.264);
   for(const s of [-1,1])for(let k=0;k<14;k++){
     const p=j=>[s*1.426*Math.cos(j*pi/28),6.18+1.29*Math.sin(j*pi/28)];
@@ -104,15 +100,17 @@ function relief(batch,f){
   }
   identify(batch,'exterior.transept.north.portal.panels');
   f.box(stone,base,0,7.9,.409,1.14,.898,.33);
-  drape(0,7.54,.617,.708,3);
+  for(const j of [-1,0,1])ogee(f,stone,pale,j*.346,8.04,.62,.351,.244,.023);
+  const [cx,,cz]=f.point(0,0,.733);
+  turn(batch,cx,cz,[[7.49,.064],[7.743,.106],[7.787,.162],[7.85,.08],[8.017,.094],
+    [8.041,.148],[8.095,.147],[8.118,.092],[8.366,0]].map(([h,r])=>[h,r,pale,stone]),8);
   // Outer panels have deep sill returns and a narrow canopy of cusps.
   for(let i=-2;i<=2;i++){
     const x=i*1.175,y=8.449-Math.abs(i)*1.484;
     f.box(stone,base,x,y+.938,.266,1.178,2.31,.57);
     f.box(stone,0x938675,x,y+.938,.551,1.052,1.79,.094);
-    drape(x,y+.048,.643,1.551+.082*Math.cos(i*2),i,i===0||i===-2);
+    panel(f,x,y,i);
     for(let j=-2;j<=2;j++){
-      drape(x+.171*j,y+.038,.706,.533+.272*Math.abs(Math.cos(j+i)),j+2);
       const u=x+j*.221;
       ogee(f,stone,trim,u,y+1.671,.861,.25,.184,.035);
     }
@@ -128,7 +126,6 @@ function relief(batch,f){
     }
     for(const side of [-1,1]){
       const u=x+side*.565;
-      drape(x+side*.333,y+.13,.629,.871+(i%2?.25:0),i+side);
       f.box(stone,trim,u,y+.99,.56,.102,2.47,.37);
       f.box(stone,pale,u,y+2.2,.48,.205,.266,.349);
       f.strip(stone,pale,[u,y+1.59],[x,y+1.94],.748,.093);

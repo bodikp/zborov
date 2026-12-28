@@ -236,8 +236,8 @@ const archPoint=(s,t,k=0)=>{
   const a=t*pi/2,u=Math.cos(a);
   // The label turns more sharply than the soffit at the crest.
   const lift=.92*Math.sin(a)+.08*(1-u)**2;
-  const shoulder=.116*k*(Math.sin(a)-(1-u)**10);
-  return [s*(2.74+.304*k)*u,5.453+(2.621+.76*k)*(lift-shoulder)];
+  const shoulder=.048*k*(Math.sin(a)-(1-u)**10);
+  return [s*(2.74+.592*k)*u,5.453+(2.621+.85*k)*(lift-shoulder)];
 };
 
 function porchVault(batch,f){
@@ -337,7 +337,7 @@ function porchArch(batch,f){
     for(let i=0;i<28;i++){
       const inner=t=>archPoint(s,t),outer=t=>archPoint(s,t,1);
       const a=inner(i/28),b=inner((i+1)/28),c=outer((i+1)/28),d=outer(i/28);
-      f.quad('bandStone',base,[...a,.032],[...b,.032],[...c,.032],[...d,.032]);
+      f.quad('bandStone',0x736658,[...a,.032],[...b,.032],[...c,.032],[...d,.032]);
       f.quad('bandStone',pale,[...a,.032],[...b,.032],[...b,.266],[...a,.266]);
       f.quad('bandStone',pale,[...d,.032],[...c,.032],[c[0],10.994,.032],[d[0],10.994,.032]);
     }
@@ -345,18 +345,27 @@ function porchArch(batch,f){
       [.841,.33,base,.068],[.953,.36,trim,.078],[1,.37,pale,.066]]){
       moulding(f,stone,c,t=>archPoint(s,t,k),z,r,31);
     }
+    // KE-WM-11119443. Recess the soffit behind the paired rolls.
+    const returns=[[0,.032],[-.089,.011],[-.163,-.122],[-.212,-.236],[0,-.341]];
+    for(let j=1;j<returns.length;j++){
+      const [k,z]=returns[j];
+      if(j<returns.length-1)moulding(f,stone,pale,t=>archPoint(s,t,k),z,.052,31);
+      const edge=(i,[v,d])=>[...archPoint(s,i/31,v),d];
+      for(let i=0;i<31;i++)f.quad(stone,base,edge(i,returns[j-1]),edge(i+1,returns[j-1]),
+        edge(i+1,returns[j]),edge(i,returns[j]));
+    }
     part(batch,'portal.arch.cusps');
-    for(let j=0;j<7;j++){
-      const t=i=>.961*(j+i)/7;
+    for(let j=0;j<6;j++){
+      const t=i=>.953*(j+i)/6;
       const bow=u=>archPoint(s,t(u),.143+.695*Math.sin(pi*u)**.667);
-      moulding(f,stone,pale,bow,.347,.049,16);
+      moulding(f,stone,pale,bow,.347,.041,16);
       for(let m=0;m<3;m++){
         const leaf=u=>{
           const p=(m+u)/3;
           const bulge=.173*Math.sin(pi*u);
           return archPoint(s,t(p),.097+Math.sin(pi*p)**.648*(.443+bulge));
         };
-        moulding(f,stone,trim,leaf,.372,.036,8);
+        moulding(f,stone,trim,leaf,.372,.028,8);
       }
       const [x,y]=bow(1);
       floralBoss(f,stone,trim,x,y,.409,.095,6);

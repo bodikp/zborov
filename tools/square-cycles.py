@@ -47,7 +47,8 @@ def light_nave(scene, *args):
         tree.links.new(bs.inputs['Base Color'].links[0].from_socket, bs.inputs.get('Emission Color') or bs.inputs['Emission'])
         bs.inputs['Emission Strength'].default_value = strength
     daylight, warm = (.91, .96, 1.), (1., .74, .47)
-    lights = [(x, 9.5 + (-1 if i % 2 else 1)*3.8, 12.7, 554, daylight, 2.2)
+    # Keep the fill sphere inside the tapering east end, behind the glass.
+    lights = [(x, 9.5 + (-1 if i % 2 else 1)*3.8, 12.7, 554, daylight, .52 if x == 69 else 2.2)
               for i, x in enumerate([21, 28, 34, 42, 48, 55, 62, 69])]
     # Soft pools above and below the two tiers. Keep the fill off the
     # suspended oval and on the side from which the window light enters.
