@@ -72,18 +72,28 @@
     },
     {
       "id": "VHC-IMHD-586",
-      "use": "independent-check",
-      "limits": "1632 in service and two depot scenes. Open covers and adjacent vehicles limit rear comparisons."
+      "use": "support",
+      "limits": "Withheld at d94556b then consulted for 88822d5. 1632 in service and two depot scenes. Open covers and adjacent vehicles limit rear comparisons."
     },
     {
       "id": "VHC-IMHD-3069",
-      "use": "independent-check",
-      "limits": "1632 in service and two depot scenes. Open covers and adjacent vehicles limit rear comparisons."
+      "use": "support",
+      "limits": "Withheld at d94556b then consulted for 88822d5. 1632 in service and two depot scenes. Open covers and adjacent vehicles limit rear comparisons."
     },
     {
       "id": "VHC-IMHD-1378",
+      "use": "support",
+      "limits": "Withheld at d94556b then consulted for 88822d5. 1632 in service and two depot scenes. Open covers and adjacent vehicles limit rear comparisons."
+    },
+    {
+      "id": "VHC-IMHD-35884",
       "use": "independent-check",
-      "limits": "1632 in service and two depot scenes. Open covers and adjacent vehicles limit rear comparisons."
+      "limits": "Driver training and winter conversions. Grilles and lighting options differ from the passenger coach."
+    },
+    {
+      "id": "VHC-IMHD-70094",
+      "use": "independent-check",
+      "limits": "Driver training and winter conversions. Grilles and lighting options differ from the passenger coach."
     }
   ],
   "gap": "No measured local vehicle, registered camera or factory body sections. Rear fittings, details behind glazing and finish condition partly inferred."

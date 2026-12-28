@@ -89,6 +89,31 @@
       "id": "VHC-VAN-X6",
       "use": "support",
       "limits": "Blue cargo derivative. Only lower windshield, stalks and cab proportions are relevant."
+    },
+    {
+      "id": "VHC-VAN-X7",
+      "use": "independent-check",
+      "limits": "Ambulance cab, wheel openings and rear three-quarter profile. Different glazing, equipment and paint."
+    },
+    {
+      "id": "VHC-VAN-X8",
+      "use": "independent-check",
+      "limits": "Ambulance cab, wheel openings and rear three-quarter profile. Different glazing, equipment and paint."
+    },
+    {
+      "id": "VHC-DK-4810",
+      "use": "support",
+      "limits": "Close-up of front grille, auxiliary lamps and bumper. Variants differ, cab roof and flanks outside the frame."
+    },
+    {
+      "id": "VHC-DK-4818",
+      "use": "support",
+      "limits": "Close-up of front grille, auxiliary lamps and bumper. Variants differ, cab roof and flanks outside the frame."
+    },
+    {
+      "id": "VHC-DK-4820",
+      "use": "support",
+      "limits": "Close-up of front grille, auxiliary lamps and bumper. Variants differ, cab roof and flanks outside the frame."
     }
   ],
   "gap": "No measured local vehicle, registered camera or factory body sections. Rear fittings, details behind glazing and finish condition partly inferred."

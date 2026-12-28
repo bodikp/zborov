@@ -72,18 +72,33 @@
     },
     {
       "id": "VHC-IMHD-2453",
-      "use": "independent-check",
-      "limits": "2453 and 2454 show a single stop and open doors. 23412 is a distant street view."
+      "use": "support",
+      "limits": "Withheld at d94556b then consulted for 88822d5. 2453 and 2454 show a single stop and open doors. 23412 is a distant street view."
     },
     {
       "id": "VHC-IMHD-2454",
-      "use": "independent-check",
-      "limits": "2453 and 2454 show a single stop and open doors. 23412 is a distant street view."
+      "use": "support",
+      "limits": "Withheld at d94556b then consulted for 88822d5. 2453 and 2454 show a single stop and open doors. 23412 is a distant street view."
     },
     {
       "id": "VHC-IMHD-23412",
+      "use": "support",
+      "limits": "Withheld at d94556b then consulted for 88822d5. 2453 and 2454 show a single stop and open doors. 23412 is a distant street view."
+    },
+    {
+      "id": "VHC-IMHD-19556",
       "use": "independent-check",
-      "limits": "2453 and 2454 show a single stop and open doors. 23412 is a distant street view."
+      "limits": "Archival fleet grouping and a parked interurban body with a different door layout. Compare crown and glazing only."
+    },
+    {
+      "id": "VHC-IMHD-23720",
+      "use": "independent-check",
+      "limits": "Archival fleet grouping and a parked interurban body with a different door layout. Compare crown and glazing only."
+    },
+    {
+      "id": "VHC-IMHD-3099",
+      "use": "independent-check",
+      "limits": "Archival fleet grouping and a parked interurban body with a different door layout. Compare crown and glazing only."
     }
   ],
   "gap": "No measured local vehicle, registered camera or factory body sections. Rear fittings, details behind glazing and finish condition partly inferred."

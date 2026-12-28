@@ -1,5 +1,5 @@
 ---
-revision: d94556b
+revision: 88822d5
 achieved:
   accuracy: 2
   realism: 2
@@ -15,12 +15,12 @@ Keep object.vehicle.ro as a parked exterior example in the Asset Lab. No local s
 
 ## Assessment
 
-The archival side view 2454 puts the edges of both entrances within about 0.11 m of the model under a simple height calibration. The three middle bays, unequal overhang and four-leaf doors read clearly. The blades now sweep in parallel. Passenger occlusion, the rounded nose and uncertainty about the rear quarter and roof remain. The review found a squarer rear roof transition, heavy surrounds and different upper window divisions from 2454.
+The rear roof rolls farther inboard, the glazing surrounds are slimmer and the upper panes of the three central bays have shallower divisions. The 2454 entrance measurement remains applicable. The newly reserved high views offer little detail, and the single-door coach in 3099 is a different body. The precise corner radii and glazing sections remain uncertain. The driver pane appears broad and the left flank more uniform than in the foreground bus of the archive views.
 
 Accuracy 2 reflects the documented envelope and unresolved section and variant differences. Realism 2 reflects credible scale, reflections and road contact. The repeated surface finish, seats and small fittings still look rendered. Coverage 3 covers the stationary exterior including both sides, both ends, roof and opposing obliques. Driving, interior tours and service access fall outside the brief.
 
 ## Inspection
 
-An independent Codex reviewer inspected the original unmarked views before reference comparison. The returning reviewer knew the earlier decisions. Earlier check material informed revisions. Thirteen further photographs across the fleet were withheld until d94556b. See the collection for crops, specimen overlap and later use in revisions. No photographic camera has a registered fit.
+An independent Codex reviewer inspected the original unmarked views before reference comparison. The returning reviewer knew the earlier decisions. Earlier check material informed revisions. Eleven further photographs across the fleet were withheld until 88822d5. The three subsequent Dolní Kalná close-ups were consulted for the 1203 revision. See the collection for crops, specimen overlap and later use in revisions. No photographic camera has a registered fit.
 
 Seven Blender 4.3 Cycles views use Urban Street 02, Asphalt 02 and a repositioned sun. The two 52 mm perspectives use 1000 × 550 at 12 samples. Five orthographic views use 660 × 363 at 5 samples. The studio script uses thin dielectric glass with angle-dependent reflection and a clear coat on enamel and ivory. The portable GLB uses alpha transparency and standard metallic-roughness materials. Intel Open Image Denoise was applied in sRGB. Paving and background are part of the inspection setup.

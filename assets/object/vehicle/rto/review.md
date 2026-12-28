@@ -1,5 +1,5 @@
 ---
-revision: f360586
+revision: 88822d5
 achieved:
   accuracy: 2
   realism: 2
@@ -15,12 +15,12 @@ Keep object.vehicle.rto as a parked exterior example in the Asset Lab. No local 
 
 ## Assessment
 
-The stalks now rise from the belt. Assessment of d94556b exposed a second set of indicators and high headlamps. Photograph 73209 then informed the revised lower screen edge, paired wipers and spacing of the headlights. The new front ratio agrees with that construction view. The side glass wrap and grille section remain approximate. The repeated restored 236 cannot establish all 1965 trim. The duplicate strips are gone. The front still appears flatter and the lamp faces narrower than in 73209 and 80224.
+The curved front, reflector assemblies, split bumper and raised mirror stalks read in the approach view. Exposure 100139 agrees with the earlier clear glass proportion. Both new images show the same restored 236. The actual lamp recesses and compound glazing still lack independent section measurements. Compared with 236 the screen wraps less, the grille is sharper and the lamps project farther.
 
 Accuracy 2 reflects the documented envelope and unresolved section and variant differences. Realism 2 reflects credible scale, reflections and road contact. The repeated surface finish, seats and small fittings still look rendered. Coverage 3 covers the stationary exterior including both sides, both ends, roof and opposing obliques. Driving, interior tours and service access fall outside the brief.
 
 ## Inspection
 
-An independent Codex reviewer inspected the original unmarked views before reference comparison. The returning reviewer knew the earlier decisions. Earlier check material informed revisions. Thirteen further photographs across the fleet were withheld until d94556b. See the collection for crops, specimen overlap and later use in revisions. No photographic camera has a registered fit.
+An independent Codex reviewer inspected the original unmarked views before reference comparison. The returning reviewer knew the earlier decisions. Earlier check material informed revisions. Eleven further photographs across the fleet were withheld until 88822d5. The three subsequent Dolní Kalná close-ups were consulted for the 1203 revision. See the collection for crops, specimen overlap and later use in revisions. No photographic camera has a registered fit.
 
 Seven Blender 4.3 Cycles views use Urban Street 02, Asphalt 02 and a repositioned sun. The two 52 mm perspectives use 1000 × 550 at 12 samples. Five orthographic views use 660 × 363 at 5 samples. The studio script uses thin dielectric glass with angle-dependent reflection and a clear coat on enamel and ivory. The portable GLB uses alpha transparency and standard metallic-roughness materials. Intel Open Image Denoise was applied in sRGB. Paving and background are part of the inspection setup.

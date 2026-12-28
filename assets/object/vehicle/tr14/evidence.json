@@ -67,18 +67,28 @@
     },
     {
       "id": "VHC-IMHD-280444",
-      "use": "independent-check",
-      "limits": "6311 and converted 6266. Both differ in finish, headgear and service from the model."
+      "use": "support",
+      "limits": "Withheld at d94556b then consulted for 88822d5. 6311 and converted 6266. Both differ in finish, headgear and service from the model."
     },
     {
       "id": "VHC-IMHD-280400",
-      "use": "independent-check",
-      "limits": "6311 and converted 6266. Both differ in finish, headgear and service from the model."
+      "use": "support",
+      "limits": "Withheld at d94556b then consulted for 88822d5. 6311 and converted 6266. Both differ in finish, headgear and service from the model."
     },
     {
       "id": "VHC-IMHD-280391",
+      "use": "support",
+      "limits": "Withheld at d94556b then consulted for 88822d5. 6311 and converted 6266. Both differ in finish, headgear and service from the model."
+    },
+    {
+      "id": "VHC-IMHD-300239",
       "use": "independent-check",
-      "limits": "6311 and converted 6266. Both differ in finish, headgear and service from the model."
+      "limits": "6278 in traffic and a depot rear with a neighbouring tram. No clear view of stowed collectors."
+    },
+    {
+      "id": "VHC-IMHD-303570",
+      "use": "independent-check",
+      "limits": "6278 in traffic and a depot rear with a neighbouring tram. No clear view of stowed collectors."
     }
   ],
   "gap": "No measured local vehicle, registered camera or factory body sections. Rear fittings, details behind glazing and finish condition partly inferred."

@@ -12,9 +12,9 @@ Run `node tools/check-vehicle-profiles.mjs <private directory>` with the origina
 
 | Model | Input name | imhd.sk illustration | Source pixels | Overlap |
 | --- | --- | --- | --- | --- |
-| RO | im182.pic | 00000200 | 426 × 121 | 87.34% |
-| RTO | im48.pic | 00000195 | 432 × 126 | 92.39% |
-| C 734 | im55.pic | 00001127 | 442 × 123 | 87.47% |
+| RO | im182.pic | 00000200 | 426 × 121 | 87.45% |
+| RTO | im48.pic | 00000195 | 432 × 126 | 92.34% |
+| C 734 | im55.pic | 00001127 | 442 × 123 | 87.44% |
 | 14Tr | im33.pic | 00000376 | 454 × 221 | 94.24% |
 
 The drawings are illustrations, without a consistent scale between dimension chains. For example the RO axle span of about 229 pixels gives 42.4 pixels per metre, which would put the 10.4 m body at 441 pixels, wider than the entire 426 pixel image. Preserve the published wheelbase and envelope. Outer-mask agreement cannot establish the position of windows or internal detail. Confirm against factory sections and physical measurements before treating the profiles as verified.
@@ -67,3 +67,18 @@ Repeat the earlier procedure with the crops below at 360 px width. Ratios use th
 | 14Tr | 280391 | 950×1020+815+177 | 66, 217, 299 | 0.65 | The measuring vehicle 6266 has different signage and roof equipment. |
 
 These are local checks. A near match on one ratio cannot settle compound curvature, hidden sections or historical service. The newer 14Tr photographs include 6311 in addition to 6266. The two exposures of 6311 show a different finish and equipment from the earlier 6309 set.
+
+## Lens and body revisions
+
+Eleven additional exposures were held back until 88822d5. The table uses the preceding crop convention, now resized to 304 px wide. Readings are approximate and give the visible clear height relative to the distance from the top seal to the near lamp centre.
+
+| Vehicle | Exposure | Crop | Photo rows | Photo ratio |
+|---|---|---|---|---|
+| RTO | 100139 | 1040×1030+200+694 | 35, 118, 212 | 0.47 |
+| C 734 | 35884 | 615×700+926+588 | 37, 179, 269 | 0.61 |
+| 14Tr | 300239 | 673×770+960+361 | 54, 215, 300 | 0.65 |
+| 1203 | VAN-X7 | 1580×1560+833+353 | 30, 107, 234 | 0.38 |
+
+The RTO front reproduces an earlier reading on the same restored bus. The Karosa training vehicle and 14Tr 6278 corroborate earlier proportions but have different fittings. The ambulance shows a lower fraction than the model. Its visor, angle and cab trim make a direct section correction uncertain. Neither ambulance checks the passenger body window sequence. The additional archival RO photographs include elevated views and a one-door coach. Their rooflines are useful, but the parked coach cannot check the urban door layout.
+
+For c73021a, Dolní Kalná DSC4810 shows a dark grille with offset lettering, round yellow auxiliary light and a silver bumper holding the plate. DSC4818 has a different bumper and DSC4820 lacks that lamp. The chosen trim follows 4810. These three details were construction evidence. No reading of the windshield is possible from these crops.

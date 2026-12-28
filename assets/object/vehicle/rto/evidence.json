@@ -67,13 +67,23 @@
     },
     {
       "id": "VHC-IMHD-81605",
-      "use": "independent-check",
-      "limits": "Fleet line-up with different bodies and another view of restored 236. Repeated vehicle."
+      "use": "support",
+      "limits": "Withheld at d94556b then consulted for 88822d5. Fleet line-up with different bodies and another view of restored 236. Repeated vehicle."
     },
     {
       "id": "VHC-IMHD-80224",
+      "use": "support",
+      "limits": "Withheld at d94556b then consulted for 88822d5. Fleet line-up with different bodies and another view of restored 236. Repeated vehicle."
+    },
+    {
+      "id": "VHC-IMHD-100139",
       "use": "independent-check",
-      "limits": "Fleet line-up with different bodies and another view of restored 236. Repeated vehicle."
+      "limits": "Front and flank of restored 236. Separate exposures of a known specimen."
+    },
+    {
+      "id": "VHC-IMHD-100160",
+      "use": "independent-check",
+      "limits": "Front and flank of restored 236. Separate exposures of a known specimen."
     }
   ],
   "gap": "No measured local vehicle, registered camera or factory body sections. Rear fittings, details behind glazing and finish condition partly inferred."
