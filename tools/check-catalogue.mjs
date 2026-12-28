@@ -71,9 +71,15 @@ assert.deepEqual(ids(components.flatMap(p=>p.views)),ids(views));
 // The transparent batch in batch.js is distinct from opaque glass.
 const glazedScreens=['doors','fanlight'].map(key=>cathedralId+'.interior.gallery.west.vestibule.'+key);
 assert.deepEqual(ids(components.filter(p=>p.basic.includes('glazing'))),glazedScreens);
+// Two uses of the same garland. Keep foliage confined to the memorial
+// wreaths and the portable planting framing the south door in Prešov.
+const memorial=cathedralId+'.exterior.aisles.north.paired';
+const mikulasId='landmark.sk.presov.mikulas';
+for(const [parts,expected] of [[components,memorial],[api.parts(mikulasId).components,mikulasId+'.porch']])
+  assert.deepEqual(ids(parts.filter(p=>p.basic.includes('leaf'))),[expected]);
 for(const part of components){
   assert(part.id.startsWith(cathedralId+'.')&&(part.materials.length||part.basic.length),part.id);
-  for(const name of part.basic)assert(['metal','glass','glazing'].includes(name),name);
+  for(const name of part.basic)assert(['metal','glass','glazing'].includes(name)||(name==='leaf'&&part.id===memorial),part.id+' · '+name);
   if(glazedScreens.includes(part.id))assert(part.materials.includes('material.timber.joinery.varnished'),part.id);
   for(const id of part.materials)assert(api.usedBy(id).some(u=>u.parent===cathedralId),id);
   for(const {id,fitted,href} of part.views){
