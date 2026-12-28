@@ -1,5 +1,5 @@
 ---
-revision: f144195
+revision: 2c948b2
 achieved:
   accuracy: null
   realism: null
@@ -12,6 +12,12 @@ comparisons: []
 [Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
 Use the Victoria images for the tub, seating, canopy and suspension. The earlier motorised derivative has little bearing on these parts.
+
+## Exterior check at 2c948b2
+
+The returning independent reviewer inspected eight Cycles views, two steering poses, WebGL and the wheel-fitted view before comparing the references. LS-VICTORIA-GYUMRI was held out from construction. Its low entry, elevated box and iron support the arrangement, while its different body and two-horse hitch leave the shafts and exact 1910 configuration unresolved. The hood height and wheel proportions closely follow LS-VICTORIA-1, which guided construction. The step support looks thin, lower hood folds repeat and the dark opening hides the passenger cushion and skirt.
+
+The provisional street exterior assessment remains **2 / 2 / 3** at 6–20 m. All 2,161 sampled steering poses cleared the wheel-band test. The mobile Lab loaded the motion view. The reviewer saw selected poses only.
 
 ## Exterior check at f144195
 
