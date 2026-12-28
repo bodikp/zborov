@@ -57,7 +57,7 @@ export function southPortal(f){
       const c=[0xcfab87,0xb58d69,0xd8b790][i];
       const depth=[.31,.351,.392][i];
       f.box(stone,c,s*r,1.638,depth-.092,.137,2.764,.184);
-      const at=(t,u,z)=>[s*u*Math.cos(t),3.02+u*Math.sin(t),z];
+      const at=(t,u,z)=>[s*u*Math.cos(t),3.02+(u-.74*(u-1.176)*Math.sin(t)**4)*Math.sin(t),z];
       for(let k=0;k<32;k++){
         const a=k*Math.PI/64,b=a+Math.PI/64;
         f.quad(stone,c,at(a,r-.07,depth-.047),at(a,r+.07,depth),at(b,r+.07,depth),at(b,r-.07,depth));
@@ -71,16 +71,23 @@ export function southPortal(f){
   f.box('metal',0x2c2421,.136,1.465,.345,.084,.234,.037);
   f.box('castBronze',0x705a43,.194,1.49,.402,.214,.026,.053);
   f.box('metal',0x564c42,2.04,2.77,.218,.414,.302,.062);
-  // Dark radial glazing and the lip of the circular reveal.
-  const y=4.72;
-  for(let i=0;i<24;i++){
-    const p=k=>[.395*Math.cos(k*Math.PI/12),y+.395*Math.sin(k*Math.PI/12),.386];
-    f.quad('glass',[0x362832,0x364642,0x463849][i%3],[0,y,.386],p(i),p(i+1),p(i+1));
-    if(i%2===0)f.strip('metal',0x736b60,[0,y],p(i),.392,.015);
+  // The roundel is seen steeply from below. Carry the dark reveal
+  // through the stone and taper its opening out towards the street.
+  const y=4.72,n=48;
+  const at=(i,r,z)=>[r*Math.cos(i*2*Math.PI/n),y+r*Math.sin(i*2*Math.PI/n),z];
+  const profile=[[.336,.219],[.382,.361,0x513e34],[.398,.37,0x805f4a],
+    [.408,.392,0xb0886a],[.434,.392,0xcaa783],[.469,.212,0xcfb191]];
+  for(let i=0;i<n;i++){
+    const pane=k=>at(k,.339,.221);
+    f.quad('glass',[0x342735,0x41514a,0x453c50][Math.floor(i/4)%3],
+      [0,y,.221],pane(i),pane(i+1),pane(i+1));
+    if(i%4===0)f.strip('metal',0x87796f,[0,y],pane(i),.227,.012);
+    for(let j=1;j<profile.length;j++){
+      const a=profile[j-1],b=profile[j];
+      f.quad(stone,b[2],at(i,...a),at(i+1,...a),at(i+1,...b),at(i,...b));
+    }
   }
-  for(const r of [.123,.261,.361])f.ring('metal',0x847765,0,y,.395,r,.019,40);
-  f.ring(stone,0x4a372d,0,y,.401,.392,.088,48);
-  f.ring(stone,0xd1af8e,0,y,.416,.476,.091,48);
+  for(const r of [.104,.218,.303])f.ring('metal',0x847765,0,y,.229,r,.014,40);
 }
 
 // School side, PO-WM-186273092. Paired volutes over a broken pediment.

@@ -1,7 +1,7 @@
 import {distance,walkAt} from './presov-walk.js';
 import {fronts} from './assets/scenes/presov.js';
 import {lines} from './places/sk/localities/presov/lines.js';
-import {trees} from './places/sk/localities/presov/plan.js';
+import {trees,promenade} from './places/sk/localities/presov/plan.js';
 import {outlines} from './places/sk/localities/presov/outlines.js';
 
 // Supplementary live cameras reuse the same frontage line as the builder.
@@ -34,6 +34,10 @@ export function plan(svg,shots){
   polygon(svg,[[-83.7,-50.31],[25.93,-99.11],[107.28,83.59],[-2.35,132.4]],'#f8f5eb');
   make(svg,'polyline',{points:'10.8,-77 32,-21 40,2 50.5,30 53,38 78,97',
     stroke:'#d5d1c5','stroke-width':8,fill:'none'});
+  make(svg,'polyline',{points:promenade.join(' '),fill:'none',stroke:'#d7c6a8','stroke-width':2.45});
+  const fountain=link('fountain','Neptúnova fontána');
+  make(fountain,'circle',{cx:49.7,cy:86.61,r:5.4,fill:'#306766',stroke:'white','stroke-width':.7});
+  make(fountain,'text',{x:49.7,y:88.6,'font-size':6},'D');
   for(const [cx,cy] of trees)make(svg,'circle',{cx,cy,r:2.5,fill:'#b6c9a4'});
   for(const {key,polygon:shape,x,z,number,line} of plots){
     const g=line?link(key,'Hlavná '+number):svg;

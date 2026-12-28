@@ -75,6 +75,10 @@
       "definition": "assets/scenes/presov.js#shots.trojica"
     },
     {
+      "id": "fountain",
+      "definition": "assets/scenes/presov.js#shots.fountain"
+    },
+    {
       "id": "doorway",
       "definition": "assets/scenes/presov.js#shots.doorway"
     },

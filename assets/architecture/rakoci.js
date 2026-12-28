@@ -188,7 +188,7 @@ function lattice(f,x,y,z,w,h,round=false){
       }
       if(hi-lo<.002)continue;
       const p=t=>[x+s*t,y+a+t*slope];
-      forged(f,'metal',round?0x958e86:0x50483f,p(lo),p(hi),z+s*.005,.016,.009);
+      forged(f,'metal',round?0x958e86:0x81766b,p(lo),p(hi),z+s*.005,round?.016:.023,.014);
     }
     for(let j=-2;j<=2;j++){
       const v=(i+(j%2?.5:0))*dy;
@@ -205,7 +205,15 @@ function lattice(f,x,y,z,w,h,round=false){
 }
 function lower(f,x,n){
   const w=n*1.02-.16,y=1.18,h=1.72;
-  f.pane('glass',0x56595a,x,y+h/2,-.18,w,h,[.46,.63,.91,.68]);
+  // Separate, slightly bowed lights behind the ironwork. The offset of
+  // each pane breaks the reflected roofline at the central stone pier.
+  for(let i=0;i<n;i++){
+    const u=x+(i-(n-1)/2)*1.02;
+    const p=(s,t)=>[u+s*.434,y+h*t,-.18+.009*s*Math.sin(u*7)+.012*t];
+    f.quad('glass',0x849199,p(-1,0),p(1,0),p(1,1),p(-1,1),[.43,.51,1,.92]);
+    for(const side of [-1,1])f.box(wood,0x574536,u+side*.417,y+h/2,-.145,.04,h,.046);
+    f.box(wood,0x5a4736,u,y+1.18,-.139,.86,.045,.044);
+  }
   const a=x-w/2,b=x+w/2;
   f.quad(cut,ochre,[a,y,0],[b,y,0],[b,y,-.19],[a,y,-.19]);
   f.quad(cut,ochre,[a,y+h,-.19],[b,y+h,-.19],[b,y+h,0],[a,y+h,0]);

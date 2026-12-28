@@ -52,10 +52,23 @@ test('Street stations link to local photographs and have individual landmark che
 });
 
 test('Presov layers have finite surfaces, contact with street and separate identities',()=>{
-  const {group,parts,dispose}=compose({materials:false});
+  const {group,parts,reflections,dispose}=compose({materials:false});
   try{
     assert.equal(group.children.length,6);
     assert.equal(parts.Trees.children.length,30);
+    assert.equal(reflections.length,3);
+    assert.equal(new Set(reflections.map(r=>r.mesh.parent.userData.assetId)).size,3);
+    for(const {mesh,eye} of reflections){
+      assert.match(mesh.name,/ · glass$/);
+      assert.ok(eye.every(Number.isFinite));
+    }
+    // The park camera should see the group above the basin, not a tree.
+    group.updateMatrixWorld(true);
+    const start=new Vector3(...shots.fountain.eye);
+    const dir=new Vector3(49.7,2.94,86.61).sub(start).normalize();
+    const hit=new Raycaster(start,dir,0,8).intersectObject(group,true)[0];
+    assert.equal(hit?.object.name,'Hlavná · carvedStone');
+    assert.ok(hit.distance>5.9);
     const geometries=new Set();
     group.traverse(o=>{
       if(!o.isMesh||geometries.has(o.geometry))return;

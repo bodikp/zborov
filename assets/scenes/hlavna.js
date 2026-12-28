@@ -230,3 +230,27 @@ export function courtyard(b,a){
     f.box('skim',0xf2e0c8,x+3*i,4.023,-d-15.37,1.734,.13,.29);
   }
 }
+
+// Low iron edging photographed in the southern park, PO-WM-186115445.
+// The opening in the north run aligns with the main promenade.
+export function parkEdges(b){
+  for(const [[x,z],[u,v]] of [
+    [[16,63],[26.4,57.64]],[[32.1,54.71],[49,46]],[[50.4,48],[76.7,108]]
+  ]){
+    const f=elevation(b,wall(x,z,Math.atan2(v-z,u-x)));
+    const length=Math.hypot(u-x,v-z),spans=Math.round(length/1.72),step=length/spans;
+    for(let j=0;j<=spans;j++){
+      const p=j*step;
+      f.box('metal',iron,p,.28,0,.052,.56,.052);
+      f.box('metal',rim,p,.527,0,.082,.059,.082);
+      f.ring('metal',iron,p,.59,.01,.047,.046,10);
+      if(j===spans)continue;
+      for(const y of [.153,.443])f.box('metal',iron,p+step/2,y,0,step,.034,.037);
+      for(let k=0;k<8;k++){
+        const a=p+step*(k+.5)/8;
+        f.ring('metal',rim,a,.333,.019,step/16,.021,12);
+        f.box('metal',iron,a,.197,.019,.018,.084,.024);
+      }
+    }
+  }
+}

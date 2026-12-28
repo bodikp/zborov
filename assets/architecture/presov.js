@@ -1,3 +1,4 @@
+import {flowingHead,quarries} from './presov-tracery.js';
 import {schoolPortal,southPortal} from './presov-portals.js';
 // Exterior studies at street distance. All builders take the same east/up/south
 // frame. A facade's local +Z points outwards. Sources and limits live in Prešov.
@@ -58,6 +59,7 @@ function light(f,x,y,w,h,z=0,trim=stone,pointed=false,count=pointed?3:2){
       f.quad('glass',colour,p(-1,low),p(1,low),p(1,high),p(-1,high),
         [brightness,brightness+.06,brightness+.21,brightness+.12]);
       if(pointed&&h>6){
+        quarries(f,px,low,span,step,z,seed);
         // Lead cames. Keep the long iron saddle bars separate from
         // the finer border and joints in each panel of the glazing.
         for(const sign of [-1,1]){
@@ -105,27 +107,22 @@ function light(f,x,y,w,h,z=0,trim=stone,pointed=false,count=pointed?3:2){
         f.strip('metal',0x504844,[cx+s*half,y0+.52],[cx-s*half,y0+1.17],z+.083,.009);
       }
     }
+    if(count===5){
+      flowingHead(f,x,top,w,rise,trim);
+      return;
+    }
     // Lobed heads rise above each mullion. The central light reaches into
     // the tracery of the five-light portal window.
     const step=w/count,spring=y+h-rise;
     for(let k=0;k<count;k++){
-      const cx=x+(k+.5-count/2)*step,lift=count===5&&k===2?.46:.04;
+      const cx=x+(k+.5-count/2)*step,lift=.04;
       const at=u=>[cx+step*.485*Math.cos(u),spring+step*.5*Math.sin(u)+lift];
       for(let j=0;j<12;j++)f.strip('carvedStone',trim,at(j*pi/12),at((j+1)*pi/12),z+.132,.076);
-      if(lift>.1)for(const s of [-1,1])
-        f.box('carvedStone',trim,cx+s*step*.48,spring+lift/2,z+.121,.082,lift,.086);
       for(let j=0;j<3;j++)f.ring('carvedStone',trim,cx+.17*step*Math.sin(j*tau/3),
         spring+lift+.066+.17*step*Math.cos(j*tau/3),z+.127,step*.214,.043,10);
     }
     for(const i of [-1,0,1]){
-      if(count===5&&i===0){
-        for(const side of [-1,1]){
-          const tip=k=>[x+side*(.63*(1-k/16)+.084*Math.sin(k*pi/8)),spring+.48+1.43*k/16];
-          for(let k=0;k<16;k++)f.strip('carvedStone',trim,tip(k),tip(k+1),z+.161,.082);
-        }
-        continue;
-      }
-      const cx=x+i*w*(count===5?.22:.186),cy=spring+rise*(i?.347:.66),r=w*(i?.136:.109);
+      const cx=x+i*w*.186,cy=spring+rise*(i?.347:.66),r=w*(i?.136:.109);
       f.ring('carvedStone',trim,cx,cy,z+.14,r,.068,18);
       for(let k=0;k<4;k++)f.ring('carvedStone',trim,cx+.55*r*Math.cos(k*pi/2),cy+.55*r*Math.sin(k*pi/2),z+.144,r*.39,.047,9);
     }
