@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {MeshBVH} from 'three-mesh-bvh';
-import {equipment} from '../assets/vehicles/options.js';
+import {equipment,setVehiclePose} from '../assets/vehicles/options.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Box3,Raycaster,Vector3} from 'three';
@@ -195,16 +195,19 @@ test('Octavia hatch clears the fixed rear lamps and bumper reflectors through it
   const body=vehicle('octavia',true),kit=equipment(body);
   const hatch=body.children.filter(m=>m.userData.joint?.startsWith('Hatch:'));
   const lamps=body.children.filter(m=>!m.userData.joint&&
-    ['stop light','rear reflector ribs','reversing optic','ruby prisms'].includes(m.material.name));
+    ['stop light','rear reflector ribs','reversing optic','ruby prisms','tail lamp backing','tail lamp guide'].includes(m.material.name));
   assert.ok(hatch.some(m=>m.material.name==='enamel'));
-  assert.equal(new Set(lamps.map(m=>m.material.name)).size,4);
-  // The registered point must follow the actual left lens after changes.
+  assert.equal(new Set(lamps.map(m=>m.material.name)).size,6);
+  // The registered point must follow the actual lenses after changes.
   const cameras=JSON.parse(readFileSync(new URL('../assets/object/vehicle/octavia/cameras.json',import.meta.url)));
-  const points=lamps.find(m=>m.material.name==='reversing optic').geometry.attributes.position;
-  const left=new Box3();
-  for(let i=0;i<points.count;i++)if(points.getZ(i)<0)left.expandByPoint(new Vector3().fromBufferAttribute(points,i));
-  const mark=cameras['rear-left'].checks[2];
-  assert.ok(left.getCenter(new Vector3()).distanceTo(new Vector3(...mark))<.00015);
+  const optics=lamps.filter(m=>m.material.name==='reversing optic').map(m=>m.geometry.attributes.position);
+  for(const [side,mark] of [[-1,cameras['rear-left'].checks[2]],[1,cameras['rear-right'].checks[1]]]){
+    const bounds=new Box3();
+    for(const points of optics)
+      for(let i=0;i<points.count;i++)if(side*points.getZ(i)>0)
+        bounds.expandByPoint(new Vector3().fromBufferAttribute(points,i));
+    assert.ok(bounds.getCenter(new Vector3()).distanceTo(new Vector3(...mark))<.00015);
+  }
   const trees=new Map([...hatch,...lamps].map(m=>[m,new MeshBVH(m.geometry)]));
   for(let i=0;i<=40;i++){
     kit.set('Hatch',i/40);
@@ -245,4 +248,17 @@ test('urban RO has 24 passenger places, two crew places and clear landings',()=>
       assert.equal(ray.intersectObjects(fittings).length,0);
     }
   }
+});
+
+test('the RO boarding comparison opens eight leaves and leaves the street pose alone',()=>{
+  const cameras=JSON.parse(readFileSync(new URL('../assets/object/vehicle/ro/cameras.json',import.meta.url)));
+  const bus=vehicle('ro',true);
+  const leaves=bus.children.filter(m=>m.userData.joint?.startsWith('Doors:'));
+  assert.equal(new Set(leaves.map(m=>m.userData.joint)).size,8);
+  setVehiclePose(bus,cameras.street.actions);
+  assert.ok(leaves.every(m=>m.rotation.y===0));
+  setVehiclePose(bus,cameras.boarding.actions);
+  for(const m of leaves)near(Math.abs(m.rotation.y),1.41);
+  assert.throws(()=>setVehiclePose(bus,{Doors:2}),/Invalid vehicle pose/);
+  assert.throws(()=>setVehiclePose(bus,{Bonnet:1}),/Invalid vehicle pose/);
 });

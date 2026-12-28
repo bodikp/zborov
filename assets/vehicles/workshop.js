@@ -83,7 +83,7 @@ export function buildVehicle(key,moving=false){
     const y=.651+.226*v+.004*u-.033*side*v;
     const x=-l-.014+.038*u+(.357+.081*v)*u**3;
     const z=.659+.053*v+(.254-.021*v)*(1-(1-u)**2.27);
-    return [x-h*(1-side),y,s*(z+h*side-.025*side**2)];
+    return [x-h*(1-side),y,s*(z+h*side-(.029+.024*v)*side**2)];
   }
   // A short return at the corners of the pressed body. Apply to trim and
   // glazing as well so that increasing the radius doesn't expose an edge.
@@ -1058,9 +1058,14 @@ export function buildVehicle(key,moving=false){
           : (1-u)*tailCut(x0,v)+u*tailCut(limit,v);
         const y=edge?Math.max(lower(x),atHeight(x,top(x),v)-(lower(x)-y0)*(1-v)*u**4)
           :estate&&Math.abs(x0-tail)<.009?Math.max(lower(x),y0+(top(x)-y0)*v):atHeight(x,top(x),v);
-        const relief=estate&&x<0?.068*(1-T.MathUtils.smoothstep(x,-2.229,-1.874))
+        // Follow the raked forward edge of the rear lens. A vertical
+        // relief lets the shoulder ridge protrude through its upper tip.
+        const tipX=-l+.381+.081*T.MathUtils.clamp((y-.655)/.193,0,1);
+        const relief=estate&&x<0?.068*(1-T.MathUtils.smoothstep(x,tipX-.066,tipX+.012))
           *T.MathUtils.smoothstep(y,.603,.647)*(1-T.MathUtils.smoothstep(y,.879,.925)):0;
-        return [x,y,s*(shoulder(x,y)-relief)];
+        const recess=estate&&x<0?.12*(1-T.MathUtils.smoothstep(x,-l+.19,-l+.347))
+          *(1-T.MathUtils.smoothstep(y,.598,.651)):0;
+        return [x,y,s*(shoulder(x,y)-relief-recess)];
       },estate?normal:null);
     }
     // Keep the passenger cell open between the sills and the roof.
@@ -1437,9 +1442,9 @@ export function buildVehicle(key,moving=false){
         const hatch=(u,v)=>{
           const y=.294+(.596+.018*(1-u*u))*v;
           const z=u*(.529+.103*T.MathUtils.smoothstep(y,.524,.65)+.045*T.MathUtils.smoothstep(y,.65,.901));
-          const pocket=Math.min(1,Math.max(0,(.645-.106*(1-v)-Math.abs(z))/.107))
-            *Math.max(0,Math.min(1,(y-.529)/.047,(.774-y)/.031));
-          const lip=.026*Math.exp(-(((y-.789)/.022)**2));
+          const pocket=Math.min(1,Math.max(0,(.614-.219*T.MathUtils.smoothstep(y,.605,.79)-Math.abs(z))/.085))
+            *Math.max(0,Math.min(1,(y-.591)/.021,(.783-y)/.024));
+          const lip=.015*Math.exp(-(((y-.794)/.014)**2));
           return [-l+.005+.034*(1-v)**3-.016*(1-u*u)+.042*pocket-lip,y,z];
         };
         // The ledge below the shut line belongs to the fixed bumper.
@@ -1466,18 +1471,40 @@ export function buildVehicle(key,moving=false){
           return [x-.02*Math.sin(pi*v),y-.086*(1-v),z];
         });
         for(const s of sides){
-          surface(paint,30,10,(u,v)=>{
+          // Blend the bumper into the quarter with a tangent return. The
+          // two strips share a section at the base of the hatch.
+          const wrap=(u,y,z)=>{
+            const bend=Math.max(0,(u-.53)/.47);
+            const x=-l+.33;
+            const width=shoulder(x,y);
+            return [.33*bend**3,z+s*((width-Math.abs(z))*(u+.47*(bend**2-bend**3)))];
+          };
+          surface(paint,48,12,(u,v)=>{
             const [x,y,z]=hatch(s,.39+.211*v);
-            const bend=Math.max(0,(u-.7)/.3);
-            return [x+.091*bend**2-.011*u*v,y-.019*u*(1-v)+.012*v,
-              z+s*u*(.901-.028*bend**2-Math.abs(z))];
+            const [dx,wz]=wrap(u,y,z);
+            return [x+dx-.018*u*v,y-.012*u*(1-v)+.008*v,wz];
           });
-          surface(paint,26,8,(u,v)=>{
+          surface(paint,48,8,(u,v)=>{
             const [x,y,z]=hatch(s,.39);
-            const bend=Math.max(0,(u-.7)/.3);
-            return [x+.091*bend**2-.02*Math.sin(pi*v),y-.019*u-.086*(1-v),
-              z+s*u*(.901-.028*bend**2-Math.abs(z))];
+            const [dx,wz]=wrap(u,y-.086*(1-v),z);
+            return [x+dx-.02*Math.sin(pi*v),y-.012*u-.086*(1-v),wz];
           });
+          // Carry the same section through the painted apron and valance.
+          // Parameter zero is the centre, one the join to the side panel.
+          const apron=(u,v,lift=0)=>{
+            const bend=Math.max(0,(u-.5)*2);
+            const [x,y,z]=hatch(s*Math.min(1,2*u),.39);
+            const h=y-.086-.012*bend;
+            const level=.212+v*(h-.212);
+            const [dx,wz]=wrap(bend,level,z);
+            const swell=.036*Math.sin(pi*v)+.016*(1-v);
+            return [x+dx-(swell+lift)*(1-bend**4),level,wz+s*lift*bend**4];
+          };
+          surface(paint,84,13,(u,v)=>apron(u,.225+.775*v));
+          surface(black,84,5,(u,v)=>apron(u,.225*v,.004*(1-v)));
+          // Reflectors stay flush through the bend, clear of the lid.
+          surface(red,48,6,(u,v)=>apron(.413+.027*v+(.454-.029*v)*u,
+            .622+.213*v+.057*u**5,.006+.004*Math.sin(pi*v)));
           surface(black,16,6,(u,v)=>[-l+.037+.09*u,.635+.26*v,s*(.626+.053*v)]);
           // Carry the painted shoulder round the exact upper rim, including
           // the narrow strip between the inboard optic and the moving lid.
@@ -1485,8 +1512,8 @@ export function buildVehicle(key,moving=false){
             const t=Math.max(0,(54*u-6)/48);
             const [x,y,z]=rearLens(s,t,1,.005);
             const lead=Math.max(0,1-9*u);
-            return [x+.012*lead+.104*v*(1-t),y+(.055-.014*lead)*v,
-              z-s*(.039*lead+(.032+.046*t)*v)];
+            return [x+.012*lead+.018*v*(1-t),y+(.055-.014*lead)*v,
+              z-s*(.039*lead+(.013-.006*t)*v)];
           });
         }
         joint=lid;
@@ -1612,12 +1639,6 @@ export function buildVehicle(key,moving=false){
     steering(head-.231,waist-.037,-w*.49);
     if(estate){
       for(const s of sides){
-        // Close the rear pressing where it rolls into the tail panel.
-        surface(paint,24,12,(u,v)=>{
-          // Terminate at the lens recess to keep steel behind the optic.
-          const h=.228+v*.417;
-          return [-l+.006*Math.sin(pi*u),h,s*(.801+(shoulder(-l,h)-.801)*u)];
-        });
         // Metal return behind each headlight, under the bonnet shut line.
         surface(paint,36,8,(u,v)=>{
           const x=l-.522*u,y=.938-.116*(1-u)**2;
@@ -1758,21 +1779,35 @@ export function buildVehicle(key,moving=false){
             .015+.004*(i%2?u:1-u)+.002*v);
           face((i+j)%3===0?bright:clear,corner(0,0),corner(0,1),corner(1,1),corner(1,0));
         }
-        const prism=material('ruby prisms',0xbe1821,.148,.282);
-        for(let i=0;i<12;i++){
-          surface(i%3?red:prism,6,8,(u,v)=>lens(.537+.032*(i+u),.208+.544*v,
-            .012+.004*Math.sin(pi*u)+.0015*Math.cos(8*pi*v)));
+        // The return has a dark lower chamber and a bright, stepped
+        // upper reflector. Round the guides around the reversing bowl.
+        const prism=material('ruby prisms',0xc21b26,.16,.31);
+        const garnet=material('tail lamp backing',0x520813,.231,.24);
+        const glint=material('tail lamp guide',0xea3843,.138,.27);
+        surface(garnet,36,8,(u,v)=>lens(.368+.586*u,.127+.57*v,.013));
+        for(let i=0;i<13;i++){
+          surface(i%3?ruby:prism,6,8,(u,v)=>lens(.514+.034*(i+u),.179+.453*v,
+            .014+.0028*Math.sin(pi*u)+.0015*Math.cos(8*pi*v)));
         }
-        // One swept reflector across the return, with a mitred inner tip.
-        surface(red,48,5,(u,v)=>{
-          const turn=Math.max(0,(u-.82)/.18);
-          return [-l-.052+.103*turn**2,.375+.054*v,
-            s*(.455+.036*v+(.384-.026*v)*u-.019*turn**2)];
-        });
-        if(s<0){
-          surface(paint,44,16,(u,v)=>[-l-.011-.027*Math.sin(pi*v),.21+.273*v,(u*2-1)*.839]);
-          surface(black,44,6,(u,v)=>[-l-.061,.216+.068*v,(u*2-1)*.812]);
-        }else{
+        surface(prism,42,6,(u,v)=>lens(.021+.934*u,.675+.229*v,.016+.003*Math.sin(pi*v)));
+        for(const [a,b] of [[.352,.275],[.51,.107]]){
+          const hi=.913-.04*a;
+          for(const v of [b,hi]){
+            surface(glint,28,5,(u,t)=>lens(.016+(a-.016)*u,v+.041*t,.018+.004*Math.sin(pi*t)));
+          }
+          surface(glint,5,12,(u,v)=>lens(a-.026+.026*u,b+(hi+.041-b)*v,.018+.004*Math.sin(pi*u)));
+        }
+        // Two tiers of flutes, shaded by the upper lip. Keep the flat
+        // optical base as the registered centre of the clear chamber.
+        for(let j=0;j<2;j++)for(let i=0;i<12;i++){
+          surface(j?steel:bright,4,3,(u,v)=>lens(.022+.0266*(i+u),
+            .28+.204*(j+v),.021+.003*Math.sin(pi*u)+.004*(j?1-v:v)));
+        }
+        for(const q of [0,1]){
+          surface(black,48,2,(u,v)=>lens(u,q+.014*(2*q-1)*v,.009));
+          surface(black,14,2,(u,v)=>lens(q-.006*(2*q-1)*v,u,.012));
+        }
+        if(s>0){
           box(l+.026,.511,0,.023,.173,.54,black,.01);
           estatePlate(1);
         }

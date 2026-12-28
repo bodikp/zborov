@@ -104,7 +104,11 @@ test('wheel and body fits enter the ordinary asset comparison and keep specializ
   assert.equal(get('octavia','front-low').check.mean.toFixed(1),'12.6');
   assert.equal(get('octavia','front-left').check.mean.toFixed(1),'18.2');
   assert.equal(get('octavia','rear-left').check.mean.toFixed(1),'17.4');
+  assert.equal(get('octavia','rear-right').fit.mean.toFixed(1),'4.6');
+  assert.equal(get('octavia','rear-right').check.mean.toFixed(1),'5.2');
   assert.equal(get('carriage','profile').fit.mean.toFixed(1),'3.0');
   assert.equal(get('carriage','profile').check.mean.toFixed(1),'1.9');
+  assert.equal(get('ro','boarding').fit.mean.toFixed(1),'6.8');
+  assert.equal(get('ro','boarding').check.mean.toFixed(1),'4.9');
   assert.equal(get('ro','street').fit.max.toFixed(1),'13.3');
 });

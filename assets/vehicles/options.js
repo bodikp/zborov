@@ -54,3 +54,16 @@ export function equipment(body){
   set('Load',0);
   return {actions:[...actions.keys()],set,finish};
 }
+
+// A registered photograph can freeze existing controls at a known pose.
+// Keep these apart from construction parameters and normal garage settings.
+export function setVehiclePose(root,actions){
+  if(!actions)return;
+  const kit=equipment(root);
+  for(const [label,t] of Object.entries(actions)){
+    if(!kit.actions.includes(label)||!Number.isFinite(t)||t<0||t>1)
+      throw Error('Invalid vehicle pose for '+label);
+    kit.set(label,t);
+  }
+  root.updateMatrixWorld(true);
+}

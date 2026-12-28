@@ -1,10 +1,12 @@
 ---
-revision: 796c0b3e
+revision: 5da51b85
 achieved:
   accuracy: 2
   realism: 2
   coverage: 3
 comparisons:
+  - {camera: boarding, renderer: cycles, accuracy: 2, realism: 2}
+  - {camera: boarding, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: street, renderer: cycles, accuracy: 2, realism: 2}
   - {camera: street, renderer: webgl, accuracy: 2, realism: 1}
 ---
@@ -14,6 +16,12 @@ comparisons:
 [Brief](brief.md) · [Selected evidence](evidence.json) · [Reference limits and checks](../../../../evidence/collections/transport/README.md)
 
 Keep object.vehicle.ro as a parked exterior example in the Asset Lab. No local service, plate or chassis attribution is established.
+
+## Boarding at 5da51b85
+
+General judge v1. The returning reviewer inspected unmarked renders, the closed control and VHC-IMHD-2453. Lowering the camera improved the roof projection and revealed more background through the glass. Both openings, three intervening windows and front wheel agree well with the photograph. Two withheld sill marks average 4.9 px error. The crowd hides the rear hub and part of the stairs.
+
+Cycles shows evenly bright stair edges and repeated seat silhouettes. The rear folded stack looks thin and dark. WebGL exposes the seats behind grey panes, with shallow steps and flat flank paint. The closed control shows four leaves per entrance. No body regression or whole-asset rescore. Keep this as a pose comparison.
 
 ## Targeted comparison at 796c0b3e
 

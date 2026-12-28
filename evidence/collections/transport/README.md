@@ -132,3 +132,7 @@ The example uses nine pairs on the driver side and six singles between and beyon
 In 23720, low bright grips interrupt the dark band of seat backs. The first Lab version showed a red strip behind the seats, the reverse face of the exterior enamel. The lining now runs from deck to belt and returns into the jambs. The 36 mm inset and grey-brown finish are estimates. Door leaves still show some red. The aisle grips project 119 mm above the frame. Test three heights across both clear entrances with the lining in place.
 
 The Lab benchmark floor uses [Poly Haven Asphalt 02](https://polyhaven.com/a/asphalt_02) (CC0), the 1K diffuse image at 0.286 repeats per metre as in the Cycles comparison. This is neutral inspection scenery. The road material in 1955 is outside this test. The relief derived from brightness, the softer sun shadow and the change in glass transmission affect the WebGL comparison with older captures.
+
+### Boarding at Vinohrady
+
+[VHC-IMHD-2453](https://imhd.sk/ba/galeria-media/52/%C5%A0koda-706-RO/2453/Prestup-z-elektri%C4%8Dky-na-autobus-%C5%A0koda-706-RO-39-pri-%C5%BDST-Vinohrady) shows both passenger entrances open. Use the original 1920 × 1085 frame and the crop in the RO camera record. Both folding pairs at each entrance use the same pose as the Lab door control. The roof line constrains camera elevation. The two independent sill marks average 4.9 px error in the 1160 px crop. Passengers obscure the rear hub and parts of the steps. Do not infer step dimensions from that image.
