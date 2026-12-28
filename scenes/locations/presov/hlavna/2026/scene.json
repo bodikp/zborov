@@ -139,6 +139,14 @@
       "definition": "places/sk/localities/presov/landmarks/trojica/2026/cameras.json#PO-T"
     },
     {
+      "id": "PO-L",
+      "definition": "places/sk/localities/presov/landmarks/trojica/2026/cameras.json#PO-L"
+    },
+    {
+      "id": "PO-M",
+      "definition": "places/sk/localities/presov/landmarks/mikulas/2026/cameras.json#PO-M"
+    },
+    {
       "id": "front-81",
       "definition": "apps/asset-lab/presov-plan.js#streetViews"
     },

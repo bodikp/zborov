@@ -1,3 +1,4 @@
+import {pavingField} from './presov-paving.js';
 // Prešov, Hlavná. Y up, +X east, +Z south. See places/sk/localities/presov.
 import {publicSpace} from './hlavna.js';
 import * as T from 'three';
@@ -20,7 +21,7 @@ export const shots={
   choir:{title:'Sv. Mikuláš',label:'Eastern chapels',eye:[54,1.68,25],target:[0,17,-4],fov:57,ref:116626982},
   attic:{title:'Rákociho palác',label:'Renaissance parapet',eye:[30,1.68,-19.1],target:[48,8.12,-10],fov:48,ref:86568983},
   lantern:{title:'Svätá Trojica',label:'From the school',eye:[-14.9,1.68,-19.42],target:[-1.2,11,-43.2],fov:64,ref:186273092},
-  west:{title:'Sv. Mikuláš',label:'West entrance',eye:[-42,1.7,2],target:[-23,7,-.6],fov:59,ref:131418389},
+  west:{title:'Sv. Mikuláš',label:'West entrance',eye:[-42,1.7,5.5],target:[-23,7,-.6],fov:59,ref:131418389},
   north:{title:'Sv. Mikuláš',label:'North aisle',eye:[-12,1.7,-32],target:[-3,8,-15],fov:62,ref:165736058},
   south:{title:'Rákociho palác',label:'Towards No. 84',eye:[44,1.67,14],target:[49,6,-9.7],fov:42,ref:110097374},
   portal:{title:'Rákociho palác',label:'Museum entrance',eye:[41,1.68,-10.3],target:[47.7,3.27,-12.87],fov:61,ref:64027609},
@@ -102,10 +103,10 @@ function garden(b){
 
 function street(b){
   const d=elevation(b,wall(0,0,-24*Math.PI/180));
-  d.box('graniteSetts',0xb2a392,4,-.14,20,120,.28,200);
+  d.box('graniteSetts',0x938578,4,-.15,20,120,.28,200);
   for(const {line:[a,q]} of [...fronts,lines[86]]){
     const {f,w}=segment(b,a,q);
-    f.box('paving',0xc9b6a9,w/2,.021,2.14,w,.045,4.32);
+    f.box('paving',0xa79d90,w/2,.016,2.14,w,.045,4.32);
     f.box('bandStone',0x8d8175,w/2,.04,4.27,w,.045,.21);
   }
   garden(b);
@@ -170,6 +171,12 @@ function street(b){
           f.box('bandStone',0xa99d88,(a+b)/2,.048,4*s,b-a,.1,.24);
         f.box('bandStone',0xa99d88,w*.58,.021,4*s,3.64,.055,.24);
       }else f.box('bandStone',0xa99d88,w/2,.048,4*s,w,.1,.24);
+      // Kerb drains and stone channels, interrupted at the crossing.
+      for(let u=3.8;u<w-1;u+=11.6){
+        if(i===4&&Math.abs(u-w*.58)<2.2)continue;
+        f.box('metal',0x46403b,u,.039,3.702*s,.682,.012,.286);
+        for(let k=-6;k<=6;k++)f.box('metal',0x827c71,u+.048*k,.048,3.702*s,.019,.009,.25);
+      }
       f.box('skim',0xe7e0ce,w/2,.04,3.49*s,w,.014,.11);
       for(const pair of [-1,1])f.box('metal',iron,w/2,5.94,s*1.57+pair*.37,w,.027,.032);
       f.box('bandStone',0x988b80,w/2,.033,4.94*s,w,.046,.225);
@@ -211,13 +218,15 @@ function street(b){
 
 export function compose({materials=true,placed}={}){
   const library=materials?civicLibrary():null, group=new T.Group(),parts={};
+  const paving=pavingField(trees);
   let reflection;
   function layer(name,draw,asset){
     const b=construction(),g=new T.Group();
     b.placed=placed;
     g.name=name;
     if(asset)g.userData.assetId='landmark.sk.presov.'+asset;
-    draw(asset?weathered(b):b);
+    const tracked=paving.collect(b);
+    draw(asset?weathered(tracked):tracked);
     b.finish(g,library?.regular,{label:name});
     library?.apply(g);
     for(const mesh of g.children)if(mesh.name.endsWith(' · glass')){
@@ -227,11 +236,31 @@ export function compose({materials=true,placed}={}){
     }
     group.add(g);parts[name]=g;
   }
-  layer('Hlavná',street);
   layer('Street fronts',b=>{
     for(const h of fronts){
       b.part(h.id);
       const a=frontage(b,h);
+      // The school frames the western approach to Holy Trinity. A deep
+      // dentilled cornice and linked window aprons distinguish it from the shops.
+      if(h.id==='po-139'){
+        const {f,w}=segment(b,...h.line);
+        for(let i=0;i<42;i++)f.box('skim',a.trim,(i+.5)*w/42,a.eave-.56,.218,.167,.257,.205);
+        for(const u of [.26,w-.26]){
+          f.box('skim',0xe9d9b6,u,a.eave*.5,.069,.29,a.eave-.62,.183);
+          for(let k=0;k<8;k++)f.box('bandStone',a.trim,u,.38+k*.421,.129,.453,.39,.201);
+        }
+        for(let i=0;i<a.bays;i++){
+          const u=w*(i+.5)/a.bays;
+          for(const y of [a.ground+.48*a.storey,a.ground+1.48*a.storey]){
+            f.box('skim',a.trim,u,y+1.237,.138,1.994,.087,.299);
+            f.box('skim',0xc6a574,u,y-1.428,.045,1.466,.396,.113);
+            for(const s of [-1,1]){
+              f.box('skim',a.trim,u+s*.778,y-1.434,.137,.135,.414,.154);
+              if(i%2===0)f.strip('skim',a.trim,[u+s*.956,y+1.319],[u,y+1.647],.247,.103);
+            }
+          }
+        }
+      }
       if(h.id==='po-82'){
         const {f,w}=segment(b,...h.line);
         for(let i=0;i<3;i++){
@@ -277,6 +306,15 @@ export function compose({materials=true,placed}={}){
   layer('Sv. Mikuláš',buildMikulas,'mikulas');
   layer('Rákociho palác',buildPalac,'palac');
   layer('Svätá Trojica',buildTrojica,'trojica');
+  layer('Hlavná',b=>{
+    street(b);
+    paving.finish();
+    paving.cover(elevation(b,wall(0,0,-24*Math.PI/180)),'graniteSetts',0xa49a92,-56,64,-80,120,0);
+    for(const {line:[a,q]} of [...fronts,lines[86]]){
+      const {f,w}=segment(b,a,q);
+      paving.cover(f,'paving',0xc1b7ab,0,w,-.02,4.3,.0435);
+    }
+  });
   const park=new T.Group();group.add(park);parts.Trees=park;
   plantTrees(park,trees,.08,i=>i===0?3.82:6.67+(i*47%11)*.43,placed);
   return {group,parts,reflection,dispose(){

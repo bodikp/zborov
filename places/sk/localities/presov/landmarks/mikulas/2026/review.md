@@ -2,6 +2,8 @@
 revision: "e30b79a"
 achieved: {accuracy: 2, realism: 1, coverage: 2}
 comparisons:
+  - {camera: PO-M, renderer: webgl, accuracy: null, realism: null}
+  - {camera: PO-M, renderer: cycles, accuracy: null, realism: null}
   - {camera: PO-S, renderer: webgl, accuracy: 2, realism: 1}
   - {camera: PO-S, renderer: cycles, accuracy: 2, realism: 1}
 ---

@@ -1,3 +1,4 @@
+import {schoolPortal,southPortal} from './presov-portals.js';
 // Exterior studies at street distance. All builders take the same east/up/south
 // frame. A facade's local +Z points outwards. Sources and limits live in Prešov.
 import {elevation, hip, turn, wall} from './stonework.js';
@@ -69,6 +70,19 @@ function light(f,x,y,w,h,z=0,trim=stone,pointed=false,count=pointed?3:2){
         }
       }
     }
+  }
+  if(!pointed){
+    // Diagonal leadwork and radial sections above the transom. The short
+    // choir lights do not have a stone mullion (PO-WM-186273092).
+    const at=(k,r)=>[x+(w/2-.023)*r*Math.cos(k*pi/24),top+(rise-.04)*r*Math.sin(k*pi/24)];
+    lattice(f,x,y+.093,w-.112,top-y-.093);
+    f.box('metal',0x615648,x,top,z+.158,w,.038,.071);
+    for(let i=0;i<24;i++){
+      f.strip('carvedStone',trim,at(i,1.089),at(i+1,1.089),z+.156,.087);
+      f.strip('metal',0x816c50,at(i,.58),at(i+1,.58),z+.152,.022);
+      if(i%3===0)f.strip('metal',0x706554,[x,top],at(i,1),z+.149,.024);
+    }
+    return;
   }
   for(let j=1;j<count;j++)f.box('bandStone',trim,x+w*(j/count-.5),y+(h-rise)*.5,z+.09,.085,h-rise,.14);
   for(let j=1;j<Math.ceil(h-rise);j++)f.box('metal',iron,x,y+j*(h-rise)/Math.ceil(h-rise),z+.078,w,.034,.045);
@@ -189,12 +203,15 @@ export function buildMikulas(batch){
   const h=17.7;
   f.box('render',chalk,-3,h/2,0,32,h,27);
   hip(f,'clay',clay,-3,0,33,28,h,11.3,30);
-  // Overlapping tile courses cast thin edges across the long roof slopes.
-  for(const s of [-1,1])for(let j=1;j<62;j++){
-    const t=j/62,z=s*14*(1-t),y=h+11.3*t,w=33-3*t;
-    f.quad('clay',j%5?0x7b3121:0x803022,[-3-w/2,y,z],[-3+w/2,y,z],
-      [-3+w/2,y+.026,z+.015*s],[-3-w/2,y+.026,z+.015*s]);
+  // Let the mipmapped clay texture carry the fine tile courses. Reserve
+  // geometry for the heavier ridge tiles and the zinc gutter at each eave.
+  for(let j=0;j<75;j++){
+    for(let k=0;k<6;k++){
+      const p=(u,t)=>[-18+.4*j+u,29+.137*Math.sin(t*pi/6),.162*Math.cos(t*pi/6)];
+      f.quad('clay',j%3?0x91402a:0xa4492e,p(0,k),p(.398,k),p(.398,k+1),p(0,k+1));
+    }
   }
+  for(const s of [-1,1])f.box('metal',0x624436,-3,h-.04,14*s,33,.137,.158);
   for(const s of [-1,1]){
     const d=elevation(b,wall(0,s*13.5,s>0?0:pi));
     for(const [y,w,t] of [[.76,1.52,.27],[1.61,.18,.42],[h-.36,.26,.38],[h-.12,.18,.57]])
@@ -297,29 +314,8 @@ export function buildMikulas(batch){
   }
   bay.arch('bandStone',0xd7b898,0,.21,.13,5.12,5.36,2.09,.13,0xa17f61,true);
   bay.arch('bandStone',0xc7ab8e,0,.21,.158,4.71,5.03,1.99,.08,stone,true);
-  door(bay,0,2.41,3.96,0xc2a181,.18);
-  // South porch, PO-WM-153985168 and 153985169. Carved returns run
-  // uninterrupted from the springing line round the paired timber doors.
+  southPortal(bay);
   for(const side of [-1,1]){
-    const u=.588*side;
-    for(const [v,height] of [[.836,.69],[1.879,1.24],[2.756,.32]]){
-      bay.box('varnishedWood',0x673b2b,u,v,.349,.916,height,.09);
-      for(const j of [-1,1]){
-        bay.box('varnishedWood',0x462820,u+j*.405,v,.409,.059,height-.046,.068);
-        bay.box('varnishedWood',0x865243,u,v+j*(height*.5-.037),.404,.849,.064,.069);
-      }
-      if(height>1){
-        bay.ring('varnishedWood',0x502e23,u,v+.145,.411,.204,.062,24);
-        bay.ring('castBronze',0xac8761,u,v+.145,.432,.056,.078,16);
-      }
-    }
-    for(let k=0;k<3;k++){
-      const radius=1.248+.108*k;
-      const pt=i=>[side*radius*Math.cos(i*pi/40),3.024+radius*Math.sin(i*pi/40)];
-      bay.box('carvedStone',stone,side*radius,1.606,.311,.098,2.845,.199);
-      for(let j=0;j<20;j++)
-        bay.strip('carvedStone',k===1?stone:0xd4b28e,pt(j),pt(j+1),.407,.102);
-    }
     // Foliated crockets on the projecting buttresses.
     for(let j=0;j<7;j++){
       const y=8.48+j*1.18,x=side*3.26;
@@ -330,11 +326,6 @@ export function buildMikulas(batch){
       bay.box('carvedStone',0xb49474,x,y+.177,1.28,.122,.455,.19);
     }
   }
-  bay.ring('glass',iron,0,4.72,.23,.187,.4,32);
-  bay.ring('bandStone',stone,0,4.72,.26,.41,.105,32);
-  bay.box('metal',iron,0,4.72,.28,.027,.73,.039);
-  bay.box('metal',iron,0,4.72,.28,.736,.027,.039);
-  for(let i=1;i<=3;i++)bay.box('bandStone',0x968e83,0,i*.044,1.22-i*.31,6.17-i*.32,i*.088,1.63);
   b.part(name+'.tower');
   const x=-20.66,r=5;
   f.box('render',chalk,x,22.5,0,10,45,10);
@@ -352,6 +343,24 @@ export function buildMikulas(batch){
       d.arch('bandStone',0xb79a76,0,.19,r+.08,4.85,6.19,2.41,.29,stone,true);
       d.arch('bandStone',0xd5b89a,0,.19,r+.11,4.16,5.64,1.93,.13,0x926f57,true);
       door(d,0,2.64,4.71,stone,r+.14);
+      // West entrance. Joinery and hardware are inferred behind the pointed stone arch.
+      for(const s of [-1,1]){
+        for(let j=0;j<3;j++){
+          const y=.735+j*.989;
+          for(const t of [-1,1]){
+            d.box('boards',0x6f442d,s*.66+t*.399,y,r+.303,.044,.723,.047);
+            d.box('boards',0x53301f,s*.66,y+t*.34,r+.304,.811,.047,.054);
+          }
+          for(let i=0;i<4;i++)d.ring('castBronze',0x89633e,s*(.236+i*.276),y-.404,r+.29,.019,.029);
+        }
+        for(let j=0;j<17;j++){
+          const pt=k=>[s*1.538*Math.cos(k*pi/34),3.662+1.368*Math.sin(k*pi/34)];
+          d.strip('carvedStone',0xc4a482,pt(j),pt(j+1),r+.539,.183);
+        }
+        d.box('metal',iron,s*.144,1.24,r+.357,.106,.436,.054);
+        d.ring('castBronze',0x967043,s*.144,1.215,r+.417,.106,.036,18);
+        d.box('carvedStone',0xb89474,s*1.538,1.926,r+.502,.162,3.472,.101);
+      }
       light(d,0,8.8,2.17,6.6,r,stone,true);
       for(const s of [-1,1]){
         d.strip('bandStone',0x967b5d,[0,6.69],[s*2.77,4.57],r+.24,.163);
@@ -601,20 +610,7 @@ export function buildTrojica(batch){
         const x=w*(k+.5)/bays;
         light(d,x,9.36,1.38,1.97,0,trim);
         if(i===0&&k===2){
-          door(d,x,1.86,3.63);
-          for(const s of [-1,1]){
-            d.box('carvedStone',0x9d7a52,x+s*1.09,1.86,.192,.239,3.72,.37);
-            d.box('carvedStone',0xd2b98e,x+s*1.08,3.62,.232,.44,.163,.46);
-            d.box('carvedStone',0xa88963,x+s*1.08,.295,.213,.42,.59,.53);
-            d.ring('carvedStone',stone,x+s*.76,4.28,.3,.223,.112);
-          }
-          d.box('carvedStone',stone,x,.096,.65,3.14,.19,1.41);
-          d.box('carvedStone',0xba9473,x,4.42,.26,.58,.74,.36);
-          for(const s of [-1,1]){
-            d.strip('bandStone',stone,[x+s*1.57,4.03],[x,4.78],.25,.19);
-            d.box('bandStone',stone,x+s*1.22,3.72,.19,.38,.46,.41);
-          }
-          d.box('bandStone',stone,x,4.05,.2,3.12,.21,.57);
+          schoolPortal(d,x);
         }else framed(d,x);
         if(k&&i!==8)d.box('render',0xedb65d,w*k/bays,6.91,.019,.43,11.8,.162);
       }
@@ -654,11 +650,11 @@ export function buildTrojica(batch){
     const run=(C[0]-A[0])*(B[0]-A[0])/w+(C[2]-A[2])*(B[2]-A[2])/w;
     const back=(D[0]-A[0])*(B[0]-A[0])/w+(D[2]-A[2])*(B[2]-A[2])/w;
     const mix=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t);
-    const lip=([x,y,z])=>[x,y+.046,z];
+    const lip=([x,y,z])=>[x,y+.026,z];
     for(let k=.293;k<w;k+=.544){
       const a=mix(A,B,k/w);
       const t=k<back?mix(A,D,k/back):k>run?mix(B,C,(w-k)/(w-run)):mix(D,C,(k-back)/(run-back||1));
-      f.quad('metal',0x742e1d,a,t,lip(t),lip(a));
+      f.quad('standing',0x943d27,a,t,lip(t),lip(a));
     }
     d.box('metal',0x692b18,w/2,h-.32,.314,w,.087,.13);
   }

@@ -1,8 +1,8 @@
 """Reproduce the Hlavná fits from the selected controls (NumPy, SciPy).
 
 The original measurements stay in the camera registers. This script reads them
-without rewriting anything. For the palace, include vertical shift in image
-heights and roll in degrees. Both remain zero for the two church registrations.
+without rewriting anything. For the palace and the two portrait crops PO-M and PO-L, include vertical shift in image
+heights and roll in degrees. Both remain zero for the original PO-S and PO-T registrations.
 """
 from pathlib import Path
 import json
@@ -14,6 +14,10 @@ from scipy.optimize import least_squares
 # Search boxes in the scene frame. x, eye height and z use metres. The next
 # three coordinates are yaw, pitch and vertical field of view in degrees.
 search = {
+    'PO-M': ([-3.2, 1.65, 22, 6, 16, 50, -.42, 0],
+             [(-6, -1), (1.32, 2), (19, 30), (-23, 29), (0, 41), (27, 75), (-.72, .02), (-5, 5)]),
+    'PO-L': ([-22, 1.65, -20, 28, 13, 41, .05, 0],
+             [(-42, -13), (1.35, 1.93), (-32, -18.7), (0, 65), (-2, 40), (20, 68), (-.24, .29), (-6, 6)]),
     'PO-S': ([-14, 1.68, 59, 13, 18, 53],
              [(-60, 40), (1.4, 1.92), (30, 130), (-40, 50), (-2, 34), (12, 90)]),
     'PO-B': ([9, 1.7, -29, 112, 9, 30, 0, 0],

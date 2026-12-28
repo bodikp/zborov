@@ -391,6 +391,18 @@ export function attic(b,w,spans,main){
 // Simple brass strokes for the sign. Only the large lettering resolves at
 // street distance. Do not invent legible plaque copy or temporary banners.
 const letters={
+  R:[[0,0,0,1,.76,1,1,.84,1,.63,.76,.49,0,.49],[.44,.49,1,0]],
+  A:[[0,0,.5,1,1,0],[.21,.395,.79,.395]],
+  Á:[[0,0,.5,1,1,0],[.21,.395,.79,.395],[.45,1.12,.74,1.36]],
+  K:[[0,0,0,1],[1,1,0,.37],[.4,.61,1,0]],
+  O:[[0,.19,0,.81,.21,1,.79,1,1,.81,1,.19,.79,0,.21,0,0,.19]],
+  C:[[1,.82,.77,1,.21,1,0,.81,0,.19,.21,0,.77,0,1,.18]],
+  I:[[.5,0,.5,1],[.14,1,.86,1],[.14,0,.86,0]],
+  H:[[0,0,0,1],[0,.53,1,.53],[1,0,1,1]],
+  P:[[0,0,0,1,.76,1,1,.84,1,.63,.76,.49,0,.49]],
+  L:[[0,1,0,0,1,0]],
+  S:[[1,.86,.78,1,.16,1,0,.8,.14,.61,.84,.44,1,.23,.82,0,.21,0,0,.15]],
+  "'":[[.5,1.05,.41,.79]],
   M:[[0,0,0,1,.5,.42,1,1,1,0]],
   Ú:[[0,1,0,.17,.17,0,.83,0,1,.17,1,1],[.39,1.14,.68,1.39]],
   U:[[0,1,0,.17,.17,0,.83,0,1,.17,1,1]],
@@ -457,10 +469,28 @@ function signs(f){
   for(const [i,v] of [2.062,2.481].entries()){
     const u=4.914;
     f.box(bronze,i?0xc79872:0xdfbb8e,u,v,.038,.504,.357,.065);
-    shield(f,u-.157,v+.098,.076,.076);
-    for(const [j,len] of [.158,.111,.415,.397,.417,.394,.418,.217].entries()){
-      const h=j<2?.012:.007;
-      f.pane(bronze,0xe6c490,u+(j<2?.027:0),v+.121-j*.032-(j>1?.015:0),.079,len,h);
+    // PO-WM-11490124. Cast titles, with the finer body type suggested
+    // by broken lines of relief below the bilingual headings.
+    shield(f,u-.172,v+.103,.076,.068);
+    for(const side of [-1,1]){
+      f.box(bronze,0x77543c,u,v+side*.174,.072,.498,.006,.005);
+      f.box(bronze,0x967451,u+side*.248,v,.072,.005,.35,.005);
+    }
+    for(const [row,title] of (i?['RÁKOCIHO','PALÁC']:["RAKOCZI'S",'PALACE']).entries()){
+      for(const [k,ch] of [...title].entries()){
+        const point=(a,j)=>[u+.018+.024*(k-title.length/2)+.017*a[j],v+.116-row*.044+.024*a[j+1]];
+        for(const a of letters[ch])for(let j=2;j<a.length;j+=2){
+          f.strip(bronze,0x593a25,point(a,j-2),point(a,j),.076,.006);
+          f.strip(bronze,0xf8ca88,point(a,j-2),point(a,j),.078,.003);
+        }
+      }
+    }
+    for(let j=0;j<8;j++){
+      const n=j===7?4:9;
+      for(let k=0;k<n;k++){
+        const len=.041+.008*Math.sin(79*k+31*j);
+        f.pane(bronze,0x926943,u+(k-(n-1)/2)*.051,v+.016-j*.023,.075,len,.009);
+      }
     }
   }
   f.box('metal',0x7f776e,8.65,1.261,.044,.162,.223,.078);

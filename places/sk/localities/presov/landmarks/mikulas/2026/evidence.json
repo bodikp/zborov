@@ -60,9 +60,10 @@
     },
     {
       "id": "PO-WM-153985168",
-      "use": "support",
+      "use": "compare",
       "notes": "Five tall lights between four mullions and the jambs above the oculus, arched door and shallow steps on the south side. Seasonal greenery on jambs.",
-      "limits": "South and tower fabric only. No control on the west threshold or north door."
+      "limits": "South and tower fabric only. No control on the west threshold or north door.",
+      "camera": "PO-M"
     },
     {
       "id": "PO-WM-131418389",

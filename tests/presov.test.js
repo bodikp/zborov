@@ -117,12 +117,22 @@ test('Photo fittings reproduce the registered controls and independent point err
   }
 });
 
-test('Street entrances are clear of continuous plinths and misplaced cellar vents',()=>{
+test('Street entrances are clear of continuous plinths and misplaced cellar vents',async()=>{
   const {group,dispose}=compose({materials:false});
   try{
     group.updateMatrixWorld(true);
     // Probe along the facade normal near the foot of the door and at both
     // cap heights. The nearest face must be the door or its fitted grille.
+    // Low residuals can still place the eye inside an adjacent building.
+    const {shots:views}=await import('../tools/presov-plates.mjs');
+    for(const [name,id,target] of [
+      ['PO-M','mikulas',wall(0,-2.95,-.096)(-5.27,1.61,17.91)],
+      ['PO-L','trojica',wall(-6.67,-68.49,-.361)(-10.6,1.63,18.125)]
+    ]){
+      const eye=new Vector3(...views[name].eye),ray=new Vector3(...target).sub(eye);
+      const hits=new Raycaster(eye,ray.normalize()).intersectObject(group,true);
+      assert.equal(hits[0]?.object.parent.userData.assetId,'landmark.sk.presov.'+id,name);
+    }
     const entrances=[
       ['mikulas',wall(0,-2.95,-.096),wall(-9.7,-13.5,Math.PI),.28,[.43,1.06,1.61]],
       ['palac',edge(...lines[86].line),wall(7.03,0),.31,[.34,.51]],
