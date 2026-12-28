@@ -49,7 +49,9 @@ Use Blender 4.3 with Cycles for the existing studies. Run `npm run prepare:world
 
 ### Benchmarks
 
-Compare the same hardware, orientation, power settings, browser, route, mode, wind and resolution. Record revision, device, cold load, warm passes, p95, worst interval, stalls, memory estimates and visible transitions. CPU submission time includes driver stalls and cannot measure GPU execution directly. Distinguish software fallback from WebGL. Count frames with geometry present and report missing or incomplete passes.
+For [manual browser benchmarks](rendering.md#manual-browser-benchmarks), keep the hardware, orientation, power settings, browser, viewport, route and wind fixed. When comparing profiles, vary only the profile and report the actual resolution and settings each produced. When comparing implementations, keep the profile and resolution fixed too.
+
+Record revision, device, cold load, warm passes, p95, worst interval, stalls, memory estimates and visible transitions. CPU submission time includes driver stalls and cannot measure GPU execution directly. Distinguish software and hardware rendering. Count frames with geometry present and report missing or incomplete passes.
 
 Use **Benchmarks → Device baseline** with a visible tab. Compare orchard detail changes on the same motion, initially without wind. For Duklianska distinguish **Compare editions** at fixed stations from **Benchmark walk** with a startup pass and three warm walks. `npm run render:street` captures software views. Add `-- --shadows` for lighting or `-- --measure` for matched views. Software timing cannot certify a phone or tablet.
 

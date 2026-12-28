@@ -1,6 +1,6 @@
 # Rendering standard
 
-[World building](SKILL.md) · [Asset studies](#asset-studies) · [Tooling and formats](#tooling-and-formats) · [Lighting](#lighting-for-a-moving-viewer) · [Checks](publishing.md#rendering-and-performance)
+[World building](SKILL.md) · [Asset studies](#asset-studies) · [Tooling and formats](#tooling-and-formats) · [Lighting](#lighting-for-a-moving-viewer) · [Browser benchmarks](#manual-browser-benchmarks)
 
 **Build the subject once. Choose how to render it at the point of use.** Someone should be able to model a window in Blender, fit it into a procedural house, place that house on a street, walk past it in Three.js and film the same walk in Cycles. Improve the window once and every use should benefit when rebuilt.
 
@@ -34,6 +34,7 @@ Keep a reproducible baseline and reserve a view or condition for independent che
 
 ```text
 Editable assets and materials + dated placements and environment
+                              + optional simulation or replay
                               ↓
        One resolved scene, camera or route, and timeline
           ├── Three.js → fast preview or real-time visit
@@ -42,6 +43,8 @@ Editable assets and materials + dated placements and environment
 ```
 
 An isolated asset with studio lighting is the simplest scene. A whole town should use the same path. Produce the outputs the work calls for.
+
+**Keep simulation independent of rendering.** Traffic and pedestrians can run separately or interact at a crossing. A static scene needs neither. Each simulation should be able to supply its state at a given time to any renderer, live or through a recorded replay. Changing frame rate, visibility or quality must leave the action and its outcome unchanged.
 
 | Output | What should hold up |
 | --- | --- |
@@ -53,8 +56,9 @@ An isolated asset with studio lighting is the simplest scene. A whole town shoul
 
 | Owner | Responsibility | Window example |
 | --- | --- | --- |
-| [Asset and material](assets.md#reuse-and-ownership) | Reusable construction, dimensions, attachments, motion and physical surface properties. | The frame has depth, the sash turns on its hinge and the pane has tint, roughness and transmission. |
+| [Asset and material](assets.md#reuse-and-ownership) | Reusable construction, dimensions, attachments, supported movements and physical surface properties. | The frame has depth, the sash turns on its hinge and the pane has tint, roughness and transmission. |
 | [Scene or world](assembly.md#scenes-and-placements) | Dated choices, placement, joins, local condition, neighbours, time and weather. | The window faces the street, a curtain hangs behind it and the house opposite stands in the right place. |
+| Simulation, when present | Behaviour, interactions and state over time. | A person opens the sash and leaves it ajar. It stays open after the viewer looks away. |
 | Shared renderer | Visibility, level of detail, shading, light transport, reflections, shadows, sampling and display. | As the viewer walks past, the reflection of the opposite house shifts across the glass independently of the curtain. The recess darkens where the frame blocks the sky. |
 
 Make visitor lighting and display settings available in the Lab. Fix a reflection error for every pane that exhibits it. Keep a documented broken pane specific to its address and date.
@@ -109,12 +113,22 @@ Choose techniques by the problem they solve. Preserve a full-detail reference fo
 - **Vegetation.** Preserve the specimen, branching, crown volume, wind and ground shadow. Keep depth where the viewer sees parallax. If distant views help, generate them from that tree. Check leaf coverage through mip levels, backlighting and the cost of overlapping transparent layers.
 - **Light and stability.** Consider stable cascaded sun shadows, filtered environment lighting, local reflection probes and short-range contact shading. Filter fine detail in motion. Check wires, foliage and highlights during a turn for shimmer, ghosting and sudden changes. A stationary view can refine further.
 
+## Manual browser benchmarks
+
+Let the viewer choose a study and a named rendering profile in the Lab, start a run and compare the results side by side on their own device. Use the same real-time renderer as the visitor. A short camera path through a reusable scene should work without loading a town or running a simulation.
+
+A profile controls rendering cost through settings such as pixel count, shadow resolution and geometry detail. Keep it independent of the subject and the action. The same car should take the same turn under every profile.
+
+- **Repeat the workload.** Keep the scene, camera path, lighting and any recorded action fixed. Lock the chosen profile for each run. Separate startup from warmed-up playback. Flag interrupted runs or unexpected fallbacks.
+- **Show what ran.** Include the build, browser, rendering backend, viewport, actual render resolution and effective quality settings. Make it clear when two profiles produce the same settings.
+- **Report performance.** Show frames per second, median and p95 frame intervals, stalls and available memory estimates alongside the visible motion. Distinguish browser frame intervals from GPU execution time. Label runs that include live simulation work.
+
+Keep [comparisons](publishing.md#benchmarks) reproducible on the intended hardware, including tablet and desktop where promised. Adopt a technique when the visible gain justifies the cost or it preserves the result at lower cost. A study can establish the cost of rendering a grove. A performance claim about a visitor route needs a measurement on that route.
+
 ## Film and verification
 
 For a film, render the chosen timeline with a reproducible camera path, frame rate and shutter. Check noise, flicker, motion blur and denoising on a moving interval before committing to a long sequence. Preserve the raw comparison when grading or compositing. Bring any correction to the physical subject back to its source so the next visit benefits too.
 
 **Show that a change transfers.** Compare the same state, camera, light and instant. Check silhouette, contact and motion before attributing a difference to shading. Inspect an additional use or condition. A Cycles reference can isolate a rendering limitation. Use real evidence to judge the reconstruction.
-
-For real time, [measure](publishing.md#benchmarks) the same study motion on the intended hardware, including tablet and desktop where promised. Compare cold loading, typical and slow frame times, stalls, memory and visible changes in detail. Adopt a technique when the visible gain justifies the cost or it preserves the result at lower cost. A claim about a visitor route needs a measurement on that route.
 
 Keep findings in the existing [asset or world review](review.md#what-gets-a-score). Identify the revision, actual renderer, settings, fallbacks, unsupported features and first visible failure. Reserve [asset needs](assembly.md#asset-needs) for gaps in models or materials. A photorealistic walk has to earn R3 in the moving visitor view.
