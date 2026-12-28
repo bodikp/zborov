@@ -1509,11 +1509,18 @@ export function buildVehicle(key,moving=false){
             const swell=.036*Math.sin(pi*v)+.016*(1-v);
             return [x+dx-(swell+lift)*(1-bend**4),level,wz+s*lift*bend**4];
           };
-          surface(paint,84,13,(u,v)=>apron(u,.225+.775*v));
-          surface(black,84,5,(u,v)=>apron(u,.225*v,.004*(1-v)));
-          // Reflectors stay flush through the bend, clear of the lid.
-          surface(red,48,6,(u,v)=>apron(.413+.027*v+(.454-.029*v)*u,
-            .622+.213*v+.057*u**5,.006+.004*Math.sin(pi*v)));
+          // Rejha 02, Erben C and the diesel flank. The black insert
+          // slopes down to meet the painted corner before the wheel.
+          const insert=u=>.316*(1-T.MathUtils.smoothstep(u,.551,.714));
+          surface(paint,112,15,(u,v)=>apron(u,insert(u)+(1-insert(u))*v));
+          surface(black,80,6,(u,v)=>{
+            const t=.714*u;
+            return apron(t,insert(t)*v,.005*(1-v)*(1-u**10));
+          });
+          // The reflector widens towards the outboard end and sweeps up
+          // into the paint. Taper the inboard point below the lid.
+          surface(red,52,6,(u,v)=>apron(.401+.031*v+(.479-.043*v)*u,
+            .641+.042*u**5+(.134+.069*u)*v,.006+.005*Math.sin(pi*v)));
           surface(black,16,6,(u,v)=>[-l+.037+.09*u,.635+.26*v,s*(.626+.053*v)]);
           // Carry the painted shoulder round the exact upper rim, including
           // the narrow strip between the inboard optic and the moving lid.
@@ -1806,11 +1813,16 @@ export function buildVehicle(key,moving=false){
           }
           surface(glint,5,12,(u,v)=>lens(a-.026+.026*u,b+(hi+.041-b)*v,.018+.004*Math.sin(pi*u)));
         }
-        // Two tiers of flutes, shaded by the upper lip. Keep the flat
-        // optical base as the registered centre of the clear chamber.
-        for(let j=0;j<2;j++)for(let i=0;i<12;i++){
-          surface(j?steel:bright,4,3,(u,v)=>lens(.022+.0266*(i+u),
-            .28+.204*(j+v),.021+.003*Math.sin(pi*u)+.004*(j?1-v:v)));
+        // A continuous bed of fine paired prisms. The earlier two rows
+        // of different metals produced a dark stripe across the clear lens.
+        const crystal=material('clear lens flutes',0xe2e3de,.236,.214);
+        for(let i=0;i<19;i++){
+          surface(crystal,6,25,(u,v)=>{
+            const facet=1-Math.abs(2*u-1);
+            const cut=1-Math.abs(2*((v*6+i*.5)%1)-1);
+            return lens(.021+.322*(i+u)/19,.278+.412*v,
+              .021+.0027*facet+.0019*cut+.0012*Math.sin(pi*v));
+          });
         }
         for(const q of [0,1]){
           surface(black,48,2,(u,v)=>lens(u,q+.014*(2*q-1)*v,.009));

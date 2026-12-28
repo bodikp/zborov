@@ -211,3 +211,9 @@ At 6484289d the geometry was frozen before inspecting LS-OCTAVIA-DIESEL-2014. Ch
 Run `python tools/check-octavia-diesel.py` for the wheel registration and `--sensitivity` for nine rim and lens assumptions. The clearance to the road and the rim heights differ by at most 1.5 px at the two nearest wheels. The far contact misses by 6.5 px. In the nominal projection the badge, plate centre, right clear lamp and filler flap respectively miss by (−16,+16), (−18,+22), (−27,+8) and (−22,+4) pixels. Positive y points down. All four remain left of their marks across the nine fits. These are image residuals with estimated depths, unsuitable as direct body offsets.
 
 The outer corner of the lower bumper is painted in the photograph, with the black insert tapering inboard. The same issue was visible in Erben C and Rejha 02. The different wheel design, registration plate, right-hand drive and equipment are outside this comparison. Preserve the frozen check when using the photograph for subsequent construction.
+
+### Lower insert and clear lamp
+
+After the frozen check, LS-OCTAVIA-DIESEL-2014 became a construction source. Inspect the same pose on both versions. At 360 mm above the road the centre of the bumper shows black trim. A longitudinal ray 700 mm to either side now hits painted metal. The shape of the tip is an estimate. The earlier horizontal split in the reversing chamber came from using bright metal below dull steel. Nineteen small vertical flutes over the same base take the place of that split. Their number, depth and cross-cut pitch are visual approximations. The check for hatch clearance includes both the optical base and the outer flutes.
+
+Keep the original diesel pose for the comparison. Passing the lamp and bumper checks does not resolve the other projection discrepancies.

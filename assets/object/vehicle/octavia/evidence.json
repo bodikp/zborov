@@ -76,8 +76,8 @@
     },
     {
       "id": "LS-OCTAVIA-DIESEL-2014",
-      "use": "independent-check",
-      "limits": "Wheel-only fit on the frozen 6484289d model. Distinct wheel design, approximate face planes and unknown crop. The equipment and tyres may differ."
+      "use": "support",
+      "limits": "Independent wheel-only check of the frozen 6484289d model. Subsequently used for bumper and reversing lens construction. Distinct wheel design, approximate face planes and unknown crop. The equipment and tyres may differ."
     },
     {
       "id": "LS-OCTAVIA-ERBEN-C",
