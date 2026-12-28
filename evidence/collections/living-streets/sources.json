@@ -925,6 +925,48 @@
       "credit": "M 93 via Wikimedia Commons",
       "license": "CC BY-SA 3.0 DE. Reference only, no image distributed.",
       "notes": "Compare the filler flap, C-shaped reflectors, sloping rear shut line and quarter light. Earlier trim, not a metric check or proof of equipment."
+    },
+    {
+      "id": "LS-VICTORIA-PRAGUE",
+      "type": "reference",
+      "title": "Prague Jubilee Exhibition carriages, plate 3, Václav Řehoř & Co.",
+      "source": "https://commons.wikimedia.org/wiki/File:Koets_Z_retrospektivy_kocarnictva_v_Cech%C3%A1ch_%28titel_op_object%29%2C_RP-F-2001-7-749B-220_c2.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.carriage"
+      ],
+      "credit": "Carl Bellmann, Rijksmuseum RP-F-2001-7-749.B-220, circa 1890–1895",
+      "license": "Public domain per Rijksmuseum. Reference only. No media redistributed.",
+      "notes": "The caption identifies a half-covered carriage. Compare the coach box, deep well, rear wheel, step and hood. The Dutch catalogue classification and English caption differ. This does not identify the model or its dimensions."
+    },
+    {
+      "id": "LS-VICTORIA-VRATSA",
+      "type": "photo",
+      "title": "Early twentieth-century Mito Orozov carriages, Vratsa museum",
+      "source": "https://commons.wikimedia.org/wiki/File:Vratsa-ethnomuseum-Mito-Orozov-phaeton-barouche.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.carriage"
+      ],
+      "credit": "Vassia Atanassova (Spiritia), 12 July 2008",
+      "license": "CC BY-SA 3.0 per Commons. Reference only. No media redistributed.",
+      "notes": "Use the dark vehicle on the left per the photograph description, which warns of swapped floor labels. Compare the footboard, lower sill and canopy. The other carriage hides the rear wheel."
+    },
+    {
+      "id": "LS-VICTORIA-FORTEPAN",
+      "type": "photo",
+      "title": "Fiacre with passengers, Fortepan 22953, 1920",
+      "source": "https://commons.wikimedia.org/wiki/File:Coach%2C_fiacre%2C_family%2C_fashion%2C_hat%2C_horse%2C_tableau%2C_man%2C_woman%2C_kid%2C_teamster%2C_bouquet%2C_carriage%2C_Horse-drawn_carriage_Fortepan_22953.jpg",
+      "date": null,
+      "places": [],
+      "subjects": [
+        "object.vehicle.carriage"
+      ],
+      "credit": "FOTO:FORTEPAN / GGAABBOO",
+      "license": "CC BY-SA 3.0 per Commons. Reference only. No media redistributed.",
+      "notes": "A later working carriage with occupants and harness. Useful for the height and spacing of the seat boxes and shafts. The side is obscured, the body type uncertain and the hood down. No local ownership is inferred."
     }
   ]
 }

@@ -29,6 +29,21 @@
       "id": "LS-VICTORIA-4",
       "use": "support",
       "limits": "A horse in harness and lowered hood show the shaft direction and relative seat heights. Earlier French design. Attachment hardware remains uncertain."
+    },
+    {
+      "id": "LS-VICTORIA-PRAGUE",
+      "use": "support",
+      "limits": "The caption identifies a half-covered carriage. Compare the coach box, deep well, rear wheel, step and hood. The Dutch catalogue classification and English caption differ. This does not identify the model or its dimensions."
+    },
+    {
+      "id": "LS-VICTORIA-VRATSA",
+      "use": "support",
+      "limits": "Use the dark vehicle on the left per the photograph description, which warns of swapped floor labels. Compare the footboard, lower sill and canopy. The other carriage hides the rear wheel."
+    },
+    {
+      "id": "LS-VICTORIA-FORTEPAN",
+      "use": "support",
+      "limits": "A later working carriage with occupants and harness. Useful for the height and spacing of the seat boxes and shafts. The side is obscured, the body type uncertain and the hood down. No local ownership is inferred."
     }
   ],
   "gap": "A calibrated independent set of views for this exact version is missing. No local service history inferred."
