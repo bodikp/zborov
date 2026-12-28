@@ -140,3 +140,27 @@ test('the blocked sacristy bays have two vents below six open arches',()=>{
     for(const j of [-.5,.5])assert(ray(j*pitch,12.45).length);
   }
 });
+
+test('only exterior carvings receive the shared Hlavná limestone at its 1.2 metre repeat',async()=>{
+  const {civicLibrary}=await import('../assets/materials/civic.js');
+  const {carvedLimestone}=await import('../assets/materials/mineral-relief.js');
+  const batch=construction({exteriorFinishes:key=>key==='carvedStone'});
+  for(const [z,side] of ['exterior','interior'].entries()){
+    batch.part('cathedral.'+side+'.portal');
+    batch.quad('carvedStone',0xffffff,[0,0,z],[1.2,0,z],[1.2,1,z],[0,1,z]);
+  }
+  const group=new Group(),library=civicLibrary();
+  group.name='St Elisabeth';
+  batch.finish(group);
+  try{
+    library.apply(group);
+    const [outside,inside]=group.children,tile=carvedLimestone();
+    assert.equal(outside.geometry.attributes.uv.getX(1),1);
+    assert.equal(outside.material.normalScale.x,1.06);
+    assert.equal(inside.material.normalScale.x,.42);
+    for(const [map,channel] of [['normalMap','normal'],['map','rgb'],['roughnessMap','ormh']]){
+      assert.equal(inside.material[map].image.width,256);
+      assert(Buffer.from(outside.material[map].image.data).equals(Buffer.from(tile[channel])));
+    }
+  }finally{library.dispose()}
+});

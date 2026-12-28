@@ -1,6 +1,7 @@
 // Additional metric finishes for urban and ecclesiastical architecture.
 // Keep asset-specific pigment in the geometry, except for the glazed mosaic.
 import {choirGlass} from './elisabeth-choir-glass.js';
+import {carvedLimestone} from './mineral-relief.js';
 import {ashlarRepeat,elisabethMasonry} from './elisabeth-masonry.js';
 import {elisabethRoof} from './elisabeth-roof.js';
 import {glassField,heraldicField} from './painted-glass.js';
@@ -234,13 +235,15 @@ export function civicLibrary(){
       const key=exteriorGlass?'leadedLight':name,def=civicFinishes[key];
       if(!def)continue;
       const mosaic=group.name==='St Elisabeth'&&key==='glazedScale';
-      const ashlar=mesh.geometry.userData.exteriorFinish&&key==='dressedCourse'&&group.name==='St Elisabeth';
+      const cathedralSkin=mesh.geometry.userData.exteriorFinish&&group.name==='St Elisabeth';
+      const ashlar=cathedralSkin&&key==='dressedCourse',carving=cathedralSkin&&key==='carvedStone';
       const choir=exteriorGlass&&mesh.geometry.userData.exteriorFinish;
-      const recipe=choir?'choirGlass':mosaic?'elisabethRoof':ashlar?'elisabethMasonry':key;
+      const recipe=choir?'choirGlass':mosaic?'elisabethRoof':ashlar?'elisabethMasonry':carving?'carvedLimestone':key;
       const repeat=ashlar?ashlarRepeat:def.repeat;
       if(!cache.has(recipe)){
         let tile;
         if(choir)tile=choirGlass();
+        else if(carving)tile=carvedLimestone();
         else if(ashlar)tile=elisabethMasonry();
         else if(mosaic)tile=elisabethRoof(makeTile(def.base,{n:1024,seed:317}));
         else tile=civicTile(key,def.size??256);
@@ -268,7 +271,7 @@ export function civicLibrary(){
       if(def.glow){
         m.emissive.set(0xffffff);m.emissiveIntensity=def.glow;m.emissiveMap=m.map;
       }
-      m.normalScale.setScalar(def.bump);
+      m.normalScale.setScalar(carving?1.06:def.bump);
       m.roughness=def.rough;m.metalness=def.metal??(key==='patinatedSheet'?.44:0);
     }
     return group;

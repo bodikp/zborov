@@ -1,6 +1,8 @@
 // The restored ashlar at the south porch and choir has a pale matrix,
 // small iron stains and long runs of nearly matching replacements. Keep
 // the dark surfaces on the towers in the elevation-specific exposure pass.
+import {mineralRelief,smooth} from './mineral-relief.js';
+
 const {floor,abs,min,max}=Math;
 const fract=x=>x-floor(x);
 const random=(x,y)=>fract(Math.sin(31.27*x+17.31*y)*41129.41);
@@ -18,12 +20,13 @@ function field(u,v,n,m=n){
 export const ashlarRepeat=19.2;
 export function elisabethMasonry(n=2048){
   const rgb=new Uint8ClampedArray(n*n*4),normal=new Uint8ClampedArray(rgb.length),ormh=new Uint8ClampedArray(rgb.length);
+  const height=new Float32Array(n*n);
   const beds=Array.from({length:48},(_,j)=>{
     const count=21+floor(random(j,47)*7);
     const blocks=Array.from({length:count},(_,k)=>{
       const tone=random(k+1,j+1);
-      const colour=tone<.042?[179,170,159]:tone<.093?[218,184,151]:
-        tone<.28?[207,204,198]:tone<.73?[231,221,208]:[245,237,220];
+      const colour=tone<.042?[191,186,179]:tone<.093?[218,196,172]:
+        tone<.28?[213,211,207]:tone<.73?[231,221,208]:[245,237,220];
       return {colour,phase:random(k,j+39),wear:random(k+71,j)};
     });
     return {count,blocks,offset:random(j,91)};
@@ -51,13 +54,15 @@ export function elisabethMasonry(n=2048){
         (joint<.004?.65:1-.15*edge)*(grain>.474&&flake>.23?.67:1);
       for(let c=0;c<3;c++)rgb[i+c]=block.colour[c]*light;
       rgb[i+3]=255;
-      const bevel=edge*45;
-      normal[i]=128+grain*11+(abs(dx)<abs(dy)?Math.sign(dx)*bevel:0);
-      normal[i+1]=128+flake*14+(abs(dx)>=abs(dy)?Math.sign(dy)*bevel:0);
-      normal[i+2]=254-9*edge;normal[i+3]=255;
-      ormh[i]=joint<.006?175:251;ormh[i+1]=214+grain*31+stain*38;
-      ormh[i+2]=joint<.006?95:132+grain*7-9*edge;ormh[i+3]=255;
+      // Record the chamfer and the mortar bed in millimetres. The
+      // packed height and the normal now share the same chipped edge.
+      const lip=smooth(min(1,max(0,joint/.017)));
+      const pit=grain>.474&&flake>.23?1.73:0;
+      const relief=lip*(5.4+2.2*block.wear)-5+strata*.89+flake*.79+grain*.44-pit;
+      height[y*n+x]=relief;
+      ormh[i]=177+74*lip-36*pit;ormh[i+1]=214+grain*31+stain*38;
+      ormh[i+2]=128+relief*10;ormh[i+3]=255;
     }
   }
-  return {n,rgb,normal,ormh};
+  return mineralRelief(n,rgb,normal,ormh,height,ashlarRepeat);
 }
