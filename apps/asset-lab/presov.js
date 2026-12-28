@@ -20,6 +20,10 @@ let live,loading,exploring=false,key,missing=false;
 
 function streetModel(){
   const model=compose();
+  // Restrict the close shadow frustum to the two entrance inspections.
+  // Ordinary orbits, walks, overviews and reflections retain the wide map.
+  const thresholds=[{centre:[-5.27,2.4,17.9],radius:17},{centre:[47.7,2.4,-12.87],radius:21}];
+  model.shadowFocus=eye=>thresholds.find(({centre:[x,y,z]})=>Math.hypot(eye.x-x,eye.y-y,eye.z-z)<10);
   for(const probe of model.reflections)probe.radius=probe.mesh.parent.userData.assetId==='landmark.sk.presov.palac'?24:38;
   const shop=model.parts['Street fronts'].children.find(o=>o.name.endsWith(' · glass'));
   if(shop){
