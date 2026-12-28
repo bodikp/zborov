@@ -1,0 +1,39 @@
+{
+  "sources": [
+    {
+      "id": "DL-OSM-01",
+      "use": "support",
+      "notes": "Church way 70825723, bridge 1447721673, crossing 13469087363, road and footprint alignment. Map edits do not date construction."
+    },
+    {
+      "id": "DL-FM-511738",
+      "use": "support",
+      "notes": "Approach, tower colour, belfry opening, profile, overhead lines and fencing. July 2023, unmatched."
+    },
+    {
+      "id": "MP-167",
+      "use": "support",
+      "notes": "BARDEJOV_2-5, 2-6, 3-6. Roof tones, west extension, gate path, crossings and canopy candidates. No street elevations."
+    },
+    {
+      "id": "MP-168",
+      "use": "context",
+      "notes": "Stará Ľubovňa block, 12 August 2025. Flight coverage only."
+    },
+    {
+      "id": "MP-182",
+      "use": "support",
+      "notes": "Lot 37, 480 × 340 m local DMR ground cut. No independent verification of threshold heights."
+    },
+    {
+      "id": "MP-183",
+      "use": "support",
+      "notes": "Co-located DMP, roof and canopy estimates. Thin spire and occlusion limit upper envelope."
+    },
+    {
+      "id": "MP-100",
+      "use": "context",
+      "notes": "GLO-30 N49 E021 for peripheral terrain only."
+    }
+  ]
+}

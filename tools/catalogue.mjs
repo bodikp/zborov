@@ -19,6 +19,7 @@ import {buildFront} from '../assets/architecture/townhouse.js';
 import {studies,buildStudy} from '../assets/scenes/heritage.js';
 import {compose} from '../assets/scenes/kosice.js';
 import {extensionScene} from '../assets/scenes/kosice-hlavna.js';
+import {properties as dlhaLukaProperties} from '../assets/scenes/dlha-luka.js';
 import {compose as presovScene} from '../assets/scenes/presov.js';
 import {cathedralViews} from '../places/sk/localities/kosice/register.mjs';
 import {examples,assemble} from '../assets/scenes/property-studies.js';
@@ -72,6 +73,13 @@ export async function buildCatalogue(regional, index=reviewData({drafts:true})) 
     const id='world:'+key;
     contexts.push({id,dir:relative('.',folder)});
     for(const s of w.scenes)contexts.find(c=>c.id===parentScene(s.id+'@'+s.version)).worlds.push(id);
+  }
+
+  for(const {lot,house} of dlhaLukaProperties()){
+    if(!house)continue;
+    const {id,at,yaw}=lot;
+    uses.push({parent:parentScene('sk.dlha-luka.kostolna@2026'),asset:select('buildHouse',house.template),
+      role:'scene',id,transform:{at,yaw}});
   }
 
   // Read actual batch names after the builders have culled empty faces.
