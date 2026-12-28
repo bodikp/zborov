@@ -75,6 +75,12 @@ export function vehicle(key){
     const d=v(b).sub(v(a)), length=d.length();
     const g=new RoundedBoxGeometry(length,h,w,1,Math.min(.005,h/5,w/5));
     if(m.map){
+      // Small dressing marks and a slight crown along long wooden edges.
+      const position=g.attributes.position;
+      for(let i=0;i<position.count;i++){
+        const x=position.getX(i),z=position.getZ(i);
+        position.setY(i,position.getY(i)+(length>.6?.0014:0)*Math.sin(4*x+count*2.36+z*7));
+      }
       const uv=g.attributes.uv, pos=g.attributes.position;
       for(let i=0;i<uv.count;i++)uv.setXY(i,pos.getX(i)*.42+.137*count,(pos.getY(i)+pos.getZ(i))*1.6+.317*count);
       count++;
@@ -161,8 +167,8 @@ export function vehicle(key){
           for(const x of [-1.58,-1,1,1.58])board([x-.027,H+y+.052,z],[x+.027,H+y+.052,z],.079,.072,iron);
         }
         for(let i=-5;i<=5;i++){
-          const x=i*.289;
-          rod([x,H+.05,s*B],[x+.163,H+.78,s*(B+.302)],.023,wood[(i+6)%4],.019);
+          const x=i*.289+.012*Math.sin(i*7.8+s);
+          rod([x,H+.05,s*B],[x+.163+.016*Math.cos(2*i+s),H+.78,s*(B+.302)],.023,wood[(i+6)%4],.019);
         }
         // The twin draw braces follow the pole down to the iron collar.
         board([1,.487,s*.34],[1.88,.375,0],.068,.068);
@@ -170,6 +176,8 @@ export function vehicle(key){
         for(let i=0;i<3;i++){
           const y=H+.084+i*.128;
           board([-L,y,s*B],[L,y,s*B],.121,.032);
+          // Recessed carriage bolts and washers along each strap.
+          for(const x of [-.57,.57])rod([x,y,s*.381],[x,y,s*.386],.017,iron);
           board([s*(L-.019),y,-B+.016],[s*(L-.019),y,B-.016],.121,.032);
         }
         for(const x of [-.57,.57]){
@@ -250,7 +258,11 @@ export function vehicle(key){
     oval([-.21,.955,0],.104,.027,.086,leather);
     oval([-.11,.948,0],.083,.019,.034,leather);
     for(const s of sides){
-      for(let i=0;i<5;i++)part(new T.TorusGeometry(.018,.0025,6,18).rotateX(tau/4),steel,[-.246,.898+i*.009,s*.05]);
+      const coils=Array.from({length:101},(_,i)=>{
+        const a=i*tau/20;
+        return v([-.246+.018*Math.cos(a),.892+i*.0005,s*.05+.018*Math.sin(a)]);
+      });
+      part(new T.TubeGeometry(new T.CatmullRomCurve3(coils),100,.0025,6),steel,[0,0,0]);
       rod([-.25,.894,s*.05],[-.14,.926,0],.004,steel);
       rod([-.694,.774,s*.067],[-.27,.774,s*.067],.006,enamel);
       rod([-.27,.774,s*.067],seat,.005,enamel);
@@ -278,7 +290,15 @@ export function vehicle(key){
     oval([.443,1.072,.152],.033,.023,.033,brass);
     rod([.433,.863,0],[.534,.863,0],.022,enamel,.053);
     rod([.53,.863,0],[.542,.863,0],.055,steel);
-    oval([.54,.863,0],.014,.048,.048,finish(0xf2dfb5,.18));
+    oval([.54,.863,0],.014,.048,.048,finish(0xd4d1bc,.14,.45));
+    for(let i=-4;i<=4;i++){
+      const z=i*.009,h=Math.sqrt(.046**2-z*z);
+      const points=Array.from({length:10},(_,j)=>{
+        const y=(j/4.5-1)*h;
+        return v([.54+.014*Math.sqrt(1-(y*y+z*z)/.048**2),.863+y,z]);
+      });
+      part(new T.TubeGeometry(new T.CatmullRomCurve3(points),10,.0008,5),steel,[0,0,0]);
+    }
     rod([0,.292,-.077],[0,.292,.077],.025,steel);
     ring([0,.292,.058],.094,.009,steel);
     rod([-.46,.35,.055],[-.46,.35,.061],.04,iron);
