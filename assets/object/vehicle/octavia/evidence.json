@@ -76,8 +76,9 @@
     },
     {
       "id": "LS-OCTAVIA-ERBEN-C",
-      "use": "independent-check",
-      "limits": "Rear three-quarter view for glass, lamps and bumper. Same car as the paired front checks."
+      "use": "compare",
+      "camera": "rear-right",
+      "limits": "Same car as the paired front views. Rear corner and reflector construction reference. The badge and clear lens were excluded from the camera fit."
     },
     {
       "id": "LS-OCTAVIA-REJHA-02",

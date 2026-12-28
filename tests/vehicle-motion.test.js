@@ -195,16 +195,19 @@ test('Octavia hatch clears the fixed rear lamps and bumper reflectors through it
   const body=vehicle('octavia',true),kit=equipment(body);
   const hatch=body.children.filter(m=>m.userData.joint?.startsWith('Hatch:'));
   const lamps=body.children.filter(m=>!m.userData.joint&&
-    ['stop light','rear reflector ribs','reversing optic','ruby prisms'].includes(m.material.name));
+    ['stop light','rear reflector ribs','reversing optic','ruby prisms','tail lamp backing','tail lamp guide'].includes(m.material.name));
   assert.ok(hatch.some(m=>m.material.name==='enamel'));
-  assert.equal(new Set(lamps.map(m=>m.material.name)).size,4);
-  // The registered point must follow the actual left lens after changes.
+  assert.equal(new Set(lamps.map(m=>m.material.name)).size,6);
+  // The registered point must follow the actual lenses after changes.
   const cameras=JSON.parse(readFileSync(new URL('../assets/object/vehicle/octavia/cameras.json',import.meta.url)));
-  const points=lamps.find(m=>m.material.name==='reversing optic').geometry.attributes.position;
-  const left=new Box3();
-  for(let i=0;i<points.count;i++)if(points.getZ(i)<0)left.expandByPoint(new Vector3().fromBufferAttribute(points,i));
-  const mark=cameras['rear-left'].checks[2];
-  assert.ok(left.getCenter(new Vector3()).distanceTo(new Vector3(...mark))<.00015);
+  const optics=lamps.filter(m=>m.material.name==='reversing optic').map(m=>m.geometry.attributes.position);
+  for(const [side,mark] of [[-1,cameras['rear-left'].checks[2]],[1,cameras['rear-right'].checks[1]]]){
+    const bounds=new Box3();
+    for(const points of optics)
+      for(let i=0;i<points.count;i++)if(side*points.getZ(i)>0)
+        bounds.expandByPoint(new Vector3().fromBufferAttribute(points,i));
+    assert.ok(bounds.getCenter(new Vector3()).distanceTo(new Vector3(...mark))<.00015);
+  }
   const trees=new Map([...hatch,...lamps].map(m=>[m,new MeshBVH(m.geometry)]));
   for(let i=0;i<=40;i++){
     kit.set('Hatch',i/40);
