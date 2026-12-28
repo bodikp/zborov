@@ -79,7 +79,7 @@ function entrance(tool,p,x,z,w,ground,sill,top,garage){
 
 // Plan bays once in the face frame. Secondary elevations are simpler by
 // function. No camera or street determines which building gets a sill.
-export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clear=()=>true}){
+export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clear=()=>true,onEntrance}){
   const p=house.parts,front=role==='front',side=role==='entry',detailed=front||side;
   const tool=toolsFor(batch,point),{box,pane}=tool;
   const ground=x=>terrain[0]+(terrain[1]-terrain[0])*(.5+x/length);
@@ -130,6 +130,14 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
         if(limit-sill<1.55)continue;
         entrance(tool,{...p,spanWidth:min(dx*(p.span??1),length-2*Math.abs(x)-.1),canopy:canProject&&p.canopy},
           x,z,width,landing?sill:g,sill,limit,drive);
+        if(!landing&&onEntrance){
+          // Report the outer edge of the emitted tread. An apron at grade
+          // starts beneath the door frame rather than inside the building.
+          const n=ceil((sill-g)/.175);
+          const run=n>1?.47+(n-1)*.295:n?.63:.12;
+          onEntrance({drive:!!drive,width,point:point(x,sill,z),
+            toe:point(x,g,z+run),out:point(x,g,z+run+1)});
+        }
         if(entry||drive&&!door)door={x,z,sill,width,point:point(x,sill,z)};
         continue;
       }
