@@ -1,5 +1,5 @@
 ---
-revision: b8a742d7
+revision: 87aa0efa
 achieved:
   accuracy: null
   realism: null
@@ -26,6 +26,12 @@ comparisons:
 [Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
 Check the long roof, rear pillar, leading lamps and tail lens outline. The two RS views have different bumpers. Use the 4659 mm standard length and estate height, excluding the short-wheelbase drivetrain options.
+
+## Estate corners at 87aa0efa
+
+General judge v1. A returning reviewer inspected all fourteen unmarked matched views and the eight-angle sheet, then consulted the earlier renders and photos including the separate Montélimar pair. Parked exterior at 6–20 m in the 2026 scene scope. Accuracy 2, realism 2 in guided 48-sample Cycles and 1 in WebGL, provisional coverage 2. No whole-asset approval. Access, motion and visitor rendering were outside this visual review.
+
+The revised nose slopes down toward the bumper on both sides. The upper wing remains angular in front-high, the lower face upright in front-left and the underfloor gap conspicuous in front-low. The rear taper helps the front obliques, but the far corner in rear-right still projects about 20 pixels too far. The rear-left quarter window looks pinched and the roof end looks shorter in profile. The roof meets the screen abruptly and steps down onto the rear pillar in the UK oblique labelled rear. WebGL flattens the transitions and weakens wheel contact. Keep the axles fixed. Check the far corner and camera yaw before adjusting the overhang. See [measured gaps and lens sensitivity](../../../../evidence/collections/living-streets/vehicle-shapes.md#estate-section-trial-after-e6a6634f).
 
 ## Whole outline at b8a742d7
 
