@@ -43,25 +43,33 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
   const effect=postprocess?.(renderer),display=effect||renderer;
   // Capture the street across from the glazing. Reuse it while orbiting.
   // The glass must stay out of the capture to avoid sampling its own target.
-  let frame,shift=0,probe,refreshProbe=!sky;
+  let frame,shift=0,refreshProbe=!sky;
+  const reflections=model.reflections??(model.reflection?[model.reflection]:[]);
+  const probes=new Map();
   function reflect(){
-    if(!model.reflection||!refreshProbe)return;
-    const {mesh,eye}=model.reflection;
-    if(!mesh.parent.visible)return;
-    if(!probe){
-      const target=new T.WebGLCubeRenderTarget(256);
-      probe=new T.CubeCamera(.1,400,target);
-      probe.position.fromArray(eye);
-      mesh.material.envMap=target.texture;
-      mesh.material.envMapIntensity=.83;
-      mesh.material.needsUpdate=true;
-    }
-    const visible=mesh.visible;
-    mesh.visible=false;
+    if(!reflections.length||!refreshProbe)return;
+    const visible=reflections.map(({mesh})=>mesh.visible);
+    // Freeze all reflective surfaces together. A second capture must not
+    // contain an earlier reflection or depend on the order of the layers.
+    for(const {mesh} of reflections)mesh.visible=false;
     try{
-      probe.update(renderer,scene);
+      for(const {mesh,eye,size=256,intensity=.83} of reflections){
+        if(!mesh.parent.visible)continue;
+        if(!probes.has(mesh)){
+          const target=new T.WebGLCubeRenderTarget(size);
+          const probe=new T.CubeCamera(.1,400,target);
+          probe.position.fromArray(eye);
+          probes.set(mesh,probe);
+          mesh.material.envMap=target.texture;
+          mesh.material.envMapIntensity=intensity;
+          mesh.material.needsUpdate=true;
+        }
+        probes.get(mesh).update(renderer,scene);
+      }
       refreshProbe=false;
-    }finally{mesh.visible=visible}
+    }finally{
+      reflections.forEach(({mesh},i)=>{mesh.visible=visible[i]});
+    }
   }
   function draw(){
     if(canvas.hidden||frame)return;
@@ -147,7 +155,7 @@ export function urbanView(canvas,layers,onLoss,{compose,centre,lights=[],sunVect
       if(frame)cancelAnimationFrame(frame);
       observer.disconnect();controls.dispose();
       canvas.removeEventListener('webglcontextlost',onLoss);
-      probe?.renderTarget.dispose();
+      for(const probe of probes.values())probe.renderTarget.dispose();
       effect?.dispose();backdrop?.dispose();model.dispose();renderer.dispose();layers.replaceChildren();
     }
   };

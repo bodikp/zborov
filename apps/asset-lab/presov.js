@@ -1,3 +1,4 @@
+import {contactShadows} from './contact-shadows.js';
 import {shots as gallery} from './presov-views.js';
 import {streetViews,plan} from './presov-plan.js';
 const shots={...gallery,...streetViews};
@@ -48,7 +49,7 @@ async function mode(show){
       loading??=import('./urban-view.js');
       const {urbanView}=await loading;
       if(!exploring)return;
-      live??=urbanView($('model'),$('layers'),failed,{compose,centre:[0,8,0],sky:true});
+      live??=urbanView($('model'),$('layers'),failed,{compose,centre:[0,8,0],sky:true,postprocess:contactShadows});
       notice('');
     }catch(error){console.error(error);failed();return}
   }

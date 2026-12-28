@@ -57,7 +57,7 @@ export function southPortal(f){
       const c=[0xcfab87,0xb58d69,0xd8b790][i];
       const depth=[.31,.351,.392][i];
       f.box(stone,c,s*r,1.638,depth-.092,.137,2.764,.184);
-      const at=(t,u,z)=>[s*u*Math.cos(t),3.02+u*Math.sin(t),z];
+      const at=(t,u,z)=>[s*u*Math.cos(t),3.02+(u-.74*(u-1.176)*Math.sin(t)**4)*Math.sin(t),z];
       for(let k=0;k<32;k++){
         const a=k*Math.PI/64,b=a+Math.PI/64;
         f.quad(stone,c,at(a,r-.07,depth-.047),at(a,r+.07,depth),at(b,r+.07,depth),at(b,r-.07,depth));
@@ -71,16 +71,23 @@ export function southPortal(f){
   f.box('metal',0x2c2421,.136,1.465,.345,.084,.234,.037);
   f.box('castBronze',0x705a43,.194,1.49,.402,.214,.026,.053);
   f.box('metal',0x564c42,2.04,2.77,.218,.414,.302,.062);
-  // Dark radial glazing and the lip of the circular reveal.
-  const y=4.72;
-  for(let i=0;i<24;i++){
-    const p=k=>[.395*Math.cos(k*Math.PI/12),y+.395*Math.sin(k*Math.PI/12),.386];
-    f.quad('glass',[0x362832,0x364642,0x463849][i%3],[0,y,.386],p(i),p(i+1),p(i+1));
-    if(i%2===0)f.strip('metal',0x736b60,[0,y],p(i),.392,.015);
+  // The roundel is seen steeply from below. Carry the dark reveal
+  // through the stone and taper its opening out towards the street.
+  const y=4.72,n=48;
+  const at=(i,r,z)=>[r*Math.cos(i*2*Math.PI/n),y+r*Math.sin(i*2*Math.PI/n),z];
+  const profile=[[.336,.219],[.382,.361,0x513e34],[.398,.37,0x805f4a],
+    [.408,.392,0xb0886a],[.434,.392,0xcaa783],[.469,.212,0xcfb191]];
+  for(let i=0;i<n;i++){
+    const pane=k=>at(k,.339,.221);
+    f.quad('glass',[0x342735,0x41514a,0x453c50][Math.floor(i/4)%3],
+      [0,y,.221],pane(i),pane(i+1),pane(i+1));
+    if(i%4===0)f.strip('metal',0x87796f,[0,y],pane(i),.227,.012);
+    for(let j=1;j<profile.length;j++){
+      const a=profile[j-1],b=profile[j];
+      f.quad(stone,b[2],at(i,...a),at(i+1,...a),at(i+1,...b),at(i,...b));
+    }
   }
-  for(const r of [.123,.261,.361])f.ring('metal',0x847765,0,y,.395,r,.019,40);
-  f.ring(stone,0x4a372d,0,y,.401,.392,.088,48);
-  f.ring(stone,0xd1af8e,0,y,.416,.476,.091,48);
+  for(const r of [.104,.218,.303])f.ring('metal',0x847765,0,y,.229,r,.014,40);
 }
 
 // School side, PO-WM-186273092. Paired volutes over a broken pediment.
@@ -91,12 +98,29 @@ export function schoolPortal(f,x){
   for(const s of [-1,1]){
     const u=x+s*.45,p=x+s*1.071;
     for(let i=-2;i<=2;i++)f.box('boards',i%2?0x54352a:0x492a21,u+i*.176,1.817,.118,.173,3.21,.062);
-    for(const y of [.31,1.211,2.302,3.304])f.box('boards',0x684235,u,y,.16,.874,.113,.075);
+    // Carved panel construction is inferred. The 2009 photograph does
+    // not establish the inscription or exact leaves at this entrance.
+    for(let j=0;j<6;j++){
+      const y=.552+j*.456;
+      f.box('boards',0x39231f,u,y,.164,.721,.424,.061);
+      f.box('boards',0x593328,u,y,.197,.569,.301,.039);
+      for(const t of [-1,1]){
+        f.box('boards',0x653d2c,u,y+t*.162,.208,.596,.029,.037);
+        f.box('boards',0x673b2d,u+t*.294,y,.206,.03,.317,.033);
+      }
+      const scroll=t=>[u+.156*Math.cos(2*Math.PI*t),y+.08*Math.sin(2*Math.PI*t)];
+      bead(f,'boards',0x351d18,scroll,20,.222,.024);
+      f.ring('castBronze',0x7f6146,u,y,.228,.033,.044,12);
+    }
+    for(const y of [.281,3.209,3.318])f.box('boards',0x684235,u,y,.16,.874,.089,.075);
     for(const t of [-1,1]){
       f.box('boards',0x603b28,u+t*.378,1.815,.172,.092,3.17,.083);
       for(let k=0;k<9;k++)f.ring('metal',0x997650,u+t*.378,.341+.367*k,.221,.014,.022,8);
     }
-    f.ring('castBronze',0xa17a48,x+s*.135,1.336,.232,.078,.027,16);
+    f.box('castBronze',0x704e37,x+s*.121,1.409,.241,.054,.091,.082);
+    f.ring('castBronze',0x9a784d,x+s*.121,1.336,.282,.078,.027,16);
+    f.box(stone,0xb58e6c,x+s*.904,1.804,.165,.102,3.268,.246);
+    f.box(stone,0xe2c7a1,x+s*.889,1.804,.316,.059,3.268,.043);
     f.box(stone,trim,p,1.98,.181,.298,3.22,.361);
     for(const t of [-1,1])f.box(stone,0xe5c298,p+t*.094,2.01,.361,.029,2.517,.049);
     for(const [y,h,w] of [[.403,.437,.429],[.669,.092,.473],[3.343,.079,.388],[3.472,.17,.445],[3.613,.101,.551]])
