@@ -86,7 +86,7 @@ Make visitor lighting and display settings available in the Lab. Fix a reflectio
 
 Aim for the same physical response under the same light. Define each [finish](assets.md#materials) once at its real scale and orientation. Let shared adapters map its physical properties to Three.js standard or physical materials and Blender’s Principled BSDF. Keep shader code specific to an engine in its adapter. Explain visible approximations, especially for glass, wet surfaces, cloth and leaves.
 
-- Use geometry where silhouette, parallax or contact matters. Derive normal, roughness and height detail from the same underlying construction. Keep sun, cast shadows and reflections out of base colour.
+- Use geometry where silhouette, parallax or contact matters. Derive normal, roughness and height detail from the same underlying construction. Check [generated maps under changing light](photorealism.md#judge-the-render). Keep sun, cast shadows and reflections out of base colour.
 - Vary broad areas at several scales. Stochastic tiling suits soil and grass. On roofs, vary tile tone and wear while preserving courses, seams and grain. Let grade, use, shelter and drainage explain wear.
 - Treat base colour textures as sRGB and numerical maps such as normals, roughness and metalness as linear data. Translate channel meanings explicitly. For example, glTF reads blue in its metallic-roughness texture as metalness. Repack a source that stores height there.
 - Calculate lighting in linear space. Keep exposure, white balance and the display transform explicit. Apply the display transform once. Account for differences such as ACES and AgX before changing a material to match a reference.
