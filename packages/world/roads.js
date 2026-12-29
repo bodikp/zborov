@@ -93,11 +93,15 @@ export const streetShader=`
  vec3 dustRoad=mix(c*vec3(1.17,1.12,1.05),vec3(.25,.194,.131),.35)*(.78+.24*thing+.25*trackNoise+.15*grain+.38*tarChip);
  dustRoad*=1.+(.14*lip-.39*track)*smoothstep(.12,.58,scuff+.29*trackNoise);
  dustRoad=mix(dustRoad,garden,.26*cart*(1.-smoothstep(.15,.68,abs(lat)))*smoothstep(.36,.73,thing));
+ // Keep broad crop colour visible through the near grass grain. The
+ // modern mask uses this channel for hard surfaces instead.
+ vec3 fieldTone=mix(vec3(.054,.098,.025),vec3(.28,.199,.078),zmap.b);
+ garden=mix(garden,fieldTone*(.58+.6*thing+.29*trackNoise+.45*tarChip),zmap.r*(1.-currentSurvey)*.82);
  vec3 verge=mix(garden,mix(dustRoad*.77,c*.65,paved),smoothstep(-1.04,-.12,edgeM+.44*(scuff-.52))*.79);
  // Use the street aggregate without longitudinal tyre tracks in yards.
  // Lane markings, raised footways and individual paths stay above it.
  vec3 hardSurface=mix(chip26,bitumen,.45+.23*traffic)*(.89+.23*thing);
- verge=mix(verge,hardSurface,smoothstep(.23,.74,zmap.r));
+ verge=mix(verge,hardSurface,currentSurvey*smoothstep(.23,.74,zmap.r));
  float lane=smoothstep(-aa-.4*(1.-paved),aa+.13*(1.-paved),edgeM+(.48-.46*paved)*(trackNoise-.5));
  vec3 town=mix(verge,mix(dustRoad,tar,paved),lane)*(1.-.65*zmap.g*(1.-lane));
 `

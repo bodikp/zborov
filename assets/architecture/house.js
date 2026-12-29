@@ -7,7 +7,7 @@ import {elevation} from './front.js';
 export function buildHouse(batch,house,{point=(...v)=>v,floor=-.46,grade=()=>0,clear=()=>true,onEntrance,height}={}){
   const p=house.parts,{width:w,depth:d}=house;
   const e=height??(p.service?2.78:p.levels*2.96+p.base+.39);
-  if(house.year===2026)batch.exposeRoof?.(p.material);
+  batch.exposeRoof?.(p.material);
   if(p.study)return buildModern(batch,house,{point,floor,height});
   const hip=p.form==='hip',end=p.form==='end'||house.year===1955&&hip&&d>w,flat=p.form==='flat';
   const rise=flat?.085:Math.min(4.1,(end?w:d)*(house.year===1955?.52:.38));

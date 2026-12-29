@@ -1,5 +1,6 @@
 import {streamSurface} from '../../assets/materials/stream.js'
 import {entrySide} from '../../assets/architecture/yards.js'
+import {fieldStrips} from '../../assets/ground/strips.js'
 import {walkLine} from './villageWalk.js'
 import {fitYards} from './workingYards.js'
 import {inferService} from '../../assets/architecture/resolve.js'
@@ -495,9 +496,17 @@ export function groundPaint(){
    const r=raster.getContext('2d'),v=r.createImageData(1000,1152)
    for(let i=0;i<src.length;i++){v.data[4*i+2]=src[i];v.data[4*i+3]=255}
    r.putImageData(v,0,0);g.drawImage(raster,-1000,-900,2000,2304)
-  }else for(let i=0;i<650;i++){
-   g.save();g.translate(hash(i,66)*1040-512,hash(871,i)*1550-680);g.rotate(-.196+.12*noise(i,2))
-   g.fillStyle='rgb(0,0,'+~~(35+hash(23,i)*159)+')';g.fillRect(0,0,42+hash(1,i)*123,8+hash(i,59)*18);g.restore()
+  }else for(const block of layout.cultivation??[]){
+   // The historic plan uses red for field coverage and blue for tone.
+   // Keep open grounds between blocks. Paths and roofs take precedence.
+   for(const {ring,tone,strength} of fieldStrips(block)){
+    g.beginPath()
+    for(const [x,z] of ring)g.lineTo(x,z)
+    g.closePath()
+    g.fillStyle='rgb('+Math.round(255*strength)+',0,'+Math.round(35+183*tone)+')'
+    g.fill()
+    g.strokeStyle='rgba(0,0,42,.65)';g.lineWidth=.74;g.stroke()
+   }
   }
   for(let [x,z,h]of groves){
    let r=h*.6;const gr=g.createRadialGradient(x,z,0,x,z,r);gr.addColorStop(0,'#00e81d');gr.addColorStop(1,'#00c02b00');g.fillStyle=gr;g.fillRect(x-r,z-r,r*2,r*2)

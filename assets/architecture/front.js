@@ -1,4 +1,4 @@
-import {entryCanopy} from './entry-canopy.js';
+import {entryCanopy,porchGable} from './entry-canopy.js';
 import {frame,facade,opening,downpipe,balustrade} from './components.js';
 import {sample,doubleGlazed,entryStyle} from './resolve.js';
 
@@ -105,6 +105,8 @@ function entrance(tool,p,x,z,w,ground,sill,top,garage,steps,modern){
     const span=min(w+1.4,p.spanWidth);
     if(modern)return entryCanopy(tool.at(x,sill+h,z),{span,depth:1.32,clearance:top-sill-h,tone:0x655652});
     const y=sill+h+.12;
+    if(p.canopy==='gable'&&span>1.68)
+      return porchGable(tool.at(x,y,z),{span,height:y-ground,cover:p.material,wall:p.wall,paint:p.returnTone});
     box('joinery',0x73513b,x,y,z+.62,span,.103,1.29);
     quad(p.material,0x655652,[x-span/2,y+.06,z+1.32],[x+span/2,y+.06,z+1.32],
       [x+span/2,y+.24,z],[x-span/2,y+.24,z]);
@@ -177,7 +179,7 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
   const recessed=wallBottom!=null;
   const holes=[],overhangs=[];
   const finish=sample(house.id,'plinth');
-  const foot=finish<.33?0x85796e:finish<.65?0x9f9286:0x766d65;
+  const foot=p.canopy==='gable'?0x564941:finish<.33?0x85796e:finish<.65?0x9f9286:0x766d65;
   const metal=finish<.4?0x685046:finish<.78?0x615e59:0x878783;
   const ground=x=>terrain[0]+(terrain[1]-terrain[0])*(.5+x/length);
   const bottom=min(-.32,...terrain)-.32,top=eave-.16,level=top/p.levels;

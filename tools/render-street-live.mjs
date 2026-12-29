@@ -35,7 +35,7 @@ const compareDaylight=process.argv.includes('--compare-daylight')
 if(compareDaylight)assert(atlasPath&&sampleFile,'For a daylight pair specify --daylight and --buildings')
 const village=sampleFile||process.argv.includes('--village')
 const centre=village||process.argv.includes('--centre')
-const dir=visit?'exports/visit-'+visit.year:sampleFile?sampleFile+(approach?'.approach':'.live'):village?'exports/village-live':centre?'exports/centre-live':shadows?'exports/street-sun':'exports/street-live'
+const dir=visit?(process.env.VISIT_OUT||'exports/visit-'+visit.year):sampleFile?sampleFile+(approach?'.approach':'.live'):village?'exports/village-live':centre?'exports/centre-live':shadows?'exports/street-sun':'exports/street-live'
 mkdirSync(dir,{recursive:true})
 const timed=process.argv.includes('--measure')
 assert(!(timed&&(highlights||shadows)),'Use default software effects and all stations for measurement')

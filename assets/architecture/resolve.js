@@ -47,6 +47,10 @@ export function resolveHouse({template,width,depth},{id='study',year,changes=[],
     if(key==='entryStyle')return entries.includes(v);
     if(key==='surround')return surrounds.includes(v);
     if(key==='doubleGlazed')return typeof v==='boolean';
+    if(model.year===1955&&model.kind==='house'){
+      if(key==='canopy')return v==='gable'||typeof v==='boolean';
+      if(key==='shutters')return typeof v==='boolean';
+    }
     if(!p.study)return false;
     if(key==='pitch')return Number.isFinite(v)&&v>=.4&&v<=1.1;
     if(key==='clip')return p.study==='end'&&Number.isFinite(v)&&v>=0&&v<=.45;

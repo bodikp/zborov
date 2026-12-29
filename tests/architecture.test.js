@@ -364,7 +364,7 @@ test('lined side windows have a closed pocket, gathered fabric and a single clea
   group.children.forEach(m=>{m.material.dispose();m.geometry.dispose()});
 });
 
-test('survey cuts and modern template overrides share the metric roof finish',()=>{
+test('survey cuts and dated template overrides share the metric roof finish',()=>{
   const library=finishLibrary(true);
   function shader(group,cover){
     const mesh=group.getObjectByName('Regional · '+cover);
@@ -396,6 +396,14 @@ test('survey cuts and modern template overrides share the metric roof finish',()
   }
   const old=resolveHouse({template:'podhradie',width:13,depth:7},{year:1955,id:'historic'});
   buildHouse(batch,old);
+  const historic=shader(batch.finish(new T.Group(),library),'clay');
+  assert.match(historic,/float course=/);
+  const timber=resolveHouse({template:'dlha',width:12,depth:7},{year:1955,id:'shingles'});
+  buildHouse(batch,timber);
+  const shakes=shader(batch.finish(new T.Group(),library),'shake');
+  assert.match(shakes,/slopeM\/vec2\(\.12,\.2\)/);
+  assert.doesNotMatch(shakes,/sheetWidth/);
+  batch.quad('clay',0x818181,[0,0,0],[6,0,0],[6,2,-4],[0,2,-4]);
   assert.doesNotMatch(shader(batch.finish(new T.Group(),library),'clay'),/slopeM/);
   library.dispose();
 });
@@ -532,4 +540,16 @@ test('a raking verge omits the horizontal gutter without moving the door',()=>{
   assert.deepEqual(verge.door,eave.door);
   assert(verge.shades.length>0);
   assert(verge.shades.every((shade,i)=>shade>eave.shades[i]));
+});
+
+test('a dated porch uses the existing house and keeps a clear path to the door',()=>{
+  const plan={template:'dlha',width:9,depth:24};
+  const values={canopy:'gable',shutters:true};
+  const h=resolveHouse(plan,{year:1955,id:'example',changes:[{from:1955,source:'fixture',values}]});
+  assert.equal(h.origin.canopy,'fixture');
+  const doors=[];
+  buildHouse(construction(),h,{onEntrance:q=>doors.push(q)});
+  assert.equal(doors.length,1);
+  assert.equal(doors[0].drive,false);
+  assert.equal(resolveHouse(plan,{year:1955,id:'another'}).parts.canopy,false);
 });

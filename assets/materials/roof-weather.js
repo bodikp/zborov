@@ -4,12 +4,12 @@ import {finishField} from './finish-field.js';
 import {span} from './catalog.js';
 
 export function roofWeather(material,cover){
-  const clay=cover==='clay';
-  if(!clay&&cover!=='standing'&&cover!=='ribbed')return;
+  const clay=cover==='clay',wood=cover==='shake';
+  if(!clay&&!wood&&cover!=='standing'&&cover!=='ribbed')return;
   // On coated sheet the exposed binder reflects as a dielectric. The
   // underlying metal shapes the folds but does not tint the highlight.
   // Keep the packed roughness at full strength before applying weather.
-  if(!clay){
+  if(!clay&&!wood){
     material.metalness=0;
     material.roughness=1;
   }
@@ -26,7 +26,13 @@ export function roofWeather(material,cover){
       float roofPatch=coverage(slopeM*.59)+.46*coverage(slopeM*1.74);
       float runoff=coverage(slopeM*vec2(8.7,.87)+.23*roofPatch)
         *(1.-smoothstep(.035,.16,footprintM.x));
-      ${clay?`
+      ${wood?`
+      // The shake material uses 120 mm boards in staggered 200 mm courses.
+      vec2 unit=slopeM/vec2(.12,.2);
+      float course=floor(unit.y);
+      vec2 piece=vec2(floor(unit.x+.5*mod(course,2.)),course);
+      float variation=(mineralHash(piece)-.5)*(1.-smoothstep(.18,.9,length(footprintM/vec2(.12,.2))));
+      `:clay?`
       // The lower edge of a beavertail extends into the preceding course.
       vec2 unit=slopeM/vec2(.2,.15);
       float course=floor(unit.y);
@@ -42,7 +48,7 @@ export function roofWeather(material,cover){
         *(1.-smoothstep(.18,.86,footprintM.x/sheetWidth));
       `}
       float deposit=smoothstep(.03,.56,roofPatch+.62*runoff);
-      float fade=${clay?'.34':'.22'}*variation+.17*roofPatch+.095*runoff;
+      float fade=${wood?'.43':clay?'.34':'.22'}*variation+.17*roofPatch+.095*runoff;
       diffuseColor.rgb*=vec3(1.+fade)-deposit*vec3(.19,.175,.16);
     `).replace('#include <roughnessmap_fragment>',`
       #include <roughnessmap_fragment>

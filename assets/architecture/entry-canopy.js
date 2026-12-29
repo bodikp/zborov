@@ -29,3 +29,24 @@ export function entryCanopy(t,{span,depth,clearance,tone}){
     for(const drop of [.17,.58])t.pipe('metal',0x8f8a82,[x,back-drop,.046],[x,back-drop,.065],.015,6);
   }
 }
+
+// Local origin at the tie beam. The jambs bear on stone pads outside
+// the treads. Return the two slopes into the wall under the main roof.
+export function porchGable(t,{span,height,cover,wall,paint}){
+  const half=span/2,peak=half*.65,timber=0x604936;
+  t.box('joinery',timber,0,0,1.08,span,.14,.16);
+  t.box('boards',0x776451,0,.055,.56,span,.052,1.11);
+  const apex=[0,peak,1.14];
+  t.quad(wall,paint,[-half,.05,1.14],[half,.05,1.14],apex,apex);
+  for(const side of [-1,1]){
+    const x=side*(half-.09);
+    t.box('ashlar',0x736557,x,.01-height,1.08,.235,.43,.235);
+    t.box('joinery',timber,x,-height/2+.04,1.08,.134,height-.18,.14);
+    t.pipe('joinery',timber,[x,-.42,1.08],[x-side*.38,-.03,1.08],.058,4);
+    const edge=side*(half+.11);
+    const a=[edge,.04,1.31],b=[edge,.04,0],c=[0,peak+.12,0],d=[0,peak+.12,1.31];
+    t.quad(cover,0x68554a,...(side===1?[a,b,c,d]:[d,c,b,a]));
+    t.pipe('boards',timber,a,d,.066,4);
+    t.box('boards',timber,edge,0,.655,.047,.108,1.31);
+  }
+}

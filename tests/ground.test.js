@@ -1,3 +1,4 @@
+import { fieldStrips } from '../assets/ground/strips.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Matrix4, PerspectiveCamera } from 'three';
@@ -139,4 +140,18 @@ test('denser lawn sampling keeps the instance batches within capacity', () => {
   } finally {
     field.dispose();
   }
+});
+
+test('cultivation follows the two headlands without overlaps or slivers', () => {
+  const block = { near:[[0,0],[0,120]], far:[[132,-5],[128,90]], width:12, seed:357 };
+  const strips = fieldStrips(block);
+  assert.deepEqual(strips,fieldStrips(block));
+  assert(strips.length>6);
+  assert.deepEqual(strips[0].ring.slice(0,2),[block.near[0],block.far[0]]);
+  assert.deepEqual(strips.at(-1).ring.slice(2),[block.far[1],block.near[1]]);
+  for (const [i,{ring}] of strips.entries()) {
+    assert(ring[3][1]>ring[0][1] && ring[2][1]>ring[1][1]);
+    if(i) assert.deepEqual(ring.slice(0,2),strips[i-1].ring.slice(2).reverse());
+  }
+  assert.throws(()=>fieldStrips({...block,width:0}),RangeError);
 });
