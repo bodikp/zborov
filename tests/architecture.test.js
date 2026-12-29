@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from 'three';
-import {frame,roof,roofPatch,stackFlashing} from '../assets/architecture/components.js';
+import {frame,opening,roof,roofPatch,stackFlashing} from '../assets/architecture/components.js';
 import {families,familyById,planting} from '../assets/architecture/catalog.js';
 import {chooseFamily,resolveHouse,sample} from '../assets/architecture/resolve.js';
 import {construction} from '../assets/architecture/batch.js';
@@ -315,4 +315,17 @@ test('a narrow shed entrance has one boarded leaf without a residential door lig
   assert.equal(hits[0].object.name,'Regional · joinery');
   assert(hits.some(h=>h.object.name==='Regional · upright'));
   group.children.forEach(m=>{m.material.dispose();m.geometry.dispose()});
+});
+
+test('window dressing has identical geometry and tint across tiny coordinate differences',()=>{
+  function dress(x,y,bayKey){
+    const faces=[];
+    const tools=frame({quad:(...args)=>faces.push(args)});
+    opening(tools,{w:1.37,h:1.45,x,y,bayKey,seed:'house/front',detail:true,lined:true,pleat:.032});
+    return faces;
+  }
+  // Same measured opening, two floating point evaluations of the offset.
+  assert.deepEqual(dress(.1+.2,.4+.2),dress(.3,.6));
+  // A named bay survives redimensioning the surrounding elevation.
+  assert.deepEqual(dress(-2.04,1.51,'1/0/0'),dress(-1.95,1.54,'1/0/0'));
 });

@@ -7,6 +7,11 @@ import assert from 'node:assert/strict'
 import {summarize} from '../assets/scenes/g8-path.js'
 const {chromium}=createRequire(import.meta.url)('playwright')
 const physical=process.argv.includes('--physical')
+// The Three loading manager only intercepts texture loads. The village
+// atlas uses fetch directly and its revisioned URL needs an offline source.
+const daylightArg=process.argv.find(v=>v==='--daylight'||v.startsWith('--daylight='))
+const atlasPath=daylightArg==='--daylight'?'dist/street/valley-gi.lut':daylightArg?.slice(11)
+if(daylightArg)assert(physical&&atlasPath,'Use --physical --daylight[=path/to/valley-gi.lut]')
 const shadows=physical||process.argv.includes('--shadows')
 const highlights=process.argv.includes('--highlights')
 const sampleFile=process.argv.find(x=>x.startsWith('--buildings='))?.slice(12)
@@ -16,6 +21,8 @@ const approach=process.argv.includes('--approach')
 const steps=Number(process.argv.find(x=>x.startsWith('--steps='))?.slice(8)??24)
 assert(Number.isInteger(steps)&&steps>=2&&steps<=240)
 if(approach)assert(sampleIds?.length,'Choose building IDs with --buildings')
+const compareDaylight=process.argv.includes('--compare-daylight')
+if(compareDaylight)assert(atlasPath&&sampleFile,'For a daylight pair specify --daylight and --buildings')
 const village=sampleFile||process.argv.includes('--village')
 const centre=village||process.argv.includes('--centre')
 const dir=sampleFile?sampleFile+(approach?'.approach':'.live'):village?'exports/village-live':centre?'exports/centre-live':shadows?'exports/street-sun':'exports/street-live'
@@ -28,6 +35,7 @@ for(const path of readdirSync('dist/street')){
   const type={webp:'webp',jpg:'jpeg',png:'png'}[path.split('.').at(-1)]
   if(type)maps['street/'+path]='data:image/'+type+';base64,'+readFileSync('dist/street/'+path,'base64')
 }
+const atlas=atlasPath?'data:application/octet-stream;base64,'+readFileSync(atlasPath,'base64'):null
 const data=readFileSync('dist/production.js','utf8').split('\n',1)[0]
 assert(data.startsWith('const assets='))
 const fixture=await build({stdin:{resolveDir:process.cwd(),contents:`
@@ -39,7 +47,8 @@ const fixture=await build({stdin:{resolveDir:process.cwd(),contents:`
  import {init} from './packages/world/engine.js'
  import {walkPose,entrancePose,panorama} from './packages/world/streetRoute.js'
  import {aimStreet} from './packages/world/streetTour.js'
- globalThis.prepare=async (maps,views,shadows,physical)=>{
+ globalThis.prepare=async (maps,views,shadows,physical,atlas)=>{
+   assets['valley-gi.lut']=atlas
    const failures=[]
    manager.setURLModifier(path=>maps[path]||path)
    manager.onError=url=>failures.push(url.slice(0,30))
@@ -47,11 +56,18 @@ const fixture=await build({stdin:{resolveDir:process.cwd(),contents:`
    window.requestAnimationFrame=()=>1
    const E=await init({capture:physical?()=>{}:undefined,aimSpot:document.createElement('i')})
    E.era(2026)
+   const daylight=E.street.daylight
+   if(atlas){
+     await daylight.ready
+     if(daylight.status!=='ready'||!daylight.charts)
+       throw Error('Village daylight: '+(daylight.error||daylight.status))
+   }
    if(physical)E.quality('still',false)
    if(shadows)for(const k of ['cascade','detail','reflections'])E.quality(k,true)
    const gl=E.R.getContext(),pixel=new Uint8Array(4)
    const pose=([s,side])=>side==='centre'?centrePose(estates[2026],s):s==='entry'?entrancePose():side?walkPose(s,side):panorama(views.find(v=>v.id===s))
-   globalThis.capture=async ({edition,view,still})=>{
+   globalThis.capture=async ({edition,view,still,live})=>{
+     E.settings.chartView=live?0:1
      E.street.options.edition=edition
      const p=pose(view)
      if(view[2]!=null){
@@ -82,8 +98,9 @@ const fixture=await build({stdin:{resolveDir:process.cwd(),contents:`
      const {calls,triangles}=E.R.info.render
      const {stats:s,data}=E.street
      if(view[1]!=='centre'&&(!s.active||s.edition!==edition)||!calls||gl.isContextLost()||failures.length)throw Error('Incomplete draw '+failures)
-     const bytes=s.allocated+s.reserved+s.textures+(s.detail?.detailBytes||0)
-     return {edition,view,ms,calls,triangles,bytes,windowProbe:E.settings.windowProbe,ready:!s.active||data.materials.ready,pending:s.pending,
+     const bytes=(s.allocated??0)+(s.reserved??0)+(s.textures??0)+(s.detail?.detailBytes||0)
+     return {edition,view,ms,calls,triangles,bytes,windowProbe:E.settings.windowProbe,
+       daylight:daylight.status,charts:daylight.charts,chartMode:daylight.mode.value,ready:!s.active||data.materials.ready,pending:s.pending,
        jpeg:still?E.R.domElement.toDataURL('image/jpeg',.95).split(',')[1]:undefined}
    }
    return [gl.drawingBufferWidth,gl.drawingBufferHeight,E.settings.software]
@@ -98,15 +115,16 @@ try{
  await page.setContent('<style>*{margin:0}#viewport{height:100vh}</style><div id="viewport"></div>')
  await page.addScriptTag({content:data+'\n'+fixture.outputFiles[0].text})
  const views=JSON.parse(readFileSync('dist/street/views.json'))
- const profile=await page.evaluate(args=>prepare(...args),[maps,views,shadows,physical])
+ const profile=await page.evaluate(args=>prepare(...args),[maps,views,shadows,physical,atlas])
  console.log('Framebuffer width, height, simplified surfaces',profile)
  if(physical)assert.equal(profile[2],false)
- const capture=(edition,view,still=false)=>page.evaluate(args=>capture(args),{edition,view,still})
+ const capture=(edition,view,still=false,live=false)=>page.evaluate(args=>capture(args),{edition,view,still,live})
  const editions=centre?['g36']:['g13','g36']
  for(const edition of editions){
    const warmup=physical&&sampleIds?[sampleIds[0],'centre']:highlights?['entry']:[27]
    const cold=await capture(edition,warmup)
    console.log('Cold',cold)
+   assert.equal(cold.daylight,atlas?'ready':'absent')
    for(let i=0;i<12;i++){
      const row=await capture(edition,warmup)
      if(row.ready&&!row.pending)break
@@ -128,6 +146,16 @@ try{
    const {jpeg,...row}=await capture(edition,view,!timed)
    assert(row.ready)
    if(jpeg)writeFileSync(dir+'/'+edition+'-'+view.join('_')+'.jpg',Buffer.from(jpeg,'base64'))
+   if(compareDaylight){
+     assert.equal(row.chartMode,1)
+     // Keep the same pose, sun and reflection probe. Change only the
+     // diffuse transfer and ambient specular occlusion on the receivers.
+     const {jpeg:control,...live}=await capture(edition,view,true,true)
+     assert.equal(live.chartMode,0)
+     assert(live.ready)
+     writeFileSync(dir+'/'+edition+'-'+view.join('_')+'-live.jpg',Buffer.from(control,'base64'))
+     row.control=live
+   }
    rows.push(row)
    console.log(edition,view,Math.round(row.ms),row.calls,row.triangles)
  }

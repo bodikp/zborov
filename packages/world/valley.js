@@ -341,7 +341,9 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
   if(now){forecourts(fine);sophiaYard(fine)}
   network?.assemble(fine)
   network?.yardCover(p=>!collides(p))
-  building.finish();fine.finish()
+  const buildingFinishes=now&&typeof window!=='undefined'&&!maps.surveyOnly?finishLibrary():null
+  building.finish({library:buildingFinishes,timber:'upright'})
+  fine.finish({library:buildingFinishes,timber:'joinery'})
   const regionalMeshes=[]
   if(architecture.length){
     const live=typeof window!=='undefined'&&!maps.surveyOnly
@@ -449,7 +451,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
   }
   if(now&&typeof window!=='undefined'&&!maps.surveyOnly){
    const meshes=[local,...layer].flatMap(g=>g.children.filter(o=>o.isMesh))
-   const finishes=finishLibrary(),details=[]
+   const finishes=buildingFinishes,details=[]
    layer.forEach((group,i)=>group.traverse(mesh=>{
     if(!mesh.isMesh)return
     applyLandmarkFinish(finishes,mesh,i)

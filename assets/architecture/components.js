@@ -46,6 +46,9 @@ export function opening(t,o){
   const {w,h,kind='window',trim=0xdfc8a0,frame='white',blind=0,depth=.14}=o;
   const x=w/2,y=h/2;
   const garage=kind==='garage',door=kind==='door',wood=kind==='timber',vent=kind==='vent';
+  // Small differences in trigonometry across engines must not choose
+  // another curtain or change the number of faces in a baked receiver.
+  const key=o.bayKey??[o.x,o.y].map(v=>v==null?'':Math.round(v*1000)).join('/');
   const profile=kind==='window'&&o.sash;
   const c=profile?profile.color:frames[frame]??frame,m=profile?profile.key:garage?'enamel':door||wood?'joinery':'plain';
   if(vent){
@@ -71,7 +74,7 @@ export function opening(t,o){
       t.pane('plain',o.folded?c:0x241d17,0,0,-depth-.04,w,h,o.folded?[.57,.57,.74,.74]:1);
       const count=2*Math.ceil(w/.245),step=(w-.094)/count;
       for(let i=0;i<count;i++){
-        const shade=sample(o.seed,'board/'+o.x+'/'+i);
+        const shade=sample(o.seed,'board/'+key+'/'+i);
         const tint=wood?(shade<.28?0x6c4b34:shade>.64?0x7f5940:0x73503b):c;
         if(o.folded){
           const l=(i-count/2)*step,r=l+step,b=y-.045;
@@ -96,7 +99,7 @@ export function opening(t,o){
     return;
   }
   if(o.detail){
-    const seed=sample(o.seed,'sash/'+o.x+'/'+o.y);
+    const seed=sample(o.seed,'sash/'+key);
     // Recess a dark lining behind the clear pane. Short waves in the side
     // curtains remain visible from the street and in a grazing view.
     t.box('plain',seed<.17?0x49494b:0x232730,0,0,-depth-.226,w+.01,h+.01,.025);
@@ -105,7 +108,7 @@ export function opening(t,o){
       t.box('plain',0x4c4840,0,sign*y,-depth-.11,w,.012,.23);
       if(seed<.17)continue;
       if(!((o.pleat??.018)>0))throw RangeError("Invalid curtain spacing");
-      const gather=o.lined?sample(o.seed,'gather/'+o.x+'/'+o.y+'/'+sign):seed;
+      const gather=o.lined?sample(o.seed,'gather/'+key+'/'+sign):seed;
       const width=w*(.12+.26*gather),n=Math.ceil(width/(o.pleat??.018));
       const at=i=>[sign*(x-i*width/n),-depth-.123+.024*Math.cos(i*1.21)];
       for(let i=0;i<n;i++){
@@ -129,7 +132,7 @@ export function opening(t,o){
     // gathered sheer sits behind the reflective surface, inside the jambs.
     t.pane('glass',o.glass,0,0,-depth-.035,w,h,[.82,.82,.39,.39]);
     for(const sign of [-1,1]){
-      const span=w*(.075+.26*sample(o.seed,'sheer/'+o.x+'/'+o.y+'/'+sign));
+      const span=w*(.075+.26*sample(o.seed,'sheer/'+key+'/'+sign));
       t.pane('plain',0xbab4a4,sign*(x-span/2),0,-depth-.016,span,h,[.9,.9,.49,.49]);
     }
     t.pane('glazing',0x78919e,0,0,-depth,w,h);

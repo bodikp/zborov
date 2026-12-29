@@ -187,3 +187,28 @@ test('swept mouldings share normals across strips without welding the two edges 
     }
   }
 });
+
+test('survey timber shares metric finishes while retaining its receiver layout and pigment',()=>{
+  const library=finishLibrary(true);
+  function timberMesh(timber){
+    const group=new Group(),brush=painter({},group,[],'Shell');
+    brush.quad('oak',0x815e3f,...front);
+    brush.finish(timber?{library,timber}:undefined);
+    return group.children[0];
+  }
+  const raw=timberMesh();
+  for(const key of ['upright','joinery']){
+    const mesh=timberMesh(key),{geometry:g,material:m}=mesh;
+    assert.deepEqual(g.index.array,raw.geometry.index.array);
+    for(const id of ['position','color'])assert.deepEqual(g.attributes[id].array,raw.geometry.attributes[id].array);
+    assert.equal(m.map,library.get(key).map);
+    assert.equal(m.normalMap,library.get(key).normalMap);
+    assert(Math.abs(m.color.r*1.65-1.19)<1e-6);
+    const uv=g.attributes.uv;
+    const width=key==='upright'?uv.getY(1):uv.getX(1);
+    assert(Math.abs(Math.abs(width)-2/1.2)<1e-5);
+    mesh.geometry.dispose();m.dispose();
+  }
+  assert.equal(raw.material.map,null);
+  raw.geometry.dispose();raw.material.dispose();library.dispose();
+});

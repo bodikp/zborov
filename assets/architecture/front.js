@@ -293,7 +293,7 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
         // Cut through the rendered wall, never the survey collision prism.
         // A solid return bay or a second skin needs a surface-mounted reveal.
         const inset=recessed&&!projected&&!p.infill;
-        const profile={x:u,y,w,h,frame:p.frame,depth:inset?.135:.086,
+        const profile={bayKey:[k,j,off].join('/'),x:u,y,w,h,frame:p.frame,depth:inset?.135:.086,
           trim:p.frame==='oak'?0xe0d5bd:trim,detail:detailed,seed:house.id+'/'+role,
           lined:true,pleat:.032,blind:detailed&&seed<.19?.1+seed*2.4:0,
           divisions:p.frame!=='six-light'&&w>1?[sample(house.id,'casement')<.48?.37:.5]:undefined,
