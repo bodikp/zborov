@@ -127,3 +127,15 @@ G street 01 front 29.06, windscreen 37.16. Subtle change in tint. Plate carrier,
 ## E04h · Hatch and lamp cluster
 
 Replace the rear placeholder with split red and clear lens strips, separate reflector parts, lower red reflectors, a plate inset and lower skirt. Check lens outline, lamp occlusion and position of split against the rear source.
+
+H failed visually. A reflector stood outside the far lamp and the entire housing sat above the body surface. Projected outer reflector centre was 30 px from the left edge instead of lying within the far unit at 55–90 px (900-wide reference).
+
+## E04i · Recess the matching pair
+
+Reduce hatch depth near the lamps, fit both to the shared contour, bring the bulb centres under the cover, blend the apron and trace the hatch joint. Recheck both projected outlines and the lamp strip.
+
+Rear MAE at Lab resolution improved from 35.841 (G) through 34.320 (H) to 34.156 (I). Far reflector now lies inside assembly. Remaining issues are a disconnected hatch cut and abrupt termination of the apron. At E02a poses, V1 raster gives 95.72 / 98.13 / 96.21% versus I 97.62 / 97.47 / 96.40% at Lab size. The V1 rear is still closer. Run `node tools/vehicle-pixels.mjs /tmp/control golf /tmp/cameras.json 1 --materials` without the GLB argument to reproduce V1.
+
+## E04j · Rear panel and trim continuity
+
+Align the geometric tailgate joint with the vertical division in the lamps. Add the rear wiper and make the apron taper towards the corner. Keep the same cameras, then run a separate lighting comparison on the same model.
