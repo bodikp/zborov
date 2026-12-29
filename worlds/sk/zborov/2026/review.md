@@ -267,3 +267,10 @@ checks the template at oblique angles and compares the Zborov 695
 passage with G56. Both near windows now show the sash and depth behind
 the glass. Reflected detail remains weak on the right-hand side.
 The placement and aerial checks are unchanged.
+
+## G58 · Exposed roofs
+
+The [three roof controls](../../../../research/rendering/g58.md) show a
+modest change in colour and reflected light at Školská 17, Podhradie 90
+and SNP 46. The shape above the recessed frontage at Podhradie 90 stands
+out more than the surface finish. No change to geometry or rating.

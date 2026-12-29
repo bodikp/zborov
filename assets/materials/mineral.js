@@ -1,3 +1,4 @@
+import {finishField} from './finish-field.js';
 // Quad-based architectural plaster, in metres. A single draw may contain
 // several buildings. Material history follows each range of original vertices.
 import {Vector3,BufferAttribute} from 'three';
@@ -123,23 +124,13 @@ export function mineralWall(mesh,handApplied=false){
     shader.fragmentShader=vars+`
       ${sills.length?'uniform vec3 sillEnds['+sills.length/3+'];':''}
       ${marks.length?'uniform vec4 mineralMarks['+marks.length/4+'];':''}
-      float mineralHash(vec2 p){
-        vec3 h=fract(p.xyx*vec3(.1031,.1030,.0973));
-        h+=dot(h,h.yzx+33.33);
-        return fract((h.x+h.y)*h.z);
-      }
+      ${finishField}
       float sillTrace(vec3 ends,vec2 p,float waviness,float pixel){
         float fall=ends.z-p.y;
         vec2 d=abs(p.x-ends.xy+.035*waviness);
         float width=.038+.085*clamp(fall,0.,1.);
         return (1.-smoothstep(.015,width,min(d.x,d.y)))*(1.-smoothstep(.0,1.25,fall))*
           step(0.,fall)*(1.-smoothstep(.05,.24,pixel));
-      }
-      float coverage(vec2 p){
-        vec2 i=floor(p),s=fract(p);
-        s=s*s*(3.-2.*s);
-        return mix(mix(mineralHash(i),mineralHash(i+vec2(1.,0.)),s.x),
-                   mix(mineralHash(i+vec2(0.,1.)),mineralHash(i+1.),s.x),s.y)-.5;
       }
     `+shader.fragmentShader.replace('#include <color_fragment>',`
       #include <color_fragment>

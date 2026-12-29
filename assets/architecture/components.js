@@ -435,6 +435,7 @@ export function dormer(t,{w=2,h=1.2,run=1.7,slope=.8,style={},tone,cover,flat=fa
 // Standing seams on a convex survey patch. Use the same projected metre
 // coordinate as construction() so a fold crosses triangle and parcel cuts.
 export function roofPatch(batch,material,tone,A,B,C,D,shade){
+  batch.exposeRoof?.(material);
   batch.quad(material,tone,A,B,C,D,shade);
   if(material!=='standing')return;
   const a=new Vector3(...A),b=new Vector3(...B),d=new Vector3(...D);

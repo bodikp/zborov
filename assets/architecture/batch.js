@@ -1,3 +1,4 @@
+import {roofWeather} from '../materials/roof-weather.js';
 import * as T from 'three';
 import {span} from '../materials/catalog.js';
 import {architecture} from '../materials/architecture.js';
@@ -7,6 +8,10 @@ import {architecture} from '../materials/architecture.js';
 export function construction({exteriorFinishes}={}){
   const groups=new Map(),pigment=new T.Color(),cache=new Map();
   const a=new T.Vector3(),b=a.clone(),n=a.clone(),u=a.clone(),v=a.clone();
+  // An elevation can include enamel and joinery alongside its roof.
+  // Only the selected covering gets the extended surface treatment.
+  const covers=new Set();
+  function exposeRoof(name){covers.add(name)}
   // A part can span materials. Store runs in triangle units, matching
   // Raycaster.faceIndex, without splitting meshes or adding draw calls.
   let partId;
@@ -92,12 +97,13 @@ export function construction({exteriorFinishes}={}){
         mesh.castShadow=false;
       }
       if(library&&Object.hasOwn(architecture,name))library.apply(mesh,name);
+      if(m.map&&covers.has(name))roofWeather(m,name);
       group.add(mesh);
     }
-    groups.clear();partId=undefined;
+    covers.clear();groups.clear();partId=undefined;
     return group;
   }
-  return {quad,finish,part};
+  return {quad,finish,part,exposeRoof};
 }
 
 export function partAt({object,faceIndex}){

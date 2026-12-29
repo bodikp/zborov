@@ -356,3 +356,34 @@ test('lined side windows have a closed pocket, gathered fabric and a single clea
   }
   group.children.forEach(m=>{m.material.dispose();m.geometry.dispose()});
 });
+
+test('survey cuts and modern template overrides share the metric roof finish',()=>{
+  const library=finishLibrary(true);
+  function shader(group,cover){
+    const mesh=group.getObjectByName('Regional · '+cover);
+    const shader={fragmentShader:T.ShaderLib.standard.fragmentShader};
+    mesh.material.onBeforeCompile(shader);
+    const result=shader.fragmentShader;
+    group.children.forEach(m=>{m.material.dispose();m.geometry.dispose()});
+    return result;
+  }
+  const batch=construction();
+  for(const material of ['clay','standing','ribbed']){
+    const house=resolveHouse({template:'veranda',width:11,depth:9},{year:2026,id:'roof-test',changes:[
+      {from:2026,to:2026,source:'fixture/roof',values:{roof:{material}}}
+    ]});
+    buildHouse(batch,house);
+    const template=shader(batch.finish(new T.Group(),library),material);
+    roofPatch(batch,material,0x818181,[0,0,0],[6,0,0],[6,2,-4],[0,2,-4]);
+    const survey=shader(batch.finish(new T.Group(),library),material);
+    assert.equal(template,survey);
+    assert.match(template,/slopeM=vMapUv\*1\.2000/);
+    assert.match(template,/roughnessFactor=clamp/);
+    assert.match(template,material==='clay'?/float course=/:material==='standing'?/sheetWidth=\.6;/:/sheetWidth=\.96;/);
+    assert.match(template,/#include <lights_fragment_end>/);
+  }
+  const old=resolveHouse({template:'podhradie',width:13,depth:7},{year:1955,id:'historic'});
+  buildHouse(batch,old);
+  assert.doesNotMatch(shader(batch.finish(new T.Group(),library),'clay'),/slopeM/);
+  library.dispose();
+});
