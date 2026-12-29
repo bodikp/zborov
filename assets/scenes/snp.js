@@ -43,15 +43,11 @@ function house(t){
     ({x:L/2-x,y:2.39,w,h:1.28,divisions:w>1?[.63]:[]})),style);
   facade(yard,L,-.1,B+.33,[1.12,3.03,5.17].map(x=>({x:x-L/2,y:1.52,w:.65,h:.87})),style);
   end(t.at(0,0,0,-turn),true);end(t.at(L,0,0,-turn),false);
-  roof(t.at(L/2,0,D/2),{length:L,depth:D,front:B,rear:E,peak:T,ridge:R-D/2,over:o,...cover});
+  roof(t.at(L/2,0,D/2),{length:L,depth:D,front:B,rear:E,peak:T,ridge:R-D/2,over:o,
+    light:{side:-1,x:L/2-2.22,width:1.02,start:o+.45,run:1.15},...cover});
   const m=(T-E)/(R+o);
   dormer(t.at(7.25,E+m*.99,.60,Math.PI),{w:3.15,h:1.21,run:2.37,slope:m,style,...cover});
   dormer(t.at(9.6,B+2.26,D+o-2.19),{w:3.54,h:1.21,run:1.27,slope:1.03,flat:true,style,...cover});
-  const skylight=(x,z,h)=>[x,E+m*(z+o)+h,z];
-  for(const [w,z,run,h,mat,c] of [[.51,.45,1.15,.036,'enamel',0x302c2d],[.44,.52,1.01,.042,'glass',0x829094]]){
-    t.quad(mat,c,skylight(2.22-w,z,h),skylight(2.22-w,z+run,h),
-      skylight(2.22+w,z+run,h),skylight(2.22+w,z,h));
-  }
   for(const [side,x,e] of [[street,L/2-.15,E],[street,.16-L/2,E],[yard,.21-L/2,B]])downpipe(side,x,e,o);
   t.box('courses',0xd3cab9,8.37,7,3.3,.47,2,.52);
   t.box('masonryBase',0x807778,8.37,8,3.3,.53,.076,.59);
@@ -63,15 +59,19 @@ function house(t){
 
 function garage(t){
   const wall=t.at(P+G/2,0,0),c=0x4c3229;
-  const house={color:0xcdc4b4,base:-.2,trim:0xeee0cd};
+  const house={color:0xcdc4b4,base:-.2,trim:0xeee0cd,detail:true,seed:'snp-court'};
   facade(wall,G,-.1,H+.12,[{x:-G*.353,y:1.4,w:.49,h:1.19,frame:c},
-    {x:G*.06,y:1.13,w:.54*G,h:2.22,kind:'garage',frame:c}],house);
+    {x:G*.06,y:1.13,w:.54*G,h:2.22,kind:'garage',frame:c,boards:true,folded:true}],house);
   wall.box('render',house.color,G/2-.065,1.51,-2.71,.13,3.02,5.42);
   wall.box('render',house.color,-G/2+.065,1.51,-3.78,.13,3.02,3.28);
   wall.box('enamel',0x302c24,.14,2.54,.08,.24,.13,.13);
   wall.box('plain',0xf6ecce,.14,2.54,.16,.17,.08,.045);
   roof(t.at((P+G)/2,0,-2.82),{length:P+G,depth:5.64,front:H,peak:4.24,over:.42,...cover});
-  downpipe(wall,G/2-.12,H,.42);
+  downpipe(wall,G/2-.12,H,.482);
+  // Bridge the soffit to the lower porch header, leaving the passage clear.
+  t.box('boards',0x69442d,P/2,H-.07,0,P,.158,.164);
+  wall.box('joinery',c,G*.06,1.13,-.085,.054,2.16,.073);
+  for(const sign of [-1,1])wall.box('enamel',0x878278,G*.06+sign*.084,1.04,-.044,.032,.165,.042);
   porch(t,P,H-.13);
   const shed=t.at(P+G,0,0);
   shed.box('standing',0x635246,1.7,H-.16,-2.59,3.77,.15,5.42);

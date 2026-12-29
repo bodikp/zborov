@@ -57,14 +57,28 @@ try{
  const outlines=load(source+'buildings.json')
  const boxes=load(source+'boxes.json')
  const pitch=load(path.join(temp,'pitch.json'))
- assert.equal(Object.keys(pitch).length,793)
+ assert.equal(Object.values(pitch).filter(p=>!p.basis).length,793)
  const plan=p=>p.faces.map(([m,,,ring])=>[m,ring])
  const peak=p=>Math.max(...p.faces.filter(([m])=>['metal','ceramic','slate','tile'].includes(m)).map(f=>f[2]))
- for(const [id,{ground,eave,before,after}] of Object.entries(pitch)){
+ for(const [id,{ground,eave,before,after,basis}] of Object.entries(pitch)){
    const old=reference.poses[id],now=live.poses[id]
-   assert(!properties.has(id)&&surveyHeights.has(id)&&before>after&&after>=.3,id)
+   assert(!properties.has(id)&&surveyHeights.has(id)&&after>=.3,id)
+   if(!basis)assert(before>after,id)
+   else{
+     assert(['deep','frontage','saris'].includes(basis),id)
+     if(basis==='deep')assert(after>before,id)
+     assert(Math.abs(eave+after-surveyHeights.get(id))<.001,id)
+   }
    if(!ridges[id]&&!joined[id])assert.deepEqual(plan(now),plan(old),id)
    assert.equal(now.lo,old.lo,id)
+   if(basis==='saris'){
+     // Both old and new shells carry a 0.86 m chimney with a 13 cm cap.
+     for(const [pose,rise] of [[old,before],[now,after]]){
+       assert(Math.abs(peak(pose)-ground-eave-rise-.925)<.001,id)
+       assert(pose.faces.some(([m,,h])=>['metal','ceramic'].includes(m)&&Math.abs(h-ground-eave-rise)<.001),id)
+     }
+     continue
+   }
    assert(Math.abs(peak(old)-ground-eave-before)<.001,id)
    const delta=Math.abs(peak(now)-ground-surveyHeights.get(id))
    assert(delta<(joined[id] ? .5 : .001),id)

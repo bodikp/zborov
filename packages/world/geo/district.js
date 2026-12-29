@@ -235,6 +235,7 @@ export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear
  function chimney([u,r]){
    if(!inside(points,u,r))return
    const h=level([u,r])
+   if((skin?.chimney||stacks)&&[-.42,.42].every(dx=>[-.49,.49].every(dz=>inside(points,u+dx,r+dz))))skin?.flash?.(u,r,level)
    P.block('wall',0xa8856d,u,h+.18,r,.53,1.79,.67)
    P.block('stone',0x786352,u,h+1.07,r,.68,.15,.8)
  }

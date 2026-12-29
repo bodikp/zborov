@@ -9,7 +9,7 @@ import {elevation} from '../../assets/architecture/front.js';
 import {buildHouse} from '../../assets/architecture/house.js';
 import {planting} from '../../assets/architecture/catalog.js';
 import {gardenShrub} from '../../assets/vegetation/garden.js'
-import {frame as plantFrame} from '../../assets/architecture/components.js';
+import {roofPatch,stackFlashing,frame as plantFrame} from '../../assets/architecture/components.js';
 
 const {cos,sin,abs,min,max,hypot}=Math;
 
@@ -244,7 +244,8 @@ export function regionalBuilder(batch,records,roads,P,free,network){
     const surface=(name,c,A,B,C,D,shade)=>{
       const roof=name===mat||selected&&name==='ceramic';
       if(!roof&&name!=='wall'&&!(name==='oak'&&c===options.wall))return false;
-      batch.quad(roof?h.parts.material:h.parts.wall,roof?h.tone:h.wallTone,A,B,C,D,shade);
+      if(roof)roofPatch(batch,h.parts.material,h.tone,A,B,C,D,shade);
+      else batch.quad(h.parts.wall,h.wallTone,A,B,C,D,shade);
       return true;
     };
     function loftDoor(level,depth){
@@ -253,7 +254,8 @@ export function regionalBuilder(batch,records,roads,P,free,network){
       pane('glass',0x506677,0,level+1.25,depth+.11,.92,1.32);
       box('plain',0xcfc1a9,0,level+.04,depth+.12,1.24,.09,.26);
     }
-    return {surface,walls,loftDoor,house:h,chimney:h.parts.chimney,garden:selected};
+    const flash=(x,z,level)=>stackFlashing(plantFrame(batch,P.xyz),x,z,level);
+    return {surface,walls,flash,loftDoor,house:h,chimney:h.parts.chimney,garden:selected};
   }
 
   function historical(p,id,eave,base){

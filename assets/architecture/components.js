@@ -66,12 +66,22 @@ export function opening(t,o){
     if(o.boards&&(garage||wood)){
       // Deep shadow behind the joint. Recess the backing well clear of
       // the planks at oblique angles, even with a village-scale far plane.
-      t.pane('plain',0x241d17,0,0,-depth-.04,w,h);
+      // Painted metal folds back onto a matching return. Keep the deep
+      // shadow for timber, where the joint is actually open.
+      t.pane('plain',o.folded?c:0x241d17,0,0,-depth-.04,w,h,o.folded?[.57,.57,.74,.74]:1);
       const count=2*Math.ceil(w/.245),step=(w-.094)/count;
       for(let i=0;i<count;i++){
         const shade=sample(o.seed,'board/'+o.x+'/'+i);
         const tint=wood?(shade<.28?0x6c4b34:shade>.64?0x7f5940:0x73503b):c;
-        t.box(wood?'upright':m,tint,(i+.5-count/2)*step,0,-depth+.017,step-.006,h-.09,.035);
+        if(o.folded){
+          const l=(i-count/2)*step,r=l+step,b=y-.045;
+          const light=.84+.15*shade;
+          const panel=(u,v,d,e,k)=>t.quad(m,tint,[u,-b,d],[v,-b,e],[v,b,e],[u,b,d],
+            [.78*k,.78*k,k,k]);
+          panel(l,l+.009,-depth+.021,-depth+.035,.67*light);
+          panel(l+.009,r-.009,-depth+.035,-depth+.035,light);
+          panel(r-.009,r,-depth+.035,-depth+.021,.77*light);
+        }else t.box(wood?'upright':m,tint,(i+.5-count/2)*step,0,-depth+.017,step-.006,h-.09,.035);
       }
       return;
     }
@@ -95,11 +105,14 @@ export function opening(t,o){
       t.box('plain',0x4c4840,0,sign*y,-depth-.11,w,.012,.23);
       if(seed<.17)continue;
       if(!((o.pleat??.018)>0))throw RangeError("Invalid curtain spacing");
-      const width=w*(.12+.26*seed),n=Math.ceil(width/(o.pleat??.018));
+      const gather=o.lined?sample(o.seed,'gather/'+o.x+'/'+o.y+'/'+sign):seed;
+      const width=w*(.12+.26*gather),n=Math.ceil(width/(o.pleat??.018));
       const at=i=>[sign*(x-i*width/n),-depth-.123+.024*Math.cos(i*1.21)];
       for(let i=0;i<n;i++){
         const [l,a]=at(i),[r,b]=at(i+1);
-        t.quad('plain',seed>.63?0xc8bda7:0x979590,[l,-y,a],[r,-y,b],[r,y,b],[l,y,a],.75);
+        const fold=k=>.77+.21*Math.cos(k*1.21);
+        t.quad('plain',seed>.63?0xc8bda7:0x979590,[l,-y,a],[r,-y,b],[r,y,b],[l,y,a],
+          o.lined?[fold(i),fold(i+1),fold(i+1)*.67,fold(i)*.67]:.75);
       }
     }
     t.pane('glazing',0x78919e,0,0,-depth,w,h);
@@ -111,6 +124,15 @@ export function opening(t,o){
     }
     if(o.transom&&frame!=='six-light')t.box(m,c,0,h*.19,-depth+.04,w-.12,.063,.056);
     t.box('enamel',0x695c50,0,-y-.087,.125,w+.232,.023,.012);
+  }else if(o.lined){
+    // Close the reveal with a lining even on secondary elevations. A
+    // gathered sheer sits behind the reflective surface, inside the jambs.
+    t.pane('glass',o.glass,0,0,-depth-.035,w,h,[.82,.82,.39,.39]);
+    for(const sign of [-1,1]){
+      const span=w*(.075+.26*sample(o.seed,'sheer/'+o.x+'/'+o.y+'/'+sign));
+      t.pane('plain',0xbab4a4,sign*(x-span/2),0,-depth-.016,span,h,[.9,.9,.49,.49]);
+    }
+    t.pane('glazing',0x78919e,0,0,-depth,w,h);
   }else t.pane('glass',o.glass??0x35434a,0,0,-depth,w,h,.46);
   const split=o.divisions??(frame==='six-light'?[.5]:w>1?[.48]:[]);
   for(const part of split)t.box(m,c,w*part-x,0,-depth+.026,.056,h,.055);
@@ -128,8 +150,14 @@ export function facade(t,length,bottom,top,holes=[],style={}){
   if(!(spacing>0))throw RangeError("Invalid facade spacing");
   const bands=[bottom,top,base,...holes.flatMap(o=>[o.y-o.h/2,o.y+o.h/2])];
   if(style.detail&&base>bottom)bands.push(base+.075,base+.29);
+  if(style.exterior){
+    bands.push(top-.36,top-.09,base+.12);
+    for(const {y} of style.overhangs??[])bands.push(y-.63,y-.19,y,y+.08);
+    for(const o of holes)bands.push(o.y-o.h/2-.18,o.y+o.h/2+.12);
+  }
   const levels=[...new Set(bands.filter(y=>y>=bottom&&y<=top))].sort((a,b)=>a-b);
   const sorted=[...holes].sort((a,b)=>a.x-b.x);
+  const age=sample(style.seed,'coat');
   const condition=style.detail ? .68+1.08*sample(style.seed,'exposure') : 1;
   for(let j=1;j<levels.length;j++){
     const lo=levels[j-1],hi=levels[j],mid=(lo+hi)/2;
@@ -138,7 +166,7 @@ export function facade(t,length,bottom,top,holes=[],style={}){
       if(x<start-.001)throw RangeError('Overlapping openings or insufficient wall length');
       if(x-start<=.0001)return;
       const material=mid<base?skirt:wall,tint=mid<base?foot:color;
-      if(!style.detail||wall==='upright'){
+      if((!style.detail&&!style.exterior)||wall==='upright'){
         t.pane(material,tint,(start+x)/2,mid,0,x-start,hi-lo,.96);
         return;
       }
@@ -156,7 +184,26 @@ export function facade(t,length,bottom,top,holes=[],style={}){
           const dx=Math.abs(Math.abs(u-o.x)-o.w/2-.08);
           loss=max(loss,max(0,1-dx/.24)*(1-drop)*.18);
         }
-        return max(.36,1-(.04+condition*(splash+loss))*(.38+wear));
+        if(!style.exterior)return max(.36,1-(.04+condition*(splash+loss))*(.38+wear));
+        // Local occlusion beneath projecting metalwork and at the soil
+        // line. Evaluate identical positions identically across wall cuts.
+        const grade=style.grade(u),height=max(0,y-grade);
+        const contact=.38*Math.exp(-height/.14)+.34*Math.exp((y-top)/.15);
+        let recess=0;
+        for(const o of sorted){
+          const dx=max(0,Math.abs(u-o.x)-o.w/2);
+          const dy=max(0,Math.abs(y-o.y)-o.h/2);
+          const below=y<o.y-o.h/2;
+          recess=max(recess,(below?.32:.16)*Math.exp(-dx/.082-dy/(below?.145:.07)));
+        }
+        for(const ledge of style.overhangs??[]){
+          const side=max(0,Math.abs(u-ledge.x)-ledge.width/2);
+          const fall=ledge.y-y;
+          recess=max(recess,.51*Math.exp(-side/.17-Math.abs(fall)/(fall<0?.034:.36)));
+        }
+        const stain=(.35+.65*age)*max(0,.58+.27*sin(u*1.7+age*5)+.24*cos(u*3.45+y*.74));
+        const runoff=stain*(.068+.17*Math.exp(-height/.72)+.062*Math.exp((y-top)/.54));
+        return max(.29,1-contact-recess-runoff-condition*(splash*.74+loss+.046)*(.38+wear));
       };
       let a=start;
       for(let i=Math.floor(start/spacing)+1;a<x-.0001;i++){
@@ -203,10 +250,36 @@ export function downpipe(t,x,eave,over=.39,color=0x847c73){
   }
 }
 
+// One flush opening on a planar gable slope. Plan dimensions are
+// measured from the eave, sash dimensions follow the inclined sheet.
+function windowSlope(side,{X,Z,h,z,peak,cover,tone},{x,width,start,run}){
+  const left=x-width/2,right=x+width/2,end=start+run,span=Z-z;
+  if(!(left>-X+.13&&right<X-.13&&start>.14&&end<span-.14&&width>.35&&run>.35))
+    throw RangeError('Roof light does not fit the slope');
+  const slope=(peak-h)/span,k=Math.hypot(1,slope);
+  const plane=(u,v)=>[u,h+v*slope,Z-v];
+  const panel=(a,b,c,d)=>side.quad(cover,tone,plane(a,c),plane(b,c),plane(b,d),plane(a,d));
+  panel(-X,X,0,start);panel(-X,X,end,span);
+  panel(-X,left,start,end);panel(right,X,start,end);
+  const t=frame(side.batch,(u,v,w)=>side.point(x+u,h+slope*(start+run/2)+(v*slope+w)/k,
+    Z-start-run/2+(w*slope-v)/k));
+  const length=k*run,metal=0x554f4b;
+  for(const sign of [-1,1]){
+    t.box('enamel',metal,sign*(width/2+.04),0,.012,.1,length+.18,.022);
+    t.box('enamel',metal,0,sign*(length/2+.046),.013,width+.18,.112,.024);
+    t.box('enamel',0x363438,sign*(width/2-.033),0,-.023,.068,length,.16);
+    t.box('enamel',0x363438,0,sign*(length/2-.033),-.023,width-.13,.068,.16);
+    t.box('metal',0xa3a19a,sign*(width/2-.066),0,.031,.014,length-.13,.019);
+  }
+  t.pane('plain',0x29353e,0,0,-.096,width-.125,length-.125);
+  t.pane('glazing',0x91a8b5,0,0,.022,width-.128,length-.128);
+  t.box('enamel',metal,0,-length/2-.02,.045,width+.05,.048,.034);
+}
+
 // X follows the ridge. Either side can have a different eave. A clipped
 // gable starts the hip partway up the roof. A full hip starts at the gutter.
 export function roof(t,{length,depth,front,rear=front,peak,ridge=0,clip=0,over=.36,
-  folds=false,cover='clay',tone=0x834f38,fascia=0x564337,gutter=0x777572,ends=true,trimEnds=over,party=0}){
+  light=null,folds=false,cover='clay',tone=0x834f38,fascia=0x564337,gutter=0x777572,ends=true,trimEnds=over,party=0}){
   const X=length/2+trimEnds,Z=depth/2+over;
   const run=min(X*.95,Z)*clip;
   const hi=X-run;
@@ -219,7 +292,10 @@ export function roof(t,{length,depth,front,rear=front,peak,ridge=0,clip=0,over=.
     // The outer end retains its hip, and each owner can renew its own finish.
     if(party===sign)r[0]=X;
     if(party===-sign)l[0]=-X;
-    if(folds){
+    if(light&&light.side===sign){
+      if(clip||folds||cover==='clay')throw RangeError('Roof light requires a planar sheet');
+      windowSlope(side,{X,Z,h,z,peak,cover,tone},light);
+    }else if(folds){
       // The standing finish repeats every 600 mm along the eave. Phase
       // from the batch's world projection so a translated plot stays aligned.
       const [ox,,oz]=side.point(0,0,0),[ux,,uz]=side.point(1,0,0);
@@ -316,4 +392,56 @@ export function dormer(t,{w=2,h=1.2,run=1.7,slope=.8,style={},tone,cover,flat=fa
     t.pipe('boards',0x4c3c37,[x,h,.16],[0,h+rise,.16],.062,5);
     t.pipe('enamel',0x747471,[x,h,.16],[x,h,-h/slope],.05,6);
   }
+}
+
+// Standing seams on a convex survey patch. Use the same projected metre
+// coordinate as construction() so a fold crosses triangle and parcel cuts.
+export function roofPatch(batch,material,tone,A,B,C,D,shade){
+  batch.quad(material,tone,A,B,C,D,shade);
+  if(material!=='standing')return;
+  const a=new Vector3(...A),b=new Vector3(...B),d=new Vector3(...D);
+  const n=b.clone().sub(a).cross(d.clone().sub(a)).normalize();
+  if(Math.abs(n.y)<.18||Math.abs(n.y)>.99999)return;
+  if(n.y<0)n.negate();
+  const across=new Vector3(n.z,0,-n.x).normalize();
+  const points=[a,b,new Vector3(...C),d];
+  const u=points.map(p=>p.dot(across));
+  for(let i=ceilPan(min(...u));i*.6<max(...u)-1e-6;i++){
+    const hit=[];
+    for(let j=0;j<4;j++){
+      const k=(j+1)%4,x=i*.6;
+      if((u[j]<=x)===(u[k]<=x))continue;
+      hit.push(points[j].clone().lerp(points[k],(x-u[j])/(u[k]-u[j])));
+    }
+    if(hit.length!==2||hit[0].distanceTo(hit[1])<.015)continue;
+    const edge=(p,s,h)=>p.clone().addScaledVector(across,s).addScaledVector(n,h).toArray();
+    const [l,r]=hit;
+    for(const s of [-1,1])batch.quad('enamel',tone,edge(l,.014*s,0),edge(r,.014*s,0),
+      edge(r,0,.027),edge(l,0,.027),.68);
+  }
+}
+function ceilPan(u){return Math.ceil((u+1e-6)/.6)}
+
+// The apron follows the roof on all four sides. Subdivide where the
+// roof crosses a hip so the sheet does not bridge over the surface.
+export function stackFlashing(t,x,z,level){
+  const h=level([x,z]);
+  for(let i=0;i<4;i++){
+    const side=t.at(x,0,z,i*turn);
+    const a=i%2?.335:.265,b=i%2?.265:.335;
+    function at(u,v,lift){
+      const y=level([x+u*cos(i*turn)+v*sin(i*turn),z-u*sin(i*turn)+v*cos(i*turn)]);
+      return [u,y+lift,v];
+    }
+    for(let j=0;j<6;j++){
+      const u=j/3-1,v=(j+1)/3-1;
+      const inner=k=>at(k*(a+.009),b+.009,.035);
+      const outer=k=>at(k*(a+.147),b+.147,.035);
+      const up=k=>at(k*(a+.009),b+.009,.18);
+      side.quad('enamel',0x66554b,inner(u),inner(v),up(v),up(u));
+      side.quad('enamel',0x75695e,outer(u),outer(v),inner(v),inner(u));
+    }
+  }
+  t.box('enamel',0x4a443e,x,h+1.143,z,.706,.038,.825);
+  t.box('plain',0x241f1a,x,h+1.166,z,.315,.012,.396);
 }

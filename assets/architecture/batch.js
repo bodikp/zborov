@@ -61,7 +61,8 @@ export function construction({exteriorFinishes}={}){
       if(b.outside)g.userData.exteriorFinish=true;
       if(b.parts)g.userData.parts=b.parts;
       g.setIndex(b.indices);g.computeVertexNormals();g.computeBoundingSphere();
-      const m=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,
+      const Surface=name==='glazing'?T.MeshPhysicalMaterial:T.MeshStandardMaterial;
+      const m=new Surface({side:T.DoubleSide,vertexColors:true,
         roughness:name==='glass'?.23:name==='metal'?.55:.92,metalness:name==='metal'?.2:0});
       const mesh=new T.Mesh(g,m);
       mesh.name=label+' · '+name;
@@ -70,7 +71,7 @@ export function construction({exteriorFinishes}={}){
       }
       mesh.castShadow=mesh.receiveShadow=true;
       if(name==='glazing'){
-        Object.assign(m,{name:"glass",transparent:true,opacity:.17,depthWrite:false,roughness:.15});
+        Object.assign(m,{name:"glass",transparent:true,opacity:.26,depthWrite:false,roughness:.085,ior:1.52});
         mesh.castShadow=false;
       }
       if(library&&Object.hasOwn(architecture,name))library.apply(mesh,name);

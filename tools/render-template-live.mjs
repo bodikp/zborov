@@ -6,11 +6,12 @@ import {createRequire} from 'node:module';
 import {resolve,join} from 'node:path';
 import assert from 'node:assert/strict';
 import {familyViews} from '../assets/scenes/house-row.js';
+import {snpViews} from '../assets/scenes/snp.js';
 import {studies as propertyViews} from '../assets/scenes/property-studies.js';
 
 // Optional QA dependency, supplied by the render worker.
 const {chromium}=createRequire(import.meta.url)('playwright');
-const cameras={...familyViews,...propertyViews};
+const cameras={...snpViews,...familyViews,...propertyViews};
 const keys=process.argv[2]==='--properties'?Object.keys(propertyViews):process.argv.length>2?process.argv.slice(2):Object.keys(familyViews);
 for(const key of keys)assert(Object.hasOwn(cameras,key));
 const dir=resolve('exports/template-live');

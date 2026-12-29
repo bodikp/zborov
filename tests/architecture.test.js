@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from 'three';
+import {frame,roof,roofPatch,stackFlashing} from '../assets/architecture/components.js';
 import {families,familyById,planting} from '../assets/architecture/catalog.js';
 import {chooseFamily,resolveHouse,sample} from '../assets/architecture/resolve.js';
 import {construction} from '../assets/architecture/batch.js';
@@ -174,19 +175,20 @@ test('a current template has an open reveal, glazing and an enclosed lining in f
     checked++;
   }
   assert(checked>=2);
-  const side=group.getObjectByName('Regional · glass').geometry.attributes.position;
+  const side=glass.geometry.attributes.position;
   let count=0;
   for(let i=0;i<side.count;i+=4){
     if(Math.abs(side.getX(i)-(5.5-.135))>.001)continue;
     const hits=ray(5.8,side.getY(i)+.31,side.getZ(i)-.29,-1,0);
-    assert.equal(hits[0].object.name,'Regional · glass');
+    assert.equal(hits[0].object,glass);
+    assert(hits.some(h=>h.object.name==='Regional · glass'&&Math.abs(h.point.x-5.33)<.001));
     count++;
   }
   assert(count>0);
   group.children.forEach(m=>{m.material.dispose();m.geometry.dispose()});
 });
 
-test('the garage backing covers the facade between the two central planks',()=>{
+test('the garage backing covers the facade between adjacent garage planks',()=>{
   const house=resolveHouse({template:'motor-house',width:12,depth:10},{year:2026,id:'garage-test'});
   const batch=construction();
   buildHouse(batch,house);
@@ -194,7 +196,75 @@ test('the garage backing covers the facade between the two central planks',()=>{
   group.updateMatrixWorld();
   const depth=x=>new T.Raycaster(new T.Vector3(x,1.2,6),new T.Vector3(0,0,-1))
     .intersectObject(group)[0].point.z;
-  const joint=depth(-4.5),plank=depth(-4.45);
+  // Skip the centre stile and sample the next joint.
+  const step=(2.56-.094)/(2*Math.ceil(2.56/.245));
+  const joint=depth(-4.5+step),plank=depth(-4.5+1.5*step);
   assert(joint>5 && plank>joint,'the shadow behind the joint must clear the wall and sit behind the boards');
   group.children.forEach(m=>{m.material.dispose();m.geometry.dispose()});
+});
+
+test('standing folds continue between independently clipped roof triangles',()=>{
+  const faces=[],batch={quad:(material,tone,...v)=>faces.push({material,points:v.slice(0,4)})};
+  const a=[.1,2,1],b=[1.3,2,1],c=[1.3,3,0],d=[.1,3,0];
+  roofPatch(batch,'standing',0,a,b,c,c);
+  roofPatch(batch,'standing',0,a,c,d,d);
+  const seams=faces.filter(f=>f.material==='enamel');
+  assert.equal(seams.length,8);
+  for(const x of [.6,1.2]){
+    const spans=seams.filter(f=>Math.abs(f.points[2][0]-x)<1e-6);
+    assert.equal(spans.length,4);
+    const length=spans.reduce((s,{points:p})=>s+Math.abs(p[0][2]-p[1][2]),0);
+    assert(Math.abs(length-2)<1e-6);
+  }
+});
+
+test('the flashing apron seats on both sides of a ridge',()=>{
+  const level=([x,z])=>5-.58*Math.abs(z-1);
+  const sheets=[];
+  stackFlashing(frame({quad:(m,c,...v)=>sheets.push(v.slice(0,4))}),3,1,level);
+  for(const sheet of sheets.slice(0,48))for(const [x,y,z] of sheet){
+    const clearance=y-level([x,z]);
+    assert(Math.abs(clearance-.035)<.0001||Math.abs(clearance-.18)<.0001);
+  }
+});
+
+test('the flush roof light interrupts the sheet on just the requested pitch',()=>{
+  for(const side of [-1,1]){
+    const batch=construction(),t=frame(batch);
+    const light={side,x:1,width:1,start:.8,run:1.2};
+    roof(t,{length:9,depth:6,over:.4,front:3,peak:5,cover:'pressed',light});
+    const group=batch.finish(new T.Group());
+    group.updateMatrixWorld();
+    const hits=(x,z)=>new T.Raycaster(new T.Vector3(x,7,z),new T.Vector3(0,-1,0))
+      .intersectObject(group).map(h=>h.object.name);
+    const pane=hits(side,side*2);
+    assert.equal(pane[0],'Regional · glazing');
+    assert(!pane.includes('Regional · pressed'));
+    assert.equal(hits(2*side,side*2)[0],'Regional · pressed');
+    assert.equal(hits(side,-side*2)[0],'Regional · pressed');
+    assert.throws(()=>roof(t,{length:9,depth:6,front:3,peak:5,cover:'pressed',
+      light:{...light,start:3}}),RangeError);
+    group.children.forEach(m=>{m.material.dispose();m.geometry.dispose()});
+  }
+});
+
+test('a wide service passage gets solid rising braces on the outer face of both leaves',()=>{
+  for(const width of [9,11.5]){
+    const house=resolveHouse({template:'equipment',width,depth:6},{year:2026,id:'bay-test'});
+    const batch=construction();
+    buildHouse(batch,house);
+    const group=batch.finish(new T.Group());
+    const pos=group.getObjectByName('Regional · joinery').geometry.attributes.position;
+    const braces=new Set();
+    for(let i=0;i<pos.count;i+=4){
+      if(pos.getZ(i)<3.1)continue;
+      for(let j=0;j<4;j++){
+        const a=i+j,b=i+(j+1)%4;
+        const dx=pos.getX(b)-pos.getX(a),dy=pos.getY(b)-pos.getY(a);
+        if(Math.abs(dx)>.7&&Math.abs(dy)>1)braces.add(Math.sign(dx*dy));
+      }
+    }
+    assert.equal(braces.size,2);
+    group.children.forEach(m=>{m.material.dispose();m.geometry.dispose()});
+  }
 });
