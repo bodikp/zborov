@@ -1,3 +1,4 @@
+import {fieldCover} from './strips.js';
 import {spatial} from '../architecture/sites.js';
 import {lawnSampler,marginWear} from './lawn.js';
 import {patchNoise} from './catalog.js';
@@ -43,17 +44,9 @@ export function waterProfile(points,radius,datum=0,pad=6){
 // a lawn. Only observed planting, trees, yards and wet banks seed vegetation.
 // The terrain is sampled in render coordinates, including for rotated grids.
 export function settlementCover({height,grid=(x,z)=>[x,z],noise=(x,z)=>patchNoise(x,z,1),
-  beds=[],lawns=[],fields=[],trees=[],roads=[],water=[],shoreline,lots=[],verges=[],blocked}){
+  beds=[],lawns=[],fields=[],crops=fields.length?fieldCover(fields):null,trees=[],roads=[],water=[],shoreline,lots=[],verges=[],blocked}){
   const margins=spatial(verges);
   const park=lawns.length?lawnSampler(lawns,{height:0}):null;
-  // Sample the same strip boundaries as the painted surface. Small
-  // uncultivated margins and cut grass keep adjacent plots distinct.
-  const crops=fields.length?spatial(fields.map(({ring,tone})=>{
-    const xs=ring.map(p=>p[0]),zs=ring.map(p=>p[1]);
-    return {inside:lawnSampler([ring],{height:0}),tone,
-      x:(min(...xs)+max(...xs))/2,z:(min(...zs)+max(...zs))/2,
-      w:max(...xs)-min(...xs),d:max(...zs)-min(...zs)};
-  })):null;
   const bands=spatial(beds.map(([x,z])=>({x,z,w:14,d:14})));
   const canopy=spatial(trees.map(({x,z,h})=>({x,z,w:h,d:h,r:max(1,h*.46)})));
   const yards=spatial(lots.map(({at:[x,z],width,depth,yaw=0})=>({
@@ -114,15 +107,11 @@ export function settlementCover({height,grid=(x,z)=>[x,z],noise=(x,z)=>patchNois
       return {...base,cover:'verge',density:min(.9,1.75-road),cut:.64};
     if(shade>.1)return {...base,cover:'forest',density:min(.85,shade*2)};
     if(crops){
-      let crop;
-      crops.hit(box,(_,c)=>{
-        if(!c.inside(u,v).cover)return false;
-        crop=c;
-        return true;
-      });
+      const crop=crops(u,v);
       const density=(.28+.63*patch)*min(1,(road-.22)*1.8);
-      if(crop)return {...base,cover:crop.tone<.48?'meadow':'rough',
-        cut:.38+.6*crop.tone,density:density*(1-.68*crop.tone)};
+      if(crop?.coverage>.5)return {...base,cover:crop.tone<.48?'meadow':'rough',
+        cut:(.46+.62*crop.tone)*(.52+.87*crop.swath),
+        density:min(1,(.42+.78*crop.swath)*(.72+.48*patch))*min(1,(road-.22)*1.8)};
       return {...base,cover:'verge',cut:.58,density:density*.6};
     }
     return {height:y};

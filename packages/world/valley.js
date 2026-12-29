@@ -1,7 +1,7 @@
 import {groundVisibility} from '../../assets/materials/ground-visibility.js'
 import {streamSurface} from '../../assets/materials/stream.js'
 import {entrySide} from '../../assets/architecture/yards.js'
-import {fieldStrips} from '../../assets/ground/strips.js'
+import {fieldCover,fieldStrips} from '../../assets/ground/strips.js'
 import {walkLine} from './villageWalk.js'
 import {fitYards} from './workingYards.js'
 import {inferService} from '../../assets/architecture/resolve.js'
@@ -53,10 +53,10 @@ import {roadSegments,settleSites,overlaps,roofProfile} from '../../assets/archit
 import {buildFootprint,continuedRoof} from '../../assets/architecture/footprint.js'
 export {registry}
 export const estates={}
-export function historicCover({accepted,groves,layout,yards},collides){
+export function historicCover({accepted,groves,layout,yards,crops},collides){
   return settlementCover({grid,noise,height:surveyGround,blocked:yards?.groundBlocked??collides,
     lots:accepted.map(({x,z,w,d,a})=>({at:[x,z],width:w,depth:d,yaw:a})),
-    beds:yards?.beds.map(b=>[b.x,b.z]),fields:layout.fields,
+    beds:yards?.beds.map(b=>[b.x,b.z]),fields:layout.fields,crops,
     trees:groves.map(([x,z,h])=>({x,z,h})),
     roads:layout.r.flatMap(([w,path,widths])=>path.slice(1).map((b,i)=>({a:path[i],b,r:(widths?.[i]??w)*.5}))),
     shoreline
@@ -398,12 +398,17 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
   for(const {x,z,height} of yards?.trees??[])tree(x,z,height,groves.length)
   let fixed=[[-37,137,12],[-32,187,13],[4,195,16],[46,145,12],[57,185,11],[84,36,9],[16,-30,11],[27,-55,9],[112,-320,9],[56,-328,11],[131,-323,9],[26,121,9],[78,107,13],[87,129,8]]
   for(let [x,z,h,form]of layout.planting?.trees??fixed)tree(x,z,h,groves.length,2,form)
+  const paths=yards?.access.filter(e=>!e.unresolved).map(e=>[e.width,e.points])
+  const lanes=paths?[...layout.r,...layout.footways,...paths]:layout.r
+  const strips=now?null:fieldCover(layout.fields)
   for(let i=0;i<(now?canopy.length:2000);i+=now?3:1){
     let [x,z,h]=now?canopy[i]:[hash(i,41)*936-467,hash(i,443)*1376-608,4.4+hash(291,i)*9]
     if(x>-41&&x<128&&z>-54&&z<220||x>39&&x<119&&z>-380&&z< -310)continue
     if(now&&x>441&&Math.abs(.46*(x-512)+.888*(z+90))<58)continue
     if(now&&x>238&&x<446&&z>-93&&z<120)continue
-    if(!now&&noise(x*.014,z*.014)<.44)continue
+    // Retain mature standards in grassy islands and smaller trees where
+    // the crown reaches a strip boundary. Clear saplings from worked ground.
+    if(!now&&(noise(x*.014,z*.014)<.44||(h<11&&strips(x,z)?.side>h*.35)))continue
     if(channel.some(([a,b])=>abs(x-a)<9&&abs(z-b)<9))continue
     tree(x,z,h,i,4.45)
   }
@@ -449,7 +454,8 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
     }
     layer.castShadow=true;layer.receiveShadow=false;gardens.add(layer)
   }
-  estates[year]={yards,network,recovered,architecture,accepted,groves,reduced,roads,layout,solids,fences}
+  const crops=now?null:fieldCover(layout.fields,{lots:accepted,paths:roadSegments(lanes),trees:groves})
+  estates[year]={yards,crops,network,recovered,architecture,accepted,groves,reduced,roads,layout,solids,fences}
   // Use the rendered roof surfaces for flight, including the unusual spires.
   for(let g of [local,...layer])for(let child of g.children)
     if(/ · (ceramic|tile|slate|metal)$/.test(child.name)||child.name.startsWith('Crossings'))roofs.push(child)
@@ -502,7 +508,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
    }
   }
   registry.set(year,{solids,fences,roofs,walkingHeight:network?.walkingHeight})
-  return {parent,local,gardens,layer,yards,regionalMeshes,layout,accepted,groves,street,historicPlanting,currentStreet}
+  return {parent,local,gardens,layer,yards,regionalMeshes,lanes,crops,layout,accepted,groves,street,historicPlanting,currentStreet}
  }
  const periods=datedSettlement(year=>year===1680?null:make(year),(item,year)=>{
    bank.visible=!!item
@@ -529,7 +535,7 @@ export function groundPaint(){
  map.flipY=false;map.anisotropy=4
  function clear(){roads.clear();g.setTransform(1,0,0,1,0,0);g.fillStyle='#000000';g.fillRect(0,0,2000,2304);map.needsUpdate=true}
  clear()
- function paint({layout,accepted,groves,currentStreet,yards},year){
+ function paint({lanes,crops,accepted,groves,currentStreet,yards},year){
   clear();g.setTransform(1,0,0,1,1000,900)
   g.fillStyle='#000031';g.fillRect(-1000,-900,2000,2304)
   if(year===2026){
@@ -539,16 +545,17 @@ export function groundPaint(){
    for(let i=0;i<src.length;i++){v.data[4*i+2]=src[i];v.data[4*i+3]=255}
    r.putImageData(v,0,0);g.drawImage(raster,-1000,-900,2000,2304)
   }else{
-   // The historic plan uses red for field coverage and blue for tone.
-   // Keep open grounds between blocks. Paths and roofs take precedence.
-   for(const {ring,tone,strength} of layout.fields){
-    g.beginPath()
-    for(const [x,z] of ring)g.lineTo(x,z)
-    g.closePath()
-    g.fillStyle='rgb('+Math.round(255*strength)+',0,'+Math.round(35+183*tone)+')'
-    g.fill()
-    g.strokeStyle='rgba(0,0,42,.65)';g.lineWidth=.74;g.stroke()
+   // One metre per texel. Sample at pixel centres using the same
+   // field margins and access clearances as the near vegetation.
+   const plan=g.getImageData(0,0,el.width,el.height)
+   for(let j=0;j<el.height;j++)for(let i=0;i<el.width;i++){
+    const crop=crops(i+.5-1000,j+.5-900)
+    if(!crop)continue
+    const k=4*(j*el.width+i)
+    plan.data[k]=255*crop.strength*crop.coverage
+    plan.data[k+2]=35+183*crop.tone
    }
+   g.putImageData(plan,0,0)
   }
   for(let [x,z,h]of groves){
    let r=h*.6;const gr=g.createRadialGradient(x,z,0,x,z,r);gr.addColorStop(0,'#00e81d');gr.addColorStop(1,'#00c02b00');g.fillStyle=gr;g.fillRect(x-r,z-r,r*2,r*2)
@@ -577,8 +584,7 @@ export function groundPaint(){
    g.putImageData(plan,0,0);visibility.dispose()
   }
   if(currentStreet)paintCourts(g)
-  const paths=yards?.access.filter(e=>!e.unresolved).map(e=>[e.width,e.points])
-  roads.build(paths?{r:[...layout.r,...layout.footways,...paths]}:layout,year)
+  roads.build({r:lanes},year)
   map.needsUpdate=true
  }
  return {map,road:roads.tex,paint,clear}

@@ -24,7 +24,32 @@ for(let n of [1955,2026]){
  const {accepted,reduced,roads}=estates[n]
  console.log(n,accepted.length,reduced,roads.length)
  if(n===1955){
-   const {architecture,layout,yards}=estates[n]
+   const {architecture,layout,yards,crops,groves}=estates[n]
+   for(const p of accepted)if(crops(p.x,p.z))fail(n,'cultivation inside building',p.id)
+   for(const [x,z] of groves)if(crops(x,z))fail(n,'cultivation at trunk',x,z)
+   for(const {ring,tone} of layout.fields){
+     let cultivated=false
+     for(let i=0;i<=80;i++){
+       const t=i/80
+       const mid=k=>((ring[0][k]+ring[3][k])*(1-t)+(ring[1][k]+ring[2][k])*t)/2
+       const crop=crops(mid(0),mid(1))
+       if(crop?.tone===tone&&crop.coverage>.5){cultivated=true;break}
+     }
+     if(!cultivated)fail(n,'lost field strip',ring)
+   }
+   let laneSamples=0
+   const access=yards.access.filter(a=>!a.unresolved).map(a=>[a.width,a.points])
+   for(const [,points] of [...layout.r,...layout.footways,...access]){
+     for(let j=1;j<points.length;j++){
+       const [x,z]=points[j-1],dx=points[j][0]-x,dz=points[j][1]-z
+       const count=Math.max(1,Math.ceil(2*Math.hypot(dx,dz)))
+       for(let i=0;i<=count;i++){
+         laneSamples++
+         if(crops(x+i*dx/count,z+i*dz/count))fail(n,'cultivated lane',points[j-1],points[j])
+       }
+     }
+   }
+   console.log(n,'cultivated strips',layout.fields.length,'lane samples',laneSamples)
    const candidates=new Set(layout.b.map(([id])=>id))
    const placed=new Set(accepted.map(p=>p.id))
    const modeled=new Set(architecture.filter(h=>h.year===n&&h.template).map(h=>h.id))

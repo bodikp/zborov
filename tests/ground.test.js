@@ -1,6 +1,6 @@
 import { bankShrubs, bankStones, gravelStone } from '../assets/ground/alluvium.js';
 import { settlementCover, waterProfile } from '../assets/ground/settlement.js';
-import { fieldStrips } from '../assets/ground/strips.js';
+import { fieldCover, fieldStrips } from '../assets/ground/strips.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Matrix4, PerspectiveCamera } from 'three';
@@ -151,11 +151,50 @@ test('cultivation follows the two headlands without overlaps or slivers', () => 
   assert(strips.length>6);
   assert.deepEqual(strips[0].ring.slice(0,2),[block.near[0],block.far[0]]);
   assert.deepEqual(strips.at(-1).ring.slice(2),[block.far[1],block.near[1]]);
+  const sample=fieldCover(strips);
   for (const [i,{ring}] of strips.entries()) {
     assert(ring[3][1]>ring[0][1] && ring[2][1]>ring[1][1]);
-    if(i) assert.deepEqual(ring.slice(0,2),strips[i-1].ring.slice(2).reverse());
+    if(i){
+      assert.deepEqual(ring.slice(0,2),strips[i-1].ring.slice(2).reverse());
+      const [x,z]=ring[0].map((a,j)=>(a+ring[1][j])/2);
+      for(const dz of [-.1,0,.1])assert.equal(sample(x,z+dz).coverage,1);
+    }
   }
   assert.throws(()=>fieldStrips({...block,width:0}),RangeError);
+});
+
+test('turning ground, yard corners and path margins use the same crop cover as the terrain',()=>{
+  const strip={ring:[[0,0],[100,0],[100,30],[0,30]],tone:.72,ends:[7,4]};
+  const lot={x:38,z:15,w:20,d:5,a:Math.PI/2};
+  const path={x:73,z:15,w:30,d:2,a:Math.PI/2};
+  const crops=fieldCover([strip],{lots:[lot],paths:[path]});
+  const plant=settlementCover({height:()=>0,crops});
+  for(const x of [0,6,7,29,38,47,72,74,96,99]){
+    assert.equal(crops(x,15),undefined);
+    assert.equal(plant(x,15).cover,'verge');
+  }
+  for(const x of [13,55,81,91]){
+    assert.equal(crops(x,15).coverage,1);
+    assert.equal(plant(x,15).cover,'rough');
+  }
+  const rotated=fieldCover([{...strip,ring:strip.ring.map(([x,z])=>[-z,x])}]);
+  const open=fieldCover([strip]);
+  for(const z of [1,8,12,19]){
+    const sample=open(40,z);
+    assert.equal(sample.side,Math.min(z,30-z));
+    assert.equal(sample.swath,rotated(-z,40).swath);
+    assert(sample.strength<=1&&sample.strength>0);
+  }
+  assert.notEqual(open(40,8).swath,open(40,14).swath);
+  const orchard=fieldCover([strip],{trees:[[53,15,12]]});
+  assert.equal(orchard(55,17),undefined);
+  assert.equal(orchard(60,15).coverage,1);
+  const ramp=[.1,.3,.5,.7].map(t=>crops(7+t,15).coverage);
+  assert(ramp[0]>0&&ramp[0]<1);
+  assert.deepEqual(ramp,[...ramp].sort((a,b)=>a-b));
+  const reverse=fieldCover([{...strip,ring:[...strip.ring].reverse()}]);
+  assert.equal(reverse(7,15),undefined);
+  assert.equal(reverse(15,15).coverage,1);
 });
 
 test('field samples use the painted strip and respect road and water clearances',()=>{

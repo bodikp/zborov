@@ -34,9 +34,9 @@ At [H11](https://zborov-lab.bodikp.chatgpt.site/production.html?building=H11#reg
 
 The corrected `farm` view shows both steps reaching the yard, with the same clean stone finish and sharp trim seen on other frontages. Check whether the [furnished Frička study](../../../../assets/building/traditional/farmhouse/fricka-timber-furnished/review.md) can supply the entrance detail. From the side approach, the pedestrian opening should remain distinct from the adjacent gate and meet the actual yard level.
 
-## Field margins by the east bank
+## Cultivated ground at walking height
 
-At `south-bank-plan` the [field strips](../../../../assets/ground/strips.js) form a sharp rectangle beside H225 and H226. Compare the transition to the two long access paths from `south-bank-turn`. [MP-079 at the bend](../../../../places/sk/localities/zborov/discovery-1955.md#south-along-the-east-bank) supports the open ground and roof group. The crop type and exact limits of cultivation are inferred. Check how the shared field edges meet a path and a garden, both from above and at walking height, before adjusting individual plots.
+In `east-fields` the [existing rough grass and meadow](../../../../assets/ground/settlement.js) read as scattered tufts even inside a worked strip. Compare the height, spacing and direction of plants with the uncultivated turning ground at `south-bank-turn`. Test the same [strip boundaries](../../../../assets/ground/strips.js) from `north-crops` and `west-crops`. The [aerial](../../../../places/sk/localities/zborov/discovery-1955.md#south-along-the-east-bank) supports open ground. Crop species and cultivation dates are unknown.
 
 ## Water margins and unsurfaced lanes
 
