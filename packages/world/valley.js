@@ -37,7 +37,7 @@ import {span,bridges,registry} from './ford.js'
 import channel from '../../places/sk/localities/zborov/geo/channel.json' with {type:'json'}
 const {sqrt,cos,sin,min,max,abs,PI,hypot}=Math
 import {townAssembly,datedSettlement} from '../../assets/scenes/town.js'
-import {data as traced,spans,boxes} from './geo/district.js'
+import {data as traced,spans,boxes,rowStacks} from './geo/district.js'
 import {roadSegments,settleSites,overlaps,roofProfile} from '../../assets/architecture/sites.js'
 import {buildFootprint,continuedRoof} from '../../assets/architecture/footprint.js'
 const historicCrossings=[[125,52,154,48,2.45],[41,-458,67,-456,4.68],[73,-241,77,-209,4.56],[132,161,166,150,6.1],[151,302,173,300,2.1]]
@@ -261,7 +261,8 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
         eave:e,rise,face:variant?.wall??face,tone,front:F,
         mat:sample==='red'?'ceramic':sample?'metal':tile?'tile':'slate',
         barn,wood,detail,seed,variant,sampledTone:roofTones[sample],
-        ridge:currentStreet?ridges[id]:undefined,common,stacks:assembly?.stacks
+        ridge:currentStreet?ridges[id]:undefined,common,
+        stacks:party?(rowStacks[id]??[]):assembly?.stacks
       })
       if(p.coveredBy){
         building.reserve(()=>fine.reserve(()=>draw(null)))

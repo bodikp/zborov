@@ -369,3 +369,21 @@ homes on Zákutie and Krátky rad. Roof corners stop at all 63 shared
 walls. All nine exterior outlines pass the aerial contrast screen.
 Five individual properties still need inspection by that same test,
 up from four. Stepped heights and roof projections remain unresolved.
+
+## G71 · Terrace finishes and level changes
+
+[Three matched visitor views](../../../../research/rendering/g71.md)
+show the residential plaster palette and 69 inferred roof projections.
+Wall colours remain conjectural. Of 1,718 mapped centres, 498 fall
+outside the detailed valley terrain grid, including all 72 terrace
+bays. Artificial ground variation contributes to the abrupt roof steps
+and uneven approaches. Repeated door layouts and bare strips between
+the paths remain visible. R3 is still open.
+
+## G72 · Bare-ground coverage
+
+The [extended DMR survey](../../../../research/rendering/g72.md)
+encloses every mapped building. The offline trial reduces terrace
+peak differences above half a metre from 22 to two. The visitor
+still uses the earlier ground. Adopting the grid requires rebuilding
+connected street levels and checking the resulting approaches.

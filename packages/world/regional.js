@@ -4,7 +4,7 @@ import {sarisById,sarisFinish} from './sariska.js';
 import {at,grid} from './atlas.js';
 import {H} from './land.js';
 import source from '../../places/sk/localities/zborov/geo/source.json' with {type:'json'};
-import {sample,inferredSurround} from '../../assets/architecture/resolve.js';
+import {sample,inferredWallTone,inferredSurround} from '../../assets/architecture/resolve.js';
 import {toolsFor} from '../../assets/architecture/batch.js';
 import {surveyHeights} from './rooftops.js';
 import {elevation,fitEntry} from '../../assets/architecture/front.js';
@@ -148,6 +148,12 @@ export function regionalBuilder(batch,records,roads,P,free,network){
       if(publicFront){
         // Apartment blocks use a fitted elevation without a house plan.
         if(tag==='apartments'&&!design){
+          // A low surveyed box can carry the legacy barn tint even
+          // when its resolved facade is residential plaster.
+          if(p.party&&!sarisById.has(id)){
+            h.wallTone=inferredWallTone(id,h.year,h.parts.wall);
+            h.origin.wallTone='inferred/palette';
+          }
           h.parts.surround=inferredSurround(id);
           h.origin.surround='inferred/finish';
         }
