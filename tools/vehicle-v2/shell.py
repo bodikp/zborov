@@ -29,9 +29,9 @@ def finish(name, rgb, rough=.32, metal=0):
 
 
 white = finish('enamel',(.411,.404,.389))
-glass = finish('glazing',(.813,.886,.856),.012)
+glass = finish('glazing',(.63,.714,.695),.008)
 glass_shader = glass.node_tree.nodes['Principled BSDF']
-glass_shader.inputs['Transmission Weight'].default_value = .976
+glass_shader.inputs['Transmission Weight'].default_value = .985
 glass_shader.inputs['IOR'].default_value = 1.51
 black = finish('seal',(.002,.0025,.003),.32)
 rubber = finish('tyre',(.012,.012,.012),.65)
@@ -76,6 +76,16 @@ def patch(name, rows, normal, mat=white, mirror=True, level=2, loop=False, adjus
         mod.levels = mod.render_levels = level
         mod.boundary_smooth = "PRESERVE_CORNERS"
     if mat == glass:
+        # Black ceramic border on the outer edges. Avoid a centre stripe on mirrored panes.
+        for index,rail in enumerate([v[0],v[-1],v[:,0],v[:,-1]]):
+            if np.all(rail[:,2]==0):
+                continue
+            near = [v[1],v[-2],v[:,1],v[:,-2]][index]
+            band = near-rail
+            band /= np.maximum(np.linalg.norm(band,axis=1)[:,None],.0001)
+            size = .012 if name=='Side glass' else .022
+            offset = np.array(normal)*.001
+            patch(name+' seal',[rail+offset,rail+offset+band*size],normal,black)
         mod = obj.modifiers.new('Laminated glass','SOLIDIFY')
         mod.thickness = .004
     return obj
@@ -438,6 +448,44 @@ def stern(edge):
     patch('Rear bumper',bumper,[-1,0,.5])
 
 
+def fittings():
+    for x,y,z in [(-.15,.836,.871),(-1.031,.88,.865)]:
+        for name,mat,profile in [
+            ('Handle pocket',graphite,[(.001,0),(.028,.001),(.036,-.002),(.039,-.008)]),
+            ('Door handle',white,[(.004,.038),(.013,.037),(.017,.032),(.016,.022),(.012,.014)])]:
+            rows = []
+            for r,d in profile:
+                extent = .071 if name=='Handle pocket' else .088
+                rows.append([(x+extent*r*math.cos(a)/max(item[0] for item in profile),y+r*math.sin(a),z+d-.023*math.cos(a)**6)
+                             for a in np.arange(24)*math.tau/24])
+            patch(name,rows,[0,0,1],mat,loop=True)
+    ink = finish('plate lettering',(.005,.016,.071),.4)
+    ivory = finish('plate enamel',(.71,.655,.543),.4)
+    for direction,x,y in [(1,2.099,.464),(-1,-2.096,.509)]:
+        for name,offset,w,h,mat in [('Plate carrier',-.01,.397,.143,black),('Registration plate',.003,.367,.104,ivory)]:
+            bpy.ops.mesh.primitive_cube_add(size=1,location=(x+offset*direction,0,y))
+            ob = bpy.context.object
+            ob.name = name
+            ob.dimensions = (.022 if offset<0 else .005,w,h)
+            bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+            mod = ob.modifiers.new('Rolled edge','BEVEL')
+            mod.width,mod.segments = (.009 if offset<0 else .002),3
+            ob.data.materials.append(mat)
+        if '--specimen' in sys.argv:
+            for text,dy,w,h,mat in [('YCC - 207',0,.336,.081,ink),('CAMBERWELL VOLKSWAGEN',-.061,.239,.012,alloy)]:
+                bpy.ops.object.text_add(location=(x+.006*direction,0,y+dy),rotation=(math.pi/2,0,direction*math.pi/2))
+                obj = bpy.context.object
+                obj.data.body = text
+                obj.data.align_x = obj.data.align_y = 'CENTER'
+                obj.data.extrude = .003
+                obj.data.resolution_u = 4
+                obj.data.materials.append(mat)
+                bpy.ops.object.convert(target='MESH')
+                obj.name = 'Specimen registration'
+                size = [max(v.co[i] for v in obj.data.vertices)-min(v.co[i] for v in obj.data.vertices) for i in [0,1]]
+                obj.scale = (w/size[0],h/size[1],.08)
+
+
 def interior():
     cloth = finish('cloth',(.026,.029,.031),.82)
     textile = finish('seat insert',(.046,.049,.051),.91)
@@ -458,7 +506,7 @@ def interior():
         mod.width,mod.segments = bevel,3
         ob.modifiers.new('Normals','WEIGHTED_NORMAL')
 
-    block('Floor',(-.173,.282,0),(2.77,.058,1.55),black)
+    block('Floor',(-.061,.282,0),(1.802,.058,1.55),black)
     block('Centre tunnel',(-.21,.43,0),(1.24,.302,.21),vinyl,.06)
     block('Parcel shelf',(-1.352,.981,0),(.747,.051,1.426),cloth)
     block('Headliner',(-.694,1.411,0),(1.58,.041,1.2),lining,.019)
@@ -468,7 +516,7 @@ def interior():
     block('Mirror',(.187,1.299,0),(.046,.076,.247),black,.019)
     block('Mirror mount',(.211,1.349,0),(.042,.113,.038),black)
     for side in (-1,1):
-        block('Door lining',(-.292,.636,.765*side),(2.105,.075+.48,.081),vinyl,.034)
+        block('Door lining',(-.071,.636,.765*side),(1.81,.555,.081),vinyl,.034)
         for row,x in enumerate([-.23,-1.076]):
             z = side*(.414 if row==0 else .437)
             block('Cushion',(x+.168,.52,z),(.489,.171,.497),cloth,.072)
@@ -506,5 +554,6 @@ nose()
 stern(back)
 seams()
 interior()
+fittings()
 bpy.ops.wm.save_as_mainfile(filepath=str(out/'golf.blend'))
 bpy.ops.export_scene.gltf(filepath=str(out/'golf.glb'),export_apply=True,export_yup=True)

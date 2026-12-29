@@ -121,3 +121,9 @@ F street 01 front 29.36, windscreen 37.18. Head restraints are visible but the g
 ## E04g · Window boundary and secondary fittings
 
 Tune the glass tint and add an opaque frit around the glass perimeter. Add separately selectable plate geometry from the public fit photograph and integrated door pulls. Shorten the floor and side cards at wheel height. Check original and alternate street render for excessive tint or detached fittings.
+
+G street 01 front 29.06, windscreen 37.16. Subtle change in tint. Plate carrier, door pulls and seals are visible. Use `--specimen` after the Blender output folder for the white Australian registration. Default export omits the lettering. The plate carrier still overlaps its mounting skin and the trailer-side lamp is a blank.
+
+## E04h · Hatch and lamp cluster
+
+Replace the rear placeholder with split red and clear lens strips, separate reflector parts, lower red reflectors, a plate inset and lower skirt. Check lens outline, lamp occlusion and position of split against the rear source.
