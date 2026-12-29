@@ -2,10 +2,10 @@ import {workingYards} from '../../assets/architecture/yards.js'
 import {sample} from '../../assets/architecture/resolve.js'
 import {frame} from '../../assets/architecture/components.js'
 import {gardenShrub,kitchenRow} from '../../assets/vegetation/garden.js'
-import {lotPoint,spatial,overlaps,roadSegments} from '../../assets/architecture/sites.js'
+import {lotPoint,roadSegments} from '../../assets/architecture/sites.js'
 import {at,k,angle} from './atlas.js'
-import {bankStones,gravelStone} from '../../assets/ground/alluvium.js'
-import {channelRadius,noise,surveySurface,shoreline} from './land.js'
+import {bankShrubs,bankStones,gravelStone} from '../../assets/ground/alluvium.js'
+import {channelRadius,surveySurface,shoreline} from './land.js'
 
 const grade=p=>surveySurface(...at(...p))
 // Plot boundaries are inferred. The same openings reserve the painted
@@ -13,7 +13,6 @@ const grade=p=>surveySurface(...at(...p))
 export function fitYards({lots,doors,roads,reserved,layout,channel,batch,painter}){
   const banks=roadSegments([[2*channelRadius/.85,channel]]).map(q=>({...q,water:true}))
   const walks=roadSegments(layout.footways)
-  const plantable=spatial([...reserved,...lots,...walks,...roads])
   const yards=workingYards(lots,doors,roads,[...reserved,...banks],walks)
   // The aerial supports rows and gaps, not individual species or crowns.
   const {planting}=layout
@@ -30,33 +29,11 @@ export function fitYards({lots,doors,roads,reserved,layout,channel,batch,painter
     yards.beds.push({id:'estate/'+i,x,z,w,d,height,a:Math.PI/2,form})
   // Locate the exposed bank by comparing the terrain to the water strip.
   // Bridges, roads, plots and their approaches keep their clearances.
-  for(let i=1;i<channel.length;i++){
-    const [u,v,y]=channel[i], [l,r]=channel[i-1]
-    const a=Math.atan2(r-v,u-l)
-    for(const side of [-1,1]){
-      const id='bank/'+i+'/'+side
-      // Group crowns along the water rather than planting at each
-      // surveyed vertex. Keep the toe of each patch above the water.
-      if(noise(u*.045+side*12,v*.045)<.4||sample(id,'bank')<.2)continue
-      const count=1+Math.floor(3*sample(id,'group'))
-      for(let j=0;j<count;j++){
-        const key=id+'/'+j
-        const along=3.6*(sample(key,'station')-.5)
-        for(let offset=3.5+sample(key,'offset');offset<=9;offset+=.55){
-          const [x,z]=lotPoint({x:u,z:v,a},along,side*offset)
-          const rise=surveySurface(...at(x,z))-(y-475)
-          if(rise<.17+.38*sample(key,'rise'))continue
-          const bed={x,z,w:1.2+1.9*sample(key,'spread'),d:.85+sample(key,'depth'),a,id:key,
-            form:'loose',height:.29+1.04*sample(key,'crown')}
-          if(!plantable.hit(bed,overlaps))yards.beds.push(bed)
-          break
-        }
-      }
-    }
-  }
   const height=(u,v)=>surveySurface(...at(u,v))
   const point=(u,y,v)=>{const [x,z]=at(u,v);return [x,y,z]}
-  for(const stone of bankStones(channel,{radius:channelRadius,height,shoreline,blocked:yards.groundBlocked}))
+  const margin={radius:channelRadius,height,shoreline,blocked:yards.groundBlocked}
+  for(const bed of bankShrubs(channel,margin))yards.beds.push(bed)
+  for(const stone of bankStones(channel,margin))
     gravelStone(batch,stone,point,height)
   const posts=new Set()
   for(const {id,l,r,w,x,z,a} of yards.rails){

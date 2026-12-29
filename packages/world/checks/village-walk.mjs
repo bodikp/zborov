@@ -1,7 +1,7 @@
 import {bankStones} from '../../../assets/ground/alluvium.js'
 import {roomPoint,places} from '../insideVillage.js'
 import {station,curbHeight} from '../roads.js'
-import {overlaps,roadSegments,spatial} from '../../../assets/architecture/sites.js'
+import {lotPoint,overlaps,roadSegments,spatial} from '../../../assets/architecture/sites.js'
 import {passage} from '../villageWalk.js'
 import {scene,hill} from '../setup.mjs'
 import {castle} from '../fortress.js'
@@ -77,6 +77,16 @@ for(let n of [1955,2026]){
    if(!reeds)fail(n,'missing bank cover')
    console.log(n,'water samples',probes,'exposed',exposed,'eligible for reeds',reeds)
    const height=(u,v)=>surveySurface(...at(u,v))
+   const shrubs=yards.beds.filter(b=>b.id.startsWith('bank/'))
+   if(!shrubs.length)fail(n,'missing bank shrubs')
+   for(const bed of shrubs){
+     if(yards.groundBlocked(bed))fail(n,'obstructed bank shrub',bed.id)
+     for(let i=0;i<=24;i++){
+       const [u,v]=lotPoint(bed,bed.w*(i/24-.5),0)
+       if(!(shoreline(u,v,height(u,v)).rise>.045))fail(n,'submerged shrub',bed.id)
+     }
+   }
+   console.log(n,'bank shrub groups',shrubs.length)
    let deposits=0
    for(const stone of bankStones(channel,{radius:channelRadius,height,shoreline,blocked:yards.groundBlocked})){
      const {x,z,y,h}=stone

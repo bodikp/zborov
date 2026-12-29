@@ -92,9 +92,12 @@ export function settlementCover({height,grid=(x,z)=>[x,z],noise=(x,z)=>patchNois
       if(!shore)return {...base,cover:'bank',moisture:.94,density:min(1,4-bank)};
       // Bank toes support reeds. On a steep bank a few metres inland
       // can already be a dry roadside verge.
-      const upper=shore.rise>1.3+2.3*wet;
-      const density=min(1,4-bank,bank*8)*min(1,.54+1.14*patch);
-      return {...base,cover:upper?'verge':'bank',moisture:upper?wet:.94,cut:upper?1+.55*wet:1,density};
+      const damp=.58*wet+.42*patch;
+      const vigour=max(0,min(1,3*(damp-.25)-.19*bank));
+      const density=min(1,4-bank,bank*8)*(.24+.76*vigour);
+      if(shore.rise>.58+1.94*damp||vigour<.27)
+        return {...base,cover:'verge',cut:.47+.75*wet,density};
+      return {...base,cover:'bank',moisture:.55+.43*vigour,cut:.28+.81*vigour,density};
     }
     base.wear=marginWear(x,z,min(road-.22,trunk-.28));
     if(margins.hit(box,(_,m)=>m.cover(u,v)))return {...base,cover:'verge',cut:.67};

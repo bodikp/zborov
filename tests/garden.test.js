@@ -91,3 +91,19 @@ test('village crowns keep their roots and attach additional shoots on the same s
     }
   }
 });
+
+test('broad loose shrubs retain the shoulder of the crown in the static mesh',()=>{
+  const options={compact:true,width:2.3,height:1.52,depth:2.1};
+  const base=specimen('loose',options),near=specimen('loose',{...options,shootsOnly:true});
+  assert.deepEqual(base.plant.roots,near.plant.roots);
+  const {index,attributes:{position:p}}=base.leaf;
+  for(let i=0;i<index.count;i+=3){
+    const ys=[0,1,2].map(j=>p.getY(index.getX(i+j)));
+    assert(Math.max(...ys)-Math.min(...ys)<options.height*.32);
+  }
+  for(const {box} of [base,near]){
+    assert(box.min.y>=0&&box.max.y<=options.height);
+    assert(box.min.x>=-options.width/2&&box.max.x<=options.width/2);
+    assert(box.min.z>=-options.depth/2&&box.max.z<=options.depth/2);
+  }
+});

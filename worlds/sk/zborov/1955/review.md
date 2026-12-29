@@ -72,6 +72,16 @@ At `main`, the first pass made a stepped mark below the left bridge post. The in
 
 The independent reviewer compared `main`, `crossing`, `out-217`, `east-turn` and `new-turn` against 1a611342, then inspected the additional `bank-detail` angle. Deck landings remained seated. The wheel marks read more clearly, with some flecks on the right rut. Repeated upright reed tufts and the smoothly graded opposite bank are obvious at the closer angle. All 297 approaches were clear in 26,911 samples and 14,042 road probes found no conflicts. These checks leave the full visit score unchanged.
 
+### Planting along the Kamenec
+
+The [shared bank sampler](../../../../assets/ground/alluvium.js) now starts both gravel and shrubs at the transition from water to exposed ground. It follows distance along the channel. Adding intermediate points on a straight reach leaves the groups unchanged. The inferred shrub beds spread inland at different angles. The [ground cover](../../../../assets/ground/settlement.js) varies the height and density of canary grass with moisture and elevation, with breaks for shorter grass. R13 supports an irregular edge in 1944. The plants and their positions in 1955 remain conjectural.
+
+Of 36,684 channel samples, 6,785 were exposed and 5,261 eligible for reeds, down from 6,668. These are eligible sites, not individual plants. The walk check samples the planting line at 25 points per shrub bed and checks the whole bed against roads, approaches, bridges and plots. It found 935 clear beds and 8,198 gravel stones.
+
+In the first comparison with 809eff09, the reviewer saw breaks between the reeds at `bank-detail` and a bare triangular face on the near right shrub at `crossing`. The compact [shrub mesh](../../../../assets/vegetation/garden.js) now retains the shoulder of broad loose crowns and distributes leaf sprays over the smaller faces. The inferred river shrubs also have a lower maximum height.
+
+The reviewer confirmed the exposed faces disappeared at `crossing`. The two shrubs framing the approach look conspicuously symmetrical. At `bank-detail` the lower crowns leave more of the water visible. Compare `east-turn`, `out-217` and `main` from both landings. In `main` the near bank has lost most of its tall reeds. The control on a different road, `new-turn`, changed in 301 of 256,000 pixels. The same 297 approaches and 14,042 road samples remained clear. This focused comparison leaves the full visit score unchanged.
+
 ## What was built at 9482f12c
 
 The model uses L1 for **214 ordinary buildings** out of 245 candidate marks. All 214 resolve through the shared regional house builder. The six dedicated L3 states remain in the [target](target.md). No ordinary property meets the threshold for L2. See the [search area near St Sophia](../../../../places/sk/localities/zborov/discovery-1955.md#ordinary-properties-near-st-sophia).

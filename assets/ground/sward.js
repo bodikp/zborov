@@ -15,6 +15,7 @@ function tuft(g, rng, form, cpu) {
   const blades = cpu ? 8 : form >= 10 ? 7 : 7 + (form % 3);
   const dry = form === 3;
   const species = form >= 10 ? grasses[form - 7] : null;
+  const reed = species?.id === "canary";
   const color = species?.color ?? [0x869943, 0x648343, 0x9fa953, 0xc6a85e][form];
   for (let j = 0; j < blades; j++) {
     const angle = 2.4 * j + 0.4 * rng();
@@ -25,15 +26,15 @@ function tuft(g, rng, form, cpu) {
     const twist = (rng() - 0.5) * 1.4;
     const green = tint(rng() < 0.09 ? 0xc0a15c : color, 0.68 + 0.54 * rng());
     const width = (cpu ? 0.021 : (species?.width ?? 0.0052)) * (0.78 + rng() * 0.75);
-    const steps = cpu ? 1 : j === blades - 1 ? 3 : 2;
+    const steps = cpu && !reed ? 1 : j === blades - 1 ? 3 : 2;
     for (let k = 0; k <= steps; k++) {
       const t = k / steps;
-      const radius = reach * (0.29 * t + 0.71 * t * t);
+      const radius = reach * (reed ? 1.9 : 1) * (0.29 * t + 0.71 * t * t);
       const p = offset(
         origin,
         angle + twist * t * 0.28,
         radius,
-        height * t * (1 + 1.09 * spread * (1 - t)),
+        height * t * (1 + 1.09 * spread * (1 - t) - (reed ? .43 * spread * t : 0)),
       );
       const c = tint(green, 0.21 + 1.09 * Math.sqrt(t));
       if (k === steps) {

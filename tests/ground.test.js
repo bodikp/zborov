@@ -1,4 +1,4 @@
-import { bankStones, gravelStone } from '../assets/ground/alluvium.js';
+import { bankShrubs, bankStones, gravelStone } from '../assets/ground/alluvium.js';
 import { settlementCover, waterProfile } from '../assets/ground/settlement.js';
 import { fieldStrips } from '../assets/ground/strips.js';
 import test from 'node:test';
@@ -214,4 +214,34 @@ test('gravel lies at the exposed bank on both sides, independently of survey ver
       }
     }
   }
+});
+
+test('riparian groups follow exposed reaches, with gaps for access and no submerged roots',()=>{
+  const reach=[[0,0,0],[0,160,4]];
+  const height=(x,z)=>.025*z+(Math.abs(x)-3)*.55;
+  const blocked=p=>Math.abs(p.z-40)<3+p.w;
+  const beds=(channel,surface=height)=>[...bankShrubs(channel,{
+    radius:6,shoreline:waterProfile(channel,6),height:surface,blocked
+  })];
+  const shrubs=beds(reach);
+  const split=[reach[0],[0,21,.525],[0,21,.525],reach[1]];
+  assert.deepEqual(beds(split).map(b=>b.id),shrubs.map(b=>b.id));
+  assert.deepEqual(beds(reach,()=>-8),[]);
+  assert.deepEqual(beds(reach,()=>8),[]);
+  assert(shrubs.some(b=>b.x<0)&&shrubs.some(b=>b.x>0));
+  assert(shrubs.some(b=>b.height>1.2)&&shrubs.some(b=>b.height<.6));
+  for(const b of shrubs){
+    assert(!blocked(b));
+    assert(Math.abs(b.x)-Math.abs(Math.cos(b.a))*b.w/2>3);
+  }
+});
+
+test('exposed riverbank grades from short verge to taller, denser wet grasses',()=>{
+  const margin=wet=>settlementCover({noise:()=>wet,height:()=>.4,
+    shoreline:()=>({edge:-2,rise:.4})})(0,0);
+  assert.equal(margin(.1).cover,'verge');
+  const medium=margin(.5),thick=margin(.85);
+  assert.equal(medium.cover,'bank');
+  assert.equal(thick.cover,'bank');
+  assert(medium.cut<thick.cut&&medium.density<thick.density);
 });
