@@ -1,3 +1,4 @@
+import {groundVisibility} from '../../assets/materials/ground-visibility.js'
 import {streamSurface} from '../../assets/materials/stream.js'
 import {entrySide} from '../../assets/architecture/yards.js'
 import {fieldStrips} from '../../assets/ground/strips.js'
@@ -36,7 +37,7 @@ import samples from '../../places/sk/localities/zborov/geo/roof25.json' with {ty
 export const roofTones={red:0xb95743,rust:0x976353,silver:0xbdc1bf,zinc:0x84888b,graphite:0x54575a,coal:0x36383c}
 import * as T from 'three'
 import {at,grid,angle} from './atlas.js'
-import {H,hash,noise,surveyGround} from './land.js'
+import {H,hash,noise,surveyGround,channelRadius,shoreline} from './land.js'
 import joined from '../../places/sk/localities/zborov/geo/joined25.json' with {type:'json'}
 import ridges from '../../places/sk/localities/zborov/geo/ridges25.json' with {type:'json'}
 import {old,modern,surveyHeights} from './rooftops.js'
@@ -52,6 +53,16 @@ import {roadSegments,settleSites,overlaps,roofProfile} from '../../assets/archit
 import {buildFootprint,continuedRoof} from '../../assets/architecture/footprint.js'
 export {registry}
 export const estates={}
+export function historicCover({accepted,groves,layout,yards},collides){
+  return settlementCover({grid,noise,height:surveyGround,blocked:yards?.groundBlocked??collides,
+    lots:accepted.map(({x,z,w,d,a})=>({at:[x,z],width:w,depth:d,yaw:a})),
+    beds:yards?.beds.map(b=>[b.x,b.z]),fields:layout.fields,
+    trees:groves.map(([x,z,h])=>({x,z,h})),
+    roads:layout.r.flatMap(([w,path,widths])=>path.slice(1).map((b,i)=>({a:path[i],b,r:(widths?.[i]??w)*.5}))),
+    shoreline
+  })
+}
+
 export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
  const assembly=townAssembly({group:scene})
  const group=parent=>assembly.section(undefined,parent)
@@ -63,7 +74,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
  const arc=[0]
  for(let i=0;i<channel.length;i++){
    let [a,b]=channel[max(i-1,0)],[c,d]=channel[min(i+1,channel.length-1)],[x,z,y]=channel[i]
-   let w=7.5/hypot(d-b,c-a)
+   let w=channelRadius/hypot(d-b,c-a)
    let sides=[-1,1].map(s=>{let [u,v]=at(x+s*(d-b)*w,z-s*(c-a)*w);return [u,y-475,v]})
    if(last)root.quad('metal',0x487572,last[0],last[1],sides[1],sides[0],.95)
    if(i)arc.push(arc[i-1]+hypot(x-a,z-b))
@@ -142,7 +153,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
     const p=properties.get(row[0])
     return p?[p.id,p.x,p.z,p.w,p.d,p.a,p.eave+p.rise]:row
   })}
-  const exclusion=now?noBuild:[...noBuild,...roadSegments([[15/.85,channel]])]
+  const exclusion=now?noBuild:[...noBuild,...roadSegments([[2*channelRadius/.85,channel]])]
   const {lots,collides,free,reduced}=settleSites(layout.b,{
     reserved:[...exclusion,...roads],surveyed:now,fitEdges:!now,include:now&&maps.study?.include
   })
@@ -442,13 +453,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
        return
      }
      if(!plants){
-       const sample=settlementCover({grid,noise,height:surveyGround,blocked:yards?.blocked??collides,
-         lots:accepted.map(({x,z,w,d,a})=>({at:[x,z],width:w,depth:d,yaw:a})),
-         beds:yards?.beds.map(b=>[b.x,b.z]),fields:layout.fields,
-         trees:groves.map(([x,z,h])=>({x,z,h})),
-         roads:layout.r.flatMap(([w,path,widths])=>path.slice(1).map((b,i)=>({a:path[i],b,r:(widths?.[i]??w)*.5}))),
-         water:channel.slice(1).map((b,i)=>({a:channel[i],b,r:7.8}))
-       })
+       const sample=historicCover(estates[year],collides)
        plants=streetTrees(gardens,treeData,'historic',refresh,{sample,beds:yards?.beds3D??[]})
      }
      plants.toggle(true)
@@ -539,6 +544,20 @@ export function groundPaint(){
    }
    g.save();g.translate(p.x,p.z);g.rotate(-p.a)
    g.fillStyle='#00d92d';g.shadowColor='#00d922';g.shadowBlur=6;g.fillRect(-p.w/2-.5,-p.d/2-.5,p.w+1,p.d+1);g.restore()
+  }
+  if(yards){
+   // Reuse the contact field from the village studies. Store the deepest
+   // occlusion in the existing green channel, preserving crop and soil data.
+   const {width,height}=el
+   const {shade,map:visibility}=groundVisibility({width,height,x0:-1000,z0:-900})
+   for(const {x,z,w,d,a} of yards.beds){
+    const along=Math.max(0,w-d)/2,dx=Math.cos(a)*along,dz=-Math.sin(a)*along
+    shade([x-dx,z-dz],[x+dx,z+dz],d*.8+.55,.83)
+   }
+   for(const {l,r} of yards.rails)shade(l,r,1.12,.48)
+   const plan=g.getImageData(0,0,width,height),light=visibility.image.data
+   for(let i=0;i<light.length;i++)plan.data[i*4+1]=Math.max(plan.data[i*4+1],255-light[i])
+   g.putImageData(plan,0,0);visibility.dispose()
   }
   if(currentStreet)paintCourts(g)
   const paths=yards?.access.filter(e=>!e.unresolved).map(e=>[e.width,e.points])

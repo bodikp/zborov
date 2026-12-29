@@ -4,13 +4,13 @@ import {frame} from '../../assets/architecture/components.js'
 import {gardenShrub,kitchenRow} from '../../assets/vegetation/garden.js'
 import {lotPoint,spatial,overlaps,roadSegments} from '../../assets/architecture/sites.js'
 import {at,k,angle} from './atlas.js'
-import {noise,surveySurface} from './land.js'
+import {channelRadius,noise,surveySurface} from './land.js'
 
 const grade=p=>surveySurface(...at(...p))
 // Plot boundaries are inferred. The same openings reserve the painted
 // approaches, the collision gaps and the planting exclusions.
 export function fitYards({lots,doors,roads,reserved,layout,channel,batch,painter}){
-  const banks=roadSegments([[15/.85,channel]])
+  const banks=roadSegments([[2*channelRadius/.85,channel]]).map(q=>({...q,water:true}))
   const walks=roadSegments(layout.footways)
   const plantable=spatial([...reserved,...lots,...walks,...roads])
   const yards=workingYards(lots,doors,roads,[...reserved,...banks],walks)

@@ -1,4 +1,4 @@
-import { settlementCover } from '../assets/ground/settlement.js';
+import { settlementCover, waterProfile } from '../assets/ground/settlement.js';
 import { fieldStrips } from '../assets/ground/strips.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -166,4 +166,20 @@ test('field samples use the painted strip and respect road and water clearances'
   assert.equal(sample(30,10).cover,'verge');
   for(const z of [14,35])assert.equal(sample(48,z).cover,undefined);
   assert.equal(settlementCover({height:()=>1})(48,10).cover,undefined);
+});
+
+test('sloping water exposes banks inside the channel without planting submerged ground',()=>{
+  const shoreline=waterProfile([[0,0,105],[0,10,107]],7.5,100);
+  assert.deepEqual(shoreline(6,5,6.25),{edge:-1.5,rise:.25});
+  const sample=settlementCover({shoreline,grid:(x,z)=>[x-50,z],noise:()=>.5,
+    height:()=>6.25,blocked:p=>p.x===4,roads:[{a:[-5,0],b:[-5,10],r:1}]});
+  assert.equal(sample(56,5).cover,'bank');
+  assert.equal(sample(56,8).cover,undefined);
+  assert.equal(sample(57.501,8).cover,undefined);
+  assert.equal(sample(56,1).cover,'bank');
+  const high=settlementCover({shoreline,height:()=>8,noise:()=>.5});
+  assert.equal(high(6,1).cover,'verge');
+  assert.equal(sample(54,5).cover,undefined);
+  assert.equal(sample(45,5).cover,undefined);
+  assert.equal(sample(72,5).cover,undefined);
 });

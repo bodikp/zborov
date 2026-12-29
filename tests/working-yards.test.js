@@ -64,3 +64,13 @@ test('wheel wear fades on sharp bends but continues at collinear joins',async()=
   assert(wear(40,10)>235)
   field.tex.dispose()
 })
+
+test('low bank cover still respects paths crossing the water reservation',()=>{
+  const bank={x:0,z:0,w:15,d:40,a:0,water:true}
+  const path=roadSegments([[2,[[-14,0],[14,0]]]])
+  const {blocked,groundBlocked}=workingYards([],[],[],[bank],path)
+  const point={x:6,z:4,w:.48,d:.48,a:0}
+  assert(blocked(point))
+  assert(!groundBlocked(point))
+  assert(groundBlocked({...point,z:0}))
+})

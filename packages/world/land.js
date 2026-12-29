@@ -92,6 +92,10 @@ export function ao(x,y,z,nx=0,nz=0){
  }
  return clamp(1-shadow*.137,.33,1)
 }
+import {waterProfile} from '../../assets/ground/settlement.js'
+import channel from '../../places/sk/localities/zborov/geo/channel.json' with {type:'json'}
+export const channelRadius=7.5
+export const shoreline=waterProfile(channel,channelRadius,475)
 // The nested survey mesh splits each cell on its NW–SE diagonal.
 // Grading between its vertices can differ from the rendered triangles.
 const spacing=4
@@ -181,6 +185,13 @@ export function landMesh(T,mat){
  }
  const g=new T.BufferGeometry()
  for(const [key,arr] of Object.entries({position:pos,uv,color:col}))g.setAttribute(key,new T.Float32BufferAttribute(arr,key==='uv'?2:3))
+ // Interpolate both offsets on the same triangles used for walking.
+ const margin=new Float32Array(pos.length/3*2).fill(6)
+ for(let i=base;i<pos.length/3;i++){
+   const {edge,rise}=shoreline(...localGrid(pos[3*i],pos[3*i+2]),pos[3*i+1])
+   margin[2*i]=edge; margin[2*i+1]=rise
+ }
+ g.setAttribute('waterMargin',new T.BufferAttribute(margin,2))
  g.setIndex(idx);g.computeVertexNormals()
  const o=new T.Mesh(g,mat);o.receiveShadow=true;o.name='Makovica hill and surroundings';return o
 }

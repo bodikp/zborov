@@ -416,6 +416,14 @@ export function villageGround(maps,mask){
  vec3 cultivated=meadow*vec3(.96,.91,1.06)*(.36+.58*meadowGrain)*(.73+.45*thing);
  garden=mix(garden,cultivated,currentSurvey*(.48+.48*smoothstep(28.,150.,length(cameraPosition-vWorldP))));
  ${groundVariation}
+ // Dry gravel grades into wet silt at the water surface.
+ float bankHeight=max(vWaterMargin.y,vWaterMargin.x);
+ float highWater=bankHeight+.74*(thing-.5)+.48*(scuff-.5)+.26*(micro-.5);
+ float silt=(1.-smoothstep(.06,.84,highWater))*(1.-currentSurvey);
+ silt*=.22+.78*smoothstep(.26,.61,layer(xz*.43)+.27*(scuff-.5));
+ float drying=smoothstep(-.08,.52,highWater);
+ vec3 shingle=mix(c*vec3(.63,.49,.37),e*.7,smoothstep(.3,.74,scuff+.16*slope));
+ garden=mix(garden,shingle*(.44+.56*drying)*(.7+.62*thing),silt);
  ${streetShader}
  farCol=mix(farCol,town,villageMix);
  diffuseColor.rgb=mix(closeup*(.63+.69*thing),farCol,vColor.b)*vColor.r;
@@ -431,6 +439,8 @@ export function villageGround(maps,mask){
  const base=terrain.onBeforeCompile
  terrain.onBeforeCompile=s=>{
    base(s)
+   s.vertexShader='attribute vec2 waterMargin; varying vec2 vWaterMargin;\n'+s.vertexShader.replace('void main() {','void main() { vWaterMargin=waterMargin;')
+   s.fragmentShader='varying vec2 vWaterMargin;\n'+s.fragmentShader
    s.uniforms.streetFinish=terrain.userData.streetFinish
    s.uniforms.aggregate=terrain.userData.aggregate
    s.fragmentShader=s.fragmentShader.replace('void main() {',sampling+'\nvoid main() {')

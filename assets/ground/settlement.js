@@ -19,11 +19,31 @@ function clearance(index,box){
   return nearest;
 }
 
+// Offsets from the water mesh in metres. The strip disappears below
+// sloping ground before the outer edge of its reserved envelope.
+export function waterProfile(points,radius,datum=0){
+  const index=strips(points.slice(1).map((b,i)=>({a:points[i],b,r:radius})),6);
+  return (x,z,y)=>{
+    let edge=6,rise=6;
+    index.hit({x,z,w:0,d:0},(_,{a,b,r})=>{
+      const dx=b[0]-a[0],dz=b[1]-a[1],u=x-a[0],v=z-a[1];
+      const t=max(0,min(1,(u*dx+v*dz)/(dx*dx+dz*dz||1)));
+      const d=hypot(u-t*dx,v-t*dz)-r;
+      if(d<edge){
+        edge=d;
+        rise=y-(a[2]+t*(b[2]-a[2])-datum);
+      }
+      return false;
+    });
+    return {edge,rise};
+  };
+}
+
 // Survey inputs in local metres. Absence of an observation does not imply
 // a lawn. Only observed planting, trees, yards and wet banks seed vegetation.
 // The terrain is sampled in render coordinates, including for rotated grids.
 export function settlementCover({height,grid=(x,z)=>[x,z],noise=(x,z)=>patchNoise(x,z,1),
-  beds=[],lawns=[],fields=[],trees=[],roads=[],water=[],lots=[],verges=[],blocked}){
+  beds=[],lawns=[],fields=[],trees=[],roads=[],water=[],shoreline,lots=[],verges=[],blocked}){
   const margins=spatial(verges);
   const park=lawns.length?lawnSampler(lawns,{height:0}):null;
   // Sample the same strip boundaries as the painted surface. Small
@@ -44,7 +64,11 @@ export function settlementCover({height,grid=(x,z)=>[x,z],noise=(x,z)=>patchNois
     const [u,v]=grid(x,z),box={x:u,z:v,w:.48,d:.48,a:0};
     const y=height(x,z);
     if(!Number.isFinite(y))return;
-    const bank=clearance(banks,box);
+    const shore=shoreline?.(u,v,y);
+    // A transformed point on the last wet centimetres can round to either
+    // side of the strip. Keep the root clear of that seam.
+    if(shore&&shore.edge<=.05&&shore.rise<=.045)return {height:y};
+    const bank=shore?max(shore.edge,shore.rise-.045):clearance(banks,box);
     if(bank<0||blocked?.(box))return {height:y};
     const road=clearance(lanes,box);
     if(road<.22)return {height:y};
@@ -64,7 +88,14 @@ export function settlementCover({height,grid=(x,z)=>[x,z],noise=(x,z)=>patchNois
     }))return {height:y};
     const patch=noise(x*.79,z*.79),wet=noise(x*.18,z*.18);
     const base={height:y-.005,moisture:wet,shade};
-    if(bank<4)return {...base,cover:'bank',moisture:.94,density:min(1,4-bank)};
+    if(bank<4){
+      if(!shore)return {...base,cover:'bank',moisture:.94,density:min(1,4-bank)};
+      // Bank toes support reeds. On a steep bank a few metres inland
+      // can already be a dry roadside verge.
+      const upper=shore.rise>1.3+2.3*wet;
+      const density=min(1,4-bank,bank*8)*min(1,.54+1.14*patch);
+      return {...base,cover:upper?'verge':'bank',moisture:upper?wet:.94,cut:upper?1+.55*wet:1,density};
+    }
     base.wear=marginWear(x,z,min(road-.22,trunk-.28));
     if(margins.hit(box,(_,m)=>m.cover(u,v)))return {...base,cover:'verge',cut:.67};
     const lawn=park?.(u,v);

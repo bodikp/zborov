@@ -126,5 +126,7 @@ export function workingYards(lots,doors,roads,reserved=[],walks=[]){
       }
     }
   }
-  return {access,rails,beds,trees,blocked}
+  // Low cover can use the exposed part of the water reservation.
+  const groundBlocked=box=>occupied.hit(box,(p,q)=>!q.water&&overlaps(p,q))
+  return {access,rails,beds,trees,blocked,groundBlocked}
 }
