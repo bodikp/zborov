@@ -23,3 +23,22 @@ Copy for every trial, including failures.
 - What changed visually, what regressed, independent reviewer observations
 - Keep, reject or inconclusive, reason and [decision](decisions.md)
 - Next test and how to resume
+
+## E01 · Public evidence split · a82c8205
+
+Codex, 2026-12-29 UTC. Searched the [Golf VI category](https://commons.wikimedia.org/wiki/Category:Volkswagen_Golf_VI) for a second angle and checked originals using `sha256sum` and Pillow EXIF. The [catalogue](../../../evidence/collections/living-streets/sources.json) gives original download URLs, licences and credits. Work locally with unmodified JPEGs.
+
+| Split | Source | SHA-256 |
+| --- | --- | --- |
+| Fit front | LS-GOLF-5K-01 | 7afdd011635106274d14a105c1e61d588eb1a8c911cf269f9b5d3cd7dc5fe653 |
+| Fit rear | LS-GOLF-5K-02 | 15772c3948ca4c19504e351ba8ebc41ac5fbc97e3d8d8b59c62cd97795f5244a |
+| Profile geometry only | LS-GOLF-ROME | 1973ae8ee103fc626bb91ad7a47ca52e95332f973d466559d76b9da78df3ef7a |
+| Reserve unopened | [2011 MY11 77TSI five-door](https://commons.wikimedia.org/wiki/File:2011_Volkswagen_Golf_%285K_MY11%29_77TSI_5-door_hatchback_%282011-10-25%29.jpg) | 41833c912141bbc3940cfda6df2d6b786a24c44c37eb00be1578d5beffe845df |
+
+The white car matches by YCC 207, wheels, setting and DMC-LX100 timestamps 19 seconds apart. Its EXIF gives 50 and 49 mm equivalent. Cropping and lens correction remain uncertain. Both views show the right side. Keep the Rome car separate. Excluded other markets and unknown trims from calibration. Reserved photo identity is based on file title only. Check its angle, trim and rights before claiming validation or reproducing it.
+
+## E02a · Camera control
+
+Run `python tools/vehicle-v2/calibration.py` on the original three registrations. Test whether wheel observations and repeatable body landmarks can constrain a common shape without extreme camera shifts. Keep original registrations unchanged for comparison.
+
+Run `OPENBLAS_NUM_THREADS=1 python tools/vehicle-v2/solve.py /tmp/cameras.json` (SciPy robust least squares, CPU, about 4 s). First pass wrongly paired the tip with the far bottom return and missed the near upper corner by 7 px. Rechecked the native crop at (2120,1390), 1900 × 600. Marked tip and base independently. At 900 px width wheel-coordinate RMS changed from 3.37 / 5.27 / 3.37 px to 2.07 / 1.74 / 2.23 px front / rear / profile. These residuals measure training points. All six inner junctions now project within 2.1 px. The outer corner depth is uncertain. Freeze this hypothesis for a shell test. No production camera changed.
