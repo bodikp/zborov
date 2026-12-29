@@ -1,0 +1,34 @@
+"""Exercise comparison arithmetic independently of lighting and vehicle geometry."""
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from PIL import Image
+
+
+class CutoutTest(unittest.TestCase):
+    def test_alpha_threshold_and_channel_mean(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            photo, render, plot = (root / f"{n}.png" for n in ("photo", "render", "plot"))
+            original = Image.new("RGBA", (4, 1))
+            original.putdata([(1, 2, 3, 255), (0, 0, 0, 255), (0, 0, 0, 127), (1, 2, 3, 128)])
+            original.save(photo)
+            model = Image.new("RGBA", (4, 1))
+            model.putdata([(1, 2, 3, 255), (90, 0, 0, 255), (1, 2, 3, 128), (0, 0, 0, 127)])
+            model.save(render)
+            script = Path(__file__).resolve().parents[1] / "tools/compare-vehicle-cutout.py"
+            result = subprocess.check_output(
+                [sys.executable, script, photo, render, plot, "--region", "pair", "0", "0", "2", "1"],
+                text=True)
+            self.assertIn("IoU 50.0000%", result)
+            self.assertIn("pair: mean 15.00, 2 common, 0 unmatched", result)
+            with Image.open(plot) as board:
+                self.assertEqual([board.getpixel((i, 2)) for i in range(4)],
+                                 [(0, 0, 0), (30, 30, 30), (255, 87, 49), (0, 225, 255)])
+
+
+if __name__ == "__main__":
+    unittest.main()

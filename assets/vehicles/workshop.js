@@ -43,14 +43,15 @@ export function buildVehicle(key,moving=false,{wheels}={}){
   const wheelWood=key==='carriage'?material('ash',0x9b9b9e,.49,.055):wood;
   if(wheelWood!==wood)wheelWood.map=wornAsh();
   if(key==='golf'){
-    glass.color.setHex(0x253942);
-    glass.opacity=.64;
-    glass.clearcoat=.19;
-    glass.ior=1.37;
-    paint.roughness=.245;
+    tyre.color.setHex(0x242420);
+    glass.color.setHex(0x121d1c);
+    glass.opacity=.78;
+    glass.clearcoat=.015;
+    glass.ior=1.055;
+    paint.roughness=.285;
     paint.clearcoatRoughness=.085;
     seat.color.setHex(0x25282b);
-    paint.metalness=.13;
+    paint.metalness=.035;
   }
   paint.map=roadFilm();
   if(cart||trailer||truck||tour)wood.map=grain();
@@ -344,11 +345,11 @@ export function buildVehicle(key,moving=false,{wheels}={}){
     part(new T.TubeGeometry(new T.CatmullRomCurve3(pts),32,r,8),m);
   }
   // Illustrative district-format mark, independent of source-car identities.
-  function estatePlate(s,x=s>0?l+.039:-l+.013,y=s>0?.511:.694,h=s>0?.154:.109){
+  function estatePlate(s,x=s>0?l+.039:-l+.013,y=s>0?.511:.694,h=s>0?.154:.109,scale=1){
     const plate=material('reflective plate',0xe8e8db,.39,.12);
     const blue=material('plate band',0x183b80,.385,.11);
-    box(x,y,0,.014,h,.511,plate);
-    box(x+s*.008,y,s*.232,.003,h*.94,.034,blue);
+    box(x,y,0,.014,h,.511*scale,plate);
+    box(x+s*.008,y,s*.232*scale,.003,h*.94,.034*scale,blue);
     const strokes=[
       [[0,0],[0,6],[3,6],[4,5],[4,4],[3,3],[0,3],[3,3],[4,2],[4,1],[3,0],[0,0]],
       [[0,1],[1,0],[3,0],[4,1],[4,6],[2,6]],
@@ -357,23 +358,23 @@ export function buildVehicle(key,moving=false,{wheels}={}){
       [[0,6],[4,6],[0,0],[4,0]],[[0,6],[2,0],[4,6]]
     ];
     for(const [i,path] of strokes.entries()){
-      const point=([a,b])=>[x+s*.01,y+(b-3)*h*.107,s*(.191-i*.055-(i>=2?.035:0)-a*.009)];
+      const point=([a,b])=>[x+s*.01,y+(b-3)*h*.107,s*scale*(.191-i*.055-(i>=2?.035:0)-a*.009)];
       for(let j=1;j<path.length;j++)rod(point(path[j-1]),point(path[j]),.005,black,6);
     }
-    box(x+s*.009,y,s*.073,.004,h*.31,.024,red,.002);
+    box(x+s*.009,y,s*.073*scale,.004,h*.31,.024*scale,red,.002);
   }
   const action=(name,axis,angle,...pivot)=>joint=[name,axis,angle,...pivot].join(':');
   const tandem=key==='tatra'||key==='tgs';
   const axles=B?[[f,r],[b,R]]:[[b,R]];
   if(tandem)axles.push([b-1.33,R]);
   const alloys=key==='golf'&&wheels==='split-five';
-  const satin=alloys?material('split alloy',0xaaa59e,.29,.51):key==='golf'?material('satin wheel cover',0xbfc1bf,.33,.46):null;
+  const satin=alloys?material('split alloy',0xaaa59e,.29,.51):key==='golf'?material('satin wheel cover',0xb1afa9,.295,.58):null;
   onAxle=true;
   for(const [x,a] of axles){
-    const width=bike?.085:cart?.065:tractor?a*.56:truck||bus?.285:.202;
+    const width=bike?.085:cart?.065:tractor?a*.56:truck||bus?.285:key==='golf'?.215:.202;
     // Standard pre-facelift 5E rear track. The 4x4 and G-TEC use a
     // different axle. See LS-OCTAVIA-MY17 under Chassis.
-    const track=bike?0:key==='octavia'&&x===b?.76:w-width/2-.024;
+    const track=bike?0:key==='golf'?(x===f?.765:.776):key==='octavia'&&x===b?.76:w-width/2-.024;
     if(moving&&key==='carriage'&&x===f)joint='axle';
     rod([x,a,-track-.025],[x,a,track+.025],cart?.038:.07,steel);
     for(const s of bike?[1]:sides){
@@ -456,13 +457,29 @@ export function buildVehicle(key,moving=false,{wheels}={}){
           rod(rim(a-.031,.021),rim(a-.031,.03),.007,steel,6);
         }
       }else{
-        disc(a*(tractor?.94:1),width*.77,0,tyre);
-        for(const q of sides)ring(a*.81,a*.178,q*width*.245,tyre);
-        const off=.48*width;
-        // Moulded rim protector, bead and separated tread ribs.
-        ring(.716*a,.004,off,tyre);
-        ring(.849*a,.004,off,tyre);
-        if(!tractor)for(let j=-2;j<=2;j++)disc(a+.0003,width*.131,j*width*.153,tyre);
+        const off=.48*width-(key==='golf'&&!alloys?.032:0);
+        if(key==='golf'){
+          // One rounded radial section, with four circumferential grooves
+          // and staggered lateral cuts around both shoulders.
+          const sidewall=[[.199,.087],[.218,.099],[.242,.106],[.267,.107],
+            [.284,.104],[.299,.098],[.309,.088],[a,.074]];
+          const section=[...sidewall,...[.051,.017,-.017,-.051].flatMap(h=>
+            [[a,h+.003],[a-.005,h],[a,h-.003]]),
+            ...sidewall.slice().reverse().map(([r,h])=>[r,-h])];
+          surface(tyre,240,section.length-1,(u,v)=>{
+            const [r,h]=section[Math.round(v*(section.length-1))];
+            const angle=2*pi*u+h*.46;
+            const cut=Math.round(u*240)%4===0&&r>.293&&Math.abs(h)>.052?.004:0;
+            return [x+(r-cut)*Math.cos(angle),a+(r-cut)*Math.sin(angle),z+s*h];
+          });
+          for(const radius of [.22,.226,.273])ring(radius,.0016,radius>.25?.106:.1,tyre);
+        }else{
+          disc(a*(tractor?.94:1),width*.77,0,tyre);
+          for(const q of sides)ring(a*.81,a*.178,q*width*.245,tyre);
+          ring(.716*a,.004,off,tyre);
+          ring(.849*a,.004,off,tyre);
+          if(!tractor)for(let j=-2;j<=2;j++)disc(a+.0003,width*.131,j*width*.153,tyre);
+        }
         disc(a*.645,.034,off,bright);disc(a*.58,.036,off+.005,tractor?paint:black);
         ring(a*.609,.011,off+.021,steel);
         const heavy=tractor||truck||bus||trailer;
@@ -487,20 +504,24 @@ export function buildVehicle(key,moving=false,{wheels}={}){
                 });
               }
             }
-          }else for(let j=0;j<20;j++){
-            // Ten split pairs with a narrow slot between the two arms.
-            const angle=Math.floor(j/2)*pi/5+(j%2?.119:-.119);
+          }else for(let j=0;j<18;j++){
+            // Nine split pairs with a narrow slot between the two arms.
+            const angle=Math.floor(j/2)*2*pi/9-.034+(j%2?.135:-.135);
             surface(rim,8,8,(u,v)=>{
-              const r=.052+v*.141,t=angle+(u-.5)*(.236-.072*v-.028*Math.sin(v*pi));
-              const face=off+.03+.012*(1-v*v)-.006*(2*u-1)**4;
+              const r=.046+v*.159,t=angle+(u-.5)*(.272-.115*v-.022*Math.sin(v*pi));
+              const face=off+.035+.006*(1-v*v)-.012*(2*u-1)**4-.006*Math.sin(v*pi);
               return [x+r*Math.cos(t),a+r*Math.sin(t),z+s*face];
             });
           }
-          if(!alloys)disc(.06,.022,off+.034,rim);
-          disc(.036,.008,off+.046,black);
-          ring(.034,.003,off+.05,bright);
+          if(!alloys){
+            disc(.058,.022,off+.033,rim);
+            ring(.199,.004,off+.032,rim);
+            ring(.042,.003,off+.045,steel);
+          }
+          disc(.036,.008,off+(alloys?.046:.04),black);
+          ring(.034,.003,off+(alloys?.05:.044),bright);
           for(const t of sides){
-            const line=(p,q)=>rod([x+p[0]*t,a+p[1],z+s*(off+.052)],[x+q[0]*t,a+q[1],z+s*(off+.052)],.002,bright,6);
+            const line=(p,q)=>rod([x+p[0]*t,a+p[1],z+s*(off+(alloys?.052:.046))],[x+q[0]*t,a+q[1],z+s*(off+(alloys?.052:.046))],.002,bright,6);
             line([.014,.027],[0,.001]);line([.025,.016],[.012,-.024]);line([.012,-.024],[0,-.002]);
           }
         }

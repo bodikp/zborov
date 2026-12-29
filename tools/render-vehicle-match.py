@@ -16,6 +16,7 @@ choice = parser.add_mutually_exclusive_group(required=True)
 choice.add_argument("--camera", help="Asset-local camera ID from cameras.json")
 choice.add_argument("--frame", choices=["ro", "victoria", "side", "rear", "front", "rejha"], help="Legacy single-pose file")
 parser.add_argument("--native",action="store_true",help="Use the original image pixel grid")
+parser.add_argument("--cutout", action="store_true", help="Transparent background with road lighting retained")
 parser.add_argument("--paint",help="Six-digit sRGB enamel colour for this camera")
 parser.add_argument("--samples", type=int, default=48)
 parser.add_argument("--oidn", type=Path, help="Path to oidnDenoise for a guided linear HDR render")
@@ -126,6 +127,9 @@ if args.asphalt:
     tree.links.new(tex.outputs[0], bump.inputs["Height"])
     tree.links.new(bump.outputs[0], shader.inputs["Normal"])
 bpy.context.object.data.materials.append(road)
+if args.cutout:
+    bpy.context.object.visible_camera = False
+    scene.render.film_transparent = True
 
 bpy.ops.object.camera_add()
 cam = scene.camera = bpy.context.object

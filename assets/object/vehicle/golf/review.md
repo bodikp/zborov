@@ -19,7 +19,38 @@ comparisons:
 
 Compare the rounded headlight ends, narrow horizontal grille and wide red rear clusters. Use the ordinary 4199 mm body, excluding the longer GTI.
 
-## Lamp and body refinement
+## Cleaned front target
+
+The [cleaned cutout](../../../../evidence/collections/living-streets/fit-targets/golf-front-clean.png) is an AI edit of LS-GOLF-5K-01. Its alpha, changed highlights and glazing are the fitting target. The Lab retains the original photographic references. See [reproduction instructions](../../../../tools/vehicle-depth.md#fit-the-cleaned-golf-cutout).
+
+At the fixed 850 × 568 camera, mean absolute channel difference fell from 45.21 to 22.06 and outline IoU rose from 97.21% to 98.61%. The baseline is ea32b8ff with the previous 0.73 stop exposure. The revised render uses 1.41 stops. Both are four-sample guided Cycles cutouts. The remaining 1,572 missing and 1,903 excess pixels are excluded from colour means.
+
+| Rectangle | x, y, width, height | Earlier error | Revised error |
+| --- | --- | ---: | ---: |
+| Windscreen centre | 337, 117, 120, 65 | 52.12 | 9.25 |
+| Cowl | 295, 187, 282, 62 | 72.19 | 18.92 |
+| Near pillar and mirror | 193, 79, 113, 146 | 75.80 | 33.11 |
+| Bonnet | 447, 246, 158, 50 | 18.42 | 5.58 |
+| Front wheel and arch | 262, 297, 166, 223 | 41.02 | 20.61 |
+| Near lamp | 429, 296, 177, 92 | 30.35 | 25.84 |
+| Far corner | 747, 260, 50, 100 | 63.34 | 51.83 |
+| Grille | 604, 311, 152, 69 | 40.66 | 32.23 |
+
+An independent visual reviewer compared the error maps between iterations. The original high-contrast bands along the bottom of the windscreen largely disappeared. Narrower rear arches and tapered liners removed the shelf behind the rear wheel. Nine pairs of spokes are inferred from the cleaned image. The wheel covers still need stronger relief. Priorities for the next pass include the windscreen corners and surround, mirror trim, the overly bright far lens, and the lower intake extending through the painted lip. A different registration mark remains visible. No realism level follows from these fitting results.
+
+### Cross-check against original photographs
+
+These numbers compare the shared model with ea32b8ff on the unedited, native photo grids. The original masks are unchanged. The white car uses the revised wheel covers, the separate grey car retains its split alloys. Only the profile pose was refitted, reducing its control residual from 3.7 to 2.9 camera pixels.
+
+| Camera | Outline misses before → after | IoU | RGB before → after | Common RGB before → after |
+| --- | ---: | ---: | ---: | ---: |
+| Front | 171,630 → 98,165 | 98.44% | 35.75 → 30.36 | 35.67 → 30.13 |
+| Rear | 178,800 → 154,840 | 97.72% | 35.57 → 33.46 | 35.50 → 33.27 |
+| Profile | 104,253 → 109,544 | 95.96% | 40.92 → 39.75 | 40.90 → 39.77 |
+
+The strict comparison to ea32b8ff fails on the profile silhouette. All three common-pixel means improved. The grille improved from 38.02 to 26.32 and the rear lamp from 31.85 to 29.11. Original-photo errors increased at the near headlamp (22.52 → 28.77), windscreen (36.24 → 40.36), rear glass (38.75 → 43.43) and the grey car's front and rear wheels (35.21 → 36.47 and 37.55 → 39.67). These regions and the broken bumper seam near the headlamp still warrant inspection.
+
+## Lamp and body refinement at ea32b8ff
 
 All three original photograph masks are unchanged from 8389f3ee. The table reports native-resolution disagreement. Common RGB error uses only those pixels present in the photograph and in both versions of the mesh. The common means use the rounded greyscale maps.
 

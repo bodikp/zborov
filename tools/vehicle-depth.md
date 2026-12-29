@@ -110,4 +110,24 @@ The global mean weights every pixel equally. Small high-contrast parts can be wr
 
 The near headlamp and tail lamp rails were back-projected onto the two bumper surfaces and mirrored. Each uses a local UV grid, with separate materials for brake and reversing sections. Rebuild the 256 × 96 intensity fields with `python tools/vehicle-optics.py "$FRONT" "$REAR" > assets/vehicles/golf-optics.js`. These are sampled from the same public-domain photographs used for scoring, so the local results measure fit to those examples. They include photographed glints. Check the opposite housing and the switched lights in motion as well.
 
-A generative cleanup trial strongly suppressed branch reflections but also changed local brightness beyond the glass. No generated image is used as a target, silhouette or texture.
+### Fit the cleaned Golf cutout
+
+The AI cleanup of LS-GOLF-5K-01 removed the surroundings and most branch reflections. It also changed highlights and the contour. Use this as the front appearance target, including those changes. Keep the original survey images, paths and Lab comparisons intact for cross-checking. Only the front has a cleaned target.
+
+Run from the repository root with OIDN set as above. The cutout camera retains the road for lighting, but makes it invisible to the camera. The target is resampled once across its full frame, including the transparent margins. There is no crop, image alignment, histogram matching or post-render warp.
+
+```sh
+d=$(mktemp -d)
+node tools/export-vehicles.mjs "$d" --photo LS-GOLF-5K-01
+blender -b -t 4 --python-exit-code 1 -P tools/render-vehicle-match.py -- \
+  "$d/golf.glb" assets/object/vehicle/golf/cameras.json "$d/front.png" \
+  --camera front --cutout --samples 4 --paint e3e3dd --oidn "$OIDN"
+python tools/compare-vehicle-cutout.py \
+  evidence/collections/living-streets/fit-targets/golf-front-clean.png \
+  "$d/front.png" "$d/board.png" \
+  --region windshield 337 117 120 65 --region cowl 295 187 282 62 \
+  --region near-lamp 429 296 177 92 --region far-corner 747 260 50 100 \
+  --region front-wheel 262 297 166 223 --region grille 604 311 152 69
+```
+
+Inspect all three rows together. From top to bottom they show the cleaned image, render and colour error. Alpha of at least 128 defines each silhouette. Cyan marks missing pixels and orange marks excess. The greyscale map covers the intersection and measures mean absolute sRGB channel difference. The ten tiles printed at the end rank total error over the intersection to locate problem areas. A tile with a severe shape miss can have low RGB error, so check unmatched counts as well. The plate has synthetic lettering and the same lamp texture sources are used during fitting. No threshold here certifies realism.
