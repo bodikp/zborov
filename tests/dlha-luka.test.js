@@ -55,7 +55,14 @@ test('Both directions stay on the public path. Each stop stands on its rendered 
   assert(body.place(...route[0]));
   for(const [x,z] of [...route,...route.slice().reverse()]){
     const [a,,b]=body.eye;
-    body.move(x-a,z-b);
+    const steps=Math.ceil(Math.hypot(x-a,z-b)/.15);
+    for(let i=0;i<steps;i++){
+      const y=body.eye[1];
+      body.move((x-a)/steps,(z-b)/steps);
+      const [u,h,v]=body.eye;
+      assert(Math.abs(h-y)<.16,'step at '+[u,v]+' of '+(h-y));
+      assert.equal(h,support(u,v)+1.62);
+    }
     assert(Math.hypot(body.eye[0]-x,body.eye[2]-z)<.001,'obstruction at '+[x,z]);
   }
   model.dispose();

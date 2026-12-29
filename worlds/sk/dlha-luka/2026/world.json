@@ -15,7 +15,7 @@
       {"id":"kostolna","en":"Kostolná","sk":"Kostolná","at":[65,24.6],"look":[10,2,11]},
       {"id":"crossing","en":"Hlavná · Crossing","sk":"Hlavná · Priechod","at":[-4.6,-8.3],"look":[-14,1.6,-5.9]},
       {"id":"tower","en":"Tower approach","sk":"Pohľad na vežu","at":[-21,-33.5],"look":[-43,10,-91]},
-      {"id":"anna","en":"St Anne’s · Gate","sk":"Sv. Anna · Brána","at":[-36,-80.1],"look":[-53,10.7,-92]}
+      {"id":"anna","en":"St Anne’s · Gate","sk":"Sv. Anna · Brána","at":[-32.8,-77.8],"look":[-53,9,-92]}
     ]
   }],
   "defaults":{"year":2026,"button":"dlha-luka","landing":"panska","fallback":true,"collision":"packages/world/dlha-luka.js","composition":"assets/scenes/dlha-luka.js#compose","visitor":"apps/visitor/dlha-luka.js","start":"dlha-luka.html#panska"}
