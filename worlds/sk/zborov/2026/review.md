@@ -296,3 +296,10 @@ rating or the aerial evidence.
 The [matched views](../../../../research/rendering/g61.md) show continuous
 joints over the ramps at Podhradie 90 and Krátky rad 98. The approach
 surfaces still lack edge wear. The three raised corners in G60 remain.
+
+## G62 · Window reflections
+
+The [two matched controls](../../../../research/rendering/g62.md) show a
+small change in transmitted tint and reflected light. The repeated bright
+window surrounds at Krátky rad 98 stand out more. Glazing construction
+remains inferred unless a dated change specifies it.

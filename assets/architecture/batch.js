@@ -16,7 +16,7 @@ export function construction({exteriorFinishes}={}){
   // Raycaster.faceIndex, without splitting meshes or adding draw calls.
   let partId;
   function part(id){partId=id}
-  function quad(name,c,A,B,C,D,shade=1,along=null,metric=null,finishCoat){
+  function quad(name,c,A,B,C,D,shade=1,along=null,metric=null,finishCoat,interfaces=1){
     a.fromArray(A);b.fromArray(B).sub(a);n.fromArray(D).sub(a);
     n.crossVectors(b,n);
     if(n.lengthSq()<1e-13)return;
@@ -32,6 +32,7 @@ export function construction({exteriorFinishes}={}){
     let batch=groups.get(key);
     if(!batch)groups.set(key,batch={name,outside,positions:[],colors:[],uv:[],indices:[]});
     const {positions,colors,uv,indices}=batch,i=positions.length/3;
+    if(name==='glazing')(batch.interfaces??=[]).push(interfaces,interfaces,interfaces,interfaces);
     if(finishCoat||batch.plaster){
       const {ranges,exterior}=batch.plaster??={ranges:[],exterior:[]};
       if(ranges.at(-1)?.coat!==finishCoat)ranges.push({start:i,coat:finishCoat});
@@ -82,16 +83,29 @@ export function construction({exteriorFinishes}={}){
       }
       mesh.castShadow=mesh.receiveShadow=true;
       if(name==='glazing'){
+        g.setAttribute('glassInterfaces',new T.Uint8BufferAttribute(b.interfaces,1));
         Object.assign(m,{name:"glass",transparent:true,opacity:.26,depthWrite:false,roughness:.085,ior:1.52});
         m.userData.windowPane=true;
         // Straight alpha attenuates the transmitted tint. Specular light
         // from the surface must not be attenuated by that alpha again.
         m.onBeforeCompile=shader=>{
-          shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+          shader.vertexShader='attribute float glassInterfaces; varying float vInterfaces;\n'+
+            shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvInterfaces=glassInterfaces;');
+          shader.fragmentShader='varying float vInterfaces;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
             float glassCos=clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.);
             float grazing=pow(1.-glassCos,5.);
+            // Sum incoherent internal returns for parallel clear surfaces.
+            // Three already supplies one Fresnel factor in totalSpecular.
+            float reflectance=mix(pow((ior-1.)/(ior+1.),2.),1.,grazing);
+            float gain=vInterfaces/(1.+(vInterfaces-1.)*reflectance);
             diffuseColor.a=mix(diffuseColor.a,1.,grazing);
-            outgoingLight=totalDiffuse*(1.-grazing)+totalSpecular/max(.01,diffuseColor.a)+totalEmissiveRadiance;
+            float tint=diffuseColor.a*(1.-grazing);
+            if(vInterfaces>1.){
+              float reflected=gain*reflectance;
+              tint=.08*(1.-reflected);
+              diffuseColor.a=reflected+tint;
+            }
+            outgoingLight=(tint*totalDiffuse+gain*totalSpecular)/max(.01,diffuseColor.a)+totalEmissiveRadiance;
             #include <opaque_fragment>`);
         };
         mesh.castShadow=false;
@@ -114,9 +128,9 @@ export function partAt({object,faceIndex}){
 
 // Attach parts in the coordinate system of a wall, +z pointing outdoors.
 export function toolsFor(batch,point){
-  const quad=(m,c,A,B,C,D,s,metric,coat)=>batch.quad(m,c,point(...A),point(...B),point(...C),point(...D),s,null,metric,coat);
-  const pane=(m,c,x,y,z,w,h,s)=>quad(m,c,[x-w/2,y-h/2,z],[x+w/2,y-h/2,z],
-    [x+w/2,y+h/2,z],[x-w/2,y+h/2,z],s);
+  const quad=(m,c,A,B,C,D,s,metric,coat,interfaces)=>batch.quad(m,c,point(...A),point(...B),point(...C),point(...D),s,null,metric,coat,interfaces);
+  const pane=(m,c,x,y,z,w,h,s,interfaces)=>quad(m,c,[x-w/2,y-h/2,z],[x+w/2,y-h/2,z],
+    [x+w/2,y+h/2,z],[x-w/2,y+h/2,z],s,null,undefined,interfaces);
   function box(m,c,x,y,z,w,h,d){
     const row=t=>[[-1,1],[1,1],[1,-1],[-1,-1]].map(([i,j])=>point(x+i*w/2,t,z+j*d/2));
     const lo=row(y-h/2),hi=row(y+h/2);
