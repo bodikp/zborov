@@ -1,3 +1,4 @@
+import {inscription} from '../architecture/shop-stock.js';
 import {squareTrim} from './kosice-stucco.js';
 import {weathered} from '../architecture/wall-weathering.js';
 import {palaceFront} from './kosice-palace.js';
@@ -355,13 +356,32 @@ function streetFront(b,house){
   if(a.id==='ke-30'||a.id==='ke-32')streetEnd(b,a);
   const f=elevation(b,wall(a.x,a.z,a.angle)),u=w/2;
   if(['ke-30','ke-32','ke-34','ke-36','ke-38','ke-41'].includes(a.id))squareTrim(f,a);
+  // The street photographs support the sign positions and services.
+  // Use category words in place of tenant names.
+  if(a.id==='ke-36'){
+    inscription(f,'BAGETY',u+.681,3.45,.145,3.87,.437,0x842b19);
+    f.ring('metal',0x913928,u-1.436,3.428,.141,.282,.054,24);
+    for(let j=-1;j<=1;j++)f.strip('metal',0x8f3821,[u-1.56+j*.085,3.327],[u-1.467+j*.085,3.525],.147,.038);
+  }
+  if(a.id==='ke-38'){
+    f.box('joinery',0x242321,u,3.471,.151,w-.104,1.074,.342);
+    inscription(f,'ATELIÉR',u,3.387,.332,w*.68,.434,0xd3c5ac);
+    for(const t of [.016,.48,.694,.984])
+      f.box('joinery',0x2c2623,t*w,1.484,.13,.214,2.974,.291);
+  }
   if(a.id==='ke-41'){
+    inscription(f,'BANKA',u,3.626,.065,3.61,.437,0x234633);
+    for(let j=0;j<4;j++){
+      const x=(j+.5)*w/4;
+      f.box('standing',0x584335,x,3.307,.19,2.721,.083,.547);
+      if(j!==2)f.pane('boards',0x5f292a,x,.987,-.029,2.279,.207);
+    }
     // OSM 48911073. Two small projecting balconies on the diagonal,
     // between the broad Hlavná windows and the narrow return.
     const corner=[71.15,-52.28];
-    const side=frontage(b,{...house,line:[a.line[1],corner],bays:1,shops:1,
+    const side=frontage(b,{...house,trades:undefined,line:[a.line[1],corner],bays:1,shops:1,
       depth:6,pitch:12,balcony:true,sashWidth:1.12,recessed:true},a.id+'-corner');
-    const end=frontage(b,{...house,line:[corner,[93.36,-62.29]],bays:7,shops:6,
+    const end=frontage(b,{...house,trades:undefined,line:[corner,[93.36,-62.29]],bays:7,shops:6,
       depth:12,sashWidth:1.33,hoods:'flat',recessed:true},a.id+'-return');
     shopWindows(b,end);
     const face=elevation(b,wall(side.x,side.z,side.angle)),mid=side.width/2,v=y+a.storey;

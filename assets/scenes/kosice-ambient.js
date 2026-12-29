@@ -1,6 +1,8 @@
 // Sky visibility at street level. A single 25 cm sample grid follows the
 // oblique avenue, including the square. Leave sunlight to the shadow camera.
 import {DataTexture,RedFormat,LinearFilter,LinearMipmapLinearFilter,Float32BufferAttribute} from 'three';
+import {terraces} from '../../places/sk/localities/kosice/hlavna-fronts.js';
+import {wall} from '../architecture/stonework.js';
 import {houses} from '../../places/sk/localities/kosice/fronts.js';
 import {lawns,alzbetina,portalLamps,choirLamps,tramLamps} from '../../places/sk/localities/kosice/plan.js';
 import plan from '../../worlds/sk/kosice/2026/placements.json' with {type:'json'};
@@ -41,6 +43,18 @@ export function streetAmbient(park){
   }
   for(const outline of [...plan.beds.map(b=>b.outline),...Object.values(lawns),...plan.water])
     path(outline,1.15,.77);
+  // Project sky occlusion under terrace edges from the same local frame
+  // as the decks. The continuous platform at 22 has no seams between bays.
+  for(const {address,line:[[x,z],[X,Z]]} of plan.fronts){
+    if(!terraces[address])continue;
+    const axis=wall(x,z,Math.atan2(Z-z,X-x));
+    const edge=(a,b,c,d)=>path([[a,b],[c,b],[c,d],[a,d]].map(([u,v])=>{
+      const [x,,z]=axis(u,0,v);
+      return [x,z];
+    }),.93,.92);
+    if(address==='22')edge(.975,.914,12.665,4.206);
+    else for(const [u,v] of terraces[address])edge(u-1.39,v-1.27,u+1.39,v+1.27);
+  }
   for(const pt of [...plan.lamps,...portalLamps,...tramLamps,...choirLamps])shade(pt,pt,.92,.95);
   for(const {position:{x,z}} of park.children){
     shade([x,z],[x,z],5.2,.63);

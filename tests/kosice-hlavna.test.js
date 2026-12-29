@@ -360,3 +360,51 @@ test('Hlavná 22 has four pairs of windows on both upper storeys',async()=>{
     }
   }
 });
+
+test('shopfronts have a continuous aluminium band, peaked hood or full timber fascia as photographed',async()=>{
+  const {construction}=await import('../assets/architecture/batch.js');
+  const {buildFront}=await import('../assets/architecture/townhouse.js');
+  const {Group,Raycaster}=await import('three');
+  for(const address of ['55','57','85']){
+    const spec=streetSpec(plan.fronts.find(r=>r.address===address));
+    const [[x,z],[X,Z]]=spec.line,w=Math.hypot(X-x,Z-z);
+    const b=construction();
+    buildFront(b,{...spec,line:[[0,0],[w,0]],base:0});
+    const group=b.finish(new Group());
+    try{
+      const hit=(u,y)=>new Raycaster(new Vector3(u,y,2),new Vector3(0,0,-1)).intersectObject(group)[0];
+      const head=spec.ground-1.07;
+      if(address==='57'){
+        // The central crest projects above the sides of the swept hood.
+        const mid=w*spec.shopEdges[1]/2;
+        assert.ok(hit(mid,head+.32).point.z>.37);
+        assert.ok(hit(mid+2,head+.32).point.z<.3);
+      }else{
+        for(let i=1;i<spec.shops;i++){
+          const face=hit(w*i/spec.shops,head+.26);
+          assert.match(face.object.name,address==='55'?/metal/:/joinery/);
+          assert.ok(face.point.z>.16);
+        }
+      }
+      assert.ok(group.children.every(o=>o.geometry.attributes.position.array.every(Number.isFinite)));
+    }finally{group.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})}
+  }
+});
+
+test('the weathered street keeps double glazing on display units and the original sash treatment above',async()=>{
+  const {construction}=await import('../assets/architecture/batch.js');
+  const {buildFront}=await import('../assets/architecture/townhouse.js');
+  const {weathered}=await import('../assets/architecture/wall-weathering.js');
+  const {Group}=await import('three');
+  const spec=streetSpec(plan.fronts.find(row=>row.address==='106'));
+  const batch=construction();
+  const a=buildFront(weathered(batch),{...spec,base:0});
+  const group=batch.finish(new Group());
+  try{
+    const glass=group.children.find(o=>o.material.userData.windowPane);
+    const {position,glassInterfaces}=glass.geometry.attributes;
+    assert.deepEqual(new Set(glassInterfaces.array),new Set([1,4]));
+    for(let i=0;i<position.count;i++)
+      assert.equal(glassInterfaces.getX(i),position.getY(i)<a.ground?4:1);
+  }finally{group.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})}
+});

@@ -1,7 +1,7 @@
 import {fountainGarden,slattedBench} from './kosice-park.js';
 // 2026 extension. The comparison scene keeps its original extent and camera set.
 import {formalBed} from '../vegetation/formal-bed.js';
-import {observed,mappedLevels} from '../../places/sk/localities/kosice/hlavna-fronts.js';
+import {observed,mappedLevels,terraces as tables} from '../../places/sk/localities/kosice/hlavna-fronts.js';
 import {streetBays,churchFront} from './kosice-bays.js';
 import {gatePaving,lowerGate} from './kosice-gate.js';
 import {zodiacFountain} from './kosice-zodiac.js';
@@ -194,25 +194,40 @@ function streets(b,spray,zodiac){
 // Dated terrace photographs constrain the presence of seating only.
 // Keep the centreline of the pedestrian route and mapped rails open.
 function terraces(b){
-  const tables={
-    24:[[3,3],[6,3]],58:[[10,8],[14,8]],77:[[3,3],[7,3]],
-    79:[[3,4],[7,4],[11,4]],80:[[4,3],[8,3],[12,3]],
-    82:[[3,3],[7,3]],85:[[3,4],[7,4],[11,4]],95:[[2,6]],
-    97:[[6,6]],101:[[6,6]],104:[[6,8]]
-  };
   for(const {address,line:[[x,z],[X,Z]]} of plan.fronts){
     if(!tables[address])continue;
     const axis=wall(x,z,Math.atan2(Z-z,X-x));
     b.part('sk.kosice.hlavna.terrace.'+address);
+    // KE-WM-20756879 shows three touching parasols at 22. Keep the
+    // seating on one platform with a clear longitudinal path outside.
+    if(address==='22'){
+      const frame=(u,h,v)=>{
+        const [X,,Z]=axis(u,0,v);
+        return [X,streetLevel(Z)+h,Z];
+      };
+      const deck=elevation(b,frame);
+      deck.box('boards',0x503b2b,6.82,.016,2.56,11.69,.138,3.292);
+      for(let j=-40;j<=40;j++)deck.box('boards',j%2?0x836348:0x90694c,
+        6.82+j*.144,.094,2.56,.138,.026,3.292);
+      for(const [i,u] of [1.98,5.107,8.532,11.66].entries()){
+        deck.box('boards',0x48392d,u,.369,4.021,1.814,.578,.352);
+        for(let k=0;k<5;k++)
+          deck.box('boards',0x77543c,u,.159+.113*k,4.208,1.844,.102,.047);
+        for(const s of [-1,1])deck.box('metal',0x42372c,u+s*.748,.383,4.241,.053,.568,.027);
+        bed(b,(x,y,z)=>frame(u+x,.649+y*.733,4.025+z*.65),'ke-22-box-'+i,'bank',{shoots:154});
+      }
+    }
     for(const [u,d] of tables[address]){
       const level=streetLevel(axis(u,0,d)[2]);
       const frame=(a,h,c)=>axis(a+u,h+level,c+d);
       const f=elevation(b,frame);
-      f.box('boards',0x544337,0,.019,0,2.78,.14,2.54);
-      for(let j=-9;j<=9;j++)f.box('boards',j%2?0x84644a:0x795941,j*.145,.092,0,.14,.022,2.54);
+      if(address!=='22'){
+        f.box('boards',0x544337,0,.019,0,2.78,.14,2.54);
+        for(let j=-9;j<=9;j++)f.box('boards',j%2?0x84644a:0x795941,j*.145,.092,0,.14,.022,2.54);
+      }
       seats(b,frame,0);
       if(!['24','85','97'].includes(address))
-        canopy(f,0,address==='101'?0xe5bd6b:0xf8eed7);
+        canopy(f,0,address==='22'?0xd8b48b:address==='101'?0xe5bd6b:0xf8eed7);
       for(const s of [-1,1]){
         f.box('ceramic',0xeee4d4,.39*s,.946,.19,.085,.131,.084);
         f.box('metal',0xbcc2bb,.39*s,.883,.19,.145,.012,.135);

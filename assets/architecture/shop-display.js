@@ -1,3 +1,5 @@
+import {merchandise,tradeLettering} from './shop-stock.js';
+import {coffeeHouse,ribbonFront,sweptFront} from './shop-joinery.js';
 import {letters} from './metal-letters.js';
 import {turn} from './stonework.js';
 
@@ -7,10 +9,11 @@ export const displayDepth=1.58;
 const wood=0x876041,brass=0xc2a369;
 const covers=[0xa2523c,0xb79966,0x3a6260,0x5c4a45,0xe0d2ac,0x6b7b8a];
 
-export function shopDisplay(batch,f,x,width,height,door,seed,front){
+export function shopDisplay(batch,f,x,width,height,door,seed,front,trade){
   const {pane,box}=f,w=width,top=height*.75,low=height*.14;
   const back=.015-displayDepth;
-  const style=seed%4;
+  const style=trade==='gallery'?1:seed%4;
+  if(trade==='coffee')front='cafe';
   const stain=[0x513a35,0x475750,0x7b5a4b,0x46525d][style];
   // Inside corners, skirting, transom and the seam below the counter.
   pane('boards',stain,x,height/2,back,w+.12,height,[.24,.31,.69,.51]);
@@ -24,6 +27,13 @@ export function shopDisplay(batch,f,x,width,height,door,seed,front){
     box('joinery',0x352e25,x+s*w*.49,height/2,-.71,.08,height,1.56);
   }
   if(door){
+    // A narrow display beside a glazed entrance.
+    if((trade==='gold'||trade==='photo')&&w>1.95){
+      const u=x-w*.235;
+      box('boards',stain,u,.438,-.529,w*.424,.877,.738);
+      box('boards',0xd7c5a4,u,.892,-.529,w*.428,.031,.752);
+      merchandise(batch,f,u,w*.423,top,.91,trade,seed);
+    }
     // Return glass in a second pair of leaves beyond the entry mat.
     box('boards',0x373236,x,.086,-.54,w*.82,.028,.75);
     for(const s of [-1,1]){
@@ -41,6 +51,7 @@ export function shopDisplay(batch,f,x,width,height,door,seed,front){
   const blind=.12+.09*(seed%5);
   pane('boards',0xb3a38a,x,top-blind/2,-.184,w*.94,blind,[.6,.65,.41,.42]);
   box('metal',0x4c4943,x,top-blind,-.184,w*.94,.031,.036);
+  if(trade&&merchandise(batch,f,x,w,top,counter,trade,seed))return;
   if(front==='office'){
     // Freestanding information sheets behind the lower band of film.
     for(const sign of [-1,1]){
@@ -138,7 +149,7 @@ export function shopOpening(a,i,n,stride){
   const regular=Math.min(stride*.76,3.45);
   if(!style||a.arcade||a.archBays?.includes(i))return {door,ww:regular};
   const narrow=style==='plain'||style==='office';
-  const width=a.shopWidths?.[i]??(narrow?Math.min(stride*.58,door?1.98:2.45):regular);
+  const width=a.shopWidths?.[i]??(style==='ribbon'?stride-.458:narrow?Math.min(stride*.58,door?1.98:2.45):regular);
   const ww=Math.min(stride-.43,width);
   const hh=a.ground-(narrow?1.31:style==='cafe'?.86:1.07);
   return {door,ww,hh};
@@ -148,11 +159,18 @@ export function shopOpening(a,i,n,stride){
 // Project the light housings well above the pedestrian envelope.
 export function shopFascia(f,a,i,x,w,h,door){
   const style=a.shopfront;
-  if(style==='plain'||style==='gallery')return;
+  const trade=a.trades?.[i];
+  if(style==='inset'||trade==='bank')return;
+  if(style==='ribbon'||style==='coffeehouse'){
+    if(i===0)(style==='ribbon'?ribbonFront:coffeeHouse)(f,a);
+    return;
+  }
+  if(style==='swept')return sweptFront(f,a,x,w,h,door);
+  if((style==='plain'||style==='gallery')&&!trade)return;
   const timber=style==='timber',office=style==='office',cafe=style==='cafe';
-  if((cafe||office)&&door)return;
+  if((cafe||office)&&door&&!trade)return;
   const y=h+(office?.51:.33),span=w+(timber?.48:.22);
-  if(timber&&!door&&(i+a.seed)%3===1){
+  if(timber&&!trade&&!door&&(i+a.seed)%3===1){
     // A recessed timber fanlight where a run of shop windows continues.
     f.box('joinery',a.joinery,x,h+.251,.101,span,.478,.171);
     for(let j=-2;j<=2;j++){
@@ -178,7 +196,12 @@ export function shopFascia(f,a,i,x,w,h,door){
     }
   }
   // Unbranded signs. Repeat a simple motif only across the same premises.
-  const ink=timber?0xe6c78a:0xf6efdb;
+  if(trade){
+    const index=a.trades.slice(0,i).filter(item=>item===trade).length;
+    tradeLettering(f,trade,x,y,.286,span,colour,index);
+    if(!office)return;
+  }
+  const ink=timber?0xe6c78a:(colour>>16)>196?0x533c21:0xf6efdb;
   if(door){
     // A generic entry marker, with no claim about a specific tenant.
     const size=Math.min(.214,w/6);
@@ -195,6 +218,7 @@ export function shopFascia(f,a,i,x,w,h,door){
       f.pane('metal',ink,x+s*w*.31,y-h*.61,-.021,.083,.19);
     }
   }
+  if(trade)return;
   if(cafe){
     f.ring('ceramic',ink,x,y,.281,.109,.021,16);
     f.ring('ceramic',ink,x+.128,y,.282,.048,.018,10);

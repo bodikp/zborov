@@ -1,3 +1,4 @@
+import {shopAwning} from './shop-stock.js';
 import {displayDepth,shopDisplay,shopOpening,shopFascia} from './shop-display.js';
 import {numberPlate,tradeSign} from './street-details.js';
 import {reveals,curtains} from './reveals.js';
@@ -400,7 +401,7 @@ export function buildFront(batch,spec,facade){
       const shop=retail?lining:f;
       if(retail){
         shopHoles.push({x,y:hh/2,w:ww+.12,h:hh});
-        shopDisplay(batch,f,x,ww,hh,door,seed+i,a.shopfront);
+        shopDisplay(batch,f,x,ww,hh,door,seed+i,a.shopfront,a.trades?.[i]);
         shop.box('joinery',shadow,x,hh*.968,.208,ww,.068*hh,.115);
       }else{
         shop.box('joinery',shadow,x,hh*.5,.09,ww+.24,hh,.22);
@@ -444,12 +445,17 @@ export function buildFront(batch,spec,facade){
       if(a.shopfront)shopFascia(f,a,i,x,ww,hh,door);
       else if(!door||!a.doorFrame)box('boards',sign,x,hh+.29,.17,ww+.34,.48,.24);
       if(inset){
-        shop.pane('glazing',retail?0x414f52:0x89989a,x,hh*.54,.278,ww*.94,hh*.795);
+        // Modern display units use the four-interface glazing model.
+        const interfaces=retail&&a.shopfront?4:1;
+        shop.pane('glazing',retail?0x414f52:0x89989a,x,hh*.54,.278,ww*.94,hh*.795,1,interfaces);
         if(door)box('bandStone',0x908477,x,.072,.31,ww+.13,.051,.59);
       }
       if(a.awning&&!door){
-        f.quad('render',a.awning,[x-ww/2,2.42,1.44],[x+ww/2,2.42,1.44],[x+ww/2,2.96,.22],[x-ww/2,2.96,.22]);
-        pane('render',a.awning,x,2.34,1.44,ww,.17);
+        if(a.trades)shopAwning(f,x,ww,a.awning);
+        else{
+          f.quad('render',a.awning,[x-ww/2,2.42,1.44],[x+ww/2,2.42,1.44],[x+ww/2,2.96,.22],[x-ww/2,2.96,.22]);
+          pane('render',a.awning,x,2.34,1.44,ww,.17);
+        }
       }
     }else if(door){
       box('joinery',shadow,x,1.57,.14,1.62,3.14,.27);

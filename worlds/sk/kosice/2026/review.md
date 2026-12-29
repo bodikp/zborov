@@ -65,3 +65,7 @@ Compare the light visitor at `#fontana-znameni` with KE-WM-198205014. The stop n
 Compared ten positions in the light visitor against 9457824d, including temporary walkable views at 30, 32, 34, 36, 41, 22, 85 and 90. They share the same positions across revisions, without a photographic fit. The close view at 36 exposed crowded paired sills. The spacing test also checks 38. At 34 the brackets and rails now span both balcony levels. At 41 compare the broad four-light frames with KE-WM-48788481. At 22 check the paired openings against KE-WM-20756879.
 
 Use the visitor stops `#ke-108` and `#ke-115` for the corner display and the three arches over one balcony. The turret, reliefs and frame profiles are still approximate. The far street beyond the turret has an open background. The shops still repeat, particularly near the southern end.
+
+## Shopfronts · builder inspection
+
+Compared fifteen street views in the software light profile against 60e03e56. The first pass repeated books, lamps and separate signs where 55 and 85 have continuous fronts. Check the fascia over the piers and the centre of the timber hood at 57. At 22 look along the outside of the planted terrace for the clear route. At 106 compare the suspended notices and recessed shop door with KE-WM-43763532. At 32–38 check the green signboards, changes in opening width and the full black surround. These are unfitted comparisons. Stock, colours and generic lettering are approximate. The shops are shallow displays. Check glazing on a device with street reflections enabled before judging realism.
