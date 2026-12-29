@@ -273,3 +273,46 @@ test('a wide service passage gets solid rising braces on the outer face of both 
     group.children.forEach(m=>{m.material.dispose();m.geometry.dispose()});
   }
 });
+
+test('modern balcony returns close the sides and privacy ribs sit behind clear glass',()=>{
+  const house=resolveHouse({template:'gallery',width:13,depth:10},{year:2026,id:'gallery-test'});
+  const batch=construction();
+  const {eave}=buildHouse(batch,house);
+  const group=batch.finish(new T.Group());
+  group.updateMatrixWorld();
+  const level=(eave-.16)/2,edge=house.parts.balcony*house.width/2;
+  const hit=(origin,direction)=>new T.Raycaster(new T.Vector3(...origin),new T.Vector3(...direction)).intersectObject(group);
+  for(const s of [-1,1]){
+    const rail=hit([s*(edge+.2),level+.525,5+.536+1.038/18],[-s,0,0]);
+    assert(Math.abs(rail[0].point.x-s*edge)<.015);
+    const plate=hit([s*edge,level+1.025,5.09],[0,0,-1]);
+    assert.equal(plate[0].object.name,'Regional · enamel');
+  }
+  const underside=hit([.11,level-.25,5.48],[0,1,0]);
+  assert(Math.abs(underside[0].point.y-level+.078)<1e-5);
+  const backing=group.getObjectByName('Regional · glass').geometry.attributes.position;
+  let ribs=0;
+  for(let i=0;i<backing.count;i+=4){
+    if(Math.abs(backing.getZ(i)-5.099)>.0001||Math.abs(backing.getZ(i+1)-5.103)>.0001)continue;
+    const x=(backing.getX(i)+backing.getX(i+1))/2;
+    const y=.72*backing.getY(i)+.28*backing.getY(i+2);
+    const layers=hit([x,y,5.2],[0,0,-1]);
+    if(layers[0].object.name!=='Regional · glazing')continue;
+    assert.equal(layers[1].object.name,'Regional · glass');
+    assert(Math.abs(layers[0].point.z-layers[1].point.z-.011)<.0001);
+    ribs++;
+  }
+  assert(ribs>10);
+  group.children.forEach(m=>{m.material.dispose();m.geometry.dispose()});
+});
+
+test('a narrow shed entrance has one boarded leaf without a residential door light',()=>{
+  const batch=construction();
+  buildHouse(batch,resolveHouse({template:'tool-shed',width:3.5,depth:5},{year:2026,id:'tool-test'}));
+  const group=batch.finish(new T.Group());
+  assert(!group.getObjectByName('Regional · glazing'));
+  const hits=new T.Raycaster(new T.Vector3(.025,1.17,3),new T.Vector3(0,0,-1)).intersectObject(group);
+  assert.equal(hits[0].object.name,'Regional · joinery');
+  assert(hits.some(h=>h.object.name==='Regional · upright'));
+  group.children.forEach(m=>{m.material.dispose();m.geometry.dispose()});
+});
