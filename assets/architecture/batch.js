@@ -131,14 +131,21 @@ export function toolsFor(batch,point){
   const quad=(m,c,A,B,C,D,s,metric,coat,interfaces)=>batch.quad(m,c,point(...A),point(...B),point(...C),point(...D),s,null,metric,coat,interfaces);
   const pane=(m,c,x,y,z,w,h,s,interfaces)=>quad(m,c,[x-w/2,y-h/2,z],[x+w/2,y-h/2,z],
     [x+w/2,y+h/2,z],[x-w/2,y+h/2,z],s,null,undefined,interfaces);
-  function box(m,c,x,y,z,w,h,d){
+  function block(m,c,x,y,z,w,h,d,longGrain){
     const row=t=>[[-1,1],[1,1],[1,-1],[-1,-1]].map(([i,j])=>point(x+i*w/2,t,z+j*d/2));
     const lo=row(y-h/2),hi=row(y+h/2);
+    // Project along the member after applying its placement and slope.
+    // An end face still uses the ordinary planar projection.
+    const axis=w>=h&&w>=d?0:h>=d?1:2;
+    const along=longGrain?[lo[1],hi[0],lo[3]][axis].map((v,i)=>v-lo[0][i]):null;
     for(let k=0;k<4;k++){
       const j=(k+1)%4;
-      batch.quad(m,c,lo[k],lo[j],hi[j],hi[k],.77);
+      batch.quad(m,c,lo[k],lo[j],hi[j],hi[k],.77,axis===(k%2?0:2)?null:along);
     }
-    batch.quad(m,c,...hi);batch.quad(m,c,...lo.reverse());
+    batch.quad(m,c,...hi,1,axis===1?null:along);
+    batch.quad(m,c,...lo.reverse(),1,axis===1?null:along);
   }
-  return {quad,pane,box};
+  const box=(m,c,x,y,z,w,h,d)=>block(m,c,x,y,z,w,h,d,false);
+  const member=(m,c,x,y,z,w,h,d)=>block(m,c,x,y,z,w,h,d,true);
+  return {quad,pane,box,member};
 }

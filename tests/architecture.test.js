@@ -553,3 +553,14 @@ test('a dated porch uses the existing house and keeps a clear path to the door',
   assert.equal(doors[0].drive,false);
   assert.equal(resolveHouse(plan,{year:1955,id:'another'}).parts.canopy,false);
 });
+
+test('a pitched timber member projects its grain along the rail and upright',()=>{
+  const quads=[];
+  const t=frame({quad:(...args)=>quads.push(args)},(x,y,z)=>[z,y+.2*x,-x]);
+  t.member('weatherboard',0x866252,0,0,0,2,.1,.12);
+  t.member('weatherboard',0x866252,0,0,0,.12,1,.12);
+  assert.deepEqual(quads[0][7],[0,.4,-2]);
+  assert.equal(quads[1][7],null);
+  assert.deepEqual(quads[6][7],[0,1,0]);
+  assert.equal(quads[10][7],null);
+});

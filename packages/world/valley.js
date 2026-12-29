@@ -9,7 +9,7 @@ import {simpleBuilding} from '../../assets/architecture/simple-building.js'
 import {roofPatch} from '../../assets/architecture/components.js'
 import {fronts} from './geo/fronts.js'
 import {wayside} from '../../assets/architecture/wayside.js'
-import {construction} from '../../assets/architecture/batch.js'
+import {construction,toolsFor} from '../../assets/architecture/batch.js'
 import {familyById,coverings} from '../../assets/architecture/catalog.js'
 import {propertyNetwork,paintCourts} from './propertyNetwork.js'
 import {regionalBuilder} from './regional.js'
@@ -85,14 +85,20 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
   const solids=[],fences=[],roofs=[],accepted=[],groves=[]
   landmarks(maps,layer,solids,now)
   const work=painter(maps,local,fences,'Crossings'),deck=work.block
+  const historicFinishes=!now&&typeof window!=='undefined'&&!maps.surveyOnly?finishLibrary():null
+  const carpentry=now?null:construction()
+  const timber=carpentry&&toolsFor(carpentry,work.xyz)
   for(const [j,[u,v,c,d,w]]of crossings.entries()){
 
     let s=span(u,v,c,d,now?w/Math.sqrt(1.02802445**2+.01115528**2):w,year)
     s.id=now?crossings[j][5]:'old-'+j
     if(now)work.trace(s.id)
-    work.world(s.x,s.z,s.y,s.a,now?s.rise:0)
+    work.world(s.x,s.z,s.y,s.a,s.rise)
     let concrete=now&&s.w>3,n=Math.ceil(s.len/(concrete?2.5:.36))
-    const item=(x,y,z,l,h,b,m,col,collide=false)=>deck(m,col,x,y+(now?0:x*s.rise),z,l,h,b,0,collide)
+    // The same continuous grade drives the deck, rail ends and support.
+    const item=(x,y,z,l,h,b,m,col)=>timber
+      ?timber.member('weatherboard',col,x,y,z,l,h,b)
+      :deck(m,col,x,y,z,l,h,b,0,false)
     for(let i=0;i<n;i++)item(s.len*((i+.5)/n-.5),-.088,0,s.len/n-.005,.177,s.w,concrete?'stone':'oak',concrete?0x8a8982:i%3?0xb79a72:0x93724d)
     if(concrete){
       const lane=crossings[j][6]/1.028085
@@ -116,11 +122,12 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
       for(let i=0;i<4;i++)item((i-1.5)*rail/4,y,z,rail/4+.017,y<0?.29:.085,.13,m,f)
      }
      for(let i=0;i<=12;i++)item(rail*(i/12-.5),.36,z,.16,1.45,.15,m,f)
-     for(let i=0;i<6;i++)work.rect(rail*((i+.5)/6-.5),.53+(now?0:s.rise*s.len*((i+.5)/6-.5)),z,rail/6,1.06,.126)
+     for(let i=0;i<6;i++)work.rect(rail*((i+.5)/6-.5),.53,z,rail/6,1.06,.126)
      for(let x of [-s.len*.18,s.len*.18])item(x,-1.57,z*.87,.34,2.83,.44,concrete?'stone':m,f)
     }
   }
-  work.finish()
+  if(carpentry)carpentry.finish(local,historicFinishes,{label:'Crossings'})
+  else work.finish()
   let building=painter(maps,local,solids,'Farmsteads'),fine=painter(maps,local,fences,'Joinery')
   const amber=[0xebe0c6,0xc8c2ac,0xd6c7b2,0xd5ba98,0xb6aa93,0xe7e1d4,0xecce9f],rooftone=[0x604f40,0x786c5b,0x66584b,0x755845,0x594e43]
   const roads=roadSegments(layout.r)
@@ -321,7 +328,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
   const regionalMeshes=[]
   if(architecture.length){
     const live=typeof window!=='undefined'&&!maps.surveyOnly
-    const parts=assembly.layer(undefined,null,{parent:local,batch:regionalBatch,finish:live?finishLibrary(true):null})
+    const parts=assembly.layer(undefined,null,{parent:local,batch:regionalBatch,finish:historicFinishes??(live?finishLibrary(true):null)})
     for(const mesh of parts.children){
       regionalMeshes.push(mesh)
       if(coverings.includes(mesh.name.split(' · ')[1]))roofs.push(mesh)
@@ -436,7 +443,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
      plants.draw(camera,(settings.pixelsHigh||720)*camera.projectionMatrix.elements[5]/2,{},settings.software)
    }
    // Historical shells have their own paint and roofs, with live light.
-   const finishes=finishLibrary()
+   const finishes=historicFinishes
    layer.forEach((group,i)=>group.traverse(mesh=>{
     if(!mesh.isMesh||!(mesh.geometry.userData.plaster||mesh.name.endsWith(' · metal')))return
     pigment(mesh)
