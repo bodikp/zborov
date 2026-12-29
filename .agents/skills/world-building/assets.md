@@ -25,7 +25,7 @@ Each asset or distinct state owns a [selection](discovery.md#selection-for-an-as
 
 ## Materials
 
-A shared finish describes how a surface is made and responds to light. A particular stain, repair, faded paint or patch of missing plaster belongs to the dated surface carrying it. Inspect the Materials Lab, the actual component binding, UVs, light and contact first.
+A shared finish describes how a surface is made and responds to light. A particular stain, repair, faded paint or patch of missing plaster belongs to the dated surface carrying it. Inspect the Materials Lab, the actual component binding, UVs, light and contact first. For image-generated finishes, see [generating and testing aligned material maps](photorealism.md).
 
 | If you see | Check |
 | --- | --- |
