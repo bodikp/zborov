@@ -24,7 +24,7 @@ function facets(pattern){
 }
 // Five-door Type 5K. Body stations in metres, +X forward. LS-GOLF-ROME
 // constrains the doors and glazing. Both ends follow LS-GOLF-5K-01/02.
-export function golfBody({rightHandDrive,estatePlate,material,surface,box,oval,rod,action,release,steering,
+export function golfBody({privacyGlass,rightHandDrive,estatePlate,material,surface,box,oval,rod,action,release,steering,
   paint,glass,black,bright,steel,lamp,red,orange,seat,f,b,r}){
   const sides=[-1,1],mix=(a,b,t)=>a+(b-a)*t;
   const clip=t=>Math.max(0,Math.min(1,t));
@@ -43,6 +43,18 @@ export function golfBody({rightHandDrive,estatePlate,material,surface,box,oval,r
   doorGlass.opacity=.67;
   doorGlass.color.setHex(0x343e39);
   doorGlass.ior=1.32;
+  const surround=privacyGlass?material('black window surround',0x08090c,.32,.98):black;
+  let quarter;
+  if(privacyGlass){
+    doorGlass.color.setHex(0x0a1711);
+    doorGlass.ior=1.45;
+    doorGlass.opacity=.69;
+    quarter=doorGlass.clone();
+    quarter.name='smoked quarter glass';
+    quarter.color.setHex(0x060909);
+    quarter.metalness=.92;
+    quarter.opacity=.94;
+  }
   const sill=.195;
   const belt=x=>.997-.019*x;
   const front=.814,rear=-1.722;
@@ -160,13 +172,23 @@ export function golfBody({rightHandDrive,estatePlate,material,surface,box,oval,r
       const pane=(u,v,off=0)=>side(s,mix(aft?jamb(v):pillar(v),aft?pillar(v):head(v),u),v,off);
       const header=u=>aft?.092*(1-u)**2+.035:.035*(1-u)**3;
       surface(paint,26,4,(u,v)=>pane(u,1-v*header(u),.004));
-      surface(doorGlass,26,18,(u,v)=>pane(u,v*(1-header(u))));
+      // Keep the fixed quarter divider nearly vertical as the jamb curves.
+      const divider=v=>Math.max(.055,(-1.002-jamb(v))/(pillar(v)-jamb(v)));
+      const windowPoint=(u,v)=>pane(u,v*(1-header(u)));
+      if(quarter&&aft){
+        surface(quarter,6,18,(u,v)=>windowPoint(u*divider(v),v));
+        surface(doorGlass,20,18,(u,v)=>windowPoint(mix(divider(v),1,u),v));
+      }else surface(doorGlass,26,18,windowPoint);
       for(const t of [0,1]){
-        const thickness=aft===Boolean(t)?.039:.019;
-        surface(black,3,18,(u,v)=>pane(t+(t?-1:1)*thickness*u,v,.003));
+        const atPillar=aft===Boolean(t);
+        const thickness=atPillar ? (privacyGlass && aft ? .14 : .039) : .019;
+        surface(surround,3,18,(u,v)=>pane(t+(t?-1:1)*thickness*u,v,.003));
         line(u=>pane(u,t*(1-header(u))),.009);
       }
-      if(aft)line(v=>pane(.223,v*(1-header(.223)),.004),.011);
+      if(aft)line(v=>{
+        const u=quarter?divider(v):.223;
+        return pane(u,v*(1-header(u)),.004);
+      },.011,surround);
       const x=aft?-1.008:-.106,y=belt(x)-.114,z=breadth(x,y);
       oval(x,y,s*z,.111,.037,.009,steel);
       box(x,y+.009,s*(z+.017),.195,.031,.041,paint,.015);

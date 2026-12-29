@@ -117,6 +117,16 @@ if two_tone or backdrop == 'pale-wall':
         bounce.location.z=1.8
         bounce.scale.y=0.32
         bounce.data.materials.append(strip)
+        # Upper storey reflected in the sloped side glass, above the
+        # pavement strip. Both cards affect reflections only.
+        upper=bounce.copy()
+        upper.data=bounce.data.copy()
+        bpy.context.collection.objects.link(upper)
+        upper.location=(-.38,-2.5,3.97)
+        upper.scale=(1.15,1.32,1)
+        facade=wall.copy()
+        facade.node_tree.nodes.get('Emission').inputs['Strength'].default_value=12
+        upper.data.materials[0]=facade
         ledge=1.35
         bpy.ops.mesh.primitive_plane_add(size=2,location=(0,3.94,ledge/2),rotation=(math.pi/2,0,0))
         low=bpy.context.object

@@ -18,7 +18,7 @@ const stats={};
 for(const [id,v] of Object.entries(views)){
   const subject=subjects[v.source];
   if(!subject)continue;
-  const variant=JSON.stringify([subject.wheels,subject.rightHandDrive]);
+  const variant=JSON.stringify([subject.wheels,subject.rightHandDrive,subject.privacyGlass]);
   if(!models.has(variant)){
     const car=vehicle(key,true,subject);
     car.updateMatrixWorld(true);

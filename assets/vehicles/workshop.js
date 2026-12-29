@@ -11,11 +11,13 @@ import {wheelId,roadFilm} from './fleet.js';
 import {types} from './types.js';
 
 const pi=Math.PI, sides=[-1,1], V=p=>new T.Vector3(...p);
-export function buildVehicle(key,moving=false,{wheels,rightHandDrive=false}={}){
+export function buildVehicle(key,moving=false,{wheels,privacyGlass=false,rightHandDrive=false}={}){
   const {L,W,H,B,O,r,R,type,color}=types[key],l=L/2,w=W/2,f=l-O,b=f-B;
   const root=new T.Group();root.name=key;
   function material(name,color,roughness=.46,metalness=.1){
     const props={name,color,roughness,metalness,side:T.DoubleSide};
+    if(key==='golf'&&wheels==='split-five'&&name==='tyres')
+      return new T.MeshPhysicalMaterial({...props,specularIntensity:.24});
     if(key==='carriage'&&name==='enamel')
       return new T.MeshPhysicalMaterial({...props,clearcoat:.62,clearcoatRoughness:.252});
     if((key==='octavia'||key==='golf')&&name==='enamel')
@@ -374,7 +376,7 @@ export function buildVehicle(key,moving=false,{wheels,rightHandDrive=false}={}){
   const satin=alloys?material('split alloy',0x898582,.34,.72):key==='golf'?material('satin wheel cover',0xa3a19a,.29,.51):null;
   if(alloys){
     tyre.roughness=.68;
-    tyre.color.setHex(0x171714);
+    tyre.color.setHex(0x101011);
   }
   const barrel=alloys?material('alloy barrel',0x413d3b,.47,.69):null;
   const rotor=alloys?material('brake rotor',0x393637,.43,.78):null;
@@ -1175,7 +1177,7 @@ export function buildVehicle(key,moving=false,{wheels,rightHandDrive=false}={}){
     for(const y of [1.344,H-.027])rod([toe,y,-.513],[toe,y,.513],.024,gold);
     part(new T.TorusGeometry(.308,.056,10,36).rotateY(pi/2),tyre,[-1.804,.823,0]);
   }else if(key==='golf'){
-    golfBody({rightHandDrive,estatePlate,material,surface,box,oval,rod,action,release:()=>{joint=''},chair,steering,
+    golfBody({privacyGlass,rightHandDrive,estatePlate,material,surface,box,oval,rod,action,release:()=>{joint=''},chair,steering,
       paint,glass,black,bright,steel,lamp,red,orange,canvas,seat,f,b,r});
   }else car();
 

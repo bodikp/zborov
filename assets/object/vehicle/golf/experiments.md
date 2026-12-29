@@ -109,3 +109,48 @@ Run `python tools/fit-golf-spokes.py "$PHOTO"` with the native Rome JPEG to repe
 Retain the shielded version. It reduced the whole profile error from 36.35 to 35.17 with an identical outline across all 2,614,346 common pixels. Front wheel error dropped from 34.01 to 31.53 and rear from 37.57 to 27.85. Pixels over 50 dropped from 23.0% to 20.3% in the front crop and from 23.9% to 16.3% at the rear. The rear spokes now align much better. The front still shows excessive curvature at the spoke tips, the tyre tread lacks highlights and the bolt holes look flat.
 
 The full render without the shield scored 35.19 but failed the unchanged-coverage test. The shielded version passed. Run `node tools/check-vehicle-clearance.mjs --split-five` and repeat with `--doors`. The first pass detected the intentional steel axle contact inside the boss at 17.5 seconds. The check now excludes the steel connection within 81 mm of the wheel axis and 60 mm of the wheel midplane. Seven motion samples and 63 door positions passed. These are discrete checks, not a continuous collision guarantee.
+
+## 6a3bd417 — Rome side glass
+
+The original Rome photo shows a dark centre pillar, a nearly vertical fixed quarter divider and a bright facade across the middle of the door glass. The previous render showed a grey pillar, a strongly curved divider and a milky veil across the cabin.
+
+### Screening
+
+For quick trials, render just the side glazing at the registered 860 × 431 preview scale in Cycles at 10 samples. Apply a Gaussian with a one-pixel standard deviation to the render and downsampled photo before taking absolute RGB differences to reduce sampling noise. These approximate means are useful only for ranking previews. The native results below use the original pixels without this blur. Regions overlap and include adjacent edges. Coordinates live in the Rome subject in `apps/asset-lab/photo-subjects.js`.
+
+| Trial | Window area | Quarter | Rear pane | Centre pillar | Front pane | Lower glass |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Previous | 51.1 | 37.3 | 55.4 | 63.4 | 50.8 | 47.5 |
+| Dark tint alone | 58.5 | 30.5 | 76.2 | 55.4 | 69.8 | 38.6 |
+| Clearer, alpha 0.28 and IOR 1.1 | 71.8 | 44.6 | 85.0 | 75.0 | 74.9 | 37.6 |
+| Reflected facade at 4.5 m, original trim | 52.3 | 51.5 | 38.2 | 88.5 | 33.8 | 48.9 |
+| New trim and tint without upper reflection | 56.0 | 38.8 | 77.0 | 42.3 | 46.5 | 38.6 |
+| New trim, facade 3.8 m from centre at 4.2 m | 47.9 | 37.7 | 36.2 | 41.6 | 32.6 | 45.6 |
+| New trim, facade 2.5 m from centre at 4.0 m | 44.7 | 27.0 | 46.9 | 29.0 | 42.7 | 43.9 |
+
+Reducing opacity exposed the dark interior and opposite window frame. A bright reflection helped both main panes but washed out the original pillar. The closer facade reduced spill onto the lower glass. Increasing its emission strength from 11 to 17 and 24 raised the window mean from 44.7 to 44.9 and 45.8. The native trial uses strength 12 at 3.97 m, half-height 1.32 m, with the opposite ledge at 1.12 m. No photo is projected onto the car.
+
+The optional `privacyGlass` treatment is an interpretation of this photograph. The degree of tint and the reflective coating are estimates. A dark quarter window could also result from the cabin behind it. The white car and default rig keep their existing windows.
+
+### Native trials
+
+Use `node tools/compare-vehicle-errors.mjs BEFORE AFTER --fixed-outline LS-GOLF-ROME` on the two map folders. The camera, paint, wheel geometry and silhouette remain fixed. Native region scores use the rounded greyscale maps for the shared pixels. The overall mean uses the raw per-channel differences.
+
+1. **Reject the broad reflection.** A 12 m wide upper card, brighter opposite wall (0.97) and lower ledge improved the windows from 60.15 to 53.32 but lifted both tyres out of shadow, taking front wheel error from 31.53 to 38.78 and rear from 27.85 to 36.93. Whole profile rose from 35.17 to 35.35. The independent reviewer identified the roof and sill contours, mirror placement, missing dark quarter interior and dashboard silhouette as the next geometric concerns. The wheels did not move between renders.
+2. **Narrow the reflected facade.** Reduce the width to 2.3 m, centre it at X = −0.38 m and restore the original ledge height of 1.35 m and emission strength of 0.7425. Whole profile fell to 34.54. Windows scored 54.09 and centre pillar 38.96. Wheel errors of 33.48 and 31.13 still exceeded the baseline. A side-by-side comparison isolated the tyre sheen as a remaining source of light spill.
+3. **Keep the narrower facade and lower tyre reflectance.** The split-alloy tyre uses #101011 with a 0.24 specular factor. The exported GLB carries this via KHR_materials_specular. All 2,614,346 common pixels stayed in the same mask. 981,877 rounded errors fell, 1,028,228 rose and the rest stayed equal. The average gain comes from larger improvements in specific regions, with many small regressions elsewhere.
+
+| Native region | Previous | Retained | Pixels over 50 before → after |
+| --- | ---: | ---: | ---: |
+| Whole profile | 35.17 | 33.60 | — |
+| Side windows | 60.15 | 54.10 | 58.4% → 46.6% |
+| Quarter | 50.05 | 33.89 | 47.5% → 21.0% |
+| Rear pane | 55.89 | 47.83 | 55.6% → 42.2% |
+| Centre pillar | 72.28 | 38.97 | 75.6% → 25.9% |
+| Front pane | 50.81 | 46.70 | 56.1% → 44.5% |
+| Lower glass | 61.05 | 56.88 | 59.2% → 50.0% |
+| Beltline | 44.66 | 43.54 | 36.8% → 35.1% |
+| Front wheel | 31.53 | 31.09 | 20.3% → 20.3% |
+| Rear wheel | 27.85 | 24.50 | 16.3% → 14.5% |
+
+The reflection is still too smooth, the roof and lower window edges are visibly offset and the front wheel lacks the photographed tread highlight. The card is lighting for the registered comparison in Cycles. Moving cars use their scene environment. These numbers do not measure the white Golf or establish the correct geometry of the lamps.

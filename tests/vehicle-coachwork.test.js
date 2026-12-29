@@ -119,6 +119,8 @@ test('Australian Golf uses right-side controls and a local plate on the register
     const hasMaterial=name=>car.children.some(m=>m.material.name===name);
     assert.equal(hasMaterial('registration ink'),options===white);
     assert.equal(hasMaterial('plate band'),options!==white);
+    assert.equal(hasMaterial('smoked quarter glass'),options===subjects['LS-GOLF-ROME']);
+    assert.equal(hasMaterial('black window surround'),options===subjects['LS-GOLF-ROME']);
     const dials=car.children.find(m=>m.material.name==='instrument face');
     dials.geometry.computeBoundingBox();
     const {min,max}=dials.geometry.boundingBox;

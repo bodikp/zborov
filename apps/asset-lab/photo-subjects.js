@@ -27,8 +27,10 @@ export const subjects={
     C365 486 270 468 200 448 C145 432 94 419 80 390
     L55 379 Q34 372 35 302 Z`},
   'LS-GOLF-ROME':{
-    regions:{frontWheel:[619,258,109,109],rearWheel:[160,277,117,115]},
-    asset:'object.vehicle.golf',otherSpecimen:true,wheels:'split-five',paint:'#404043',path:`
+    regions:{frontWheel:[619,258,109,109],rearWheel:[160,277,117,115],
+      sideWindows:[223,132,347,71],quarterWindow:[227,151,58,48],rearPane:[290,150,88,40],
+      centrePillar:[382,139,31,59],frontPane:[424,154,67,38],lowerGlass:[260,190,280,14],beltline:[272,207,288,23]},
+    asset:'object.vehicle.golf',otherSpecimen:true,wheels:'split-five',privacyGlass:true,paint:'#404043',path:`
     M110 277 Q111 264 125 250 L128 228 Q128 212 135 205
     Q150 177 196 147 L190 137 C229 128 303 127 355 128
     Q449 127 482 136 Q516 143 594 188

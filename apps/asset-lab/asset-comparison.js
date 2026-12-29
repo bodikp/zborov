@@ -262,7 +262,7 @@ export function compareAsset({stage,api,asset,row,c,el,tr,link,button,message,na
         const data=await res.json();
         if(closed)return;
         if(data.paint!==subject.paint||data.wheels!==subject.wheels||
-          data.rightHandDrive!==subject.rightHandDrive||data.shiftX!==v.shiftX||
+          data.privacyGlass!==subject.privacyGlass||data.rightHandDrive!==subject.rightHandDrive||data.shiftX!==v.shiftX||
            data.environmentYaw!==v.environmentYaw||data.exposure!==v.exposure||data.backdrop!==v.backdrop||
            JSON.stringify(data.pose)!==JSON.stringify(v.pose))throw Error('Stale pixel benchmark');
         stats=data;

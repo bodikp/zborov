@@ -19,6 +19,10 @@ comparisons:
 
 Compare the rounded headlight ends, narrow horizontal grille and wide red rear clusters. Use the ordinary 4199 mm body, excluding the longer GTI.
 
+## Rome side glass
+
+The [glazing and tyre trials](experiments.md#6a3bd417--rome-side-glass) lowered the profile mean from 35.17 to 33.60. The centre pillar improved most. The lower window frame, roofline and dashboard still disagree with the photo. The optional tint is an estimate.
+
 ## Rome wheel follow-up
 
 The [split-alloy trials](experiments.md#199f1456--rome-split-alloys) lowered profile error from 36.35 to 35.17 with unchanged coverage. Wheel error fell to 31.53 at the front and 27.85 at the rear. The front face depth is estimated from one photograph. The white Golf uses different wheel covers.
