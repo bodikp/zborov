@@ -47,7 +47,15 @@ export function outdoorLighting(renderer,scene,small,settings,{
    renderer.shadowMap.needsUpdate=true
  }
  if(direction)aim(direction)
- return {hemi,sun,focus,aim}
+ // A place may orient the sun in its local survey frame. Colour, intensity
+ // and the sky contribution always come from the common daylight preset.
+ const preset=(n,vector)=>{
+   const rotation=daylightPreset(sun,hemi,n)
+   if(vector)aim(vector)
+   renderer.shadowMap.needsUpdate=true
+   return rotation
+ }
+ return {hemi,sun,focus,aim,preset}
 }
 
 export function surveyScene(){
@@ -56,4 +64,32 @@ export function surveyScene(){
  scene.fog=new T.FogExp2(0xc2d8dc,.000235);
  scene.add(light,new T.HemisphereLight(0xf5f6f0,0xbeb49a,1.77));
  return scene
+}
+
+// Street visits and fixed study cameras use the same sun, exposure and
+// environment. Street survey coordinates have east on X and south on Z.
+export function streetDaylight(renderer,scene,view,{centre,sky=true,shadows}){
+ const sunVector=[156,184,144],afternoonVector=[-154,125,103]
+ const {settings}=view
+ const resolution=sky&&!shadows?.axis&&!view.small?4096:2048
+ const lights=outdoorLighting(renderer,scene,view.small,settings,{
+   centre,resolution,radius:145,far:520,
+   // Bias in shadow texels. A smaller map needs more clearance in metres
+   // to keep a smooth street from shadowing itself at grazing angles.
+   bias:settings.software?-.00085:sky?-.000066*4096/resolution:-.00018,
+   normalBias:sky?.048*4096/resolution:.11,
+ })
+ // On software WebGL keep the cached sun for walking, even without HDR.
+ renderer.shadowMap.enabled=true
+ function set(afternoon){
+   const direction=afternoon?afternoonVector:sunVector
+   lights.preset(afternoon?1:0,direction)
+   // Rotate the visible sky and specular lookup together with local north.
+   const angle=Math.atan2(direction[0],direction[2])-Math.atan2(sunVector[0],sunVector[2])
+   scene.backgroundRotation.y=scene.environmentRotation.y=angle
+   lights.hemi.intensity*=sky?.85:1.1
+   scene.environmentIntensity=.32
+ }
+ set(false)
+ return {focus:lights.focus,set}
 }

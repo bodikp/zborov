@@ -80,7 +80,7 @@ const fixture=await build({stdin:{resolveDir:process.cwd(),contents:`
    if(!dated)window.requestAnimationFrame=()=>1
    const E=await init({capture:physical?()=>{}:undefined,aimSpot:document.createElement('i')})
    E.era(dated?.year??2026)
-   const daylight=E.street.daylight??{status:"absent",mode:{value:0}}
+   const daylight=E.street?.daylight??{status:"absent",mode:{value:0}}
    if(atlas){
      await daylight.ready
      if(daylight.status!=='ready'||!daylight.charts)
@@ -130,7 +130,7 @@ const fixture=await build({stdin:{resolveDir:process.cwd(),contents:`
      gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel)
      const ms=performance.now()-start
      const {calls,triangles}=E.R.info.render
-     const {stats:s,data}=E.street
+     const {stats:s,data}=E.street??{stats:{}}
      if(!dated&&view[1]!=='centre'&&(!s.active||s.edition!==edition)||!calls||gl.isContextLost()||failures.length)throw Error('Incomplete draw '+failures)
      // A context can fail during readback even after reporting draw calls.
      // Reject empty review frames before they enter a comparison sheet.

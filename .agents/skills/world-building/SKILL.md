@@ -38,6 +38,7 @@ A partial pass can end with open goals. State what the evidence supports, what f
 - A **Lab study scene** exercises assets or rendering in a repeatable setting. Reuse [study scenes](rendering.md#asset-studies) across asset families. Scenes have no separate target, formal review or score.
 - A **world** composes a place in an era for a visit. **Discovery → target → assembly → review** connects available evidence to the intended visit, its implementation and the result. Current [location scenes](assembly.md#scenes-and-placements) group placements for a place. A world can be inspected in the Lab without a separate study.
 - **Assembly** selects assets, parameters and placements from local data. The **renderer** controls how much detail to draw while preserving those choices.
+- **Towns are independent.** Custom assembly or rendering can stay local when the target warrants it. Never import another town’s implementation or data, directly or through a shared helper. When a second town needs the behaviour, extract a place-independent component and have both towns use it. Keep local facts with each town.
 - Keep facts in their owning records. Generate the catalogue, usage and summaries from those records and the actual builders. [Layout](layout.md) defines the deliverables and links to the [schemas](schemas/).
 
 ## Quality goals

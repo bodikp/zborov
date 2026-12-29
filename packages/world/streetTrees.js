@@ -9,16 +9,16 @@ import {createGroundCover} from '../../assets/ground/field.js'
 import {grid} from './atlas.js'
 import {hash,H} from './land.js'
 import {nearest} from './streetRoute.js'
-// Species are interpretations. Root coordinates and heights come directly
-// from the collision-filtered 2026 register, including the two lines at 027.
+// Species are interpretations. Keep each period's collision-filtered roots.
+// Only the modern street uses its surveyed hedge and station distances.
 export function planting(roots,scope){
  const list=[]
  roots.forEach((trees,layer)=>trees.forEach(([x,,z,h],i)=>{
-   const [u,v]=grid(x,z),{s,d,side}=nearest(u,v)
+   const [u,v]=grid(x,z),{s,d}=scope==='historic'?{s:0,d:Infinity}:nearest(u,v)
    if(scope==='pilot'&&(d>67||s<132||s>365))return
    const seed=hash(Math.round(100*u),Math.round(100*v))
    const hedge=h<2.3&&d<9
-   const tree=treePlacement('zborov/'+layer+'/'+i,x,H(x,z)-.045,z,h,seed,{hedge,size:'small'})
+   const tree=treePlacement((scope==='historic'?'zborov/1955/':'zborov/')+layer+'/'+i,x,H(x,z)-.045,z,h,seed,{hedge,size:'small'})
    list.push({...tree,layer,i,hedge,s,d})
  }))
  return list
@@ -61,7 +61,7 @@ export function streetTrees(gardens,roots,scope,refresh,groundCover){
  const list=planting(roots,scope),originals=gardens.children.filter(o=>o.isInstancedMesh).slice(0,3)
  const layer=treeLayer(list,refresh),{root}=layer
  gardens.add(root);root.visible=false
- const detail=groundCover&&scope==='street'?gardenDetail(root,groundCover):null
+ const detail=groundCover&&scope!=='pilot'?gardenDetail(root,groundCover):null
  const orig=originals.map(o=>o.instanceMatrix.array.slice())
  function toggle(on){
    if(root.visible===on)return

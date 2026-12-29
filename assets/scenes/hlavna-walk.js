@@ -1,7 +1,7 @@
-import {streetTrees,streetSprays} from '../vegetation/street-tree.js';
+import {streetSprays} from '../vegetation/street-tree.js';
 import {groundShade} from './kosice-ambient.js';
 import {CatmullRomCurve3,Vector3} from 'three';
-import {portalLeaves} from './presov-leaves.js';
+import {avenueLeaves} from '../vegetation/avenue.js';
 import {streetLevel,streetLawn} from './kosice-hlavna.js';
 
 // West row northbound, east row southbound. Stations use the square frame.
@@ -32,31 +32,18 @@ export function streetPose(metres,reverse=false){
   aim.y=streetLevel(aim.z)+3.6;
   return {eye:point.toArray(),target:aim.toArray(),fov:65};
 }
-const regions=new Map();
-export function streetShadow(eye){
-  const key=Math.round(eye.z/60);
-  if(!regions.has(key))regions.set(key,{centre:[42+key*21,4,key*60],radius:105});
-  return regions.get(key);
-}
+export const streetAxis={offset:42,slope:.35,height:4};
 
 // Keep the full study for the matched views. Along the kilometre-long axis,
-// use the shared crown reduction and skip remote tree clusters and fine masonry.
+// use the shared crown reduction and skip remote tree clusters.
 export function streetDetail(model){
   const squareLawn=model.groundCover.sample;
   model.groundCover.sample=(x,z)=>z< -109||z>91?streetLawn(x,z):squareLawn(x,z);
   const park=model.parts.Trees,shade=groundShade(model);
-  const releaseTrees=streetTrees(park);
-  const crowns=portalLeaves(park,{detail:false,stride:12,sprays:streetSprays});
+  const crowns=avenueLeaves(park,{stride:12,sprays:streetSprays,range:190});
   const dispose=model.dispose;
-  model.foliage={select(camera){
-    crowns.select(camera);
-    if(!camera)return;
-    for(const tree of park.children)tree.visible=tree.position.distanceTo(camera.position)<190;
-    for(const mesh of model.parts['St Elisabeth'].children){
-      mesh.visible=Math.abs(camera.position.z)<650;
-    }
-  }};
-  model.dispose=()=>{releaseTrees();shade.dispose();crowns.dispose();dispose()};
+  model.foliage=crowns;
+  model.dispose=()=>{shade.dispose();crowns.dispose();dispose()};
 }
 
 // Fixed eye-level studies off the route. Both visitors start at the same

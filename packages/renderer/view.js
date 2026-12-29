@@ -5,7 +5,7 @@ import {createRenderer} from './runtime.js';
 import {applyView, softwareGPU} from './shot.js';
 import {displaySize, profiles, selectedProfile} from './display.js';
 import {resolve} from './resolve.js';
-import {frameStats} from './diagnostics.js';
+import {frameStats,motionFrame} from './diagnostics.js';
 
 export function worldView({
   canvas, scene = new T.Scene(), camera = new T.PerspectiveCamera(),
@@ -83,7 +83,8 @@ export function worldView({
     if (full || software || snap || Math.abs(exposure - goal) < .001) exposure = goal;
     else exposure += (goal - exposure) * (1 - Math.exp(-Math.min(.12, Math.max(.012, elapsed)) * 6));
     const adapting = exposure !== goal;
-    settings.moving = moving || adapting;
+    motionFrame(metrics,moving,performance.now(),document.hidden);
+    settings.moving = !!moving || adapting;
     renderer.toneMappingExposure = exposure;
     renderer.info.reset();
     before?.(scene, camera);

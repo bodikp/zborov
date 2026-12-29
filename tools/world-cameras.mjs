@@ -166,12 +166,13 @@ export async function publishWorldCameras(out='dist'){
     const {defaults:{visitor}}=resolveWorld(w.key);
     w.module='compare-'+w.key.replace('@','-')+'.js';
     await build({stdin:{contents:`import {visit} from './${visitor}';
+      import {streetPlanting} from './packages/world/landscape.js';
       import {streetView} from './packages/renderer/street-view.js';
       export function mount(root,onLoss){
         const canvas=document.createElement('canvas');
         root.append(canvas);
-        const engine=streetView(canvas,onLoss,visit);
-        return shot=>engine.stand(shot);
+        const engine=streetView(canvas,onLoss,visit,streetPlanting);
+        return {stand:engine.stand,daylight:engine.daylight};
       }`,resolveDir:process.cwd()},bundle:true,format:'esm',minify:true,
       outfile:join(out,w.module),target:'es2021'});
   }

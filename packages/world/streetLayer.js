@@ -139,7 +139,7 @@ export function streetLayer(local,meshes,gardens,roots,refresh,streetNumbers,reg
  }
  let vegetation
  function update(camera,settings,upgrade,R,plate){
-   const range=streetNumbers&&options.enabled&&!plate?rangeAt(camera.position,options.scope):0
+   const range=options.enabled&&!plate?rangeAt(camera.position,options.scope):0
    const on=range>0
    stats.lightRange=options.lighting?range:0
    const edition=['gpu','meshlets'].includes(options.mode)?'g13':options.edition

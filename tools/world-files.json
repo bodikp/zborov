@@ -11,6 +11,7 @@
     "places/sk/localities/zborov/survey.md",
     "worlds/sk/presov/2026/ground.json",
     "worlds/sk/presov/2026/world.json",
+    "worlds/sk/zborov/1955/placements.json",
     "packages/world/atlas.js",
     "packages/world/camera.js",
     "packages/world/cameraData.js",
@@ -207,6 +208,7 @@
     "packages/renderer/vegetation.js",
     "packages/renderer/view.js",
     "packages/world/presov-walk.js",
+    "packages/world/landscape.js",
     "packages/world/presov-view.js",
     "packages/world/kosice-view.js",
     "packages/world/cathedral-daylight.js",
@@ -258,6 +260,7 @@
   ],
   "reviewed": {
     "worlds/sk/presov/2026/world.json": "7005bb90fb6e4b43ea0399b8f30cc8372939bd8d6ffb6f966b1a2951dfe1c6a2",
+    "worlds/sk/zborov/1955/placements.json": "7b5c4d48269f0340716288cedf42f31b81202b578b0e17ad7fe45240790bed2b",
     "worlds/sk/presov/2026/ground.json": "b421e9aeedfb8bb0b4a1e8f8de299aaa2e2a2f426669dc1d6c4c3b8678d82c31",
     "places/sk/localities/zborov/geo/channel.json": "f169ae48489e8c38e1c7e0dd7c08afecec9887f12f4c727b0ec20e03f796aa63",
     "packages/world/checks/branches.json": "3108eb2fdd4a17f449c97cd72e0aabfa78e7cbaf7c0651fa3de33ecbdbbe7c13",

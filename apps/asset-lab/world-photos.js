@@ -24,15 +24,27 @@ const kind={
 };
 const status=$('status'),root=document.createElement('div');
 let engine,comparison,current;
+const light=$('daylight');
+light.setAttribute('aria-label',tr('Render lighting','Osvetlenie modelu'));
+light.add(new Option(tr('Morning','Ráno'),'morning'));
+light.add(new Option(tr('Afternoon','Popoludní'),'afternoon'));
+light.onchange=async()=>{
+  params.set('light',light.value);
+  history.replaceState(null,'','?'+params+location.hash);
+  if(engine)(await engine).daylight(light.value==='afternoon');
+};
 
 // One renderer per visit. Move the same canvas when switching references.
 async function mountWorld(render,row,world){
   render.append(root);
   engine??=import('./'+world.module).then(m=>m.mount(root,()=>{
     status.textContent=tr('WebGL lost · Reload the page','Výpadok WebGL · Obnovte stránku');
-  },world.era));
-  const stand=await engine;
-  if(current===row)stand(row.shot);
+  },world.era)).then(view=>{
+    view.daylight(light.value==='afternoon');
+    return view;
+  });
+  const view=await engine;
+  if(current===row)view.stand(row.shot);
 }
 
 // The schematic uses the actual local X,Z axes. A world may be rotated
@@ -114,6 +126,9 @@ async function start(){
     status.textContent=tr('No registered photos for this era yet.','Pre toto obdobie ešte nie sú priradené fotografie.');
     return;
   }
+  light.hidden=false;
+  light.value=['morning','afternoon'].includes(params.get('light'))?params.get('light'):
+    world.module==='compare-zborov.js'?'afternoon':'morning';
   const list=$('camera');
   for(const [i,r] of rows.entries()){
     const name=[r.label?tr(r.label.en,r.label.sk):r.placement,r.camera].filter(Boolean).join(' · ');

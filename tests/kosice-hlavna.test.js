@@ -170,7 +170,7 @@ test('the shop threshold and upper sash sit behind the wall face',async()=>{
 test('street-facing panes reveal stock, a second entry and a solid back wall',async()=>{
   const {construction}=await import('../assets/architecture/batch.js');
   const {buildFront}=await import('../assets/architecture/townhouse.js');
-  const {shopWindows}=await import('../assets/scenes/hlavna.js');
+  const {shopWindows}=await import('../assets/architecture/shop-display.js');
   const {Group,Raycaster}=await import('three');
   const b=construction();
   const front=buildFront(b,{line:[[0,0],[12,0]],type:'merchant',recessed:true,bays:4,shops:3,seed:2,base:.6});
@@ -286,7 +286,7 @@ test('street shade follows tree positions across the sloping street and leaves o
 });
 
 test('near trees share detailed sprays and restore their original crowns on disposal',async()=>{
-  const {portalLeaves}=await import('../assets/scenes/presov-leaves.js');
+  const {avenueLeaves}=await import('../assets/vegetation/avenue.js');
   const {streetSprays}=await import('../assets/vegetation/street-tree.js');
   const {plantTrees}=await import('../assets/scenes/urban.js');
   const {Group,PerspectiveCamera}=await import('three');
@@ -294,7 +294,7 @@ test('near trees share detailed sprays and restore their original crowns on disp
   plantTrees(park,[[0,0],[0,1],[1,0],[2,0]],0,()=>7);
   const leaves=park.children.map(tree=>tree.getObjectByName('Leaves'));
   const base=leaves.map(mesh=>mesh.geometry);
-  const crowns=portalLeaves(park,{detail:false,stride:12,sprays:streetSprays});
+  const crowns=avenueLeaves(park,{stride:12,sprays:streetSprays});
   crowns.select(eye);
   assert.equal(leaves[0].geometry,leaves[3].geometry);
   for(const [i,mesh] of leaves.entries()){

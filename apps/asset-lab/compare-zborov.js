@@ -6,5 +6,5 @@ export async function mount(root,onLoss,era){
   const engine=await init({aimSpot:document.createElement('i'),dragScene:()=>false});
   engine.era(Number(era));
   engine.R.domElement.addEventListener('webglcontextlost',onLoss,{once:true});
-  return shot=>engine.register(shot);
+  return {stand:engine.register,daylight:afternoon=>engine.setLight(afternoon?1:0)};
 }

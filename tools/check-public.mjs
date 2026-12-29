@@ -47,7 +47,8 @@ export function checkPublic(){
     checkEntry(name,readFileSync(file(name),'utf8'));seen.add(name);
    }
  }
- for(const source of ['places/sk/localities/zborov/survey.md','worlds/sk/presov/2026/ground.json','worlds/sk/presov/2026/world.json']){
+ for(const source of ['places/sk/localities/zborov/survey.md','worlds/sk/presov/2026/ground.json','worlds/sk/presov/2026/world.json',
+   'worlds/sk/zborov/1955/placements.json']){
    checkEntry(source,readFileSync(file(source),'utf8'));seen.add(source);
  }
  assert.deepEqual(seen,allowed);

@@ -51,3 +51,23 @@ export async function textureSet(assets,small,shared){
  }))
  return {maps,late}
 }
+
+// Both the atlas terrain and street lawns use metre-scale patches with
+// finer breakup at the blade tips. The base map supplies the local grain.
+export const turfDryness=`
+ float mowing=layer(coord*.059)+.21*wobble(coord*.38)+.1*layer(coord*1.87);
+ float dryTurf=smoothstep(.62,1.04,mowing);
+`
+
+export function turfSurface(material){
+ return surface(material,{},`
+ #include <color_fragment>
+ vec2 coord=vWorldP.xz;
+ ${turfDryness}
+ float green=layer(coord*.68);
+ float fibre=wobble(coord*5.1);
+ float wear=smoothstep(.41,.88,.46*dryTurf+.48*green+.28*fibre);
+ vec3 pigment=mix(vec3(.51,.62,.49),vec3(1.21,.57,.46),wear);
+ diffuseColor.rgb*=pigment*(.72+.44*green+.18*fibre);
+ `)
+}

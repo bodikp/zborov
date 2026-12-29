@@ -2,13 +2,14 @@ import {groundSupport} from '../../packages/world/ground-support.js';
 import {architecturalDetail} from '../../packages/renderer/architectural-detail.js';
 import {frame as local} from '../architecture/components.js';
 import {secondary,springPavilion,shopBlade} from '../architecture/secondary.js';
-import {mineralSurfaces} from '../materials/presov-mineral.js';
+import {mineralSurfaces} from '../materials/mineral-surfaces.js';
 import {channel,footbridge,utilityLine,streetPlot,stopMarker} from './neighbourhood.js';
 import {shelter,fence} from './exterior.js';
 import {gardenShrub} from '../vegetation/garden.js';
 import inferred from '../../places/sk/localities/dlha-luka/inferred-frontages.json' with {type:'json'};
 import frontage from '../../places/sk/localities/dlha-luka/frontage.json' with {type:'json'};
-import {createGroundCover} from '../ground/field.js';
+import {settlementCover} from '../ground/settlement.js';
+import {groundVisibility,applyVisibility} from '../materials/ground-visibility.js';
 import * as T from 'three';
 import {construction,toolsFor} from '../architecture/batch.js';
 import {finishLibrary} from '../materials/architecture.js';
@@ -17,7 +18,7 @@ import {lotFrame as frame,rectangularProperty,properties as resolveLots,buildPro
 import {buildAnna} from '../architecture/dlha-luka.js';
 import {treePlacement} from '../vegetation/tree-placement.js';
 import {treeLayer} from '../vegetation/tree-layer.js';
-import {route,grade,clearance,bridge,deckHeight,approachHeight,distance} from '../../packages/world/dlha-luka.js';
+import {route,grade,clearance,bridge,deckHeight,approachHeight} from '../../packages/world/dlha-luka.js';
 import survey from '../../places/sk/localities/dlha-luka/survey.json' with {type:'json'};
 import scene from '../../scenes/locations/dlha-luka/kostolna/2026/scene.json' with {type:'json'};
 
@@ -48,18 +49,20 @@ function terrain(group,library){
   for(let i=0;i<points.count;i++)uv.setXY(i,points.getX(i)/3,points.getZ(i)/3);
   mesh.userData.metric=true;
   const grass=new T.Mesh(mesh,new T.MeshStandardMaterial({vertexColors:true}));
+  grass.name='Terrain · turf';
   library?.apply(grass,'verge');
   grass.receiveShadow=true;group.add(grass);
   // Invert the fine grid and its coarser outer ring before sampling the
   // emitted triangles. All draped geometry must use the same diagonal.
   const index=d=>Math.sign(d)*(Math.min(188,Math.abs(d))/2+Math.max(0,Math.abs(d)-188)/38);
-  return (x,z)=>{
+  const sample=(x,z)=>{
     const u=index(x-40)+192,v=index(z+10)+157,i=Math.floor(u),j=Math.floor(v);
     const a=u-i,b=v-j,k=j*xs.length+i;
     const h=idx=>points.getY(idx);
     return a+b<=1 ? h(k)*(1-a-b)+a*h(k+1)+b*h(k+xs.length)
       : h(k+1+xs.length)*(a+b-1)+(1-a)*h(k+xs.length)+(1-b)*h(k+1);
   };
+  return {height:sample,grass};
 }
 
 export function plotPlans(height=grade){
@@ -76,15 +79,14 @@ export function plotPlans(height=grade){
 
 function streets(batch,plots,detail,height){
   const ground=drape(height);
-  const margins=[],paved=[];
+  const margins=[],paved=[],water=[];
   let bankHeight;
   const {quad,box}=toolsFor(batch,ground);
   // Offset adjacent segments at their shared bisector to avoid open joins.
   function strip(line,width,y,c,offset=0,m='plain',face=quad,deckEnd){
     for(let i=1;i<line.length;i++){
       const a=line[i-1],b=line[i],r=width/2+Math.abs(offset)+.26;
-      if(Math.min(a[0],b[0])<130+r&&Math.max(a[0],b[0])>-40-r&&
-        Math.min(a[1],b[1])<36+r&&Math.max(a[1],b[1])>-90-r)paved.push({a,b,r});
+      (m==='basinWater'?water:paved).push({a,b,r});
     }
     let prev;
     const normal=([a,b],[x,z])=>{
@@ -206,6 +208,10 @@ function streets(batch,plots,detail,height){
   for(const plot of plots){
     const [x,y,z]=plot.point(0,0,0);
     detail.add(x,y,z,plot.build);
+    for(const {path,width} of plot.plan.roads){
+      const [x,,z]=plot.point(...path[0]),[u,,v]=plot.point(...path.at(-1));
+      paved.push({a:[x,z],b:[u,v],r:width/2});
+    }
     margins.push(plot);
   }
   batch.part('utility');
@@ -237,9 +243,7 @@ function streets(batch,plots,detail,height){
       });
     }
   }
-  return {margins,bankHeight,cover(x,z){
-    if(margins.some(m=>m.cover(x,z))&&!paved.some(p=>distance(x,z,p.a,p.b)<p.r))return 'verge';
-  }};
+  return {margins,bankHeight,paved,water};
 }
 
 // Green patches are canopy candidates. Species and rotation are inferred
@@ -285,22 +289,10 @@ function streetSurface(meshes,height){
 
 export function compose({textured=true}={}){
   const town=townAssembly(),{group}=town,batch=construction(),library=town.retain(textured?finishLibrary():null);
-  const height=terrain(group,library),ground=drape(height);
+  const {height,grass}=terrain(group,library),ground=drape(height);
   const finish=(b,g)=>b.finish(g,library,{label:'Dlhá Lúka'});
   const detail=architecturalDetail(group,construction,finish);
-  const {cover,margins,bankHeight}=streets(batch,plotPlans(height),detail,height);
-  const groundCover={create:createGroundCover,parent:group,sample(x,z){
-    // Let the shared bank mix follow the wet margin, including the
-    // ground below the span. Leave the abutments and paved ends clear.
-    if(x>145&&x<170&&z>-42&&z<68){
-      const d=Math.abs(x-157.99+.021*z);
-      if(d>4.8&&d<9.7+.65*Math.sin(z*.61)){
-        return {height:bankHeight(x,z),cover:'bank',cut:.12,density:Math.min(1,(10.4-d)*.52)};
-      }
-    }
-    if(x< -40||x>130||z< -90||z>36)return;
-    return {height:height(x,z),cover:cover(x,z),cut:.67};
-  }};
+  const {paved,water,margins,bankHeight}=streets(batch,plotPlans(height),detail,height);
   const {x,z,yaw}=scene.instances[0].transform;
   batch.part('anna');buildAnna(batch,frame(x,z,yaw,height(x,z)));
   const entrances=buildProperties(properties(),{
@@ -328,6 +320,7 @@ export function compose({textured=true}={}){
     const {quad}=toolsFor(batch,ground);
     const n=Math.ceil(len);
     const pt=(j,k)=>[a+(u-a)*j/n+(v-b)*k/len,.058,b+(v-b)*j/n-(u-a)*k/len];
+    paved.push({a:[a,b],b:[u,v],r:.56});
     batch.part(plot.id+'.path');
     for(let i=0;i<n;i++)quad('crossing',0xc4b9a6,pt(i,-.56),pt(i,.56),pt(i+1,.56),pt(i+1,-.56));
   }
@@ -335,21 +328,43 @@ export function compose({textured=true}={}){
   const streetStart=group.children.length;
   finish(batch,group);
   const walkingHeight=streetSurface(group.children.slice(streetStart),height);
-  const water=town.retain(textured?mineralSurfaces():null);
-  if(water){
+  const surfaces=town.retain(textured?mineralSurfaces():null);
+  if(surfaces){
     const streams=group.children.filter(o=>o.name.endsWith(' · basinWater'));
-    water.apply({children:streams});
+    surfaces.apply({children:streams});
     for(const mesh of streams)mesh.material.roughness=.32;
   }
   const trees=planting(height);
-  // Stable regions keep the local shadow texels small without moving
-  // the light on every step. The overview uses the full street extent.
-  const focuses=new Map();
-  function shadowFocus(eye){
-    if(eye.y>90)return;
-    const x=Math.round(eye.x/36)*36,z=Math.round(eye.z/36)*36,key=x+'/'+z;
-    if(!focuses.has(key))focuses.set(key,{centre:[x,grade(x,z),z],radius:65});
-    return focuses.get(key);
+  const sample=settlementCover({height,trees,roads:paved,water,lots:survey.lots,
+    beds:frontage.churchyard.shrubs,lawns:[frontage.springLawn],
+    verges:margins.map(({point,plan,cover})=>{
+      const [x,,z]=point(0,0,0);
+      return {x,z,w:plan.width,d:2*plan.roadZ,cover};
+    })});
+  const groundCover={parent:group,sample(x,z){
+    // The lofted reach has surveyed banks below the bridge. Its waterline
+    // replaces the generic terrain and channel margins here.
+    if(x>145&&x<170&&z>-42&&z<68){
+      const d=Math.abs(x-157.99+.021*z);
+      if(d<9.7+.65*Math.sin(z*.61)){
+        if(d<=4.8)return {height:bankHeight(x,z)};
+        return {height:bankHeight(x,z),cover:'bank',cut:.12,density:Math.min(1,(10.4-d)*.52)};
+      }
+    }
+    return sample(x,z);
+  }};
+  if(textured){
+    const grid={width:1536,height:3072,x0:-768,z0:-1536};
+    const {map,path,shade}=groundVisibility(grid);
+    for(const {ring} of survey.lots){
+      path(ring,6,.45);
+      path(ring,1.6,.86);
+    }
+    for(const {x,z,h} of trees){
+      shade([x,z],[x,z],h*.52,.55);
+      shade([x,z],[x,z],1.35,.84);
+    }
+    applyVisibility(grass,town.retain(map),grid);
   }
-  return {group,detail,shadowFocus,walkingHeight,margins,groundCover,trees,createTrees:refresh=>treeLayer(trees,refresh),parts:town.parts,dispose:town.dispose};
+  return {group,detail,walkingHeight,margins,groundCover,trees,createTrees:refresh=>treeLayer(trees,refresh),parts:town.parts,dispose:town.dispose};
 }

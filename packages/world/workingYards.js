@@ -3,7 +3,7 @@ import {sample} from '../../assets/architecture/resolve.js'
 import {frame} from '../../assets/architecture/components.js'
 import {gardenShrub,kitchenRow} from '../../assets/vegetation/garden.js'
 import {lotPoint,spatial,overlaps,roadSegments} from '../../assets/architecture/sites.js'
-import {at,grid,k,angle} from './atlas.js'
+import {at,k,angle} from './atlas.js'
 import {noise,surveySurface} from './land.js'
 
 const grade=p=>surveySurface(...at(...p))
@@ -29,7 +29,6 @@ export function fitYards({lots,doors,roads,reserved,layout,channel,batch,painter
     yards.beds.push({id:'estate/'+i,x,z,w,d,height,a:Math.PI/2,form:'loose'})
   // Locate the exposed bank by comparing the terrain to the water strip.
   // Bridges, roads, plots and their approaches keep their clearances.
-  const edge=spatial()
   for(let i=1;i<channel.length;i++){
     const [u,v,y]=channel[i], [l,r]=channel[i-1]
     const a=Math.atan2(r-v,u-l)
@@ -41,7 +40,6 @@ export function fitYards({lots,doors,roads,reserved,layout,channel,batch,painter
         if(rise<.14)continue
         const bed={x,z,w:2.35,d:1.05,a,id,form:'loose',height:.39+.8*sample(id,'crown')}
         if(plantable.hit(bed,overlaps))break
-        edge.add({...bed,w:4,d:6})
         if(noise(x*.06,z*.06)>.29&&sample(id,'bank')>.15)yards.beds.push(bed)
         break
       }
@@ -75,14 +73,5 @@ export function fitYards({lots,doors,roads,reserved,layout,channel,batch,painter
     beds3D.push({x,y,z,point,id:b.id,form:b.form,options})
     gardenShrub(plant,b.id,b.form,options)
   }
-  const margins=spatial([...lots,...roads].map(b=>({...b,w:b.w+14,d:b.d+14})))
-  function cover(x,z){
-    const [u,v]=grid(x,z),height=surveySurface(x,z),box={x:u,z:v,w:.32,d:.32,a:0}
-    if(edge.hit(box,overlaps)&&!plantable.hit(box,overlaps))
-      return {height,cover:'bank',density:.87,moisture:.96,shade:.18}
-    if(yards.blocked(box)||!margins.hit(box,overlaps))return {height}
-    const patch=noise(x*.31,z*.31)
-    return {height,cover:patch>.63?'meadow':'yard',density:.38+.58*patch,cut:.72+.35*patch,moisture:noise(x*.12,z*.12),shade:0}
-  }
-  return {...yards,groundCover:{beds:beds3D,sample:cover}}
+  return {...yards,beds3D}
 }
