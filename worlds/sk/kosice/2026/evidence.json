@@ -648,6 +648,24 @@
       "use": "support",
       "notes": "Muted reddish granite at the central square.",
       "limits": "Local colour reference only. Light and weather vary along the walk."
+    },
+    {
+      "id": "KE-WM-180760620",
+      "use": "support",
+      "notes": "December 2025. Holy Trinity stone courses, paired blind niches, three tall lights and a square portal beneath a small pediment.",
+      "limits": "Steep perspective. Projecting cornices conceal some upper details."
+    },
+    {
+      "id": "KE-WM-106479437",
+      "use": "support",
+      "notes": "June 2021. St Anthony’s three doors, oval grilles, paired niches, white finish and returned cornice.",
+      "limits": "Front view. Side returns, depth and dates of repairs are uncertain."
+    },
+    {
+      "id": "KE-WM-60445959",
+      "use": "support",
+      "notes": "March 2017. St Anthony portal, crest, high gable, flanking figures and two oculi.",
+      "limits": "The sculpture and heraldry are simplified. The view does not verify the 2026 surface."
     }
   ]
 }

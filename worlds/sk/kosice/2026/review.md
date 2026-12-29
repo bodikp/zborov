@@ -89,3 +89,7 @@ The westward view across Hviezdoslavova still has a bare skyline either side of 
 ## Street surfaces · builder inspection
 
 Compared 16 fixed visitor views along both runs, through the square and at the ends. The separate paving, cycle lanes and track beds break up the granite field. Reduced the pink cast of the lanes and removed regular wave bands. The walking test crosses all five mapped decks in both directions and stops at three open banks. Check the joins at intersections, repeating paving and missing activity in wider views. The water shading approximates reflections. These checks do not establish photo parity.
+
+## Hlavná churches · builder inspection
+
+Compared four street views per church. Holy Trinity now has a triplet of tall lights and two low copper caps. St Anthony has three doors and two oval grilles. A geometry check catches missing panes, counts the door positions and checks the rear spire against the mapped height. The limestone colour varies more strongly than in the December photo. Sculptures, carved panels, side returns and tower depths remain approximate. No independent score.

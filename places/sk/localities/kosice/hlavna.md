@@ -29,7 +29,7 @@ KE-WM-47842709 shows the paired tracks and dark edges to the grooves. Compare KE
 
 ## Street evidence
 
-The [Commons inventory](../../../../evidence/collections/kosice/images/commons.json) provides 97 address links for 76 of the 94 extension fronts. The matcher includes Hlavná ul., Hlavna without a space and paired numbers such as 063, 065. These links are leads. Named views add three buildings and one neighbour. At 80 addresses a linked photograph informed the elevation. The other 14 fronts lack an address match. The two church sites use separate evidence. See [selected sources](../../../../worlds/sk/kosice/2026/evidence.json) for dates and [streetSpec](../../../../assets/scenes/kosice-hlavna.js) for the interpretation. Check rainwater details, the tenancy and glazing dates before treating them as current.
+The [Commons inventory](../../../../evidence/collections/kosice/images/commons.json) provides 97 address links for 76 of the 94 extension fronts. The matcher includes Hlavná ul., Hlavna without a space and paired numbers such as 063, 065. These links are leads. Named views add three buildings and one neighbour. At 80 addresses a linked photograph informed the elevation. Two unnumbered church sites link photos by mapped way, bringing coverage to 82 of 94. Twelve fronts still lack direct links. See [selected sources](../../../../worlds/sk/kosice/2026/evidence.json) for dates and [streetSpec](../../../../assets/scenes/kosice-hlavna.js) for the interpretation. Check rainwater details, the tenancy and glazing dates before treating them as current.
 
 | Subject | Local observations and limits |
 | --- | --- |
@@ -75,7 +75,11 @@ KE-WM-54461113 shows Žobrákov dom at 71 between the glazed wall of 69 and a pi
 
 The mapped building:levels values for 6, 72, 83, 88, 99, 107, 110, 111, 112, 113 and 117 replace the height rule unless a photographed elevation takes precedence. The tag at 117 also indicates pink paint. These are still provisional. At 11 three circular openings punctuate the attic screen. At 69 the glazed wall spans several floors. At 10 the deep projecting colonnade and central fanlight are visible in KE-WM-131221842. KE-WM-20757622 shows circular windows and a roof balustrade at 76.
 
-Two unnumbered properties are churches. KE-WM-180895364 places Holy Trinity (48379555) beside the low Levoča House and taller Slávia. The twin towers are inferred from the 2009 silhouette. KE-WM-180760621 confirms the narrow separation and roof contrast in 2025. At St Anthony (48358523) the source gives a height of 50 m. KE-WM-43646343 shows the tapered spire from the cloister. The position of the rear tower, stucco, portal and window pattern are provisional. These street shells have no interiors.
+### Two church fronts
+
+Holy Trinity (48379555) stands beside the low Levoča House and taller Slávia. KE-WM-180760620 (2025) shows three tall round-headed windows over a square portal, two relief panels, paired blind niches, limestone courses and a deep dentilled cornice. KE-WM-180895364 shows the belfry balusters, low copper caps with circular panels and the paired central lights under the gable. Check the side lane in KE-WM-180760621. Tower depth, stone colour and the reliefs remain estimates.
+
+St Anthony (48358523) has three portals and two oval grilles. KE-WM-106479437 (2021) and KE-WM-60445959 (2017) show a white front, paired statues, a raised triangular pediment and shallow curved shoulders. Relative to the mapped 20.3 m width the cornice is about 15 m high. The 50 m mapped height includes the rear tower. KE-WM-43646343 shows its clock, two stages of openings and grey spire from the convent. The belfry position and side walls are provisional. Both buildings are street shells. Figures, heraldry and carved reliefs are simplified.
 
 ### Summer gardens
 
