@@ -18,8 +18,11 @@ test('Dlhá Lúka has its own 2026 visit and overview in the shared place menu',
   const first=readFileSync(join(dir,'index.html'),'utf8');
   await buildVisits(dir);
   assert.equal(readFileSync(join(dir,'index.html'),'utf8'),first);
-  for(const texture of ['lime-large-crown','birch-medium-crown','pear-crown','apple-bark','cherry-blade'])
-    assert.ok(readFileSync(join(dir,'street',texture+'.webp')).length>0,texture);
+  for(const kind of ['lime','birch','pear','apple','cherry','spruce'])
+    for(const layer of ['bark','blade','crown','medium-crown','large-crown']){
+      const name=kind+'-'+layer+'.webp';
+      assert.ok(readFileSync(join(dir,'street',name)).length>0,name);
+    }
   const places=catalogue(visits);
   assert.equal(places.find(p=>p.place===dlhaLuka.place).href,'dlha-luka-visit.html');
   for(const place of places){
