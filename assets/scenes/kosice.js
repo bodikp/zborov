@@ -1,3 +1,4 @@
+import {facadeExposure} from '../materials/facade-exposure.js';
 import {inscription} from '../architecture/shop-stock.js';
 import {squareTrim} from './kosice-stucco.js';
 import {weathered} from '../architecture/wall-weathering.js';
@@ -434,15 +435,29 @@ export function urbanLayers({materials=true,placed}={}){
   // KE-WM-198134030. Cool granite courses along the Hlavná axis.
   const streetPaving={pinkMix:.32,tint:[.53,.596,.69],axis:[.946,.324]};
   const library=materials?civicLibrary({streetPaving}):null;
-  const group=new T.Group(),parts={};
+  const group=new T.Group(),parts={},exposureMaps=[];
   function layer(name,draw,exteriorFinishes){
     const b=construction({exteriorFinishes}),g=new T.Group();
     b.placed=placed;
     g.name=name;
-    draw(b);
     const street=name==='Hlavná'||name.startsWith('Hlavná · ')||name==='Alžbetina · context';
+    const fronts=new Map();
+    if(materials&&((street&&name!=='Hlavná · park')||name==='Námestia')){
+      const part=b.part;
+      let active;
+      b.part=id=>{active=id;part(id)};
+      b.placed=item=>{
+        if(item.builder==='buildFront'&&active){
+          if(!fronts.has(active))fronts.set(active,[]);
+          fronts.get(active).push(item.front);
+        }
+        placed?.(item);
+      };
+    }
+    draw(b);
     if(street)b.exposeRoof('clay');
     b.finish(g,library?.regular,{label:name});library?.apply(g);
+    if(fronts.size)exposureMaps.push(facadeExposure(g,fronts));
     if(street)for(const mesh of g.children){
       if(mesh.name.endsWith(' · clay'))mesh.material.roughness=.96;
     }
@@ -450,6 +465,7 @@ export function urbanLayers({materials=true,placed}={}){
     return g;
   }
   return {group,parts,layer,dispose(){
+    exposureMaps.forEach(map=>map.dispose());
     library?.dispose();
     group.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
   }};

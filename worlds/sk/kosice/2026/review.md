@@ -69,3 +69,7 @@ Use the visitor stops `#ke-108` and `#ke-115` for the corner display and the thr
 ## Shopfronts · builder inspection
 
 Compared fifteen street views in the software light profile against 60e03e56. The first pass repeated books, lamps and separate signs where 55 and 85 have continuous fronts. Check the fascia over the piers and the centre of the timber hood at 57. At 22 look along the outside of the planted terrace for the clear route. At 106 compare the suspended notices and recessed shop door with KE-WM-43763532. At 32–38 check the green signboards, changes in opening width and the full black surround. These are unfitted comparisons. Stock, colours and generic lettering are approximate. The shops are shallow displays. Check glazing on a device with street reflections enabled before judging realism.
+
+## Façade light · builder inspection
+
+Compared twelve fixed views against 3e3b7ca1 in the light visitor. Check the balcony soffits at 51 and 115, the sills at 22 and 108 and the turn at 41. The added shade follows the depth of each projection. The estimates use the front elevation at 10 samples per metre. They miss light blocked by trees and buildings across the street. The runoff marks and damp plaster are inferred. Repeated dark windows and the open ends of the street still stand out. The renders use the same cameras across builds. In an unmatched comparison with KE-WM-43767683 at 115, the upper windows reflect a much wider range of sky tones in the photograph and round trees screen more of the shops.
