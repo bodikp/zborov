@@ -1,3 +1,5 @@
+import {entryCanopy} from './entry-canopy.js';
+import {doubleGlazed,entryStyle} from './resolve.js';
 import {frame,turn,sequence,facade,balustrade,roof,dormer,downpipe} from './components.js';
 
 const {min,max,abs}=Math;
@@ -85,7 +87,7 @@ export function buildModern(batch,h,{point=(...v)=>v,floor=-.18,height}={}){
   const long=end?d:w,across=end?w:d;
   const rise=min(4.45,across/2*p.pitch);
   const style={skirt:p.plinth?.key,sash:p.sash,wall:p.wall,color:h.wallTone,base:p.base,foot:p.plinth?.color??(p.study==='eaves'?0x704638:0x968475),
-    trim:p.blinds?0xc6a080:trim,frame:p.frame,detail:true,transom:p.transom,seed:h.id};
+    surround:p.surround,trim:p.surround==='plain'?h.wallTone:p.blinds?0xc6a080:trim,frame:p.frame,doubleGlazed:doubleGlazed(h),detail:true,transom:p.transom,seed:h.id};
   const endStyle={...style};
   if(p.loftFinish==='boards')Object.assign(endStyle,{wall:'upright',color:0x664937});
   if(p.loftFinish==='contrast')Object.assign(endStyle,{wall:'roughcast',color:0xae7962});
@@ -98,7 +100,7 @@ export function buildModern(batch,h,{point=(...v)=>v,floor=-.18,height}={}){
   const run=steps(doorSide,entryX,sill,1.24,sill>.47,p.stepFoot);
   const entrance={point:doorSide.point(entryX,sill,0),width:1.24,
     apron:doorSide.point(entryX,0,run),outward:sideDoor?[1,0]:[0,1]};
-  const door={x:entryX,w:1.03,h:2.12,y:sill+1.06,kind:'door',frame:'oak'};
+  const door={x:entryX,w:1.03,h:2.12,y:sill+1.06,kind:'door',frame:'oak',entryStyle:entryStyle(h.id,p)};
   const bayX=i=>(i-(n-1)/2)*(close?min(span+.55,unit):unit);
   const openings=sideDoor?[]:[door];
   for(let i=0;i<n;i++){
@@ -169,15 +171,9 @@ export function buildModern(batch,h,{point=(...v)=>v,floor=-.18,height}={}){
         slope:rise/(d/2+.36),run:min(2.4,d*.43),style:{color:0xffead1,base:-1},tone:h.tone,cover:p.material});
     }
   }
-  if(p.canopy){
-    const mount=doorSide.at(entryX,0,0),y=sill+2.42;
-    mount.quad(p.material,h.tone,[-.95,y+.25,0],[-.95,y,1.03],[.95,y,1.03],[.95,y+.25,0]);
-    mount.box('enamel',0x68584c,0,y-.03,1.03,1.94,.09,.04);
-    for(const side of [-.81,.81]){
-      mount.pipe('enamel',0x604e43,[side,y-.52,0],[side,y,.94],.032,6);
-      mount.pipe('enamel',0x604e43,[side,y+.21,0],[side,y-.04,1.04],.04,6);
-    }
-  }
+  const head=sill+door.h;
+  if(p.canopy&&e-head>.2)entryCanopy(doorSide.at(entryX,head,0),
+    {span:1.9,depth:1.03,clearance:e-head,tone:h.tone});
   if(h.parts.chimney){
     const x=hip&&p.plinth?-min(long*.21,max(0,(long-across)/2-.52)):-long*.21;
     base.box('courses',0xb7937d,x,e+(rise+.76)/2,0,.52,rise+.76,.57);

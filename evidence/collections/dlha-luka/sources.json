@@ -26,6 +26,7 @@
       "date": "2022-07-09",
       "credit": "vlado saro",
       "license": "CC-BY-SA-4.0",
+      "lab": {"source": true, "preview": "https://backend.freemap.sk/gallery/pictures/409444/image?width=600"},
       "places": [
         "dlha-luka"
       ],
@@ -34,7 +35,7 @@
         "Kamenec",
         "Dlhá Lúka"
       ],
-      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
+      "notes": "Inspected 600 px preview. Approximate geotag. Provisional fit Mineralna-01 uses the pavilion roof. The apartment alignment and birches are checks. No 2026 continuity assumed."
     },
     {
       "id": "DL-FM-511732",
@@ -98,6 +99,7 @@
       "date": "2023-07-23",
       "credit": "1ondrej chopper",
       "license": "CC-BY-SA-4.0",
+      "lab": {"source": true, "preview": "https://backend.freemap.sk/gallery/pictures/511738/image?width=600"},
       "places": [
         "dlha-luka"
       ],
@@ -106,7 +108,7 @@
         "Kamenec",
         "Dlhá Lúka"
       ],
-      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
+      "notes": "Inspected 600 px preview. Approximate geotag. Provisional world fit Kostolna-01 uses the 2023 street alignment. Continuity to 2026 is uncertain."
     },
     {
       "id": "DL-FM-511739",

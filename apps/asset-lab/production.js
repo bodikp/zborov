@@ -469,6 +469,10 @@ async function startStreet(E){
     const peak=key=>Math.max(...warm.map(v=>v[key]));
     $('streetReport').textContent+=' · up to '+peak('calls')+' draws · '+peak('triangles').toLocaleString()+' triangles'+
       (peak('peak')?' · '+(peak('peak')/1048576).toFixed(1)+' MiB street geometry & maps · '+(peak('uploads')/1048576).toFixed(1)+' MiB panel uploads':'');
+    const foliage=k=>Math.max(...warm.map(v=>v.planting[k]));
+    if(foliage('crowns')||foliage('blades'))$('streetReport').textContent+=
+      ' · planting peaks · '+foliage('crowns')+' 3D trees · '+foliage('leafTriangles').toLocaleString()+
+      ' leaf triangles · '+foliage('blades').toLocaleString()+' grass blades';
     $('streetReport').dataset.results=describeRun(E,results);
   };
   side=params.get('side')==='right'?1:-1;
@@ -504,7 +508,8 @@ window.addEventListener('lightframe',()=>{
     editionName(s.edition)+' · '+s.houses+' buildings',
     s.detail?s.detail.gates+' gates · '+(options.planting?s.detail.shrubs:0)+' shrubs':'',
     s.triangles.toLocaleString()+' / '+s.total.toLocaleString()+' panel triangles',
-    s.trees+' 3D trees · '+s.leaves.toLocaleString()+' leaves',
+    s.trees+' close + '+s.midTrees+' intermediate 3D trees',
+    (s.leafTriangles+s.midTriangles).toLocaleString()+' leaf triangles · '+s.grass.toLocaleString()+' grass blades',
     s.items+' / '+s.pages+' pages · '+(bytes/1048576).toFixed(1)+' MiB panels, parts & maps',
     'Whole scene · '+calls+' draws · '+triangles.toLocaleString()+' triangles'
   ].filter(Boolean).join(' · ');

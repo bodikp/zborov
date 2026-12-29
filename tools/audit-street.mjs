@@ -31,6 +31,50 @@ const R={shadowMap:{}}
 ctx.year(2026,{})
 assert(ctx.street.options.enabled&&ctx.street.options.scope==='street')
 assert.equal(ctx.street.options.edition,'g36')
+if(process.argv.includes('--vegetation')){
+  // Use the same loaded world and camera as the street audit. Time only
+  // foliage selection and streaming. This deliberately excludes GPU time.
+  const settings={pixelsHigh:720,software:false}
+  function move(s){
+    const {eye,target,fov}=walkPose(s)
+    camera.position.fromArray(eye)
+    camera.lookAt(...target)
+    camera.fov=fov
+    camera.updateProjectionMatrix()
+    camera.updateMatrixWorld()
+  }
+  move(183)
+  ctx.street.update(camera,settings,()=>{},R,false)
+  const trees=ctx.street.data.trees
+  const focal=settings.pixelsHigh*camera.projectionMatrix.elements[5]/2
+  const frame=()=>trees.draw(camera,focal,ctx.street.options,false)
+  frame()
+  const coverage=[]
+  for(const sign of [1,-1]){
+    const rows=[]
+    for(let i=0;i<=240;i++){
+      move(sign===1?183+i*.5:303-i*.5)
+      const start=performance.now()
+      const stats=frame()
+      const ms=performance.now()-start
+      const field=trees.root.getObjectByName('Ground cover')
+      const ground=field.children.reduce((n,m)=>n+m.count*m.geometry.index.count/3,0)
+      assert(stats.trees<=32&&stats.midTrees<=192)
+      // Detail selection has hysteresis. Compare roots independently of the active cut.
+      const counts=[stats.grass,ground,stats.roots]
+      if(sign===1)coverage.push(counts)
+      else assert.deepEqual(counts,coverage[240-i],`Planting coverage changed at sample ${240-i}`)
+      rows.push({ms,ground,...stats})
+    }
+    const summary={}
+    for(const key of ['ms','trees','midTrees','leafTriangles','midTriangles','grass','ground']){
+      const a=rows.map(r=>r[key]).sort((a,b)=>a-b)
+      summary[key]=[.5,.95,1].map(p=>+a[Math.ceil(p*a.length)-1].toFixed(2))
+    }
+    console.log(JSON.stringify({sign,frames:rows.length,summary}))
+  }
+  process.exit(0)
+}
 ctx.street.options.edition='g13'
 let paving=0
 for(const {geometry,quads} of accessRecords(()=>true,true)){
@@ -189,6 +233,8 @@ Object.assign(street.options,{materials:false,planting:false,mode:'full'})
 aim(entrancePose())
 assert.equal(street.stats.triangles,street.stats.total)
 assert.equal(street.stats.trees,0)
+assert.equal(street.stats.midTrees,0)
+assert.equal(street.stats.midTriangles,0)
 assert.equal(fronts.root.children[0].visible,false)
 Object.assign(street.options,{materials:true,planting:true,mode:'clusters',scope:'pilot'})
 aim(entrancePose())

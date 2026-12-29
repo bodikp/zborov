@@ -6,6 +6,8 @@ import {applyDaylight,illuminate,receiverLayout} from '../packages/renderer/dayl
 import {panelDraw,panelSource} from '../packages/renderer/streetPanels.js';
 import {profiles,displaySize,selectedProfile} from '../packages/renderer/display.js';
 import {outdoorLighting} from '../packages/renderer/lighting.js';
+import {nearShadowRange} from '../packages/world/radiance.js';
+import {closeShadowFilter} from '../packages/renderer/radiance.js';
 import {profileCases,equivalentProfiles} from '../apps/asset-lab/measurements.js';
 
 const face=[0,0,0, 4,0,0, 4,2,0, 0,2,0];
@@ -138,4 +140,42 @@ test('the browser to Cycles camera retains pose, horizon, zoom and both lens shi
     const roundtrip=pt.clone().unproject(original).project(copy);
     assert(roundtrip.distanceTo(pt)<1e-8);
   }
+});
+
+test('vegetation benchmark compares identical eye-level shots within each scene',async()=>{
+  const {plantingCases}=await import('../apps/asset-lab/measurements.js');
+  const {plantingStudies}=await import('../assets/scenes/viewpoints.js');
+  const tasks=plantingCases(plantingStudies,1,profiles);
+  assert.equal(tasks.length,18);
+  assert.equal(tasks.filter(t=>!t.reuse).length,6);
+  for(const [i,t] of tasks.entries()){
+    assert.equal(t.shot,'walk');
+    assert.equal(t.id,plantingStudies[Math.floor(i/3)]);
+    assert.equal(t.reuse,i%3!==0);
+    assert.equal(t.profile,profiles[i%3]);
+  }
+  assert.deepEqual(equivalentProfiles([{scene:'forest'},{scene:'river'}]),[]);
+});
+
+test('the close cascade tracks PCF footprint across shadow resolutions',()=>{
+  const s=new T.DirectionalLight().shadow;
+  Object.assign(s.camera,{left:-11.68,right:11.68});
+  for(const resolution of [768,1024,2048]){
+    s.mapSize.setScalar(resolution);
+    closeShadowFilter(s);
+    const pitch=23.36/resolution;
+    assert(s.normalBias>pitch*s.radius);
+    assert(s.normalBias<2*pitch);
+    assert(s.bias<0);
+  }
+});
+
+test('the active street supplies the close shadow range independently of the castle',()=>{
+  const village=new T.Vector3(775,-146,-1680);
+  assert.equal(nearShadowRange(village,53),53);
+  assert.equal(nearShadowRange(village,0),0);
+  assert.equal(nearShadowRange(village),0);
+  assert.equal(nearShadowRange(new T.Vector3(2,8,5)),25);
+  assert.equal(nearShadowRange(new T.Vector3(104,8,5)),4);
+  assert.equal(nearShadowRange(new T.Vector3(0,40,0)),0);
 });

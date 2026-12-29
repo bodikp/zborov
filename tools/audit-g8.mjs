@@ -12,6 +12,8 @@ import {benchmarkView,walkView} from '../dist/assets/scenes/g8-path.js';
 import {surroundings} from '../dist/g8-runtime.js';
 const read=name=>readFileSync('dist/g8/'+name);
 const spec=JSON.parse(read('street.json'));
+const texture=name=>readFileSync('dist/'+(spec.textureDir??'./g8/')+name);
+for(const file of ['sky.jpg','spray.png'])assert(texture(file).length>100);
 const packed=gunzipSync(read('street.bin')),data=new Float32Array(packed.buffer,packed.byteOffset,spec.offset);
 assert.equal(packed.length,spec.offset*4+768*768*4);
 assert(data.every(Number.isFinite));
@@ -19,7 +21,7 @@ const mats=Object.fromEntries(Object.keys(spec.meta).map(k=>[k,new T.MeshBasicMa
 const fixed=surroundings(data,spec.groups,mats);
 for(const m of fixed.children)assert(m.name in mats);
 for(const [key,entry] of Object.entries(spec.meta)){
-  if(entry.mapped)for(const name of ['rgb','normal','ormh'])assert(read(key+'-'+name+'.webp').length>100);
+  if(entry.mapped)for(const name of ['rgb','normal','ormh'])assert(texture(key+'-'+name+'.webp').length>100);
 }
 let next=0;
 for(const p of spec.pages){

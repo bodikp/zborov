@@ -1,6 +1,24 @@
 # Review
 
-[World building](SKILL.md) · [Quality levels](SKILL.md#quality-goals) · [Asset record](#asset-review-record) · [Judge prompts](#judge-prompts)
+[World building](SKILL.md) · [Architecture and reuse](#repository-architecture-reviewer-v1) · [Quality levels](SKILL.md#quality-goals) · [Asset record](#asset-review-record) · [Judge prompts](#judge-prompts)
+
+## Repository architecture reviewer v1
+
+**Read only. Return recommendations in the conversation.** Leave code, records, scores and generated files untouched. Do not implement fixes, commit, push or publish. This review stands apart from the visual judges below.
+
+Would the next town or era benefit from the work already done? Compare the implementation with the [division of responsibilities](SKILL.md#what-owns-a-decision) and each world's current [target](layout.md#world-target). Cover all shared code and every place and era by default, including local implementations inside shared directories, studies, tools and apps. Use history to distinguish recent drift, long-standing exceptions and progress towards reuse.
+
+- **Local choices.** Trace ordinary properties and exceptions from evidence and placement through the actual builders. Compare promised and actual [L1, L2 and L3 treatment](assembly.md#property-treatment). A researched width fits L1. A hand-built wing at one L1 address deserves explanation. Preserve distinctive L2 geometry and check that L3 uses a dedicated, reviewed asset for the right era. Consult existing reviews and [asset needs](assembly.md#asset-needs) for known compromises.
+- **Town independence.** Follow each town’s imports through shared helpers, re-exports, generated inputs and dynamic loads. Flag every dependency on another town’s assembly, rendering, placements or private data, even when the result looks good. Cite the chain from consumer to owner and identify what to extract and what stays local. Verify that the shared part can run without either town. A justified local implementation is allowed. Shared assets, regional sources and a catalogue listing independent worlds are legitimate.
+- **Shared construction.** Look for repeated models, materials, behaviours and assembly rules across places and eras. Check for town assumptions in shared defaults and templates accumulating options for one address. Which consumers inherit a change automatically, which opt in and which bypass it?
+- **Discovery and dependencies.** Follow direct imports, nested components and generated populations. Can you find the selected [asset and its controls](layout.md#asset-identity) in the [Lab](layout.md#automatic-asset-pages) and trace its use back to the same world? Check both directions. An empty usage list cannot establish that a change is isolated.
+- **Outputs.** Check for custom viewers duplicating existing studies or camera tools. Look for forks between the Lab, visitor and offline outputs, including local substitutes for [shared rendering](rendering.md#core-principles) that change the subject with distance or device.
+
+**Generalize only what transfers.** Name a second use or a common physical rule. Separate reusable behaviour from dated measurements and exceptions. Consider an existing preset, a small component or a separate template before adding more controls. Leave experiments local while the benefit is uncertain. Reserve independent asset IDs for selectable subjects.
+
+**Report** the revision, comparison baseline if available, coverage by subsystem and place × era, and anything sampled or unverified. Lead with the most consequential drift. For each finding cite the relevant rule or target and concrete code locations, explain the effect on actual consumers and suggest the smallest change, where it belongs and how to verify it. Distinguish confirmed mismatches, unfinished work and reuse opportunities. Include examples worth preserving. State when no drift was found.
+
+## Visual reviews
 
 A reader should be able to reproduce the view or interval, understand the first visible discrepancy and see which claim it affects. Use the current brief or target and leave the implementation unchanged in a review-only task.
 
@@ -49,13 +67,15 @@ Use `npm run check:reviews -- assets/vegetation/tree/oak/review.md` with the rel
 
 ## World review record
 
-Use `review.md` beside `target.md` with `revision` and `achieved` as above, omitting `comparisons`. Identify the place and era, route, build, platform, settings, reviewer, actual visitor output and evidence. Explain what was tested, where it works, the first failure and what remains unvisited. Leave unsupported overall levels open.
+Before accepting a world, check each category against the [shared assets and templates](assembly.md#property-treatment). Trace representative placements from local data to the assets actually drawn, including ordinary properties away from featured views. Flag duplicated construction, missing shared assets and performance shortcuts in world code. Report local stand-ins as gaps in L1 coverage. Check that each instance retains its identity as viewing distance changes.
+
+Use `review.md` beside `target.md` with `revision` and `achieved` as above, omitting `comparisons`. Identify the place and era, views or route, build, platform, settings, reviewer, actual visitor output and evidence. Explain what was tested, where it works, the first failure and what remains unvisited. Leave unsupported overall levels open.
 
 Compare a useful selection of [transferred landmark cameras](assembly.md#landmark-cameras-in-the-world) and additional world views with the full setting visible. State the source, placement, camera and result. Test L1 coverage beyond named exceptions. A recording can establish visible issues. It cannot establish how the controls feel. Separate asset defects, placement mistakes and evidence gaps. Flag changes needed in `asset-needs.md` for the assembly agent.
 
 ## Judge prompts
 
-Use the applicable prompt with the scope and reporting rules above. For shared materials, components and vegetation test physical scale, a changed condition and a second use for transfer claims. Check a shared default and a local override. Keep specific visual observations even when a quality target is met.
+Use the applicable prompt with the scope and reporting rules above. Identify the biggest remaining discrepancy in the whole subject and whether it warrants changing the overall form or rendering before refining details. For shared materials, components and vegetation test physical scale, a changed condition and a second use for transfer claims. Check a shared default and a local override. Keep specific visual observations even when a quality target is met.
 
 ### Visual verdicts
 
@@ -112,4 +132,4 @@ Use **Pass** for convincing appearance or direct agreement within scope, **Parti
 
 ### Visit judge v2
 
-> Read the world’s `target.md`. Visit the specified place and era. Check the promised extent and [property treatments](assembly.md#property-treatment) against actual placements. Identify missing properties and template substitutes for promised custom work. Sample ordinary L1 areas beyond the named L2 streets and L3 landmarks where applicable. Use the validation evidence in the target and distinguish what you inspected from what you inferred. Score accuracy, realism and coverage independently of customization. Where do you first lose your way, stop believing the view or fail to do what the target promises? Turn back and describe what changes. Compare the actual visitor output with the selected historical evidence, including relevant inherited camera matches. Which placements, sightlines, contacts, patterns of activity and transitions hold up? Which conflict with evidence or remain unknown? Cite the views and route you inspected. Flag missing or resolved [asset needs](assembly.md#asset-needs) for the assembly agent without repeating the asset review. Explain accuracy, realism and coverage. Break down the findings where useful and leave unsupported overall levels open. Name one thing to preserve, the most important blocker and what would settle it.
+> Read the world’s `target.md`. Visit the specified place and era. Check the promised extent, [property treatments](assembly.md#property-treatment) and [asset reuse](#world-review-record) against actual placements. Identify missing properties and template substitutes for promised custom work. Sample ordinary L1 areas beyond the named L2 streets and L3 landmarks where applicable. Use the validation evidence in the target and distinguish what you inspected from what you inferred. Score accuracy, realism and coverage independently of customization. Where do you first lose your way, stop believing the view or fail to do what the target promises? Turn back and describe what changes. Compare the actual visitor output with the selected historical evidence, including relevant inherited camera matches. Which placements, sightlines, contacts, patterns of activity and transitions hold up? Which conflict with evidence or remain unknown? Cite the views and any route you inspected. Flag missing or resolved [asset needs](assembly.md#asset-needs) for the assembly agent without repeating the asset review. Explain accuracy, realism and coverage. Break down the findings where useful and leave unsupported overall levels open. Name one thing to preserve, the most important blocker and what would settle it.

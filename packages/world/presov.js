@@ -3,7 +3,7 @@ import {grade} from './presov-terrain.js';
 // assembly so a new bench, wall return or rail also blocks a visitor.
 import {buildStreetGround} from '../renderer/street-ground.js';
 export {pedestrian} from '../renderer/street-ground.js';
-import {trees} from '../../places/sk/localities/presov/plan.js';
+import {visitTrees as trees} from '../../places/sk/localities/presov/plan.js';
 
 const c=Math.cos(Math.PI*24/180),s=Math.sin(Math.PI*24/180);
 const scale=10,width=120*scale,length=200*scale;

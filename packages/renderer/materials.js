@@ -51,3 +51,26 @@ export async function textureSet(assets,small,shared){
  }))
  return {maps,late}
 }
+
+// The same patch field drives streamed plants. Keep high-frequency colour
+// break-up on the ground and filter it out below the pixel footprint.
+export const turfDryness=period=>`
+ float dryTurf=texture2D(turfStressMap,vWorldP.xz/${period.toFixed(1)}).r;
+`
+
+export function turfSurface(material,map,period){
+ return surface(material,{turfStressMap:map},`
+ #include <color_fragment>
+ vec2 coord=vWorldP.xz;
+ ${turfDryness(period)}
+ float green=layer(coord*.68);
+ float fibre=wobble(coord*5.1);
+ float stubble=1.-smoothstep(.015,.14,length(fwidth(coord)));
+ float fleck=(wobble(coord*25.)-.5)*stubble;
+ // A dry lawn still carries short green blades. Only the most exposed
+ // tufts reach the colour of straw.
+ float wear=smoothstep(.27,1.,.76*dryTurf+.20*green+.25*(fibre-.5)+.32*fleck);
+ vec3 pigment=mix(vec3(.48,.62,.47),vec3(1.09,.63,.48),wear);
+ diffuseColor.rgb*=pigment*(.76+.38*green+.15*fibre+.46*fleck);
+ `)
+}

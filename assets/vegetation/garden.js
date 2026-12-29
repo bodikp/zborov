@@ -39,35 +39,54 @@ function bloom(t,[x,y,z],r,phase){
 
 // Both the dark interior and the outer leaf sprays follow the same branching
 // profile. Every spray starts on a crown triangle, never on a camera-facing card.
-function grow(t,seed,form,w,h,d,budget,flowers,shootsOnly){
+function grow(t,seed,form,w,h,d,budget,flowers,shootsOnly,leanX=0,leanZ=0){
   const p=profiles[form],rng=random(seed),petals=random(seed^(shootsOnly?0x53ad:0x36dc5));
   const upright=form==='screen',evergreen=upright||form==='spread';
   const leaf=p.green[Math.floor(rng()*p.green.length)],angle=rng()*tau;
-  const reach=min(.17,w*.18,d*.18,h*.235);
+  // Broad crowns need the shoulder rings even in the compact mesh.
+  // Otherwise a few long triangles run from the skirt to the leader and
+  // the same number of small sprays leaves conspicuous bare planes.
+  const compact=budget<1000,span=max(w,d,h);
+  const broad=form==='loose'&&span>1.25;
+  // Keep a wide specimen from stretching a handful of flat faces across
+  // several metres. Use the same rings for the core and attached shoots.
+  const wide=compact&&(form==='round'||form==='spread')&&span>2;
+  const shoulders=broad||wide;
+  const reach=min(shoulders?.235:.17,w*.18,d*.18,h*.235);
   const rx=w/2-reach,rz=d/2-reach;
   const q=2/p.power;
   const y0=h*p.base+reach*.14,y1=h-reach;
-  const compact=budget<1000;
-  const n=compact?6:budget>2400?14:10,limbs=compact?3:n+2;
-  const top=[0,mix(y0,y1,.84),0];
-  if(!shootsOnly)t.pipe('joinery',wood,[0,0,0],top,min(.038,rx*.17),5,.006);
+  const sides=wide?min(16,Math.ceil(3*span)):0;
+  const n=compact?max(sides,shoulders?8:6):budget>2400?14:10,limbs=compact?3:n+2;
+  // Offset each stem from a common root. The attached limbs follow its
+  // axis and each ring stays inside the reserved horizontal footprint.
+  const top=[leanX,mix(y0,y1,.84),leanZ];
+  const radius=min(.038,rx*.17,leanX||leanZ?h*.06:Infinity);
+  const foot=leanX||leanZ?radius:0;
+  if(!shootsOnly)t.pipe('joinery',wood,[0,foot,0],top,radius,5,.006);
   for(let j=0;j<limbs;j++){
     const a=angle+j*2.39996,k=j%4+1;
     const y=mix(y0,y1,levels[k]);
     const start=.018+y*(upright?.80:.45)*rng();
-    if(!shootsOnly)t.pipe('joinery',wood,[0,start,0],
-      [rx*p.r[k]*cos(a)*.8,y,rz*p.r[k]*sin(a)*.8],min(.014,rx*.12),4,.005);
+    const t0=max(0,(start-foot)/(top[1]-foot));
+    const t1=min(1,y/top[1]);
+    if(!shootsOnly)t.pipe('joinery',wood,[leanX*t0,max(foot,start),leanZ*t0],
+      [leanX*t1+rx*p.r[k]*cos(a)*.8,y,leanZ*t1+rz*p.r[k]*sin(a)*.8],min(.014,rx*.12),4,.005);
   }
-  const rows=compact?[0,2,4,6,7]:levels.map((_,i)=>i);
+  const rows=compact&&!shoulders?[0,2,4,6,7]:levels.map((_,i)=>i);
   const rings=rows.map(j=>levels[j]).map((level,j)=>Array.from({length:n},(_,i)=>{
     const a=angle+tau*(i+.26*(j%2)+.25*rng())/n;
     const r=p.r[rows[j]]*(1-p.rough*rng())/(abs(cos(a))**q+abs(sin(a))**q)**(1/q);
     const jitter=j?min(p.rough*.33,(level-levels[rows[j-1]])*.8):0;
     const y=mix(y0,y1,level-jitter*rng());
-    return [rx*cos(a)*r,y,rz*sin(a)*r];
+    const shift=min(1,y/top[1]);
+    return [leanX*shift+rx*cos(a)*r,y,leanZ*shift+rz*sin(a)*r];
   }));
   let blooms=0;
   const surfaces=n*(rows.length-1);
+  // A screen presents a continuous face. Break up the silhouette with
+  // finer, overlapping sprays while the near-detail cell is resident.
+  const sprays=evergreen?72:broad?26:36;
   // The five-sided stem and four-sided branches are open ended.
   const woodFaces=10+8*limbs;
   const leaves=max(1,Math.floor((budget-woodFaces-2*surfaces)/(2*surfaces)));
@@ -79,19 +98,19 @@ function grow(t,seed,form,w,h,d,budget,flowers,shootsOnly){
     // Extra shoots are sampled on the exact same rest surface. A separate
     // stream prevents detail from moving subsequent coarse attachments.
     const spray=shootsOnly?random(seed^Math.imul(j*n+i+1,0x7a526f)):rng;
-    for(let l=0;l<(shootsOnly?36:leaves);l++){
+    for(let l=0;l<(shootsOnly?sprays:leaves);l++){
       const u=spray(),v=spray();
       // Barycentric points on either side of the AC diagonal used by the batch.
       const origin=A.map((a,k)=>mix(a,C[k],min(u,v))+(u>v?B[k]-a:D[k]-a)*abs(u-v));
       const azimuth=outward+(spray()-.5)*2.69;
       const pitch=max(-origin[1]/reach,(upright?.77:-.05)+.86*levels[rows[j]]+(spray()-.5)*2.05);
-      const len=reach*(.44+.55*spray()),half=len*(evergreen?.22:shootsOnly?.21:.31);
+      const len=reach*(.44+.55*spray()),half=len*(evergreen?(shootsOnly?.145:.22):shootsOnly?.21:.31);
       const axis=[len*cos(pitch)*cos(azimuth),len*sin(pitch),len*cos(pitch)*sin(azimuth)];
       const tip=origin.map((x,k)=>x+axis[k]);
       const tilt=.66+spray()*.34,up=(spray()-.5)*1.36;
       const side=s=>[origin[0]+.43*axis[0]+s*half*sin(azimuth)*tilt,
         max(0,origin[1]+.43*axis[1]+half*(.23+s*up)),origin[2]+.43*axis[2]-s*half*cos(azimuth)*tilt];
-      const value=light*(.62+spray()*1.14);
+      const value=light*(.62+spray()*1.14)*(shootsOnly&&evergreen?1.42:1);
       t.quad('leaf',leaf,origin,side(1),tip,side(-1),[.31*value,.98*value,1.23*value,.75*value]);
       if(flowers&&rows[j]>=3&&petals()<.12&&len<reach*.76){
         bloom(t,tip,reach*.225,petals()*tau);
@@ -99,7 +118,7 @@ function grow(t,seed,form,w,h,d,budget,flowers,shootsOnly){
       }
     }
   }
-  return {triangles:(shootsOnly?72*surfaces:woodFaces+2*surfaces*(leaves+1))+5*blooms,blooms};
+  return {triangles:(shootsOnly?2*sprays*surfaces:woodFaces+2*surfaces*(leaves+1))+5*blooms,blooms};
 }
 
 export function gardenShrub(t,id,form,options={}){
@@ -126,9 +145,81 @@ export function gardenShrub(t,id,form,options={}){
     const x=(i-(count-1)/2)*step;
     const h=height*(count===1?1:1-profiles[form].rough*key);
     roots.push(t.point(x,0,0));
-    const plant=grow(t.at(x,0,0),Math.floor(key*4294967296),form,w,h,depth,budget,flowers,options.compact&&options.shootsOnly);
-    triangles+=plant.triangles;
-    blooms+=plant.blooms;
+    const root=t.at(x,0,0),seed=Math.floor(key*4294967296);
+    const shootsOnly=options.compact&&options.shootsOnly;
+    if(form==='loose'&&min(w,depth,h)>.35){
+      // One stool with a taller leader and two shorter spreading stems.
+      // The fork, lean and height must agree across mesh detail levels.
+      const fork=random(seed^0x7bc93);
+      const phase=tau*fork();
+      if(!shootsOnly)root.pipe('joinery',wood,[0,0,0],[0,.105*h,0],.032,5,.022);
+      triangles+=shootsOnly?0:10;
+      for(let j=0;j<3;j++){
+        const a=phase+j*tau/3+.58*(fork()-.5);
+        const scale=j===0?.67:.51+.14*fork();
+        const rise=j===0?h:h*(.48+.41*fork());
+        const lean=(1-scale)*.49;
+        const plant=grow(root,Math.floor(fork()*4294967296),form,w*scale,rise,depth*scale,
+          (budget-10)/3,false,shootsOnly,w*lean*cos(a),depth*lean*sin(a));
+        triangles+=plant.triangles;
+      }
+    }else{
+      const plant=grow(root,seed,form,w,h,depth,budget,flowers,shootsOnly);
+      triangles+=plant.triangles;
+      blooms+=plant.blooms;
+    }
   }
   return {id,form,width,height,depth,roots,triangles,blooms};
+}
+
+// Choose only within a clear planting envelope. A surveyed patch says
+// nothing about the species or the height of an individual shrub.
+export function gardenMix(id,width,depth){
+  const pool=width>2 ? ['loose','hedge','bank','hedge','loose','screen'] :
+    ['round','bank','spread','screen','bank','round','loose','hedge'];
+  const form=pool[Math.floor(sample(id,'shape')*pool.length)];
+  const typical=gardenForms.find(f=>f.id===form);
+  return {form,width,depth:min(depth,typical.depth),height:typical.height*(.73+.39*sample(id,'height'))};
+}
+
+// Spiral attachments shared by the detailed plot and village mesh.
+export function rosette(rng,size,emit,count=16){
+  for(let i=0;i<count;i++){
+    const l=i*16/count,a=l*2.4+(rng()-.5)*.38,r=size*(1-l*.056);
+    emit([r*sin(a),size*(.38+.045*l),r*cos(a)],size*(.21+.26*rng()),.53+.63*rng(),1.16*rng()-.58);
+  }
+}
+
+export function kitchenRow(t,id,width){
+  const rng=random(Math.floor(sample(id,'row')*4294967296)),n=Math.floor(width/.37);
+  // Two soil ridges follow the terrain through the planting frame. Keep
+  // the crowns level at the roots and bury the perimeter in the grass.
+  // A separate stream keeps leaf placement independent of soil detail.
+  const earth=random(Math.floor(sample(id,'tilth')*4294967296));
+  const crown=.066,span=max(1,Math.ceil(width/.17)),end=min(.12,width*.22);
+  let last;
+  for(let i=-1;i<=span+1;i++){
+    const edge=i<0||i>span;
+    const x=edge?(i<0?-1:1)*(width/2-earth()*end*.46):(i/span-.5)*(width-2*end);
+    const section=[-.43,-.32,-.2,-.09,0,.09,.2,.32,.43].map(z=>{
+      const d=abs(z),toe=d===.43;
+      let h=-.022;
+      if(!edge&&!toe)h=d===.2 ? crown : d===0 ? .009+.015*earth() : .032+.027*earth();
+      const offset=toe?-Math.sign(z)*earth()*.053:d===.2?0:(earth()-.5)*.035;
+      return {point:[x,h,z+offset],light:(.74+earth()*.43)*(d===0 ? .68 : 1)};
+    });
+    if(last)for(let j=1;j<section.length;j++){
+      const strip=[last[j-1],last[j],section[j],section[j-1]];
+      t.quad('plain',0x62472e,...strip.map(p=>p.point),strip.map(p=>p.light));
+    }
+    last=section;
+  }
+  for(const z of [-.2,.2])for(let k=0;k<n;k++){
+    const x=((k+.5)/n-.5)*width+(rng()-.5)*.04;
+    rosette(rng,.13+.07*rng(),([dx,h,dz],w,v,twist)=>{
+      const a=Math.atan2(dx,dz)+twist;
+      const side=s=>[x+.48*dx+s*w*cos(a),crown+.85*h,z+.48*dz-s*w*sin(a)];
+      t.quad('leaf',0x658251,[x,crown,z],side(1),[x+dx,crown+h,z+dz],side(-1),[.38*v,v,.86*v,.72*v]);
+    },8);
+  }
 }

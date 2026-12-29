@@ -4,7 +4,7 @@ import {existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'n
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {placeScopes, zborov, district, examples} from '../apps/asset-lab/study-scopes.js';
-import {listedScenes} from './reconstruction.mjs';
+import {listedScenes,records} from './reconstruction.mjs';
 import {districtPhotos} from '../places/sk/districts/bardejov/inventory.mjs';
 import {kosicePhotos} from '../places/sk/localities/kosice/inventory.mjs';
 import {readCollections} from '../research/collections.mjs';
@@ -102,11 +102,14 @@ function studyLinks(studies) {
 }
 
 export function placePages(places, source = join(root, 'apps/asset-lab'), assets = []) {
+  const worlds=[...records('world').keys()].sort().reverse();
   function assetLink(key){
+    const world=worlds.find(id=>id.startsWith('sk.'+key+'@'));
+    const photos=world?`<a href="world-photos.html?world=${escape(world)}">World photos / Snímky sveta</a>`:'';
     const local=assets.filter(a=>a.dir.startsWith('places/sk/localities/'+key+'/landmarks/'));
-    if(!local.length)return '';
+    if(!local.length)return photos;
     const href='asset.html?kind=Landmarks&amp;location='+encodeURIComponent(local[0].location);
-    return '<a href="'+href+'">Landmarks / Pamiatky ('+local.length+')</a>';
+    return '<a href="'+href+'">Landmarks / Pamiatky ('+local.length+')</a>'+photos;
   }
   const href = p => p.kind === 'survey' ? 'photos.html' : 'photos.html?town=' + p.key;
   const selector = places.filter(p => p.file).map(p =>

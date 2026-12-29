@@ -1,3 +1,4 @@
+import {patchNoise} from '../ground/catalog.js';
 import { random } from '../vegetation/geometry.js';
 
 // Metric studies of three observed street types. Coordinates are local to a
@@ -133,31 +134,39 @@ export function streetLayout(def) {
     let cover={grass:'verge',lawn:'lawn',track:'lawn',bank:'bank',hay:'rough',lattice:'lawn'}[material]??null;
     const mask=masks.get(material);
     if(mask) {
-      const {n,cover:roots}=mask;
-      const i=(Math.floor(-z*n/1.2)&(n-1))*n+(Math.floor((material==='track'?u-lo:u)*n/1.2)&(n-1));
+      const {n,cover:roots,span=1.2}=mask;
+      const i=(Math.floor(-z*n/span)&(n-1))*n+(Math.floor((material==='track'?u-lo:u)*n/span)&(n-1));
       if(roots[i]<180)cover=null;
     }else if(material==='track'&&Math.abs(u-lo-.6)<.245)cover=null;
     else if(material==='lattice'&&(Math.abs(u*10-Math.floor(u*10)-.5)>.235||
       Math.abs(-z*10-Math.floor(-z*10)-.5)>.235))cover=null;
     if(u-lo<.025||hi-u<.025||d<.07)cover=null;
     if(section.lot?.house && u>section.lot.wall+.8 && u<section.lot.wall+11)cover=null;
-    return {height,material,cover,moisture:section.bank?.91:.52,
-      density:material==='lattice'?.65:1,cut:material==='lattice'?.38:cover==='lawn'?.85:section.bank?.43:.57};
+    const wet=patchNoise(x,z,1.48,52);
+    const managed=section.lot?.seed%11/10 || 0;
+    return {height,material,cover,moisture:section.bank?.91:.14+.69*wet,
+      density:material==='lattice'?.65:1,cut:material==='lattice'?.38:cover==='lawn'?.65+.37*managed:section.bank?.43:.57};
   }
   function plantStreet(plant) {
     const rand=random(seed+910);
+    const occupied=new Set();
     for(let i=0;i<def.count;i++) {
       if(i>=12&&i<21) {
         const t=-7-(i-12)*5.52;
         const k=i%2;
-        if(river&&!k)plant(i,route(t)-half-9.96,t,'alder',1);
-        else {
-          const lot=lotAt(k,t);
-          const station=lot.from-.94;
-          plant(i,route(station)+(k?1:-1)*(lot.wall+1.07),station,
-            ['apple','pear','lime','cherry'][i%4],i%3?0:1);
+        if(river&&!k){
+          plant(i,route(t)-half-9.96,t,'alder',1);
+          continue;
         }
-        continue;
+        const lot=rows[k].filter(l=>!occupied.has(l)&&l.i!==0&&Math.abs(l.drive)<68)
+          .sort((a,b)=>Math.abs(a.drive-t)-Math.abs(b.drive-t))[0];
+        if(lot){
+          occupied.add(lot);
+          const station=lot.i<0?lot.to+1:lot.from-1;
+          plant(i,route(station)+(k?1:-1)*(lot.wall+.68),station,
+            ['apple','pear','lime','cherry'][i%4],i%3?0:1);
+          continue;
+        }
       }
       const k=i%2, side=k?1:-1,z=rand(-67.9,67.9);
       const bank=river&&!k,near=bank&&i%6===0;

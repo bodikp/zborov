@@ -22,9 +22,12 @@
   "else": {
     "additionalProperties": {
       "type": "object",
-      "if": {"required": ["frame"], "properties": {"frame": {"const": "asset"}}},
+      "if": {"required": ["frame"], "properties": {"frame": {"enum": ["asset", "world"]}}},
       "then": {
-        "required": ["asset", "source", "width", "height", "status", "pose", "points"],
+        "if": {"properties": {"frame": {"const": "world"}}},
+        "then": {"required": ["world"]},
+        "else": {"required": ["asset"]},
+        "required": ["source", "width", "height", "status", "pose", "points"],
         "properties": {
           "status": {"enum": ["estimated", "fitted"]},
           "pose": {
@@ -43,6 +46,7 @@
       },
       "properties": {
         "asset": {"type": "string"},
+        "world": {"type": "string", "minLength": 1},
         "source": {"type": "string"},
         "status": {"type": "string"},
         "width": {"type": "number", "exclusiveMinimum": 0},

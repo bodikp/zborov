@@ -71,6 +71,10 @@ with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
     geography=Path('places/sk/localities/zborov')
     for part in ['geo','terrain']:
         shutil.copytree(root/geography/part,stage/geography/part)
+    for name in ['1955/placements.json','2026/ground.json']:
+        placements=Path('worlds/sk/zborov')/name
+        (stage/placements).parent.mkdir(parents=True,exist_ok=True)
+        copy(root/placements,stage/placements)
     # Zborov's renderer has a castle layer and two settlement networks.
     # Resolve the place first so a second town's era can never bleed into it.
     plan=json.loads(subprocess.check_output(['node','tools/visitor-plan.mjs','sk.zborov']))
@@ -119,6 +123,8 @@ with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
     else:
         for k in ['cloud','surface','landcover']:assets[k+'.bin']=','
         for k in TEXTURES:assets[k]=None
+        # All eras can use the public panorama when the archive is absent.
+        assets['sky.webp']='street/sky.jpg'
         Path('faces.json').write_text('[]')
         Path('language/credits.json').write_text('{}')
         copy(root/'places/sk/localities/zborov/survey.md',src/'LICENSE-sources')
@@ -139,9 +145,10 @@ with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
     # HTML or external build-time source may enter the public Lab target.
     if lab:
         subprocess.run(['node','tools/build-presov.mjs',root/'dist'],cwd=root,check=True)
-        copy(root/'apps/asset-lab/production.js',src/'production.js')
-        js=subprocess.check_output([root/'node_modules/.bin/esbuild','production.js','--bundle','--minify','--format=iife','--target=es2020','--legal-comments=none'])
-        (root/'dist/production.js').write_bytes(b'const assets='+json.dumps(assets).encode()+b';\n'+js)
+        for entry,mode in [('production.js','iife'),('compare-zborov.js','esm')]:
+            copy(root/'apps/asset-lab'/entry,src/entry)
+            js=subprocess.check_output([root/'node_modules/.bin/esbuild',entry,'--bundle','--minify','--format='+mode,'--target=es2020','--legal-comments=none'])
+            (root/'dist'/entry).write_bytes(b'const assets='+json.dumps(assets).encode()+b';\n'+js)
         sys.exit(0)
     sys.path.insert(0,str(src))
     from language.build_locale import localized

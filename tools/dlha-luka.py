@@ -7,12 +7,14 @@ import xml.etree.ElementTree as ET
 import numpy as np
 from scipy.ndimage import gaussian_filter
 from PIL import Image
+from shapely import STRtree
 from shapely.geometry import LineString, Polygon, Point, box
 from shapely.ops import nearest_points, unary_union
 
 folder = Path(sys.argv[1])
 out = Path('places/sk/localities/dlha-luka')
-frame = box(-625, -1210, 680, 1270)
+# Carry the southern service access through its junction with I/77 at Z 1330.83.
+frame = box(-625, -1210, 680, 1270).union(box(-80, 1270, 90, 1340))
 origin = (21.293, 49.3312)
 scale = (72700, -111230)
 
@@ -50,15 +52,17 @@ height = laser('DMP')-ground
 grade = np.rint((gaussian_filter(ground,2.5)[::2,::2]-286)*100).astype(int).tolist()
 root = ET.parse(folder/'osm').getroot()
 nodes = {v.get('id'):xy(v.get('lon'),v.get('lat')) for v in root.findall('node')}
+settlement = box(-581.6, -1201.284, 654.3, 1245.776)
 ways, buildings = [], []
 for way in root.findall('way'):
     key = way.get('id')
     tags = {i.get('k'):i.get('v') for i in way.findall('tag')}
     vertices = [nodes[n.get('ref')] for n in way.findall('nd')]
     if 'building' in tags:
-        lon,lat = np.mean(vertices,axis=0)
-        if -581.6 <= lon <= 654.3 and -1201.284 <= lat <= 1245.776:
-            buildings.append((key,tags,Polygon(vertices)))
+        # Retain whole outlines even when most of the roof lies outside.
+        outline = Polygon(vertices)
+        if settlement.intersects(outline):
+            buildings.append((key,tags,outline))
         continue
     kind = 'stream' if tags.get('waterway')=='stream' else tags.get('highway')
     if kind not in ('primary','residential','service','living_street','unclassified','tertiary','footway','cycleway','stream','track'):
@@ -68,6 +72,23 @@ for way in root.findall('way'):
         if part.length:
             ways.append(dict(id=key,kind=kind,points=path(part.coords)))
 
+# A pair of L1 envelopes can overlap without a duplicate source footprint.
+# Count each pair once and ignore shared edges and rounding slivers.
+def report_overlaps(label, shapes):
+    pairs = STRtree(shapes).query(shapes, predicate='intersects')
+    overlaps = []
+    for i,j in zip(*pairs):
+        if i >= j:
+            continue
+        area = shapes[i].intersection(shapes[j]).area
+        if area > .01:
+            overlaps.append((round(area, 2), buildings[i][0], buildings[j][0]))
+    print(label, len(overlaps), 'pairs over 0.01 m², largest first', sorted(overlaps, reverse=True)[:5])
+
+
+rings = [poly for _,_,poly in buildings]
+report_overlaps('Survey', rings)
+report_overlaps('L1 rectangle candidates', [poly.minimum_rotated_rectangle for poly in rings])
 roads = unary_union([LineString(w['points']) for w in ways if w['kind'] not in ('stream','footway','track','cycleway')])
 lots = []
 for key,tags,poly in buildings:

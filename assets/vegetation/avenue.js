@@ -1,9 +1,9 @@
-import {distantCrown} from '../vegetation/distant-crown.js';
+import {distantCrown} from './distant-crown.js';
 // Retain each original attachment and tint, but restore the curved leaf
-// margins on trees that overhang the approach to the two church portals.
+// margins on nearby deciduous trees, independent of the viewing route.
 import * as T from 'three';
-import {leafGeometry} from '../vegetation/geometry.js';
-import {bladeLevels} from '../vegetation/leaf-clusters.js';
+import {leafGeometry} from './geometry.js';
+import {bladeLevels} from './leaf-clusters.js';
 
 function refine(crown,kind){
   const blade=leafGeometry(kind),src=blade.attributes.position;
@@ -45,17 +45,22 @@ function refine(crown,kind){
   return g;
 }
 
-export function portalLeaves(park,{detail=true,stride=5}={}){
+export function avenueLeaves(park,{studyDetail=()=>false,stride=5,sprays,range=Infinity}={}){
   const detailed=new Map(),distant=new Map(),crowns=[];
   for(const tree of park.children){
     const {x,z}=tree.position;
     const mesh=tree.getObjectByName('Leaves'),base=mesh.geometry;
     const kind=tree.name.includes('oak')?'oak':'lime';
-    const near=Math.min(Math.hypot(x+3,z-34),Math.hypot(x+42,z-5),Math.hypot(x+17,z+19))<=8;
-    if(detail&&near&&!detailed.has(base))detailed.set(base,refine(base,kind));
-    const fine=detail&&near?detailed.get(base):base;
-    mesh.geometry=fine;
-    crowns.push({x,z,kind,mesh,base,fine});
+    if(!sprays&&!detailed.has(base))detailed.set(base,refine(base,kind));
+    if(sprays&&!detailed.has(base)){
+      const blade=leafGeometry(kind),{position,uv}=blade.attributes;
+      const [level]=bladeLevels(position.array,uv.array,blade.index.array);
+      detailed.set(base,sprays(base,level,position));
+      blade.dispose();
+    }
+    const fine=detailed.get(base);
+    mesh.geometry=sprays||studyDetail(x,z)?fine:base;
+    crowns.push({tree,kind,mesh,base,fine});
   }
   // Cycles and geometry inspection keep the original detail. Low resolution
   // cube maps and distant WebGL trees share three small crown meshes.
@@ -70,13 +75,16 @@ export function portalLeaves(park,{detail=true,stride=5}={}){
   }
   return {
     select(camera){
-      for(const {mesh,x,z,kind,base,fine} of crowns){
-        const d=camera?Math.hypot(x-camera.position.x,z-camera.position.z)*Math.tan(camera.fov*Math.PI/360):Infinity;
-        mesh.geometry=d>24?reduced(base,kind):d>11?base:fine;
+      for(const {tree,mesh,kind,base,fine} of crowns){
+        const distance=camera?tree.position.distanceTo(camera.position):Infinity;
+        tree.visible=!camera||distance<range;
+        const d=camera?distance*Math.tan(camera.fov*Math.PI/360):Infinity;
+        mesh.geometry=d>24?reduced(base,kind):d>(sprays?6:11)?base:fine;
       }
     },
     dispose(){
-      for(const {mesh,fine} of crowns)mesh.geometry=fine;
+      for(const {mesh,base,tree} of crowns){tree.visible=true;mesh.geometry=base}
+      for(const g of detailed.values())g.dispose();
       for(const g of distant.values())g.dispose();
     }
   };

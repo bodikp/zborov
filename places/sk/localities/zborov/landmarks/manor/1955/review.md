@@ -9,7 +9,11 @@ comparisons: []
 
 # Šerédy manor · Kaštieľ Šerédiovcov · 1955
 
-**Photo coverage** · 4 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
+**Photo coverage** · 5 assigned · 0 camera-matched · 0 matched pairs inspected. Count each image or panorama ID once across support, independent checks and direct comparisons. Context, exclusions and pending items are separate.
+
+A80 now supports the paired tower lights and pale blind arch. Its [1955 world camera](../../../../../../../worlds/sk/zborov/1955/review.md#a80-projection) is an estimated projection for the settlement. It contributes no independent match to the landmark score below.
+
+The [gallery check](../../../../../../../worlds/sk/zborov/1955/review.md#gallery-glazing) tests a closed reflective surface behind the two grilles. In the village approach, the bars remain legible above the transom. The similar brightness of the two openings differs from S01 and S02. This check leaves the landmark score unchanged.
 
 ## Reinspection · 1561af3
 

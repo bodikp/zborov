@@ -13,7 +13,7 @@ export function manualWalk(live,canvas,guide){
   function label(){
     button.setAttribute('aria-pressed',String(active));
     button.textContent=active?(sk?'Späť na trasu':'Back to route'):(sk?'Voľná chôdza':'Walk freely');
-    help.textContent=active?(sk?'Pohyb WASD, šípky alebo ovládač · Rozhliadnutie ťahaním':'Move with WASD, arrows or the pad · Drag to look · Q/E to turn'):'';
+    help.textContent=active?(sk?'Pohyb WASD, šípky alebo ovládač · Pohľad ťahaním, IJKL alebo Ctrl+šípky':'Move with WASD, arrows or the pad · Look with drag, IJKL or Ctrl+arrows'):'';
     pad.hidden=!active;
     guided.hidden=active;
   }

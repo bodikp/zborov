@@ -9,9 +9,15 @@ Coordinates are metres in EPSG 8353, with u = E + 255840 and v = −1167770 − 
 
 Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA. All rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.
 
-The three terrain grids are decimal signed elevations in row order. Ground and valley are in centimetres relative to local datum, with shapes 341 × 341 and 269 × 403. Relief uses quarter units with a vertical offset and shape 561 × 561. The numbered suffix gives the starting row. All grids are transformed, resampled estimates.
+The terrain grids are decimal signed elevations in row order. Ground and valley are in centimetres relative to local datum, with shapes 341 × 341 and 269 × 403. Relief uses quarter units with a vertical offset and shape 561 × 561. The numbered suffix gives the starting row. All grids are transformed, resampled estimates.
 
 Historical reconstructions use the [research catalogue](../../../../research/README.md), the plan references and inventory sources in history.js. The 1955 roof centres are interpreted from historical aerial imagery. Street reference links identify public panorama views. The published source contains generated geometry and camera parameters. Photographs, full aerial tiles, scanned plans, and material maps have separate rights and are excluded. Monument clusters are anonymous geometric estimates, with no identification of individuals.
+
+## Extended terrain survey for the 2026 buildings
+
+The [DMR grid](terrain/dmr-000.csv) is derived from [MP-182](../../../../research/maps/README.md), DMR 5.0 first cycle © ÚGKK SR, GKÚ Bratislava, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The archive timestamp is 26 June 2024. Acquisition predates the 2025 orthophoto. Some buildings, roads and earthworks may have changed. DMR models bare ground and cannot establish storeys, roof pitch or chimney height.
+
+The [extractor](../../../../tools/extract-zborov-ground.py) reads 400 LZW tiles from the national archive. It uses the S-JTSK03 pixel centres from the world file, bilinear interpolation at 4 m intervals and centimetre rounding relative to 475 m Bpv. The local grid starts at x −288, z −2464 and ends at x 1600, z −320. There are 473 columns and 537 rows. The 14 decimal CSV parts have the same row convention as the earlier valley files. The [registration check](../../../../research/rendering/g72.md) compares all overlapping grid nodes.
 
 ## Yard vegetation in the 2026 world
 
@@ -26,6 +32,16 @@ Rough lawns, crops, shadow edges and low trees can resemble shrubs. The model in
 [ridges25.json](geo/ridges25.json) records interpretations of the dominant roof planes from Ortofotomozaika SR 2025 © GKÚ Bratislava, NLC (CC BY 4.0, MP-167). Each key is a mapped building ID. In the local [box](geo/boxes.json) frame, each row gives the ridge axis, the hip inset at the low and high ends of that axis, and the ridge position across the other axis from its low end. All three distances are percentages of the respective projected eaves spans. Zero inset gives a gable.
 
 I inspected crops rotated to the mapped axes and compared roof seams and changes of slope with the exported faces. A tonal break can also mark a repair or shadow. The offsets are estimates constrained to the central 42–58% of the span because aerial displacement, roof overhang and neighbouring structures make absolute position uncertain. The 2025 roof interpretation supersedes any earlier generic profile at these IDs. It does not establish roof heights or façade details.
+
+The [G50 review](../../../../research/rendering/g50.md) adds eight interpretations. Štúrova 27 and Hlavná 27 read as local Z ridges. Zborov 457 has a smaller transverse volume along the low Z edge. The principal ridges at Zborov 653, Mlynská 3 and 10, Bardejovská 2 and Školská 17 follow local X. These estimates leave the footprint registration unchanged. The roof breaks at Zborov 666 and 695 were too ambiguous to add profiles.
+
+The [G59 comparison](../../../../research/rendering/g59.md) adds local X ridges
+at Podhradie 27 and 90 and Na Stebníčku 36. The rotated 2025 crops show
+a long division between two slopes. At Podhradie 90 it runs toward the
+high side of the local Z span. The inferred 58% offset uses the existing
+uncertainty limit. A straight roof edge over the recessed frontage is
+possible, but the crop does not settle the extent of the overhang.
+The registered eaves and wall outlines are retained.
 
 ### Intersecting roofs
 
@@ -62,6 +78,12 @@ The strip at 51103195 ends near a narrower parallel path. The modeled road edge 
 The key is the principal building in [ridges25.json](geo/ridges25.json). Its two longitudinal slopes continue over the listed `parts` at the same absolute elevations, including across successive party walls. The hip on the opposite end stays in place. The secondary peaks move by less than half a metre from their separate registered estimates. The visible change in colour at SNP 18 and 39 is retained with `patch`. Repair, glare and shadow are possible explanations.
 
 The `stacks` field gives likely chimney centres in survey metres by supporting building. Compact roof features with elongated shadows informed these 25 positions. A vent or other projection may look similar. The widths, heights and finishes are inferred. A mapping unit alone does not warrant a separate chimney. The older ridge offset constraint still applies, so some seams differ from the photograph, especially at SNP 8. I left uncertain roof breaks separate, including the offset wing at Osloboditeľov 5 and the end section at SNP 14.
+
+## Low terraces in the 2026 world
+
+[terraces25.json](geo/terraces25.json) gives inferred stack centres in survey metres by supporting roof. I reviewed the nine rows on Zákutie and Krátky rad in the registered 15 cm orthophoto (MP-167, Ortofotomozaika SR 2025 © GKÚ Bratislava, NLC, CC BY 4.0). With each row rotated so easting increases to the right, I marked compact features with short oblique shadows beside the ridge. I left out the thin lines running down entire slopes and indistinct marks. Some bays on Krátky rad have alternating light and dark caps. There are eight likely projections along each seven-bay strip there.
+
+The 69 positions on 66 roof records interpret a repeating pattern. I used a common transverse offset per row and kept the centres at least 0.55 m from the nominal gable ends for flashing. This shifts some positions by up to about half a metre. The supporting ID near a dividing wall is a modelling choice. The map gives no evidence of flue ownership, precise height, purpose or wall finish. The model reuses the generic capped stack and the inferred residential plaster palette.
 
 ## South frontage of Námestie Čsl. Arm.
 
@@ -108,3 +130,16 @@ The numbers follow the model register. Read the 24 August 2024 Panoramax sequenc
 | 51103362 · 29 | PX-4c3e6028, PX-df813eef, PX-06 | Yellow blind end, small rear light, tiled red slopes and one visible stack. The short front roof projection informs the porch. Door and front windows are estimates. |
 | 51103357 · 30 | PX-06, PX-10e4c365, PX-6a6d6efd | Peach wall, paired dark windows, gabled dormers and an open covered end. Two further dormers appear on the garden slope from above. Retained the lighter aerial colour despite the dark appearance from the road. The position of the side flight is inferred. |
 | 51103361 · 32 | PX-01a205b8, PX-963097d3 | The red roof, two windows and garage are a tentative match to the farther frontage. The nearer pale wall in the first image is a separate volume. The side entrance, chimney and rear elevation remain uncertain. |
+
+## Checking planting against MP-167
+
+The 2026 assembly accepts up to two clear runs per building. Each accepted centre and direction comes from yard25. The run can be a clipped or loose hedge, flowering bank, upright evergreen, rounded shrub or spreading conifer. A second run on relatively level ground away from lanes can instead be a kitchen bed. These shapes, planting heights and uses are inferred. The gate planting is a separate inference based on free space and is excluded from the survey count.
+
+To inspect the registration locally, run these commands from the repository root. Supply the licensed survey tile directory as SURVEY. Keep the annotated crops with the local review.
+
+```sh
+PLANTING_SURVEY="$PWD/exports/planting-survey.json" npm run check:world
+python3 tools/planting-survey.py exports/planting-survey.json "$SURVEY" exports/planting-survey.png
+```
+
+The paired images show three dense blocks containing inferred kitchen beds. Each is 72 m across. Cyan circles indicate canopy centres, yellow circles show shrub runs and magenta indicates kitchen beds. This is a targeted check of coordinates. It cannot estimate the accuracy of the crop classification or the completeness of the village inventory.

@@ -1,7 +1,8 @@
+import {visibleCrowns} from './packages/renderer/vegetation.js';
 import { createMaterials } from './assets/vegetation/materials.js';
 import { treeModel } from './detail.js';
 import * as T from 'three';
-import { sizes, species, specimen } from './assets/vegetation/catalog.js';
+import { sizes, specimen } from './assets/vegetation/catalog.js';
 import { treeStream } from './tree-stream.js';
 import { transitionTracker } from './transitions.js';
 
@@ -20,7 +21,7 @@ function atlas() {
 
 // Frustum pruning is first per 32 m cell, then per crown. A single instance
 // batch holds all species. A crown costs one quad at distance or four distinct
-// depth slices nearer the eye. The closest tree can load its real skeleton.
+// depth slices nearer the eye. Large crowns stream their original 3D specimens.
 export async function forest(layout, textures, streaming) {
   const stream = treeStream({ make: treeModel, ...streaming });
   const [meta, map] = textures ?? (await atlas());
@@ -98,12 +99,10 @@ export async function forest(layout, textures, streaming) {
   const sphere = new T.Sphere(),
     frustum = new T.Frustum(),
     projection = new T.Matrix4();
-  let active,
-    model,
-    cacheKey = '',
+  const resident = new Map();
+  let cacheKey = '',
     lastLight = -1,
-    pending,
-    arrived = 0;
+    pending;
   let counters = {};
   let tracker, fixedLevels, fixedViews;
   const tint = [new T.Color(0xffb229), new T.Color(0x46ccff), new T.Color(0xd076ff)];
@@ -113,12 +112,11 @@ export async function forest(layout, textures, streaming) {
       Math.hypot(34, 0.5 * (cell.max - cell.min) + 4),
     );
     for (const t of cell.trees) {
-      const { tile, w, h } = meta.forms[specimen(t.kind, 'medium', t.variant).id];
-      t.tile = tile;
       t.spec = specimen(t.kind, sizes[t.form], t.variant);
-      const forms = species[t.kind].forms;
-      t.w = (t.scale * w * forms[t.form].radius) / forms[1].radius;
-      t.h = (t.height * h) / forms[1].height;
+      const {tile,w,h} = meta.forms[t.spec.id];
+      t.tile = tile;
+      t.w = t.scale*w;
+      t.h = t.scale*h;
       t.promoteAt = Math.max(4.8, t.w * 1.12);
       t.radius = Math.hypot(t.w, t.h) * 0.53;
       t.slopeX = (layout.elevation(t.x + 1, t.z) - layout.elevation(t.x - 1, t.z)) / 2;
@@ -156,10 +154,6 @@ export async function forest(layout, textures, streaming) {
     frustum.setFromProjectionMatrix(projection);
     candidates.length = 0;
     const total = Math.round(layout.entries.length * density);
-    let closest,
-      near = Infinity,
-      prefetch,
-      bestRatio = 1.5;
     for (const cell of layout.cells) {
       if (!frustum.intersectsSphere(cell.sphere)) continue;
       for (const t of cell.trees) {
@@ -169,62 +163,42 @@ export async function forest(layout, textures, streaming) {
         if (!frustum.intersectsSphere(sphere)) continue;
         const d = sphere.center.distanceTo(camera.position);
         t.distance = d;
-        if (d < near) {
-          closest = t;
-          near = d;
-        }
-        if (d < 36 && d < bestRatio * t.promoteAt) {
-          bestRatio = d / t.promoteAt;
-          prefetch = t;
-        }
         candidates.push(t);
       }
     }
-    // Start the closest approach to a detail threshold in the background.
-    // Only the original nearest-tree distance and dwell authorize a swap.
-    const wanted =
-      !fixedLevels && closest && (quality === 'full' || near < closest.promoteAt) ? closest : null;
-    if (wanted !== pending && wanted !== active) {
-      pending = wanted;
-      arrived = time;
+    const projected = camera.projectionMatrix.elements[5] * 0.5;
+    const chosen = new Set(fixedLevels ? [] :
+      visibleCrowns(candidates, resident, projected, quality === 'full'));
+    for (const [t,model] of resident) if (!chosen.has(t)) {
+      model.dispose();
+      resident.delete(t);
     }
-    if (!wanted || wanted === active) pending = null;
-    const ready = !!pending && (time - arrived > 0.22 || quality === 'full');
-    const target = wanted ?? prefetch;
-    const same = target && model?.tree.info.id === target.spec.id;
-    stream.prepare(same ? null : target?.spec, time, ready, stationary);
-    let swapped = false;
-    if (ready) {
-      const next = same ? model : stream.take(pending.spec);
-      if (next) {
-        if (model !== next) {
-          model?.dispose();
-          model = next;
-          root.add(model.visual);
-        }
-        active = pending;
-        pending = null;
-        model.visual.position.set(active.x, active.y, active.z);
-        model.visual.scale.setScalar(active.scale);
-        model.visual.rotation.y = active.turn;
-        swapped = true;
-      }
+    pending = [...chosen].find(t => !resident.has(t));
+    stream.prepare(pending?.spec, time, true, stationary);
+    const next = pending && stream.take(pending.spec);
+    const promoted = next ? pending.spec.id : null;
+    if (next) {
+      next.visual.position.set(pending.x,pending.y,pending.z);
+      next.visual.scale.setScalar(pending.scale);
+      next.visual.rotation.y = pending.turn;
+      root.add(next.visual);
+      resident.set(pending,next);
+      pending = [...chosen].find(t => !resident.has(t));
     }
-    if (model) {
-      model.visual.visible =
-        !!active &&
-        active.rank < total &&
-        (wanted === active || active.distance < Math.max(5, active.w * 1.26)) &&
-        candidates.includes(active);
-      if (model.visual.visible) model.update(camera, quality, debug);
-    }
+    let detail = 0;
+    for (const model of resident.values()) detail += model.update(camera, quality, debug);
     mesh.count = 0;
     ground.count = 0;
     tracker?.begin();
-    const projected = camera.projectionMatrix.elements[5] * 0.5;
     let layers = 0,
       far = 0,
       high = 0;
+    // Give the limited slice budget to the largest projected crowns.
+    for(const t of candidates)t.screen=t.h*projected/Math.max(.1,t.distance);
+    const eligible=candidates.filter(t=>t.screen>(t.sliced?.052:.066)&&
+      camera.position.y-t.y-.5*t.h<=t.distance*.72&&!resident.has(t));
+    if(eligible.length>128)eligible.sort((a,b)=>b.screen-a.screen||a.rank-b.rank);
+    const detailed=new Set(eligible.slice(0,128));
     for (const t of candidates) {
       const { x, y, z, h, w, tile, turn, distance } = t;
       if (distance < 420) {
@@ -232,7 +206,7 @@ export async function forest(layout, textures, streaming) {
         matrix.set(r, 0, 0, x, t.slopeX * r, -t.slopeZ * r, 1, y + 0.055, 0, -r, 0, z, 0, 0, 0, 1);
         ground.setMatrixAt(ground.count++, matrix);
       }
-      if (t === active && model.visual.visible) {
+      if (resident.has(t)) {
         tracker?.tree(t.rank, 2, 0, (projected * h) / distance);
         high++;
         continue;
@@ -247,7 +221,8 @@ export async function forest(layout, textures, streaming) {
       if (fixedViews) view = fixedViews[t.rank] ??= view;
       const above = view === 2,
         side = view % 2;
-      let sliced = !above && distance < Math.max(20, h * 4) && layers < 128;
+      let sliced = !above && detailed.has(t);
+      t.sliced = sliced;
       if (fixedLevels) sliced = fixedLevels[t.rank] ??= sliced;
       tracker?.tree(t.rank, sliced ? 1 : 0, view, (projected * h) / distance);
       color.setScalar(t.shade);
@@ -298,10 +273,10 @@ export async function forest(layout, textures, streaming) {
       high,
       layers,
       far,
-      detail: high ? model.high : 0,
+      detail,
       stream: stream.diagnostic,
-      waiting: ready && !swapped,
-      promoted: swapped ? active.spec.id : null,
+      waiting: !!pending,
+      promoted,
       changes: tracker?.result(),
     };
     return counters;
@@ -313,8 +288,7 @@ export async function forest(layout, textures, streaming) {
     update,
     startPass(lock) {
       cacheKey = '';
-      active = pending = null;
-      if (model) model.visual.visible = false;
+      pending = null;
       tracker = transitionTracker(layout.entries.length);
       fixedLevels = lock === 'levels' ? [] : null;
       fixedViews = lock === 'views' ? [] : null;
@@ -324,7 +298,8 @@ export async function forest(layout, textures, streaming) {
     },
     dispose() {
       stream.dispose();
-      model?.dispose();
+      for (const model of resident.values()) model.dispose();
+      resident.clear();
       root.removeFromParent();
       geometry.dispose();
       mesh.dispose();

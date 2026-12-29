@@ -1,6 +1,6 @@
 ---
 name: world-building
-description: Reconstruct Slovakia across places and eras in the Zborov repo. Use for discovery, evidence and camera fitting, targets, shared assets and landmarks, scene and world assembly, rendering in Three.js or Blender, Lab and visitor site work, visual review, builds and publication.
+description: Reconstruct Slovakia across places and eras in the Zborov repo. Use for discovery, evidence and camera fitting, targets, shared assets and landmarks, scene and world assembly, rendering in Three.js or Blender, Lab and visitor site work, visual review, repository architecture and reuse audits, builds and publication.
 ---
 
 # Build Slovakia
@@ -11,6 +11,8 @@ Make a real place recognisable at a particular time. Decide what someone should 
 
 Start at any goal. A research note, an improved material, a camera fit or a critique can stand alone. Keep useful work by other contributors. Choose the approach, order, sample and number of iterations that suit the request. The brief or target, record formats, evidence limits and review criteria define success. Recipes illustrate ways to get there.
 
+**Judge the whole result at the intended distance.** Work on the largest visible discrepancy first. Establish the overall form, proportions and relationships before polishing details. If a measurement improves but the same defect dominates the view, reconsider the evidence, model or rendering technique.
+
 **Start with the existing tools.** Reuse the applicable reader, solver, renderer, Lab view and checks. When a capability is missing, extend the common tool or add a specialized tool that reads or writes the same records. Explain the gap and verify an existing example alongside the new one. A new subject should need no separate viewer for an existing interaction.
 
 | Goal | Complete when |
@@ -19,11 +21,13 @@ Start at any goal. A research note, an improved material, a camera fit or a crit
 | [Define a target](layout.md#goals) | The asset brief or place × era target makes scope, exclusions, quality and validation evidence specific enough for someone else to judge. |
 | [Build an asset](assets.md) or [landmark](assets.md#landmarks) | The intended state and controls work in the Lab, decisions trace to selected evidence and the promised use can be inspected. |
 | [Match a photo](discovery.md#camera-calibration) | The exact source and model state can be compared again, discrepancies are measured and the applicable Lab view works. |
-| [Assemble a scene or visit](assembly.md) | The composition demonstrates the intended relationships. A visit also works along the promised route and has current, evidence-linked asset needs. |
+| [Assemble a scene or visit](assembly.md) | The composition demonstrates the intended relationships. A world supports the experience in its target and has current, evidence-linked asset needs. |
 | [Render a preview, live view or film](rendering.md) | Each requested output preserves the same model and action. Its appearance and performance hold up under the promised viewing conditions. |
-| [Review](review.md) | A reader can reproduce the findings and distinguish demonstrated results, gaps and untested claims. |
+| [Review an asset or visit](review.md) | A reader can reproduce the findings and distinguish demonstrated results, gaps and untested claims. |
+| [Review architecture and reuse across towns](review.md#repository-architecture-reviewer-v1) | A read-only report shows where implementation drifts from the skill or targets, what could be shared and what should stay local. |
 | [Expose work in the Lab or visitor site](layout.md#asset-lab) | The item is discoverable in scope. Its actions, links and return paths work. |
-| [Integrate and publish](publishing.md) | Applicable checks, shared main and the requested live revision are verified. |
+| [Integrate changes](publishing.md#repository-handoff) | Applicable checks pass and the changes are on shared main. |
+| [Publish a site](publishing.md) | The requested site's live revision and affected features are verified. |
 
 A partial pass can end with open goals. State what the evidence supports, what falls short and what would settle the remaining questions. Never lower the target to match the result.
 
@@ -31,8 +35,10 @@ A partial pass can end with open goals. State what the evidence supports, what f
 
 - **Evidence** describes what a source can establish. A **place** brings together geographic identity, findings and changes across eras. See [where records belong](layout.md#locations-and-deliverables).
 - An **asset** is an independently selectable model. A **landmark** is an asset for a particular site. Keep reusable construction and materials shared. Put local measurements, condition and exceptions with the dated use.
-- A **scene** exercises relationships between assets or supplies a group of placements. Give each asset family [shared study scenes](rendering.md#asset-studies) so builders can improve models and rendering independently of a particular world. A scene has no separate target, formal review or score.
-- A **world** composes a place in an era for a visit. **Discovery → target → assembly → review** connects available evidence to the intended visit, its implementation and the result. A Lab study can inform that work without becoming a visitor world.
+- A **Lab study scene** exercises assets or rendering in a repeatable setting. Reuse [study scenes](rendering.md#asset-studies) across asset families. Scenes have no separate target, formal review or score.
+- A **world** composes a place in an era for a visit. **Discovery → target → assembly → review** connects available evidence to the intended visit, its implementation and the result. Current [location scenes](assembly.md#scenes-and-placements) group placements for a place. A world can be inspected in the Lab without a separate study.
+- **Assembly** selects assets, parameters and placements from local data. The **renderer** controls how much detail to draw while preserving those choices.
+- **Towns are independent.** Custom assembly or rendering can stay local when the target warrants it. Never import another town’s implementation or data, directly or through a shared helper. When a second town needs the behaviour, extract a place-independent component and have both towns use it. Keep local facts with each town.
 - Keep facts in their owning records. Generate the catalogue, usage and summaries from those records and the actual builders. [Layout](layout.md) defines the deliverables and links to the [schemas](schemas/).
 
 ## Quality goals
@@ -57,4 +63,4 @@ Keep goals fixed during a comparison. Record achieved levels separately, with re
 
 Write research once in English. Keep Slovak and English place names, dated historical aliases and original credits. Provide both languages for published interface text. Respect source rights and the [public repository boundary](layout.md#publication-boundaries).
 
-For changes, fetch and integrate shared main before editing and follow [publishing](publishing.md) once at handoff. Discussion alone needs no release. Publish the separate visitor site only on request.
+For changes, fetch and integrate shared main before editing. Follow the [applicable checks](publishing.md#checks-by-change) for the work in scope.

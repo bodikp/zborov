@@ -1,7 +1,7 @@
 // Additional metric finishes for urban and ecclesiastical architecture.
 // Keep asset-specific pigment in the geometry, except for the glazed mosaic.
 import {choirGlass} from './elisabeth-choir-glass.js';
-import {carvedLimestone} from './mineral-relief.js';
+import {carvedLimestone,squareSetts} from './mineral-relief.js';
 import {ashlarRepeat,elisabethMasonry} from './elisabeth-masonry.js';
 import {elisabethRoof} from './elisabeth-roof.js';
 import {glassField,heraldicField} from './painted-glass.js';
@@ -226,7 +226,7 @@ export function civicTile(key,n=256){
   return tile;
 }
 
-export function civicLibrary(){
+export function civicLibrary({streetPaving}={}){
   const regular=finishLibrary(),cache=new Map();
   function apply(group){
     for(const mesh of group.children){
@@ -239,10 +239,12 @@ export function civicLibrary(){
       const ashlar=cathedralSkin&&key==='dressedCourse',carving=cathedralSkin&&key==='carvedStone';
       const choir=exteriorGlass&&mesh.geometry.userData.exteriorFinish;
       const recipe=choir?'choirGlass':mosaic?'elisabethRoof':ashlar?'elisabethMasonry':carving?'carvedLimestone':key;
-      const repeat=ashlar?ashlarRepeat:def.repeat;
+      const street=streetPaving&&key==='graniteSetts';
+      const repeat=street?6:ashlar?ashlarRepeat:def.repeat;
       if(!cache.has(recipe)){
         let tile;
-        if(choir)tile=choirGlass();
+        if(street)tile=squareSetts(1024,streetPaving);
+        else if(choir)tile=choirGlass();
         else if(carving)tile=carvedLimestone();
         else if(ashlar)tile=elisabethMasonry();
         else if(mosaic)tile=elisabethRoof(makeTile(def.base,{n:1024,seed:317}));
@@ -252,6 +254,17 @@ export function civicLibrary(){
       const uv=mesh.geometry.attributes.uv;
       if(repeat!==span/1000)for(let i=0;i<uv.array.length;i++)uv.array[i]*=span/(1000*repeat);
       const m=mesh.material;
+      if(street){
+        // Use one origin across the ramp, gate cutout and level square.
+        const {tint,axis:[a,b]}=streetPaving;
+        m.color.setRGB(...tint);
+        const {position,normal}=mesh.geometry.attributes;
+        for(let i=0;i<uv.count;i++){
+          if(Math.abs(normal.getY(i))<.95)continue;
+          const x=position.getX(i),z=position.getZ(i);
+          uv.setXY(i,(a*x-b*z)/repeat,-(b*x+a*z)/repeat);
+        }
+      }
       m.userData.finishId=def.id;
       Object.assign(m,cache.get(recipe));
       if(exteriorGlass){

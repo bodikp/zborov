@@ -1,3 +1,4 @@
+import {lines} from '../../places/sk/localities/presov/lines.js';
 // Hlavná 84, 82, 80A and 80 in PO-WM-56824210 and PO-WM-110097374.
 // Use the Košice wall, storey and carriageway builders underneath the local
 // profiles. The lettering and shop tenants vary between photographs.
@@ -46,7 +47,7 @@ function werner(f,w,display){
   const x=w*.375;
   // Steps run out towards the crossing. Each projecting edge covers
   // the next riser without overlapping the through pavement.
-  for(let j=0;j<5;j++){
+  if(!display)for(let j=0;j<5;j++){
     const depth=2.84-j*.451,width=w-.46-j*.536,y=.043+j*.123;
     f.box(stone,j%2?0x998479:0xaa9686,w/2,y+.052,depth/2,width,.107,depth);
     f.box(stone,0xc2ad96,w/2,y+.114,depth/2+.022,width+.014,.025,depth+.048);
@@ -90,7 +91,22 @@ export function eastFront(b,a,display){
       for(let k=-1;k<=1;k++)f.box('joinery',0x453834,u+k*.627,6.315,.172,.069,2.242,.084);
       for(const y of [5.207,6.85,7.427])f.box('joinery',0x453834,u,y,.177,1.324,.073,.059);
     }
-    f.box('render',0xd5cdbb,w/2,11.38,-.156,w,4.82,.428);
+    if(display){
+      f.box('render',0xd5cdbb,w/2,10.695,-.156,w,3.45,.428);
+      // Pierced parapet. Return both skins to the circular reveal.
+      for(let j=0;j<4;j++){
+        const centre=(j+.5)*w/4;
+        for(let k=0;k<32;k++){
+          const at=(i,z,outer)=>{
+            const t=i*Math.PI/16,c=Math.cos(t),s=Math.sin(t);
+            const scale=1/Math.max(Math.abs(c),Math.abs(s));
+            return [centre+c*(outer?w/8*scale:.254),12.983+s*(outer?(s>0?.68:.58)*scale:.254),z];
+          };
+          for(const z of [.058,-.37])f.quad('render',0xd5cdbb,at(k,z),at(k+1,z),at(k+1,z,true),at(k,z,true));
+          f.quad(stone,0x928579,at(k,.058),at(k+1,.058),at(k+1,-.37),at(k,-.37));
+        }
+      }
+    }else f.box('render',0xd5cdbb,w/2,11.38,-.156,w,4.82,.428);
     for(const y of [9.52,10.231,12.388,13.711])f.box(stone,pale,w/2,y,.099,w,.161,.392);
     for(let j=0;j<4;j++){
       const x=(j+.5)*w/4;
@@ -118,5 +134,18 @@ export function eastFront(b,a,display){
         f.box('skim',0xf3dca4,u,y-1.22,.054,1.36,.313,.134);
       }
     }
+  }
+}
+
+// Only these treads count as elevated support in the walking grid.
+export function entranceSteps(b){
+  const [[a,z],[u,v]]=lines['80A'].line;
+  const f=elevation(b,wall(a,z,Math.atan2(v-z,u-a)));
+  const x=Math.hypot(u-a,v-z)*.375;
+  for(let j=0;j<5;j++){
+    const d=2.84-j*.451,w=6.42-j*.661,y=.043+j*.123;
+    f.box(stone,j%2?0x998479:0xaa9686,x,y+.052,d/2,w,.107,d);
+    f.box(stone,0xc2ad96,x,y+.114,d/2+.022,w+.014,.025,d+.048);
+    for(let i=1;i<6;i++)f.box(stone,0x786e66,x+w*(i/6-.5),y+.128,d-.207,.009,.004,.44);
   }
 }

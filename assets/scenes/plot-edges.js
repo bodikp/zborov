@@ -5,7 +5,7 @@ import { beds } from './plots.js';
 
 import {construction} from '../architecture/batch.js';
 import {frame} from '../architecture/components.js';
-import {gardenShrub} from '../vegetation/garden.js';
+import {gardenShrub,rosette} from '../vegetation/garden.js';
 
 // Each reserved interval is measured along the fence or field margin.
 // The same forms fit a gate, the back of a bed and a longer country hedge.
@@ -198,21 +198,9 @@ export function plotEdges(layout, cpu) {
         const base = local(x, 0.129, z);
         const size = rng(0.13, 0.245) * (i === 1 ? 0.73 : 1);
         const green = tint(i === 1 ? 0x567b21 : 0x658251).lerp(tint(0xabc666), rng(0, 0.44));
-        for (let l = 0; l < 16; l++) {
-          const a = l * 2.4 + rng(-0.19, 0.19);
-          const r = size * (1 - l * 0.056);
-          const tip = base
-            .clone()
-            .add(point(r * Math.sin(a), size * (0.38 + 0.045 * l), r * Math.cos(a)));
-          greens.leaf(
-            base,
-            tip,
-            size * rng(0.21, 0.47),
-            tint(green, rng(0.53, 1.16)),
-            base.y,
-            rng(-0.58, 0.58),
-          );
-        }
+        rosette(rng, size, (offset, width, light, twist) => {
+          greens.leaf(base, base.clone().add(point(...offset)), width, tint(green, light), base.y, twist);
+        });
         if (i === 1 && row === 1) {
           const top = base.clone().add(point(rng(-0.09, 0.08), rng(1.08, 1.48), 0));
           greens.stem(base, top, 0.021, tint(0x927c5a), base.y, 0.76);

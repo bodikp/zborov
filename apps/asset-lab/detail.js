@@ -1,3 +1,4 @@
+import {thinLeaf} from './assets/vegetation/transmission.js';
 import * as T from 'three';
 import { buildTree, disposeTree } from './assets/vegetation/growth.js';
 import { createMaterials } from './assets/vegetation/materials.js';
@@ -56,6 +57,7 @@ export function treeModel(info, packet, sharedMaterials) {
   const eye = { value: new T.Vector3() },
     range = { value: 0 };
   mat.onBeforeCompile = (shader) => {
+    thinLeaf(shader);
     Object.assign(shader.uniforms, { eye, range });
     shader.vertexShader =
       'uniform vec3 eye; uniform float range;\n' +

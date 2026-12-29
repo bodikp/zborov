@@ -1,3 +1,4 @@
+import {thinLeaf} from '../vegetation/transmission.js';
 import * as T from 'three';
 import { clamp, tau } from './catalog.js';
 
@@ -85,12 +86,13 @@ export function windSurface() {
   for (const mat of [material, depth]) {
     mat.onBeforeCompile = (shader) => {
       if (mat === material) {
+        thinLeaf(shader);
         // Longitudinal veins and the paler midrib fade below pixel size.
         shader.vertexShader =
-          'varying float vBladeU;\n' +
-          shader.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\n vBladeU = uv.x;');
+          'varying float vBladeU, vHeight;\n' +
+          shader.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\n vBladeU = uv.x; vHeight = uv.y;');
         shader.fragmentShader =
-          'varying float vBladeU;\n' +
+          'varying float vBladeU, vHeight;\n' +
           shader.fragmentShader.replace(
             '#include <color_fragment>',
             `
@@ -98,6 +100,8 @@ export function windSurface() {
           float rib = 1.0-smoothstep(0.008,0.036,abs(vBladeU-.5));
           float veins = .067*sin(93.0*vBladeU)+.048*sin(39.0*vBladeU);
           float detail = 1.0-smoothstep(.008,.035,fwidth(vBladeU));
+          // Mutual shading fades along the first centimetres above each root.
+          diffuseColor.rgb *= mix(vec3(.58,.62,.54),vec3(1.),smoothstep(0.,.085,vHeight));
           diffuseColor.rgb *= 1.0+detail*(.31*rib+veins);
         `,
           );

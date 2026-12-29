@@ -14,13 +14,13 @@ Reuse child assets by ID. Keep integral details within the parent. A castle can 
 
 ## Evidence and comparison views
 
-Each asset or distinct state owns a [selection](discovery.md#selection-for-an-asset-or-world) in `evidence.json`. Choose the applicable photos, video, plans, measurements, text and other sources. Explain what each constrains and what remains inferred. Cite the source and locator behind important choices, conflicting interpretations and the observation that could change the decision. Explain missing angles or lack of imagery.
+Each asset or distinct state owns a [selection](discovery.md#selection-for-an-asset-or-world) in `evidence.json`. Choose the applicable photos, video, plans, measurements, text and other sources. Group views of the same physical subject and state. Identify which features transfer from another specimen, variant or era and which differ. Explain what each constrains and what remains inferred. Cite the source and locator behind important choices, conflicting interpretations and the observation that could change the decision. Explain missing angles or lack of imagery.
 
 **Photo matching applies to every family.** Where the same subject, configuration and enough stable features are visible, fit a useful subset that could reveal an error. A car's wheel hubs can constrain a camera while its pillars test the result. A façade can be checked against its openings. For a tree grown from a seed, a different specimen can inform habit without providing a pixel target. Explain important omitted matches. There is no quota.
 
 - Assign relevant sources even if they cannot be aligned. A shared shape, finish or regional analogy can still be useful.
 - For direct photo comparisons, link each `compare` source ID to its camera in `cameras.json`. Apply the [calibration and held-out checks](discovery.md#camera-calibration) to the actual state. Preserve partial masks, exact crop and any video frame time. Keep useful independent views out of fitting and tuning.
-- **Manually compare the real source and actual render.** Inspect an unmarked view for realism, then compare framing, shape, count, depth, contact and surface response side by side. Use both a crop and the full frame. Try a different angle or light to isolate the cause. Check changes at the same pose and settings. Preserve a baseline and describe unresolved discrepancies.
+- **Manually compare the real source and actual render.** Inspect an unmarked view for realism, then compare framing, shape, count, depth, contact and surface response side by side. Check the whole silhouette and major openings in a clean full frame before judging crops. A close fit at camera controls can still leave the overall shape wrong. Try a different angle or light to isolate the cause. Check changes at the same pose and settings. Preserve a baseline and describe unresolved discrepancies.
 - Use the relevant subset for iteration. Supply every required source and matched output for [independent review](review.md#independent-review). The reviewer scores the asset as a unit and records separate findings per camera and renderer.
 
 ## Materials

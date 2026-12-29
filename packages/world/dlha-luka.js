@@ -30,18 +30,25 @@ export function deckHeight(x){
   const [[u,v],[a,b]]=bridge;
   return mix(grade(a,b),grade(u,v),clamp((x-a)/(u-a)))+.15;
 }
+// Bring the last two metres of each path flush to the span.
+export function approachHeight(x,z,surface=grade){
+  const [[east],[west]]=bridge;
+  const t=clamp(Math.max(west-x,x-east)/2);
+  return mix(deckHeight(x),surface(x,z)+.094,t);
+}
 export function support(x,z){
-  const onDeck=x>=145.9&&x<=167.8;
+  const onDeck=x>=bridge[1][0]&&x<=bridge[0][0];
   const radius=onDeck?.79:x>132||x<0?.76:1.85;
   if(clearance(x,z)>radius)return;
-  if(onDeck)return deckHeight(x);
-  return grade(x,z)+(x>132||x<0&&!(x<-4&&x>-13&&z<-4)?.095:.05);
+  if(x>132)return approachHeight(x,z);
+  return grade(x,z)+(x<0&&!(x<-4&&x>-13&&z<-4)?.095:.05);
 }
-export function walker(){
+export function walker(walkingHeight){
   let eye;
   function place(x,z){
-    const y=support(x,z);
-    if(y===undefined)return false;
+    const nominal=support(x,z);
+    if(nominal===undefined)return false;
+    const y=walkingHeight?walkingHeight(x,z):nominal;
     eye=[x,y+1.62,z];
     return true;
   }

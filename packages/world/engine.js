@@ -1,4 +1,4 @@
-import {lookGestures,axes} from '../renderer/navigation.js'
+import {lookGestures,axes,keyboardLook,pressNavigationKey,releaseNavigationKey} from '../renderer/navigation.js'
 import {worldView} from '../renderer/view.js'
 import {travel} from './travel.js'
 import * as T from 'three'
@@ -29,9 +29,9 @@ export const views=[...tours.map((p,i)=>({name:p[0],pos:new V(...p[1]),target:ne
  let target=pos.clone().addScaledVector(dir,pos.length())
  return {pos,target,roll:r.roll,dir,fov:2*Math.atan(Math.tan(r.horizontalFov*rad/2)*r.height/r.width)/rad}
 })]
-export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>false,capture}={}){
+export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>false,capture,full=false}={}){
  let root=document.querySelector('#viewport'),scene=new T.Scene(),camera=new T.PerspectiveCamera(45,1,.048,17000)
- const view=worldView({scene,camera,full:!!capture})
+ const view=worldView({scene,camera,full:full||!!capture})
  const {renderer:R,settings,metrics,stats,pipeline,small}=view
  const {software}=settings
  root.append(R.domElement);const el=R.domElement
@@ -69,6 +69,7 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
  function basicSurface(o,m){
    const terrain=o===ctx.land||o.parent===ctx.land
    if((terrain&&mode!==1680)||m.userData.village)return false
+   if(settings.reflections&&m.userData.windowPane)return false
    return {map:m.userData.roughSawn?ctx.maps.carpentryOak:m.map,
      gain:m.userData.roughSawn?.53:1,vertexColors:m.vertexColors&&!terrain&&m.map!==ctx.maps.stones}
  }
@@ -132,6 +133,12 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
    request()
  }
  function direct(p,t,f){following=false;walking=false;move=null;locked=false;aim(new V(...p),new V(...t),f);rig.reset();request()}
+ // A registered frame keeps its lens when the comparison pane resizes.
+ let registered
+ function register(shot){
+   rest();following=walking=false;move=null;locked=true;registered=shot
+   view.pose(shot);request()
+ }
  function village(i){
    rest();current=0;flightMoved=false
    const [p,t,f]=visit(i,camera.aspect,mode);direct(p,t,f)
@@ -160,11 +167,7 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
       if(initial)window.dispatchEvent(new Event('slowgraphics'))
     }
   }
-  if(moving&&lastDraw&&metrics.motion){
-    metrics.frames.push(now-lastDraw)
-    if(metrics.frames.length>600)metrics.frames.shift()
-  }
-  metrics.motion=moving;lastDraw=now
+  lastDraw=now
   settings.pixelsHigh=el.height
   const active=locked&&route[current-tours.length]
   const {exposure:goal}=ctx.interior(camera,mode,active?.epoch?active.key:'')
@@ -176,7 +179,7 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
  function request(){dirty=true;if(!capture&&!raf)raf=requestAnimationFrame(loop)}
  function resize(){
  let w=root.clientWidth,h=root.clientHeight;if(!w||!h)return
- view.resize(w,h);request()
+ view.resize(w,h,locked&&registered?.shift||0,locked&&registered?.shiftX||0);request()
  }
  function aim(p,t,f,roll=0){
   target.copy(t)
@@ -314,11 +317,13 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
    }
    lookDir.setFromQuaternion(camera.quaternion,'YXZ');return true
   }
+ const turned=keyboardLook(camera,lookDir,buttons,dt,walking)
+ if(turned)markFlight()
  if(!walking){
-   if(!x&&!z&&!y)return false
-   markFlight();return rig.flight(x,z,y,boost(),dt)
+   if(!x&&!z&&!y)return turned
+   markFlight();return rig.flight(x,z,y,boost(),dt)||turned
  }
- if(!x&&!z){accumulated=0;return false}
+ if(!x&&!z){accumulated=0;return turned}
  const velocity=new V(x,0,z).clampLength(0,1).applyAxisAngle(new V(0,1,0),lookDir.y).multiplyScalar((boost()?runSpeed:walkSpeed)/60)
  accumulated+=dt
  while(accumulated>=1/60){body.move(velocity.x,velocity.z);accumulated-=1/60}
@@ -409,17 +414,14 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
    body.move(v.x,v.z);body.putCamera(camera)
   }
  })
- const keys=['KeyW','KeyA','KeyS','KeyD','KeyQ','KeyE','Space','ControlLeft','ControlRight','ArrowUp','ArrowLeft','ArrowDown','ArrowRight']
  window.addEventListener('keydown',e=>{
-  if(document.querySelector('dialog[open]')||locked||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.altKey)return
+  if(document.querySelector('dialog[open]')||locked)return
   if(drift.active&&e.code==='Escape'){e.stopImmediatePropagation();interrupt();request();return}
-  if(keys.includes(e.code)){
-    if(e.code==='Space'&&e.target.tagName==='BUTTON'&&e.target.matches(':focus-visible'))return
-    e.preventDefault();interrupt()
-  }
-  buttons[e.code]=true;request()
+  if(!pressNavigationKey(buttons,e))return
+  if(!e.code.startsWith('Shift'))interrupt()
+  request()
  })
- window.addEventListener('keyup',e=>{buttons[e.code]=false})
+ window.addEventListener('keyup',e=>releaseNavigationKey(buttons,e.code))
  window.addEventListener('blur',()=>{rest();request()})
  document.addEventListener('visibilitychange',()=>{rest();before=performance.now();request()})
  new ResizeObserver(resize).observe(root);resize();refresh();aimView(0,true);ctx.refine(request)
@@ -481,7 +483,7 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
  }
  // Offline captures advance the real renderer explicitly at fixed poses.
  capture?.({scene,camera,pipeline,ctx})
- return {get street(){return ctx.street},inspectLayer,studyFrame,beginRiver,village,R,draw,stats,walkRoom,stopInput:rest,toPath,travelTo,backtrack,get canBacktrack(){return body.canRestore},settings,quality,benchmark,stopTest:()=>finish(true),era,get manualStops(){return manualStops},stopCount:stations.length,bridge,direct,lookAtItem,setOption,dates:ctx.dates,cloud:on=>{sparse=on;refresh()},survey:on=>{laser=on;refresh()},foliage:n=>{vegetation=n;refresh()},look:aimView,walk,resize,setLight:n=>{lighting=n;refresh()},cross:on=>{
+ return {get street(){return ctx.street},inspectLayer,studyFrame,beginRiver,village,R,draw,stats,walkRoom,stopInput:rest,toPath,travelTo,backtrack,get canBacktrack(){return body.canRestore},settings,quality,benchmark,stopTest:()=>finish(true),era,get manualStops(){return manualStops},stopCount:stations.length,bridge,direct,register,lookAtItem,setOption,dates:ctx.dates,cloud:on=>{sparse=on;refresh()},survey:on=>{laser=on;refresh()},foliage:n=>{vegetation=n;refresh()},look:aimView,walk,resize,setLight:n=>{lighting=n;refresh()},cross:on=>{
     river=null
     if(on&&mode===1680)return travelTo('hall')
     if(on&&mode===2026){const [u,v]=local(camera.position.x,camera.position.z);if(!walking||Math.abs(u)>1.12||v< -10.8||v>17.6)return false}

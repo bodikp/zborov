@@ -1,6 +1,8 @@
+import {streetSprays} from '../vegetation/street-tree.js';
+import {groundShade} from './kosice-ambient.js';
 import {CatmullRomCurve3,Vector3} from 'three';
-import {portalLeaves} from './presov-leaves.js';
-import {streetLevel} from './kosice-hlavna.js';
+import {avenueLeaves} from '../vegetation/avenue.js';
+import {streetLevel,streetLawn} from './kosice-hlavna.js';
 
 // West row northbound, east row southbound. Stations use the square frame.
 // The return runs along the opposite pavement, with a continuous turn at the north end.
@@ -30,26 +32,55 @@ export function streetPose(metres,reverse=false){
   aim.y=streetLevel(aim.z)+3.6;
   return {eye:point.toArray(),target:aim.toArray(),fov:65};
 }
-const regions=new Map();
-export function streetShadow(eye){
-  const key=Math.round(eye.z/60);
-  if(!regions.has(key))regions.set(key,{centre:[42+key*21,4,key*60],radius:105});
-  return regions.get(key);
-}
+export const streetAxis={offset:42,slope:.35,height:4};
 
 // Keep the full study for the matched views. Along the kilometre-long axis,
-// use the shared crown reduction and skip remote tree clusters and fine masonry.
+// use the shared crown reduction and skip remote tree clusters.
 export function streetDetail(model){
-  const park=model.parts.Trees;
-  const crowns=portalLeaves(park,{detail:false,stride:12});
+  const squareLawn=model.groundCover.sample;
+  model.groundCover.sample=(x,z)=>z< -109||z>91?streetLawn(x,z):squareLawn(x,z);
+  const park=model.parts.Trees,shade=groundShade(model);
+  const crowns=avenueLeaves(park,{stride:12,sprays:streetSprays,range:190});
   const dispose=model.dispose;
-  model.foliage={select(camera){
-    crowns.select(camera);
-    if(!camera)return;
-    for(const tree of park.children)tree.visible=tree.position.distanceTo(camera.position)<190;
-    for(const mesh of model.parts['St Elisabeth'].children){
-      mesh.visible=Math.abs(camera.position.z)<650;
-    }
-  }};
-  model.dispose=()=>{crowns.dispose();dispose()};
+  model.foliage=crowns;
+  model.dispose=()=>{shade.dispose();crowns.dispose();dispose()};
+}
+
+// Fixed eye-level studies off the route. Both visitors start at the same
+// ground coordinates. They do not change the distance on the walking spline.
+export const streetViews=[
+  ['singing-fountain','Singing Fountain','Spievajúca fontána',7,-91,-12.3,10,-149],
+  ['theatre-south','Theatre · south','Divadlo · juh',14,-133,-12,10,-152],
+  ['theatre-north','Theatre · north','Divadlo · sever',-37,-224,-28,10,-195],
+  ['ke-101','Hlavná 101 · balcony','Hlavná 101 · balkón',-125.62,-515.69,-115.28,6,-519.46],
+  ['ke-105','Hlavná 105 · gateway','Hlavná 105 · brána',-131.6,-543.3,-124.04,5.1,-541.29],
+  ['ke-106','Hlavná 106 · shops','Hlavná 106 · obchody',-147.8,-551.5,-157.9,5.5,-553.43],
+  ['ke-108','Hlavná 108 · corner','Hlavná 108 · nárožie',-144.5,-557.9,-160.3,10.4,-568.4],
+  ['ke-115','Hlavná 115 · arches','Hlavná 115 · oblúky',-190.15,-664.3,-172.26,8.54,-674.52]
+].map(([id,en,sk,x,z,a,h,c])=>({id,en,sk,eye:[x,streetLevel(z)+1.66,z],target:[a,h,c],fov:65}));
+
+// Direct arrivals should face the named subject. The guided walk keeps
+// its continuous tangent and does not cut across the gardens at stops.
+const arrivals={
+  'Hlavná 10':[[110,185],[89,6.29,191]],
+  'Dolná brána':[[94,132.55],[96,-.45,138]],
+  'Hlavná 28':[[36,29],[12,6,36]],
+  'Fontána znamení':[[-45.24,-251.01],[-43.61,1.98,-242.62]],
+  'Immaculata':[[-52,-270],[-58.67,6.32,-289.64]],
+  'Hlavná 88':[[-104,-446],[-124,6,-439]],
+  'Hlavná 108':[[-146,-573],[-165,7,-581]],
+  'Hlavná 115':[null,[-172,5,-674]],
+  'Hlavná 101':[null,[-115,4,-521]],
+  'Hlavná 87':[null,[-75,4,-403]],
+  'Hlavná 63':[[-8,-194],[12.7,8.4,-190]],
+  'Hlavná 23':[[97,80],[110.8,5,77]],
+  'Hlavná 7':[[122,201],[142,5.2,195]]
+};
+export function arrivalPose({name,metres}){
+  const route=streetPose(metres);
+  const view=arrivals[name];
+  if(!view)return route;
+  const [at,target]=view;
+  const eye=at?[at[0],streetLevel(at[1])+1.66,at[1]]:route.eye;
+  return {...route,eye,target};
 }

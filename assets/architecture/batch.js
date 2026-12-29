@@ -1,3 +1,4 @@
+import {roofWeather} from '../materials/roof-weather.js';
 import * as T from 'three';
 import {span} from '../materials/catalog.js';
 import {architecture} from '../materials/architecture.js';
@@ -7,11 +8,15 @@ import {architecture} from '../materials/architecture.js';
 export function construction({exteriorFinishes}={}){
   const groups=new Map(),pigment=new T.Color(),cache=new Map();
   const a=new T.Vector3(),b=a.clone(),n=a.clone(),u=a.clone(),v=a.clone();
+  // An elevation can include enamel and joinery alongside its roof.
+  // Only the selected covering gets the extended surface treatment.
+  const covers=new Set();
+  function exposeRoof(name){covers.add(name)}
   // A part can span materials. Store runs in triangle units, matching
   // Raycaster.faceIndex, without splitting meshes or adding draw calls.
   let partId;
   function part(id){partId=id}
-  function quad(name,c,A,B,C,D,shade=1,along=null,metric=null){
+  function quad(name,c,A,B,C,D,shade=1,along=null,metric=null,finishCoat,interfaces=1){
     a.fromArray(A);b.fromArray(B).sub(a);n.fromArray(D).sub(a);
     n.crossVectors(b,n);
     if(n.lengthSq()<1e-13)return;
@@ -27,6 +32,12 @@ export function construction({exteriorFinishes}={}){
     let batch=groups.get(key);
     if(!batch)groups.set(key,batch={name,outside,positions:[],colors:[],uv:[],indices:[]});
     const {positions,colors,uv,indices}=batch,i=positions.length/3;
+    if(name==='glazing')(batch.interfaces??=[]).push(interfaces,interfaces,interfaces,interfaces);
+    if(finishCoat||batch.plaster){
+      const {ranges,exterior}=batch.plaster??={ranges:[],exterior:[]};
+      if(ranges.at(-1)?.coat!==finishCoat)ranges.push({start:i,coat:finishCoat});
+      if(finishCoat)exterior.push(i);
+    }
     if(partId&&batch.parts?.at(-1)?.id!==partId){
       (batch.parts??=[]).push({first:indices.length/3,id:partId});
     }
@@ -61,25 +72,53 @@ export function construction({exteriorFinishes}={}){
       if(b.outside)g.userData.exteriorFinish=true;
       if(b.parts)g.userData.parts=b.parts;
       g.setIndex(b.indices);g.computeVertexNormals();g.computeBoundingSphere();
-      const m=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,
+      const Surface=name==='glazing'?T.MeshPhysicalMaterial:T.MeshStandardMaterial;
+      const m=new Surface({side:T.DoubleSide,vertexColors:true,
         roughness:name==='glass'?.23:name==='metal'?.55:.92,metalness:name==='metal'?.2:0});
       const mesh=new T.Mesh(g,m);
       mesh.name=label+' · '+name;
-      if(coat&&name==='limewash'){
+      if(b.plaster)g.userData.plaster=b.plaster;
+      else if(coat&&name==='limewash'){
         g.userData.plaster={ranges:[{start:0,coat}],exterior:Array.from({length:b.positions.length/12},(_,i)=>4*i)};
       }
       mesh.castShadow=mesh.receiveShadow=true;
       if(name==='glazing'){
-        Object.assign(m,{name:"glass",transparent:true,opacity:.17,depthWrite:false,roughness:.15});
+        g.setAttribute('glassInterfaces',new T.Uint8BufferAttribute(b.interfaces,1));
+        Object.assign(m,{name:"glass",transparent:true,opacity:.26,depthWrite:false,roughness:.085,ior:1.52});
+        m.userData.windowPane=true;
+        // Straight alpha attenuates the transmitted tint. Specular light
+        // from the surface must not be attenuated by that alpha again.
+        m.onBeforeCompile=shader=>{
+          shader.vertexShader='attribute float glassInterfaces; varying float vInterfaces;\n'+
+            shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvInterfaces=glassInterfaces;');
+          shader.fragmentShader='varying float vInterfaces;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+            float glassCos=clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.);
+            float grazing=pow(1.-glassCos,5.);
+            // Sum incoherent internal returns for parallel clear surfaces.
+            // Three already supplies one Fresnel factor in totalSpecular.
+            float reflectance=mix(pow((ior-1.)/(ior+1.),2.),1.,grazing);
+            float gain=vInterfaces/(1.+(vInterfaces-1.)*reflectance);
+            diffuseColor.a=mix(diffuseColor.a,1.,grazing);
+            float tint=diffuseColor.a*(1.-grazing);
+            if(vInterfaces>1.){
+              float reflected=gain*reflectance;
+              // One clear sheet absorbs less than the double unit.
+              tint=(vInterfaces<3.0 ? .04 : .08)*(1.-reflected);
+              diffuseColor.a=reflected+tint;
+            }
+            outgoingLight=(tint*totalDiffuse+gain*totalSpecular)/max(.01,diffuseColor.a)+totalEmissiveRadiance;
+            #include <opaque_fragment>`);
+        };
         mesh.castShadow=false;
       }
       if(library&&Object.hasOwn(architecture,name))library.apply(mesh,name);
+      if(m.map&&covers.has(name))roofWeather(m,name);
       group.add(mesh);
     }
-    groups.clear();partId=undefined;
+    covers.clear();groups.clear();partId=undefined;
     return group;
   }
-  return {quad,finish,part};
+  return {quad,finish,part,exposeRoof};
 }
 
 export function partAt({object,faceIndex}){
@@ -90,17 +129,34 @@ export function partAt({object,faceIndex}){
 
 // Attach parts in the coordinate system of a wall, +z pointing outdoors.
 export function toolsFor(batch,point){
-  const quad=(m,c,A,B,C,D,s,metric)=>batch.quad(m,c,point(...A),point(...B),point(...C),point(...D),s,null,metric);
-  const pane=(m,c,x,y,z,w,h,s)=>quad(m,c,[x-w/2,y-h/2,z],[x+w/2,y-h/2,z],
-    [x+w/2,y+h/2,z],[x-w/2,y+h/2,z],s);
-  function box(m,c,x,y,z,w,h,d){
+  const quad=(m,c,A,B,C,D,s,metric,coat,interfaces)=>batch.quad(m,c,point(...A),point(...B),point(...C),point(...D),s,null,metric,coat,interfaces);
+  const pane=(m,c,x,y,z,w,h,s,interfaces)=>quad(m,c,[x-w/2,y-h/2,z],[x+w/2,y-h/2,z],
+    [x+w/2,y+h/2,z],[x-w/2,y+h/2,z],s,null,undefined,interfaces);
+  function block(m,c,x,y,z,w,h,d,longGrain,profile){
     const row=t=>[[-1,1],[1,1],[1,-1],[-1,-1]].map(([i,j])=>point(x+i*w/2,t,z+j*d/2));
     const lo=row(y-h/2),hi=row(y+h/2);
+    // Project along the member after applying its placement and slope.
+    // An end face still uses the ordinary planar projection.
+    const axis=w>=h&&w>=d?0:h>=d?1:2;
+    const along=longGrain?[lo[1],hi[0],lo[3]][axis].map((v,i)=>v-lo[0][i]):null;
     for(let k=0;k<4;k++){
       const j=(k+1)%4;
-      batch.quad(m,c,lo[k],lo[j],hi[j],hi[k],.77);
+      batch.quad(m,c,lo[k],lo[j],hi[j],hi[k],.77,axis===(k%2?0:2)?null:along);
     }
-    batch.quad(m,c,...hi);batch.quad(m,c,...lo.reverse());
+    // A transverse plank can carry a wear profile along its grain.
+    // Split only the upper face, sharing the same UV projection throughout.
+    if(profile){
+      let [A,B]=hi,shade=1;
+      for(const [offset,f] of [...profile,[-d/2,1]]){
+        const C=point(x+w/2,y+h/2,z+offset),D=point(x-w/2,y+h/2,z+offset);
+        batch.quad(m,c,A,B,C,D,[shade,shade,f,f],along);
+        A=D;B=C;shade=f;
+      }
+    }else batch.quad(m,c,...hi,1,axis===1?null:along);
+    batch.quad(m,c,...lo.reverse(),1,axis===1?null:along);
   }
-  return {quad,pane,box};
+  const box=(m,c,x,y,z,w,h,d)=>block(m,c,x,y,z,w,h,d,false);
+  const member=(m,c,x,y,z,w,h,d)=>block(m,c,x,y,z,w,h,d,true);
+  const plank=(m,c,x,y,w,h,d,profile)=>block(m,c,x,y,0,w,h,d,true,profile);
+  return {quad,pane,box,member,plank};
 }

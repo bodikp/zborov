@@ -35,3 +35,16 @@ function measured(x,z,h){
  let w=Math.min(1,f/120);w=w*w*(3-2*w)
  return y*w+h*(1-w)
 }
+
+// MP-182. Coordinates are in the same castle frame as at(). Use the
+// terrain mesh diagonal and return no value beyond the survey boundary.
+export const dmrGrid={x:-288,z:-2464,step:4,width:473,height:537}
+export function dmrHeight(data,x,z){
+ const {x:left,z:top,step,width,height}=dmrGrid
+ const u=(x-left)/step,v=(z-top)/step
+ if(u<0||v<0||u>width-1||v>height-1)return
+ const i=Math.min(Math.floor(u),width-2),j=Math.min(Math.floor(v),height-2)
+ const a=u-i,b=v-j,k=j*width+i
+ return .01*(data[k]*(1-Math.max(a,b))+data[k+width+1]*Math.min(a,b)+
+             data[k+(a>b?1:width)]*Math.abs(a-b))
+}

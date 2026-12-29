@@ -1,42 +1,18 @@
 import {worldView} from './view.js';
-import {outdoorLighting} from './lighting.js';
+import {cameraMotion} from './diagnostics.js';
+import {streetDaylight} from './lighting.js';
 import {urbanSky} from './sky.js';
-import {shadowRegion} from './entrance-shadows.js';
+import {streetShadows} from './entrance-shadows.js';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-// A probe describes the view from one point. For nearby shop windows and
-// oriels, intersect the reflected sightline with an approximate enclosure
-// around the capture. Fade to a distant environment above the roofline and
-// outside the local block. This affects specular reflections only.
-function localReflection(material,eye,radius){
-  const chunk=T.ShaderChunk.envmap_physical_pars_fragment;
-  const ray='reflectVec = transformDirectionByInverseViewMatrix( reflectVec, viewMatrix );';
-  if(!chunk.includes(ray))return;
-  material.onBeforeCompile=shader=>{
-    shader.uniforms.captureCentre={value:new T.Vector3(...eye)};
-    shader.uniforms.captureRadius={value:radius};
-    shader.fragmentShader=shader.fragmentShader.replace('#include <envmap_physical_pars_fragment>',`
-      uniform vec3 captureCentre;
-      uniform float captureRadius;
-      ${chunk.replace(ray,ray+`
-        vec3 delta=cameraPosition-transpose(mat3(viewMatrix))*vViewPosition-captureCentre;
-        float proj=dot(delta,reflectVec);
-        float d2=dot(delta,delta);
-        float distanceAlong=sqrt(max(0.,proj*proj+captureRadius*captureRadius-d2))-proj;
-        float weight=(1.-smoothstep(.38,.94,length(delta)/captureRadius))*
-          (1.-smoothstep(.16,.68,reflectVec.y));
-        if(weight>0.)reflectVec=normalize(mix(reflectVec,
-          normalize(delta+distanceAlong*reflectVec),weight));
-      `)}
-    `);
-  };
-}
-
+import {reflectiveFloor} from './reflective-floor.js';
+import {localReflection} from './probe.js';
 // All cameras share this one set of meshes. Update the static shadow map
 // only when a layer changes. An idle study has no animation loop.
-export function streetView(canvas,onLoss,{compose,centre,lights=[],sunVector=[156,184,144],afternoonVector=[-154,125,103],sky=true,shadowSize=matchMedia('(pointer: coarse)').matches?2048:4096,postprocess,environmentIntensity=.28,fill=sky?1.32:1.84,haze=0,polar=.63}){
+export function streetView(canvas,onLoss,options,planting,{full=false}={}){
+  const {compose,centre,lights=[],sky=true,shadows,floor,haze=0,polar=.63}=options;
   const camera=new T.PerspectiveCamera(48,4/3,.075,800);
-  const view=worldView({canvas,camera,exposure:sky?1.06:1.16});
+  const view=worldView({canvas,camera,full,exposure:sky?1.06:1.16});
   const {renderer,scene,settings}=view;
   scene.background=new T.Color(0xc9d8df);
   if(haze)scene.fog=new T.FogExp2(0xcdd6db,haze);
@@ -45,18 +21,13 @@ export function streetView(canvas,onLoss,{compose,centre,lights=[],sunVector=[15
     if(disposed){texture?.dispose();return}
     if(!texture){refreshProbe=true;draw();return}
     scene.background=scene.environment=backdrop=texture;
-    scene.environmentIntensity=environmentIntensity;
     refreshProbe=true;
     draw();
   }):Promise.resolve();
-  const daylight=outdoorLighting(renderer,scene,view.small,settings,{
-    light:{sky:0xf7f7ff,ground:0xcab8a2,fill,color:0xfff0db,strength:3.55},
-    centre,direction:sunVector,resolution:sky?shadowSize:2048,radius:145,far:520,
-    bias:sky?-.000066:-.00018,normalBias:sky?.048:.11,
-  });
+  const daylight=streetDaylight(renderer,scene,view,options);
+  const motion=cameraMotion();
   const model=compose();
-  const cover=model.groundCover?.create(model.groundCover);
-  if(cover) model.groundCover.parent.add(cover.root);
+  const landscape=planting(model,settings,()=>{if(!disposed)updateLayers()});
   model.group.updateMatrixWorld();
   scene.add(...lights,model.group);
   const controls=new OrbitControls(camera,canvas);
@@ -79,7 +50,7 @@ export function streetView(canvas,onLoss,{compose,centre,lights=[],sunVector=[15
     }
     draw();
   }
-  const effect=postprocess?.(renderer);
+  const effect=floor&&reflectiveFloor(renderer,floor);
   // Keep at most one submitted walk frame in flight. A software WebGL
   // backend can otherwise queue seconds of old poses behind a pause.
   const gl=renderer.getContext();
@@ -87,7 +58,9 @@ export function streetView(canvas,onLoss,{compose,centre,lights=[],sunVector=[15
   // Capture the street across from the glazing. Reuse it while orbiting.
   // The glass must stay out of the capture to avoid sampling its own target.
   let frame,shift=0,shiftX=0,refreshProbe=!sky;
-  const reflections=settings.reflections?(model.reflections??(model.reflection?[model.reflection]:[])):[];
+  const touch=matchMedia('(pointer: coarse)').matches;
+  const reflections=settings.reflections?(model.reflections??(model.reflection?[model.reflection]:[]))
+    .filter(probe=>!probe.desktop||!touch):[];
   const probes=new Map();
   for(const {mesh,eye,radius} of reflections){
     if(radius)localReflection(mesh.material,eye,radius);
@@ -122,18 +95,20 @@ export function streetView(canvas,onLoss,{compose,centre,lights=[],sunVector=[15
   }
   // Reproject only when a threshold is crossed. Moving the sun and
   // its target together keeps the direction of daylight unchanged.
+  const region=streetShadows(shadows);
   let currentFocus;
   function focusShadow(wide=false){
-    const focus=shadowRegion(model,camera.position,wide);
+    const focus=region(camera.position,wide||model.exteriorOnly===false);
     if(focus===currentFocus)return;
     daylight.focus(focus?.centre??centre,focus?.radius);
     currentFocus=focus;
   }
+  const reduced=model.animate&&matchMedia('(prefers-reduced-motion: reduce)');
   let dirty=false;
   function draw(){dirty=true;schedule()}
   function schedule(){
     if(canvas.hidden||frame)return;
-    frame=requestAnimationFrame(()=>{
+    frame=requestAnimationFrame(now=>{
       frame=null;
       if(canvas.hidden||disposed)return;
       if(fence){
@@ -141,13 +116,19 @@ export function streetView(canvas,onLoss,{compose,centre,lights=[],sunVector=[15
         gl.deleteSync(fence);
         fence=null;
       }
-      cover?.update(camera);
+      camera.updateMatrixWorld();
+      const moved=motion(camera);
+      const focal=canvas.height*camera.projectionMatrix.elements[5]/2;
+      if(model.detail?.update(camera,focal))renderer.shadowMap.needsUpdate=true;
+      landscape.update(camera,focal);
       reflect();
       focusShadow();
       model.foliage?.select(camera);
-      const {refining}=view.draw({resume:!dirty,before:effect?.capture});
+      const animated=!settings.software&&model.animate&&!reduced.matches&&model.animate(camera,now*.001);
+      const moving=moved||!!animated;
+      const {refining}=view.draw({moving,resume:!dirty&&!moving,before:effect?.capture});
       dirty=false;
-      if(refining)schedule();
+      if(refining||animated||(moved&&settings.still))schedule();
       if(sky)fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
     });
   }
@@ -169,7 +150,7 @@ export function streetView(canvas,onLoss,{compose,centre,lights=[],sunVector=[15
   return {
     parts:model.parts,ready,updateLayers,stats:view.stats,settings,
     daylight(afternoon){
-      daylight.aim(afternoon?afternoonVector:sunVector);
+      daylight.set(afternoon);
       updateLayers();
     },
     pose,
@@ -192,7 +173,7 @@ export function streetView(canvas,onLoss,{compose,centre,lights=[],sunVector=[15
       observer.disconnect();controls.dispose();
       canvas.removeEventListener('webglcontextlost',onLoss);
       for(const probe of probes.values())probe.renderTarget.dispose();
-      cover?.dispose();effect?.dispose();backdrop?.dispose();model.dispose();view.dispose();
+      landscape.dispose();effect?.dispose();backdrop?.dispose();model.dispose();view.dispose();
     }
   };
 }

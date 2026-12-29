@@ -4,11 +4,11 @@ import { buildTree, disposeTree } from '../assets/vegetation/growth.js';
 import { trees } from '../assets/vegetation/catalog.js';
 import { random } from '../assets/vegetation/geometry.js';
 
-// Each medium form contributes a front, side and overhead silhouette plus four
+// Each specimen contributes a front, side and overhead silhouette plus four
 // depth slices per side. The near field can move between the layers in 3D.
 // Coordinates in every tile are in metres relative to the root, never cropped.
-const N = 192,
-  cols = 20,
+const N = 144,
+  cols = 35,
   span = 11;
 export function project({ root, info, leaves }, width, height, view) {
   const rng = random(info.seed);
@@ -105,7 +105,7 @@ export function project({ root, info, leaves }, width, height, view) {
       Math.sqrt(colors[(i * 3) / 16 + 1]) * rng(0.78, 1.29) +
         (0.185 * m[i + 13]) / height -
         (0.5 * X) / width +
-        0.035 * D,
+        (0.35 * D) / width - 0.08 * Math.max(0, 1 - 2 * Math.hypot(X,D) / width),
     );
     const len = Math.hypot(dx, dy),
       r = info.conifer ? 0.93 : Math.max(0.57, len * 0.24);
@@ -142,12 +142,11 @@ export function project({ root, info, leaves }, width, height, view) {
 }
 
 export async function thumbnails() {
-  const medium = trees.filter((t) => t.size === 'medium');
-  const rows = Math.ceil((medium.length * span) / cols);
+  const rows = Math.ceil((trees.length * span) / cols);
   const atlas = createCanvas(N * cols, N * rows),
     ctx = atlas.getContext('2d');
   const meta = { cols, rows, forms: {} };
-  for (const [index, spec] of medium.entries()) {
+  for (const [index, spec] of trees.entries()) {
     const tree = buildTree(spec.kind, spec.size, {}, spec.variant);
     const { max, min } = tree.bounds;
     const w = 2.04 * Math.max(max.x, -min.x, max.z, -min.z),
@@ -160,6 +159,7 @@ export async function thumbnails() {
       const t = tile + i;
       ctx.putImageData(new ImageData(px, N, N), (t % cols) * N, Math.floor(t / cols) * N);
     });
+    if (spec.size !== 'medium') { disposeTree(tree); continue; }
     const icon = createCanvas(N, N),
       g = icon.getContext('2d');
     const k = (N - 4) / Math.max(w, h);

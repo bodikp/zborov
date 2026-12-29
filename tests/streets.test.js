@@ -51,6 +51,28 @@ test('rendered surfaces span every road, with clear paved walks and complete ver
   for(const def of streetStudies){
     const root=new T.Group(),layout=landscape(def);
     await streetSurface(root,layout,true);
+    if(def.id==='bend'){
+      const water=root.getObjectByName('Street · water');
+      const {position,uv,streamBed}=water.geometry.attributes;
+      assert.equal(streamBed.count,position.count);
+      let shallow=0,deep=0;
+      for(let i=0;i<position.count;i++){
+        const z=position.getZ(i),x=layout.route(z)-position.getX(i);
+        const depth=position.getY(i)-layout.cross(0,z).y(x);
+        assert(Math.abs(streamBed.getY(i)-depth)<.0001);
+        assert(Math.abs(streamBed.getX(i)-uv.getX(i)*5.54)<.0001);
+        if(depth>0&&depth<.1)shallow++;
+        if(depth>.3)deep++;
+      }
+      assert(shallow&&deep);
+      const mirror=streamReflection(root,0);
+      const shader={...T.ShaderLib.phong,uniforms:{}};
+      water.material.onBeforeCompile(shader);
+      assert.match(shader.vertexShader,/vBed=streamBed/);
+      assert.match(shader.fragmentShader,/mix\(streamBody,reflected,reflection\)/);
+      mirror.dispose();
+      assert.equal(water.material.customProgramCacheKey(),'stream-surface-bed');
+    }
     const ray=new T.Raycaster(),hits=[];
     // Sample actual triangles, including drive thresholds and the curb lip.
     for(const z of [12.55, 1.31, -26.22, ...layout.stops.filter(z=>Math.abs(z)<21).map(z=>z+.0001)]){
@@ -144,5 +166,50 @@ test('river pass reflects the eye, avoids feedback and restores state even when 
   assert.throws(()=>stream.draw(r,scene,camera,'B'),/interrupted/);
   assert.ok(water.visible&&r.shadowMap.autoUpdate);
   assert.equal(current,null);
+  // A failed capture has overwritten the projection. Returning to the
+  // previous pose must refresh its texture, even with the same sky.
+  broken=false;camera.position.x-=1;
+  stream.draw(r,scene,camera,'B');
+  assert.equal(calls,4);
   stream.dispose();
+});
+
+test('local water reflections track a changing level and fall back without stale imagery',()=>{
+  const scene=new T.Scene(),water=new T.Mesh(new T.PlaneGeometry(),new T.MeshStandardMaterial());
+  water.name='Street · water';scene.add(water);
+  const stream=streamReflection(scene,0);
+  const shader={uniforms:{},vertexShader:T.ShaderLib.standard.vertexShader,fragmentShader:T.ShaderLib.standard.fragmentShader};
+  water.material.onBeforeCompile(shader);
+  const {mirrorStrength,mirrorLevel}=shader.uniforms;
+  const camera=new T.PerspectiveCamera(55,1.6,.05,6500);
+  camera.position.set(0,4,7);camera.lookAt(0,0,0);
+  const eye=[],r={shadowMap:{autoUpdate:false,needsUpdate:true},
+    setRenderTarget(){},getRenderTarget(){return null},
+    render:(s,c)=>{
+      assert.equal(r.shadowMap.needsUpdate,false);
+      eye.push(c.position.y);
+    }};
+  stream.draw(r,scene,camera,'summer',-1,.65);
+  assert.equal(r.shadowMap.needsUpdate,true);
+  assert.equal(mirrorStrength.value,.65);
+  // The reflected image must cover the full viewport plus ripple displacement.
+  const corner=new T.Vector3(1,-1,0).unproject(camera);
+  const point=camera.position.clone().lerp(corner,(-1-camera.position.y)/(corner.y-camera.position.y));
+  const uv=point.applyMatrix4(shader.uniforms.project.value);
+  assert(Math.abs(Math.abs(uv.x)-.82)<1e-6&&Math.abs(Math.abs(uv.y)-.82)<1e-6);
+  assert.equal(mirrorLevel.value,-1);
+  stream.draw(r,scene,camera,'summer',-2);
+  assert.equal(mirrorLevel.value,-2);
+  assert.deepEqual(eye,[-6,-8]);
+  stream.disable();
+  assert.equal(mirrorStrength.value,0);
+  stream.draw(r,scene,camera,'summer',-2);
+  assert.equal(mirrorStrength.value,1);
+  stream.draw(r,scene,camera,'summer',5);
+  assert.equal(mirrorStrength.value,0);
+  stream.draw(r,scene,camera,'summer',-2,0);
+  assert.equal(mirrorStrength.value,0);
+  assert.equal(eye.length,2);
+  stream.dispose();
+  assert.equal(water.material.customProgramCacheKey(),'stream-surface');
 });

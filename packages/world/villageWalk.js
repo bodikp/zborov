@@ -8,9 +8,25 @@ import current from '../../scenes/locations/zborov/river-walk/2026/scene.json' w
 export function walkLine(year){
  return (year===1955?earlier:current).views[0].path.map(point=>point.slice())
 }
+// Trim to the stops on the current centreline so edits to the road
+// cannot send a guided visitor straight across an intervening property.
+function betweenStops(line,start,end){
+ function nearest([x,z]){
+  let best=Infinity,hit
+  for(let i=1;i<line.length;i++){
+   const [u,v]=line[i-1],dx=line[i][0]-u,dz=line[i][1]-v
+   const t=Math.max(0,Math.min(1,((x-u)*dx+(z-v)*dz)/(dx*dx+dz*dz||1)))
+   const point=[u+t*dx,v+t*dz],distance=Math.hypot(x-point[0],z-point[1])
+   if(distance<best){best=distance;hit={point,index:i-1+t}}
+  }
+  return hit
+ }
+ const a=nearest(start),b=nearest(end)
+ return [a.point,...line.slice(Math.floor(a.index)+1,Math.ceil(b.index)),b.point]
+}
 export function streetLine(year){
  return year===1955
-   ?[[187,133],...old.r[0][1].slice(-4,-2),[370,9.8]]
+   ?betweenStops(old.r[0][1],[187,133],[370,9.8])
    :Array.from({length:366},(_,i)=>station(8+i*2,i<335?4.34:4.7))
 }
 export function passage(year,duk=false){

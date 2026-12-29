@@ -133,3 +133,16 @@ export function random(seed) {
     return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
   };
 }
+
+// Continuous value noise in metres. No texture period or tile-local seed.
+// Use independent octaves for leaf-scale colour and parcel-scale moisture.
+export function patchNoise(x,z,scale,seed=0){
+  const X=x/scale,Z=z/scale,i=Math.floor(X),j=Math.floor(Z);
+  const a=X-i,b=Z-j,u=a*a*(3-2*a),v=b*b*(3-2*b);
+  function value(i,j){
+    let h=Math.imul(i,1597334677)^Math.imul(j,3812015801)^Math.imul(seed,71432981);
+    h=Math.imul(h^(h>>>15),2246822519);
+    return ((h^(h>>>13))>>>0)/4294967296;
+  }
+  return (1-v)*((1-u)*value(i,j)+u*value(i+1,j))+v*((1-u)*value(i,j+1)+u*value(i+1,j+1));
+}

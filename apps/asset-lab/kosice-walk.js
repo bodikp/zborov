@@ -47,6 +47,8 @@ export function walkControls(root,show,route){
   seek.setAttribute('aria-label',route?'Distance along Hlavná':'Distance along cathedral walk');
   chapters.setAttribute('aria-label','Walk stop');
   stops.forEach(({name,metres},i)=>chapters.add(new Option((i+1)+' · '+name,metres)));
+  const views=route?.streetViews??[];
+  for(const view of views)chapters.add(new Option(navigator.language.startsWith('sk')?view.sk:view.en,view.id));
   speed.setAttribute('aria-label','Walking speed');
   for(const rate of [1,2,4,8])speed.add(new Option(rate+'×',rate));
   root.replaceChildren(play,chapters,seek,count,speed);
@@ -59,7 +61,7 @@ export function walkControls(root,show,route){
     // Native slider keys allow precise one-metre steps in either direction.
     seek.onkeydown=e=>{
       if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;
-      e.preventDefault();pause();
+      e.preventDefault();pause();study=null;
       seek.valueAsNumber+=['ArrowUp','ArrowRight'].includes(e.key)?1:-1;
       update();
     };
@@ -67,12 +69,18 @@ export function walkControls(root,show,route){
   function pause(){
     cancelAnimationFrame(frame);frame=then=0;play.textContent='Walk';
   }
+  let study=null;
+  function pose(){
+    if(!study)return streetPose(seek.valueAsNumber,reverse);
+    return reverse?{...study,target:study.eye.map((v,k)=>2*v-study.target[k])}:study;
+  }
   function update(){
+    if(study){count.value='—';show(pose());return}
     const m=seek.valueAsNumber;
     const index=stops.findLastIndex(s=>s.metres<=m+.001);
     if(chapters.selectedIndex!==index)chapters.selectedIndex=index;
     if(count.value!==Math.round(m)+' m')count.value=Math.round(m)+' m';
-    show(streetPose(m,reverse));
+    show(pose());
   }
   function advance(now){
     if(then&&!document.hidden)seek.valueAsNumber=Math.min(walkLength,seek.valueAsNumber+(reverse?-1:1)*Math.min(.5,(now-then)/1000)*1.43*Number(speed.value));
@@ -83,13 +91,19 @@ export function walkControls(root,show,route){
   }
   play.onclick=()=>{
     if(frame)return pause();
+    study=null;
     if(reverse&&seek.valueAsNumber<=.001)seek.value=walkLength;
     if(!reverse&&seek.valueAsNumber>=walkLength-.001)seek.value=0;
     play.textContent='Pause';
     frame=requestAnimationFrame(advance);
   };
-  chapters.onchange=()=>{seek.value=chapters.value;update()};
-  seek.oninput=update;
+  chapters.onchange=()=>{
+    study=views.find(v=>v.id===chapters.value);
+    if(study){pause();reverse=false}
+    else seek.value=chapters.value;
+    update();
+  };
+  seek.oninput=()=>{study=null;update()};
   count.value='0 m';
-  return {pause,update,pose:()=>streetPose(seek.valueAsNumber,reverse)};
+  return {pause,update,pose};
 }

@@ -1,7 +1,7 @@
 // The release list chooses what to publish. World records supply the actual
 // entry points. Only the selected script, labels and links reach the browser.
 import {build} from 'esbuild';
-import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises';
+import {access,readFile,writeFile,mkdir,copyFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 import {resolveWorld} from './reconstruction.mjs';
@@ -51,7 +51,18 @@ export function picker(places,current,active){
 export async function streetPage(out,row,version,controls){
   const {file,entry,year}=version;
   await mkdir(out,{recursive:true});
-  await build({entryPoints:[entry],bundle:true,minify:true,format:'iife',target:'es2020',outfile:join(out,file+'.js')});
+  const {metafile}=await build({metafile:true,stdin:{contents:`import {streetVisit} from './apps/visitor/street-visit.js';
+    import {visit} from './${entry}'; streetVisit(visit);`,resolveDir:process.cwd()},bundle:true,minify:true,format:'iife',target:'es2020',outfile:join(out,file+'.js')});
+  if(metafile.inputs['packages/renderer/tree-layer.js']){
+    // A standalone visit needs the same complete set as the village.
+    const {treeMaps}=await import('./tree-maps.mjs');
+    const {streetSpecies}=await import('./orchard-maps.mjs');
+    const dir=join(out,'street');
+    const maps=['bark','blade','crown','medium-crown','large-crown'];
+    const files=streetSpecies.flatMap(kind=>maps.map(map=>join(dir,kind+'-'+map+'.webp')));
+    const complete=await Promise.all(files.map(file=>access(file))).then(()=>true,()=>false);
+    if(!complete)await treeMaps(dir);
+  }
   const fields={
     NAME:escape(row.name),ROUTE:escape(row.route),YEAR:year,SCRIPT:file+'.js',
     CREDIT:escape(row.credit),SOURCE:escape(row.source),
@@ -76,7 +87,10 @@ export async function buildVisits(out,rows){
   const brand='<div class="brand">';
   const legacy=/<div id="era" class="pill">[^]*?<\/div>/;
   const slot='<!--visit-picker-->';
-  const page=html.includes(slot)?html:html.replace(legacy,'').replace(brand,brand+slot);
+  // A fresh archive-matched source build may already have this picker.
+  // Reuse its slot only if the entire generated control matches.
+  const ready=html.replace(picker(places,home),slot);
+  const page=ready.includes(slot)?ready:ready.replace(legacy,'').replace(brand,brand+slot);
   if(!page.includes(slot)||page.includes('id="visitPlace"'))throw Error('Missing home navigation slot');
   await mkdir(join(out,'assets/scenes'),{recursive:true});
   await copyFile('assets/scenes/kloofendal-sky.webp',join(out,'assets/scenes/kloofendal-sky.webp'));
@@ -84,8 +98,9 @@ export async function buildVisits(out,rows){
   for(const p of places.filter(p=>!p.home)){
     for(const v of p.versions)await streetPage(out,p,v,picker(places,p,v));
   }
-  await writeFile(path,page.replace(slot,()=>picker(places,home))
-    .replace('</head>','<link rel="stylesheet" href="place.css"></head>'));
+  const css='<link rel="stylesheet" href="place.css">';
+  await writeFile(path,(page.includes(css)?page:page.replace('</head>',css+'</head>'))
+    .replace(slot,()=>picker(places,home)));
 }
 
 if(process.argv[1]===fileURLToPath(import.meta.url))await buildVisits(process.argv[2]);

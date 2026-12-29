@@ -53,8 +53,10 @@ def surface(name, points, faces, tint):
 def charts(lengths):
     # Two unused pixels between rectangles. Sample only within the inset
     # rectangle in the visitor. Use the same texel density across the site.
-    size = 2048
-    for density in (3., 2., 1.5, 1., .75, .5):
+    # Preserve one sky sample per metre as the village gains pitched
+    # soffits. Grow the page in bounded steps before reducing all walls.
+    for size, density in [(2048, d) for d in (3., 2., 1.5, 1.)] + [
+            (2176, 1.), (2304, 1.), (2048, .75), (2048, .5)]:
         dims = np.ceil(lengths * density).clip(2, 80).astype('i')
         xy = np.empty_like(dims)
         x = y = row = 0
@@ -66,6 +68,7 @@ def charts(lengths):
             x += w+2
             row = max(row, h+2)
         if y + row <= size:
+            print('Daylight texels per metre', density, flush=True)
             return size, xy, dims
     raise ValueError('Daylight atlas is full')
 
@@ -81,7 +84,9 @@ with (folder/'daylight.bin').open('rb') as stream:
         if mesh['name'].split(' · ')[-1] not in ('glazing', 'leaf', 'lumen', 'glass'):
             # The live index skips old shells and reserved construction faces.
             area = np.linalg.norm(np.cross(pos[:, 1]-pos[:, 0], pos[:, 3]-pos[:, 0]), axis=1)
-            ids = np.flatnonzero(active & (area > .032))
+            # Retain thin vertical cuts across sills and lintels for UV continuity.
+            vertical = (np.abs(pos[:, 0, 1]-pos[:, 1, 1]) < .0005) & (pos[:, 3, 1] > pos[:, 0, 1])
+            ids = np.flatnonzero(active & ((area > .032) | (vertical & (area > .0001))))
             patches.append(pos[ids])
             pigments.append(tint[ids].astype('f') / (255 if mesh['normalized'] else 1))
             indices.append(ids+offset)
@@ -109,16 +114,47 @@ runs = np.cumsum(np.r_[0, ~join].astype('i'))
 width = np.add.reduceat(lengths[:, 0].astype('d'), starts)
 bounds = np.column_stack([width, lengths[starts, 1]])
 areas = np.add.reduceat(np.linalg.norm(np.cross(u, v), axis=1), starts)
-large = (areas > .86) & (bounds.min(axis=1) > .18)
-take = large[runs]
-size, xy, dims = charts(bounds[large])
-# Rasterize individual surfaces, sharing boundary coordinates within a run.
-chart = (np.cumsum(large)-1)[runs[take]]
+# A façade is emitted in horizontal bands from bottom to top. Adjacent
+# bands can be different widths at a window. Parameterize them together
+# in wall space, leaving the actual apertures empty in the bake.
+origin = pos[starts, 0].astype('d')
+end = pos[np.r_[starts[1:]-1, len(pos)-1], 1].astype('d')
+axis = (end-origin) / np.maximum(width[:, None], 1.e-8)
+upright = np.logical_and.reduceat(rect & (np.abs(u[:, 1]) < .0005) &
+                                   (v[:, 1] > 0) & (np.abs(v[:, [0, 2]]).max(axis=1) < .0005), starts)
+gap = np.diff(origin, axis=0)
+rise = gap[:, 1]
+same_row = (np.abs(rise) < .0005) & (np.abs(np.diff(bounds[:, 1])) < .0005)
+advance = (gap*axis[:-1]).sum(axis=1)-width[:-1]
+next_row = np.abs(rise-bounds[:-1, 1]) < .0005
+aligned = (np.abs(gap[:, 0]*axis[:-1, 2]-gap[:, 2]*axis[:-1, 0]) < .001)
+merge = upright[1:] & upright[:-1] & aligned & (np.diff(slots)[starts[1:]-1] == 1)
+merge &= (np.diff(np.concatenate(bins)[starts]) == 0) & (np.linalg.norm(np.diff(axis, axis=0), axis=1) < .002)
+merge &= (same_row & (advance >= -.0005) & (advance < 5)) | (next_row & (np.abs(advance) < 60))
+first = np.r_[0, np.flatnonzero(~merge)+1]
+groups = np.cumsum(np.r_[0, ~merge].astype('i'))
+base = first[groups]
+offsets = origin-origin[base]
+local = np.column_stack([(offsets*axis[base]).sum(axis=1), offsets[:, 1]])
+local -= np.minimum.reduceat(local, first)[groups]
+extent = np.maximum.reduceat(local+bounds, first)
+large = (np.add.reduceat(areas, first) > .86) & (extent.min(axis=1) > .18)
+take = large[groups[runs]]
+size, xy, dims = charts(extent[large])
+run = runs[take]
+chart = (np.cumsum(large)-1)[groups[run]]
 ends = np.cumsum(lengths[:, 0], dtype='d')
-right = (ends - np.r_[0., ends[:-1]][starts][runs]) / width[runs]
+right = ends - np.r_[0., ends[:-1]][starts][runs]
 left = np.r_[0., right[:-1]]
 left[starts] = 0.
-limits = np.column_stack([left[take], right[take]]).clip(0., 1.)
+lo = local[run].copy()
+hi = local[run].copy()
+lo[:, 0] += left[take]
+hi[:, 0] += right[take]
+hi[:, 1] += bounds[run, 1]
+lo = (lo/extent[groups[run]]).clip(0., 1.)
+hi = (hi/extent[groups[run]]).clip(0., 1.)
+print('Merged bands', merge.sum(), flush=True)
 print('Daylight', size, 'surfaces', take.sum(), 'charts', len(xy), 'occluders', (~take).sum(), flush=True)
 for mask, name in [(~take, 'Trim'), (take, 'Receivers')]:
     points = pos[mask].reshape(-1, 3)
@@ -127,8 +163,8 @@ def coordinates(inset):
     minimum = xy[chart]+inset
     span = dims[chart]-2*inset
     st = np.empty((len(chart), 4, 2), 'd')
-    st[:, :, 0] = limits[:, [0, 1, 1, 0]]
-    st[:, :, 1] = [0., 0., 1., 1.]
+    st[:, :, 0] = np.column_stack([lo[:, 0], hi[:, 0], hi[:, 0], lo[:, 0]])
+    st[:, :, 1] = np.column_stack([lo[:, 1], lo[:, 1], hi[:, 1], hi[:, 1]])
     return (minimum[:, None, :] + span[:, None, :]*st) / size
 
 
@@ -137,7 +173,7 @@ uv = coordinates(0)
 rectangles = np.rint(coordinates(.525)[:, [0, 2]] * 65535).astype('u4').reshape(-1, 4)
 rectangles[:, 2:] = np.maximum(rectangles[:, 2:], rectangles[:, :2]+1)
 obj.data.uv_layers.new(name='Light').data.foreach_set('uv', uv.astype('f').ravel())
-image = bpy.data.images.new('Sky', width=size, height=size, float_buffer=True, alpha=False)
+image = bpy.data.images.new('Sky', width=size, height=size, float_buffer=True, alpha=True)
 image.colorspace_settings.name = 'Non-Color'
 target = nodes.new('ShaderNodeTexImage')
 target.image = image
@@ -149,9 +185,8 @@ pixels = np.empty(size*size*4, 'f')
 image.pixels.foreach_get(pixels)
 raw = pixels.reshape(size, size, 4)[:, :, :3]
 # Masked 3x3 filter stays inside each chart even at shared shelf edges.
-mask = np.zeros((size, size), 'f')
-for (x, y), (w, h) in zip(xy, dims):
-    mask[y:y+h, x:x+w] = 1
+mask = pixels.reshape(size, size, 4)[:, :, 3]
+print('Covered pixels', mask.sum(), flush=True)
 def blur(a):
     for axis in (0, 1):
         a = (np.roll(a, 1, axis) + a*2 + np.roll(a, -1, axis))*.25

@@ -198,7 +198,7 @@ on('district',async()=>{if(busy)return;if(village>=0){go(0,true);return}if(year=
 on('goFort',()=>go(0,true))
 on('studyLandmark',()=>{plate=localPhoto();compare(true)})
 let free=false,destination='',paused='',E,year=1680,tour=0,plate=0,lab=false,walking=false,auto=false,light=1,panel='',marks=false,mode='wipe',split=50,busy=false
-const hint='WASD to fly · Double-click to travel · E / Q for height · Shift for speed'
+const hint='WASD or arrows to move · IJKL or Ctrl+arrows to look · E/Q for height · Shift for speed'
 function toggle(k=''){
  if(village>=0&&k==='tourlist')k='townlist'
  if(village>=0&&k==='about')k='townstory'
@@ -277,7 +277,7 @@ function resetText(){
  if(!walking){paused='';destination=''}else free=true
  $('number').textContent=walking?'On foot   /   '+year:'View '+num(tour+1)+' / '+num(tours.length)+'   ·   '+year
  $('viewname').textContent=walking?'Explore freely':(year===1955&&tour===1?'Lower Gate':tours[tour][0])
- $('hint').innerHTML=matchMedia('(pointer:coarse)').matches?'Double-tap to approach · Pinch to move · Tap to stop':walking?'WASD to walk &nbsp; · &nbsp; Drag to look &nbsp; · &nbsp; Shift to run':hint
+ $('hint').innerHTML=matchMedia('(pointer:coarse)').matches?'Double-tap to approach · Pinch to move · Tap to stop':walking?'WASD or arrows to walk · IJKL or Ctrl+arrows to look · Shift to run':hint
  $('cross').textContent=auto?'Pause':year===1680?(paused?'Resume':'Walk to…'):'Cross bridge'
  const sel=tours[tour][4]
  $('leg').textContent=sel==='treasury'?'21 March 1680  ·  Inventory study':sel==='vinegar'?'24 April 1684  ·  Comparison':sel?'Proposed location  ·  '+(tour===26?'19 February':'Interior'):'Monday, 19 February'

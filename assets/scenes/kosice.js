@@ -1,8 +1,15 @@
+import {townAssembly,placeRows} from './town.js';
+import {facadeExposure} from '../materials/facade-exposure.js';
+import {inscription} from '../architecture/shop-stock.js';
+import {squareTrim} from './kosice-stucco.js';
+import {weathered} from '../architecture/wall-weathering.js';
+import {palaceFront} from './kosice-palace.js';
 // Hlavné námestie. 200 × 200 m in the MP-180 study frame, Y up, north -Z.
 import * as T from 'three';
 import {construction} from '../architecture/batch.js';
 import {sample} from '../architecture/resolve.js';
 import {archedShops} from '../architecture/arched-shops.js';
+import {shopWindows} from '../architecture/shop-display.js';
 import {frontage,bed,plantTrees} from './urban.js';
 import {elevation,turn,wall,hip} from '../architecture/stonework.js';
 import {streetUrn} from '../architecture/street-urn.js';
@@ -209,7 +216,7 @@ export function returnFront(a){
 }
 
 function streetEnd(b,a){
-  const spec=frontage(b,returnFront(a),a.id+'-return');
+  const spec=frontage(b,{...returnFront(a),recessed:true},a.id+'-return');
   const f=elevation(b,wall(spec.x,spec.z,spec.angle));
   f.box('paving',0xcbbfae,spec.width/2,.013,1,spec.width,.035,2.14);
 }
@@ -255,7 +262,7 @@ function westernApproach(b){
     const {side,shop}=row;
     const part=key+'.'+side+'.frontage.'+row.address;
     b.part(part);
-    const spec=frontage(b,{...row,part},part);
+    const spec=frontage(b,{...row,part,recessed:true},part);
     const f=elevation(b,wall(spec.x,spec.z,spec.angle)),w=spec.width;
     if(spec.archedShops)archedShops(b,spec);
     b.part(key+'.'+side+'.frontage');
@@ -344,41 +351,70 @@ function westernApproach(b){
 
 // Address-specific masonry on the shared frontage, measured along its chord.
 function streetFront(b,house){
-  const a=frontage(b,house),{width:w,ground:y,eave:h,trim}=a;
+  if(house.id==='ke-28')return palaceFront(b,house);
+  const a=frontage(weathered(b,{spacing:.64}),{...house,recessed:true}),{width:w,ground:y,eave:h,trim}=a;
+  if(a.shop&&!a.arcade)shopWindows(b,a);
   if(a.archedShops)archedShops(b,a);
   if(a.id==='ke-30'||a.id==='ke-32')streetEnd(b,a);
   const f=elevation(b,wall(a.x,a.z,a.angle)),u=w/2;
-  if(a.id==='ke-28'){
-    const step=w/a.bays;
-    for(let j=0;j<3;j++){
-      const at=step*(j+.5);
-      f.arch('glass',0x3c403d,at,.118,.439,2.33,3.878,.941,.209,trim,false);
-      f.box('joinery',iron,at,1.709,.471,.086,3.407,.071);
-      f.box('joinery',iron,at,2.871,.489,2.41,.091,.077);
+  if(['ke-30','ke-32','ke-34','ke-36','ke-38','ke-41'].includes(a.id))squareTrim(f,a);
+  // The street photographs support the sign positions and services.
+  // Use category words in place of tenant names.
+  if(a.id==='ke-36'){
+    inscription(f,'BAGETY',u+.681,3.45,.145,3.87,.437,0x842b19);
+    f.ring('metal',0x913928,u-1.436,3.428,.141,.282,.054,24);
+    for(let j=-1;j<=1;j++)f.strip('metal',0x8f3821,[u-1.56+j*.085,3.327],[u-1.467+j*.085,3.525],.147,.038);
+  }
+  if(a.id==='ke-38'){
+    f.box('joinery',0x242321,u,3.471,.151,w-.104,1.074,.342);
+    inscription(f,'ATELIÉR',u,3.387,.332,w*.68,.434,0xd3c5ac);
+    for(const t of [.016,.48,.694,.984])
+      f.box('joinery',0x2c2623,t*w,1.484,.13,.214,2.974,.291);
+  }
+  if(a.id==='ke-41'){
+    inscription(f,'BANKA',u,3.626,.065,3.61,.437,0x234633);
+    for(let j=0;j<4;j++){
+      const x=(j+.5)*w/4;
+      f.box('standing',0x584335,x,3.307,.19,2.721,.083,.547);
+      if(j!==2)f.pane('boards',0x5f292a,x,.987,-.029,2.279,.207);
     }
+    // OSM 48911073. Two small projecting balconies on the diagonal,
+    // between the broad Hlavná windows and the narrow return.
+    const corner=[71.15,-52.28];
+    const side=frontage(b,{...house,trades:undefined,line:[a.line[1],corner],bays:1,shops:1,
+      depth:6,pitch:12,balcony:true,sashWidth:1.12,recessed:true},a.id+'-corner');
+    const end=frontage(b,{...house,trades:undefined,line:[corner,[93.36,-62.29]],bays:7,shops:6,
+      depth:12,sashWidth:1.33,hoods:'flat',recessed:true},a.id+'-return');
+    shopWindows(b,end);
+    const face=elevation(b,wall(side.x,side.z,side.angle)),mid=side.width/2,v=y+a.storey;
+    face.box('bandStone',trim,mid,v,.43,2.38,.22,1.06);
     for(const t of [-1,1]){
-      f.box('skim',trim,u+1.964*t,2.071,.531,.322,4.139,.682);
-      for(const j of [0,1,2,3,4]){
-        const x=u+t*(j+.5)*step;
-        f.box('skim',trim,x,7.564,.181,.212,4.627,.289);
-        f.box('skim',trim,x,9.749,.207,.44,.297,.297);
-      }
-      for(let j=0;j<24;j++){
-        const p=i=>[u+t*5.267*i/24,h+.177+2.21*Math.cos(i*Math.PI/48)**4];
-        const l=p(j),r=p(j+1);
-        f.quad('render',0xe2b6a5,[l[0],h-.081,.124],[r[0],h-.081,.124],[...r,.124],[...l,.124]);
-        f.strip('skim',trim,l,r,.244,.169);
-        f.quad('bandStone',stone,[...l,.307],[...r,.307],[...r,-.383],[...l,-.383]);
-      }
-      f.ring('skim',trim,u+t*.842,h+.973,.27,.304,.14,16);
-      f.strip('skim',trim,[u+t*1.241,h+.806],[u+t*1.902,h+.391],.279,.114);
+      face.box('skim',trim,mid+t*.88,v-.27,.33,.23,.44,.82);
+      face.box('metal',iron,mid+t*1.09,v+1,.48,.05,.067,.97);
+      for(let j=0;j<6;j++)face.box('metal',iron,mid+t*1.09,v+.55,.16*j,.034,.91,.034);
     }
-    f.ring('skim',trim,u,h+1.185,.239,.617,.129,24);
-    f.ring('bandStone',0xad8c71,u,h+1.185,.216,.259,.513,20);
-    f.box('metal',iron,u,2.392,.521,.112,4.17,.139);
-    for(const s of [-1,1])for(const j of [0,1,2]){
-      const x=u+s*.528;
-      f.box('boards',0x654934,x,.719+j*.944,.309,.856,.77,.097);
+    for(let j=-7;j<=7;j++)face.box('metal',iron,mid+j*.155,v+.55,.94,.037,.91,.037);
+    face.box('metal',iron,mid,v+1,.94,2.26,.071,.069);
+    face.box('render',a.paint,mid,h+.46,-.2,side.width,.93,.51);
+    face.box('skim',trim,mid,h+.93,-.11,side.width+.24,.14,.82);
+    face.ring('skim',trim,mid,h+.48,.121,.21,.08,20);
+  }
+  if(['ke-32','ke-34','ke-36','ke-38'].includes(a.id)){
+    const stride=w/a.bays;
+    for(let i=0;i<a.bays;i++){
+      const x=w*(a.centres?.[i]??(i+.5)/a.bays);
+      const top=y+a.storey*(a.levels-1-.27);
+      if(a.id==='ke-32'||a.id==='ke-34'){
+        const p=t=>[x+stride*.34*t,top+.59-.24*t*t];
+        for(let k=-6;k<6;k++)f.strip('skim',trim,p(k/6),p((k+1)/6),.242,.094);
+        f.box('skim',trim,x,top+.59,.22,.16,.226,.132);
+      }else{
+        for(const sign of [-1,1]){
+          f.box('skim',trim,x+sign*.38,top+.32,.12,.19,.12,.17);
+          f.box('skim',trim,x+sign*.38,y+.39,.09,.154,.26,.13);
+        }
+        f.ring('skim',trim,x,top+.38,.19,.152,.072,16);
+      }
     }
   }
   if(a.id==='ke-34'){
@@ -397,21 +433,36 @@ function streetFront(b,house){
 }
 
 export function urbanLayers({materials=true,placed}={}){
-  const library=materials?civicLibrary():null;
-  const group=new T.Group(),parts={};
+  // KE-WM-198134030. Cool granite courses along the Hlavná axis.
+  const streetPaving={pinkMix:.32,tint:[.53,.596,.69],axis:[.946,.324]};
+  const library=materials?civicLibrary({streetPaving}):null;
+  const town=townAssembly({library,placed});
   function layer(name,draw,exteriorFinishes){
-    const b=construction({exteriorFinishes}),g=new T.Group();
-    b.placed=placed;
-    g.name=name;
-    draw(b);
-    b.finish(g,library?.regular,{label:name});library?.apply(g);
-    group.add(g);parts[name]=g;
+    const street=name==='Hlavná'||name.startsWith('Hlavná · ')||name==='Alžbetina · context';
+    const fronts=new Map();
+    const g=town.layer(name,b=>{
+      if(materials&&((street&&name!=='Hlavná · park')||name==='Námestia')){
+        const part=b.part;
+        let active;
+        b.part=id=>{active=id;part(id)};
+        b.placed=item=>{
+          if(item.builder==='buildFront'&&active){
+            if(!fronts.has(active))fronts.set(active,[]);
+            fronts.get(active).push(item.front);
+          }
+          placed?.(item);
+        };
+      }
+      draw(b);
+      if(street)b.exposeRoof('clay');
+    },{batch:construction({exteriorFinishes})});
+    if(fronts.size)town.retain(facadeExposure(g,fronts));
+    if(street)for(const mesh of g.children){
+      if(mesh.name.endsWith(' · clay'))mesh.material.roughness=.96;
+    }
     return g;
   }
-  return {group,parts,layer,dispose(){
-    library?.dispose();
-    group.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
-  }};
+  return {...town,layer};
 }
 
 export function compose({materials=true,placed,extend}={}){
@@ -419,31 +470,24 @@ export function compose({materials=true,placed,extend}={}){
   const {group,parts,layer}=scene;
   layer('Square',landscape);
   layer('Hlavná',b=>{
-    for(const h of houses){
-      b.part(h.id);
-      streetFront(b,h);
-    }
+    placeRows(b,houses,streetFront);
   });
   layer('Alžbetina · context',westernApproach);
   layer('St Michael',buildMichael).userData.assetId=michaelId;
   layer('Urban Tower',urbanTower);
   layer('St Elisabeth',buildElisabeth,(name,id)=>
     name==='dressedCourse'||name==='carvedStone'||(name==='glass'&&id.endsWith('.exterior.apse'))).userData.assetId=elisabeth.assetId;
+  // Keep the reviewed interior screen independent of street-shop glazing.
+  const screen=parts['St Elisabeth'].children.find(mesh=>mesh.name.endsWith(' · glazing'));
+  if(screen){
+    const streetGlass=screen.material;
+    screen.material=new T.MeshStandardMaterial().copy(streetGlass);
+    Object.assign(screen.material,{opacity:.17,roughness:.15});
+    streetGlass.dispose();
+  }
   cathedralStone(parts['St Elisabeth']);
-  const park=new T.Group();group.add(park);parts.Trees=park;
-  // Reuse three crowns across the mapped positions. Sizes and species are illustrative.
-  plantTrees(park,trees,.1,i=>(i>=26?3.5:6.4)+sample(i,'street')*3.3,placed);
-  // Dark foliage in the small island beside the chapel (KE-WM-192132).
-  // These clones share the original branch and leaf buffers.
-  park.children.forEach((tree,i)=>{
-    const [x,z]=trees[i];
-    if(x<39||x>43||z<30||z>33)return;
-    tree.traverse(o=>{
-      if(o.name!=='Leaves')return;
-      o.material=o.material.clone();
-      o.material.color.set(0x75414a);
-    });
-  });
+  const park=scene.section('Trees');
+  plantTrees(park,trees,.1,i=>6.4+sample(i,'street')*3.3,placed);
   extend?.({layer,park,placed});
   return scene;
 }

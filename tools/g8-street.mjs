@@ -19,6 +19,7 @@ const h=(x,z)=>H(...at(x,z))+150;
 const world=(x,z,y=0)=>V(x-350,h(x,z)+y,z);
 const center=p=>p.reduce((a,v)=>a.add(v),V()).multiplyScalar(.25);
 
+export const streetIds=Array.from({length:35},(_,i)=>i+1).filter(id=>id!==24);
 const leads=[23,25,26,27,28,29,30];
 // EPSG:4326 to EPSG:8353 at SV-026, with the local meridian convergence.
 // Over the 105 m baseline all six distinct origins agree with PROJ to 2 cm.

@@ -137,6 +137,15 @@ test('one 200 m scene has clear inspection cameras for the cathedral and all fro
     const [x,,z]=square.centre;
     assert.equal(square.size,200);
     assert.equal(parts.Trees.children.length,trees.length);
+    for(const [i,[x,z,observed]] of trees.entries()){
+      if(!observed?.crownWidth)continue;
+      const tree=parts.Trees.children[i],g=tree.getObjectByName('Leaves').geometry;
+      assert.equal(tree.position.x,x);
+      assert.equal(tree.position.z,z);
+      const size=g.boundingBox.getSize(new Vector3());
+      assert(Math.abs(Math.max(size.x,size.z)*tree.scale.x-observed.crownWidth)<1e-6);
+      assert.equal(tree.scale.z,tree.scale.x);
+    }
     assert.equal(group.children.length,Object.keys(parts).length);
     const bounds=new Box3().setFromObject(parts['St Elisabeth']);
     assert(Math.abs(bounds.max.y-elisabeth.anchors.tower[1])<.5);
@@ -446,4 +455,27 @@ test('the west section uses a common door head and brings three glass heights cl
     const light=features['lower light trial'];
     assert(Math.abs(light[Math.min(1,light.length-1)].level-11.531)<.44);
   }
+});
+
+test('palace balcony and fanlight share the sixth axis of the nine-bay main wall',async()=>{
+  const {construction}=await import('../assets/architecture/batch.js');
+  const {palaceFront}=await import('../assets/scenes/kosice-palace.js');
+  const {wall}=await import('../assets/architecture/stonework.js');
+  const {Group}=await import('three');
+  const house=houses.find(h=>h.id==='ke-28');
+  const {x,z,angle,width}=resolveFront({...house,line:house.mainLine});
+  const point=wall(x,z,angle),dir=new Vector3(Math.sin(angle),0,-Math.cos(angle));
+  const b=construction();
+  palaceFront(b,house);
+  const model=b.finish(new Group());
+  try{
+    const hit=(u,y)=>new Raycaster(new Vector3(...point(u,y,2)),dir,0,2.6).intersectObject(model)[0];
+    for(let i=0;i<9;i++){
+      const u=width*(i+.5)/9+.22;
+      assert.ok(hit(u,7.11).object.material.userData.windowPane);
+      assert.equal(hit(u,4.62).distance<1.15,i===5);
+      if(i!==5)assert.ok(hit(u,2.29).object.material.userData.windowPane);
+      else assert.ok(hit(u,2.29).object.name.endsWith(' · boards'));
+    }
+  }finally{model.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})}
 });

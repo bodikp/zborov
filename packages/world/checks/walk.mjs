@@ -85,6 +85,10 @@ for(const year of [1955,2026]){
  level.setup(year)
  const route=(year===2026?[15.8,0,-5,-10.88]:[-12,-13,-14,-15,-16]).map(v=>{const [x,z]=gate(0,v);return [x,z,year===2026?floorY(x,z):H(x,z)]})
  verify(String(year),route);wander(route[0])
+ if(year===1955){
+  const crossing=[[-43,-16],[-41,-20],[-39,-24],[-38.5,-26],[-38.5,-29],[-40,-34]]
+  verify('Old Gate ruins',crossing.map(([x,z])=>[x,z,H(x,z)]))
+ }
 }
 
 // Reproduce progress sampling including kinked stairs and variable frame duration.

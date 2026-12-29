@@ -1,6 +1,5 @@
 import {mixComparison} from './renderer/comparison.js';
 import {subjects} from './photo-subjects.js';
-import {prepare} from './asset-preview.js';
 import {projectPoint} from './photo-fit.js';
 
 // Crosses mark the photograph. The line ends at the model projection.
@@ -26,7 +25,7 @@ function marks(frame,v,observed=false){
   return svg;
 }
 
-export function compareAsset({stage,api,asset,row,c,el,tr,link,button,message,navigate}){
+export function compareAsset({stage,api,asset,row,c,el,tr,link,button,message,navigate,mountWorld}){
   const v=row.view;
   const subject=c.local&&asset===subjects[row.id]?.asset?subjects[row.id]:null;
   const prefix='./photos/'+row.id+'-';
@@ -71,6 +70,7 @@ export function compareAsset({stage,api,asset,row,c,el,tr,link,button,message,na
     report();
   });
   toggle.setAttribute('aria-pressed',false);
+  toggle.hidden=!v.points?.length;
   const viewer=stage.closest('#viewer');
   function expand(on){
     viewer.classList.toggle('expanded',on);
@@ -90,8 +90,12 @@ export function compareAsset({stage,api,asset,row,c,el,tr,link,button,message,na
     const source=link(caption,tr('Source','Zdroj')+' · '+row.id+' ↗',row.sourceUrl);
     source.target='_blank';source.rel='noreferrer';
   }else el(caption,'span',row.id);
+  for(const {world,name,era,key} of row.worlds??[]){
+    const params=new URLSearchParams({world,lang:tr('en','sk')});
+    link(caption,tr('In world','Vo svete')+' · '+name+' '+era+' ↗','world-photos.html?'+params+'#'+key);
+  }
   if(row.credit)el(caption,'span',row.credit);
-  if(row.license==='CC BY-SA 4.0'){
+  if(['CC BY-SA 4.0','CC-BY-SA-4.0'].includes(row.license)){
     const license=link(caption,row.license,'https://creativecommons.org/licenses/by-sa/4.0/');
     license.target='_blank';license.rel='noreferrer';
   }else if(row.license)el(caption,'span',row.license);
@@ -133,6 +137,7 @@ export function compareAsset({stage,api,asset,row,c,el,tr,link,button,message,na
     else if(failed&&engine.value==='live')message.textContent=tr('Model unavailable · Check WebGL','Model nie je dostupný · Skontrolujte WebGL');
     else if(loading)message.textContent=tr('Loading photo…','Načítava sa fotografia…');
     else if(!loaded)message.textContent=tr('Load a local photo to compare','Na porovnanie načítajte miestnu snímku');
+    else if(!c.fit)message.textContent=tr('Approximate position','Približná poloha');
     else if(dots.style.display!=='none')message.textContent=c.check?
       tr('Gold · fit   Blue · held out','Zlatá · kalibrácia   Modrá · kontrola'):
       tr('Gold · fit controls only','Zlatá · iba kalibrácia');
@@ -156,7 +161,7 @@ export function compareAsset({stage,api,asset,row,c,el,tr,link,button,message,na
     const compare=map(method),cycles=stats&&engine.value==='cycles';
     cutout.hidden=!subject||compare||!!url;
     cutout.setAttribute('aria-pressed',String(isolated));
-    toggle.hidden=compare;
+    toggle.hidden=compare||!v.points?.length;
     engine.hidden=!stats||compare;
     if(subject){
       // Clip only the reference. Clipping the model to this path would
@@ -240,11 +245,17 @@ export function compareAsset({stage,api,asset,row,c,el,tr,link,button,message,na
     img.src=url=URL.createObjectURL(input.files[0]);input.value='';
   };
   const failure=error=>{if(!closed){console.error(error);failed=true;report()}};
-  function start(){
+  let started=false;
+  async function start(){
+    if(started||closed)return;
+    started=true;
     try{
-      if(c.local){
+      if(mountWorld)await mountWorld(render,row);
+      else if(c.local){
+        const {prepare}=await import('./asset-preview.js');
+        if(closed)return;
         preview=prepare(render,subject?{...v,subject}:v);
-        preview.show(api,{asset,preset:v.preset,parameters:v.parameters??{}}).catch(failure);
+        await preview.show(api,{asset,preset:v.preset,parameters:v.parameters??{}});
       }else{
         const target=new URL(c.url,location.href);
         target.searchParams.set('embedded','registered');

@@ -2,7 +2,11 @@ import {Vector3,Raycaster} from 'three';
 
 // A front is seen from the public side of its line. Stop short of the
 // opposite wall, even on narrow cross streets. Balcony depth is under 1.5 m.
-export function frontageView({x,z,angle,width,eave,rise},buildings){
+export function frontageView({x,z,angle,width,eave,rise,mainLine},buildings){
+  if(mainLine){
+    const [[u,v],[X,Z]]=mainLine;
+    x=u;z=v;angle=Math.atan2(Z-v,X-u);width=Math.hypot(X-u,Z-v);
+  }
   const along=new Vector3(Math.cos(angle),0,Math.sin(angle));
   const outward=new Vector3(-along.z,0,along.x);
   const centre=new Vector3(x,0,z).addScaledVector(along,width/2);

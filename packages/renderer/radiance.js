@@ -1,5 +1,15 @@
 import * as T from 'three'
 import {shadowCenter} from './display.js'
+// PCF compares neighboring depth texels. A fixed offset in metres
+// lets the outer samples land inside the receiving wall as resolution
+// changes. Size the normal offset to the close map's filter footprint.
+export function closeShadowFilter(shadow){
+  const {left,right}=shadow.camera
+  const pitch=(right-left)/shadow.mapSize.x
+  shadow.radius=.75
+  shadow.normalBias=pitch*(shadow.radius+.7)
+  shadow.bias=-.000021
+}
 // Two stabilized shadow maps use the renderer's own packing, PCF and bias.
 // Only the broad sun emits. Blend its visibility into the close cascade, once.
 const lightBlock=T.ShaderChunk.lights_fragment_begin.replace(/directLight.color \*= .*?directionalShadowMap\[ i \].*?;/,original=>`
@@ -105,7 +115,7 @@ export function radiance(R,scene,maps,sun,small,settings,{
  const s=close.shadow
  s.mapSize.setScalar(settings.software?768:small?1024:2048)
  Object.assign(s.camera,{near:4,far:260,left:-11.68,right:11.68,top:11.68,bottom:-11.68})
- s.camera.updateProjectionMatrix();s.normalBias=.009;s.bias=-.000021
+ s.camera.updateProjectionMatrix();closeShadowFilter(s)
  s.autoUpdate=false;s.needsUpdate=true
  const sky=document.createElement('canvas');sky.width=512;sky.height=256
  sky.getContext('2d').drawImage(maps.sky.image,0,0,512,256)

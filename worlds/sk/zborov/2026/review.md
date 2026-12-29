@@ -14,6 +14,19 @@ No verdict on the whole village follows from a single walk. See the [six matched
 
 [Target](target.md) · [Evidence](evidence.json) · [Asset needs](asset-needs.md)
 
+## Belfry approach and residential verge
+
+Construction check in the public Lab world with full WebGL, reduced motion and no archive. The two stations are compared with `fb868813`. These are checks of the surroundings. They leave the landmark scores and the whole-village assessment unchanged.
+
+- [BEL-01](../../../../places/sk/localities/zborov/landmarks/belfry/2026/evidence.json), 600 × 317, `e6b08fe2`. The transferred pose misses four held-out points on the belfry by a mean 0.77% of image width. Those points give no independent measure of tree placement. Five [surveyed canopy centres](../../../../places/sk/localities/zborov/geo/tree25.json) supply approximate roots and heights. The smaller spruce, rounded shrub and mown area in the [planting plan](ground.json) are estimates informed by the [July 2012 photograph and 2025 orthophoto](evidence.json). The entrance now has mottled shade and a clear view between the posts. The lawn still lacks the rise, grave rows and stepped approach in the photo.
+- [SV-009, Duklianska 6](../../../../evidence/collections/zborov/images/streetview.json), 560 × 350, `270f5dce`. The rendered verge is bare in sun and greener in the house shadow. The fence edge looks too straight. Use the reverse direction to check the transition. This is an estimated pose without a registered photo comparison.
+
+Independent stills check by `four_town_eyes` (Codex, Visit judge v2, first review of this change). Keep the shade and planting frame. At BEL-01 the left spruce falls roughly 100 px short of overlapping the roof. The right shrub is too narrow and the canopy exposes too much sky. Check from the steps before moving trunks. The 2012 photo cannot settle present-day crown size. See the [remaining planting and memorial needs](asset-needs.md#belfry-planting-and-memorial-grounds).
+
+A second BEL-01 trial gave the right shrub a wider silhouette but exposed a flat, faceted surface. A sixth surveyed canopy at `[512.3,-62.2,9.2]` restored the shade. Treating its centre as the trunk put a large stem on the open lawn. The returning reviewer flagged both errors. The next [plan](ground.json) uses four overlapping forms for the single bush and offsets the estimated trunk by 1.7 m to `[512.3,-60.5]`, retaining the observed height. That offset is an interpretation from the fitted view. Verify it from a different angle before treating it as measured.
+
+At `0a9fc881`, the returning Visit judge v2 reviewer and builder preferred the revised planting to both earlier frames. The canopy overhang remains, the thick foreground trunk no longer intrudes and the lower foliage meets the lawn. The bush still reads as several clipped forms, including a blue-green ball. Compare a branching shrub at the same width before refining leaf colour. The left spruce and cemetery remain open. The checked camera bundle and all 75 street textures match the clean Lab build at this revision byte for byte.
+
 ## Four-street check · G37–G40
 
 The [production viewer](https://zborov-lab.bodikp.chatgpt.site/production.html#centre) opens the village renderer. Choose an address and switch between the approach and an elevated view. The elevated perspective helps inspect the layout. Use the registered orthophoto comparison below for alignment.
@@ -209,3 +222,181 @@ None of these six production stills passes the photographic test. The church sil
 4. **Isolate the lighting defects.** Toggle wire shadow casting at Duklianska 30, then inspect shadow filtering, contact beneath eaves and how much light reaches the recesses. Match exposure, materials and tone response before using Cycles to tune the production light levels.
 
 Repeat the six stills after each shared change and walk past the same features in both directions. A separate review of moving visitor footage on ordinary streets is still needed to judge R3 at the declared scale.
+
+## Building review · G50
+
+The [building pass](../../../../research/rendering/g50.md) compares the exported roofs with aerial and height evidence and samples 22 street views. The façades remain inferred. No change to the world rating.
+
+## G51 · Roof fit and façade finishes
+
+[Height checks and matched views](../../../../research/rendering/g51.md) cover 898 comparable roof heights and 22 numbered template examples. No comparable roof now differs from the register by more than one metre. This measures fit to an input. The aerial outline screen still flags 584 records. The street renders test plausibility and do not verify inferred openings, curtains or weathering.
+
+In the Three.js visitor at 873e141f the first visible failure on approach to Osloboditeľov 15 is the dark pane behind the balcony. The threshold and stair edges read clearly in the 24-frame path. The soffit and door glazing lack convincing reflected light. The [comparison settings](../../../../research/rendering/g51.md#repeat-the-review) include six matched shadow-enabled views, a default-effects sweep and the separate Lab studies. No new world rating.
+
+## G52 · Street reflections
+
+The [physical material comparison](../../../../research/rendering/g52.md)
+uses three addresses and five approach positions at Osloboditeľov 15.
+Glazing picks up the sky above the balcony. The door backing, underside of
+the balcony and shadow pattern still give away the model at close range.
+The aerial fit and realism rating are unchanged.
+
+## G53 · Entrances and balconies
+
+The [building review](../../../../research/rendering/g53.md) covers the
+approach at Osloboditeľov 15 and three service-building views. The
+single-leaf correction reaches 510 timber service entrances. The
+underside panel joints and ribbed lights read clearly near the door.
+Shadow patterning and thin edges remain visible. The aerial results
+and realism rating are unchanged.
+
+## G54 · Façade finish and near shadows
+
+[Matched views and checks](../../../../research/rendering/g54.md) cover
+Osloboditeľov 15 and three service-building cameras. Plaster takes its
+weathering from local sill and plinth positions. Vertical cladding reads
+more clearly across the long wall at Školská 17. A close shadow artifact
+is reduced, but the balcony shadow edge remains uneven. No change to
+the aerial assessment or realism rating.
+
+## G55 · Verified daylight and shaded timber
+
+The [daylight review](../../../../research/rendering/g55.md) separates
+the timber correction from the Cycles contribution in three matched pairs.
+Boards now read in shadow at Krátky rad 74. The transfer exposes bands
+around openings at Zborov 695. The aerial assessment and rating remain open.
+
+## G56 · Continuous wall lighting
+
+[Matched daylight views](../../../../research/rendering/g56.md) show
+continuous plaster across the window cuts at Zborov 695. The bake covers
+more wall sections and adds about 10 MB compressed. Glazing and repetition
+remain visible issues. No change to the aerial assessment or realism rating.
+
+## G57 · Window depth
+
+The [secondary window review](../../../../research/rendering/g57.md)
+checks the template at oblique angles and compares the Zborov 695
+passage with G56. Both near windows now show the sash and depth behind
+the glass. Reflected detail remains weak on the right-hand side.
+The placement and aerial checks are unchanged.
+
+## G58 · Exposed roofs
+
+The [three roof controls](../../../../research/rendering/g58.md) show a
+modest change in colour and reflected light at Školská 17, Podhradie 90
+and SNP 46. The shape above the recessed frontage at Podhradie 90 stands
+out more than the surface finish. No change to geometry or rating.
+
+## G59 · Registered gables
+
+The [survey and three street views](../../../../research/rendering/g59.md)
+cover Podhradie 27 and 90 and Na Stebníčku 36. All 78 registered profiles
+now have an underside following the pitch and gable infill over the wall
+ring. The stepped overhang at Podhradie 90 remains uncertain. No change
+to aerial triage or realism rating.
+
+## G60 · Road connections
+
+The [road approach review](../../../../research/rendering/g60.md) measures
+678 direct connections against the visible terrain. Three still have a
+corner more than 50 mm above the road, down from 156. All 765 threshold
+checks pass. Roadside height agreement alone does not change the realism
+rating or the aerial evidence.
+
+## G61 · Paving courses
+
+The [matched views](../../../../research/rendering/g61.md) show continuous
+joints over the ramps at Podhradie 90 and Krátky rad 98. The approach
+surfaces still lack edge wear. The three raised corners in G60 remain.
+
+## G62 · Window reflections
+
+The [two matched controls](../../../../research/rendering/g62.md) show a
+small change in transmitted tint and reflected light. The repeated bright
+window surrounds at Krátky rad 98 stand out more. Glazing construction
+remains inferred unless a dated change specifies it.
+
+## G63 · Opening finishes
+
+The [surround review](../../../../research/rendering/g63.md) checks two
+matched visitor views. 709 house recipes and 98 fitted apartment entries
+now use a shared choice of plain, painted or raised surrounds. These are
+inferred finishes. The row at Krátky rad 98 still has repetitive door
+designs and visibly abrupt roof junctions.
+
+## G64 · Residential joinery
+
+The [entry review](../../../../research/rendering/g64.md) covers 958 glazed
+leaves on 861 building IDs, including upper doors. The matched controls
+show the new panels and privacy lights. Some low roofs still result in
+implausibly short openings. A passing threshold check is insufficient to
+verify headroom.
+
+## G65 · Height above the entrance
+
+The [headroom audit](../../../../research/rendering/g65.md) found 11
+glazed doors below 1.8 m before the change and none afterwards. Only
+fallback heights changed. The three Krátky rad controls still show
+exposed ramp sides, overlapping eaves and uncertainty about the use of
+the small timber building at 52. The 58 vertical adjustments include
+one generic chapel shell and leave all registered heights alone.
+
+## G66 · Grounded entrances
+
+The [entrance review](../../../../research/rendering/g66.md) checks
+walking height against the actual paving. All 743 linked landings are
+within 100 mm of visible terrain, up from 658. The camera follows shared
+and clipped surfaces. Three road corners still exceed 50 mm and exposed
+paving can reach 460 mm on banks. Roof plans and planting are unchanged.
+
+## G67 · Modern door canopies
+
+The [canopy comparison](../../../../research/rendering/g67.md) covers
+115 fitted entrances and four Duklianska houses using the same closed
+hood and wall brackets. The landing study and two Šarišská views show
+the change. The uninterrupted wall at 26 and bright neighbouring roof
+still look synthetic. The hardware is an inference.
+
+## G68 · Gables and roof undersides
+
+[The roof review](../../../../research/rendering/g68.md) covers 1,309
+inferred shells. Their 18,644 underside triangles follow the roof pitch
+and the gable infill sits on the wall line. The aerial outlines and
+heights match G67. A larger daylight texture maintains one sample per
+metre. The joined rows at Zákutie still show abrupt roof transitions.
+
+## G69 · Sheet roof response
+
+[Matched physical views](../../../../research/rendering/g69.md) show
+less glare with the shared coated sheet finish. The two selected areas
+retain 14% and 43% near-white pixels at the review sun angle. The
+assumed coating is not established for individual addresses. Little
+changes on the shaded slopes. Bare walls and repeated adjoining bays
+remain prominent.
+
+## G70 · Shared gables
+
+The [row review](../../../../research/rendering/g70.md) covers 72
+homes on Zákutie and Krátky rad. Roof corners stop at all 63 shared
+walls. All nine exterior outlines pass the aerial contrast screen.
+Five individual properties still need inspection by that same test,
+up from four. Stepped heights and roof projections remain unresolved.
+
+## G71 · Terrace finishes and level changes
+
+[Three matched visitor views](../../../../research/rendering/g71.md)
+show the residential plaster palette and 69 inferred roof projections.
+Wall colours remain conjectural. Of 1,718 mapped centres, 498 fall
+outside the detailed valley terrain grid, including all 72 terrace
+bays. Artificial ground variation contributes to the abrupt roof steps
+and uneven approaches. Repeated door layouts and bare strips between
+the paths remain visible. R3 is still open.
+
+## G72 · Bare-ground coverage
+
+The [extended DMR survey](../../../../research/rendering/g72.md)
+encloses every mapped building. The offline trial reduces terrace
+peak differences above half a metre from 22 to two. The visitor
+still uses the earlier ground. Adopting the grid requires rebuilding
+connected street levels and checking the resulting approaches.

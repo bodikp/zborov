@@ -13,7 +13,8 @@ A contributor should be able to find a source, see which decision it supports, i
 | Thematic research | `research/<theme>/` | Cross-place findings and source IDs. Preserve existing [collection formats](discovery.md#existing-inventories). |
 | Reusable asset | `assets/<dotted/id/as/path>/` | One record for each selectable material, component, building, object, plant, person, animal, activity or infrastructure model. |
 | Landmark | `places/sk/localities/<key>/landmarks/<subject>/<state-if-distinct>/` | Same asset records, scoped to a site. A shared crossing can live under `places/sk/areas/<key>/landmarks/` and link from both banks. |
-| Scene | `scenes/studies/<id>/<state>/` or `scenes/locations/<place>/<id>/<state>/` | `scene.json` alone can define a test or placement group. Attribute findings to the asset or visit. |
+| Lab study | `scenes/studies/<id>/<state>/` | A repeatable test composition in `scene.json`. Attribute findings to the asset or visit. |
+| Location scene | `scenes/locations/<place>/<id>/<state>/` | A place-specific group of placements and views in `scene.json`. Worlds reference these records by ID and version. |
 | Visitor world | `worlds/sk/<place>/<era>/` | One target and dated composition per place and era. Link working visits and limits from `worlds/README.md`. |
 
 A place may have only research or an individual model. A proposed `target.md` may stand alone. Add `asset-needs.md` when assembly starts. A draft can show gaps. Never invent evidence, poses or judgments to complete a record.
@@ -85,7 +86,7 @@ After building, search the Lab or run `npm run inspect:asset -- building.modern.
 
 ## One gate and two placements
 
-This fictional example shows how three records fit together. The paths illustrate the format. The gate has one identity and review. Both placements share its width and finish, and the east gate changes the hinge. The visit can test whether the gates are reachable.
+This fictional example shows how three records fit together. The world uses a location record to place the gates. A standalone Lab study could test the same gate independently. The gate has one identity and review. Both placements share its width and finish, and the east gate changes the hinge. The visit can test whether the gates are reachable.
 
 `assets/infrastructure/gate/timber/asset.json`
 
@@ -104,12 +105,12 @@ This fictional example shows how three records fit together. The paths illustrat
 }
 ```
 
-`scenes/studies/gate-pair/base/scene.json`
+`scenes/locations/example/gate-pair/1955/scene.json`
 
 ```json
 {
-  "id": "gate-pair",
-  "version": "base",
+  "id": "sk.example.gate-pair",
+  "version": "1955",
   "entry": "assets/scenes/gates.js#gatePair",
   "frame": {"origin": "west hinge", "units": "m", "up": "Y", "forward": "-Z", "datum": "test ground"},
   "instances": [
@@ -131,8 +132,8 @@ This fictional example shows how three records fit together. The paths illustrat
   "extent": {"name": "demonstration strip", "xz": [-2,-2,6,10]},
   "frame": {"origin": "west hinge", "units": "m", "up": "Y", "forward": "-Z", "datum": "test ground"},
   "terrain": {"source": "synthetic plane", "datum": "test ground"},
-  "scenes": [{"id": "gate-pair", "version": "base", "transform": "test ground identity"}],
-  "routes": [{"id": "walk", "scene": "gate-pair", "entry": "approach", "stops": ["west", "east", "approach"], "actions": ["walk"], "limits": "Stay outside the gates"}],
+  "scenes": [{"id": "sk.example.gate-pair", "version": "1955", "transform": "test ground identity"}],
+  "routes": [{"id": "walk", "scene": "sk.example.gate-pair", "entry": "approach", "stops": ["west", "east", "approach"], "actions": ["walk"], "limits": "Stay outside the gates"}],
   "defaults": {"year": 1955, "button": "past", "landing": "approach", "fallback": true}
 }
 ```

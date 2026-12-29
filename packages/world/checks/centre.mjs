@@ -1,3 +1,4 @@
+import ground from '../../../worlds/sk/zborov/2026/ground.json' with {type:'json'}
 import walls from '../../../places/sk/localities/zborov/geo/buildings.json' with {type:'json'}
 import {fronts} from '../geo/fronts.js'
 import assert from 'node:assert/strict'
@@ -7,7 +8,7 @@ import {onCourt,paintCourts,villageLots,centreLots,centrePose,centreStreets} fro
 import {buildWorld} from '../collision.js'
 import {player,support} from '../walker.js'
 import {Triangle,Vector3} from 'three'
-import {pavedHeight,surveySurface} from '../land.js'
+import {pavedHeight,surveySurface,surveyIntrusion} from '../land.js'
 import {at,grid} from '../atlas.js'
 import canopy from '../../../places/sk/localities/zborov/geo/tree25.json' with {type:'json'}
 import markers from '../../../places/sk/localities/zborov/geo/drives25.json' with {type:'json'}
@@ -15,7 +16,7 @@ import pavedRuns from '../../../places/sk/localities/zborov/geo/pavements25.json
 import cover from '../../../places/sk/localities/zborov/geo/yard25.json' with {type:'json'}
 
 const world=buildWorld(hill),body=player(world)
-const below=new Set(),inverted=new Set()
+const below=new Set(),inverted=new Set(),graded=new Set()
 const stripes=new Set()
 // Compare the emitted meshes and the original union at 10 cm intervals.
 // The surface at a drive/path crossing should have one owner.
@@ -82,9 +83,14 @@ function recordPaving(id,...points){
        }
    }
    if(tri.getNormal(new Vector3()).y<.85)inverted.add(id)
-   for(const p of [tri.getMidpoint(new Vector3()),tri.a.clone().lerp(tri.b,.5),
+   const vertices=[tri.a,tri.b,tri.c]
+   if(surveyIntrusion(...vertices.map(p=>p.toArray()))>1e-6)below.add(id)
+   for(const p of [...vertices,tri.getMidpoint(new Vector3()),tri.a.clone().lerp(tri.b,.5),
      tri.b.clone().lerp(tri.c,.5),tri.c.clone().lerp(tri.a,.5)]){
-     if(p.y<=pavedHeight(p.x,p.z))below.add(id)
+     // The painted road follows the mesh. Only the approach aprons can
+     // grade below the separate height sample used to place a threshold.
+     if(p.y<=surveySurface(p.x,p.z))below.add(id)
+     if(p.y<=pavedHeight(p.x,p.z))graded.add(id)
    }
  }
  quads++
@@ -95,7 +101,8 @@ assert(edges>0)
 assert.equal(stripes.size,7)
 world.setup(2026)
 const town=estates[2026],{access,borders}=town.network
-const offsets=[]
+for(const id of graded)assert(access.some(e=>e.id===id&&e.apron),id+' graded outside a road approach')
+const offsets=[],errors=[]
 for(const e of access){
  assert(Number.isInteger(e.steps)&&e.steps>=0&&(!e.drive||!e.steps),e.id)
  const rise=e.sill-e.ground
@@ -108,8 +115,14 @@ for(const e of access){
  else assert(Number.isFinite(surface),e.id+' missing paving at threshold')
  const gap=Math.abs(Math.max(surface,surveySurface(...pt))-e.ground)
  assert(gap<.05,e.id+' height difference at threshold '+gap)
+ if(!e.forecourt){
+   const error=Math.abs(support(pt[0],pt[1],e.ground,2026)-surface)
+   assert(error<.002,e.id+' walking height differs from paving by '+error)
+   errors.push(error)
+ }
  offsets.push(gap)
 }
+console.log('Walking support',errors.length,Math.max(...errors))
 console.log('Paved thresholds',offsets.length,'max difference',Math.max(...offsets))
 assert.equal(offsets.length,765)
 // A numbered footprint is not evidence of a separate street door.
@@ -125,6 +138,26 @@ for(const [id,f] of Object.entries(fronts)){
  const along=door.door.map((x,i)=>x-a[i]-door.normal[i]*.08)
  assert(Math.hypot(...along.map((x,i)=>x-(b[i]-a[i])*f.entry))<.001,id)
 }
+// Measure the top visible surface, even where another drive owns the
+// shared paving. Include the corners on skewed and tapered approaches.
+const lips=[]
+for(const {id,apron} of access)if(apron){
+ const profile=Array.from({length:21},(_,i)=>{
+   const [x,z]=at(...apron[0].map((v,j)=>v+(apron[1][j]-v)*i/20))
+   const lip=supportAt(x,z)-surveySurface(x,z)
+   assert(Number.isFinite(lip)&&lip>0,id+' missing apron contact')
+   return lip
+ })
+ const lip=Math.max(...profile)
+ if(lip>.05)console.log('Raised road edge',id,lip)
+ lips.push(lip)
+}
+lips.sort((a,b)=>a-b)
+console.log('Road connections',lips.length,'p95',lips[Math.floor(.95*lips.length)],
+  'over 5 cm',lips.filter(v=>v>.05).length,'highest',lips.at(-1))
+assert.equal(lips.length,678)
+assert(lips[Math.floor(.95*lips.length)]<.02)
+assert(lips.at(-1)<.07,'raised edge above road')
 surfaces.clear()
 for(const {id,paving} of access)if(paving){
  for(let i=1;i<paving.length;i++){
@@ -156,6 +189,17 @@ console.log('Cameras',villageLots.length,'approached buildings',new Set(access.m
 // Every restored root must retain its observed coordinates and height.
 const observations=new Set(canopy.map(q=>q.join()))
 const activeRoots=new Set(town.groves.map(q=>q.join()))
+// BEL-01. Inspect the assembled public planting, including its exclusion
+// zones on the tilted survey grid. A high crown is not itself a trunk fix.
+const entrance=ground.belfry
+const coverAt=town.network.groundCover(()=>false,town.groves,[],entrance)
+for(const [u,v,h] of entrance.trees){
+ assert(activeRoots.has([u,v,h].join()))
+ assert(!coverAt(...at(u,v)).cover)
+}
+for(const shrub of entrance.shrubs)assert(town.network.beds3D.some(b=>b.id===shrub.id))
+for(const point of [[507,-67],[516,-67]])assert.equal(coverAt(...at(...point)).cover,'lawn')
+for(const point of [[515.44,-70.15],[512.076,-72.08]])assert(!coverAt(...at(...point)).cover)
 assert(town.recovered.length>2000)
 for(const root of town.recovered){
  assert(observations.delete(root.join())&&activeRoots.has(root.join()))
@@ -164,6 +208,16 @@ for(const root of town.recovered){
 const yard=town.network.planted.filter(b=>b.basis==='yard25')
 for(const {id,x,z} of yard)assert(cover[id]?.some(([u,v])=>u===x&&v===z),id)
 const sites=new Set(yard.map(b=>b.id))
+const forms=Object.groupBy(yard,b=>b.form)
+console.log('Survey planting',Object.fromEntries(Object.entries(forms).map(([key,list])=>[key,list.length])))
+assert.equal(new Set(yard.map(b=>[b.x,b.z].join())).size,yard.length)
+for(const rows of Object.values(Object.groupBy(yard,b=>b.id))){
+ assert(rows.length<=2&&rows.filter(b=>b.form==='kitchen').length<=1)
+}
+if(process.env.PLANTING_SURVEY){
+ const {writeFileSync}=await import('node:fs')
+ writeFileSync(process.env.PLANTING_SURVEY,JSON.stringify({yard,trees:town.groves}))
+}
 assert(sites.size>550&&yard.length<=sites.size*2)
 console.log('Restored crowns',town.recovered.length,'yard runs',yard.length,'buildings',sites.size)
 let steps=0,failures=0

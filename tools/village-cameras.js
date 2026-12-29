@@ -42,7 +42,9 @@ globalThis.position=async i=>{
    const {stats,data}=engine.street
    if(failed.length)throw Error('Missing textures '+failed)
    if(!loading&&engine.settings.volume==='Ready'&&(!stats.active||(!stats.pending&&data.materials.ready))){
-     if(step>0)return {eye,target,fov,adaptive:engine.street.data?.daylight,exposure:engine.R.toneMappingExposure,field:engine.settings.field,settings:{...engine.settings}}
+     if(step>0)return {eye,target,fov,
+       vegetation:Object.fromEntries(['trees','midTrees','midTriangles','leaves','leafTriangles','grass','roots'].map(k=>[k,stats[k]??0])),
+       adaptive:engine.street.data?.daylight,exposure:engine.R.toneMappingExposure,field:engine.settings.field,settings:{...engine.settings}}
    }
  }
  throw Error('Visitor resources did not settle')
@@ -53,7 +55,7 @@ globalThis.picture=(mode,full)=>{
  engine.draw()
  const pixels=new Uint8Array(gl.drawingBufferWidth*gl.drawingBufferHeight*4)
  gl.readPixels(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight,gl.RGBA,gl.UNSIGNED_BYTE,pixels)
- if(!mode)base=pixels
+ if(!mode||!base)base=pixels
  let changed=0
  for(let i=0;i<pixels.length;i+=4)
    if(Math.max(...[0,1,2].map(j=>Math.abs(pixels[i+j]-base[i+j])))>3)changed++

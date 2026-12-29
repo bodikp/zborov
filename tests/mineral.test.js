@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {BufferGeometry,Float32BufferAttribute,Group,Mesh,MeshStandardMaterial} from 'three';
+import {BufferGeometry,Float32BufferAttribute,Group,Mesh,MeshStandardMaterial,Raycaster,Vector3} from 'three';
 import {mineralGeometry} from '../assets/materials/mineral.js';
 import {finishLibrary,applyLandmarkFinish} from '../assets/materials/architecture.js';
 import {landmarks,landmarkIds} from '../packages/world/heritage.js';
@@ -125,6 +125,36 @@ test('all four coats have exposed and dry faces, matching sills and stable recei
   }
 });
 
+test('the 1955 manor casements admit reflections and close against an opaque backing',()=>{
+  const groups=[new Group(),new Group(),new Group()];
+  landmarks({},groups,[],false);
+  const manor=groups[0];
+  manor.updateMatrixWorld();
+  const panes=manor.children.find(m=>m.material.userData.windowPane);
+  const {position,glassInterfaces}=panes.geometry.attributes;
+  assert.equal(position.count,(22+2+2*16)*4);
+  assert.deepEqual(new Set(glassInterfaces.array),new Set([2]));
+  const vertex=i=>new Vector3().fromBufferAttribute(position,i);
+  let pale=0,arched=0;
+  for(let i=0;i<position.count;i+=4){
+    const corner=vertex(i),u=vertex(i+1).sub(corner),v=vertex(i+3).sub(corner);
+    const normal=u.clone().cross(v).normalize();
+    // The fan above each transom has sixteen sectors. Start inside the
+    // grille for those rays so that a vertical bar cannot hide a sector.
+    const sector=vertex(i+2).equals(vertex(i+3));
+    if(sector)arched++;
+    const eye=corner.addScaledVector(u,.324).addScaledVector(v,.386).addScaledVector(normal,sector ? .003 : .35);
+    const [sheet,back]=new Raycaster(eye,normal.negate(),0,.48).intersectObject(manor);
+    assert(sheet?.object===panes);
+    assert.equal(back?.object.material.transparent,false);
+    const gap=back.distance-sheet.distance;
+    if(gap<.03)pale++;
+    assert(gap>.015&&gap<.05);
+  }
+  assert.equal(pale,1);
+  assert.equal(arched,32);
+});
+
 test('the 1955 parish batch preserves two datums and omits modern marks and light charts',()=>{
   const groups=[new Group(),new Group(),new Group()],library=finishLibrary(true);
   landmarks({},groups,[],false);
@@ -186,4 +216,29 @@ test('swept mouldings share normals across strips without welding the two edges 
       assert.ok(Math.abs(Math.hypot(...xyz(normal,a))-1)<1e-6);
     }
   }
+});
+
+test('survey timber shares metric finishes while retaining its receiver layout and pigment',()=>{
+  const library=finishLibrary(true);
+  function timberMesh(timber){
+    const group=new Group(),brush=painter({},group,[],'Shell');
+    brush.quad('oak',0x815e3f,...front);
+    brush.finish(timber?{library,timber}:undefined);
+    return group.children[0];
+  }
+  const raw=timberMesh();
+  for(const key of ['upright','joinery']){
+    const mesh=timberMesh(key),{geometry:g,material:m}=mesh;
+    assert.deepEqual(g.index.array,raw.geometry.index.array);
+    for(const id of ['position','color'])assert.deepEqual(g.attributes[id].array,raw.geometry.attributes[id].array);
+    assert.equal(m.map,library.get(key).map);
+    assert.equal(m.normalMap,library.get(key).normalMap);
+    assert(Math.abs(m.color.r*1.65-1.19)<1e-6);
+    const uv=g.attributes.uv;
+    const width=key==='upright'?uv.getY(1):uv.getX(1);
+    assert(Math.abs(Math.abs(width)-2/1.2)<1e-5);
+    mesh.geometry.dispose();m.dispose();
+  }
+  assert.equal(raw.material.map,null);
+  raw.geometry.dispose();raw.material.dispose();library.dispose();
 });

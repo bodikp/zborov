@@ -1,4 +1,4 @@
-// Compare the current resized-medium proxy against a projection of the
+// Compare the former resized-medium proxy against a projection of the
 // actual destination tree. Same projection, root, orientation and raster
 // density for both masks. This isolates age/seed mismatch from lighting,
 // perspective, GPU filtering, depth slices and the transition itself.
@@ -35,3 +35,21 @@ function compare(kind, variant) {
 
 console.log('Projected crown mask overlap (intersection / union)');
 for (const kind of ['pear', 'beech']) compare(kind, 2);
+
+if(process.argv.includes('--atlas')){
+  const {readFileSync}=await import('node:fs');
+  const {trees}=await import('../assets/vegetation/catalog.js');
+  const {default:assert}=await import('node:assert/strict');
+  const {forms,cols,rows}=JSON.parse(readFileSync('dist/atlas.json'));
+  const occupied=new Set();
+  assert.equal(Object.keys(forms).length,trees.length);
+  for(const tree of trees){
+    const {tile,w,h}=forms[tree.id];
+    assert(w>0&&h>0&&Number.isInteger(tile)&&tile>=0&&tile+11<=cols*rows,tree.id);
+    for(let i=tile;i<tile+11;i++){
+      assert(!occupied.has(i),tree.id);
+      occupied.add(i);
+    }
+  }
+  console.log(trees.length,'unique specimens,',occupied.size,'distinct projections');
+}

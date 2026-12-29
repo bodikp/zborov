@@ -1,5 +1,6 @@
+import {createPlantStream} from '../../packages/renderer/vegetation.js';
 import * as T from 'three';
-import { clamp, random, tau, grasses } from './catalog.js';
+import { clamp, random, tau, grasses, patchNoise } from './catalog.js';
 import { Strips, point, tint } from './geometry.js';
 import { accent } from './plants.js';
 const smooth = (x) => {
@@ -14,6 +15,7 @@ function tuft(g, rng, form, cpu) {
   const blades = cpu ? 8 : form >= 10 ? 7 : 7 + (form % 3);
   const dry = form === 3;
   const species = form >= 10 ? grasses[form - 7] : null;
+  const reed = species?.id === "canary";
   const color = species?.color ?? [0x869943, 0x648343, 0x9fa953, 0xc6a85e][form];
   for (let j = 0; j < blades; j++) {
     const angle = 2.4 * j + 0.4 * rng();
@@ -24,15 +26,15 @@ function tuft(g, rng, form, cpu) {
     const twist = (rng() - 0.5) * 1.4;
     const green = tint(rng() < 0.09 ? 0xc0a15c : color, 0.68 + 0.54 * rng());
     const width = (cpu ? 0.021 : (species?.width ?? 0.0052)) * (0.78 + rng() * 0.75);
-    const steps = cpu ? 1 : j === blades - 1 ? 3 : 2;
+    const steps = cpu && !reed ? 1 : j === blades - 1 ? 3 : 2;
     for (let k = 0; k <= steps; k++) {
       const t = k / steps;
-      const radius = reach * (0.29 * t + 0.71 * t * t);
+      const radius = reach * (reed ? 1.9 : 1) * (0.29 * t + 0.71 * t * t);
       const p = offset(
         origin,
         angle + twist * t * 0.28,
         radius,
-        height * t * (1 + 1.09 * spread * (1 - t)),
+        height * t * (1 + 1.09 * spread * (1 - t) - (reed ? .43 * spread * t : 0)),
       );
       const c = tint(green, 0.21 + 1.09 * Math.sqrt(t));
       if (k === steps) {
@@ -193,14 +195,17 @@ export function sow(
     surface,
     sink = 1,
     growth = 1,
+    stand,
+    stress = 0,
     form,
     blooming = true,
   },
 ) {
-  const wave = Math.sin(x * 0.94 + z * 1.31 + Math.cos(x * 1.37)) * Math.cos(x * 0.82 - z * 0.39);
-  const patch = clamp(
-    0.54 + 0.31 * wave + 0.22 * Math.sin(2.31 * x - z * 1.65) + 0.12 * Math.cos(z * 7 + x * 3),
-  );
+  // A parched patch has short, straw-coloured tips above exposed soil.
+  // Keep each root in place when changing moisture or the mowing height.
+  const heightScale = growth * (1 - .49 * stress);
+  const wave = patchNoise(x,z,1.7,74)*2-1;
+  const patch = clamp(.54+.33*wave+.54*(patchNoise(x,z,.48,13)-.5)+.23*(patchNoise(x,z,.17,31)-.5));
   const trim = smooth((edge - 0.7) / 0.88);
   if (surface && !cpu && low() < clearing * (1 - 0.58 * shade) * (0.7 + 0.3 * trim)) {
     const count = garden ? 4 : 1;
@@ -216,10 +221,10 @@ export function sow(
         v,
         tau * low(),
         0.85 + 0.55 * low(),
-        (0.57 + 0.86 * patch) * (1 - 0.37 * mow + 0.27 * rough),
-        green * (1 - 0.22 * mow),
-        green,
-        green * (1 + 0.13 * wet + 0.15 * mow),
+        (0.57 + 0.86 * patch) * (1 - 0.37 * mow + 0.27 * rough) * (garden ? heightScale : 1),
+        green * (1 - 0.22 * mow + .4 * stress),
+        green * (1 - .13 * stress),
+        green * (1 + 0.13 * wet + 0.15 * mow - .34 * stress),
       );
     }
   }
@@ -227,7 +232,7 @@ export function sow(
   const dry = clamp(
     0.39 -
       0.29 * mow +
-      0.3 * Math.cos(x * 0.42 + z * 0.24) +
+      0.6 * (patchNoise(x,z,5.1,11)-.5) +
       0.23 * wave -
       0.48 * shade -
       0.55 * wet +
@@ -244,20 +249,30 @@ export function sow(
     (0.58 + 0.42 * trim) * (0.85 + 0.47 * rng()) * (1 + 0.89 * smooth((Math.abs(dx) - 2) / 6));
   const light = (0.81 + 0.39 * rng()) * (1 - 0.34 * shade);
   const y = height - sink * (trim * 0.005 + 0.008);
+  const angle = rng() * tau;
+  // Keep root sampling independent of cultivation. Use the existing
+  // meadow forms, with shorter blades between passes and taller spikes
+  // among the standing grasses. No additional draws from the tile RNG.
+  const worked = stand !== undefined;
+  const growthScale = worked ? .47 + 1.56 * stand : 1;
   beds[form].push(
     x,
     y,
     z,
-    rng() * tau,
+    angle,
     span,
-    stage * growth,
-    light * (0.92 + dry * 0.29 - 0.16 * mow),
-    light,
-    light * (1.05 - dry * 0.26),
+    stage * heightScale * growthScale,
+    light * (0.92 + dry * 0.29 - 0.16 * mow + .43 * stress),
+    light * (1 - .14 * stress),
+    light * (1.05 - dry * 0.26 - .32 * stress),
   );
+  if (worked && stand > .34 && !cpu) {
+    const size = (.42 + .87 * stand) * (.79 + .34 * patch);
+    beds[5].push(x, y, z, angle, size, size, light, light, light);
+  }
   // Short flowers survive mowing in small colonies. Their own random
   // stream leaves every grass root and the older meadow colonies in place.
-  if (!cpu && edge > 1 && shade < 0.66 && mow > 0.63 && patch > 0.53 && flowers() < 0.052) {
+  if (!cpu && stress < .64 && edge > 1 && shade < 0.66 && mow > 0.63 && patch > 0.53 && flowers() < 0.052) {
     const scale = 0.33 + 0.24 * flowers();
     beds[flowers() < 0.8 ? 6 : 7].push(x, y, z, flowers() * tau, scale, scale, light, light, light);
   }
@@ -279,11 +294,12 @@ export function batchPlants(root, wind, cpu, dynamic = false) {
     scale = new T.Vector3(),
     tinting = new T.Color();
   const meshes = new Map();
+  const stream = dynamic ? createPlantStream() : null;
   function upload(beds) {
     for (const [kind, items] of beds.entries()) {
       let mesh = meshes.get(kind);
-      if (!items.length && !mesh) continue;
-      const count = items.length / 9;
+      const count = dynamic ? items.count : items.length / 9;
+      if (!count && !mesh) continue;
       if (!mesh || count > mesh.instanceMatrix.count) {
         if (mesh) {
           mesh.removeFromParent();
@@ -296,6 +312,11 @@ export function batchPlants(root, wind, cpu, dynamic = false) {
           wind.material,
           dynamic ? 2 ** Math.ceil(Math.log2(count)) : count,
         );
+        if (dynamic) {
+          mesh.setColorAt(0,tinting);
+          mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+          mesh.instanceColor.setUsage(T.DynamicDrawUsage);
+        }
         mesh.name = names[kind];
         mesh.userData.blades = blades;
         mesh.castShadow = kind >= 4 && kind !== 9;
@@ -307,6 +328,13 @@ export function batchPlants(root, wind, cpu, dynamic = false) {
       mesh.count = count;
       mesh.visible = count > 0;
       if (!count) continue;
+      if (dynamic) {
+        stream(mesh,items.runs);
+        // The streaming field is already centred on the camera. Three
+        // otherwise rescans every root to reject the entire batch at once.
+        mesh.frustumCulled=false;
+        continue;
+      }
       for (let j = 0; j < items.length; j += 9) {
         matrix
           .makeRotationY(items[j + 3])

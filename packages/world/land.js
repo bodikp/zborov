@@ -92,14 +92,60 @@ export function ao(x,y,z,nx=0,nz=0){
  }
  return clamp(1-shadow*.137,.33,1)
 }
+import {waterProfile} from '../../assets/ground/settlement.js'
+import channel from '../../places/sk/localities/zborov/geo/channel.json' with {type:'json'}
+export const channelRadius=7.5
+export const shoreline=waterProfile(channel,channelRadius,475)
 // The nested survey mesh splits each cell on its NW–SE diagonal.
 // Grading between its vertices can differ from the rendered triangles.
 const spacing=4
-export function surveySurface(x,z){
+export function surveySurface(x,z,elevation=H){
+ return triangleSurface(x,z,elevation,spacing)
+}
+// The castle grid is one metre inside the first 112 m of each axis.
+export function hillSurface(x,z,elevation=H){
+ return triangleSurface(x,z,elevation,1)
+}
+function triangleSurface(x,z,elevation,spacing){
  const a=Math.floor(x/spacing)*spacing,b=Math.floor(z/spacing)*spacing
  const u=(x-a)/spacing,v=(z-b)/spacing
- return H(a,b)*(1-Math.max(u,v))+H(a+spacing,b+spacing)*Math.min(u,v)+
-   (u>v?H(a+spacing,b):H(a,b+spacing))*Math.abs(u-v)
+ return elevation(a,b)*(1-Math.max(u,v))+elevation(a+spacing,b+spacing)*Math.min(u,v)+
+   (u>v?elevation(a+spacing,b):elevation(a,b+spacing))*Math.abs(u-v)
+}
+// Both surfaces are affine inside each triangle. The maximum intrusion
+// occurs at a paving corner, a terrain corner or an edge intersection.
+// Paving corners already have clearance. Include the NW–SE diagonals.
+export function surveyIntrusion(a,b,c,elevation=H){
+ let need=0
+ const sample=(x,y,z)=>{need=Math.max(need,surveySurface(x,z,elevation)-y)}
+ const edge=(p,q)=>{
+   const dx=q[0]-p[0],dz=q[2]-p[2]
+   function cuts(x,d){
+     if(!d)return
+     const end=x+d
+     for(let k=(Math.floor(Math.min(x,end)/spacing)+1)*spacing;k<Math.max(x,end);k+=spacing){
+       const t=(k-x)/d
+       sample(p[0]+t*dx,p[1]+t*(q[1]-p[1]),p[2]+t*dz)
+     }
+   }
+   cuts(p[0],dx);cuts(p[2],dz);cuts(p[0]-p[2],dx-dz)
+ }
+ edge(a,b);edge(b,c);edge(c,a)
+ const dx=b[0]-a[0],dz=b[2]-a[2],ux=c[0]-a[0],uz=c[2]-a[2],det=dx*uz-dz*ux
+ if(Math.abs(det)<1e-12)return need
+ const start=i=>Math.ceil(Math.min(a[i],b[i],c[i])/spacing)*spacing
+ for(let x=start(0);x<Math.max(a[0],b[0],c[0]);x+=spacing){
+   for(let z=start(2);z<Math.max(a[2],b[2],c[2]);z+=spacing){
+     const s=((x-a[0])*uz-(z-a[2])*ux)/det,t=(dx*(z-a[2])-dz*(x-a[0]))/det
+     if(s>=0&&t>=0&&s+t<=1)sample(x,a[1]+s*(b[1]-a[1])+t*(c[1]-a[1]),z)
+   }
+ }
+ return need
+}
+
+let patch
+export function surveyGround(x,z){
+ if(patch&&x>=patch.left&&x<=patch.right&&z>=patch.near&&z<=patch.far)return surveySurface(x,z)
 }
 export function landMesh(T,mat){
  const axis=[0];let v=0
@@ -120,6 +166,7 @@ export function landMesh(T,mat){
  // A nested survey patch reuses the exact coarse border, with a stitched perimeter.
  const finer=(lo,hi)=>{let a=[];for(let i=Math.ceil((xy[lo]+spacing)/spacing)*spacing;i<xy[hi]-spacing;i+=spacing)a.push(i);return a}
  const xs=finer(xi,xe),zs=finer(zi,ze),fw=xs.length,fh=zs.length,base=pos.length/3
+ patch={left:xs[0],right:xs.at(-1),near:zs[0],far:zs.at(-1)}
  for(let j=0;j<fh;j++)for(let i=0;i<fw;i++){
    let x=xs[i],z=zs[j],k=pos.length/3
    pos.push(x,H(x,z),z);uv.push(x/6,z/6);col.push(.89+.24*noise(x*.055,z*.055),1,1)
@@ -145,6 +192,13 @@ export function landMesh(T,mat){
  }
  const g=new T.BufferGeometry()
  for(const [key,arr] of Object.entries({position:pos,uv,color:col}))g.setAttribute(key,new T.Float32BufferAttribute(arr,key==='uv'?2:3))
+ // Interpolate both offsets on the same triangles used for walking.
+ const margin=new Float32Array(pos.length/3*2).fill(6)
+ for(let i=base;i<pos.length/3;i++){
+   const {edge,rise}=shoreline(...localGrid(pos[3*i],pos[3*i+2]),pos[3*i+1])
+   margin[2*i]=edge; margin[2*i+1]=rise
+ }
+ g.setAttribute('waterMargin',new T.BufferAttribute(margin,2))
  g.setIndex(idx);g.computeVertexNormals()
  const o=new T.Mesh(g,mat);o.receiveShadow=true;o.name='Makovica hill and surroundings';return o
 }

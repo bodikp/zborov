@@ -29,6 +29,8 @@ const rows={
 export const types=Object.fromEntries(Object.entries(rows).map(([key,[name,year,type,L,W,H,B,O,r,color,R=r]])=>
   [key,{key,name,year,type,L,W,H,B,O,r,color,R}]));
 export const scaleFor=m=>m.type==='coach'?1.14:m.type==='moto'?.48:m.year===1910&&m.type!=='tourer'?.42:Math.max(.5,m.L/9);
+// Distance between the wheel centres on the model rebrinák, in metres.
+export const wagonTrack=1.63;
 export const historic=['wagon','handcart','roadster','ro','rto','tr14','s1203','c734'];
 export const keys=[...historic,...Object.keys(types)];
 export function roster(year){

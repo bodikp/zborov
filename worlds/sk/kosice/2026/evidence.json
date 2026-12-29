@@ -1,6 +1,16 @@
 {
   "sources": [
     {
+      "id": "KE-WM-198025178",
+      "use": "support",
+      "limits": "St Michael’s south side, 22 August 2026. Confirms the low, green mass west of the entrance. Individual stems and dimensions are uncertain."
+    },
+    {
+      "id": "KE-WM-198025179",
+      "use": "support",
+      "limits": "St Michael’s west entrance, August 2026. Crown shape, shade and ground cover only. The inspection camera faces the chapel from a different angle."
+    },
+    {
       "id": "OSM-KOSICE-HLAVNA",
       "use": "support",
       "limits": "See the street survey for scope and dates."
@@ -84,6 +94,588 @@
       "id": "KE-WM-43767683",
       "use": "support",
       "limits": "See the street survey for scope and dates."
+    },
+    {
+      "id": "KE-WM-198028129",
+      "use": "support",
+      "notes": "22 August 2026. Compare the Singing Fountain grilles, outer arcs and changing central plume against the south theatre front.",
+      "limits": "Nozzle positions, heights and display timing are unmeasured."
+    },
+    {
+      "id": "KE-WM-198028131",
+      "use": "support",
+      "notes": "22 August 2026. Compare the Singing Fountain grilles, outer arcs and changing central plume against the south theatre front.",
+      "limits": "Nozzle positions, heights and display timing are unmeasured."
+    },
+    {
+      "id": "KE-WM-198028132",
+      "use": "support",
+      "notes": "22 August 2026. Compare the Singing Fountain grilles, outer arcs and changing central plume against the south theatre front.",
+      "limits": "Nozzle positions, heights and display timing are unmeasured."
+    },
+    {
+      "id": "KE-WM-198028134",
+      "use": "support",
+      "notes": "22 August 2026. Compare the Singing Fountain grilles, outer arcs and changing central plume against the south theatre front.",
+      "limits": "Nozzle positions, heights and display timing are unmeasured."
+    },
+    {
+      "id": "KE-WM-198028135",
+      "use": "support",
+      "notes": "22 August 2026. Compare the Singing Fountain grilles, outer arcs and changing central plume against the south theatre front.",
+      "limits": "Nozzle positions, heights and display timing are unmeasured."
+    },
+    {
+      "id": "KE-WM-198028138",
+      "use": "support",
+      "notes": "22 August 2026. Compare the Singing Fountain grilles, outer arcs and changing central plume against the south theatre front.",
+      "limits": "Nozzle positions, heights and display timing are unmeasured."
+    },
+    {
+      "id": "KE-WM-198028141",
+      "use": "support",
+      "notes": "22 August 2026. Compare the Singing Fountain grilles, outer arcs and changing central plume against the south theatre front.",
+      "limits": "Nozzle positions, heights and display timing are unmeasured."
+    },
+    {
+      "id": "KE-WM-20757958",
+      "use": "support",
+      "notes": "Hlavná 116, 2012-08. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-68503431",
+      "use": "support",
+      "notes": "Hlavná 114, 2018-04-20. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-43811785",
+      "use": "support",
+      "notes": "Hlavná 104, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-43768736",
+      "use": "support",
+      "notes": "Hlavná 102, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-20757835",
+      "use": "support",
+      "notes": "Hlavná 100, 2012-08. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-43742283",
+      "use": "support",
+      "notes": "Hlavná 98, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-48793487",
+      "use": "support",
+      "notes": "Hlavná 96, 2016-05-10. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-20757796",
+      "use": "support",
+      "notes": "Hlavná 94, 2012-08. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-48824039",
+      "use": "support",
+      "notes": "Hlavná 92, 2016-05-10. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-44113275",
+      "use": "support",
+      "notes": "Hlavná 90, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-20757732",
+      "use": "support",
+      "notes": "Hlavná 86, 2012-08. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-20757707",
+      "use": "support",
+      "notes": "Hlavná 84, 2012-08. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-49013617",
+      "use": "support",
+      "notes": "Hlavná 82, 2016-05-10. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-49039848",
+      "use": "support",
+      "notes": "Hlavná 80, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-43658136",
+      "use": "support",
+      "notes": "Hlavná 78, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-20757622",
+      "use": "support",
+      "notes": "Hlavná 76, 2012-08. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-43740340",
+      "use": "support",
+      "notes": "Hlavná 74, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-43740881",
+      "use": "support",
+      "notes": "Hlavná 70, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-44183957",
+      "use": "support",
+      "notes": "Hlavná 68, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-119717791",
+      "use": "support",
+      "notes": "Hlavná 66, 2022-06-22. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-43771910",
+      "use": "support",
+      "notes": "Hlavná 64, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-43860940",
+      "use": "support",
+      "notes": "Hlavná 62, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-43772250",
+      "use": "support",
+      "notes": "Hlavná 60, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-43772720",
+      "use": "support",
+      "notes": "Hlavná 58, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-48821298",
+      "use": "support",
+      "notes": "Hlavná 56, 2016-05-10. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-48820747",
+      "use": "support",
+      "notes": "Hlavná 54, 2016-05-10. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-48821848",
+      "use": "support",
+      "notes": "Hlavná 52, 2016-05-10. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-49010368",
+      "use": "support",
+      "notes": "Hlavná 50, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-131385762",
+      "use": "support",
+      "notes": "Hlavná 48, 2023-04-26. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-49009909",
+      "use": "support",
+      "notes": "Hlavná 24, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-20756879",
+      "use": "support",
+      "notes": "Hlavná 22, 2012-08. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-31011863",
+      "use": "support",
+      "notes": "Title Hlavná20.jpg shows a low frontage with roof lights.",
+      "limits": "Inconsistent with the explicitly identified Košice elevation. Do not use to set the floor count."
+    },
+    {
+      "id": "KE-WM-48724012",
+      "use": "support",
+      "notes": "Hlavná 18, 2016-05-10. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-44140569",
+      "use": "support",
+      "notes": "Hlavná 16, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-48713364",
+      "use": "support",
+      "notes": "Hlavná 14, 2016-05-10. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-20756420",
+      "use": "support",
+      "notes": "Hlavná 12, 2012-08. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-131221842",
+      "use": "support",
+      "notes": "Hlavná 10, 2023-04-26. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-49030021",
+      "use": "support",
+      "notes": "Hlavná 119, 2016-05-10. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-43768226",
+      "use": "support",
+      "notes": "Hlavná 103, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-49030489",
+      "use": "support",
+      "notes": "Hlavná 97, 2016-05-10. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-43741931",
+      "use": "support",
+      "notes": "Hlavná 95, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-43741594",
+      "use": "support",
+      "notes": "Hlavná 91, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-44114225",
+      "use": "support",
+      "notes": "Hlavná 79, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-44113874",
+      "use": "support",
+      "notes": "Hlavná 77, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-131323989",
+      "use": "support",
+      "notes": "Hlavná 67, 2023-04-26. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-11379700",
+      "use": "support",
+      "notes": "Hlavná 63 and 65, 2010-05-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-119740710",
+      "use": "support",
+      "notes": "Hlavná 59, 2022-06-22. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-43800177",
+      "use": "support",
+      "notes": "Hlavná 57, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-43800758",
+      "use": "support",
+      "notes": "Hlavná 55, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-43624141",
+      "use": "support",
+      "notes": "Hlavná 53, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-43785761",
+      "use": "support",
+      "notes": "Hlavná 19, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-43827445",
+      "use": "support",
+      "notes": "Hlavná 17, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-49011897",
+      "use": "support",
+      "notes": "Dolná brána, 2016-05-10. Iron grid viewed along the bars.",
+      "limits": "The grille and stair entrance occupy separate locations. Recheck later repairs and seats."
+    },
+    {
+      "id": "KE-WM-49012007",
+      "use": "support",
+      "notes": "Dolná brána, 2016-05-10. Grid and exposed masonry below.",
+      "limits": "The grille and stair entrance occupy separate locations. Recheck later repairs and seats."
+    },
+    {
+      "id": "KE-WM-49027261",
+      "use": "support",
+      "notes": "Dolná brána, 2015-09-23. Dry stone walls and the safety chain.",
+      "limits": "The grille and stair entrance occupy separate locations. Recheck later repairs and seats."
+    },
+    {
+      "id": "KE-WM-202148930",
+      "use": "support",
+      "notes": "Dolná brána, 2006-06-03. Earlier seating and kerb arrangement.",
+      "limits": "The grille and stair entrance occupy separate locations. Recheck later repairs and seats."
+    },
+    {
+      "id": "KE-WM-48731543",
+      "use": "support",
+      "notes": "Hlavná 20, May 2016. Two upper rows on a decorated front.",
+      "limits": "Oblique view. Heights, side walls and projections are estimates."
+    },
+    {
+      "id": "KE-WM-180895364",
+      "use": "support",
+      "notes": "Holy Trinity, Levoča House and Slávia together, July 2009.",
+      "limits": "Oblique view. Heights, side walls and projections are estimates."
+    },
+    {
+      "id": "KE-WM-180760621",
+      "use": "support",
+      "notes": "Levoča House, December 2025. Check the gate, low eave and roof against the church.",
+      "limits": "Oblique view. Heights, side walls and projections are estimates."
+    },
+    {
+      "id": "KE-WM-43638091",
+      "use": "support",
+      "notes": "Hlavná 8, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-48823129",
+      "use": "support",
+      "notes": "Hlavná 117, 2016-05-10. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-20757901",
+      "use": "support",
+      "notes": "Hlavná 113, 2012-08. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-43648218",
+      "use": "support",
+      "notes": "Hlavná 99, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-48732068",
+      "use": "support",
+      "notes": "Hlavná 93, 2016-05-10. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-48792921",
+      "use": "support",
+      "notes": "Hlavná 83, 2016-05-10. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-43642856",
+      "use": "support",
+      "notes": "Hlavná 75, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-48807779",
+      "use": "support",
+      "notes": "Hlavná 69, 2016-05-10. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-43630103",
+      "use": "support",
+      "notes": "Hlavná 61, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-43623908",
+      "use": "support",
+      "notes": "Hlavná 51, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-43627537",
+      "use": "support",
+      "notes": "Hlavná 49, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-43571420",
+      "use": "support",
+      "notes": "Hlavná 15, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-43637182",
+      "use": "support",
+      "notes": "Hlavná 13, 2015-09-23. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-20756326",
+      "use": "support",
+      "notes": "Hlavná 11, 2012-08. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-20756573",
+      "use": "support",
+      "notes": "Hlavná 5, 2012-08. Street elevation and scale.",
+      "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-54461113",
+      "use": "support",
+      "notes": "Žobrákov dom at 71 with the adjacent pink frontage attributed to 73, December 2011.",
+      "limits": "Older view. Scale, materials and present condition are inferred."
+    },
+    {
+      "id": "KE-WM-18686089",
+      "use": "support",
+      "notes": "Čákiho-Dezőfiho palace at 72 with stone supports and a full rail, August 2011.",
+      "limits": "Older view. Scale, materials and present condition are inferred."
+    },
+    {
+      "id": "KE-WM-11238847",
+      "use": "support",
+      "notes": "Andrášiho palace at 81 from the monument, May 2010.",
+      "limits": "Older view. Scale, materials and present condition are inferred."
+    },
+    {
+      "id": "KE-WM-43646343",
+      "use": "support",
+      "notes": "Rear spire of St Anthony above the convent, September 2015.",
+      "limits": "Older view. Scale, materials and present condition are inferred."
+    },
+    {
+      "id": "KE-WM-198007019",
+      "use": "support",
+      "notes": "Zodiac Fountain rim and low inward water arcs. 18 August 2026.",
+      "limits": "Decorative profiles, water pressure and timing are estimated."
+    },
+    {
+      "id": "KE-WM-198007291",
+      "use": "support",
+      "notes": "Zodiac Fountain relief in front of the vertical jet. 18 August 2026.",
+      "limits": "Decorative profiles, water pressure and timing are estimated."
+    },
+    {
+      "id": "KE-WM-198205014",
+      "use": "support",
+      "notes": "Zodiac Fountain paired bands, central stone group and plume. 18 August 2026.",
+      "limits": "Decorative profiles, water pressure and timing are estimated."
+    },
+    {
+      "id": "KE-WM-167883746",
+      "use": "support",
+      "notes": "April 2025. Headquarters corner dome, roof pavilions, pilasters, trees, curved tracks and overhead lines.",
+      "limits": "Oblique view. Bay count, secondary wing and profile of the cap remain approximate."
+    },
+    {
+      "id": "KE-WM-106678289",
+      "use": "support",
+      "notes": "May 2021. Southern square tree cover, rails, crossing paint and distant housing.",
+      "limits": "Context only. Does not locate every canopy or establish a 2026 traffic layout."
+    },
+    {
+      "id": "KE-IM-283112",
+      "use": "support",
+      "notes": "January 2021. Dark bands at the hotel tower, glazed podium and projecting stonework opposite.",
+      "limits": "Night view. The temporary wheel is excluded. Tenant panels, tones and floor divisions are inferred."
+    },
+    {
+      "id": "KE-IM-274713",
+      "use": "support",
+      "notes": "September 2020. South square modern blocks, horizontal window strips and tall road lamps.",
+      "limits": "Oblique distant view. Does not identify every block or confirm current cladding."
+    },
+    {
+      "id": "KE-WM-47842709",
+      "use": "support",
+      "notes": "April 2011. Paired tram tracks, weathered grooves, darker setts and raised stone channel edges.",
+      "limits": "Earlier street finish. Does not establish present wear or exact bed widths."
+    },
+    {
+      "id": "KE-WM-198134030",
+      "use": "support",
+      "notes": "Muted reddish granite at the central square.",
+      "limits": "Local colour reference only. Light and weather vary along the walk."
+    },
+    {
+      "id": "KE-WM-180760620",
+      "use": "support",
+      "notes": "December 2025. Holy Trinity stone courses, paired blind niches, three tall lights and a square portal beneath a small pediment.",
+      "limits": "Steep perspective. Projecting cornices conceal some upper details."
+    },
+    {
+      "id": "KE-WM-106479437",
+      "use": "support",
+      "notes": "June 2021. St Anthony’s three doors, oval grilles, paired niches, white finish and returned cornice.",
+      "limits": "Front view. Side returns, depth and dates of repairs are uncertain."
+    },
+    {
+      "id": "KE-WM-60445959",
+      "use": "support",
+      "notes": "March 2017. St Anthony portal, crest, high gable, flanking figures and two oculi.",
+      "limits": "The sculpture and heraldry are simplified. The view does not verify the 2026 surface."
     }
   ]
 }

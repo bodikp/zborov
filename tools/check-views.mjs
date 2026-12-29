@@ -103,6 +103,45 @@ try{
       assert.equal(await page.locator('#light').getAttribute('aria-pressed'),'true');
     });
   }
+  // The offline harness blocks remote images. Use a local, blank frame to
+  // exercise the controls without distributing a photograph or faking a fit.
+  for(const place of ['dlha-luka','kosice','presov','zborov']){
+    await check('world-photos.html?world=sk.'+place+'@2026','#stage canvas',async page=>{
+      await page.waitForSelector('#stage canvas');
+      const light=page.locator('#daylight');
+      assert(await light.isVisible());
+      if(place==='dlha-luka'){
+        await page.setViewportSize({width:390,height:844});
+        await page.waitForSelector('.matchFrame.stack');
+        const key=await page.locator('#camera').inputValue();
+        await light.selectOption('afternoon');
+        assert.equal(new URL(page.url()).searchParams.get('light'),'afternoon');
+        assert.equal(await page.locator('#camera').inputValue(),key);
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+        const png=await page.evaluate(()=>{
+          const frame=document.createElement('canvas');
+          frame.width=600;frame.height=450;
+          return frame.toDataURL().split(',')[1];
+        });
+        await page.locator('.matchControls input[type=file]').setInputFiles({
+          name:'local.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')
+        });
+        await page.waitForSelector('.matchImage img:visible');
+        await page.locator('.matchControls select').selectOption('wipe');
+        assert(await page.locator('.matchControls input[type=range]').isVisible());
+        await page.getByRole('button',{name:'Marks',exact:true}).click();
+        assert.equal(await page.locator('.matchModel path').count(),11);
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      }else{
+        const key=await page.locator('#camera').inputValue();
+        await page.locator('#next').click();
+        await page.waitForFunction(key=>document.getElementById('camera').value!==key,key);
+        await page.goBack();
+        await page.waitForFunction(key=>document.getElementById('camera').value===key,key);
+        assert.equal(await page.locator('#stage canvas').count(),1);
+      }
+    });
+  }
   await check('presov.html#walk','#model');
   await check('square.html?walk=hlavna','#model',async page=>{
     await page.waitForFunction(()=>document.getElementById('model').presented);

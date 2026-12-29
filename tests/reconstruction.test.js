@@ -24,7 +24,7 @@ test('each visit resolves the correct assets, stops and Lab view for the Kamenec
       const [u,v]=villageOrigins[i][1];
       assert(line.some(p=>p[0]===u&&p[1]===v));
     });
-    assert.equal(Math.round(passage(year).length),year===1955?279:272);
+    assert.equal(Math.round(passage(year).length),year===1955?266:272);
     assert(page.includes('href="'+walk.lab.href+'"'));
     assert(localStudies(places).some(r=>r.href===walk.lab.href && r.year===String(year)));
   }

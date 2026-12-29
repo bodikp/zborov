@@ -101,7 +101,7 @@ const weather=`
   }
 `;
 const asphalt=`
-  vec2 m=vPane*1.2;
+  vec2 m=vPane*4.8;
   float edgeDistance=halfWidth-abs(m.x);
   float large=mottling(m*.58)+.43*mottling(m*1.74);
   float grit=mottling(m*12.)+.64*mottling(m*34.);

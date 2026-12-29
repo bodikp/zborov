@@ -1,3 +1,4 @@
+import {backgroundStands} from '../../packages/renderer/vegetation.js';
 import * as T from 'three';
 import { random } from '../vegetation/geometry.js';
 import { Strips, point, tint } from '../ground/geometry.js';
@@ -78,13 +79,5 @@ export function shelterbelt(root, layout, cpu) {
       tint(0xffffff, rng(0.72, 1.18)),
     ]);
   }
-  for (const { geo, trees } of forests) {
-    const o = new T.InstancedMesh(geo, mat, trees.length);
-    o.name = 'Distant woodland';
-    trees.forEach(([m, c], i) => {
-      o.setMatrixAt(i, m);
-      o.setColorAt(i, c);
-    });
-    root.add(o);
-  }
+  return backgroundStands(root, forests, mat);
 }

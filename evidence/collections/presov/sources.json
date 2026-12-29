@@ -114,6 +114,25 @@
       "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Muzeum_-_panoramio_%282%29.jpg/330px-Muzeum_-_panoramio_%282%29.jpg"
     },
     {
+      "id": "PO-WM-54553149",
+      "type": "image",
+      "title": "Rimokatolička katedrala Sv. Nikole - panoramio (1).jpg",
+      "source": "https://commons.wikimedia.org/?curid=54553149",
+      "date": "2011-09-18",
+      "places": [
+        "sk.presov"
+      ],
+      "subjects": [
+        "Hlavná",
+        "street fronts",
+        "St Nicholas"
+      ],
+      "credit": "Mister No",
+      "license": "CC BY 3.0",
+      "notes": "Oblique view along the west row. Blind attic, roof lights, three-bay pediments and cornice changes. Pollards screen shop thresholds.",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Rimokatoli%C4%8Dka_katedrala_Sv._Nikole_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original/330px-Rimokatoli%C4%8Dka_katedrala_Sv._Nikole_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
       "id": "PO-WM-11878102",
       "type": "image",
       "title": "Presov - historic houses and St. Nicolaus Church.jpg",

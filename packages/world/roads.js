@@ -1,3 +1,6 @@
+import {apronWear} from '../../assets/ground/settlement.js'
+import {wagonTrack} from '../../assets/vehicles/types.js'
+import {k as gridScaleSquared} from './atlas.js'
 import {tarVariation} from './streetFinish.js'
 import * as T from 'three'
 // E to W. Small lateral shifts come from the two paint edges on BARDEJOV 2-3.
@@ -14,8 +17,9 @@ export function station(s,lateral=0){
  return [x+dx*w-lateral*dz/r,z+dz*w+lateral*dx/r]
 }
 // An interpolated distance to a road edge keeps the paint crisp at eye level.
-// Channels store union clearance, lateral displacement, dash phase and surface.
+// Channels store union clearance, lateral displacement, dash phase (wheel wear on dirt) and surface.
 // Widen by a subpixel in the fragment shader to preserve continuous white lines.
+const cartRoad=83
 const nowDuk=(year,pts)=>year===2026&&pts[0][0]===892&&pts[0][1]===-287
 export function roadField(){
  const w=3000,h=3456,bytes=new Uint8Array(w*h*4)
@@ -24,12 +28,22 @@ export function roadField(){
  function clear(){bytes.fill(0);tex.needsUpdate=true}
  function build(layout,year){
   clear()
-  for(let [width,pts,widths]of layout.r){
+  let hasCartRoads=false
+  for(let [width,pts,widths,drive]of layout.r){
    let duk=pts===road||nowDuk(year,pts),main=width>=6.6,now=year===2026
-   let arc=0,kind=!now?width>=4?83:47:width<3?48:main?255:165
+   let arc=0,kind=now?(width<3?48:main?255:165):(width>=4||drive?cartRoad:47)
+   if(kind===cartRoad)hasCartRoads=true
    for(let i=1;i<pts.length;i++){
     let [x,z]=pts[i-1],[X,Z]=pts[i],dx=X-x,dz=Z-z,len=Math.hypot(dx,dz)
     if(len<.001)continue
+    // At a sharp corner the wheel marks fan out. Let the packed
+    // surface continue through the join without a hinge in the grooves.
+    const alignment=(p,q)=>{
+      if(!p||!q)return 0
+      const a=q[0]-p[0],b=q[1]-p[1]
+      return Math.min(1,Math.max(0,((dx*a+dz*b)/(len*Math.hypot(a,b)||1)-.72)*4))
+    }
+    const start=alignment(pts[i-2],pts[i-1]),end=alignment(pts[i],pts[i+1])
     let r=(widths?.[i-1]??width)*.5,pad=r+2.1
     for(let j=Math.max(0,Math.floor((Math.min(z,Z)+900-pad)*1.5));j<Math.min(h,(Math.max(z,Z)+900+pad)*1.5);j++){
      let v=(j+.5)/1.5-900-z
@@ -40,17 +54,55 @@ export function roadField(){
       bytes[k]=Math.min(255,red)
       bytes[k+1]=Math.round(128+Math.max(-124,Math.min(124,lat*19)))
       let s=arc+clamped,double=duk&&s>arcEnd-389&&s<arcEnd-218
-      bytes[k+2]=Math.round(131+120*Math.cos(s*.785398))
+      // Clear wheel data one metre past the edge, before the surface
+      // code blends into open terrain and blue means entrance wear.
+      bytes[k+2]=now?Math.round(131+120*Math.cos(s*.785398)):
+        kind===cartRoad&&red>=38?Math.round(255*Math.min(1,start+clamped/5,end+(len-clamped)/5)):0
       bytes[k+3]=double?255:kind===255?228:kind
      }
     }
     arc+=len
    }
   }
+  if(hasCartRoads)fadeTrackJoins(bytes,w,h)
+  // Blue carries wheel continuity on cart roads and entrance wear
+  // elsewhere on dirt. Modern roads retain their original dash phase.
+  if(year===1955)for(const site of layout.aprons??[]){
+    const {x,z,r}=site
+    for(let j=Math.max(0,Math.floor((z+900-r)*1.5));j<Math.min(h,(z+900+r)*1.5);j++)
+      for(let i=Math.max(0,Math.floor((x+1000-r)*1.5));i<Math.min(w,(x+1000+r)*1.5);i++){
+        const k=(j*w+i)*4
+        if(bytes[k+3]===cartRoad)continue
+        const pressure=apronWear(site,(i+.5)/1.5-1000,(j+.5)/1.5-900)
+        bytes[k+2]=Math.max(bytes[k+2],Math.round(255*pressure))
+      }
+  }
   tex.needsUpdate=true
  }
  return {tex,build,clear}
 }
+// The road union may switch to a different centreline at a junction.
+// Signed lateral distance is locally linear along a straight road. Suppress
+// the wheel relief around a break, before the GPU interpolates the field.
+function fadeTrackJoins(data,w,h){
+ const row=4*w
+ for(let y=3;y<h-3;y++)for(let x=3;x<w-3;x++){
+   const k=y*row+x*4
+   // Include half a metre of shoulder. The red channel stores (edge + 2) × 38.
+   if(data[k+3]!==cartRoad||data[k]<57)continue
+   const l=2*data[k+1]
+   const bend=Math.max(Math.abs(l-data[k-3]-data[k+5]),
+     Math.abs(l-data[k+1-row]-data[k+1+row]))
+   if(bend<6)continue
+   // One texel is 2/3 m. Leave a soft transition over two metres.
+   for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){
+     const p=k+j*row+i*4+2
+     data[p]=Math.min(data[p],Math.max(0,(i*i+j*j-2)*32))
+   }
+ }
+}
+// The road field is in survey coordinates. The vehicle is in world metres.
+export const rutOffset=wagonTrack*Math.sqrt(gridScaleSquared)/2
 export const streetShader=`
  vec4 roadData=texture2D(roadField,tc);
  float edgeM=roadData.r*6.7105263-2.;
@@ -84,14 +136,68 @@ export const streetShader=`
  vec3 tar=vec3(.141,.147,.153)*(tire+.19*tarChip-.28*crack)+.012*(c-.3);
  ${tarVariation}
  tar=mix(tar,vec3(.59,.60,.562)*(.79+.26*trackNoise+.24*grain),paint*(.65+.21*scuff+.19*grain+.12*trackNoise));
- float track=1.-smoothstep(.055,.28,abs(abs(lat)-.79+.135*(thing-.5)));
- vec3 dustRoad=mix(c*vec3(1.17,1.12,1.05),vec3(.25,.194,.131),.35)*(.78+.24*thing+.25*trackNoise+.15*grain+.14*track);
- vec3 verge=mix(garden,mix(dustRoad*.77,c*.65,paved),smoothstep(-1.04,-.12,edgeM+.44*(scuff-.52))*.79);
+ // Wide unsurfaced roads carry broken pairs of wheel marks. Leave
+ // footpaths untracked and filter the groove edges at grazing angles.
+ float packedSoil=(1.-currentSurvey)*(1.-paved);
+ float apron=packedSoil*roadData.b*(1.-smoothstep(.185,.235,roadData.a));
+ float cart=smoothstep(.24,.30,roadData.a)*packedSoil*roadData.b*smoothstep(-.25,.18,edgeM);
+ float drift=.38*(thing-.5)+.44*(traffic-.5);
+ float groove=abs(abs(lat+drift)-${rutOffset.toFixed(7)});
+ // A compacted stretch leaves less relief and less contrast. Small
+ // breaks in either wheel path follow local soil, including at junctions.
+ float looseSoil=smoothstep(.27,.71,scuff+.33*(micro-.5));
+ float worn=cart*smoothstep(.19,.76,traffic+.36*(trackNoise-.5))*(.28+.72*looseSoil);
+ float rutWidth=.135+.12*looseSoil;
+ float track=(1.-smoothstep(.03,rutWidth,groove))*worn;
+ float lip=(1.-smoothstep(.01,.093,abs(groove-.78*rutWidth)))*worn;
+ float rutHeight=.009*lip-.036*track;
+ vec3 dustRoad=mix(c*vec3(1.17,1.12,1.05),vec3(.25,.194,.131),.35)*(.78+.24*thing+.25*trackNoise+.15*grain+.38*tarChip);
+ dustRoad*=1.+(.14*lip-.46*track)*spread;
+ // Vary compaction independently of wheel direction.
+ float damp=1.-smoothstep(.21,.56,.54*thing+.27*traffic+.19*trackNoise);
+ dustRoad*=1.+packedSoil*(.58*tarChip+.32*(scuff-.5)-.34*damp);
+ // Exposed fines gather at the margins and on the raised lips. Use
+ // the same stochastic aggregate as the ground and fade it with distance.
+ float fines=enabled*clamp(grain26.b-.63,-.26,.26);
+ float gritBed=smoothstep(-.32,.12,edgeM)*clamp(.48+.45*looseSoil+.42*lip-.72*track,0.,1.);
+ dustRoad*=1.+packedSoil*gritBed*fines*1.8;
+ float crown=(1.-smoothstep(.12,.68,abs(lat+drift)))*cart*spread;
+ float grassBreak=smoothstep(.31,.71,thing+.28*(scuff-.5)+.28*(traffic-.5));
+ float medianWear=crown*grassBreak*(.92-.48*traffic);
+ dustRoad=mix(dustRoad,garden,medianWear);
+ // On a wide bed the distance between wheel and verge leaves room
+ // for islands of turf. Fade the extra width at joins and on paths.
+ float spare=clamp(edgeM+abs(lat)-2.,0.,.98)*cart;
+ float overgrowth=smoothstep(.26,.73,.55*thing+.45*micro+.38*(scuff-.5));
+ float shoulder=1.-smoothstep(-.12,.62+spare*(.31+1.16*overgrowth),edgeM);
+ float marginGravel=spare*smoothstep(1.18,1.68,abs(lat))*smoothstep(.04,.39,edgeM);
+ dustRoad*=1.+marginGravel*(1.45*fines-.36*damp+.31*(trackNoise-.5));
+ float tufts=smoothstep(.39,.72,scuff+.38*(thing-.5)+.38*(micro-.5));
+ dustRoad=mix(dustRoad,garden,packedSoil*shoulder*tufts*(.74+.24*overgrowth));
+ // Keep broad crop colour visible through the near grass grain. The
+ // modern mask uses this channel for hard surfaces instead.
+ vec3 fieldTone=mix(vec3(.054,.098,.025),vec3(.28,.199,.078),zmap.b);
+ garden=mix(garden,fieldTone*(.58+.6*thing+.29*trackNoise+.45*tarChip),zmap.r*(1.-currentSurvey)*.82);
+ // Irregular turf survives on the edges of paths. Use distance from
+ // the union boundary so intersecting paths share a worn centre.
+ float foot=packedSoil*(1.-smoothstep(.19,.30,roadData.a));
+ float brokenEdge=.53*(thing-.5)+.49*(scuff-.5)+.38*(trackNoise-.5)+.29*(tips26.g-.5)*enabled;
+ // Carry a thin thread of packed earth along even the narrowest
+ // route, but let turf take back the shoulders away from thresholds.
+ float edgeWear=edgeM+packedSoil*brokenEdge;
+ float imprint=smoothstep(.015,.53,apron*(1.+.55*brokenEdge));
+ float inset=foot*(1.-imprint)*(.21+.31*tufts);
+ edgeWear-=inset;
+ float soilMix=smoothstep(-1.04+.76*foot,-.12+.25*foot,edgeWear+.44*(scuff-.52))*.79;
+ vec3 verge=mix(garden,mix(dustRoad*.77,c*.65,paved),max(soilMix,.88*imprint));
+ dustRoad*=1.+packedSoil*(.15*(dryTurf-.5)+.28*(tips26.g-.5)*enabled-.14*imprint);
  // Use the street aggregate without longitudinal tyre tracks in yards.
  // Lane markings, raised footways and individual paths stay above it.
  vec3 hardSurface=mix(chip26,bitumen,.45+.23*traffic)*(.89+.23*thing);
- verge=mix(verge,hardSurface,smoothstep(.23,.74,zmap.r));
- float lane=smoothstep(-aa-.4*(1.-paved),aa+.13*(1.-paved),edgeM+(.48-.46*paved)*(trackNoise-.5));
+ verge=mix(verge,hardSurface,currentSurvey*smoothstep(.23,.74,zmap.r));
+ float lane=smoothstep(-aa-.4*(1.-paved),aa+.13*(1.-paved),edgeM+(.48-.46*paved)*(trackNoise-.5)+packedSoil*(.42*(thing-.5)+.25*tarChip));
+ float pathEdge=smoothstep(-aa-.14,aa+.19,edgeWear-.07+.13*imprint);
+ lane=mix(lane,max(pathEdge,.64*smoothstep(.10,.41,edgeM)),foot);
  vec3 town=mix(verge,mix(dustRoad,tar,paved),lane)*(1.-.65*zmap.g*(1.-lane));
 `
 

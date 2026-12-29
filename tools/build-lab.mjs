@@ -24,8 +24,9 @@ await copy('evidence/collections/bardejov-district/coverage.csv','bardejov-cover
 const {packStudies}=await import('./study-plates.mjs');
 packStudies();
 packStudies(Object.keys((await import('../assets/scenes/property-studies.js')).studies),true);
-for(const name of ['fronts','plan'])await copy('places/sk/localities/kosice/'+name+'.js','places/sk/localities/kosice/'+name+'.js');
+for(const name of ['fronts','hlavna-fronts','plan'])await copy('places/sk/localities/kosice/'+name+'.js','places/sk/localities/kosice/'+name+'.js');
 await copy('worlds/sk/kosice/2026/placements.json','worlds/sk/kosice/2026/placements.json');
+await copy('worlds/sk/presov/2026/placements.json','worlds/sk/presov/2026/placements.json');
 (await import('./square-plates.mjs')).packSquare();
 for(const name of ['lines','plan','outlines'])await copy('places/sk/localities/presov/'+name+'.js','places/sk/localities/presov/'+name+'.js');
 (await import('./presov-plates.mjs')).packPresov();
@@ -61,7 +62,6 @@ for (const family of ['dm-sans', 'newsreader']) {
 }
 await (await import('./material-previews.mjs')).previews();
 await (await import('./thumbnails.mjs')).thumbnails();
-await (await import('./orchard-maps.mjs')).orchardMaps();
 await (await import('./library-previews.mjs')).previews();
 await (await import('./household-previews.mjs')).previews();
 await (await import("./pack-plates.mjs")).pack();
@@ -72,6 +72,7 @@ await (await import('./build-g8.mjs')).buildG8();
 const places = placeInventories(villagePhotos);
 buildPlaces(places,'dist',JSON.parse(await readFile('dist/catalogue.json','utf8')).index.assets);
 (await import('./asset-evidence.mjs')).publishEvidence(places);
+await (await import('./world-cameras.mjs')).publishWorldCameras();
 await (await import('./build-study-index.mjs')).buildStudyIndex(localStudies(places));
 if (revision) {
   const html = await readFile('dist/index.html', 'utf8');
@@ -87,3 +88,4 @@ for(const file of ['loaders/GLTFLoader.js','loaders/HDRLoader.js','utils/BufferG
   await copy(three+'examples/jsm/'+file,'vendor/'+file);
 await (await import('./pack-people.mjs')).packPeople();
 await (await import('./pack-cast.mjs')).packCast();
+execFileSync('python3',['tools/pack-lab-images.py'],{stdio:'inherit'});

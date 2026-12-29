@@ -47,10 +47,15 @@ export function profileCases(id, light, profiles) {
     mode: 'cluster', reuse: i > 0, label: profile[0].toUpperCase() + profile.slice(1),
   }));
 }
+export function plantingCases(ids, light, profiles) {
+  return ids.flatMap(id => profileCases(id, light, profiles).map(task => ({
+    ...task, shot: 'walk', arc: .22, label: id + ' · ' + task.label,
+  })));
+}
 export function equivalentProfiles(rows) {
   const seen = new Map(), matches = [];
   for (const row of rows) {
-    const key = [row.width, row.height, row.effective].join('/');
+    const key = [row.scene, row.width, row.height, row.effective].join('/');
     if (seen.has(key)) matches.push(seen.get(key) + ' and ' + row.label);
     else seen.set(key, row.label);
   }

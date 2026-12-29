@@ -1,4 +1,4 @@
-import {fronts} from '../../assets/scenes/presov.js';
+import {walkingFronts} from '../../assets/scenes/presov.js';
 import {BufferAttribute} from 'three';
 import samples from '../../worlds/sk/presov/2026/ground.json' with {type:'json'};
 
@@ -60,29 +60,54 @@ function subdivide(g){
   g.setIndex(faces);
 }
 
+// The landmark datum stays level above the graded plinth. Reuse it for
+// both the masonry and the eye/controls transferred from the flat study.
+export function landmarkDatum(asset){
+  const station=asset?.endsWith('mikulas')?[0,0]:asset?.endsWith('palac')?[48,-12]:[0,-50];
+  return grade(...station);
+}
+
 export function drape(model){
   // Keep roof lines and tracery of individual landmarks horizontal. Ease
   // their plinths into the paving. Original photo studies stay unchanged.
-  const levels=new Map(fronts.map(({id,line:[[x,z],[u,v]]})=>[id,grade((x+u)/2,(z+v)/2)]));
+  const levels=new Map(walkingFronts.map(({id,line:[[x,z],[u,v]]})=>[id,grade((x+u)/2,(z+v)/2)]));
+  // Keep display cases on stepped datum lines along the park slope.
+  // Interpolate in the piers, below the skirting and above the shop heads.
+  const shops=new Map();
+  for(const {id,line:[[x,z],[u,v]],shops:n} of walkingFronts){
+    if(!['po-75','po-73'].includes(id))continue;
+    const dx=u-x,dz=v-z;
+    const heights=Array.from({length:n},(_,i)=>grade(x+dx*(i+.5)/n,z+dz*(i+.5)/n));
+    shops.set(id,(a,b)=>{
+      const station=n*((a-x)*dx+(b-z)*dz)/(dx*dx+dz*dz);
+      const i=Math.round(station);
+      if(i<=0||i>=n)return heights[i<=0?0:n-1];
+      return heights[i-1]+(heights[i]-heights[i-1])*clamp(.5+5*(station-i));
+    });
+  }
   for(const [name,part] of Object.entries(model.parts)){
     if(name==='Trees'){
       for(const tree of part.children)tree.position.y+=grade(tree.position.x,tree.position.z);
       continue;
     }
     const fixed=part.userData.assetId;
-    const station=fixed?.endsWith('mikulas')?[0,0]:fixed?.endsWith('palac')?[48,-12]:[0,-50];
-    const base=grade(...station);
+    const base=landmarkDatum(fixed);
     for(const mesh of part.children){
       const g=mesh.geometry;
       if(!g?.index)continue;
       if(name==='Hlavná')subdivide(g);
       const p=g.attributes.position.array;
       const runs=name==='Street fronts'?(g.userData.parts??[]):[];
-      let run=0,level=fixed?base:undefined;
+      let run=0,shop,level=fixed?base:undefined;
       for(let i=0;i<p.length;i+=3){
         if(run<runs.length&&g.index.array[runs[run].first*3]*3===i)
-          level=levels.get(runs[run++].id);
+          {const id=runs[run++].id;level=levels.get(id);shop=shops.get(id)}
         const x=p[i],y=p[i+1],z=p[i+2];
+        if(shop){
+          const local=shop(x,z);
+          p[i+1]+=local+(grade(x,z)-local)*clamp(1-y/.38)+(level-local)*clamp((y-3.4)/1.38);
+          continue;
+        }
         const t=level===undefined?0:clamp((y-.2)/3);
         p[i+1]+=t*(level??0)+(1-t)*grade(x,z);
       }

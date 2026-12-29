@@ -19,13 +19,18 @@ export function buildAnna(batch,point=(...p)=>p){
     for(let j=0;j<6;j++)t.box('metal',0x68635a,x,y+h*j/6,z+.125,2*r,.055,.06);
     t.box('limewash',cream,x,y-.11,z,2*r+.6,.22,.42);
   }
-  function roof(w,z0,z1,h,rise){
+  function roof(w,z0,z1,h,rise,hip=0){
     for(const s of [-1,1]){
-      quad('standing',slate,[s*w,h,z0],[s*w,h,z1],[0,h+rise,z1],[0,h+rise,z0]);
+      quad('standing',slate,[s*w,h,z0],[s*w,h,z1],[0,h+rise,z1],[0,h+rise,z0+hip]);
       metal(bronze,s*w,h,z0+(z1-z0)/2,.17,.22,z1-z0);
     }
     for(const z of [z0,z1]){
-      const peak=[0,h+rise,z];
+      const peak=[0,h+rise,z+(z===z0?hip:0)];
+      if(z===z0&&hip){
+        quad('standing',slate,[-w,h,z],[w,h,z],peak,peak);
+        metal(bronze,0,h,z,2*w,.21,.17);
+        continue;
+      }
       quad('limewash',ochre,[-w,h,z],[w,h,z],peak,peak);
     }
   }
@@ -39,8 +44,8 @@ export function buildAnna(batch,point=(...p)=>p){
       for(const k of [-1,1])wall(cream,s*(w/2-.31),h/2,z+k*(d/2-.34),.76,h,.86);
     }
   }
-  roof(13.5,-26.35,-10.05,6.65,4.1);
-  roof(6.24,-26.5,2.23,9,3.65);
+  roof(13.5,-26.35,-10.05,6.65,4.1,5.6);
+  roof(6.24,-26.5,2.23,9,3.65,4.5);
   for(const s of [-1,1]){
     for(const x of [8.1,11.2])arch(point,x*s,1.85,-10.28,.68,2.9);
     arch(point,4.3*s,2.35,1.91,.62,3.9);
@@ -59,10 +64,22 @@ export function buildAnna(batch,point=(...p)=>p){
     t.box('limewash',cream,0,18.96,2.82,.13,1.04,.12);
     t.box('limewash',cream,0,19.1,2.82,.75,.13,.12);
   }
+  // Projecting masonry surround, paired timber leaves and sill.
+  for(const s of [-1,1]){
+    wall(cream,s*1.48,1.54,2.93,.28,2.72,.38);
+    wall(cream,s*1.48,2.87,2.98,.42,.19,.46);
+    box('ashlar',base,s*1.48,.5,2.96,.4,.52,.47);
+    metal(0xc59a52,s*.145,1.48,3.16,.046,.39,.075);
+    for(let i=0;i<3;i++)metal(0x473e34,s*1.05,.7+.79*i,3.15,.24,.057,.065);
+  }
+  for(let i=0;i<23;i++){
+    const p=(j,r)=>[r*Math.cos(j*Math.PI/23),2.94+r*Math.sin(j*Math.PI/23),3.12];
+    quad('limewash',i===11?0xe6ce99:cream,p(i,1.33),p(i,1.65),p(i+1,1.65),p(i+1,1.33));
+  }
   arch(point,0,.35,2.8,1.18,2.6);
   for(const s of [-1,1]){
-    box('plain',0x65452d,s*.57,1.58,3,1.12,2.52,.14);
-    for(let j=0;j<3;j++)box('plain',0x896442,s*.57,.84+j*.73,3.09,.87,.56,.07);
+    box('joinery',0x65452d,s*.57,1.58,3,1.12,2.52,.14);
+    for(let j=0;j<3;j++)box('joinery',0x896442,s*.57,.84+j*.73,3.09,.87,.56,.07);
   }
   for(let i=0;i<4;i++)box('plain',base,0,.28-i*.103,3.29+i*.35,4.7,.19,.39);
   const profile=[[20.4,3.3],[20.75,3.24],[21.15,2.48],[21.85,2],[22.8,2.17],[23.6,1.95],[24.65,1.12],[25.5,.62],[27.2,.17]];

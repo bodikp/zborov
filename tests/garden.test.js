@@ -91,3 +91,63 @@ test('village crowns keep their roots and attach additional shoots on the same s
     }
   }
 });
+
+for(const form of ['loose','round','spread'])test('broad '+form+' shrubs retain the shoulder of the crown in the static mesh',()=>{
+  const options={compact:true,width:2.3,height:1.52,depth:2.1};
+  const base=specimen(form,options),near=specimen(form,{...options,shootsOnly:true});
+  assert.deepEqual(base.plant.roots,near.plant.roots);
+  const {index,attributes:{position:p}}=base.leaf;
+  for(let i=0;i<index.count;i+=3){
+    const ys=[0,1,2].map(j=>p.getY(index.getX(i+j)));
+    assert(Math.max(...ys)-Math.min(...ys)<options.height*.32);
+  }
+  for(const {box} of [base,near]){
+    assert(box.min.y>=0&&box.max.y<=options.height);
+    assert(box.min.x>=-options.width/2&&box.max.x<=options.width/2);
+    assert(box.min.z>=-options.depth/2&&box.max.z<=options.depth/2);
+  }
+});
+
+test('a wide rounded crown fills its envelope without changing the centre of the plant',()=>{
+  const options={compact:true,width:5.25,depth:2.65,height:2.58};
+  const core=specimen('round',options);
+  const shoots=specimen('round',{...options,shootsOnly:true});
+  assert.deepEqual(core.plant.roots,[[0,0,0]]);
+  assert.deepEqual(core.plant.roots,shoots.plant.roots);
+  for(const {box} of [core,shoots]){
+    assert(box.min.x>=-options.width/2&&box.max.x<=options.width/2);
+    assert(box.min.z>=-options.depth/2&&box.max.z<=options.depth/2);
+    assert(box.min.y>=0&&box.max.y<=options.height);
+  }
+  const {index,attributes:{position:p}}=core.leaf;
+  for(let i=0;i<index.count;i+=3){
+    const xs=[0,1,2].map(j=>p.getX(index.getX(i+j)));
+    assert(Math.max(...xs)-Math.min(...xs)<options.width/3);
+  }
+});
+
+test('loose shrubs fork from one root with stable leaders in the study and village',()=>{
+  function axes(compact,id){
+    const stems=[];
+    const sink={
+      point:(...v)=>v,
+      at(x,y,z){assert.deepEqual([x,y,z],[0,0,0]);return this},
+      pipe(m,c,a,b,r,n){if(n===5)stems.push({a,b})},
+      quad(){}
+    };
+    const plant=gardenShrub(sink,id,'loose',{width:1.25,height:1.1,depth:1.5,compact});
+    assert.deepEqual(plant.roots,[[0,0,0]]);
+    const [base,...forks]=stems;
+    assert.deepEqual(base.a,plant.roots[0]);
+    assert.equal(forks.length,3);
+    for(const {a,b} of forks){
+      assert(a[0]===0&&a[2]===0&&a[1]>0&&a[1]<base.b[1]);
+      assert(Math.hypot(b[0],b[2])>.1);
+    }
+    assert(forks[0].b[1]>forks[1].b[1]&&forks[0].b[1]>forks[2].b[1]);
+    return stems;
+  }
+  const a=axes(true,'margin-a');
+  assert.deepEqual(a,axes(false,'margin-a'));
+  assert.notDeepEqual(a,axes(true,'margin-b'));
+});

@@ -76,11 +76,18 @@ def sample(ds, points):
     return np.array(list(ds.sample(xy)))
 
 
-photos = {}
+# Named buildings and the adjacent pink frontage in the Beggar’s House view.
+photos = {"71": ["KE-WM-54461113"], "73": ["KE-WM-54461113"],
+          "72": ["KE-WM-18686089"], "81": ["KE-WM-11238847"]}
 for r in json.load(open("evidence/collections/kosice/images/commons.json")):
-    m = re.search(r"Hlavná (\d{1,3})(?=\.|,| |$)", r["title"])
+    m = re.search(r"Hlavn[áa]\s*(?:ul\.\s*)?(\d{1,3}(?:,\s*\d{1,3})*)(?!\d)", r["title"], re.I)
     if m and (r.get("date") or "") >= "2000":
-        photos.setdefault(m[1], []).append(r["id"])
+        for number in m[1].split(","):
+            photos.setdefault(str(int(number)), []).append(r["id"])
+churches = {
+    48358523: ["KE-WM-106479437", "KE-WM-60445959", "KE-WM-43646343"],
+    48379555: ["KE-WM-180760620", "KE-WM-180895364", "KE-WM-180760621"],
+}
 out = []
 
 # First and last vertex of each street wall, left to right as seen from the street.
@@ -215,7 +222,7 @@ for i, a, b in edges:
             eave=round(float(e), 2),
             ridge=round(float(r), 2),
             tile=bool(np.median(rgb[:, 0] - rgb[:, 2]) > 19),
-            refs=photos.get(no, []) if no else [],
+            refs=churches.get(i, photos.get(no, [])),
         )
     )
 profile = []
@@ -268,10 +275,24 @@ for i, (tag, p) in ways.items():
 context = [
     dict(way=i, line=[ways[i][1][a], ways[i][1][b]], levels=levels)
     for i, a, b, levels in [
-        (51706853, 22, 9, 3),
-        (1254668136, 11, 16, 3),
-        (27037739, 0, 4, 5),
-        (48286789, 29, 21, 3),
+        # North square, including the two wings behind the end returns.
+        (51706853, 22, 9, 4),
+        (27035660, 40, 75, 3),
+        (51706846, 33, 15, 4),
+        (695651580, 0, 15, 6),
+        (47702226, 0, 2, 3),
+        (47702262, 5, 0, 2),
+        (47702254, 0, 18, 3),  # Return behind the corner at 108.
+        # South square. The hotel row is the low podium.
+        (1254668136, 11, 16, 9),
+        (27037739, 0, 6, 3),
+        (48286789, 29, 13, 5),
+        (48286788, 0, 2, 2),
+        (50178796, 6, 4, 4),
+        (50178677, 9, 8, 3),
+        (50178673, 11, 10, 4),
+        (50178678, 0, 17, 3),
+        (50178674, 16, 9, 4),
     ]
 ]
 lamps = [
@@ -292,10 +313,52 @@ for i in (28210333, 28290202):
         segment = LineString(ways[i][1]).intersection(bounds)
         rails.append([[round(x, 3), round(z, 3)] for x, z in segment.coords])
 
+# Append the outer planting so the variant indices inside the walk stay stable.
+trees.extend(
+    [x, z]
+    for n in root.findall("node")
+    if tags(n).get("natural") == "tree"
+    for x, z in [nodes[n.get("id")]]
+    if (-311 < x < -130 and -853 < z < -761)
+    or (86 < x < 245 and 272 < z < 430)
+)
+for i in (977881005, 978188872, 978188902, 978188903, 1322326459,
+          942701459, 942701460, 942701464, 942701465, 942701466, 942701467):
+    beds.append(dict(way=i, flowers=False, outline=ways[i][1][:-1]))
+for i in (4452968, 372882658, 978188909):
+    line = LineString(ways[i][1]).intersection(box(-333, -854, -144, -735))
+    for segment in getattr(line, "geoms", [line]):
+        rails.append([[round(x, 3), round(z, 3)] for x, z in segment.coords])
+
+# The square already includes 28210333. Complete the opposite track
+# in the full walk without changing the standalone square study.
+west_track = LineString(ways[28290202][1]).intersection(box(-300, -109, 200, 91))
+rails.append([[round(x, 3), round(z, 3)] for x, z in west_track.coords])
+
+# Keep the two cycle routes continuous at the old square boundary.
+def connected(ids):
+    line = list(ways[ids[0]][1])
+    for i in ids[1:]:
+        segment = ways[i][1]
+        assert line[-1] == segment[0]
+        line.extend(segment[1:])
+    return line
+
+
+cycleways = [connected(ids) for ids in (
+    (22895876, 754971097, 1485805441),
+    (1485805429, 352217276),
+)]
+channels = [ways[i][1] for i in (26780695, 26780696)]
+bridges = [ways[i][1][:-1] for i in (917207741, 917207740, 917207748, 917207749, 917207753)]
+
 data = dict(
     context=context,
     lamps=lamps,
     rails=rails,
+    cycleways=cycleways,
+    channels=channels,
+    bridges=bridges,
     profile=profile,
     trees=trees,
     beds=beds,

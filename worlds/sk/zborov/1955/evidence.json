@@ -1,6 +1,36 @@
 {
   "sources": [
     {
+      "id": "YR-10",
+      "use": "context",
+      "limits": "The 1917 dedication account lists a porch and pantry. The position, window dimensions and survival of these features in 1955 are inferred."
+    },
+    {
+      "id": "PH-05",
+      "use": "context",
+      "limits": "Bogliarka and Cigeľka, 1957. Compact paired openings and, at Cigeľka, horizontal timber. The sizes, joint profile and use on Zborov buildings are inferred."
+    },
+    {
+      "id": "BK-006",
+      "use": "context",
+      "limits": "The preserved Frička house supports a broad hipped roof on a timber dwelling. Its museum state does not date a Zborov roof or establish a local frequency."
+    },
+    {
+      "id": "PH-01",
+      "use": "context",
+      "limits": "Zlaté, 1954. Pale timber walls, one small end window and projecting skirts beneath boarded gables. No Zborov address, covering, roof pitch or prevalence is established."
+    },
+    {
+      "id": "MP-128",
+      "use": "context",
+      "limits": "The first edition generalised earlier sources. Its year does not date every surveyed feature."
+    },
+    {
+      "id": "MP-129",
+      "use": "support",
+      "limits": "Bardejov 2-3 and 2-4 both record 1955 for the first edition. Sheet extents only. No individual roof verified from the index."
+    },
+    {
       "id": "MP-073",
       "use": "support",
       "limits": "Earlier street alignment only. Verify individual structures separately."
@@ -14,6 +44,76 @@
       "id": "MK-P003",
       "use": "context",
       "limits": "Terrain and castle placement. See the separate dated scene selections."
+    },
+    {
+      "id": "MP-079",
+      "use": "support",
+      "limits": "Roof groups, the wider crossing, cultivation and plot edges. The flight layer has no displayed outline containing the centre. The exposure year and registration remain open. Dark margins do not identify a species or fence type."
+    },
+    {
+      "id": "MP-171",
+      "use": "pending",
+      "limits": "Verify exposure year and the sheet revision before identifying individual roofs."
+    },
+    {
+      "id": "R13",
+      "use": "context",
+      "limits": "1944. Tall Rákóczi remains and low houses across the stream. No individual 1955 survival established."
+    },
+    {
+      "id": "RK-02",
+      "use": "support",
+      "limits": "Demolition in the 1950s. Exact clearance date and wall height unknown."
+    },
+    {
+      "id": "RK-03",
+      "use": "support",
+      "limits": "Final clearance in the early 1960s according to Švanda. Compare the earlier date range in RK-02."
+    },
+    {
+      "id": "R14",
+      "use": "context",
+      "limits": "1960. Check the church approach and occlusion. Exclude later construction."
+    },
+    {
+      "id": "A80",
+      "use": "support",
+      "limits": "1955 manor corner and tree cover only."
+    },
+    {
+      "id": "A82",
+      "use": "context",
+      "limits": "Castle masonry detail only. No control over the complete skyline."
+    },
+    {
+      "id": "HH-01",
+      "use": "context",
+      "limits": "Regional farmstead organisation. H116 use and subdivisions remain inferred."
+    },
+    {
+      "id": "BG-10",
+      "use": "context",
+      "limits": "Richvald farm with a passage and a change from thatch to shingles. This supports a regional roof option only. No date for that change or identification of a Zborov roof."
+    },
+    {
+      "id": "Z19",
+      "use": "context",
+      "limits": "Undated winter frontage, railing and utility poles. Corner identity and repair dates unknown."
+    },
+    {
+      "id": "Z26",
+      "use": "context",
+      "limits": "Undated winter crossing and damaged shell. Verify the bank and sightline independently."
+    },
+    {
+      "id": "Z17",
+      "use": "context",
+      "limits": "Undated street with children and a distant tower. No verified 1955 frontage or building identity."
+    },
+    {
+      "id": "Z20",
+      "use": "context",
+      "limits": "Undated tree-lined walk. Context for tree spacing only. The location and survival of individual trees remain uncertain."
     }
   ]
 }

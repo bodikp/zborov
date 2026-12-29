@@ -1,5 +1,7 @@
+import {streamReflection} from '../../assets/materials/stream-reflection.js'
+import {streetProbe} from '../renderer/probe.js'
 import {daylightSky} from '../renderer/sky.js'
-import {outdoorLighting,daylightPreset} from '../renderer/lighting.js'
+import {outdoorLighting} from '../renderer/lighting.js'
 import {dust,surface,textureSet} from '../renderer/materials.js'
 import {streetShader} from './roads.js'
 import {grid} from './atlas.js'
@@ -10,32 +12,37 @@ import {lightAt} from './lightzones.js'
 import {sectors} from './sector.js'
 import {lighting} from './radiance.js'
 import {grove} from './grove.js'
+import {woodlandPlacement,drawTrees} from './streetTrees.js'
+import {treeLayer} from '../../assets/vegetation/tree-layer.js'
 import {finery} from './finery.js'
 import {household as rework} from './lifeFine.js'
 import {coppice} from './winter.js'
-import {layers,choose,records} from './fabric.js'
+import {layers,choose,records,portals} from './fabric.js'
 import {castle,places} from './fortress.js'
-import {trail,local} from './geography.js'
+import {trail,local,gateApproach} from './geography.js'
 import * as T from 'three'
 import {H,noise,sm,fb,rand,crest,clamp,outside,ao,landMesh,makeHeight} from './land.js'
 import {rubble,sprigs,makeCastle} from './ruin.js'
 const {sin,cos,PI}=Math, V=T.Vector3
+import {turfTexture} from '../../assets/ground/turf.js'
 import {groundVariation,sampling} from './streetFinish.js'
 export async function world(R,scene,assets,small,shared,settings){
  const {maps,late}=await textureSet(assets,small,shared)
- let redraw=()=>{}
+ let requestFrame=()=>{},riverRevision=0
+ // A stationary camera can still receive new bark, terrain and sky maps.
+ function redraw(){riverRevision++;requestFrame()}
  function refine(done){
-  redraw=done
-  illumination.begin(done)
+  requestFrame=done
+  illumination.begin(redraw)
   if(!late.length)return
   const queue=late.splice(0)
-  requestAnimationFrame(()=>Promise.all(queue.map(f=>f())).then(()=>{R.shadowMap.needsUpdate=true;done()}))
+  requestAnimationFrame(()=>Promise.all(queue.map(f=>f())).then(()=>{R.shadowMap.needsUpdate=true;redraw()}))
  }
  makeHeight(Uint8Array.from(atob(assets['relief.bin'].split(',')[1]),x=>x.charCodeAt(0)).buffer)
  maps.sky.wrapS=T.RepeatWrapping;scene.fog=new T.FogExp2(0xb5c6cf,.00098)
  scene.background=new T.Color(0xdee5eb)
  const sky=daylightSky(maps,scene)
- const {hemi,sun,focus}=outdoorLighting(R,scene,small,settings)
+ const {hemi,sun,focus,preset}=outdoorLighting(R,scene,small,settings)
  const rock=surface(new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,map:maps.stones,normalMap:maps.normal,roughness:.96}),
  {mortar:maps.plaster,mortarN:maps.plastern,moss:maps.cliff},`
  vec3 loc=vWorldP;
@@ -128,7 +135,10 @@ export async function world(R,scene,assets,small,shared,settings){
  },false,false)
  canopy.renderOrder=6;canopy.frustumCulled=false;forest.add(canopy)
  })
- const overgrowth=new T.Group();forest.add(overgrowth)
+ const gates=Object.values(portals)
+ const overgrowth=new T.Group(),legacyGrowth=new T.Group(),regrowth=[]
+ forest.add(overgrowth);overgrowth.add(legacyGrowth)
+ let woodland
  // Canopy in the 1991 aerial visibly extends well into the wards.
  for(let i=0;i<4;i++){
  const A=[]
@@ -139,10 +149,15 @@ export async function world(R,scene,assets,small,shared,settings){
   A.push([x,ground-.47,z,h])
  }
  const mat=forest.children[i].material
- const v=instance(new T.PlaneGeometry(),mat,A,([x,y,z,h])=>{
+ // Assign colours before excluding roots so all other trees, rubble
+ // and ground cover retain their original random sequence.
+ const trees=A.map(p=>[...p,new T.Color(.83+rand()*.78,1.14+rand()*.44,1.21+rand()*.67)])
+   .filter(([x,,z])=>!gates.some(g=>gateApproach(g,x,z)))
+ for(const [x,,z,h] of trees)regrowth.push(woodlandPlacement(x,z,h))
+ const v=instance(new T.PlaneGeometry(),mat,trees,([x,y,z,h,tint])=>{
   obj.position.set(x,y,z);obj.scale.set(h*.96,h,1)
-  return new T.Color(.83+rand()*.78,1.14+rand()*.44,1.21+rand()*.67)
- },false,false);v.renderOrder=6;v.frustumCulled=false;overgrowth.add(v)
+  return tint
+ },false,false);v.renderOrder=6;v.frustumCulled=false;legacyGrowth.add(v)
  }
  overgrowth.visible=false
  const proxy=new T.MeshBasicMaterial({depthWrite:false,colorWrite:false})
@@ -185,7 +200,7 @@ export async function world(R,scene,assets,small,shared,settings){
  let setLight=n=>{
   currentPreset=n
   sun.target.position.set(0,0,0)
-  sky.rotation.y=daylightPreset(sun,hemi,n)
+  sky.rotation.y=preset(n)
   ambient=hemi.intensity;R.shadowMap.needsUpdate=true
  }
  setLight(0)
@@ -239,6 +254,9 @@ export async function world(R,scene,assets,small,shared,settings){
  bounce.castShadow=true;bounce.shadow.mapSize.setScalar(small?512:1024)
  bounce.shadow.bias=-.00034;bounce.shadow.normalBias=.009;bounce.shadow.camera.near=.16
  const illumination=lighting(R,scene,maps,sun,assets,small,settings)
+ const windows=streetProbe(R,scene,sky)
+ let river
+ let registered=null
  let options={},lastSource=null
  let activeYear=1680,treeSetting=true
  const boughs=[coppice(34),coppice(1258),coppice(538)]
@@ -256,7 +274,13 @@ export async function world(R,scene,assets,small,shared,settings){
  }
  function interior(camera,n,plate){
    const p=camera.position
-   town.show(plate,treeSetting)
+   town.show(plate,treeSetting,camera,settings)
+   if(town.regionalMeshes&&town.regionalMeshes!==registered){
+     // The village is built lazily, after the initial scene traversal.
+     registered=town.regionalMeshes
+     for(const mesh of registered)illumination.upgrade(mesh)
+     windows.register(registered)
+   }
    if(town.street)town.street.update(camera,settings,illumination.upgrade,R,!!plate)
    const active=town.street?.stats.active,opts=town.street?.options
    // Use the full registered village survey, including the southern
@@ -264,23 +288,24 @@ export async function world(R,scene,assets,small,shared,settings){
    const [u,v]=grid(p.x,p.z)
    const surveyed=u>=-988&&u<-988+13*153.6&&v>=-868&&v<-868+15*153.6
    const modern=active||n===2026&&!plate&&opts?.enabled&&opts.scope==='street'&&surveyed
-   settings.streetRange=modern&&opts.lighting?Math.max(0,H(p.x,p.z)+55-p.y):0
-   if(modern&&!maps.streetPack){
+   const historic=n===1955&&surveyed&&!plate&&!settings.original&&!options.evidence
+   const streetView=modern||historic
+   settings.streetRange=historic||modern&&opts.lighting?Math.max(0,H(p.x,p.z)+55-p.y):0
+   // The historical road field supplies dirt tracks. It can use the
+   // same metre-scale grass and soil grain without the modern land cover.
+   const groundDetail=modern&&opts.materials||historic
+   if(groundDetail&&!maps.streetPack){
      const loader=new T.TextureLoader()
      maps.streetPack=loader.load('street/grain.png',tex=>{
        tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=4
        ground.userData.aggregate.value=tex;maps.streetReady=true;redraw()
      })
-     if(!assets['sky.webp'])maps.streetSky=loader.load('street/sky.jpg',tex=>{
-       tex.colorSpace=T.SRGBColorSpace;tex.wrapS=T.RepeatWrapping;redraw()
-     })
    }
-   sky.material.uniforms.sky.value=modern&&opts.lighting&&maps.streetSky?.image?maps.streetSky:maps.sky
-   ground.userData.streetFinish.value.set(modern&&opts.materials&&maps.streetReady?1:0,opts?.scope==='pilot'?1:0)
+   ground.userData.streetFinish.value.set(groundDetail&&maps.streetReady?1:0,opts?.scope==='pilot'?1:0)
    sky.position.copy(p)
    const radius=Math.hypot(p.x,p.z)
    scene.fog.density=.00098-.00059*sm(210,1080,radius)
-   const remote=modern||p.z<-700&&p.x>110
+   const remote=streetView||p.z<-700&&p.x>110
    if(!remote&&sun.target.position.lengthSq()>1||remote&&sun.target.position.distanceToSquared(p)>47*47){
      const dir=sun.position.clone().sub(sun.target.position)
      focus(remote?snapSun(p,dir,236,sun.shadow.mapSize.x).toArray():[0,0,0])
@@ -293,6 +318,17 @@ export async function world(R,scene,assets,small,shared,settings){
    }
    extra.update(n,finely,options.cut,p)
    green.update(n,!settings.original&&settings.woodland&&treeSetting&&!options.evidence,p)
+   if(n===1955&&treeSetting){
+     legacyGrowth.visible=settings.original||!settings.woodland||!!options.evidence
+     if(!legacyGrowth.visible){
+       if(!woodland){
+         woodland=treeLayer(regrowth,redraw)
+         overgrowth.add(woodland.root)
+       }
+       drawTrees(woodland,camera,settings)
+     }
+     if(woodland)woodland.root.visible=!legacyGrowth.visible
+   }
    const lightState=illumination.render(camera,sky.rotation.y,inspection)
    const village=n===2026&&town.street?.daylight
    if(village)village.mode.value=inspection||settings.original||!settings.sky?0:(settings.chartView??1)
@@ -322,6 +358,24 @@ export async function world(R,scene,assets,small,shared,settings){
    fill.position.copy(p);fill.position.y+=.17
    fill.intensity=light.fill
    if(n===2026&&p.z< -1250&&!plate)roomGlow(p,lamp,fill)
+   const nearStreet=!plate&&streetView&&!inspection&&!settings.original&&settings.reflections&&
+     !town.street?.gpu?.info&&Math.abs(p.y-H(p.x,p.z))<12
+   const lightingKey=[n,currentPreset,treeSetting,opts?.edition,opts?.materials,
+     opts?.planting,village?.status,!!maps.streetSky?.image].join('/')
+   // Window probes must not sample the previous camera's planar reflection.
+   river?.disable()
+   windows.update(p,nearStreet,lightingKey)
+   if(nearStreet&&town.water?.parent.visible){
+     const {edge,level,width}=town.waterAt(u,v)
+     if(edge<55&&p.y>level+.02){
+       if(!river){
+         river=streamReflection(town.water,level,width)
+         town.water.geometry.addEventListener('dispose',()=>river.dispose())
+       }
+       river.draw(R,scene,camera,lightingKey+'/'+riverRevision,level,1-sm(30,55,edge))
+     }
+   }
+   settings.windowProbe=windows.active
    // Never hide fitted rooms or trees when a label changes. The renderer
    // culls the individual room batches against the viewing frustum.
    return light
@@ -350,8 +404,9 @@ export async function world(R,scene,assets,small,shared,settings){
 }
 
 export function villageGround(maps,mask){
+ const turfStressMap=turfTexture()
  const terrain=surface(new T.MeshStandardMaterial({map:maps.grass,vertexColors:true,roughness:1,normalMap:maps.cliffn,normalScale:new T.Vector2(.38,.38)}),
- {grit:maps.path,dry:maps.leaves,stone:maps.cliff,villagePlan:mask.map,roadField:mask.road,meadowClass:maps.meadow},`
+ {turfStressMap,grit:maps.path,dry:maps.leaves,stone:maps.cliff,villagePlan:mask.map,roadField:mask.road,meadowClass:maps.meadow},`
  vec2 xz=vWorldP.xz;
  float thing=layer(xz*.21);
  float slope=1.-abs(vRawN.y);
@@ -399,6 +454,18 @@ export function villageGround(maps,mask){
  vec3 cultivated=meadow*vec3(.96,.91,1.06)*(.36+.58*meadowGrain)*(.73+.45*thing);
  garden=mix(garden,cultivated,currentSurvey*(.48+.48*smoothstep(28.,150.,length(cameraPosition-vWorldP))));
  ${groundVariation}
+ // Dry gravel grades into wet silt at the water surface.
+ float bankHeight=max(vWaterMargin.y,vWaterMargin.x);
+ float highWater=bankHeight+.74*(thing-.5)+.48*(scuff-.5)+.26*(micro-.5);
+ float silt=(1.-smoothstep(.08,1.12,highWater))*(1.-currentSurvey);
+ silt*=.22+.78*smoothstep(.26,.61,layer(xz*.43)+.27*(scuff-.5));
+ float drying=smoothstep(-.08,.52,highWater);
+ vec3 shingle=mix(c*vec3(.63,.49,.37),e*.7,smoothstep(.3,.74,scuff+.16*slope));
+ garden=mix(garden,shingle*(.44+.56*drying)*(.7+.62*thing),silt);
+ // Ground above the gravel line alternates between exposed soil and turf.
+ float shelf=(1.-smoothstep(.45,2.35,highWater))*smoothstep(.04,.62,highWater);
+ float scour=shelf*smoothstep(.36,.68,thing+.45*(scuff-.5)+.3*(micro-.5));
+ garden=mix(garden,c*vec3(.78,.62,.48),scour*.67*(1.-currentSurvey));
  ${streetShader}
  farCol=mix(farCol,town,villageMix);
  diffuseColor.rgb=mix(closeup*(.63+.69*thing),farCol,vColor.b)*vColor.r;
@@ -406,13 +473,26 @@ export function villageGround(maps,mask){
  vec2 localST=(vec2(vWorldP.x*1.02802445-vWorldP.z*.01115528-717.96649,vWorldP.x*.01115528+vWorldP.z*1.02802445+1635.44136)+vec2(1000.,900.))/vec2(2000.,2304.);
  vec4 maskRoad=texture2D(roadField,localST);
  normal=normalize(mix(normal,normalize(mat3(viewMatrix)*vRawN),smoothstep(.22,.35,maskRoad.r)*(.67+.3*maskRoad.a)));
+ // Surface-gradient bump mapping in view space. Stay on the surveyed
+ // mesh and fade subpixel relief independently of its physical height.
+ float relief=rutHeight+.014*fines*gritBed+.018*smoothstep(-.45,.25,edgeM)*(trackNoise-.5)
+   +(.038*(scuff-.5)+.021*(trackNoise-.5))*(silt+.4*scour);
+ vec3 dxView=dFdx(-vViewPosition), dzView=dFdy(-vViewPosition);
+ vec3 alongView=cross(dzView,normal), acrossView=cross(normal,dxView);
+ float jac=dot(dxView,alongView);
+ vec3 gradient=sign(jac)*(dFdx(relief)*alongView+dFdy(relief)*acrossView)/max(abs(jac),1.e-7);
+ float resolved=1.-smoothstep(.04,.23,length(fwidth(xz)));
+ normal=normalize(normal-clamp(gradient,vec3(-.38),vec3(.38))*packedSoil*resolved*villageMix);
  `)
+ terrain.addEventListener('dispose',()=>turfStressMap.dispose())
  terrain.userData.currentSurvey={value:1}
  terrain.userData.streetFinish={value:new T.Vector2()}
  terrain.userData.aggregate={value:maps.path}
  const base=terrain.onBeforeCompile
  terrain.onBeforeCompile=s=>{
    base(s)
+   s.vertexShader='attribute vec2 waterMargin; varying vec2 vWaterMargin;\n'+s.vertexShader.replace('void main() {','void main() { vWaterMargin=waterMargin;')
+   s.fragmentShader='varying vec2 vWaterMargin;\n'+s.fragmentShader
    s.uniforms.streetFinish=terrain.userData.streetFinish
    s.uniforms.aggregate=terrain.userData.aggregate
    s.fragmentShader=s.fragmentShader.replace('void main() {',sampling+'\nvoid main() {')

@@ -130,7 +130,7 @@ export function painter(maps,group,bodies,tag){
     face(m,c,[x+r*sin(t),y,z+r*cos(t)],[x+r*sin(u),y,z+r*cos(u)],[x+s*sin(u),y+h,z+s*cos(u)],[x+s*sin(t),y+h,z+s*cos(t)],.8)
    }
  }
- function finish(){
+ function finish({library,timber}={}){
   for(const [key,b]of g){
    const geo=new T.BufferGeometry()
    for(const [name,a,d]of [['position',b.P,3],['color',b.C,3],['uv',b.U,2]])geo.setAttribute(name,new T.Float32BufferAttribute(a,d))
@@ -233,7 +233,14 @@ export function painter(maps,group,bodies,tag){
    }
    if(key==='lumen'){mat.emissive.setRGB(.68,.53,.31);mat.emissiveIntensity=.92}
    const o=new T.Mesh(geo,mat);if(b.zones)o.userData.street=Uint32Array.from(b.zones);if(b.parts)o.userData.parts=b.parts
-   o.name=tag+' · '+key;o.receiveShadow=o.castShadow=true;group.add(o)
+   o.name=tag+' · '+key;o.receiveShadow=o.castShadow=true
+   if(key==='oak'&&library&&timber){
+     // The painter compensates for a dark carpentry map in its vertex
+     // colours. Cancel that gain before applying neutral, metric grain.
+     mat.color.setScalar(1/spec[key][2])
+     library.apply(o,timber)
+   }
+   group.add(o)
   }
   g.clear()
  }

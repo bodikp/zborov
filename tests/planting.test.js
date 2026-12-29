@@ -37,7 +37,9 @@ test('study cameras and measured planting inventories stay reproducible', async 
 
 test('streaming in either direction gives the same geometry, root and tint at the same camera', (t) => {
   const field = createGroundCover({
-    sample: (x, z) => ({ cover: x < 0 ? 'forest' : 'bank', height: z * 0.03 }),
+    sample: (x, z) => z < -1
+      ? { cover: 'lawn', height: z * 0.03, cut: .71, wear: Math.max(0, z + 2) }
+      : { cover: x < 0 ? 'forest' : 'bank', height: z * 0.03 },
   });
   t.after(() => field.dispose());
   function capture(x) {
@@ -56,6 +58,9 @@ test('streaming in either direction gives the same geometry, root and tint at th
   }
   const first = capture(0);
   assert(first['Leaf litter'] && first['Moss'] && first['Reed canary grass']);
+  assert(field.covers.has('lawn') && first['Short sward']);
+  capture(1);
+  assert.deepEqual(capture(0), first);
   capture(8);
   capture(-12);
   assert.deepEqual(capture(0), first);
@@ -75,6 +80,12 @@ test('urban grass is on grade and clear of borders, fountain and drive openings'
   try {
     const { sample } = model.groundCover;
     assert(!sample(0, 0).cover);
+    // The spring park lies over half a kilometre from the church study.
+    assert.equal(sample(141, -564).cover, 'lawn');
+    assert(!sample(142, -561).cover); // Margin of mapped footway 1093377055
+    assert(!sample(132.7, -570.5).cover); // Hedge approach
+    assert(!sample(131.53, -576.34).cover); // Inside the pavilion
+    assert(!sample(122, -567).cover); // Birch trunk
     let count = 0;
     for (let x = 4; x < 28; x += 0.2)
       for (let z = 1; z < 15; z += 0.2) {

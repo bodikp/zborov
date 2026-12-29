@@ -1,8 +1,9 @@
+import {streetPlanting} from '../../packages/world/landscape.js';
 import {streetView} from '../../packages/renderer/street-view.js';
 
 // The Lab adds a layer picker to the same view used for a visitor walk.
 export function urbanView(canvas,layers,onLoss,options){
-  const live=streetView(canvas,onLoss,options),switches=[];
+  const live=streetView(canvas,onLoss,options,streetPlanting),switches=[];
   for(const [name,part] of Object.entries(live.parts)){
     const label=document.createElement('label'),input=document.createElement('input');
     input.type='checkbox';

@@ -11,7 +11,7 @@ const base=neighbourhood(year),map=$('map'),ctx=map.getContext('2d'),host=map.pa
 const modes=$('mode'),target=$('target');
 const sprites=new Map();
 for(const k of roster(year)){
-  const img=new Image();img.src='./vehicles/'+k+'.png';sprites.set(k,img);
+  const img=new Image();img.src='./vehicles/'+k+'.webp';sprites.set(k,img);
 }
 const webgl=$('view').getContext('webgl2',{antialias:true});
 if(!webgl)for(const option of [...modes.options].slice(2))option.remove();

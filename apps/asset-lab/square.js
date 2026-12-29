@@ -102,7 +102,7 @@ async function openModel(house=null){
       const [{viewer},{walkControls}]=await Promise.all([import('./square-live.js'),import('./kosice-walk.js')]);
       const route=fullStreet?await import('./assets/scenes/hlavna-walk.js'):null;
       const extend=fullStreet?(await import('./assets/scenes/kosice-hlavna.js')).extendHlavna:null;
-      live=viewer($('model'),$('layers'),failed,false,{extend,shadow:route?.streetShadow,detail:route?.streetDetail});
+      live=viewer($('model'),$('layers'),failed,false,{extend,axis:route?.streetAxis,detail:route?.streetDetail});
       walk=walkControls($('walk'),pose=>{
         live.pose(pose);
         if($('viewTitle').textContent===walkTitle)return;

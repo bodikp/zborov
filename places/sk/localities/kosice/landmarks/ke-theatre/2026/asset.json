@@ -1,0 +1,15 @@
+{
+  "id": "landmark.sk.kosice.ke-theatre",
+  "aliases": [
+    "sk.kosice.ke-theatre",
+    "sk.kosice.ke-theatre@2026",
+    "ke-theatre"
+  ],
+  "kind": "landmark",
+  "entry": {
+    "path": "../../../../../../../assets/architecture/ke-theatre.js",
+    "export": "buildTheatre",
+    "key": "ke-theatre"
+  },
+  "parameters": {}
+}

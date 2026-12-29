@@ -138,12 +138,58 @@ export function flightStep(camera,x,z,lift,altitude,fast,dt){
 export function panScale(camera,altitude,pixels){
  return 2*clamp(altitude,3,100)*Math.tan(camera.fov*Math.PI/360)/Math.max(1,pixels)
 }
-export function axes(buttons,stick,lift){
- return {
-  x:(buttons.KeyD||buttons.ArrowRight?1:0)-(buttons.KeyA||buttons.ArrowLeft?1:0)+stick.x,
-  z:(buttons.KeyS||buttons.ArrowDown?1:0)-(buttons.KeyW||buttons.ArrowUp?1:0)+stick.y,
-  y:lift+(buttons.Space||buttons.KeyE?1:0)-(buttons.KeyQ||buttons.ControlLeft||buttons.ControlRight?1:0)
+// Plain arrows move. Ctrl changes only the arrow cluster, leaving held WASD
+// available while turning. Do not take over shortcuts such as Ctrl+L.
+export function pressNavigationKey(keys,e){
+ const code=e.code
+ if(e.metaKey||e.altKey||e.target?.matches?.('input,select,textarea,[contenteditable]'))return false
+ if(code==='ControlLeft'||code==='ControlRight'){
+  keys.ctrl=true
+  return false
  }
+ const arrow=/^Arrow(Up|Down|Left|Right)$/.test(code)
+ if(e.ctrlKey&&!arrow)return false
+ if(arrow)keys.ctrl=!!e.ctrlKey
+ else if(!/^(Key[WASDQEIJKLUO]|Space|ShiftLeft|ShiftRight)$/.test(code))return false
+ if(code==='Space'&&e.target?.matches?.('button'))return false
+ if(!code.startsWith('Shift'))e.preventDefault()
+ if(e.repeat)return false
+ if(code==='KeyU')keys.level=true
+ else if(code==='KeyO')keys.reverse=true
+ else keys[code]=true
+ return true
+}
+export function releaseNavigationKey(keys,code){
+ delete keys[code]
+ if(code==='ControlLeft'||code==='ControlRight'){
+  keys.ctrl=false
+  // Releasing Ctrl first must not start an unintended step.
+  delete keys.ArrowUp;delete keys.ArrowDown;delete keys.ArrowLeft;delete keys.ArrowRight
+ }
+}
+export function axes(buttons,stick,lift){
+ const arrows=!buttons.ctrl
+ return {
+  x:(buttons.KeyD||arrows&&buttons.ArrowRight?1:0)-(buttons.KeyA||arrows&&buttons.ArrowLeft?1:0)+stick.x,
+  z:(buttons.KeyS||arrows&&buttons.ArrowDown?1:0)-(buttons.KeyW||arrows&&buttons.ArrowUp?1:0)+stick.y,
+  y:lift+(buttons.Space||buttons.KeyE?1:0)-(buttons.KeyQ?1:0)
+ }
+}
+// Angular speed is independent of frame rate, FOV and travel speed.
+export function keyboardLook(camera,look,keys,dt,walking){
+ const yaw=Number(!!(keys.KeyL||keys.ctrl&&keys.ArrowRight||walking&&keys.KeyE))-
+           Number(!!(keys.KeyJ||keys.ctrl&&keys.ArrowLeft||walking&&keys.KeyQ))
+ const pitch=Number(!!(keys.KeyI||keys.ctrl&&keys.ArrowUp))-
+             Number(!!(keys.KeyK||keys.ctrl&&keys.ArrowDown))
+ if(!yaw&&!pitch&&!keys.level&&!keys.reverse)return false
+ look.y-=yaw*dt*Math.PI/2
+ look.x=clamp(look.x+pitch*dt*Math.PI/3,-1.566,1.566)
+ if(keys.level)look.x=0
+ if(keys.reverse)look.y+=Math.PI
+ keys.level=keys.reverse=false
+ look.z=0
+ camera.quaternion.setFromEuler(look)
+ return true
 }
 export function dragPreference(grab,turn,initial=false){
  let drag=initial
@@ -280,8 +326,12 @@ export function streetWalk({canvas,pad,view,fov=68,map,enabled=()=>true,rise,sin
     frame=0
     const dt=Math.min(.12,Math.max(0,time-last)/1000);last=time
     const {x,z,y}=axes(keys,stick,lift)
-    const yaw=air?0:Number(!!keys.KeyE)-Number(!!keys.KeyQ)
-    if(!body||!enabled()||(!x&&!z&&!yaw&&!(air&&y)))return
+    if(!body||!enabled())return
+    const turned=keyboardLook(camera,look,keys,dt,!air)
+    if(!x&&!z&&!(air&&y)){
+      if(turned){show();frame=requestAnimationFrame(tick)}
+      return
+    }
     const boost=fast||keys.ShiftLeft||keys.ShiftRight
     if(air){
       const v=flightStep(camera,x,z,y,air.y-base,boost,dt)
@@ -294,7 +344,6 @@ export function streetWalk({canvas,pad,view,fov=68,map,enabled=()=>true,rise,sin
         if(air.y>=floor(air.x,air.z+v.z))air.z+=v.z
       }
     }else{
-      if(yaw)turnLens(camera,look,yaw*dt*310,0)
       const c=Math.cos(look.y),s=Math.sin(look.y)
       const d=dt*(boost?walkSpeed:1.7)/Math.max(1,Math.hypot(x,z))
       body.move((x*c+z*s)*d,(z*c-x*s)*d)
@@ -303,13 +352,10 @@ export function streetWalk({canvas,pad,view,fov=68,map,enabled=()=>true,rise,sin
   }
   function start(){if(!frame){last=performance.now();frame=requestAnimationFrame(tick)}}
   window.addEventListener('keydown',e=>{
-    if(!body||!enabled()||e.target?.matches?.('select,input,textarea,[contenteditable]')||
-      e.altKey||e.ctrlKey||e.metaKey)return
-    const up=air&&e.code==='Space'&&!e.target?.matches?.('button')
-    if(!up&&!/^(Key[WASDQE]|Arrow(Up|Down|Left|Right)|Shift(Left|Right))$/.test(e.code))return
-    e.preventDefault();keys[e.code]=true;start()
+    if(!body||!enabled()||(!air&&e.code==='Space')||document.querySelector?.('dialog[open]'))return
+    if(pressNavigationKey(keys,e))start()
   },options)
-  window.addEventListener('keyup',e=>{delete keys[e.code]},options)
+  window.addEventListener('keyup',e=>releaseNavigationKey(keys,e.code),options)
   window.addEventListener('blur',clear,options)
   document.addEventListener('visibilitychange',clear,options)
   canvas.addEventListener('pointerdown',e=>{
