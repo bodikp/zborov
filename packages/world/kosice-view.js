@@ -28,7 +28,7 @@ export function cathedralDisplay(renderer){
 // The visitor and Lab can both use the exterior walk. Only an interior
 // study needs the ceiling lamps and a reflected view of the nave.
 export function kosiceStudy({extend,shadow,detail,interior=false}={}){
-  return {...kosiceView,shadowSize:extend?2048:4096,
+  return {...kosiceView,fill:extend?1.25:kosiceView.fill,staticShadows:!!extend,shadowSize:extend?2048:4096,
     lights:interior?cathedralLights():[],postprocess:interior?cathedralDisplay:undefined,
     compose:()=>{
       const model=kosiceScene(compose({extend}),{shadow,detail});

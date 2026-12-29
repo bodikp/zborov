@@ -24,30 +24,39 @@ const shadow=0x4f4840,iron=0x343632;
 function sash(d,x,y,w,h,trim,style,seed,wood=seed%4?0xe0d9c9:0x735e49,face=d){
   const {pane,box}=d;
   const {strip}=face;
+  const inset=face!==d,offset=inset?.098:0;
   // Deep lining behind the stucco surround, with a separate inner bead.
   for(const side of [-1,1]){
-    box('joinery',wood,x+side*(w/2+.021),y,.098,.048,h+.05,.132);
-    box('joinery',wood,x,y+side*h*.485,.085,w,.054,.092);
-    pane('metal',0x908778,x+side*w*.453,y-.12,.091,.013,h*.53);
+    box('joinery',wood,x+side*(w/2+.021),y,.098+offset,.048,h+.05,.132);
+    box('joinery',wood,x,y+side*h*.485,.085+offset,w,.054,.092);
+    pane('metal',0x908778,x+side*w*.453,y-.12,.091+offset,.013,h*.53);
   }
   pane('render',shadow,x,y,.022,w+.25,h+.19);
-  pane('glass',[0x445057,0x4b5356,0x374245,0x5b6261][seed%4],x,y,.042,w,h);
-  pane('glass',0x86918c,x,y+h*.32,.046,w,.31*h);
+  if(inset){
+    // Room behind the blind. Keep the exterior pane on the same moving
+    // reflection as the shops and leave the meeting rails in front.
+    const room=[0x242325,0x403934,0x262c2e,0x494440][seed%4];
+    pane('render',room,x,y,.042,w,h,[.91,.82,.39,.32]);
+    pane('glazing',0x54636a,x,y,.136,w,h);
+  }else{
+    pane('glass',[0x445057,0x4b5356,0x374245,0x5b6261][seed%4],x,y,.042,w,h);
+    pane('glass',0x86918c,x,y+h*.32,.046,w,.31*h);
+  }
   for(const k of [-1,1]){
     face.box('skim',trim,x+k*(w/2+.135),y,.09,.16,h+.25,.17);
-    pane('joinery',wood,x+k*(w/2-.035),y,.056,.066,h);
-    if(face===d&&seed%3===1)pane('boards',0xc2b9a2,x+k*w*.39,y-h*.1,.053,w*.14,h*.69);
+    pane('joinery',wood,x+k*(w/2-.035),y,.056+offset,.066,h);
+    if(!inset&&seed%3===1)pane('boards',0xc2b9a2,x+k*w*.39,y-h*.1,.053,w*.14,h*.69);
   }
-  if(face!==d){
+  if(inset){
     curtains(d,x,y,w,h,seed);
     for(const k of [-1,1]){
-      pane('joinery',wood,x+k*w*.223,y,.062,.025,h);
+      pane('joinery',wood,x+k*w*.223,y,.062+offset,.025,h);
       face.pane('skim',trim,x+k*(w*.5+.04),y,.036,.06,h+.16);
     }
     face.box('standing',0x998b79,x,y-h*.5-.026,.013,w+.49,.037,.49);
   }
-  box('joinery',wood,x,y,.066,.055,h,.05);
-  box('joinery',wood,x,y+.18*h,.07,w,.067,.05);
+  box('joinery',wood,x,y,.066+offset,.055,h,.05);
+  box('joinery',wood,x,y+.18*h,.07+offset,w,.067,.05);
   face.box('bandStone',trim,x,y-.5*h-.11,.14,w+.57,.16,.31);
   face.box('skim',trim,x,y+.5*h+.12,.11,w+.44,.16,.23);
   if(style){

@@ -248,3 +248,42 @@ test('the Zodiac Fountain has level water between the centre and the rim',async(
     }
   }finally{group.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})}
 });
+
+test('street shade follows tree positions across the sloping street and leaves open paving lit',async()=>{
+  const {streetAmbient}=await import('../assets/scenes/kosice-ambient.js');
+  const position={x:40,z:70};
+  const open=streetAmbient({children:[]}),tree=streetAmbient({children:[{position}]});
+  try{
+    assert.equal(tree.channel,1);
+    const {data,width}=tree.image;
+    const sample=(x,z)=>Math.floor((z+758)*4)*width+Math.floor((x-.35*z+105)*4);
+    const trunk=sample(position.x,position.z),outside=sample(position.x+6,position.z);
+    assert.ok(data[trunk]<open.image.data[trunk]);
+    assert.equal(data[outside],open.image.data[outside]);
+    for(const [x,z] of plan.lamps)assert.ok(data[sample(x,z)]<160);
+  }finally{open.dispose();tree.dispose()}
+});
+
+test('near trees share detailed sprays and restore their original crowns on disposal',async()=>{
+  const {portalLeaves}=await import('../assets/scenes/presov-leaves.js');
+  const {streetSprays}=await import('../assets/vegetation/street-tree.js');
+  const {plantTrees}=await import('../assets/scenes/urban.js');
+  const {Group,PerspectiveCamera}=await import('three');
+  const park=new Group(),eye=new PerspectiveCamera(65,1,.1,200);
+  plantTrees(park,[[0,0],[0,1],[1,0],[2,0]],0,()=>7);
+  const leaves=park.children.map(tree=>tree.getObjectByName('Leaves'));
+  const base=leaves.map(mesh=>mesh.geometry);
+  const crowns=portalLeaves(park,{detail:false,stride:12,sprays:streetSprays});
+  crowns.select(eye);
+  assert.equal(leaves[0].geometry,leaves[3].geometry);
+  for(const [i,mesh] of leaves.entries()){
+    const near=mesh.geometry;
+    assert.ok(near.index.count>base[i].index.count);
+    assert.ok(near.attributes.position.array.every(Number.isFinite));
+  }
+  eye.position.z=70;
+  crowns.select(eye);
+  assert.ok(leaves[0].geometry.index.count<base[0].index.count);
+  crowns.dispose();
+  for(const [i,mesh] of leaves.entries())assert.equal(mesh.geometry,base[i]);
+});

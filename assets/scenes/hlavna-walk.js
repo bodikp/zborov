@@ -1,3 +1,5 @@
+import {streetTrees,streetSprays} from '../vegetation/street-tree.js';
+import {groundShade} from './kosice-ambient.js';
 import {CatmullRomCurve3,Vector3} from 'three';
 import {portalLeaves} from './presov-leaves.js';
 import {streetLevel} from './kosice-hlavna.js';
@@ -40,8 +42,9 @@ export function streetShadow(eye){
 // Keep the full study for the matched views. Along the kilometre-long axis,
 // use the shared crown reduction and skip remote tree clusters and fine masonry.
 export function streetDetail(model){
-  const park=model.parts.Trees;
-  const crowns=portalLeaves(park,{detail:false,stride:12});
+  const park=model.parts.Trees,shade=groundShade(model);
+  const releaseTrees=streetTrees(park);
+  const crowns=portalLeaves(park,{detail:false,stride:12,sprays:streetSprays});
   const dispose=model.dispose;
   model.foliage={select(camera){
     crowns.select(camera);
@@ -51,7 +54,7 @@ export function streetDetail(model){
       mesh.visible=Math.abs(camera.position.z)<650;
     }
   }};
-  model.dispose=()=>{crowns.dispose();dispose()};
+  model.dispose=()=>{releaseTrees();shade.dispose();crowns.dispose();dispose()};
 }
 
 // Fixed eye-level studies off the route. Both visitors start at the same

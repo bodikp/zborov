@@ -461,7 +461,9 @@ function streetFront(b,house){
 }
 
 export function urbanLayers({materials=true,placed}={}){
-  const library=materials?civicLibrary():null;
+  // KE-WM-198134030. Cool granite courses along the Hlavná axis.
+  const streetPaving={pinkMix:.32,tint:[.53,.596,.69],axis:[.946,.324]};
+  const library=materials?civicLibrary({streetPaving}):null;
   const group=new T.Group(),parts={};
   function layer(name,draw,exteriorFinishes){
     const b=construction({exteriorFinishes}),g=new T.Group();

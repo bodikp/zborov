@@ -43,3 +43,9 @@ From (−52, 2.11, −270) toward (−58.67, 6.32, −289.64) at 59°, compare K
 The Singing Fountain uses KE-WM-198028129, 134 and 141 for the spray envelope. A WebGL check of the isolated garden showed different drops after 0.34 s and the same frame on returning to zero. The jets have one fixed operating pattern. Reduced motion and software profiles use a still. Check motion, reflections and frame time on hardware before scoring realism.
 
 The direct visitor arrivals now face the named fronts and garden features. The continuous route still follows the street. The first visitor check at Immaculata faced the next block and the Zodiac Fountain was hidden from its stop. Compare the revised arrivals at `#immaculata` and `#fontana-znameni` with KE-WM-11238847 and KE-WM-198205014. The second basin uses the mean radius of the mapped outline (about 4.4 m). The water is level, the rim is rounded, and the reliefs and central group are provisional.
+
+## Street light, paving and windows · builder inspection
+
+Compared the visitor light profile in Chromium with SwiftShader at 740 × 480 against 1e5c9036. At Dolná brána the warmer, conspicuous 1.2 m grid gives way to continuous grey courses. The six-metre pattern shares the Prešov stone generator. KE-WM-198134030 informs the palette, but the joint layout and wear are inferred. Contact shade is an approximation from mapped outlines and tree positions. At the Singing Fountain the base reads more clearly. The lawn at Immaculata still looks uniformly bright.
+
+At Hlavná 106 the near trees show bark and smaller folded leaves. At 63 and 28 the upper windows have a glass layer in front of the curtains. Room colours and blind positions are illustrative. The palace still needs richer relief and the shop interiors repeat. Walk, flight and the light switch responded. Hardware reflections, phone performance and independent photo parity remain unverified.
