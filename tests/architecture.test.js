@@ -368,6 +368,11 @@ test('survey cuts and modern template overrides share the metric roof finish',()
   const library=finishLibrary(true);
   function shader(group,cover){
     const mesh=group.getObjectByName('Regional · '+cover);
+    if(cover==='standing'||cover==='ribbed'){
+      assert.equal(mesh.material.metalness,0);
+      assert.equal(mesh.material.roughness,1);
+      assert(mesh.material.roughnessMap&&mesh.material.normalMap);
+    }
     const shader={fragmentShader:T.ShaderLib.standard.fragmentShader};
     mesh.material.onBeforeCompile(shader);
     const result=shader.fragmentShader;

@@ -6,6 +6,13 @@ import {span} from './catalog.js';
 export function roofWeather(material,cover){
   const clay=cover==='clay';
   if(!clay&&cover!=='standing'&&cover!=='ribbed')return;
+  // On coated sheet the exposed binder reflects as a dielectric. The
+  // underlying metal shapes the folds but does not tint the highlight.
+  // Keep the packed roughness at full strength before applying weather.
+  if(!clay){
+    material.metalness=0;
+    material.roughness=1;
+  }
   const prior=material.onBeforeCompile,key=material.customProgramCacheKey();
   material.customProgramCacheKey=()=>key+'-exposed-roof-'+cover;
   material.onBeforeCompile=function(shader,renderer){

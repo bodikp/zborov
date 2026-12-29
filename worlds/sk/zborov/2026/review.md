@@ -352,3 +352,12 @@ inferred shells. Their 18,644 underside triangles follow the roof pitch
 and the gable infill sits on the wall line. The aerial outlines and
 heights match G67. A larger daylight texture maintains one sample per
 metre. The joined rows at Zákutie still show abrupt roof transitions.
+
+## G69 · Sheet roof response
+
+[Matched physical views](../../../../research/rendering/g69.md) show
+less glare with the shared coated sheet finish. The two selected areas
+retain 14% and 43% near-white pixels at the review sun angle. The
+assumed coating is not established for individual addresses. Little
+changes on the shaded slopes. Bare walls and repeated adjoining bays
+remain prominent.
