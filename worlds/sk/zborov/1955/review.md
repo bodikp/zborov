@@ -14,9 +14,19 @@ achieved:
 
 The target remains A2/R3/C3. Treat this as a working reconstruction. The historical mosaic supports the arrangement of the main groups, open ground and crossings. Its exposure year and registration remain unresolved. Neither a roof mark nor a plausible door establishes who lived there or what the façade looked like.
 
+### Southern yard behind the bank lane
+
+At b25da932 the reviewer flagged two roofs nearly touching in `south-court`. The [wider view of MP-079](../../../../places/sk/localities/zborov/discovery-1955.md#southern-yard-and-transverse-roofs) supports a turn in the row. H185 and H186 now leave 3.63 m between fitted ground rectangles, up from 1.19 m. This measures the model, excluding overhangs. H183–188, H250 and H251 fit without shrinking. H194 remains in the register without a building or path.
+
+There are 234 L1 placements (205 house and 29 service templates), six marks counted elsewhere and eleven still open across 251 marks. The two new small roof forms use Mokroluh. Neither the use of those buildings nor the precise separation of H250 from H184 is established.
+
+Of 304 approaches, 293 match the previous paths. H249 shares the path from H186. All 27,510 approach probes and 13,966 road probes cleared. All 34 routes and 12,656 steps passed across eras.
+
+The reviewer compared the new 640 × 400 Three.js visitor stills with the earlier `south-court` and the mosaic. The eaves no longer nearly meet. At `court-plan` the diagonal path into the field has gone. At `court-lane` the wagon approach and house steps are clear, but two beds read as square trays. At `court-rear` the path passes the steps of H186 and continues to H185. The pale surrounds repeat and the steps have very sharp edges.
+
 ### West lane and outlying roofs
 
-Compared with 95bd1969, the [wider aerial check](../../../../places/sk/localities/zborov/discovery-1955.md#beyond-the-unresolved-marks) adds H248 and H249 and reopens H130. Of 249 marks, 233 have L1 buildings (204 modelled as houses and 29 as service buildings), six are accounted for elsewhere and ten remain unresolved. These are template assignments. The aerial cannot identify the occupants or establish whether the transverse roof behind H186 was a house.
+Compared with 95bd1969, the [wider aerial check](../../../../places/sk/localities/zborov/discovery-1955.md#beyond-the-unresolved-marks) adds H248 and H249 and reopens H130. At b25da932, 233 of 249 marks had L1 buildings (204 modelled as houses and 29 as service buildings), six were accounted for elsewhere and ten remained unresolved. These are template assignments. The aerial cannot identify the occupants or establish whether the transverse roof behind H186 was a house.
 
 At `west-lane-plan`, H110 now runs 21 m along the bright and dark roof pair. The lane follows the pale track east of the row. H111 fits at 22 × 7 m, up from 16.72 × 5.46 m. At `west-lane`, the long pale return has five regularly spaced windows. The house looks taller and more uniform than the low group in R13. The photograph gives no secure one-to-one match. The water still reads as a straight blue strip from above.
 
