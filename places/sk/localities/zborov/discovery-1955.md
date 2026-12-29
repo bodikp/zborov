@@ -24,10 +24,10 @@ The [GKÚ sheet indexes, MP-129](https://www.gku.sk/geoportal/archiv/na-stiahnut
 
 | First-edition sheet | EPSG 5514 northing limits | Later ŠMO5 years | Mark centres | Fitted | Unresolved |
 | --- | --- | --- | ---: | ---: | ---: |
-| Bardejov 2-3 · BARDEJOV_2-3 | −1168000 to −1166000 | 1973 | 191 | 173 | 18 |
-| Bardejov 2-4 · BARDEJOV_2-4 | −1170000 to −1168000 | 1973 and 1985 | 54 | 49 | 5 |
+| Bardejov 2-3 · BARDEJOV_2-3 | −1168000 to −1166000 | 1973 | 191 | 176 | 15 |
+| Bardejov 2-4 · BARDEJOV_2-4 | −1170000 to −1168000 | 1973 and 1985 | 54 | 51 | 3 |
 
-Both sheets extend from −257500 to −255000 east. I transformed all 245 original centres and their rectangle corners from EPSG 8353 into the index frame using the correction grid below. H183 and H197 straddle the join. H213, H222, H224, H231 and H232 are the unresolved centres on 2-4. All other unresolved centres fall on 2-3, including the eastern fork. Prioritise 2-3 for the parish, both crossings and the estate. Check the collar of each first-edition raster before reading individual marks. The later editions are separate evidence. The index supplies neither a building outline nor the exposure year of the aerial.
+Both sheets extend from −257500 to −255000 east. I transformed all 245 registered centres and their rectangle corners from EPSG 8353 into the index frame using the correction grid below. H183 and H197 straddle the join. H222, H224 and H232 are the unresolved centres on 2-4. All other unresolved centres fall on 2-3, including the eastern fork. Prioritise 2-3 for the parish, both crossings and the estate. Check the collar of each first-edition raster before reading individual marks. The later editions are separate evidence. The index supplies neither a building outline nor the exposure year of the aerial.
 
 ### Locating the plates
 
@@ -62,11 +62,28 @@ East of the main bridge a pale frontage lies along the north side of the junctio
 
 At level 18 the rectangles of H97 and H105 intersect on the same visible roof. I found no second distinct ridge at H105. H213 appears to extend too far into the southern road. H231, H232 and H222 lie near a bend with bright and dark roof planes on either side. Check a dated plan or a second exposure before splitting these groups. The mosaic alone cannot date their survival or establish which of two nearby marks is misplaced.
 
+### Reading individual roofs at the bends
+
+At level 19 of MP-079 (about 0.50 m per display pixel), I compared the unmarked image with roads and rectangles at the same scale. A second reader independently identified the same five likely roofs on the earlier layout. Display scale does not establish ground resolution or registration accuracy. These are estimated extents, with the preceding rectangles retained in the history at 75c4169c.
+
+- On Duklianska the road passes northwest of a long diagonal roof at H166. H162 lies southeast of its old centre between H163 and H164. A probable roof at H174 lies south of the lane opposite H156. The watermark obscures part of it. Keep this fit tentative. H170 falls across the fork with no convincing separate ridge.
+- In the south H213 lies west of the road almost parallel to H214. H231 appears to run along the west side of the lane. H245 follows the bright diagonal near the bend. There are two possible roof planes farther east, but the overlapping H222 and H232 marks do not establish their identities.
+
+For the other conflicts, check the [sheet index](#which-1955-sheets-cover-the-marks) before adding buildings.
+
+| Marks | What remains ambiguous |
+| --- | --- |
+| H38, H39, H124, H129 | Canopy at the parish edge and a possible estate wall. H39 and H129 may count the chapel and manor twice. |
+| H105, H106, H109 | One ridge shared with H97 and two patches of open ground near tracks. |
+| H122, H123 | Both marks follow a continuous pale strip. A wall, track or long range is possible. |
+| H54, H55, H108, H224 | Bank vegetation or a track occupies the marks. No clear separate roof. |
+| H58, H131 | Pale rectangular patches warrant a second look. The modern channel reservation cuts through them. Check historical bank position before rejecting either. |
+
 ## What the current visit actually contains
 
 The [dated register](../../../../worlds/sk/zborov/1955/placements.json) has 245 candidate rectangles, 23 road lines and four timber crossings. At 9482f12c the [settlement builder](../../../../packages/world/valley.js) resolves 214 ordinary placements through regional templates. It reduces 26 and omits 31. The [register review](../../../../worlds/sk/zborov/1955/review.md#register-and-unresolved-fits) identifies each affected mark and the checks still needed. The main uncertainty is whether clearance failures indicate misregistration, a displaced road or an ambiguous mark. The historical survey may predate the modelled year.
 
-The first reviewed layout had 185 inferred homes and 29 service buildings. The [revised lanes](../../../../worlds/sk/zborov/1955/review.md#current-placement-pass) first admitted four more marks. The northern and eastern changes bring the count to 222 placements with 23 still unresolved. The repeated Richvald and Frička forms reflect template selection. The fitted yards connect pedestrian and wagon entrances to streets. The [asset needs](../../../../worlds/sk/zborov/1955/asset-needs.md) cover how those thresholds and openings look at walking distance. The open estate grounds, grouped bank planting and long strips beyond the eastern roofs are hypotheses about landscape structure. Verify individual boundaries and crops separately.
+The first reviewed layout had 185 inferred homes and 29 service buildings. The [revised lanes](../../../../worlds/sk/zborov/1955/review.md#current-placement-pass) first admitted four more marks. The northern and eastern changes brought the count to 222. The individual roof review brings it to 227 with 18 unresolved. The repeated Richvald and Frička forms reflect template selection. The fitted yards connect pedestrian and wagon entrances to streets. The [asset needs](../../../../worlds/sk/zborov/1955/asset-needs.md) cover how those thresholds and openings look at walking distance. The open estate grounds, grouped bank planting and long strips beyond the eastern roofs are hypotheses about landscape structure. Verify individual boundaries and crops separately.
 
 Run `node checks/village-walk.mjs` from packages/world. The 1955 checks exercise the 266 m manor walk and 219 m Duklianska approach in both directions. The [parish camera](../../../../packages/world/waypoints.js) looks back from a different angle because of canopy. Check the original approach on foot, including the first view of the chapel. A clear camera and a collision pass do not establish continuous wayfinding.
 

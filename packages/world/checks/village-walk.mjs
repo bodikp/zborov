@@ -120,7 +120,11 @@ for(let n of [1955,2026]){
    if(blocked.size)fail(n,'blocked approaches',[...blocked])
    const omitted=[...candidates].filter(id=>!placed.has(id))
    console.log(n,'template properties',modeled.size,'omitted',omitted.length,omitted.join(','))
-   if(omitted.length>23)fail(n,'more unresolved sites than the reviewed baseline')
+   const unresolved=new Set(layout.unresolved)
+   const lost=omitted.filter(id=>!unresolved.has(id))
+   const stale=layout.unresolved.filter(id=>!candidates.has(id)||placed.has(id))
+   if(lost.length||stale.length||unresolved.size!==layout.unresolved.length)
+     fail(n,'review changed building placements',{lost,stale})
  }
  for(let b of bridges.filter(o=>o.year===n))for(let sign of [-1,1]){
     const length=b.len+1.8,dx=b.cos*sign,dz=-b.sin*sign,x=b.x-dx*length/2,z=b.z-dz*length/2

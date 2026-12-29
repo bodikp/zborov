@@ -24,11 +24,19 @@ The channel check finds four road spans on four registered decks. The revised la
 
 ### Northern plots and the eastern fork
 
-**222 of 245 ordinary marks have L1 placements.** The [aerial comparison](../../../../places/sk/localities/zborov/discovery-1955.md#the-northern-plots-and-eastern-fork) supports taking the inferred lanes away from roof groups. H2, H5, H156 and H180 fit at their registered dimensions. H179 regains its full rectangle. The western edge of the northern group and the exact fork position remain uncertain. This does not resolve a single property to L2.
+At 75c4169c, 222 of 245 ordinary marks had L1 placements. The [aerial comparison](../../../../places/sk/localities/zborov/discovery-1955.md#the-northern-plots-and-eastern-fork) supports taking the inferred lanes away from roof groups. H2, H5, H156 and H180 fit at their registered dimensions. H179 regains its full rectangle. The western edge of the northern group and the exact fork position remain uncertain. This does not resolve a single property to L2.
 
 The fit gives 193 inferred houses (68 Richvald, 67 Frička, 30 Podhradie, 18 Dlhá Lúka, 9 Stebník and one Mokroluh) and 29 service buildings (20 cart barns and 9 byres). Among the two timber families 31 have pale walls and gable aprons, 45 retain exposed timber with aprons, 16 have hips and 43 use the base treatment. These numbers reflect selection against the available plots and access.
 
 The first walk cut across H156 in both directions because it skipped intermediate bends. The visitor now follows every road vertex between the projected stops. The revised 219 m street walk and 266 m river walk passed in both directions. No obstructions were found in 14,026 road samples and 26,433 samples on 290 approaches (202 pedestrian, 87 wagon at 2.4 m and one wagon at 2 m). The 10,824 gate probes found 9–55 mm of exposed stone.
+
+### Five more provisional roofs
+
+**227 of 245 ordinary marks have L1 placements.** The [roof comparison](../../../../places/sk/localities/zborov/discovery-1955.md#reading-individual-roofs-at-the-bends) supports H162, H166, H174, H213 and H231. H162 and H174 use shorter estimates than before. H245 changes orientation. No previously placed ID drops out. The 25 automatic reductions below are separate from these revisions. The register now names each unresolved mark so the walking check can detect substitutions.
+
+There are 198 inferred houses (70 Richvald, 68 Frička, 32 Podhradie, 18 Dlhá Lúka, 9 Stebník and one Mokroluh), 20 cart barns and 9 byres. Both walks passed in each direction. There were no conflicts in 14,042 road samples or 26,911 approach samples across 207 pedestrian and 90 wagon entrances. The 11,070 gate probes found 9–55 mm of exposed stone. These tests check movement and contact. They cannot verify the year or appearance of a house.
+
+A separate reviewer inspected nine local visitor stills. At `new-turn` H174 closes the empty right frontage, though the fence partly hides the entrances. Check obliquely. The two lanes remain distinct at `fork`. No obvious floating walls, buried steps or roof gaps appeared. At `bend-row`, `lane-end` and `field-fork` the same pale Podhradie walls, red roofs and canopies repeat. This is a placement comparison. The last full visit score still applies.
 
 ## What was built at 9482f12c
 
@@ -45,15 +53,15 @@ R13 guided the group of pale walls, hips and projecting entrances. The gabled po
 
 ## Register and unresolved fits
 
-Building rows give ID, centre u and v, width, depth, rotation in radians and a nominal 4.75 m peak. Roads give width and points. Crossings give endpoints and width. Dimensions are metres in the [world frame](world.json). The old HOFM display conversion used u = 1.004327x − 496.45 and v = 1.004327y − 681.75. Row rotations include synthetic offsets of up to two degrees. Decimal precision preserves the previous layout. H163–H167 retain the earlier bend corrections. H165 runs across the street and the pale mark at H167 is ambiguous. Lane adjustments around monuments and river crossings are hypotheses. See the [source limits](../../../../places/sk/localities/zborov/discovery-1955.md#reading-the-plan).
+Building rows give ID, centre u and v, width, depth, rotation in radians and a nominal 4.75 m peak. Roads give width and points. Crossings give endpoints and width. Dimensions are metres in the [world frame](world.json). The old HOFM display conversion used u = 1.004327x − 496.45 and v = 1.004327y − 681.75. Row rotations include synthetic offsets of up to two degrees. Decimal precision preserves the previous layout. The revised bend passes northwest of H166. The pale mark at H167 is ambiguous. Lane adjustments around monuments and river crossings are hypotheses. See the [source limits](../../../../places/sk/localities/zborov/discovery-1955.md#reading-the-plan).
 
 **25 reduced marks.** H50, H66, H69, H79, H81, H111, H119, H150, H155, H169, H171, H184, H190, H196, H199, H204, H212 and H218 keep their centres. H44, H70, H107, H136, H161, H221 and H227 use a smaller rectangle shifted inside the original mark. These are provisional fits. Check the original plan before reading an inset as a measured setback.
 
-**23 unresolved marks.** The following conflicts use original rectangles against the model's roads, channel reservation, landmark precincts and fitted neighbours. No candidate was deleted from the source register.
+**18 unresolved marks.** The following conflicts use original rectangles against the model's roads, channel reservation, landmark precincts and fitted neighbours. No candidate was deleted from the source register.
 
 | Conflict | IDs | Next check |
 | --- | --- | --- |
-| Road only · 12 | H106, H109, H122, H123, H162, H166, H170, H174, H213, H222, H231, H232 | Compare road edges and ridge centres at the northern bend, estate paths, Duklianska and southern fork. A line width can exclude a real frontage. |
+| Road only · 7 | H106, H109, H122, H123, H170, H222, H232 | Compare road edges and ridge centres at the northern bend, estate paths, Duklianska and southern fork. A line width can exclude a real frontage. |
 | Channel and road · 2 | H131, H224 | Check whether banks and approaches moved between the flight and the terrain survey. |
 | Channel only · 4 | H54, H55, H58, H108 | These marks intersect the modelled river. Check for a displaced mark or misread crossing. |
 | Landmark precinct · 4 | H38, H39, H124, H129 | Distinguish the church, chapel and manor outlines from separate outbuildings. |
