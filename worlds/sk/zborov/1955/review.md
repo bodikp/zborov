@@ -205,6 +205,12 @@ The independent reviewer compared seven 640 × 400 Three.js visitor views with e
 
 At `new-turn` the reviewer saw the grey bars disappear into the glass on the shaded timber gable. The lighter grey applies to all 29 houses with that finish. On a second visit the reviewer could count the six panes in both gable windows and found no loss of contrast at `north-track`. Those two frames were the extent of the follow-up. The even plaster remains visible across broad walls. These stills do not establish a new village score.
 
+### Single glazing on ordinary houses
+
+The [shared opening](../../../../assets/architecture/components.js) now sends two air–glass interfaces per single sheet to the [existing reflection model](../../../../assets/architecture/batch.js). One geometric plane covers the recessed lining. The return from both faces contributes to the reflection, with less tint than the four-interface double unit. This applies to the same component in other periods too. The historic frame layout, glazing divisions, curtain geometry and probe placement stay fixed. The clear glass and its tint are inferred. The separate manor openings remain an [open need](asset-needs.md#estate-shrubs-and-manor-windows).
+
+In the matching 640 × 400 visitor views against 04f800b6, the independent reviewer saw darker panes in `side-yard` with visible folds behind the bars. Two additional views along the passage clip the near timber window. The oblique panes caught more light. At `new-turn` and `field-fork` the six lights remained legible. At `fork-front` several panes look nearly black and the lining is harder to see. The reviewer preferred the change overall. The six still pairs do not test the reflection during movement.
+
 ### Limewash at walking distance
 
 The register at 0cc1bf54 assigns limewash to 84 houses. Podhradie accounts for 33, Richvald 21, Dlhá Lúka 18, Frička 11 and Mokroluh one. [PH-05](../../../../research/interiors/1900-1960.md#dated-photographs) and [R13](../../../../research/village/images.md#1944-to-1960) support light walls. Weathering, its extent and each building's repair history remain inferred.

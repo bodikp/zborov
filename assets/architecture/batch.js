@@ -102,7 +102,8 @@ export function construction({exteriorFinishes}={}){
             float tint=diffuseColor.a*(1.-grazing);
             if(vInterfaces>1.){
               float reflected=gain*reflectance;
-              tint=.08*(1.-reflected);
+              // One clear sheet absorbs less than the double unit.
+              tint=(vInterfaces<3.0 ? .04 : .08)*(1.-reflected);
               diffuseColor.a=reflected+tint;
             }
             outgoingLight=(tint*totalDiffuse+gain*totalSpecular)/max(.01,diffuseColor.a)+totalEmissiveRadiance;

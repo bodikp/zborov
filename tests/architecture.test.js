@@ -347,6 +347,7 @@ test('lined side windows have a closed pocket, gathered fabric and a single clea
   group.updateMatrixWorld();
   const glass=group.getObjectByName('Regional · glazing');
   assert.equal(glass.geometry.attributes.position.count,4);
+  assert.deepEqual([...glass.geometry.attributes.glassInterfaces.array],[2,2,2,2]);
   const ray=(x,y,dx,dy)=>new T.Raycaster(new T.Vector3(x,y,-.133),
     new T.Vector3(dx,dy,-1).normalize()).intersectObject(group);
   const middle=ray(.01,.01,0,0);
@@ -415,6 +416,17 @@ test('survey cuts and dated template overrides share the metric roof finish',()=
   library.dispose();
 });
 
+test('a recessed 1955 six-light sash uses both faces of one sheet in the shared batch',()=>{
+  const house=resolveHouse({template:'fricka',width:13,depth:7},{year:1955,id:'gable'});
+  const batch=construction();
+  houseElevation(batch,house,{point:(...v)=>v,length:13,eave:3.75,role:'front',wallBottom:-.4});
+  const group=batch.finish(new T.Group());
+  const glass=group.getObjectByName('Regional · glazing');
+  assert.equal(house.parts.frame,'six-light');
+  assert.deepEqual(new Set(glass.geometry.attributes.glassInterfaces.array),new Set([2]));
+  group.children.forEach(m=>{m.material.dispose();m.geometry.dispose()});
+});
+
 test('dated glazing and the final frame select the reflection model without changing geometry',()=>{
   const profiles=[];
   for(const values of [{},{doubleGlazed:false},{frame:'six-light'},{frame:'six-light',doubleGlazed:true}]){
@@ -424,7 +436,8 @@ test('dated glazing and the final frame select the reflection model without chan
     buildHouse(batch,house);
     const group=batch.finish(new T.Group());
     const {glassInterfaces,position}=group.getObjectByName('Regional · glazing').geometry.attributes;
-    assert.equal(glassInterfaces.array.includes(4),values.doubleGlazed??(values.frame!=='six-light'));
+    const double=values.doubleGlazed??(values.frame!=='six-light');
+    assert.deepEqual(new Set(glassInterfaces.array),new Set([1,double?4:2]));
     assert(glassInterfaces.array.includes(1),'door light retains its original glass');
     if(Object.hasOwn(values,'doubleGlazed'))assert.equal(house.origin.doubleGlazed,'fixture');
     profiles.push(position.array);
