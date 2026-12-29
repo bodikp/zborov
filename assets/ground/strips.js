@@ -81,7 +81,15 @@ export function fieldCover(fields,{lots=[],paths=[],trees=[]}={}){
       const {nx,nz,u,v}=plot.edges[0];
       const along=(x-u)*nz-(z-v)*nx,across=(x-u)*nx+(z-v)*nz;
       const swath=patchNoise(across,along*.065,1.65,Math.floor(plot.tone*65536));
-      crop={side,swath,tone:plot.tone,strength:clamp(plot.strength*(.63+.74*swath)),coverage:t*t*(3-2*t)};
+      // Resolve individual rows in vegetation. The metre-scale ground
+      // mask carries only broader groups, with a shared meandering axis.
+      const drift=.28*(patchNoise(across,along*.22,2.9,37)-.5);
+      const phase=(across+drift)/(.58+.34*plot.tone)+plot.tone;
+      const pass=Math.cos(2*Math.PI*(phase/7+.32*(swath-.5)));
+      const vigour=clamp(.5+.72*(swath-.5)+.31*pass);
+      const groundTone=clamp(plot.tone+.53*(.5-vigour));
+      crop={side,swath,phase,vigour,groundTone,tone:plot.tone,
+        strength:clamp(plot.strength*(.63+.74*swath)),coverage:t*t*(3-2*t)};
       return true;
     });
     return crop;

@@ -109,9 +109,14 @@ export function settlementCover({height,grid=(x,z)=>[x,z],noise=(x,z)=>patchNois
     if(crops){
       const crop=crops(u,v);
       const density=(.28+.63*patch)*min(1,(road-.22)*1.8);
-      if(crop?.coverage>.5)return {...base,cover:crop.tone<.48?'meadow':'rough',
-        cut:(.46+.62*crop.tone)*(.52+.87*crop.swath),
-        density:min(1,(.42+.78*crop.swath)*(.72+.48*patch))*min(1,(road-.22)*1.8)};
+      if(crop?.coverage>.5){
+        const {phase,vigour,tone,swath}=crop;
+        const row=.5+.5*Math.cos(2*Math.PI*phase);
+        const stand=crop.coverage*min(1,.32+.86*vigour)*row;
+        return {...base,stand,cover:tone<.48?'meadow':'rough',
+          cut:(.46+.62*tone)*(.52+.87*swath),
+          density:min(1,(.42+.78*swath)*(.72+.48*patch))*min(1,(road-.22)*1.8)};
+      }
       return {...base,cover:'verge',cut:.58,density:density*.6};
     }
     return {height:y};

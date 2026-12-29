@@ -14,6 +14,14 @@ achieved:
 
 The target remains A2/R3/C3. Treat this as a working reconstruction. The historical mosaic supports the arrangement of the main groups, open ground and crossings. Its exposure year and registration remain unresolved. Neither a roof mark nor a plausible door establishes who lived there or what the façade looked like.
 
+### Cultivated strips at walking height
+
+At dab11f77 the ground colour followed broad passes in the [strip plan](../../../../assets/ground/strips.js). The foreground in `east-fields` still looked like patches of meadow. The [plant sampler](../../../../assets/ground/settlement.js) now uses the same long edge to vary blade height and the presence of compact seed heads across each pass. Spacing of 0.58–0.92 survey metres and variation along a pass are visual inferences. The aerial cannot resolve planting intervals, crop species or harvest stage.
+
+The [ground tests](../../../../tests/ground.test.js) compare grass roots with and without the effect, rotate a strip and check the turning ground. The [village walk](../../../../packages/world/checks/village-walk.mjs) finds a valid plant sample over the matching terrain mask along each of the 128 strip centrelines. All 29,683 lane probes remain outside the mask. These checks establish internal consistency only.
+
+Independent reviewer `visit55` compared the three 640 × 400 `east-fields` visitor frames. Varying plants alone left a sharp transition to flat turf. The preferred second pass carries broad groups of seven rows into the terrain tone, avoiding individual lines below the one-metre texture resolution. Subtle bands continue beyond the birch. The foreground still reads as scattered meadow clumps and the end of detailed grass remains visible. At that view, the renderer reported 3,599,729 triangles before and 3,981,401 after at 259 calls. No browser speed conclusion follows from this count. In `fields` and `south-bank-turn` the lower 96 pixels of both frames were identical before and after. The distant terrain changed slightly.
+
 ### Gallery glazing
 
 A80 (1955) shows two dark arches beside the pale blind arch. The clearer [S01 and S02 photographs](../../../../places/sk/localities/zborov/landmarks/manor/evidence.md#pre-fire-fire-and-surviving-fabric) likely predate the 1969 fire. Their exact dates and the construction behind the grilles remain uncertain. Both show a brighter right opening. The 1955 manor uses the same glass in both bays, with a closed back 40 mm behind each sheet. Reflections can vary with the approach. The adjacent tower keeps its pale arch.

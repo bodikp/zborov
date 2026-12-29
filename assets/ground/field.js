@@ -87,6 +87,7 @@ export function createField({ sample, seed = 23, samples = compact, cpu = false 
       sink: 0,
       growth: cut * (kind === 5 ? 1.6 : 1) * (1 - .44 * wear),
       form,
+      stand: info.stand,
       blooming: !wooded,
       surface:
         samples[0] >= 100

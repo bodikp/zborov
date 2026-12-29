@@ -183,6 +183,8 @@ test('turning ground, yard corners and path margins use the same crop cover as t
     const sample=open(40,z);
     assert.equal(sample.side,Math.min(z,30-z));
     assert.equal(sample.swath,rotated(-z,40).swath);
+    assert.equal(sample.groundTone,rotated(-z,40).groundTone);
+    assert(sample.groundTone>=0&&sample.groundTone<=1);
     assert(sample.strength<=1&&sample.strength>0);
   }
   assert.notEqual(open(40,8).swath,open(40,14).swath);
@@ -195,6 +197,48 @@ test('turning ground, yard corners and path margins use the same crop cover as t
   const reverse=fieldCover([{...strip,ring:[...strip.ring].reverse()}]);
   assert.equal(reverse(7,15),undefined);
   assert.equal(reverse(15,15).coverage,1);
+});
+
+test('worked passes follow the strip on rotated grids without relocating the meadow roots',()=>{
+  const strip={ring:[[-30,-20],[30,-20],[30,20],[-30,20]],tone:.44,ends:[8,8]};
+  const options={height:(x,z)=>.03*x,fields:[strip],roads:[{a:[-30,2],b:[30,2],r:1}]};
+  const crop=fieldCover([strip]);
+  const passes=Array.from({length:32},(_,i)=>crop(0,i-16));
+  assert(Math.max(...passes.map(p=>p.groundTone))-Math.min(...passes.map(p=>p.groundTone))>.2);
+  for(const p of passes){
+    assert.equal(p.tone,strip.tone);
+    assert((p.vigour-.5)*(p.groundTone-p.tone)<=0);
+  }
+  const sample=settlementCover(options);
+  const turned=settlementCover({...options,grid:(x,z)=>[z,-x]});
+  const transect=Array.from({length:80},(_,i)=>i/40-5);
+  const profile=transect.map(z=>sample(0,z).stand);
+  assert(Math.max(...profile)>.55&&Math.min(...profile)<.02);
+  for(const [i,z] of transect.entries()){
+    assert.equal(turned(-z,0).stand,profile[i]);
+    assert(Math.abs(sample(.5,z).stand-profile[i])<.15);
+  }
+  for(const [x,z] of [[0,2],[0,19.9],[24,0]])assert.equal(sample(x,z).stand,undefined);
+  const camera=new PerspectiveCamera();
+  camera.position.set(0,1.6,0);
+  function plants(fn){
+    const field=createField({sample:fn});
+    field.update(camera,0,0,2);
+    const roots=[],m=new Matrix4();
+    let spikes=0;
+    for(const mesh of field.root.children){
+      if(mesh.name==='Spikes'){spikes=mesh.count;continue}
+      for(let i=0;i<mesh.count;i++){
+        mesh.getMatrixAt(i,m);
+        roots.push([mesh.name,...m.elements.slice(12,15)]);
+      }
+    }
+    field.dispose();
+    return {roots,spikes};
+  }
+  const worked=plants(sample),plain=plants((x,z)=>({...sample(x,z),stand:undefined}));
+  assert.deepEqual(worked.roots,plain.roots);
+  assert(worked.spikes>plain.spikes);
 });
 
 test('field samples use the painted strip and respect road and water clearances',()=>{

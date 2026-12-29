@@ -195,6 +195,7 @@ export function sow(
     surface,
     sink = 1,
     growth = 1,
+    stand,
     stress = 0,
     form,
     blooming = true,
@@ -248,17 +249,27 @@ export function sow(
     (0.58 + 0.42 * trim) * (0.85 + 0.47 * rng()) * (1 + 0.89 * smooth((Math.abs(dx) - 2) / 6));
   const light = (0.81 + 0.39 * rng()) * (1 - 0.34 * shade);
   const y = height - sink * (trim * 0.005 + 0.008);
+  const angle = rng() * tau;
+  // Keep root sampling independent of cultivation. Use the existing
+  // meadow forms, with shorter blades between passes and taller spikes
+  // among the standing grasses. No additional draws from the tile RNG.
+  const worked = stand !== undefined;
+  const growthScale = worked ? .47 + 1.56 * stand : 1;
   beds[form].push(
     x,
     y,
     z,
-    rng() * tau,
+    angle,
     span,
-    stage * heightScale,
+    stage * heightScale * growthScale,
     light * (0.92 + dry * 0.29 - 0.16 * mow + .43 * stress),
     light * (1 - .14 * stress),
     light * (1.05 - dry * 0.26 - .32 * stress),
   );
+  if (worked && stand > .34 && !cpu) {
+    const size = (.42 + .87 * stand) * (.79 + .34 * patch);
+    beds[5].push(x, y, z, angle, size, size, light, light, light);
+  }
   // Short flowers survive mowing in small colonies. Their own random
   // stream leaves every grass root and the older meadow colonies in place.
   if (!cpu && stress < .64 && edge > 1 && shade < 0.66 && mow > 0.63 && patch > 0.53 && flowers() < 0.052) {

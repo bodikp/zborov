@@ -27,13 +27,16 @@ for(let n of [1955,2026]){
    const {architecture,layout,yards,crops,groves}=estates[n]
    for(const p of accepted)if(crops(p.x,p.z))fail(n,'cultivation inside building',p.id)
    for(const [x,z] of groves)if(crops(x,z))fail(n,'cultivation at trunk',x,z)
+   const cover=historicCover(estates[n])
    for(const {ring,tone} of layout.fields){
      let cultivated=false
      for(let i=0;i<=80;i++){
        const t=i/80
        const mid=k=>((ring[0][k]+ring[3][k])*(1-t)+(ring[1][k]+ring[2][k])*t)/2
        const crop=crops(mid(0),mid(1))
-       if(crop?.tone===tone&&crop.coverage>.5){cultivated=true;break}
+       if(crop?.tone!==tone||crop.coverage<=.5)continue
+       const plant=cover(...at(mid(0),mid(1)))
+       if(plant?.stand>=0&&plant.stand<=1){cultivated=true;break}
      }
      if(!cultivated)fail(n,'lost field strip',ring)
    }
@@ -116,7 +119,6 @@ for(let n of [1955,2026]){
    }
    if(!shallows||!deep)fail(n,'missing river depth range')
    console.log(n,'river vertices',position.count,'shallows',shallows,'deep',deep)
-   const cover=historicCover(estates[n])
    let probes=0,exposed=0,reeds=0
    for(let i=1;i<channel.length;i++){
      const [x,z]=channel[i],dx=x-channel[i-1][0],dz=z-channel[i-1][1],len=Math.hypot(dx,dz)

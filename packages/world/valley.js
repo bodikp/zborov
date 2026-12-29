@@ -565,7 +565,7 @@ export function groundPaint(){
     if(!crop)continue
     const k=4*(j*el.width+i)
     plan.data[k]=255*crop.strength*crop.coverage
-    plan.data[k+2]=35+183*crop.tone
+    plan.data[k+2]=35+183*crop.groundTone
    }
    g.putImageData(plan,0,0)
   }

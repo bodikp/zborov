@@ -36,7 +36,7 @@ The corrected `farm` view shows both steps reaching the yard, with the same clea
 
 ## Cultivated ground at walking height
 
-In `east-fields` the [existing rough grass and meadow](../../../../assets/ground/settlement.js) read as scattered tufts even inside a worked strip. Compare the height, spacing and direction of plants with the uncultivated turning ground at `south-bank-turn`. Test the same [strip boundaries](../../../../assets/ground/strips.js) from `north-crops` and `west-crops`. The [aerial](../../../../places/sk/localities/zborov/discovery-1955.md#south-along-the-east-bank) supports open ground. Crop species and cultivation dates are unknown.
+In `east-fields` the [worked strips](review.md#cultivated-strips-at-walking-height) now continue into the terrain tone. The [rough grass and meadow](../../../../assets/ground/settlement.js) still look like separate clumps and stop abruptly in the middle distance. Look for continuous low cover between taller stems and a gradual transition to distant ground. Compare the height, spacing and direction of plants with the uncultivated turning ground at `south-bank-turn`. Test the same [strip boundaries](../../../../assets/ground/strips.js) from `north-crops` and `west-crops`. The [aerial](../../../../places/sk/localities/zborov/discovery-1955.md#south-along-the-east-bank) supports open ground. Crop species and cultivation dates are unknown.
 
 ## Water margins and unsurfaced lanes
 
