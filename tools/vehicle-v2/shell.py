@@ -476,6 +476,9 @@ def stern(edge):
     ruby = finish('red acrylic',(.14,.0007,.005),.076,.32)
     dark_red = finish('lamp gasket',(.025,.001,.002),.173,.22)
     clear = finish('reverse diffuser',(.123,.089,.071),.089,.74)
+    window = finish('clear optic',(.51,.54,.55),.065,.17)
+    window.node_tree.nodes['Principled BSDF'].inputs['Transmission Weight'].default_value = .68
+    shade = finish('smoked outer optic',(.042,.034,.029),.13,.48)
     # Sample the evaluated body in local radial coordinates. Use the same
     # surface for the lens, gasket and optics so the bowls cannot stand proud.
     from mathutils.bvhtree import BVHTree
@@ -510,7 +513,16 @@ def stern(edge):
           normal,dark_red,loop=True,adjust=False)
     for name,u,v,lo,hi,mat in [('Stop lamp', upper,divide,top,seam,ruby),('Clear strip',divide,foot,seam,bottom,clear)]:
         net = [u]+[row((1-f)*lo+f*hi,.009+.002*math.sin(math.pi*f)) for f in [.2,.4,.6,.8]]+[v]
-        patch(name,net,normal,mat,adjust=False,level=1)
+        cover = patch(name,net,normal,mat,adjust=False,level=1)
+        if name=='Clear strip':
+            cover.data.materials.append(window)
+            cover.data.materials.append(shade)
+            for face in cover.data.polygons:
+                t = angles[face.index % (len(angles)-1)]
+                if .264<t<.418 or .49<t<.745:
+                    face.material_index = 1
+                elif t>.917 or .422<t<.484 or t<.055:
+                    face.material_index = 2
         for r in [u,v]:
             patch(name+' edge',[r+facing*.001+[0,.002,0],r+facing*.002,r+facing*.001-[0,.002,0]],
                   normal,dark_red,adjust=False)
@@ -532,11 +544,18 @@ def stern(edge):
                                  for a in np.arange(36)*math.tau/36]
                                 for b,d in [(-.001,.0002),(0,.0008),(.001,.0002)]],
                   normal,red,level=0,loop=True,adjust=False)
-    for i in range(3,len(angles)-2):
-        base = [(rail[i-1]+rail[i])*.5 for rail in (divide,foot)]
-        n = (facing[i-1]+facing[i])*.5
-        patch('Prism',[[p+n*.002,p+n*.004,p+n*.002+[.001,0,.002]] for p in base],
-              normal,chrome,level=0,adjust=False)
+    for i in range(1,len(angles)):
+        # Paired facets on either side of each prism valley direct environment
+        # light into different directions across the reversing light.
+        t = angles[i]
+        insert = black if abs(t-.457)<.024 or t>1.125 else reflector
+        glint = .003 if .22<t<.72 else .001
+        net = []
+        for f in [.04,.31,.53,.76,.96]:
+            h = (1-f)*seam+f*bottom
+            net.append([surface(angles[i-1]*(1-u)+t*u,h[i-1]*(1-u)+h[i]*u,
+                                .002+glint*g+.001*math.sin(10*f)) for u,g in [(0,0),(.5,1),(1,0)]])
+        patch('Prism',net,normal,insert,level=0,adjust=False)
     path = [upper[33],(upper[33]+divide[30])*.5+.006*facing[32],divide[30],foot[29]]
     patch('Lens division',[np.array(path)+[-.004,0,z] for z in [-.007,.007]],normal,dark_red,adjust=False)
     patch('Centre brake light',[[(-1.654,1.418,0),(-1.654,1.418,.135),(-1.65,1.409,.189)],

@@ -239,3 +239,11 @@ E04t AC rear crop drops to 34.717. Front sleeve regresses the near-lamp result t
 Use trace_tail.py in Blender on the AC cage with -- cameras2.json. Backproject the original fit photo's lens and split lines onto the evaluated shell. Estimate lens offset of 9 mm. Test a regularized radial section through these coordinates. This consumes no new validation images. Use rear_corner.py and repeat the low rear and side inspection.
 
 E04u AD rear crop MAE 27.554. Zero buried vertices out of 3542 red and clear samples. [Side, direct rear, low left](comparisons/E04u-check.jpg) have no protruding discs or white paint breaking through. The corner is still angular at its outboard tip and clear strip uniformly grey. Rerun with python tools/vehicle-v2/rear_corner.py golf2.jpg /tmp/comparison.jpg AD=/tmp/ad/rear.png. Reproduce E03h by adding --stripes 0 and using three samples in the inspection sequence.
+
+## E04v · Faceted rear optics
+
+The direct rear view confirms a uniformly grey strip. Trial a clear, partially transmissive lens over alternating angled aluminium prism faces and recessed darker partitions, plus a red relief pattern below a transmissive red cover. Recheck the same views and watch for contrast reversal.
+
+E04v AE regresses to 32.071, 26.771 overall. A single high-transmission surface produces a pale band across the full length. Test distinct smoked and clear sections based on the observed inner reversing and outer segments. Retain AD red cover for this comparison.
+
+AF rear crop 26.564, full Lab rear 26.350 over 259676 pixels with 18343 above 80. Different materials on the same object export as numbered nodes such as Clear_strip_1. Normalize their names and split the lens at the angular division. motion.mjs checks that both the inner and outer sections exist. AF passes 721 samples at 79 batches and 405032 triangles. New rear and oblique renders show the optics leaving with the hatch, still missing the hatch struts and inner liner. Plate text is excluded by prepare.mjs. The open version is a mechanical diagnostic.

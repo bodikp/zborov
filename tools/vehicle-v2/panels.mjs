@@ -25,6 +25,8 @@ const leftEdge=([x,y])=>x+Math.max(.826,.826+.45*(y-.315),.977+.9*(y-.693));
 const rightEdge=([x,y])=>.799-.28*Math.max(0,y-.733)-x;
 const divider=([x,y])=>x+.284+.05*(y-.37)+.144*Math.max(0,y-.97);
 const hatchSide=([,y,z])=>.578+.28*(y-.81)-Math.abs(z);
+// The optical partition follows the measured lamp angle at its own depth.
+const lampSplit=([x,y,z])=>.46+.405*(y-.852)-Math.atan2(Math.abs(z)-.4,-x-1.525);
 const sideGlass=/^(Side_glass|Side_glass_seal|Pillar_trim|Waist_seal|Window_return|Door_cut)$/;
 const latch=/^(Armrest|Door_pull|Release_recess|Release_lever|Door_bin|Mirror_glass|Mirror_cap|Mirror_base|Mirror_foot|Door_handle|Handle_pocket)$/;
 const hatchTrim=/^(Backlight|Backlight_seal|Spoiler_return|Spoiler_end|Centre_brake_light|Wiper_arm|Wiper_blade|Wiper_pivot|Model_lettering|Tailgate_reveal)$/;
@@ -55,7 +57,7 @@ export function panels(name,tri,emit) {
   }else if(sideGlass.test(name)||latch.test(name)){
     divide(tri);
   }else if(name==='Tailgate'||tailLens.test(name)){
-    const [a,b]=splitFace(tri,hatchSide);
+    const [a,b]=splitFace(tri,name==='Tailgate'?hatchSide:lampSplit);
     send(a,hatch);send(b);
   }else if(hatchTrim.test(name)||(/^Badge/.test(name)&&tri[0][0]<0)){
     send(tri,hatch);

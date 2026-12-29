@@ -30,7 +30,15 @@ assert.equal(state.size,6);
 function angles(t){drive(t);return wheels.map(w=>w.joint.rotation.z)}
 assert.deepEqual(angles(40),angles(42));
 assert.ok(angles(38)[0]>angles(32)[0]);
-const paint=body.children.find(m=>m.material.name==='enamel').material;
+// GLTFLoader splits multi-material lenses into numbered meshes. The inner
+// portions must still leave with the hatch, and the outer pieces must stay.
+for(const name of ['clear optic','reverse diffuser']){
+  const pieces=body.children.filter(m=>m.material?.name===name);
+  if(!pieces.length)continue;
+  assert.ok(pieces.some(m=>m.userData.joint.startsWith('Hatch:')),name);
+  assert.ok(pieces.some(m=>m.userData.joint===''),name);
+}
+const paint=body.children.find(m=>m.material?.name==='enamel').material;
 kit.finish(0,0,{paint:'#552266',trim:'#678abc'});
 assert.equal(paint.color.getHexString(),'552266');
 kit.finish();

@@ -24,7 +24,7 @@ export function prepare(scene) {
   }
   scene.traverse(mesh=>{
     if(!mesh.isMesh)return;
-    const name=mesh.name.replace(/\d+$/,'');
+    const name=mesh.name.replace(/_?\d+$/,'');
     if(name==='Specimen_registration')return;
     const source=mesh.material;
     if(!materials.has(source)){

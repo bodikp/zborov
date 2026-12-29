@@ -83,3 +83,9 @@ The fixed mask includes missed car pixels. Neither result beats the earlier cont
 The near rear lamp crop dropped from 36.35 to 27.55 on a 0–255 scale. The full rear view has 259685 shared car pixels, MAE 26.426 and 18397 pixels above 80 at Lab size. E04s had 19690 above 80. This uses the fit photo. It establishes neither a held-out improvement nor a native-resolution win. The lower strip remains too uniform. The optical centre lacks bright points and depth. The front sleeve trial was rejected.
 
 The four reflection panels are inspection renders at 45°, 90°, 135° and 315° azimuth. They use a procedural stripe pattern for direct rays on the paint. No paint texture or projected photograph goes into the model.
+
+### E04v · Segmented reversing light
+
+[Fixed crop and residuals](comparisons/E04v-lamp.jpg) · [Open hatch](comparisons/E04v-open.jpg)
+
+Segmenting the diffuser takes the local error from 27.55 to 26.56. The central white portions now align better, though their intensity and red reflector structure still differ. The 850 × 568 rear error is 26.350, against 27.110 on AB. Verify the next candidate at native size before comparing against V1.
