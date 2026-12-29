@@ -1,4 +1,4 @@
-"""Compare a cleaned RGBA target with an unwarped Cycles cutout at the camera grid."""
+"""Compare a cleaned RGBA target or traced photo with an unwarped Cycles cutout at the camera grid."""
 import argparse
 from pathlib import Path
 
@@ -11,25 +11,43 @@ parser.add_argument("render", type=Path)
 parser.add_argument("board", type=Path)
 parser.add_argument("--outline", type=Path,
                     help="Same-size vehicle-pixels error PNG, for an opaque background render")
+parser.add_argument("--crop-origin", type=int, nargs=2, metavar=("LEFT", "TOP"),
+                    help="Offset of a native render region in the full target and outline. Measurements are local.")
 parser.add_argument("--region", nargs=5, action="append", default=[],
                     metavar=("NAME", "X", "Y", "WIDTH", "HEIGHT"),
                     help="Measure a fixed rectangle in render pixels, repeatable")
 args = parser.parse_args()
 target, render = (Image.open(path) for path in (args.target, args.render))
-if target.mode != "RGBA":
-    parser.error("The cleaned target needs an alpha channel")
-if args.outline:
-    outline = Image.open(args.outline)
+outline = Image.open(args.outline) if args.outline else None
+if args.crop_origin:
+    x, y = args.crop_origin
+    if min(x, y) < 0 or x + render.width > target.width or y + render.height > target.height:
+        parser.error("Render region outside the target")
+    box = (x, y, x + render.width, y + render.height)
+    if outline is not None:
+        if outline.size != target.size:
+            parser.error("Use a full-size outline with the native target")
+        outline = outline.crop(box)
+    target = target.crop(box)
+if outline is not None:
     if outline.mode != "RGBA" or outline.size != render.size:
         parser.error("Use a vehicle-pixels outline on the render's pixel grid")
     # Red channels 47 and 255 denote common and mesh-only pixels.
     # Both transparent pixels and cyan pixels lie outside the model.
     rgba = np.asarray(outline)
+    if target.mode != "RGBA":
+        if target.size != render.size:
+            parser.error("A traced photo must match the outline resolution")
+        traced = (rgba[:, :, 3] == 255) & np.isin(rgba[:, :, 0], [0, 47])
+        target = target.convert("RGBA")
+        target.putalpha(Image.fromarray(traced.astype(np.uint8) * 255))
     visible = (rgba[:, :, 3] == 255) & np.isin(rgba[:, :, 0], [47, 255])
     render = render.convert("RGBA")
     render.putalpha(Image.fromarray(visible.astype(np.uint8) * 255))
 elif render.mode != "RGBA":
     parser.error("Pass a cutout with alpha or supply --outline")
+if target.mode != "RGBA":
+    parser.error("Use a cleaned target with alpha or supply a traced --outline")
 if abs((target.width / target.height) / (render.width / render.height) - 1) > .005:
     parser.error("Expected matching full-frame proportions")
 target = target.resize(render.size, Image.Resampling.LANCZOS)

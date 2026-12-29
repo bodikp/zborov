@@ -16,6 +16,8 @@ choice = parser.add_mutually_exclusive_group(required=True)
 choice.add_argument("--camera", help="Asset-local camera ID from cameras.json")
 choice.add_argument("--frame", choices=["ro", "victoria", "side", "rear", "front", "rejha"], help="Legacy single-pose file")
 parser.add_argument("--native",action="store_true",help="Use the original image pixel grid")
+parser.add_argument("--region", type=int, nargs=4, metavar=("LEFT", "TOP", "WIDTH", "HEIGHT"),
+                    help="Render just this rectangle on the selected pixel grid without moving the camera")
 parser.add_argument("--cutout", action="store_true", help="Transparent background with road lighting retained")
 parser.add_argument("--paint",help="Six-digit sRGB enamel colour for this camera")
 parser.add_argument("--samples", type=int, default=48)
@@ -189,6 +191,20 @@ if args.native:
         scene.render.pixel_aspect_y=1.
 scene.render.resolution_percentage = 100
 scene.render.filepath = str(args.output.resolve())
+w, h = scene.render.resolution_x, scene.render.resolution_y
+if args.region:
+    x, y, rw, rh = args.region
+    if min(x, y) < 0 or min(rw, rh) <= 0 or x + rw > w or y + rh > h:
+        parser.error("Region outside the selected frame")
+    # Cycles truncates normalized borders to integer pixels. Stay inside
+    # each pixel to avoid rounding down at the bottom and right edges.
+    scene.render.use_border = True
+    scene.render.use_crop_to_border = True
+    scene.render.border_min_x = (x + .25) / w
+    scene.render.border_max_x = min(1, (x + rw + .25) / w)
+    scene.render.border_min_y = (h - y - rh + .25) / h
+    scene.render.border_max_y = min(1, (h - y + .25) / h)
+    w, h = rw, rh
 if not args.oidn:
     bpy.ops.render.render(write_still=True)
 else:
@@ -213,7 +229,6 @@ else:
                              ("normal", "Denoising Normal")]:
             scene.node_tree.links.new(layer.outputs[socket], files.file_slots.new(name))
         bpy.ops.render.render()
-        w, h = scene.render.resolution_x, scene.render.resolution_y
         rgba = np.empty((h, w, 4), dtype=np.float32)
         for name in ["normal", "albedo", "color"]:
             image = bpy.data.images.load(str(folder / (name + "0001.exr")))

@@ -154,3 +154,44 @@ Use `node tools/compare-vehicle-errors.mjs BEFORE AFTER --fixed-outline LS-GOLF-
 | Rear wheel | 27.85 | 24.50 | 16.3% → 14.5% |
 
 The reflection is still too smooth, the roof and lower window edges are visibly offset and the front wheel lacks the photographed tread highlight. The card is lighting for the registered comparison in Cycles. Moving cars use their scene environment. These numbers do not measure the white Golf or establish the correct geometry of the lamps.
+
+## 92944061 — Window edges and mirror housing
+
+The reviewer flagged the bright double outlines near the top of the side glass and the displaced mirror. I tested changes on both sides of the actual moving doors, with the same mesh parameters for all three views. The original dark Rome car and the two white-car views retain their respective glazing and wheel options. Camera and light stayed fixed.
+
+### Faster checks
+
+Use `--native --region LEFT TOP WIDTH HEIGHT` with `tools/render-vehicle-match.py` to render only a rectangle at the original camera scale. The origin is the top left. This reduces the three renders from 32.65 million pixels to 4.07 million before denoising. It does not change the lens, principal point or pose. Give the measured area some padding because denoising near a cropped edge may differ. Keep full frames for Lab comparisons.
+
+| View | Render rectangle | Window area | Mirror | Upper edge |
+| --- | --- | --- | --- | --- |
+| Rome | 960 475 2016 640 | 120 82 1710 420 | 1440 330 400 230 | 275 75 800 110 |
+| White front | 310 300 1190 960 | 60 90 1020 770 | 580 565 525 350 | 155 50 730 140 |
+| White rear | 2200 300 1800 910 | 130 100 1370 620 | 1405 445 360 300 | 145 75 920 140 |
+
+The three measurement boxes are relative to the render rectangle. Means use the original JPEGs and the intersection of the previous and trial hit masks. These are diagnostic crops with different boundaries from the glazing table above.
+
+### Trial A
+
+Increase the frame return at the centre pillar from 3.5% to 11.2% of the window section, lean the centre pillar rearward by another 51 mm at the top, add a weatherstrip and move the mirror forward 74 mm. The Rome upper edge improved from 80.12 to 70.55. The front and rear upper edges worsened from 28.72 to 43.17 and from 53.85 to 65.88 respectively. Front silhouette disagreements increased by 3,389 and rear by 2,602. Reject this shape. The strong upper-edge change fits one photograph at the expense of both other views.
+
+An unchanged Rome mirror control used `--region 2400 805 400 230` with three samples and the same OIDN guides as the full image. Over this entire rectangle, including the margins, the photo error measured 63.82 cropped and 63.74 full. The two renders themselves differ by 1.39 per channel on average. Cropping is suitable for screening, with limited precision around highlights and edges.
+
+### Trial B
+
+Move the mirrors forward 57 mm, reduce the housing half-width from 154 to 131 mm, reshape the triangular mount, reduce the pillar lean change to 31 mm and the frame return to 4.3%. Retain a polished outer strip only on the dark trim. The mirror fit still conflicts across views.
+
+| Mirror box | Previous | Trial A | Trial B |
+| --- | ---: | ---: | ---: |
+| Rome | 59.82 | 56.94 | 54.36 |
+| White front | 29.13 | 31.76 | 33.39 |
+| White rear | 41.26 | 41.01 | 48.78 |
+
+The white rear baseline is 41.10 on A's common pixels and 41.26 on B's. Trial B still adds 224, 935 and 15 silhouette disagreements in the front, rear and profile views. Reject B too. Keep the previous geometry and all three Lab maps. The Rome plot shows a continuous orange band above the roof. Moving the glass edge alone cannot fix the outside contour. Check the body height and camera registration together before changing the window frame again.
+
+For a diagnostic board from an original JPEG, supply the native trace matching that render. The red and cyan pixels show excess and missing geometry. Grey shows mean absolute RGB difference in the overlap.
+
+```sh
+python tools/compare-vehicle-cutout.py "$ROME_JPEG" profile-region.png board.png \
+  --outline native/profile-error.png --crop-origin 960 475 --region mirror 1440 330 400 230
+```
