@@ -8,7 +8,7 @@
 
 [Site layout](.agents/skills/world-building/layout.md#asset-lab) · [Files and scope](.agents/skills/world-building/layout.md) · [Record schemas](.agents/skills/world-building/schemas/) · [Slovakia](places/sk/README.md) · [Current visits](worlds/README.md) · [Build and publish](.agents/skills/world-building/publishing.md)
 
-[Evidence collections](evidence/README.md) · [Places](places/sk/README.md) · [Shared assets](assets/README.md) · [Asset reviews](asset-reviews.md) ([Lab](https://zborov-lab.bodikp.chatgpt.site/reviews.html)) · [Vehicle realism retrospective](docs/retrospectives/vehicle-retrospective.md) · [Lab scenes](scenes/README.md) · [Visitor worlds](worlds/README.md)
+[Evidence collections](evidence/README.md) · [Places](places/sk/README.md) · [Shared assets](assets/README.md) · [Asset reviews](asset-reviews.md) ([Lab](https://zborov-lab.bodikp.chatgpt.site/reviews.html)) · [Vehicle realism retrospective](docs/retrospectives/vehicle-retrospective.md) · [Vehicle realism v2](docs/experiments/vehicle-realism-v2/README.md) · [Lab scenes](scenes/README.md) · [Visitor worlds](worlds/README.md)
 
 [Zborov evidence](places/sk/localities/zborov/periods.md) · [Košice Old Town](evidence/collections/kosice/README.md) · [Visitor integration and module boundaries](.agents/skills/world-building/assembly.md#visitor-integration)
 

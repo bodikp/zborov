@@ -4,7 +4,7 @@
 
 We wanted a five-door Golf that could turn a corner in Zborov, change colour and open its doors while still looking right from the pavement. We spent roughly seven hours trying to get there. The most revealing failure was visible in a single image. The headlight nearest the camera looked increasingly convincing. Its mirrored counterpart still projected as a bright triangle where the photograph showed a thin, dark edge.
 
-[Golf review](../../assets/object/vehicle/golf/review.md) · [Experiment log](../../assets/object/vehicle/golf/experiments.md) · [Photographic evidence](../../assets/object/vehicle/golf/evidence.json) · [Reproduction guide](../../tools/vehicle-depth.md)
+[V2 experiment plan](../experiments/vehicle-realism-v2/plan.md) · [Golf review](../../assets/object/vehicle/golf/review.md) · [Experiment log](../../assets/object/vehicle/golf/experiments.md) · [Photographic evidence](../../assets/object/vehicle/golf/evidence.json) · [Reproduction guide](../../tools/vehicle-depth.md)
 
 ## Where progress slowed
 
