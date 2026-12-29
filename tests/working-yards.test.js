@@ -54,6 +54,27 @@ test('access can turn around a range, never through a water reservation',()=>{
   assert.equal(choose(lot,'barn',0,{width:8,depth:6,parts:{}}),Math.PI)
 })
 
+test('nominal rut spacing matches the iron rims in the registered village frame',async()=>{
+  const {vehicle}=await import('../assets/vehicles/transport.js')
+  const {Vector3}=await import('three')
+  const {rutOffset}=await import('../packages/world/roads.js')
+  const {at}=await import('../packages/world/atlas.js')
+  const wagon=vehicle('wagon'),v=new Vector3()
+  const contacts=[[],[]]
+  wagon.updateMatrixWorld(true)
+  wagon.traverse(o=>{
+    if(!o.isMesh)return
+    const p=o.geometry.attributes.position
+    for(let i=0;i<p.count;i++){
+      v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld)
+      if(v.y<.002&&Math.abs(v.z)>.2)contacts[Number(v.z>0)].push(v.z)
+    }
+  })
+  const [left,right]=contacts.map(z=>(Math.min(...z)+Math.max(...z))/2)
+  const [x,z]=at(0,-rutOffset),[X,Z]=at(0,rutOffset)
+  assert(Math.abs(right-left-Math.hypot(X-x,Z-z))<.001)
+})
+
 test('wheel wear fades on sharp bends but continues at collinear joins',async()=>{
   const {roadField}=await import('../packages/world/roads.js')
   const field=roadField()

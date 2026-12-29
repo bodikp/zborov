@@ -1,3 +1,5 @@
+import {wagonTrack} from '../../assets/vehicles/types.js'
+import {k as gridScaleSquared} from './atlas.js'
 import {tarVariation} from './streetFinish.js'
 import * as T from 'three'
 // E to W. Small lateral shifts come from the two paint edges on BARDEJOV 2-3.
@@ -84,6 +86,8 @@ function fadeTrackJoins(data,w,h){
    }
  }
 }
+// The road field is in survey coordinates. The vehicle is in world metres.
+export const rutOffset=wagonTrack*Math.sqrt(gridScaleSquared)/2
 export const streetShader=`
  vec4 roadData=texture2D(roadField,tc);
  float edgeM=roadData.r*6.7105263-2.;
@@ -119,27 +123,41 @@ export const streetShader=`
  tar=mix(tar,vec3(.59,.60,.562)*(.79+.26*trackNoise+.24*grain),paint*(.65+.21*scuff+.19*grain+.12*trackNoise));
  // Wide unsurfaced roads carry broken pairs of wheel marks. Leave
  // footpaths untracked and filter the groove edges at grazing angles.
- float cart=smoothstep(.24,.30,roadData.a)*(1.-paved)*spread*roadData.b;
- cart*=smoothstep(.19,.76,traffic+.36*(trackNoise-.5));
- float groove=abs(abs(lat+.38*(thing-.5)+.44*(traffic-.5))-.79+.08*(trackNoise-.5));
- // Ground compaction varies independently along the wheel paths.
- float looseSoil=smoothstep(.27,.71,scuff+.33*(micro-.5));
- float worn=cart*mix(.28+.72*looseSoil,1.,currentSurvey);
- float track=(1.-smoothstep(.03,.24+trackWidth,groove))*worn;
- float lip=(1.-smoothstep(.02,.085+trackWidth,abs(groove-.17)))*worn;
- vec3 dustRoad=mix(c*vec3(1.17,1.12,1.05),vec3(.25,.194,.131),.35)*(.78+.24*thing+.25*trackNoise+.15*grain+.38*tarChip);
- dustRoad*=1.+(.14*lip-.39*track)*smoothstep(.12,.58,scuff+.29*trackNoise);
- // Vary compaction independently of wheel direction.
  float packedSoil=(1.-currentSurvey)*(1.-paved);
+ float cart=smoothstep(.24,.30,roadData.a)*packedSoil*roadData.b*smoothstep(-.25,.18,edgeM);
+ float drift=.38*(thing-.5)+.44*(traffic-.5);
+ float groove=abs(abs(lat+drift)-${rutOffset.toFixed(7)});
+ // A compacted stretch leaves less relief and less contrast. Small
+ // breaks in either wheel path follow local soil, including at junctions.
+ float looseSoil=smoothstep(.27,.71,scuff+.33*(micro-.5));
+ float worn=cart*smoothstep(.19,.76,traffic+.36*(trackNoise-.5))*(.28+.72*looseSoil);
+ float rutWidth=.135+.12*looseSoil;
+ float track=(1.-smoothstep(.03,rutWidth,groove))*worn;
+ float lip=(1.-smoothstep(.01,.093,abs(groove-.78*rutWidth)))*worn;
+ float rutHeight=.009*lip-.036*track;
+ vec3 dustRoad=mix(c*vec3(1.17,1.12,1.05),vec3(.25,.194,.131),.35)*(.78+.24*thing+.25*trackNoise+.15*grain+.38*tarChip);
+ dustRoad*=1.+(.14*lip-.46*track)*spread;
+ // Vary compaction independently of wheel direction.
  float damp=1.-smoothstep(.21,.56,.54*thing+.27*traffic+.19*trackNoise);
  dustRoad*=1.+packedSoil*(.58*tarChip+.32*(scuff-.5)-.34*damp);
- float crown=(1.-smoothstep(.12,.68,abs(lat+.32*(thing-.5))))*cart;
+ // Exposed fines gather at the margins and on the raised lips. Use
+ // the same stochastic aggregate as the ground and fade it with distance.
+ float fines=enabled*clamp(grain26.b-.63,-.26,.26);
+ float gritBed=smoothstep(-.32,.12,edgeM)*clamp(.48+.45*looseSoil+.42*lip-.72*track,0.,1.);
+ dustRoad*=1.+packedSoil*gritBed*fines*1.8;
+ float crown=(1.-smoothstep(.12,.68,abs(lat+drift)))*cart*spread;
  float grassBreak=smoothstep(.31,.71,thing+.28*(scuff-.5)+.28*(traffic-.5));
- float medianWear=mix(crown*grassBreak*.56,.26*cart*(1.-smoothstep(.15,.68,abs(lat)))*smoothstep(.36,.73,thing),currentSurvey);
+ float medianWear=crown*grassBreak*(.92-.48*traffic);
  dustRoad=mix(dustRoad,garden,medianWear);
- float shoulder=1.-smoothstep(-.12,.62,edgeM);
+ // On a wide bed the distance between wheel and verge leaves room
+ // for islands of turf. Fade the extra width at joins and on paths.
+ float spare=clamp(edgeM+abs(lat)-2.,0.,.98)*cart;
+ float overgrowth=smoothstep(.26,.73,.55*thing+.45*micro+.38*(scuff-.5));
+ float shoulder=1.-smoothstep(-.12,.62+spare*(.31+1.16*overgrowth),edgeM);
+ float marginGravel=spare*smoothstep(1.18,1.68,abs(lat))*smoothstep(.04,.39,edgeM);
+ dustRoad*=1.+marginGravel*(1.45*fines-.36*damp+.31*(trackNoise-.5));
  float tufts=smoothstep(.39,.72,scuff+.38*(thing-.5)+.38*(micro-.5));
- dustRoad=mix(dustRoad,garden,packedSoil*shoulder*tufts*.74);
+ dustRoad=mix(dustRoad,garden,packedSoil*shoulder*tufts*(.74+.24*overgrowth));
  // Keep broad crop colour visible through the near grass grain. The
  // modern mask uses this channel for hard surfaces instead.
  vec3 fieldTone=mix(vec3(.054,.098,.025),vec3(.28,.199,.078),zmap.b);

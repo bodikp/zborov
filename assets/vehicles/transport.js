@@ -1,5 +1,5 @@
 import {grain} from './grain.js';
-import {types} from './types.js';
+import {types,wagonTrack} from './types.js';
 import {buildVehicle} from './workshop.js';
 import {wheelId,fleet, motorVehicle} from './fleet.js';
 import * as T from 'three';
@@ -113,11 +113,11 @@ export function vehicle(key,animate=false){
   }
   if(key==='wagon'||key==='handcart'){
     const big=key==='wagon', L=big?1.56:.66, B=big?.46:.33, H=big?.72:.49;
+    const track=big?wagonTrack/2:B+.175;
     // Place the cart axle ahead of the box centre. The unloaded shafts
     // then counterbalance less of the bed resting on the rear feet.
     const axles=big?[[-1,.51],[1,.41]]:[[.102,.356]];
     for(const [x,r] of axles){
-      const track=big?.815:B+.175;
       section=big&&x===1?'axle':'';
       rod([x,r,-track],[x,r,track],.035);
       board([x,r+.05,-B-.05],[x,r+.05,B+.05],.108,.108);
@@ -131,7 +131,7 @@ export function vehicle(key,animate=false){
     }
     // Bound ends on the cross bolsters and exposed cotters at the hub.
     for(const [x,r] of axles)for(const s of sides){
-      const z=s*(big?.815:B+.175);
+      const z=s*track;
       section=wheelId(x,r,z);
       rod([x,r-.029,z+s*.127],[x,r+.042,z+s*.127],.005,steel);
       oval([x,r+.037,z+s*.127],.009,.009,.006,iron);

@@ -475,10 +475,7 @@ export function villageGround(maps,mask){
  normal=normalize(mix(normal,normalize(mat3(viewMatrix)*vRawN),smoothstep(.22,.35,maskRoad.r)*(.67+.3*maskRoad.a)));
  // Surface-gradient bump mapping in view space. Stay on the surveyed
  // mesh and fade subpixel relief independently of its physical height.
- float cartBed=smoothstep(.24,.30,roadData.a)*roadData.b*smoothstep(-.25,.18,edgeM);
- float furrow=(1.-smoothstep(.035,.24,groove))*(.25+.75*looseSoil);
- float rutHeight=cartBed*(.009*(1.-smoothstep(.018,.095,abs(groove-.18)))-.036*furrow);
- float relief=rutHeight+.018*smoothstep(-.45,.25,edgeM)*(trackNoise-.5)
+ float relief=rutHeight+.014*fines*gritBed+.018*smoothstep(-.45,.25,edgeM)*(trackNoise-.5)
    +(.038*(scuff-.5)+.021*(trackNoise-.5))*(silt+.4*scour);
  vec3 dxView=dFdx(-vViewPosition), dzView=dFdy(-vViewPosition);
  vec3 alongView=cross(dzView,normal), acrossView=cross(normal,dxView);
