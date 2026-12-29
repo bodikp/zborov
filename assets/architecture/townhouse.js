@@ -1,3 +1,4 @@
+import {displayDepth,shopDisplay} from './shop-display.js';
 import {numberPlate,tradeSign} from './street-details.js';
 import {reveals,curtains} from './reveals.js';
 import {wall,elevation,hip,turn} from './stonework.js';
@@ -211,11 +212,15 @@ export function buildFront(batch,spec){
   const inset=a.recessed&&!a.passage;
   const depth=inset?.32:0;
   const lining=inset?elevation(batch,(u,y,z)=>point(u,y,z-depth)):f;
-  const retail=inset&&a.shop&&!a.arcade&&!a.portal&&!a.archBays&&a.shops!==0;
+  const retail=!!(inset&&a.shop&&a.shops!==0&&d>displayDepth);
+  a.displayCase=retail;
   const shopHoles=[];
   if(a.passage)carriageway(batch,f,a);
   else{
-    box('render',paint,w/2,h/2,-(d+depth)/2,w,h,d-depth);
+    if(retail){
+      box('render',paint,w/2,g/2,-(d+displayDepth)/2,w,g,d-displayDepth);
+      box('render',paint,w/2,(h+g)/2,-(d+depth)/2,w,h-g,d-depth);
+    }else box('render',paint,w/2,h/2,-(d+depth)/2,w,h,d-depth);
     if(inset&&!retail)reveals(f,paint,w,0,g,depth,[]);
     if(!retail)box('bandStone',0x9b9180,w/2,.34,.02,w,.68,.21);
   }
@@ -298,7 +303,16 @@ export function buildFront(batch,spec){
     const door=i===Math.floor(openings/2),ww=Math.min(stride*.76,3.45);
     if(a.arcade||a.archBays?.includes(i)){
       const hh=g-.46,rise=Math.min(ww*.47,hh*.34),c=a.joinery??iron;
-      f.arch(door?'boards':'glass',door?0x513429:0x415157,x,.045,.085,ww,hh,rise,.195,trim,false);
+      if(retail&&!door){
+        const spring=hh-rise;
+        shopHoles.push({x,y:spring/2,w:ww,h:spring});
+        shopDisplay(batch,f,x,ww,spring,false,seed+i);
+        f.arch('glazing',0x414f52,x,.045,.085,ww,hh,rise,.195,trim,false);
+        // The fanlight has a dark lining above the display ceiling.
+        f.arch('glass',0x374549,x,spring,.035,ww,rise+.045,rise,0,trim,false);
+        box('joinery',c,x,spring*.073,.11,ww,spring*.146,.12);
+        box('bandStone',trim,x,.055,.162,ww+.13,.11,.35);
+      }else f.arch(door?'boards':'glass',door?0x513429:0x415157,x,.045,.085,ww,hh,rise,.195,trim,false);
       box('joinery',c,x,hh-rise,.16,ww,.111,.148);
       for(const side of [-1,1]){
         box('bandStone',trim,x+side*(ww/2+.085),hh-rise,.16,.32,.14,.36);
@@ -327,9 +341,14 @@ export function buildFront(batch,spec){
     }else if(a.shop){
       const hh=g-.96;
       const shop=retail?lining:f;
-      if(retail)shopHoles.push({x,y:hh/2,w:ww+.12,h:hh});
-      shop.box('joinery',shadow,x,hh*.5,.09,ww+.24,hh,.22);
-      for(const k of [-1,1]){
+      if(retail){
+        shopHoles.push({x,y:hh/2,w:ww+.12,h:hh});
+        shopDisplay(batch,f,x,ww,hh,door,seed+i);
+        shop.box('joinery',shadow,x,hh*.968,.208,ww,.068*hh,.115);
+      }else{
+        shop.box('joinery',shadow,x,hh*.5,.09,ww+.24,hh,.22);
+      }
+      if(!retail)for(const k of [-1,1]){
         shop.pane('glass',door?0x303c40:0x435050,x+k*ww*.24,hh*.54,.211,ww*.45,hh*.8);
         shop.pane('glass',0x6c7877,x+k*ww*.24,hh*.83,.22,ww*.45,hh*.15);
       }
@@ -352,7 +371,7 @@ export function buildFront(batch,spec){
         if(door){
           shop.box('metal',0xb19662,x+s*.12,1.24,.31,.041,.61,.083);
           shop.box('joinery',frame,u,.65,.235,ww*.48,.08,.09);
-        }else{
+        }else if(!retail){
           shop.pane('glass',0x79827e,u,.72,.224,ww*.445,.46);
           if(seed%3)for(let j=0;j<3;j++){
             const h=.2+.09*((seed+i+j)%4);
@@ -365,7 +384,7 @@ export function buildFront(batch,spec){
       const sign=a.shopSigns??(inset?[0x334d43,0x71392c,0x29343f,0x847352,0x473735][seed%5]:seed%2?0x365348:0x764935);
       if(!door||!a.doorFrame)box('boards',sign,x,hh+.29,.17,ww+.34,.48,.24);
       if(inset){
-        shop.pane('glazing',0x89989a,x,hh*.54,.278,ww*.94,hh*.795);
+        shop.pane('glazing',retail?0x414f52:0x89989a,x,hh*.54,.278,ww*.94,hh*.795);
         if(door)box('bandStone',0x908477,x,.072,.31,ww+.13,.051,.59);
       }
       if(a.awning&&!door){
@@ -386,7 +405,7 @@ export function buildFront(batch,spec){
       box('metal',0x524a43,x,v,.29,.137,.048,.226);
   }
   if(retail){
-    reveals(f,paint,w,0,g,depth,shopHoles);
+    reveals(f,paint,w,0,g,displayDepth,shopHoles);
     let start=0;
     for(const hole of [...shopHoles,{x:w,w:0}]){
       const end=hole.x-hole.w/2;

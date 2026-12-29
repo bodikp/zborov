@@ -105,11 +105,12 @@ export function streetView(canvas,onLoss,{compose,centre,lights=[],staticShadows
     daylight.focus(focus?.centre??centre,focus?.radius);
     currentFocus=focus;
   }
+  const reduced=model.animate&&matchMedia('(prefers-reduced-motion: reduce)');
   let dirty=false;
   function draw(){dirty=true;schedule()}
   function schedule(){
     if(canvas.hidden||frame)return;
-    frame=requestAnimationFrame(()=>{
+    frame=requestAnimationFrame(now=>{
       frame=null;
       if(canvas.hidden||disposed)return;
       if(fence){
@@ -126,9 +127,10 @@ export function streetView(canvas,onLoss,{compose,centre,lights=[],staticShadows
       reflect();
       focusShadow();
       model.foliage?.select(camera);
-      const {refining}=view.draw({resume:!dirty,before:effect?.capture});
+      const moving=!settings.software&&model.animate&&!reduced.matches&&model.animate(camera,now*.001);
+      const {refining}=view.draw({resume:!dirty&&!moving,before:effect?.capture});
       dirty=false;
-      if(refining)schedule();
+      if(refining||moving)schedule();
       if(sky)fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
     });
   }

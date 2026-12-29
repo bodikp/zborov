@@ -33,3 +33,11 @@ In the extension, compare 10 from (110, 1.38, 185) toward (89, 6.29, 191) at 54�
 At the Lower Gate, check the open cut and handrails from (94, 1.56, 132.55) looking down the stairs. The dark landing is speculative. At Immaculata the iron fence reads well from the south, but the simplified figures and shaft ornament do not withstand a close look. At the Singing Fountain the broken arcs still look too regular against KE-WM-198028134. Draft Cycles crops omitted distant layers, including the square at the fountain. They cannot establish ground continuity or independent realism.
 
 The initial terrace at 104 obstructed the viewpoint for 106. Removing its northern table cleared the eight viewpoint positions and the bidirectional route test. Chromium with SwiftShader at 740 × 480 submitted a visitor frame and switched flight, walking and lighting in the light profile. Hardware reflections, device performance, unrestricted crossings and independent photo parity remain unverified.
+
+## Shop depth and garden details · builder inspection
+
+Compare Hlavná 13 from (120, 1.65, 145) toward (125, 1.76, 141) at 52° vertical FOV, then from (119, 1.65, 141) toward (124.6, 1.66, 139) at 39°. The old opaque backing hid the space behind the window. The prints and the inner door now move relative to the outer frame. The 1.58 m recess, books, vessels, prints and lights are illustrative. The framing, awning and division of bays still need closer comparison with the [street evidence](../../../../places/sk/localities/kosice/hlavna.md).
+
+From (−52, 2.11, −270) toward (−58.67, 6.32, −289.64) at 59°, compare KE-WM-11238847 and KE-WM-198024957. The path meets a closed two-leaf gate. The gilded globe, scrolls and clustered reliefs read at a distance. Individual figures and stone profiles remain approximate. The Cycles crops omitted trees and distant context.
+
+The Singing Fountain uses KE-WM-198028129, 134 and 141 for the spray envelope. A WebGL check of the isolated garden showed different drops after 0.34 s and the same frame on returning to zero. The jets have one fixed operating pattern. Reduced motion and software profiles use a still. Check motion, reflections and frame time on hardware before scoring realism.

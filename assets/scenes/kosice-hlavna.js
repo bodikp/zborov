@@ -3,6 +3,7 @@ import {observed,mappedLevels} from '../../places/sk/localities/kosice/hlavna-fr
 import {streetBays,churchFront} from './kosice-bays.js';
 import {gatePaving,lowerGate} from './kosice-gate.js';
 import {immaculata} from './kosice-immaculata.js';
+import {fountainSpray} from '../architecture/fountain-spray.js';
 import {seats,canopy} from '../architecture/cafe.js';
 import {shopWindows} from './hlavna.js';
 import {weathered} from '../architecture/wall-weathering.js';
@@ -64,7 +65,7 @@ function surface(b,line,mat,tint,lift,level=false){
     b.quad('bandStone',0x988973,a,c,[c[0],c[1]-.48,c[2]],[a[0],a[1]-.48,a[2]]);
   }
 }
-function streets(b){
+function streets(b,spray){
   b.part('sk.kosice.hlavna.paving');
   for(const [start,end] of [[-860,-109],[91,370]]){
     for(let z=start;z<end;z+=2){
@@ -144,7 +145,7 @@ function streets(b){
       f.box('bandStone',0xc9bca7,w/2,i?streetLevel((z+Z)/2)+.23:.245,0,w+.1,i?.46:.565,.36);
     });
   }
-  singingFountain(b);
+  singingFountain(b,spray);
   gardens(b);
   terraces(b);
   b.part('sk.kosice.hlavna.paving');
@@ -209,7 +210,7 @@ function terraces(b){
 
 // A still summer display (KE-WM-198028129…141). The nozzle plate is level
 // even though the paving rises at the north end of the pool.
-function singingFountain(b){
+function singingFountain(b,spray){
   const point=wall(1.15,-108.66,-.32);
   const f=elevation(b,point);
   const water=.394;
@@ -219,33 +220,40 @@ function singingFountain(b){
     for(const s of [-1,1])f.box('metal',0x99acac,4.82*s,water+.024,i,.3,.06,.25);
   }
   for(let i=-4;i<=4;i++)f.box('metal',0x87918d,i,water+.034,0,.057,.045,20.24);
-  function jet(x,z,h,dx,dz,r){
+  function jet(x,z,h,dx,dz,r,centre=false){
     const [X,,Z]=point(x,0,z);
     turn(b,X,Z,[[water,.123],[water+.152,.09,0x465354,'metal'],[water+.18,.065,0x97ccd4,'glass']],8);
     // A thin, tapering parabolic stream, faceted so it catches side light.
     const p=(t,k)=>{
       const a=k*Math.PI/2,w=r*(1-.48*t);
-      return [x+t*dx+w*Math.cos(a),water+.18+4*t*(1-t)*h,z+t*dz+w*Math.sin(a)];
+      return [x+t*dx+w*Math.cos(a),water+.18*(1-t)+4*t*(1-t)*h,z+t*dz+w*Math.sin(a)];
     };
     for(let i=0;i<16;i++)for(let k=0;k<4;k++){
       const a=i/16,c=(i+1)/16;
       f.quad('glass',k%2?0xc2dbda:0x87b8c4,p(a,k),p(a,k+1),p(c,k+1),p(c,k));
     }
-    // Broken spray catches the light at the apex and fans out on
-    // descent. Stable sampling keeps the silhouette still during a walk.
+    // Use the same ballistic paths in the still and moving views.
     const seed=34*x+53*z+h;
-    for(let j=0;j<112;j++){
-      const t=(j+.5)/112,spread=(.04+t*t*.23)*Math.sqrt(h);
-      const [u,v,w]=p(t,j%4),a=seed+2.4*j;
-      const X=u+spread*Math.cos(a),Z=w+spread*Math.sin(a);
-      const Y=v+spread*Math.cos(23*a),r=.006+.011*(1+Math.sin(7*a))*.5;
-      const d=(s,k)=>[X+s*r+k*dx*.004,Y+k*(.028+.052*Math.abs(.5-t)),Z-s*r*Math.sin(a)];
-      f.quad('glass',j%4?0xd1e4e7:0x9bbac2,d(-1,0),d(0,1),d(1,0),d(0,-1));
+    const count=Math.ceil(54+28*h+(centre?74*h:0));
+    for(let j=0;j<count;j++){
+      const t=(j+.5)/count,a=seed+2.4*j;
+      const spread=(.08+(centre?.51:.34)*Math.abs(Math.sin(7*a)))*Math.sqrt(h);
+      const start=point(x+r*Math.sin(a),water+.18,z+r*Math.cos(a));
+      const end=point(x+dx+spread*Math.cos(a),water,z+dz+spread*Math.sin(a));
+      spray.drop(start,end,h*(1+.115*Math.cos(23*a)),t,(centre?.017:.009)+.008*Math.sin(7*a)**2,a,
+        j%4?0xd1e4e7:0x9bbac2);
     }
-    for(let j=0;j<18;j++){
-      const a=seed+2.4*j,k=.12+.073*Math.sin(4*a);
-      const drop=(s,t)=>[x+dx+k*Math.sin(a)+s*.033,water+.04+t*.093,z+dz+k*Math.cos(a)+s*.02];
-      f.quad('glass',0xd2ebe8,drop(-1,0),drop(0,1),drop(1,0),drop(0,-.36));
+    // Secondary splashes travel out from impact. The foam breaks up the
+    // reflection at impact while leaving the grilles visible.
+    for(let j=0;j<32;j++){
+      const a=seed+2.4*j,k=.16+.103*Math.sin(4*a);
+      const cx=x+dx,cz=z+dz;
+      const edge=(t,r)=>[cx+r*Math.cos(t),water+.017,cz+r*Math.sin(t)];
+      f.quad('glass',j%3?0xb5ced0:0x89aead,[cx,water+.018,cz],edge(a,k),
+        edge(a+.18,k*.97),edge(a+.34,k*.79));
+      const v=point(cx,water+.18,cz);
+      spray.drop(v,point(cx+2*k*Math.cos(a),water,cz+2*k*Math.sin(a)),.06+k*.36,
+        (j+.5)/32,.014,a,0xd9edec);
     }
   }
   b.part('sk.kosice.hlavna.fountain.0.spray');
@@ -254,7 +262,7 @@ function singingFountain(b){
     if(j%2===0)jet(s*2.9,j,2.8+.87*Math.cos(j*.59),-s*.79,.45,.043);
   }
   for(let i=-4;i<=4;i++){
-    jet(.05,i*2,6.65-Math.abs(i)*1.14,.25,.34,.079);
+    jet(.05,i*2,6.65-Math.abs(i)*1.14,.25,.34,.079,true);
     for(const s of [-1,1])jet(s*.91,i*2,4.3-Math.abs(i)*.7,s*.38,-.35,.047);
   }
 }
@@ -293,7 +301,12 @@ function gardens(b){
 }
 
 export function extendHlavna({layer,park,placed}){
-  layer('Hlavná · park',streets);
+  let spray;
+  const garden=layer('Hlavná · park',b=>{
+    spray=fountainSpray(b);
+    streets(b,spray);
+  });
+  spray.attach(garden);
   layer('Divadlo',buildTheatre).userData.assetId=theatreId;
   layer('Námestia',b=>{
     for(const {way,line,levels} of plan.context){

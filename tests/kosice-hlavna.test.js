@@ -145,6 +145,27 @@ test('the shop threshold and upper sash sit behind the wall face',async()=>{
   }finally{root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})}
 });
 
+test('street-facing panes reveal stock, a second entry and a solid back wall',async()=>{
+  const {construction}=await import('../assets/architecture/batch.js');
+  const {buildFront}=await import('../assets/architecture/townhouse.js');
+  const {shopWindows}=await import('../assets/scenes/hlavna.js');
+  const {Group,Raycaster}=await import('three');
+  const b=construction();
+  const front=buildFront(b,{line:[[0,0],[12,0]],type:'merchant',recessed:true,bays:4,shops:3,seed:2,base:.6});
+  shopWindows(b,front);
+  const root=b.finish(new Group());
+  try{
+    for(const [x,material] of [[1.42,'boards'],[5.62,'glass']]){
+      const hits=new Raycaster(new Vector3(x,front.base+1.62,3),new Vector3(0,0,-1)).intersectObject(root);
+      const [pane,stock]=hits;
+      assert.ok(pane.object.material.userData.windowPane&&pane.object.material.transparent);
+      assert.ok(stock.object.name.endsWith(' · '+material));
+      assert.ok(pane.point.z-stock.point.z>1);
+      assert.ok(hits.some(h=>h.object.name.endsWith(' · render')&&h.point.z<-1.5&&h.point.z>-1.7));
+    }
+  }finally{root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})}
+});
+
 test('paving is cut through to the Lower Gate treads and memorial crown reaches the mapped height',async()=>{
   const {construction}=await import('../assets/architecture/batch.js');
   const {gatePaving,lowerGate}=await import('../assets/scenes/kosice-gate.js');
@@ -173,4 +194,35 @@ test('both unnumbered church shells keep retail fittings off the entrance',()=>{
     assert.equal(spec.shop,false);
     assert.equal(spec.shops,0);
   }
+});
+
+test('spray moves as intact drops only when the fountain is visible nearby',async()=>{
+  const {Group,PerspectiveCamera,ShaderLib}=await import('three');
+  const {construction}=await import('../assets/architecture/batch.js');
+  const {fountainSpray}=await import('../assets/architecture/fountain-spray.js');
+  const batch=construction(),spray=fountainSpray(batch);
+  spray.drop([0,.574,0],[2,.394,0],3,.25,.015,1.6,0xd1e4e7);
+  const group=batch.finish(new Group()),mesh=group.children[0];
+  try{
+    spray.attach(group);
+    const paths=mesh.geometry.attributes.jetPath;
+    assert.equal(paths.count,4);
+    for(let i=0;i<paths.count;i++)assert.deepEqual(Array.from(paths.array.slice(i*4,i*4+4)),[2,3,0,.25]);
+    const shader={uniforms:{},vertexShader:ShaderLib.standard.vertexShader};
+    mesh.material.onBeforeCompile(shader);
+    assert.ok(shader.vertexShader.includes('transformed.xz+=jetPath.xz'));
+    const camera=new PerspectiveCamera(50,1,.1,500);
+    camera.position.set(0,2,12);
+    const {animate}=group.userData;
+    assert.equal(animate(camera,1.5),true);
+    assert.equal(shader.uniforms.jetTime.value,1.5);
+    camera.position.z=80;
+    assert.equal(animate(camera,2),false);
+    camera.position.z=-10;
+    assert.equal(animate(camera,3),false);
+    group.visible=false;
+    camera.position.z=10;
+    assert.equal(animate(camera,4),false);
+    assert.equal(shader.uniforms.jetTime.value,1.5);
+  }finally{mesh.geometry.dispose();mesh.material.dispose()}
 });
