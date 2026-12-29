@@ -159,6 +159,16 @@ Compared with 96872587, the same thirteen extended houses now group existing fro
 
 The returning independent reviewer preferred the breaks between rooms at `field-fork` and `west-bend`. At `fork-front` there is plaster between the surrounds and the porch still lines up with the path. The reviewer saw no new contact issue in `fork`, `new-turn` or `bend-yard`. Identical joinery and uniformly clean walls still give the houses away. This was a focused comparison. [R13](../../../../research/village/images.md#1944-to-1960) shows pairs around porches in 1944. The 1957 Bogliarka [PH-05](../../../../research/interiors/1900-1960.md#dated-photographs) shows a close pair at the gable with wider spacing along the side. Neither determines the layout of an individual 1955 property.
 
+### Six-light window finishes
+
+The 1957 photographs in [PH-05](../../../../research/interiors/1900-1960.md#dated-photographs) show dark openings in light walls at Bogliarka and light frames against logs at Cigeľka. They support a range of contrasts. The pigments, material choices and their frequency in Zborov are A1 inferences. [R13](../../../../research/village/images.md#1944-to-1960) helps with grouping at porches but does not resolve individual frame finishes.
+
+The [settlement palette](placements.json) uses one finish per house for inherited six-light windows. Of 201 houses, 142 received painted timber and 50 oak. Nine kept their existing oak profiles. All 30 service buildings kept their original specifications. Compared with the previous window grouping pass, all 231 template and bay assignments and 302 approaches matched. The village walk passed 12,656 steps and 34 full routes. The [elevation test](../../../../tests/architecture.test.js) compares each quad before and after and checks that a dated frame takes precedence.
+
+The independent reviewer compared seven 640 × 400 Three.js visitor views with earlier stills. The window surrounds at `side-yard` now separate clearly from the oak bars. The near pair at `field-fork` holds its grid, while the far pair reads as dark openings. Near panes remained legible at `east-bend`, `fork-front` and `north-track`. The tall lights on `duklianska` kept their original shape. Controls for the fork and `new-turn` came from ee8ad4cc. The other controls also predate the fence changes. All predate the castle planting changes.
+
+At `new-turn` the reviewer saw the grey bars disappear into the glass on the shaded timber gable. The lighter grey applies to all 29 houses with that finish. On a second visit the reviewer could count the six panes in both gable windows and found no loss of contrast at `north-track`. Those two frames were the extent of the follow-up. The even plaster remains visible across broad walls. These stills do not establish a new village score.
+
 ### Partial yard fences
 
 At f6ae07e0 the reviewer spotted a freestanding four-bay fence in `bend-yard` beside H232. It stopped halfway along the side of the plot, with nothing across the opening. The [yard builder](../../../../assets/architecture/yards.js) now keeps a lone run if it spans more than half that side. Shorter runs can still frame openings together. This threshold is a visual inference. The aerial mosaic cannot establish which individual yards were fenced.

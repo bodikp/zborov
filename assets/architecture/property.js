@@ -1,6 +1,7 @@
 // Inference is a fallback. A dated survey may provide a template, surface
 // changes or pigment without having to take over the whole building.
-import {chooseFamily,resolveHouse} from './resolve.js';
+import {residentialFinish} from '../materials/residential.js';
+import {chooseFamily,resolveHouse,sample} from './resolve.js';
 import {fitRing} from './sites.js';
 import {buildHouse} from './house.js';
 
@@ -13,6 +14,19 @@ export function resolveProperty({id,year,width,depth,eave,tag,hip,end,sampledTon
     house.origin.wallTone=fit.source;
   }
   return house;
+}
+
+// Pane divisions belong to the plan. A settlement can supply an inferred
+// finish for the whole house without overriding a dated replacement.
+export function applySashPalette(house,palette){
+  const {parts,origin,id}=house;
+  const choices=palette?.[parts.wall];
+  if(!choices?.length||parts.service||parts.sash||parts.frame!=='six-light'||
+    origin.frame!=='template/'+house.template)return;
+  const {finish,color}=choices[Math.floor(sample(id,'sash-finish')*choices.length)];
+  if(!['painted','oak'].includes(finish)||!palette.source?.trim())throw RangeError('Invalid timber sash palette');
+  parts.sash=residentialFinish('frame',finish,{color});
+  origin.sash=palette.source;
 }
 
 // Rectangular lots in a survey grid. Polygonal shells can use resolveProperty

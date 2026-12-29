@@ -319,6 +319,21 @@
   ],
   "timber": [7953728, 7955283, 6971975, 9529689, 8086863],
   "shake": [6642766, 7299669, 6710360, 8090214, 6248015],
+  "sashes": {
+    "source": "PH-05 · frame contrast inferred from regional photographs, pigments illustrative",
+    "joinery": [
+      {"finish":"painted","color":15261385},
+      {"finish":"painted","color":13683638},
+      {"finish":"painted","color":14210509},
+      {"finish":"oak"}
+    ],
+    "limewash": [
+      {"finish":"painted","color":15261385},
+      {"finish":"painted","color":12761252},
+      {"finish":"oak"},
+      {"finish":"painted"}
+    ]
+  },
   "endEntry": "dlha",
   "finishes": {
     "fricka": [

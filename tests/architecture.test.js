@@ -5,6 +5,7 @@ import {frame,opening,roof,roofPatch,stackFlashing} from '../assets/architecture
 import {families,familyById,planting} from '../assets/architecture/catalog.js';
 import {chooseFamily,resolveHouse,sample} from '../assets/architecture/resolve.js';
 import {construction} from '../assets/architecture/batch.js';
+import {applySashPalette} from '../assets/architecture/property.js';
 import {fitEntry,elevation as houseElevation} from '../assets/architecture/front.js';
 import {elevation} from '../assets/architecture/stonework.js';
 import {piercedDiamond,romanHours,floralBoss,flamboyantRoundel} from '../assets/architecture/gothic.js';
@@ -826,4 +827,39 @@ test('long rooms group lights around the same midpoint, clear of pantry and entr
     }
   }
   assert.deepEqual(counts,new Set([1,2]));
+});
+
+test('the wall palette changes sash finish without changing openings or dated frames',()=>{
+  const palette={source:'regional comparison',joinery:[{finish:'painted',color:0xd1c7a3}],limewash:[{finish:'oak'}]};
+  const positions=(house,role,wallBottom)=>{
+    const quads=[];
+    houseElevation({quad(m,c,...points){quads.push({m,c,points:points.slice(0,4)})}},
+      house,{point:(...v)=>v,length:13,eave:3.75,role,wallBottom});
+    return quads;
+  };
+  for(const template of ['fricka','podhradie']){
+    const plan={template,width:13,depth:7};
+    const before=resolveHouse(plan,{id:'row'});
+    const after=resolveHouse(plan,{id:'row'});
+    applySashPalette(after,palette);
+    assert.equal(after.parts.frame,'six-light');
+    assert.equal(after.origin.sash,palette.source);
+    const {key,color}=after.parts.sash;
+    assert.equal(key,template==='fricka'?'casement':'joinery');
+    for(const wallBottom of [undefined,-.4])for(const role of ['front','rear']){
+      const a=positions(before,role,wallBottom),b=positions(after,role,wallBottom);
+      assert.deepEqual(a.map(q=>q.points),b.map(q=>q.points));
+      const changed=b.filter((q,i)=>q.c!==a[i].c||q.m!==a[i].m);
+      assert(changed.length>0&&changed.every(q=>q.m===key&&q.c===color));
+    }
+    const dated=resolveHouse(plan,{changes:[{from:1950,source:'survey',values:{frame:'six-light'}}]});
+    applySashPalette(dated,palette);
+    assert.equal(dated.parts.sash,undefined);
+  }
+  for(const template of ['cart-barn','byre','stebnik']){
+    const house=resolveHouse({template,width:13,depth:8});
+    applySashPalette(house,palette);
+    assert.equal(house.parts.sash,undefined);
+  }
+  assert.throws(()=>applySashPalette(resolveHouse(study),{...palette,joinery:[{finish:'white'}]}),/timber/);
 });

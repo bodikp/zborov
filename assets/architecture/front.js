@@ -9,8 +9,8 @@ const frames={white:0xf6f3ea,oak:0x66422d,graphite:0x484749,'six-light':0xd9cead
 // Depth between the outer reveal, frame, glazing and projecting sill is real.
 // The backing is closed to keep the unmodelled interior out of view.
 export function windowUnit({box,pane,quad},p,x,y,z,w,h,seed,detailed){
-  const c=frames[p.frame],s=p.frame==='six-light',glass=[0x40535c,0x54636a,0x657273,0x39494f][floor(seed*4)];
-  pane('plain',c,x,y,z+.034,w+.145,h+.15,.7);
+  const m=p.sash?.key??'plain',c=p.sash?.color??frames[p.frame],s=p.frame==='six-light',glass=[0x40535c,0x54636a,0x657273,0x39494f][floor(seed*4)];
+  pane(m,c,x,y,z+.034,w+.145,h+.15,.7);
   pane('glass',glass,x,y,z+.04,w,h,.47);
   if(detailed){
     for(const sign of [-1,1]){
@@ -28,9 +28,9 @@ export function windowUnit({box,pane,quad},p,x,y,z,w,h,seed,detailed){
       for(let i=0;i<7;i++)box('leaf',i%3?0x446329:0xe24f39,x+(i-3)*w*.106,y-h/2+.086,z+.2,.14,.12+.045*(i%3),.16);
     }
   }
-  pane('plain',c,x,y,z+.052,.054,h);
+  pane(m,c,x,y,z+.052,.054,h);
   if(s||detailed)for(const fraction of s?[-1/6,1/6]:[.19])
-    pane('plain',c,x,y+h*fraction,z+.054,w,.05);
+    pane(m,c,x,y+h*fraction,z+.054,w,.05);
 }
 
 function railing({box,pane},x,y,z,w){
@@ -319,7 +319,7 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
         // Cut through the rendered wall, never the survey collision prism.
         // A solid return bay or a second skin needs a surface-mounted reveal.
         const inset=recessed&&!projected&&!p.infill;
-        const profile={bayKey:[k,j,off].join('/'),x:u,y,w,h,frame:p.frame,depth:inset?.135:.086,
+        const profile={bayKey:[k,j,off].join('/'),x:u,y,w,h,frame:p.frame,sash:p.sash,depth:inset?.135:.086,
           surround:p.surround,trim:p.surround==='plain'?(projected?p.accent??house.wallTone:house.wallTone):
             p.frame==='oak'?0xe0d5bd:trim,detail:detailed,seed:house.id+'/'+role,
           lined:true,doubleGlazed:doubleGlazed(house),pleat:.032,blind:modern&&detailed&&seed<.19?.1+seed*2.4:0,

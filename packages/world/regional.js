@@ -8,7 +8,7 @@ import {sample,resolveHouse,inferredWallTone,inferredSurround} from '../../asset
 import {toolsFor} from '../../assets/architecture/batch.js';
 import {surveyHeights} from './rooftops.js';
 import {elevation,fitEntry} from '../../assets/architecture/front.js';
-import {resolveProperty,placeHouse} from '../../assets/architecture/property.js';
+import {resolveProperty,placeHouse,applySashPalette} from '../../assets/architecture/property.js';
 import {planting} from '../../assets/architecture/catalog.js';
 import {gardenShrub} from '../../assets/vegetation/garden.js'
 import {roofPatch,stackFlashing,frame as plantFrame} from '../../assets/architecture/components.js';
@@ -315,6 +315,7 @@ export function regionalBuilder(batch,records,roads,P,free,network){
     if(h.parts.wall==='joinery'&&fit?.paint==null&&layout.timber){
       h.wallTone=pick(layout.timber,'wall-age');h.origin.wallTone='inferred/timber';
     }
+    applySashPalette(h,layout.sashes);
     if(h.parts.material==='shake'&&layout.shake){
       h.tone=pick(layout.shake,'roof-age');h.origin.tone='inferred/shake';
     }
