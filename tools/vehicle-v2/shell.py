@@ -1,0 +1,228 @@
+"""Golf VI cage. Run in Blender with -- path/to/output-directory."""
+from pathlib import Path
+import math
+import sys
+import bpy
+import numpy as np
+
+out = Path(sys.argv[sys.argv.index('--')+1]).resolve()
+out.mkdir(parents=True, exist_ok=True)
+bpy.ops.wm.read_factory_settings(use_empty=True)
+
+
+def finish(name, rgb, rough=.32, metal=0):
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    shader = mat.node_tree.nodes.get('Principled BSDF')
+    shader.inputs['Base Color'].default_value = (*rgb,1)
+    shader.inputs['Metallic'].default_value = metal
+    shader.inputs['Roughness'].default_value = rough
+    return mat
+
+
+white = finish('enamel',(.76,.76,.73))
+glass = finish('glazing',(.014,.022,.026),.085,.28)
+black = finish('seal',(.006,.007,.009),.43)
+rubber = finish('tyre',(.012,.012,.012),.65)
+alloy = finish('alloy',(.45,.45,.44),.32,.66)
+smoke = finish('headlight blank',(.082,.089,.1),.15,.45)
+red = finish('tail blank',(.35,.004,.007),.19,.32)
+
+
+def patch(name, rows, normal, mat=white, mirror=True, level=2, loop=False):
+    """Control net in Lab XYZ. Weld the sagittal seam before smoothing."""
+    v = np.array(rows, float)
+    n,m,_ = v.shape
+    faces = []
+    for i in range(n-1):
+        for j in range(m if loop else m-1):
+            a = i*m+j
+            b = i*m+(j+1)%m
+            faces.append((a,b,b+m,a+m))
+    verts = v.reshape(-1,3)
+    area = sum(np.cross(verts[b]-verts[a],verts[d]-verts[a]) for a,b,c,d in faces)
+    if area @ normal < 0:
+        faces = [f[::-1] for f in faces]
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(verts[:,[0,2,1]]*[1,-1,1],[],faces)
+    mesh.update()
+    obj = bpy.data.objects.new(name,mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    mesh.materials.append(mat)
+    for p in mesh.polygons:
+        p.use_smooth = True
+    if mirror:
+        mod = obj.modifiers.new('Left and right','MIRROR')
+        mod.use_axis = (False,True,False)
+        mod.merge_threshold = .00001
+    if level:
+        mod = obj.modifiers.new('Limit surface','SUBSURF')
+        mod.levels = mod.render_levels = level
+        mod.boundary_smooth = "PRESERVE_CORNERS"
+    return obj
+
+
+def interp(x, controls):
+    return np.interp(x,*zip(*controls))
+
+
+def wheels():
+    for x in [-1.3485,1.2295]:
+        for name,mat,section in [
+            ('Tyre',rubber,[(.20,.684),(.257,.665),(.299,.677),(.315,.699),(.316,.79),(.315,.847),(.299,.872),(.266,.882),(.216,.875),(.194,.866)]),
+            ('Rim blank',alloy,[(.001,.868),(.155,.868),(.195,.879),(.211,.879),(.21,.862),(.193,.79),(.001,.79)])]:
+            patch(name,[[(x+r*math.cos(a),.315+r*math.sin(a),z)
+                         for a in np.arange(48)*math.pi/24] for r,z in section],
+                  [0,0,1],mat,loop=True,level=1)
+
+
+def shoulder(x):
+    return interp(x,[(-1.78,1.048),(-1.28,1.033),(-.31,.987),(.74,.919),(1.3,.87),(1.61,.806)])
+
+
+def width(x):
+    return interp(x,[(-1.78,.77),(-1.28,.795),(-.4,.832),(.2,.834),(.74,.813),(1.3,.789),(1.61,.785)])
+
+
+def flanks():
+    xs = [-1.77,-1.744]
+    for x in [-1.3485,1.2295]:
+        xs.extend([x-.367,x-.362,x-.357])
+        xs.extend(x-.355*np.cos(np.linspace(.04,math.pi-.04,19)))
+        xs.extend([x+.357,x+.362,x+.367])
+        if x < 0:
+            xs.extend([-.92,-.77,-.55,-.29,.06,.36,.63,.805])
+    xs.extend([1.617,1.63])
+    rows = []
+    for x in xs:
+        d = min(abs(x+1.3485),abs(x-1.2295))
+        y = .318+math.sqrt(.355**2-d*d) if d < .355 else interp(d,[(.355,.316),(.357,.26),(.362,.178),(.367,.168)])
+        h,w = shoulder(x),width(x)
+        flare = interp(d,[(.33,1),(.36,1),(.46,0)])
+        base = interp(x,[(-1.77,.808),(-1.68,.85),(-1.38,.875),(-.8,.868),(.25,.875),(1.26,.871),(1.63,.86)])
+        lip = base + flare*.014
+        rows.append([(x,y+.006,lip-.055),(x,y,lip-.004),(x,y,lip),(x,y+.017,lip),
+                     (x,y+.054,base),(x,y+.086,base-.002),(x,y+.43*(h-y),base-.008),
+                     (x,h-.12,base+.002),(x,h-.089,base),(x,h-.076,base-.002),
+                     (x,h-.063,base-.015),(x,h-.034,w+.014),(x,h,w)])
+    patch('Wing and side skin',rows,[0,0,1])
+
+
+def cabin():
+    # x, roof centre and roof eave heights, eave half-width.
+    roof = [(-1.722,1.401,1.363,.587),(-1.7,1.412,1.38,.6),
+            (-1.59,1.44,1.405,.624),(-1.26,1.462,1.429,.636),
+            (-.74,1.48,1.446,.644),(-.29,1.477,1.44,.641),
+            (-.03,1.463,1.425,.635),(.12,1.437,1.403,.622),(.174,1.416,1.385,.602)]
+    patch('Roof', [[(x,c,0),(x,c-.002,w*.52),(x,c-.011,w*.86),(x,e+.022,w-.014),(x,e,w)]
+                    for x,c,e,w in roof],[0,1,0])
+    patch('Windscreen', [[(x,h,0),(x-.006,h-.002,z*.48),(x-d*.58,h-.012,z*.84),(x-d,e,z)]
+                          for x,h,d,e,z in [(.174,1.416,0,1.385,.602),(.23,1.398,.022,1.36,.62),
+                                            (.635,1.179,.066,1.139,.7),(.93,.992,.095,1.01,.752),
+                                            (.98,.962,.098,.977,.762)]],[1,1,0],glass)
+    patch('Backlight', [[(x,h,0),(x+.01,h-.002,w*.49),(x+.045,h-.017,w*.88),(x+.12,e,w)]
+                         for x,h,e,w in [(-1.699,1.38,1.36,.606),(-1.745,1.327,1.309,.625),
+                                          (-1.893,1.101,1.095,.709),(-1.916,1.055,1.049,.735)]],[-1,1,0],glass)
+    # Lower and upper endpoints of each daylight opening station.
+    stations = [(-1.286,-1.21,1.368,.65),(-1.272,-1.196,1.396,.64),
+                (-1.19,-1.14,1.403,.64),(-.98,-.961,1.413,.647),
+                (-.55,-.594,1.417,.653),(-.322,-.406,1.413,.651),
+                (-.19,-.24,1.406,.65),(.102,.039,1.393,.644),
+                (.32,.239,1.342,.656),(.53,.486,1.211,.7),
+                (.72,.714,1.045,.77),(.755,.746,.949,.806)]
+    rows = []
+    for a,b,h,w in stations:
+        foot = np.array([a,shoulder(a),width(a)])
+        top = np.array([b,h,w])
+        rows.append([foot,foot*.6+top*.4+[0,0,.021],foot*.28+top*.72+[0,0,.018],top])
+    patch('Side glass',rows,[0,0,1],glass)
+    patch('Cant rail',[[r[-1],r[-1]+[0,.018,-.002],
+                        (min(.174,b),np.interp(b,[p[0] for p in roof],[p[2] for p in roof]),np.interp(b,[p[0] for p in roof],[p[3] for p in roof]))]
+                       for r,(_,b,h,w) in zip(rows[:8],stations)],[0,0,1])
+    patch('C pillar',[rows[0], [(-1.49,1.041,.79),(-1.458,1.2,.74),(-1.4,1.35,.682),(-1.36,1.421,.634)],
+                      [(-1.77,1.048,.77),(-1.69,1.193,.721),(-1.626,1.316,.66),(-1.59,1.405,.624)]],[0,0,1])
+    patch('A pillar',[[rows[i][-1],mid,edge] for i,mid,edge in [
+        (7,(.094,1.403,.644),(.174,1.385,.602)),(8,(.285,1.325,.667),(.289,1.321,.644)),
+        (9,(.541,1.19,.719),(.569,1.139,.7)),(10,(.73,1.053,.778),(.835,1.01,.752)),
+        (11,(.759,.917,.809),(.882,.977,.762))]],[0,0,1])
+    for x,b,h,w in [(-.32,-.4,1.416,.657),(-.992,-.975,1.415,.654)]:
+        size = .086 if x>-.5 else .018
+        patch('Pillar trim', [[(x+t,shoulder(x),width(x)+.005),(.6*x+.4*b+t,shoulder(x)*.6+h*.4,width(x)*.6+w*.4+.026),
+                               (.28*x+.72*b+t,shoulder(x)*.28+h*.72,width(x)*.28+w*.72+.022),(b+t,h,w)]
+                              for t in [-size,size]],[0,0,1],black)
+
+
+
+def nose():
+    # Stations run from the centreline out to the right wing. The same rails
+    # bound neighbouring panels so edits propagate through each junction.
+    brow = [(2.05,.716,0),(2.046,.716,.18),(2.021,.714,.352),(1.994,.714,.43),
+            (1.952,.756,.531),(1.85,.789,.638),(1.75,.824,.71),
+            (1.674,.823,.768),(1.632,.807,.783),(1.626,.806,.785)]
+    heel = [(2.071,.594,0),(2.064,.594,.18),(2.043,.594,.35),(2.016,.596,.467),
+            (1.954,.602,.542),(1.882,.609,.647),(1.804,.631,.725),
+            (1.742,.659,.79),(1.675,.642,.832),(1.63,.642,.86)]
+    crest = [(.98,.962,0),(.974,.96,.359),(.923,.95,.64),(.9,.966,.71),
+             (.882,.977,.762),(.856,.955,.772),(.819,.943,.789),
+             (.794,.934,.799),(.766,.925,.807),(.741,.919,.813)]
+    rows = [crest]
+    for t in [.1,.37,.61,.84,.96]:
+        r = np.array(crest)*(1-t)+np.array(brow)*t
+        r[:,1] += t*(1-t)*np.array([.129,.135,.16,.188,.218,.19,.12,.062,.032,0])
+        r[:,2] += t*(1-t)*np.array([0,.038,.036,.038,.042,.063,.073,.045,.012,0])
+        r[-1] = (r[-1,0],shoulder(r[-1,0]),width(r[-1,0]))
+        rows.append(r)
+    patch('Bonnet and shoulder',rows+[brow],[0,1,0])
+    mid = [(2.083,.65,0),(2.076,.65,.18),(2.05,.65,.355),(2.037,.647,.417),
+           (1.979,.671,.54),(1.908,.691,.651),(1.817,.718,.742),
+           (1.724,.744,.796),(1.665,.733,.832),(1.63,.73,.86)]
+    for name,a,b,mat in [('Upper grille',0,4,black),('Lamp',3,8,smoke),('Fender',7,10,white)]:
+        patch(name,[row[a:b] for row in [brow,mid,heel]],[1,0,.5],mat)
+    rim = [(2.0995,.411,0),(2.092,.414,.18),(2.07,.407,.37),(2.041,.406,.445),
+           (1.984,.409,.54),(1.905,.41,.648),(1.842,.411,.708),
+           (1.779,.411,.79),(1.697,.411,.85),(1.63,.411,.864)]
+    lower = [(2.082,.249,0),(2.071,.249,.18),(2.042,.248,.356),(2.015,.247,.433),
+             (1.963,.246,.525),(1.898,.264,.621),(1.864,.288,.673),
+             (1.766,.275,.788),(1.688,.271,.841),(1.63,.267,.86)]
+    crown = np.array(heel)*.76+np.array(rim)*.24
+    crown[:,0] += [.009,.009,.008,.009,.01,.01,.012,.01,.004,0]
+    crown[:,2] += [0,0,.003,.007,.009,.016,.022,.021,.013,0]
+    patch('Bumper', [heel,crown,rim],[1,0,.5])
+    for name,a,b,mat in [('Intake',0,7,black),('Bumper ends',6,10,white)]:
+        patch(name,[row[a:b] for row in [rim,lower]],[1,0,.5],mat)
+    edge = np.array(lower)
+    edge[:,1] = [.195,.195,.19,.19,.19,.192,.195,.192,.178,.168]
+    edge[:,0] -= [.018,.018,.015,.015,.015,.01,.008,.007,.005,0]
+    patch('Chin', [lower,edge,edge-[.015,.007,0],
+                    edge-[.15,.016,0]],[1,-1,.2])
+    patch('Bonnet corner', [[(.741,.919,.813),(.794,.934,.799),(.856,.955,.772),(.882,.977,.762)],
+                            [(.755,.949,.806),(.764,.964,.8),(.843,.975,.767),(.882,.977,.762)]],[0,1,1])
+
+
+def stern():
+    glass_base = [(-1.916,1.055,0),(-1.906,1.053,.36),(-1.871,1.038,.647),(-1.796,1.049,.735)]
+    patch('Tailgate', [glass_base,
+                      [(-1.97,1.035,0),(-1.96,1.029,.38),(-1.91,1.03,.68),(-1.77,1.048,.77)],
+                      [(-2.007,.894,0),(-1.989,.896,.392),(-1.926,.896,.718),(-1.77,.904,.817)],
+                      [(-2.026,.69,0),(-2.005,.69,.39),(-1.95,.695,.711),(-1.77,.698,.806)],
+                      [(-2.022,.629,0),(-1.999,.628,.39),(-1.945,.63,.711),(-1.77,.628,.804)]],[-1,0,.25])
+    patch('Tail lights',[[(-2.003,.957,.389),(-1.981,.968,.563),(-1.929,.974,.707),(-1.817,.976,.784),(-1.697,.918,.856)],
+                         [(-2.019,.901,.368),(-1.993,.903,.56),(-1.956,.912,.714),(-1.827,.915,.828),(-1.65,.868,.863)],
+                         [(-2.031,.831,.365),(-2.004,.83,.562),(-1.959,.828,.72),(-1.836,.828,.83),(-1.643,.814,.86)],
+                         [(-2.012,.805,.391),(-1.998,.8,.56),(-1.948,.798,.72),(-1.827,.794,.825),(-1.667,.798,.86)]],[-1,0,1],red)
+    bumper = []
+    for y,x,z in [(.645,-2.013,.8),(.625,-2.039,.814),(.596,-2.097,.829),
+                  (.548,-2.0995,.83),(.39,-2.086,.82),(.31,-2.044,.816),
+                  (.227,-1.991,.813),(.214,-1.977,.802),(.189,-1.867,.763)]:
+        bumper.append([(x,y,0),(x+.018,y,.41),(x+.06,y,.676),(x+.131,y,z-.016),
+                       (-1.823,y,z),(-1.77,y,z)])
+    patch('Rear bumper',bumper,[-1,0,.5])
+
+
+wheels()
+flanks()
+cabin()
+nose()
+stern()
+bpy.ops.wm.save_as_mainfile(filepath=str(out/'golf.blend'))
+bpy.ops.export_scene.gltf(filepath=str(out/'golf.glb'),export_apply=True,export_yup=True)

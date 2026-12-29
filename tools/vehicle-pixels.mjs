@@ -9,8 +9,16 @@ import {subjects} from '../apps/asset-lab/photo-subjects.js';
 import {projectPoint} from '../apps/asset-lab/photo-fit.js';
 import {raster} from './vehicle-raster.mjs';
 
+// --glb=path selects one static, texture-free candidate for all views.
+const glb=process.argv.find(arg=>arg.startsWith('--glb='))?.slice(6);
+let candidate;
+if(glb){
+  const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
+  const bytes=readFileSync(glb);
+  candidate=(await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length),'')).scene;
+}
 const materials=process.argv.includes('--materials');
-const [folder,key='golf',file='assets/object/vehicle/'+key+'/cameras.json',factor]=process.argv.slice(2).filter(arg=>arg!=='--materials');
+const [folder,key='golf',file='assets/object/vehicle/'+key+'/cameras.json',factor]=process.argv.slice(2).filter(arg=>arg!=='--materials'&&!arg.startsWith('--glb='));
 const views=JSON.parse(readFileSync(file));
 mkdirSync(folder,{recursive:true});
 const models=new Map();
@@ -20,7 +28,7 @@ for(const [id,v] of Object.entries(views)){
   if(!subject)continue;
   const variant=JSON.stringify([subject.wheels,subject.rightHandDrive,subject.privacyGlass]);
   if(!models.has(variant)){
-    const car=vehicle(key,true,subject);
+    const car=candidate??vehicle(key,true,subject);
     car.updateMatrixWorld(true);
     models.set(variant,car);
   }

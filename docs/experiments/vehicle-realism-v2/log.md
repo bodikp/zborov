@@ -42,3 +42,15 @@ The white car matches by YCC 207, wheels, setting and DMC-LX100 timestamps 19 se
 Run `python tools/vehicle-v2/calibration.py` on the original three registrations. Test whether wheel observations and repeatable body landmarks can constrain a common shape without extreme camera shifts. Keep original registrations unchanged for comparison.
 
 Run `OPENBLAS_NUM_THREADS=1 python tools/vehicle-v2/solve.py /tmp/cameras.json` (SciPy robust least squares, CPU, about 4 s). First pass wrongly paired the tip with the far bottom return and missed the near upper corner by 7 px. Rechecked the native crop at (2120,1390), 1900 × 600. Marked tip and base independently. At 900 px width wheel-coordinate RMS changed from 3.37 / 5.27 / 3.37 px to 2.07 / 1.74 / 2.23 px front / rear / profile. These residuals measure training points. All six inner junctions now project within 2.1 px. The outer corner depth is uncertain. Freeze this hypothesis for a shell test. No production camera changed.
+
+## E03a/b · New subdivision cage · db7ab817
+
+Built editable half surfaces from E02a dimensions and rays. Test A (sides and canopy) exposed rounded panel corners and gaps after subdivision. Enabled corner preservation for B and added independent nose and rear sections, opaque glass and lamp blanks. Through Blender 4.3.2 GLB export, Three.js and the original Lab masks, B gives front 95.43%, rear 93.17%, profile 92.69% at Lab size. The low sill and long rear valance add area in every view. Gaps remain above wheels and behind pillars. The front inner lamp junctions are close but the squared outer return is wrong. Keep as a construction checkpoint only.
+
+Commands from the repo root after E02a, with output under /tmp/b. Run each rendered camera separately, substituting rear or profile.
+
+```sh
+blender -b -t 4 --python-exit-code 1 -P tools/vehicle-v2/shell.py -- /tmp/b
+node tools/vehicle-pixels.mjs /tmp/b golf /tmp/cameras.json 1 --glb=/tmp/b/golf.glb --materials
+blender -b -t 4 --python-exit-code 1 -P tools/render-vehicle-match.py -- /tmp/b/golf.glb /tmp/cameras.json /tmp/b/front.png --camera front --cutout --samples 4 --oidn /tmp/oidn-2.3.3.x86_64.linux/bin/oidnDenoise
+```
