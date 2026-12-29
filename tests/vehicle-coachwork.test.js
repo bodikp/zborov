@@ -44,6 +44,24 @@ for(const key of ['golf','octavia'])test(key+' body paint, trim and reversible f
   kit.finish();
   assert.deepEqual([color('enamel'),color('upholstery')],factory);
   if(key!=='golf')return;
+  // The painted rocker between the arches must stay on the shell.
+  root.updateMatrixWorld(true);
+  const fixedSides=new Set(),doors=new Set(),point=new Vector3();
+  for(const mesh of root.children){
+    if(mesh.material.name!=='enamel')continue;
+    const {position}=mesh.geometry.attributes;
+    for(let i=0;i<position.count;i++){
+      point.fromBufferAttribute(position,i).applyMatrix4(mesh.matrixWorld);
+      if(Math.abs(point.x)>.76||Math.abs(point.z)<.79)continue;
+      if(point.y<.27){
+        assert.ok(!mesh.userData.joint,'sill attached to moving panel');
+        fixedSides.add(Math.sign(point.z));
+      }
+      if(point.y<.34&&mesh.userData.joint?.includes('doors:'))doors.add(mesh.userData.joint);
+    }
+  }
+  assert.equal(fixedSides.size,2);
+  assert.equal(doors.size,4);
   const pose=()=>{
     root.updateMatrixWorld(true);
     return root.children.flatMap(m=>[...m.matrixWorld.elements,...m.material.emissive.toArray()]);

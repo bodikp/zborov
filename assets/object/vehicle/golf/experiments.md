@@ -237,3 +237,58 @@ The centre-only solve reduced RGB error from 33.60 to 33.38, with 33.54 → 33.4
 | Lower glass | 56.88 | 58.88 |
 
 The rounded pixel errors decreased at 954,784 locations and increased at 1,064,229. The improvements were larger in magnitude. The profile mask now has 28,711 missing and 69,455 excess pixels. The plot exposes a longer orange strip at the sill and residual excess at the roof. Next test the sill height independently of the tyre contact points. No physical geometry, paint, trace, lighting or white-car view changed in this pass.
+
+## bc362279 — Fixed rocker panels and door hems
+
+The Rome photo shows a horizontal joint below the moving doors, with a continuous painted rocker underneath. The previous door skins reached the lower outline. Vertical door seams continued down through the sill, with dark spots where the inner structure protruded. I held all cameras, traces, paint and wheel geometry fixed. Compare all three views because the rear view already lacks bodywork near the front wheel.
+
+### Section search
+
+Run `node tools/fit-golf-sill.mjs` to search 17 longitudinal stations at 100 mm intervals. For each candidate height and half-width, apply both existing body deformation fields, project onto the three cameras and compare vertical position with the straight traced segment between the wheels. A positive residual means the projected point is below the trace. The search penalizes excessive width. Its best points suggest a rest-space height of 220–225 mm near the middle and a half-width of about 845 mm. The solver approximates the edge by a point, so I checked actual mesh silhouettes separately. The traces and penalty are approximations, not factory dimensions.
+
+### Rejected trials
+
+* **A.** A deeply tucked return raised the lower edge too much in the oblique views. Remapping the full moving door to a shorter height broke the rear jamb alignment. The black wedge was visible even where the interior prevented a hole in the silhouette.
+* **B.** Preserve the original jamb samples by keeping the top 26 of the 30 panel rows. Fold the bottom of each door inward and give the fixed sill a shallower return. This removed the wedge. The Rome edge still extended roughly 13 pixels too low near the centre.
+* **C.** Use the fitted cross section and close the ends. All three whole-image silhouettes improved, but the lower ends of the wheel arches formed visible steps next to the sill.
+* **D.** Carry the lower edge through the two inner arch returns. Blend into the existing side panels above the hem. Keep the narrow painted lip and recessed joint attached to the shell.
+
+For the local counts, measure missing plus excess pixels between rows 1200 and 2319 of the native masks. The X intervals are [1365, 2830) for Rome, [660, 1300) for the white front and [2860, 3600) for the white rear. These intervals avoid the wheel hubs and most tyre pixels.
+
+| Shape | Rome | White front | White rear |
+| --- | ---: | ---: | ---: |
+| Previous | 28,128 | 8,648 | 4,597 |
+| A | 7,535 | 12,557 | 27,067 |
+| B | 19,925 | 7,092 | 4,133 |
+| C | 6,273 | 5,649 | 4,145 |
+| D | 5,503 | 5,912 | 4,578 |
+
+D reduced the whole-image silhouette disagreement to 75,022 for Rome, 70,770 for the front and 89,248 for the rear. The corresponding baselines were 98,166, 72,339 and 89,607. The rear sill difference of just 19 pixels is negligible. The arch return still needs checking against measured sections.
+
+### Finish trials
+
+Compare the 200 pixels above the traced lower boundary in each column, on shared car pixels only. Render rectangles for Rome, white front and white rear are respectively `1220 1150 1800 600`, `430 1320 1100 960` and `2640 1380 1150 880`. Use the X intervals above. These measurements are local and use the original JPEGs.
+
+The new shape exposed too much bright paint. In C the lowest 48 pixels had mean errors of 26.16, 68.85 and 74.75. Rectangular median samples showed the same direction of bias on both cars. A better outline alone would have missed this. Trial E keeps D's vertices and multiplies the paint by a neutral gradient along the rocker and lower door fold. It models accumulated dirt and shading. The photograph does not establish the underlying material separately from the light.
+
+| 200-pixel sill band | Previous | D | E |
+| --- | ---: | ---: | ---: |
+| Rome | 10.42 | 15.42 | 11.27 |
+| White front | 28.15 | 36.86 | 21.06 |
+| White rear | 21.81 | 27.98 | 15.08 |
+
+These are crop screening results. The strongest change on the white car is at the very bottom. In the bottom 48 pixels the front fell from 40.52 to 20.12 and the rear from 45.15 to 22.51. In Rome the same band rose from 6.75 to 9.30. The grey car still has too much highlight on the upper lip. The rear door should curve into the sill more gradually near the rear wheel.
+
+The fixed sill and four moving door skins have a regression check in `tests/vehicle-coachwork.test.js`. The split-alloy car passed the seven sampled driving poses and 63 door positions in `tools/check-vehicle-clearance.mjs`. These tests check tyre and alloy clearance at discrete poses. They do not prove continuous contact-free motion.
+
+### Full-resolution decision
+
+Retain E. The doors now end above a fixed painted sill and the three original-photo outline errors together fell from 260,112 to 235,040 pixels. The independently regenerated native masks for E matched D byte for byte. No image-space adjustments or changes to registration were used.
+
+| Original photo | Previous RGB | E RGB | Same pixels, previous → E | Outline disagreements, previous → E |
+| --- | ---: | ---: | ---: | ---: |
+| White front | 26.95 | 26.77 | 26.94 → 26.77 | 72,339 → 70,770 |
+| White rear | 25.34 | 25.15 | 25.30 → 25.14 | 89,607 → 89,248 |
+| Rome | 33.05 | 33.11 | 33.05 → 33.11 | 98,166 → 75,022 |
+
+The strict all-views comparison returned failure because the Rome RGB error increased by 0.06. The much smaller silhouette discrepancy, the movable door correction and both white-car colour improvements justify retaining the change. I left the strict check unchanged. The cleaned front target separately improved from 18.248 to 18.228 in RGB but lost silhouette overlap from 99.2427% to 99.1919%. The near and far headlamp crops remained at 20.61 and 42.47. The lamp issue is still open.

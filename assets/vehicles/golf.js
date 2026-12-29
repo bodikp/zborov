@@ -121,19 +121,79 @@ export function golfBody({privacyGlass,rightHandDrive,estatePlate,material,surfa
     return delta<radius+.009?r+Math.sqrt((radius+.009)**2-delta**2):sill;
   }));
   for(const s of sides){
+    // The folded rocker stays with the shell when either door opens.
+    const rockerBase=x=>.221+.005*(1-rise(Math.abs(x+.25)/.58))-.010*rise((x-.45)/.41);
+    const hem=4/30;
+    const innerArch=x=>x>b&&x<f;
+    const archBase=x=>innerArch(x)?rockerBase(x):base(x);
     const door=(rearDoor)=>action(rearDoor?'Rear doors':'Front doors','y',s*1.1,rearDoor?pillar(0):front,0,s*.842);
     // The hind door turns forward at the wheel house and meets the sill.
     const cut=(i,v)=>[-2.0995,-1.23+.324*(1-rise((v-.12)/.83)),pillar(0),front,2.0995][i];
     for(let i=0;i<4;i++){
-      if(i===1||i===2)door(i===1);
+      const moving=i===1||i===2;
+      if(moving)door(i===1);
+      // Preserve matching vertices on the rear jamb above the door bottom.
+      const rows=moving?26:30;
       const panel=(u,v)=>{
-        const x=mix(cut(i,v),cut(i+1,v),u);
-        return flank(s,x,Math.max(floor(x),mix(base(x),top(x),v)));
+        const t=moving?mix(hem,1,v):v;
+        const x=mix(cut(i,t),cut(i+1,t),u);
+        let y=mix(base(x),top(x),t);
+        if(!moving&&innerArch(x))y+=(rockerBase(x)-sill)*clip(1-t/hem);
+        const p=flank(s,x,Math.max(floor(x),y));
+        if(!moving&&innerArch(x)&&t<hem){
+          const fade=i===0?rise((x-b-.351)/.09):rise((f+.024-.391-x)/.048);
+          p[2]+=s*.041*fade*(1-t/hem);
+        }
+        return p;
       };
-      surface(paint,62,30,panel);
-      if(i>0)line(v=>panel(0,v),.0017,steel,30);
+      surface(paint,62,rows,panel,null,moving?(u,v)=>{
+        // The face just above the fold is shaded by the door pressing.
+        const tone=.61+.39*rise(v/.11);
+        return [tone,tone,tone];
+      }:null);
+      if(i>0)line(v=>panel(0,v),.0017,steel,rows);
+      if(moving)surface(paint,62,2,(u,v)=>{
+        const p=panel(u,0);
+        p[2]-=s*.045*v;
+        return p;
+      });
       release();
     }
+    // Roll the painted lip under the car and recess the door shut line.
+    const rocker=(u,v)=>{
+      const x=mix(cut(1,hem*v),front,u);
+      const y=mix(rockerBase(x),mix(base(x),top(x),hem)-.003,v);
+      const p=flank(s,x,y);
+      const lip=.845+.007*rise((x-.24)/.54);
+      p[2]=s*(mix(lip,breadth(x,y)-.005,v)+.014*Math.sin(Math.PI*v));
+      return p;
+    };
+    // Road film darkens the lower return and fades toward the polished edge.
+    const roadFilm=(u,v)=>{
+      const reflectance=.13+.62*rise(v)+.22*rise((v-.71)/.24);
+      return [reflectance,reflectance,reflectance];
+    };
+    surface(paint,64,16,rocker,null,roadFilm);
+    // Inner return and end caps keep the sill closed at oblique angles.
+    for(const end of [0,1]){
+      surface(paint,3,16,(u,v)=>{
+        const p=rocker(end,v);
+        p[2]=mix(p[2],s*.76,u);
+        return p;
+      },null,roadFilm);
+      surface(black,64,3,(u,v)=>{
+        const p=rocker(u,end);
+        p[2]=mix(p[2],s*.76,v);
+        return p;
+      });
+    }
+    surface(black,64,2,(u,v)=>{
+      const p=rocker(u,1);
+      p[1]+=.004*v;
+      p[2]+=s*.004*v;
+      return p;
+    });
+    line(u=>rocker(u,.90),.0014,steel,48);
     for(const [ax,radius] of arches){
       // Fade the rear lip into the lower bumper instead of leaving a
       // projecting shelf behind the tyre.
@@ -153,16 +213,16 @@ export function golfBody({privacyGlass,rightHandDrive,estatePlate,material,surfa
       for(const t of sides){
         surface(paint,7,9,(u,v)=>{
           const x=ax+t*(radius+.045*u);
-          const y=mix(base(x),r,v);
+          const y=mix(archBase(x),r,v);
           return [x+lean(x,y),y,s*mix(breadth(x,y),.881-recess(x,y),(1-u*u)*rise(v))];
         });
         surface(black,6,3,(u,v)=>{
-          const x=ax+t*radius,y=mix(base(x),r,u);
+          const x=ax+t*radius,y=mix(archBase(x),r,u);
           return [x+lean(x,y),y,s*(.811+(.074-recess(x,y))*rise(u)-.12*v)];
         });
       }
     }
-    box(-.06,.224,s*.773,1.84,.044,.071,black,.018);
+    box(-.06,.251,s*.762,1.84,.042,.066,black,.014);
     line(v=>side(s,head(v),v),.014,paint,28);
     // Rear quarter and curved C pillar, continuous from belt to cant rail.
     surface(paint,20,18,(u,v)=>side(s,mix(tail(v),jamb(v),u),v));

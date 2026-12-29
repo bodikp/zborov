@@ -19,6 +19,10 @@ comparisons:
 
 Compare the rounded headlight ends, narrow horizontal grille and wide red rear clusters. Use the ordinary 4199 mm body, excluding the longer GTI.
 
+## Lower doors and rocker panels
+
+The [sill trials](experiments.md#bc362279--fixed-rocker-panels-and-door-hems) separate the opening doors from the painted sill. Both white-car views improved in colour and outline. The Rome outline improved while colour error rose by 0.06. The rear corner of the door still needs rounding.
+
 ## Rome camera follow-up
 
 The [camera trials](experiments.md#dc88262f--testing-the-rome-camera-against-the-roof) reduced profile RGB error from 33.60 to 33.05. Total outline disagreements fell from 100,538 to 98,166. Roof alignment improved, while the lower sill and pillar need further work.
