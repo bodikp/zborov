@@ -1,5 +1,6 @@
 // Near vegetation is illustrative. All three dates sample the same ground and
 // use the same planting coordinates. This module never consumes the site RNG.
+import {hillSurface} from './land.js'
 import {gate,local} from './geography.js'
 import {path,road,localPt,rooms} from './passage.js'
 const {sin,cos,PI,hypot}=Math,tau=2*PI
@@ -154,13 +155,7 @@ function tuft(T){
 export function grove(T,scene,{H,crest,outside,trail,small=false,maps={},settings={}}){
  const root=new T.Group(),obj=new T.Object3D(),crowns=[]
  root.name='Near woodland and verge';scene.add(root)
- // Interpolate the same two triangles as landMesh. H has finer relief than
- // the rendered surface, so using H directly can leave small pebbles afloat.
- function floor(x,z){
-  const i=Math.floor(x),j=Math.floor(z),u=x-i,v=z-j
-  return H(i,j)*(1-Math.max(u,v))+H(i+1,j+1)*Math.min(u,v)+
-   (u>v?H(i+1,j)*(u-v):H(i,j+1)*(v-u))
- }
+ const floor=(x,z)=>hillSurface(x,z,H)
  function batch(name,g,m,count,shadow){
   const mesh=new T.InstancedMesh(g,m,count)
   mesh.name=name;mesh.castShadow=shadow;mesh.receiveShadow=true

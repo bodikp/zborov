@@ -12,6 +12,8 @@ import {lightAt} from './lightzones.js'
 import {sectors} from './sector.js'
 import {lighting} from './radiance.js'
 import {grove} from './grove.js'
+import {woodlandPlacement,drawTrees} from './streetTrees.js'
+import {treeLayer} from '../../assets/vegetation/tree-layer.js'
 import {finery} from './finery.js'
 import {household as rework} from './lifeFine.js'
 import {coppice} from './winter.js'
@@ -134,7 +136,9 @@ export async function world(R,scene,assets,small,shared,settings){
  canopy.renderOrder=6;canopy.frustumCulled=false;forest.add(canopy)
  })
  const gates=Object.values(portals)
- const overgrowth=new T.Group();forest.add(overgrowth)
+ const overgrowth=new T.Group(),legacyGrowth=new T.Group(),regrowth=[]
+ forest.add(overgrowth);overgrowth.add(legacyGrowth)
+ let woodland
  // Canopy in the 1991 aerial visibly extends well into the wards.
  for(let i=0;i<4;i++){
  const A=[]
@@ -149,10 +153,11 @@ export async function world(R,scene,assets,small,shared,settings){
  // and ground cover retain their original random sequence.
  const trees=A.map(p=>[...p,new T.Color(.83+rand()*.78,1.14+rand()*.44,1.21+rand()*.67)])
    .filter(([x,,z])=>!gates.some(g=>gateApproach(g,x,z)))
+ for(const [x,,z,h] of trees)regrowth.push(woodlandPlacement(x,z,h))
  const v=instance(new T.PlaneGeometry(),mat,trees,([x,y,z,h,tint])=>{
   obj.position.set(x,y,z);obj.scale.set(h*.96,h,1)
   return tint
- },false,false);v.renderOrder=6;v.frustumCulled=false;overgrowth.add(v)
+ },false,false);v.renderOrder=6;v.frustumCulled=false;legacyGrowth.add(v)
  }
  overgrowth.visible=false
  const proxy=new T.MeshBasicMaterial({depthWrite:false,colorWrite:false})
@@ -313,6 +318,17 @@ export async function world(R,scene,assets,small,shared,settings){
    }
    extra.update(n,finely,options.cut,p)
    green.update(n,!settings.original&&settings.woodland&&treeSetting&&!options.evidence,p)
+   if(n===1955&&treeSetting){
+     legacyGrowth.visible=settings.original||!settings.woodland||!!options.evidence
+     if(!legacyGrowth.visible){
+       if(!woodland){
+         woodland=treeLayer(regrowth,redraw)
+         overgrowth.add(woodland.root)
+       }
+       drawTrees(woodland,camera,settings)
+     }
+     if(woodland)woodland.root.visible=!legacyGrowth.visible
+   }
    const lightState=illumination.render(camera,sky.rotation.y,inspection)
    const village=n===2026&&town.street?.daylight
    if(village)village.mode.value=inspection||settings.original||!settings.sky?0:(settings.chartView??1)

@@ -100,6 +100,13 @@ export const shoreline=waterProfile(channel,channelRadius,475)
 // Grading between its vertices can differ from the rendered triangles.
 const spacing=4
 export function surveySurface(x,z,elevation=H){
+ return triangleSurface(x,z,elevation,spacing)
+}
+// The castle grid is one metre inside the first 112 m of each axis.
+export function hillSurface(x,z,elevation=H){
+ return triangleSurface(x,z,elevation,1)
+}
+function triangleSurface(x,z,elevation,spacing){
  const a=Math.floor(x/spacing)*spacing,b=Math.floor(z/spacing)*spacing
  const u=(x-a)/spacing,v=(z-b)/spacing
  return elevation(a,b)*(1-Math.max(u,v))+elevation(a+spacing,b+spacing)*Math.min(u,v)+

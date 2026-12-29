@@ -45,6 +45,16 @@ The [castle walk](../../../../packages/world/checks/walk.mjs) now exercises the 
 
 The returning reviewer `visit55` inspected four new unmarked frames before the matching originals. They recommended keeping the same `old-gate` stop. Its horizontal aim crosses the gate line within 4 cm of the centre. The new view shows the worn path through both piers. The closer southern views reveal the jamb but frame the route off centre. The northern view shows the opening against the slope and tower with the near pier partly screened. Camera and masonry are unchanged. A normal-speed visual walkthrough remains unverified.
 
+### Woodland in the castle wards
+
+Compared with ff740915, the 1955 wards now use the [village tree renderer](../../../../assets/vegetation/tree-layer.js) when near woodland is enabled. [Placement](../../../../packages/world/streetTrees.js) assigns birch or lime and the closest catalogue height. Species and relative abundance are illustrative. [A82](../../../../research/village/images.md#1944-to-1960) supports an overgrown ruin. The same specimen supplies detailed branches, clustered foliage and a distant projection. The original, evidence and woodland-off settings retain the previous camera-facing forms.
+
+In the 640 × 400 visitor run, the 29 checked trees within 17 m of the Old Gate retained their horizontal coordinates and heights. On the first pass the returning reviewer questioned the birch on the right slope. Its root was 28 cm below the rendered hillside. The height samples are finer than the mesh. Vertical ray tests against the actual terrain at all 345 generated positions in this run found ten centres above ground, by up to 12.5 cm. The revised [terrain sampler](../../../../packages/world/land.js) follows the same triangle diagonal at 1 m spacing on the hill and 4 m in the village survey. All 345 revised centres landed 4.5 cm below the surface. This checks the base of the trunk, not every branch.
+
+The returning independent reviewer `visit55` inspected both sets of six unmarked views and preferred the corrected roots. The shared tree layer leaves both jambs legible in `old-gate`, with clear gaps between branches in the two closer southern views. The northern reverse view shows the birch meeting the slope. The [low bush](asset-needs.md#castle-overgrowth-at-walking-distance) beside the pier still stands out. The enclosure reads more deeply in `castle-hill`, with some repeated round crowns. The open court and sunlit broken walls remain visible in `upper-ward`. The last two comparisons use the earlier ee8ad4cc captures before gate clearance. The village control `manor` was nearly unchanged from f6ae07e0 (normalised image RMSE 0.00046).
+
+At the northern reverse view the triangle count rose from 2.07 to 8.19 million. At the first walking approach it rose from 5.96 to 10.05 million. These stills do not measure smoothness in motion. Check both approaches with the manual browser benchmark. This focused review does not rescore the village.
+
 ## Current placement pass
 
 The [bend and bank review](../../../../places/sk/localities/zborov/discovery-1955.md#reading-conflicts-along-the-kamenec) led to a new fit of the inferred lanes. The earlier route near H50 and H51 cut into both marks. Other lines crossed the Kamenec without a deck. The new fit follows the outside of the northeast bend and keeps the parish approach on the inside. It ends the two tracks separately where the evidence does not establish a crossing. On the southeast side the lane stays east of the channel. These lines test one possible layout on the existing terrain. A track ending on a bank may have continued differently in 1955.
@@ -176,7 +186,7 @@ Building rows give ID, centre u and v, width, depth, rotation in radians and a n
 
 **25 reduced marks.** H50, H66, H69, H79, H81, H111, H119, H150, H155, H169, H171, H184, H190, H196, H199, H204, H212 and H218 keep their centres. H44, H70, H107, H136, H161, H221 and H227 use a smaller rectangle shifted inside the original mark. These are provisional fits. Check the original plan before reading an inset as a measured setback.
 
-**14 unresolved marks.** The following conflicts use original rectangles against the model's roads, channel reservation, landmark precincts and fitted neighbours. No candidate was deleted from the source register.
+**14 unresolved marks.** See the [channel measurements](../../../../places/sk/localities/zborov/discovery-1955.md#channel-conflicts-at-the-original-scale) for the six bank conflicts. The following conflicts use original rectangles against the model's roads, channel reservation, landmark precincts and fitted neighbours. No candidate was deleted from the source register.
 
 | Conflict | IDs | Next check |
 | --- | --- | --- |

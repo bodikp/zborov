@@ -1,14 +1,15 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {hillSurface,surveySurface} from '../packages/world/land.js';
 import {scatterTile} from '../assets/materials/scatter-tile.js';
 import {gardenMix,gardenForms,kitchenRow} from '../assets/vegetation/garden.js';
-import {packStreetCrown} from '../assets/vegetation/tree-layer.js';
+import {packStreetCrown,treeLayer} from '../assets/vegetation/tree-layer.js';
 import {streetSpecies} from '../tools/orchard-maps.mjs';
 import ground from '../worlds/sk/zborov/2026/ground.json' with {type:'json'};
 import {specimen} from '../assets/vegetation/catalog.js';
 import {screenBladeLevels} from '../assets/vegetation/screen-blades.js';
 import {clusterCrown} from '../assets/vegetation/distant-crown.js';
-import {crownCut,planting} from '../packages/world/streetTrees.js';
+import {crownCut,planting,woodlandPlacement} from '../packages/world/streetTrees.js';
 
 test('scattered maps remain registered and preserve track orientation',()=>{
   const n=16;
@@ -171,4 +172,40 @@ test('a specified historical crown keeps its catalogue identity when its roots m
   const list=planting(roots,'historic');
   assert.deepEqual(list.map(t=>t.asset),['lime-large','lime-large']);
   assert.notEqual(list[0].id,list[1].id);
+});
+
+test('castle and survey planting follow the mesh diagonal at their respective spacing',()=>{
+  const sample=(x,z)=>x*z;
+  for(const [surface,step] of [[hillSurface,1],[surveySurface,4]]){
+    assert.equal(surface(-.75*step,-.25*step,sample),.25*step*step);
+    assert.equal(surface(-.25*step,-.75*step,sample),.25*step*step);
+    assert.equal(surface(.5*step,.5*step,sample),.5*step*step);
+  }
+});
+
+test('woodland trees use the same specimen and ground anchor from either side',async t=>{
+  const T=await import('three');
+  t.mock.method(T.TextureLoader.prototype,'load',()=>new T.Texture());
+  const sapling=woodlandPlacement(-42,-30,3.1);
+  const tree=woodlandPlacement(-37,-32,6.7);
+  for(const p of [sapling,tree]){
+    assert(['lime','birch'].includes(p.kind));
+    assert.equal(p.asset,specimen(p.kind,p.size).id);
+    assert.deepEqual(woodlandPlacement(p.x,p.z,p.h),p);
+  }
+  assert.equal(sapling.size,'small');
+  assert.equal(tree.size,'medium');
+  const layer=treeLayer([tree],()=>{});
+  t.after(()=>layer.dispose());
+  const camera=new T.PerspectiveCamera(55,1.6,.1,900);
+  const id=tree.asset;
+  for(const d of [10,330,-10]){
+    camera.position.set(tree.x,tree.y+3,tree.z+d);
+    camera.lookAt(tree.x,tree.y+3,tree.z);
+    camera.updateMatrixWorld();
+    const cut=layer.draw(camera,510);
+    assert.equal(tree.asset,id);
+    assert.equal(cut.trees,d===330?0:1);
+    if(cut.trees)assert.deepEqual(tree.group.position.toArray(),[tree.x,tree.y,tree.z]);
+  }
 });

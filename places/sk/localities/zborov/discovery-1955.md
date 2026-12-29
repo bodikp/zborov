@@ -91,6 +91,23 @@ For the other conflicts, check the [sheet index](#which-1955-sheets-cover-the-ma
 | H54, H55, H108, H224 | Bank vegetation or a track occupies the marks. No clear separate roof. |
 | H58, H131 | Pale rectangular patches warrant a second look. The modern channel reservation cuts through them. Check historical bank position before rejecting either. |
 
+### Channel conflicts at the original scale
+
+I rechecked MP-079 at level 19 around H58 and H131. At the northeast bend, the pale mark near H58 sits among irregular dark patches. Its edges do not resolve the bend independently of trees and shadows. South of the main crossing at H131 a longer pale patch follows the direction of the dark bands on both sides. The image alone cannot separate a roof from the exposed strip along the bank.
+
+To distinguish the two cases, I sampled the original [rectangles](../../../../worlds/sk/zborov/1955/placements.json) before any shrinking or repositioning. At each cell centre I measured the shortest planar distance to any [channel segment](geo/channel.json). The last column counts centres within the [model radius](../../../../packages/world/land.js) of 7.5 m. The radius defines a building exclusion. The wet width varies. These percentages describe model conflicts and give no date or confidence for an individual roof.
+
+| Mark | Centre to channel axis | Share of rectangle inside corridor |
+| --- | ---: | ---: |
+| H54 | 7.91 m | 46% |
+| H55 | 0.09 m | 100% |
+| H58 | 1.91 m | 88% |
+| H108 | 4.49 m | 67% |
+| H131 | 12.11 m | 12% |
+| H224 | 12.61 m | 19% |
+
+The 10 cm and 5 cm grids agreed to within 0.1 percentage point. H58 requires a fresh check of the channel itself. At H131 and H224, the [assembly check](../../../../assets/architecture/sites.js) also flags a road. Check both edges against the sheet and its revision date before narrowing a mark to fit. Keep all six unresolved.
+
 ## What the current visit actually contains
 
 The [dated register](../../../../worlds/sk/zborov/1955/placements.json) has 245 candidate rectangles, 23 road lines and four timber crossings. At 9482f12c the [settlement builder](../../../../packages/world/valley.js) resolves 214 ordinary placements through regional templates. It reduces 26 and omits 31. The [register review](../../../../worlds/sk/zborov/1955/review.md#register-and-unresolved-fits) identifies each affected mark and the checks still needed. The main uncertainty is whether clearance failures indicate misregistration, a displaced road or an ambiguous mark. The historical survey may predate the modelled year.

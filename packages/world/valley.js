@@ -17,7 +17,7 @@ import {familyById,coverings} from '../../assets/architecture/catalog.js'
 import {propertyNetwork,paintCourts} from './propertyNetwork.js'
 import {regionalBuilder} from './regional.js'
 import {streetLayer} from './streetLayer.js'
-import {streetTrees} from './streetTrees.js'
+import {streetTrees,drawTrees} from './streetTrees.js'
 import {waterProfile,settlementCover} from '../../assets/ground/settlement.js'
 import {forecourts} from './precincts.js'
 import {finishLibrary,applyLandmarkFinish} from '../../assets/materials/architecture.js'
@@ -470,8 +470,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
        plants=streetTrees(gardens,treeData,'historic',refresh,{sample,beds:yards?.beds3D??[]})
      }
      plants.toggle(true)
-     camera.updateMatrixWorld()
-     plants.draw(camera,(settings.pixelsHigh||720)*camera.projectionMatrix.elements[5]/2,{},settings.software)
+     drawTrees(plants,camera,settings)
    }
    // Historical shells have their own paint and roofs, with live light.
    const finishes=historicFinishes

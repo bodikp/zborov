@@ -7,7 +7,7 @@ import {construction} from '../../assets/architecture/batch.js'
 import {gardenShrub} from '../../assets/vegetation/garden.js'
 import {createGroundCover} from '../../assets/ground/field.js'
 import {grid} from './atlas.js'
-import {hash,H} from './land.js'
+import {hash,H,hillSurface} from './land.js'
 import {nearest} from './streetRoute.js'
 // Species are interpretations. Keep each period's collision-filtered roots.
 // Only the modern street uses its surveyed hedge and station distances.
@@ -22,6 +22,14 @@ export function planting(roots,scope){
    list.push({...tree,layer,i,hedge,s,d})
  }))
  return list
+}
+
+// Inferred broadleaf regeneration uses the same specimen library as the
+// settlement. Short trees here are saplings, not orchard placements.
+export function woodlandPlacement(x,z,h){
+ const u=Math.round(100*x),v=Math.round(100*z),seed=hash(u,v)
+ return treePlacement('zborov/1955/woodland/'+u+'/'+v,x,hillSurface(x,z)-.045,z,h,seed,
+   {kind:seed<.5?'birch':'lime'})
 }
 
 // Retain the compact plants in the static village. Cache additional shoots
@@ -55,6 +63,13 @@ function gardenDetail(root,{sample,beds}){
    }
    return field.stats.blades
  }
+}
+
+// The historic settlement and castle use the same screen-space cut.
+export function drawTrees(layer,camera,settings){
+ camera.updateMatrixWorld()
+ const focal=(settings.pixelsHigh||720)*camera.projectionMatrix.elements[5]/2
+ return layer.draw(camera,focal,{},settings.software)
 }
 
 export function streetTrees(gardens,roots,scope,refresh,groundCover){
