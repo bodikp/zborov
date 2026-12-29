@@ -261,7 +261,8 @@ export function compareAsset({stage,api,asset,row,c,el,tr,link,button,message,na
         if(!res.ok)throw Error('No pixel benchmark');
         const data=await res.json();
         if(closed)return;
-        if(data.paint!==subject.paint||data.wheels!==subject.wheels||data.shiftX!==v.shiftX||
+        if(data.paint!==subject.paint||data.wheels!==subject.wheels||
+          data.rightHandDrive!==subject.rightHandDrive||data.shiftX!==v.shiftX||
            data.exposure!==v.exposure||data.backdrop!==v.backdrop||
            JSON.stringify(data.pose)!==JSON.stringify(v.pose))throw Error('Stale pixel benchmark');
         stats=data;

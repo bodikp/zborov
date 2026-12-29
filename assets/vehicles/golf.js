@@ -9,7 +9,7 @@ function facets(pattern){
     const bytes=new Uint8Array(pattern.length*4);
     for(let i=0;i<pattern.length;i++){
       const a=pattern.charCodeAt(i);
-      const v=Math.min(255,Math.max(0,(a-24)*1.31));
+      const v=Math.min(255,Math.max(0,pattern===bowl?(a-45)*1.64+(i%256<90?-8:0):(a-24)*1.31));
       bytes.set([v,v,v,255],4*i);
     }
     const map=new DataTexture(bytes,256,96);
@@ -24,7 +24,7 @@ function facets(pattern){
 }
 // Five-door Type 5K. Body stations in metres, +X forward. LS-GOLF-ROME
 // constrains the doors and glazing. Both ends follow LS-GOLF-5K-01/02.
-export function golfBody({estatePlate,material,surface,box,oval,rod,action,release,steering,
+export function golfBody({rightHandDrive,estatePlate,material,surface,box,oval,rod,action,release,steering,
   paint,glass,black,bright,steel,lamp,red,orange,seat,f,b,r}){
   const sides=[-1,1],mix=(a,b,t)=>a+(b-a)*t;
   const clip=t=>Math.max(0,Math.min(1,t));
@@ -39,8 +39,8 @@ export function golfBody({estatePlate,material,surface,box,oval,rod,action,relea
   rearGlass.ior=1.25;
   rearGlass.clearcoat=.07;
   const doorGlass=glass.clone();
-  doorGlass.opacity=.62;
-  doorGlass.color.setHex(0x575f5b);
+  doorGlass.opacity=.67;
+  doorGlass.color.setHex(0x525e59);
   doorGlass.ior=1.32;
   const sill=.195;
   const belt=x=>.997-.019*x;
@@ -86,11 +86,11 @@ export function golfBody({estatePlate,material,surface,box,oval,rod,action,relea
   const edge=(s,q)=>top(s*2.0995)+(s===1?-.05:.026)*(1-q*q)+(s>0?brow(q):0);
   const rail=x=>1.432-.077*((x+.604)/.997)**4-.059*rise((x+.42)/.41)-.021*rise((-x-1.23)/.27);
   const railZ=x=>.688-.059*((x+.65)/.99)**4;
-  const head=v=>mix(front,.083,v)+.491*v*(1-v)-.033*v**6;
+  const head=v=>mix(front,.083,v)+.71*v*(1-v)+.018*v**6;
   const tail=v=>mix(rear,-1.526,v)+.002*Math.sin(v*Math.PI);
   const pillar=v=>-.307+.008*v;
-  const jamb=v=>-1.23+.065*v-.083*Math.sin(Math.PI*v)+.091*v**9;
-  const side=(s,x,v,off=0)=>[x,mix(belt(x),rail(x),v),s*(mix(.842,railZ(x),v)+.025*Math.sin(Math.PI*v)+off)];
+  const jamb=v=>-1.23+.122*v-.083*Math.sin(Math.PI*v)+.091*v**9;
+  const side=(s,x,v,off=0)=>[x,mix(belt(x),rail(x),v),s*(mix(.842,railZ(x),v)+(.025+.039*rise((x-.04)/.59))*Math.sin(Math.PI*v)+off)];
   // The rear return meets the bumper above the sill. Its opening is
   // smaller than the front steering clearance. Share the cut and lip radii.
   const arches=[[b,.351],[f+.024,.391]];
@@ -148,27 +148,30 @@ export function golfBody({estatePlate,material,surface,box,oval,rod,action,relea
     for(const aft of [false,true]){
       door(aft);
       const pane=(u,v,off=0)=>side(s,mix(aft?jamb(v):pillar(v),aft?pillar(v):head(v),u),v,off);
-      surface(doorGlass,26,18,pane);
+      const header=u=>aft?.092*(1-u)**2+.035:.035*(1-u)**3;
+      surface(paint,26,4,(u,v)=>pane(u,1-v*header(u),.004));
+      surface(doorGlass,26,18,(u,v)=>pane(u,v*(1-header(u))));
       for(const t of [0,1]){
         const thickness=aft===Boolean(t)?.039:.019;
         surface(black,3,18,(u,v)=>pane(t+(t?-1:1)*thickness*u,v,.003));
-        line(u=>pane(u,t),.011);
+        line(u=>pane(u,t*(1-header(u))),.009);
       }
-      if(aft)line(v=>pane(.223,v,.004),.011);
+      if(aft)line(v=>pane(.223,v*(1-header(.223)),.004),.011);
       const x=aft?-1.008:-.106,y=belt(x)-.114,z=breadth(x,y);
       oval(x,y,s*z,.111,.037,.009,steel);
       box(x,y+.009,s*(z+.017),.195,.031,.041,paint,.015);
       if(!aft){
-        rod([.724,.971,s*.838],[.453,.986,s*.922],.023,black);
+        surface(black,10,10,(u,v)=>pane(1-.19*u,.24*v*(1-u),.009));
+        box(.61,.957,s*.849,.288,.066,.096,black,.031);
         // The outer indicator follows the break between the painted cap and base.
-        oval(.436,.986,s*.924,.092,.055,.145,black);
+        oval(.421,.986,s*.911,.101,.052,.154,black);
         surface(paint,36,12,(u,v)=>{
           const theta=u*2*Math.PI,t=v*Math.PI/2;
-          return [.436+.094*Math.cos(theta)*Math.cos(t),.996+.095*Math.sin(t),
-            s*(.924+.146*Math.sin(theta)*Math.cos(t))];
+          return [.421+.097*Math.cos(theta)*Math.cos(t),1.012+.083*Math.sin(t),
+            s*(.911+.154*Math.sin(theta)*Math.cos(t))];
         });
-        line(u=>[.436+.093*Math.cos(u*2.2-.45),.993,s*(.924+.146*Math.sin(u*2.2-.45))],.006,steel);
-        oval(.363,1.012,s*.935,.019,.049,.092,bright);
+        line(u=>[.421+.097*Math.cos(u*2.2-.45),1.004,s*(.911+.158*Math.sin(u*2.2-.45))],.004,steel);
+        oval(.352,1.012,s*.92,.019,.049,.092,bright);
       }
       release();
     }
@@ -196,36 +199,38 @@ export function golfBody({estatePlate,material,surface,box,oval,rod,action,relea
   box(1.264,.687,0,.622,.161,.975,black,.067);
   box(1.264,.783,0,.47,.057,.51,steel,.026);
   compactCabin({box,rod,oval,seat,black,steel,bright,steering,material},
-    {width:1.49,front:.139,rear:-.736,dash:.592,hip:.448});
-  box(.213,1.304,0,.042,.077,.243,black,.02);
-  rod([.213,1.309,0],[.175,1.375,0],.014,black);
+    {rightHandDrive,width:1.49,front:.139,rear:-.736,dash:.592,hip:.47,headrestLift:.074});
+  box(.193,1.348,0,.042,.077,.243,black,.02);
+  rod([.193,1.35,0],[.175,1.375,0],.014,black);
   box(-1.411,.678,0,.76,.068,1.443,seat,.03);
 
   // Curved ends of the roof meet the header and hatch, including at centre.
   function screen(s,q,v,off=0){
     const x=s===1?head(v):tail(v);
     const [X,Y,Z]=side(1,x,v);
-    const bow=s===1?mix(.221,.128,v):mix(.19,.118,v);
-    return [X+s*(bow*(1-q*q)+off),Y+mix(s>0?.024:.035,.051,v)*(1-q*q),q*Z];
+    const bow=s===1?mix(.221,.128,v)+.076*Math.sin(Math.PI*v):mix(.19,.118,v);
+    return [X+s*(bow*(1-q*q)+off),Y+mix(s>0?.022:.035,.051,v)*(1-q*q),q*Z];
   }
   surface(paint,38,32,(u,v)=>{
     const q=2*v-1,a=screen(-1,q,1),b=screen(1,q,1);
     const x=mix(tail(1),head(1),u);
     return [mix(a[0],b[0],u),rail(x)+(.051+.022*Math.sin(Math.PI*u))*(1-q*q),q*railZ(x)];
   });
+  const frit=material('windscreen frit',0x121818,.65,.63);
   for(const s of sides){
     if(s<0)action('Hatch','z',-1.15,tail(1),rail(tail(1)),0);
     // Painted roof header and scuttle surround the inset bonded screen.
-    const inset=s>0?.042:0,lo=s>0?.059:0,hi=s>0?.976:1;
-    const pane=(q,v,d=0)=>screen(s,q*(1-inset),mix(lo,hi,v),d);
-    surface(s<0?rearGlass:glass,36,20,(u,v)=>pane(2*u-1,v));
+    const lo=s>0?.092:0,hi=s>0?.999:1;
+    const boundary=v=>s>0?.932-.156*(1-v)**10+.005*v**12:1;
+    const pane=(q,v,d=0)=>screen(s,q*boundary(v),mix(lo,hi,v),d);
+    surface(s<0?rearGlass:glass,44,32,(u,v)=>pane(2*u-1,v));
     for(const t of [0,1]){
       if(s>0){
-        surface(paint,36,6,(u,v)=>screen(s,2*u-1,t?mix(hi,1,v):v*lo));
-        surface(paint,6,20,(u,v)=>screen(s,(2*t-1)*(1-u*inset),mix(lo,hi,v)));
+        surface(paint,44,6,(u,v)=>screen(s,2*u-1,t?mix(hi,1,v):v*lo));
+        surface(paint,6,32,(u,v)=>screen(s,(2*t-1)*mix(1,boundary(v),u),mix(lo,hi,v)));
       }
-      surface(black,32,3,(u,v)=>pane(2*u-1,t+(t?-1:1)*v*.047,.003));
-      surface(black,3,18,(u,v)=>pane((2*t-1)*(1-u*.033),v,.003));
+      surface(frit,44,3,(u,v)=>pane(2*u-1,t+(t?-1:1)*v*.047,.003));
+      surface(frit,3,32,(u,v)=>pane((2*t-1)*(1-u*.033),v,.003));
     }
     if(s<0){
       surface(paint,36,10,(u,v)=>{
@@ -278,7 +283,8 @@ export function golfBody({estatePlate,material,surface,box,oval,rod,action,relea
       return [x-s*depth*v,y-.046*v*rise(depth/.12),z*(1-.22*v)];
     });
     surface(paint,52,24,(u,v)=>cap(s,2*u-1,mix(base(s*2.0995),s>0?edge(s,2*u-1):.658,v)));
-    const plateY=s>0?.524:.531;
+    if(s>0)surface(black,48,4,(u,v)=>cap(1,2*u-1,base(2.0995)+.014*v,.002));
+    const plateY=.531;
     const plateX=s>0?2.135:2.108;
     if(s<0)surface(paint,36,8,(u,v)=>cap(-1,(2*u-1)*(.392-.045*(2*v-1)**4),
       .445+.175*v,.003+.011*Math.sin(Math.PI*v)**2));
@@ -286,7 +292,7 @@ export function golfBody({estatePlate,material,surface,box,oval,rod,action,relea
       const plug=u=>cap(1,.309+.022*Math.cos(2*Math.PI*u),.471+.021*Math.sin(2*Math.PI*u),.002);
       line(plug,.001,steel,24);
     }
-    if(s>0)box(2.103,plateY,0,.056,.12,.395,paint,.009);
+    if(s>0)box(2.108,plateY,0,.061,.12,.395,paint,.009);
     box(s*plateX,plateY,0,.022,.124,s>0?.39:.524,black,.009);
     estatePlate(s,s*(plateX+.014),plateY,.109,s>0?.72:1);
     if(s<0){
@@ -307,27 +313,36 @@ export function golfBody({estatePlate,material,surface,box,oval,rod,action,relea
   }
   // Rounded cooling opening, bumper lip and black slats.
   const grille=material('grille polymer',0x0c0d0b,.63,.82);
-  const intake=(u,v,d)=>cap(1,(2*u-1)*(.742+.067*v-.086*(2*v-1)**4),
-      .258+.171*v+(.046-.026*v)*(2*u-1)**6,d);
+  const intake=(u,v,d)=>cap(1,(2*u-1)*(.742+.068*v-.077*(2*v-1)**4),
+      .274+.154*v+(.042-.026*v)*(2*u-1)**4,d);
   surface(grille,48,14,(u,v)=>intake(u,v,.002));
-  for(const v of [.17,.38,.59,.80])line(u=>intake(u,v,.006),.003,grille,44);
+  const fins=material('intake fins',0x141816,.6,.57);
+  for(const v of [.14,.35,.56,.77])line(u=>intake(.25+.5*u,v,.005),.0023,fins,36);
+  for(const t of sides)for(const v of [.27,.5,.73])
+    line(u=>intake(.5+t*(.27+.22*u),v,.006),.0034,fins,20);
   for(const v of [0,1])line(u=>intake(u,v,.005),.004,steel,48);
   for(const t of sides){
-    surface(black,5,12,(u,v)=>intake(.5+t*(.237+.027*v+.029*u),v,.009));
+    surface(black,5,12,(u,v)=>intake(.5+t*(.223+.029*v+.038*u),v,.009));
   }
   surface(grille,38,8,(u,v)=>cap(1,(2*u-1)*(.428+.039*v),.653+.101*v,.006));
   for(const y of [.678,.71,.739])line(u=>cap(1,(2*u-1)*.408,y,.011),.004,grille);
   for(const t of sides){
-    line(u=>cap(1,t*(.86+.14*u),.668-.026*Math.sin(u*Math.PI),.002),.0015,steel);
-    line(u=>flank(t,1.48+.6195*u,.668-.015*Math.sin(Math.PI*u)),.0015,steel);
+    line(u=>cap(1,t*(.803+.197*u),.681-.046*Math.sin(u*Math.PI),.002),.0015,steel);
+    line(u=>flank(t,1.48+.6195*u,.676-.018*Math.sin(Math.PI*u)),.0015,steel);
   }
   // Stations are normalized lateral position and height in metres for
   // the lower and upper rails. Both sides share one pressing and one UV set.
   const headRails=[
-    [.3942,.6598,.4385,.7352],[.4685,.6268,.5065,.7624],[.5524,.6339,.5731,.7862],
-    [.6511,.6452,.6718,.8191],[.7302,.6533,.756,.8435],[.8002,.667,.8315,.8584],
-    [.8578,.6851,.8886,.8615],[.8852,.7051,.9132,.8479],[.9106,.7489,.9216,.8304],
-    [.9237,.7797,.9229,.8111]];
+    [0.40588, 0.6627, 0.44384, 0.73634],
+    [0.4745, 0.62737, 0.50894, 0.76272],
+    [0.55773, 0.63406, 0.57506, 0.78601],
+    [0.6544, 0.64417, 0.67218, 0.81804],
+    [0.73203, 0.65139, 0.75728, 0.84149],
+    [0.80076, 0.66504, 0.83631, 0.85584],
+    [0.85835, 0.68352, 0.89931, 0.85718],
+    [0.88619, 0.70349, 0.93532, 0.84269],
+    [0.91648, 0.7465, 0.95124, 0.82551],
+    [0.94171, 0.77706, 0.94968, 0.807]];
   const tailRails=[
     [.4214,.8614,.4211,.8727],[.453,.8343,.446,.9249],[.4968,.82,.4916,.9542],
     [.5663,.8194,.5614,.9689],[.6355,.8208,.6647,.9856],[.7267,.8203,.747,.9963],
@@ -342,8 +357,8 @@ export function golfBody({estatePlate,material,surface,box,oval,rod,action,relea
     return [mix(interp(0),interp(2),v),mix(interp(1),interp(3),v)];
   }
   lamp.color.setHex(0xe7e4dc);
-  lamp.roughness=.21;
-  lamp.metalness=.08;
+  lamp.roughness=.157;
+  lamp.metalness=.03;
   lamp.map=facets(bowl);
   const brake=red.clone();
   brake.color.setHex(0xff0911);
@@ -359,7 +374,7 @@ export function golfBody({estatePlate,material,surface,box,oval,rod,action,relea
       // Two reflector bowls under the cover. Follow the swept outer edge.
       const bowlAt=(x,y,w,h)=>Math.max(0,1-((u-x)/w)**2-((v-y)/h)**2);
       const recess=.004*(bowlAt(.247,.49,.096,.36)+bowlAt(.58,.49,.152,.42));
-      return cap(1,s*q,y+.001,.011+h+.004*Math.sin(v*Math.PI)-recess);
+      return cap(1,s*q,y+.003,.011+h+.004*Math.sin(v*Math.PI)-recess);
     };
     surface(lamp,90,36,lens,null,null,uv);
     for(const v of [0,1])line(u=>lens(u,v,.002),.004,black,48);

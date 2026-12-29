@@ -1,10 +1,10 @@
 // Cabin dimensions in metres. Interior surfaces inherit the same trim
 // material across movable door inserts, seat cushions and the rear bench.
 export function compactCabin({box,rod,oval,seat,black,steel,bright,steering,material},
-  {width,front,rear,dash,hip}){
+  {width,front,rear,dash,hip,rightHandDrive=false,headrestLift=0}){
   const cloth=material('seat piping',0x222629,.86,0);
   const dial=material('instrument face',0x131a1d,.41,0);
-  const sides=[-1,1],driver=-width*.26;
+  const sides=[-1,1],driver=(rightHandDrive?1:-1)*width*.26;
   // Carpet, kick panels and bulkhead hide the back of the wheel houses.
   box(0,hip-.135,0,1.65,.047,width*1.05,cloth,.018);
   box(dash+.167,hip+.095,0,.089,.473,width*1.054,black,.028);
@@ -24,8 +24,8 @@ export function compactCabin({box,rod,oval,seat,black,steel,bright,steering,mate
     }
     box(front-.235,hip+.263,z,.114,.536,.414,seat,.056);
     for(const x of [front-.255,rear-.212]){
-      for(const t of sides)rod([x,hip+.459,z+t*.065],[x,hip+.566,z+t*.065],.008,bright);
-      box(x,hip+.61,z,.139,.177,.262,seat,.065);
+      for(const t of sides)rod([x,hip+.459,z+t*.065],[x,hip+.566+headrestLift,z+t*.065],.008,bright);
+      box(x,hip+.61+headrestLift,z,.139,.177,.262,seat,.065);
     }
     box(dash,.827,s*width*.409,.064,.079,.129,steel,.018);
     for(let i=-2;i<=2;i++)box(dash-.034,.827+i*.012,s*width*.409,.008,.009,.109,black);

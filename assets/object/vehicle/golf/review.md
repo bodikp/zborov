@@ -23,6 +23,37 @@ Compare the rounded headlight ends, narrow horizontal grille and wide red rear c
 
 The [cleaned cutout](../../../../evidence/collections/living-streets/fit-targets/golf-front-clean.png) is an AI edit of LS-GOLF-5K-01. Its alpha, changed highlights and glazing are the fitting target. The Lab retains the original photographic references. See [reproduction instructions](../../../../tools/vehicle-depth.md#fit-the-cleaned-golf-cutout).
 
+### Cabin, headlamps and intake
+
+The white Australian car now has its controls on the right. The default town model and the grey profile keep their controls on the left. The camera poses, paint and exposures are unchanged from 71676276. This pass reshaped the windscreen surround, side glazing, mirror caps, reflector housings and lower intake.
+
+On the 850 × 568 cleaned target, transparent four-sample Cycles error fell from 22.06 to 21.15. Silhouette IoU rose from 98.61% to 98.69%, with 1,282 missing and 1,998 extra pixels. The missing count fell by 290 and the excess count rose by 95. A second run kept the environment visible through the windows and used the first run's model alpha to isolate the car. The table compares those normally lit runs, including the edited reflections.
+
+| Region | 71676276 | Revised |
+| --- | ---: | ---: |
+| Whole car | 21.94 | 20.99 |
+| Windscreen centre | 12.30 | 14.82 |
+| Cowl | 18.91 | 18.37 |
+| Near pillar and mirror | 34.12 | 28.75 |
+| Near lamp | 25.84 | 25.43 |
+| Far corner | 51.90 | 49.84 |
+| Grille | 32.23 | 32.17 |
+| Front wheel and arch | 20.61 | 20.61 |
+
+At 4272 × 2856, using the normal three-sample render and the independent mesh silhouette, cleaned-target error went from 22.533 to 21.646. The 1533 × 1026 cutout is resampled to this grid. Upsampling adds no photographic detail. Outline misses fell from 88,183 to 82,723. The near lamp region (2156, 1488, 890, 463) had 27,549 pixels above 80 mean absolute error, down from 32,012. The far corner (3754, 1307, 251, 503) still had 21,826 of 85,152 common pixels above 80, down from 23,303 of 85,161. This concentration is visible as an overly exposed reflector below the bonnet.
+
+The reviewer identified an overly deep far lamp, a narrow painted bumper return, thin wheel-cover arms and a bright far pillar. Raising both lamps by 7 mm improved the far corner but hurt the near lamp, so the model keeps a smaller lift. The central windscreen is now too blue. The synthetic plate also contributes a large residual.
+
+The native Lab comparison uses the original photos and original masks. Relative to 71676276 all three outlines improved, but the all-views colour regression check failed for rear and profile. Front headlamp error on the original dropped from 28.77 to 27.32. Rear glass improved from 43.43 to 42.98 while the tail lamp stayed at 29.11.
+
+| View | Outline misses | Revised IoU | RGB error | Common RGB error |
+| --- | ---: | ---: | ---: | ---: |
+| Front | 98,165 → 95,961 | 98.48% | 30.36 → 29.25 | 30.36 → 29.14 |
+| Rear | 154,840 → 147,610 | 97.83% | 33.46 → 33.62 | 33.47 → 33.55 |
+| Profile | 109,544 → 106,305 | 96.09% | 39.75 → 40.18 | 39.74 → 40.10 |
+
+### Cleaned comparison at 71676276
+
 At the fixed 850 × 568 camera, mean absolute channel difference fell from 45.21 to 22.06 and outline IoU rose from 97.21% to 98.61%. The baseline is ea32b8ff with the previous 0.73 stop exposure. The revised render uses 1.41 stops. Both are four-sample guided Cycles cutouts. The remaining 1,572 missing and 1,903 excess pixels are excluded from colour means.
 
 | Rectangle | x, y, width, height | Earlier error | Revised error |

@@ -20,6 +20,7 @@ for(const [name,v] of Object.entries(views)){
     assert.equal(row.shiftX,v.shiftX);
     assert.equal(row.paint,subjects[v.source].paint);
     assert.equal(row.wheels,subjects[v.source].wheels);
+    assert.equal(row.rightHandDrive,subjects[v.source].rightHandDrive);
     assert.equal(row.exposure,v.exposure);
     assert.equal(row.backdrop,v.backdrop);
     assert.deepEqual([row.width,row.height],v.original);

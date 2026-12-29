@@ -9,13 +9,27 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("target", type=Path)
 parser.add_argument("render", type=Path)
 parser.add_argument("board", type=Path)
+parser.add_argument("--outline", type=Path,
+                    help="Same-size vehicle-pixels error PNG, for an opaque background render")
 parser.add_argument("--region", nargs=5, action="append", default=[],
                     metavar=("NAME", "X", "Y", "WIDTH", "HEIGHT"),
                     help="Measure a fixed rectangle in render pixels, repeatable")
 args = parser.parse_args()
 target, render = (Image.open(path) for path in (args.target, args.render))
-if any(image.mode != "RGBA" for image in (target, render)):
-    parser.error("Both images must have an alpha channel")
+if target.mode != "RGBA":
+    parser.error("The cleaned target needs an alpha channel")
+if args.outline:
+    outline = Image.open(args.outline)
+    if outline.mode != "RGBA" or outline.size != render.size:
+        parser.error("Use a vehicle-pixels outline on the render's pixel grid")
+    # Red channels 47 and 255 denote common and mesh-only pixels.
+    # Both transparent pixels and cyan pixels lie outside the model.
+    rgba = np.asarray(outline)
+    visible = (rgba[:, :, 3] == 255) & np.isin(rgba[:, :, 0], [47, 255])
+    render = render.convert("RGBA")
+    render.putalpha(Image.fromarray(visible.astype(np.uint8) * 255))
+elif render.mode != "RGBA":
+    parser.error("Pass a cutout with alpha or supply --outline")
 if abs((target.width / target.height) / (render.width / render.height) - 1) > .005:
     parser.error("Expected matching full-frame proportions")
 target = target.resize(render.size, Image.Resampling.LANCZOS)
@@ -24,7 +38,8 @@ a, b = (image[:, :, 3] >= 128 for image in (photo, model))
 common = a & b
 if not common.any():
     parser.error("No overlapping opaque pixels")
-error = np.abs(photo[:, :, :3] - model[:, :, :3]).mean(axis=2)
+delta = model[:, :, :3] - photo[:, :, :3]
+error = np.abs(delta).mean(axis=2)
 print(f'IoU {common.sum() / (a | b).sum():.4%}  missing {(a & ~b).sum()}  excess {(b & ~a).sum()}')
 print(f'Mean absolute RGB error {error[common].mean():.3f}/255')
 for name, *rectangle in args.region:
@@ -34,7 +49,12 @@ for name, *rectangle in args.region:
     region = np.s_[y:y+h, x:x+w]
     values = error[region][common[region]]
     mean = f"{values.mean():.2f}" if values.size else "n/a"
-    print(f"{name}: mean {mean}, {values.size} common, {(a ^ b)[region].sum()} unmatched")
+    bias = ", ".join(f"{value:+.1f}" for value in
+                     delta[region][common[region]].mean(axis=0)) if values.size else "n/a"
+    missing = (a[region] & ~b[region]).sum()
+    extra = (b[region] & ~a[region]).sum()
+    print(f"{name}: mean {mean}, {values.size} common, {missing + extra} unmatched "
+          f"({missing} missing, {extra} extra), {(values > 80).sum()} above 80, RGB bias {bias}")
 # Rank fixed tiles by cumulative brightness, retaining narrow but severe misses.
 tiles = []
 for y in range(0, render.height, 64):

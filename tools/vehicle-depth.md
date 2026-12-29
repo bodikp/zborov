@@ -131,3 +131,7 @@ python tools/compare-vehicle-cutout.py \
 ```
 
 Inspect all three rows together. From top to bottom they show the cleaned image, render and colour error. Alpha of at least 128 defines each silhouette. Cyan marks missing pixels and orange marks excess. The greyscale map covers the intersection and measures mean absolute sRGB channel difference. The ten tiles printed at the end rank total error over the intersection to locate problem areas. A tile with a severe shape miss can have low RGB error, so check unmatched counts as well. The plate has synthetic lettering and the same lamp texture sources are used during fitting. No threshold here certifies realism.
+
+To preserve light transmitted through multiple panes of glass, omit `--cutout` from the Blender command. Run `node tools/vehicle-pixels.mjs "$d" golf assets/object/vehicle/golf/cameras.json 1` and add `--outline "$d/front-error.png"` to the Python command. The common and mesh-only classes supply the model silhouette. The cleaned target still supplies its own alpha. Omit the scale factor 1 for a native-resolution render. Compare revisions using the same lighting and mask method throughout.
+
+Each region also reports the count of common pixels with mean channel error above 80 and the signed channel bias (render minus target). A positive red bias means the red channel is too bright on average. Opposite errors can cancel in a signed average, so inspect the error map alongside the counts.

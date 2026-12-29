@@ -84,3 +84,17 @@ test('Golf clear indicator is independently switched within the headlamp',()=>{
   kit.set('Indicators',0);
   assert.equal(indicator.emissive.r,0);
 });
+
+test('Only the Australian Golf moves the instrument cluster to the right',async()=>{
+  const {subjects}=await import('../apps/asset-lab/photo-subjects.js');
+  const white=subjects['LS-GOLF-5K-01'];
+  assert.equal(white.rightHandDrive,true);
+  assert.equal(white.rightHandDrive,subjects['LS-GOLF-5K-02'].rightHandDrive);
+  for(const options of [undefined,subjects['LS-GOLF-ROME'],white]){
+    const car=vehicle('golf',false,options);
+    const dials=car.children.find(m=>m.material.name==='instrument face');
+    dials.geometry.computeBoundingBox();
+    const {min,max}=dials.geometry.boundingBox;
+    assert.ok(options===white?max.z>.39&&min.z>-.1:min.z<-.39&&max.z<.1);
+  }
+});

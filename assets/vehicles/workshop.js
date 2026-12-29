@@ -10,7 +10,7 @@ import {wheelId,roadFilm} from './fleet.js';
 import {types} from './types.js';
 
 const pi=Math.PI, sides=[-1,1], V=p=>new T.Vector3(...p);
-export function buildVehicle(key,moving=false,{wheels}={}){
+export function buildVehicle(key,moving=false,{wheels,rightHandDrive=false}={}){
   const {L,W,H,B,O,r,R,type,color}=types[key],l=L/2,w=W/2,f=l-O,b=f-B;
   const root=new T.Group();root.name=key;
   function material(name,color,roughness=.46,metalness=.1){
@@ -44,10 +44,10 @@ export function buildVehicle(key,moving=false,{wheels}={}){
   if(wheelWood!==wood)wheelWood.map=wornAsh();
   if(key==='golf'){
     tyre.color.setHex(0x242420);
-    glass.color.setHex(0x121d1c);
-    glass.opacity=.78;
-    glass.clearcoat=.015;
-    glass.ior=1.055;
+    glass.color.setHex(0x1a2825);
+    glass.opacity=.649;
+    glass.clearcoat=.008;
+    glass.ior=1.042;
     paint.roughness=.285;
     paint.clearcoatRoughness=.085;
     seat.color.setHex(0x25282b);
@@ -1137,7 +1137,7 @@ export function buildVehicle(key,moving=false,{wheels}={}){
     for(const y of [1.344,H-.027])rod([toe,y,-.513],[toe,y,.513],.024,gold);
     part(new T.TorusGeometry(.308,.056,10,36).rotateY(pi/2),tyre,[-1.804,.823,0]);
   }else if(key==='golf'){
-    golfBody({estatePlate,material,surface,box,oval,rod,action,release:()=>{joint=''},chair,steering,
+    golfBody({rightHandDrive,estatePlate,material,surface,box,oval,rod,action,release:()=>{joint=''},chair,steering,
       paint,glass,black,bright,steel,lamp,red,orange,canvas,seat,f,b,r});
   }else car();
 

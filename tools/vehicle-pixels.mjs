@@ -17,12 +17,13 @@ const stats={};
 for(const [id,v] of Object.entries(views)){
   const subject=subjects[v.source];
   if(!subject)continue;
-  if(!models.has(subject.wheels)){
+  const variant=JSON.stringify([subject.wheels,subject.rightHandDrive]);
+  if(!models.has(variant)){
     const car=vehicle(key,true,subject);
     car.updateMatrixWorld(true);
-    models.set(subject.wheels,car);
+    models.set(variant,car);
   }
-  const car=models.get(subject.wheels);
+  const car=models.get(variant);
   if(v.crop||v.actions)throw Error('Expected a parked full-frame camera');
   const [w,h]=factor?[v.width*factor,v.height*factor]:v.original;
   const filename=ext=>join(folder,id+ext);
