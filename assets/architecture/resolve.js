@@ -14,6 +14,13 @@ export function doubleGlazed({year,parts}){
   return year===2026&&(parts.doubleGlazed??(parts.frame!=='six-light'));
 }
 
+// Keep the finish consistent around a house and its attached wings.
+// Equal sampling exercises the alternatives, it isn't a population estimate.
+const surrounds=['plain','painted','raised'];
+export function inferredSurround(id){
+  return surrounds[Math.floor(sample(id,'surround')*surrounds.length)];
+}
+
 export function resolveHouse({template,width,depth},{id='study',year,changes=[],sampledTone}={}){
   const model=familyById.get(template);
   if(!model)throw RangeError('Unknown template '+template);
@@ -24,6 +31,7 @@ export function resolveHouse({template,width,depth},{id='study',year,changes=[],
   const origin=Object.fromEntries(Object.keys(p).map(key=>[key,'template/'+template]));
   const fixed=new Set();
   const option=(key,v)=>{
+    if(key==='surround')return surrounds.includes(v);
     if(key==='doubleGlazed')return typeof v==='boolean';
     if(!p.study)return false;
     if(key==='pitch')return Number.isFinite(v)&&v>=.4&&v<=1.1;
@@ -66,6 +74,10 @@ export function resolveHouse({template,width,depth},{id='study',year,changes=[],
       if(fixed.has(field))throw RangeError('Conflicting dated changes for '+field);
       fixed.add(field);p[field]=v;origin[field]=source;
     }
+  }
+  if(year===2026&&!p.service&&!fixed.has('surround')){
+    p.surround=inferredSurround(id);
+    origin.surround='inferred/finish';
   }
   const old=model.year===1955;
   const palette=old?[0xe7dcc2,0xd3cdb3,0xece3d2]:[0xeee0c9,0xdcb87d,0xe8ccb0,0xd9d6c8,0xe9bd9e,0xf3ebde];

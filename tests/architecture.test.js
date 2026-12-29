@@ -412,3 +412,34 @@ test('dated glazing and the final frame select the reflection model without chan
   assert.deepEqual(profiles[0],profiles[1]);
   assert.deepEqual(profiles[2],profiles[3]);
 })
+
+test('casings change projection without moving the sash, sill or pocket',()=>{
+  const variants=[];
+  for(const [surround,lip] of [['plain',0],['painted',.006],['raised',.044]]){
+    const batch=construction();
+    opening(frame(batch),{w:1.2,h:1.4,lined:true,surround,seed:'test'});
+    const group=batch.finish(new T.Group());
+    const render=group.getObjectByName('Regional · render').geometry;
+    render.computeBoundingBox();
+    assert(Math.abs(render.boundingBox.max.z-lip)<1e-6);
+    variants.push(group.children.filter(m=>m.geometry!==render)
+      .map(m=>[m.name,m.geometry.attributes.position.array]));
+    group.children.forEach(m=>{m.material.dispose();m.geometry.dispose()});
+  }
+  assert.deepEqual(variants[0],variants[1]);
+  assert.deepEqual(variants[0],variants[2]);
+});
+
+test('a house finish follows identity, with a dated override',()=>{
+  const plan={template:'veranda',width:11,depth:9};
+  const a=resolveHouse(plan,{id:'finish-test'});
+  const b=resolveHouse({...plan,width:12},{id:a.id});
+  assert.equal(a.parts.surround,b.parts.surround);
+  assert.equal(a.origin.surround,'inferred/finish');
+  const refit=surround=>resolveHouse(plan,{id:a.id,
+    changes:[{from:2017,source:'fixture',values:{surround}}]});
+  assert.equal(refit('painted').parts.surround,'painted');
+  assert.equal(refit('plain').origin.surround,'fixture');
+  assert.throws(()=>refit('invalid'),RangeError);
+  assert.equal(resolveHouse(study,{year:1955}).parts.surround,undefined);
+});

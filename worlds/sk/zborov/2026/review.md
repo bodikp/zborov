@@ -303,3 +303,11 @@ The [two matched controls](../../../../research/rendering/g62.md) show a
 small change in transmitted tint and reflected light. The repeated bright
 window surrounds at Krátky rad 98 stand out more. Glazing construction
 remains inferred unless a dated change specifies it.
+
+## G63 · Opening finishes
+
+The [surround review](../../../../research/rendering/g63.md) checks two
+matched visitor views. 709 house recipes and 98 fitted apartment entries
+now use a shared choice of plain, painted or raised surrounds. These are
+inferred finishes. The row at Krátky rad 98 still has repetitive door
+designs and visibly abrupt roof junctions.

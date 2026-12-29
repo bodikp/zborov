@@ -3,7 +3,7 @@ import {sarisById,sarisFinish} from './sariska.js';
 import {at,grid} from './atlas.js';
 import {H} from './land.js';
 import source from '../../places/sk/localities/zborov/geo/source.json' with {type:'json'};
-import {chooseFamily,resolveHouse,sample} from '../../assets/architecture/resolve.js';
+import {chooseFamily,resolveHouse,sample,inferredSurround} from '../../assets/architecture/resolve.js';
 import {toolsFor} from '../../assets/architecture/batch.js';
 import {elevation} from '../../assets/architecture/front.js';
 import {buildHouse} from '../../assets/architecture/house.js';
@@ -157,6 +157,11 @@ export function regionalBuilder(batch,records,roads,P,free,network){
         else {h.parts.garage=false;h.parts.passage=false}
       }
       if(publicFront){
+        // Apartment blocks use a fitted elevation without a house plan.
+        if(tag==='apartments'&&!design){
+          h.parts.surround=inferredSurround(id);
+          h.origin.surround='inferred/finish';
+        }
         // Centre the doorway on compact low-rise blocks. Two bays place
         // it under one edge of the eaves on a sloping site.
         const compact=tag==='apartments'&&eave<3.2&&front.l>=5.4&&front.l<8;
