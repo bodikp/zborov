@@ -54,3 +54,33 @@ for(const key of ['golf','octavia'])test(key+' body paint, trim and reversible f
     assert.deepEqual(pose(),closed,name);
   }
 });
+
+test('Golf split alloys retain the axle rig and lamps use local lens UVs',()=>{
+  const root=vehicle('golf',true,{wheels:'split-five'});
+  const wheels=root.children.filter(m=>m.material.name==='split alloy');
+  assert.equal(new Set(wheels.map(m=>m.userData.joint)).size,4);
+  assert.ok(wheels.every(m=>m.userData.joint));
+  const optics=root.children.filter(m=>m.material.map?.isDataTexture&&
+    ['headlamp lens','stop light','prismatic lens','indicator'].includes(m.material.name));
+  assert.equal(new Set(optics.map(m=>m.material.name)).size,4);
+  for(const mesh of optics){
+    const {uv,position}=mesh.geometry.attributes;
+    assert.equal(uv.count,position.count);
+    assert.ok(uv.array.every(t=>t>=0&&t<=1));
+    assert.equal(mesh.material.map.image.data.length,256*96*4);
+  }
+});
+
+test('Golf clear indicator is independently switched within the headlamp',()=>{
+  const root=vehicle('golf',true);
+  const find=name=>root.children.find(m=>m.material.name===name).material;
+  const lens=find('headlamp lens'),indicator=find('indicator');
+  assert.equal(indicator.map,lens.map);
+  assert.ok(lens.color.equals(indicator.color));
+  const kit=equipment(root);
+  kit.set('Indicators',1);
+  assert.ok(indicator.emissive.r>0);
+  assert.equal(lens.emissive.r,0);
+  kit.set('Indicators',0);
+  assert.equal(indicator.emissive.r,0);
+});

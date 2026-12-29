@@ -79,7 +79,7 @@ async function subject(api,selection,context){
     return tree;
   }
   if(builder==='vehicle'){
-    const body=vehicle(key,!!context.match);
+    const body=vehicle(key,!!context.match,context.match?.subject??{});
     if(context.match?.subject)body.traverse(m=>{
       if(m.material?.name==='enamel')m.material.color.set(context.match.subject.paint);
     });

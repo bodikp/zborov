@@ -10,7 +10,7 @@ import {wheelId,roadFilm} from './fleet.js';
 import {types} from './types.js';
 
 const pi=Math.PI, sides=[-1,1], V=p=>new T.Vector3(...p);
-export function buildVehicle(key,moving=false){
+export function buildVehicle(key,moving=false,{wheels}={}){
   const {L,W,H,B,O,r,R,type,color}=types[key],l=L/2,w=W/2,f=l-O,b=f-B;
   const root=new T.Group();root.name=key;
   function material(name,color,roughness=.46,metalness=.1){
@@ -44,7 +44,9 @@ export function buildVehicle(key,moving=false){
   if(wheelWood!==wood)wheelWood.map=wornAsh();
   if(key==='golf'){
     glass.color.setHex(0x253942);
-    glass.opacity=.57;
+    glass.opacity=.64;
+    glass.clearcoat=.19;
+    glass.ior=1.37;
     paint.roughness=.245;
     paint.clearcoatRoughness=.085;
     seat.color.setHex(0x25282b);
@@ -90,7 +92,8 @@ export function buildVehicle(key,moving=false){
       const tone=Math.min(1,1-down*.126-wear*mottling-dirt+patina);
       rgb[i*3]=tone+dirt*.48;rgb[i*3+1]=tone+dirt*.22;rgb[i*3+2]=tone;
     }
-    if(m.map)g.setAttribute('uv',new T.BufferAttribute(uv,2));
+    if(m.map)g.setAttribute('uv',g.attributes.lensUV??new T.BufferAttribute(uv,2));
+    if(g.attributes.lensUV)g.deleteAttribute('lensUV');
     g.setAttribute('color',new T.BufferAttribute(rgb,3));
     m.vertexColors=true;
   }
@@ -273,11 +276,11 @@ export function buildVehicle(key,moving=false){
       if(!g.index)g.setIndex(Array.from({length:g.attributes.position.count},(_,i)=>i));
     }else if(g.index)g=g.toNonIndexed();
     if(!g.attributes.normal)g.computeVertexNormals();
-    for(const attr of Object.keys(g.attributes))if(!['position','normal','reflectance'].includes(attr))g.deleteAttribute(attr);
+    for(const attr of Object.keys(g.attributes))if(!['position','normal','reflectance','lensUV'].includes(attr))g.deleteAttribute(attr);
     g.translate(...p);
     if(key!=='golf'&&!(key==='octavia'&&onAxle)&&!cart&&!bike&&!trailer&&!tour&&m!==tyre)corner(g);
     if(adjust&&!onAxle)adjust(g);
-    if(m!==glass)finishGeometry(g,m);
+    if(m.name!=='safety glass')finishGeometry(g,m);
     if(g.attributes.reflectance){
       const {color,reflectance}=g.attributes;
       for(let i=0;i<color.array.length;i++)color.array[i]=Math.min(1,color.array[i]*reflectance.array[i]);
@@ -302,7 +305,7 @@ export function buildVehicle(key,moving=false){
   }
   // Weld each patch before deriving normals. A continuous highlight makes
   // the change of section along a pressed panel visible in grazing light.
-  function surface(m,n,k,at,normal,tint){
+  function surface(m,n,k,at,normal,tint,texcoord){
     const xyz=[],indices=[];
     for(let j=0;j<=k;j++)for(let i=0;i<=n;i++){
       const a=xyz.length/3,b=a+n+1;
@@ -312,6 +315,11 @@ export function buildVehicle(key,moving=false){
     const g=new T.BufferGeometry();
     g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
     g.setIndex(indices);
+    if(texcoord){
+      const uv=[];
+      for(let j=0;j<=k;j++)for(let i=0;i<=n;i++)uv.push(...texcoord(i/n,j/k));
+      g.setAttribute('lensUV',new T.Float32BufferAttribute(uv,2));
+    }
     if(tint){
       const rgb=[];
       for(let j=0;j<=k;j++)for(let i=0;i<=n;i++)rgb.push(...tint(i/n,j/k));
@@ -358,7 +366,8 @@ export function buildVehicle(key,moving=false){
   const tandem=key==='tatra'||key==='tgs';
   const axles=B?[[f,r],[b,R]]:[[b,R]];
   if(tandem)axles.push([b-1.33,R]);
-  const satin=key==='golf'?material('satin wheel cover',0xb1b3b4,.36,.52):null;
+  const alloys=key==='golf'&&wheels==='split-five';
+  const satin=alloys?material('split alloy',0xaaa59e,.29,.51):key==='golf'?material('satin wheel cover',0xbfc1bf,.33,.46):null;
   onAxle=true;
   for(const [x,a] of axles){
     const width=bike?.085:cart?.065:tractor?a*.56:truck||bus?.285:.202;
@@ -460,15 +469,34 @@ export function buildVehicle(key,moving=false){
         const count=van?12:classic||bus||truck?8:key==='golf'?0:5;
         if(key==='golf'){
           const rim=satin;
-          for(let j=0;j<20;j++){
-            const angle=j*pi/10;
+          if(alloys){
+            // The Rome car has five split arms and a five-bolt hub.
+            disc(.195,.012,off+.026,black);
+            ring(.196,.006,off+.039,rim);
+            disc(.066,.02,off+.038,rim);
+            for(let j=0;j<5;j++){
+              const angle=j*2*pi/5+(x===f?-.116:.023);
+              const bolt=[x+.049*Math.cos(angle),a+.049*Math.sin(angle)];
+              rod([...bolt,z+s*(off+.051)],[...bolt,z+s*(off+.054)],.014,black,14);
+              for(const t of sides){
+                surface(rim,10,10,(u,v)=>{
+                  const radius=.046+.15*v;
+                  const theta=angle+t*(.36-.178*v)+(u-.5)*.026/radius;
+                  const face=off+.039+.013*(1-v*v)-.006*(2*u-1)**6;
+                  return [x+radius*Math.cos(theta),a+radius*Math.sin(theta),z+s*face];
+                });
+              }
+            }
+          }else for(let j=0;j<20;j++){
+            // Ten split pairs with a narrow slot between the two arms.
+            const angle=Math.floor(j/2)*pi/5+(j%2?.119:-.119);
             surface(rim,8,8,(u,v)=>{
-              const r=.052+v*.141,t=angle+(u-.5)*(.289-.123*v-.048*Math.sin(v*pi));
+              const r=.052+v*.141,t=angle+(u-.5)*(.236-.072*v-.028*Math.sin(v*pi));
               const face=off+.03+.012*(1-v*v)-.006*(2*u-1)**4;
               return [x+r*Math.cos(t),a+r*Math.sin(t),z+s*face];
             });
           }
-          disc(.06,.022,off+.034,rim);
+          if(!alloys)disc(.06,.022,off+.034,rim);
           disc(.036,.008,off+.046,black);
           ring(.034,.003,off+.05,bright);
           for(const t of sides){

@@ -13,7 +13,11 @@ parser.add_argument('folder',type=Path)
 parser.add_argument('initial',type=Path)
 parser.add_argument('current',type=Path)
 parser.add_argument('out',type=Path)
+parser.add_argument('--contour-weight',type=float,default=2.5,
+                    help='Balance outline distances against surveyed control points')
 args=parser.parse_args()
+if not np.isfinite(args.contour_weight) or args.contour_weight <= 0:
+    parser.error('Expected a positive finite contour weight')
 initial=json.loads(args.initial.read_text())
 views=json.loads(args.current.read_text())
 
@@ -54,7 +58,7 @@ for key,v in views.items():
         fit=project(p,points[:,:3])-points[:,3:5]
         # Prevent an easier silhouette match from sliding the wheels on the car.
         weights=np.where(np.isfinite(points[:,3:5]).all(axis=1),.65,1.65)
-        return np.r_[error/np.sqrt(len(error))*2.5,
+        return np.r_[error/np.sqrt(len(error))*args.contour_weight,
                      np.nan_to_num(fit/weights[:,None]).ravel(),
                      (p-base)/[.27,.22,.27,3,2,1.5,.03,1,.03]]
     bounds=np.array([.55,.29,.55,6,4,3,.046,1.3,.046])

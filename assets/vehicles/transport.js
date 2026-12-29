@@ -9,9 +9,9 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 const tau = 2*Math.PI, v = p => new T.Vector3(...p), sides = [-1,1];
 
 // Metres, +X forward. Bake static parts by finish for repeated street placement.
-export function vehicle(key,animate=false){
+export function vehicle(key,animate=false,options){
   const moving=animate===true;
-  if(Object.hasOwn(types,key))return buildVehicle(key,moving);
+  if(Object.hasOwn(types,key))return buildVehicle(key,moving,options);
   if(Object.hasOwn(fleet,key))return motorVehicle(key,moving);
   const root=new T.Group(), batches=new Map();
   let section='';

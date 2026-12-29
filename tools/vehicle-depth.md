@@ -62,17 +62,22 @@ node tools/vehicle-pixels.mjs "$d/pass" golf "$d/seed.json" 2
 python tools/fit-silhouette.py "$d/pass" "$d/seed.json" "$d/seed.json" "$d/next.json"
 ```
 
-To reproduce the published comparisons with the checked-in cameras, set OIDN to the oidnDenoise executable. The plate uses Blender Cycles and external denoising. Render the same parked GLB for every camera.
+To reproduce the Lab comparisons with the checked-in cameras, set OIDN to the oidnDenoise executable. The plate uses Blender Cycles and external denoising. The white car uses its original wheel covers in both frames. Export the Rome five-pair wheels separately. Both builds share one body.
 
 ```sh
 d=$(mktemp -d)
-node tools/export-vehicles.mjs "$d"
+node tools/export-vehicles.mjs "$d/white" --photo LS-GOLF-5K-01
+node tools/export-vehicles.mjs "$d/rome" --photo LS-GOLF-ROME
 node tools/vehicle-pixels.mjs "$d/native" golf
 for camera in front rear profile; do
   paint=e3e3dd
-  if [ "$camera" = profile ]; then paint=696a70; fi
+  car=white
+  if [ "$camera" = profile ]; then
+    paint=404043
+    car=rome
+  fi
   blender -b -t 3 --python-exit-code 1 -P tools/render-vehicle-match.py -- \
-    "$d/golf.glb" assets/object/vehicle/golf/cameras.json "$d/$camera.png" \
+    "$d/$car/golf.glb" assets/object/vehicle/golf/cameras.json "$d/$camera.png" \
     --camera "$camera" --native --samples 3 --paint "$paint" --oidn "$OIDN"
 done
 node tools/vehicle-difference.mjs golf "$d/native" "$d" apps/asset-lab/photos \
@@ -81,3 +86,28 @@ node --test tests/vehicle-pixels.test.js
 ```
 
 Silhouette IoU divides the common area by the union. In the silhouette map, cyan marks missed photo pixels and orange marks extra mesh pixels. Both categories are transparent in the colour map. Within the intersection, brightness in the lossless RGB map encodes mean absolute sRGB channel error rounded to the nearest byte. The reported mean uses unrounded errors before WebP compression. The transparent exterior contributes nothing. Lighting, reflections, trim, pose and geometry all contribute to the colour error. Regenerate the plates and maps together whenever the model, trace, paint or camera changes.
+
+### Evaluate a change against the previous plates
+
+Before generating new maps, copy the previous `*-rgb.png`, `*-outline.png` and `*-pixels.json` files into a separate directory. To compare with the first greyscale Golf benchmark, extract the committed maps into a temporary folder.
+
+```sh
+prev=$(mktemp -d)
+git archive 8389f3ee apps/asset-lab/photos | tar -x -C "$prev"
+node tools/compare-vehicle-errors.mjs "$prev/apps/asset-lab/photos" apps/asset-lab/photos \
+  LS-GOLF-5K-01 LS-GOLF-5K-02 LS-GOLF-ROME
+```
+
+This checks the trace bit for bit. Every view must improve on the count of unmatched pixels, the colour error over its overlap and the colour error over pixels covered in both trials. The last comparison uses rounded bytes from the greyscale maps so it can be run without downloading the photos. Its improved and regressed counts omit ties.
+
+In the second fitting pass, the same physical panels, lamps and glazing are used for all views. The Cycles plates use camera-specific exposure in stops. Only the Rome view uses split alloys, a grey finish and a pale wall with overhead fill and a darker road. These approximate the different street lighting reflected by and visible through the car. They are excluded from the silhouette calculation. They are not installed in the scene vehicle. WebGL shares the vehicle and paint but uses the Lab lighting.
+
+The optional `--contour-weight` in `fit-silhouette.py` balances the contour against wheel and badge marks. Start at the default 2.5. Compare trial weights of 4 and 6.5, re-rasterizing each candidate. Check the control residuals separately. The stored poses interpolate the two adjustments to limit drift. Fitted exposure, camera and body all affect the score. These trials cannot measure independent accuracy.
+
+### Inspect the lamp regions
+
+The global mean weights every pixel equally. Small high-contrast parts can be wrong even when that mean decreases. The comparison script also reports fixed camera rectangles, including the surrounding body to catch shifts of the entire lens. Each reports mean absolute channel error and the percentage of common pixels above 50 on a scale of 0 to 255. That cutoff highlights large misses. It is not an acceptance threshold.
+
+The near headlamp and tail lamp rails were back-projected onto the two bumper surfaces and mirrored. Each uses a local UV grid, with separate materials for brake and reversing sections. Rebuild the 256 × 96 intensity fields with `python tools/vehicle-optics.py "$FRONT" "$REAR" > assets/vehicles/golf-optics.js`. These are sampled from the same public-domain photographs used for scoring, so the local results measure fit to those examples. They include photographed glints. Check the opposite housing and the switched lights in motion as well.
+
+A generative cleanup trial strongly suppressed branch reflections but also changed local brightness beyond the glass. No generated image is used as a target, silhouette or texture.

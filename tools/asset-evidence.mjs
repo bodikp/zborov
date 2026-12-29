@@ -27,7 +27,8 @@ export function packViews(rows,register,publicSources){
     const v=register[row.camera];
     if(v?.frame!=='asset'||v.status!=='fitted'||v.source!==row.id)continue;
     const {width,height,original,crop,pose,shiftX,points,checks,preset,parameters,actions}=v;
-    row.view={width,height,original,crop,pose,shiftX,points,checks,preset,parameters,actions};
+    row.view={width,height,original,crop,pose,shiftX,points,checks,preset,parameters,actions,
+      exposure:v.exposure,backdrop:v.backdrop};
     const ref=publicSources.get(row.id)?.row;
     if(ref?.lab?.source!==true)continue;
     if(/^https:\/\//i.test(ref.source))row.sourceUrl=ref.source;

@@ -19,7 +19,31 @@ comparisons:
 
 Compare the rounded headlight ends, narrow horizontal grille and wide red rear clusters. Use the ordinary 4199 mm body, excluding the longer GTI.
 
-## Full-frame exterior comparison
+## Lamp and body refinement
+
+All three original photograph masks are unchanged from 8389f3ee. The table reports native-resolution disagreement. Common RGB error uses only those pixels present in the photograph and in both versions of the mesh. The common means use the rounded greyscale maps.
+
+| Camera | Outline errors before → after | Revised IoU | RGB error before → after | Common RGB error before → after |
+| --- | ---: | ---: | ---: | ---: |
+| White front | 259,060 → 171,630 | 97.29% | 40.05 → 35.75 | 40.05 → 35.66 |
+| White rear | 281,499 → 178,800 | 97.36% | 41.92 → 35.57 | 41.89 → 35.68 |
+| Grey profile | 116,788 → 104,253 | 96.14% | 42.47 → 40.92 | 42.48 → 40.91 |
+
+The near front lens was too low at the outer corner. The rear cluster was too wide, and the outer edge sloped down too early. Both housings now use sections fitted to the photographed edges. Reflector intensities are sampled from the same photographs, so the agreement in those regions is an in-sample result.
+
+| Fixed crop | RGB error before → after | Pixels with error above 50 before → after |
+| --- | ---: | ---: |
+| Headlamp | 55.71 → 22.52 | 40.8% → 10.4% |
+| Windshield | 42.73 → 36.24 | 36.4% → 27.9% |
+| Grille | 53.92 → 38.02 | 32.3% → 18.6% |
+| Tail lamp | 57.05 → 31.85 | 47.5% → 18.2% |
+| Rear window | 55.27 → 38.75 | 50.9% → 25.9% |
+| Front wheel | 36.34 → 35.11 | 26.5% → 23.2% |
+| Rear wheel | 35.50 → 37.55 | 27.0% → 23.0% |
+
+Changing the shared shell and fitting more closely to the outline increased the mean wheel and badge control residuals from 2.3, 2.7 and 2.8 to 2.9, 4.2 and 3.7 camera pixels respectively. Manual boundaries at the tyre contacts, mirrors and glass remain uncertain. The Rome alloy spokes improve the design match but rear wheel mean colour error increased. The fitted exposure, simplified light sources and alternate finish contribute to the colour changes. The windscreen reflections and registration plate differ deliberately from the reference. No near-zero or independent realism claim is implied.
+
+## Earlier full-frame exterior comparison
 
 The standard Lab Photo comparison opens the isolated photograph beside the Cycles plate. Use Silhouette error and RGB difference to inspect individual pixels. [Method and reproduction](../../../../tools/vehicle-depth.md#compare-the-entire-parked-car).
 

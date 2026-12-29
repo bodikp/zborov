@@ -48,7 +48,7 @@ scene.render.engine = "CYCLES"
 scene.cycles.samples = args.samples
 scene.cycles.use_denoising = False
 scene.cycles.max_bounces = 6
-scene.view_settings.exposure = .6
+scene.view_settings.exposure = v.get("exposure", .6) if args.camera else .6
 world = scene.world = bpy.data.worlds.new("Street")
 world.use_nodes = True
 world.cycles.sampling_method = "MANUAL"
@@ -75,9 +75,37 @@ if args.paint:
             multiply=socket.links[0].from_node
             socket=next(i for i in multiply.inputs if i.type=='RGBA' and not i.is_linked and i.enabled)
         socket.default_value=(*map(linear,color),1)
+# A bright facade behind the parked car contributes light through the
+# windows. No photo texture is projected onto the glass or bodywork.
+if args.camera and v.get('backdrop') == 'pale-wall':
+    bpy.ops.mesh.primitive_plane_add(size=16, location=(0,4,3), rotation=(math.pi/2,0,0))
+    wall=bpy.data.materials.new("Sunlit stucco")
+    wall.use_nodes=True
+    nodes=wall.node_tree.nodes
+    emitter=nodes.new("ShaderNodeEmission")
+    emitter.inputs['Color'].default_value=(1,.87,.66,1)
+    emitter.inputs['Strength'].default_value=1.35
+    wall.node_tree.links.new(emitter.outputs[0],nodes["Material Output"].inputs[0])
+    bpy.context.object.data.materials.append(wall)
+    bpy.ops.mesh.primitive_plane_add(size=9, location=(0,-.4,4.5), rotation=(math.pi,0,0))
+    sky=wall.copy()
+    emitter=sky.node_tree.nodes.get('Emission')
+    emitter.inputs['Color'].default_value=(.94,.97,1,1)
+    emitter.inputs['Strength'].default_value=6.5
+    bpy.context.object.data.materials.append(sky)
+    # Opposite pavement reflected in the beltline and upper door glass.
+    bpy.ops.mesh.primitive_plane_add(size=2, location=(0,-3.8,3.05), rotation=(math.pi/2,0,0))
+    bounce=bpy.context.object
+    bounce.scale=(6,.24,1)
+    bounce.visible_camera=False
+    bounce.visible_shadow=False
+    bounce.visible_diffuse=False
+    bounce.data.materials.append(wall)
 bpy.ops.mesh.primitive_plane_add(size=140)
 road = bpy.data.materials.new("Road")
 road.diffuse_color = (.143, .145, .142, 1)
+if args.camera and v.get("backdrop") == "pale-wall":
+    road.diffuse_color = (.035,.036,.041,1)
 if args.asphalt:
     road.use_nodes = True
     tree = road.node_tree

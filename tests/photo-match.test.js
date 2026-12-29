@@ -95,8 +95,8 @@ test('wheel and body fits enter the ordinary asset comparison and keep specializ
     compareProjection(v,camera);
   }
   const get=(name,key)=>rows.find(([a,c])=>a.id==='object.vehicle.'+name&&c.id===key)[1];
-  // Frozen measurements from the original weighted fits, in image pixels.
-  for(const [camera,mean] of [['front','2.3'],['rear','2.7'],['profile','2.8']]){
+  // Control residuals after the constrained silhouette pass, in camera pixels.
+  for(const [camera,mean] of [['front','2.9'],['rear','4.2'],['profile','3.7']]){
     assert.equal(get('golf',camera).fit.mean.toFixed(1),mean);
   }
   assert.equal(get('octavia','rear').fit.mean.toFixed(1),'11.7');
