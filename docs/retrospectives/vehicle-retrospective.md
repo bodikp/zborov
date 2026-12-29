@@ -4,7 +4,7 @@
 
 We wanted a five-door Golf that could turn a corner in Zborov, change colour and open its doors while still looking right from the pavement. We spent roughly seven hours trying to get there. The most revealing failure was visible in a single image. The headlight nearest the camera looked increasingly convincing. Its mirrored counterpart still projected as a bright triangle where the photograph showed a thin, dark edge.
 
-[Golf review](assets/object/vehicle/golf/review.md) · [Experiment log](assets/object/vehicle/golf/experiments.md) · [Photographic evidence](assets/object/vehicle/golf/evidence.json) · [Reproduction guide](tools/vehicle-depth.md)
+[Golf review](../../assets/object/vehicle/golf/review.md) · [Experiment log](../../assets/object/vehicle/golf/experiments.md) · [Photographic evidence](../../assets/object/vehicle/golf/evidence.json) · [Reproduction guide](../../tools/vehicle-depth.md)
 
 ## Where progress slowed
 
@@ -23,9 +23,9 @@ The final front silhouette overlapped the traced car by 98.88%. That measures th
 
 | Front render | Absolute RGB difference |
 | --- | --- |
-| [![Golf front render](apps/asset-lab/photos/LS-GOLF-5K-01-cycles.webp)](apps/asset-lab/photos/LS-GOLF-5K-01-cycles.webp) | [![Golf front colour error](apps/asset-lab/photos/LS-GOLF-5K-01-rgb.png)](apps/asset-lab/photos/LS-GOLF-5K-01-rgb.png) |
+| [![Golf front render](../../apps/asset-lab/photos/LS-GOLF-5K-01-cycles.webp)](../../apps/asset-lab/photos/LS-GOLF-5K-01-cycles.webp) | [![Golf front colour error](../../apps/asset-lab/photos/LS-GOLF-5K-01-rgb.png)](../../apps/asset-lab/photos/LS-GOLF-5K-01-rgb.png) |
 
-Open either image at full size. Follow the bright wedge above the grille to the far headlight. Brighter grey means greater disagreement on shared pixels. The [outline map](apps/asset-lab/photos/LS-GOLF-5K-01-outline.png) shows missing and extra pixels separately. These images follow the current Lab asset. The table records the study revisions.
+Open either image at full size. Follow the bright wedge above the grille to the far headlight. Brighter grey means greater disagreement on shared pixels. The [outline map](../../apps/asset-lab/photos/LS-GOLF-5K-01-outline.png) shows missing and extra pixels separately. These images follow the current Lab asset. The table records the study revisions.
 
 ## What worked and what failed
 
@@ -46,7 +46,7 @@ The regional numbers compare like-for-like trials within each row. Smoothed prev
 
 **The evidence left depth ambiguous.** The two oblique photographs show the same white 77TSI from the right. The profile shows a different grey five-door with different wheels and glazing. The AI-cleaned front is an edit of the first photo. It changed highlights and glass without supplying a new angle. All three views influenced fitting, leaving no independent test of the finished shape.
 
-**The model coupled parts that needed separate controls.** The [procedural body](assets/vehicles/golf.js) uses shared sections and displacement fields. Blender rendered the exported mesh. We never built an independent subdivision body for comparison. In one diagnostic, fitting both upper grille edges at fixed width and camera implied recessing parts of the grille by 11–21 cm. That would bury it in the car. The test showed incompatible assumptions, without establishing whether the camera, surface or traced edges were responsible.
+**The model coupled parts that needed separate controls.** The [procedural body](../../assets/vehicles/golf.js) uses shared sections and displacement fields. Blender rendered the exported mesh. We never built an independent subdivision body for comparison. In one diagnostic, fitting both upper grille edges at fixed width and camera implied recessing parts of the grille by 11–21 cm. That would bury it in the car. The test showed incompatible assumptions, without establishing whether the camera, surface or traced edges were responsible.
 
 **The objective rewarded several different things.** A pixel can be bright because a surface is misplaced, the paint reflects the sky, or the camera is slightly off. Even a correct car would reflect a different street. A near-zero score against one photograph can reward copying its highlights into the material. The near and far lamps exposed exactly that risk.
 
@@ -59,4 +59,4 @@ The regional numbers compare like-for-like trials within each row. Smoothed prev
 3. **Judge shape before finish.** Inspect neutral renders and projected edges at both lamps, the grille and the bumper. Then inspect the coloured model in the standard Lab and in motion under different lighting. Check that highlights move and the doors, steering and lights still work.
 4. **Decide before scaling.** Keep the new construction only if both corners improve, the withheld view supports it and the silhouette and rig remain sound. If two successive variants repeat the same tradeoff, pause and revisit the evidence or construction. Record the failed trial before trying another technique.
 
-The practical test is whether the same Golf still looks convincing as it turns past the viewer. Until then, the [camera fitter](tools/fit-vehicle-photo.py), masks and error maps are useful diagnostics, and the existing model remains a working baseline.
+The practical test is whether the same Golf still looks convincing as it turns past the viewer. Until then, the [camera fitter](../../tools/fit-vehicle-photo.py), masks and error maps are useful diagnostics, and the existing model remains a working baseline.
