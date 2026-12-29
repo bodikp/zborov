@@ -6,7 +6,10 @@ import {join} from 'node:path';
 import {readFileSync} from 'node:fs';
 
 const [before,after,...ids]=process.argv.slice(2);
-if(!ids.length)throw Error('Expected: before/ after/ photo-id [photo-id ...]');
+// A pure lighting or finish trial must leave every silhouette pixel fixed.
+const fixedOutline=ids[0]==='--fixed-outline';
+if(fixedOutline)ids.shift();
+if(!ids.length)throw Error('Expected: before/ after/ [--fixed-outline] photo-id [photo-id ...]');
 
 async function load(dir,id){
   const file=suffix=>join(dir,id+'-'+suffix);
@@ -40,6 +43,7 @@ for(const id of ids){
   let n=0,first=0,last=0,improved=0,regressed=0;
   for(let j=0;j<a.mask.length;j++){
     if((a.mask[j]&1)!==(b.mask[j]&1))throw Error('Reference trace changed '+id);
+    if(fixedOutline&&a.mask[j]!==b.mask[j])throw Error('Mesh outline changed '+id);
     if(a.mask[j]!==3||b.mask[j]!==3)continue;
     n++;
     first+=a.error[j];
@@ -77,5 +81,5 @@ for(const id of ids){
     }
   }
   console.log(JSON.stringify(result));
-  if(outline(b.row)>=outline(a.row)||b.row.mae>=a.row.mae||last>=first)process.exitCode=1;
+  if((!fixedOutline&&outline(b.row)>=outline(a.row))||b.row.mae>=a.row.mae||last>=first)process.exitCode=1;
 }

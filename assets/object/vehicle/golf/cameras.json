@@ -286,7 +286,8 @@
       4058,
       2034
     ],
-    "exposure": 0.65,
-    "backdrop": "pale-wall"
+    "exposure": 1.765,
+    "environmentYaw": 150,
+    "backdrop": "two-tone-facade"
   }
 }

@@ -84,21 +84,23 @@ if args.paint:
         socket.default_value=(*map(linear,color),1)
 # A bright facade behind the parked car contributes light through the
 # windows. No photo texture is projected onto the glass or bodywork.
-if args.camera and v.get('backdrop') == 'pale-wall':
+backdrop = v.get('backdrop') if args.camera else None
+two_tone = backdrop == 'two-tone-facade'
+if two_tone or backdrop == 'pale-wall':
     bpy.ops.mesh.primitive_plane_add(size=16, location=(0,4,3), rotation=(math.pi/2,0,0))
     wall=bpy.data.materials.new("Sunlit stucco")
     wall.use_nodes=True
     nodes=wall.node_tree.nodes
     emitter=nodes.new("ShaderNodeEmission")
-    emitter.inputs['Color'].default_value=(1,.87,.66,1)
-    emitter.inputs['Strength'].default_value=1.35
+    emitter.inputs['Color'].default_value=(.87,.96,1,1) if two_tone else (1,.87,.66,1)
+    emitter.inputs['Strength'].default_value=0.7425 if two_tone else 1.35
     wall.node_tree.links.new(emitter.outputs[0],nodes["Material Output"].inputs[0])
     bpy.context.object.data.materials.append(wall)
     bpy.ops.mesh.primitive_plane_add(size=9, location=(0,-.4,4.5), rotation=(math.pi,0,0))
     sky=wall.copy()
     emitter=sky.node_tree.nodes.get('Emission')
     emitter.inputs['Color'].default_value=(.94,.97,1,1)
-    emitter.inputs['Strength'].default_value=6.5
+    emitter.inputs['Strength'].default_value=2.223 if two_tone else 6.5
     bpy.context.object.data.materials.append(sky)
     # Opposite pavement reflected in the beltline and upper door glass.
     bpy.ops.mesh.primitive_plane_add(size=2, location=(0,-3.8,3.05), rotation=(math.pi/2,0,0))
@@ -107,11 +109,27 @@ if args.camera and v.get('backdrop') == 'pale-wall':
     bounce.visible_camera=False
     bounce.visible_shadow=False
     bounce.visible_diffuse=False
-    bounce.data.materials.append(wall)
+    if two_tone:
+        # The brighter strip reflects along the shoulder. The shaded base
+        # of the opposite building is visible through the lower glazing.
+        strip=wall.copy()
+        strip.node_tree.nodes.get('Emission').inputs['Strength'].default_value=1.7
+        bounce.location.z=1.8
+        bounce.scale.y=0.32
+        bounce.data.materials.append(strip)
+        ledge=1.35
+        bpy.ops.mesh.primitive_plane_add(size=2,location=(0,3.94,ledge/2),rotation=(math.pi/2,0,0))
+        low=bpy.context.object
+        low.scale=(8,ledge/2,1)
+        shade=wall.copy()
+        shade.node_tree.nodes.get('Emission').inputs['Strength'].default_value=.03
+        low.data.materials.append(shade)
+    else:
+        bounce.data.materials.append(wall)
 bpy.ops.mesh.primitive_plane_add(size=140)
 road = bpy.data.materials.new("Road")
 road.diffuse_color = (.143, .145, .142, 1)
-if args.camera and v.get("backdrop") == "pale-wall":
+if two_tone or backdrop == 'pale-wall':
     road.diffuse_color = (.035,.036,.041,1)
 if args.asphalt:
     road.use_nodes = True

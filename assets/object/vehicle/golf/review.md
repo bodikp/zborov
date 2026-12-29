@@ -15,9 +15,13 @@ comparisons:
 
 # Volkswagen Golf VI
 
-[Brief](brief.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
+[Brief](brief.md) · [Experiment log](experiments.md) · [Source selection](evidence.json) · [Fleet checks](../../../../evidence/collections/living-streets/README.md)
 
 Compare the rounded headlight ends, narrow horizontal grille and wide red rear clusters. Use the ordinary 4199 mm body, excluding the longer GTI.
+
+## Profile lighting follow-up
+
+The [experiment log](experiments.md) compares 15 lighting and glazing trials. The retained Cycles backdrop lowers the original profile RGB error from 39.67 to 36.35 with the same geometry and camera. Both wheel crops got slightly worse. The front and rear maps remain unchanged. Earlier scores below refer to the previous lighting.
 
 ## Cleaned front target
 
