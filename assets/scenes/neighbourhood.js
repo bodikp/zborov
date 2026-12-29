@@ -42,11 +42,11 @@ export function utilityLine(batch,poles,ground,height){
 }
 
 export function streetPlot(row,ground,inside){
-  const [id,x,z,u,v,side,pattern,form]=row;
+  const [id,x,z,u,v,side,pattern,form,walk]=row;
   const width=Math.hypot(u-x,v-z),a=(u-x)/width,b=(v-z)/width;
   const point=(p,y,q)=>ground((x+u)/2+side*(a*p-b*q),y,(z+v)/2+side*(b*p+a*q));
   const drive=(width/2-2.4)*(.45+.5*sample(id,'drive'));
-  const start=-Math.min(width/2-1.55,1.94+sample(id,'walk')*3);
+  const start=walk??-Math.min(width/2-1.55,1.94+sample(id,'walk')*3);
   const plan=accessPlan({width,gateZ:0,roadZ:2,start:[start,0,-3.8],drive:[drive,0,-4.6],
     drainage:pattern==='wire'?'grass':'channel',tracks:pattern==='timber'});
   const palette={metal:residentialFinish('metal','enamel',{color:pattern==='wire'?0x7b8851:0x394944}),

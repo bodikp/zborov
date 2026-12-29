@@ -2,7 +2,7 @@ import {Group} from 'three';
 
 // Keep the large surfaces of every placement in the static batch. Replay the
 // same builder for fine work in nearby cells. No alternate property models.
-export function architecturalDetail(group,base,create,finish){
+export function architecturalDetail(group,create,finish){
   const structural=new Set(['skim','limewash','roughcast','ashlar','standing','ribbed','clay','courses','glass','glazing']);
   const cells=new Map(),span=42;
   const squared=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2;
@@ -15,12 +15,19 @@ export function architecturalDetail(group,base,create,finish){
       if(small===fine)batch.quad(m,c,a,b,d,e,...args);
     }};
   }
-  const surfaces=subset(base,false);
+  const districts=new Map();
   function add(x,y,z,build){
     const i=Math.floor(x/span),j=Math.floor(z/span),id=i+':'+j;
     if(!cells.has(id))cells.set(id,{x:(i+.5)*span,y,z:(j+.5)*span,items:[]});
     cells.get(id).items.push(build);
-    build(surfaces);
+    const sector=Math.floor(i/4)+':'+Math.floor(j/4);
+    if(!districts.has(sector))districts.set(sector,create());
+    build(subset(districts.get(sector),false));
+  }
+  // Keep spatially related surfaces together for frustum and shadow culling.
+  function seal(){
+    for(const batch of districts.values())finish(batch,group);
+    districts.clear();
   }
   function update(camera,pixels){
     let changed=false;
@@ -43,5 +50,5 @@ export function architecturalDetail(group,base,create,finish){
     }
     return changed;
   }
-  return {add,update};
+  return {add,seal,update};
 }

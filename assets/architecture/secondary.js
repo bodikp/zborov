@@ -2,6 +2,7 @@
 // the short side cannot accommodate a standard residential bay.
 import {facade,roof,downpipe,balustrade} from './components.js';
 import {sample} from './resolve.js';
+import {letters} from './metal-letters.js';
 
 export function secondary(t,{id,width,depth,kind,tone},height){
   const flats=kind==='apartments',open=kind==='carport';
@@ -59,5 +60,21 @@ export function springPavilion(t,{radius,height,panels,trim,frame}){
     }
     face.box('joinery',frame,0,height/2,.08,.13,height,.15);
     face.polygon('paving',0xb3aaa0,[[-w/2,.12,0],[w/2,.12,0],[0,.12,-r]]);
+  }
+}
+
+// Projecting grocery blade on the street side of a doorway.
+export function shopBlade(t,text){
+  const height=.19*text.length+.12;
+  t.box('enamel',0x932817,0,0,0,.07,height,.37);
+  for(const y of [-.64,.64])t.box('zinc',0x86817a,0,y,-.28,.052,.047,.32);
+  for(const side of [-1,1]){
+    const face=t.at(side*.041,height/2-.23,0,side*Math.PI/2);
+    for(const [i,ch] of [...text].entries()){
+      const strokes=ch==='Y'?[[0,1,.5,.54,1,1],[.5,.54,.5,0]]:letters[ch];
+      const p=(x,y)=>[(x-.5)*.11,y*.15-i*.19,0];
+      for(const path of strokes)for(let j=2;j<path.length;j+=2)
+        face.pipe('enamel',0xfff3d7,p(path[j-2],path[j-1]),p(path[j],path[j+1]),.011,4);
+    }
   }
 }

@@ -1,6 +1,6 @@
 import {architecturalDetail} from '../../packages/renderer/architectural-detail.js';
 import {frame as local} from '../architecture/components.js';
-import {secondary,springPavilion} from '../architecture/secondary.js';
+import {secondary,springPavilion,shopBlade} from '../architecture/secondary.js';
 import {footbridge,utilityLine,streetPlot,stopMarker} from './neighbourhood.js';
 import {shelter,fence} from './exterior.js';
 import {gardenShrub} from '../vegetation/garden.js';
@@ -30,9 +30,14 @@ export function property(lot){
   const {id,kind:tag,width,depth,levels,tone}=lot;
   const service=['garage','farm_auxiliary','shed','carport'].includes(tag)||!levels&&width*depth<52;
   const guess=service?2.64:3.15*(levels||(+id%4===0?2:1))+.48;
-  const eave=lot.peak?Math.max(2.5,lot.peak-Math.min(4.1,.38*Math.min(width,depth))):guess;
-  const template=chooseFamily({id,year:2026,width,depth,eave,tag,end:width<depth});
-  const house=template&&resolveHouse({template,width,depth},{id,year:2026,sampledTone:tone});
+  const fit=frontage.buildings[id];
+  const eave=fit?.eave??(lot.peak?Math.max(2.5,lot.peak-Math.min(4.1,.38*Math.min(width,depth))):guess);
+  const template=fit?.template??chooseFamily({id,year:2026,width,depth,eave,tag,end:width<depth});
+  const house=template&&resolveHouse({template,width,depth},{id,year:2026,sampledTone:tone,changes:fit?.changes});
+  if(house&&fit?.paint){
+    house.wallTone=fit.paint;
+    house.origin.wallTone=fit.source;
+  }
   return {eave,house,service};
 }
 
@@ -226,7 +231,7 @@ export function compose({textured=true}={}){
   const group=new T.Group(),batch=construction(),library=textured?finishLibrary():null;
   const height=terrain(group,library);
   const finish=(b,g)=>b.finish(g,library,{label:'Dlhá Lúka'});
-  const detail=architecturalDetail(group,batch,construction,finish);
+  const detail=architecturalDetail(group,construction,finish);
   const {cover,margins}=streets(batch,plotPlans(),detail);
   const groundCover={create:createGroundCover,parent:group,sample(x,z){
     if(x< -40||x>130||z< -90||z>36)return;
@@ -251,7 +256,11 @@ export function compose({textured=true}={}){
       b.part(lot.id);
       if(!house)return secondary(local(b,point),lot,eave);
       const {entrance}=buildHouse(b,house,{point,height:eave,floor:-2,grade:groundAt});
-      if(entrance)entrances.set(lot.id,entrance.point);
+      if(entrance){
+        entrances.set(lot.id,entrance.point);
+        const sign=frontage.buildings[lot.id]?.sign;
+        if(sign)shopBlade(local(b,point).at(entrance.x-.92,2.55,lot.depth/2+.42),sign);
+      }
     });
   }
   for(const plot of margins){
@@ -270,6 +279,7 @@ export function compose({textured=true}={}){
     batch.part(plot.id+'.path');
     for(let i=0;i<n;i++)quad('crossing',0xc4b9a6,pt(i,-.56),pt(i,.56),pt(i+1,.56),pt(i+1,-.56));
   }
+  detail.seal();
   finish(batch,group);
   const trees=planting(height);
   // Stable regions keep the local shadow texels small without moving
