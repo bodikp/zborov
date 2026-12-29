@@ -14,6 +14,14 @@ achieved:
 
 The target remains A2/R3/C3. Treat this as a working reconstruction. The historical mosaic supports the arrangement of the main groups, open ground and crossings. Its exposure year and registration remain unresolved. Neither a roof mark nor a plausible door establishes who lived there or what the façade looked like.
 
+### Kitchen rows at the lane
+
+At af64c5cb two dark rectangular slabs flank the wagon approach in `court-lane`. The [shared garden geometry](../../../../assets/vegetation/garden.js) now puts the vegetables on paired earth ridges with a lower furrow and margins below grade. The 1955 and 2026 assemblies both use this component. Comparing 100 seeds at four widths against af64c5cb gave identical positions and shading for all 35,200 leaf quads.
+
+In all 496 kitchen beds of the 1955 assembly, I compared the terrain-projected root height with linear interpolation along its supporting ridge. The largest absolute difference across 31,744 leaf attachments was 2.36 mm rounded up. Sampling each of 18,848 perimeter segments at eleven evenly spaced points found at least 20 mm of burial against the survey surface.
+
+In the 640 × 400 Three.js visitor comparison the independent reviewer confirmed that the raised vertical rims disappear. The plants still form two regular rows and the soil lacks fine clods. The reviewer could see just two complete plants in the first close view. The reframed `kitchen-row` contains both rows and the full soil edge. The repeating leaf shapes and abrupt change to the surrounding grass remain visible. This comparison covers 1955 stills only.
+
 ### Southern yard behind the bank lane
 
 At b25da932 the reviewer flagged two roofs nearly touching in `south-court`. The [wider view of MP-079](../../../../places/sk/localities/zborov/discovery-1955.md#southern-yard-and-transverse-roofs) supports a turn in the row. H185 and H186 now leave 3.63 m between fitted ground rectangles, up from 1.19 m. This measures the model, excluding overhangs. H183–188, H250 and H251 fit without shrinking. H194 remains in the register without a building or path.

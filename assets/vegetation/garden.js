@@ -165,13 +165,34 @@ export function rosette(rng,size,emit,count=16){
 
 export function kitchenRow(t,id,width){
   const rng=random(Math.floor(sample(id,'row')*4294967296)),n=Math.floor(width/.37);
-  t.box('plain',0x533b25,0,.028,0,width,.076,.86);
+  // Two soil ridges follow the terrain through the planting frame. Keep
+  // the crowns level at the roots and bury the perimeter in the grass.
+  // A separate stream keeps leaf placement independent of soil detail.
+  const earth=random(Math.floor(sample(id,'tilth')*4294967296));
+  const crown=.066,span=max(1,Math.ceil(width/.17)),end=min(.12,width*.22);
+  let last;
+  for(let i=-1;i<=span+1;i++){
+    const edge=i<0||i>span;
+    const x=edge?(i<0?-1:1)*(width/2-earth()*end*.46):(i/span-.5)*(width-2*end);
+    const section=[-.43,-.32,-.2,-.09,0,.09,.2,.32,.43].map(z=>{
+      const d=abs(z),toe=d===.43;
+      let h=-.022;
+      if(!edge&&!toe)h=d===.2 ? crown : d===0 ? .009+.015*earth() : .032+.027*earth();
+      const offset=toe?-Math.sign(z)*earth()*.053:d===.2?0:(earth()-.5)*.035;
+      return {point:[x,h,z+offset],light:(.74+earth()*.43)*(d===0 ? .68 : 1)};
+    });
+    if(last)for(let j=1;j<section.length;j++){
+      const strip=[last[j-1],last[j],section[j],section[j-1]];
+      t.quad('plain',0x62472e,...strip.map(p=>p.point),strip.map(p=>p.light));
+    }
+    last=section;
+  }
   for(const z of [-.2,.2])for(let k=0;k<n;k++){
     const x=((k+.5)/n-.5)*width+(rng()-.5)*.04;
     rosette(rng,.13+.07*rng(),([dx,h,dz],w,v,twist)=>{
       const a=Math.atan2(dx,dz)+twist;
-      const side=s=>[x+.48*dx+s*w*cos(a),.066+.85*h,z+.48*dz-s*w*sin(a)];
-      t.quad('leaf',0x658251,[x,.066,z],side(1),[x+dx,.066+h,z+dz],side(-1),[.38*v,v,.86*v,.72*v]);
+      const side=s=>[x+.48*dx+s*w*cos(a),crown+.85*h,z+.48*dz-s*w*sin(a)];
+      t.quad('leaf',0x658251,[x,crown,z],side(1),[x+dx,crown+h,z+dz],side(-1),[.38*v,v,.86*v,.72*v]);
     },8);
   }
 }

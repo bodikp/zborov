@@ -25,7 +25,7 @@ test('scattered maps remain registered and preserve track orientation',()=>{
   assert.notDeepEqual(tile.rgb,scatterTile(source,123,true).rgb);
 });
 
-test('planting fits the envelope and kitchen leaves stay over their bed',()=>{
+test('garden forms fit the planting envelope',()=>{
   const ids=new Set();
   for(let i=0;i<128;i++){
     const r=gardenMix('site/'+i,1.72,.94);
@@ -34,12 +34,39 @@ test('planting fits the envelope and kitchen leaves stay over their bed',()=>{
     assert(r.width===1.72&&r.depth<=.94&&r.height>0);
   }
   assert.deepEqual(ids,new Set(gardenForms.map(f=>f.id)));
-  let leaves=0;
-  kitchenRow({box(){},quad(m,c,...points){
+});
+
+test('vegetable rows seat both lines of plants on ridges with buried margins',()=>{
+  const soil=[],roots=[];
+  kitchenRow({quad(m,c,...points){
+    if(m==='plain'){
+      soil.push(points.slice(0,4));
+      return;
+    }
+    assert.equal(m,'leaf');
     for(const [x,y,z] of points.slice(0,4))assert(Math.abs(x)<=1.19&&Math.abs(z)<=.43&&y>=.066);
-    leaves++;
+    roots.push(points[0]);
   }},'test',2.38);
-  assert(leaves>50);
+  assert.equal(roots.length,2*6*8);
+  const crests=soil.flat().filter(([,y])=>y===.066);
+  for(const [x,y,z] of roots){
+    const ridge=crests.filter(p=>p[2]===z);
+    assert.equal(y,.066);
+    assert(ridge.some(p=>p[0]<=x)&&ridge.some(p=>p[0]>=x));
+  }
+  const edges=new Map();
+  for(const patch of soil){
+    const [a,b,,d]=patch;
+    assert((b[2]-a[2])*(d[0]-a[0])-(b[0]-a[0])*(d[2]-a[2])>0);
+    patch.forEach((p,i)=>{
+      const q=patch[(i+1)%4];
+      const key=[p.join(','),q.join(',')].sort().join('/');
+      if(!edges.delete(key))edges.set(key,[p,q]);
+    });
+  }
+  assert(edges.size>0);
+  for(const edge of edges.values())for(const [x,y,z] of edge)
+    assert(Math.abs(x)<=1.19&&Math.abs(z)<=.43&&y<0);
 });
 
 test('near and middle crown budgets partition the same ordered roots',()=>{
