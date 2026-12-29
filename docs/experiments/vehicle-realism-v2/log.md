@@ -70,3 +70,13 @@ Parent 643978d3. Repeat C under /tmp/e, inspect mirrors and roof edge. Bounds of
 Hypothesis before testing. A few smooth corrections per body section should reduce hatch, screen and lower nose errors in at least two views. Keep the axle positions, paired lamp corners, dimensional extrema and E02a cameras fixed. Reject new kinks or a worse profile even if front improves.
 
 F improved overlap, but the upper and lower nose corrections differed by 80 mm laterally. Rejected. G constrains neighbouring offsets and preserves the centreline. Retain G provisionally while repairing seams. Run `OPENBLAS_NUM_THREADS=1 python tools/vehicle-v2/fit_sections.py /tmp/cameras.json /tmp/e tools/vehicle-v2/sections.json` on E depth, then repeat B commands under /tmp/g. Generate each board via `python tools/vehicle-v2/board.py /tmp/g front /path/to/golf1.jpg 'Golf VI    /    E03g    /    Subdivision shell with placeholder materials'`. Repeat with rear and golf2. Both photos by OSX, public domain, full frames downsized to 850 × 568. Grey map is absolute mean channel error on shared pixels at 1:1 intensity, external area black. A conspicuous opening remains at the C pillar. A small outline error can coexist with large interior errors.
+
+## E03h · Joint continuity · 84bd07bb
+
+Independent review of G prioritized the triangular roof opening, squared daylight openings, detached bumper and tail lens, and front arch. Hold wheel centres and roof crown fixed. Raise the arch at the crown, widen the rolled lip, join the roof edges and wrap the bumper onto the quarter skin. Check all three renders for gaps before proceeding.
+
+H closed the roof hole, but the quarter skin poked through the tail lamp. I shared the flank rail with the hatch and moved the lens outboard. The illuminated surface is now continuous in the rear view. The tail lamp still stands proud and needs a recess. Keep I as the clean construction control for E04.
+
+## E04a · Front assembly
+
+Build both lamps around the existing rail constraints using recessed reflector bowls and a clear outer skin. Check near bowl placement against the photo and the mirrored unit for housing leaks and apparent width. Check whether slats remain visible at Lab size. Do not bake reflections.

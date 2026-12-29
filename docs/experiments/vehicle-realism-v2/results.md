@@ -35,3 +35,8 @@ Values give missing / extra pixels and IoU. Different grid from the native contr
 | G | 2145 / 3823 · 97.62% | 5399 / 1572 · 97.38% | 2279 / 1906 · 96.53% |
 
 G, four-sample Cycles at Lab size, uncontrolled placeholder materials. [Front](comparisons/E03g-front.jpg) shared 244743 px, MAE 38.875, 26596 over 80. [Rear](comparisons/E03g-rear.jpg) shared 259600 px, MAE 28.419, 24811 over 80. The profile used white paint against grey and has no valid colour comparison. Neither score establishes photographic accuracy.
+
+| Trial | Front | Rear | Profile |
+| --- | --- | --- | --- |
+| H | 1991 / 3766 · 97.70% | 5070 / 1599 · 97.50% | 2095 / 1904 · 96.68% |
+| I | 2023 / 3817 · 97.67% | 5262 / 1625 · 97.42% | 2220 / 1925 · 96.56% |
