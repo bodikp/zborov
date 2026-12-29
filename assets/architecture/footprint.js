@@ -154,7 +154,7 @@ export function continuedRoof({boxes,data},id,ridge,e,rise){
 // Use the actual wall and eaves rings in site metres. No location or date
 // lookup lives here. A custom frontage can replace just the affected wall.
 export function buildFootprint({building:P,fine,terrainAt,clear,regional,dress},p,
- {eave:e,rise,face,tone,mat,barn,wood,detail,seed,variant,sampledTone,shellOnly=false,ridge,common,stacks,front:F}){
+ {eave:e,rise,face,tone,mat,barn,wood,detail,seed,variant,sampledTone,shellOnly=false,ridge,common,joined=false,stacks,front:F}){
  const {id,x,z,a,w,d,ring,eaves=ring,shared=[]}=p
  const local=([u,v])=>[(u-x)*cos(a)-(v-z)*sin(a),(u-x)*sin(a)+(v-z)*cos(a)]
  const points=ring.map(local)
@@ -171,7 +171,9 @@ export function buildFootprint({building:P,fine,terrainAt,clear,regional,dress},
   }
   return {l,t,mx,mz}
  })
- const skin=regional?.fitted(p,{freeEave:!shellOnly&&!common&&!stacks,wallBottom:shellOnly?undefined:base,axes,shared,terrain,F,hip,ridge,cross,eave:e,rise,mat,sampledTone,wall:face,group:common?.group})
+ // A through roof constrains the doorway fit. An observed chimney on a
+ // separate terrace bay does not constrain that bay's gutter.
+ const skin=regional?.fitted(p,{freeEave:!shellOnly&&!common&&!joined,wallBottom:shellOnly?undefined:base,axes,shared,terrain,F,hip,ridge,cross,eave:e,rise,mat,sampledTone,wall:face,group:common?.group})
  if(shellOnly)return skin
  if(skin?.entry)e=skin.entry.required
  if(common)P.skin((name,c,...args)=>{

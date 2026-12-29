@@ -261,7 +261,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
         eave:e,rise,face:variant?.wall??face,tone,front:F,
         mat:sample==='red'?'ceramic':sample?'metal':tile?'tile':'slate',
         barn,wood,detail,seed,variant,sampledTone:roofTones[sample],
-        ridge:currentStreet?ridges[id]:undefined,common,
+        ridge:currentStreet?ridges[id]:undefined,common,joined:!!assembly,
         stacks:party?(rowStacks[id]??[]):assembly?.stacks
       })
       if(p.coveredBy){
