@@ -22,6 +22,7 @@ for(const [name,v] of Object.entries(views)){
     assert.equal(row.wheels,subjects[v.source].wheels);
     assert.equal(row.rightHandDrive,subjects[v.source].rightHandDrive);
     assert.equal(row.exposure,v.exposure);
+    assert.equal(row.environmentYaw,v.environmentYaw);
     assert.equal(row.backdrop,v.backdrop);
     assert.deepEqual([row.width,row.height],v.original);
     for(const suffix of ['-outline.png','-rgb.png']){

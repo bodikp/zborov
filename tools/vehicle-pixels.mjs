@@ -9,7 +9,8 @@ import {subjects} from '../apps/asset-lab/photo-subjects.js';
 import {projectPoint} from '../apps/asset-lab/photo-fit.js';
 import {raster} from './vehicle-raster.mjs';
 
-const [folder,key='golf',file='assets/object/vehicle/'+key+'/cameras.json',factor]=process.argv.slice(2);
+const materials=process.argv.includes('--materials');
+const [folder,key='golf',file='assets/object/vehicle/'+key+'/cameras.json',factor]=process.argv.slice(2).filter(arg=>arg!=='--materials');
 const views=JSON.parse(readFileSync(file));
 mkdirSync(folder,{recursive:true});
 const models=new Map();
@@ -37,7 +38,7 @@ for(const [id,v] of Object.entries(views)){
   const model=raster(car,w,h,p=>{
     const q=projectPoint(v.pose,p.toArray(),v.width,v.width/v.height,1,v.shiftX);
     return [q[0]*w/v.width,q[1]*h/v.height,1/p.sub(eye).dot(forward)];
-  },factor?filename('.f32'):null);
+  },factor?filename('.f32'):null,materials?filename('-materials'):null);
   const target=ctx.getImageData(0,0,w,h).data;
   const view=model.getContext('2d'),out=view.getImageData(0,0,w,h),b=out.data;
   let hit=0,missing=0,excess=0;

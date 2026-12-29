@@ -227,8 +227,10 @@ export function prepare(container,match=null){
         }
         streetGlass(next.root,key,env);
         scene.environment=env;
+        scene.environmentRotation.y=T.MathUtils.degToRad(match.environmentYaw??0);
         scene.environmentIntensity=.79;
         next.dispose=()=>{
+          scene.environmentRotation.y=0;
           ground.removeFromParent();
           ground.material.map?.dispose();
           ground.geometry.dispose();

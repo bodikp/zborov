@@ -57,6 +57,12 @@ world.cycles.sample_map_resolution = 256
 tree = world.node_tree
 env = tree.nodes.new("ShaderNodeTexEnvironment")
 env.image = bpy.data.images.load(str(args.light.resolve()))
+if args.camera and v.get('environmentYaw'):
+    coords = tree.nodes.new("ShaderNodeTexCoord")
+    mapping = tree.nodes.new("ShaderNodeMapping")
+    mapping.inputs["Rotation"].default_value[2] = math.radians(v["environmentYaw"])
+    tree.links.new(coords.outputs["Generated"], mapping.inputs["Vector"])
+    tree.links.new(mapping.outputs["Vector"], env.inputs[0])
 tree.links.new(env.outputs[0], tree.nodes["Background"].inputs[0])
 tree.nodes["Background"].inputs[1].default_value = .731
 

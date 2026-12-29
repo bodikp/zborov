@@ -1,15 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {BufferGeometry,Float32BufferAttribute} from 'three';
+import {BufferGeometry,Float32BufferAttribute,Vector3} from 'three';
+import {golfPanelFit} from '../assets/vehicles/golf-panel-fit.js';
 import {bodyFit} from '../assets/vehicles/body-fit.js';
 import {bodyOffsets} from '../assets/vehicles/body-offsets.js';
 import {vehicle} from '../assets/vehicles/transport.js';
 import {types} from '../assets/vehicles/types.js';
 import {equipment} from '../assets/vehicles/options.js';
 
-test('symmetric coachwork grid preserves vehicle datums, mirrors offsets and transports normals',()=>{
+for(const [name,fit] of [
+  ['coachwork',bodyFit(types.golf,bodyOffsets.golf)],
+  ['Golf panels',golfPanelFit()]
+])test(name+' grid preserves vehicle datums, mirrors offsets and transports normals',()=>{
   const {L,O,r,H}=types.golf;
-  const points=[[L/2-O,r+.35,.88],[0,H,0],[0,.1,.72],[1.9,.77,.58],[1.9,.77,-.58]];
+  const points=[[L/2-O,r+(name==='coachwork'?.35:.315),.88],[0,H,0],[0,.1,.72],[1.9,.77,.58],[1.9,.77,-.58]];
   const geometry=new BufferGeometry();
   const p=new Float32BufferAttribute(points.flat(),3);
   const n=new Float32BufferAttribute(points.flatMap(()=>[0,1,0]),3);
@@ -17,12 +21,13 @@ test('symmetric coachwork grid preserves vehicle datums, mirrors offsets and tra
   geometry.setAttribute('normal',n);
   const before=p.array.slice();
   assert.equal(bodyOffsets.golf.length,40);
-  bodyFit(types.golf,bodyOffsets.golf)(geometry);
+  fit(geometry);
   // The crown constrains height. It can still slide longitudinally.
   assert.deepEqual(before.slice(0,3),p.array.slice(0,3));
   assert.equal(p.getY(1),before[4]);
   assert.equal(p.getZ(1),0);
-  assert.deepEqual(before.slice(6,9),p.array.slice(6,9));
+  assert.equal(p.getY(2),before[7]);
+  if(name==='coachwork')assert.deepEqual(before.slice(6,9),p.array.slice(6,9));
   assert.equal(p.getX(3),p.getX(4));
   assert.equal(p.getY(3),p.getY(4));
   assert.equal(p.getZ(3),-p.getZ(4));
@@ -68,6 +73,25 @@ test('Golf split alloys retain the axle rig and lamps use local lens UVs',()=>{
     assert.equal(uv.count,position.count);
     assert.ok(uv.array.every(t=>t>=0&&t<=1));
     assert.equal(mesh.material.map.image.data.length,256*96*4);
+    // Adjacent faces may bend, but the skin must not double back at a
+    // rail tip. The switched indicator is a separate radial fan.
+    if(mesh.material.name==='indicator')continue;
+    const {index}=mesh.geometry,edges=new Map();
+    assert.ok(index);
+    const point=i=>new Vector3().fromBufferAttribute(position,i);
+    for(let i=0;i<index.count;i+=3){
+      const ids=[index.getX(i),index.getX(i+1),index.getX(i+2)];
+      const [a,b,c]=ids.map(point);
+      const normal=b.sub(a).cross(c.sub(a));
+      assert.ok(normal.lengthSq()>0,mesh.material.name+' collapsed face');
+      normal.normalize();
+      for(let j=0;j<3;j++){
+        const u=ids[j],v=ids[(j+1)%3];
+        const edge=Math.min(u,v)*position.count+Math.max(u,v);
+        if(edges.has(edge))assert.ok(edges.get(edge).dot(normal)>0,mesh.material.name+' folded edge '+edge);
+        edges.set(edge,normal);
+      }
+    }
   }
 });
 

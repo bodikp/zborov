@@ -21,6 +21,11 @@ export function bodyFit({L,W,H,r,B,O},grid){
     out[1]*=clip((H-y)/.081);
     out[2]*=Math.sign(z)*clip(az/.32)*clip((w-az)/.093);
   }
+  return deformSurface(offset);
+}
+
+// Apply displacement and normal transport together for either lattice.
+export function deformSurface(offset){
   const delta=[0,0,0],step=[0,0,0];
   return geometry=>{
     const {position:p,normal:n}=geometry.attributes;

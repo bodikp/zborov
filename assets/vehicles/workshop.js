@@ -1,3 +1,4 @@
+import {golfPanelFit} from './golf-panel-fit.js';
 import {bodyFit} from './body-fit.js';
 import {bodyOffsets} from './body-offsets.js';
 import {golfBody} from './golf.js';
@@ -43,7 +44,7 @@ export function buildVehicle(key,moving=false,{wheels,rightHandDrive=false}={}){
   const wheelWood=key==='carriage'?material('ash',0x9b9b9e,.49,.055):wood;
   if(wheelWood!==wood)wheelWood.map=wornAsh();
   if(key==='golf'){
-    tyre.color.setHex(0x242420);
+    tyre.color.setHex(0x1c1c17);
     glass.color.setHex(0x1b2420);
     glass.opacity=.625;
     glass.clearcoat=.008;
@@ -99,6 +100,7 @@ export function buildVehicle(key,moving=false,{wheels,rightHandDrive=false}={}){
     m.vertexColors=true;
   }
   const batches=new Map();
+  const panels=key==='golf'&&golfPanelFit();
   const adjust=bodyOffsets[key]&&bodyFit(types[key],bodyOffsets[key]);
   function rearLens(s,u,v,h=0){
     const side=T.MathUtils.smoothstep(u,.35,1);
@@ -281,6 +283,7 @@ export function buildVehicle(key,moving=false,{wheels,rightHandDrive=false}={}){
     g.translate(...p);
     if(key!=='golf'&&!(key==='octavia'&&onAxle)&&!cart&&!bike&&!trailer&&!tour&&m!==tyre)corner(g);
     if(adjust&&!onAxle)adjust(g);
+    if(panels&&!onAxle)panels(g);
     if(m.name!=='safety glass')finishGeometry(g,m);
     if(g.attributes.reflectance){
       const {color,reflectance}=g.attributes;
@@ -368,7 +371,7 @@ export function buildVehicle(key,moving=false,{wheels,rightHandDrive=false}={}){
   const axles=B?[[f,r],[b,R]]:[[b,R]];
   if(tandem)axles.push([b-1.33,R]);
   const alloys=key==='golf'&&wheels==='split-five';
-  const satin=alloys?material('split alloy',0xaaa59e,.29,.51):key==='golf'?material('satin wheel cover',0xb0aeaa,.25,.51):null;
+  const satin=alloys?material('split alloy',0x827c73,.34,.57):key==='golf'?material('satin wheel cover',0xa3a19a,.29,.51):null;
   onAxle=true;
   for(const [x,a] of axles){
     const width=bike?.085:cart?.065:tractor?a*.56:truck||bus?.285:key==='golf'?.215:.202;
@@ -488,8 +491,8 @@ export function buildVehicle(key,moving=false,{wheels,rightHandDrive=false}={}){
           const rim=satin;
           if(alloys){
             // The Rome car has five split arms and a five-bolt hub.
-            disc(.195,.012,off+.026,black);
-            ring(.196,.006,off+.039,rim);
+            disc(.208,.012,off+.026,black);
+            ring(.207,.008,off+.039,rim);
             disc(.066,.02,off+.038,rim);
             for(let j=0;j<5;j++){
               const angle=j*2*pi/5+(x===f?-.116:.023);
@@ -497,7 +500,7 @@ export function buildVehicle(key,moving=false,{wheels,rightHandDrive=false}={}){
               rod([...bolt,z+s*(off+.051)],[...bolt,z+s*(off+.054)],.014,black,14);
               for(const t of sides){
                 surface(rim,10,10,(u,v)=>{
-                  const radius=.046+.15*v;
+                  const radius=.046+.161*v;
                   const theta=angle+t*(.36-.178*v)+(u-.5)*.026/radius;
                   const face=off+.039+.013*(1-v*v)-.006*(2*u-1)**6;
                   return [x+radius*Math.cos(theta),a+radius*Math.sin(theta),z+s*face];

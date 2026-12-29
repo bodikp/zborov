@@ -4,8 +4,9 @@ import {writeFileSync} from 'node:fs';
 const point=new Vector3();
 
 // Depth test at pixel centres. Draw both sides of thin sheets and glass.
-export function raster(body,width,height,project,output){
+export function raster(body,width,height,project,output,materials=null){
   const depth=new Float32Array(width*height).fill(-Infinity);
+  const surfaces=materials&&new Uint16Array(width*height);
   const ids=new Uint8Array(width*height);
   function triangle(a,b,c){
     const [x,y,d]=a,dx=b[0]-x,dy=b[1]-y,ex=c[0]-x,ey=c[1]-y;
@@ -20,18 +21,30 @@ export function raster(body,width,height,project,output){
       const v=((j+.5-y)*dx-(i+.5-x)*dy)/det;
       if(u<0||v<0||u+v>1)continue;
       const z=d+(b[2]-d)*u+(c[2]-d)*v,k=j*width+i;
-      if(z>depth[k]){depth[k]=z;ids[k]=id}
+      if(z>depth[k]){depth[k]=z;ids[k]=id;if(surfaces)surfaces[k]=surface}
     }
   }
-  let id;
+  let id,surface;
+  const labels=['background'];
+  const index=new Map();
   body.traverseVisible(m=>{
     if(!m.isMesh)return;
+    if(surfaces){
+      const mat=m.material;
+      const label=[mat.name,mat.color.getHexString(),mat.opacity].join(' ');
+      if(!index.has(label))index.set(label,labels.push(label)-1);
+      surface=index.get(label);
+    }
     id=m.material.name==='safety glass'?2:m.material.name==='tyres'?3:1;
     const p=m.geometry.attributes.position,idx=m.geometry.index;
     const vertices=Array.from({length:p.count},(_,i)=>project(point.fromBufferAttribute(p,i).applyMatrix4(m.matrixWorld)));
     const at=i=>vertices[idx?idx.getX(i):i];
     for(let i=0;i<(idx?.count??p.count);i+=3)triangle(at(i),at(i+1),at(i+2));
   });
+  if(surfaces){
+    writeFileSync(materials+'.u16',surfaces);
+    writeFileSync(materials+'.json',JSON.stringify(labels));
+  }
   if(output)writeFileSync(output,depth);
   const canvas=createCanvas(width,height),ctx=canvas.getContext('2d');
   const pixels=ctx.createImageData(width,height);

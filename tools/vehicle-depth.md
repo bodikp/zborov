@@ -148,3 +148,33 @@ Inspect all three rows together. From top to bottom they show the cleaned image,
 To preserve light transmitted through multiple panes of glass, omit `--cutout` from the Blender command. Run `node tools/vehicle-pixels.mjs "$d" golf assets/object/vehicle/golf/cameras.json 1` and add `--outline "$d/front-error.png"` to the Python command. The common and mesh-only classes supply the model silhouette. The cleaned target still supplies its own alpha. Omit the scale factor 1 for a native-resolution render. Compare revisions using the same lighting and mask method throughout.
 
 Each region also reports the count of common pixels with mean channel error above 80 and the signed channel bias (render minus target). A positive red bias means the red channel is too bright on average. Opposite errors can cancel in a signed average, so inspect the error map alongside the counts.
+
+## Refine the Golf against registered images
+
+The fine grid in `assets/vehicles/golf-panel-fit.js` moves the mesh in millimetres after the coarse coachwork fit. Left and right share the same offsets with mirrored lateral displacement. The wheel rig stays fixed. The objective uses a signed distance to the outline and a robust RGB residual inside it. It differentiates the perspective projection and bilinear RGB sampling at visible surface samples. The first Golf grid was fitted with a luminance proxy. The refinement tool now evaluates all three channels. This approximates small changes in shape. It cannot predict newly visible surfaces, changing shadows or specular highlights.
+
+Use the current mesh for both raster depths and renders. Generate ordinary parked Cycles renders at the camera sizes (omit `--native`) with the corresponding paint and wheel variants. Supply the original rear photograph as `REAR`. The front target is the versioned cleaned cutout. Include `--profile "$PROFILE"` only when a matching profile render is available.
+
+```sh
+d=$(mktemp -d)
+cp assets/object/vehicle/golf/cameras.json "$d/"
+node tools/vehicle-pixels.mjs "$d" golf "$d/cameras.json" 2
+cp "$FRONT_RENDER" "$d/front.png"
+cp "$REAR_RENDER" "$d/rear.png"
+OPENBLAS_NUM_THREADS=1 python tools/fit-golf-panels.py "$d" "$REAR" "$d/trial.js" \
+  --base assets/vehicles/golf-panel-fit.js
+python tests/test_vehicle_fit.py
+```
+
+For an initial fit, export an uncorrected vehicle and omit `--base`. A refinement adds 85% of the estimated step to the previous grid. The output can be a trial JS module or a JSON array. Substitute the trial module in a working copy, regenerate the optical UV map, and export all three variants again. Check fresh raster masks, RGB errors, panel curvature, lamp crops and moving clearances before retaining a change. A lower solver objective alone cannot establish a better match.
+
+### Find which finishes contribute the largest errors
+
+```sh
+node tools/vehicle-pixels.mjs "$d" golf "$d/cameras.json" 1 --materials
+python tools/vehicle-material-errors.py "$d" front \
+  evidence/collections/living-streets/fit-targets/golf-front-clean.png "$d/front.png" --cutout
+python tools/vehicle-material-errors.py "$d" rear "$REAR" "$d/rear.png"
+```
+
+Use a fresh folder for a different raster scale. Each visible pixel belongs to the nearest triangle, so glass includes reflections and transmitted light. Positive median channel differences mean that channel is too bright. The total measures the contribution to overall absolute RGB error. Inspect the spatial residual before changing a finish. A displaced edge can produce a bright band even with correct reflectance.

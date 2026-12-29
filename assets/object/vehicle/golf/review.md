@@ -23,6 +23,41 @@ Compare the rounded headlight ends, narrow horizontal grille and wide red rear c
 
 The [cleaned cutout](../../../../evidence/collections/living-streets/fit-targets/golf-front-clean.png) is an AI edit of LS-GOLF-5K-01. Its alpha, changed highlights and glazing are the fitting target. The Lab retains the original photographic references. See [reproduction instructions](../../../../tools/vehicle-depth.md#fit-the-cleaned-golf-cutout).
 
+### Depth-guided panel fit against 2167ee40
+
+The cameras stayed fixed. A finer symmetric displacement grid was fit to the cleaned front cutout and the original rear image using the rendered mesh depths. The side photograph checks how well the changes transfer. The rear lighting also changed to turn the street panorama 95 degrees and reduce exposure from 1.10 to 0.85. Rear RGB gains therefore include illumination as well as mesh and material changes. The [fitting notes](../../../../tools/vehicle-depth.md) describe how to generate a further trial.
+
+These cleaned-front measurements use a 4272 × 2856 three-sample Cycles render and a separately rasterized mesh outline. The 1533 × 1026 edit is resampled to this grid. The near lens uses a local UV texture derived from this same target, so this comparison measures fit to the edit, not independent verification of the reflector design.
+
+| Cleaned front | Previous | Current |
+| --- | ---: | ---: |
+| Outline overlap | 98.8106% | 99.2427% |
+| Missing pixels | 35,486 | 16,398 |
+| Extra pixels | 39,611 | 31,357 |
+| Mean absolute RGB error out of 255 | 20.509 | 18.248 |
+| Near lamp | 23.06 | 20.61 |
+| Far corner | 44.05 | 42.47 |
+| Lower intake | 25.47 | 23.81 |
+| Windscreen centre | 13.27 | 13.00 |
+| Front wheel and arch | 20.48 | 17.23 |
+| Pillar | 29.59 | 17.68 |
+
+The regions use the same rectangles as the previous pass below. Near-lamp pixels above 80 dropped from 19,251 to 10,520. Far-corner pixels above 80 rose from 17,680 to 18,008. An intermediate fit reached 39.32 at the far corner but exposed a row of reflector ribs as stripes at grazing angles. The retained version removes the stripes and brings the near lamp down from 21.00 to 20.61. The far housing still exposes too much of the reflector, the grille edge remains low, and the badge and intake need more definition.
+
+The independent review flagged distortion around the filler flap and the lower corner of the rear glass. The final grid smooths this area before adding a painted surround to the rear window. The rear lens tip used to curl back on itself. Adjusting both rail endpoints eliminated eight reversed faces. A mesh test now checks that the lens faces retain nonzero area and that adjacent normals do not reverse. Door glass, tyre rubber, rear lens colours and the split alloy finish were adjusted using the signed channel differences on visible materials. The fitted geometry uses the original luminance-based solve with local smoothing. A subsequent RGB solver trial is separate from this checked-in grid.
+
+#### Original photographs in the Lab
+
+The original masks and camera coordinates are unchanged. Common RGB means compare only pixels shared by both mesh silhouettes and the photograph. The greyscale maps store rounded bytes, so common-pixel means can differ slightly from the raw RGB measurements.
+
+| Camera | Unmatched pixels | Mean RGB | Common RGB |
+| --- | ---: | ---: | ---: |
+| Front | 89,571 → 72,339 | 28.91 → 26.95 | 28.90 → 26.87 |
+| Rear | 147,798 → 89,607 | 34.52 → 25.34 | 34.51 → 25.24 |
+| Profile | 107,633 → 100,538 | 40.20 → 39.67 | 40.17 → 39.66 |
+
+Common-pixel error fell in the front lamp (27.16 → 24.27), grille (29.87 → 22.33), rear lamp (29.11 → 23.26) and rear window (43.02 → 31.26). The original windscreen regressed from 40.77 to 41.27. The profile remains the weakest match, especially around the glazing, the lower sill and the front arch.
+
 ### Wheel covers, glass and optical surfaces
 
 The front and rear wheel covers now have separate angular offsets. Sampling the cleaned photograph on circles projected from each axle showed a strong 18th harmonic and a second peak at nine cycles per turn. The paired spokes open at different radii. Each cover still rotates with its wheel. The grey specimen's five split alloys are unchanged.

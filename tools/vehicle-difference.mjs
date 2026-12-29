@@ -43,7 +43,8 @@ for(const file of files){
   writeFileSync(path('-rgb.png'),canvas.toBuffer('image/png'));
   const row={...stats[name],mae:+(total/count).toFixed(2),paint:subjects[id].paint,wheels:subjects[id].wheels,
     rightHandDrive:subjects[id].rightHandDrive,
-    pose:view.pose,shiftX:view.shiftX,exposure:view.exposure,backdrop:view.backdrop};
+    pose:view.pose,shiftX:view.shiftX,exposure:view.exposure,
+    environmentYaw:view.environmentYaw,backdrop:view.backdrop};
   writeFileSync(path('-pixels.json'),JSON.stringify(row)+'\n');
   console.log(id,row.iou,row.mae);
 }

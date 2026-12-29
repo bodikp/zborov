@@ -203,7 +203,8 @@
       4272,
       2856
     ],
-    "exposure": 1.1
+    "exposure": 0.85,
+    "environmentYaw": 95
   },
   "profile": {
     "frame": "asset",
