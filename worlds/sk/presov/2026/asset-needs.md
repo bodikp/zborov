@@ -4,6 +4,8 @@
 
 ## Park approach and fountain
 
+The lawn now thins at the fountain rim and along the promenade. A pale strip around the rim still reads as exposed soil. Use [PO-WM-54553132](https://commons.wikimedia.org/?curid=54553132) for scale, then check the [park inspection views](review.md#neptune-lawn) against a summer view from the path. Separate the width of the stone apron from the shared grass clearance before changing either.
+
 The R2 park walk brings the rear of [Neptune](../../../../assets/scenes/neptune.js) into close view. PO-WM-54553132 shows one side of the carved group. The second spout, rear rocks and depth are estimates. The [existing park](../../../../assets/scenes/presov.js) uses a partly inferred edge and bench positions. The mapped path intersects a rail end and seat in the model. Compare the full circuit and both approaches with current reverse views and the open paths in MP-181. Verify that rail gaps, bench clearance and coping line up before removing the detour.
 
 ## East thresholds and school

@@ -114,6 +114,10 @@ The [equipment shed review](../../../../assets/building/modern/shed/farm-equipme
 
 Compare the door from the drive and from one side. The boards, brace ends, fixings and jambs should read separately at both widths. Check the [1955 wagon doors](../1955/asset-needs.md#timber-wagon-doors) for potential reuse while keeping the period evidence separate.
 
+## Belfry planting and memorial grounds
+
+**L3 · Entrance context.** [BEL-01](https://commons.wikimedia.org/wiki/File:Military_cemetery_1939-45,_Zborov,_Slovakia-5560.jpg) shows a shaded entrance and rows of markers. The [public planting](ground.json) covers the approach. Check the left spruce and the right-hand shrub from [G05 and BEL-02](../../../../places/sk/localities/zborov/landmarks/belfry/2026/evidence.json). A public memorial landscape still needs separate evidence for the marker pattern and spacing. Keep the route through the timber frame open and avoid duplicating any furnished archive layer.
+
 ## Timber skirt, exposed posts and brace joints at the belfry
 
 **L3 · Roadside belfry approach.** Even lighting under the skirt and weak post contact make the open timber stage appear detached from its base on the road approach.

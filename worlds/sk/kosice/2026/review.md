@@ -16,6 +16,16 @@ The [route test](../../../../tests/kosice-hlavna.test.js) samples the 2.17 km ro
 
 The southern approach shows repetitive windows and too much uniform pavement. The northern turn gained an opposite frontage after a first pass exposed a bare horizon. Peripheral buildings are still missing. Reference angles used while building cannot establish independent accuracy. Compare ordinary houses and both ends again at street scale before scoring the visit.
 
+## Chapel garden
+
+Builder check in the Lab world viewer, full WebGL on Chromium with reduced motion at 560 × 364. Use `KE-park [33.8,1.69,41.3,44.7,1.18,32.6,52]` for the free inspection pose. Compare `fb868813`, the grass change at `6dbdd0f5` and the revised canopy at `035bc203`.
+
+The [2004 south view](https://commons.wikimedia.org/?curid=192132) had led to colouring all three trees burgundy. The [west](https://commons.wikimedia.org/?curid=198025179) and [south](https://commons.wikimedia.org/?curid=198025178) photos taken on 22 August 2026 both show low green foliage. They informed the revision. The three [plan positions](../../../../places/sk/localities/kosice/plan.js) remain fixed. The shared urban planter uses estimated heights of 3.65–4.1 m and crown spans of 3.5–3.65 m here.
+
+The green area stays below more of the cathedral windows and the gate remains visible. Gaps under the foliage are still large. The planted island also looks greener than the west photograph. The different angles limit conclusions about the gate alignment and trunk positions. See [public space and entry](asset-needs.md#public-space-and-entry).
+
+Independent stills check by `four_town_eyes` (Codex, Visit judge v2, first review of this change). Keep the lower green crowns and the open view through the gate. Three slender trunks remain too exposed. Fit the west and south views before deciding whether the planting needs broader crowns, lower branches or an understory.
+
 ## Northern street and gardens · builder inspection
 
 On the Hlavná walk use the eight additional choices after the walking route stops. These are free viewpoints, without a photographic fit. They share their [positions](../../../../assets/scenes/hlavna-walk.js) with the visitor. Select a view, walk freely or use the distance slider to rejoin the route.

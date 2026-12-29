@@ -14,6 +14,15 @@ No verdict on the whole village follows from a single walk. See the [six matched
 
 [Target](target.md) · [Evidence](evidence.json) · [Asset needs](asset-needs.md)
 
+## Belfry approach and residential verge
+
+Construction check in the public Lab world with full WebGL, reduced motion and no archive. The two stations are compared with `fb868813`. These are checks of the surroundings. They leave the landmark scores and the whole-village assessment unchanged.
+
+- [BEL-01](../../../../places/sk/localities/zborov/landmarks/belfry/2026/evidence.json), 600 × 317, `e6b08fe2`. The transferred pose misses four held-out points on the belfry by a mean 0.77% of image width. Those points give no independent measure of tree placement. Five [surveyed canopy centres](../../../../places/sk/localities/zborov/geo/tree25.json) supply approximate roots and heights. The smaller spruce, rounded shrub and mown area in the [planting plan](ground.json) are estimates informed by the [July 2012 photograph and 2025 orthophoto](evidence.json). The entrance now has mottled shade and a clear view between the posts. The lawn still lacks the rise, grave rows and stepped approach in the photo.
+- [SV-009, Duklianska 6](../../../../evidence/collections/zborov/images/streetview.json), 560 × 350, `270f5dce`. The rendered verge is bare in sun and greener in the house shadow. The fence edge looks too straight. Use the reverse direction to check the transition. This is an estimated pose without a registered photo comparison.
+
+Independent stills check by `four_town_eyes` (Codex, Visit judge v2, first review of this change). Keep the shade and planting frame. At BEL-01 the left spruce falls roughly 100 px short of overlapping the roof. The right shrub is too narrow and the canopy exposes too much sky. Check from the steps before moving trunks. The 2012 photo cannot settle present-day crown size. See the [remaining planting and memorial needs](asset-needs.md#belfry-planting-and-memorial-grounds).
+
 ## Four-street check · G37–G40
 
 The [production viewer](https://zborov-lab.bodikp.chatgpt.site/production.html#centre) opens the village renderer. Choose an address and switch between the approach and an elevated view. The elevated perspective helps inspect the layout. Use the registered orthophoto comparison below for alignment.

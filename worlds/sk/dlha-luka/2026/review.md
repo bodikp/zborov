@@ -12,6 +12,14 @@ achieved:
 
 The independent reviewer `visit_review` used Visit judge v2, first at bd7f2c4 and returning at 1447e44. The first assessment was A1/R1/C1. The return covered six afternoon stations and the overview in the standalone WebGL visit, plus four diagnostic camera positions. The gate was recaptured at 1447e44. The other frames are from 148c2ed, identical except for the gate station. The reviewer inspected frames before the references and earlier results. The street views and aerial informed construction. No camera was fitted or held out.
 
+## Spring and church verges
+
+Builder check of `6dbdd0f5` against `fb868813`. Use [Mineralna-01 and Kostolna-01](cameras.json) at 600 pixels wide in the Lab world viewer. Offline Chromium used full WebGL with reduced motion. Both [Freemap photos](evidence.json) informed the change. The four independent image marks at each station still miss by a mean 26.7 px at the spring and 34.1 px on Kostolná. Use these provisional matches for broad comparisons only.
+
+At the spring the former tall green foreground now breaks into shorter dry tufts. The photograph still has more exposed ground at the right. The hedge converges too soon and the background roofs have the wrong proportions. On Kostolná the verge at the left is a little shorter. The paving and curb remain unnaturally uniform and the pole crosses the tower. Check the [placement needs](asset-needs.md#street-edges-and-planting) from another position. These two stills leave the existing route assessment unchanged.
+
+Independent stills check by `four_town_eyes` (Codex, Visit judge v2, first review of this change). Keep the shorter, mixed turf near the spring. The second colour pass at `34be7407` barely changes the comparison. The even strip along the paving and the stripe on Kostolná still look planted in straight bands. Check fence and pole offsets from a second angle before moving either.
+
 ## Findings
 
 **Accuracy 1.** At `#tower` the ochre shop, vertical sign, belfry above the left roof and pink flat roof opposite now agree broadly with DL-FM-511738. Wires, verge width and distant roofs differ. At spring way 70825895 the hedge and birches improve the approach against DL-FM-409444 and DL-FM-511745. Glazing, entrance and canopy remain uncertain. The [church review](../../../../places/sk/localities/dlha-luka/landmarks/anna/2026/review.md) leaves the western extension and spire height open.

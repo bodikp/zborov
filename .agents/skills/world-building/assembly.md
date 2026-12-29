@@ -55,7 +55,7 @@ A town may supply its own assembly or rendering for a documented local need. Kee
 
 For a refactor, compare the same placements and views before and after. `node tools/compare-assembly.mjs exports/before zborov` writes geometry hashes and fixed software views. Repeat with a different output folder. These views check composition and silhouettes.
 
-For planting, materials and light, use the built Lab’s WebGL world viewer. After `npm run build`, run `node tools/compare-assembly.mjs exports/after dlha-luka Mineralna-01 --webgl --full --width=600`. Use a registered camera ID or a full placement key. The output includes a PNG and the actual pose and frame size. Use `--dist=path` to select a different Lab build. Offline Chromium uses software WebGL. Omit `--full` to check the normal software fallback. Keep the same mode, width and pose on both sides.
+For planting, materials and light, use the built Lab’s WebGL world viewer. After `npm run build`, run `node tools/compare-assembly.mjs exports/after dlha-luka Mineralna-01 --webgl --full --width=600`. Use a registered camera ID or a full placement key. The output includes a PNG and the actual pose and frame size. Use `--dist=path` to select a different Lab build. The command needs Node Playwright and Chromium (`CHROMIUM` overrides `/usr/bin/chromium`). Offline Chromium uses software WebGL. Omit `--full` to check the normal software fallback. Keep the same mode, width and pose on both sides.
 
 A free inspection view takes a distinct label and `--pose='[eyeX,eyeY,eyeZ,targetX,targetY,targetZ,verticalFov]'` in renderer metres and degrees, with optional `--height`. Record the pose with the finding. Use `place@era` for another edition. A free view never counts as a matched photograph.
 

@@ -18,6 +18,15 @@ The first park alignment ran into the rail end near (32,54) and furniture near (
 
 The [survey](../../../../places/sk/localities/presov/survey.md) improved the crossing and grade. Street views retain simplified shop windows, repeated fronts and provisional thresholds. Check the far end of the carriage passage, planting and the upper outline of the school during a reverse walk. The free camera uses sky reflections for travel. The photo study retains its local reflection probes. No device performance target, new independent photo fit or level 3 judgment is claimed.
 
+## Neptune lawn
+
+Builder check of `6dbdd0f5` against `fb868813`. In the Lab world viewer use full WebGL at 560 × 364, reduced motion. The two free poses below give eye XYZ, target XYZ and vertical field of view. [PO-WM-54553132](https://commons.wikimedia.org/?curid=54553132) informed the grass height and roughness. It shows a different angle in 2011. The stress pattern is an estimate.
+
+- `PO-park [37.6,1.135776,87.78,49.7,1.3,86.61,52]` shows shorter grass and a thinner fringe around the stone apron. The first trial overdid the bare soil. Retaining some green in dry turf helps. A pale strip persists beyond the rim.
+- `PO-path [35.3,0.907040,59.7,47.8,1.05,80,52]` looks across the lawn from the promenade. Tufts around the bin are shorter, but distant clumps still form rows. The curb itself is barely visible. Check it on foot before changing the [park edge](asset-needs.md#park-approach-and-fountain).
+
+Independent stills check by `four_town_eyes` (Codex, Visit judge v2, first review of this change). Keep the shorter fringe and the revised colour. In the same two poses at `34be7407`, with light and planting fixed, rusty flecks blend into olive grass under the left side of the apron and beside the bin. The repeated rows beyond the bin are still visible. Test clump spacing there with the colour held fixed.
+
 ## Street-level pass
 
 From the [crossing](https://zborov-lab.bodikp.chatgpt.site/presov-visit.html#crossing), the original opening through Sedria showed sky at pavement height. The free visit now carries the piers over the vault and places a distant frontage beyond the returns. The sightline test starts five metres outside the mouth and looks down the passage at eye height. The distant frontage gives depth only. Its orientation, height and windows are inferred. The mapped through route remains open under the arch.

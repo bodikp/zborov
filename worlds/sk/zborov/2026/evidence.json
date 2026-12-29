@@ -16,6 +16,12 @@
       "limits": "2025 eastern orthophoto. Derived roof colour and edge samples, canopy and visible ground cover. Occlusion and later changes remain possible."
     },
     {
+      "id": "BEL-01",
+      "use": "support",
+      "notes": "Planting around the public belfry approach, including the smaller conifer left of the frame and rounded shrub on the right. Use the transferred landmark view for their relationship to the entrance.",
+      "limits": "July 2012. The fitted landmarks constrain the belfry only. Tree size, canopy centres, inferred roots and lawn edges may differ in 2026."
+    },
+    {
       "id": "MP-098",
       "use": "support",
       "limits": "Ground and surface elevations. Roof and canopy heights require interpretation. Survey dates can differ from the visit."
