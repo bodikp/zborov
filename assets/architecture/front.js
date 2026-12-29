@@ -48,27 +48,29 @@ function entrance(tool,p,x,z,w,ground,sill,top,garage,steps,modern){
     const finish=sample(p.id,'joinery');
     const wood=finish<.24?0x48382d:finish<.54?0x825238:finish<.79?0x775c40:0x5b605b;
     const enamel=finish<.32?0xb2ad9e:finish<.7?0x875c40:0x62666a;
-    const timber=garage&&p.service&&p.wall==='joinery';
+    const timber=p.service&&p.wall==='joinery';
     opening(leaf,{kind:timber?'timber':garage?'garage':'door',w,h,depth:.09,trim,
-      frame:timber?0x6b4730:garage?enamel:wood,boards:garage,folded:garage&&!timber,seed:p.id,x});
+      frame:timber?0x6b4730:garage?enamel:wood,boards:garage||timber,folded:garage&&!timber,seed:p.id,x});
     if(timber){
       // The rising compression brace bears against the lower hinge rail.
       const height=h/2-.23,half=w/2-.07;
-      for(const sign of [-1,1]){
-        const a=sign*(half-.105),b=sign*.105;
+      // A shed has one full-width leaf, an equipment bay has two.
+      const span=garage?half:2*half;
+      for(const sign of garage?[-1,1]:[-1]){
+        const a=sign*(half-.105),b=sign*(half-span+.105);
         const angle=Math.atan2(2*height-.12,b-a);
         const brace=frame(leaf.batch,(u,v,d)=>leaf.point((a+b)/2+u*Math.cos(angle)-v*Math.sin(angle),
           u*Math.sin(angle)+v*Math.cos(angle),d));
         brace.box('joinery',0x966743,0,0,-.03,Math.hypot(b-a,2*height-.12),.118,.048);
         for(const side of [-1,1]){
-          leaf.box('joinery',0x8d6142,sign*half/2,side*height,-.03,half,.12,.048);
+          leaf.box('joinery',0x8d6142,sign*(half-span/2),side*height,-.03,span,.12,.048);
           leaf.box('metal',iron,sign*(half-.15),side*height,.005,.33,.058,.024);
           for(const off of [.06,.25]){
             const u=sign*(half-off);
             leaf.pipe('metal',0x8c867b,[u,side*height,.014],[u,side*height,.031],.016,6);
           }
         }
-        leaf.box('metal',iron,sign*.083,-.16,-.027,.03,.17,.046);
+        leaf.box('metal',iron,sign*(half-span+.083),-.16,-.027,.03,.17,.046);
       }
     }else if(garage){
       // The centre stile and cover strip overlap the joint between leaves.
@@ -78,13 +80,30 @@ function entrance(tool,p,x,z,w,ground,sill,top,garage,steps,modern){
         leaf.box('enamel',iron,sign*.084,-.16,-.004,.025,.178,.038);
       }
     }
-    if(!garage){
+    if(!garage&&!timber){
       const narrow=sample(p.id,'door-light')<.38;
       const width=w*(narrow?.27:.61),height=h*(narrow?.57:.34);
       const glazing=leaf.at(narrow?-w*.19:0,narrow?-h*.085:0,0);
       glazing.box('casement',wood,0,h*.205,-.036,width+.082,height+.085,.038);
-      glazing.pane('glass',0x54646a,0,h*.205,-.013,width,height,[.41,.54,.88,.76]);
-      glazing.pane('glazing',0x8ea6b1,0,h*.205,-.006,width,height);
+      // A pressed privacy light has a smooth exterior. The vertical
+      // ribs on the inside scatter the view into a dark hallway.
+      const light=glazing.at(0,h*.205,0);
+      const ribs=ceil(width/.019),pitch=width/ribs;
+      const tint=sample(p.id,'privacy')<.36?0x786449:0x425055;
+      for(let i=0;i<ribs;i++){
+        const l=i*pitch-width/2,r=l+pitch;
+        const tone=.64+.19*sample(p.id,'rib/'+i);
+        const edge=(a,b,d,e,k)=>light.quad('glass',tint,
+          [a,-height/2,d],[b,-height/2,e],[b,height/2,e],[a,height/2,d],
+          [.42*k,.42*k,k,k]);
+        edge(l,l+pitch*.46,-.016,-.012,tone);
+        edge(l+pitch*.46,r,-.012,-.016,tone*.67);
+      }
+      light.pane('glazing',0x8ea6b1,0,0,-.003,width,height);
+      for(const sign of [-1,1]){
+        light.box('plain',0x25211f,sign*(width/2-.007),0,0,.012,height,.011);
+        light.box('plain',0x25211f,0,sign*(height/2-.007),0,width,.012,.011);
+      }
       for(const sign of [-1,1]){
         glazing.box('joinery',wood,sign*(width/2+.012),h*.205,.002,.03,height+.058,.027);
         glazing.box('joinery',wood,0,h*.205+sign*(height/2+.012),.002,width,.03,.027);
@@ -146,6 +165,31 @@ function entrance(tool,p,x,z,w,ground,sill,top,garage,steps,modern){
 // Plan bays once in the face frame. Secondary elevations are simpler by
 // function. No camera or street determines which building gets a sill.
 const treadEnd=n=>n>1?.47+(n-1)*.295:n?.63:.12;
+
+// Slab top coincides with the landing sill. Keep all soffit work
+// below it and terminate both guard returns against the wall.
+function balconyDeck(t,w,metal){
+  t.box('masonryBase',stone,0,0,.53,w,.13,1.11);
+  const n=ceil(w/.38),pitch=w/n;
+  for(let i=0;i<n;i++){
+    // Narrow recessed joints between the underside lining panels.
+    const l=i*pitch-w/2+.004,r=l+pitch-.008;
+    t.quad('render',0xd5cebe,[l,-.078,.02],[r,-.078,.02],
+      [r,-.078,1.064],[l,-.078,1.064],[.46,.46,.94,.94]);
+    for(const u of [l,r])t.quad('render',stone,[u,-.078,.02],[u,-.065,.02],
+      [u,-.065,1.064],[u,-.078,1.064],.54);
+  }
+  t.box('enamel',metal,0,-.068,1.078,w,.038,.03);
+  t.box('enamel',metal,0,.051,1.089,w,.031,.024);
+  balustrade(t,0,.065,1.055,w,.92,metal);
+  for(const sign of [-1,1]){
+    const side=t.at(sign*w/2,.065,.536,sign*Math.PI/2);
+    for(const y of [.12,.92])side.box('enamel',metal,0,y,0,1.038,.045,.045);
+    for(let i=1;i<9;i++)side.box('enamel',metal,(i/9-.5)*1.038,.46,0,.023,.92,.023);
+    side.box('enamel',metal,sign*.519,.92,0,.044,.102,.094);
+    t.box('enamel',metal,sign*(w/2-.012),-.07,.542,.031,.029,1.058);
+  }
+}
 
 export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clear=()=>true,onEntrance,fitThreshold,wallBottom}){
   const p=house.parts,front=role==='front',side=role==='entry',detailed=front||side;
@@ -284,9 +328,9 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
     const w=length*p.balcony;
     for(const off of p.twin?[-.264,.264]:[0]){
       const x=length*off;
+      if(modern){balconyDeck(tool.at(x,level,0),w,metal);continue}
       box('plain',stone,x,level,.53,w,.13,1.11);
-      if(modern)balustrade(tool,x,level+.065,1.055,w);
-      else railing(tool,x,level+.065,1.055,w);
+      railing(tool,x,level+.065,1.055,w);
       for(let sign of [-1,1])for(let h of [.2,.98])box('metal',iron,x+sign*w/2,level+h,.54,.044,.045,1.06);
     }
   }
