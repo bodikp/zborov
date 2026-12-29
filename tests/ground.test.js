@@ -1,3 +1,4 @@
+import { settlementCover } from '../assets/ground/settlement.js';
 import { fieldStrips } from '../assets/ground/strips.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -154,4 +155,15 @@ test('cultivation follows the two headlands without overlaps or slivers', () => 
     if(i) assert.deepEqual(ring.slice(0,2),strips[i-1].ring.slice(2).reverse());
   }
   assert.throws(()=>fieldStrips({...block,width:0}),RangeError);
+});
+
+test('field samples use the painted strip and respect road and water clearances',()=>{
+  const field=(x,tone)=>({ring:[[x,0],[x+30,0],[x+30,80],[x,80]],tone});
+  const sample=settlementCover({height:()=>1,fields:[field(0,.1),field(30,.8)],
+    roads:[{a:[-10,14],b:[70,14],r:2}],water:[{a:[0,35],b:[70,35],r:4}]});
+  assert.equal(sample(15,10).cover,'meadow');
+  assert.equal(sample(48,10).cover,'rough');
+  assert.equal(sample(30,10).cover,'verge');
+  for(const z of [14,35])assert.equal(sample(48,z).cover,undefined);
+  assert.equal(settlementCover({height:()=>1})(48,10).cover,undefined);
 });

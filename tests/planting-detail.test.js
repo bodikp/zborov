@@ -6,7 +6,7 @@ import {packCrown} from '../assets/vegetation/crown.js';
 import {specimen} from '../assets/vegetation/catalog.js';
 import {screenBladeLevels} from '../assets/vegetation/screen-blades.js';
 import {clusterCrown} from '../assets/vegetation/distant-crown.js';
-import {crownCut} from '../packages/world/streetTrees.js';
+import {crownCut,planting} from '../packages/world/streetTrees.js';
 
 test('scattered maps remain registered and preserve track orientation',()=>{
   const n=16;
@@ -157,4 +157,12 @@ test('overlapping large trees keep distinct placements and remain detailed throu
   trees[2].distance=18;
   assert.deepEqual(visibleCrowns(trees,new Set(selected),.8,false),selected);
   assert.deepEqual(visibleCrowns(trees,new Map(),.8,false),trees.slice(0,2));
+});
+
+test('a specified historical crown keeps its catalogue identity when its roots move',()=>{
+  const form={kind:'lime',size:'large'};
+  const roots=[[[3,0,10,15,form],[11,0,18,15,form]],[],[]];
+  const list=planting(roots,'historic');
+  assert.deepEqual(list.map(t=>t.asset),['lime-large','lime-large']);
+  assert.notEqual(list[0].id,list[1].id);
 });

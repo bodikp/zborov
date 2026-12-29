@@ -302,7 +302,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
   }
   // The inferred public footway follows the guided walk up to the
   // landing. The bridge and its approaches already have a road surface.
-  if(!now)layout={...layout,footways:[...layout.footways,[1.55,walkLine(year).slice(0,-3)]]}
+  if(!now)layout={...layout,fields:layout.cultivation.flatMap(fieldStrips),footways:[...layout.footways,[1.55,walkLine(year).slice(0,-3)]]}
   const yards=!now&&!maps.study?fitYards({lots:accepted,doors,roads,reserved:noBuild,layout,channel,batch:regionalBatch,painter:fine}):null
   // Keep world-space texture coordinates continuous across the join.
   // The main finish can be resolved after its neighbours in layout.b.
@@ -344,20 +344,20 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
     }
   }
   const treeData=[[],[],[]]
-  function tree(x,z,h,i,clearance=0){
+  function tree(x,z,h,i,clearance=0,form){
    if(now&&maps.study&&!maps.study.include(x,z))return
    if(now&&x>447&&x<583&&z> -50&&z<65&&z> -44-(x-510)*.38&&z<51-(x-453)*.26)return
    const span=Math.max(clearance,now&&x>207?1.74:0),root={x,z,w:span,d:span,a:0}
    const omitted=!!span&&collides(root)||currentStreet&&(obstructs([x,z],.42)||network.blocked([x,z],.45))
    if(omitted||yards&&span&&yards.blocked(root))return
    const [u,v]=at(x,z)
-   treeData[i%3].push([u,H(u,v)-.31,v,h])
+   treeData[i%3].push(form?[u,H(u,v)-.31,v,h,form]:[u,H(u,v)-.31,v,h])
    groves.push([x,z,h])
   }
   if(now){detailStreet(maps,local,fences,tree);tree(43.3,10.2,12.6,1);tree(36.5,9.35,8.41,2);tree(45,15.3,11,0);tree(37.3,13.6,9.2,1);tree(31.6,12.1,7.3,0);tree(34.6,6.74,7.95,2);tree(46.62,-7.2,4.1,0);tree(38.71,-7.72,4.72,0)}
   for(const {x,z,height} of yards?.trees??[])tree(x,z,height,groves.length)
   let fixed=[[-37,137,12],[-32,187,13],[4,195,16],[46,145,12],[57,185,11],[84,36,9],[16,-30,11],[27,-55,9],[112,-320,9],[56,-328,11],[131,-323,9],[26,121,9],[78,107,13],[87,129,8]]
-  for(let [x,z,h]of layout.planting?.trees??fixed)tree(x,z,h,groves.length,2)
+  for(let [x,z,h,form]of layout.planting?.trees??fixed)tree(x,z,h,groves.length,2,form)
   for(let i=0;i<(now?canopy.length:2000);i+=now?3:1){
     let [x,z,h]=now?canopy[i]:[hash(i,41)*936-467,hash(i,443)*1376-608,4.4+hash(291,i)*9]
     if(x>-41&&x<128&&z>-54&&z<220||x>39&&x<119&&z>-380&&z< -310)continue
@@ -424,7 +424,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
      if(!plants){
        const sample=settlementCover({grid,noise,height:surveyGround,blocked:yards?.blocked??collides,
          lots:accepted.map(({x,z,w,d,a})=>({at:[x,z],width:w,depth:d,yaw:a})),
-         beds:yards?.beds.map(b=>[b.x,b.z]),
+         beds:yards?.beds.map(b=>[b.x,b.z]),fields:layout.fields,
          trees:groves.map(([x,z,h])=>({x,z,h})),
          roads:layout.r.flatMap(([w,path,widths])=>path.slice(1).map((b,i)=>({a:path[i],b,r:(widths?.[i]??w)*.5}))),
          water:channel.slice(1).map((b,i)=>({a:channel[i],b,r:7.8}))
@@ -496,10 +496,10 @@ export function groundPaint(){
    const r=raster.getContext('2d'),v=r.createImageData(1000,1152)
    for(let i=0;i<src.length;i++){v.data[4*i+2]=src[i];v.data[4*i+3]=255}
    r.putImageData(v,0,0);g.drawImage(raster,-1000,-900,2000,2304)
-  }else for(const block of layout.cultivation??[]){
+  }else{
    // The historic plan uses red for field coverage and blue for tone.
    // Keep open grounds between blocks. Paths and roofs take precedence.
-   for(const {ring,tone,strength} of fieldStrips(block)){
+   for(const {ring,tone,strength} of layout.fields){
     g.beginPath()
     for(const [x,z] of ring)g.lineTo(x,z)
     g.closePath()

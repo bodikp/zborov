@@ -14,7 +14,7 @@ export function station(s,lateral=0){
  return [x+dx*w-lateral*dz/r,z+dz*w+lateral*dx/r]
 }
 // An interpolated distance to a road edge keeps the paint crisp at eye level.
-// Channels store union clearance, lateral displacement, dash phase and surface.
+// Channels store union clearance, lateral displacement, dash phase (wheel wear on dirt) and surface.
 // Widen by a subpixel in the fragment shader to preserve continuous white lines.
 const nowDuk=(year,pts)=>year===2026&&pts[0][0]===892&&pts[0][1]===-287
 export function roadField(){
@@ -30,6 +30,14 @@ export function roadField(){
    for(let i=1;i<pts.length;i++){
     let [x,z]=pts[i-1],[X,Z]=pts[i],dx=X-x,dz=Z-z,len=Math.hypot(dx,dz)
     if(len<.001)continue
+    // At a sharp corner the wheel marks fan out. Let the packed
+    // surface continue through the join without a hinge in the grooves.
+    const alignment=(p,q)=>{
+      if(!p||!q)return 0
+      const a=q[0]-p[0],b=q[1]-p[1]
+      return Math.min(1,Math.max(0,((dx*a+dz*b)/(len*Math.hypot(a,b)||1)-.72)*4))
+    }
+    const start=alignment(pts[i-2],pts[i-1]),end=alignment(pts[i],pts[i+1])
     let r=(widths?.[i-1]??width)*.5,pad=r+2.1
     for(let j=Math.max(0,Math.floor((Math.min(z,Z)+900-pad)*1.5));j<Math.min(h,(Math.max(z,Z)+900+pad)*1.5);j++){
      let v=(j+.5)/1.5-900-z
@@ -40,7 +48,8 @@ export function roadField(){
       bytes[k]=Math.min(255,red)
       bytes[k+1]=Math.round(128+Math.max(-124,Math.min(124,lat*19)))
       let s=arc+clamped,double=duk&&s>arcEnd-389&&s<arcEnd-218
-      bytes[k+2]=Math.round(131+120*Math.cos(s*.785398))
+      bytes[k+2]=now?Math.round(131+120*Math.cos(s*.785398)):
+        Math.round(255*Math.min(1,start+clamped/5,end+(len-clamped)/5))
       bytes[k+3]=double?255:kind===255?228:kind
      }
     }
@@ -86,8 +95,9 @@ export const streetShader=`
  tar=mix(tar,vec3(.59,.60,.562)*(.79+.26*trackNoise+.24*grain),paint*(.65+.21*scuff+.19*grain+.12*trackNoise));
  // Wide unsurfaced roads carry broken pairs of wheel marks. Leave
  // footpaths untracked and filter the groove edges at grazing angles.
- float cart=smoothstep(.24,.30,roadData.a)*(1.-paved)*spread;
- float groove=abs(abs(lat+.29*(thing-.5))-.79+.08*(trackNoise-.5));
+ float cart=smoothstep(.24,.30,roadData.a)*(1.-paved)*spread*roadData.b;
+ cart*=smoothstep(.19,.76,traffic+.36*(trackNoise-.5));
+ float groove=abs(abs(lat+.38*(thing-.5)+.44*(traffic-.5))-.79+.08*(trackNoise-.5));
  float track=(1.-smoothstep(.03,.24+trackWidth,groove))*cart;
  float lip=(1.-smoothstep(.02,.085+trackWidth,abs(groove-.17)))*cart;
  vec3 dustRoad=mix(c*vec3(1.17,1.12,1.05),vec3(.25,.194,.131),.35)*(.78+.24*thing+.25*trackNoise+.15*grain+.38*tarChip);

@@ -66,7 +66,12 @@ export function fitYards({lots,doors,roads,reserved,layout,channel,batch,painter
     const y=grade(l),h=grade(r)
     painter.world(...at(x,z),(y+h)/2,a+angle,(h-y)*Math.sqrt(k)/w)
     painter.rect(0,.49,0,w/Math.sqrt(k),1,.12)
-    for(const level of [.37,.83])painter.block('oak',tone,0,level,0,w/Math.sqrt(k),.112,.068)
+    // Project grain along each rail, including the slope between posts.
+    const rail=frame(batch,painter.xyz),length=w/Math.sqrt(k)
+    for(const level of [.37,.83]){
+      rail.box('weatherboard',tone,0,level,.075,length,.112,.048)
+      rail.box('metal',0x534339,.047-length/2,level,.103,.026,.026,.014)
+    }
   }
   const beds3D=[]
   for(const b of yards.beds){

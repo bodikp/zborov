@@ -13,12 +13,12 @@ import {nearest} from './streetRoute.js'
 // Only the modern street uses its surveyed hedge and station distances.
 export function planting(roots,scope){
  const list=[]
- roots.forEach((trees,layer)=>trees.forEach(([x,,z,h],i)=>{
+ roots.forEach((trees,layer)=>trees.forEach(([x,,z,h,form],i)=>{
    const [u,v]=grid(x,z),{s,d}=scope==='historic'?{s:0,d:Infinity}:nearest(u,v)
    if(scope==='pilot'&&(d>67||s<132||s>365))return
    const seed=hash(Math.round(100*u),Math.round(100*v))
    const hedge=h<2.3&&d<9
-   const tree=treePlacement((scope==='historic'?'zborov/1955/':'zborov/')+layer+'/'+i,x,H(x,z)-.045,z,h,seed,{hedge,size:'small'})
+   const tree=treePlacement((scope==='historic'?'zborov/1955/':'zborov/')+layer+'/'+i,x,H(x,z)-.045,z,h,seed,{hedge,size:form?.size??'small',kind:form?.kind})
    list.push({...tree,layer,i,hedge,s,d})
  }))
  return list
