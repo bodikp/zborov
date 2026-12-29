@@ -83,10 +83,21 @@ function entrance(tool,p,x,z,w,ground,sill,top,garage,steps,modern){
       const width=w*(narrow?.27:.61),height=h*(narrow?.57:.34);
       const glazing=leaf.at(narrow?-w*.19:0,narrow?-h*.085:0,0);
       glazing.box('casement',wood,0,h*.205,-.036,width+.082,height+.085,.038);
-      glazing.pane('glass',0x445963,0,h*.205,-.013,width,height,.54);
+      glazing.pane('glass',0x54646a,0,h*.205,-.013,width,height,[.41,.54,.88,.76]);
+      glazing.pane('glazing',0x8ea6b1,0,h*.205,-.006,width,height);
+      for(const sign of [-1,1]){
+        glazing.box('joinery',wood,sign*(width/2+.012),h*.205,.002,.03,height+.058,.027);
+        glazing.box('joinery',wood,0,h*.205+sign*(height/2+.012),.002,width,.03,.027);
+        leaf.box('joinery',wood,sign*(w/2-.102),0,-.042,.054,h-.15,.031);
+      }
       if(narrow)for(const k of [-1,1])glazing.box('joinery',wood,0,h*.205+k*height/6,.001,width,.037,.026);
       else glazing.box('joinery',wood,0,h*.205,.001,.037,height,.026);
-      leaf.box('enamel',0x927d5a,w*.36,-.136,.004,.042,.14,.019);
+      const latch=w/2-.14;
+      leaf.box('enamel',0x927d5a,latch,-.107,-.026,.052,.223,.06);
+      leaf.pipe('metal',0x302821,[latch,-.15,.005],[latch,-.15,.013],.012,8);
+      leaf.box('enamel',0x8b8274,0,-h/2+.1,-.034,w-.145,.079,.017);
+      leaf.box('casement',0x5c5551,-w/2-.084,-.015,.05,.067,.123,.045);
+      leaf.pipe('enamel',0xe5d4b3,[-w/2-.084,-.015,.071],[-w/2-.084,-.015,.082],.018,8);
     }
     box('ashlar',stone,x,sill-.029,z+.105,w+.17,.058,.22);
   }else{
@@ -106,7 +117,13 @@ function entrance(tool,p,x,z,w,ground,sill,top,garage,steps,modern){
   }
   for(let i=0;i<steps;i++){
     const height=(sill-ground)*(1-i/steps);
-    box('ashlar',stone,x,ground+(height-.24)/2,z+.31+i*.295,w+.34,height+.24,i?.32:.64);
+    const depth=i?.32:.64;
+    box('ashlar',stone,x,ground+(height-.24)/2,z+.31+i*.295,w+.34,height+.24,depth);
+    if(modern){
+      const edge=z+.31+i*.295+depth/2;
+      box('masonryBase',0x998d7d,x,ground+height-.022,edge-.032,w+.36,.052,.082);
+      box('plain',0x655c51,x,ground+height-.058,edge+.002,w+.34,.012,.009);
+    }
   }
   if(steps>2)for(const sign of [-1,1]){
     const a=x+sign*(w/2+.117),end=z+.45+(steps-1)*.295;
@@ -135,7 +152,7 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
   const modern=house.year===2026;
   const tool=frame(batch,point),{box,pane}=tool;
   const recessed=modern&&wallBottom!=null;
-  const holes=[];
+  const holes=[],overhangs=[];
   const finish=sample(house.id,'plinth');
   const foot=finish<.33?0x85796e:finish<.65?0x9f9286:0x766d65;
   const metal=finish<.4?0x685046:finish<.78?0x615e59:0x878783;
@@ -146,7 +163,7 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
   function finishWall(){
     if(recessed)facade(tool,length,wallBottom,eave-.122,holes,{
       wall:p.wall,color:house.wallTone,base,skirt:finish<.28?'courses':'ashlar',foot,
-      exterior:true,grade:ground,
+      exterior:true,grade:ground,overhangs,
       seed:house.id+'/'+role,detail:detailed,weatherSpacing:.58
     });
   }
@@ -174,6 +191,10 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
       for(let i=0;i<n;i++)box('enamel',metal,((i+.5)/n-.5)*length,top-.097,.154,.024,.096,.126);
       if(top-g>1.4)downpipe(tool.at(0,g,0),x,top-g,.158,metal);
     }else box('metal',0x74695c,length*.5-.122,(top+bottom)/2,.086,.092,top-bottom,.102);
+  }
+  if(modern&&front&&p.balcony&&canProject){
+    for(const off of p.twin?[-.264,.264]:[0])
+      overhangs.push({x:off*length,width:length*p.balcony,y:level-.065});
   }
   if(front&&p.vent&&p.form!=='end'&&dx>2.4)pane('plain',iron,0,top-.32,.04,.4,.15);
   if(front&&p.infill&&bays>=3){

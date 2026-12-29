@@ -152,6 +152,7 @@ export function facade(t,length,bottom,top,holes=[],style={}){
   if(style.detail&&base>bottom)bands.push(base+.075,base+.29);
   if(style.exterior){
     bands.push(top-.36,top-.09,base+.12);
+    for(const {y} of style.overhangs??[])bands.push(y-.63,y-.19,y,y+.08);
     for(const o of holes)bands.push(o.y-o.h/2-.18,o.y+o.h/2+.12);
   }
   const levels=[...new Set(bands.filter(y=>y>=bottom&&y<=top))].sort((a,b)=>a-b);
@@ -194,6 +195,11 @@ export function facade(t,length,bottom,top,holes=[],style={}){
           const dy=max(0,Math.abs(y-o.y)-o.h/2);
           const below=y<o.y-o.h/2;
           recess=max(recess,(below?.32:.16)*Math.exp(-dx/.082-dy/(below?.145:.07)));
+        }
+        for(const ledge of style.overhangs??[]){
+          const side=max(0,Math.abs(u-ledge.x)-ledge.width/2);
+          const fall=ledge.y-y;
+          recess=max(recess,.51*Math.exp(-side/.17-Math.abs(fall)/(fall<0?.034:.36)));
         }
         const stain=(.35+.65*age)*max(0,.58+.27*sin(u*1.7+age*5)+.24*cos(u*3.45+y*.74));
         const runoff=stain*(.068+.17*Math.exp(-height/.72)+.062*Math.exp((y-top)/.54));
@@ -244,10 +250,36 @@ export function downpipe(t,x,eave,over=.39,color=0x847c73){
   }
 }
 
+// One flush opening on a planar gable slope. Plan dimensions are
+// measured from the eave, sash dimensions follow the inclined sheet.
+function windowSlope(side,{X,Z,h,z,peak,cover,tone},{x,width,start,run}){
+  const left=x-width/2,right=x+width/2,end=start+run,span=Z-z;
+  if(!(left>-X+.13&&right<X-.13&&start>.14&&end<span-.14&&width>.35&&run>.35))
+    throw RangeError('Roof light does not fit the slope');
+  const slope=(peak-h)/span,k=Math.hypot(1,slope);
+  const plane=(u,v)=>[u,h+v*slope,Z-v];
+  const panel=(a,b,c,d)=>side.quad(cover,tone,plane(a,c),plane(b,c),plane(b,d),plane(a,d));
+  panel(-X,X,0,start);panel(-X,X,end,span);
+  panel(-X,left,start,end);panel(right,X,start,end);
+  const t=frame(side.batch,(u,v,w)=>side.point(x+u,h+slope*(start+run/2)+(v*slope+w)/k,
+    Z-start-run/2+(w*slope-v)/k));
+  const length=k*run,metal=0x554f4b;
+  for(const sign of [-1,1]){
+    t.box('enamel',metal,sign*(width/2+.04),0,.012,.1,length+.18,.022);
+    t.box('enamel',metal,0,sign*(length/2+.046),.013,width+.18,.112,.024);
+    t.box('enamel',0x363438,sign*(width/2-.033),0,-.023,.068,length,.16);
+    t.box('enamel',0x363438,0,sign*(length/2-.033),-.023,width-.13,.068,.16);
+    t.box('metal',0xa3a19a,sign*(width/2-.066),0,.031,.014,length-.13,.019);
+  }
+  t.pane('plain',0x29353e,0,0,-.096,width-.125,length-.125);
+  t.pane('glazing',0x91a8b5,0,0,.022,width-.128,length-.128);
+  t.box('enamel',metal,0,-length/2-.02,.045,width+.05,.048,.034);
+}
+
 // X follows the ridge. Either side can have a different eave. A clipped
 // gable starts the hip partway up the roof. A full hip starts at the gutter.
 export function roof(t,{length,depth,front,rear=front,peak,ridge=0,clip=0,over=.36,
-  folds=false,cover='clay',tone=0x834f38,fascia=0x564337,gutter=0x777572,ends=true,trimEnds=over,party=0}){
+  light=null,folds=false,cover='clay',tone=0x834f38,fascia=0x564337,gutter=0x777572,ends=true,trimEnds=over,party=0}){
   const X=length/2+trimEnds,Z=depth/2+over;
   const run=min(X*.95,Z)*clip;
   const hi=X-run;
@@ -260,7 +292,10 @@ export function roof(t,{length,depth,front,rear=front,peak,ridge=0,clip=0,over=.
     // The outer end retains its hip, and each owner can renew its own finish.
     if(party===sign)r[0]=X;
     if(party===-sign)l[0]=-X;
-    if(folds){
+    if(light&&light.side===sign){
+      if(clip||folds||cover==='clay')throw RangeError('Roof light requires a planar sheet');
+      windowSlope(side,{X,Z,h,z,peak,cover,tone},light);
+    }else if(folds){
       // The standing finish repeats every 600 mm along the eave. Phase
       // from the batch's world projection so a translated plot stays aligned.
       const [ox,,oz]=side.point(0,0,0),[ux,,uz]=side.point(1,0,0);

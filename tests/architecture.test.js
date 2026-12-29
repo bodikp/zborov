@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from 'three';
-import {frame,roofPatch,stackFlashing} from '../assets/architecture/components.js';
+import {frame,roof,roofPatch,stackFlashing} from '../assets/architecture/components.js';
 import {families,familyById,planting} from '../assets/architecture/catalog.js';
 import {chooseFamily,resolveHouse,sample} from '../assets/architecture/resolve.js';
 import {construction} from '../assets/architecture/batch.js';
@@ -225,5 +225,46 @@ test('the flashing apron seats on both sides of a ridge',()=>{
   for(const sheet of sheets.slice(0,48))for(const [x,y,z] of sheet){
     const clearance=y-level([x,z]);
     assert(Math.abs(clearance-.035)<.0001||Math.abs(clearance-.18)<.0001);
+  }
+});
+
+test('the flush roof light interrupts the sheet on just the requested pitch',()=>{
+  for(const side of [-1,1]){
+    const batch=construction(),t=frame(batch);
+    const light={side,x:1,width:1,start:.8,run:1.2};
+    roof(t,{length:9,depth:6,over:.4,front:3,peak:5,cover:'pressed',light});
+    const group=batch.finish(new T.Group());
+    group.updateMatrixWorld();
+    const hits=(x,z)=>new T.Raycaster(new T.Vector3(x,7,z),new T.Vector3(0,-1,0))
+      .intersectObject(group).map(h=>h.object.name);
+    const pane=hits(side,side*2);
+    assert.equal(pane[0],'Regional · glazing');
+    assert(!pane.includes('Regional · pressed'));
+    assert.equal(hits(2*side,side*2)[0],'Regional · pressed');
+    assert.equal(hits(side,-side*2)[0],'Regional · pressed');
+    assert.throws(()=>roof(t,{length:9,depth:6,front:3,peak:5,cover:'pressed',
+      light:{...light,start:3}}),RangeError);
+    group.children.forEach(m=>{m.material.dispose();m.geometry.dispose()});
+  }
+});
+
+test('a wide service passage gets solid rising braces on the outer face of both leaves',()=>{
+  for(const width of [9,11.5]){
+    const house=resolveHouse({template:'equipment',width,depth:6},{year:2026,id:'bay-test'});
+    const batch=construction();
+    buildHouse(batch,house);
+    const group=batch.finish(new T.Group());
+    const pos=group.getObjectByName('Regional · joinery').geometry.attributes.position;
+    const braces=new Set();
+    for(let i=0;i<pos.count;i+=4){
+      if(pos.getZ(i)<3.1)continue;
+      for(let j=0;j<4;j++){
+        const a=i+j,b=i+(j+1)%4;
+        const dx=pos.getX(b)-pos.getX(a),dy=pos.getY(b)-pos.getY(a);
+        if(Math.abs(dx)>.7&&Math.abs(dy)>1)braces.add(Math.sign(dx*dy));
+      }
+    }
+    assert.equal(braces.size,2);
+    group.children.forEach(m=>{m.material.dispose();m.geometry.dispose()});
   }
 });
