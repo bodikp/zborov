@@ -12,7 +12,7 @@ import {player,support} from '../walker.js'
 import {bridges,villageStep} from '../ford.js'
 import {at,grid} from '../atlas.js'
 import channel from '../../../places/sk/localities/zborov/geo/channel.json' with {type:'json'}
-import {H,surveySurface,surveyGround,shoreline,channelRadius} from '../land.js'
+import {H,surveySurface,surveyIntrusion,surveyGround,shoreline,channelRadius} from '../land.js'
 import {visit,destinations} from '../villageStops.js'
 import * as T from 'three'
 castle({});scene.updateMatrixWorld(true)
@@ -81,6 +81,16 @@ for(let n of [1955,2026]){
    const margins=footways.map(s=>({...s,d:s.d/.85}))
    for(const bed of yards.beds.filter(b=>b.id.startsWith('estate/')))
      if(margins.some(w=>overlaps(bed,w)))fail(n,'shrub over footway',bed.id)
+   const edges=yards.beds.filter(b=>b.id.startsWith('boundary/'))
+   const protectedWays=[...margins,...roads.map(q=>({...q,d:q.d/.85}))]
+   for(const line of layout.planting.boundaries)
+     if(!edges.some(b=>b.id.startsWith('boundary/'+line.id+'/')))fail(n,'lost planted boundary',line.id)
+   for(const b of edges)if(protectedWays.some(q=>overlaps(b,q)))fail(n,'boundary on lane',b.id)
+   for(const [x,z] of layout.planting.trees){
+     const root={x,z,w:2,d:2,a:0}
+     if(edges.some(q=>overlaps(q,root)))fail(n,'boundary displaced tree',x,z)
+   }
+   console.log(n,'planted boundaries',layout.planting.boundaries.length,'groups',edges.length)
    const receivers=new Set(town.regionalMeshes)
    if(receivers.size!==town.regionalMeshes.length)fail(n,'duplicate lighting receiver')
    for(const group of ['Šerédy manor','St Sophia','St Margaret','Crossings','Regional']){
@@ -98,8 +108,55 @@ for(let n of [1955,2026]){
    for(const s of overWater)if(!spans.some(b=>sameSpan(s,b)))fail(n,'unbridged water',s)
    for(const b of spans)if(!overWater.some(s=>sameSpan(s,b)))fail(n,'unconnected bridge',b)
    console.log(n,'channel crossings',overWater.length,'decks',spans.length)
-   let posts=0
+   // A through walk can miss a side lane turning into a rail post.
+   // Check the walking line everywhere and the whole crossing lane where
+   // traffic runs across the end of the bridge.
+   for(const b of spans)for(const side of [-1,1])for(const end of [-1,1]){
+     const [x,z]=lotPoint(b,end*b.w/2,side*(b.d/.85/2-.095))
+     const post={x,z,a:b.a,w:.16,d:.15}
+     for(const road of protectedWays){
+       const lateral=Math.abs(Math.sin(road.a-b.a))>.5
+       if(overlaps(lateral?road:{...road,d:0},post))fail(n,'track meets bridge post',x,z,road)
+     }
+   }
+   // Follow each arm of a road junction near a landing. The straight
+   // walk across the bridge alone cannot exercise a turn past the rail.
+   let arms=0
+   for(const road of roads)for(const sign of [-1,1]){
+     const end=lotPoint(road,sign*road.w/2,0)
+     if(!spans.some(b=>[-1,1].some(s=>{
+       const [x,z]=lotPoint(b,s*b.w/2,0)
+       return Math.hypot(x-end[0],z-end[1])<8
+     })))continue
+     const distance=Math.min(8,road.w),count=Math.ceil(distance/.07)
+     const point=i=>at(...lotPoint(road,sign*(road.w/2-distance*i/count),0))
+     const [x,z]=point(count)
+     if(!body.place(x,support(x,z,0,n),z,0)){fail(n,'blocked bridge approach',end);continue}
+     for(let i=count-1;i>=0;i--){
+       const [u,v]=point(i)
+       body.move(u-body.pos.x,v-body.pos.z)
+       if(Math.hypot(body.pos.x-u,body.pos.z-v)>.015){
+         fail(n,'bridge approach',end,grid(u,v));break
+       }
+       if(i===0)arms++
+     }
+   }
+   console.log(n,'bridge approach arms',arms)
+   let posts=0,deepestLanding=0
    for(const b of bridges.filter(s=>s.year===n)){
+     // The walker follows a support plane. Check the visible terrain
+     // independently, including both edges of every graded landing.
+     const deck=(u,v)=>[b.x+b.cos*u+b.sin*v,b.y+b.rise*u,b.z-b.sin*u+b.cos*v]
+     const l=b.len/2,r=b.w/2
+     const A=deck(-l,-r),B=deck(-l,r),C=deck(l,r),D=deck(l,-r)
+     if(Math.max(surveyIntrusion(A,B,C),surveyIntrusion(A,C,D))>0)
+       fail(n,'terrain through deck',b.id)
+     for(const u of [-l,l])for(let i=0;i<=64;i++){
+       const [x,y,z]=deck(u,r*(i/32-1))
+       const gap=y-surveySurface(x,z)
+       if(!(gap>=0&&gap<=.1765))fail(n,'unsupported plank end',b.id,u,i,gap)
+       deepestLanding=Math.max(deepestLanding,gap)
+     }
      if(b.footings?.length!==4)fail(n,'missing bridge footing',b.id)
      for(const post of b.footings??[]){
        posts++
@@ -112,6 +169,7 @@ for(let n of [1955,2026]){
      }
    }
    if(posts!==4*spans.length)fail(n,'incomplete bridge footings')
+   console.log(n,'landing samples',130*spans.length,'maximum exposed depth mm',Math.round(1000*deepestLanding))
    console.log(n,'timber bridge posts',posts,'bed samples',25*posts)
    // Signed depth follows the same terrain triangles as the approaches.
    const {position,streamBed,uv}=town.water.geometry.attributes

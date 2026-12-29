@@ -25,7 +25,7 @@ export function villageView(stops,i,year){
  // Leave headroom for the restored tower finials in landscape views.
  if(i===1&&year===2026)return [stops[i][0],stops[i][1],[1,1,14.8],48]
  if(i===1&&year===1955)return [stops[i][0],stops[i][1],[1,1,12.8],49]
- if(i===4&&year===1955)return [stops[i][0],[123,162,1.7],stops[i][2],stops[i][3]]
+ if(i===4&&year===1955)return [stops[i][0],[123,142.6,1.7],[174,139,2.2],stops[i][3]]
  if(i===5&&year===1955)return [stops[i][0],[53,-341,3.2],[85,-330,15.8],61]
  return stops[i]
 }

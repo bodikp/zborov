@@ -15,7 +15,7 @@ export function fitYards({lots,doors,roads,reserved,layout,channel,batch,painter
   const banks=roadSegments([[2*channelRadius/.85,channel]]).map(q=>({...q,water:true}))
   const walks=roadSegments(layout.footways)
   const remains=(layout.wallBases??[]).flatMap(wallBases)
-  const yards=workingYards(lots,doors,roads,[...reserved,...banks,...remains],walks)
+  const yards=workingYards(lots,doors,roads,[...reserved,...banks,...remains],walks,layout.planting)
   // The aerial supports rows and gaps, not individual species or crowns.
   const {planting}=layout
   for(const [i,[from,to,spacing,h]] of planting.rows.entries()){

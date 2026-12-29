@@ -48,7 +48,7 @@
     {
       "id": "MP-079",
       "use": "support",
-      "limits": "Roof groups, crossings and cultivation. The local flight year and registration remain open."
+      "limits": "Roof groups, the wider crossing, cultivation and plot edges. The flight layer has no displayed outline containing the centre. The exposure year and registration remain open. Dark margins do not identify a species or fence type."
     },
     {
       "id": "MP-171",

@@ -18,6 +18,8 @@ I inspected the black-and-white [TU Zvolen mosaic](https://mapy.tuzvo.sk/HOFM/?p
 
 The [flight service](https://mapy.tuzvo.sk/HOFM/?player=orto1950cb&poverlays=rokSnimkovania) draws polygons with transparent fill, red boundaries and one label per part from the `rok` field. At 300 × 240 km centred on MP-171 (2,400 × 1,920 pixels), the 1955 labels still follow separate shapes north of the settlement. None identifies the centre. The national majority year does not settle this either.
 
+I also checked containment on the public HOFM flight layer (`hofm/rok_snimkovania/MapServer`). I used two map exports in EPSG 5514, reading the red boundary paths separately from the text and label boxes. The national extent was (−595000, −1340000) to (−155000, −1120000), 3520 × 1760 pixels. The local extent was 60 × 60 km centred at (−255705, −1167870), 2400 × 2400 pixels. At both scales the centre was outside every displayed closed boundary. The closest boundary segment was 7.21 km away. The nearest local 1955 label was about 8.5 km away. This rules out assigning the neighbouring label by proximity. The layer may omit a background year. Only a flight record or explicit coverage key could settle that interpretation.
+
 Historical orthophoto © GEODIS SLOVAKIA, s.r.o. Historical aerial photographs © Topografický ústav Banská Bystrica. TU Zvolen cites licence R-14586/2013/RVO. This is a viewing record. Resolve permitted use before distributing imagery or derived mapping. No pixels are included.
 
 ### Which 1955 sheets cover the marks
@@ -40,6 +42,25 @@ For a missing scan the authority directs enquiries to its customer centre. Speci
 The tile service declares EPSG:5514. The [model frame](survey.md) uses EPSG:8353. I checked the conversion with PROJ 9.6 and the inverse of the [Slovak JTSK03 correction grid](https://cdn.proj.org/sk_gku_JTSK03_to_JTSK.tif). MP-171 at (−255705, −1167870) in the tile frame shifts 0.766 m east and 0.461 m north. It falls at about (135.77, 99.54) in the local frame, whose v axis points south. The metre figures describe the coordinate operation. They do not measure photographic accuracy.
 
 At level 18 the northwest edge of column 130076, row 135483 is approximately (−238.58, −167.99) in local metres. A pixel spans 1.004327 m. In a two-by-two view starting there, the model puts St Sophia near pixel (239,168), the standing manor near (264,329) and the footbridge between (362,219) and (391,215). Use these as search positions. Canopy, deep shadows and the narrow crossing make independent edge checks difficult. The wider downstream crossing and the bend in the eastern road provide a second check. The fit remains provisional. Do not shift every roof by the grid correction alone.
+
+### Main crossing and estate boundaries
+
+In MP-079 level 19 row 270968, place columns 260154 and 260155 side by side. A pale strip crosses the channel with a dark northern edge and continues toward the bend on the eastern road. The line in 876c0bfb crosses a mixture of light and dark areas farther south. Independent readers `review1955` and `visit_frozen` both preferred the northern trace. The eastern end is less clear where it meets the lane. In the [dated layout](../../../../worlds/sk/zborov/1955/placements.json) the main span now runs from (131,142) to (157.5,139.3), with short aprons to both roads. The previous line ran from (132,161) to (166,150). The two centre lines differ by about 17 survey metres at u = 141.
+
+For a reproducible contrast check, take 24 samples along each straight line at integer u from 134 to 157, then repeat at v − 5 and v + 5. In the joined image, take the nearest pixel to x = (238.583 + u) × 2 / 1.004327 − 512 and y = (167.994 + v) × 2 / 1.004327 − 512. Mean eight-bit greyscale intensities from the two JPEG tiles were as follows.
+
+| Line | 5 m north | On line | 5 m south |
+| --- | ---: | ---: | ---: |
+| Previous | 125 | 126 | 149 |
+| Revised | 71 | 191 | 123 |
+
+This describes the contrast along a line chosen from the same mosaic. It cannot independently date the bridge, recover its width or establish the material. The end positions also accommodate the terrain triangles and the junctions. Farther north, the middle span moved two survey metres along its existing axis to seat the planks against the banks. This is a terrain fit only. The narrow footbridge keeps its original anchors. The east approach now meets the road along the axis of the deck.
+
+At 270967-260154 the strongest enclosure-like feature east of St Sophia has a short inner return near (60,36)–(84,34) and an outer L from about (90,5) via (101,48) to (62,55). Leave the west side open toward the church. The dark lane-side row at (22,76)–(60,70) already has tree cover. At 270968-260154 the lighter line from (36,145) toward (122,124) supports a path with a darker north edge. Thin divisions run east of the manor. Check the western boundary in column 260153 and the transverse east-bank bands in column 260155. Some dark bands may be roof or tree shadows.
+
+The approach west of (36,145) joins the existing manor walk. Its connection and the slight northern detour past the tree at (46,145) are inferred.
+
+The [planted margins](../../../../assets/architecture/yards.js) are a low, interrupted interpretation. The image does not establish ownership, vegetation species, masonry or an exact fence line. R13 and R14 support stronger edges in the wider setting. Retain H124, H130 and H131 as unresolved. A clearer trace at the crossing does not identify those marks.
 
 ## Traces beside St Sophia
 

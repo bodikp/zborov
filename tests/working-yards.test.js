@@ -203,3 +203,34 @@ test('a recovered span must also clear both eaves and the whole painted road',()
   const margins=[{x:0,z:5.2,w:8,d:4,a:0}]
   assert.equal(settleSites(rows.slice(0,1),{...options,overhang:.37,margins}).lots[0].d,6*.78)
 })
+
+test('planted margins leave the full path open without moving the remaining plants',()=>{
+  const line={id:'orchard',path:[[-18,0],[18,0]],depth:1.2,height:1.4}
+  const roads=roadSegments([[7.6,[[0,-12],[0,12]]]])
+  const walks=roadSegments([[2.1,[[11,-12],[11,12]]]])
+  const all=workingYards([],[],[],[],[],{boundaries:[line]})
+  const fitted=workingYards([],[],roads,[],walks,{boundaries:[line]})
+  const masks=[...roads,...walks].map(q=>({...q,d:q.d/.85}))
+  assert.deepEqual(fitted.beds,all.beds.filter(b=>!masks.some(q=>overlaps(b,q))))
+  assert(fitted.beds.length<all.beds.length)
+  for(const side of [-1,1])assert(fitted.beds.some(b=>b.x*side>5))
+  for(const bed of fitted.beds)assert(fitted.groundBlocked(bed))
+  assert(!fitted.rails.length)
+  const tree=[-10,0,8]
+  const saved=workingYards([],[],[],[],[],{boundaries:[line],trees:[tree]})
+  assert(saved.beds.length>0&&saved.beds.length<all.beds.length)
+  assert(!saved.blocked({x:tree[0],z:tree[1],w:2,d:2,a:0}))
+})
+
+test('a planted return follows its own bearing and avoids buildings and entrances',()=>{
+  const lots=[{x:1,z:0,w:10,d:5,a:0,id:'shed'}]
+  const roads=roadSegments([[4,[[-22,14],[22,14]]]])
+  const doors=[{id:'shed',toe:[0,3],out:[0,4],drive:true}]
+  const edges=[{id:'rear',path:[[-20,9],[18,9],[18,-15]],height:1.3,depth:1}]
+  const {beds,access}=workingYards(lots,doors,roads,[],[],{boundaries:edges})
+  const rows=beds.filter(b=>b.id.startsWith('boundary/'))
+  assert(rows.some(b=>Math.abs(b.a-Math.PI/2)<.001))
+  const paths=roadSegments(access.map(a=>[a.width/.85,a.points]))
+  assert(rows.some(b=>b.x<0)&&rows.some(b=>b.x>0))
+  for(const b of rows)assert(![...paths,...lots].some(q=>overlaps(b,q)))
+})

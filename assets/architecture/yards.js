@@ -28,7 +28,36 @@ export function entrySide(lots,reserved){
   }
 }
 
-export function workingYards(lots,doors,roads,reserved=[],walks=[]){
+// A mapped boundary describes the direction of growth. The individual
+// bushes are inferred. Sample along the line so an opening in one part
+// of a long hedge cannot remove the whole run or reseed the other end.
+export function boundaryBeds(lines,blocked){
+  const beds=[]
+  for(const {id,path,height,depth} of lines){
+    if(!(height>=.4&&height<=5&&depth>=.4&&depth<=4&&path.length>1))
+      throw RangeError('Invalid planting envelope '+id)
+    for(let i=1;i<path.length;i++){
+      const line=segment(path[i-1],path[i],depth)
+      const n=Math.ceil(line.w/3.6)
+      if(line.w<.5)continue
+      const step=line.w/n
+      for(let j=0;j<n;j++){
+        const key='boundary/'+id+'/'+i+'/'+j
+        // Overlap the side shoots inside the line, keeping both ends
+        // within the traced segment. Each entire envelope needs clearance.
+        const spread=step*(.06+.14*sample(key,'spread'))
+        const start=j*step-(j?spread:0),end=(j+1)*step+(j<n-1?spread:0)
+        const [x,z]=lotPoint(line,(start+end-line.w)/2,depth*.22*(sample(key,'offset')-.5))
+        const bed={id:key,x,z,a:line.a,w:end-start,
+          d:depth*(.72+.28*sample(key,'depth')),height:height*(.56+.65*sample(key,'rise')),form:'loose'}
+        if(!blocked(bed))beds.push(bed)
+      }
+    }
+  }
+  return beds
+}
+
+export function workingYards(lots,doors,roads,reserved=[],walks=[],planting={}){
   const buildings=spatial([...lots,...reserved])
   const occupied=spatial([...lots,...reserved,...roads,...walks])
   const blocked=box=>occupied.hit(box,overlaps)
@@ -129,6 +158,16 @@ export function workingYards(lots,doors,roads,reserved=[],walks=[]){
         if(tree)trees.push({...q,id:name,height:3.9+3.8*sample(name,'height')})
         else beds.push({...q,id:name,form:place<.21?'kitchen':place<.37?'bank':'loose'})
       }
+    }
+  }
+  if(planting.boundaries?.length){
+    // Road segments hold the packed centre. Keep the soft edges clear too.
+    const margins=spatial([...roads,...walks].map(q=>({...q,d:q.d/.85})))
+    const trunks=spatial((planting.trees??[]).map(([x,z])=>({x,z,w:2,d:2,a:0})))
+    const obstructed=q=>blocked(q)||margins.hit(q,overlaps)||trunks.hit(q,overlaps)
+    for(const bed of boundaryBeds(planting.boundaries,obstructed)){
+      beds.push(bed)
+      occupied.add(bed)
     }
   }
   // Low cover can use the exposed part of the water reservation.
