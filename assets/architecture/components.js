@@ -168,6 +168,13 @@ export function facade(t,length,bottom,top,holes=[],style={}){
   const spacing=style.weatherSpacing??.18;
   if(!(spacing>0))throw RangeError("Invalid facade spacing");
   const bands=[bottom,top,base,...holes.flatMap(o=>[o.y-o.h/2,o.y+o.h/2])];
+  // Hewn timber courses follow a common datum around the house. The
+  // narrow dark shoulder belongs to the course, even across a window cut.
+  const course=.21;
+  if(style.courses)for(let i=0;base+i*course<top;i++){
+    const y=base+i*course;
+    bands.push(y,y+.018);
+  }
   if(style.detail&&base>bottom)bands.push(base+.075,base+.29);
   if(style.exterior){
     bands.push(top-.36,top-.09,base+.12);
@@ -235,6 +242,24 @@ export function facade(t,length,bottom,top,holes=[],style={}){
         return max(.29,1-contact-recess-runoff-condition*(splash*.74+loss+.046)*(.38+wear));
       };
       if(style.exterior&&wall==='joinery'&&mid>=base){
+        if(style.courses){
+          const i=Math.floor((mid-base)/course),origin=base+i*course;
+          const tone=.82+.34*sample(style.seed,'beam/'+i);
+          const shift=2*sample(style.seed,'grain/'+i);
+          const shade=(u,y)=>tone*exposure(u,y)*(.46+.54*min(1,max(0,(y-origin)/.018)));
+          // Rotate the existing upright grain. Each course spans a single
+          // board in the texture so the joint coincides with its shoulder.
+          const uv=(u,y)=>[-(y-base)*.12/course,shift-u];
+          let a=start;
+          for(let k=Math.floor(start/spacing)+1;a<x-.0001;k++){
+            const b=min(k*spacing,x);
+            t.quad('upright',tint,[a,lo,0],[b,lo,0],[b,hi,0],[a,hi,0],
+              [shade(a,lo),shade(b,lo),shade(b,hi),shade(a,hi)],
+              [uv(a,lo),uv(b,lo),uv(b,hi),uv(a,hi)]);
+            a=b;
+          }
+          return;
+        }
         // One layout across the whole elevation, including above openings.
         // Match the existing planed board's 120 mm pitch. The filtered
         // grain map carries the joint, including on a partial last board.

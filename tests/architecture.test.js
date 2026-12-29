@@ -632,3 +632,42 @@ test('a hipped timber variant keeps side access and has four closed slopes',()=>
   assert(!faces.some(([m,v])=>m==='upright'&&v.every(p=>p[1]>=3.6)));
   assert.throws(()=>variant({form:'hip',gableApron:true}),/no gable apron/);
 });
+
+test('regional timber end rooms keep the approach fixed and carry courses across window cuts',()=>{
+  for(const [template,width,depth,role] of [['fricka',6,14,'front'],['richvald',15,7,'left']]){
+    const plan={template,width,depth};
+    const control=[];
+    buildHouse(construction(),resolveHouse(plan),{onEntrance:o=>control.push(o)});
+    for(const endWindows of ['single','pair']){
+      const values={endWindows,courses:true,gableApron:true};
+      const h=resolveHouse(plan,{changes:[{from:1955,to:1955,source:'regional comparison',values}]});
+      const doors=[],panes=[],courses=[];
+      buildHouse(construction(),h,{onEntrance:o=>doors.push(o)});
+      assert.deepEqual(doors,control);
+      houseElevation({quad(m,c,a,b,d,e,shade,uv,metric){
+        if(m==='glazing')panes.push([a[0],b[0]]);
+        if(m==='upright'&&metric&&a[2]===0)courses.push({a,b,d,metric});
+      }},h,{point:(...p)=>p,length:template==='fricka'?width:depth,eave:3.6,role,wallBottom:-.4});
+      assert.equal(panes.length,endWindows==='single'?1:2);
+      if(panes.length===2)assert(panes[1][0]-panes[0][1]>.47&&panes[1][0]-panes[0][1]<.93);
+      assert(courses.length>50);
+      for(const {a,b,d,metric} of courses){
+        assert.equal(metric[0][0],metric[1][0]);
+        assert(Math.abs(metric[1][1]-metric[0][1]+b[0]-a[0])<1e-6);
+        assert(Math.abs(metric[2][0]-metric[1][0]+(d[1]-a[1])*.12/.21)<1e-6);
+      }
+    }
+    for(const values of [{endWindows:'many'},{wall:'limewash',courses:true}]){
+      assert.throws(()=>resolveHouse(plan,{changes:[{from:1955,source:'fixture',values}]}));
+    }
+  }
+});
+
+test('a coated end room can take a single light or a close pair without changing finish',()=>{
+  const plan=width=>resolveHouse({template:'fricka',width,depth:16},{id:'farm',changes:[
+    {from:1955,to:1955,source:'district analogues',values:{wall:'limewash',endWindows:'auto'}}]});
+  assert.equal(plan(4).parts.endWindows,'single');
+  assert.equal(plan(9).parts.endWindows,'pair');
+  assert.deepEqual(plan(7),plan(7));
+  assert.equal(plan(9).parts.wall,plan(4).parts.wall);
+});

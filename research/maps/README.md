@@ -20,8 +20,8 @@ Start with the **1955 SMO5 map** and the TU Zvolen aerial viewer. Check the flig
 | MP-014 | map | 1889 | [Third military survey](https://www.staremapy.sk/c/BJ/Zborov/1889/) | staremapy.sk |
 | MP-130 | map | 1958 | [Zborov map listing](https://www.staremapy.sk/c/BJ/Zborov/1958/) | staremapy.sk |
 | MP-132 | map | 1964 | [Zborov map listing](https://www.staremapy.sk/c/BJ/Zborov/1964/) | staremapy.sk |
-| MP-128 | map | — | [State map series history](https://www.skgeodesy.sk/geoportal/archiv/statne-mapy/statne-mapy-odvodene/) | skgeodesy.sk |
-| MP-129 | map | — | [State map sheet indexes](https://www.skgeodesy.sk/geoportal/archiv/na-stiahnutie/) | skgeodesy.sk |
+| MP-128 | map | — | [State map series history](https://www.gku.sk/geoportal/archiv/statne-mapy/statne-mapy-odvodene/) | gku.sk |
+| MP-129 | map | — | [State map sheet indexes](https://www.gku.sk/geoportal/archiv/na-stiahnutie/) | gku.sk |
 | MP-131 | map | — | [TM5 series metadata](https://rpi.gov.sk/metadata/4f892605-9db1-4376-961a-261d23973f3a) | rpi.gov.sk |
 | MP-133 | map | — | [TM10 series metadata](https://rpi.gov.sk/metadata/16334c58-c447-4a3b-96a7-a3d8dc8dd70b) | rpi.gov.sk |
 | MP-134 | map | — | [GKÚ other maps](https://www.gku.sk/geoportal/archiv/ostatne-mapy-dokumenty/ostatne-mapy/) | gku.sk |

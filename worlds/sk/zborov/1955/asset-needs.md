@@ -4,6 +4,14 @@
 
 These entries concern the R3 street target. The [visitor views](views.json) identify checks in the assembled world. Placement IDs identify examples in the model. Their historical use at those sites remains inferred.
 
+## Timber house ends and eaves
+
+At H34 and H155 the [Frička house](../../../../assets/building/traditional/house/fricka-gable/review.md) can now show a small end window beneath a boarded loft. At H156 and H180 the [Richvald passage](../../../../assets/building/traditional/house/richvald-passage/review.md) can show close pairs and horizontal courses. In the street views the roof edges are thin and uniform, the corners are flush and window arrangements still repeat along the long walls. At R3 the ends should show how the timbers meet and how the roof protects the wall.
+
+Compare [PH-01 and PH-05](../../../../research/interiors/1900-1960.md#dated-photographs), printed pages 105–106. Zlaté in 1954 shows a pronounced apron. Cigeľka in 1957 shows timber ends at the corners, while Bogliarka has closely spaced windows on a pale wall. These are regional analogues. The photographs do not establish roof materials or window counts on these plots.
+
+Recheck `pale-north`, `new-turn` and `new-lane` along both walls. Look for convincing joints and eave thickness in profile, a shadow beneath the apron and enough variation that cladding alone does not predict the arrangement of windows. Keep both wagon and pedestrian approaches clear.
+
 ## Timber wagon doors
 
 At [H44](https://zborov-lab.bodikp.chatgpt.site/production.html?building=H44#regional-1955), inspect the [cart barn](../../../../assets/building/traditional/barn/cart/review.md). The earlier flat diagonal braces now have thickness. In `cart` at 9482f12c, straps and hinges can be read separately. The relationship between the brace ends, rails and fixings is still difficult to see.

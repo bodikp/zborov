@@ -76,6 +76,14 @@ const fixture=await build({stdin:{resolveDir:process.cwd(),contents:`
    Object.assign(assets,media)
    assets['valley-gi.lut']=atlas
    const failures=[]
+   // Dated visits can load new bark and leaf maps on a camera jump,
+   // outside the modern street material tracker. Discard that first
+   // frame even if the images finish decoding before the retry.
+   let loading=false
+   if(dated){
+     manager.onStart=()=>{loading=true}
+     manager.onLoad=()=>{loading=false}
+   }
    manager.setURLModifier(path=>maps[path]||path)
    manager.onError=url=>failures.push(url.slice(0,30))
    // The fixture drives the engine explicitly, once per sample.
@@ -146,7 +154,7 @@ const fixture=await build({stdin:{resolveDir:process.cwd(),contents:`
      }
      const bytes=(s.allocated??0)+(s.reserved??0)+(s.textures??0)+(s.detail?.detailBytes||0)
      return {edition,view,ms,calls,triangles,bytes,windowProbe:E.settings.windowProbe,
-       daylight:daylight.status,charts:daylight.charts,chartMode:daylight.mode.value,ready:!s.active||data.materials.ready,pending:s.pending,
+       daylight:daylight.status,charts:daylight.charts,chartMode:daylight.mode.value,ready:!loading&&(!s.active||data.materials.ready),pending:s.pending,
        jpeg:still?E.R.domElement.toDataURL('image/jpeg',.95).split(',')[1]:undefined}
    }
    return [gl.drawingBufferWidth,gl.drawingBufferHeight,E.settings.software]

@@ -1,6 +1,11 @@
 {
   "sources": [
     {
+      "id": "PH-05",
+      "use": "context",
+      "limits": "Bogliarka and Cigeľka, 1957. Compact paired openings and, at Cigeľka, horizontal timber. The sizes, joint profile and use on Zborov buildings are inferred."
+    },
+    {
       "id": "BK-006",
       "use": "context",
       "limits": "The preserved Frička house supports a broad hipped roof on a timber dwelling. Its museum state does not date a Zborov roof or establish a local frequency."
@@ -8,7 +13,17 @@
     {
       "id": "PH-01",
       "use": "context",
-      "limits": "Zlaté, 1954. Pale timber walls and projecting skirts beneath boarded gables. No Zborov address, covering, roof pitch or prevalence is established."
+      "limits": "Zlaté, 1954. Pale timber walls, one small end window and projecting skirts beneath boarded gables. No Zborov address, covering, roof pitch or prevalence is established."
+    },
+    {
+      "id": "MP-128",
+      "use": "context",
+      "limits": "The first edition generalised earlier sources. Its year does not date every surveyed feature."
+    },
+    {
+      "id": "MP-129",
+      "use": "support",
+      "limits": "Bardejov 2-3 and 2-4 both record 1955 for the first edition. Sheet extents only. No individual roof verified from the index."
     },
     {
       "id": "MP-073",

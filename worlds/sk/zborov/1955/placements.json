@@ -322,14 +322,14 @@
   "finishes": {
     "fricka": [
       null,
-      {"from":1955,"to":1955,"source":"PH-01 · regional inference","values":{"wall":"limewash","gableApron":true,"pitch":1.18,"surround":"plain"}},
-      {"from":1955,"to":1955,"source":"PH-01 · regional inference","values":{"gableApron":true,"pitch":0.94}},
+      {"from":1955,"to":1955,"source":"PH-01 + PH-05 · regional inference","values":{"endWindows":"auto","wall":"limewash","gableApron":true,"pitch":1.18,"surround":"plain"}},
+      {"from":1955,"to":1955,"source":"PH-05 · regional inference","values":{"endWindows":"pair","courses":true,"gableApron":true,"pitch":0.94}},
       {"from":1955,"to":1955,"source":"BK-006 · regional inference","values":{"form":"hip","pitch":0.91,"surround":"plain"}}
     ],
     "richvald": [
       null,
-      {"from":1955,"to":1955,"source":"PH-01 · regional inference","values":{"wall":"limewash","gableApron":true,"pitch":1.1,"surround":"plain"}},
-      {"from":1955,"to":1955,"source":"PH-01 · regional inference","values":{"gableApron":true,"pitch":0.96}}
+      {"from":1955,"to":1955,"source":"PH-01 + PH-05 · regional inference","values":{"endWindows":"auto","wall":"limewash","gableApron":true,"pitch":1.1,"surround":"plain"}},
+      {"from":1955,"to":1955,"source":"PH-05 · regional inference","values":{"endWindows":"pair","courses":true,"gableApron":true,"pitch":0.96}}
     ]
   },
   "fits": {

@@ -1,6 +1,6 @@
 import {roomPoint,places} from '../insideVillage.js'
 import {station,curbHeight} from '../roads.js'
-import {overlaps,roadSegments} from '../../../assets/architecture/sites.js'
+import {overlaps,roadSegments,spatial} from '../../../assets/architecture/sites.js'
 import {passage} from '../villageWalk.js'
 import {scene,hill} from '../setup.mjs'
 import {castle} from '../fortress.js'
@@ -92,11 +92,18 @@ for(let n of [1955,2026]){
    console.log(n,'gate bed samples',samples,'exposed stone mm',Math.round(lowest*1000),Math.round(highest*1000))
    const openings=new Set(yards.access.map(e=>e.id))
    for(const id of placed)if(!openings.has(id))fail(n,'missing approach',id)
-   let checked=0
+   // Centreline collision misses a fence or planting bed clipping the
+   // side of a gate. Check the entire reserved width including the toe.
+   const fixtures=spatial([...yards.rails,...yards.beds])
+   let checked=0,strips=0
    const blocked=new Set()
    for(const {id,points,unresolved,width,drive} of yards.access){
      if(drive&&width<2)fail(n,'narrow cart approach',id,width)
      if(unresolved)fail(n,'unresolved approach',id)
+     for(const section of roadSegments([[width,points]])){
+       strips++
+       if(fixtures.hit({...section,d:width},overlaps))fail(n,'yard fixture in approach',id)
+     }
      for(let j=1;j<points.length;j++){
        const [a,b]=points[j-1],[u,v]=points[j]
        const length=Math.hypot(u-a,v-b),count=Math.ceil(length/.24)
@@ -109,11 +116,11 @@ for(let n of [1955,2026]){
        }
      }
    }
-   console.log(n,'approaches',yards.access.length,'samples',checked,'blocked',blocked.size)
+   console.log(n,'approaches',yards.access.length,'full-width sections',strips,'samples',checked,'blocked',blocked.size)
    if(blocked.size)fail(n,'blocked approaches',[...blocked])
    const omitted=[...candidates].filter(id=>!placed.has(id))
    console.log(n,'template properties',modeled.size,'omitted',omitted.length,omitted.join(','))
-   if(omitted.length>31)fail(n,'more unresolved sites than the reviewed baseline')
+   if(omitted.length>23)fail(n,'more unresolved sites than the reviewed baseline')
  }
  for(let b of bridges.filter(o=>o.year===n))for(let sign of [-1,1]){
     const length=b.len+1.8,dx=b.cos*sign,dz=-b.sin*sign,x=b.x-dx*length/2,z=b.z-dz*length/2
