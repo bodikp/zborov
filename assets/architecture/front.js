@@ -263,9 +263,14 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
   };
   const sash=.76+.14*sample(house.id,'sash-width');
   const centres=sash+.48+.44*sample(house.id,'window-gap');
+  // The near and far meshes must cut the same openings. Move each pair
+  // symmetrically around its original midpoint, preserving the gate grid.
+  const groups=front&&bays===p.bays?p.windowPairs:null;
+  const pairShift=max(0,(dx-centres)/2);
   let door;
   for(let j=0;j<count;j++){
-    const x=(j+.5-count/2)*(endRoom||shortEnd?centres:dx),g=ground(x);
+    const shift=groups?.includes(j)?pairShift:groups?.includes(j-1)?-pairShift:0;
+    const x=(j+.5-count/2)*(endRoom||shortEnd?centres:dx)+shift,g=ground(x);
     const store=pantry&&(shortEnd?role===pantry:j===pantryIndex);
     if(store&&!shortEnd&&role!==pantryFace&&!(isEntry&&index===j))continue;
     const projected=canProject&&projection&&j===projIndex;
@@ -306,7 +311,7 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
       const y=min(limit-h/2-.28,max(g+.49,base+(store?1.37:.34),level*.36-.2)+h/2+level*k+(p.high?.49:.1));
       if(y-h/2<g+.15)continue;
       const paired=front&&p.paired&&dx>2.35;
-      const w=store?highLight.width:(endRoom||shortEnd)?sash:paired?min(.83,dx*.35):min(p.shutters?dx-1.11:dx-.51,p.service?.82:modern?1.37:.9+.28*sample(house.id,"sash-width"));
+      const w=store?highLight.width:(endRoom||shortEnd||shift)?sash:paired?min(.83,dx*.35):min(p.shutters?dx-1.11:dx-.51,p.service?.82:modern?1.37:.9+.28*sample(house.id,"sash-width"));
       const seed=sample(house.id,role+'.window.'+j+'.'+k);
       for(const off of paired?[-.5,.5]:[0]){
         const u=x+off;

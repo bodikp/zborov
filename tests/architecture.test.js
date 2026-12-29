@@ -788,3 +788,42 @@ test('long historic ranges add pairs of bays without moving the centre entrance'
     assert.equal(h.parts.bays,familyById.get(template).parts.bays);
   }
 });
+
+test('long rooms group lights around the same midpoint, clear of pantry and entrance',()=>{
+  const counts=new Set();
+  for(const template of ['podhradie','dlha'])for(const width of [22,26,30]){
+    for(const pantryEnd of template==='podhradie'?['left','right']:[null]){
+      const plan={template,width,depth:8};
+      const changes=pantryEnd?[{from:1955,source:'fixture',values:{pantryEnd}}]:[];
+      const h=resolveHouse(plan,{id:template+width,changes});
+      const {bays,windowPairs}=h.parts;
+      counts.add(windowPairs.length);
+      assert.equal(h.origin.windowPairs,'inferred/room-grouping');
+      const grid=i=>(i+.5-bays/2)*width/bays;
+      const openings=(house,role)=>{
+        const windows=[],doors=[];
+        houseElevation({quad(m,c,a,b,d){
+          if(m==='glazing'&&d[1]-a[1]>1)windows.push({x:(a[0]+b[0])/2,w:b[0]-a[0]});
+        }},house,{point:(...v)=>v,length:width,eave:3.89,role,wallBottom:-.4,onEntrance:o=>doors.push(o)});
+        return {windows,doors};
+      };
+      const regular={...h,parts:{...h.parts,windowPairs:undefined}};
+      const front=openings(h,'front'),before=openings(regular,'front');
+      assert.deepEqual(front.doors,before.doors);
+      assert.deepEqual(openings(h,'rear'),openings(regular,'rear'));
+      assert.equal(front.windows.length,before.windows.length);
+      for(const start of windowPairs){
+        assert(start>=0&&start+1<bays);
+        assert(start+1<Math.floor(bays/2)||start>Math.floor(bays/2));
+        if(pantryEnd)assert(pantryEnd==='left'?start>0:start+1<bays-1);
+        const mid=(grid(start)+grid(start+1))/2;
+        const pair=front.windows.filter(o=>Math.abs(o.x-mid)<1.1);
+        assert.equal(pair.length,2);
+        const [a,b]=pair;
+        assert(Math.abs(a.x+b.x-2*mid)<1e-6);
+        assert(b.x-a.x-(a.w+b.w)/2>.45);
+      }
+    }
+  }
+  assert.deepEqual(counts,new Set([1,2]));
+});

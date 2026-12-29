@@ -112,6 +112,12 @@ The [house resolver](../../../../assets/architecture/resolve.js) had stretched t
 
 In `fork-front` the reviewer found the door, path and gap still aligned after the change. The roof retains colour in the highlight. The repeated window spacing remains conspicuous. The dark strip at lower right in `west-bend` is the edge of a vegetable bed. Projecting H107/1/0 into the 640 × 400 view places its near end at (560, 291) and the opposite side beyond the right edge. Its sharp silhouette can be mistaken for a sunken fence rail.
 
+### Window groups on long fronts
+
+Compared with 96872587, the same thirteen extended houses now group existing front windows by inferred room. Eight have two pairs and five have one. The [front elevation](../../../../assets/architecture/front.js) keeps each pair centred between the original openings and uses the end-room sash width. Pantry lights, entrances and rear walls keep their positions. All 302 approach paths matched the previous build. The village walk found no blocked samples across 27,170 approach probes.
+
+The returning independent reviewer preferred the breaks between rooms at `field-fork` and `west-bend`. At `fork-front` there is plaster between the surrounds and the porch still lines up with the path. The reviewer saw no new contact issue in `fork`, `new-turn` or `bend-yard`. Identical joinery and uniformly clean walls still give the houses away. This was a focused comparison. [R13](../../../../research/village/images.md#1944-to-1960) shows pairs around porches in 1944. The 1957 Bogliarka [PH-05](../../../../research/interiors/1900-1960.md#dated-photographs) shows a close pair at the gable with wider spacing along the side. Neither determines the layout of an individual 1955 property.
+
 ## What was built at 9482f12c
 
 The model uses L1 for **214 ordinary buildings** out of 245 candidate marks. All 214 resolve through the shared regional house builder. The six dedicated L3 states remain in the [target](target.md). No ordinary property meets the threshold for L2. See the [search area near St Sophia](../../../../places/sk/localities/zborov/discovery-1955.md#ordinary-properties-near-st-sophia).

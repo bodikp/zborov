@@ -14,7 +14,7 @@ Recheck `pale-north`, `south-range`, `new-turn` and `new-lane` along both walls.
 
 ## Room groups on long village houses
 
-At H170 and H245, the [Podhradie porch house](../../../../assets/building/traditional/house/podhradie-porch/review.md) now keeps the centred door and adds openings along extended walls. The red tile retains its colour in direct light. Repeated identical windows still give the longest frontages a uniform rhythm that falls short of R3 at walking distance.
+At H170 and H245, the [Podhradie porch house](../../../../assets/building/traditional/house/podhradie-porch/review.md) now keeps the centred door and adds openings along extended walls. The red tile retains its colour in direct light. The thirteen extended houses now mix pairs with single windows, following the porch motif in [R13](../../../../research/village/images.md#1944-to-1960). Repeated white joinery and uniformly clean plaster still stand out at walking distance. Compare frame finishes, sill wear and sheltered wall areas with dated examples before adding variants.
 
 [MP-079 at the bends](../../../../places/sk/localities/zborov/discovery-1955.md#three-groups-at-road-bends) supports long roof forms. It cannot distinguish the rooms or determine whether two buildings share a roof. [YR-10](../../../../research/interiors/1900-1960.md#zborov-and-podhradie) describes rooms in the local rebuilding programme. The closely spaced windows in [PH-05](../../../../research/interiors/1900-1960.md#dated-photographs) are a regional comparison. None establishes a façade at these coordinates.
 
