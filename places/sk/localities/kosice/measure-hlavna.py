@@ -76,7 +76,9 @@ def sample(ds, points):
     return np.array(list(ds.sample(xy)))
 
 
-photos = {}
+# Named buildings and the adjacent pink frontage in the Beggar’s House view.
+photos = {"71": ["KE-WM-54461113"], "73": ["KE-WM-54461113"],
+          "72": ["KE-WM-18686089"], "81": ["KE-WM-11238847"]}
 for r in json.load(open("evidence/collections/kosice/images/commons.json")):
     m = re.search(r"Hlavn[áa]\s*(?:ul\.\s*)?(\d{1,3}(?:,\s*\d{1,3})*)(?!\d)", r["title"], re.I)
     if m and (r.get("date") or "") >= "2000":

@@ -16,7 +16,7 @@ test('one 2026 world adopts the square and both frontage rows',()=>{
   assert.deepEqual(world.scenes.map(s=>s.id),['sk.kosice.cathedral-square','sk.kosice.hlavna']);
   assert.equal(new Set(plan.fronts.map(row=>row.way)).size,94);
   const photos=plan.fronts.filter(row=>row.refs.length);
-  assert.equal(photos.length,76);
+  assert.equal(photos.length,80);
   const sources=new Set(evidence.sources.map(source=>source.id));
   for(const row of photos){
     assert.ok(observed[row.address],row.address);
@@ -116,6 +116,7 @@ test('a walking body follows the entire street from either end',()=>{
 
 test('photo title aliases and estimated cross-street returns survive survey updates',()=>{
   const byNumber=n=>plan.fronts.find(row=>row.address===String(n));
+  for(const n of [71,73])assert(byNumber(n).refs.includes('KE-WM-54461113'));
   for(const n of [63,65])assert(byNumber(n).refs.includes('KE-WM-11379700'));
   assert(byNumber(64).refs.includes('KE-WM-43771910'));
   assert(byNumber(116).refs.includes('KE-WM-20757958'));

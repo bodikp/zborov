@@ -4,15 +4,20 @@ import {elevation,wall,turn,hip} from '../architecture/stonework.js';
 
 const iron=0x3e3a35;
 export function streetBays(b,a){
-  const {address,width:w,ground:g,storey,eave:h,trim,paint,base}=a;
+  const {angle,address,width:w,ground:g,storey,eave:h,trim,paint,base}=a;
   const origin=wall(a.x,a.z,a.angle);
   const f=elevation(b,(u,y,d)=>origin(w/2+u,y+base,d));
+  // A filled roundel needs a fan. Wide moulding strips leave radial gaps.
+  const disk=(material,tint,u,y,d,r)=>{
+    const edge=i=>[u+r*Math.cos(i*Math.PI/16),y+r*Math.sin(i*Math.PI/16),d];
+    for(let j=0;j<32;j++)f.quad(material,tint,[u,y,d],edge(j),edge(j+1),[u,y,d]);
+  };
   if(address==='11'){
     // A low attic screen, with three round lights over the sash axes.
     f.box('skim',paint,0,h+.85,-.19,w,2.06,.43);
     f.box('bandStone',trim,0,h+1.89,-.19,w,.095,.54);
     for(const x of [-w/3,0,w/3]){
-      f.ring('glass',0x48423d,x,h+.89,.046,.29,.58,24);
+      disk('glass',0x48423d,x,h+.89,.046,.293);
       f.ring('bandStone',trim,x,h+.89,.073,.36,.16,24);
       f.ring('skim',0xaaa395,x,h+.89,.097,.49,.06,24);
     }
@@ -38,6 +43,66 @@ export function streetBays(b,a){
     }
     f.box('metal',metal,w/2,(top+bottom)/2,.589,.069,top-bottom,.126);
     for(const y of [bottom,top])f.box('metal',metal,0,y,.61,w,.12,.19);
+  }
+  if(address==='71'){
+    // The painted tympanum sits below a curved gable in KE-WM-54461113.
+    // Only the colour fields are represented here.
+    for(const s of [-1,1]){
+      const p=t=>[s*3.39*(1-t)**1.72,h+3.13*t];
+      for(let j=0;j<16;j++){
+        const a=p(j/16),c=p((j+1)/16);
+        f.quad('skim',paint,[0,a[1],.19],[...a,.19],[...c,.19],[0,c[1],.19]);
+        f.strip('bandStone',trim,a,c,.27,.17);
+        if(j%4===0)f.box('skim',trim,a[0],a[1]+.14,.22,.26,.46,.28);
+      }
+      f.strip('skim',trim,[s*2,h-.54],[0,h+.72],.36,.17);
+    }
+    for(const [r,tint,z] of [[1.51,0xc8b787,.32],[1.29,0x9f8570,.33],[.88,0xb69d78,.34]])
+      disk('render',tint,0,h-.17,z,r*.82);
+    const [x,,z]=f.point(0,0,.06);
+    turn(b,x,z,[[0,.36],[.16,.35],[.28,.14],[.94,.19],[1.14,.09],[1.24,.14],[1.39,.12],[1.42,.01]]
+      .map(([dy,r])=>[base+h+3.1+dy,r,0x53514b,'metal']),10);
+  }
+  if(address==='72'){
+    // The balcony is carried by four pairs of columns, unlike the portico at 10.
+    const stone=0x8a6848;
+    for(const u of [-4.39,-1.46,1.46,4.39])for(const s of [-1,1]){
+      const [x,,z]=f.point(u+s*.32,0,1.56);
+      turn(b,x,z,[[0,.36],[.14,.36],[.29,.31],[.72,.31],[.79,.24],
+        [g-.71,.19],[g-.65,.26],[g-.58,.27],[g-.41,.32]]
+        .map(([dy,r])=>[base+dy,r,stone,'bandStone']),12);
+    }
+    f.box('bandStone',stone,0,g-.22,1,10.6,.42,2.19);
+    for(const y of [g+.09,g+1.07])f.box('metal',iron,0,y,1.99,10.37,.069,.079);
+    for(let j=-31;j<=31;j++){
+      f.box('metal',iron,j*.165,g+.58,1.99,.031,1.02,.041);
+      if(j%2===0)f.ring('metal',iron,j*.165,g+.61,2.03,.156,.021,12);
+    }
+    for(const s of [-1,1]){
+      f.box('metal',iron,s*5.17,g+1.07,.97,.064,.076,2.12);
+      for(let j=0;j<5;j++)f.ring('metal',0xb79254,s*(.66+j*.298),h+.93-j*.09,.313,.209-j*.022,.061,16);
+    }
+  }
+  if(address==='81'){
+    // Faceted pavilion on the southern corner. Alternate diamond courses.
+    const [x,,z]=f.point(w/2-3.18,0,-2.78);
+    turn(b,x,z,[[h-1.22,3.47],[h-1.13,3.71],[h-.31,3.79],[h-.21,3.98],[h,4.59]]
+      .map(([dy,r])=>[base+dy,r,trim,'bandStone']),8,Math.PI/8+angle);
+    const levels=[[0,4.59],[.27,4.43],[.68,3.82],[4.97,1.84],[5.31,1.84],[5.47,.12],[6.68,.062]];
+    turn(b,x,z,levels.map(([dy,r])=>[base+h+dy,r,0x738087,'standing']),8,Math.PI/8+angle);
+    for(let i=0;i<8;i++){
+      const t=i*Math.PI/4+angle;
+      const pt=(u,v)=>{
+        const d=(3.82-(v-.68)*1.98/4.29)*Math.cos(Math.PI/8)+.022;
+        return [x+d*Math.cos(t)-u*Math.sin(t),base+h+v,z+d*Math.sin(t)+u*Math.cos(t)];
+      };
+      for(const y of [1.49,2.84,4.19]){
+        for(const [r,c,lift] of [[.64,0xbe6445,0],[.38,0xe5c897,.015]]){
+          const p=(u,v)=>{const a=pt(u,v);a[0]+=lift*Math.cos(t);a[2]+=lift*Math.sin(t);return a;};
+          b.quad('clay',c,p(0,y-r),p(r,y),p(0,y+r),p(-r,y));
+        }
+      }
+    }
   }
   if(address==='75'){
     const v=g+storey;
@@ -170,7 +235,7 @@ export function streetBays(b,a){
       const y=g+storey*1.52;
       for(let j=-1;j<=1;j++){
         const x=j*w*.157;
-        f.ring('glass',0x495258,x,y,.315,1,2,32);
+        disk('glass',0x495258,x,y,.315,1.05);
         f.ring('skim',trim,x,y,.341,1.15,.23,32);
         for(let k=0;k<8;k++){
           const t=k*Math.PI/4;
@@ -260,10 +325,15 @@ export function churchFront(b,a,twin){
       }
       d.ring('skim',trim,0,top-1.43,.07,.579,.141,18);
     }
-    const scale=twin?1:1.64;
+    if(!twin){
+      // St Anthony from the convent court, KE-WM-43646343.
+      hip(f,'standing',0x797879,u,v,6.31,6.31,top,10.74,.09);
+      cross(u,top+10.74,v);
+      continue;
+    }
     turn(b,cx,cz,[[0,1.51],[.27,1.37],[1.28,.88],[2.35,.79],[2.82,.91],[3.02,.89],
       [3.22,.51],[4.32,.3],[4.76,.057],[4.98,.111],[5.16,.01]]
-      .map(([y,d])=>[base+top+y*scale,d*r,0x544846,'standing']),8,angle+Math.PI/8);
-    cross(u,top+5.16*scale,v);
+      .map(([y,d])=>[base+top+y,d*r,0x544846,'standing']),8,angle+Math.PI/8);
+    cross(u,top+5.16,v);
   }
 }

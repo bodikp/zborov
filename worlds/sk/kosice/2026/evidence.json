@@ -570,6 +570,30 @@
       "use": "support",
       "notes": "Hlavná 5, 2012-08. Street elevation and scale.",
       "limits": "See the street survey for inferred bays, finishes and changes of use."
+    },
+    {
+      "id": "KE-WM-54461113",
+      "use": "support",
+      "notes": "Žobrákov dom at 71 with the adjacent pink frontage attributed to 73, December 2011.",
+      "limits": "Older view. Scale, materials and present condition are inferred."
+    },
+    {
+      "id": "KE-WM-18686089",
+      "use": "support",
+      "notes": "Čákiho-Dezőfiho palace at 72 with stone supports and a full rail, August 2011.",
+      "limits": "Older view. Scale, materials and present condition are inferred."
+    },
+    {
+      "id": "KE-WM-11238847",
+      "use": "support",
+      "notes": "Andrášiho palace at 81 from the monument, May 2010.",
+      "limits": "Older view. Scale, materials and present condition are inferred."
+    },
+    {
+      "id": "KE-WM-43646343",
+      "use": "support",
+      "notes": "Rear spire of St Anthony above the convent, September 2015.",
+      "limits": "Older view. Scale, materials and present condition are inferred."
     }
   ]
 }
