@@ -2,11 +2,11 @@
 
 [Target](target.md) · [World review](review.md) · [Earlier studies](../../../../places/sk/localities/zborov/asset-needs.md)
 
-These are leads from regional template reviews. The placement IDs identify examples in the model. Their historical use at those sites remains inferred.
+These entries concern the R3 street target. The [visitor views](views.json) identify checks in the assembled world. Placement IDs identify examples in the model. Their historical use at those sites remains inferred.
 
 ## Timber wagon doors
 
-At [H44](https://zborov-lab.bodikp.chatgpt.site/production.html?building=H44#regional-1955), inspect the [cart barn](../../../../assets/building/traditional/barn/cart/review.md). Its diagonal braces look painted on. The doors need visible depth where the boards, rails and hinges meet.
+At [H44](https://zborov-lab.bodikp.chatgpt.site/production.html?building=H44#regional-1955), inspect the [cart barn](../../../../assets/building/traditional/barn/cart/review.md). The earlier flat diagonal braces now have thickness. In `cart` at 9482f12c, straps and hinges can be read separately. The relationship between the brace ends, rails and fixings is still difficult to see.
 
 [HH-01](../../../../research/interiors/household.md#form-and-use) places a wagon shelter within a Richvald farmstead. [YR-16](../../../../research/interiors/1900-1960.md#households-and-alterations) describes broad plank gates replaced after the war in Stebník. Neither establishes the brace pattern or survival of such gates in Zborov.
 
@@ -16,4 +16,20 @@ Check the opening obliquely from the yard at two widths. Look for seated braces,
 
 At [H11](https://zborov-lab.bodikp.chatgpt.site/production.html?building=H11#regional-1955), the [gable house](../../../../assets/building/traditional/house/fricka-gable/review.md) uses a raised glazed entrance. Compare the low threshold and rough jambs beside a wider opening in [BK-016](../../../../research/interiors/skanzen.md#frička-hall-and-pantry). This 2010 museum view documents a regional example. The arrangement at a specific 1955 address is unknown.
 
-Check whether the [furnished Frička study](../../../../assets/building/traditional/farmhouse/fricka-timber-furnished/review.md) can supply the entrance detail. From the side approach, the pedestrian opening should remain distinct from the adjacent gate and meet the actual yard level.
+The corrected `farm` view shows both steps reaching the yard, with the same clean stone finish and sharp trim seen on other frontages. Check whether the [furnished Frička study](../../../../assets/building/traditional/farmhouse/fricka-timber-furnished/review.md) can supply the entrance detail. From the side approach, the pedestrian opening should remain distinct from the adjacent gate and meet the actual yard level.
+
+## Water margins and unsurfaced lanes
+
+The `crossing`, `main` and `duklianska` views expose smooth banks, evenly worn lanes and a clean line between water and terrain. The [shared stream surface](../../../../assets/materials/stream.js) supplies moving highlights. The [road material](../../../../packages/world/roads.js) and [ground sampler](../../../../assets/ground/settlement.js) supply tracks, grass and marginal plants. The surface changes still lack the irregular edge relief visible in the local [R13 photograph](../../../../research/village/images.md#1944-to-1960). The 1944 photograph does not establish the 1955 bank line or surfacing.
+
+Compare both landings looking with and against the light. Worn earth should blend into the foot of the deck and exposed banks should have uneven patches of sediment and vegetation. Check a second road away from the bridge for identical paired tracks and repeated texture.
+
+## Estate shrubs and manor windows
+
+In `archive` the individual round shrubs leave clear gaps, while the lower openings read as flat dark rectangles. The [garden shrubs](../../../../assets/vegetation/garden.js) and [manor exterior](../../../../places/sk/localities/zborov/landmarks/manor/1955/review.md) are the current assets. In [A80](../../../../research/village/images.md#1944-to-1960) a mass of low foliage screens part of the plinth. The wall around the openings remains visible. The print cannot distinguish individual species or the glass finish.
+
+Check the fitted `a80` pose, then the public `manor` stop and an oblique approach. The shrub group should retain an irregular silhouette at each angle. Verify that the windows have visible reveals and that reflection changes with angle without opening a view into a fictitious room.
+
+## Yard fence rails
+
+The early H116 `range` view showed short transverse blocks across long rails. The [yard builder](../../../../packages/world/workingYards.js) now uses the [shared weatherboard finish](../../../../assets/materials/architecture.js) for horizontal members. The replacement reads continuously in the oblique view. Check the back face and joins at changes of grade on another plot before closing this item. [Z19](../../../../research/village/images.md#streets-and-postcards) shows a roadside railing, not a specification for timber yards. The modelled carpentry remains an inference from [regional yard studies](../../../../research/interiors/1900-1960.md#households-and-alterations).

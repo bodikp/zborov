@@ -40,9 +40,32 @@ function railing({box,pane},x,y,z,w){
   for(let k=0;k<=count;k++)pane('metal',iron,x+w*(k/count-.5),y+.46,z,k%5?.024:.046,.91);
 }
 
-function entrance(tool,p,x,z,w,ground,sill,top,garage,steps,modern){
-  const {box,pane,quad}=tool;
+// A closed plank gate may be scribed to a crossfall. Keep a straight
+// stone threshold across both leaves, above the high spots in its bed.
+function gateBed(grade,x,z,width){
+  const r=width/2+.085;
+  const slope=(grade(x+r,z+.105)-grade(x-r,z+.105))/(2*r);
+  let crest=-Infinity,low=Infinity;
+  const count=2*ceil(r/.1);
+  for(let i=0;i<=count;i++){
+    const u=r*(2*i/count-1);
+    for(const d of [-.005,.105,.215]){
+      const y=grade(x+u,z+d)-slope*u;
+      crest=max(crest,y);
+      low=min(low,y);
+    }
+  }
+  return {slope,sill:crest+.018,depth:max(.085,crest-low+.05),steps:0,ground:crest+.018};
+}
+
+function entrance(tool,p,x,z,w,ground,sill,top,garage,steps,modern,bed){
   const h=min(top-sill-.21,garage?2.41:2.14);
+  if(bed){
+    const {batch,point}=tool;
+    // Keep the header horizontal and carry the lower hardware with the rail.
+    tool=frame(batch,(u,y,v)=>point(u,y+bed.slope*(u-x)*min(1,max(0,(sill+h-.32-y)/(h-.64))),v));
+  }
+  const {box,pane,quad}=tool;
   {
     // Keep the threshold, landing and passage clearances of the fitted bay.
     const leaf=tool.at(x,sill+h/2,z+(garage?.16:.115));
@@ -62,9 +85,9 @@ function entrance(tool,p,x,z,w,ground,sill,top,garage,steps,modern){
         const angle=Math.atan2(2*height-.12,b-a);
         const brace=frame(leaf.batch,(u,v,d)=>leaf.point((a+b)/2+u*Math.cos(angle)-v*Math.sin(angle),
           u*Math.sin(angle)+v*Math.cos(angle),d));
-        brace.box('joinery',0x966743,0,0,-.03,Math.hypot(b-a,2*height-.12),.118,.048);
+        brace.member('joinery',0x966743,0,0,-.03,Math.hypot(b-a,2*height-.12),.118,.048);
         for(const side of [-1,1]){
-          leaf.box('joinery',0x8d6142,sign*(half-span/2),side*height,-.03,span,.12,.048);
+          leaf.member('joinery',0x8d6142,sign*(half-span/2),side*height,-.03,span,.12,.048);
           leaf.box('metal',iron,sign*(half-.15),side*height,.005,.33,.058,.024);
           for(const off of [.06,.25]){
             const u=sign*(half-off);
@@ -81,7 +104,8 @@ function entrance(tool,p,x,z,w,ground,sill,top,garage,steps,modern){
         leaf.box('enamel',iron,sign*.084,-.16,-.004,.025,.178,.038);
       }
     }
-    box('ashlar',stone,x,sill-.029,z+.105,w+.17,.058,.22);
+    const depth=bed?.depth??.058;
+    box('ashlar',stone,x,sill-depth/2,z+.105,w+.17,depth,.22);
   }
   for(let i=0;i<steps;i++){
     const height=(sill-ground)*(1-i/steps);
@@ -172,7 +196,7 @@ export function fitEntry(p,{length,eave,terrain,clear,fitThreshold}){
   if(required>eave+1e-6)return {fit,required};
 }
 
-export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clear=()=>true,onEntrance,fitThreshold,wallBottom,gutter=true}){
+export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clear=()=>true,onEntrance,fitThreshold,thresholdGrade,wallBottom,gutter=true}){
   const p=house.parts,front=role==='front',side=role==='entry',detailed=front||side;
   const modern=house.year===2026;
   const tool=frame(batch,point),{box,pane}=tool;
@@ -238,17 +262,18 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
         const width=min(dx-.44,drive?2.76:1.02);
         const stair=entry&&!drive&&g<base&&clear(x,width+.45,z+.62+max(0,ceil((base-g)/.175)-1)*.295);
         const initial=landing?level+.065:stair?base:g;
-        const fit=!landing&&fitThreshold?.({x,z,width,drive,base,limit,treadEnd,clear});
+        const bed=drive&&!modern&&thresholdGrade?gateBed(thresholdGrade,x,z,width):undefined;
+        const fit=bed??(!landing&&fitThreshold?.({x,z,width,drive,base,limit,treadEnd,clear}));
         const sill=fit?fit.sill:initial,groundLevel=fit?fit.ground:landing?sill:g;
         const steps=fit?fit.steps:ceil((sill-groundLevel)/.175);
         if(limit-sill<1.55)continue;
         entrance(tool,{...p,id:house.id,returnTone:projected?p.accent??house.wallTone:house.wallTone,spanWidth:min(dx*(p.span??1),length-2*Math.abs(x)-.1),canopy:canProject&&p.canopy},
-          x,z,width,groundLevel,sill,limit,drive,steps,modern);
+          x,z,width,groundLevel,sill,limit,drive,steps,modern,bed);
         if(!landing&&onEntrance){
           // Report the outer edge of the emitted tread. An apron at grade
           // starts beneath the door frame rather than inside the building.
           const run=treadEnd(steps);
-          onEntrance({drive:!!drive,width,point:point(x,sill,z),
+          onEntrance({drive:!!drive,width,bed,point:point(x,sill,z),
             steps,toe:point(x,groundLevel,z+run),out:point(x,groundLevel,z+run+1)});
         }
         if(entry||drive&&!door)door={x,z,sill,width,point:point(x,sill,z)};

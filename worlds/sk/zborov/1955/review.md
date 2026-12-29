@@ -1,9 +1,9 @@
 ---
 revision: "9482f12c"
 achieved:
-  accuracy: null
-  realism: null
-  coverage: null
+  accuracy: 1
+  realism: 1
+  coverage: 2
 ---
 
 # Zborov · 1955 · Review
@@ -48,6 +48,32 @@ Building rows give ID, centre u and v, width, depth, rotation in radians and a n
 The first template pass at 91234075 placed 210 marks. A separate reviewer found a roof across the stream, fence gaps at ground level and rails obstructing entrances. The next pass at d6980645 added seven fits and withheld H108, H131 and H224. The returning reviewer used Visit judge v2 on all 18 unmarked stills before comparing earlier outputs and A80, R13, R14 and MP-079. They found the pale row and H111 contact improved. They also found a gap in the guided footway, an initial crossing view inside H125’s yard, a tree screening the wrong side of the manor and regular spacing on the banks. Eleven wagon approaches still narrowed to pedestrian width.
 
 At d6cf1546 the guided path supplied the missing footway, the main approach moved to the road, the return aimed toward the first bend and the wagon routing tried a full-width detour. The shared ground sampler also changed. The manor and three entrance checks added in that pass initially had their eye and target coordinates transposed. Discard those four images. The [current set](views.json) corrects the order. The archive view is an approximate attempt at the A80 angle. The guided manor stop remains a different view.
+
+## Independent assessment · 9482f12c
+
+The independent reviewer `visit_frozen` used [Visit judge v2](../../../../.agents/skills/world-building/review.md#visit-judge-v2) with no prior exposure. They inspected the 23 unmarked visitor images individually before receiving the comparison references, source, logs and earlier images. The [frozen views](https://github.com/bodikp/zborov/blob/9482f12c/worlds/sk/zborov/1955/views.json) identify each pose. This pass used the rendering conditions below. A80, R13 and MP-079 informed construction. None is a held-out validation source.
+
+**Accuracy 1.** Keep the compact opposite bank and open estate in `plan` and `valley`. The bridge frames the manor on the left and St Sophia on the right. The mosaic supports these broad relationships. Neither the local flight date nor the independent registration has been established. In `archive` the main roof barely clears the cap in projection and the tree is too slender to mask the right façade as in A80. S01 and S02 also suggest a larger apparent roof step. Check camera projection before changing the roof. The R13 row now has a projecting porch, pale hip and dark plinth, interrupted by a timber neighbour. R14 supports uncapped towers at St Sophia. It does not justify importing the 1960 works. A82 cannot verify the whole Makovica skyline.
+
+**Realism 1.** The reviewer recognised the rendering immediately at viewing size. Evenly shaped shrubs, blank lower glazing, smooth banks and repetitive dirt tracks are visible in the public walk. The main crossing had an angular break in the wheel marks. Short transverse stripes interrupted the long rails at H116. The pale hip and timber gates improve on the first template pass. The earlier dense roadside grass had receded and the fields looked smooth at eye level. Retain the improved approaches and hold photographic acceptance.
+
+**Coverage 2.** The first navigation problem occurs in `approach`. The path leads the eye toward the far house while the crossing lies to the left. The rutted lane dominates `return` too. Both landings need a continuous turn-and-return test. The parish pair reads clearly but the original two stops miss first sight from the lane. The H11 camera was inside a neighbouring frontage. The side yard shows the opening between buildings without revealing the whole working plot. The 31 unresolved marks, outer plots, separate castle visit, moving tree identity and real-time controls remain open. This is representative street coverage.
+
+The reviewer checked the placement records and shared construction paths, including H11, H12, H44, H76, H116, H179 and H228. All accepted ordinary properties resolve through [regional construction](../../../../packages/world/regional.js). Four monuments use [heritage](../../../../packages/world/heritage.js). The named footbridge has a distinct placement but shares its inferred timber construction with the other spans. The [castle](../../../../places/sk/localities/zborov/landmarks/makovica/1955/brief.md) requires its own visit. No continuous recording or hand-operated walk was supplied. No claim about control feel or frame rate follows from the stills.
+
+The automated walk at this revision tested the 279 m river route and 218 m Duklianska route both ways and all four crossings in both directions. The checker found zero conflicts in 14,896 road samples and zero blocked positions in 26,750 approach samples along 279 links. Of these, 193 are 1.15 m footways, 85 are 2.4 m wagon approaches and one is 2 m. These are centreline tests on modelled geometry.
+
+## Follow-up checks
+
+The returning reviewer inspected eleven new stills at `28da2173` and eight at `6f1c7016` before seeing the references again. These checks cover individual changes. The scores above remain tied to the complete first visit.
+
+The two turns now show the entrance to the span and St Sophia above the deck. The first sight of the chapel is visible beside a house. Both treads are visible at H11. Grain follows the sloping handrails and H116 fence. The deck still has a regular alternating tone and a pale strip appears to stop on the bank in `main`, even after the lane adjustment. The verge has more depth in `row`. The fields still lack differentiation at eye level. Hinges and straps read at H44, where the uphill corner appears to touch ground.
+
+### A80 projection
+
+To compare the H. Fialová print, use the centre 553 × 400 of `a80` for the 380 × 275 reference aspect. Fourteen estimated points on the model and print constrained the lens and pose. They include the gallery, lower openings and wing windows, two tower corners, both roof tips and the chimney. A robust least-squares pinhole fit with no roll or shift gave a vertical field of 16.453° at 1.605 m above the terrain. The eye height was constrained near standing height. All points contributed to the fit. There is no independent residual test or known original lens.
+
+This projection separates the cap from the main roof and restores the sequence of chimney, dormers and paired arches. Keep the roof pending independent evidence. At `6f1c7016` the right crown extends out of frame, but screens too little of the outer wall. The foreground planting reads as pointed cones in both `a80` and `manor`. A80 shows a low broad mass and a small tree in front of the left wall.
 
 ## Reproduction
 

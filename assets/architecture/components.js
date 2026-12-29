@@ -70,7 +70,7 @@ export function opening(t,o){
   }
   if(painted)t.box('render',trim,0,y+.034,.001,w+.136,.068,.01);
   else if(!plain)t.box('render',trim,0,y+.048,.021,w+.2,.096,.046);
-  if(!door&&!garage)t.box('enamel',o.sill??0xb8a589,0,-y-.046,.04,w+.235,.085,.175);
+  if(!door&&!garage&&!wood)t.box('enamel',o.sill??0xb8a589,0,-y-.046,.04,w+.235,.085,.175);
   if(door||garage||wood){
     if(o.boards&&(garage||wood)){
       // Deep shadow behind the joint. Recess the backing well clear of

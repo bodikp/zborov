@@ -25,8 +25,8 @@ export function fitYards({lots,doors,roads,reserved,layout,channel,batch,painter
       yards.trees.push({x,z,id,height:h*(.77+.48*sample(id,'size'))})
     }
   }
-  for(const [i,[x,z,w,height,d]] of planting.shrubs.entries())
-    yards.beds.push({id:'estate/'+i,x,z,w,d,height,a:Math.PI/2,form:'loose'})
+  for(const [i,[x,z,w,height,d,form='loose']] of planting.shrubs.entries())
+    yards.beds.push({id:'estate/'+i,x,z,w,d,height,a:Math.PI/2,form})
   // Locate the exposed bank by comparing the terrain to the water strip.
   // Bridges, roads, plots and their approaches keep their clearances.
   for(let i=1;i<channel.length;i++){
@@ -61,12 +61,17 @@ export function fitYards({lots,doors,roads,reserved,layout,channel,batch,painter
       if(posts.has(key))continue
       posts.add(key)
       painter.frame(...p,a,grade(p))
-      painter.block('oak',tone,0,.45,0,.122,1.24,.13)
+      frame(batch,painter.xyz).member('weatherboard',tone,0,.45,0,.122,1.24,.13)
     }
     const y=grade(l),h=grade(r)
     painter.world(...at(x,z),(y+h)/2,a+angle,(h-y)*Math.sqrt(k)/w)
     painter.rect(0,.49,0,w/Math.sqrt(k),1,.12)
-    for(const level of [.37,.83])painter.block('oak',tone,0,level,0,w/Math.sqrt(k),.112,.068)
+    // Project grain along each rail, including the slope between posts.
+    const rail=frame(batch,painter.xyz),length=w/Math.sqrt(k)
+    for(const level of [.37,.83]){
+      rail.member('weatherboard',tone,0,level,.075,length,.112,.048)
+      rail.box('metal',0x534339,.047-length/2,level,.103,.026,.026,.014)
+    }
   }
   const beds3D=[]
   for(const b of yards.beds){
@@ -81,5 +86,5 @@ export function fitYards({lots,doors,roads,reserved,layout,channel,batch,painter
     beds3D.push({x,y,z,point,id:b.id,form:b.form,options})
     gardenShrub(plant,b.id,b.form,options)
   }
-  return {...yards,beds3D}
+  return {...yards,beds3D,doors}
 }

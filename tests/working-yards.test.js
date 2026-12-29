@@ -53,3 +53,14 @@ test('access can turn around a range, never through a water reservation',()=>{
   const choose=entrySide([lot],[adjacent])
   assert.equal(choose(lot,'barn',0,{width:8,depth:6,parts:{}}),Math.PI)
 })
+
+test('wheel wear fades on sharp bends but continues at collinear joins',async()=>{
+  const {roadField}=await import('../packages/world/roads.js')
+  const field=roadField()
+  field.build({r:[[6,[[0,0],[20,0],[40,0],[40,20]]]]},1955)
+  const wear=(x,z)=>field.tex.image.data[4*(3000*1.5*(z+900)+1.5*(x+1000))+2]
+  assert(wear(20,0)>235)
+  assert(wear(40,0)<30)
+  assert(wear(40,10)>235)
+  field.tex.dispose()
+})

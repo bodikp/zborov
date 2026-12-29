@@ -9,11 +9,13 @@ const {chromium}=createRequire(import.meta.url)('playwright')
 const visitFile=process.argv.find(v=>v.startsWith('--visit='))?.slice(8)
 const visit=visitFile&&JSON.parse(readFileSync(visitFile))
 if(visit){
+  // A stop number or [eye U,V, target U,V, optional eye and target
+  // heights over terrain, optional vertical lens angle in degrees].
   assert([1955,2026].includes(visit.year))
   assert(Object.keys(visit.views).length)
   for(const [name,v] of Object.entries(visit.views)){
     assert(/^[a-z0-9-]+$/.test(name))
-    assert(Number.isInteger(v)&&v>=0&&v<=8||Array.isArray(v)&&[4,6].includes(v.length)&&v.every(Number.isFinite))
+    assert(Number.isInteger(v)&&v>=0&&v<=8||Array.isArray(v)&&[4,6,7].includes(v.length)&&v.every(Number.isFinite)&&(v.length<7||v[6]>0&&v[6]<180))
   }
 }
 const physical=!!visit||process.argv.includes('--physical')
@@ -95,9 +97,9 @@ const fixture=await build({stdin:{resolveDir:process.cwd(),contents:`
        const [eye,target,fov]=visit(v,1.6,dated.year)
        return {eye,target,fov}
      }
-     const [a,b,c,d,h=1.67,t=2.2]=v
+     const [a,b,c,d,h=1.67,t=2.2,fov=53]=v
      const point=(u,v,h)=>{const [x,z]=at(u,v);return [x,H(x,z)+h,z]}
-     return {eye:point(a,b,h),target:point(c,d,t),fov:53}
+     return {eye:point(a,b,h),target:point(c,d,t),fov}
    }
    const pose=([s,side])=>dated?station(s):side==='centre'?centrePose(estates[2026],s):s==='entry'?entrancePose():side?walkPose(s,side):panorama(views.find(v=>v.id===s))
    globalThis.capture=async ({edition,view,still,live})=>{

@@ -9,7 +9,7 @@ import {buildWorld} from '../collision.js'
 import {player,support} from '../walker.js'
 import {bridges,villageStep} from '../ford.js'
 import {at,grid} from '../atlas.js'
-import {H} from '../land.js'
+import {H,surveySurface} from '../land.js'
 import {visit,destinations} from '../villageStops.js'
 import * as T from 'three'
 castle({});scene.updateMatrixWorld(true)
@@ -34,6 +34,21 @@ for(let n of [1955,2026]){
    const drives=yards.access.filter(e=>e.drive)
    console.log(n,'modelled openings by width',Object.fromEntries(
      [...Map.groupBy(yards.access,e=>e.width)].map(([w,arr])=>[w,arr.length])),'wagon',drives.length)
+   // A centreline can pass even when the uphill corner is buried.
+   let samples=0,lowest=Infinity,highest=-Infinity
+   for(const {id,drive,bed,point,width,out,toe} of yards.doors){
+     if(!drive)continue
+     if(!bed){fail(n,'missing gate bed',id);continue}
+     const [x,y,z]=point,[a,b]=at(...toe),[c,d]=at(...out)
+     const len=Math.hypot(c-a,d-b),dx=(c-a)/len,dz=(d-b)/len
+     for(let i=-20;i<=20;i++)for(const v of [0,.11,.21]){
+       const u=i*width/40
+       const gap=y+bed.slope*u-surveySurface(x+dz*u+dx*v,z-dx*u+dz*v)
+       if(!(gap>0&&gap<bed.depth))fail(n,'gate contact',id,u,v,gap)
+       lowest=Math.min(lowest,gap);highest=Math.max(highest,gap);samples++
+     }
+   }
+   console.log(n,'gate bed samples',samples,'exposed stone mm',Math.round(lowest*1000),Math.round(highest*1000))
    const openings=new Set(yards.access.map(e=>e.id))
    for(const id of placed)if(!openings.has(id))fail(n,'missing approach',id)
    let checked=0
