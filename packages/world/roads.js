@@ -16,6 +16,7 @@ export function station(s,lateral=0){
 // An interpolated distance to a road edge keeps the paint crisp at eye level.
 // Channels store union clearance, lateral displacement, dash phase (wheel wear on dirt) and surface.
 // Widen by a subpixel in the fragment shader to preserve continuous white lines.
+const cartRoad=83
 const nowDuk=(year,pts)=>year===2026&&pts[0][0]===892&&pts[0][1]===-287
 export function roadField(){
  const w=3000,h=3456,bytes=new Uint8Array(w*h*4)
@@ -24,9 +25,11 @@ export function roadField(){
  function clear(){bytes.fill(0);tex.needsUpdate=true}
  function build(layout,year){
   clear()
+  let hasCartRoads=false
   for(let [width,pts,widths]of layout.r){
    let duk=pts===road||nowDuk(year,pts),main=width>=6.6,now=year===2026
-   let arc=0,kind=!now?width>=4?83:47:width<3?48:main?255:165
+   let arc=0,kind=!now?width>=4?cartRoad:47:width<3?48:main?255:165
+   if(kind===cartRoad)hasCartRoads=true
    for(let i=1;i<pts.length;i++){
     let [x,z]=pts[i-1],[X,Z]=pts[i],dx=X-x,dz=Z-z,len=Math.hypot(dx,dz)
     if(len<.001)continue
@@ -56,9 +59,30 @@ export function roadField(){
     arc+=len
    }
   }
+  if(hasCartRoads)fadeTrackJoins(bytes,w,h)
   tex.needsUpdate=true
  }
  return {tex,build,clear}
+}
+// The road union may switch to a different centreline at a junction.
+// Signed lateral distance is locally linear along a straight road. Suppress
+// the wheel relief around a break, before the GPU interpolates the field.
+function fadeTrackJoins(data,w,h){
+ const row=4*w
+ for(let y=3;y<h-3;y++)for(let x=3;x<w-3;x++){
+   const k=y*row+x*4
+   // Include half a metre of shoulder. The red channel stores (edge + 2) × 38.
+   if(data[k+3]!==cartRoad||data[k]<57)continue
+   const l=2*data[k+1]
+   const bend=Math.max(Math.abs(l-data[k-3]-data[k+5]),
+     Math.abs(l-data[k+1-row]-data[k+1+row]))
+   if(bend<6)continue
+   // One texel is 2/3 m. Leave a soft transition over two metres.
+   for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){
+     const p=k+j*row+i*4+2
+     data[p]=Math.min(data[p],Math.max(0,(i*i+j*j-2)*32))
+   }
+ }
 }
 export const streetShader=`
  vec4 roadData=texture2D(roadField,tc);
@@ -98,15 +122,24 @@ export const streetShader=`
  float cart=smoothstep(.24,.30,roadData.a)*(1.-paved)*spread*roadData.b;
  cart*=smoothstep(.19,.76,traffic+.36*(trackNoise-.5));
  float groove=abs(abs(lat+.38*(thing-.5)+.44*(traffic-.5))-.79+.08*(trackNoise-.5));
- float track=(1.-smoothstep(.03,.24+trackWidth,groove))*cart;
- float lip=(1.-smoothstep(.02,.085+trackWidth,abs(groove-.17)))*cart;
+ // Ground compaction varies independently along the wheel paths.
+ float looseSoil=smoothstep(.27,.71,scuff+.33*(micro-.5));
+ float worn=cart*mix(.28+.72*looseSoil,1.,currentSurvey);
+ float track=(1.-smoothstep(.03,.24+trackWidth,groove))*worn;
+ float lip=(1.-smoothstep(.02,.085+trackWidth,abs(groove-.17)))*worn;
  vec3 dustRoad=mix(c*vec3(1.17,1.12,1.05),vec3(.25,.194,.131),.35)*(.78+.24*thing+.25*trackNoise+.15*grain+.38*tarChip);
  dustRoad*=1.+(.14*lip-.39*track)*smoothstep(.12,.58,scuff+.29*trackNoise);
  // Vary compaction independently of wheel direction.
  float packedSoil=(1.-currentSurvey)*(1.-paved);
  float damp=1.-smoothstep(.21,.56,.54*thing+.27*traffic+.19*trackNoise);
  dustRoad*=1.+packedSoil*(.58*tarChip+.32*(scuff-.5)-.34*damp);
- dustRoad=mix(dustRoad,garden,.26*cart*(1.-smoothstep(.15,.68,abs(lat)))*smoothstep(.36,.73,thing));
+ float crown=(1.-smoothstep(.12,.68,abs(lat+.32*(thing-.5))))*cart;
+ float grassBreak=smoothstep(.31,.71,thing+.28*(scuff-.5)+.28*(traffic-.5));
+ float medianWear=mix(crown*grassBreak*.56,.26*cart*(1.-smoothstep(.15,.68,abs(lat)))*smoothstep(.36,.73,thing),currentSurvey);
+ dustRoad=mix(dustRoad,garden,medianWear);
+ float shoulder=1.-smoothstep(-.12,.62,edgeM);
+ float tufts=smoothstep(.39,.72,scuff+.38*(thing-.5)+.38*(micro-.5));
+ dustRoad=mix(dustRoad,garden,packedSoil*shoulder*tufts*.74);
  // Keep broad crop colour visible through the near grass grain. The
  // modern mask uses this channel for hard surfaces instead.
  vec3 fieldTone=mix(vec3(.054,.098,.025),vec3(.28,.199,.078),zmap.b);

@@ -419,11 +419,15 @@ export function villageGround(maps,mask){
  // Dry gravel grades into wet silt at the water surface.
  float bankHeight=max(vWaterMargin.y,vWaterMargin.x);
  float highWater=bankHeight+.74*(thing-.5)+.48*(scuff-.5)+.26*(micro-.5);
- float silt=(1.-smoothstep(.06,.84,highWater))*(1.-currentSurvey);
+ float silt=(1.-smoothstep(.08,1.12,highWater))*(1.-currentSurvey);
  silt*=.22+.78*smoothstep(.26,.61,layer(xz*.43)+.27*(scuff-.5));
  float drying=smoothstep(-.08,.52,highWater);
  vec3 shingle=mix(c*vec3(.63,.49,.37),e*.7,smoothstep(.3,.74,scuff+.16*slope));
  garden=mix(garden,shingle*(.44+.56*drying)*(.7+.62*thing),silt);
+ // Ground above the gravel line alternates between exposed soil and turf.
+ float shelf=(1.-smoothstep(.45,2.35,highWater))*smoothstep(.04,.62,highWater);
+ float scour=shelf*smoothstep(.36,.68,thing+.45*(scuff-.5)+.3*(micro-.5));
+ garden=mix(garden,c*vec3(.78,.62,.48),scour*.67*(1.-currentSurvey));
  ${streetShader}
  farCol=mix(farCol,town,villageMix);
  diffuseColor.rgb=mix(closeup*(.63+.69*thing),farCol,vColor.b)*vColor.r;
@@ -431,6 +435,19 @@ export function villageGround(maps,mask){
  vec2 localST=(vec2(vWorldP.x*1.02802445-vWorldP.z*.01115528-717.96649,vWorldP.x*.01115528+vWorldP.z*1.02802445+1635.44136)+vec2(1000.,900.))/vec2(2000.,2304.);
  vec4 maskRoad=texture2D(roadField,localST);
  normal=normalize(mix(normal,normalize(mat3(viewMatrix)*vRawN),smoothstep(.22,.35,maskRoad.r)*(.67+.3*maskRoad.a)));
+ // Surface-gradient bump mapping in view space. Stay on the surveyed
+ // mesh and fade subpixel relief independently of its physical height.
+ float cartBed=smoothstep(.24,.30,roadData.a)*roadData.b*smoothstep(-.25,.18,edgeM);
+ float furrow=(1.-smoothstep(.035,.24,groove))*(.25+.75*looseSoil);
+ float rutHeight=cartBed*(.009*(1.-smoothstep(.018,.095,abs(groove-.18)))-.036*furrow);
+ float relief=rutHeight+.018*smoothstep(-.45,.25,edgeM)*(trackNoise-.5)
+   +(.038*(scuff-.5)+.021*(trackNoise-.5))*(silt+.4*scour);
+ vec3 dxView=dFdx(-vViewPosition), dzView=dFdy(-vViewPosition);
+ vec3 alongView=cross(dzView,normal), acrossView=cross(normal,dxView);
+ float jac=dot(dxView,alongView);
+ vec3 gradient=sign(jac)*(dFdx(relief)*alongView+dFdy(relief)*acrossView)/max(abs(jac),1.e-7);
+ float resolved=1.-smoothstep(.04,.23,length(fwidth(xz)));
+ normal=normalize(normal-clamp(gradient,vec3(-.38),vec3(.38))*packedSoil*resolved*villageMix);
  `)
  terrain.addEventListener('dispose',()=>turfStressMap.dispose())
  terrain.userData.currentSurvey={value:1}

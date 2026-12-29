@@ -64,6 +64,14 @@ In this assembly 47 houses have exposed horizontal courses. They now show corner
 
 The reviewer found the joints clearer at `new-turn`, `south-range` and `new-lane`, though the square cuts are too uniform beside Cigeľka. The eaves look lighter than the photograph. H174 keeps its clear wagon approach. At `new-lane` bright specks appeared left of the chimney where the shared roof had used a metal cap on the shingles. The reviewer compared the timber trim in the same view and found the glints reduced but still visible. The revised `south-range` and `new-turn` showed no new contact defects. These street captures use the offline visitor on the 33ad956a base before the shared terrain changes in bae9a4d4. They assess the construction only.
 
+### Exposed banks and road junctions
+
+Compared with 1a611342, the channel now has short bars of [river gravel](../../../../assets/ground/alluvium.js). Each section follows the transition from water to exposed ground on the survey mesh. The sampler reserves the same road, footway, crossing and yard clearances as the plants. Tests cover sloping and level water, extra vertices on the same reach, dry ground, submerged ground and an obstructed section. The 8,198 stones in this assembly are inferred. [R13](../../../../research/village/images.md#1944-to-1960) supports an irregular margin. It cannot verify individual stones or a precise 1955 water level.
+
+At `main`, the first pass made a stepped mark below the left bridge post. The independent reviewer saw the same defect. The two road segments gave different lateral coordinates at the join. The corrected field fades the grooves wherever that distance changes abruptly. The packed bed continues across the join. The reviewer confirmed that the stepped mark disappeared. The ruts and exposed soil shade the surface without altering the heights used by the walker.
+
+The independent reviewer compared `main`, `crossing`, `out-217`, `east-turn` and `new-turn` against 1a611342, then inspected the additional `bank-detail` angle. Deck landings remained seated. The wheel marks read more clearly, with some flecks on the right rut. Repeated upright reed tufts and the smoothly graded opposite bank are obvious at the closer angle. All 297 approaches were clear in 26,911 samples and 14,042 road probes found no conflicts. These checks leave the full visit score unchanged.
+
 ## What was built at 9482f12c
 
 The model uses L1 for **214 ordinary buildings** out of 245 candidate marks. All 214 resolve through the shared regional house builder. The six dedicated L3 states remain in the [target](target.md). No ordinary property meets the threshold for L2. See the [search area near St Sophia](../../../../places/sk/localities/zborov/discovery-1955.md#ordinary-properties-near-st-sophia).

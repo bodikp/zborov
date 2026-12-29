@@ -1,3 +1,4 @@
+import { bankStones, gravelStone } from '../assets/ground/alluvium.js';
 import { settlementCover, waterProfile } from '../assets/ground/settlement.js';
 import { fieldStrips } from '../assets/ground/strips.js';
 import test from 'node:test';
@@ -182,4 +183,35 @@ test('sloping water exposes banks inside the channel without planting submerged 
   assert.equal(sample(54,5).cover,undefined);
   assert.equal(sample(45,5).cover,undefined);
   assert.equal(sample(72,5).cover,undefined);
+});
+
+test('gravel lies at the exposed bank on both sides, independently of survey vertex spacing',()=>{
+  for(const grade of [0,.035]){
+    const reach=[[0,0,0],[0,80,80*grade]];
+    const dense=[[0,0,0],[0,20,20*grade],[0,20,20*grade],reach[1]];
+    const height=(x,z)=>grade*z+(Math.abs(x)-3)*.55;
+    const blocked=p=>Math.abs(p.z-40)<3+p.w;
+    const sample=(channel,surface=height)=>[...bankStones(channel,{
+      radius:6,shoreline:waterProfile(channel,6),height:surface,blocked
+    })];
+    const stones=sample(reach);
+    assert.deepEqual(sample(dense).map(s=>s.id),stones.map(s=>s.id));
+    assert.deepEqual(sample(reach,()=>-8),[]);
+    assert.deepEqual(sample(reach,()=>8),[]);
+    assert(stones.some(s=>s.x<0)&&stones.some(s=>s.x>0));
+    for(const s of stones){
+      assert(!blocked(s));
+      assert(s.y+s.h>grade*s.z&&s.rise<=.72);
+      const faces=[];
+      gravelStone({quad:(m,c,...points)=>faces.push(points.slice(0,4))},s,(...p)=>p,height);
+      assert.equal(faces.length,12);
+      for(const [i,[a,b,c]] of faces.entries()){
+        if(i%2===0)assert(a[1]<height(a[0],a[2])&&b[1]<height(b[0],b[2]));
+        else{
+          assert(c[1]>height(c[0],c[2]));
+          assert((b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2])>0);
+        }
+      }
+    }
+  }
 });

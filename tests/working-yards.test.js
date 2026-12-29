@@ -74,3 +74,24 @@ test('low bank cover still respects paths crossing the water reservation',()=>{
   assert(!groundBlocked(point))
   assert(groundBlocked({...point,z:0}))
 })
+
+test('intersecting dirt roads keep a packed bed without interpolating across unrelated wheel marks',async()=>{
+  const {roadField}=await import('../packages/world/roads.js')
+  const field=roadField()
+  const horizontal=[6,[[-20,0],[20,0]]],vertical=[5,[[0,-20],[0,20]]]
+  const pixel=(x,z)=>{
+    const i=4*((1350+z)*3000+1500+x)
+    return field.tex.image.data.slice(i,i+4)
+  }
+  for(const r of [[horizontal,vertical],[vertical,horizontal]]){
+    field.build({r},1955)
+    for(let i=-2;i<=1;i++)for(let j=-2;j<=1;j++){
+      const [edge,,wear,surface]=pixel(i,j)
+      assert(edge>76&&surface===83)
+      assert.equal(wear,0)
+    }
+    assert.equal(pixel(15,0)[2],255)
+    assert.equal(pixel(0,15)[2],255)
+  }
+  field.tex.dispose()
+})

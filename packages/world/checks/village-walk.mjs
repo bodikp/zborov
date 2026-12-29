@@ -1,3 +1,4 @@
+import {bankStones} from '../../../assets/ground/alluvium.js'
 import {roomPoint,places} from '../insideVillage.js'
 import {station,curbHeight} from '../roads.js'
 import {overlaps,roadSegments,spatial} from '../../../assets/architecture/sites.js'
@@ -75,6 +76,18 @@ for(let n of [1955,2026]){
    }
    if(!reeds)fail(n,'missing bank cover')
    console.log(n,'water samples',probes,'exposed',exposed,'eligible for reeds',reeds)
+   const height=(u,v)=>surveySurface(...at(u,v))
+   let deposits=0
+   for(const stone of bankStones(channel,{radius:channelRadius,height,shoreline,blocked:yards.groundBlocked})){
+     const {x,z,y,h}=stone
+     const {edge,rise}=shoreline(x,z,y)
+     if(!(edge<=0&&rise+h>0&&rise<=.72)||spans.some(b=>overlaps(b,stone))||
+       roads.some(r=>overlaps(r,stone))||footways.some(f=>overlaps(f,stone)))
+       fail(n,'misplaced bank stone',stone.id)
+     deposits++
+   }
+   if(!deposits)fail(n,'missing gravel on exposed banks')
+   console.log(n,'exposed bank stones',deposits)
    const drives=yards.access.filter(e=>e.drive)
    console.log(n,'modelled openings by width',Object.fromEntries(
      [...Map.groupBy(yards.access,e=>e.width)].map(([w,arr])=>[w,arr.length])),'wagon',drives.length)

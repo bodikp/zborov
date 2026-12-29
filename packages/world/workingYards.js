@@ -4,7 +4,8 @@ import {frame} from '../../assets/architecture/components.js'
 import {gardenShrub,kitchenRow} from '../../assets/vegetation/garden.js'
 import {lotPoint,spatial,overlaps,roadSegments} from '../../assets/architecture/sites.js'
 import {at,k,angle} from './atlas.js'
-import {channelRadius,noise,surveySurface} from './land.js'
+import {bankStones,gravelStone} from '../../assets/ground/alluvium.js'
+import {channelRadius,noise,surveySurface,shoreline} from './land.js'
 
 const grade=p=>surveySurface(...at(...p))
 // Plot boundaries are inferred. The same openings reserve the painted
@@ -53,6 +54,10 @@ export function fitYards({lots,doors,roads,reserved,layout,channel,batch,painter
       }
     }
   }
+  const height=(u,v)=>surveySurface(...at(u,v))
+  const point=(u,y,v)=>{const [x,z]=at(u,v);return [x,y,z]}
+  for(const stone of bankStones(channel,{radius:channelRadius,height,shoreline,blocked:yards.groundBlocked}))
+    gravelStone(batch,stone,point,height)
   const posts=new Set()
   for(const {id,l,r,w,x,z,a} of yards.rails){
     const tone=sample(id,'timber')<.5?0x735641:0x8d7459
