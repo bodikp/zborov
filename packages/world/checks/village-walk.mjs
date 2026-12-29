@@ -182,7 +182,17 @@ for(let n of [1955,2026]){
    for(const id of placed)if(!openings.has(id))fail(n,'missing approach',id)
    // Centreline collision misses a fence or planting bed clipping the
    // side of a gate. Check the entire reserved width including the toe.
-   const fixtures=spatial([...yards.rails,...yards.beds])
+   const fixtures=spatial([...yards.rails,...yards.beds,...yards.remains])
+   const tracks=roadSegments([...layout.r,...layout.footways]).map(r=>({...r,d:r.d/.85}))
+   for(const wall of yards.remains){
+     const full={...wall,w:wall.w+1.3,d:wall.d+1.3}
+     if(tracks.some(r=>overlaps(full,r)))fail(n,'wall rubble in track',wall.id)
+     if(groves.some(([x,z])=>overlaps(wall,{x,z,w:.55,d:.55,a:0})))fail(n,'trunk in wall',wall.id)
+     if([...accepted,...yards.beds,...yards.rails].some(p=>overlaps(wall,p)))fail(n,'overlapping wall',wall.id)
+     const [x,z]=at(wall.x,wall.z)
+     if(!world.contact(x,support(x,z,0,n),z))fail(n,'missing wall collision',wall.id)
+   }
+   console.log(n,'wall bases',yards.remains.length)
    let checked=0,strips=0
    const blocked=new Set()
    for(const {id,points,unresolved,width,drive} of yards.access){

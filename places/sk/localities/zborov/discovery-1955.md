@@ -16,6 +16,8 @@ I inspected the black-and-white [TU Zvolen mosaic](https://mapy.tuzvo.sk/HOFM/?p
 
 [MP-079](https://gis.tuzvo.sk/?page_id=1226) describes a 0.5 m mosaic of 1940s and 1950s flights, mostly 1949 nationally. The flight-year overlay returned no year label in the 3.5 km or 14 km square centred on MP-171. I also checked the [flight overlay](https://mapy.tuzvo.sk/HOFM/?pcx=-255705&pcy=-1167870&player=orto1950cb&poverlays=rokSnimkovania) at widths of 5, 20 and 70 km in the same grid. The 5 km image was empty. The wider maps show 1955 on a separate polygon to the north. No boundary or year label there assigns the centre to that flight. Labels on neighbouring polygons do not date Zborov. Record the local exposure year from the flight index before claiming temporal agreement. Check independent fixed points and changes to the river before measuring offsets.
 
+The [flight service](https://mapy.tuzvo.sk/HOFM/?player=orto1950cb&poverlays=rokSnimkovania) draws polygons with transparent fill, red boundaries and one label per part from the `rok` field. At 300 × 240 km centred on MP-171 (2,400 × 1,920 pixels), the 1955 labels still follow separate shapes north of the settlement. None identifies the centre. The national majority year does not settle this either.
+
 Historical orthophoto © GEODIS SLOVAKIA, s.r.o. Historical aerial photographs © Topografický ústav Banská Bystrica. TU Zvolen cites licence R-14586/2013/RVO. This is a viewing record. Resolve permitted use before distributing imagery or derived mapping. No pixels are included.
 
 ### Which 1955 sheets cover the marks
@@ -38,6 +40,14 @@ For a missing scan the authority directs enquiries to its customer centre. Speci
 The tile service declares EPSG:5514. The [model frame](survey.md) uses EPSG:8353. I checked the conversion with PROJ 9.6 and the inverse of the [Slovak JTSK03 correction grid](https://cdn.proj.org/sk_gku_JTSK03_to_JTSK.tif). MP-171 at (−255705, −1167870) in the tile frame shifts 0.766 m east and 0.461 m north. It falls at about (135.77, 99.54) in the local frame, whose v axis points south. The metre figures describe the coordinate operation. They do not measure photographic accuracy.
 
 At level 18 the northwest edge of column 130076, row 135483 is approximately (−238.58, −167.99) in local metres. A pixel spans 1.004327 m. In a two-by-two view starting there, the model puts St Sophia near pixel (239,168), the standing manor near (264,329) and the footbridge between (362,219) and (391,215). Use these as search positions. Canopy, deep shadows and the narrow crossing make independent edge checks difficult. The wider downstream crossing and the bend in the eastern road provide a second check. The fit remains provisional. Do not shift every roof by the grid correction alone.
+
+## Traces beside St Sophia
+
+In MP-079, level 19 row 270967, columns 260153–260154, St Sophia is near the join between the tiles. East of the church a narrow light band runs obliquely from about (17, −4) toward (74, −10). A second line roughly parallel to it runs from near the tower toward (51, 3). Several short marks join the two. Farther south a diagonal path crosses the open court. Dark vegetation obscures much of a possible return toward the river. Read the church end to within several metres at best. Roof displacement, shadow, demolition and the undated exposure limit registration.
+
+Two readers independently identified the long alignment and open court. The [1944 and 1960 photographs and written accounts](../../../../research/landmarks/rakoczi-manor.md#rákóczi-manor-in-1955) bracket several possible states. R13 shows tall walls in 1944. R14 does not reveal the entire ground behind the works. RK-02 and RK-04 place demolition in the 1950s. RK-03 places final clearance in the early 1960s. The publication date in RK-06 does not date its observation.
+
+The [1955 plan](../../../../worlds/sk/zborov/1955/placements.json) tests the partial clearance interpretation. Four short wall bases follow the northern trace and one follows the parallel line. Gaps keep the church entrance, crossing paths and court open. No cross walls, cellars, eastern return or direct junction with the church are asserted. The exact breaks, stonework, 0.76 m width and nominal 0.56 m height are conjectural. Set `wallBases[0].rise` to zero to test complete clearance. A dated ground view or demolition record could distinguish between the two. These fragments are separate from the 251 candidate roofs.
 
 ## What can be checked from the ground
 
@@ -156,7 +166,7 @@ To distinguish the two cases, I sampled the original [rectangles](../../../../wo
 | H131 | 12.11 m | 12% |
 | H224 | 12.61 m | 19% |
 
-The 10 cm and 5 cm grids agreed to within 0.1 percentage point. H58 requires a fresh check of the channel itself. At H131 and H224, the [assembly check](../../../../assets/architecture/sites.js) also flags a road. Check both edges against the sheet and its revision date before narrowing a mark to fit. Keep all six unresolved.
+The 10 cm and 5 cm grids agreed to within 0.1 percentage point. H58 requires a fresh check of the channel itself. At H131 and H224, the [assembly check](../../../../assets/architecture/sites.js) also flags a road. Check both edges against the sheet and its revision date before narrowing a mark to fit. At this stage all six were open. The [omission review](../../../../worlds/sk/zborov/1955/review.md#omitted-building-candidates) later counted H224 with the road. Five remain open.
 
 ## What the current visit actually contains
 

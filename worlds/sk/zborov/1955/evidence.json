@@ -58,7 +58,17 @@
     {
       "id": "R13",
       "use": "context",
-      "limits": "1944. Low houses and porches across the stream. No individual 1955 survival established."
+      "limits": "1944. Tall Rákóczi remains and low houses across the stream. No individual 1955 survival established."
+    },
+    {
+      "id": "RK-02",
+      "use": "support",
+      "limits": "Demolition in the 1950s. Exact clearance date and wall height unknown."
+    },
+    {
+      "id": "RK-03",
+      "use": "support",
+      "limits": "Final clearance in the early 1960s according to Švanda. Compare the earlier date range in RK-02."
     },
     {
       "id": "R14",

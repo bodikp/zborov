@@ -1,3 +1,4 @@
+import {wallBases,brokenMasonry} from '../../assets/architecture/wall-base.js'
 import {workingYards} from '../../assets/architecture/yards.js'
 import {sample} from '../../assets/architecture/resolve.js'
 import {frame} from '../../assets/architecture/components.js'
@@ -13,7 +14,8 @@ const grade=p=>surveySurface(...at(...p))
 export function fitYards({lots,doors,roads,reserved,layout,channel,batch,painter}){
   const banks=roadSegments([[2*channelRadius/.85,channel]]).map(q=>({...q,water:true}))
   const walks=roadSegments(layout.footways)
-  const yards=workingYards(lots,doors,roads,[...reserved,...banks],walks)
+  const remains=(layout.wallBases??[]).flatMap(wallBases)
+  const yards=workingYards(lots,doors,roads,[...reserved,...banks,...remains],walks)
   // The aerial supports rows and gaps, not individual species or crowns.
   const {planting}=layout
   for(const [i,[from,to,spacing,h]] of planting.rows.entries()){
@@ -31,6 +33,12 @@ export function fitYards({lots,doors,roads,reserved,layout,channel,batch,painter
   // Bridges, roads, plots and their approaches keep their clearances.
   const height=(u,v)=>surveySurface(...at(u,v))
   const point=(u,y,v)=>{const [x,z]=at(u,v);return [x,y,z]}
+  for(const wall of remains){
+    brokenMasonry(batch,wall,point,height)
+    const {x,z,a,w,d,rise}=wall
+    painter.frame(x,z,a,height(x,z))
+    painter.rect(0,rise/2-.15,0,w,rise+.3,d)
+  }
   const margin={radius:channelRadius,height,shoreline,blocked:yards.groundBlocked}
   for(const bed of bankShrubs(channel,margin))yards.beds.push(bed)
   for(const stone of bankStones(channel,margin))
@@ -68,5 +76,5 @@ export function fitYards({lots,doors,roads,reserved,layout,channel,batch,painter
     beds3D.push({x,y,z,point,id:b.id,form:b.form,options})
     gardenShrub(plant,b.id,b.form,options)
   }
-  return {...yards,beds3D,doors}
+  return {...yards,beds3D,doors,remains}
 }

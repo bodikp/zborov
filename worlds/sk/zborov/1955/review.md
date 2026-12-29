@@ -14,6 +14,14 @@ achieved:
 
 The target remains A2/R3/C3. Treat this as a working reconstruction. The historical mosaic supports the arrangement of the main groups, open ground and crossings. Its exposure year and registration remain unresolved. Neither a roof mark nor a plausible door establishes who lived there or what the façade looked like.
 
+### Rákóczi residence beside St Sophia
+
+At 5d22415e the church stood on open ground. The [aerial traces and clearance accounts](../../../../places/sk/localities/zborov/discovery-1955.md#traces-beside-st-sophia) support testing an intermediate state between bare ground and the two-storey ruin visible in R13. The world places five [broken wall bases](../../../../assets/architecture/wall-base.js) east of the tower pair. These are inferred site features, separate from the church model and from ordinary houses. The 1955 height and the survival of any one run remain unknown. The [placements](placements.json) also allow a cleared site by setting the rise to zero.
+
+The [village walk](../../../../packages/world/checks/village-walk.mjs) checks the masonry against buildings, planting, rails, routes and full-width approaches. Each run has one collision box. Loose stones beside the runs are small surface detail. The [component checks](../../../../tests/wall-base.test.js) cover cleared ground, rotation, uneven terrain and support between courses.
+
+Independent reviewer `visit55` compared `residence`, `residence-wall` and `residence-plan` at 640 × 400 in the visitor. The first pass resembled newly stacked masonry. The second broke up the upper courses and added chipped edges and fallen stones. The entrance, diagonal path and open court remain clear. The debris still follows the runs too regularly. On a flat datum the reviewer found support beneath all 221 raised stones. The nearest emitted vertex was 2.34 survey units from a registered track edge. All 304 approaches passed. These checks do not date the remains or resolve the 11 open roof marks.
+
 ### Cultivated strips at walking height
 
 At dab11f77 the ground colour followed broad passes in the [strip plan](../../../../assets/ground/strips.js). The foreground in `east-fields` still looked like patches of meadow. The [plant sampler](../../../../assets/ground/settlement.js) now uses the same long edge to vary blade height and the presence of compact seed heads across each pass. Spacing of 0.58–0.92 survey metres and variation along a pass are visual inferences. The aerial cannot resolve planting intervals, crop species or harvest stage.
