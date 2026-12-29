@@ -20,7 +20,7 @@ for(let n of [1955,2026]){
  const {accepted,reduced,roads}=estates[n]
  console.log(n,accepted.length,reduced,roads.length)
  if(n===1955){
-   const {architecture,layout}=estates[n]
+   const {architecture,layout,yards}=estates[n]
    const candidates=new Set(layout.b.map(([id])=>id))
    const placed=new Set(accepted.map(p=>p.id))
    const modeled=new Set(architecture.filter(h=>h.year===n&&h.template).map(h=>h.id))
@@ -28,9 +28,29 @@ for(let n of [1955,2026]){
      fail(n,'duplicate or incomplete building record')
    for(const id of placed)if(!candidates.has(id)||!modeled.has(id))fail(n,'missing placement or template',id)
    for(const id of [...modeled,...Object.keys(layout.fits)])if(!placed.has(id))fail(n,'unplaced fit',id)
+   const openings=new Set(yards.access.map(e=>e.id))
+   for(const id of placed)if(!openings.has(id))fail(n,'missing approach',id)
+   let checked=0
+   const blocked=new Set()
+   for(const {id,points,unresolved} of yards.access){
+     if(unresolved)fail(n,'unresolved approach',id)
+     for(let j=1;j<points.length;j++){
+       const [a,b]=points[j-1],[u,v]=points[j]
+       const length=Math.hypot(u-a,v-b),count=Math.ceil(length/.24)
+       for(let i=0;i<=count;i++){
+         // The walking body may stop against the doorstep itself.
+         if(j===1&&i*length/count<.45)continue
+         const [x,z]=at(a+(u-a)*i/count,b+(v-b)*i/count)
+         checked++
+         if(world.contact(x,support(x,z,0,n),z))blocked.add(id)
+       }
+     }
+   }
+   console.log(n,'approaches',yards.access.length,'samples',checked,'blocked',blocked.size)
+   if(blocked.size)fail(n,'blocked approaches',[...blocked])
    const omitted=[...candidates].filter(id=>!placed.has(id))
    console.log(n,'template properties',modeled.size,'omitted',omitted.length,omitted.join(','))
-   if(omitted.length>35)fail(n,'more unresolved sites than the reviewed baseline')
+   if(omitted.length>31)fail(n,'more unresolved sites than the reviewed baseline')
  }
  for(let b of bridges.filter(o=>o.year===n))for(let sign of [-1,1]){
     const length=b.len+1.8,dx=b.cos*sign,dz=-b.sin*sign,x=b.x-dx*length/2,z=b.z-dz*length/2

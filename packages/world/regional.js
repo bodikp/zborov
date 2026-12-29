@@ -274,7 +274,7 @@ export function regionalBuilder(batch,records,roads,P,free,network){
     return {surface,pitchedSoffit,walls,flash,loftDoor,entry,house:h,chimney:h.parts.chimney,garden:selected};
   }
 
-  function historical(p,id,eave,base,fit){
+  function historical(p,id,eave,base,fit,doors,layout,orient){
     const t=entranceBearing(p,roads);
     let turn=Math.round(t/(Math.PI/2))*Math.PI/2;
     // Both end-on entrances and access from a long courtyard occur in the
@@ -283,10 +283,30 @@ export function regionalBuilder(batch,records,roads,P,free,network){
       const shortFront=abs(sin(turn))>.5?p.d<p.w*.72:p.w<p.d*.72;
       if(shortFront)turn+=(sin(t-turn)<0?-1:1)*Math.PI/2;
     }
-    const c=cos(turn),s=sin(turn);
-    const end=abs(s)>.5,width=end?p.d:p.w,depth=end?p.w:p.d;
-    const h=resolveProperty({id,year:1955,width,depth,eave},{changes:renovations.get(id),...fit});
+    const end=abs(sin(turn))>.5;
+    let h=resolveProperty({id,year:1955,width:end?p.d:p.w,depth:end?p.w:p.d,eave},{changes:renovations.get(id),...fit});
     if(!h)return false;
+    let front=orient(p,id,turn,h);
+    if(front==null&&!fit?.template&&!h.parts.service&&layout.endEntry){
+      // Two tight side yards leave no approach. Try the short end with a
+      // courtyard recipe that carries its door on the primary elevation.
+      const yaw=p.w>p.d?(sin(t)>0?1:-1)*Math.PI/2:cos(t)>0?0:Math.PI;
+      const alternate=resolveProperty({id,year:1955,width:min(p.w,p.d),depth:max(p.w,p.d),eave},{template:layout.endEntry});
+      const face=orient(p,id,yaw,alternate);
+      if(face!=null&&h.template!==alternate.template){front=face;h=alternate}
+    }
+    turn=front??turn;
+    const {width,depth}=h;
+    const c=cos(turn),s=sin(turn);
+    // Sample finish condition independently of shape and use. The palette
+    // belongs to this dated settlement, never the canonical library model.
+    const pick=(colors,key)=>colors[Math.floor(sample(id,key)*colors.length)];
+    if(h.parts.wall==='joinery'&&fit?.paint==null&&layout.timber){
+      h.wallTone=pick(layout.timber,'wall-age');h.origin.wallTone='inferred/timber';
+    }
+    if(h.parts.material==='shake'&&layout.shake){
+      h.tone=pick(layout.shake,'roof-age');h.origin.tone='inferred/shake';
+    }
     const point=(x,y,z)=>P.xyz(c*x+s*z,y,c*z-s*x);
     const clear=(transform,x,w,d)=>{
       const [u,,v]=transform(x,0,d/2),[U,,V]=transform(x,0,d/2+1);
@@ -294,7 +314,9 @@ export function regionalBuilder(batch,records,roads,P,free,network){
       return free({x:p.x+cos(a)*u+sin(a)*v,z:p.z-sin(a)*u+cos(a)*v,
         w,d,a:a+Math.atan2(U-u,V-v)},id);
     };
-    const result=placeHouse(batch,h,{point,terrain:H,height:eave,floor:base,clear});
+    const onEntrance=({toe,out,drive})=>doors?.push({id,drive,
+      toe:grid(toe[0],toe[2]),out:grid(out[0],out[2])});
+    const result=placeHouse(batch,h,{point,terrain:H,height:eave,floor:base,clear,onEntrance});
     P.rect(0,(eave+base)/2,0,p.w,eave-base,p.d);
     records.push({...h,fit:'inferred',outline:'historic layout',profile:'template',
       entrance:result.entrance?.point,camera:sight((x,y,z)=>point(x,y,z+depth/2),width,eave+result.rise)});

@@ -1,0 +1,51 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {workingYards,entrySide} from '../assets/architecture/yards.js'
+import {lotPoint,overlaps,roadSegments,settleSites} from '../assets/architecture/sites.js'
+
+test('an inferred fit remains inside its original mark and behind prior accepted lots',()=>{
+  const rows=[['near',0,0,12,6,0],['other',-13,0,10,6,0]]
+  const reserved=[{x:6,z:0,w:3,d:8,a:0}]
+  const strict=settleSites(rows,{reserved,surveyed:false})
+  assert.deepEqual(strict.lots.map(p=>p.id),['other'])
+  const {lots,reduced}=settleSites(rows,{reserved,surveyed:false,fitEdges:true})
+  assert.equal(reduced,1)
+  assert.deepEqual(lots[0],strict.lots[0])
+  assert.equal(lots[1].id,'near')
+  assert(Math.abs(lots[1].x)+lots[1].w/2<=6)
+  assert(!overlaps(...lots)&&!overlaps(lots[1],reserved[0]))
+})
+
+test('openings drive paths, boundary gaps and planting exclusions together',()=>{
+  const lots=[{x:0,z:0,w:15,d:7,a:0,id:'range'}]
+  const roads=roadSegments([[4,[[-25,12],[25,12]]]])
+  const doors=[{id:'range',toe:[0,3.7],out:[0,4.7],drive:true}]
+  const yards=workingYards(lots,doors,roads)
+  assert.equal(yards.access.length,1)
+  const [route]=yards.access
+  assert.equal(route.width,2.4)
+  assert.deepEqual(route.points.at(-1),[0,12])
+  assert(yards.rails.length&&yards.beds.length)
+  for(const q of [...yards.rails,...yards.beds,...yards.trees]){
+    assert(!overlaps(q,{x:0,z:8,w:2.4,d:8,a:0}))
+    assert(!overlaps(q,lots[0]))
+    assert(!overlaps(q,roads[0]))
+  }
+  for(const rail of yards.rails){
+    const end=lotPoint(rail,rail.w/2,0)
+    assert(Math.hypot(...end.map((v,i)=>v-rail.r[i]))<1e-8)
+  }
+})
+
+test('access can turn around a range, never through a water reservation',()=>{
+  const lot={id:'barn',x:0,z:0,w:8,d:6,a:0}
+  const door={id:'barn',toe:[0,3.4],out:[0,4.4]}
+  const roads=roadSegments([[4,[[-18,-14],[18,-14]]]])
+  const route=workingYards([lot],[door],roads).access[0]
+  assert(!route.unresolved&&route.points.length>=4)
+  const water={x:0,z:-9,w:300,d:4,a:0}
+  assert(workingYards([lot],[door],roads,[water]).access[0].unresolved)
+  const adjacent={x:0,z:5,w:9,d:3,a:0}
+  const choose=entrySide([lot],[adjacent])
+  assert.equal(choose(lot,'barn',0,{width:8,depth:6,parts:{}}),Math.PI)
+})

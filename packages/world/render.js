@@ -272,9 +272,9 @@ export async function world(R,scene,assets,small,shared,settings){
    // terraces and western approaches. The castle is in a separate frame.
    const [u,v]=grid(p.x,p.z)
    const surveyed=u>=-988&&u<-988+13*153.6&&v>=-868&&v<-868+15*153.6
-   const modern=active||n===2026&&!plate&&opts?.enabled&&opts.scope==='street'&&surveyed
-   settings.streetRange=modern&&opts.lighting?Math.max(0,H(p.x,p.z)+55-p.y):0
-   if(modern&&!maps.streetPack){
+   const streetView=active||!plate&&opts?.enabled&&opts.scope==='street'&&surveyed
+   settings.streetRange=streetView&&opts.lighting?Math.max(0,H(p.x,p.z)+55-p.y):0
+   if(streetView&&!maps.streetPack){
      const loader=new T.TextureLoader()
      maps.streetPack=loader.load('street/grain.png',tex=>{
        tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=4
@@ -284,12 +284,12 @@ export async function world(R,scene,assets,small,shared,settings){
        tex.colorSpace=T.SRGBColorSpace;tex.wrapS=T.RepeatWrapping;redraw()
      })
    }
-   sky.material.uniforms.sky.value=modern&&opts.lighting&&maps.streetSky?.image?maps.streetSky:maps.sky
-   ground.userData.streetFinish.value.set(modern&&opts.materials&&maps.streetReady?1:0,opts?.scope==='pilot'?1:0)
+   sky.material.uniforms.sky.value=streetView&&opts.lighting&&maps.streetSky?.image?maps.streetSky:maps.sky
+   ground.userData.streetFinish.value.set(streetView&&opts.materials&&maps.streetReady?1:0,opts?.scope==='pilot'?1:0)
    sky.position.copy(p)
    const radius=Math.hypot(p.x,p.z)
    scene.fog.density=.00098-.00059*sm(210,1080,radius)
-   const remote=modern||p.z<-700&&p.x>110
+   const remote=streetView||p.z<-700&&p.x>110
    if(!remote&&sun.target.position.lengthSq()>1||remote&&sun.target.position.distanceToSquared(p)>47*47){
      const dir=sun.position.clone().sub(sun.target.position)
      focus(remote?snapSun(p,dir,236,sun.shadow.mapSize.x).toArray():[0,0,0])
@@ -331,9 +331,9 @@ export async function world(R,scene,assets,small,shared,settings){
    fill.position.copy(p);fill.position.y+=.17
    fill.intensity=light.fill
    if(n===2026&&p.z< -1250&&!plate)roomGlow(p,lamp,fill)
-   const nearStreet=n===2026&&!plate&&modern&&!inspection&&!settings.original&&settings.reflections&&
+   const nearStreet=!plate&&streetView&&!inspection&&!settings.original&&settings.reflections&&
      !town.street?.gpu?.info&&Math.abs(p.y-H(p.x,p.z))<12
-   windows.update(p,nearStreet,[currentPreset,treeSetting,opts?.edition,opts?.materials,
+   windows.update(p,nearStreet,[n,currentPreset,treeSetting,opts?.edition,opts?.materials,
      opts?.planting,village?.status,!!maps.streetSky?.image].join('/'))
    settings.windowProbe=windows.active
    // Never hide fitted rooms or trees when a label changes. The renderer

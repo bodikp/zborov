@@ -43,15 +43,15 @@ function railing({box,pane},x,y,z,w){
 function entrance(tool,p,x,z,w,ground,sill,top,garage,steps,modern){
   const {box,pane,quad}=tool;
   const h=min(top-sill-.21,garage?2.41:2.14);
-  if(modern){
+  {
     // Keep the threshold, landing and passage clearances of the fitted bay.
     const leaf=tool.at(x,sill+h/2,z+(garage?.16:.115));
     const finish=sample(p.id,'joinery');
     const wood=finish<.24?0x48382d:finish<.54?0x825238:finish<.79?0x775c40:0x5b605b;
     const enamel=finish<.32?0xb2ad9e:finish<.7?0x875c40:0x62666a;
-    const timber=p.service&&p.wall==='joinery';
+    const timber=p.service&&p.wall==='joinery'||!modern&&garage;
     opening(leaf,{kind:timber?'timber':garage?'garage':'door',w,h,depth:.09,trim:p.surround==='plain'?p.returnTone:trim,surround:p.surround,
-      entryStyle:!garage&&!timber?entryStyle(p.id,p):undefined,frame:timber?0x6b4730:garage?enamel:wood,boards:garage||timber,folded:garage&&!timber,seed:p.id,x});
+      entryStyle:!modern&&!timber?'split':!garage&&!timber?entryStyle(p.id,p):undefined,frame:timber?0x6b4730:garage?enamel:wood,boards:garage||timber,folded:garage&&!timber,seed:p.id,x});
     if(timber){
       // The rising compression brace bears against the lower hinge rail.
       const height=h/2-.23,half=w/2-.07;
@@ -82,20 +82,6 @@ function entrance(tool,p,x,z,w,ground,sill,top,garage,steps,modern){
       }
     }
     box('ashlar',stone,x,sill-.029,z+.105,w+.17,.058,.22);
-  }else{
-    box('plain',p.frame==='white'?trim:iron,x,sill+h/2,z+.05,w+.16,h+.1,.096);
-    pane('joinery',garage?0x756354:0x633c28,x,sill+h/2,z+.105,w,h,.58);
-    if(garage){
-      pane('metal',iron,x,sill+h/2,z+.116,.044,h);
-      for(const f of [.18,.82])pane('metal',iron,x,sill+h*f,z+.118,w,.054);
-      if(p.wall==='joinery')for(let i of [-1,1])
-        quad('joinery',0x996c4a,[x,sill+h*.21,z+.125],[x,sill+h*.26,z+.125],
-          [x+i*w*.475,sill+h*.81,z+.125],[x+i*w*.475,sill+h*.76,z+.125]);
-    }else{
-      pane('glass',0x455662,x,sill+h*.72,z+.115,w*.64,h*.39,.57);
-      pane('joinery',0x88563a,x,sill+h*.29,z+.12,w*.68,h*.31);
-      box('metal',0xb99e74,x+w*.31,sill+h*.47,z+.14,.13,.033,.07);
-    }
   }
   for(let i=0;i<steps;i++){
     const height=(sill-ground)*(1-i/steps);
@@ -188,7 +174,7 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
   const p=house.parts,front=role==='front',side=role==='entry',detailed=front||side;
   const modern=house.year===2026;
   const tool=frame(batch,point),{box,pane}=tool;
-  const recessed=modern&&wallBottom!=null;
+  const recessed=wallBottom!=null;
   const holes=[],overhangs=[];
   const finish=sample(house.id,'plinth');
   const foot=finish<.33?0x85796e:finish<.65?0x9f9286:0x766d65;
@@ -198,7 +184,7 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
   const base=min(level-2.18,max(...terrain)+p.base);
   if(!recessed&&base>bottom)pane('ashlar',0x97816c,0,(base+bottom)/2,.016,length,base-bottom,.44);
   function finishWall(){
-    if(recessed)facade(tool,length,wallBottom,eave-.122,holes,{
+    if(recessed)facade(tool,length,wallBottom,modern?eave-.122:eave,holes,{
       wall:p.wall,color:house.wallTone,base,skirt:finish<.28?'courses':'ashlar',foot,
       exterior:true,grade:ground,overhangs,rake:!gutter,
       seed:house.id+'/'+role,detail:detailed,weatherSpacing:.58
@@ -266,22 +252,22 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
         if(entry||drive&&!door)door={x,z,sill,width,point:point(x,sill,z)};
         continue;
       }
-      const h= p.high?.81:min(1.45,level*.46);
+      const h=p.high?.81:min(modern?1.45:1.16+.2*sample(house.id,"sash-height"),level*.46);
       const y=min(limit-h/2-.28,max(g+.49,base+.34,level*.36-.2)+h/2+level*k+(p.high?.49:.1));
       if(y-h/2<g+.15)continue;
       const paired=front&&p.paired&&dx>2.35;
-      const w=paired?min(.83,dx*.35):min(p.shutters?dx-1.11:dx-.51,p.service?.82:1.37);
+      const w=paired?min(.83,dx*.35):min(p.shutters?dx-1.11:dx-.51,p.service?.82:modern?1.37:.9+.28*sample(house.id,"sash-width"));
       const seed=sample(house.id,role+'.window.'+j+'.'+k);
       for(const off of paired?[-.5,.5]:[0]){
         const u=x+off;
-        if(!modern){windowUnit(tool,p,u,y,z,w,h,seed,detailed);continue}
+        if(!modern&&!recessed){windowUnit(tool,p,u,y,z,w,h,seed,detailed);continue}
         // Cut through the rendered wall, never the survey collision prism.
         // A solid return bay or a second skin needs a surface-mounted reveal.
         const inset=recessed&&!projected&&!p.infill;
         const profile={bayKey:[k,j,off].join('/'),x:u,y,w,h,frame:p.frame,depth:inset?.135:.086,
           surround:p.surround,trim:p.surround==='plain'?(projected?p.accent??house.wallTone:house.wallTone):
             p.frame==='oak'?0xe0d5bd:trim,detail:detailed,seed:house.id+'/'+role,
-          lined:true,doubleGlazed:doubleGlazed(house),pleat:.032,blind:detailed&&seed<.19?.1+seed*2.4:0,
+          lined:true,doubleGlazed:doubleGlazed(house),pleat:.032,blind:modern&&detailed&&seed<.19?.1+seed*2.4:0,
           divisions:p.frame!=='six-light'&&w>1?[sample(house.id,'casement')<.48?.37:.5]:undefined,
           transom:detailed&&h>1.15&&sample(house.id,'transom')>.5,
           glass:seed>.5?0x52636c:0x38484d};

@@ -66,7 +66,7 @@ export function entranceBearing(p,roads){
 // Surveyed outlines stay fixed. For inferred settlements test each parcel
 // against previously accepted buildings and protected corridors. The
 // unmodified plan remains the clearance limit for porches and garden rails.
-export function settleSites(rows,{reserved=[],surveyed=true,include,shrink=[.76,.78]}={}){
+export function settleSites(rows,{reserved=[],surveyed=true,include,shrink=[.76,.78],fitEdges=false}={}){
  const index=spatial(reserved)
  const original=rows.map(([id,x,z,w,d,a,peak])=>({id,x,z,w,d,a,peak}))
  const collides=p=>index.hit(p,overlaps)
@@ -74,17 +74,33 @@ export function settleSites(rows,{reserved=[],surveyed=true,include,shrink=[.76,
    (surveyed||!original.some(o=>o.id!==id&&overlaps(p,o)))
  if(surveyed)for(const lot of original)index.add(lot)
  let reduced=0
- const lots=[]
+ const lots=[],deferred=[]
  for(const source of original){
    if(include&&!include(source.x,source.z))continue
    let lot=source
    if(!surveyed&&collides(lot)){
      lot={...source,w:source.w*shrink[0],d:source.d*shrink[1]}
-     if(collides(lot))continue
+     if(collides(lot)){if(fitEdges)deferred.push(source);continue}
      reduced++
    }
    if(!surveyed)index.add(lot)
    lots.push(lot)
+ }
+ // A roof mark may include a lean-to or shadow on just one edge.
+ // Keep the reduced box wholly within the observed envelope. Fit these
+ // last so a hypothesis can never displace a previously accepted site.
+ for(const p of deferred){
+   const w=p.w*shrink[0],d=p.d*shrink[1]
+   const offsets=[]
+   for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){
+     const u=i*(p.w-w)/4,v=j*(p.d-d)/4
+     offsets.push({u,v,r:hypot(u,v)})
+   }
+   for(const {u,v} of offsets.sort((a,b)=>a.r-b.r)){
+     const [x,z]=lotPoint(p,u,v),lot={...p,x,z,w,d}
+     if(collides(lot))continue
+     lots.push(lot);index.add(lot);reduced++;break
+   }
  }
  return {lots,collides,free,reduced}
 }

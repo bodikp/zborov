@@ -1,3 +1,6 @@
+import {streamSurface} from '../../assets/materials/stream.js'
+import {entrySide} from '../../assets/architecture/yards.js'
+import {fitYards} from './workingYards.js'
 import {inferService} from '../../assets/architecture/resolve.js'
 import {partyGables} from './geo/terraces.js'
 import {simpleBuilding} from '../../assets/architecture/simple-building.js'
@@ -5,7 +8,7 @@ import {roofPatch} from '../../assets/architecture/components.js'
 import {fronts} from './geo/fronts.js'
 import {wayside} from '../../assets/architecture/wayside.js'
 import {construction} from '../../assets/architecture/batch.js'
-import {coverings} from '../../assets/architecture/catalog.js'
+import {familyById,coverings} from '../../assets/architecture/catalog.js'
 import {propertyNetwork,paintCourts} from './propertyNetwork.js'
 import {regionalBuilder} from './regional.js'
 import {streetLayer} from './streetLayer.js'
@@ -51,15 +54,27 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
  // The shore is cut into the survey. This strip intersects the banks below the bridges.
  root.world(0,0,0,0)
  let last
+ const arc=[0]
  for(let i=0;i<channel.length;i++){
    let [a,b]=channel[max(i-1,0)],[c,d]=channel[min(i+1,channel.length-1)],[x,z,y]=channel[i]
    let w=7.5/hypot(d-b,c-a)
    let sides=[-1,1].map(s=>{let [u,v]=at(x+s*(d-b)*w,z-s*(c-a)*w);return [u,y-475,v]})
    if(last)root.quad('metal',0x487572,last[0],last[1],sides[1],sides[0],.95)
+   if(i)arc.push(arc[i-1]+hypot(x-a,z-b))
    last=sides
  }
  root.finish()
- for(const item of bank.children){item.material.roughness=.28;item.castShadow=false}
+ for(const item of bank.children){
+   const uv=item.geometry.attributes.uv
+   for(let i=1;i<arc.length;i++){
+     const j=(i-1)*4
+     uv.setXY(j,0,arc[i-1]);uv.setXY(j+1,1,arc[i-1])
+     uv.setXY(j+2,1,arc[i]);uv.setXY(j+3,0,arc[i])
+   }
+   item.material.map=null
+   item.material.roughness=.28;item.castShadow=false
+   streamSurface(item.material)
+ }
  function make(year){
   let now=year===2026,layout=now?modern:old,parent=group(scene),local=group(parent),gardens=group(parent),layer=[group(parent),group(parent),group(parent)]
   const crossings=now?spans:layout.crossings
@@ -114,10 +129,12 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
     const p=properties.get(row[0])
     return p?[p.id,p.x,p.z,p.w,p.d,p.a,p.eave+p.rise]:row
   })}
+  const exclusion=now?noBuild:[...noBuild,...roadSegments([[15/.85,channel]])]
   const {lots,collides,free,reduced}=settleSites(layout.b,{
-    reserved:[...noBuild,...roads],surveyed:now,include:now&&maps.study?.include
+    reserved:[...exclusion,...roads],surveyed:now,fitEdges:!now,include:now&&maps.study?.include
   })
-  const architecture=[],regionalBatch=construction(),streetNumbers=new Set()
+  const orient=now?null:entrySide(lots,exclusion)
+  const doors=[],architecture=[],regionalBatch=construction(),streetNumbers=new Set()
   const network=currentStreet?propertyNetwork(layout,regionalBatch,fences,maps.recordPaving):null
   const regional=maps.study?null:regionalBuilder(regionalBatch,architecture,roads,building,free,network)
   // Resolve height independently of footprint order. A roof continuing
@@ -166,7 +183,8 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
     if(currentStreet&&coveredBy.has(id))p.coveredBy=coveredBy.get(id)
     accepted.push({...p,id})
     const [X,Z]=at(x,z),floor=H(X,Z),b=building.block
-    let barn=now?ht<3.5:inferService(w,d,seed>.84)
+    const fit=layout.fits?.[id]
+    let barn=now?ht<3.5:fit?.template?familyById.get(fit.template).kind==='service':inferService(w,d,seed>.84)
     let e=barn?2.84:3.48+seed*.67
     let rise=d*(barn?.39:.55)
     let wood=barn||!now&&seed<.16,face=wood?0x815e3f:amber[~~(seed*amber.length)]
@@ -275,19 +293,10 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
       if(assembly&&!common)assembly.house=skin.house
       continue
     }
-    if(!regional?.historical(p,id,e,base,layout.fits?.[id]))
+    if(!regional?.historical(p,id,e,base,fit,doors,layout,orient))
       simpleBuilding(building,fine,{w,d,e,base,rise,wood,face,tile,tone,barn,detail,seed})
-    if(detail&&seed>.4){
-     for(const s of [-1,1]){
-      let z1=(d/2+1.6)*s
-      let rail={x:x+sin(a)*z1,z:z+cos(a)*z1,w:w-.85,d:.15,a}
-      if(collides(rail)||layout.b.some(([,x,z,w,d,a])=>overlaps(rail,{x,z,w,d,a})))continue
-      fine.rect(0,.44,z1,w-.85,1.05,.1)
-      for(let i=-2;i<=2;i++)fine.block('oak',0x83694e,i*(w-1)/4,.43,z1,.12,1.3,.12)
-      for(let y of [.38,.81])fine.block('oak',0x765335,0,y,z1,w-.94,.1,.084)
-     }
-    }
   }
+  const yards=!now&&!maps.study?fitYards({lots:accepted,doors,roads,reserved:noBuild,layout,channel,batch:regionalBatch,painter:fine}):null
   // Keep world-space texture coordinates continuous across the join.
   // The main finish can be resolved after its neighbours in layout.b.
   for(const {faces,house,wings} of joinedRoofs.values()){
@@ -333,14 +342,15 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
    if(now&&x>447&&x<583&&z> -50&&z<65&&z> -44-(x-510)*.38&&z<51-(x-453)*.26)return
    const span=Math.max(clearance,now&&x>207?1.74:0),root={x,z,w:span,d:span,a:0}
    const omitted=!!span&&collides(root)||currentStreet&&(obstructs([x,z],.42)||network.blocked([x,z],.45))
-   if(omitted)return
+   if(omitted||yards&&span&&yards.blocked(root))return
    const [u,v]=at(x,z)
    treeData[i%3].push([u,H(u,v)-.31,v,h])
    groves.push([x,z,h])
   }
   if(now){detailStreet(maps,local,fences,tree);tree(43.3,10.2,12.6,1);tree(36.5,9.35,8.41,2);tree(45,15.3,11,0);tree(37.3,13.6,9.2,1);tree(31.6,12.1,7.3,0);tree(34.6,6.74,7.95,2);tree(46.62,-7.2,4.1,0);tree(38.71,-7.72,4.72,0)}
+  for(const {x,z,height} of yards?.trees??[])tree(x,z,height,groves.length)
   let fixed=[[-37,137,12],[-32,187,13],[4,195,16],[46,145,12],[57,185,11],[84,36,9],[16,-30,11],[27,-55,9],[112,-320,9],[56,-328,11],[131,-323,9],[26,121,9],[78,107,13],[87,129,8]]
-  for(let [x,z,h]of fixed)tree(x,z,h,groves.length,2)
+  for(let [x,z,h]of layout.planting?.trees??fixed)tree(x,z,h,groves.length,2)
   for(let i=0;i<(now?canopy.length:2000);i+=now?3:1){
     let [x,z,h]=now?canopy[i]:[hash(i,41)*936-467,hash(i,443)*1376-608,4.4+hash(291,i)*9]
     if(x>-41&&x<128&&z>-54&&z<220||x>39&&x<119&&z>-380&&z< -310)continue
@@ -388,7 +398,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
     }
     layer.castShadow=true;layer.receiveShadow=false;gardens.add(layer)
   }
-  estates[year]={network,recovered,architecture,accepted,groves,reduced,roads,layout,solids,fences}
+  estates[year]={yards,network,recovered,architecture,accepted,groves,reduced,roads,layout,solids,fences}
   // Use the rendered roof surfaces for flight, including the unusual spires.
   for(let g of [local,...layer])for(let child of g.children)
     if(/ · (ceramic|tile|slate|metal)$/.test(child.name)||child.name.startsWith('Crossings'))roofs.push(child)
@@ -396,6 +406,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
     if(child.name.endsWith(' · metal'))roofs.push(child)
   let street
   if(!now&&typeof window!=='undefined'&&!maps.surveyOnly){
+   if(yards)street=streetLayer(local,[],gardens,treeData,refresh,null,regionalMeshes,[],yards.groundCover)
    // Historical shells have their own paint and roofs, with live light.
    const finishes=finishLibrary()
    layer.forEach((group,i)=>group.traverse(mesh=>{
@@ -426,7 +437,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
    }
   }
   registry.set(year,{solids,fences,roofs,walkingHeight:network?.walkingHeight})
-  return {parent,local,gardens,layer,layout,accepted,groves,street,currentStreet}
+  return {parent,local,gardens,layer,yards,layout,accepted,groves,street,currentStreet}
  }
  const periods=datedSettlement(year=>year===1680?null:make(year),(item,year)=>{
    bank.visible=!!item
@@ -447,7 +458,7 @@ export function groundPaint(){
  map.flipY=false;map.anisotropy=4
  function clear(){roads.clear();g.setTransform(1,0,0,1,0,0);g.fillStyle='#000000';g.fillRect(0,0,2000,2304);map.needsUpdate=true}
  clear()
- function paint({layout,accepted,groves,currentStreet},year){
+ function paint({layout,accepted,groves,currentStreet,yards},year){
   clear();g.setTransform(1,0,0,1,1000,900)
   g.fillStyle='#000031';g.fillRect(-1000,-900,2000,2304)
   if(year===2026){
@@ -473,7 +484,8 @@ export function groundPaint(){
    g.fillStyle='#00d92d';g.shadowColor='#00d922';g.shadowBlur=6;g.fillRect(-p.w/2-.5,-p.d/2-.5,p.w+1,p.d+1);g.restore()
   }
   if(currentStreet)paintCourts(g)
-  roads.build(layout,year)
+  const paths=yards?.access.filter(e=>!e.unresolved).map(e=>[e.width,e.points])
+  roads.build(paths?{r:[...layout.r,...layout.footways,...paths]}:layout,year)
   map.needsUpdate=true
  }
  return {map,road:roads.tex,paint,clear}
