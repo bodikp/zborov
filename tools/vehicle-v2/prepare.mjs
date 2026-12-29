@@ -1,4 +1,5 @@
 // Prepare a standalone body for the standard Lab rig. No runtime photo dependencies.
+import {panels} from './panels.mjs';
 import * as T from 'three';
 
 const wheel=/^(Tyre|Wheel_(barrel|centre|chrome|dish|rim|spoke)|Hub_symbol)$/;
@@ -44,8 +45,8 @@ export function prepare(scene) {
         const track=x>0?.765:.776;
         joint='wheel:'+axle+':0.315:'+Math.sign(z)*track;
       }
-      if(name==='Wiper_arm'||name==='Wiper_blade')joint='Rear wiper:x:-1.6:-1.904:1.138:0';
-      emit(mat,joint,tri);
+      if(joint)emit(mat,joint,tri);
+      else panels(name,tri,(part,face)=>emit(mat,part,face));
     }
     geometry.dispose();
   });

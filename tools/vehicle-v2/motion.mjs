@@ -36,3 +36,24 @@ assert.equal(paint.color.getHexString(),'552266');
 kit.finish();
 assert.equal('#'+paint.color.getHexString(),kit.factory.paint);
 console.log([...state],kit.actions);
+for(const label of ['Front doors','Rear doors','Hatch','Bonnet']){
+  const links=body.children.filter(o=>o.userData.joint?.startsWith(label+':'));
+  assert.ok(links.length,label);
+  for(const t of [.25,.5,1,0]){
+    kit.set(label,t);
+    for(const o of links){
+      assert.ok(o.position.toArray().every(Number.isFinite));
+      assert.equal(o.position.length()>0,t>0);
+    }
+  }
+}
+if(process.argv[3]){
+  const {GLTFExporter}=await import('three/addons/exporters/GLTFExporter.js');
+  const {writeFileSync}=await import('node:fs');
+  globalThis.FileReader=class {async readAsArrayBuffer(blob){this.result=await blob.arrayBuffer();this.onloadend()}};
+  body.position.set(0,0,0);
+  for(const {joint} of wheels)joint.rotation.set(0,0,0);
+  for(const label of ['Front doors','Rear doors','Hatch','Bonnet'])kit.set(label,1);
+  const out=await new GLTFExporter().parseAsync(body,{binary:true});
+  writeFileSync(process.argv[3],new Uint8Array(out));
+}

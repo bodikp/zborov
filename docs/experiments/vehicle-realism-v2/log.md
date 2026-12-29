@@ -169,3 +169,19 @@ E06a 39 batches, 314820 triangles. All 721 samples had finite wheel transforms a
 ## E04o · Native check
 
 Rerender both original views at six samples and street 01, 100°, EV 1.5. Check the original masks before concluding that any Lab-sized gains hold at full resolution. Keep RGB error statistics on shared pixels and both outline counts.
+
+## E06b · Moving panels
+
+Split the evaluated GLB triangles along door, hatch and bonnet cuts without changing the parked positions. Exercise the same Lab equipment interface through four opening fractions. Export a diagnostic open GLB with `node tools/vehicle-v2/motion.mjs /tmp/v/golf.glb /tmp/open/golf.glb`. Reuse the E03b cameras. Inspect exposed edges, cavity depth, stray parts and hinge trajectories.
+
+## E05a · Second pose sensitivity check
+
+Native V2 N overlaps 97.64 / 97.49 / 96.47%. The excess area is larger than the V1 native control. Compare E03d contour adjustment on the new shape. Measure the actual projected wheel and grille shifts before deciding on a new pose.
+
+E05a overlap 98.36 / 97.82 / 96.69% but wheel RMS 2.07 / 2.17 / 2.83 px and worst paired lamp tip 2.8 px instead of 2.0. Keep E02a for geometry. E06b opens in Three and exports, but the raised bonnet exposes an empty bay, while the glass panels lack upper frames. Fix before motion acceptance.
+
+## E06c · Off-axis inspection
+
+Keep the reserved validation photo closed. Use the existing Cycles renderer with independent orbit cameras generated via `python tools/vehicle-v2/orbit.py /tmp/orbit.json`. Angles are azimuth from +X towards +Z and elevation above horizontal. Use `--open` for access. Render as E04k but omit cutout, use four samples and camera IDs such as az315-el10. Check both sides, head and tail, top, low and elevated obliques. These are inspection angles only and supply no additional ground truth.
+
+Engine support from [VW EA111 CBZB in Golf VI](https://commons.wikimedia.org/wiki/File:VW_EA111_1,2TSI_(Motorkennbuchstabe_CBZB).png), Mindax25, CC BY-SA 4.0, original SHA256 fb1dd92d44a0b9fa0ee843ba4ad30a0aac3514ca2f0ff9c4bc0fc95669cd2684. The [EA111 article](https://de.wikipedia.org/wiki/VW_EA111) identifies the Golf VI installation. Use the photographed engine layout for visual support only. The engine number and ancillaries of the Australian specimen are unverified.
