@@ -164,9 +164,15 @@ test('a current template has an open reveal, glazing and an enclosed lining in f
   const glass=group.getObjectByName('Regional · glazing');
   assert(glass?.material.transparent);
   assert.equal(glass.material.userData.windowPane,true);
-  const shader={fragmentShader:T.ShaderLib.physical.fragmentShader};
+  const shader={...T.ShaderLib.physical};
   glass.material.onBeforeCompile(shader);
-  assert.match(shader.fragmentShader,/totalSpecular\/max/);
+  assert.match(shader.vertexShader,/vInterfaces=glassInterfaces/);
+  assert.match(shader.fragmentShader,/gain\*totalSpecular/);
+  const counts=glass.geometry.attributes.glassInterfaces;
+  assert.equal(counts.count,glass.geometry.attributes.position.count);
+  assert.deepEqual(new Set(counts.array),new Set([1,4]));
+  for(let i=0;i<counts.count;i+=4)
+    for(let j=1;j<4;j++)assert.equal(counts.getX(i),counts.getX(i+j));
   assert.match(shader.fragmentShader,/#include <opaque_fragment>/);
   const pos=glass.geometry.attributes.position;
   const ray=(x,y,z,dx,dz)=>new T.Raycaster(new T.Vector3(x,y,z),new T.Vector3(dx,0,dz)).intersectObject(group);
@@ -387,3 +393,22 @@ test('survey cuts and modern template overrides share the metric roof finish',()
   assert.doesNotMatch(shader(batch.finish(new T.Group(),library),'clay'),/slopeM/);
   library.dispose();
 });
+
+test('dated glazing and the final frame select the reflection model without changing geometry',()=>{
+  const profiles=[];
+  for(const values of [{},{doubleGlazed:false},{frame:'six-light'},{frame:'six-light',doubleGlazed:true}]){
+    const house=resolveHouse({template:'veranda',width:11,depth:9},{year:2026,id:'pair',
+      changes:[{from:2012,source:'fixture',values}]});
+    const batch=construction();
+    buildHouse(batch,house);
+    const group=batch.finish(new T.Group());
+    const {glassInterfaces,position}=group.getObjectByName('Regional · glazing').geometry.attributes;
+    assert.equal(glassInterfaces.array.includes(4),values.doubleGlazed??(values.frame!=='six-light'));
+    assert(glassInterfaces.array.includes(1),'door light retains its original glass');
+    if(Object.hasOwn(values,'doubleGlazed'))assert.equal(house.origin.doubleGlazed,'fixture');
+    profiles.push(position.array);
+    group.children.forEach(m=>{m.material.dispose();m.geometry.dispose()});
+  }
+  assert.deepEqual(profiles[0],profiles[1]);
+  assert.deepEqual(profiles[2],profiles[3]);
+})

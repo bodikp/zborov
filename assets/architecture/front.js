@@ -1,5 +1,5 @@
 import {frame,facade,opening,downpipe,balustrade} from './components.js';
-import {sample} from './resolve.js';
+import {sample,doubleGlazed} from './resolve.js';
 
 const {min,max,floor,ceil}=Math;
 const iron=0x45403b,stone=0xb7aa97,trim=0xefebd9;
@@ -295,7 +295,7 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
         const inset=recessed&&!projected&&!p.infill;
         const profile={bayKey:[k,j,off].join('/'),x:u,y,w,h,frame:p.frame,depth:inset?.135:.086,
           trim:p.frame==='oak'?0xe0d5bd:trim,detail:detailed,seed:house.id+'/'+role,
-          lined:true,pleat:.032,blind:detailed&&seed<.19?.1+seed*2.4:0,
+          lined:true,doubleGlazed:doubleGlazed(house),pleat:.032,blind:detailed&&seed<.19?.1+seed*2.4:0,
           divisions:p.frame!=='six-light'&&w>1?[sample(house.id,'casement')<.48?.37:.5]:undefined,
           transom:detailed&&h>1.15&&sample(house.id,'transom')>.5,
           glass:seed>.5?0x52636c:0x38484d};

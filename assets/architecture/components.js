@@ -133,7 +133,7 @@ export function opening(t,o){
           o.lined?[fold(i),fold(i+1),fold(i+1)*.67,fold(i)*.67]:.75);
       }
     }
-    t.pane('glazing',0x78919e,0,0,-depth,w,h);
+    t.pane('glazing',0x78919e,0,0,-depth,w,h,1,o.doubleGlazed?4:1);
     for(const k of [-1,1]){
       t.box('plain',0x282a27,k*(x-.06),0,-depth+.012,.013,h-.1,.016);
       t.box('plain',0x282a27,0,k*(y-.06),-depth+.012,w-.1,.013,.016);

@@ -8,6 +8,12 @@ export function sample(id,part){
   return ((h^(h>>>15))>>>0)/4294967296;
 }
 
+// Apply the default after a surveyed façade has supplied its final frame.
+// An explicit dated glazing record takes precedence over the inference.
+export function doubleGlazed({year,parts}){
+  return year===2026&&(parts.doubleGlazed??(parts.frame!=='six-light'));
+}
+
 export function resolveHouse({template,width,depth},{id='study',year,changes=[],sampledTone}={}){
   const model=familyById.get(template);
   if(!model)throw RangeError('Unknown template '+template);
@@ -18,6 +24,7 @@ export function resolveHouse({template,width,depth},{id='study',year,changes=[],
   const origin=Object.fromEntries(Object.keys(p).map(key=>[key,'template/'+template]));
   const fixed=new Set();
   const option=(key,v)=>{
+    if(key==='doubleGlazed')return typeof v==='boolean';
     if(!p.study)return false;
     if(key==='pitch')return Number.isFinite(v)&&v>=.4&&v<=1.1;
     if(key==='clip')return p.study==='end'&&Number.isFinite(v)&&v>=0&&v<=.45;
