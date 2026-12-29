@@ -153,6 +153,35 @@ function balconyDeck(t,w,metal){
   }
 }
 
+function bayLayout(p,length,front,side,clear){
+  const target=front?p.bays:min(8,max(1,floor(length/3)));
+  const bays=min(target,max(1,floor(length/(p.shutters?2.28:1.77))));
+  const dx=length/bays;
+  let index=p.entry==='left'?0:p.entry==='right'?bays-1:floor(bays/2);
+  const garage=front&&p.garage&&(p.service||bays>1);
+  if(garage&&!p.service)index=max(1,index);
+  const canProject=(front||side)&&clear(0,length,1.45);
+  const projection=p.projection==='lobby'?side:front&&p.projection;
+  const projIndex=p.projection==='left'?0:p.projection==='right'?bays-1:index;
+  return {bays,dx,index,garage,canProject,projection,projIndex};
+}
+
+// Plan the sill against the original terrain before fitting a single-storey
+// roof. Use the same bay, projection, steps and width as the emitted door.
+export function fitEntry(p,{length,eave,terrain,clear,fitThreshold}){
+  if(length<1.85||p.levels!==1||p.service||p.entry==='side'||p.garage||p.passage)return;
+  const {dx,index,canProject,projection,projIndex}=bayLayout(p,length,true,false,clear);
+  const x=(index+.5)*dx-length/2;
+  const z=(canProject&&projection&&index===projIndex)?.47:0;
+  const top=eave-.16,base=min(top-2.18,max(...terrain)+p.base);
+  const fit=fitThreshold({x,z,width:min(dx-.44,1.02),drive:false,base,limit:top-.09,treadEnd,clear});
+  if(!fit)return;
+  // Leave 160 mm under the eave, 90 mm at the beam and 210 mm
+  // for the casing and head, using the same allowances as entrance().
+  const required=fit.sill+2.02+.16+.09+.21;
+  if(required>eave+1e-6)return {fit,required};
+}
+
 export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clear=()=>true,onEntrance,fitThreshold,wallBottom}){
   const p=house.parts,front=role==='front',side=role==='entry',detailed=front||side;
   const modern=house.year===2026;
@@ -175,15 +204,7 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
   }
   if(length<1.85||top<1.9||p.service&&!front){finishWall();return}
   const isEntry=side||(front&&p.entry!=='side');
-  const target=front?p.bays:min(8,max(1,floor(length/3)));
-  const bays=min(target,max(1,floor(length/(p.shutters?2.28:1.77))));
-  const dx=length/bays;
-  let index=p.entry==='left'?0:p.entry==='right'?bays-1:floor(bays/2);
-  const garage=front&&p.garage&&(p.service||bays>1);
-  if(garage&&!p.service)index=max(1,index);
-  const canProject=detailed&&clear(0,length,1.45);
-  const projection=p.projection==='lobby'?side:front&&p.projection;
-  const projIndex=p.projection==='left'?0:p.projection==='right'?bays-1:index;
+  const {bays,dx,index,garage,canProject,projection,projIndex}=bayLayout(p,length,front,side,clear);
   if(detailed){
     if(p.levels===2)box('plain',0xdfd2ba,0,level-.115,.035,length,.116,.1);
     if(!modern)box('metal',0x645951,0,top-.085,.057,length,.11,.13);

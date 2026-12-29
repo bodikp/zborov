@@ -5,7 +5,8 @@ import {H} from './land.js';
 import source from '../../places/sk/localities/zborov/geo/source.json' with {type:'json'};
 import {chooseFamily,resolveHouse,sample,inferredSurround} from '../../assets/architecture/resolve.js';
 import {toolsFor} from '../../assets/architecture/batch.js';
-import {elevation} from '../../assets/architecture/front.js';
+import {surveyHeights} from './rooftops.js';
+import {elevation,fitEntry} from '../../assets/architecture/front.js';
 import {buildHouse} from '../../assets/architecture/house.js';
 import {planting} from '../../assets/architecture/catalog.js';
 import {gardenShrub} from '../../assets/vegetation/garden.js'
@@ -63,7 +64,8 @@ export function reviewCamera(h,{accepted,groves}){
 export function regionalBuilder(batch,records,roads,P,free,network){
   function fitted(p,options){
     const {id,x,z,a,w,d}=p;
-    const {axes,shared,terrain,F,hip,eave,mat,sampledTone}=options;
+    const {axes,shared,terrain,F,hip,mat,sampledTone}=options;
+    let {eave}=options;
     // A surveyed continuation borrows the principal elevation's finishes
     // and storeys. It has no independent entrance or separate house recipe.
     // Wait until all recipes have been resolved, then restore its frame.
@@ -207,20 +209,32 @@ export function regionalBuilder(batch,records,roads,P,free,network){
       const [X,Z]=local(q,u,v);
       return [x+X*cos(a)+Z*sin(a),z-X*sin(a)+Z*cos(a)];
     };
-    for(const [i,q] of axes.entries()){
-      if(shared.includes(i)||q.l<.48)continue;
-      const role=i===front.i?'front':i===side?.i?'entry':'wall-'+i;
+    const wall=q=>{
       const point=(u,y,v)=>{const [X,Z]=local(q,u,v);return P.xyz(X,y,Z)};
       const space=(u,v,w,d)=>{
         const [X,Z]=grid(q,u,v);
         return free({x:X,z:Z,w,d,a:q.t+a},id);
       };
+      return {point,space,clear:(u,w,d)=>space(u,d/2,w,d)};
+    };
+    let entry;
+    if(selected&&options.freeEave&&!surveyHeights.has(id)&&!F?.s?.[0]&&!design&&!ridge&&!sarisById.has(id)){
+      const {point,clear}=wall(front);
+      entry=fitEntry(h.parts,{length:front.l,eave,clear,
+        terrain:[terrain[front.i],terrain[(front.i+1)%terrain.length]],
+        fitThreshold:args=>network.threshold(id,publicFront,point,args)});
+      if(entry)eave=entry.required;
+    }
+    for(const [i,q] of axes.entries()){
+      if(shared.includes(i)||q.l<.48)continue;
+      const role=i===front.i?'front':i===side?.i?'entry':'wall-'+i;
+      const {point,clear,space}=wall(q);
       const onEntrance=selected?opening=>network.opening(record,opening,publicFront):undefined;
       if(options.wallBottom!=null&&!(design&&role==='front'))walls.add(i);
       const door=design&&role==='front'?buildFront(batch,network,id,point,q.l,publicFront):
         elevation(batch,h,{point,role,length:q.l,eave,onEntrance,wallBottom:options.wallBottom,
-        fitThreshold:selected?args=>network.threshold(id,publicFront,point,args):undefined,
-        terrain:[terrain[i],terrain[(i+1)%terrain.length]],clear:(u,w,d)=>space(u,d/2,w,d)});
+        fitThreshold:selected?args=>entry&&role==='front'?entry.fit:network.threshold(id,publicFront,point,args):undefined,
+        terrain:[terrain[i],terrain[(i+1)%terrain.length]],clear});
       if(door)record.entrance=door.point;
       if(role!=='front')continue;
       record.camera=sight(point,q.l,eave+options.rise);
@@ -260,7 +274,7 @@ export function regionalBuilder(batch,records,roads,P,free,network){
       box('plain',0xcfc1a9,0,level+.04,depth+.12,1.24,.09,.26);
     }
     const flash=(x,z,level)=>stackFlashing(plantFrame(batch,P.xyz),x,z,level);
-    return {surface,walls,flash,loftDoor,house:h,chimney:h.parts.chimney,garden:selected};
+    return {surface,walls,flash,loftDoor,entry,house:h,chimney:h.parts.chimney,garden:selected};
   }
 
   function historical(p,id,eave,base){

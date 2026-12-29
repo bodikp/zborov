@@ -290,6 +290,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
         continue
       }
       const skin=draw(regional)
+      if(skin?.entry)maps.recordEave?.(id,e,skin.entry.required,skin.entry.fit.sill)
       if(assembly&&!common)assembly.house=skin.house
       continue
     }
