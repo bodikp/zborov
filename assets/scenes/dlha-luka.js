@@ -1,7 +1,7 @@
 import {architecturalDetail} from '../../packages/renderer/architectural-detail.js';
 import {frame as local} from '../architecture/components.js';
 import {secondary,springPavilion} from '../architecture/secondary.js';
-import {footbridge,utilityLine,streetPlot} from './neighbourhood.js';
+import {footbridge,utilityLine,streetPlot,stopMarker} from './neighbourhood.js';
 import {shelter,fence} from './exterior.js';
 import {gardenShrub} from '../vegetation/garden.js';
 import inferred from '../../places/sk/localities/dlha-luka/inferred-frontages.json' with {type:'json'};
@@ -150,10 +150,8 @@ function streets(batch,plots,detail){
     return [X,deckHeight(X)+j,v+d*Math.sin(a)+k*Math.cos(a)];
   }),len,2.34);
   batch.part('4842294299');
-  box('metal',0x48535b,133.3,1.52,14,.08,3.04,.08);
-  box('plain',0x155fad,133.3,2.7,14,.61,.73,.09);
-  box('plain',0xfcf5dc,133.3,2.7,14,.49,.56,.1);
-  box('plain',0x283b4b,133.3,2.7,14,.36,.22,.11);
+  stopMarker(local(batch,frame(133.3,14,.83)));
+  strip([[133.5,13.3],[133.9,17.5]],1.36,.089,0xafa794,0,'paving');
   // Paired gate posts and the low boundary along the public approach.
   for(const t of [-1,1])box('limewash',0xd2c09c,-36+t*1.24,.8,-80.1-t*1.68,.48,1.6,.48);
   batch.part('church-gate');
@@ -168,12 +166,28 @@ function streets(batch,plots,detail){
   utilityLine(batch,frontage.poles,ground,9.3);
   batch.part(frontage.shelter.node);
   shelter(local(batch,frame(...frontage.shelter.at,frontage.shelter.yaw)));
-  for(const s of [-1,1])for(let j=0;j<4;j++){
-    const x=157.5+s*6.7,z=6+j*7;
-    if(clearance(x,z)<3.2)continue;
-    const id='bank/'+s+'/'+j;
-    batch.part(id);
-    gardenShrub(local(batch,(i,y,k)=>ground(x+k,y-.12,z+i)),id,'bank',{width:3.4,height:.87,depth:1.6});
+  batch.part('spring-path');
+  strip(frontage.springPath,1.54,.097,0xb6a794,0,'paving');
+  for(const s of [-1,1]){
+    for(let j=0;j<3;j++){
+      const x=133.2+j*1.08+s*1.47,z=-568.4+j*4.38;
+      const id='spring-hedge/'+s+'/'+j;
+      detail.add(x,grade(x,z),z,b=>{
+        b.part(id);
+        gardenShrub(local(b,(i,y,k)=>ground(x+.24*i-.971*k,y-.09,z+.971*i+.24*k)),
+          id,'hedge',{width:4.46,height:.67,depth:.91});
+      });
+    }
+    for(let j=0;j<14;j++){
+      const z=-14+j*4.9,x=157.99-.021*z+s*(5.8+seed(j+s));
+      if(clearance(x,z)<4)continue;
+      const id='bank/'+s+'/'+j;
+      detail.add(x,grade(x,z),z,b=>{
+        b.part(id);
+        gardenShrub(local(b,(i,y,k)=>ground(x+k,y-.16,z+i)),id,j%3?'loose':'bank',
+          {width:4.3,height:.78+.91*seed(35+j),depth:1.95});
+      });
+    }
   }
   return {margins,cover(x,z){
     if(margins.some(m=>m.cover(x,z))&&!paved.some(p=>distance(x,z,p.a,p.b)<p.r))return 'verge';
@@ -187,6 +201,13 @@ export function planting(height){
   for(const [x,z,h] of survey.trees){
     if(clearance(x,z)<=4||Math.hypot(x+55,z+90)<=19)continue;
     trees.push(treePlacement('dlha-luka/'+x+'/'+z,x,height(x,z)-.045,z,h,seed(x*10007+z)));
+  }
+  // The coarse sampling misses two distinct groups visible in MP-167.
+  for(const [name,rows] of [['spring',frontage.birches],['bank',frontage.bankTrees]]){
+    for(const [x,z,h] of rows){
+      const t=seed(x*10007+z);
+      trees.push(treePlacement('dlha-luka/'+name+'/'+x+'/'+z,x,height(x,z)-.045,z,h,name==='spring'?.52+.47*t:t));
+    }
   }
   return trees;
 }

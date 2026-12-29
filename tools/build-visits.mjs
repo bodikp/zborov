@@ -84,7 +84,10 @@ export async function buildVisits(out,rows){
   const brand='<div class="brand">';
   const legacy=/<div id="era" class="pill">[^]*?<\/div>/;
   const slot='<!--visit-picker-->';
-  const page=html.includes(slot)?html:html.replace(legacy,'').replace(brand,brand+slot);
+  // A fresh archive-matched source build may already have this picker.
+  // Reuse its slot only if the entire generated control matches.
+  const ready=html.replace(picker(places,home),slot);
+  const page=ready.includes(slot)?ready:ready.replace(legacy,'').replace(brand,brand+slot);
   if(!page.includes(slot)||page.includes('id="visitPlace"'))throw Error('Missing home navigation slot');
   await mkdir(join(out,'assets/scenes'),{recursive:true});
   await copyFile('assets/scenes/kloofendal-sky.webp',join(out,'assets/scenes/kloofendal-sky.webp'));
@@ -92,8 +95,9 @@ export async function buildVisits(out,rows){
   for(const p of places.filter(p=>!p.home)){
     for(const v of p.versions)await streetPage(out,p,v,picker(places,p,v));
   }
-  await writeFile(path,page.replace(slot,()=>picker(places,home))
-    .replace('</head>','<link rel="stylesheet" href="place.css"></head>'));
+  const css='<link rel="stylesheet" href="place.css">';
+  await writeFile(path,(page.includes(css)?page:page.replace('</head>',css+'</head>'))
+    .replace(slot,()=>picker(places,home)));
 }
 
 if(process.argv[1]===fileURLToPath(import.meta.url))await buildVisits(process.argv[2]);

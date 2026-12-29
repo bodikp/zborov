@@ -75,3 +75,24 @@ export function streetPlot(row,ground,inside){
     return i>.2&&i<width-.2&&q>.22&&q<2.12&&plan.clear(side*(i-width/2),q,.27);
   }};
 }
+
+// Two-sided roadside marker. Face the pedestrian approach, with the
+// timetable under the flag. No assumed operator, schedule or route number.
+export function stopMarker(t){
+  t.pipe('zinc',0x696e72,[0,-.2,0],[0,3.17,0],.052,10);
+  t.box('masonryBase',0xa7a29b,0,.09,0,.24,.29,.24);
+  t.box('enamel',0x195da1,0,2.74,0,.68,.76,.08);
+  for(const side of [1,-1]){
+    const a=t.at(0,2.74,side*.046,side<0?Math.PI:0);
+    a.pane('plain',0xf7f5e8,0,0,0,.56,.63);
+    a.box('enamel',0x243339,0,.015,.012,.32,.36,.018);
+    a.pane('plain',0xcee0dd,0,.055,.024,.27,.16);
+    for(const x of [-.102,.102]){
+      a.box('plain',0x273337,x,-.18,.01,.069,.09,.02);
+      a.pane('plain',0xf3e3b1,x,-.094,.026,.051,.042);
+    }
+    a.box('enamel',0x23588b,0,-1.19,.017,.39,.55,.032);
+    a.pane('plain',0xe5e3d2,0,-1.2,.038,.34,.48);
+    for(let i=0;i<14;i++)a.pane('plain',i%5?0x8a8883:0x354859,0,-1.01-i*.029,.041,.31,i%5?.005:.014);
+  }
+}

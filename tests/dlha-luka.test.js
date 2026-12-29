@@ -4,6 +4,7 @@ import {resolveWorld} from '../tools/reconstruction.mjs';
 import {visitorPlan} from '../tools/visitor-plan.mjs';
 import {walker,route,grade,support,deckHeight} from '../packages/world/dlha-luka.js';
 import {compose,property,properties,plotPlans} from '../assets/scenes/dlha-luka.js';
+import frontage from '../places/sk/localities/dlha-luka/frontage.json' with {type:'json'};
 import survey from '../places/sk/localities/dlha-luka/survey.json' with {type:'json'};
 import {Raycaster,Vector3,PerspectiveCamera} from 'three';
 
@@ -69,6 +70,7 @@ test('survey canopies keep their library identity from the bridge to the outer t
   const layer=model.createTrees(()=>{});
   t.after(()=>{layer.dispose();model.dispose()});
   const candidates=survey.trees.filter(([x,z])=>clearance(x,z)>4&&Math.hypot(x+55,z+90)>19);
+  candidates.push(...frontage.birches,...frontage.bankTrees);
   assert.equal(layer.list.length,candidates.length);
   assert.equal(new Set(layer.list.map(r=>r.id)).size,candidates.length);
   for(const [i,r] of layer.list.entries()){
