@@ -247,3 +247,17 @@ The direct rear view confirms a uniformly grey strip. Trial a clear, partially t
 E04v AE regresses to 32.071, 26.771 overall. A single high-transmission surface produces a pale band across the full length. Test distinct smoked and clear sections based on the observed inner reversing and outer segments. Retain AD red cover for this comparison.
 
 AF rear crop 26.564, full Lab rear 26.350 over 259676 pixels with 18343 above 80. Different materials on the same object export as numbered nodes such as Clear_strip_1. Normalize their names and split the lens at the angular division. motion.mjs checks that both the inner and outer sections exist. AF passes 721 samples at 79 batches and 405032 triangles. New rear and oblique renders show the optics leaving with the hatch, still missing the hatch struts and inner liner. Plate text is excluded by prepare.mjs. The open version is a mechanical diagnostic.
+
+## E04w · Front lamp rail correction
+
+Use the E02a rays at the depth of the existing outer wing. Read local coordinates in the 940 × 470 crop starting at (2130,1480). Main and inner bowl centres project to (279,228) and (653,305) against (276,224) and (657,305). The indicator projects to (439,174) against (491,211). At x 1.84 m the latter ray lands at y .724 z .576. Compare revised crest, outer sweep and bumper lip with the previous cage on the fixed native corner. Check for self-intersections and symmetry on the opposite side.
+
+## E04x · Common incident lighting
+
+Compare a single uniform street 01 environment with a directionally reweighted version. In Cycles isolate broad azimuth and elevation bands in the public panorama at reduced resolution. Solve for bounded gains shared across the two fixed cameras in scene-linear space. Use the original source for fine lighting detail. No car photograph is used as texture. Compare at original Lab camera size for a selected trial. Check other angles separately.
+
+E04w AF 27.397 / 38.538 / 33.945 / 33.816 → AG 26.468 / 35.468 / 33.945 / 33.881. The indicator is centred, but the lip above the lamp floats and the lower return has a black triangular gap. Keep the correction and repair these visible edges.
+
+## E04y · Shared edge and reflector sleeves
+
+Join the fender and bumper using matching spline endpoints. Trim the leading seal at the bonnet boundary, add shallow reflector fluting, and seat the indicator sleeve behind the cover.
