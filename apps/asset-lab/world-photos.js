@@ -89,6 +89,8 @@ function details({rows,excluded},row){
     'Prenesené z objektu. Samostatne posúďte terén, zakrytie a susedné budovy.'));
   if(row.kind==='estimate')el(scope,'p',tr('Panorama position and heading only. Open the source to check the street.',
     'Iba poloha a smer panorámy. Porovnajte ulicu so zdrojom.'));
+  if(row.doorCheck)el(scope,'p',tr('Check the door position against the source. The visitor keeps entrances accessible.',
+    'Skontrolujte polohu dverí na snímke. Vo svete sú vstupy prístupné.'));
   if(row.graded)el(scope,'p',tr('The camera follows the landmark datum. Footings follow the terrain.',
     'Kamera sleduje výšku pamiatky. Základy kopírujú terén.'));
   if(typeof row.mask==='string'&&!sk)el(scope,'p',row.mask);
@@ -104,17 +106,17 @@ async function start(){
   $('world').value=world.key;
   $('world').onchange=()=>{
     params.set('world',$('world').value);
-    location.search=params;
+    location.href=location.pathname+'?'+params;
   };
   if(!rows.length){
-    $('cameras').hidden=true;$('cameras').style.display='none';
+    $('cameras').hidden=true;
     $('viewer').classList.add('empty');
     status.textContent=tr('No registered photos for this era yet.','Pre toto obdobie ešte nie sú priradené fotografie.');
     return;
   }
   const list=$('camera');
   for(const [i,r] of rows.entries()){
-    const name=[r.placement,r.camera].filter(Boolean).join(' · ');
+    const name=[r.label?tr(r.label.en,r.label.sk):r.placement,r.camera].filter(Boolean).join(' · ');
     list.add(new Option((i+1)+' / '+rows.length+' · '+name+(r.kind==='estimate'?' ≈':''),r.key));
   }
   list.onchange=()=>location.hash=list.value;
@@ -123,7 +125,12 @@ async function start(){
     $(name).onclick=()=>location.hash=rows[(list.selectedIndex+d+rows.length)%rows.length].key;
   }
   function show(){
-    current=rows.find(r=>r.key===location.hash.slice(1))??rows[0];
+    const key=location.hash.slice(1);
+    current=rows.find(r=>r.key===key)??rows[0];
+    if(key!==current.key){
+      params.set('world',world.key);
+      history.replaceState(null,'','?'+params+'#'+current.key);
+    }
     list.value=current.key;
     comparison?.dispose(true);
     details(world,current);

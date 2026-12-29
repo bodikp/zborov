@@ -123,7 +123,7 @@ export function worldCameras({assetRows=()=>[],worlds=records('world'),assets=re
         const view=placeCamera(v,frame);
         rows.push({...identity,sourceUrl,previewUrl,date,credit,license,
           kind:'landmark',interior:!!v.interior,graded:frame.grade,mask:v.mask,
-          openDoors:world.place==='sk.zborov'&&v.site!=='margaret'&&v.site!=='belfry',
+          doorCheck:world.place==='sk.zborov'&&landmarkIds.includes(i.id)&&i.id!=='margaret',
           view,...measurements(view)});
       }
     }
@@ -143,12 +143,25 @@ export function worldCameras({assetRows=()=>[],worlds=records('world'),assets=re
 }
 
 export async function publishWorldCameras(out='dist'){
-  const inventory=worldCameras({assetRows:asset=>read(join(out,'asset-data',asset+'.json'))});
+  const labels=new Map(read(join(out,'catalogue.json')).index.assets.map(a=>[a.id,a]));
+  const data=new Map();
+  const file=asset=>join(out,'asset-data',asset+'.json');
+  const inventory=worldCameras({assetRows(asset){
+    if(!data.has(asset))data.set(asset,read(file(asset)));
+    return data.get(asset);
+  }});
   const places=read('worlds/visitor.json');
   for(const w of inventory){
     const place=places.find(p=>p.place===w.place);
     w.name=place?.name??w.place;
     if(!w.rows.length)continue;
+    for(const r of w.rows)if(r.asset){
+      const {title,sk}=labels.get(r.asset);
+      r.label={en:title,sk:sk??title};
+      const ref=data.get(r.asset).find(a=>a.id===r.id&&a.camera===r.camera);
+      if(!ref)throw Error('Missing public comparison '+r.key);
+      (ref.worlds??=[]).push({world:w.key,name:w.name,era:w.era,key:r.key});
+    }
     if(place?.home){w.module='compare-zborov.js';continue}
     const {defaults:{visitor}}=resolveWorld(w.key);
     w.module='compare-'+w.key.replace('@','-')+'.js';
@@ -162,5 +175,6 @@ export async function publishWorldCameras(out='dist'){
       }`,resolveDir:process.cwd()},bundle:true,format:'esm',minify:true,
       outfile:join(out,w.module),target:'es2021'});
   }
+  for(const [asset,refs] of data)writeFileSync(file(asset),JSON.stringify(refs));
   writeFileSync(join(out,'world-photos.json'),JSON.stringify(inventory));
 }

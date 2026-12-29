@@ -26,6 +26,7 @@
       "date": "2022-07-09",
       "credit": "vlado saro",
       "license": "CC-BY-SA-4.0",
+      "lab": {"source": true, "preview": "https://backend.freemap.sk/gallery/pictures/409444/image?width=600"},
       "places": [
         "dlha-luka"
       ],
@@ -34,7 +35,7 @@
         "Kamenec",
         "Dlhá Lúka"
       ],
-      "notes": "Inspected 600 px preview. Approximate geotag. Provisional world fit Kostolna-01 uses the 2023 street alignment. Continuity to 2026 is uncertain."
+      "notes": "Inspected 600 px preview. Approximate geotag. Provisional fit Mineralna-01 uses the pavilion roof. The apartment alignment and birches are checks. No 2026 continuity assumed."
     },
     {
       "id": "DL-FM-511732",
@@ -52,7 +53,7 @@
         "Kamenec",
         "Dlhá Lúka"
       ],
-      "notes": "Inspected 600 px preview. Approximate geotag. Provisional world fit Kostolna-01 uses the 2023 street alignment. Continuity to 2026 is uncertain."
+      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
     },
     {
       "id": "DL-FM-511733",
@@ -70,7 +71,7 @@
         "Kamenec",
         "Dlhá Lúka"
       ],
-      "notes": "Inspected 600 px preview. Approximate geotag. Provisional world fit Kostolna-01 uses the 2023 street alignment. Continuity to 2026 is uncertain."
+      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
     },
     {
       "id": "DL-FM-511734",
@@ -88,7 +89,7 @@
         "Kamenec",
         "Dlhá Lúka"
       ],
-      "notes": "Inspected 600 px preview. Approximate geotag. Provisional world fit Kostolna-01 uses the 2023 street alignment. Continuity to 2026 is uncertain."
+      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
     },
     {
       "id": "DL-FM-511738",
@@ -125,7 +126,7 @@
         "Kamenec",
         "Dlhá Lúka"
       ],
-      "notes": "Inspected 600 px preview. Approximate geotag. Provisional world fit Kostolna-01 uses the 2023 street alignment. Continuity to 2026 is uncertain."
+      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
     },
     {
       "id": "DL-FM-511745",
@@ -143,7 +144,7 @@
         "Kamenec",
         "Dlhá Lúka"
       ],
-      "notes": "Inspected 600 px preview. Approximate geotag. Provisional world fit Kostolna-01 uses the 2023 street alignment. Continuity to 2026 is uncertain."
+      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
     },
     {
       "id": "DL-FM-511746",
@@ -161,7 +162,7 @@
         "Kamenec",
         "Dlhá Lúka"
       ],
-      "notes": "Inspected 600 px preview. Approximate geotag. Provisional world fit Kostolna-01 uses the 2023 street alignment. Continuity to 2026 is uncertain."
+      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
     },
     {
       "id": "DL-FM-511747",
@@ -179,7 +180,7 @@
         "Kamenec",
         "Dlhá Lúka"
       ],
-      "notes": "Inspected 600 px preview. Approximate geotag. Provisional world fit Kostolna-01 uses the 2023 street alignment. Continuity to 2026 is uncertain."
+      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
     },
     {
       "id": "DL-FM-522368",
@@ -197,7 +198,7 @@
         "Kamenec",
         "Dlhá Lúka"
       ],
-      "notes": "Inspected 600 px preview. Approximate geotag. Provisional world fit Kostolna-01 uses the 2023 street alignment. Continuity to 2026 is uncertain."
+      "notes": "Inspected 600 px preview. Approximate geotag. No calibrated pose or 2026 continuity assumed."
     }
   ]
 }

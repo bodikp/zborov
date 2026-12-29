@@ -77,6 +77,10 @@ export function compareAsset({stage,api,asset,row,c,el,tr,link,button,message,mo
     const source=link(caption,tr('Source','Zdroj')+' · '+row.id+' ↗',row.sourceUrl);
     source.target='_blank';source.rel='noreferrer';
   }else el(caption,'span',row.id);
+  for(const {world,name,era,key} of row.worlds??[]){
+    const params=new URLSearchParams({world,lang:tr('en','sk')});
+    link(caption,tr('In world','Vo svete')+' · '+name+' '+era+' ↗','world-photos.html?'+params+'#'+key);
+  }
   if(row.credit)el(caption,'span',row.credit);
   if(['CC BY-SA 4.0','CC-BY-SA-4.0'].includes(row.license)){
     const license=link(caption,row.license,'https://creativecommons.org/licenses/by-sa/4.0/');
