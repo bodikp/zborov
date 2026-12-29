@@ -92,9 +92,9 @@ test('village crowns keep their roots and attach additional shoots on the same s
   }
 });
 
-test('broad loose shrubs retain the shoulder of the crown in the static mesh',()=>{
+for(const form of ['loose','round','spread'])test('broad '+form+' shrubs retain the shoulder of the crown in the static mesh',()=>{
   const options={compact:true,width:2.3,height:1.52,depth:2.1};
-  const base=specimen('loose',options),near=specimen('loose',{...options,shootsOnly:true});
+  const base=specimen(form,options),near=specimen(form,{...options,shootsOnly:true});
   assert.deepEqual(base.plant.roots,near.plant.roots);
   const {index,attributes:{position:p}}=base.leaf;
   for(let i=0;i<index.count;i+=3){
@@ -105,5 +105,23 @@ test('broad loose shrubs retain the shoulder of the crown in the static mesh',()
     assert(box.min.y>=0&&box.max.y<=options.height);
     assert(box.min.x>=-options.width/2&&box.max.x<=options.width/2);
     assert(box.min.z>=-options.depth/2&&box.max.z<=options.depth/2);
+  }
+});
+
+test('a wide rounded crown fills its envelope without changing the centre of the plant',()=>{
+  const options={compact:true,width:5.25,depth:2.65,height:2.58};
+  const core=specimen('round',options);
+  const shoots=specimen('round',{...options,shootsOnly:true});
+  assert.deepEqual(core.plant.roots,[[0,0,0]]);
+  assert.deepEqual(core.plant.roots,shoots.plant.roots);
+  for(const {box} of [core,shoots]){
+    assert(box.min.x>=-options.width/2&&box.max.x<=options.width/2);
+    assert(box.min.z>=-options.depth/2&&box.max.z<=options.depth/2);
+    assert(box.min.y>=0&&box.max.y<=options.height);
+  }
+  const {index,attributes:{position:p}}=core.leaf;
+  for(let i=0;i<index.count;i+=3){
+    const xs=[0,1,2].map(j=>p.getX(index.getX(i+j)));
+    assert(Math.max(...xs)-Math.min(...xs)<options.width/3);
   }
 });

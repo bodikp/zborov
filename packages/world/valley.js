@@ -358,7 +358,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
   const buildingFinishes=now&&typeof window!=='undefined'&&!maps.surveyOnly?finishLibrary():null
   building.finish({library:buildingFinishes,timber:'upright'})
   fine.finish({library:buildingFinishes,timber:'joinery'})
-  const regionalMeshes=[]
+  const regionalMeshes=layer.flatMap(group=>group.children.filter(mesh=>mesh.material?.userData.windowPane))
   if(architecture.length){
     const live=typeof window!=='undefined'&&!maps.surveyOnly
     const parts=assembly.layer(undefined,null,{parent:local,batch:regionalBatch,finish:historicFinishes??(live?finishLibrary(true):null)})

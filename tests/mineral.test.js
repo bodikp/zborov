@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {BufferGeometry,Float32BufferAttribute,Group,Mesh,MeshStandardMaterial} from 'three';
+import {BufferGeometry,Float32BufferAttribute,Group,Mesh,MeshStandardMaterial,Raycaster,Vector3} from 'three';
 import {mineralGeometry} from '../assets/materials/mineral.js';
 import {finishLibrary,applyLandmarkFinish} from '../assets/materials/architecture.js';
 import {landmarks,landmarkIds} from '../packages/world/heritage.js';
@@ -123,6 +123,32 @@ test('all four coats have exposed and dry faces, matching sills and stable recei
       assert.equal(g.attributes.sillRange.getZ(j),0);
     }
   }
+});
+
+test('the 1955 manor casements admit reflections and close against an opaque backing',()=>{
+  const groups=[new Group(),new Group(),new Group()];
+  landmarks({},groups,[],false);
+  const manor=groups[0];
+  manor.updateMatrixWorld();
+  const panes=manor.children.find(m=>m.material.userData.windowPane);
+  const {position,glassInterfaces}=panes.geometry.attributes;
+  assert.equal(position.count,22*4);
+  assert.deepEqual(new Set(glassInterfaces.array),new Set([2]));
+  const vertex=i=>new Vector3().fromBufferAttribute(position,i);
+  let pale=0;
+  for(let i=0;i<position.count;i+=4){
+    const corner=vertex(i),u=vertex(i+1).sub(corner),v=vertex(i+3).sub(corner);
+    const normal=u.clone().cross(v).normalize();
+    // Shoot through a light between the glazing bars on each elevation.
+    const eye=corner.addScaledVector(u,.324).addScaledVector(v,.386).addScaledVector(normal,.35);
+    const [sheet,back]=new Raycaster(eye,normal.negate(),0,.48).intersectObject(manor);
+    assert(sheet?.object===panes);
+    assert.equal(back?.object.material.transparent,false);
+    const gap=back.distance-sheet.distance;
+    if(gap<.03)pale++;
+    assert(gap>.015&&gap<.05);
+  }
+  assert.equal(pale,1);
 });
 
 test('the 1955 parish batch preserves two datums and omits modern marks and light charts',()=>{

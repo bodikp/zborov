@@ -73,6 +73,13 @@ for(let n of [1955,2026]){
    }
    const footways=roadSegments(layout.footways)
    for(const p of accepted)if(footways.some(w=>overlaps(p,w)))fail(n,'footway crosses property',p.id)
+   // Test the full painted width, including the soft edges outside the
+   // collision strip. An open centreline can still hide a blocked entrance.
+   const margins=footways.map(s=>({...s,d:s.d/.85}))
+   for(const bed of yards.beds.filter(b=>b.id.startsWith('estate/')))
+     if(margins.some(w=>overlaps(bed,w)))fail(n,'shrub over footway',bed.id)
+   const panes=town.regionalMeshes.filter(m=>m.material.userData.windowPane)
+   if(!panes.some(m=>m.name==='Šerédy manor · glazing'))fail(n,'manor absent from window reflections')
    // Road contact alone does not detect walking on the river bed.
    // Match the full water strip used by the visitor and the lot exclusions.
    const water=roadSegments([[2*channelRadius/.85,channel]])

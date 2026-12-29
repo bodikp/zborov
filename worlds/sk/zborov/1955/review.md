@@ -290,6 +290,16 @@ To compare the H. Fialová print, use the centre 553 × 400 of `a80` for the 380
 
 This projection separates the cap from the main roof and restores the sequence of chimney, dormers and paired arches. Keep the roof pending independent evidence. At `6f1c7016` the right crown extends out of frame, but screens too little of the outer wall. The foreground planting reads as pointed cones in both `a80` and `manor`. A80 shows a low broad mass and a small tree in front of the left wall.
 
+### Manor windows and estate planting
+
+The [A80 projection](#a80-projection) puts two narrow tower lights below a pale blind arch. The [oblique S01 photograph](../../../../places/sk/localities/zborov/landmarks/manor/evidence.md#pre-fire-fire-and-surviving-fabric) helps separate the arch from the dark gallery openings beside it. In A80 the opening below the tower has a dark head and a lighter lower area. The second trial keeps this tonal division without identifying a particular covering. Neither source determines the pane thickness, the precise glazing bars or a room layout.
+
+Against b21c0eb7 the [1955 manor](../../../../places/sk/localities/zborov/landmarks/manor/1955/brief.md) now uses the shared single-sheet material and window probe for 22 rectangular glazed sections. An off-centre ray at each section meets the pane before the opaque lining about 2–4 cm behind it. The two gallery arches retain their previous grilles. The 2026 manor uses its own interior.
+
+The first trial moved the small tree over the side entrance in `manor`. A second location selected a weeping crown that still obscured part of the arch. The original small tree remains in place. The large lime on the other side now reaches towards the gallery. Compare `a80`, `archive`, `manor`, `estate-entry` and `estate-side`. The seven planting envelopes use existing shrub forms. Their footprints clear the full width of the mapped footways. The species, heights and individual positions are estimates. The fitted view guides the arrangement and supplies no independent score.
+
+In five matching 640 × 400 visitor stills the independent reviewer preferred the revised planting. The side arch, hood and steps are visible at the public stop. In `estate-entry` the large crown now shows leaves across its surface. Both close approaches look clear. The [shared garden geometry](../../../../assets/vegetation/garden.js) retains the shoulder rings on large rounded and spreading shrubs, with more sides on broader specimens. The right crown is thinner than in A80, much of the lower tower opening remains screened and the dark gallery grilles still lack depth. The separate automated walk passed 34 routes and 12,656 steps. The stills do not verify reflections in motion.
+
 ### Terrain contact
 
 At `9150fba0`, the closed timber gates have scribed lower edges and a level head. The original 86 openings included 80 with at least one buried sill sample, reaching 544 mm at H243. The revised stone thresholds expose 9–55 mm across 10,578 samples. The returning reviewer inspected six development stills before the last adjustment to keep the upper hardware level. Both leaves meet the stone in `cart-low` and `cart-close`. The uphill leaf has little visible clearance in `south-gate`. The large exposed plinth still reads as uniform masonry. Opening a gate uphill has not been simulated.

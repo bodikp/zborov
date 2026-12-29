@@ -43,16 +43,21 @@ function grow(t,seed,form,w,h,d,budget,flowers,shootsOnly){
   const p=profiles[form],rng=random(seed),petals=random(seed^(shootsOnly?0x53ad:0x36dc5));
   const upright=form==='screen',evergreen=upright||form==='spread';
   const leaf=p.green[Math.floor(rng()*p.green.length)],angle=rng()*tau;
-  // Broad loose crowns need the shoulder rings even in the compact mesh.
+  // Broad crowns need the shoulder rings even in the compact mesh.
   // Otherwise a few long triangles run from the skirt to the leader and
   // the same number of small sprays leaves conspicuous bare planes.
-  const broad=form==='loose'&&max(w,d,h)>1.25;
-  const reach=min(broad?.235:.17,w*.18,d*.18,h*.235);
+  const compact=budget<1000,span=max(w,d,h);
+  const broad=form==='loose'&&span>1.25;
+  // Keep a wide specimen from stretching a handful of flat faces across
+  // several metres. Use the same rings for the core and attached shoots.
+  const wide=compact&&(form==='round'||form==='spread')&&span>2;
+  const shoulders=broad||wide;
+  const reach=min(shoulders?.235:.17,w*.18,d*.18,h*.235);
   const rx=w/2-reach,rz=d/2-reach;
   const q=2/p.power;
   const y0=h*p.base+reach*.14,y1=h-reach;
-  const compact=budget<1000;
-  const n=compact?(broad?8:6):budget>2400?14:10,limbs=compact?3:n+2;
+  const sides=wide?min(16,Math.ceil(3*span)):0;
+  const n=compact?max(sides,shoulders?8:6):budget>2400?14:10,limbs=compact?3:n+2;
   const top=[0,mix(y0,y1,.84),0];
   if(!shootsOnly)t.pipe('joinery',wood,[0,0,0],top,min(.038,rx*.17),5,.006);
   for(let j=0;j<limbs;j++){
@@ -62,7 +67,7 @@ function grow(t,seed,form,w,h,d,budget,flowers,shootsOnly){
     if(!shootsOnly)t.pipe('joinery',wood,[0,start,0],
       [rx*p.r[k]*cos(a)*.8,y,rz*p.r[k]*sin(a)*.8],min(.014,rx*.12),4,.005);
   }
-  const rows=compact&&!broad?[0,2,4,6,7]:levels.map((_,i)=>i);
+  const rows=compact&&!shoulders?[0,2,4,6,7]:levels.map((_,i)=>i);
   const rings=rows.map(j=>levels[j]).map((level,j)=>Array.from({length:n},(_,i)=>{
     const a=angle+tau*(i+.26*(j%2)+.25*rng())/n;
     const r=p.r[rows[j]]*(1-p.rough*rng())/(abs(cos(a))**q+abs(sin(a))**q)**(1/q);

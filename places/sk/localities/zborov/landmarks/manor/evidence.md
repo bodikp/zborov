@@ -10,7 +10,7 @@ Use the [municipal series](../../../../../../research/village/images.md#seredy-m
 
 | Source | Register date | Camera | Observation or lead |
 | --- | --- | --- | --- |
-| [A80](https://www.pamiatky.sk/fileadmin/documents/ARCHIV/Monument-1-2014.pdf#page=12) | 1955 | Unplaced | Verified on PDF p. 12, printed p. 10, lower left. H. Fialová, 1955, Archív PÚ SR. [Roof profile, arches and tree occlusion](../../discovery-1955.md#what-can-be-checked-from-the-ground). |
+| [A80](https://www.pamiatky.sk/fileadmin/documents/ARCHIV/Monument-1-2014.pdf#page=12) | 1955 | Unplaced | Verified on PDF p. 12, printed p. 10, lower left. H. Fialová, 1955, Archív PÚ SR. The [world projection](../../../../../../worlds/sk/zborov/1955/review.md#a80-projection) uses a separate camera from this landmark inventory. [Roof profile, arches and tree occlusion](../../discovery-1955.md#what-can-be-checked-from-the-ground). |
 | [S01](https://www.zborov.sk/evt_image.php?img=8860&v=1779293778) | Before the 1969 fire, likely | Fitted | Dark roof, chimney, projecting tower, arched gallery and narrow entrance. |
 | [S02](https://www.zborov.sk/evt_image.php?img=8861&v=1779293779) | Before the 1969 fire, likely | Fitted | Distant intact massing in colour across grass. Trees cover part of the perimeter. |
 | [S03](https://www.zborov.sk/evt_image.php?img=8862&v=1779293779) | 1969 event | Unplaced | Roof frame burning at night. Firelight distorts edges. |

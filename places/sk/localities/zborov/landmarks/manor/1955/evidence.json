@@ -1,6 +1,6 @@
 {
   "sources": [
-    {"id": "A80", "use": "pending", "notes": "H. Fialová, manor and trees in 1955", "limits": "Caption verified on PDF p. 12, lower left. Confirm reproduction rights and fit the corner with the long wall receding left. Trees mask the right bay and base."},
+    {"id": "A80", "use": "support", "notes": "H. Fialová, manor and trees in 1955", "limits": "Caption verified on PDF p. 12, lower left. The fitted world view supports the tower pair, pale arch and grouped planting. Trees mask the outer bay and base. Glazing, sections and species are inferred. Confirm rights before reproduction."},
     {"id": "S01", "use": "support", "notes": "Roof breaks, masonry, chimney, gallery and relation to open ground", "limits": "Likely before the fire. Neither date is secure. Refit to historical geometry before comparing."},
     {"id": "S02", "use": "support", "notes": "Roof breaks, masonry, chimney, gallery and relation to open ground", "limits": "Likely before the fire. Neither date is secure. Refit to historical geometry before comparing."},
     {"id": "S03", "use": "context", "notes": "Loss of roof and surviving chimney and arcade positions", "limits": "Later damage gives a survival check only. Do not infer intact colour or roof finish from it."},

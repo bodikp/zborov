@@ -46,11 +46,11 @@ The [wheel path comparison](review.md#wheel-paths-and-loose-gravel) shows more v
 
 The material mixes wet silt and gravel according to the water level. Small bars of [gravel](../../../../assets/ground/alluvium.js) now break up the waterline. At `bank-detail` the upper slope still looks evenly graded. The reeds now break into shorter patches and the shrubs extend up the slope. At `crossing` two rounded crowns flank the bridge almost symmetrically. Check for repeated silhouettes across the reach before changing the shared [loose shrub](../../../../assets/vegetation/garden.js). Compare both landings looking with and against the light. Worn earth should blend into the foot of the deck and exposed banks should have uneven patches of sediment and vegetation. Check a second road away from the bridge for identical paired tracks and repeated texture.
 
-## Estate shrubs and manor windows
+## Estate foliage and gallery openings
 
-In `archive` the individual round shrubs leave clear gaps, while the lower openings read as flat dark rectangles. The [garden shrubs](../../../../assets/vegetation/garden.js) and [manor exterior](../../../../places/sk/localities/zborov/landmarks/manor/1955/review.md) are the current assets. In [A80](../../../../research/village/images.md#1944-to-1960) a mass of low foliage screens part of the plinth. The wall around the openings remains visible. The print cannot distinguish individual species or the glass finish.
+The [manor](../../../../places/sk/localities/zborov/landmarks/manor/1955/brief.md) needs to hold up from the footpath as well as in the fitted `a80` view. In [A80](../../../../research/village/images.md#1944-to-1960) the right crown hides much of the outer wing. The current tree lets more wall show through. The [garden shrubs](../../../../assets/vegetation/garden.js) need convincing leaf cover over the entire mound in `estate-entry`. Keep the public `manor` sightline to the secondary portal and the approach to the door clear. The print establishes the broad foliage groups. Individual species remain unknown.
 
-Check the fitted `a80` pose, then the public `manor` stop and an oblique approach. The shrub group should retain an irregular silhouette at each angle. Verify that the windows have visible reveals and that reflection changes with angle without opening a view into a fictitious room.
+The [revised glazing](review.md#manor-windows-and-estate-planting) covers the rectangular openings. The paired dark arches still use grilles over a flat dark surface. Check depth and changes in reflected light while approaching from `archive` and turning toward `estate-side`. Compare [S01](../../../../places/sk/localities/zborov/landmarks/manor/evidence.md#pre-fire-fire-and-surviving-fabric) for arch profiles and contrast. The photographs leave the construction behind the grilles uncertain. Keep the historical shell closed.
 
 ## Yard fence rails
 

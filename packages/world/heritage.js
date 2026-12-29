@@ -1,3 +1,4 @@
+import {construction,toolsFor} from '../../assets/architecture/batch.js'
 import {at} from './atlas.js'
 import {parishFinish} from './parishFinish.js'
 import {landmarkFinish,pigment} from './landmarkFinish.js'
@@ -27,8 +28,9 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
   const [x,z]=at(u,v)
   return {id:landmarkIds[i],origin:[x,h,z],sills:[],...profiles[i]}
  })
- let brush,B,R,Q,D,rot,finish,study
+ let brush,B,R,Q,D,rot,finish,study,panes
  function start(i){
+  panes=!modern&&i===0?construction():null
   brush=painter(maps,groups[i],solids,['Šerédy manor','St Sophia','St Margaret'][i])
   brush.trace(["50952056","50952090","51103422"][i])
   brush.coat(coats[i])
@@ -48,7 +50,7 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
   if(modern)shell(brush,i,study,isolated)
  }
  const lime=modern?0xf8f0de:0xe1d4b6, band=modern?0xd7c59c:0xcfbc95, dark=0x352c24,iron=0x232e32,lead=0x4e6667,window=0x243237
- function bay(x,y,z,w,h,a=0,arch=false,ped=false,door=false,grille=false){
+ function bay(x,y,z,w,h,a=0,arch=false,ped=false,door=false,grille=false,light=''){
    const {B,Q}=rot(x,z,a), foot=y-h/2, rad=arch?w/2:0, top=y+h/2-rad
    if(!door&&(!study||arch||z!==12.4))brush.sill(x,foot-.14,z,w+.42,a)
    if(study&&!door&&finish.casement(x,y,z,w,h,a,arch))return
@@ -56,7 +58,32 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
    if(finish&&!door)finish.window(x,y,z,w,h,a,arch,ped,grille)
    const rect=(m,c,u,t,v,W,H,d)=>B(m,c,u,t,v,W,H,d)
    if(modern&&!door){B("metal",lead,0,foot-.085,.16,w+.47,.058,.39);for(let s of [-1,1]){B("wall",lime,s*(w/2+.145),(foot+top)/2,.166,.043,top-foot,.066);B("wall",lime,s*(w/2+.088),top-.043,.14,.24,.12,.22)}if(arch)B("wall",lime,0,top+rad+.096,.17,.18,.28,.134)}
-   rect(door?'oak':'glass',inset,0,(foot+top)/2,.031,w,top-foot,.055)
+   // A80 and S01 show a blind arch above paired tower lights. The
+   // gallery arches beside it retain their separate full-height grilles.
+   const tower=light==='paired',pale=light==='pale'
+   const glazed=panes&&!door&&(!arch||tower)
+   if(glazed){
+    // A closed shadow box behind a single sheet, inside the stone surround.
+    // The shell is solid. No view of an undocumented room or modern fit-out.
+    const mid=(foot+top)/2,height=top-foot
+    rect('plain',0x292522,0,mid,.013,w,height,.018)
+    toolsFor(panes,B.point).pane('glazing',0x78919e,0,mid,.062,w-.10,height-.08,1,2)
+    for(const sign of [-1,1])rect('oak',dark,0,mid+sign*(height/2-.036),.087,w,.072,.078)
+    if(pale){
+     // Only the pale lower field and dark head are legible in A80.
+     // Leave the covering behind the sheet unspecified.
+     rect('plain',0xc6baa5,0,mid-height*.085,.035,w-.10,height*.83,.012)
+     rect('oak',dark,0,mid+height*.33,.098,w,.052,.045)
+    }else if(tower){
+     for(const sign of [-1,1])rect('oak',dark,sign*.195,mid,.087,.072,height,.078)
+    }else if(!grille&&w>.9){
+     rect('oak',dark,0,mid,.093,.063,height,.052)
+    }
+    if(!pale&&(!grille||tower)){
+     const rows=height>1.8?4:2
+     for(let j=1;j<rows;j++)rect('oak',dark,0,foot+j*height/rows,.098,w,.036,.042)
+    }
+   }else rect(door?'oak':'glass',inset,0,(foot+top)/2,.031,w,top-foot,.055)
    for(const s of [-1,1]){
     rect('wall',stone,s*(w/2+.077),(foot+top)/2,.079,.156,top-foot+.045,.18)
     rect('oak',dark,s*(w/2-.036),(foot+top)/2,.085,.074,top-foot,.065)
@@ -82,7 +109,7 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
     for(let j=0;j<16;j++){
       const p=(j/16-.5)*PI,q=((j+1)/16-.5)*PI
       let circ=(t,r,v)=>[r*sin(t),top+r*cos(t),v]
-      Q('plain',inset,[-.0001,top,.064],[.0001,top,.064],circ(q,rad,.064),circ(p,rad,.064))
+      Q(tower?'wall':'plain',tower?lime:inset,[-.0001,top,.064],[.0001,top,.064],circ(q,rad,.064),circ(p,rad,.064))
       Q('wall',stone,circ(p,rad,.16),circ(q,rad,.16),circ(q,rad+.16,.16),circ(p,rad+.16,.16))
       Q('wall',tint(stone,.57),circ(p,rad,.04),circ(q,rad,.04),circ(q,rad,.16),circ(p,rad,.16))
     }
@@ -95,7 +122,7 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
    }
    if(!door){
     rect('wall',stone,0,foot-.07,.13,w+.42,.14,.33)
-    if(grille||w>1.18){
+    if((grille&&!tower)||(!glazed&&w>1.18)){
      let n=grille?8:2
      for(let j=1;j<n;j++){
       let u=(j/n-.5)*w,l=top-foot+Math.sqrt(Math.max(0,rad*rad-u*u))
@@ -174,10 +201,10 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
   }
  }
  for(let x of [-2.8,.2])bay(x,modern?6.61:6.9,12.4,1.94,2.69,0,true,false,false,true)
- bay(-6.5,7.1,12.4,1.58,2.67,0,true,false,false,true)
+ bay(-6.5,7.1,12.4,1.58,2.67,0,true,false,false,true,modern?'':'paired')
  B('wall',stone,-6.5,6.97,12.554,.31,2.64,.15)
  bay(-.8,1.67,12.4,1.29,3.34,0,false,false,true)
- bay(-6.3,1.93,12.4,1.04,2.21)
+ bay(-6.3,1.93,12.4,1.04,2.21,0,false,false,false,false,modern?'':'pale')
  for(let z of [-3.2,5.12]){
   bay(-9,modern?6.68:6.97,z,1.79,2.38,-half,false,false,false,true)
   if(z<0)bay(-9,2.4,z,1.48,2.45,-half)
@@ -216,6 +243,7 @@ export function landmarks(maps,groups,solids,modern,isolated=false){
  for(let x of [-5.5,0,5.5])for(let y of [2.35,6.93])bay(x,y,-9,x===0?3:1.45,1.97,PI)
  for(let x of [4.42,7.32])for(let y of [2.46,6.92])bay(x,y,9,1.13,2.04)
  brush.finish()
+ panes?.finish(groups[0],null,{label:"Šerédy manor"})
  finish?.apply()
  start(1)
  const facade=modern?0xfaf8ef:0xd4cbbb
