@@ -23,13 +23,13 @@ diff worlds/sk/kosice/2026/placements.json /tmp/placements.json
 
 ## Street evidence
 
-The [Commons inventory](../../../../evidence/collections/kosice/images/commons.json) provides 47 title matches for 37 added fronts. These are leads. I inspected the twelve previews below. Check rainwater details, the tenancy and glazing dates before treating them as current.
+The [Commons inventory](../../../../evidence/collections/kosice/images/commons.json) provides 97 address links for 76 of the 94 extension fronts. The matcher includes Hlavná ul., Hlavna without a space and paired numbers such as 063, 065. These links are leads. At 76 addresses a linked photograph informed the elevation. The other 18 fronts lack an address match. The two church sites use separate evidence. See [selected sources](../../../../worlds/sk/kosice/2026/evidence.json) for dates and [streetSpec](../../../../assets/scenes/kosice-hlavna.js) for the interpretation. Check rainwater details, the tenancy and glazing dates before treating them as current.
 
 | Subject | Local observations and limits |
 | --- | --- |
 | 7, 85 and 87 | KE-WM-131222388 shows a white two-storey building with a central balcony and carriage entrance. KE-WM-131332617 shows five decorated upper openings on a peach front. KE-WM-131332896 shows two broad upper openings on the narrow yellow neighbour. The storey estimates from roofs alone were high at all three. |
 | 101, 105, 106, 108 and 115 | KE-WM-43665168, KE-WM-43665618, KE-WM-43763532, KE-WM-43764084 and KE-WM-43767683 show a shallow balcony, round shop openings, a small corner shop, a three-storey corner with a turret and a long white frontage respectively. Use the photos for rhythm and finish. Treat the retail signs as dated, not permanent. |
-| Theatre and column | KE-WM-198024775 shows the pale arcades and dark cupola. KE-WM-198254298 shows the distinct rear, KE-WM-198255029 the approach through trees. KE-WM-198024957 shows the Immaculata on a fenced lawn. The [theatre](landmarks/ke-theatre/2026/brief.md) has separate south and north elevations. The column needs a dedicated model. |
+| Theatre and column | KE-WM-198024775 shows the pale arcades and dark cupola. KE-WM-198254298 shows the distinct rear, KE-WM-198255029 the approach through trees. KE-WM-198024957 shows the Immaculata on a fenced lawn. The [theatre](landmarks/ke-theatre/2026/brief.md) has separate south and north elevations. The enclosure, pedestal and silhouettes are described below. |
 
 ## Northern shops and the theatre gardens
 
@@ -46,3 +46,21 @@ The five northern photographs above guide the following choices. These are visua
 OSM way 22895888 sets the historic theatre axis. In the local frame the north corners near (−42.3, −189.6) and (−13.0, −199.5) give a 30.9 m span. The south loggia projects about 2.3 m beyond the main wall. The landings, ceiling heights and copper profiles are inferred. Compare [theatre evidence](landmarks/ke-theatre/2026/evidence.json).
 
 KE-WM-198028129, 198028131, 198028132, 198028134, 198028135, 198028138 and 198028141 show successive fountain displays on 22 August 2026. Dark transverse grilles and small bright nozzles sit inside the stone lip. Outer arcs frame a varying central plume, with the south pediment visible behind it. The model freezes one interpretation of the spray. Heights, nozzle spacing and the water level are estimates. KE-WM-198255029 supports white slatted seats and clipped borders. Bench intervals, hedge lengths and bloom colours are provisional.
+
+
+## Street interpretation
+
+The 76 elevation references span May 2010 to April 2023. Count visible floors separately from the surface raster. Photo estimates change the raw level count at 68 properties. Hlavná 20 shows two storeys and roof lights in KE-WM-31011863, while the strip rises to nearly 20 m even at the low percentile. KE-WM-48731543 explicitly names Košice and shows three levels, so it takes precedence over the ambiguous title. The remaining 4.23 m eave discrepancy still needs a roof section. Also resolve differences over three metres at 10, 59, 67 and 80. At 63 and 65, KE-WM-11379700 shows the high ornamented building to the right of the lower grey house. At 68 the long pale elevation in KE-WM-44183957 interrupts the decorated fronts. The central pediments at 12, 64, 84 and 86 vary in span. Openings behind trees and umbrellas remain estimates.
+
+The 24 exposed returns use adjoining street gaps over 2.2 m, excluding the four joins to the square. Check side elevations before relying on their bay pitch. The shop displays, enamel numbers, blind positions, signs without tenant names, small drains and canopies are illustrative. KE-WM-49039848, 43741931 and 43665168 support summer seating at 80, 95 and 101. Keep furniture clear of the through route. Dates and exact pitches are uncertain.
+
+## Public spaces
+
+OSM node 600209139 locates the 14 m Immaculata. The fence follows the inside of bed 955814831. KE-WM-198024957 guides the travertine courses, ironwork, drapery and halo. Individual figures, relief and the enclosure entrance need close views.
+
+Way 575313132 gives the 5 m wide stair with 23 steps, separate from the chained grille between dry walls 697544747 and 697544748. KE-WM-49011897 and 49012007 show iron bars with masonry below. KE-WM-49027261 shows the low retaining walls. KE-WM-202148930 records older seating. The rise, lower door, rails, wall courses, benches around 697544756 and all below-grade depths are estimates. The visit ends at the stair head.
+
+
+The mapped building:levels values for 6, 72, 83, 88, 99, 107, 110, 111, 112, 113 and 117 replace the height rule unless a photographed elevation takes precedence. The tag at 117 also indicates pink paint. These are still provisional. At 11 three circular openings punctuate the attic screen. At 69 the glazed wall spans several floors. At 10 the deep projecting colonnade and central fanlight are visible in KE-WM-131221842. KE-WM-20757622 shows circular windows and a roof balustrade at 76.
+
+Two unnumbered properties are churches. KE-WM-180895364 places Holy Trinity (48379555) beside the low Levoča House and taller Slávia. The twin towers are inferred from the 2009 silhouette. KE-WM-180760621 confirms the narrow separation and roof contrast in 2025. At St Anthony (48358523) the source gives a height of 50 m. The position of the rear tower, stucco, portal and window pattern are provisional. These street shells have no interiors.

@@ -1,4 +1,9 @@
 // 2026 extension. The comparison scene keeps its original extent and camera set.
+import {observed,mappedLevels} from '../../places/sk/localities/kosice/hlavna-fronts.js';
+import {streetBays,churchFront} from './kosice-bays.js';
+import {gatePaving,lowerGate} from './kosice-gate.js';
+import {immaculata} from './kosice-immaculata.js';
+import {seats,canopy} from '../architecture/cafe.js';
 import {shopWindows} from './hlavna.js';
 import {weathered} from '../architecture/wall-weathering.js';
 import {urbanLayers} from './kosice.js';
@@ -23,35 +28,32 @@ export function streetLevel(z){
   return (v-207.75)*clamp(Math.max(-109-z,z-91)/35,0,1);
 }
 
-// Photo-specific exceptions. The survey gives a roof envelope, not a storey count.
-const observed={
-  7:{levels:2,bays:7,paint:0xeee9e1,portal:true,balcony:true,shop:false,hoods:'flat'},
-  85:{levels:2,bays:5,paint:0xe2a47a,hoods:'pediment',joinery:0x79462e},
-  87:{levels:3,bays:2,paint:0xe5c679,trim:0x9e5141,hoods:null},
-  101:{levels:2,balcony:true,
-    bays:5,paint:0xcbbe83,accent:0xe0cf94,balconyDepth:.67,roofLights:3,hoods:null,roundBays:[2],sashColour:0xeee9da},
-  105:{levels:2,bays:3,shops:2,paint:0xd6ded9,trim:0xe9e9e5,
-    arcade:false,archBays:[1],centres:[.18,.39,.76],frieze:true,hoods:"flat",sheet:false,roof:0x924834,joinery:0x583f31},
-  106:{levels:2,paint:0xe9dcbd,
-    bays:4,shops:2,centres:[.15,.34,.66,.85],sashWidth:1.01,sashColour:0x815536,returnWall:1,hoods:null,arcade:false,roof:0x939a9e},
-  108:{levels:3,bays:10,paint:0xe9b286,trim:0xf5e2bf,returnWall:-1,
-    turret:true,accent:0xc07650,portal:false,hoods:"flat",arcade:false,roof:0x514c50,joinery:0x784838},
-  115:{levels:2,bays:11,balcony:true,
-    roundBays:[4,5,6],roofLights:9,portal:false,arcade:false,shops:7,hoods:"flat",paint:0xebe3d6,trim:0xd4c5ad}
-};
+// Only turn the wall at an exposed mapped end. A short gap may be
+// an alley or a setback. Do not close it with another invented house.
+function exposedEnd(row){
+  const gaps=row.line.map(([x,z],i)=>Math.min(...plan.fronts.filter(p=>p.way!==row.way)
+    .map(({line})=>Math.hypot(line[1-i][0]-x,line[1-i][1]-z))));
+  if(['48','49','21','24'].includes(row.address)||Math.max(...gaps)<2.2)return 0;
+  return gaps[0]>gaps[1]?-1:1;
+}
 const washes=[0xe8d7ae,0xd9b599,0xd9c8aa,0xebd8c5,0xe9e1ca,0xb9bba6,0xdebb85,0xd3bfac];
 export function streetSpec(row){
   const {way,address,line,type,bays,tile,refs}=row;
-  const local=observed[address],levels=local?.levels??row.levels;
+  const twin=way===48379555;
+  const church=twin||way===48358523;
+  const local=church?{levels:twin?4:3,shops:0,shop:false,hoods:null,depth:twin?43:39,
+    storey:twin?4.11:4.07,paint:twin?0xc8b59d:0xe2cba9,trim:twin?0xded0b9:0xf0e5ce,
+    roof:twin?0x766055:0x726962,sheet:true,church:true,twin}:observed[address];
+  const levels=local?.levels??mappedLevels[address]??row.levels;
   const ground=levels===2?4.23:4.49;
   const storey=clamp((row.eave-ground-.62)/(levels-1),3.1,5.3);
   const rise=clamp(row.ridge-ground-storey*(levels-1)-.62,1.25,6.7);
   const base=streetLevel((line[0][1]+line[1][1])/2);
-  return {id:'ke-hlavna-'+way,line,type,bays,levels,ground,storey,base,plinth:.65,
+  return {id:'ke-hlavna-'+way,line,type,address,returnWall:exposedEnd(row),recessed:true,bays,levels,ground,storey,base,plinth:.65,
     pitch:Math.atan(rise/7)*180/Math.PI,depth:14,seed:way%997,refs,
     paint:washes[way%washes.length],sheet:!tile,roof:tile?0x995037:0x66615c,
     hoods:way%4?'flat':'pediment',arcade:way%7===0,shop:true,balcony:type==='tenement'&&way%3===0,
-    awning:way%5?null:0x875544,joinery:way%2?0x4e3931:0x374945,...local};
+    awning:way%5?null:0x875544,joinery:way%2?0x4e3931:0x374945,...(local?{arcade:false,balcony:false,portal:false,awning:null,...local}:{})};
 }
 function surface(b,line,mat,tint,lift,level=false){
   const p=line.map(([x,z])=>[x,(level?0:streetLevel(z))+lift,z]);
@@ -66,10 +68,14 @@ function streets(b){
   b.part('sk.kosice.hlavna.paving');
   for(const [start,end] of [[-860,-109],[91,370]]){
     for(let z=start;z<end;z+=2){
+      if((z>=133&&z<143)||(z>=159&&z<169))continue;
       const pt=(side,v)=>[44+v*.35+side,streetLevel(v),v],next=Math.min(end,z+2);
       b.quad('graniteSetts',0xb6aba0,pt(-115,z),pt(-115,next),pt(115,next),pt(115,z));
     }
   }
+  gatePaving(b,streetLevel);
+  lowerGate(b,streetLevel);
+  immaculata(b,streetLevel);
   const lifted=height=>({
     quad:(mat,tint,a,c,d,e,...opts)=>{
       const p=([x,y,z])=>[x,y+height(z),z];
@@ -99,6 +105,30 @@ function streets(b){
     b.part('sk.kosice.hlavna.bed.'+way);
     surface(b,outline,'turf',flowers?0x797e39:0x819346,flowers?.21:.115);
   }
+  // Thin dressing at the stone and lawn boundary; break up the
+  // unmodulated grass at kerb height with small irregular clumps.
+  for(const {way,outline,flowers} of plan.beds){
+    b.part('sk.kosice.hlavna.bed.'+way);
+    outline.forEach(([x,z],i)=>{
+      const [X,Z]=outline[(i+1)%outline.length],width=Math.hypot(X-x,Z-z);
+      if(width<.075)return;
+      const point=wall(x,z,Math.atan2(Z-z,X-x));
+      const f=elevation(b,(u,h,v)=>{
+        const [a,,c]=point(u,0,v);
+        return [a,streetLevel(c)+h+(flowers?.21:.115),c];
+      });
+      const n=Math.ceil(width/.94);
+      for(let j=0;j<n;j++){
+        f.box('bandStone',j%4?0xb6aa96:0xa79e8d,width*(j+.5)/n,-.059,0,width/n-.009,.153,.114);
+        for(let k=0;k<6;k++){
+          const a=way+j*17+k*37+i*103,u=width*(j+(k+.5)/6)/n;
+          const r=.036+.023*Math.cos(a*7);
+          f.quad('leaf',k%2?0x626632:0x828443,[u-r,-.01,-.08],[u+r,-.01,-.08],
+            [u+.04,.048+r,-.07],[u-.015,.037,-.08],.42);
+        }
+      }
+    });
+  }
   // Potted evergreens flank the stage door, away from the open centre.
   b.part('sk.kosice.hlavna.garden.urns');
   for(const x of [-6.7,-4.8,4.8,6.7]){
@@ -116,15 +146,62 @@ function streets(b){
   }
   singingFountain(b);
   gardens(b);
+  terraces(b);
+  b.part('sk.kosice.hlavna.paving');
   // Narrow dressed borders on the two continuous walks.
   for(const {line:[[x,z],[X,Z]]} of plan.fronts){
     const f=wall(x,z,Math.atan2(Z-z,X-x)),width=Math.hypot(X-x,Z-z);
     for(const [offset,w,y,material,color] of [[0,2.65,.025,'paving',0xcac0ad],[2.65,.18,.029,'bandStone',0x857968],
       [2.83,.22,.013,'graniteSetts',0x655e5a],[3.05,.09,.018,'bandStone',0xc0b199]]){
-      const point=(u,d)=>{const p=f(u,0,d);p[1]=streetLevel(p[2])+y;return p};
+      const point=(u,d,lift=0)=>{const p=f(u,0,d);p[1]=streetLevel(p[2])+y+lift;return p};
       for(let u=0;u<width;u+=1.25){
         const v=Math.min(width,u+1.25);
-        b.quad(material,color,point(u,offset),point(u,offset+w),point(v,offset+w),point(v,offset));
+        // Darker margin next to the plinth and fine recessed joints
+        // between individual lengths of curb.
+        const end=offset+w,wear=.89+.094*Math.sin(x*2+z+u*4.31);
+        const tone=offset?[wear,wear,wear+.024,wear+.024]:[.63,.96,.98,.68];
+        b.quad(material,color,point(u,offset),point(u,end),point(v,end),point(v,offset),tone);
+        if(offset&&v-u>.02)b.quad('bandStone',0x5e574f,point(u,offset,.003),point(u,end,.003),
+          point(u+.011,end,.003),point(u+.011,offset,.003));
+      }
+      if(offset===2.83){
+        for(let u=1.31;u<width-.65;u+=8.65){
+          const panel=(a,c,m,color,h)=>b.quad(m,color,point(a,offset,h),point(a,offset+w,h),
+            point(c,offset+w,h),point(c,offset,h));
+          panel(u,u+.57,'metal',0x272821,.011);
+          for(let j=0;j<10;j++)panel(u+j*.057,u+j*.057+.025,'metal',0x746f65,.017);
+        }
+      }
+    }
+  }
+}
+
+// Dated terrace photographs constrain the presence of seating only.
+// Keep the centreline of the pedestrian route and mapped rails open.
+function terraces(b){
+  const tables={
+    24:[[3,3],[6,3]],58:[[10,8],[14,8]],77:[[3,3],[7,3]],
+    79:[[3,4],[7,4],[11,4]],80:[[4,3],[8,3],[12,3]],
+    82:[[3,3],[7,3]],85:[[3,4],[7,4],[11,4]],95:[[2,6]],
+    97:[[6,6]],101:[[6,6]],104:[[6,8]]
+  };
+  for(const {address,line:[[x,z],[X,Z]]} of plan.fronts){
+    if(!tables[address])continue;
+    const axis=wall(x,z,Math.atan2(Z-z,X-x));
+    b.part('sk.kosice.hlavna.terrace.'+address);
+    for(const [u,d] of tables[address]){
+      const level=streetLevel(axis(u,0,d)[2]);
+      const frame=(a,h,c)=>axis(a+u,h+level,c+d);
+      const f=elevation(b,frame);
+      f.box('boards',0x544337,0,.019,0,2.78,.14,2.54);
+      for(let j=-9;j<=9;j++)f.box('boards',j%2?0x84644a:0x795941,j*.145,.092,0,.14,.022,2.54);
+      seats(b,frame,0);
+      if(!['24','85','97'].includes(address))
+        canopy(f,0,address==='101'?0xe5bd6b:0xf8eed7);
+      for(const s of [-1,1]){
+        f.box('ceramic',0xeee4d4,.39*s,.946,.19,.085,.131,.084);
+        f.box('metal',0xbcc2bb,.39*s,.883,.19,.145,.012,.135);
+        f.pane('boards',0x482f21,.39*s,.984,.235,.069,.014);
       }
     }
   }
@@ -154,7 +231,22 @@ function singingFountain(b){
       const a=i/16,c=(i+1)/16;
       f.quad('glass',k%2?0xc2dbda:0x87b8c4,p(a,k),p(a,k+1),p(c,k+1),p(c,k));
     }
-    f.box('glass',0xd2ebe8,x+dx,water+.06,z+dz,.19,.07,.19);
+    // Broken spray catches the light at the apex and fans out on
+    // descent. Stable sampling keeps the silhouette still during a walk.
+    const seed=34*x+53*z+h;
+    for(let j=0;j<112;j++){
+      const t=(j+.5)/112,spread=(.04+t*t*.23)*Math.sqrt(h);
+      const [u,v,w]=p(t,j%4),a=seed+2.4*j;
+      const X=u+spread*Math.cos(a),Z=w+spread*Math.sin(a);
+      const Y=v+spread*Math.cos(23*a),r=.006+.011*(1+Math.sin(7*a))*.5;
+      const d=(s,k)=>[X+s*r+k*dx*.004,Y+k*(.028+.052*Math.abs(.5-t)),Z-s*r*Math.sin(a)];
+      f.quad('glass',j%4?0xd1e4e7:0x9bbac2,d(-1,0),d(0,1),d(1,0),d(0,-1));
+    }
+    for(let j=0;j<18;j++){
+      const a=seed+2.4*j,k=.12+.073*Math.sin(4*a);
+      const drop=(s,t)=>[x+dx+k*Math.sin(a)+s*.033,water+.04+t*.093,z+dz+k*Math.cos(a)+s*.02];
+      f.quad('glass',0xd2ebe8,drop(-1,0),drop(0,1),drop(1,0),drop(0,-.36));
+    }
   }
   b.part('sk.kosice.hlavna.fountain.0.spray');
   for(const s of [-1,1])for(let j=-9;j<=9;j++){
@@ -225,6 +317,8 @@ export function extendHlavna({layer,park,placed}){
         // on the uphill northern block. Share both with the Prešov street.
         const front=frontage(weathered(b,{base:spec.base,spacing:.8}),spec);
         if(front.shop&&!front.arcade)shopWindows(b,front);
+        if(front.church)churchFront(b,front,front.twin);
+        else streetBays(b,front);
         if(row.address==='101'){
           const axis=wall(front.x,front.z,front.angle);
           const p=(u,h,v)=>axis(front.width/2+u,spec.base+front.ground+1.09+h,.85+v);

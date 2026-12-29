@@ -78,9 +78,10 @@ def sample(ds, points):
 
 photos = {}
 for r in json.load(open("evidence/collections/kosice/images/commons.json")):
-    m = re.search(r"Hlavná (\d{1,3})(?=\.|,| |$)", r["title"])
+    m = re.search(r"Hlavn[áa]\s*(?:ul\.\s*)?(\d{1,3}(?:,\s*\d{1,3})*)(?!\d)", r["title"], re.I)
     if m and (r.get("date") or "") >= "2000":
-        photos.setdefault(m[1], []).append(r["id"])
+        for number in m[1].split(","):
+            photos.setdefault(str(int(number)), []).append(r["id"])
 out = []
 
 # First and last vertex of each street wall, left to right as seen from the street.

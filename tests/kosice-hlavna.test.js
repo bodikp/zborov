@@ -1,3 +1,5 @@
+import {observed} from '../places/sk/localities/kosice/hlavna-fronts.js';
+import evidence from '../worlds/sk/kosice/2026/evidence.json' with {type:'json'};
 import {buildStreetGround,pedestrian} from '../packages/renderer/street-ground.js';
 import {kosiceGround} from '../assets/scenes/kosice-ground.js';
 import assert from 'node:assert/strict';
@@ -14,7 +16,12 @@ test('one 2026 world adopts the square and both frontage rows',()=>{
   assert.deepEqual(world.scenes.map(s=>s.id),['sk.kosice.cathedral-square','sk.kosice.hlavna']);
   assert.equal(new Set(plan.fronts.map(row=>row.way)).size,94);
   const photos=plan.fronts.filter(row=>row.refs.length);
-  assert.equal(photos.length,37);
+  assert.equal(photos.length,76);
+  const sources=new Set(evidence.sources.map(source=>source.id));
+  for(const row of photos){
+    assert.ok(observed[row.address],row.address);
+    assert.ok(row.refs.some(id=>sources.has(id)),row.address);
+  }
   for(const n of ['7','85','105','115']){
     const row=photos.find(r=>r.address===n);
     assert.equal(streetSpec(row).levels,2);
@@ -105,4 +112,64 @@ test('a walking body follows the entire street from either end',()=>{
       assert.deepEqual(blocked,[]);
     }
   }finally{scene.dispose()}
+});
+
+test('photo title aliases and estimated cross-street returns survive survey updates',()=>{
+  const byNumber=n=>plan.fronts.find(row=>row.address===String(n));
+  for(const n of [63,65])assert(byNumber(n).refs.includes('KE-WM-11379700'));
+  assert(byNumber(64).refs.includes('KE-WM-43771910'));
+  assert(byNumber(116).refs.includes('KE-WM-20757958'));
+  assert.equal(streetSpec(byNumber(68)).levels,4);
+  assert.equal(streetSpec(byNumber(116)).bays,9);
+  assert.equal(streetSpec(byNumber(64)).returnWall,1);
+  assert.equal(streetSpec(byNumber(66)).returnWall,-1);
+  assert.equal(streetSpec(byNumber(24)).returnWall,0);
+});
+
+test('the shop threshold and upper sash sit behind the wall face',async()=>{
+  const {construction}=await import('../assets/architecture/batch.js');
+  const {buildFront}=await import('../assets/architecture/townhouse.js');
+  const {Group,Raycaster}=await import('three');
+  const b=construction();
+  const a=buildFront(b,{line:[[0,0],[12,0]],type:'merchant',recessed:true,bays:4,shops:3});
+  const root=b.finish(new Group());
+  const hit=(x,y)=>new Raycaster(new Vector3(x,y,3),new Vector3(0,0,-1)).intersectObject(root)[0];
+  try{
+    const y=a.ground+a.storey*.48;
+    for(const h of [hit(1.73,y-.38),hit(2.43,1.72)]){
+      assert.match(h.object.name,/glaz|glass/);
+      assert(h.point.z<-.03);
+    }
+    assert(Math.abs(hit(3,y).point.z)<.001);
+  }finally{root.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})}
+});
+
+test('paving is cut through to the Lower Gate treads and memorial crown reaches the mapped height',async()=>{
+  const {construction}=await import('../assets/architecture/batch.js');
+  const {gatePaving,lowerGate}=await import('../assets/scenes/kosice-gate.js');
+  const {immaculata}=await import('../assets/scenes/kosice-immaculata.js');
+  const {Group,Raycaster,Box3}=await import('three');
+  const b=construction(),c=construction();
+  gatePaving(b,streetLevel);
+  lowerGate(b,streetLevel);
+  immaculata(c,streetLevel);
+  const gate=b.finish(new Group()),column=c.finish(new Group());
+  try{
+    const height=t=>new Raycaster(new Vector3(96.54+1.35*t,4,135.06+5.21*t),new Vector3(0,-1,0)).intersectObject(gate)[0].point.y;
+    assert(height(.15)-height(.92)>2.4);
+    const top=new Box3().setFromObject(column).max.y-streetLevel(-289.64);
+    assert(Math.abs(top-14)<.22);
+  }finally{
+    for(const g of [gate,column])g.children.forEach(o=>{o.geometry.dispose();o.material.dispose()});
+  }
+});
+
+test('both unnumbered church shells keep retail fittings off the entrance',()=>{
+  for(const way of [48358523,48379555]){
+    const spec=streetSpec(plan.fronts.find(row=>row.way===way));
+    assert(spec.church);
+    assert.equal(spec.twin,way===48379555);
+    assert.equal(spec.shop,false);
+    assert.equal(spec.shops,0);
+  }
 });

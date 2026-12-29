@@ -3,6 +3,7 @@ import * as T from 'three';
 import {construction} from '../architecture/batch.js';
 import {sample} from '../architecture/resolve.js';
 import {archedShops} from '../architecture/arched-shops.js';
+import {shopWindows} from './hlavna.js';
 import {frontage,bed,plantTrees} from './urban.js';
 import {elevation,turn,wall,hip} from '../architecture/stonework.js';
 import {streetUrn} from '../architecture/street-urn.js';
@@ -209,7 +210,7 @@ export function returnFront(a){
 }
 
 function streetEnd(b,a){
-  const spec=frontage(b,returnFront(a),a.id+'-return');
+  const spec=frontage(b,{...returnFront(a),recessed:true},a.id+'-return');
   const f=elevation(b,wall(spec.x,spec.z,spec.angle));
   f.box('paving',0xcbbfae,spec.width/2,.013,1,spec.width,.035,2.14);
 }
@@ -255,7 +256,7 @@ function westernApproach(b){
     const {side,shop}=row;
     const part=key+'.'+side+'.frontage.'+row.address;
     b.part(part);
-    const spec=frontage(b,{...row,part},part);
+    const spec=frontage(b,{...row,part,recessed:true},part);
     const f=elevation(b,wall(spec.x,spec.z,spec.angle)),w=spec.width;
     if(spec.archedShops)archedShops(b,spec);
     b.part(key+'.'+side+'.frontage');
@@ -344,22 +345,45 @@ function westernApproach(b){
 
 // Address-specific masonry on the shared frontage, measured along its chord.
 function streetFront(b,house){
-  const a=frontage(b,house),{width:w,ground:y,eave:h,trim}=a;
+  // Preserve the parcel chord for selection. The three entrance arches
+  // belong on the advanced south wing, across the fold of way 48286973.
+  if(house.id==='ke-28'){
+    const wing=frontage(b,{...house,line:[house.line[0],[21.71,47.02]],bays:3,
+      balcony:false,portal:false,shops:0,recessed:true},house.id+'-wing');
+    const face=elevation(b,wall(wing.x,wing.z,wing.angle));
+    for(let j=0;j<3;j++){
+      const at=wing.width/3*(j+.5);
+      face.arch('glass',0x3c403d,at,.118,.16,2.33,3.878,.941,.209,wing.trim,false);
+      face.box('joinery',iron,at,1.709,.21,.086,3.407,.071);
+      face.box('joinery',iron,at,2.871,.22,2.41,.091,.077);
+      for(const s of [-1,1])face.box('joinery',iron,at+s*.75,1.49,.215,.052,2.78,.064);
+    }
+    const back=wall(21.71,47.02,Math.atan2(.7,-4.23));
+    const edge=elevation(b,back);
+    edge.box('render',wing.paint,2.14,wing.eave/2,-.21,4.29,wing.eave,.42);
+    for(const y of [wing.ground,wing.eave-.2])edge.box('skim',wing.trim,2.14,y,0,4.42,.31,.46);
+    house={...house,line:house.mainLine,bays:10,shops:9};
+  }
+  const a=frontage(b,{...house,recessed:true}),{width:w,ground:y,eave:h,trim}=a;
+  if(a.shop&&!a.arcade)shopWindows(b,a);
   if(a.archedShops)archedShops(b,a);
   if(a.id==='ke-30'||a.id==='ke-32')streetEnd(b,a);
   const f=elevation(b,wall(a.x,a.z,a.angle)),u=w/2;
   if(a.id==='ke-28'){
     const step=w/a.bays;
-    for(let j=0;j<3;j++){
-      const at=step*(j+.5);
-      f.arch('glass',0x3c403d,at,.118,.439,2.33,3.878,.941,.209,trim,false);
-      f.box('joinery',iron,at,1.709,.471,.086,3.407,.071);
-      f.box('joinery',iron,at,2.871,.489,2.41,.091,.077);
+    for(let j=0;j<28;j++){
+      const pt=(i,r)=>[u+r*Math.cos(i*Math.PI/28),3.12+r*Math.sin(i*Math.PI/28)];
+      f.strip('bandStone',j%2?0xc2aa91:0xd2b99f,pt(j,1.38),pt(j+.95,1.38),.492,.28);
+    }
+    for(const k of [-1,1]){
+      f.box('bandStone',0xbfa286,u+1.39*k,1.55,.29,.31,3.1,.44);
+      f.box('bandStone',trim,u+1.39*k,3.07,.32,.56,.29,.55);
+      f.box('castBronze',0x9b763c,u+.15*k,1.41,.43,.055,.47,.126);
     }
     for(const t of [-1,1]){
       f.box('skim',trim,u+1.964*t,2.071,.531,.322,4.139,.682);
       for(const j of [0,1,2,3,4]){
-        const x=u+t*(j+.5)*step;
+        const x=u+t*(j+1)*step;
         f.box('skim',trim,x,7.564,.181,.212,4.627,.289);
         f.box('skim',trim,x,9.749,.207,.44,.297,.297);
       }
@@ -379,6 +403,46 @@ function streetFront(b,house){
     for(const s of [-1,1])for(const j of [0,1,2]){
       const x=u+s*.528;
       f.box('boards',0x654934,x,.719+j*.944,.309,.856,.77,.097);
+    }
+  }
+  if(a.id==='ke-41'){
+    // OSM 48911073. Two small projecting balconies on the diagonal,
+    // between the broad Hlavná windows and the narrow return.
+    const corner=[71.15,-52.28];
+    const side=frontage(b,{...house,line:[a.line[1],corner],bays:1,shops:1,
+      depth:6,pitch:12,balcony:true,sashWidth:1.12,recessed:true},a.id+'-corner');
+    const end=frontage(b,{...house,line:[corner,[93.36,-62.29]],bays:7,shops:6,
+      depth:12,sashWidth:1.33,hoods:'flat',recessed:true},a.id+'-return');
+    shopWindows(b,end);
+    const face=elevation(b,wall(side.x,side.z,side.angle)),mid=side.width/2,v=y+a.storey;
+    face.box('bandStone',trim,mid,v,.43,2.38,.22,1.06);
+    for(const t of [-1,1]){
+      face.box('skim',trim,mid+t*.88,v-.27,.33,.23,.44,.82);
+      face.box('metal',iron,mid+t*1.09,v+1,.48,.05,.067,.97);
+      for(let j=0;j<6;j++)face.box('metal',iron,mid+t*1.09,v+.55,.16*j,.034,.91,.034);
+    }
+    for(let j=-7;j<=7;j++)face.box('metal',iron,mid+j*.155,v+.55,.94,.037,.91,.037);
+    face.box('metal',iron,mid,v+1,.94,2.26,.071,.069);
+    face.box('render',a.paint,mid,h+.46,-.2,side.width,.93,.51);
+    face.box('skim',trim,mid,h+.93,-.11,side.width+.24,.14,.82);
+    face.ring('skim',trim,mid,h+.48,.121,.21,.08,20);
+  }
+  if(['ke-32','ke-34','ke-36','ke-38'].includes(a.id)){
+    const stride=w/a.bays;
+    for(let i=0;i<a.bays;i++){
+      const x=w*(a.centres?.[i]??(i+.5)/a.bays);
+      const top=y+a.storey*(a.levels-1-.27);
+      if(a.id==='ke-32'||a.id==='ke-34'){
+        const p=t=>[x+stride*.34*t,top+.59-.24*t*t];
+        for(let k=-6;k<6;k++)f.strip('skim',trim,p(k/6),p((k+1)/6),.242,.094);
+        f.box('skim',trim,x,top+.59,.22,.16,.226,.132);
+      }else{
+        for(const sign of [-1,1]){
+          f.box('skim',trim,x+sign*.38,top+.32,.12,.19,.12,.17);
+          f.box('skim',trim,x+sign*.38,y+.39,.09,.154,.26,.13);
+        }
+        f.ring('skim',trim,x,top+.38,.19,.152,.072,16);
+      }
     }
   }
   if(a.id==='ke-34'){
@@ -429,6 +493,14 @@ export function compose({materials=true,placed,extend}={}){
   layer('Urban Tower',urbanTower);
   layer('St Elisabeth',buildElisabeth,(name,id)=>
     name==='dressedCourse'||name==='carvedStone'||(name==='glass'&&id.endsWith('.exterior.apse'))).userData.assetId=elisabeth.assetId;
+  // Keep the reviewed interior screen independent of street-shop glazing.
+  const screen=parts['St Elisabeth'].children.find(mesh=>mesh.name.endsWith(' · glazing'));
+  if(screen){
+    const streetGlass=screen.material;
+    screen.material=new T.MeshStandardMaterial().copy(streetGlass);
+    Object.assign(screen.material,{opacity:.17,roughness:.15});
+    streetGlass.dispose();
+  }
   cathedralStone(parts['St Elisabeth']);
   const park=new T.Group();group.add(park);parts.Trees=park;
   // Reuse three crowns across the mapped positions. Sizes and species are illustrative.

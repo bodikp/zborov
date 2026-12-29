@@ -39,6 +39,19 @@ export function kosiceStudy({extend,shadow,detail,interior=false}={}){
 }
 function kosiceScene(model,{shadow,detail}){
   model.groundCover={create:createGroundCover,sample:lawnSampler(Object.values(lawns),{height:.13}),parent:model.parts.Square};
+  // The existing street renderer captures the opposite buildings once
+  // per block. Keep its sky fallback on software or low-power devices.
+  if(detail&&!globalThis.matchMedia?.('(pointer: coarse)').matches){
+    model.reflections=[];
+    for(const [name,eye,radius] of [
+      ['Hlavná',[4,3,-26],44],['Alžbetina · context',[-48,3,14],32],
+      ['Hlavná · Dolná brána',[104,3,183],69],['Hlavná · Divadlo',[-33,3,-213],84],
+      ['Hlavná · Sever',[-119,4,-502],88],['Hlavná · Maratón',[-180,5,-650],84]
+    ]){
+      const mesh=model.parts[name]?.children.find(o=>o.name.endsWith(' · glass'));
+      if(mesh)model.reflections.push({mesh,eye,radius,size:128,intensity:.87});
+    }
+  }
   const church=model.parts['St Elisabeth'];
   cathedralDaylight(church);
   detail?.(model);
