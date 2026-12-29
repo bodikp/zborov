@@ -1,3 +1,7 @@
+import {streetWear} from '../materials/street-wear.js';
+import {cycleLanes,trackBed} from './kosice-paving.js';
+import {granitePavement,stream,flowingWater} from './kosice-stream.js';
+import {tramLine} from '../../places/sk/localities/kosice/plan.js';
 import {squareEdges,crossingStreets} from './kosice-ends.js';
 import {fountainGarden,slattedBench} from './kosice-park.js';
 // 2026 extension. The comparison scene keeps its original extent and camera set.
@@ -84,13 +88,8 @@ function surface(b,line,mat,tint,lift,level=false){
 }
 function streets(b,spray,zodiac){
   b.part('sk.kosice.hlavna.paving');
-  for(const [start,end] of [[-860,-109],[91,464]]){
-    for(let z=start;z<end;z+=2){
-      if((z>=133&&z<143)||(z>=159&&z<169))continue;
-      const pt=(side,v)=>[44+v*.35+side,streetLevel(v),v],next=Math.min(end,z+2);
-      b.quad('graniteSetts',0xb6aba0,pt(-115,z),pt(-115,next),pt(115,next),pt(115,z));
-    }
-  }
+  granitePavement(b,streetLevel,plan.channels);
+  cycleLanes(b,plan.cycleways,streetLevel);
   crossingStreets(b,streetLevel);
   gatePaving(b,streetLevel);
   lowerGate(b,streetLevel);
@@ -105,22 +104,12 @@ function streets(b,spray,zodiac){
   for(const [x,z] of plan.lamps)streetLamp(lifted(()=>streetLevel(z)),x,z,4.84);
   b.part('sk.kosice.hlavna.tracks');
   for(const line of plan.rails){
-    const dense=[line[0]];
-    for(let i=1;i<line.length;i++){
-      const [x,z]=line[i-1],[X,Z]=line[i],n=Math.ceil(Math.hypot(X-x,Z-z)/1.6);
-      for(let j=1;j<=n;j++)dense.push([x+(X-x)*j/n,z+(Z-z)*j/n]);
-    }
-    const trackBase=line[0][1] < -740 ? .059 : .012;
+    const outer=line[0][1]<-740;
+    const trackBase=outer?.059:.012;
+    const dense=trackBed(b,line,plan.channels,streetLevel,trackBase,outer);
     tramTrack(lifted(z=>streetLevel(z)+trackBase),dense,1.435);
-    for(let i=1;i<dense.length;i++){
-      const [x,z]=dense[i-1],[X,Z]=dense[i],w=Math.hypot(X-x,Z-z);
-      const point=(u,v,k)=>[u+(-Z+z)*k/w,streetLevel(v)+trackBase-.006,v+(X-x)*k/w];
-      for(const side of [-1,1]){
-        const a=side*1.1,c=side*1.26;
-        b.quad('bandStone',0xc1b29e,point(x,z,a),point(X,Z,a),point(X,Z,c),point(x,z,c));
-      }
-    }
   }
+  trackBed(b,tramLine,[],streetLevel,.008);
   plots.forEach((plot,i)=>{
     b.part('sk.kosice.hlavna.bed.'+plan.beds[i].way);
     plot.draw(b);
@@ -332,9 +321,12 @@ export function extendHlavna({layer,park,placed}){
     zodiac=fountainSpray(b,'zodiacSpray');
     levels=streets(b,spray,zodiac);
   });
+  streetWear(garden);
   spray.attach(garden);
   zodiac.attach(garden);
   poolRipples(garden,levels);
+  const watercourse=layer('Čermeľský potôčik',b=>stream(b,streetLevel,plan));
+  flowingWater(watercourse,garden);
   layer('Divadlo',buildTheatre).userData.assetId=theatreId;
   layer('Námestia',b=>squareEdges(b,plan.context,streetLevel));
   for(const [start,end,label] of [[-800,-560,'Maratón'],[-560,-350,'Sever'],[-350,-105,'Divadlo'],[80,280,'Dolná brána']]){

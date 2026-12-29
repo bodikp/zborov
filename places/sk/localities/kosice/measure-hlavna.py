@@ -326,10 +326,35 @@ for i in (4452968, 372882658, 978188909):
     for segment in getattr(line, "geoms", [line]):
         rails.append([[round(x, 3), round(z, 3)] for x, z in segment.coords])
 
+# The square already includes 28210333. Complete the opposite track
+# in the full walk without changing the standalone square study.
+west_track = LineString(ways[28290202][1]).intersection(box(-300, -109, 200, 91))
+rails.append([[round(x, 3), round(z, 3)] for x, z in west_track.coords])
+
+# Keep the two cycle routes continuous at the old square boundary.
+def connected(ids):
+    line = list(ways[ids[0]][1])
+    for i in ids[1:]:
+        segment = ways[i][1]
+        assert line[-1] == segment[0]
+        line.extend(segment[1:])
+    return line
+
+
+cycleways = [connected(ids) for ids in (
+    (22895876, 754971097, 1485805441),
+    (1485805429, 352217276),
+)]
+channels = [ways[i][1] for i in (26780695, 26780696)]
+bridges = [ways[i][1][:-1] for i in (917207741, 917207740, 917207748, 917207749, 917207753)]
+
 data = dict(
     context=context,
     lamps=lamps,
     rails=rails,
+    cycleways=cycleways,
+    channels=channels,
+    bridges=bridges,
     profile=profile,
     trees=trees,
     beds=beds,

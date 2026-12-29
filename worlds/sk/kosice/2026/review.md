@@ -85,3 +85,7 @@ The light profile projects the two Hlavná rows and tree crowns from the model. 
 Compared ten fixed street views against 911e8b1b in the light visitor. At the north turn look across the tram curve at the corner cap. The first draft had a blank west wall and lacked a supporting drum. At the south turn face the crossing between the dark hotel podium and the apartment block. Check the recessed upper hotel floors from further up Hlavná and the length of the return behind the turret at 108. See the [survey](../../../../places/sk/localities/kosice/hlavna.md#views-beyond-the-two-turns) for measured heights and limitations.
 
 The westward view across Hviezdoslavova still has a bare skyline either side of the museum. The southern hotel displays and road markings are schematic. Background buildings use inferred rear profiles. The fixed views test changes across builds without fitting the source cameras. The limits on the walking route are unchanged.
+
+## Street surfaces · builder inspection
+
+Compared 16 fixed visitor views along both runs, through the square and at the ends. The separate paving, cycle lanes and track beds break up the granite field. Reduced the pink cast of the lanes and removed regular wave bands. The walking test crosses all five mapped decks in both directions and stops at three open banks. Check the joins at intersections, repeating paving and missing activity in wider views. The water shading approximates reflections. These checks do not establish photo parity.

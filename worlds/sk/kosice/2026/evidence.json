@@ -636,6 +636,18 @@
       "use": "support",
       "notes": "September 2020. South square modern blocks, horizontal window strips and tall road lamps.",
       "limits": "Oblique distant view. Does not identify every block or confirm current cladding."
+    },
+    {
+      "id": "KE-WM-47842709",
+      "use": "support",
+      "notes": "April 2011. Paired tram tracks, weathered grooves, darker setts and raised stone channel edges.",
+      "limits": "Earlier street finish. Does not establish present wear or exact bed widths."
+    },
+    {
+      "id": "KE-WM-198134030",
+      "use": "support",
+      "notes": "Muted reddish granite at the central square.",
+      "limits": "Local colour reference only. Light and weather vary along the walk."
     }
   ]
 }

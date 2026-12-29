@@ -73,7 +73,7 @@ export function groundShade(model){
   const map=streetAmbient(model.parts.Trees);
   for(const name of ['Square','Alžbetina · context','Hlavná','Hlavná · park']){
     for(const mesh of model.parts[name].children){
-      if(!/ · (graniteSetts|paving|turf)$/.test(mesh.name))continue;
+      if(!/ · (graniteSetts|paving|turf|asphalt)$/.test(mesh.name))continue;
       const p=mesh.geometry.attributes.position;
       const uv=new Float32BufferAttribute(new Float32Array(2*p.count),2);
       for(let i=0;i<p.count;i++)uv.setXY(i,u(p.getX(i),p.getZ(i))/width,v(p.getZ(i))/height);

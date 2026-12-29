@@ -1,10 +1,12 @@
+import {construction} from '../assets/architecture/batch.js';
+import {stream,flowingWater} from '../assets/scenes/kosice-stream.js';
 import {observed} from '../places/sk/localities/kosice/hlavna-fronts.js';
 import evidence from '../worlds/sk/kosice/2026/evidence.json' with {type:'json'};
 import {buildStreetGround,pedestrian} from '../packages/renderer/street-ground.js';
 import {kosiceGround} from '../assets/scenes/kosice-ground.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {Vector3,Triangle} from 'three';
+import {Vector3,Triangle,Group,PerspectiveCamera,ShaderLib} from 'three';
 import {resolveWorld} from '../tools/reconstruction.mjs';
 import {compose} from '../assets/scenes/kosice.js';
 import {extendHlavna,streetLevel,streetSpec} from '../assets/scenes/kosice-hlavna.js';
@@ -89,6 +91,20 @@ test('a walking body follows the entire street from either end',()=>{
   const scene=compose({materials:false,extend:extendHlavna});
   try{
     const support=kosiceGround(scene,buildStreetGround);
+    // Water sits below the walking surface. Only the five mapped slabs
+    // carry a full crossing, including both lips of the stone channel.
+    for(const [x,z] of [[-128.45,-510],[-105.83,-440],[123.92,211]]){
+      assert.equal(support(x,z),null,'open stream at '+z);
+    }
+    assert.equal(plan.bridges.length,5);
+    for(const deck of plan.bridges){
+      const [x,z]=deck.reduce(([a,c],[u,v])=>[a+u/deck.length,c+v/deck.length],[0,0]);
+      for(const side of [-1,1]){
+        const crossing=pedestrian(support,[x-side*1.15,z+side*.37]);
+        crossing.move(side*2.3,-side*.74);
+        assert.ok(Math.abs(crossing.eye[0]-x-side*1.15)<.01,'bridge at '+z);
+      }
+    }
     assert.equal(new Set(streetViews.map(v=>v.id)).size,8);
     for(const {id,eye:[x,,z]} of streetViews)assert.notEqual(support(x,z),null,id);
     for(const stop of stops){
@@ -437,4 +453,36 @@ test('the hotel steps back above its podium and the northern corner rises above 
   assert.ok(podium>10&&podium<12);
   assert.ok(tower>44&&tower<50);
   assert.ok(cap>23&&cap<29);
+});
+
+test('western tramway continues across the square and both cycle lanes span Hlavná',()=>{
+  const west=plan.rails.find(line=>line[0][1]===-109&&line.at(-1)[1]===91);
+  assert.deepEqual(west[0],plan.rails[2].at(-1));
+  assert.deepEqual(west.at(-1),plan.rails[3][0]);
+  assert.equal(plan.cycleways.length,2);
+  for(const line of plan.cycleways){
+    assert(Math.min(...line.map(p=>p[1]))<-750);
+    assert(Math.max(...line.map(p=>p[1]))>250);
+  }
+});
+
+test('flow advances near visible water and preserves the fountain animation',()=>{
+  const b=construction(),group=new Group(),garden=new Group();
+  stream(b,streetLevel,plan);
+  b.finish(group,undefined,{label:'channel'});
+  const camera=new PerspectiveCamera(55,1.5,.05,500);
+  garden.userData.animate=(_camera,seconds)=>seconds===4;
+  flowingWater(group,garden);
+  const shader={...ShaderLib.standard,uniforms:{}};
+  group.children.find(m=>m.name.endsWith(' · glass')).material.onBeforeCompile(shader);
+  camera.position.set(-130,2.46,-510);
+  camera.lookAt(-126.4,.73,-504);
+  assert.equal(garden.userData.animate(camera,1.25),true);
+  assert.equal(shader.uniforms.streamTime.value,1.25);
+  camera.position.set(0,2,0);
+  assert.equal(garden.userData.animate(camera,2),false);
+  assert.equal(shader.uniforms.streamTime.value,1.25);
+  group.visible=false;
+  assert.equal(garden.userData.animate(camera,3),false);
+  assert.equal(garden.userData.animate(camera,4),true);
 });

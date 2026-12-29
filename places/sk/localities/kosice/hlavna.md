@@ -21,6 +21,12 @@ python3 places/sk/localities/kosice/measure-hlavna.py block.osm dmr5_jtsk03.tif 
 diff worlds/sk/kosice/2026/placements.json /tmp/placements.json
 ```
 
+## Street surface and water
+
+The same OSM extract gives two one-way asphalt cycle lanes about 1.09 km each, 2 m wide. Way 28290202 completes the western tram route across the square opposite 28210333. Ways 26780695 and 26780696 trace the 0.7 m wide Čermeľský potôčik for 248 m north and 73 m south. The five mapped footbridge outlines are on the northern run.
+
+KE-WM-47842709 shows the paired tracks and dark edges to the grooves. Compare KE-WM-43763532 at 106 for joint growth, a slotted drain and circled 10, KE-WM-43764084 at 108 for the stone lip and shallow brown water, KE-WM-43767683 at 115 for the dry stretch and KE-WM-198134030 for square stone colour. The bed widths, water level and flow, stone sizes, continuous drains, paint intervals and wear are estimates. Check resurfacing and seasonal water against current views.
+
 ## Street evidence
 
 The [Commons inventory](../../../../evidence/collections/kosice/images/commons.json) provides 97 address links for 76 of the 94 extension fronts. The matcher includes Hlavná ul., Hlavna without a space and paired numbers such as 063, 065. These links are leads. Named views add three buildings and one neighbour. At 80 addresses a linked photograph informed the elevation. The other 14 fronts lack an address match. The two church sites use separate evidence. See [selected sources](../../../../worlds/sk/kosice/2026/evidence.json) for dates and [streetSpec](../../../../assets/scenes/kosice-hlavna.js) for the interpretation. Check rainwater details, the tenancy and glazing dates before treating them as current.
