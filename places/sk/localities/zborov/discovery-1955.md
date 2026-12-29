@@ -35,13 +35,21 @@ I reopened [Monument revue 1/2014, PDF page 12, printed page 10](https://www.pam
 
 For ordinary houses the [Podhradie accounts](../../../../research/interiors/1900-1960.md) under Zboró and Debrecenfalva document earlier rebuilding. PDF page 13 discusses wooden barracks and reconstruction after the First World War. Check survival individually before transferring a 1910s design. The [district studies](../../../../evidence/surveys/zborov/README.md) supply analogues for house forms, gates, barns and work yards. A roof mark alone does not identify a household, its occupants, use, cladding, door side, garden crop or tree species.
 
+## Reading conflicts along the Kamenec
+
+A second inspection of MP-079 at level 18 used the model centres as search positions. On the northeast bend the bright rectangles around H50 and H51 sit obliquely to a pale track. The track passes on the river side of both groups. In the register the straight segment passed within about 2.6 m and 4.5 m of their centres and excluded both. The fitted bend leaves the marks in place. Neither the road edge nor the existence of a particular house in 1955 is independently measured.
+
+Around H67 a short pale feature coincides with the line of the lane. At H107 the earlier track ran toward the water with no registered crossing. These placements remain especially uncertain. Both now fit after separating the tracks on opposite banks. Retain the hypothesis in the register and look for the sheet or a second exposure before promoting either.
+
+The apparent street at H122 and H123 is a long interrupted pale band. A crossing line, shadows and adjacent open ground make it hard to separate short roof marks from a track. At H156 and H174 parallel bright bands occupy a junction. At H213 the pale roof ends close to the road. Checking the widths and extents there is preferable to filling every gap with a smaller house. H54, H55 and H58 still conflict with the modelled channel. That channel comes from the terrain used for the visitor. Its position in the flight year is uncertain.
+
 ## What the current visit actually contains
 
 The [dated register](../../../../worlds/sk/zborov/1955/placements.json) has 245 candidate rectangles, 22 road lines and four timber crossings. At 9482f12c the [settlement builder](../../../../packages/world/valley.js) resolves 214 ordinary placements through regional templates. It reduces 26 and omits 31. The [register review](../../../../worlds/sk/zborov/1955/review.md#register-and-unresolved-fits) identifies each affected mark and the checks still needed. The main uncertainty is whether clearance failures indicate misregistration, a displaced road or an ambiguous mark. The historical survey may predate the modelled year.
 
-There are 185 inferred homes and 29 service buildings. The repeated Richvald and Frička forms reflect template selection. The fitted yards connect pedestrian and wagon entrances to streets. The [asset needs](../../../../worlds/sk/zborov/1955/asset-needs.md) cover how those thresholds and openings look at walking distance. The open estate grounds, grouped bank planting and long strips beyond the eastern roofs are hypotheses about landscape structure. Verify individual boundaries and crops separately.
+The first reviewed layout had 185 inferred homes and 29 service buildings. The [revised lanes](../../../../worlds/sk/zborov/1955/review.md#current-placement-pass) admit four more marks and leave 27 unresolved. The repeated Richvald and Frička forms reflect template selection. The fitted yards connect pedestrian and wagon entrances to streets. The [asset needs](../../../../worlds/sk/zborov/1955/asset-needs.md) cover how those thresholds and openings look at walking distance. The open estate grounds, grouped bank planting and long strips beyond the eastern roofs are hypotheses about landscape structure. Verify individual boundaries and crops separately.
 
-Run `node checks/village-walk.mjs` from packages/world. The 1955 checks exercise the 279 m manor walk and 218 m Duklianska approach in both directions. The [parish camera](../../../../packages/world/waypoints.js) looks back from a different angle because of canopy. Check the original approach on foot, including the first view of the chapel. A clear camera and a collision pass do not establish continuous wayfinding.
+Run `node checks/village-walk.mjs` from packages/world. The 1955 checks exercise the 266 m manor walk and 218 m Duklianska approach in both directions. The [parish camera](../../../../packages/world/waypoints.js) looks back from a different angle because of canopy. Check the original approach on foot, including the first view of the chapel. A clear camera and a collision pass do not establish continuous wayfinding.
 
 ## Extent and checks
 

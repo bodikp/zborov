@@ -14,7 +14,15 @@ achieved:
 
 The target remains A2/R3/C3. Treat this as a working reconstruction. The historical mosaic supports the arrangement of the main groups, open ground and crossings. Its exposure year and registration remain unresolved. Neither a roof mark nor a plausible door establishes who lived there or what the façade looked like.
 
-## What is built
+## Current placement pass
+
+The [bend and bank review](../../../../places/sk/localities/zborov/discovery-1955.md#reading-conflicts-along-the-kamenec) led to a new fit of the inferred lanes. The earlier route near H50 and H51 cut into both marks. Other lines crossed the Kamenec without a deck. The new fit follows the outside of the northeast bend and keeps the parish approach on the inside. It ends the two tracks separately where the evidence does not establish a crossing. On the southeast side the lane stays east of the channel. These lines test one possible layout on the existing terrain. A track ending on a bank may have continued differently in 1955.
+
+**218 of 245 ordinary marks now have L1 placements.** H50, H51, H67 and H107 join the earlier 214. The fit yields 189 inferred houses (65 Richvald, 64 Frička, 31 Podhradie, 19 Dlhá Lúka, 9 Stebník and one Mokroluh) and 29 service buildings (19 cart barns and 10 byres). Changes to orientation and available yard sides can change the template. These are model counts.
+
+The channel check finds four road spans on four registered decks. The revised layout has 199 foot approaches, 83 wagon approaches at 2.4 m and one at 2 m. The checks found no blocked points in 25,817 approach samples and 14,168 road samples. All 10,332 gate samples lie within the stone thickness, with 9–55 mm exposed. The previously scored visit and the follow-up stills below predate these lane adjustments.
+
+## What was built at 9482f12c
 
 The model uses L1 for **214 ordinary buildings** out of 245 candidate marks. All 214 resolve through the shared regional house builder. The six dedicated L3 states remain in the [target](target.md). No ordinary property meets the threshold for L2. See the [search area near St Sophia](../../../../places/sk/localities/zborov/discovery-1955.md#ordinary-properties-near-st-sophia).
 
@@ -31,15 +39,15 @@ R13 guided the group of pale walls, hips and projecting entrances. The gabled po
 
 Building rows give ID, centre u and v, width, depth, rotation in radians and a nominal 4.75 m peak. Roads give width and points. Crossings give endpoints and width. Dimensions are metres in the [world frame](world.json). The old HOFM display conversion used u = 1.004327x − 496.45 and v = 1.004327y − 681.75. Row rotations include synthetic offsets of up to two degrees. Decimal precision preserves the previous layout. H163–H167 retain the earlier bend corrections. H165 runs across the street and the pale mark at H167 is ambiguous. Lane adjustments around monuments and river crossings are hypotheses. See the [source limits](../../../../places/sk/localities/zborov/discovery-1955.md#reading-the-plan).
 
-**26 reduced marks.** H52, H69, H79, H81, H111, H119, H150, H155, H169, H171, H177, H184, H190, H196, H199, H204, H212 and H218 keep their centres. H44, H62, H70, H136, H161, H179, H221 and H227 use a smaller rectangle shifted inside the original mark. These are provisional fits. Check the original plan before reading an inset as a measured setback.
+**26 reduced marks.** H50, H66, H69, H79, H81, H111, H119, H150, H155, H169, H171, H179, H184, H190, H196, H199, H204, H212 and H218 keep their centres. H44, H70, H107, H136, H161, H221 and H227 use a smaller rectangle shifted inside the original mark. These are provisional fits. Check the original plan before reading an inset as a measured setback.
 
-**31 unresolved marks.** The following conflicts use original rectangles against the model's roads, channel reservation, landmark precincts and fitted neighbours. No candidate was deleted from the source register.
+**27 unresolved marks.** The following conflicts use original rectangles against the model's roads, channel reservation, landmark precincts and fitted neighbours. No candidate was deleted from the source register.
 
 | Conflict | IDs | Next check |
 | --- | --- | --- |
-| Road only · 19 | H2, H5, H50, H51, H67, H106, H109, H122, H123, H156, H162, H166, H170, H174, H180, H213, H222, H231, H232 | Compare road edges and ridge centres at the northern bend, estate paths, Duklianska and southern fork. A line width can exclude a real frontage. |
-| Channel and road · 6 | H54, H55, H58, H107, H131, H224 | Check whether banks and approaches moved between the flight and the terrain survey. |
-| Channel only · 1 | H108 | The previous building intersected the modelled river. Check for a displaced mark or misread crossing. |
+| Road only · 16 | H2, H5, H106, H109, H122, H123, H156, H162, H166, H170, H174, H180, H213, H222, H231, H232 | Compare road edges and ridge centres at the northern bend, estate paths, Duklianska and southern fork. A line width can exclude a real frontage. |
+| Channel and road · 2 | H131, H224 | Check whether banks and approaches moved between the flight and the terrain survey. |
+| Channel only · 4 | H54, H55, H58, H108 | These marks intersect the modelled river. Check for a displaced mark or misread crossing. |
 | Landmark precinct · 4 | H38, H39, H124, H129 | Distinguish the church, chapel and manor outlines from separate outbuildings. |
 | Earlier fit · 1 | H105 | Check for a shared range or duplicate near H97. |
 
@@ -74,6 +82,12 @@ The two turns now show the entrance to the span and St Sophia above the deck. Th
 To compare the H. Fialová print, use the centre 553 × 400 of `a80` for the 380 × 275 reference aspect. Fourteen estimated points on the model and print constrained the lens and pose. They include the gallery, lower openings and wing windows, two tower corners, both roof tips and the chimney. A robust least-squares pinhole fit with no roll or shift gave a vertical field of 16.453° at 1.605 m above the terrain. The eye height was constrained near standing height. All points contributed to the fit. There is no independent residual test or known original lens.
 
 This projection separates the cap from the main roof and restores the sequence of chimney, dormers and paired arches. Keep the roof pending independent evidence. At `6f1c7016` the right crown extends out of frame, but screens too little of the outer wall. The foreground planting reads as pointed cones in both `a80` and `manor`. A80 shows a low broad mass and a small tree in front of the left wall.
+
+### Terrain contact
+
+At `9150fba0`, the closed timber gates have scribed lower edges and a level head. The original 86 openings included 80 with at least one buried sill sample, reaching 544 mm at H243. The revised stone thresholds expose 9–55 mm across 10,578 samples. The returning reviewer inspected six development stills before the last adjustment to keep the upper hardware level. Both leaves meet the stone in `cart-low` and `cart-close`. The uphill leaf has little visible clearance in `south-gate`. The large exposed plinth still reads as uniform masonry. Opening a gate uphill has not been simulated.
+
+The same check found H11 seated and the revised low mound closer to the A80 silhouette. In the public view, the shrubs show thin stems and little contact shadow. From the print position their crowns merge into a dark shape.
 
 ## Reproduction
 

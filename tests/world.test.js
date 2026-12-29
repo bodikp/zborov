@@ -109,3 +109,23 @@ test('individual street fronts use registered frames and fit exposed walls',()=>
     }
   }
 });
+
+test('1955 river approach keeps the footbridge entrance within the forward view',()=>{
+  const route=passage(1955);
+  // Use the start of the recorded span, independent of how many turns
+  // precede it. Check the unsmoothed 6 m lookahead used by followRiver.
+  const {crossings}=JSON.parse(readFileSync('worlds/sk/zborov/1955/placements.json'));
+  const [u,v]=at(...crossings[0]);
+  let entrance;
+  for(let d=0;d<route.length;d+=.1){
+    const [x,z]=route.sample(d);
+    if(Math.hypot(x-u,z-v)<.1){entrance=d;break}
+  }
+  assert(entrance>=40);
+  const half=Math.atan(1.6*Math.tan(33*Math.PI/180));
+  for(let d=entrance-40;d<entrance-1;d+=.1){
+    const [x,z]=route.sample(d),[a,b]=route.sample(d+6);
+    const dot=(a-x)*(u-x)+(b-z)*(v-z);
+    assert(dot>Math.cos(half)*Math.hypot(a-x,b-z)*Math.hypot(u-x,v-z),'lost landing at '+d);
+  }
+});
