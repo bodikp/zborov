@@ -2,6 +2,7 @@
 import argparse
 import json
 import math
+import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -12,6 +13,7 @@ from rasterio.windows import Window
 parser = argparse.ArgumentParser()
 parser.add_argument('dmr')
 parser.add_argument('dmp')
+parser.add_argument('--fronts', action='store_true', help='compare the two Hlavná roof profiles')
 args = parser.parse_args()
 project = Transformer.from_crs(4326, 8353, always_xy=True)
 
@@ -57,3 +59,48 @@ for x, z, radius in [(-25, 0, 8), (0, -50, 14), (49, -11, 8), (49, 86, 6), (20, 
     e, n = xy(x, z)
     mask = np.hypot(cols-262789.5-e, -1208540.5-rows-n) < radius
     print((x, z, radius), np.percentile((surface-ground)[mask], [0, 50, 95, 100]).round(2))
+
+
+def compare_profiles():
+    # Use resolved templates, including the exact level adopted by the walk.
+    script = """
+        import {fronts,walkingFronts} from './assets/scenes/presov.js';
+        import {resolveFront} from './assets/architecture/townhouse.js';
+        import {grade} from './packages/world/presov-terrain.js';
+        const old=new Map(fronts.map(h=>[h.id,resolveFront(h)]));
+        console.log(JSON.stringify(walkingFronts.map(h=>{
+          const {id,line,eave,rise}=resolveFront(h),[[x,z],[u,v]]=line;
+          const prior=old.get(id);
+          return [id,line,254+grade((x+u)/2,(z+v)/2),prior?prior.eave+prior.rise:null,eave+rise];
+        })));
+    """
+    houses = json.loads(subprocess.check_output(
+        ['node', '--input-type=module', '-e', script], cwd=record.parents[4]))
+    errors = []
+    print('Front / 1, 3, 7, 11 m behind wall / peak / old / visit (m above local base)')
+    for name, ((x, z), (u, v)), base, old, new in houses:
+        dx, dz = u-x, v-z
+        width = math.hypot(dx, dz)
+        profile = []
+        for depth in range(1, 15):
+            cells = set()
+            for t in np.linspace(.17, .83, 21):
+                e, n = xy(x+t*dx+depth*dz/width, z+t*dz-depth*dx/width)
+                i, j = math.floor(e+262790), math.floor(-1208540-n)
+                if not (0 <= j < surface.shape[0] and 0 <= i < surface.shape[1]):
+                    raise ValueError('Roof outside raster '+name)
+                cells.add((j, i))
+            profile.append(np.median([surface[cell] for cell in cells])-base)
+        peak = max(profile)
+        print(name, *(round(float(profile[k]), 2) for k in (0, 2, 6, 10)),
+              round(float(peak), 2), round(old, 2) if old else '-', round(new, 2))
+        # Compare only unchanged chords. The divided frontage and new infill
+        # have no one-to-one counterpart in the original study.
+        if old is not None and name != 'po-75':
+            errors.append([abs(old-peak), abs(new-peak)])
+    print(len(errors), 'paired mean absolute crest differences (m)',
+          np.mean(errors, axis=0).round(2))
+
+
+if args.fronts:
+    compare_profiles()

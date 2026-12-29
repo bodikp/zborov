@@ -36,3 +36,25 @@ Keep the published 71 m control for St Nicholas. The raster misses the thin tip 
 [Ground samples](../../../../worlds/sk/presov/2026/ground.json) store centimetres relative to 254 m Bpv. Rows run from −80 to 120 m along Hlavná, columns from −56 to 64 m across, at 5 m spacing. [Terrain code](../../../../packages/world/presov-terrain.js) smooths neighbouring samples, interpolates between them and levels the fountain apron. It keeps individual landmark roofs level and fits the bases to the ground. [Pedestrian support](../../../../packages/world/presov.js) adds the locally modelled kerb and pavement heights. It uses the same grade as the visible surface. Paving details and terrain inferred beneath buildings are approximate. The measured north approach is higher than the park. A level plaza remains appropriate only for reproducing the earlier study.
 
 Derived terrain and surface measurements © ÚGKK SR, DMR 5.0 and DMP 1.0. Aerial measurements © GKÚ Bratislava, NLC, Ortofotomozaika SR 2025. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reprojected, sampled and offset for the visit. Map features © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
+
+## Street walls and roof profiles
+
+Run `python3 measure-heights.py DMR5.tif DMP1.tif --fronts` here with the same aligned survey products and the repository's Node dependencies. The [walking profiles](../../../../assets/scenes/presov-fronts.js) use the 2021 surface to estimate scale and the 2025 aerial to check the street wall. The earlier camera study retains its own geometry.
+
+At each whole metre from 1 to 14 m behind a chord, take 21 equally spaced positions across its middle 66%. Count each 1 m raster cell once per section and take the median surface height. Subtract the visit's ground elevation at the chord midpoint. The highest of those medians is a rough roof control. Compare it with the template eave plus rise, excluding chimneys, decorative attics and other additions. The figures below are metres above the local base, rounded for comparison.
+
+| Placement | Surface at 1 m | Surface at 7 m | Highest median | Study roof | Walk roof |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 81 | 14.09 | 13.17 | 14.09 | 11.94 | 14.10 |
+| 83 | 10.68 | 13.19 | 13.91 | 14.23 | 13.90 |
+| 85 | 10.67 | 13.81 | 13.86 | 11.94 | 13.85 |
+| 87 | 9.60 | 11.94 | 13.51 | 15.21 | 13.40 |
+| Infill between 87 and 91 | 9.74 | 11.05 | 11.90 | — | 11.90 |
+| School | 14.96 | 17.15 | 17.27 | 16.85 | 17.10 |
+| 90 | 12.63 | 11.73 | 12.63 | 12.57 | 12.30 |
+| 80A | 10.83 | 14.61 | 16.27 | 13.95 | 16.20 |
+| Southern infill key 73 | 17.10 | 18.37 | 18.78 | 11.43 | 18.65 |
+
+Across the 27 unchanged chords the mean absolute difference to this control falls from 2.20 m to 0.40 m. This describes the fit to the data used for modelling. It cannot validate roof shape or establish present-day heights. The crest comparison excludes the extra west infill and both parts of the divided 75 chord. At 3 m behind that chord the surface drops from about 270.5 m Bpv to 265 m near the eighth metre from its southern end. The split follows that change without assigning a new postal address.
+
+Storey counts, the rises behind shallow parapets, rear depths, side windows and retail layouts are interpretations. The highest median can include neighbouring roofs, a parapet or vegetation. It can also miss an offset ridge. At Nos. 82, 84 and 88 the roof control omits the separately modelled attic details. Retain the photograph-based openings there. At 80A the steep roof approximates the measured height over the existing short shell. Check the rear slope separately. Beyond the north limit the distant street walls provide a silhouette only.

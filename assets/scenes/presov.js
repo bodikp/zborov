@@ -1,3 +1,4 @@
+import {visitFronts} from './presov-fronts.js';
 import {streetDetails,displayWindow} from './presov-street.js';
 import {eastFront} from './presov-east.js';
 import {terrace} from './presov-terrace.js';
@@ -51,7 +52,7 @@ for(const [n,t,b,c] of [[81,'merchant',5,4],[83,'plain',3,2],[85,'merchant',3,3]
   front(n,lines[n].line,t,b,n===88?0xe8ddc3:n===84?0xefe8d7:tint[c],
     n===88?{levels:2,ground:4.46,storey:4.72,shops:0}:
     n===84?{ground:4.06,storey:4.69,shops:3,shopSigns:0x938674}:{ground:n>87?4.75:4.12});
-function row(ids,points,east){
+function infill(ids,points,east){
   ids.forEach((n,i)=>{
     const line=points.slice(i,i+2),w=Math.hypot(line[1][0]-line[0][0],line[1][1]-line[0][1]);
     front(n,east?line:line.reverse(),['merchant','plain','tenement','merchant'][i%4],
@@ -59,10 +60,10 @@ function row(ids,points,east){
   });
 }
 // Generalised street-side endpoints, PO-OSM-HLAVNA © OpenStreetMap contributors.
-row([98,96,94,92],[[17.6,-87.2],[20.5,-79.5],[25,-68.5],[29.4,-56.8],lines[90].line[0]],true);
-row(['80A',80,78,76,74,72,70],[lines[82].line[1],lines['80A'].line[1],lines[80].line[1],[79.2,53.5],[82.4,60.6],[85.9,68.3],[91.8,84.1],[94.7,91.7]],true);
-row([93,91],[[-60.5,-61.2],[-57.7,-44.8],[-56.2,-37.1]],false);
-row([79,77,75,73,71,69],[lines[81].line[0],[-35.7,26.7],[-25.3,43.8],[-5.8,71.8],[4.8,88.4],[11.3,98],[16.1,104]],false);
+infill([98,96,94,92],[[17.6,-87.2],[20.5,-79.5],[25,-68.5],[29.4,-56.8],lines[90].line[0]],true);
+infill(['80A',80,78,76,74,72,70],[lines[82].line[1],lines['80A'].line[1],lines[80].line[1],[79.2,53.5],[82.4,60.6],[85.9,68.3],[91.8,84.1],[94.7,91.7]],true);
+infill([93,91],[[-60.5,-61.2],[-57.7,-44.8],[-56.2,-37.1]],false);
+infill([79,77,75,73,71,69],[lines[81].line[0],[-35.7,26.7],[-25.3,43.8],[-5.8,71.8],[4.8,88.4],[11.3,98],[16.1,104]],false);
 front(139,[[-31,-36.1],[-15.8,-39.1]],'plain',5,0xe4c492,{depth:26.22,storey:4.17});
 
 // PO-WM-110097374 looks across the crossing to the pink house and the
@@ -89,6 +90,8 @@ const localFronts={
 for(const h of fronts)Object.assign(h,localFronts[h.id.slice(3)]);
 
 const iron=0x393c36;
+export const walkingFronts=visitFronts(fronts);
+
 function segment(b,a,q){
   return {f:elevation(b,edge(a,q)),w:Math.hypot(q[0]-a[0],q[1]-a[1])};
 }
@@ -124,10 +127,10 @@ function garden(b){
   neptune(b);
 }
 
-function street(b,survey){
+function street(b,survey,row){
   const d=elevation(b,wall(0,0,-24*Math.PI/180));
   d.box('graniteSetts',0x938578,4,-.15,20,120,.28,200);
-  for(const {line:[a,q]} of [...fronts,lines[86]]){
+  for(const {line:[a,q]} of [...row,lines[86]]){
     const {f,w}=segment(b,a,q);
     f.box('paving',0xa79d90,w/2,.016,2.14,w,.045,4.32);
     f.box('bandStone',0x8d8175,w/2,.04,4.27,w,.045,.21);
@@ -250,6 +253,7 @@ function street(b,survey){
 export function compose({materials=true,placed,survey=false}={}){
   const library=materials?civicLibrary():null, group=new T.Group(),parts={};
   const finishes=materials?mineralSurfaces():null;
+  const row=survey?walkingFronts:fronts;
   const paving=pavingField(trees);
   const reflections=[];
   // Capture just outside the south porch, museum bays and stepped choir.
@@ -277,10 +281,10 @@ export function compose({materials=true,placed,survey=false}={}){
     group.add(g);parts[name]=g;
   }
   layer('Street fronts',b=>{
-    for(const h of fronts){
+    for(const h of row){
       b.part(h.id);
       const a=frontage(b,h);
-      if(a.shop)shopWindows(b,a);
+      if(a.shop&&!a.displayCase)shopWindows(b,a);
       if(a.passage)metodova(b,a);
       if(survey)streetDetails(b,a);
       // The school frames the western approach to Holy Trinity. A deep
@@ -347,7 +351,7 @@ export function compose({materials=true,placed,survey=false}={}){
     for(const [seed,[line,bays]] of [
       [[[.53,-80.3],[-14.6,-121.7]],12],
       [[[-29,-69.5],[.53,-80.3]],8],
-      [[[-56.2,-37.1],[-54.6,-28.58]],3],
+      [survey?null:[[-56.2,-37.1],[-54.6,-28.58]],3],
       [[[-73.5,-35],[-75.9,-51]],5],
       [[[2.6,-125.3],[17.6,-87.2]],11],
       [[[-14.6,-121.7],[-29.1,-162.4]],10],
@@ -360,7 +364,19 @@ export function compose({materials=true,placed,survey=false}={}){
       [[[114,216],[64,208]],13],
       [[[64,208],[44,156]],14],
       [[[44,156],[16.1,104]],15],
+      // Continue the two sides beyond the north edge of the walk. Keep
+      // the open pavement between them, including the turn past school.
+      ...(survey?[
+        [[[-60.5,-61.2],[-64,-95]],10],
+        [[[-64,-95],[-64,-129]],10],
+        [[[-64,-129],[-64,-166]],11],
+        [[[-64,-166],[-29.1,-162.4]],10],
+        [[[-48,-117],[-38,-72]],13],
+        [[[-38,-72],[-29,-69.5]],3],
+        [[[-52,-152],[-48,-117]],10],
+      ]:[]),
     ].entries()){
+      if(!line)continue; // Replaced by the street-facing shop between 87 and 91.
       const w=Math.hypot(line[1][0]-line[0][0],line[1][1]-line[0][1]);
       distantFront(b,edge(...line),w,bays,seed);
     }
@@ -369,10 +385,10 @@ export function compose({materials=true,placed,survey=false}={}){
   layer('Rákociho palác',buildPalac,'palac');
   layer('Svätá Trojica',buildTrojica,'trojica');
   layer('Hlavná',b=>{
-    street(b,survey);
+    street(b,survey,row);
     paving.finish();
     paving.cover(elevation(b,wall(0,0,-24*Math.PI/180)),'graniteSetts',0xa49a92,-56,64,-80,120,0);
-    for(const {line:[a,q]} of [...fronts,lines[86]]){
+    for(const {line:[a,q]} of [...row,lines[86]]){
       const {f,w}=segment(b,a,q);
       paving.cover(f,'paving',0xc1b7ab,0,w,-.02,4.3,.0435);
     }

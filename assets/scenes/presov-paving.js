@@ -18,9 +18,9 @@ export function pavingField(trees){
     for(let k=0;k<n;k++)mark(a[0]+(b[0]-a[0])*k/n,a[2]+(b[2]-a[2])*k/n);
   }
   function collect(batch){
-    return {...batch,quad(m,c,a,b,d,e,s,u,uv){
+    return {...batch,quad(m,c,a,b,d,e,...rest){
       edge(a,b);edge(d,e);
-      batch.quad(m,c,a,b,d,e,s,u,uv);
+      batch.quad(m,c,a,b,d,e,...rest);
     }};
   }
   function finish(){

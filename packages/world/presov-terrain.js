@@ -1,4 +1,4 @@
-import {fronts} from '../../assets/scenes/presov.js';
+import {walkingFronts} from '../../assets/scenes/presov.js';
 import {BufferAttribute} from 'three';
 import samples from '../../worlds/sk/presov/2026/ground.json' with {type:'json'};
 
@@ -63,7 +63,7 @@ function subdivide(g){
 export function drape(model){
   // Keep roof lines and tracery of individual landmarks horizontal. Ease
   // their plinths into the paving. Original photo studies stay unchanged.
-  const levels=new Map(fronts.map(({id,line:[[x,z],[u,v]]})=>[id,grade((x+u)/2,(z+v)/2)]));
+  const levels=new Map(walkingFronts.map(({id,line:[[x,z],[u,v]]})=>[id,grade((x+u)/2,(z+v)/2)]));
   for(const [name,part] of Object.entries(model.parts)){
     if(name==='Trees'){
       for(const tree of part.children)tree.position.y+=grade(tree.position.x,tree.position.z);
