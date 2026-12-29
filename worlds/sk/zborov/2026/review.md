@@ -336,3 +336,11 @@ walking height against the actual paving. All 743 linked landings are
 within 100 mm of visible terrain, up from 658. The camera follows shared
 and clipped surfaces. Three road corners still exceed 50 mm and exposed
 paving can reach 460 mm on banks. Roof plans and planting are unchanged.
+
+## G67 · Modern door canopies
+
+The [canopy comparison](../../../../research/rendering/g67.md) covers
+115 fitted entrances and four Duklianska houses using the same closed
+hood and wall brackets. The landing study and two Šarišská views show
+the change. The uninterrupted wall at 26 and bright neighbouring roof
+still look synthetic. The hardware is an inference.

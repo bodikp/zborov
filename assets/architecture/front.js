@@ -1,3 +1,4 @@
+import {entryCanopy} from './entry-canopy.js';
 import {frame,facade,opening,downpipe,balustrade} from './components.js';
 import {sample,doubleGlazed,entryStyle} from './resolve.js';
 
@@ -116,6 +117,7 @@ function entrance(tool,p,x,z,w,ground,sill,top,garage,steps,modern){
   }
   if(p.canopy&&!garage&&sill+h+.2<top){
     const span=min(w+1.4,p.spanWidth);
+    if(modern)return entryCanopy(tool.at(x,sill+h,z),{span,depth:1.32,clearance:top-sill-h,tone:0x655652});
     const y=sill+h+.12;
     box('joinery',0x73513b,x,y,z+.62,span,.103,1.29);
     quad(p.material,0x655652,[x-span/2,y+.06,z+1.32],[x+span/2,y+.06,z+1.32],

@@ -1,3 +1,4 @@
+import {entryCanopy} from './entry-canopy.js';
 import {doubleGlazed,entryStyle} from './resolve.js';
 import {frame,turn,sequence,facade,balustrade,roof,dormer,downpipe} from './components.js';
 
@@ -170,15 +171,9 @@ export function buildModern(batch,h,{point=(...v)=>v,floor=-.18,height}={}){
         slope:rise/(d/2+.36),run:min(2.4,d*.43),style:{color:0xffead1,base:-1},tone:h.tone,cover:p.material});
     }
   }
-  if(p.canopy){
-    const mount=doorSide.at(entryX,0,0),y=sill+2.42;
-    mount.quad(p.material,h.tone,[-.95,y+.25,0],[-.95,y,1.03],[.95,y,1.03],[.95,y+.25,0]);
-    mount.box('enamel',0x68584c,0,y-.03,1.03,1.94,.09,.04);
-    for(const side of [-.81,.81]){
-      mount.pipe('enamel',0x604e43,[side,y-.52,0],[side,y,.94],.032,6);
-      mount.pipe('enamel',0x604e43,[side,y+.21,0],[side,y-.04,1.04],.04,6);
-    }
-  }
+  const head=sill+door.h;
+  if(p.canopy&&e-head>.2)entryCanopy(doorSide.at(entryX,head,0),
+    {span:1.9,depth:1.03,clearance:e-head,tone:h.tone});
   if(h.parts.chimney){
     const x=hip&&p.plinth?-min(long*.21,max(0,(long-across)/2-.52)):-long*.21;
     base.box('courses',0xb7937d,x,e+(rise+.76)/2,0,.52,rise+.76,.57);
