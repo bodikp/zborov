@@ -2,7 +2,7 @@ import {Float32BufferAttribute,Frustum,Matrix4} from 'three';
 
 // Each streak is a short exposure of a single drop. Its four vertices
 // share the launch vector and phase, so the quad travels as a unit.
-export function fountainSpray(batch){
+export function fountainSpray(batch,finish='spray'){
   const paths=[];
   function drop(start,end,height,phase,width,angle,colour){
     const [x,y,z]=start,dx=end[0]-x,dz=end[2]-z;
@@ -14,10 +14,10 @@ export function fountainSpray(batch){
       centre[2]+i*width*Math.sin(angle)+j*dz*.003
     ];
     for(let k=0;k<4;k++)paths.push(dx,height,dz,t);
-    batch.quad('spray',colour,d(-1,0),d(0,1),d(1,0),d(0,-1));
+    batch.quad(finish,colour,d(-1,0),d(0,1),d(1,0),d(0,-1));
   }
   function attach(group){
-    const mesh=group.children.find(o=>o.name.endsWith(' · spray'));
+    const mesh=group.children.find(o=>o.name.endsWith(' · '+finish));
     if(!mesh)return;
     const {geometry,material}=mesh;
     if(geometry.attributes.position.count*4!==paths.length)throw Error('Incomplete jet paths');
@@ -44,7 +44,7 @@ export function fountainSpray(batch){
     const frustum=new Frustum(),matrix=new Matrix4();
     geometry.computeBoundingSphere();
     geometry.boundingSphere.radius+=.6;
-    group.userData.animate=(camera,seconds)=>{
+    const animate=(camera,seconds)=>{
       if(!group.visible||camera.position.distanceToSquared(geometry.boundingSphere.center)>55**2)return false;
       camera.updateMatrixWorld();
       frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
@@ -52,6 +52,11 @@ export function fountainSpray(batch){
       time.value=seconds;
       return true;
     };
+    const previous=group.userData.animate;
+    group.userData.animate=previous?(camera,seconds)=>{
+      const active=previous(camera,seconds);
+      return animate(camera,seconds)||active;
+    }:animate;
   }
   return {drop,attach};
 }

@@ -10,7 +10,7 @@ export function streetBays(b,a){
   // A filled roundel needs a fan. Wide moulding strips leave radial gaps.
   const disk=(material,tint,u,y,d,r)=>{
     const edge=i=>[u+r*Math.cos(i*Math.PI/16),y+r*Math.sin(i*Math.PI/16),d];
-    for(let j=0;j<32;j++)f.quad(material,tint,[u,y,d],edge(j),edge(j+1),[u,y,d]);
+    for(let j=0;j<32;j++)f.quad(material,tint,[u,y,d],edge(j),edge(j+1),edge(j+1));
   };
   if(address==='11'){
     // A low attic screen, with three round lights over the sash axes.

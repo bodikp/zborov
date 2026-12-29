@@ -2,6 +2,7 @@
 import {observed,mappedLevels} from '../../places/sk/localities/kosice/hlavna-fronts.js';
 import {streetBays,churchFront} from './kosice-bays.js';
 import {gatePaving,lowerGate} from './kosice-gate.js';
+import {zodiacFountain} from './kosice-zodiac.js';
 import {immaculata} from './kosice-immaculata.js';
 import {fountainSpray} from '../architecture/fountain-spray.js';
 import {seats,canopy} from '../architecture/cafe.js';
@@ -65,7 +66,7 @@ function surface(b,line,mat,tint,lift,level=false){
     b.quad('bandStone',0x988973,a,c,[c[0],c[1]-.48,c[2]],[a[0],a[1]-.48,a[2]]);
   }
 }
-function streets(b,spray){
+function streets(b,spray,zodiac){
   b.part('sk.kosice.hlavna.paving');
   for(const [start,end] of [[-860,-109],[91,370]]){
     for(let z=start;z<end;z+=2){
@@ -136,15 +137,15 @@ function streets(b,spray){
     const [u,,v]=wall(-12.3,-149,-.322)(x,0,-51.55);
     streetUrn(lifted(()=>streetLevel(v)),u,v,.94,true);
   }
-  for(const [i,path] of plan.water.entries()){
-    b.part('sk.kosice.hlavna.fountain.'+i);
-    surface(b,path,'glass',0x578987,i?.32:.394,!i);
-    path.forEach(([x,z],j)=>{
-      const [X,Z]=path[(j+1)%path.length],w=Math.hypot(X-x,Z-z);
-      const f=elevation(b,wall(x,z,Math.atan2(Z-z,X-x)));
-      f.box('bandStone',0xc9bca7,w/2,i?streetLevel((z+Z)/2)+.23:.245,0,w+.1,i?.46:.565,.36);
-    });
-  }
+  const [pool,round]=plan.water;
+  b.part('sk.kosice.hlavna.fountain.0');
+  surface(b,pool,'glass',0x578987,.394,true);
+  pool.forEach(([x,z],j)=>{
+    const [X,Z]=pool[(j+1)%pool.length],w=Math.hypot(X-x,Z-z);
+    const f=elevation(b,wall(x,z,Math.atan2(Z-z,X-x)));
+    f.box('bandStone',0xc9bca7,w/2,.245,0,w+.1,.565,.36);
+  });
+  zodiacFountain(b,round,streetLevel,zodiac);
   singingFountain(b,spray);
   gardens(b);
   terraces(b);
@@ -301,12 +302,14 @@ function gardens(b){
 }
 
 export function extendHlavna({layer,park,placed}){
-  let spray;
+  let spray,zodiac;
   const garden=layer('Hlavná · park',b=>{
     spray=fountainSpray(b);
-    streets(b,spray);
+    zodiac=fountainSpray(b,'zodiacSpray');
+    streets(b,spray,zodiac);
   });
   spray.attach(garden);
+  zodiac.attach(garden);
   layer('Divadlo',buildTheatre).userData.assetId=theatreId;
   layer('Námestia',b=>{
     for(const {way,line,levels} of plan.context){

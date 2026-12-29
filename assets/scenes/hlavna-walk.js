@@ -66,3 +66,29 @@ export const streetViews=[
   ['ke-108','Hlavná 108 · corner','Hlavná 108 · nárožie',-144.5,-557.9,-160.3,10.4,-568.4],
   ['ke-115','Hlavná 115 · arches','Hlavná 115 · oblúky',-190.15,-664.3,-172.26,8.54,-674.52]
 ].map(([id,en,sk,x,z,a,h,c])=>({id,en,sk,eye:[x,streetLevel(z)+1.66,z],target:[a,h,c],fov:65}));
+
+// Direct arrivals should face the named subject. The guided walk keeps
+// its continuous tangent and does not cut across the gardens at stops.
+const arrivals={
+  'Hlavná 10':[[110,185],[89,6.29,191]],
+  'Dolná brána':[[94,132.55],[96,-.45,138]],
+  'Hlavná 28':[[36,29],[12,6,36]],
+  'Fontána znamení':[[-47,-235],[-43.61,.5,-242.62]],
+  'Immaculata':[[-52,-270],[-58.67,6.32,-289.64]],
+  'Hlavná 88':[[-104,-446],[-124,6,-439]],
+  'Hlavná 108':[[-146,-573],[-165,7,-581]],
+  'Hlavná 115':[null,[-172,5,-674]],
+  'Hlavná 101':[null,[-115,4,-521]],
+  'Hlavná 87':[null,[-75,4,-403]],
+  'Hlavná 63':[[-8,-194],[12.7,8.4,-190]],
+  'Hlavná 23':[[97,80],[110.8,5,77]],
+  'Hlavná 7':[[122,201],[142,5.2,195]]
+};
+export function arrivalPose({name,metres}){
+  const route=streetPose(metres);
+  const view=arrivals[name];
+  if(!view)return route;
+  const [at,target]=view;
+  const eye=at?[at[0],streetLevel(at[1])+1.66,at[1]]:route.eye;
+  return {...route,eye,target};
+}

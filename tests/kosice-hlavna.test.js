@@ -8,7 +8,7 @@ import {Vector3,Triangle} from 'three';
 import {resolveWorld} from '../tools/reconstruction.mjs';
 import {compose} from '../assets/scenes/kosice.js';
 import {extendHlavna,streetLevel,streetSpec} from '../assets/scenes/kosice-hlavna.js';
-import {streetPose,stops,streetViews,walkLength} from '../assets/scenes/hlavna-walk.js';
+import {arrivalPose,streetPose,stops,streetViews,walkLength} from '../assets/scenes/hlavna-walk.js';
 import plan from '../worlds/sk/kosice/2026/placements.json' with {type:'json'};
 
 test('one 2026 world adopts the square and both frontage rows',()=>{
@@ -91,6 +91,11 @@ test('a walking body follows the entire street from either end',()=>{
     const support=kosiceGround(scene,buildStreetGround);
     assert.equal(new Set(streetViews.map(v=>v.id)).size,8);
     for(const {id,eye:[x,,z]} of streetViews)assert.notEqual(support(x,z),null,id);
+    for(const stop of stops){
+      const {eye:[x,,z],target}=arrivalPose(stop);
+      assert.notEqual(support(x,z),null,stop.name);
+      if(stop.name==='Immaculata')assert.deepEqual(target,[-58.67,6.32,-289.64]);
+    }
     for(const sign of [1,-1]){
       const start=sign===1?0:walkLength;
       const [x,,z]=streetPose(start).eye;
@@ -225,4 +230,21 @@ test('spray moves as intact drops only when the fountain is visible nearby',asyn
     assert.equal(animate(camera,4),false);
     assert.equal(shader.uniforms.jetTime.value,1.5);
   }finally{mesh.geometry.dispose();mesh.material.dispose()}
+});
+
+test('the Zodiac Fountain has level water between the centre and the rim',async()=>{
+  const {construction}=await import('../assets/architecture/batch.js');
+  const {fountainSpray}=await import('../assets/architecture/fountain-spray.js');
+  const {zodiacFountain}=await import('../assets/scenes/kosice-zodiac.js');
+  const {Group,Raycaster}=await import('three');
+  const batch=construction(),spray=fountainSpray(batch);
+  zodiacFountain(batch,plan.water[1],streetLevel,spray);
+  const group=batch.finish(new Group());
+  try{
+    const glass=group.children.find(m=>m.name.endsWith(' · glass'));
+    for(const dir of [-1,1]){
+      const ray=new Raycaster(new Vector3(-43.61+dir*3,4,-242.62),new Vector3(0,-1,0));
+      assert.ok(ray.intersectObject(glass).some(hit=>Math.abs(hit.point.y-streetLevel(-242.62)-.36)<.002));
+    }
+  }finally{group.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})}
 });
