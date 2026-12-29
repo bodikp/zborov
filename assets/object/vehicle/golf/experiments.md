@@ -81,3 +81,31 @@ node tools/vehicle-difference.mjs golf "$d/masks" "$d" "$d/report" profile="$PHO
 ```
 
 The previous profile maps remain in revision `43921fea`. With the previous maps in `OLD`, run `node tools/compare-vehicle-errors.mjs "$OLD" "$d/report" --fixed-outline LS-GOLF-ROME`. The comparison requires identical coverage at each pixel and lower mean error on both the raw RGB and rounded maps. The default geometry comparison still requires fewer outline misses.
+
+## 199f1456 · Rome split alloys
+
+The lighting trial helped the doors but increased wheel error. I kept its lighting and the registered pose, projected rings around each axle into the original photograph and sampled the light and dark boundaries of five repeated pairs. The fit used 18 radii between 83 and 194 mm. A separate trial allowed the projected centre to drift. That gained only 0.07 in the rear contrast objective and placed the front centre five pixels higher. I kept both wheel axes fixed.
+
+The two estimates put the rear angle near −0.063 radians, compared with +0.023 on the old mesh. The front estimates were −0.182 and −0.198, compared with −0.116. The implied spoke widths were larger than the original 26 mm. A straight pair of arms with a slight increase in spacing towards the rim fits better than the old curved ribbons. Apparent face depths in a single photograph can also reflect camera and suspension errors. These are estimates, not measured factory specifications.
+
+Four-sample previews at 860 × 431, using the registered wheel rectangles and the same camera and lighting as the last control.
+
+| Trial | Front wheel | Rear wheel | Whole profile | Observation |
+| --- | ---: | ---: | ---: | --- |
+| Previous mesh | 30.97 | 33.40 | 33.79 | Flat backing plate and thin curved spokes |
+| Rotate existing wheels | 29.43 | 34.19 | 33.74 | Small gain at the front, regression at the rear |
+| Cast spokes with barrel, lip, hub and recessed rotor | 34.43 | 24.20 | 33.19 | Rear fits much better, front is too bright and poorly aligned |
+| Deeper dish, front face at 132 mm, darker alloy | 28.61 | 24.54 | 32.71 | Best front result, slightly darker than the photo |
+| Satin finish, front face at 124 mm, narrower arms and sidewall ridges | 30.10 | 23.39 | 32.73 | Best rear result, weaker front alignment |
+
+The next native render combined the satin version's barrel and ridges with a 129 mm front face, 96 mm rear face, 34 mm nominal spoke width and a darker finish. The angles are −0.191 radians in front and −0.063 at the rear. The fitted front face extends farther outboard than the tyre sidewall. This is a visual approximation from the Rome view and warrants an oblique reference before treating it as an accurate wheel offset.
+
+Opening the barrel exposed 2,769 pixels of background behind the brake rotor. Adding a 190 mm radius dust shield at 52 mm inboard restored the exact original mask. The brake components, wheels and tyres share the same axle joint. Pass `{wheels:'split-five'}` as the third argument to `rig` to use the variant in motion. The white car retains the original wheel covers.
+
+Run `python tools/fit-golf-spokes.py "$PHOTO"` with the native Rome JPEG to repeat the edge fit. Repeat with `--allow-shift` for a diagnostic that allows the projected centre to move by up to 30 pixels. These are estimates of the visible metal boundaries. Use a real render to evaluate depth, shading and occlusion.
+
+### Full-resolution decision
+
+Retain the shielded version. It reduced the whole profile error from 36.35 to 35.17 with an identical outline across all 2,614,346 common pixels. Front wheel error dropped from 34.01 to 31.53 and rear from 37.57 to 27.85. Pixels over 50 dropped from 23.0% to 20.3% in the front crop and from 23.9% to 16.3% at the rear. The rear spokes now align much better. The front still shows excessive curvature at the spoke tips, the tyre tread lacks highlights and the bolt holes look flat.
+
+The full render without the shield scored 35.19 but failed the unchanged-coverage test. The shielded version passed. Run `node tools/check-vehicle-clearance.mjs --split-five` and repeat with `--doors`. The first pass detected the intentional steel axle contact inside the boss at 17.5 seconds. The check now excludes the steel connection within 81 mm of the wheel axis and 60 mm of the wheel midplane. Seven motion samples and 63 door positions passed. These are discrete checks, not a continuous collision guarantee.

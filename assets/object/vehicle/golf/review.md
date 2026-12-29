@@ -19,6 +19,10 @@ comparisons:
 
 Compare the rounded headlight ends, narrow horizontal grille and wide red rear clusters. Use the ordinary 4199 mm body, excluding the longer GTI.
 
+## Rome wheel follow-up
+
+The [split-alloy trials](experiments.md#199f1456--rome-split-alloys) lowered profile error from 36.35 to 35.17 with unchanged coverage. Wheel error fell to 31.53 at the front and 27.85 at the rear. The front face depth is estimated from one photograph. The white Golf uses different wheel covers.
+
 ## Profile lighting follow-up
 
 The [experiment log](experiments.md) compares 15 lighting and glazing trials. The retained Cycles backdrop lowers the original profile RGB error from 39.67 to 36.35 with the same geometry and camera. Both wheel crops got slightly worse. The front and rear maps remain unchanged. Earlier scores below refer to the previous lighting.

@@ -371,7 +371,13 @@ export function buildVehicle(key,moving=false,{wheels,rightHandDrive=false}={}){
   const axles=B?[[f,r],[b,R]]:[[b,R]];
   if(tandem)axles.push([b-1.33,R]);
   const alloys=key==='golf'&&wheels==='split-five';
-  const satin=alloys?material('split alloy',0x827c73,.34,.57):key==='golf'?material('satin wheel cover',0xa3a19a,.29,.51):null;
+  const satin=alloys?material('split alloy',0x898582,.34,.72):key==='golf'?material('satin wheel cover',0xa3a19a,.29,.51):null;
+  if(alloys){
+    tyre.roughness=.68;
+    tyre.color.setHex(0x171714);
+  }
+  const barrel=alloys?material('alloy barrel',0x413d3b,.47,.69):null;
+  const rotor=alloys?material('brake rotor',0x393637,.43,.78):null;
   onAxle=true;
   for(const [x,a] of axles){
     const width=bike?.085:cart?.065:tractor?a*.56:truck||bus?.285:key==='golf'?.215:.202;
@@ -483,27 +489,50 @@ export function buildVehicle(key,moving=false,{wheels,rightHandDrive=false}={}){
           ring(.849*a,.004,off,tyre);
           if(!tractor)for(let j=-2;j<=2;j++)disc(a+.0003,width*.131,j*width*.153,tyre);
         }
-        disc(a*.645,.034,off,bright);disc(a*.58,.036,off+.005,tractor?paint:black);
-        ring(a*.609,.011,off+.021,steel);
+        if(!alloys){
+          disc(a*.645,.034,off,bright);
+          disc(a*.58,.036,off+.005,tractor?paint:black);
+          ring(a*.609,.011,off+.021,steel);
+        }
         const heavy=tractor||truck||bus||trailer;
         const count=van?12:classic||bus||truck?8:key==='golf'?0:5;
         if(key==='golf'){
           const rim=satin;
+          const cap=alloys?(x===f?.129:.096):off+.04;
           if(alloys){
-            // The Rome car has five split arms and a five-bolt hub.
-            disc(.208,.012,off+.026,black);
-            ring(.207,.008,off+.039,rim);
-            disc(.066,.02,off+.038,rim);
+            // Split arms share a cast centre. The brake sits behind the
+            // open barrel. All dimensions and offsets are axle-local.
+            const revolve=(profile,m)=>{
+              const path=profile.map(([r,h])=>new T.Vector2(r,s*h));
+              part(new T.LatheGeometry(path,80).rotateX(pi/2),m,[x,a,z]);
+            };
+            const phase=x===f?-.191:-.063;
+            // Moulded ridges sit just proud of the tyre shoulder.
+            for(const radius of [.237,.241,.277,.28])ring(radius,.0009,.106,tyre);
+            revolve([[.21,-.082],[.21,.086],[.201,.093],[.19,.062],[.184,-.06],[.21,-.082]],barrel);
+            revolve([[.214,.088],[.215,.095],[.211,.1],[.205,.101],[.198,.095],[.191,.07]],rim);
+            // Recessed dust shield behind the brake disc.
+            disc(.19,.003,-.052,black);
+            disc(.159,.012,-.008,rotor);
+            ring(.154,.002,0,steel);
+            disc(.081,.06,.021,barrel);
+            revolve([[.002,.05],[.07,.05],[.072,cap-.009],[.064,cap-.001],[.043,cap],[.002,cap]],rim);
             for(let j=0;j<5;j++){
-              const angle=j*2*pi/5+(x===f?-.116:.023);
-              const bolt=[x+.049*Math.cos(angle),a+.049*Math.sin(angle)];
-              rod([...bolt,z+s*(off+.051)],[...bolt,z+s*(off+.054)],.014,black,14);
+              const angle=j*2*pi/5+phase;
+              const bolt=[x+.055*Math.cos(angle),a+.055*Math.sin(angle)];
+              rod([...bolt,z+s*(cap-.002)],[...bolt,z+s*(cap+.005)],.014,black,16);
+              part(new T.TorusGeometry(.015,.002,6,20),rim,[...bolt,z+s*(cap+.005)]);
               for(const t of sides){
-                surface(rim,10,10,(u,v)=>{
-                  const radius=.046+.161*v;
-                  const theta=angle+t*(.36-.178*v)+(u-.5)*.026/radius;
-                  const face=off+.039+.013*(1-v*v)-.006*(2*u-1)**6;
-                  return [x+radius*Math.cos(theta),a+radius*Math.sin(theta),z+s*face];
+                // Rounded cast edges with thickness on the return faces.
+                const section=[[-1,-.023],[-1,-.006],[-.88,-.002],[-.67,0],
+                  [0,.001],[.67,0],[.88,-.002],[1,-.006],[1,-.023],[-1,-.023]];
+                surface(rim,section.length-1,14,(u,v)=>{
+                  const [edge,depth]=section[Math.round(u*(section.length-1))];
+                  const radial=.055+.149*v;
+                  const lateral=t*(.029+.011*v)+edge*(.017+.003*(1-v)**4);
+                  const face=T.MathUtils.lerp(cap,.099,v**7)+.002*Math.sin(pi*v)+depth;
+                  return [x+radial*Math.cos(angle)-lateral*Math.sin(angle),
+                    a+radial*Math.sin(angle)+lateral*Math.cos(angle),z+s*face];
                 });
               }
             }
@@ -527,10 +556,10 @@ export function buildVehicle(key,moving=false,{wheels,rightHandDrive=false}={}){
             ring(.204,.005,depth-.004,rim);
             ring(.042,.003,off+.045,steel);
           }
-          disc(.036,.008,off+(alloys?.046:.04),black);
-          ring(.034,.003,off+(alloys?.05:.044),bright);
+          disc(alloys?.031:.036,.008,alloys?cap+.004:off+.04,black);
+          ring(alloys?.03:.034,alloys?.0028:.003,alloys?cap+.008:off+.044,bright);
           for(const t of sides){
-            const line=(p,q)=>rod([x+p[0]*t,a+p[1],z+s*(off+(alloys?.052:.046))],[x+q[0]*t,a+q[1],z+s*(off+(alloys?.052:.046))],.002,bright,6);
+            const line=(p,q)=>rod([x+p[0]*t,a+p[1],z+s*(alloys?cap+.01:off+.046)],[x+q[0]*t,a+q[1],z+s*(alloys?cap+.01:off+.046)],.002,bright,6);
             line([.014,.027],[0,.001]);line([.025,.016],[.012,-.024]);line([.012,-.024],[0,-.002]);
           }
         }

@@ -138,3 +138,26 @@ test('Golf wheel covers and their slots follow the four wheel joints',()=>{
     for(const mesh of wheel)assert.ok(mesh.geometry.attributes.position.array.every(Number.isFinite));
   }
 });
+
+test('Golf split wheel parts move together on all four corners',async()=>{
+  const {rig}=await import('../assets/vehicles/rig.js');
+  const {course}=await import('../assets/vehicles/course.js');
+  const car=rig('golf',course(1),{wheels:'split-five'});
+  assert.equal(car.wheels.length,4);
+  const rotations=[];
+  for(const time of [0,17.5,45,62.5,0]){
+    car.drive(time);
+    car.root.updateMatrixWorld(true);
+    rotations.push(car.wheels.map(({joint})=>joint.rotation.z));
+    for(const {joint} of car.wheels){
+      for(const name of ['tyres','split alloy','alloy barrel','brake rotor']){
+        const part=joint.children.find(child=>child.material?.name===name);
+        assert.ok(part,name+' missing from '+joint.uuid);
+        assert.ok(part.matrixWorld.elements.every(Number.isFinite));
+      }
+    }
+  }
+  assert.deepEqual(rotations.at(-1),rotations[0]);
+  assert.ok(rotations[1].every((angle,i)=>angle!==rotations[0][i]));
+  assert.ok(new Set(rotations[1]).size>1);
+});

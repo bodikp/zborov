@@ -9,17 +9,23 @@ import {MeshBVH} from 'three-mesh-bvh'
 // pass through hubs. These discrete tests do not bound contact between frames.
 const otherWheels=new Set(['wagon','handcart','roadster','carriage','market','gig','timber'])
 const point=new Vector3(),line=new Line3()
+// Include the projecting rim and hub as well as the tyres for the Rome car.
+const split=process.argv.includes('--split-five')
 const doors=process.argv.includes('--doors')
 const clip=process.argv.includes('--clip')
 if(clip&&doors)throw Error('Choose --clip or --doors')
-const selected=process.argv.slice(2).filter(arg=>!['--doors','--clip'].includes(arg))
+const selected=process.argv.slice(2).filter(arg=>!['--doors','--clip','--split-five'].includes(arg))
+if(split){
+ if(!selected.length)selected.push('golf')
+ if(selected.some(key=>key!=='golf'))throw Error('--split-five requires golf')
+}
 const times=clip?Array.from({length:duration*30+1},(_,frame)=>frame/30):doors?[0,17.5,62.5]:[0,17.5,62.5,15,20,58,66]
 const openings=doors?Array.from({length:21},(_,i)=>i/20):[0]
 for(const key of selected.length?selected:doors?['octavia']:keys){
  const scale=types[key]?scaleFor(types[key]):{s1203:.68,wagon:.48,roadster:.36,handcart:.19}[key]??1
- const c=rig(key,course(scale)),hits={}
+ const c=rig(key,course(scale),split?{wheels:'split-five'}:undefined),hits={}
  const untagged=otherWheels.has(key)
- const rubber=c.wheels.flatMap(w=>w.joint.children.filter(i=>untagged?i.isMesh:i.material?.name==='tyres').map(m=>[m,w]))
+ const rubber=c.wheels.flatMap(w=>w.joint.children.filter(i=>untagged?i.isMesh:i.material?.name==='tyres'||(split&&i.material?.name==='split alloy')).map(m=>[m,w]))
  if(!rubber.length)throw Error(key+' has no wheel surfaces')
  const groups=key==='ro'?['Doors']:['Front doors','Rear doors']
  const fixed=c.body.children.filter(m=>m.isMesh&&m.visible&&
@@ -45,7 +51,12 @@ for(const key of selected.length?selected:doors?['octavia']:keys){
    w.geometry.boundsTree.bvhcast(part.geometry.boundsTree,toBody.clone().invert(),{intersectsTriangles:(a,b)=>{
     if(!a.intersectsTriangle(b,line,true))return false
     line.getCenter(point);point.add(w.position)
-    if(Math.hypot(point.x,point.y)<wh.r*(untagged?.96:.72)||Math.abs(point.z)>.5*wh.r)return false
+    const radius=Math.hypot(point.x,point.y)
+    if(w.material.name==='split alloy'){
+     // The 70 mm axle enters the 81 mm central boss. Ignore only that
+     // steel attachment, keeping checks on the hub face and spokes.
+     if(part.material.name==='steel'&&radius<.081&&Math.abs(point.z)<.06)return false
+    }else if(radius<wh.r*(untagged?.96:.72)||Math.abs(point.z)>.5*wh.r)return false
     point.sub(w.position).applyMatrix4(toBody)
     hits[id]=[i,...(doors?[t]:[]),...point.toArray().map(n=>Math.round(n*1000))]
     return true
