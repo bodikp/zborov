@@ -100,6 +100,16 @@ export function resolveHouse({template,width,depth},{id='study',year,changes=[],
   return {id,year,template,width,depth,parts:p,origin,sources:model.sources,wallTone,tone:sampledTone??roofTone};
 }
 
+// For unknown uses, keep a sampled preference only within the same
+// dimensional limits used by the selector. Known uses stay authoritative.
+function fitsUse(width,depth,service){
+  return service?width*depth<=155:Math.min(width,depth)>=4&&width*depth>=35;
+}
+
+export function inferService(width,depth,preferred){
+  return !fitsUse(width,depth,preferred)&&fitsUse(width,depth,!preferred)?!preferred:preferred;
+}
+
 // Associate by form and dimensions. No location, street name or evidence
 // transfer. Exclusions intentionally fall through to the survey generator.
 export function chooseFamily({id,year,width,depth,eave,tag,hip,end}){
@@ -107,8 +117,7 @@ export function chooseFamily({id,year,width,depth,eave,tag,hip,end}){
   if(short<2.5||area<10||area>320||Math.max(width,depth)>32||eave>8.4)return;
   if(!old&&!['yes','house','detached','bungalow','farm_auxiliary','shed','garage'].includes(tag))return;
   const service=old?eave<3:['farm_auxiliary','shed','garage'].includes(tag)||tag==='yes'&&(eave<2.85||area<35);
-  if(!service&&(short<4||eave<2.85||area<35))return;
-  if(service&&area>155)return;
+  if(!fitsUse(width,depth,service)||(!service&&eave<2.85))return;
   let best=Infinity,result;
   for(const t of families){
     const p=t.parts;

@@ -14,6 +14,56 @@
       "id": "MK-P003",
       "use": "context",
       "limits": "Terrain and castle placement. See the separate dated scene selections."
+    },
+    {
+      "id": "MP-079",
+      "use": "support",
+      "limits": "Roof groups, crossings and cultivation. The local flight year and registration remain open."
+    },
+    {
+      "id": "MP-171",
+      "use": "pending",
+      "limits": "Verify exposure year and the sheet revision before identifying individual roofs."
+    },
+    {
+      "id": "R13",
+      "use": "context",
+      "limits": "1944. Low houses and porches across the stream. No individual 1955 survival established."
+    },
+    {
+      "id": "R14",
+      "use": "context",
+      "limits": "1960. Check the church approach and occlusion. Exclude later construction."
+    },
+    {
+      "id": "A80",
+      "use": "support",
+      "limits": "1955 manor corner and tree cover only."
+    },
+    {
+      "id": "A82",
+      "use": "context",
+      "limits": "Castle masonry detail only. No control over the complete skyline."
+    },
+    {
+      "id": "HH-01",
+      "use": "context",
+      "limits": "Regional farmstead organisation. H116 use and subdivisions remain inferred."
+    },
+    {
+      "id": "BG-10",
+      "use": "context",
+      "limits": "Regional analogue for the carriage passage. No address identification."
+    },
+    {
+      "id": "Z19",
+      "use": "context",
+      "limits": "Undated winter frontage, railing and utility poles. Corner identity and repair dates unknown."
+    },
+    {
+      "id": "Z26",
+      "use": "context",
+      "limits": "Undated winter crossing and damaged shell. Verify the bank and sightline independently."
     }
   ]
 }
