@@ -19,6 +19,19 @@ for(let n of [1955,2026]){
  town.select(n);world.setup(n)
  const {accepted,reduced,roads}=estates[n]
  console.log(n,accepted.length,reduced,roads.length)
+ if(n===1955){
+   const {architecture,layout}=estates[n]
+   const candidates=new Set(layout.b.map(([id])=>id))
+   const placed=new Set(accepted.map(p=>p.id))
+   const modeled=new Set(architecture.filter(h=>h.year===n&&h.template).map(h=>h.id))
+   if(candidates.size!==layout.b.length||placed.size!==accepted.length||modeled.size!==architecture.length)
+     fail(n,'duplicate or incomplete building record')
+   for(const id of placed)if(!candidates.has(id)||!modeled.has(id))fail(n,'missing placement or template',id)
+   for(const id of [...modeled,...Object.keys(layout.fits)])if(!placed.has(id))fail(n,'unplaced fit',id)
+   const omitted=[...candidates].filter(id=>!placed.has(id))
+   console.log(n,'template properties',modeled.size,'omitted',omitted.length,omitted.join(','))
+   if(omitted.length>35)fail(n,'more unresolved sites than the reviewed baseline')
+ }
  for(let b of bridges.filter(o=>o.year===n))for(let sign of [-1,1]){
     const length=b.len+1.8,dx=b.cos*sign,dz=-b.sin*sign,x=b.x-dx*length/2,z=b.z-dz*length/2
     if(!body.place(x,H(x,z),z,0))fail(n,'bridge start',x,z)

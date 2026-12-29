@@ -1,3 +1,4 @@
+import {inferService} from '../../assets/architecture/resolve.js'
 import {partyGables} from './geo/terraces.js'
 import {simpleBuilding} from '../../assets/architecture/simple-building.js'
 import {roofPatch} from '../../assets/architecture/components.js'
@@ -40,7 +41,6 @@ import {townAssembly,datedSettlement} from '../../assets/scenes/town.js'
 import {data as traced,spans,boxes,rowStacks} from './geo/district.js'
 import {roadSegments,settleSites,overlaps,roofProfile} from '../../assets/architecture/sites.js'
 import {buildFootprint,continuedRoof} from '../../assets/architecture/footprint.js'
-const historicCrossings=[[125,52,154,48,2.45],[41,-458,67,-456,4.68],[73,-241,77,-209,4.56],[132,161,166,150,6.1],[151,302,173,300,2.1]]
 export {registry}
 export const estates={}
 export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
@@ -62,7 +62,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
  for(const item of bank.children){item.material.roughness=.28;item.castShadow=false}
  function make(year){
   let now=year===2026,layout=now?modern:old,parent=group(scene),local=group(parent),gardens=group(parent),layer=[group(parent),group(parent),group(parent)]
-  const crossings=now?spans:historicCrossings.slice(0,4)
+  const crossings=now?spans:layout.crossings
   const solids=[],fences=[],roofs=[],accepted=[],groves=[]
   landmarks(maps,layer,solids,now)
   const work=painter(maps,local,fences,'Crossings'),deck=work.block
@@ -166,7 +166,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
     if(currentStreet&&coveredBy.has(id))p.coveredBy=coveredBy.get(id)
     accepted.push({...p,id})
     const [X,Z]=at(x,z),floor=H(X,Z),b=building.block
-    let barn=now?ht<3.5:seed>.84
+    let barn=now?ht<3.5:inferService(w,d,seed>.84)
     let e=barn?2.84:3.48+seed*.67
     let rise=d*(barn?.39:.55)
     let wood=barn||!now&&seed<.16,face=wood?0x815e3f:amber[~~(seed*amber.length)]
@@ -275,7 +275,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
       if(assembly&&!common)assembly.house=skin.house
       continue
     }
-    if(!regional?.historical(p,id,e,base))
+    if(!regional?.historical(p,id,e,base,layout.fits?.[id]))
       simpleBuilding(building,fine,{w,d,e,base,rise,wood,face,tile,tone,barn,detail,seed})
     if(detail&&seed>.4){
      for(const s of [-1,1]){

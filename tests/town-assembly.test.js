@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {inferService} from '../assets/architecture/resolve.js';
 import {townAssembly,datedSettlement,placeRows} from '../assets/scenes/town.js';
 import {properties,lotFrame} from '../assets/architecture/property.js';
 import {settleSites,roadSegments,entranceBearing,roofProfile} from '../assets/architecture/sites.js';
@@ -59,4 +60,14 @@ test('inferred sites clear roads while surveyed footprints and roof heights win'
   const {e,rise}=roofProfile({depth:8,peak:9,storeys:2,observed:10.2,wall:6.1});
   assert.equal(e,6.1);
   assert.equal(e+rise,10.2);
+});
+
+test('an inferred use changes only where one building type fits',()=>{
+  for(const preferred of [true,false]){
+    assert.equal(inferService(12,7,preferred),preferred);
+    assert.equal(inferService(23,7,preferred),false);
+    assert.equal(inferService(3.8,7,preferred),true);
+    assert.equal(inferService(7,3.8,preferred),true);
+    assert.equal(inferService(3,55,preferred),preferred);
+  }
 });

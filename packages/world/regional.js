@@ -274,7 +274,7 @@ export function regionalBuilder(batch,records,roads,P,free,network){
     return {surface,pitchedSoffit,walls,flash,loftDoor,entry,house:h,chimney:h.parts.chimney,garden:selected};
   }
 
-  function historical(p,id,eave,base){
+  function historical(p,id,eave,base,fit){
     const t=entranceBearing(p,roads);
     let turn=Math.round(t/(Math.PI/2))*Math.PI/2;
     // Both end-on entrances and access from a long courtyard occur in the
@@ -285,7 +285,7 @@ export function regionalBuilder(batch,records,roads,P,free,network){
     }
     const c=cos(turn),s=sin(turn);
     const end=abs(s)>.5,width=end?p.d:p.w,depth=end?p.w:p.d;
-    const h=resolveProperty({id,year:1955,width,depth,eave},{changes:renovations.get(id)});
+    const h=resolveProperty({id,year:1955,width,depth,eave},{changes:renovations.get(id),...fit});
     if(!h)return false;
     const point=(x,y,z)=>P.xyz(c*x+s*z,y,c*z-s*x);
     const clear=(transform,x,w,d)=>{
