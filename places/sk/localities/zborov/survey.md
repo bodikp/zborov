@@ -9,9 +9,15 @@ Coordinates are metres in EPSG 8353, with u = E + 255840 and v = −1167770 − 
 
 Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA. All rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.
 
-The three terrain grids are decimal signed elevations in row order. Ground and valley are in centimetres relative to local datum, with shapes 341 × 341 and 269 × 403. Relief uses quarter units with a vertical offset and shape 561 × 561. The numbered suffix gives the starting row. All grids are transformed, resampled estimates.
+The terrain grids are decimal signed elevations in row order. Ground and valley are in centimetres relative to local datum, with shapes 341 × 341 and 269 × 403. Relief uses quarter units with a vertical offset and shape 561 × 561. The numbered suffix gives the starting row. All grids are transformed, resampled estimates.
 
 Historical reconstructions use the [research catalogue](../../../../research/README.md), the plan references and inventory sources in history.js. The 1955 roof centres are interpreted from historical aerial imagery. Street reference links identify public panorama views. The published source contains generated geometry and camera parameters. Photographs, full aerial tiles, scanned plans, and material maps have separate rights and are excluded. Monument clusters are anonymous geometric estimates, with no identification of individuals.
+
+## Extended terrain survey for the 2026 buildings
+
+The [DMR grid](terrain/dmr-000.csv) is derived from [MP-182](../../../../research/maps/README.md), DMR 5.0 first cycle © ÚGKK SR, GKÚ Bratislava, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The archive timestamp is 26 June 2024. Acquisition predates the 2025 orthophoto. Some buildings, roads and earthworks may have changed. DMR models bare ground and cannot establish storeys, roof pitch or chimney height.
+
+The [extractor](../../../../tools/extract-zborov-ground.py) reads 400 LZW tiles from the national archive. It uses the S-JTSK03 pixel centres from the world file, bilinear interpolation at 4 m intervals and centimetre rounding relative to 475 m Bpv. The local grid starts at x −288, z −2464 and ends at x 1600, z −320. There are 473 columns and 537 rows. The 14 decimal CSV parts have the same row convention as the earlier valley files. The [registration check](../../../../research/rendering/g72.md) compares all overlapping grid nodes.
 
 ## Yard vegetation in the 2026 world
 

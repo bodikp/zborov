@@ -23,7 +23,7 @@ export function checkEntry(name,text){
  assert(/\.(?:m?js|cjs|cpp|css|html|py|sh|md|csv|json)$/.test(name),name);
  assert(!/[\u0000\ufffd]|(?:^|\s)(?:data:(?:image|audio|video)\/[^\s,]+;base64,|-----BEGIN [A-Z ]*PRIVATE KEY-----)|(?:gh[pousr]_|github_pat_|sk-)[\w-]{20,}|(?:libfile_|appgprj_)[\da-f]{12,}|(?:\/Users\/|\/home\/|\/workspace\/|\/mnt\/data\/)|\b[\w.+%-]+@[\w.-]+\.[a-z]{2,}\b|[?&](?:sig|token|access_token|api_key|signature)=\S+|https?:\/\/[^/\s]+\.chatgpt\.site\b/i.test(text),name);
  if(name.endsWith('.csv')){
-   assert(/^places\/sk\/localities\/zborov\/terrain\/(ground|valley|relief)-\d{3}\.csv$/.test(name));
+   assert(/^places\/sk\/localities\/zborov\/terrain\/(ground|valley|relief|dmr)-\d{3}\.csv$/.test(name));
    assert(/^[\d,\r\n-]+$/.test(text),name);
  }
  if(name.endsWith('.json')){

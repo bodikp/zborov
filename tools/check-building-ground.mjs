@@ -2,7 +2,9 @@
 // to the valley grid at the centre, before local grading or corrections.
 import {readFileSync} from 'node:fs'
 import {join} from 'node:path'
-import {at,x0,z0,z1,surveyEnd} from '../packages/world/atlas.js'
+import assert from 'node:assert/strict'
+import {elevation} from '../packages/world/terrain.mjs'
+import {dmrHeight,at,x0,z0,z1,surveyEnd} from '../packages/world/atlas.js'
 import {fb} from '../packages/world/land.js'
 import boxes from '../places/sk/localities/zborov/geo/boxes.json' with {type:'json'}
 import buildings from '../places/sk/localities/zborov/geo/buildings.json' with {type:'json'}
@@ -52,4 +54,27 @@ for(const fn of [peak,residual]){
  if(!gaps.length)continue
  const n=gaps.length
  console.log(fn.name,{pairs:n,median:(gaps[(n-1)>>1]+gaps[n>>1])/2,max:gaps.at(-1),overHalfMetre:gaps.filter(h=>h>.5).length})
+}
+
+// Compare centres at the same world coordinates. Hold each building's
+// existing ridge-to-ground distance fixed, including entrance allowances.
+const bytes=elevation('dmr')
+const data=new Int16Array(bytes.buffer,bytes.byteOffset,bytes.length/2)
+for(const [id,[ring]] of Object.entries(buildings)){
+ for(const p of ring)assert(Number.isFinite(dmrHeight(data,...at(...p))),id)
+}
+const heights=new Map(read('heights').map(q=>[q.id,q.height]))
+function projected(id){
+ const h=heights.get(id)
+ assert(Number.isFinite(h),id)
+ return dmrHeight(data,...centre(id))+h
+}
+if(pairs.length){
+ const shifts=[...new Set(pairs.flat())].map(id=>projected(id)-peak(id)).sort((a,b)=>a-b)
+ const gaps=pairs.map(([a,b])=>Math.abs(projected(a)-projected(b))).sort((a,b)=>a-b)
+ console.log('DMR trial, fixed local heights',{
+   minShift:shifts[0],maxShift:shifts.at(-1),maxGap:gaps.at(-1),
+   medianGap:(gaps[(gaps.length-1)>>1]+gaps[gaps.length>>1])/2,
+   overHalfMetre:gaps.filter(h=>h>.5).length
+ })
 }
