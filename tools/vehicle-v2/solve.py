@@ -75,3 +75,5 @@ if __name__ == '__main__':
         camera.update(pose=p[:8].tolist(),shiftX=p[8])
     with open(sys.argv[1],'w') as dest:
         json.dump(cameras,dest,indent=2)
+    with open(sys.argv[1]+'.points','w') as dest:
+        json.dump(dict(zip(marks,fit.x[27:].reshape(-1,3).tolist())),dest,indent=2)

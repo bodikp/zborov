@@ -54,3 +54,9 @@ blender -b -t 4 --python-exit-code 1 -P tools/vehicle-v2/shell.py -- /tmp/b
 node tools/vehicle-pixels.mjs /tmp/b golf /tmp/cameras.json 1 --glb=/tmp/b/golf.glb --materials
 blender -b -t 4 --python-exit-code 1 -P tools/render-vehicle-match.py -- /tmp/b/golf.glb /tmp/cameras.json /tmp/b/front.png --camera front --cutout --samples 4 --oidn /tmp/oidn-2.3.3.x86_64.linux/bin/oidnDenoise
 ```
+
+## E03c/d · Correct sill and test camera sensitivity · 66dd24e5
+
+Repeat B commands under /tmp/c with wheel liners, a raised sill, tapered lower bumpers, a spoiler return and narrower bonnet corners. C improves Lab IoU to 97.28 / 95.31 / 96.39%. Observed overcorrection at the rear lower lip and slight forward bulge in front. Check projected bounds in millimetres with `node tools/vehicle-v2/check.mjs /tmp/c/golf.glb`.
+
+D reruns E02a to save landmarks and then `OPENBLAS_NUM_THREADS=1 python tools/vehicle-v2/contour.py /tmp/cameras.json /tmp/c /tmp/d.json`. Rerasterize C with /tmp/d.json. Overlap rose to 97.60 / 96.11 / 96.64%, but the rear eye moved 26 cm and large local errors remain on the same panels. Reject camera change and retain E02a.
