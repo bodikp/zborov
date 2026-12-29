@@ -1,5 +1,5 @@
 ---
-revision: "9482f12c"
+revision: "f6ae07e0"
 achieved:
   accuracy: 1
   realism: 1
@@ -8,11 +8,34 @@ achieved:
 
 # Zborov · 1955 · Review
 
-## Street review · 9482f12c
+## Street review · f6ae07e0
 
 [Target](target.md) · [Evidence](evidence.json) · [Dated placements](placements.json) · [Camera set](views.json) · [Open asset needs](asset-needs.md)
 
 The target remains A2/R3/C3. Treat this as a working reconstruction. The historical mosaic supports the arrangement of the main groups, open ground and crossings. Its exposure year and registration remain unresolved. Neither a roof mark nor a plausible door establishes who lived there or what the façade looked like.
+
+### Independent village visit
+
+The returning independent reviewer `visit55` used [Visit judge v2](../../../../.agents/skills/world-building/review.md#visit-judge-v2). They previously assessed d6980645. They inspected 26 unmarked 640 × 400 stills from the Three.js visitor fixture described under Reproduction. They then checked A80, R13, R14, the historical mosaic and the placement records before comparing d6980645. The village build was frozen at f6ae07e0. The subsequent fence changes at ee8ad4cc have a separate focused check below.
+
+- Estate and crossings · `manor`, `a80`, `archive`, `sophia`, `approach`, `crossing`, `return`, `main`.
+- Parish and street fronts · `first-chapel`, `chapel`, `parish`, `duklianska`, `side-yard`, `north-track`, `east-bend`, `south`.
+- Yard comparisons · `fork-front`, `field-fork`, `fork`, `west-bend`, `new-turn`, `bend-yard`.
+- Wider setting · `fields`, `valley`, `skyline`, `plan`.
+
+**Accuracy 1.** The historical mosaic supports the contrast between open western grounds and denser groups east of the Kamenec. In the [manor comparison](../../../../places/sk/localities/zborov/landmarks/manor/1955/brief.md) the gallery pair, mass and door align with A80. The left return looks too short, the upper lights merge under a dark arch and the right bay stays too exposed. R13 supports projecting porches as a group motif. R14 supports St Sophia’s clipped towers. Individual houses and their yard boundaries remain inferred.
+
+**Realism 1.** Keep the rising plinth, log ends and depth of the paired window surrounds at `side-yard`. Smooth tower walls, opaque openings, short rail fragments and rectangular beds still break the illusion. The `fields` camera looks across open western ground. The eastern strips are more apparent from `valley`. The continuous lawn and repeated bright crowns in the west need a ground-level comparison of vegetation and land use.
+
+**Coverage 2.** The low house partly hides St Anne in `first-chapel`. The next two stops reveal the chapel and the parish church together. The wider road at `approach` draws attention away from the left turn toward the footbridge. It meets the bank road near (120,68). The guided route takes the narrower path via (112,56). The reverse view restores the manor and second crossing. Route sampling checks clearance separately from the stills. Continuous motion and control feel were not assessed.
+
+The reviewer traced 231 ordinary L1 placements across eight recipes. All six landmark states are represented. No L2 property is promised. For the 14 unresolved marks, prioritise the channel at H58 and H131 against the historical banks and first-edition sheets. The walk log covers 302 approaches including 92 wagon openings at least 2 m wide, four decks, 14,070 road samples and the 266 m river and 219 m Duklianska routes in both directions. Vehicle handling remains untested.
+
+### Castle supplement · ee8ad4cc
+
+The same reviewer inspected three additional visitor views after the yard changes. The [capture tool](../../../../tools/render-street-live.mjs) selects named stops through the visitor engine’s own tour control. The castle was unchanged. Keep `castle-hill` and `upper-ward` for enclosure shape, broken walls and overgrowth. A82 supports rough masonry and local vegetation. The [prior asset review](../../../../places/sk/localities/zborov/landmarks/makovica/1955/review.md) raised sparse growth. These views show substantial crowns inside the walls, with the historical extent uncertain.
+
+The most disruptive failure was `old-gate`. At (−40.12, −18.92, −15.61) the [shared stop](../../../../packages/world/views.js) faces a tree and mound. The [ruin](../../../../packages/world/ruin.js) models a broken transverse wall around z = −28 where the earlier [castle path](../../../../packages/world/passage.js) runs through the tower. Inspect the surviving wall from a walking approach before moving the camera or changing foliage. A restored opening would need independent evidence.
 
 ## Current placement pass
 

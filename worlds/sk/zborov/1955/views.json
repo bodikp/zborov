@@ -63,6 +63,9 @@
     "valley": 7,
     "plan": [105,121,54,-30,156,1],
     "east-fields": [365,225,460,195,1.7,2.8],
-    "skyline": 8
+    "skyline": 8,
+    "castle-hill": {"tour":"Castle hill"},
+    "old-gate": {"tour":"Old Gate"},
+    "upper-ward": {"tour":"Upper ward"}
   }
 }
