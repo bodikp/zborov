@@ -1,4 +1,4 @@
-import {doubleGlazed} from './resolve.js';
+import {doubleGlazed,entryStyle} from './resolve.js';
 import {frame,turn,sequence,facade,balustrade,roof,dormer,downpipe} from './components.js';
 
 const {min,max,abs}=Math;
@@ -99,7 +99,7 @@ export function buildModern(batch,h,{point=(...v)=>v,floor=-.18,height}={}){
   const run=steps(doorSide,entryX,sill,1.24,sill>.47,p.stepFoot);
   const entrance={point:doorSide.point(entryX,sill,0),width:1.24,
     apron:doorSide.point(entryX,0,run),outward:sideDoor?[1,0]:[0,1]};
-  const door={x:entryX,w:1.03,h:2.12,y:sill+1.06,kind:'door',frame:'oak'};
+  const door={x:entryX,w:1.03,h:2.12,y:sill+1.06,kind:'door',frame:'oak',entryStyle:entryStyle(h.id,p)};
   const bayX=i=>(i-(n-1)/2)*(close?min(span+.55,unit):unit);
   const openings=sideDoor?[]:[door];
   for(let i=0;i<n;i++){

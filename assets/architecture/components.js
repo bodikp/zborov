@@ -1,3 +1,4 @@
+import {entryLeaf} from './entry-leaf.js';
 import {sample} from './resolve.js';
 import {toolsFor} from './batch.js';
 import {Vector3} from 'three';
@@ -91,6 +92,10 @@ export function opening(t,o){
           panel(r-.009,r,-depth+.035,-depth+.021,.77*light);
         }else t.box(wood?'upright':m,tint,(i+.5-count/2)*step,0,-depth+.017,step-.006,h-.09,.035);
       }
+      return;
+    }
+    if(door&&o.entryStyle){
+      entryLeaf(t,o,c,depth);
       return;
     }
     t.pane(m,c,0,0,-depth,w,h,.74);
