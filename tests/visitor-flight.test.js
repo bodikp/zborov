@@ -1,3 +1,4 @@
+import {gateApproach} from '../packages/world/geography.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Group,Mesh,BoxGeometry} from 'three';
@@ -102,4 +103,18 @@ test('Dlhá Lúka accepts a continuous keyboard traversal from Pánska to the ga
     assert(Math.hypot(x-body.eye[0],z-body.eye[2])<.001,'blocked at '+[x,z]);
   }
   controller.dispose();
+});
+
+
+test('castle root clearances follow the opening width and wall tangent',()=>{
+  for(const rot of [0,.39,Math.PI/2,3.09])for(const width of [2.76,3.25]){
+    const gate={x:-39,z:-28,width,rot},c=Math.cos(rot),s=Math.sin(rot);
+    const inside=(u,v)=>gateApproach(gate,gate.x+c*u-s*v,gate.z+s*u+c*v);
+    for(const sign of [-1,1]){
+      assert(inside(0,0));
+      assert(inside(sign*.49*width,sign*1.99*width));
+      assert(!inside(sign*.51*width,0));
+      assert(!inside(0,sign*2.01*width));
+    }
+  }
 });

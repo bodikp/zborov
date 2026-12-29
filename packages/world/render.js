@@ -15,9 +15,9 @@ import {grove} from './grove.js'
 import {finery} from './finery.js'
 import {household as rework} from './lifeFine.js'
 import {coppice} from './winter.js'
-import {layers,choose,records} from './fabric.js'
+import {layers,choose,records,portals} from './fabric.js'
 import {castle,places} from './fortress.js'
-import {trail,local} from './geography.js'
+import {trail,local,gateApproach} from './geography.js'
 import * as T from 'three'
 import {H,noise,sm,fb,rand,crest,clamp,outside,ao,landMesh,makeHeight} from './land.js'
 import {rubble,sprigs,makeCastle} from './ruin.js'
@@ -133,6 +133,7 @@ export async function world(R,scene,assets,small,shared,settings){
  },false,false)
  canopy.renderOrder=6;canopy.frustumCulled=false;forest.add(canopy)
  })
+ const gates=Object.values(portals)
  const overgrowth=new T.Group();forest.add(overgrowth)
  // Canopy in the 1991 aerial visibly extends well into the wards.
  for(let i=0;i<4;i++){
@@ -144,9 +145,13 @@ export async function world(R,scene,assets,small,shared,settings){
   A.push([x,ground-.47,z,h])
  }
  const mat=forest.children[i].material
- const v=instance(new T.PlaneGeometry(),mat,A,([x,y,z,h])=>{
+ // Assign colours before excluding roots so all other trees, rubble
+ // and ground cover retain their original random sequence.
+ const trees=A.map(p=>[...p,new T.Color(.83+rand()*.78,1.14+rand()*.44,1.21+rand()*.67)])
+   .filter(([x,,z])=>!gates.some(g=>gateApproach(g,x,z)))
+ const v=instance(new T.PlaneGeometry(),mat,trees,([x,y,z,h,tint])=>{
   obj.position.set(x,y,z);obj.scale.set(h*.96,h,1)
-  return new T.Color(.83+rand()*.78,1.14+rand()*.44,1.21+rand()*.67)
+  return tint
  },false,false);v.renderOrder=6;v.frustumCulled=false;overgrowth.add(v)
  }
  overgrowth.visible=false

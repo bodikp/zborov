@@ -35,7 +35,15 @@ The reviewer traced 231 ordinary L1 placements across eight recipes. All six lan
 
 The same reviewer inspected three additional visitor views after the yard changes. The [capture tool](../../../../tools/render-street-live.mjs) selects named stops through the visitor engine’s own tour control. The castle was unchanged. Keep `castle-hill` and `upper-ward` for enclosure shape, broken walls and overgrowth. A82 supports rough masonry and local vegetation. The [prior asset review](../../../../places/sk/localities/zborov/landmarks/makovica/1955/review.md) raised sparse growth. These views show substantial crowns inside the walls, with the historical extent uncertain.
 
-The most disruptive failure was `old-gate`. At (−40.12, −18.92, −15.61) the [shared stop](../../../../packages/world/views.js) faces a tree and mound. The [ruin](../../../../packages/world/ruin.js) models a broken transverse wall around z = −28 where the earlier [castle path](../../../../packages/world/passage.js) runs through the tower. Inspect the surviving wall from a walking approach before moving the camera or changing foliage. A restored opening would need independent evidence.
+The most disruptive failure was `old-gate`. At (−40.12, −18.92, −15.61) the [shared stop](../../../../packages/world/views.js) faces a tree and mound. The initial reading of the [ruin](../../../../packages/world/ruin.js) missed the 3.05 m opening cut through the transverse wall by the [castle registry](../../../../packages/world/fabric.js). The [castle path](../../../../packages/world/passage.js) passes between surviving piers.
+
+### Old Gate clearance
+
+At 1d7def7a the automatic walk could cross the opening even though a tree filled the view from the approach. The [1955 overgrowth](../../../../packages/world/render.js) now excludes tree roots inside each registered gate width for two opening widths on either side of its wall. This models pedestrian clearance. [A82](../../../../research/village/images.md#1944-to-1960) documents an overgrown ruin, without establishing access or individual tree positions. The builder assigns colours before filtering so other planting keeps its random sequence. In the visitor test, 29 of the 31 trees within 17 m of (−39, −26) retained their positions and heights. Two candidates at (−38.80, −22.47) and (−37.56, −28.77) conflicted with the passage.
+
+The [castle walk](../../../../packages/world/checks/walk.mjs) now exercises the crossing both ways at 30 and 60 updates per second, from (−43, −16) to (−40, −34). All 56 castle replays passed. The collision check cannot establish visibility through a tree. The supplementary stills tested eyes 1.67 m above terrain from (−38.23, −22), (−39, −24) and (−40, −34).
+
+The returning reviewer `visit55` inspected four new unmarked frames before the matching originals. They recommended keeping the same `old-gate` stop. Its horizontal aim crosses the gate line within 4 cm of the centre. The new view shows the worn path through both piers. The closer southern views reveal the jamb but frame the route off centre. The northern view shows the opening against the slope and tower with the near pier partly screened. Camera and masonry are unchanged. A normal-speed visual walkthrough remains unverified.
 
 ## Current placement pass
 

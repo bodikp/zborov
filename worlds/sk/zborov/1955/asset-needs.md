@@ -49,3 +49,9 @@ Check the fitted `a80` pose, then the public `manor` stop and an oblique approac
 ## Yard fence rails
 
 The early H116 `range` view showed short transverse blocks across long rails. The [yard builder](../../../../packages/world/workingYards.js) now uses the [shared weatherboard finish](../../../../assets/materials/architecture.js) for horizontal members. The replacement reads continuously in the oblique view. Check the back face and joins at changes of grade on another plot before closing this item. [Z19](../../../../research/village/images.md#streets-and-postcards) shows a roadside railing, not a specification for timber yards. The modelled carpentry remains an inference from [regional yard studies](../../../../research/interiors/1900-1960.md#households-and-alterations).
+
+## Castle overgrowth at walking distance
+
+The [Makovica ruin](../../../../places/sk/localities/zborov/landmarks/makovica/1955/review.md) uses [camera-facing trees](../../../../packages/world/render.js) in its wards. At `old-gate` the nearby crowns flatten and the straight forks stand out against the masonry, limiting R3. [A82](../../../../research/village/images.md#1944-to-1960) shows local vegetation and stonework in 1955. The species, individual positions and density along this passage remain inferred.
+
+Check the trees from both sides of the Old Gate and from `upper-ward`. Branches and crowns should show depth as the visitor passes them, with no visible rotation toward the camera. Keep the path through the piers legible and the overgrown interior visible from `castle-hill`.

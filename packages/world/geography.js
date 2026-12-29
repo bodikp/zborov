@@ -3,6 +3,13 @@ export const ca=Math.cos(.363),sa=Math.sin(.363),level=-21.65
 export const gate=(u,v)=>[26.7+u*ca+v*sa,91.35-u*sa+v*ca]
 export const local=(x,z)=>[ca*(x-26.7)-sa*(z-91.35),sa*(x-26.7)+ca*(z-91.35)]
 export const deck=v=>level-.18*Math.max(0,Math.min(1,v/16.225))
+// Keep the opening clear for two gate widths in each direction.
+// The wall tangent is the width axis. This is an inferred root exclusion
+// for the overgrown ruin, not a reconstruction of a maintained road.
+export function gateApproach({x,z,rot,width},east,south){
+ const dx=east-x,dz=south-z,c=Math.cos(rot),s=Math.sin(rot)
+ return Math.abs(dx*c+dz*s)<=width/2&&Math.abs(dz*c-dx*s)<=2*width
+}
 export const track=[
 [[36,117],[27,91],[23,83],[19,77],[9,70],[-5,62],[-21,52],[-32,43],[-43,30],[-54,12],[-62,-5],[-57,-19],[-43,-30]],
 [[19,76],[24,63],[26,54],[24,46],[18,40],[9,34],[6,26],[5,18],[7,12]],
