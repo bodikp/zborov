@@ -96,7 +96,7 @@ test('wheel and body fits enter the ordinary asset comparison and keep specializ
   }
   const get=(name,key)=>rows.find(([a,c])=>a.id==='object.vehicle.'+name&&c.id===key)[1];
   // Frozen measurements from the original weighted fits, in image pixels.
-  for(const [camera,mean] of [['front','2.5'],['rear','2.3'],['profile','2.2']]){
+  for(const [camera,mean] of [['front','2.3'],['rear','2.7'],['profile','2.8']]){
     assert.equal(get('golf',camera).fit.mean.toFixed(1),mean);
   }
   assert.equal(get('octavia','rear').fit.mean.toFixed(1),'11.7');

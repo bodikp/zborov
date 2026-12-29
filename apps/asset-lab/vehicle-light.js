@@ -53,6 +53,7 @@ export function contactShadow(root,key,offset=0){
   plane.rotation.x=-Math.PI/2;
   plane.position.set(mid,0,0);
   plane.renderOrder=-1;
+  plane.userData.contactShadow=true;
   root.add(plane);
   return plane;
 }

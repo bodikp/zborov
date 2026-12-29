@@ -46,3 +46,38 @@ Mean absolute outline displacement in pixels. The baseline includes the manual s
 Most of the improvement comes from fitting outlines. Small fractional differences can reflect raster resolution and manual picks. On the starting Golf mesh, median absolute depth disagreement over stable opaque regions was 83 mm in front and 92 mm at the rear. These estimates are relative to the aligned model.
 
 For the Octavia estate transfer trial, use the same commands with `octavia` and the two Rejha cameras `front-left rear-left` in place of `front rear`. Use the two-source fit. Against the original estate, outline error improved in five views including the side profile (7.50 to 6.77 px) and rear-left (9.55 to 7.67 px). It regressed in front-high (8.94 to 10.75 px) and front-low (6.38 to 6.48 px). The front-left depth disagreement was 245 mm, which makes that map particularly suspect. The trial cage remains outside the runtime. The original estate mesh is retained.
+
+## Compare the entire parked car
+
+The later silhouette pass changes both the camera and the mesh. The earlier depth table records the fixed-camera experiment only. Use the three originals identified above. Check body generation, door count, bumpers and trim before grouping photographs. A paint override applies to a single comparison camera and leaves the scene vehicle unchanged.
+
+Trace the vehicle in the registered frame in `apps/asset-lab/photo-subjects.js`. Include glass and tyres, omit road shadow. The Golf traces are manual at 850 or 860 pixels wide. Rasterizing them on the original grid does not make the annotations accurate to one pixel. These are fitting views, with no independent holdout.
+
+For a new fit, seed the cameras from the measured wheel and badge marks. Use a fixed seed for the camera bounds while updating the current solution. Recompute visibility after each pass and inspect the residuals before accepting changes to the shared body.
+
+```sh
+d=$(mktemp -d)
+python tools/fit-golf.py > "$d/seed.json"
+node tools/vehicle-pixels.mjs "$d/pass" golf "$d/seed.json" 2
+python tools/fit-silhouette.py "$d/pass" "$d/seed.json" "$d/seed.json" "$d/next.json"
+```
+
+To reproduce the published comparisons with the checked-in cameras, set OIDN to the oidnDenoise executable. The plate uses Blender Cycles and external denoising. Render the same parked GLB for every camera.
+
+```sh
+d=$(mktemp -d)
+node tools/export-vehicles.mjs "$d"
+node tools/vehicle-pixels.mjs "$d/native" golf
+for camera in front rear profile; do
+  paint=e3e3dd
+  if [ "$camera" = profile ]; then paint=696a70; fi
+  blender -b -t 3 --python-exit-code 1 -P tools/render-vehicle-match.py -- \
+    "$d/golf.glb" assets/object/vehicle/golf/cameras.json "$d/$camera.png" \
+    --camera "$camera" --native --samples 3 --paint "$paint" --oidn "$OIDN"
+done
+node tools/vehicle-difference.mjs golf "$d/native" "$d" apps/asset-lab/photos \
+  front="$FRONT" rear="$REAR" profile="$PROFILE"
+node --test tests/vehicle-pixels.test.js
+```
+
+Silhouette IoU divides the common area by the union. Cyan marks missed photo pixels and orange marks extra mesh pixels. Within the intersection, brightness in the lossless RGB map encodes mean absolute sRGB channel error rounded to the nearest byte. The reported mean uses unrounded errors before WebP compression. The transparent exterior contributes nothing. Lighting, reflections, trim, pose and geometry all contribute to the colour error. Regenerate the plates and maps together whenever the model, trace, paint or camera changes.

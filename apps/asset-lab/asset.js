@@ -342,7 +342,7 @@ async function library(){
         .then(([{compareAsset},rows])=>{
           if(request!==token)return;
           const row=rows.find(r=>r.camera===c.id&&r.id===c.source);
-          preview=compareAsset({stage,api,asset:current.id,row,c,el,tr,link,button,message:$('message')});
+          preview=compareAsset({stage,api,asset:current.id,row,c,el,tr,link,button,navigate,message:$('message')});
         }).catch(error=>{
           if(request===token)$('message').textContent=tr('Comparison unavailable','Porovnanie nie je dostupné');
           console.error(error);

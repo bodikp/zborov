@@ -19,9 +19,21 @@ comparisons:
 
 Compare the rounded headlight ends, narrow horizontal grille and wide red rear clusters. Use the ordinary 4199 mm body, excluding the longer GTI.
 
-## Depth-assisted body trial
+## Full-frame exterior comparison
 
-The [fitting experiment](../../../../tools/vehicle-depth.md) compares the same manually reshaped shell with three displacement fields. The current body uses front depth plus the front and rear photo outlines. The Rome profile informed manual modeling and was excluded from solving the displacement field. Sampled gaps are 8.36 px in front, 11.12 px at the rear and 8.81 px in profile. The roof still projects low in the rear photograph. The left-side cabin, upholstery choices and local plate are illustrative. The lamp facets incorporate intensity samples from the two public-domain images. The current build has no new independent scores.
+The standard Lab Photo comparison opens the isolated photograph beside the Cycles plate. Use Silhouette error and RGB difference to inspect individual pixels. [Method and reproduction](../../../../tools/vehicle-depth.md#compare-the-entire-parked-car).
+
+| Photograph | Starting IoU | Revised IoU | Missing pixels | Extra pixels | RGB mean absolute error / 255 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| White 77TSI front | 92.95% | 95.92% | 144,229 | 114,831 | 40.05 |
+| Same car rear | 91.40% | 95.86% | 172,320 | 109,179 | 41.92 |
+| Grey five-door profile | 92.20% | 95.71% | 38,386 | 78,402 | 42.47 |
+
+The baseline is 9c22dc4f. Both geometry and camera poses changed. All three views were used for fitting. The manual traces include uncertainty at tyre contacts, mirrors and shadows. Colour is measured over the overlap only. The grey car has different wheel trim. The rear glass looks pale, the lamp surrounds and bonnet edges differ and the wheels, local plate and reflected surroundings remain illustrative. Whole-asset scores stay open.
+
+## Earlier depth-assisted body trial
+
+The [fitting experiment](../../../../tools/vehicle-depth.md) compares the same manually reshaped shell with three displacement fields. The trial body used front depth plus the front and rear photo outlines. The Rome profile informed manual modeling and was excluded from solving the displacement field. Sampled gaps are 8.36 px in front, 11.12 px at the rear and 8.81 px in profile. The roof still projects low in the rear photograph. The left-side cabin, upholstery choices and local plate are illustrative. The lamp facets incorporate intensity samples from the two public-domain images. The current build has no new independent scores.
 
 ## Earlier five-door reconstruction at db90662b
 

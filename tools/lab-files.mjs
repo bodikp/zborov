@@ -8,6 +8,7 @@ const folders = [
   ['apps/asset-lab', '', /^views\.json$/],
   ['apps/asset-lab', '', /\.(?:html|css|js|svg)$/],
   ['apps/asset-lab/scene-references', 'scene-references', /^[a-z0-9-]+-(ai|cycles)\.webp$/],
+  ['apps/asset-lab/photos', 'photos', /^LS-[A-Z0-9-]+-(?:cycles[.]webp|pixels[.]json)$/],
   ['apps/asset-lab/photos', 'photos', /^(?:CREDITS\.md|.+\.(?:jpg|png))$/],
   ['apps/asset-lab/photos/materials', 'photos/materials', /\.(?:jpg|png)$/],
   ...['architecture','ground','vehicles','household','life','lighting','materials','scenes','vegetation']

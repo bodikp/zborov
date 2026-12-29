@@ -1,4 +1,4 @@
-"""Register the Golf VI in three public photographs. Run from the repository root."""
+"""Seed Golf VI camera poses before silhouette refinement in three public photographs. Run from the repository root."""
 import json
 import sys
 import numpy as np

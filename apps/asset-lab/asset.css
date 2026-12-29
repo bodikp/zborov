@@ -186,3 +186,10 @@ main button {font-weight:600}
 .matchCredit {overflow-wrap:anywhere}
 #viewer.expanded:has(.photoMatch) {position:fixed;inset:0;z-index:1000;border-radius:0}
 body:has(#viewer.expanded .photoMatch) {overflow:hidden}
+.matchFrame [hidden],.matchControls [hidden],.matchCredit [hidden]{display:none!important}
+.matchFrame.isolated,.matchFrame.isolated[data-mode=pair] .matchImage{background:#e4ebe8}
+.matchFrame[data-mode=outline],.matchFrame[data-mode=rgb]{background:#10181e}
+.matchFrame .pixelMap{z-index:3}
+.pixelLegend:empty{display:none}
+.pixelLegend{color:#173e36}
+.matchFrame:is([data-mode=outline],[data-mode=rgb]){cursor:crosshair}

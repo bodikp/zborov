@@ -15,6 +15,8 @@ parser.add_argument("output", type=Path)
 choice = parser.add_mutually_exclusive_group(required=True)
 choice.add_argument("--camera", help="Asset-local camera ID from cameras.json")
 choice.add_argument("--frame", choices=["ro", "victoria", "side", "rear", "front", "rejha"], help="Legacy single-pose file")
+parser.add_argument("--native",action="store_true",help="Use the original image pixel grid")
+parser.add_argument("--paint",help="Six-digit sRGB enamel colour for this camera")
 parser.add_argument("--samples", type=int, default=48)
 parser.add_argument("--oidn", type=Path, help="Path to oidnDenoise for a guided linear HDR render")
 parser.add_argument("--light", type=Path,
@@ -58,6 +60,21 @@ tree.links.new(env.outputs[0], tree.nodes["Background"].inputs[0])
 tree.nodes["Background"].inputs[1].default_value = .731
 
 bpy.ops.import_scene.gltf(filepath=str(args.model.resolve()))
+if args.paint:
+    color=bytes.fromhex(args.paint.lstrip('#'))
+    if len(color)!=3: parser.error('Expected six hex digits')
+    def linear(channel):
+        a=channel/255
+        return a/12.92 if a<=.04045 else ((a+.055)/1.055)**2.4
+    # The glTF importer may multiply vertex colours by a constant node.
+    for m in bpy.data.materials:
+        if m.name.split('.')[0]!='enamel':continue
+        shader=m.node_tree.nodes.get('Principled BSDF')
+        socket=shader.inputs['Base Color']
+        if socket.is_linked:
+            multiply=socket.links[0].from_node
+            socket=next(i for i in multiply.inputs if i.type=='RGBA' and not i.is_linked and i.enabled)
+        socket.default_value=(*map(linear,color),1)
 bpy.ops.mesh.primitive_plane_add(size=140)
 road = bpy.data.materials.new("Road")
 road.diffuse_color = (.143, .145, .142, 1)
@@ -94,6 +111,16 @@ cam.data.shift_y = (cy-height/2)/width
 # Rear diagnostics use an 80% copy of the original 1300 × 635 frame.
 scene.render.resolution_x, scene.render.resolution_y = ((1040, 508) if args.frame == "rear"
                                                        else (width, height))
+if args.native:
+    if not args.camera or v.get('crop'):parser.error('Expected a full-frame camera')
+    ow,oh=v['original']
+    scene.render.resolution_x,scene.render.resolution_y=ow,oh
+    scene.render.pixel_aspect_x=1.
+    scene.render.pixel_aspect_y=(height/width)*(ow/oh)
+    # Blender requires pixel aspects >= 1 on both axes.
+    if (height/width)*(ow/oh)<1:
+        scene.render.pixel_aspect_x=(width/height)*(oh/ow)
+        scene.render.pixel_aspect_y=1.
 scene.render.resolution_percentage = 100
 scene.render.filepath = str(args.output.resolve())
 if not args.oidn:

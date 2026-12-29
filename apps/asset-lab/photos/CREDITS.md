@@ -44,3 +44,10 @@ Each tree, foliage and bark photograph illustrates a feature of the species. The
 | pear-tree.png | H. Zell, [Pyrus communis - Hohenwettersbach 01.jpg](https://commons.wikimedia.org/wiki/File:Pyrus_communis_-_Hohenwettersbach_01.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | pear-leaf.png | Philmarin, [(ALB) P. communis - hojas-1.jpg](https://commons.wikimedia.org/wiki/File:%28ALB%29_P._communis_-_hojas-1.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | pear-bark.jpg | KaiKemmann, [Maserknolle an Birnbaum, nördlich 07751 Bucha, an K 190, Germany 02.jpg](https://commons.wikimedia.org/wiki/File:Maserknolle_an_Birnbaum%2C_n%C3%B6rdlich_07751_Bucha%2C_an_K_190%2C_Germany_02.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+
+## Golf comparison maps
+
+The LS-GOLF files contain rendered model plates, silhouette and RGB error maps and measurements. The original photographs are linked from the Lab.
+
+- LS-GOLF-5K-01 and LS-GOLF-5K-02 use OSX’s public-domain [front](https://commons.wikimedia.org/wiki/File:2010_Volkswagen_Golf_%285K_MY11%29_77TSI_5-door_hatchback_%282015-07-03%29_01.jpg) and [rear](https://commons.wikimedia.org/wiki/File:2010_Volkswagen_Golf_%285K_MY11%29_77TSI_5-door_hatchback_%282015-07-03%29_02.jpg) photographs of the same white five-door.
+- LS-GOLF-ROME uses David Castor’s [Fickparkering i Rom](https://commons.wikimedia.org/wiki/File:Fickparkering_i_Rom.jpg), CC0, showing another five-door.

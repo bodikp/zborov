@@ -80,6 +80,9 @@ async function subject(api,selection,context){
   }
   if(builder==='vehicle'){
     const body=vehicle(key,!!context.match);
+    if(context.match?.subject)body.traverse(m=>{
+      if(m.material?.name==='enamel')m.material.color.set(context.match.subject.paint);
+    });
     setVehiclePose(body,context.match?.actions);
     return {root:body};
   }
@@ -209,6 +212,10 @@ export function prepare(container,match=null){
         const size=new T.Box3().setFromObject(next.root,true).getSize(new T.Vector3());
         const {enabled,type}=renderer.shadowMap;
         const ground=vehicleGround(scene,renderer,sun,next.root,key,size,render);
+        if(match.subject){
+          ground.visible=false;
+          for(const child of next.root.children)if(child.userData.contactShadow)child.visible=false;
+        }
         sun.color.setHex(0xffefd6);
         fill.color.setHex(0xf1faff);
         fill.groundColor.setHex(0xefdccb);

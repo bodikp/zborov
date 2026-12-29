@@ -10,19 +10,19 @@ export function golfBody({estatePlate,material,surface,box,oval,rod,action,relea
   function line(point,width,material=black,n=16){
     for(let i=0;i<n;i++)rod(point(i/n),point((i+1)/n),width,material,7);
   }
-  const sill=.191;
+  const sill=.214;
   const belt=x=>.934-.042*x;
   const front=.814,rear=-1.793;
-  const top=x=>belt(x)-.048*clip((x-front)/1.286)**2+.012*rise((-x-1.81)/.25);
-  const base=x=>sill+.065*rise((Math.abs(x)-1.68)/.43);
+  const top=x=>belt(x)-.069*clip((x-front)/1.286)**2+.039*Math.sin(Math.PI*clip((x-front)/1.286))+.012*rise((-x-1.81)/.25);
+  const base=x=>sill+(x>0?.012:.075)*rise((Math.abs(x)-1.68)/.43);
   const breadth=(x,y)=>.842+.043*Math.sin(Math.PI*clip((y-sill)/(top(x)-sill)))
     -.036*(1-rise((y-sill)/.145))+.013*Math.exp(-(((top(x)-y-.145)/.039)**2));
   // The shoulder runs around each bumper. Both end caps use the same
   // section as the ends of the longitudinal pressings and lid.
   const endAt=(s,y,q)=>{
     const nose=s===1;
-    const depth=nose?.352-.008*rise((y-.52)/.36):.253-.039*rise((y-.49)/.35);
-    const tuck=.084*(1-rise((y-.24)/.155))+(nose?.071:.101)*rise((y-.5)/(nose?.38:.54));
+    const depth=nose?.371-.023*rise((y-.52)/.36):.253-.039*rise((y-.49)/.35);
+    const tuck=.084*(1-rise((y-.24)/.155))+(nose?.084:.101)*rise((y-.5)/(nose?.38:.54));
     return s*(2.0995-tuck-depth*(.6*q*q+.4*q**8));
   };
   function flank(s,x,y){
@@ -35,7 +35,7 @@ export function golfBody({estatePlate,material,surface,box,oval,rod,action,relea
   const rail=x=>1.407-.049*((x+.604)/.997)**4;
   const railZ=x=>.688-.049*((x+.65)/.99)**4;
   const head=v=>mix(front,.083,v)+.22*v*(1-v)-.138*v**6;
-  const tail=v=>mix(rear,-1.54,v)-.014*Math.sin(v*Math.PI);
+  const tail=v=>mix(rear,-1.526,v)+.016*Math.sin(v*Math.PI);
   const pillar=v=>-.294-.109*v;
   const jamb=v=>-1.23+.065*v-.083*Math.sin(Math.PI*v)+.091*v**9;
   const side=(s,x,v,off=0)=>[x,mix(belt(x),rail(x),v),s*(mix(.842,railZ(x),v)+.025*Math.sin(Math.PI*v)+off)];
@@ -73,7 +73,7 @@ export function golfBody({estatePlate,material,surface,box,oval,rod,action,relea
         surface(black,6,3,(u,v)=>[ax+t*.35,mix(base(ax+t*.35),r,u),s*(.811+.074*rise(u)-.156*v)]);
       }
     }
-    box(-.06,.201,s*.773,1.84,.044,.071,black,.018);
+    box(-.06,.224,s*.773,1.84,.044,.071,black,.018);
     line(v=>side(s,head(v),v),.026,paint,28);
     // Rear quarter and curved C pillar, continuous from belt to cant rail.
     surface(paint,20,18,(u,v)=>side(s,mix(tail(v),jamb(v),u),v));
@@ -93,10 +93,10 @@ export function golfBody({estatePlate,material,surface,box,oval,rod,action,relea
       box(x,y+.009,s*(z+.017),.195,.031,.041,paint,.015);
       if(!aft){
 
-        rod([.743,.94,s*.831],[.629,1.006,s*.936],.026,black);
-        oval(.64,1.004,s*.938,.079,.065,.106,black);
-        oval(.644,1.023,s*.94,.079,.058,.108,paint);
-        oval(.584,1.013,s*.946,.019,.049,.092,bright);
+        rod([.743,.94,s*.831],[.629,.997,s*.916],.026,black);
+        oval(.64,.995,s*.916,.079,.065,.106,black);
+        oval(.644,1.014,s*.918,.079,.058,.108,paint);
+        oval(.584,1.004,s*.924,.019,.049,.092,bright);
       }
       release();
     }
@@ -107,7 +107,7 @@ export function golfBody({estatePlate,material,surface,box,oval,rod,action,relea
     },.002,steel,32);
     // Stationary B-pillar and sill are visible between open doors.
     box(-.294,.602,s*.781,.073,.764,.087,black,.025);
-    box(-.06,.246,s*.719,1.84,.075,.163,black,.029);
+    box(-.06,.265,s*.719,1.84,.075,.163,black,.029);
     line(v=>side(s,pillar(v),v,-.043),.036,black);
     for(const aft of [false,true]){
       door(aft);
@@ -119,7 +119,7 @@ export function golfBody({estatePlate,material,surface,box,oval,rod,action,relea
       release();
     }
   }
-  box(-.06,.255,0,1.81,.096,1.44,black,.04);
+  box(-.06,.273,0,1.81,.096,1.44,black,.04);
   box(0,.267,0,3.51,.072,.945,black,.028);
   box(1.264,.687,0,.622,.161,.975,black,.067);
   box(1.264,.783,0,.47,.057,.51,steel,.026);
@@ -133,8 +133,8 @@ export function golfBody({estatePlate,material,surface,box,oval,rod,action,relea
   function screen(s,q,v,off=0){
     const x=s===1?head(v):tail(v);
     const [X,Y,Z]=side(1,x,v);
-    const bow=s===1?mix(.195,.167,v):mix(.147,.118,v);
-    return [X+s*(bow*(1-q*q)+off),Y+mix(.035,.051,v)*(1-q*q),q*Z];
+    const bow=s===1?mix(.221,.152,v):mix(.147,.118,v);
+    return [X+s*(bow*(1-q*q)+off),Y+mix(s>0?.061:.035,.051,v)*(1-q*q),q*Z];
   }
   surface(paint,38,32,(u,v)=>{
     const q=2*v-1,a=screen(-1,q,1),b=screen(1,q,1);
@@ -170,11 +170,11 @@ export function golfBody({estatePlate,material,surface,box,oval,rod,action,relea
       // longitudinal compression around the leading corner.
       const x=mix(s>0?front:rear,s*2.0995,u);
       const [X,Y]=flank(1,x,top(x));
-      const center=mix(screen(s,0,0)[1],edge(s,0),u)+Math.sin(Math.PI*u)*(s>0?.048:.008);
+      const center=mix(screen(s,0,0)[1],edge(s,0),u)+Math.sin(Math.PI*u)*(s>0?.099:.008);
       const rim=cap(s,1,edge(s,1));
       const correction=X-mix(s>0?front:rear,rim[0],u);
       return [mix(a[0],b[0],u)+q**4*correction,mix(center,Y,q*q)+
-        (s>0?.037:.018)*Math.sin(Math.PI*u)*q**4*(1-q**12),mix(a[2],b[2],u)];
+        (s>0?.053:.018)*Math.sin(Math.PI*u)*q**4*(1-q**12),mix(a[2],b[2],u)];
     };
     if(s>0)action('Bonnet','z',.94,front,.942,0);
     else action('Hatch','z',-1.15,tail(1),rail(tail(1)),0);
@@ -194,11 +194,11 @@ export function golfBody({estatePlate,material,surface,box,oval,rod,action,relea
     release();
     // The bumper folds under the body into a shallow lower apron.
     surface(black,36,4,(u,v)=>{
-      const [x,y,z]=cap(s,2*u-1,base(2.0995));
+      const [x,y,z]=cap(s,2*u-1,base(s*2.0995));
       const depth=clip((Math.abs(x)-(s>0?1.62:1.74))/.397)*.397;
       return [x-s*depth*v,y-.046*v,z*(1-.22*v)];
     });
-    surface(paint,52,24,(u,v)=>cap(s,2*u-1,mix(base(2.0995),s>0?edge(s,2*u-1):.658,v)));
+    surface(paint,52,24,(u,v)=>cap(s,2*u-1,mix(base(s*2.0995),s>0?edge(s,2*u-1):.658,v)));
     const plateY=s>0?.52:.531;
     const plateX=s>0?2.104:2.108;
     if(s<0)surface(paint,36,8,(u,v)=>cap(-1,(2*u-1)*(.392-.045*(2*v-1)**4),
@@ -241,8 +241,8 @@ export function golfBody({estatePlate,material,surface,box,oval,rod,action,relea
   const reverse=material('prismatic lens',0xa7acae,.184,.52);
   for(const s of sides){
     const lens=(u,v,h=0)=>{
-      const q=.39+.56*u+.037*(v-.5)-.039*(2*u-1)*(2*v-1)**4;
-      const y=.609+.038*u+.027*u**5+v*(.104+.072*Math.sin(Math.PI*u*.91));
+      const q=.39+.549*u+.023*(v-.5)-.039*(2*u-1)*(2*v-1)**4;
+      const y=.604+.027*u+.009*u**5+v*(.101+.064*Math.sin(Math.PI*u*.91));
       return cap(1,s*q,y,.011+h+.006*Math.sin(v*Math.PI));
     };
     surface(lamp,80,27,lens,null,(u,v)=>{
