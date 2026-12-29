@@ -1,23 +1,31 @@
 ---
-revision: "a684744"
+revision: "1447e44"
 achieved:
-  accuracy: null
+  accuracy: 1
   realism: 1
   coverage: 1
 ---
 
-# Dlhá Lúka · first visit review
+# Dlhá Lúka · street review
 
-[Target](target.md) · [World](world.json) · [Evidence](evidence.json) · [Asset needs](asset-needs.md) · [Survey](../../../../places/sk/localities/dlha-luka/README.md)
+[Target](target.md) · [World](world.json) · [Evidence](evidence.json) · [Asset needs](asset-needs.md) · [Survey and exclusions](../../../../places/sk/localities/dlha-luka/README.md)
 
-Run `node --test tests/dlha-luka.test.js` and open `dlha-luka.html#panska` in the Lab. The six selectable stations belong to one 304.5 m public walk. The test checks the centreline against built solids at 0.4 m and 1.55 m, resolves the world, checks deck clearance and station support against the rendered mesh, then walks the path in both directions. Movement is constrained to a corridor around the itinerary. It does not simulate unrestricted collision across private lots. The overview shows the wider settlement from above.
+The independent reviewer `visit_review` used Visit judge v2, first at bd7f2c4 and returning at 1447e44. The first assessment was A1/R1/C1. The return covered six afternoon stations and the overview in the standalone WebGL visit, plus four diagnostic camera positions. The gate was recaptured at 1447e44. The other frames are from 148c2ed, identical except for the gate station. The reviewer inspected frames before the references and earlier results. The street views and aerial informed construction. No camera was fitted or held out.
 
-In Chromium with software WebGL the bridge is visible from Pánska. The bus stop leads to a curving residential lane. Hlavná has a staggered junction and a marked crossing to the west pavement. The tower is hidden near the corner, then visible above the left frontage. At the gate the entrance and south extension are distinct. The model uses a sign and generic rails. The gate and boundary are approximate. Current pedestrian access and the 2026 street condition remain unverified.
+## Findings
 
-The plan includes all 1,030 selected building ways including the church. Of the 1,029 L1 buildings, 48 use detailed shared house and service templates. The remainder use a reduced parametric envelope. The survey rectangle can include outlying structures. Oriented envelopes simplify irregular plans, adjacent sheds can overlap, and the template assignment can misidentify a building’s use. Distinct pavilion details and complete garden connections remain open. The aerial informed construction. No independent aerial residual, photo calibration or full property-by-property audit was performed. The A2/R2/C2 goal remains open.
+**Accuracy 1.** At `#tower` the ochre shop, vertical sign, belfry above the left roof and pink flat roof opposite now agree broadly with DL-FM-511738. Wires, verge width and distant roofs differ. At spring way 70825895 the hedge and birches improve the approach against DL-FM-409444 and DL-FM-511745. Glazing, entrance and canopy remain uncertain. The [church review](../../../../places/sk/localities/dlha-luka/landmarks/anna/2026/review.md) leaves the western extension and spire height open.
 
-## Tree placement recheck
+**Realism 1.** From Pánska the channel reads as a narrow strip across grass. Angular leaves stand out at the stop. Preserve the distinct masonry posts, gates, drainage and recessed openings on Kostolná. On the return towards the junction, paving meets a blank wall beside a rectangular grass patch. The shop canopy intersects the sign.
 
-The 2025 aerial colour samples suggest canopy locations. The 13,459 retained candidates are an interpretation. The five species, specimen sizes, orientations and exact stem positions are unverified. Each placement has a stable coordinate ID and a library specimen. Its root follows the rendered terrain through the change in grid spacing. The shared street renderer selects branches and leaves, clusters or a projection of that specimen according to the camera.
+**Coverage 1.** The marker now identifies Dlhá from the path. The tower is hard to find before the turn. The final station frames both gateposts, the path and entrance. From above the roads, river and canopy trace the valley, with sparse cover beside the bridge compared with MP-167. Sampled gates and yards vary at 70824985 and 993213744. The overview cannot establish parcel completeness. The one L3 church and 1,029 L1 assignments include the shared pavilion, footbridge and ordinary building families. See the survey for counts, uncertain uses and selection limits.
 
-At Pánska the nearest trunks now split into branches and show separate leaves against the sky. More distant crowns across the bridge still look flatter. The approach and retreat test in `tests/dlha-luka.test.js` checks a route neighbour and an outer hillside tree against the terrain and verifies that each returns to the same specimen. This focused check leaves the original whole-visit scores unchanged.
+To repeat the diagnostics in the local east/up/south frame use a 55° vertical field at 870 × 500. Aim from (144, 4.27, −563) towards (131, 4.4, −576) for Minerálna, (174, 2.9, −456) towards (183, 3.75, −455) in the north, (204, −10.89, 981) towards (195, −10, 981) in the south and (−21, 4, −33.5) towards (−13, 3, −4) for the return.
+
+## Builder checks and limits
+
+Open `dlha-luka.html#panska`. Run `node --test tests/dlha-luka.test.js tests/visitor-places.test.js`. The walker samples both directions of the 304.5 m route every 15 cm or less. Tests check height changes, sight lines at 0.4 and 1.55 m, support under the six stops, deck clearance and return to the same house and tree assets after moving away. The street controls constrain movement to the route corridor. A programmed centreline walk and stills leave unguided continuous navigation open.
+
+The survey supplies 13,459 filtered canopy candidates. Six inferred pavilion birches and eight bank trees bring the total to 13,473. Each uses a stable library specimen rooted on the emitted terrain. Species, size and position are estimates. Far crowns still appear flatter.
+
+Follow-up after the scored review moved the sign clear of the awning, removed the conflicting driveway and verge at 70825887 and added shared bank plants near the bridge. These changes have no independent rescore. Keep the A2/R2/C2 goal and through-walk acceptance open pending continuous inspection, current crossing and church access evidence, dated side and reverse views and wider parcel checks.

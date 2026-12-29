@@ -234,6 +234,14 @@ export function compose({textured=true}={}){
   const detail=architecturalDetail(group,construction,finish);
   const {cover,margins}=streets(batch,plotPlans(),detail);
   const groundCover={create:createGroundCover,parent:group,sample(x,z){
+    // Let the shared bank mix follow the wet margin, including the
+    // ground below the span. Leave the abutments and paved ends clear.
+    if(x>145&&x<170&&z>-42&&z<68){
+      const d=Math.abs(x-157.99+.021*z);
+      if(d>4.8&&d<9.7+.65*Math.sin(z*.61)){
+        return {height:height(x,z),cover:'bank',cut:.12,density:Math.min(1,(10.4-d)*.52)};
+      }
+    }
     if(x< -40||x>130||z< -90||z>36)return;
     return {height:height(x,z),cover:cover(x,z),cut:.67};
   }};
@@ -259,7 +267,7 @@ export function compose({textured=true}={}){
       if(entrance){
         entrances.set(lot.id,entrance.point);
         const sign=frontage.buildings[lot.id]?.sign;
-        if(sign)shopBlade(local(b,point).at(entrance.x-.92,2.55,lot.depth/2+.42),sign);
+        if(sign)shopBlade(local(b,point).at(entrance.x-1.74,2.55,lot.depth/2+.42),sign);
       }
     });
   }

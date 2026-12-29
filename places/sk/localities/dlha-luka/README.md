@@ -30,3 +30,11 @@ The laser hashes cover the 480 × 340 little-endian Float32 reprojected cuts bef
     2-6       aec02748faf733a6d0f66aa8a0734a8cea9947c3e2874b2eb449882162dcc401
     3-6       0f7b241fe006cfd962134d5ba435de0f496c84df9ed1dc57ed2ed9c62b49727e
     GLO-30    5a687404bf0bbbc0d3d9c5fc99eafb520a441d42605d856b25da7a1c86e6c185
+
+## L1 assembly
+
+Each of the 1,030 distinct way IDs has one building assignment. No selected ID was lost or repeated. The survey keeps whole rings for selected ways. Selection by vertex mean can miss properties straddling the frame or include outlying sites. Adjacent ways may describe parts of one property. Oriented rectangles can overlap even where the survey rings do not. No independent count of unrecorded buildings or complete edge parcels is available.
+
+Of 1,029 ordinary assignments, 929 use 16 shared house and service families. Another 99 use [secondary structures](../../../../assets/architecture/secondary.js), including apartments and buildings outside the catalogue dimensions. The remaining way 70825895 encloses spring node 10296912725. The pavilion, blue trim, hedge walk and birches draw on DL-FM-409444, DL-FM-511745 and MP-167. The frame, species and exact locations are estimates. See [local fits](frontage.json) for the roofs, shop and opposite house informed by DL-FM-511738. These are interpretations of earlier views. Business occupancy, use, storeys and colours remain uncertain.
+
+Run `python3 tools/dlha-frontages.py` with Shapely 2 after updating the survey or local fits. The [generated table](inferred-frontages.json) adds 121 candidate frontages to 14 local layouts. The generator screens street alignment, building polygons, road clearances and earlier layouts. Placement uses shared gate, garden and driveway builders. The 135 plans include 353 garden plants. These are plausible public edges, with no cadastral or entrance survey. Check for paths ending short of doors or crossing neighbouring lots when changing templates. The terrain, stream bank and footbridge profiles remain estimates between measurements.

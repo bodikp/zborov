@@ -1,11 +1,11 @@
 # Asset needs · 2026
 
+[Target](target.md) · [Evidence and limits](evidence.json) · [Current review](review.md)
+
 ## Church roof and entrance
 
-For the [street target](target.md), the [church model](../../../../assets/architecture/dlha-luka.js) still simplifies the western roof and portal. MP-167 shows sloping rear corners. DL-FM-511738 resolves the belfry but leaves the portal hidden. Review the rear silhouette from above and the door surround from the gate after obtaining a reverse view. Keep the church as the only L3 site.
+The [L3 exterior](../../../../assets/architecture/dlha-luka.js) now includes hipped rear corners and a framed portal with hardware. MP-167 supports the roof outline. DL-FM-511738 resolves the belfry but leaves the portal hidden. Check the western extension against a dated side view and compare the gate posts, open span and door surround from the street. The gate geometry, spire height and roof pitch remain estimates.
 
-## Garden boundaries and vegetation
+## Street edges and planting
 
-The [L1 street assembly](../../../../assets/scenes/dlha-luka.js) uses repeating hedge and rail bays on Kostolná and Hlavná. DL-FM-511738 shows a lighter open fence, visible garden planting and more variation in verge details. Check the view past the utility poles, drive openings and banks in motion for repeated silhouettes and disconnected property access. Improve the shared templates within L1.
-
-[Evidence and limits](evidence.json)
+The [shared assembly](../../../../assets/scenes/dlha-luka.js) now uses open fencing, garden planting, paved entrances, drainage and utility lines. Check drive and entrance connections on the return along Hlavná and at ways 70824985 and 993213744. Verify bank cover and the profile under the shared footbridge against a side view at Kamenec. Inspect the deck joins in motion. Check the pavilion glazing and hedge ends against a reverse view on Minerálna. Keep these as L1 template and placement questions.
