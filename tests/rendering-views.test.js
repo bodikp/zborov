@@ -6,6 +6,7 @@ import {applyDaylight,illuminate,receiverLayout} from '../packages/renderer/dayl
 import {panelDraw,panelSource} from '../packages/renderer/streetPanels.js';
 import {profiles,displaySize,selectedProfile} from '../packages/renderer/display.js';
 import {outdoorLighting} from '../packages/renderer/lighting.js';
+import {closeShadowFilter} from '../packages/renderer/radiance.js';
 import {profileCases,equivalentProfiles} from '../apps/asset-lab/measurements.js';
 
 const face=[0,0,0, 4,0,0, 4,2,0, 0,2,0];
@@ -153,4 +154,17 @@ test('vegetation benchmark compares identical eye-level shots within each scene'
     assert.equal(t.profile,profiles[i%3]);
   }
   assert.deepEqual(equivalentProfiles([{scene:'forest'},{scene:'river'}]),[]);
+});
+
+test('the close cascade tracks PCF footprint across shadow resolutions',()=>{
+  const s=new T.DirectionalLight().shadow;
+  Object.assign(s.camera,{left:-11.68,right:11.68});
+  for(const resolution of [768,1024,2048]){
+    s.mapSize.setScalar(resolution);
+    closeShadowFilter(s);
+    const pitch=23.36/resolution;
+    assert(s.normalBias>pitch*s.radius);
+    assert(s.normalBias<2*pitch);
+    assert(s.bias<0);
+  }
 });

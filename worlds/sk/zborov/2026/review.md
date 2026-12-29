@@ -236,3 +236,12 @@ single-leaf correction reaches 510 timber service entrances. The
 underside panel joints and ribbed lights read clearly near the door.
 Shadow patterning and thin edges remain visible. The aerial results
 and realism rating are unchanged.
+
+## G54 · Façade finish and near shadows
+
+[Matched views and checks](../../../../research/rendering/g54.md) cover
+Osloboditeľov 15 and three service-building cameras. Plaster takes its
+weathering from local sill and plinth positions. Vertical cladding reads
+more clearly across the long wall at Školská 17. A close shadow artifact
+is reduced, but the balcony shadow edge remains uneven. No change to
+the aerial assessment or realism rating.
