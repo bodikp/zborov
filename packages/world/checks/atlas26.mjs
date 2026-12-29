@@ -102,6 +102,15 @@ try{
      const A=(u-x)*c-(v-z)*s,B=(u-x)*s+(v-z)*c
      return axis==='x'?[A,B]:[B,A]
    }
+   // At registered pitches each visible slope needs a matching underside
+   // down to its verge, including the triangles clipped around returns.
+   for(const [,lo,hi,[a,b,c]] of roofFaces(now)){
+     const underside=[a,c,b,b]
+     const soffit=now.faces.some(([m,l,h,ring])=>m==='plain'&&
+       Math.abs(lo-l-.13)<.002&&Math.abs(hi-h-.13)<.002&&
+       ring.every(([x,z],i)=>x===underside[i][0]&&z===underside[i][1]))
+     assert(soffit,id+' missing pitched soffit')
+   }
    const pts=roofFaces(now).flatMap(f=>f[3].map(local))
    const edges=outlines[id][1].map(local)
    for(const [u,v] of edges)assert(pts.some(([i,j])=>Math.hypot(i-u,j-v)<.001),id)

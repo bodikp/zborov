@@ -29,6 +29,14 @@ I inspected crops rotated to the mapped axes and compared roof seams and changes
 
 The [G50 review](../../../../research/rendering/g50.md) adds eight interpretations. Štúrova 27 and Hlavná 27 read as local Z ridges. Zborov 457 has a smaller transverse volume along the low Z edge. The principal ridges at Zborov 653, Mlynská 3 and 10, Bardejovská 2 and Školská 17 follow local X. These estimates leave the footprint registration unchanged. The roof breaks at Zborov 666 and 695 were too ambiguous to add profiles.
 
+The [G59 comparison](../../../../research/rendering/g59.md) adds local X ridges
+at Podhradie 27 and 90 and Na Stebníčku 36. The rotated 2025 crops show
+a long division between two slopes. At Podhradie 90 it runs toward the
+high side of the local Z span. The inferred 58% offset uses the existing
+uncertainty limit. A straight roof edge over the recessed frontage is
+possible, but the crop does not settle the extent of the overhang.
+The registered eaves and wall outlines are retained.
+
 ### Intersecting roofs
 
 Some entries add a fifth field for a cross gable, dormer or return. Orient the frame with the main ridge along the first axis. The optional `band` restricts the main slopes to part of the second axis, with the ridge offset measured within that band. This allows an L-shaped building to have a separate roof over each arm.

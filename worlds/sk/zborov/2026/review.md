@@ -274,3 +274,11 @@ The [three roof controls](../../../../research/rendering/g58.md) show a
 modest change in colour and reflected light at Školská 17, Podhradie 90
 and SNP 46. The shape above the recessed frontage at Podhradie 90 stands
 out more than the surface finish. No change to geometry or rating.
+
+## G59 · Registered gables
+
+The [survey and three street views](../../../../research/rendering/g59.md)
+cover Podhradie 27 and 90 and Na Stebníčku 36. All 78 registered profiles
+now have an underside following the pitch and gable infill over the wall
+ring. The stepped overhang at Podhradie 90 remains uncertain. No change
+to aerial triage or realism rating.

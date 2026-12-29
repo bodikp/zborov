@@ -97,7 +97,7 @@ function* roofPatches(volumes,pts){
    yield* expose(0,outline,cuts)
  }
 }
-function roof(P,pts,e,rise,hip,roofMat,tone,wall,cross,ridge,common){
+function roof(P,pts,e,rise,hip,roofMat,tone,wall,cross,ridge,common,walls){
  let uv=pts.map(([x,z])=>cross?[z,x]:[x,z])
  let W=max(...uv.map(q=>abs(q[0]))),D=max(...uv.map(q=>abs(q[1])))
  const X=([x,z])=>cross?z:x,Z=([x,z])=>cross?x:z
@@ -118,27 +118,44 @@ function roof(P,pts,e,rise,hip,roofMat,tone,wall,cross,ridge,common){
     if(abs((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]))<1e-5)continue
     const A=up(a,h(a)),B=up(b,h(b)),C=up(c,h(c))
     P.face(roofMat,tone,A,B,C,C,.95)
+    if(walls){
+      // A raking verge exposes the underside of the pitch beyond the
+      // masonry. Reverse the winding and match the fascia depth.
+      const inner=q=>up(q,h(q)-.13)
+      P.face('plain',0x80654d,inner(a),inner(c),inner(b),inner(b))
+    }
    }
   }
-  for(let k=0;k<pts.length;k++){
-   let a=pts[k],b=pts[(k+1)%pts.length]
-   let lo=0,hi=1
-   for(let cut of cuts){
-    let u=cut(a),v=cut(b)
-    if(u<0&&v<0){lo=1;break}
-    if(u<0)lo=max(lo,u/(u-v))
-    if(v<0)hi=min(hi,u/(u-v))
+  // Clip the same roof planes against both rings. At a recessed
+  // frontage the wall and fascia can have different numbers of edges.
+  function perimeter(ring,fascia){
+   for(let k=0;k<ring.length;k++){
+    const a=ring[k],b=ring[(k+1)%ring.length]
+    let lo=0,hi=1
+    for(let cut of cuts){
+     let u=cut(a),v=cut(b)
+     if(u<0&&v<0){lo=1;break}
+     if(u<0)lo=max(lo,u/(u-v))
+     if(v<0)hi=min(hi,u/(u-v))
+    }
+    if(hi-lo<1e-4)continue
+    const interp=t=>a.map((q,j)=>q+(b[j]-q)*t)
+    const l=interp(lo),r=interp(hi)
+    if(hypot(r[0]-l[0],r[1]-l[1])<.005)continue
+    const A=up(l,h(l)-.13),B=up(r,h(r)-.13)
+    if(fascia)P.face('oak',0x604635,A,B,up(r,h(r)),up(l,h(l)))
+    if(!fascia){
+      // The visible façade ends at e-.122. Butt against it and seat
+      // the top of the infill just inside the roof to avoid a light leak.
+      P.face('wall',wall,up(l,e-.122),up(r,e-.122),up(r,h(r)-.117),up(l,h(l)-.117),.86)
+    }else if(!walls&&max(h(l),h(r))>e+.005)
+      P.face('wall',wall,up(l,e-.14),up(r,e-.14),B,A,.86)
    }
-   if(hi-lo<1e-4)continue
-   let interp=t=>a.map((q,j)=>q+(b[j]-q)*t)
-   a=interp(lo);b=pts[(k+1)%pts.length].map((q,j)=>pts[k][j]+(q-pts[k][j])*hi)
-   if(hypot(b[0]-a[0],b[1]-a[1])<.005)continue
-   const A=up(a,h(a)-.13),B=up(b,h(b)-.13)
-   P.face('oak',0x604635,A,B,up(b,h(b)),up(a,h(a)))
-   if(max(h(a),h(b))>e+.005)P.face('wall',wall,up(a,e-.14),up(b,e-.14),B,A,.86)
   }
+  perimeter(pts,true)
+  if(walls)perimeter(walls,false)
  }
- for(let j=0;j<ears.length;j++){
+ if(!walls)for(let j=0;j<ears.length;j++){
   const [a,b,c]=ears[j].map(k=>up(pts[k],e-.142))
   P.face('plain',0x544639,a,b,c,c)
  }
@@ -186,7 +203,7 @@ export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear
    return true
  })
  else if(skin)P.skin(skin.surface)
- const level=roof(P,edge,e,rise,hip,mat,tone,face,cross,ridge,common)
+ const level=roof(P,edge,e,rise,hip,mat,tone,face,cross,ridge,common,ridge&&!common&&rise>=.25?points:null)
  if(common)P.skin(skin?.surface??null)
  // The closed collision prism uses the very same wall ring as the visible model.
  P.prism(points,base,e)
