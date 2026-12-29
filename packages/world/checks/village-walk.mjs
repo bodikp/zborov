@@ -1,6 +1,6 @@
 import {roomPoint,places} from '../insideVillage.js'
 import {station,curbHeight} from '../roads.js'
-import {overlaps,roadSegments} from '../../../assets/architecture/sites.js'
+import {overlaps,roadSegments,spatial} from '../../../assets/architecture/sites.js'
 import {passage} from '../villageWalk.js'
 import {scene,hill} from '../setup.mjs'
 import {castle} from '../fortress.js'
@@ -32,6 +32,18 @@ for(let n of [1955,2026]){
    for(const id of [...modeled,...Object.keys(layout.fits)])if(!placed.has(id))fail(n,'unplaced fit',id)
    console.log(n,'regional templates',Object.fromEntries(
      [...Map.groupBy(architecture,h=>h.template)].map(([id,rows])=>[id,rows.length])))
+   for(const [template,options] of Object.entries(layout.finishes??{})){
+     const choices=Object.values(options).flat()
+     const linked=architecture.filter(h=>h.template===template)
+     for(const h of linked){
+       if(layout.fits[h.id]&&choices.some(o=>o&&Object.values(h.origin).includes(o.source)))
+         fail(n,'regional finish overwrote placement',h.id)
+     }
+     const fields=new Set(choices.flatMap(o=>Object.keys(o?.values??{})).map(k=>k==='roof'?'material':k))
+     const signature=h=>[...fields].map(key=>h.parts[key]??'-').join('/')
+     console.log(n,template,[...fields].join('/'),Object.fromEntries(
+       [...Map.groupBy(linked,signature)].map(([id,rows])=>[id,rows.length])))
+   }
    const footways=roadSegments(layout.footways)
    for(const p of accepted)if(footways.some(w=>overlaps(p,w)))fail(n,'footway crosses property',p.id)
    // Road contact alone does not detect walking on the river bed.
@@ -83,11 +95,18 @@ for(let n of [1955,2026]){
    console.log(n,'gate bed samples',samples,'exposed stone mm',Math.round(lowest*1000),Math.round(highest*1000))
    const openings=new Set(yards.access.map(e=>e.id))
    for(const id of placed)if(!openings.has(id))fail(n,'missing approach',id)
-   let checked=0
+   // Centreline collision misses a fence or planting bed clipping the
+   // side of a gate. Check the entire reserved width including the toe.
+   const fixtures=spatial([...yards.rails,...yards.beds])
+   let checked=0,strips=0
    const blocked=new Set()
    for(const {id,points,unresolved,width,drive} of yards.access){
      if(drive&&width<2)fail(n,'narrow cart approach',id,width)
      if(unresolved)fail(n,'unresolved approach',id)
+     for(const section of roadSegments([[width,points]])){
+       strips++
+       if(fixtures.hit({...section,d:width},overlaps))fail(n,'yard fixture in approach',id)
+     }
      for(let j=1;j<points.length;j++){
        const [a,b]=points[j-1],[u,v]=points[j]
        const length=Math.hypot(u-a,v-b),count=Math.ceil(length/.24)
@@ -100,11 +119,15 @@ for(let n of [1955,2026]){
        }
      }
    }
-   console.log(n,'approaches',yards.access.length,'samples',checked,'blocked',blocked.size)
+   console.log(n,'approaches',yards.access.length,'full-width sections',strips,'samples',checked,'blocked',blocked.size)
    if(blocked.size)fail(n,'blocked approaches',[...blocked])
    const omitted=[...candidates].filter(id=>!placed.has(id))
    console.log(n,'template properties',modeled.size,'omitted',omitted.length,omitted.join(','))
-   if(omitted.length>31)fail(n,'more unresolved sites than the reviewed baseline')
+   const unresolved=new Set(layout.unresolved)
+   const lost=omitted.filter(id=>!unresolved.has(id))
+   const stale=layout.unresolved.filter(id=>!candidates.has(id)||placed.has(id))
+   if(lost.length||stale.length||unresolved.size!==layout.unresolved.length)
+     fail(n,'review changed building placements',{lost,stale})
  }
  for(let b of bridges.filter(o=>o.year===n))for(let sign of [-1,1]){
     const length=b.len+1.8,dx=b.cos*sign,dz=-b.sin*sign,x=b.x-dx*length/2,z=b.z-dz*length/2

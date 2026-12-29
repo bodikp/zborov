@@ -1,6 +1,36 @@
 {
   "sources": [
     {
+      "id": "YR-10",
+      "use": "context",
+      "limits": "The 1917 dedication account lists a porch and pantry. The position, window dimensions and survival of these features in 1955 are inferred."
+    },
+    {
+      "id": "PH-05",
+      "use": "context",
+      "limits": "Bogliarka and Cigeľka, 1957. Compact paired openings and, at Cigeľka, horizontal timber. The sizes, joint profile and use on Zborov buildings are inferred."
+    },
+    {
+      "id": "BK-006",
+      "use": "context",
+      "limits": "The preserved Frička house supports a broad hipped roof on a timber dwelling. Its museum state does not date a Zborov roof or establish a local frequency."
+    },
+    {
+      "id": "PH-01",
+      "use": "context",
+      "limits": "Zlaté, 1954. Pale timber walls, one small end window and projecting skirts beneath boarded gables. No Zborov address, covering, roof pitch or prevalence is established."
+    },
+    {
+      "id": "MP-128",
+      "use": "context",
+      "limits": "The first edition generalised earlier sources. Its year does not date every surveyed feature."
+    },
+    {
+      "id": "MP-129",
+      "use": "support",
+      "limits": "Bardejov 2-3 and 2-4 both record 1955 for the first edition. Sheet extents only. No individual roof verified from the index."
+    },
+    {
       "id": "MP-073",
       "use": "support",
       "limits": "Earlier street alignment only. Verify individual structures separately."
@@ -53,7 +83,7 @@
     {
       "id": "BG-10",
       "use": "context",
-      "limits": "Regional analogue for the carriage passage. No address identification."
+      "limits": "Richvald farm with a passage and a change from thatch to shingles. This supports a regional roof option only. No date for that change or identification of a Zborov roof."
     },
     {
       "id": "Z19",

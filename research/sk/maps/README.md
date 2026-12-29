@@ -20,8 +20,8 @@ Začnite **mapou SMO5 z roku 1955** a prehliadačom leteckých snímok TU vo Zvo
 | MP-014 | mapa | 1889 | [Tretie vojenské mapovanie](https://www.staremapy.sk/c/BJ/Zborov/1889/) | staremapy.sk |
 | MP-130 | mapa | 1958 | [Zoznam máp Zborova](https://www.staremapy.sk/c/BJ/Zborov/1958/) | staremapy.sk |
 | MP-132 | mapa | 1964 | [Zoznam máp Zborova](https://www.staremapy.sk/c/BJ/Zborov/1964/) | staremapy.sk |
-| MP-128 | mapa | — | [História štátneho mapového diela](https://www.skgeodesy.sk/geoportal/archiv/statne-mapy/statne-mapy-odvodene/) | skgeodesy.sk |
-| MP-129 | mapa | — | [Klad listov štátnych máp](https://www.skgeodesy.sk/geoportal/archiv/na-stiahnutie/) | skgeodesy.sk |
+| MP-128 | mapa | — | [História štátneho mapového diela](https://www.gku.sk/geoportal/archiv/statne-mapy/statne-mapy-odvodene/) | gku.sk |
+| MP-129 | mapa | — | [Klad listov štátnych máp](https://www.gku.sk/geoportal/archiv/na-stiahnutie/) | gku.sk |
 | MP-131 | mapa | — | [Metaúdaje série TM5](https://rpi.gov.sk/metadata/4f892605-9db1-4376-961a-261d23973f3a) | rpi.gov.sk |
 | MP-133 | mapa | — | [Metaúdaje série TM10](https://rpi.gov.sk/metadata/16334c58-c447-4a3b-96a7-a3d8dc8dd70b) | rpi.gov.sk |
 | MP-134 | mapa | — | [Ďalšie mapy GKÚ](https://www.gku.sk/geoportal/archiv/ostatne-mapy-dokumenty/ostatne-mapy/) | gku.sk |

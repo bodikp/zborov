@@ -18,9 +18,33 @@ The target remains A2/R3/C3. Treat this as a working reconstruction. The histori
 
 The [bend and bank review](../../../../places/sk/localities/zborov/discovery-1955.md#reading-conflicts-along-the-kamenec) led to a new fit of the inferred lanes. The earlier route near H50 and H51 cut into both marks. Other lines crossed the Kamenec without a deck. The new fit follows the outside of the northeast bend and keeps the parish approach on the inside. It ends the two tracks separately where the evidence does not establish a crossing. On the southeast side the lane stays east of the channel. These lines test one possible layout on the existing terrain. A track ending on a bank may have continued differently in 1955.
 
-**218 of 245 ordinary marks now have L1 placements.** H50, H51, H67 and H107 join the earlier 214. The fit yields 189 inferred houses (65 Richvald, 64 Frička, 31 Podhradie, 19 Dlhá Lúka, 9 Stebník and one Mokroluh) and 29 service buildings (19 cart barns and 10 byres). Changes to orientation and available yard sides can change the template. These are model counts.
+At fd0e56b4, 218 of 245 ordinary marks had L1 placements. H50, H51, H67 and H107 join the earlier 214. The fit yields 189 inferred houses (65 Richvald, 64 Frička, 31 Podhradie, 19 Dlhá Lúka, 9 Stebník and one Mokroluh) and 29 service buildings (19 cart barns and 10 byres). Changes to orientation and available yard sides can change the template. These are model counts.
 
 The channel check finds four road spans on four registered decks. The revised layout has 199 foot approaches, 83 wagon approaches at 2.4 m and one at 2 m. The checks found no blocked points in 25,817 approach samples and 14,168 road samples. All 10,332 gate samples lie within the stone thickness, with 9–55 mm exposed. The previously scored visit and the follow-up stills below predate these lane adjustments.
+
+### Northern plots and the eastern fork
+
+At 75c4169c, 222 of 245 ordinary marks had L1 placements. The [aerial comparison](../../../../places/sk/localities/zborov/discovery-1955.md#the-northern-plots-and-eastern-fork) supports taking the inferred lanes away from roof groups. H2, H5, H156 and H180 fit at their registered dimensions. H179 regains its full rectangle. The western edge of the northern group and the exact fork position remain uncertain. This does not resolve a single property to L2.
+
+The fit gives 193 inferred houses (68 Richvald, 67 Frička, 30 Podhradie, 18 Dlhá Lúka, 9 Stebník and one Mokroluh) and 29 service buildings (20 cart barns and 9 byres). Among the two timber families 31 have pale walls and gable aprons, 45 retain exposed timber with aprons, 16 have hips and 43 use the base treatment. These numbers reflect selection against the available plots and access.
+
+The first walk cut across H156 in both directions because it skipped intermediate bends. The visitor now follows every road vertex between the projected stops. The revised 219 m street walk and 266 m river walk passed in both directions. No obstructions were found in 14,026 road samples and 26,433 samples on 290 approaches (202 pedestrian, 87 wagon at 2.4 m and one wagon at 2 m). The 10,824 gate probes found 9–55 mm of exposed stone.
+
+### Five more provisional roofs
+
+**227 of 245 ordinary marks have L1 placements.** The [roof comparison](../../../../places/sk/localities/zborov/discovery-1955.md#reading-individual-roofs-at-the-bends) supports H162, H166, H174, H213 and H231. H162 and H174 use shorter estimates than before. H245 changes orientation. No previously placed ID drops out. The 25 automatic reductions below are separate from these revisions. The register now names each unresolved mark so the walking check can detect substitutions.
+
+There are 198 inferred houses (70 Richvald, 68 Frička, 32 Podhradie, 18 Dlhá Lúka, 9 Stebník and one Mokroluh), 20 cart barns and 9 byres. Both walks passed in each direction. There were no conflicts in 14,042 road samples or 26,911 approach samples across 207 pedestrian and 90 wagon entrances. The 11,070 gate probes found 9–55 mm of exposed stone. These tests check movement and contact. They cannot verify the year or appearance of a house.
+
+A separate reviewer inspected nine local visitor stills. At `new-turn` H174 closes the empty right frontage, though the fence partly hides the entrances. Check obliquely. The two lanes remain distinct at `fork`. No obvious floating walls, buried steps or roof gaps appeared. At `bend-row`, `lane-end` and `field-fork` the same pale Podhradie walls, red roofs and canopies repeat. This is a placement comparison. The last full visit score still applies.
+
+### Porch houses across the settlement
+
+At b68ac84d the three comparison houses looked nearly identical. The [Podhradie porch house](../../../../assets/building/traditional/house/podhradie-porch/brief.md) now accepts a pantry at either end. The [1917 account, YR-10](../../../../research/interiors/1900-1960.md#zborov-and-podhradie) lists a pantry, best room and flowered porch. Its description does not locate them. One high light on each of three adjacent faces and a close pair at the opposite end are design choices. [BG-10](../../../../research/interiors/skanzen.md) records shingles at a Richvald farm. R13 suggests little projecting gables. Neither identifies a specific 1955 roof here.
+
+The dated assembly chooses room orientation, porch form and roof covering independently after fitting entrances. Of 32 houses on this plan, 18 have the pantry on the left and 13 on the right when facing the entrance. H113 keeps its explicit group assignment. There are 17 gabled porch selections and 14 shingle roofs. These are illustrative choices. A porch still needs physical clearance to appear. Comparing both assemblies found identical accepted sites, approach geometry, rails and beds across the village.
+
+The independent review of seven local visitor stills found less repetition at `bend-row` and `lane-end`. All three compared houses still repeat the same high window. H174 has a clear pedestrian opening at `gate-oblique`. At `gate-passage` a tree screens part of the wagon gate but the trunk stands outside the drive. No visible gaps or buried steps. The `east-bend` control was pixel-identical. The `new-turn` street remained legible.
 
 ## What was built at 9482f12c
 
@@ -37,15 +61,15 @@ R13 guided the group of pale walls, hips and projecting entrances. The gabled po
 
 ## Register and unresolved fits
 
-Building rows give ID, centre u and v, width, depth, rotation in radians and a nominal 4.75 m peak. Roads give width and points. Crossings give endpoints and width. Dimensions are metres in the [world frame](world.json). The old HOFM display conversion used u = 1.004327x − 496.45 and v = 1.004327y − 681.75. Row rotations include synthetic offsets of up to two degrees. Decimal precision preserves the previous layout. H163–H167 retain the earlier bend corrections. H165 runs across the street and the pale mark at H167 is ambiguous. Lane adjustments around monuments and river crossings are hypotheses. See the [source limits](../../../../places/sk/localities/zborov/discovery-1955.md#reading-the-plan).
+Building rows give ID, centre u and v, width, depth, rotation in radians and a nominal 4.75 m peak. Roads give width and points. Crossings give endpoints and width. Dimensions are metres in the [world frame](world.json). The old HOFM display conversion used u = 1.004327x − 496.45 and v = 1.004327y − 681.75. Row rotations include synthetic offsets of up to two degrees. Decimal precision preserves the previous layout. The revised bend passes northwest of H166. The pale mark at H167 is ambiguous. Lane adjustments around monuments and river crossings are hypotheses. See the [source limits](../../../../places/sk/localities/zborov/discovery-1955.md#reading-the-plan).
 
-**26 reduced marks.** H50, H66, H69, H79, H81, H111, H119, H150, H155, H169, H171, H179, H184, H190, H196, H199, H204, H212 and H218 keep their centres. H44, H70, H107, H136, H161, H221 and H227 use a smaller rectangle shifted inside the original mark. These are provisional fits. Check the original plan before reading an inset as a measured setback.
+**25 reduced marks.** H50, H66, H69, H79, H81, H111, H119, H150, H155, H169, H171, H184, H190, H196, H199, H204, H212 and H218 keep their centres. H44, H70, H107, H136, H161, H221 and H227 use a smaller rectangle shifted inside the original mark. These are provisional fits. Check the original plan before reading an inset as a measured setback.
 
-**27 unresolved marks.** The following conflicts use original rectangles against the model's roads, channel reservation, landmark precincts and fitted neighbours. No candidate was deleted from the source register.
+**18 unresolved marks.** The following conflicts use original rectangles against the model's roads, channel reservation, landmark precincts and fitted neighbours. No candidate was deleted from the source register.
 
 | Conflict | IDs | Next check |
 | --- | --- | --- |
-| Road only · 16 | H2, H5, H106, H109, H122, H123, H156, H162, H166, H170, H174, H180, H213, H222, H231, H232 | Compare road edges and ridge centres at the northern bend, estate paths, Duklianska and southern fork. A line width can exclude a real frontage. |
+| Road only · 7 | H106, H109, H122, H123, H170, H222, H232 | Compare road edges and ridge centres at the northern bend, estate paths, Duklianska and southern fork. A line width can exclude a real frontage. |
 | Channel and road · 2 | H131, H224 | Check whether banks and approaches moved between the flight and the terrain survey. |
 | Channel only · 4 | H54, H55, H58, H108 | These marks intersect the modelled river. Check for a displaced mark or misread crossing. |
 | Landmark precinct · 4 | H38, H39, H124, H129 | Distinguish the church, chapel and manor outlines from separate outbuildings. |
@@ -97,8 +121,28 @@ The walk check samples normal sections at the channel vertices every 25 cm acros
 
 The returning reviewer compared the main crossing, the outward path at 217 m and the eastern landing. The brown waterline helped separate grass from water but was too continuous. The first height cutoff left little foreground cover in the main view. A subsequent pass varies the exposed silt and the transition to dry verge grass. In the final comparison the reviewer found scattered reeds restored at the main crossing, less continuous sediment in the other two views and no loss of legibility. The cross section still looks smooth and the shrub groups repeat. The unsurfaced junction has more variation in colour than in relief. Both the bank and road finish remain inferred.
 
+## Timber house comparison
+
+[PH-01](../../../../research/interiors/1900-1960.md) shows two 1954 views of ordinary timber houses in Zlaté. The pale lower walls, dark boarded lofts and projecting roof below the gable informed dated finish options. [BK-006](../../../../assets/building/traditional/house/fricka-gable/review.md) supports a broad hip on the preserved Frička house. The museum photograph records a later state. Neither source identifies a Zborov property. Pitch, colour, covering, vent dimensions and frequency remain inferred. A named placement or a dated intervention takes precedence.
+
+At 218 placements the 64 Frička and 65 Richvald houses yielded 31 pale walls under boarded gables with aprons, 43 exposed timber walls with aprons, 15 hips and 40 base treatments. The doors and 283 approaches retained their fit. These are model counts for this comparison only.
+
+An independent reviewer inspected seven visitor views and compared the bridge, farm and Duklianska against 445cad11. The pale walls break up the dark row at the bridge. The projecting eaves and joints read as closed. The projection is weaker than in Zlaté. The northern view shows a hip. Duklianska changed little. Repeated paired windows, equally spaced side windows and identical barn gates still stand out. The raised glazed entrance differs from the sheltered Frička opening. This focused check does not replace the scored visit.
+
+## End rooms and access
+
+At 67cba46a the separate reviewer found the fork hard to read and the opposite side of the street too open. The aerial check places H170 and H174 close to the fork, with no clear separation of roofs and road. Keep those sites unresolved. At the north approach the track remains an inferred route along the field. The roof group is more secure than the track. No clear floating walls, buried steps or roof gaps were reported in the eight views.
+
+The next comparison uses [PH-01 and PH-05](../../../../places/sk/localities/zborov/discovery-1955.md#regional-comparisons-for-ordinary-homes). At H156 and H180, the exposed variant carries horizontal courses past a smaller, closer window pair. The first pass gave every coated example the single opening seen in Zlaté. The reviewer found the same pattern repeated at H34, H155 and in the west row. The revised placement uses both the Zlaté single and the Bogliarka pair. It leaves more room for pairs on wider walls. This produces 20 pairs and 11 singles among the pale variants. The 210 mm course and window dimensions are illustrative. The wall surface uses aligned grain and shading, with no projecting log ends. The [asset needs](asset-needs.md) remain open.
+
+From `north-track` a shrub appeared to obstruct the H2 gate. From `new-lane` a fence crossed the sightline to the H180 entrance. Across 290 approaches the full widths of all 652 straight sections, including the outer toes, were clear of the 2,321 rail and 2,935 planting bed footprints. This tests the reserved rectangles. It does not test every leaf or the swept path of a wagon. The `gate-north` view shows the shrub well to the side of the 2.4 m approach. In `east-way` the fence ends outside the path. The reviewer confirmed both sightlines and could distinguish the two lanes in `fork`. The open wedge between them still looks sparse.
+
+In `pale-north` a tree to the left of H34 appeared black after a camera jump. The visitor fixture previously tested only the modern material tracker. Waiting for pending Three.js texture loads and redrawing the same view restored the crown and trunk. Discard the earlier black-tree frame. This corrects the capture, with no change to the planting or live renderer.
+
+The returning reviewer confirmed the restored tree and less repetition across the five final comparisons. `pale` retained a single window while `pale-north` and the western row in `hip` showed close pairs. `new-turn` combined the pair with horizontal courses and `new-lane` retained the wider spacing on the long face. No new contact defect was apparent. White frames and sills still looked uniform. This comparison does not establish R3.
+
 ## Reproduction
 
-Run `node checks/village-walk.mjs` in packages/world for both guided approaches, crossing traversal and contact sampling. The door checks begin 45 cm from the outer tread and follow the centre of each approach. They do not test vehicle turning circles, opening doors or the appearance of every threshold.
+Run `node checks/village-walk.mjs` in packages/world for both guided approaches, crossing traversal and contact sampling. The walking checks begin 45 cm from the outer tread and follow the centre of each approach. The independent footprint check includes the first 45 cm. They do not test vehicle turning circles, opening doors or the appearance of every threshold.
 
 With the Lab build and corresponding visitor media available, run `node tools/render-street-live.mjs --visit=worlds/sk/zborov/1955/views.json` from the repository root. The offline fixture uses the visitor engine, Three.js still profile, detailed shadows and reflections in Chromium with SwiftShader at 640 × 400. The images are rendered locally. They are not a capture of a deployed release or a Cycles comparison.

@@ -18,6 +18,17 @@ I inspected the black-and-white [TU Zvolen mosaic](https://mapy.tuzvo.sk/HOFM/?p
 
 Historical orthophoto © GEODIS SLOVAKIA, s.r.o. Historical aerial photographs © Topografický ústav Banská Bystrica. TU Zvolen cites licence R-14586/2013/RVO. This is a viewing record. Resolve permitted use before distributing imagery or derived mapping. No pixels are included.
 
+### Which 1955 sheets cover the marks
+
+The [GKÚ sheet indexes, MP-129](https://www.gku.sk/geoportal/archiv/na-stiahnutie/) identify two ŠMO5 sheets. I checked the [first edition](https://www.gku.sk/files/geoportal/uagk/klady/smo5_1_vydanie_gpkg.zip) and [later editions](https://www.gku.sk/files/geoportal/uagk/klady/smo5_dalsie_vydania_gpkg.zip) GeoPackages. Both first-edition records list 1955 in `STAV_ROK`. The later index confirms that year under `VYD_I`. The [series history, MP-128](https://www.gku.sk/geoportal/archiv/statne-mapy/statne-mapy-odvodene/) describes generalisation from earlier cadastral and other sources. A state year need not be a field survey date.
+
+| First-edition sheet | EPSG 5514 northing limits | Later ŠMO5 years | Mark centres | Fitted | Unresolved |
+| --- | --- | --- | ---: | ---: | ---: |
+| Bardejov 2-3 · BARDEJOV_2-3 | −1168000 to −1166000 | 1973 | 191 | 176 | 15 |
+| Bardejov 2-4 · BARDEJOV_2-4 | −1170000 to −1168000 | 1973 and 1985 | 54 | 51 | 3 |
+
+Both sheets extend from −257500 to −255000 east. I transformed all 245 registered centres and their rectangle corners from EPSG 8353 into the index frame using the correction grid below. H183 and H197 straddle the join. H222, H224 and H232 are the unresolved centres on 2-4. All other unresolved centres fall on 2-3, including the eastern fork. Prioritise 2-3 for the parish, both crossings and the estate. Check the collar of each first-edition raster before reading individual marks. The later editions are separate evidence. The index supplies neither a building outline nor the exposure year of the aerial.
+
 ### Locating the plates
 
 The tile service declares EPSG:5514. The [model frame](survey.md) uses EPSG:8353. I checked the conversion with PROJ 9.6 and the inverse of the [Slovak JTSK03 correction grid](https://cdn.proj.org/sk_gku_JTSK03_to_JTSK.tif). MP-171 at (−255705, −1167870) in the tile frame shifts 0.766 m east and 0.461 m north. It falls at about (135.77, 99.54) in the local frame, whose v axis points south. The metre figures describe the coordinate operation. They do not measure photographic accuracy.
@@ -43,17 +54,48 @@ Around H67 a short pale feature coincides with the line of the lane. At H107 the
 
 The apparent street at H122 and H123 is a long interrupted pale band. A crossing line, shadows and adjacent open ground make it hard to separate short roof marks from a track. At H156 and H174 parallel bright bands occupy a junction. At H213 the pale roof ends close to the road. Checking the widths and extents there is preferable to filling every gap with a smaller house. H54, H55 and H58 still conflict with the modelled channel. That channel comes from the terrain used for the visitor. Its position in the flight year is uncertain.
 
+### The northern plots and eastern fork
+
+I compared the original marks and road centres with MP-079, including level 19 row 270963 columns 260153–260154 and row 270968 columns 260155–260156. The northern approach meets an east–west line south of several parallel roofs. The diagonal continuation through H2 and H5 conflicts with that group. A short access on the field side is a hypothesis. The pale western mass may be a connected range. The image does not separate all the roofs or prove the number of homes.
+
+East of the main bridge a pale frontage lies along the north side of the junction near H156. The former second road crossed the bright strip at H180 and clipped H179. I moved the fork farther east and took the side track along the north of the latter pair. The track through the junction is indistinct. H170 and H174 still coincide with the approach, so neither is resolved by this interpretation.
+
+At level 18 the rectangles of H97 and H105 intersect on the same visible roof. I found no second distinct ridge at H105. H213 appears to extend too far into the southern road. H231, H232 and H222 lie near a bend with bright and dark roof planes on either side. Check a dated plan or a second exposure before splitting these groups. The mosaic alone cannot date their survival or establish which of two nearby marks is misplaced.
+
+### Reading individual roofs at the bends
+
+At level 19 of MP-079 (about 0.50 m per display pixel), I compared the unmarked image with roads and rectangles at the same scale. A second reader independently identified the same five likely roofs on the earlier layout. Display scale does not establish ground resolution or registration accuracy. These are estimated extents, with the preceding rectangles retained in the history at 75c4169c.
+
+- On Duklianska the road passes northwest of a long diagonal roof at H166. H162 lies southeast of its old centre between H163 and H164. A probable roof at H174 lies south of the lane opposite H156. The watermark obscures part of it. Keep this fit tentative. H170 falls across the fork with no convincing separate ridge.
+- In the south H213 lies west of the road almost parallel to H214. H231 appears to run along the west side of the lane. H245 follows the bright diagonal near the bend. There are two possible roof planes farther east, but the overlapping H222 and H232 marks do not establish their identities.
+
+For the other conflicts, check the [sheet index](#which-1955-sheets-cover-the-marks) before adding buildings.
+
+| Marks | What remains ambiguous |
+| --- | --- |
+| H38, H39, H124, H129 | Canopy at the parish edge and a possible estate wall. H39 and H129 may count the chapel and manor twice. |
+| H105, H106, H109 | One ridge shared with H97 and two patches of open ground near tracks. |
+| H122, H123 | Both marks follow a continuous pale strip. A wall, track or long range is possible. |
+| H54, H55, H108, H224 | Bank vegetation or a track occupies the marks. No clear separate roof. |
+| H58, H131 | Pale rectangular patches warrant a second look. The modern channel reservation cuts through them. Check historical bank position before rejecting either. |
+
 ## What the current visit actually contains
 
-The [dated register](../../../../worlds/sk/zborov/1955/placements.json) has 245 candidate rectangles, 22 road lines and four timber crossings. At 9482f12c the [settlement builder](../../../../packages/world/valley.js) resolves 214 ordinary placements through regional templates. It reduces 26 and omits 31. The [register review](../../../../worlds/sk/zborov/1955/review.md#register-and-unresolved-fits) identifies each affected mark and the checks still needed. The main uncertainty is whether clearance failures indicate misregistration, a displaced road or an ambiguous mark. The historical survey may predate the modelled year.
+The [dated register](../../../../worlds/sk/zborov/1955/placements.json) has 245 candidate rectangles, 23 road lines and four timber crossings. At 9482f12c the [settlement builder](../../../../packages/world/valley.js) resolves 214 ordinary placements through regional templates. It reduces 26 and omits 31. The [register review](../../../../worlds/sk/zborov/1955/review.md#register-and-unresolved-fits) identifies each affected mark and the checks still needed. The main uncertainty is whether clearance failures indicate misregistration, a displaced road or an ambiguous mark. The historical survey may predate the modelled year.
 
-The first reviewed layout had 185 inferred homes and 29 service buildings. The [revised lanes](../../../../worlds/sk/zborov/1955/review.md#current-placement-pass) admit four more marks and leave 27 unresolved. The repeated Richvald and Frička forms reflect template selection. The fitted yards connect pedestrian and wagon entrances to streets. The [asset needs](../../../../worlds/sk/zborov/1955/asset-needs.md) cover how those thresholds and openings look at walking distance. The open estate grounds, grouped bank planting and long strips beyond the eastern roofs are hypotheses about landscape structure. Verify individual boundaries and crops separately.
+The first reviewed layout had 185 inferred homes and 29 service buildings. The [revised lanes](../../../../worlds/sk/zborov/1955/review.md#current-placement-pass) first admitted four more marks. The northern and eastern changes brought the count to 222. The individual roof review brings it to 227 with 18 unresolved. The repeated Richvald and Frička forms reflect template selection. The fitted yards connect pedestrian and wagon entrances to streets. The [asset needs](../../../../worlds/sk/zborov/1955/asset-needs.md) cover how those thresholds and openings look at walking distance. The open estate grounds, grouped bank planting and long strips beyond the eastern roofs are hypotheses about landscape structure. Verify individual boundaries and crops separately.
 
-Run `node checks/village-walk.mjs` from packages/world. The 1955 checks exercise the 266 m manor walk and 218 m Duklianska approach in both directions. The [parish camera](../../../../packages/world/waypoints.js) looks back from a different angle because of canopy. Check the original approach on foot, including the first view of the chapel. A clear camera and a collision pass do not establish continuous wayfinding.
+Run `node checks/village-walk.mjs` from packages/world. The 1955 checks exercise the 266 m manor walk and 219 m Duklianska approach in both directions. The [parish camera](../../../../packages/world/waypoints.js) looks back from a different angle because of canopy. Check the original approach on foot, including the first view of the chapel. A clear camera and a collision pass do not establish continuous wayfinding.
 
 ## Extent and checks
 
 Keep the [river walk](../../../../scenes/locations/zborov/river-walk/1955/brief.md) as the first test. Connect it via the main crossing to the existing street approach and north to [St Margaret and St Anne](../../../../scenes/locations/zborov/parish/1955/brief.md). Include a side yard, the southern fork and a field boundary in the street review. Check the wider roof pattern and Makovica from above. Use the [dedicated castle state](landmarks/makovica/1955/brief.md) for the ruin. The current evidence supports representative exterior coverage. A complete per-property reconstruction would need the dated sheet, flight coverage, an inventory of omitted roofs and more postwar street views.
+
+## Regional comparisons for ordinary homes
+
+The [dated district photographs](../../../../research/interiors/1900-1960.md#dated-photographs) separate recurrent details from address evidence. In PH-01 (Zlaté, M. Markuš, 1954), a pale dwelling has one small window below the dark boarded end and a projecting roof skirt. The other wall has several openings. In PH-05 (S. Kovačevičová, 1957), Bogliarka shows a close pair on a pale wall. Cigeľka has a close pair in a dark horizontal timber wall below a projecting skirt. Those combinations differ even within the district. Neither an exact cladding dimension nor a one-to-one association between finish and window count follows from this sample.
+
+Use the period photographs on the left of printed page 105 for the two 1957 examples. The Frička exhibit pictured opposite was photographed in 2022. The regional comparisons support alternative L1 parameters. To assign a specific property to L2 still requires an identifiable Zborov subject.
 
 ## Ordinary properties near St Sophia
 

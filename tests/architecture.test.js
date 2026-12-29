@@ -589,3 +589,111 @@ test('a sloping wagon threshold beds both leaves and keeps the head level',()=>{
     assert(Math.max(...upper.map(p=>p[1]))-Math.min(...upper.map(p=>p[1]))<1e-6);
   }
 });
+
+test('a regional boarded gable closes at the rakes and leaves a recessed vent',()=>{
+  for(const [template,width,depth] of [['fricka',5,12],['fricka',8,17],['richvald',15,7]]){
+    const plan={template,width,depth},id='farm';
+    const change={from:1955,to:1955,source:'PH-01 analogue',values:{wall:'limewash',pitch:1.18,gableApron:true}};
+    const h=resolveHouse(plan,{id,year:1955,changes:[change]});
+    assert.equal(h.origin.wall,change.source);
+    assert.equal(h.origin.pitch,change.source);
+    const faces=[],doors=[],control=[];
+    const {rise}=buildHouse({quad:(m,c,...v)=>faces.push([m,v.slice(0,4)])},h,{height:3.6,onEntrance:o=>doors.push(o)});
+    buildHouse(construction(),resolveHouse(plan,{id,year:1955}),{height:3.6,onEntrance:o=>control.push(o)});
+    assert.deepEqual(doors,control);
+    const end=template==='fricka',r=(end?width:depth)/2+.37;
+    const facade=(end?depth:width)/2;
+    const loft=faces.filter(([m,vs])=>m==='upright'&&vs.every(p=>p[1]>=3.6));
+    assert(loft.length>20);
+    const boards=loft.flatMap(([,v])=>v);
+    for(const p of boards){
+      const x=Math.abs(p[end?0:2]),y=p[1]-3.6;
+      assert(Math.abs(Math.abs(p[end?2:0])-facade)<1e-6);
+      assert(y<=rise*(1-x/r)+1e-6);
+    }
+    assert(boards.some(p=>Math.abs(Math.abs(p[end?0:2])-r)<1e-6));
+    assert(faces.some(([m,v])=>m==='plain'&&v.every(p=>Math.abs(Math.abs(p[end?2:0])-facade+.102)<1e-6)));
+    assert.equal(faces.filter(([m,v])=>m==='shake'&&v.some(p=>Math.abs(p[1]-3.54)<1e-6)).length,2);
+    assert.equal(resolveHouse(plan,{year:2026,changes:[change]}).parts.gableApron,undefined);
+  }
+  for(const pitch of [.1,NaN,4])assert.throws(()=>resolveHouse(study,{changes:[{from:1955,source:'fixture',values:{pitch}}]}));
+});
+
+test('a hipped timber variant keeps side access and has four closed slopes',()=>{
+  const plan={template:'fricka',width:6,depth:14};
+  const variant=values=>resolveHouse(plan,{year:1955,changes:[{from:1955,to:1955,source:'BK-006 analogue',values}]});
+  const h=variant({form:'hip',pitch:.91}),faces=[],doors=[],control=[];
+  const {rise}=buildHouse({quad:(m,c,...v)=>faces.push([m,v.slice(0,4)])},h,{height:3.6,onEntrance:o=>doors.push(o)});
+  buildHouse(construction(),resolveHouse(plan,{year:1955}),{height:3.6,onEntrance:o=>control.push(o)});
+  assert.equal(rise,3*.91);
+  assert.deepEqual(doors,control);
+  assert(doors.length);
+  assert.equal(faces.filter(([m,v])=>m==='shake'&&v.some(p=>p[1]===3.6+rise)).length,4);
+  assert(!faces.some(([m,v])=>m==='upright'&&v.every(p=>p[1]>=3.6)));
+  assert.throws(()=>variant({form:'hip',gableApron:true}),/no gable apron/);
+});
+
+test('regional timber end rooms keep the approach fixed and carry courses across window cuts',()=>{
+  for(const [template,width,depth,role] of [['fricka',6,14,'front'],['richvald',15,7,'left']]){
+    const plan={template,width,depth};
+    const control=[];
+    buildHouse(construction(),resolveHouse(plan),{onEntrance:o=>control.push(o)});
+    for(const endWindows of ['single','pair']){
+      const values={endWindows,courses:true,gableApron:true};
+      const h=resolveHouse(plan,{changes:[{from:1955,to:1955,source:'regional comparison',values}]});
+      const doors=[],panes=[],courses=[];
+      buildHouse(construction(),h,{onEntrance:o=>doors.push(o)});
+      assert.deepEqual(doors,control);
+      houseElevation({quad(m,c,a,b,d,e,shade,uv,metric){
+        if(m==='glazing')panes.push([a[0],b[0]]);
+        if(m==='upright'&&metric&&a[2]===0)courses.push({a,b,d,metric});
+      }},h,{point:(...p)=>p,length:template==='fricka'?width:depth,eave:3.6,role,wallBottom:-.4});
+      assert.equal(panes.length,endWindows==='single'?1:2);
+      if(panes.length===2)assert(panes[1][0]-panes[0][1]>.47&&panes[1][0]-panes[0][1]<.93);
+      assert(courses.length>50);
+      for(const {a,b,d,metric} of courses){
+        assert.equal(metric[0][0],metric[1][0]);
+        assert(Math.abs(metric[1][1]-metric[0][1]+b[0]-a[0])<1e-6);
+        assert(Math.abs(metric[2][0]-metric[1][0]+(d[1]-a[1])*.12/.21)<1e-6);
+      }
+    }
+    for(const values of [{endWindows:'many'},{wall:'limewash',courses:true}]){
+      assert.throws(()=>resolveHouse(plan,{changes:[{from:1955,source:'fixture',values}]}));
+    }
+  }
+});
+
+test('a coated end room can take a single light or a close pair without changing finish',()=>{
+  const plan=width=>resolveHouse({template:'fricka',width,depth:16},{id:'farm',changes:[
+    {from:1955,to:1955,source:'district analogues',values:{wall:'limewash',endWindows:'auto'}}]});
+  assert.equal(plan(4).parts.endWindows,'single');
+  assert.equal(plan(9).parts.endWindows,'pair');
+  assert.deepEqual(plan(7),plan(7));
+  assert.equal(plan(9).parts.wall,plan(4).parts.wall);
+});
+
+test('a pantry wraps one end of the porch house without moving its entrance',()=>{
+  for(const width of [10,13,26]){
+    const plan={template:'podhradie',width,depth:7};
+    const control=[];
+    buildHouse(construction(),resolveHouse(plan),{onEntrance:o=>control.push(o)});
+    for(const pantryEnd of ['left','right']){
+      const changes=[{from:1955,to:1955,source:'fixture',values:{pantryEnd,canopy:'gable'}}];
+      const h=resolveHouse(plan,{changes}),doors=[];
+      buildHouse(construction(),h,{onEntrance:o=>doors.push(o)});
+      assert.deepEqual(doors,control);
+      assert.equal(resolveHouse(plan,{year:2026,changes}).parts.pantryEnd,undefined);
+      for(const role of ['front','rear','left','right']){
+        const end=role==='left'||role==='right',lights=[];
+        houseElevation({quad(m,c,a,b,d){
+          if(m==='glazing')lights.push({x:(a[0]+b[0])/2,y:a[1],height:d[1]-a[1]});
+        }},h,{point:(...v)=>v,length:end?7:width,eave:3.89,role,wallBottom:-.4});
+        const high=lights.filter(l=>l.y>1.7&&l.height<.7);
+        if(end)assert.equal(lights.length,role===pantryEnd?1:2);
+        assert.equal(high.length,end&&role!==pantryEnd?0:1,role);
+        if(!end)assert.equal(high[0].x<0,(role==='front')===(pantryEnd==='left'));
+      }
+    }
+    assert.throws(()=>resolveHouse(plan,{changes:[{from:1955,source:'fixture',values:{pantryEnd:'centre'}}]}));
+  }
+});
