@@ -84,6 +84,10 @@ for r in json.load(open("evidence/collections/kosice/images/commons.json")):
     if m and (r.get("date") or "") >= "2000":
         for number in m[1].split(","):
             photos.setdefault(str(int(number)), []).append(r["id"])
+churches = {
+    48358523: ["KE-WM-106479437", "KE-WM-60445959", "KE-WM-43646343"],
+    48379555: ["KE-WM-180760620", "KE-WM-180895364", "KE-WM-180760621"],
+}
 out = []
 
 # First and last vertex of each street wall, left to right as seen from the street.
@@ -218,7 +222,7 @@ for i, a, b in edges:
             eave=round(float(e), 2),
             ridge=round(float(r), 2),
             tile=bool(np.median(rgb[:, 0] - rgb[:, 2]) > 19),
-            refs=photos.get(no, []) if no else [],
+            refs=churches.get(i, photos.get(no, [])),
         )
     )
 profile = []

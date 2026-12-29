@@ -1,3 +1,4 @@
+import {churchFront} from './kosice-churches.js';
 import {streetWear} from '../materials/street-wear.js';
 import {cycleLanes,trackBed} from './kosice-paving.js';
 import {granitePavement,stream,flowingWater} from './kosice-stream.js';
@@ -7,7 +8,7 @@ import {fountainGarden,slattedBench} from './kosice-park.js';
 // 2026 extension. The comparison scene keeps its original extent and camera set.
 import {formalBed} from '../vegetation/formal-bed.js';
 import {observed,mappedLevels,terraces as tables} from '../../places/sk/localities/kosice/hlavna-fronts.js';
-import {streetBays,churchFront} from './kosice-bays.js';
+import {streetBays} from './kosice-bays.js';
 import {gatePaving,lowerGate} from './kosice-gate.js';
 import {zodiacFountain} from './kosice-zodiac.js';
 import {immaculata} from './kosice-immaculata.js';
@@ -64,7 +65,7 @@ export function streetSpec(row){
   const twin=way===48379555;
   const church=twin||way===48358523;
   const local=church?{levels:twin?4:3,shops:0,shop:false,hoods:null,depth:twin?43:39,
-    storey:twin?4.11:4.07,paint:twin?0xc8b59d:0xe2cba9,trim:twin?0xded0b9:0xf0e5ce,
+    storey:twin?4.11:5.04,paint:twin?0xc1ac95:0xe3e1dd,trim:twin?0xd1bfa7:0xfff9ea,
     roof:twin?0x766055:0x726962,sheet:true,church:true,twin}:observed[address];
   const levels=local?.levels??mappedLevels[address]??row.levels;
   const ground=levels===2?4.23:4.49;
@@ -340,10 +341,9 @@ export function extendHlavna({layer,park,placed}){
         b.part('sk.kosice.hlavna.'+row.way);
         // Weathering and shop fittings use a local ground datum, including
         // on the uphill northern block. Share both with the Prešov street.
-        const front=frontage(weathered(b,{base:spec.base,spacing:.8}),spec);
+        const front=frontage(weathered(b,{base:spec.base,spacing:.8}),spec,spec.id,spec.church?churchFront:undefined);
         if(front.shop&&!front.arcade)shopWindows(b,front);
-        if(front.church)churchFront(b,front,front.twin);
-        else streetBays(b,front);
+        if(!front.church)streetBays(b,front);
         if(row.address==='101'){
           const axis=wall(front.x,front.z,front.angle);
           const p=(u,h,v)=>axis(front.width/2+u,spec.base+front.ground+1.09+h,.85+v);

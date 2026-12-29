@@ -22107,5 +22107,37 @@
       "Alžbetina",
       "thumbnail checked"
     ]
+  },
+  {
+    "id": "KE-WM-106479437",
+    "title": "Frantiskansky.jpg",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Frantiskansky.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Frantiskansky.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Frantiskansky.jpg/330px-Frantiskansky.jpg",
+    "date": "2021-06-10",
+    "credit": "Weltengeist",
+    "license": "CC BY-SA 4.0",
+    "tags": [
+      "2000+",
+      "Hlavná",
+      "St Anthony"
+    ]
+  },
+  {
+    "id": "KE-WM-60445959",
+    "title": "Baroková fasáda kostola.jpg",
+    "source": "Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Barokov%C3%A1_fas%C3%A1da_kostola.jpg",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/Barokov%C3%A1_fas%C3%A1da_kostola.jpg",
+    "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Barokov%C3%A1_fas%C3%A1da_kostola.jpg/330px-Barokov%C3%A1_fas%C3%A1da_kostola.jpg",
+    "date": "2017-03-18",
+    "credit": "Pavol Tegda",
+    "license": "CC BY-SA 4.0",
+    "tags": [
+      "2000+",
+      "Hlavná",
+      "St Anthony"
+    ]
   }
 ]

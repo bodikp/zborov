@@ -18,10 +18,11 @@ test('one 2026 world adopts the square and both frontage rows',()=>{
   assert.deepEqual(world.scenes.map(s=>s.id),['sk.kosice.cathedral-square','sk.kosice.hlavna']);
   assert.equal(new Set(plan.fronts.map(row=>row.way)).size,94);
   const photos=plan.fronts.filter(row=>row.refs.length);
-  assert.equal(photos.length,80);
+  assert.equal(photos.length,82);
   const sources=new Set(evidence.sources.map(source=>source.id));
   for(const row of photos){
-    assert.ok(observed[row.address],row.address);
+    if(row.address)assert.ok(observed[row.address],row.address);
+    else assert.ok(streetSpec(row).church);
     assert.ok(row.refs.some(id=>sources.has(id)),row.address);
   }
   for(const n of ['7','85','105','115']){
@@ -211,6 +212,7 @@ test('both unnumbered church shells keep retail fittings off the entrance',()=>{
   for(const way of [48358523,48379555]){
     const spec=streetSpec(plan.fronts.find(row=>row.way===way));
     assert(spec.church);
+    assert.ok(spec.refs.includes(spec.twin?'KE-WM-180760620':'KE-WM-106479437'));
     assert.equal(spec.twin,way===48379555);
     assert.equal(spec.shop,false);
     assert.equal(spec.shops,0);
@@ -485,4 +487,31 @@ test('flow advances near visible water and preserves the fountain animation',()=
   group.visible=false;
   assert.equal(garden.userData.animate(camera,3),false);
   assert.equal(garden.userData.animate(camera,4),true);
+});
+
+test('church windows cover the wall and only St Anthony has three street doors',async()=>{
+  const {buildFront}=await import('../assets/architecture/townhouse.js');
+  const {churchFront}=await import('../assets/scenes/kosice-churches.js');
+  const {Raycaster,Box3}=await import('three');
+  for(const way of [48358523,48379555]){
+    const b=construction(),spec=streetSpec(plan.fronts.find(row=>row.way===way));
+    const [[x,z],[X,Z]]=spec.line,w=Math.hypot(X-x,Z-z);
+    const a=buildFront(b,{...spec,base:0,line:[[-w/2,0],[w/2,0]]},churchFront);
+    const root=b.finish(new Group());
+    try{
+      const material=(u,h)=>new Raycaster(new Vector3(u,h,3),new Vector3(0,0,-1))
+        .intersectObject(root)[0].object.name.split(' · ').at(-1);
+      assert.equal(material(.32,1.26),'boards');
+      if(a.twin){
+        for(const u of [-3.12,0,3.12])assert.equal(material(u+.32,7.36),'glass');
+        for(const s of [-1,1])assert.equal(material(s*w*.342,1.26),'dressedCourse');
+      }else{
+        for(const s of [-1,1])assert.equal(material(s*w*.342+.32,1.26),'boards');
+        for(const y of [10.66,a.eave+1.54])assert.equal(material(.16,y+.16),'metal');
+        assert(Math.abs(new Box3().setFromObject(root).max.y-50)<.6);
+      }
+    }finally{
+      for(const m of root.children){m.geometry.dispose();m.material.dispose()}
+    }
+  }
 });
