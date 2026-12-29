@@ -6,12 +6,15 @@ import {createRequire} from 'node:module'
 import assert from 'node:assert/strict'
 import {summarize} from '../assets/scenes/g8-path.js'
 const {chromium}=createRequire(import.meta.url)('playwright')
-const shadows=process.argv.includes('--shadows')
+const physical=process.argv.includes('--physical')
+const shadows=physical||process.argv.includes('--shadows')
 const highlights=process.argv.includes('--highlights')
 const sampleFile=process.argv.find(x=>x.startsWith('--buildings='))?.slice(12)
 const sampleIds=sampleFile&&JSON.parse(readFileSync(sampleFile))
 if(sampleFile)assert(Array.isArray(sampleIds)&&sampleIds.length&&sampleIds.every(id=>typeof id==='string'&&/^\d+$/.test(id)))
 const approach=process.argv.includes('--approach')
+const steps=Number(process.argv.find(x=>x.startsWith('--steps='))?.slice(8)??24)
+assert(Number.isInteger(steps)&&steps>=2&&steps<=240)
 if(approach)assert(sampleIds?.length,'Choose building IDs with --buildings')
 const village=sampleFile||process.argv.includes('--village')
 const centre=village||process.argv.includes('--centre')
@@ -36,14 +39,15 @@ const fixture=await build({stdin:{resolveDir:process.cwd(),contents:`
  import {init} from './packages/world/engine.js'
  import {walkPose,entrancePose,panorama} from './packages/world/streetRoute.js'
  import {aimStreet} from './packages/world/streetTour.js'
- globalThis.prepare=async (maps,views,shadows)=>{
+ globalThis.prepare=async (maps,views,shadows,physical)=>{
    const failures=[]
    manager.setURLModifier(path=>maps[path]||path)
    manager.onError=url=>failures.push(url.slice(0,30))
    // The fixture drives the engine explicitly, once per sample.
    window.requestAnimationFrame=()=>1
-   const E=await init({aimSpot:document.createElement('i')})
+   const E=await init({capture:physical?()=>{}:undefined,aimSpot:document.createElement('i')})
    E.era(2026)
+   if(physical)E.quality('still',false)
    if(shadows)for(const k of ['cascade','detail','reflections'])E.quality(k,true)
    const gl=E.R.getContext(),pixel=new Uint8Array(4)
    const pose=([s,side])=>side==='centre'?centrePose(estates[2026],s):s==='entry'?entrancePose():side?walkPose(s,side):panorama(views.find(v=>v.id===s))
@@ -59,7 +63,7 @@ const fixture=await build({stdin:{resolveDir:process.cwd(),contents:`
        const lengths=path.slice(1).map(([x,z],i)=>Math.hypot(x-path[i][0],z-path[i][1]))
        const length=lengths.reduce((a,b)=>a+b,0)
        if(!(length>1))throw Error('Short approach '+view[0])
-       let remaining=length-(length-1)*view[2]/23
+       let remaining=length-(length-1)*view[2]/${steps-1}
        for(const [i,d] of lengths.entries()){
          if(remaining>d+1e-6){remaining-=d;continue}
          const [x,z]=path[i].map((v,k)=>v+(path[i+1][k]-v)*remaining/d)
@@ -79,7 +83,7 @@ const fixture=await build({stdin:{resolveDir:process.cwd(),contents:`
      const {stats:s,data}=E.street
      if(view[1]!=='centre'&&(!s.active||s.edition!==edition)||!calls||gl.isContextLost()||failures.length)throw Error('Incomplete draw '+failures)
      const bytes=s.allocated+s.reserved+s.textures+(s.detail?.detailBytes||0)
-     return {edition,view,ms,calls,triangles,bytes,ready:!s.active||data.materials.ready,pending:s.pending,
+     return {edition,view,ms,calls,triangles,bytes,windowProbe:E.settings.windowProbe,ready:!s.active||data.materials.ready,pending:s.pending,
        jpeg:still?E.R.domElement.toDataURL('image/jpeg',.95).split(',')[1]:undefined}
    }
    return [gl.drawingBufferWidth,gl.drawingBufferHeight,E.settings.software]
@@ -94,12 +98,13 @@ try{
  await page.setContent('<style>*{margin:0}#viewport{height:100vh}</style><div id="viewport"></div>')
  await page.addScriptTag({content:data+'\n'+fixture.outputFiles[0].text})
  const views=JSON.parse(readFileSync('dist/street/views.json'))
- const profile=await page.evaluate(args=>prepare(...args),[maps,views,shadows])
- console.log('Framebuffer and software profile',profile)
+ const profile=await page.evaluate(args=>prepare(...args),[maps,views,shadows,physical])
+ console.log('Framebuffer width, height, simplified surfaces',profile)
+ if(physical)assert.equal(profile[2],false)
  const capture=(edition,view,still=false)=>page.evaluate(args=>capture(args),{edition,view,still})
  const editions=centre?['g36']:['g13','g36']
  for(const edition of editions){
-   const warmup=highlights?['entry']:[27]
+   const warmup=physical&&sampleIds?[sampleIds[0],'centre']:highlights?['entry']:[27]
    const cold=await capture(edition,warmup)
    console.log('Cold',cold)
    for(let i=0;i<12;i++){
@@ -115,7 +120,7 @@ try{
  const picks=[...streets.values()].flatMap(rows=>[...new Set(
    (highlights?[.5]:[0,.5,1]).map(t=>rows[Math.floor(t*(rows.length-1))]))])
  if(sampleIds)assert(sampleIds.every(id=>villageLots.some(l=>l.id===id)),'Unknown building in review list')
- const samples=approach?sampleIds.flatMap(id=>Array.from({length:24},(_,i)=>[id,'centre',i])):sampleIds?sampleIds.map(id=>[id,'centre']):centre?(village?picks:centreLots).map(({id})=>[id,'centre']):
+ const samples=approach?sampleIds.flatMap(id=>Array.from({length:steps},(_,i)=>[id,'centre',i])):sampleIds?sampleIds.map(id=>[id,'centre']):centre?(village?picks:centreLots).map(({id})=>[id,'centre']):
    highlights?[['entry'],[236,-1],[180,-1],[449,-1],[517,1],[617,1],[654,1]]:timed?Array.from({length:12},(_,i)=>[7+61*i,-1]).flatMap(([s])=>[[s,-1],[s,1]]):
    [['entry'],[27],[180,-1],[236,-1],[449,-1],[517,1],[617,1],[654,1],[626,1],[171,-1],[440,-1]]
  for(const [i,view] of samples.entries())for(const edition of i%2?[...editions].reverse():editions){

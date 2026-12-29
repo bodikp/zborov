@@ -4,34 +4,7 @@ import {urbanSky} from './sky.js';
 import {shadowRegion} from './entrance-shadows.js';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-// A probe describes the view from one point. For nearby shop windows and
-// oriels, intersect the reflected sightline with an approximate enclosure
-// around the capture. Fade to a distant environment above the roofline and
-// outside the local block. This affects specular reflections only.
-function localReflection(material,eye,radius){
-  const chunk=T.ShaderChunk.envmap_physical_pars_fragment;
-  const ray='reflectVec = transformDirectionByInverseViewMatrix( reflectVec, viewMatrix );';
-  if(!chunk.includes(ray))return;
-  material.onBeforeCompile=shader=>{
-    shader.uniforms.captureCentre={value:new T.Vector3(...eye)};
-    shader.uniforms.captureRadius={value:radius};
-    shader.fragmentShader=shader.fragmentShader.replace('#include <envmap_physical_pars_fragment>',`
-      uniform vec3 captureCentre;
-      uniform float captureRadius;
-      ${chunk.replace(ray,ray+`
-        vec3 delta=cameraPosition-transpose(mat3(viewMatrix))*vViewPosition-captureCentre;
-        float proj=dot(delta,reflectVec);
-        float d2=dot(delta,delta);
-        float distanceAlong=sqrt(max(0.,proj*proj+captureRadius*captureRadius-d2))-proj;
-        float weight=(1.-smoothstep(.38,.94,length(delta)/captureRadius))*
-          (1.-smoothstep(.16,.68,reflectVec.y));
-        if(weight>0.)reflectVec=normalize(mix(reflectVec,
-          normalize(delta+distanceAlong*reflectVec),weight));
-      `)}
-    `);
-  };
-}
-
+import {localReflection} from './probe.js';
 // All cameras share this one set of meshes. Update the static shadow map
 // only when a layer changes. An idle study has no animation loop.
 export function streetView(canvas,onLoss,{compose,centre,lights=[],staticShadows=false,sunVector=[156,184,144],afternoonVector=[-154,125,103],sky=true,shadowSize=matchMedia('(pointer: coarse)').matches?2048:4096,postprocess,environmentIntensity=.28,fill=sky?1.32:1.84,haze=0,polar=.63}){

@@ -1,3 +1,4 @@
+import {streetProbe} from '../renderer/probe.js'
 import {daylightSky} from '../renderer/sky.js'
 import {outdoorLighting,daylightPreset} from '../renderer/lighting.js'
 import {dust,surface,textureSet} from '../renderer/materials.js'
@@ -239,6 +240,8 @@ export async function world(R,scene,assets,small,shared,settings){
  bounce.castShadow=true;bounce.shadow.mapSize.setScalar(small?512:1024)
  bounce.shadow.bias=-.00034;bounce.shadow.normalBias=.009;bounce.shadow.camera.near=.16
  const illumination=lighting(R,scene,maps,sun,assets,small,settings)
+ const windows=streetProbe(R,scene,sky)
+ let registered=null
  let options={},lastSource=null
  let activeYear=1680,treeSetting=true
  const boughs=[coppice(34),coppice(1258),coppice(538)]
@@ -257,6 +260,12 @@ export async function world(R,scene,assets,small,shared,settings){
  function interior(camera,n,plate){
    const p=camera.position
    town.show(plate,treeSetting)
+   if(town.street&&town.street!==registered){
+     // The village is built lazily, after the initial scene traversal.
+     registered=town.street
+     for(const mesh of registered.regionalMeshes)illumination.upgrade(mesh)
+     windows.register(registered.regionalMeshes)
+   }
    if(town.street)town.street.update(camera,settings,illumination.upgrade,R,!!plate)
    const active=town.street?.stats.active,opts=town.street?.options
    // Use the full registered village survey, including the southern
@@ -322,6 +331,11 @@ export async function world(R,scene,assets,small,shared,settings){
    fill.position.copy(p);fill.position.y+=.17
    fill.intensity=light.fill
    if(n===2026&&p.z< -1250&&!plate)roomGlow(p,lamp,fill)
+   const nearStreet=n===2026&&!plate&&modern&&!inspection&&!settings.original&&settings.reflections&&
+     !town.street?.gpu?.info&&Math.abs(p.y-H(p.x,p.z))<12
+   windows.update(p,nearStreet,[currentPreset,treeSetting,opts?.edition,opts?.materials,
+     opts?.planting,village?.status,!!maps.streetSky?.image].join('/'))
+   settings.windowProbe=windows.active
    // Never hide fitted rooms or trees when a label changes. The renderer
    // culls the individual room batches against the viewing frustum.
    return light

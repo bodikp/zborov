@@ -69,6 +69,7 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
  function basicSurface(o,m){
    const terrain=o===ctx.land||o.parent===ctx.land
    if((terrain&&mode!==1680)||m.userData.village)return false
+   if(settings.reflections&&m.userData.windowPane)return false
    return {map:m.userData.roughSawn?ctx.maps.carpentryOak:m.map,
      gain:m.userData.roughSawn?.53:1,vertexColors:m.vertexColors&&!terrain&&m.map!==ctx.maps.stones}
  }

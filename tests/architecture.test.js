@@ -163,6 +163,11 @@ test('a current template has an open reveal, glazing and an enclosed lining in f
   group.updateMatrixWorld();
   const glass=group.getObjectByName('Regional · glazing');
   assert(glass?.material.transparent);
+  assert.equal(glass.material.userData.windowPane,true);
+  const shader={fragmentShader:T.ShaderLib.physical.fragmentShader};
+  glass.material.onBeforeCompile(shader);
+  assert.match(shader.fragmentShader,/totalSpecular\/max/);
+  assert.match(shader.fragmentShader,/#include <opaque_fragment>/);
   const pos=glass.geometry.attributes.position;
   const ray=(x,y,z,dx,dz)=>new T.Raycaster(new T.Vector3(x,y,z),new T.Vector3(dx,0,dz)).intersectObject(group);
   let checked=0;

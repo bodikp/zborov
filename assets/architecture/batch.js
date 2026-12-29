@@ -72,6 +72,17 @@ export function construction({exteriorFinishes}={}){
       mesh.castShadow=mesh.receiveShadow=true;
       if(name==='glazing'){
         Object.assign(m,{name:"glass",transparent:true,opacity:.26,depthWrite:false,roughness:.085,ior:1.52});
+        m.userData.windowPane=true;
+        // Straight alpha attenuates the transmitted tint. Specular light
+        // from the surface must not be attenuated by that alpha again.
+        m.onBeforeCompile=shader=>{
+          shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+            float glassCos=clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.);
+            float grazing=pow(1.-glassCos,5.);
+            diffuseColor.a=mix(diffuseColor.a,1.,grazing);
+            outgoingLight=totalDiffuse*(1.-grazing)+totalSpecular/max(.01,diffuseColor.a)+totalEmissiveRadiance;
+            #include <opaque_fragment>`);
+        };
         mesh.castShadow=false;
       }
       if(library&&Object.hasOwn(architecture,name))library.apply(mesh,name);
