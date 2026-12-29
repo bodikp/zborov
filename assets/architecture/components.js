@@ -215,7 +215,9 @@ export function facade(t,length,bottom,top,holes=[],style={}){
         // Local occlusion beneath projecting metalwork and at the soil
         // line. Evaluate identical positions identically across wall cuts.
         const grade=style.grade(u),height=max(0,y-grade);
-        const contact=.38*Math.exp(-height/.14)+.34*Math.exp((y-top)/.15);
+        // The top of a rectangular wall below a gable is a construction
+        // seam. Only horizontal eaves collect a shadow and drip line here.
+        const contact=.38*Math.exp(-height/.14)+(style.rake?0:.34*Math.exp((y-top)/.15));
         let recess=0;
         for(const o of sorted){
           const dx=max(0,Math.abs(u-o.x)-o.w/2);
@@ -229,7 +231,7 @@ export function facade(t,length,bottom,top,holes=[],style={}){
           recess=max(recess,.51*Math.exp(-side/.17-Math.abs(fall)/(fall<0?.034:.36)));
         }
         const stain=(.35+.65*age)*max(0,.58+.27*sin(u*1.7+age*5)+.24*cos(u*3.45+y*.74));
-        const runoff=stain*(.068+.17*Math.exp(-height/.72)+.062*Math.exp((y-top)/.54));
+        const runoff=stain*(.068+.17*Math.exp(-height/.72)+(style.rake?0:.062*Math.exp((y-top)/.54)));
         return max(.29,1-contact-recess-runoff-condition*(splash*.74+loss+.046)*(.38+wear));
       };
       if(style.exterior&&wall==='joinery'&&mid>=base){

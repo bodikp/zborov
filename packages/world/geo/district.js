@@ -195,7 +195,7 @@ export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear
   }
   return {l,t,mx,mz}
  })
- const skin=regional?.fitted(p,{freeEave:!shellOnly&&!common&&!stacks,wallBottom:shellOnly?undefined:base,axes,shared,terrain,F,hip,ridge,eave:e,rise,mat,sampledTone,wall:face,group:common?.group})
+ const skin=regional?.fitted(p,{freeEave:!shellOnly&&!common&&!stacks,wallBottom:shellOnly?undefined:base,axes,shared,terrain,F,hip,ridge,cross,eave:e,rise,mat,sampledTone,wall:face,group:common?.group})
  if(shellOnly)return skin
  if(skin?.entry)e=skin.entry.required
  if(common)P.skin((name,c,...args)=>{
@@ -204,7 +204,7 @@ export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear
    return true
  })
  else if(skin)P.skin(skin.surface)
- const level=roof(P,edge,e,rise,hip,mat,tone,face,cross,ridge,common,ridge&&!common&&rise>=.25?points:null)
+ const level=roof(P,edge,e,rise,hip,mat,tone,face,cross,ridge,common,(ridge||skin?.pitchedSoffit)&&!common&&rise>=.25?points:null)
  if(common)P.skin(skin?.surface??null)
  // The closed collision prism uses the very same wall ring as the visible model.
  P.prism(points,base,e)

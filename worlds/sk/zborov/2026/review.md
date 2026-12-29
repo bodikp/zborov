@@ -344,3 +344,11 @@ The [canopy comparison](../../../../research/rendering/g67.md) covers
 hood and wall brackets. The landing study and two Šarišská views show
 the change. The uninterrupted wall at 26 and bright neighbouring roof
 still look synthetic. The hardware is an inference.
+
+## G68 · Gables and roof undersides
+
+[The roof review](../../../../research/rendering/g68.md) covers 1,309
+inferred shells. Their 18,644 underside triangles follow the roof pitch
+and the gable infill sits on the wall line. The aerial outlines and
+heights match G67. A larger daylight texture maintains one sample per
+metre. The joined rows at Zákutie still show abrupt roof transitions.

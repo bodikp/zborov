@@ -58,7 +58,34 @@ try{
  const boxes=load(source+'boxes.json')
  const pitch=load(path.join(temp,'pitch.json'))
  assert.equal(Object.values(pitch).filter(p=>!p.basis).length,793)
- const plan=p=>p.faces.map(([m,,,ring])=>[m,ring])
+ const soffits=new Set(load(path.join(temp,'soffits.json')))
+ assert(soffits.size>0)
+ const roofFaces=p=>p.faces.filter(([m])=>['metal','ceramic','slate','tile'].includes(m))
+ function checkSoffit(now,id){
+   for(const [,lo,hi,[a,b,c]] of roofFaces(now)){
+     const underside=[a,c,b,b]
+     const soffit=now.faces.some(([m,l,h,ring])=>m==='plain'&&
+       Math.abs(lo-l-.13)<.002&&Math.abs(hi-h-.13)<.002&&
+       ring.every(([x,z],i)=>x===underside[i][0]&&z===underside[i][1]))
+     assert(soffit,id+' missing pitched soffit')
+   }
+ }
+ // Only a verified underside may differ from the archived plan. The
+ // surveyed roof triangles, other materials and height checks still apply.
+ const comparable=(p,id)=>soffits.has(id)?{...p,faces:p.faces.filter(([m])=>m!=='plain')}:p
+ const plan=(p,id)=>comparable(p,id).faces.map(([m,,,ring])=>[m,ring])
+ let triangles=0
+ for(const id of soffits){
+   assert(!ridges[id]&&!joined[id]&&!properties.has(id),id)
+   const old=reference.poses[id],now=live.poses[id]
+   const panels=p=>p.faces.filter(([m])=>m==='plain')
+   assert(panels(old).length&&panels(old).every(([,l,h])=>l===h),id)
+   const count=roofFaces(now).length
+   assert(count>0&&panels(now).length===count,id)
+   checkSoffit(now,id)
+   triangles+=count
+ }
+ console.log(soffits.size,'inferred pitched soffits checked across',triangles,'triangles')
  const peak=p=>Math.max(...p.faces.filter(([m])=>['metal','ceramic','slate','tile'].includes(m)).map(f=>f[2]))
  for(const [id,{ground,eave,before,after,basis}] of Object.entries(pitch)){
    const old=reference.poses[id],now=live.poses[id]
@@ -69,7 +96,7 @@ try{
      if(basis==='deep')assert(after>before,id)
      assert(Math.abs(eave+after-surveyHeights.get(id))<.001,id)
    }
-   if(!ridges[id]&&!joined[id])assert.deepEqual(plan(now),plan(old),id)
+   if(!ridges[id]&&!joined[id])assert.deepEqual(plan(now,id),plan(old,id),id)
    assert.equal(now.lo,old.lo,id)
    if(basis==='saris'){
      // Both old and new shells carry a 0.86 m chimney with a 13 cm cap.
@@ -86,7 +113,6 @@ try{
  console.log(Object.keys(pitch).length,'register height fits including',Object.keys(joined).length,'shared roofs')
  // A new ridge splits the same plan into different triangles. Check the
  // projected area, eave vertices, apex and actual split in the fitted frame.
- const roofFaces=p=>p.faces.filter(([m])=>['metal','ceramic','slate','tile'].includes(m))
  const projected=p=>roofFaces(p).reduce((sum,[,,,ring])=>sum+Math.abs(ring.reduce((a,[x,z],i)=>{
    const [u,v]=ring[(i+1)%ring.length]
    return a+x*v-z*u
@@ -102,15 +128,7 @@ try{
      const A=(u-x)*c-(v-z)*s,B=(u-x)*s+(v-z)*c
      return axis==='x'?[A,B]:[B,A]
    }
-   // At registered pitches each visible slope needs a matching underside
-   // down to its verge, including the triangles clipped around returns.
-   for(const [,lo,hi,[a,b,c]] of roofFaces(now)){
-     const underside=[a,c,b,b]
-     const soffit=now.faces.some(([m,l,h,ring])=>m==='plain'&&
-       Math.abs(lo-l-.13)<.002&&Math.abs(hi-h-.13)<.002&&
-       ring.every(([x,z],i)=>x===underside[i][0]&&z===underside[i][1]))
-     assert(soffit,id+' missing pitched soffit')
-   }
+   checkSoffit(now,id)
    const pts=roofFaces(now).flatMap(f=>f[3].map(local))
    const edges=outlines[id][1].map(local)
    for(const [u,v] of edges)assert(pts.some(([i,j])=>Math.hypot(i-u,j-v)<.001),id)
@@ -187,7 +205,7 @@ try{
    const old=reference.poses[id],now=live.poses[id],lift=after-before
    assert(!surveyHeights.has(id)&&!pitch[id]&&!ridges[id]&&!joined[id]&&!assemblies[id]&&!fronts[id]&&!properties.has(id),id)
    assert(lift>0&&Math.abs(after-sill-2.48)<1e-6,id)
-   assert.deepEqual(plan(now),plan(old),id)
+   assert.deepEqual(plan(now,id),plan(old,id),id)
    assert.equal(now.lo,old.lo,id)
    const prior=roofFaces(old),current=roofFaces(now)
    assert(prior.length&&prior.length===current.length,id)
@@ -197,7 +215,7 @@ try{
  console.log(Object.keys(eaves).length,'inferred eaves raised for door clearance')
  assert.equal(properties.size,30)
  for(const id of Object.keys(reference.poses)){
-   if(!properties.has(id)&&!coveredBy.has(id)&&!pitch[id]&&!ridges[id]&&!eaves[id])assert.deepEqual(live.poses[id],reference.poses[id],id)
+   if(!properties.has(id)&&!coveredBy.has(id)&&!pitch[id]&&!ridges[id]&&!eaves[id])assert.deepEqual(comparable(live.poses[id],id),comparable(reference.poses[id],id),id)
  }
  for(const [id,p] of properties){
    const current=live.poses[id]

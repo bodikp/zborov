@@ -6,7 +6,7 @@ import {distantFront} from './hlavna.js';
 const iron=0x49463f;
 export function streetDetails(b,a){
   const point=wall(a.x,a.z,a.angle),f=elevation(b,point);
-  const {width:w,eave:h,seed,ground:g}=a;
+  const {width:w,eave:h}=a;
   // Tie the existing standing seams to the wall. Cast shoes, straps and
   // sockets sit proud of the stone plinth and continue to the eaves.
   for(const x of a.passage?[.07]:[.07,w-.07]){
@@ -19,47 +19,6 @@ export function streetDetails(b,a){
     f.box('standing',0x6f6254,x,h-.19,.326,.136,.37,.132);
   }
   if(a.passage)sideStreet(b,a,point,f);
-  if(!a.shop||a.shops===0)return;
-  const n=a.shops??Math.max(2,Math.round(w/3.6)),stride=w/n;
-  const width=Math.min(stride*.76,3.45),door=Math.floor(n/2);
-  const frame=a.joinery??(seed%2?0x38433c:0x623f2f);
-  for(let i=0;i<n;i++){
-    const x=stride*(i+.5),top=g-.96;
-    if(i===door){
-      // Recessed boot scraper, flush with the through pavement.
-      f.box('bandStone',0x85796a,x,.063,.41,width,.052,.54);
-      f.box('metal',0x403c35,x,.091,.46,width*.63,.013,.358);
-      for(let k=-4;k<=4;k++)f.box('metal',0x857e70,x,.1,.46+k*.037,width*.61,.009,.012);
-      continue;
-    }
-    // Deep timber stall risers, cap and a recessed panel
-    // beneath each display. Leave the paired lights clear above the sill.
-    const sill=top*.145;
-    f.box('joinery',frame,x,sill/2,.241,width,sill,.138);
-    f.box('standing',0x77695a,x,sill,.28,width+.06,.044,.18);
-    for(const s of [-1,1]){
-      const u=x+s*width*.241;
-      f.box('boards',seed%2?0x555950:0x78543e,u,sill*.56,.314,width*.417,sill*.52,.019);
-      for(const t of [-1,1]){
-        f.box('joinery',frame,u+t*width*.206,sill*.56,.33,.032,sill*.56,.043);
-        f.box('joinery',frame,u,sill*(.56+t*.26),.33,width*.42,.032,.041);
-      }
-    }
-  }
-  // Projecting trade signs can be read in silhouette when walking along
-  // the row. Use a metal rosette, without inventing names or lettering.
-  if(seed%3===0)return;
-  const x=stride*door;
-  f.box('metal',iron,x,2.98,.12,.122,.63,.229);
-  f.box('metal',iron,x,3.18,.62,.052,.061,1.16);
-  for(const z of [.49,1.01])f.box('metal',iron,x,3.05,z,.023,.26,.024);
-  const sign=elevation(b,(u,y,v)=>point(x+v,y,.75-u));
-  sign.box('metal',iron,0,2.72,0,.749,.49,.084);
-  for(const s of [-1,1]){
-    sign.box('boards',a.shopSigns??frame,0,2.72,s*.045,.687,.428,.012);
-    for(const r of [.089,.151])sign.ring('metal',0xd6b377,0,2.72,s*.054,r,.016,20);
-    for(const t of [-1,1])sign.box('metal',0xd6b377,t*.237,2.72,s*.054,.097,.019,.008);
-  }
 }
 
 function sideStreet(b,a,point,f){
