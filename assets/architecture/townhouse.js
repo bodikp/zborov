@@ -1,3 +1,5 @@
+import {numberPlate,tradeSign} from './street-details.js';
+import {reveals,curtains} from './reveals.js';
 import {wall,elevation,hip,turn} from './stonework.js';
 
 // Street frontage in metres. The two ends are ordered left to right when
@@ -18,8 +20,9 @@ export function resolveFront(spec){
   return {...a,x,z,width,angle,eave,rise:Math.min(a.depth*.5,7)*Math.tan(a.pitch*Math.PI/180)};
 }
 const shadow=0x4f4840,iron=0x343632;
-function sash(d,x,y,w,h,trim,style,seed,wood=seed%4?0xe0d9c9:0x735e49){
-  const {pane,box,strip}=d;
+function sash(d,x,y,w,h,trim,style,seed,wood=seed%4?0xe0d9c9:0x735e49,face=d){
+  const {pane,box}=d;
+  const {strip}=face;
   // Deep lining behind the stucco surround, with a separate inner bead.
   for(const side of [-1,1]){
     box('joinery',wood,x+side*(w/2+.021),y,.098,.048,h+.05,.132);
@@ -30,22 +33,30 @@ function sash(d,x,y,w,h,trim,style,seed,wood=seed%4?0xe0d9c9:0x735e49){
   pane('glass',[0x445057,0x4b5356,0x374245,0x5b6261][seed%4],x,y,.042,w,h);
   pane('glass',0x86918c,x,y+h*.32,.046,w,.31*h);
   for(const k of [-1,1]){
-    box('skim',trim,x+k*(w/2+.135),y,.09,.16,h+.25,.17);
+    face.box('skim',trim,x+k*(w/2+.135),y,.09,.16,h+.25,.17);
     pane('joinery',wood,x+k*(w/2-.035),y,.056,.066,h);
-    if(seed%3===1)pane('boards',0xc2b9a2,x+k*w*.39,y-h*.1,.053,w*.14,h*.69);
+    if(face===d&&seed%3===1)pane('boards',0xc2b9a2,x+k*w*.39,y-h*.1,.053,w*.14,h*.69);
+  }
+  if(face!==d){
+    curtains(d,x,y,w,h,seed);
+    for(const k of [-1,1]){
+      pane('joinery',wood,x+k*w*.223,y,.062,.025,h);
+      face.pane('skim',trim,x+k*(w*.5+.04),y,.036,.06,h+.16);
+    }
+    face.box('standing',0x998b79,x,y-h*.5-.026,.013,w+.49,.037,.49);
   }
   box('joinery',wood,x,y,.066,.055,h,.05);
   box('joinery',wood,x,y+.18*h,.07,w,.067,.05);
-  box('bandStone',trim,x,y-.5*h-.11,.14,w+.57,.16,.31);
-  box('skim',trim,x,y+.5*h+.12,.11,w+.44,.16,.23);
+  face.box('bandStone',trim,x,y-.5*h-.11,.14,w+.57,.16,.31);
+  face.box('skim',trim,x,y+.5*h+.12,.11,w+.44,.16,.23);
   if(style){
     const a=y+.5*h+.27,b=a+(style===2?.31:0);
     for(const k of [-1,1]){
       strip('skim',trim,[x,a+.01],[x+k*(w*.5+.4),a+.01],.18,.13);
       if(style===2)strip('skim',trim,[x,b],[x+k*(w*.5+.4),a],.20,.13);
-      box('skim',trim,x+k*w*.39,y-.5*h-.29,.13,.17,.22,.18);
+      face.box('skim',trim,x+k*w*.39,y-.5*h-.29,.13,.17,.22,.18);
     }
-    box('skim',trim,x,b,.12,.25,.24,.18);
+    face.box('skim',trim,x,b,.12,.25,.24,.18);
   }
 }
 function balcony(d,x,y,w,c){
@@ -197,30 +208,47 @@ export function buildFront(batch,spec){
     box('skim',accent,x,h-.83,.07,.53,.27,.11);
     pane('bandStone',trim,x,h-.83,.132,.41,.17);
   }
+  const inset=a.recessed&&!a.passage;
+  const depth=inset?.32:0;
+  const lining=inset?elevation(batch,(u,y,z)=>point(u,y,z-depth)):f;
+  const retail=inset&&a.shop&&!a.arcade&&!a.portal&&!a.archBays&&a.shops!==0;
+  const shopHoles=[];
   if(a.passage)carriageway(batch,f,a);
   else{
-    box('render',paint,w/2,h/2,-d/2,w,h,d);
-    box('bandStone',0x9b9180,w/2,.34,.02,w,.68,.21);
+    box('render',paint,w/2,h/2,-(d+depth)/2,w,h,d-depth);
+    if(inset&&!retail)reveals(f,paint,w,0,g,depth,[]);
+    if(!retail)box('bandStone',0x9b9180,w/2,.34,.02,w,.68,.21);
   }
   for(const [b,z,t] of [[g-.16,.17,.24],[g+.11,.28,.14],[h-.57,.14,.18],[h-.32,.21,.16],[h-.1,.34,.22]])
     box('skim',trim,w/2,b,z/2,w+.08,t,z+.13);
   if(a.type!=='plain'){
-    if(!a.passage)for(let i=1;i<g/.43;i++)pane('render',0x948676,w/2,i*.43,.025,w,.019);
+    if(!a.passage&&!retail)for(let i=1;i<g/.43;i++)pane('render',0x948676,w/2,i*.43,.025,w,.019);
     for(let i=0;i<w/.4;i++)box('skim',trim,.18+i*.4,h-.43,.19,.13,.17,.23);
     for(const x of [.25,w-.25]){
       box('skim',trim,x,h/2,.07,.39,h-.68,.19);
       for(let y=.5;y<g-.25;y+=.46)box('skim',trim,x,y,.14,.49,.41,.21);
     }
   }
+  if(a.pediment){
+    const y=h+.06;
+    for(const sign of [-1,1]){
+      const corner=[w/2+sign*a.pediment/2,y],peak=[w/2,y+a.pediment*.214];
+      f.quad('render',paint,[w/2,y,.11],[...corner,.11],[...peak,.11],[...peak,.11]);
+      for(const k of [0,.19])f.strip('skim',trim,[corner[0],y+k],[w/2,peak[1]+k],.27,.15);
+      f.quad('standing',a.roof,[...corner,.31],[...peak,.31],[...peak,-4],[...corner,-4]);
+    }
+    f.ring('skim',trim,w/2,y+.77,.19,.45,.15,24);
+  }
   if(a.attic)attic(f,w,h,step,trim);
   if(a.gable)gable(f,w,h,trim);
   for(let j=0;j<l-1;j++){
+    const holes=[];
     const y=g+a.storey*(j+.48);
     if(j)box('skim',trim,w/2,g+a.storey*j,.065,w,.14,.12);
     for(let i=0;i<n;i++){
       const x=(a.centres?.[i]??(i+.5)/n)*w;
       if(a.turret&&x<2.75)continue;
-      const style=a.hoods==='flat'?1:a.type==='plain'?0:j===0?2:1;
+      const style=inset&&a.hoods===null?0:a.hoods==='flat'?1:a.type==='plain'?0:j===0?2:1;
       const onBalcony=a.balcony&&j===0&&Math.abs(i-(n-1)/2)<1;
       const height=a.storey*(onBalcony?.69:.5);
       const width=Math.min(a.sashWidth??1.49,step*.55);
@@ -232,7 +260,12 @@ export function buildFront(batch,spec){
         box('joinery',trim,x,y+height/2,.12,width,.08,.09);
         for(const k of [-1,1])f.strip('joinery',trim,[x,y+height/2],[x+k*r*.707,y+height/2+r*.707],.13,.045);
         box('skim',accent,x,y-height*.5,.13,width+.44,.15,.29);
-      }else sash(f,x,y-(onBalcony?.39:0),width,height,trim,style,seed+i+j,a.sashColour);
+      }else{
+        const centre=y-(onBalcony?.39:0);
+        if(inset)holes.push({x,y:centre,w:width,h:height});
+        sash(lining,x,centre,width,height,trim,style,seed+i+(inset?7:1)*j,
+          a.sashColour??(inset?(seed%4?0xe0d9c9:0x735e49):undefined),f);
+      }
       if(a.accent){
         for(const s of [-1,1])box('skim',accent,x+s*(width/2+.24),y,.12,.09,height+.38,.18);
         box('skim',accent,x,y-height/2-.21,.14,width+.61,.072,.31);
@@ -249,6 +282,7 @@ export function buildFront(batch,spec){
       }
       if(i===0&&onBalcony===false&&a.type==='palace')box('skim',trim,w/2,g+.52,.05,w,.13,.14);
     }
+    if(inset)reveals(f,paint,w,g+j*a.storey,j===l-2?h:g+(j+1)*a.storey,depth,holes);
   }
   if(a.balcony){
     const rail=a.balconyDepth?elevation(batch,(x,y,z)=>point(x,y,z*a.balconyDepth)):f;
@@ -292,41 +326,48 @@ export function buildFront(batch,spec){
       }
     }else if(a.shop){
       const hh=g-.96;
-      box('joinery',shadow,x,hh*.5,.09,ww+.24,hh,.22);
+      const shop=retail?lining:f;
+      if(retail)shopHoles.push({x,y:hh/2,w:ww+.12,h:hh});
+      shop.box('joinery',shadow,x,hh*.5,.09,ww+.24,hh,.22);
       for(const k of [-1,1]){
-        pane('glass',door?0x303c40:0x435050,x+k*ww*.24,hh*.54,.211,ww*.45,hh*.8);
-        pane('glass',0x6c7877,x+k*ww*.24,hh*.83,.22,ww*.45,hh*.15);
+        shop.pane('glass',door?0x303c40:0x435050,x+k*ww*.24,hh*.54,.211,ww*.45,hh*.8);
+        shop.pane('glass',0x6c7877,x+k*ww*.24,hh*.83,.22,ww*.45,hh*.15);
       }
       const frame=(door?a.doorFrame:null)??a.joinery??(seed%2?0x38433c:0x623f2f);
       // Recess the glazing behind the shop piers and fascia.
       for(const k of [-1,1]){
         box('bandStone',trim,x+k*(ww*.5+.14),hh*.5,.18,.16,hh,.39);
-        box('joinery',frame,x+k*ww*.476,hh*.5,.262,.075,hh,.146);
+        shop.box('joinery',frame,x+k*ww*.476,hh*.5,.262,.075,hh,.146);
       }
       box('bandStone',0x827669,x,.06,.25,ww+.27,.12,.52);
       box('metal',0x645c52,x,hh+.55,.21,ww+.4,.055,.48);
       if(a.joinery!=null)for(const s of [-1,1]){
-        box('joinery',frame,x+s*ww*.513,hh*.5,.21,.187,hh,.328);
-        box('joinery',frame,x+s*ww*.513,hh-.082,.284,.269,.172,.31);
+        shop.box('joinery',frame,x+s*ww*.513,hh*.5,.21,.187,hh,.328);
+        shop.box('joinery',frame,x+s*ww*.513,hh-.082,.284,.269,.172,.31);
       }
       for(const s of [-1,1]){
         const u=x+s*ww*.24;
-        box('joinery',frame,u,hh*.76,.236,ww*.48,.066,.083);
-        box('joinery',frame,u,hh*.07,.237,ww*.48,hh*.14,.1);
+        shop.box('joinery',frame,u,hh*.76,.236,ww*.48,.066,.083);
+        shop.box('joinery',frame,u,hh*.07,.237,ww*.48,hh*.14,.1);
         if(door){
-          box('metal',0xb19662,x+s*.12,1.24,.31,.041,.61,.083);
-          box('joinery',frame,u,.65,.235,ww*.48,.08,.09);
+          shop.box('metal',0xb19662,x+s*.12,1.24,.31,.041,.61,.083);
+          shop.box('joinery',frame,u,.65,.235,ww*.48,.08,.09);
         }else{
-          pane('glass',0x79827e,u,.72,.224,ww*.445,.46);
+          shop.pane('glass',0x79827e,u,.72,.224,ww*.445,.46);
           if(seed%3)for(let j=0;j<3;j++){
             const h=.2+.09*((seed+i+j)%4);
-            pane('boards',[0x8b8375,0x5d6966,0x6c5142][(seed+i+j)%3],
+            shop.pane('boards',[0x8b8375,0x5d6966,0x6c5142][(seed+i+j)%3],
               u+(j-1)*ww*.122,.92+h/2,.226,ww*.104,h);
           }
         }
       }
-      box('joinery',frame,x,hh*.5,.24,.08,hh,.07);
-      if(!door||!a.doorFrame)box('boards',a.shopSigns??(seed%2?0x365348:0x764935),x,hh+.29,.17,ww+.34,.48,.24);
+      shop.box('joinery',frame,x,hh*.5,.24,.08,hh,.07);
+      const sign=a.shopSigns??(inset?[0x334d43,0x71392c,0x29343f,0x847352,0x473735][seed%5]:seed%2?0x365348:0x764935);
+      if(!door||!a.doorFrame)box('boards',sign,x,hh+.29,.17,ww+.34,.48,.24);
+      if(inset){
+        shop.pane('glazing',0x89989a,x,hh*.54,.278,ww*.94,hh*.795);
+        if(door)box('bandStone',0x908477,x,.072,.31,ww+.13,.051,.59);
+      }
       if(a.awning&&!door){
         f.quad('render',a.awning,[x-ww/2,2.42,1.44],[x+ww/2,2.42,1.44],[x+ww/2,2.96,.22],[x-ww/2,2.96,.22]);
         pane('render',a.awning,x,2.34,1.44,ww,.17);
@@ -335,6 +376,24 @@ export function buildFront(batch,spec){
       box('joinery',shadow,x,1.57,.14,1.62,3.14,.27);
       pane('boards',0x67492d,x,1.44,.29,1.43,2.78);
     }else sash(f,x,2.15,Math.min(1.34,stride*.5),1.94,trim,0,i+seed);
+  }
+  if(inset){
+    const address=a.number??a.address;
+    numberPlate(f,.405,2.16,.294,address);
+    if(retail&&seed%3===1)tradeSign(f,w-.36,3.48,a.joinery??0x39504a,seed%2);
+    box('standing',0x6e6055,w/2,h+.02,.313,w,.126,.161);
+    for(const x of [.07,w-.07])for(let v=.4;v<h;v+=2.01)
+      box('metal',0x524a43,x,v,.29,.137,.048,.226);
+  }
+  if(retail){
+    reveals(f,paint,w,0,g,depth,shopHoles);
+    let start=0;
+    for(const hole of [...shopHoles,{x:w,w:0}]){
+      const end=hole.x-hole.w/2;
+      box('bandStone',0x988e7b,(start+end)/2,.29,.025,end-start,.58,.11);
+      for(let k=1;k<g/.45;k++)pane('render',0x827562,(start+end)/2,.45*k,.009,end-start,.017);
+      start=end+hole.w;
+    }
   }
   for(const x of a.passage?[.07]:[.07,w-.07])box('standing',0x66594a,x,h*.5,.33,.088,h,.085);
   if(a.returnWall){

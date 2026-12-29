@@ -142,6 +142,8 @@ export function publicSpace(b,front,trees){
 export function shopWindows(b,a){
   const point=wall(a.x,a.z,a.angle);
   const f=elevation(b,(x,y,z)=>point(x,y+(a.base??0),z));
+  const inset=a.recessed&&!a.passage&&!a.arcade&&!a.portal&&!a.archBays;
+  const display=inset?elevation(b,(x,y,z)=>point(x,y+(a.base??0),z-.32)):f;
   const n=a.shops??Math.max(2,Math.round(a.width/3.6));
   const run=a.passage?.shopEnd??a.width,hh=a.ground-.96;
   const shades=[0x948774,0x788882,0xb8a788,0x637479];
@@ -155,31 +157,41 @@ export function shopWindows(b,a){
       const tone=[0x576360,0x46595e,0x676358,0x415355][style];
       // Muted shop interior below a brighter reflection of the opposite row.
       const bottom=door?.708:low;
-      f.pane('glass',tone,u,(bottom+high)/2,.229,w,high-bottom,[.42,.48,1.17,1.04]);
-      f.pane('glass',0x95a2a1,u,hh*.837,.231,w,hh*.121,[.72,.86,1,.86]);
+      display.pane('glass',tone,u,(bottom+high)/2,.229,w,high-bottom,[.42,.48,1.17,1.04]);
+      display.pane('glass',0x95a2a1,u,hh*.837,.231,w,hh*.121,[.72,.86,1,.86]);
       if(door){
-        f.box('joinery',0x665646,u+s*(w/2-.042),hh*.456,.251,.064,hh*.61,.049);
-        f.box('metal',0x8e8070,u,low*.48,.292,w,.087,.019);
+        display.box('joinery',0x665646,u+s*(w/2-.042),hh*.456,.251,.064,hh*.61,.049);
+        display.box('metal',0x8e8070,u,low*.48,.292,w,.087,.019);
         if(s===1){
-          f.box('boards',0xd5cbb2,u,1.49,.252,.267,.374,.017);
-          for(let j=0;j<6;j++)f.pane('metal',0x565145,u,1.592-j*.039,.264,j===0?.143:.197,.014);
+          display.box('boards',0xd5cbb2,u,1.49,.252,.267,.374,.017);
+          for(let j=0;j<6;j++)display.pane('metal',0x565145,u,1.592-j*.039,.264,j===0?.143:.197,.014);
         }
         continue;
       }
       const blind=Math.max(.061,(.123+.057*((a.seed+i*3+s+1)%5))*(high-low));
-      f.pane('boards',shades[style],u,high-blind/2,.233,w,blind,.65);
+      display.pane('boards',shades[style],u,high-blind/2,.233,w,blind,.65);
       for(let j=1;j*.069<blind;j++)
-        f.box('joinery',shades[style],u,high-j*.069,.242,w,.024,.028);
-      f.box('metal',iron,u,high-blind,.257,w,.038,.038);
-      if(style===1||style===3){
+        display.box('joinery',shades[style],u,high-j*.069,.242,w,.024,.028);
+      display.box('metal',iron,u,high-blind,.257,w,.038,.038);
+      if(inset&&(a.seed+i+s+1)%3===0){
+        // Spotlight, tall necks and staggered pottery on a display plinth.
+        display.pane('metal',0xf6cd8c,u,high-blind-.073,.25,w*.38,.034);
+        display.box('boards',0x786459,u,low+.11,.243,w,.218,.05);
+        for(let j=-1;j<=1;j++){
+          const h=.251+.077*((i+j+4+a.seed)%5),v=u+j*w*.26;
+          const c=[0xb48054,0xe7d6ac,0x719290][j+1];
+          display.pane('ceramic',c,v,low+.221+h*.39,.271,w*.16,h*.78,[.46,.67,1,.82]);
+          display.pane('ceramic',c,v,low+.221+h*.87,.271,w*.076,h*.26);
+        }
+      }else if(style===1||style===3){
         // Staggered shelves and book spines.
         for(const y of [low+.095,low+.417]){
-          f.box('boards',0x80654a,u,y,.247,w,.047,.058);
+          display.box('boards',0x80654a,u,y,.247,w,.047,.058);
           for(let j=0;j<11;j++){
             const t=j+i+a.seed+s+Math.floor(y*7);
             if(t%7===0)continue;
             const h=.125+.036*(t%4);
-            f.box('boards',[0xb99d69,0x805043,0x5b6154,0x8e9181,0x4f4941][t%5],
+            display.box('boards',[0xb99d69,0x805043,0x5b6154,0x8e9181,0x4f4941][t%5],
               u+w*(j-5)/12,y+.022+h/2,.245,w*.066,h,.024);
           }
         }
@@ -187,11 +199,11 @@ export function shopWindows(b,a){
         // Fine rods suspend paired frames behind the transom.
         const y=low+(high-low)*.37;
         for(const sign of [-1,1])
-          f.box('metal',0x858478,u+sign*w*.205,(high+y)/2,.241,.012,high-y,.01);
-        f.box('joinery',0x554738,u,y,.247,w*.56,.606,.026);
-        f.pane('boards',0xd8cdb3,u,y,.263,w*.493,.539);
-        f.pane('render',style?0x967052:0x597267,u,y+.045,.265,w*.407,.346);
-        f.pane('metal',0x736551,u,y-.19,.265,w*.266,.014);
+          display.box('metal',0x858478,u+sign*w*.205,(high+y)/2,.241,.012,high-y,.01);
+        display.box('joinery',0x554738,u,y,.247,w*.56,.606,.026);
+        display.pane('boards',0xd8cdb3,u,y,.263,w*.493,.539);
+        display.pane('render',style?0x967052:0x597267,u,y+.045,.265,w*.407,.346);
+        display.pane('metal',0x736551,u,y-.19,.265,w*.266,.014);
       }
     }
     if(!door||!a.doorFrame){
