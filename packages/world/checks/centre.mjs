@@ -101,7 +101,7 @@ assert.equal(stripes.size,7)
 world.setup(2026)
 const town=estates[2026],{access,borders}=town.network
 for(const id of graded)assert(access.some(e=>e.id===id&&e.apron),id+' graded outside a road approach')
-const offsets=[]
+const offsets=[],errors=[]
 for(const e of access){
  assert(Number.isInteger(e.steps)&&e.steps>=0&&(!e.drive||!e.steps),e.id)
  const rise=e.sill-e.ground
@@ -114,8 +114,14 @@ for(const e of access){
  else assert(Number.isFinite(surface),e.id+' missing paving at threshold')
  const gap=Math.abs(Math.max(surface,surveySurface(...pt))-e.ground)
  assert(gap<.05,e.id+' height difference at threshold '+gap)
+ if(!e.forecourt){
+   const error=Math.abs(support(pt[0],pt[1],e.ground,2026)-surface)
+   assert(error<.002,e.id+' walking height differs from paving by '+error)
+   errors.push(error)
+ }
  offsets.push(gap)
 }
+console.log('Walking support',errors.length,Math.max(...errors))
 console.log('Paved thresholds',offsets.length,'max difference',Math.max(...offsets))
 assert.equal(offsets.length,765)
 // A numbered footprint is not evidence of a separate street door.

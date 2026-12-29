@@ -132,6 +132,10 @@ export function surveyIntrusion(a,b,c,elevation=H){
  return need
 }
 
+let patch
+export function surveyGround(x,z){
+ if(patch&&x>=patch.left&&x<=patch.right&&z>=patch.near&&z<=patch.far)return surveySurface(x,z)
+}
 export function landMesh(T,mat){
  const axis=[0];let v=0
  for(let [end,step]of [[112,1],[230,4.4],[500,15],[1000,24],[2300,55],[6900,120]])while(v<end)axis.push(v+=step)
@@ -151,6 +155,7 @@ export function landMesh(T,mat){
  // A nested survey patch reuses the exact coarse border, with a stitched perimeter.
  const finer=(lo,hi)=>{let a=[];for(let i=Math.ceil((xy[lo]+spacing)/spacing)*spacing;i<xy[hi]-spacing;i+=spacing)a.push(i);return a}
  const xs=finer(xi,xe),zs=finer(zi,ze),fw=xs.length,fh=zs.length,base=pos.length/3
+ patch={left:xs[0],right:xs.at(-1),near:zs[0],far:zs.at(-1)}
  for(let j=0;j<fh;j++)for(let i=0;i<fw;i++){
    let x=xs[i],z=zs[j],k=pos.length/3
    pos.push(x,H(x,z),z);uv.push(x/6,z/6);col.push(.89+.24*noise(x*.055,z*.055),1,1)

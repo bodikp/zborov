@@ -1,5 +1,7 @@
 // Survey-frame geometry for the 2026 village. The original four streets
 // retain their review order. A frontage never implies parcel ownership.
+import {BufferGeometry,Float32BufferAttribute,Ray,Vector3} from 'three'
+import {MeshBVH} from 'three-mesh-bvh'
 import source from '../../places/sk/localities/zborov/geo/source.json' with {type:'json'}
 import driveEnds from '../../places/sk/localities/zborov/geo/drives25.json' with {type:'json'}
 import crossings from '../../places/sk/localities/zborov/geo/crossings25.json' with {type:'json'}
@@ -160,7 +162,27 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      if(!best||cost<best.cost)best={cost,sill,ground,steps}
      if(cost<.008*(steps+1))break
    }
-   return best
+   if(!best)return
+   // Retain the surveyed stair run and horizontal route. Fit the selected
+   // landing to the terrain triangles visible beneath a direct road path.
+   const run=z+treadEnd(best.steps)
+   const [u,y,v]=point(x,0,run)
+   let level=surveySurface(u,v)+pavingLift-y
+   if(level>=best.ground-1e-6)return best
+   const toe=grid(u,v),[a,,b]=point(x,0,run+1)
+   const trial={id,publicFront,toe,normal:unit(sub(grid(a,b),toe)),width,drive}
+   link(trial,false)
+   if(!trial.line)return best
+   const cuts=sections(trial)
+   meetWalk(cuts,trial)
+   if(trial.sidewalk||acrossCourt(trial.line,cuts))return best
+   for(let i=1;i<=4;i++){
+     const [x1,,z1]=point(x,0,run+i*.25)
+     level=max(level,surveySurface(x1,z1)+pavingLift-y-grade*hypot(x1-u,z1-v))
+   }
+   // Keep the interior floor where a normal riser can absorb the difference.
+   const ground=min(best.ground,level)
+   return {...best,ground,sill:min(best.sill,ground+.175*best.steps)}
  }
  function opening(h,o,publicFront){
    const toe=point(o.toe),normal=unit(sub(point(o.out),toe))
@@ -373,6 +395,24 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      return true
    })
  }
+ // Only walkable tops, after clipping and grading. Exclude vertical
+ // bedding, painted markings and unrelated uses of the same materials.
+ let tops=[],index
+ const ray=new Ray(new Vector3(),new Vector3(0,-1,0))
+ function top(a,b,c,d){
+   tops.push(...a,...b,...c)
+   if(c!==d)tops.push(...a,...c,...d)
+ }
+ function walkingHeight(x,z){
+   if(!index){
+     if(!tops.length)return
+     const geometry=new BufferGeometry().setAttribute('position',new Float32BufferAttribute(tops,3))
+     index=new MeshBVH(geometry)
+     tops=null
+   }
+   ray.origin.set(x,index.geometry.boundingBox.max.y+1,z)
+   return index.raycastFirst(ray)?.point.y
+ }
  function pave(e){
    const {line,w,drive,id}=e
    const material=drive?'court':sample(id,'pavers')<.48?'crossing':'paving'
@@ -411,7 +451,8 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
        const [left,right]=cuts[i].map((v,j)=>mix(cuts[i-1][j],v,k/n))
        const row=Array.from({length:columns+1},(_,j)=>{
          const [x,z]=at(...mix(left,right,j/columns))
-         return [x,pavedHeight(x,z)+(e.sidewalk&&i===cuts.length-1&&k===n?.038:pavingLift),z]
+         const ground=e.sidewalk?pavedHeight(x,z):surveySurface(x,z)
+         return [x,ground+(e.sidewalk&&i===cuts.length-1&&k===n?.038:pavingLift),z]
        })
        rows.push(row)
      }
@@ -486,6 +527,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
    // Preserve the same joints and mean tint through every cut and bend.
    const metric=pavingLayout(rows[0][0],rows[0][columns])
    function course(...points){
+     top(...points)
      batch.quad(material,tint,...points,[.96,.96,.96,.96],null,points.map(metric))
    }
    // The terrain mesh can sit well below an eased path on a bank.
@@ -725,7 +767,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
            const a=prev.points,b=row.points
            const face=[a[j],b[j],b[j+1],a[j+1]]
            if(side>0)face.reverse()
-           if(j===1||j===2)recordPaving?.('walk/'+way,...face)
+           if(j===1||j===2){top(...face);recordPaving?.('walk/'+way,...face)}
            painter.quad(['plain','stone','paving','plain'][j],[0x978e7f,0xbfb5a4,0xb1a795,0x736757][j],...face)
          }
        }
@@ -849,7 +891,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      return {height}
    }
  }
- return {plant,beds3D,includes,front,threshold,opening,recover,assemble,yardCover,planted,access,blocked,borders,paths,footways,groundCover}
+ return {walkingHeight,plant,beds3D,includes,front,threshold,opening,recover,assemble,yardCover,planted,access,blocked,borders,paths,footways,groundCover}
 }
 
 // Inspection cameras are derived from the same access geometry as the walk.

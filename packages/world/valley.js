@@ -31,13 +31,13 @@ import {old,modern,surveyHeights} from './rooftops.js'
 import {landmarks} from './heritage.js'
 import {pigment} from './landmarkFinish.js'
 import {painter,tint} from './villageCraft.js'
-import {span,bridges,villageStep} from './ford.js'
+import {span,bridges,registry} from './ford.js'
 import channel from '../../places/sk/localities/zborov/geo/channel.json' with {type:'json'}
 const {sqrt,cos,sin,min,max,abs,PI,hypot}=Math
 const group=parent=>{let o=new T.Group();parent.add(o);return o}
 import {fitted,continuedRoof,data as traced,spans,spatial} from './geo/district.js'
 const historicCrossings=[[125,52,154,48,2.45],[41,-458,67,-456,4.68],[73,-241,77,-209,4.56],[132,161,166,150,6.1],[151,302,173,300,2.1]]
-export const registry=new Map()
+export {registry}
 export const estates={}
 export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
  const bank=group(scene)
@@ -471,7 +471,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
      street.daylight=illuminate(street.receivers,daylightURL,refresh)
    }
   }
-  registry.set(year,{solids,fences,roofs})
+  registry.set(year,{solids,fences,roofs,walkingHeight:network?.walkingHeight})
   return {parent,local,gardens,layer,layout,accepted,groves,street,currentStreet}
  }
  let current=0,cached={}

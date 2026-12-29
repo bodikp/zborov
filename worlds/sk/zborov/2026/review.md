@@ -328,3 +328,11 @@ fallback heights changed. The three Krátky rad controls still show
 exposed ramp sides, overlapping eaves and uncertainty about the use of
 the small timber building at 52. The 58 vertical adjustments include
 one generic chapel shell and leave all registered heights alone.
+
+## G66 · Grounded entrances
+
+The [entrance review](../../../../research/rendering/g66.md) checks
+walking height against the actual paving. All 743 linked landings are
+within 100 mm of visible terrain, up from 658. The camera follows shared
+and clipped surfaces. Three road corners still exceed 50 mm and exposed
+paving can reach 460 mm on banks. Roof plans and planting are unchanged.
