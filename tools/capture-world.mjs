@@ -60,11 +60,12 @@ export async function captureWorld(out,place,match,{dist='dist',width='560',heig
       await view.ready;
     },{module:world.module,era:Number(world.era),shot,full});
     await page.waitForLoadState('networkidle');
+    // Stop before waiting for expensive software frames if the build is incomplete.
+    if(errors.length)throw Error(errors.join('\n').slice(0,1024));
     await page.evaluate(async ()=>{
       for(let i=0;i<4;i++)await new Promise(requestAnimationFrame);
       const gl=document.querySelector('canvas')?.getContext('webgl2');
       if(!gl||gl.isContextLost())throw Error('No WebGL image');
-      gl.finish();
     });
     const image=await page.screenshot();
     if(errors.length)throw Error(errors.join('\n').slice(0,1024));

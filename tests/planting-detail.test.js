@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {scatterTile} from '../assets/materials/scatter-tile.js';
 import {gardenMix,gardenForms,kitchenRow} from '../assets/vegetation/garden.js';
-import {packCrown} from '../assets/vegetation/crown.js';
+import {packStreetCrown} from '../assets/vegetation/tree-layer.js';
+import {streetSpecies} from '../tools/orchard-maps.mjs';
+import ground from '../worlds/sk/zborov/2026/ground.json' with {type:'json'};
 import {specimen} from '../assets/vegetation/catalog.js';
 import {screenBladeLevels} from '../assets/vegetation/screen-blades.js';
 import {clusterCrown} from '../assets/vegetation/distant-crown.js';
@@ -51,11 +53,15 @@ test('near and middle crown budgets partition the same ordered roots',()=>{
 });
 
 test('middle crowns retain finite clustered leaf geometry for each village specimen',()=>{
-  for(const kind of ['apple','pear','cherry','lime','birch']){
-    const {packet}=packCrown(specimen(kind,'small'));
+  for (const [,,,tree] of ground.belfry.trees) assert(streetSpecies.includes(tree.kind),tree.kind);
+  for(const kind of streetSpecies){
+    const {packet}=packStreetCrown(specimen(kind,'small'));
     const part=packet.parts.find(p=>p.material==='foliage');
     const {position,uv}=part.attributes;
-    const blade=screenBladeLevels(position.array,uv.array,part.index)[0];
+    const levels=screenBladeLevels(position.array,uv.array,part.index);
+    for(const level of levels) assert(Number.isFinite(level.stretch)&&level.stretch>0);
+    const [blade]=levels;
+    assert(blade.index.length < levels[2].index.length);
     const mesh=clusterCrown(packet.blocks,part,blade);
     assert(mesh.index.count>0);
     assert.equal(mesh.index.count,Math.ceil(packet.blocks.count/7)*blade.index.length);

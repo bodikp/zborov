@@ -54,12 +54,14 @@ export async function streetPage(out,row,version,controls){
   const {metafile}=await build({metafile:true,stdin:{contents:`import {streetVisit} from './apps/visitor/street-visit.js';
     import {visit} from './${entry}'; streetVisit(visit);`,resolveDir:process.cwd()},bundle:true,minify:true,format:'iife',target:'es2020',outfile:join(out,file+'.js')});
   if(metafile.inputs['packages/renderer/tree-layer.js']){
-    // The village build already supplies the original small crowns and leaf maps.
-    // A standalone street build needs those maps too.
+    // A standalone visit needs the same complete set as the village.
     const {treeMaps}=await import('./tree-maps.mjs');
+    const {streetSpecies}=await import('./orchard-maps.mjs');
     const dir=join(out,'street');
-    const built=await access(join(dir,'lime-crown.webp')).then(()=>true,()=>false);
-    await treeMaps(dir,built?['medium','large']:['small','medium','large']);
+    const maps=['bark','blade','crown','medium-crown','large-crown'];
+    const files=streetSpecies.flatMap(kind=>maps.map(map=>join(dir,kind+'-'+map+'.webp')));
+    const complete=await Promise.all(files.map(file=>access(file))).then(()=>true,()=>false);
+    if(!complete)await treeMaps(dir);
   }
   const fields={
     NAME:escape(row.name),ROUTE:escape(row.route),YEAR:year,SCRIPT:file+'.js',
