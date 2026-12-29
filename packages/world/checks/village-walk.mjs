@@ -1,5 +1,6 @@
 import {roomPoint,places} from '../insideVillage.js'
 import {station,curbHeight} from '../roads.js'
+import {overlaps,roadSegments} from '../../../assets/architecture/sites.js'
 import {passage} from '../villageWalk.js'
 import {scene,hill} from '../setup.mjs'
 import {castle} from '../fortress.js'
@@ -28,6 +29,11 @@ for(let n of [1955,2026]){
      fail(n,'duplicate or incomplete building record')
    for(const id of placed)if(!candidates.has(id)||!modeled.has(id))fail(n,'missing placement or template',id)
    for(const id of [...modeled,...Object.keys(layout.fits)])if(!placed.has(id))fail(n,'unplaced fit',id)
+   const footways=roadSegments(layout.footways)
+   for(const p of accepted)if(footways.some(w=>overlaps(p,w)))fail(n,'footway crosses property',p.id)
+   const drives=yards.access.filter(e=>e.drive)
+   console.log(n,'modelled openings by width',Object.fromEntries(
+     [...Map.groupBy(yards.access,e=>e.width)].map(([w,arr])=>[w,arr.length])),'wagon',drives.length)
    const openings=new Set(yards.access.map(e=>e.id))
    for(const id of placed)if(!openings.has(id))fail(n,'missing approach',id)
    let checked=0

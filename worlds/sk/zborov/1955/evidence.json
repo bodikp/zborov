@@ -64,6 +64,16 @@
       "id": "Z26",
       "use": "context",
       "limits": "Undated winter crossing and damaged shell. Verify the bank and sightline independently."
+    },
+    {
+      "id": "Z17",
+      "use": "context",
+      "limits": "Undated street with children and a distant tower. No verified 1955 frontage or building identity."
+    },
+    {
+      "id": "Z20",
+      "use": "context",
+      "limits": "Undated tree-lined walk. Context for tree spacing only. The location and survival of individual trees remain uncertain."
     }
   ]
 }
