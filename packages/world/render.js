@@ -1,3 +1,4 @@
+import {streamReflection} from '../../assets/materials/stream-reflection.js'
 import {streetProbe} from '../renderer/probe.js'
 import {daylightSky} from '../renderer/sky.js'
 import {outdoorLighting} from '../renderer/lighting.js'
@@ -25,13 +26,15 @@ import {turfTexture} from '../../assets/ground/turf.js'
 import {groundVariation,sampling} from './streetFinish.js'
 export async function world(R,scene,assets,small,shared,settings){
  const {maps,late}=await textureSet(assets,small,shared)
- let redraw=()=>{}
+ let requestFrame=()=>{},riverRevision=0
+ // A stationary camera can still receive new bark, terrain and sky maps.
+ function redraw(){riverRevision++;requestFrame()}
  function refine(done){
-  redraw=done
-  illumination.begin(done)
+  requestFrame=done
+  illumination.begin(redraw)
   if(!late.length)return
   const queue=late.splice(0)
-  requestAnimationFrame(()=>Promise.all(queue.map(f=>f())).then(()=>{R.shadowMap.needsUpdate=true;done()}))
+  requestAnimationFrame(()=>Promise.all(queue.map(f=>f())).then(()=>{R.shadowMap.needsUpdate=true;redraw()}))
  }
  makeHeight(Uint8Array.from(atob(assets['relief.bin'].split(',')[1]),x=>x.charCodeAt(0)).buffer)
  maps.sky.wrapS=T.RepeatWrapping;scene.fog=new T.FogExp2(0xb5c6cf,.00098)
@@ -242,6 +245,7 @@ export async function world(R,scene,assets,small,shared,settings){
  bounce.shadow.bias=-.00034;bounce.shadow.normalBias=.009;bounce.shadow.camera.near=.16
  const illumination=lighting(R,scene,maps,sun,assets,small,settings)
  const windows=streetProbe(R,scene,sky)
+ let river
  let registered=null
  let options={},lastSource=null
  let activeYear=1680,treeSetting=true
@@ -335,8 +339,21 @@ export async function world(R,scene,assets,small,shared,settings){
    if(n===2026&&p.z< -1250&&!plate)roomGlow(p,lamp,fill)
    const nearStreet=!plate&&streetView&&!inspection&&!settings.original&&settings.reflections&&
      !town.street?.gpu?.info&&Math.abs(p.y-H(p.x,p.z))<12
-   windows.update(p,nearStreet,[n,currentPreset,treeSetting,opts?.edition,opts?.materials,
-     opts?.planting,village?.status,!!maps.streetSky?.image].join('/'))
+   const lightingKey=[n,currentPreset,treeSetting,opts?.edition,opts?.materials,
+     opts?.planting,village?.status,!!maps.streetSky?.image].join('/')
+   // Window probes must not sample the previous camera's planar reflection.
+   river?.disable()
+   windows.update(p,nearStreet,lightingKey)
+   if(nearStreet&&town.water?.parent.visible){
+     const {edge,level,width}=town.waterAt(u,v)
+     if(edge<55&&p.y>level+.02){
+       if(!river){
+         river=streamReflection(town.water,level,width)
+         town.water.geometry.addEventListener('dispose',()=>river.dispose())
+       }
+       river.draw(R,scene,camera,lightingKey+'/'+riverRevision,level,1-sm(30,55,edge))
+     }
+   }
    settings.windowProbe=windows.active
    // Never hide fitted rooms or trees when a label changes. The renderer
    // culls the individual room batches against the viewing frustum.

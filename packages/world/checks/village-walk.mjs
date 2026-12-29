@@ -56,6 +56,21 @@ for(let n of [1955,2026]){
    for(const s of overWater)if(!spans.some(b=>sameSpan(s,b)))fail(n,'unbridged water',s)
    for(const b of spans)if(!overWater.some(s=>sameSpan(s,b)))fail(n,'unconnected bridge',b)
    console.log(n,'channel crossings',overWater.length,'decks',spans.length)
+   let posts=0
+   for(const b of bridges.filter(s=>s.year===n)){
+     if(b.footings?.length!==4)fail(n,'missing bridge footing',b.id)
+     for(const post of b.footings??[]){
+       posts++
+       for(const dx of [-.17,-.085,0,.085,.17])for(const dz of [-.22,-.11,0,.11,.22]){
+         const u=post.x+dx,v=post.z+dz
+         const x=b.x+b.cos*u+b.sin*v,z=b.z-b.sin*u+b.cos*v
+         const y=b.y+b.rise*u+post.bottom
+         if(!(surveySurface(x,z)-y>.20))fail(n,'unsupported bridge post',b.id,x,z)
+       }
+     }
+   }
+   if(posts!==4*spans.length)fail(n,'incomplete bridge footings')
+   console.log(n,'timber bridge posts',posts,'bed samples',25*posts)
    const cover=historicCover(estates[n])
    let probes=0,exposed=0,reeds=0
    for(let i=1;i<channel.length;i++){

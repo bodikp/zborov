@@ -245,3 +245,12 @@ test('exposed riverbank grades from short verge to taller, denser wet grasses',(
   assert.equal(thick.cover,'bank');
   assert(medium.cut<thick.cut&&medium.density<thick.density);
 });
+
+test('a camera on a distant bank samples the nearest local reach in the survey datum',()=>{
+  const reach=[[0,0,203],[0,100,199],[100,100,198]];
+  const near=waterProfile(reach,7,200,55);
+  assert.deepEqual(near(25,25,0),{edge:18,rise:-2});
+  assert.deepEqual(near(50,79,0),{edge:14,rise:1.5});
+  assert.equal(near(-80,0,0).edge,55);
+  assert.equal(waterProfile(reach,7,200)(25,25,0).edge,6);
+});

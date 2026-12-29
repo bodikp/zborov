@@ -82,6 +82,22 @@ In the first comparison with 809eff09, the reviewer saw breaks between the reeds
 
 The reviewer confirmed the exposed faces disappeared at `crossing`. The two shrubs framing the approach look conspicuously symmetrical. At `bank-detail` the lower crowns leave more of the water visible. Compare `east-turn`, `out-217` and `main` from both landings. In `main` the near bank has lost most of its tall reeds. The control on a different road, `new-turn`, changed in 301 of 256,000 pixels. The same 297 approaches and 14,042 road samples remained clear. This focused comparison leaves the full visit score unchanged.
 
+### Local water reflections
+
+The visitor now shares the [Lab river reflection](../../../../assets/materials/stream-reflection.js) when street reflections are enabled. The [survey sampler](../../../../assets/ground/settlement.js) interpolates the nearest channel elevation in the same datum as the water mesh. A reflected camera samples the opposite bank and the underside of the bridge. The reflection fades with distance and where the water level differs from the local plane. The channel and all four bridge positions are unchanged. One plane cannot follow every bend or reach in the distance.
+
+In the first comparison with 818b647e, the independent reviewer and build owner saw bright flecks under the bridge and pale vertical strips at the screen edges. The revised pass renders a wider field, filters the reflected image and uses the channel width in metres for the ripple pattern. The reviewer found the post reflections attached to the waterline in `bank-detail`. The pale edge disappeared. At `crossing`, groups of shrubs reflect below the far bank.
+
+The reviewer found the edge fade gone at `main` and the reflected trees and shrubs aligned at `east-turn`. The far edge is still hard to read at `out-217`, especially right of the bridge. The inland `new-turn` control was pixel-identical to 818b647e. The six 640 × 400 captures compare street stills in the offline visitor. They do not assess water movement, live performance or modern crossings.
+
+### Timber bridge foundations
+
+The extra `north-span`, `middle-span` and `south-span` views sample the other crossings. The nearest channel levels at those cameras are 326.80, 323.10 and 319.31 m in the model, compared with 319.79 m at `bank-detail`. They test whether the camera follows the local level. They cannot establish historical depths.
+
+The reviewer noticed the near post at `south-span` ended abruptly. Checking all 16 centre points against the terrain revealed two posts 27–32 cm above the water at that crossing. Four more on the two central bridges stopped in the water above the bed. A fixed 2.83 m length did not accommodate the grade. The [bridge builder](../../../../packages/world/valley.js) now holds the timber heads in the deck and extends each post 25 cm below the lowest of nine terrain samples across its base. This embedment is a modelling allowance. The terrain beneath the water is an approximation.
+
+The [walk check](../../../../packages/world/checks/village-walk.mjs) independently samples each base on a five-by-five grid. All 400 points were more than 20 cm below the terrain. The reviewer confirmed that the bright cut at the foot of the post in `south-span` disappeared. The bridge shadow still hides much of its reflection. This is a local correction and does not change the dated full visit score.
+
 ## What was built at 9482f12c
 
 The model uses L1 for **214 ordinary buildings** out of 245 candidate marks. All 214 resolve through the shared regional house builder. The six dedicated L3 states remain in the [target](target.md). No ordinary property meets the threshold for L2. See the [search area near St Sophia](../../../../places/sk/localities/zborov/discovery-1955.md#ordinary-properties-near-st-sophia).

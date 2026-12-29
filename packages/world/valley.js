@@ -18,7 +18,7 @@ import {propertyNetwork,paintCourts} from './propertyNetwork.js'
 import {regionalBuilder} from './regional.js'
 import {streetLayer} from './streetLayer.js'
 import {streetTrees} from './streetTrees.js'
-import {settlementCover} from '../../assets/ground/settlement.js'
+import {waterProfile,settlementCover} from '../../assets/ground/settlement.js'
 import {forecourts} from './precincts.js'
 import {finishLibrary,applyLandmarkFinish} from '../../assets/materials/architecture.js'
 import {illuminate,finishPanels} from './studio/light.js'
@@ -37,7 +37,7 @@ import samples from '../../places/sk/localities/zborov/geo/roof25.json' with {ty
 export const roofTones={red:0xb95743,rust:0x976353,silver:0xbdc1bf,zinc:0x84888b,graphite:0x54575a,coal:0x36383c}
 import * as T from 'three'
 import {at,grid,angle} from './atlas.js'
-import {H,hash,noise,surveyGround,channelRadius,shoreline} from './land.js'
+import {H,hash,noise,surveyGround,surveySurface,channelRadius,shoreline} from './land.js'
 import joined from '../../places/sk/localities/zborov/geo/joined25.json' with {type:'json'}
 import ridges from '../../places/sk/localities/zborov/geo/ridges25.json' with {type:'json'}
 import {old,modern,surveyHeights} from './rooftops.js'
@@ -105,6 +105,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
 
     let s=span(u,v,c,d,now?w/Math.sqrt(1.02802445**2+.01115528**2):w,year)
     s.id=now?crossings[j][5]:'old-'+j
+    if(timber)s.footings=[]
     if(now)work.trace(s.id)
     work.world(s.x,s.z,s.y,s.a,s.rise)
     let concrete=now&&s.w>3,n=Math.ceil(s.len/(concrete?2.5:.36))
@@ -136,7 +137,19 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
      }
      for(let i=0;i<=12;i++)item(rail*(i/12-.5),.36,z,.16,1.45,.15,m,f)
      for(let i=0;i<6;i++)work.rect(rail*((i+.5)/6-.5),.53,z,rail/6,1.06,.126)
-     for(let x of [-s.len*.18,s.len*.18])item(x,-1.57,z*.87,.34,2.83,.44,concrete?'stone':m,f)
+     for(const x of [-s.len*.18,s.len*.18]){
+       if(!timber){item(x,-1.57,z*.87,.34,2.83,.44,concrete?'stone':m,f);continue}
+       // Keep the head seated in the deck. Follow the surveyed bed under
+       // the whole post, including the deck grade across its width.
+       const top=-.155,centre=z*.87
+       let bottom=top-.25
+       for(const dx of [-.17,0,.17])for(const dz of [-.22,0,.22]){
+         const [X,Y,Z]=work.xyz(x+dx,0,centre+dz)
+         bottom=Math.min(bottom,surveySurface(X,Z)-Y-.25)
+       }
+       item(x,(top+bottom)/2,centre,.34,top-bottom,.44,m,f)
+       s.footings.push({x,z:centre,bottom})
+     }
     }
   }
   if(carpentry)carpentry.finish(local,historicFinishes,{label:'Crossings'})
@@ -503,7 +516,12 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
   if(camera)item.historicPlanting?.(camera,settings)
   for(const [i,o]of item.layer.entries())o.visible=!plate||i===(plate[0]==='M'?2:plate[0]==='R'?1:0)
  }
- return {select:periods.select,show,get regionalMeshes(){return periods.current?.street?.regionalMeshes??periods.current?.regionalMeshes},get street(){return periods.current?.street}}
+ const reach=waterProfile(channel,channelRadius,475,55)
+ function waterAt(u,v){
+   const {edge,rise}=reach(u,v,0)
+   return {level:-rise,edge,width:2*channelRadius}
+ }
+ return {water:bank.children[0],waterAt,select:periods.select,show,get regionalMeshes(){return periods.current?.street?.regionalMeshes??periods.current?.regionalMeshes},get street(){return periods.current?.street}}
 }
 export function groundPaint(){
  const roads=roadField()

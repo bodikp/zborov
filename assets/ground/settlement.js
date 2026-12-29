@@ -21,10 +21,10 @@ function clearance(index,box){
 
 // Offsets from the water mesh in metres. The strip disappears below
 // sloping ground before the outer edge of its reserved envelope.
-export function waterProfile(points,radius,datum=0){
-  const index=strips(points.slice(1).map((b,i)=>({a:points[i],b,r:radius})),6);
+export function waterProfile(points,radius,datum=0,pad=6){
+  const index=strips(points.slice(1).map((b,i)=>({a:points[i],b,r:radius})),pad);
   return (x,z,y)=>{
-    let edge=6,rise=6;
+    let edge=pad,rise=pad;
     index.hit({x,z,w:0,d:0},(_,{a,b,r})=>{
       const dx=b[0]-a[0],dz=b[1]-a[1],u=x-a[0],v=z-a[1];
       const t=max(0,min(1,(u*dx+v*dz)/(dx*dx+dz*dz||1)));
