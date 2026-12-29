@@ -25,17 +25,22 @@ def finish(name, rgb, rough=.32, metal=0):
     shader.inputs['Roughness'].default_value = rough
     if name in ('louvre','seal'):
         shader.inputs['Specular IOR Level'].default_value = .19 if name=='louvre' else .09
+    if name=='tyre':
+        shader.inputs['Specular IOR Level'].default_value = .079
+    if name=='enamel':
+        shader.inputs['Coat Weight'].default_value = .42
+        shader.inputs['Coat Roughness'].default_value = .11
     return mat
 
 
-white = finish('enamel',(.411,.404,.389))
-glass = finish('glazing',(.63,.714,.695),.008)
+white = finish('enamel',(.43,.387,.331),.225)
+glass = finish('glazing',(.552,.618,.594),.008)
 glass_shader = glass.node_tree.nodes['Principled BSDF']
 glass_shader.inputs['Transmission Weight'].default_value = .985
-glass_shader.inputs['IOR'].default_value = 1.51
+glass_shader.inputs['IOR'].default_value = 1.44
 black = finish('seal',(.002,.0025,.003),.32)
-rubber = finish('tyre',(.012,.012,.012),.65)
-alloy = finish('alloy',(.331,.33,.325),.35,.61)
+rubber = finish('tyre',(.0042,.0038,.003),.76)
+alloy = finish('alloy',(.17,.155,.134),.33,.61)
 smoke = finish('headlight blank',(.082,.089,.1),.15,.45)
 red = finish('tail reflector',(.48,.002,.003),.117,.24)
 
@@ -430,7 +435,7 @@ def nose():
     patch('Intake seal',[[r[0]-[.016,0,.055],r[0]-[.015,0,.002]] for r in end_rows],[1,0,.5],black)
     centre = np.array([2.065,.328,.425])
     patch('Intake upright',[[centre+[d,y,z] for z in [-.016,-.012,.012,.016]]
-                                  for d,y in [(.01,.08),(.005,.065),(-.008,-.059),(-.011,-.084)]],[1,0,.4],graphite)
+                                  for d,y in [(.01,.08),(.005,.065),(-.008,-.054),(-.011,-.071)]],[1,0,.4],graphite)
     edge = np.array(lower)
     edge[:,1] = [.189,.189,.201,.207,.204,.205,.212,.219,.226,.237]
     edge[:,0] -= [.018,.018,.015,.015,.015,.01,.008,.007,.005,0]
@@ -450,7 +455,7 @@ def stern(edge):
         h = max(.625,y)
         centre = interp(h,[(.625,-2.022),(.69,-2.026),(.9,-2.007),(1.048,-1.958)])
         taper = np.clip((h-.68)/.12,0,1)
-        hatch.append([(centre,h,0),(centre+.004-.012*taper,h,.392),(centre+.06+.052*taper,h,.71),point])
+        hatch.append([(centre,h,0),(centre+.011+.006*taper,h,.392),(centre+.074+.065*taper,h,.71),point])
     patch('Tailgate',hatch,[-1,0,.25])
     ruby = finish('red acrylic',(.27,.001,.002),.088,.21)
     dark_red = finish('lamp gasket',(.025,.001,.002),.173,.22)
@@ -485,7 +490,7 @@ def stern(edge):
         for u in [.15,.4,.65,.9]:
             base = [(row[i-1]*(1-u)+row[i]*u) for row in (divide,foot)]
             n = facing[i-1]*(1-u)+facing[i]*u
-            patch('Prism',[[p+n*.002,p+n*.006,p+n*.002+[.001,0,.002]] for p in base],normal,chrome,level=0)
+            patch('Prism',[[p+n*.002,p+n*.005,p+n*.002+[.001,0,.002]] for p in base],normal,chrome,level=0)
     path = [upper[3],(upper[3]+divide[3])*.5+.014*facing[3],divide[3],foot[3]]
     patch('Lens division',[np.array(path)+[-.006,0,z] for z in [-.007,.007]],normal,dark_red)
     patch('Centre brake light',[[(-1.654,1.418,0),(-1.654,1.418,.135),(-1.65,1.409,.189)],
@@ -514,15 +519,15 @@ def stern(edge):
     patch('Wiper blade',[[(-1.914+.08*z,1.116,z),(-1.915+.08*z,1.128,z),(-1.899+.08*z,1.131,z)]
                           for z in [.088,.167,.28,.44,.498]],[-1,0,0],black,False)
     revolve('Wiper pivot',(-1.904,1.138,0),math.pi,[(.001,.027),(.032,.026),(.035,.006),(.034,-.054)],graphite,False)
-    patch('Bumper reflector',[[(-2.013,.398,.6),(-1.98,.399,.71),(-1.922,.398,.797),(-1.866,.393,.844)],
-                               [(-2.005,.379,.625),(-1.982,.378,.72),(-1.92,.375,.802),(-1.868,.376,.844)],
-                               [(-1.997,.361,.651),(-1.967,.358,.72),(-1.922,.358,.796),(-1.887,.362,.826)]],normal,ruby)
+    patch('Bumper reflector',[[(-2.013,.398,.6),(-1.98,.399,.71),(-1.922,.398,.797),(-1.866,.393,.822)],
+                               [(-2.005,.379,.625),(-1.982,.378,.72),(-1.92,.375,.802),(-1.868,.376,.823)],
+                               [(-1.997,.361,.651),(-1.967,.358,.72),(-1.922,.358,.796),(-1.887,.362,.805)]],normal,ruby)
 
 
 def fittings():
     for x,y,z in [(-.15,.836,.871),(-1.031,.88,.865)]:
         for name,mat,profile in [
-            ('Handle pocket',graphite,[(.001,0),(.028,.001),(.036,-.002),(.039,-.008)]),
+            ('Handle pocket',white,[(.001,.001),(.028,.002),(.036,.001),(.039,-.005)]),
             ('Door handle',white,[(.004,.038),(.013,.037),(.017,.032),(.016,.022),(.012,.014)])]:
             rows = []
             for r,d in profile:

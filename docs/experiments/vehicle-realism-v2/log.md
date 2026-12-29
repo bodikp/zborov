@@ -157,3 +157,9 @@ L improved front intake corners but rejected rear mounting depth. The new hatch 
 ## E04n · Restore lens clearance
 
 Apply approximately 60% of L mounting correction, preserving clearance at z=0.60, y=0.84. Bake the successful PBR settings into the authoring materials and raise tyre brightness slightly. Close the high handle artefact, lift the lower intake upright and check both views.
+
+N front 28.296 and rear 27.063, 97.66% and 97.49% overlap. The red lenses are visible, but a localized intrusion still clips the lower clear strip. Tyres and hub shading are closer. Side panels still lack reflected contrast and the front bumper is too square. Preserve N to compare motion and later refinements.
+
+## E06a · Standard motion smoke test
+
+While testing E04n, inject a prebuilt body into the same rig used by the Lab course. Flatten parked transforms, separate mirrored wheel triangles by axle and side, and batch by material and joint. Run `node tools/vehicle-v2/motion.mjs /tmp/v/golf.glb` followed by `node --test tests/vehicle-motion.test.js`. This does not select V2 in the published Lab. Test paint and the existing course before adding other pivots.
