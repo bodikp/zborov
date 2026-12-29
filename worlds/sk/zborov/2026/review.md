@@ -25,6 +25,8 @@ Independent stills check by `four_town_eyes` (Codex, Visit judge v2, first revie
 
 A second BEL-01 trial gave the right shrub a wider silhouette but exposed a flat, faceted surface. A sixth surveyed canopy at `[512.3,-62.2,9.2]` restored the shade. Treating its centre as the trunk put a large stem on the open lawn. The returning reviewer flagged both errors. The next [plan](ground.json) uses four overlapping forms for the single bush and offsets the estimated trunk by 1.7 m to `[512.3,-60.5]`, retaining the observed height. That offset is an interpretation from the fitted view. Verify it from a different angle before treating it as measured.
 
+At `0a9fc881`, the returning Visit judge v2 reviewer and builder preferred the revised planting to both earlier frames. The canopy overhang remains, the thick foreground trunk no longer intrudes and the lower foliage meets the lawn. The bush still reads as several clipped forms, including a blue-green ball. Compare a branching shrub at the same width before refining leaf colour. The left spruce and cemetery remain open. The checked camera bundle and all 75 street textures match the clean Lab build at this revision byte for byte.
+
 ## Four-street check · G37–G40
 
 The [production viewer](https://zborov-lab.bodikp.chatgpt.site/production.html#centre) opens the village renderer. Choose an address and switch between the approach and an elevated view. The elevated perspective helps inspect the layout. Use the registered orthophoto comparison below for alignment.
