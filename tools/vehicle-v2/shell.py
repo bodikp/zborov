@@ -29,7 +29,10 @@ def finish(name, rgb, rough=.32, metal=0):
 
 
 white = finish('enamel',(.411,.404,.389))
-glass = finish('glazing',(.014,.022,.026),.085,.28)
+glass = finish('glazing',(.813,.886,.856),.012)
+glass_shader = glass.node_tree.nodes['Principled BSDF']
+glass_shader.inputs['Transmission Weight'].default_value = .976
+glass_shader.inputs['IOR'].default_value = 1.51
 black = finish('seal',(.002,.0025,.003),.32)
 rubber = finish('tyre',(.012,.012,.012),.65)
 alloy = finish('alloy',(.331,.33,.325),.35,.61)
@@ -72,6 +75,9 @@ def patch(name, rows, normal, mat=white, mirror=True, level=2, loop=False, adjus
         mod = obj.modifiers.new('Limit surface','SUBSURF')
         mod.levels = mod.render_levels = level
         mod.boundary_smooth = "PRESERVE_CORNERS"
+    if mat == glass:
+        mod = obj.modifiers.new('Laminated glass','SOLIDIFY')
+        mod.thickness = .004
     return obj
 
 
@@ -432,6 +438,54 @@ def stern(edge):
     patch('Rear bumper',bumper,[-1,0,.5])
 
 
+def interior():
+    cloth = finish('cloth',(.026,.029,.031),.82)
+    textile = finish('seat insert',(.046,.049,.051),.91)
+    vinyl = finish('dash',(.015,.017,.019),.49)
+    lining = finish('headliner',(.24,.24,.215),.92)
+
+    def block(name, pos, size, material, bevel=.012, tilt=0):
+        x,y,z = pos
+        a,b,c = size
+        bpy.ops.mesh.primitive_cube_add(size=1,location=(x,-z,y))
+        ob = bpy.context.object
+        ob.name = name
+        ob.dimensions = a,c,b
+        bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+        ob.rotation_euler[1] = tilt
+        ob.data.materials.append(material)
+        mod = ob.modifiers.new('Upholstery radius','BEVEL')
+        mod.width,mod.segments = bevel,3
+        ob.modifiers.new('Normals','WEIGHTED_NORMAL')
+
+    block('Floor',(-.173,.282,0),(2.77,.058,1.55),black)
+    block('Centre tunnel',(-.21,.43,0),(1.24,.302,.21),vinyl,.06)
+    block('Parcel shelf',(-1.352,.981,0),(.747,.051,1.426),cloth)
+    block('Headliner',(-.694,1.411,0),(1.58,.041,1.2),lining,.019)
+    block('Dashboard',(.616,.83,0),(.5,.197,1.489),vinyl,.075)
+    block('Console',(.418,.703,0),(.256,.419,.319),vinyl,.038)
+    block('Instruments',(.47,.931,.395),(.267,.115,.353),vinyl,.054)
+    block('Mirror',(.187,1.299,0),(.046,.076,.247),black,.019)
+    block('Mirror mount',(.211,1.349,0),(.042,.113,.038),black)
+    for side in (-1,1):
+        block('Door lining',(-.292,.636,.765*side),(2.105,.075+.48,.081),vinyl,.034)
+        for row,x in enumerate([-.23,-1.076]):
+            z = side*(.414 if row==0 else .437)
+            block('Cushion',(x+.168,.52,z),(.489,.171,.497),cloth,.072)
+            block('Seat back',(x,.823,z),(.156,.601,.49),cloth,.073,-.205)
+            block('Seat insert',(x+.064,.838,z),(.072,.496,.324),textile,.035,-.205)
+            block('Head restraint',(x-.077,1.188-.033*row,z),(.155,.209,.264),cloth,.067,-.11)
+            for t in (-.072,.072):
+                block('Seat post',(x-.067,1.114,z+t),(.012,.103,.012),alloy,.004)
+    block('Rear bench',(-1.055,.788,0),(.21,.554,.539),cloth,.057,-.19)
+    block('Middle restraint',(-1.127,1.083,0),(.139,.161,.222),cloth,.05)
+    bpy.ops.mesh.primitive_torus_add(major_segments=40,minor_segments=10,major_radius=.168,minor_radius=.02,
+                                    location=(.272,-.397,.808),rotation=(0,1.917,0))
+    bpy.context.object.name='Steering wheel'
+    bpy.context.object.data.materials.append(vinyl)
+    block('Steering hub',(.285,.806,.397),(.088,.117,.296),vinyl,.037,-.354)
+
+
 def mirrors():
     for name,mat,rings in [
         ('Mirror cap',white,[(.989,.085,.113),(1.006,.093,.124),(1.063,.082,.111),(1.083,.04,.061),(1.085,.005,.008)]),
@@ -451,5 +505,6 @@ cabin()
 nose()
 stern(back)
 seams()
+interior()
 bpy.ops.wm.save_as_mainfile(filepath=str(out/'golf.blend'))
 bpy.ops.export_scene.gltf(filepath=str(out/'golf.glb'),export_apply=True,export_yup=True)

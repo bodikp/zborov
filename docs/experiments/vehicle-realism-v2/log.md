@@ -109,3 +109,15 @@ Test if the reference-like tree cover breaks up the broad white reflection at fi
 
 - [cloudy_vondelpark](https://polyhaven.com/a/cloudy_vondelpark), Greg Zaal, 0° and 120°, SHA256 56c511a72f27a4c5422a0324ad6d1e548579d8a264331e2643db2f54e68c06cb
 - [urban_street_01](https://polyhaven.com/a/urban_street_01), Andreas Mischok, 0° and 90°, SHA256 f01830a4271be37a00af96f464c5346145b571ba2426866206650bb859e5e998
+
+E04e screening on 850 × 568 downsampled original, fixed traced mask. Control front 29.26 MAE, central windscreen 62.01, near lens 26.98. Park 0° and 120° yielded 31.77 and 32.55 overall. Street 0° and 90° yielded 27.94 and 28.53. Street 0° reduces windscreen MAE to 34.75 but worsens near lamp to 28.48. Compare both street environments in future. These are environment sensitivity tests, not direct evidence of geometry.
+
+## E04f · Transparent glass
+
+Replace opaque glass with transmissive shells and add a cabin. Check whether the camera sees seats and pillars through the windows without excessive transmitted sky, and inspect the quarter pane and seals under both street environments.
+
+F street 01 front 29.36, windscreen 37.18. Head restraints are visible but the glazing transmits too much sky. The floor extends into the wheel envelope, to be shortened in G.
+
+## E04g · Window boundary and secondary fittings
+
+Tune the glass tint and add an opaque frit around the glass perimeter. Add separately selectable plate geometry from the public fit photograph and integrated door pulls. Shorten the floor and side cards at wheel height. Check original and alternate street render for excessive tint or detached fittings.
