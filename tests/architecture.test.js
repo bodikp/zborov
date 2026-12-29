@@ -679,21 +679,49 @@ test('a pantry wraps one end of the porch house without moving its entrance',()=
     buildHouse(construction(),resolveHouse(plan),{onEntrance:o=>control.push(o)});
     for(const pantryEnd of ['left','right']){
       const changes=[{from:1955,to:1955,source:'fixture',values:{pantryEnd,canopy:'gable'}}];
-      const h=resolveHouse(plan,{changes}),doors=[];
+      const h=resolveHouse(plan,{id:'porch-'+width,changes}),doors=[];
       buildHouse(construction(),h,{onEntrance:o=>doors.push(o)});
       assert.deepEqual(doors,control);
       assert.equal(resolveHouse(plan,{year:2026,changes}).parts.pantryEnd,undefined);
+      let sides=0;
       for(const role of ['front','rear','left','right']){
         const end=role==='left'||role==='right',lights=[];
         houseElevation({quad(m,c,a,b,d){
           if(m==='glazing')lights.push({x:(a[0]+b[0])/2,y:a[1],height:d[1]-a[1]});
         }},h,{point:(...v)=>v,length:end?7:width,eave:3.89,role,wallBottom:-.4});
-        const high=lights.filter(l=>l.y>1.7&&l.height<.7);
+        const high=lights.filter(l=>l.y>1.7&&l.height<.75);
         if(end)assert.equal(lights.length,role===pantryEnd?1:2);
-        assert.equal(high.length,end&&role!==pantryEnd?0:1,role);
-        if(!end)assert.equal(high[0].x<0,(role==='front')===(pantryEnd==='left'));
+        if(end)assert.equal(high.length,role===pantryEnd?1:0,role);
+        else{
+          sides+=high.length;
+          if(high.length)assert.equal(high[0].x<0,(role==='front')===(pantryEnd==='left'));
+        }
       }
+      assert.equal(sides,1);
     }
     assert.throws(()=>resolveHouse(plan,{changes:[{from:1955,source:'fixture',values:{pantryEnd:'centre'}}]}));
   }
+});
+
+test('historic clay gables have continuous slopes under a raised ridge',()=>{
+  const plan={template:'podhradie',width:13,depth:7};
+  const h=resolveHouse(plan),slopes=[new Map(),new Map()];
+  const eave=3.8,peak=eave+plan.depth*1.04/2;
+  const extent=plan.width/2+.37,run=plan.depth/2+.37;
+  let ridge=false;
+  buildHouse({quad(m,c,a,b,d,e,shade){
+    if(m==='clay'&&a[1]>=eave){ // Exclude the lower porch canopy.
+      const vertices=slopes[Number(a[2]>0)];
+      for(const [i,[x,y,z]] of [a,b,d,e].entries()){
+        assert(Math.abs(x)<=extent+1e-6);
+        assert(Math.abs(y-(peak-Math.abs(z)/run*(peak-eave)))<1e-6);
+        const key=[x,z].join('/');
+        if(vertices.has(key))assert.equal(vertices.get(key),shade[i]);
+        vertices.set(key,shade[i]);
+      }
+    }
+    if(m==='enamel'&&[a,b,d,e].every(v=>v[1]>peak-.1&&Math.abs(v[2])<.1))ridge=true;
+  }},h,{height:eave});
+  for(const side of slopes)assert(new Set(side.values()).size>1);
+  assert(ridge);
 });

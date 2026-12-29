@@ -354,7 +354,7 @@ function windowSlope(side,{X,Z,h,z,peak,cover,tone},{x,width,start,run}){
 // X follows the ridge. Either side can have a different eave. A clipped
 // gable starts the hip partway up the roof. A full hip starts at the gutter.
 export function roof(t,{length,depth,front,rear=front,peak,ridge=0,clip=0,over=.36,
-  light=null,folds=false,cover='clay',tone=0x834f38,fascia=0x564337,gutter=0x777572,ends=true,trimEnds=over,party=0}){
+  light=null,folds=false,tileRelief=true,cover='clay',tone=0x834f38,fascia=0x564337,gutter=0x777572,ends=true,trimEnds=over,party=0}){
   const X=length/2+trimEnds,Z=depth/2+over;
   const run=min(X*.95,Z)*clip;
   const hi=X-run;
@@ -399,12 +399,20 @@ export function roof(t,{length,depth,front,rear=front,peak,ridge=0,clip=0,over=.
         side.quad(cover,tone,...points,[.91*value,.91*value,value,value]);
       }
     }else if(cover==='clay'&&clip===0){
-      // Lap courses on a plain gable. The same clay map supplies the
-      // surface. The edge of each course projects over the row below it.
-      const rows=Math.ceil(Math.hypot(peak-h,Z-z)/.15),columns=Math.ceil(2*X/.2);
+      // With a filtered tile material, keep broad fired-clay variation
+      // but avoid a second set of physical lips aliasing at grazing angles.
+      const pitch=tileRelief?.15:.6;
+      const rows=Math.ceil(Math.hypot(peak-h,Z-z)/pitch),columns=Math.ceil(2*X/(tileRelief?.2:.8));
       const at=(i,j,lip=0)=>[-X+2*X*i/columns,h+(peak-h)*j/rows+lip,Z+(z-Z)*j/rows];
       const origin=side.point(0,0,0).join('/');
+      const stain=(u,v)=>.89+.09*sin(u*.93+sin(v*1.21))+.06*sin(u*.49-v*.68)
+        +.17*(sample(origin,'patch/'+sign+'/'+u+'/'+v)-.5);
       for(let j=0;j<rows;j++)for(let i=0;i<columns;i++){
+        if(!tileRelief){
+          side.quad(cover,tone,at(i,j),at(i+1,j),at(i+1,j+1),at(i,j+1),
+            [stain(i,j),stain(i+1,j),stain(i+1,j+1),stain(i,j+1)]);
+          continue;
+        }
         const value=.89+.09*sin(i*.27+sin(j*.47))+.06*sin(i*.14-j*.18)
           +.26*(sample(origin,'course/'+sign+'/'+i+'/'+j)-.5);
         const u=at(i,j,.019),v=at(i+1,j,.019);

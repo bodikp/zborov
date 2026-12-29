@@ -1,3 +1,4 @@
+import {frame,roof} from './components.js';
 import {toolsFor} from './batch.js';
 import {buildModern} from './modern.js';
 import {elevation} from './front.js';
@@ -91,7 +92,12 @@ export function buildHouse(batch,house,{point=(...v)=>v,floor=-.46,grade=()=>0,t
   const row=(x,z,y)=>[[-x,y,z],[x,y,z],[x,y,-z],[-x,y,-z]];
   const lo=row(X,Z,e-.14),start=row(X,Z,e);
   const peak=row(end?.001:ridge,flat?Z:end?(hip?ridge:Z):.001,e+rise);
-  for(let i=0;i<4;i++){
+  // Use the same clay finish, verge boards and capped ridge as the
+  // other plain clay gables. Keep the historic eave and omit metal gutters.
+  if(house.year===1955&&p.material==='clay'&&p.form==='gable'){
+    roof(frame(batch,point),{length:w,depth:d,over,front:e,peak:e+rise,cover:p.material,
+      tone:house.tone,gutter:false,tileRelief:false});
+  }else for(let i=0;i<4;i++){
     const j=(i+1)%4;
     if(!flat&&(hip||!!(i%2)===end))quad(p.material,house.tone,start[i],start[j],peak[j],peak[i],.88);
     quad('joinery',0x614332,lo[i],lo[j],start[j],start[i]);

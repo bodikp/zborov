@@ -253,13 +253,21 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
   let count=bays;
   if(endRoom)count=p.endWindows==='pair'&&length>=3.3?2:1;
   if(shortEnd)count=role===pantry?1:min(2,bays);
+  // Admit light from the end and one long face. Do not glaze the
+  // pantry on all three sides or repeat a high sash on every frontage.
+  const pantryFace=pantry&&sample(house.id,'pantry-light')<.5?'rear':'front';
   const pantryIndex=(pantry==='left')===front?0:count-1;
+  const highLight=pantry&&{
+    width:.49+.25*sample(house.id,'pantry-width'),
+    height:.51+.23*sample(house.id,'pantry-height')
+  };
   const sash=.76+.14*sample(house.id,'sash-width');
   const centres=sash+.48+.44*sample(house.id,'window-gap');
   let door;
   for(let j=0;j<count;j++){
     const x=(j+.5-count/2)*(endRoom||shortEnd?centres:dx),g=ground(x);
     const store=pantry&&(shortEnd?role===pantry:j===pantryIndex);
+    if(store&&!shortEnd&&role!==pantryFace&&!(isEntry&&index===j))continue;
     const projected=canProject&&projection&&j===projIndex;
     const z=projected?.47:0;
     if(projected){
@@ -294,11 +302,11 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
         if(entry||drive&&!door)door={x,z,sill,width,point:point(x,sill,z)};
         continue;
       }
-      const h=store?.63:endRoom?min(level*.46,sash*1.22):p.high?.81:min(modern?1.45:1.16+.2*sample(house.id,"sash-height"),level*.46);
+      const h=store?highLight.height:endRoom?min(level*.46,sash*1.22):p.high?.81:min(modern?1.45:1.16+.2*sample(house.id,"sash-height"),level*.46);
       const y=min(limit-h/2-.28,max(g+.49,base+(store?1.37:.34),level*.36-.2)+h/2+level*k+(p.high?.49:.1));
       if(y-h/2<g+.15)continue;
       const paired=front&&p.paired&&dx>2.35;
-      const w=store?.58:(endRoom||shortEnd)?sash:paired?min(.83,dx*.35):min(p.shutters?dx-1.11:dx-.51,p.service?.82:modern?1.37:.9+.28*sample(house.id,"sash-width"));
+      const w=store?highLight.width:(endRoom||shortEnd)?sash:paired?min(.83,dx*.35):min(p.shutters?dx-1.11:dx-.51,p.service?.82:modern?1.37:.9+.28*sample(house.id,"sash-width"));
       const seed=sample(house.id,role+'.window.'+j+'.'+k);
       for(const off of paired?[-.5,.5]:[0]){
         const u=x+off;
