@@ -211,3 +211,15 @@ E06e X head-on check clears the two roof protrusions. Open rear oblique shows at
 ## E04q · Rear light seating
 
 Try fitting the lamp footprint to the evaluated hatch and side skin. Map reflector detail to the curved lens surface and inspect from the side, low rear and registered rear. The old reflector cylinders break through the skin. Check for sharp steps at the split and at the outer corner.
+
+E04p Y worsened near lamp 36.332 → 39.908 and crop 26.853 → 27.847. White returns are visible inside the dark housing and carrier occludes the main reflector. Retain the central optic move and ribbing, shorten and recess its bridge, thin the returns and use dark gasket material inside the case.
+
+## E04r · Lens interference
+
+Repeat E04p with revised inner edge and shorter bridge. Register no new camera.
+
+E04q Z fails visibly. White paint breaks through the outer third of the near lens in the matched rear view. The subdivision net interpolates chords across the corner. E04s will densely sample the entire patch, including its vertical curvature, and check clearance on the evaluated mesh.
+
+E04r AA near lamp 38.278 and combined 27.325. White lip corrected, but the main bowl still shows an overlap from the new bridge. E04o remains the stronger native control.
+
+E04s AB check via blender -b /tmp/ab/golf.blend -t 1 --python-exit-code 1 -P tools/vehicle-v2/clearance.py. Z had 37 red and 18 clear vertices behind the paint. AB has none, with 1221 vertices sampled per part on the right, 3.09–10.91 mm above paint. This only samples vertices on a mirrored mesh. Rerendered the side, low rear and direct rear. Rear Lab camera shared error 27.110, over 80 count 19690. Rear crop [236,222,450,310) at 850 × 568 MAE V 36.346 / Z 45.175 / AB 36.407. Geometry improved, colour still off. Motion and pixel suites passed. AB rig passes 721 samples, 75 batches and 389156 triangles. Scene performance is unverified.

@@ -308,8 +308,8 @@ def lamp(net):
     patch('Indicator cradle',[[(x+d,y+h,z+d*.5) for d,h in
                                [(-.017,.023),(.002,.022),(.004,.012),(-.002,-.015),
                                 (.005,-.026),(.005,-.029),(-.019,-.034)]]
-                              for x,y,z in [(1.746,.748,.667),(1.77,.746,.642),
-                                            (1.799,.735,.592),(1.851,.714,.537),(1.897,.699,.493)]],
+                              for x,y,z in [(1.743,.745,.632),(1.758,.741,.624),
+                                            (1.785,.735,.592),(1.836,.714,.537),(1.877,.699,.493)]],
           [1,0,1],satin)
     turn = (1.822,.724,.584)
     for i in range(7):
@@ -447,10 +447,10 @@ def nose():
             x,y,z=curve[i]
             curve[i]=(x+dist,y,z+dist*.39)
     patch('Bumper', [heel,crown,rim],[1,0,.5])
-    patch('Bumper return',[heel[5:9],np.array(heel[5:9])+[-.008,.006,-.002],
-                            np.array(heel[5:9])+[-.022,.021,-.008]],[1,1,1])
-    patch('Wing return',[[row[7],np.array(row[7])+[.009,0,-.008],
-                          np.array(row[7])+[.018,-.006,-.022]] for row in curves],[1,0,1])
+    patch('Bumper return',[heel[5:9],np.array(heel[5:9])+[-.008,.002,-.002],
+                            np.array(heel[5:9])+[-.022,.006,-.008]],[1,1,1],graphite)
+    patch('Wing return',[[row[7],np.array(row[7])+[.003,0,-.005],
+                          np.array(row[7])+[.007,-.006,-.014]] for row in curves],[1,0,1],graphite)
     # Rounded side termination with a rolled paint return into the intake.
     upper_end,lower_end = np.array(rim[6:]),np.array(lower[6:])
     end_rows = []
@@ -492,39 +492,67 @@ def stern(edge):
     ruby = finish('red acrylic',(.27,.001,.002),.088,.21)
     dark_red = finish('lamp gasket',(.025,.001,.002),.173,.22)
     clear = finish('reverse diffuser',(.195,.18,.166),.114,.59)
-    upper = np.array([(-1.99,.89,.435),(-1.986,.96,.451),(-1.963,.976,.589),(-1.952,.982,.665),
-                      (-1.909,.994,.759),(-1.843,.995,.832),(-1.761,.982,.864),(-1.702,.934,.867),(-1.657,.874,.868)])
-    divide = np.array([(-2.013,.86,.437),(-2.01,.859,.445),(-2.002,.858,.578),(-1.986,.861,.637),
-                       (-1.958,.86,.743),(-1.895,.861,.829),(-1.803,.86,.868),(-1.713,.86,.88),(-1.65,.862,.875)])
-    foot = np.array([(-2.013,.86,.437),(-2.01,.818,.467),(-1.999,.816,.581),(-1.981,.818,.626),
-                     (-1.949,.81,.746),(-1.884,.809,.827),(-1.805,.81,.873),(-1.712,.819,.88),(-1.652,.828,.872)])
-    for row in [upper,divide,foot]:
-        row[:,0] += [.032,.033,.05,.065,.079,.052,.033,.003,-.008]
-        row[:,2] -= [0,0,.008,.021,.037,.018,.007,.006,.008]
-    facing = np.array([[-1,0,0]]*4+[[-.9,0,.4],[-.7,0,.7],[-.32,0,.91],[0,0,1],[0,0,1]])
+    # Sample the evaluated body in local radial coordinates. Use the same
+    # surface for the lens, gasket and optics so the bowls cannot stand proud.
+    from mathutils.bvhtree import BVHTree
+    from mathutils import Vector
+    graph = bpy.context.evaluated_depsgraph_get()
+    trees = [BVHTree.FromObject(bpy.data.objects[item],graph) for item in ['Tailgate','Wing and side skin']]
+    def surface(t,y,d):
+        n = Vector((-math.cos(t),-math.sin(t),0))
+        eye = Vector((-1.525,-.4,y))+n*.85
+        hits = [tree.ray_cast(eye,-n,.65) for tree in trees]
+        hit = min((p for p in hits if p[0] is not None),key=lambda v:v[3])
+        v = hit[0]+n*d
+        return np.array([v.x,v.z,-v.y])
+    angles = [.045,.093,.172,.34,.465,.56,.713,.932,1.13,1.24,1.292,1.31]
+    # Measured in metres above the ground, around the wrap of the rear corner.
+    upper = [.882,.933,.958,.971,.979,.981,.987,.99,.978,.947,.902,.862]
+    lower = [.858,.832,.82,.817,.815,.813,.812,.811,.816,.822,.828,.843]
+    def row(heights,d):
+        return np.array([surface(t,h,d) for t,h in zip(angles,heights)])
+    split = [.862,.859,.858,.858,.859,.86,.861,.86,.859,.858,.856,.852]
+    old = angles
+    angles = np.r_[*[np.linspace(a,b,5,endpoint=False) for a,b in zip(old,old[1:])],old[-1]]
+    top,seam,bottom = [np.interp(angles,old,rail) for rail in (upper,split,lower)]
+    upper,divide,foot = row(top,.006),row(seam,.009),row(bottom,.006)
+    facing = np.array([[-math.cos(t),0,math.sin(t)] for t in angles])
     normal = [-1,0,.66]
     ring = np.concatenate((upper,foot[::-1]))
     offset = np.concatenate((facing,facing[::-1]))
-    patch('Lamp seat',[ring-offset*.002,ring-offset*.012,ring-offset*.035],
-          normal,dark_red,loop=True)
-    for name,u,v,mat in [('Stop lamp', upper,divide,ruby),('Clear strip',divide,foot,clear)]:
-        patch(name,[u,(u+v)*.5+facing*.013,v],normal,mat)
-        for index,r in enumerate([u,v]):
-            patch(name+' edge',[r+facing*.002+[0,.005,0],r+facing*.003,r+facing*.002-[0,.005,0]],normal,dark_red)
-    for start in [0,8]:
-        line = [upper[start],(upper[start]+divide[start])*.5+facing[start]*.013,divide[start],foot[start]]
-        patch('Lamp end',[line,line-facing[start]*.024],normal,dark_red)
-    for c,r,yaw in [((-1.952,.909,.55),.043,2.804),((-1.862,.919,.75),.059,2.266)]:
-        revolve('Tail reflector',c,yaw,[(.001,.004),(.6*r,.006),(.88*r,.005),(.95*r,.008),(r,.006),(r,-.009)],red)
-        for rr in [.36,.54,.82]:
-            revolve('Tail flute',c,yaw,[(r*rr,.003),(r*rr+.001,.008),(r*rr+.002,.005)],ruby,segments=28,level=0)
-    for i in range(1,7):
-        for u in [.15,.4,.65,.9]:
-            base = [(row[i-1]*(1-u)+row[i]*u) for row in (divide,foot)]
-            n = facing[i-1]*(1-u)+facing[i]*u
-            patch('Prism',[[p+n*.002,p+n*.005,p+n*.002+[.001,0,.002]] for p in base],normal,chrome,level=0)
-    path = [upper[3],(upper[3]+divide[3])*.5+.014*facing[3],divide[3],foot[3]]
-    patch('Lens division',[np.array(path)+[-.006,0,z] for z in [-.007,.007]],normal,dark_red)
+    patch('Lamp seat',[ring+offset*.001,ring-offset*.004,ring-offset*.017],
+          normal,dark_red,loop=True,adjust=False)
+    for name,u,v,lo,hi,mat in [('Stop lamp', upper,divide,top,seam,ruby),('Clear strip',divide,foot,seam,bottom,clear)]:
+        net = [u]+[row((1-f)*lo+f*hi,.009+.002*math.sin(math.pi*f)) for f in [.2,.4,.6,.8]]+[v]
+        patch(name,net,normal,mat,adjust=False,level=1)
+        for r in [u,v]:
+            patch(name+' edge',[r+facing*.001+[0,.004,0],r+facing*.002,r+facing*.001-[0,.004,0]],
+                  normal,dark_red,adjust=False)
+    for start in [0,-1]:
+        line = [upper[start],(upper[start]+divide[start])*.5+facing[start]*.004,divide[start],foot[start]]
+        patch('Lamp end',[line,line-facing[start]*.012],normal,dark_red,adjust=False)
+    # Conform concentric moulded prisms to the curved face of the red cover.
+    tree = BVHTree.FromObject(bpy.data.objects['Stop lamp'],bpy.context.evaluated_depsgraph_get())
+    def optic(t,h,depth):
+        n=Vector((-math.cos(t),-math.sin(t),0))
+        hit=tree.ray_cast(Vector((-1.525,-.4,h))+n*.85,-n)[0]
+        if hit is None:
+            raise ValueError((t,h))
+        v=hit+n*depth
+        return (v.x,v.z,-v.y)
+    for t,h,r in [(.313,.912,.043),(.803,.92,.056)]:
+        for f in [.31,.45,.66,.8,.89,.98]:
+            patch('Tail flute',[[optic(t+(f*r+b)*math.cos(a)/.48,h+(f*r+b)*math.sin(a),d)
+                                 for a in np.arange(36)*math.tau/36]
+                                for b,d in [(-.002,.0002),(0,.0011),(.002,.0002)]],
+                  normal,red,level=0,loop=True,adjust=False)
+    for i in range(3,len(angles)-2):
+        base = [(rail[i-1]+rail[i])*.5 for rail in (divide,foot)]
+        n = (facing[i-1]+facing[i])*.5
+        patch('Prism',[[p+n*.002,p+n*.004,p+n*.002+[.001,0,.002]] for p in base],
+              normal,chrome,level=0,adjust=False)
+    path = [upper[20],(upper[20]+divide[20])*.5+.006*facing[20],divide[20],foot[20]]
+    patch('Lens division',[np.array(path)+[-.004,0,z] for z in [-.007,.007]],normal,dark_red,adjust=False)
     patch('Centre brake light',[[(-1.654,1.418,0),(-1.654,1.418,.135),(-1.65,1.409,.189)],
                                  [(-1.664,1.407,0),(-1.664,1.407,.162),(-1.657,1.401,.195)],
                                  [(-1.661,1.389,0),(-1.661,1.389,.132),(-1.654,1.391,.178)]],[-1,0,0],red)

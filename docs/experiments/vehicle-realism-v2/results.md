@@ -60,3 +60,18 @@ Use the 1950 × 720 crop, fixed source mask, six samples, OIDN, and region defin
 | --- | --- | ---: | ---: | ---: | ---: |
 | [Front](comparisons/E04k-front.jpg) | 1882 / 4090 | 97.62% | 245006 | 30.090 | 20882 |
 | [Rear](comparisons/E04k-rear.jpg) | 5054 / 2194 | 97.29% | 259945 | 29.726 | 21723 |
+
+### E04o · V, native street 01, 100°, EV 1.5
+
+| Camera | Common pixels | Mean RGB absolute error | Common pixels above 80 | Original mask MAE |
+| --- | ---: | ---: | ---: | ---: |
+| Front | 6,191,964 | 29.689 | 541,125 | 29.759 |
+| Rear | 6,568,557 | 28.141 | 544,637 | 28.840 |
+
+The fixed mask includes missed car pixels. Neither result beats the earlier control. The near lamp still has a prominent dark band, and the carrier and fender joint need work.
+
+### E06e · X, synthetic inspection
+
+[Closed orbit](comparisons/E06e-orbit.jpg) and [open access](comparisons/E06e-access.jpg) use Cycles at 800 × 500, four samples, guided OIDN and the E04o environment. Eight 45° increments at 10° elevation are followed by two 44° obliques, an 88° top view and a 1° rear view. No matched photo or score applies. X precedes the optical changes in E04p. The open views use the runtime rig at full travel. Inspect panel backs and jambs before accepting the moving version. The grey ground ends at the HDR panorama, which accounts for the horizontal background edge.
+
+[AB rear photo, Cycles and errors](comparisons/E04s-rear.jpg) uses the E04o setup at 850 × 568. The rear lens is now seated, but the concentric red features are too bright and the clear strip lacks contrast.
