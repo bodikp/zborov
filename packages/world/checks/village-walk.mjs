@@ -9,6 +9,7 @@ import {buildWorld} from '../collision.js'
 import {player,support} from '../walker.js'
 import {bridges,villageStep} from '../ford.js'
 import {at,grid} from '../atlas.js'
+import channel from '../../../places/sk/localities/zborov/geo/channel.json' with {type:'json'}
 import {H,surveySurface} from '../land.js'
 import {visit,destinations} from '../villageStops.js'
 import * as T from 'three'
@@ -29,8 +30,19 @@ for(let n of [1955,2026]){
      fail(n,'duplicate or incomplete building record')
    for(const id of placed)if(!candidates.has(id)||!modeled.has(id))fail(n,'missing placement or template',id)
    for(const id of [...modeled,...Object.keys(layout.fits)])if(!placed.has(id))fail(n,'unplaced fit',id)
+   console.log(n,'regional templates',Object.fromEntries(
+     [...Map.groupBy(architecture,h=>h.template)].map(([id,rows])=>[id,rows.length])))
    const footways=roadSegments(layout.footways)
    for(const p of accepted)if(footways.some(w=>overlaps(p,w)))fail(n,'footway crosses property',p.id)
+   // Road contact alone does not detect walking on the river bed.
+   // Match the full water strip used by the visitor and the lot exclusions.
+   const water=roadSegments([[15/.85,channel]])
+   const spans=layout.crossings.map(([x,z,u,v,w])=>roadSegments([[w,[[x,z],[u,v]]]])[0])
+   const sameSpan=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)<.01&&Math.abs(a.w-b.w)<.01&&Math.abs(Math.sin(a.a-b.a))<.001
+   const overWater=[...roads,...footways].filter(s=>water.some(w=>overlaps(s,w)))
+   for(const s of overWater)if(!spans.some(b=>sameSpan(s,b)))fail(n,'unbridged water',s)
+   for(const b of spans)if(!overWater.some(s=>sameSpan(s,b)))fail(n,'unconnected bridge',b)
+   console.log(n,'channel crossings',overWater.length,'decks',spans.length)
    const drives=yards.access.filter(e=>e.drive)
    console.log(n,'modelled openings by width',Object.fromEntries(
      [...Map.groupBy(yards.access,e=>e.width)].map(([w,arr])=>[w,arr.length])),'wagon',drives.length)
