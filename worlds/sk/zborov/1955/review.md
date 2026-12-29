@@ -52,7 +52,17 @@ The revised pantry gets an end window and one smaller opening on the front (20) 
 
 Testing projecting tile edges gave clearer rows at `lane-end`, but the independent reviewer and build owner both saw curved moiré bands at `field-fork`. In the revised version the [filtered material](../../../../assets/materials/roof-weather.js) supplies fine courses. Broader colour changes meet at shared vertices. The ridge and verge remain physical.
 
-The reviewer compared all three local visitor stills again. The curved bands disappeared at `field-fork` and the ridge stayed distinct. Individual courses are softer at `lane-end`. The darker shingle covering at `bend-row` remained convincing. No visible new contact or lighting defects. Shimmer in motion remains untested. The full walk check found no blocked approaches or road contacts.
+The reviewer compared all three local visitor stills again. The curved bands disappeared at `field-fork` and the ridge stayed distinct. Individual courses are softer at `lane-end`. The darker shingle covering at `bend-row` remained convincing. No visible new contact or lighting defects. The follow-up sequence below tests a short change of angle. The full walk check found no blocked approaches or road contacts.
+
+At `field-fork` the reviewer inspected 12 consecutive visitor captures. Use the same target and lens, moving the eye from (−12.60, 591.55) by (−0.08, 0.09) m each frame. Frame 5, counting from zero, is the original view. Across 1.32 m the broad bands did not return. There was a faint dotted line near the right verge in the last three images. The sequence samples camera positions offline. It does not test live frame pacing, small glints during a continuous walk or other viewing distances.
+
+### Timber corners on sloping ground
+
+The [Cigeľka photograph, PH-05](../../../../research/interiors/1900-1960.md#dated-photographs) shows projecting timber ends on a house with a boarded gable and a low apron. It does not resolve the cut of the joint. The model uses alternating squared ends projecting about 14–18 cm on 21 cm courses. The shared plinth level follows the high corner up to the headroom limit. Doorsteps still follow the local ground. Each projection stays under the eave.
+
+In this assembly 47 houses have exposed horizontal courses. They now show corner joints and supports under the eaves. The 79 houses with boarded gables and aprons, including these 47, use the common roof edges and ridge. The timbers, heights and materials are inferences. The test builds both orientations on sloping ground and checks the joint sequence at all four corners. All accepted rectangles, yard rails, beds and approaches match the preceding assembly.
+
+The reviewer found the joints clearer at `new-turn`, `south-range` and `new-lane`, though the square cuts are too uniform beside Cigeľka. The eaves look lighter than the photograph. H174 keeps its clear wagon approach. At `new-lane` bright specks appeared left of the chimney where the shared roof had used a metal cap on the shingles. The reviewer compared the timber trim in the same view and found the glints reduced but still visible. The revised `south-range` and `new-turn` showed no new contact defects. These street captures use the offline visitor on the 33ad956a base before the shared terrain changes in bae9a4d4. They assess the construction only.
 
 ## What was built at 9482f12c
 

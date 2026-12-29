@@ -161,6 +161,24 @@ export function opening(t,o){
   if(o.rail)balustrade(t,0,-y,.13,w+.1,.72);
 }
 
+// Hewn courses share a level datum across the four faces. Alternate
+// projecting ends under the eaves, leaving the shadow seam at each joint.
+const timberCourse=.21;
+export function timberEnds(t,house,length,base,eave,across){
+  const half=length/2;
+  for(let i=across?0:1; ;i+=2){
+    const low=base+i*timberCourse+.018;
+    const high=Math.min(base+(i+1)*timberCourse,eave-.16);
+    if(high-low<.08)break;
+    for(const sign of [-1,1]){
+      const reach=.135+.045*sample(house.id,'tenon/'+sign+'/'+i);
+      // Set the inner face into the wall. Grain follows the projecting log.
+      t.member('joinery',house.wallTone,sign*(half-.096),(low+high)/2,
+        (reach-.09)/2,.184,high-low,reach+.09);
+    }
+  }
+}
+
 // Split the wall into strips around real reveals. UVs remain aligned across
 // the cuts because the shared batch projects each plane in metres.
 export function facade(t,length,bottom,top,holes=[],style={}){
@@ -170,7 +188,7 @@ export function facade(t,length,bottom,top,holes=[],style={}){
   const bands=[bottom,top,base,...holes.flatMap(o=>[o.y-o.h/2,o.y+o.h/2])];
   // Hewn timber courses follow a common datum around the house. The
   // narrow dark shoulder belongs to the course, even across a window cut.
-  const course=.21;
+  const course=timberCourse;
   if(style.courses)for(let i=0;base+i*course<top;i++){
     const y=base+i*course;
     bands.push(y,y+.018);
@@ -355,6 +373,9 @@ function windowSlope(side,{X,Z,h,z,peak,cover,tone},{x,width,start,run}){
 // gable starts the hip partway up the roof. A full hip starts at the gutter.
 export function roof(t,{length,depth,front,rear=front,peak,ridge=0,clip=0,over=.36,
   light=null,folds=false,tileRelief=true,cover='clay',tone=0x834f38,fascia=0x564337,gutter=0x777572,ends=true,trimEnds=over,party=0}){
+  // Carry timber over a shingled ridge. A polished metal cap flashes
+  // against the sky even when the shingle surface is fully diffuse.
+  const trim=cover==='shake'?'joinery':'enamel';
   const X=length/2+trimEnds,Z=depth/2+over;
   const run=min(X*.95,Z)*clip;
   const hi=X-run;
@@ -458,9 +479,9 @@ export function roof(t,{length,depth,front,rear=front,peak,ridge=0,clip=0,over=.
         for(let i=0;i<12;i++)side.quad('enamel',0x625f58,a[i],b[i],b[i+1],a[i+1]);
       }
     }
-    if(ends&&clip<1)side.pipe('enamel',fascia,b,c,.034,6);
+    if(ends&&clip<1)side.pipe(trim,fascia,b,c,.034,6);
   }
-  t.pipe('enamel',tone,[party===-1?-X:-hi,peak,ridge],[party===1?X:hi,peak,ridge],.083,8);
+  t.pipe(trim,tone,[party===-1?-X:-hi,peak,ridge],[party===1?X:hi,peak,ridge],.083,8);
 }
 
 export function dormer(t,{w=2,h=1.2,run=1.7,slope=.8,style={},tone,cover,flat=false}){

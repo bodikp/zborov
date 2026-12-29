@@ -1,4 +1,4 @@
-import {frame,roof} from './components.js';
+import {frame,roof,timberEnds} from './components.js';
 import {toolsFor} from './batch.js';
 import {buildModern} from './modern.js';
 import {elevation} from './front.js';
@@ -64,11 +64,26 @@ export function buildHouse(batch,house,{point=(...v)=>v,floor=-.46,grade=()=>0,t
     [(x,y,z)=>[-x,y,-d/2-z],w,'rear'],
     [(x,y,z)=>[-w/2-z,y,x],d,'left']
   ];
+  // Keep the plinth level even on falling ground. The thresholds and
+  // approach steps still use their own grades at the door.
+  const courseBase=p.courses?Math.min(e-.16-2.18,p.base+Math.max(
+    ...edges.map(([transform,length])=>grade(...transform(length/2,0,0))))):undefined;
   let entrance;
   for(const [transform,length,role] of edges){
     const local=(x,y,z)=>point(...transform(x,y,z));
     const half=length/2;
     const tools=toolsFor(batch,local);
+    if(p.courses){
+      const across=role==='front'||role==='rear';
+      timberEnds(tools,house,length,courseBase,e,across);
+      if(across!==end){
+        const bays=Math.max(1,Math.round((length-.6)/.88));
+        for(let i=0;i<=bays;i++){
+          const x=(i/bays-.5)*(length-.6);
+          tools.member('joinery',0x624432,x,e-.21,.14,.108,.14,.4);
+        }
+      }
+    }
     if(!flat&&p.form!=='hip'&&(end===(role==='front'||role==='rear'))){
       // The roof plane starts at the outside of the cornice. Ending
       // the gable at wall width leaves an open wedge under each rake.
@@ -80,7 +95,7 @@ export function buildHouse(batch,house,{point=(...v)=>v,floor=-.46,grade=()=>0,t
         if(p.vent&&rise>1.2)tools.pane('plain',0x483d36,0,e+rise*.38,.025,.44,.57);
       }
     }
-    const door=elevation(batch,house,{point:local,onEntrance,role,length,eave:e,wallBottom:floor,
+    const door=elevation(batch,house,{point:local,onEntrance,role,length,eave:e,wallBottom:floor,courseBase,
       thresholdGrade:thresholdGrade&&((x,z)=>thresholdGrade(...transform(x,0,z))),
       terrain:[-half,half].map(x=>grade(...transform(x,0,0))),
       clear:(x,width,depth)=>clear(transform,x,width,depth)});
@@ -92,10 +107,11 @@ export function buildHouse(batch,house,{point=(...v)=>v,floor=-.46,grade=()=>0,t
   const row=(x,z,y)=>[[-x,y,z],[x,y,z],[x,y,-z],[-x,y,-z]];
   const lo=row(X,Z,e-.14),start=row(X,Z,e);
   const peak=row(end?.001:ridge,flat?Z:end?(hip?ridge:Z):.001,e+rise);
-  // Use the same clay finish, verge boards and capped ridge as the
-  // other plain clay gables. Keep the historic eave and omit metal gutters.
-  if(house.year===1955&&p.material==='clay'&&p.form==='gable'){
-    roof(frame(batch,point),{length:w,depth:d,over,front:e,peak:e+rise,cover:p.material,
+  // Align the shared gable with the ridge, including end-on houses.
+  const plainGable=p.form==='gable'||p.form==='end';
+  if(house.year===1955&&plainGable&&(p.material==='clay'||p.gableApron)){
+    const t=frame(batch,point);
+    roof(end?t.at(0,0,0,Math.PI/2):t,{length:end?d:w,depth:end?w:d,over,front:e,peak:e+rise,cover:p.material,
       tone:house.tone,gutter:false,tileRelief:false});
   }else for(let i=0;i<4;i++){
     const j=(i+1)%4;

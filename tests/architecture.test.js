@@ -725,3 +725,39 @@ test('historic clay gables have continuous slopes under a raised ridge',()=>{
   for(const side of slopes)assert(new Set(side.values()).size>1);
   assert(ridge);
 });
+
+test('hewn walls keep level alternating ends on a slope without changing door or wagon steps',()=>{
+  for(const [template,width,depth] of [['fricka',6,14],['richvald',15,7]]){
+    const plan={template,width,depth},ends=new Map(),doors=[],control=[];
+    const grade=(x,y,z)=>.04*x-.025*z;
+    const values={courses:true,gableApron:true};
+    const house=resolveHouse(plan,{changes:[{from:1955,source:'fixture',values}]});
+    buildHouse(construction(),resolveHouse(plan),{grade,onEntrance:o=>control.push(o)});
+    let ridge=false;
+    buildHouse({quad(m,c,a,b,d){
+      if(a[1]>5&&Math.hypot(d[0]-a[0],d[2]-a[2])>Math.max(width,depth)){
+        assert.equal(m,'joinery');
+        ridge=true;
+      }
+      if(m!=='joinery'||d[1]<=a[1]||Math.abs(Math.hypot(b[0]-a[0],b[2]-a[2])-.184)>1e-6)return;
+      const x=(a[0]+b[0])/2,z=(a[2]+b[2])/2;
+      const dx=Math.abs(x)-width/2,dz=Math.abs(z)-depth/2;
+      if(Math.max(dx,dz)<.1)return;
+      assert(Math.max(dx,dz)<=.18);
+      const key=Math.sign(x)+'/'+Math.sign(z);
+      if(!ends.has(key))ends.set(key,[]);
+      ends.get(key).push([a[1],dx>0]);
+    }},house,{grade,onEntrance:o=>doors.push(o)});
+    assert.deepEqual(doors,control);
+    assert(ridge);
+    assert.equal(ends.size,4);
+    const base=grade(width/2,0,-depth/2)+house.parts.base;
+    for(const rows of ends.values()){
+      assert(rows.length>10);
+      rows.sort(([a],[b])=>a-b).forEach(([y,across],i)=>{
+        assert(Math.abs(y-base-i*.21-.018)<1e-6);
+        assert.equal(across,i%2===1);
+      });
+    }
+  }
+});

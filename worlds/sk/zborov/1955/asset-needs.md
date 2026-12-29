@@ -6,11 +6,11 @@ These entries concern the R3 street target. The [visitor views](views.json) iden
 
 ## Timber house ends and eaves
 
-At H34 and H155 the [Frička house](../../../../assets/building/traditional/house/fricka-gable/review.md) can now show a small end window beneath a boarded loft. At H156 and H180 the [Richvald passage](../../../../assets/building/traditional/house/richvald-passage/review.md) can show close pairs and horizontal courses. In the street views the roof edges are thin and uniform, the corners are flush and window arrangements still repeat along the long walls. At R3 the ends should show how the timbers meet and how the roof protects the wall.
+At H34 and H155 the [Frička house](../../../../assets/building/traditional/house/fricka-gable/review.md) can now show a small end window beneath a boarded loft. At H156 and H180 the [Richvald passage](../../../../assets/building/traditional/house/richvald-passage/review.md) can show close pairs and horizontal courses. The ends now interlock and supports are visible under the eaves. The square ends still look machine-cut. The roof apron looks shallow beside the example from Cigeľka. Window spacing still repeats along the long walls. Check the depth of the eave, how it bears on the wall and how exposed wood ages beneath it before claiming a photographic result.
 
 Compare [PH-01 and PH-05](../../../../research/interiors/1900-1960.md#dated-photographs), printed pages 105–106. Zlaté in 1954 shows a pronounced apron. Cigeľka in 1957 shows timber ends at the corners, while Bogliarka has closely spaced windows on a pale wall. These are regional analogues. The photographs do not establish roof materials or window counts on these plots.
 
-Recheck `pale-north`, `new-turn` and `new-lane` along both walls. Look for convincing joints and eave thickness in profile, a shadow beneath the apron and enough variation that cladding alone does not predict the arrangement of windows. Keep both wagon and pedestrian approaches clear.
+Recheck `pale-north`, `south-range`, `new-turn` and `new-lane` along both walls. Look for convincing joints and eave thickness in profile, a shadow beneath the apron and enough variation that cladding alone does not predict the arrangement of windows. Keep both wagon and pedestrian approaches clear.
 
 ## Timber wagon doors
 
