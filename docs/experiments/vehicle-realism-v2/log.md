@@ -147,3 +147,13 @@ J rear MAE 34.097. Wiper is visible. The hatch line now meets the lens but the l
 Hold model, material, two viewpoints and HDR constant. Search street 01 rotation once for both cameras and vary camera exposure separately. Compare candidate and original lighting side by side and on each region. Use half Lab size to screen, then rerender for actual measurement. Reject lighting that wins by washing out the lamp.
 
 K screened 18 yaws and six EV settings per view, two samples at half Lab size. Both raw and 1.5 px Gaussian screening picked 100° and EV 1.5 for both photographs. Run the E03b Blender command per camera substituting `tools/vehicle-v2/light_grid.py` as the renderer, `/tmp/r/grid/front.png` as output (create grid first), two samples, street 01 light, no OIDN. Use specimen export. Then `python tools/vehicle-v2/rank_light.py /tmp/cameras.json /tmp/r/grid golf1.jpg golf2.jpg`. Rerender with light.json in /tmp/r, full Lab size and six samples with OIDN. Both E04k boards are full frame, same rights and scale as G of E03. Source tree e2c678be. Rear colour error improves but the nose, wheel arches and window reflections still diverge.
+
+## E04l · Attachment and intake repair
+
+Independent review flagged the detached lettering, lamp depth, pointed valance and square intake, followed by sharp arch transitions, pale tyres and blue cast. At 0.922 m high and z=0.55 m, x on the evaluated rear shell is −1.870 m vs −1.925 on the lens. Raise the mounting surface to reduce these gaps. Reference vs model median sRGB for tyre-covered front pixels 18/20/17 vs 48/52/58, rear 20/23/20 vs 49/53/58. Separate shape repairs from material pass.
+
+L improved front intake corners but rejected rear mounting depth. The new hatch occludes red and clear parts by up to 8 mm. Front 30.033 and rear 30.253 MAE. M changed only materials with `python tools/vehicle-v2/materials.py /tmp/t/golf.glb tools/vehicle-v2/finish-trial.json /tmp/u/golf.glb`, same K illumination and G specimen. Front 28.468, rear 27.663. Front medians for paint, tyres and wheel cover 169/169/172, 14/15/17 and 91/93/96. Retain material direction. Reject occluded lenses independently of scores.
+
+## E04n · Restore lens clearance
+
+Apply approximately 60% of L mounting correction, preserving clearance at z=0.60, y=0.84. Bake the successful PBR settings into the authoring materials and raise tyre brightness slightly. Close the high handle artefact, lift the lower intake upright and check both views.

@@ -163,8 +163,8 @@ def flanks():
         base = interp(x,[(-1.77,.833),(-1.68,.852),(-1.38,.875),(-.8,.868),(.25,.875),(1.26,.871),(1.63,.86)])
         lip = base + flare*.0155
         rows.append([(x,y+.006,lip-.055),(x,y,lip-.004),(x,y,lip),(x,y+.032,lip),
-                     (x,y+.046,base+.005),(x,y+.064,base-.002),(x,y+.48*(h-y),base-.008),
-                     (x,h-.12,base+.002),(x,h-.089,base),(x,h-.076,base-.002),
+                     (x,y+.046,base+.005),(x,y+.064,base-.002),(x,y+.48*(h-y),base-.006),
+                     (x,h-.138,base-.003),(x,h-.096,base-.003),(x,h-.076,base-.007),
                      (x,h-.063,base-.015),(x,h-.034,w+.014),(x,h,w)])
     for axle in [-1.3485,1.2295]:
         arch = [r for r in rows if abs(r[1][0]-axle)<.366]
@@ -401,10 +401,10 @@ def nose():
             patch(name,net,[1,0,.5],mat)
     emblem(2.07,.665,.075)
     rim = [(2.0995,.411,0),(2.092,.414,.18),(2.07,.407,.37),(2.041,.406,.445),
-           (1.984,.409,.54),(1.905,.41,.648),(1.842,.411,.708),
+           (1.984,.409,.54),(1.905,.41,.648),(1.865,.411,.691),
            (1.779,.411,.79),(1.697,.411,.85),(1.63,.411,.864)]
     lower = [(2.082,.249,0),(2.071,.249,.18),(2.042,.248,.356),(2.015,.247,.433),
-             (1.963,.246,.525),(1.898,.264,.621),(1.864,.288,.673),
+             (1.963,.246,.525),(1.898,.264,.621),(1.876,.288,.65),
              (1.766,.275,.788),(1.688,.271,.841),(1.63,.267,.86)]
     crown = np.array(heel)*.76+np.array(rim)*.24
     crown[:,0] += [.009,.009,.008,.009,.01,.01,.012,.01,.004,0]
@@ -414,16 +414,29 @@ def nose():
             x,y,z=curve[i]
             curve[i]=(x+dist,y,z+dist*.39)
     patch('Bumper', [heel,crown,rim],[1,0,.5])
-    for name,a,b,mat in [('Intake',0,7,black),('Bumper ends',6,10,white)]:
-        if name == 'Intake':
-            louvres(name,rim[:7],lower[:7],4)
-        else:
-            patch(name,[row[a:b] for row in [rim,lower]],[1,0,.5],mat)
+    # Rounded side termination with a rolled paint return into the intake.
+    upper_end,lower_end = np.array(rim[6:]),np.array(lower[6:])
+    end_rows = []
+    for f,bump in [(0,0),(.035,.015),(.14,.022),(.43,.018),(.76,.011),(.93,.007),(1,0)]:
+        row = upper_end*(1-f)+lower_end*f
+        row[0,2] += bump
+        row[0,0] -= bump*.78
+        row[0,:2] += [0,-.016*math.sin(f*math.pi)]
+        end_rows.append(row)
+    patch('Bumper ends',end_rows,[1,0,.5],white)
+    patch('Intake surround',[[r[0]+v for v in [[.004,0,.004],[.004,0,0],[-.001,0,-.005],[-.022,0,-.012]]]
+                            for r in end_rows],[1,0,-.3],white)
+    louvres('Intake',rim[:7],lower[:7],4)
+    patch('Intake seal',[[r[0]-[.016,0,.055],r[0]-[.015,0,.002]] for r in end_rows],[1,0,.5],black)
+    centre = np.array([2.065,.328,.425])
+    patch('Intake upright',[[centre+[d,y,z] for z in [-.016,-.012,.012,.016]]
+                                  for d,y in [(.01,.08),(.005,.065),(-.008,-.059),(-.011,-.084)]],[1,0,.4],graphite)
     edge = np.array(lower)
     edge[:,1] = [.189,.189,.201,.207,.204,.205,.212,.219,.226,.237]
     edge[:,0] -= [.018,.018,.015,.015,.015,.01,.008,.007,.005,0]
     fold = np.array([(.015,.006,0)]*9+[(0,0,0)])
     patch('Chin', [lower,edge,edge-fold,edge-fold*2],[1,-1,.2])
+    patch('Intake ledge',[np.array(lower[:7])+d for d in [[-.022,.006,0],[.004,.006,0],[.007,-.001,0],[-.002,-.008,0]]],[1,1,.3])
     patch('Bonnet corner', [[(.741,.919,.813),(.794,.934,.799),(.856,.955,.772),(.882,.977,.762)],
                             [(.755,.949,.806),(.764,.964,.8),(.843,.975,.767),(.882,.977,.762)]],[0,1,1])
 
@@ -437,7 +450,7 @@ def stern(edge):
         h = max(.625,y)
         centre = interp(h,[(.625,-2.022),(.69,-2.026),(.9,-2.007),(1.048,-1.958)])
         taper = np.clip((h-.68)/.12,0,1)
-        hatch.append([(centre,h,0),(centre+.02+.028*taper,h,.392),(centre+.09+.081*taper,h,.71),point])
+        hatch.append([(centre,h,0),(centre+.004-.012*taper,h,.392),(centre+.06+.052*taper,h,.71),point])
     patch('Tailgate',hatch,[-1,0,.25])
     ruby = finish('red acrylic',(.27,.001,.002),.088,.21)
     dark_red = finish('lamp gasket',(.025,.001,.002),.173,.22)
@@ -455,7 +468,7 @@ def stern(edge):
     normal = [-1,0,.66]
     ring = np.concatenate((upper,foot[::-1]))
     offset = np.concatenate((facing,facing[::-1]))
-    patch('Lamp seat',[ring-offset*.002,ring-offset*.012,ring-offset*.057],
+    patch('Lamp seat',[ring-offset*.002,ring-offset*.012,ring-offset*.035],
           normal,dark_red,loop=True)
     for name,u,v,mat in [('Stop lamp', upper,divide,ruby),('Clear strip',divide,foot,clear)]:
         patch(name,[u,(u+v)*.5+facing*.013,v],normal,mat)
@@ -468,11 +481,11 @@ def stern(edge):
         revolve('Tail reflector',c,yaw,[(.001,.004),(.6*r,.006),(.88*r,.005),(.95*r,.008),(r,.006),(r,-.009)],red)
         for rr in [.36,.54,.82]:
             revolve('Tail flute',c,yaw,[(r*rr,.003),(r*rr+.001,.008),(r*rr+.002,.005)],ruby,segments=28,level=0)
-    for i in range(1,8):
+    for i in range(1,7):
         for u in [.15,.4,.65,.9]:
             base = [(row[i-1]*(1-u)+row[i]*u) for row in (divide,foot)]
             n = facing[i-1]*(1-u)+facing[i]*u
-            patch('Prism',[[p+n*.002,p+n*.009,p+n*.002+[.001,0,.002]] for p in base],normal,chrome,level=0)
+            patch('Prism',[[p+n*.002,p+n*.006,p+n*.002+[.001,0,.002]] for p in base],normal,chrome,level=0)
     path = [upper[3],(upper[3]+divide[3])*.5+.014*facing[3],divide[3],foot[3]]
     patch('Lens division',[np.array(path)+[-.006,0,z] for z in [-.007,.007]],normal,dark_red)
     patch('Centre brake light',[[(-1.654,1.418,0),(-1.654,1.418,.135),(-1.65,1.409,.189)],
@@ -490,9 +503,10 @@ def stern(edge):
     patch('Rear bumper',bumper,[-1,0,.5])
     base = np.array(bumper[-4:])[:,:7]
     base[:,:,0] -= .008
-    base[:,-1,2] -= [.091,.005,-.026,-.028]
-    base[:,-1,0] -= [.001,.014,.03,.057]
+    base[:,-1,2] -= [.101,.048,.043,.028]
+    base[:,-1,0] += [.018,.021,.018,.009]
     patch('Rear apron',base,[-1,0,0],graphite)
+    patch('Apron return',[base[-1],base[-1]+[.015,.001,0],base[-1]+[.15,.017,0]],[-1,-1,0],graphite)
     patch('Wiper arm',[[(-1.926,1.126,0),(-1.931,1.146,0),(-1.932,1.154,0)],
                         [(-1.926,1.129,.037),(-1.929,1.151,.037),(-1.927,1.158,.037)],
                         [(-1.907,1.132,.192),(-1.91,1.146,.192),(-1.909,1.15,.192)],
@@ -518,6 +532,8 @@ def fittings():
             patch(name,rows,[0,0,1],mat,loop=True)
     ink = finish('plate lettering',(.005,.016,.071),.4)
     ivory = finish('plate enamel',(.71,.655,.543),.4)
+    from mathutils.bvhtree import BVHTree
+    tree = BVHTree.FromObject(bpy.data.objects['Tailgate'],bpy.context.evaluated_depsgraph_get())
     for mark,x,y,z in [('GOLF',-1.973,.759,-.496),('TSI',-1.985,.763,.51)]:
         bpy.ops.object.text_add(location=(x,-z,y),rotation=(math.pi/2,0,-math.pi/2))
         ob = bpy.context.object
@@ -532,6 +548,14 @@ def fittings():
         ob.data.materials.append(chrome)
         bpy.ops.object.convert(target='MESH')
         ob.name = 'Model lettering'
+        matrix = ob.matrix_world
+        inv = matrix.inverted()
+        for vertex in ob.data.vertices:
+            p = matrix@vertex.co
+            hit = tree.ray_cast((-3,p.y,p.z),(1,0,0))[0]
+            if hit:
+                p.x = hit.x + (p.x-x)-.002
+                vertex.co = inv@p
     for direction,x,y in [(1,2.102,.469),(-1,-2.055,.508)]:
         for name,offset,w,h,mat in [('Plate carrier',-.01,.397,.143,black),('Registration plate',.003,.367,.104,ivory)]:
             bpy.ops.mesh.primitive_cube_add(size=1,location=(x+offset*direction,0,y))

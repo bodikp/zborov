@@ -1,0 +1,6 @@
+{
+ "tyre":{"pbr":{"baseColorFactor":[0.003,0.0027,0.0023,1],"roughnessFactor":0.76},"KHR_materials_specular":{"specularFactor":0.13}},
+ "alloy":{"pbr":{"baseColorFactor":[0.17,0.155,0.134,1],"roughnessFactor":0.33}},
+ "enamel":{"pbr":{"baseColorFactor":[0.414,0.367,0.318,1],"roughnessFactor":0.225},"KHR_materials_clearcoat":{"clearcoatFactor":0.42,"clearcoatRoughnessFactor":0.11}},
+ "glazing":{"pbr":{"baseColorFactor":[0.49,0.543,0.508,1]},"KHR_materials_ior":{"ior":1.44}}
+}
