@@ -108,14 +108,34 @@ export function garage(stage,key,view,settings){
       scene.environment=sky;scene.environmentIntensity=.79;render();
     });
   }
-  function paint(){
+  const fractions=new Map();
+  let last;
+  function paint(now){
     raf=0;
+    const dt=Math.max(0,(now-(last??now))/1000);
+    last=now;
+    for(const [action,value] of fractions){
+      const end=settings[action]?1:0;
+      if(value===end)continue;
+      const t=value+Math.sign(end-value)*Math.min(Math.abs(end-value),dt/.68);
+      fractions.set(action,t);
+      kit.set(action,t*t*(3-2*t));
+      if(t!==end)render();
+    }
     if(renderer)present(renderer,scene,camera);else software(root,camera);
   }
   function render(){if(!closed&&!raf)raf=requestAnimationFrame(paint)}
   function apply(){
-    kit.finish(settings.finish,settings.dirt);
-    for(const action of kit.actions)kit.set(action,settings[action]?1:0);
+    kit.finish(settings.finish,settings.dirt,settings);
+    last=performance.now();
+    for(const action of kit.actions){
+      const open=settings[action]?1:0;
+      const ease=/door|hatch|bonnet|boot/i.test(action)&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(!ease||!fractions.has(action)){
+        kit.set(action,open);
+        if(ease)fractions.set(action,open);
+      }
+    }
     render();
   }
   function reset(){
@@ -134,6 +154,13 @@ export function garage(stage,key,view,settings){
       camera.position.copy(orbit.target);
       camera.position.x=coach?size.x*.31:(spec?.type==='van'?.14:-.036)*size.x;
       camera.position.y+=.04;
+      // Frame the dashboard through the gap between the two front seats.
+      if(['hatch','estate','suv'].includes(spec?.type)){
+        orbit.target.set(size.x*.132,size.y*.52,-.052*size.z);
+        camera.position.set(-size.x*.062,size.y*.81,.014*size.z);
+        camera.fov=Math.min(94,Math.max(66,78/a));
+        camera.updateProjectionMatrix();
+      }
     }
     orbit.update();render();
   }
@@ -149,30 +176,50 @@ export function garage(stage,key,view,settings){
   }
   const observer=new ResizeObserver(resize);observer.observe(stage);
   orbit.addEventListener('change',render);resize();apply();
-  return {reset,apply,actions:kit.actions,software:!!software,dispose(){
+  return {reset,apply,actions:kit.actions,factory:kit.factory,software:!!software,dispose(){
     closed=true;observer.disconnect();cancelAnimationFrame(raf);orbit.dispose();
     root.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose()});
     ground?.removeFromParent();ground?.material.map?.dispose();ground?.geometry.dispose();ground?.material.dispose();light.shadow.dispose();scene.environment?.dispose();
     renderer?.dispose();renderer?.forceContextLoss();canvas.remove();
   }};
 }
-export function garagePanel(node,key,settings,actions,changed,tr){
+export function garagePanel(node,key,settings,actions,changed,tr,factory={}){
   const add=(parent,tag,text)=>{const n=document.createElement(tag);n.textContent=text;parent.append(n);return n};
   const box=add(node,'div','');box.className='garage';
   add(box,'strong',tr('Vehicle finish','Povrch vozidla'));
   const colors=add(box,'div','');colors.className='swatches';
   const pal=finishes(key);
+  const custom={};
   const name=add(box,'small',pal[settings.finish].name);
   pal.forEach(({hex,name:title},i)=>{
     const button=add(colors,'button','');
     button.title=title;button.setAttribute('aria-label',title);
     button.style.background='#'+hex.toString(16).padStart(6,'0');
-    button.setAttribute('aria-pressed',settings.finish===i);
+    button.setAttribute('aria-pressed',!settings.paint&&settings.finish===i);
     button.onclick=()=>{
       settings.finish=i;name.textContent=title;
+      delete settings.paint;
+      if(custom.paint)custom.paint.value='#'+hex.toString(16).padStart(6,'0');
       [...colors.children].forEach((n,j)=>n.setAttribute('aria-pressed',i===j));changed();
     };
   });
+  const chosen=tr('Custom','Vlastná');
+  if(settings.paint)name.textContent=chosen;
+  for(const [key,title] of [['paint',tr('Body colour','Farba karosérie')],['trim',tr('Upholstery','Čalúnenie')]]){
+    if(!factory[key])continue;
+    const input=add(add(box,'label',title),'input','');
+    custom[key]=input;
+    input.type='color';
+    input.value=settings[key]??(key==='paint'?'#'+pal[settings.finish].hex.toString(16).padStart(6,'0'):factory[key]);
+    input.oninput=()=>{
+      settings[key]=input.value;
+      if(key==='paint'){
+        name.textContent=chosen;
+        for(const n of colors.children)n.setAttribute('aria-pressed','false');
+      }
+      changed();
+    };
+  }
   const label=add(box,'label',tr('Weathering','Opotrebenie'));
   const slider=add(label,'input','');Object.assign(slider,{type:'range',min:0,max:1,step:.05,value:settings.dirt});
   slider.oninput=()=>{settings.dirt=+slider.value;changed()};
@@ -188,6 +235,8 @@ export function garagePanel(node,key,settings,actions,changed,tr){
   const reset=add(box,'button',tr('Restore factory settings','Obnoviť nastavenia'));
   reset.onclick=()=>{
     for(const a of actions)settings[a]=false;
+    delete settings.trim;
+    if(custom.trim)custom.trim.value=factory.trim;
     settings.finish=settings.dirt=0;slider.value='0';
     for(const b of toggles.children)b.setAttribute('aria-pressed','false');
     colors.firstChild.click();

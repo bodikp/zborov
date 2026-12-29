@@ -150,7 +150,7 @@ async function addVehicle([key,name,s,x,z]){
   plane(pad,144*s,78*s,0,asphalt);
 
   const path=course(s),car=rig(key,path);
-  if(key===selected[0])car.kit.finish(Math.min(5,Math.max(0,Number(params.get('finish'))||0)),Number(params.get('dirt'))||0);
+  if(key===selected[0])car.kit.finish(Math.min(5,Math.max(0,Number(params.get('finish'))||0)),Number(params.get('dirt'))||0,{paint:params.get('paint'),trim:params.get('trim')});
   pad.add(car.root);
   const contact=plane(car.root,car.length*1.4,car.length*.6,.012,
     new T.MeshBasicMaterial({map:shadow,transparent:true,depthWrite:false}));

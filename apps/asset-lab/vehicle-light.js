@@ -13,14 +13,14 @@ export async function streetLight(){
 
 // The shadow map captures the sun. This separate mask represents diffuse
 // skylight occlusion under a stationary chassis and each tyre contact.
-export function contactShadow(root,key){
+export function contactShadow(root,key,offset=0){
   const wheels=new Map();
-  for(const mesh of root.children){
+  root.traverse(mesh=>{
     const id=mesh.userData.joint;
-    if(!id?.startsWith('wheel:'))continue;
+    if(!id?.startsWith('wheel:'))return;
     const [,x,r,z]=id.split(':').map(Number);
-    wheels.set(id,{x,r,z});
-  }
+    wheels.set(id,{x:x+offset,r,z});
+  });
   if(wheels.size<2)return;
   const contacts=[...wheels.values()];
   const x0=Math.min(...contacts.map(w=>w.x)),x1=Math.max(...contacts.map(w=>w.x));
@@ -54,6 +54,7 @@ export function contactShadow(root,key){
   plane.position.set(mid,0,0);
   plane.renderOrder=-1;
   root.add(plane);
+  return plane;
 }
 
 // Keep the same shadow extent and tyre contacts in the garage and photo views.
@@ -99,7 +100,7 @@ export function vehicleGround(scene,renderer,light,root,key,size,render){
 }
 
 export function streetGlass(root,key,sky){
-  if(!sky?.isDataTexture||!['ro','octavia'].includes(key))return;
+  if(!sky?.isDataTexture||!['ro','octavia','golf'].includes(key))return;
   const seen=new Set();
   root.traverse(o=>{
     const m=o.material;

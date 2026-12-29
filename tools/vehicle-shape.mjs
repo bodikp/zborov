@@ -4,17 +4,28 @@ import {Box3,Vector3} from 'three';
 import {createCanvas} from '@napi-rs/canvas';
 import {mkdirSync,writeFileSync,readFileSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
-import {keys} from '../assets/vehicles/types.js';
+import {bodyOffsets} from '../assets/vehicles/body-offsets.js';
+import {types,keys} from '../assets/vehicles/types.js';
 import {vehicle} from '../assets/vehicles/transport.js';
 import {setVehiclePose} from '../assets/vehicles/options.js';
 import {projectPoint} from '../apps/asset-lab/photo-fit.js';
 
-const [folder,...selection]=process.argv.slice(2);
+const args=process.argv.slice(2);
+const depthExport=args[0]==='--depth';
+if(depthExport)args.shift();
+const baseline=args[0]==='--base';
+if(baseline)args.shift();
+const override=args[0]==='--cage'?args.splice(0,2)[1]:null;
+const [folder,...selection]=args;
+if(override&&selection.length!==1)throw Error('Specify one vehicle for --cage');
+if(override)bodyOffsets[selection[0]]=JSON.parse(readFileSync(override));
+if(baseline)for(const key of Object.keys(bodyOffsets))delete bodyOffsets[key];
 mkdirSync(folder,{recursive:true});
+if(depthExport)writeFileSync(join(folder,'spec.json'),JSON.stringify(types));
 const point=new Vector3();
 
 // Depth test at pixel centres. Draw both sides of thin sheets and glass.
-function raster(body,width,height,project){
+function raster(body,width,height,project,output){
   const depth=new Float32Array(width*height).fill(-Infinity);
   const ids=new Uint8Array(width*height);
   function triangle(a,b,c){
@@ -42,6 +53,7 @@ function raster(body,width,height,project){
     const at=i=>vertices[idx?idx.getX(i):i];
     for(let i=0;i<(idx?.count??p.count);i+=3)triangle(at(i),at(i+1),at(i+2));
   });
+  if(output)writeFileSync(output,depth);
   const canvas=createCanvas(width,height),ctx=canvas.getContext('2d');
   const pixels=ctx.createImageData(width,height);
   const colors=[[0,0,0,0],[40,74,73,255],[155,203,201,255],[27,38,44,255]];
@@ -83,10 +95,13 @@ for(const key of selection.length?selection:keys){
     const root=v.actions?vehicle(key,true):body;
     setVehiclePose(root,v.actions);
     const eye=new Vector3(...v.pose);
+    const [,,,yaw,pitch]=v.pose.map(x=>x*Math.PI/180);
+    const direction=new Vector3(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch));
     const mask=raster(root,v.width*2,v.height*2,p=>{
       const q=projectPoint(v.pose,p.toArray(),v.width,v.width/v.height,1,v.shiftX);
-      return [2*q[0],2*q[1],-p.distanceToSquared(eye)];
-    });
+      // Inverse lens depth interpolates linearly in the image plane.
+      return [2*q[0],2*q[1],1/p.sub(eye).dot(direction)];
+    },depthExport?join(folder,key+'-'+id+'.f32'):null);
     writeFileSync(join(folder,key+'-'+id+'.png'),mask.toBuffer('image/png'));
   }
 }

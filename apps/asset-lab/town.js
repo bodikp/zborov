@@ -37,6 +37,7 @@ function init(){
   target.value=String(Math.max(0,subjects.findIndex(c=>c.key===requested)));
   if(requested){
     const chosen=subjects[+target.value];
+    chosen.custom={paint:params.get('paint'),trim:params.get('trim')};
     chosen.style=Math.max(0,Math.min(5,Math.floor(+params.get('finish')||0)));
   }
   $('count').textContent=sim.cars.length+' on road · '+sim.lots.length+' parked';

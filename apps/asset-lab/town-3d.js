@@ -1,3 +1,4 @@
+import {contactShadow} from './vehicle-light.js';
 import {sunSky,displaySize,createRenderer,present} from './rendering.js';
 import * as T from 'three';
 import {urbanSky} from './urban-sky.js';
@@ -91,13 +92,16 @@ export async function town3D(context,base,year){
     for(const obj of live.values())scene.remove(obj.root);
     live.clear();
   }
+  // Cache one contact mask per model. The moving rig is centred on its
+  // rear axle, whereas the stored wheel coordinates use the body origin.
+  const shadows=new Map();
   function detailed(c,p,selected,dt,night){
     let obj=live.get(c);
     if(!obj){
       // Only the selected vehicle needs independently posed parts.
       if(selected){
         obj=rig(c.key,track);
-        obj.kit.finish(c.style,.12);
+        obj.kit.finish(c.style,.12,c.custom);
       }else{
         if(!sources.has(c.key))sources.set(c.key,rig(c.key,track));
         const source=sources.get(c.key);
@@ -108,6 +112,14 @@ export async function town3D(context,base,year){
             child.material.color.setHex(finishes(c.key)[c.style].hex);
           }
         });
+      }
+      if(shadows.has(c.key)){
+        const mask=shadows.get(c.key);
+        if(mask)obj.root.add(mask.clone());
+      }else{
+        const mask=contactShadow(obj.root,c.key,-obj.rear);
+        if(mask)mask.position.y=.012;
+        shadows.set(c.key,mask);
       }
       if(c.horse&&horse){
         const animal=clone(horse.scene);animal.rotation.y=Math.PI/2;
@@ -179,10 +191,13 @@ export async function town3D(context,base,year){
         dummy.rotation.y=-p.a;dummy.scale.set(a,b,d);dummy.updateMatrix();
         units.setMatrixAt(i,dummy.matrix);units.setColorAt(i++,new T.Color(col));
       };
-      part(0,.016,0,length,.017,width*.92,0x47433d);
       if(selected||Math.hypot(camera.position.x-p.x,camera.position.z-p.z,camera.position.y)<24){
-        detailed(c,p,selected,dt,night);shown.add(c);return;
+        detailed(c,p,selected,dt,night);shown.add(c);
+        if(shadows.get(c.key))return;
+        part(0,.016,0,length,.017,width*.92,0x47433d);
+        return;
       }
+      part(0,.016,0,length,.017,width*.92,0x47433d);
       part(0,h*.39,0,length,h*.48,width,color);
       part(-length*.097,h*.79,0,length*.684,h*.346,width*.91,0x405362);
       part(-length*.097,h*.963,0,length*.684,.094,width*.92,color);

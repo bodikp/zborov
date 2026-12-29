@@ -1,16 +1,16 @@
 ---
-revision: db90662b
+revision: null
 achieved:
   accuracy: null
   realism: null
   coverage: null
 comparisons:
-  - {camera: front, renderer: cycles, accuracy: 2, realism: 1}
-  - {camera: front, renderer: webgl, accuracy: 2, realism: 1}
-  - {camera: rear, renderer: cycles, accuracy: 2, realism: 1}
-  - {camera: rear, renderer: webgl, accuracy: 2, realism: 1}
-  - {camera: profile, renderer: cycles, accuracy: 2, realism: 1}
-  - {camera: profile, renderer: webgl, accuracy: 2, realism: 1}
+  - {camera: front, renderer: cycles, accuracy: null, realism: null}
+  - {camera: front, renderer: webgl, accuracy: null, realism: null}
+  - {camera: rear, renderer: cycles, accuracy: null, realism: null}
+  - {camera: rear, renderer: webgl, accuracy: null, realism: null}
+  - {camera: profile, renderer: cycles, accuracy: null, realism: null}
+  - {camera: profile, renderer: webgl, accuracy: null, realism: null}
 ---
 
 # Volkswagen Golf VI
@@ -19,7 +19,11 @@ comparisons:
 
 Compare the rounded headlight ends, narrow horizontal grille and wide red rear clusters. Use the ordinary 4199 mm body, excluding the longer GTI.
 
-## Five-door reconstruction
+## Depth-assisted body trial
+
+The [fitting experiment](../../../../tools/vehicle-depth.md) compares the same manually reshaped shell with three displacement fields. The current body uses front depth plus the front and rear photo outlines. The Rome profile informed manual modeling and was excluded from solving the displacement field. Sampled gaps are 8.36 px in front, 11.12 px at the rear and 8.81 px in profile. The roof still projects low in the rear photograph. The left-side cabin, upholstery choices and local plate are illustrative. The lamp facets incorporate intensity samples from the two public-domain images. The current build has no new independent scores.
+
+## Earlier five-door reconstruction at db90662b
 
 The two obliques show the right side of the same white 77TSI. The grey Rome car checks five-door proportions only. The camera fits use wheel centres and bounds, plus the horizontal badge position on the white car. Their mean residuals of 2.5, 2.3 and 2.2 pixels describe registration.
 

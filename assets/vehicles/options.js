@@ -61,18 +61,27 @@ export function equipment(body){
     if(light){lights.set(light[0],m);add(light[0],t=>m.emissive.setHex(light[1]).multiplyScalar(t*1.5))}
   }
   function set(label,t){for(const fn of actions.get(label)??[])fn(t)}
-  function finish(i=0,dirt=0){
+  const factory={};
+  for(const m of materials){
+    if(m.name==='upholstery')factory.trim='#'+m.color.getHexString();
+    if(m.name==='enamel')factory.paint='#'+m.color.getHexString();
+  }
+  const colour=s=>typeof s==='string'&&/^#[0-9a-f]{6}$/i.test(s);
+  function finish(i=0,dirt=0,custom={}){
+    for(const m of materials)if(m.name==='upholstery')
+      m.color.set(colour(custom.trim)?custom.trim:factory.trim);
     const pal=finishes(key),tone=new T.Color(pal[i]?.hex??pal[0].hex);
     for(const [m,orig,rough] of paint){
       m.color.copy(orig);
       if(i&&['enamel','ash'].includes(m.name))m.color.copy(tone).multiplyScalar(m.name==='ash'?orig.r/.32:1);
+      if(m.name==='enamel'&&colour(custom.paint))m.color.set(custom.paint);
       if(i&&m.name==='ivory')m.color.setHex([0,0xe2d7b8,0x5c7876,0xf6dec0,0xc4c6bd,0xe8e4d4][i]);
       m.color.lerp(new T.Color(0x967654),dirt*.32);
       m.roughness=rough+(.92-rough)*dirt;
     }
   }
   set('Load',0);
-  return {actions:[...actions.keys()],set,finish};
+  return {actions:[...actions.keys()],set,finish,factory};
 }
 
 // A registered photograph can freeze existing controls at a known pose.

@@ -277,7 +277,7 @@ async function library(){
             try{localStorage.setItem('lab-'+current.id,JSON.stringify(settings))}catch{}
             const pre=panel.querySelector('.recipe pre');
             if(pre)pre.textContent=JSON.stringify({...selection,vehicle:settings},null,2);
-          },tr);
+          },tr,preview.factory);
         };
         garageControls();
         button($('tools'),tr('Reset view','Obnoviť pohľad'),()=>preview.reset());
@@ -295,7 +295,8 @@ async function library(){
       frame.title=title(current)+' · '+modes[view][sk?1:0];
       const key=api.get(current.id).entry.key;
       const path=view==='street'?'town.html?year='+current.era+'&':'driving.html?';
-      frame.src=path+'embedded=asset&vehicle='+encodeURIComponent(key)+'&finish='+settings.finish+'&dirt='+settings.dirt+tr('','&lang=sk');
+      frame.src=path+'embedded=asset&vehicle='+encodeURIComponent(key)+'&finish='+settings.finish+'&dirt='+settings.dirt+
+        ['paint','trim'].filter(k=>settings[k]).map(k=>'&'+k+'='+encodeURIComponent(settings[k])).join('')+tr('','&lang=sk');
       if(view==='street')link($('tools'),tr('Full town ↗','Celé mesto ↗'),frame.src.replace('embedded=asset&',''));
       if(current.kind==='Vehicles'&&$('equipment'))tab('model');
       $('message').textContent=tr('Simulated motion · No operators or draft animals','Simulovaný pohyb · Bez vodičov a záprahu');

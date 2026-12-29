@@ -2,7 +2,7 @@
 
 [Explore in the Lab](https://zborov-lab.bodikp.chatgpt.site/reviews.html)
 
-**291 assets** · **58 meet all goals** · **103 of 103 matched cameras scored** (103 WebGL, 76 Cycles)
+**291 assets** · **58 meet all goals** · **100 of 103 matched cameras scored** (100 WebGL, 73 Cycles)
 
 [Activities](#activities) · [Animals](#animals) · [Buildings](#buildings) · [Components](#components) · [Infrastructure](#infrastructure) · [Landmarks](#landmarks) · [Materials](#materials) · [Objects](#objects) · [People](#people) · [Vegetation](#vegetation) · [Camera scores](#camera-scores)
 
@@ -307,7 +307,7 @@ The [tree catalogue](assets/vegetation/trees/README.md) lists **108 presets** ac
 | Examples | [Tatra 111](assets/object/vehicle/tatra/review.md)<br>[`object.vehicle.tatra`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.tatra) | [1955](assets/object/vehicle/tatra/brief.md) | [3 · 0 · 0](assets/object/vehicle/tatra/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Examples | [Timber wagon](assets/object/vehicle/timber/review.md)<br>[`object.vehicle.timber`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.timber) | [1910](assets/object/vehicle/timber/brief.md) | [2 · 0 · 0](assets/object/vehicle/timber/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Examples | [Two-wheel horse cart](assets/object/vehicle/gig/review.md)<br>[`object.vehicle.gig`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.gig) | [1910](assets/object/vehicle/gig/brief.md) | [1 · 0 · 0](assets/object/vehicle/gig/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
-| Examples | [Volkswagen Golf VI](assets/object/vehicle/golf/review.md)<br>[`object.vehicle.golf`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.golf) | [2026](assets/object/vehicle/golf/brief.md) | [5 · 3 · 3](assets/object/vehicle/golf/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
+| Examples | [Volkswagen Golf VI](assets/object/vehicle/golf/review.md)<br>[`object.vehicle.golf`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.golf) | [2026](assets/object/vehicle/golf/brief.md) | [5 · 3 · 0](assets/object/vehicle/golf/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Examples | [Volkswagen Transporter T5](assets/object/vehicle/t5/review.md)<br>[`object.vehicle.t5`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.t5) | [2026](assets/object/vehicle/t5/brief.md) | [2 · 0 · 0](assets/object/vehicle/t5/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Examples | [Zetor 25](assets/object/vehicle/z25/review.md)<br>[`object.vehicle.z25`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.z25) | [1955](assets/object/vehicle/z25/brief.md) | [1 · 0 · 0](assets/object/vehicle/z25/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
 | Examples | [Zetor Proxima](assets/object/vehicle/proxima/review.md)<br>[`object.vehicle.proxima`](https://zborov-lab.bodikp.chatgpt.site/reviews.html?open=object.vehicle.proxima) | [2026](assets/object/vehicle/proxima/brief.md) | [2 · 0 · 0](assets/object/vehicle/proxima/evidence.json) | ⚪ — | 3 | ⚪ — | 3 | ⚪ — | 3 |
@@ -534,9 +534,9 @@ Open a camera in the Lab or follow the source ID to its evidence selection. Each
 
 | Camera | Source | WebGL A · R | Cycles A · R |
 | --- | --- | --- | --- |
-| [front](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=object.vehicle.golf&view=compare&camera=front&tab=review) | [LS-GOLF-5K-01](assets/object/vehicle/golf/evidence.json) | 2 · 1 | 2 · 1 |
-| [profile](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=object.vehicle.golf&view=compare&camera=profile&tab=review) | [LS-GOLF-ROME](assets/object/vehicle/golf/evidence.json) | 2 · 1 | 2 · 1 |
-| [rear](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=object.vehicle.golf&view=compare&camera=rear&tab=review) | [LS-GOLF-5K-02](assets/object/vehicle/golf/evidence.json) | 2 · 1 | 2 · 1 |
+| [front](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=object.vehicle.golf&view=compare&camera=front&tab=review) | [LS-GOLF-5K-01](assets/object/vehicle/golf/evidence.json) | — · — | — · — |
+| [profile](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=object.vehicle.golf&view=compare&camera=profile&tab=review) | [LS-GOLF-ROME](assets/object/vehicle/golf/evidence.json) | — · — | — · — |
+| [rear](https://zborov-lab.bodikp.chatgpt.site/asset.html?id=object.vehicle.golf&view=compare&camera=rear&tab=review) | [LS-GOLF-5K-02](assets/object/vehicle/golf/evidence.json) | — · — | — · — |
 
 ---
 

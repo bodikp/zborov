@@ -1,3 +1,5 @@
+import {bodyFit} from './body-fit.js';
+import {bodyOffsets} from './body-offsets.js';
 import {golfBody} from './golf.js';
 import {coachwork} from './coachwork.js';
 import * as T from 'three';
@@ -15,12 +17,12 @@ export function buildVehicle(key,moving=false){
     const props={name,color,roughness,metalness,side:T.DoubleSide};
     if(key==='carriage'&&name==='enamel')
       return new T.MeshPhysicalMaterial({...props,clearcoat:.62,clearcoatRoughness:.252});
-    if(key==='octavia'&&name==='enamel')
+    if((key==='octavia'||key==='golf')&&name==='enamel')
       return new T.MeshPhysicalMaterial({...props,roughness:.325,metalness:.36,clearcoat:.87,clearcoatRoughness:.137});
-    if(key==='octavia'&&name==='safety glass')
+    if((key==='octavia'||key==='golf')&&name==='safety glass')
       return new T.MeshPhysicalMaterial({...props,color:0x1d303b,ior:1.52,
         clearcoat:.94,clearcoatRoughness:.038,envMapIntensity:1.38});
-    if(key==='octavia'&&name==='stop light')
+    if((key==='octavia'||key==='golf')&&name==='stop light')
       return new T.MeshPhysicalMaterial({...props,color:0xbb0915,metalness:.22,clearcoat:1,clearcoatRoughness:.063});
     return new T.MeshStandardMaterial(props);
   }
@@ -29,7 +31,7 @@ export function buildVehicle(key,moving=false){
     seat=material('upholstery',0x483f36,.85),wood=material('ash',0x996338,.83),canvas=material('canvas',0xd5c39b,.9),
     lamp=material('headlamp lens',0xe9ead8,.15),red=material('stop light',0x990d09),orange=material('indicator',0xe07618),
     gold=material('brass',0xdcad4b,.23,.69);
-  if(key==='octavia'){
+  if(key==='octavia'||key==='golf'){
     // The projector reflects the scene when the headlights are off.
     lamp.color.setHex(0x344454);
     lamp.roughness=.073;
@@ -43,7 +45,9 @@ export function buildVehicle(key,moving=false){
   if(key==='golf'){
     glass.color.setHex(0x253942);
     glass.opacity=.57;
-    paint.roughness=.31;
+    paint.roughness=.245;
+    paint.clearcoatRoughness=.085;
+    seat.color.setHex(0x25282b);
     paint.metalness=.13;
   }
   paint.map=roadFilm();
@@ -91,6 +95,7 @@ export function buildVehicle(key,moving=false){
     m.vertexColors=true;
   }
   const batches=new Map();
+  const adjust=bodyOffsets[key]&&bodyFit(types[key],bodyOffsets[key]);
   function rearLens(s,u,v,h=0){
     const side=T.MathUtils.smoothstep(u,.35,1);
     const y=.651+.226*v+.004*u-.033*side*v;
@@ -262,12 +267,22 @@ export function buildVehicle(key,moving=false){
   // wheelId is absent and the meshes are batched with the body.
   let onAxle=false;
   function part(g,m,p=[0,0,0]){
-    if(g.index)g=g.toNonIndexed();
+    // Keep shared vertices on dense fitted panels. All parts in a merged
+    // batch must agree on whether they supply an index.
+    if(key==='golf'){
+      if(!g.index)g.setIndex(Array.from({length:g.attributes.position.count},(_,i)=>i));
+    }else if(g.index)g=g.toNonIndexed();
     if(!g.attributes.normal)g.computeVertexNormals();
-    for(const attr of Object.keys(g.attributes))if(!['position','normal'].includes(attr))g.deleteAttribute(attr);
+    for(const attr of Object.keys(g.attributes))if(!['position','normal','reflectance'].includes(attr))g.deleteAttribute(attr);
     g.translate(...p);
     if(key!=='golf'&&!(key==='octavia'&&onAxle)&&!cart&&!bike&&!trailer&&!tour&&m!==tyre)corner(g);
+    if(adjust&&!onAxle)adjust(g);
     if(m!==glass)finishGeometry(g,m);
+    if(g.attributes.reflectance){
+      const {color,reflectance}=g.attributes;
+      for(let i=0;i<color.array.length;i++)color.array[i]=Math.min(1,color.array[i]*reflectance.array[i]);
+      g.deleteAttribute('reflectance');
+    }
     if(!batches.has(joint))batches.set(joint,new Map());
     const set=batches.get(joint);if(!set.has(m))set.set(m,[]);
     set.get(m).push(g);
@@ -287,7 +302,7 @@ export function buildVehicle(key,moving=false){
   }
   // Weld each patch before deriving normals. A continuous highlight makes
   // the change of section along a pressed panel visible in grazing light.
-  function surface(m,n,k,at,normal){
+  function surface(m,n,k,at,normal,tint){
     const xyz=[],indices=[];
     for(let j=0;j<=k;j++)for(let i=0;i<=n;i++){
       const a=xyz.length/3,b=a+n+1;
@@ -297,6 +312,11 @@ export function buildVehicle(key,moving=false){
     const g=new T.BufferGeometry();
     g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
     g.setIndex(indices);
+    if(tint){
+      const rgb=[];
+      for(let j=0;j<=k;j++)for(let i=0;i<=n;i++)rgb.push(...tint(i/n,j/k));
+      g.setAttribute('reflectance',new T.Float32BufferAttribute(rgb,3));
+    }
     if(normal){
       const directions=[];
       for(let i=0;i<xyz.length;i+=3)directions.push(...normal(xyz[i],xyz[i+1]).normalize().toArray());
@@ -316,8 +336,7 @@ export function buildVehicle(key,moving=false){
     part(new T.TubeGeometry(new T.CatmullRomCurve3(pts),32,r,8),m);
   }
   // Illustrative district-format mark, independent of source-car identities.
-  function estatePlate(s){
-    const x=s>0?l+.039:-l+.013,y=s>0?.511:.694,h=s>0?.154:.109;
+  function estatePlate(s,x=s>0?l+.039:-l+.013,y=s>0?.511:.694,h=s>0?.154:.109){
     const plate=material('reflective plate',0xe8e8db,.39,.12);
     const blue=material('plate band',0x183b80,.385,.11);
     box(x,y,0,.014,h,.511,plate);
@@ -339,6 +358,7 @@ export function buildVehicle(key,moving=false){
   const tandem=key==='tatra'||key==='tgs';
   const axles=B?[[f,r],[b,R]]:[[b,R]];
   if(tandem)axles.push([b-1.33,R]);
+  const satin=key==='golf'?material('satin wheel cover',0xb1b3b4,.36,.52):null;
   onAxle=true;
   for(const [x,a] of axles){
     const width=bike?.085:cart?.065:tractor?a*.56:truck||bus?.285:.202;
@@ -437,7 +457,25 @@ export function buildVehicle(key,moving=false){
         disc(a*.645,.034,off,bright);disc(a*.58,.036,off+.005,tractor?paint:black);
         ring(a*.609,.011,off+.021,steel);
         const heavy=tractor||truck||bus||trailer;
-        const count=van?12:classic||bus||truck?8:key==='golf'?10:5;
+        const count=van?12:classic||bus||truck?8:key==='golf'?0:5;
+        if(key==='golf'){
+          const rim=satin;
+          for(let j=0;j<20;j++){
+            const angle=j*pi/10;
+            surface(rim,8,8,(u,v)=>{
+              const r=.052+v*.141,t=angle+(u-.5)*(.289-.123*v-.048*Math.sin(v*pi));
+              const face=off+.03+.012*(1-v*v)-.006*(2*u-1)**4;
+              return [x+r*Math.cos(t),a+r*Math.sin(t),z+s*face];
+            });
+          }
+          disc(.06,.022,off+.034,rim);
+          disc(.036,.008,off+.046,black);
+          ring(.034,.003,off+.05,bright);
+          for(const t of sides){
+            const line=(p,q)=>rod([x+p[0]*t,a+p[1],z+s*(off+.052)],[x+q[0]*t,a+q[1],z+s*(off+.052)],.002,bright,6);
+            line([.014,.027],[0,.001]);line([.025,.016],[.012,-.024]);line([.012,-.024],[0,-.002]);
+          }
+        }
         for(let i=0;i<count;i++){
           const u=i*2*pi/count;
           if(!heavy)for(const e of [-.095,.095])rod([x,a,z+s*(off+.024)],
@@ -462,7 +500,7 @@ export function buildVehicle(key,moving=false){
             const u=i*pi/4,X=x+.265*a*Math.cos(u),Y=a+.265*a*Math.sin(u);
             rod([X,Y,z+s*(off+.087)],[X,Y,z+s*(off+.119)],.018,black,6);
           }
-        }else disc(a*(classic?.47:.24),.046,off+.032,bright);
+        }else if(key!=='golf')disc(a*(classic?.47:.24),.046,off+.032,bright);
         if(tractor)for(const edge of sides)ring(a*.939,a*.061,edge*width*.269,tyre);
         if(tractor)for(let j=0;j<32;j++){
           const u=j*pi/16;
@@ -1050,7 +1088,7 @@ export function buildVehicle(key,moving=false){
     for(const y of [1.344,H-.027])rod([toe,y,-.513],[toe,y,.513],.024,gold);
     part(new T.TorusGeometry(.308,.056,10,36).rotateY(pi/2),tyre,[-1.804,.823,0]);
   }else if(key==='golf'){
-    golfBody({surface,box,oval,rod,action,release:()=>{joint=''},chair,steering,
+    golfBody({estatePlate,material,surface,box,oval,rod,action,release:()=>{joint=''},chair,steering,
       paint,glass,black,bright,steel,lamp,red,orange,canvas,seat,f,b,r});
   }else car();
 
