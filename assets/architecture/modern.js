@@ -86,7 +86,7 @@ export function buildModern(batch,h,{point=(...v)=>v,floor=-.18,height}={}){
   const long=end?d:w,across=end?w:d;
   const rise=min(4.45,across/2*p.pitch);
   const style={skirt:p.plinth?.key,sash:p.sash,wall:p.wall,color:h.wallTone,base:p.base,foot:p.plinth?.color??(p.study==='eaves'?0x704638:0x968475),
-    trim:p.blinds?0xc6a080:trim,frame:p.frame,doubleGlazed:doubleGlazed(h),detail:true,transom:p.transom,seed:h.id};
+    surround:p.surround,trim:p.surround==='plain'?h.wallTone:p.blinds?0xc6a080:trim,frame:p.frame,doubleGlazed:doubleGlazed(h),detail:true,transom:p.transom,seed:h.id};
   const endStyle={...style};
   if(p.loftFinish==='boards')Object.assign(endStyle,{wall:'upright',color:0x664937});
   if(p.loftFinish==='contrast')Object.assign(endStyle,{wall:'roughcast',color:0xae7962});

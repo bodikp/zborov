@@ -49,7 +49,7 @@ function entrance(tool,p,x,z,w,ground,sill,top,garage,steps,modern){
     const wood=finish<.24?0x48382d:finish<.54?0x825238:finish<.79?0x775c40:0x5b605b;
     const enamel=finish<.32?0xb2ad9e:finish<.7?0x875c40:0x62666a;
     const timber=p.service&&p.wall==='joinery';
-    opening(leaf,{kind:timber?'timber':garage?'garage':'door',w,h,depth:.09,trim,
+    opening(leaf,{kind:timber?'timber':garage?'garage':'door',w,h,depth:.09,trim:p.surround==='plain'?p.returnTone:trim,surround:p.surround,
       frame:timber?0x6b4730:garage?enamel:wood,boards:garage||timber,folded:garage&&!timber,seed:p.id,x});
     if(timber){
       // The rising compression brace bears against the lower hinge rail.
@@ -269,7 +269,7 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
         const sill=fit?fit.sill:initial,groundLevel=fit?fit.ground:landing?sill:g;
         const steps=fit?fit.steps:ceil((sill-groundLevel)/.175);
         if(limit-sill<1.55)continue;
-        entrance(tool,{...p,id:house.id,spanWidth:min(dx*(p.span??1),length-2*Math.abs(x)-.1),canopy:canProject&&p.canopy},
+        entrance(tool,{...p,id:house.id,returnTone:projected?p.accent??house.wallTone:house.wallTone,spanWidth:min(dx*(p.span??1),length-2*Math.abs(x)-.1),canopy:canProject&&p.canopy},
           x,z,width,groundLevel,sill,limit,drive,steps,modern);
         if(!landing&&onEntrance){
           // Report the outer edge of the emitted tread. An apron at grade
@@ -294,7 +294,8 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
         // A solid return bay or a second skin needs a surface-mounted reveal.
         const inset=recessed&&!projected&&!p.infill;
         const profile={bayKey:[k,j,off].join('/'),x:u,y,w,h,frame:p.frame,depth:inset?.135:.086,
-          trim:p.frame==='oak'?0xe0d5bd:trim,detail:detailed,seed:house.id+'/'+role,
+          surround:p.surround,trim:p.surround==='plain'?(projected?p.accent??house.wallTone:house.wallTone):
+            p.frame==='oak'?0xe0d5bd:trim,detail:detailed,seed:house.id+'/'+role,
           lined:true,doubleGlazed:doubleGlazed(house),pleat:.032,blind:detailed&&seed<.19?.1+seed*2.4:0,
           divisions:p.frame!=='six-light'&&w>1?[sample(house.id,'casement')<.48?.37:.5]:undefined,
           transom:detailed&&h>1.15&&sample(house.id,'transom')>.5,

@@ -56,14 +56,19 @@ export function opening(t,o){
     for(let j=0;j<4;j++)t.box('enamel',0x624f3d,0,(j-1.5)*h/4,-depth*.55,w,.024,.045);
     return;
   }
+  // Finish the returns independently of the casing. A painted band is
+  // a thin skim over the wall, a moulded one stands clear of the render.
+  const plain=o.surround==='plain',painted=o.surround==='painted';
   for(const k of [-1,1]){
-    t.box('render',trim,k*(x+.048),0,.014,.096,h+.16,.036);
+    if(painted)t.box('render',trim,k*(x+.034),-.04,.001,.068,h+.08,.01);
+    else if(!plain)t.box('render',trim,k*(x+.048),0,.014,.096,h+.16,.036);
     t.box('render',trim,k*x,0,-depth/2,.015,h,depth);
     t.box(m,c,k*(x-.028),0,-depth+.028,.056,h,.058);
     t.box(m,c,0,k*(y-.027),-depth+.028,w,.054,.055);
     t.box('render',trim,0,k*y,-depth/2,w,.019,depth);
   }
-  t.box('render',trim,0,y+.048,.021,w+.2,.096,.046);
+  if(painted)t.box('render',trim,0,y+.034,.001,w+.136,.068,.01);
+  else if(!plain)t.box('render',trim,0,y+.048,.021,w+.2,.096,.046);
   if(!door&&!garage)t.box('enamel',o.sill??0xb8a589,0,-y-.046,.04,w+.235,.085,.175);
   if(door||garage||wood){
     if(o.boards&&(garage||wood)){
