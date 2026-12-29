@@ -23,12 +23,14 @@ def finish(name, rgb, rough=.32, metal=0):
     shader.inputs['Base Color'].default_value = (*rgb,1)
     shader.inputs['Metallic'].default_value = metal
     shader.inputs['Roughness'].default_value = rough
+    if name in ('louvre','seal'):
+        shader.inputs['Specular IOR Level'].default_value = .19 if name=='louvre' else .09
     return mat
 
 
-white = finish('enamel',(.76,.76,.73))
+white = finish('enamel',(.57,.561,.546))
 glass = finish('glazing',(.014,.022,.026),.085,.28)
-black = finish('seal',(.006,.007,.009),.43)
+black = finish('seal',(.002,.0025,.003),.35)
 rubber = finish('tyre',(.012,.012,.012),.65)
 alloy = finish('alloy',(.45,.45,.44),.32,.66)
 smoke = finish('headlight blank',(.082,.089,.1),.15,.45)
@@ -49,6 +51,8 @@ def patch(name, rows, normal, mat=white, mirror=True, level=2, loop=False):
     if edits and not name.startswith(('Tyre','Rim','Wheel')):
         weights = basis(verts,name.startswith('Mirror'))
         verts = verts + sum(weights[k]*value for k,value in edits.items())
+    if name.startswith('Badge') and verts[:,0].mean()>0:
+        verts[:,0] -= (verts[:,1]-.665)*.233
     area = sum(np.cross(verts[b]-verts[a],verts[d]-verts[a]) for a,b,c,d in faces)
     if area @ normal < 0:
         faces = [f[::-1] for f in faces]
@@ -59,7 +63,7 @@ def patch(name, rows, normal, mat=white, mirror=True, level=2, loop=False):
     bpy.context.scene.collection.objects.link(obj)
     mesh.materials.append(mat)
     for p in mesh.polygons:
-        p.use_smooth = True
+        p.use_smooth = name != 'Reflector'
     if mirror:
         mod = obj.modifiers.new('Left and right','MIRROR')
         mod.use_axis = (False,True,False)
@@ -186,12 +190,12 @@ def cabin():
 
 
 chrome = finish('bright chrome',(.77,.78,.79),.14,1)
-reflector = finish('vacuum aluminium',(.86,.87,.88),.18,.96)
-graphite = finish('louvre',(.014,.015,.017),.28,.25)
-lens = finish('polycarbonate',(.995,.997,1),.055)
+reflector = finish('vacuum aluminium',(.93,.94,.95),.056,.99)
+graphite = finish('louvre',(.006,.007,.008),.215,.26)
+lens = finish('polycarbonate',(.995,.997,1),.023)
 shader = lens.node_tree.nodes['Principled BSDF']
 shader.inputs['Transmission Weight'].default_value = 1
-shader.inputs['IOR'].default_value = 1.5
+shader.inputs['IOR'].default_value = 1.345
 
 
 def revolve(name,centre,yaw,profile,mat,mirror=True,segments=32,level=1):
@@ -226,7 +230,7 @@ def lamp(net):
     outer = np.concatenate([a[0],a[1:,-1],a[-1,-2::-1],a[-2:0:-1,0]])
     centre = np.array([1.857,.696,.62])
     inward = np.array([-.083,-.003,-.056])
-    patch('Lamp surround',[outer*1.04-centre*.04+inward*.12,outer*1.025-centre*.025,
+    patch('Lamp surround',[outer*1.065-centre*.065+inward*.1,outer*1.043-centre*.043-inward*.03,
                            outer,outer*.966+centre*.034,outer*.95+centre*.05+inward*.34],
           [1,0,1],black,loop=True)
     patch('Lamp case',[outer+inward*.12,outer+inward*.91,outer*.9+centre*.1+inward,
@@ -236,10 +240,10 @@ def lamp(net):
         cover = a.copy()
         cover[1:-1,1:-1] += [.006,0,.004]
         patch('Lens surface',cover+inward*side*.023,[1-2*side,0,1-2*side],lens)
-    for centre,r,angle in [((1.753,.712,.673),.067,.58),((1.911,.67,.508),.048,.38),
+    for centre,r,angle in [((1.749,.707,.67),.069,.29),((1.911,.67,.508),.048,.19),
                            ((1.811,.738,.594),.029,.54)]:
-        revolve('Reflector',centre,angle,[(r*t,r*(t*t-1)*.78) for t in [.01,.18,.34,.52,.69,.84,.94,1]],
-                reflector,segments=28,level=0)
+        revolve('Reflector',centre,angle,[(r*t,r*(t*t-1)*.56) for t in [.01,.18,.34,.52,.69,.84,.94,1]],
+                reflector,segments=20,level=0)
         revolve('Chrome bezel',centre,angle,[(r*.95,-.004),(r,.002),(r+.003,.002),(r+.006,-.006),(r+.006,-.02)],chrome)
         revolve('Bulb shield',centre,angle,[(.0001,-r*.11),(.011,-r*.13),(.013,-r*.18),(.009,-r*.7)],alloy)
 
@@ -247,9 +251,9 @@ def lamp(net):
 def louvres(name,upper,lower,count):
     a,b = np.array(upper),np.array(lower)
     patch(name+' recess',[a-[.015,0,0],b-[.015,0,0]],[1,0,0],black)
-    for f in np.linspace(.19,.84,count):
+    for f in np.linspace(.34 if count==2 else .19,.71 if count==2 else .84,count):
         line = a*(1-f)+b*f
-        patch(name+' blade',[line+[x,y,0] for x,y in [(-.016,.005),(.003,.004),(.005,.003),(.005,-.003),(-.012,-.006)]],
+        patch(name+' blade',[line+[x,y,0] for x,y in [(-.016,.005),(.009,.004),(.012,.002),(.012,-.003),(-.012,-.006)]],
               [1,0,0],graphite,level=1)
     for rail,sign in [(a,1),(b,-1)]:
         patch(name+' trim',[np.array(rail)+[x,sign*y,0] for x,y in [(-.019,-.005),(.003,-.006),(.004,.001),(-.008,.003)]],
@@ -289,8 +293,8 @@ def nose():
         if name == 'Lamp':
             lamp(net)
         elif name == 'Upper grille':
-            louvres(name,brow[:4],heel[:4],3)
-            patch('Grille backing',net,[1,0,0],black)
+            louvres(name,brow[:4],heel[:4],2)
+            patch('Grille backing',np.array(net)-[.042,0,0],[1,0,0],black)
         else:
             patch(name,net,[1,0,.5],mat)
     emblem(2.088,.665,.075)

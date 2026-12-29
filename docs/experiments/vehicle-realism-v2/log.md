@@ -88,3 +88,9 @@ Render as in B with `--native --region 2070 1260 1950 720 --samples 6` in place 
 ## E04b · Resolve material occlusion
 
 Recess the backing, facet the bowls, reduce haze on the lens and adjust chrome. Require a visible blade gap and improved near and grille error while monitoring the far housing.
+
+B values 25.142 / 30.904 / 28.354 / 33.091. Slats now clear and faceted reflector highlights visible. A coupled material and geometry change, so do not assign the gain to one parameter. The far lens remains too light. The near outer edge needs a rounded gasket.
+
+## E04c · Front joins and wheel geometry
+
+Add bonnet reveal, support the grille point, extend reflector housings and strengthen lens perimeter. Check near lamp and grille errors separately. In parallel replace flat caps with a revolved dish and nine split spokes on each hub. The wheel design adapts the public-photo geometry method in workshop.js. Check that hub depth and spoke shadows survive the glTF round trip.
