@@ -9,6 +9,8 @@ import {simpleBuilding} from '../../assets/architecture/simple-building.js'
 import {roofPatch} from '../../assets/architecture/components.js'
 import {fronts} from './geo/fronts.js'
 import {wayside} from '../../assets/architecture/wayside.js'
+import {site as memorial} from './geo/gardens.js'
+import planting from '../../worlds/sk/zborov/2026/ground.json' with {type:'json'}
 import {construction,toolsFor} from '../../assets/architecture/batch.js'
 import {familyById,coverings} from '../../assets/architecture/catalog.js'
 import {propertyNetwork,paintCourts} from './propertyNetwork.js'
@@ -322,6 +324,13 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
   if(now){forecourts(fine);sophiaYard(fine)}
   network?.assemble(fine)
   network?.yardCover(p=>!collides(p))
+  // BEL-01 and the public canopy survey describe the approach only.
+  // A visitor package with its own memorial grounds supplies this planting.
+  const entrance=network&&!Object.keys(memorial.areas).length?planting.belfry:undefined
+  for(const {id,at:[x,z],form,...options} of entrance?.shrubs??[]){
+    const [u,v]=at(x,z),y=H(u,v)
+    network.plant((i,h,j)=>[u+i,y+h,v+j],id,form,{...options,compact:true})
+  }
   const buildingFinishes=now&&typeof window!=='undefined'&&!maps.surveyOnly?finishLibrary():null
   building.finish({library:buildingFinishes,timber:'upright'})
   fine.finish({library:buildingFinishes,timber:'joinery'})
@@ -383,6 +392,10 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
     const [u,v]=at(x,z)
     treeData[Math.floor(hash(Math.round(x*10),Math.round(z*10))*3)%3].push([u,H(u,v)-.31,v,h])
     groves.push([x,z,h])
+  }
+  // Append so the existing planted trees keep their stable layer indices.
+  for(const [x,z,h,form] of entrance?.trees??[]){
+    if(!groves.some(([u,v])=>hypot(x-u,z-v)<1.5))tree(x,z,h,groves.length,2,form)
   }
   if(now){
    const bed=painter(maps,local,[],'Plantings')
@@ -464,7 +477,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
    finishPanels([...meshes,...details],maps)
    for(let o of meshes)sectors(o,false,235)
    if(!maps.study){
-     street=streetLayer(local,meshes,gardens,treeData,refresh,streetNumbers,regionalMeshes,receivers,network&&{sample:network.groundCover(collides,groves,channel),beds:network.beds3D})
+     street=streetLayer(local,meshes,gardens,treeData,refresh,streetNumbers,regionalMeshes,receivers,network&&{sample:network.groundCover(collides,groves,channel,entrance),beds:network.beds3D})
      // Use the actual assembled surfaces, including regional houses. The
      // URL comes from the same asset manifest as the rest of the renderer.
      street.receivers=[...receivers,...street.regionalMeshes]

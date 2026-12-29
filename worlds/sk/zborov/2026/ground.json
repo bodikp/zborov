@@ -1,0 +1,17 @@
+{
+  "belfry": {
+    "lawns": [[[501,-68],[516,-81],[538,-81],[540,-61],[514,-52],[503,-58]]],
+    "lots": [{"at":[515.89,-70.35],"width":4.2,"depth":5.2,"yaw":-1.16}],
+    "trees": [
+      [511.5,-75.9,8.1,{"kind":"spruce","size":"medium"}],
+      [520.2,-60.9,7.4,{"kind":"lime","size":"medium"}],
+      [515.5,-58.2,10.5,{"kind":"lime","size":"large"}],
+      [531.3,-61,9,{"kind":"lime","size":"medium"}],
+      [535.3,-73.3,7.8,{"kind":"lime","size":"medium"}],
+      [517.9,-79.3,4.6,{"kind":"spruce","size":"small"}]
+    ],
+    "shrubs": [
+      {"id":"belfry-east","at":[520.5,-68.1],"form":"round","width":3.2,"height":3.3,"depth":2.7}
+    ]
+  }
+}

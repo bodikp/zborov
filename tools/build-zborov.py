@@ -71,9 +71,10 @@ with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
     geography=Path('places/sk/localities/zborov')
     for part in ['geo','terrain']:
         shutil.copytree(root/geography/part,stage/geography/part)
-    placements=Path('worlds/sk/zborov/1955/placements.json')
-    (stage/placements).parent.mkdir(parents=True,exist_ok=True)
-    copy(root/placements,stage/placements)
+    for name in ['1955/placements.json','2026/ground.json']:
+        placements=Path('worlds/sk/zborov')/name
+        (stage/placements).parent.mkdir(parents=True,exist_ok=True)
+        copy(root/placements,stage/placements)
     # Zborov's renderer has a castle layer and two settlement networks.
     # Resolve the place first so a second town's era can never bleed into it.
     plan=json.loads(subprocess.check_output(['node','tools/visitor-plan.mjs','sk.zborov']))

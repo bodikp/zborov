@@ -826,7 +826,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
  }
  // The aerial rows are low-vegetation observations, not permission to put
  // a hedge on every row. Keep the surface inference separate from shrub fits.
- function groundCover(collides,groves=[],channel=[]){
+ function groundCover(collides,groves=[],channel=[],{lawns,lots}={}){
    const elevations=new Map()
    function elevation(x,z){
      const key=x+','+z
@@ -837,7 +837,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      return elevations.get(key)
    }
    return settlementCover({
-     grid,noise,roads,height:(x,z)=>surveySurface(x,z,elevation),
+     grid,noise,roads,lawns,lots,height:(x,z)=>surveySurface(x,z,elevation),
      beds:[...beds3D.map(b=>grid(b.x,b.z)),...Object.values(beds).flat()],
      trees:groves.map(([x,z,h])=>({x,z,h})),
      // The river ribbon extends 7.5 metres either side of the survey line.

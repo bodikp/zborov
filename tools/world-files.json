@@ -12,6 +12,7 @@
     "worlds/sk/presov/2026/ground.json",
     "worlds/sk/presov/2026/world.json",
     "worlds/sk/zborov/1955/placements.json",
+    "worlds/sk/zborov/2026/ground.json",
     "packages/world/atlas.js",
     "packages/world/camera.js",
     "packages/world/cameraData.js",
@@ -291,6 +292,7 @@
     "places/sk/localities/zborov/geo/tree25.json": "7819d9ae75bfb10b267e4306d3218b9f0f937a24eb7fbd03c4d00be19ec49f30",
     "places/sk/localities/zborov/geo/yard25.json": "c3a11289693c464c772a827267ba9f23608d344821ba12109130f1173df81a72",
     "places/sk/localities/zborov/geo/water.json": "337f683140bbabcd8461a3c39b6411873c101586348f7cf3750acb0cdc43bfd2",
-    "apps/visitor/language/sk.json": "136ece258632a9b80926a90450fcd1bcf6e669d7d11061936b647876435b63c5"
+    "apps/visitor/language/sk.json": "136ece258632a9b80926a90450fcd1bcf6e669d7d11061936b647876435b63c5",
+    "worlds/sk/zborov/2026/ground.json": "d01c25153b458617d45ed0e848f9b47a6e16b73b3725ce9a6ac4ada3b0ad49b5"
   }
 }
