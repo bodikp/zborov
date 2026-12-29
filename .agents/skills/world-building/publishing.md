@@ -1,6 +1,6 @@
 # Integration, verification and publication
 
-[World building](SKILL.md) · [Public data boundaries](layout.md#publication-boundaries) · [Release](#shared-releases)
+[World building](SKILL.md) · [Public data boundaries](layout.md#publication-boundaries) · [Repository handoff](#repository-handoff) · [Lab release](#lab-release) · [Visitor release](#separate-visitor-release)
 
 Use Node 24, Python 3 and the root lockfile. Run commands from the repository root. Preserve work from other contributors. Before editing, fetch `origin/main` and integrate it into the working branch. Isolate the task when a checkout contains unrelated work.
 
@@ -57,7 +57,7 @@ Use **Benchmarks → Device baseline** with a visible tab. Compare orchard detai
 
 ## Full Lab media
 
-Restore approved inputs for the pushed revision. Check existing local exports first because some packers prefer them. Set `ZBOROV_G7_CACHE` to the absolute `dist/world` directory of the previous Lab for compatible cached images and Life inputs. Retain the existing identities, dimensions, licences and credits. Rebuild stale sets when geometry, materials, cameras, dependencies or lighting change. Verify signatures and compare the result with the previous release.
+For a full Lab release, restore approved inputs for the pushed revision. Check existing local exports first because some packers prefer them. Set `ZBOROV_G7_CACHE` to the absolute `dist/world` directory of the previous Lab for compatible cached images and Life inputs. Retain the existing identities, dimensions, licences and credits. Rebuild stale sets when geometry, materials, cameras, dependencies or lighting change. Verify signatures and compare the result with the previous release.
 
 | Set | Preparation and acceptance |
 | --- | --- |
@@ -70,11 +70,15 @@ Restore approved inputs for the pushed revision. Check existing local exports fi
 
 For Life rebuilds use the approved source packs and `tools/life-people.py`, `tools/life-hens.py` and `tools/life-motion.mjs`. Keep source media outside Git. To reproduce a capture run `python3 tools/capture-life.py guest exports/review --solo --motion` with Python Playwright, Chromium and FFmpeg. Keep the frame manifest with the clip and identify skipped frames or intervals. Source-only checks may skip absent media.
 
-## Shared releases
+## Repository handoff
 
 For repository changes, including documentation, run applicable checks, stage only this work, review the staged diff, commit and push to shared main. If main advances, merge it, recheck affected work and retry. Never force-push.
 
-Build from the pushed checkout with the complete Lab inputs.
+Repository handoff, Lab release and visitor release are independent. Use the release instructions only for the requested site.
+
+## Lab release
+
+Build from the pushed checkout with the [complete Lab inputs](#full-lab-media).
 
 ```sh
 npm run build -- "$(git rev-parse HEAD)"
@@ -83,7 +87,7 @@ npm run check:lab
 
 Verify `dist/revision.json`, gallery completeness, deep links and affected actions. Compare GitHub main, the latest existing Site version and the live Lab's `revision.json` immediately before publishing. Integrate and rebuild if main advanced. Leave a newer deployment containing this work in place.
 
-Redeploy the existing Zborov Lab once per delivery. Use the verified `dist/` only, preserving the Site identity, hosting configuration and audience. Keep credentials, Site metadata and private archives outside the repository. Verify the live revision after publication. Report the commit, actual live URL, tests, scope and any gaps. A saved version alone does not establish a live deployment. For a requested rollback use the selected revision and matching media.
+Deploy only the verified `dist/` to the existing Zborov Lab, preserving the Site identity, hosting configuration and audience. Keep credentials, Site metadata and private archives outside the repository. Verify the live revision after publication. Report the commit, actual live URL, tests, scope and any gaps. A saved version alone does not establish a live deployment. For a requested rollback use the selected revision and matching media.
 
 ## Separate visitor release
 
