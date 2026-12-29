@@ -108,18 +108,26 @@ The optional `--contour-weight` in `fit-silhouette.py` balances the contour agai
 
 The global mean weights every pixel equally. Small high-contrast parts can be wrong even when that mean decreases. The comparison script also reports fixed camera rectangles, including the surrounding body to catch shifts of the entire lens. Each reports mean absolute channel error and the percentage of common pixels above 50 on a scale of 0 to 255. That cutoff highlights large misses. It is not an acceptance threshold.
 
-The near headlamp and tail lamp rails were back-projected onto the two bumper surfaces and mirrored. Each uses a local UV grid, with separate materials for brake and reversing sections. The headlamp uses the cleaned front target. Its highlights are intentionally retained. The rear lamp still samples the original unedited rear photograph. These are fitting references, so matching them does not establish accuracy from other viewpoints.
+The near headlamp and tail lamp rails were back-projected onto the two bumper surfaces and mirrored. Each uses a local UV grid, with separate materials for brake and reversing sections. The headlamp uses 75% cleaned and 25% original front intensity. The two images come from the same exposure. Highlights are partly baked into the shared material. The rear lamp still samples the original unedited rear photograph. These are fitting references, so matching them does not establish accuracy from other viewpoints.
 
-To rebuild the 256 × 96 intensity fields, set `REAR` to the full-size LS-GOLF-5K-02 JPG. The first command projects the registered model’s near-side lens vertices, indexed by UV, to the front camera. Use the existing optics module while generating its replacement.
+To rebuild the 256 × 96 intensity fields, set `FRONT` and `REAR` to the native LS-GOLF-5K-01 and LS-GOLF-5K-02 JPGs. The first command projects the registered model’s near-side lens vertices, indexed by UV, to the front camera. Use the existing optics module while generating its replacement.
 
 ```sh
 d=$(mktemp -d)
 node tools/golf-lens-grid.mjs > "$d/grid.json" &&
+node tools/export-vehicles.mjs "$d" --photo LS-GOLF-5K-01 &&
+blender -b -t 4 --python-exit-code 1 -P tools/render-vehicle-match.py -- \
+  "$d/golf.glb" assets/object/vehicle/golf/cameras.json "$d/pr.png" \
+  --camera front --paint e3e3dd --native --region 2156 1488 890 463 \
+  --samples 2 --reflector-probes &&
 python tools/vehicle-optics.py \
   evidence/collections/living-streets/fit-targets/golf-front-clean.png \
-  "$REAR" "$d/grid.json" > "$d/optics.js" &&
+  "$REAR" "$d/grid.json" --calibrate "$FRONT" \
+  "$d/pr0.png" "$d/pr1.png" "$d/pr2.png" "$d/pr3.png" > "$d/optics.js" &&
 cp "$d/optics.js" assets/vehicles/golf-optics.js
 ```
+
+The four crops measure the rendered response at 0, 4, 20 and 100% linear input with metallic 0.71 and roughness 0.49. Inverting that response approximates a grayscale texture for each lens texel. The original probes used the white car and grid from 78a15b07. Changes to geometry, lights, renderer or material can change the result. Compare both lamps separately before keeping a new map. Omitting `--calibrate` gives the older contrast-based estimate.
 
 The two-argument form with the original front and rear JPG files reproduces the earlier intensity fields. They include photographed glints. Check the opposite housing and the switched lights in motion as well.
 

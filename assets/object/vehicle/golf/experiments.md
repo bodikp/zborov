@@ -292,3 +292,23 @@ Retain E. The doors now end above a fixed painted sill and the three original-ph
 | Rome | 33.05 | 33.11 | 33.05 → 33.11 | 98,166 → 75,022 |
 
 The strict all-views comparison returned failure because the Rome RGB error increased by 0.06. The much smaller silhouette discrepancy, the movable door correction and both white-car colour improvements justify retaining the change. I left the strict check unchanged. The cleaned front target separately improved from 18.248 to 18.228 in RGB but lost silhouette overlap from 99.2427% to 99.1919%. The near and far headlamp crops remained at 20.61 and 42.47. The lamp issue is still open.
+
+## 78a15b07 — headlamp response calibration
+
+The starting near lamp averaged 20.61 and the far corner 42.47 against the cleaned target. The two sides use the same reflector texture. A single dark or light correction changes both.
+
+### Screening
+
+* **Move the housing along near-camera rays.** Mirror each 3D offset and blend it into the grille and bonnet. A 23 mm lift lowered the far crop from 42.57 to 32.34 but raised grille error from 28.12 to 40.26. The grille visibly bent. Even a 6 mm lift with the depth correction raised front silhouette misses from 70,770 to 74,678 and profile misses from 75,022 to 76,709. Discard the deformation.
+* **Vary the finish alone.** Try seven metallic and roughness pairs. The best cleaned near preview was 19.76 at 0.56 and 0.70, down from 20.67. A shiny 0.84 and 0.28 reached 26.12. A finish change alone cannot recover the missing contrast.
+* **Measure the response at four intensities.** Use 0.71 metallic and 0.49 roughness for a wider dark range. Project the [probe renders](../../../../tools/vehicle-depth.md#inspect-the-lamp-regions) into lens UVs and interpolate an input intensity per texel. The two-sample near control at this finish measured 20.91 cleaned and 21.08 original. Fitting the cleaned reference alone reached 12.63 and 17.13. Mixing in 25% original gave 12.75 and 15.97. Keep the mixed candidate for full rendering. Both targets are derived from the same photograph. This estimates appearance under one light and embeds highlights in the reflector. It cannot reconstruct the moving reflections of real optics.
+
+These screening numbers use Gaussian smoothing at 1.45 pixels for the material crops and 1.6 for the wide geometry comparison. A separate far preview at two pixels of smoothing regressed from 42.24 to 44.11. It shows a bright triangular housing where the real car has a thin dark strip.
+
+### Native checks
+
+The cleaned front mean fell from 18.228 to 17.792. Over 412,070 identical near-lamp pixels it fell from 20.61 to 13.55. The same rectangle on the original fell from 25.21 to 20.79. Original pixels above 80 error fell from 13,797 to 10,920, yet cleaned pixels above 80 **rose** from 10,519 to 11,352. The vertical strip through the smaller reflector (x 2666–2865, y 1488–1950 inclusive) accounts for that increase. It rose from 1,825 to 2,852 on the cleaned target but fell from 1,760 to 1,623 on the original. Check highlight placement against the actual photograph before sharpening this texture again.
+
+The cleaned far corner rose from 42.47 to 44.56 over 86,004 common pixels, with 3,480 outline mismatches unchanged. Independent visual review ranked the far housing first. It needs a smooth convex upper edge, a tucked lower tip and less visible reflector. Next come the joint below the near lamp and the notch in the outer lens edge, then grille slope and badge depth, then the smaller reflector facets. The upper grille mismatch is a continuous bright line across the plot, so it deserves a separate measurement from the lens.
+
+Retain the calibrated material as a partial improvement. The native original front fell from 26.77 to 26.51 over 6,227,587 fixed car pixels. The original far crop rose from 49.65 to 51.98, pushing the full-frame count above 80 from 284,002 to 284,688. The profile fell from 33.11 to 33.10. The rear stayed at 25.15 to two decimals. All three silhouette masks are byte-identical. The strict `--fixed-outline` comparison returned 1 because the rear did not strictly improve. The five test files for coachwork, lighting, motion, photo matching and pixel comparison passed. Rebuilding the probes and running the calibration reproduced the optics module byte for byte.

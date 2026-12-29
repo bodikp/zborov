@@ -9,7 +9,7 @@ function facets(pattern){
     const bytes=new Uint8Array(pattern.length*4);
     for(let i=0;i<pattern.length;i++){
       const a=pattern.charCodeAt(i);
-      const v=Math.min(255,Math.max(0,pattern===bowl?(a-62)*1.94+(i%256<90?10:0):pattern===ruby?(a-23)*1.46:(a-3)*1.34));
+      const v=Math.min(255,Math.max(0,pattern===bowl?a:pattern===ruby?(a-23)*1.46:(a-3)*1.34));
       bytes.set([v,v,v,255],4*i);
     }
     const map=new DataTexture(bytes,256,96);
@@ -493,8 +493,8 @@ export function golfBody({privacyGlass,rightHandDrive,estatePlate,material,surfa
     return [mix(interp(0),interp(2),v),mix(interp(1),interp(3),v)];
   }
   lamp.color.setHex(0xd8d7d1);
-  lamp.roughness=.33;
-  lamp.metalness=.32;
+  lamp.roughness=.49;
+  lamp.metalness=.71;
   lamp.map=facets(bowl);
   const brake=red.clone();
   brake.color.setHex(0xf60102);

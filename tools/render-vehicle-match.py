@@ -21,6 +21,8 @@ parser.add_argument("--region", type=int, nargs=4, metavar=("LEFT", "TOP", "WIDT
 parser.add_argument("--cutout", action="store_true", help="Transparent background with road lighting retained")
 parser.add_argument("--paint",help="Six-digit sRGB enamel colour for this camera")
 parser.add_argument("--samples", type=int, default=48)
+parser.add_argument("--reflector-probes", action="store_true",
+                    help="Write four numbered Golf lens response crops for vehicle-optics.py")
 parser.add_argument("--oidn", type=Path, help="Path to oidnDenoise for a guided linear HDR render")
 parser.add_argument("--light", type=Path,
                     default=Path(__file__).resolve().parents[1]/"assets/lighting/urban-street-02.hdr")
@@ -205,7 +207,33 @@ if args.region:
     scene.render.border_min_y = (h - y - rh + .25) / h
     scene.render.border_max_y = min(1, (h - y + .25) / h)
     w, h = rw, rh
-if not args.oidn:
+if args.reflector_probes:
+    if (args.camera != "front" or not args.native or args.region != [2156, 1488, 890, 463]
+            or args.oidn or args.cutout):
+        parser.error("Use --camera front --native --region 2156 1488 890 463 without denoising or cutout")
+    sockets = {}
+    for material in bpy.data.materials:
+        name = material.name.split(".")[0]
+        if name not in ("headlamp lens", "indicator"):
+            continue
+        tree = material.node_tree
+        shader = tree.nodes["Principled BSDF"]
+        shader.inputs["Metallic"].default_value = .71
+        shader.inputs["Roughness"].default_value = .49
+        # Replace only the texture input, preserving tint and illumination.
+        link, = [link for node in tree.nodes if node.type == "TEX_IMAGE"
+                 for link in node.outputs["Color"].links]
+        sockets[name] = link.to_socket
+        tree.links.remove(link)
+    if len(sockets) != 2:
+        parser.error("Expected both textured Golf reflector materials")
+    scene.render.use_persistent_data = True
+    for i, power in enumerate([0., .04, .20, 1.]):
+        for socket in sockets.values():
+            socket.default_value = (power, power, power, 1.)
+        scene.render.filepath = str(args.output.resolve().with_name(f"{args.output.stem}{i}.png"))
+        bpy.ops.render.render(write_still=True)
+elif not args.oidn:
     bpy.ops.render.render(write_still=True)
 else:
     # Keep the lighting linear through denoising. Blender distributions
