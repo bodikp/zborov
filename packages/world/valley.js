@@ -8,6 +8,8 @@ import {coverings} from '../../assets/architecture/catalog.js'
 import {propertyNetwork,paintCourts} from './propertyNetwork.js'
 import {regionalBuilder} from './regional.js'
 import {streetLayer} from './streetLayer.js'
+import {streetTrees} from './streetTrees.js'
+import {settlementCover} from '../../assets/ground/settlement.js'
 import {forecourts} from './precincts.js'
 import {finishLibrary,applyLandmarkFinish} from '../../assets/materials/architecture.js'
 import {illuminate,finishPanels} from './studio/light.js'
@@ -26,7 +28,7 @@ import samples from '../../places/sk/localities/zborov/geo/roof25.json' with {ty
 export const roofTones={red:0xb95743,rust:0x976353,silver:0xbdc1bf,zinc:0x84888b,graphite:0x54575a,coal:0x36383c}
 import * as T from 'three'
 import {at,grid,angle} from './atlas.js'
-import {H,hash,noise} from './land.js'
+import {H,hash,noise,surveyGround} from './land.js'
 import joined from '../../places/sk/localities/zborov/geo/joined25.json' with {type:'json'}
 import ridges from '../../places/sk/localities/zborov/geo/ridges25.json' with {type:'json'}
 import {old,modern,surveyHeights} from './rooftops.js'
@@ -394,8 +396,29 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
     if(/ · (ceramic|tile|slate|metal)$/.test(child.name)||child.name.startsWith('Crossings'))roofs.push(child)
   for(const detail of layer[2].children)if(detail.isGroup)for(const child of detail.children)
     if(child.name.endsWith(' · metal'))roofs.push(child)
-  let street
+  let street,historicPlanting
   if(!now&&typeof window!=='undefined'&&!maps.surveyOnly){
+   // Reuse the historic roots without adding modern hedges or garden beds.
+   // Unmapped yards stay open. Understory follows trees and the wet margin.
+   let plants
+   historicPlanting=(camera,settings)=>{
+     const {x,y,z}=camera.position
+     if(settings.original||y-H(x,z)>90||!gardens.visible){
+       plants?.toggle(false)
+       return
+     }
+     if(!plants){
+       const sample=settlementCover({grid,noise,height:surveyGround,blocked:collides,
+         trees:groves.map(([x,z,h])=>({x,z,h})),
+         roads:layout.r.flatMap(([w,path,widths])=>path.slice(1).map((b,i)=>({a:path[i],b,r:(widths?.[i]??w)*.5}))),
+         water:channel.slice(1).map((b,i)=>({a:channel[i],b,r:7.8}))
+       })
+       plants=streetTrees(gardens,treeData,'historic',refresh,{sample,beds:[]})
+     }
+     plants.toggle(true)
+     camera.updateMatrixWorld()
+     plants.draw(camera,(settings.pixelsHigh||720)*camera.projectionMatrix.elements[5]/2,{},settings.software)
+   }
    // Historical shells have their own paint and roofs, with live light.
    const finishes=finishLibrary()
    layer.forEach((group,i)=>group.traverse(mesh=>{
@@ -426,16 +449,17 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
    }
   }
   registry.set(year,{solids,fences,roofs,walkingHeight:network?.walkingHeight})
-  return {parent,local,gardens,layer,layout,accepted,groves,street,currentStreet}
+  return {parent,local,gardens,layer,layout,accepted,groves,street,historicPlanting,currentStreet}
  }
  const periods=datedSettlement(year=>year===1680?null:make(year),(item,year)=>{
    bank.visible=!!item
    if(item)mask.paint(item,year)
    else mask.clear()
  })
- function show(plate,trees){
+ function show(plate,trees,camera,settings){
   const item=periods.current;if(!item)return
   item.gardens.visible=!plate&&trees;item.local.visible=!plate
+  if(camera)item.historicPlanting?.(camera,settings)
   for(const [i,o]of item.layer.entries())o.visible=!plate||i===(plate[0]==='M'?2:plate[0]==='R'?1:0)
  }
  return {select:periods.select,show,get street(){return periods.current?.street}}

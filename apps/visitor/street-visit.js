@@ -1,4 +1,5 @@
 import {flightSurface} from '../../packages/renderer/street-ground.js';
+import {streetPlanting} from '../../packages/world/landscape.js';
 import {streetView} from '../../packages/renderer/street-view.js';
 import {streetWalk,eyeHeight} from '../../packages/renderer/navigation.js';
 
@@ -76,7 +77,7 @@ export function streetVisit({routes,routeMap,compose,walker,overview,fov,back=['
     let group,roof;
     const live=streetView(canvas,fail,{...view,compose(){
       const model=compose();group=model.group;return model;
-    }});
+    }},streetPlanting);
     const body=walker(stops[0].at);
     walk=streetWalk({canvas,pad:$('pad'),view:live,map,fov,rise:$('rise'),sink:$('sink'),
       surface:(x,z)=>roof(x,z)});

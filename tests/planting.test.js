@@ -75,6 +75,12 @@ test('urban grass is on grade and clear of borders, fountain and drive openings'
   try {
     const { sample } = model.groundCover;
     assert(!sample(0, 0).cover);
+    // The spring park lies over half a kilometre from the church study.
+    assert.equal(sample(141, -564).cover, 'lawn');
+    assert(!sample(142, -561).cover); // Margin of mapped footway 1093377055
+    assert(!sample(132.7, -570.5).cover); // Hedge approach
+    assert(!sample(131.53, -576.34).cover); // Inside the pavilion
+    assert(!sample(122, -567).cover); // Birch trunk
     let count = 0;
     for (let x = 4; x < 28; x += 0.2)
       for (let z = 1; z < 15; z += 0.2) {

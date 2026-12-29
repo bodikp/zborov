@@ -9,7 +9,7 @@ import * as T from 'three';
 import {construction} from '../architecture/batch.js';
 import {sample} from '../architecture/resolve.js';
 import {archedShops} from '../architecture/arched-shops.js';
-import {shopWindows} from './hlavna.js';
+import {shopWindows} from '../architecture/shop-display.js';
 import {frontage,bed,plantTrees} from './urban.js';
 import {elevation,turn,wall,hip} from '../architecture/stonework.js';
 import {streetUrn} from '../architecture/street-urn.js';

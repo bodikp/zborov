@@ -207,6 +207,7 @@
     "packages/renderer/vegetation.js",
     "packages/renderer/view.js",
     "packages/world/presov-walk.js",
+    "packages/world/landscape.js",
     "packages/world/presov-view.js",
     "packages/world/kosice-view.js",
     "packages/world/cathedral-daylight.js",

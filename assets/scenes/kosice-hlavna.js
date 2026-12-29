@@ -4,7 +4,8 @@ import {cycleLanes,trackBed} from './kosice-paving.js';
 import {granitePavement,stream,flowingWater} from './kosice-stream.js';
 import {tramLine} from '../../places/sk/localities/kosice/plan.js';
 import {squareEdges,crossingStreets} from './kosice-ends.js';
-import {fountainGarden,slattedBench} from './kosice-park.js';
+import {slattedBench} from '../architecture/slatted-bench.js';
+import {fountainGarden} from './kosice-park.js';
 // 2026 extension. The comparison scene keeps its original extent and camera set.
 import {formalBed} from '../vegetation/formal-bed.js';
 import {observed,mappedLevels,terraces as tables} from '../../places/sk/localities/kosice/hlavna-fronts.js';
@@ -14,7 +15,7 @@ import {zodiacFountain} from './kosice-zodiac.js';
 import {immaculata} from './kosice-immaculata.js';
 import {fountainSpray,poolRipples} from '../architecture/fountain-spray.js';
 import {seats,canopy} from '../architecture/cafe.js';
-import {shopWindows} from './hlavna.js';
+import {shopWindows} from '../architecture/shop-display.js';
 import {weathered} from '../architecture/wall-weathering.js';
 import {urbanLayers} from './kosice.js';
 import * as T from 'three';

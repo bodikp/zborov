@@ -1,3 +1,4 @@
+import {turfDryness} from '../renderer/materials.js'
 import {grainShader} from '../../assets/ground/grain.js'
 export const sampling=`
 uniform vec2 streetFinish;
@@ -12,14 +13,13 @@ export const groundVariation=`
  float corridor=coord.x<415.?abs(coord.x*.698+coord.y*.716-254.):abs(coord.x*.46+coord.y*.888-156.);
  float band=(1.-smoothstep(35.,67.,corridor))*smoothstep(135.,180.,coord.x)*(1.-smoothstep(866.,918.,coord.x));
  float study=mix(1.,band*smoothstep(253.,296.,coord.x)*(1.-smoothstep(398.,444.,coord.x)),streetFinish.y);
- float enabled=currentSurvey*streetFinish.x*study*(1.-smoothstep(86.,154.,distance(vWorldP,cameraPosition)));
+ float enabled=streetFinish.x*study*(1.-smoothstep(86.,154.,distance(vWorldP,cameraPosition)));
  vec3 grain26=streetSample(coord/2.75);
- float mowing=layer(coord*.059)+.21*wobble(coord*.38)+.1*layer(coord*1.87);
- float dry26=smoothstep(.62,1.04,mowing);
+ ${turfDryness}
  // Let the broad areas of drying turf break up into individual
  // straw-coloured tips as the viewer approaches the underlying sward.
  vec3 tips26=streetSample(coord/.68);
- vec3 lawn26=mix(vec3(.068,.137,.026),vec3(.208,.186,.067),dry26);
+ vec3 lawn26=mix(vec3(.068,.137,.026),vec3(.208,.186,.067),dryTurf);
  lawn26*=max(.45,1.+(tips26.g-.5)*2.25);
  vec3 chip26=vec3(.31,.278,.222)*(.92+1.1*(grain26.b-.63));
  garden=mix(garden,lawn26*(.99+1.52*(grain26.g-.5))*(.78+.41*thing),enabled);
@@ -29,7 +29,7 @@ export const tarVariation=`
  float traffic=layer(coord*vec2(.031,.069));
  vec3 bitumen=vec3(.134,.139,.146)*(.91+1.2*(grain26.r-.445)+.21*traffic+.11*(grain26.b-.63)
    -.19*seal-.19*crack-.027*abrasion-.03*seam-.029*repair);
- tar=mix(tar,bitumen,enabled);
+ tar=mix(tar,bitumen,currentSurvey*enabled);
 `
 
 export function varyFinish(m,key,weather){

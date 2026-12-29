@@ -32,3 +32,31 @@ export function frameStats(renderer,metrics,samples){
    median:times[Math.floor(times.length/2)],tail:times[Math.floor(times.length*.95)],
    memory:{...renderer.info.memory},samples,issue:metrics.shaderIssue};
 }
+
+// Only consecutive motion frames measure playback. Exclude the first
+// submission after a pause, stationary refinement and background tabs.
+export function motionFrame(metrics,moving,now,hidden=false){
+  if(moving&&!hidden&&metrics.motion&&now>metrics.lastMotion){
+    metrics.frames.push(now-metrics.lastMotion);
+    if(metrics.frames.length>600)metrics.frames.shift();
+  }
+  metrics.motion=!!moving&&!hidden;
+  metrics.lastMotion=now;
+}
+
+// The same shot can arrive repeatedly from an orbit, replay or resize.
+// A stationary submission after the last change can resume accumulation.
+export function cameraMotion(){
+  let view,lens;
+  return camera=>{
+    if(!view){
+      view=camera.matrixWorld.clone();
+      lens=camera.projectionMatrix.clone();
+      return false;
+    }
+    const moved=!view.equals(camera.matrixWorld)||!lens.equals(camera.projectionMatrix);
+    view.copy(camera.matrixWorld);
+    lens.copy(camera.projectionMatrix);
+    return moved;
+  };
+}

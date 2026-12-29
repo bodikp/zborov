@@ -67,12 +67,20 @@ test('Presov layers have finite surfaces, contact with street and separate ident
       assert.ok(g.attributes.position.array.every(Number.isFinite));
       assert.ok(g.index.array.every(i=>i<g.attributes.position.count));
     }
+    // Every approach gets fine foliage, including outside the static study.
+    const base=[];
     for(const [i,tree] of trees.entries()){
+      const position=tree.position.clone();
+      position.y+=34;
+      foliage.select({position,fov:50});
+      base.push(leaves()[i]);
       foliage.select({position:tree.position,fov:50});
-      assert.equal(leaves()[i],full[i]);
+      const near=leaves()[i];
+      assert.ok(near.index.count>base[i].index.count);
+      assert.ok(near.index.count>=full[i].index.count);
     }
     foliage.dispose();
-    assert.ok(leaves().every((g,i)=>g===full[i]));
+    assert.ok(leaves().every((g,i)=>g===base[i]));
     assert.equal(reflections.length,3);
     assert.equal(new Set(reflections.map(r=>r.mesh.parent.userData.assetId)).size,3);
     for(const {mesh,eye} of reflections){
@@ -316,7 +324,7 @@ test('Hlavná 86 has seven attic vents, recessed bay lights and two different wa
 
 test('Prešov paving, fountain and wall finishes retain metre scale and coherent normal and relief maps',async()=>{
   const {fountainTile}=await import('../assets/materials/fountain.js');
-  const {mineralTile,squareSetts,clayCourses}=await import('../assets/materials/presov-mineral.js');
+  const {mineralTile,squareSetts,clayCourses}=await import('../assets/materials/mineral-surfaces.js');
   for(const [generate,scale] of [
     [n=>fountainTile(true,n),3.2],[n=>fountainTile(false,n),.88],
     [n=>mineralTile(false,n,true),1.2],[clayCourses,6],[squareSetts,6],[n=>mineralTile(true,n),4.8],[n=>mineralTile(false,n),6]]){

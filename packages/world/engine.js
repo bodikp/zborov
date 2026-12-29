@@ -167,11 +167,7 @@ export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>
       if(initial)window.dispatchEvent(new Event('slowgraphics'))
     }
   }
-  if(moving&&lastDraw&&metrics.motion){
-    metrics.frames.push(now-lastDraw)
-    if(metrics.frames.length>600)metrics.frames.shift()
-  }
-  metrics.motion=moving;lastDraw=now
+  lastDraw=now
   settings.pixelsHigh=el.height
   const active=locked&&route[current-tours.length]
   const {exposure:goal}=ctx.interior(camera,mode,active?.epoch?active.key:'')

@@ -1,6 +1,6 @@
 import {streetProbe} from '../renderer/probe.js'
 import {daylightSky} from '../renderer/sky.js'
-import {outdoorLighting,daylightPreset} from '../renderer/lighting.js'
+import {outdoorLighting} from '../renderer/lighting.js'
 import {dust,surface,textureSet} from '../renderer/materials.js'
 import {streetShader} from './roads.js'
 import {grid} from './atlas.js'
@@ -36,7 +36,7 @@ export async function world(R,scene,assets,small,shared,settings){
  maps.sky.wrapS=T.RepeatWrapping;scene.fog=new T.FogExp2(0xb5c6cf,.00098)
  scene.background=new T.Color(0xdee5eb)
  const sky=daylightSky(maps,scene)
- const {hemi,sun,focus}=outdoorLighting(R,scene,small,settings)
+ const {hemi,sun,focus,preset}=outdoorLighting(R,scene,small,settings)
  const rock=surface(new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,map:maps.stones,normalMap:maps.normal,roughness:.96}),
  {mortar:maps.plaster,mortarN:maps.plastern,moss:maps.cliff},`
  vec3 loc=vWorldP;
@@ -186,7 +186,7 @@ export async function world(R,scene,assets,small,shared,settings){
  let setLight=n=>{
   currentPreset=n
   sun.target.position.set(0,0,0)
-  sky.rotation.y=daylightPreset(sun,hemi,n)
+  sky.rotation.y=preset(n)
   ambient=hemi.intensity;R.shadowMap.needsUpdate=true
  }
  setLight(0)
@@ -259,7 +259,7 @@ export async function world(R,scene,assets,small,shared,settings){
  }
  function interior(camera,n,plate){
    const p=camera.position
-   town.show(plate,treeSetting)
+   town.show(plate,treeSetting,camera,settings)
    if(town.street&&town.street!==registered){
      // The village is built lazily, after the initial scene traversal.
      registered=town.street
@@ -274,18 +274,17 @@ export async function world(R,scene,assets,small,shared,settings){
    const surveyed=u>=-988&&u<-988+13*153.6&&v>=-868&&v<-868+15*153.6
    const modern=active||n===2026&&!plate&&opts?.enabled&&opts.scope==='street'&&surveyed
    settings.streetRange=modern&&opts.lighting?Math.max(0,H(p.x,p.z)+55-p.y):0
-   if(modern&&!maps.streetPack){
+   // The historical road field supplies dirt tracks. It can use the
+   // same metre-scale grass and soil grain without the modern land cover.
+   const groundDetail=modern&&opts.materials||n===1955&&surveyed&&!plate&&!settings.original&&!options.evidence
+   if(groundDetail&&!maps.streetPack){
      const loader=new T.TextureLoader()
      maps.streetPack=loader.load('street/grain.png',tex=>{
        tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.anisotropy=4
        ground.userData.aggregate.value=tex;maps.streetReady=true;redraw()
      })
-     if(!assets['sky.webp'])maps.streetSky=loader.load('street/sky.jpg',tex=>{
-       tex.colorSpace=T.SRGBColorSpace;tex.wrapS=T.RepeatWrapping;redraw()
-     })
    }
-   sky.material.uniforms.sky.value=modern&&opts.lighting&&maps.streetSky?.image?maps.streetSky:maps.sky
-   ground.userData.streetFinish.value.set(modern&&opts.materials&&maps.streetReady?1:0,opts?.scope==='pilot'?1:0)
+   ground.userData.streetFinish.value.set(groundDetail&&maps.streetReady?1:0,opts?.scope==='pilot'?1:0)
    sky.position.copy(p)
    const radius=Math.hypot(p.x,p.z)
    scene.fog.density=.00098-.00059*sm(210,1080,radius)

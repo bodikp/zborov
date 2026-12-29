@@ -108,9 +108,16 @@ try{
   for(const place of ['dlha-luka','kosice','presov','zborov']){
     await check('world-photos.html?world=sk.'+place+'@2026','#stage canvas',async page=>{
       await page.waitForSelector('#stage canvas');
+      const light=page.locator('#daylight');
+      assert(await light.isVisible());
       if(place==='dlha-luka'){
         await page.setViewportSize({width:390,height:844});
         await page.waitForSelector('.matchFrame.stack');
+        const key=await page.locator('#camera').inputValue();
+        await light.selectOption('afternoon');
+        assert.equal(new URL(page.url()).searchParams.get('light'),'afternoon');
+        assert.equal(await page.locator('#camera').inputValue(),key);
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
         const png=await page.evaluate(()=>{
           const frame=document.createElement('canvas');
           frame.width=600;frame.height=450;

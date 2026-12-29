@@ -1,4 +1,4 @@
-import {slattedBench} from './kosice-park.js';
+import {slattedBench} from '../architecture/slatted-bench.js';
 import {carving} from './neptune.js';
 // PO-WM-11878102, 54553149 and 62079194. Fractions follow the visible
 // axes, not cadastral subdivisions. Hidden shop interiors are illustrative.

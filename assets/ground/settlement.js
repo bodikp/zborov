@@ -1,0 +1,73 @@
+import {spatial} from '../architecture/sites.js';
+import {lawnSampler} from './lawn.js';
+import {patchNoise} from './catalog.js';
+
+const {abs,hypot,max,min}=Math;
+function strips(lines,pad){
+  return spatial(lines.map(({a,b,r=0})=>({a,b,r,
+    x:(a[0]+b[0])/2,z:(a[1]+b[1])/2,
+    w:abs(a[0]-b[0])+2*(r+pad),d:abs(a[1]-b[1])+2*(r+pad)})));
+}
+function clearance(index,box){
+  let nearest=Infinity;
+  index.hit(box,({x,z},{a,b,r})=>{
+    const dx=b[0]-a[0],dz=b[1]-a[1],u=x-a[0],v=z-a[1];
+    const t=max(0,min(1,(u*dx+v*dz)/(dx*dx+dz*dz||1)));
+    nearest=min(nearest,hypot(u-t*dx,v-t*dz)-r);
+    return false;
+  });
+  return nearest;
+}
+
+// Survey inputs in local metres. Absence of an observation does not imply
+// a lawn. Only observed planting, trees, yards and wet banks seed vegetation.
+// The terrain is sampled in render coordinates, including for rotated grids.
+export function settlementCover({height,grid=(x,z)=>[x,z],noise=(x,z)=>patchNoise(x,z,1),
+  beds=[],lawns=[],trees=[],roads=[],water=[],lots=[],verges=[],blocked}){
+  const margins=spatial(verges);
+  const park=lawns.length?lawnSampler(lawns,{height:0}):null;
+  const bands=spatial(beds.map(([x,z])=>({x,z,w:14,d:14})));
+  const canopy=spatial(trees.map(({x,z,h})=>({x,z,w:h,d:h,r:max(1,h*.46)})));
+  const yards=spatial(lots.map(({at:[x,z],width,depth,yaw=0})=>({
+    x,z,w:width+14,d:depth+14,halfX:width/2,halfZ:depth/2,c:Math.cos(yaw),s:Math.sin(yaw)
+  })));
+  const banks=strips(water,4),lanes=strips(roads,2);
+  return (x,z)=>{
+    const [u,v]=grid(x,z),box={x:u,z:v,w:.48,d:.48,a:0};
+    const y=height(x,z);
+    if(!Number.isFinite(y))return;
+    const bank=clearance(banks,box);
+    if(bank<0||blocked?.(box))return {height:y};
+    const road=clearance(lanes,box);
+    if(road<.22)return {height:y};
+    let nearest=Infinity,shade=0;
+    if(yards.hit(box,(_,lot)=>{
+      const dx=u-lot.x,dz=v-lot.z;
+      const a=abs(dx*lot.c-dz*lot.s)-lot.halfX,b=abs(dx*lot.s+dz*lot.c)-lot.halfZ;
+      nearest=min(nearest,hypot(max(a,0),max(b,0)));
+      return a<.25&&b<.25;
+    }))return {height:y};
+    bands.hit(box,(_,b)=>{nearest=min(nearest,hypot(u-b.x,v-b.z));return false});
+    if(canopy.hit(box,(_,t)=>{
+      const d=hypot(u-t.x,v-t.z);
+      shade=max(shade,1-d/t.r);
+      return d<.28;
+    }))return {height:y};
+    const patch=noise(x*.79,z*.79),wet=noise(x*.18,z*.18);
+    const base={height:y-.005,moisture:wet,shade};
+    if(bank<4)return {...base,cover:'bank',moisture:.94,density:min(1,4-bank)};
+    if(margins.hit(box,(_,m)=>m.cover(u,v)))return {...base,cover:'verge',cut:.67};
+    if(park?.(u,v).cover)
+      return {...base,cover:'lawn',density:(.25+.66*patch)*min(1,(road-.22)*1.8),cut:.57+.27*wet};
+    if(nearest<6.8){
+      const edge=nearest<1.55;
+      const wild=nearest>3.8&&road>1.75&&wet>.62&&shade<.35;
+      return {...base,cover:wild?'meadow':edge||patch>.71?'yard':'lawn',
+        density:min(1,(6.8-nearest)/2)*(.55+.45*patch),cut:(edge?1:.88)*(.81+.32*patch)};
+    }
+    if(road<1.75&&(shade>.1||nearest<9))
+      return {...base,cover:'verge',density:min(.9,1.75-road),cut:.64};
+    if(shade>.1)return {...base,cover:'forest',density:min(.85,shade*2)};
+    return {height:y};
+  };
+}

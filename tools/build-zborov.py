@@ -119,6 +119,8 @@ with tempfile.TemporaryDirectory(dir=root/'node_modules') as tmp:
     else:
         for k in ['cloud','surface','landcover']:assets[k+'.bin']=','
         for k in TEXTURES:assets[k]=None
+        # All eras can use the public panorama when the archive is absent.
+        assets['sky.webp']='street/sky.jpg'
         Path('faces.json').write_text('[]')
         Path('language/credits.json').write_text('{}')
         copy(root/'places/sk/localities/zborov/survey.md',src/'LICENSE-sources')

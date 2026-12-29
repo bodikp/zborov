@@ -1,7 +1,7 @@
 import {merchandise,tradeLettering} from './shop-stock.js';
 import {coffeeHouse,ribbonFront,sweptFront} from './shop-joinery.js';
 import {letters} from './metal-letters.js';
-import {turn} from './stonework.js';
+import {turn,elevation,wall} from './stonework.js';
 
 // A shallow stage visible through the window. The stock is illustrative,
 // not a claim about which tenant occupied a particular unit in 2026.
@@ -246,5 +246,81 @@ export function shopFascia(f,a,i,x,w,h,door){
       }
     }
     for(const s of [-1,1])f.pane('ceramic',ink,x+s*w*.298,y,.281,w*.258,.016);
+  }
+}
+
+// Glazing, blinds and display fittings on the reused shop bays. The silhouettes
+// suggest street activity without assigning a tenant to an unverified address.
+export function shopWindows(b,a){
+  const iron=0x35423f;
+  const point=wall(a.x,a.z,a.angle);
+  const f=elevation(b,(x,y,z)=>point(x,y+(a.base??0),z));
+  const n=a.shops??Math.max(2,Math.round(a.width/3.6));
+  const run=a.passage?.shopEnd??a.width;
+  const shades=[0x948774,0x788882,0xb8a788,0x637479];
+  for(let i=0;i<n;i++){
+    if(a.arcade||a.archBays?.includes(i)||(a.portal&&i===Math.floor(n/2)))continue;
+    const l=a.shopEdges?.[i]??i/n,r=a.shopEdges?.[i+1]??(i+1)/n;
+    const x=run*(l+r)/2,style=(a.seed+i)%4;
+    const {door,ww,hh=a.ground-.96}=shopOpening(a,i,n,run*(r-l));
+    if(a.displayCase&&door){
+      // Hours posted on the inside of the right-hand leaf.
+      const u=x+ww*.24;
+      f.box('boards',0xd5cbb2,u,1.49,-.069,.267,.374,.017);
+      for(let j=0;j<6;j++)f.pane('metal',0x565145,u,1.592-j*.039,-.057,j===0?.143:.197,.014);
+    }
+    if(!a.displayCase)for(const s of [-1,1]){
+      const u=x+s*ww*.24,w=ww*.435,low=hh*.145,high=hh*.746;
+      const tone=[0x576360,0x46595e,0x676358,0x415355][style];
+      // Muted shop interior below a brighter reflection of the opposite row.
+      const bottom=door?.708:low;
+      f.pane('glass',tone,u,(bottom+high)/2,.229,w,high-bottom,[.42,.48,1.17,1.04]);
+      f.pane('glass',0x95a2a1,u,hh*.837,.231,w,hh*.121,[.72,.86,1,.86]);
+      if(door){
+        f.box('joinery',0x665646,u+s*(w/2-.042),hh*.456,.251,.064,hh*.61,.049);
+        f.box('metal',0x8e8070,u,low*.48,.292,w,.087,.019);
+        if(s===1){
+          f.box('boards',0xd5cbb2,u,1.49,.252,.267,.374,.017);
+          for(let j=0;j<6;j++)f.pane('metal',0x565145,u,1.592-j*.039,.264,j===0?.143:.197,.014);
+        }
+        continue;
+      }
+      const blind=Math.max(.061,(.123+.057*((a.seed+i*3+s+1)%5))*(high-low));
+      f.pane('boards',shades[style],u,high-blind/2,.233,w,blind,.65);
+      for(let j=1;j*.069<blind;j++)
+        f.box('joinery',shades[style],u,high-j*.069,.242,w,.024,.028);
+      f.box('metal',iron,u,high-blind,.257,w,.038,.038);
+      if(style===1||style===3){
+        // Staggered shelves and book spines.
+        for(const y of [low+.095,low+.417]){
+          f.box('boards',0x80654a,u,y,.247,w,.047,.058);
+          for(let j=0;j<11;j++){
+            const t=j+i+a.seed+s+Math.floor(y*7);
+            if(t%7===0)continue;
+            const h=.125+.036*(t%4);
+            f.box('boards',[0xb99d69,0x805043,0x5b6154,0x8e9181,0x4f4941][t%5],
+              u+w*(j-5)/12,y+.022+h/2,.245,w*.066,h,.024);
+          }
+        }
+      }else{
+        // Fine rods suspend paired frames behind the transom.
+        const y=low+(high-low)*.37;
+        for(const sign of [-1,1])
+          f.box('metal',0x858478,u+sign*w*.205,(high+y)/2,.241,.012,high-y,.01);
+        f.box('joinery',0x554738,u,y,.247,w*.56,.606,.026);
+        f.pane('boards',0xd8cdb3,u,y,.263,w*.493,.539);
+        f.pane('render',style?0x967052:0x597267,u,y+.045,.265,w*.407,.346);
+        f.pane('metal',0x736551,u,y-.19,.265,w*.266,.014);
+      }
+    }
+    if(!a.shopfront&&(!door||!a.doorFrame)){
+      const length=ww*(.33+.047*(a.seed%6));
+      f.box('metal',0xbeaa7a,x,hh+.462,.302,ww+.163,.017,.018);
+      f.box('metal',0xbeaa7a,x,hh+.105,.302,ww+.163,.017,.018);
+      for(const s of [-1,1]){
+        f.box('metal',0xaf9262,x+s*length*.54,hh+.284,.308,length*.63,.024,.027);
+        f.ring('castBronze',0xdbc79e,x+s*.065,hh+.286,.315,.089,.023,18);
+      }
+    }
   }
 }

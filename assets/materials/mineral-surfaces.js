@@ -1,5 +1,5 @@
 import {fountainTile} from './fountain.js';
-// Hlavná's exposed sandstone and rendered walls. Derive colour, slope and
+// Exposed sandstone and rendered walls. Derive colour, slope and
 // roughness from the same pores, wash marks and eroded edges in both engines.
 import {civicTile} from './civic.js';
 import {surfaceMaps} from './mesh.js';

@@ -4,12 +4,13 @@ import {streetDetails,displayWindow} from './presov-street.js';
 import {eastFront,entranceSteps} from './presov-east.js';
 import {terrace} from './presov-terrace.js';
 import {lawn,evergreen} from './presov-lawn.js';
-import {mineralSurfaces} from '../materials/presov-mineral.js';
+import {mineralSurfaces} from '../materials/mineral-surfaces.js';
 import {neptune} from './neptune.js';
-import {portalLeaves} from './presov-leaves.js';
+import {avenueLeaves} from '../vegetation/avenue.js';
 import {pavingField} from './presov-paving.js';
 // Prešov, Hlavná. Y up, +X east, +Z south. See places/sk/localities/presov.
-import {publicSpace,shopWindows,metodova,walk,parkEdges,distantFront} from './hlavna.js';
+import {shopWindows} from '../architecture/shop-display.js';
+import {publicSpace,metodova,walk,parkEdges,distantFront} from './hlavna.js';
 import {townAssembly} from './town.js';
 import {frontageRow,bed,plantTrees} from './urban.js';
 import {shrub} from '../vegetation/shrubs.js';
@@ -395,6 +396,10 @@ export function compose({materials=true,placed,survey=false}={}){
   });
   const park=town.section('Trees');
   plantTrees(park,trees,.08,i=>i===0?3.82:6.67+(i*47%11)*.43,placed);
-  const foliage=town.retain(portalLeaves(park));
+  // Retain the original close crowns for static study exports. The visitor
+  // selects the same blade geometry on every approach.
+  const foliage=town.retain(avenueLeaves(park,{
+    studyDetail:(x,z)=>Math.min(Math.hypot(x+3,z-34),Math.hypot(x+42,z-5),Math.hypot(x+17,z+19))<=8
+  }));
   return {group,parts,reflections,foliage,dispose:town.dispose};
 }
