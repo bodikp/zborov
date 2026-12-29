@@ -1,5 +1,6 @@
 // Cross-check a built Lab against the current source records and placement totals.
 import assert from 'node:assert/strict';
+import {build} from 'esbuild';
 import {readFileSync} from 'node:fs';
 import {landmarkRows,viewsFor,viewerKind,studyRoute} from '../apps/asset-lab/asset-views.js';
 import {catalogue} from '../packages/catalogue/usage.js';
@@ -41,7 +42,7 @@ const named=byRole('scene').filter(r=>r.line);
 assert.deepEqual(data.index,read('reviews'));
 for(const h of [...houses,...presovFronts]){
   const r=named.find(r=>r.id===h.id);
-  assert.deepEqual(r.line,h.line);
+  assert.deepEqual(r.line,h.mainLine??h.line);
   assert.equal(api.get(r.asset).entry.key,h.type);
 }
 for(const row of named)assert(api.usedBy(row.roof).some(r=>r.parent===row.parent&&r.id===row.id));
@@ -110,3 +111,8 @@ for(const [year,{rooms}] of Object.entries(regional.castle))
   assert.deepEqual(api.parts('landmark.sk.zborov.makovica.'+year).rooms,rooms);
 console.log('Verified',data.models.length,'models,',api.rows.length,'footprints,',named.length,'frontages,',
   rooms.length,'room objects,',byRole('deck').length,'decks and',data.uses.length,'direct uses');
+
+// The Lab loads these street views as separate modules, including lazy walk
+// imports. Resolve the published graph so missing copies fail before release.
+await build({entryPoints:['dist/square.js','dist/presov.js'],bundle:true,write:false,
+  outdir:'dist',format:'esm',external:['three','three/*']});
