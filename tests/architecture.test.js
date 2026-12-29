@@ -876,3 +876,37 @@ test('the wall palette changes sash finish without changing openings or dated fr
   }
   assert.throws(()=>applySashPalette(resolveHouse(study),{...palette,joinery:[{finish:'white'}]}),/timber/);
 });
+
+test('room pairs follow the living end around a house without moving the wagon or entry',()=>{
+  function measure(h,role,length){
+    const lights=[],doors=[];
+    houseElevation({quad(m,c,a,b,d){
+      if(m==='glazing'&&d[1]-a[1]>1)lights.push((a[0]+b[0])/2);
+    }},h,{point:(...p)=>p,length,eave:3.9,role,wallBottom:-.4,onEntrance:o=>doors.push(o)});
+    return {lights,doors};
+  }
+  for(const [template,width,depth] of [['richvald',20,7],['dlha',21,8],['podhradie',16,7],['fricka',6,18]]){
+    const h=resolveHouse({template,width,depth},{id:'two-rooms'});
+    const regular={...h,parts:{...h.parts,windowPairs:undefined,livingEnd:undefined}};
+    const side=template==='fricka';
+    if(template==='richvald')assert.equal(h.parts.livingEnd,'right');
+    if(side)assert.equal(h.parts.livingEnd,'front');
+    for(const role of side?['left']:['front','rear']){
+      const length=side?depth:width;
+      const {lights,doors}=measure(h,role,length),before=measure(regular,role,length);
+      assert.deepEqual(doors,before.doors);
+      assert.equal(lights.length,before.lights.length);
+      const right=side||(role==='front')===(h.parts.livingEnd==='right');
+      const i=right?lights.length-2:0;
+      assert(lights[i+1]-lights[i]>1.2&&lights[i+1]-lights[i]<1.85);
+      assert(Math.abs(lights[i]+lights[i+1]-before.lights[i]-before.lights[i+1])<1e-6);
+    }
+  }
+  const lit=resolveHouse({template:'richvald',width:20,depth:7},{
+    changes:[{from:1955,source:'fixture',values:{endWindows:'pair'}}]
+  });
+  assert.equal(lit.parts.livingEnd,undefined);
+  assert.deepEqual(lit.parts.windowPairs,[3]);
+  for(const [template,width,depth] of [['cart-barn',16,6],['richvald',10,6],['stebnik',16,8]])
+    assert.equal(resolveHouse({template,width,depth}).parts.livingEnd,undefined);
+});

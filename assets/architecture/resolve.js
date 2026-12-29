@@ -112,15 +112,6 @@ export function resolveHouse({template,width,depth},{id='study',year,changes=[],
     if(pairs>0){
       p.bays+=2*pairs;
       origin.bays='inferred/frontage';
-      // Group two existing openings at the living end. A second pair
-      // is possible beside the pantry, never across it or the entrance.
-      if(!p.shutters&&!p.paired&&!p.projection){
-        const left=p.pantryEnd==='left'?1:0;
-        const right=p.bays-(p.pantryEnd==='right'?3:2);
-        const livingLeft=p.pantryEnd?p.pantryEnd==='right':sample(id,'living-end')<.5;
-        p.windowPairs=sample(id,'second-room')<.5?[left,right]:[livingLeft?left:right];
-        origin.windowPairs='inferred/room-grouping';
-      }
     }
   }
   // Both end-room arrangements occur on coated houses. Allow room for
@@ -128,6 +119,26 @@ export function resolveHouse({template,width,depth},{id='study',year,changes=[],
   if(p.endWindows==='auto'){
     const span=p.entry==='side'?width:depth;
     p.endWindows=span>=3.3&&span>=5+4*sample(id,'end-room')?'pair':'single';
+  }
+  // Express room position in the house frame. The return may have a
+  // different bay count, so only the end transfers between elevations.
+  if(year===1955&&model.kind==='house'&&!p.shutters&&!p.paired&&!p.projection&&
+      !p.infill&&!p.passage&&(p.entry==='centre'||p.entry==='side')&&
+      (p.entry==='side'?depth:width)>=12){
+    const livingLeft=p.pantryEnd?p.pantryEnd==='right':!p.garage&&sample(id,'living-end')<.5;
+    // Where the end room already has two lights, retain independent
+    // spacing on the opposite long wall. Avoid a pair on every face.
+    if(p.endWindows!=='pair'){
+      p.livingEnd=p.entry==='side'?'front':livingLeft?'left':'right';
+      origin.livingEnd='inferred/room-grouping';
+    }
+    if(p.entry==='centre'&&p.bays>=5&&p.bays%2===1){
+      const left=p.pantryEnd==='left'?1:0;
+      const right=p.bays-(p.pantryEnd==='right'?3:2);
+      const second=p.bays>=7&&!p.garage&&sample(id,'second-room')<.5;
+      p.windowPairs=second?[left,right]:[livingLeft?left:right];
+      origin.windowPairs='inferred/room-grouping';
+    }
   }
   if(p.courses&&p.wall!=='joinery')throw RangeError('Timber courses require exposed joinery');
   if(p.form==='hip'&&p.gableApron)throw RangeError('A hipped roof has no gable apron');

@@ -265,7 +265,13 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
   const centres=sash+.48+.44*sample(house.id,'window-gap');
   // The near and far meshes must cut the same openings. Move each pair
   // symmetrically around its original midpoint, preserving the gate grid.
-  const groups=front&&bays===p.bays?p.windowPairs:null;
+  let groups=front&&bays===p.bays?p.windowPairs:null;
+  // Rear +X points toward the left end. On a side-entry plan the
+  // opposite long wall runs from the back toward the street.
+  if(p.livingEnd&&bays>=4){
+    if(role==='rear'&&p.livingEnd!=='front')groups=[p.livingEnd==='left'?bays-2:0];
+    if(role==='left'&&p.livingEnd==='front')groups=[bays-2];
+  }
   const pairShift=max(0,(dx-centres)/2);
   let door;
   for(let j=0;j<count;j++){

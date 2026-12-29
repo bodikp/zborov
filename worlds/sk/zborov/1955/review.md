@@ -14,6 +14,18 @@ achieved:
 
 The target remains A2/R3/C3. Treat this as a working reconstruction. The historical mosaic supports the arrangement of the main groups, open ground and crossings. Its exposure year and registration remain unresolved. Neither a roof mark nor a plausible door establishes who lived there or what the façade looked like.
 
+### Windows around the living room
+
+At 8c555f9a H110 has evenly spaced lights across the long wall facing the viewer in `west-lane`. The [regional plans and photographs](../../../../research/interiors/1900-1960.md) support distinct room uses (YR-10, YR-12) and close pairs on timber and pale walls (PH-05). They leave the location of individual rooms and window spacings in Zborov uncertain. Treat these as L1 inferences.
+
+The [plan](../../../../assets/architecture/resolve.js) keeps the living room away from the wagon passage or pantry. The [elevation](../../../../assets/architecture/front.js) groups existing openings about their midpoint. The reverse wall reads the end in its own direction. A side entrance leaves the street end available to the living room. Where the end already has a pair, the opposite long wall keeps its spacing.
+
+The first pass grouped lights on 185 houses. After the end-window check, 156 of 205 house models carry at least one grouping, including the previous extended frontages. Of these, 116 have front pairs and 117 have a pair on the opposite long wall. The latter comprise 31 Richvald, 40 Frička, 32 Podhradie and 14 Dlhá Lúka houses. These counts describe the model. All 304 approach paths match 8c555f9a point for point.
+
+The independent reviewer checked four 640 × 400 Three.js visitor stills from the first pass. They found clearer pairs at the far end in `west-lane`, beyond the entrance in `new-lane` and on the background porch house in `court-rear`. In `court-lane` the pale sashes still merge with the plaster. The wagon opening and door remain clear.
+
+The older `new-lane` reference had different fences and planting. I rendered a matched control with the 8c555f9a plan and elevation. The reviewer found the wider solid corner plausible on H180's 23 m frontage, with windows on the gable end. No photograph establishes that exact wall. The revised walk found no obstruction across 27,510 approach probes and 13,966 road probes. All 34 full routes and 12,656 steps passed across eras.
+
 ### Kitchen rows at the lane
 
 At af64c5cb two dark rectangular slabs flank the wagon approach in `court-lane`. The [shared garden geometry](../../../../assets/vegetation/garden.js) now puts the vegetables on paired earth ridges with a lower furrow and margins below grade. The 1955 and 2026 assemblies both use this component. Comparing 100 seeds at four widths against af64c5cb gave identical positions and shading for all 35,200 leaf quads.
