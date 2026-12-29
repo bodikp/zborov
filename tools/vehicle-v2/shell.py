@@ -303,11 +303,24 @@ def lamp(net):
         cover = a.copy()
         cover[1:-1,1:-1] += [.006,0,.004]
         patch('Lens surface',cover+inward*side*.023,[1-2*side,0,1-2*side],lens)
+    # Chrome indicator tube with fine concentric ridges in its clear cap.
+    turn = (1.84,.724,.576)
+    for i in range(6):
+        d = -.006-i*.0068
+        revolve('Indicator sleeve',turn,.51,[(.033,d),(.035,d-.002),(.033,d-.006)],chrome,segments=24)
+    for i in range(7):
+        r = .0044*(i+1)
+        revolve('Indicator ridge',turn,.51,[(r-.002,.004),(r,.006),(r+.002,.004)],lens,segments=24)
     for centre,r,angle in [((1.748,.707,.67),.068,.116),((1.916,.671,.509),.047,.095),
-                           ((1.84,.724,.576),.032,.51)]:
+                           (turn,.032,.51)]:
         revolve('Reflector sleeve',centre,angle,[(r+.002,.001),(r+.003,-.004),(r+.004,-.049),(r-.004,-.059)],chrome)
         revolve('Reflector',centre,angle,[(r*t,r*(t*t-1)*.414) for t in [.01,.18,.34,.52,.69,.84,.94,1]],
                 reflector,segments=17,level=0)
+        if r>.04:
+            # Shallow stepped reflector sectors surrounding the optical axis.
+            for i in range(3):
+                x = -.012*i
+                revolve('Chrome return',centre,angle,[(r+.003,x),(r+.009,x-.004),(r+.006,x-.014)],chrome)
         revolve('Chrome bezel',centre,angle,[(r*.95,-.004),(r,.002),(r+.003,.002),(r+.006,-.006),(r+.006,-.02)],chrome)
         revolve('Bulb shield',centre,angle,[(.0001,-r*.11),(.007,-r*.13),(.009,-r*.18),(.007,-r*.7)],alloy)
 
@@ -371,7 +384,7 @@ def seams():
         [(-1.522+.081*math.cos(t),.904+.082*math.sin(t)) for t in np.linspace(0,math.tau,33)]],.0018,black)
 
 
-    on_skin('Fender joint',['Bumper','Wing and side skin'],[
+    on_skin('Fender joint',['Bumper','Bumper cheek','Wing and side skin'],[
         [(1.46,.593),(1.552,.593),(1.626,.593),(1.669,.596),(1.708,.644),(1.729,.66)]],.0016,graphite)
     on_skin('Bonnet seam',['Bonnet and shoulder'],[
         [(.92,.733),(1.01,.731),(1.106,.721),(1.42,.696),(1.722,.675)]],.002,black,axis=1)
@@ -397,8 +410,8 @@ def nose():
         r[-1] = (r[-1,0],shoulder(r[-1,0]),width(r[-1,0]))
         rows.append(r)
     patch('Bonnet and shoulder',rows+[brow],[0,1,0])
-    patch('Bonnet leading edge',[[np.array(v)+[dx,dy,0] for v in brow[:8]]
-                                  for dx,dy in [(-.008,.001),(.002,.001),(.004,-.005),(-.009,-.008)]],[1,0,0],black)
+    patch('Bonnet leading edge',[[np.array(v)+[dx,dy,0] for v in brow[:7]]
+                                  for dx,dy in [(-.008,-.002),(.001,-.002),(.002,-.005),(-.009,-.008)]],[1,0,0],black)
     mid = [(2.083,.65,0),(2.076,.65,.18),(2.05,.65,.355),(2.037,.647,.417),
            (1.957,.671,.536),(1.876,.691,.641),(1.761,.711,.73),
            (1.653,.777,.772),(1.642,.754,.815),(1.63,.734,.852)]
@@ -435,7 +448,10 @@ def nose():
         for i,dist in enumerate([0,.005,.013,.027,.035,.036,.025,.014,.008,0]):
             x,y,z=curve[i]
             curve[i]=(x+dist,y,z+dist*.39)
-    patch('Bumper', [heel,crown,rim],[1,0,.5])
+    # End subdivision boundaries at the same station as the bottom of
+    # the fender. Otherwise the long bumper spline bridges the lamp corner.
+    patch('Bumper', [row[:8] for row in (heel,crown,rim)],[1,0,.5])
+    patch('Bumper cheek',[row[7:] for row in (heel,crown,rim)],[1,0,1])
     # Rounded side termination with a rolled paint return into the intake.
     upper_end,lower_end = np.array(rim[6:]),np.array(lower[6:])
     end_rows = []

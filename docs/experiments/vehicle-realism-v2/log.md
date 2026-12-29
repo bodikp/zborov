@@ -261,3 +261,9 @@ E04w AF 27.397 / 38.538 / 33.945 / 33.816 → AG 26.468 / 35.468 / 33.945 / 33.8
 ## E04y · Shared edge and reflector sleeves
 
 Join the fender and bumper using matching spline endpoints. Trim the leading seal at the bonnet boundary, add shallow reflector fluting, and seat the indicator sleeve behind the cover.
+
+E04x AI on AF geometry reduces front MAE 28.512 → 27.947, rear 26.350 → 26.239. Over 80 pixels fall 19596 → 17916 front and 18343 → 16341 rear. These reduced-scale gains do not demonstrate convergence on native photos. E04y AH lowers the 192 × 142 bumper joint box from 33.48 in AF to 18.57, but the 177 × 144 indicator box worsens from 68.99 to 78.34. Keep the bumper joint and revisit the dark reflector cavities.
+
+## E04z · Headlight case
+
+End the surround with a tighter swept gasket, extend the chrome reflector skirts and insert a moulded silver rear tray. Test at the E04o camera and unmodified light first. Use headlight.py to inspect six fixed rectangles in addition to the original corners.py.
