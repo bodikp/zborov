@@ -4,8 +4,8 @@ import {buildFront} from '../architecture/townhouse.js';
 import {gardenTree} from '../vegetation/study-tree.js';
 import {shrub} from '../vegetation/shrubs.js';
 
-export function frontage(b,spec,id=spec.id) {
-  const a=buildFront(b,spec);
+export function frontage(b,spec,id=spec.id,facade) {
+  const a=buildFront(b,spec,facade);
   b.placed?.({id,builder:'buildFront',key:a.type,front:a});
   return a;
 }

@@ -1,3 +1,4 @@
+import {letters} from './metal-letters.js';
 import {turn} from './stonework.js';
 
 // A shallow stage visible through the window. The stock is illustrative,
@@ -6,7 +7,7 @@ export const displayDepth=1.58;
 const wood=0x876041,brass=0xc2a369;
 const covers=[0xa2523c,0xb79966,0x3a6260,0x5c4a45,0xe0d2ac,0x6b7b8a];
 
-export function shopDisplay(batch,f,x,width,height,door,seed){
+export function shopDisplay(batch,f,x,width,height,door,seed,front){
   const {pane,box}=f,w=width,top=height*.75,low=height*.14;
   const back=.015-displayDepth;
   const style=seed%4;
@@ -40,7 +41,38 @@ export function shopDisplay(batch,f,x,width,height,door,seed){
   const blind=.12+.09*(seed%5);
   pane('boards',0xb3a38a,x,top-blind/2,-.184,w*.94,blind,[.6,.65,.41,.42]);
   box('metal',0x4c4943,x,top-blind,-.184,w*.94,.031,.036);
-  if(style===0||style===2){
+  if(front==='office'){
+    // Freestanding information sheets behind the lower band of film.
+    for(const sign of [-1,1]){
+      const u=x+sign*w*.21;
+      box('metal',0xa4a29b,u,counter+.41,-.532,.026,.82,.034);
+      box('metal',0xd4d1c3,u,counter+.87,-.532,w*.37,.515,.028);
+      pane('boards',0xe7e2ce,u,counter+.87,-.508,w*.344,.486);
+      pane('render',0x749455,u,counter+1.03,-.502,w*.323,.119);
+      for(let j=0;j<5;j++)pane('metal',0x4b534f,u,counter+.936-j*.054,-.5,w*.234,.015);
+    }
+  }else if(front==='cafe'){
+    // Espresso cups, saucers, bottles and a framed menu.
+    for(let j=0;j<2;j++){
+      const y=counter+.44+j*.515;
+      box('boards',wood,x,y-.024,-1.26,w*.95,.048,.324);
+      for(let k=0;k<9;k++){
+        const [X,Y,Z]=f.point(x+w*.092*(k-4),y,-1.247);
+        const tint=[0x44352a,0x354c3e,0x8a6340][(k+seed+j)%3];
+        turn(batch,X,Z,[[0,.05],[.17,.05],[.23,.021],[.31,.019],[.32,.003]]
+          .map(([dy,r])=>[Y+dy,r,tint,'glass']),7);
+        pane('boards',0xdbc9a8,x+w*.092*(k-4),y+.095,-1.196,.074,.083);
+      }
+    }
+    for(const k of [-1,0,1]){
+      const [X,Y,Z]=f.point(x+k*.283,counter,-.474);
+      turn(batch,X,Z,[[0,.107],[.015,.108],[.029,.045],[.115,.073],[.115,.064],[.072,.059]]
+        .map(([dy,r])=>[Y+dy,r,0xf1debe,'ceramic']),10);
+    }
+    box('joinery',wood,x,counter+.587,-.859,.68,1.174,.058);
+    pane('boards',0x282e29,x,counter+.6,-.822,.603,1.059);
+    for(let k=0;k<9;k++)pane('ceramic',0xe4d9b9,x,counter+.984-.087*k,-.814,k%3?.444:.249,.018);
+  }else if(style===0||style===2){
     // Books toward the rear, with larger jackets facing the street.
     for(let k=0;k<3;k++){
       const y=counter+.22+k*.42;
@@ -95,5 +127,100 @@ export function shopDisplay(batch,f,x,width,height,door,seed){
       }
       pane('metal',0x866a47,u,y-.274,d+.035,w*.106,.018);
     }
+  }
+}
+
+// The opening and the fittings share one measurement, including the
+// clearances for the outer piers. Widths are in metres at the wall face.
+export function shopOpening(a,i,n,stride){
+  const door=i===Math.floor(n/2);
+  const style=a.shopfront;
+  const regular=Math.min(stride*.76,3.45);
+  if(!style||a.arcade||a.archBays?.includes(i))return {door,ww:regular};
+  const narrow=style==='plain'||style==='office';
+  const width=a.shopWidths?.[i]??(narrow?Math.min(stride*.58,door?1.98:2.45):regular);
+  const ww=Math.min(stride-.43,width);
+  const hh=a.ground-(narrow?1.31:style==='cafe'?.86:1.07);
+  return {door,ww,hh};
+}
+
+// An enamelled panel, with a folded edge, wall fixings and glazing clips.
+// Project the light housings well above the pedestrian envelope.
+export function shopFascia(f,a,i,x,w,h,door){
+  const style=a.shopfront;
+  if(style==='plain'||style==='gallery')return;
+  const timber=style==='timber',office=style==='office',cafe=style==='cafe';
+  if((cafe||office)&&door)return;
+  const y=h+(office?.51:.33),span=w+(timber?.48:.22);
+  if(timber&&!door&&(i+a.seed)%3===1){
+    // A recessed timber fanlight where a run of shop windows continues.
+    f.box('joinery',a.joinery,x,h+.251,.101,span,.478,.171);
+    for(let j=-2;j<=2;j++){
+      const u=x+j*span*.191;
+      f.pane('glass',0x464642,u,h+.251,.194,span*.173,.345);
+      f.ring('metal',0xa5895d,u,h+.251,.202,.118,.024);
+    }
+    return;
+  }
+  const c=a.shopSigns??a.joinery??0x41372f;
+  const colour=a.signColours?.[i]??c;
+  const edge=timber?0xb49458:0x807970;
+  f.box('metal',0x403c35,x,y,.116,span,.48,.196);
+  f.box(timber?'joinery':'boards',colour,x,y,.225,span-.041,.436,.088);
+  for(const s of [-1,1]){
+    f.box('metal',edge,x,y+s*.203,.278,span-.05,.023,.025);
+    if(timber)f.box('joinery',colour,x+s*(w*.5+.136),h*.5,.235,.215,h,.24);
+    if(w>2.4&&!office){
+      const u=x+s*w*.316;
+      f.box('metal',0x3f3934,u,y+.318,.394,.029,.039,.548);
+      f.box('metal',0x403930,u,y+.289,.643,.212,.102,.112);
+      f.pane('ceramic',0xf0d9ab,u,y+.271,.704,.173,.038);
+    }
+  }
+  // Unbranded signs. Repeat a simple motif only across the same premises.
+  const ink=timber?0xe6c78a:0xf6efdb;
+  if(door){
+    // A generic entry marker, with no claim about a specific tenant.
+    const size=Math.min(.214,w/6);
+    for(const [j,c] of [...'VSTUP'].entries()){
+      const p=(u,v)=>[x+size*(j-2+.68*(u-.5)),y+size*(v-.5)];
+      for(const stroke of letters[c])for(let k=2;k<stroke.length;k+=2)
+        f.strip('ceramic',ink,p(stroke[k-2],stroke[k-1]),p(stroke[k],stroke[k+1]),.286,.115*size);
+    }
+    return;
+  }
+  if(office){
+    f.pane('boards',colour,x,y-h*.61,-.03,w*.92,.31);
+    for(const s of [-1,1]){
+      f.pane('metal',ink,x+s*w*.31,y-h*.61,-.021,.083,.19);
+    }
+  }
+  if(cafe){
+    f.ring('ceramic',ink,x,y,.281,.109,.021,16);
+    f.ring('ceramic',ink,x+.128,y,.282,.048,.018,10);
+    for(const s of [-1,1])f.pane('ceramic',ink,x+s*w*.256,y,.282,w*.25,.019);
+  }else if(!office&&(a.seed+i)%4===1){
+    // Double mat around a small hanging print.
+    for(const [u,v,c,z] of [[.38,.268,ink,.281],[.316,.213,colour,.285],[.232,.145,ink,.289]])
+      f.pane('ceramic',c,x,y,z,u,v);
+  }else if(!office&&(a.seed+i)%4!==3){
+    // Open-book profile over the window with the book display.
+    for(const s of [-1,1]){
+      const p=[[0,-.119],[.14,-.057],[.246,-.055],[.246,.128],[.14,.123],[0,.058],[0,-.119]];
+      for(let j=1;j<p.length;j++){
+        const at=([u,v])=>[x+s*u,y+v];
+        f.strip('ceramic',ink,at(p[j-1]),at(p[j]),.282,.021);
+      }
+    }
+  }else{
+    const m=office?3:timber?1:2;
+    for(let j=0;j<m;j++){
+      const u=x+(j-(m-1)/2)*.234;
+      for(const s of [-1,1]){
+        f.strip('ceramic',ink,[u-.119,y],[u,y+s*.117],.282,.026);
+        f.strip('ceramic',ink,[u+.119,y],[u,y+s*.117],.282,.026);
+      }
+    }
+    for(const s of [-1,1])f.pane('ceramic',ink,x+s*w*.298,y,.281,w*.258,.016);
   }
 }

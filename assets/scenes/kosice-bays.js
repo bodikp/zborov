@@ -12,6 +12,32 @@ export function streetBays(b,a){
     const edge=i=>[u+r*Math.cos(i*Math.PI/16),y+r*Math.sin(i*Math.PI/16),d];
     for(let j=0;j<32;j++)f.quad(material,tint,[u,y,d],edge(j),edge(j+1),edge(j+1));
   };
+  if(address==='87'){
+    // KE-WM-131332896. Paired ribbon windows, a red attic frieze and
+    // an offset display above a continuous dark dado.
+    f.box('bandStone',0x6b3e31,0,.278,.103,w,.556,.22);
+    for(const y of [g-.34,g+storey-.12,h-.65])
+      f.box('skim',trim,0,y,.124,w,.24,.242);
+    for(const s of [-1,1]){
+      f.box('skim',trim,s*(w/2-.172),h*.5,.112,.325,h,.193);
+      for(const i of [1,3])f.pane('boards',0x63342b,s*i*w/8,h-.945,.133,.641,.204);
+    }
+    for(let j=0;j<2;j++){
+      const y=g+storey*(j+.48);
+      f.box('skim',trim,0,y-storey*.25-.105,.185,w*.838,.225,.24);
+      f.box('skim',trim,0,y+storey*.25+.122,.17,w*.838,.235,.24);
+    }
+    f.ring('metal',0xad8e53,0,g+storey,.306,.384,.083,32);
+    disk('glass',0x595647,0,g+storey,.315,.323);
+    f.box('boards',0xd3bd9c,-.18*w,.645,.017,w*.49,.31,.235);
+  }
+  if(address==='106'){
+    // Separate wall courses and the small pavement-side notice case.
+    for(let j=0;j<6;j++)f.box('skim',0xf2e7d5,0,.46+j*.525,.042,.985,.114,.096);
+    f.box('metal',0x473638,w*.447,2.01,.151,.64,.89,.136);
+    f.pane('boards',0xf5ecd3,w*.447,2.01,.223,.55,.79);
+    for(let i=0;i<6;i++)f.pane('render',i%2?0x6f5446:0xb2a08c,w*.447,2.28-i*.099,.228,.38,.028);
+  }
   if(address==='11'){
     // A low attic screen, with three round lights over the sash axes.
     f.box('skim',paint,0,h+.85,-.19,w,2.06,.43);

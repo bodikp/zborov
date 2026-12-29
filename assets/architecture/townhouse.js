@@ -1,4 +1,4 @@
-import {displayDepth,shopDisplay} from './shop-display.js';
+import {displayDepth,shopDisplay,shopOpening,shopFascia} from './shop-display.js';
 import {numberPlate,tradeSign} from './street-details.js';
 import {reveals,curtains} from './reveals.js';
 import {wall,elevation,hip,turn} from './stonework.js';
@@ -205,11 +205,15 @@ function cornerTower(batch,f,a){
   }
 }
 
-export function buildFront(batch,spec){
+export function buildFront(batch,spec,facade){
   const a=resolveFront(spec),{width:w,depth:d,eave:h,ground:g,trim,paint,bays:n,levels:l}=a;
   const local=wall(a.x,a.z,a.angle);
   const point=a.base?(u,y,v)=>local(u,y+a.base,v):local;
   const f=elevation(batch,point),{pane,box}=f;
+  if(facade){
+    facade(batch,f,a);
+    return roof(f,a);
+  }
   if(a.plinth)box('bandStone',0x938879,w/2,-a.plinth/2,-d/2,w,a.plinth,d);
   const step=w/n,seed=a.seed??7,accent=a.accent??trim;
   if(a.turret)cornerTower(batch,f,a);
@@ -224,14 +228,15 @@ export function buildFront(batch,spec){
   const retail=!!(inset&&a.shop&&a.shops!==0&&d>displayDepth);
   a.displayCase=retail;
   const shopHoles=[];
+  const groundSashes=inset&&a.groundSashes&&!a.shop;
   if(a.passage)carriageway(batch,f,a);
   else{
     if(retail){
       box('render',paint,w/2,g/2,-(d+displayDepth)/2,w,g,d-displayDepth);
       box('render',paint,w/2,(h+g)/2,-(d+depth)/2,w,h-g,d-depth);
     }else box('render',paint,w/2,h/2,-(d+depth)/2,w,h,d-depth);
-    if(inset&&!retail)reveals(f,paint,w,0,g,depth,[]);
-    if(!retail)box('bandStone',0x9b9180,w/2,.34,.02,w,.68,.21);
+    if(inset&&!retail&&!groundSashes)reveals(f,paint,w,0,g,depth,[]);
+    if(!retail&&!groundSashes)box('bandStone',0x9b9180,w/2,.34,.02,w,.68,.21);
   }
   for(const [b,z,t] of [[g-.16,.17,.24],[g+.11,.28,.14],[h-.57,.14,.18],[h-.32,.21,.16],[h-.1,.34,.22]])
     box('skim',trim,w/2,b,z/2,w+.08,t,z+.13);
@@ -309,7 +314,23 @@ export function buildFront(batch,spec){
       ends.some((t,i)=>i&&!(t>ends[i-1]))))throw Error('Invalid shop edges');
   for(let i=0;i<openings;i++){
     const stride=(ends[i+1]-ends[i])*run,x=(ends[i+1]+ends[i])*run/2;
-    const door=i===Math.floor(openings/2),ww=Math.min(stride*.76,3.45);
+    const {door,ww,hh:head}=shopOpening(a,i,openings,stride);
+    if(groundSashes){
+      const u=(a.centres?.[i]??(i+.5)/n)*w,span=door?1.58:a.sashWidth??1.16;
+      const height=door?3.39:2.417,y=door?height/2:2.296;
+      shopHoles.push({x:u,y,w:span,h:height});
+      sash(lining,u,y,span,height,trim,0,i,0xe5e2d5,f);
+      if(door){
+        lining.box('joinery',0xd6d3ca,u,.559,.186,span,1.118,.121);
+        for(const s of [-1,1])lining.box('metal',0x896c47,u+s*.094,1.292,.251,.032,.396,.061);
+        box('bandStone',trim,u,height+.178,.192,span+.723,.169,.493);
+        box('bandStone',0x928377,u,.061,.086,span+.23,.122,.78);
+      }else{
+        for(let k=-2;k<=2;k++)
+          lining.pane('joinery',0xeee8dd,u+k*span*.166,y+.816,.181,.028,.694);
+      }
+      continue;
+    }
     if(a.arcade||a.archBays?.includes(i)){
       const hh=g-.46,rise=Math.min(ww*.47,hh*.34),c=a.joinery??iron;
       if(retail&&!door){
@@ -340,6 +361,24 @@ export function buildFront(batch,spec){
         const angle=k*Math.PI/6;
         f.strip('joinery',c,[x,hh-rise],[x+Math.sin(angle)*ww/2,hh-rise+rise*Math.cos(angle)],.17,.048);
       }
+    }else if(door&&a.portal&&retail&&a.shopfront){
+      // Recess the carriage doors behind the street-side piers.
+      const high=g-.39;
+      shopHoles.push({x,y:high/2,w:ww,h:high});
+      box('bandStone',0x8d8174,x,.042,-.69,ww,.09,1.77);
+      for(const s of [-1,1]){
+        const u=x+s*ww*.25;
+        box('boards',0x422e21,u,high/2,-1.429,ww*.495,high,.144);
+        for(const t of [.23,.71]){
+          box('joinery',0x624736,u,high*t,-1.34,ww*.443,high*.408,.068);
+          pane('boards',0x36281f,u,high*t,-1.302,ww*.394,high*.355);
+        }
+        box('metal',0xc2985f,x+s*.109,1.21,-1.236,.055,.472,.104);
+        box('skim',trim,x+s*(ww/2+.18),high/2,.14,.36,high,.36);
+        for(const t of [.33,high-.25])
+          box('bandStone',trim,x+s*(ww/2+.18),t,.154,.51,.39,.476);
+      }
+      box('skim',trim,x,high+.091,.18,ww+.91,.19,.51);
     }else if(door&&a.portal){
       f.arch('boards',0x4c3928,x,.04,.23,ww,g-.31,ww*.45,.29,trim,false);
       box('metal',iron,x,1.5,.26,.055,3,.04);
@@ -348,11 +387,11 @@ export function buildFront(batch,spec){
         box('bandStone',trim,x+k*ww*.67,3.22,.23,.59,.23,.61);
       }
     }else if(a.shop){
-      const hh=g-.96;
+      const hh=head??g-.96;
       const shop=retail?lining:f;
       if(retail){
         shopHoles.push({x,y:hh/2,w:ww+.12,h:hh});
-        shopDisplay(batch,f,x,ww,hh,door,seed+i);
+        shopDisplay(batch,f,x,ww,hh,door,seed+i,a.shopfront);
         shop.box('joinery',shadow,x,hh*.968,.208,ww,.068*hh,.115);
       }else{
         shop.box('joinery',shadow,x,hh*.5,.09,ww+.24,hh,.22);
@@ -364,12 +403,12 @@ export function buildFront(batch,spec){
       const frame=(door?a.doorFrame:null)??a.joinery??(seed%2?0x38433c:0x623f2f);
       // Recess the glazing behind the shop piers and fascia.
       for(const k of [-1,1]){
-        box('bandStone',trim,x+k*(ww*.5+.14),hh*.5,.18,.16,hh,.39);
+        if(!a.shopfront)box('bandStone',trim,x+k*(ww*.5+.14),hh*.5,.18,.16,hh,.39);
         shop.box('joinery',frame,x+k*ww*.476,hh*.5,.262,.075,hh,.146);
       }
       box('bandStone',0x827669,x,.06,.25,ww+.27,.12,.52);
-      box('metal',0x645c52,x,hh+.55,.21,ww+.4,.055,.48);
-      if(a.joinery!=null)for(const s of [-1,1]){
+      if(!a.shopfront)box('metal',0x645c52,x,hh+.55,.21,ww+.4,.055,.48);
+      if(!a.shopfront&&a.joinery!=null)for(const s of [-1,1]){
         shop.box('joinery',frame,x+s*ww*.513,hh*.5,.21,.187,hh,.328);
         shop.box('joinery',frame,x+s*ww*.513,hh-.082,.284,.269,.172,.31);
       }
@@ -389,9 +428,12 @@ export function buildFront(batch,spec){
           }
         }
       }
-      shop.box('joinery',frame,x,hh*.5,.24,.08,hh,.07);
+      if(!a.shopfront||door)shop.box('joinery',frame,x,hh*.5,.24,.08,hh,.07);
+      else if(ww>3.4)for(const s of [-1,1])
+        shop.box('joinery',frame,x+s*ww/6,hh*.5,.265,.053,hh,.076);
       const sign=a.shopSigns??(inset?[0x334d43,0x71392c,0x29343f,0x847352,0x473735][seed%5]:seed%2?0x365348:0x764935);
-      if(!door||!a.doorFrame)box('boards',sign,x,hh+.29,.17,ww+.34,.48,.24);
+      if(a.shopfront)shopFascia(f,a,i,x,ww,hh,door);
+      else if(!door||!a.doorFrame)box('boards',sign,x,hh+.29,.17,ww+.34,.48,.24);
       if(inset){
         shop.pane('glazing',retail?0x414f52:0x89989a,x,hh*.54,.278,ww*.94,hh*.795);
         if(door)box('bandStone',0x908477,x,.072,.31,ww+.13,.051,.59);
@@ -413,6 +455,12 @@ export function buildFront(batch,spec){
     for(const x of [.07,w-.07])for(let v=.4;v<h;v+=2.01)
       box('metal',0x524a43,x,v,.29,.137,.048,.226);
   }
+  if(groundSashes){
+    reveals(f,paint,w,0,g,depth,shopHoles);
+    const door=shopHoles[Math.floor(n/2)];
+    for(const [l,r] of [[0,door.x-door.w/2],[door.x+door.w/2,w]])
+      box('bandStone',0x9e968e,(l+r)/2,.486,.037,r-l,.972,.119);
+  }
   if(retail){
     reveals(f,paint,w,0,g,displayDepth,shopHoles);
     let start=0;
@@ -431,6 +479,11 @@ export function buildFront(batch,spec){
       sash(side,-d/2+1.65+i*3,j?g+a.storey*(j-.52):2.1,1.22,1.9,trim,j?1:0,i+seed);
     for(const y of [g,h-.25])side.box('skim',trim,0,y,.1,d,.21,.35);
   }
+  return roof(f,a);
+}
+
+function roof(f,a){
+  const {width:w,depth:d,eave:h}=a,{box}=f;
   // Party walls share a roof edge. Only end buildings turn the ridge back.
   hip(f,a.sheet?'standing':'clay',a.roof,w/2,-d/2,w+.1,d+.53,h,a.rise,a.returnWall?w*.65:w);
   for(let i=0;i<(a.roofLights??0);i++){

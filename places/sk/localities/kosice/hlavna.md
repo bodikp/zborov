@@ -54,6 +54,10 @@ The photographs for these 80 elevations span May 2010 to April 2023. Count visib
 
 The 24 exposed returns use adjoining street gaps over 2.2 m, excluding the four joins to the square. Check side elevations before relying on their bay pitch. The shop displays, enamel numbers, blind positions, signs without tenant names, small drains and canopies are illustrative. KE-WM-49039848, 43741931 and 43665168 support summer seating at 80, 95 and 101. Keep furniture clear of the through route. Dates and exact pitches are uncertain.
 
+### Ground-floor openings
+
+Use the [frontage observations](hlavna-fronts.js) with the [shared shop fittings](../../../../assets/architecture/shop-display.js). At 7, KE-WM-131222388 shows narrow units flanking a deep rectangular entrance, with a wider last opening on the right. At 87, KE-WM-131332896 shows a wide display beside a narrow light door. At 106, KE-WM-43763532 shows two contrasting sign panels and a notice case. At 115, KE-WM-43767683 shows a change from tall narrow openings to broad glazing. Keep these differences in the wall openings. Sign colours refer to the photographed dates. Neither the contents nor the generic signs establish current occupancy.
+
 ## Public spaces
 
 OSM node 600209139 locates the 14 m Immaculata. The fence follows the inside of bed 955814831. KE-WM-198024957 guides the travertine courses, ironwork, drapery and halo. Individual figures, relief and the enclosure entrance need close views.

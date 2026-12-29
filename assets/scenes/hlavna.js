@@ -1,3 +1,4 @@
+import {shopOpening} from '../architecture/shop-display.js';
 // Local streetscape details. Paving and lamp profiles are photo estimates,
 // independent of the surveyed street chords and mapped tree positions.
 import {elevation,wall,turn} from '../architecture/stonework.js';
@@ -143,13 +144,13 @@ export function shopWindows(b,a){
   const point=wall(a.x,a.z,a.angle);
   const f=elevation(b,(x,y,z)=>point(x,y+(a.base??0),z));
   const n=a.shops??Math.max(2,Math.round(a.width/3.6));
-  const run=a.passage?.shopEnd??a.width,hh=a.ground-.96;
+  const run=a.passage?.shopEnd??a.width;
   const shades=[0x948774,0x788882,0xb8a788,0x637479];
   for(let i=0;i<n;i++){
     if(a.arcade||a.archBays?.includes(i)||(a.portal&&i===Math.floor(n/2)))continue;
     const l=a.shopEdges?.[i]??i/n,r=a.shopEdges?.[i+1]??(i+1)/n;
-    const x=run*(l+r)/2,ww=Math.min(run*(r-l)*.76,3.45);
-    const door=i===Math.floor(n/2),style=(a.seed+i)%4;
+    const x=run*(l+r)/2,style=(a.seed+i)%4;
+    const {door,ww,hh=a.ground-.96}=shopOpening(a,i,n,run*(r-l));
     if(a.displayCase&&door){
       // Hours posted on the inside of the right-hand leaf.
       const u=x+ww*.24;
@@ -200,7 +201,7 @@ export function shopWindows(b,a){
         f.pane('metal',0x736551,u,y-.19,.265,w*.266,.014);
       }
     }
-    if(!door||!a.doorFrame){
+    if(!a.shopfront&&(!door||!a.doorFrame)){
       const length=ww*(.33+.047*(a.seed%6));
       f.box('metal',0xbeaa7a,x,hh+.462,.302,ww+.163,.017,.018);
       f.box('metal',0xbeaa7a,x,hh+.105,.302,ww+.163,.017,.018);

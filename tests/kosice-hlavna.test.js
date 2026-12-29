@@ -287,3 +287,26 @@ test('near trees share detailed sprays and restore their original crowns on disp
   crowns.dispose();
   for(const [i,mesh] of leaves.entries())assert.equal(mesh.geometry,base[i]);
 });
+
+test('the broad offset display at 87 and the carriage entry at 7 retain their recesses',async()=>{
+  const {construction}=await import('../assets/architecture/batch.js');
+  const {buildFront}=await import('../assets/architecture/townhouse.js');
+  const {Group,Raycaster}=await import('three');
+  for(const address of ['7','87']){
+    const spec=streetSpec(plan.fronts.find(r=>r.address===address));
+    const [[x,z],[X,Z]]=spec.line,width=Math.hypot(X-x,Z-z);
+    const b=construction();
+    buildFront(b,{...spec,line:[[0,0],[width,0]],base:0});
+    const g=b.finish(new Group());
+    try{
+      const hit=t=>new Raycaster(new Vector3(width*t,1.85,2),new Vector3(0,0,-1)).intersectObject(g)[0];
+      if(address==='7')assert.ok(hit(.48).point.z< -1.2);
+      else{
+        assert.ok(hit(.15).object.material.userData.windowPane);
+        assert.ok(hit(.49).object.material.userData.windowPane);
+        assert.equal(hit(.61).object.material.userData.windowPane,undefined);
+        assert.ok(hit(.79).object.material.userData.windowPane);
+      }
+    }finally{g.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})}
+  }
+});

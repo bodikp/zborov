@@ -447,3 +447,26 @@ test('the west section uses a common door head and brings three glass heights cl
     assert(Math.abs(light[Math.min(1,light.length-1)].level-11.531)<.44);
   }
 });
+
+test('palace balcony and fanlight share the sixth axis of the nine-bay main wall',async()=>{
+  const {construction}=await import('../assets/architecture/batch.js');
+  const {palaceFront}=await import('../assets/scenes/kosice-palace.js');
+  const {wall}=await import('../assets/architecture/stonework.js');
+  const {Group}=await import('three');
+  const house=houses.find(h=>h.id==='ke-28');
+  const {x,z,angle,width}=resolveFront({...house,line:house.mainLine});
+  const point=wall(x,z,angle),dir=new Vector3(Math.sin(angle),0,-Math.cos(angle));
+  const b=construction();
+  palaceFront(b,house);
+  const model=b.finish(new Group());
+  try{
+    const hit=(u,y)=>new Raycaster(new Vector3(...point(u,y,2)),dir,0,2.6).intersectObject(model)[0];
+    for(let i=0;i<9;i++){
+      const u=width*(i+.5)/9+.22;
+      assert.ok(hit(u,7.11).object.material.userData.windowPane);
+      assert.equal(hit(u,4.62).distance<1.15,i===5);
+      if(i!==5)assert.ok(hit(u,2.29).object.material.userData.windowPane);
+      else assert.ok(hit(u,2.29).object.name.endsWith(' · boards'));
+    }
+  }finally{model.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})}
+});
