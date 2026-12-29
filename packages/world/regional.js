@@ -300,9 +300,13 @@ export function regionalBuilder(batch,records,roads,P,free,network){
     // Finish only after the entrance and footprint are fixed. Named
     // placements and dated changes take precedence over regional analogues.
     const options=layout.finishes?.[h.template];
-    if(options?.length&&!fit&&!renovations.has(id)){
-      const change=options[Math.floor(sample(id,'exterior')*options.length)];
-      if(change)h=resolveHouse({template:h.template,width,depth},{id,year:1955,changes:[change]});
+    if(options&&!fit&&!renovations.has(id)){
+      // Keep older single palettes stable. Separate choices let a porch
+      // change without also picking a different roof or room arrangement.
+      const groups=Array.isArray(options)?{'':options}:options;
+      const changes=Object.entries(groups).map(([key,items])=>
+        items[Math.floor(sample(id,key?'exterior/'+key:'exterior')*items.length)]).filter(Boolean);
+      if(changes.length)h=resolveHouse({template:h.template,width,depth},{id,year:1955,changes});
     }
     const c=cos(turn),s=sin(turn);
     // Sample finish condition independently of shape and use. The palette

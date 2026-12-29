@@ -671,3 +671,29 @@ test('a coated end room can take a single light or a close pair without changing
   assert.deepEqual(plan(7),plan(7));
   assert.equal(plan(9).parts.wall,plan(4).parts.wall);
 });
+
+test('a pantry wraps one end of the porch house without moving its entrance',()=>{
+  for(const width of [10,13,26]){
+    const plan={template:'podhradie',width,depth:7};
+    const control=[];
+    buildHouse(construction(),resolveHouse(plan),{onEntrance:o=>control.push(o)});
+    for(const pantryEnd of ['left','right']){
+      const changes=[{from:1955,to:1955,source:'fixture',values:{pantryEnd,canopy:'gable'}}];
+      const h=resolveHouse(plan,{changes}),doors=[];
+      buildHouse(construction(),h,{onEntrance:o=>doors.push(o)});
+      assert.deepEqual(doors,control);
+      assert.equal(resolveHouse(plan,{year:2026,changes}).parts.pantryEnd,undefined);
+      for(const role of ['front','rear','left','right']){
+        const end=role==='left'||role==='right',lights=[];
+        houseElevation({quad(m,c,a,b,d){
+          if(m==='glazing')lights.push({x:(a[0]+b[0])/2,y:a[1],height:d[1]-a[1]});
+        }},h,{point:(...v)=>v,length:end?7:width,eave:3.89,role,wallBottom:-.4});
+        const high=lights.filter(l=>l.y>1.7&&l.height<.7);
+        if(end)assert.equal(lights.length,role===pantryEnd?1:2);
+        assert.equal(high.length,end&&role!==pantryEnd?0:1,role);
+        if(!end)assert.equal(high[0].x<0,(role==='front')===(pantryEnd==='left'));
+      }
+    }
+    assert.throws(()=>resolveHouse(plan,{changes:[{from:1955,source:'fixture',values:{pantryEnd:'centre'}}]}));
+  }
+});

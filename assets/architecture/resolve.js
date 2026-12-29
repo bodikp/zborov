@@ -56,6 +56,7 @@ export function resolveHouse({template,width,depth},{id='study',year,changes=[],
         if(key==='gableApron')return typeof v==='boolean';
         if(key==='pitch')return Number.isFinite(v)&&v>=.8&&v<=1.3;
       }
+      if(key==='pantryEnd'&&template==='podhradie')return ['left','right'].includes(v);
       if(key==='canopy')return v==='gable'||typeof v==='boolean';
       if(key==='shutters')return typeof v==='boolean';
     }

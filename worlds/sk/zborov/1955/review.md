@@ -38,6 +38,14 @@ There are 198 inferred houses (70 Richvald, 68 Frička, 32 Podhradie, 18 Dlhá L
 
 A separate reviewer inspected nine local visitor stills. At `new-turn` H174 closes the empty right frontage, though the fence partly hides the entrances. Check obliquely. The two lanes remain distinct at `fork`. No obvious floating walls, buried steps or roof gaps appeared. At `bend-row`, `lane-end` and `field-fork` the same pale Podhradie walls, red roofs and canopies repeat. This is a placement comparison. The last full visit score still applies.
 
+### Porch houses across the settlement
+
+At b68ac84d the three comparison houses looked nearly identical. The [Podhradie porch house](../../../../assets/building/traditional/house/podhradie-porch/brief.md) now accepts a pantry at either end. The [1917 account, YR-10](../../../../research/interiors/1900-1960.md#zborov-and-podhradie) lists a pantry, best room and flowered porch. Its description does not locate them. One high light on each of three adjacent faces and a close pair at the opposite end are design choices. [BG-10](../../../../research/interiors/skanzen.md) records shingles at a Richvald farm. R13 suggests little projecting gables. Neither identifies a specific 1955 roof here.
+
+The dated assembly chooses room orientation, porch form and roof covering independently after fitting entrances. Of 32 houses on this plan, 18 have the pantry on the left and 13 on the right when facing the entrance. H113 keeps its explicit group assignment. There are 17 gabled porch selections and 14 shingle roofs. These are illustrative choices. A porch still needs physical clearance to appear. Comparing both assemblies found identical accepted sites, approach geometry, rails and beds across the village.
+
+The independent review of seven local visitor stills found less repetition at `bend-row` and `lane-end`. All three compared houses still repeat the same high window. H174 has a clear pedestrian opening at `gate-oblique`. At `gate-passage` a tree screens part of the wagon gate but the trunk stands outside the drive. No visible gaps or buried steps. The `east-bend` control was pixel-identical. The `new-turn` street remained legible.
+
 ## What was built at 9482f12c
 
 The model uses L1 for **214 ordinary buildings** out of 245 candidate marks. All 214 resolve through the shared regional house builder. The six dedicated L3 states remain in the [target](target.md). No ordinary property meets the threshold for L2. See the [search area near St Sophia](../../../../places/sk/localities/zborov/discovery-1955.md#ordinary-properties-near-st-sophia).

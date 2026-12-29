@@ -246,12 +246,20 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
   // room. Never redistribute the entry wall or its wagon opening.
   const endRoom=p.endWindows&&!isEntry&&!p.shutters&&
     (p.entry==='side'?front||role==='rear':role==='left'||role==='right');
-  const count=endRoom?p.endWindows==='pair'&&length>=3.3?2:1:bays;
+  // The stored end is relative to the front. Reverse the rear elevation
+  // so that the small high lights describe one room around the corner.
+  const pantry=p.pantryEnd;
+  const shortEnd=pantry&&(role==='left'||role==='right');
+  let count=bays;
+  if(endRoom)count=p.endWindows==='pair'&&length>=3.3?2:1;
+  if(shortEnd)count=role===pantry?1:min(2,bays);
+  const pantryIndex=(pantry==='left')===front?0:count-1;
   const sash=.76+.14*sample(house.id,'sash-width');
   const centres=sash+.48+.44*sample(house.id,'window-gap');
   let door;
   for(let j=0;j<count;j++){
-    const x=(j+.5-count/2)*(endRoom?centres:dx),g=ground(x);
+    const x=(j+.5-count/2)*(endRoom||shortEnd?centres:dx),g=ground(x);
+    const store=pantry&&(shortEnd?role===pantry:j===pantryIndex);
     const projected=canProject&&projection&&j===projIndex;
     const z=projected?.47:0;
     if(projected){
@@ -286,11 +294,11 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
         if(entry||drive&&!door)door={x,z,sill,width,point:point(x,sill,z)};
         continue;
       }
-      const h=endRoom?min(level*.46,sash*1.22):p.high?.81:min(modern?1.45:1.16+.2*sample(house.id,"sash-height"),level*.46);
-      const y=min(limit-h/2-.28,max(g+.49,base+.34,level*.36-.2)+h/2+level*k+(p.high?.49:.1));
+      const h=store?.63:endRoom?min(level*.46,sash*1.22):p.high?.81:min(modern?1.45:1.16+.2*sample(house.id,"sash-height"),level*.46);
+      const y=min(limit-h/2-.28,max(g+.49,base+(store?1.37:.34),level*.36-.2)+h/2+level*k+(p.high?.49:.1));
       if(y-h/2<g+.15)continue;
       const paired=front&&p.paired&&dx>2.35;
-      const w=endRoom?sash:paired?min(.83,dx*.35):min(p.shutters?dx-1.11:dx-.51,p.service?.82:modern?1.37:.9+.28*sample(house.id,"sash-width"));
+      const w=store?.58:(endRoom||shortEnd)?sash:paired?min(.83,dx*.35):min(p.shutters?dx-1.11:dx-.51,p.service?.82:modern?1.37:.9+.28*sample(house.id,"sash-width"));
       const seed=sample(house.id,role+'.window.'+j+'.'+k);
       for(const off of paired?[-.5,.5]:[0]){
         const u=x+off;
@@ -307,7 +315,7 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
           glass:seed>.5?0x52636c:0x38484d};
         if(inset)holes.push(profile);
         else opening(frame(batch,(a,b,d)=>point(u+a,y+b,z+.169+(d<-.086?-.086+(d+.086)*.21:d))),profile);
-        if(detailed&&p.shutters)for(const sign of [-1,1]){
+        if(detailed&&p.shutters&&!store)for(const sign of [-1,1]){
           const cx=u+sign*(w/2+.279),paint=finish<.45?0x647267:0x927254;
           box('joinery',paint,cx,y,z+.06,.34,h+.08,.065);
           for(const k of [-1,1]){

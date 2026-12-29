@@ -327,6 +327,20 @@
       {"from":1955,"to":1955,"source":"PH-05 · regional inference","values":{"endWindows":"pair","courses":true,"gableApron":true,"pitch":0.94}},
       {"from":1955,"to":1955,"source":"BK-006 · regional inference","values":{"form":"hip","pitch":0.91,"surround":"plain"}}
     ],
+    "podhradie": {
+      "plan": [
+        {"from":1955,"to":1955,"source":"YR-10 · room arrangement inferred","values":{"pantryEnd":"left"}},
+        {"from":1955,"to":1955,"source":"YR-10 · room arrangement inferred","values":{"pantryEnd":"right"}}
+      ],
+      "porch": [
+        null,
+        {"from":1955,"to":1955,"source":"R13 · group inference","values":{"canopy":"gable"}}
+      ],
+      "roof": [
+        {"from":1955,"to":1955,"source":"BG-10 · regional shingle covering inferred","values":{"roof":{"material":"shake"}}},
+        null
+      ]
+    },
     "richvald": [
       null,
       {"from":1955,"to":1955,"source":"PH-01 + PH-05 · regional inference","values":{"endWindows":"auto","wall":"limewash","gableApron":true,"pitch":1.1,"surround":"plain"}},

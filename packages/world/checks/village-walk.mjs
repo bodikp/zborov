@@ -33,13 +33,16 @@ for(let n of [1955,2026]){
    console.log(n,'regional templates',Object.fromEntries(
      [...Map.groupBy(architecture,h=>h.template)].map(([id,rows])=>[id,rows.length])))
    for(const [template,options] of Object.entries(layout.finishes??{})){
+     const choices=Object.values(options).flat()
      const linked=architecture.filter(h=>h.template===template)
      for(const h of linked){
-       if(layout.fits[h.id]&&options.some(o=>o&&Object.values(h.origin).includes(o.source)))
+       if(layout.fits[h.id]&&choices.some(o=>o&&Object.values(h.origin).includes(o.source)))
          fail(n,'regional finish overwrote placement',h.id)
      }
-     console.log(n,template,'regional exteriors',Object.fromEntries(
-       [...Map.groupBy(linked,h=>h.parts.form==='hip'?'hip':h.parts.gableApron?h.parts.wall:'default')].map(([id,rows])=>[id,rows.length])))
+     const fields=new Set(choices.flatMap(o=>Object.keys(o?.values??{})).map(k=>k==='roof'?'material':k))
+     const signature=h=>[...fields].map(key=>h.parts[key]??'-').join('/')
+     console.log(n,template,[...fields].join('/'),Object.fromEntries(
+       [...Map.groupBy(linked,signature)].map(([id,rows])=>[id,rows.length])))
    }
    const footways=roadSegments(layout.footways)
    for(const p of accepted)if(footways.some(w=>overlaps(p,w)))fail(n,'footway crosses property',p.id)

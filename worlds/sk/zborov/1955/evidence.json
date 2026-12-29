@@ -1,6 +1,11 @@
 {
   "sources": [
     {
+      "id": "YR-10",
+      "use": "context",
+      "limits": "The 1917 dedication account lists a porch and pantry. The position, window dimensions and survival of these features in 1955 are inferred."
+    },
+    {
       "id": "PH-05",
       "use": "context",
       "limits": "Bogliarka and Cigeľka, 1957. Compact paired openings and, at Cigeľka, horizontal timber. The sizes, joint profile and use on Zborov buildings are inferred."
@@ -78,7 +83,7 @@
     {
       "id": "BG-10",
       "use": "context",
-      "limits": "Regional analogue for the carriage passage. No address identification."
+      "limits": "Richvald farm with a passage and a change from thatch to shingles. This supports a regional roof option only. No date for that change or identification of a Zborov roof."
     },
     {
       "id": "Z19",
