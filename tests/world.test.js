@@ -129,3 +129,14 @@ test('1955 river approach keeps the footbridge entrance within the forward view'
     assert(dot>Math.cos(half)*Math.hypot(a-x,b-z)*Math.hypot(u-x,v-z),'lost landing at '+d);
   }
 });
+
+test('the historical Duklianska walk follows each bend of the dated road',()=>{
+  const route=passage(1955,true);
+  const road=JSON.parse(readFileSync('worlds/sk/zborov/1955/placements.json')).r[0][1].map(p=>at(...p));
+  const onSegment=([x,z],[a,b],[u,v])=>Math.hypot(x-a,z-b)+Math.hypot(x-u,z-v)-Math.hypot(a-u,b-v)<1e-6;
+  assert(route.length>200);
+  for(let d=0;d<route.length;d+=.5){
+    const point=route.sample(d);
+    assert(road.some((p,i)=>i&&onSegment(point,road[i-1],p)), 'left the centreline at '+d+' m');
+  }
+});

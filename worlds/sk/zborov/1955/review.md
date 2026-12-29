@@ -18,9 +18,17 @@ The target remains A2/R3/C3. Treat this as a working reconstruction. The histori
 
 The [bend and bank review](../../../../places/sk/localities/zborov/discovery-1955.md#reading-conflicts-along-the-kamenec) led to a new fit of the inferred lanes. The earlier route near H50 and H51 cut into both marks. Other lines crossed the Kamenec without a deck. The new fit follows the outside of the northeast bend and keeps the parish approach on the inside. It ends the two tracks separately where the evidence does not establish a crossing. On the southeast side the lane stays east of the channel. These lines test one possible layout on the existing terrain. A track ending on a bank may have continued differently in 1955.
 
-**218 of 245 ordinary marks now have L1 placements.** H50, H51, H67 and H107 join the earlier 214. The fit yields 189 inferred houses (65 Richvald, 64 Frička, 31 Podhradie, 19 Dlhá Lúka, 9 Stebník and one Mokroluh) and 29 service buildings (19 cart barns and 10 byres). Changes to orientation and available yard sides can change the template. These are model counts.
+At fd0e56b4, 218 of 245 ordinary marks had L1 placements. H50, H51, H67 and H107 join the earlier 214. The fit yields 189 inferred houses (65 Richvald, 64 Frička, 31 Podhradie, 19 Dlhá Lúka, 9 Stebník and one Mokroluh) and 29 service buildings (19 cart barns and 10 byres). Changes to orientation and available yard sides can change the template. These are model counts.
 
 The channel check finds four road spans on four registered decks. The revised layout has 199 foot approaches, 83 wagon approaches at 2.4 m and one at 2 m. The checks found no blocked points in 25,817 approach samples and 14,168 road samples. All 10,332 gate samples lie within the stone thickness, with 9–55 mm exposed. The previously scored visit and the follow-up stills below predate these lane adjustments.
+
+### Northern plots and the eastern fork
+
+**222 of 245 ordinary marks have L1 placements.** The [aerial comparison](../../../../places/sk/localities/zborov/discovery-1955.md#the-northern-plots-and-eastern-fork) supports taking the inferred lanes away from roof groups. H2, H5, H156 and H180 fit at their registered dimensions. H179 regains its full rectangle. The western edge of the northern group and the exact fork position remain uncertain. This does not resolve a single property to L2.
+
+The fit gives 193 inferred houses (68 Richvald, 67 Frička, 30 Podhradie, 18 Dlhá Lúka, 9 Stebník and one Mokroluh) and 29 service buildings (20 cart barns and 9 byres). Among the two timber families 31 have pale walls and gable aprons, 45 retain exposed timber with aprons, 16 have hips and 43 use the base treatment. These numbers reflect selection against the available plots and access.
+
+The first walk cut across H156 in both directions because it skipped intermediate bends. The visitor now follows every road vertex between the projected stops. The revised 219 m street walk and 266 m river walk passed in both directions. No obstructions were found in 14,026 road samples and 26,433 samples on 290 approaches (202 pedestrian, 87 wagon at 2.4 m and one wagon at 2 m). The 10,824 gate probes found 9–55 mm of exposed stone.
 
 ## What was built at 9482f12c
 
@@ -39,13 +47,13 @@ R13 guided the group of pale walls, hips and projecting entrances. The gabled po
 
 Building rows give ID, centre u and v, width, depth, rotation in radians and a nominal 4.75 m peak. Roads give width and points. Crossings give endpoints and width. Dimensions are metres in the [world frame](world.json). The old HOFM display conversion used u = 1.004327x − 496.45 and v = 1.004327y − 681.75. Row rotations include synthetic offsets of up to two degrees. Decimal precision preserves the previous layout. H163–H167 retain the earlier bend corrections. H165 runs across the street and the pale mark at H167 is ambiguous. Lane adjustments around monuments and river crossings are hypotheses. See the [source limits](../../../../places/sk/localities/zborov/discovery-1955.md#reading-the-plan).
 
-**26 reduced marks.** H50, H66, H69, H79, H81, H111, H119, H150, H155, H169, H171, H179, H184, H190, H196, H199, H204, H212 and H218 keep their centres. H44, H70, H107, H136, H161, H221 and H227 use a smaller rectangle shifted inside the original mark. These are provisional fits. Check the original plan before reading an inset as a measured setback.
+**25 reduced marks.** H50, H66, H69, H79, H81, H111, H119, H150, H155, H169, H171, H184, H190, H196, H199, H204, H212 and H218 keep their centres. H44, H70, H107, H136, H161, H221 and H227 use a smaller rectangle shifted inside the original mark. These are provisional fits. Check the original plan before reading an inset as a measured setback.
 
-**27 unresolved marks.** The following conflicts use original rectangles against the model's roads, channel reservation, landmark precincts and fitted neighbours. No candidate was deleted from the source register.
+**23 unresolved marks.** The following conflicts use original rectangles against the model's roads, channel reservation, landmark precincts and fitted neighbours. No candidate was deleted from the source register.
 
 | Conflict | IDs | Next check |
 | --- | --- | --- |
-| Road only · 16 | H2, H5, H106, H109, H122, H123, H156, H162, H166, H170, H174, H180, H213, H222, H231, H232 | Compare road edges and ridge centres at the northern bend, estate paths, Duklianska and southern fork. A line width can exclude a real frontage. |
+| Road only · 12 | H106, H109, H122, H123, H162, H166, H170, H174, H213, H222, H231, H232 | Compare road edges and ridge centres at the northern bend, estate paths, Duklianska and southern fork. A line width can exclude a real frontage. |
 | Channel and road · 2 | H131, H224 | Check whether banks and approaches moved between the flight and the terrain survey. |
 | Channel only · 4 | H54, H55, H58, H108 | These marks intersect the modelled river. Check for a displaced mark or misread crossing. |
 | Landmark precinct · 4 | H38, H39, H124, H129 | Distinguish the church, chapel and manor outlines from separate outbuildings. |
