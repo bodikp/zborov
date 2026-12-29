@@ -12,6 +12,7 @@ import {at,grid} from './atlas.js'
 import {station} from './roads.js'
 import {obstructs} from './streetAccess.js'
 import {H,pavedHeight,surveySurface,surveyIntrusion,noise} from './land.js'
+import {pavingLayout} from '../../assets/materials/paving-layout.js'
 import {sample} from '../../assets/architecture/resolve.js'
 import {toolsFor} from '../../assets/architecture/batch.js'
 import {gardenShrub,gardenMix,kitchenRow} from '../../assets/vegetation/garden.js'
@@ -480,6 +481,13 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      }
      rows.reverse()
    }
+   // A threshold directly on the sidewalk has no intervening course.
+   if(rows.length<2)return
+   // Preserve the same joints and mean tint through every cut and bend.
+   const metric=pavingLayout(rows[0][0],rows[0][columns])
+   function course(...points){
+     batch.quad(material,tint,...points,[.96,.96,.96,.96],null,points.map(metric))
+   }
    // The terrain mesh can sit well below an eased path on a bank.
    // Close the exposed perimeter, using the same points as the top
    // and sinking the bedding into the rendered ground at each end.
@@ -495,7 +503,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      const box=nearbyPaving.length&&bounds([a,b,c,d])
      const masks=box&&nearbyPaving.filter(q=>overlaps(box,q.box))
      if(!masks?.length){
-       batch.quad(material,tint,a,b,c,d,.92)
+       course(a,b,c,d)
        recordPaving?.(id,a,b,c,d)
        if(i===1)bed(a,b)
        if(j===columns-1)bed(b,c)
@@ -516,7 +524,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
      for(const [p,...rest] of pieces)for(let k=1;k<rest.length;k++){
        const q=rest[k-1],r=rest[k]
        if((q[2]-p[2])*(r[0]-p[0])-(q[0]-p[0])*(r[2]-p[2])<1e-6)continue
-       batch.quad(material,tint,p,q,r,r,.92)
+       course(p,q,r,r)
        recordPaving?.(id,p,q,r,r)
        for(const [a,b] of [[p,q],[q,r],[r,p]])
          if(outline.some(f=>abs(f(a))<1e-8&&abs(f(b))<1e-8))bed(a,b)

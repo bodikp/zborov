@@ -1,3 +1,4 @@
+import {pavingLayout} from '../materials/paving-layout.js';
 import {shrub} from '../vegetation/shrubs.js';
 import {random} from '../ground/catalog.js';
 
@@ -7,11 +8,15 @@ const grey=0xafa693,green=0x324738;
 // Sections perpendicular to local Z. Shared sections at the gate, dropped
 // kerb and threshold keep the joins watertight even on a skew approach.
 export function strip(t,finish,color,sections){
-  let last;
+  let last,metric;
   for(const [x,y,z,width] of sections){
     if(!(width>0)||![x,y,z,width].every(Number.isFinite))throw RangeError('Invalid section');
     const pair=[[x-width/2,y,z],[x+width/2,y,z]];
-    if(last)t.quad(finish,color,last[0],pair[0],pair[1],last[1]);
+    metric??=pavingLayout(...pair);
+    if(last){
+      const points=[last[0],pair[0],pair[1],last[1]];
+      t.quad(finish,color,...points,1,points.map(metric));
+    }
     last=pair;
   }
 }

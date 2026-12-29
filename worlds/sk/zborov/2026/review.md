@@ -290,3 +290,9 @@ The [road approach review](../../../../research/rendering/g60.md) measures
 corner more than 50 mm above the road, down from 156. All 765 threshold
 checks pass. Roadside height agreement alone does not change the realism
 rating or the aerial evidence.
+
+## G61 · Paving courses
+
+The [matched views](../../../../research/rendering/g61.md) show continuous
+joints over the ramps at Podhradie 90 and Krátky rad 98. The approach
+surfaces still lack edge wear. The three raised corners in G60 remain.
