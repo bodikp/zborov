@@ -96,3 +96,62 @@ export function stopMarker(t){
     for(let i=0;i<14;i++)a.pane('plain',i%5?0x8a8883:0x354859,0,-1.01-i*.029,.041,.31,i%5?.005:.014);
   }
 }
+
+// Loft a channel between estimated cross-sections. The wet edge passes
+// underneath the sloping bank, so the two surfaces meet without a crack.
+export function channel(batch,sections,height){
+  const rows=[];
+  let previous;
+  function row([x,z,y,r]){
+    const edge=side=>{
+      const w=r+.25*Math.sin(z*1.38+side)+.16*Math.sin(z*3.4);
+      const at=d=>x+side*d;
+      const bank=(d,h)=>[at(d),Math.max(y+h,height(at(d),z)+.035),z];
+      return [[at(w-.35),y-.16,z],bank(w+.13,.09),bank(w+1.2,.18),
+        bank(w+2.4,.28),[at(w+3),height(at(w+3),z)-.09,z]];
+    };
+    const left=edge(-1),right=edge(1);
+    const water=[[left[1][0],y,z],[right[1][0],y,z]];
+    if(previous){
+      const slope=(previous.water[0][1]-y)/(z-previous.water[0][2]);
+      const tone=slope>.06?0xb2c1ad:slope>.022?0x71867a:0x536854;
+      const points=[previous.water[0],water[0],water[1],previous.water[1]];
+      batch.quad('basinWater',tone,...points,1,null,points.map(([u,,v])=>[u+.45*Math.sin(.65*v),v+.31*Math.sin(.9*u+.4*v)]));
+      for(const [a,b] of [[previous.left,left],[right,previous.right]]){
+        for(let i=0;i<4;i++){
+          const bed=i===0||i===1&&r<4;
+          batch.quad(bed?'gravel':'bank',bed?0x988971:0x687643,
+            a[i],a[i+1],b[i+1],b[i],
+            [a[i],a[i+1],b[i+1],b[i]].map(([u,,v])=>.86+.12*Math.sin(v*.8+u*.55)));
+        }
+      }
+    }
+    previous={water,left,right};
+    rows.push({x,z,left,right});
+  }
+  row(sections[0]);
+  for(let i=1;i<sections.length;i++){
+    const a=sections[i-1],b=sections[i],n=Math.ceil((b[1]-a[1])/.53);
+    for(let j=1;j<=n;j++)row(a.map((v,k)=>v+(b[k]-v)*j/n));
+  }
+  // Root reeds and bushes on the same bank profile, including where
+  // the exposed gravel sits above the smoothed terrain.
+  return (x,z)=>{
+    const base=height(x,z);
+    if(z<rows[0].z||z>rows.at(-1).z)return base;
+    let lo=0,hi=rows.length-1;
+    while(hi-lo>1){
+      const mid=(lo+hi)>>1;
+      if(rows[mid].z<z)lo=mid;
+      else hi=mid;
+    }
+    const a=rows[lo],b=rows[hi],t=(z-a.z)/(b.z-a.z);
+    const side=x<a.x?'left':'right';
+    const mix=(i,k)=>a[side][i][k]*(1-t)+b[side][i][k]*t;
+    for(let i=1;i<a[side].length;i++){
+      const u=mix(i-1,0),r=(x-u)/(mix(i,0)-u);
+      if(r>=0&&r<=1)return Math.max(base,mix(i-1,1)*(1-r)+mix(i,1)*r);
+    }
+    return base;
+  };
+}

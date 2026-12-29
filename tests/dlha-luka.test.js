@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {resolveWorld} from '../tools/reconstruction.mjs';
 import {visitorPlan} from '../tools/visitor-plan.mjs';
-import {walker,route,grade,support,deckHeight} from '../packages/world/dlha-luka.js';
+import {walker,route,grade,support,deckHeight,bridge,distance} from '../packages/world/dlha-luka.js';
 import {compose,property,properties,plotPlans} from '../assets/scenes/dlha-luka.js';
 import frontage from '../places/sk/localities/dlha-luka/frontage.json' with {type:'json'};
 import survey from '../places/sk/localities/dlha-luka/survey.json' with {type:'json'};
@@ -41,6 +41,31 @@ test('Both directions stay on the public path. Each stop stands on its rendered 
     const hit=ray.intersectObject(model.group)[0];
     assert(hit&&Math.abs(hit.point.y-y)<.115,id+' '+hit?.point.y+' vs '+y);
   }
+  // Sample joins and both sides of the navigable deck, including
+  // the first paving slab beyond each abutment.
+  const [[east,ez],[west,wz]]=bridge;
+  const underfoot=model.group.children.filter(o=>o.name.endsWith(' · paving'));
+  for(const x of [west-1.6,west-.18,west+.08,157.4,east-.08,east+.18,east+1.6]){
+    for(const offset of [-.6,0,.6]){
+      const i=route.findIndex(([u])=>u<x);
+      const [a,b]=route[i-1],[c,d]=route[i];
+      const z=b+(x-a)*(d-b)/(c-a)+offset;
+      const y=support(x,z);
+      const ray=new Raycaster(new Vector3(x,y+.2,z),new Vector3(0,-1,0),0,.4);
+      const hit=ray.intersectObjects(underfoot)[0];
+      assert(hit&&Math.abs(hit.point.y-y)<.045,'bridge step '+[x,z,y,hit?.point.y]);
+    }
+  }
+  for(const [x,z] of bridge)assert(Math.abs(support(x-.01,z)-support(x+.01,z))<.005);
+  const water=model.group.children.find(o=>o.name.endsWith(' · basinWater'));
+  const level=(x,z)=>new Raycaster(new Vector3(x,0,z),new Vector3(0,-1,0)).intersectObject(water)[0].point.y;
+  assert(Math.abs(level(154,18)-level(161,18))<.005);
+  assert(level(157,33)-level(157,39)>.55);
+  assert(body.place(157.4,18.1));
+  const old=body.eye;
+  assert.equal(body.place(157.4,20),false);
+  assert.deepEqual(body.eye,old);
+
   // Check each sight line independently of the movement corridor. A visitor
   // must never walk through a wall, gate post or rail on the centreline.
   const solids=[];
@@ -122,5 +147,18 @@ test('Property selection and access follow the survey independently of camera or
       assert(r.path.every(p=>point(...p).every(Number.isFinite)));
     }
     for(const plant of planted)assert(plan.clear(plant.p,-.96,plant.width/2));
+  }
+});
+
+test('St Anne’s boundary stays off Hlavná, its pavement and the approach',()=>{
+  const lines=['378311566','436930810'].map(id=>survey.ways.find(w=>w.id===id).points);
+  const near=(x,z,path)=>Math.min(...path.slice(1).map((p,i)=>distance(x,z,path[i],p)));
+  for(const line of frontage.churchyard.boundary){
+    for(let i=1;i<line.length;i++)for(let j=0;j<=100;j++){
+      const [x,z]=line[i].map((v,k)=>v+(line[i-1][k]-v)*j/100);
+      assert(near(x,z,lines[0])>3.6+.28);
+      assert(near(x,z,lines[1])>.85+.28);
+      assert(near(x,z,frontage.churchyard.approach)>1.4+.28);
+    }
   }
 });
