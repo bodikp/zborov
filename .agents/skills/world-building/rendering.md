@@ -8,10 +8,12 @@
 
 - **Independent assets.** A builder should be able to develop and judge an asset in isolation and in reusable scenes without loading a particular world. The renderer should be testable the same way.
 - **One reconstruction.** All outputs derive from the same assets, composition and action. Changing quality, renderer or device can change how a tree is drawn. It must never select a different tree.
-- **One shared rendering pipeline.** The Lab and every visitor world should share the real-time renderer. Give Three.js and Cycles the same scene, material definitions, cameras and lighting intent through shared adapters. Keep application UI, place names and local exceptions out of the rendering code.
+- **Shared rendering by default.** Use the same real-time renderer for a visit and its Lab comparison. A town may own a specialized adapter when its target requires one. Keep that code local. Never import another town’s adapter. Give Three.js and Cycles the same scene, material definitions, cameras and lighting intent through shared adapters. Keep application UI, place names and local exceptions out of the rendering code.
 - **Separate surface from light.** Model what determines shape, contact and response to light. Derive illumination from the setting. A scene should hold up from another angle, in different light and in motion.
 - **Prefer established tools and open standards.** Extend a common adapter when something is lost between tools. Introduce a specialized technique when a visible or measured limitation warrants it. Keep it reusable across places and prove the benefit on another subject.
 - **Judge the promised experience.** Choose the output and viewing conditions in the [brief or target](layout.md#goals). A quality preset controls cost. [Realism](SKILL.md#quality-goals) describes the result a viewer actually sees.
+
+Use `packages/renderer/view.js` for display and motion, `lighting.js` for daylight and `street-view.js` with `streetPlanting` from `packages/world/landscape.js` for street visits. Supply survey orientation, grade, entrances and observations from the place. Reuse `assets/ground/settlement.js` for planted yards and banks, `assets/materials/ground-visibility.js` for fixed ground occlusion and `assets/vegetation/avenue.js` for street crowns where applicable. Test changes in existing Lab studies and at fixed world cameras, including an ordinary approach. Check transfer in a second place before claiming a shared improvement.
 
 ## Asset studies
 
