@@ -1,3 +1,4 @@
+import {turfPeriod} from '../../assets/ground/turf.js'
 import {turfDryness} from '../renderer/materials.js'
 import {grainShader} from '../../assets/ground/grain.js'
 export const sampling=`
@@ -15,11 +16,11 @@ export const groundVariation=`
  float study=mix(1.,band*smoothstep(253.,296.,coord.x)*(1.-smoothstep(398.,444.,coord.x)),streetFinish.y);
  float enabled=streetFinish.x*study*(1.-smoothstep(86.,154.,distance(vWorldP,cameraPosition)));
  vec3 grain26=streetSample(coord/2.75);
- ${turfDryness}
+ ${turfDryness(turfPeriod)}
  // Let the broad areas of drying turf break up into individual
  // straw-coloured tips as the viewer approaches the underlying sward.
  vec3 tips26=streetSample(coord/.68);
- vec3 lawn26=mix(vec3(.068,.137,.026),vec3(.208,.186,.067),dryTurf);
+ vec3 lawn26=mix(vec3(.068,.137,.026),vec3(.187,.132,.056),dryTurf);
  lawn26*=max(.45,1.+(tips26.g-.5)*2.25);
  vec3 chip26=vec3(.31,.278,.222)*(.92+1.1*(grain26.b-.63));
  garden=mix(garden,lawn26*(.99+1.52*(grain26.g-.5))*(.78+.41*thing),enabled);

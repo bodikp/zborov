@@ -37,7 +37,9 @@ test('study cameras and measured planting inventories stay reproducible', async 
 
 test('streaming in either direction gives the same geometry, root and tint at the same camera', (t) => {
   const field = createGroundCover({
-    sample: (x, z) => ({ cover: x < 0 ? 'forest' : 'bank', height: z * 0.03 }),
+    sample: (x, z) => z < -1
+      ? { cover: 'lawn', height: z * 0.03, cut: .71, wear: Math.max(0, z + 2) }
+      : { cover: x < 0 ? 'forest' : 'bank', height: z * 0.03 },
   });
   t.after(() => field.dispose());
   function capture(x) {
@@ -56,6 +58,9 @@ test('streaming in either direction gives the same geometry, root and tint at th
   }
   const first = capture(0);
   assert(first['Leaf litter'] && first['Moss'] && first['Reed canary grass']);
+  assert(field.covers.has('lawn') && first['Short sward']);
+  capture(1);
+  assert.deepEqual(capture(0), first);
   capture(8);
   capture(-12);
   assert.deepEqual(capture(0), first);

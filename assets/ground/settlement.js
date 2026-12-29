@@ -1,5 +1,5 @@
 import {spatial} from '../architecture/sites.js';
-import {lawnSampler} from './lawn.js';
+import {lawnSampler,marginWear} from './lawn.js';
 import {patchNoise} from './catalog.js';
 
 const {abs,hypot,max,min}=Math;
@@ -40,7 +40,7 @@ export function settlementCover({height,grid=(x,z)=>[x,z],noise=(x,z)=>patchNois
     if(bank<0||blocked?.(box))return {height:y};
     const road=clearance(lanes,box);
     if(road<.22)return {height:y};
-    let nearest=Infinity,shade=0;
+    let nearest=Infinity,shade=0,trunk=Infinity;
     if(yards.hit(box,(_,lot)=>{
       const dx=u-lot.x,dz=v-lot.z;
       const a=abs(dx*lot.c-dz*lot.s)-lot.halfX,b=abs(dx*lot.s+dz*lot.c)-lot.halfZ;
@@ -50,15 +50,18 @@ export function settlementCover({height,grid=(x,z)=>[x,z],noise=(x,z)=>patchNois
     bands.hit(box,(_,b)=>{nearest=min(nearest,hypot(u-b.x,v-b.z));return false});
     if(canopy.hit(box,(_,t)=>{
       const d=hypot(u-t.x,v-t.z);
+      trunk=min(trunk,d);
       shade=max(shade,1-d/t.r);
       return d<.28;
     }))return {height:y};
     const patch=noise(x*.79,z*.79),wet=noise(x*.18,z*.18);
     const base={height:y-.005,moisture:wet,shade};
     if(bank<4)return {...base,cover:'bank',moisture:.94,density:min(1,4-bank)};
+    base.wear=marginWear(x,z,min(road-.22,trunk-.28));
     if(margins.hit(box,(_,m)=>m.cover(u,v)))return {...base,cover:'verge',cut:.67};
-    if(park?.(u,v).cover)
-      return {...base,cover:'lawn',density:(.25+.66*patch)*min(1,(road-.22)*1.8),cut:.57+.27*wet};
+    const lawn=park?.(u,v);
+    if(lawn?.cover)
+      return {...base,cover:'lawn',wear:max(base.wear,lawn.wear),density:.25+.66*patch,cut:.54+.19*wet};
     if(nearest<6.8){
       const edge=nearest<1.55;
       const wild=nearest>3.8&&road>1.75&&wet>.62&&shade<.35;

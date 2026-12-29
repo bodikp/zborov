@@ -16,7 +16,8 @@ function distance(x,z){
 
 const outline=[[16,63],[49,46],[51,47],[80,115],[70,120],[56,125],[15,65]];
 export const parkLawn = grade => lawnSampler([outline],{
-  grade,height:.075,exclude:(x,z)=>Math.hypot(x-49.7,z-86.61)<7.1||distance(x,z)<1.48
+  grade,height:.075,trees,
+  clearance:(x,z)=>Math.min(Math.hypot(x-49.7,z-86.61)-7.1,distance(x,z)-1.48)
 });
 export function lawn(b){
   function shade([x,,z]){

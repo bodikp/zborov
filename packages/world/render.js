@@ -21,6 +21,7 @@ import * as T from 'three'
 import {H,noise,sm,fb,rand,crest,clamp,outside,ao,landMesh,makeHeight} from './land.js'
 import {rubble,sprigs,makeCastle} from './ruin.js'
 const {sin,cos,PI}=Math, V=T.Vector3
+import {turfTexture} from '../../assets/ground/turf.js'
 import {groundVariation,sampling} from './streetFinish.js'
 export async function world(R,scene,assets,small,shared,settings){
  const {maps,late}=await textureSet(assets,small,shared)
@@ -365,8 +366,9 @@ export async function world(R,scene,assets,small,shared,settings){
 }
 
 export function villageGround(maps,mask){
+ const turfStressMap=turfTexture()
  const terrain=surface(new T.MeshStandardMaterial({map:maps.grass,vertexColors:true,roughness:1,normalMap:maps.cliffn,normalScale:new T.Vector2(.38,.38)}),
- {grit:maps.path,dry:maps.leaves,stone:maps.cliff,villagePlan:mask.map,roadField:mask.road,meadowClass:maps.meadow},`
+ {turfStressMap,grit:maps.path,dry:maps.leaves,stone:maps.cliff,villagePlan:mask.map,roadField:mask.road,meadowClass:maps.meadow},`
  vec2 xz=vWorldP.xz;
  float thing=layer(xz*.21);
  float slope=1.-abs(vRawN.y);
@@ -422,6 +424,7 @@ export function villageGround(maps,mask){
  vec4 maskRoad=texture2D(roadField,localST);
  normal=normalize(mix(normal,normalize(mat3(viewMatrix)*vRawN),smoothstep(.22,.35,maskRoad.r)*(.67+.3*maskRoad.a)));
  `)
+ terrain.addEventListener('dispose',()=>turfStressMap.dispose())
  terrain.userData.currentSurvey={value:1}
  terrain.userData.streetFinish={value:new T.Vector2()}
  terrain.userData.aggregate={value:maps.path}

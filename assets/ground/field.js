@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { byCover, clamp, grasses, random } from './catalog.js';
+import { turfStress } from './turf.js';
 import { windSurface } from './geometry.js';
 import { emptyBeds, sow, batchPlants, grassForm } from './sward.js';
 
@@ -43,6 +44,10 @@ export function createField({ sample, seed = 23, samples = compact, cpu = false 
     const mow = garden ? (cover.id === 'lawn' ? 0.94 : 0.68) : clamp(1 - cut);
     const rough = clamp(cover.height * 0.85);
     const shade = info.shade ?? (wooded ? 0.69 : 0.1);
+    // Leave wet margins, rough meadows and woodland on their own regimes.
+    const managed = garden || cover.id === 'verge';
+    const stress = managed ? turfStress(x,z) : 0;
+    const wear = clamp(info.wear ?? 0);
     const before = beds[form].length;
     if (
       !cpu &&
@@ -72,21 +77,22 @@ export function createField({ sample, seed = 23, samples = compact, cpu = false 
       mow,
       rough,
       shade,
-      clearing: 1,
+      clearing: 1 - .67 * wear,
+      stress,
       garden,
       cpu,
       rng,
       low,
       flowers,
       sink: 0,
-      growth: cut * (kind === 5 ? 1.6 : 1),
+      growth: cut * (kind === 5 ? 1.6 : 1) * (1 - .44 * wear),
       form,
       blooming: !wooded,
       surface:
         samples[0] >= 100
           ? (u, v) => {
               const b = sample(u, v);
-              return b?.cover === info.cover ? { height: b.height, wear: 0 } : null;
+              return b?.cover === info.cover ? { height: b.height, wear: b.wear ?? 0 } : null;
             }
           : null,
     });

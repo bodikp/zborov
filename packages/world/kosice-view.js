@@ -1,6 +1,6 @@
 import {reflectiveFloor} from '../renderer/reflective-floor.js';
 import {streetGlass} from '../../assets/materials/street-glass.js';
-import {lawns} from '../../places/sk/localities/kosice/plan.js';
+import {lawns,trees} from '../../places/sk/localities/kosice/plan.js';
 import {lawnSampler} from '../../assets/ground/lawn.js';
 import {entranceShadows} from '../renderer/entrance-shadows.js';
 import {cathedralDaylight} from './cathedral-daylight.js';
@@ -41,7 +41,7 @@ export function kosiceStudy({extend,axis,detail,interior=false}={}){
 }
 function kosiceScene(model,{detail}){
   model.animate=model.parts['Hlavná · park']?.userData.animate;
-  model.groundCover={sample:lawnSampler(Object.values(lawns),{height:.13}),parent:model.parts.Square};
+  model.groundCover={sample:lawnSampler(Object.values(lawns),{height:.13,trees}),parent:model.parts.Square};
   if(detail){
     const rows=Object.values(model.parts).filter(g=>g.name==='Námestia'||
       (g.name.startsWith('Hlavná')&&g.name!=='Hlavná · park'));

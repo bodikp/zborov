@@ -194,10 +194,14 @@ export function sow(
     surface,
     sink = 1,
     growth = 1,
+    stress = 0,
     form,
     blooming = true,
   },
 ) {
+  // A parched patch has short, straw-coloured tips above exposed soil.
+  // Keep each root in place when changing moisture or the mowing height.
+  const heightScale = growth * (1 - .49 * stress);
   const wave = patchNoise(x,z,1.7,74)*2-1;
   const patch = clamp(.54+.33*wave+.54*(patchNoise(x,z,.48,13)-.5)+.23*(patchNoise(x,z,.17,31)-.5));
   const trim = smooth((edge - 0.7) / 0.88);
@@ -215,10 +219,10 @@ export function sow(
         v,
         tau * low(),
         0.85 + 0.55 * low(),
-        (0.57 + 0.86 * patch) * (1 - 0.37 * mow + 0.27 * rough),
-        green * (1 - 0.22 * mow),
-        green,
-        green * (1 + 0.13 * wet + 0.15 * mow),
+        (0.57 + 0.86 * patch) * (1 - 0.37 * mow + 0.27 * rough) * (garden ? heightScale : 1),
+        green * (1 - 0.22 * mow + .6 * stress),
+        green * (1 - .26 * stress),
+        green * (1 + 0.13 * wet + 0.15 * mow - .34 * stress),
       );
     }
   }
@@ -249,14 +253,14 @@ export function sow(
     z,
     rng() * tau,
     span,
-    stage * growth,
-    light * (0.92 + dry * 0.29 - 0.16 * mow),
-    light,
-    light * (1.05 - dry * 0.26),
+    stage * heightScale,
+    light * (0.92 + dry * 0.29 - 0.16 * mow + .64 * stress),
+    light * (1 - .28 * stress),
+    light * (1.05 - dry * 0.26 - .32 * stress),
   );
   // Short flowers survive mowing in small colonies. Their own random
   // stream leaves every grass root and the older meadow colonies in place.
-  if (!cpu && edge > 1 && shade < 0.66 && mow > 0.63 && patch > 0.53 && flowers() < 0.052) {
+  if (!cpu && stress < .64 && edge > 1 && shade < 0.66 && mow > 0.63 && patch > 0.53 && flowers() < 0.052) {
     const scale = 0.33 + 0.24 * flowers();
     beds[flowers() < 0.8 ? 6 : 7].push(x, y, z, flowers() * tau, scale, scale, light, light, light);
   }

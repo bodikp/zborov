@@ -52,22 +52,23 @@ export async function textureSet(assets,small,shared){
  return {maps,late}
 }
 
-// Both the atlas terrain and street lawns use metre-scale patches with
-// finer breakup at the blade tips. The base map supplies the local grain.
-export const turfDryness=`
- float mowing=layer(coord*.059)+.21*wobble(coord*.38)+.1*layer(coord*1.87);
- float dryTurf=smoothstep(.62,1.04,mowing);
+// The same patch field drives streamed plants. Keep high-frequency colour
+// break-up on the ground and filter it out below the pixel footprint.
+export const turfDryness=period=>`
+ float dryTurf=texture2D(turfStressMap,vWorldP.xz/${period.toFixed(1)}).r;
 `
 
-export function turfSurface(material){
- return surface(material,{},`
+export function turfSurface(material,map,period){
+ return surface(material,{turfStressMap:map},`
  #include <color_fragment>
  vec2 coord=vWorldP.xz;
- ${turfDryness}
+ ${turfDryness(period)}
  float green=layer(coord*.68);
  float fibre=wobble(coord*5.1);
- float wear=smoothstep(.41,.88,.46*dryTurf+.48*green+.28*fibre);
- vec3 pigment=mix(vec3(.51,.62,.49),vec3(1.21,.57,.46),wear);
- diffuseColor.rgb*=pigment*(.72+.44*green+.18*fibre);
+ float stubble=1.-smoothstep(.015,.14,length(fwidth(coord)));
+ float fleck=(wobble(coord*25.)-.5)*stubble;
+ float wear=smoothstep(.24,.92,.79*dryTurf+.22*green+.18*(fibre-.5)+.21*fleck);
+ vec3 pigment=mix(vec3(.48,.62,.47),vec3(1.19,.55,.45),wear);
+ diffuseColor.rgb*=pigment*(.76+.38*green+.15*fibre+.46*fleck);
  `)
 }
