@@ -113,6 +113,25 @@ test('Golf split alloys retain the axle rig and lamps use local lens UVs',()=>{
   }
 });
 
+test('Golf front badge slopes back above the grille and stays on the fixed body',()=>{
+  const root=vehicle('golf',true);
+  root.updateMatrixWorld(true);
+  const trim=root.children.filter(m=>['badge surround','badge chrome','upper grille'].includes(m.material.name));
+  assert.equal(new Set(trim.map(m=>m.material.name)).size,3);
+  assert.ok(trim.every(m=>!m.userData.joint));
+  const point=new Vector3();
+  let upper=-Infinity,lower=Infinity;
+  for(const mesh of trim.filter(m=>m.material.name==='badge chrome')){
+    const {position}=mesh.geometry.attributes;
+    for(let i=0;i<position.count;i++){
+      point.fromBufferAttribute(position,i).applyMatrix4(mesh.matrixWorld);
+      if(point.y>.765)upper=Math.max(upper,point.x);
+      if(point.y<.675)lower=Math.min(lower,point.x);
+    }
+  }
+  assert.ok(Number.isFinite(lower-upper)&&lower>upper,'lower chrome edge should project forward');
+});
+
 test('Golf clear indicator is independently switched within the headlamp',()=>{
   const root=vehicle('golf',true);
   const find=name=>root.children.find(m=>m.material.name===name).material;

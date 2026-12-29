@@ -435,15 +435,30 @@ export function golfBody({privacyGlass,rightHandDrive,estatePlate,material,surfa
       badge('GOLF',-.524);
       if(rightHandDrive)badge('TSI',.514);
     }
-    const y=s>0?.722:.888,x=endAt(s,y,0);
-    oval(x+s*.016,y,0,.024,.072,.072,black);
-    line(u=>[x+s*.038,y+.066*Math.cos(u*Math.PI*2),.066*Math.sin(u*Math.PI*2)],.004,bright,48);
-    oval(x+s*.033,y,0,.009,.059,.059,black);
-    const monogram=(a,b)=>rod([x+s*.044,y+a[0],a[1]],[x+s*.044,y+b[0],b[1]],.004,bright,8);
+    const y=s>0?.718:.888,x=endAt(s,y,0);
+    // The front badge follows the rake of the nose. Seat its lower
+    // edge proud of the slats and return the black rim to the grille.
+    const face=(a,b,d)=>s>0?[x+.042-.56*a+d,y+.829*a,b]:[x-.038-d,y+a,b];
+    const ring=(u,r,d)=>face(r*Math.cos(u*Math.PI*2),r*Math.sin(u*Math.PI*2),d);
+    if(s>0){
+      const seat=material('badge surround',0x060605,.37,.88);
+      surface(seat,48,4,(u,v)=>ring(1-u,.043+.032*v,-.055+.034*v));
+      surface(seat,48,3,(u,v)=>ring(1-u,.075-.004*v,-.021*(1-v)));
+      surface(seat,12,12,(u,v)=>{
+        const a=2*v-1,b=2*u-1;
+        return face(.071*a*Math.sqrt(1-b*b/2),.071*b*Math.sqrt(1-a*a/2),.002*(1-a*a)*(1-b*b));
+      });
+    }else{
+      oval(x-.016,y,0,.024,.072,.072,black);
+      oval(x-.033,y,0,.009,.059,.059,black);
+    }
+    const rim=s>0?material('badge chrome',0x959490,.18,.95):bright;
+    line(u=>ring(u,s>0?.068:.066,0),s>0?.005:.004,rim,48);
+    const monogram=(a,b)=>rod(face(...a,.006),face(...b,.006),s>0?.006:.004,rim,8);
     for(const t of sides){
-      monogram([.051,t*.022],[.005,0]);
-      monogram([.026,t*.047],[-.041,t*.021]);
-      monogram([-.041,t*.021],[-.004,0]);
+      monogram([s>0?.057:.051,t*.022],[.005,0]);
+      monogram([.026,t*.047],[s>0?-.046:-.041,t*.021]);
+      monogram([s>0?-.046:-.041,t*.021],[-.004,0]);
     }
     release();
   }
@@ -460,11 +475,24 @@ export function golfBody({privacyGlass,rightHandDrive,estatePlate,material,surfa
   for(const t of sides){
     surface(black,5,12,(u,v)=>intake(.5+t*(.223+.029*v+.038*u),v,.009));
   }
-  surface(grille,38,8,(u,v)=>cap(1,(2*u-1)*(.421+.036*v),.655+.106*v-.013*(2*u-1)**2,.006));
-  for(const y of [.675,.705,.734])line(u=>cap(1,(2*u-1)*.408,y+.005+.001*(2*u-1)**2,.012),.0045,grille);
+  const slats=material('upper grille',0x070807,.49,.9);
+  surface(slats,38,8,(u,v)=>{
+    const q=2*u-1;
+    return cap(1,q*(.421+.036*v),.656+.100*v-(.022-.006*v)*q*q+.006*q**12,.006);
+  });
+  for(const y of [.675,.705,.734])line(u=>cap(1,(2*u-1)*.426,y+.002-.004*(2*u-1)**2,.012),.0045,slats);
   for(const t of sides){
-    line(u=>cap(1,t*(.803+.197*u),.681-.046*Math.sin(u*Math.PI),.002),.0015,steel);
-    line(u=>flank(t,1.48+.6195*u,.666+.015*rise((u-.5)/.5)),.0015,steel);
+    line(u=>cap(1,t*(.856+.144*u),.696-.069*rise(u/.69),.002),.0015,steel);
+    // The bumper joint starts on the raised lip, clear of the wheel opening.
+    const [ax,radius]=arches[1],jointY=.61;
+    const start=ax+Math.sqrt(radius**2-(jointY-r)**2);
+    line(u=>{
+      const x=mix(start,2.0995,u),y=jointY+.017*rise((x-start)/.144);
+      const p=flank(t,x,y);
+      const lip=clip((Math.hypot(x-ax,y-r)-radius)/.045);
+      p[2]=mix(t*.881,p[2],lip*lip);
+      return p;
+    },.0015,steel);
   }
   // Stations are normalized lateral position and height in metres for
   // the lower and upper rails. Both sides share one pressing and one UV set.

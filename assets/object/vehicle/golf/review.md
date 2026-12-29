@@ -19,6 +19,10 @@ comparisons:
 
 Compare the rounded headlight ends, narrow horizontal grille and wide red rear clusters. Use the ordinary 4199 mm body, excluding the longer GTI.
 
+## Front trim
+
+The [corner and trim trials](experiments.md#85210259--corner-shape-and-panel-joints) improved the near slats, badge rake and bumper joint. The original grille crop fell from 30.74 to 27.28. The far corner worsened to 53.68 on the source and 46.39 on the cleaned target. Inspect the bright wedge at the far end of the grille and the exposed reflector together. The broad body deformations tested here damaged the near lamp and bumper outline.
+
 ## Headlamp comparison
 
 [Reflector trials](experiments.md#78a15b07--headlamp-response-calibration) lowered the near lamp’s mean RGB error from 20.61 to 13.55 on the cleaned front reference and from 25.21 to 20.79 on the source photograph. The far corner worsened from 42.47 to 44.56 against the cleaned image. Inspect its flared lower tip and exposed reflector before adjusting the material again.

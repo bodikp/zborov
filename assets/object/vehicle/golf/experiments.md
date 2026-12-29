@@ -312,3 +312,50 @@ The cleaned front mean fell from 18.228 to 17.792. Over 412,070 identical near-l
 The cleaned far corner rose from 42.47 to 44.56 over 86,004 common pixels, with 3,480 outline mismatches unchanged. Independent visual review ranked the far housing first. It needs a smooth convex upper edge, a tucked lower tip and less visible reflector. Next come the joint below the near lamp and the notch in the outer lens edge, then grille slope and badge depth, then the smaller reflector facets. The upper grille mismatch is a continuous bright line across the plot, so it deserves a separate measurement from the lens.
 
 Retain the calibrated material as a partial improvement. The native original front fell from 26.77 to 26.51 over 6,227,587 fixed car pixels. The original far crop rose from 49.65 to 51.98, pushing the full-frame count above 80 from 284,002 to 284,688. The profile fell from 33.11 to 33.10. The rear stayed at 25.15 to two decimals. All three silhouette masks are byte-identical. The strict `--fixed-outline` comparison returned 1 because the rear did not strictly improve. The five test files for coachwork, lighting, motion, photo matching and pixel comparison passed. Rebuilding the probes and running the calibration reproduced the optics module byte for byte.
+
+## 85210259 — corner shape and panel joints
+
+Projected the shared lens UV grid into both sides of the front view to locate the source of the triangle. At row 1650 the reference dark edge ends around x 3946 while the render extends to 3979. At row 1500 the rendered edge ends 40 pixels short. The two displacements need opposite signs.
+
+Three series of symmetric depth corrections were tried in Blender on the same calibrated GLB. The lower rail was tucked in, the upper shoulder was rounded and the inboard end brought forward. The first series reduced the far crop from 44.11 to 34.19 against the cleaned target and from 50.71 to 39.94 on the original with a 25 mm lift. It produced a pinched upper edge. The second rounded the shoulder too abruptly. A third interpolation narrowed the exposed reflector with a smoother upper rail but still exposed too much of the silver surface. These are two-sample screens with two-pixel Gaussian smoothing.
+
+### Wide crop rejection
+
+A smoother transition at the grille, tested at three heights, shows why the far crop alone is insufficient. These previews use the same two samples and 1.6 pixel Gaussian smoothing on a 1930 × 800 rectangle. All errors below use the same reference pixels.
+
+| Lower rail lift | Cleaned wide | Near | Far | Grille | Original wide | Near | Far | Grille |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Unmodified | 16.06 | 12.49 | 44.43 | 28.12 | 20.96 | 15.76 | 51.01 | 27.90 |
+| 0 mm | 17.20 | 15.86 | 40.39 | 28.48 | 20.90 | 16.44 | 44.97 | 28.46 |
+| 7 mm | 17.84 | 17.25 | 38.66 | 29.49 | 21.45 | 17.63 | 43.46 | 29.44 |
+| 14 mm | 18.46 | 18.61 | 36.93 | 30.55 | 22.00 | 18.86 | 41.99 | 30.40 |
+
+Reject all three. Even without lift, the exported body lost 4,022 outline pixels at the front and 1,652 in profile. The depth field pulled in the painted bumper under the lamp as well. Restore the body and isolate the trim.
+
+### Local trim trials
+
+Keep the lens rails, reflector map and painted panels fixed. Replace the semicircular line below the near lamp with a short rising joint, adjust the grille edges and rake the front emblem back toward the bonnet. The reference upper grille at x 3100 lies near row 1713 and the model edge was at 1699. The lower joint was about 100 pixels too far inboard. The vertical badge also projected with the opposite lean.
+
+Three-sample denoised crops cover 2200 × 800 pixels from (1850,1190). Errors below use the original photo on the baseline intersection. The badge box is 275 × 325 at (3430,1580), the near slats are 410 × 285 at (3020,1650) and the joint is 535 × 280 at (1900,1660). These overlap. Denoising a crop can give slightly different numbers from a full frame.
+
+| Trial | Wide | Joint | Near lamp | Near slats | Badge | Far corner |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 85210259 | 22.22 | 21.10 | 20.79 | 28.31 | 39.67 | 51.97 |
+| Lowered grille | 21.65 | 20.47 | 20.19 | 18.57 | 41.33 | 54.43 |
+| Tilted badge | 22.05 | 20.36 | 20.77 | 24.51 | 41.56 | 52.30 |
+| Recess face 12 mm | 22.60 | 20.55 | 20.42 | 24.06 | 51.09 | 53.90 |
+| Darker chrome, shorter base | 21.70 | 20.48 | 20.35 | 19.58 | 40.50 | 53.64 |
+| Full-length backing, smoother joint | 21.89 | 20.42 | 20.60 | 20.94 | 42.21 | 53.03 |
+| Tapered backing, full frame | 21.64 | 20.58 | 20.37 | 19.63 | 38.62 | 53.68 |
+
+The 12 mm recess shifted the face about 14 pixels left of the target. Moving the whole emblem to hide the mount failed. A short rim with a tapered return into the slats preserves its face position. The first return looked cylindrical, and the first joint had a step between the side and bumper. Extending the side transition and shortening the curved part of the joint removed most of the visible step.
+
+The 705 × 380 grille crop at (3046,1550) fell from 30.74 to 27.28 against the source and 28.63 to 25.41 against the cleaned target on the original mask. The reviewer recommended retaining the near grille, badge depth and joint. A bright wedge remains above the far grille where the top edge falls too low. The lower edge also needs a smaller lift. Do not raise both ends indiscriminately because the near slats now align. The letters are still narrow round strokes and need broader bevelled faces. The joint still has a slight kink and a faint crease beneath it.
+
+### Final native decision
+
+The side view exposed a loose end crossing the wheel opening in the tapered version. Start the joint on the raised wheel lip using the circle intersection at the actual joint height. The profile render confirms it ends on the opening. The final original wide crop measures 21.63. The other five original crop values in the last table row were unchanged to two decimals.
+
+Retain this version as a partial improvement. The original front fell from 26.51 to 26.35 over 6,227,587 identical car pixels. Rear and Rome remained at 25.15 and 33.10 to two decimals. Front and Rome outline counts stayed at 70,770 and 75,022 and rear fell from 89,248 to 89,235. The strict all-view comparison failed because some scores tied. The five test files passed, including a new fixed-body attachment and rake check for the front badge.
+
+The cleaned front fell from 17.792 to 17.642. Near lamp error fell from 13.55 to 13.06, including a drop from 11,352 to 9,945 pixels above 80. Far corner error rose from 44.56 to 46.39, with 22,088 pixels above 80. The original far crop also regressed. The bright wedge and triangular far housing remain open problems.
