@@ -1,6 +1,6 @@
 ---
 name: world-building
-description: Reconstruct Slovakia across places and eras in the Zborov repo. Use for discovery, evidence and camera fitting, targets, shared assets and landmarks, scene and world assembly, rendering in Three.js or Blender, Lab and visitor site work, visual review, builds and publication.
+description: Reconstruct Slovakia across places and eras in the Zborov repo. Use for discovery, evidence and camera fitting, targets, shared assets and landmarks, scene and world assembly, rendering in Three.js or Blender, Lab and visitor site work, visual review, repository architecture and reuse audits, builds and publication.
 ---
 
 # Build Slovakia
@@ -23,7 +23,8 @@ Start at any goal. A research note, an improved material, a camera fit or a crit
 | [Match a photo](discovery.md#camera-calibration) | The exact source and model state can be compared again, discrepancies are measured and the applicable Lab view works. |
 | [Assemble a scene or visit](assembly.md) | The composition demonstrates the intended relationships. A world supports the experience in its target and has current, evidence-linked asset needs. |
 | [Render a preview, live view or film](rendering.md) | Each requested output preserves the same model and action. Its appearance and performance hold up under the promised viewing conditions. |
-| [Review](review.md) | A reader can reproduce the findings and distinguish demonstrated results, gaps and untested claims. |
+| [Review an asset or visit](review.md) | A reader can reproduce the findings and distinguish demonstrated results, gaps and untested claims. |
+| [Review architecture and reuse across towns](review.md#repository-architecture-reviewer-v1) | A read-only report shows where implementation drifts from the skill or targets, what could be shared and what should stay local. |
 | [Expose work in the Lab or visitor site](layout.md#asset-lab) | The item is discoverable in scope. Its actions, links and return paths work. |
 | [Integrate changes](publishing.md#repository-handoff) | Applicable checks pass and the changes are on shared main. |
 | [Publish a site](publishing.md) | The requested site's live revision and affected features are verified. |

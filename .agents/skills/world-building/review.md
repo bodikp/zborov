@@ -1,6 +1,23 @@
 # Review
 
-[World building](SKILL.md) · [Quality levels](SKILL.md#quality-goals) · [Asset record](#asset-review-record) · [Judge prompts](#judge-prompts)
+[World building](SKILL.md) · [Architecture and reuse](#repository-architecture-reviewer-v1) · [Quality levels](SKILL.md#quality-goals) · [Asset record](#asset-review-record) · [Judge prompts](#judge-prompts)
+
+## Repository architecture reviewer v1
+
+**Read only. Return recommendations in the conversation.** Leave code, records, scores and generated files untouched. Do not implement fixes, commit, push or publish. This review stands apart from the visual judges below.
+
+Would the next town or era benefit from the work already done? Compare the implementation with the [division of responsibilities](SKILL.md#what-owns-a-decision) and each world's current [target](layout.md#world-target). Cover all shared code and every place and era by default, including local implementations inside shared directories, studies, tools and apps. Use history to distinguish recent drift, long-standing exceptions and progress towards reuse.
+
+- **Local choices.** Trace ordinary properties and exceptions from evidence and placement through the actual builders. Compare promised and actual [L1, L2 and L3 treatment](assembly.md#property-treatment). A researched width fits L1. A hand-built wing at one L1 address deserves explanation. Preserve distinctive L2 geometry and check that L3 uses a dedicated, reviewed asset for the right era. Consult existing reviews and [asset needs](assembly.md#asset-needs) for known compromises.
+- **Shared construction.** Look for repeated models, materials, behaviours and assembly rules across places and eras. Check for town assumptions in shared defaults and templates accumulating options for one address. Which consumers inherit a change automatically, which opt in and which bypass it?
+- **Discovery and dependencies.** Follow direct imports, nested components and generated populations. Can you find the selected [asset and its controls](layout.md#asset-identity) in the [Lab](layout.md#automatic-asset-pages) and trace its use back to the same world? Check both directions. An empty usage list cannot establish that a change is isolated.
+- **Outputs.** Check for custom viewers duplicating existing studies or camera tools. Look for forks between the Lab, visitor and offline outputs, including local substitutes for [shared rendering](rendering.md#core-principles) that change the subject with distance or device.
+
+**Generalize only what transfers.** Name a second use or a common physical rule. Separate reusable behaviour from dated measurements and exceptions. Consider an existing preset, a small component or a separate template before adding more controls. Leave experiments local while the benefit is uncertain. Reserve independent asset IDs for selectable subjects.
+
+**Report** the revision, comparison baseline if available, coverage by subsystem and place × era, and anything sampled or unverified. Lead with the most consequential drift. For each finding cite the relevant rule or target and concrete code locations, explain the effect on actual consumers and suggest the smallest change, where it belongs and how to verify it. Distinguish confirmed mismatches, unfinished work and reuse opportunities. Include examples worth preserving. State when no drift was found.
+
+## Visual reviews
 
 A reader should be able to reproduce the view or interval, understand the first visible discrepancy and see which claim it affects. Use the current brief or target and leave the implementation unchanged in a review-only task.
 
