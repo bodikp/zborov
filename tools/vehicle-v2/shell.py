@@ -28,16 +28,16 @@ def finish(name, rgb, rough=.32, metal=0):
     return mat
 
 
-white = finish('enamel',(.441,.438,.423))
+white = finish('enamel',(.411,.404,.389))
 glass = finish('glazing',(.014,.022,.026),.085,.28)
-black = finish('seal',(.002,.0025,.003),.35)
+black = finish('seal',(.002,.0025,.003),.32)
 rubber = finish('tyre',(.012,.012,.012),.65)
 alloy = finish('alloy',(.331,.33,.325),.35,.61)
 smoke = finish('headlight blank',(.082,.089,.1),.15,.45)
 red = finish('tail blank',(.35,.004,.007),.19,.32)
 
 
-def patch(name, rows, normal, mat=white, mirror=True, level=2, loop=False):
+def patch(name, rows, normal, mat=white, mirror=True, level=2, loop=False, adjust=True):
     """Control net in Lab XYZ. Weld the sagittal seam before smoothing."""
     v = np.array(rows, float)
     n,m,_ = v.shape
@@ -48,7 +48,7 @@ def patch(name, rows, normal, mat=white, mirror=True, level=2, loop=False):
             b = i*m+(j+1)%m
             faces.append((a,b,b+m,a+m))
     verts = v.reshape(-1,3)
-    if edits and not name.startswith(('Tyre','Rim','Wheel')):
+    if edits and adjust and not name.startswith(('Tyre','Rim','Wheel')):
         weights = basis(verts,name.startswith('Mirror'))
         verts = verts + sum(weights[k]*value for k,value in edits.items())
     if name.startswith('Badge') and verts[:,0].mean()>0:
@@ -268,11 +268,11 @@ def lamp(net):
         cover = a.copy()
         cover[1:-1,1:-1] += [.006,0,.004]
         patch('Lens surface',cover+inward*side*.023,[1-2*side,0,1-2*side],lens)
-    for centre,r,angle in [((1.749,.707,.67),.069,.29),((1.911,.67,.508),.048,.19),
-                           ((1.811,.738,.594),.029,.54)]:
+    for centre,r,angle in [((1.748,.707,.67),.068,.116),((1.916,.671,.509),.047,.095),
+                           ((1.811,.744,.594),.032,.51)]:
         revolve('Reflector sleeve',centre,angle,[(r+.002,.001),(r+.003,-.004),(r+.004,-.049),(r-.004,-.059)],chrome)
-        revolve('Reflector',centre,angle,[(r*t,r*(t*t-1)*.56) for t in [.01,.18,.34,.52,.69,.84,.94,1]],
-                reflector,segments=20,level=0)
+        revolve('Reflector',centre,angle,[(r*t,r*(t*t-1)*.414) for t in [.01,.18,.34,.52,.69,.84,.94,1]],
+                reflector,segments=17,level=0)
         revolve('Chrome bezel',centre,angle,[(r*.95,-.004),(r,.002),(r+.003,.002),(r+.006,-.006),(r+.006,-.02)],chrome)
         revolve('Bulb shield',centre,angle,[(.0001,-r*.11),(.007,-r*.13),(.009,-r*.18),(.007,-r*.7)],alloy)
 
@@ -287,6 +287,54 @@ def louvres(name,upper,lower,count):
     for rail,sign in [(a,1),(b,-1)]:
         patch(name+' trim',[np.array(rail)+[x,sign*y,0] for x,y in [(-.019,-.005),(.003,-.006),(.004,.001),(-.008,.003)]],
               [1,0,0],black)
+
+
+def on_skin(name, source, paths, radius, material, axis=2):
+    """Trace a reveal on the evaluated surface so moving the cage updates the joint."""
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    graph = bpy.context.evaluated_depsgraph_get()
+    trees = [BVHTree.FromObject(bpy.data.objects[item],graph) for item in source]
+    direction = Vector((0,-1,0) if axis==2 else (0,0,1))
+    for path in paths:
+        points = []
+        for a,b in zip(path,path[1:]):
+            length = np.linalg.norm(np.subtract(a,b))
+            for u in np.linspace(0,1,max(3,int(length/.015)),endpoint=False):
+                x,y = np.array(a)*(1-u)+np.array(b)*u
+                eye = Vector((x,-2,y) if axis==2 else (x,-y,2))
+                hits = [tree.ray_cast(eye,-direction)[0] for tree in trees]
+                pt = next((hit for hit in hits if hit is not None),None)
+                if pt is None:
+                    continue
+                points.append(np.array([pt.x,pt.z,-pt.y]))
+        if len(points)<3:
+            continue
+        rows = []
+        for p,t in zip(points,np.gradient(points,axis=0)):
+            t = t/np.linalg.norm(t)
+            n = np.eye(3)[axis]
+            side = np.cross(n,t)
+            side = side/np.linalg.norm(side)
+            rows.append([p+radius*(np.cos(a)*side+np.sin(a)*n) for a in np.arange(6)*math.tau/6])
+        patch(name,rows,np.eye(3)[axis],material,level=1,loop=True,adjust=False)
+
+
+def seams():
+    side = ['Wing and side skin']
+    on_skin('Door cut',side,[
+        [(.748,.915),(.774,.858),(.793,.751),(.799,.606),(.799,.407),(.792,.257)],
+        [(-.317,.986),(-.304,.915),(-.287,.796),(-.276,.653),(-.28,.467),(-.294,.296)],
+        [(-1.284,1.029),(-1.26,.98),(-1.183,.878),(-1.07,.738),(-.969,.577),(-.902,.425),(-.864,.35),(-.816,.311),(-.757,.298),(-.695,.296),(.791,.288)]],.0022,black)
+    on_skin('Waist seal',side,[
+        [(x,shoulder(x)-.006) for x in np.linspace(-1.283,.743,21)]],.006,black)
+    on_skin('Sill joint',side,[[(-.983,.253),(.862,.253)]],.0025,graphite)
+    on_skin('Fuel flap',side,[
+        [(-1.522+.081*math.cos(t),.904+.082*math.sin(t)) for t in np.linspace(0,math.tau,33)]],.0018,black)
+
+
+    on_skin('Bonnet seam',['Bonnet and shoulder'],[
+        [(.92,.733),(1.01,.731),(1.106,.721),(1.42,.696),(1.722,.675)]],.002,black,axis=1)
 
 
 def nose():
@@ -309,12 +357,6 @@ def nose():
         r[-1] = (r[-1,0],shoulder(r[-1,0]),width(r[-1,0]))
         rows.append(r)
     patch('Bonnet and shoulder',rows+[brow],[0,1,0])
-    # Follow the outer crown with a narrow folded edge.
-    gap = []
-    for t,r in zip([0,.1,.37,.61,.84,.96,1],rows+[brow]):
-        p = np.array(r[3])*(1-t)+np.array(r[6])*t
-        gap.append([p+[0,y,z] for z,y in [(-.003,-.003),(-.002,.004),(.002,.004),(.003,-.003)]])
-    patch('Bonnet reveal',gap,[0,1,0],black)
     patch('Bonnet leading edge',[[np.array(v)+[dx,dy,0] for v in brow[:8]]
                                   for dx,dy in [(-.008,.001),(.002,.001),(.004,-.005),(-.009,-.008)]],[1,0,0],black)
     mid = [(2.083,.65,0),(2.076,.65,.18),(2.05,.65,.355),(2.037,.647,.417),
@@ -338,7 +380,7 @@ def nose():
             patch('Grille backing',np.array(net)-[.042,0,0],[1,0,0],black)
         else:
             patch(name,net,[1,0,.5],mat)
-    emblem(2.083,.665,.075)
+    emblem(2.07,.665,.075)
     rim = [(2.0995,.411,0),(2.092,.414,.18),(2.07,.407,.37),(2.041,.406,.445),
            (1.984,.409,.54),(1.905,.41,.648),(1.842,.411,.708),
            (1.779,.411,.79),(1.697,.411,.85),(1.63,.411,.864)]
@@ -368,7 +410,7 @@ def nose():
 
 
 def stern(edge):
-    emblem(-2.011,.888,.058,True)
+    emblem(-2.014,.888,.058,True)
     glass_base = [(-1.916,1.055,0),(-1.906,1.053,.36),(-1.871,1.038,.647),(-1.796,1.049,.735)]
     hatch = [glass_base]
     for point in edge[:4:-1]:
@@ -408,5 +450,6 @@ back,front = flanks()
 cabin()
 nose()
 stern(back)
+seams()
 bpy.ops.wm.save_as_mainfile(filepath=str(out/'golf.blend'))
 bpy.ops.export_scene.gltf(filepath=str(out/'golf.glb'),export_apply=True,export_yup=True)

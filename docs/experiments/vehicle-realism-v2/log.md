@@ -100,3 +100,12 @@ C gives 22.797 / 30.284 / 27.967 / 30.490. The improvement depends partly on cha
 ## E04d · Surface-conforming joints
 
 Trace reveals against the evaluated subdivision surface. Test whether this closes the nose seam without introducing floaters on either side. Constrain lateral section corrections to vanish smoothly at the centreline after the GLB bounds check found shrinkage of the rear badge.
+
+D values 22.653 / 30.234 / 29.033 / 30.381. Native grille got worse as the badge moved back into the lip. The bonnet reveal now holds all the way to the screen and the rear badge spans the intended width. Keep the seams. The near reflector change is inconclusive. The fixed mask test `node --test tests/vehicle-pixels.test.js` passes.
+
+## E04e · Environment sensitivity
+
+Test if the reference-like tree cover breaks up the broad white reflection at fixed pose and exposure before changing lens geometry again. Use two-sample full Lab frames with E03b commands and `--light file.hdr`. For each yaw set front.environmentYaw in the generated camera file. Inputs are Poly Haven CC0, HDR 2k from https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/NAME_2k.hdr.
+
+- [cloudy_vondelpark](https://polyhaven.com/a/cloudy_vondelpark), Greg Zaal, 0° and 120°, SHA256 56c511a72f27a4c5422a0324ad6d1e548579d8a264331e2643db2f54e68c06cb
+- [urban_street_01](https://polyhaven.com/a/urban_street_01), Andreas Mischok, 0° and 90°, SHA256 f01830a4271be37a00af96f464c5346145b571ba2426866206650bb859e5e998

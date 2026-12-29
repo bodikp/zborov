@@ -14,7 +14,7 @@ def basis(points, mirror=False):
     def move(key,weight,axes='xyz'):
         for i in axes:
             v = np.zeros((len(x),3))
-            v[:,'xyz'.index(i)] = weight*(np.sign(z) if i=='z' else 1)
+            v[:,'xyz'.index(i)] = weight*(np.sign(z)*step(w/.45) if i=='z' else 1)
             fields[key+'_'+i] = v
 
     sides = step(w/.64)
