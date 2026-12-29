@@ -201,10 +201,59 @@ try{
  // A raised fallback eave must translate the roof vertically, without
  // acquiring a different footprint, replacing evidence or moving the base.
  const eaves=load(path.join(temp,'eaves.json'))
+ // Compare the new gables to the archived roof plan clipped independently
+ // triangle by triangle. A row may lose overhang beyond a shared wall,
+ // never a wall corner, a surveyed peak or an unrelated face.
+ const parties=load(path.join(temp,'parties.json')),pairs=new Map()
+ let removed=0
+ for(const [id,indices] of Object.entries(parties)){
+   assert(soffits.has(id)&&!surveyHeights.has(id)&&!fronts[id]&&!assemblies[id],id)
+   const old=reference.poses[id],now=live.poses[id],ring=outlines[id][0]
+   const prior=roofFaces(old),current=roofFaces(now)
+   const lift=eaves[id]?eaves[id].after-eaves[id].before:0
+   assert.equal(now.lo,old.lo,id)
+   assert(Math.abs(peak(now)-peak(old)-lift)<.002,id+' changed ridge height')
+   const low=faces=>Math.min(...faces.map(f=>f[1]))
+   assert(Math.abs(low(current)-low(prior)-lift)<.002,id+' changed gutter height')
+   assert.deepEqual(new Set(current.map(f=>f[0])),new Set(prior.map(f=>f[0])),id)
+   const other=p=>p.faces.filter(f=>f[0]!=='plain'&&!roofFaces(p).includes(f))
+   assert.deepEqual(other(now),other(old),id)
+   const verts=current.flatMap(f=>f[3])
+   let expected=prior.map(f=>f[3].slice(0,3))
+   for(const i of indices){
+     assert(outlines[id][2].includes(i),id)
+     const a=ring[i],b=ring[(i+1)%4],key=[a.join(','),b.join(',')].sort().join('/')
+     const [x,z]=a,u=b[0]-x,v=b[1]-z
+     const distance=([r,s])=>((s-z)*u-(r-x)*v)/Math.hypot(u,v)
+     const sign=Math.sign(distance(ring[(i+2)%4]))
+     if(!pairs.has(key))pairs.set(key,[])
+     pairs.get(key).push(sign*(a.join(',')<b.join(',')?1:-1))
+     assert(verts.every(p=>sign*distance(p)>-.0002),id+' crosses party wall')
+     expected=expected.map(poly=>{
+       const out=[]
+       for(const [j,p] of poly.entries()){
+         const q=poly[(j+1)%poly.length],h=sign*distance(p),k=sign*distance(q)
+         if(h>=0)out.push(p)
+         if(h*k<0)out.push(p.map((y,t)=>(h*q[t]-k*y)/(h-k)))
+       }
+       return out
+     })
+   }
+   const area=expected.reduce((total,poly)=>total+Math.abs(poly.reduce((sum,[x,z],j)=>{
+     const [u,v]=poly[(j+1)%poly.length]
+     return sum+x*v-z*u
+   },0))/2,0)
+   assert(Math.abs(projected(now)-area)<.01,id+' missing roof coverage')
+   removed+=projected(old)-projected(now)
+ }
+ for(const sides of pairs.values())assert(sides.length===2&&sides[0]*sides[1]===-1)
+ assert(pairs.size>0)
+ console.log(pairs.size,'party gables checked, projected area removed',removed)
  for(const [id,{before,after,sill}] of Object.entries(eaves)){
    const old=reference.poses[id],now=live.poses[id],lift=after-before
    assert(!surveyHeights.has(id)&&!pitch[id]&&!ridges[id]&&!joined[id]&&!assemblies[id]&&!fronts[id]&&!properties.has(id),id)
    assert(lift>0&&Math.abs(after-sill-2.48)<1e-6,id)
+   if(parties[id])continue // Gutter and ridge lifts checked above on the trimmed plan.
    assert.deepEqual(plan(now,id),plan(old,id),id)
    assert.equal(now.lo,old.lo,id)
    const prior=roofFaces(old),current=roofFaces(now)
@@ -215,7 +264,7 @@ try{
  console.log(Object.keys(eaves).length,'inferred eaves raised for door clearance')
  assert.equal(properties.size,30)
  for(const id of Object.keys(reference.poses)){
-   if(!properties.has(id)&&!coveredBy.has(id)&&!pitch[id]&&!ridges[id]&&!eaves[id])assert.deepEqual(comparable(live.poses[id],id),comparable(reference.poses[id],id),id)
+   if(!parties[id]&&!properties.has(id)&&!coveredBy.has(id)&&!pitch[id]&&!ridges[id]&&!eaves[id])assert.deepEqual(comparable(live.poses[id],id),comparable(reference.poses[id],id),id)
  }
  for(const [id,p] of properties){
    const current=live.poses[id]

@@ -361,3 +361,11 @@ retain 14% and 43% near-white pixels at the review sun angle. The
 assumed coating is not established for individual addresses. Little
 changes on the shaded slopes. Bare walls and repeated adjoining bays
 remain prominent.
+
+## G70 · Shared gables
+
+The [row review](../../../../research/rendering/g70.md) covers 72
+homes on Zákutie and Krátky rad. Roof corners stop at all 63 shared
+walls. All nine exterior outlines pass the aerial contrast screen.
+Five individual properties still need inspection by that same test,
+up from four. Stepped heights and roof projections remain unresolved.

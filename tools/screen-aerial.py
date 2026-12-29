@@ -98,3 +98,33 @@ for row in sorted(read(out/'centre.json'),key=lambda r:scores[r['id']]):
     if row.get('template') and row.get('num'):
         chosen.setdefault(row['template'],row['id'])
 (out/'template-review.json').write_text(json.dumps(list(chosen.values())))
+
+# A party gable is often invisible from above. Keep the per-property
+# screen, and separately test each block's exterior silhouette.
+party_file=out/'parties.json'
+if party_file.exists():
+    from collections import defaultdict
+    walls=defaultdict(list)
+    neighbours=defaultdict(set)
+    for key,indices in read(party_file).items():
+        ring=lots[key][0]
+        for i in indices:
+            wall=tuple(sorted((tuple(ring[i]),tuple(ring[(i+1)%len(ring)]))))
+            walls[wall].append(key)
+    for left,right in walls.values():
+        neighbours[left].add(right)
+        neighbours[right].add(left)
+    with (out/'terraces.csv').open('w',newline='') as f:
+        w=csv.writer(f)
+        w.writerow(['buildings','roof_screen','edge_contrast_fraction'])
+        while neighbours:
+            todo=[min(neighbours)]
+            row=set()
+            while todo:
+                key=todo.pop()
+                if key not in row:
+                    row.add(key)
+                    todo.extend(neighbours.pop(key))
+            ids=sorted(row)
+            faces=[face for key in ids for face in poses[key]['faces']]
+            w.writerow([' '.join(ids),*roof({'faces':faces})])

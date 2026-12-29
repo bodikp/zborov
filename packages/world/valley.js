@@ -1,3 +1,4 @@
+import {partyGables} from './geo/terraces.js'
 import {roofPatch} from '../../assets/architecture/components.js'
 import {fronts} from './geo/fronts.js'
 import {wayside} from '../../assets/architecture/wayside.js'
@@ -175,6 +176,12 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
       for(const part of parts)joinedRoofs.set(part,{stacks:stacks[part]??[],fit,patch,faces,main})
     }
   }
+  const terraces=currentStreet&&partyGables(layout.b.flatMap(([id,x,z,w,depth,angle])=>{
+    if(surveyHeights.has(id)||joinedRoofs.has(id)||ridges[id]||properties.has(id)||coveredBy.has(id)||
+       sarisById.has(id)||byId.has(id)||fronts[id]||!traced[id])return []
+    const [ring,,shared]=traced[id]
+    return shared.length?[{id,ring,shared,angle,depth}]:[]
+  }))
   let reduced=0
   for(let [id,x,z,W,L,a,ht]of layout.b){
     if(now&&maps.study&&!maps.study.include(x,z))continue
@@ -284,13 +291,15 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
       e=common?.e??fit.e
       rise=common?.rise??fit.rise
       const variant=maps.study?.variant(id)
-      const draw=builder=>fitted(building,fine,{...p,id},e,rise,variant?.wall??face,tone,sample==='red'?'ceramic':sample?'metal':tile?'tile':'slate',barn,wood,detail,seed,r=>!collides(r),variant,builder,roofTones[sample],false,currentStreet?ridges[id]:undefined,common,assembly?.stacks)
+      const party=currentStreet&&terraces.get(id)
+      const draw=builder=>fitted(building,fine,{...p,id,party},e,rise,variant?.wall??face,tone,sample==='red'?'ceramic':sample?'metal':tile?'tile':'slate',barn,wood,detail,seed,r=>!collides(r),variant,builder,roofTones[sample],false,currentStreet?ridges[id]:undefined,common,assembly?.stacks)
       if(p.coveredBy){
         building.reserve(()=>fine.reserve(()=>draw(null)))
         continue
       }
       const skin=draw(regional)
       if(skin?.pitchedSoffit)maps.recordSoffit?.(id)
+      if(party)maps.recordParty?.(id,party)
       if(skin?.entry)maps.recordEave?.(id,e,skin.entry.required,skin.entry.fit.sill)
       if(assembly&&!common)assembly.house=skin.house
       continue

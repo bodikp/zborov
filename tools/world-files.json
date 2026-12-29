@@ -73,6 +73,7 @@
     "places/sk/localities/zborov/geo/release/review.json",
     "places/sk/localities/zborov/geo/roads.json",
     "packages/world/geo/samples.js",
+    "packages/world/geo/terraces.js",
     "places/sk/localities/zborov/geo/source.json",
     "packages/world/geography.js",
     "packages/world/grove.js",

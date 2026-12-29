@@ -180,11 +180,11 @@ export function continuedRoof(id,ridge,e,rise){
 export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear,variant,regional,sampledTone,shellOnly=false,ridge,common,stacks){
  const {id,x,z,a,w,d}=p, [ring,eaves,shared]=data[id]
  const local=([u,v])=>[(u-x)*cos(a)-(v-z)*sin(a),(u-x)*sin(a)+(v-z)*cos(a)]
- const points=ring.map(local), edge=eaves.map(local)
+ const points=ring.map(local)
  const y=H(...at(x,z)),terrain=ring.map(q=>H(...at(...q))-y)
  const base=min(0,...terrain)-.65
  const F=!barn&&frontage(id,x,z,a,w,d)
- const hip=F?.s?.[3]??(seed<.34?.32:.99)
+ const hip=F?.s?.[3]??(!p.party&&seed<.34?.32:.99)
  const cross=ridge?ridge[0]==='z':F&&hip===1&&abs(sin(F.t))<.5
  let fav=-1,best=-1
  const axes=points.map(([u,v],i)=>{
@@ -204,7 +204,25 @@ export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear
    return true
  })
  else if(skin)P.skin(skin.surface)
- const level=roof(P,edge,e,rise,hip,mat,tone,face,cross,ridge,common,(ridge||skin?.pitchedSoffit)&&!common&&rise>=.25?points:null)
+ // Stop the projected corners at the shared wall. Preserve the
+ // overhang on the garden and road sides, including on sloping rows.
+ let rim=eaves
+ for(const i of p.party||[]){
+   const [x,z]=ring[i],[u,v]=ring[(i+1)%ring.length]
+   const side=([a,b])=>(b-z)*(u-x)-(a-x)*(v-z)
+   const sign=Math.sign(side(ring[(i+2)%ring.length]))
+   rim=clip(rim,q=>sign*side(q)).filter(([a,b],j,r)=>{
+     const [c,d]=r[(j+1)%r.length]
+     return hypot(a-c,b-d)>.0001
+   })
+ }
+ // Drop redundant straight-edge samples before rotating. Otherwise
+ // round-off in the local frame can change the triangulation at runtime.
+ if(p.party)rim=rim.filter(([x,z],i,r)=>{
+   const [u,v]=r[(i+1)%r.length],[a,b]=r[(i+r.length-1)%r.length]
+   return abs((x-a)*(v-b)-(z-b)*(u-a))>1e-6*hypot(u-a,v-b)
+ })
+ const level=roof(P,rim.map(local),e,rise,hip,mat,tone,face,cross,ridge,common,(ridge||skin?.pitchedSoffit)&&!common&&rise>=.25?points:null)
  if(common)P.skin(skin?.surface??null)
  // The closed collision prism uses the very same wall ring as the visible model.
  P.prism(points,base,e)

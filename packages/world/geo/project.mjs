@@ -10,8 +10,8 @@ import {H} from '../land.js'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const out=process.argv[2],poses={}, round=a=>a.map(q=>+q.toFixed(4))
-const pitch={},eaves={},soffits=[]
-const town=settlement(scene,{recordSoffit(id){soffits.push(id)},recordEave(id,before,after,sill){eaves[id]={before,after,sill}},recordPitch(id,eave,before,after,basis){pitch[id]={eave,before,after,basis}},atlasReference:process.argv.includes('--atlas-reference'),recordFace(id,m,...v){
+const pitch={},eaves={},soffits=[],parties={}
+const town=settlement(scene,{recordParty(id,edges){parties[id]=edges},recordSoffit(id){soffits.push(id)},recordEave(id,before,after,sill){eaves[id]={before,after,sill}},recordPitch(id,eave,before,after,basis){pitch[id]={eave,before,after,basis}},atlasReference:process.argv.includes('--atlas-reference'),recordFace(id,m,...v){
  const ring=v.map(([x,y,z])=>round(grid(x,z)))
  const height=v.map(p=>p[1])
  assert(height.every(Number.isFinite)&&ring.flat().every(Number.isFinite))
@@ -22,6 +22,7 @@ const town=settlement(scene,{recordSoffit(id){soffits.push(id)},recordEave(id,be
  if(area>.001)record.faces.push([m,+Math.min(...height).toFixed(3),+Math.max(...height).toFixed(3),ring])
 }},{paint(){},clear(){}})
 town.select(2026)
+fs.writeFileSync(out+'/parties.json',JSON.stringify(parties))
 fs.writeFileSync(out+'/soffits.json',JSON.stringify(soffits))
 fs.writeFileSync(out+'/eaves.json',JSON.stringify(eaves))
 let e=estates[2026]
