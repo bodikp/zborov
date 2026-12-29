@@ -319,3 +319,12 @@ leaves on 861 building IDs, including upper doors. The matched controls
 show the new panels and privacy lights. Some low roofs still result in
 implausibly short openings. A passing threshold check is insufficient to
 verify headroom.
+
+## G65 · Height above the entrance
+
+The [headroom audit](../../../../research/rendering/g65.md) found 11
+glazed doors below 1.8 m before the change and none afterwards. Only
+fallback heights changed. The three Krátky rad controls still show
+exposed ramp sides, overlapping eaves and uncertainty about the use of
+the small timber building at 52. The 58 vertical adjustments include
+one generic chapel shell and leave all registered heights alone.

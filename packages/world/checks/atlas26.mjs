@@ -180,9 +180,24 @@ try{
      assert(Math.abs(Math.min(...values)-lo)<.002&&Math.abs(Math.max(...values)-hi)<.002,id)
    }
  }
+ // A raised fallback eave must translate the roof vertically, without
+ // acquiring a different footprint, replacing evidence or moving the base.
+ const eaves=load(path.join(temp,'eaves.json'))
+ for(const [id,{before,after,sill}] of Object.entries(eaves)){
+   const old=reference.poses[id],now=live.poses[id],lift=after-before
+   assert(!surveyHeights.has(id)&&!pitch[id]&&!ridges[id]&&!joined[id]&&!assemblies[id]&&!fronts[id]&&!properties.has(id),id)
+   assert(lift>0&&Math.abs(after-sill-2.48)<1e-6,id)
+   assert.deepEqual(plan(now),plan(old),id)
+   assert.equal(now.lo,old.lo,id)
+   const prior=roofFaces(old),current=roofFaces(now)
+   assert(prior.length&&prior.length===current.length,id)
+   for(const [i,face] of prior.entries())for(const k of [1,2])
+     assert(Math.abs(current[i][k]-face[k]-lift)<.002,id+' changed roof profile')
+ }
+ console.log(Object.keys(eaves).length,'inferred eaves raised for door clearance')
  assert.equal(properties.size,30)
  for(const id of Object.keys(reference.poses)){
-   if(!properties.has(id)&&!coveredBy.has(id)&&!pitch[id]&&!ridges[id])assert.deepEqual(live.poses[id],reference.poses[id],id)
+   if(!properties.has(id)&&!coveredBy.has(id)&&!pitch[id]&&!ridges[id]&&!eaves[id])assert.deepEqual(live.poses[id],reference.poses[id],id)
  }
  for(const [id,p] of properties){
    const current=live.poses[id]

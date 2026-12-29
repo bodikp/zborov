@@ -5,6 +5,7 @@ import {frame,opening,roof,roofPatch,stackFlashing} from '../assets/architecture
 import {families,familyById,planting} from '../assets/architecture/catalog.js';
 import {chooseFamily,resolveHouse,sample} from '../assets/architecture/resolve.js';
 import {construction} from '../assets/architecture/batch.js';
+import {fitEntry,elevation as houseElevation} from '../assets/architecture/front.js';
 import {elevation} from '../assets/architecture/stonework.js';
 import {piercedDiamond,romanHours,floralBoss,flamboyantRoundel} from '../assets/architecture/gothic.js';
 import {buildHouse} from '../assets/architecture/house.js';
@@ -470,4 +471,31 @@ test('dated entry leaves retain the threshold, lever and one outer privacy pane'
   assert(profiles[0]);
   assert.deepEqual(profiles[0],profiles[1]);
   assert.deepEqual(profiles[0],profiles[2]);
+});
+
+test('an inferred eave clears the uphill landing without moving its bay',()=>{
+  const house=resolveHouse({template:'veranda',width:11,depth:9},{id:'slope'});
+  const fit={sill:.72,ground:.72,steps:0};
+  let planned,emitted;
+  const inputs={length:6,eave:2.65,terrain:[.24,.81],clear:()=>true,
+    fitThreshold:args=>{planned=args;return fit}};
+  const p={...house.parts,entry:'right',projection:'right',bays:3,canopy:false};
+  const entry=fitEntry(p,inputs);
+  assert.equal(entry.fit,fit);
+  assert(Math.abs(entry.required-3.2)<1e-8);
+  const batch=construction();
+  const door=houseElevation(batch,{...house,parts:p},{...inputs,wallBottom:-.65,
+    point:(...args)=>args,role:'front',eave:entry.required,
+    fitThreshold:args=>{emitted=args;return entry.fit}});
+  assert.equal(door.sill,.72);
+  for(const key of ['x','z','width'])assert.equal(planned[key],emitted[key]);
+  assert.equal(planned.z,.47);
+  const group=batch.finish(new T.Group());
+  const doorFrame=group.getObjectByName('Regional · joinery').geometry.attributes.position;
+  const height=Math.max(...Array.from({length:doorFrame.count},(_,i)=>doorFrame.getY(i)))-door.sill;
+  assert(Math.abs(height-2.02)<1e-5);
+  group.children.forEach(m=>{m.material.dispose();m.geometry.dispose()});
+  assert.equal(fitEntry(p,{...inputs,eave:3.5}),undefined);
+  for(const changes of [{levels:2},{service:true},{entry:'side'},{garage:true},{passage:true}])
+    assert.equal(fitEntry({...p,...changes},inputs),undefined);
 });
