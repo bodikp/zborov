@@ -1,7 +1,8 @@
 import {architecturalDetail} from '../../packages/renderer/architectural-detail.js';
 import {frame as local} from '../architecture/components.js';
 import {secondary,springPavilion,shopBlade} from '../architecture/secondary.js';
-import {footbridge,utilityLine,streetPlot,stopMarker} from './neighbourhood.js';
+import {mineralSurfaces} from '../materials/presov-mineral.js';
+import {channel,footbridge,utilityLine,streetPlot,stopMarker} from './neighbourhood.js';
 import {shelter,fence} from './exterior.js';
 import {gardenShrub} from '../vegetation/garden.js';
 import inferred from '../../places/sk/localities/dlha-luka/inferred-frontages.json' with {type:'json'};
@@ -15,7 +16,7 @@ import {chooseFamily,resolveHouse} from '../architecture/resolve.js';
 import {buildAnna} from '../architecture/dlha-luka.js';
 import {treePlacement} from '../vegetation/tree-placement.js';
 import {treeLayer} from '../vegetation/tree-layer.js';
-import {grade,clearance,bridge,deckHeight,distance} from '../../packages/world/dlha-luka.js';
+import {grade,clearance,bridge,deckHeight,approachHeight,distance} from '../../packages/world/dlha-luka.js';
 import survey from '../../places/sk/localities/dlha-luka/survey.json' with {type:'json'};
 import scene from '../../scenes/locations/dlha-luka/kostolna/2026/scene.json' with {type:'json'};
 
@@ -87,11 +88,12 @@ export function plotPlans(){
     ...inferred.map(row=>streetPlot(row,ground,()=>false))];
 }
 
-function streets(batch,plots,detail){
+function streets(batch,plots,detail,height){
   const margins=[],paved=[];
+  let bankHeight;
   const {quad,box}=toolsFor(batch,ground);
   // Offset adjacent segments at their shared bisector to avoid open joins.
-  function strip(line,width,y,c,offset=0,m='plain',face=quad){
+  function strip(line,width,y,c,offset=0,m='plain',face=quad,deckEnd){
     for(let i=1;i<line.length;i++){
       const a=line[i-1],b=line[i],r=width/2+Math.abs(offset)+.26;
       if(Math.min(a[0],b[0])<130+r&&Math.max(a[0],b[0])>-40-r&&
@@ -104,6 +106,12 @@ function streets(batch,plots,detail){
     };
     for(let i=0;i<line.length;i++){
       const [x,z]=line[i],a=normal(line[Math.max(i-1,0)],line[i]),b=normal(line[i],line[Math.min(i+1,line.length-1)]);
+      // Cut both approach slabs in the same plane as the deck ends.
+      if(line[i]===deckEnd){
+        const n=normal(bridge[0],bridge[1]);
+        if(i===0)b.splice(0,2,...n);
+        else a.splice(0,2,...n);
+      }
       const f=1/Math.max(.55,1+a[0]*b[0]+a[1]*b[1]);
       const ends=[offset-width/2,offset+width/2].map(d=>[x+(a[0]+b[0])*d*f,y,z+(a[1]+b[1])*d*f]);
       if(prev){
@@ -121,20 +129,36 @@ function streets(batch,plots,detail){
     }
   }
   for(const {kind,id,points} of survey.ways){
+    batch.part(id);
     const width={stream:9.6,primary:7.2,service:3.3,footway:1.7,track:2.6,cycleway:2.3}[kind]??5.3;
     if(id==='1447721673')continue;
     if(kind==='stream'){
-
-      // A single cross-section follows the channel. Over the laser cut
-      // the water must stay level across the banks, not climb the slopes.
-      const water=toolsFor(batch,(x,y,z)=>{
-        const f=id==='803031721'?Math.max(0,Math.min(1,(120-Math.abs(z))/25)):0;
-        const level=grade(x,z)+y;
-        return [x,level+f*(grade(157.99-z*.021,z)+.21-level),z];
-      });
-      strip(points,width,.066,0x386766,0,'water',water.quad);
+      const {way,sections}=frontage.kamenec;
+      if(id!==way){
+        strip(points,width,.066,0x536854,0,'basinWater');
+        continue;
+      }
+      const start=points.findIndex(([,z])=>z===sections[0][0]);
+      const [x0,z0]=points[start],[x1,z1]=points[start+1];
+      const centre=z=>x0+(x1-x0)*(z-z0)/(z1-z0);
+      // Fade the two neighbouring reaches to the section datum.
+      for(const [line,[end,level]] of [[points.slice(0,start+1),sections[0]],[points.slice(start+1),sections.at(-1)]]){
+        const join=toolsFor(batch,(x,y,z)=>{
+          const t=Math.min(1,Math.abs(z-end)/8);
+          return [x,level+(grade(x,z)+y-level)*t,z];
+        });
+        strip(line,width,.066,0x536854,0,'basinWater',join.quad);
+      }
+      bankHeight=channel(batch,sections.map(([z,y,r])=>[centre(z),z,y,r]),height);
     }else if(kind==='footway'){
-      if(id!=='1468574906')strip(points,width,.094,0xb3b0a3,0,'paving');
+      if(id==='1468574906')continue;
+      if(id==='1500251589'){
+        // The first leg is part of the wider church forecourt below.
+        strip(points.slice(1),width,.094,0xb3b0a3,0,'paving');
+      }else if(id==='1447721672'||id==='1447721674'){
+        const ramp=toolsFor(batch,(x,y,z)=>[x,approachHeight(x,z),z]);
+        strip(points,width,0,0xb3b0a3,0,'paving',ramp.quad,id==='1447721672'?points[0]:points.at(-1));
+      }else strip(points,width,.094,0xb3b0a3,0,'paving');
     }else{
       const y=kind==='primary'?.05:kind==='service'?.029:.041;
       strip(points,width+.52,.022,0x968d7f,0,'gravel');
@@ -142,11 +166,15 @@ function streets(batch,plots,detail){
       if(kind==='primary')for(const offset of [-3.3,0,3.3])strip(points,.12,.062,0xefe9da,offset,'stripe');
     }
   }
+  batch.part('1468574906');
   const cross=toolsFor(batch,(x,y,z)=>ground(-8.3+.966*x+.26*z,y,-7.2-.26*x+.966*z)).box;
   for(let j=-4;j<=4;j++)cross('plain',0xede8dd,j*.77,.073,0,.42,.028,3.1);
   strip([[-1.9,4.8],[-4.6,-8.3]],1.6,.09,0xb3afa4);
-  strip([[-32.8,-77.8],[-40,-83],[-51.6,-86.6],[-53,-92.2]],2.8,.1,0xd9c7a7,0,'court');
-  strip([[-49.8,-86],[-53,-98]],6.25,.117,0xd9c7a7,0,'court');
+  const yard=frontage.churchyard;
+  batch.part('church-court');
+  strip(yard.approach,2.8,.1,0xd9c7a7,0,'court');
+  strip(yard.south,1.68,.092,0xd9c7a7,0,'court');
+  strip(yard.court,6.25,.117,0xd9c7a7,0,'court');
   // Bridge template, fitted to both mapped ends. Local X runs along the deck.
   const [[x,z],[u,v]]=bridge,len=Math.hypot(x-u,z-v),a=Math.atan2(z-v,x-u);
   batch.part('1447721673');
@@ -157,11 +185,31 @@ function streets(batch,plots,detail){
   batch.part('4842294299');
   stopMarker(local(batch,frame(133.3,14,.83)));
   strip([[133.5,13.3],[133.9,17.5]],1.36,.089,0xafa794,0,'paving');
-  // Paired gate posts and the low boundary along the public approach.
-  for(const t of [-1,1])box('limewash',0xd2c09c,-36+t*1.24,.8,-80.1-t*1.68,.48,1.6,.48);
+  // Leave the pavement outside the boundary. Both gate wings turn
+  // away from the opening to follow the edges visible from above.
   batch.part('church-gate');
-  fence(local(batch,(i,j,k)=>ground(-36+.594*i+.804*k,j,-80.1-.804*i+.594*k)),13.4,
-    {pattern:'arch',height:1.14,color:0x40463f,gaps:[{x:0,width:4.18,open:true}]});
+  for(const line of yard.boundary){
+    const [px,pz]=line[0];
+    box('limewash',0xd2c09c,px,.76,pz,.48,1.65,.48);
+    box('ashlar',0xbba989,px,1.61,pz,.56,.095,.56);
+    for(let i=1;i<line.length;i++){
+      const [a,b]=line[i-1],[c,d]=line[i];
+      const axis=frame((a+c)/2,(b+d)/2,Math.atan2(b-d,c-a),0);
+      const t=local(batch,(p,y,q)=>{
+        const [u,,v]=axis(p,0,q);
+        return [u,height(u,v)+y,v];
+      });
+      fence(t,Math.hypot(c-a,d-b),{pattern:'arch',height:1.14,color:0x40463f,skipLast:i<line.length-1});
+    }
+  }
+  for(const [j,[x,z]] of yard.shrubs.entries()){
+    const id='churchyard/'+j;
+    detail.add(x,height(x,z),z,b=>{
+      b.part(id);
+      gardenShrub(local(b,frame(x,z,j,height(x,z))),id,'round',
+        {width:1.32+.27*seed(j),depth:1.34,height:1.22+.39*seed(j+14)});
+    });
+  }
   for(const plot of plots){
     const [x,y,z]=plot.point(0,0,0);
     detail.add(x,y,z,plot.build);
@@ -183,18 +231,20 @@ function streets(batch,plots,detail){
           id,'hedge',{width:4.46,height:.67,depth:.91});
       });
     }
-    for(let j=0;j<14;j++){
-      const z=-14+j*4.9,x=157.99-.021*z+s*(5.8+seed(j+s));
+    for(let j=0;j<35;j++){
+      const z=-64+j*4.6+1.8*seed(27*j+s);
+      const x=157.99-.021*z+s*(6.6+1.6*seed(j+s));
+      if(seed(j*52+s)<(s>0?.48:.13))continue;
       if(clearance(x,z)<4)continue;
       const id='bank/'+s+'/'+j;
       detail.add(x,grade(x,z),z,b=>{
         b.part(id);
-        gardenShrub(local(b,(i,y,k)=>ground(x+k,y-.16,z+i)),id,j%3?'loose':'bank',
-          {width:4.3,height:.78+.91*seed(35+j),depth:1.95});
+        gardenShrub(local(b,(i,y,k)=>[x+k,bankHeight(x+k,z+i)+y,z+i]),id,j%3?'loose':'bank',
+          {width:2.6+2.4*seed(j),height:.56+1.15*seed(35+j+s),depth:1.95});
       });
     }
   }
-  return {margins,cover(x,z){
+  return {margins,bankHeight,cover(x,z){
     if(margins.some(m=>m.cover(x,z))&&!paved.some(p=>distance(x,z,p.a,p.b)<p.r))return 'verge';
   }};
 }
@@ -232,14 +282,14 @@ export function compose({textured=true}={}){
   const height=terrain(group,library);
   const finish=(b,g)=>b.finish(g,library,{label:'Dlhá Lúka'});
   const detail=architecturalDetail(group,construction,finish);
-  const {cover,margins}=streets(batch,plotPlans(),detail);
+  const {cover,margins,bankHeight}=streets(batch,plotPlans(),detail,height);
   const groundCover={create:createGroundCover,parent:group,sample(x,z){
     // Let the shared bank mix follow the wet margin, including the
     // ground below the span. Leave the abutments and paved ends clear.
     if(x>145&&x<170&&z>-42&&z<68){
       const d=Math.abs(x-157.99+.021*z);
       if(d>4.8&&d<9.7+.65*Math.sin(z*.61)){
-        return {height:height(x,z),cover:'bank',cut:.12,density:Math.min(1,(10.4-d)*.52)};
+        return {height:bankHeight(x,z),cover:'bank',cut:.12,density:Math.min(1,(10.4-d)*.52)};
       }
     }
     if(x< -40||x>130||z< -90||z>36)return;
@@ -289,6 +339,12 @@ export function compose({textured=true}={}){
   }
   detail.seal();
   finish(batch,group);
+  const water=textured?mineralSurfaces():null;
+  if(water){
+    const streams=group.children.filter(o=>o.name.endsWith(' · basinWater'));
+    water.apply({children:streams});
+    for(const mesh of streams)mesh.material.roughness=.32;
+  }
   const trees=planting(height);
   // Stable regions keep the local shadow texels small without moving
   // the light on every step. The overview uses the full street extent.
@@ -299,5 +355,5 @@ export function compose({textured=true}={}){
     if(!focuses.has(key))focuses.set(key,{centre:[x,grade(x,z),z],radius:65});
     return focuses.get(key);
   }
-  return {group,detail,shadowFocus,margins,groundCover,trees,createTrees:refresh=>treeLayer(trees,refresh),parts:{},dispose(){group.traverse(m=>{m.geometry?.dispose();m.material?.dispose()});library?.dispose?.()}};
+  return {group,detail,shadowFocus,margins,groundCover,trees,createTrees:refresh=>treeLayer(trees,refresh),parts:{},dispose(){group.traverse(m=>{m.geometry?.dispose();m.material?.dispose()});water?.dispose();library?.dispose?.()}};
 }

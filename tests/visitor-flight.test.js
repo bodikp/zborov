@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Group,Mesh,BoxGeometry} from 'three';
 import {flightSurface} from '../packages/renderer/street-ground.js';
+import {route,walker} from '../packages/world/dlha-luka.js';
 import {streetWalk} from '../packages/renderer/navigation.js';
 
 test('flight clearance respects transformed roofs and bounded terrain',()=>{
@@ -12,7 +13,7 @@ test('flight clearance respects transformed roofs and bounded terrain',()=>{
   assert.equal(floor(200,0),Infinity);
 });
 
-test('keyboard and touch take off, clear controls on blur, reject blocked landings and resume walking',t=>{
+function inputClock(t){
   const page=new EventTarget(),pad={firstElementChild:{style:{}},setPointerCapture(){},hasPointerCapture:()=>true,
     getBoundingClientRect:()=>({left:0,top:0,width:100,height:100})};
   let next;
@@ -24,7 +25,13 @@ test('keyboard and touch take off, clear controls on blur, reject blocked landin
   }
   const key=(type,code,ctrlKey=false)=>page.dispatchEvent(Object.assign(new Event(type),{code,ctrlKey}));
   let time=performance.now();
-  const tick=()=>{const cb=next;next=null;time+=125;cb?.(time)};
+  t.mock.method(performance,'now',()=>time);
+  const tick=(ms=125)=>{const cb=next;next=null;time+=ms;cb?.(time)};
+  return {page,pad,key,tick,pending:()=>next};
+}
+
+test('keyboard and touch take off, clear controls on blur, reject blocked landings and resume walking',t=>{
+  const {page,pad,key,tick,pending}=inputClock(t);
   const actor={eye:[0,1.62,0],place(x,z){if(z<-.1)return false;this.eye=[x,1.62,z];return true},
     move(x,z){this.eye[0]+=x;this.eye[2]+=z}};
   let eye,target;
@@ -45,7 +52,7 @@ test('keyboard and touch take off, clear controls on blur, reject blocked landin
   key('keydown','KeyW');tick();tick();tick();
   assert(eye[2]>=-1);
   page.dispatchEvent(new Event('blur'));
-  assert.equal(next,null);
+  assert.equal(pending(),null);
   controller.enter(actor,[0,1.62,-1]);
   assert(!controller.flying);
   controller.mode(true);key('keydown','KeyQ');tick();tick();tick();
@@ -64,5 +71,35 @@ test('keyboard and touch take off, clear controls on blur, reject blocked landin
   key('keyup','ArrowLeft');
   key('keydown','KeyW');tick();assert(eye[2]<stopped[2]);
   controller.dispose();
-  assert.equal(next,null);
+  assert.equal(pending(),null);
+});
+
+test('Dlhá Lúka accepts a continuous keyboard traversal from Pánska to the gate and back',t=>{
+  const {pad,key,tick}=inputClock(t);
+  const body=walker();
+  let yaw,previous;
+  const view={stand({eye:[x,y,z],target:[u,,v]}){
+    if(previous!==undefined)assert(Math.abs(y-previous)<.1,'camera step near '+[x,z]);
+    previous=y;
+    yaw=Math.atan2(u-x,v-z);
+  }};
+  const controller=streetWalk({canvas:new EventTarget(),pad,view});
+  assert(body.place(...route[0]));
+  controller.enter(body,[165,1.6,19]);
+  function hold(code,seconds){
+    key('keydown',code);
+    for(let ms=seconds*1000;ms>0;ms-=50)tick(Math.min(ms,50));
+    key('keyup',code);
+    tick(10);
+  }
+  // Only keys after entry. Simulate a 20 Hz input clock at walking speed.
+  for(const [x,z] of [...route.slice(1),...route.slice(0,-1).reverse()]){
+    const [a,,b]=body.eye;
+    const angle=Math.atan2(x-a,z-b)-yaw;
+    const turn=Math.atan2(Math.sin(angle),Math.cos(angle));
+    hold(turn>0?'KeyQ':'KeyE',Math.abs(turn)*2/Math.PI);
+    hold('KeyW',Math.hypot(x-a,z-b)/1.7);
+    assert(Math.hypot(x-body.eye[0],z-body.eye[2])<.001,'blocked at '+[x,z]);
+  }
+  controller.dispose();
 });
