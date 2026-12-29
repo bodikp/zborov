@@ -40,3 +40,23 @@ G, four-sample Cycles at Lab size, uncontrolled placeholder materials. [Front](c
 | --- | --- | --- | --- |
 | H | 1991 / 3766 · 97.70% | 5070 / 1599 · 97.50% | 2095 / 1904 · 96.68% |
 | I | 2023 / 3817 · 97.67% | 5262 / 1625 · 97.42% | 2220 / 1925 · 96.56% |
+
+### E04 · Fixed front crop on original photo
+
+Use the 1950 × 720 crop, fixed source mask, six samples, OIDN, and region definitions in the [log](log.md). Lower mean absolute channel difference is better.
+
+| Trial | Entire crop | Near lamp | Grille | Far |
+| --- | ---: | ---: | ---: | ---: |
+| V1 archived, V1 pose | 23.521 | 20.371 | 27.278 | 53.601 |
+| V1, E02a pose | 42.753 | 51.584 | 70.774 | 61.199 |
+| A | 32.574 | 37.364 | 37.525 | 43.540 |
+| B | 25.142 | 30.904 | 28.354 | 33.091 |
+| C | 22.797 | 30.284 | 27.967 | 30.490 |
+| D | 22.653 | 30.234 | 29.033 | 30.381 |
+
+### E04k · Street 01, 100°, EV 1.5, Lab size
+
+| View | Missing / extra | IoU | Shared pixels | MAE | Over 80 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [Front](comparisons/E04k-front.jpg) | 1882 / 4090 | 97.62% | 245006 | 30.090 | 20882 |
+| [Rear](comparisons/E04k-rear.jpg) | 5054 / 2194 | 97.29% | 259945 | 29.726 | 21723 |
