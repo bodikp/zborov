@@ -233,7 +233,7 @@ for(let n of [1955,2026]){
      if(!drive)continue
      if(!bed){fail(n,'missing gate bed',id);continue}
      const [x,y,z]=point,[a,b]=at(...toe),[c,d]=at(...out)
-     const len=Math.hypot(c-a,d-b),dx=(c-a)/len,dz=(d-b)/len
+     const dx=c-a,dz=d-b
      for(let i=-20;i<=20;i++)for(const v of [0,.11,.21]){
        const u=i*width/40
        const gap=y+bed.slope*u-surveySurface(x+dz*u+dx*v,z-dx*u+dz*v)
@@ -242,6 +242,41 @@ for(let n of [1955,2026]){
      }
    }
    console.log(n,'gate bed samples',samples,'exposed stone mm',Math.round(lowest*1000),Math.round(highest*1000))
+   // The body stops short of the door. Check the actual stone and
+   // the rendered terrain independently, including both downhill corners.
+   let flights=0,treads=0,flush=0,heightMin=Infinity,heightMax=-Infinity
+   for(const {id,drive,point:[x,y,z],toe,out,ground,bed,steps,stairWidth,width} of yards.doors){
+     if(drive)continue
+     const [a,b]=at(...toe),[c,d]=at(...out)
+     // toe to out is one local unit. Preserve the atlas scale in both axes.
+     const dx=c-a,dz=d-b
+     const level=(u,v)=>surveySurface(x+dz*u+dx*v,z-dx*u+dz*v)
+     if(!steps){
+       if(!bed){fail(n,'unseated sill',id);continue}
+       flush++
+       for(let j=-10;j<=10;j++)for(const v of [0,.105,.215]){
+         const u=j*(width+.17)/20,gap=y+bed.slope*u-level(u,v)
+         if(!(gap>0&&gap<bed.depth))fail(n,'sill contact',id,u,v,gap)
+       }
+       continue
+     }
+     flights++
+     for(let i=0;i<steps;i++){
+       treads++
+       const top=y-(y-ground)*i/steps
+       for(let j=-10;j<=10;j++)for(const v of [i?.15:-.01,.31,steps>1?.47:.63]){
+         const h=level(j*stairWidth/20,v+i*.295)
+         if(!(h<top&&h>=ground-.24))fail(n,'step contact',id,i,j,v,h,top)
+       }
+     }
+     for(let j=-10;j<=10;j++){
+       const u=j*stairWidth/20
+       const drop=ground+(y-ground)/steps-surveySurface(a+dz*u,b-dx*u)
+       if(!(drop>0&&drop<=.20))fail(n,'bottom step drop',id,j,drop)
+       heightMin=Math.min(heightMin,drop);heightMax=Math.max(heightMax,drop)
+     }
+   }
+   console.log(n,'flights',flights,'treads',treads,'flush',flush,'drops mm',Math.round(1000*heightMin),Math.round(1000*heightMax))
    const openings=new Set(yards.access.map(e=>e.id))
    for(const id of placed)if(!openings.has(id))fail(n,'missing approach',id)
    // Centreline collision misses a fence or planting bed clipping the

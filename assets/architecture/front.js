@@ -58,7 +58,41 @@ function gateBed(grade,x,z,width){
   return {slope,sill:crest+.018,depth:max(.085,crest-low+.05),steps:0,ground:crest+.018};
 }
 
-function entrance(tool,p,x,z,w,ground,sill,top,garage,steps,modern,bed){
+// Wall corner elevations miss local crossfall and the slope along
+// the flight. Solve for the bottom tread at each feasible run, keeping
+// the landing near the floor and all upper risers equal.
+export function terrainSteps(grade,{x,z,width,base,limit,clear}){
+  let best;
+  for(const extra of [.34,.18,.04])for(let steps=1;steps<=14;steps++){
+    const end=z+treadEnd(steps);
+    if(!clear(x,width+extra+.11,end))continue;
+    let low=Infinity,high=-Infinity;
+    for(let j=-10;j<=10;j++){
+      const y=grade(x+j*(width+extra)/20,end);
+      low=min(low,y);
+      high=max(high,y);
+    }
+    const target=(high+low)/2;
+    const rise=max(.09,min(.175,(base-target)/steps));
+    const first=max(high+.012,min(low+.19,target+rise));
+    const sill=steps===1?first:max(first+.09*(steps-1),min(base,first+.175*(steps-1)));
+    if(first-low>.20||sill>limit-1.55)continue;
+    const ground=steps===1?target:first-(sill-first)/(steps-1);
+    const cost=Math.abs(sill-base)+steps*.008+(.34-extra)*.09+max(0,first-low-.196)*8;
+    if(!best||cost<best.cost)best={steps,ground,sill,cost,extra};
+    if(cost<.008*(steps+1))return best;
+  }
+  return best;
+}
+
+// The top stone extends under the jamb. End it one full going
+// before the next nosing, leaving the rail post on its outer edge.
+export function stoneTread(index,steps){
+  if(index)return {centre:.31+index*.295,depth:.32};
+  return steps>1?{centre:.23,depth:.48}:{centre:.31,depth:.64};
+}
+
+function entrance(tool,p,x,z,w,ground,sill,top,garage,steps,modern,bed,extra=.34){
   const h=min(top-sill-.21,garage?2.41:2.14);
   if(bed){
     const {batch,point}=tool;
@@ -109,8 +143,8 @@ function entrance(tool,p,x,z,w,ground,sill,top,garage,steps,modern,bed){
   }
   for(let i=0;i<steps;i++){
     const height=(sill-ground)*(1-i/steps);
-    const depth=i?.32:.64;
-    box('ashlar',stone,x,ground+(height-.24)/2,z+.31+i*.295,w+.34,height+.24,depth);
+    const {centre,depth}=modern?{centre:.31+i*.295,depth:i?.32:.64}:stoneTread(i,steps);
+    box('ashlar',stone,x,ground+(height-.24)/2,z+centre,w+extra,height+.24,depth);
     if(modern){
       const edge=z+.31+i*.295+depth/2;
       box('masonryBase',0x998d7d,x,ground+height-.022,edge-.032,w+.36,.052,.082);
@@ -118,7 +152,7 @@ function entrance(tool,p,x,z,w,ground,sill,top,garage,steps,modern,bed){
     }
   }
   if(steps>2)for(const sign of [-1,1]){
-    const a=x+sign*(w/2+.117),end=z+.45+(steps-1)*.295;
+    const a=x+sign*((w+extra)/2-min(.053,extra/2)),end=z+.45+(steps-1)*.295;
     for(const [v,t] of [[z+.45,sill],[end,sill-(sill-ground)*(steps-1)/steps]])
       box('metal',iron,a,t+.425,v,.04,.85,.04);
     const low=sill-(sill-ground)*(steps-1)/steps+.85;
@@ -296,19 +330,21 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
         const width=min(dx-.44,drive?2.76:1.02);
         const stair=entry&&!drive&&g<base&&clear(x,width+.45,z+.62+max(0,ceil((base-g)/.175)-1)*.295);
         const initial=landing?level+.065:stair?base:g;
-        const bed=drive&&!modern&&thresholdGrade?gateBed(thresholdGrade,x,z,width):undefined;
-        const fit=bed??(!landing&&fitThreshold?.({x,z,width,drive,base,limit,treadEnd,clear}));
+        const surveyed=!landing&&!modern&&thresholdGrade&&!fitThreshold;
+        const flight=surveyed&&!drive&&terrainSteps(thresholdGrade,{x,z,width,base,limit,clear});
+        const bed=surveyed&&!flight?gateBed(thresholdGrade,x,z,width):undefined;
+        const fit=flight||bed||(!landing&&fitThreshold?.({x,z,width,drive,base,limit,treadEnd,clear}));
         const sill=fit?fit.sill:initial,groundLevel=fit?fit.ground:landing?sill:g;
         const steps=fit?fit.steps:ceil((sill-groundLevel)/.175);
         if(limit-sill<1.55)continue;
         entrance(tool,{...p,id:house.id,returnTone:projected?p.accent??house.wallTone:house.wallTone,spanWidth:min(dx*(p.span??1),length-2*Math.abs(x)-.1),canopy:canProject&&p.canopy},
-          x,z,width,groundLevel,sill,limit,drive,steps,modern,bed);
+          x,z,width,groundLevel,sill,limit,drive,steps,modern,bed,flight?.extra);
         if(!landing&&onEntrance){
           // Report the outer edge of the emitted tread. An apron at grade
           // starts beneath the door frame rather than inside the building.
           const run=treadEnd(steps);
           onEntrance({drive:!!drive,width,bed,point:point(x,sill,z),
-            steps,toe:point(x,groundLevel,z+run),out:point(x,groundLevel,z+run+1)});
+            steps,stairWidth:width+(flight?.extra??.34),toe:point(x,groundLevel,z+run),out:point(x,groundLevel,z+run+1)});
         }
         if(entry||drive&&!door)door={x,z,sill,width,point:point(x,sill,z)};
         continue;

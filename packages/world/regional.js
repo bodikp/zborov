@@ -326,7 +326,7 @@ export function regionalBuilder(batch,records,roads,P,free,network){
       return free({x:p.x+cos(a)*u+sin(a)*v,z:p.z-sin(a)*u+cos(a)*v,
         w,d,a:a+Math.atan2(U-u,V-v)},id);
     };
-    const onEntrance=({toe,out,drive,bed,point,width})=>doors?.push({id,drive,bed,point,width,
+    const onEntrance=({toe,out,drive,bed,point,width,steps,stairWidth})=>doors?.push({id,drive,bed,point,width,steps,stairWidth,ground:toe[1],
       toe:grid(toe[0],toe[2]),out:grid(out[0],out[2])});
     const result=placeHouse(batch,h,{point,terrain:H,height:eave,floor:base,clear,onEntrance,thresholdTerrain:surveySurface});
     P.rect(0,(eave+base)/2,0,p.w,eave-base,p.d);

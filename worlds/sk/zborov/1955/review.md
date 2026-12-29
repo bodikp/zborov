@@ -30,6 +30,14 @@ At Makovica, `skyline` shows a recognisable ruin. The faceted right cliff, stret
 
 These comparisons and automated checks are outside the score above.
 
+### Pedestrian thresholds
+
+At 7d4337b0 a first screen of 213 pedestrian openings found 19 with a partly buried bottom edge and 32 with a drop over 200 mm somewhere across the width. These provisional counts used unit world offsets. The [walk check](../../../../packages/world/checks/village-walk.mjs) now preserves survey scale across each stone. The [template](../../../../assets/architecture/front.js) uses the terrain at candidate stair runs and fits a sill where a flight cannot clear the site.
+
+The fitted check recorded 212 flights, 665 treads and one flush sill. Bottom drops ranged from 12 to 195 mm. All 305 approaches cleared 677 full-width sections and 27,430 body samples. Independent reviewer `review1955` also caught a landing overlap. The top stone on multi-step flights now leaves 295 mm exposed on the next tread. A unit check covers all runs from one to fourteen steps.
+
+These are sampled construction checks. They do not establish historic stair design, porch post seating, a navigable interior or the appearance of the finished mesh. A close visual review of the revised landings remains open.
+
 ### Footpaths and cart access
 
 Compared with 0db9b777, the [road surface](../../../../packages/world/roads.js) now distinguishes the 92 wagon approaches by their recorded use, including the two-metre opening. Footpaths carry a narrower worn strip. The [ground sampler](../../../../assets/ground/settlement.js) and the surface use the same inferred wear around thresholds and cart turns. No photo establishes these individual tracks. This pass preserved route geometry. The walk check found no obstructions in 27,378 body samples or 679 full-width sections across 305 approaches.

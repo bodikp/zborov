@@ -276,3 +276,36 @@ test('wagon access carries paired tracks without changing foot traffic or modern
   assert.deepEqual(sample(2026,true,aprons),sample(2026,false))
   field.tex.dispose()
 })
+
+test('a stone stair fits its actual toe across a steep crossfall',async()=>{
+  const {terrainSteps}=await import('../assets/architecture/front.js')
+  const opening={x:0,z:0,width:1.02,base:.68,limit:3.1,clear:()=>true}
+  for(const grade of [(x,z)=>.17*x+.04*z,(x,z)=>-.12*x-.08*z,()=>0]){
+    const {extra,steps,sill,ground}=terrainSteps(grade,opening)
+    assert(steps>1)
+    const rise=(sill-ground)/steps
+    assert(rise>=.08999&&rise<=.17501)
+    for(const sign of [-1,1]){
+      const y=grade(sign*(opening.width+extra)/2,.47+.295*(steps-1))
+      assert(ground+rise>y&&ground+rise-y<=.20)
+    }
+  }
+  assert.equal(terrainSteps(()=>0,{...opening,clear:()=>false}),undefined)
+})
+
+test('stone stair landing leaves a full going on every lower step',async()=>{
+  const {stoneTread}=await import('../assets/architecture/front.js')
+  for(let steps=1;steps<=14;steps++){
+    let edge
+    for(let i=0;i<steps;i++){
+      const {centre,depth}=stoneTread(i,steps)
+      const next=centre+depth/2
+      if(i){
+        assert(centre-depth/2<edge)
+        assert(Math.abs(next-edge-.295)<1e-9)
+      }else assert(centre-depth/2<0&&next>=.47)
+      edge=next
+    }
+    assert(Math.abs(edge-(steps>1?.47+(steps-1)*.295:.63))<1e-9)
+  }
+})
