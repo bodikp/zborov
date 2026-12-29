@@ -169,6 +169,16 @@ The independent reviewer compared seven 640 × 400 Three.js visitor views with e
 
 At `new-turn` the reviewer saw the grey bars disappear into the glass on the shaded timber gable. The lighter grey applies to all 29 houses with that finish. On a second visit the reviewer could count the six panes in both gable windows and found no loss of contrast at `north-track`. Those two frames were the extent of the follow-up. The even plaster remains visible across broad walls. These stills do not establish a new village score.
 
+### Limewash at walking distance
+
+The register at 0cc1bf54 assigns limewash to 84 houses. Podhradie accounts for 33, Richvald 21, Dlhá Lúka 18, Frička 11 and Mokroluh one. [PH-05](../../../../research/interiors/1900-1960.md#dated-photographs) and [R13](../../../../research/village/images.md#1944-to-1960) support light walls. Weathering, its extent and each building's repair history remain inferred.
+
+The [shared façade](../../../../assets/architecture/components.js) selects hand-applied lime for coated walls. [The material](../../../../assets/materials/mineral.js) measures brush marks along the elevation, starting each wall at a different point in the pattern. Moisture can expose warmer material near the plinth and under projecting sills. The [rotated wall checks](../../../../tests/residential-materials.test.js) verify the distance along the wall, height above the plinth, consistent grain across openings and dry trim. Modern skim keeps its smooth surface.
+
+The independent reviewer compared four unmarked 640 × 400 Three.js stills with the window finish pass. The first trial helped the base of the small house at `side-yard` and broke up the broad wall in shade at `fork-front`. At `east-bend`, bands ran across the wall and matching trails below the sill ends almost formed a rectangle. The next two trials separated the effects of wall alignment and runoff.
+
+The second trial removed the bands. In the third, each sill corner has its own flow strength and reach. At `east-bend` the reviewer saw a small trace on the left and almost none on the right. The wall still looks cloudy in shade. The final trial started at `east-bend` instead of `field-fork`, so local detail loading may differ. Compare the plaster itself. This was a focused visitor check with no motion or Cycles comparison.
+
 ### Partial yard fences
 
 At f6ae07e0 the reviewer spotted a freestanding four-bay fence in `bend-yard` beside H232. It stopped halfway along the side of the plot, with nothing across the opening. The [yard builder](../../../../assets/architecture/yards.js) now keeps a lone run if it spans more than half that side. Shorter runs can still frame openings together. This threshold is a visual inference. The aerial mosaic cannot establish which individual yards were fenced.

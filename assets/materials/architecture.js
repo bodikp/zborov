@@ -105,9 +105,13 @@ export function finishLibrary(cpu=false){
     return cache.get(key);
   }
   function apply(mesh,name,options={},handApplied=false){
+    // Only coated elevations opt in. Landmark studies and bare infill
+    // keep their own calibration even when they share the lime tile.
+    const wornLime=name==='limewash'&&mesh.geometry.userData.plaster?.ranges?.some(r=>r.coat?.handApplied);
+    if(wornLime)options={wear:.27,contrast:.28,bump:.3,ao:.19,...options};
     const m=mesh.material,{bump,gain,ao,roughness,metalness}=parameters(name,options);
     Object.assign(m,get(name,options));
-    if(name==='limewash'||name==='skim')mineralWall(mesh,handApplied);
+    if(name==='limewash'||name==='skim')mineralWall(mesh,handApplied||wornLime,wornLime);
     else if(!mesh.geometry.userData.metric)metricUV(mesh.geometry);
     if(name==='upright'&&!mesh.geometry.userData.upright){
       const {uv}=mesh.geometry.attributes;

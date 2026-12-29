@@ -82,21 +82,30 @@ test('new surfaces keep relief when wet, preserve seed variation and distinguish
   }finally{library.dispose()}
 });
 
-test('batched façades keep sill height and splash local to the wall and leave trim dry',()=>{
+for(const wall of ['skim','limewash'])test(wall+' façades keep sill height and splash local to the wall and leave trim dry',()=>{
   const batch=construction(),library=finishLibrary(true),root=frame(batch);
   for(const h of [0,18]){
     const t=root.at(h,h,h,Math.PI/4);
     facade(t,5,-.2,3,[{x:0,y:1.6,w:1.3,h:1,skip:true},{x:1.7,y:2,w:.7,h:.8}],{
-      wall:'skim',base:.4,exterior:true,grade:()=>0,seed:String(h),weatherSpacing:.58
+      wall,base:.4,exterior:true,grade:()=>0,seed:String(h),weatherSpacing:.58
     });
-    t.pane('skim',0xffffff,0,3.1,.1,5,.2);
+    t.pane(wall,0xffffff,0,3.1,.1,5,.2);
   }
   const group=batch.finish(new Group(),library);
-  const mesh=group.getObjectByName('Regional · skim');
+  const mesh=group.getObjectByName('Regional · '+wall);
   const {coatPosition,sillRange,coatSettings,position}=mesh.geometry.attributes;
-  const wet=new Set();
+  const wet=new Set(),grain=new Map();
   for(let i=0;i<position.count;i++){
     const y=position.getY(i);
+    if(coatSettings.getZ(i)>0){
+      const level=y>10?18:0;
+      // Both rotated walls use the actual distance along the face, with
+      // a single grain setting on both sides of every opening.
+      const x=position.getX(i)-level,z=position.getZ(i)-level;
+      assert(Math.abs(Math.abs(sillRange.getX(i))-Math.hypot(x,z))<.00001);
+      if(!grain.has(level))grain.set(level,coatSettings.getX(i));
+      assert.equal(coatSettings.getX(i),grain.get(level));
+    }
     if(sillRange.getW(i)<0){
       assert(Math.abs(coatPosition.getW(i)-(2-.4-.086-.4))<.0001);
       assert(Math.abs(sillRange.getY(i)-1.24)<.0001);
@@ -106,10 +115,15 @@ test('batched façades keep sill height and splash local to the wall and leave t
     if(Math.abs(y%18-3.2)<.0001)assert.equal(coatSettings.getZ(i),0);
   }
   assert.equal(wet.size,2);
+  assert.equal(new Set(grain.values()).size,2);
   const shader={vertexShader:'#include <begin_vertex>',fragmentShader:'#include <color_fragment>',uniforms:{}};
   mesh.material.onBeforeCompile(shader);
   assert(!shader.uniforms.sillEnds);
   assert.match(shader.fragmentShader,/sillTrace/);
+  assert.equal(shader.fragmentShader.includes('float tide='),wall==='limewash');
+  assert.equal(shader.fragmentShader.includes('float flow='),wall==='limewash');
+  assert.equal(mesh.material.normalScale.x,wall==='limewash'?.3:architecture.skim.bump);
+  assert.equal(shader.fragmentShader.includes('float broken='),wall==='limewash');
   group.children.forEach(o=>{o.geometry.dispose();o.material.dispose()});
   library.dispose();
 });

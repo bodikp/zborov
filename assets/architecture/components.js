@@ -206,7 +206,7 @@ export function facade(t,length,bottom,top,holes=[],style={}){
   // an opening must not reset the finish or move the sill drips.
   const coat=style.exterior&&(wall==='skim'||wall==='limewash')?{
     origin:t.point(0,base,0),grain:1.05+.84*age,splash:.19+.39*age,
-    runoff:.21+.52*age,localDrips:true,
+    runoff:.21+.52*age,localDrips:true,handApplied:wall==='limewash',
     sills:sorted.filter(o=>!o.skip).map(o=>[-1,1].map(sign=>
       t.point(o.x+sign*(o.w/2+.11),o.y-o.h/2-.086,0)))
   }:undefined;

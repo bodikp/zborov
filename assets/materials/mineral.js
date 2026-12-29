@@ -107,11 +107,11 @@ export function mineralGeometry(geometry){
   return {sills:new Float32Array(records),marks:new Float32Array(marks)};
 }
 
-export function mineralWall(mesh,handApplied=false){
+export function mineralWall(mesh,handApplied=false,wornLime=false){
   const m=mesh.material,{sills,marks}=mineralGeometry(mesh.geometry);
   const prior=m.onBeforeCompile,program=m.customProgramCacheKey();
   m.userData.continuousMineral=true;
-  m.customProgramCacheKey=()=>program+'-mineral-3-'+handApplied+'-'+sills.length+'-'+marks.length;
+  m.customProgramCacheKey=()=>program+'-mineral-4-'+wornLime+'-'+handApplied+'-'+sills.length+'-'+marks.length;
   m.onBeforeCompile=function(shader,renderer){
     prior.call(this,shader,renderer);
     const vars='varying vec3 mineralAt; varying float markStart; varying vec4 turn,coat,sillAt;\n';
@@ -129,13 +129,29 @@ export function mineralWall(mesh,handApplied=false){
         float fall=ends.z-p.y;
         vec2 d=abs(p.x-ends.xy+.035*waviness);
         float width=.038+.085*clamp(fall,0.,1.);
-        return (1.-smoothstep(.015,width,min(d.x,d.y)))*(1.-smoothstep(.0,1.25,fall))*
+        ${wornLime?`
+        // Each corner sheds a different share of the rain. Quantize the
+        // source before hashing so interpolation cannot flicker in motion.
+        float endX=d.x<d.y?ends.x:ends.y;
+        vec2 source=floor(vec2(endX,ends.z)*100.+.5);
+        float flow=mineralHash(source+floor(1000.*coat.x+.5));
+        float strength=smoothstep(.12,.81,flow);
+        float reach=mix(.16,1.12,flow);
+        `:'float strength=1.,reach=1.25;'}
+        return strength*(1.-smoothstep(.015,width,min(d.x,d.y)))*(1.-smoothstep(.0,reach,fall))*
           step(0.,fall)*(1.-smoothstep(.05,.24,pixel));
       }
     `+shader.fragmentShader.replace('#include <color_fragment>',`
       #include <color_fragment>
       vec2 a=vec2(mineralAt.x+.38*mineralAt.z,mineralAt.y);
       vec2 b=vec2(mineralAt.z-.38*mineralAt.x,mineralAt.y);
+      ${wornLime?`
+      // The horizontal wall coordinate stays metric even on an oblique
+      // elevation. Its seed is constant across door and window cuts.
+      vec2 limeUV=vec2(sillAt.x,mineralAt.y)+vec2(19.3,-7.4)*coat.x;
+      a=limeUV;
+      b=mat2(.8,-.6,.6,.8)*limeUV;
+      `:''}
       float pixel=length(fwidth(mineralAt));
       float plaster=.60*coverage(a*.85)+.46*coverage(b*1.57)+.41*coverage(a*3.6+b*.17);
       float drag=(coverage((a+b*.28)*vec2(3.1,7.5))+.64*coverage(b*vec2(13.8,7.2)))*(1.-smoothstep(.025,.11,pixel));
@@ -173,6 +189,16 @@ export function mineralWall(mesh,handApplied=false){
           float fade=1.-smoothstep(.05,1.,length(offset)+.35*trace);
           deposit=max(deposit,mark.w*fade*clamp(.73+1.46*trace,.08,1.));
         }`:''}
+        ${wornLime&&handApplied?`
+        // Where damp reaches the surface, thin lime exposes the warmer
+        // undercoat. Break the drying front across, never along, wall cuts.
+        float tide=coverage(limeUV*vec2(1.35,3.2))+.55*plaster;
+        float rise=1.-smoothstep(.04,.71,p.y+.53*tide+.12*broken);
+        float damp=coat.z*rise*clamp(.76-1.12*tide,.06,1.);
+        float loss=smoothstep(.17,.4,max(damp,deposit)+.17*broken+.1*fine);
+        diffuseColor.rgb*=1.-vec3(.18,.24,.32)*loss;
+        deposit=max(deposit,damp);
+        `:''}
         diffuseColor.rgb*=1.-vec3(.48,.51,.55)*deposit;
       }
     `).replace('#include <roughnessmap_fragment>',`
