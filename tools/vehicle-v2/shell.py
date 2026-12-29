@@ -1,11 +1,17 @@
 """Golf VI cage. Run in Blender with -- path/to/output-directory."""
 from pathlib import Path
 import math
+import json
 import sys
 import bpy
 import numpy as np
 
+sys.path.insert(0,str(Path(__file__).parent))
+from sections import basis
+
 out = Path(sys.argv[sys.argv.index('--')+1]).resolve()
+trial = Path(__file__).with_name('sections.json')
+edits = json.loads(trial.read_text()) if trial.exists() else {}
 out.mkdir(parents=True, exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
@@ -40,6 +46,9 @@ def patch(name, rows, normal, mat=white, mirror=True, level=2, loop=False):
             b = i*m+(j+1)%m
             faces.append((a,b,b+m,a+m))
     verts = v.reshape(-1,3)
+    if edits and not name.startswith(('Tyre','Rim','Wheel')):
+        weights = basis(verts,name.startswith('Mirror'))
+        verts = verts + sum(weights[k]*value for k,value in edits.items())
     area = sum(np.cross(verts[b]-verts[a],verts[d]-verts[a]) for a,b,c,d in faces)
     if area @ normal < 0:
         faces = [f[::-1] for f in faces]
