@@ -20,6 +20,18 @@ function sources(coat,p,n,u,origin,records,cache){
     const a=l.dot(u),b=r.dot(u);
     if((a>=lo&&a<=hi)||(b>=lo&&b<=hi))row.push(a,b,l.y);
   }
+  // Village elevations are cut into short strips. Pack the closest
+  // sill directly in unused mark channels, without growing a uniform
+  // array with the size of the village. Landmark marks keep their table.
+  if(coat.localDrips){
+    const mid=(lo+hi)*.5;
+    let best=Infinity,index=-1;
+    for(let j=0;j<row.length;j+=3){
+      const d=Math.min(Math.abs(mid-row[j]),Math.abs(mid-row[j+1]));
+      if(d<best){best=d;index=j}
+    }
+    return index<0?[0,0]:[row[index],row[index+1],row[index+2]];
+  }
   const id=row.map(x=>Math.round(x*1000)).join(',');
   if(!cache.has(id)){
     cache.set(id,[records.length/3,row.length/3]);
@@ -60,13 +72,14 @@ export function mineralGeometry(geometry){
     const u=Math.abs(n.y)>.98?new Vector3(1,0,0):new Vector3(n.z,0,-n.x).normalize();
     const v=n.clone().cross(u).normalize();
     const outside=exposed.has(i)&&Math.abs(n.y)<.1;
-    const [first,count]=outside&&coat.runoff?sources(coat,p,n,u,origin,records,cache):[0,0];
+    const [first,count,sillHeight]=outside&&coat.runoff?sources(coat,p,n,u,origin,records,cache):[0,0];
     for(let k=0;k<4;k++){
       const a=p[k],b=p[(k+1)%4],j=i+k;
       uv.setXY(j,a.dot(u)*1000/span,a.dot(v)*1000/span);
       local.set([a.x,a.y,a.z,markStart],j*4);
       settings.set([outside?coat.grain:coat.shelteredGrain??coat.grain,coat.roll,outside?coat.splash:0,outside?coat.runoff:0],j*4);
-      rain.set([a.dot(u),first,count,outside?marks.length/8-markStart:0],j*4);
+      rain.set([a.dot(u),first,count,sillHeight==null?(outside?marks.length/8-markStart:0):-1],j*4);
+      if(sillHeight!=null)local[j*4+3]=sillHeight;
       if(a.distanceToSquared(b)<1e-8)continue;
       const id=range+':'+[key(a),key(b)].sort().join('/');
       if(!edges.has(id))edges.set(id,[]);
@@ -115,6 +128,13 @@ export function mineralWall(mesh,handApplied=false){
         h+=dot(h,h.yzx+33.33);
         return fract((h.x+h.y)*h.z);
       }
+      float sillTrace(vec3 ends,vec2 p,float waviness,float pixel){
+        float fall=ends.z-p.y;
+        vec2 d=abs(p.x-ends.xy+.035*waviness);
+        float width=.038+.085*clamp(fall,0.,1.);
+        return (1.-smoothstep(.015,width,min(d.x,d.y)))*(1.-smoothstep(.0,1.25,fall))*
+          step(0.,fall)*(1.-smoothstep(.05,.24,pixel));
+      }
       float coverage(vec2 p){
         vec2 i=floor(p),s=fract(p);
         s=s*s*(3.-2.*s);
@@ -145,15 +165,13 @@ export function mineralWall(mesh,handApplied=false){
         float waviness=coverage(p*5.8)+.48*coverage(p*28.)+.45*fine;
         float base=1.-smoothstep(.015,.46,p.y+.19*waviness+.1*coverage(p*1.75));
         deposit=coat.z*base*clamp(.67+.49*waviness+coverage(p*1.6),.05,1.);
-        ${sills.length?`
-        int start=int(sillAt.y+.5),count=int(sillAt.z+.5);
-        for(int j=0;j<count;j++){
-          vec3 ends=sillEnds[start+j];
-          float fall=ends.z-p.y;
-          vec2 d=abs(p.x-ends.xy+.035*waviness);
-          float width=.038+.085*clamp(fall,0.,1.);
-          float streak=(1.-smoothstep(.015,width,min(d.x,d.y)))*(1.-smoothstep(.0,1.25,fall))*step(0.,fall);
-          deposit=max(deposit,coat.w*streak*(1.-smoothstep(.05,.24,pixel)));
+        if(sillAt.w<-.5){
+          deposit=max(deposit,coat.w*sillTrace(vec3(sillAt.yz,markStart),p,waviness,pixel));
+        }${sills.length?`else{
+          int start=int(sillAt.y+.5),count=int(sillAt.z+.5);
+          for(int j=0;j<count;j++){
+            deposit=max(deposit,coat.w*sillTrace(sillEnds[start+j],p,waviness,pixel));
+          }
         }`:''}
         ${marks.length?`
         for(int j=0;j<int(sillAt.w+.5);j++){

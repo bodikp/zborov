@@ -11,7 +11,7 @@ export function construction({exteriorFinishes}={}){
   // Raycaster.faceIndex, without splitting meshes or adding draw calls.
   let partId;
   function part(id){partId=id}
-  function quad(name,c,A,B,C,D,shade=1,along=null,metric=null){
+  function quad(name,c,A,B,C,D,shade=1,along=null,metric=null,finishCoat){
     a.fromArray(A);b.fromArray(B).sub(a);n.fromArray(D).sub(a);
     n.crossVectors(b,n);
     if(n.lengthSq()<1e-13)return;
@@ -27,6 +27,11 @@ export function construction({exteriorFinishes}={}){
     let batch=groups.get(key);
     if(!batch)groups.set(key,batch={name,outside,positions:[],colors:[],uv:[],indices:[]});
     const {positions,colors,uv,indices}=batch,i=positions.length/3;
+    if(finishCoat||batch.plaster){
+      const {ranges,exterior}=batch.plaster??={ranges:[],exterior:[]};
+      if(ranges.at(-1)?.coat!==finishCoat)ranges.push({start:i,coat:finishCoat});
+      if(finishCoat)exterior.push(i);
+    }
     if(partId&&batch.parts?.at(-1)?.id!==partId){
       (batch.parts??=[]).push({first:indices.length/3,id:partId});
     }
@@ -66,7 +71,8 @@ export function construction({exteriorFinishes}={}){
         roughness:name==='glass'?.23:name==='metal'?.55:.92,metalness:name==='metal'?.2:0});
       const mesh=new T.Mesh(g,m);
       mesh.name=label+' · '+name;
-      if(coat&&name==='limewash'){
+      if(b.plaster)g.userData.plaster=b.plaster;
+      else if(coat&&name==='limewash'){
         g.userData.plaster={ranges:[{start:0,coat}],exterior:Array.from({length:b.positions.length/12},(_,i)=>4*i)};
       }
       mesh.castShadow=mesh.receiveShadow=true;
@@ -102,7 +108,7 @@ export function partAt({object,faceIndex}){
 
 // Attach parts in the coordinate system of a wall, +z pointing outdoors.
 export function toolsFor(batch,point){
-  const quad=(m,c,A,B,C,D,s,metric)=>batch.quad(m,c,point(...A),point(...B),point(...C),point(...D),s,null,metric);
+  const quad=(m,c,A,B,C,D,s,metric,coat)=>batch.quad(m,c,point(...A),point(...B),point(...C),point(...D),s,null,metric,coat);
   const pane=(m,c,x,y,z,w,h,s)=>quad(m,c,[x-w/2,y-h/2,z],[x+w/2,y-h/2,z],
     [x+w/2,y+h/2,z],[x-w/2,y+h/2,z],s);
   function box(m,c,x,y,z,w,h,d){

@@ -158,6 +158,14 @@ export function facade(t,length,bottom,top,holes=[],style={}){
   const levels=[...new Set(bands.filter(y=>y>=bottom&&y<=top))].sort((a,b)=>a-b);
   const sorted=[...holes].sort((a,b)=>a.x-b.x);
   const age=sample(style.seed,'coat');
+  // Anchor rainfall to the top of the plinth. A different cut around
+  // an opening must not reset the finish or move the sill drips.
+  const coat=style.exterior&&(wall==='skim'||wall==='limewash')?{
+    origin:t.point(0,base,0),grain:1.05+.84*age,splash:.19+.39*age,
+    runoff:.21+.52*age,localDrips:true,
+    sills:sorted.filter(o=>!o.skip).map(o=>[-1,1].map(sign=>
+      t.point(o.x+sign*(o.w/2+.11),o.y-o.h/2-.086,0)))
+  }:undefined;
   const condition=style.detail ? .68+1.08*sample(style.seed,'exposure') : 1;
   for(let j=1;j<levels.length;j++){
     const lo=levels[j-1],hi=levels[j],mid=(lo+hi)/2;
@@ -205,11 +213,32 @@ export function facade(t,length,bottom,top,holes=[],style={}){
         const runoff=stain*(.068+.17*Math.exp(-height/.72)+.062*Math.exp((y-top)/.54));
         return max(.29,1-contact-recess-runoff-condition*(splash*.74+loss+.046)*(.38+wear));
       };
+      if(style.exterior&&wall==='joinery'&&mid>=base){
+        // One layout across the whole elevation, including above openings.
+        // Match the existing planed board's 120 mm pitch. The filtered
+        // grain map carries the joint, including on a partial last board.
+        const pitch=.12,count=Math.ceil(length/pitch);
+        for(let i=Math.max(0,Math.floor((start+length/2)/pitch));i<count;i++){
+          const l=i*pitch-length/2,r=l+pitch;
+          if(l>=x)break;
+          const u=max(start,l),v=min(r,x);
+          if(v-u<.00001)continue;
+          const tone=.77+.46*sample(style.seed,'cladding/'+i);
+          const k=p=>tone*(1.065-.145*(p-l)/pitch);
+          // Shift knots along each board without moving its edge.
+          const shift=1.2*sample(style.seed,'grain/'+i);
+          const uv=(p,h)=>[-(p+length/2),h+shift];
+          t.quad('upright',tint,[u,lo,0],[v,lo,0],[v,hi,0],[u,hi,0],
+            [k(u)*exposure(u,lo),k(v)*exposure(v,lo),k(v)*exposure(v,hi),k(u)*exposure(u,hi)],
+            [uv(u,lo),uv(v,lo),uv(v,hi),uv(u,hi)]);
+        }
+        return;
+      }
       let a=start;
       for(let i=Math.floor(start/spacing)+1;a<x-.0001;i++){
         const b=min(i*spacing,x);
-        t.pane(material,tint,(a+b)/2,mid,0,b-a,hi-lo,
-          [exposure(a,lo),exposure(b,lo),exposure(b,hi),exposure(a,hi)]);
+        t.quad(material,tint,[a,lo,0],[b,lo,0],[b,hi,0],[a,hi,0],
+          [exposure(a,lo),exposure(b,lo),exposure(b,hi),exposure(a,hi)],null,mid>=base?coat:undefined);
         a=b;
       }
     }
