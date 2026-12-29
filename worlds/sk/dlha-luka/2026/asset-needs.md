@@ -9,3 +9,7 @@ The [L3 exterior](../../../../assets/architecture/dlha-luka.js) now includes hip
 ## Street edges and planting
 
 The [shared assembly](../../../../assets/scenes/dlha-luka.js) now uses open fencing, garden planting, paved entrances, drainage and utility lines. Check drive and entrance connections on the return along Hlavná and at ways 70824985 and 993213744. Verify bank cover and the profile under the shared footbridge against a side view at Kamenec. The deck joins now pass three lines of footing checks. Compare the water drop, exposed gravel and planting density with dated upstream and downstream views. MP-182 constrains the drop but leaves the waterline uncertain. Check the pavilion glazing and hedge ends against a reverse view on Minerálna. Keep these as L1 template and placement questions.
+
+## Ordinary footprints at the settlement edge
+
+Recheck ways 70825148 and 1447721671, then 70825233 and 70825645, against the [survey overlap report](../../../../places/sk/localities/dlha-luka/README.md#l1-assembly). Their L1 rectangles overlap despite distinct source rings. Look for shared solutions for adjoining footprints. Check the western apron and offset of the southern industrial roof 1234309509 against MP-167. Its full ring now survives selection. The gate reference points on all 135 frontages agree with the terrain, while the driveway widths and actual entrances remain inferred.

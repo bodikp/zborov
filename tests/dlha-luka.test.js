@@ -14,8 +14,8 @@ test('Dlhá Lúka keeps one independent walk and one dedicated church',()=>{
   assert.deepEqual(visitorPlan(world.id).start,{year:2026,place:'panska'});
   assert.equal(world.routes.length,1);
   assert.deepEqual(world.scenes.flatMap(s=>s.instances.map(i=>i.asset)),['landmark.sk.dlha-luka.anna.2026']);
-  assert.equal(survey.lots.length,1030);
-  assert.equal(new Set(survey.lots.map(l=>l.id)).size,1030);
+  assert.equal(survey.lots.length,1031);
+  assert.equal(new Set(survey.lots.map(l=>l.id)).size,1031);
   for(const l of survey.lots)assert(Number.isFinite(property(l).eave));
   assert(Math.abs(grade(0,4)-1.82)<.25);
   assert(deckHeight(158)>grade(158,18)+1.4);
@@ -156,8 +156,18 @@ test('survey canopies keep their library identity from the bridge to the outer t
 
 test('Property selection and access follow the survey independently of camera or route',()=>{
   const all=[...properties()];
-  assert.equal(all.length,1029);
+  assert.equal(all.length,1030);
   assert.equal(all.filter(p=>p.pavilion).length,1);
+  // The southern industrial roof crosses the study limit. Its centre
+  // alone would exclude it, and clipping would lose the rear wall.
+  const edge=all.find(p=>p.lot.id==='1234309509');
+  assert.equal(edge.lot.kind,'industrial');
+  assert(!edge.house&&!edge.pavilion);
+  assert.deepEqual([Math.min(...edge.lot.ring.map(p=>p[1])),Math.max(...edge.lot.ring.map(p=>p[1]))],[1215.1,1277.23]);
+  const way=id=>survey.ways.find(w=>w.id===id).points;
+  const joins=([x,z],line)=>line.some(([u,v])=>x===u&&z===v);
+  assert(joins(way('1234309507')[0],way('1234309508')));
+  assert(joins(way('1234309508')[0],way('368586939')));
   for(const {lot,house,pavilion} of all){
     if(pavilion){assert.equal(lot.id,'70825895');continue}
     assert.equal(house?.template,property(lot).house?.template,lot.id);
