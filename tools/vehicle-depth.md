@@ -186,3 +186,21 @@ python tools/vehicle-material-errors.py "$d" rear "$REAR" "$d/rear.png"
 ```
 
 Use a fresh folder for a different raster scale. Each visible pixel belongs to the nearest triangle, so glass includes reflections and transmitted light. Positive median channel differences mean that channel is too bright. The total measures the contribution to overall absolute RGB error. Inspect the spatial residual before changing a finish. A displaced edge can produce a bright band even with correct reflectance.
+
+### Refine a parked camera against a render
+
+Use the previous camera, a render made with that exact camera and the corresponding depth raster. Keep paint, lighting, model and reference trace fixed. This example starts with the front camera and mesh at 7992684a. Set `FRONT` to the original JPG and `RENDER` to the native uncompressed Cycles PNG. Use `--clean` only for a registered derivative of that same photo.
+
+```sh
+d=$(mktemp -d)
+cameras=assets/object/vehicle/golf/cameras.json
+node tools/vehicle-pixels.mjs "$d/depth" golf "$cameras" 2 &&
+OPENBLAS_NUM_THREADS=1 python tools/fit-vehicle-photo.py "$cameras" front "$d/depth" \
+  "$FRONT" "$RENDER" "$d/trial.json" \
+  --clean evidence/collections/living-streets/fit-targets/golf-front-clean.png \
+  --mix .7 --region 3620 1250 652 640 --weight 3.5
+```
+
+The solver uses up to 95,000 shared interior samples. It projects their 3D positions into the proposed camera and compares luminance at four blur scales. It also penalizes silhouette distance and large camera changes. The optional region increases sample weights in native coordinates. The clean mix is a fraction of the target luminance. Without it the original photo is the only target.
+
+This is a local estimate. The solver uses the initial visible surfaces throughout, including the original reflections, so it cannot evaluate newly visible geometry. Render the proposed pose from scratch and regenerate the masks at native resolution. Compare original RGB on the intersection of both masks as well as each outline. Inspect errors outside the weighted region and record camera improvements separately from mesh improvements.

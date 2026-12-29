@@ -359,3 +359,45 @@ The side view exposed a loose end crossing the wheel opening in the tapered vers
 Retain this version as a partial improvement. The original front fell from 26.51 to 26.35 over 6,227,587 identical car pixels. Rear and Rome remained at 25.15 and 33.10 to two decimals. Front and Rome outline counts stayed at 70,770 and 75,022 and rear fell from 89,248 to 89,235. The strict all-view comparison failed because some scores tied. The five test files passed, including a new fixed-body attachment and rake check for the front badge.
 
 The cleaned front fell from 17.792 to 17.642. Near lamp error fell from 13.55 to 13.06, including a drop from 11,352 to 9,945 pixels above 80. Far corner error rose from 44.56 to 46.39, with 22,088 pixels above 80. The original far crop also regressed. The bright wedge and triangular far housing remain open problems.
+
+## 7992684a — paired grille edges and depth-assisted registration
+
+### Can the grille alone explain the bright wedge?
+
+Sample the first and last dark rows on the original at four-pixel intervals over x 3040–3450 and 3640–3830, excluding the badge and plate. Quadratics fitted to the top and bottom edges have maximum deviations of about 4.1 and 2.8 pixels respectively. Project pairs of actual upper-grille vertices at opposite lateral positions. With width fixed, solving for a common fore-aft and vertical correction to each pair suggests moving the upper edge back by 114–209 mm. That would bury it inside the car. This is a diagnostic of incompatible constraints, not a measurement of the physical grille.
+
+A grille-only pose solve with a weak prior lowered far-edge RMS from 25.15 to 3.54 pixels but moved control points elsewhere by up to 403 pixels. With stronger roof, wheel and lens constraints the maximum movement fell to 3.6 pixels but far-edge RMS stayed at 22.20. Do not infer a new global registration from two grille edges.
+
+### Whole-car pose screen
+
+Used the model depth raster at 1700 × 1136 to recover 95,000 interior points. The [photo fit tool](../../../../tools/vehicle-depth.md#refine-a-parked-camera-against-a-render) optimizes the camera against luminance and outline distance with a robust loss, initially at 12 pixels of blur and finally at 0.9. Nine original-only fits crossed three silhouette weights (2, 6 and 15) with three far-corner weights (1, 10 and 40). Strong local weights lowered far-edge error but damaged the near grille. Eight more fits crossed two silhouette weights (5 and 13), two far weights (1 and 3.5) and two fractions of cleaned luminance (35% and 70%). All use the same exposure and the same underlying photograph.
+
+Render the 5 / 3.5 / 70% candidate from the actual white GLB at 4272 × 2856. Its estimated RGB had improved on both targets. The real render exposed a tradeoff.
+
+| Measurement | Registered | Trial |
+| --- | ---: | ---: |
+| Original outline disagreements | 70,770 | 62,069 |
+| Original RGB on each mask | 26.354 | 26.190 |
+| Original RGB on 6,216,069 common pixels | 26.295 | 26.183 |
+| Far corner on 81,286 common pixels | 53.936 | 52.449 |
+| Near headlamp | 20.371 | 20.673 |
+| Grille | 27.278 | 27.967 |
+| Cleaned RGB | 17.642 | 17.660 |
+| Cleaned silhouette IoU | 99.1919% | 99.1341% |
+
+Keep the original camera. The far housing still flares out and the wedge remains. The apparent gain mainly improves the reference outline and only partly survives the identical-pixel comparison. The new pose worsens the near lamp and grille. The separately packaged fitter reproduces the experimental pose to within 0.000001 per parameter. The screen uses fixed visibility, so recompute the pixels from an actual render before accepting any pose.
+
+### Separate clear covers
+
+In Blender, duplicate the two lens surfaces, move the copies forward along the car axis, add thickness, and use a fully transmitting Principled material. Both sides receive the same cover. Use the original registered camera and unmodified 7992684a GLB. The two-sample previews use Gaussian smoothing at 1.45 pixels near and 2 pixels far. Compare each column against its own control. The far screening mask uses the cleaned target with the original RGB, as in the earlier corner screens.
+
+| Thickness / offset (mm) | Linear grey | Roughness | IOR | Near original | Far original | Near cleaned | Far cleaned |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| No cover | — | — | — | 15.53 | 52.44 | 12.21 | 45.83 |
+| 1 / 6 | .99 | .03 | 1.49 | 28.26 | 50.56 | 32.22 | 44.12 |
+| 1 / 7 | .93 | .16 | 1.33 | 28.72 | 49.08 | 32.93 | 42.73 |
+| 2 / 13 | .92 | .10 | 1.50 | 28.21 | 49.31 | 32.33 | 44.22 |
+| 1 / 20 | .99 | .14 | 1.12 | 26.01 | 49.45 | 30.58 | 44.97 |
+| 1 / 27 | .93 | .22 | 1.32 | 26.08 | 48.86 | 30.00 | 45.39 |
+
+Reject the added covers. Every cover muted the near reflector too much. Even the largest change left the flared far outline. These tests stack an additional shell over an opaque reflector that already contains photographed highlights. They do not test a headlight constructed from separate reflector bowls and a smooth outer cover. That construction remains worth testing.
