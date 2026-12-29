@@ -66,7 +66,7 @@ export function entranceBearing(p,roads){
 // Surveyed outlines stay fixed. For inferred settlements test each parcel
 // against previously accepted buildings and protected corridors. The
 // unmodified plan remains the clearance limit for porches and garden rails.
-export function settleSites(rows,{reserved=[],surveyed=true,include,shrink=[.76,.78],fitEdges=false}={}){
+export function settleSites(rows,{reserved=[],surveyed=true,include,omitted,shrink=[.76,.78],fitEdges=false}={}){
  const index=spatial(reserved)
  const original=rows.map(([id,x,z,w,d,a,peak])=>({id,x,z,w,d,a,peak}))
  const collides=p=>index.hit(p,overlaps)
@@ -76,6 +76,9 @@ export function settleSites(rows,{reserved=[],surveyed=true,include,shrink=[.76,
  let reduced=0
  const lots=[],deferred=[]
  for(const source of original){
+   // Keep source clearance for later review, even if a road or neighbour
+   // moves and the candidate could now fit. A null decision is pending.
+   if(omitted&&Object.hasOwn(omitted,source.id))continue
    if(include&&!include(source.x,source.z))continue
    let lot=source
    if(!surveyed&&collides(lot)){

@@ -113,6 +113,12 @@ At `main`, the first pass made a stepped mark below the left bridge post. The in
 
 The independent reviewer compared `main`, `crossing`, `out-217`, `east-turn` and `new-turn` against 1a611342, then inspected the additional `bank-detail` angle. Deck landings remained seated. The wheel marks read more clearly, with some flecks on the right rut. Repeated upright reed tufts and the smoothly graded opposite bank are obvious at the closer angle. All 297 approaches were clear in 26,911 samples and 14,042 road probes found no conflicts. These checks leave the full visit score unchanged.
 
+### Omitted building candidates
+
+The [plan check](../../../../places/sk/localities/zborov/discovery-1955.md#six-marks-counted-elsewhere) at 4b3d02b7 and a separate reading by `visit55` agree on six marks already represented by another feature and eight still open. The [register](placements.json) records the corresponding feature or `null` for an open mark. The site fitter now withholds both groups before attempting a smaller footprint. Moving a nearby road no longer creates an extra building by accident.
+
+This decision alone left all 231 L1 placements, 2,225 rail records, 2,908 tree and bed IDs and 302 approach paths unchanged. The walk check found no blocked approach samples and completed 34 routes. The 245 original rectangles are a working inventory rather than a complete survey of the aerial.
+
 ### Wheel paths and loose gravel
 
 Seven of the 23 [road lines](placements.json) are at least four survey units wide. They cover 3.91 km of the 6.81 km total after [registration](../../../../packages/world/atlas.js), counting each line once including overlaps. The 16 narrower routes get a plain surface outside junctions. Sampling each segment at the midpoints of equal intervals no longer than half a metre gave 13,678 points inside the road field. All broad-road samples carried the cart surface. The wear channel dropped to zero at 169 broad-road samples with the road lines alone and 250 with all 13 footways and 302 yard approaches in the same field. This is expected where the centreline changes abruptly. The assembled walk found no blocked sections across 27,170 approach probes and no conflicts across 14,070 road probes.

@@ -3,6 +3,18 @@ import assert from 'node:assert/strict'
 import {workingYards,entrySide} from '../assets/architecture/yards.js'
 import {lotPoint,overlaps,roadSegments,settleSites} from '../assets/architecture/sites.js'
 
+test('a reviewed omission survives changes to neighbouring clearance',()=>{
+  const rows=[['first',0,0,10,6,0],['second',14,0,10,6,0],['third',28,0,10,6,0]]
+  const omitted={second:'first',third:null}
+  for(const reserved of [[],[{x:14,z:0,w:8,d:7,a:0}]]){
+    const sites=settleSites(rows,{surveyed:false,reserved,omitted,fitEdges:true})
+    assert.deepEqual(sites.lots.map(p=>p.id),['first'])
+    assert.equal(sites.free({x:28,z:0,w:3,d:3,a:0},'first'),false)
+    assert.equal(sites.reduced,0)
+  }
+  assert.equal(settleSites(rows,{surveyed:false}).lots.length,3)
+})
+
 test('an inferred fit remains inside its original mark and behind prior accepted lots',()=>{
   const rows=[['near',0,0,12,6,0],['other',-13,0,10,6,0]]
   const reserved=[{x:6,z:0,w:3,d:8,a:0}]

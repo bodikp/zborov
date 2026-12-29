@@ -1,3 +1,4 @@
+import {landmarkIds} from '../heritage.js'
 import {bankStones} from '../../../assets/ground/alluvium.js'
 import {roomPoint,places} from '../insideVillage.js'
 import {station,curbHeight} from '../roads.js'
@@ -161,11 +162,18 @@ for(let n of [1955,2026]){
    if(blocked.size)fail(n,'blocked approaches',[...blocked])
    const omitted=[...candidates].filter(id=>!placed.has(id))
    console.log(n,'template properties',modeled.size,'omitted',omitted.length,omitted.join(','))
-   const unresolved=new Set(layout.unresolved)
-   const lost=omitted.filter(id=>!unresolved.has(id))
-   const stale=layout.unresolved.filter(id=>!candidates.has(id)||placed.has(id))
-   if(lost.length||stale.length||unresolved.size!==layout.unresolved.length)
-     fail(n,'review changed building placements',{lost,stale})
+   const lost=omitted.filter(id=>!Object.hasOwn(layout.omitted,id))
+   const stale=[],pending=[]
+   for(const [id,target] of Object.entries(layout.omitted)){
+     if(!candidates.has(id)||placed.has(id)){stale.push(id);continue}
+     if(target===null){pending.push(id);continue}
+     if(target==='road'){
+       const [,x,z,w,d,a]=layout.b.find(row=>row[0]===id)
+       if(!roads.some(r=>overlaps(r,{x,z,w,d,a})))stale.push(id)
+     }else if(!placed.has(target)&&!landmarkIds.includes(target))stale.push(id)
+   }
+   if(lost.length||stale.length)fail(n,'review changed building placements',{lost,stale})
+   console.log(n,'pending marks',pending.length,pending.join(','))
  }
  for(let b of bridges.filter(o=>o.year===n))for(let sign of [-1,1]){
     const length=b.len+1.8,dx=b.cos*sign,dz=-b.sin*sign,x=b.x-dx*length/2,z=b.z-dz*length/2

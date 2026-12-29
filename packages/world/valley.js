@@ -168,7 +168,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
   })}
   const exclusion=now?noBuild:[...noBuild,...roadSegments([[2*channelRadius/.85,channel]])]
   const {lots,collides,free,reduced}=settleSites(layout.b,{
-    reserved:[...exclusion,...roads],surveyed:now,fitEdges:!now,include:now&&maps.study?.include
+    reserved:[...exclusion,...roads],omitted:layout.omitted,surveyed:now,fitEdges:!now,include:now&&maps.study?.include
   })
   const orient=now?null:entrySide(lots,exclusion)
   const doors=[],architecture=[],regionalBatch=construction(),streetNumbers=new Set()

@@ -22,12 +22,12 @@ Historical orthophoto © GEODIS SLOVAKIA, s.r.o. Historical aerial photographs �
 
 The [GKÚ sheet indexes, MP-129](https://www.gku.sk/geoportal/archiv/na-stiahnutie/) identify two ŠMO5 sheets. I checked the [first edition](https://www.gku.sk/files/geoportal/uagk/klady/smo5_1_vydanie_gpkg.zip) and [later editions](https://www.gku.sk/files/geoportal/uagk/klady/smo5_dalsie_vydania_gpkg.zip) GeoPackages. Both first-edition records list 1955 in `STAV_ROK`. The later index confirms that year under `VYD_I`. The [series history, MP-128](https://www.gku.sk/geoportal/archiv/statne-mapy/statne-mapy-odvodene/) describes generalisation from earlier cadastral and other sources. A state year need not be a field survey date.
 
-| First-edition sheet | EPSG 5514 northing limits | Later ŠMO5 years | Mark centres | Fitted | Unresolved |
-| --- | --- | --- | ---: | ---: | ---: |
-| Bardejov 2-3 · BARDEJOV_2-3 | −1168000 to −1166000 | 1973 | 191 | 178 | 13 |
-| Bardejov 2-4 · BARDEJOV_2-4 | −1170000 to −1168000 | 1973 and 1985 | 54 | 53 | 1 |
+| First-edition sheet | EPSG 5514 northing limits | Later ŠMO5 years | Mark centres | Fitted | Counted elsewhere | Open |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Bardejov 2-3 · BARDEJOV_2-3 | −1168000 to −1166000 | 1973 | 191 | 178 | 5 | 8 |
+| Bardejov 2-4 · BARDEJOV_2-4 | −1170000 to −1168000 | 1973 and 1985 | 54 | 53 | 1 | 0 |
 
-Both sheets extend from −257500 to −255000 east. I transformed all 245 registered centres and their rectangle corners from EPSG 8353 into the index frame using the correction grid below. H183 and H197 straddle the join. H224 is the remaining unresolved centre on 2-4. All other unresolved centres fall on 2-3, including the eastern fork. Prioritise 2-3 for the parish, both crossings and the estate. Check the collar of each first-edition raster before reading individual marks. The later editions are separate evidence. The index supplies neither a building outline nor the exposure year of the aerial.
+Both sheets extend from −257500 to −255000 east. I transformed all 245 registered centres and their rectangle corners from EPSG 8353 into the index frame using the correction grid below. H183 and H197 straddle the join. H224 lies on 2-4. All eight open marks are on 2-3. Prioritise 2-3 for the parish, both crossings and the estate. Check the collar of each first-edition raster before reading individual marks. The later editions are separate evidence. The index supplies neither a building outline nor the exposure year of the aerial.
 
 The [GKÚ series description, MP-128](https://www.gku.sk/geoportal/archiv/statne-mapy/statne-mapy-odvodene/) distinguishes the latest raster available through [MAPKA](https://zbgis.skgeodesy.sk/mapka/sk/archiv) from older holdings listed in the sheet details. The raster names alone are ambiguous. Both GeoPackages use `BARDEJOV_2-3` and `BARDEJOV_2-4`. In `smo5_1_vydanie`, records 767 and 863 have `STAV_ROK=1955`. In `smo5_dalsie_vydania`, records 774 and 872 instead have `STAV_ROK=1973` and `1985` respectively, with 1955 under `VYD_I`. The 1983 entry for 2-3 belongs to the separate THM series.
 
@@ -83,17 +83,26 @@ Two readers compared the unmarked MP-079 mosaic with the earlier rectangles at b
 | East fork | The old H170 rectangle follows the fork. A long dark and light strip extends east-northeast on the south side, between the H174 and H179 groups. | Represent the strip with one 30 × 10 m roof at (229, 144). It may combine adjoining roofs. The smaller diagonal shape north of the road is too indistinct to add. |
 | Southern bend | The old H222 and H232 rectangles overlap at the verge. A dark oblong follows the east side of the road and a shorter dark and pale pair lies farther back at a different angle. | Use H222 at (7, 575) and H232 at (17, 599) for the front and rear forms. The second is modelled as a cart barn because of its size and setback. Neither use nor common ownership is established. |
 
-At H109 a third parallel roof would likely duplicate the row at H110–H111. The pale strip at H122 and H123 reads as one continuous route. Retain these three marks for future comparison without adding buildings there. The 231 placements measure coverage of this working register. Other possible roofs outside these marks still need a wider inventory.
+### Six marks counted elsewhere
 
-For the other conflicts, check the [sheet index](#which-1955-sheets-cover-the-marks) before adding buildings.
+Two readers compared MP-079 with all fourteen omitted marks in the 4b3d02b7 plan. The [register](../../../../worlds/sk/zborov/1955/placements.json) retains the original rectangles. The following choices concern whether to build an additional property here. They cannot establish absence in 1955. The mosaic and the original marks share a source.
 
-| Marks | What remains ambiguous |
+| Mark | Accounted for by | Reason and limits |
+| --- | --- | --- |
+| H105 | H97 | One long light and dark roof pair crosses both rectangles. No transverse ridge distinguishes the second mark. About 40% of H105 falls inside H97. |
+| H129 | Šerédy manor | The mark lies inside the 18 × 18 manor core. Canopy obscures the corner. |
+| H39 | St Anne group | A compact light feature beside the road coincides with the chapel. Only a quarter of the mark overlaps its square collision footprint. Reopen if a plan shows a separate neighbour. |
+| H122, H123 | Road | A long pale strip follows the lane toward the T by the river. No separate roof ends appear under the breaks in the trees. |
+| H224 | Road | A pale strip runs through the short dimension and continues south. No transverse roof is visible. The earlier model lane cut only the eastern end. |
+
+To check the model overlaps I sampled cell centres on 10 cm and 5 cm grids within each rotated mark. Both grids agreed within 0.1 percentage point. This measures the model shapes alone. H109 intersects the model road more than H224 does, but the aerial shows open ground beside the track without a clear identity for H109. An overlap threshold would misclassify it.
+
+| Open marks | What would distinguish them |
 | --- | --- |
-| H38, H39, H124, H129 | Canopy at the parish edge and a possible estate wall. H39 and H129 may count the chapel and manor twice. |
-| H105, H109 | One ridge shared with H97 and a patch of open ground near the track. |
-| H122, H123 | Both marks follow a continuous pale strip. A wall, track or long range is possible. |
-| H54, H55, H108, H224 | Bank vegetation or a track occupies the marks. No clear separate roof. |
-| H58, H131 | Pale rectangular patches warrant a second look. The modern channel reservation cuts through them. Check historical bank position before rejecting either. |
+| H38, H124 | Separate the dark canopy west of St Margaret’s tower from a roof. Check the possible estate boundary at H124, where only a fifth of the rectangle falls inside the manor core. |
+| H109 | Check the open verge north of H110–111 for a separate structure. There is no clear shared ridge. |
+| H54, H55, H108 | Check for roofs under bank vegetation or beside the track. |
+| H58, H131 | Check historical bank position against the two pale patches before moving either mark. |
 
 ### Channel conflicts at the original scale
 
