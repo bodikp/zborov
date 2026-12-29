@@ -1,3 +1,4 @@
+import {streetGlass} from '../../assets/materials/street-glass.js';
 import {createGroundCover} from '../../assets/ground/field.js';
 import {lawns} from '../../places/sk/localities/kosice/plan.js';
 import {lawnSampler} from '../../assets/ground/lawn.js';
@@ -40,8 +41,14 @@ export function kosiceStudy({extend,shadow,detail,interior=false}={}){
 function kosiceScene(model,{shadow,detail}){
   model.animate=model.parts['Hlavná · park']?.userData.animate;
   model.groundCover={create:createGroundCover,sample:lawnSampler(Object.values(lawns),{height:.13}),parent:model.parts.Square};
-  // The existing street renderer captures the opposite buildings once
-  // per block. Keep its sky fallback on software or low-power devices.
+  if(detail){
+    const rows=Object.values(model.parts).filter(g=>g.name==='Námestia'||
+      (g.name.startsWith('Hlavná')&&g.name!=='Hlavná · park'));
+    const glass=streetGlass(rows,{offset:40,slope:.34,start:-770,length:1080},model.parts.Trees);
+    const dispose=model.dispose;
+    model.dispose=()=>{glass.dispose();dispose()};
+  }
+  // Supplement the street elevations with block captures on desktop.
   if(detail&&!globalThis.matchMedia?.('(pointer: coarse)').matches){
     model.reflections=[];
     for(const [name,eye,radius] of [

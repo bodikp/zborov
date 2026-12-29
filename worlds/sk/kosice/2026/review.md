@@ -73,3 +73,9 @@ Compared fifteen street views in the software light profile against 60e03e56. Th
 ## Façade light · builder inspection
 
 Compared twelve fixed views against 3e3b7ca1 in the light visitor. Check the balcony soffits at 51 and 115, the sills at 22 and 108 and the turn at 41. The added shade follows the depth of each projection. The estimates use the front elevation at 10 samples per metre. They miss light blocked by trees and buildings across the street. The runoff marks and damp plaster are inferred. Repeated dark windows and the open ends of the street still stand out. The renders use the same cameras across builds. In an unmatched comparison with KE-WM-43767683 at 115, the upper windows reflect a much wider range of sky tones in the photograph and round trees screen more of the shops.
+
+## Street glass · builder inspection
+
+Compared twelve fixed views against 8b8c46eb in the light visitor. At 51, check the reflected shop row and tree crowns above the framed pictures. At 106, check that the display cards remain readable. At 115, compare the brightness of the three arches with the curtained windows on either side and with KE-WM-43767683. The arches now catch more sky but the photo has more variation between individual panes.
+
+The light profile projects the two Hlavná rows and tree crowns from the model. It misses central buildings in the reflection and can misplace roofs at side streets or at grazing angles. Desktop block captures supplement this where enabled. The projected colours approximate daylight and the leaf cover uses seven depth slices. This check has no camera fit or independent realism score.
