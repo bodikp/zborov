@@ -23,6 +23,8 @@ Construction check in the public Lab world with full WebGL, reduced motion and n
 
 Independent stills check by `four_town_eyes` (Codex, Visit judge v2, first review of this change). Keep the shade and planting frame. At BEL-01 the left spruce falls roughly 100 px short of overlapping the roof. The right shrub is too narrow and the canopy exposes too much sky. Check from the steps before moving trunks. The 2012 photo cannot settle present-day crown size. See the [remaining planting and memorial needs](asset-needs.md#belfry-planting-and-memorial-grounds).
 
+A second BEL-01 trial gave the right shrub a wider silhouette but exposed a flat, faceted surface. A sixth surveyed canopy at `[512.3,-62.2,9.2]` restored the shade. Treating its centre as the trunk put a large stem on the open lawn. The returning reviewer flagged both errors. The next [plan](ground.json) uses four overlapping forms for the single bush and offsets the estimated trunk by 1.7 m to `[512.3,-60.5]`, retaining the observed height. That offset is an interpretation from the fitted view. Verify it from a different angle before treating it as measured.
+
 ## Four-street check · G37–G40
 
 The [production viewer](https://zborov-lab.bodikp.chatgpt.site/production.html#centre) opens the village renderer. Choose an address and switch between the approach and an elevated view. The elevated perspective helps inspect the layout. Use the registered orthophoto comparison below for alignment.
