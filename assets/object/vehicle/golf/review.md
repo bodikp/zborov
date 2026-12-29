@@ -19,6 +19,10 @@ comparisons:
 
 Compare the rounded headlight ends, narrow horizontal grille and wide red rear clusters. Use the ordinary 4199 mm body, excluding the longer GTI.
 
+## Rome camera follow-up
+
+The [camera trials](experiments.md#dc88262f--testing-the-rome-camera-against-the-roof) reduced profile RGB error from 33.60 to 33.05. Total outline disagreements fell from 100,538 to 98,166. Roof alignment improved, while the lower sill and pillar need further work.
+
 ## Rome side glass
 
 The [glazing and tyre trials](experiments.md#6a3bd417--rome-side-glass) lowered the profile mean from 35.17 to 33.60. The centre pillar improved most. The lower window frame, roofline and dashboard still disagree with the photo. The optional tint is an estimate.

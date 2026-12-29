@@ -195,3 +195,45 @@ For a diagnostic board from an original JPEG, supply the native trace matching t
 python tools/compare-vehicle-cutout.py "$ROME_JPEG" profile-region.png board.png \
   --outline native/profile-error.png --crop-origin 960 475 --region mirror 1440 330 400 230
 ```
+
+## dc88262f — Testing the Rome camera against the roof
+
+Can a different perspective improve the orange band over the roof without changing the body used in all three views? Generate inverse depths from the original camera at twice its comparison resolution. Unproject the car boundary, then minimize its distance to the traced photo contour while preserving wheel controls. An optional second term compares the rendered and photographed brightness at 15,500 surface samples from coarse to fine. This estimate uses the original visibility and shading. Each candidate still needs a new silhouette and a real render.
+
+The first unconstrained trial cut estimated roof error from 3.48 to 2.18 comparison pixels but displaced the two wheel centres from 1.06 and 0.92 to 4.74 and 4.99. Reject it. The more constrained trials below use an extra penalty on the two centres. The lower-edge trials also change the target boundary by half a comparison pixel, so the two changes cannot be separated from these results alone.
+
+| Pose | All unmatched pixels | Roof | Lower body | Remainder | Mean wheel control error |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Previous | 100,538 | 26,614 | 51,568 | 22,356 | 2.88 |
+| Centre constraints | 94,149 | 20,660 | 53,281 | 20,208 | 2.73 |
+| Centre constraints and appearance | 98,166 | 17,503 | 59,116 | 21,547 | 2.82 |
+| Lower edge | 95,622 | 22,066 | 47,135 | 26,421 | 2.96 |
+| Lower edge and appearance | 95,816 | 21,569 | 49,357 | 24,890 | 3.04 |
+
+Counts use freshly rasterized native masks. Roof covers X from 991 through 2500 and Y below 717 in image coordinates. Lower body starts at row 1416. Wheel controls use the 860 × 431 camera grid. These are in-sample measurements, not independent evidence of the physical lens or ride height.
+
+To reproduce from dc88262f, use the matching full render and original Rome photo. The first command must use the original camera, since depth changes with pose. Add `--lower` to either solve to test the lower-edge variants.
+
+```sh
+cam=assets/object/vehicle/golf/cameras.json
+node tools/vehicle-pixels.mjs depth golf "$cam" 2
+OPENBLAS_NUM_THREADS=1 python tools/fit-golf-profile.py "$cam" depth centres.json
+OPENBLAS_NUM_THREADS=1 python tools/fit-golf-profile.py "$cam" depth appearance.json --appearance "$ROME_JPEG" "$RENDER"
+node tools/vehicle-pixels.mjs trial golf centres.json
+```
+
+### Native render decision
+
+The centre-only solve reduced RGB error from 33.60 to 33.38, with 33.54 → 33.40 on common pixels. Retain the appearance-assisted solve instead. It had the lowest measured roof mismatch and RGB error of the two renders, although the centre-only fit has fewer total outline errors. The saved solver reproduced both poses from the original depth file.
+
+| Appearance-assisted fit | Previous | Retained |
+| --- | ---: | ---: |
+| Profile RGB | 33.60 | 33.05 |
+| RGB on 2,609,401 shared pixels | 33.52 | 33.08 |
+| Front wheel | 31.09 | 29.87 |
+| Rear wheel | 24.50 | 21.20 |
+| Rear pane | 47.83 | 40.75 |
+| Centre pillar | 38.97 | 42.31 |
+| Lower glass | 56.88 | 58.88 |
+
+The rounded pixel errors decreased at 954,784 locations and increased at 1,064,229. The improvements were larger in magnitude. The profile mask now has 28,711 missing and 69,455 excess pixels. The plot exposes a longer orange strip at the sill and residual excess at the roof. Next test the sill height independently of the tyre contact points. No physical geometry, paint, trace, lighting or white-car view changed in this pass.
