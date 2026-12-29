@@ -1,7 +1,6 @@
 // Survey-frame geometry for the 2026 village. The original four streets
 // retain their review order. A frontage never implies parcel ownership.
-import {BufferGeometry,Float32BufferAttribute,Ray,Vector3} from 'three'
-import {MeshBVH} from 'three-mesh-bvh'
+import {groundSupport} from './ground-support.js'
 import source from '../../places/sk/localities/zborov/geo/source.json' with {type:'json'}
 import driveEnds from '../../places/sk/localities/zborov/geo/drives25.json' with {type:'json'}
 import crossings from '../../places/sk/localities/zborov/geo/crossings25.json' with {type:'json'}
@@ -19,7 +18,8 @@ import {sample} from '../../assets/architecture/resolve.js'
 import {toolsFor} from '../../assets/architecture/batch.js'
 import {gardenShrub,gardenMix,kitchenRow} from '../../assets/vegetation/garden.js'
 import {frame as plantFrame} from '../../assets/architecture/components.js'
-import {data,spatial} from './geo/district.js'
+import {data} from './geo/district.js'
+import {spatial} from '../../assets/architecture/sites.js'
 
 export const centreStreets=['Námestie Čsl. Arm.','SNP','Šarišská','Osloboditeľov']
 const {min,max,abs,hypot,cos,sin}=Math
@@ -397,22 +397,7 @@ export function propertyNetwork(layout,batch,fences,recordPaving){
  }
  // Only walkable tops, after clipping and grading. Exclude vertical
  // bedding, painted markings and unrelated uses of the same materials.
- let tops=[],index
- const ray=new Ray(new Vector3(),new Vector3(0,-1,0))
- function top(a,b,c,d){
-   tops.push(...a,...b,...c)
-   if(c!==d)tops.push(...a,...c,...d)
- }
- function walkingHeight(x,z){
-   if(!index){
-     if(!tops.length)return
-     const geometry=new BufferGeometry().setAttribute('position',new Float32BufferAttribute(tops,3))
-     index=new MeshBVH(geometry)
-     tops=null
-   }
-   ray.origin.set(x,index.geometry.boundingBox.max.y+1,z)
-   return index.raycastFirst(ray)?.point.y
- }
+ const {top,height:walkingHeight}=groundSupport()
  function pave(e){
    const {line,w,drive,id}=e
    const material=drive?'court':sample(id,'pavers')<.48?'crossing':'paving'

@@ -1,10 +1,12 @@
 // The sole structural registry for all three dates. Horizontal coordinates never belong to a date.
 import * as T from 'three'
+import {townAssembly} from '../../assets/scenes/town.js'
 import {H,noise,sm,mix} from './land.js'
 export const layout=[],extra=[],portals={}, layers={}
 export const root=(parent,name)=>{let o=new T.Group();o.name=name;parent.add(o);return o}
 export function prepare(scene) {
- for(let name of ['shared','repair','modern','earlier','lost','fittings','actors','survival','roofs','interiors','detail'])layers[name]=root(scene,name)
+ const assembly=townAssembly({group:scene})
+ for(let name of ['shared','repair','modern','earlier','lost','fittings','actors','survival','roofs','interiors','detail'])layers[name]=assembly.section(name)
 }
 const crowns=[11.4,21.6,10.25,20.5,10.25,null,13,21.6,9.2,10.2,9.2,1.55,1.55,1.55,2.8,null,7,9,6.8,.8,3.3,null,2.5,2.5,null,9.2,9.2,null,null,null,null,-10.8,null,-16.6,-17.5,-12.6,null,-12.25,null,-10.6,-9.45,-9.45,-9.45,-9.45,-9.45,-9.45,null,null,null,null,-19.35,-19.35,-19.35,-9.45]
 // top of *missing* courses. The point p is always evaluated on the one surveyed path.

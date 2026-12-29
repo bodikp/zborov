@@ -1,3 +1,4 @@
+import {placeRows} from './town.js';
 // Observe resolved placements at construction time. Only the Lab indexer
 // supplies a consumer. The renderer and the inspector share the same calls.
 import {buildFront} from '../architecture/townhouse.js';
@@ -24,4 +25,15 @@ export function plantTrees(park,trees,base,heightAt,placed) {
     park.add(copy);
     placed?.({id:'tree-'+x+'-'+z,builder:'buildTree',key,variant,transform:{x,z,height,yaw}});
   });
+}
+
+// Resolve an entire street from ordered frontage records. A local facade can
+// replace the open bays without replacing the shared shell or survey line.
+// The finish callback receives the original batch, outside the wall coating.
+export function frontageRow(batch,rows,{resolve,id,coat,facade,finish}={}){
+  placeRows(batch,rows,(b,spec,row)=>{
+    const custom=facade?.(spec,row);
+    const front=frontage(coat?coat(b,spec):b,spec,spec.id,custom);
+    finish?.(b,front,spec,row,custom);
+  },{id,resolve});
 }

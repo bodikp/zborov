@@ -1,3 +1,4 @@
+import {groundSupport} from '../../packages/world/ground-support.js';
 import {architecturalDetail} from '../../packages/renderer/architectural-detail.js';
 import {frame as local} from '../architecture/components.js';
 import {secondary,springPavilion,shopBlade} from '../architecture/secondary.js';
@@ -11,8 +12,8 @@ import {createGroundCover} from '../ground/field.js';
 import * as T from 'three';
 import {construction,toolsFor} from '../architecture/batch.js';
 import {finishLibrary} from '../materials/architecture.js';
-import {buildHouse} from '../architecture/house.js';
-import {chooseFamily,resolveHouse} from '../architecture/resolve.js';
+import {townAssembly} from './town.js';
+import {lotFrame as frame,rectangularProperty,properties as resolveLots,buildProperties} from '../architecture/property.js';
 import {buildAnna} from '../architecture/dlha-luka.js';
 import {treePlacement} from '../vegetation/tree-placement.js';
 import {treeLayer} from '../vegetation/tree-layer.js';
@@ -20,26 +21,11 @@ import {route,grade,clearance,bridge,deckHeight,approachHeight,distance} from '.
 import survey from '../../places/sk/localities/dlha-luka/survey.json' with {type:'json'};
 import scene from '../../scenes/locations/dlha-luka/kostolna/2026/scene.json' with {type:'json'};
 
-const frame=(X,Z,yaw,Y=grade(X,Z))=>{
-  const c=Math.cos(yaw),s=Math.sin(yaw);
-  return (x,y,z)=>[X+x*c+z*s,Y+y,Z-x*s+z*c];
-};
 const drape=height=>(x,y,z)=>[x,height(x,z)+y,z];
 const seed=i=>Math.abs(Math.sin(i*135.13+2.7)*6147.3)%1;
 
 export function property(lot){
-  const {id,kind:tag,width,depth,levels,tone}=lot;
-  const service=['garage','farm_auxiliary','shed','carport'].includes(tag)||!levels&&width*depth<52;
-  const guess=service?2.64:3.15*(levels||(+id%4===0?2:1))+.48;
-  const fit=frontage.buildings[id];
-  const eave=fit?.eave??(lot.peak?Math.max(2.5,lot.peak-Math.min(4.1,.38*Math.min(width,depth))):guess);
-  const template=fit?.template??chooseFamily({id,year:2026,width,depth,eave,tag,end:width<depth});
-  const house=template&&resolveHouse({template,width,depth},{id,year:2026,sampledTone:tone,changes:fit?.changes});
-  if(house&&fit?.paint){
-    house.wallTone=fit.paint;
-    house.origin.wallTone=fit.source;
-  }
-  return {eave,house,service};
+  return rectangularProperty(lot,2026,frontage.buildings[lot.id]);
 }
 
 function terrain(group,library){
@@ -275,59 +261,30 @@ export function planting(height){
 }
 
 export function* properties(){
-  const church=scene.instances[0].transform.way;
-  for(const lot of survey.lots){
-    if(lot.id===church)continue;
-    const {house,eave}=property(lot);
-    const pavilion=lot.id===frontage.spring.way;
-    yield {lot,house:pavilion?null:house,eave,pavilion};
-  }
+  const rows=resolveLots(survey.lots,{year:2026,fits:frontage.buildings,
+    reserved:[scene.instances[0].transform.way],custom:[frontage.spring.way]});
+  for(const {local,...row} of rows)yield {...row,local,pavilion:local};
 }
 
-// Only the static street batch contains the mapped public surfaces.
-// Bin its triangles along the route. The walker checks the corridor first,
-// so a query cannot open a private drive or leave the bridge over water.
+// The walker restricts access to the route. Only public street surfaces
+// contribute to its support, never private drives or nearby building roofs.
 function streetSurface(meshes,height){
-  const cells=new Map(),size=5;
-  const key=(i,j)=>i+1024*j;
-  const ray=new T.Ray(new T.Vector3(),new T.Vector3(0,-1,0)),hit=new T.Vector3();
+  const support=groundSupport({bothSides:true});
   const surfaces=new Set([...survey.ways.map(w=>w.id),'church-court','4842294299']);
   const xs=route.map(p=>p[0]),zs=route.map(p=>p[1]);
-  const x0=Math.min(...xs)-7,x1=Math.max(...xs)+7,z0=Math.min(...zs)-7,z1=Math.max(...zs)+7;
+  const bounds={x0:Math.min(...xs)-7,x1:Math.max(...xs)+7,z0:Math.min(...zs)-7,z1:Math.max(...zs)+7};
   for(const mesh of meshes){
     if(!/ · (asphalt|stripe|paving|court|plain)$/.test(mesh.name))continue;
-    const {attributes:{position},index}=mesh.geometry;
-    const vertex=i=>new T.Vector3().fromBufferAttribute(position,index.getX(i));
-    const parts=mesh.geometry.userData.parts??[];
-    let part=-1;
-    for(let k=0;k<index.count;k+=3){
-      while(parts[part+1]?.first<=k/3)part++;
-      const id=parts[part]?.id;
-      if(!surfaces.has(id)||mesh.name.endsWith(' · plain')&&id!=='1468574906')continue;
-      const a=vertex(k),b=vertex(k+1),c=vertex(k+2);
-      const left=Math.floor(Math.min(a.x,b.x,c.x)/size),right=Math.floor(Math.max(a.x,b.x,c.x)/size);
-      const top=Math.floor(Math.min(a.z,b.z,c.z)/size),bottom=Math.floor(Math.max(a.z,b.z,c.z)/size);
-      if(right*size<x0||left*size>x1||bottom*size<z0||top*size>z1)continue;
-      for(let i=left;i<=right;i++)for(let j=top;j<=bottom;j++){
-        const id=key(i,j);
-        if(!cells.has(id))cells.set(id,clearance((i+.5)*size,(j+.5)*size)<size+2?[]:null);
-        cells.get(id)?.push([a,b,c]);
-      }
-    }
+    support.include(mesh,id=>surfaces.has(id)&&(!mesh.name.endsWith(' · plain')||id==='1468574906'),bounds);
   }
   return (x,z)=>{
     const base=height(x,z);
-    ray.origin.set(x,base+3,z);
-    let y=base;
-    for(const [a,b,c] of cells.get(key(Math.floor(x/size),Math.floor(z/size)))??[]){
-      if(ray.intersectTriangle(a,b,c,false,hit))y=Math.max(y,hit.y);
-    }
-    return y;
+    return Math.max(base,support.height(x,z,base+3)??base);
   };
 }
 
 export function compose({textured=true}={}){
-  const group=new T.Group(),batch=construction(),library=textured?finishLibrary():null;
+  const town=townAssembly(),{group}=town,batch=construction(),library=town.retain(textured?finishLibrary():null);
   const height=terrain(group,library),ground=drape(height);
   const finish=(b,g)=>b.finish(g,library,{label:'Dlhá Lúka'});
   const detail=architecturalDetail(group,construction,finish);
@@ -346,30 +303,18 @@ export function compose({textured=true}={}){
   }};
   const {x,z,yaw}=scene.instances[0].transform;
   batch.part('anna');buildAnna(batch,frame(x,z,yaw,height(x,z)));
-  const entrances=new Map();
-  for(const {lot,house,eave,pavilion} of properties()){
-    const [u,v]=lot.at;
-    const point=frame(u,v,lot.yaw,height(u,v));
-    if(pavilion){
+  const entrances=buildProperties(properties(),{
+    terrain:height,detail,
+    custom({lot},point){
       batch.part(lot.id);
       springPavilion(local(batch,point),frontage.spring);
-      continue;
+    },
+    secondary:(b,point,lot,eave)=>secondary(local(b,point),lot,eave),
+    decorate(b,point,lot,entrance){
+      const sign=frontage.buildings[lot.id]?.sign;
+      if(sign)shopBlade(local(b,point).at(entrance.x-1.74,2.55,lot.depth/2+.42),sign);
     }
-    const groundAt=(x,y,z)=>{
-      const [a,b,c]=point(x,0,z);
-      return height(a,c)-b;
-    };
-    detail.add(u,height(u,v),v,b=>{
-      b.part(lot.id);
-      if(!house)return secondary(local(b,point),lot,eave);
-      const {entrance}=buildHouse(b,house,{point,height:eave,floor:-2,grade:groundAt});
-      if(entrance){
-        entrances.set(lot.id,entrance.point);
-        const sign=frontage.buildings[lot.id]?.sign;
-        if(sign)shopBlade(local(b,point).at(entrance.x-1.74,2.55,lot.depth/2+.42),sign);
-      }
-    });
-  }
+  });
   for(const plot of margins){
     const entry=entrances.get(plot.id);
     if(!entry)continue;
@@ -390,7 +335,7 @@ export function compose({textured=true}={}){
   const streetStart=group.children.length;
   finish(batch,group);
   const walkingHeight=streetSurface(group.children.slice(streetStart),height);
-  const water=textured?mineralSurfaces():null;
+  const water=town.retain(textured?mineralSurfaces():null);
   if(water){
     const streams=group.children.filter(o=>o.name.endsWith(' · basinWater'));
     water.apply({children:streams});
@@ -406,5 +351,5 @@ export function compose({textured=true}={}){
     if(!focuses.has(key))focuses.set(key,{centre:[x,grade(x,z),z],radius:65});
     return focuses.get(key);
   }
-  return {group,detail,shadowFocus,walkingHeight,margins,groundCover,trees,createTrees:refresh=>treeLayer(trees,refresh),parts:{},dispose(){group.traverse(m=>{m.geometry?.dispose();m.material?.dispose()});water?.dispose();library?.dispose?.()}};
+  return {group,detail,shadowFocus,walkingHeight,margins,groundCover,trees,createTrees:refresh=>treeLayer(trees,refresh),parts:town.parts,dispose:town.dispose};
 }

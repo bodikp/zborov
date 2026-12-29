@@ -49,6 +49,7 @@
     "packages/world/duklianska.js",
     "packages/world/duklianska2026.js",
     "packages/world/engine.js",
+    "packages/world/ground-support.js",
     "packages/world/fabric.js",
     "packages/world/finery.js",
     "packages/world/ford.js",

@@ -1,13 +1,14 @@
+import {entranceBearing} from '../../assets/architecture/sites.js';
 import {fronts,buildFront} from './geo/fronts.js';
 import {sarisById,sarisFinish} from './sariska.js';
 import {at,grid} from './atlas.js';
 import {H} from './land.js';
 import source from '../../places/sk/localities/zborov/geo/source.json' with {type:'json'};
-import {chooseFamily,resolveHouse,sample,inferredSurround} from '../../assets/architecture/resolve.js';
+import {sample,inferredSurround} from '../../assets/architecture/resolve.js';
 import {toolsFor} from '../../assets/architecture/batch.js';
 import {surveyHeights} from './rooftops.js';
 import {elevation,fitEntry} from '../../assets/architecture/front.js';
-import {buildHouse} from '../../assets/architecture/house.js';
+import {resolveProperty,placeHouse} from '../../assets/architecture/property.js';
 import {planting} from '../../assets/architecture/catalog.js';
 import {gardenShrub} from '../../assets/vegetation/garden.js'
 import {roofPatch,stackFlashing,frame as plantFrame} from '../../assets/architecture/components.js';
@@ -18,20 +19,6 @@ const {cos,sin,abs,min,max,hypot}=Math;
 // evidence of a renovation here. Add only changes with local source IDs.
 export const renovations=new Map();
 
-// Estimate entrance direction from the closest point of a road segment.
-// A registered frontage takes precedence. Never attach to a party wall.
-function bearing(p,roads){
-  let least=Infinity,t=0;
-  for(const road of roads){
-    const x=road.x-p.x,z=road.z-p.z;
-    if(hypot(x,z)-road.w*.5>=least)continue;
-    const u=cos(road.a),v=-sin(road.a);
-    const shift=max(-road.w/2,min(road.w/2,-x*u-z*v));
-    const dx=x+shift*u,dz=z+shift*v,d=hypot(dx,dz);
-    if(d<least){least=d;t=Math.atan2(dx,dz)-p.a}
-  }
-  return t;
-}
 function sight(point,width,height){
   const distance=max(8,width*1.22,height*1.44);
   return {eye:point(width*.34,max(3.9,height*.71),distance),target:point(0,height*.49,0),fov:53};
@@ -91,7 +78,7 @@ export function regionalBuilder(batch,records,roads,P,free,network){
     const [,street,,tag]=source.lots[id]??[];
     const selected=network?.includes(id);
     if(!selected&&F?.s?.length)return;
-    const direction=F?.t??bearing(p,roads);
+    const direction=F?.t??entranceBearing(p,roads);
     const eligible=axes.map((q,i)=>({...q,i,score:cos(q.t-direction)+min(q.l,10)*.049}))
       .filter(q=>!shared.includes(q.i)&&q.l>=2.5).sort((a,b)=>b.score-a.score);
     // Check clearance at the lower end of the candidate wall. On
@@ -125,14 +112,14 @@ export function regionalBuilder(batch,records,roads,P,free,network){
     if(!front||!selected&&front.score<.15)return;
     const end=abs(sin(front.t))>.707;
     const width=end?d:w,depth=end?w:d;
-    const template=chooseFamily({id,year:2026,width,depth,eave,tag,hip:hip<.95,end});
+    const house=resolveProperty({id,year:2026,width,depth,eave,tag,hip:hip<.95,end,sampledTone},{changes:renovations.get(id)});
     // A shop, office or oversized wing needs an elevation on the
     // surveyed shell, without a residential assignment in the catalogue.
-    const publicFront=selected&&(!template||['commercial','office'].includes(tag));
-    if(!template&&!publicFront)return;
+    const publicFront=selected&&(!house||['commercial','office'].includes(tag));
+    if(!house&&!publicFront)return;
     const h=publicFront||design?{id,year:2026,wallTone:options.wall,tone:sampledTone??0x89776c,
       origin:{},parts:{frame:'graphite',wall:'render',base:.18,material:'standing'}}:
-      resolveHouse({template,width,depth},{id,year:2026,sampledTone,changes:renovations.get(id)});
+      house;
     if(selected){
       // Reconcile the entrance with the available frontage. Keep observed
       // pigment, opening count and roof finish independent of building type.
@@ -282,7 +269,7 @@ export function regionalBuilder(batch,records,roads,P,free,network){
   }
 
   function historical(p,id,eave,base){
-    const t=bearing(p,roads);
+    const t=entranceBearing(p,roads);
     let turn=Math.round(t/(Math.PI/2))*Math.PI/2;
     // Both end-on entrances and access from a long courtyard occur in the
     // regional plans. No historical register identifies the yard side here.
@@ -292,18 +279,16 @@ export function regionalBuilder(batch,records,roads,P,free,network){
     }
     const c=cos(turn),s=sin(turn);
     const end=abs(s)>.5,width=end?p.d:p.w,depth=end?p.w:p.d;
-    const template=chooseFamily({id,year:1955,width,depth,eave});
-    if(!template)return false;
-    const h=resolveHouse({template,width,depth},{id,year:1955,changes:renovations.get(id)});
+    const h=resolveProperty({id,year:1955,width,depth,eave},{changes:renovations.get(id)});
+    if(!h)return false;
     const point=(x,y,z)=>P.xyz(c*x+s*z,y,c*z-s*x);
-    const grade=(x,y,z)=>{const [X,Y,Z]=point(x,y,z);return H(X,Z)-Y};
     const clear=(transform,x,w,d)=>{
       const [u,,v]=transform(x,0,d/2),[U,,V]=transform(x,0,d/2+1);
       const a=p.a+turn;
       return free({x:p.x+cos(a)*u+sin(a)*v,z:p.z-sin(a)*u+cos(a)*v,
         w,d,a:a+Math.atan2(U-u,V-v)},id);
     };
-    const result=buildHouse(batch,h,{point,grade,height:eave,floor:base,clear});
+    const result=placeHouse(batch,h,{point,terrain:H,height:eave,floor:base,clear});
     P.rect(0,(eave+base)/2,0,p.w,eave-base,p.d);
     records.push({...h,fit:'inferred',outline:'historic layout',profile:'template',
       entrance:result.entrance?.point,camera:sight((x,y,z)=>point(x,y,z+depth/2),width,eave+result.rise)});

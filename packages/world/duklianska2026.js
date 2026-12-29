@@ -15,21 +15,10 @@ import {buildModern} from '../../assets/architecture/modern.js'
 import {sample} from '../../assets/architecture/resolve.js'
 
 const {cos,sin,min,max,abs}=Math
-export function lotPoint({x,z,a},u,v){
- return [x+u*cos(a)+v*sin(a),z-u*sin(a)+v*cos(a)]
-}
+import {lotPoint,fitRing} from '../../assets/architecture/sites.js'
+export {lotPoint}
 function fit(ring){
- let best
- for(const [i,[u,v]] of ring.entries()){
-   const [b,c]=ring[(i+1)%ring.length]
-   if(Math.hypot(b-u,c-v)<.5)continue
-   const a=Math.atan2(v-c,b-u)
-   const xs=ring.map(([x,z])=>x*cos(a)-z*sin(a)),zs=ring.map(([x,z])=>x*sin(a)+z*cos(a))
-   const w=max(...xs)-min(...xs),d=max(...zs)-min(...zs)
-   if(best&&best.w*best.d<=w*d)continue
-   const [x,z]=lotPoint({x:0,z:0,a},min(...xs)+w/2,min(...zs)+d/2)
-   best={x,z,w,d,a}
- }
+ const best=fitRing(ring)
  const {x,z}=best,{s,side}=nearest(x,z),[u,v]=station(s)
  const q=Math.round((Math.atan2(u-x,v-z)-best.a)/(Math.PI/2))
  best.a+=q*Math.PI/2

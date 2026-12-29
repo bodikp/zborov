@@ -1,4 +1,5 @@
 import {partyGables} from './geo/terraces.js'
+import {simpleBuilding} from '../../assets/architecture/simple-building.js'
 import {roofPatch} from '../../assets/architecture/components.js'
 import {fronts} from './geo/fronts.js'
 import {wayside} from '../../assets/architecture/wayside.js'
@@ -12,7 +13,7 @@ import {finishLibrary,applyLandmarkFinish} from '../../assets/materials/architec
 import {illuminate,finishPanels} from './studio/light.js'
 import {sectors} from './sector.js'
 import {understory,sophiaYard} from './studio/add.js'
-import {frontage,sidewalks} from './frontage.js'
+import {frontage,sidewalks,dress} from './frontage.js'
 import {sarHouse,sarisById} from './sariska.js'
 import canopy from '../../places/sk/localities/zborov/geo/tree25.json' with {type:'json'}
 import {propertyPose} from './streetRoute.js'
@@ -35,12 +36,16 @@ import {painter,tint} from './villageCraft.js'
 import {span,bridges,registry} from './ford.js'
 import channel from '../../places/sk/localities/zborov/geo/channel.json' with {type:'json'}
 const {sqrt,cos,sin,min,max,abs,PI,hypot}=Math
-const group=parent=>{let o=new T.Group();parent.add(o);return o}
-import {fitted,continuedRoof,data as traced,spans,spatial} from './geo/district.js'
+import {townAssembly,datedSettlement} from '../../assets/scenes/town.js'
+import {data as traced,spans,boxes} from './geo/district.js'
+import {roadSegments,settleSites,overlaps,roofProfile} from '../../assets/architecture/sites.js'
+import {buildFootprint,continuedRoof} from '../../assets/architecture/footprint.js'
 const historicCrossings=[[125,52,154,48,2.45],[41,-458,67,-456,4.68],[73,-241,77,-209,4.56],[132,161,166,150,6.1],[151,302,173,300,2.1]]
 export {registry}
 export const estates={}
 export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
+ const assembly=townAssembly({group:scene})
+ const group=parent=>assembly.section(undefined,parent)
  const bank=group(scene)
  let root=painter(maps,bank,[],'Kamenec'),B=root.block
  // The shore is cut into the survey. This strip intersects the banks below the bridges.
@@ -99,19 +104,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
   work.finish()
   let building=painter(maps,local,solids,'Farmsteads'),fine=painter(maps,local,fences,'Joinery')
   const amber=[0xebe0c6,0xc8c2ac,0xd6c7b2,0xd5ba98,0xb6aa93,0xe7e1d4,0xecce9f],rooftone=[0x604f40,0x786c5b,0x66584b,0x755845,0x594e43]
-  const axes=o=>[[cos(o.a),-sin(o.a)],[sin(o.a),cos(o.a)]]
-  function overlaps(p,q){
-    let x=q.x-p.x,z=q.z-p.z
-    if(abs(x)+abs(z)>p.w+p.d+q.w+q.d)return false
-    const ext=(t,u,v)=>(t.w*abs(u*cos(t.a)-v*sin(t.a))+t.d*abs(u*sin(t.a)+v*cos(t.a)))/2
-    for(let [u,v] of [...axes(p),...axes(q)])if(abs(u*x+v*z)>ext(p,u,v)+ext(q,u,v)+.37)return false
-    return true
-  }
-  const roads=[]
-  for(let [w,path,widths]of layout.r)for(let i=1;i<path.length;i++){
-   const [a,b]=path[i-1],[x,z]=path[i]
-   roads.push({x:(x+a)/2,z:(z+b)/2,a:Math.atan2(b-z,x-a),w:hypot(x-a,z-b),d:(widths?.[i-1]??w)*.85})
-  }
+  const roads=roadSegments(layout.r)
   const precincts=[{x:1,z:.86,w:28,d:18,a:.08},{x:26,z:162,w:24,d:19,a:.205},{x:96,z:-333,w:38,d:17,a:.22},{x:76,z:-316,w:9,d:9,a:0}]
   const noBuild=[...precincts,...crossings.map(([a,b,x,z,w])=>({x:(x+a)/2,z:(z+b)/2,a:Math.atan2(b-z,x-a),w:hypot(x-a,z-b),d:w+.62}))]
   // Resolve the current street before clearance, placement and collision.
@@ -121,55 +114,28 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
     const p=properties.get(row[0])
     return p?[p.id,p.x,p.z,p.w,p.d,p.a,p.eave+p.rise]:row
   })}
-  const index=spatial([...noBuild,...roads])
-  if(now)for(let [id,x,z,w,d,a]of layout.b)index.add({id,x,z,w,d,a})
-  const collides=p=>index.hit(p,overlaps)
+  const {lots,collides,free,reduced}=settleSites(layout.b,{
+    reserved:[...noBuild,...roads],surveyed:now,include:now&&maps.study?.include
+  })
   const architecture=[],regionalBatch=construction(),streetNumbers=new Set()
-  const free=(r,id)=>!index.hit(r,(q,o)=>o.id!==id&&overlaps(q,o))&&
-    (now||!layout.b.some(([k,x,z,w,d,a])=>k!==id&&overlaps(r,{x,z,w,d,a})))
   const network=currentStreet?propertyNetwork(layout,regionalBatch,fences,maps.recordPaving):null
   const regional=maps.study?null:regionalBuilder(regionalBatch,architecture,roads,building,free,network)
   // Resolve height independently of footprint order. A roof continuing
   // across a party wall uses the same two slopes even when the smaller
   // part is encountered first. The archived survey keeps separate fits.
-  function dimensions(id,d,ht,F,record=false){
-    let e=Math.min(12,Math.max(2.65,ht-.23*d)),rise=min(d*.38,ht*.42)
-    if(F?.s?.[0]){
-      e=F.s[2]===2?(id==='51103271'?7.45:6.36):3.58
-      rise=F.s[3]===0?.15:Math.min(3.9,d*.38)
-    }
-    if(ht<3.1){e=2.3;rise=min(.68,d*.27)}
-    if(currentStreet&&!F?.s?.[0]&&surveyHeights.has(id)){
-      const limit=surveyHeights.get(id)-e
-      if(limit>=.3&&limit<rise){
-        if(record)maps.recordPitch?.(id,e,rise,limit)
-        rise=limit
-      }
-    }
-    if(currentStreet&&surveyHeights.has(id)){
-      const peak=surveyHeights.get(id)
-      // A storey count fixes the eave, not the inclination. On deep
-      // plans solve the pitch independently of the wall and entry geometry.
-      const storeys=F?.s?.[0]&&F.s[3]!==0&&peak-e>=.3
-      const capped=!F?.s?.[0]&&peak>e+rise&&rise===ht*.42
-      if(storeys||capped){
-        if(record)maps.recordPitch?.(id,e,rise,peak-e,storeys?'frontage':'deep')
-        rise=peak-e
-      }
-    }
-    if(currentStreet&&fronts[id]){
-      // Fit the gutter independently of the registered peak.
-      rise+=e-fronts[id].eave
-      e=fronts[id].eave
-    }
-    return {e,rise}
+  function dimensions(id,depth,peak,F,record=false){
+    const front=F?.s?.[0]?F.s:null
+    return roofProfile({depth,peak,storeys:front&&(front[2]===2?2:1),flat:front?.[3]===0,
+      gutter:id==='51103271'&&front?.[2]===2?7.45:undefined,
+      observed:currentStreet?surveyHeights.get(id):undefined,wall:currentStreet?fronts[id]?.eave:undefined},
+      record?((...args)=>maps.recordPitch?.(id,...args)):undefined)
   }
   const joinedRoofs=new Map()
   if(currentStreet){
     const mains=new Set(Object.keys(joined))
     for(const [id,x,z,w,d,a,ht] of layout.b)if(mains.has(id)){
       const {e,rise}=dimensions(id,d,ht,frontage(id,x,z,a,w,d))
-      const fit=continuedRoof(id,ridges[id],H(...at(x,z))+e,rise)
+      const fit=continuedRoof({data:traced,boxes},id,ridges[id],H(...at(x,z))+e,rise)
       const {parts,stacks,patch}=joined[id],faces=[]
       const main={id,stacks:stacks[id]??[],faces,wings:[]}
       joinedRoofs.set(id,main)
@@ -182,23 +148,20 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
     const [ring,,shared]=traced[id]
     return shared.length?[{id,ring,shared,angle,depth}]:[]
   }))
-  let reduced=0
-  for(let [id,x,z,W,L,a,ht]of layout.b){
-    if(now&&maps.study&&!maps.study.include(x,z))continue
-    let w=W,d=L,seed=hash(~~x,~~z),detail=hypot(x-40,z)<(now?220:323)
-    let p={x,z,w,d,a}
-    if(!now&&collides(p)){
-     p={x,z,w:W*.76,d:L*.78,a}
-     if(collides(p))continue
-     reduced++
-    }
-    if(!now)index.add({...p,id})
+  function surveyed(p,id,party){
+    const [ring,eaves,shared]=traced[id]
+    return {...p,id,party,ring,eaves,shared}
+  }
+  const site={building,fine,dress,terrainAt:(x,z)=>H(...at(x,z)),clear:r=>!collides(r),regional}
+  for(const {id,x,z,w,d,a,peak:ht} of lots){
+    const seed=hash(~~x,~~z)
+    let detail=hypot(x-40,z)<(now?220:323)
+    const p={x,z,w,d,a}
     if(now){
       const lot=currentStreet&&properties.get(id)
       p.ring=lot?.house?[[1,1],[1,-1],[-1,-1],[-1,1]].map(([i,j])=>lotPoint(lot,i*w/2,j*d/2)):
         lot?.ring??traced[id][0]
     }
-    w=p.w;d=p.d
     if(!fronts[id]&&joinedRoofs.get(id)?.main)p.attachedTo=joinedRoofs.get(id).main.id
     if(currentStreet&&coveredBy.has(id))p.coveredBy=coveredBy.get(id)
     accepted.push({...p,id})
@@ -223,8 +186,10 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
       const q=currentStreet&&form[0]!==9&&form[8]>=.5&&pitch>=.5
         ?form.with(8,pitch):form
       if(q!==form)maps.recordPitch?.(id,q[7],form[8],q[8],'saris')
-      const skin=network?.includes(id)&&q[0]!==9?fitted(building,fine,{...p,id},q[7],q[8],face,tone,'metal',false,false,true,seed,
-        r=>!collides(r),null,regional,roofTones[samples[id]?.[0]],true):null
+      const skin=network?.includes(id)&&q[0]!==9?buildFootprint(site,surveyed(p,id),{
+        eave:q[7],rise:q[8],face,tone,mat:'metal',detail:true,seed,front:frontage(id,x,z,a,w,d),
+        sampledTone:roofTones[samples[id]?.[0]],shellOnly:true
+      }):null
       sarHouse(building,q,base,maps.study?.variant(id),fine,skin)
       continue
     }
@@ -292,7 +257,12 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
       rise=common?.rise??fit.rise
       const variant=maps.study?.variant(id)
       const party=currentStreet&&terraces.get(id)
-      const draw=builder=>fitted(building,fine,{...p,id,party},e,rise,variant?.wall??face,tone,sample==='red'?'ceramic':sample?'metal':tile?'tile':'slate',barn,wood,detail,seed,r=>!collides(r),variant,builder,roofTones[sample],false,currentStreet?ridges[id]:undefined,common,assembly?.stacks)
+      const draw=builder=>buildFootprint({...site,regional:builder},surveyed(p,id,party),{
+        eave:e,rise,face:variant?.wall??face,tone,front:F,
+        mat:sample==='red'?'ceramic':sample?'metal':tile?'tile':'slate',
+        barn,wood,detail,seed,variant,sampledTone:roofTones[sample],
+        ridge:currentStreet?ridges[id]:undefined,common,stacks:assembly?.stacks
+      })
       if(p.coveredBy){
         building.reserve(()=>fine.reserve(()=>draw(null)))
         continue
@@ -304,32 +274,8 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
       if(assembly&&!common)assembly.house=skin.house
       continue
     }
-    if(!regional?.historical(p,id,e,base)){
-      b(wood?'oak':'wall',face,0,(e+base)*.5,0,w,e-base,d,0,true,.59)
-      if(detail)b('stone',0x907a65,0,(.51+base)/2,0,w+.11,.51-base,d+.11)
-      let hip=seed<.34?.32:.96
-      building.roof(tile?'tile':'slate',tone,0,e,0,w+.86,d+.86,rise,w*hip,.02)
-      if(!barn){
-        b('wall',0xa8856d,-w*.19,e+rise*.83,0,.58,1.72+rise*.36,.73)
-        if(detail)b('stone',0x77544a,-w*.19,e+rise*1.01+.87,0,.73,.16,.85)
-      }
-      for(let [t,g,l] of [[0,d,w],[PI,d,w],[PI*.5,w,d],[-PI*.5,w,d]]){
-       const {B,Q}=fine.turned(sin(t)*g/2,cos(t)*g/2,t)
-       const panes=min(7,max(1,~~(l/3)))
-       for(let j=0;j<panes;j++){
-         let u=l*((j+.5)/panes-.5),door=j===1&&t===0,oy=door?1.21:1.84
-         if(barn&&!door)continue
-         const ww=door?1.23:1.12,h=door?2.39:1.45
-         const patch=(col,xx,yy,v,W,Y)=>Q('plain',col,[xx-W/2,yy-Y/2,v],[xx+W/2,yy-Y/2,v],[xx+W/2,yy+Y/2,v],[xx-W/2,yy+Y/2,v])
-         if(detail){
-          B('oak',wood?0xd5ceb0:seed>.5?0x5f4937:0x45574f,u,oy,.055,ww+.23,h+.24,.13)
-          if(!door)B('wall',0xddccac,u,oy-h/2-.13,.17,ww+.37,.12,.31)
-          patch(door?0x714d35:0x293537,u,oy,.128,ww,h)
-          if(!door){patch(0xe4d5b2,u,oy,.151,.067,h);patch(0xe4d5b2,u,oy+.24,.148,ww,.058)}
-         }else patch(door?0x644739:0x273136,u,oy,.076,ww,h)
-       }
-      }
-    }
+    if(!regional?.historical(p,id,e,base))
+      simpleBuilding(building,fine,{w,d,e,base,rise,wood,face,tile,tone,barn,detail,seed})
     if(detail&&seed>.4){
      for(const s of [-1,1]){
       let z1=(d/2+1.6)*s
@@ -358,7 +304,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
   const regionalMeshes=[]
   if(architecture.length){
     const live=typeof window!=='undefined'&&!maps.surveyOnly
-    const parts=regionalBatch.finish(group(local),live?finishLibrary(true):null)
+    const parts=assembly.layer(undefined,null,{parent:local,batch:regionalBatch,finish:live?finishLibrary(true):null})
     for(const mesh of parts.children){
       regionalMeshes.push(mesh)
       if(coverings.includes(mesh.name.split(' · ')[1]))roofs.push(mesh)
@@ -375,11 +321,8 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
       if(maps.study&&!maps.study.include(u,v))continue
       // Leave the coping above the high side of the sloping riverbank.
       frame.frame(u,v,a,H(...at(u,v))+(monument.rise??0))
-      const batch=construction()
-      monument.build(batch,frame.xyz,frame.rect)
       const coat={origin:frame.xyz(0,0,0),grain:1.05,roll:.008,splash:.36}
-      const place=batch.finish(group(local),finishes,{label:monument.id,coat})
-      place.name=monument.id
+      const place=assembly.layer(monument.id,b=>monument.build(b,frame.xyz,frame.rect),{parent:local,finish:finishes,coat})
       for(const mesh of place.children)if(/ · (oldShake|standing)$/.test(mesh.name))roofs.push(mesh)
     }
   }
@@ -484,21 +427,17 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
   registry.set(year,{solids,fences,roofs,walkingHeight:network?.walkingHeight})
   return {parent,local,gardens,layer,layout,accepted,groves,street,currentStreet}
  }
- let current=0,cached={}
- function select(year){
-   if(current===year)return
-   if(cached[current])cached[current].parent.visible=false
-   current=year
-   if(year===1680){mask.clear();bank.visible=false;return}
-   let l=cached[year]??=make(year)
-   l.parent.visible=bank.visible=true;mask.paint(l,year)
- }
+ const periods=datedSettlement(year=>year===1680?null:make(year),(item,year)=>{
+   bank.visible=!!item
+   if(item)mask.paint(item,year)
+   else mask.clear()
+ })
  function show(plate,trees){
-  const item=cached[current];if(!item)return
+  const item=periods.current;if(!item)return
   item.gardens.visible=!plate&&trees;item.local.visible=!plate
   for(const [i,o]of item.layer.entries())o.visible=!plate||i===(plate[0]==='M'?2:plate[0]==='R'?1:0)
  }
- return {select,show,get street(){return cached[current]?.street}}
+ return {select:periods.select,show,get street(){return periods.current?.street}}
 }
 export function groundPaint(){
  const roads=roadField()

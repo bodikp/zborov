@@ -1,3 +1,4 @@
+import {townAssembly,placeRows} from './town.js';
 import {facadeExposure} from '../materials/facade-exposure.js';
 import {inscription} from '../architecture/shop-stock.js';
 import {squareTrim} from './kosice-stucco.js';
@@ -435,40 +436,33 @@ export function urbanLayers({materials=true,placed}={}){
   // KE-WM-198134030. Cool granite courses along the Hlavná axis.
   const streetPaving={pinkMix:.32,tint:[.53,.596,.69],axis:[.946,.324]};
   const library=materials?civicLibrary({streetPaving}):null;
-  const group=new T.Group(),parts={},exposureMaps=[];
+  const town=townAssembly({library,placed});
   function layer(name,draw,exteriorFinishes){
-    const b=construction({exteriorFinishes}),g=new T.Group();
-    b.placed=placed;
-    g.name=name;
     const street=name==='Hlavná'||name.startsWith('Hlavná · ')||name==='Alžbetina · context';
     const fronts=new Map();
-    if(materials&&((street&&name!=='Hlavná · park')||name==='Námestia')){
-      const part=b.part;
-      let active;
-      b.part=id=>{active=id;part(id)};
-      b.placed=item=>{
-        if(item.builder==='buildFront'&&active){
-          if(!fronts.has(active))fronts.set(active,[]);
-          fronts.get(active).push(item.front);
-        }
-        placed?.(item);
-      };
-    }
-    draw(b);
-    if(street)b.exposeRoof('clay');
-    b.finish(g,library?.regular,{label:name});library?.apply(g);
-    if(fronts.size)exposureMaps.push(facadeExposure(g,fronts));
+    const g=town.layer(name,b=>{
+      if(materials&&((street&&name!=='Hlavná · park')||name==='Námestia')){
+        const part=b.part;
+        let active;
+        b.part=id=>{active=id;part(id)};
+        b.placed=item=>{
+          if(item.builder==='buildFront'&&active){
+            if(!fronts.has(active))fronts.set(active,[]);
+            fronts.get(active).push(item.front);
+          }
+          placed?.(item);
+        };
+      }
+      draw(b);
+      if(street)b.exposeRoof('clay');
+    },{batch:construction({exteriorFinishes})});
+    if(fronts.size)town.retain(facadeExposure(g,fronts));
     if(street)for(const mesh of g.children){
       if(mesh.name.endsWith(' · clay'))mesh.material.roughness=.96;
     }
-    group.add(g);parts[name]=g;
     return g;
   }
-  return {group,parts,layer,dispose(){
-    exposureMaps.forEach(map=>map.dispose());
-    library?.dispose();
-    group.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
-  }};
+  return {...town,layer};
 }
 
 export function compose({materials=true,placed,extend}={}){
@@ -476,10 +470,7 @@ export function compose({materials=true,placed,extend}={}){
   const {group,parts,layer}=scene;
   layer('Square',landscape);
   layer('Hlavná',b=>{
-    for(const h of houses){
-      b.part(h.id);
-      streetFront(b,h);
-    }
+    placeRows(b,houses,streetFront);
   });
   layer('Alžbetina · context',westernApproach);
   layer('St Michael',buildMichael).userData.assetId=michaelId;
@@ -495,7 +486,7 @@ export function compose({materials=true,placed,extend}={}){
     streetGlass.dispose();
   }
   cathedralStone(parts['St Elisabeth']);
-  const park=new T.Group();group.add(park);parts.Trees=park;
+  const park=scene.section('Trees');
   // Reuse three crowns across the mapped positions. Sizes and species are illustrative.
   plantTrees(park,trees,.1,i=>(i>=26?3.5:6.4)+sample(i,'street')*3.3,placed);
   // Dark foliage in the small island beside the chapel (KE-WM-192132).

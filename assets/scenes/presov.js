@@ -10,9 +10,8 @@ import {portalLeaves} from './presov-leaves.js';
 import {pavingField} from './presov-paving.js';
 // Prešov, Hlavná. Y up, +X east, +Z south. See places/sk/localities/presov.
 import {publicSpace,shopWindows,metodova,walk,parkEdges,distantFront} from './hlavna.js';
-import * as T from 'three';
-import {construction} from '../architecture/batch.js';
-import {frontage,bed,plantTrees} from './urban.js';
+import {townAssembly} from './town.js';
+import {frontageRow,bed,plantTrees} from './urban.js';
 import {shrub} from '../vegetation/shrubs.js';
 import {weathered} from '../architecture/wall-weathering.js';
 import {buildMikulas,buildPalac,buildTrojica,edge,museumReturns} from '../architecture/presov.js';
@@ -252,8 +251,9 @@ function street(b,survey,row,trees){
 // and splashback at the foot survive either renderer's interpolation.
 
 export function compose({materials=true,placed,survey=false}={}){
-  const library=materials?civicLibrary():null, group=new T.Group(),parts={};
-  const finishes=materials?mineralSurfaces():null;
+  const town=townAssembly({placed,library:materials?civicLibrary():null});
+  const {group,parts}=town;
+  const finishes=town.retain(materials?mineralSurfaces():null);
   const row=survey?walkingFronts:fronts;
   const trees=survey?visitTrees:mappedTrees;
   const paving=pavingField(trees);
@@ -265,28 +265,21 @@ export function compose({materials=true,placed,survey=false}={}){
     trojica:wall(-6.67,-68.49,-.361)(4.2,6.2,40.1)
   };
   function layer(name,draw,asset){
-    const b=construction(),g=new T.Group();
-    b.placed=placed;
-    g.name=name;
-    if(asset)g.userData.assetId='landmark.sk.presov.'+asset;
-    const tracked=paving.collect(b);
-    const streetLayer=survey&&name==='Street fronts';
-    draw(asset?weathered(tracked):streetLayer?weathered(tracked,{spacing:.85}):tracked);
-    b.finish(g,library?.regular,{label:name});
-    library?.apply(g);
-    finishes?.apply(g);
-    for(const mesh of g.children)if(mesh.name.endsWith(' · glass')){
-      mesh.material.roughness=asset==='palac'?.102:.154;
-      mesh.material.metalness=asset==='palac'?.41:.23;
-      if(asset)reflections.push({mesh,eye:glassEyes[asset],size:asset==='palac'?256:128,intensity:1.18});
-    }
-    group.add(g);parts[name]=g;
+    return town.layer(name,b=>{
+      const tracked=paving.collect(b);
+      const streetLayer=survey&&name==='Street fronts';
+      draw(asset?weathered(tracked):streetLayer?weathered(tracked,{spacing:.85}):tracked);
+    },{asset:asset&&'landmark.sk.presov.'+asset,after(g){
+      finishes?.apply(g);
+      for(const mesh of g.children)if(mesh.name.endsWith(' · glass')){
+        mesh.material.roughness=asset==='palac'?.102:.154;
+        mesh.material.metalness=asset==='palac'?.41:.23;
+        if(asset)reflections.push({mesh,eye:glassEyes[asset],size:asset==='palac'?256:128,intensity:1.18});
+      }
+    }});
   }
   layer('Street fronts',b=>{
-    for(const h of row){
-      b.part(h.id);
-      const facade=survey?localFacade(h.id):undefined;
-      const a=frontage(b,h,h.id,facade);
+    frontageRow(b,row,{facade:h=>survey?localFacade(h.id):undefined,finish(b,a,h,source,facade){
       if(a.shop&&!a.displayCase&&!facade)shopWindows(b,a);
       if(a.passage)metodova(b,a);
       if(survey)streetDetails(b,a);
@@ -349,7 +342,7 @@ export function compose({materials=true,placed,survey=false}={}){
         }
       }
       eastFront(b,a,survey?displayWindow:undefined);
-    }
+    }});
     b.part('po-museum-returns');museumReturns(b);
     b.part('po-backdrop');
     for(const [seed,[line,bays]] of [
@@ -400,13 +393,8 @@ export function compose({materials=true,placed,survey=false}={}){
       paving.cover(f,'paving',0xc1b7ab,0,w,-.02,4.3,.0435);
     }
   });
-  const park=new T.Group();group.add(park);parts.Trees=park;
+  const park=town.section('Trees');
   plantTrees(park,trees,.08,i=>i===0?3.82:6.67+(i*47%11)*.43,placed);
-  const foliage=portalLeaves(park);
-  return {group,parts,reflections,foliage,dispose(){
-    foliage.dispose();
-    library?.dispose();
-    finishes?.dispose();
-    group.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
-  }};
+  const foliage=town.retain(portalLeaves(park));
+  return {group,parts,reflections,foliage,dispose:town.dispose};
 }

@@ -1,0 +1,81 @@
+// Inference is a fallback. A dated survey may provide a template, surface
+// changes or pigment without having to take over the whole building.
+import {chooseFamily,resolveHouse} from './resolve.js';
+import {fitRing} from './sites.js';
+import {buildHouse} from './house.js';
+
+export function resolveProperty({id,year,width,depth,eave,tag,hip,end,sampledTone},fit={}){
+  const template=fit.template??chooseFamily({id,year,width,depth,eave,tag,hip,end});
+  if(!template)return;
+  const house=resolveHouse({template,width,depth},{id,year,sampledTone,changes:fit.changes});
+  if(fit.paint!=null){
+    house.wallTone=fit.paint;
+    house.origin.wallTone=fit.source;
+  }
+  return house;
+}
+
+// Rectangular lots in a survey grid. Polygonal shells can use resolveProperty
+// alone, retaining their actual wall lengths, party walls and roof planes.
+export function rectangularProperty(lot,year,fit={}){
+  const {id,kind:tag,width,depth,levels,tone,peak}=lot;
+  const service=['garage','farm_auxiliary','shed','carport'].includes(tag)||!levels&&width*depth<52;
+  const guess=service?2.64:3.15*(levels||(+id%4===0?2:1))+.48;
+  const eave=fit.eave??(peak?Math.max(2.5,peak-Math.min(4.1,.38*Math.min(width,depth))):guess);
+  const house=resolveProperty({id,year,width,depth,eave,tag,end:width<depth,sampledTone:tone},fit);
+  return {eave,house,service};
+}
+
+export function lotFrame(x,z,yaw,level){
+  const c=Math.cos(yaw),s=Math.sin(yaw);
+  return (u,y,v)=>[x+u*c+v*s,level+y,z-u*s+v*c];
+}
+
+export function placeHouse(batch,house,{point,height,terrain,floor=-2,clear}){
+  const grade=(x,y,z)=>{
+    const [u,base,v]=point(x,0,z);
+    return terrain(u,v)-base;
+  };
+  return buildHouse(batch,house,{point,grade,height,floor,clear});
+}
+
+// The survey defines which lots are reserved for independently built sites.
+export function* properties(lots,{year,fits={},reserved=[],custom=[]}){
+  const skip=new Set(reserved),overrides=new Set(custom);
+  for(const item of lots){
+    if(skip.has(item.id))continue;
+    let lot=item;
+    if(!item.at){
+      const {x,z,w,d,a}=fitRing(item.ring);
+      lot={...item,at:[x,z],width:w,depth:d,yaw:a};
+    }
+    const {house,eave}=rectangularProperty(lot,year,fits[lot.id]);
+    const local=overrides.has(lot.id);
+    yield {lot,house:local?null:house,eave,local};
+  }
+}
+
+// Batch ordinary buildings by detail region. Keep exceptional geometry in
+// the caller's frame and return the built thresholds for paths and gardens.
+export function buildProperties(rows,{terrain,detail,secondary,custom,decorate}){
+  const entrances=new Map();
+  for(const row of rows){
+    const {lot,house,eave,local}=row;
+    const [x,z]=lot.at,y=terrain(x,z);
+    const point=lotFrame(x,z,lot.yaw,y);
+    if(local){
+      custom(row,point);
+      continue;
+    }
+    detail.add(x,y,z,b=>{
+      b.part(lot.id);
+      if(!house)return secondary(b,point,lot,eave);
+      const {entrance}=placeHouse(b,house,{point,height:eave,terrain});
+      if(entrance){
+        entrances.set(lot.id,entrance.point);
+        decorate?.(b,point,lot,entrance);
+      }
+    });
+  }
+  return entrances;
+}

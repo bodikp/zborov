@@ -20,7 +20,7 @@ import {urbanLayers} from './kosice.js';
 import * as T from 'three';
 import plan from '../../worlds/sk/kosice/2026/placements.json' with {type:'json'};
 import {buildTheatre,theatreId} from '../architecture/ke-theatre.js';
-import {bed,frontage,plantTrees} from './urban.js';
+import {bed,frontageRow,plantTrees} from './urban.js';
 import {streetUrn} from '../architecture/street-urn.js';
 import {streetLamp} from '../architecture/street-lamp.js';
 import {tramTrack} from '../architecture/tram-track.js';
@@ -336,21 +336,21 @@ export function extendHlavna({layer,park,placed}){
       return z>=start&&z<end;
     });
     layer('Hlavná · '+label,b=>{
-      for(const row of rows){
-        const spec=streetSpec(row);
-        b.part('sk.kosice.hlavna.'+row.way);
-        // Weathering and shop fittings use a local ground datum, including
-        // on the uphill northern block. Share both with the Prešov street.
-        const front=frontage(weathered(b,{base:spec.base,spacing:.8}),spec,spec.id,spec.church?churchFront:undefined);
-        if(front.shop&&!front.arcade)shopWindows(b,front);
-        if(!front.church)streetBays(b,front);
-        if(row.address==='101'){
-          const axis=wall(front.x,front.z,front.angle);
-          const p=(u,h,v)=>axis(front.width/2+u,spec.base+front.ground+1.09+h,.85+v);
-          elevation(b,p).box('boards',0x693e2f,0,0,0,2.45,.25,.27);
-          bed(b,(u,h,v)=>p(u,.12+.63*h,v*.52),'ke-101-balcony','bank');
+      frontageRow(b,rows,{
+        resolve:streetSpec,id:row=>'sk.kosice.hlavna.'+row.way,
+        coat:(b,spec)=>weathered(b,{base:spec.base,spacing:.8}),
+        facade:spec=>spec.church?churchFront:undefined,
+        finish(b,front,spec,row){
+          if(front.shop&&!front.arcade)shopWindows(b,front);
+          if(!front.church)streetBays(b,front);
+          if(row.address==='101'){
+            const axis=wall(front.x,front.z,front.angle);
+            const p=(u,h,v)=>axis(front.width/2+u,spec.base+front.ground+1.09+h,.85+v);
+            elevation(b,p).box('boards',0x693e2f,0,0,0,2.45,.25,.27);
+            bed(b,(u,h,v)=>p(u,.12+.63*h,v*.52),'ke-101-balcony','bank');
+          }
         }
-      }
+      });
     });
   }
   const offset=park.children.length;
