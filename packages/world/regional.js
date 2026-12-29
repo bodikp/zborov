@@ -2,7 +2,7 @@ import {entranceBearing} from '../../assets/architecture/sites.js';
 import {fronts,buildFront} from './geo/fronts.js';
 import {sarisById,sarisFinish} from './sariska.js';
 import {at,grid} from './atlas.js';
-import {H} from './land.js';
+import {H,surveySurface} from './land.js';
 import source from '../../places/sk/localities/zborov/geo/source.json' with {type:'json'};
 import {sample,inferredWallTone,inferredSurround} from '../../assets/architecture/resolve.js';
 import {toolsFor} from '../../assets/architecture/batch.js';
@@ -314,9 +314,9 @@ export function regionalBuilder(batch,records,roads,P,free,network){
       return free({x:p.x+cos(a)*u+sin(a)*v,z:p.z-sin(a)*u+cos(a)*v,
         w,d,a:a+Math.atan2(U-u,V-v)},id);
     };
-    const onEntrance=({toe,out,drive})=>doors?.push({id,drive,
+    const onEntrance=({toe,out,drive,bed,point,width})=>doors?.push({id,drive,bed,point,width,
       toe:grid(toe[0],toe[2]),out:grid(out[0],out[2])});
-    const result=placeHouse(batch,h,{point,terrain:H,height:eave,floor:base,clear,onEntrance});
+    const result=placeHouse(batch,h,{point,terrain:H,height:eave,floor:base,clear,onEntrance,thresholdTerrain:surveySurface});
     P.rect(0,(eave+base)/2,0,p.w,eave-base,p.d);
     records.push({...h,fit:'inferred',outline:'historic layout',profile:'template',
       entrance:result.entrance?.point,camera:sight((x,y,z)=>point(x,y,z+depth/2),width,eave+result.rise)});

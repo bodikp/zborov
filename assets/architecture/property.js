@@ -31,12 +31,13 @@ export function lotFrame(x,z,yaw,level){
   return (u,y,v)=>[x+u*c+v*s,level+y,z-u*s+v*c];
 }
 
-export function placeHouse(batch,house,{point,height,terrain,floor=-2,clear,onEntrance}){
-  const grade=(x,y,z)=>{
+export function placeHouse(batch,house,{point,height,terrain,floor=-2,clear,onEntrance,thresholdTerrain}){
+  const relative=sample=>(x,y,z)=>{
     const [u,base,v]=point(x,0,z);
-    return terrain(u,v)-base;
+    return sample(u,v)-base;
   };
-  return buildHouse(batch,house,{point,grade,height,floor,clear,onEntrance});
+  return buildHouse(batch,house,{point,grade:relative(terrain),height,floor,clear,onEntrance,
+    thresholdGrade:thresholdTerrain&&relative(thresholdTerrain)});
 }
 
 // The survey defines which lots are reserved for independently built sites.

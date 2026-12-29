@@ -564,3 +564,28 @@ test('a pitched timber member projects its grain along the rail and upright',()=
   assert.deepEqual(quads[6][7],[0,1,0]);
   assert.equal(quads[10][7],null);
 });
+
+test('a sloping wagon threshold beds both leaves and keeps the head level',()=>{
+  const house=resolveHouse({template:'cart-barn',width:8,depth:6},{year:1955,id:'slope'});
+  for(const slope of [-.21,.06]){
+    const doors=[],faces=[];
+    const batch={quad:(m,c,...v)=>{if(m==='upright')faces.push(...v.slice(0,4))}};
+    const grade=(x,y,z)=>slope*x+.03*(z-3)+.012*Math.cos(x);
+    buildHouse(batch,house,{height:3.2,grade,thresholdGrade:grade,onEntrance:d=>doors.push(d)});
+    assert.equal(doors.length,1);
+    const {bed,point,width,steps}=doors[0];
+    assert.equal(steps,0);
+    assert(Math.abs(bed.slope-slope)<1e-6);
+    for(let i=-20;i<=20;i++){
+      const u=width*i/40;
+      const clear=point[1]+bed.slope*u-grade(point[0]+u,0,point[2]+.11);
+      assert(clear>0&&clear<bed.depth);
+    }
+    assert(faces.length);
+    const boards=faces.filter(p=>p[2]>3.05);
+    assert(boards.length);
+    const top=Math.max(...boards.map(p=>p[1]));
+    const upper=boards.filter(p=>p[1]>top-.5);
+    assert(Math.max(...upper.map(p=>p[1]))-Math.min(...upper.map(p=>p[1]))<1e-6);
+  }
+});

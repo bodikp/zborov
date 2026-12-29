@@ -25,8 +25,8 @@ export function fitYards({lots,doors,roads,reserved,layout,channel,batch,painter
       yards.trees.push({x,z,id,height:h*(.77+.48*sample(id,'size'))})
     }
   }
-  for(const [i,[x,z,w,height,d]] of planting.shrubs.entries())
-    yards.beds.push({id:'estate/'+i,x,z,w,d,height,a:Math.PI/2,form:'loose'})
+  for(const [i,[x,z,w,height,d,form='loose']] of planting.shrubs.entries())
+    yards.beds.push({id:'estate/'+i,x,z,w,d,height,a:Math.PI/2,form})
   // Locate the exposed bank by comparing the terrain to the water strip.
   // Bridges, roads, plots and their approaches keep their clearances.
   for(let i=1;i<channel.length;i++){
@@ -86,5 +86,5 @@ export function fitYards({lots,doors,roads,reserved,layout,channel,batch,painter
     beds3D.push({x,y,z,point,id:b.id,form:b.form,options})
     gardenShrub(plant,b.id,b.form,options)
   }
-  return {...yards,beds3D}
+  return {...yards,beds3D,doors}
 }
