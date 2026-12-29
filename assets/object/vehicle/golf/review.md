@@ -23,7 +23,52 @@ Compare the rounded headlight ends, narrow horizontal grille and wide red rear c
 
 The [cleaned cutout](../../../../evidence/collections/living-streets/fit-targets/golf-front-clean.png) is an AI edit of LS-GOLF-5K-01. Its alpha, changed highlights and glazing are the fitting target. The Lab retains the original photographic references. See [reproduction instructions](../../../../tools/vehicle-depth.md#fit-the-cleaned-golf-cutout).
 
-### Cabin, headlamps and intake
+### Wheel covers, glass and optical surfaces
+
+The front and rear wheel covers now have separate angular offsets. Sampling the cleaned photograph on circles projected from each axle showed a strong 18th harmonic and a second peak at nine cycles per turn. The paired spokes open at different radii. Each cover still rotates with its wheel. The grey specimen's five split alloys are unchanged.
+
+The upper front surround has a rubber edge. The lower intake and bumper return are recessed and the underside now rolls into the apron. The rear plate sits inside a stamped pocket. The Australian car uses illustrative six-character plates. The default town version keeps its district plates.
+
+The front lens now takes its local intensity pattern from the cleaned target using the projected UV grid of the curved housing. Both sides share that pattern. This incorporates the edited highlights. It can improve the near-side fit even when the physical reflector or its lighting is inaccurate. The far corner and other views therefore matter.
+
+At the fixed 850 × 568 camera, four samples and unchanged exposure, here are the results compared with eac71619. The normally lit comparison uses the transparent pass's model alpha to exclude the background. Numbers are mean absolute channel differences in units of 1/255.
+
+| Measure | eac71619 | Revised |
+| --- | ---: | ---: |
+| Silhouette IoU | 98.69% | 98.81% |
+| Missing / excess pixels | 1,282 / 1,998 | 1,313 / 1,659 |
+| Transparent render | 21.15 | 20.18 |
+| Normally lit render | 20.99 | 19.92 |
+| Near headlight | 25.43 | 22.16 |
+| Far corner | 49.84 | 43.83 |
+| Front wheel and arch | 20.61 | 19.29 |
+| Windscreen centre | 14.82 | 13.09 |
+| Bonnet | 5.76 | 4.10 |
+| Grille | 32.17 | 32.30 |
+| Upper bumper | 3.68 | 6.06 |
+
+The independent reviewer found the near light, wheel covers and glass closer. The far lamp remains too exposed. The upper grille slopes too little, the mirror stalk is broad and the rear hatch seam has a sharp corner. The grille and upper bumper rectangles regressed despite the lower whole-car error. The original camera positions and original annotation paths remain fixed.
+
+On the 4272 × 2856 front render, using the separately rasterized mesh silhouette and the cleaned target resampled to that grid, IoU increased from 98.69% to 98.81%. Mean absolute RGB error decreased from 21.646 to 20.509. There are 35,486 missing and 39,611 extra pixels. The region definitions below use the native camera grid.
+
+| Region | Left, top, width, height | Mean before → after | Pixels above 80 before → after |
+| --- | --- | ---: | ---: |
+| Near lamp | 2156, 1488, 890, 463 | 26.61 → 23.06 | 27,549 → 19,251 |
+| Far corner | 3754, 1307, 251, 503 | 49.62 → 44.05 | 21,826 → 17,680 |
+| Lower intake | 2412, 2011, 1603, 513 | 26.90 → 25.47 | 65,442 → 53,314 |
+| Windscreen centre | 1694, 588, 603, 327 | 14.99 → 13.27 | 0 → 0 |
+| Front wheel | 1317, 1493, 834, 1121 | 21.84 → 20.48 | 52,264 → 42,112 |
+| Pillar and mirror | 970, 397, 568, 734 | 29.42 → 29.59 | 31,141 → 33,662 |
+
+On the original full-resolution Lab photos, the front improved on both measures. Rear and profile regressed, so the all-views comparison against eac71619 failed. The original front grille (26.17 → 29.87) and windscreen (39.35 → 40.77) are also worse. The rear plate pocket is too dark. These are separate from the cleaned-target scores.
+
+| View | Outline misses | Revised IoU | RGB error | Common RGB error |
+| --- | ---: | ---: | ---: | ---: |
+| Front | 95,961 → 89,571 | 98.58% | 29.25 → 28.91 | 29.24 → 28.91 |
+| Rear | 147,610 → 147,798 | 97.83% | 33.62 → 34.52 | 33.63 → 34.53 |
+| Profile | 106,305 → 107,633 | 96.05% | 40.18 → 40.20 | 40.18 → 40.18 |
+
+### Cabin, headlamps and intake at eac71619
 
 The white Australian car now has its controls on the right. The default town model and the grey profile keep their controls on the left. The camera poses, paint and exposures are unchanged from 71676276. This pass reshaped the windscreen surround, side glazing, mirror caps, reflector housings and lower intake.
 

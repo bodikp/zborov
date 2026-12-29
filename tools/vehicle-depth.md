@@ -31,7 +31,7 @@ Compare each view separately. The score is mean absolute silhouette displacement
 
 For an accepted run, store its JSON array under the vehicle key in `assets/vehicles/body-offsets.js`. A scene uses the same builder and equipment as the Lab. New vehicle types must pass their non-wheel parts through the workshop fitter. Use `kit.finish(0, 0, {paint:'#175b73', trim:'#98522c'})` and `kit.set('Front doors', 0.5)` on a rig for a custom pose. The third argument is optional. Calling `kit.finish()` restores factory colours.
 
-The Golf lamp intensity grids can be reproduced with `python tools/vehicle-optics.py "$FRONT" "$REAR"`. They include photographic highlights, so inspect them under changing illumination. The turn signals, brake lights and headlamps are separate live materials. The cabin and local-style registration plate are illustrative.
+See the Golf lens grid commands below for the current headlamp and rear lamp textures. They include photographic highlights, so inspect them under changing illumination. The turn signals, brake lights and headlamps are separate live materials. The cabin and local-style registration plate are illustrative.
 
 ## Experiment results
 
@@ -108,7 +108,20 @@ The optional `--contour-weight` in `fit-silhouette.py` balances the contour agai
 
 The global mean weights every pixel equally. Small high-contrast parts can be wrong even when that mean decreases. The comparison script also reports fixed camera rectangles, including the surrounding body to catch shifts of the entire lens. Each reports mean absolute channel error and the percentage of common pixels above 50 on a scale of 0 to 255. That cutoff highlights large misses. It is not an acceptance threshold.
 
-The near headlamp and tail lamp rails were back-projected onto the two bumper surfaces and mirrored. Each uses a local UV grid, with separate materials for brake and reversing sections. Rebuild the 256 × 96 intensity fields with `python tools/vehicle-optics.py "$FRONT" "$REAR" > assets/vehicles/golf-optics.js`. These are sampled from the same public-domain photographs used for scoring, so the local results measure fit to those examples. They include photographed glints. Check the opposite housing and the switched lights in motion as well.
+The near headlamp and tail lamp rails were back-projected onto the two bumper surfaces and mirrored. Each uses a local UV grid, with separate materials for brake and reversing sections. The headlamp uses the cleaned front target. Its highlights are intentionally retained. The rear lamp still samples the original unedited rear photograph. These are fitting references, so matching them does not establish accuracy from other viewpoints.
+
+To rebuild the 256 × 96 intensity fields, set `REAR` to the full-size LS-GOLF-5K-02 JPG. The first command projects the registered model’s near-side lens vertices, indexed by UV, to the front camera. Use the existing optics module while generating its replacement.
+
+```sh
+d=$(mktemp -d)
+node tools/golf-lens-grid.mjs > "$d/grid.json" &&
+python tools/vehicle-optics.py \
+  evidence/collections/living-streets/fit-targets/golf-front-clean.png \
+  "$REAR" "$d/grid.json" > "$d/optics.js" &&
+cp "$d/optics.js" assets/vehicles/golf-optics.js
+```
+
+The two-argument form with the original front and rear JPG files reproduces the earlier intensity fields. They include photographed glints. Check the opposite housing and the switched lights in motion as well.
 
 ### Fit the cleaned Golf cutout
 

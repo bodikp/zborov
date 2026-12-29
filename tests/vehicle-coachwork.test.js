@@ -85,16 +85,32 @@ test('Golf clear indicator is independently switched within the headlamp',()=>{
   assert.equal(indicator.emissive.r,0);
 });
 
-test('Only the Australian Golf moves the instrument cluster to the right',async()=>{
+test('Australian Golf uses right-side controls and a local plate on the registered views',async()=>{
   const {subjects}=await import('../apps/asset-lab/photo-subjects.js');
   const white=subjects['LS-GOLF-5K-01'];
   assert.equal(white.rightHandDrive,true);
   assert.equal(white.rightHandDrive,subjects['LS-GOLF-5K-02'].rightHandDrive);
   for(const options of [undefined,subjects['LS-GOLF-ROME'],white]){
     const car=vehicle('golf',false,options);
+    const hasMaterial=name=>car.children.some(m=>m.material.name===name);
+    assert.equal(hasMaterial('registration ink'),options===white);
+    assert.equal(hasMaterial('plate band'),options!==white);
     const dials=car.children.find(m=>m.material.name==='instrument face');
     dials.geometry.computeBoundingBox();
     const {min,max}=dials.geometry.boundingBox;
     assert.ok(options===white?max.z>.39&&min.z>-.1:min.z<-.39&&max.z<.1);
+  }
+});
+
+test('Golf wheel covers and their slots follow the four wheel joints',()=>{
+  const root=vehicle('golf',true);
+  const covers=root.children.filter(m=>m.material.name==='satin wheel cover');
+  const joints=new Set(covers.map(m=>m.userData.joint));
+  assert.equal(joints.size,4);
+  for(const joint of joints){
+    assert.ok(joint);
+    const wheel=root.children.filter(m=>m.userData.joint===joint);
+    assert.ok(wheel.some(m=>m.material.name==='tyres'));
+    for(const mesh of wheel)assert.ok(mesh.geometry.attributes.position.array.every(Number.isFinite));
   }
 });

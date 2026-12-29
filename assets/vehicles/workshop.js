@@ -44,8 +44,8 @@ export function buildVehicle(key,moving=false,{wheels,rightHandDrive=false}={}){
   if(wheelWood!==wood)wheelWood.map=wornAsh();
   if(key==='golf'){
     tyre.color.setHex(0x242420);
-    glass.color.setHex(0x1a2825);
-    glass.opacity=.649;
+    glass.color.setHex(0x1b2420);
+    glass.opacity=.625;
     glass.clearcoat=.008;
     glass.ior=1.042;
     paint.roughness=.285;
@@ -368,7 +368,7 @@ export function buildVehicle(key,moving=false,{wheels,rightHandDrive=false}={}){
   const axles=B?[[f,r],[b,R]]:[[b,R]];
   if(tandem)axles.push([b-1.33,R]);
   const alloys=key==='golf'&&wheels==='split-five';
-  const satin=alloys?material('split alloy',0xaaa59e,.29,.51):key==='golf'?material('satin wheel cover',0xb1afa9,.295,.58):null;
+  const satin=alloys?material('split alloy',0xaaa59e,.29,.51):key==='golf'?material('satin wheel cover',0xb0aeaa,.25,.51):null;
   onAxle=true;
   for(const [x,a] of axles){
     const width=bike?.085:cart?.065:tractor?a*.56:truck||bus?.285:key==='golf'?.215:.202;
@@ -504,18 +504,24 @@ export function buildVehicle(key,moving=false,{wheels,rightHandDrive=false}={}){
                 });
               }
             }
-          }else for(let j=0;j<18;j++){
-            // Nine split pairs with a narrow slot between the two arms.
-            const angle=Math.floor(j/2)*2*pi/9-.034+(j%2?.135:-.135);
-            surface(rim,8,8,(u,v)=>{
-              const r=.046+v*.159,t=angle+(u-.5)*(.272-.115*v-.022*Math.sin(v*pi));
-              const face=off+.035+.006*(1-v*v)-.012*(2*u-1)**4-.006*Math.sin(v*pi);
-              return [x+r*Math.cos(t),a+r*Math.sin(t),z+s*face];
-            });
-          }
-          if(!alloys){
-            disc(.058,.022,off+.033,rim);
-            ring(.199,.004,off+.032,rim);
+          }else{
+            // Each paired spoke forks at the dish and closes at the rim.
+            disc(.188,.006,off+.014,tyre);
+            const phase=x===f?-.031:-.201;
+            const depth=off+(x===f?.033:.043);
+            for(let j=0;j<9;j++)for(const side of sides){
+              const axis=j*2*pi/9+phase;
+              surface(rim,12,24,(u,v)=>{
+                const radius=.051+.155*v;
+                const slit=.062*Math.sin(pi*T.MathUtils.smoothstep(radius,.085,.203));
+                const slot=.142*T.MathUtils.smoothstep(radius,.102,.13);
+                const angle=axis+side*T.MathUtils.lerp(slit,pi/9-slot,u);
+                const face=depth+.004*Math.sin(pi*v)-.01*(2*u-1)**8-.018*Math.max(0,1-v*6)**2;
+                return [x+radius*Math.cos(angle),a+radius*Math.sin(angle),z+s*face];
+              });
+            }
+            disc(.059,.021,depth-.009,rim);
+            ring(.204,.005,depth-.004,rim);
             ring(.042,.003,off+.045,steel);
           }
           disc(.036,.008,off+(alloys?.046:.04),black);
