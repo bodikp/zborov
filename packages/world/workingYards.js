@@ -1,3 +1,4 @@
+import {entranceAprons} from '../../assets/ground/settlement.js'
 import {wallBases,brokenMasonry} from '../../assets/architecture/wall-base.js'
 import {workingYards} from '../../assets/architecture/yards.js'
 import {sample} from '../../assets/architecture/resolve.js'
@@ -76,5 +77,5 @@ export function fitYards({lots,doors,roads,reserved,layout,channel,batch,painter
     beds3D.push({x,y,z,point,id:b.id,form:b.form,options})
     gardenShrub(plant,b.id,b.form,options)
   }
-  return {...yards,beds3D,doors,remains}
+  return {...yards,beds3D,doors,remains,aprons:entranceAprons(yards.access)}
 }

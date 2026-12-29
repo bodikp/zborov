@@ -1,7 +1,7 @@
 import {fieldCover} from './strips.js';
 import {spatial} from '../architecture/sites.js';
 import {lawnSampler,marginWear} from './lawn.js';
-import {patchNoise} from './catalog.js';
+import {clamp,patchNoise} from './catalog.js';
 
 const {abs,hypot,max,min}=Math;
 function strips(lines,pad){
@@ -40,13 +40,40 @@ export function waterProfile(points,radius,datum=0,pad=6){
   };
 }
 
+// The first two points are the threshold and its outward approach.
+// Allow extra turning room where a loaded cart leaves the narrow run.
+// The same metre-scale falloff drives exposed soil and worn grass.
+export function entranceAprons(access){
+  const aprons=[];
+  for(const {points,width,drive,unresolved} of access){
+    if(unresolved||points.length<2)continue;
+    const [x,z]=points[1];
+    const r=width*(drive?1.53:1.76);
+    aprons.push({x,z,r,w:2*r,d:2*r,pressure:drive?1:.83});
+    if(drive)for(let i=2;i<points.length-1;i++){
+      const [x,z]=points[i];
+      aprons.push({x,z,r:r*.82,w:2*r,d:2*r,pressure:.73});
+    }
+  }
+  return aprons;
+}
+
+export function apronWear({x,z,r,pressure},u,v){
+  const distance=hypot(u-x,v-z);
+  if(distance>=r)return 0;
+  const scatter=.36*(patchNoise(u,v,1.12,71)-.5);
+  const t=clamp((1-distance/r)*(1.21+scatter));
+  return pressure*t*t*(3-2*t);
+}
+
 // Survey inputs in local metres. Absence of an observation does not imply
 // a lawn. Only observed planting, trees, yards and wet banks seed vegetation.
 // The terrain is sampled in render coordinates, including for rotated grids.
 export function settlementCover({height,grid=(x,z)=>[x,z],noise=(x,z)=>patchNoise(x,z,1),
-  beds=[],lawns=[],fields=[],crops=fields.length?fieldCover(fields):null,trees=[],roads=[],water=[],shoreline,lots=[],verges=[],blocked}){
+  beds=[],aprons=[],lawns=[],fields=[],crops=fields.length?fieldCover(fields):null,trees=[],roads=[],water=[],shoreline,lots=[],verges=[],blocked}){
   const margins=spatial(verges);
   const park=lawns.length?lawnSampler(lawns,{height:0}):null;
+  const work=spatial(aprons);
   const bands=spatial(beds.map(([x,z])=>({x,z,w:14,d:14})));
   const canopy=spatial(trees.map(({x,z,h})=>({x,z,w:h,d:h,r:max(1,h*.46)})));
   const yards=spatial(lots.map(({at:[x,z],width,depth,yaw=0})=>({
@@ -93,6 +120,7 @@ export function settlementCover({height,grid=(x,z)=>[x,z],noise=(x,z)=>patchNois
       return {...base,cover:'bank',moisture:.55+.43*vigour,cut:.28+.81*vigour,density};
     }
     base.wear=marginWear(x,z,min(road-.22,trunk-.28));
+    work.hit(box,(_,site)=>{base.wear=max(base.wear,apronWear(site,u,v));return false});
     if(margins.hit(box,(_,m)=>m.cover(u,v)))return {...base,cover:'verge',cut:.67};
     const lawn=park?.(u,v);
     if(lawn?.cover)

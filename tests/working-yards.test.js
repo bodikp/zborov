@@ -234,3 +234,45 @@ test('a planted return follows its own bearing and avoids buildings and entrance
   assert(rows.some(b=>b.x<0)&&rows.some(b=>b.x>0))
   for(const b of rows)assert(![...paths,...lots].some(q=>overlaps(b,q)))
 })
+
+test('worn thresholds share a falloff between the road field and transformed turf',async()=>{
+  const {entranceAprons,apronWear,settlementCover}=await import('../assets/ground/settlement.js')
+  const {roadField}=await import('../packages/world/roads.js')
+  const path={width:1.2,points:[[-2,0],[0,0],[4,0],[4,8]]}
+  const aprons=entranceAprons([path,{...path,unresolved:true}])
+  assert.equal(aprons.length,1)
+  const turns=entranceAprons([{...path,width:2.4,drive:true}])
+  assert.equal(turns.length,2)
+  assert(turns[0].r>aprons[0].r)
+  assert.equal(apronWear(turns[1],4,8),0)
+  const cover=settlementCover({height:()=>0,grid:(x,z)=>[x-10,z],beds:[[0,0]],aprons})
+  const field=roadField()
+  field.build({r:[[path.width,path.points]],aprons},1955)
+  for(const i of [0,1,4]){
+    const u=(i+.5)/1.5,v=1/3
+    const expected=apronWear(aprons[0],u,v)
+    assert(Math.abs(cover(u+10,v).wear-expected)<1e-8)
+    assert.equal(field.tex.image.data[4*(1350*3000+1500+i)+2],Math.round(expected*255))
+  }
+  field.tex.dispose()
+})
+
+test('wagon access carries paired tracks without changing foot traffic or modern paint',async()=>{
+  const {roadField}=await import('../packages/world/roads.js')
+  const {entranceAprons}=await import('../assets/ground/settlement.js')
+  const field=roadField(),points=[[-12,0],[12,0]]
+  const aprons=entranceAprons([{points:[[-2,0],[0,0]],width:1.4}])
+  function sample(year,drive,sites=[]){
+    field.build({r:[[2.4,points,undefined,drive]],aprons:sites},year)
+    const k=4*(1350*3000+1500)
+    return Array.from(field.tex.image.data.slice(k,k+4))
+  }
+  assert.deepEqual(sample(1955,false).slice(2),[0,47])
+  assert.deepEqual(sample(1955,true,aprons).slice(2),[255,83])
+  // The outer cart-road texel must not bleed blue into open ground.
+  const margin=4*(1354*3000+1500)
+  assert.equal(field.tex.image.data[margin+3],83)
+  assert.equal(field.tex.image.data[margin+2],0)
+  assert.deepEqual(sample(2026,true,aprons),sample(2026,false))
+  field.tex.dispose()
+})

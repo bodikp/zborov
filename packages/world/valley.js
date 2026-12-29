@@ -57,7 +57,7 @@ export const estates={}
 export function historicCover({accepted,groves,layout,yards,crops},collides){
   return settlementCover({grid,noise,height:surveyGround,blocked:yards?.groundBlocked??collides,
     lots:accepted.map(({x,z,w,d,a})=>({at:[x,z],width:w,depth:d,yaw:a})),
-    beds:yards?.beds.map(b=>[b.x,b.z]),fields:layout.fields,crops,
+    aprons:yards?.aprons,beds:yards?.beds.map(b=>[b.x,b.z]),fields:layout.fields,crops,
     trees:groves.map(([x,z,h])=>({x,z,h})),
     roads:layout.r.flatMap(([w,path,widths])=>path.slice(1).map((b,i)=>({a:path[i],b,r:(widths?.[i]??w)*.5}))),
     shoreline
@@ -413,7 +413,7 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
   for(const {x,z,height} of yards?.trees??[])tree(x,z,height,groves.length)
   let fixed=[[-37,137,12],[-32,187,13],[4,195,16],[46,145,12],[57,185,11],[84,36,9],[16,-30,11],[27,-55,9],[112,-320,9],[56,-328,11],[131,-323,9],[26,121,9],[78,107,13],[87,129,8]]
   for(let [x,z,h,form]of layout.planting?.trees??fixed)tree(x,z,h,groves.length,2,form)
-  const paths=yards?.access.filter(e=>!e.unresolved).map(e=>[e.width,e.points])
+  const paths=yards?.access.filter(e=>!e.unresolved).map(e=>[e.width,e.points,undefined,e.drive])
   const lanes=paths?[...layout.r,...layout.footways,...paths]:layout.r
   const strips=now?null:fieldCover(layout.fields)
   for(let i=0;i<(now?canopy.length:2000);i+=now?3:1){
@@ -605,7 +605,7 @@ export function groundPaint(){
    g.putImageData(plan,0,0);visibility.dispose()
   }
   if(currentStreet)paintCourts(g)
-  roads.build({r:lanes},year)
+  roads.build({r:lanes,aprons:yards?.aprons},year)
   map.needsUpdate=true
  }
  return {map,road:roads.tex,paint,clear}

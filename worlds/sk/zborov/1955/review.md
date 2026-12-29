@@ -30,6 +30,12 @@ At Makovica, `skyline` shows a recognisable ruin. The faceted right cliff, stret
 
 These comparisons and automated checks are outside the score above.
 
+### Footpaths and cart access
+
+Compared with 0db9b777, the [road surface](../../../../packages/world/roads.js) now distinguishes the 92 wagon approaches by their recorded use, including the two-metre opening. Footpaths carry a narrower worn strip. The [ground sampler](../../../../assets/ground/settlement.js) and the surface use the same inferred wear around thresholds and cart turns. No photo establishes these individual tracks. This pass preserved route geometry. The walk check found no obstructions in 27,378 body samples or 679 full-width sections across 305 approaches.
+
+Independent reviewer `review1955` compared two trials with seven matched 640 × 400 visitor controls under the street review settings. In the preferred trial paired tracks lead into `gate-north`, grass borders the single `estate-track` path and the grassy divider reaches farther forward in `approach`. The broad right branch still leads the eye away from the footbridge. Recheck the faint break in wear beyond the steps under tree shade at `farm` in motion. `field-fork`, `duklianska` and `east-fields` changed little.
+
 ### River crossings and working boundaries
 
 The [mosaic comparison](../../../../places/sk/localities/zborov/discovery-1955.md#main-crossing-and-estate-boundaries) places the broader crossing about 17 survey metres farther north at midstream than in 876c0bfb. The date remains open. The two readers agreed on the pale transverse band and were less certain of the east tie-in. The old and revised `main` cameras move with the approach. Compare the old `main` with the revised `main-control` for a fixed eye. The gables hold position as the bridge moves left. From the new `main` the route now leads into the street between the houses. The narrow bridge retains both anchors.
