@@ -43,6 +43,10 @@ test('access can turn around a range, never through a water reservation',()=>{
   const roads=roadSegments([[4,[[-18,-14],[18,-14]]]])
   const route=workingYards([lot],[door],roads).access[0]
   assert(!route.unresolved&&route.points.length>=4)
+  const wagon={...door,drive:true}
+  assert(workingYards([lot],[wagon,wagon],[]).access.every(r=>r.unresolved))
+  const lane=workingYards([lot],[wagon],roads).access[0]
+  assert(!lane.unresolved&&lane.width>=2)
   const water={x:0,z:-9,w:300,d:4,a:0}
   assert(workingYards([lot],[door],roads,[water]).access[0].unresolved)
   const adjacent={x:0,z:5,w:9,d:3,a:0}

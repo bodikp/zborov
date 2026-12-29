@@ -1,5 +1,6 @@
 import {streamSurface} from '../../assets/materials/stream.js'
 import {entrySide} from '../../assets/architecture/yards.js'
+import {walkLine} from './villageWalk.js'
 import {fitYards} from './workingYards.js'
 import {inferService} from '../../assets/architecture/resolve.js'
 import {partyGables} from './geo/terraces.js'
@@ -298,6 +299,9 @@ export function settlement(scene,maps,mask,refresh=()=>{},daylightURL){
     if(!regional?.historical(p,id,e,base,fit,doors,layout,orient))
       simpleBuilding(building,fine,{w,d,e,base,rise,wood,face,tile,tone,barn,detail,seed})
   }
+  // The inferred public footway follows the guided walk up to the
+  // landing. The bridge and its approaches already have a road surface.
+  if(!now)layout={...layout,footways:[...layout.footways,[1.55,walkLine(year).slice(0,-3)]]}
   const yards=!now&&!maps.study?fitYards({lots:accepted,doors,roads,reserved:noBuild,layout,channel,batch:regionalBatch,painter:fine}):null
   // Keep world-space texture coordinates continuous across the join.
   // The main finish can be resolved after its neighbours in layout.b.

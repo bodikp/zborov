@@ -84,8 +84,15 @@ export const streetShader=`
  vec3 tar=vec3(.141,.147,.153)*(tire+.19*tarChip-.28*crack)+.012*(c-.3);
  ${tarVariation}
  tar=mix(tar,vec3(.59,.60,.562)*(.79+.26*trackNoise+.24*grain),paint*(.65+.21*scuff+.19*grain+.12*trackNoise));
- float track=1.-smoothstep(.055,.28,abs(abs(lat)-.79+.135*(thing-.5)));
- vec3 dustRoad=mix(c*vec3(1.17,1.12,1.05),vec3(.25,.194,.131),.35)*(.78+.24*thing+.25*trackNoise+.15*grain+.14*track);
+ // Wide unsurfaced roads carry broken pairs of wheel marks. Leave
+ // footpaths untracked and filter the groove edges at grazing angles.
+ float cart=smoothstep(.24,.30,roadData.a)*(1.-paved)*spread;
+ float groove=abs(abs(lat+.29*(thing-.5))-.79+.08*(trackNoise-.5));
+ float track=(1.-smoothstep(.03,.24+trackWidth,groove))*cart;
+ float lip=(1.-smoothstep(.02,.085+trackWidth,abs(groove-.17)))*cart;
+ vec3 dustRoad=mix(c*vec3(1.17,1.12,1.05),vec3(.25,.194,.131),.35)*(.78+.24*thing+.25*trackNoise+.15*grain+.38*tarChip);
+ dustRoad*=1.+(.14*lip-.39*track)*smoothstep(.12,.58,scuff+.29*trackNoise);
+ dustRoad=mix(dustRoad,garden,.26*cart*(1.-smoothstep(.15,.68,abs(lat)))*smoothstep(.36,.73,thing));
  vec3 verge=mix(garden,mix(dustRoad*.77,c*.65,paved),smoothstep(-1.04,-.12,edgeM+.44*(scuff-.52))*.79);
  // Use the street aggregate without longitudinal tyre tracks in yards.
  // Lane markings, raised footways and individual paths stay above it.

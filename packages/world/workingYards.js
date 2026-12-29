@@ -34,14 +34,22 @@ export function fitYards({lots,doors,roads,reserved,layout,channel,batch,painter
     const a=Math.atan2(r-v,u-l)
     for(const side of [-1,1]){
       const id='bank/'+i+'/'+side
-      for(let offset=3.5;offset<=9;offset+=.65){
-        const [x,z]=lotPoint({x:u,z:v,a},0,side*offset)
-        const rise=surveySurface(...at(x,z))-(y-475)
-        if(rise<.14)continue
-        const bed={x,z,w:2.35,d:1.05,a,id,form:'loose',height:.39+.8*sample(id,'crown')}
-        if(plantable.hit(bed,overlaps))break
-        if(noise(x*.06,z*.06)>.29&&sample(id,'bank')>.15)yards.beds.push(bed)
-        break
+      // Group crowns along the water rather than planting at each
+      // surveyed vertex. Keep the toe of each patch above the water.
+      if(noise(u*.045+side*12,v*.045)<.4||sample(id,'bank')<.2)continue
+      const count=1+Math.floor(3*sample(id,'group'))
+      for(let j=0;j<count;j++){
+        const key=id+'/'+j
+        const along=3.6*(sample(key,'station')-.5)
+        for(let offset=3.5+sample(key,'offset');offset<=9;offset+=.55){
+          const [x,z]=lotPoint({x:u,z:v,a},along,side*offset)
+          const rise=surveySurface(...at(x,z))-(y-475)
+          if(rise<.17+.38*sample(key,'rise'))continue
+          const bed={x,z,w:1.2+1.9*sample(key,'spread'),d:.85+sample(key,'depth'),a,id:key,
+            form:'loose',height:.29+1.04*sample(key,'crown')}
+          if(!plantable.hit(bed,overlaps))yards.beds.push(bed)
+          break
+        }
       }
     }
   }

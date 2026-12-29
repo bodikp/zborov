@@ -32,7 +32,8 @@ for(let n of [1955,2026]){
    for(const id of placed)if(!openings.has(id))fail(n,'missing approach',id)
    let checked=0
    const blocked=new Set()
-   for(const {id,points,unresolved} of yards.access){
+   for(const {id,points,unresolved,width,drive} of yards.access){
+     if(drive&&width<2)fail(n,'narrow cart approach',id,width)
      if(unresolved)fail(n,'unresolved approach',id)
      for(let j=1;j<points.length;j++){
        const [a,b]=points[j-1],[u,v]=points[j]

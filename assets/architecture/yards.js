@@ -39,7 +39,7 @@ export function workingYards(lots,doors,roads,reserved=[],walks=[]){
   const ordered=doors.map(door=>{
     const ends=roads.map(r=>nearest(door.out,r)).sort((a,b)=>length(a,door.out)-length(b,door.out))
     return {...door,ends}
-  }).sort((a,b)=>length(a.ends[0],a.out)-length(b.ends[0],b.out))
+  }).sort((a,b)=>roads.length?length(a.ends[0],a.out)-length(b.ends[0],b.out):0)
   const links=[]
   for(const {id,toe,out,drive,ends} of ordered){
     const lot=byId.get(id)
@@ -47,10 +47,12 @@ export function workingYards(lots,doors,roads,reserved=[],walks=[]){
     const hit=(a,b,d,own=false)=>buildings.hit(segment(a,b,d),(s,q)=>(!own||q!==lot)&&overlaps(s,q))
     // Walk out perpendicular to the bottom tread before turning. Where
     // the street is around a corner, test the two routes around the house.
-
+    // Prefer a full-width detour over narrowing the opening to a footpath.
     let best=Infinity,line
-    for(const detour of [false,true]){
-      const d=detour?.93:width
+    const attempts=drive?[[width,false],[width,true],[2,true]]:[[width,false],[width,true],[.93,true]]
+    for(const [d,detour] of attempts){
+      if(!ends.length)break
+      if(line&&line.width>d)break
       const nearby=detour?lots.filter(q=>hypot(q.x-lot.x,q.z-lot.z)<44):[lot]
       const start=toe.map((v,i)=>v+(out[i]-v)*(d/2+.58))
       if(hit(toe,start,d,true))continue
