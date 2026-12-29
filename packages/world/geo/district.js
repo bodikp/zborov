@@ -4,6 +4,7 @@ import {at,grid} from '../atlas.js'
 import {H} from '../land.js'
 import {frontage,dress} from '../frontage.js'
 import data from '../../../places/sk/localities/zborov/geo/buildings.json' with {type:'json'}
+import rowStacks from '../../../places/sk/localities/zborov/geo/terraces25.json' with {type:'json'}
 import boxes from '../../../places/sk/localities/zborov/geo/boxes.json' with {type:'json'}
 import roads from '../../../places/sk/localities/zborov/geo/roads.json' with {type:'json'}
 import spans from '../../../places/sk/localities/zborov/geo/bridges.json' with {type:'json'}
@@ -267,6 +268,8 @@ export function fitted(P,fine,p,e,rise,face,tone,mat,barn,wood,detail,seed,clear
    pane(door?'oak':'glass',door?0x6e4934:0x334453,u,yy,.078,ww,h)
   }
  }
+ // Observed projections are independent of the fitted doorway and eave.
+ if(p.party)stacks=rowStacks[id]??[]
  if(skin){P.skin(skin.chimney?null:()=>true);fine.skin(null)}
  function chimney([u,r]){
    if(!inside(points,u,r))return

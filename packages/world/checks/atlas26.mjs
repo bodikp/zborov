@@ -205,6 +205,8 @@ try{
  // triangle by triangle. A row may lose overhang beyond a shared wall,
  // never a wall corner, a surveyed peak or an unrelated face.
  const parties=load(path.join(temp,'parties.json')),pairs=new Map()
+ const rowStacks=load(source+'terraces25.json')
+ for(const id of Object.keys(rowStacks))assert(parties[id],id+' stack outside terrace')
  let removed=0
  for(const [id,indices] of Object.entries(parties)){
    assert(soffits.has(id)&&!surveyHeights.has(id)&&!fronts[id]&&!assemblies[id],id)
@@ -217,7 +219,19 @@ try{
    assert(Math.abs(low(current)-low(prior)-lift)<.002,id+' changed gutter height')
    assert.deepEqual(new Set(current.map(f=>f[0])),new Set(prior.map(f=>f[0])),id)
    const other=p=>p.faces.filter(f=>f[0]!=='plain'&&!roofFaces(p).includes(f))
-   assert.deepEqual(other(now),other(old),id)
+   const extra=other(now)
+   for(const [x,z] of rowStacks[id]??[]){
+     const centre=([,,,r])=>Math.hypot(...[0,1].map(i=>r.reduce((sum,p)=>sum+p[i],0)/4-[x,z][i]))
+     for(const material of ['wall','stone']){
+       // The survey export keeps the top and bottom of each block.
+       for(let j=0;j<2;j++){
+         const index=extra.findIndex(f=>f[0]===material&&centre(f)<.001)
+         assert(index>=0,id+' missing roof projection '+material)
+         extra.splice(index,1)
+       }
+     }
+   }
+   assert.deepEqual(extra,other(old),id)
    const verts=current.flatMap(f=>f[3])
    let expected=prior.map(f=>f[3].slice(0,3))
    for(const i of indices){

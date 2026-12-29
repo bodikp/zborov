@@ -14,6 +14,12 @@ export function doubleGlazed({year,parts}){
   return year===2026&&(parts.doubleGlazed??(parts.frame!=='six-light'));
 }
 
+export function inferredWallTone(id,year,wall){
+  const old=year===1955;
+  const palette=old?[0xe7dcc2,0xd3cdb3,0xece3d2]:[0xeee0c9,0xdcb87d,0xe8ccb0,0xd9d6c8,0xe9bd9e,0xf3ebde];
+  return wall==='joinery'?0x865e40:palette[Math.floor(sample(id,'paint')*palette.length)];
+}
+
 const entries=['narrow','split','toplight'];
 export function entryStyle(id,parts){
   if(parts.entryStyle)return parts.entryStyle;
@@ -87,9 +93,7 @@ export function resolveHouse({template,width,depth},{id='study',year,changes=[],
     p.surround=inferredSurround(id);
     origin.surround='inferred/finish';
   }
-  const old=model.year===1955;
-  const palette=old?[0xe7dcc2,0xd3cdb3,0xece3d2]:[0xeee0c9,0xdcb87d,0xe8ccb0,0xd9d6c8,0xe9bd9e,0xf3ebde];
-  const wallTone=p.wall==='joinery'?0x865e40:palette[Math.floor(sample(id,'paint')*palette.length)];
+  const wallTone=inferredWallTone(id,model.year,p.wall);
   const roofTone={standing:0x888b89,shake:0x746452,ribbed:0x867f78,clay:0xa2503b}[p.material];
   origin.tone=sampledTone==null?'inferred/palette':'roof25/'+id;
   origin.wallTone='inferred/palette';

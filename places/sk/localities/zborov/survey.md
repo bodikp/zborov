@@ -73,6 +73,12 @@ The key is the principal building in [ridges25.json](geo/ridges25.json). Its two
 
 The `stacks` field gives likely chimney centres in survey metres by supporting building. Compact roof features with elongated shadows informed these 25 positions. A vent or other projection may look similar. The widths, heights and finishes are inferred. A mapping unit alone does not warrant a separate chimney. The older ridge offset constraint still applies, so some seams differ from the photograph, especially at SNP 8. I left uncertain roof breaks separate, including the offset wing at Osloboditeľov 5 and the end section at SNP 14.
 
+## Low terraces in the 2026 world
+
+[terraces25.json](geo/terraces25.json) gives inferred stack centres in survey metres by supporting roof. I reviewed the nine rows on Zákutie and Krátky rad in the registered 15 cm orthophoto (MP-167, Ortofotomozaika SR 2025 © GKÚ Bratislava, NLC, CC BY 4.0). With each row rotated so easting increases to the right, I marked compact features with short oblique shadows beside the ridge. I left out the thin lines running down entire slopes and indistinct marks. Some bays on Krátky rad have alternating light and dark caps. There are eight likely projections along each seven-bay strip there.
+
+The 69 positions on 66 roof records interpret a repeating pattern. I used a common transverse offset per row and kept the centres at least 0.55 m from the nominal gable ends for flashing. This shifts some positions by up to about half a metre. The supporting ID near a dividing wall is a modelling choice. The map gives no evidence of flue ownership, precise height, purpose or wall finish. The model reuses the generic capped stack and the inferred residential plaster palette.
+
 ## South frontage of Námestie Čsl. Arm.
 
 [Six wall layouts](geo/fronts24.json) interpret seven registered [Panoramax frames](../../../../evidence/collections/zborov/images/panoramax.json) by czecko, 24 August 2024, CC BY-SA 4.0. The sequence approaches the crossing from the east. The bend, the junction with the side lane, the break between roofs, the taller gable and the lower western end locate the row against MP-167. Camera positions describe the road. Attribution of each stretch to a mapped number is an interpretation. The images do not show address numbers clearly enough to prove the divisions or confirm later repairs.
