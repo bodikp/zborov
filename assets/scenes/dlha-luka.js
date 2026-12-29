@@ -16,7 +16,7 @@ import {chooseFamily,resolveHouse} from '../architecture/resolve.js';
 import {buildAnna} from '../architecture/dlha-luka.js';
 import {treePlacement} from '../vegetation/tree-placement.js';
 import {treeLayer} from '../vegetation/tree-layer.js';
-import {grade,clearance,bridge,deckHeight,approachHeight,distance} from '../../packages/world/dlha-luka.js';
+import {route,grade,clearance,bridge,deckHeight,approachHeight,distance} from '../../packages/world/dlha-luka.js';
 import survey from '../../places/sk/localities/dlha-luka/survey.json' with {type:'json'};
 import scene from '../../scenes/locations/dlha-luka/kostolna/2026/scene.json' with {type:'json'};
 
@@ -24,7 +24,7 @@ const frame=(X,Z,yaw,Y=grade(X,Z))=>{
   const c=Math.cos(yaw),s=Math.sin(yaw);
   return (x,y,z)=>[X+x*c+z*s,Y+y,Z-x*s+z*c];
 };
-const ground=(x,y,z)=>[x,grade(x,z)+y,z];
+const drape=height=>(x,y,z)=>[x,height(x,z)+y,z];
 const seed=i=>Math.abs(Math.sin(i*135.13+2.7)*6147.3)%1;
 
 export function property(lot){
@@ -52,8 +52,7 @@ function terrain(group,library){
   const points=mesh.attributes.position,colors=[],color=new T.Color();
   for(let i=0;i<points.count;i++){
     const x=xs[i%xs.length],z=zs[Math.floor(i/xs.length)],h=grade(x,z);
-    const outside=Math.max(Math.abs(x-40)-188,Math.abs(z+10)-188,0);
-    points.setXYZ(i,x,h-.075-Math.min(.32,outside*.005),z);
+    points.setXYZ(i,x,h,z);
     color.set(h>18?0x526d3c:0x708844).multiplyScalar(.86+.06*Math.cos(.08*x+.05*z)+.05*Math.sin(.061*z)+.025*Math.cos(.17*z-.13*x));
     colors.push(...color.toArray());
   }
@@ -66,7 +65,7 @@ function terrain(group,library){
   library?.apply(grass,'verge');
   grass.receiveShadow=true;group.add(grass);
   // Invert the fine grid and its coarser outer ring before sampling the
-  // emitted triangles. Root elevations include the offset below paving.
+  // emitted triangles. All draped geometry must use the same diagonal.
   const index=d=>Math.sign(d)*(Math.min(188,Math.abs(d))/2+Math.max(0,Math.abs(d)-188)/38);
   return (x,z)=>{
     const u=index(x-40)+192,v=index(z+10)+157,i=Math.floor(u),j=Math.floor(v);
@@ -77,7 +76,8 @@ function terrain(group,library){
   };
 }
 
-export function plotPlans(){
+export function plotPlans(height=grade){
+  const ground=drape(height);
   const nearby=survey.lots.filter(({at:[x,z]})=>x>-80&&x<205&&z>-140&&z<76);
   const inside=(x,z,r)=>nearby.some(({at:[u,v],width,depth,yaw})=>{
     const a=Math.cos(yaw),b=Math.sin(yaw);
@@ -89,6 +89,7 @@ export function plotPlans(){
 }
 
 function streets(batch,plots,detail,height){
+  const ground=drape(height);
   const margins=[],paved=[];
   let bankHeight;
   const {quad,box}=toolsFor(batch,ground);
@@ -145,18 +146,24 @@ function streets(batch,plots,detail,height){
       for(const [line,[end,level]] of [[points.slice(0,start+1),sections[0]],[points.slice(start+1),sections.at(-1)]]){
         const join=toolsFor(batch,(x,y,z)=>{
           const t=Math.min(1,Math.abs(z-end)/8);
-          return [x,level+(grade(x,z)+y-level)*t,z];
+          return [x,level+(height(x,z)+y-level)*t,z];
         });
         strip(line,width,.066,0x536854,0,'basinWater',join.quad);
       }
       bankHeight=channel(batch,sections.map(([z,y,r])=>[centre(z),z,y,r]),height);
     }else if(kind==='footway'){
-      if(id==='1468574906')continue;
+      if(id==='1468574906'){
+        // The painted crossing spans the carriageway. Continue its mapped
+        // western leg across the verge to the Hlavná pavement.
+        const [x,z]=points[1],[u,v]=points[2],t=3.6/Math.hypot(u-x,v-z);
+        strip([[x+t*(u-x),z+t*(v-z)],points[2]],width,.094,0xb3b0a3,0,'paving');
+        continue;
+      }
       if(id==='1500251589'){
         // The first leg is part of the wider church forecourt below.
         strip(points.slice(1),width,.094,0xb3b0a3,0,'paving');
       }else if(id==='1447721672'||id==='1447721674'){
-        const ramp=toolsFor(batch,(x,y,z)=>[x,approachHeight(x,z),z]);
+        const ramp=toolsFor(batch,(x,y,z)=>[x,approachHeight(x,z,height),z]);
         strip(points,width,0,0xb3b0a3,0,'paving',ramp.quad,id==='1447721672'?points[0]:points.at(-1));
       }else strip(points,width,.094,0xb3b0a3,0,'paving');
     }else{
@@ -183,7 +190,7 @@ function streets(batch,plots,detail,height){
     return [X,deckHeight(X)+j,v+d*Math.sin(a)+k*Math.cos(a)];
   }),len,2.34);
   batch.part('4842294299');
-  stopMarker(local(batch,frame(133.3,14,.83)));
+  stopMarker(local(batch,frame(133.3,14,.83,height(133.3,14))));
   strip([[133.5,13.3],[133.9,17.5]],1.36,.089,0xafa794,0,'paving');
   // Leave the pavement outside the boundary. Both gate wings turn
   // away from the opening to follow the edges visible from above.
@@ -218,14 +225,14 @@ function streets(batch,plots,detail,height){
   batch.part('utility');
   utilityLine(batch,frontage.poles,ground,9.3);
   batch.part(frontage.shelter.node);
-  shelter(local(batch,frame(...frontage.shelter.at,frontage.shelter.yaw)));
+  shelter(local(batch,frame(...frontage.shelter.at,frontage.shelter.yaw,height(...frontage.shelter.at))));
   batch.part('spring-path');
   strip(frontage.springPath,1.54,.097,0xb6a794,0,'paving');
   for(const s of [-1,1]){
     for(let j=0;j<3;j++){
       const x=133.2+j*1.08+s*1.47,z=-568.4+j*4.38;
       const id='spring-hedge/'+s+'/'+j;
-      detail.add(x,grade(x,z),z,b=>{
+      detail.add(x,height(x,z),z,b=>{
         b.part(id);
         gardenShrub(local(b,(i,y,k)=>ground(x+.24*i-.971*k,y-.09,z+.971*i+.24*k)),
           id,'hedge',{width:4.46,height:.67,depth:.91});
@@ -237,7 +244,7 @@ function streets(batch,plots,detail,height){
       if(seed(j*52+s)<(s>0?.48:.13))continue;
       if(clearance(x,z)<4)continue;
       const id='bank/'+s+'/'+j;
-      detail.add(x,grade(x,z),z,b=>{
+      detail.add(x,height(x,z),z,b=>{
         b.part(id);
         gardenShrub(local(b,(i,y,k)=>[x+k,bankHeight(x+k,z+i)+y,z+i]),id,j%3?'loose':'bank',
           {width:2.6+2.4*seed(j),height:.56+1.15*seed(35+j+s),depth:1.95});
@@ -277,12 +284,54 @@ export function* properties(){
   }
 }
 
+// Only the static street batch contains the mapped public surfaces.
+// Bin its triangles along the route. The walker checks the corridor first,
+// so a query cannot open a private drive or leave the bridge over water.
+function streetSurface(meshes,height){
+  const cells=new Map(),size=5;
+  const key=(i,j)=>i+1024*j;
+  const ray=new T.Ray(new T.Vector3(),new T.Vector3(0,-1,0)),hit=new T.Vector3();
+  const surfaces=new Set([...survey.ways.map(w=>w.id),'church-court','4842294299']);
+  const xs=route.map(p=>p[0]),zs=route.map(p=>p[1]);
+  const x0=Math.min(...xs)-7,x1=Math.max(...xs)+7,z0=Math.min(...zs)-7,z1=Math.max(...zs)+7;
+  for(const mesh of meshes){
+    if(!/ · (asphalt|stripe|paving|court|plain)$/.test(mesh.name))continue;
+    const {attributes:{position},index}=mesh.geometry;
+    const vertex=i=>new T.Vector3().fromBufferAttribute(position,index.getX(i));
+    const parts=mesh.geometry.userData.parts??[];
+    let part=-1;
+    for(let k=0;k<index.count;k+=3){
+      while(parts[part+1]?.first<=k/3)part++;
+      const id=parts[part]?.id;
+      if(!surfaces.has(id)||mesh.name.endsWith(' · plain')&&id!=='1468574906')continue;
+      const a=vertex(k),b=vertex(k+1),c=vertex(k+2);
+      const left=Math.floor(Math.min(a.x,b.x,c.x)/size),right=Math.floor(Math.max(a.x,b.x,c.x)/size);
+      const top=Math.floor(Math.min(a.z,b.z,c.z)/size),bottom=Math.floor(Math.max(a.z,b.z,c.z)/size);
+      if(right*size<x0||left*size>x1||bottom*size<z0||top*size>z1)continue;
+      for(let i=left;i<=right;i++)for(let j=top;j<=bottom;j++){
+        const id=key(i,j);
+        if(!cells.has(id))cells.set(id,clearance((i+.5)*size,(j+.5)*size)<size+2?[]:null);
+        cells.get(id)?.push([a,b,c]);
+      }
+    }
+  }
+  return (x,z)=>{
+    const base=height(x,z);
+    ray.origin.set(x,base+3,z);
+    let y=base;
+    for(const [a,b,c] of cells.get(key(Math.floor(x/size),Math.floor(z/size)))??[]){
+      if(ray.intersectTriangle(a,b,c,false,hit))y=Math.max(y,hit.y);
+    }
+    return y;
+  };
+}
+
 export function compose({textured=true}={}){
   const group=new T.Group(),batch=construction(),library=textured?finishLibrary():null;
-  const height=terrain(group,library);
+  const height=terrain(group,library),ground=drape(height);
   const finish=(b,g)=>b.finish(g,library,{label:'Dlhá Lúka'});
   const detail=architecturalDetail(group,construction,finish);
-  const {cover,margins,bankHeight}=streets(batch,plotPlans(),detail,height);
+  const {cover,margins,bankHeight}=streets(batch,plotPlans(height),detail,height);
   const groundCover={create:createGroundCover,parent:group,sample(x,z){
     // Let the shared bank mix follow the wet margin, including the
     // ground below the span. Leave the abutments and paved ends clear.
@@ -296,11 +345,11 @@ export function compose({textured=true}={}){
     return {height:height(x,z),cover:cover(x,z),cut:.67};
   }};
   const {x,z,yaw}=scene.instances[0].transform;
-  batch.part('anna');buildAnna(batch,frame(x,z,yaw));
+  batch.part('anna');buildAnna(batch,frame(x,z,yaw,height(x,z)));
   const entrances=new Map();
   for(const {lot,house,eave,pavilion} of properties()){
     const [u,v]=lot.at;
-    const point=frame(u,v,lot.yaw);
+    const point=frame(u,v,lot.yaw,height(u,v));
     if(pavilion){
       batch.part(lot.id);
       springPavilion(local(batch,point),frontage.spring);
@@ -308,9 +357,9 @@ export function compose({textured=true}={}){
     }
     const groundAt=(x,y,z)=>{
       const [a,b,c]=point(x,0,z);
-      return grade(a,c)-b;
+      return height(a,c)-b;
     };
-    detail.add(u,grade(u,v),v,b=>{
+    detail.add(u,height(u,v),v,b=>{
       b.part(lot.id);
       if(!house)return secondary(local(b,point),lot,eave);
       const {entrance}=buildHouse(b,house,{point,height:eave,floor:-2,grade:groundAt});
@@ -338,7 +387,9 @@ export function compose({textured=true}={}){
     for(let i=0;i<n;i++)quad('crossing',0xc4b9a6,pt(i,-.56),pt(i,.56),pt(i+1,.56),pt(i+1,-.56));
   }
   detail.seal();
+  const streetStart=group.children.length;
   finish(batch,group);
+  const walkingHeight=streetSurface(group.children.slice(streetStart),height);
   const water=textured?mineralSurfaces():null;
   if(water){
     const streams=group.children.filter(o=>o.name.endsWith(' · basinWater'));
@@ -355,5 +406,5 @@ export function compose({textured=true}={}){
     if(!focuses.has(key))focuses.set(key,{centre:[x,grade(x,z),z],radius:65});
     return focuses.get(key);
   }
-  return {group,detail,shadowFocus,margins,groundCover,trees,createTrees:refresh=>treeLayer(trees,refresh),parts:{},dispose(){group.traverse(m=>{m.geometry?.dispose();m.material?.dispose()});water?.dispose();library?.dispose?.()}};
+  return {group,detail,shadowFocus,walkingHeight,margins,groundCover,trees,createTrees:refresh=>treeLayer(trees,refresh),parts:{},dispose(){group.traverse(m=>{m.geometry?.dispose();m.material?.dispose()});water?.dispose();library?.dispose?.()}};
 }

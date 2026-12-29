@@ -6,7 +6,8 @@ import {walker,route,grade,support,deckHeight,bridge,distance} from '../packages
 import {compose,property,properties,plotPlans} from '../assets/scenes/dlha-luka.js';
 import frontage from '../places/sk/localities/dlha-luka/frontage.json' with {type:'json'};
 import survey from '../places/sk/localities/dlha-luka/survey.json' with {type:'json'};
-import {Raycaster,Vector3,PerspectiveCamera} from 'three';
+import {MeshBVH} from 'three-mesh-bvh';
+import {Ray,DoubleSide,Raycaster,Vector3,PerspectiveCamera} from 'three';
 
 const world=resolveWorld('sk.dlha-luka@2026');
 test('Dlhá Lúka keeps one independent walk and one dedicated church',()=>{
@@ -23,7 +24,7 @@ test('Dlhá Lúka keeps one independent walk and one dedicated church',()=>{
 });
 
 test('Both directions stay on the public path. Each stop stands on its rendered support.',()=>{
-  const body=walker(),model=compose({textured:false});
+  const model=compose({textured:false}),body=walker(model.walkingHeight);
   const camera=new PerspectiveCamera();
   const ids=()=>new Set(model.group.children.filter(o=>o.isGroup).flatMap(g=>
     g.children.flatMap(o=>o.geometry.userData.parts?.map(p=>p.id)??[])));
@@ -36,10 +37,33 @@ test('Both directions stay on the public path. Each stop stands on its rendered 
   model.group.updateMatrixWorld();
   for(const {at:[x,z],id} of world.routes[0].stops){
     assert(body.place(x,z),id);
-    const y=support(x,z);
+    const y=model.walkingHeight(x,z);
     const ray=new Raycaster(new Vector3(x,y+.42,z),new Vector3(0,-1,0),0,.6);
     const hit=ray.intersectObject(model.group)[0];
-    assert(hit&&Math.abs(hit.point.y-y)<.115,id+' '+hit?.point.y+' vs '+y);
+    assert(hit&&Math.abs(hit.point.y-y)<.002,id+' '+hit?.point.y+' vs '+y);
+  }
+  // Compare against the actual terrain and street meshes independently
+  // of the grid interpolation and the visitor's spatial index.
+  const down=new Ray(new Vector3(),new Vector3(0,-1,0));
+  const tree=o=>new MeshBVH(o.geometry,{indirect:true});
+  const ground=tree(model.group.children[0]);
+  assert.equal(model.margins.length,135);
+  for(const {id,point} of model.margins){
+    const [x,y,z]=point(0,0,0);
+    down.origin.set(x,y+2,z);
+    assert(Math.abs(ground.raycastFirst(down,DoubleSide)?.point.y-y)<.001,id);
+  }
+  const ways=new Set(survey.ways.map(w=>w.id).concat('church-court'));
+  const roads=model.group.children.filter(o=>/ · (asphalt|paving|court|stripe|plain)$/.test(o.name)
+    &&o.geometry.userData.parts?.some(p=>ways.has(p.id))).map(tree);
+  for(let i=1;i<route.length;i++){
+    const [a,b]=route[i-1],[c,d]=route[i],n=Math.ceil(Math.hypot(c-a,d-b)*4);
+    for(let j=0;j<n;j++){
+      const x=a+(c-a)*j/n,z=b+(d-b)*j/n,y=model.walkingHeight(x,z);
+      down.origin.set(x,y+1,z);
+      const top=Math.max(...roads.map(r=>r.raycastFirst(down,DoubleSide)?.point.y??-Infinity));
+      assert(Math.abs(top-y)<.002,'street support '+[x,z,y,top]);
+    }
   }
   // Sample joins and both sides of the navigable deck, including
   // the first paving slab beyond each abutment.
@@ -50,10 +74,10 @@ test('Both directions stay on the public path. Each stop stands on its rendered 
       const i=route.findIndex(([u])=>u<x);
       const [a,b]=route[i-1],[c,d]=route[i];
       const z=b+(x-a)*(d-b)/(c-a)+offset;
-      const y=support(x,z);
+      const y=model.walkingHeight(x,z);
       const ray=new Raycaster(new Vector3(x,y+.2,z),new Vector3(0,-1,0),0,.4);
       const hit=ray.intersectObjects(underfoot)[0];
-      assert(hit&&Math.abs(hit.point.y-y)<.045,'bridge step '+[x,z,y,hit?.point.y]);
+      assert(hit&&Math.abs(hit.point.y-y)<.002,'bridge step '+[x,z,y,hit?.point.y]);
     }
   }
   for(const [x,z] of bridge)assert(Math.abs(support(x-.01,z)-support(x+.01,z))<.005);
@@ -72,7 +96,7 @@ test('Both directions stay on the public path. Each stop stands on its rendered 
   model.group.traverse(o=>{if(o.name.startsWith('Dlhá Lúka ·'))solids.push(o)});
   assert(solids.length);
   for(let i=1;i<route.length;i++)for(const height of [.4,1.55]){
-    const point=([x,z])=>new Vector3(x,support(x,z)+height,z);
+    const point=([x,z])=>new Vector3(x,model.walkingHeight(x,z)+height,z);
     const start=point(route[i-1]),end=point(route[i]);
     const ray=new Raycaster(start,end.clone().sub(start).normalize(),0,start.distanceTo(end));
     assert.equal(ray.intersectObjects(solids).length,0,'blocked segment '+i);
@@ -86,7 +110,7 @@ test('Both directions stay on the public path. Each stop stands on its rendered 
       body.move((x-a)/steps,(z-b)/steps);
       const [u,h,v]=body.eye;
       assert(Math.abs(h-y)<.16,'step at '+[u,v]+' of '+(h-y));
-      assert.equal(h,support(u,v)+1.62);
+      assert.equal(h,model.walkingHeight(u,v)+1.62);
     }
     assert(Math.hypot(body.eye[0]-x,body.eye[2]-z)<.001,'obstruction at '+[x,z]);
   }
