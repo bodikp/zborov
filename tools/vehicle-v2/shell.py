@@ -42,7 +42,7 @@ black = finish('seal',(.002,.0025,.003),.32)
 rubber = finish('tyre',(.0042,.0038,.003),.76)
 alloy = finish('alloy',(.17,.155,.134),.33,.61)
 smoke = finish('headlight blank',(.082,.089,.1),.15,.45)
-red = finish('tail reflector',(.48,.002,.003),.117,.24)
+red = finish('tail reflector',(.19,.0008,.004),.083,.41)
 
 
 def patch(name, rows, normal, mat=white, mirror=True, level=2, loop=False, adjust=True):
@@ -303,20 +303,8 @@ def lamp(net):
         cover = a.copy()
         cover[1:-1,1:-1] += [.006,0,.004]
         patch('Lens surface',cover+inward*side*.023,[1-2*side,0,1-2*side],lens)
-    # Stamped carrier behind the indicator, bridging the two reflector cups.
-    satin = finish('silver carrier',(.65,.66,.68),.32,.79)
-    patch('Indicator cradle',[[(x+d,y+h,z+d*.5) for d,h in
-                               [(-.017,.023),(.002,.022),(.004,.012),(-.002,-.015),
-                                (.005,-.026),(.005,-.029),(-.019,-.034)]]
-                              for x,y,z in [(1.743,.745,.632),(1.758,.741,.624),
-                                            (1.785,.735,.592),(1.836,.714,.537),(1.877,.699,.493)]],
-          [1,0,1],satin)
-    turn = (1.822,.724,.584)
-    for i in range(7):
-        r = .0047*(i+1)
-        revolve('Indicator rib',turn,.52,[(r-.002,.004),(r,.007),(r+.002,.004)],lens,segments=24)
     for centre,r,angle in [((1.748,.707,.67),.068,.116),((1.916,.671,.509),.047,.095),
-                           (turn,.034,.52)]:
+                           ((1.811,.744,.594),.032,.51)]:
         revolve('Reflector sleeve',centre,angle,[(r+.002,.001),(r+.003,-.004),(r+.004,-.049),(r-.004,-.059)],chrome)
         revolve('Reflector',centre,angle,[(r*t,r*(t*t-1)*.414) for t in [.01,.18,.34,.52,.69,.84,.94,1]],
                 reflector,segments=17,level=0)
@@ -409,7 +397,7 @@ def nose():
         r[-1] = (r[-1,0],shoulder(r[-1,0]),width(r[-1,0]))
         rows.append(r)
     patch('Bonnet and shoulder',rows+[brow],[0,1,0])
-    patch('Bonnet leading edge',[[np.array(v)+[dx,dy,0] for v in brow[:7]]
+    patch('Bonnet leading edge',[[np.array(v)+[dx,dy,0] for v in brow[:8]]
                                   for dx,dy in [(-.008,.001),(.002,.001),(.004,-.005),(-.009,-.008)]],[1,0,0],black)
     mid = [(2.083,.65,0),(2.076,.65,.18),(2.05,.65,.355),(2.037,.647,.417),
            (1.957,.671,.536),(1.876,.691,.641),(1.761,.711,.73),
@@ -447,10 +435,6 @@ def nose():
             x,y,z=curve[i]
             curve[i]=(x+dist,y,z+dist*.39)
     patch('Bumper', [heel,crown,rim],[1,0,.5])
-    patch('Bumper return',[heel[5:9],np.array(heel[5:9])+[-.008,.002,-.002],
-                            np.array(heel[5:9])+[-.022,.006,-.008]],[1,1,1],graphite)
-    patch('Wing return',[[row[7],np.array(row[7])+[.003,0,-.005],
-                          np.array(row[7])+[.007,-.006,-.014]] for row in curves],[1,0,1],graphite)
     # Rounded side termination with a rolled paint return into the intake.
     upper_end,lower_end = np.array(rim[6:]),np.array(lower[6:])
     end_rows = []
@@ -489,9 +473,9 @@ def stern(edge):
         taper = np.clip((h-.68)/.12,0,1)
         hatch.append([(centre,h,0),(centre+.011+.006*taper,h,.392),(centre+.074+.065*taper,h,.71),point])
     patch('Tailgate',hatch,[-1,0,.25])
-    ruby = finish('red acrylic',(.27,.001,.002),.088,.21)
+    ruby = finish('red acrylic',(.14,.0007,.005),.076,.32)
     dark_red = finish('lamp gasket',(.025,.001,.002),.173,.22)
-    clear = finish('reverse diffuser',(.195,.18,.166),.114,.59)
+    clear = finish('reverse diffuser',(.123,.089,.071),.089,.74)
     # Sample the evaluated body in local radial coordinates. Use the same
     # surface for the lens, gasket and optics so the bowls cannot stand proud.
     from mathutils.bvhtree import BVHTree
@@ -505,16 +489,18 @@ def stern(edge):
         hit = min((p for p in hits if p[0] is not None),key=lambda v:v[3])
         v = hit[0]+n*d
         return np.array([v.x,v.z,-v.y])
-    angles = [.045,.093,.172,.34,.465,.56,.713,.932,1.13,1.24,1.292,1.31]
-    # Measured in metres above the ground, around the wrap of the rear corner.
-    upper = [.882,.933,.958,.971,.979,.981,.987,.99,.978,.947,.902,.862]
-    lower = [.858,.832,.82,.817,.815,.813,.812,.811,.816,.822,.828,.843]
+    # E04u backprojected rails (trace_tail.py), spaced by radial angle.
+    angles = np.linspace(-.012,1.251,81)
     def row(heights,d):
         return np.array([surface(t,h,d) for t,h in zip(angles,heights)])
-    split = [.862,.859,.858,.858,.859,.86,.861,.86,.859,.858,.856,.852]
-    old = angles
-    angles = np.r_[*[np.linspace(a,b,5,endpoint=False) for a,b in zip(old,old[1:])],old[-1]]
-    top,seam,bottom = [np.interp(angles,old,rail) for rail in (upper,split,lower)]
+    def rail(points):
+        return np.interp(angles,*zip(*points))
+    top = rail([(-.012,.861),(-.003,.894),(.032,.929),(.11,.949),(.277,.963),(.513,.976),
+                (.751,.99),(.975,.998),(1.05,.989),(1.128,.962),(1.182,.924),(1.251,.867)])
+    seam = rail([(-.012,.855),(.08,.853),(.262,.854),(.461,.851),(.69,.852),(.874,.853),
+                 (1.055,.859),(1.251,.865)])
+    bottom = rail([(-.012,.853),(.024,.834),(.116,.813),(.238,.809),(.44,.807),(.687,.804),
+                   (.895,.805),(1.072,.809),(1.216,.813),(1.251,.827)])
     upper,divide,foot = row(top,.006),row(seam,.009),row(bottom,.006)
     facing = np.array([[-math.cos(t),0,math.sin(t)] for t in angles])
     normal = [-1,0,.66]
@@ -526,7 +512,7 @@ def stern(edge):
         net = [u]+[row((1-f)*lo+f*hi,.009+.002*math.sin(math.pi*f)) for f in [.2,.4,.6,.8]]+[v]
         patch(name,net,normal,mat,adjust=False,level=1)
         for r in [u,v]:
-            patch(name+' edge',[r+facing*.001+[0,.004,0],r+facing*.002,r+facing*.001-[0,.004,0]],
+            patch(name+' edge',[r+facing*.001+[0,.002,0],r+facing*.002,r+facing*.001-[0,.002,0]],
                   normal,dark_red,adjust=False)
     for start in [0,-1]:
         line = [upper[start],(upper[start]+divide[start])*.5+facing[start]*.004,divide[start],foot[start]]
@@ -540,18 +526,18 @@ def stern(edge):
             raise ValueError((t,h))
         v=hit+n*depth
         return (v.x,v.z,-v.y)
-    for t,h,r in [(.313,.912,.043),(.803,.92,.056)]:
-        for f in [.31,.45,.66,.8,.89,.98]:
+    for t,h,r in [(.258,.904,.043),(.812,.92,.056)]:
+        for f in [.33,.8,.91]:
             patch('Tail flute',[[optic(t+(f*r+b)*math.cos(a)/.48,h+(f*r+b)*math.sin(a),d)
                                  for a in np.arange(36)*math.tau/36]
-                                for b,d in [(-.002,.0002),(0,.0011),(.002,.0002)]],
+                                for b,d in [(-.001,.0002),(0,.0008),(.001,.0002)]],
                   normal,red,level=0,loop=True,adjust=False)
     for i in range(3,len(angles)-2):
         base = [(rail[i-1]+rail[i])*.5 for rail in (divide,foot)]
         n = (facing[i-1]+facing[i])*.5
         patch('Prism',[[p+n*.002,p+n*.004,p+n*.002+[.001,0,.002]] for p in base],
               normal,chrome,level=0,adjust=False)
-    path = [upper[20],(upper[20]+divide[20])*.5+.006*facing[20],divide[20],foot[20]]
+    path = [upper[33],(upper[33]+divide[30])*.5+.006*facing[32],divide[30],foot[29]]
     patch('Lens division',[np.array(path)+[-.004,0,z] for z in [-.007,.007]],normal,dark_red,adjust=False)
     patch('Centre brake light',[[(-1.654,1.418,0),(-1.654,1.418,.135),(-1.65,1.409,.189)],
                                  [(-1.664,1.407,0),(-1.664,1.407,.162),(-1.657,1.401,.195)],

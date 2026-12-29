@@ -15,6 +15,8 @@ parser.add_argument("output", type=Path)
 choice = parser.add_mutually_exclusive_group(required=True)
 choice.add_argument("--camera", help="Asset-local camera ID from cameras.json")
 choice.add_argument("--frame", choices=["ro", "victoria", "side", "rear", "front", "rejha"], help="Legacy single-pose file")
+parser.add_argument("--stripes",type=float,metavar="ANGLE",
+                    help="Inspection only. Show reflected bands on enamel, rotated in degrees")
 parser.add_argument("--inspection", nargs="*", metavar="ID",
                     help="Render synthetic orbit cameras in one session, beginning with --camera")
 parser.add_argument("--native",action="store_true",help="Use the original image pixel grid")
@@ -81,6 +83,38 @@ tree.links.new(env.outputs[0], tree.nodes["Background"].inputs[0])
 tree.nodes["Background"].inputs[1].default_value = .731
 
 bpy.ops.import_scene.gltf(filepath=str(args.model.resolve()))
+if args.stripes is not None:
+    if args.inspection is None or args.paint:
+        parser.error("Stripes require synthetic inspection cameras and no paint override")
+    # Analytic zebra inspection. The world-space reflection vector changes
+    # with the orbit camera. Camera-only emission keeps other lighting intact.
+    mat = bpy.data.materials["enamel"]
+    nt = mat.node_tree
+    def node(kind):
+        return nt.nodes.new("ShaderNode"+kind)
+    theta = math.radians(args.stripes)
+    dot = node("VectorMath")
+    dot.operation = 'DOT_PRODUCT'
+    dot.inputs[1].default_value = (0,math.sin(theta),math.cos(theta))
+    nt.links.new(node("TexCoord").outputs["Reflection"],dot.inputs[0])
+    previous = dot.outputs["Value"]
+    for operation,value in [('MULTIPLY',31.416),('SINE',0),('GREATER_THAN',.12),('MULTIPLY_ADD',.32)]:
+        op = node("Math")
+        op.operation = operation
+        op.inputs[1].default_value = value
+        if operation == 'MULTIPLY_ADD':
+            op.inputs[2].default_value = .008
+        nt.links.new(previous,op.inputs[0])
+        previous = op.outputs[0]
+    emission = node("Emission")
+    nt.links.new(previous,emission.inputs[0])
+    mix = node("MixShader")
+    output = next(n for n in nt.nodes if n.type=='OUTPUT_MATERIAL' and n.is_active_output)
+    surface = output.inputs["Surface"]
+    nt.links.new(node("LightPath").outputs["Is Camera Ray"],mix.inputs[0])
+    nt.links.new(surface.links[0].from_socket,mix.inputs[1])
+    nt.links.new(emission.outputs[0],mix.inputs[2])
+    nt.links.new(mix.outputs[0],surface)
 if args.paint:
     color=bytes.fromhex(args.paint.lstrip('#'))
     if len(color)!=3: parser.error('Expected six hex digits')

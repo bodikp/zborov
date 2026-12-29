@@ -223,3 +223,19 @@ E04q Z fails visibly. White paint breaks through the outer third of the near len
 E04r AA near lamp 38.278 and combined 27.325. White lip corrected, but the main bowl still shows an overlap from the new bridge. E04o remains the stronger native control.
 
 E04s AB check via blender -b /tmp/ab/golf.blend -t 1 --python-exit-code 1 -P tools/vehicle-v2/clearance.py. Z had 37 red and 18 clear vertices behind the paint. AB has none, with 1221 vertices sampled per part on the right, 3.09–10.91 mm above paint. This only samples vertices on a mirrored mesh. Rerendered the side, low rear and direct rear. Rear Lab camera shared error 27.110, over 80 count 19690. Rear crop [236,222,450,310) at 850 × 568 MAE V 36.346 / Z 45.175 / AB 36.407. Geometry improved, colour still off. Motion and pixel suites passed. AB rig passes 721 samples, 75 batches and 389156 triangles. Scene performance is unverified.
+
+## E04t · Reduce excess red and lens glare
+
+In the E04s crop the red lens averages RGB 159/26/18 versus 122/24/30, flutes 189/43/30 versus 146/13/22. The clear diffuser reads 104/105/111 versus 93/73/73. Test darker acrylic and a smoked diffuser, narrower gasket and less conspicuous fluting. On the front replace the bridge intruding into the main reflector with a short cylindrical fluted sleeve.
+
+## E03h · Reflected stripe inspection
+
+Use --stripes 0 with synthetic orbit cameras. Project periodic bands from the world-space reflection direction only for direct camera rays on enamel. Look for discontinuities away from real panel edges. These diagnostic frames are excluded from photometric scoring.
+
+E04t AC rear crop drops to 34.717. Front sleeve regresses the near-lamp result to 39.202. Restore V optics as a control, retaining the new fender seam. The reflected bands show a sudden kink at the front of the arch and a nearly flat central door area.
+
+## E04u · Rear contour fit
+
+Use trace_tail.py in Blender on the AC cage with -- cameras2.json. Backproject the original fit photo's lens and split lines onto the evaluated shell. Estimate lens offset of 9 mm. Test a regularized radial section through these coordinates. This consumes no new validation images. Use rear_corner.py and repeat the low rear and side inspection.
+
+E04u AD rear crop MAE 27.554. Zero buried vertices out of 3542 red and clear samples. [Side, direct rear, low left](comparisons/E04u-check.jpg) have no protruding discs or white paint breaking through. The corner is still angular at its outboard tip and clear strip uniformly grey. Rerun with python tools/vehicle-v2/rear_corner.py golf2.jpg /tmp/comparison.jpg AD=/tmp/ad/rear.png. Reproduce E03h by adding --stripes 0 and using three samples in the inspection sequence.

@@ -75,3 +75,11 @@ The fixed mask includes missed car pixels. Neither result beats the earlier cont
 [Closed orbit](comparisons/E06e-orbit.jpg) and [open access](comparisons/E06e-access.jpg) use Cycles at 800 × 500, four samples, guided OIDN and the E04o environment. Eight 45° increments at 10° elevation are followed by two 44° obliques, an 88° top view and a 1° rear view. No matched photo or score applies. X precedes the optical changes in E04p. The open views use the runtime rig at full travel. Inspect panel backs and jambs before accepting the moving version. The grey ground ends at the HDR panorama, which accounts for the horizontal background edge.
 
 [AB rear photo, Cycles and errors](comparisons/E04s-rear.jpg) uses the E04o setup at 850 × 568. The rear lens is now seated, but the concentric red features are too bright and the clear strip lacks contrast.
+
+### E04u · Projected lamp
+
+[Crop evolution and errors](comparisons/E04u-lamp.jpg) · [Rear and masks](comparisons/E04u-rear.jpg) · [AC reflection inspection](comparisons/E03h-stripes.jpg)
+
+The near rear lamp crop dropped from 36.35 to 27.55 on a 0–255 scale. The full rear view has 259685 shared car pixels, MAE 26.426 and 18397 pixels above 80 at Lab size. E04s had 19690 above 80. This uses the fit photo. It establishes neither a held-out improvement nor a native-resolution win. The lower strip remains too uniform. The optical centre lacks bright points and depth. The front sleeve trial was rejected.
+
+The four reflection panels are inspection renders at 45°, 90°, 135° and 315° azimuth. They use a procedural stripe pattern for direct rays on the paint. No paint texture or projected photograph goes into the model.
