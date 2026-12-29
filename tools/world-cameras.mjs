@@ -154,6 +154,7 @@ export async function publishWorldCameras(out='dist'){
   for(const w of inventory){
     const place=places.find(p=>p.place===w.place);
     w.name=place?.name??w.place;
+    if(place?.home)w.module='compare-zborov.js';
     if(!w.rows.length)continue;
     for(const r of w.rows)if(r.asset){
       const {title,sk}=labels.get(r.asset);
@@ -162,17 +163,17 @@ export async function publishWorldCameras(out='dist'){
       if(!ref)throw Error('Missing public comparison '+r.key);
       (ref.worlds??=[]).push({world:w.key,name:w.name,era:w.era,key:r.key});
     }
-    if(place?.home){w.module='compare-zborov.js';continue}
+    if(place?.home)continue;
     const {defaults:{visitor}}=resolveWorld(w.key);
     w.module='compare-'+w.key.replace('@','-')+'.js';
     await build({stdin:{contents:`import {visit} from './${visitor}';
       import {streetPlanting} from './packages/world/landscape.js';
       import {streetView} from './packages/renderer/street-view.js';
-      export function mount(root,onLoss){
+      export function mount(root,onLoss,era,options){
         const canvas=document.createElement('canvas');
         root.append(canvas);
-        const engine=streetView(canvas,onLoss,visit,streetPlanting);
-        return {stand:engine.stand,daylight:engine.daylight};
+        const engine=streetView(canvas,onLoss,visit,streetPlanting,options);
+        return {stand:engine.stand,daylight:engine.daylight,ready:engine.ready};
       }`,resolveDir:process.cwd()},bundle:true,format:'esm',minify:true,
       outfile:join(out,w.module),target:'es2021'});
   }

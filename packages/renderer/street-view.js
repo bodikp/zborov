@@ -9,10 +9,10 @@ import {reflectiveFloor} from './reflective-floor.js';
 import {localReflection} from './probe.js';
 // All cameras share this one set of meshes. Update the static shadow map
 // only when a layer changes. An idle study has no animation loop.
-export function streetView(canvas,onLoss,options,planting){
+export function streetView(canvas,onLoss,options,planting,{full=false}={}){
   const {compose,centre,lights=[],sky=true,shadows,floor,haze=0,polar=.63}=options;
   const camera=new T.PerspectiveCamera(48,4/3,.075,800);
-  const view=worldView({canvas,camera,exposure:sky?1.06:1.16});
+  const view=worldView({canvas,camera,full,exposure:sky?1.06:1.16});
   const {renderer,scene,settings}=view;
   scene.background=new T.Color(0xc9d8df);
   if(haze)scene.fog=new T.FogExp2(0xcdd6db,haze);

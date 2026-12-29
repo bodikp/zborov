@@ -4,14 +4,24 @@ import * as T from 'three';
 import {createCanvas} from '@napi-rs/canvas';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
+import {parseArgs} from 'node:util';
 import {createHash} from 'node:crypto';
 import {softwareRenderer} from '../apps/asset-lab/software.js';
 import {applyView} from '../packages/renderer/shot.js';
 
-const [folder,place,match]=process.argv.slice(2);
-if(!folder||!place)throw Error('Usage: node tools/compare-assembly.mjs exports/before <place> [camera]');
+const {positionals:[folder,place,match],values}=parseArgs({allowPositionals:true,options:{
+  webgl:{type:'boolean'},full:{type:'boolean'},pose:{type:'string'},width:{type:'string'},height:{type:'string'},dist:{type:'string'}
+}});
+if(!folder||!place)throw Error('Usage: node tools/compare-assembly.mjs exports/before <place> [camera] [--webgl] [--full]');
+if(!/^[a-z0-9-]+(@[0-9]+)?$/.test(place))throw Error('Expected a place slug or place@era');
+if(!values.webgl&&(Object.keys(values).length||place.includes('@')))throw Error('Use --webgl for visitor options');
 const out=resolve(folder,place);
 mkdirSync(out,{recursive:true});
+if(values.webgl){
+  const {captureWorld}=await import('./capture-world.mjs');
+  await captureWorld(out,place,match,values);
+  process.exit(0);
+}
 globalThis.OffscreenCanvas=class{constructor(w,h){return createCanvas(w,h)}};
 globalThis.document={createElement:()=>createCanvas(16,16)};
 let width=640,height=400,reference;

@@ -29,9 +29,9 @@ export const views=[...tours.map((p,i)=>({name:p[0],pos:new V(...p[1]),target:ne
  let target=pos.clone().addScaledVector(dir,pos.length())
  return {pos,target,roll:r.roll,dir,fov:2*Math.atan(Math.tan(r.horizontalFov*rad/2)*r.height/r.width)/rad}
 })]
-export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>false,capture}={}){
+export async function init({layer,dragScene=()=>true,aimSpot,collectionOpen=()=>false,capture,full=false}={}){
  let root=document.querySelector('#viewport'),scene=new T.Scene(),camera=new T.PerspectiveCamera(45,1,.048,17000)
- const view=worldView({scene,camera,full:!!capture})
+ const view=worldView({scene,camera,full:full||!!capture})
  const {renderer:R,settings,metrics,stats,pipeline,small}=view
  const {software}=settings
  root.append(R.domElement);const el=R.domElement
