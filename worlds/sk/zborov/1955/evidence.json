@@ -1,6 +1,16 @@
 {
   "sources": [
     {
+      "id": "BK-006",
+      "use": "context",
+      "limits": "The preserved Frička house supports a broad hipped roof on a timber dwelling. Its museum state does not date a Zborov roof or establish a local frequency."
+    },
+    {
+      "id": "PH-01",
+      "use": "context",
+      "limits": "Zlaté, 1954. Pale timber walls and projecting skirts beneath boarded gables. No Zborov address, covering, roof pitch or prevalence is established."
+    },
+    {
       "id": "MP-073",
       "use": "support",
       "limits": "Earlier street alignment only. Verify individual structures separately."

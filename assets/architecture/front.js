@@ -237,7 +237,7 @@ export function elevation(batch,house,{point,length,eave,terrain=[0,0],role,clea
     for(const off of p.twin?[-.264,.264]:[0])
       overhangs.push({x:off*length,width:length*p.balcony,y:level-.065});
   }
-  if(front&&p.vent&&p.form!=='end'&&dx>2.4)pane('plain',iron,0,top-.32,.04,.4,.15);
+  if(front&&p.vent&&p.form!=='end'&&p.form!=='hip'&&dx>2.4)pane('plain',iron,0,top-.32,.04,.4,.15);
   if(front&&p.infill&&bays>=3){
     const centre=(index-bays/2)*dx;
     pane('limewash',0xddac86,centre,(base+top)/2,.025,dx*1.96,top-base);

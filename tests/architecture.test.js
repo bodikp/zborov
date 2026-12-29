@@ -589,3 +589,46 @@ test('a sloping wagon threshold beds both leaves and keeps the head level',()=>{
     assert(Math.max(...upper.map(p=>p[1]))-Math.min(...upper.map(p=>p[1]))<1e-6);
   }
 });
+
+test('a regional boarded gable closes at the rakes and leaves a recessed vent',()=>{
+  for(const [template,width,depth] of [['fricka',5,12],['fricka',8,17],['richvald',15,7]]){
+    const plan={template,width,depth},id='farm';
+    const change={from:1955,to:1955,source:'PH-01 analogue',values:{wall:'limewash',pitch:1.18,gableApron:true}};
+    const h=resolveHouse(plan,{id,year:1955,changes:[change]});
+    assert.equal(h.origin.wall,change.source);
+    assert.equal(h.origin.pitch,change.source);
+    const faces=[],doors=[],control=[];
+    const {rise}=buildHouse({quad:(m,c,...v)=>faces.push([m,v.slice(0,4)])},h,{height:3.6,onEntrance:o=>doors.push(o)});
+    buildHouse(construction(),resolveHouse(plan,{id,year:1955}),{height:3.6,onEntrance:o=>control.push(o)});
+    assert.deepEqual(doors,control);
+    const end=template==='fricka',r=(end?width:depth)/2+.37;
+    const facade=(end?depth:width)/2;
+    const loft=faces.filter(([m,vs])=>m==='upright'&&vs.every(p=>p[1]>=3.6));
+    assert(loft.length>20);
+    const boards=loft.flatMap(([,v])=>v);
+    for(const p of boards){
+      const x=Math.abs(p[end?0:2]),y=p[1]-3.6;
+      assert(Math.abs(Math.abs(p[end?2:0])-facade)<1e-6);
+      assert(y<=rise*(1-x/r)+1e-6);
+    }
+    assert(boards.some(p=>Math.abs(Math.abs(p[end?0:2])-r)<1e-6));
+    assert(faces.some(([m,v])=>m==='plain'&&v.every(p=>Math.abs(Math.abs(p[end?2:0])-facade+.102)<1e-6)));
+    assert.equal(faces.filter(([m,v])=>m==='shake'&&v.some(p=>Math.abs(p[1]-3.54)<1e-6)).length,2);
+    assert.equal(resolveHouse(plan,{year:2026,changes:[change]}).parts.gableApron,undefined);
+  }
+  for(const pitch of [.1,NaN,4])assert.throws(()=>resolveHouse(study,{changes:[{from:1955,source:'fixture',values:{pitch}}]}));
+});
+
+test('a hipped timber variant keeps side access and has four closed slopes',()=>{
+  const plan={template:'fricka',width:6,depth:14};
+  const variant=values=>resolveHouse(plan,{year:1955,changes:[{from:1955,to:1955,source:'BK-006 analogue',values}]});
+  const h=variant({form:'hip',pitch:.91}),faces=[],doors=[],control=[];
+  const {rise}=buildHouse({quad:(m,c,...v)=>faces.push([m,v.slice(0,4)])},h,{height:3.6,onEntrance:o=>doors.push(o)});
+  buildHouse(construction(),resolveHouse(plan,{year:1955}),{height:3.6,onEntrance:o=>control.push(o)});
+  assert.equal(rise,3*.91);
+  assert.deepEqual(doors,control);
+  assert(doors.length);
+  assert.equal(faces.filter(([m,v])=>m==='shake'&&v.some(p=>p[1]===3.6+rise)).length,4);
+  assert(!faces.some(([m,v])=>m==='upright'&&v.every(p=>p[1]>=3.6)));
+  assert.throws(()=>variant({form:'hip',gableApron:true}),/no gable apron/);
+});

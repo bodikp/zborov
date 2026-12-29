@@ -97,6 +97,14 @@ The walk check samples normal sections at the channel vertices every 25 cm acros
 
 The returning reviewer compared the main crossing, the outward path at 217 m and the eastern landing. The brown waterline helped separate grass from water but was too continuous. The first height cutoff left little foreground cover in the main view. A subsequent pass varies the exposed silt and the transition to dry verge grass. In the final comparison the reviewer found scattered reeds restored at the main crossing, less continuous sediment in the other two views and no loss of legibility. The cross section still looks smooth and the shrub groups repeat. The unsurfaced junction has more variation in colour than in relief. Both the bank and road finish remain inferred.
 
+## Timber house comparison
+
+[PH-01](../../../../research/interiors/1900-1960.md) shows two 1954 views of ordinary timber houses in Zlaté. The pale lower walls, dark boarded lofts and projecting roof below the gable informed dated finish options. [BK-006](../../../../assets/building/traditional/house/fricka-gable/review.md) supports a broad hip on the preserved Frička house. The museum photograph records a later state. Neither source identifies a Zborov property. Pitch, colour, covering, vent dimensions and frequency remain inferred. A named placement or a dated intervention takes precedence.
+
+At 218 placements the 64 Frička and 65 Richvald houses yielded 31 pale walls under boarded gables with aprons, 43 exposed timber walls with aprons, 15 hips and 40 base treatments. The doors and 283 approaches retained their fit. These are model counts for this comparison only.
+
+An independent reviewer inspected seven visitor views and compared the bridge, farm and Duklianska against 445cad11. The pale walls break up the dark row at the bridge. The projecting eaves and joints read as closed. The projection is weaker than in Zlaté. The northern view shows a hip. Duklianska changed little. Repeated paired windows, equally spaced side windows and identical barn gates still stand out. The raised glazed entrance differs from the sheltered Frička opening. This focused check does not replace the scored visit.
+
 ## Reproduction
 
 Run `node checks/village-walk.mjs` in packages/world for both guided approaches, crossing traversal and contact sampling. The door checks begin 45 cm from the outer tread and follow the centre of each approach. They do not test vehicle turning circles, opening doors or the appearance of every threshold.

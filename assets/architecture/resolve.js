@@ -48,6 +48,12 @@ export function resolveHouse({template,width,depth},{id='study',year,changes=[],
     if(key==='surround')return surrounds.includes(v);
     if(key==='doubleGlazed')return typeof v==='boolean';
     if(model.year===1955&&model.kind==='house'){
+      if(model.parts.wall==='joinery'&&['gable','end'].includes(model.parts.form)){
+        if(key==='wall')return ['joinery','limewash'].includes(v);
+        if(key==='form'&&model.parts.form==='end')return v==='hip'||v==='end';
+        if(key==='gableApron')return typeof v==='boolean';
+        if(key==='pitch')return Number.isFinite(v)&&v>=.8&&v<=1.3;
+      }
       if(key==='canopy')return v==='gable'||typeof v==='boolean';
       if(key==='shutters')return typeof v==='boolean';
     }
@@ -93,6 +99,7 @@ export function resolveHouse({template,width,depth},{id='study',year,changes=[],
       fixed.add(field);p[field]=v;origin[field]=source;
     }
   }
+  if(p.form==='hip'&&p.gableApron)throw RangeError('A hipped roof has no gable apron');
   if(year===2026&&!p.service&&!fixed.has('surround')){
     p.surround=inferredSurround(id);
     origin.surround='inferred/finish';
