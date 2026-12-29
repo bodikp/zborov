@@ -14,6 +14,16 @@ achieved:
 
 The target remains A2/R3/C3. Treat this as a working reconstruction. The historical mosaic supports the arrangement of the main groups, open ground and crossings. Its exposure year and registration remain unresolved. Neither a roof mark nor a plausible door establishes who lived there or what the façade looked like.
 
+### Branching along the river
+
+At 7a319549 the [loose shrubs](../../../../assets/vegetation/shrub/loose/brief.md) looked like rounded mounds in `bank-detail`. The shared plant now forks where space allows, with a taller leader and two shorter stems spreading from the original root. This is an inference about growth. No local evidence fixes the species, historic spacing or size of individual shrubs.
+
+I compared the generated roots with the previous version across all 926 bank beds. All 1,801 positions matched. Base meshes in every bed and extra leaf detail in every 21st bed (44 samples) stayed inside the local planting envelopes. All 304 approaches remained clear. Across eras the walk passed all 34 routes and 12,656 steps.
+
+The independent reviewer checked 640 × 400 Three.js visitor stills. At `bank-detail` the foreground shrubs have a broken outline. The far bank still reads as a row in places. At `crossing` the landing stays open and the foreground crowns split into uneven lobes. That control predates water filtering. At `estate-side` the path remains open and the two blue-green domes still repeat. This last view had no matched control.
+
+The 926 bank beds increased from 442,098 to 769,080 base triangles. At `crossing` the renderer reported 2,595,216 scene triangles versus 2,199,846 previously, both at 200 draw calls. This includes other visible geometry. Check frame times separately in the browser benchmark.
+
 ### Water depth across the Kamenec
 
 At 3cc536fa the water in `west-lane-plan` looks like pale blue paint. Distance across a strip controlled its colour. At walking height the reflected view substituted a different bed. Both views now share the [same submerged material](../../../../assets/materials/stream.js) with the Lab bend. The [local reflection](../../../../assets/materials/stream-reflection.js) still uses one representative plane. The visitor samples the triangulated terrain across ten intervals at every channel station. The bend scene uses its own ground section.

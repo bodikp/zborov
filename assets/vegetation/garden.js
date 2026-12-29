@@ -39,7 +39,7 @@ function bloom(t,[x,y,z],r,phase){
 
 // Both the dark interior and the outer leaf sprays follow the same branching
 // profile. Every spray starts on a crown triangle, never on a camera-facing card.
-function grow(t,seed,form,w,h,d,budget,flowers,shootsOnly){
+function grow(t,seed,form,w,h,d,budget,flowers,shootsOnly,leanX=0,leanZ=0){
   const p=profiles[form],rng=random(seed),petals=random(seed^(shootsOnly?0x53ad:0x36dc5));
   const upright=form==='screen',evergreen=upright||form==='spread';
   const leaf=p.green[Math.floor(rng()*p.green.length)],angle=rng()*tau;
@@ -58,14 +58,20 @@ function grow(t,seed,form,w,h,d,budget,flowers,shootsOnly){
   const y0=h*p.base+reach*.14,y1=h-reach;
   const sides=wide?min(16,Math.ceil(3*span)):0;
   const n=compact?max(sides,shoulders?8:6):budget>2400?14:10,limbs=compact?3:n+2;
-  const top=[0,mix(y0,y1,.84),0];
-  if(!shootsOnly)t.pipe('joinery',wood,[0,0,0],top,min(.038,rx*.17),5,.006);
+  // Offset each stem from a common root. The attached limbs follow its
+  // axis and each ring stays inside the reserved horizontal footprint.
+  const top=[leanX,mix(y0,y1,.84),leanZ];
+  const radius=min(.038,rx*.17,leanX||leanZ?h*.06:Infinity);
+  const foot=leanX||leanZ?radius:0;
+  if(!shootsOnly)t.pipe('joinery',wood,[0,foot,0],top,radius,5,.006);
   for(let j=0;j<limbs;j++){
     const a=angle+j*2.39996,k=j%4+1;
     const y=mix(y0,y1,levels[k]);
     const start=.018+y*(upright?.80:.45)*rng();
-    if(!shootsOnly)t.pipe('joinery',wood,[0,start,0],
-      [rx*p.r[k]*cos(a)*.8,y,rz*p.r[k]*sin(a)*.8],min(.014,rx*.12),4,.005);
+    const t0=max(0,(start-foot)/(top[1]-foot));
+    const t1=min(1,y/top[1]);
+    if(!shootsOnly)t.pipe('joinery',wood,[leanX*t0,max(foot,start),leanZ*t0],
+      [leanX*t1+rx*p.r[k]*cos(a)*.8,y,leanZ*t1+rz*p.r[k]*sin(a)*.8],min(.014,rx*.12),4,.005);
   }
   const rows=compact&&!shoulders?[0,2,4,6,7]:levels.map((_,i)=>i);
   const rings=rows.map(j=>levels[j]).map((level,j)=>Array.from({length:n},(_,i)=>{
@@ -73,7 +79,8 @@ function grow(t,seed,form,w,h,d,budget,flowers,shootsOnly){
     const r=p.r[rows[j]]*(1-p.rough*rng())/(abs(cos(a))**q+abs(sin(a))**q)**(1/q);
     const jitter=j?min(p.rough*.33,(level-levels[rows[j-1]])*.8):0;
     const y=mix(y0,y1,level-jitter*rng());
-    return [rx*cos(a)*r,y,rz*sin(a)*r];
+    const shift=min(1,y/top[1]);
+    return [leanX*shift+rx*cos(a)*r,y,leanZ*shift+rz*sin(a)*r];
   }));
   let blooms=0;
   const surfaces=n*(rows.length-1);
@@ -138,9 +145,29 @@ export function gardenShrub(t,id,form,options={}){
     const x=(i-(count-1)/2)*step;
     const h=height*(count===1?1:1-profiles[form].rough*key);
     roots.push(t.point(x,0,0));
-    const plant=grow(t.at(x,0,0),Math.floor(key*4294967296),form,w,h,depth,budget,flowers,options.compact&&options.shootsOnly);
-    triangles+=plant.triangles;
-    blooms+=plant.blooms;
+    const root=t.at(x,0,0),seed=Math.floor(key*4294967296);
+    const shootsOnly=options.compact&&options.shootsOnly;
+    if(form==='loose'&&min(w,depth,h)>.35){
+      // One stool with a taller leader and two shorter spreading stems.
+      // The fork, lean and height must agree across mesh detail levels.
+      const fork=random(seed^0x7bc93);
+      const phase=tau*fork();
+      if(!shootsOnly)root.pipe('joinery',wood,[0,0,0],[0,.105*h,0],.032,5,.022);
+      triangles+=shootsOnly?0:10;
+      for(let j=0;j<3;j++){
+        const a=phase+j*tau/3+.58*(fork()-.5);
+        const scale=j===0?.67:.51+.14*fork();
+        const rise=j===0?h:h*(.48+.41*fork());
+        const lean=(1-scale)*.49;
+        const plant=grow(root,Math.floor(fork()*4294967296),form,w*scale,rise,depth*scale,
+          (budget-10)/3,false,shootsOnly,w*lean*cos(a),depth*lean*sin(a));
+        triangles+=plant.triangles;
+      }
+    }else{
+      const plant=grow(root,seed,form,w,h,depth,budget,flowers,shootsOnly);
+      triangles+=plant.triangles;
+      blooms+=plant.blooms;
+    }
   }
   return {id,form,width,height,depth,roots,triangles,blooms};
 }

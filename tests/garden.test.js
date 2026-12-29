@@ -125,3 +125,29 @@ test('a wide rounded crown fills its envelope without changing the centre of the
     assert(Math.max(...xs)-Math.min(...xs)<options.width/3);
   }
 });
+
+test('loose shrubs fork from one root with stable leaders in the study and village',()=>{
+  function axes(compact,id){
+    const stems=[];
+    const sink={
+      point:(...v)=>v,
+      at(x,y,z){assert.deepEqual([x,y,z],[0,0,0]);return this},
+      pipe(m,c,a,b,r,n){if(n===5)stems.push({a,b})},
+      quad(){}
+    };
+    const plant=gardenShrub(sink,id,'loose',{width:1.25,height:1.1,depth:1.5,compact});
+    assert.deepEqual(plant.roots,[[0,0,0]]);
+    const [base,...forks]=stems;
+    assert.deepEqual(base.a,plant.roots[0]);
+    assert.equal(forks.length,3);
+    for(const {a,b} of forks){
+      assert(a[0]===0&&a[2]===0&&a[1]>0&&a[1]<base.b[1]);
+      assert(Math.hypot(b[0],b[2])>.1);
+    }
+    assert(forks[0].b[1]>forks[1].b[1]&&forks[0].b[1]>forks[2].b[1]);
+    return stems;
+  }
+  const a=axes(true,'margin-a');
+  assert.deepEqual(a,axes(false,'margin-a'));
+  assert.notDeepEqual(a,axes(true,'margin-b'));
+});
