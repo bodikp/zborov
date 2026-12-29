@@ -185,3 +185,17 @@ E05a overlap 98.36 / 97.82 / 96.69% but wheel RMS 2.07 / 2.17 / 2.83 px and wors
 Keep the reserved validation photo closed. Use the existing Cycles renderer with independent orbit cameras generated via `python tools/vehicle-v2/orbit.py /tmp/orbit.json`. Angles are azimuth from +X towards +Z and elevation above horizontal. Use `--open` for access. Render as E04k but omit cutout, use four samples and camera IDs such as az315-el10. Check both sides, head and tail, top, low and elevated obliques. These are inspection angles only and supply no additional ground truth.
 
 Engine support from [VW EA111 CBZB in Golf VI](https://commons.wikimedia.org/wiki/File:VW_EA111_1,2TSI_(Motorkennbuchstabe_CBZB).png), Mindax25, CC BY-SA 4.0, original SHA256 fb1dd92d44a0b9fa0ee843ba4ad30a0aac3514ca2f0ff9c4bc0fc95669cd2684. The [EA111 article](https://de.wikipedia.org/wiki/VW_EA111) identifies the Golf VI installation. Use the photographed engine layout for visual support only. The engine number and ancillaries of the Australian specimen are unverified.
+
+First E06c orbit exposes a mirrored extra fuel flap, angular notches by the headlamps, over-flat sill and white mirror backs on both sides. The top view clipped the nose and tail. Widen the framing. Secondary checks [2010 Golf face](https://commons.wikimedia.org/wiki/File:2010_Golf_front_view.JPG), SHA256 e8903cc8955bd4c6e1787d4e932f2b913e68602f6f021d33bc87b55894ffc479 and [2011 Golf S 1.2](https://commons.wikimedia.org/wiki/File:2011_Volkswagen_Golf_S_1.2_Front.jpg), SHA256 c8d36a37b9c8d0b7066c362b98da0b64ece100f9d85ce3619db6ffd135fa440f. Front-only show car has fog lamps and a barrier occlusion. Silver S has matching cover style and a clear lower grille. Neither is the Australian car. Use for shape only.
+
+E04o native front MAE 29.689 shared and 29.759 fixed. Near lamp 36.332, grille 33.932, far 33.865, combined 26.853. Street 01 improves rear and glass in previews, yet the front-corner comparison is worse than D. Keep original light as a separate benchmark. Run `python tools/vehicle-v2/native.py /tmp/v/native front golf1.jpg` with uncompressed native render, original raster and --materials.
+
+## E06d · Close bay and improve off-axis shape
+
+The arch shoulder net contains a vertical reversal above the tyres. Enforce strictly increasing height at each control row, soften the end crease, add a shallow rocker scallop and keep only the right fuel flap. Recheck elevated views for intrusions after adding an indicative engine and trunk structure.
+
+E06d W revealed vertical B posts outside the roof in the head-on render, floating door seams and missing glass surrounds when the doors open. Silver alternate side-anchored prediction at 620 px width with two normalized pixel perturbations puts the badge x in 522–537 versus 524 observed and lamp top x in 456.5–469 versus 454. This is linear sensitivity, not a confidence interval. Avoid changing the nose length from this alone. Run alternate.py with the E02 camera file and an output path.
+
+## E06e · Window frames and open doors
+
+Follow the tapered roof at the B post. Add window returns and trim, move mirror glass with the front door, attach seams to their panel and check both closed and opened poses.

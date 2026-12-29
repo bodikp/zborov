@@ -1,5 +1,5 @@
 // Prepare a standalone body for the standard Lab rig. No runtime photo dependencies.
-import {panels} from './panels.mjs';
+import {panels,panelEdges} from './panels.mjs';
 import * as T from 'three';
 
 const wheel=/^(Tyre|Wheel_(barrel|centre|chrome|dish|rim|spoke)|Hub_symbol)$/;
@@ -9,6 +9,7 @@ const label = {polycarbonate:'headlamp lens','red acrylic':'stop light',cloth:'u
 // in the authored cage includes both sides of the axle after mirror evaluation.
 export function prepare(scene) {
   scene.updateMatrixWorld(true);
+  const edges=panelEdges();
   const batches=new Map(), materials=new Map();
   const body=new T.Group();
   body.name='golf';
@@ -46,10 +47,15 @@ export function prepare(scene) {
         joint='wheel:'+axle+':0.315:'+Math.sign(z)*track;
       }
       if(joint)emit(mat,joint,tri);
-      else panels(name,tri,(part,face)=>emit(mat,part,face));
+      else panels(name,tri,(part,face)=>{
+        if(part&&['Wing_and_side_skin','Bonnet_and_shoulder','Tailgate'].includes(name))edges.add(part,face);
+        emit(mat,part,face);
+      });
     }
     geometry.dispose();
   });
+  const enamel=[...materials.values()].find(m=>m.name==='enamel');
+  edges.close((joint,face)=>emit(enamel,joint,face));
   for(const {positions,normals,material,joint} of batches.values()){
     const geometry=new T.BufferGeometry();
     geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));

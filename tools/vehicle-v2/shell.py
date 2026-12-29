@@ -167,10 +167,14 @@ def flanks():
         flare = interp(d,[(.33,1),(.36,1),(.46,0)])
         base = interp(x,[(-1.77,.833),(-1.68,.852),(-1.38,.875),(-.8,.868),(.25,.875),(1.26,.871),(1.63,.86)])
         lip = base + flare*.0155
-        rows.append([(x,y+.006,lip-.055),(x,y,lip-.004),(x,y,lip),(x,y+.032,lip),
-                     (x,y+.046,base+.005),(x,y+.064,base-.002),(x,y+.48*(h-y),base-.006),
-                     (x,h-.138,base-.003),(x,h-.096,base-.003),(x,h-.076,base-.007),
-                     (x,h-.063,base-.015),(x,h-.034,w+.014),(x,h,w)])
+        # Blend the shoulder rows into the crown without folding the net.
+        rocker = interp(x,[(-1,0),(-.81,1),(.67,1),(.88,0)])
+        high = max(y+.091,h-.138)
+        middle = .5*(y+.064+high)
+        rows.append([(x,y+.006,lip-.055),(x,y,lip-.004),(x,y,lip),(x,y+.032,lip-.008*rocker),
+                     (x,y+.046,base+.005-.015*rocker),(x,y+.064,base-.002-.018*rocker),(x,middle,base-.006-.011*rocker),
+                     (x,high,base-.003),(x,max(high+.012,h-.096),base-.003),(x,max(high+.024,h-.076),base-.007),
+                     (x,max(high+.032,h-.063),base-.015),(x,h-.034,w+.014),(x,h,w)])
     for axle in [-1.3485,1.2295]:
         arch = [r for r in rows if abs(r[1][0]-axle)<.366]
         patch('Wheel liner', [[(x,y+.008,z-.01),(x,y+.008,.598),(axle,.325,.595)]
@@ -338,7 +342,7 @@ def on_skin(name, source, paths, radius, material, axis=2):
             side = np.cross(n,t)
             side = side/np.linalg.norm(side)
             rows.append([p+radius*(np.cos(a)*side+np.sin(a)*n) for a in np.arange(6)*math.tau/6])
-        patch(name,rows,np.eye(3)[axis],material,level=1,loop=True,adjust=False)
+        patch(name,rows,np.eye(3)[axis],material,mirror=name!='Fuel flap',level=1,loop=True,adjust=False)
 
 
 def seams():
@@ -366,7 +370,7 @@ def nose():
     # bound neighbouring panels so edits propagate through each junction.
     brow = [(2.05,.716,0),(2.046,.716,.18),(2.021,.714,.352),(1.994,.714,.43),
             (1.925,.753,.514),(1.83,.775,.578),(1.73,.815,.678),
-            (1.632,.812,.757),(1.631,.811,.773),(1.626,.806,.785)]
+            (1.663,.812,.753),(1.63,.806,.773),(1.63,.806,.785)]
     heel = [(2.071,.594,0),(2.064,.594,.18),(2.043,.594,.35),(2.016,.596,.467),
             (1.954,.601,.539),(1.88,.61,.635),(1.802,.625,.721),
             (1.72,.657,.768),(1.675,.642,.832),(1.63,.642,.86)]
@@ -385,16 +389,16 @@ def nose():
                                   for dx,dy in [(-.008,.001),(.002,.001),(.004,-.005),(-.009,-.008)]],[1,0,0],black)
     mid = [(2.083,.65,0),(2.076,.65,.18),(2.05,.65,.355),(2.037,.647,.417),
            (1.957,.671,.536),(1.876,.691,.641),(1.761,.711,.73),
-           (1.627,.76,.769),(1.665,.733,.832),(1.63,.73,.86)]
+           (1.647,.765,.793),(1.64,.754,.827),(1.63,.734,.852)]
     for name,a,b,mat in [('Upper grille',0,4,black),('Lamp',3,8,smoke),('Fender',7,10,white)]:
         curves = [brow,mid,heel]
         if name != 'Upper grille':
             top = np.array(brow)*.62+np.array(mid)*.38
-            top[7] = (1.607,.789,.751)
+            top[7] = (1.642,.798,.774)
             mid2 = np.array(mid)*.87+np.array(heel)*.13
             mid2[3] = (2.039,.642,.417)
             middle = np.array(mid)*.77+np.array(heel)*.23
-            middle[7] = (1.648,.715,.778)
+            middle[7] = (1.679,.715,.799)
             curves = [brow,top,mid,mid2,middle,heel]
         net = [row[a:b] for row in curves]
         if name == 'Lamp':
@@ -586,25 +590,71 @@ def fittings():
                 obj.scale = (w/size[0],h/size[1],.08)
 
 
+def block(name, pos, size, material, bevel=.012, tilt=0):
+    x,y,z = pos
+    a,b,c = size
+    bpy.ops.mesh.primitive_cube_add(size=1,location=(x,-z,y))
+    ob = bpy.context.object
+    ob.name = name
+    ob.dimensions = a,c,b
+    bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+    ob.rotation_euler[1] = tilt
+    ob.data.materials.append(material)
+    mod = ob.modifiers.new('Upholstery radius','BEVEL')
+    mod.width,mod.segments = bevel,3
+    ob.modifiers.new('Normals','WEIGHTED_NORMAL')
+
+def bay():
+    """Packaging study. Main transverse engine layout follows the public EA111 CBZB photo."""
+    metal = finish('cast aluminium',(.32,.305,.25),.44,.59)
+    cap = finish('service cap',(.009,.043,.16),.38)
+    milk = finish('reservoir',(.55,.55,.47),.39)
+    block('Undertray',(1.433,.242,0),(1.09,.064,1.124),black)
+    block('Firewall',(.892,.568,0),(.082,.602,1.173),graphite)
+    block('Radiator',(1.864,.461,0),(.089,.365,.992),graphite)
+    block('Upper cross member',(1.857,.622,0),(.079,.06,1.155),black)
+    block('Cowl',(.972,.856,0),(.118,.092,1.383),rubber,.028)
+    block('Crankcase',(1.343,.479,.058),(.451,.365,.65),metal,.046)
+    block('Cam cover',(1.363,.679,.12),(.235,.121,.536),metal,.03)
+    block('Inlet plenum',(1.233,.773,.079),(.387,.084,.151),graphite,.028)
+    block('Inlet ribs',(1.193,.813,.079),(.228,.013,.088),rubber,.004)
+    block('Heat shield',(1.584,.617,.114),(.214,.169,.319),metal,.055)
+    block('Air filter',(1.341,.574,-.414),(.317,.218,.234),black,.021)
+    block('Battery',(1.054,.653,-.398),(.184,.203,.273),graphite,.017)
+    block('Battery band',(1.054,.759,-.398),(.04,.013,.27),alloy,.005)
+    block('Expansion tank',(1.506,.61,.453),(.152,.152,.14),milk,.048)
+    for x,y,z,r,mat in [(1.358,.763,.305,.053,black),(1.51,.69,.453,.035,cap),
+                         (1.076,.779,-.331,.019,red),(1.076,.779,-.464,.019,black)]:
+        bpy.ops.mesh.primitive_cylinder_add(vertices=24,radius=r,depth=.028,location=(x,-z,y))
+        ob=bpy.context.object
+        ob.name='Filler'
+        ob.data.materials.append(mat)
+    for side in [-1,1]:
+        block('Inner wing',(1.306,.484,side*.574),(.806,.415,.035),graphite,.014)
+        block('Wing rail',(1.27,.739,side*.61),(.69,.04,.099),white,.018,.145)
+        block('Floor edge',(-.067,.269,side*.782),(1.85,.089,.139),white,.026)
+        block('B post',(-.306,.676,side*.761),(.077,.776,.043),black)
+        block('Upper B post',(-.343,1.177,side*.731),(.078,.457,.038),black)
+        block('Rear wheel tub',(-1.316,.473,side*.57),(.734,.47,.038),graphite)
+    block('Luggage floor',(-1.484,.407,0),(.75,.095,1.187),graphite,.027)
+    block('Rear cross member',(-1.827,.514,0),(.087,.259,1.457),black)
+    for i in range(10):
+        block('Filter pleat',(1.276+.018*i,.682,-.414),(.009,.016,.198),rubber,.003)
+    for t in [-.045,-.015,.015,.045]:
+        patch('Ignition cable',[[(x,y+.006*math.sin(a),z+t+.006*math.cos(a)) for a in np.arange(8)*math.tau/8]
+                                for x,y,z in [(1.435,.782,.08),(1.46,.773,.079),(1.498,.743,.083),(1.505,.693,.143)]],
+              [0,1,0],black,False,1,True)
+    patch('Inlet hose',[[(x+r*math.sin(a),y+r*math.cos(a),z) for a in np.arange(16)*math.tau/16]
+                         for x,y,z,r in [(1.134,.775,.03,.045),(1.133,.775,-.052,.045),(1.146,.77,-.135,.055),
+                                         (1.381,.74,-.132,.056),(1.509,.654,-.136,.067),(1.528,.609,-.309,.067),
+                                         (1.468,.589,-.412,.061)]],[0,1,0],graphite,False,1,True)
+
+
 def interior():
     cloth = finish('cloth',(.026,.029,.031),.82)
     textile = finish('seat insert',(.046,.049,.051),.91)
     vinyl = finish('dash',(.015,.017,.019),.49)
     lining = finish('headliner',(.24,.24,.215),.92)
-
-    def block(name, pos, size, material, bevel=.012, tilt=0):
-        x,y,z = pos
-        a,b,c = size
-        bpy.ops.mesh.primitive_cube_add(size=1,location=(x,-z,y))
-        ob = bpy.context.object
-        ob.name = name
-        ob.dimensions = a,c,b
-        bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
-        ob.rotation_euler[1] = tilt
-        ob.data.materials.append(material)
-        mod = ob.modifiers.new('Upholstery radius','BEVEL')
-        mod.width,mod.segments = bevel,3
-        ob.modifiers.new('Normals','WEIGHTED_NORMAL')
 
     block('Floor',(-.061,.282,0),(1.802,.058,1.55),black)
     block('Centre tunnel',(-.21,.43,0),(1.24,.302,.21),vinyl,.06)
@@ -641,6 +691,8 @@ def mirrors():
         patch(name,[[(.545+rx*math.cos(t)-.04*math.sin(t),y+.022+.004*math.sin(t),.91+rz*math.sin(t))
                      for t in np.linspace(0,2*math.pi,16,endpoint=False)]
                      for y,rx,rz in rings],[0,1,0],mat,loop=True)
+    patch('Mirror glass', [[(.477-.031*math.sin(t),1.014+r*.048*math.cos(t),.909+r*.098*math.sin(t))
+                            for t in np.arange(24)*math.tau/24] for r in [.001,.9,1]],[-1,0,0],chrome,loop=True)
     patch('Mirror foot',[[(.502,.927,.826),(.65,.923,.817),(.749,.918,.816)],
                          [(.525,.985,.842),(.637,.992,.833),(.731,.968,.819)],
                          [(.617,1.05,.792),(.679,1.025,.798),(.719,.99,.81)]],[0,0,1],black)
@@ -654,6 +706,7 @@ nose()
 stern(back)
 seams()
 interior()
+bay()
 fittings()
 bpy.ops.wm.save_as_mainfile(filepath=str(out/'golf.blend'))
 bpy.ops.export_scene.gltf(filepath=str(out/'golf.glb'),export_apply=True,export_yup=True)

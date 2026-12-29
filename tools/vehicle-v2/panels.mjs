@@ -64,3 +64,37 @@ export function panels(name,tri,emit) {
     send(a,bonnet);send(b);
   }else send(tri);
 }
+
+// Close the exposed edges of each independent moving skin. Internal triangle
+// edges cancel even where the source has split normals on a common vertex.
+export function panelEdges(){
+  const edges=new Map();
+  const key=p=>p.slice(0,3).map(v=>Math.round(v*1e5)).join(',');
+  function add(part,face){
+    if(!edges.has(part))edges.set(part,new Map());
+    const map=edges.get(part);
+    for(let i=0;i<3;i++){
+      const p=face[i],q=face[(i+1)%3],a=key(p),b=key(q);
+      if(a===b)continue;
+      const pair=a<b?a+'|'+b:b+'|'+a;
+      if(!map.delete(pair))map.set(pair,[p,q]);
+    }
+  }
+  function close(emit){
+    for(const [part,map] of edges){
+      for(const [p,q] of map.values()){
+        const door=part.includes('doors');
+        const d=door?[0,0,-Math.sign(p[2])*.079]:part.startsWith('Hatch')?[.035,0,0]:[0,-.018,0];
+        const [x,y,z]=p.map((v,i)=>v-q[i]);
+        const n=[y*d[2]-z*d[1],z*d[0]-x*d[2],x*d[1]-y*d[0]];
+        const len=Math.hypot(...n);
+        if(len<1e-9)continue;
+        const vertex=(v,t)=>[...d.map((a,i)=>v[i]+t*a),...n.map(a=>a/len)];
+        const a=vertex(p,0),b=vertex(q,0),c=vertex(p,1),e=vertex(q,1);
+        emit(part,[b,a,c]);
+        emit(part,[b,c,e]);
+      }
+    }
+  }
+  return {add,close};
+}
