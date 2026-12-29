@@ -22,7 +22,7 @@ export function resolveFront(spec){
   return {...a,x,z,width,angle,eave,rise:Math.min(a.depth*.5,7)*Math.tan(a.pitch*Math.PI/180)};
 }
 const shadow=0x4f4840,iron=0x343632;
-function sash(d,x,y,w,h,trim,style,seed,wood=seed%4?0xe0d9c9:0x735e49,face=d,lights=2){
+export function sash(d,x,y,w,h,trim,style,seed,wood=seed%4?0xe0d9c9:0x735e49,face=d,lights=2){
   const {pane,box}=d;
   const {strip}=face;
   const inset=face!==d,offset=inset?.098:0;

@@ -8,70 +8,7 @@ export function neptune(batch){
   const f=elevation(batch,wall(49.7,86.61,-.06));
   let state=23;
   const random=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296);
-  // Sweep a taper along a curved centreline. Parallel frames keep the
-  // elbow, locks of hair and folds from flattening on horizontal stretches.
-  function sweep(colour,controls,n=12,m='carvedStone'){
-    const curve=new CatmullRomCurve3(controls.map(([x,y,z])=>new Vector3(x,y,z)));
-    const steps=controls.length*4,frames=curve.computeFrenetFrames(steps,false);
-    let prev;
-    for(let j=0;j<=steps;j++){
-      const u=j/steps,p=curve.getPointAt(u),k=curve.getUtoTmapping(u)*(controls.length-1);
-      const lo=Math.min(Math.floor(k),controls.length-2);
-      const radius=controls[lo][3]+(k-lo)*(controls[lo+1][3]-controls[lo][3]);
-      const row=Array.from({length:n},(_,i)=>p.clone()
-        .addScaledVector(frames.normals[j],radius*Math.sin(tau*i/n))
-        .addScaledVector(frames.binormals[j],radius*Math.cos(tau*i/n)).toArray());
-      if(prev)for(let i=0;i<n;i++){
-        const k=(i+1)%n;
-        f.quad(m,colour,prev[i],row[i],row[k],prev[k]);
-      }
-      prev=row;
-    }
-  }
-  // Sections are [y, centre x, centre z, half width, half depth].
-  function loft(c,rows,n=14,m='carvedStone',wave=0){
-    const ring=([y,x,z,w,d=w])=>Array.from({length:n},(_,i)=>{
-      const a=tau*i/n;
-      const r=m==='wetRock'?1+wave*(.64*Math.sin(5*a+11*y)+.31*Math.cos(3*a-17*y)+.26*Math.cos(a+32*y)):
-        1+wave*Math.sin(a*5+y*7);
-      return [x+w*r*Math.cos(a),y,z+d*r*Math.sin(a)];
-    });
-    // Round the changing sections of carved anatomy while preserving
-    // the intentionally sharp sheet edges and profiles of the metalwork.
-    if(m==='carvedStone'&&n>=18&&rows.length>=6){
-      const dense=[];
-      for(let j=0;j<rows.length-1;j++){
-        const a=rows[Math.max(0,j-1)],b=rows[j],q=rows[j+1],d=rows[Math.min(j+2,rows.length-1)];
-        for(let k=0;k<3;k++){
-          const t=k/3;
-          dense.push(Array.from({length:5},(_,i)=>{
-            const value=row=>row[i]??row[3];
-            const start=value(b),end=value(q),u=(end-value(a))*.5,v=(value(d)-start)*.5;
-            const f=start+(end-start)*t*t*(3-2*t)+t*(1-t)*((1-t)*u-t*v);
-            return i<3?f:Math.max(.001,f);
-          }));
-        }
-      }
-      rows=[...dense,rows.at(-1)];
-    }
-    let prev=ring(rows[0]);
-    for(let j=1;j<rows.length;j++){
-      const next=ring(rows[j]);
-      for(let i=0;i<n;i++){
-        const k=(i+1)%n;
-        f.quad(m,c,prev[i],next[i],next[k],prev[k],m==='wetRock'?.75:.98);
-      }
-      prev=next;
-    }
-  }
-  function stoneForm(c,x,y,z,w,h,d,n=10,wave=.04,m='carvedStone'){
-    const rows=[];
-    for(let k=0;k<=6;k++){
-      const a=Math.PI*(k/6-.5),r=Math.max(.012,Math.cos(a));
-      rows.push([y+h*Math.sin(a),x,z,w*r,d*r]);
-    }
-    loft(c,rows,n,m,wave);
-  }
+  const {sweep,loft,stoneForm}=carving(f);
   // Alternating curved reaches of pale coping. Water has shallow concentric
   // ripples at the foot of the rocks, diminishing towards the wall.
   const point=(i,r,y)=>{
@@ -293,4 +230,72 @@ export function neptune(batch){
         [s*.556,1.692+h,-.253,.021],[s*.512,1.704+h,-.39,.008]],8);
     }
   }
+}
+
+export function carving(f){
+  // Sweep a taper along a curved centreline. Parallel frames keep the
+  // elbow, locks of hair and folds from flattening on horizontal stretches.
+  function sweep(colour,controls,n=12,m='carvedStone'){
+    const curve=new CatmullRomCurve3(controls.map(([x,y,z])=>new Vector3(x,y,z)));
+    const steps=controls.length*4,frames=curve.computeFrenetFrames(steps,false);
+    let prev;
+    for(let j=0;j<=steps;j++){
+      const u=j/steps,p=curve.getPointAt(u),k=curve.getUtoTmapping(u)*(controls.length-1);
+      const lo=Math.min(Math.floor(k),controls.length-2);
+      const radius=controls[lo][3]+(k-lo)*(controls[lo+1][3]-controls[lo][3]);
+      const row=Array.from({length:n},(_,i)=>p.clone()
+        .addScaledVector(frames.normals[j],radius*Math.sin(tau*i/n))
+        .addScaledVector(frames.binormals[j],radius*Math.cos(tau*i/n)).toArray());
+      if(prev)for(let i=0;i<n;i++){
+        const k=(i+1)%n;
+        f.quad(m,colour,prev[i],row[i],row[k],prev[k]);
+      }
+      prev=row;
+    }
+  }
+  // Sections are [y, centre x, centre z, half width, half depth].
+  function loft(c,rows,n=14,m='carvedStone',wave=0){
+    const ring=([y,x,z,w,d=w])=>Array.from({length:n},(_,i)=>{
+      const a=tau*i/n;
+      const r=m==='wetRock'?1+wave*(.64*Math.sin(5*a+11*y)+.31*Math.cos(3*a-17*y)+.26*Math.cos(a+32*y)):
+        1+wave*Math.sin(a*5+y*7);
+      return [x+w*r*Math.cos(a),y,z+d*r*Math.sin(a)];
+    });
+    // Round the changing sections of carved anatomy while preserving
+    // the intentionally sharp sheet edges and profiles of the metalwork.
+    if(m==='carvedStone'&&n>=18&&rows.length>=6){
+      const dense=[];
+      for(let j=0;j<rows.length-1;j++){
+        const a=rows[Math.max(0,j-1)],b=rows[j],q=rows[j+1],d=rows[Math.min(j+2,rows.length-1)];
+        for(let k=0;k<3;k++){
+          const t=k/3;
+          dense.push(Array.from({length:5},(_,i)=>{
+            const value=row=>row[i]??row[3];
+            const start=value(b),end=value(q),u=(end-value(a))*.5,v=(value(d)-start)*.5;
+            const f=start+(end-start)*t*t*(3-2*t)+t*(1-t)*((1-t)*u-t*v);
+            return i<3?f:Math.max(.001,f);
+          }));
+        }
+      }
+      rows=[...dense,rows.at(-1)];
+    }
+    let prev=ring(rows[0]);
+    for(let j=1;j<rows.length;j++){
+      const next=ring(rows[j]);
+      for(let i=0;i<n;i++){
+        const k=(i+1)%n;
+        f.quad(m,c,prev[i],next[i],next[k],prev[k],m==='wetRock'?.75:.98);
+      }
+      prev=next;
+    }
+  }
+  function stoneForm(c,x,y,z,w,h,d,n=10,wave=.04,m='carvedStone'){
+    const rows=[];
+    for(let k=0;k<=6;k++){
+      const a=Math.PI*(k/6-.5),r=Math.max(.012,Math.cos(a));
+      rows.push([y+h*Math.sin(a),x,z,w*r,d*r]);
+    }
+    loft(c,rows,n,m,wave);
+  }
+  return {sweep,loft,stoneForm};
 }

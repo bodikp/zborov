@@ -71,6 +71,16 @@ function checkStreetFronts(model,support){
     walker.move(x-walker.eye[0],z-walker.eye[2]);
     assert(Math.hypot(walker.eye[0]-x,walker.eye[2]-z)<.001,'West pavement at '+[x,z]);
   }
+  assert.equal(byId.size,walkingFronts.length);
+  assert.equal(walkingFronts.filter(p=>p.treatment==='L2').length,11);
+  const flight=Array.from({length:56},(_,i)=>at('po-80A',.375,3.5-i*.05));
+  const visitor=pedestrian(support,flight[0]);
+  for(const [x,z] of [...flight,...flight.slice().reverse()]){
+    visitor.move(x-visitor.eye[0],z-visitor.eye[2]);
+    assert(Math.hypot(visitor.eye[0]-x,visitor.eye[2]-z)<.001,'80A step at '+[x,z]);
+  }
+  assert(support(...flight.at(-1))-grade(...flight.at(-1))>.64);
+  assert.equal(support(...at('po-80A',.375,.12)),null);
   const layer=model.parts['Street fronts'];
   const glazing=layer.children.find(o=>o.name.endsWith(' · glazing'));
   assert(glazing.geometry.attributes.glassInterfaces.array.includes(4));
@@ -85,6 +95,10 @@ function checkStreetFronts(model,support){
     const ray=new Raycaster(new Vector3(x,y,z),direction,0,1.5);
     assert.equal(ray.intersectObject(layer).length,0,'No. 84 at '+y);
   }
+  // Slávia has masonry behind the curved moulding, not a view of sky.
+  const [sx,sz]=at('po-85',.42,1),[tx,tz]=at('po-85',.42,0);
+  const pediment=new Raycaster(new Vector3(sx,11.65,sz),new Vector3(tx-sx,0,tz-sz).normalize(),0,1.2);
+  assert(pediment.intersectObject(layer).length);
   // The north end of the walk needs a skyline beyond the public pavement.
   const north=new Raycaster(new Vector3(-51,eyeHeight,-47),new Vector3(0,0,-1),0,140);
   assert(north.intersectObject(layer)[0]?.distance>40);

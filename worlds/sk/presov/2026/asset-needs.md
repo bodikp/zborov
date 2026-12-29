@@ -13,3 +13,7 @@ The L2 fronts use the [townhouse library](../../../../assets/scenes/urban.js) wi
 ## Landmark approaches
 
 The three dedicated models are present. The street visit does not establish their A3/R3/C3 goals. See the existing decisions for [St Nicholas](../../../../places/sk/localities/presov/landmarks/mikulas/2026/review.md), [Holy Trinity](../../../../places/sk/localities/presov/landmarks/trojica/2026/review.md) and [the palace](../../../../places/sk/localities/presov/landmarks/palac/2026/review.md). Check the south porch against PO-M, school occlusion against PO-L and the museum returns against PO-A and PO-B after accounting for changes in grade. Independent views of the concealed elevations and current doors are still needed.
+
+## Ordinary rows after the first street review
+
+The L1 end shells inside the walk now use [shared placements](placements.json). Confirm the back of the school block and park continuations against ground photographs. For L2, obtain a current reverse sweep of 81–87 and 90. PO-WM-11878102 and PO-WM-54553149 resolve much of the west upper row, but the trees obscure 87 and the lower part of Slávia. The 90 parapet is only partly visible in PO-WM-62079194. The bronze silhouette, bench and sapling near the school need a second bearing. Verify shop sill contact at the park dip and the landing beside the planted strip at 80A.

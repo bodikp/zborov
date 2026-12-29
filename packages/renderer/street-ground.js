@@ -41,7 +41,7 @@ export function buildStreetGround(model,{width,length,u,v,trees,grade,base=()=>0
         const c=xyz[l+1]-base(xyz[l],xyz[l+2]);
         const low=Math.min(a,b,c),high=Math.max(a,b,c);
         if(low>1.9||high<-.04)continue;
-        const solid=high>.24;
+        const solid=high>.24&&!layer.userData?.stairFlight;
         if(!solid&&high-low>.015)continue;
         face(u(xyz[i],xyz[i+2]),v(xyz[i],xyz[i+2]),u(xyz[k],xyz[k+2]),v(xyz[k],xyz[k+2]),
           u(xyz[l],xyz[l+2]),v(xyz[l],xyz[l+2]),Math.round(high*100),solid);

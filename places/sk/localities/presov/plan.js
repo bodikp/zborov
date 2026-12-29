@@ -21,3 +21,7 @@ export const promenade=[
 export const corners=[
   [-83.70,-50.31],[25.93,-99.11],[107.28,83.59],[-2.35,132.40],
 ];
+
+// Photo fit PO-L, March 2026. The young tree stands in front of the
+// wall east of the door. Preserve the original mapped point for comparison.
+export const visitTrees=[[-13.22,-32.85],...trees.slice(1)];
