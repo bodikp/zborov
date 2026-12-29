@@ -1,3 +1,4 @@
+import {squareEdges,crossingStreets} from './kosice-ends.js';
 import {fountainGarden,slattedBench} from './kosice-park.js';
 // 2026 extension. The comparison scene keeps its original extent and camera set.
 import {formalBed} from '../vegetation/formal-bed.js';
@@ -50,6 +51,9 @@ function exposedEnd(row){
   if(['48','49','21','24'].includes(row.address)||Math.max(...gaps)<2.2)return 0;
   return gaps[0]>gaps[1]?-1:1;
 }
+// Visible wing lengths at the square and the side street beside 108.
+// Distances to the first turn in the mapped outline, in metres.
+const returns=new Map([[48287009,26.95],[48941720,41.58],[48358548,20.4],[47702248,33.9]]);
 const washes=[0xe8d7ae,0xd9b599,0xd9c8aa,0xebd8c5,0xe9e1ca,0xb9bba6,0xdebb85,0xd3bfac];
 export function streetSpec(row){
   const {way,address,line,type,bays,tile,refs}=row;
@@ -64,7 +68,7 @@ export function streetSpec(row){
   const rise=clamp(row.ridge-ground-storey*(levels-1)-.62,1.25,6.7);
   const base=streetLevel((line[0][1]+line[1][1])/2);
   return {id:'ke-hlavna-'+way,line,type,address,returnWall:exposedEnd(row),recessed:true,bays,levels,ground,storey,base,plinth:.65,
-    pitch:Math.atan(rise/7)*180/Math.PI,depth:14,seed:way%997,refs,
+    pitch:Math.atan(rise/7)*180/Math.PI,depth:returns.get(way)??14,seed:way%997,refs,
     paint:washes[way%washes.length],sheet:!tile,roof:tile?0x995037:0x66615c,
     hoods:way%4?'flat':'pediment',arcade:way%7===0,shop:true,balcony:type==='tenement'&&way%3===0,
     awning:way%5?null:0x875544,joinery:way%2?0x4e3931:0x374945,...(local?{arcade:false,balcony:false,portal:false,awning:null,...local}:{})};
@@ -80,13 +84,14 @@ function surface(b,line,mat,tint,lift,level=false){
 }
 function streets(b,spray,zodiac){
   b.part('sk.kosice.hlavna.paving');
-  for(const [start,end] of [[-860,-109],[91,370]]){
+  for(const [start,end] of [[-860,-109],[91,464]]){
     for(let z=start;z<end;z+=2){
       if((z>=133&&z<143)||(z>=159&&z<169))continue;
       const pt=(side,v)=>[44+v*.35+side,streetLevel(v),v],next=Math.min(end,z+2);
       b.quad('graniteSetts',0xb6aba0,pt(-115,z),pt(-115,next),pt(115,next),pt(115,z));
     }
   }
+  crossingStreets(b,streetLevel);
   gatePaving(b,streetLevel);
   lowerGate(b,streetLevel);
   immaculata(b,streetLevel);
@@ -105,10 +110,11 @@ function streets(b,spray,zodiac){
       const [x,z]=line[i-1],[X,Z]=line[i],n=Math.ceil(Math.hypot(X-x,Z-z)/1.6);
       for(let j=1;j<=n;j++)dense.push([x+(X-x)*j/n,z+(Z-z)*j/n]);
     }
-    tramTrack(lifted(z=>streetLevel(z)+.012),dense,1.435);
+    const trackBase=line[0][1] < -740 ? .059 : .012;
+    tramTrack(lifted(z=>streetLevel(z)+trackBase),dense,1.435);
     for(let i=1;i<dense.length;i++){
       const [x,z]=dense[i-1],[X,Z]=dense[i],w=Math.hypot(X-x,Z-z);
-      const point=(u,v,k)=>[u+(-Z+z)*k/w,streetLevel(v)+.006,v+(X-x)*k/w];
+      const point=(u,v,k)=>[u+(-Z+z)*k/w,streetLevel(v)+trackBase-.006,v+(X-x)*k/w];
       for(const side of [-1,1]){
         const a=side*1.1,c=side*1.26;
         b.quad('bandStone',0xc1b29e,point(x,z,a),point(X,Z,a),point(X,Z,c),point(x,z,c));
@@ -330,15 +336,7 @@ export function extendHlavna({layer,park,placed}){
   zodiac.attach(garden);
   poolRipples(garden,levels);
   layer('Divadlo',buildTheatre).userData.assetId=theatreId;
-  layer('Námestia',b=>{
-    for(const {way,line,levels} of plan.context){
-      const w=Math.hypot(line[0][0]-line[1][0],line[0][1]-line[1][1]);
-      b.part('sk.kosice.context.'+way);
-      frontage(b,{id:'ke-context-'+way,line,levels,type:way===51706853?'palace':'plain',
-        bays:Math.round(w/3.4),base:streetLevel(line[0][1]),plinth:.75,depth:21,
-        paint:0xe2d6b9,roof:0x656568,sheet:true,pitch:19,returnWall:-1});
-    }
-  });
+  layer('Námestia',b=>squareEdges(b,plan.context,streetLevel));
   for(const [start,end,label] of [[-800,-560,'Maratón'],[-560,-350,'Sever'],[-350,-105,'Divadlo'],[80,280,'Dolná brána']]){
     const rows=plan.fronts.filter(({line})=>{
       const z=(line[0][1]+line[1][1])/2;
@@ -366,6 +364,7 @@ export function extendHlavna({layer,park,placed}){
   const offset=park.children.length;
   plantTrees(park,plan.trees,0,i=>{
     const z=plan.trees[i][1];
+    if(z< -760||z>270)return 7.2+(i*7%13)*.45;
     return (z<-110&&z>-303?8.4:5.2)+(i*7%13)*.29;
   },placed);
   for(const tree of park.children.slice(offset))tree.position.y=streetLevel(tree.position.z);

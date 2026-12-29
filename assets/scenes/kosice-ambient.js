@@ -1,5 +1,5 @@
-// Sky visibility at street level. A single 25 cm sample grid follows the
-// oblique avenue, including the square. Leave sunlight to the shadow camera.
+// Sky visibility at street level. A 25 × 33.3 cm sample grid follows the
+// oblique avenue and both turns. Leave sunlight to the shadow camera.
 import {DataTexture,RedFormat,LinearFilter,LinearMipmapLinearFilter,Float32BufferAttribute} from 'three';
 import {terraces} from '../../places/sk/localities/kosice/hlavna-fronts.js';
 import {wall} from '../architecture/stonework.js';
@@ -7,8 +7,8 @@ import {houses} from '../../places/sk/localities/kosice/fronts.js';
 import {lawns,alzbetina,portalLamps,choirLamps,tramLamps} from '../../places/sk/localities/kosice/plan.js';
 import plan from '../../worlds/sk/kosice/2026/placements.json' with {type:'json'};
 
-const width=1024,height=4096;
-const u=(x,z)=>4*(x-.35*z+105),v=z=>4*(z+758);
+const width=1408,height=4096;
+const u=(x,z)=>4*(x-.35*z+105),v=z=>3*(z+870);
 
 export function streetAmbient(park){
   const pixels=new Uint8Array(width*height).fill(255);
@@ -22,7 +22,7 @@ export function streetAmbient(park){
     const top=Math.max(0,Math.floor(v(Math.min(z,Z)-radius)));
     const bottom=Math.min(height,Math.ceil(v(Math.max(z,Z)+radius)));
     for(let j=top;j<bottom;j++){
-      const worldZ=(j+.5)/4-758,b=worldZ-z;
+      const worldZ=(j+.5)/3-870,b=worldZ-z;
       for(let i=left;i<right;i++){
         const a=(i+.5)/4+.35*worldZ-105-x;
         const t=Math.max(0,Math.min(1,(a*dx+b*dz)/length2));

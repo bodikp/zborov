@@ -256,11 +256,14 @@ test('street shade follows tree positions across the sloping street and leaves o
   try{
     assert.equal(tree.channel,1);
     const {data,width}=tree.image;
-    const sample=(x,z)=>Math.floor((z+758)*4)*width+Math.floor((x-.35*z+105)*4);
+    const sample=(x,z)=>Math.floor((z+870)*3)*width+Math.floor((x-.35*z+105)*4);
     const trunk=sample(position.x,position.z),outside=sample(position.x+6,position.z);
     assert.ok(data[trunk]<open.image.data[trunk]);
     assert.equal(data[outside],open.image.data[outside]);
     for(const [x,z] of plan.lamps)assert.ok(data[sample(x,z)]<160);
+    for(const {line:[[x,z],[X,Z]]} of plan.context){
+      assert.ok(data[sample((x+X)/2,(z+Z)/2)]<80);
+    }
   }finally{open.dispose();tree.dispose()}
 });
 
@@ -407,4 +410,31 @@ test('the weathered street keeps double glazing on display units and the origina
     for(let i=0;i<position.count;i++)
       assert.equal(glassInterfaces.getX(i),position.getY(i)<a.ground?4:1);
   }finally{group.children.forEach(o=>{o.geometry.dispose();o.material.dispose()})}
+});
+
+test('the hotel steps back above its podium and the northern corner rises above the street wall',async()=>{
+  const {squareEdges}=await import('../assets/scenes/kosice-ends.js');
+  const {construction}=await import('../assets/architecture/batch.js');
+  const {Group}=await import('three');
+  const peak=(way,limit=Infinity)=>{
+    const row=plan.context.find(r=>r.way===way);
+    const [[x,z],[X,Z]]=row.line,w=Math.hypot(X-x,Z-z);
+    const group=new Group(),b=construction();
+    squareEdges(b,[row],streetLevel);
+    b.finish(group);
+    let roof=0;
+    for(const mesh of group.children){
+      const p=mesh.geometry.attributes.position;
+      for(let i=0;i<p.count;i++){
+        const behind=((p.getX(i)-x)*(Z-z)-(p.getZ(i)-z)*(X-x))/w;
+        if(behind<limit)roof=Math.max(roof,p.getY(i)-streetLevel(z));
+      }
+      mesh.geometry.dispose();mesh.material.dispose();
+    }
+    return roof;
+  };
+  const podium=peak(27037739,26),tower=peak(27037739),cap=peak(51706853);
+  assert.ok(podium>10&&podium<12);
+  assert.ok(tower>44&&tower<50);
+  assert.ok(cap>23&&cap<29);
 });

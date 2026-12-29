@@ -612,6 +612,30 @@
       "use": "support",
       "notes": "Zodiac Fountain paired bands, central stone group and plume. 18 August 2026.",
       "limits": "Decorative profiles, water pressure and timing are estimated."
+    },
+    {
+      "id": "KE-WM-167883746",
+      "use": "support",
+      "notes": "April 2025. Headquarters corner dome, roof pavilions, pilasters, trees, curved tracks and overhead lines.",
+      "limits": "Oblique view. Bay count, secondary wing and profile of the cap remain approximate."
+    },
+    {
+      "id": "KE-WM-106678289",
+      "use": "support",
+      "notes": "May 2021. Southern square tree cover, rails, crossing paint and distant housing.",
+      "limits": "Context only. Does not locate every canopy or establish a 2026 traffic layout."
+    },
+    {
+      "id": "KE-IM-283112",
+      "use": "support",
+      "notes": "January 2021. Dark bands at the hotel tower, glazed podium and projecting stonework opposite.",
+      "limits": "Night view. The temporary wheel is excluded. Tenant panels, tones and floor divisions are inferred."
+    },
+    {
+      "id": "KE-IM-274713",
+      "use": "support",
+      "notes": "September 2020. South square modern blocks, horizontal window strips and tall road lamps.",
+      "limits": "Oblique distant view. Does not identify every block or confirm current cladding."
     }
   ]
 }

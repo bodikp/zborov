@@ -79,3 +79,9 @@ Compared twelve fixed views against 3e3b7ca1 in the light visitor. Check the bal
 Compared twelve fixed views against 8b8c46eb in the light visitor. At 51, check the reflected shop row and tree crowns above the framed pictures. At 106, check that the display cards remain readable. At 115, compare the brightness of the three arches with the curtained windows on either side and with KE-WM-43767683. The arches now catch more sky but the photo has more variation between individual panes.
 
 The light profile projects the two Hlavná rows and tree crowns from the model. It misses central buildings in the reflection and can misplace roofs at side streets or at grazing angles. Desktop block captures supplement this where enabled. The projected colours approximate daylight and the leaf cover uses seven depth slices. This check has no camera fit or independent realism score.
+
+## Square entrances and side returns · builder inspection
+
+Compared ten fixed street views against 911e8b1b in the light visitor. At the north turn look across the tram curve at the corner cap. The first draft had a blank west wall and lacked a supporting drum. At the south turn face the crossing between the dark hotel podium and the apartment block. Check the recessed upper hotel floors from further up Hlavná and the length of the return behind the turret at 108. See the [survey](../../../../places/sk/localities/kosice/hlavna.md#views-beyond-the-two-turns) for measured heights and limitations.
+
+The westward view across Hviezdoslavova still has a bare skyline either side of the museum. The southern hotel displays and road markings are schematic. Background buildings use inferred rear profiles. The fixed views test changes across builds without fitting the source cameras. The limits on the walking route are unchanged.

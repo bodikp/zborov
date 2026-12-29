@@ -271,10 +271,24 @@ for i, (tag, p) in ways.items():
 context = [
     dict(way=i, line=[ways[i][1][a], ways[i][1][b]], levels=levels)
     for i, a, b, levels in [
-        (51706853, 22, 9, 3),
-        (1254668136, 11, 16, 3),
-        (27037739, 0, 4, 5),
-        (48286789, 29, 21, 3),
+        # North square, including the two wings behind the end returns.
+        (51706853, 22, 9, 4),
+        (27035660, 40, 75, 3),
+        (51706846, 33, 15, 4),
+        (695651580, 0, 15, 6),
+        (47702226, 0, 2, 3),
+        (47702262, 5, 0, 2),
+        (47702254, 0, 18, 3),  # Return behind the corner at 108.
+        # South square. The hotel row is the low podium.
+        (1254668136, 11, 16, 9),
+        (27037739, 0, 6, 3),
+        (48286789, 29, 13, 5),
+        (48286788, 0, 2, 2),
+        (50178796, 6, 4, 4),
+        (50178677, 9, 8, 3),
+        (50178673, 11, 10, 4),
+        (50178678, 0, 17, 3),
+        (50178674, 16, 9, 4),
     ]
 ]
 lamps = [
@@ -293,6 +307,23 @@ from shapely.geometry import LineString
 for i in (28210333, 28290202):
     for bounds in (box(-300, -755, 200, -109), box(-300, 91, 200, 263)):
         segment = LineString(ways[i][1]).intersection(bounds)
+        rails.append([[round(x, 3), round(z, 3)] for x, z in segment.coords])
+
+# Append the outer planting so the variant indices inside the walk stay stable.
+trees.extend(
+    [x, z]
+    for n in root.findall("node")
+    if tags(n).get("natural") == "tree"
+    for x, z in [nodes[n.get("id")]]
+    if (-311 < x < -130 and -853 < z < -761)
+    or (86 < x < 245 and 272 < z < 430)
+)
+for i in (977881005, 978188872, 978188902, 978188903, 1322326459,
+          942701459, 942701460, 942701464, 942701465, 942701466, 942701467):
+    beds.append(dict(way=i, flowers=False, outline=ways[i][1][:-1]))
+for i in (4452968, 372882658, 978188909):
+    line = LineString(ways[i][1]).intersection(box(-333, -854, -144, -735))
+    for segment in getattr(line, "geoms", [line]):
         rails.append([[round(x, 3), round(z, 3)] for x, z in segment.coords])
 
 data = dict(
