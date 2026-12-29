@@ -6,12 +6,17 @@ import {equipment} from './options.js';
 import {pose} from './course.js';
 
 export function rig(key,track,options){
+  return rigBody(key,track,vehicle(key,true,options));
+}
+
+// An imported vehicle may provide the same parked body and joint metadata.
+export function rigBody(key,track,body){
   const spec=types[key];
   const [length,,,base,over]=spec?[spec.L,spec.W,spec.H,spec.B,spec.O]:fleet[key]??({
     wagon:[3.2,0,0,2,.6],roadster:[2,0,0,1.076,.384],handcart:[1.4,0,0,0,.598]
   })[key];
   const rear=length/2-over-base;
-  const root=new T.Group(),body=vehicle(key,true,options);
+  const root=new T.Group();
   root.add(body);
   const kit=equipment(body);
   body.position.x=-rear;

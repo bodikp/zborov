@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {rigBody} from '../../assets/vehicles/rig.js';
+import {course,duration} from '../../assets/vehicles/course.js';
+import {prepare} from './prepare.mjs';
+
+const bytes=readFileSync(process.argv[2]);
+const {scene}=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.length),'');
+const body=prepare(scene);
+console.log(body.children.length,'batches',body.children.reduce((sum,m)=>sum+m.geometry.attributes.position.count/3,0),'triangles');
+const {root,wheels,kit,drive}=rigBody('golf',course(),body);
+assert.equal(wheels.length,4);
+const state=new Set();
+for(let frame=0;frame<=duration*10;frame++){
+  const p=drive(frame/10);
+  root.updateMatrixWorld(true);
+  if(p.speed<-.1)state.add('reverse');
+  if(p.speed>.1)state.add('forward');
+  if(p.braking && p.speed>.1)state.add('brake');
+  if(p.steer>.1)state.add('left');
+  if(p.steer<-.1)state.add('right');
+  if(Math.abs(p.speed)<1e-5)state.add('stop');
+  for(const {joint,b,z} of wheels){
+    assert.ok(joint.matrixWorld.elements.every(Number.isFinite));
+    assert.ok(Math.abs(joint.rotation.y+(b?Math.atan2(b*p.k,1-z*p.k):0))<1e-7);
+  }
+}
+assert.equal(state.size,6);
+function angles(t){drive(t);return wheels.map(w=>w.joint.rotation.z)}
+assert.deepEqual(angles(40),angles(42));
+assert.ok(angles(38)[0]>angles(32)[0]);
+const paint=body.children.find(m=>m.material.name==='enamel').material;
+kit.finish(0,0,{paint:'#552266',trim:'#678abc'});
+assert.equal(paint.color.getHexString(),'552266');
+kit.finish();
+assert.equal('#'+paint.color.getHexString(),kit.factory.paint);
+console.log([...state],kit.actions);

@@ -1,0 +1,63 @@
+// Prepare a standalone body for the standard Lab rig. No runtime photo dependencies.
+import * as T from 'three';
+
+const wheel=/^(Tyre|Wheel_(barrel|centre|chrome|dish|rim|spoke)|Hub_symbol)$/;
+const label = {polycarbonate:'headlamp lens','red acrylic':'stop light',cloth:'upholstery'};
+
+// Bake source transforms once, batching by material and joint. Each wheel mesh
+// in the authored cage includes both sides of the axle after mirror evaluation.
+export function prepare(scene) {
+  scene.updateMatrixWorld(true);
+  const batches=new Map(), materials=new Map();
+  const body=new T.Group();
+  body.name='golf';
+  function emit(material,joint,tri) {
+    const key=material.uuid+'|'+joint;
+    if(!batches.has(key)) batches.set(key,{material,joint,positions:[],normals:[]});
+    const batch=batches.get(key);
+    for(const p of tri){
+      batch.positions.push(p[0],p[1],p[2]);
+      batch.normals.push(p[3],p[4],p[5]);
+    }
+  }
+  scene.traverse(mesh=>{
+    if(!mesh.isMesh)return;
+    const name=mesh.name.replace(/\d+$/,'');
+    if(name==='Specimen_registration')return;
+    const source=mesh.material;
+    if(!materials.has(source)){
+      const m=source.clone();
+      m.name=label[m.name]??m.name;
+      materials.set(source,m);
+    }
+    const mat=materials.get(source);
+    const geometry=mesh.geometry.clone().applyMatrix4(mesh.matrixWorld);
+    const {position:p,normal:n}=geometry.attributes;
+    const v=Array.from({length:p.count},(_,i)=>[p.getX(i),p.getY(i),p.getZ(i),n.getX(i),n.getY(i),n.getZ(i)]);
+    const index=geometry.index;
+    for(let i=0;i<(index?.count??p.count);i+=3){
+      const tri=[i,i+1,i+2].map(j=>v[index?index.getX(j):j]);
+      const [x,,z]=tri[0];
+      let joint='';
+      if(wheel.test(name)){
+        const axle=x>0?1.2295:-1.3485;
+        const track=x>0?.765:.776;
+        joint='wheel:'+axle+':0.315:'+Math.sign(z)*track;
+      }
+      if(name==='Wiper_arm'||name==='Wiper_blade')joint='Rear wiper:x:-1.6:-1.904:1.138:0';
+      emit(mat,joint,tri);
+    }
+    geometry.dispose();
+  });
+  for(const {positions,normals,material,joint} of batches.values()){
+    const geometry=new T.BufferGeometry();
+    geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+    geometry.setAttribute('normal',new T.Float32BufferAttribute(normals,3));
+    const mesh=new T.Mesh(geometry,material);
+    mesh.name=material.name;
+    mesh.userData.joint=joint;
+    mesh.castShadow=mesh.receiveShadow=true;
+    body.add(mesh);
+  }
+  return body;
+}

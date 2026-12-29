@@ -163,3 +163,9 @@ N front 28.296 and rear 27.063, 97.66% and 97.49% overlap. The red lenses are vi
 ## E06a · Standard motion smoke test
 
 While testing E04n, inject a prebuilt body into the same rig used by the Lab course. Flatten parked transforms, separate mirrored wheel triangles by axle and side, and batch by material and joint. Run `node tools/vehicle-v2/motion.mjs /tmp/v/golf.glb` followed by `node --test tests/vehicle-motion.test.js`. This does not select V2 in the published Lab. Test paint and the existing course before adding other pivots.
+
+E06a 39 batches, 314820 triangles. All 721 samples had finite wheel transforms and the expected steering angle. Forward, reverse, both turns, braking, stationary hold, paint reset and the existing motion suite passed. Door pivots, loading in the town and actual frame budget remain untested.
+
+## E04o · Native check
+
+Rerender both original views at six samples and street 01, 100°, EV 1.5. Check the original masks before concluding that any Lab-sized gains hold at full resolution. Keep RGB error statistics on shared pixels and both outline counts.
